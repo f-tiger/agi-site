@@ -2,6 +2,8 @@
 (() => {
   const reference = 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_345_61243.html';
   function add(field) {
+    // A/B offer comparisons add fixed charges separately. Never fill their contract inputs.
+    if (field.closest('#tariff-form')) return;
     const labelText = Array.from(field.labels || [], label => label.textContent).join(' ').trim();
     const electricity = /Strompreis|Stromarbeitspreis|Strom-Arbeitspreis|Stromtarif|(?:Strompreis|Preis|Arbeitspreis).*?(?:€|EUR).*?kWh/i.test(labelText);
     if (!electricity || /Gasarbeitspreis|Grundpreis|Wärmeenergie|Gaspreis/i.test(labelText)) return;
@@ -10,7 +12,7 @@
     group.className = 'cro-tariffs';
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Deutsche Strompreis-Beispiele');
-    for (const [ct, text] of [[30, 'Neukunden-Tarif · Beispiel 30 ct/kWh'], [38, 'Haushaltsdurchschnitt · rund 38 ct/kWh']]) {
+    for (const [ct, text] of [[30, 'Rechenbeispiel · 30 ct/kWh'], [38, 'Haushalts-Gesamtpreis · rund 38 ct/kWh']]) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = text;
@@ -22,10 +24,10 @@
       group.append(button);
     }
     const note = document.createElement('small');
-    note.textContent = 'Richtwerte für Deutschland, individuell anpassbar. ';
+    note.textContent = 'Richtwerte für Deutschland. Für zusätzliche Gerätekosten den Arbeitspreis aus deinem Vertrag eintragen. ';
     const source = document.createElement('a');
     source.href = reference;
-    source.textContent = 'Destatis: 37,97 ct/kWh im 1. Halbjahr 2026 (alle Haushaltsverträge).';
+    source.textContent = 'Destatis: 37,97 ct/kWh im 1. Halbjahr 2026 (einschließlich Grundpreis).';
     note.append(source);
     group.append(note);
     (field.closest('label') || field).after(group);

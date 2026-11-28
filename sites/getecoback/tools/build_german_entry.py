@@ -10,6 +10,13 @@ from winter_products import PRODUCTS, buttons
 SITE = Path(__file__).resolve().parents[1] / 'site'
 ASSETS = '<link rel="stylesheet" href="/assets/german-entry.css"><script defer src="/assets/german-tariffs.js"></script>'
 LABEL = '<small class="cro-transparency">Werbung · Einige Links sind Affiliate-Links (*). Für dich ändert sich der Preis nicht.</small>'
+TARIFF_REFERENCE = (
+    '<p class="small" id="de-tariff-reference">Deutschland zur Orientierung: '
+    '<a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_345_61243.html">'
+    '37,97 ct/kWh im 1. Halbjahr 2026 laut Destatis</a>. '
+    'Der Haushaltsdurchschnitt enthält den Grundpreis bereits und ist kein Arbeitspreis. '
+    'Für A und B bitte Arbeitspreis und jährlichen Grundpreis getrennt aus den jeweiligen Verträgen eintragen.</p>'
+)
 CORE = {
     'luftentfeuchter-ratgeber': 'Im kalten Keller zählt der Entzug bei deiner Raumtemperatur.',
     'smarte-heizkoerperthermostate-lohnen-sich': 'Prüfe zuerst dein Ventil und die vorhandene Zentrale.',
@@ -104,12 +111,15 @@ def render(path, html):
     if not re.search(r'<html\b[^>]*lang=["\']de(?:-DE)?["\']', html, re.I) or '</h1>' not in html:
         return html
     slug = path.stem
-    html = re.sub(r'<!--CRO:(entry|assets|equipment)-->.*?<!--/CRO:\1-->', '', html, flags=re.S)
+    html = re.sub(r'<!--CRO:(entry|assets|equipment|tariff-reference)-->.*?<!--/CRO:\1-->', '', html, flags=re.S)
     is_guide = path.parent.name == 'guide'
     is_tool = bool(re.search(r'<input\b[^>]*(?:type="number"|inputmode="decimal")', html))
     if not (is_guide or is_tool):
         return html
     html = html.replace('</head>', bounded('assets', ASSETS) + '</head>', 1)
+    if slug == 'stromtarif-werkstatt':
+        html = html.replace('<div class="offers">', bounded('tariff-reference', TARIFF_REFERENCE)
+                            + '<div class="offers">', 1)
     html, _ = rewrite(html)
     area = re.fullmatch(r'(heizung|luftentfeuchter)-(\d+)-qm', slug)
     if area and 'id="raumprofil"' not in html:

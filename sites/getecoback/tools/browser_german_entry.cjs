@@ -29,7 +29,33 @@ const slugs = ['luftentfeuchter-ratgeber', 'waesche-trocknen-wohnung',
         assert.equal(await page.locator('.cro-transparency').count(), 1);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
+      await page.goto(origin + '/stromtarif-werkstatt.html?__probe=1');
+      const workbench = page.locator('#tariff-form');
+      const reference = workbench.locator('#de-tariff-reference');
+      assert.equal(await reference.count(), 1);
+      assert(await reference.isVisible());
+      assert.match(await reference.innerText(), /37,97 ct\/kWh.*Grundpreis bereits.*kein Arbeitspreis/s);
+      assert.equal(await workbench.locator('.cro-tariffs button').count(), 0);
       if (javaScriptEnabled) {
+        const field = (name) => workbench.locator('[name="' + name + '"]');
+        assert.equal(await field('kwh0').inputValue(), '3000');
+        assert.equal(await field('Arate0').inputValue(), '0.32');
+        assert.equal(await field('Afixed').inputValue(), '144');
+        const calculate = async () => {
+          await field('confirm').check();
+          await workbench.locator('button[type="submit"]').click();
+          return page.locator('#ledger tr').last().locator('td').allTextContents();
+        };
+        assert.deepEqual((await calculate()).map(s => s.replace(/\s/g, '')), ['1.104,00€', '1.080,00€']);
+        await workbench.locator('[name="purpose"][value="own"]').check();
+        await field('Arate0').fill('0.29');
+        await field('Afixed').fill('120');
+        await field('Brate0').fill('0.26');
+        await field('Bfixed').fill('156');
+        assert.deepEqual((await calculate()).map(s => s.replace(/\s/g, '')), ['990,00€', '936,00€']);
+        assert.equal(await field('Arate0').inputValue(), '0.29');
+        assert.equal(await field('Afixed').inputValue(), '120');
+
         await page.goto(origin + '/guide/infrarotheizung-watt-rechner.html?__probe=1');
         await page.locator('#ir-qm').fill('20');
         await page.locator('.cro-tariffs button').filter({ hasText: '38 ct/kWh' }).click();
