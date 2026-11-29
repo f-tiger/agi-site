@@ -12,7 +12,8 @@ async function get(path) {
 const html=await get(route+'?__probe=1');
 assert(html.includes(`rel="canonical" href="${origin+route}"`));
 assert(html.includes('data-ga4-id="G-E2V0Q9SJ9V"'));
-assert(html.includes('fleet-account'),'Shared free account entry missing');
+// The shared account header deliberately excludes noindex pages.
+assert(!html.includes('data-fleet-header='),'Archived filter finder received a public acquisition header');
 const embedded=html.match(/<script id="filter-finder-data" type="application\/json">(.*?)<\/script>/s);
 assert(embedded,'Missing filter source data');
 const data=JSON.parse(embedded[1]);
