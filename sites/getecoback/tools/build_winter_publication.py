@@ -60,7 +60,8 @@ def schema(m):
     with_owner(obj)
     if json.dumps(obj)==previous:
         return m[0]
-    return m[1]+json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+m[3]
+    spacing = (',', ': ') if '": "' in m[2] else (',', ':')
+    return m[1]+json.dumps(obj,ensure_ascii=False,separators=spacing).replace('</','<\\/')+m[3]
 
 
 def before_footer(s, fragment):
@@ -150,7 +151,7 @@ def render(path,s):
     if slug.startswith('trotec-ttk-') and 'id="ttk-raumwahl"' not in s:
         for p in PRODUCTS.values():
             if 'roomRating' in p and slug.startswith(p['name'].lower().replace(' ','-')+'-'):
-                s=before_footer(s,'<section id="ttk-raumwahl"><h2>Passt das Gerät zu deinem Raum?</h2><p>'+p['bestForBadge']+'</p><a href="'+p['source']+'">Größenangabe von Trotec</a> '+buttons(p,'data-winter-table')+'</section>')
+                s=before_footer(s,'<section id="ttk-raumwahl"><h2>Passt das Gerät zu deinem Raum?</h2><p>'+p['bestForBadge']+'</p><a href="/guide/luftentfeuchter-ratgeber.html#ttk-groessen">Herstellerwerte und Angebote im Größenvergleich</a></section>')
                 break
     if slug=='luftentfeuchter-ratgeber' and 'id="ttk-groessen"' not in s:
         rows=[f'<li><strong>{p["name"]}</strong> · {p["bestForBadge"]} <a href="{p["source"]}">Hersteller</a> {buttons(p,"data-winter-table")}</li>' for p in PRODUCTS.values() if 'roomRating' in p]

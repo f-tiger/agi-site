@@ -67,6 +67,12 @@ def verify(site):
             checks['no embedded or preloaded Google video']=not any(re.search(r'youtube(?:-nocookie)?\.com|ytimg\.com',x) for x in d.resources)
         checks['channel in footer']=route.startswith(('/widgets/','/analytics-assets/')) or any(CHANNEL in tag for tag in re.findall(r'<footer\b.*?</footer>',s,re.S))
         errors.extend((route,reason) for reason,ok in checks.items() if not ok)
+    # Registry guides are evidence-only. Validate the composed files with the
+    # same facts, commercial-link boundary and index policy as production.
+    from check_auto_content_release import check_document, read_state
+    state, ledger = read_state(ROOT)
+    for route, entry in state['pages'].items():
+        check_document((site/route.lstrip('/')).read_text(), route, entry, ledger['pages'][route], winter_edition=True)
     urls=[e.text for e in ET.parse(site/'sitemap.xml').findall('{*}url/{*}loc')]
     errors.extend((url,'archived sitemap URL') for url in urls if archived(url))
     counts['sitemap']=len(urls)
