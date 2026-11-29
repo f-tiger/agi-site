@@ -306,9 +306,9 @@ const srcBucket = (host, self) => {
 
 const agiEventsIndexed = new WeakSet();
 function ensureAgiEventIndexes(db, ctx) {
-  if (!db || typeof db.prepare !== 'function' || agiEventsIndexed.has(db)) return;
+  if (!db || typeof db.exec !== 'function' || agiEventsIndexed.has(db)) return;
   agiEventsIndexed.add(db);
-  const p = Promise.resolve().then(() => db.prepare('CREATE INDEX IF NOT EXISTS idx_events_name_day ON events(name, day)').run()).catch(function () {});
+  const p = Promise.resolve().then(() => db.exec('CREATE INDEX IF NOT EXISTS idx_events_name_day ON events(name, day)')).catch(function () {});
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
 }
 

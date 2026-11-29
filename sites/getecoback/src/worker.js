@@ -981,9 +981,9 @@ async function handleTop(request, env, ctx) {
 // 改回 503 {ok:false} + no-store;成功形状不变(events/pages/zero_hits/refs/mcp),走 cachedJson 1 小时。
 const evIndexedBindings = new WeakSet();
 function ensureEvNameDayIndex(db, ctx) {
-  if (!db || typeof db.prepare !== "function" || evIndexedBindings.has(db)) return;
+  if (!db || typeof db.exec !== "function" || evIndexedBindings.has(db)) return;
   evIndexedBindings.add(db);
-  const p = Promise.resolve().then(() => db.prepare("CREATE INDEX IF NOT EXISTS idx_ev_name_day ON ev(name, day)").run()).catch(() => {});
+  const p = Promise.resolve().then(() => db.exec("CREATE INDEX IF NOT EXISTS idx_ev_name_day ON ev(name, day)")).catch(() => {});
   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
 }
 
