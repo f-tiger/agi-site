@@ -1,21 +1,21 @@
 {
- "generated": "2026-11-28T16:30:57Z",
+ "generated": "2026-11-29T16:38:53Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
  "errors": [],
  "fleet": {
-  "search": 1183,
-  "ai": 31,
+  "search": 1180,
+  "ai": 28,
   "fleet": 52,
   "social": 5,
-  "self": 20394,
-  "direct": 59360,
+  "self": 20451,
+  "direct": 59736,
   "other": 159,
-  "unattributed": 2
+  "unattributed": 1
  },
- "fleet_human_pv": 81186,
- "fleet_observations": 81186,
+ "fleet_human_pv": 81612,
+ "fleet_observations": 81612,
  "measurement": {
   "unit": "endpoint_observations",
   "verified_people": false,
@@ -29,21 +29,21 @@
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 66998,
+   "human_pv": 67123,
    "by_source": {
-    "search": 198,
-    "ai": 8,
+    "search": 208,
+    "ai": 7,
     "fleet": 36,
     "social": 0,
-    "self": 15163,
-    "direct": 51493,
-    "other": 100
+    "self": 15188,
+    "direct": 51583,
+    "other": 101
    },
    "by_search": {
-    "google.com": 86,
-    "duckduckgo.com": 47,
-    "bing.com": 39,
-    "cn.bing.com": 11,
+    "google.com": 89,
+    "duckduckgo.com": 52,
+    "bing.com": 40,
+    "cn.bing.com": 12,
     "search.brave.com": 3,
     "m.baidu.com": 2,
     "html.duckduckgo.com": 2,
@@ -71,9 +71,9 @@
     "search.ebscohost.com": 17,
     "corpus.blog": 15,
     "brick.blue": 6,
+    "mcpcheckup.com": 4,
     "github.com": 4,
     "apis.io": 4,
-    "mcpcheckup.com": 3,
     "glama.ai": 3,
     "protocolprobe.com": 2,
     "yuanbao.tencent.com": 1,
@@ -82,7 +82,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 66998,
+   "observations": 67123,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -92,10 +92,10 @@
   },
   {
    "site": "baipiaoji",
-   "human_pv": 574,
+   "human_pv": 561,
    "by_source": {
-    "search": 509,
-    "ai": 20,
+    "search": 499,
+    "ai": 18,
     "fleet": 0,
     "social": 5,
     "self": 0,
@@ -103,15 +103,15 @@
     "other": 38
    },
    "by_search": {
-    "google.com": 221,
-    "cn.bing.com": 204,
-    "bing.com": 48,
-    "duckduckgo.com": 12,
+    "google.com": 222,
+    "cn.bing.com": 198,
+    "bing.com": 44,
+    "duckduckgo.com": 11,
     "m.sogou.com": 9,
     "m.baidu.com": 7,
     "baidu.com": 3,
     "search.brave.com": 2,
-    "yandex.com": 2,
+    "yandex.ru": 2,
     "sogou.com": 1
    },
    "by_fleet": {},
@@ -127,9 +127,9 @@
     "orb-cna.xaminim.com": 1,
     "showcase.vineai.tech": 1
    },
-   "unattributed": 2,
+   "unattributed": 1,
    "via": "endpoint",
-   "observations": 574,
+   "observations": 561,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -139,34 +139,34 @@
   },
   {
    "site": "getecoback",
-   "human_pv": 776,
+   "human_pv": 780,
    "by_source": {
-    "search": 275,
+    "search": 271,
     "ai": 1,
     "fleet": 0,
     "social": 0,
     "self": 32,
-    "direct": 468,
+    "direct": 476,
     "other": 0
    },
    "by_search": {
-    "bing.com": 128,
-    "duckduckgo.com": 82,
-    "ecosia.org": 31,
+    "bing.com": 130,
+    "duckduckgo.com": 78,
+    "ecosia.org": 30,
+    "google.com": 10,
     "de.search.yahoo.com": 10,
-    "google.com": 9,
     "search.yahoo.com": 6,
-    "search.brave.com": 3,
     "cn.bing.com": 2,
     "at.search.yahoo.com": 2,
     "qwant.com": 1,
-    "uk.search.yahoo.com": 1
+    "uk.search.yahoo.com": 1,
+    "search.brave.com": 1
    },
    "by_fleet": {},
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 776,
+   "observations": 780,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -176,18 +176,18 @@
   },
   {
    "site": "thedollscout",
-   "human_pv": 3111,
+   "human_pv": 3109,
    "by_source": {
-    "search": 36,
+    "search": 38,
     "ai": 0,
     "fleet": 0,
     "social": 0,
-    "self": 30,
-    "direct": 3044,
+    "self": 33,
+    "direct": 3037,
     "other": 1
    },
    "by_search": {
-    "google.com": 26,
+    "google.com": 28,
     "search.yahoo.com": 7,
     "ecosia.org": 1,
     "bing.com": 1,
@@ -199,7 +199,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3111,
+   "observations": 3109,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -209,15 +209,15 @@
   },
   {
    "site": "goldrush",
-   "human_pv": 473,
+   "human_pv": 458,
    "by_source": {
     "search": 8,
     "ai": 0,
     "fleet": 0,
     "social": 0,
     "self": 90,
-    "direct": 371,
-    "other": 4
+    "direct": 357,
+    "other": 3
    },
    "by_search": {
     "google.com": 8
@@ -226,12 +226,11 @@
    "by_other": {
     "vservs.com": 1,
     "goautogo.com": 1,
-    "glptech.com": 1,
-    "172.67.203.233": 1
+    "glptech.com": 1
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 473,
+   "observations": 458,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -241,18 +240,18 @@
   },
   {
    "site": "gridlings",
-   "human_pv": 3296,
+   "human_pv": 3574,
    "by_source": {
-    "search": 55,
+    "search": 54,
     "ai": 1,
     "fleet": 4,
     "social": 0,
     "self": 2647,
-    "direct": 584,
+    "direct": 863,
     "other": 5
    },
    "by_search": {
-    "cn.bing.com": 29,
+    "cn.bing.com": 28,
     "bing.com": 13,
     "google.com": 5,
     "wenxin.baidu.com": 2,
@@ -270,7 +269,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3296,
+   "observations": 3574,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -280,14 +279,14 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 305,
+   "human_pv": 299,
    "by_source": {
     "search": 11,
     "ai": 0,
     "fleet": 0,
     "social": 0,
-    "self": 37,
-    "direct": 256,
+    "self": 29,
+    "direct": 258,
     "other": 1
    },
    "by_search": {
@@ -299,7 +298,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 305,
+   "observations": 299,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -309,19 +308,19 @@
   },
   {
    "site": "gamesledger",
-   "human_pv": 980,
+   "human_pv": 982,
    "by_source": {
     "search": 48,
     "ai": 1,
     "fleet": 2,
     "social": 0,
-    "self": 469,
-    "direct": 459,
+    "self": 474,
+    "direct": 456,
     "other": 1
    },
    "by_search": {
-    "google.com": 18,
-    "duckduckgo.com": 15,
+    "google.com": 17,
+    "duckduckgo.com": 16,
     "bing.com": 9,
     "noai.duckduckgo.com": 2,
     "yahoo.com": 1,
@@ -337,7 +336,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 980,
+   "observations": 982,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -347,14 +346,14 @@
   },
   {
    "site": "after35",
-   "human_pv": 1113,
+   "human_pv": 1131,
    "by_source": {
     "search": 6,
     "ai": 0,
     "fleet": 4,
     "social": 0,
-    "self": 428,
-    "direct": 673,
+    "self": 437,
+    "direct": 682,
     "other": 2
    },
    "by_search": {
@@ -370,7 +369,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1113,
+   "observations": 1131,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -380,14 +379,14 @@
   },
   {
    "site": "learn",
-   "human_pv": 555,
+   "human_pv": 568,
    "by_source": {
     "search": 2,
     "ai": 0,
     "fleet": 2,
     "social": 0,
-    "self": 237,
-    "direct": 313,
+    "self": 243,
+    "direct": 320,
     "other": 1
    },
    "by_search": {
@@ -403,7 +402,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 555,
+   "observations": 568,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -413,14 +412,14 @@
   },
   {
    "site": "fanzha",
-   "human_pv": 561,
+   "human_pv": 570,
    "by_source": {
     "search": 8,
     "ai": 0,
     "fleet": 0,
     "social": 0,
-    "self": 144,
-    "direct": 409,
+    "self": 146,
+    "direct": 416,
     "other": 0
    },
    "by_search": {
@@ -430,7 +429,7 @@
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 561,
+   "observations": 570,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -440,14 +439,14 @@
   },
   {
    "site": "firstjob",
-   "human_pv": 552,
+   "human_pv": 563,
    "by_source": {
     "search": 3,
     "ai": 0,
     "fleet": 1,
     "social": 0,
-    "self": 239,
-    "direct": 307,
+    "self": 247,
+    "direct": 310,
     "other": 2
    },
    "by_search": {
@@ -463,7 +462,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 552,
+   "observations": 563,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -473,18 +472,18 @@
   },
   {
    "site": "codeword",
-   "human_pv": 1008,
+   "human_pv": 1012,
    "by_source": {
-    "search": 10,
+    "search": 9,
     "ai": 0,
     "fleet": 1,
     "social": 0,
-    "self": 458,
-    "direct": 536,
+    "self": 464,
+    "direct": 535,
     "other": 3
    },
    "by_search": {
-    "google.com": 8,
+    "google.com": 7,
     "m.baidu.com": 2
    },
    "by_fleet": {
@@ -497,7 +496,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1008,
+   "observations": 1012,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -507,18 +506,18 @@
   },
   {
    "site": "powerbill",
-   "human_pv": 884,
+   "human_pv": 882,
    "by_source": {
-    "search": 14,
+    "search": 15,
     "ai": 0,
     "fleet": 2,
     "social": 0,
-    "self": 420,
-    "direct": 447,
+    "self": 421,
+    "direct": 443,
     "other": 1
    },
    "by_search": {
-    "google.com": 11,
+    "google.com": 12,
     "m.baidu.com": 2,
     "baidu.com": 1
    },
@@ -530,7 +529,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 884,
+   "observations": 882,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
