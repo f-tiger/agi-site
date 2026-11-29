@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -4932,269 +4932,81 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "idle9-idle9": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "infosecjobboard-jobs": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
+  },
+  "infotech-crm-infotech-crm": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "infypng-png-clipart": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "ingest0r-api-cook-county-property-data": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 530,
+   "repo_http": null,
+   "reason": "source HTTP 530"
+  },
+  "insidergraph-insidergraph": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "intentwake-intentwake": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
+  },
+  "investhive-server": {
+   "attempts": 1,
+   "first_attempt": "2026-11-29",
+   "last_attempt": "2026-11-29",
+   "attemptedAt": "2026-11-29T07:55:24.391Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "claudeforcompliance-mortgage-regs",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "refd-refd",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "irkumo-mcp",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "oxfordledge-oxford-ledge",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "netapi-mcp",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "repofuse-repofuse",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "metabind-banking-assistant",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "apmzoom-dongdaemun",
-   "date": "2026-09-29",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "forkmate-forkmate",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "aimentiontracker-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "mailsocket-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "needtofind-needtofind",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "skylit-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "telofy-telofy",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "analyticslegends-sap-analytics",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "pixeldojo-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "ae-datadubai-dubai-real-estate",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "oceantoken-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "sendar-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "ambernotes-amber-notes",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "nauro-nauro",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "bithuman-docs",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "mcpcap-mcpcap",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "posteverywhere-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "satohub-kit",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "pigeonrelay-pigeonrelay",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "markettrace-agent-feed",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "kanonik-kanonik",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "joinlayer-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "zihin-mcp-server",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "sealgate-gateway",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "adtest-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "giljo-hq",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "am-sublime-sublime",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "cerebrium-docs",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "gridar-gridar",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "easykanb-easykanban",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "causely-causely",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "feedback1-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "cralo-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "igoyal-public-context",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "gency-lite",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "offendersearch-offendersearch",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "manilo-manilo",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "file2markdown-file2markdown",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "smry-r-smry-product",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "abmeter-abmeter",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "mcpjunction-directory",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "agentrendezvous-rendezvous",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "crayonz-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "dxpert-uns-tools",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
-  {
-   "slug": "levelfour-mcp",
-   "date": "2026-10-01",
-   "origin": "mcp-registry"
-  },
   {
    "slug": "geometry-mcp",
    "date": "2026-10-01",
@@ -22868,6 +22680,318 @@
   {
    "slug": "ibkr-interactive-brokers-ibkr",
    "date": "2026-11-28",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "icejuicetrading-ice-juice-trading",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "iconic-expeditions-concierge",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "iconiccls-reserve",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "icons8-icons8",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "iconsroom-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "idealo-mcp-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "idevice-wearables",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "idkrx-idkrx",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ifillpdf-pdf",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ifthenpay-payments",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ifttt-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "igdigi-igdigi",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ihateposting-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "iisrescue-iis-rescue",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ikeytz-maps",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ikeytz-website",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ilovevideoeditor-mcp-server",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "imagelato-imagelato",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "imbawallet-agent",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "imergea-ma-advisory",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "iminify-iminify",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "immigrationadviserfinder-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "immo-spot-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "imperioutils-fisco-it",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "inboxpolicy-send-decision",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "inclusifyapp-inclusify",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "incorporatewhere-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "indexagentica-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "inductvo-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "industry-lens-mcp-public",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "infectrisk-infectrisk",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "infinihash-oryah-mail",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "inflyu-inflyu",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "infobip-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "infumar-advertiser",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "injectionmoldingcostchecker-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "inkfe-print",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "innergcomplete-shearquery",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "insidercable-feeds",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "insta-pola-photo-gallery",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "instapods-instapods",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "instaseer-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "instaveil-agent-commerce",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "insumermodel-insumer",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "insurancebyprofession-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "intakez-site",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "intakra-buying-signal-review",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "intellegens-alchemite-mcp",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "intencheck-intencheck",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "intermind-intermind",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "interzoid-mcp-server",
+   "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "intuneready-intune-ready",
+   "date": "2026-11-29",
    "source_http": 200,
    "repo_http": null
   }

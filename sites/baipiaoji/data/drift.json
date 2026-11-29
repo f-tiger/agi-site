@@ -1,10 +1,53 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 108,
-  "fetched_fail": 19,
-  "pending": 12,
+  "fetched_ok": 109,
+  "fetched_fail": 18,
+  "pending": 9,
   "items": [
+    {
+      "slug": "fireworks",
+      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+      "confirmed": "2026-11-29",
+      "first_seen": "2026-11-28",
+      "added": [
+        "0b",
+        "58740b"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-12"
+    },
+    {
+      "slug": "v0",
+      "url": "https://v0.app",
+      "confirmed": "2026-11-29",
+      "first_seen": "2026-11-28",
+      "added": [
+        "10.5k",
+        "14.9k",
+        "6.9k"
+      ],
+      "removed": [
+        "10.4k",
+        "14.8k",
+        "6.8k"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "pixverse",
+      "url": "https://pixverse.ai",
+      "confirmed": "2026-11-29",
+      "first_seen": "2026-11-28",
+      "added": [
+        "12个",
+        "12月",
+        "50%",
+        "59%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-02"
+    },
     {
       "slug": "deepl",
       "url": "https://www.deepl.com/pricing",
@@ -253,17 +296,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "fireworks",
-      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
-      "confirmed": "2026-11-25",
-      "first_seen": "2026-11-24",
-      "added": [],
-      "removed": [
-        "803b"
-      ],
-      "checked_then": "2026-09-12"
-    },
-    {
       "slug": "suno",
       "url": "https://help.suno.com",
       "confirmed": "2026-11-25",
@@ -340,22 +372,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "v0",
-      "url": "https://v0.app",
-      "confirmed": "2026-11-22",
-      "first_seen": "2026-11-21",
-      "added": [
-        "3.7k"
-      ],
-      "removed": [
-        "1.1k",
-        "100%",
-        "3.6k",
-        "9%"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "windsurf",
       "url": "https://windsurf.com",
       "confirmed": "2026-11-22",
@@ -378,18 +394,6 @@
         "9b"
       ],
       "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "pixverse",
-      "url": "https://pixverse.ai",
-      "confirmed": "2026-11-21",
-      "first_seen": "2026-11-20",
-      "added": [
-        "10月",
-        "9月"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-02"
     },
     {
       "slug": "cloudflare-workers-ai",

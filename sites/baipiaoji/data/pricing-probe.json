@@ -1,19 +1,19 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "opusclip",
-  "perplexity",
-  "phind",
-  "pika",
-  "pixlr",
-  "playground-ai",
-  "poe",
-  "processon"
+  "qoder",
+  "ragflow",
+  "recraft",
+  "removebg",
+  "scispace",
+  "suno",
+  "tongyi-lingma",
+  "trae"
  ],
- "cursor": "processon",
+ "cursor": "trae",
  "summary": {
   "ready": 44,
   "empty": 35,
@@ -751,7 +751,7 @@
    "name": "通义灵码",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-17",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2418,14 +2418,14 @@
    "name": "Qoder（阿里）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://qoder.com/pricing",
      "status": 200,
-     "bytes": 8705,
+     "bytes": 7863,
      "tokens": 0
     },
     {
@@ -2482,7 +2482,7 @@
    "name": "RAGFlow",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2512,20 +2512,20 @@
    "name": "Recraft",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://recraft.ai/pricing",
      "status": 200,
-     "bytes": 62488,
+     "bytes": 91606,
      "tokens": 1
     },
     {
      "url": "https://www.recraft.ai/pricing",
      "status": 200,
-     "bytes": 62488,
+     "bytes": 91606,
      "tokens": 1
     },
     {
@@ -2546,7 +2546,7 @@
    "name": "remove.bg",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2580,14 +2580,14 @@
    "name": "SciSpace",
    "cat": "study",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://typeset.io/pricing",
      "status": 200,
-     "bytes": 142789,
+     "bytes": 126533,
      "tokens": 0
     },
     {
@@ -2614,21 +2614,21 @@
    "name": "Suno",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-11-16",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://suno.com/pricing",
      "status": 200,
-     "bytes": 375667,
-     "tokens": 14
+     "bytes": 427575,
+     "tokens": 20
     }
    ],
    "best": {
     "url": "https://suno.com/pricing",
-    "tokens": 14,
-    "excerpt": "rade or downgrade my plan? 0:00 --:-- Monthly Yearly Save 20% Free Turn any idea into a song. No cost, just creativity. $0 / month Free forever Join Suno for free Included Access to our free models Included 50 credits per day Included Standard features only Included Upload up to 8 min of audio Included Shared creation queue Not included No monthly song downloads Not included No commercial rights Not included No add-on credit purchases Not included No stem separation Pro Most Popular Unlock our best models, song downloads and commercial use rights. $10 $8 / month Billed $96/year Get Pro Included Access to our best models Included 2,500 credits per month Included 20 song downloads per month In"
+    "tokens": 20,
+    "excerpt": "ases Not included No stem separation Pro Most Popular Unlock our best models, song downloads and commercial use rights. $10 $8 / month Billed $96/year Get Pro Included Access to our best models Included 2,500 song credits per month Included 20 song downloads per month Included Commercial use rights Included Standard + Pro features Included 2 stem separation types (Auto; Split from mix) Included Early access to new features Included Ability to purchase additional credits and downloads Included Priority queue; up to 10 songs at once Included Record, upload, and create with your own voice Included Create custom models Premier Best Value Take full creative control with Suno Studio and more credi"
    }
   },
   "trae": {
@@ -2636,21 +2636,21 @@
    "name": "Trae（字节跳动）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-17",
+   "probed": "2026-11-29",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.trae.cn/pricing",
      "status": 200,
-     "bytes": 128435,
+     "bytes": 130926,
      "tokens": 11
     }
    ],
    "best": {
     "url": "https://www.trae.cn/pricing",
     "tokens": 11,
-    "excerpt": "定价 | TRAE - The Real AI Engineer 产品 企业版 定价 文档 更新日志 社区 知识库 登录 下载中心 个人方案与定价 企业版选型与咨询， 前往火山引擎 ↗ 免费 Free ¥ 0 每月 500 积分 所有功能均可免费使用 支持 2 个云端任务同时执行 免费使用 会员 Lite 首月优惠 低至 ¥ 39 /月 ¥49 包含免费版功能与积分，以及 2,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 2个云端任务同时执行 立即升级 会员 Pro 首月优惠 低至 ¥ 69 /月 ¥99 包含免费版功能与积分，以及 4,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Pro+ 低至 ¥ 219 /月 ¥239 包含免费版功能与积分，以及 12,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Ultra 低至 ¥ 629 /月 ¥699 包含免费版功能与积分，以及 40,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 新模型优先使用 20个云端任务同时执行 立即升级 权益列表 免费"
+    "excerpt": "定价 | TRAE - The Real AI Engineer 产品 企业版 定价 文档 更新日志 社区 高校大赛 Hot 登录 下载中心 个人方案与定价 企业版选型与咨询， 前往火山引擎 ↗ 免费 Free ¥ 0 每月 500 积分 所有功能均可免费使用 支持 2 个云端任务同时执行 免费使用 会员 Lite 首月优惠 低至 ¥ 39 /月 ¥49 包含免费版功能与积分，以及 2,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 2个云端任务同时执行 立即升级 会员 Pro 首月优惠 低至 ¥ 69 /月 ¥99 包含免费版功能与积分，以及 4,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Pro+ 低至 ¥ 219 /月 ¥239 包含免费版功能与积分，以及 12,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Ultra 低至 ¥ 629 /月 ¥699 包含免费版功能与积分，以及 40,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 新模型优先使用 20个云端任务同时执行 立即升级 权益"
    }
   },
   "tusiart": {

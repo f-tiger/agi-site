@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 6,
+  "queryIndex": 12,
   "page": 3,
   "pending": [
-   {
-    "repo": "ChromeDevTools/chrome-devtools-mcp",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
-   {
-    "repo": "waooAI/waoowaoo",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
    {
     "repo": "nexu-io/html-video",
     "topic": "agents",
@@ -132,16 +122,6 @@
    {
     "repo": "strands-agents/harness-sdk",
     "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "panxunying/ai-coding-welfare",
-    "topic": "coding",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "omnigent-ai/omnigent",
-    "topic": "coding",
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
@@ -455,11 +435,6 @@
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
-    "repo": "tornikegomareli/Talkify",
-    "topic": "audio",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
     "repo": "ARahim3/mlx-dspark",
     "topic": "coding",
     "foundAt": "2026-10-09T06:38:33.001Z"
@@ -542,11 +517,6 @@
    {
     "repo": "Sumanth077/Hands-On-AI-Engineering",
     "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
-    "repo": "software-mansion/react-native-executorch",
-    "topic": "audio",
     "foundAt": "2026-10-09T06:38:33.001Z"
    },
    {
@@ -697,11 +667,6 @@
    {
     "repo": "sgl-project/sglang-omni",
     "topic": "audio",
-    "foundAt": "2026-10-14T05:19:33.308Z"
-   },
-   {
-    "repo": "run-house/kubetorch",
-    "topic": "local",
     "foundAt": "2026-10-14T05:19:33.308Z"
    },
    {
@@ -897,11 +862,6 @@
    {
     "repo": "AnalyseDeCircuit/oxideterm",
     "topic": "agents",
-    "foundAt": "2026-10-19T05:13:57.229Z"
-   },
-   {
-    "repo": "EvotecIT/OfficeIMO",
-    "topic": "knowledge",
     "foundAt": "2026-10-19T05:13:57.229Z"
    },
    {
@@ -1467,11 +1427,6 @@
    {
     "repo": "ginlix-ai/LangAlpha",
     "topic": "agents",
-    "foundAt": "2026-10-31T06:14:25.984Z"
-   },
-   {
-    "repo": "sou350121/VLA-Handbook",
-    "topic": "ai",
     "foundAt": "2026-10-31T06:14:25.984Z"
    },
    {
@@ -2415,11 +2370,6 @@
     "foundAt": "2026-11-17T08:26:32.925Z"
    },
    {
-    "repo": "lzhgus/Capso",
-    "topic": "documents",
-    "foundAt": "2026-11-17T08:26:32.925Z"
-   },
-   {
     "repo": "Ramakm/AI-Engineering",
     "topic": "knowledge",
     "foundAt": "2026-11-17T08:26:32.925Z"
@@ -2830,11 +2780,6 @@
     "foundAt": "2026-11-25T09:04:29.018Z"
    },
    {
-    "repo": "kingcharleslzy-ai/DSH-Spicy",
-    "topic": "video",
-    "foundAt": "2026-11-25T09:04:29.018Z"
-   },
-   {
     "repo": "AntigmaLabs/ante",
     "topic": "coding",
     "foundAt": "2026-11-26T08:52:46.100Z"
@@ -3003,6 +2948,61 @@
     "repo": "wuji-labs/nopua",
     "topic": "coding",
     "foundAt": "2026-11-28T08:23:04.490Z"
+   },
+   {
+    "repo": "orneryd/NornicDB",
+    "topic": "local",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "genex-games/genex-desktop",
+    "topic": "coding",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "NaufalRizqullah/opensource-clipping",
+    "topic": "local",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "ggml-org/Llama-Windows",
+    "topic": "local",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "RustingStudio/RustingStrata",
+    "topic": "local",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "szczyglis-dev/py-gpt",
+    "topic": "agents",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "heshengtao/comfyui_LLM_party",
+    "topic": "agents",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "leits/MeetingBar",
+    "topic": "everyday",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "TomBadash/Mouser",
+    "topic": "everyday",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "johnste/finicky",
+    "topic": "everyday",
+    "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "unhappychoice/gitlogue",
+    "topic": "everyday",
+    "foundAt": "2026-11-29T07:55:24.391Z"
    }
   ],
   "checked": {
@@ -3227,11 +3227,17 @@
    "gh-modelscope-funclip-08ea2e": "2026-11-27T09:02:01.998Z",
    "gh-lyogavin-airllm-1e73b5": "2026-11-27T09:02:01.998Z",
    "gh-franciscomoretti-chat-js-bd7729": "2026-11-27T09:02:01.998Z",
-   "gh-datawhalechina-base-llm-5bd339": "2026-11-27T09:02:01.998Z"
+   "gh-datawhalechina-base-llm-5bd339": "2026-11-27T09:02:01.998Z",
+   "gh-jackwener-opencli-89a046": "2026-11-29T07:55:24.391Z",
+   "gh-ilysenko-codex-desktop-linux-53b928": "2026-11-29T07:55:24.391Z",
+   "gh-ashbuilds-payload-ai-9ad5b4": "2026-11-29T07:55:24.391Z",
+   "gh-remsky-kokoro-fastapi-e31b49": "2026-11-29T07:55:24.391Z",
+   "gh-opendataloader-project-opendataloader-pdf-ac2ea2": "2026-11-29T07:55:24.391Z",
+   "gh-xushengfeng-esearch-8b0b8d": "2026-11-29T07:55:24.391Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.CryptoAPIs-io/mcp-market-data:0.5.0",
+  "cursor": "io.github.JusticeUA/colorado-company-check:0.1.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -3651,46 +3657,46 @@
    "heyyumi-heyyumi": "2026-11-28T08:23:04.490Z",
    "hf-mcp-server": "2026-11-28T08:23:04.490Z",
    "hiddencontent-mcp": "2026-11-28T08:23:04.490Z",
-   "hiddenswap-swap": "2026-10-14T05:19:33.308Z",
-   "higress": "2026-10-14T05:19:33.308Z",
-   "hit-pay-mcp": "2026-10-14T05:19:33.308Z",
-   "hlaverify-hla-verify": "2026-10-14T05:19:33.308Z",
-   "homespun-homespun": "2026-10-14T05:19:33.308Z",
-   "hostbeam-mcp": "2026-10-14T05:19:33.308Z",
-   "hotelscasa-mcp": "2026-10-14T05:19:33.308Z",
-   "hovercode-mcp": "2026-10-14T05:19:33.308Z",
-   "htmlradar-share": "2026-10-14T05:19:33.308Z",
-   "hydrata-mcp-server": "2026-10-14T05:19:33.308Z",
-   "hyreflow-hyreflow": "2026-10-14T05:19:33.308Z",
-   "hythe-hythe": "2026-10-14T05:19:33.308Z",
-   "ideatomotion-idea-to-motion": "2026-10-14T05:19:33.308Z",
-   "ifa-wisdom-library": "2026-10-14T05:19:33.308Z",
-   "igods-gvt": "2026-10-14T05:19:33.308Z",
-   "igods-space-monkey": "2026-10-14T05:19:33.308Z",
-   "ii-agent": "2026-10-14T05:19:33.308Z",
-   "ilien-svipall-mcp": "2026-10-14T05:19:33.308Z",
-   "imaginode-imaginode": "2026-10-14T05:19:33.308Z",
-   "immersivecommons-floor10": "2026-10-14T05:19:33.308Z",
-   "imnoo-drawing-converter": "2026-10-14T05:19:33.308Z",
-   "imnoo-quality-control-plan": "2026-10-14T05:19:33.308Z",
-   "inite-visibility": "2026-10-14T05:19:33.308Z",
-   "inngest-agentkit": "2026-10-14T05:19:33.308Z",
-   "inoh-mcp": "2026-10-14T05:19:33.308Z",
-   "inspect-ai": "2026-10-14T08:05:15.418Z",
-   "instantclips-instantclips": "2026-10-14T08:05:15.418Z",
-   "instavar-mcp-server": "2026-10-14T08:05:15.418Z",
-   "instilus-gpsr": "2026-10-14T08:05:15.418Z",
-   "instructor": "2026-10-14T08:05:15.418Z",
-   "interviewflowai-mcp": "2026-10-14T08:05:15.418Z",
-   "intodns-scanner": "2026-10-14T08:05:15.418Z",
-   "invompt-invompt": "2026-10-14T08:05:15.418Z",
-   "itsnum-num": "2026-10-14T08:05:15.418Z",
-   "jan": "2026-10-14T08:05:15.418Z",
-   "jaxon-dsail": "2026-10-14T08:05:15.418Z",
-   "jenriks-photo-archive": "2026-10-14T08:05:15.418Z",
-   "jetbrains-mcp": "2026-10-14T08:05:15.418Z",
-   "jina-reader": "2026-10-14T08:05:15.418Z",
-   "jittee-splitbill": "2026-10-14T08:05:15.418Z",
+   "hiddenswap-swap": "2026-11-29T07:55:24.391Z",
+   "higress": "2026-11-29T07:55:24.391Z",
+   "hit-pay-mcp": "2026-11-29T07:55:24.391Z",
+   "hlaverify-hla-verify": "2026-11-29T07:55:24.391Z",
+   "homespun-homespun": "2026-11-29T07:55:24.391Z",
+   "hostbeam-mcp": "2026-11-29T07:55:24.391Z",
+   "hotelscasa-mcp": "2026-11-29T07:55:24.391Z",
+   "hovercode-mcp": "2026-11-29T07:55:24.391Z",
+   "htmlradar-share": "2026-11-29T07:55:24.391Z",
+   "hydrata-mcp-server": "2026-11-29T07:55:24.391Z",
+   "hyreflow-hyreflow": "2026-11-29T07:55:24.391Z",
+   "hythe-hythe": "2026-11-29T07:55:24.391Z",
+   "ideatomotion-idea-to-motion": "2026-11-29T07:55:24.391Z",
+   "ifa-wisdom-library": "2026-11-29T07:55:24.391Z",
+   "igods-gvt": "2026-11-29T07:55:24.391Z",
+   "igods-space-monkey": "2026-11-29T07:55:24.391Z",
+   "ii-agent": "2026-11-29T07:55:24.391Z",
+   "ilien-svipall-mcp": "2026-11-29T07:55:24.391Z",
+   "imaginode-imaginode": "2026-11-29T07:55:24.391Z",
+   "immersivecommons-floor10": "2026-11-29T07:55:24.391Z",
+   "imnoo-drawing-converter": "2026-11-29T07:55:24.391Z",
+   "imnoo-quality-control-plan": "2026-11-29T07:55:24.391Z",
+   "inite-visibility": "2026-11-29T07:55:24.391Z",
+   "inngest-agentkit": "2026-11-29T07:55:24.391Z",
+   "inoh-mcp": "2026-11-29T07:55:24.391Z",
+   "inspect-ai": "2026-11-29T07:55:24.391Z",
+   "instantclips-instantclips": "2026-11-29T07:55:24.391Z",
+   "instavar-mcp-server": "2026-11-29T07:55:24.391Z",
+   "instilus-gpsr": "2026-11-29T07:55:24.391Z",
+   "instructor": "2026-11-29T07:55:24.391Z",
+   "interviewflowai-mcp": "2026-11-29T07:55:24.391Z",
+   "intodns-scanner": "2026-11-29T07:55:24.391Z",
+   "invompt-invompt": "2026-11-29T07:55:24.391Z",
+   "itsnum-num": "2026-11-29T07:55:24.391Z",
+   "jan": "2026-11-29T07:55:24.391Z",
+   "jaxon-dsail": "2026-11-29T07:55:24.391Z",
+   "jenriks-photo-archive": "2026-11-29T07:55:24.391Z",
+   "jetbrains-mcp": "2026-11-29T07:55:24.391Z",
+   "jina-reader": "2026-11-29T07:55:24.391Z",
+   "jittee-splitbill": "2026-11-29T07:55:24.391Z",
    "jiyumarketing-mcp-agency-mcp": "2026-10-14T08:05:15.418Z",
    "jobmojito-jobmojito": "2026-10-14T08:05:15.418Z",
    "jobsforaiagents-jobs": "2026-10-14T08:05:15.418Z",
