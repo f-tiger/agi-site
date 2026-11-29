@@ -83,7 +83,12 @@ export function botOf(ua) {
 const CANONICAL_MD = new Set(['/limits.md', '/pricing.md']);
 
 async function handleRequest(ctx) {
-  if(isAnalyticsPath(new URL(ctx.request.url).pathname))return protectAnalyticsResponse(await ctx.next(),ctx.request.method);
+  const reqURL = new URL(ctx.request.url);
+  if ((ctx.request.method === 'GET' || ctx.request.method === 'HEAD') && reqURL.hostname === 'www.baipiaoji.com' && !reqURL.pathname.startsWith('/api/')) {
+    reqURL.hostname = 'baipiaoji.com';
+    return Response.redirect(reqURL.toString(), 301);
+  }
+  if(isAnalyticsPath(reqURL.pathname))return protectAnalyticsResponse(await ctx.next(),ctx.request.method);
   // Pages resolves percent-encoded static filenames before serving them.
   // Apply account and Markdown mirror policies to that same resolved path.
   const privacyURL = new URL(ctx.request.url);

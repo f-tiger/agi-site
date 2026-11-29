@@ -304,8 +304,21 @@ const srcBucket = (host, self) => {
   return 'other';
 };
 
+const agiEventsIndexed = new WeakSet();
+function ensureAgiEventIndexes(db, ctx) {
+  if (!db || typeof db.prepare !== 'function' || agiEventsIndexed.has(db)) return;
+  agiEventsIndexed.add(db);
+  const p = Promise.resolve().then(() => db.prepare('CREATE INDEX IF NOT EXISTS idx_events_name_day ON events(name, day)').run()).catch(function () {});
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
+}
+
 const fleetWrappedWorker = {
   async fetch(request, env, ctx) {
+    const entryURL = new URL(request.url);
+    if ((request.method === 'GET' || request.method === 'HEAD') && entryURL.hostname === 'www.agiscorecard.com' && !entryURL.pathname.startsWith('/api/') && entryURL.pathname !== '/mcp') {
+      entryURL.hostname = 'agiscorecard.com';
+      return Response.redirect(entryURL.toString(), 301);
+    }
     const capitalRadarResponse=await capitalRadarRoute(request,env);if(capitalRadarResponse)return capitalRadarResponse;
     const jarvisResponse=await jarvisRoute(request,env,ctx);if(jarvisResponse)return jarvisResponse;
     const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return portfolioResponse;
@@ -315,8 +328,8 @@ const fleetWrappedWorker = {
     const communityResponse=await communityRoute(request,env);if(communityResponse)return communityResponse;
     const evidenceResponse=await evidenceFunnelRoute(request,env);if(evidenceResponse)return evidenceResponse;
     const memberResponse=await memberRoute(request,env,'agi');if(memberResponse)return memberResponse;
-    if(memberPage(new URL(request.url).pathname))return secureMemberPage(await env.ASSETS.fetch(request));
-    const url = new URL(request.url);
+    if(memberPage(entryURL.pathname))return secureMemberPage(await env.ASSETS.fetch(request));
+    const url = entryURL;
 
     // Preserve existing directory URLs while serving one canonical page per locale.
     if (request.method === 'GET' || request.method === 'HEAD') {
@@ -532,7 +545,7 @@ const fleetWrappedWorker = {
     // binding, so the fleet heartbeat needs no token (the repo's tokens lack D1 read).
     // Same host list as tools/fleet/ai_referrals.py; cached an hour at the edge.
     if (url.pathname === '/api/pulse' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'pulse', 3600, () => pulseResponse(env, url));
+      return aggregateCache(request, ctx, 'pulse', 3600, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return pulseResponse(env, url); });
     }
     if (url.pathname === '/api/video-growth' && request.method === 'GET') {
       return aggregateCache(request, ctx, 'video-growth', 3600, () => videoGrowth(env));
@@ -555,7 +568,7 @@ const fleetWrappedWorker = {
 
     // /api/trends 同样有服务端缓存:SunWatch、autopilot、部署自检与外部调用方(09-26 一天 53 次)共用一份结果。
     if (url.pathname === '/api/trends') {
-      return aggregateCache(request, ctx, 'trends', 1800, () => trendsResponse(env));
+      return aggregateCache(request, ctx, 'trends', 1800, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return trendsResponse(env); });
     }
 
     // Owner alert feed — the "major information only" channel (owner request 2026-08-16:
@@ -860,7 +873,10 @@ const fleetWrappedWorker = {
       let body;
       try { body = await request.json(); } catch (e) { return jsonRes({ ok: false, error: 'bad_request' }, 400, subCors); }
 
-      const email = String(body.e || '').trim().toLowerCase().slice(0, 120);
+      const rawEntry = String(body.e || '').trim();
+      const splitEntry = /^([^\s@]+@[^\s@.]+\.[^\s@]{2,})\s+([\s\S]+)$/.exec(rawEntry);
+      const email = (splitEntry ? splitEntry[1] : rawEntry).toLowerCase().slice(0, 120);
+      const scopeNote = cleanText(String(body.n || (splitEntry ? splitEntry[2] : '') || ''), 120);
       // Deliberately permissive but structural: enough to reject typos and junk without
       // rejecting valid addresses that a stricter pattern would wrongly refuse.
       if (!/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(email)) {
@@ -885,12 +901,18 @@ const fleetWrappedWorker = {
           src, med, camp, refHost(body.r), 'stored'
         ).run();
         stored = true;
+        if (scopeNote && ctx && typeof ctx.waitUntil === 'function') {
+          ctx.waitUntil(env.EVENTS.prepare(
+            'UPDATE subscribers SET sync_note=? WHERE email=?'
+          ).bind('scope: ' + scopeNote, email).run().catch(function () {}));
+        }
       } catch (e) { /* fall through — a storage failure must not swallow the signup */ }
 
       // Forward to beehiiv when credentials exist. Runs after the row is written, so a
       // beehiiv outage costs a sync, never the address.
       let synced = false;
       if (env.BEEHIIV_API_KEY && env.BEEHIIV_PUBLICATION_ID) {
+        const suffix = scopeNote ? ' | scope: ' + scopeNote : '';
         try {
           const r = await fetch(
             `https://api.beehiiv.com/v2/publications/${env.BEEHIIV_PUBLICATION_ID}/subscriptions`,
@@ -907,11 +929,11 @@ const fleetWrappedWorker = {
           synced = r.ok;
           ctx.waitUntil(env.EVENTS.prepare(
             'UPDATE subscribers SET status=?, synced_ts=?, sync_note=? WHERE email=?'
-          ).bind(r.ok ? 'synced' : 'sync_failed', Date.now(), 'http ' + r.status, email).run().catch(function () {}));
+          ).bind(r.ok ? 'synced' : 'sync_failed', Date.now(), 'http ' + r.status + suffix, email).run().catch(function () {}));
         } catch (e) {
           ctx.waitUntil(env.EVENTS.prepare(
             'UPDATE subscribers SET status=?, sync_note=? WHERE email=?'
-          ).bind('sync_failed', 'fetch_error', email).run().catch(function () {}));
+          ).bind('sync_failed', 'fetch_error' + suffix, email).run().catch(function () {}));
         }
       }
 
@@ -1144,6 +1166,7 @@ const SUBFORM = '<script>(function(){' +
       'var m=/location:\'([^\']+)\'/.exec(oc);if(m)loc=m[1];' +
       'var t=/label:\'([^\']+)\'/.exec(oc);if(t)topic=t[1];}catch(e){}' +
     'if(!topic){try{var pa=a.closest("[data-topic]");if(pa)topic=pa.getAttribute("data-topic");}catch(e){}}' +
+    'var isAudit=/audit/.test(loc)||/^audit/.test(topic||"");' +
     'var h=hook(loc,topic);' +
     'var w=document.createElement("div");' +
     'w.setAttribute("data-subform","1");' +
@@ -1154,24 +1177,31 @@ const SUBFORM = '<script>(function(){' +
     'sb.style.cssText="flex:1 1 100%;font-size:13px;opacity:.78;margin:-2px 0 2px";sb.innerHTML=h[1];' +
     'w.appendChild(hd);w.appendChild(sb);' +
     'var i=document.createElement("input");' +
-    'i.type="email";i.required=true;i.autocomplete="email";i.placeholder=ZH?"\\u4f60\\u7684\\u90ae\\u7bb1":"you@example.com";' +
+    'i.type=isAudit?"text":"email";i.inputMode="email";i.required=true;i.autocomplete="email";i.placeholder=ZH?"\\u4f60\\u7684\\u90ae\\u7bb1":"you@example.com";' +
     'i.setAttribute("aria-label","Email address");' +
     'i.style.cssText="flex:1 1 200px;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid currentColor;' +
       'background:transparent;color:inherit;font:inherit;font-size:14px;opacity:.95";' +
-    'var s=document.createElement("button");s.type="submit";s.textContent=ZH?"\\u8ba2\\u9605":"Subscribe";' +
+    'var nIn=null;' +
+    'if(isAudit){' +
+      'nIn=document.createElement("input");nIn.type="text";nIn.maxLength=120;' +
+      'nIn.placeholder=ZH?"\\u5ba1\\u8ba1\\u5bf9\\u8c61\\u6216\\u7ad9\\u70b9\\u7f51\\u5740\\uff08\\u53ef\\u9009\\uff09":"Subject or site URL (optional)";' +
+      'nIn.setAttribute("aria-label","Audit subject or site URL");' +
+      'nIn.style.cssText="flex:1 1 220px;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;opacity:.95";' +
+    '}' +
+    'var s=document.createElement("button");s.type="submit";s.textContent=isAudit?(ZH?"\\u63d0\\u4ea4\\u8be2\\u5355":"Request scope"):(ZH?"\\u8ba2\\u9605":"Subscribe");' +
     's.style.cssText="padding:9px 18px;border-radius:8px;border:0;background:#6350d9;color:#fff;' +
       'font:inherit;font-size:14px;font-weight:600;cursor:pointer";' +
     'var note=document.createElement("div");' +
     'note.style.cssText="flex:1 1 100%;font-size:11.5px;opacity:.7;margin-top:-2px";' +
     'note.textContent=ZH?"\\u53ea\\u8981\\u90ae\\u7bb1 \\u2014 \\u65e0\\u9700\\u6ce8\\u518c\\u3001\\u65e0\\u5bc6\\u7801\\uff0c\\u4efb\\u4e00\\u671f\\u90ae\\u4ef6\\u5747\\u53ef\\u9000\\u8ba2\\u3002":"Email only \\u2014 no account, no password. Unsubscribe from any issue.";' +
     'var f=document.createElement("form");f.style.cssText="display:contents";' +
-    'f.appendChild(i);f.appendChild(s);f.appendChild(note);w.appendChild(f);' +
+    'f.appendChild(i);if(nIn)f.appendChild(nIn);f.appendChild(s);f.appendChild(note);w.appendChild(f);' +
     'f.onsubmit=function(e){' +
       'e.preventDefault();' +
       'if(!i.value)return;' +
       's.disabled=true;s.textContent="\\u2026";ev("sub_submit",loc,topic);' +
       'fetch("/api/sub",{method:"POST",headers:{"content-type":"application/json"},' +
-        'body:JSON.stringify({e:i.value,l:loc,t:topic,p:location.pathname,u:location.search,' +
+        'body:JSON.stringify({e:i.value,n:nIn?nIn.value:null,l:loc,t:topic,p:location.pathname,u:location.search,' +
           'r:document.referrer||null,g:navigator.language||null})})' +
       '.then(function(r){return r.json();})' +
       '.then(function(d){' +

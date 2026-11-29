@@ -60,11 +60,14 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), {
   },
 });
 
+const CANONICAL_REACH_DAYS = [7, 14, 28, 30, 90];
 export function reachDays(url) {
-  let days = parseInt(new URL(url).searchParams.get('days') || '28', 10);
-  if (!Number.isFinite(days) || days < 7) days = 7;
-  if (days > 90) days = 90;
-  return days;
+  const raw = parseInt(new URL(url).searchParams.get('days') || '28', 10);
+  if (!Number.isFinite(raw)) return 28;
+  if (raw <= 7) return 7;
+  if (raw >= 90) return 90;
+  return CANONICAL_REACH_DAYS.reduce((best, cur) =>
+    Math.abs(cur - raw) < Math.abs(best - raw) ? cur : best, 28);
 }
 
 const reachCache = createReachCache({cachePath:`/__bpj-cache/reach/${REACH_CACHE_VERSION}.5`});
@@ -131,13 +134,15 @@ export async function computeReach(env, days) {
     const proofkitComplete = proofkitOrders?.reduce((counts,row)=>({
       pending:counts.pending+row.pending, expired:counts.expired+row.expired, paid:counts.paid+row.paid,
     }),{pending:0,expired:0,paid:0}) ?? null;
-    const commercial = await readCommercialTriggers(env.HITS, since);
-    const conversionStages = await readConversionStages(env.HITS, days, now);
-    const quoteSignals = await readQuoteSignals(env.HITS, since);
-    const homepageSignals = await readHomepageSignals(env.HITS, since, today);
-    const manjuSignals = await readManjuSignals(env.HITS, since);
-    const depthSignals = await readDepthSignals(env.HITS, since, today);
-    const aiSoloSignals = await readAiSoloSignals(env.HITS, since);
+    const [commercial, conversionStages, quoteSignals, homepageSignals, manjuSignals, depthSignals, aiSoloSignals] = await Promise.all([
+      readCommercialTriggers(env.HITS, since),
+      readConversionStages(env.HITS, days, now),
+      readQuoteSignals(env.HITS, since),
+      readHomepageSignals(env.HITS, since, today),
+      readManjuSignals(env.HITS, since),
+      readDepthSignals(env.HITS, since, today),
+      readAiSoloSignals(env.HITS, since),
+    ]);
     return json({
       ok: true,
       generated: new Date().toISOString(),

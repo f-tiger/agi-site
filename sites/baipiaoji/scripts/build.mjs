@@ -7632,6 +7632,7 @@ writeFileSync(join(dist, 'bpj.js'), SUB_JS_BODY + '\n');
 // CORS + 缓存策略：MCP/Agent 面早已 ACAO:*，它指向的静态数据文件此前没有——
 // 浏览器侧 agent 拿到链接却抓不动。thedollscout/_headers 的同一修法。
 cpSync(join(root, 'assets/_headers'), join(dist, '_headers'));
+writeFileSync(join(dist, '_redirects'), 'https://www.baipiaoji.com/* https://baipiaoji.com/:splat 301\n');
 cpSync(join(root, 'data/catalog-attribution.txt'), join(dist, 'catalog-attribution.txt'));
 // 自研分词器：脚本与词表原样发出去。词表是二进制常量，构建期不加工——
 // 加工就意味着可能改坏，而它正确与否是 scripts/tokenizer-test.mjs 用金标准锁住的。
