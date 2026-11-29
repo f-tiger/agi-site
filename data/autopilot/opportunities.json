@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-28",
- "radar_fetched": "2026-11-28",
+ "generated": "2026-11-29",
+ "radar_fetched": "2026-11-29",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -17,24 +17,9 @@
   "demand_confirmed": 0,
   "recurring": 0,
   "scout": 7,
-  "supplied": 1
+  "supplied": 0
  },
  "opportunities": [
-  {
-   "theme": "security for the small developer",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-11-26"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.65,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
   {
    "theme": "yc startup not paying for a take home what to do",
    "site": "",
@@ -45,7 +30,22 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.53,
+   "score": 2.79,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "security for the small developer",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-11-26"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.69,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -66,6 +66,21 @@
    "fleet_pages": []
   },
   {
+   "theme": "converter from 3d movie to normal movie",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "softwarerecs",
+   "days_seen": [
+    "2026-11-27"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.05,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
    "theme": "how do i give my hermes agents permanent memory institutional knowledge and inte",
    "site": "",
    "kind": "request-board",
@@ -76,6 +91,21 @@
    "state": "scout",
    "supplied": false,
    "score": 2.05,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "how to make three js support real time path tracing",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-11-22"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.02,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -93,46 +123,6 @@
    "score": 2.02,
    "demand": [],
    "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "converter from 3d movie to normal movie",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "softwarerecs",
-   "days_seen": [
-    "2026-11-27"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.0,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "how to make three js support real time path tracing",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-11-22"
-   ],
-   "state": "scout",
-   "supplied": true,
-   "score": 1.02,
-   "demand": [],
-   "supply": [
-    {
-     "title": "Show HN: I built an anonymous real time status generator for anything?",
-     "url": "https://statusmeter.web.app/",
-     "src": "hn_show",
-     "shared": [
-      "real",
-      "time"
-     ]
-    }
-   ],
    "fleet_pages": []
   }
  ]
