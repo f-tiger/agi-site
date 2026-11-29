@@ -7,7 +7,7 @@ AI 搜索层：给 ChatGPT/Perplexity/Claude 等一个免渲染、可直接解�
 """
 import os, re, html, datetime, sys, json
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_season import season_of
@@ -116,6 +116,32 @@ def meta(path):
             html.unescape(d.group(1)).strip() if d else "")
 
 
+def indexable(path):
+    page = Path(path)
+    return page.is_file() and not NOINDEX.search(page.read_text(encoding='utf-8'))
+
+
+def suppress_excluded_links(text):
+    """Keep archived pages addressable, without recommending them in the AI index."""
+    excluded = set()
+    for page in Path(ROOT).rglob('*.html'):
+        if not indexable(page):
+            route = '/' + page.relative_to(ROOT).as_posix()
+            excluded.update((route, route[:-5] + '.md'))
+            if route.endswith('/index.html'):
+                excluded.add(route[:-10])
+
+    def is_excluded(url):
+        parsed = urlsplit(html.unescape(url))
+        return parsed.hostname == urlsplit(BASE).hostname and unquote(parsed.path) in excluded
+
+    def strip_link(match):
+        return match[1] if is_excluded(match[2]) else match[0]
+
+    text = re.sub(r'\[([^\[\]\n]+)\]\((https?://[^\s)]+)\)', strip_link, text)
+    return URL_RE.sub(lambda m: '' if is_excluded(m[0].rstrip('.,;:')) else m[0], text)
+
+
 def pages(subdir):
     out = []
     d = os.path.join(ROOT, subdir)
@@ -123,7 +149,7 @@ def pages(subdir):
         return out
     for fn in sorted(os.listdir(d)):
         if fn.endswith(".html"):
-            if NOINDEX.search(Path(d, fn).read_text(encoding='utf-8')):
+            if not indexable(Path(d, fn)):
                 continue
             t, desc = meta(os.path.join(d, fn))
             out.append((f"{BASE}/{subdir}/{fn}", t, desc))
@@ -152,7 +178,7 @@ def main():
     lines = [
         "# EcoBack — Kühlen, Heizen & Energie sparen",
         "",
-        "> Unabhängiger deutschsprachiger Ratgeber (mit englischem Bereich) rund ums Raumklima",
+        "> Unabhängiger deutschsprachiger Ratgeber rund ums Raumklima",
         "> in Wohnungen ohne feste Installation — das ganze Jahr: Kühlen (tragbare Klimaanlagen,",
         "> Fensterabdichtung für Kippfenster/Dachfenster, Luftkühler, Ventilatoren), Luftqualität",
         "> (Luftentfeuchter, Schimmel, Taupunkt, Luftreiniger), Heizen (Infrarotheizung, Heizlüfter,",
@@ -162,8 +188,7 @@ def main():
         "",
         f"{SEASON_FOCUS[season]}",
         "",
-        "Sprachen: Deutsch (/guide/), Englisch (/en/guide/), Französisch (/fr/), Spanisch (/es/), Italienisch (/it/guide/).",
-        f"Volltext aller Ratgeber: {BASE}/llms-full.txt",
+        f"Volltext der für die Suche freigegebenen Ratgeber: {BASE}/llms-full.txt",
         "",
         "## Interaktive Tools & Widgets",
         "",
@@ -213,33 +238,34 @@ def main():
     fr = pages("fr")
     es = pages("es")
     kat = pages("kategorie")
-    lines += ["## EU product evidence checks / 欧盟产品证据检查", ""]
-    for subdir in ("en/agents", "zh/agents"):
-        for url, t, d in pages(subdir):
-            if "cbam-supplier-data" in url or "eudr-geolocation-evidence" in url:
-                lines.append(f"- [{t}]({url}): {d}")
-    lines += ["", "These checks prepare local supplier questions. They do not verify evidence or submit official declarations. Paid evidence-service checkout is not available.", ""]
+    checks = [(url, t, d) for subdir in ("en/agents", "zh/agents")
+              for url, t, d in pages(subdir)
+              if 'cbam-supplier-data' in url or 'eudr-geolocation-evidence' in url]
+    if checks:
+        lines += ["## EU product evidence checks / 欧盟产品证据检查", ""]
+        lines += [f"- [{t}]({url}): {d}" for url, t, d in checks]
+        lines += ["", "These checks prepare local supplier questions. They do not verify evidence or submit official declarations. Paid evidence-service checkout is not available.", ""]
     lines.append("## Ratgeber (Deutsch)")
     lines.append("")
     for url, t, d in de:
         lines.append(f"- [{t}]({url}): {d}")
-    lines += ["", "## Guides (English)", ""]
-    for url, t, d in en:
-        lines.append(f"- [{t}]({url}): {d}")
+    if en:
+        lines += ["", "## Guides (English)", ""]
+        lines += [f"- [{t}]({url}): {d}" for url, t, d in en]
     catalog = os.path.join(ROOT, 'produkte.html')
-    if os.path.isfile(catalog):
+    if indexable(catalog):
         title, description = meta(catalog)
         lines += ['', '## Produkte und passende Auswahlhilfen (Deutschland)', '',
                   f'- [{title}]({BASE}/produkte.html): {description}',
                   f'  Commerce-free facts, examples and exact sources: {BASE}/produkte.md']
     care = os.path.join(ROOT, 'ersatzfilter.html')
-    if os.path.isfile(care):
+    if indexable(care):
         title, description = meta(care)
         lines += ['', '## Ersatzfilter und lokale Pflege (Deutschland)', '',
                   f'- [{title}]({BASE}/ersatzfilter.html): {description}',
                   f'  Commerce-free manufacturer evidence: {BASE}/ersatzfilter.md']
     finder = os.path.join(ROOT, "en", "filter-finder.html")
-    if os.path.isfile(finder):
+    if indexable(finder):
         title, description = meta(finder)
         lines += ["", "## US air purifier replacement filters", "",
                   f"- [{title}]({BASE}/en/filter-finder.html): {description}",
@@ -257,9 +283,10 @@ def main():
         for url, t, d in es:
             lines.append(f"- [{t}]({url}): {d}")
     for sub, label in (("nl", "Wonen in Nederland"), ("au", "Australian home comfort")):
-        lines += ["", "## " + label, ""]
-        for url, t, d in pages(sub):
-            lines.append(f"- [{t}]({url}): {d}")
+        rows = pages(sub)
+        if rows:
+            lines += ["", "## " + label, ""]
+            lines += [f"- [{t}]({url}): {d}" for url, t, d in rows]
     lines += ["", f"- [Wohnen in Deutschland]({BASE}/wohnen.html): Messen, Wäsche und Wärme — lokale Kauf-Checklisten.", ""]
     lines += ["", "## Kategorien", ""]
     for url, t, d in kat:
@@ -275,26 +302,29 @@ def main():
     ]
     from build_household import PAGES
     from build_family_workshop import DATA as FAMILY
-    lines += ["## Pool, Garten und kleine Reparaturen", ""]
-    for t in FAMILY.values():
-        lines.append(f"- [{t['title']}]({BASE}/{t['path']}): {t['desc']}")
+    family = [t for t in FAMILY.values() if indexable(Path(ROOT, t['path']))]
+    if family:
+        lines += ["## Pool, Garten und kleine Reparaturen", ""]
+        lines += [f"- [{t['title']}]({BASE}/{t['path']}): {t['desc']}" for t in family]
     lines += ["", "## Haushaltswerkstatt", ""]
     for slug, (title, desc) in PAGES.items():
-        lines.append(f"- [{title}]({BASE}/{slug}.html): {desc}")
+        if indexable(Path(ROOT, slug + ".html")):
+            lines.append(f"- [{title}]({BASE}/{slug}.html): {desc}")
     lines.append("")
     energy = json.load(open(os.path.join(ROOT, "..", "data", "energy-workbench.json"), encoding="utf-8"))
-    lines += ["## European electricity tariff workbench", ""]
-    for t in energy.values():
-        lines.append(f"- [{t['title']}]({BASE}/{t['path']}): {t['meta']}")
+    workbenches = [t for t in energy.values() if indexable(Path(ROOT, t['path']))]
+    if workbenches:
+        lines += ["## Stromtarif-Werkstatt", ""]
+        lines += [f"- [{t['title']}]({BASE}/{t['path']}): {t['meta']}" for t in workbenches]
     lines.append("")
     out = os.path.join(ROOT, "llms.txt")
-    open(out, "w", encoding="utf-8").write("\n".join(lines))
+    open(out, "w", encoding="utf-8").write(suppress_excluded_links("\n".join(lines)))
     print(f"llms.txt: {len(de)} DE + {len(en)} EN + {len(it)} IT guides, {len(kat)} categories")
 
     # ---- llms-full.txt: full readable text of every guide, one fetch for LLMs ----
-    full = ["# EcoBack — Volltext aller Ratgeber (llms-full.txt)",
+    full = ["# EcoBack — Volltext der für die Suche freigegebenen Ratgeber (llms-full.txt)",
             "",
-            "> Vollständiger Text aller EcoBack-Ratgeber für KI-Assistenten. Quelle und",
+            "> Vollständiger Text der für die Suche freigegebenen EcoBack-Ratgeber für KI-Assistenten. Quelle und",
             "> zitierfähige URL steht über jedem Abschnitt. Stand: siehe sitemap.xml.",
             ""]
     n = 0
@@ -310,16 +340,17 @@ def main():
             n += 1
     for lang in ("de", "en", "it"):
         t = energy[lang]
-        full += [body_text(os.path.join(ROOT, t["path"])).rstrip(), "", "---", ""]
-        n += 1
-    if os.path.isfile(catalog):
+        if indexable(Path(ROOT, t["path"])):
+            full += [body_text(os.path.join(ROOT, t["path"])).rstrip(), "", "---", ""]
+            n += 1
+    if indexable(catalog):
         full += [body_text(catalog).rstrip(), '', '---', '']
         n += 1
-    if os.path.isfile(finder):
+    if indexable(finder):
         title, _ = meta(finder)
         full += [body_text(finder).rstrip(), "", "---", ""]
         n += 1
-    open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(full))
+    open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write(suppress_excluded_links("\n".join(full)))
     size = os.path.getsize(os.path.join(ROOT, "llms-full.txt"))
     print(f"llms-full.txt: {n} pages, {size//1024} KB")
 
