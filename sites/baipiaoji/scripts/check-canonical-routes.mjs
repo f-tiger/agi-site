@@ -34,7 +34,7 @@ for (const prefix of ['', '/en']) {
  assert.ok(!sitemap.includes(`<loc>${mirror}</loc>`), `${mirror} excluded from the HTML sitemap`);
 
  const head = html.split('</head>', 1)[0];
- for (const [lang, url] of [['zh-Hans', `${origin}/`], ['en', `${origin}/en/`], ['x-default', `${origin}/`]]) {
+ for (const [lang, url] of [['zh-CN', `${origin}/`], ['en', `${origin}/en/`], ['x-default', `${origin}/`]]) {
   assert.ok(head.includes(`<link rel="alternate" hreflang="${lang}" href="${url}">`), `${canonical} ${lang} alternate`);
  }
  const mirrors = [...head.matchAll(/<link rel="alternate" type="text\/markdown" href="([^"]+)">/g)].map(([,url]) => url);

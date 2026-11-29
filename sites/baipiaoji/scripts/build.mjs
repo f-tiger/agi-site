@@ -70,12 +70,6 @@ const SERVER_JSON = JSON.parse(readFileSync(join(root, 'server.json'), 'utf8'));
 const TRADE_MCP_MANIFEST = JSON.parse(readFileSync(join(root, 'trade-mcp/server.json'), 'utf8'));
 const TRADE_TOOL_COUNT = tradeGroups.reduce((count, group) => count + group.tools.length, 0);
 const AGENT_N = AGENT_WATCH.agents.length;
-// The rail is on every one of the ~1 600 pages. An exact count there means each daily admission
-// rewrites every page, refreshes every lastmod and resubmits the whole site to IndexNow — the
-// discovery-noise shape the fleet rule of 2026-09-22 forbids. So the rail shows a floor ("900+")
-// that only moves when the directory crosses a hundred; the exact figure stays on the hub,
-// the homepage, mcp.html and llms.txt, which change anyway.
-const AGENT_N_FLOOR = AGENT_N >= 100 ? `${Math.floor(AGENT_N / 100) * 100}+` : String(AGENT_N);
 const AGENT_CURATED_N = AGENT_WATCH.agents.filter((a) => a.origin !== 'mcp-registry').length;
 // 拒绝清单：查不到官方来源、因此不写数字的工具。之前只有 /no-official-source.html 一处在用，
 // 但流量落在分类页——「这一格为什么空着」得在读者看清单的地方说，不能藏在另一个页面。
@@ -301,7 +295,7 @@ const pub = (u) => (/\/404\.html$/.test(u) ? u : u.replace(/\/index\.html$/, '/'
 const pubText = (s) => s.replace(/(https?:\/\/[^\s)\]"'<>]*baipiaoji\.com\/[^\s)\]"'<>]+)\.html\b/g, '$1');
 
 const hreflang = (path) => (path.startsWith('/travel') && !hasEnTravel(path) ? LOCALES.filter((l) => l.code === 'zh') : LOCALES)
-  .map((l) => `<link rel="alternate" hreflang="${l.code === 'zh' ? 'zh-Hans' : l.code}" href="${site.base_url}${l.dir}${pub(path)}">`)
+  .map((l) => `<link rel="alternate" hreflang="${l.code === 'zh' ? 'zh-CN' : l.code}" href="${site.base_url}${l.dir}${pub(path)}">`)
   .concat(`<link rel="alternate" hreflang="x-default" href="${site.base_url}${pub(path)}">`)
   .join('\n');
 
@@ -422,24 +416,6 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-claim]') : null;
   if (a) window.bpjEv('claim', ('/claim/from-tool/' + a.dataset.claim).slice(0, 200));
 });
-// 首页区块级点击（2026-09-22）。首页是全站第一页（243 pv/28d），此前没有一个区块知道自己被点过几次，
-// 「把某个区块换成 agents 面」这个问题在 D1 里根本答不了。只在 / 与 /en/ 上挂；
-// 路径 = /home/<区块 id>/<站内目标路径 | /ext/<外域>>；区块 id 取最近的 data-home-block、section id、hero/nav/footer。
-if ((location.pathname === '/' || location.pathname === '/en/' || location.pathname === '/en') && !navigator.webdriver && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
-  var HOME_BLOCKS=${JSON.stringify(HOME_BLOCKS)}, HOME_DESTINATIONS=${JSON.stringify(HOME_DESTINATIONS)};
-  var parseHomepageClick=${parseHomepageClick.toString()};
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
-    var sec = a.closest('[data-home-block]') || a.closest('.bpj-site-header,.bpj-footer') || a.closest('section[id],header.hero,nav,footer');
-    var id = sec ? (sec.getAttribute('data-home-block') || (sec.classList.contains('bpj-site-header') ? 'site-header' : sec.classList.contains('bpj-footer') ? 'site-footer' : '') || sec.id || sec.tagName.toLowerCase()) : 'other';
-    var t = '/ext';
-    try { var u = new URL(a.getAttribute('href'), location.href); t = (u.hostname === location.hostname) ? (u.pathname + (u.hash === '#directory' ? 'directory' : '')) : '/ext/' + u.hostname; } catch (err) {}
-    window.bpjEv('home', ('/home/' + id + t).slice(0, 200));
-    var action = parseHomepageClick('/home/' + id + t);
-    if (action) window.dispatchEvent(new CustomEvent('fleet:business', {detail:{name:'home:' + action.block + ':' + action.destination}}));
-  });
-}
 </script>`
   : '';
 
@@ -613,7 +589,7 @@ const railOf = () => `<aside class="rail">
     <a href="${BASE}/#dirs"><b>${LOCALE.code === 'zh' ? '两个主攻方向' : 'Two directions'}</b><span>2</span></a>
     <a data-ai-solo-nav href="${BASE}/ai-solo/"><b>${LOCALE.code==='zh'?'AI Solo 商业化':'AI Solo business'}</b><span>AI</span></a>
     <a href="${BASE}/github-tools/"><b>GitHub ${LOCALE.code==='zh'?'精品项目':'projects'}</b><span>AI</span></a>
-    <a href="${BASE}/agents/"><b>${LOCALE.code === 'zh' ? 'Agent 与 MCP 目录' : 'Agents & MCP'}</b><span>${AGENT_N_FLOOR}</span></a>
+    <a href="${BASE}/agents/"><b>${LOCALE.code === 'zh' ? 'Agent 与 MCP 目录' : 'Agents & MCP'}</b><span>${AGENT_N}</span></a>
     <a href="${BASE}/money/"><b>${UI('money_nav', '赚钱作业')}</b><span>${hustles.length}</span></a>
     <a href="${BASE}/earn/"><b>${LOCALE.code === 'zh' ? '赚钱作业包' : 'Earning packs'}</b><span>${hustles.length}</span></a>
     <a href="${BASE}/#plans"><b>${UI('plans_title', '免费方案')}</b><span>${solutions.length}</span></a>
@@ -717,6 +693,25 @@ const watchBtnOf = (slug) => {
 // 关注/订阅漏斗脚本：与语言无关（运行时读 <html lang>），此前作为 18.8 KB 的内联块
 // 逐字重复在 1,545 页里（占整站 HTML 字节的 42%），改为一份可缓存的 /bpj.js。
 const SUB_JS_BODY = `(function(){
+// 首页区块级点击（2026-09-22）。首页是全站第一页（243 pv/28d），此前没有一个区块知道自己被点过几次，
+// 「把某个区块换成 agents 面」这个问题在 D1 里根本答不了。只在 / 与 /en/ 上挂；
+// 路径 = /home/<区块 id>/<站内目标路径 | /ext/<外域>>；区块 id 取最近的 data-home-block、section id、hero/nav/footer。
+if (window.bpjEv && (location.pathname === '/' || location.pathname === '/en/' || location.pathname === '/en') && !navigator.webdriver && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+  var HOME_BLOCKS=${JSON.stringify(HOME_BLOCKS)}, HOME_DESTINATIONS=${JSON.stringify(HOME_DESTINATIONS)};
+  var parseHomepageClick=${parseHomepageClick.toString()};
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var sec = a.closest('[data-home-block]') || a.closest('.bpj-site-header,.bpj-footer') || a.closest('section[id],header.hero,nav,footer');
+    var id = sec ? (sec.getAttribute('data-home-block') || (sec.classList.contains('bpj-site-header') ? 'site-header' : sec.classList.contains('bpj-footer') ? 'site-footer' : '') || sec.id || sec.tagName.toLowerCase()) : 'other';
+    var t = '/ext';
+    try { var u = new URL(a.getAttribute('href'), location.href); t = (u.hostname === location.hostname) ? (u.pathname + (u.hash === '#directory' ? 'directory' : '')) : '/ext/' + u.hostname; } catch (err) {}
+    window.bpjEv('home', ('/home/' + id + t).slice(0, 200));
+    var action = parseHomepageClick('/home/' + id + t);
+    if (action) window.dispatchEvent(new CustomEvent('fleet:business', {detail:{name:'home:' + action.block + ':' + action.destination}}));
+  });
+}
+
   var KEY='bpj_watch';
   function read(){if(window.bpjAccount&&window.bpjAccount.state.user)return window.bpjAccount.state.favorites;try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function write(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,40)))}catch(e){}}
@@ -3216,7 +3211,7 @@ for (const L of LOCALES) {
   }
 
 
-  const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf);
+  const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf, AGENT_N);
   const evidenceDates = RAW_TOOLS.map(tool => tool.limits?.checked).filter(Boolean).sort();
   writeFileSync(join(outDir, 'index.md'), homepageMarkdown(home));
   writeFileSync(join(outDir, 'index.html'), layout({
@@ -3226,7 +3221,7 @@ for (const L of LOCALES) {
     homepage: true,
     mediaAlternates: [{type: 'text/markdown', href: home.canonical + 'index.md'}],
     body: renderHomepage({
-      model: home, esc, search: gsOf(),
+      model: home, featured: tools.filter(t => t.limits?.source && t.limits?.checked), esc, search: gsOf(),
       limitCheck: limitCheckEntry(LOCALE.code, BASE), account: subscribeOf('/'),
     }),
     schema: [
@@ -8310,8 +8305,13 @@ console.log(`✅ 构建完成：${LOCALES.length} 种语言 × (首页 + 赚钱�
     const file=join(dir,entry.name);
     if(entry.isDirectory()) alignDiscovery(file);
     else if(/\.(?:html|json|xml|txt|md|js)$/.test(entry.name)) {
-      const before=readFileSync(file,'utf8'),after=canonicalUrls(before);
+      const before=readFileSync(file,'utf8');
+      const aligned=canonicalUrls(before);
+      const after=entry.name.endsWith('.html') ? aligned.replace(/hreflang="zh-Hans"/g,'hreflang="zh-CN"') : aligned;
       if(after!==before) writeFileSync(file,after);
     }
   }
 })(dist);
+
+// Reject the final on-disk artifact before packaging or deployment.
+await import('./verify.mjs');

@@ -2,7 +2,7 @@ import {SUITE_CATEGORIES,SUITE_TOOLS,suitePath} from '../lib/ai-suite/registry.m
 import {aiSuiteFeaturedCss, renderAiFeatured} from './ai-suite-featured.mjs';
 import {TRADE_PATH,tradeTitle} from './trade-pages.mjs';
 
-const script = '<script type="module" src="/studio-assets/ai-suite-directory.mjs?v=3"></script>';
+const script = '<script type="module" src="/studio-assets/ai-suite-directory.mjs?v=4"></script>';
 
 export const suiteCount = SUITE_TOOLS.length;
 export const categoryPath = group => '/studio/ai/categories/'+group.id;
@@ -77,8 +77,8 @@ export function renderAiIndex({BASE,lang,esc,home=false,category}) {
         <button type="button" class="suite-directory-button" data-suite-clear hidden>${t('清除筛选','Clear filters')}</button>
       </div>
     </div>
-    <p class="suite-search-empty" data-suite-empty hidden>${t('找不到匹配的工具。试试更短的关键词，或选择全部分类。','No tools match. Try a shorter search or choose all categories.')}</p>
-    ${home?`<p class="suite-search-empty" data-suite-unavailable hidden>${t('当前无法载入搜索。','Search is temporarily unavailable.')} <a href="${BASE}/studio/ai/">${t('打开完整工具目录','Open the full directory')}</a></p>`:''}
+    <p class="suite-search-empty" data-suite-empty hidden></p>
+    ${home?`<p class="suite-search-empty" data-suite-unavailable hidden><span data-suite-error-message></span> <a href="${BASE}/studio/ai/">${t('打开完整工具目录','Open the full directory')}</a></p>`:''}
     <div data-suite-results id="suite-search-results" class="suite-search-results" hidden>
       <ul aria-label="${t('搜索结果','Search results')}" data-suite-result-list></ul>
       <button type="button" class="suite-directory-button" data-suite-more hidden>${t('显示更多工具','Show more tools')}</button>

@@ -175,13 +175,14 @@ ${quoteCase?`      ${quoteCase.html}\n`:''}      ${guidance.note?`<aside class="
       </div>
       ${related.length?`<nav class="suite-related" aria-label="${t('相关工具','Related tools')}"><h2>${t('相关工具','Related tools')}</h2><ul>${related.map(item=>`<li><a href="${BASE}${suitePath(item)}">${esc(item.title[lang])}</a></li>`).join('')}</ul></nav>`:''}
     </main>${quote?quoteScript:script}`;
-    const options={title:title+' · BPJ',description,path,body,wide:true,schema:[schema,breadcrumbs]};
+    const indexable = !['planning','measurement','tables','operations'].includes(tool.category);
+    const options={noindex: !indexable,title:title+' · BPJ',description,path,body,wide:true,schema:[schema,breadcrumbs]};
     if(quoteCase) {
       options.mediaAlternates=[{type:'text/markdown',href:quoteCase.mirror}];
       write(path.slice(1)+'.md',quoteCase.markdown);
     }
     write('studio/ai/'+tool.id+'.html',layout(options));
-    pushPage(BASE+path+'.html','0.7');
+    if (indexable) pushPage(BASE+path+'.html','0.7');
   }
   write(searchIndexPath.slice(1),JSON.stringify(aiSuiteSearchIndex(lang,BASE)));
   return SUITE_TOOLS.map(tool=>({

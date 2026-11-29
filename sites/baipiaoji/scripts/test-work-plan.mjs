@@ -199,7 +199,7 @@ if (process.argv.includes('--dist')) {
     // 模板字符串会吞掉单个反斜杠：`\d` 变成 `d`，正则照样能解析，只是永远不匹配（09-24 第二轮在浏览器里抓到过一次）
     ck(!code || !/[^\\]d\{\d\}/.test(code[0]), `${p}: a regex in the planner script lost its backslash (\\d became d)`);
     ck(s.includes(`PID="${PRODUCT_ID}"`) || s.includes(`PID=${JSON.stringify(PRODUCT_ID)}`), `${p}: save product id missing`);
-    ck(s.includes('hreflang="en" href="https://baipiaoji.com/en/work-plan"') && s.includes('hreflang="zh-Hans" href="https://baipiaoji.com/work-plan"'), `${p}: zh/en hreflang pair missing`);
+    ck(s.includes('hreflang="en" href="https://baipiaoji.com/en/work-plan"') && s.includes('hreflang="zh-CN" href="https://baipiaoji.com/work-plan"'), `${p}: zh/en hreflang pair missing`);
     ck(!/\/solutions\/free-/.test(s), `${p}: links to /solutions/<plan> — plan pages live under /plans/`);
     ck(zh || !/[一-鿿]{4,}/.test(s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<a [^>]*>[^<]*<\/a>/g, '')), `${p}: English page carries Chinese prose outside tool names`);
   }

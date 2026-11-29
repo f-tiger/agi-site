@@ -12,7 +12,7 @@ const marked=(name,html)=>`<!-- bpj-experience:${name}:start -->${html}<!-- bpj-
 const stripOwned=html=>html.replace(/<!-- bpj-experience:([a-z]+):start -->[\s\S]*?<!-- bpj-experience:\1:end -->/g,'');
 
 function adapt(input){
-  let html=stripOwned(input);
+  let html=stripOwned(input).replace(/hreflang="zh-Hans"/g,'hreflang="zh-CN"');
   const bodyTag=html.match(/<body\b[^>]*>/i)?.[0]||'';
   const member=attr(bodyTag,'data-member-site')==='bpj',workbench=attr(bodyTag,'data-site')==='bpj';
   if(!member&&!workbench)return null;

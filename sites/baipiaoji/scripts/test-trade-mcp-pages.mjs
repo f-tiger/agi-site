@@ -17,7 +17,7 @@ test('bilingual MCP docs, examples and credential-free public config are publish
     const guide = JSON.parse(read(publicPath+'guide.json'));
     const config = JSON.parse(read(publicPath+'config.json'));
     assert(docs.includes(`<link rel="canonical" href="${canonical}">`));
-    assert(docs.includes(`<link rel="alternate" hreflang="zh-Hans" href="${origin+tradeMcpPath}">`));
+    assert(docs.includes(`<link rel="alternate" hreflang="zh-CN" href="${origin+tradeMcpPath}">`));
     assert(docs.includes(`<link rel="alternate" hreflang="en" href="${origin+'/en'+tradeMcpPath}">`));
     assert(docs.includes(`<link rel="alternate" type="text/markdown" href="${canonical}index.md">`));
     assert(docs.includes(`<link rel="alternate" type="application/json" href="${canonical}guide.json">`));

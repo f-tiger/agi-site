@@ -8,12 +8,12 @@ const originalDate = process.env.VERIFY_DATE;
 const root=mkdtempSync(join(tmpdir(),'bpj-link-health-'));
 try {
  mkdirSync(join(root,'scripts'));mkdirSync(join(root,'data'));
- copyFileSync(new URL('./verify.mjs',import.meta.url),join(root,'scripts/verify.mjs'));
+ copyFileSync(new URL('./verify-link-health.mjs',import.meta.url),join(root,'scripts/verify-link-health.mjs'));
  const samples=[200,204,403,404,429,500,0].map(status=>({slug:String(status),url:'https://example.test/'+status,last_verified:'2026-09-01'}));
  writeFileSync(join(root,'data/tools.json'),JSON.stringify(samples));
  globalThis.fetch=async url=>{const status=Number(new URL(url).pathname.slice(1));if(!status)throw new Error('network unavailable');return new Response(null,{status});};
  process.env.VERIFY_DATE='2026-10-02';
- await import(pathToFileURL(join(root,'scripts/verify.mjs')).href);
+ await import(pathToFileURL(join(root,'scripts/verify-link-health.mjs')).href);
  const updated=JSON.parse(readFileSync(join(root,'data/tools.json')));
  const health=JSON.parse(readFileSync(join(root,'data/health.json')));
  assert.equal(health.results.length,samples.length);

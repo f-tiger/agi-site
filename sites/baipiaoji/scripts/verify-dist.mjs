@@ -175,11 +175,11 @@ for (const p of pages) {
 
 // ── 第十道门：hreflang（2026-08-17 审计加，方法论：seo-hreflang 技能）──
 // 起因：en 覆盖与 zh 原始数据不同步时（ante 只有 en limits；gptzero 中文 quota 低于
-// 40 字符阈值而英文达标），英文侧生成了中文侧不存在的页，其 zh-Hans / x-default
+// 40 字符阈值而英文达标），英文侧生成了中文侧不存在的页，其 zh-CN / x-default
 // alternate 与语言切换链接全部指向 404；另外 404.html（noindex、单语）也在声明
 // 不存在的 /en/404.html。生成侧已改为「资格以中文原始数据判 + noindex 不出 hreflang」，
 // 这里对产物再验一遍，防回归：
-//   ① 语言码只允许 zh-Hans / en / x-default（zh 裸码或 zh-CN 都算错——简体页按规范用 zh-Hans）
+//   ① 语言码只允许 zh-CN / en / x-default（zh 裸码或 zh-Hans 都算错——简体页按规范用 zh-CN）
 //   ② 每组恰好 1 个 x-default；自引用 href 必须逐字等于该页 canonical
 //   ③ 每个 alternate 都必须解析到 dist 里真实存在的文件（不许声明不存在的语言版本）
 //   ④ 双向回链：A 声明 B，B 必须声明 A（缺回链整组 hreflang 作废）
@@ -206,7 +206,7 @@ let hreflangErr = 0;
   }
   for (const [p, { canon, tags }] of sets) {
     for (const { lang } of tags) {
-      if (!(p.endsWith('/members.html') ? ['zh-Hans','en','de','it','x-default'] : ['zh-Hans','en','x-default']).includes(lang)) { console.log(`HREFLANG 非法语言码 ${lang}：${p}`); hreflangErr++; }
+      if (!(p.endsWith('/members.html') ? ['zh-CN','en','de','it','x-default'] : ['zh-CN','en','x-default']).includes(lang)) { console.log(`HREFLANG 非法语言码 ${lang}：${p}`); hreflangErr++; }
     }
     if (tags.filter((t) => t.lang === 'x-default').length !== 1) { console.log(`HREFLANG x-default 数量≠1：${p}`); hreflangErr++; }
     if (canon && !tags.some((t) => t.href === canon)) { console.log(`HREFLANG 缺自引用（无 alternate 等于 canonical）：${p}`); hreflangErr++; }

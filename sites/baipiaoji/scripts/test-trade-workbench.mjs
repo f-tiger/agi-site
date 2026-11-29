@@ -38,7 +38,7 @@ function inspectPage(html,prefix,tool) {
   const url = host+prefix+path;
   const quoteLink = `href="${host+prefix+TRADE_QUOTE_PATH}" data-bpj-next`;
   assert(html.includes('rel="canonical" href="'+url+'"'),prefix+path+' canonical');
-  assert(html.includes(`hreflang="zh-Hans" href="${host+path}"`),prefix+path+' Chinese alternate');
+  assert(html.includes(`hreflang="zh-CN" href="${host+path}"`),prefix+path+' Chinese alternate');
   assert(html.includes(`hreflang="en" href="${host+'/en'+path}"`),prefix+path+' English alternate');
   assert(!html.includes('name="robots" content="noindex'),prefix+path+' discovery');
   assert(html.includes(`href="${host+prefix+base}mcp/"`),prefix+path+' MCP connection docs');

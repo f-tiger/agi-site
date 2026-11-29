@@ -136,7 +136,10 @@ function initDirectory(index) {
       if(request!==generation) return;
       counter.textContent='';
       browse.hidden=false;
-      if(unavailable) unavailable.hidden=false;
+      if(unavailable) {
+        unavailable.querySelector('[data-suite-error-message]').textContent=t('当前无法载入搜索。','Search is temporarily unavailable.');
+        unavailable.hidden=false;
+      }
       return;
     }
     if(request!==generation) return;
@@ -150,6 +153,7 @@ function initDirectory(index) {
     } else {
       matches=scoped;
     }
+    if(!matches.length) empty.textContent=t('找不到匹配的工具。试试更短的关键词。','No tools match. Try a shorter search.');
     empty.hidden=matches.length>0;
     results.hidden=matches.length===0;
     if(matches.length) showMore();

@@ -1,7 +1,7 @@
 const categoryOrder = ['chat', 'coding', 'image', 'video', 'office', 'writing'];
 const categoryMarks = {chat: 'Aa', coding: '</>', image: '▧', video: '▶', office: '▤', writing: '✎'};
 
-export function homepageModel(lang, base, categories, guidance, countOf) {
+export function homepageModel(lang, base, categories, guidance, countOf, agentCount) {
   const zh = lang === 'zh';
   const t = (cn, en) => zh ? cn : en;
   const links = rows => rows.map(([path, name, description, mark, block, id]) => ({
@@ -23,7 +23,7 @@ export function homepageModel(lang, base, categories, guidance, countOf) {
       'Find tools by task and compare free allowances, usage limits, and commercial-use terms. Verified records include an official source and check date.'),
     examples: links([
       ['/tools/chatgpt', 'ChatGPT'],
-      ['/tools/kimi', 'Kimi'],
+      ['/studio/ai/ai-eval-export-pair', t('对比 AI 评测', 'Compare AI evaluations')],
     ]),
     evidenceTitle: t('先核对，再选工具', 'Check before you choose'),
     evidenceIntro: t('看看免费档能用多少、用完会怎样、产出能不能商用。',
@@ -54,7 +54,7 @@ export function homepageModel(lang, base, categories, guidance, countOf) {
         : {href: base + '/ai-video/', name: 'AI films and shorts', description: 'Discover films and short videos with links to their sources.', block: 'video'},
       ...links([
         ['/github-tools/', t('GitHub 项目', 'GitHub projects'), t('按任务找开源项目和上手指南。', 'Find open-source projects and setup guides by task.'), '', 'github-tools', 'github-tools'],
-        ['/agents/', t('Agent 与 MCP', 'Agents and MCP'), t('查智能体、MCP 服务和接入要求。', 'Find agents, MCP servers, and setup requirements.'), '', 'agents', 'agents'],
+        ['/agents/', t('Agent 与 MCP', 'Agents and MCP'), t(`查 ${agentCount} 条智能体与 MCP 服务记录。`, `Explore ${agentCount} agent and MCP records.`), '', 'agents', 'agents'],
         ['/studio/ai/', t('AI 工作工具', 'AI workflow tools'), t('处理数据、文档和业务任务。', 'Work with data, documents, and business workflows.'), '', 'ai-tools', 'ai-tools'],
         ['/studio/trade-tools/', t('外贸工作台', 'Export workbench'), t('核报价、核单证、算结汇。', 'Review quotes and documents, and estimate currency proceeds.')],
         ['/ai-solo/', t('AI Solo 商业案例', 'AI Solo business cases'), t('查看创业案例与可复用的工作流。', 'Explore business cases and reusable workflows.'), '', 'ai-solo', 'ai-solo'],
@@ -74,7 +74,7 @@ export function homepageModel(lang, base, categories, guidance, countOf) {
   };
 }
 
-export function renderHomepage({model, esc, search, limitCheck, account}) {
+export function renderHomepage({model, featured = [], esc, search, limitCheck, account}) {
   const {zh, canonical} = model;
   const t = (cn, en) => zh ? cn : en;
   const arrow = '<span class="home-arrow" aria-hidden="true">›</span>';
@@ -117,6 +117,12 @@ export function renderHomepage({model, esc, search, limitCheck, account}) {
     <nav class="home-more" aria-label="${t('更多工具分类', 'More tool categories')}">
       ${model.moreCategories.map(({id, href, name}) => `<a id="${esc(id)}" href="${url(href)}">${esc(name)}</a>`).join('')}
     </nav>
+    ${zh ? [...model.categories, ...model.moreCategories].map(({id, name}) => {
+      const picks = featured.filter(tool => tool.category === id).slice(0, 6);
+      if (!picks.length) return '';
+      return `<details><summary>${esc(name)}精选</summary>${picks.map(tool =>
+        `<a href="/tools/${esc(tool.slug)}">${esc(tool.name)}</a>`).join(' · ')}</details>`;
+    }).join('') : ''}
   </section>
   <section class="home-section" id="studio" data-home-block="featured-tools" aria-labelledby="home-studio-title">
     <div class="home-section-heading">
@@ -152,7 +158,7 @@ export function renderHomepage({model, esc, search, limitCheck, account}) {
     <div class="home-method-links">${model.sources.map(({href, name, block}) => `<a href="${url(href)}"${block ? ` data-home-block="${esc(block)}"` : ''}>${esc(name)}</a>`).join('')}</div>
   </section>
   ${account}
-</main>`;
+</main>`.replace(/>\n[ \t]+</g,'><');
 }
 
 export function homepageMarkdown(model) {
