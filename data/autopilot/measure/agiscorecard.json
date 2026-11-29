@@ -3,16 +3,12 @@
   "search_no_result": [],
   "site_search": [
    {
-    "n": 14,
+    "n": 12,
     "q": "tool:portfolio_returns"
    },
    {
-    "n": 13,
+    "n": 10,
     "q": "tool:verdicts"
-   },
-   {
-    "n": 9,
-    "q": "tool:search_mcp_catalog"
    },
    {
     "n": 8,
@@ -20,7 +16,7 @@
    },
    {
     "n": 8,
-    "q": "tool:claim_ledger https://goldrush.agiscorecard."
+    "q": "tool:search_mcp_catalog"
    },
    {
     "n": 7,
@@ -28,15 +24,19 @@
    },
    {
     "n": 6,
-    "q": "tool:invest_positions"
+    "q": "tool:claim_ledger https://goldrush.agiscorecard."
    },
    {
-    "n": 6,
-    "q": "github"
+    "n": 5,
+    "q": "tool:invest_positions"
    },
    {
     "n": 4,
     "q": "tool:agi_consensus BrickBlueBot/0.1 (+https"
+   },
+   {
+    "n": 4,
+    "q": "github"
    },
    {
     "n": 2,
@@ -44,16 +44,11 @@
    }
   ]
  },
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "kind": "agi-trends",
  "notes": [],
  "ok": true,
- "pages": {
-  "/agents/": {
-   "n7": 207,
-   "p7": 102
-  }
- },
+ "pages": {},
  "site": "agiscorecard",
  "source": "https://agiscorecard.com/api/trends"
 }

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28T10:50:30.760Z",
+  "as_of": "2026-11-29T10:56:59.304Z",
   "kind": "owned_page_health_not_market_validation",
   "ok": false,
   "site_checks": [
@@ -15,7 +15,9 @@
     },
     {
       "site": "eco",
-      "errors": [],
+      "errors": [
+        "discovery:index.html"
+      ],
       "discovery_pages": 6
     },
     {
@@ -33,8 +35,8 @@
   "counts": {
     "products": 24,
     "pages": 60,
-    "passed": 60,
-    "failed": 0,
+    "passed": 40,
+    "failed": 20,
     "widget_versions": 43
   },
   "pages": [
@@ -44,9 +46,11 @@
       "id": "hub",
       "form": false,
       "url": "https://baipiaoji.com/workbench",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -54,9 +58,11 @@
       "id": "launchdesk",
       "form": true,
       "url": "https://baipiaoji.com/workbench/launchdesk",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -64,9 +70,11 @@
       "id": "quotawatch-pro",
       "form": true,
       "url": "https://baipiaoji.com/workbench/quotawatch-pro",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -74,9 +82,11 @@
       "id": "creatorops",
       "form": true,
       "url": "https://baipiaoji.com/workbench/creatorops",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -84,9 +94,11 @@
       "id": "hub",
       "form": false,
       "url": "https://baipiaoji.com/en/workbench",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -94,9 +106,11 @@
       "id": "launchdesk",
       "form": true,
       "url": "https://baipiaoji.com/en/workbench/launchdesk",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -104,9 +118,11 @@
       "id": "quotawatch-pro",
       "form": true,
       "url": "https://baipiaoji.com/en/workbench/quotawatch-pro",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "bpj",
@@ -114,9 +130,11 @@
       "id": "creatorops",
       "form": true,
       "url": "https://baipiaoji.com/en/workbench/creatorops",
-      "errors": [],
+      "errors": [
+        "hreflang:zh"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "agi",
@@ -444,9 +462,12 @@
       "id": "hub",
       "form": false,
       "url": "https://getecoback.com/workbench.html",
-      "errors": [],
+      "errors": [
+        "hreflang:en",
+        "hreflang:it"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -454,9 +475,12 @@
       "id": "billlens",
       "form": true,
       "url": "https://getecoback.com/workbench/billlens.html",
-      "errors": [],
+      "errors": [
+        "hreflang:en",
+        "hreflang:it"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -464,9 +488,12 @@
       "id": "appliancepayback",
       "form": true,
       "url": "https://getecoback.com/workbench/appliancepayback.html",
-      "errors": [],
+      "errors": [
+        "hreflang:en",
+        "hreflang:it"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -474,9 +501,12 @@
       "id": "homeenergy-log",
       "form": true,
       "url": "https://getecoback.com/workbench/homeenergy-log.html",
-      "errors": [],
+      "errors": [
+        "hreflang:en",
+        "hreflang:it"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -484,9 +514,16 @@
       "id": "hub",
       "form": false,
       "url": "https://getecoback.com/en/workbench.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -494,9 +531,16 @@
       "id": "billlens",
       "form": true,
       "url": "https://getecoback.com/en/workbench/billlens.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -504,9 +548,16 @@
       "id": "appliancepayback",
       "form": true,
       "url": "https://getecoback.com/en/workbench/appliancepayback.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -514,9 +565,16 @@
       "id": "homeenergy-log",
       "form": true,
       "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -524,9 +582,16 @@
       "id": "hub",
       "form": false,
       "url": "https://getecoback.com/it/workbench.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -534,9 +599,16 @@
       "id": "billlens",
       "form": true,
       "url": "https://getecoback.com/it/workbench/billlens.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -544,9 +616,16 @@
       "id": "appliancepayback",
       "form": true,
       "url": "https://getecoback.com/it/workbench/appliancepayback.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "eco",
@@ -554,9 +633,16 @@
       "id": "homeenergy-log",
       "form": true,
       "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
-      "errors": [],
+      "errors": [
+        "indexable",
+        "hreflang:de",
+        "hreflang:en",
+        "hreflang:it",
+        "x-default",
+        "sitemap"
+      ],
       "status": 200,
-      "ok": true
+      "ok": false
     },
     {
       "site": "tds",
@@ -1026,8 +1112,113 @@
   "next_actions": [
     {
       "priority": "repair",
+      "url": "https://getecoback.com",
+      "reason": "discovery:index.html"
+    },
+    {
+      "priority": "repair",
       "url": "https://thedollscout.com",
       "reason": "collector_entry:/collector-tools, collector_entry:/brands/labubu#style-probability, collector_entry:/brands/skullpanda#display-fit, collector_entry:/collection-tracker, collector_home:de"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/workbench",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/workbench/launchdesk",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/workbench/quotawatch-pro",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/workbench/creatorops",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/en/workbench",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/en/workbench/launchdesk",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/en/workbench/quotawatch-pro",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://baipiaoji.com/en/workbench/creatorops",
+      "reason": "hreflang:zh"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/workbench.html",
+      "reason": "hreflang:en, hreflang:it"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/workbench/billlens.html",
+      "reason": "hreflang:en, hreflang:it"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/workbench/appliancepayback.html",
+      "reason": "hreflang:en, hreflang:it"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/workbench/homeenergy-log.html",
+      "reason": "hreflang:en, hreflang:it"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/en/workbench.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/en/workbench/billlens.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/it/workbench.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/it/workbench/billlens.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "repair",
+      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
+      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
     },
     {
       "priority": "checkout",

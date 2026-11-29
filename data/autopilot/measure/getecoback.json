@@ -2,11 +2,11 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 6,
-    "p7": 7
+    "n7": 7,
+    "p7": 5
    },
    "btu_calc": {
-    "n7": 7,
+    "n7": 6,
     "p7": 2
    },
    "buyer_result": {
@@ -14,16 +14,16 @@
     "p7": 0
    },
    "buyer_view": {
-    "n7": 2,
+    "n7": 3,
     "p7": 1
    },
    "cold_now": {
-    "n7": 109,
-    "p7": 56
+    "n7": 107,
+    "p7": 54
    },
    "feuchte_now": {
-    "n7": 68,
-    "p7": 51
+    "n7": 70,
+    "p7": 50
    },
    "laundry_view": {
     "n7": 6,
@@ -34,8 +34,8 @@
     "p7": 1
    },
    "page_view": {
-    "n7": 390,
-    "p7": 197
+    "n7": 397,
+    "p7": 185
    },
    "popup_click": {
     "n7": 0,
@@ -46,32 +46,28 @@
     "p7": 5
    },
    "popup_view": {
-    "n7": 17,
-    "p7": 17
+    "n7": 16,
+    "p7": 14
    },
    "strom_now": {
-    "n7": 42,
-    "p7": 16
+    "n7": 45,
+    "p7": 15
    },
    "watt_calc": {
     "n7": 3,
     "p7": 0
-   },
-   "widget_view": {
-    "n7": 0,
-    "p7": 4
    }
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
-  "/geraete-austausch-rechner.html": {
-   "n7": 6,
-   "p7": 1
+  "/": {
+   "n7": 9,
+   "p7": 9
   },
   "/guide/delonghi-pac-n90-test.html": {
    "n7": 6,
@@ -82,7 +78,7 @@
    "p7": 0
   },
   "/guide/fenster-beschlagen-aussen.html": {
-   "n7": 10,
+   "n7": 11,
    "p7": 0
   },
   "/guide/fenster-beschlagen-innen.html": {
@@ -119,14 +115,14 @@
   },
   "/guide/klimaanlage-wann-kaufen.html": {
    "n7": 32,
-   "p7": 8
+   "p7": 6
   },
   "/guide/lichterkette-stromkosten.html": {
    "n7": 10,
    "p7": 0
   },
   "/guide/luftbefeuchter-ratgeber.html": {
-   "n7": 13,
+   "n7": 14,
    "p7": 13
   },
   "/guide/luftentfeuchter-keller.html": {
@@ -134,8 +130,12 @@
    "p7": 5
   },
   "/guide/luftentfeuchter-ratgeber.html": {
-   "n7": 15,
+   "n7": 17,
    "p7": 6
+  },
+  "/guide/pinguino-pac-ex105-test.html": {
+   "n7": 6,
+   "p7": 0
   },
   "/guide/richtig-lueften-im-winter.html": {
    "n7": 12,
@@ -146,24 +146,20 @@
    "p7": 0
   },
   "/guide/thermovorhang-ratgeber.html": {
-   "n7": 7,
+   "n7": 9,
    "p7": 6
   },
   "/guide/waesche-trocknen-wohnung.html": {
    "n7": 6,
    "p7": 0
   },
-  "/guide/was-bedeutet-btu.html": {
-   "n7": 7,
-   "p7": 1
-  },
   "/mcp.html": {
    "n7": 10,
-   "p7": 2
+   "p7": 3
   },
   "/produkte.html": {
    "n7": 16,
-   "p7": 16
+   "p7": 15
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
    "n7": 46,

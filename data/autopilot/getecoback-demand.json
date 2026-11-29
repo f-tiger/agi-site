@@ -3,7 +3,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.967,
+   "match": 0.983,
    "page": "guide/akku-heizluefter.html",
    "q": "akku heizlüfter auto",
    "seed": "heizlüfter",
@@ -14,7 +14,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.975,
+   "match": 0.987,
    "page": "guide/akku-heizluefter.html",
    "q": "auto heizlüfter mit akku",
    "seed": "heizlüfter",
@@ -47,7 +47,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.633,
+   "match": 0.65,
    "page": "guide/akku-heizluefter.html",
    "q": "heizlüfter 12v auto",
    "seed": "heizlüfter",
@@ -80,27 +80,13 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.633,
+   "match": 0.65,
    "page": "guide/heizluefter-stromsparend.html",
    "q": "keramik heizlüfter test",
    "seed": "heizlüfter",
    "source": "related-queries",
    "stand": "2026-11-25",
    "v": 50350
-  },
-  {
-   "heat": {
-    "n7": 32,
-    "p7": 8
-   },
-   "kind": "value",
-   "match": 0.667,
-   "page": "guide/klimaanlage-wann-kaufen.html",
-   "q": "black friday kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 1250
   }
  ],
  "first_party_demand": {
@@ -126,96 +112,6 @@
    "source": "related-queries",
    "stand": "2026-11-25",
    "v": 59400
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/bei-hitze-schlafen.html",
-   "q": "siemens kaffeevollautomat eq.6 plus s300 te653501de",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 22350
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/bei-hitze-schlafen.html",
-   "q": "siemens kaffeevollautomat eq.6 plus s400 te654509de",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 14200
-  },
-  {
-   "kind": "value",
-   "match": 0.225,
-   "page": "guide/luftbefeuchter-ratgeber.html",
-   "q": "philips kaffeevollautomat 6000 serie",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 9650
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/bei-hitze-schlafen.html",
-   "q": "siemens te651509de eq.6 plus s100 kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 7600
-  },
-  {
-   "kind": "value",
-   "match": 0.25,
-   "page": "guide/delonghi-pac-n90-test.html",
-   "q": "de'longhi kaffeevollautomat ecam 21.118.b",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 6600
-  },
-  {
-   "kind": "value",
-   "match": 0.0,
-   "page": null,
-   "q": "wmf perfection 840l kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 6150
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/bei-hitze-schlafen.html",
-   "q": "siemens kaffeevollautomat eq6 plus s300",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 800
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/luftbefeuchter-ratgeber.html",
-   "q": "philips 5500 lattego ep5546/70 kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 350
-  },
-  {
-   "kind": "value",
-   "match": 0.18,
-   "page": "guide/bei-hitze-schlafen.html",
-   "q": "siemens eq.6 plus s700 te657m03de kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-11-20",
-   "v": 250
   },
   {
    "kind": "value",
@@ -249,7 +145,7 @@
   },
   {
    "kind": "value",
-   "match": 0.467,
+   "match": 0.475,
    "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
@@ -308,9 +204,9 @@
    "v": 70
   }
  ],
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "geo": "DE",
- "heat_source": "measured 2026-11-28 (25 pages); no notes",
+ "heat_source": "measured 2026-11-29 (25 pages); no notes",
  "hot_pages": [
   {
    "n7": 46,
@@ -319,7 +215,7 @@
   },
   {
    "n7": 32,
-   "p7": 8,
+   "p7": 6,
    "page": "/guide/klimaanlage-wann-kaufen.html"
   },
   {
@@ -328,24 +224,24 @@
    "page": "/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
   },
   {
+   "n7": 17,
+   "p7": 6,
+   "page": "/guide/luftentfeuchter-ratgeber.html"
+  },
+  {
    "n7": 16,
-   "p7": 16,
+   "p7": 15,
    "page": "/produkte.html"
   },
   {
-   "n7": 15,
-   "p7": 6,
-   "page": "/guide/luftentfeuchter-ratgeber.html"
+   "n7": 14,
+   "p7": 13,
+   "page": "/guide/luftbefeuchter-ratgeber.html"
   },
   {
    "n7": 13,
    "p7": 0,
    "page": "/guide/heizkosten-vergleich-rechner.html"
-  },
-  {
-   "n7": 13,
-   "p7": 13,
-   "page": "/guide/luftbefeuchter-ratgeber.html"
   },
   {
    "n7": 12,
@@ -355,12 +251,12 @@
   {
    "n7": 11,
    "p7": 0,
-   "page": "/guide/fenster-beschlagen-innen.html"
+   "page": "/guide/fenster-beschlagen-aussen.html"
   },
   {
-   "n7": 10,
+   "n7": 11,
    "p7": 0,
-   "page": "/guide/fenster-beschlagen-aussen.html"
+   "page": "/guide/fenster-beschlagen-innen.html"
   },
   {
    "n7": 10,
@@ -369,8 +265,13 @@
   },
   {
    "n7": 10,
-   "p7": 2,
+   "p7": 3,
    "page": "/mcp.html"
+  },
+  {
+   "n7": 9,
+   "p7": 9,
+   "page": "/"
   },
   {
    "n7": 9,
@@ -381,11 +282,6 @@
    "n7": 9,
    "p7": 5,
    "page": "/guide/luftentfeuchter-keller.html"
-  },
-  {
-   "n7": 8,
-   "p7": 0,
-   "page": "/guide/klarstein-kraftwerk-smart-12k-test.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",

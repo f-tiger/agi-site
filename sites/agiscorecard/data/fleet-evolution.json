@@ -8,17 +8,17 @@
       "has_active_members": false
     },
     "traffic": {
-      "human_pv_band": null,
-      "ai_ref_band": null,
+      "human_pv_band": "100+",
+      "ai_ref_band": "1-9",
       "reach_humans_referred_band": null,
       "measurement": "Legacy field names contain page-view/referrer events, not verified people, qualified buyers or paid demand."
     },
     "demand": {
       "has_underserved": true,
       "has_gaps": true,
-      "has_hot_pages": true,
+      "has_hot_pages": false,
       "top_underserved_page": "ai-stock-exposure.html",
-      "top_hot_page": "/agents/"
+      "top_hot_page": null
     },
     "health": {
       "http": "200",
@@ -53,17 +53,6 @@
         "count_band": "1-9",
         "query": "rzai stock",
         "value_band": "100+"
-      },
-      "mode": "queue"
-    },
-    {
-      "kind": "improve_hot_page",
-      "priority": 52,
-      "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
-      "evidence": {
-        "page": "/agents/",
-        "n7_band": "100+",
-        "p7_band": "100+"
       },
       "mode": "queue"
     }
