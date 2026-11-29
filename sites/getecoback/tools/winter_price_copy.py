@@ -43,4 +43,26 @@ def clean(s,slug):
     s=s.replace('Budget deutlich unter 900 €','Knappes Budget').replace('Kit (15–30 €)','Kit').replace('15–30 €) direkt','Tagespreis prüfen) direkt')
     if SEAL.search(slug):
         s=re.sub(r'(?:ab\s+(?:ca\.\s*)?|ca\.\s*)(?:10|15|20|40|50)(?:[–-](?:20|25|35|80|90))?'+COST,LABEL,s)
+    # These amounts describe buying hardware. Do not apply a currency-wide
+    # replacement to operating costs or to explicitly hypothetical examples.
+    for old,new in {
+        'Stoff-Kit ab ca. 20 €':'Stoff-Kit', 'das Hygrometer für 10 €':'das Hygrometer',
+        'Rund 10 €, mehr braucht es nicht.':'Ein einfaches Gerät reicht.',
+        'kostet unter 20 € und zeigt':'zeigt', 'kostet einmalig unter 20 € und zeigt':'zeigt',
+        'Solche Geräte kosten meist 15–25 € und sind':'Solche Geräte sind',
+        'Die Einkaufsliste (10–40 €)':'Die Einkaufsliste', 'Unter 60 €:':'Für ein kleines Budget:',
+        'Plan die ~20–30 € gleich mit ein.':'Prüfe, ob es im Lieferumfang ist.',
+        'Preis-Leistungs-Tipp unter 300 €':'Modell für ein kleines Budget',
+        'Aktuellen Preis bei Amazon prüfen * → →':'Aktuellen Preis bei Amazon prüfen * →',
+    }.items():
+        s=s.replace(old,new)
+    if slug in ('mobile-klimaanlage-zu-laut','fensterabdichtung-selber-bauen','klimaanlage-kippfenster','homeoffice-buero-kuehlen','comfee-geraete-test','air-zuma-erfahrungen'):
+        s=re.sub(r' ?\((?:10–20|20–80) €\)', '',s)
+        s=re.sub(r'\((?:15–30|10–40) €, ', '(',s)
+        s=re.sub(r'(?: für| kostet etwa| kostet) (?:10–40|15–30|20–50) €', ' zum Tagespreis',s)
+        s=re.sub(r'>(?:10–40|15–25|40–60|20–50) €<','>'+LABEL+'<',s)
+    if slug in ('condizionatore-portatile-rumoroso','condizionatore-finestra-anta-ribalta','miglior-condizionatore-portatile-italia','index'):
+        s=re.sub(r' ?\((?:15–30|10–20)\s*€\)','',s)
+        s=re.sub(r'\((?:15–30|10–40) €, ', '(',s)
+        s=s.replace(' da 15–30 € che',' che').replace(' da 10–20 € in su','')
     return s
