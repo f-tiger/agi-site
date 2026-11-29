@@ -356,9 +356,9 @@ SVG = {
 CAT_SHOP = {
  "klimaanlagen": [],
  "heizen": [
-   ("heater", "Effizient", "Infrarotheizung", "Wärmt Flächen statt Luft — angenehm & sparsam.", "ab 90 €", "infrarotheizung", "#fff4e8,#ffe6cc"),
-   ("heater", "Schnell warm", "Heizlüfter", "Sofort warm für Bad & Übergang — stromsparende Modelle.", "ab 25 €", "heizl%C3%BCfter+stromsparend", "#fff4e8,#ffe6cc"),
-   ("ac", "2-in-1", "Klima mit Heizfunktion", "Kühlt im Sommer, heizt im Winter — ganzjährig nutzbar.", "ab 300 €", "klimaanlage+mit+heizfunktion", "#eaf6ff,#cfe6f7"),
+   ("heater", "Effizient", "Infrarotheizung", "Wärmt Flächen statt Luft — angenehm & sparsam.", "Aktuellen Tagespreis prüfen", "infrarotheizung", "#fff4e8,#ffe6cc"),
+   ("heater", "Schnell warm", "Heizlüfter", "Sofort warm für Bad & Übergang — stromsparende Modelle.", "Aktuellen Tagespreis prüfen", "heizl%C3%BCfter+stromsparend", "#fff4e8,#ffe6cc"),
+   ("ac", "2-in-1", "Klima mit Heizfunktion", "Kühlt im Sommer, heizt im Winter — ganzjährig nutzbar.", "Aktuellen Tagespreis prüfen", "klimaanlage+mit+heizfunktion", "#eaf6ff,#cfe6f7"),
  ],
  # Air-quality readers first establish the task and suitable specifications.
  # Their existing decision guides own the qualified merchant destinations.
@@ -367,9 +367,9 @@ CAT_SHOP = {
    # The first card was "Balkonkraftwerk-Speicher" until 2026-09-27 (storage
    # shelf taken down). The meter replaces it: it is on four energy pages'
    # own shelves already, so this is not a new recommendation.
-   ("battery", "Erst messen", "Strommessgerät", "Zeigt, welches Gerät wirklich Strom frisst — bevor du etwas Neues kaufst.", "ab 15 €", "strommessgeraet+steckdose", "#eefaf3,#d4ecd9"),
-   ("shade", "Hitzeschutz", "Thermo-Rollo & Vorhang", "Sperrt Hitze aus, bevor der Raum sich aufheizt.", "ab 20 €", "thermo+rollo+verdunkelung", "#eef4ff,#d5e2f6"),
-   ("shade", "Fenster", "Hitzeschutzfolie", "Reflektiert Sonne am Fenster — spürbar kühler.", "ab 15 €", "hitzeschutzfolie+fenster", "#eefaf3,#cdeede"),
+   ("battery", "Erst messen", "Strommessgerät", "Zeigt, welches Gerät wirklich Strom frisst — bevor du etwas Neues kaufst.", "Aktuellen Tagespreis prüfen", "strommessgeraet+steckdose", "#eefaf3,#d4ecd9"),
+   ("shade", "Hitzeschutz", "Thermo-Rollo & Vorhang", "Sperrt Hitze aus, bevor der Raum sich aufheizt.", "Aktuellen Tagespreis prüfen", "thermo+rollo+verdunkelung", "#eef4ff,#d5e2f6"),
+   ("shade", "Fenster", "Hitzeschutzfolie", "Reflektiert Sonne am Fenster — spürbar kühler.", "Aktuellen Tagespreis prüfen", "hitzeschutzfolie+fenster", "#eefaf3,#cdeede"),
  ],
 }
 
@@ -904,19 +904,19 @@ DEVICE_MODELS = {
    # with a verified amazon.de product page. Its listing there has no featured
    # offer (see MODEL_ASIN), and the first three cards also feed the top strip
    # and the sticky bar, i.e. the page's first buy button.
-   ("De'Longhi PAC N90 ECO Silent", "Mit Silent-Modus", "Monoblock mit Silent-Modus und Kältemittel R290; Geräuschdaten samt Messgröße und Betriebsstufe prüfen.", "Preis vor Ort prüfen", "De%27Longhi+PAC+N90+ECO+Silent", "ac"),
+   ("De'Longhi PAC N90 ECO Silent", "Mit Silent-Modus", "Monoblock mit Silent-Modus und Kältemittel R290; Geräuschdaten samt Messgröße und Betriebsstufe prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+PAC+N90+ECO+Silent", "ac"),
    ("Comfee MPPH-09CRN7", "Preis-Leistung", "Günstig für kleine Schlaf- & Arbeitszimmer — dafür deutlich hörbar.", "€€ · ca. 250–320 €", "Comfee+MPPH-09CRN7", "ac"),
    ("AEG ChillFlex Pro", "Modellvariante prüfen", "Modellnummer, Leistung und Geräuschangaben der konkreten Variante vergleichen.", "€€€ · ca. 350–500 €", "AEG+ChillFlex+Pro", "ac"),
-   ("Klarstein Kraftwerk Smart 12K", "12K-Variante prüfen", "Kühlleistung mit Raumgröße, Dachlage und Sonneneinstrahlung abgleichen.", "Preis vor Ort prüfen", "Klarstein+Kraftwerk+Smart+12K", "ac"),
-   ("De'Longhi Pinguino PAC EX105", "Pinguino-Modell prüfen", "Pinguino-Monoblock: genaue Modellvariante, Leistung und Abluftführung prüfen.", "Preis vor Ort prüfen", "De%27Longhi+Pinguino+PAC+EX105", "ac"),
-   ("Bosch Cool 5000", "Einfach aufgestellt", "Plug-and-Play — schnell startklar, unkomplizierte Bedienung.", "Preis vor Ort prüfen", "Bosch+Cool+5000+Klimager%C3%A4t", "ac"),
-   ("Suntec Impuls 2.0+", "Leicht & mobil", "Leichtgewicht — lässt sich gut zwischen Räumen umstellen.", "Preis vor Ort prüfen", "Suntec+Impuls+2.0%2B", "ac"),
-   ("Midea PortaSplit", "Mobiles Splitgerät", "Mit Außeneinheit und Kältemittelleitung; Außenplatz, Durchführung und Befestigung prüfen.", "€€€€ · Preis vor Ort prüfen", "Midea+PortaSplit", "mobileac"),
+   ("Klarstein Kraftwerk Smart 12K", "12K-Variante prüfen", "Kühlleistung mit Raumgröße, Dachlage und Sonneneinstrahlung abgleichen.", "Aktuellen Preis bei Amazon prüfen * →", "Klarstein+Kraftwerk+Smart+12K", "ac"),
+   ("De'Longhi Pinguino PAC EX105", "Pinguino-Modell prüfen", "Pinguino-Monoblock: genaue Modellvariante, Leistung und Abluftführung prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+Pinguino+PAC+EX105", "ac"),
+   ("Bosch Cool 5000", "Einfach aufgestellt", "Plug-and-Play — schnell startklar, unkomplizierte Bedienung.", "Aktuellen Preis bei Amazon prüfen * →", "Bosch+Cool+5000+Klimager%C3%A4t", "ac"),
+   ("Suntec Impuls 2.0+", "Leicht & mobil", "Leichtgewicht — lässt sich gut zwischen Räumen umstellen.", "Aktuellen Preis bei Amazon prüfen * →", "Suntec+Impuls+2.0%2B", "ac"),
+   ("Midea PortaSplit", "Mobiles Splitgerät", "Mit Außeneinheit und Kältemittelleitung; Außenplatz, Durchführung und Befestigung prüfen.", "€€€€ · Aktuellen Preis bei Amazon prüfen * →", "Midea+PortaSplit", "mobileac"),
  ],
  "fan": [
    ("Rowenta VU5690 Eole Infinite", "Kraftvoll", "Starker Turmventilator mit viel Luftstrom.", "€€ · ca. 70–100 €", "Rowenta+VU5690", "fan"),
    ("MeacoFan 1056", "Besonders leise", "Sehr leise — ideal fürs Schlafzimmer.", "€€ · ca. 90–120 €", "MeacoFan+1056", "fan"),
-   ("Standventilator", "Fürs große Zimmer", "Höhenverstellbar, kräftiger Luftstrom.", "ab 30 €", "standventilator+leise", "fan"),
+   ("Standventilator", "Fürs große Zimmer", "Höhenverstellbar, kräftiger Luftstrom.", "Aktuellen Tagespreis prüfen", "standventilator+leise", "fan"),
  ],
  # Autumn/winter product ladders, 2026-08-28. Until today "dehum" carried one
  # real model and "heater" carried none at all — three category labels with
@@ -931,13 +931,13 @@ DEVICE_MODELS = {
  # scores — by-name search links and role labels only, same as every other card.
  "dehum": [
    ("Comfee MDDF-20DEN7", "Preis-Leistung", "Bewährter Entfeuchter für Wohnräume.", "€€ · ca. 150–200 €", "Comfee+MDDF-20DEN7", "dehum"),
-   ("MeacoDry Arete One 20L", "Leise & für Wäsche", "Herstellerangabe 20 l/Tag, HEPA-Filter und Wäschetrocknungs-Modus; in öffentlichen Tests vor allem für den leisen Betrieb gelobt.", "€€€ · Preis vor Ort prüfen", "MeacoDry+Arete+One+20L", "dehum"),
+   ("MeacoDry Arete One 20L", "Leise & für Wäsche", "Herstellerangabe 20 l/Tag, HEPA-Filter und Wäschetrocknungs-Modus; in öffentlichen Tests vor allem für den leisen Betrieb gelobt.", "€€€ · Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
    # Same line, one size up. "meacodry arete one 25l" is its own rising query
    # (21.350, 09-11) and this shelf only offered the 20 L. Note that the 20 L
    # above is the category's largest demand term this week (49.800) — its zero
    # clicks over 60 days are an out-of-season zero, not a bad pick, which is why
    # nothing was retired from this shelf.
-   ("MeacoDry Arete One 25L", "25L-Kapazitätsvariante", "Kapazitätsvariante derselben Baureihe; Leistung bei vergleichbarer Temperatur und Luftfeuchte prüfen. Nicht selbst getestet.", "Preis vor Ort prüfen", "MeacoDry+Arete+One+25L", "dehum"),
+   ("MeacoDry Arete One 25L", "25L-Kapazitätsvariante", "Kapazitätsvariante derselben Baureihe; Leistung bei vergleichbarer Temperatur und Luftfeuchte prüfen. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+25L", "dehum"),
    ("Für den Keller", "Dauerbetrieb", "Modelle mit Ablaufschlauch für Dauerbetrieb.", "je nach Raumgröße", "luftentfeuchter+keller+ablaufschlauch", "dehum"),
  ],
  "purifier": [
@@ -945,17 +945,17 @@ DEVICE_MODELS = {
    ("Für große Räume", "Hohe Leistung", "Höhere Filterleistung (CADR) fürs Wohnzimmer.", "€€€", "luftreiniger+gro%C3%9Fe+r%C3%A4ume+HEPA", "purifier"),
  ],
  "heater": [
-   ("Schmidbauer Hybrid Pro 600 W", "Kleine Räume", "Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich.", "€€ · Preis vor Ort prüfen", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
-   ("Schmidbauer ISP T 700 W", "Auch fürs Bad", "700 W, laut Hersteller für Feuchträume geeignet — die Antwort auf „Heizung fürs Bad“, ohne Heizlüfter-Dauerlauf.", "€€ · Preis vor Ort prüfen", "Schmidbauer+ISP+T+700+Infrarotheizung", "heater"),
+   ("Schmidbauer Hybrid Pro 600 W", "Kleine Räume", "Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
+   ("Schmidbauer ISP T 700 W", "Auch fürs Bad", "700 W, laut Hersteller für Feuchträume geeignet — die Antwort auf „Heizung fürs Bad“, ohne Heizlüfter-Dauerlauf.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+ISP+T+700+Infrarotheizung", "heater"),
    # 2026-09-11 Nachfrage-Abgleich (data/trends-rising.json, geo=DE, 09-11,
    # Seed nicht polluted): "heizlüfter 300 watt" ist mit 50.650 die größte
    # produktförmige Anfrage beider Herbst-Seeds, und dieses Regal hatte nichts
    # unter 600 W. Der ehrliche Eintrag ist nicht "hier ist ein billiger Heizer",
    # sondern was 300 W leisten und was nicht — das kann diese Seite mit ihrer
    # eigenen veröffentlichten Rechnung beantworten.
-   ("Heizlüfter 300 Watt", "Für die Person davor", "300 W sind für lokale Wärme gedacht, nicht zum Heizen eines ganzen Raums. Nicht selbst getestet; Leistung, Thermostat und Sicherheitshinweise am konkreten Modell prüfen.", "Preis vor Ort prüfen", "heizl%C3%BCfter+300+watt", "heater"),
-   ("Midea NTH20-17BR", "Elektrische Direktwärme", "Keramik-Heizlüfter, keine Wärmepumpe. Leistungsstufen und Abschaltung am konkreten Modell prüfen; Kosten ergeben sich aus Leistungsaufnahme, Laufzeit und Stromtarif. Nicht selbst getestet.", "€ · Preis vor Ort prüfen", "Midea+NTH20-17BR+Heizl%C3%BCfter", "heater"),
-   ("Klima mit Heizfunktion", "2-in-1", "Kühlt im Sommer, heizt im Winter.", "ab 300 €", "klimaanlage+mit+heizfunktion", "ac"),
+   ("Heizlüfter 300 Watt", "Für die Person davor", "300 W sind für lokale Wärme gedacht, nicht zum Heizen eines ganzen Raums. Nicht selbst getestet; Leistung, Thermostat und Sicherheitshinweise am konkreten Modell prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+300+watt", "heater"),
+   ("Midea NTH20-17BR", "Elektrische Direktwärme", "Keramik-Heizlüfter, keine Wärmepumpe. Leistungsstufen und Abschaltung am konkreten Modell prüfen; Kosten ergeben sich aus Leistungsaufnahme, Laufzeit und Stromtarif. Nicht selbst getestet.", "€ · Aktuellen Preis bei Amazon prüfen * →", "Midea+NTH20-17BR+Heizl%C3%BCfter", "heater"),
+   ("Klima mit Heizfunktion", "2-in-1", "Kühlt im Sommer, heizt im Winter.", "Aktuellen Tagespreis prüfen", "klimaanlage+mit+heizfunktion", "ac"),
  ],
  # Storage shelf taken down 2026-09-27 — owner: 「eco站点下架所有储能产品」.
  # The family key stays so device_of() keeps filing balcony pages together
@@ -967,8 +967,8 @@ DEVICE_MODELS = {
  # check_storage_veto.py keep them from coming back through any surface.
  "storage": [],
  "shade": [
-   ("Lichtblick Thermo-Rollo", "Hitzeschutz", "Sperrt Hitze am Fenster aus, bevor der Raum heiß wird.", "ab 25 €", "Lichtblick+Thermo+Rollo", "shade"),
-   ("Hitzeschutzfolie", "Fürs Fenster", "Reflektiert Sonne am Glas — spürbar kühler.", "ab 15 €", "hitzeschutzfolie+fenster", "shade"),
+   ("Lichtblick Thermo-Rollo", "Hitzeschutz", "Sperrt Hitze am Fenster aus, bevor der Raum heiß wird.", "Aktuellen Tagespreis prüfen", "Lichtblick+Thermo+Rollo", "shade"),
+   ("Hitzeschutzfolie", "Fürs Fenster", "Reflektiert Sonne am Glas — spürbar kühler.", "Aktuellen Tagespreis prüfen", "hitzeschutzfolie+fenster", "shade"),
  ],
 }
 
@@ -1186,7 +1186,7 @@ CONTEXT_MODELS = {
  # searches are the honest form here, and they are all low-price durables — the
  # band this site's own PartnerNet data shows converting with zero returns.
  "wohnmobil-feuchtigkeit-winter": [
-   ("Adsorptionstrockner", "Wenn Strom anliegt", "Arbeitet im Gegensatz zum Kompressor-Gerät auch bei niedrigen Temperaturen — die übliche Empfehlung für den Standwinter.", "€€ · Preis vor Ort prüfen", "adsorptionstrockner+luftentfeuchter", "dehum"),
+   ("Adsorptionstrockner", "Wenn Strom anliegt", "Arbeitet im Gegensatz zum Kompressor-Gerät auch bei niedrigen Temperaturen — die übliche Empfehlung für den Standwinter.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "adsorptionstrockner+luftentfeuchter", "dehum"),
    ("Granulat-Entfeuchter", "Ohne Strom", "Passiv, temperaturunabhängig — die einzige Bauart, die am Stellplatz ohne Anschluss überhaupt wirkt. Aufnahme ist begrenzt, lieber mehrere kleine verteilen.", "€ · ab ca. 10 €", "luftentfeuchter+granulat+wohnmobil", "dehum"),
    ("Hygrometer", "Damit du es merkst", "Zeigt beim nächsten Besuch, ob die Maßnahme reicht. Zielbereich 50–60 % relative Luftfeuchte.", "€ · ab ca. 10 €", "hygrometer+innen+wohnmobil", "dehum"),
  ],
@@ -1198,7 +1198,7 @@ CONTEXT_MODELS = {
  "midea-portasplit-ausverkauft-alternativen": [
    ("Clima Butler Split 2 (CB-3500)", "Split-Kandidat", "Fischer führt 3,5 kW Kühlleistung. Fensterhalterung, Leitung und Lieferumfang für das genaue Modell prüfen.", "Preis und Bestand prüfen", "Clima+Butler+Split+2+CB-3500", "ac"),
    ("Remko RKL 495 DC", "Andere Leistungsklasse", "4,3 kW laut Hersteller. Außenteil, Leitungsweg und Aufstellung vor dem Kauf prüfen; keine pauschale Raumfreigabe.", "Preis und Bestand prüfen", "Remko+RKL+495+DC", "ac"),
-   ("Fensterabdichtung", "Falls du Monoblock wählst", "Fensterbauart und Schlauchanschluss prüfen. Zubehör ersetzt weder ein passendes Gerät noch einen sicheren Abluftweg.", "Preis vor Ort prüfen", "klimaanlage+fensterabdichtung", "shade"),
+   ("Fensterabdichtung", "Falls du Monoblock wählst", "Fensterbauart und Schlauchanschluss prüfen. Zubehör ersetzt weder ein passendes Gerät noch einen sicheren Abluftweg.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+fensterabdichtung", "shade"),
  ],
  # ---- Autumn/first-sale iteration (2026-08-17) -------------------------------
  # Driven by three findings that survived adversarial review: the PartnerNet
@@ -1209,47 +1209,47 @@ CONTEXT_MODELS = {
  # is one the page's own body already recommends — no new claims, no invented
  # prices. Price bands are quoted only where the page itself states one.
  "klimaanlage-kippfenster": [
-   ("Fensterabdichtung (Klett, universal)", "Das Teil, das wirklich fehlt", "Ohne dichtes Fenster verliert der Monoblock den Großteil seiner Leistung — das ist das meistgekaufte Zubehörteil überhaupt.", "Preis vor Ort prüfen", "klimaanlage+fensterabdichtung+klett", "shade"),
-   ("Abluftdüse für Kippfenster", "Für den Schlauch", "Führt den Abluftschlauch sauber durch den Kippspalt, statt ihn frei einzuklemmen.", "Preis vor Ort prüfen", "fensterabluftd%C3%BCse+kippfenster", "ac"),
-   ("XPS-/Hohlkammerplatte", "Für die dichteste Lösung", "Zugeschnittene Platte statt Stoff — die dichteste Variante, wenn du einmal zuschneiden willst.", "Preis vor Ort prüfen", "xps+platte+zuschnitt", "shade"),
+   ("Fensterabdichtung (Klett, universal)", "Das Teil, das wirklich fehlt", "Ohne dichtes Fenster verliert der Monoblock den Großteil seiner Leistung — das ist das meistgekaufte Zubehörteil überhaupt.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+fensterabdichtung+klett", "shade"),
+   ("Abluftdüse für Kippfenster", "Für den Schlauch", "Führt den Abluftschlauch sauber durch den Kippspalt, statt ihn frei einzuklemmen.", "Aktuellen Preis bei Amazon prüfen * →", "fensterabluftd%C3%BCse+kippfenster", "ac"),
+   ("XPS-/Hohlkammerplatte", "Für die dichteste Lösung", "Zugeschnittene Platte statt Stoff — die dichteste Variante, wenn du einmal zuschneiden willst.", "Aktuellen Preis bei Amazon prüfen * →", "xps+platte+zuschnitt", "shade"),
  ],
  "klimaanlage-dachfenster": [
-   ("Dachfenster-Abdichtung", "Für Velux & Co.", "Schräge Fenster brauchen eine eigene Form — die Standard-Schiebefenster-Sets passen nicht.", "Preis vor Ort prüfen", "fensterabdichtung+dachfenster+klimaanlage", "shade"),
-   ("Abluftschlauch-Verlängerung", "Wenn der Weg weit ist", "Beim Dachfenster liegt der Auslass oft höher als das Gerät — kurze Serienschläuche reichen dann nicht.", "Preis vor Ort prüfen", "abluftschlauch+verl%C3%A4ngerung+klimaanlage", "ac"),
-   ("Alu-Klebeband (hitzebeständig)", "Für die Übergänge", "Normales Paketband löst sich am warmen Schlauch — hitzebeständiges Alu-Band hält.", "Preis vor Ort prüfen", "alu+klebeband+hitzebest%C3%A4ndig", "shade"),
+   ("Dachfenster-Abdichtung", "Für Velux & Co.", "Schräge Fenster brauchen eine eigene Form — die Standard-Schiebefenster-Sets passen nicht.", "Aktuellen Preis bei Amazon prüfen * →", "fensterabdichtung+dachfenster+klimaanlage", "shade"),
+   ("Abluftschlauch-Verlängerung", "Wenn der Weg weit ist", "Beim Dachfenster liegt der Auslass oft höher als das Gerät — kurze Serienschläuche reichen dann nicht.", "Aktuellen Preis bei Amazon prüfen * →", "abluftschlauch+verl%C3%A4ngerung+klimaanlage", "ac"),
+   ("Alu-Klebeband (hitzebeständig)", "Für die Übergänge", "Normales Paketband löst sich am warmen Schlauch — hitzebeständiges Alu-Band hält.", "Aktuellen Preis bei Amazon prüfen * →", "alu+klebeband+hitzebest%C3%A4ndig", "shade"),
  ],
  "fensterabdichtung-klimaanlage": [
-   ("Fensterabdichtung (Klett, universal)", "Für die meisten Fenster", "Passt an Dreh-Kipp-Fenster und ist rückstandsfrei wieder abnehmbar — die Standardlösung zur Miete.", "Preis vor Ort prüfen", "fensterabdichtung+mobile+klimaanlage+klett", "shade"),
-   ("Abluft-Panel für Kippfenster", "Feste Variante", "Starres Panel statt Stoff: dichtet besser ab, will aber einmal passend gemacht werden.", "Preis vor Ort prüfen", "kippfenster+abluft+panel+klimaanlage", "ac"),
-   ("Dachfenster-Abdichtung", "Für schräge Fenster", "Eigene Form für Velux-artige Fenster — Schiebefenster-Sets passen dort nicht.", "Preis vor Ort prüfen", "dachfenster+abdichtung+klimaanlage", "shade"),
+   ("Fensterabdichtung (Klett, universal)", "Für die meisten Fenster", "Passt an Dreh-Kipp-Fenster und ist rückstandsfrei wieder abnehmbar — die Standardlösung zur Miete.", "Aktuellen Preis bei Amazon prüfen * →", "fensterabdichtung+mobile+klimaanlage+klett", "shade"),
+   ("Abluft-Panel für Kippfenster", "Feste Variante", "Starres Panel statt Stoff: dichtet besser ab, will aber einmal passend gemacht werden.", "Aktuellen Preis bei Amazon prüfen * →", "kippfenster+abluft+panel+klimaanlage", "ac"),
+   ("Dachfenster-Abdichtung", "Für schräge Fenster", "Eigene Form für Velux-artige Fenster — Schiebefenster-Sets passen dort nicht.", "Aktuellen Preis bei Amazon prüfen * →", "dachfenster+abdichtung+klimaanlage", "shade"),
  ],
  "fensterabdichtung-selber-bauen": [
-   ("Hohlkammerplatte zum Zuschneiden", "Das Grundmaterial", "Leicht, stabil, mit Cutter zu schneiden — die Basis der selbstgebauten Platte.", "Preis vor Ort prüfen", "hohlkammerplatte+zuschnitt", "shade"),
-   ("Magnetband, selbstklebend", "Abnehmbar befestigen", "Hält die Platte im Rahmen und lässt sie zum Lüften in Sekunden abnehmen.", "Preis vor Ort prüfen", "magnetband+selbstklebend", "shade"),
-   ("Schaumstoff-Dichtungsband", "Gegen die Restspalte", "Schließt die Fuge zwischen Platte und Rahmen — dort geht sonst die meiste Kühlleistung verloren.", "Preis vor Ort prüfen", "fensterdichtung+schaumstoffband", "shade"),
+   ("Hohlkammerplatte zum Zuschneiden", "Das Grundmaterial", "Leicht, stabil, mit Cutter zu schneiden — die Basis der selbstgebauten Platte.", "Aktuellen Preis bei Amazon prüfen * →", "hohlkammerplatte+zuschnitt", "shade"),
+   ("Magnetband, selbstklebend", "Abnehmbar befestigen", "Hält die Platte im Rahmen und lässt sie zum Lüften in Sekunden abnehmen.", "Aktuellen Preis bei Amazon prüfen * →", "magnetband+selbstklebend", "shade"),
+   ("Schaumstoff-Dichtungsband", "Gegen die Restspalte", "Schließt die Fuge zwischen Platte und Rahmen — dort geht sonst die meiste Kühlleistung verloren.", "Aktuellen Preis bei Amazon prüfen * →", "fensterdichtung+schaumstoffband", "shade"),
  ],
  "mobile-klimaanlage-tropft-wasser": [
-   ("Kondensat-Ablaufschlauch", "Dauerablauf statt Eimer", "Führt das Kondensat kontinuierlich ab, statt dass der Tank überläuft.", "Preis vor Ort prüfen", "kondensatschlauch+mobile+klimaanlage", "dehum"),
-   ("Kleine Wasserwaage", "Die häufigste Ursache", "Steht das Gerät schief, läuft das Wasser an der falschen Stelle heraus — zuerst prüfen, bevor du etwas kaufst.", "Preis vor Ort prüfen", "wasserwaage+klein", "purifier"),
-   ("Kondensatpumpe", "Wenn kein Gefälle da ist", "Nötig, wenn der Ablauf höher liegt als das Gerät — sonst läuft nichts ab.", "Preis vor Ort prüfen", "kondensatpumpe+klimaanlage", "dehum"),
+   ("Kondensat-Ablaufschlauch", "Dauerablauf statt Eimer", "Führt das Kondensat kontinuierlich ab, statt dass der Tank überläuft.", "Aktuellen Preis bei Amazon prüfen * →", "kondensatschlauch+mobile+klimaanlage", "dehum"),
+   ("Kleine Wasserwaage", "Die häufigste Ursache", "Steht das Gerät schief, läuft das Wasser an der falschen Stelle heraus — zuerst prüfen, bevor du etwas kaufst.", "Aktuellen Preis bei Amazon prüfen * →", "wasserwaage+klein", "purifier"),
+   ("Kondensatpumpe", "Wenn kein Gefälle da ist", "Nötig, wenn der Ablauf höher liegt als das Gerät — sonst läuft nichts ab.", "Aktuellen Preis bei Amazon prüfen * →", "kondensatpumpe+klimaanlage", "dehum"),
  ],
  "mobile-klimaanlage-kuehlt-nicht": [
-   ("Fensterabdichtung", "Die größte versteckte Ursache", "Ein offener Fensterspalt frisst den Großteil der Kühlleistung — das ist häufiger die Ursache als ein schwaches Gerät.", "Preis vor Ort prüfen", "klimaanlage+fensterabdichtung", "shade"),
-   ("Ersatz-Filter", "Wenn der Luftstrom schwach ist", "Ein zugesetzter Filter drosselt den Luftstrom spürbar; waschen hilft, irgendwann hilft nur tauschen.", "Preis vor Ort prüfen", "klimaanlage+ersatzfilter+universal", "purifier"),
-   ("Schlauch-Adapter", "Gegen Leckluft am Schlauch", "Undichte Übergänge blasen warme Luft zurück in den Raum.", "Preis vor Ort prüfen", "abluftschlauch+adapter+verbinder", "ac"),
+   ("Fensterabdichtung", "Die größte versteckte Ursache", "Ein offener Fensterspalt frisst den Großteil der Kühlleistung — das ist häufiger die Ursache als ein schwaches Gerät.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+fensterabdichtung", "shade"),
+   ("Ersatz-Filter", "Wenn der Luftstrom schwach ist", "Ein zugesetzter Filter drosselt den Luftstrom spürbar; waschen hilft, irgendwann hilft nur tauschen.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+ersatzfilter+universal", "purifier"),
+   ("Schlauch-Adapter", "Gegen Leckluft am Schlauch", "Undichte Übergänge blasen warme Luft zurück in den Raum.", "Aktuellen Preis bei Amazon prüfen * →", "abluftschlauch+adapter+verbinder", "ac"),
  ],
  "mobile-klimaanlage-zu-laut": [
    ("Antivibrationsmatte", "Gegen Körperschall", "Entkoppelt das Gerät vom Boden — gegen das Brummen, das durch die Decke zieht.", "10–20 €", "antivibrationsmatte+klimaanlage", "shade"),
-   ("Ersatz-Filter", "Wenn das Gebläse pfeift", "Ein verstopfter Filter zwingt das Gebläse auf höhere Drehzahl — und die hört man.", "Preis vor Ort prüfen", "klimaanlage+ersatzfilter+universal", "purifier"),
+   ("Ersatz-Filter", "Wenn das Gebläse pfeift", "Ein verstopfter Filter zwingt das Gebläse auf höhere Drehzahl — und die hört man.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+ersatzfilter+universal", "purifier"),
  ],
  "klimaanlage-nachts-laufen-lassen": [
-   ("WLAN-Steckdose mit Zeitschaltung", "Statt durchlaufen zu lassen", "Schaltet das Gerät nachts ab und morgens wieder an. Wichtig: Nicht jedes Modell startet nach Stromunterbrechung selbst wieder — vorher am eigenen Gerät testen.", "Preis vor Ort prüfen", "wlan+steckdose+zeitschaltuhr", "purifier"),
-   ("Fensterabdichtung", "Damit die Nacht reicht", "Was nachts gekühlt wurde, hält nur bei dichtem Fenster bis zum Morgen.", "Preis vor Ort prüfen", "klimaanlage+fensterabdichtung", "shade"),
+   ("WLAN-Steckdose mit Zeitschaltung", "Statt durchlaufen zu lassen", "Schaltet das Gerät nachts ab und morgens wieder an. Wichtig: Nicht jedes Modell startet nach Stromunterbrechung selbst wieder — vorher am eigenen Gerät testen.", "Aktuellen Preis bei Amazon prüfen * →", "wlan+steckdose+zeitschaltuhr", "purifier"),
+   ("Fensterabdichtung", "Damit die Nacht reicht", "Was nachts gekühlt wurde, hält nur bei dichtem Fenster bis zum Morgen.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+fensterabdichtung", "shade"),
  ],
  "bester-luftkuehler": [
-   ("Entkalker / Antikalk", "Der häufigste Wartungsfehler", "Kalk auf den Matten kostet Verdunstungsleistung — der Tank will regelmäßig entkalkt werden.", "Preis vor Ort prüfen", "antikalk+luftk%C3%BChler", "dehum"),
-   ("Ersatz-Filtermatte", "Wenn es muffelt", "Die Matte ist Verschleißteil; riecht sie nach dem Trocknen weiter, hilft nur Tausch.", "Preis vor Ort prüfen", "filtermatte+zuschnitt+luftk%C3%BChler", "purifier"),
-   ("Kühlakkus für den Tank", "Für ein paar Grad mehr", "Viele Geräte liefern Akkus mit; Nachkaufen bringt spürbar kältere Ausblasluft.", "Preis vor Ort prüfen", "k%C3%BChlakku+luftk%C3%BChler", "cooler"),
+   ("Entkalker / Antikalk", "Der häufigste Wartungsfehler", "Kalk auf den Matten kostet Verdunstungsleistung — der Tank will regelmäßig entkalkt werden.", "Aktuellen Preis bei Amazon prüfen * →", "antikalk+luftk%C3%BChler", "dehum"),
+   ("Ersatz-Filtermatte", "Wenn es muffelt", "Die Matte ist Verschleißteil; riecht sie nach dem Trocknen weiter, hilft nur Tausch.", "Aktuellen Preis bei Amazon prüfen * →", "filtermatte+zuschnitt+luftk%C3%BChler", "purifier"),
+   ("Kühlakkus für den Tank", "Für ein paar Grad mehr", "Viele Geräte liefern Akkus mit; Nachkaufen bringt spürbar kältere Ausblasluft.", "Aktuellen Preis bei Amazon prüfen * →", "k%C3%BChlakku+luftk%C3%BChler", "cooler"),
  ],
  # Category-strategy round 2026-08-25 (owner: research fees/conversion, pick
  # categories, then build). Decision memo: docs/amazon-category-strategy-2026-08.md.
@@ -1268,121 +1268,121 @@ CONTEXT_MODELS = {
  # never a replacement unit. Search links by part name (ASIN convention:
  # verified ASINs only, and consumables have none verified yet).
  "tineco-saugt-nicht-mehr": [
-   ("Ersatzfilter-Set (Tineco-kompatibel)", "Die häufigste Ursache", "Zugesetzte Filterlamellen sind laut den verlinkten Anleitungen der Grund Nr. 1 für schwache Saugleistung — Wechselrhythmus schlägt Nachkaufen im Defektfall.", "Preis vor Ort prüfen", "tineco+ersatzfilter", "purifier"),
-   ("Ersatz-Bürstenrolle", "Wenn die Walze blockiert", "Haare und Fasern um die Walze bremsen den Luftstrom, bevor irgendetwas defekt ist — eine Reserve-Rolle macht die Reinigung zur 5-Minuten-Sache.", "Preis vor Ort prüfen", "tineco+b%C3%BCrstenrolle+ersatz", "purifier"),
-   ("Reinigungslösung für Waschsauger", "Schont Schlauch & Dichtungen", "Zu scharfe Reiniger nennt die verlinkte Schlauch-Anleitung als eine Ursache für Materialermüdung — die freigegebene Lösung ist die billigere Versicherung.", "Preis vor Ort prüfen", "tineco+reinigungsl%C3%B6sung", "purifier"),
+   ("Ersatzfilter-Set (Tineco-kompatibel)", "Die häufigste Ursache", "Zugesetzte Filterlamellen sind laut den verlinkten Anleitungen der Grund Nr. 1 für schwache Saugleistung — Wechselrhythmus schlägt Nachkaufen im Defektfall.", "Aktuellen Preis bei Amazon prüfen * →", "tineco+ersatzfilter", "purifier"),
+   ("Ersatz-Bürstenrolle", "Wenn die Walze blockiert", "Haare und Fasern um die Walze bremsen den Luftstrom, bevor irgendetwas defekt ist — eine Reserve-Rolle macht die Reinigung zur 5-Minuten-Sache.", "Aktuellen Preis bei Amazon prüfen * →", "tineco+b%C3%BCrstenrolle+ersatz", "purifier"),
+   ("Reinigungslösung für Waschsauger", "Schont Schlauch & Dichtungen", "Zu scharfe Reiniger nennt die verlinkte Schlauch-Anleitung als eine Ursache für Materialermüdung — die freigegebene Lösung ist die billigere Versicherung.", "Aktuellen Preis bei Amazon prüfen * →", "tineco+reinigungsl%C3%B6sung", "purifier"),
  ],
  "infrarotheizung-garage": [
-   ("Infrarot-Heizstrahler (Wand/Decke)", "Punktwärme am Arbeitsplatz", "Wärmt dich und die Werkbank direkt statt der Garagenluft — der Einsatzfall, für den Infrarot in der ungedämmten Garage gebaut ist.", "Preis vor Ort prüfen", "infrarot+heizstrahler+werkstatt+wandmontage", "heater"),
-   ("Frostwächter mit Thermostat", "Nur frostfrei halten", "Springt erst unterhalb der eingestellten Temperatur an — für reinen Frostschutz die sparsamere Lösung als ein Panel im Dauerbetrieb.", "Preis vor Ort prüfen", "frostw%C3%A4chter+thermostat", "heater"),
-   ("Steckdosen-Thermostat", "Abschaltung nachrüsten", "Schaltet einen vorhandenen Strahler temperaturgesteuert — Dauerbetrieb ist laut der Rechnung auf dieser Seite der teuerste Fehler.", "Preis vor Ort prüfen", "steckdosen+thermostat+heizung", "heater"),
+   ("Infrarot-Heizstrahler (Wand/Decke)", "Punktwärme am Arbeitsplatz", "Wärmt dich und die Werkbank direkt statt der Garagenluft — der Einsatzfall, für den Infrarot in der ungedämmten Garage gebaut ist.", "Aktuellen Preis bei Amazon prüfen * →", "infrarot+heizstrahler+werkstatt+wandmontage", "heater"),
+   ("Frostwächter mit Thermostat", "Nur frostfrei halten", "Springt erst unterhalb der eingestellten Temperatur an — für reinen Frostschutz die sparsamere Lösung als ein Panel im Dauerbetrieb.", "Aktuellen Preis bei Amazon prüfen * →", "frostw%C3%A4chter+thermostat", "heater"),
+   ("Steckdosen-Thermostat", "Abschaltung nachrüsten", "Schaltet einen vorhandenen Strahler temperaturgesteuert — Dauerbetrieb ist laut der Rechnung auf dieser Seite der teuerste Fehler.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
  ],
  "schimmel-wand-kommt-wieder": [
-   ("Hygrometer (innen)", "Die Zahl vor jedem Kauf", "Erst messen, dann kaufen: entscheidend ist der Wert an der kalten Stelle, nicht in der Raummitte. Rund 10 €.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Infrarot-Thermometer", "Wie kalt ist die Ecke wirklich", "Misst die Oberflächentemperatur der Wand — genau die Größe, um die es auf dieser Seite geht.", "Preis vor Ort prüfen", "thermometer+infrarot+oberfl%C3%A4che", "purifier"),
-   ("Luftentfeuchter", "Vorbeugen, nicht heilen", "Hält die Raumfeuchte unten, damit an der kalten Stelle gar nichts kondensiert. Vorhandenen Bewuchs entfernt er nicht.", "Preis vor Ort prüfen", "luftentfeuchter", "dehum"),
+   ("Hygrometer (innen)", "Die Zahl vor jedem Kauf", "Erst messen, dann kaufen: entscheidend ist der Wert an der kalten Stelle, nicht in der Raummitte. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Infrarot-Thermometer", "Wie kalt ist die Ecke wirklich", "Misst die Oberflächentemperatur der Wand — genau die Größe, um die es auf dieser Seite geht.", "Aktuellen Preis bei Amazon prüfen * →", "thermometer+infrarot+oberfl%C3%A4che", "purifier"),
+   ("Luftentfeuchter", "Vorbeugen, nicht heilen", "Hält die Raumfeuchte unten, damit an der kalten Stelle gar nichts kondensiert. Vorhandenen Bewuchs entfernt er nicht.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter", "dehum"),
  ],
  "schimmel-bad-fugen": [
-   ("Duschabzieher", "Die wirksamste Minute", "Das Wasser von Fliesen und Fuge zu ziehen ist laut dieser Seite der wirksamste Einzelschritt — und der billigste.", "Preis vor Ort prüfen", "duschabzieher+abzieher+dusche", "purifier"),
-   ("Sanitärsilikon", "Wenn die Fuge erneuert wird", "Sobald der Belag im Silikon sitzt, hilft kein Reiniger mehr — dann wird die Fuge gezogen und neu gesetzt.", "Preis vor Ort prüfen", "sanit%C3%A4r+silikon+schimmelresistent", "purifier"),
-   ("Hygrometer (innen)", "Der Spitzenwert nach dem Duschen", "Zeigt, ob die Feuchte in der halben Stunde danach wirklich runtergeht. Rund 10 €.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
+   ("Duschabzieher", "Die wirksamste Minute", "Das Wasser von Fliesen und Fuge zu ziehen ist laut dieser Seite der wirksamste Einzelschritt — und der billigste.", "Aktuellen Preis bei Amazon prüfen * →", "duschabzieher+abzieher+dusche", "purifier"),
+   ("Sanitärsilikon", "Wenn die Fuge erneuert wird", "Sobald der Belag im Silikon sitzt, hilft kein Reiniger mehr — dann wird die Fuge gezogen und neu gesetzt.", "Aktuellen Preis bei Amazon prüfen * →", "sanit%C3%A4r+silikon+schimmelresistent", "purifier"),
+   ("Hygrometer (innen)", "Der Spitzenwert nach dem Duschen", "Zeigt, ob die Feuchte in der halben Stunde danach wirklich runtergeht. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
  ],
  "schimmel-kleiderschrank": [
-   ("Hygrometer (innen)", "Messen, wo es zählt", "Der Wert hinter und im Schrank entscheidet, nicht der in der Raummitte. Rund 10 €.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Luftentfeuchter-Granulat", "Für den Schrank selbst", "Passiv, klein, für ein geschlossenes Möbel — der elektrische Entfeuchter ist für den Raum, nicht für den Schrank.", "Preis vor Ort prüfen", "luftentfeuchter+granulat", "dehum"),
-   ("Granulat-Nachfüllpack", "Der laufende Posten", "Granulat ist ein Verbrauchsmaterial — das gehört in die Rechnung, bevor du dich dafür entscheidest.", "Preis vor Ort prüfen", "raumentfeuchter+granulat+nachf%C3%BCll", "dehum"),
+   ("Hygrometer (innen)", "Messen, wo es zählt", "Der Wert hinter und im Schrank entscheidet, nicht der in der Raummitte. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Luftentfeuchter-Granulat", "Für den Schrank selbst", "Passiv, klein, für ein geschlossenes Möbel — der elektrische Entfeuchter ist für den Raum, nicht für den Schrank.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+granulat", "dehum"),
+   ("Granulat-Nachfüllpack", "Der laufende Posten", "Granulat ist ein Verbrauchsmaterial — das gehört in die Rechnung, bevor du dich dafür entscheidest.", "Aktuellen Preis bei Amazon prüfen * →", "raumentfeuchter+granulat+nachf%C3%BCll", "dehum"),
  ],
  "infrarotheizung-badezimmer": [
-   ("Infrarotheizung fürs Bad", "Der Normalfall", "Panel auf die freie Wandfläche. Die Watt-Tabelle oben nennt für ein 6-m²-Bad je nach Dämmung 360 bis 600 W — nicht selbst getestet.", "Preis vor Ort prüfen", "infrarotheizung+bad", "heater"),
-   ("Spiegelheizung", "Wenn keine Wand frei ist", "Löst das eigentliche Bad-Problem, den Platz. Schutzart und Montage stehen in der Produktangabe und gehören dort geprüft.", "Preis vor Ort prüfen", "spiegelheizung+bad", "heater"),
-   ("Steckdosen-Thermostat mit Timer", "Damit es nur morgens läuft", "Die Gegenrechnung auf dieser Seite betrifft das vergessene Panel — die Abschaltung ist der billigste Schutz davor.", "Preis vor Ort prüfen", "steckdosen+thermostat+heizung", "heater"),
+   ("Infrarotheizung fürs Bad", "Der Normalfall", "Panel auf die freie Wandfläche. Die Watt-Tabelle oben nennt für ein 6-m²-Bad je nach Dämmung 360 bis 600 W — nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+bad", "heater"),
+   ("Spiegelheizung", "Wenn keine Wand frei ist", "Löst das eigentliche Bad-Problem, den Platz. Schutzart und Montage stehen in der Produktangabe und gehören dort geprüft.", "Aktuellen Preis bei Amazon prüfen * →", "spiegelheizung+bad", "heater"),
+   ("Steckdosen-Thermostat mit Timer", "Damit es nur morgens läuft", "Die Gegenrechnung auf dieser Seite betrifft das vergessene Panel — die Abschaltung ist der billigste Schutz davor.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
  ],
  "infrarotheizung-standgeraet": [
-   ("Infrarotheizung als Standgerät", "Ohne Bohren, ohne Erlaubnis", "Aufstellen, einstecken, beim Auszug rückstandslos mitnehmen — der eine echte Vorteil dieser Bauform.", "Preis vor Ort prüfen", "infrarotheizung+standger%C3%A4t", "heater"),
-   ("Steckdosen-Thermostat mit Timer", "Damit es nicht den Abend durchläuft", "Die Rechnung auf dieser Seite zeigt: teuer wird der Dauerbetrieb, nicht die Wattzahl.", "Preis vor Ort prüfen", "steckdosen+thermostat+heizung", "heater"),
-   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Zeigt, was das Gerät wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Preis vor Ort prüfen", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Infrarotheizung als Standgerät", "Ohne Bohren, ohne Erlaubnis", "Aufstellen, einstecken, beim Auszug rückstandslos mitnehmen — der eine echte Vorteil dieser Bauform.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+standger%C3%A4t", "heater"),
+   ("Steckdosen-Thermostat mit Timer", "Damit es nicht den Abend durchläuft", "Die Rechnung auf dieser Seite zeigt: teuer wird der Dauerbetrieb, nicht die Wattzahl.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
+   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Zeigt, was das Gerät wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
  ],
  "infrarotheizung-decke-oder-wand": [
-   ("Infrarotheizung zur Deckenmontage", "Wenn keine Wand mehr frei ist", "Strahlt nach unten auf die Zone darunter. Befestigungsmaterial und zulässiger Untergrund stehen in der Montageanleitung.", "Preis vor Ort prüfen", "infrarotheizung+deckenmontage", "heater"),
-   ("Bildheizung", "Dasselbe Gerät mit Motiv", "Reine Optikfrage — die Wattzahl entscheidet, nicht das Bild. Die Auswahl an Größen ist kleiner als bei schlichten Panels.", "Preis vor Ort prüfen", "infrarotheizung+bild", "heater"),
-   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft das Panel durch — egal, ob es an der Wand oder an der Decke hängt.", "Preis vor Ort prüfen", "infrarotheizung+mit+thermostat", "heater"),
+   ("Infrarotheizung zur Deckenmontage", "Wenn keine Wand mehr frei ist", "Strahlt nach unten auf die Zone darunter. Befestigungsmaterial und zulässiger Untergrund stehen in der Montageanleitung.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+deckenmontage", "heater"),
+   ("Bildheizung", "Dasselbe Gerät mit Motiv", "Reine Optikfrage — die Wattzahl entscheidet, nicht das Bild. Die Auswahl an Größen ist kleiner als bei schlichten Panels.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+bild", "heater"),
+   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft das Panel durch — egal, ob es an der Wand oder an der Decke hängt.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
  ],
  "infrarotheizung-ratgeber": [
-   ("Schmidbauer Infrarotheizung", "Markenvergleich", "Vor dem Kauf Wattzahl, Thermostat und Montageart des konkreten Modells vergleichen. Nicht selbst getestet; die Marke allein entscheidet nicht über die Heizkosten.", "Preis vor Ort prüfen", "Schmidbauer+Infrarotheizung", "heater"),
-   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft die Paneele durch — mit schaltet sie nur, wenn der Raum es braucht.", "Preis vor Ort prüfen", "infrarotheizung+mit+thermostat", "heater"),
-   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Steckdosen-Messgerät zeigt, was die Heizung wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Preis vor Ort prüfen", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Schmidbauer Infrarotheizung", "Markenvergleich", "Vor dem Kauf Wattzahl, Thermostat und Montageart des konkreten Modells vergleichen. Nicht selbst getestet; die Marke allein entscheidet nicht über die Heizkosten.", "Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Infrarotheizung", "heater"),
+   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft die Paneele durch — mit schaltet sie nur, wenn der Raum es braucht.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
+   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Steckdosen-Messgerät zeigt, was die Heizung wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
  ],
  "heizluefter-stromsparend": [
-   ("Heizlüfter mit Thermostat & Timer", "Das Sparmerkmal", "Der Stromspar-Hebel ist nicht das Gerät, sondern die Abschaltung — Thermostat und Timer machen den Unterschied.", "Preis vor Ort prüfen", "heizl%C3%BCfter+thermostat+timer", "heater"),
-   ("Energiekostenmessgerät", "Erst messen", "Zeigt, was der Heizlüfter wirklich kostet — die Rechnung dazu steht auf dieser Seite.", "Preis vor Ort prüfen", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
-   ("Infrarotheizung", "Die Alternative für längere Laufzeiten", "Wer täglich stundenlang heizt, fährt mit Strahlungswärme oft besser — der Vergleich steht im Ratgeber.", "Preis vor Ort prüfen", "infrarotheizung+mit+thermostat", "heater"),
+   ("Heizlüfter mit Thermostat & Timer", "Das Sparmerkmal", "Der Stromspar-Hebel ist nicht das Gerät, sondern die Abschaltung — Thermostat und Timer machen den Unterschied.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+thermostat+timer", "heater"),
+   ("Energiekostenmessgerät", "Erst messen", "Zeigt, was der Heizlüfter wirklich kostet — die Rechnung dazu steht auf dieser Seite.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Infrarotheizung", "Die Alternative für längere Laufzeiten", "Wer täglich stundenlang heizt, fährt mit Strahlungswärme oft besser — der Vergleich steht im Ratgeber.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
  ],
  "luftentfeuchter-ratgeber": [
-   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Preis vor Ort prüfen", "pro+breeze+luftentfeuchter+20l", "dehum"),
-   ("Comfee MDDF-20DEN7", "Modelldaten vergleichen", "Entzugsleistung bei passender Temperatur und Feuchte, Strombedarf sowie Tank- oder Schlauchablauf vor dem Kauf prüfen. Nicht selbst getestet.", "Preis vor Ort prüfen", "Comfee+MDDF-20DEN7+Luftentfeuchter", "dehum"),
-   ("Hygrometer", "Erst messen", "Temperatur und relative Feuchte wiederholt messen. Der Verlauf und die Feuchteursache entscheiden, ob ein Gerät nötig ist.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
+   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "pro+breeze+luftentfeuchter+20l", "dehum"),
+   ("Comfee MDDF-20DEN7", "Modelldaten vergleichen", "Entzugsleistung bei passender Temperatur und Feuchte, Strombedarf sowie Tank- oder Schlauchablauf vor dem Kauf prüfen. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Comfee+MDDF-20DEN7+Luftentfeuchter", "dehum"),
+   ("Hygrometer", "Erst messen", "Temperatur und relative Feuchte wiederholt messen. Der Verlauf und die Feuchteursache entscheiden, ob ein Gerät nötig ist.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
  ],
  "luftentfeuchter-gegen-schimmel": [
-   ("Luftentfeuchter mit Hygrostat", "Das eigentliche Werkzeug", "Hält die Luftfeuchte automatisch unter der Schimmelschwelle — genau das, was dieser Ratgeber erklärt.", "Preis vor Ort prüfen", "luftentfeuchter+mit+hygrostat", "dehum"),
-   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Preis vor Ort prüfen", "pro+breeze+luftentfeuchter+20l", "dehum"),
-   ("Hygrometer", "Kontrolle statt Hoffnung", "Nach der Entfernung zeigt nur der Messwert, ob die Ursache wirklich weg ist.", "Preis vor Ort prüfen", "hygrometer+luftfeuchtigkeit+innen", "purifier"),
+   ("Luftentfeuchter mit Hygrostat", "Das eigentliche Werkzeug", "Hält die Luftfeuchte automatisch unter der Schimmelschwelle — genau das, was dieser Ratgeber erklärt.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+hygrostat", "dehum"),
+   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "pro+breeze+luftentfeuchter+20l", "dehum"),
+   ("Hygrometer", "Kontrolle statt Hoffnung", "Nach der Entfernung zeigt nur der Messwert, ob die Ursache wirklich weg ist.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+luftfeuchtigkeit+innen", "purifier"),
  ],
  "waesche-trocknen-wohnung": [
-   ("Luftentfeuchter fürs Wäschetrocknen", "Das eigentliche Werkzeug", "Zieht die Feuchte aus der Luft, die sonst an den Außenwänden landet.", "Preis vor Ort prüfen", "luftentfeuchter+w%C3%A4schetrocknen", "dehum"),
-   ("Hygrometer", "Die Warnschwelle", "Über 60 % relativer Feuchte beginnt das Schimmelrisiko — ohne Messgerät merkst du es zu spät.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Standtrockner", "Mehr Fläche, schneller trocken", "Je mehr Wäsche frei hängt, desto schneller ist sie trocken und desto kürzer die feuchte Phase.", "Preis vor Ort prüfen", "w%C3%A4schest%C3%A4nder+standtrockner", "shade"),
+   ("Luftentfeuchter fürs Wäschetrocknen", "Das eigentliche Werkzeug", "Zieht die Feuchte aus der Luft, die sonst an den Außenwänden landet.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+w%C3%A4schetrocknen", "dehum"),
+   ("Hygrometer", "Die Warnschwelle", "Über 60 % relativer Feuchte beginnt das Schimmelrisiko — ohne Messgerät merkst du es zu spät.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Standtrockner", "Mehr Fläche, schneller trocken", "Je mehr Wäsche frei hängt, desto schneller ist sie trocken und desto kürzer die feuchte Phase.", "Aktuellen Preis bei Amazon prüfen * →", "w%C3%A4schest%C3%A4nder+standtrockner", "shade"),
  ],
  "luftentfeuchter-keller": [
-   ("Hygrometer", "Vor jedem Kauf", "Im Keller entscheidet der Messwert, ob Lüften hilft oder schadet — rate nicht.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Raumentfeuchter (Granulat)", "Für kleine Kellerräume", "Kein Strom, kein Schlauch — für abgeschlossene kleine Räume oft ausreichend.", "Preis vor Ort prüfen", "raumentfeuchter+granulat", "dehum"),
-   ("Luftentfeuchter mit Schlauchanschluss", "Dauerbetrieb ohne Eimer", "Im Keller will niemand täglich den Tank leeren — Schlauchanschluss in den Ablauf.", "Preis vor Ort prüfen", "luftentfeuchter+mit+schlauch", "dehum"),
+   ("Hygrometer", "Vor jedem Kauf", "Im Keller entscheidet der Messwert, ob Lüften hilft oder schadet — rate nicht.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Raumentfeuchter (Granulat)", "Für kleine Kellerräume", "Kein Strom, kein Schlauch — für abgeschlossene kleine Räume oft ausreichend.", "Aktuellen Preis bei Amazon prüfen * →", "raumentfeuchter+granulat", "dehum"),
+   ("Luftentfeuchter mit Schlauchanschluss", "Dauerbetrieb ohne Eimer", "Im Keller will niemand täglich den Tank leeren — Schlauchanschluss in den Ablauf.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+schlauch", "dehum"),
  ],
  # Fast-strike 2026-08-25 (rising: "schimmel im keller entfernen" v=108.750).
  # Every product type below is named in the article body itself; the third item
  # is the page's core judgement (removal without dehumidifying = subscription
  # to mold), funneling into the keller money cluster.
  "schimmel-im-keller-entfernen": [
-   ("Schimmelentferner (chlorfrei)", "Für den Keller erste Wahl", "Wasserstoffperoxid-Basis — wirkt gegen den Belag, ohne Chlordämpfe im schlecht belüfteten Keller.", "Preis vor Ort prüfen", "schimmelentferner+chlorfrei", "purifier"),
-   ("Hygrometer", "Erst messen, dann schrubben", "Ob der Keller überhaupt im kritischen Feuchtebereich liegt, entscheidet der Messwert — nicht die Nase.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Luftentfeuchter mit Schlauchanschluss", "Damit er nicht wiederkommt", "Entfernen ohne Entfeuchten ist ein Abo auf Schimmel — Dauerablauf in den Bodenablauf, fertig.", "Preis vor Ort prüfen", "luftentfeuchter+mit+schlauch", "dehum"),
+   ("Schimmelentferner (chlorfrei)", "Für den Keller erste Wahl", "Wasserstoffperoxid-Basis — wirkt gegen den Belag, ohne Chlordämpfe im schlecht belüfteten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "schimmelentferner+chlorfrei", "purifier"),
+   ("Hygrometer", "Erst messen, dann schrubben", "Ob der Keller überhaupt im kritischen Feuchtebereich liegt, entscheidet der Messwert — nicht die Nase.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Luftentfeuchter mit Schlauchanschluss", "Damit er nicht wiederkommt", "Entfernen ohne Entfeuchten ist ein Abo auf Schimmel — Dauerablauf in den Bodenablauf, fertig.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+schlauch", "dehum"),
  ],
  "mobile-klimaanlage-stinkt-schimmel": [
-   ("Klimaanlagen-Reiniger (Schaum)", "An die Quelle", "Der Geruch sitzt im Biofilm auf dem Verdampfer — Sprühschaum kommt dorthin, wo Wischen nicht hinreicht.", "ab ca. 10 €", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
-   ("Ersatz-Filter", "Wenn der Geruch bleibt", "Ein Filter, der nach dem Waschen und Trocknen weiter riecht, ist durch — dann hilft nur Tauschen.", "ab ca. 12 €", "klimaanlage+ersatzfilter+universal", "purifier"),
-   ("Hygrometer", "Vorbeugen statt nachputzen", "Der Geruch kommt aus Restfeuchte. Wer die Luftfeuchte im Blick hat, merkt früher, wann Nachtrocknen nötig ist.", "ab ca. 10 €", "hygrometer+luftfeuchtigkeit+innen", "dehum"),
+   ("Klimaanlagen-Reiniger (Schaum)", "An die Quelle", "Der Geruch sitzt im Biofilm auf dem Verdampfer — Sprühschaum kommt dorthin, wo Wischen nicht hinreicht.", "Aktuellen Tagespreis prüfen", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
+   ("Ersatz-Filter", "Wenn der Geruch bleibt", "Ein Filter, der nach dem Waschen und Trocknen weiter riecht, ist durch — dann hilft nur Tauschen.", "Aktuellen Tagespreis prüfen", "klimaanlage+ersatzfilter+universal", "purifier"),
+   ("Hygrometer", "Vorbeugen statt nachputzen", "Der Geruch kommt aus Restfeuchte. Wer die Luftfeuchte im Blick hat, merkt früher, wann Nachtrocknen nötig ist.", "Aktuellen Tagespreis prüfen", "hygrometer+luftfeuchtigkeit+innen", "dehum"),
  ],
  "klimaanlage-reinigen": [
-   ("Klimaanlagen-Reiniger (Schaum)", "Gegen muffigen Geruch", "Sprühschaum für Verdampfer und Lamellen — löst den Biofilm, der den Geruch verursacht.", "ab ca. 10 €", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
-   ("Ersatz-Filter", "Wenn Waschen nicht mehr reicht", "Filter altern: Ist das Vlies grau und bleibt es nach dem Trocknen grau, ist Tauschen billiger als Nachkaufen von Kühlleistung.", "ab ca. 12 €", "klimaanlage+ersatzfilter+universal", "purifier"),
-   ("Entkalker für den Wassertank", "Luftkühler & Verdunster", "Zitronensäure oder Haushaltsentkalker gegen die Kalkschicht im Tank und auf den Matten.", "ab ca. 8 €", "zitronens%C3%A4ure+entkalker+haushalt", "dehum"),
-   ("Lamellenkamm & Reinigungsbürste", "Verbogene Lamellen", "Richtet gedrückte Lamellen wieder auf und kommt zwischen die Rippen, wo ein Tuch nicht hinkommt.", "ab ca. 9 €", "lamellenkamm+k%C3%BChlrippen+b%C3%BCrste", "fan"),
+   ("Klimaanlagen-Reiniger (Schaum)", "Gegen muffigen Geruch", "Sprühschaum für Verdampfer und Lamellen — löst den Biofilm, der den Geruch verursacht.", "Aktuellen Tagespreis prüfen", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
+   ("Ersatz-Filter", "Wenn Waschen nicht mehr reicht", "Filter altern: Ist das Vlies grau und bleibt es nach dem Trocknen grau, ist Tauschen billiger als Nachkaufen von Kühlleistung.", "Aktuellen Tagespreis prüfen", "klimaanlage+ersatzfilter+universal", "purifier"),
+   ("Entkalker für den Wassertank", "Luftkühler & Verdunster", "Zitronensäure oder Haushaltsentkalker gegen die Kalkschicht im Tank und auf den Matten.", "Aktuellen Tagespreis prüfen", "zitronens%C3%A4ure+entkalker+haushalt", "dehum"),
+   ("Lamellenkamm & Reinigungsbürste", "Verbogene Lamellen", "Richtet gedrückte Lamellen wieder auf und kommt zwischen die Rippen, wo ein Tuch nicht hinkommt.", "Aktuellen Tagespreis prüfen", "lamellenkamm+k%C3%BChlrippen+b%C3%BCrste", "fan"),
  ],
  "klimaanlage-wohnmobil": [
-   ("12V-Campingventilator", "Autark & nachts", "Wenige Watt — läuft die ganze Nacht über die Bordbatterie, auch ohne Landstrom.", "ab 25 €", "campingventilator+12v", "fan"),
-   ("Thermomatte für die Frontscheibe", "Hitze abhalten", "Außen angebracht, bevor der Innenraum sich aufheizt — die günstigste wirksame Maßnahme.", "ab 40 €", "thermomatte+wohnmobil+aussen", "shade"),
+   ("12V-Campingventilator", "Autark & nachts", "Wenige Watt — läuft die ganze Nacht über die Bordbatterie, auch ohne Landstrom.", "Aktuellen Tagespreis prüfen", "campingventilator+12v", "fan"),
+   ("Thermomatte für die Frontscheibe", "Hitze abhalten", "Außen angebracht, bevor der Innenraum sich aufheizt — die günstigste wirksame Maßnahme.", "Aktuellen Tagespreis prüfen", "thermomatte+wohnmobil+aussen", "shade"),
    ("Dachklimaanlage fürs Reisemobil", "Echte Kühlung", "Kühlt zuverlässig, braucht aber Landstrom — 25–35 kg, Dachlast im Fahrzeugschein prüfen.", "€€€€ · ab ca. 1.500 €", "dachklimaanlage+wohnmobil", "ac"),
    ("Mobiles Gerät fürs Camping", "Fester Stellplatz", "Günstiger Einstieg mit 230 V und Abluftweg — mit Softstart/Inverter gegen die 6-A-Sicherung.", "€€ · ab ca. 250 €", "mobile+klimaanlage+camping", "mobileac"),
  ],
  "auto-bei-hitze-kuehlen": [
-   ("Sonnenschutz Frontscheibe", "Wirkt am meisten", "Hält die Sonne vor der Scheibe — das Auto heizt sich gar nicht erst auf.", "ab 15 €", "auto+sonnenschutz+frontscheibe", "shade"),
-   ("Sonnenschutz Seitenscheibe", "Für die Rückbank", "Netz oder Rollo für hinten — wichtig, wenn Kinder mitfahren.", "ab 12 €", "sonnenschutz+seitenscheibe+auto", "shade"),
-   ("Auto-Ventilator 12V", "Luft in Bewegung", "Über den Zigarettenanzünder — bewegt Luft, kühlt sie nicht.", "ab 20 €", "auto+ventilator+12v", "fan"),
+   ("Sonnenschutz Frontscheibe", "Wirkt am meisten", "Hält die Sonne vor der Scheibe — das Auto heizt sich gar nicht erst auf.", "Aktuellen Tagespreis prüfen", "auto+sonnenschutz+frontscheibe", "shade"),
+   ("Sonnenschutz Seitenscheibe", "Für die Rückbank", "Netz oder Rollo für hinten — wichtig, wenn Kinder mitfahren.", "Aktuellen Tagespreis prüfen", "sonnenschutz+seitenscheibe+auto", "shade"),
+   ("Auto-Ventilator 12V", "Luft in Bewegung", "Über den Zigarettenanzünder — bewegt Luft, kühlt sie nicht.", "Aktuellen Tagespreis prüfen", "auto+ventilator+12v", "fan"),
  ],
  # device_of() falls through to "ac" for every strom-* slug, so three energy
  # pages were topped with air-conditioner cards and a BTU sizing tool: someone
  # reading "Strom sparen im Haushalt" is not shopping for a Klimagerät. The
  # queries below are the ones each page's own body copy already links.
  "strom-sparen-haushalt": [
-   ("Strommessgerät für die Steckdose", "Erst messen", "Zeigt, welches Gerät wirklich zieht — ohne Messung ist jede Sparmaßnahme geraten.", "ab 15 €", "strommessgeraet+steckdose", "battery"),
-   ("Schaltbare Steckdosenleiste", "Standby killen", "Ein Schalter trennt Fernseher, Konsole und Netzteile komplett vom Netz.", "ab 12 €", "schaltbare+steckdosenleiste", "battery"),
-   ("Zeitschaltuhr / Smart-Steckdose", "Automatisch sparen", "Läuft nur dann, wenn es nötig ist — und mit dynamischem Tarif dann, wenn Strom billig ist.", "ab 10 €", "zeitschaltuhr+digital", "battery"),
+   ("Strommessgerät für die Steckdose", "Erst messen", "Zeigt, welches Gerät wirklich zieht — ohne Messung ist jede Sparmaßnahme geraten.", "Aktuellen Tagespreis prüfen", "strommessgeraet+steckdose", "battery"),
+   ("Schaltbare Steckdosenleiste", "Standby killen", "Ein Schalter trennt Fernseher, Konsole und Netzteile komplett vom Netz.", "Aktuellen Tagespreis prüfen", "schaltbare+steckdosenleiste", "battery"),
+   ("Zeitschaltuhr / Smart-Steckdose", "Automatisch sparen", "Läuft nur dann, wenn es nötig ist — und mit dynamischem Tarif dann, wenn Strom billig ist.", "Aktuellen Tagespreis prüfen", "zeitschaltuhr+digital", "battery"),
  ],
  "stromvergleich-check": [
-   ("Strommessgerät für die Steckdose", "Ursache finden", "Wenn der Verbrauch über dem Stromspiegel liegt, zeigt die Messung, welches Gerät schuld ist.", "ab 15 €", "strommessgeraet+steckdose", "battery"),
-   ("Schaltbare Steckdosenleiste", "Standby killen", "Dauerverbraucher am Schreibtisch und an der Medienwand komplett trennen.", "ab 12 €", "steckdosenleiste+schaltbar", "battery"),
+   ("Strommessgerät für die Steckdose", "Ursache finden", "Wenn der Verbrauch über dem Stromspiegel liegt, zeigt die Messung, welches Gerät schuld ist.", "Aktuellen Tagespreis prüfen", "strommessgeraet+steckdose", "battery"),
+   ("Schaltbare Steckdosenleiste", "Standby killen", "Dauerverbraucher am Schreibtisch und an der Medienwand komplett trennen.", "Aktuellen Tagespreis prüfen", "steckdosenleiste+schaltbar", "battery"),
  ],
  "strompreis-radar": [
-   ("Smarte Steckdose mit Messfunktion", "Last verschieben", "Schaltet Verbraucher in die billigen Stunden — die Voraussetzung, um vom dynamischen Tarif zu profitieren.", "ab 15 €", "smart+home+steckdose+messfunktion", "battery"),
+   ("Smarte Steckdose mit Messfunktion", "Last verschieben", "Schaltet Verbraucher in die billigen Stunden — die Voraussetzung, um vom dynamischen Tarif zu profitieren.", "Aktuellen Tagespreis prüfen", "smart+home+steckdose+messfunktion", "battery"),
  ],
  # Condensation on the inside of windows: the reader needs to know their
  # humidity, then lower it. The page's own body links the hygrometer search
@@ -1392,9 +1392,9 @@ CONTEXT_MODELS = {
  # criteria. No named models — no public-test consensus verified, so honest
  # category searches, like the dehumidifier and shade families.
  "heizdecke-stromverbrauch": [
-   ("Heizdecke mit Abschaltautomatik", "Fürs Bett & Sofa", "Das wichtigste Merkmal zuerst: schaltet nach 1–3 h selbst ab — zum Einschlafen gemacht.", "ab ca. 40 €", "heizdecke+abschaltautomatik+waschbar", "heater"),
-   ("Heizkissen", "Nacken & Rücken", "40–60 W reichen für die Zone, die wirklich friert — die kleinste Wärmequelle im Haus.", "ab ca. 20 €", "heizkissen+abschaltautomatik", "heater"),
-   ("Wärmeunterbett", "Vorheizen", "Wärmt das Bett vor dem Schlafen vor — ausschalten, einschlafen, Heizung bleibt unten.", "ab ca. 35 €", "waermeunterbett+abschaltautomatik", "heater"),
+   ("Heizdecke mit Abschaltautomatik", "Fürs Bett & Sofa", "Das wichtigste Merkmal zuerst: schaltet nach 1–3 h selbst ab — zum Einschlafen gemacht.", "Aktuellen Tagespreis prüfen", "heizdecke+abschaltautomatik+waschbar", "heater"),
+   ("Heizkissen", "Nacken & Rücken", "40–60 W reichen für die Zone, die wirklich friert — die kleinste Wärmequelle im Haus.", "Aktuellen Tagespreis prüfen", "heizkissen+abschaltautomatik", "heater"),
+   ("Wärmeunterbett", "Vorheizen", "Wärmt das Bett vor dem Schlafen vor — ausschalten, einschlafen, Heizung bleibt unten.", "Aktuellen Tagespreis prüfen", "waermeunterbett+abschaltautomatik", "heater"),
  ],
  # The humidifier cost page: measurement gate first (its own body insists on
  # the hygrometer before any purchase), then the two build types the article
@@ -1418,50 +1418,50 @@ CONTEXT_MODELS = {
  # the page's FIRST Amazon link — so the order here is the mobile CTA too.
  # Every sentence below restates the page's own text; nothing is added.
  "luftentfeuchter-zieht-kein-wasser": [
-   ("Hygrometer (innen, Min/Max)", "Erst messen", "Ein echter Defekt setzt über 65 % gemessene Luftfeuchte voraus — im 40-m³-Raum bei 18 °C stecken zwischen 60 % und 50 % nur 61 Gramm Wasser.", "ab 10 €", "hygrometer+innen+min+max", "dehum"),
-   ("Adsorptions-Luftentfeuchter", "Für den kalten Raum", "Ursache 1 auf dieser Seite: Der Raum ist für ein Kompressorgerät zu kalt — für kalte Räume ist die andere Bauart gemacht.", "Preis vor Ort prüfen", "adsorptions+luftentfeuchter", "dehum"),
-   ("Ablaufschlauch (Luftentfeuchter)", "Ursache 5 ausschließen", "Liegt der Schlauch zu hoch oder hat einen Knick, greift die Schwimmerabschaltung — ein kurzer Schlauch mit Gefälle, nicht ein neues Gerät.", "Preis vor Ort prüfen", "luftentfeuchter+ablaufschlauch", "dehum"),
+   ("Hygrometer (innen, Min/Max)", "Erst messen", "Ein echter Defekt setzt über 65 % gemessene Luftfeuchte voraus — im 40-m³-Raum bei 18 °C stecken zwischen 60 % und 50 % nur 61 Gramm Wasser.", "Aktuellen Tagespreis prüfen", "hygrometer+innen+min+max", "dehum"),
+   ("Adsorptions-Luftentfeuchter", "Für den kalten Raum", "Ursache 1 auf dieser Seite: Der Raum ist für ein Kompressorgerät zu kalt — für kalte Räume ist die andere Bauart gemacht.", "Aktuellen Preis bei Amazon prüfen * →", "adsorptions+luftentfeuchter", "dehum"),
+   ("Ablaufschlauch (Luftentfeuchter)", "Ursache 5 ausschließen", "Liegt der Schlauch zu hoch oder hat einen Knick, greift die Schwimmerabschaltung — ein kurzer Schlauch mit Gefälle, nicht ein neues Gerät.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+ablaufschlauch", "dehum"),
  ],
  "heizluefter-schaltet-sich-aus": [
    ("Energiemessgerät (Steckdose)", "Erst messen", "Zeigt die echte Aufnahme: 2.000 W sind 8,7 A — mit Wasserkocher oder zweitem Heizlüfter ist der 16-A-Kreis voll. Die Rechnung von oben, am eigenen Gerät.", "€ · ca. 10–20 €", "energiekostenmessger%C3%A4t+steckdose", "battery"),
    # Only ONE replacement card. The reader's heater almost always has a small
    # stage already (the page's table: 1.000–1.200 W = 4,3–5,2 A), so a second
    # "buy a 1,000 W heater" card would sell them what they own.
-   ("Schmidbauer Hybrid Pro 600 W", "Wenn tauschen statt reparieren", "600 W sind 2,6 A — bleibt auch neben Wasserkocher oder Staubsauger unter 16 A. Nicht selbst getestet, Preis vor Ort prüfen.", "Preis vor Ort prüfen", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
+   ("Schmidbauer Hybrid Pro 600 W", "Wenn tauschen statt reparieren", "600 W sind 2,6 A — bleibt auch neben Wasserkocher oder Staubsauger unter 16 A. Nicht selbst getestet, Aktuellen Preis bei Amazon prüfen * →.", "Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
  ],
  "luftentfeuchter-stinkt": [
-   ("Weiche Lamellenbürste", "Für das Register", "Losen Staub in Lamellenrichtung abnehmen, ohne die dünnen Bleche zu verbiegen — die Quelle, wenn es beim Einschalten riecht.", "Preis vor Ort prüfen", "lamellenb%C3%BCrste+weich", "dehum"),
-   ("Ablaufschlauch (Luftentfeuchter)", "Dauerhaft trocken", "Fast jedes Kompressorgerät hat den Anschluss — dann steht kein Wasser mehr im Gerät, und der Tank-Geruch hat keine Grundlage.", "Preis vor Ort prüfen", "luftentfeuchter+ablaufschlauch", "dehum"),
+   ("Weiche Lamellenbürste", "Für das Register", "Losen Staub in Lamellenrichtung abnehmen, ohne die dünnen Bleche zu verbiegen — die Quelle, wenn es beim Einschalten riecht.", "Aktuellen Preis bei Amazon prüfen * →", "lamellenb%C3%BCrste+weich", "dehum"),
+   ("Ablaufschlauch (Luftentfeuchter)", "Dauerhaft trocken", "Fast jedes Kompressorgerät hat den Anschluss — dann steht kein Wasser mehr im Gerät, und der Tank-Geruch hat keine Grundlage.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+ablaufschlauch", "dehum"),
  ],
  # Expansion queue batch 1 (2026-09-24). Both shelves are what each page's own
  # text tells the reader to do, in the page's order — no new selection judgement.
  "beheizter-waeschestaender": [
-   ("Hygrometer", "Falls kein Messgerät vorhanden", "Temperatur und Luftfeuchte am selben Ort vor, während und nach dem Trocknen notieren. Kalte Oberflächen getrennt beurteilen.", "Preis vor Ort prüfen", "hygrometer+innen", "purifier"),
-   ("Beheizter Wäscheständer mit Timer", "Bei geplantem Kauf", "Die Stäbe wärmen die Wäsche. Prüfe in der Anleitung Timer, zugelassene Aufstellung und ob eine Abdeckung vorgesehen ist.", "Preis vor Ort prüfen", "beheizter+w%C3%A4schest%C3%A4nder+timer", "shade"),
+   ("Hygrometer", "Falls kein Messgerät vorhanden", "Temperatur und Luftfeuchte am selben Ort vor, während und nach dem Trocknen notieren. Kalte Oberflächen getrennt beurteilen.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("Beheizter Wäscheständer mit Timer", "Bei geplantem Kauf", "Die Stäbe wärmen die Wäsche. Prüfe in der Anleitung Timer, zugelassene Aufstellung und ob eine Abdeckung vorgesehen ist.", "Aktuellen Preis bei Amazon prüfen * →", "beheizter+w%C3%A4schest%C3%A4nder+timer", "shade"),
  ],
  # Expansion 2026-09-27 (Trends: "akku heizlüfter" peak 1,7 in November, winter
  # 2,3x September). The page's answer is that a battery heats a body, not a
  # room, so the shelf is body-heat first and a mains heater only as the
  # "if there is a socket" card, in the page's own order. No named models.
  "akku-heizluefter": [
-   ("Beheizte Weste (Akku)", "Wärme am Körper", "Heizt dich statt der Luft — die Wattzahl der Stufe steht im Datenblatt, der Rechner oben macht daraus Stunden.", "Preis vor Ort prüfen", "beheizte+weste+akku", "heater"),
-   ("Beheizte Sitzauflage", "Für den Sitzplatz", "Wärme dort, wo du sitzt: kleine Wattzahl, und damit reicht auch ein kleiner Akku lange.", "Preis vor Ort prüfen", "beheizte+sitzauflage", "heater"),
-   ("Heizlüfter mit Thermostat (Netz)", "Wenn eine Steckdose da ist", "Eine Stunde mit 1.000 W kostet bei 0,30 €/kWh 30 Cent und läuft, solange du willst — der Akku ist dann keine Ersparnis.", "Preis vor Ort prüfen", "heizl%C3%BCfter+thermostat", "heater"),
+   ("Beheizte Weste (Akku)", "Wärme am Körper", "Heizt dich statt der Luft — die Wattzahl der Stufe steht im Datenblatt, der Rechner oben macht daraus Stunden.", "Aktuellen Preis bei Amazon prüfen * →", "beheizte+weste+akku", "heater"),
+   ("Beheizte Sitzauflage", "Für den Sitzplatz", "Wärme dort, wo du sitzt: kleine Wattzahl, und damit reicht auch ein kleiner Akku lange.", "Aktuellen Preis bei Amazon prüfen * →", "beheizte+sitzauflage", "heater"),
+   ("Heizlüfter mit Thermostat (Netz)", "Wenn eine Steckdose da ist", "Eine Stunde mit 1.000 W kostet bei 0,30 €/kWh 30 Cent und läuft, solange du willst — der Akku ist dann keine Ersparnis.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+thermostat", "heater"),
  ],
  "infrarotheizung-thermostat": [
-   ("Steckdosenthermostat", "Ohne Installation", "Zwischen Steckdose und Panel — Belastbarkeit auf dem Typenschild mit der Leistung des Panels vergleichen.", "Preis vor Ort prüfen", "steckdosenthermostat+infrarotheizung", "heater"),
-   ("Funk-Thermostat mit Empfänger", "Fühler frei platzieren", "Misst dort, wo du sitzt, statt auf Fußleistenhöhe — bei manchen Systemen für mehrere Panels.", "Preis vor Ort prüfen", "funkthermostat+infrarotheizung", "heater"),
-   ("Energiekostenmessgerät", "Erst messen", "Zeigt die kWh eines Abends — die einzige Zahl, die dir sagt, was das Thermostat wirklich spart.", "Preis vor Ort prüfen", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Steckdosenthermostat", "Ohne Installation", "Zwischen Steckdose und Panel — Belastbarkeit auf dem Typenschild mit der Leistung des Panels vergleichen.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosenthermostat+infrarotheizung", "heater"),
+   ("Funk-Thermostat mit Empfänger", "Fühler frei platzieren", "Misst dort, wo du sitzt, statt auf Fußleistenhöhe — bei manchen Systemen für mehrere Panels.", "Aktuellen Preis bei Amazon prüfen * →", "funkthermostat+infrarotheizung", "heater"),
+   ("Energiekostenmessgerät", "Erst messen", "Zeigt die kWh eines Abends — die einzige Zahl, die dir sagt, was das Thermostat wirklich spart.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
  ],
  "fenster-beschlagen-innen": [
-   ("Hygrometer (innen, Min/Max)", "Erst messen", "Zeigt, ob die Luftfeuchte wirklich über 60 % liegt — ohne Messung ist jede Maßnahme geraten.", "ab 10 €", "hygrometer+innen+min+max", "dehum"),
+   ("Hygrometer (innen, Min/Max)", "Erst messen", "Zeigt, ob die Luftfeuchte wirklich über 60 % liegt — ohne Messung ist jede Maßnahme geraten.", "Aktuellen Tagespreis prüfen", "hygrometer+innen+min+max", "dehum"),
    ("Comfee MDDF-20DEN7", "Dauerhaft trocknen", "Bewährter Entfeuchter für Wohnräume — senkt die Luftfeuchte unter die Kondensationsgrenze.", "€€ · ca. 150–200 €", "Comfee+MDDF-20DEN7", "dehum"),
-   ("Fenstersauger", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam.", "ab 30 €", "fenstersauger", "dehum"),
+   ("Fenstersauger", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam.", "Aktuellen Tagespreis prüfen", "fenstersauger", "dehum"),
  ],
  "haustier-hitze-kuehlen": [
-   ("Kühlmatte für Hund & Katze", "Ohne Strom", "Gel- oder Druckaktivierung — das Tier legt sich drauf, wenn es will.", "ab 20 €", "k%C3%BChlmatte+hund", "cooler"),
-   ("Trinkbrunnen", "Mehr trinken", "Fließendes Wasser wird von Katzen deutlich besser angenommen als der Napf.", "ab 25 €", "trinkbrunnen+katze", "dehum"),
-   ("Leiser Ventilator", "Nicht direkt anblasen", "Bewegte Luft im Raum, ohne das Tier direkt anzublasen.", "ab 30 €", "ventilator+leise", "fan"),
+   ("Kühlmatte für Hund & Katze", "Ohne Strom", "Gel- oder Druckaktivierung — das Tier legt sich drauf, wenn es will.", "Aktuellen Tagespreis prüfen", "k%C3%BChlmatte+hund", "cooler"),
+   ("Trinkbrunnen", "Mehr trinken", "Fließendes Wasser wird von Katzen deutlich besser angenommen als der Napf.", "Aktuellen Tagespreis prüfen", "trinkbrunnen+katze", "dehum"),
+   ("Leiser Ventilator", "Nicht direkt anblasen", "Bewegte Luft im Raum, ohne das Tier direkt anzublasen.", "Aktuellen Tagespreis prüfen", "ventilator+leise", "fan"),
  ],
 }
 # The default sub-line warns about window sealing — true for a monoblock in a

@@ -269,6 +269,12 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eco-playwright/node_modules" QA_DIR="$RUNNER_TEMP/eco-energy-qa" node tools/browser_auto_product.cjs
           BASE_URL=http://127.0.0.1:8765 NODE_PATH="$RUNNER_TEMP/eco-playwright/node_modules" QA_DIR="$RUNNER_TEMP/eco-energy-qa" node tools/browser_upkeep_decisions.cjs
           AFFILIATE_BASELINE_SHA=902485034ee0598aed3dd8b21e718c9fca5569f7 NODE_PATH="$RUNNER_TEMP/eco-playwright/node_modules" QA_DIR="$RUNNER_TEMP/eco-energy-qa" node tools/browser_affiliate_audit.cjs
+      - name: Verify composed winter edition and consent-to-play on mobile
+        run: |
+          python3 tools/build_winter_publication.py
+          python3 tools/verify_winter_publication.py
+          python3 tools/check_dehum_catalog_live.py --site-dir site
+          NODE_PATH="$RUNNER_TEMP/eco-playwright/node_modules" node tools/browser_winter_shorts.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

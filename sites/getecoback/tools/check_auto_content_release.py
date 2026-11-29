@@ -113,7 +113,7 @@ def articles(document):
     return result
 
 
-def check_document(html, route, entry, owned):
+def check_document(html, route, entry, owned, winter_edition=False):
     product = entry['product']
     require(isinstance(html, str) and 1000 <= len(html) <= MAX_BYTES, route, 'invalid document length')
     require(html.count(MARKER) == 1, route, 'owned content marker missing or duplicated')
@@ -126,7 +126,7 @@ def check_document(html, route, entry, owned):
     require(d.lang == ('de' if country == 'DE' else 'en-GB'), route, 'HTML language does not match country')
     require(product.get('language') == ('de' if country == 'DE' else 'en-GB'), route, 'source language does not match country')
     require(product.get('market', {}).get('currency') == ('EUR' if country == 'DE' else 'GBP'), route, 'currency does not match country')
-    require(not any('noindex' in value.lower() for value in d.robots), route, 'page is not indexable')
+    require(any('noindex' in value.lower() for value in d.robots) == (winter_edition and country == 'GB'), route, 'unexpected index policy')
     require(d.ids.count('auto-product-tool') == 1 and d.tool is not None, route, 'tool anchor missing or duplicated')
     require(any(s.get('type') == 'module' and urlsplit(s.get('src', '')).path == '/assets/auto-product.mjs' for s in d.scripts), route, 'interactive module missing')
     require(d.tool.get('data-currency') == ('EUR' if country == 'DE' else 'GBP'), route, 'tool currency mismatch')
@@ -250,14 +250,14 @@ def fetch_live(url):
         return body.decode('utf-8')
 
 
-def live(root=ROOT, receipt_file=None, fetcher=fetch_live, pause=time.sleep):
+def live(root=ROOT, receipt_file=None, fetcher=fetch_live, pause=time.sleep, winter_edition=False):
     state, ledger = read_state(Path(root))
     receipt = json.loads(Path(receipt_file).read_text()) if receipt_file else None
     targets = live_targets(state, receipt)
     for route in targets:
         for attempt in range(3):
             try:
-                check_document(fetcher(BASE + route), route, state['pages'][route], ledger['pages'][route])
+                check_document(fetcher(BASE + route), route, state['pages'][route], ledger['pages'][route], winter_edition=winter_edition)
                 break
             except (ReleaseError, urllib.error.URLError, OSError, UnicodeError) as error:
                 if attempt == 2: raise ReleaseError(route + ': live verification failed: ' + str(error)) from error
@@ -273,7 +273,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args()
     try:
-        live(args.root, args.receipt) if args.live else local(args.root)
+        live(args.root, args.receipt, winter_edition=True) if args.live else local(args.root)
     except (ValueError, OSError, KeyError, TypeError) as error:
         print('FAIL automatic content release: ' + str(error), file=sys.stderr)
         return 1
