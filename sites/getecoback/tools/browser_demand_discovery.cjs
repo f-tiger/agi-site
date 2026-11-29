@@ -218,6 +218,8 @@ async function checkGermanFocusedDiscovery(browser,base){
   const context=await browser.newContext({viewport:{width,height:900}});
   const page=await context.newPage();
   await page.goto(base+'/tools.html?__ci=1');
+  // Finish loading consent modules before measuring requests caused by typing.
+  await page.waitForLoadState('networkidle');
   await page.locator('#eb-search-toggle').click();
   const input=page.locator('#eb-search-query'),results=page.locator('#eb-search-results a');
   await input.waitFor({state:'visible'});

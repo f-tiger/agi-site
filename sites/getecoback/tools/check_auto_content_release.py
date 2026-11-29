@@ -153,7 +153,7 @@ def check_document(html, route, entry, owned, winter_edition=False):
     for link in d.links:
         parsed = urlsplit(urljoin(BASE + route, link))
         internal = parsed.scheme == 'https' and parsed.hostname == 'getecoback.com' and not parsed.username and not parsed.password and parsed.port in (None, 443)
-        require(internal or link in sources, route, 'unverified external/affiliate link: ' + link[:120])
+        require(internal or link in sources or (winter_edition and link == 'https://www.youtube.com/@ecobackde'), route, 'unverified external/affiliate link: ' + link[:120])
     require(not re.search(r'amazon\.[a-z.]+/|amzn\.to/|[?&](?:amp;)?tag=getecoback|ui\.awin\.', html, re.I), route, 'affiliate purchase link leaked into generated page')
     require(owned.get('source_id') == product.get('source_id') and owned.get('name') == product.get('name'), route, 'ledger source identity mismatch')
     require(owned.get('content_hash') == substantive_hash(product), route, 'ledger content hash mismatch')
