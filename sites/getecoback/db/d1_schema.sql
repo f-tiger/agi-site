@@ -15,8 +15,9 @@ CREATE TABLE IF NOT EXISTS ev (
   country  TEXT,                   -- cf-ipcountry
   ua_class TEXT                    -- 'human' | 'bot' | 'ci' (NULL before 2026-08-23); added by manual ALTER
 );
-CREATE INDEX IF NOT EXISTS idx_ev_day  ON ev(day);
-CREATE INDEX IF NOT EXISTS idx_ev_name ON ev(name);
+CREATE INDEX IF NOT EXISTS idx_ev_day      ON ev(day);
+CREATE INDEX IF NOT EXISTS idx_ev_name     ON ev(name);
+CREATE INDEX IF NOT EXISTS idx_ev_name_day ON ev(name, day);
 
 -- Fact-check alert opt-ins (/api/sub2). email is the primary key, so the Worker's
 -- INSERT OR IGNORE is idempotent — the deploy self-check's ci@getecoback.invalid row

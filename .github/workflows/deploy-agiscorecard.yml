@@ -413,7 +413,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ADS_WATCH_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
         run: |
-          node sites/agiscorecard/tools/mentor/verify.mjs
+          node sites/agiscorecard/tools/mentor/verify.mjs --release-health
           if [ "${{ github.event_name }}" = "push" ]; then
             node sites/agiscorecard/tools/mentor/metrics.mjs --read-only
           else

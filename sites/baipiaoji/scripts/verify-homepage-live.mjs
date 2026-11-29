@@ -10,7 +10,8 @@ assert.equal(home.entries.reduce((n,r)=>n+r.n,0),home.clicks);
 assert.equal(home.daily_entries.reduce((n,r)=>n+r.n,0),home.clicks);
 assert.equal(home.daily.at(-1).complete,false);
 assert(home.entries.every(r=>!('path' in r)&&!('country' in r)&&!('ref' in r)));
-for(const prefix of ['','/en']){const html=await(await get(prefix+'/?__ci=1')).text();assert(html.includes('data-home-block="hero"'));assert(html.includes("sec.classList.contains('bpj-site-header')"));assert(html.includes('!navigator.webdriver'));}
+const bundles=new Map();
+for(const prefix of ['','/en']){const html=await(await get(prefix+'/?__ci=1')).text();assert(html.includes('data-home-block="hero"'));const m=html.match(/src="(?:https:\/\/baipiaoji\.com)?(\/bpj\.js\?v=[a-z0-9]+)"/);let bundle=html;if(m&&!html.includes("sec.classList.contains('bpj-site-header')")){if(!bundles.has(m[1]))bundles.set(m[1],await(await get(m[1])).text());bundle=bundles.get(m[1]);}assert(bundle.includes("sec.classList.contains('bpj-site-header')"));assert(bundle.includes('!navigator.webdriver'));}
 }
 
 // Pages can serve the previous deployment briefly after Wrangler reports success.

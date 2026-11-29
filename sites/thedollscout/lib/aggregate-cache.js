@@ -8,7 +8,8 @@ export async function cachedAggregate(ctx, compute, cache = globalThis.caches?.d
   const response=await compute();
   if (!response.ok) return response;
   const out=new Response(response.body,response);
-  out.headers.set('cache-control','public, max-age=300');
+  const existingCC=response.headers.get('cache-control')||'';
+  out.headers.set('cache-control',/^public,\s*max-age=\d+\b/i.test(existingCC)?existingCC:'public, max-age=300');
   out.headers.set('x-tds-aggregate-cache','miss');
   const save=cache.put(key,out.clone()).catch(()=>{});
   if(typeof ctx.waitUntil==='function')ctx.waitUntil(save);else await save;

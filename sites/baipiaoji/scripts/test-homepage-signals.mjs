@@ -57,4 +57,12 @@ for(const broken of ['sum','html']){
  }));
  assert.equal(reads,5);
 }
-console.log('PASS live verifier bounded retries: current response, stale then current, persistent stale, bad totals and missing HTML labels.');
+{
+ const fetched=[];
+ await verifyHomepageLive({
+  fetchImpl:async url=>{fetched.push(url);if(url.includes('/api/reach'))return Response.json({homepage_signals:r});if(url.includes('/bpj.js?v='))return new Response("sec.classList.contains('bpj-site-header') !navigator.webdriver");return new Response('<section data-home-block="hero"></section><script defer src="https://baipiaoji.com/bpj.js?v=abc123def456"></script>');},
+  wait:async()=>{},onRetry:()=>{},
+ });
+ assert.equal(fetched.filter(u=>u.includes('/bpj.js?v=abc123def456')).length,1);
+}
+console.log('PASS live verifier bounded retries: current response, external bpj.js bundle, stale then current, persistent stale, bad totals and missing HTML labels.');

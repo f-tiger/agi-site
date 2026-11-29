@@ -1,6 +1,16 @@
 import {ensureWeb3,web3Health} from '../../lib/ad-web3.js';
 import {json,settings,ensure,seconds} from '../../lib/ad-commerce.js';
-export async function onRequestGet({request,env}) {
+
+const ensuredDbs = new WeakSet();
+async function ensureOnce(db) {
+ if (!ensuredDbs.has(db)) {
+  await ensure(db);
+  ensuredDbs.add(db);
+ }
+}
+
+export async function onRequestGet(ctx) {
+ const {request,env}=ctx;
  const u=new URL(request.url),cfg=settings(env);
  if(u.searchParams.get('doctor')==='1'){
   let database=false;
@@ -22,14 +32,31 @@ export async function onRequestGet({request,env}) {
    hint:'配置齐全不代表已完成真实付款验收。新订单支持 Web3 与 Stripe；Web3 按链上已确认的精确金额验款。旧订单继续保留。'});
  }
  if(!env.HITS)return json({ok:false,ads:[]},503);
- const cat=String(u.searchParams.get('cat')||''),now=seconds();
+ const rawCat=String(u.searchParams.get('cat')||'');
+ const cat=/^[a-z0-9_-]{1,32}$/i.test(rawCat)?rawCat:'';
+ if(rawCat && !cat)return json({ok:true,ads:[]});
+ const cache=request.method==='GET'&&!request.headers.has('x-probe')?globalThis.caches?.default:null;
+ const cacheKey=cache?new Request(`${u.origin}/__bpj-cache/ads/v1/${cat||'all'}`,{method:'GET'}):null;
+ if(cacheKey){
+  try{const hit=await cache.match(cacheKey);if(hit){const out=new Response(hit.body,hit);out.headers.set('x-bpj-ads-cache','hit');return out;}}catch{}
+ }
+ const now=seconds();
  try{
-  await ensure(env.HITS);
+  await ensureOnce(env.HITS);
   const sql="SELECT id,name,url,pitch,cat,slot FROM bpj_ad_checkout WHERE state='paid' AND livemode=1 AND starts_at<=? AND ends_at>?";
   const result=await (cat?env.HITS.prepare(sql+' AND cat=? ORDER BY slot,id').bind(now,now,cat):env.HITS.prepare(sql+' ORDER BY cat,slot,id').bind(now,now)).all();
   // Grandfather existing contracts; never silently hide a paid legacy placement.
   const today=new Date(now*1000).toISOString().slice(0,10);
   const old=await (cat?env.HITS.prepare("SELECT id,name,url,pitch,cat FROM ads WHERE status='live' AND expires>=? AND cat=? ORDER BY paid_at,id").bind(today,cat):env.HITS.prepare("SELECT id,name,url,pitch,cat FROM ads WHERE status='live' AND expires>=? ORDER BY paid_at,id").bind(today)).all().catch(e=>{if(/no such table/i.test(String(e)))return {results:[]};throw e;});
-  return json({ok:true,ads:[...(result.results||[]),...(old.results||[])]});
+  const res=json({ok:true,ads:[...(result.results||[]),...(old.results||[])]});
+  if(cacheKey){
+   const out=new Response(res.body,res);
+   out.headers.set('cache-control','public, max-age=300');
+   out.headers.set('x-bpj-ads-cache','miss');
+   const save=cache.put(cacheKey,out.clone()).catch(()=>{});
+   if(typeof ctx.waitUntil==='function')ctx.waitUntil(save);else await save;
+   return out;
+  }
+  return res;
  }catch{return json({ok:false,ads:[],code:'temporarily_unavailable'},503);}
 }

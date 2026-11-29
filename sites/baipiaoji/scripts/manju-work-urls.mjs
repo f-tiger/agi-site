@@ -28,7 +28,7 @@ export function validateWorkEvidence(catalog){
   if(x.evidence?.sourceKind!=='hongguo-ranking'&&new Set(x.searchEvidence.map(e=>e.url)).size!==1)throw Error('Ambiguous nonofficial work evidence: '+x.id);
   const kinds=new Set();for(const e of x.searchEvidence){
    const sameWork=x.evidence?.sourceKind==='hongguo-ranking'?officialWorkId(e.url)===x.id&&e.url===x.destination:key(e.title)===key(x.title);
-   if(kinds.has(e.kind)||!['ai-drama','comic-drama'].includes(e.kind)||typeof e.title!=='string'||!e.title.trim()||e.title.length>100||!sameWork||!/^\d{4}-\d{2}-\d{2}$/.test(e.observedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt)||e.observedAt>e.checkedAt||e.checkedAt>catalog.updatedAt||e.source!=='https://hongguoduanju.com/rank/hot-'+e.kind||!officialWorkId(e.url)||!Number.isInteger(e.rank)||e.rank<1||e.rank>100||!Number.isFinite(e.heat)||e.heat<0||e.sampleSize!==100||!Array.isArray(e.tags)||!e.tags.length||e.tags.some(t=>typeof t!=='string'||t.length>30))throw Error('Invalid dated work evidence: '+x.id);
+   if(kinds.has(e.kind)||!['ai-drama','comic-drama'].includes(e.kind)||typeof e.title!=='string'||!e.title.trim()||e.title.length>100||!sameWork||!/^\d{4}-\d{2}-\d{2}$/.test(e.observedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt)||e.observedAt>e.checkedAt||e.checkedAt>catalog.updatedAt||e.source!=='https://hongguoduanju.com/rank/hot-'+e.kind||!officialWorkId(e.url)||!Number.isInteger(e.rank)||e.rank<1||e.rank>100||!Number.isFinite(e.heat)||e.heat<0||e.sampleSize!==100||!Array.isArray(e.tags)||e.tags.some(t=>typeof t!=='string'||!t.trim()||t.length>30))throw Error('Invalid dated work evidence: '+x.id);
    kinds.add(e.kind);
   }
  }

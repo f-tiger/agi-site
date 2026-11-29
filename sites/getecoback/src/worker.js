@@ -979,7 +979,16 @@ async function handleTop(request, env, ctx) {
 // only, same defensive contract as /api/heat and /api/top.
 // 2026-09-26:D1 失败不再静默回空数组 200(读侧 measure.py 曾专门写「空 = 疑似故障」来猜),
 // 改回 503 {ok:false} + no-store;成功形状不变(events/pages/zero_hits/refs/mcp),走 cachedJson 1 小时。
+const evIndexedBindings = new WeakSet();
+function ensureEvNameDayIndex(db, ctx) {
+  if (!db || typeof db.exec !== "function" || evIndexedBindings.has(db)) return;
+  evIndexedBindings.add(db);
+  const p = Promise.resolve().then(() => db.exec("CREATE INDEX IF NOT EXISTS idx_ev_name_day ON ev(name, day)")).catch(() => {});
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+}
+
 async function handleTrend(request, env, ctx) {
+  ensureEvNameDayIndex(env.EVENTS, ctx);
   const views = new URL(request.url).searchParams.getAll("view");
   const auditOnly = request.method === "GET" && views.length === 1 && views[0] === "affiliate_audit";
   return cachedJson(request, env, ctx, 3600, () => trendCompute(env, auditOnly), auditOnly ? ["view"] : []);
@@ -1994,6 +2003,7 @@ export default {
     }
     // /api/pulse:见 pulseCompute;从 Cache API 出(1 小时,键含部署版本),错误永不入缓存。
     if (url.pathname === "/api/pulse" && request.method === "GET") {
+      ensureEvNameDayIndex(env.EVENTS, ctx);
       return cachedJson(request, env, ctx, 3600, () => pulseCompute(url, env));
     }
     if (url.pathname === "/api/meter-referral" && request.method === "GET") {
@@ -2005,7 +2015,10 @@ export default {
     const videoRedirect=videoEntry(url,request.method);
     if(videoRedirect) return videoRedirect;
     if (url.pathname === "/api/video-growth" && request.method === "GET") {
-      return cachedJson(request, env, ctx, 3600, () => videoGrowth(env, url.searchParams.get("campaign") || undefined), ["campaign"]);
+      const rawCampaign = url.searchParams.get("campaign") || "";
+      const safeCampaign = /^[a-z0-9_-]{1,48}$/i.test(rawCampaign) ? rawCampaign : undefined;
+      const cleanReq = safeCampaign ? request : new Request(new URL("/api/video-growth", url.origin).toString(), request);
+      return cachedJson(cleanReq, env, ctx, 3600, () => videoGrowth(env, safeCampaign), safeCampaign ? ["campaign"] : []);
     }
 
     if (url.pathname === "/api/mcp-tools" && request.method === "GET") return mcpCatalog(url);
