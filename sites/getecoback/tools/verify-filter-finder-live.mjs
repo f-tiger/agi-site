@@ -27,11 +27,16 @@ assert(script.includes('legacy:tool_complete'));
 const core=await get('/assets/filter-finder-core.mjs'+asset[1].slice(asset[1].indexOf('?')));
 assert(core.includes('ecoback0d-20')&&core.includes('sourceState'));
 assert(html.includes('<meta name="robots" content="noindex, nofollow">'));
-assert(!(await get('/sitemap.xml')).includes(origin+route));
-for(const path of ['/search-index.json','/llms.txt','/llms-full.txt','/tools.html','/en/','/guide/luftreiniger-ratgeber.html']) {
+// The archived route and its Markdown mirror remain directly accessible, but
+// neither belongs in outbound search-engine or centralized AI discovery.
+for(const path of ['/sitemap.xml','/llms.txt','/llms-full.txt']) {
+  const index=await get(path);
+  assert(!index.includes(origin+route)&&!index.includes(origin+'/en/filter-finder.md'),`Archived finder advertised: ${path}`);
+}
+for(const path of ['/search-index.json','/tools.html','/en/','/guide/luftreiniger-ratgeber.html']) {
   assert((await get(path)).includes(route),`Missing finder discovery: ${path}`);
 }
 const markdown=await get('/en/filter-finder.md');
 assert(markdown.includes('LV-PUR131S'));
 assert(!markdown.includes('ecoback0d-20'));
-console.log('Live filter finder: source catalog, versioned assets, GA4/account and search/AI discovery verified; no customer or purchase events submitted.');
+console.log('Live filter finder: source catalog, versioned assets, GA4, direct/internal access, and exclusion from public discovery indexes verified; no customer or purchase events submitted.');
