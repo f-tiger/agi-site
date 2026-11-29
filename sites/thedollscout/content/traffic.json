@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Includes bot and crawler traffic, which on a new site is most of it — read it as a floor, not as humans.",
   "zone": "thedollscout.com",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-11-27"
+    "until": "2026-11-28"
   },
   "days": {
     "2026-07-26": {
@@ -7376,6 +7376,78 @@
         "CN": 626,
         "GB": 488,
         "DE": 480
+      }
+    },
+    "2026-11-28": {
+      "date": "2026-11-28",
+      "requests": 20900,
+      "pageViews": 8205,
+      "uniques": 5319,
+      "byIpType": {
+        "noRecord": 16912,
+        "unknown": 3679,
+        "searchEngine": 238,
+        "allowlist": 67,
+        "monitoringService": 4
+      },
+      "byBrowser": {
+        "Unknown": 5743,
+        "Chrome": 1478,
+        "Edge": 227,
+        "Curl": 186,
+        "Safari": 169,
+        "Firefox": 167,
+        "MobileSafari": 147,
+        "YandexBot": 42,
+        "BingBot": 27,
+        "ChromeMobile": 9,
+        "AppleBot": 6,
+        "GoogleBot": 2,
+        "ChromeMobileWebview": 1,
+        "ChromeDerivative": 1
+      },
+      "byContentType": {
+        "html": 9128,
+        "json": 6929,
+        "txt": 2062,
+        "js": 1334,
+        "empty": 1024,
+        "css": 315,
+        "xml": 35,
+        "svg": 28,
+        "unknown": 22,
+        "pdf": 13,
+        "png": 6,
+        "zip": 2,
+        "jpeg": 2
+      },
+      "byStatus": {
+        "200": 15974,
+        "202": 495,
+        "204": 1010,
+        "206": 7,
+        "301": 181,
+        "303": 65,
+        "304": 67,
+        "308": 221,
+        "400": 1980,
+        "401": 6,
+        "403": 19,
+        "404": 765,
+        "405": 76,
+        "410": 28,
+        "499": 5,
+        "503": 1
+      },
+      "topCountries": {
+        "US": 9882,
+        "SG": 1753,
+        "GB": 1465,
+        "BE": 1372,
+        "CN": 931,
+        "FR": 586,
+        "NL": 543,
+        "KR": 490
       }
     }
   }
