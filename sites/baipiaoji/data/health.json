@@ -980,8 +980,9 @@
     {
       "slug": "ragflow",
       "url": "https://ragflow.io",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -1352,8 +1353,9 @@
     {
       "slug": "hyperbolic",
       "url": "https://www.hyperbolic.ai",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -1387,8 +1389,8 @@
     {
       "slug": "sider",
       "url": "https://sider.ai",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-11-29"
     },
     {
@@ -1422,8 +1424,9 @@
     {
       "slug": "exa",
       "url": "https://exa.ai",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -2405,8 +2408,9 @@
     {
       "slug": "latitude",
       "url": "https://latitude.io/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -2531,8 +2535,9 @@
     {
       "slug": "caktus",
       "url": "https://caktus.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -2812,8 +2817,9 @@
     {
       "slug": "namesnack",
       "url": "https://www.namesnack.com/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -2924,8 +2930,9 @@
     {
       "slug": "slidespeak",
       "url": "https://slidespeak.co/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -3554,8 +3561,9 @@
     {
       "slug": "openclaw",
       "url": "https://openclaw.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-11-29"
     },
     {
@@ -4705,7 +4713,8 @@
       "slug": "socialbee",
       "url": "https://socialbee.com/",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-11-29"
     },
     {

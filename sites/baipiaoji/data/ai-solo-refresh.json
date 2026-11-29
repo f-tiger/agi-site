@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-29T07:56:20.271Z",
+  "lastRun": "2026-11-29T09:08:02.946Z",
   "status": "degraded",
   "checkedSources": 5,
   "queue": [
@@ -109,19 +109,19 @@
       "caseId": "lovable",
       "reason": "source-unreachable",
       "sourceUrl": "https://lovable.dev/blog/agent",
-      "lastChecked": "2026-11-16T07:13:42.312Z"
+      "lastChecked": "2026-11-29T09:08:02.946Z"
     },
     {
       "caseId": "gamma",
       "reason": "source-unreachable",
       "sourceUrl": "https://gamma.app/insights/how-we-built-a-usd100m-business-differently",
-      "lastChecked": "2026-11-17T08:28:30.645Z"
+      "lastChecked": "2026-11-29T09:08:02.946Z"
     },
     {
       "caseId": "elevenlabs",
       "reason": "source-unreachable",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastChecked": "2026-11-17T08:28:30.645Z"
+      "lastChecked": "2026-11-29T09:08:02.946Z"
     },
     {
       "caseId": "synthesia",
@@ -562,7 +562,7 @@
     "lovable|https://lovable.dev/blog/agent": {
       "caseId": "lovable",
       "sourceUrl": "https://lovable.dev/blog/agent",
-      "lastAttempt": "2026-11-16T07:13:42.312Z",
+      "lastAttempt": "2026-11-29T09:08:02.946Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -570,10 +570,10 @@
     "replit|https://replit.com/news/funding-announcement-series-c": {
       "caseId": "replit",
       "sourceUrl": "https://replit.com/news/funding-announcement-series-c",
-      "lastAttempt": "2026-11-16T07:13:42.312Z",
+      "lastAttempt": "2026-11-29T09:08:02.946Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-16T07:13:42.312Z",
+      "lastSuccess": "2026-11-29T09:08:02.946Z",
       "lastHash": "ac4e4fbbdd6c3407925a72dcb3ad64d4757c84b2c294a0bfaddb3a252171baf0",
       "hash": "ac4e4fbbdd6c3407925a72dcb3ad64d4757c84b2c294a0bfaddb3a252171baf0",
       "simhash": "9252241e9f62870b",
@@ -583,7 +583,7 @@
     "gamma|https://gamma.app/insights/how-we-built-a-usd100m-business-differently": {
       "caseId": "gamma",
       "sourceUrl": "https://gamma.app/insights/how-we-built-a-usd100m-business-differently",
-      "lastAttempt": "2026-11-17T08:28:30.645Z",
+      "lastAttempt": "2026-11-29T09:08:02.946Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -591,7 +591,7 @@
     "elevenlabs|https://elevenlabs.io/blog/500m-arr-and-new-investors": {
       "caseId": "elevenlabs",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastAttempt": "2026-11-17T08:28:30.645Z",
+      "lastAttempt": "2026-11-29T09:08:02.946Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -599,15 +599,15 @@
     "midjourney|https://www.cbinsights.com/research/midjourney-revenue-valuation/": {
       "caseId": "midjourney",
       "sourceUrl": "https://www.cbinsights.com/research/midjourney-revenue-valuation/",
-      "lastAttempt": "2026-11-17T08:28:30.645Z",
-      "status": "available",
+      "lastAttempt": "2026-11-29T09:08:02.946Z",
+      "status": "change-pending",
       "http": 200,
-      "lastSuccess": "2026-11-17T08:28:30.645Z",
-      "lastHash": "4c5f2bafbf05c39772789faa501749ac5109c55817cbe12c41777df091605aa6",
+      "lastSuccess": "2026-11-29T09:08:02.946Z",
+      "lastHash": "bacb4c3b8fa6ffba3bdc01f281bbef641134abefbb1d6ffa0f0c8c934e47b2ab",
       "hash": "a3a469a1a583d0748bd575b1a16e6b0cdba7fad50caf1056adb53efeaca8e70e",
       "simhash": "a6082704b4c1a81e",
       "words": 387,
-      "consecutiveChange": 0
+      "consecutiveChange": 1
     },
     "synthesia|https://www.synthesia.io/post/100-million-revenue-adobe-investment": {
       "caseId": "synthesia",
@@ -1164,31 +1164,16 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 17,
+  "cursor": 22,
   "errors": [
     {
-      "caseId": "customgpt",
-      "sourceUrl": "https://customgpt.ai/customers/",
+      "caseId": "lovable",
+      "sourceUrl": "https://lovable.dev/blog/agent",
       "reason": "body-limit"
     },
     {
-      "caseId": "julius-ai",
-      "sourceUrl": "https://julius.ai/home/ai-powered-business-intelligence",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "chatbase",
-      "sourceUrl": "https://supabase.com/customers/chatbase",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "bolt",
-      "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "cursor",
-      "sourceUrl": "https://cursor.com/en-US/blog/series-c",
+      "caseId": "elevenlabs",
+      "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
       "reason": "body-limit"
     }
   ]

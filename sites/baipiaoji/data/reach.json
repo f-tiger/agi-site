@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-29",
-  "source_generated_at": "2026-11-29T07:54:49.326Z",
-  "exported_at": "2026-11-29T07:54:49.387Z",
+  "source_generated_at": "2026-11-29T09:05:48.764Z",
+  "exported_at": "2026-11-29T09:05:48.833Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-01",
@@ -681,14 +681,14 @@
     }
   ],
   "events": {
-    "manju": 10092,
-    "biz": 584,
-    "ai_solo": 419,
-    "sub_view": 410,
+    "manju": 10108,
+    "biz": 587,
+    "ai_solo": 421,
+    "sub_view": 412,
     "home": 229,
     "go": 214,
-    "github_tools": 177,
-    "gs": 136,
+    "github_tools": 178,
+    "gs": 137,
     "calc": 62,
     "quote": 48,
     "star": 35,
@@ -712,9 +712,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 206,
+      "vendor-view": 207,
       "vendor-sponsor": 0,
-      "vendor-wait": 40,
+      "vendor-wait": 41,
       "ad-view": 5,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -3270,7 +3270,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-11-29T07:54:49.326Z",
+    "source_generated_at": "2026-11-29T09:05:48.764Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-01",
@@ -3282,7 +3282,7 @@
     "partial": false,
     "reason": null,
     "actions": {
-      "view": 9401,
+      "view": 9417,
       "filter": 128,
       "empty": 36,
       "open": 19,
@@ -3343,7 +3343,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-11-29T07:54:49.326Z",
+      "source_generated_at": "2026-11-29T09:05:48.764Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 12,
+  "queryIndex": 18,
   "page": 3,
   "pending": [
-   {
-    "repo": "nexu-io/html-video",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
-   {
-    "repo": "darkzOGx/youtube-automation-agent",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
    {
     "repo": "bytedance/UI-TARS-desktop",
     "topic": "agents",
@@ -125,11 +115,6 @@
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
-    "repo": "makecindy/cindy",
-    "topic": "coding",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
     "repo": "winstonkoh87/Athena-Public",
     "topic": "agents",
     "foundAt": "2026-10-06T06:50:25.349Z"
@@ -167,11 +152,6 @@
    {
     "repo": "dappros/ethora",
     "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "gptme/gptme",
-    "topic": "coding",
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
@@ -530,11 +510,6 @@
     "foundAt": "2026-10-09T06:38:33.001Z"
    },
    {
-    "repo": "netease-youdao/Confucius4-TTS",
-    "topic": "audio",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
     "repo": "oxbshw/LLM-Agents-Ecosystem-Handbook",
     "topic": "agents",
     "foundAt": "2026-10-09T06:38:33.001Z"
@@ -667,11 +642,6 @@
    {
     "repo": "sgl-project/sglang-omni",
     "topic": "audio",
-    "foundAt": "2026-10-14T05:19:33.308Z"
-   },
-   {
-    "repo": "qualcomm/ai-hub-models",
-    "topic": "local",
     "foundAt": "2026-10-14T05:19:33.308Z"
    },
    {
@@ -862,11 +832,6 @@
    {
     "repo": "AnalyseDeCircuit/oxideterm",
     "topic": "agents",
-    "foundAt": "2026-10-19T05:13:57.229Z"
-   },
-   {
-    "repo": "promptfoo/promptfoo",
-    "topic": "knowledge",
     "foundAt": "2026-10-19T05:13:57.229Z"
    },
    {
@@ -1427,11 +1392,6 @@
    {
     "repo": "ginlix-ai/LangAlpha",
     "topic": "agents",
-    "foundAt": "2026-10-31T06:14:25.984Z"
-   },
-   {
-    "repo": "ROCm/FastFlowLM",
-    "topic": "ai",
     "foundAt": "2026-10-31T06:14:25.984Z"
    },
    {
@@ -2375,11 +2335,6 @@
     "foundAt": "2026-11-17T08:26:32.925Z"
    },
    {
-    "repo": "zelon88/HRConvert2",
-    "topic": "documents",
-    "foundAt": "2026-11-17T08:26:32.925Z"
-   },
-   {
     "repo": "myhub/tr",
     "topic": "documents",
     "foundAt": "2026-11-17T08:26:32.925Z"
@@ -2985,11 +2940,6 @@
     "foundAt": "2026-11-29T07:55:24.391Z"
    },
    {
-    "repo": "leits/MeetingBar",
-    "topic": "everyday",
-    "foundAt": "2026-11-29T07:55:24.391Z"
-   },
-   {
     "repo": "TomBadash/Mouser",
     "topic": "everyday",
     "foundAt": "2026-11-29T07:55:24.391Z"
@@ -3003,6 +2953,56 @@
     "repo": "unhappychoice/gitlogue",
     "topic": "everyday",
     "foundAt": "2026-11-29T07:55:24.391Z"
+   },
+   {
+    "repo": "OpenIntroStat/ims",
+    "topic": "local",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "googleapis/mcp-toolbox",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "NangoHQ/nango",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "Netflix/metaflow",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "microsoft/magentic-ui",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "modem-dev/hunk",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "superdesigndev/treg",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "MervinPraison/PraisonAI",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "crynta/terax-ai",
+    "topic": "agents",
+    "foundAt": "2026-11-29T09:06:29.660Z"
+   },
+   {
+    "repo": "nexu-io/codex-slides",
+    "topic": "coding",
+    "foundAt": "2026-11-29T09:06:29.660Z"
    }
   ],
   "checked": {
@@ -3233,11 +3233,17 @@
    "gh-ashbuilds-payload-ai-9ad5b4": "2026-11-29T07:55:24.391Z",
    "gh-remsky-kokoro-fastapi-e31b49": "2026-11-29T07:55:24.391Z",
    "gh-opendataloader-project-opendataloader-pdf-ac2ea2": "2026-11-29T07:55:24.391Z",
-   "gh-xushengfeng-esearch-8b0b8d": "2026-11-29T07:55:24.391Z"
+   "gh-xushengfeng-esearch-8b0b8d": "2026-11-29T07:55:24.391Z",
+   "gh-plait-board-drawnix-ed170e": "2026-11-29T09:06:29.660Z",
+   "gh-stas00-ml-engineering-e4b5cf": "2026-11-29T09:06:29.660Z",
+   "gh-klingairesearch-liveportrait-821ee0": "2026-11-29T09:06:29.660Z",
+   "gh-mozilla-ai-otari-ed2c8c": "2026-11-29T09:06:29.660Z",
+   "gh-ntthanh2603-gemini-web-to-api-cff5d4": "2026-11-29T09:06:29.660Z",
+   "gh-mrgiovanni-modelsgenesis-123e39": "2026-11-29T09:06:29.660Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.JusticeUA/colorado-company-check:0.1.0",
+  "cursor": "io.github.Poseidon-t/safestreets:1.0.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -3697,31 +3703,31 @@
    "jetbrains-mcp": "2026-11-29T07:55:24.391Z",
    "jina-reader": "2026-11-29T07:55:24.391Z",
    "jittee-splitbill": "2026-11-29T07:55:24.391Z",
-   "jiyumarketing-mcp-agency-mcp": "2026-10-14T08:05:15.418Z",
-   "jobmojito-jobmojito": "2026-10-14T08:05:15.418Z",
-   "jobsforaiagents-jobs": "2026-10-14T08:05:15.418Z",
-   "jobspipe-mcp": "2026-10-14T08:05:15.418Z",
-   "julep": "2026-10-14T08:05:15.418Z",
-   "jules": "2026-10-14T08:05:15.418Z",
-   "junie": "2026-10-14T08:05:15.418Z",
-   "justdomain-just-domain": "2026-10-14T08:05:15.418Z",
-   "justdukkan-invoice-intake-mcp": "2026-10-14T08:05:15.418Z",
-   "kanera-mcp": "2026-10-14T08:05:15.418Z",
-   "kapruka-mcp": "2026-10-14T08:05:15.418Z",
-   "kashrock-mcp": "2026-10-14T08:05:15.418Z",
-   "keboola-mcp": "2026-10-14T08:05:15.418Z",
-   "kema-studio-invoice": "2026-10-14T08:05:15.418Z",
-   "kenxcomp-kenotex-mcp": "2026-10-14T08:05:15.418Z",
-   "kestra": "2026-10-14T08:05:15.418Z",
-   "khoj": "2026-10-14T08:05:15.418Z",
-   "killbottleneck-killbottleneck": "2026-10-14T08:05:15.418Z",
-   "kilo-code": "2026-10-14T08:05:15.418Z",
-   "kinlab-kin": "2026-10-14T08:05:15.418Z",
-   "kiro": "2026-10-14T08:05:15.418Z",
-   "kleooai-kleo": "2026-10-14T08:05:15.418Z",
-   "knowall-reverie": "2026-10-14T08:05:15.418Z",
-   "knowledgeforagents-knowledge-for-agents": "2026-10-14T08:05:15.418Z",
-   "koog": "2026-10-14T08:05:15.418Z",
+   "jiyumarketing-mcp-agency-mcp": "2026-11-29T09:06:29.660Z",
+   "jobmojito-jobmojito": "2026-11-29T09:06:29.660Z",
+   "jobsforaiagents-jobs": "2026-11-29T09:06:29.660Z",
+   "jobspipe-mcp": "2026-11-29T09:06:29.660Z",
+   "julep": "2026-11-29T09:06:29.660Z",
+   "jules": "2026-11-29T09:06:29.660Z",
+   "junie": "2026-11-29T09:06:29.660Z",
+   "justdomain-just-domain": "2026-11-29T09:06:29.660Z",
+   "justdukkan-invoice-intake-mcp": "2026-11-29T09:06:29.660Z",
+   "kanera-mcp": "2026-11-29T09:06:29.660Z",
+   "kapruka-mcp": "2026-11-29T09:06:29.660Z",
+   "kashrock-mcp": "2026-11-29T09:06:29.660Z",
+   "keboola-mcp": "2026-11-29T09:06:29.660Z",
+   "kema-studio-invoice": "2026-11-29T09:06:29.660Z",
+   "kenxcomp-kenotex-mcp": "2026-11-29T09:06:29.660Z",
+   "kestra": "2026-11-29T09:06:29.660Z",
+   "khoj": "2026-11-29T09:06:29.660Z",
+   "killbottleneck-killbottleneck": "2026-11-29T09:06:29.660Z",
+   "kilo-code": "2026-11-29T09:06:29.660Z",
+   "kinlab-kin": "2026-11-29T09:06:29.660Z",
+   "kiro": "2026-11-29T09:06:29.660Z",
+   "kleooai-kleo": "2026-11-29T09:06:29.660Z",
+   "knowall-reverie": "2026-11-29T09:06:29.660Z",
+   "knowledgeforagents-knowledge-for-agents": "2026-11-29T09:06:29.660Z",
+   "koog": "2026-11-29T09:06:29.660Z",
    "korely-memory": "2026-10-15T05:07:40.051Z",
    "kubernetes-mcp-server": "2026-10-15T05:07:40.051Z",
    "kymaapi-kyma": "2026-10-15T05:07:40.051Z",
@@ -5107,7 +5113,22 @@
    "yempik-company-brain": "2026-11-28T08:23:04.490Z",
    "yokka-yokka": "2026-11-28T08:23:04.490Z",
    "yourhuman-human-for-ai": "2026-11-28T08:23:04.490Z",
-   "zdte-market-structure": "2026-11-28T08:23:04.490Z"
+   "zdte-market-structure": "2026-11-28T08:23:04.490Z",
+   "acornonaut-mcp": "2026-11-29T09:06:29.660Z",
+   "actiondock-actiondock": "2026-11-29T09:06:29.660Z",
+   "agendaforge-agendaforge": "2026-11-29T09:06:29.660Z",
+   "agendaforge-docs": "2026-11-29T09:06:29.660Z",
+   "agentnexus-agent-nexus": "2026-11-29T09:06:29.660Z",
+   "agentsknow-agentboard": "2026-11-29T09:06:29.660Z",
+   "aibacktester-aibacktester": "2026-11-29T09:06:29.660Z",
+   "aitho-aitho": "2026-11-29T09:06:29.660Z",
+   "al-flytravel-travel-prices": "2026-11-29T09:06:29.660Z",
+   "al-toyshub-catalog": "2026-11-29T09:06:29.660Z",
+   "allagents-directory": "2026-11-29T09:06:29.660Z",
+   "anjal-anjal": "2026-11-29T09:06:29.660Z",
+   "applybolt-applybolt": "2026-11-29T09:06:29.660Z",
+   "askqa-structforge": "2026-11-29T09:06:29.660Z",
+   "auditae-mcp": "2026-11-29T09:06:29.660Z"
   }
  }
 }
