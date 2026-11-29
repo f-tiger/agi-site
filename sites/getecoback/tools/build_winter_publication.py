@@ -56,7 +56,10 @@ def with_owner(obj):
 
 def schema(m):
     obj=json.loads(m[2])
+    previous=json.dumps(obj)
     with_owner(obj)
+    if json.dumps(obj)==previous:
+        return m[0]
     return m[1]+json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+m[3]
 
 
@@ -136,6 +139,12 @@ def render(path,s):
     if slug=='infrarotheizung-ratgeber' or re.fullmatch(r'heizung-(?:10|12|15|20|25|30)-qm',slug):
         if 'id="p600-regelung"' not in s:
             s=before_footer(s,'<section id="p600-regelung"><h2>600 W mit Thermostat regeln</h2><p>Beim Könighaus P600 Eco mit Steckdosenthermostat schaltet der Regler am Sollwert ab. Vier Stunden bei voller Leistung sind 2,4 kWh. Ob das Paneel den ganzen Raum heizt, hängt von Wärmeverlusten und Dämmung ab.</p>'+buttons(PRODUCTS['ir600'],'data-winter-table')+'</section>')
+    if de and (re.fullmatch(r'(?:heizung|luftentfeuchter)-[0-9]+-qm',slug) or slug=='heizluefter-stromsparend') and 'id="winter-stromkosten"' not in s:
+        estimate = """<section id="winter-stromkosten"><h2>Was kostet eine Stunde Betrieb?</h2><label>Leistung deines Geräts (Watt) <input type="number" min="0" step="any" id="winter-watt"></label> <label>Strompreis (€/kWh) <input type="number" min="0" step="0.01" value="0.30" id="winter-rate"></label><p><output aria-live="polite">Gib die Leistungsaufnahme vom Typenschild ein.</output></p><small>Bei voller Leistung: Watt ÷ 1.000 × Strompreis. Bei Thermostatpausen sinkt der Verbrauch.</small></section>"""
+        s=before_footer(s,estimate)
+        s=s.replace('</head>','<script defer src="/assets/winter-cost.js"></script></head>',1)
+        if '/assets/german-tariffs.js' not in s:
+            s=s.replace('</head>','<script defer src="/assets/german-tariffs.js"></script></head>',1)
     if slug=='ueber-uns' and 'id="redaktion-video"' not in s:
         s=before_footer(s,f'<section id="redaktion-video"><h2>EcoBack im Video</h2><p>Unsere kurzen Erklärungen zu Raumklima, Ventilen und Stromkosten findest du auf <a href="{CHANNEL}">unserem offiziellen YouTube-Kanal @ecobackde</a>.</p></section>')
     if slug.startswith('trotec-ttk-') and 'id="ttk-raumwahl"' not in s:
