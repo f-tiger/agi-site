@@ -25,7 +25,9 @@ const script=await get(asset[1]);
 assert(script.includes('legacy:tool_complete'));
 const core=await get('/assets/filter-finder-core.mjs'+asset[1].slice(asset[1].indexOf('?')));
 assert(core.includes('ecoback0d-20')&&core.includes('sourceState'));
-for(const path of ['/sitemap.xml','/search-index.json','/llms.txt','/llms-full.txt','/tools.html','/en/','/guide/luftreiniger-ratgeber.html']) {
+assert(html.includes('<meta name="robots" content="noindex, nofollow">'));
+assert(!(await get('/sitemap.xml')).includes(origin+route));
+for(const path of ['/search-index.json','/llms.txt','/llms-full.txt','/tools.html','/en/','/guide/luftreiniger-ratgeber.html']) {
   assert((await get(path)).includes(route),`Missing finder discovery: ${path}`);
 }
 const markdown=await get('/en/filter-finder.md');
