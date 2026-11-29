@@ -36,6 +36,7 @@ export function refresh(catalog,insights,payload){
  for(const incoming of [...payload.cohorts].sort((a,b)=>a.observedAt.localeCompare(b.observedAt)||a.kind.localeCompare(b.kind))){
   const kind=incoming.kind;if(!['ai-drama','comic-drama'].includes(kind)||incoming.records.length!==100)throw Error('Unexpected cohort');
   if(new Set(incoming.records.map(r=>r.url)).size!==100)throw Error('Duplicate official work in cohort');
+  if(!incoming.records.some(r=>Array.isArray(r.tags)&&r.tags.length))throw Error('No category labels in '+kind+' cohort; retaining last accepted snapshot');
   const old=previous.get(kind),report=data.reports.find(r=>r.id===old.reportId),oldId=old.id;
   if(incoming.observedAt<report.observedAt)throw Error('Snapshot moved backwards');
   const id='hongguo-'+kind+'-'+incoming.observedAt,label=kind==='ai-drama'?'AI剧':'漫剧';
@@ -45,7 +46,7 @@ export function refresh(catalog,insights,payload){
   Object.assign(old,{id,reportId:id,label:incoming.observedAt+' · 红果'+label+'热播榜',records:incoming.records.map(r=>({...r,format:'红果'+label+'榜（平台分类）'})),sourcePages:incoming.sourcePages});
   for(const t of data.topics.filter(t=>t.reportId===oldId)){
    const rows=old.records.filter(r=>r.tags.includes(t.sample.tag));
-   if(!rows.length){data.topics=data.topics.filter(x=>x!==t);continue;}
+   if(!rows.length)throw Error('Missing supported category evidence for topic '+t.id+'; retaining last accepted snapshot');
    t.reportId=id;t.sample={...t.sample,cohortId:id,count:rows.length,denominator:old.records.length};t.evidenceCount=rows.length;t.examples=rows.slice(0,3).map(r=>r.title);
    t.evidence=`${incoming.observedAt} 红果官方${label}榜前 ${old.records.length} 条中，${rows.length} 条带“${t.sample.tag}”标签（含分季）。标签覆盖仅说明这份榜单的题材分布，不代表该细分题材必火；创作切口为本站建议。`;
   }

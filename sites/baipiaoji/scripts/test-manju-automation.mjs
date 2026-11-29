@@ -232,3 +232,15 @@ test('cached data and statistics stay unchanged; unique-title history and exact 
  const historical={items:[{id:'mj-synthetic-history',title:'合成：唯一历史标题'}]},history={cohorts:[{metric:'peak_heat',records:[{title:'合成唯一历史标题',value:123}]}]};
  assert.equal(metricFor(historical.items[0],historical,history)[0].value,123);
 });
+
+test('individual label absence is accepted but cohort-wide label loss and missing dated topic evidence are not',()=>{
+ const c=structuredClone(payload),rows=c.cohorts[0].records;
+ const topics=insights.topics.filter(t=>t.sample&&t.sample.cohortId.includes(c.cohorts[0].kind));
+ const safe=rows.find(r=>r.tags.every(tag=>!topics.some(t=>t.sample.tag===tag)));
+ assert.ok(safe);safe.tags=[];assert.equal(refresh(catalog,insights,c).insights.topics.length,insights.topics.length);
+ for(const r of rows)r.tags=[];assert.throws(()=>refresh(catalog,insights,c),/No category labels/);
+ const incomplete=structuredClone(payload),topic=topics[0];assert.ok(topic);
+ for(const r of incomplete.cohorts[0].records)r.tags=r.tags.filter(x=>x!==topic.sample.tag);
+ assert.throws(()=>refresh(catalog,insights,incomplete),/Missing supported category evidence/);
+ assert.ok(insights.topics.includes(topic));
+});

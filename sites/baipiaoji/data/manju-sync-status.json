@@ -1,39 +1,8 @@
 {
   "version": 1,
-  "attemptedAt": "2026-11-29T09:07:35.820Z",
+  "attemptedAt": "2026-11-29T07:55:55.751Z",
   "schedule": "每日北京时间 08:30，复用 BPJ 发布任务",
-  "status": "ok",
-  "completedAt": "2026-11-29T09:07:58.437Z",
-  "lastSuccessAt": "2026-11-29T09:07:57.802082+00:00",
-  "sourceDates": [
-    {
-      "kind": "ai-drama",
-      "date": "2026-11-29"
-    },
-    {
-      "kind": "comic-drama",
-      "date": "2026-11-29"
-    }
-  ],
-  "records": 1676,
-  "discoveryImport": {
-    "status": "ok",
-    "fetched": 7,
-    "added": 7,
-    "rejected": 0
-  },
-  "added": 165,
-  "changes": [
-    {
-      "kind": "ai-drama",
-      "newEntries": 79,
-      "heatChanges": 21
-    },
-    {
-      "kind": "comic-drama",
-      "newEntries": 82,
-      "heatChanges": 18
-    }
-  ],
-  "sourceFingerprint": "9cfcf2319e75a9592024155ee80b1efc81a1292b0eed997fe5df056b225bce69"
+  "status": "failed",
+  "lastSuccessAt": "2026-11-11T07:03:27.229716+00:00",
+  "error": "采集或数据校验失败；保留上次有效内容。详见 Actions 日志。"
 }
