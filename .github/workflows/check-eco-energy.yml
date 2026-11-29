@@ -272,6 +272,7 @@ jobs:
       - name: Verify composed winter edition and consent-to-play on mobile
         run: |
           python3 tools/build_winter_publication.py
+          python3 tools/build_llmstxt.py
           python3 tools/verify_winter_publication.py
           python3 tools/check_dehum_catalog_live.py --site-dir site
           NODE_PATH="$RUNNER_TEMP/eco-playwright/node_modules" node tools/browser_winter_shorts.cjs

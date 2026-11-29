@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 from build_winter_publication import archived, CHANNEL, VIDEOS, ROOT, PRICE_LABEL, AMOUNT
+from build_llmstxt import BASE, URL_RE
 
 
 class Page(HTMLParser):
@@ -76,6 +77,16 @@ def verify(site):
     urls=[e.text for e in ET.parse(site/'sitemap.xml').findall('{*}url/{*}loc')]
     errors.extend((url,'archived sitemap URL') for url in urls if archived(url))
     counts['sitemap']=len(urls)
+    # Read final generated discovery artifacts, after the archive policy has
+    # classified the HTML. There must still be a useful winter entry on both.
+    for name in ('llms.txt', 'llms-full.txt'):
+        links={url for url in URL_RE.findall((site/name).read_text()) if url.startswith(BASE+'/')}
+        invalid=sorted(url for url in links if archived(url))
+        counts[name+'_archived_links']=len(invalid)
+        errors.extend((url,'archived AI discovery URL in '+name) for url in invalid)
+        if not any(urlsplit(url).path=='/guide/luftentfeuchter-ratgeber.html' for url in links):
+            errors.append((name,'missing German dehumidifier guide in AI discovery'))
+
     print(dict(counts))
     for item in errors[:30]: print(*item)
     if errors:raise SystemExit(f'{len(errors)} violations')
