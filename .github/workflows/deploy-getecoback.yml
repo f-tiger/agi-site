@@ -583,6 +583,13 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.reviewed_sha == '')
         run: python3 tools/commit_auto_content.py --receipt "$RUNNER_TEMP/eco-auto-content/publication.json"
 
+      - name: Compose and audit the German winter publication
+        run: |
+          python3 tools/build_winter_publication.py
+          python3 tools/verify_winter_publication.py
+          python3 tools/check_dehum_catalog_live.py --site-dir site
+          python3 ../../tools/fleet-analytics/coverage.py --site eco --out site
+
       - name: Validate public asset routing and preserve response headers
         working-directory: ${{ github.workspace }}
         run: |
@@ -647,7 +654,7 @@ jobs:
       - name: Verify every published workbench tool
         if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
         working-directory: ${{ github.workspace }}
-        run: node tools/revenue-studio/verify.mjs --site eco --live
+        run: node tools/revenue-studio/verify.mjs --site eco --live --winter-edition
 
       # The manifest ping submits all 12 tool URLs. Until 2026-09-22 it ran on every
       # push, i.e. the same unchanged dozen several times a day. Those pages only
@@ -826,7 +833,7 @@ jobs:
           check "https://getecoback.com/guide/was-bedeutet-btu.html" 'id="eb-sizer"'
           check "https://getecoback.com/en/guide/portable-ac-leaking-water.html" '/en/guide/btu-calculator.html'
           check "https://getecoback.com/guide/klimaanlage-25-qm.html" 'source:"sizer"'
-          check "https://getecoback.com/" 'source:"home-tool"'
+          check "https://getecoback.com/" 'id="winter-start"'
           # Reviewed diagnostic routes own an exact next step, not a generic
           # replacement shelf. Keep the diagnostic copy and reject restored ads.
           if ! python3 - <<'PY'
@@ -889,9 +896,9 @@ jobs:
           check "https://getecoback.com/guide/beheizter-waeschestaender.html" "207 g"
           check "https://getecoback.com/guide/infrarotheizung-thermostat.html" "Fußleistenhöhe"
           check "https://getecoback.com/guide/fenster-beschlagen-aussen.html" "Randverbund"
-          check "https://getecoback.com/" 'id="eb-newest"'
+          check "https://getecoback.com/" 'data-short="wC04zpSQkXk"'
           # Homepage composer (2026-09-27): other-topic tools live in one band above the footer.
-          check "https://getecoback.com/" 'id="eb-tools-band"'
+          check "https://getecoback.com/" 'id="sommer-archiv"'
           # Newest page (2026-09-27): the block must carry whatever was built last.
           check "https://getecoback.com/" '<link rel="canonical" href="https://getecoback.com/">'
           # Trends expansion 2026-09-27: the page's answer (a division) and its
@@ -957,7 +964,7 @@ jobs:
           deal=$(python3 -c "import sys;sys.path.insert(0,'tools');import build_deals as b,datetime as d;e=b.active_event(b.load_calendar(),d.datetime.now(b.BERLIN).date());print(e['id'] if e else '')")
           # Retried like check(): on the day the band switches on or off, the edge
           # can still answer with the previous build for a few seconds.
-          for u in "https://getecoback.com/" "https://getecoback.com/guide/luftentfeuchter-40-qm.html"; do
+          for u in "https://getecoback.com/guide/luftentfeuchter-40-qm.html"; do
             for attempt in 1 2 3 4; do
               has=$(curl -sL --max-time 20 "$u" | grep -c 'id="eb-deals" hidden' || true)
               if { [ -n "$deal" ] && [ "$has" != "0" ]; } || { [ -z "$deal" ] && [ "$has" = "0" ]; }; then break; fi
@@ -989,7 +996,7 @@ jobs:
           done
           # Homepage table: the site's largest AI surface had no structured rows
           # at all until today, and it is generated from the open dataset.
-          check "https://getecoback.com/" "Richtwerte nach Raumgröße"
+          check "https://getecoback.com/" "Ventil und Zentrale prüfen"
           # Brand veto on the LIVE homepage. The rising rail rebuilds daily from
           # Google Trends with no human in the loop, so the veto has to be checked
           # where it can actually be violated, not only at build time.
@@ -1137,15 +1144,9 @@ jobs:
           else
             echo "OK Spain page carries no US surface"
           fi
-          # Winter exchange-price band (2026-09-15). eb-stromheat is absent from
-          # the previous build, so this can fail. The disclaimer is asserted
-          # separately because it is the part that makes the band safe: without
-          # it the exchange price reads as a household tariff on a page about
-          # what a heater costs.
-          check "https://getecoback.com/guide/heizluefter-stromsparend.html" "eb-stromheat"
-          check "https://getecoback.com/guide/heizluefter-stromsparend.html" "Haushaltstarif"
-          # /api/strom is what the band renders from; a dead feed means every
-          # band on 26 pages silently renders nothing.
+          heater=$(curl -fsSL --max-time 20 "https://getecoback.com/guide/heizluefter-stromsparend.html")
+          if grep -q 'id="eb-stromheat"' <<<"$heater"; then echo "::error::Wholesale banner on household heating guide"; fail=1; fi
+          check "https://getecoback.com/guide/heizluefter-stromsparend.html" "/assets/german-tariffs.js"
           strom=$(curl -sL --max-time 20 "https://getecoback.com/api/strom" || true)
           if echo "$strom" | grep -q '"ok":true'; then
             echo "OK /api/strom serving prices"
@@ -1238,19 +1239,10 @@ jobs:
                 *) echo "::error::funnel event $evn rejected: $r"; fail=1 ;;
               esac
             done
-            # Opt-in capture (/api/sub2, 2026-09-04): the only capture surface on the
-            # guide pages, and it writes to D1 directly. subs.email is the PRIMARY KEY
-            # and the Worker uses INSERT OR IGNORE, so this probe is one idempotent
-            # row for all time; its ev row lands on /__ci_healthcheck, which every
-            # ledger query already excludes.
-            s2=$(curl -s --max-time 20 -X POST "https://getecoback.com/api/sub2" \
-                   -H "Content-Type: application/json" \
-                   -d '{"email":"ci@getecoback.invalid","consent":true,"consent_text":"ci","page":"/__ci_healthcheck"}' || echo "")
-            echo "sub2 endpoint said: $s2"
-            case "$s2" in
-              *'"ok":true'*) echo "OK sub2 capture (D1 write confirmed)" ;;
-              *) echo "::error::sub2 capture broken: $s2"; fail=1 ;;
-            esac
+            for endpoint in subscribe sub2; do
+              status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -d '{}' "https://getecoback.com/api/$endpoint")
+              if [ "$status" != 503 ]; then echo "::error::Unexpected capture response: $status"; fail=1; fi
+            done
           else
             echo "Outcome release: production mutation/aggregate probe skipped."
           fi
