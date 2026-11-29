@@ -37,6 +37,19 @@ class Tests(unittest.TestCase):
     def test_fail_closed(self):
         for raw in (b'<html>please wait</html>',fixture('1月1日已更新'),fixture(heat='数据待更新')):
             with self.assertRaises(ValueError):m.parse_page(raw,m.BASE,datetime.date(2026,10,5))
+    def test_flat_category_does_not_include_names_or_qualifiers(self):
+        raw=fixture().replace('<span>都市</span>'.encode(), '古装 · 苏昊 · 苏瑛'.encode(),1)
+        raw=raw.replace('<span>都市</span>'.encode(), '苏昊 · 古装'.encode(),1)
+        _,rows=m.parse_page(raw,m.BASE,datetime.date(2026,10,5))
+        self.assertEqual([r['tags'] for r in rows[:3]],[['古装'],[],['都市']])
+    def test_whole_label_loss_refused_but_single_tagless_allowed(self):
+        cohort=synthetic_identity_payload()['cohorts'][0]
+        rows=copy.deepcopy(cohort['records'])
+        rows[0]['tags']=[]
+        m.validate_snapshot({cohort['observedAt']},rows)
+        for r in rows:r['tags']=[]
+        with self.assertRaisesRegex(ValueError,'No category labels'):
+            m.validate_snapshot({cohort['observedAt']},rows)
     def test_year_boundary(self):
         date,_=m.parse_page(fixture('12月31日已更新'),m.BASE,datetime.date(2027,1,1));self.assertEqual(date,'2026-12-31')
     def test_distinct_ids_can_share_title(self):

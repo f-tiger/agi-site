@@ -34,6 +34,28 @@ def fetch(url):
         if len(raw)>4_000_000: raise ValueError('Oversized source')
         return raw
 
+# Only these observed/known category labels are recognized in the ambiguous
+# flat line. Unknown primary tokens and later cast/qualifier text are not tags.
+FLAT_PRIMARY = set('古装 都市 年代 爱情 成长 逆袭 家庭 奇幻 战争 灾难 剧情 家族 快穿 都市日常 萌宝 种田经营 玄幻 冒险 科幻 隐藏大佬 种田 乡村 仙侠 修真 末世 悬疑 怪谈 古代 恋爱 甜宠 武侠 搞笑'.split())
+
+def category_tags(card):
+    containers = card.find(prefix='pc-categories-')
+    if not containers:
+        return []
+    container = containers[0]
+    # Legacy markup listed explicit labels in spans. The current plain-text
+    # line is category first, then character names or other metadata.
+    spans = container.find('span')
+    if spans:
+        values = [x.text().strip() for x in spans]
+    elif all(isinstance(x, str) for x in container.children):
+        first = container.text().split('·', 1)[0].strip()
+        values = [first] if first in FLAT_PRIMARY else []
+    else:
+        return []
+    return list(dict.fromkeys(x for x in values if re.fullmatch(r'[\u4e00-\u9fff]{2,8}', x)))
+
+
 def parse_page(raw, url, today):
     root=Document(re.sub(r'[\x00-\x1f]|\\u0000', '', raw.decode('utf-8'))).root
     m=re.search(r'(\d{1,2})月(\d{1,2})日已更新',root.text())
@@ -49,8 +71,7 @@ def parse_page(raw, url, today):
         rank=int(c.find(prefix='pc-badge-number-')[0].text())
         heat=re.search(r'([\d.]+)万热度',c.find(prefix='pc-metrics-')[0].text().replace('\\x00',''))
         if not heat: raise ValueError('Missing heat')
-        tags=[x.text().strip() for x in c.find(prefix='pc-categories-')[0].find('span')]
-        tags=[x for x in tags if re.fullmatch(r'[\u4e00-\u9fff]{2,8}',x)]
+        tags = category_tags(c)
         link=next(x.attrs['href'] for x in c.find('a') if re.fullmatch(r'/detail\?series_id=\d+',x.attrs.get('href','')))
         webp=next((x.attrs['srcset'] for x in c.find('source') if x.attrs.get('type')=='image/webp'),None)
         thumb=webp or c.find('img')[0].attrs['src']
@@ -62,6 +83,8 @@ def validate_snapshot(dates, rows):
     # may be different source IDs; they do not prove distinct works or IPs.
     if len(dates)!=1 or [r['sourceRank'] for r in rows]!=list(range(1,101)) or len({r['url'] for r in rows})!=100 or any(not re.fullmatch(re.escape(BASE)+r'/detail\?series_id=\d+',r['url']) for r in rows):
         raise ValueError('Incomplete or inconsistent snapshot')
+    if not any(r['tags'] for r in rows):
+        raise ValueError('No category labels in complete official cohort')
 
 def main():
     today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
