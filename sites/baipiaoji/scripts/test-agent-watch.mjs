@@ -56,11 +56,11 @@ if (process.argv.includes('--dist')) {
     if (has(hub)) {
       const s = read(hub);
       ck(s.includes(`<link rel="canonical" href="${pre}/agents/">`), `${hub}: canonical`);
-      ck(s.includes('hreflang="zh-Hans"') && s.includes('hreflang="en"') && s.includes('hreflang="x-default"'), `${hub}: hreflang trio`);
+      ck(s.includes('hreflang="zh-CN"') && s.includes('hreflang="en"') && s.includes('hreflang="x-default"'), `${hub}: hreflang trio`);
       ck(!s.includes('name="robots" content="noindex'), `${hub}: hub must be indexable`);
-      // The hub carries the full directory; shared rail badges use a stable floor.
+      // The hub carries the full directory; shared rail badges use the same directory count.
       const badge=s.match(/rail-jump[\s\S]*?\/agents\/"><b>[^<]*<\/b><span>([^<]*)<\/span>/)?.[1];
-      ck(badge === undefined || /^\d+00\+$|^\d{1,2}$/.test(badge), `${hub}: rail displays an unstable exact count: ${badge}`);
+      ck(badge === undefined || badge === String(agents.length), `${hub}: rail differs from the agent registry: ${badge}`);
       ck(s.includes('agents-index.json') && s.includes('data-tag="agents"'), `${hub}: localized catalogue search missing`);
       ck(s.includes(`<dt>${lang ? 'Records' : '记录'}</dt><dd class="num">${agents.length}</dd>`), `${hub}: visible record count differs from the registry`);
       ck(s.includes('<nav class="bpj-languages"'), `${hub}: language switch missing`);

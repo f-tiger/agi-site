@@ -44,7 +44,8 @@ npx skills@1.7.0 add https://baipiaoji.com --skill bpj-codex-efficiency --agent 
 
 ```bash
 npm run build     # 生成静态站到 dist/（零依赖，只需 Node 18+）
-npm run verify    # 手动跑一次链接巡检（CI 每天自动跑）
+npm run verify    # 离线核对 dist 的 sitemap、规范链接、语言对和目录文案
+node scripts/verify-link-health.mjs  # 单独运行官网可达性巡检（CI 每天自动跑）
 npm run preview   # 本地预览 dist/
 ```
 
@@ -58,7 +59,7 @@ data/site.json        # 站点配置（名称、域名、GA4、联盟/订阅/推
 data/i18n/en.json     # 英文覆盖层，缺哪条回落中文
 data/backlog.json     # 选题积压（由增长闭环从真实搜索词产出）
 scripts/build.mjs     # 静态站生成器（多语言 × 首页/作业/方案/工具/分类 + sitemap/robots/RSS/llms.txt）
-scripts/verify.mjs    # 链接巡检，自动刷新 last_verified，产出 health.json
+scripts/verify-link-health.mjs    # 链接巡检，自动刷新 last_verified，产出 health.json
 scripts/ga4.mjs       # 零依赖 GA4 Data API 客户端（凭据缺失即降级，不让流水线失败）
 scripts/growth-loop.mjs  # 每两天的增长闭环：取数 → 可逆优化 → 待办 → 报告
 scripts/yt-ingest.mjs    # YouTube 选题采集（只找选题，不写正文；需 YOUTUBE_API_KEY）

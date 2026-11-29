@@ -128,7 +128,7 @@ jobs:
 
       - name: Verify tool links & refresh dates (scheduled runs only)
         if: (github.event_name != 'push') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
-        run: node scripts/verify.mjs
+        run: node scripts/verify-link-health.mjs
 
       # 新工具自动发现：从 HN 公开 API 拉候选进 data/backlog.json（只排队，不上站）。
       # 发现自动化、核实不自动化——收录判断仍走人工/会话按硬规则执行。
@@ -482,7 +482,7 @@ jobs:
           node sites/baipiaoji/scripts/finish-experience.mjs --out sites/baipiaoji/dist
           node sites/baipiaoji/scripts/test-site-journeys.mjs --dist
           node sites/baipiaoji/scripts/test-deck.mjs --dist
-          (cd sites/baipiaoji && node scripts/test-count-claim-text.mjs && node scripts/test-placeholder-text.mjs && node scripts/verify-dist.mjs && node scripts/check-canonical-routes.mjs)
+          (cd sites/baipiaoji && npm run verify && node scripts/test-count-claim-text.mjs && node scripts/test-placeholder-text.mjs && node scripts/verify-dist.mjs && node scripts/check-canonical-routes.mjs)
           node tools/revenue-studio/verify.mjs --site bpj --out sites/baipiaoji/dist
           node tools/member-studio/verify.mjs --out sites/baipiaoji/dist
           node tools/member-studio/test-isolation.mjs

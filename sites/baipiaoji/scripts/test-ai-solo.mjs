@@ -75,7 +75,7 @@ function assertPage(html, path, lang) {
   assert(/<!doctype html>/i.test(html), 'Missing complete HTML document: ' + path);
   assert(html.includes('rel="canonical" href="' + origin + path + '"'), 'Incorrect canonical: ' + path);
   const counterpart = path.replace(/^\/en\//, '/');
-  assert(html.includes('hreflang="zh-Hans" href="' + origin + counterpart + '"'), 'Missing Chinese alternate: ' + path);
+  assert(html.includes('hreflang="zh-CN" href="' + origin + counterpart + '"'), 'Missing Chinese alternate: ' + path);
   assert(html.includes('hreflang="en" href="' + origin + '/en' + counterpart + '"'), 'Missing English alternate: ' + path);
   assert(html.includes('data-ai-solo') && html.includes('data-language="' + lang + '"'), 'Missing localized AI Solo root: ' + path);
   assert(html.includes('ai-solo.js') && html.includes('ai-solo.css'), 'Missing interactive assets: ' + path);
