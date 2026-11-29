@@ -45,7 +45,7 @@ if (process.argv.includes('--dist')) {
     const entry=s.match(/<([a-z]+)\b[^>]*\bdata-home-block="agent-watch"[^>]*>[\s\S]*?<\/\1>/)?.[0];
     const prefix=p.startsWith('en/')?'/en':'';
     ck(!!entry && entry.includes('href="'+site.base_url+prefix+'/agents/"'), `${p}: agent watch must link to its localized canonical directory`);
-    ck(s.includes("bpjEv('home'"), `${p}: block-level click beacon missing — homepage clicks would stay unmeasured`);
+    ck(/<script defer src="[^"]*\/bpj\.js\?v=[^"]+"><\/script>/.test(s) && read('bpj.js').includes("bpjEv('home'"), `${p}: block-level click beacon missing — homepage clicks would stay unmeasured`);
     ck(!/\/agents\//.test(s.match(/<nav class="(?:lang|bpj-languages)"[^>]*>[\s\S]*?<\/nav>/)?.[0] || ''), `${p}: agents link must not sit inside the language switch`);
   }
   const seen = new Set();

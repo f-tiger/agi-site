@@ -756,8 +756,10 @@ def apply_page(s, e, a, path="<memory>"):
                  f'<meta property="og:title" content="{a["og_title"]}">', "og:title", path)
     s = sub_once(s, r'<meta property="og:description" content=".*?">',
                  f'<meta property="og:description" content="{a["og_desc"]}">', "og:description", path)
-    s = sub_once(s, r"<h1>.*?</h1>\s*<p>.*?</p>",
-                 f"<h1>{a['h1']}</h1>\n    <p>{a['sub']}</p>", "h1 + subline", path)
+    entry = re.search(r"</h1>(<!--CRO:entry-->.*?<!--/CRO:entry-->)", s, re.S)
+    decision = entry[1] if entry else ""
+    s = sub_once(s, r"<h1>[^<]*</h1>(?:<!--CRO:entry-->.*?<!--/CRO:entry-->)?\s*<p>.*?</p>",
+                 f"<h1>{a['h1']}</h1>{decision}\n    <p>{a['sub']}</p>", "h1 + subline", path)
     s = sub_once(s, r'<div class="tldr">.*?</div>',
                  f'<div class="tldr"><strong>Kurz gesagt:</strong> {a["tldr"]}</div>', "tldr", path)
 
