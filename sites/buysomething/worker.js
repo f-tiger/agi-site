@@ -2,9 +2,71 @@ import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import { handleMcp } from "./mcp.js";
+import { validateScanTarget, analyzeExporterPage } from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
-const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click"]);
+const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action"]);
+const TRADETWIN_LABELS = new Set(["scan_own", "scan_demo", "pack_own", "pack_demo", "export_own", "export_demo", "pilot_intent"]);
+
+async function readBoundedText(res, maxBytes) {
+  if (!res.body || typeof res.body.getReader !== "function") {
+    return (await res.text()).slice(0, maxBytes);
+  }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (total < maxBytes) {
+    const { done, value } = await reader.read();
+    if (done || !value) break;
+    const slice = total + value.byteLength > maxBytes ? value.subarray(0, maxBytes - total) : value;
+    chunks.push(slice);
+    total += slice.byteLength;
+    if (total >= maxBytes) {
+      try { await reader.cancel(); } catch (e) {}
+      break;
+    }
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) { merged.set(c, offset); offset += c.byteLength; }
+  return new TextDecoder("utf-8", { fatal: false }).decode(merged);
+}
+
+async function fetchSafePublicText(startUrl, selfHost, maxBytes, timeoutMs) {
+  let current = startUrl;
+  for (let hop = 0; hop <= 3; hop++) {
+    const check = validateScanTarget(current, selfHost);
+    if (!check.ok) return { ok: false, code: check.code, message: check.message };
+    const res = await fetch(check.url, {
+      method: "GET",
+      redirect: "manual",
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        "user-agent": "TradeTwinAuditBot/1.0 (+https://source.agiscorecard.com/tradetwin; public-spec-readiness-check)",
+        "accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
+      },
+    });
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+      const loc = res.headers.get("location");
+      if (!loc || hop === 3) return { ok: false, code: "redirect_limit", message: "Target exceeded 3 redirects or returned an empty Location header." };
+      try { current = new URL(loc, check.url).toString(); } catch { return { ok: false, code: "bad_redirect", message: "Redirect target is not a valid URL." }; }
+      continue;
+    }
+    const ctype = (res.headers.get("content-type") || "").toLowerCase();
+    if (res.status === 403 || res.status === 429 || res.status === 503 || res.status === 401) {
+      return { ok: true, wafBlocked: true, status: res.status, finalUrl: check.url, origin: check.origin, text: "" };
+    }
+    if (!res.ok) {
+      return { ok: false, code: "upstream_http_" + res.status, status: res.status, message: `Target returned HTTP ${res.status}.` };
+    }
+    if (ctype && !/text\/html|application\/xhtml\+xml|text\/plain|application\/xml|text\/xml/.test(ctype)) {
+      return { ok: false, code: "unsupported_content_type", message: `Target returned non-HTML content-type (${ctype.split(";")[0]}).` };
+    }
+    const text = await readBoundedText(res, maxBytes);
+    return { ok: true, wafBlocked: false, status: res.status, finalUrl: check.url, origin: check.origin, text };
+  }
+  return { ok: false, code: "redirect_limit", message: "Redirect limit reached." };
+}
 
 function uaClass(ua) {
   if (!ua) return "none";
@@ -246,6 +308,103 @@ const fleetWrappedWorker = {
       return await handleMcp(request, url, env, ctx, log);
     }
 
+    if (url.pathname === "/embed/tradetwin-widget.js" && (request.method === "GET" || request.method === "HEAD")) {
+      const asset = await env.ASSETS.fetch(new Request(url.origin + "/embed/tradetwin-widget.js"));
+      if (!asset.ok) return new Response("// TradeTwin widget unavailable\n", { status: 404, headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "no-store" } });
+      return new Response(request.method === "HEAD" ? null : asset.body, {
+        status: 200,
+        headers: {
+          "content-type": "application/javascript; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+          "access-control-allow-origin": "*",
+          "cross-origin-resource-policy": "cross-origin",
+          "x-content-type-options": "nosniff",
+        },
+      });
+    }
+
+    if (url.pathname === "/api/tradetwin/scan") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: { "access-control-allow-origin": url.origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type" } });
+      }
+      if (request.method !== "POST") return jsonNoStore({ ok: false, code: "method_not_allowed" }, 405);
+      const origin = request.headers.get("origin");
+      if (origin) {
+        let sameHost = false;
+        try { sameHost = new URL(origin).hostname === url.hostname; } catch {}
+        if (!sameHost) return jsonNoStore({ ok: false, code: "forbidden_origin", message: "Cross-origin scan requests are rejected." }, 403);
+      }
+      let rawBody = "";
+      try { rawBody = await readBoundedText(request, 320000); } catch { return jsonNoStore({ ok: false, code: "bad_body" }, 400); }
+      let payload;
+      try { payload = JSON.parse(rawBody || "{}"); } catch { return jsonNoStore({ ok: false, code: "bad_json", message: "Invalid JSON request body." }, 400); }
+
+      const productHint = String(payload.product || "").trim().slice(0, 80);
+      const marketHint = payload.market === "EU" ? "EU" : "US";
+      const htmlPaste = typeof payload.htmlPaste === "string" ? payload.htmlPaste.trim() : "";
+      const ua = request.headers.get("user-agent") || "";
+      const isCiOrBot = uaClass(ua) === "bot" || payload.ci === true || request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1";
+
+      if (htmlPaste.length >= 40) {
+        const report = analyzeExporterPage({
+          html: htmlPaste.slice(0, 250000),
+          robotsTxt: "",
+          robotsFetched: false,
+          finalUrl: "",
+          status: 200,
+          wafBlocked: false,
+          productHint,
+          marketHint,
+        });
+        if (!isCiOrBot) {
+          await logRow(env, ctx, { name: "tradetwin_scan", label: "paste_ok", value: 0, path: "/api/tradetwin/scan", ref: "", ua_class: "human", country: (request.cf && request.cf.country) || "" });
+        }
+        return jsonNoStore(report);
+      }
+
+      const target = validateScanTarget(payload.url, url.hostname);
+      if (!target.ok) return jsonNoStore({ ok: false, code: target.code, message: target.message }, 400);
+
+      try {
+        const [pageRes, robotsRes] = await Promise.all([
+          fetchSafePublicText(target.url, url.hostname, 250000, 6500),
+          fetchSafePublicText(target.origin + "/robots.txt", url.hostname, 32000, 3500).catch(() => ({ ok: false })),
+        ]);
+        if (!pageRes.ok) {
+          return jsonNoStore({ ok: false, code: pageRes.code || "fetch_failed", message: pageRes.message || "Could not retrieve target page. If your site uses a strict firewall, use Paste HTML mode." }, 422);
+        }
+        const robotsFetched = !!(robotsRes && robotsRes.ok && !robotsRes.wafBlocked);
+        const report = analyzeExporterPage({
+          html: pageRes.text || "",
+          robotsTxt: robotsFetched ? robotsRes.text : "",
+          robotsFetched,
+          finalUrl: pageRes.finalUrl || target.url,
+          status: pageRes.status || 200,
+          wafBlocked: !!pageRes.wafBlocked,
+          productHint,
+          marketHint,
+        });
+        if (!isCiOrBot) {
+          await logRow(env, ctx, {
+            name: "tradetwin_scan",
+            label: pageRes.wafBlocked ? "waf_blocked" : "live_ok",
+            value: 0,
+            path: "/api/tradetwin/scan",
+            ref: "",
+            ua_class: "human",
+            country: (request.cf && request.cf.country) || "",
+          });
+        }
+        return jsonNoStore(report);
+      } catch (e) {
+        return jsonNoStore({
+          ok: false,
+          code: "network_timeout",
+          message: "Timed out or failed TLS handshake while contacting target domain. Use Paste HTML mode if your server restricts automated connections.",
+        }, 502);
+      }
+    }
+
     if (url.pathname === "/e" && request.method === "POST") {
       // Cross-origin POSTs are answered but never written: sendBeacon sends an
       // Origin header, and same-site beacons match the request host.
@@ -256,10 +415,12 @@ const fleetWrappedWorker = {
       }
       try {
         const b = await request.json();
-        if (sameOrigin && ALLOWED.has(b.n)) {
+        const label = String(b.l || "").slice(0, 80);
+        const labelAllowed = b.n !== "tradetwin_action" || TRADETWIN_LABELS.has(label) || label === "__ci";
+        if (sameOrigin && ALLOWED.has(b.n) && labelAllowed) {
           await logRow(env, ctx, {
             name: b.n,
-            label: String(b.l || "").slice(0, 80),
+            label,
             value: b.v | 0,
             path: String(b.p || "").slice(0, 80),
             ref: (request.headers.get("referer") || "").slice(0, 120),
@@ -338,7 +499,7 @@ const fleetWrappedWorker = {
         let money = null;
         try {
           const m = await env.EV.prepare(
-            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
+            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order','tradetwin_scan','tradetwin_action') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
           ).all();
           money = { days: 28 };
           for (const r of (m.results || [])) money[String(r.k)] = r.n | 0;

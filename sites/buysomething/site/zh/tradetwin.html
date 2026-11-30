@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeTwin 智采双擎 — 外贸独立站 AI 寻源规格中枢与 3 秒到岸核价成交插件</title>
+  <meta name="description" content="30 秒实测为什么 ChatGPT Search 与 Perplexity 不推荐你的外贸独立站：把 PDF/海报里的公差、认证、MOQ 与装箱材积转化为 Product JSON-LD + /specs.md，并一键嵌入不漏底价的 2026 欧美关税到岸核价与拿样组件。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/zh/tradetwin">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin">
+  <meta property="og:title" content="TradeTwin 智采双擎 — 外贸独立站 AI 寻源规格中枢与 3 秒到岸核价插件">
+  <meta property="og:description" content="免费实测外贸工厂独立站 AI 寻源可读性，一键生成 Product JSON-LD、/specs.md 与 2026 欧美关税到岸核价 Shadow-DOM 嵌入组件。">
+  <meta property="og:url" content="https://source.agiscorecard.com/zh/tradetwin">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TradeTwin 智采双擎 (SourceRadar)",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://source.agiscorecard.com/zh/tradetwin",
+    "inLanguage": ["zh-CN", "en"],
+    "dateModified": "2026-11-30",
+    "description": "面向中国出海工厂与外贸独立站的确定性 AI 寻源可读性体检工具、Product JSON-LD + /specs.md 生成器与 3 秒欧美到岸成本/样品成交嵌入组件。",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "免费在线网址体检 + 单 SKU 结构化代码包与到岸核价插件下载。"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SourceRadar (AGI Scorecard)",
+      "url": "https://source.agiscorecard.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "为什么海外买家在 ChatGPT 和 Perplexity 找供应商时搜不到我们的外贸独立站？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "主流 AI 搜索检索爬虫（OAI-SearchBot、PerplexityBot、Claude-SearchBot）不渲染复杂前端海报，也极少深入解析扫描版 PDF。90% 传统建站把公差、材质、认证编号和装箱 CBM 锁在详情长图或 PDF 画册里，甚至在防火墙拦截海外爬虫，导致 AI 只能引用阿里国际站或行业目录。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "外贸工厂不想公开底价被同行恶意比价，怎么给海外买家做 3 秒核价？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TradeTwin 采用「阶梯参考 FOB 区间（Indicative FOB Guardrails）」机制（例如 >=500 件 $5.35–$5.85），结合外箱材积 CBM 与 2026 最新美欧官方关税规则算出预估到岸单价区间。既让海外采购商当场算清利润并直接付样品费，又把精确底价保护在企业邮箱 24 小时正式报价单（PI）之后。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "工具会自动判定美国 HTS 海关编码或承诺包税税率吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "绝不伪造归类裁定。根据美国海关法规，进口申报归类由登记进口商（Importer of Record）承担法律责任。插件基于 2026-02-20 最高法院 IEEPA 裁决及 2026-06-24 CBP 无限期暂停 $800 小包免税后的现行官方公式（HTS 基础税率 + 301 条款 + 232 条款 + MPF/HMF），对用户确认的税率做确定性计算。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/zh/tradetwin" class="active-nav">TradeTwin 智采双擎</a>
+        <a href="/landed-cost">2026 美国关税栈</a>
+        <a href="/import-rule-changes">联邦公报新规</a>
+        <a href="/sourcing-margins">选品毛利基线</a>
+        <a href="/#picks">爆款雷达</a>
+        <a href="/mcp">MCP 接口</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">TradeTwin AI · 外贸独立站 AI 寻源规格中枢 (B2B GEO) + 买家 3 秒到岸核价引擎</p>
+        <h1>让海外采购商的 AI 先搜到你，再用 3 秒到岸核价当场拿下样品单。</h1>
+        <p class="tt-hero-lead">
+          欧美采购经理正在用 <strong>ChatGPT Search、Perplexity 与 Claude</strong> 直接筛选前 5 家中国源头工厂；但绝大多数外贸独立站把公差、认证、MOQ 和装箱材积锁在<strong>详情页长图与扫描版 PDF</strong>里，再用一句“Contact Us”把高意向买家逼回阿里国际站。<strong>下方免费实测你的独立站网址，一键生成机器可读的 <code>Product JSON-LD</code> + <code>/specs.md</code>，并嵌入「不漏底价」的 2026 欧美关税到岸核价与拿样组件。</strong>
+        </p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="#scanner">1. 免费实测独立站 AI 寻源得分</a>
+          <a class="tt-btn tt-btn-secondary" href="#builder">2. 生成结构化规格包与 3 秒核价插件</a>
+          <a class="tt-btn tt-btn-secondary" href="/tradetwin" lang="en">Switch to English Buyer View</a>
+        </div>
+        <div class="tt-metrics-strip">
+          <div class="tt-metric">
+            <span class="tt-metric-val">6 项硬指标 / 100 分</span>
+            <span class="tt-metric-lbl">实测 <code>robots.txt</code> 搜索爬虫放行、JSON-LD、HTML 工程参数表、文本认证与外箱材积</span>
+          </div>
+          <div class="tt-metric">
+            <span class="tt-metric-val">2026-06-24 官方税栈</span>
+            <span class="tt-metric-lbl">底层直连 SourceRadar 官方关税库（IEEPA 废止、$800 免税暂停、301 阶梯 + MPF/HMF）</span>
+          </div>
+          <div class="tt-metric">
+            <span class="tt-metric-val">护栏区间不漏底价</span>
+            <span class="tt-metric-lbl">展示阶梯参考 FOB 区间与到岸单价区间，既防同行恶意摸底，又消除欧美买家关税焦虑</span>
+          </div>
+          <div class="tt-metric">
+            <span class="tt-metric-val">一行代码即插即用</span>
+            <span class="tt-metric-lbl">Shadow-DOM 样式隔离，直接粘贴进 WordPress / Elementor / Shopify / 自研外贸站</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section" id="scanner">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">第一步 · 真实抓取体检（零幻觉确定性打分）</p>
+            <h2>30 秒外贸独立站 AI 寻源可见度与转化漏斗诊断</h2>
+            <p class="tt-section-sub">实测 HTTP 抓取状态、<code>OAI-SearchBot</code> / <code>PerplexityBot</code> 权限、<code>Product</code> JSON-LD、HTML 参数表 vs PDF 陷阱、可核验认证文本，并自动生成 5 条海外买家真实寻源测试词。</p>
+          </div>
+        </div>
+
+        <div class="tt-panel">
+          <div class="tt-scan-bar">
+            <div class="tt-field">
+              <label for="ttScanUrl">外贸独立站产品页网址 (仅限公开 HTTPS)</label>
+              <input id="ttScanUrl" type="url" placeholder="https://your-factory.com/products/cnc-enclosure" autocomplete="off">
+            </div>
+            <div class="tt-field">
+              <label for="ttScanProduct">核心英文产品词（用于生成海外采购商测试 Prompt）</label>
+              <input id="ttScanProduct" type="text" placeholder="例如：IP67 CNC 6061 Aluminum Enclosure">
+            </div>
+            <div class="tt-field">
+              <label for="ttScanMarket">目标出口市场</label>
+              <select id="ttScanMarket">
+                <option value="US">美国市场 (HTS + 301 条款 + MPF)</option>
+                <option value="EU">欧盟市场 (TARIC 关税 + CE/REACH)</option>
+              </select>
+            </div>
+            <button id="ttScanBtn" type="button" class="tt-btn tt-btn-primary">立即实测诊断</button>
+          </div>
+
+          <div class="tt-preset-bar">
+            <div class="tt-preset-group">
+              <span class="tt-preset-label">一键对比典型样本：</span>
+              <button id="ttDemoLegacyBtn" type="button" class="tt-chip-btn">反面样本：传统长图+PDF画册外贸站（低分）</button>
+              <button id="ttDemoReadyBtn" type="button" class="tt-chip-btn">标杆样本：AI 寻源就绪型精密制造站（90+分）</button>
+            </div>
+            <button id="ttTogglePasteBtn" type="button" class="tt-chip-btn">建站防火墙拦截？切换粘贴 HTML 源码体检</button>
+          </div>
+
+          <div id="ttPasteDrawer" class="tt-paste-drawer" hidden>
+            <div class="tt-field">
+              <label for="ttHtmlPaste">粘贴产品页 HTML 源代码（无需外部爬虫访问即可完成页面结构审计）</label>
+              <textarea id="ttHtmlPaste" rows="5" placeholder="<!doctype html><html>... 在产品页右键「查看网页源代码」粘贴至此 ...</html>"></textarea>
+            </div>
+          </div>
+
+          <p id="ttScanError" style="margin-top:12px;color:var(--red);font-size:0.88rem;font-weight:600" hidden></p>
+          <div id="ttScanReport" class="tt-report" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt" id="builder">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">第二步 · 规格结构化与 3 秒到岸核价工作台</p>
+            <h2>一键生成机器可读规格包 + 海外买家 3 秒关税到岸核价插件</h2>
+            <p class="tt-section-sub">左侧填入 1 款主打 SKU 的工程参数、保密阶梯 FOB 区间与外箱尺码，右侧实时交互预览海外买家看到的英文核价组件，并免费复制或下载完整代码包。</p>
+          </div>
+          <div class="tt-preset-group">
+            <span class="tt-preset-label">行业预设模板：</span>
+            <button type="button" class="tt-chip-btn active" data-spec-preset="cnc">CNC 铝合金壳体</button>
+            <button type="button" class="tt-chip-btn" data-spec-preset="packaging">FSC 折叠磁吸礼盒</button>
+            <button type="button" class="tt-chip-btn" data-spec-preset="connector">UL 防水工业连接器</button>
+          </div>
+        </div>
+
+        <div class="tt-workbench">
+          <form id="ttSpecForm" class="tt-panel" onsubmit="return false">
+            <div class="tt-form-grid">
+              <div class="tt-field">
+                <label for="spBrand">工厂英文名称 / 品牌</label>
+                <input id="spBrand" type="text">
+              </div>
+              <div class="tt-field">
+                <label for="spSku">产品型号 / SKU</label>
+                <input id="spSku" type="text">
+              </div>
+              <div class="tt-field span-2">
+                <label for="spName">英文工程品名（供 AI 与买家检索）</label>
+                <input id="spName" type="text">
+              </div>
+              <div class="tt-field span-2">
+                <label for="spUrl">独立站对应产品页 Canonical URL</label>
+                <input id="spUrl" type="url">
+              </div>
+              <div class="tt-field">
+                <label for="spMaterial">基材牌号 / 表面处理</label>
+                <input id="spMaterial" type="text">
+              </div>
+              <div class="tt-field">
+                <label for="spTolerance">关键公差 / 电气 / 防护等级</label>
+                <input id="spTolerance" type="text">
+              </div>
+              <div class="tt-field span-2">
+                <label for="spCerts">可核验文本认证与标准号（ISO / UL / CE / FSC / RoHS）</label>
+                <input id="spCerts" type="text">
+              </div>
+            </div>
+
+            <p class="tt-subhead">阶梯参考 FOB 价格护栏（USD · 保护底价不外泄）</p>
+            <div class="tt-tier-inputs">
+              <div class="tt-field"><label for="spT1Qty">一档起订量 MOQ</label><input id="spT1Qty" type="number" min="1"></div>
+              <div class="tt-field"><label for="spT1Low">一档 FOB 下限 ($)</label><input id="spT1Low" type="number" step="0.01" min="0.01"></div>
+              <div class="tt-field"><label for="spT1High">一档 FOB 上限 ($)</label><input id="spT1High" type="number" step="0.01" min="0.01"></div>
+            </div>
+            <div class="tt-tier-inputs">
+              <div class="tt-field"><label for="spT2Qty">二档数量 (pcs)</label><input id="spT2Qty" type="number" min="1"></div>
+              <div class="tt-field"><label for="spT2Low">二档 FOB 下限 ($)</label><input id="spT2Low" type="number" step="0.01" min="0.01"></div>
+              <div class="tt-field"><label for="spT2High">二档 FOB 上限 ($)</label><input id="spT2High" type="number" step="0.01" min="0.01"></div>
+            </div>
+            <div class="tt-tier-inputs">
+              <div class="tt-field"><label for="spT3Qty">三档数量 (pcs)</label><input id="spT3Qty" type="number" min="1"></div>
+              <div class="tt-field"><label for="spT3Low">三档 FOB 下限 ($)</label><input id="spT3Low" type="number" step="0.01" min="0.01"></div>
+              <div class="tt-field"><label for="spT3High">三档 FOB 上限 ($)</label><input id="spT3High" type="number" step="0.01" min="0.01"></div>
+            </div>
+
+            <p class="tt-subhead">外箱尺码材积与默认参考税率（买家可在插件内微调确认）</p>
+            <div class="tt-form-grid">
+              <div class="tt-field"><label for="spPcs">每箱装箱数 (pcs/ctn)</label><input id="spPcs" type="number" min="1"></div>
+              <div class="tt-field"><label for="spGw">单箱毛重 G.W. (kg)</label><input id="spGw" type="number" step="0.1" min="0.1"></div>
+              <div class="tt-field"><label for="spL">外箱长 L (cm)</label><input id="spL" type="number" step="0.5" min="1"></div>
+              <div class="tt-field"><label for="spW">外箱宽 W (cm)</label><input id="spW" type="number" step="0.5" min="1"></div>
+              <div class="tt-field"><label for="spH">外箱高 H (cm)</label><input id="spH" type="number" step="0.5" min="1"></div>
+              <div class="tt-field"><label for="spLead">大货交期 (英文)</label><input id="spLead" type="text"></div>
+              <div class="tt-field span-2"><label for="spHtsHint">参考海关编码提示（声明由美国进口商在 hts.usitc.gov 核准确认）</label><input id="spHtsHint" type="text"></div>
+              <div class="tt-field"><label for="spHtsBase">默认美国 HTS 基础税率 %</label><input id="spHtsBase" type="number" step="0.1" min="0" max="100"></div>
+              <div class="tt-field">
+                <label for="spS301">默认美国 301 条款加征 %</label>
+                <select id="spS301">
+                  <option value="0">0% (豁免或未列入清单)</option>
+                  <option value="7.5">7.5% (Note 20)</option>
+                  <option value="10">10% (Note 20)</option>
+                  <option value="15">15% (Note 20)</option>
+                  <option value="25" selected>25% (Note 20 常见档)</option>
+                  <option value="50">50% (Note 31)</option>
+                  <option value="100">100% (Note 31)</option>
+                </select>
+              </div>
+              <div class="tt-field"><label for="spS232">默认 232 钢铝附加 %</label><input id="spS232" type="number" step="0.5" min="0" max="100"></div>
+              <div class="tt-field"><label for="spEuDuty">默认欧盟 TARIC 关税 %</label><input id="spEuDuty" type="number" step="0.1" min="0" max="100"></div>
+              <div class="tt-field"><label for="spSampleUsd">工程样品费 (USD)</label><input id="spSampleUsd" type="number" step="1" min="0"></div>
+              <div class="tt-field"><label for="spSampleDays">样品发货时效</label><input id="spSampleDays" type="text"></div>
+              <div class="tt-field"><label for="spSampleUrl">样品在线付款链接 (选填 https://)</label><input id="spSampleUrl" type="url" placeholder="https://buy.stripe.com/..."></div>
+              <div class="tt-field"><label for="spEmail">接收 24h 正式询盘邮箱</label><input id="spEmail" type="email"></div>
+            </div>
+          </form>
+
+          <div>
+            <div class="tt-panel">
+              <p class="tt-step-tag" style="margin-bottom:10px">海外买家端实时预览（真实 Shadow-DOM 嵌入效果）</p>
+              <div id="ttLiveWidgetHost"></div>
+
+              <div class="tt-pack-tabs" role="tablist" aria-label="导出产物切换">
+                <button type="button" class="tt-tab-btn active" data-pack-tab="widget">1. 独立站嵌入代码 &lt;script&gt;</button>
+                <button type="button" class="tt-tab-btn" data-pack-tab="html">2. HTML 参数表 + Product JSON-LD</button>
+                <button type="button" class="tt-tab-btn" data-pack-tab="md">3. Agent 专用 /specs.md</button>
+              </div>
+              <div class="tt-code-wrap">
+                <pre id="ttPackCodeOut" class="tt-code-out"></pre>
+              </div>
+              <div class="tt-export-actions">
+                <button id="ttCopyPackBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">一键复制代码</button>
+                <button id="ttDownloadPackBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">下载文件到本地</button>
+                <span id="ttPackToast" class="tt-toast" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section" id="pricing">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">竞争差异化与透明商业状态</p>
+            <h2>为什么外贸工厂用 TradeTwin，而不是只看排名的通用 GEO 或代运营年框？</h2>
+          </div>
+        </div>
+
+        <div class="tt-compare-wrap">
+          <table class="tt-compare-table">
+            <thead>
+              <tr>
+                <th>核心维度</th>
+                <th>海外通用 GEO 监控 ($99–$499/月)</th>
+                <th>传统外贸建站 GEO 年框 (¥29,800–¥89,800/年)</th>
+                <th>零售跨境关税插件 ($2,500+/年 + 10% 抽成)</th>
+                <th>TradeTwin 智采双擎（单品免费 / Pro 内测）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>AI 规格结构化改造</strong></td>
+                <td>只监控提示词曲线，不改一字代码</td>
+                <td>批量发通稿软文，缺真实工程参数 Schema</td>
+                <td>无（仅服务 B2C 购物车结账）</td>
+                <td><strong>直接生成 HTML 参数表、<code>Product JSON-LD</code> 与 <code>/specs.md</code></strong></td>
+              </tr>
+              <tr>
+                <td><strong>MOQ 阶梯与外箱 CBM 算运费</strong></td>
+                <td>不支持</td>
+                <td>不支持（全靠 Contact Us 留资表单）</td>
+                <td>按单件零售包裹设计，不懂大货拼箱/整柜</td>
+                <td><strong>原生支持三档 MOQ 护栏区间 + 外箱材积重/海空运估算</strong></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>2026 官方美欧关税栈同步</strong></td>
+                <td>不支持</td>
+                <td>不支持</td>
+                <td>强制收每单 10% 税费服务抽成</td>
+                <td><strong>同步 2026-02-20 IEEPA 废止与 06-24 小包免税暂停规则（0 抽成）</strong></td>
+              </tr>
+              <tr>
+                <td><strong>工厂底价保密机制</strong></td>
+                <td>不涉及</td>
+                <td>全站隐藏价格（高意向买家直接跳失）</td>
+                <td>必须公开精确零售单价</td>
+                <td><strong>参考区间促成当场付样，精确底价锁在企业邮箱 24h PI 后</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="price-grid" style="margin-top:26px">
+          <div class="price-card">
+            <h3>自助单品版 (Self-Serve)</h3>
+            <p class="price-tag">¥0<span> / 永久免费</span></p>
+            <ul>
+              <li>不限次外贸独立站网址与 HTML 源码 AI 可读性体检</li>
+              <li>5 条定制化 ChatGPT / Perplexity 海外采购商实测提示词</li>
+              <li>单款主打 SKU 完整导出 <code>Product JSON-LD</code> + <code>/specs.md</code></li>
+              <li>独立站嵌入 3 秒到岸核价与拿样 Shadow-DOM 组件</li>
+            </ul>
+            <p class="price-note">上方工作台即刻可用，无需绑卡、零隐藏收费。</p>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-flag">内测排队 · 当前 0 扣费</div>
+            <h3>TradeTwin Pro 云托管版 (50–200 SKU)</h3>
+            <p class="price-tag">¥6,800<span>/年 规划定价 ($149/月)</span></p>
+            <ul>
+              <li>整本 PDF 产品画册 / Excel BOM 批量转多 SKU 规格中枢</li>
+              <li>美欧关税新规变动时，全站已嵌入组件云端自动同步</li>
+              <li>海外买家企业邮箱白名单解锁正式报价单与样品流转</li>
+              <li>每周 <code>n=5</code> 多引擎海外采购词可见度追踪周报模板</li>
+            </ul>
+            <form id="ttPilotForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <input id="ttPilotEmail" type="email" required placeholder="输入外贸负责人企业邮箱" style="flex:1;min-width:180px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.88rem">
+              <button type="submit" class="tt-btn tt-btn-primary tt-btn-sm">预约 Pro 托管内测</button>
+            </form>
+            <p id="ttPilotMsg" style="font-size:0.8rem;color:var(--green);margin-top:6px" hidden></p>
+            <p class="price-note"><strong>收款状态如实披露：</strong>在线收款通道当前尚未开启，现阶段登记仅进入多 SKU 云托管内测通知队列（零扣费、零自动续费）。</p>
+          </div>
+        </div>
+
+        <div class="tt-disclosure-box">
+          <strong>合规与非报关裁定声明：</strong>TradeTwin 绝不猜测海关编码或替代持牌报关行出具归类裁定。根据美国《关税法》（19 U.S.C. § 1484），进口税号归类与申报合规责任归属于美国登记进口商（Importer of Record）。请在签署大货合同前通过 <a href="https://hts.usitc.gov/" target="_blank" rel="noopener" style="color:var(--gold)">hts.usitc.gov</a>、<a href="/landed-cost" style="color:var(--gold)">SourceRadar 2026 官方关税规则表</a> 或持牌报关行核实税率与当财年 MPF 上下限。
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt" id="faq">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">外贸实战问答</p>
+            <h2>独立站既要被海外 AI 推荐、又要防同行摸底的 3 个关键问题</h2>
+          </div>
+        </div>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item">
+            <h3>我们在 robots.txt 屏蔽了 GPTBot 防抄袭，会影响 ChatGPT 搜索推荐吗？</h3>
+            <p>不会冲突，前提是精准区分爬虫！你可以屏蔽模型训练爬虫（<code>GPTBot</code>、<code>Google-Extended</code>），同时必须对实时搜索引用爬虫（<code>OAI-SearchBot</code>、<code>PerplexityBot</code>、<code>Claude-SearchBot</code>、<code>Googlebot</code>、<code>Bingbot</code>）放行。上方体检器已专门为你拆开这两类权限。</p>
+          </article>
+          <article class="tt-faq-item">
+            <h3>展示参考 FOB 区间会不会被国内同行拿去压价？</h3>
+            <p>这正是「护栏区间（Indicative FOB Guardrails）」的设计目的：页面仅展示按工艺/包装浮动的合理参考带（如 500 件 <code>$5.35–$5.85</code>），帮欧美真买家 3 秒算清加完 301 关税后的到岸毛利、当场下单买样品；而你的极限底价只通过企业邮箱一对一发送 24h PI。</p>
+          </article>
+          <article class="tt-faq-item">
+            <h3>把插件嵌进 WordPress / Shopify 会拖慢独立站速度或泄露客户隐私吗？</h3>
+            <p><code>tradetwin-widget.js</code> 仅约 11 KB、零第三方依赖、采用 <code>async</code> 异步加载与 Shadow-DOM 样式隔离；在你的独立站上零 Cookie、零外部追踪上报，所有材积与关税计算均在海外买家本地浏览器瞬间完成。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · TradeTwin 智采双擎工作台 (<a href="/tradetwin" lang="en" style="color:var(--gold)">English Version</a> · <a href="/landed-cost" style="color:var(--gold)">2026 美国关税栈</a> · <a href="/mcp" style="color:var(--gold)">MCP 机器接口</a>)</p>
+      <p class="footer-note">本页面与嵌入组件仅供外贸商业测算参考，不构成海关归类、法律、税务或财务意见。关税测算基于截至 2026-06-24 的欧美公开规则与用户确认税率计算；实际清关税率请以持牌报关行及官方海关裁定为准。</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>
