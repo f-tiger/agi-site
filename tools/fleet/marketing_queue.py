@@ -3,7 +3,7 @@
 import argparse, datetime as dt, hashlib, json, pathlib, urllib.parse, urllib.request
 from growth_lab import acquisition_decision
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ALLOWED = {'baipiaoji.com','agiscorecard.com','www.getecoback.com','getecoback.com','thedollscout.com','localebatch.agiscorecard.com'}
+ALLOWED = {'baipiaoji.com','agiscorecard.com','source.agiscorecard.com','www.getecoback.com','getecoback.com','thedollscout.com','localebatch.agiscorecard.com'}
 TDS_COLLECTION_PATHS = {'/series/smiski-museum', '/series/sonny-angel-snack-series', '/collection-tracker'}
 
 def collection_links(c, u):
@@ -25,6 +25,7 @@ def collection_links(c, u):
 
 def compile_plan(catalog, doctor, today):
     rows=[]
+    site_doctors=doctor.get('sites') if isinstance(doctor,dict) and isinstance(doctor.get('sites'),dict) else None
     for c in catalog['campaigns']:
         # A reviewed entry must not renew unrelated campaigns in the same catalog.
         reviewed_at=c.get('reviewed_at', catalog['reviewed_at'])
@@ -36,8 +37,16 @@ def compile_plan(catalog, doctor, today):
         if age<0 or age>catalog['max_age_days']: reasons.append('review_stale')
         if c['status']!='approved_entry': reasons.append('entry_not_approved')
         if c.get('campaign_tracking_ready') is False: reasons.append('tracking_not_registered')
-        if c['requires_checkout'] and not (doctor.get('ok') is True and doctor.get('selling') is True and doctor.get('mode')=='live'):
-            reasons.append('live_checkout_not_ready')
+        if c['requires_checkout']:
+            if site_doctors is not None and c['site'] in site_doctors:
+                active_doc = site_doctors[c['site']]
+            elif c['site'] == 'buysomething':
+                # Never let BPJ live checkout satisfy SourceRadar/TradeTwin checkout readiness.
+                active_doc = doctor.get('buysomething', {}) if isinstance(doctor, dict) else {}
+            else:
+                active_doc = doctor if isinstance(doctor, dict) else {}
+            if not (isinstance(active_doc, dict) and active_doc.get('ok') is True and active_doc.get('selling') is True and active_doc.get('mode')=='live'):
+                reasons.append('live_checkout_not_ready')
         external=None
         if 'link_policy' in c:
             link,external=collection_links(c,u)
@@ -62,6 +71,10 @@ def main():
         try:
             with urllib.request.urlopen('https://baipiaoji.com/api/ads?doctor=1',timeout=15) as r:doctor=json.load(r)
         except Exception:doctor={'ok':False,'selling':False}
+        try:
+            with urllib.request.urlopen('https://source.agiscorecard.com/api/tradetwin/status',timeout=15) as r:tt_doc=json.load(r)
+        except Exception:tt_doc={'ok':False,'selling':False}
+        if isinstance(doctor,dict):doctor['sites']={'buysomething':tt_doc}
     catalog=json.loads((ROOT/'data/marketing/campaigns.json').read_text());report=compile_plan(catalog,doctor,a.today)
     experiment=json.loads((ROOT/'data/marketing/traffic-experiment.json').read_text())
     if a.growth_file:measurement=json.loads(pathlib.Path(a.growth_file).read_text())

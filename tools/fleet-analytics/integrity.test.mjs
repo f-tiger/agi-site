@@ -20,6 +20,8 @@ test('Only registered campaign fields survive, including inside the frame',()=>{
  assert.deepEqual(campaignFields('?utm_source=perplexity.ai&utm_medium=ai-assistant&q=PRIVATE'),{campaign_source:'perplexity.ai',campaign_medium:'ai-assistant'});
  assert.deepEqual(campaignFields('?utm_source=doubao.com&utm_medium=referral'),{campaign_source:'doubao.com',campaign_medium:'referral'});
  assert.deepEqual(campaignFields('?utm_source=youtube&utm_medium=organic-video'),{campaign_source:'youtube',campaign_medium:'organic-video'});
+ assert.deepEqual(campaignFields('?utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-zh&gclid=SECRET'),{campaign_source:'google_ads',campaign_medium:'paid_search',campaign_name:'tradetwin-audit-zh'});
+ assert.deepEqual(campaignFields('?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1'),{campaign_source:'owned',campaign_medium:'owned',campaign_name:'tradetwin-batch50-pass'});
 });
 test('One merchant click classification, no raw URLs, arbitrary merchants or purchase events',()=>{
  const action=affiliateAction('https://www.amazon.de/s?k=SECRET&tag=getecoback-21','home-herbst');

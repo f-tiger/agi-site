@@ -15,7 +15,18 @@
       enterUrlErr: "Enter a public https:// product URL, or switch to Paste HTML mode.",
       wafHint: "Tip: Open your product page -> View Page Source -> paste HTML below to audit on-page specs immediately.",
       copyPrompt: "Copy prompt",
-      pilotStored: "Recorded in pilot queue (zero charge — payment rails not yet enabled). We notify only when Pro Cloud multi-SKU hosting opens.",
+      autoFillBtn: "Auto-Fill Step 2 Builder with Extracted Specs ->",
+      autoFillDone: "Populated Step 2 Builder below",
+      downloadAuditBtn: "Download Developer Fix Checklist (.md)",
+      reportActionHint: "Turn this audit into deployable schema & a 3-second landed-cost widget:",
+      compilingBatch: "Compiling multi-SKU catalog...",
+      compileBatchBtn: "Compile Multi-SKU Spec Hub + llms.txt",
+      batchEmptyErr: "Paste or upload a CSV with headers and at least 1 SKU row.",
+      batchCompiledMsg: "Compiled {n} SKU(s) into /llms.txt + ItemList JSON-LD + /specs-catalog.md.",
+      checkoutLiveLabel: "Live Self-Serve Checkout Active: 1–3 SKUs free · Unlock 4–50 SKUs per CSV for $39 one-time.",
+      checkoutClosedLabel: "Honest checkout status: 1–3 SKUs/batch are 100% free right now. The $39 one-time 50-SKU Batch Pass awaits payment-link activation (zero charge today).",
+      unlockBtnLabel: "Unlock 50-SKU Batch Pass ($39 One-Time)",
+      pilotStored: "Recorded in pilot queue (zero charge — payment rails not yet enabled). We notify only when Pro Cloud / 50-SKU checkout opens.",
       pilotErr: "Enter a valid corporate email address.",
     },
     zh: {
@@ -26,7 +37,18 @@
       enterUrlErr: "请输入公开 https:// 独立站产品页网址，或切换至「粘贴网页 HTML 源码」模式。",
       wafHint: "提示：若独立站防火墙拦截海外爬虫，可在浏览器右键「查看网页源代码」粘贴至下方直接体检。",
       copyPrompt: "复制测试词",
-      pilotStored: "已登记至 Pro 云托管内测队列（当前 0 扣费，收款通道尚未开启）。仅在多 SKU 托管上线时发送一封通知。",
+      autoFillBtn: "一键带入第二步生成整改代码包 ->",
+      autoFillDone: "已自动填入第二步工作台",
+      downloadAuditBtn: "下载技术整改工单 (.md 发给建站技术)",
+      reportActionHint: "下一步：把体检结果直接转化为可上线代码与 3 秒核价插件：",
+      compilingBatch: "正在批量编译多 SKU 规格中枢...",
+      compileBatchBtn: "批量生成多 SKU 规格中枢 + /llms.txt",
+      batchEmptyErr: "请粘贴或上传包含表头及至少 1 行产品数据的 CSV 表格。",
+      batchCompiledMsg: "已成功编译 {n} 款 SKU 的 /llms.txt、ItemList JSON-LD 与 /specs-catalog.md。",
+      checkoutLiveLabel: "自助收款已就绪：每次 1–3 款 SKU 永久免费 · 单次 $39 买断解锁 50 款 SKU 批量编译。",
+      checkoutClosedLabel: "收款状态如实披露：每次 1–3 款 SKU 批量编译当前 100% 免费可用；50 款 SKU 批量通行证（$39 买断）待收款链接激活（当前零扣费）。",
+      unlockBtnLabel: "解锁 50-SKU 批量编译通行证 ($39 买断)",
+      pilotStored: "已登记至通知队列（当前 0 扣费，收款通道尚未开启）。仅在 50-SKU 批量包或 Pro 云托管开放时发送一封通知。",
       pilotErr: "请输入有效的企业或工作邮箱。",
     },
   }[isZh ? "zh" : "en"];
@@ -53,6 +75,17 @@
       var shortLabel = name.replace(/^tradetwin_/, "");
       navigator.sendBeacon("/e", JSON.stringify({ n: "tradetwin_action", l: shortLabel, p: location.pathname }));
     } catch (e) {}
+  }
+
+  function triggerDownload(filename, content, mime) {
+    var blob = new Blob([content || ""], { type: mime || "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
   var SCAN_DEMOS = {
@@ -148,10 +181,40 @@
 
   // --- Section 1: Scanner Logic ---
   var pasteMode = false;
+  var lastScanReport = null;
+  var lastScanIsDemo = false;
 
-  function renderScanReport(data) {
+  function buildAuditMarkdownClient(report) {
+    var target = report.finalUrl || "HTML Snapshot Audit";
+    var lines = [
+      "# TradeTwin AI — B2B Website AI-Sourcing & Conversion Audit Handoff",
+      "",
+      "- **Target Audited**: " + target,
+      "- **Overall Readiness Score**: **" + (report.overallScore || 0) + "/100** (" + (report.grade || "Audit") + ")",
+      "- **Audit Date**: 2026-11-30",
+      "- **Workbench**: https://source.agiscorecard.com/tradetwin",
+      "",
+      "## 1. Six-Gate Engineering Breakdown",
+    ];
+    (report.checks || []).forEach(function (c) {
+      lines.push("- **[" + String(c.status || "").toUpperCase() + " · " + c.score + "/" + c.maxScore + "] " + c.title + "**");
+      lines.push("  - Evidence: " + c.evidence);
+      lines.push("  - Developer Fix: " + c.fix);
+    });
+    lines.push("");
+    lines.push("## 2. Live Buyer-Intent Prompts for Multi-Session (n=3–5) Verification");
+    (report.verificationPrompts || []).forEach(function (p, idx) {
+      lines.push((idx + 1) + ". **[" + p.engine + "]** `" + p.prompt + "`");
+    });
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function renderScanReport(data, isDemo) {
     var box = $("ttScanReport");
     if (!box) return;
+    lastScanReport = data;
+    lastScanIsDemo = !!isDemo;
     box.hidden = false;
     var score = Number(data.overallScore) || 0;
     var cls = score >= 80 ? "high" : score >= 55 ? "mid" : "low";
@@ -178,6 +241,15 @@
       );
     }).join("");
 
+    var actionBarHtml =
+      '<div class="tt-report-actions">' +
+        '<span class="tt-report-actions-hint">' + esc(I18N.reportActionHint) + "</span>" +
+        (data.candidateSpec
+          ? '<button id="ttAutoFillStep2Btn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">' + esc(I18N.autoFillBtn) + "</button>"
+          : "") +
+        '<button id="ttDownloadAuditMdBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">' + esc(I18N.downloadAuditBtn) + "</button>" +
+      "</div>";
+
     box.innerHTML =
       '<div class="tt-score-banner">' +
         '<div>' +
@@ -191,6 +263,7 @@
         "</div>" +
         '<div class="tt-score-num ' + cls + '">' + score + '<span style="font-size:1rem;color:var(--text-dim)">/100</span></div>' +
       "</div>" +
+      actionBarHtml +
       '<div class="tt-check-list">' + checksHtml + "</div>" +
       '<div class="tt-prompts-box">' +
         "<h3>" + (isZh ? "5 条真实海外买家 AI 寻源验证词（建议在 ChatGPT / Perplexity 连续测 3–5 次取出现率）" : "5 Live Buyer-Intent Verification Prompts (Run n=3–5 checks in ChatGPT Search & Perplexity)") + "</h3>" +
@@ -201,6 +274,43 @@
         "</p>" +
         '<div class="tt-prompt-list">' + promptsHtml + "</div>" +
       "</div>";
+
+    var autoFillBtn = $("ttAutoFillStep2Btn");
+    if (autoFillBtn && data.candidateSpec) {
+      autoFillBtn.addEventListener("click", function () {
+        var cs = data.candidateSpec;
+        if ($("spBrand") && cs.brand) $("spBrand").value = cs.brand;
+        if ($("spSku") && cs.sku) $("spSku").value = cs.sku;
+        if ($("spName") && cs.productName) $("spName").value = cs.productName;
+        if ($("spUrl") && cs.pageUrl) $("spUrl").value = cs.pageUrl;
+        if ($("spMaterial") && cs.material) $("spMaterial").value = cs.material;
+        if ($("spTolerance") && cs.tolerance) $("spTolerance").value = cs.tolerance;
+        if ($("spCerts") && cs.certs) $("spCerts").value = cs.certs;
+        if (cs.moq1 && $("spT1Qty")) {
+          var m1 = Math.max(1, Number(cs.moq1) || 100);
+          $("spT1Qty").value = m1;
+          if ($("spT2Qty")) $("spT2Qty").value = m1 * 5;
+          if ($("spT3Qty")) $("spT3Qty").value = m1 * 20;
+        }
+        isOwnSpec = !lastScanIsDemo;
+        refreshBuilder();
+        autoFillBtn.textContent = I18N.autoFillDone;
+        emitBusiness(lastScanIsDemo ? "tradetwin_pack_demo" : "tradetwin_autofill_own");
+        var builderSec = $("builder");
+        if (builderSec && builderSec.scrollIntoView) builderSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    var dlAuditBtn = $("ttDownloadAuditMdBtn");
+    if (dlAuditBtn) {
+      dlAuditBtn.addEventListener("click", function () {
+        var md = buildAuditMarkdownClient(data);
+        triggerDownload("tradetwin-audit-checklist.md", md, "text/markdown;charset=utf-8");
+        dlAuditBtn.textContent = I18N.downloaded;
+        setTimeout(function () { dlAuditBtn.textContent = I18N.downloadAuditBtn; }, 1800);
+        emitBusiness(lastScanIsDemo ? "tradetwin_export_demo" : "tradetwin_export_own");
+      });
+    }
 
     var copyBtns = box.querySelectorAll("[data-copy-prompt]");
     for (var i = 0; i < copyBtns.length; i++) {
@@ -246,7 +356,7 @@
         }
         return;
       }
-      renderScanReport(data);
+      renderScanReport(data, !!opts.isDemo);
       emitBusiness(opts.isDemo ? "tradetwin_scan_demo" : "tradetwin_scan_own");
     } catch (e) {
       if (errEl) { errEl.textContent = "Network error while running scan."; errEl.hidden = false; }
@@ -552,6 +662,254 @@
       });
     }
 
+    // --- Section 3: Multi-SKU CSV / BOM Batch Spec-Hub Compiler ---
+    var SAMPLE_3SKU_CSV = [
+      "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email",
+      "ApexPrecision OEM,APX-ENC-6061,IP67 CNC 6061-T6 Sensor Enclosure,https://example-cnc-factory.com/products/apx-enc-6061,6061-T6 Aluminum Anodized,±0.02 mm IP67,\"ISO 9001:2015, RoHS, EN 60529\",100,6.20,6.90,24,48,36,32,13.6,7616.99.51,2.5,25,6.0,45,rfq@example-cnc-factory.com",
+      "ApexPrecision OEM,APX-HS-6063,Extruded 6063-T5 Industrial LED Heatsink Housing,https://example-cnc-factory.com/products/apx-hs-6063,6063-T5 Aluminum Clear Anodized,±0.05 mm Ra1.6,\"ISO 9001:2015, IATF 16949, REACH\",200,4.10,4.65,30,52,38,30,15.2,7616.99.51,2.5,25,6.0,39,rfq@example-cnc-factory.com",
+      "ApexPrecision OEM,APX-BRK-304,SUS304 Laser-Cut & Stamped DIN-Rail Mounting Bracket,https://example-cnc-factory.com/products/apx-brk-304,SUS304 Stainless Steel Passivated,±0.08 mm,\"ISO 9001:2015, RoHS 3\",500,1.45,1.72,100,42,32,26,14.8,7326.90.86,2.9,25,2.7,25,rfq@example-cnc-factory.com"
+    ].join("\n");
+
+    var BLANK_CSV_TEMPLATE = [
+      "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email",
+      "YourFactory Ltd.,SKU-001,Custom Industrial Product Name,https://your-factory.com/products/sku-001,6061-T6 Aluminum,±0.02 mm,\"ISO 9001:2015, RoHS\",100,5.20,5.90,24,48,36,32,13.5,7616.99 (buyer confirms),2.5,25,6.0,45,sales@your-factory.com"
+    ].join("\n");
+
+    var isDemoBatch = false;
+    var activeBatchTab = "llmsTxt";
+    var currentBatch = null;
+    var checkoutState = { configured: false, payment_link: null, price_cents: 3900, currency: "USD" };
+
+    function renderBatchOutput() {
+      var outEl = $("ttBatchCodeOut");
+      if (!outEl) return;
+      if (!currentBatch) {
+        outEl.textContent = isZh
+          ? "// 点击左侧「加载 3-SKU 工厂示例 CSV」或粘贴您自己的 BOM 表格即可一键生成整站 /llms.txt 与 ItemList JSON-LD..."
+          : "// Click 'Load 3-SKU Factory Sample CSV' on the left or paste your own SKU sheet to compile /llms.txt + ItemList JSON-LD...";
+        return;
+      }
+      outEl.textContent = currentBatch[activeBatchTab] || currentBatch.llmsTxt || "";
+    }
+
+    async function runBatchCompile(compileFreeSliceOnly) {
+      var csvInput = $("ttBatchCsv");
+      var tokenInput = $("ttBatchToken");
+      var btn = $("ttBatchCompileBtn");
+      var errEl = $("ttBatchError");
+      var okEl = $("ttBatchSummary");
+      var unlockBox = $("ttBatchUnlockBox");
+      if (errEl) errEl.hidden = true;
+      if (okEl) okEl.hidden = true;
+      if (unlockBox) unlockBox.hidden = true;
+
+      var csvText = csvInput ? csvInput.value.trim() : "";
+      if (!csvText) {
+        if (errEl) { errEl.textContent = I18N.batchEmptyErr; errEl.hidden = false; }
+        return;
+      }
+      var token = tokenInput ? tokenInput.value.trim() : "";
+
+      if (btn) { btn.disabled = true; btn.textContent = I18N.compilingBatch; }
+      try {
+        var r = await fetch("/api/tradetwin/batch", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            csvText: csvText,
+            token: token,
+            compileFreeSliceOnly: !!compileFreeSliceOnly,
+          }),
+        });
+        var data = await r.json();
+        if (r.status === 402 && data && data.code === "batch_unlock_required") {
+          if (unlockBox) {
+            var unlockMsg = $("ttBatchUnlockMsg");
+            if (unlockMsg) unlockMsg.textContent = data.message || "";
+            unlockBox.hidden = false;
+          }
+          return;
+        }
+        if (!r.ok || !data.ok) {
+          if (errEl) {
+            errEl.textContent = (data && data.message) || "Batch compilation failed.";
+            errEl.hidden = false;
+          }
+          return;
+        }
+        currentBatch = data;
+        if (token) {
+          try { localStorage.setItem("tradetwin_batch_token", token); } catch (e) {}
+        }
+        renderBatchOutput();
+        if (okEl) {
+          okEl.textContent = I18N.batchCompiledMsg.replace("{n}", String(data.compiledCount || 0));
+          okEl.hidden = false;
+        }
+        if (token && !isDemoBatch) {
+          emitBusiness("tradetwin_batch_paid_own");
+        } else {
+          emitBusiness(isDemoBatch ? "tradetwin_batch_free_demo" : "tradetwin_batch_free_own");
+        }
+      } catch (e) {
+        if (errEl) { errEl.textContent = "Network error while compiling CSV batch."; errEl.hidden = false; }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = I18N.compileBatchBtn; }
+      }
+    }
+
+    var savedToken = "";
+    try { savedToken = localStorage.getItem("tradetwin_batch_token") || ""; } catch (e) {}
+    if (savedToken && $("ttBatchToken")) {
+      $("ttBatchToken").value = savedToken;
+    }
+
+    var batchCsvEl = $("ttBatchCsv");
+    if (batchCsvEl) {
+      batchCsvEl.addEventListener("input", function () { isDemoBatch = false; });
+    }
+
+    var batchSampleBtn = $("ttBatchSampleBtn");
+    if (batchSampleBtn && batchCsvEl) {
+      batchSampleBtn.addEventListener("click", function () {
+        isDemoBatch = true;
+        batchCsvEl.value = SAMPLE_3SKU_CSV;
+        runBatchCompile(false);
+      });
+    }
+
+    var batchTplBtn = $("ttBatchTemplateBtn");
+    if (batchTplBtn) {
+      batchTplBtn.addEventListener("click", function () {
+        triggerDownload("tradetwin-50sku-template.csv", BLANK_CSV_TEMPLATE, "text/csv;charset=utf-8");
+      });
+    }
+
+    var batchFileEl = $("ttBatchFile");
+    if (batchFileEl && batchCsvEl) {
+      batchFileEl.addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          isDemoBatch = false;
+          batchCsvEl.value = String(reader.result || "");
+        };
+        reader.readAsText(f);
+      });
+    }
+
+    var batchCompileBtn = $("ttBatchCompileBtn");
+    if (batchCompileBtn) {
+      batchCompileBtn.addEventListener("click", function () { runBatchCompile(false); });
+    }
+
+    var freeSliceBtn = $("ttCompileFreeSliceBtn");
+    if (freeSliceBtn) {
+      freeSliceBtn.addEventListener("click", function () { runBatchCompile(true); });
+    }
+
+    var batchTabs = document.querySelectorAll("[data-batch-tab]");
+    for (var b = 0; b < batchTabs.length; b++) {
+      batchTabs[b].addEventListener("click", function (ev) {
+        activeBatchTab = ev.currentTarget.getAttribute("data-batch-tab") || "llmsTxt";
+        for (var y = 0; y < batchTabs.length; y++) batchTabs[y].classList.remove("active");
+        ev.currentTarget.classList.add("active");
+        renderBatchOutput();
+      });
+    }
+
+    var copyBatchBtn = $("ttCopyBatchBtn");
+    var batchToast = $("ttBatchToast");
+    if (copyBatchBtn) {
+      copyBatchBtn.addEventListener("click", function () {
+        if (!currentBatch) return;
+        var txt = currentBatch[activeBatchTab] || "";
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        if (batchToast) { batchToast.textContent = I18N.copied; setTimeout(function () { batchToast.textContent = ""; }, 2000); }
+        emitBusiness(isDemoBatch ? "tradetwin_export_demo" : "tradetwin_export_own");
+      });
+    }
+
+    var dlBatchBtn = $("ttDownloadBatchBtn");
+    if (dlBatchBtn) {
+      dlBatchBtn.addEventListener("click", function () {
+        if (!currentBatch) return;
+        var fname = activeBatchTab === "llmsTxt" ? "llms.txt" : activeBatchTab === "specsCatalogMd" ? "specs-catalog.md" : "multi-sku-spec-hub.html";
+        var mime = activeBatchTab === "specsHubHtml" ? "text/html;charset=utf-8" : "text/markdown;charset=utf-8";
+        triggerDownload(fname, currentBatch[activeBatchTab] || "", mime);
+        if (batchToast) { batchToast.textContent = I18N.downloaded; setTimeout(function () { batchToast.textContent = ""; }, 2000); }
+        emitBusiness(isDemoBatch ? "tradetwin_export_demo" : "tradetwin_export_own");
+      });
+    }
+
+    renderBatchOutput();
+
+    // Sync live / fail-closed checkout status from Worker
+    if ($("ttBatchStatusText") || $("ttPassCheckoutWrap")) {
+      fetch("/api/tradetwin/status", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (st) {
+          if (!st || !st.ok) return;
+          checkoutState = st;
+          var statusText = $("ttBatchStatusText");
+          var statusCta = $("ttBatchStatusCta");
+          var unlockCheckoutBtn = $("ttUnlockCheckoutBtn");
+          var passWrap = $("ttPassCheckoutWrap");
+          var passFlag = $("ttPassFlag");
+
+          if (st.configured && st.payment_link) {
+            var priceUsd = ((Number(st.price_cents) || 3900) / 100).toFixed(0);
+            if (statusText) statusText.textContent = I18N.checkoutLiveLabel.replace("$39", "$" + priceUsd);
+            if (statusCta) {
+              statusCta.href = st.payment_link;
+              statusCta.target = "_blank";
+              statusCta.rel = "noopener";
+              statusCta.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+              statusCta.hidden = false;
+              statusCta.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+            }
+            if (unlockCheckoutBtn) {
+              unlockCheckoutBtn.href = st.payment_link;
+              unlockCheckoutBtn.target = "_blank";
+              unlockCheckoutBtn.rel = "noopener";
+              unlockCheckoutBtn.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+              unlockCheckoutBtn.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+            }
+            if (passFlag) passFlag.textContent = isZh ? "即买即用 · 自动发码" : "Instant Self-Serve Pass";
+            if (passWrap) {
+              passWrap.innerHTML = "";
+              var linkEl = document.createElement("a");
+              linkEl.className = "tt-btn tt-btn-primary tt-btn-sm";
+              linkEl.href = st.payment_link;
+              linkEl.target = "_blank";
+              linkEl.rel = "noopener";
+              linkEl.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+              linkEl.addEventListener("click", function () { emitBusiness("tradetwin_checkout_open"); });
+              passWrap.appendChild(linkEl);
+            }
+          } else {
+            if (statusText) statusText.textContent = I18N.checkoutClosedLabel;
+          }
+        })
+        .catch(function () {});
+    }
+
+    // Playbook schema copy buttons (if mounted on /tradetwin/<vertical>)
+    var pbBtns = document.querySelectorAll("[data-playbook-copy]");
+    for (var p = 0; p < pbBtns.length; p++) {
+      pbBtns[p].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        var targetId = btn.getAttribute("data-playbook-copy");
+        var pre = $(targetId);
+        if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.textContent || "");
+        var orig = btn.textContent;
+        btn.textContent = I18N.copied;
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+        emitBusiness("tradetwin_playbook_copy");
+      });
+    }
+
     // Pilot waitlist form (honest zero-charge queue via existing /subscribe)
     var pilotForm = $("ttPilotForm");
     if (pilotForm) {
@@ -585,8 +943,10 @@
     }
 
     // Initialize builder quietly as default preview without firing _own or _demo event
-    fillSpecForm(SPEC_PRESETS.cnc);
-    refreshBuilder();
+    if ($("ttSpecForm")) {
+      fillSpecForm(SPEC_PRESETS.cnc);
+      refreshBuilder();
+    }
   }
 
   if (document.readyState === "loading") {

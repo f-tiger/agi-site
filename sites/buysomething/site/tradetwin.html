@@ -98,7 +98,8 @@
         </p>
         <div class="tt-hero-actions">
           <a class="tt-btn tt-btn-primary" href="#scanner">1. Audit Live Factory URL (Free)</a>
-          <a class="tt-btn tt-btn-secondary" href="#builder">2. Build Spec Pack &amp; Landed-Cost Widget</a>
+          <a class="tt-btn tt-btn-secondary" href="#builder">2. Single-SKU Spec &amp; Widget</a>
+          <a class="tt-btn tt-btn-secondary" href="#batch">3. Multi-SKU CSV &rarr; /llms.txt</a>
           <a class="tt-btn tt-btn-secondary" href="/zh/tradetwin" lang="zh-CN">切换中文版 (外贸工厂工作台)</a>
         </div>
         <div class="tt-metrics-strip">
@@ -295,6 +296,110 @@
       </div>
     </section>
 
+    <section class="tt-section" id="batch">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">Step 3 · Multi-SKU CSV / BOM Batch Compiler &amp; /llms.txt Generator</p>
+            <h2>Turn an Entire Product Line into <code>/llms.txt</code> + <code>ItemList</code> JSON-LD in One Pass</h2>
+            <p class="tt-section-sub">Paste or upload a CSV/TSV export from Excel or ERP. Compile <strong>1–3 SKUs 100% free</strong> right now, or unlock up to <strong>50 SKUs per batch ($39 one-time pass)</strong>. Zero CSV rows are stored on our servers.</p>
+          </div>
+        </div>
+
+        <div class="tt-batch-status">
+          <span id="ttBatchStatusText">Checking batch checkout status... (1–3 SKUs per batch are always free)</span>
+          <a id="ttBatchStatusCta" class="tt-btn tt-btn-primary tt-btn-sm" href="#pricing" hidden>Unlock 50-SKU Batch Pass</a>
+        </div>
+
+        <div class="tt-batch-grid">
+          <div class="tt-panel">
+            <div class="tt-preset-group" style="margin-bottom:12px">
+              <button id="ttBatchSampleBtn" type="button" class="tt-chip-btn">Load 3-SKU Factory Sample CSV</button>
+              <button id="ttBatchTemplateBtn" type="button" class="tt-chip-btn">Download Blank CSV Template</button>
+              <label class="tt-chip-btn tt-file-label">
+                <input id="ttBatchFile" type="file" accept=".csv,.tsv,.txt">
+                Upload .CSV / .TSV File
+              </label>
+            </div>
+
+            <div class="tt-field">
+              <label for="ttBatchCsv">CSV / TSV Catalog Rows (Header + 1–50 SKUs · Processed Ephemerally)</label>
+              <textarea id="ttBatchCsv" rows="7" placeholder="brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,..."></textarea>
+            </div>
+
+            <div class="tt-field" style="margin-top:12px">
+              <label for="ttBatchToken">50-SKU Batch Pass Token (Optional — only needed for 4–50 SKUs)</label>
+              <input id="ttBatchToken" type="text" placeholder="tt_... (leave blank to compile 1–3 SKUs free)" autocomplete="off">
+            </div>
+
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button id="ttBatchCompileBtn" type="button" class="tt-btn tt-btn-primary">Compile Multi-SKU Spec Hub + llms.txt</button>
+            </div>
+
+            <div id="ttBatchUnlockBox" class="tt-unlock-callout" hidden>
+              <p id="ttBatchUnlockMsg" style="margin-bottom:10px;font-weight:600"></p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button id="ttCompileFreeSliceBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">Compile First 3 SKUs Free Right Now</button>
+                <a id="ttUnlockCheckoutBtn" class="tt-btn tt-btn-primary tt-btn-sm" href="#pricing">View 50-SKU Batch Pass Status</a>
+              </div>
+            </div>
+
+            <p id="ttBatchError" style="margin-top:10px;color:var(--red);font-size:0.86rem;font-weight:600" hidden></p>
+            <p id="ttBatchSummary" style="margin-top:10px;color:var(--green);font-size:0.86rem;font-weight:600" hidden></p>
+          </div>
+
+          <div class="tt-panel">
+            <p class="tt-step-tag" style="margin-bottom:8px">Multi-SKU Agent &amp; Storefront Output</p>
+            <div class="tt-pack-tabs" role="tablist" aria-label="Batch Export Artifacts" style="margin-top:6px">
+              <button type="button" class="tt-tab-btn active" data-batch-tab="llmsTxt">1. Factory /llms.txt</button>
+              <button type="button" class="tt-tab-btn" data-batch-tab="specsHubHtml">2. HTML Hub + ItemList JSON-LD</button>
+              <button type="button" class="tt-tab-btn" data-batch-tab="specsCatalogMd">3. /specs-catalog.md</button>
+            </div>
+            <div class="tt-code-wrap">
+              <pre id="ttBatchCodeOut" class="tt-code-out"></pre>
+            </div>
+            <div class="tt-export-actions">
+              <button id="ttCopyBatchBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Copy Batch Output</button>
+              <button id="ttDownloadBatchBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">Download File</button>
+              <span id="ttBatchToast" class="tt-toast" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt" id="playbooks">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">Industry Vertical Playbooks · Official 2026 Tariff &amp; Compliance Baselines</p>
+            <h2>Copyable B2B AI-Sourcing &amp; Landed-Cost Blueprints by Manufacturing Vertical</h2>
+            <p class="tt-section-sub">Each playbook combines dated US Section 301 / Section 232 / CPSC enforcement facts with ready-to-paste <code>Product</code> JSON-LD and a live vertical landed-cost calculator.</p>
+          </div>
+        </div>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/tradetwin/cnc-enclosures">
+            <span class="tt-playbook-meta">CNC Machining &amp; Sheet Metal · Ch. 76 / 73</span>
+            <h3>CNC Aluminum &amp; Sheet-Metal Enclosures: AI Shortlist &amp; 2026 §301/§232 Landed-Cost Guide</h3>
+            <p>Expose ±0.02 mm tolerances, 6061-T6 / SUS304 grades, IP67 test clauses, and master carton CBM without leaking floor machining rates.</p>
+            <span class="tt-playbook-cta">Open CNC Playbook &amp; Live Calculator &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-packaging">
+            <span class="tt-playbook-meta">Rigid Boxes &amp; Print · Ch. 48 · FSC</span>
+            <h3>Custom Rigid Packaging &amp; Folding Cartons: FSC Text Proof &amp; Volumetric Freight Closer</h3>
+            <p>Why dimensional weight (L×W×H / 5000) shocks Western packaging buyers — and how collapsible rigid-box specs + 2026 duty math win sample POs.</p>
+            <span class="tt-playbook-cta">Open Packaging Playbook &amp; Live Calculator &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/tradetwin/electronics-assemblies">
+            <span class="tt-playbook-meta">Interconnects, PCBA &amp; Power · Ch. 85 · UL/FCC</span>
+            <h3>Industrial Connectors, Cable Harnesses &amp; Electronics: UL/CPSC Proof &amp; 2026 Duty Stack</h3>
+            <p>Turn UL 2238 / FCC Part 15 / UN38.3 PDF certificates into agent-verifiable HTML specs paired with CPSC recall risk checks.</p>
+            <span class="tt-playbook-cta">Open Electronics Playbook &amp; Live Calculator &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="tt-section" id="pricing">
       <div class="container">
         <div class="tt-section-head">
@@ -312,7 +417,7 @@
                 <th>Generic GEO Trackers ($99–$499/mo)</th>
                 <th>Legacy B2B Agency GEO ($4,200–$12,500/yr)</th>
                 <th>Retail Duty Checkout ($2,500+/yr + 10% fee)</th>
-                <th>TradeTwin AI (Free Single-SKU / Pro Pilot)</th>
+                <th>TradeTwin AI (Free 1–3 SKUs / $39 Pass / Pro)</th>
               </tr>
             </thead>
             <tbody>
@@ -321,7 +426,7 @@
                 <td>Tracks prompts only; builds zero pages</td>
                 <td>Writes generic blog articles, not engineering schemas</td>
                 <td>None (retail cart checkout only)</td>
-                <td><strong>Generates semantic HTML spec tables, Product JSON-LD &amp; <code>/specs.md</code></strong></td>
+                <td><strong>Generates semantic HTML spec tables, Product JSON-LD, <code>/specs.md</code> &amp; <code>/llms.txt</code></strong></td>
               </tr>
               <tr>
                 <td><strong>B2B MOQ + Master Carton CBM Math</strong></td>
@@ -350,33 +455,48 @@
 
         <div class="price-grid" style="margin-top:26px">
           <div class="price-card">
-            <h3>Self-Serve Single SKU</h3>
+            <h3>Self-Serve Starter (1–3 SKUs)</h3>
             <p class="price-tag">$0<span> / free forever</span></p>
             <ul>
               <li>Unlimited live URL &amp; HTML-paste AI-readiness audits</li>
-              <li>5 tailored ChatGPT / Perplexity buyer verification prompts</li>
-              <li>1-SKU downloadable HTML + <code>Product</code> JSON-LD + <code>/specs.md</code></li>
+              <li>1-click Audit &rarr; Step 2 Builder auto-fill &amp; developer fix <code>.md</code></li>
+              <li>Single-SKU widget + 1–3 SKU CSV batch <code>/llms.txt</code> compiler</li>
               <li>Standalone Shadow-DOM landed-cost widget embed</li>
             </ul>
             <p class="price-note">Available right now above — no login or card required.</p>
           </div>
 
-          <div class="price-card featured">
-            <div class="price-flag">Pilot Queue · Zero Charge Today</div>
+          <div class="price-card featured" id="ttPricePassCard">
+            <div class="price-flag" id="ttPassFlag">Checkout Activating · $0 Charged Today</div>
+            <h3>50-SKU Batch Compiler Pass</h3>
+            <p class="price-tag">$39<span> / one-time pass</span></p>
+            <ul>
+              <li>Compile up to 50 SKUs per CSV/TSV export in one click</li>
+              <li>Full-factory <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + multi-widget HTML</li>
+              <li>Stateless <code>tt_...</code> receipt token delivered on private claim page</li>
+              <li>Zero recurring subscription · zero CSV data retained on server</li>
+            </ul>
+            <div id="ttPassCheckoutWrap" style="margin-top:6px">
+              <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">Use Free 3-SKU Batch Now &uarr;</a>
+            </div>
+            <p class="price-note"><strong>Honest checkout status:</strong> Webhook + token delivery infrastructure is deployed fail-closed; online payment link is not yet enabled, so 1–3 SKU batches are free today and zero charges can occur.</p>
+          </div>
+
+          <div class="price-card">
             <h3>TradeTwin Pro Cloud (50–200 SKUs)</h3>
             <p class="price-tag">$149<span>/mo planned (¥6,800/yr)</span></p>
             <ul>
-              <li>Batch PDF catalog / Excel BOM -> multi-SKU hosted spec hub</li>
+              <li>Raw PDF catalog / Excel BOM &rarr; hosted multi-SKU spec hub</li>
               <li>Centralized tariff-rule auto-sync across all embedded SKU widgets</li>
               <li>Corporate-email-gated formal quote capture &amp; sample routing</li>
               <li>Weekly <code>n=5</code> multi-engine buyer shortlist audit template</li>
             </ul>
             <form id="ttPilotForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-              <input id="ttPilotEmail" type="email" required placeholder="work-email@your-factory.com" style="flex:1;min-width:180px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.88rem">
+              <input id="ttPilotEmail" type="email" required placeholder="work-email@your-factory.com" style="flex:1;min-width:160px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.86rem">
               <button type="submit" class="tt-btn tt-btn-primary tt-btn-sm">Join Pilot Queue</button>
             </form>
             <p id="ttPilotMsg" style="font-size:0.8rem;color:var(--green);margin-top:6px" hidden></p>
-            <p class="price-note"><strong>Honest payment status:</strong> Online checkout is not yet enabled while Pro Cloud multi-SKU hosting completes pilot onboarding. Joining records one notification email only — zero billing.</p>
+            <p class="price-note"><strong>Zero-charge waitlist:</strong> Records one notification email for Pro Cloud multi-site hosting — zero billing.</p>
           </div>
         </div>
 
@@ -420,6 +540,5 @@
   </footer>
 
   <script src="/embed/tradetwin-widget.js"></script>
-  <script src="/tradetwin.js"></script>
-</body>
+  <script src="/tradetwin.js"></script></body>
 </html>

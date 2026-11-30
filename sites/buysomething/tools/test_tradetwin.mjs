@@ -1,6 +1,7 @@
 // Automated test suite for TradeTwin AI (SSRF, WAF, robots.txt, deterministic scoring,
 // 2026 US/EU landed-cost parity with duty-stack.json, XSS neutralization, Worker privacy & bilingual HTML).
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,8 @@ import {
   analyzeExporterPage,
   computeGuardrailedLandedCost,
   generateAgentSpecPack,
+  compileBatchSpecHub,
+  buildAuditRemediationMarkdown,
 } from "../tradetwin-audit.js";
 import worker from "../worker.js";
 
@@ -290,18 +293,205 @@ ok(
   loggedRows.length === 1 && loggedRows[0].bound[1] === "export_own"
 );
 
-// 8. Bilingual HTML structural & SEO invariants
-for (const [rel, expectedCanonical, expectedLang] of [
-  ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "en"],
-  ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN"],
+// 8. Candidate spec autofill & audit handoff Markdown + Multi-SKU CSV Batch Compiler
+ok(
+  "Ready OEM scan extracts candidateSpec (brand, material, tolerance, certs, MOQ) for 1-click Step 2 autofill",
+  readyReport.candidateSpec &&
+    readyReport.candidateSpec.moq1 === 100 &&
+    readyReport.candidateSpec.certs.includes("ISO 9001") &&
+    buildAuditRemediationMarkdown(readyReport).includes("## 1. Six-Gate Engineering Breakdown")
+);
+
+const fiveSkuCsv = [
+  "brand,sku,product_name,material,tolerance,certs,moq_1,fob_1_low,fob_1_high",
+  "ApexOEM,SKU-01,Part 1,6061-T6,±0.02 mm,ISO 9001,100,5.0,5.5",
+  "ApexOEM,SKU-02,Part 2,6063-T5,±0.05 mm,RoHS,200,4.0,4.5",
+  "ApexOEM,SKU-03,Part 3,SUS304,±0.08 mm,REACH,300,3.0,3.4",
+  "ApexOEM,SKU-04,Part 4,PA66,IP68,UL 2238,500,2.2,2.6",
+  "ApexOEM,SKU-05,Part 5,1200gsm,±0.5 mm,FSC,1000,1.4,1.7",
+].join("\n");
+const freeGate = compileBatchSpecHub(fiveSkuCsv, { unlocked: false });
+ok("Batch compiler gates >3 SKUs with batch_unlock_required when unlocked=false", freeGate.ok === false && freeGate.code === "batch_unlock_required" && freeGate.rowCount === 5);
+
+const freeSlice = compileBatchSpecHub(fiveSkuCsv, { unlocked: false, compileFreeSliceOnly: true });
+ok("Batch compiler compileFreeSliceOnly compiles first 3 SKUs free", freeSlice.ok === true && freeSlice.compiledCount === 3 && freeSlice.truncatedToFreeTier === true);
+
+const fullBatch = compileBatchSpecHub(fiveSkuCsv, { unlocked: true });
+ok(
+  "Batch compiler unlocked=true compiles all 5 SKUs into /llms.txt + ItemList JSON-LD + /specs-catalog.md",
+  fullBatch.ok === true &&
+    fullBatch.compiledCount === 5 &&
+    fullBatch.llmsTxt.includes("SKU-05") &&
+    fullBatch.specsHubHtml.includes('"@type": "ItemList"')
+);
+
+// 9. Fail-closed checkout status + dual Stripe/Creem HMAC webhook + token claim + refunded block + private delivery headers
+const closedStatusRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/status"), mockEnv, mockCtx);
+const closedStatus = await closedStatusRes.json();
+ok("/api/tradetwin/status fails closed (configured=false, payment_link=null) without secrets", closedStatus.ok === true && closedStatus.configured === false && closedStatus.payment_link === null);
+
+const closedWebhookRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/webhook", { method: "POST", body: "{}" }), mockEnv, mockCtx);
+ok("/api/tradetwin/webhook returns 503 when secrets are not configured", closedWebhookRes.status === 503);
+
+const orderStore = new Map();
+const checkoutEnv = {
+  TRADETWIN_PAYMENT_LINK: "https://creem.io/test/tradetwin-pass",
+  TRADETWIN_WEBHOOK_SECRET: "whsec_test_tradetwin_secret_99",
+  TRADETWIN_TOKEN_SECRET: "toksec_test_tradetwin_secret_88",
+  TRADETWIN_PRICE_CENTS: "3900",
+  TRADETWIN_CURRENCY: "USD",
+  EV: {
+    prepare(sql) {
+      let bound = [];
+      return {
+        bind(...args) { bound = args; return this; },
+        async run() {
+          if (sql.includes("INSERT OR IGNORE INTO tradetwin_orders")) {
+            const [session, provider, eventId, paidAt, amount] = bound;
+            if (!orderStore.has(session)) orderStore.set(session, { session, provider, eventId, paidAt, amount, refunded: 0 });
+          } else {
+            loggedRows.push({ sql, bound });
+          }
+          return {};
+        },
+        async first() {
+          if (sql.includes("FROM tradetwin_orders WHERE session = ?")) {
+            return orderStore.get(bound[0]) || null;
+          }
+          return null;
+        },
+        async all() { return { results: [] }; },
+      };
+    },
+  },
+  ASSETS: {
+    async fetch(req) {
+      const p = new URL(req.url).pathname;
+      if (p === "/delivery/tradetwin-pack") {
+        const html = fs.readFileSync(path.join(SITE, "delivery", "tradetwin-pack.html"), "utf8");
+        return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+      }
+      return new Response("not found", { status: 404 });
+    },
+  },
+};
+
+// 9a) Stripe HMAC webhook -> claim -> 5-SKU batch 200
+const stripeBody = JSON.stringify({
+  id: "evt_stripe_1",
+  type: "checkout.session.completed",
+  data: { object: { id: "cs_live_tt_101", payment_status: "paid", amount_total: 3900, currency: "usd" } },
+});
+const tsNow = Math.floor(Date.now() / 1000);
+const stripeHmac = crypto.createHmac("sha256", checkoutEnv.TRADETWIN_WEBHOOK_SECRET).update(`${tsNow}.${stripeBody}`).digest("hex");
+const stripeWhRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/webhook", {
+    method: "POST",
+    headers: { "Stripe-Signature": `t=${tsNow},v1=${stripeHmac}` },
+    body: stripeBody,
+  }),
+  checkoutEnv,
+  mockCtx
+);
+ok("Stripe HMAC webhook records paid TradeTwin order", stripeWhRes.status === 200 && (await stripeWhRes.json()).provider === "stripe");
+
+// 9b) Creem HMAC webhook -> claim
+const creemBody = JSON.stringify({
+  id: "evt_creem_1",
+  eventType: "checkout.completed",
+  object: { id: "ch_creem_tt_202", status: "completed", order: { amount: 3900, currency: "USD", status: "paid" } },
+});
+const creemHmac = crypto.createHmac("sha256", checkoutEnv.TRADETWIN_WEBHOOK_SECRET).update(creemBody).digest("hex");
+const creemWhRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/webhook", {
+    method: "POST",
+    headers: { "x-creem-signature": creemHmac },
+    body: creemBody,
+  }),
+  checkoutEnv,
+  mockCtx
+);
+ok("Creem HMAC webhook records paid TradeTwin order", creemWhRes.status === 200 && (await creemWhRes.json()).provider === "creem");
+
+// 9c) Forged webhook signature rejected
+const badSigRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/webhook", {
+    method: "POST",
+    headers: { "x-creem-signature": "0".repeat(64) },
+    body: creemBody,
+  }),
+  checkoutEnv,
+  mockCtx
+);
+ok("Forged webhook signature is rejected with 400", badSigRes.status === 400);
+
+// 9d) Claim token and compile 5-SKU batch
+const claimRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/claim?checkout_id=ch_creem_tt_202"), checkoutEnv, mockCtx);
+const claimJson = await claimRes.json();
+ok("/api/tradetwin/claim issues stateless tt_... token for verified Creem session", claimRes.status === 200 && claimJson.token.startsWith("tt_ch_creem_tt_202."));
+
+const paidBatchRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/batch", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+    body: JSON.stringify({ csvText: fiveSkuCsv, token: claimJson.token }),
+  }),
+  checkoutEnv,
+  mockCtx
+);
+const paidBatchJson = await paidBatchRes.json();
+ok("/api/tradetwin/batch compiles all 5 SKUs (HTTP 200) with verified tt_... token", paidBatchRes.status === 200 && paidBatchJson.compiledCount === 5);
+
+// 9e) Refunded order immediately revokes token
+orderStore.get("ch_creem_tt_202").refunded = 1;
+const revokedBatchRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/batch", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+    body: JSON.stringify({ csvText: fiveSkuCsv, token: claimJson.token }),
+  }),
+  checkoutEnv,
+  mockCtx
+);
+ok("Refunded order immediately revokes Batch Token (HTTP 403)", revokedBatchRes.status === 403);
+
+// 9f) Private delivery route enforces no-store + noindex and logs zero page_view
+loggedRows.length = 0;
+const deliveryRes = await worker.fetch(
+  new Request("https://source.agiscorecard.com/delivery/tradetwin-pack?checkout_id=secret123", {
+    method: "GET",
+    headers: { accept: "text/html", "user-agent": "Mozilla/5.0" },
+  }),
+  checkoutEnv,
+  mockCtx
+);
+ok(
+  "/delivery/tradetwin-pack sets private/no-store + noindex + no-referrer and writes zero page_view rows",
+  deliveryRes.status === 200 &&
+    deliveryRes.headers.get("cache-control") === "private, no-store" &&
+    deliveryRes.headers.get("x-robots-tag") === "noindex, nofollow" &&
+    deliveryRes.headers.get("referrer-policy") === "no-referrer" &&
+    loggedRows.length === 0
+);
+
+// 10. Bilingual HTML structural & SEO invariants across all 8 public TradeTwin pages
+for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
+  ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "en"],
+  ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN"],
+  ["tradetwin/cnc-enclosures.html", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "en"],
+  ["zh/tradetwin/cnc-enclosures.html", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "zh-CN"],
+  ["tradetwin/custom-packaging.html", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "en"],
+  ["zh/tradetwin/custom-packaging.html", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "zh-CN"],
+  ["tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "en"],
+  ["zh/tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "zh-CN"],
 ]) {
   const html = fs.readFileSync(path.join(SITE, rel), "utf8");
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   ok(`${rel} has lang=${expectedLang}, exact canonical, paired hreflang, and single <h1>`,
     html.includes(`<html lang="${expectedLang}">`) &&
       html.includes(`<link rel="canonical" href="${expectedCanonical}">`) &&
-      html.includes('hreflang="en" href="https://source.agiscorecard.com/tradetwin"') &&
-      html.includes('hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin"') &&
+      html.includes(`hreflang="en" href="${expectedEn}"`) &&
+      html.includes(`hreflang="zh" href="${expectedZh}"`) &&
       h1Count === 1
   );
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)];

@@ -48,6 +48,7 @@ Full content in one fetch: https://agiscorecard.com/llms-full.txt — with homep
 - [Agent Delivery Lab](https://verify.agiscorecard.com/): local checks for x402 v2 payment-requirement shapes, declared JSON response rules and batch cost per accepted output; downloadable runner. A rule match is not settlement or provider verification.
 - [FilingLens](https://filinglens.agiscorecard.com/): same-period SEC company-facts comparison with exact CIK/concept/unit/date matching; `GET /api/sec-concept?cik=&tag=` proxies the official SEC companyfacts data; local MCP download on the site.
 - [TradeCheck (RFQ Desk /agent)](https://rfqdesk.agiscorecard.com/agent): two-way purchase-order vs invoice checks in the browser or as a local MCP; fictional example and install guide at /agent-guide.
+- [SourceRadar · TradeTwin AI](https://source.agiscorecard.com/tradetwin): deterministic B2B exporter website AI-readiness scanner, Product JSON-LD + CSV `/llms.txt` batch compiler, and 2026 US/EU landed-cost calculator; eight keyless import-rule/tariff MCP tools at `https://source.agiscorecard.com/api/mcp` (`llms.txt` at `https://source.agiscorecard.com/llms.txt`).
 - [Protocol Ledger API](https://protocol.agiscorecard.com/api/v1/profiles): five dated agent-payment protocol profiles as JSON with source URLs.
 
 ## Index

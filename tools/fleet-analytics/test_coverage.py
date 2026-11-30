@@ -39,7 +39,7 @@ class CoverageTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'Missing script'): status(self.page('<script src="/missing.js"></script>'),self.root,'agi')
     def test_exceptions_are_narrow_and_documented(self):
         p=Page(self.page())
-        for rel in ['members.html','zh/members.html','studio/quote-builder.html','widgets/taupunkt.html','__ci/probe.html']:
+        for rel in ['members.html','zh/members.html','studio/quote-builder.html','widgets/taupunkt.html','__ci/probe.html','delivery/tradetwin-pack.html']:
             self.assertTrue(exemption(rel,p),rel)
         for rel in ['member-benefits.html','tools.html','earn.html','privacy.html']:
             self.assertIsNone(exemption(rel,p),rel)

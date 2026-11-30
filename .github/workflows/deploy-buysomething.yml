@@ -71,6 +71,8 @@ jobs:
           python3 tools/probe_sources.py || echo "::warning::source probe failed"
           # Opportunity packs (paid product): deterministic, gated at >=10 dossiers; sample.json always public.
           python3 tools/gen_idea_packs.py || echo "::warning::pack generation failed"
+          # TradeTwin bilingual vertical playbooks (synced with duty-stack.json, s301-ladder.json, recalls.json)
+          python3 tools/gen_tradetwin_playbooks.py || echo "::warning::tradetwin playbooks render failed"
       - name: Commit refreshed data (schedule/dispatch only)
         if: github.event_name != 'push'
         # Best effort: a rebase conflict on the write-back must not block publishing.
@@ -84,7 +86,9 @@ jobs:
                    sites/buysomething/site/packs/index.json sites/buysomething/site/packs/sample.json \
                    sites/buysomething/site/passports.json sites/buysomething/site/recalls.json \
                    sites/buysomething/site/s301-ladder.json sites/buysomething/site/landed-cost.html \
-                   sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html; do
+                   sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html \
+                   sites/buysomething/site/tradetwin/cnc-enclosures.html sites/buysomething/site/tradetwin/custom-packaging.html sites/buysomething/site/tradetwin/electronics-assemblies.html \
+                   sites/buysomething/site/zh/tradetwin/cnc-enclosures.html sites/buysomething/site/zh/tradetwin/custom-packaging.html sites/buysomething/site/zh/tradetwin/electronics-assemblies.html; do
             git add "$f" 2>/dev/null || true
           done
           git add sites/buysomething/site/packs/*-W*.json 2>/dev/null || true
@@ -103,6 +107,9 @@ jobs:
                    site/mcp.html site/duty-stack.json site/s301-ladder.json server.json mcp.js \
                    site/import-rule-changes.json site/import-rule-changes.html \
                    site/tradetwin.html site/zh/tradetwin.html site/tradetwin.css site/tradetwin.js \
+                   site/delivery/tradetwin-pack.html \
+                   site/tradetwin/cnc-enclosures.html site/tradetwin/custom-packaging.html site/tradetwin/electronics-assemblies.html \
+                   site/zh/tradetwin/cnc-enclosures.html site/zh/tradetwin/custom-packaging.html site/zh/tradetwin/electronics-assemblies.html \
                    site/embed/tradetwin-widget.js tradetwin-audit.js \
                    site/robots.txt site/sitemap.xml site/llms.txt \
                    site/16507d8e1997c4be371f5fbaf7ac1985.txt; do
@@ -131,6 +138,8 @@ jobs:
           python3 tools/fetch_rule_changes.py --selftest
           python3 tools/gen_rule_changes_page.py --selftest
           python3 tools/gen_rule_changes_page.py --check
+          python3 tools/gen_tradetwin_playbooks.py --selftest
+          python3 tools/gen_tradetwin_playbooks.py --check
           node tools/test_mcp.mjs
           node tools/test_tradetwin.mjs
           echo "gate ok"
@@ -189,7 +198,7 @@ jobs:
           UA='buysomething-deploy-selfcheck-bot (+ci; classified as bot by design)'
           fail=0
           # 1) 200 + zero redirects
-          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /tradetwin /zh/tradetwin /styles.css /app.js /data.js /tradetwin.css /tradetwin.js /embed/tradetwin-widget.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
+          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /tradetwin /zh/tradetwin /tradetwin/cnc-enclosures /tradetwin/custom-packaging /tradetwin/electronics-assemblies /zh/tradetwin/cnc-enclosures /styles.css /app.js /data.js /tradetwin.css /tradetwin.js /embed/tradetwin-widget.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
             ok=0; code=000; redirs=0
             for try in 1 2 3 4 5; do
               res=$(curl -s -o /dev/null -w '%{http_code} %{num_redirects}' -L --max-redirs 5 \
@@ -218,12 +227,13 @@ jobs:
             if [ "$ok" = "1" ]; then echo "OK    $p body contains: $*"
             else echo "::error::$p -> HTTP $code or body missing one of: $*"; fail=1; fi
           }
-          check_body /sitemap.xml '<loc>' '/sourcing-margins' '/tradetwin' '/zh/tradetwin'
+          check_body /sitemap.xml '<loc>' '/sourcing-margins' '/tradetwin' '/zh/tradetwin' '/tradetwin/cnc-enclosures'
           check_body /robots.txt 'Sitemap:'
-          check_body /llms.txt 'sourcing-margins' 'tradetwin'
+          check_body /llms.txt 'sourcing-margins' 'tradetwin' 'cnc-enclosures'
           check_body / 'SourceRadar'
-          check_body /tradetwin 'TradeTwin AI'
-          check_body /zh/tradetwin 'TradeTwin'
+          check_body /tradetwin 'TradeTwin AI' 'llms.txt'
+          check_body /zh/tradetwin 'TradeTwin' 'llms.txt'
+          check_body /tradetwin/cnc-enclosures '6061-T6'
           check_body /embed/tradetwin-widget.js 'TradeTwinWidget'
           check_body /16507d8e1997c4be371f5fbaf7ac1985.txt ''
           tt_scan=$(curl -s -X POST -A "$UA" -H 'content-type: application/json' \
@@ -254,6 +264,7 @@ jobs:
             else echo "::error::$p HTTP $code, not valid JSON or failed: $expr"; fail=1; fi
           }
           check_json /trends.json 'True'
+          check_json /api/tradetwin/status 'j.get("ok") is True and j.get("free_sku_limit") == 3 and j.get("paid_sku_limit") == 50 and isinstance(j.get("configured"), bool)'
           check_json /api/pop '"picks" in j and "degraded" not in j'
           # /api/pulse (2026-09-13): token-free AI-referral aggregate read by the fleet heartbeat
           check_json /api/pulse 'j.get("ok") is True and isinstance(j.get("ai_ref"), int) and j.get("days") == 28 and isinstance(j.get("by_source"), dict) and sum(j["by_source"].values()) == j["human_pv"] and isinstance(j.get("money"), dict)'

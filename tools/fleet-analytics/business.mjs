@@ -66,9 +66,10 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
       ['mcp_catalog_search', 'mcp_catalog_open'].includes(name)) {
     return {name, tool_id: 'mcp-directory', repeat: name === 'mcp_catalog_open'};
   }
-  if (host === 'source.agiscorecard.com' && ['/tradetwin', '/zh/tradetwin'].includes(pathname) &&
-      ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_pilot_intent'].includes(name)) {
-    return {name, tool_id: 'tradetwin', site_edition: pathname === '/zh/tradetwin' ? 'zh' : 'en', repeat: true};
+  if (host === 'source.agiscorecard.com' &&
+      /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies))?$/.test(pathname) &&
+      ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
+    return {name, tool_id: 'tradetwin', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
   }
   const tdsSuiteTool = /^\/(?:de\/|zh\/)?ai-tools\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
   if (host === 'thedollscout.com' && tdsSuiteTool && tdsSuiteTool[1].length <= 64 &&

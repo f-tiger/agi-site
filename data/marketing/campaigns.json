@@ -665,6 +665,45 @@
       "draft": "生成可配置、可独立运行的交互谜题，嵌入网站或教学页面。",
       "channel": "owned_task_tutorial",
       "status": "approved_entry"
+    },
+    {
+      "id": "tradetwin-audit-zh",
+      "site": "buysomething",
+      "language": "zh",
+      "url": "https://source.agiscorecard.com/zh/tradetwin",
+      "goal": "own_task_complete",
+      "requires_checkout": false,
+      "draft": "30秒实测外贸独立站为什么不被ChatGPT与Perplexity推荐：检测OAI-SearchBot权限、Product JSON-LD与HTML工程参数表，免费导出1-3款SKU的/llms.txt与2026美欧关税3秒到岸核价插件。",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-11-30",
+      "campaign_tracking_ready": true
+    },
+    {
+      "id": "tradetwin-audit-en",
+      "site": "buysomething",
+      "language": "en",
+      "url": "https://source.agiscorecard.com/tradetwin",
+      "goal": "own_task_complete",
+      "requires_checkout": false,
+      "draft": "Audit why AI sourcing agents skip your factory website across 6 deterministic HTTP/JSON-LD/spec gates, then export 1-3 SKUs of /llms.txt and an embeddable 2026 US/EU landed-cost widget free.",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-11-30",
+      "campaign_tracking_ready": true
+    },
+    {
+      "id": "tradetwin-batch50-pass",
+      "site": "buysomething",
+      "language": "zh",
+      "url": "https://source.agiscorecard.com/zh/tradetwin",
+      "goal": "paid_batch_pass",
+      "requires_checkout": true,
+      "draft": "外贸工厂整站多SKU升级：先免费批量编译3款主打品验证效果，再按需使用$39买断通行证单次转换最多50款CSV产品表为/llms.txt与ItemList JSON-LD。",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-11-30",
+      "campaign_tracking_ready": true
     }
   ]
 }

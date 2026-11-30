@@ -2,39 +2,41 @@
 
 ## 1. Intended Buyer & Positioning
 - **Primary Buyer (ICP)**: Export-oriented OEM/ODM manufacturers and B2B independent-site operators (`外贸独立站工厂 / 工贸一体团队`) in high-spec categories (CNC/sheet metal, custom packaging, industrial connectors/cables, LED/enclosures, medical/lab consumables) spending `$1,500–$10,000/mo` on Google Ads, trade shows, or B2B directories while losing AI-sourcing shortlists and sample conversions due to PDF/JPG-locked specifications and `"Contact Us"` pricing friction.
-- **Canonical Routes**:
+- **Canonical & Private Routes**:
   - English Buyer & Global Exporter Workbench: `https://source.agiscorecard.com/tradetwin`
   - Chinese Exporter Workbench (`中文工作台`): `https://source.agiscorecard.com/zh/tradetwin`
+  - Bilingual Vertical Playbooks (6 generated routes): `/tradetwin/{cnc-enclosures,custom-packaging,electronics-assemblies}` and `/zh/tradetwin/{cnc-enclosures,custom-packaging,electronics-assemblies}`
   - Standalone Cross-Origin Shadow-DOM Widget: `https://source.agiscorecard.com/embed/tradetwin-widget.js`
-  - SSRF-Safe Live Audit Endpoint: `POST https://source.agiscorecard.com/api/tradetwin/scan`
+  - Private Purchase-Delivery Token Claim Route (Analytics & Indexing Excluded): `https://source.agiscorecard.com/delivery/tradetwin-pack`
+  - Worker APIs: `POST /api/tradetwin/scan`, `POST /api/tradetwin/batch`, `GET /api/tradetwin/status`, `POST /api/tradetwin/webhook`, `GET /api/tradetwin/claim`
 
 ## 2. Concrete Free vs. Paid Value & Honest Payment Readiness
 - **Free Value (Live Today)**:
-  1. Unlimited live HTTPS URL and raw HTML-paste B2B AI-Sourcing & Conversion Readiness audits across 6 deterministic gates (`robots.txt` citation-bot policy vs `GPTBot` training opt-out, `Product`/`AggregateOffer` JSON-LD, extractable HTML spec tables vs PDF/JPG traps, verifiable text certifications, MOQ/CBM/Incoterms closer, and 2026 tariff freshness).
+  1. Unlimited live HTTPS URL and raw HTML-paste B2B AI-Sourcing & Conversion Readiness audits across 6 deterministic gates + 1-click Step 2 Builder auto-fill (`tradetwin_autofill_own`) + downloadable developer fix checklist (`.md`).
   2. Five tailored buyer-intent verification prompts for live multi-session (`n=3–5`) testing in ChatGPT Search, Perplexity, and Claude.
-  3. Single-SKU Spec-to-Agent & 3-Second Guardrailed Landed-Cost Pack Builder exporting:
-     - Shadow-DOM `<script>` widget (confidential Indicative FOB range + master carton CBM + 2026 official US/EU duty stack + sample/24h PI closer);
-     - Semantic HTML engineering spec table + `Product` JSON-LD;
-     - Agent-readable `/specs.md`.
-- **Planned Paid Offer (`TradeTwin Pro Cloud` — `$149/mo` | `¥6,800/yr`)**:
-  - Multi-SKU (`50–200 SKU`) batch PDF/Excel ingestion, hosted edge spec hub, centralized US/EU tariff rule sync across all embedded widgets, and corporate-email-gated formal quote routing.
-- **Actual Payment Readiness (`not_yet_configured` — Explicitly Disclosed)**:
-  - No Stripe/Creem or corporate RMB payment credentials are configured yet (`verified revenue = $0`).
-  - Both `/tradetwin` and `/zh/tradetwin` state `Pilot Queue · Zero Charge Today / 内测排队 · 当前 0 扣费` and route waitlist signups through the existing zero-billing `/subscribe` D1 queue. No fake checkout buttons or synthetic payment events exist.
+  3. Single-SKU Spec-to-Agent & 3-Second Guardrailed Landed-Cost Pack Builder + **Multi-SKU CSV/BOM Batch Compiler (`1–3` SKUs free)** generating `/llms.txt`, `ItemList` JSON-LD, and `/specs-catalog.md` (zero CSV retained on server).
+  4. Six bilingual manufacturing playbooks synced daily with `duty-stack.json`, `s301-ladder.json`, and `recalls.json`.
+- **First-Dollar Paid Wedge (`50-SKU Batch Compiler Pass` — `$39` One-Time)**:
+  - Unlocks `4–50` SKUs per CSV/TSV batch compile via a stateless HMAC receipt token (`tt_<session>.<hmac>`) verified against `tradetwin_orders` (supports both Stripe `Stripe-Signature` and Creem `creem-signature` / `x-creem-signature`). See `sites/buysomething/docs/TRADETWIN-OWNER-CHECKOUT-SETUP.md`.
+- **Scale Recurring Offer (`TradeTwin Pro Cloud` — `$149/mo` | `¥6,800/yr` Planned)**:
+  - Multi-SKU (`50–200 SKU`) raw PDF/Excel cloud hosting, centralized US/EU tariff rule auto-sync across embedded widgets, and corporate-email-gated formal quote routing.
+- **Actual Payment Readiness (`not_yet_configured` — Fail-Closed)**:
+  - Until the owner sets `TRADETWIN_PAYMENT_LINK`, `TRADETWIN_WEBHOOK_SECRET`, and `TRADETWIN_TOKEN_SECRET`, `/api/tradetwin/status` returns `configured: false, selling: false, mode: "closed"`, `/api/tradetwin/webhook` & `/api/tradetwin/claim` return HTTP `503`, and `marketing_queue.py` holds `tradetwin-batch50-pass` in `blocked: ["live_checkout_not_ready"]`. Verified revenue today is `$0`.
 
-## 3. Measurement, Privacy & Fleet Account Coverage
-- **GA4 Property**: `G-FZXLMBB5QB` (`buysomething` -> `source.agiscorecard.com` in `tools/fleet-analytics/registry.json`), default analytics without consent popup, preserving footer opt-out toggle, DNT/GPC/QA exclusions, and isolated frame.
+## 3. Measurement, Privacy Exclusions & Fleet Account Coverage
+- **GA4 Property**: `G-FZXLMBB5QB` (`buysomething` -> `source.agiscorecard.com` in `tools/fleet-analytics/registry.json`), default analytics without consent popup, preserving footer opt-out toggle, DNT/GPC/QA exclusions, and isolated frame across all 15 public pages.
 - **Sanitized Route-Bound Business Events (`tools/fleet-analytics/business.mjs`)**:
-  - Allowed only on `source.agiscorecard.com` paths `['/tradetwin', '/zh/tradetwin']` with `{ name }` only (any extra field such as `url`, `sku`, `fob`, or `email` is rejected as `null`):
-    - Own-input actions: `tradetwin_scan_own`, `tradetwin_pack_own`, `tradetwin_export_own`
-    - Demo/preset actions (strictly separated): `tradetwin_scan_demo`, `tradetwin_pack_demo`, `tradetwin_export_demo`
-    - Pilot waitlist intent (non-revenue): `tradetwin_pilot_intent`
+  - Allowed only on `source.agiscorecard.com` public TradeTwin workbenches and playbooks (`/tradetwin`, `/zh/tradetwin`, `/tradetwin/<vertical>`, `/zh/tradetwin/<vertical>`) with `{ name }` only:
+    - Own-input actions: `tradetwin_scan_own`, `tradetwin_autofill_own`, `tradetwin_pack_own`, `tradetwin_export_own`, `tradetwin_batch_free_own`, `tradetwin_batch_paid_own`
+    - Demo/preset actions (strictly separated): `tradetwin_scan_demo`, `tradetwin_pack_demo`, `tradetwin_export_demo`, `tradetwin_batch_free_demo`
+    - Playbook & intent actions (non-revenue): `tradetwin_playbook_copy`, `tradetwin_checkout_open`, `tradetwin_pilot_intent`
+- **Explicit Private Purchase-Delivery & Widget Exclusions**:
+  1. `/delivery/tradetwin-pack` (`site/delivery/tradetwin-pack.html`): Exempted in `tools/fleet-analytics/coverage.py` (`private-purchase-delivery`), rejected in `business.mjs`, excluded from `autopilot/config/buysomething.json` and `sitemap.xml`, strips `?session_id=` / `?checkout_id=` via `history.replaceState`, and served by `worker.js` with `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`, and zero D1 `page_view` logging.
+  2. `/embed/tradetwin-widget.js`: Standalone Shadow-DOM script embedded on external exporter sites; sets zero cookies and sends zero beacons to GA4 or SourceRadar.
 - **First-Party D1 Telemetry (`sites/buysomething/worker.js`)**:
-  - `tradetwin_scan` (`live_ok` | `waf_blocked` | `paste_ok`) and `tradetwin_action` (7 allowlisted fixed labels only), aggregated in `/api/pulse` `money` (`tradetwin_scan_28d`, `tradetwin_action_28d`), zero customer URLs or HTML persisted.
-- **Widget Privacy Exemption**:
-  - `/embed/tradetwin-widget.js` is a standalone script embedded on third-party exporter domains; it sets zero cookies and sends zero beacons to GA4 or SourceRadar.
+  - `tradetwin_scan`, `tradetwin_action` (13 allowlisted fixed labels), and `tradetwin_paid` + `tradetwin_orders` (`paid` vs `refunded`), surfaced in `/api/pulse` `money` (`tradetwin_checkout_ready`, `tradetwin_funnel_28d`, `tradetwin_orders_by_state`) and evaluated daily by `tools/fleet/evolution.py`.
 - **Shared Fleet Account Integration**:
-  - Both `/tradetwin` and `/zh/tradetwin` use `header.site-header` + paired `hreflang` links (`en` <-> `zh`), automatically receiving the unified language switcher and `Free account / 免费账户` PKCE entry via `withFleetAccount`.
+  - All 8 public TradeTwin workbench and playbook pages use `header.site-header` + paired `hreflang` links (`en` <-> `zh`), automatically receiving the unified language switcher and `Free account / 免费账户` PKCE entry via `withFleetAccount`.
 
 ## 4. Three-Pass Prompt / Spec Optimization & Two-Pass Adversarial Audit
 - **Three-Pass Content & Prompt Refinement**:
