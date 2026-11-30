@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-30",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 29,
+    "candidate": 25,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -26,90 +26,88 @@
   },
   "items": [
     {
-      "id": "drift:immersive-translate",
+      "id": "drift:deepl",
       "type": "source_drift",
-      "title": "来源页变动：沉浸式翻译（2026-11-27 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 $1 / $12 / $13 / $14。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://immersivetranslate.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：DeepL（2026-11-28 确认）",
+      "why": "官方来源页的数字令牌变了——新增 0gb；消失 €24.99 / €49.99 / €7.49。本站条目仍是 2026-09-21 的版本",
+      "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "immersive-translate",
-        "https://immersivetranslate.com"
+        "deepl",
+        "https://www.deepl.com/pricing"
       ],
       "score": 75
     },
     {
       "id": "aiflow:first",
       "type": "ai_referral",
-      "title": "AI 助手引流出现：kagi.com×2、www.perplexity.ai×7",
+      "title": "AI 助手引流出现：kagi.com×2、www.perplexity.ai×4",
       "why": "这是 AI 引用第一次转化为点击——哪些页面被引用、答的是什么问题，决定下一批内容怎么写",
       "action": "查快照中这些 ref 的落地页；把被引用页的模式（问题形、数据形、日期形）复制到同类页面",
       "refs": [
         "/en/tools/ante",
         "/en/c/chat",
-        "/en/plans/free-video-gen",
-        "/en/",
         "/en/c/api",
         "/en/tools/qwen-chat"
       ],
       "score": 70
     },
     {
-      "id": "drift:deepinfra",
-      "type": "source_drift",
-      "title": "来源页变动：DeepInfra（2026-11-27 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $0.018 / $0.036 / $0.07 / $0.281；消失 $0.015 / $0.03 / $0.042 / $0.834。本站条目仍是 2026-08-04 的版本",
-      "action": "打开 https://deepinfra.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "deepinfra",
-        "https://deepinfra.com"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:pika",
-      "type": "source_drift",
-      "title": "来源页变动：Pika（2026-11-27 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $100 / $200 / $200,；消失 无。本站条目仍是 2026-08-06 的版本",
-      "action": "打开 https://pika.art/terms-of-service 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "pika",
-        "https://pika.art/terms-of-service"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:bolt",
-      "type": "source_drift",
-      "title": "来源页变动：Bolt.new（2026-11-27 确认）",
-      "why": "官方来源页的数字令牌变了——新增 07004b；消失 66b。本站条目仍是 2026-09-21 的版本",
-      "action": "打开 https://support.bolt.new 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "bolt",
-        "https://support.bolt.new"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:gptzero",
-      "type": "source_drift",
-      "title": "来源页变动：GPTZero（2026-11-26 确认）",
-      "why": "官方来源页的数字令牌变了——新增 0.002% / 0.03% / 300words / 97.34%；消失 1% / 95.7% / 96.5%。本站条目仍是 2026-08-17 的版本",
-      "action": "打开 https://gptzero.me 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "gptzero",
-        "https://gptzero.me"
-      ],
-      "score": 65
-    },
-    {
       "id": "drift:framer",
       "type": "source_drift",
-      "title": "来源页变动：Framer（2026-11-26 确认）",
-      "why": "官方来源页的数字令牌变了——新增 5gb；消失 1gb / 22m。本站条目仍是 2026-08-06 的版本",
+      "title": "来源页变动：Framer（2026-11-30 确认）",
+      "why": "官方来源页的数字令牌变了——新增 50%；消失 无。本站条目仍是 2026-08-06 的版本",
       "action": "打开 https://framer.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
         "framer",
         "https://framer.com/pricing"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:v0",
+      "type": "source_drift",
+      "title": "来源页变动：v0（Vercel）（2026-11-30 确认）",
+      "why": "官方来源页的数字令牌变了——新增 100% / 9%；消失 无。本站条目仍是 2026-08-03 的版本",
+      "action": "打开 https://v0.app 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "v0",
+        "https://v0.app"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:elevenlabs",
+      "type": "source_drift",
+      "title": "来源页变动：ElevenLabs（2026-11-30 确认）",
+      "why": "官方来源页的数字令牌变了——新增 00m；消失 $54。本站条目仍是 2026-08-02 的版本",
+      "action": "打开 https://elevenlabs.io/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "elevenlabs",
+        "https://elevenlabs.io/pricing"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:fireworks",
+      "type": "source_drift",
+      "title": "来源页变动：Fireworks AI（2026-11-29 确认）",
+      "why": "官方来源页的数字令牌变了——新增 0b / 58740b；消失 无。本站条目仍是 2026-09-12 的版本",
+      "action": "打开 https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "fireworks",
+        "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:pixverse",
+      "type": "source_drift",
+      "title": "来源页变动：PixVerse（爱诗科技）（2026-11-29 确认）",
+      "why": "官方来源页的数字令牌变了——新增 12个 / 12月 / 50% / 59%；消失 无。本站条目仍是 2026-08-02 的版本",
+      "action": "打开 https://pixverse.ai 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "pixverse",
+        "https://pixverse.ai"
       ],
       "score": 65
     },
@@ -152,7 +150,7 @@
     {
       "id": "paidgap:kimi",
       "type": "paid_gap",
-      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 66 次，无付费档）",
+      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 54 次，无付费档）",
       "why": "有需求、无判定页：is-kimi-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
       "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
       "refs": [
@@ -163,13 +161,13 @@
     {
       "id": "paidgap:exa",
       "type": "paid_gap",
-      "title": "补付费档：Exa（工具页 28 天带来源真人 30 次，无付费档）",
+      "title": "补付费档：Exa（工具页 28 天带来源真人 22 次，无付费档）",
       "why": "有需求、无判定页：is-exa-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
       "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
       "refs": [
         "exa"
       ],
-      "score": 60
+      "score": 52
     }
   ]
 }
