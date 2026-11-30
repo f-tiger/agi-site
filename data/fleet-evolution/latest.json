@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
     "healthy": 31,
-    "membership_ready": 1,
+    "membership_ready": 0,
     "paid_members": 0,
     "active_members": 0,
     "opportunities": 7,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-11-29T10:56:35.060Z",
-    "health": "2026-11-28T16:30:34Z",
-    "ai_referrals": "2026-11-28T16:30:57Z",
-    "opportunities": "2026-11-28",
-    "autopilot_receipt": "2026-11-29"
+    "membership": "2026-11-30T12:14:24.514Z",
+    "health": "2026-11-29T16:38:31Z",
+    "ai_referrals": "2026-11-29T16:38:53Z",
+    "opportunities": "2026-11-29",
+    "autopilot_receipt": "2026-11-30"
   },
   "input_ages_days": {
     "membership": 0,
@@ -28,7 +28,7 @@
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-11-29T10:56:35.060Z",
+    "generated": "2026-11-30T12:14:24.514Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": false,
@@ -81,7 +81,7 @@
         "origin": "https://getecoback.com",
         "public": {
           "ok": true,
-          "ready": true,
+          "ready": false,
           "site": "eco",
           "auto_renew": false,
           "plan_price_units": 9000000,
@@ -128,19 +128,19 @@
   },
   "opportunities": [
     {
-      "theme": "security for the small developer",
+      "theme": "yc startup not paying for a take home what to do",
       "site": null,
       "state": "scout",
-      "score": 2.65,
+      "score": 2.79,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
     },
     {
-      "theme": "yc startup not paying for a take home what to do",
+      "theme": "security for the small developer",
       "site": null,
       "state": "scout",
-      "score": 2.53,
+      "score": 2.69,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -155,10 +155,28 @@
       "supply": 0
     },
     {
+      "theme": "converter from 3d movie to normal movie",
+      "site": null,
+      "state": "scout",
+      "score": 2.05,
+      "days_seen": 1,
+      "demand": 0,
+      "supply": 0
+    },
+    {
       "theme": "how do i give my hermes agents permanent memory institutional knowledge and inte",
       "site": null,
       "state": "scout",
       "score": 2.05,
+      "days_seen": 1,
+      "demand": 0,
+      "supply": 0
+    },
+    {
+      "theme": "how to make three js support real time path tracing",
+      "site": null,
+      "state": "scout",
+      "score": 2.02,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -171,24 +189,6 @@
       "days_seen": 1,
       "demand": 0,
       "supply": 0
-    },
-    {
-      "theme": "converter from 3d movie to normal movie",
-      "site": null,
-      "state": "scout",
-      "score": 2.0,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
-    {
-      "theme": "how to make three js support real time path tracing",
-      "site": null,
-      "state": "scout",
-      "score": 1.02,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 1
     }
   ],
   "user_pain_radar": [
@@ -330,6 +330,17 @@
       "mode": "alert"
     },
     {
+      "site": "getecoback",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
       "site": "thedollscout",
       "kind": "membership_health",
       "priority": 92,
@@ -352,16 +363,6 @@
         "value": 420250
       },
       "mode": "queue"
-    },
-    {
-      "site": "getecoback",
-      "kind": "membership_readiness_check",
-      "priority": 70,
-      "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-      "evidence": {
-        "snapshot_date": "2026-11-29T10:56:35.060Z"
-      },
-      "mode": "observe"
     },
     {
       "site": "agiscorecard",
@@ -406,8 +407,8 @@
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
         "page": "/waeschetrockner-oder-luftentfeuchter.html",
-        "n7": 46,
-        "p7": 1
+        "n7": 37,
+        "p7": 9
       },
       "mode": "queue"
     },
@@ -417,7 +418,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 473,
+        "legacy_page_view_events": 458,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -428,7 +429,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 3111,
+        "legacy_page_view_events": 3109,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -571,8 +572,8 @@
   "bpj_trade_quote_growth": {
     "source": "https://baipiaoji.com/api/reach?days=28",
     "window": {
-      "start": "2026-11-01",
-      "end_exclusive": "2026-11-29",
+      "start": "2026-11-02",
+      "end_exclusive": "2026-11-30",
       "complete_days": 28,
       "date_basis": "UTC"
     },

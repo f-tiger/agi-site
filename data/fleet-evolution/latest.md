@@ -1,11 +1,11 @@
-# Fleet evolution report — 2026-11-29
+# Fleet evolution report — 2026-11-30
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: 1 · paid members: 0 · active members: 0
+- Membership ready: 0 · paid members: 0 · active members: 0
 - Opportunity candidates: 7 · stale inputs: 0
 
 ## Priority actions
@@ -14,21 +14,21 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 |---:|---|---|---|---|
 | 92 | agiscorecard | membership_health | alert | public_ok=True; ready=False |
 | 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
+| 92 | getecoback | membership_health | alert | public_ok=True; ready=False |
 | 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
 | 80 | agiscorecard | optimize_existing_page | queue | count=2; query=when are 13f filings due; page=ai-stock-exposure.html; value=420250 |
-| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-11-29T10:56:35.060Z |
 | 55 | agiscorecard | content_gap | queue | count=4; query=rzai stock; value=17900 |
 | 55 | getecoback | content_gap | queue | count=11; query=makita heizlüfter; value=88050 |
 | 55 | thedollscout | content_gap | queue | count=14; query=cat mode labubu; value=86750 |
-| 52 | getecoback | improve_hot_page | queue | page=/waeschetrockner-oder-luftentfeuchter.html; n7=46; p7=1 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=473; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3111; ai_referrer_events=0 |
+| 52 | getecoback | improve_hot_page | queue | page=/waeschetrockner-oder-luftentfeuchter.html; n7=37; p7=9 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=458; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3109; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-01 through 2026-11-29 (exclusive).
+- Complete UTC window: 2026-11-02 through 2026-11-30 (exclusive).
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
@@ -43,11 +43,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-11-29T10:56:35.060Z | 0 |
-| health | 2026-11-28T16:30:34Z | 1 |
-| ai_referrals | 2026-11-28T16:30:57Z | 1 |
-| opportunities | 2026-11-28 | 1 |
-| autopilot_receipt | 2026-11-29 | 0 |
+| membership | 2026-11-30T12:14:24.514Z | 0 |
+| health | 2026-11-29T16:38:31Z | 1 |
+| ai_referrals | 2026-11-29T16:38:53Z | 1 |
+| opportunities | 2026-11-29 | 1 |
+| autopilot_receipt | 2026-11-30 | 0 |
 
 ## Growth directions
 

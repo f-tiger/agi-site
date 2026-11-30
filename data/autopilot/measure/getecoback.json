@@ -2,55 +2,55 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 7,
-    "p7": 5
+    "n7": 6,
+    "p7": 6
    },
    "btu_calc": {
-    "n7": 6,
+    "n7": 8,
     "p7": 2
    },
    "buyer_result": {
-    "n7": 2,
+    "n7": 3,
     "p7": 0
    },
    "buyer_view": {
-    "n7": 3,
+    "n7": 4,
     "p7": 1
    },
    "cold_now": {
-    "n7": 107,
-    "p7": 54
+    "n7": 115,
+    "p7": 57
    },
    "feuchte_now": {
-    "n7": 70,
-    "p7": 50
+    "n7": 69,
+    "p7": 49
    },
    "laundry_view": {
-    "n7": 6,
-    "p7": 0
+    "n7": 1,
+    "p7": 5
    },
    "md_serve": {
     "n7": 0,
     "p7": 1
    },
    "page_view": {
-    "n7": 397,
-    "p7": 185
+    "n7": 403,
+    "p7": 183
    },
    "popup_click": {
     "n7": 0,
     "p7": 2
    },
    "popup_close": {
-    "n7": 9,
-    "p7": 5
+    "n7": 8,
+    "p7": 7
    },
    "popup_view": {
-    "n7": 16,
-    "p7": 14
+    "n7": 13,
+    "p7": 18
    },
    "strom_now": {
-    "n7": 45,
+    "n7": 44,
     "p7": 15
    },
    "watt_calc": {
@@ -60,18 +60,14 @@
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-11-29",
+ "fetched": "2026-11-30",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 9,
-   "p7": 9
-  },
-  "/guide/delonghi-pac-n90-test.html": {
-   "n7": 6,
-   "p7": 0
+   "n7": 14,
+   "p7": 8
   },
   "/guide/duschen-kosten-rechner.html": {
    "n7": 6,
@@ -86,12 +82,12 @@
    "p7": 0
   },
   "/guide/fensterabdichtung-selber-bauen.html": {
-   "n7": 9,
-   "p7": 0
+   "n7": 8,
+   "p7": 1
   },
   "/guide/heizdecke-stromverbrauch.html": {
-   "n7": 7,
-   "p7": 0
+   "n7": 6,
+   "p7": 1
   },
   "/guide/heizkosten-vergleich-rechner.html": {
    "n7": 13,
@@ -106,7 +102,7 @@
    "p7": 0
   },
   "/guide/klimaanlage-40-qm.html": {
-   "n7": 8,
+   "n7": 9,
    "p7": 1
   },
   "/guide/klimaanlage-mit-heizfunktion.html": {
@@ -114,8 +110,8 @@
    "p7": 0
   },
   "/guide/klimaanlage-wann-kaufen.html": {
-   "n7": 32,
-   "p7": 6
+   "n7": 33,
+   "p7": 5
   },
   "/guide/lichterkette-stromkosten.html": {
    "n7": 10,
@@ -126,7 +122,7 @@
    "p7": 13
   },
   "/guide/luftentfeuchter-keller.html": {
-   "n7": 9,
+   "n7": 10,
    "p7": 5
   },
   "/guide/luftentfeuchter-ratgeber.html": {
@@ -138,11 +134,11 @@
    "p7": 0
   },
   "/guide/richtig-lueften-im-winter.html": {
-   "n7": 12,
-   "p7": 17
+   "n7": 13,
+   "p7": 16
   },
   "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
-   "n7": 31,
+   "n7": 32,
    "p7": 0
   },
   "/guide/thermovorhang-ratgeber.html": {
@@ -153,17 +149,21 @@
    "n7": 6,
    "p7": 0
   },
+  "/guide/was-bedeutet-btu.html": {
+   "n7": 8,
+   "p7": 2
+  },
   "/mcp.html": {
    "n7": 10,
    "p7": 3
   },
   "/produkte.html": {
-   "n7": 16,
-   "p7": 15
+   "n7": 14,
+   "p7": 7
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
-   "n7": 46,
-   "p7": 1
+   "n7": 37,
+   "p7": 9
   }
  },
  "site": "getecoback",
