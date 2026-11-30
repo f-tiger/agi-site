@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5058,345 +5058,45 @@
    "source_http": null,
    "repo_http": null,
    "reason": "network-or-response-error"
+  },
+  "joinnod-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-11-30",
+   "last_attempt": "2026-11-30",
+   "attemptedAt": "2026-11-30T08:58:01.897Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "joinsnail-snail": {
+   "attempts": 1,
+   "first_attempt": "2026-11-30",
+   "last_attempt": "2026-11-30",
+   "attemptedAt": "2026-11-30T08:58:01.897Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "jojapi-gpt-4o-ksdwzw": {
+   "attempts": 1,
+   "first_attempt": "2026-11-30",
+   "last_attempt": "2026-11-30",
+   "attemptedAt": "2026-11-30T08:58:01.897Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "jojapi-gpt-5": {
+   "attempts": 1,
+   "first_attempt": "2026-11-30",
+   "last_attempt": "2026-11-30",
+   "attemptedAt": "2026-11-30T08:58:01.897Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "trendsmcp-app-store",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-npm",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-steam",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-wikipedia",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-amazon",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-reddit",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-tiktok",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-youtube",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsmcp-google-trends",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-social-media",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-news-volume",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-news-sentiment",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-app-store",
-   "date": "2026-10-02",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-npm",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-steam",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-wikipedia",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-amazon",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-reddit",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-tiktok",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-youtube",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trendsapi-google-trends",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "qlane-qlane",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bitroad-bitroad",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trysonar-sonar",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "linkdeal-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "radmail-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "mentu-navigator",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "statemind-python-code-validator",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "sentinelx-sentinelx",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "etincel-nonfiction",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "govauctions-govauctions",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "epinu-epinu",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "orchis-nimrod",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "lateos-soar-record-gateway",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "formatika-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "synchronex-mcp-proxy",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "agency-goji-goji",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "portablecontext-pcd",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "framethrower-framethrower",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "plcs-ai",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "verticalmarketplace-vertical-marketplace",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "mirastacklabs-mirastack-redfish-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "sovantica-engrava",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "devglow-noglow",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "devglow-todoglow",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "devglow-devglow",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "hypernatural-hypernatural",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "modelrunner-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fojin-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crawlio-browser",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "pullpush-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dinglebear-cortex",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "2ools-mcp",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "usestring-web-access",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "idiolect-ai",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "muffed-muffed",
-   "date": "2026-10-03",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "searcheros-searcher-os",
    "date": "2026-10-03",
@@ -23058,6 +22758,342 @@
   {
    "slug": "jobcrawls-connector",
    "date": "2026-11-29",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobfinder-ai-jobfinder",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobherder-job-search",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobkeepr-jobkeepr",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "jobsinsportstech-jobs",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobyap-jobs",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joelverhagen-mcp-knapcode-samplemcpserver",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "johnsessentials-johns-essentials",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "joinbudget-mcp",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "joinplexa-plexa",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joinsandwich-directory",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joinvorn-vorn",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-ahrefs",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-best-keyword-research-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-bypass-cloudflare-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-cloud-api-hub-youtube-downloader",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-cloudflare-solver",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-domain-age-pro",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-domain-da-pa-check",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-duckduckgo",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-eyecon",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-image-search",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-search",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-web-search",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-googlesearch-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram-private-profile-viewer",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram-scraper",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-joj-image-search",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-linkdapi-the-best-linkedin-professional-data-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-linkedin",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-marketplace",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-nameresolver",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-openai-sora",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-product-barcode-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-quran",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-reddit",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-reddit-com",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-scrapeunblocker-dfsswg",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-serp-data-scraper",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-similarweb",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-simple-gpt",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-sms-verify",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-social-media-video-downloader",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-spotify",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-spvn-tech-ip-geolocation-and-asn-lookup-api",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-swift-ai",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-telegram",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-tiktok-download-video",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-twitter",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-twitter-x-aio",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-verify-the-email-instantly",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-viewcaller",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-visa-requirements",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-whatsapp-wyjbao",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-x-twitter",
+   "date": "2026-11-30",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-youtube",
+   "date": "2026-11-30",
    "source_http": 200,
    "repo_http": null
   }

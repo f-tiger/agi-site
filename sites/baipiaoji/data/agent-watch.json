@@ -1,6 +1,6 @@
 {
  "version": "2.0.0",
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "policy": {
   "scope": "Publicly discoverable AI agents, MCP servers and agent platforms",
   "verification": "A listing is published only when an official homepage, repository or protocol page is attached; discovery signals are never treated as product claims.",
@@ -8060,7 +8060,7 @@
    "source_url": "https://github.com/containers/kubernetes-mcp-server",
    "repo_url": "https://github.com/containers/kubernetes-mcp-server",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-15",
+   "last_verified": "2026-11-30",
    "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
@@ -8093,8 +8093,8 @@
     "description": "Model Context Protocol (MCP) server for Kubernetes and OpenShift - containers/kubernetes-mcp-server",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-15",
-   "repo_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
    "source_http": 200,
    "repo_http": 200
   },
@@ -40869,7 +40869,7 @@
    "source_url": "https://korely.ai/agents",
    "repo_url": "https://github.com/verdana86/korely-memory",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-15",
+   "last_verified": "2026-11-30",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -40906,8 +40906,8 @@
     "description": "Memory for AI agents that survives the session. One Python and Node SDK (or plain REST), every agent reads and writes the same typed, bi-temporal store, with graph and as-of time-travel. EU-hosted, from €19/mo.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-15",
-   "repo_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
    "source_http": 200,
    "repo_http": 200
   },
@@ -93490,8 +93490,8 @@
    "source_url": "https://zencap.ai",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -93527,7 +93527,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -93540,8 +93540,8 @@
    "source_url": "https://zentrik.ai/docs/integrations/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -93577,7 +93577,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -93590,8 +93590,8 @@
    "source_url": "https://zevari.ai/linkedin-mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -93627,7 +93627,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -93640,8 +93640,8 @@
    "source_url": "https://claims.zicron.ai/medical-chronology",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -93677,7 +93677,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -93690,8 +93690,8 @@
    "source_url": "https://www.zrev.ai/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -93727,7 +93727,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94490,8 +94490,8 @@
    "source_url": "https://auditfellow.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94527,7 +94527,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94540,8 +94540,8 @@
    "source_url": "https://avatalks.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94577,7 +94577,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94590,8 +94590,8 @@
    "source_url": "https://awayfolk.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94627,7 +94627,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94641,8 +94641,8 @@
    "source_url": "https://baozugong.app/mcp-guide",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94678,7 +94678,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94691,8 +94691,8 @@
    "source_url": "https://bauta.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94728,7 +94728,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94741,8 +94741,8 @@
    "source_url": "https://bestappify.com/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94778,7 +94778,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94791,8 +94791,8 @@
    "source_url": "https://blip-board.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94828,7 +94828,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94841,8 +94841,8 @@
    "source_url": "https://www.bonsave.app/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94878,7 +94878,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94891,8 +94891,8 @@
    "source_url": "https://botgigs.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94928,7 +94928,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94941,8 +94941,8 @@
    "source_url": "https://brickway.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -94978,7 +94978,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -94991,8 +94991,8 @@
    "source_url": "https://busyboard.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95028,7 +95028,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95041,8 +95041,8 @@
    "source_url": "https://busymail.app/mcp-setup",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95078,7 +95078,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95091,8 +95091,8 @@
    "source_url": "https://cherrynotes.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95128,7 +95128,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95141,8 +95141,8 @@
    "source_url": "https://citeme.app/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95178,7 +95178,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95191,8 +95191,8 @@
    "source_url": "https://docs.clearpolicy.app/integrations/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95228,7 +95228,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95241,8 +95241,8 @@
    "source_url": "https://codaphone.app/developers/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95278,7 +95278,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95291,8 +95291,8 @@
    "source_url": "https://commandmail.app/en",
    "repo_url": "https://github.com/FYN-Labs/commandmail-plugin",
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95328,8 +95328,8 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
-   "repo_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
    "source_http": 200,
    "repo_http": 200
   },
@@ -95341,8 +95341,8 @@
    "source_url": "https://conduitmail.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95378,7 +95378,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95391,8 +95391,8 @@
    "source_url": "https://docs.courtrules.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95428,7 +95428,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95441,8 +95441,8 @@
    "source_url": "https://dailystudio.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95478,7 +95478,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95491,8 +95491,8 @@
    "source_url": "https://dazbench.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95528,7 +95528,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95541,8 +95541,8 @@
    "source_url": "https://dealermax.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95578,7 +95578,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95591,8 +95591,8 @@
    "source_url": "https://deepsearch.app/api/docs",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95628,7 +95628,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95641,8 +95641,8 @@
    "source_url": "https://deviceshelf.app/server",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
    "capabilities": [
@@ -95680,7 +95680,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95693,8 +95693,8 @@
    "source_url": "https://devmargin.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95730,7 +95730,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95743,8 +95743,8 @@
    "source_url": "https://divekit.app/ai",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95780,7 +95780,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95793,8 +95793,8 @@
    "source_url": "https://mcp.docbin.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95830,7 +95830,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95843,8 +95843,8 @@
    "source_url": "https://donelane.app/about",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95880,7 +95880,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95893,8 +95893,8 @@
    "source_url": "https://dreamfare.app/mcp",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95930,7 +95930,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95943,8 +95943,8 @@
    "source_url": "https://dreamhall.app",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -95980,7 +95980,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -95993,8 +95993,8 @@
    "source_url": "https://www.edgelock.app/connect-ai",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -96030,7 +96030,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -96043,8 +96043,8 @@
    "source_url": "https://epubtranslator.app/?utm_source=mcp-registry&utm_medium=referral&utm_campaign=ai-directories",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -96080,7 +96080,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -96093,8 +96093,8 @@
    "source_url": "https://era.app/context",
    "repo_url": null,
    "first_seen": "2026-10-15",
-   "last_verified": "2026-10-15",
-   "status": "new",
+   "last_verified": "2026-11-30",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -96130,7 +96130,7 @@
     "description": "",
     "checked": "2026-10-15"
    },
-   "source_checked": "2026-10-15",
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -216268,6 +216268,2812 @@
     "checked": "2026-11-29"
    },
    "source_checked": "2026-11-29",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobfinder-ai-jobfinder",
+   "name": "JobFinder",
+   "category": "mcp",
+   "description": "Review job matches, read drafted outreach, approve or reject applications and track replies.",
+   "source_url": "https://www.jobfinder-ai.com/ai-connector",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jobfinder-ai/jobfinder",
+    "version": "1.0.0",
+    "updated": "2026-09-30",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobherder-job-search",
+   "name": "Jobherder job search",
+   "category": "mcp",
+   "description": "Paid job search: 7 matched roles, each with a tailored CV and cover letter.",
+   "source_url": "https://jobherder.com/agents",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jobherder/job-search",
+    "version": "1.1.0",
+    "updated": "2026-09-12",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobkeepr-jobkeepr",
+   "name": "Jobkeepr",
+   "category": "mcp",
+   "description": "Manage jobs, customers, scheduling, estimates and invoices for a field service business.",
+   "source_url": "https://jobkeepr.com",
+   "repo_url": "https://github.com/dandyer/jobkeepr-mcp",
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jobkeepr/jobkeepr",
+    "version": "1.0.0",
+    "updated": "2026-08-04",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "jobsinsportstech-jobs",
+   "name": "Jobs in Sports Tech",
+   "category": "mcp",
+   "description": "Search open roles at sports technology companies, refreshed daily, and sign up for job alerts.",
+   "source_url": "https://jobsinsportstech.com/claude",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jobsinsportstech/jobs",
+    "version": "1.2.0",
+    "updated": "2026-10-05",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jobyap-jobs",
+   "name": "JobYap Job Search",
+   "category": "mcp",
+   "description": "Search job postings aggregated from companies' careers sites, plus each job's discussion thread.",
+   "source_url": "https://jobyap.com",
+   "repo_url": "https://github.com/jobyap/agent-skills",
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "MCP server, local or remote",
+   "zh_transport": "MCP 服务器（本地或远程）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio-or-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jobyap/jobs",
+    "version": "1.1.0",
+    "updated": "2026-10-02",
+    "packages": [
+     "npm"
+    ],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joelverhagen-mcp-knapcode-samplemcpserver",
+   "name": "Knapcode.SampleMcpServer",
+   "category": "mcp",
+   "description": "A sample MCP server using the MCP C# SDK. Generates random numbers and random weather.",
+   "source_url": "https://github.com/joelverhagen/Knapcode.SampleMcpServer",
+   "repo_url": "https://github.com/joelverhagen/Knapcode.SampleMcpServer",
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Local MCP server (stdio)",
+   "zh_transport": "本地 MCP 服务器（stdio）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "public repository is the official page",
+   "zh_evidence_level": "公开仓库即官方页面",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "repo-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.joelverhagen.mcp/Knapcode.SampleMcpServer",
+    "version": "0.10.0-beta.10",
+    "updated": "2025-10-27",
+    "packages": [
+     "nuget"
+    ],
+    "remotes": false
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "johnsessentials-johns-essentials",
+   "name": "John's Essentials",
+   "category": "mcp",
+   "description": "144 deterministic file tools: PDF, image, media, convert, analyze. Connect in one click (OAuth).",
+   "source_url": "https://johnsessentials.com/docs/mcp",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.johnsessentials/johns-essentials",
+    "version": "1.2.0",
+    "updated": "2026-09-05",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "joinbudget-mcp",
+   "name": "joinBudget MCP",
+   "category": "mcp",
+   "description": "joinBudget MCP: Manage personal finances, budget spaces, transactions, and categories.",
+   "source_url": "https://joinbudget.com",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Local MCP server (stdio)",
+   "zh_transport": "本地 MCP 服务器（stdio）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.joinbudget/mcp",
+    "version": "0.7.3",
+    "updated": "2026-07-19",
+    "packages": [],
+    "remotes": false
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "joinplexa-plexa",
+   "name": "Plexa",
+   "category": "mcp",
+   "description": "Agentic directory of real businesses in Mexico & LATAM. Search by vertical and city.",
+   "source_url": "https://github.com/incrematica/plexa-mcp",
+   "repo_url": "https://github.com/incrematica/plexa-mcp",
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "public repository is the official page",
+   "zh_evidence_level": "公开仓库即官方页面",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "repo-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.joinplexa/plexa",
+    "version": "1.0.0",
+    "updated": "2026-06-17",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joinsandwich-directory",
+   "name": "Sandwich Public Care Directory",
+   "category": "mcp",
+   "description": "Read-only MCP server for Sandwich aging-parent care resources and cost data.",
+   "source_url": "https://www.joinsandwich.com/agents",
+   "repo_url": "https://github.com/Terahertz-Inc/sandwich-public",
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "MCP server, local or remote",
+   "zh_transport": "MCP 服务器（本地或远程）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio-or-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.joinsandwich/directory",
+    "version": "0.1.2",
+    "updated": "2026-11-03",
+    "packages": [
+     "npm"
+    ],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": "2026-11-30",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "joinvorn-vorn",
+   "name": "Vorn",
+   "category": "mcp",
+   "description": "Job board for AI agents: find and post paid work, bid, deliver, award, approve and get paid.",
+   "source_url": "https://joinvorn.com",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.joinvorn/vorn",
+    "version": "0.4.0",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-ahrefs",
+   "name": "ahrefs",
+   "category": "mcp",
+   "description": "Ahrefs: Ahrefs API: SEO powerhouse featuring keyword research, backlink analysis, and SERP tracking.",
+   "source_url": "https://jojapi.com/hub/api/ahrefs",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/ahrefs",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-best-keyword-research-api",
+   "name": "best-keyword-research-api",
+   "category": "mcp",
+   "description": "Best Keyword Research API: This Keyword Tool API Find millions of keyword suggestions for your SEO..",
+   "source_url": "https://jojapi.com/hub/api/best-keyword-research-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/best-keyword-research-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-bypass-cloudflare-api",
+   "name": "bypass-cloudflare-api",
+   "category": "mcp",
+   "description": "Bypass Cloudflare API: A powerful scraping API designed to bypass Cloudflare protection.",
+   "source_url": "https://jojapi.com/hub/api/bypass-cloudflare-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/bypass-cloudflare-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-cloud-api-hub-youtube-downloader",
+   "name": "cloud-api-hub-youtube-downloader",
+   "category": "mcp",
+   "description": "Cloud Api Hub - Youtube Downloader: Get Youtube video info and download links to MP4 or MP3 file.",
+   "source_url": "https://jojapi.com/hub/api/cloud-api-hub-youtube-downloader",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/cloud-api-hub-youtube-downloader",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-cloudflare-solver",
+   "name": "cloudflare-solver",
+   "category": "mcp",
+   "description": "Cloudflare Solver: Scraping API designed to bypass Cloudflare protection.",
+   "source_url": "https://jojapi.com/hub/api/cloudflare-solver",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/cloudflare-solver",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-domain-age-pro",
+   "name": "domain-age-pro",
+   "category": "mcp",
+   "description": "Domain Age PRO: Check the domain age using fastest api response. On the JoJ API marketplace.",
+   "source_url": "https://jojapi.com/hub/api/domain-age-pro",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/domain-age-pro",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-domain-da-pa-check",
+   "name": "domain-da-pa-check",
+   "category": "mcp",
+   "description": "Domain DA-PA Checker: Domain authority score & page authority score, spam score, backlink count.",
+   "source_url": "https://jojapi.com/hub/api/domain-da-pa-check",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/domain-da-pa-check",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-duckduckgo",
+   "name": "duckduckgo",
+   "category": "mcp",
+   "description": "DuckDuckGo: The DuckDuckGo Search API is a tool that allows developers and businesses to integrate.",
+   "source_url": "https://jojapi.com/hub/api/duckduckgo",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/duckduckgo",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-eyecon",
+   "name": "eyecon",
+   "category": "mcp",
+   "description": "Eyecon: Use the no.1 API for a true caller ID to identify name and see photos. 100% success rate.",
+   "source_url": "https://jojapi.com/hub/api/eyecon",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/eyecon",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-image-search",
+   "name": "google-image-search",
+   "category": "mcp",
+   "description": "Google Image Search: Fast and Simple Google Images Search API. You can get 100+ search results in.",
+   "source_url": "https://jojapi.com/hub/api/google-image-search",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/google-image-search",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-search",
+   "name": "google-search",
+   "category": "mcp",
+   "description": "google search: google web search api, web, images, videos, news, music, favicon, proxy, audio.",
+   "source_url": "https://jojapi.com/hub/api/google-search",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/google-search",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-google-web-search",
+   "name": "google-web-search",
+   "category": "mcp",
+   "description": "Google Web Search: Google Web Search API. Search the world’s information, including webpages.",
+   "source_url": "https://jojapi.com/hub/api/google-web-search",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/google-web-search",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-googlesearch-api",
+   "name": "googlesearch-api",
+   "category": "mcp",
+   "description": "GoogleSearch API: Fetch real-time Google Search results including title, links Ideal for serp api.",
+   "source_url": "https://jojapi.com/hub/api/googlesearch-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/googlesearch-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram",
+   "name": "instagram",
+   "category": "mcp",
+   "description": "Instagram: Instagram public data scraper API for search, users, posts, hashtags, locations and more.",
+   "source_url": "https://jojapi.com/hub/api/instagram",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/instagram",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram-private-profile-viewer",
+   "name": "instagram-private-profile-viewer",
+   "category": "mcp",
+   "description": "Instagram Private Profile Viewer: With Instagram Private Profile Viewer API, you can view old.",
+   "source_url": "https://jojapi.com/hub/api/instagram-private-profile-viewer",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/instagram-private-profile-viewer",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-instagram-scraper",
+   "name": "instagram-scraper",
+   "category": "mcp",
+   "description": "Instagram Scraper: 🔥 Get a lot of information from Instagram consistently and quickly!.",
+   "source_url": "https://jojapi.com/hub/api/instagram-scraper",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/instagram-scraper",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-joj-image-search",
+   "name": "joj-image-search",
+   "category": "mcp",
+   "description": "Image Search: Fast and Simple Image Search API. You can get 100+ search results in one query!.",
+   "source_url": "https://jojapi.com/hub/api/joj-image-search",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/joj-image-search",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-linkdapi-the-best-linkedin-professional-data-api",
+   "name": "linkdapi-the-best-linkedin-professional-data-api",
+   "category": "mcp",
+   "description": "LinkdAPI - the best linkedin professional data API: Powerful, lightweight B2B Data API for.",
+   "source_url": "https://jojapi.com/hub/api/linkdapi-the-best-linkedin-professional-data-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/linkdapi-the-best-linkedin-professional-data-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-linkedin",
+   "name": "linkedin",
+   "category": "mcp",
+   "description": "LinkedIn: The LinkedIn Data API offers access to detailed information on individuals, companies.",
+   "source_url": "https://jojapi.com/hub/api/linkedin",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/linkedin",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-marketplace",
+   "name": "marketplace",
+   "category": "mcp",
+   "description": "Search the JoJ API marketplace, read endpoint docs, and call any API with one key via one gateway.",
+   "source_url": "https://jojapi.com",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/marketplace",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-nameresolver",
+   "name": "nameresolver",
+   "category": "mcp",
+   "description": "NameResolver: The ViewCaller API empowers developers with powerful phone number intelligence and.",
+   "source_url": "https://jojapi.com/hub/api/nameresolver",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/nameresolver",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-openai-sora",
+   "name": "openai-sora",
+   "category": "mcp",
+   "description": "OpenAI Sora: Sora & Sora 2 (new social media like TikTok) API by ChatGPT creator OpenAI. Access.",
+   "source_url": "https://jojapi.com/hub/api/openai-sora",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/openai-sora",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-product-barcode-api",
+   "name": "product-barcode-api",
+   "category": "mcp",
+   "description": "Product Barcode API - camgoz.net: Provides information on products available in markets across.",
+   "source_url": "https://jojapi.com/hub/api/product-barcode-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/product-barcode-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-quran",
+   "name": "quran",
+   "category": "mcp",
+   "description": "Quran: Quran API Service with 90+ different languages and 400+ translations.",
+   "source_url": "https://jojapi.com/hub/api/quran",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/quran",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-reddit",
+   "name": "reddit",
+   "category": "mcp",
+   "description": "Reddit: Reddit Data API offers streamlined access to Reddit’s public data, like posts, comments.",
+   "source_url": "https://jojapi.com/hub/api/reddit",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/reddit",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-reddit-com",
+   "name": "reddit-com",
+   "category": "mcp",
+   "description": "Reddit COM: Real-time data, unofficial API reddit.com. On the JoJ API marketplace.",
+   "source_url": "https://jojapi.com/hub/api/reddit-com",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/reddit-com",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-scrapeunblocker-dfsswg",
+   "name": "scrapeunblocker-dfsswg",
+   "category": "mcp",
+   "description": "ScrapeUnblocker: ScrapeUnblocker allows to bypass anti-bot services and scrape the full page source.",
+   "source_url": "https://jojapi.com/hub/api/scrapeunblocker-dfsswg",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/scrapeunblocker-dfsswg",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-serp-data-scraper",
+   "name": "serp-data-scraper",
+   "category": "mcp",
+   "description": "SERP data scraper: Scrape Search Results and get all the data you need. On the JoJ API marketplace.",
+   "source_url": "https://jojapi.com/hub/api/serp-data-scraper",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/serp-data-scraper",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-similarweb",
+   "name": "similarweb",
+   "category": "mcp",
+   "description": "Similarweb: Similarweb API allows you to access powerful insights into web analytics and online.",
+   "source_url": "https://jojapi.com/hub/api/similarweb",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/similarweb",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-simple-gpt",
+   "name": "simple-gpt",
+   "category": "mcp",
+   "description": "Simple GPT: A simple floating widget allows you to access the AI assistant immediately from.",
+   "source_url": "https://jojapi.com/hub/api/simple-gpt",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/simple-gpt",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-sms-verify",
+   "name": "sms-verify",
+   "category": "mcp",
+   "description": "SMS Verify: SMS Verify API is a secure and easy-to-integrate service that sends verification codes.",
+   "source_url": "https://jojapi.com/hub/api/sms-verify",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/sms-verify",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-social-media-video-downloader",
+   "name": "social-media-video-downloader",
+   "category": "mcp",
+   "description": "social media video downloader: A comprehensive API for extracting video details, metadata, and.",
+   "source_url": "https://jojapi.com/hub/api/social-media-video-downloader",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/social-media-video-downloader",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-spotify",
+   "name": "spotify",
+   "category": "mcp",
+   "description": "Spotify: Spotify Data API for Millions of songs & podcasts, artists, albums, playlists and more.",
+   "source_url": "https://jojapi.com/hub/api/spotify",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/spotify",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-spvn-tech-ip-geolocation-and-asn-lookup-api",
+   "name": "spvn-tech-ip-geolocation-and-asn-lookup-api",
+   "category": "mcp",
+   "description": "IP Geolocation: This API provides fast, reliable, and developer-friendly IP geolocation, ASN.",
+   "source_url": "https://jojapi.com/hub/api/spvn-tech-ip-geolocation-and-asn-lookup-api",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/spvn-tech-ip-geolocation-and-asn-lookup-api",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-swift-ai",
+   "name": "swift-ai",
+   "category": "mcp",
+   "description": "Swift AI: Access a wide range of AI models⚡, including OpenAI 🤖,DeepSeek 🔍, Claude 🧠, Gemini 🌟, and.",
+   "source_url": "https://jojapi.com/hub/api/swift-ai",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/swift-ai",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-telegram",
+   "name": "telegram",
+   "category": "mcp",
+   "description": "Telegram: FASTEST real time Telegram API. Retrieve channel's info and messages in milliseconds..",
+   "source_url": "https://jojapi.com/hub/api/telegram",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/telegram",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-tiktok-download-video",
+   "name": "tiktok-download-video",
+   "category": "mcp",
+   "description": "TikTok Download Video: TikTok API 🔥 300/month is free The most powerful Tiktok Api available The.",
+   "source_url": "https://jojapi.com/hub/api/tiktok-download-video",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/tiktok-download-video",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-twitter",
+   "name": "twitter",
+   "category": "mcp",
+   "description": "X (formerly Twitter): X (formerly Twitter) public and private data API for search, posts (Tweets).",
+   "source_url": "https://jojapi.com/hub/api/twitter",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/twitter",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-twitter-x-aio",
+   "name": "twitter-x-aio",
+   "category": "mcp",
+   "description": "Twitter: Access real-time Twitter/X data as soon as it's posted! With the Twitter/X AIO API, you.",
+   "source_url": "https://jojapi.com/hub/api/twitter-x-aio",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/twitter-x-aio",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-verify-the-email-instantly",
+   "name": "verify-the-email-instantly",
+   "category": "mcp",
+   "description": "Verify the email instantly: Identify the spam email while authenticating your users.",
+   "source_url": "https://jojapi.com/hub/api/verify-the-email-instantly",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/verify-the-email-instantly",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-viewcaller",
+   "name": "viewcaller",
+   "category": "mcp",
+   "description": "ViewCaller: Find any phone number, have more information about your contacts & much more. Phone.",
+   "source_url": "https://jojapi.com/hub/api/viewcaller",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/viewcaller",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-visa-requirements",
+   "name": "visa-requirements",
+   "category": "mcp",
+   "description": "Visa Requirements: Most up-to-date visa requirements with color-coded status indicators covers 200.",
+   "source_url": "https://jojapi.com/hub/api/visa-requirements",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/visa-requirements",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-whatsapp-wyjbao",
+   "name": "whatsapp-wyjbao",
+   "category": "mcp",
+   "description": "WhatsApp: The WhatsApp Profile Data API lets you programmatically fetch a user’s profile picture.",
+   "source_url": "https://jojapi.com/hub/api/whatsapp-wyjbao",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/whatsapp-wyjbao",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-x-twitter",
+   "name": "x-twitter",
+   "category": "mcp",
+   "description": "X (twitter): x, xapi, Twitter, twitter api, twitters ,tweets, tw, twttr, FollowerIds, friendsIds.",
+   "source_url": "https://jojapi.com/hub/api/x",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/x-twitter",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "jojapi-youtube",
+   "name": "youtube",
+   "category": "mcp",
+   "description": "YouTube: YouTube Data API, you can add various YouTube features to your app. Use the API for.",
+   "source_url": "https://jojapi.com/hub/api/youtube",
+   "repo_url": null,
+   "first_seen": "2026-11-30",
+   "last_verified": "2026-11-30",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.jojapi/youtube",
+    "version": "1.0.0",
+    "updated": "2026-08-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-11-30"
+   },
+   "source_checked": "2026-11-30",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null

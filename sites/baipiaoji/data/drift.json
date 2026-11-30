@@ -1,10 +1,46 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 109,
-  "fetched_fail": 18,
+  "fetched_ok": 107,
+  "fetched_fail": 20,
   "pending": 10,
   "items": [
+    {
+      "slug": "framer",
+      "url": "https://framer.com/pricing",
+      "confirmed": "2026-11-30",
+      "first_seen": "2026-11-29",
+      "added": [
+        "50%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "v0",
+      "url": "https://v0.app",
+      "confirmed": "2026-11-30",
+      "first_seen": "2026-11-29",
+      "added": [
+        "100%",
+        "9%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "elevenlabs",
+      "url": "https://elevenlabs.io/pricing",
+      "confirmed": "2026-11-30",
+      "first_seen": "2026-11-29",
+      "added": [
+        "00m"
+      ],
+      "removed": [
+        "$54"
+      ],
+      "checked_then": "2026-08-02"
+    },
     {
       "slug": "fireworks",
       "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
@@ -16,23 +52,6 @@
       ],
       "removed": [],
       "checked_then": "2026-09-12"
-    },
-    {
-      "slug": "v0",
-      "url": "https://v0.app",
-      "confirmed": "2026-11-29",
-      "first_seen": "2026-11-28",
-      "added": [
-        "10.5k",
-        "14.9k",
-        "6.9k"
-      ],
-      "removed": [
-        "10.4k",
-        "14.8k",
-        "6.8k"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "pixverse",
@@ -194,20 +213,6 @@
       "checked_then": "2026-08-17"
     },
     {
-      "slug": "framer",
-      "url": "https://framer.com/pricing",
-      "confirmed": "2026-11-26",
-      "first_seen": "2026-11-25",
-      "added": [
-        "5gb"
-      ],
-      "removed": [
-        "1gb",
-        "22m"
-      ],
-      "checked_then": "2026-08-06"
-    },
-    {
       "slug": "continue",
       "url": "https://github.com/continuedev/continue",
       "confirmed": "2026-11-26",
@@ -219,41 +224,6 @@
         "36.5k"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "elevenlabs",
-      "url": "https://elevenlabs.io/pricing",
-      "confirmed": "2026-11-26",
-      "first_seen": "2026-11-25",
-      "added": [
-        "$1,",
-        "$17",
-        "$18",
-        "$18.33,",
-        "$18.33/mo",
-        "$2",
-        "$2,990",
-        "$21",
-        "$220",
-        "$23",
-        "$24",
-        "$249.17,"
-      ],
-      "removed": [
-        "$18.33",
-        "$249.17",
-        "$5",
-        "$82.50",
-        "100minutes",
-        "10minutes",
-        "10months",
-        "11,000minutes",
-        "11minutes",
-        "12,500seconds",
-        "121,000credits",
-        "152minutes"
-      ],
-      "checked_then": "2026-08-02"
     },
     {
       "slug": "notion-ai",
