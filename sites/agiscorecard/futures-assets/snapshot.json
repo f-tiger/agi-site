@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-11-29T11:01:30Z",
+  "checkedAt": "2026-11-30T12:23:18Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-11-29T11:01:30Z",
-      "lastSuccessAt": "2026-11-29T11:01:30Z",
+      "checkedAt": "2026-11-30T12:23:18Z",
+      "lastSuccessAt": "2026-11-30T12:23:18Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-11-29T11:01:30Z",
-      "lastSuccessAt": "2026-11-29T11:01:30Z",
+      "checkedAt": "2026-11-30T12:23:18Z",
+      "lastSuccessAt": "2026-11-30T12:23:18Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-11-29T11:01:30Z",
-      "lastSuccessAt": "2026-11-29T11:01:30Z",
+      "checkedAt": "2026-11-30T12:23:18Z",
+      "lastSuccessAt": "2026-11-30T12:23:18Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-11-29T11:01:30Z",
+      "checkedAt": "2026-11-30T12:23:18Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,23 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-11-29T11:01:30Z",
-      "lastSuccessAt": "2026-11-29T11:01:30Z",
+      "checkedAt": "2026-11-30T12:23:18Z",
+      "lastSuccessAt": "2026-11-30T12:23:18Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "e724fb2f2e5608d5b58967bd",
+      "company": "Meta",
+      "title": "‘KING’ Shah Rukh Khan at House of Instagram: Storytelling Lessons, Creative Risk-taking, and a New Song Release",
+      "url": "https://about.fb.com/news/2026/11/king-shah-rukh-khan-at-house-of-instagram-storytelling-lessons-creative-risk-taking-and-a-new-song-release",
+      "publishedAt": "2026-11-30T06:28:34Z",
+      "discoveredAt": "2026-11-30T12:23:18Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "377a39e4303ca77c2f70661d",
       "company": "Meta",
