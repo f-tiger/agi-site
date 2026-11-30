@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-29",
+ "fetched": "2026-11-30",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -200,76 +200,101 @@
    "fetched": "2026-11-29"
   },
   "akku staubsauger": {
-   "auto": [
-    "akku staubsauger",
-    "akku staubsauger test",
-    "akku staubsauger testsieger",
-    "akku staubsauger test 2026",
-    "akku staubsauger black friday",
-    "akku staubsauger bosch",
-    "akku staubsauger mit wischfunktion",
-    "akku staubsauger stiftung warentest",
-    "akku staubsauger dyson",
-    "akku staubsauger shark"
+   "rising": [
+    {
+     "q": "cleanmaxx akku zyklon staubsauger 30427",
+     "v": 10450
+    },
+    {
+     "q": "dripl akku staubsauger",
+     "v": 1100
+    },
+    {
+     "q": "black friday akku staubsauger",
+     "v": 1050
+    },
+    {
+     "q": "vekto v18 akkusauger",
+     "v": 300
+    },
+    {
+     "q": "levoit akku staubsauger lvac 200 max",
+     "v": 170
+    },
+    {
+     "q": "shark powerdetect clean & empty",
+     "v": 170
+    },
+    {
+     "q": "dreame z30",
+     "v": 150
+    },
+    {
+     "q": "bosch akku-staubsauger unlimited 7",
+     "v": 150
+    },
+    {
+     "q": "akku staubsauger mit licht",
+     "v": 120
+    },
+    {
+     "q": "dyson v16",
+     "v": 110
+    }
    ],
-   "new_vocabulary": [
-    "akku staubsauger test 2026",
-    "akku staubsauger black friday"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-11-29T13:45:14.732943+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-11-29"
+   "source": "related-queries",
+   "fetched": "2026-11-30",
+   "polluted": false,
+   "last_attempt_at": "2026-11-30T15:57:59.736054+00:00",
+   "last_attempt_status": "ok"
   },
   "matratze": {
    "rising": [
+    {
+     "q": "beco maxima plus",
+     "v": 250
+    },
     {
      "q": "emma flip matratze",
      "v": 140
     },
     {
-     "q": "beco maxima plus",
-     "v": 140
+     "q": "bett 120x200 mit matratze und lattenrost",
+     "v": 100
     },
     {
      "q": "betten 180x200 mit matratze und lattenrost",
-     "v": 120
+     "v": 100
     },
     {
-     "q": "emma original pro matratze",
+     "q": "lattenrost 120x200",
+     "v": 100
+    },
+    {
+     "q": "schlafsofa mit bettkasten",
      "v": 90
     },
     {
-     "q": "bett 120x200 mit matratze und lattenrost",
-     "v": 90
-    },
-    {
-     "q": "tempur matratze 180x200",
-     "v": 80
-    },
-    {
-     "q": "boxspringbett 140x200 mit matratze und topper",
-     "v": 80
-    },
-    {
-     "q": "encasing matratze",
+     "q": "beco matratzen",
      "v": 70
     },
     {
-     "q": "emma one matratze 180x200",
-     "v": 70
+     "q": "schlafcouch mit matratze",
+     "v": 60
     },
     {
-     "q": "emma original matratze",
-     "v": 70
+     "q": "bett1 de",
+     "v": 60
+    },
+    {
+     "q": "emma matratze erfahrungen",
+     "v": 60
     }
    ],
    "source": "related-queries",
-   "fetched": "2026-11-22",
+   "fetched": "2026-11-30",
    "polluted": false,
-   "last_attempt_at": "2026-11-22T12:46:04.205842+00:00",
+   "last_attempt_at": "2026-11-30T15:59:01.244882+00:00",
    "last_attempt_status": "ok"
   },
   "saugwischer": {
