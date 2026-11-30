@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-29",
- "radar_fetched": "2026-11-29",
+ "generated": "2026-11-30",
+ "radar_fetched": "2026-11-30",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,10 +13,10 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 7,
+  "candidates": 6,
   "demand_confirmed": 0,
   "recurring": 0,
-  "scout": 7,
+  "scout": 6,
   "supplied": 0
  },
  "opportunities": [
@@ -30,7 +30,7 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.79,
+   "score": 3.21,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -45,7 +45,22 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.69,
+   "score": 2.73,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "converter from 3d movie to normal movie",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "softwarerecs",
+   "days_seen": [
+    "2026-11-27"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.07,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -66,21 +81,6 @@
    "fleet_pages": []
   },
   {
-   "theme": "converter from 3d movie to normal movie",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "softwarerecs",
-   "days_seen": [
-    "2026-11-27"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.05,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
    "theme": "how do i give my hermes agents permanent memory institutional knowledge and inte",
    "site": "",
    "kind": "request-board",
@@ -91,21 +91,6 @@
    "state": "scout",
    "supplied": false,
    "score": 2.05,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "how to make three js support real time path tracing",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-11-22"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.02,
    "demand": [],
    "supply": [],
    "fleet_pages": []
