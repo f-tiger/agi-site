@@ -296,17 +296,18 @@ test('export quote accepts only the localized tool and fixed outcome names',()=>
 });
 
 test('TradeTwin exporter workbench keeps own vs demo actions separate on exact source.agiscorecard.com routes without customer data',()=>{
- const actions=['scan_own','scan_demo','pack_own','pack_demo','export_own','export_demo','pilot_intent'];
- for(const [path,ed] of [['/tradetwin','en'],['/zh/tradetwin','zh']]){
+ const actions=['scan_own','scan_demo','autofill_own','pack_own','pack_demo','export_own','export_demo','batch_free_own','batch_free_demo','batch_paid_own','checkout_open','pilot_intent','playbook_copy'];
+ const routes=[['/tradetwin','en'],['/zh/tradetwin','zh'],['/tradetwin/cnc-enclosures','en'],['/zh/tradetwin/custom-packaging','zh'],['/tradetwin/electronics-assemblies','en']];
+ for(const [path,ed] of routes){
   for(const action of actions){
    const name='tradetwin_'+action;
    assert.deepEqual(businessEvent('source.agiscorecard.com',path,{name}),{name,tool_id:'tradetwin',site_edition:ed,repeat:true});
-   for(const field of ['url','sku','fob','email','html','product','hts'])assert.equal(businessEvent('source.agiscorecard.com',path,{name,[field]:'PRIVATE'}),null);
+   for(const field of ['url','sku','fob','email','html','product','hts','csv','token'])assert.equal(businessEvent('source.agiscorecard.com',path,{name,[field]:'PRIVATE'}),null);
    assert.equal(businessEvent('source.agiscorecard.com',path+'?url=https://secret.example',{name}),null);
   }
   for(const bad of ['tradetwin_purchase','tradetwin_revenue','tradetwin_paid'])assert.equal(businessEvent('source.agiscorecard.com',path,{name:bad}),null);
  }
- for(const badPath of ['/','/landed-cost','/auth/account','/packs-thanks','/embed/tradetwin-widget.js','/tradetwin.html','/de/tradetwin'])
+ for(const badPath of ['/','/landed-cost','/auth/account','/packs-thanks','/delivery/tradetwin-pack','/embed/tradetwin-widget.js','/tradetwin.html','/tradetwin/unknown-slug','/de/tradetwin'])
   assert.equal(businessEvent('source.agiscorecard.com',badPath,{name:'tradetwin_scan_own'}),null);
  for(const badHost of ['agiscorecard.com','baipiaoji.com','evil.source.agiscorecard.com'])
   assert.equal(businessEvent(badHost,'/tradetwin',{name:'tradetwin_scan_own'}),null);

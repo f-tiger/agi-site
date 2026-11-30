@@ -92,4 +92,24 @@ class MarketingQueueTests(unittest.TestCase):
   expected=compile_plan({**catalog,'campaigns':old},{},'2026-10-11')['campaigns']
   actual=[c for c in compile_plan(catalog,{},'2026-10-11')['campaigns'] if c['id'] in {x['id'] for x in old}]
   self.assertEqual(expected,actual)
+ def test_tradetwin_entries_isolate_checkout_and_retain_campaign_fields(self):
+  root=pathlib.Path(__file__).resolve().parents[2]
+  catalog=json.loads((root/'data/marketing/campaigns.json').read_text())
+  # Even when BPJ checkout is live, buysomething paid pass must stay blocked until buysomething's own status is live.
+  bpj_only={'ok':True,'selling':True,'mode':'live'}
+  plan=compile_plan(catalog,bpj_only,'2026-11-30')
+  by_id={r['id']:r for r in plan['campaigns']}
+  self.assertEqual(by_id['tradetwin-audit-zh']['state'],'draft_ready')
+  self.assertEqual(by_id['tradetwin-audit-en']['state'],'draft_ready')
+  self.assertEqual(by_id['tradetwin-batch50-pass']['state'],'blocked')
+  self.assertEqual(by_id['tradetwin-batch50-pass']['blockers'],['live_checkout_not_ready'])
+  # Once buysomething reports live checkout, tradetwin-batch50-pass becomes draft_ready automatically.
+  both_live={'ok':True,'selling':True,'mode':'live','sites':{'buysomething':{'ok':True,'selling':True,'mode':'live'}}}
+  plan_live=compile_plan(catalog,both_live,'2026-11-30')
+  by_id_live={r['id']:r for r in plan_live['campaigns']}
+  self.assertEqual(by_id_live['tradetwin-batch50-pass']['state'],'draft_ready')
+  for cid in ['tradetwin-audit-zh','tradetwin-audit-en','tradetwin-batch50-pass']:
+   script="import {campaignFields} from './tools/fleet-analytics/campaign.mjs'; console.log(JSON.stringify(campaignFields(new URL(process.argv[1]).search)));"
+   parsed=json.loads(subprocess.check_output(['node','--input-type=module','-e',script,by_id_live[cid]['url']],cwd=root,text=True))
+   self.assertEqual(parsed,{'campaign_source':'owned','campaign_medium':'owned','campaign_name':cid})
 if __name__=='__main__':unittest.main()

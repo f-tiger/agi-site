@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>TradeTwin 50-SKU Batch Pass — Private Delivery Receipt</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/tradetwin"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em> · TradeTwin</span></a>
+      <nav class="main-nav" aria-label="Return">
+        <a href="/tradetwin">Back to English Workbench</a>
+        <a href="/zh/tradetwin" lang="zh-CN">返回中文工作台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tt-section">
+    <div class="container">
+      <div class="tt-panel" style="max-width:760px;margin:0 auto">
+        <p class="tt-step-tag">Private Order Delivery · Zero Analytics</p>
+        <h1 style="font-size:1.75rem;margin-bottom:10px">TradeTwin 50-SKU Batch Compiler Pass</h1>
+        <p id="claimStatus" style="color:var(--text-dim);margin-bottom:16px">Checking verified payment receipt...</p>
+
+        <div id="tokenBox" hidden style="padding:16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:16px">
+          <div style="font-size:0.8rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:6px">Your 50-SKU Batch Unlock Token (Save a Copy)</div>
+          <code id="claimedToken" style="display:block;word-break:break-all;font-size:0.9rem;color:var(--green);margin-bottom:12px"></code>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button id="copyTokenBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Copy Token &amp; Save to This Browser</button>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/tradetwin#batch">Open 50-SKU Batch Compiler (EN)</a>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/zh/tradetwin#batch" lang="zh-CN">打开 50-SKU 批量编译器 (中文)</a>
+          </div>
+        </div>
+
+        <p style="font-size:0.82rem;color:var(--text-dim)">
+          Privacy guarantee: This receipt page runs with <code>noindex, nofollow</code>, <code>Cache-Control: private, no-store</code>, and zero Google Analytics or page-view beacons. Your session parameter is stripped from the address bar immediately.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    var params = new URLSearchParams(location.search);
+    var session = (params.get("session_id") || params.get("checkout_id") || params.get("session") || "").replace(/[^A-Za-z0-9_-]/g, "");
+    if (location.search) {
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }
+    var statusEl = document.getElementById("claimStatus");
+    var tokenBox = document.getElementById("tokenBox");
+    var tokenEl = document.getElementById("claimedToken");
+    var copyBtn = document.getElementById("copyTokenBtn");
+
+    if (!session) {
+      statusEl.textContent = "No checkout session parameter provided. Return to /tradetwin#batch to paste an existing Batch Token or use the free 3-SKU compiler.";
+      return;
+    }
+
+    var attempts = 0;
+    function poll() {
+      attempts++;
+      fetch("/api/tradetwin/claim?session=" + encodeURIComponent(session), { cache: "no-store" })
+        .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+        .then(function (res) {
+          if (res.status === 200 && res.body && res.body.ok && res.body.token) {
+            statusEl.textContent = "Payment verified! Your 50-SKU Batch Compiler Token is active below.";
+            tokenEl.textContent = res.body.token;
+            tokenBox.hidden = false;
+            try { localStorage.setItem("tradetwin_batch_token", res.body.token); } catch (e) {}
+            return;
+          }
+          if (res.status === 404 && attempts < 6) {
+            statusEl.textContent = "Waiting for payment webhook confirmation (attempt " + attempts + "/6)...";
+            setTimeout(poll, 2500);
+            return;
+          }
+          statusEl.textContent = res.body && res.body.code === "not_configured"
+            ? "Online checkout token issuer is not configured on this Worker yet."
+            : "Receipt not yet confirmed (code: " + ((res.body && res.body.code) || res.status) + "). Refresh in a few seconds if you just completed payment.";
+        })
+        .catch(function () {
+          statusEl.textContent = "Network error while checking receipt.";
+        });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var t = tokenEl.textContent || "";
+        if (navigator.clipboard && t) navigator.clipboard.writeText(t);
+        try { if (t) localStorage.setItem("tradetwin_batch_token", t); } catch (e) {}
+        copyBtn.textContent = "Copied & Saved!";
+      });
+    }
+
+    poll();
+  })();
+  </script>
+</body>
+</html>

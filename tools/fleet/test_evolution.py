@@ -380,6 +380,41 @@ def test_bpj_trade_signup_sources_combine_only_with_complete_coverage() -> None:
     assert "direct Workbench signup flow" in direct_only["next_action"]
 
 
+def test_tradetwin_growth_stages_and_unknown_handling() -> None:
+    today = dt.date(2026, 11, 30)
+    now = utc_noon(today)
+    # Missing or legacy snapshot without tradetwin_funnel_28d stays unknown, never zero.
+    assert evolution.tradetwin_growth(None, today, now)["funnel_28d"] is None
+    legacy = {"generated": "2026-11-30T11:30:00Z", "sites": [{"site": "buysomething", "money": {"days": 28, "calc_use_28d": 10}}]}
+    assert evolution.tradetwin_growth(legacy, today, now)["orders"] is None
+
+    # Active exporter batch/export demand while checkout is closed queues secret activation.
+    closed_snap = {
+        "generated": "2026-11-30T11:30:00Z",
+        "sites": [{
+            "site": "buysomething",
+            "money": {
+                "days": 28,
+                "tradetwin_checkout_ready": False,
+                "tradetwin_funnel_28d": {"scan_own": 6, "export_own": 3, "batch_free_own": 2, "pilot_intent": 1},
+                "tradetwin_orders_by_state": {"paid": 0, "refunded": 0},
+            },
+        }],
+    }
+    res_closed = evolution.tradetwin_growth(closed_snap, today, now)
+    assert res_closed["checkout_ready"] is False
+    assert res_closed["orders"] == {"paid": 0, "refunded": 0}
+    assert "TRADETWIN_PAYMENT_LINK" in res_closed["next_action"]
+
+    # Settled $39 Batch Pass advances stage toward repeat batch & Pro Cloud onboarding.
+    paid_snap = json.loads(json.dumps(closed_snap))
+    paid_snap["sites"][0]["money"]["tradetwin_checkout_ready"] = True
+    paid_snap["sites"][0]["money"]["tradetwin_orders_by_state"] = {"paid": 2, "refunded": 0}
+    res_paid = evolution.tradetwin_growth(paid_snap, today, now)
+    assert res_paid["checkout_ready"] is True
+    assert "First-dollar $39 Batch Pass verified" in res_paid["next_action"]
+
+
 if __name__ == "__main__":
     test_missing_is_unknown()
     test_action_is_bounded_and_redacted()
@@ -397,4 +432,5 @@ if __name__ == "__main__":
     test_bpj_trade_quote_measures_only_the_known_source_and_current_window()
     test_bpj_trade_quote_workbench_use_checks_subsets_and_guides_retention()
     test_bpj_trade_signup_sources_combine_only_with_complete_coverage()
+    test_tradetwin_growth_stages_and_unknown_handling()
     print("evolution invariants: ok")

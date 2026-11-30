@@ -599,11 +599,166 @@ header.site-header .main-nav a.active-nav {
   color: var(--text-dim);
 }
 
+/* Step 1 -> Step 2 Auto-Fill & Audit Handoff Bar */
+.tt-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(62, 207, 142, 0.07);
+  border: 1px solid rgba(62, 207, 142, 0.28);
+}
+
+.tt-report-actions-hint {
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  margin-right: auto;
+}
+
+/* Step 3 Multi-SKU Batch Compiler */
+.tt-batch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.tt-batch-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.tt-batch-status strong {
+  color: var(--text);
+}
+
+.tt-unlock-callout {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 90, 60, 0.09);
+  border: 1px solid rgba(255, 90, 60, 0.36);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.tt-unlock-callout[hidden] {
+  display: none;
+}
+
+.tt-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.tt-file-label input[type="file"] {
+  display: none;
+}
+
+/* Industry Vertical Playbook Strip & Pages */
+.tt-playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.tt-playbook-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.16s ease, transform 0.14s ease;
+}
+
+.tt-playbook-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.tt-playbook-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.tt-playbook-card h3 {
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.tt-playbook-card p {
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.tt-playbook-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tt-playbook-article {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.tt-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-top: 12px;
+}
+
+.tt-spec-table th,
+.tt-spec-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tt-spec-table th {
+  width: 34%;
+  color: var(--text-dim);
+  font-weight: 600;
+  background: var(--bg-soft);
+}
+
 @media (max-width: 920px) {
   .tt-scan-bar {
     grid-template-columns: 1fr 1fr;
   }
-  .tt-workbench {
+  .tt-workbench,
+  .tt-batch-grid,
+  .tt-playbook-article {
     grid-template-columns: 1fr;
   }
 }

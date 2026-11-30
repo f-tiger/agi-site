@@ -491,6 +491,30 @@ export function analyzeExporterPage({
     },
   ];
 
+  // Extract candidate fields so user can 1-click Auto-Fill Step 2 Builder without retyping
+  let brandGuess = "";
+  if (finalUrl) {
+    try {
+      const hostParts = new URL(finalUrl).hostname.replace(/^www\./, "").split(".");
+      brandGuess = hostParts[0].replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    } catch {}
+  }
+  if (!brandGuess && title.includes("|")) brandGuess = title.split("|").pop().trim().slice(0, 60);
+  const skuMatch = /\b(?:SKU|Model|Part\s*No\.?|Item\s*No\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9._-]{2,28})/i.exec(text);
+  const matMatch = /\b(6061(?:-T6)?\s*Aluminum|SUS\s*304|SS\s*316|1200\s*gsm[^.,;]{0,25}|PA66[^.,;]{0,20}|ABS(?:\+PC)?|Silicone)/i.exec(text);
+  const tolMatch = /((?:±|\+\/-)\s*0\.\d+\s*mm(?:\s*,\s*IP[56]\dK?)?|\bIP[6]\dK?\b)/i.exec(text);
+  const moqMatch = /\bMOQ\s*[:=-]?\s*(\d{1,6})\b/i.exec(text);
+  const candidateSpec = {
+    brand: brandGuess || "OEM Factory",
+    sku: skuMatch ? skuMatch[1] : "OEM-SKU-01",
+    productName: (h1 || productHint || title.split("|")[0] || "Custom Industrial Component").trim().slice(0, 110),
+    pageUrl: finalUrl || "https://your-factory.com/products/oem-sku-01",
+    material: matMatch ? matMatch[1].trim() : "",
+    tolerance: tolMatch ? tolMatch[1].trim() : "",
+    certs: certsFound.length ? certsFound.join(", ") : "",
+    moq1: moqMatch ? Math.max(1, Number(moqMatch[1])) : 100,
+  };
+
   return {
     ok: true,
     fetchStatus: "ok",
@@ -506,6 +530,7 @@ export function analyzeExporterPage({
       certsFound,
       unitsFound,
     },
+    candidateSpec,
     checks,
     verificationPrompts: buildBuyerVerificationPrompts({ title, h1, productHint, marketHint }),
   };
@@ -817,3 +842,179 @@ ${tiers.map((t) => `- **MOQ >= ${t.minQty} units**: $${t.fobLow.toFixed(2)} – 
     jsonLdObj,
   };
 }
+
+function splitCsvLine(line, delimiter) {
+  const out = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+export function parseBatchSkuCsv(rawText) {
+  const text = String(rawText || "").replace(/^\uFEFF/, "").trim();
+  if (!text) return [];
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length < 2) return [];
+  const delimiter = lines[0].includes("\t") && !lines[0].includes(",") ? "\t" : ",";
+  const headers = splitCsvLine(lines[0], delimiter).map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""));
+  const rows = [];
+  for (let r = 1; r < lines.length && rows.length < 60; r++) {
+    const cols = splitCsvLine(lines[r], delimiter);
+    if (cols.every((c) => !c)) continue;
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
+    rows.push(obj);
+  }
+  return rows;
+}
+
+export const FREE_BATCH_SKU_LIMIT = 3;
+export const PAID_BATCH_SKU_LIMIT = 50;
+
+export function compileBatchSpecHub(csvText, opts = {}) {
+  const rows = parseBatchSkuCsv(csvText);
+  if (!rows.length) {
+    return { ok: false, code: "empty_csv", message: "Paste or upload a CSV with a header row and at least 1 SKU row." };
+  }
+  const unlocked = opts.unlocked === true;
+  const compileFreeSliceOnly = opts.compileFreeSliceOnly === true;
+  if (rows.length > FREE_BATCH_SKU_LIMIT && !unlocked && !compileFreeSliceOnly) {
+    return {
+      ok: false,
+      code: "batch_unlock_required",
+      rowCount: rows.length,
+      freeLimit: FREE_BATCH_SKU_LIMIT,
+      paidLimit: PAID_BATCH_SKU_LIMIT,
+      message: `CSV contains ${rows.length} SKUs. Free self-serve compiles up to ${FREE_BATCH_SKU_LIMIT} SKUs per batch; unlock up to ${PAID_BATCH_SKU_LIMIT} SKUs with a TradeTwin 50-SKU Batch Pass ($39 one-time).`,
+    };
+  }
+
+  const maxAllowed = unlocked ? PAID_BATCH_SKU_LIMIT : FREE_BATCH_SKU_LIMIT;
+  const selected = rows.slice(0, maxAllowed);
+  const brandDefault = String(opts.brandDefault || selected[0].brand || "OEM Factory").trim().slice(0, 80);
+  const rfqEmailDefault = String(opts.rfqEmailDefault || selected[0].rfq_email || "sales@example-exporter.com").trim().slice(0, 120);
+  const domainOrigin = (() => {
+    try { return new URL(selected[0].page_url || "https://example-exporter.com").origin; } catch { return "https://example-exporter.com"; }
+  })();
+
+  const packs = selected.map((row, i) => {
+    const sku = (row.sku || row.model || `SKU-${String(i + 1).padStart(2, "0")}`).slice(0, 60);
+    const moq1 = Math.max(1, Number(row.moq_1 || row.moq || 100) || 100);
+    const lo1 = Math.max(0.01, Number(row.fob_1_low || row.fob_low || 5.0) || 5.0);
+    const hi1 = Math.max(lo1, Number(row.fob_1_high || row.fob_high || round2(lo1 * 1.12)) || round2(lo1 * 1.12));
+    const tiers = [
+      { minQty: moq1, fobLow: lo1, fobHigh: hi1 },
+      { minQty: moq1 * 5, fobLow: round2(lo1 * 0.88), fobHigh: round2(hi1 * 0.88) },
+      { minQty: moq1 * 20, fobLow: round2(lo1 * 0.78), fobHigh: round2(hi1 * 0.78) },
+    ];
+    return generateAgentSpecPack({
+      brand: row.brand || brandDefault,
+      sku,
+      productName: row.product_name || row.name || row.title || `OEM Industrial Part ${sku}`,
+      pageUrl: row.page_url || `${domainOrigin}/products/${sku.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}`,
+      material: row.material || "Industrial Grade",
+      tolerance: row.tolerance || "Standard OEM Tolerance",
+      certs: row.certs || row.certifications || "ISO 9001:2015, RoHS",
+      leadTimeDays: row.lead_time || "15–20 business days",
+      tiers,
+      pcsPerCarton: Number(row.pcs_per_carton || 24) || 24,
+      cartonLcm: Number(row.carton_l_cm || 48) || 48,
+      cartonWcm: Number(row.carton_w_cm || 36) || 36,
+      cartonHcm: Number(row.carton_h_cm || 32) || 32,
+      cartonGwKg: Number(row.carton_gw_kg || 13) || 13,
+      htsHint: row.hts_hint || "Confirm on hts.usitc.gov",
+      htsBasePct: Number.isFinite(Number(row.hts_base_pct)) && row.hts_base_pct !== "" ? Number(row.hts_base_pct) : 2.5,
+      s301Pct: Number.isFinite(Number(row.s301_pct)) && row.s301_pct !== "" ? Number(row.s301_pct) : 25,
+      s232Pct: Number.isFinite(Number(row.s232_pct)) && row.s232_pct !== "" ? Number(row.s232_pct) : 0,
+      euDutyPct: Number.isFinite(Number(row.eu_duty_pct)) && row.eu_duty_pct !== "" ? Number(row.eu_duty_pct) : 3.7,
+      sampleUsd: Number(row.sample_usd || 45) || 45,
+      sampleDays: row.sample_days || "5–7 days",
+      rfqEmail: row.rfq_email || rfqEmailDefault,
+    });
+  });
+
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${brandDefault} — Verified B2B Engineering & Landed-Cost Catalog`,
+    numberOfItems: packs.length,
+    itemListElement: packs.map((p, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: p.jsonLdObj,
+    })),
+  };
+  const safeItemListLd = JSON.stringify(itemListLd, null, 2).replace(/<\//g, "<\\/");
+
+  const llmsTxt =
+`# ${brandDefault} — B2B OEM Specification & Landed-Cost Index
+
+> Machine-readable factory catalog (${packs.length} verified SKUs). Every SKU below publishes dimensional/material specs, text-verifiable compliance standards, Indicative FOB MOQ guardrails, master carton CBM, and non-binding 2026 US/EU tariff calculator inputs (post-2026-02-20 IEEPA ruling; $800 de minimis suspended indefinitely 2026-06-24). Formal 24h PI contact: ${rfqEmailDefault}
+
+${packs.map((p) => {
+  const c = p.widgetConfig;
+  const t0 = c.tiers[0];
+  return `- [${c.productName} (${c.sku})](${p.jsonLdObj.url}): Material ${ p.jsonLdObj.material } · MOQ >=${t0.minQty} pcs ($${t0.fobLow.toFixed(2)}–$${t0.fobHigh.toFixed(2)} FOB) · Carton ${c.pcsPerCarton} pcs (${round3((c.cartonLcm * c.cartonWcm * c.cartonHcm) / 1000000)} CBM, ${c.cartonGwKg} kg G.W.) · Sample $${c.sampleUsd}`;
+}).join("\n")}
+`;
+
+  const specsCatalogMd = packs.map((p) => p.specsMarkdown).join("\n---\n\n");
+
+  const specsHubHtml =
+`<!-- TradeTwin Multi-SKU Verified B2B Spec Hub (${packs.length} SKUs) -->
+<div class="tradetwin-spec-hub">
+${packs.map((p) => `${p.htmlSpecBlock}\n<div class="tradetwin-landed-widget" data-tradetwin-config="${escHtml(JSON.stringify(p.widgetConfig))}"></div>`).join("\n\n")}
+</div>
+<script type="application/ld+json">
+${safeItemListLd}
+</script>
+<script src="https://source.agiscorecard.com/embed/tradetwin-widget.js" async></script>`;
+
+  return {
+    ok: true,
+    compiledCount: packs.length,
+    totalInputRows: rows.length,
+    truncatedToFreeTier: rows.length > packs.length && !unlocked,
+    llmsTxt,
+    specsCatalogMd,
+    specsHubHtml,
+  };
+}
+
+export function buildAuditRemediationMarkdown(report = {}) {
+  const target = report.finalUrl || "HTML Snapshot Audit";
+  const lines = [
+    `# TradeTwin AI — B2B Website AI-Sourcing & Conversion Audit Handoff`,
+    ``,
+    `- **Target Audited**: ${target}`,
+    `- **Overall Readiness Score**: **${report.overallScore ?? 0}/100** (${report.grade || "Audit"})`,
+    `- **Audit Date**: 2026-11-30`,
+    `- **Workbench**: https://source.agiscorecard.com/tradetwin`,
+    ``,
+    `## 1. Six-Gate Engineering Breakdown`,
+    ...(report.checks || []).map((c) => `- **[${String(c.status || "").toUpperCase()} · ${c.score}/${c.maxScore}] ${c.title}**\n  - Evidence: ${c.evidence}\n  - Developer Fix: ${c.fix}`),
+    ``,
+    `## 2. Live Buyer-Intent Prompts for Multi-Session (n=3–5) Verification`,
+    ...(report.verificationPrompts || []).map((p, idx) => `${idx + 1}. **[${p.engine}]** \`${p.prompt}\``),
+    ``,
+  ];
+  return lines.join("\n");
+}
+

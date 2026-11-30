@@ -300,6 +300,65 @@ def trade_quote_growth(reach: Any, today: dt.date) -> dict[str, Any]:
     }
 
 
+TRADETWIN_FUNNEL_FIELDS = (
+    "scan_own", "autofill_own", "pack_own", "export_own",
+    "batch_free_own", "batch_paid_own", "checkout_open", "pilot_intent",
+)
+
+
+def tradetwin_growth(money_snapshot: Any, today: dt.date, now: dt.datetime) -> dict[str, Any]:
+    """Evaluate SourceRadar TradeTwin B2B funnel from fleet-money without inventing zeros."""
+    generated = money_snapshot.get("generated") if isinstance(money_snapshot, dict) else None
+    age = age_days(generated, today)
+    sites = money_snapshot.get("sites") if isinstance(money_snapshot, dict) else None
+    row = next((s for s in (sites or []) if isinstance(s, dict) and s.get("site") == "buysomething"), None)
+    money = row.get("money") if isinstance(row, dict) and isinstance(row.get("money"), dict) else None
+
+    if age is None or age > 2 or money is None or not isinstance(money.get("tradetwin_funnel_28d"), dict):
+        return {
+            "source": "data/fleet-money.json (buysomething /api/pulse)",
+            "snapshot_generated": generated,
+            "checkout_ready": None,
+            "funnel_28d": None,
+            "orders": None,
+            "next_action": "Await fresh buysomething /api/pulse TradeTwin funnel readout before evaluating conversion stages.",
+        }
+
+    raw_funnel = money["tradetwin_funnel_28d"]
+    funnel = {k: (member_count(raw_funnel.get(k)) or 0) for k in TRADETWIN_FUNNEL_FIELDS}
+    raw_orders = money.get("tradetwin_orders_by_state")
+    orders = None
+    if isinstance(raw_orders, dict) and member_count(raw_orders.get("paid")) is not None and member_count(raw_orders.get("refunded")) is not None:
+        orders = {"paid": raw_orders["paid"], "refunded": raw_orders["refunded"]}
+
+    checkout_ready: bool | None = None
+    if readiness_snapshot_current(generated, today, now) and type(money.get("tradetwin_checkout_ready")) is bool:
+        checkout_ready = money["tradetwin_checkout_ready"]
+
+    paid_n = orders["paid"] if orders else None
+    if paid_n is not None and paid_n > 0:
+        next_action = "First-dollar $39 Batch Pass verified; measure repeat 50-SKU batch usage and onboard pilot queue accounts toward Pro Cloud ($149/mo | ¥6,800/yr)."
+    elif (funnel["batch_free_own"] > 0 or funnel["export_own"] >= 5 or funnel["pilot_intent"] > 0) and checkout_ready is False:
+        next_action = "Own-spec or CSV batch completions observed while checkout is closed; configure TRADETWIN_PAYMENT_LINK + webhook/token secrets to open $39 50-SKU Batch Pass."
+    elif checkout_ready is True and funnel["checkout_open"] == 0:
+        next_action = "Live checkout is active with zero checkout clicks; verify Step 3 (>3 SKU CSV) unlock prompt and run bounded exporter acquisition."
+    elif funnel["scan_own"] == 0:
+        next_action = "Bring qualified B2B exporters via vertical playbooks and owned channels to complete first own-URL audits on /tradetwin and /zh/tradetwin."
+    elif funnel["export_own"] == 0 and funnel["batch_free_own"] == 0:
+        next_action = "Own-URL scans observed without spec exports; inspect Step 1 -> Step 2 1-click auto-fill handoff."
+    else:
+        next_action = "Continue daily measurement toward 10 own-spec/CSV exports and first settled $39 50-SKU Batch Pass order."
+
+    return {
+        "source": "data/fleet-money.json (buysomething /api/pulse)",
+        "snapshot_generated": generated,
+        "checkout_ready": checkout_ready,
+        "funnel_28d": funnel,
+        "orders": orders,
+        "next_action": next_action,
+    }
+
+
 def public_readiness(member: Any) -> bool | None:
     public = member.get("public") if isinstance(member, dict) else None
     if not isinstance(public, dict) or public.get("ok") is not True or type(public.get("ready")) is not bool:
@@ -494,6 +553,7 @@ def build(today: dt.date, now: dt.datetime | None = None, *,
         "site_manifests": {site: {"path": f"{site_dir}/data/fleet-evolution.json", "action_count": len(manifests[site]["actions"])} for site, site_dir in SITE_DIRS.items()},
         "growth_policy": policy,
         "bpj_trade_quote_growth": trade_quote_growth(bpj_reach, today),
+        "tradetwin_growth": tradetwin_growth(read_json(DATA / "fleet-money.json"), today, now),
         "readiness_note": "A recent aggregate is an observation, not a live payment guarantee. Recheck checkout before selling.",
         "rules": {
             "no_editorial_autowrite": True,
@@ -507,6 +567,22 @@ def build(today: dt.date, now: dt.datetime | None = None, *,
     markdown = render_markdown(latest)
     site_text = {site: f"{json.dumps(manifests[site], ensure_ascii=False, indent=2)}\n" for site in manifests}
     return {"latest": latest, "markdown": markdown, "manifests": manifests}, site_text
+
+
+def render_tradetwin_growth(report: dict[str, Any]) -> list[str]:
+    f = report.get("funnel_28d") or {}
+    o = report.get("orders") or {}
+    ready = report.get("checkout_ready")
+    ready_str = "live" if ready is True else ("closed" if ready is False else "unknown")
+    return [
+        "", "## TradeTwin B2B growth (SourceRadar)", "",
+        f"- Checkout status (4h live window): {ready_str} · Settled 50-SKU Pass orders: {o.get('paid', 'unknown')} (refunded: {o.get('refunded', 'unknown')}).",
+        f"- 28-day own-input funnel: URL audits {f.get('scan_own', 'unknown')}, Step 2 autofills {f.get('autofill_own', 'unknown')}, "
+        f"spec exports {f.get('export_own', 'unknown')}, free CSV batches {f.get('batch_free_own', 'unknown')}, "
+        f"paid CSV batches {f.get('batch_paid_own', 'unknown')}, checkout opens {f.get('checkout_open', 'unknown')}, "
+        f"pilot queue signups {f.get('pilot_intent', 'unknown')}.",
+        f"- Next action: {report['next_action']}",
+    ]
 
 
 def render_trade_quote_growth(report: dict[str, Any]) -> list[str]:
@@ -570,6 +646,8 @@ def render_markdown(latest: dict[str, Any]) -> str:
         lines.append("| — | — | no measured action | observe | no evidence above thresholds |")
     if trade_quote := latest.get("bpj_trade_quote_growth"):
         lines += render_trade_quote_growth(trade_quote)
+    if tt_growth := latest.get("tradetwin_growth"):
+        lines += render_tradetwin_growth(tt_growth)
     lines += ["", "## Input freshness", "", "| Input | Date | Age (days) |", "|---|---|---:|"]
     for name, value in latest["input_dates"].items():
         lines.append(f"| {name} | {value or 'unknown'} | {latest['input_ages_days'].get(name) if latest['input_ages_days'].get(name) is not None else 'unknown'} |")

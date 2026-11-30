@@ -1,6 +1,6 @@
 # Product marketing context
 
-**Document version: v28** — **Last updated: 2026-11-13**. Draft from repository, owner statements and public sources; no invented customer interviews. Read `docs/commercial-skills-review-2026-09-18.md` before extending an experiment. Unknowns below are blockers to investment, not blanks to fill with assumptions.
+**Document version: v29** — **Last updated: 2026-11-30**. Draft from repository, owner statements and public sources; no invented customer interviews. Read `docs/commercial-skills-review-2026-09-18.md` before extending an experiment. Unknowns below are blockers to investment, not blanks to fill with assumptions.
 
 ## Business goal and proof
 
@@ -8,6 +8,13 @@ Owner's latest staged goals are USD 1,000, USD 5,000 and USD 10,000 in monthly r
 
 ## Current revenue directions — owner steering 2026-10-04
 
+### TradeTwin AI B2B exporter spec hub & landed-cost closer — owner steering 2026-11-30
+
+The owner (foreign-trade background, willing to run paid ads once payment rails open, currently zero payment rail configured) selected Direction 1 (`TradeTwin AI / 智采双擎`) on `source.agiscorecard.com` (`/tradetwin`, `/zh/tradetwin`, and three bilingual vertical playbooks `/tradetwin/{cnc-enclosures,custom-packaging,electronics-assemblies}`) to pursue a two-stage path: first-dollar self-serve conversion (`营收破单`) followed by recurring B2B SaaS scale (`规模化`). Read `sites/buysomething/docs/tradetwin-launch-2026-11-30.md` and `sites/buysomething/docs/TRADETWIN-OWNER-CHECKOUT-SETUP.md`.
+
+Intended buyer: Chinese OEM/ODM export factories (CNC/sheet metal, custom packaging, electronics/interconnects) operating independent storefronts (`外贸独立站`) who need overseas buyers and AI sourcing engines (`ChatGPT Search`, `Perplexity`, `Claude`) to read verifiable HTML engineering specs and compute 3-second US/EU landed unit cost without leaking factory floor prices. Free value: live 6-gate HTTP/robots.txt/JSON-LD readiness audit, 1-click audit-to-schema builder, standalone Shadow-DOM landed-cost widget (`/embed/tradetwin-widget.js`), and 1–3 SKU CSV/BOM batch `/llms.txt` compilation. First-dollar paid wedge: USD 39 one-time 50-SKU CSV/BOM Batch Compiler Pass (stateless HMAC token claimed at private `noindex` `/delivery/tradetwin-pack`). Scale hypothesis: USD 149/month (CNY 6,800/year) Pro Cloud multi-SKU auto-sync.
+
+Payment & evidence boundaries: `/api/tradetwin/status`, `/api/tradetwin/webhook` (dual Stripe + Creem HMAC), and `/api/tradetwin/claim` are deployed fail-closed (`configured: false`, HTTP 503 on claim/webhook) until the owner sets Cloudflare Worker Secrets. Verified revenue today is USD 0. Separate demo clicks, own-URL scans (`tradetwin_scan_own`), spec/CSV exports (`tradetwin_export_own`, `tradetwin_batch_free_own`), checkout opens (`tradetwin_checkout_open`), pilot queue signups (`tradetwin_pilot_intent`), and settled non-refunded orders (`tradetwin_orders_by_state.paid`). Never guess HS/HTS classifications or fabricate AI rankings; no live ad spend or unsolicited outreach is executed from the repository.
 
 ### ECO multi-category products and tools — owner correction 2026-11-13
 
@@ -297,3 +304,5 @@ Owned distribution: bilingual AI-tools hubs, search/agent-readable pages and the
 Version note v16: adds the owner-authorized AGI Tianya migration and its real free/paid boundaries; retains earlier product directions and historical evidence.
 
 Version note v17: adds the AGI AI futures simulator and its registration/revenue measurement boundaries, preserving the concurrent Tianya launch.
+
+Version note v29 (2026-11-30): adds TradeTwin AI (`source.agiscorecard.com/tradetwin` & `/zh/tradetwin`) B2B exporter AI-sourcing spec hub, 3 bilingual manufacturing playbooks, free 1–3 SKU vs USD 39 one-time 50-SKU CSV Batch Pass first-dollar wedge, and fail-closed Stripe/Creem checkout telemetry boundaries.

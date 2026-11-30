@@ -58,7 +58,7 @@ def exemption(relative, page):
         return 'redirect'
     if relative.startswith(('__ci/', '__probe/')) or relative in {'404.html', '500.html'}:
         return 'probe-or-error'
-    if relative == 'packs-thanks.html':
+    if relative == 'packs-thanks.html' or relative.startswith('delivery/'):
         return 'private-purchase-delivery'
     if relative == 'widget.html' or re.search(r'(^|/)(widgets?|embed)/', relative):
         return 'embedded-widget'

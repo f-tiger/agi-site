@@ -98,7 +98,8 @@
         </p>
         <div class="tt-hero-actions">
           <a class="tt-btn tt-btn-primary" href="#scanner">1. 免费实测独立站 AI 寻源得分</a>
-          <a class="tt-btn tt-btn-secondary" href="#builder">2. 生成结构化规格包与 3 秒核价插件</a>
+          <a class="tt-btn tt-btn-secondary" href="#builder">2. 单品规格包与 3 秒核价插件</a>
+          <a class="tt-btn tt-btn-secondary" href="#batch">3. 多 SKU 表格批量生成 /llms.txt</a>
           <a class="tt-btn tt-btn-secondary" href="/tradetwin" lang="en">Switch to English Buyer View</a>
         </div>
         <div class="tt-metrics-strip">
@@ -295,6 +296,110 @@
       </div>
     </section>
 
+    <section class="tt-section" id="batch">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">第三步 · 多 SKU 产品表批量编译器与整站 /llms.txt 生成中枢</p>
+            <h2>把 Excel / ERP 导出的产品表一键转化为整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD</h2>
+            <p class="tt-section-sub">粘贴或上传 CSV / TSV 产品表：<strong>每次 1–3 款主打 SKU 100% 永久免费</strong>；输入批量通行证即可单次编译多达 <strong>50 款 SKU（$39 买断制，零月租）</strong>。所有表格数据用完即焚、服务端零留存。</p>
+          </div>
+        </div>
+
+        <div class="tt-batch-status">
+          <span id="ttBatchStatusText">正在检测批量编译通道状态…（每次 1–3 款 SKU 永久免费可用）</span>
+          <a id="ttBatchStatusCta" class="tt-btn tt-btn-primary tt-btn-sm" href="#pricing" hidden>解锁 50-SKU 批量通行证</a>
+        </div>
+
+        <div class="tt-batch-grid">
+          <div class="tt-panel">
+            <div class="tt-preset-group" style="margin-bottom:12px">
+              <button id="ttBatchSampleBtn" type="button" class="tt-chip-btn">加载 3-SKU 精密工厂示例 CSV</button>
+              <button id="ttBatchTemplateBtn" type="button" class="tt-chip-btn">下载空白 Excel/CSV 模板</button>
+              <label class="tt-chip-btn tt-file-label">
+                <input id="ttBatchFile" type="file" accept=".csv,.tsv,.txt">
+                上传本地 .CSV / .TSV
+              </label>
+            </div>
+
+            <div class="tt-field">
+              <label for="ttBatchCsv">CSV / TSV 产品参数表（首行为英文表头 + 1–50 行 SKU · 服务端零留存）</label>
+              <textarea id="ttBatchCsv" rows="7" placeholder="brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,..."></textarea>
+            </div>
+
+            <div class="tt-field" style="margin-top:12px">
+              <label for="ttBatchToken">50-SKU 批量通行证口令 (选填 — 仅单次编译 4–50 款 SKU 时需要)</label>
+              <input id="ttBatchToken" type="text" placeholder="tt_...（留空即可免费批量生成 1–3 款 SKU）" autocomplete="off">
+            </div>
+
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button id="ttBatchCompileBtn" type="button" class="tt-btn tt-btn-primary">批量生成多 SKU 规格中枢 + /llms.txt</button>
+            </div>
+
+            <div id="ttBatchUnlockBox" class="tt-unlock-callout" hidden>
+              <p id="ttBatchUnlockMsg" style="margin-bottom:10px;font-weight:600"></p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button id="ttCompileFreeSliceBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">先免费编译前 3 款主打 SKU</button>
+                <a id="ttUnlockCheckoutBtn" class="tt-btn tt-btn-primary tt-btn-sm" href="#pricing">查看 50-SKU 批量通行证状态</a>
+              </div>
+            </div>
+
+            <p id="ttBatchError" style="margin-top:10px;color:var(--red);font-size:0.86rem;font-weight:600" hidden></p>
+            <p id="ttBatchSummary" style="margin-top:10px;color:var(--green);font-size:0.86rem;font-weight:600" hidden></p>
+          </div>
+
+          <div class="tt-panel">
+            <p class="tt-step-tag" style="margin-bottom:8px">整站 AI 索引与多产品规格代码包</p>
+            <div class="tt-pack-tabs" role="tablist" aria-label="批量导出产物切换" style="margin-top:6px">
+              <button type="button" class="tt-tab-btn active" data-batch-tab="llmsTxt">1. 独立站根目录 /llms.txt</button>
+              <button type="button" class="tt-tab-btn" data-batch-tab="specsHubHtml">2. 多产品 HTML + ItemList JSON-LD</button>
+              <button type="button" class="tt-tab-btn" data-batch-tab="specsCatalogMd">3. /specs-catalog.md</button>
+            </div>
+            <div class="tt-code-wrap">
+              <pre id="ttBatchCodeOut" class="tt-code-out"></pre>
+            </div>
+            <div class="tt-export-actions">
+              <button id="ttCopyBatchBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">复制整包代码</button>
+              <button id="ttDownloadBatchBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">下载文件到本地</button>
+              <span id="ttBatchToast" class="tt-toast" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt" id="playbooks">
+      <div class="container">
+        <div class="tt-section-head">
+          <div>
+            <p class="tt-step-tag">细分出海产业带实战指南 · 2026 官方关税与合规基线</p>
+            <h2>三大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>
+            <p class="tt-section-sub">每份行业手册均直连美国 301 / 232 官方税栈与 CPSC 召回真实记录，附带行业专用可复制 <code>Product JSON-LD</code> 与实时到岸成本测算器。</p>
+          </div>
+        </div>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/zh/tradetwin/cnc-enclosures">
+            <span class="tt-playbook-meta">CNC 机加工与精密钣金 · 第 76 / 73 章</span>
+            <h3>CNC 铝合金壳体与精密五金出海：AI 寻源参数暴露法与 2026 301/232 核价指南</h3>
+            <p>如何把 ±0.02mm 公差、6061-T6 阳极氧化、IP67 测试标准与外箱毛重变成 ChatGPT 可引用的 HTML 表，同时守住机加工工时底价。</p>
+            <span class="tt-playbook-cta">进入 CNC 精密件实战指南 &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/custom-packaging">
+            <span class="tt-playbook-meta">彩盒礼盒与纸塑包装 · 第 48 章 · FSC</span>
+            <h3>定制磁吸礼盒与环保包装出海：FSC 文本存证与泡重海空运到岸核价实战</h3>
+            <p>包装体积重（L×W×H/5000）往往让欧美新买家被运费吓退——用折叠礼盒材积测算 + 2026 关税栈当场促成打样付款。</p>
+            <span class="tt-playbook-cta">进入定制包装实战指南 &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/electronics-assemblies">
+            <span class="tt-playbook-meta">工业连接器、线束与电子组件 · 第 85 章 · UL/FCC</span>
+            <h3>工业防水连接器、线束与电子模组：UL/CPSC 合规存证与 2026 美国关税栈</h3>
+            <p>告别扫描版证书死图：把 UL 2238、FCC Part 15 与 UN38.3 转化为 AI 采购代理可检索文本，规避 CPSC 通报召回雷区。</p>
+            <span class="tt-playbook-cta">进入电子连接器实战指南 &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="tt-section" id="pricing">
       <div class="container">
         <div class="tt-section-head">
@@ -312,7 +417,7 @@
                 <th>海外通用 GEO 监控 ($99–$499/月)</th>
                 <th>传统外贸建站 GEO 年框 (¥29,800–¥89,800/年)</th>
                 <th>零售跨境关税插件 ($2,500+/年 + 10% 抽成)</th>
-                <th>TradeTwin 智采双擎（单品免费 / Pro 内测）</th>
+                <th>TradeTwin 智采双擎（免费 / $39 买断 / Pro）</th>
               </tr>
             </thead>
             <tbody>
@@ -321,7 +426,7 @@
                 <td>只监控提示词曲线，不改一字代码</td>
                 <td>批量发通稿软文，缺真实工程参数 Schema</td>
                 <td>无（仅服务 B2C 购物车结账）</td>
-                <td><strong>直接生成 HTML 参数表、<code>Product JSON-LD</code> 与 <code>/specs.md</code></strong></td>
+                <td><strong>直接生成 HTML 参数表、<code>Product JSON-LD</code>、<code>/specs.md</code> 与 <code>/llms.txt</code></strong></td>
               </tr>
               <tr>
                 <td><strong>MOQ 阶梯与外箱 CBM 算运费</strong></td>
@@ -350,33 +455,48 @@
 
         <div class="price-grid" style="margin-top:26px">
           <div class="price-card">
-            <h3>自助单品版 (Self-Serve)</h3>
+            <h3>自助起步版 (1–3 款主打品)</h3>
             <p class="price-tag">¥0<span> / 永久免费</span></p>
             <ul>
               <li>不限次外贸独立站网址与 HTML 源码 AI 可读性体检</li>
-              <li>5 条定制化 ChatGPT / Perplexity 海外采购商实测提示词</li>
-              <li>单款主打 SKU 完整导出 <code>Product JSON-LD</code> + <code>/specs.md</code></li>
+              <li>体检结果一键带入工作台 + 下载建站技术整改工单 <code>.md</code></li>
+              <li>单 SKU 完整代码包 + 每次 1–3 款 CSV 批量生成 <code>/llms.txt</code></li>
               <li>独立站嵌入 3 秒到岸核价与拿样 Shadow-DOM 组件</li>
             </ul>
             <p class="price-note">上方工作台即刻可用，无需绑卡、零隐藏收费。</p>
           </div>
 
-          <div class="price-card featured">
-            <div class="price-flag">内测排队 · 当前 0 扣费</div>
+          <div class="price-card featured" id="ttPricePassCard">
+            <div class="price-flag" id="ttPassFlag">收款待激活 · 当前 0 扣费</div>
+            <h3>50-SKU 批量编译通行证（破单首选）</h3>
+            <p class="price-tag">$39<span> / 一次性买断 (约 ¥280)</span></p>
+            <ul>
+              <li>单次上传 CSV/BOM 一键批量编译多达 50 款工厂产品</li>
+              <li>输出整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + 多品核价中枢</li>
+              <li>专属私密回执页自动签发无状态 <code>tt_...</code> 解锁口令</li>
+              <li>无自动续费月租 · 服务端零留存工厂价格表数据</li>
+            </ul>
+            <div id="ttPassCheckoutWrap" style="margin-top:6px">
+              <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">先免费试用 3-SKU 批量编译 &uarr;</a>
+            </div>
+            <p class="price-note"><strong>收款状态如实披露：</strong>双通道（Stripe / Creem）HMAC 验签与发码接口已就绪并默认安全关闭；收款链接尚未绑定，今日不会产生任何扣款。</p>
+          </div>
+
+          <div class="price-card">
             <h3>TradeTwin Pro 云托管版 (50–200 SKU)</h3>
             <p class="price-tag">¥6,800<span>/年 规划定价 ($149/月)</span></p>
             <ul>
-              <li>整本 PDF 产品画册 / Excel BOM 批量转多 SKU 规格中枢</li>
+              <li>整本 PDF 产品画册 / Excel 报价表免人工批量托管</li>
               <li>美欧关税新规变动时，全站已嵌入组件云端自动同步</li>
               <li>海外买家企业邮箱白名单解锁正式报价单与样品流转</li>
               <li>每周 <code>n=5</code> 多引擎海外采购词可见度追踪周报模板</li>
             </ul>
             <form id="ttPilotForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-              <input id="ttPilotEmail" type="email" required placeholder="输入外贸负责人企业邮箱" style="flex:1;min-width:180px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.88rem">
+              <input id="ttPilotEmail" type="email" required placeholder="输入外贸负责人企业邮箱" style="flex:1;min-width:160px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.86rem">
               <button type="submit" class="tt-btn tt-btn-primary tt-btn-sm">预约 Pro 托管内测</button>
             </form>
             <p id="ttPilotMsg" style="font-size:0.8rem;color:var(--green);margin-top:6px" hidden></p>
-            <p class="price-note"><strong>收款状态如实披露：</strong>在线收款通道当前尚未开启，现阶段登记仅进入多 SKU 云托管内测通知队列（零扣费、零自动续费）。</p>
+            <p class="price-note"><strong>零扣费内测队列：</strong>登记仅在多站点云托管开放时发送一封通知邮件。</p>
           </div>
         </div>
 
@@ -420,6 +540,5 @@
   </footer>
 
   <script src="/embed/tradetwin-widget.js"></script>
-  <script src="/tradetwin.js"></script>
-</body>
+  <script src="/tradetwin.js"></script></body>
 </html>

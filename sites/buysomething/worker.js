@@ -2,11 +2,16 @@ import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import { handleMcp } from "./mcp.js";
-import { validateScanTarget, analyzeExporterPage } from "./tradetwin-audit.js";
+import { validateScanTarget, analyzeExporterPage, compileBatchSpecHub } from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
 const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action"]);
-const TRADETWIN_LABELS = new Set(["scan_own", "scan_demo", "pack_own", "pack_demo", "export_own", "export_demo", "pilot_intent"]);
+const TRADETWIN_LABELS = new Set([
+  "scan_own", "scan_demo", "autofill_own",
+  "pack_own", "pack_demo", "export_own", "export_demo",
+  "batch_free_own", "batch_free_demo", "batch_paid_own",
+  "checkout_open", "pilot_intent", "playbook_copy",
+]);
 
 async function readBoundedText(res, maxBytes) {
   if (!res.body || typeof res.body.getReader !== "function") {
@@ -118,6 +123,11 @@ async function stripeVerify(secret, header, raw) {
   if (!Number.isFinite(age) || age > 300) return false;
   return tEqual(await hmacHex(secret, `${parts.t}.${raw}`), parts.v1);
 }
+async function creemVerify(secret, header, raw) {
+  const sig = String(header || "").trim().replace(/^sha256=/i, "").toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(sig)) return false;
+  return tEqual(await hmacHex(secret, raw), sig);
+}
 const jsonNoStore = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 async function ensurePackTable(env) {
   await env.EV.prepare("CREATE TABLE IF NOT EXISTS pack_orders (session TEXT PRIMARY KEY, event_id TEXT, paid_at TEXT, amount TEXT, week TEXT, refunded INTEGER DEFAULT 0)").run();
@@ -133,6 +143,26 @@ async function packTokenValid(env, token) {
   return !!row && !row.refunded;
 }
 const PACK_PUBLIC = new Set(["/packs/index.json", "/packs/sample.json"]);
+
+// ── TradeTwin 50-SKU Batch Pass Checkout (Stripe OR Creem HMAC, zero PII, fail-closed) ──
+async function ensureTradeTwinTable(env) {
+  await env.EV.prepare("CREATE TABLE IF NOT EXISTS tradetwin_orders (session TEXT PRIMARY KEY, provider TEXT, event_id TEXT, paid_at TEXT, amount TEXT, refunded INTEGER DEFAULT 0)").run();
+}
+async function tradetwinToken(env, session) {
+  return `tt_${session}.${await hmacHex(env.TRADETWIN_TOKEN_SECRET, "tradetwin:" + session)}`;
+}
+async function tradetwinTokenValid(env, token) {
+  if (!env.TRADETWIN_TOKEN_SECRET || !env.EV) return false;
+  const raw = String(token || "").trim();
+  if (!raw.startsWith("tt_")) return false;
+  const body = raw.slice(3);
+  const i = body.lastIndexOf(".");
+  if (i < 1) return false;
+  const session = body.slice(0, i), sig = body.slice(i + 1);
+  if (!tEqual(sig, await hmacHex(env.TRADETWIN_TOKEN_SECRET, "tradetwin:" + session))) return false;
+  const row = await env.EV.prepare("SELECT refunded FROM tradetwin_orders WHERE session = ?").bind(session).first().catch(() => null);
+  return !!row && !row.refunded;
+}
 
 // 引荐来源分类(2026-09-15「舰队相互学习」):tools/fleet/ref_sources.txt 是唯一权威,
 // 每个 worker 里的字面量必须与它逐字相同——check_ref_sources.py 挂在 fleet-heartbeat 上断言,
@@ -405,6 +435,128 @@ const fleetWrappedWorker = {
       }
     }
 
+    // Public checkout readiness for TradeTwin 50-SKU Batch Pass ($39 one-time default; fail-closed until secrets set).
+    if (url.pathname === "/api/tradetwin/status" && request.method === "GET") {
+      const configured = !!(env.TRADETWIN_PAYMENT_LINK && env.TRADETWIN_WEBHOOK_SECRET && env.TRADETWIN_TOKEN_SECRET);
+      return jsonNoStore({
+        ok: true,
+        configured,
+        selling: configured,
+        mode: configured ? "live" : "closed",
+        payment_link: configured ? env.TRADETWIN_PAYMENT_LINK : null,
+        price_cents: Number(env.TRADETWIN_PRICE_CENTS || 3900),
+        currency: env.TRADETWIN_CURRENCY || "USD",
+        free_sku_limit: 3,
+        paid_sku_limit: 50,
+      });
+    }
+
+    // Dual-provider HMAC webhook (Stripe `Stripe-Signature` OR Creem `creem-signature` / `x-creem-signature`).
+    if (url.pathname === "/api/tradetwin/webhook" && request.method === "POST") {
+      if (!env.TRADETWIN_WEBHOOK_SECRET || !env.TRADETWIN_TOKEN_SECRET || !env.EV) {
+        return jsonNoStore({ ok: false, code: "not_configured" }, 503);
+      }
+      const raw = await readBoundedText(request, 200000);
+      const stripeSig = request.headers.get("Stripe-Signature");
+      const creemSig = request.headers.get("creem-signature") || request.headers.get("x-creem-signature");
+      let provider = "";
+      if (stripeSig && (await stripeVerify(env.TRADETWIN_WEBHOOK_SECRET, stripeSig, raw).catch(() => false))) {
+        provider = "stripe";
+      } else if (creemSig && (await creemVerify(env.TRADETWIN_WEBHOOK_SECRET, creemSig, raw).catch(() => false))) {
+        provider = "creem";
+      } else {
+        return jsonNoStore({ ok: false, code: "badsig" }, 400);
+      }
+      let ev;
+      try { ev = JSON.parse(raw); } catch { return jsonNoStore({ ok: false, code: "badjson" }, 400); }
+
+      let session = "";
+      let eventId = String(ev.id || ev.event_id || "").slice(0, 80);
+      let amountCents = 0;
+      let currency = "USD";
+
+      if (provider === "stripe") {
+        if (ev.type !== "checkout.session.completed") return jsonNoStore({ ok: true, code: "ignored" });
+        const so = (ev.data && ev.data.object) || {};
+        if (so.payment_status && so.payment_status !== "paid") return jsonNoStore({ ok: true, code: "unpaid" });
+        session = String(so.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+        amountCents = Number(so.amount_total || 0);
+        currency = String(so.currency || "USD").toUpperCase();
+      } else {
+        const evType = String(ev.eventType || ev.type || "");
+        if (evType !== "checkout.completed" && evType !== "order.paid") return jsonNoStore({ ok: true, code: "ignored" });
+        const obj = ev.object || (ev.data && ev.data.object) || {};
+        const order = obj.order || obj;
+        const status = String(obj.status || order.status || "").toLowerCase();
+        if (status && !["completed", "paid", "succeeded"].includes(status)) return jsonNoStore({ ok: true, code: "unpaid" });
+        session = String(obj.id || order.id || obj.checkout_id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+        amountCents = Number(order.amount || obj.amount || 0);
+        currency = String(order.currency || obj.currency || "USD").toUpperCase();
+      }
+
+      if (!session) return jsonNoStore({ ok: true, code: "nosession" });
+      const want = Number(env.TRADETWIN_PRICE_CENTS || 0);
+      if (want && amountCents > 0 && amountCents !== want) {
+        return jsonNoStore({ ok: true, code: "amount_mismatch" });
+      }
+      try {
+        await ensureTradeTwinTable(env);
+        const amountStr = amountCents > 0 ? `${amountCents} ${currency}` : currency;
+        await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
+          .bind(session, provider, eventId, new Date().toISOString(), amountStr).run();
+        await logRow(env, ctx, { name: "tradetwin_paid", label: provider, value: 0, path: "/api/tradetwin/webhook", ref: "", ua_class: "human", country: "" });
+        return jsonNoStore({ ok: true, code: "recorded", provider });
+      } catch {
+        return jsonNoStore({ ok: false, code: "db_failed" }, 500);
+      }
+    }
+
+    // Delivery receipt page exchanges checkout/session ID for a stateless 50-SKU Batch Token.
+    if (url.pathname === "/api/tradetwin/claim" && request.method === "GET") {
+      if (!env.TRADETWIN_TOKEN_SECRET || !env.EV) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
+      const session = (url.searchParams.get("session") || url.searchParams.get("checkout_id") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+      if (!session) return jsonNoStore({ ok: false, code: "nosession" }, 400);
+      try {
+        await ensureTradeTwinTable(env);
+        const row = await env.EV.prepare("SELECT provider, refunded FROM tradetwin_orders WHERE session = ?").bind(session).first();
+        if (!row) return jsonNoStore({ ok: false, code: "pending" }, 404);
+        if (row.refunded) return jsonNoStore({ ok: false, code: "refunded" }, 403);
+        return jsonNoStore({ ok: true, token: await tradetwinToken(env, session), paid_sku_limit: 50 });
+      } catch {
+        return jsonNoStore({ ok: false, code: "db_failed" }, 500);
+      }
+    }
+
+    // Multi-SKU CSV/BOM Batch Compiler API (1-3 SKUs free; 4-50 SKUs unlocked with verified TradeTwin Batch Token; zero CSV persisted).
+    if (url.pathname === "/api/tradetwin/batch" && request.method === "POST") {
+      const origin = request.headers.get("origin");
+      if (origin) {
+        let sameHost = false;
+        try { sameHost = new URL(origin).hostname === url.hostname; } catch {}
+        if (!sameHost) return jsonNoStore({ ok: false, code: "forbidden_origin" }, 403);
+      }
+      let rawBody = "";
+      try { rawBody = await readBoundedText(request, 320000); } catch { return jsonNoStore({ ok: false, code: "bad_body" }, 400); }
+      let payload;
+      try { payload = JSON.parse(rawBody || "{}"); } catch { return jsonNoStore({ ok: false, code: "bad_json" }, 400); }
+
+      const token = String(payload.token || "").trim();
+      let unlocked = false;
+      if (token) {
+        unlocked = await tradetwinTokenValid(env, token).catch(() => false);
+        if (!unlocked) {
+          return jsonNoStore({ ok: false, code: "invalid_token", message: "Invalid, expired, or refunded TradeTwin Batch Token." }, 403);
+        }
+      }
+      const resBatch = compileBatchSpecHub(String(payload.csvText || ""), {
+        unlocked,
+        compileFreeSliceOnly: payload.compileFreeSliceOnly === true,
+        brandDefault: payload.brandDefault,
+        rfqEmailDefault: payload.rfqEmailDefault,
+      });
+      return jsonNoStore(resBatch, resBatch.ok ? 200 : (resBatch.code === "batch_unlock_required" ? 402 : 400));
+    }
+
     if (url.pathname === "/e" && request.method === "POST") {
       // Cross-origin POSTs are answered but never written: sendBeacon sends an
       // Origin header, and same-site beacons match the request host.
@@ -499,10 +651,22 @@ const fleetWrappedWorker = {
         let money = null;
         try {
           const m = await env.EV.prepare(
-            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order','tradetwin_scan','tradetwin_action') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
+            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order','tradetwin_scan','tradetwin_action','tradetwin_paid') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
           ).all();
-          money = { days: 28 };
+          money = { days: 28, tradetwin_checkout_ready: !!(env.TRADETWIN_PAYMENT_LINK && env.TRADETWIN_WEBHOOK_SECRET && env.TRADETWIN_TOKEN_SECRET) };
           for (const r of (m.results || [])) money[String(r.k)] = r.n | 0;
+          const tf = await env.EV.prepare(
+            "SELECT label, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name='tradetwin_action' AND label != '__ci' GROUP BY label"
+          ).all().catch(() => ({ results: [] }));
+          const funnel = {};
+          for (const r of (tf.results || [])) {
+            if (TRADETWIN_LABELS.has(String(r.label))) funnel[String(r.label)] = r.n | 0;
+          }
+          money.tradetwin_funnel_28d = funnel;
+          const ord = await env.EV.prepare(
+            "SELECT SUM(CASE WHEN refunded=0 THEN 1 ELSE 0 END) AS paid, SUM(CASE WHEN refunded!=0 THEN 1 ELSE 0 END) AS refunded FROM tradetwin_orders"
+          ).first().catch(() => null);
+          money.tradetwin_orders_by_state = ord ? { paid: ord.paid | 0, refunded: ord.refunded | 0 } : { paid: 0, refunded: 0 };
         } catch (e) { money = null; }
         // 机器面读数(同窗 28 天)。只回聚合计数,**永不回 UA 字符串** —— 采集器的 UA 里出现过
         // 联系邮箱,原样吐出来就是把别人的个人信息搬上公开端点。
@@ -555,6 +719,14 @@ const fleetWrappedWorker = {
 
     let res = await env.ASSETS.fetch(request);
     const accept = request.headers.get("accept") || "";
+    const isPrivateDelivery = url.pathname.startsWith("/delivery/") || url.pathname.startsWith("/packs-thanks");
+    if (isPrivateDelivery && res.status === 200) {
+      res = new Response(res.body, res);
+      res.headers.set("cache-control", "private, no-store");
+      res.headers.set("x-robots-tag", "noindex, nofollow");
+      res.headers.set("referrer-policy", "no-referrer");
+      return res;
+    }
     // Static css/js get a day of edge/browser cache; JSON (trends.json/rising.json
     // refresh daily at 05:20 UTC) only 10 minutes so a reader never sees a day-old
     // trend badge; HTML stays uncached so content changes are visible immediately.
@@ -563,7 +735,7 @@ const fleetWrappedWorker = {
       res = new Response(res.body, res);
       res.headers.set("cache-control", ctype.includes("json") ? "public, max-age=600" : "public, max-age=86400");
     }
-    if (request.method === "GET" && accept.includes("text/html") && res.status === 200) {
+    if (request.method === "GET" && accept.includes("text/html") && res.status === 200 && !isPrivateDelivery) {
       const pvUa = request.headers.get("user-agent") || "";
       const pvCls = uaClass(pvUa);
       auditUa(env, ctx, pvUa, pvCls);

@@ -5,7 +5,10 @@
   "sitemap": "sites/buysomething/site/sitemap.xml",
   "fix_sitemap": true,
   "max_unresolved": 0,
-  "exclude": [],
+  "exclude": [
+    "^packs-thanks\\.html$",
+    "^delivery/"
+  ],
   "demand_files": [
     "sites/buysomething/site/rising.json"
   ],
@@ -25,7 +28,20 @@
     "wholesale",
     "dropship",
     "factory",
-    "china"
+    "china",
+    "oem",
+    "odm",
+    "cnc",
+    "packaging",
+    "enclosure",
+    "connector",
+    "cbm",
+    "fob",
+    "ddp",
+    "hts",
+    "customs",
+    "sample",
+    "schema"
   ],
   "measure": {
     "kind": "sr-pop",
