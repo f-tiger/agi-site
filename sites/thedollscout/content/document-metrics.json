@@ -2,17 +2,27 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-11-29T15:17:51.938Z",
+  "generated": "2026-11-30T18:45:45.046Z",
   "cache_seconds": 300,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 5 minutes.",
   "events": {
-    "doc_view": 144
+    "doc_view": 146
   },
   "excluded": {
-    "doc_ci": 32,
+    "doc_ci": 33,
     "doc_image_sample": 1
   },
   "daily": [
+    {
+      "d": "2026-11-30",
+      "ev": "doc_view",
+      "n": 1
+    },
+    {
+      "d": "2026-11-29",
+      "ev": "doc_view",
+      "n": 1
+    },
     {
       "d": "2026-11-20",
       "ev": "doc_view",
@@ -130,6 +140,14 @@
     {
       "path": "/image-compressor",
       "n": 1
+    },
+    {
+      "path": "/time-zone-planner",
+      "n": 1
+    },
+    {
+      "path": "/zh/open-source/obs",
+      "n": 1
     }
   ],
   "referrers": [
@@ -138,22 +156,22 @@
       "n": 142
     },
     {
-      "ref": "thedollscout.com",
-      "n": 1
+      "ref": "www.google.com",
+      "n": 3
     },
     {
-      "ref": "www.google.com",
+      "ref": "thedollscout.com",
       "n": 1
     }
   ],
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 136
+      "n": 123
     },
     {
       "path": "/llms.txt",
-      "n": 12
+      "n": 13
     },
     {
       "path": "/llms-full.txt",
@@ -169,7 +187,7 @@
     },
     {
       "path": "/zh/delivery-evidence",
-      "n": 6
+      "n": 7
     },
     {
       "path": "/de/compare-pdf-text",
@@ -519,7 +537,7 @@
   "crawler_agents": [
     {
       "claimed_agent": "ClaudeBot",
-      "n": 200
+      "n": 188
     },
     {
       "claimed_agent": "GPTBot",
@@ -527,7 +545,7 @@
     },
     {
       "claimed_agent": "Amazonbot",
-      "n": 16
+      "n": 15
     },
     {
       "claimed_agent": "YandexBot",
@@ -543,6 +561,10 @@
     },
     {
       "claimed_agent": "OAI-SearchBot",
+      "n": 2
+    },
+    {
+      "claimed_agent": "PerplexityBot",
       "n": 2
     },
     {
@@ -566,12 +588,12 @@
     {
       "source": "search_referral",
       "events": {
-        "doc_view": 1
+        "doc_view": 3
       }
     }
   ],
   "homepage_views": 33,
-  "dedicated_tool_views": 1,
+  "dedicated_tool_views": 2,
   "homepage_selections": {
     "portrait": 0,
     "speech": 0,
@@ -586,7 +608,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 76,
+  "resource_views": 77,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -625,6 +647,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 34,
-  "query_rows_read": 11075
+  "tool_views": 35,
+  "query_rows_read": 11129
 }
