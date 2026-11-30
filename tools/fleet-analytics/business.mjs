@@ -66,6 +66,10 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
       ['mcp_catalog_search', 'mcp_catalog_open'].includes(name)) {
     return {name, tool_id: 'mcp-directory', repeat: name === 'mcp_catalog_open'};
   }
+  if (host === 'source.agiscorecard.com' && ['/tradetwin', '/zh/tradetwin'].includes(pathname) &&
+      ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_pilot_intent'].includes(name)) {
+    return {name, tool_id: 'tradetwin', site_edition: pathname === '/zh/tradetwin' ? 'zh' : 'en', repeat: true};
+  }
   const tdsSuiteTool = /^\/(?:de\/|zh\/)?ai-tools\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
   if (host === 'thedollscout.com' && tdsSuiteTool && tdsSuiteTool[1].length <= 64 &&
       ['tds_suite_complete', 'tds_suite_example', 'tds_suite_export'].includes(name)) {

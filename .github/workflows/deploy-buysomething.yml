@@ -102,11 +102,14 @@ jobs:
                    site/packs.html site/packs-thanks.html site/packs/index.json \
                    site/mcp.html site/duty-stack.json site/s301-ladder.json server.json mcp.js \
                    site/import-rule-changes.json site/import-rule-changes.html \
+                   site/tradetwin.html site/zh/tradetwin.html site/tradetwin.css site/tradetwin.js \
+                   site/embed/tradetwin-widget.js tradetwin-audit.js \
                    site/robots.txt site/sitemap.xml site/llms.txt \
                    site/16507d8e1997c4be371f5fbaf7ac1985.txt; do
             [ -f "$f" ] || { echo "::error::missing $f"; exit 1; }
           done
           node --check worker.js
+          node --check tradetwin-audit.js
           # PRD P0-4: every pick declares provenance; PRD P0-2: superseded tariff figures only inside the expired block
           python3 tools/validate_picks.py
           python3 - <<'PY'
@@ -129,6 +132,7 @@ jobs:
           python3 tools/gen_rule_changes_page.py --selftest
           python3 tools/gen_rule_changes_page.py --check
           node tools/test_mcp.mjs
+          node tools/test_tradetwin.mjs
           echo "gate ok"
       - uses: actions/setup-node@v4
         with:
@@ -185,7 +189,7 @@ jobs:
           UA='buysomething-deploy-selfcheck-bot (+ci; classified as bot by design)'
           fail=0
           # 1) 200 + zero redirects
-          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /styles.css /app.js /data.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
+          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /tradetwin /zh/tradetwin /styles.css /app.js /data.js /tradetwin.css /tradetwin.js /embed/tradetwin-widget.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
             ok=0; code=000; redirs=0
             for try in 1 2 3 4 5; do
               res=$(curl -s -o /dev/null -w '%{http_code} %{num_redirects}' -L --max-redirs 5 \
@@ -214,11 +218,19 @@ jobs:
             if [ "$ok" = "1" ]; then echo "OK    $p body contains: $*"
             else echo "::error::$p -> HTTP $code or body missing one of: $*"; fail=1; fi
           }
-          check_body /sitemap.xml '<loc>' '/sourcing-margins'
+          check_body /sitemap.xml '<loc>' '/sourcing-margins' '/tradetwin' '/zh/tradetwin'
           check_body /robots.txt 'Sitemap:'
-          check_body /llms.txt 'sourcing-margins'
+          check_body /llms.txt 'sourcing-margins' 'tradetwin'
           check_body / 'SourceRadar'
+          check_body /tradetwin 'TradeTwin AI'
+          check_body /zh/tradetwin 'TradeTwin'
+          check_body /embed/tradetwin-widget.js 'TradeTwinWidget'
           check_body /16507d8e1997c4be371f5fbaf7ac1985.txt ''
+          tt_scan=$(curl -s -X POST -A "$UA" -H 'content-type: application/json' \
+            --data '{"ci":true,"htmlPaste":"<!doctype html><html><head><title>CI OEM Housing</title></head><body><h1>CI Housing</h1><table><tr><th>Tol</th><td>±0.02 mm</td></tr></table></body></html>"}' \
+            "$BASE/api/tradetwin/scan" | python3 -c "import json,sys; j=json.load(sys.stdin); print('1' if j.get('ok') is True and isinstance(j.get('overallScore'), int) else '0')" 2>/dev/null || echo 0)
+          if [ "$tt_scan" = "1" ]; then echo "OK    POST /api/tradetwin/scan deterministic audit (ci=true, no D1 pollution)"
+          else echo "::error::POST /api/tradetwin/scan failed live self-check"; fail=1; fi
           # 3) JSON feeds
           # 2026-09-26(D1 读预算事故):只在网络错误/非 2xx 时重试,最多 3 次;2xx 而断言不过**不再重抓**——
           # /api/pulse、/api/pop 现在从 Cache API 出,重抓拿到的是同一份缓存,此前每次重抓都是一轮全窗 D1 扫描。
