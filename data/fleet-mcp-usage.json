@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T16:38:55Z",
+ "generated": "2026-11-30T20:41:14Z",
  "window_days": 28,
  "rule": "demand caller = >=10 argument-bearing calls, >=5 distinct days, argument variety >= 1/4 of those calls; ci/operator/indexer never count. Pre-registered 2026-09-24, before anything qualified.",
  "sites": [
@@ -9,12 +9,12 @@
    "exposed": true,
    "missing": [],
    "days": 28,
-   "calls": 153,
+   "calls": 152,
    "ci": 0,
    "operator": 0,
    "indexer": 65,
-   "other": 88,
-   "with_args": 13,
+   "other": 87,
+   "with_args": 14,
    "callers": 10,
    "demand_callers": 0,
    "variety": "shape_only",
@@ -34,18 +34,18 @@
     "demand_callers"
    ],
    "days": 28,
-   "calls": 520,
+   "calls": 528,
    "by_tool": {
     "geraet_wahl": 160,
-    "hitzewelle_vorschau": 79,
-    "fensterabdichtung_laenge": 60,
-    "btu_empfehlung": 60,
-    "klimaanlage_stromkosten": 28,
-    "taupunkt_lueften": 27,
-    "heizleistung_watt": 27,
-    "entfeuchter_leerer_tank_check": 27,
-    "mobile_klima_einlagern_check": 26,
-    "klimaanlage_filterpflege_check": 26
+    "hitzewelle_vorschau": 82,
+    "fensterabdichtung_laenge": 61,
+    "btu_empfehlung": 61,
+    "klimaanlage_stromkosten": 30,
+    "entfeuchter_leerer_tank_check": 28,
+    "mobile_klima_einlagern_check": 27,
+    "klimaanlage_filterpflege_check": 27,
+    "taupunkt_lueften": 26,
+    "heizleistung_watt": 26
    },
    "ci": 0,
    "ci_note": "the worker already refuses to log its own smoke UA, so these are non-CI calls",
@@ -61,7 +61,7 @@
   }
  ],
  "fleet": {
-  "calls_28d": 673,
+  "calls_28d": 680,
   "demand_callers": 0,
   "demand_measurable_on": [
    "buysomething"
