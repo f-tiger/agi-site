@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-29T10:56:19.976Z",
+  "asOf": "2026-11-30T12:13:58.494Z",
   "ok": true,
   "checks": [
     {
@@ -15,15 +15,15 @@
       "ok": true
     },
     {
-      "name": "reconcile.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "evidence.agiscorecard.com",
-      "ok": true
-    },
-    {
       "name": "route.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "web3.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "calls.agiscorecard.com",
       "ok": true
     },
     {
@@ -35,15 +35,15 @@
       "ok": true
     },
     {
+      "name": "reconcile.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "evidence.agiscorecard.com",
+      "ok": true
+    },
+    {
       "name": "compute.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "proof.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "incentives.agiscorecard.com",
       "ok": true
     },
     {
@@ -51,11 +51,11 @@
       "ok": true
     },
     {
-      "name": "web3.agiscorecard.com",
+      "name": "incentives.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "calls.agiscorecard.com",
+      "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-11-29T10:56:21.050Z",
+      "retrievedAt": "2026-11-30T12:13:58.881Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 58450.040352,
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "price": 59239.3511833,
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1612.86519255,
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "price": 1649.0752624,
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.99985432875,
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
-          "deviationBps": -1.4567124999997905
+          "price": 0.9998387742999999,
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
+          "deviationBps": -1.612257000001005
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99911,
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
-          "deviationBps": -8.899999999999464
+          "price": 0.99883,
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
+          "deviationBps": -11.700000000000044
         }
       ],
       "source": {
@@ -110,25 +110,70 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-11-29T10:56:20.672Z",
+      "retrievedAt": "2026-11-30T12:13:58.881Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-11-29T10:56:20.378Z"
+          "checkedAt": "2026-11-30T12:13:58.667Z"
         },
         {
           "id": "x402",
-          "status": "unavailable",
-          "checkedAt": "2026-11-29T10:56:20.505Z"
+          "status": "ok",
+          "checkedAt": "2026-11-30T12:13:58.667Z"
         },
         {
           "id": "ezkl",
           "status": "ok",
-          "checkedAt": "2026-11-29T10:56:20.378Z"
+          "checkedAt": "2026-11-30T12:13:58.667Z"
         }
       ],
       "items": [
+        {
+          "title": "fix(examples): fix Python MCP client example imports (#4506)",
+          "url": "https://github.com/x402-foundation/x402/commit/4ca731b487f9b78888baddbaf6a0fa949021ba74",
+          "publishedAt": "2026-11-29T08:56:31.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "Update docs/extensions/sign-in-with-x.mdx (#4505)",
+          "url": "https://github.com/x402-foundation/x402/commit/0916131ace0c5e12472d09cfc166d35a2ba40a68",
+          "publishedAt": "2026-11-28T10:21:36.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "Update docs/advanced-concepts/lifecycle-hooks.mdx (#4504)",
+          "url": "https://github.com/x402-foundation/x402/commit/e19517922b5c5aaa66b4cf66761a4679f55f74d8",
+          "publishedAt": "2026-11-28T10:20:40.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "fix(extensions): sign in on auth-only routes in wrapFetchWithSIWx (#4482)",
+          "url": "https://github.com/x402-foundation/x402/commit/1c86317563dd536b4037b1339a50304ce1ad40fc",
+          "publishedAt": "2026-11-28T10:17:19.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "fix(python/mcp): forward structured content on tool results (#4476)",
+          "url": "https://github.com/x402-foundation/x402/commit/7fc145e2ef790e55e57dbfd798c0805ffec02b62",
+          "publishedAt": "2026-11-28T10:14:17.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
         {
           "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
           "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
@@ -178,134 +223,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-11-29T10:56:21.662Z",
+      "retrievedAt": "2026-11-30T12:13:59.450Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": -1.8360385520527545,
-            "from": "2026-11-28T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 0.3283682533213206,
+            "from": "2026-11-29T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": -4.3058439979787195,
-            "from": "2026-11-22T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -3.467708136350711,
+            "from": "2026-11-23T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": -2.3506444364906898,
-            "from": "2026-11-28T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 0.7425854841238033,
+            "from": "2026-11-29T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": -6.006786688249221,
-            "from": "2026-11-22T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -4.347158210473356,
+            "from": "2026-11-23T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": 0.008677286421798769,
-            "from": "2026-11-28T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 0.006489906314066651,
+            "from": "2026-11-29T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": 0.04688759672453191,
-            "from": "2026-11-22T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 0.0221745217296343,
+            "from": "2026-11-23T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": -0.02782037445648866,
-            "from": "2026-11-28T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -0.05693601369751722,
+            "from": "2026-11-29T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": 0.030000844051825126,
-            "from": "2026-11-22T10:00:00.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -0.018164349472782337,
+            "from": "2026-11-23T12:00:00.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:10.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:53.000Z",
           "day": {
-            "percent": -4.262383401643122,
-            "from": "2026-11-28T09:59:45.000Z",
-            "to": "2026-11-29T10:56:10.000Z"
+            "percent": 1.4736998937410872,
+            "from": "2026-11-29T12:00:32.000Z",
+            "to": "2026-11-30T12:13:53.000Z"
           },
           "week": {
-            "percent": -8.084238981390147,
-            "from": "2026-11-22T10:00:15.000Z",
-            "to": "2026-11-29T10:56:10.000Z"
+            "percent": -5.31734292333419,
+            "from": "2026-11-23T12:00:00.000Z",
+            "to": "2026-11-30T12:13:53.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": -4.29262932743949,
-            "from": "2026-11-28T09:59:46.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -1.9872892143026677,
+            "from": "2026-11-29T12:00:32.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": -4.583213591082824,
-            "from": "2026-11-22T10:00:15.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": -4.597509174441883,
+            "from": "2026-11-23T11:59:56.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:56:11.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:54.000Z",
           "day": {
-            "percent": -2.9708259763876255,
-            "from": "2026-11-28T09:59:46.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 2.2343938118348117,
+            "from": "2026-11-29T12:00:32.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           },
           "week": {
-            "percent": 7.130487862643742,
-            "from": "2026-11-22T10:00:15.000Z",
-            "to": "2026-11-29T10:56:11.000Z"
+            "percent": 9.72316917511591,
+            "from": "2026-11-23T11:59:56.000Z",
+            "to": "2026-11-30T12:13:54.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-11-29T10:52:58.000Z",
+          "sourceUpdatedAt": "2026-11-30T12:13:53.000Z",
           "day": {
-            "percent": -5.787860295437131,
-            "from": "2026-11-28T09:59:45.000Z",
-            "to": "2026-11-29T10:52:58.000Z"
+            "percent": 3.2254206810678143,
+            "from": "2026-11-29T12:00:32.000Z",
+            "to": "2026-11-30T12:13:53.000Z"
           },
           "week": {
-            "percent": -11.263947012330789,
-            "from": "2026-11-22T10:00:15.000Z",
-            "to": "2026-11-29T10:52:58.000Z"
+            "percent": -5.242511854146603,
+            "from": "2026-11-23T11:59:56.000Z",
+            "to": "2026-11-30T12:13:53.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-11-29T10:56:21.000Z",
+    "asOf": "2026-11-30T12:13:59.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -314,7 +359,43 @@
     "groups": [],
     "measurement": "Self-reported submissions, not independent buyers."
   },
-  "changes": [],
+  "changes": [
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/4ca731b487f9b78888baddbaf6a0fa949021ba74",
+      "title": "fix(examples): fix Python MCP client example imports (#4506)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/0916131ace0c5e12472d09cfc166d35a2ba40a68",
+      "title": "Update docs/extensions/sign-in-with-x.mdx (#4505)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/e19517922b5c5aaa66b4cf66761a4679f55f74d8",
+      "title": "Update docs/advanced-concepts/lifecycle-hooks.mdx (#4504)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/1c86317563dd536b4037b1339a50304ce1ad40fc",
+      "title": "fix(extensions): sign in on auth-only routes in wrapFetchWithSIWx (#4482)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/7fc145e2ef790e55e57dbfd798c0805ffec02b62",
+      "title": "fix(python/mcp): forward structured content on tool results (#4476)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    }
+  ],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
