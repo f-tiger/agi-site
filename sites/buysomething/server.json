@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.f-tiger/us-import-duty-facts",
-  "description": "Dated US import facts: CBP rulings, Section 301 ladder, landed cost, rule changes, recalls.",
-  "version": "1.1.0",
+  "description": "US import tariffs (301/CBP/recalls) + B2B supplier AI-readiness & carton landed-cost tools.",
+  "version": "1.2.0",
   "websiteUrl": "https://source.agiscorecard.com/mcp",
   "remotes": [
     {

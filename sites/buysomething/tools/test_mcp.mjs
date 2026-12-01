@@ -56,7 +56,7 @@ const ok = (c, m) => { n++; if (!c) { console.error("FAIL " + n + ": " + m); pro
 // 1) descriptor
 const d = await (await call("/api/mcp")).json();
 const registryVersion = JSON.parse(await readFile(new URL("../server.json", import.meta.url), "utf8")).version;
-ok(d.tools.length === 8 && d.version === registryVersion && d.protocol.streamable_http.includes("/api/mcp"), "GET /api/mcp 描述符:8 个工具 + 两种调用方式");
+ok(d.tools.length === 10 && d.version === registryVersion && d.protocol.streamable_http.includes("/api/mcp"), "GET /api/mcp 描述符:10 个工具 + 两种调用方式");
 
 // 2) initialize
 const init = await rpc("initialize", { protocolVersion: "2025-06-18" });
@@ -65,7 +65,7 @@ ok(init.result.protocolVersion === "2025-06-18" && /800/.test(init.result.instru
 
 // 3) tools/list
 const list = await rpc("tools/list", {});
-ok(list.result.tools.length === 8 && list.result.tools.every((t) => t.description && t.inputSchema), "tools/list:8 个工具都有描述与 schema");
+ok(list.result.tools.length === 10 && list.result.tools.every((t) => t.description && t.inputSchema), "tools/list:10 个工具都有描述与 schema");
 
 // 4) landed_cost 算术逐项可核对
 const lc = await rpc("tools/call", { name: "landed_cost", arguments: { goods_value_usd: 1000, freight_insurance_usd: 100, hts_base_rate_pct: 2.5, section_301_pct: 25, ocean_entry: true } });
@@ -162,13 +162,42 @@ ok(/not answering/.test(crFail.result.structuredContent.error) && crFail.result.
    "classification_rulings:上游挂了就说挂了,并给官方检索入口,绝不编裁定");
 globalThis.fetch = realFetch;
 
+// 11e) TradeTwin B2B 供应商审计与外箱到岸核价工具:SSRF 防护 + 缺税率拒算 + sources/as_of 齐备
+const supSsrf = await rpc("tools/call", { name: "audit_supplier_page", arguments: { url: "https://127.0.0.1/admin" } });
+ok(supSsrf.result.isError === true && supSsrf.result.structuredContent.as_of, "audit_supplier_page:SSRF 私网地址直接拦截并带 as_of");
+const supHtml = await rpc("tools/call", {
+  name: "audit_supplier_page",
+  arguments: {
+    html: '<!doctype html><html><head><title>CNC 6061 Housing</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"CNC Housing","sku":"CNC-1","offers":{"@type":"AggregateOffer","lowPrice":"5.0","highPrice":"6.0"}}</script></head><body><h1>CNC Housing</h1><p>ISO 9001:2015, MOQ 100 pcs, 24 pcs/ctn, 0.055 CBM</p><table><tr><th>Tol</th><td>±0.02 mm</td></tr></table></body></html>',
+    product: "CNC 6061 Housing",
+    market: "US",
+  },
+});
+const SUP = supHtml.result.structuredContent;
+ok(typeof SUP.overallScore === "number" && Array.isArray(SUP.checks) && SUP.checks.length === 6 && Array.isArray(SUP.sources) && SUP.sources.length >= 5,
+   "audit_supplier_page:返回 6 维确定性评分 + 官方规则来源");
+
+const b2bNoRate = await rpc("tools/call", {
+  name: "b2b_carton_landed_cost",
+  arguments: { qty: 200, fob_low_usd: 5, pcs_per_carton: 100, carton_l_cm: 50, carton_w_cm: 40, carton_h_cm: 25, carton_gw_kg: 10, destination: "US" },
+});
+ok(b2bNoRate.result.isError === true && /never guesses/.test(b2bNoRate.result.structuredContent.error),
+   "b2b_carton_landed_cost:缺美国 HTS 基础税率立即拒算,不猜税率");
+const b2bOk = await rpc("tools/call", {
+  name: "b2b_carton_landed_cost",
+  arguments: { qty: 200, fob_low_usd: 5, pcs_per_carton: 100, carton_l_cm: 50, carton_w_cm: 40, carton_h_cm: 25, carton_gw_kg: 10, destination: "US", mode: "ocean_lcl", hts_base_rate_pct: 2.5, section_301_pct: 25 },
+});
+const B2B = b2bOk.result.structuredContent;
+ok(B2B.ok === true && B2B.dutyLow === 275 && B2B.feesLow === 34.25 && Array.isArray(B2B.sources) && B2B.as_of,
+   "b2b_carton_landed_cost:外箱 CBM 与 2026 关税栈精确可核对并带 sources/as_of");
+
 // 12) 输出里永远没有联盟/跟踪参数
-const all = JSON.stringify([d, init, list, lc, claim, rc, dp, rest, res, lad, lad31, rc1, cr]);
+const all = JSON.stringify([d, init, list, lc, claim, rc, dp, rest, res, lad, lad31, rc1, cr, supHtml, b2bOk]);
 const dirty = [/[?&]tag=/, /[?&]ref=/, /[?&]utm_/, /amzn\.to/, /amazon\.[a-z.]+\/(dp|s\?)/].filter((re) => re.test(all));
 ok(dirty.length === 0, "输出零联盟/跟踪参数(命中:" + dirty.length + ")");
 
 // 13) 每次调用都落一行 mcp_call
-ok(rows.length >= 8, "每次工具/资源调用都写了一行 mcp_call(" + rows.length + " 行)");
+ok(rows.length >= 10, "每次工具/资源调用都写了一行 mcp_call(" + rows.length + " 行)");
 const labels = rows.map((r) => String(r[1] || ""));
 ok(labels.includes("landed_cost:goods_value_usd") || labels.some((l) => l.startsWith("landed_cost:goods_value_usd")),
    "调用形状只记参数名:" + labels.filter((l) => l.startsWith("landed_cost")).join(" | "));

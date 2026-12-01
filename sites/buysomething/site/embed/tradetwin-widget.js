@@ -250,7 +250,7 @@
           "</div>" +
           '<div class="tt-foot">' +
             (res.vatNote ? esc(res.vatNote) + " " : "") +
-            "Indicative range protects supplier floor pricing and never constitutes a customs classification ruling (HTS hint: " + esc(cfg.htsHint || "confirm on hts.usitc.gov") + '). Verify rates on <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">hts.usitc.gov</a> · Powered by <a href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener">TradeTwin</a>.' +
+            "Indicative range protects supplier floor pricing and never constitutes a customs classification ruling (HTS hint: " + esc(cfg.htsHint || "confirm on hts.usitc.gov") + '). Verify rates on <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">hts.usitc.gov</a> · Powered by <a href="https://source.agiscorecard.com/tradetwin?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=tradetwin-audit-en" target="_blank" rel="noopener">TradeTwin</a>.' +
           "</div>" +
         "</div>";
 

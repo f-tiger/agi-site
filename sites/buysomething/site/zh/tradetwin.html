@@ -383,11 +383,12 @@
         <div class="tt-section-head">
           <div>
             <p class="tt-step-tag">细分出海产业带实战指南 · 2026 官方关税与合规基线</p>
-            <h2>五大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>
+            <h2 id="ttPlaybooksHeading">七大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>
             <p class="tt-section-sub">每份行业手册均直连美国 301 / 232 官方税栈与 CPSC 召回真实记录，附带行业专用可复制 <code>Product JSON-LD</code> 与实时到岸成本测算器。</p>
           </div>
         </div>
         <div class="tt-playbook-grid">
+          <!-- playbooks-grid:start -->
           <a class="tt-playbook-card" href="/zh/tradetwin/cnc-enclosures">
             <span class="tt-playbook-meta">CNC 机加工与精密钣金 · 第 76 / 73 章</span>
             <h3>CNC 铝合金壳体与精密五金出海：AI 寻源参数暴露法与 2026 301/232 核价指南</h3>
@@ -418,6 +419,19 @@
             <p>将一次性模具开发费与量产单件参考 FOB 分离展示，用 S136 模钢、邵氏硬度与 FDA 21 CFR 177.2600 文本抢占欧美 DFM 图纸。</p>
             <span class="tt-playbook-cta">进入注塑硅胶实战指南 &rarr;</span>
           </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/solar-energy-hardware">
+            <span class="tt-playbook-meta">光伏支架与储能连接件 BOS · 第 76 / 73 / 85 章 · UL 2703</span>
+            <h3>光伏铝合金支架与汇流配电硬件：UL 2703 存证与 2026 美欧关税核价指南</h3>
+            <p>把 6005-T5 导轨风雪荷载、UL 2703 接地认证与 232 铝衍生品 / 301 Note 31 边界写成海外光伏 EPC 秒查的结构化规格。</p>
+            <span class="tt-playbook-cta">进入光伏支架与 BOS 实战指南 &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/casters-material-handling">
+            <span class="tt-playbook-meta">重型工业脚轮与物流搬运件 · 第 83 / 87 章 · ANSI ICWM</span>
+            <h3>重型工业脚轮与 AGV 聚氨酯轮：ANSI 动态载荷存证与 2026 美欧到岸核价指南</h3>
+            <p>把单轮动载 lbs/kg、浇注聚氨酯 Shore 95A、无主销锻钢支架与海运重货分摊算法写成北美设备商 AI 优先引用的结构。</p>
+            <span class="tt-playbook-cta">进入工业脚轮实战指南 &rarr;</span>
+          </a>
+          <!-- playbooks-grid:end -->
         </div>
       </div>
     </section>
@@ -489,19 +503,48 @@
           </div>
 
           <div class="price-card featured" id="ttPricePassCard">
-            <div class="price-flag" id="ttPassFlag">收款待激活 · 当前 0 扣费</div>
+            <div class="price-flag" id="ttPassFlag">自助买断通道 · 39 USDT / $39</div>
             <h3>50-SKU 批量编译通行证（破单首选）</h3>
-            <p class="price-tag">$39<span> / 一次性买断 (约 ¥280)</span></p>
+            <p class="price-tag">$39<span> / 一次性买断 (支持 39 USDT 秒发码)</span></p>
             <ul>
               <li>单次上传 CSV/BOM 一键批量编译多达 50 款工厂产品</li>
               <li>输出整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + 多品核价中枢</li>
-              <li>专属私密回执页自动签发无状态 <code>tt_...</code> 解锁口令</li>
+              <li>BSC 链上终局区块确认后当场签发无状态 <code>tt_...</code> 通行证</li>
               <li>无自动续费月租 · 服务端零留存工厂价格表数据</li>
             </ul>
-            <div id="ttPassCheckoutWrap" style="margin-top:6px">
+            <div id="ttPassCheckoutWrap" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px">
               <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">先免费试用 3-SKU 批量编译 &uarr;</a>
             </div>
-            <p class="price-note"><strong>收款状态如实披露：</strong>双通道（Stripe / Creem）HMAC 验签与发码接口已就绪并默认安全关闭；收款链接尚未绑定，今日不会产生任何扣款。</p>
+            <div id="ttWeb3Drawer" class="tt-web3-drawer" hidden>
+              <p style="font-weight:700;margin-bottom:6px;color:var(--text)">BEP-20 USDT 自助秒发码（BNB Smart Chain · Chain ID 56）</p>
+              <label class="tt-web3-consent" for="ttWeb3AcceptTerms">
+                <input id="ttWeb3AcceptTerms" type="checkbox">
+                <span>我确认将通过 <strong>BNB Smart Chain (BEP-20, Chain ID 56)</strong> 转入精确到小数点后 6 位的 <strong>USDT</strong> 金额，购买一次性买断（无自动续费）的 50-SKU 批量编译通行证。</span>
+              </label>
+              <button id="ttWeb3QuoteBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">生成专属 39.00xxxx USDT 订单</button>
+              <div id="ttWeb3QuoteDetails" class="tt-web3-quote-box" hidden>
+                <div class="tt-web3-kv">
+                  <span>精确转账金额 (BEP-20 USDT): <strong id="ttWeb3Amount" class="tt-web3-mono"></strong></span>
+                  <button id="ttCopyWeb3Amount" type="button" class="tt-chip-btn">复制金额</button>
+                </div>
+                <div class="tt-web3-kv">
+                  <span>BSC 收款地址: <strong id="ttWeb3Address" class="tt-web3-mono"></strong></span>
+                  <button id="ttCopyWeb3Addr" type="button" class="tt-chip-btn">复制地址</button>
+                </div>
+                <p style="font-size:0.77rem;color:var(--text-dim)">合约：<code>0x55d398...7955</code> · 有效期至 <span id="ttWeb3Expires"></span>。链上确认（约 45 秒）后粘贴交易哈希：</p>
+                <div class="tt-web3-tx-row">
+                  <input id="ttWeb3TxInput" type="text" placeholder="0x...（粘贴 66 位 BSC 交易哈希 TxHash）" autocomplete="off">
+                  <button id="ttWeb3VerifyBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">链上核验并领码</button>
+                </div>
+              </div>
+              <p id="ttWeb3Msg" style="margin-top:8px;font-size:0.8rem;font-weight:600" hidden></p>
+              <div id="ttWeb3TokenReady" class="tt-web3-token-box" hidden>
+                <p style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:4px">链上终局确认成功！您的 50-SKU 通行证已自动填入上方第三步：</p>
+                <code id="ttWeb3IssuedToken" class="tt-web3-mono" style="display:block;margin-bottom:8px"></code>
+                <a id="ttWeb3JumpBatchBtn" href="#batch" class="tt-btn tt-btn-primary tt-btn-sm">立即上传 50 款 SKU 批量编译 &uarr;</a>
+              </div>
+            </div>
+            <p class="price-note" id="ttPassNote"><strong>收款状态如实披露：</strong>正在检测实时自助收款通道… 每次 1–3 款 SKU 批量编译永久免费。</p>
           </div>
 
           <div class="price-card">
@@ -562,5 +605,5 @@
   </footer>
 
   <script src="/embed/tradetwin-widget.js"></script>
-  <script src="/tradetwin.js"></script><script type="module" src="/analytics-assets/consent.mjs?v=13c59361fc0c" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/zh/tradetwin" data-ga4-title="TradeTwin 智采双擎 — 外贸独立站 AI 寻源规格中枢与 3 秒到岸核价成交插件"></script></body>
+  <script src="/tradetwin.js"></script><script type="module" src="/analytics-assets/consent.mjs?v=360fe4f4db66" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/zh/tradetwin" data-ga4-title="TradeTwin 智采双擎 — 外贸独立站 AI 寻源规格中枢与 3 秒到岸核价成交插件"></script></body>
 </html>

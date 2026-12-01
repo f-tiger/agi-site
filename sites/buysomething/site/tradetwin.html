@@ -383,11 +383,12 @@
         <div class="tt-section-head">
           <div>
             <p class="tt-step-tag">Industry Vertical Playbooks · Official 2026 Tariff &amp; Compliance Baselines</p>
-            <h2>5 High-Ticket Manufacturing Playbooks: AI-Sourcing Schema &amp; Landed-Cost Blueprints</h2>
+            <h2 id="ttPlaybooksHeading">7 High-Ticket Manufacturing Playbooks: AI-Sourcing Schema &amp; Landed-Cost Blueprints</h2>
             <p class="tt-section-sub">Each playbook combines dated US Section 301 / Section 232 / CPSC enforcement facts with ready-to-paste <code>Product</code> JSON-LD and a live vertical landed-cost calculator.</p>
           </div>
         </div>
         <div class="tt-playbook-grid">
+          <!-- playbooks-grid:start -->
           <a class="tt-playbook-card" href="/tradetwin/cnc-enclosures">
             <span class="tt-playbook-meta">CNC Machining &amp; Sheet Metal · Ch. 76 / 73</span>
             <h3>CNC Aluminum &amp; Sheet-Metal Enclosures: AI Shortlist &amp; 2026 §301/§232 Landed-Cost Guide</h3>
@@ -418,6 +419,19 @@
             <p>Separate custom NRE mold tooling from reference piece-part FOB guardrails with Shore A durometers, S136 steel, and FDA 21 CFR 177.2600 proof.</p>
             <span class="tt-playbook-cta">Open Molding &amp; Silicone Playbook &rarr;</span>
           </a>
+          <a class="tt-playbook-card" href="/tradetwin/solar-energy-hardware">
+            <span class="tt-playbook-meta">Solar Mounting &amp; BOS Hardware · Ch. 76 / 73 / 85 · UL 2703</span>
+            <h3>Commercial Solar Racking &amp; BOS Hardware: UL 2703 Proof &amp; §301/§232 Tariff Playbook</h3>
+            <p>Clarify 6005-T5 aluminum rail wind/snow ratings, UL 2703 bonding clauses, and exact §232 vs §301 Note 31 boundaries for EPC buyers.</p>
+            <span class="tt-playbook-cta">Open Solar BOS Playbook &amp; Live Calculator &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/tradetwin/casters-material-handling">
+            <span class="tt-playbook-meta">Industrial Casters &amp; Wheels · Ch. 83 / 87 · ANSI ICWM</span>
+            <h3>Heavy-Duty Industrial Casters &amp; Material-Handling Wheels: ANSI ICWM Schema &amp; §232/§301 Guide</h3>
+            <p>Publish dynamic load ratings (kg/lbs), PU-on-cast-iron Shore hardness, kingpinless rig specs, and dense ocean LCL landed cost.</p>
+            <span class="tt-playbook-cta">Open Casters &amp; Handling Playbook &rarr;</span>
+          </a>
+          <!-- playbooks-grid:end -->
         </div>
       </div>
     </section>
@@ -489,19 +503,48 @@
           </div>
 
           <div class="price-card featured" id="ttPricePassCard">
-            <div class="price-flag" id="ttPassFlag">Checkout Activating · $0 Charged Today</div>
+            <div class="price-flag" id="ttPassFlag">Instant Self-Serve Pass · 39 USDT / $39</div>
             <h3>50-SKU Batch Compiler Pass</h3>
-            <p class="price-tag">$39<span> / one-time pass</span></p>
+            <p class="price-tag">$39<span> / one-time pass (or 39 USDT BEP-20)</span></p>
             <ul>
               <li>Compile up to 50 SKUs per CSV/TSV export in one click</li>
               <li>Full-factory <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + multi-widget HTML</li>
-              <li>Stateless <code>tt_...</code> receipt token delivered on private claim page</li>
+              <li>Stateless <code>tt_...</code> token issued instantly on finalized BSC confirmation</li>
               <li>Zero recurring subscription · zero CSV data retained on server</li>
             </ul>
-            <div id="ttPassCheckoutWrap" style="margin-top:6px">
+            <div id="ttPassCheckoutWrap" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px">
               <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">Use Free 3-SKU Batch Now &uarr;</a>
             </div>
-            <p class="price-note"><strong>Honest checkout status:</strong> Webhook + token delivery infrastructure is deployed fail-closed; online payment link is not yet enabled, so 1–3 SKU batches are free today and zero charges can occur.</p>
+            <div id="ttWeb3Drawer" class="tt-web3-drawer" hidden>
+              <p style="font-weight:700;margin-bottom:6px;color:var(--text)">Instant BEP-20 USDT Checkout (BNB Smart Chain · Chain ID 56)</p>
+              <label class="tt-web3-consent" for="ttWeb3AcceptTerms">
+                <input id="ttWeb3AcceptTerms" type="checkbox">
+                <span>I confirm sending the exact 6-decimal <strong>BEP-20 USDT</strong> amount on <strong>BNB Smart Chain (Chain ID 56)</strong> for a one-time, non-recurring 50-SKU Batch Compiler Pass.</span>
+              </label>
+              <button id="ttWeb3QuoteBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Generate Exact 39.00xxxx USDT Order</button>
+              <div id="ttWeb3QuoteDetails" class="tt-web3-quote-box" hidden>
+                <div class="tt-web3-kv">
+                  <span>Exact Amount (BEP-20 USDT): <strong id="ttWeb3Amount" class="tt-web3-mono"></strong></span>
+                  <button id="ttCopyWeb3Amount" type="button" class="tt-chip-btn">Copy Amount</button>
+                </div>
+                <div class="tt-web3-kv">
+                  <span>BSC Recipient: <strong id="ttWeb3Address" class="tt-web3-mono"></strong></span>
+                  <button id="ttCopyWeb3Addr" type="button" class="tt-chip-btn">Copy Address</button>
+                </div>
+                <p style="font-size:0.77rem;color:var(--text-dim)">Contract: <code>0x55d398...7955</code> · Window until <span id="ttWeb3Expires"></span>. Paste your BSC tx hash once finalized (~45s):</p>
+                <div class="tt-web3-tx-row">
+                  <input id="ttWeb3TxInput" type="text" placeholder="0x... (66-char BSC transaction hash)" autocomplete="off">
+                  <button id="ttWeb3VerifyBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Verify &amp; Claim Token</button>
+                </div>
+              </div>
+              <p id="ttWeb3Msg" style="margin-top:8px;font-size:0.8rem;font-weight:600" hidden></p>
+              <div id="ttWeb3TokenReady" class="tt-web3-token-box" hidden>
+                <p style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:4px">Verified on-chain! Your 50-SKU Pass Token is loaded into Step 3:</p>
+                <code id="ttWeb3IssuedToken" class="tt-web3-mono" style="display:block;margin-bottom:8px"></code>
+                <a id="ttWeb3JumpBatchBtn" href="#batch" class="tt-btn tt-btn-primary tt-btn-sm">Compile Up to 50 SKUs Now &uarr;</a>
+              </div>
+            </div>
+            <p class="price-note" id="ttPassNote"><strong>Honest checkout status:</strong> Checking live self-serve payment rails… 1–3 SKU batches are always 100% free.</p>
           </div>
 
           <div class="price-card">
@@ -562,5 +605,5 @@
   </footer>
 
   <script src="/embed/tradetwin-widget.js"></script>
-  <script src="/tradetwin.js"></script><script type="module" src="/analytics-assets/consent.mjs?v=13c59361fc0c" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/tradetwin" data-ga4-title="TradeTwin AI — B2B Exporter Agentic Spec Hub &amp; 3-Second Landed-Cost Widget"></script></body>
+  <script src="/tradetwin.js"></script><script type="module" src="/analytics-assets/consent.mjs?v=360fe4f4db66" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/tradetwin" data-ga4-title="TradeTwin AI — B2B Exporter Agentic Spec Hub &amp; 3-Second Landed-Cost Widget"></script></body>
 </html>

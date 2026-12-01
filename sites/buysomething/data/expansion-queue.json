@@ -1,55 +1,93 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
+  "auto_expand_policy": {
+    "max_promotions_per_utc_day": 1,
+    "require_verified_ready": true,
+    "require_analytics_route_registered": true
+  },
   "items": [
     {
       "slug": "tradetwin/cnc-enclosures",
       "working_title": "CNC Aluminum & Sheet-Metal Enclosures: B2B AI-Sourcing & 2026 §301/§232 Playbook",
       "status": "built",
-      "built_at": "2026-11-30"
+      "built_at": "2026-11-30",
+      "hts_chapters": ["76", "73"],
+      "signal_keywords": ["aluminum", "steel", "enclosure", "section 232", "machining"]
     },
     {
       "slug": "tradetwin/custom-packaging",
       "working_title": "Custom Rigid Packaging & Folding Cartons: FSC Proof & Volumetric Landed-Cost Playbook",
       "status": "built",
-      "built_at": "2026-11-30"
+      "built_at": "2026-11-30",
+      "hts_chapters": ["48"],
+      "signal_keywords": ["paperboard", "carton", "packaging", "fsc"]
     },
     {
       "slug": "tradetwin/electronics-assemblies",
       "working_title": "Industrial Connectors, Cable Harnesses & Electronics: UL/CPSC Proof & 2026 Duty Stack",
       "status": "built",
-      "built_at": "2026-11-30"
+      "built_at": "2026-11-30",
+      "hts_chapters": ["85"],
+      "signal_keywords": ["connector", "cable", "lithium", "charger", "electrical"]
     },
     {
       "slug": "tradetwin/led-industrial-lighting",
       "working_title": "Commercial & Industrial LED Lighting: DLC 5.1/UL 1598 Proof & Container CBM Closer",
       "status": "built",
-      "built_at": "2026-11-30"
+      "built_at": "2026-11-30",
+      "hts_chapters": ["94"],
+      "signal_keywords": ["luminaire", "lighting", "led", "high-bay"]
     },
     {
       "slug": "tradetwin/injection-molding-silicone",
       "working_title": "Plastic Injection Molding & LSR Silicone: FDA/ISO 13485 Proof & Unit Landed-Cost Playbook",
       "status": "built",
-      "built_at": "2026-11-30"
+      "built_at": "2026-11-30",
+      "hts_chapters": ["39"],
+      "signal_keywords": ["silicone", "plastic", "molded", "elastomer"]
     },
     {
       "slug": "tradetwin/solar-energy-hardware",
       "working_title": "Commercial Solar Mounting & BOS Hardware: §301 Note 31 / §232 Aluminum Tariff Playbook",
+      "status": "built",
+      "built_at": "2026-12-01",
+      "hts_chapters": ["76", "73", "85"],
+      "signal_keywords": ["solar", "photovoltaic", "inverter", "aluminum", "note 31"]
+    },
+    {
+      "slug": "tradetwin/casters-material-handling",
+      "working_title": "Heavy-Duty Industrial Casters & Material-Handling Wheels: Load-Rating Schema & §232/§301 Guide",
+      "status": "built",
+      "built_at": "2026-12-01",
+      "hts_chapters": ["83", "87"],
+      "signal_keywords": ["caster", "wheel", "polyurethane", "material handling", "steel"]
+    },
+    {
+      "slug": "tradetwin/custom-fasteners-valves",
+      "working_title": "DIN/ASME Stainless Fasteners & Industrial Ball Valves: Mill Test Report Schema & §232 Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-01",
+      "hts_chapters": ["73", "84"],
+      "signal_keywords": ["fastener", "bolt", "stainless", "valve", "steel", "section 232", "301"],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 / §232 signal check."
+    },
+    {
+      "slug": "tradetwin/hvac-ec-fans-blowers",
+      "working_title": "EC Centrifugal Fans & Commercial HVAC Blowers: AMCA/UL 507 Schema & Landed-Cost Playbook",
       "status": "queued",
-      "next_action": "Unlock after >=25 own-URL exporter scans observed on initial 5 vertical playbooks."
+      "hts_chapters": ["84"],
+      "signal_keywords": ["fan", "blower", "hvac", "motor"],
+      "next_action": "Curate bilingual engineering spec rows + register route in business.mjs before flipping to verified_ready."
     },
     {
       "slug": "tradetwin/medical-lab-consumables",
       "working_title": "ISO 13485 Labware & Medical Disposables: FDA 510(k)/CE MDR Text Proof & Landed-Cost Guide",
       "status": "queued",
-      "next_action": "Verify USITC Chapter 90/39 medical tariff notes and add after first 14-day search cohort."
-    },
-    {
-      "slug": "tradetwin/custom-fasteners-valves",
-      "working_title": "DIN/ASME Stainless Fasteners & Industrial Valves: Mill Test Report Schema & §232 Guide",
-      "status": "queued",
-      "next_action": "Verify Section 232 steel derivative proclamations before generating."
+      "hts_chapters": ["90", "39"],
+      "signal_keywords": ["medical", "pipette", "labware", "syringe"],
+      "next_action": "Verify USITC Chapter 90/39 medical tariff notes + register route in business.mjs before flipping to verified_ready."
     }
   ]
 }
