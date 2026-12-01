@@ -1361,18 +1361,24 @@ def sync_workbench_html(raw_html: str, active_verticals: list[dict], lang: str) 
 
 
 def sync_sitemap_xml(raw_xml: str, active_verticals: list[dict], built_dates: dict[str, str]) -> str:
+    existing_lastmod = {
+        loc: mod
+        for loc, mod in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", raw_xml)
+    }
     lines = ["<!-- playbooks-sitemap:start -->"]
     for v in active_verticals:
         slug = v["slug"]
-        d = built_dates.get(slug, "2026-12-01")
+        loc = f"{CANONICAL_ORIGIN}/tradetwin/{slug}"
+        d = existing_lastmod.get(loc) or built_dates.get(slug, "2026-12-01")
         lines.append(
-            f"  <url><loc>{CANONICAL_ORIGIN}/tradetwin/{slug}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
+            f"  <url><loc>{loc}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
         )
     for v in active_verticals:
         slug = v["slug"]
-        d = built_dates.get(slug, "2026-12-01")
+        loc = f"{CANONICAL_ORIGIN}/zh/tradetwin/{slug}"
+        d = existing_lastmod.get(loc) or built_dates.get(slug, "2026-12-01")
         lines.append(
-            f"  <url><loc>{CANONICAL_ORIGIN}/zh/tradetwin/{slug}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
+            f"  <url><loc>{loc}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
         )
     lines.append("  <!-- playbooks-sitemap:end -->")
     block = "\n".join(lines)
