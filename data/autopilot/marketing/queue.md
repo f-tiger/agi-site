@@ -12,7 +12,7 @@ Verify one relevant social account, its audience and allowed publishing scope.
 
 ## bpj-sponsored-placement
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。
 
 https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1
@@ -102,14 +102,14 @@ https://localebatch.agiscorecard.com/?utm_source=owned_task_tutorial&utm_medium=
 
 ## studio-launchdesk-zh
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。
 
 https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1
 
 ## studio-launchdesk-en
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 Prepare a sponsored tool placement, then check live inventory and pay through BPJ.
 
 https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1
@@ -460,20 +460,20 @@ https://agiscorecard.com/zh/workbench/embedpuzzles?utm_source=owned_task_tutoria
 ## tradetwin-audit-zh
 
 draft_ready / 
-30秒实测外贸独立站为什么不被ChatGPT与Perplexity推荐：检测OAI-SearchBot权限、Product JSON-LD与HTML工程参数表，免费导出1-3款SKU的/llms.txt与2026美欧关税3秒到岸核价插件。
+30秒实测外贸独立站为什么被ChatGPT与Perplexity跳过：直观对比长图PDF盲区与结构化改造效果，覆盖9+制造赛道手册，免费导出1-3款SKU的/llms.txt与不漏底价的2026美欧关税3秒核价组件（支持一行接入10工具MCP：claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp）。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-zh&utm_content=v1
 
 ## tradetwin-audit-en
 
 draft_ready / 
-Audit why AI sourcing agents skip your factory website across 6 deterministic HTTP/JSON-LD/spec gates, then export 1-3 SKUs of /llms.txt and an embeddable 2026 US/EU landed-cost widget free.
+See what AI sourcing agents miss on PDF factory pages vs. after TradeTwin: run a free 6-gate HTTP/JSON-LD audit across 9+ OEM vertical playbooks, compile 1-3 SKUs into /llms.txt + MOQ-guardrailed 2026 US/EU landed-cost widgets free, or connect our 10-tool MCP (`claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp`).
 
 https://source.agiscorecard.com/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-en&utm_content=v1
 
 ## tradetwin-batch50-pass
 
 draft_ready / 
-外贸工厂整站多SKU升级：先免费批量编译3款主打品验证效果，再按需使用$39买断通行证单次转换最多50款CSV产品表为/llms.txt与ItemList JSON-LD。
+外贸工厂整站多SKU升级：先下载含s232_pct的UTF-8示例CSV模板免费编译1-3款主打品验证效果，再按需使用39 USDT (BEP-20) 一次性买断通行证（约45秒链上终局发码，零月租，服务端零留存底价）单次一键转换最多50款产品为/llms.txt与ItemList JSON-LD。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1

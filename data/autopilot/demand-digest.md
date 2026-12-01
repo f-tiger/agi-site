@@ -154,10 +154,11 @@
 **创业雷达词表命中(PH/HN/Reddit)**
 - Episode
 **autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-01 (0 pages); no notes
-**第一方需求**:`{"picks": {"bottle-warmer": {"open": 1, "out": 0}, "hair-dryer": {"open": 1, "out": 0}, "led-mask": {"open": 3, "out": 0}, "mamian-skirt": {"open": 3, "out": 0}, "massage-gun": {"open": 1, "out": 0}, `
-**扩展队列**(更新 2026-12-01;built 7 · queued 2 · verified_ready 1;**可建 <3,当天先补货**)
-- `tradetwin/hvac-ec-fans-blowers` — EC Centrifugal Fans & Commercial HVAC Blowers: AMCA/UL 507 Schema & Landed-Cost Playbook · 待办:Curate bilingual engineering spec rows + register route in business.mjs before flipping to verified_ready.
-- `tradetwin/medical-lab-consumables` — ISO 13485 Labware & Medical Disposables: FDA 510(k)/CE MDR Text Proof & Landed-Cost Guide · 待办:Verify USITC Chapter 90/39 medical tariff notes + register route in business.mjs before flipping to verified_ready.
+**第一方需求**:`{"picks": {"bottle-warmer": {"open": 1, "out": 0}, "hair-dryer": {"open": 1, "out": 0}, "led-mask": {"open": 7, "out": 0}, "mamian-skirt": {"open": 3, "out": 0}, "massage-gun": {"open": 1, "out": 0}, `
+**扩展队列**(更新 2026-12-01;built 9 · queued 3 · rejected 1 · verified_ready 5)
+- `tradetwin/linear-motion-guides-ballscrews` — ISO 3408 / DIN 69051 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §232/§301 Guide · 待办:Wave-2 industrial reserve: author bilingual playbook (8483.40 vs 8482.10 + A-570-601 bearing AD scope check) + register in business.mjs after robotics-motion-ac
+- `tradetwin/industrial-heat-exchangers-chillers` — ASME BPVC Sec VIII / UL 1995 Brazed Plate Heat Exchangers & Datacenter Liquid Cold Plates: Thermal Schema & §301 Guide · 待办:Wave-2 industrial reserve: verify HTS 8419.50 vs §232 copper/stainless derivative scope + author bilingual playbook + register route in business.mjs.
+- `tradetwin/pneumatic-valves-air-prep` — ISO 15407 / ISO 8573-1 Industrial Solenoid Valve Islands & FRL Air Preparation Units: Cv Flow Schema & §301 Guide · 待办:Wave-2 industrial reserve: verify HTS 8481.20 pneumatic transmission valves vs 8421.39 FRL dryers + author bilingual playbook + register route in business.mjs.
 
 ## gridlings
 **Trends rising(逐 seed 时效)**

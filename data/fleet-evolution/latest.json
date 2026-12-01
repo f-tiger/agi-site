@@ -5,14 +5,14 @@
   "fleet": {
     "sites": 14,
     "healthy": 31,
-    "membership_ready": 4,
+    "membership_ready": 1,
     "paid_members": 0,
     "active_members": 0,
     "opportunities": 6,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-01T09:34:58.730Z",
+    "membership": "2026-12-01T19:52:13.812Z",
     "health": "2026-12-01T06:51:04Z",
     "ai_referrals": "2026-12-01T06:51:27Z",
     "opportunities": "2026-11-30",
@@ -28,10 +28,10 @@
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-01T09:34:58.730Z",
+    "generated": "2026-12-01T19:52:13.812Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
-    "ok": true,
+    "ok": false,
     "counters_complete": true,
     "sites": [
       {
@@ -39,7 +39,7 @@
         "origin": "https://baipiaoji.com",
         "public": {
           "ok": true,
-          "ready": true,
+          "ready": false,
           "site": "bpj",
           "auto_renew": false,
           "plan_price_units": 9000000,
@@ -60,7 +60,7 @@
         "origin": "https://agiscorecard.com",
         "public": {
           "ok": true,
-          "ready": true,
+          "ready": false,
           "site": "agi",
           "auto_renew": false,
           "plan_price_units": 9000000,
@@ -102,7 +102,7 @@
         "origin": "https://thedollscout.com",
         "public": {
           "ok": true,
-          "ready": true,
+          "ready": false,
           "site": "tds",
           "auto_renew": false,
           "plan_price_units": 9000000,
@@ -300,6 +300,39 @@
   "actions": [
     {
       "site": "agiscorecard",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "baipiaoji",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "thedollscout",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "agiscorecard",
       "kind": "optimize_existing_page",
       "priority": 80,
       "reason": "review the source and fit of topic signals mapped to an existing page; missing page-view events do not establish rejected demand",
@@ -312,55 +345,14 @@
       "mode": "queue"
     },
     {
-      "site": "agiscorecard",
-      "kind": "membership_readiness_check",
-      "priority": 70,
-      "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-      "evidence": {
-        "snapshot_date": "2026-12-01T09:34:58.730Z"
-      },
-      "mode": "observe"
-    },
-    {
-      "site": "baipiaoji",
-      "kind": "membership_readiness_check",
-      "priority": 70,
-      "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-      "evidence": {
-        "snapshot_date": "2026-12-01T09:34:58.730Z"
-      },
-      "mode": "observe"
-    },
-    {
       "site": "getecoback",
       "kind": "membership_readiness_check",
       "priority": 70,
       "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
       "evidence": {
-        "snapshot_date": "2026-12-01T09:34:58.730Z"
+        "snapshot_date": "2026-12-01T19:52:13.812Z"
       },
       "mode": "observe"
-    },
-    {
-      "site": "thedollscout",
-      "kind": "membership_readiness_check",
-      "priority": 70,
-      "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-      "evidence": {
-        "snapshot_date": "2026-12-01T09:34:58.730Z"
-      },
-      "mode": "observe"
-    },
-    {
-      "site": "baipiaoji",
-      "kind": "membership_demand_review",
-      "priority": 64,
-      "reason": "review product-matched own tasks, repeat use and the paid increment before membership expansion; referrer events do not establish qualified buyers",
-      "evidence": {
-        "external_referrer_page_view_events": 550,
-        "paid_members": 0
-      },
-      "mode": "queue"
     },
     {
       "site": "agiscorecard",
@@ -451,7 +443,7 @@
     },
     "baipiaoji": {
       "path": "sites/baipiaoji/data/fleet-evolution.json",
-      "action_count": 2
+      "action_count": 1
     },
     "getecoback": {
       "path": "sites/getecoback/data/fleet-evolution.json",
@@ -609,7 +601,7 @@
   "tradetwin_growth": {
     "source": "data/fleet-money.json (buysomething /api/pulse)",
     "snapshot_generated": "2026-12-01T06:51:32+00:00",
-    "checkout_ready": false,
+    "checkout_ready": null,
     "funnel_28d": {
       "scan_own": 0,
       "autofill_own": 0,

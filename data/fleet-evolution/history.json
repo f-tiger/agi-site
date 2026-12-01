@@ -4411,13 +4411,46 @@
     "fleet": {
       "sites": 14,
       "healthy": 31,
-      "membership_ready": 4,
+      "membership_ready": 1,
       "paid_members": 0,
       "active_members": 0,
       "opportunities": 6,
       "stale_inputs": 0
     },
     "actions": [
+      {
+        "site": "agiscorecard",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "baipiaoji",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "thedollscout",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
       {
         "site": "agiscorecard",
         "kind": "optimize_existing_page",
@@ -4432,55 +4465,14 @@
         "mode": "queue"
       },
       {
-        "site": "agiscorecard",
-        "kind": "membership_readiness_check",
-        "priority": 70,
-        "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-        "evidence": {
-          "snapshot_date": "2026-12-01T09:34:58.730Z"
-        },
-        "mode": "observe"
-      },
-      {
-        "site": "baipiaoji",
-        "kind": "membership_readiness_check",
-        "priority": 70,
-        "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-        "evidence": {
-          "snapshot_date": "2026-12-01T09:34:58.730Z"
-        },
-        "mode": "observe"
-      },
-      {
         "site": "getecoback",
         "kind": "membership_readiness_check",
         "priority": 70,
         "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
         "evidence": {
-          "snapshot_date": "2026-12-01T09:34:58.730Z"
+          "snapshot_date": "2026-12-01T19:52:13.812Z"
         },
         "mode": "observe"
-      },
-      {
-        "site": "thedollscout",
-        "kind": "membership_readiness_check",
-        "priority": 70,
-        "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-        "evidence": {
-          "snapshot_date": "2026-12-01T09:34:58.730Z"
-        },
-        "mode": "observe"
-      },
-      {
-        "site": "baipiaoji",
-        "kind": "membership_demand_review",
-        "priority": 64,
-        "reason": "review product-matched own tasks, repeat use and the paid increment before membership expansion; referrer events do not establish qualified buyers",
-        "evidence": {
-          "external_referrer_page_view_events": 550,
-          "paid_members": 0
-        },
-        "mode": "queue"
       },
       {
         "site": "agiscorecard",
