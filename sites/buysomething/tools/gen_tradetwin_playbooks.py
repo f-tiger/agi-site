@@ -367,7 +367,225 @@ VERTICALS = [
                 ),
                 (
                     "连接器有几十种针数与线长 SKU，怎么一次性生成整站 AI 目录？",
-                    "直接打开工作台第三步（/zh/tradetwin#batch）：每次 1–3 款主打型号永久免费编译 CSV；多达 50 款型号可一键生成整站 /llms.txt 与 ItemList JSON-LD。",
+                    "直接打开工作台第三步（/zh/tradetwin#batch）：可直接输入独立站网址自动抽取产品，或上传 CSV 免费编译 1–3 款主打型号（解锁通行证可单次生成 50 款 /llms.txt）。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "led-industrial-lighting",
+        "chapter_hint": "HTS Chapter 94 (e.g. 9405.42 / 9405.11 — importer confirms on hts.usitc.gov)",
+        "widget": {
+            "brand": "LumenForge Industrial Lighting",
+            "sku": "LF-UFO-150W-DLC",
+            "productName": "DLC 5.1 Premium 150W UFO LED High-Bay Luminaire (210 lm/W, IP65)",
+            "tiers": [
+                {"minQty": 50, "fobLow": 34.00, "fobHigh": 38.50},
+                {"minQty": 200, "fobLow": 30.50, "fobHigh": 33.80},
+                {"minQty": 1000, "fobLow": 27.90, "fobHigh": 30.20},
+            ],
+            "pcsPerCarton": 1,
+            "cartonLcm": 38,
+            "cartonWcm": 38,
+            "cartonHcm": 19,
+            "cartonGwKg": 3.4,
+            "htsHint": "9405.42.84 (buyer confirms on hts.usitc.gov)",
+            "htsBasePct": 3.9,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 4.7,
+            "sampleUsd": 68,
+            "sampleDays": "4–6 days",
+            "sampleUrl": "",
+            "rfqEmail": "projects@example-led-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "DLC 5.1 Premium 150W UFO LED High-Bay Luminaire (120–277V, IP65)",
+            "sku": "LF-UFO-150W-DLC",
+            "mpn": "LF-UFO-150W-DLC",
+            "material": "ADC12 Die-Cast Aluminum Heatsink + Polycarbonate IK08 Lens",
+            "brand": {"@type": "Organization", "name": "Your Commercial LED Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Luminous Efficacy & CCT", "value": "210 lm/W (31,500 lm), 4000K/5000K, CRI >80, 0-10V dimmable"},
+                {"@type": "PropertyValue", "name": "North America & EU Rebate/Safety Certs", "value": "UL 1598, cUL, DLC 5.1 Premium QPL, FCC Part 15, ENEC, CE, RoHS"},
+                {"@type": "PropertyValue", "name": "L70 Lifespan & Surge Protection", "value": "L70 > 100,000 hrs @ 25C (TM-21), 6kV surge, 5-year warranty"},
+                {"@type": "PropertyValue", "name": "Individual Master Carton", "value": "1 pc/ctn · 38x38x19 cm (0.027 CBM) · 3.4 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "9405.42 (confirm on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "27.90",
+                "highPrice": "38.50",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 50, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Commercial & Industrial LED Lighting Playbook · Chapter 94 · UL/DLC",
+            "title": "Industrial & Commercial LED Lighting: DLC/UL Text Proof & 2026 Landed-Cost Playbook",
+            "meta_desc": "How commercial LED high-bay, linear, and outdoor luminaire factories surface lm/W efficacy, DLC 5.1 / UL 1598 text proof, and container CBM landed cost to electrical distributors in AI search.",
+            "h1": "Get Commercial LED Luminaires Cited by Electrical Contractors' AI — and Close Project Samples",
+            "lead": "US electrical wholesalers and ESCO lighting contractors query ChatGPT Search and Perplexity for 120–277V / 347–480V fixtures with verified DLC 5.1 Premium utility-rebate eligibility, UL 1598 listings, and IES photometry. Image-only spec sheets cost LED factories high-margin project bids.",
+            "spec_rows": [
+                ("Efficacy & Input Voltage", "Marketing banner 'Super Bright Energy Saving'", "HTML table: 210 lm/W, 120–277V / 480V, PF >0.95, THD <15%, 0–10V dimming + .IES file link"),
+                ("DLC & UL Rebate Proof", "Tiny UL/DLC logos baked into hero JPG", "Selectable text: UL 1598, DLC 5.1 Premium Product ID format, ENEC, IK08 / IP65 clauses"),
+                ("Container Load & Freight", "Hidden — distributor cannot calculate LCL/FCL freight", "1 pc/ctn (38x38x19 cm = 0.027 CBM · ~1,030 pcs per 20GP) with instant US/EU landed unit math"),
+                ("Photometric Sample Path", "Slow sales back-and-forth for 1 test fixture", "50 / 200 / 1,000 pcs FOB guardrails + $68 96-hour air-express sample with LM-79 report"),
+            ],
+            "tariff_note": "LED luminaires under HTS Chapter 94 (such as 9405.42) typically combine MFN base duty (often 3.9%–6% depending on housing metal vs non-metal) with a 25% China Section 301 tariff plus MPF/HMF. Always have the US importer confirm exact 10-digit classification on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why do US lighting distributors insist on DLC 5.1 and UL 1598 text on the product page?",
+                    "Commercial warehouse and municipal retrofits rely on US utility rebates that require active DesignLights Consortium (DLC) QPL listing and UL 1598 / ETL safety certification. Publishing those exact standard strings in HTML and JSON-LD lets AI procurement agents verify eligibility immediately.",
+                ),
+                (
+                    "How much does ocean freight vs Section 301 tariff add to a $32 FOB LED high-bay in 2026?",
+                    "At 0.027 CBM per fixture, Ocean LCL adds roughly $3.90–$4.50 per unit while a 3.9% HTS base + 25% Section 301 stack adds ~$9.25 in duties plus MPF/HMF — bringing landed cost near ~$45–$48 vs $95+ wholesale distributor pricing. Showing that math live closes sample orders.",
+                ),
+                (
+                    "Can we auto-extract wattage and CCT families straight from our existing lighting website?",
+                    "Yes. Paste your lighting domain into Step 3 (/tradetwin#batch) to auto-discover and compile your first 3 luminaire pages into /llms.txt + ItemList JSON-LD without manual spreadsheet entry.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "商用与工业 LED 照明出海实战 · 海关编码第 94 章 · UL/DLC/ENEC",
+            "title": "工矿灯、线条灯与商业照明独立站：DLC 补贴存证与 2026 整柜/拼箱核价指南",
+            "meta_desc": "面向中山古镇、深圳、宁波商用与工业 LED 照明出海工厂：把光效 lm/W、UL 1598 / DLC 5.1 北美电费补贴资质与单灯外箱 CBM 写成 AI 可引用的结构化规格包。",
+            "h1": "工业与商业 LED 照明独立站：让北美工程商 AI 秒查 DLC 补贴资质并当场拿样",
+            "lead": "北美照明批发商与节能改造工程商（ESCO）在用 AI 寻源工矿灯、泛光灯与线条灯时，第一硬门槛就是『120-277V/480V 宽压、DLC 5.1 北美电网补贴认证、UL 1598 与 IES 配光文件』。只贴精修光效海报的独立站会被工程采购代理直接淘汰。",
+            "spec_rows": [
+                ("光效、电压与调光参数", "详情页只写『高亮节能工矿灯』长图", "HTML 表格明文列出：210 lm/W、120–277V 宽压、PF>0.95、THD<15%、0-10V 调光及 IES 下载"),
+                ("北美补贴与安规编号", "页脚贴一排模糊 UL/DLC 图标无文字", "纯文本声明 UL 1598、DLC 5.1 Premium 认证标准、FCC Part 15、ENEC 与 IP65/IK08 等级"),
+                ("单灯材积与装柜测算", "不写外箱尺寸，工程商算不出海运摊销", "标明 1台/箱（38x38x19cm = 0.027 CBM），3 秒对比海运拼箱与整柜含 301 关税后的到岸单价"),
+                ("工程测样转化闭环", "寄一盏测样也要发十封邮件确认运费", "展示 50/200/1000 盏护栏 FOB 区间 + $68 工程测样直发（附积分球 LM-79 实测报告）"),
+            ],
+            "tariff_note": "第 94 章 LED 灯具（如 9405.42）输美通常按壳体材质适用不同 MFN 基础税率（金属壳体常见 3.9%–6%），并叠加 25% 的 301 条款加征及 MPF/HMF。在页面嵌入透明核价器，能让北美批发商一眼算清相比本地品牌高达 50%+ 的毛利空间。",
+            "faqs": [
+                (
+                    "为什么北美工程照明买家看独立站必查 DLC 5.1 与 UL 1598 文本？",
+                    "美国各州电力公司对仓库、工厂更换高光效 LED 提供高额电费返还补贴（Rebate），前提是灯具具备有效 DLC 5.1 列名与 UL 1598 / ETL 安规。把标准号写成可检索 HTML 文本，AI 寻源工具才会把工厂列入合格短名单。",
+                ),
+                (
+                    "一盏 $32 FOB 的 150W 工矿灯在 2026 年发美国海运拼箱到岸大概多少钱？",
+                    "单灯外箱约 0.027 CBM，海运拼箱运费约摊 $4/盏，叠加确认后的 HTS 基础税率（如 3.9%）+ 25% 301 关税 + MPF/HMF 后到岸约 $45–$48/盏，相比北美本地分销价仍具极强竞争力。用插件 3 秒算明即可打消关税顾虑。",
+                ),
+                (
+                    "工厂网站已经有几十款灯具页面，不想手填 Excel 怎么批量生成 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）直接使用『输入网址自动抓取多 SKU』功能，系统会自动读取贵站 sitemap 并抽取前 3 款产品免费生成 /llms.txt。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "injection-molding-silicone",
+        "chapter_hint": "HTS Chapter 39 (e.g. 3926.90 / 3923.50 — importer confirms on hts.usitc.gov)",
+        "widget": {
+            "brand": "Silicore Precision Molding",
+            "sku": "SPM-LSR-VALVE-04",
+            "productName": "FDA / ISO 13485 Liquid Silicone Rubber (LSR) Precision Duckbill Valve",
+            "tiers": [
+                {"minQty": 2000, "fobLow": 0.48, "fobHigh": 0.58},
+                {"minQty": 10000, "fobLow": 0.34, "fobHigh": 0.41},
+                {"minQty": 50000, "fobLow": 0.24, "fobHigh": 0.29},
+            ],
+            "pcsPerCarton": 2000,
+            "cartonLcm": 42,
+            "cartonWcm": 32,
+            "cartonHcm": 26,
+            "cartonGwKg": 9.8,
+            "htsHint": "3926.90.99 (buyer confirms on hts.usitc.gov)",
+            "htsBasePct": 5.3,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 6.5,
+            "sampleUsd": 85,
+            "sampleDays": "7–10 days (soft-tool / T1)",
+            "sampleUrl": "",
+            "rfqEmail": "tooling@example-molding-oem.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Custom LSR Liquid Silicone & Thermoplastic Injection-Molded Component",
+            "sku": "SPM-LSR-VALVE-04",
+            "mpn": "SPM-LSR-VALVE-04",
+            "material": "Platinum-Cured Liquid Silicone Rubber (Shore 40A–70A) / PC-ABS / PEEK",
+            "brand": {"@type": "Organization", "name": "Your Injection Molding Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Molding Tolerance & Cleanroom", "value": "ISO 3302-1 M1 / DIN 16742, Class 100,000 (ISO 8) cleanroom molding"},
+                {"@type": "PropertyValue", "name": "Biocompatibility & Food-Contact Standards", "value": "ISO 13485:2016, FDA 21 CFR 177.2600, EU LFGB, USP Class VI, RoHS/REACH"},
+                {"@type": "PropertyValue", "name": "Tooling Steel & Cavitation", "value": "NAK80 / S136 hardened mold steel (4–32 cavities), DFM report in 24h"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "2,000 pcs/ctn double PE clean-bagged · 42x32x26 cm (0.035 CBM) · 9.8 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "3926.90 (confirm on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "0.24",
+                "highPrice": "0.58",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 2000, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Custom Injection Molding & LSR Silicone Playbook · Chapter 39 · FDA/ISO 13485",
+            "title": "Plastic Injection Molding & LSR Silicone: FDA/ISO Text Proof & Unit Landed-Cost Playbook",
+            "meta_desc": "How custom injection-molding and liquid-silicone (LSR) factories get shortlisted by medical, baby, and hardware brands in AI search using Shore hardness tables, FDA/LFGB text proof, and landed unit math.",
+            "h1": "Win Custom Injection-Molding & Silicone RFQs in AI Search — With Cleanroom & Landed-Cost Proof",
+            "lead": "Medical-device, kitchenware, and hardware product managers ask Claude and Perplexity for ISO 13485 / IATF 16949 molders specifying S136/NAK80 mold steel, Shore A durometers, and FDA 21 CFR 177.2600 compliance. Factories that publish reference piece-part FOB guardrails plus T1 sample timelines capture DFM drawings first.",
+            "spec_rows": [
+                ("Resin & Durometer", "Generic 'Custom Plastic & Silicone Parts' headline", "HTML table: Platinum LSR (Shore 20A–80A), PC/ABS UL94 V-0, PA66+GF30, PEEK, overmolding"),
+                ("Mold Steel & Cleanroom", "Workshop photo with zero press tonnage or steel grade", "S136 / H13 / NAK80 steel, 50T–650T electric presses, ISO Class 8 cleanroom, 24h Moldflow DFM"),
+                ("FDA / LFGB / ISO Proof", "Unreadable SGS PDF scan buried on subpage", "Plain text: FDA 21 CFR 177.2600, German LFGB, ISO 13485:2016, IATF 16949, USP Class VI"),
+                ("Piece-Part Landed Math", "Refuses any ballpark unit cost before full CAD", "Reference part FOB ($0.24–$0.58 at 2k–50k pcs) + 2026 US/EU landed cost per piece + DFM CTA"),
+            ],
+            "tariff_note": "Molded plastic and silicone articles in HTS Chapter 39 (e.g. 3926.90) vary sharply in Section 301 treatment depending on exact 10-digit subheading and medical/industrial end-use exclusions. Always direct the US importer of record to confirm classification on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "How can a custom injection molder show piece-part pricing when mold tooling is custom?",
+                    "Separate non-recurring mold tooling (quoted in 24h after STEP file DFM review) from reference piece-part FOB guardrails on a benchmark part weight/cavitation. Overseas product managers need piece-part landed cost under 2026 tariffs to validate unit gross margin before funding tooling.",
+                ),
+                (
+                    "What compliance strings matter most for silicone and food/medical plastic exporters in AI search?",
+                    "Explicitly list FDA 21 CFR 177.2600 (elastomers) or 21 CFR 177.1520 (polyolefins), EU 10/2011 / German LFGB, BPA-free / platinum-cured status, and ISO 13485:2016 or IATF 16949 in selectable HTML text and JSON-LD.",
+                ),
+                (
+                    "Why does high-density carton packing give molded components a landed-cost advantage?",
+                    "Small molded silicone and plastic parts pack 1,000–5,000 pcs per 0.035 CBM carton, reducing ocean/air freight to pennies per unit even after 2026 Section 301 duties — a powerful closer when displayed in a 3-second calculator.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "精密注塑模具与液态硅胶（LSR）出海实战 · 海关编码第 39 章 · FDA/ISO 13485",
+            "title": "注塑开模与液态硅胶（LSR）外贸独立站：FDA/LFGB 文本存证与单件到岸核价指南",
+            "meta_desc": "面向东莞、苏州、厦门、宁波精密注塑与硅胶制品出海工厂：把 S136 模仁钢材、邵氏硬度、FDA 21 CFR 177.2600 无尘车间标准与单件含税到岸价写成 AI 短名单结构。",
+            "h1": "精密注塑模具与液态硅胶独立站：用『材料法规存证 + 单件到岸核价』抢下欧美 DFM 图纸",
+            "lead": "欧美医疗耗材、母婴厨具与消费硬件产品经理在用 Claude / Perplexity 筛选开模工厂时，会精确指定『铂金硫化液态硅胶 LSR、FDA 21 CFR 177.2600、十万级无尘车间、S136 模钢』。把工程硬实力与参考单件含税价明文化，才能在客户立项第一时间拿到 3D 图纸。",
+            "spec_rows": [
+                ("原料牌号与硬度范围", "标题只写『专业注塑硅胶定制厂家』", "HTML 参数表明文列出：铂金硫化 LSR（Shore 20A–80A）、PC/ABS 阻燃、PA66+GF30、PEEK 双色包胶"),
+                ("模仁钢材与机台吨位", "只放几张注塑机照片无任何设备参数", "写明 S136/NAK80/H13 模钢寿命、50T–650T 电动注塑机、ISO Class 8 十万级无尘室及 24h DFM 模流分析"),
+                ("食品级与医疗体系认证", "贴一张缩略 SGS 报告首页图（AI 读不出标准号）", "纯文本声明 FDA 21 CFR 177.2600、德国 LFGB、ISO 13485:2016、IATF 16949 与 USP Class VI"),
+                ("参考单价与模具分离报价", "客户还没算清量产毛利就被迫先谈几万块模具费", "用典型参考件展示 2k/10k/50k 单件 FOB 区间与含税到岸分摊价，模具费引导提交 STEP 图纸 24h 评估"),
+            ],
+            "tariff_note": "第 39 章塑胶与硅胶制品（如 3926.90）输美通常涉及约 5.3% MFN 基础税率 + 301 条款加征（不同 10 位医疗/工业子目税率差异较大）。由于硅胶小件单箱可装数千件、单件海空运摊销极低，算清到岸单价往往能让欧美买家惊喜下单。",
+            "faqs": [
+                (
+                    "开模定制产品模具费都不一样，独立站怎么放参考核价组件？",
+                    "把一次性模具开发费（NRE Tooling，交由 24h DFM 工程师看 STEP 图评估）与量产单件参考区间（Piece-part FOB）分开展示。欧美立项经理必须先验证量产含税单件毛利成立，才会批准打样与开模预算。",
+                ),
+                (
+                    "硅胶与塑胶工厂在网页上写哪些英文法规词最容易被海外 AI 推荐？",
+                    "必须在 HTML 表格与 Product JSON-LD 中写出完整法规号：FDA 21 CFR 177.2600（硅胶/弹性体）、德国 LFGB、EU 10/2011、Platinum-Cured BPA-Free 以及 ISO 13485:2016 / IATF 16949。",
+                ),
+                (
+                    "已经有英文独立站产品目录，怎么最快生成多 SKU 的 AI 索引？",
+                    "直接打开工作台第三步（/zh/tradetwin#batch），粘贴贵司网站域名点击『自动抓取网站产品』，无需手填表格即可自动提取参数并生成 /llms.txt。",
                 ),
             ],
         },
@@ -655,7 +873,7 @@ def selftest() -> None:
     fixture_ladder = {"generated": "2026-11-29", "headings": 77, "additional_rates_seen_pct": [7.5, 10, 15, 25, 50, 100]}
     fixture_recalls = {"generated": "2026-11-29", "window_days": 365, "picks": {"a": {"n": 2}, "b": {"n": 1}}}
     pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls)
-    assert len(pages) == 6, f"expected 6 pages, got {len(pages)}"
+    assert len(pages) == 10, f"expected 10 pages, got {len(pages)}"
     for path, html_doc in pages.items():
         assert html_doc.count("<h1") == 1, f"{path} must have exactly one <h1>"
         assert 'class="site-header"' in html_doc, f"{path} missing site-header"
@@ -666,7 +884,7 @@ def selftest() -> None:
         for entity in ld_blocks[1]["mainEntity"]:
             assert esc(entity["name"]) in html_doc, f"FAQ question missing from visible HTML in {path}"
             assert esc(entity["acceptedAnswer"]["text"]) in html_doc, f"FAQ answer missing from visible HTML in {path}"
-    print("gen_tradetwin_playbooks selftest: OK (6 pages verified)")
+    print("gen_tradetwin_playbooks selftest: OK (10 pages verified)")
 
 
 def main(argv: list[str]) -> int:

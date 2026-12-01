@@ -67,8 +67,8 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     return {name, tool_id: 'mcp-directory', repeat: name === 'mcp_catalog_open'};
   }
   if (host === 'source.agiscorecard.com' &&
-      /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies))?$/.test(pathname) &&
-      ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
+      /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies|led-industrial-lighting|injection-molding-silicone))?$/.test(pathname) &&
+      ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
     return {name, tool_id: 'tradetwin', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
   }
   const tdsSuiteTool = /^\/(?:de\/|zh\/)?ai-tools\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
