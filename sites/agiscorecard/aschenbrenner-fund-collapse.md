@@ -1,6 +1,6 @@
 # Did the Fund Collapse Prove Aschenbrenner Wrong About AGI?
 
-_Last updated: August 20, 2026 · Updated as verdicts change_
+_Last updated: December 1, 2026 · Updated as verdicts change_
 
 **Answer:** No — none of the eight graded predictions moved. Situational Awareness lost about 67% in July 2026 and transferred most of its public stock portfolio to Citadel, per CNBC and Bloomberg. But every verdict on this scorecard carries a pre-registered flip condition, and not one of those conditions references the fund's P&L. The Thesis Tracker stays at 62.5/100. What died in July was a leveraged expression of the thesis — the thesis itself still resolves on evidence, by January 1, 2028.
 

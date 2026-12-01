@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据中心 EC 离心风机与商用 HVAC 风机独立站：AMCA/UL 507 存证与 2026 301 核价指南</title>
+  <meta name="description" content="面向常州、宁波、顺德、台州外转子 EC 离心风机与算力机房 FFU/AHU 风机出海工厂：把 AMCA 210 静压风量工况点、UL 507/Modbus 参数与第 84 章到岸成本写成 AI 采购首选结构。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <meta property="og:title" content="数据中心 EC 离心风机与商用 HVAC 风机独立站：AMCA/UL 507 存证与 2026 301 核价指南">
+  <meta property="og:description" content="面向常州、宁波、顺德、台州外转子 EC 离心风机与算力机房 FFU/AHU 风机出海工厂：把 AMCA 210 静压风量工况点、UL 507/Modbus 参数与第 84 章到岸成本写成 AI 采购首选结构。">
+  <meta property="og:url" content="https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "数据中心 EC 离心风机与商用 HVAC 风机独立站：AMCA/UL 507 存证与 2026 301 核价指南",
+  "description": "面向常州、宁波、顺德、台州外转子 EC 离心风机与算力机房 FFU/AHU 风机出海工厂：把 AMCA 210 静压风量工况点、UL 507/Modbus 参数与第 84 章到岸成本写成 AI 采购首选结构。",
+  "url": "https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "SourceRadar · TradeTwin AI",
+    "url": "https://source.agiscorecard.com/tradetwin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SourceRadar (AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么欧美数据中心和暖通（HVAC）工程师用 AI 搜不到国内优秀的 EC 风机厂？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "热设计工程师向 ChatGPT 提问时会直接限定工况点（如『310mm 后倾 EC 离心风机、450Pa 下风量超 1400 CFM、支持 Modbus RS485、带 UL 507』）。把 P-Q 关键工况点从图片搬进 HTML 表格与 Product JSON-LD，才能直接命中长尾工程寻源。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "离心风机属于典型轻泡货，核价挂件怎么帮海外采购算准单台到岸价？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两台 310mm 风机外箱即达 0.115 CBM。TradeTwin 挂件同时读取单箱体积（CBM）分摊海运/空运费与 8414 项下 MFN + 25% 301 关税，3 秒给出诚实的单台美欧到岸总成本，大幅缩短样机立项周期。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "从 190mm 到 560mm 全系列几十款风轮直径和电压版本，如何一键生成整站 /llms.txt？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 款主力风机，或通过已上线的 39 USDT (BEP-20) 链上自助通道秒领通行码，单次批量编译多达 50 款型号。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="Primary"><a href="/zh/tradetwin" class="active-nav">TradeTwin 工作台</a><a href="/landed-cost">2026 美国关税栈</a><a href="/import-rule-changes">联邦公报新规</a><a href="/mcp">MCP 接口</a><a href="/tradetwin/hvac-ec-fans-blowers" lang="en">English</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">算力机房液冷/风墙与商用 HVAC 风机出海 · 海关编码第 84 章 · AMCA 210 &amp; UL 507</p>
+        <h1>EC 离心风机与算力机房散热模组独立站：用『AMCA 静压工况表 + 3 秒含税核价』承接欧美替代订单</h1>
+        <p class="tt-hero-lead">随着北美与欧洲 AI 数据中心风墙（Fan Wall）、液冷 CDU 散热与洁净室 FFU 扩产，海外热管理工程师正用 AI 搜索交期更快的外转子后倾 EC 离心风机。如果贵厂网站只有一张截图版 P-Q 曲线而没有纯文本风量静压表与 UL 507 认证文本，AI 根本抓不到你的型号。</p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="/zh/tradetwin#scanner">用免费扫描器实测我的独立站网址 →</a>
+          <a class="tt-btn tt-btn-secondary" href="/zh/tradetwin#batch">上传 CSV 批量生成整站 /llms.txt →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <div class="tt-playbook-article">
+          <div>
+            <div class="tt-panel" style="margin-bottom:20px">
+              <p class="tt-step-tag">HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans &amp; blowers — importer confirms on hts.usitc.gov)</p>
+              <h2 style="font-size:1.3rem;margin-bottom:10px">本页直连的美国官方关税与合规基准（零人工编造）</h2>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-dim);line-height:1.55">
+                <li><strong>最高法院 IEEPA 裁决（2026-02-20）</strong>：IEEPA 对等/芬太尼关税违宪失效；现行有效公式为 HTS 基础税率 + 301 条款 + 232 条款 + 海关规费。</li><li><strong>CBP 暂停小包免税（2026-06-24）</strong>：$800 de minimis 免税在所有运输方式下无限期暂停，连寄往美国的工程样品包裹也需按章计税。</li><li><strong>USITC 第 99 章 301 阶梯（同步于 2026-11-30）</strong>：共收录 77 个官方子目，现行附加税率档位为 <code>7.5%, 10%, 15%, 25%, 50%, 100%</code>；301 调查最新动态截至 2026-03-11。</li><li><strong>CBP 海关规费与 CPSC 召回库（同步于 2026-11-30）</strong>：MPF 0.3464%（占位下限 $33）+ 海运 HMF 0.125%；近 365 天官方追踪库共命中 19 条召回记录。</li>
+              </ul>
+              <p style="margin-top:12px;font-size:0.86rem;color:var(--text)">工业及商用离心风机、轴流风机输美通常归入第 84 章（参考税目 8414.59），现行税栈一般叠加第 84 章 MFN 基础税率（约 2.3%–4.7%）+ 25% 对华 301 关税 + CBP MPF/HMF 规费。具体 10 位税号及电机组件附加规则须由美国进口商在 hts.usitc.gov 核准。</p>
+            </div>
+
+            <div class="tt-panel" style="margin-bottom:20px">
+              <h2 style="font-size:1.25rem;margin-bottom:6px">工程采购维度 vs AI Retrieval</h2>
+              <div class="tt-compare-wrap" style="margin-top:10px">
+                <table class="tt-compare-table">
+                  <thead>
+                    <tr>
+                      <th>工程采购维度</th>
+                      <th>传统外贸站死穴（AI 跳过）</th>
+                      <th>TradeTwin 结构化改造（AI 优先引用）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th>风量静压工况点（P-Q）</th><td style="color:var(--red)">产品页只贴一张模糊 P-Q 曲线截图</td><td style="color:var(--green)"><strong>HTML 纯文本列明：AMCA 210 工况点 2,450 m3/h (1,442 CFM) @ 450 Pa、最高静压 780 Pa、声功率 68 dB(A)</strong></td></tr>
+              <tr><th>EC 无刷电机与智能调速</th><td style="color:var(--red)">标题堆砌『高效节能直流风机厂家』</td><td style="color:var(--green)"><strong>结构化标明 IE5 外转子无刷 EC 电机、0–10V / PWM 无级调速 + Modbus RTU RS485 群控遥测、IP55 防护</strong></td></tr>
+              <tr><th>北美安规与动平衡等级</th><td style="color:var(--red)">认证栏只放一排无编号小图标</td><td style="color:var(--green)"><strong>正文写出 UL 507 / CSA C22.2 No. 113 认证、欧盟 ErP 2015 能效达标、ISO 1940 G2.5 动平衡等级</strong></td></tr>
+              <tr><th>泡货体积运费与测样闭环</th><td style="color:var(--red)">叶轮体积大、买家算不清海空运与关税</td><td style="color:var(--green)"><strong>预载 20/100/500 台护栏 FOB 区间 + 8414.59 基础税率与 25% 301 叠加测算 + $125 风洞实测样机 7 天直发</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tt-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                <h2 style="font-size:1.15rem">可直接复制的行业 Product + AggregateOffer JSON-LD 模板</h2>
+                <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-playbook-copy="pbJsonLd">一键复制行业 JSON-LD</button>
+              </div>
+              <pre id="pbJsonLd" class="tt-code-out">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;310mm Backward-Curved EC Centrifugal Fan (Modbus RS485, IP55)&quot;,
+  &quot;sku&quot;: &quot;AP-EC310-48V-MOD&quot;,
+  &quot;mpn&quot;: &quot;AP-EC310-48V-MOD&quot;,
+  &quot;material&quot;: &quot;PA66+GF30 Reinforced Impeller, Die-Cast Aluminum Rotor Housing&quot;,
+  &quot;brand&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Your EC Blower Factory Ltd.&quot;
+  },
+  &quot;additionalProperty&quot;: [
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Duty Point &amp; Airflow (AMCA 210)&quot;,
+      &quot;value&quot;: &quot;2,450 m3/h (1,442 CFM) @ 450 Pa static pressure · max 780 Pa&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Motor &amp; Control Interface&quot;,
+      &quot;value&quot;: &quot;IE5 EC Brushless External Rotor · 0-10V / PWM + Modbus RTU RS485 · IP55&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Safety &amp; Efficiency Compliance&quot;,
+      &quot;value&quot;: &quot;UL 507 / CSA C22.2 No. 113 Recognized, CE ErP 2015/125/EC, RoHS 3&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Export Packing&quot;,
+      &quot;value&quot;: &quot;2 pcs/ctn · 74x39x40 cm (0.115 CBM) · 12.8 kg G.W.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Reference HTS Heading Hint (Buyer Confirms)&quot;,
+      &quot;value&quot;: &quot;8414.59 (confirm exact subheading &amp; Section 301 status on hts.usitc.gov)&quot;
+    }
+  ],
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;lowPrice&quot;: &quot;57.00&quot;,
+    &quot;highPrice&quot;: &quot;84.00&quot;,
+    &quot;offerCount&quot;: &quot;3&quot;,
+    &quot;eligibleQuantity&quot;: {
+      &quot;@type&quot;: &quot;QuantitativeValue&quot;,
+      &quot;minValue&quot;: 20,
+      &quot;unitCode&quot;: &quot;H87&quot;
+    },
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+            </div>
+          </div>
+
+          <aside>
+            <div class="tt-panel" style="position:sticky;top:20px">
+              <p class="tt-step-tag" style="margin-bottom:10px">海外买家端实时到岸核价预览（已预载本行业参数）</p>
+              <div class="tradetwin-landed-widget" data-tradetwin-config="{&quot;brand&quot;: &quot;AeroPulse EC Thermal OEM&quot;, &quot;sku&quot;: &quot;AP-EC310-48V-MOD&quot;, &quot;productName&quot;: &quot;310mm Backward-Curved EC Centrifugal Fan (48VDC / 230VAC, Modbus RS485, IP55)&quot;, &quot;tiers&quot;: [{&quot;minQty&quot;: 20, &quot;fobLow&quot;: 76.0, &quot;fobHigh&quot;: 84.0}, {&quot;minQty&quot;: 100, &quot;fobLow&quot;: 65.5, &quot;fobHigh&quot;: 71.5}, {&quot;minQty&quot;: 500, &quot;fobLow&quot;: 57.0, &quot;fobHigh&quot;: 62.0}], &quot;pcsPerCarton&quot;: 2, &quot;cartonLcm&quot;: 74, &quot;cartonWcm&quot;: 39, &quot;cartonHcm&quot;: 40, &quot;cartonGwKg&quot;: 12.8, &quot;htsHint&quot;: &quot;8414.59.65 (buyer confirms on hts.usitc.gov)&quot;, &quot;htsBasePct&quot;: 2.3, &quot;s301Pct&quot;: 25, &quot;s232Pct&quot;: 0, &quot;euDutyPct&quot;: 2.7, &quot;sampleUsd&quot;: 125, &quot;sampleDays&quot;: &quot;5–7 days&quot;, &quot;sampleUrl&quot;: &quot;&quot;, &quot;rfqEmail&quot;: &quot;rfq@example-ecfan-factory.com&quot;}"></div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+                <a class="tt-btn tt-btn-primary tt-btn-sm" href="/zh/tradetwin#builder">定制我工厂专属的核价组件 →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:18px">FAQ</h2>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item"><h3>为什么欧美数据中心和暖通（HVAC）工程师用 AI 搜不到国内优秀的 EC 风机厂？</h3><p>热设计工程师向 ChatGPT 提问时会直接限定工况点（如『310mm 后倾 EC 离心风机、450Pa 下风量超 1400 CFM、支持 Modbus RS485、带 UL 507』）。把 P-Q 关键工况点从图片搬进 HTML 表格与 Product JSON-LD，才能直接命中长尾工程寻源。</p></article>
+          <article class="tt-faq-item"><h3>离心风机属于典型轻泡货，核价挂件怎么帮海外采购算准单台到岸价？</h3><p>两台 310mm 风机外箱即达 0.115 CBM。TradeTwin 挂件同时读取单箱体积（CBM）分摊海运/空运费与 8414 项下 MFN + 25% 301 关税，3 秒给出诚实的单台美欧到岸总成本，大幅缩短样机立项周期。</p></article>
+          <article class="tt-faq-item"><h3>从 190mm 到 560mm 全系列几十款风轮直径和电压版本，如何一键生成整站 /llms.txt？</h3><p>在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 款主力风机，或通过已上线的 39 USDT (BEP-20) 链上自助通道秒领通行码，单次批量编译多达 50 款型号。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <h2 style="font-size:1.35rem;margin-bottom:6px">更多外贸制造产业带实战手册</h2>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/zh/tradetwin/cnc-enclosures"><span class="tt-playbook-meta">CNC 精密机加工与钣金出海实战 · 海关编码第 76 / 73 章</span><h3>CNC 铝合金壳体与精密五金外贸独立站：AI 寻源进前五与 2026 美欧关税核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/custom-packaging"><span class="tt-playbook-meta">彩盒礼盒与环保纸品包装出海实战 · 海关编码第 48 章 · FSC</span><h3>定制磁吸礼盒与彩盒包装独立站：FSC 文本存证与泡重海空运到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/electronics-assemblies"><span class="tt-playbook-meta">工业连接器、线束与电子组件出海实战 · 海关编码第 85 章 · UL/FCC/CPSC</span><h3>工业连接器、线束与电源模组独立站：UL/IEC 文本存证与 2026 美欧到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/led-industrial-lighting"><span class="tt-playbook-meta">商用与工业 LED 照明出海实战 · 海关编码第 94 章 · UL/DLC/ENEC</span><h3>工矿灯、线条灯与商业照明独立站：DLC 补贴存证与 2026 整柜/拼箱核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/injection-molding-silicone"><span class="tt-playbook-meta">精密注塑模具与液态硅胶（LSR）出海实战 · 海关编码第 39 章 · FDA/ISO 13485</span><h3>注塑开模与液态硅胶（LSR）外贸独立站：FDA/LFGB 文本存证与单件到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/solar-energy-hardware"><span class="tt-playbook-meta">光伏支架与储能 BOS 硬件出海实战 · 海关编码第 76 / 73 / 85 章 · UL 2703</span><h3>光伏铝合金支架与 BOS 配电硬件独立站：UL 2703 存证与 2026 美欧关税核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/casters-material-handling"><span class="tt-playbook-meta">重型工业脚轮与 AGV 驱动轮出海实战 · 海关编码第 83 / 87 章 · ANSI ICWM</span><h3>重型工业脚轮与聚氨酯 AGV 轮独立站：美标安装板参数化与 2026 海运核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/custom-fasteners-valves"><span class="tt-playbook-meta">不锈钢紧固件与工业阀门出海实战 · 海关编码第 73 / 84 章 · EN 10204 3.1</span><h3>美标/德标紧固件与不锈钢阀门独立站：3.1 材质单存证与 2026 232/301 核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · <a href="/zh/tradetwin" style="color:var(--gold)">TradeTwin AI</a> · <a href="/landed-cost" style="color:var(--gold)">2026 US Duty Stack</a> · <a href="/mcp" style="color:var(--gold)">MCP</a></p>
+      <p class="footer-note">仅供外贸工程与商业测算参考，不构成海关归类或法律意见。所有参考税号（HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans &amp; blowers — importer confirms on hts.usitc.gov)）均须由美国登记进口商在 hts.usitc.gov 核准确认。</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>

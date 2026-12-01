@@ -31,8 +31,8 @@ This Markdown mirror is generated from the page; the HTML page is canonical.
 
 按版本核对 Codex CLI 和 Claude Code 适用的公开安全公告，再用虚构任务检验模型回答。
 
-Codex CLI 快照中的最新稳定版 0.171.0 (https://github.com/openai/codex/releases/tag/rust-v0.171.0) · 2026-11-20 00:44:47 UTC 版本来源暂不可读 · 2026-11-21 10:15:08 UTC 上次成功读取 · 2026-11-20 15:21:56 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 本次读取不可用，适用性未知 · 2026-11-21 10:15:08 UTC 官方发布记录 (https://github.com/openai/codex/releases)
+Codex CLI 快照中的最新稳定版 0.172.0 (https://github.com/openai/codex/releases/tag/rust-v0.172.0) · 2026-11-24 00:03:55 UTC 已核对来源 · 2026-11-30 12:23:19 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 最近一次读取成功 · 2026-11-30 12:23:22 UTC 官方发布记录 (https://github.com/openai/codex/releases)
 
-Claude Code 快照中的最新稳定版 2.1.329 (https://github.com/anthropics/claude-code/releases/tag/v2.1.329) · 2026-11-19 22:14:41 UTC 版本来源暂不可读 · 2026-11-21 10:15:08 UTC 上次成功读取 · 2026-11-20 15:21:56 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 本次读取不可用，适用性未知 · 2026-11-21 10:15:08 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
+Claude Code 快照中的最新稳定版 2.1.332 (https://github.com/anthropics/claude-code/releases/tag/v2.1.332) · 2026-11-25 01:32:14 UTC 已核对来源 · 2026-11-30 12:23:19 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 最近一次读取成功 · 2026-11-30 12:23:22 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
 
 来源数据：稳定版本 (https://agiscorecard.com/futures-assets/release-checks/releases.json)、公开安全公告 (https://agiscorecard.com/futures-assets/release-checks/advisories.json)、模型发布 (https://agiscorecard.com/futures-assets/release-checks/models.json)、公开实测 (https://agiscorecard.com/futures-assets/release-checks/runs.json)。

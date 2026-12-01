@@ -67,19 +67,27 @@
     {
       "slug": "tradetwin/custom-fasteners-valves",
       "working_title": "DIN/ASME Stainless Fasteners & Industrial Ball Valves: Mill Test Report Schema & §232 Guide",
-      "status": "verified_ready",
-      "verified_at": "2026-12-01",
+      "status": "built",
+      "built_at": "2026-12-01",
       "hts_chapters": ["73", "84"],
-      "signal_keywords": ["fastener", "bolt", "stainless", "valve", "steel", "section 232", "301"],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 / §232 signal check."
+      "signal_keywords": ["fastener", "bolt", "stainless", "valve", "steel", "section 232", "301"]
     },
     {
       "slug": "tradetwin/hvac-ec-fans-blowers",
-      "working_title": "EC Centrifugal Fans & Commercial HVAC Blowers: AMCA/UL 507 Schema & Landed-Cost Playbook",
-      "status": "queued",
+      "working_title": "Datacenter & HVAC EC Centrifugal Fans & Blowers: AMCA 210/UL 507 Schema & Landed-Cost Playbook",
+      "status": "built",
+      "built_at": "2026-12-01",
       "hts_chapters": ["84"],
-      "signal_keywords": ["fan", "blower", "hvac", "motor"],
-      "next_action": "Curate bilingual engineering spec rows + register route in business.mjs before flipping to verified_ready."
+      "signal_keywords": ["fan", "blower", "hvac", "motor", "datacenter", "cooling"]
+    },
+    {
+      "slug": "tradetwin/robotics-motion-actuators",
+      "working_title": "Precision Planetary Gearboxes, Strain-Wave Reducers & Servo Actuators: AGV/Robotics Schema & §301 Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-01",
+      "hts_chapters": ["84", "85"],
+      "signal_keywords": ["gearbox", "actuator", "servo", "robotics", "motor", "301", "tariff"],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
       "slug": "tradetwin/medical-lab-consumables",

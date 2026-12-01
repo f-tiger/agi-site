@@ -88,6 +88,7 @@ def render(d):
       </a>
       <nav class="main-nav">
         <a href="/#picks">Radar Picks</a>
+        <a href="/tradetwin">TradeTwin AI</a>
         <a href="/landed-cost">Landed Cost</a>
         <a href="/import-rule-changes">Rule Changes</a>
         <a href="/is-alibaba-legit">Alibaba Risk</a>
@@ -103,7 +104,7 @@ def render(d):
       <p class="hero-sub">
         The expensive mistakes in cross-border selling are not arithmetic, they are stale rules. Every change below has a
         publication date and a document number, newest first. For the stack as it stands today, see
-        <a href="/landed-cost">landed cost</a>.
+        <a href="/landed-cost">landed cost</a>; to embed a live 2026 landed-cost widget &amp; AI-readable catalog on your factory site, open <a href="/tradetwin">TradeTwin AI</a>.
       </p>
     </section>
 
@@ -125,7 +126,7 @@ def render(d):
       <p class="rule"><strong>Kept.</strong> Documents from %s.</p>
       <p class="rule"><strong>Out of scope.</strong> %s</p>
       <p class="rule"><strong>No interpretation.</strong> Titles and abstracts are the Federal Register's own words, trimmed but never rewritten. A match means the phrase appears in the document, not that the document affects your shipment.</p>
-      <p class="calc-note">Machine-readable: <a href="/import-rule-changes.json">import-rule-changes.json</a> &middot; agent tool: <a href="/mcp">import_rule_changes</a> (supports <code>since=</code>).</p>
+      <p class="calc-note">Machine-readable: <a href="/import-rule-changes.json">import-rule-changes.json</a> &middot; agent tool: <a href="/mcp">import_rule_changes</a> (supports <code>since=</code>) &middot; B2B exporter workbench: <a href="/tradetwin">TradeTwin AI</a> (<a href="/zh/tradetwin" lang="zh-CN">中文版</a>).</p>
     </section>
 
     <section class="container" style="padding:0 0 2rem">
