@@ -12,7 +12,7 @@ Verify one relevant social account, its audience and allowed publishing scope.
 
 ## bpj-sponsored-placement
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。
 
 https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1
@@ -102,14 +102,14 @@ https://localebatch.agiscorecard.com/?utm_source=owned_task_tutorial&utm_medium=
 
 ## studio-launchdesk-zh
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。
 
 https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1
 
 ## studio-launchdesk-en
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 Prepare a sponsored tool placement, then check live inventory and pay through BPJ.
 
 https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1
@@ -473,7 +473,7 @@ https://source.agiscorecard.com/tradetwin?utm_source=owned&utm_medium=owned&utm_
 
 ## tradetwin-batch50-pass
 
-blocked / live_checkout_not_ready
+draft_ready / 
 外贸工厂整站多SKU升级：先免费批量编译3款主打品验证效果，再按需使用$39买断通行证单次转换最多50款CSV产品表为/llms.txt与ItemList JSON-LD。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1

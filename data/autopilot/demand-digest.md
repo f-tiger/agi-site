@@ -155,10 +155,9 @@
 - Episode
 **autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-01 (0 pages); no notes
 **第一方需求**:`{"picks": {"bottle-warmer": {"open": 1, "out": 0}, "hair-dryer": {"open": 1, "out": 0}, "led-mask": {"open": 3, "out": 0}, "mamian-skirt": {"open": 3, "out": 0}, "massage-gun": {"open": 1, "out": 0}, `
-**扩展队列**(更新 2026-11-30;built 5 · queued 3)
-- `tradetwin/solar-energy-hardware` — Commercial Solar Mounting & BOS Hardware: §301 Note 31 / §232 Aluminum Tariff Playbook · 待办:Unlock after >=25 own-URL exporter scans observed on initial 5 vertical playbooks.
-- `tradetwin/medical-lab-consumables` — ISO 13485 Labware & Medical Disposables: FDA 510(k)/CE MDR Text Proof & Landed-Cost Guide · 待办:Verify USITC Chapter 90/39 medical tariff notes and add after first 14-day search cohort.
-- `tradetwin/custom-fasteners-valves` — DIN/ASME Stainless Fasteners & Industrial Valves: Mill Test Report Schema & §232 Guide · 待办:Verify Section 232 steel derivative proclamations before generating.
+**扩展队列**(更新 2026-12-01;built 7 · queued 2 · verified_ready 1;**可建 <3,当天先补货**)
+- `tradetwin/hvac-ec-fans-blowers` — EC Centrifugal Fans & Commercial HVAC Blowers: AMCA/UL 507 Schema & Landed-Cost Playbook · 待办:Curate bilingual engineering spec rows + register route in business.mjs before flipping to verified_ready.
+- `tradetwin/medical-lab-consumables` — ISO 13485 Labware & Medical Disposables: FDA 510(k)/CE MDR Text Proof & Landed-Cost Guide · 待办:Verify USITC Chapter 90/39 medical tariff notes + register route in business.mjs before flipping to verified_ready.
 
 ## gridlings
 **Trends rising(逐 seed 时效)**
@@ -209,50 +208,50 @@
 - [scout] is there a firebase for agentic backends · 1 天 · 站 -
 
 ## AI 助手引荐(28 天窗,真人 pv 里 referrer 是 ChatGPT/Perplexity/Claude/Copilot 等)
-- 舰队合计 **17** 次 / 真人 pv 81879,剔除已标记噪音站 9744(快照 2026-11-30;09-12 手测基线 69)
-- 其中 claude.ai **2** 次(可能含舰队自己在 claude.ai/code 里的点击,分不开所以不剔除;不含它是 15 次。判定线照旧读合计)
-- agiscorecard: 7 / 67238 pv · perplexity.ai 4, claude.ai 2, kagi.com 1 · ⚠ pv 不是读者数:server-side pageviews; JS page_view beacon 1,641/28d on 2026-09-23
-- baipiaoji: 6 / 555 pv · www.perplexity.ai 4, kagi.com 2
-- getecoback: 1 / 797 pv · www.perplexity.ai 1
-- gridlings: 1 / 3579 pv · https://kagi.com/ 1
-- buysomething: 1 / 290 pv · https://source.agiscorecard.com/?utm_source=chatgpt.com 1
-- gamesledger: 1 / 1008 pv · kagi.com 1
-- thedollscout: 0 / 3050 pv · —
-- goldrush: 0 / 465 pv · —
-- after35: 0 / 1212 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- learn: 0 / 597 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- fanzha: 0 / 594 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- firstjob: 0 / 570 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- codeword: 0 / 1040 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- powerbill: 0 / 884 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- AI 占外部到达(渠道构成快照 2026-11-30,pulse 口径,agi 为服务端计数;只列外部到达 ≥20 且 AI>0 的站):agiscorecard 7/357 = 2.0% · baipiaoji 19/555 = 3.4% · getecoback 1/278 = 0.4% · gridlings 1/64 = 1.6% · gamesledger 1/54 = 1.9%
+- 舰队合计 **16** 次 / 真人 pv 81164,剔除已标记噪音站 9635(快照 2026-12-01;09-12 手测基线 69)
+- 其中 claude.ai **2** 次(可能含舰队自己在 claude.ai/code 里的点击,分不开所以不剔除;不含它是 14 次。判定线照旧读合计)
+- agiscorecard: 7 / 66653 pv · perplexity.ai 4, claude.ai 2, kagi.com 1 · ⚠ pv 不是读者数:server-side pageviews; JS page_view beacon 1,641/28d on 2026-09-23
+- baipiaoji: 6 / 536 pv · www.perplexity.ai 4, kagi.com 2
+- gridlings: 1 / 3537 pv · https://kagi.com/ 1
+- buysomething: 1 / 289 pv · https://source.agiscorecard.com/?utm_source=chatgpt.com 1
+- gamesledger: 1 / 1009 pv · kagi.com 1
+- getecoback: 0 / 791 pv · —
+- thedollscout: 0 / 3053 pv · —
+- goldrush: 0 / 420 pv · —
+- after35: 0 / 1206 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- learn: 0 / 594 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- fanzha: 0 / 596 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- firstjob: 0 / 568 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- codeword: 0 / 1032 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- powerbill: 0 / 880 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- AI 占外部到达(渠道构成快照 2026-12-01,pulse 口径,agi 为服务端计数;只列外部到达 ≥20 且 AI>0 的站):agiscorecard 7/342 = 2.0% · baipiaoji 19/536 = 3.5% · gridlings 1/60 = 1.7% · gamesledger 1/54 = 1.9%
 
 ## 渠道构成(28 天窗;`search` 指真正的搜索引擎引荐,不是排名)
-- 舰队合计(快照 2026-11-30):search 1195 · ai 29 · fleet 56 · social 3 · self 20574 · direct 59866 · other 156
-- baipiaoji: 搜索 496 / AI 19 / 舰队内 0 / 社交 3 / 直接 0 · Google 220 · 前三 google.com 220, cn.bing.com 193, bing.com 42
-- getecoback: 搜索 277 / AI 1 / 舰队内 0 / 社交 0 / 直接 480 · Google 10 · 前三 bing.com 135, duckduckgo.com 79, ecosia.org 29
-- agiscorecard: 搜索 214 / AI 7 / 舰队内 36 / 社交 0 / 直接 51620 · Google 87 · 前三 google.com 87, duckduckgo.com 57, bing.com 43
-- gridlings: 搜索 53 / AI 1 / 舰队内 5 / 社交 0 / 直接 857 · Google 5 · 前三 cn.bing.com 28, bing.com 12, google.com 5
-- gamesledger: 搜索 49 / AI 1 / 舰队内 3 / 社交 0 / 直接 479 · Google 18 · 前三 google.com 18, duckduckgo.com 16, bing.com 9
-- thedollscout: 搜索 44 / AI 0 / 舰队内 0 / 社交 0 / 直接 2970 · Google 34 · 前三 google.com 34, search.yahoo.com 7, ecosia.org 1
-- powerbill: 搜索 15 / AI 0 / 舰队内 3 / 社交 0 / 直接 446 · Google 12 · 前三 google.com 12, m.baidu.com 2, baidu.com 1
-- buysomething: 搜索 11 / AI 0 / 舰队内 0 / 社交 0 / 直接 255 · Google 11 · 前三 google.com 11
+- 舰队合计(快照 2026-12-01):search 1164 · ai 28 · fleet 48 · social 2 · self 20443 · direct 59327 · other 152
+- baipiaoji: 搜索 479 / AI 19 / 舰队内 0 / 社交 2 / 直接 0 · Google 210 · 前三 google.com 210, cn.bing.com 186, bing.com 41
+- getecoback: 搜索 271 / AI 0 / 舰队内 0 / 社交 0 / 直接 481 · Google 10 · 前三 bing.com 130, duckduckgo.com 79, ecosia.org 29
+- agiscorecard: 搜索 205 / AI 7 / 舰队内 30 / 社交 0 / 直接 51136 · Google 81 · 前三 google.com 81, duckduckgo.com 54, bing.com 44
+- gridlings: 搜索 54 / AI 1 / 舰队内 3 / 社交 0 / 直接 829 · Google 5 · 前三 cn.bing.com 29, bing.com 12, google.com 5
+- gamesledger: 搜索 49 / AI 1 / 舰队内 3 / 社交 0 / 直接 485 · Google 17 · 前三 google.com 17, duckduckgo.com 17, bing.com 9
+- thedollscout: 搜索 44 / AI 0 / 舰队内 0 / 社交 0 / 直接 2973 · Google 34 · 前三 google.com 34, search.yahoo.com 7, ecosia.org 1
+- powerbill: 搜索 15 / AI 0 / 舰队内 3 / 社交 0 / 直接 444 · Google 12 · 前三 google.com 12, m.baidu.com 2, baidu.com 1
+- buysomething: 搜索 11 / AI 0 / 舰队内 0 / 社交 0 / 直接 254 · Google 11 · 前三 google.com 11
 - codeword: 搜索 9 / AI 0 / 舰队内 2 / 社交 0 / 直接 555 · Google 7 · 前三 google.com 7, m.baidu.com 2
-- goldrush: 搜索 8 / AI 0 / 舰队内 0 / 社交 0 / 直接 368 · Google 8 · 前三 google.com 8
-- fanzha: 搜索 8 / AI 0 / 舰队内 0 / 社交 0 / 直接 436 · Google 8 · 前三 google.com 8
-- after35: 搜索 6 / AI 0 / 舰队内 4 / 社交 0 / 直接 749 · Google 6 · 前三 google.com 6
-- firstjob: 搜索 3 / AI 0 / 舰队内 1 / 社交 0 / 直接 310 · Google 2 · 前三 google.com 2, baidu.com 1
-- learn: 搜索 2 / AI 0 / 舰队内 2 / 社交 0 / 直接 341 · Google 1 · 前三 google.com 1, baidu.com 1
+- goldrush: 搜索 8 / AI 0 / 舰队内 0 / 社交 0 / 直接 323 · Google 8 · 前三 google.com 8
+- fanzha: 搜索 8 / AI 0 / 舰队内 0 / 社交 0 / 直接 438 · Google 8 · 前三 google.com 8
+- after35: 搜索 6 / AI 0 / 舰队内 4 / 社交 0 / 直接 751 · Google 6 · 前三 google.com 6
+- firstjob: 搜索 3 / AI 0 / 舰队内 1 / 社交 0 / 直接 315 · Google 2 · 前三 google.com 2, baidu.com 1
+- learn: 搜索 2 / AI 0 / 舰队内 2 / 社交 0 / 直接 343 · Google 1 · 前三 google.com 1, baidu.com 1
 - **读法**:自己这一行 Google = 0,就不要做「给 Google 看」的优化(eco 09-15 的教训);`舰队内` 是兄弟站互链真的送来的人,不是链接数。
 ## 钱线仪表盘(28 天窗,各站自己的口径;owner 亲报的 PartnerNet 数字带数据窗)
-- 快照 2026-11-30
-- getecoback: 联盟点击 41 / 付费订单 0 / 订阅 1 · us-market 0 · amazon.com 0 (endpoint)
-- agiscorecard: 联盟点击 — / 付费订单 0 / 订阅 5 · invest_tool_click 1 · /advertise pv 166 · /audits pv 281 (endpoint)
-- baipiaoji: 联盟点击 — / 付费订单 0 / 订阅 0 · go 209 · 厂商 biz 599 · 投稿累计 522 · watches 0 (endpoint)
+- 快照 2026-12-01
+- getecoback: 联盟点击 38 / 付费订单 0 / 订阅 1 · us-market 0 · amazon.com 0 (endpoint)
+- agiscorecard: 联盟点击 — / 付费订单 0 / 订阅 5 · invest_tool_click 1 · /advertise pv 165 · /audits pv 280 (endpoint)
+- baipiaoji: 联盟点击 — / 付费订单 0 / 订阅 0 · go 206 · 厂商 biz 600 · 投稿累计 532 · watches 0 (endpoint)
 - thedollscout: 联盟点击 0 / 付费订单 0 / 订阅 — (endpoint)
-- buysomething: 联盟点击 — / 付费订单 — / 订阅 — · mcp_call 152 · out_click — (endpoint)
+- buysomething: 联盟点击 — / 付费订单 0 / 订阅 0 · mcp_call 151 · out_click — (endpoint)
 - owner 亲报 PartnerNet DE(30 天窗至 2026-09-14):佣金 €11.2 · 112 点击 · 待办 Complete your onboarding checklist(付款/税务信息未填完)
-- 预测记录线(Metaculus bot,快照 2026-11-30):状态 never · 账本 0 条 · 北极星(赛前记录且已结算)0 · house prior Brier 差 None(n=0) · 30 天花费 $0 · 奖金 未报 · 净 —
+- 预测记录线(Metaculus bot,快照 2026-12-01):状态 never · 账本 0 条 · 北极星(赛前记录且已结算)0 · house prior Brier 差 None(n=0) · 30 天花费 $0 · 奖金 未报 · 净 —
 - FutureEval 覆盖探针:抽样 1 题,舰队已存档来源覆盖 0(占比 0.0)
 
 ---

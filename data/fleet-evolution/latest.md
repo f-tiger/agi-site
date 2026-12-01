@@ -5,24 +5,26 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: 1 · paid members: 0 · active members: 0
+- Membership ready: 4 · paid members: 0 · active members: 0
 - Opportunity candidates: 6 · stale inputs: 0
 
 ## Priority actions
 
 | Priority | Site | Action | Mode | Evidence |
 |---:|---|---|---|---|
-| 92 | agiscorecard | membership_health | alert | public_ok=True; ready=False |
-| 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
-| 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
 | 80 | agiscorecard | optimize_existing_page | queue | count=2; query=when are 13f filings due; page=ai-stock-exposure.html; value=420250 |
-| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-01T06:48:42.242Z |
+| 70 | agiscorecard | membership_readiness_check | observe | snapshot_date=2026-12-01T09:34:58.730Z |
+| 70 | baipiaoji | membership_readiness_check | observe | snapshot_date=2026-12-01T09:34:58.730Z |
+| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-01T09:34:58.730Z |
+| 70 | thedollscout | membership_readiness_check | observe | snapshot_date=2026-12-01T09:34:58.730Z |
+| 64 | baipiaoji | membership_demand_review | queue | external_referrer_page_view_events=550; paid_members=0 |
 | 55 | agiscorecard | content_gap | queue | count=4; query=rzai stock; value=17900 |
 | 55 | getecoback | content_gap | queue | count=14; query=makita heizlüfter; value=88050 |
 | 55 | thedollscout | content_gap | queue | count=14; query=cat mode labubu; value=86750 |
 | 52 | getecoback | improve_hot_page | queue | page=/guide/klimaanlage-wann-kaufen.html; n7=33; p7=5 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=465; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3050; ai_referrer_events=0 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=791; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=420; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3053; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
@@ -41,7 +43,7 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 ## TradeTwin B2B growth (SourceRadar)
 
-- Checkout status (4h live window): unknown · Settled 50-SKU Pass orders: 0 (refunded: 0).
+- Checkout status (4h live window): closed · Settled 50-SKU Pass orders: 0 (refunded: 0).
 - 28-day own-input funnel: URL audits 0, Step 2 autofills 0, spec exports 0, free CSV batches 0, paid CSV batches 0, checkout opens 0, pilot queue signups 0.
 - Next action: Bring qualified B2B exporters via vertical playbooks and owned channels to complete first own-URL audits on /tradetwin and /zh/tradetwin.
 
@@ -49,9 +51,9 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-01T06:48:42.242Z | 0 |
-| health | 2026-11-30T20:40:38Z | 1 |
-| ai_referrals | 2026-11-30T20:41:11Z | 1 |
+| membership | 2026-12-01T09:34:58.730Z | 0 |
+| health | 2026-12-01T06:51:04Z | 0 |
+| ai_referrals | 2026-12-01T06:51:27Z | 0 |
 | opportunities | 2026-11-30 | 1 |
 | autopilot_receipt | 2026-12-01 | 0 |
 

@@ -8,8 +8,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。",
       "url": "https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1",
@@ -261,8 +260,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。",
       "url": "https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1",
@@ -275,8 +273,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "Prepare a sponsored tool placement, then check live inventory and pay through BPJ.",
       "url": "https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1",
@@ -946,10 +943,8 @@
     {
       "id": "tradetwin-batch50-pass",
       "site": "buysomething",
-      "state": "blocked",
-      "blockers": [
-        "live_checkout_not_ready"
-      ],
+      "state": "draft_ready",
+      "blockers": [],
       "draft": "外贸工厂整站多SKU升级：先免费批量编译3款主打品验证效果，再按需使用$39买断通行证单次转换最多50款CSV产品表为/llms.txt与ItemList JSON-LD。",
       "url": "https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1",
       "goal": "paid_batch_pass",

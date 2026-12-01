@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T06:49:05.911Z",
+  "as_of": "2026-12-01T09:35:19.667Z",
   "kind": "owned_page_health_not_market_validation",
   "ok": false,
   "site_checks": [
@@ -726,19 +726,18 @@
     }
   ],
   "checkout": {
-    "ready": false,
+    "ready": true,
     "status": "observed",
     "real_payment_verified": null
   },
   "marketing": {
     "queue_fresh": true,
-    "draft_ready": 2,
+    "draft_ready": 3,
     "blocked": [
       {
         "id": "bpj-sponsored-placement",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
@@ -792,15 +791,13 @@
       {
         "id": "studio-launchdesk-zh",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
         "id": "studio-launchdesk-en",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
@@ -1096,12 +1093,6 @@
         "reasons": [
           "review_stale"
         ]
-      },
-      {
-        "id": "tradetwin-batch50-pass",
-        "reasons": [
-          "live_checkout_not_ready"
-        ]
       }
     ],
     "sends": 0
@@ -1225,10 +1216,6 @@
       "priority": "repair",
       "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
       "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "checkout",
-      "reason": "Verify BPJ live Web3 readiness before promoting paid placements."
     },
     {
       "priority": "evidence",
