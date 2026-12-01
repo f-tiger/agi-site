@@ -1,5 +1,7 @@
 # Free AI & AGI Tools and Workplace Practice
 
+_Last updated: December 1, 2026 · Start free without an account_
+
 **Answer:** Start with a concrete question: examine prediction evidence, change AI development assumptions or practise a work task. Each tool identifies its own data and limits. Trackers use published verdicts; the future simulator combines company sources with explicit model assumptions. Simulation frequencies are not calibrated future probabilities. Local records and exports are free; optional AGI membership adds cloud storage and version history.
 
 ---

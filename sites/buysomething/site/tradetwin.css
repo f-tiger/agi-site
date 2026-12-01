@@ -776,12 +776,12 @@ header.site-header .main-nav a.active-nav {
 
 @media (max-width: 920px) {
   .tt-scan-bar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .tt-workbench,
   .tt-batch-grid,
   .tt-playbook-article {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -789,7 +789,7 @@ header.site-header .main-nav a.active-nav {
   .tt-scan-bar,
   .tt-form-grid,
   .tt-tier-inputs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   header.site-header .main-nav {
     display: flex;
@@ -860,7 +860,7 @@ header.site-header .main-nav a.active-nav {
 
 .tt-web3-tx-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   margin-top: 4px;
 }
@@ -886,7 +886,191 @@ header.site-header .main-nav a.active-nav {
 
 @media (max-width: 560px) {
   .tt-web3-tx-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* V2.0 CRO: Before/After AI Extraction Proof, Zero-CSV Badge, MCP Install & 360px Mobile Safeguards */
+.tt-panel,
+.tt-workbench > *,
+.tt-batch-grid > *,
+.tt-playbook-article > *,
+.tt-proof-grid > *,
+.price-grid > *,
+.tt-faq-grid > * {
+  min-width: 0;
+}
+
+.tt-proof-section {
+  padding: 36px 0;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.tt-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.tt-proof-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.tt-proof-card h3 {
+  font-size: 0.98rem;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.tt-proof-card.tt-proof-before {
+  border-top: 3px solid var(--red);
+}
+
+.tt-proof-card.tt-proof-after {
+  border-top: 3px solid var(--green);
+}
+
+.tt-proof-code {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #090c10;
+  border: 1px solid var(--line);
+  color: #dbe6f5;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tt-proof-moat {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.tt-proof-moat strong {
+  color: var(--gold);
+}
+
+.tt-autoextract-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(62, 207, 142, 0.12);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.tt-mcp-box {
+  margin-top: 22px;
+}
+
+.tt-mcp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tt-mcp-head h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.tt-mcp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tt-mcp-cmd-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.tt-mcp-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.tt-mcp-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.79rem;
+  color: #dbe6f5;
+  overflow-x: auto;
+  white-space: nowrap;
+  display: block;
+  padding: 4px 0;
+  max-width: 100%;
+}
+
+.tt-tier-subhead {
+  margin: 26px 0 12px;
+}
+
+.tt-tier-subhead h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+@media (max-width: 920px) {
+  .tt-proof-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-mcp-cmd-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  header.site-header {
+    padding: 8px 16px;
+  }
+  .tt-panel,
+  .tt-proof-card,
+  .price-card {
+    padding: 16px;
+  }
+  .tt-check-list,
+  .tt-faq-grid,
+  .tt-playbook-grid,
+  .price-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-compare-table th,
+  .tt-compare-table td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
   }
 }
 

@@ -25,13 +25,13 @@
     "operatingSystem": "Web",
     "url": "https://source.agiscorecard.com/tradetwin",
     "inLanguage": ["en", "zh-CN"],
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-01",
     "description": "Deterministic B2B exporter website AI-readiness scanner, Product JSON-LD + /specs.md generator, and embeddable 3-second guardrailed US/EU landed-cost & sample widget.",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "description": "Free live URL readiness audit + 1-SKU downloadable JSON-LD, /specs.md, and embeddable landed-cost widget."
+      "description": "Free live URL readiness audit + 1-3 SKU downloadable /llms.txt, JSON-LD, /specs.md, and embeddable landed-cost widget."
     },
     "publisher": {
       "@type": "Organization",
@@ -47,26 +47,34 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Why do ChatGPT Search and Perplexity recommend Alibaba instead of our factory website?",
+        "name": "Why do ChatGPT Search, Claude, and Perplexity skip our factory website — and can we still block GPTBot training?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Non-browser AI retrieval bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) extract clean HTML tables, JSON-LD Product/Offer schemas, and plain-text ISO/UL/CE standards. Most OEM factory sites lock tolerances, MOQs, and carton CBM inside JPG posters or scanned PDFs, or block automated crawlers via WAF."
+          "text": "AI retrieval crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) extract clean HTML spec tables, Product/AggregateOffer JSON-LD, and plain-text ISO/UL/CE standards rather than raster JPG posters or scanned 20MB PDF catalogs. You can block model-training bots (GPTBot, Google-Extended) in robots.txt while keeping search-citation bots allowed; TradeTwin's 6-gate scanner checks both separately."
         }
       },
       {
         "@type": "Question",
-        "name": "How can an OEM factory show landed cost without exposing confidential floor pricing to competitors?",
+        "name": "How can an OEM factory show 3-second landed cost without exposing confidential floor pricing to domestic competitors?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "TradeTwin uses Indicative FOB Guardrails (for example, >=500 pcs: $5.35-$5.85 FOB) combined with master carton CBM and the official 2026 US/EU tariff stack. Buyers see an instant landed unit range and sample checkout button, while exact floor pricing stays gated behind a verified 24h Proforma Invoice."
+          "text": "TradeTwin uses 3-Tier Indicative FOB Guardrails (for example, >=500 pcs: $5.35–$5.85 FOB) paired with master carton CBM and the official 2026 US/EU tariff stack. Serious Western buyers get instant landed unit clarity to justify ordering a paid engineering sample, while your exact floor contract price stays gated behind a verified 24h Proforma Invoice."
         }
       },
       {
         "@type": "Question",
-        "name": "Does TradeTwin classify HS/HTS codes or guarantee customs duties?",
+        "name": "Does TradeTwin assign binding HS/HTS codes or guarantee US/EU customs duties?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Under US customs law, tariff classification is the legal responsibility of the importer of record. TradeTwin computes deterministic landed-cost math using the post-2026-02-20 IEEPA ruling and 2026-06-24 CBP de minimis suspension rules from rates confirmed against hts.usitc.gov or EU TARIC."
+          "text": "No. Under US customs law (19 U.S.C. 1484), tariff classification and entry accuracy are the legal responsibility of the importer of record. TradeTwin provides non-binding candidate HTS chapter hints and computes deterministic math using the post-2026-02-20 IEEPA ruling and 2026-06-24 CBP $800 de minimis suspension rules from rates the importer confirms on hts.usitc.gov or EU TARIC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the embedded widget slow down WordPress/Shopify or store our factory CSV prices on your servers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. tradetwin-widget.js is a lightweight zero-dependency Shadow-DOM script loaded asynchronously with zero cookies and zero third-party tracking beacons on your storefront. Step 3 compiles 1–3 SKUs free forever (or up to 50 SKUs per batch via the one-time 39 USDT BEP-20 pass) ephemerally in memory, retaining zero customer SKUs or FOB prices in server storage."
         }
       }
     ]
@@ -120,6 +128,40 @@
             <span class="tt-metric-lbl">Works on WordPress, Elementor, Shopify &amp; custom sites via one Shadow-DOM <code>&lt;script&gt;</code> tag</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-proof-section" id="proof">
+      <div class="container">
+        <div class="tt-section-head" style="margin-bottom:14px">
+          <div>
+            <p class="tt-step-tag">5-Second Visual Proof · What AI Sourcing Agents Actually Parse</p>
+            <h2>Why PDF/Poster Factory Pages Get Skipped — and What AI Cites After TradeTwin</h2>
+          </div>
+        </div>
+        <div class="tt-proof-grid">
+          <article class="tt-proof-card tt-proof-before">
+            <h3>Before TradeTwin: What ChatGPT, Claude &amp; Perplexity See on a Typical PDF/Poster Factory Page</h3>
+            <pre class="tt-proof-code">GET /products/cnc-housing -&gt; &lt;img&gt; poster1.jpg, &lt;a href="catalog-22mb.pdf"&gt;
+Product JSON-LD:       NONE (0 structured fields)
+Tolerance &amp; Certs:     UNREADABLE (trapped inside raster JPG / scanned PDF)
+MOQ &amp; Carton CBM:      MISSING ("Contact Us on WhatsApp for Price" -&gt; 48h wait)
+2026 US Tariff Stack:  STALE (cites expired $800 de minimis -&gt; buyer distrust)
+-&gt; AI Shortlist Verdict: SKIPPED (Agent cites directory competitor instead)</pre>
+          </article>
+          <article class="tt-proof-card tt-proof-after">
+            <h3>After TradeTwin: What AI Sourcing Agents Cite &amp; Overseas Buyers Calculate in 3 Seconds</h3>
+            <pre class="tt-proof-code">GET /products/cnc-housing + /llms.txt + Product/AggregateOffer JSON-LD
+Verified Specs:        6061-T6 · ±0.02 mm (ISO 2768-f) · EN 60529 IP67 · RoHS 3
+MOQ FOB Guardrails:    &gt;=100: $6.20–$6.90 · &gt;=500: $5.35–$5.85 (floor price safe!)
+Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
+2026-06-24 Duty Math:  HTS Base + §301 (77-heading ladder) + §232 + MPF 0.3464%
+-&gt; AI Shortlist Verdict: CITED + 3-Second Landed Range -&gt; Paid $45 Sample Order</pre>
+          </article>
+        </div>
+        <p class="tt-proof-moat">
+          <strong>Why generic tools fall short:</strong> Generic <code>llms.txt</code> scrapers (<em>Firecrawl, Mintlify</em>) dump raw marketing prose without <code>PropertyValue</code> tolerances or duty math; legacy Chinese B2B site builders (<em>Marketingforce 询盘云, Leadong 领动</em>) lock specs inside JPG/PDF catalogs; and importer-side calculators (<em>SimplyDuty, Freightos</em>) charge per call off-site and cannot embed on your SKU page with pre-loaded carton CBM and MOQ FOB guardrails.
+        </p>
       </div>
     </section>
 
@@ -315,6 +357,7 @@
           <div class="tt-panel">
             <div class="tt-autoextract-box">
               <div class="tt-field">
+                <span class="tt-autoextract-badge">Recommended · Zero Spreadsheet Needed</span>
                 <label for="ttAutoExtractUrl">Zero-CSV Mode · Paste Your Factory Domain or Sitemap URL (Auto-Discovers SKUs)</label>
                 <div class="tt-autoextract-row">
                   <input id="ttAutoExtractUrl" type="url" placeholder="https://your-factory.com (reads /sitemap.xml &amp; product pages)">
@@ -325,7 +368,7 @@
 
             <div class="tt-preset-group" style="margin-bottom:12px">
               <button id="ttBatchSampleBtn" type="button" class="tt-chip-btn">Load 3-SKU Factory Sample CSV</button>
-              <button id="ttBatchTemplateBtn" type="button" class="tt-chip-btn">Download Blank CSV Template</button>
+              <button id="ttBatchTemplateBtn" type="button" class="tt-chip-btn">Download 3-SKU Sample CSV Template (.csv)</button>
               <label class="tt-chip-btn tt-file-label">
                 <input id="ttBatchFile" type="file" accept=".csv,.tsv,.txt">
                 Upload .CSV / .TSV File
@@ -334,7 +377,7 @@
 
             <div class="tt-field">
               <label for="ttBatchCsv">CSV / TSV Catalog Rows (Header + 1–50 SKUs · Processed Ephemerally)</label>
-              <textarea id="ttBatchCsv" rows="7" placeholder="brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,..."></textarea>
+              <textarea id="ttBatchCsv" rows="7" placeholder="brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,...,s232_pct,..."></textarea>
             </div>
 
             <div class="tt-field" style="margin-top:12px">
@@ -372,6 +415,29 @@
               <button id="ttCopyBatchBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Copy Batch Output</button>
               <button id="ttDownloadBatchBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">Download File</button>
               <span id="ttBatchToast" class="tt-toast" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tt-panel tt-mcp-box" id="mcp-install">
+          <div class="tt-mcp-head">
+            <div>
+              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.2 · 10 Keyless Tools (CC BY 4.0)</p>
+              <h3>Connect SourceRadar + TradeTwin Directly Inside Claude Code, Cursor &amp; AI Sourcing Agents</h3>
+              <p class="tt-section-sub" style="margin-top:4px">One command, zero API key, zero account. Gives your coding or procurement agent live access to the 2026-06-24 US tariff stack, 77-heading §301 ladder, CBP CROSS rulings, CPSC recalls, <code>audit_supplier_page</code>, and <code>b2b_carton_landed_cost</code>.</p>
+            </div>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">View All 10 MCP Tools &rarr;</a>
+          </div>
+          <div class="tt-mcp-rows">
+            <div class="tt-mcp-cmd-row">
+              <span class="tt-mcp-label">Claude Code (1-Line CLI):</span>
+              <code id="ttMcpClaudeCmd" class="tt-mcp-code">claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp</code>
+              <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-mcp-copy="ttMcpClaudeCmd" data-mcp-client="claude-code">Copy Command</button>
+            </div>
+            <div class="tt-mcp-cmd-row">
+              <span class="tt-mcp-label">Cursor / VS Code / Windsurf (<code>mcp.json</code>):</span>
+              <code id="ttMcpJsonCmd" class="tt-mcp-code">{"mcpServers":{"sourceradar":{"type":"http","url":"https://source.agiscorecard.com/api/mcp"}}}</code>
+              <button type="button" class="tt-btn tt-btn-secondary tt-btn-sm" data-mcp-copy="ttMcpJsonCmd" data-mcp-client="json-config">Copy JSON</button>
             </div>
           </div>
         </div>
@@ -501,6 +567,59 @@
           </table>
         </div>
 
+        <div class="tt-tier-subhead">
+          <p class="tt-step-tag" style="margin-bottom:4px">Zero-Friction Tier Breakdown · Free Starter vs. 39 USDT 50-SKU Pass</p>
+          <h3>Free Self-Serve (1–3 SKUs) vs. 50-SKU Batch Pass (39 USDT BEP-20, One-Time)</h3>
+        </div>
+        <div class="tt-compare-wrap" id="ttTierCompareWrap">
+          <table class="tt-compare-table" id="ttTierCompareTable">
+            <thead>
+              <tr>
+                <th>Tier Feature &amp; Safeguard</th>
+                <th>Free Self-Serve (1–3 SKUs)</th>
+                <th>50-SKU Batch Pass (39 USDT BEP-20, One-Time)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>Batch Catalog Capacity</strong></td>
+                <td>1–3 SKUs per batch (unlimited runs)</td>
+                <td><strong>Up to 50 SKUs per CSV / website auto-extract in 1 click</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Price &amp; Payment Rail</strong></td>
+                <td>$0 forever (zero login, zero card, zero wallet)</td>
+                <td><strong>39 USDT one-time</strong> on BNB Smart Chain (BEP-20, Chain ID 56, exact <code>39.00xxxx</code> micro-quote · $0 recurring monthly fee)</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Unlock Speed &amp; Token</strong></td>
+                <td>Immediate in browser</td>
+                <td><strong>~45s automated finalized-block verification</strong> &rarr; issues stateless <code>tt_w3_...</code> token auto-filled into Step 3</td>
+              </tr>
+              <tr>
+                <td><strong>Exported Agent &amp; Web Artifacts</strong></td>
+                <td>6-gate URL audit + single-SKU widget + 1–3 SKU <code>/llms.txt</code> &amp; <code>ItemList</code> JSON-LD</td>
+                <td><strong>Full 50-SKU factory <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + <code>/specs-catalog.md</code> + multi-SKU widget hub</strong></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Floor-Price Confidentiality</strong></td>
+                <td>Included: <strong>3-Tier Indicative FOB Guardrails</strong> (e.g. <code>$5.35–$5.85</code> at &gt;=500 pcs) — floor price stays gated behind 24h PI</td>
+                <td>Included: <strong>3-Tier Indicative FOB Guardrails across all 50 SKUs</strong> — exact contract floor price never exposed</td>
+              </tr>
+              <tr>
+                <td><strong>Customs &amp; Tariff Liability Safety</strong></td>
+                <td>Included: Official <code>2026-06-24</code> US (§301 77-heading ladder + §232 + MPF/HMF, $800 de minimis suspended) &amp; EU math + non-binding HTS hint (<code>importer confirms on hts.usitc.gov</code>)</td>
+                <td>Included: Same official <code>2026-06-24</code> US/EU tariff stack + explicit non-binding candidate HTS chapter hint (<code>importer confirms on hts.usitc.gov</code>)</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Data Privacy</strong></td>
+                <td>Ephemeral compilation — <code>0</code> customer SKUs, FOB prices, or CSV rows stored in server D1</td>
+                <td>Ephemeral compilation — <code>0</code> customer SKUs, FOB prices, or CSV rows stored in server D1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="price-grid" style="margin-top:26px">
           <div class="price-card">
             <h3>Self-Serve Starter (1–3 SKUs)</h3>
@@ -593,16 +712,20 @@
         </div>
         <div class="tt-faq-grid">
           <article class="tt-faq-item">
-            <h3>Should we block GPTBot in robots.txt to protect factory data?</h3>
-            <p>You can block <code>GPTBot</code> and <code>Google-Extended</code> (model training crawlers) while keeping <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>, <code>Googlebot</code>, and <code>Bingbot</code> allowed. TradeTwin's scanner explicitly separates citation bots from training bots so you stay discoverable in live buyer searches.</p>
+            <h3>Why do ChatGPT Search, Claude, and Perplexity skip our factory website — and can we still block GPTBot training?</h3>
+            <p>AI retrieval crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) extract clean HTML spec tables, Product/AggregateOffer JSON-LD, and plain-text ISO/UL/CE standards rather than raster JPG posters or scanned 20MB PDF catalogs. You can block model-training bots (GPTBot, Google-Extended) in robots.txt while keeping search-citation bots allowed; TradeTwin's 6-gate scanner checks both separately.</p>
           </article>
           <article class="tt-faq-item">
-            <h3>Will publishing FOB guardrails trigger price wars with domestic peers?</h3>
-            <p>No. You publish an Indicative FOB Range (for example, <code>$5.35–$5.85</code> at 500 pcs) depending on finish, packaging, and testing scope. Serious Western buyers get instant landed-cost clarity to justify ordering a $45 sample, while your exact floor price stays protected behind formal RFQ review.</p>
+            <h3>How can an OEM factory show 3-second landed cost without exposing confidential floor pricing to domestic competitors?</h3>
+            <p>TradeTwin uses 3-Tier Indicative FOB Guardrails (for example, &gt;=500 pcs: $5.35–$5.85 FOB) paired with master carton CBM and the official 2026 US/EU tariff stack. Serious Western buyers get instant landed unit clarity to justify ordering a paid engineering sample, while your exact floor contract price stays gated behind a verified 24h Proforma Invoice.</p>
           </article>
           <article class="tt-faq-item">
-            <h3>Does the embedded widget slow down WordPress or leak buyer data?</h3>
-            <p><code>tradetwin-widget.js</code> is an ~11 KB zero-dependency Shadow-DOM script loaded with <code>async</code>. It sets zero cookies, fires zero external analytics beacons from your site, and runs all CBM/duty math locally in the buyer's browser.</p>
+            <h3>Does TradeTwin assign binding HS/HTS codes or guarantee US/EU customs duties?</h3>
+            <p>No. Under US customs law (19 U.S.C. 1484), tariff classification and entry accuracy are the legal responsibility of the importer of record. TradeTwin provides non-binding candidate HTS chapter hints and computes deterministic math using the post-2026-02-20 IEEPA ruling and 2026-06-24 CBP $800 de minimis suspension rules from rates the importer confirms on hts.usitc.gov or EU TARIC.</p>
+          </article>
+          <article class="tt-faq-item">
+            <h3>Does the embedded widget slow down WordPress/Shopify or store our factory CSV prices on your servers?</h3>
+            <p>No. tradetwin-widget.js is a lightweight zero-dependency Shadow-DOM script loaded asynchronously with zero cookies and zero third-party tracking beacons on your storefront. Step 3 compiles 1–3 SKUs free forever (or up to 50 SKUs per batch via the one-time 39 USDT BEP-20 pass) ephemerally in memory, retaining zero customer SKUs or FOB prices in server storage.</p>
           </article>
         </div>
       </div>

@@ -321,13 +321,44 @@ export function analyzeExporterPage({
   const hasOffer = ldTypes.has("Offer") || ldTypes.has("AggregateOffer") || ldProps.has("offers");
   const hasOrg = ldTypes.has("Organization") || ldTypes.has("Corporation") || ldTypes.has("LocalBusiness");
   const hasFaq = ldTypes.has("FAQPage");
+  let hasRefProductTemplate = false;
+  const refTypes = new Set();
+  const refProps = new Set();
+  if (!hasProduct && ldTypes.has("TechArticle") && hasFaq) {
+    const pbMatch = /<pre\b[^>]*\bid=["']pbJsonLd["'][^>]*>([\s\S]*?)<\/pre>/i.exec(rawHtml);
+    if (pbMatch) {
+      try {
+        const unescapedPb = pbMatch[1]
+          .replace(/&quot;/gi, '"')
+          .replace(/&#39;|&#x27;/gi, "'")
+          .replace(/&lt;/gi, "<")
+          .replace(/&gt;/gi, ">")
+          .replace(/&amp;/gi, "&")
+          .trim();
+        collectJsonLdTypes(JSON.parse(unescapedPb), refTypes, refProps);
+        if (
+          (refTypes.has("Product") || refTypes.has("IndividualProduct") || refTypes.has("ProductGroup")) &&
+          (refTypes.has("Offer") || refTypes.has("AggregateOffer") || refProps.has("offers"))
+        ) {
+          hasRefProductTemplate = true;
+        }
+      } catch {
+        // malformed reference template receives zero credit
+      }
+    }
+  }
   let schemaScore = 0;
-  if (hasProduct) schemaScore += 9;
-  if (hasOffer) schemaScore += 5;
+  if (hasProduct || hasRefProductTemplate) schemaScore += 9;
+  if (hasOffer || hasRefProductTemplate) schemaScore += 5;
   if (hasOrg) schemaScore += 3;
   if (hasFaq) schemaScore += 3;
-  if (!hasProduct && ldBlocks > 0 && ldTypes.size > 0) schemaScore = Math.max(schemaScore, 4);
-  if (ldProps.has("sku") || ldProps.has("mpn") || ldProps.has("additionalProperty")) schemaScore = Math.min(20, schemaScore + 2);
+  if (!hasProduct && !hasRefProductTemplate && ldBlocks > 0 && ldTypes.size > 0) schemaScore = Math.max(schemaScore, 4);
+  if (
+    ldProps.has("sku") || ldProps.has("mpn") || ldProps.has("additionalProperty") ||
+    (hasRefProductTemplate && (refProps.has("sku") || refProps.has("mpn") || refProps.has("additionalProperty")))
+  ) {
+    schemaScore = Math.min(20, schemaScore + 2);
+  }
   const schemaStatus = schemaScore >= 14 ? "pass" : schemaScore >= 6 ? "warn" : "fail";
 
   // 3. Extractable HTML Engineering Specs vs PDF/Image Traps (20 pts)
@@ -344,8 +375,8 @@ export function analyzeExporterPage({
     ["V/W/A", /\b\d+(?:\.\d+)?\s*(?:V|VDC|VAC|W|kW|mA|A|mAh)\b/],
     ["IP-rating", /\bIP[56]\dK?\b/i],
     ["tolerance (±)", /(?:±|\+\/-)\s*0\.\d+\s*mm/i],
-    ["material grade", /\b(?:6061|6063|7075|SUS304|SS304|SS316|ABS|PC\/ABS|UL94|PA66|EPDM|Silicone|350gsm|1200gsm|FSC)\b/i],
-    ["AWG/Hz/bar", /\b\d+\s*(?:AWG|Hz|MHz|bar|MPa|psi|lm)\b/i],
+    ["material grade", /\b(?:6061|6063|7075|SUS304|SS304|SS316L|AISI\s*316L|SS316|42CrMo4|AISI\s*4140|ST52|ePTFE|PTFE|ABS|PC\/ABS|UL94|PA66|EPDM|Silicone|350gsm|1200gsm|FSC)\b/i],
+    ["AWG/Hz/bar", /\b\d+\s*(?:AWG|Hz|MHz|bar|MPa|psi|Pa|lm)\b/i],
   ];
   const unitsFound = unitPatterns.filter(([, re]) => re.test(text)).map(([label]) => label);
   let specScore = 0;
@@ -362,6 +393,9 @@ export function analyzeExporterPage({
     "ISO 9001",
     "ISO 14001",
     "ISO 13485",
+    "ISO 6020",
+    "ISO 29463",
+    "ISO 14644",
     "IATF 16949",
     "UL",
     "CE",
@@ -375,6 +409,15 @@ export function analyzeExporterPage({
     "SGS",
     "Intertek",
     "ASTM",
+    "ASME",
+    "NFPA",
+    "SAE",
+    "NEMA",
+    "IEC",
+    "DIN",
+    "AMCA",
+    "ANSI",
+    "EN 1822",
     "EN71",
     "UN38.3",
     "GPSR",
@@ -383,7 +426,7 @@ export function analyzeExporterPage({
     const escaped = c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(?:^|[^A-Za-z0-9])${escaped}(?:$|[^A-Za-z0-9])`, "i").test(text);
   });
-  const hasCertNumberOrStandard = /\b(?:UL\s*\d{3,5}|EN\s*\d{3,5}|IEC\s*\d{4,5}|ASTM\s*[A-Z]\d{2,4}|FSC-C\d{5,7}|ISO\s*(?:9001|13485|14001)\s*:\s*201\d|Report\s*No|Certificate\s*No)/i.test(text);
+  const hasCertNumberOrStandard = /\b(?:UL\s*\d{2,5}[A-Z]?|EN\s*\d{3,5}|IEC\s*\d{4,5}|SAE\s*J\d{3,4}|NFPA\s*T\d+(?:\.\d+)*|ASTM\s*[A-Z]\d{2,4}|FSC-C\d{5,7}|ISO\s*(?:9001|13485|14001)\s*:\s*201\d|ISO\s*(?:6020|29463|3408|14644|12090|8573|15407)(?:-\d+)?|Report\s*No|Certificate\s*No)/i.test(text);
   let certScore = Math.min(10, certsFound.length * 3) + (hasCertNumberOrStandard ? 5 : 0);
   certScore = Math.min(15, certScore);
   const certStatus = certScore >= 11 ? "pass" : certScore >= 5 ? "warn" : "fail";
@@ -409,7 +452,7 @@ export function analyzeExporterPage({
   // 6. Freshness & 2026 Tariff Accuracy (10 pts)
   const hasRecentYear = /\b202[56]\b/.test(text) || /"dateModified"\s*:\s*"202[56]/i.test(rawHtml);
   const hasTimeTag = /<time\b[^>]*datetime=/i.test(rawHtml) || /property=["']article:modified_time["']/i.test(rawHtml);
-  const hasStaleDeMinimisClaim = /\$800\s+de\s+minimis/i.test(text) && !/(?:suspend|ended|expired|no\s+longer|eliminat)/i.test(text);
+  const hasStaleDeMinimisClaim = /\$800\s+de\s+minimis/i.test(text) && !/(?:suspend|ended|expired|no\s+longer|eliminat|暂停|取消|终止|失效|废止|已无|不再)/i.test(text);
   let freshScore = (hasRecentYear ? 6 : 2) + (hasTimeTag || ldProps.has("dateModified") ? 4 : 0);
   if (hasStaleDeMinimisClaim) freshScore = Math.max(0, freshScore - 6);
   freshScore = Math.min(10, freshScore);
@@ -439,7 +482,7 @@ export function analyzeExporterPage({
       maxScore: 20,
       status: schemaStatus,
       evidence: ldTypes.size
-        ? `Detected JSON-LD types: ${[...ldTypes].join(", ")}${ldProps.size ? ` (fields: ${[...ldProps].join(", ")})` : ""}.`
+        ? `Detected JSON-LD types: ${[...ldTypes].join(", ")}${hasRefProductTemplate ? " + Product/AggregateOffer reference template (#pbJsonLd)" : ""}${ldProps.size ? ` (fields: ${[...ldProps].join(", ")})` : ""}.`
         : "Zero valid application/ld+json blocks detected on page.",
       fix: "Embed Product + AggregateOffer + Organization JSON-LD with SKU, material grade, MOQ range, and compliance additionalProperty.",
     },
@@ -1099,7 +1142,7 @@ function findFirstProductLd(node) {
 }
 
 export function pagesToBatchCsv(pages = []) {
-  const header = "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email";
+  const header = "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,s232_pct,eu_duty_pct,sample_usd,rfq_email";
   const lines = [header];
   pages.forEach((p, idx) => {
     const html = String(p.html || "");
@@ -1151,7 +1194,7 @@ export function pagesToBatchCsv(pages = []) {
     const row = [
       brand, rawSku, name, url, material, tolerance, certs,
       moq1, fobLow, fobHigh, 24, 48, 36, 32, 13.5,
-      "Confirm on hts.usitc.gov", 2.5, 25, 3.7, 45, rfqEmail,
+      "Confirm on hts.usitc.gov", 2.5, 25, 0, 3.7, 45, rfqEmail,
     ].map(csvCell).join(",");
     lines.push(row);
   });

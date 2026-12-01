@@ -10,7 +10,8 @@ const TRADETWIN_LABELS = new Set([
   "scan_own", "scan_demo", "autofill_own", "autocrawl_own",
   "pack_own", "pack_demo", "export_own", "export_demo",
   "batch_free_own", "batch_free_demo", "batch_paid_own",
-  "checkout_open", "pilot_intent", "playbook_copy",
+  "checkout_open", "checkout_quote", "checkout_verified",
+  "pilot_intent", "playbook_copy",
 ]);
 
 async function readBoundedText(res, maxBytes) {
@@ -1009,18 +1010,52 @@ const fleetWrappedWorker = {
       if (origin) {
         try { sameOrigin = new URL(origin).hostname === url.hostname; } catch (e) { sameOrigin = false; }
       }
+      const hasQaFlag = (raw) => {
+        if (!raw) return false;
+        try {
+          const u = new URL(String(raw), url.origin);
+          if (u.pathname.startsWith("/__ci")) return true;
+          const q = u.searchParams;
+          return (
+            q.has("ci") ||
+            q.has("__ci") ||
+            q.has("qa") ||
+            q.has("__qa") ||
+            q.has("__probe") ||
+            (q.get("utm_source") || "").toLowerCase() === "verify"
+          );
+        } catch {
+          return /(?:^|[?&])(?:ci|__ci|qa|__qa|__probe)(?:=|&|$)|(?:^|[?&])utm_source=verify(?:&|$)/i.test(String(raw));
+        }
+      };
       try {
         const b = await request.json();
         const label = String(b.l || "").slice(0, 80);
+        const rawPath = String(b.p || "");
+        const rawRef = request.headers.get("referer") || "";
+        const ua = request.headers.get("user-agent") || "";
+        const cls = uaClass(ua);
+        // Preserve deploy-buysomething.yml smoke beacon ({"n":"calc_use","l":"__ci","p":"/__ci"} via curl)
+        // so /api/selftest?label=__ci remains green while /api/pulse filters out __ci rows.
+        const isCiBeacon = label === "__ci" || rawPath.startsWith("/__ci");
+        const isExcluded = !isCiBeacon && (
+          request.headers.get("dnt") === "1" ||
+          request.headers.get("sec-gpc") === "1" ||
+          cls !== "human" ||
+          b.ci === true ||
+          hasQaFlag(rawRef) ||
+          hasQaFlag(rawPath) ||
+          hasQaFlag(request.url)
+        );
         const labelAllowed = b.n !== "tradetwin_action" || TRADETWIN_LABELS.has(label) || label === "__ci";
-        if (sameOrigin && ALLOWED.has(b.n) && labelAllowed) {
+        if (sameOrigin && ALLOWED.has(b.n) && labelAllowed && !isExcluded) {
           await logRow(env, ctx, {
             name: b.n,
             label,
             value: b.v | 0,
-            path: String(b.p || "").slice(0, 80),
-            ref: (request.headers.get("referer") || "").slice(0, 120),
-            ua_class: "human",
+            path: rawPath.slice(0, 80),
+            ref: rawRef.slice(0, 120),
+            ua_class: isCiBeacon ? cls : "human",
             country: request.cf && request.cf.country || ""
           });
         }
@@ -1105,7 +1140,7 @@ const fleetWrappedWorker = {
           };
           for (const r of (m.results || [])) money[String(r.k)] = r.n | 0;
           const tf = await env.EV.prepare(
-            "SELECT label, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name='tradetwin_action' AND label != '__ci' GROUP BY label"
+            "SELECT label, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name='tradetwin_action' AND (path IS NULL OR path NOT LIKE '/__ci%') AND label != '__ci' GROUP BY label"
           ).all().catch(() => ({ results: [] }));
           const funnel = {};
           for (const r of (tf.results || [])) {
