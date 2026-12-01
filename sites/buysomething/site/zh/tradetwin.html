@@ -300,9 +300,9 @@
       <div class="container">
         <div class="tt-section-head">
           <div>
-            <p class="tt-step-tag">第三步 · 多 SKU 产品表批量编译器与整站 /llms.txt 生成中枢</p>
-            <h2>把 Excel / ERP 导出的产品表一键转化为整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD</h2>
-            <p class="tt-section-sub">粘贴或上传 CSV / TSV 产品表：<strong>每次 1–3 款主打 SKU 100% 永久免费</strong>；输入批量通行证即可单次编译多达 <strong>50 款 SKU（$39 买断制，零月租）</strong>。所有表格数据用完即焚、服务端零留存。</p>
+            <p class="tt-step-tag">第三步 · 网址自动抓品 + 多 SKU 批量编译器与整站 /llms.txt 生成中枢</p>
+            <h2>免手填表格：输入独立站网址或上传产品表，一键生成整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD</h2>
+            <p class="tt-section-sub">零门槛启动：直接粘贴工厂独立站域名自动读取 <code>sitemap.xml</code> 抓取产品参数，或上传 CSV / TSV 表格。<strong>每次 1–3 款主打 SKU 100% 永久免费</strong>；输入批量通行证即可单次编译多达 <strong>50 款 SKU（$39 买断制，零月租）</strong>。所有产品数据服务端零留存。</p>
           </div>
         </div>
 
@@ -313,6 +313,16 @@
 
         <div class="tt-batch-grid">
           <div class="tt-panel">
+            <div class="tt-autoextract-box">
+              <div class="tt-field">
+                <label for="ttAutoExtractUrl">免填表懒人模式 · 输入独立站网址或 Sitemap 自动抓取产品入表</label>
+                <div class="tt-autoextract-row">
+                  <input id="ttAutoExtractUrl" type="url" placeholder="https://your-factory.com（自动解析 /sitemap.xml 与产品页参数）">
+                  <button id="ttAutoExtractBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">输入独立站网址自动抓产品</button>
+                </div>
+              </div>
+            </div>
+
             <div class="tt-preset-group" style="margin-bottom:12px">
               <button id="ttBatchSampleBtn" type="button" class="tt-chip-btn">加载 3-SKU 精密工厂示例 CSV</button>
               <button id="ttBatchTemplateBtn" type="button" class="tt-chip-btn">下载空白 Excel/CSV 模板</button>
@@ -373,7 +383,7 @@
         <div class="tt-section-head">
           <div>
             <p class="tt-step-tag">细分出海产业带实战指南 · 2026 官方关税与合规基线</p>
-            <h2>三大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>
+            <h2>五大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>
             <p class="tt-section-sub">每份行业手册均直连美国 301 / 232 官方税栈与 CPSC 召回真实记录，附带行业专用可复制 <code>Product JSON-LD</code> 与实时到岸成本测算器。</p>
           </div>
         </div>
@@ -395,6 +405,18 @@
             <h3>工业防水连接器、线束与电子模组：UL/CPSC 合规存证与 2026 美国关税栈</h3>
             <p>告别扫描版证书死图：把 UL 2238、FCC Part 15 与 UN38.3 转化为 AI 采购代理可检索文本，规避 CPSC 通报召回雷区。</p>
             <span class="tt-playbook-cta">进入电子连接器实战指南 &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/led-industrial-lighting">
+            <span class="tt-playbook-meta">商用与工业 LED 照明 · 第 94 章 · UL/DLC</span>
+            <h3>工矿灯、线条灯与商业照明：DLC 5.1 北美电费补贴存证与整柜/拼箱核价指南</h3>
+            <p>把 210 lm/W 光效、120–277V/480V 宽压、UL 1598 与 DLC 5.1 认证写成北美工程商 AI 秒查文本，当场算清海运到岸毛利。</p>
+            <span class="tt-playbook-cta">进入 LED 工程照明实战指南 &rarr;</span>
+          </a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/injection-molding-silicone">
+            <span class="tt-playbook-meta">精密注塑与液态硅胶 LSR · 第 39 章 · FDA/ISO</span>
+            <h3>精密注塑开模与液态硅胶：FDA/ISO 13485 法规存证与量产单件到岸核价指南</h3>
+            <p>将一次性模具开发费与量产单件参考 FOB 分离展示，用 S136 模钢、邵氏硬度与 FDA 21 CFR 177.2600 文本抢占欧美 DFM 图纸。</p>
+            <span class="tt-playbook-cta">进入注塑硅胶实战指南 &rarr;</span>
           </a>
         </div>
       </div>
@@ -540,5 +562,5 @@
   </footer>
 
   <script src="/embed/tradetwin-widget.js"></script>
-  <script src="/tradetwin.js"></script></body>
+  <script src="/tradetwin.js"></script><script type="module" src="/analytics-assets/consent.mjs?v=13c59361fc0c" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/zh/tradetwin" data-ga4-title="TradeTwin 智采双擎 — 外贸独立站 AI 寻源规格中枢与 3 秒到岸核价成交插件"></script></body>
 </html>

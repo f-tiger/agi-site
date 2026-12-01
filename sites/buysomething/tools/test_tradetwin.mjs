@@ -14,6 +14,8 @@ import {
   generateAgentSpecPack,
   compileBatchSpecHub,
   buildAuditRemediationMarkdown,
+  discoverProductUrls,
+  pagesToBatchCsv,
 } from "../tradetwin-audit.js";
 import worker from "../worker.js";
 
@@ -474,7 +476,104 @@ ok(
     loggedRows.length === 0
 );
 
-// 10. Bilingual HTML structural & SEO invariants across all 8 public TradeTwin pages
+// 10. 1-Click Website / Sitemap Auto-Extractor (discoverProductUrls + pagesToBatchCsv + Worker /api/tradetwin/extract-catalog)
+const discoveredList = discoverProductUrls({
+  origin: "https://acme-lighting-oem.com",
+  seedUrl: "https://acme-lighting-oem.com/",
+  maxUrls: 3,
+  html: '<a href="/about">About</a><a href="/contact">Contact</a><a href="/products/ufo-150w">UFO 150W</a><a href="https://evil.com/products/x">Ext</a>',
+  sitemapXml: `<urlset>
+    <url><loc>https://acme-lighting-oem.com/privacy-policy</loc></url>
+    <url><loc>https://acme-lighting-oem.com/catalog.pdf</loc></url>
+    <url><loc>https://acme-lighting-oem.com/products/linear-100w</loc></url>
+    <url><loc>https://acme-lighting-oem.com/products/flood-200w</loc></url>
+    <url><loc>https://acme-lighting-oem.com/products/wallpack-80w</loc></url>
+  </urlset>`,
+});
+ok(
+  "discoverProductUrls prioritizes same-origin /products/* URLs, skips /about,/privacy,.pdf,external, and caps at maxUrls=3",
+  discoveredList.length === 3 &&
+    discoveredList.every((u) => u.startsWith("https://acme-lighting-oem.com/products/"))
+);
+
+const crossOriginExtract = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/extract-catalog", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://evil.attacker.test" },
+    body: JSON.stringify({ url: "https://acme-lighting-oem.com" }),
+  }),
+  mockEnv,
+  mockCtx
+);
+ok("Cross-origin POST to /api/tradetwin/extract-catalog is rejected with 403", crossOriginExtract.status === 403);
+
+loggedRows.length = 0;
+globalThis.fetch = async (input) => {
+  const u = typeof input === "string" ? input : input.url;
+  if (u === "https://acme-lighting-oem.com/") {
+    return new Response('<html><head><title>Acme LED OEM</title></head><body><a href="/products/ufo-150w">UFO</a></body></html>', {
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+  if (u === "https://acme-lighting-oem.com/sitemap.xml") {
+    return new Response(
+      '<urlset><url><loc>https://acme-lighting-oem.com/products/ufo-150w</loc></url><url><loc>https://acme-lighting-oem.com/products/linear-80w</loc></url></urlset>',
+      { status: 200, headers: { "content-type": "application/xml" } }
+    );
+  }
+  if (u === "https://acme-lighting-oem.com/products/ufo-150w") {
+    return new Response(
+      '<!doctype html><html><head><title>150W UFO High Bay</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"DLC 5.1 150W UFO High Bay","sku":"ACM-UFO-150","material":"ADC12 Aluminum","brand":{"@type":"Organization","name":"Acme LED OEM"},"offers":{"@type":"AggregateOffer","lowPrice":"29.00","highPrice":"35.00"}}</script></head><body><h1>DLC 5.1 150W UFO High Bay</h1><p>UL 1598, DLC 5.1, RoHS, MOQ 50 pcs</p></body></html>',
+      { status: 200, headers: { "content-type": "text/html" } }
+    );
+  }
+  if (u === "https://acme-lighting-oem.com/products/linear-80w") {
+    return new Response(
+      '<!doctype html><html><head><title>80W Linear Fixture</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"IP65 80W Vapor Tight Linear","sku":"ACM-LIN-80","material":"Polycarbonate IK08","brand":{"@type":"Organization","name":"Acme LED OEM"},"offers":{"@type":"AggregateOffer","lowPrice":"19.50","highPrice":"23.00"}}</script></head><body><h1>IP65 80W Vapor Tight Linear</h1><p>UL 1598, IP65, MOQ 100 pcs</p></body></html>',
+      { status: 200, headers: { "content-type": "text/html" } }
+    );
+  }
+  return new Response("not found", { status: 404 });
+};
+try {
+  const extRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/extract-catalog", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ url: "acme-lighting-oem.com" }),
+    }),
+    mockEnv,
+    mockCtx
+  );
+  const extJson = await extRes.json();
+  ok(
+    "/api/tradetwin/extract-catalog auto-discovers 2 product pages, extracts JSON-LD into CSV + /llms.txt, and stores zero customer rows in D1",
+    extRes.status === 200 &&
+      extJson.ok === true &&
+      extJson.compiledCount === 2 &&
+      extJson.csvText.includes("ACM-UFO-150") &&
+      extJson.llmsTxt.includes("ACM-LIN-80") &&
+      loggedRows.length === 0
+  );
+} finally {
+  globalThis.fetch = origFetch;
+}
+
+// 11. /api/pulse exposes money.tradetwin_orders_by_state, pack_orders_by_state, and subs_total for fleet money_line.py
+const pulseRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/pulse"), mockEnv, mockCtx);
+const pulseJson = await pulseRes.json();
+ok(
+  "/api/pulse includes money.tradetwin_orders_by_state, pack_orders_by_state, and subs_total for fleet money-line telemetry",
+  pulseRes.status === 200 &&
+    pulseJson.ok === true &&
+    pulseJson.money &&
+    typeof pulseJson.money.subs_total === "number" &&
+    pulseJson.money.tradetwin_orders_by_state &&
+    pulseJson.money.pack_orders_by_state
+);
+
+// 12. Bilingual HTML structural & SEO invariants across all 12 public TradeTwin pages (2 workbenches + 10 vertical playbooks)
 for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
   ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "en"],
   ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN"],
@@ -484,6 +583,10 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
   ["zh/tradetwin/custom-packaging.html", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "zh-CN"],
   ["tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "en"],
   ["zh/tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "zh-CN"],
+  ["tradetwin/led-industrial-lighting.html", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "en"],
+  ["zh/tradetwin/led-industrial-lighting.html", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "zh-CN"],
+  ["tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "en"],
+  ["zh/tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "zh-CN"],
 ]) {
   const html = fs.readFileSync(path.join(SITE, rel), "utf8");
   const h1Count = (html.match(/<h1\b/gi) || []).length;

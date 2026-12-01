@@ -296,8 +296,8 @@ test('export quote accepts only the localized tool and fixed outcome names',()=>
 });
 
 test('TradeTwin exporter workbench keeps own vs demo actions separate on exact source.agiscorecard.com routes without customer data',()=>{
- const actions=['scan_own','scan_demo','autofill_own','pack_own','pack_demo','export_own','export_demo','batch_free_own','batch_free_demo','batch_paid_own','checkout_open','pilot_intent','playbook_copy'];
- const routes=[['/tradetwin','en'],['/zh/tradetwin','zh'],['/tradetwin/cnc-enclosures','en'],['/zh/tradetwin/custom-packaging','zh'],['/tradetwin/electronics-assemblies','en']];
+ const actions=['scan_own','scan_demo','autofill_own','autocrawl_own','pack_own','pack_demo','export_own','export_demo','batch_free_own','batch_free_demo','batch_paid_own','checkout_open','pilot_intent','playbook_copy'];
+ const routes=[['/tradetwin','en'],['/zh/tradetwin','zh'],['/tradetwin/cnc-enclosures','en'],['/zh/tradetwin/custom-packaging','zh'],['/tradetwin/electronics-assemblies','en'],['/zh/tradetwin/led-industrial-lighting','zh'],['/tradetwin/injection-molding-silicone','en']];
  for(const [path,ed] of routes){
   for(const action of actions){
    const name='tradetwin_'+action;

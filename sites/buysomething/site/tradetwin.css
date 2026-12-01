@@ -670,6 +670,28 @@ header.site-header .main-nav a.active-nav {
   display: none;
 }
 
+.tt-autoextract-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--line);
+  margin-bottom: 14px;
+}
+
+.tt-autoextract-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .tt-autoextract-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Industry Vertical Playbook Strip & Pages */
 .tt-playbook-grid {
   display: grid;

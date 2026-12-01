@@ -39,7 +39,7 @@ def summarise(site, money):
     if not isinstance(money, dict):
         return {"affiliate_click_28d": None, "paid_orders": None, "subscribers": None}
     paid = None
-    for k in ("member_orders_by_state", "ad_checkout_by_state"):
+    for k in ("member_orders_by_state", "ad_checkout_by_state", "tradetwin_orders_by_state", "pack_orders_by_state"):
         m = money.get(k)
         if isinstance(m, dict):
             paid = (paid or 0) + int(m.get("paid", 0) or 0)
@@ -86,6 +86,7 @@ def selftest():
         ("eco shape", summarise("getecoback", {"affiliate_click_28d": 64, "subs_total": 1, "member_orders_by_state": {"paid": 0}}) == {"affiliate_click_28d": 64, "paid_orders": 0, "subscribers": 1}),
         ("bpj paid = ads paid + checkout paid + member paid", summarise("baipiaoji", {"ads_by_status": {"paid": 1}, "ad_checkout_by_state": {"paid": 2, "creating": 5}, "member_orders_by_state": {"paid": 1}, "subs_by_status": {"pending": 4, "unsub": 1, "confirmed": 2}})["paid_orders"] == 4),
         ("bpj subscribers exclude pending/unsub", summarise("baipiaoji", {"subs_by_status": {"pending": 4, "unsub": 1, "confirmed": 2}})["subscribers"] == 2),
+        ("buysomething paid = tradetwin + pack orders + subs_total", summarise("buysomething", {"tradetwin_orders_by_state": {"paid": 2, "refunded": 1}, "pack_orders_by_state": {"paid": 1}, "subs_total": 5}) == {"affiliate_click_28d": None, "paid_orders": 3, "subscribers": 5}),
         ("missing money key → all None, not zero", summarise("agiscorecard", None) == {"affiliate_click_28d": None, "paid_orders": None, "subscribers": None}),
         ("money sites all have endpoints", all(s in ENDPOINTS for s in MONEY_SITES)),
     ]

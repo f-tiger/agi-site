@@ -23,6 +23,10 @@
       compileBatchBtn: "Compile Multi-SKU Spec Hub + llms.txt",
       batchEmptyErr: "Paste or upload a CSV with headers and at least 1 SKU row.",
       batchCompiledMsg: "Compiled {n} SKU(s) into /llms.txt + ItemList JSON-LD + /specs-catalog.md.",
+      autoExtracting: "Discovering sitemap.xml & extracting SKU pages...",
+      autoExtractBtn: "Auto-Extract SKUs from Website",
+      autoExtractUrlErr: "Enter a public https:// factory domain or sitemap URL above.",
+      autoExtractedMsg: "Auto-discovered & compiled {n} product page(s) from website into CSV + /llms.txt.",
       checkoutLiveLabel: "Live Self-Serve Checkout Active: 1–3 SKUs free · Unlock 4–50 SKUs per CSV for $39 one-time.",
       checkoutClosedLabel: "Honest checkout status: 1–3 SKUs/batch are 100% free right now. The $39 one-time 50-SKU Batch Pass awaits payment-link activation (zero charge today).",
       unlockBtnLabel: "Unlock 50-SKU Batch Pass ($39 One-Time)",
@@ -45,6 +49,10 @@
       compileBatchBtn: "批量生成多 SKU 规格中枢 + /llms.txt",
       batchEmptyErr: "请粘贴或上传包含表头及至少 1 行产品数据的 CSV 表格。",
       batchCompiledMsg: "已成功编译 {n} 款 SKU 的 /llms.txt、ItemList JSON-LD 与 /specs-catalog.md。",
+      autoExtracting: "正在抓取 sitemap.xml 并自动提取产品参数...",
+      autoExtractBtn: "输入独立站网址自动抓产品",
+      autoExtractUrlErr: "请输入公开 https:// 工厂独立站域名或 sitemap 网址。",
+      autoExtractedMsg: "已从网站自动抓取 {n} 款产品填入表格，并同步生成 /llms.txt 与 ItemList JSON-LD。",
       checkoutLiveLabel: "自助收款已就绪：每次 1–3 款 SKU 永久免费 · 单次 $39 买断解锁 50 款 SKU 批量编译。",
       checkoutClosedLabel: "收款状态如实披露：每次 1–3 款 SKU 批量编译当前 100% 免费可用；50 款 SKU 批量通行证（$39 买断）待收款链接激活（当前零扣费）。",
       unlockBtnLabel: "解锁 50-SKU 批量编译通行证 ($39 买断)",
@@ -758,10 +766,70 @@
       }
     }
 
+    async function runAutoExtractCatalog() {
+      var urlInput = $("ttAutoExtractUrl");
+      var csvInput = $("ttBatchCsv");
+      var tokenInput = $("ttBatchToken");
+      var btn = $("ttAutoExtractBtn");
+      var errEl = $("ttBatchError");
+      var okEl = $("ttBatchSummary");
+      var unlockBox = $("ttBatchUnlockBox");
+      if (errEl) errEl.hidden = true;
+      if (okEl) okEl.hidden = true;
+      if (unlockBox) unlockBox.hidden = true;
+
+      var targetUrl = urlInput ? urlInput.value.trim() : "";
+      if (!targetUrl) {
+        if (errEl) { errEl.textContent = I18N.autoExtractUrlErr; errEl.hidden = false; }
+        return;
+      }
+      var token = tokenInput ? tokenInput.value.trim() : "";
+      if (btn) { btn.disabled = true; btn.textContent = I18N.autoExtracting; }
+      try {
+        var r = await fetch("/api/tradetwin/extract-catalog", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ url: targetUrl, token: token }),
+        });
+        var data = await r.json();
+        if (!r.ok || !data.ok) {
+          if (errEl) {
+            errEl.textContent = (data && data.message) || "Website auto-extraction failed.";
+            errEl.hidden = false;
+          }
+          return;
+        }
+        isDemoBatch = false;
+        if (csvInput && data.csvText) csvInput.value = data.csvText;
+        currentBatch = data;
+        renderBatchOutput();
+        if (okEl) {
+          okEl.textContent = I18N.autoExtractedMsg.replace("{n}", String(data.compiledCount || 0));
+          okEl.hidden = false;
+        }
+        emitBusiness("tradetwin_autocrawl_own");
+      } catch (e) {
+        if (errEl) { errEl.textContent = "Network error while auto-extracting website SKUs."; errEl.hidden = false; }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = I18N.autoExtractBtn; }
+      }
+    }
+
     var savedToken = "";
     try { savedToken = localStorage.getItem("tradetwin_batch_token") || ""; } catch (e) {}
     if (savedToken && $("ttBatchToken")) {
       $("ttBatchToken").value = savedToken;
+    }
+
+    var autoExtractBtn = $("ttAutoExtractBtn");
+    if (autoExtractBtn) {
+      autoExtractBtn.addEventListener("click", function () { runAutoExtractCatalog(); });
+    }
+    var autoExtractUrlEl = $("ttAutoExtractUrl");
+    if (autoExtractUrlEl) {
+      autoExtractUrlEl.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); runAutoExtractCatalog(); }
+      });
     }
 
     var batchCsvEl = $("ttBatchCsv");

@@ -2,12 +2,12 @@ import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import { handleMcp } from "./mcp.js";
-import { validateScanTarget, analyzeExporterPage, compileBatchSpecHub } from "./tradetwin-audit.js";
+import { validateScanTarget, analyzeExporterPage, compileBatchSpecHub, discoverProductUrls, pagesToBatchCsv } from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
 const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action"]);
 const TRADETWIN_LABELS = new Set([
-  "scan_own", "scan_demo", "autofill_own",
+  "scan_own", "scan_demo", "autofill_own", "autocrawl_own",
   "pack_own", "pack_demo", "export_own", "export_demo",
   "batch_free_own", "batch_free_demo", "batch_paid_own",
   "checkout_open", "pilot_intent", "playbook_copy",
@@ -557,6 +557,85 @@ const fleetWrappedWorker = {
       return jsonNoStore(resBatch, resBatch.ok ? 200 : (resBatch.code === "batch_unlock_required" ? 402 : 400));
     }
 
+    // 1-Click Website / Sitemap Multi-SKU Auto-Extractor (zero CSV manual formatting required; SSRF-safe, zero customer data stored).
+    if (url.pathname === "/api/tradetwin/extract-catalog" && request.method === "POST") {
+      const origin = request.headers.get("origin");
+      if (origin) {
+        let sameHost = false;
+        try { sameHost = new URL(origin).hostname === url.hostname; } catch {}
+        if (!sameHost) return jsonNoStore({ ok: false, code: "forbidden_origin" }, 403);
+      }
+      let rawBody = "";
+      try { rawBody = await readBoundedText(request, 64000); } catch { return jsonNoStore({ ok: false, code: "bad_body" }, 400); }
+      let payload;
+      try { payload = JSON.parse(rawBody || "{}"); } catch { return jsonNoStore({ ok: false, code: "bad_json" }, 400); }
+
+      const target = validateScanTarget(payload.url, url.hostname);
+      if (!target.ok) return jsonNoStore({ ok: false, code: target.code, message: target.message }, 400);
+
+      const token = String(payload.token || "").trim();
+      let unlocked = false;
+      if (token) {
+        unlocked = await tradetwinTokenValid(env, token).catch(() => false);
+        if (!unlocked) {
+          return jsonNoStore({ ok: false, code: "invalid_token", message: "Invalid, expired, or refunded TradeTwin Batch Token." }, 403);
+        }
+      }
+      const maxUrls = unlocked ? 10 : 3;
+
+      try {
+        const [seedRes, smRes] = await Promise.all([
+          fetchSafePublicText(target.url, url.hostname, 220000, 6000).catch(() => ({ ok: false })),
+          fetchSafePublicText(target.origin + "/sitemap.xml", url.hostname, 180000, 4000).catch(() => ({ ok: false })),
+        ]);
+        const seedHtml = seedRes && seedRes.ok && !seedRes.wafBlocked ? seedRes.text : "";
+        const sitemapXml = smRes && smRes.ok && !smRes.wafBlocked ? smRes.text : "";
+        if (!seedHtml && !sitemapXml) {
+          return jsonNoStore({
+            ok: false,
+            code: seedRes && seedRes.wafBlocked ? "waf_blocked" : "fetch_failed",
+            message: "Target website blocked automated retrieval or timed out. Use the CSV paste/upload box below instead.",
+          }, 422);
+        }
+
+        const discovered = discoverProductUrls({
+          html: seedHtml,
+          sitemapXml,
+          origin: target.origin,
+          seedUrl: target.url,
+          maxUrls,
+        });
+        if (!discovered.length) {
+          return jsonNoStore({ ok: false, code: "no_urls_found", message: "No crawlable HTTPS product pages discovered on that domain." }, 422);
+        }
+
+        const fetchedPages = await Promise.all(
+          discovered.map(async (u) => {
+            if (seedHtml && u.replace(/\/$/, "") === (seedRes.finalUrl || target.url).replace(/\/$/, "")) {
+              return { url: u, html: seedHtml };
+            }
+            const r = await fetchSafePublicText(u, url.hostname, 200000, 5000).catch(() => ({ ok: false }));
+            return r && r.ok && !r.wafBlocked && r.text ? { url: r.finalUrl || u, html: r.text } : null;
+          })
+        );
+        const validPages = fetchedPages.filter(Boolean);
+        if (!validPages.length) {
+          return jsonNoStore({ ok: false, code: "pages_blocked", message: "Discovered product URLs were blocked by origin firewall; paste CSV rows directly instead." }, 422);
+        }
+
+        const csvText = pagesToBatchCsv(validPages);
+        const compiled = compileBatchSpecHub(csvText, { unlocked: true });
+        return jsonNoStore({
+          ...compiled,
+          discoveredUrls: validPages.map((p) => p.url),
+          csvText,
+          unlockedLimitUsed: maxUrls,
+        });
+      } catch {
+        return jsonNoStore({ ok: false, code: "extract_timeout", message: "Timed out while discovering product pages." }, 502);
+      }
+    }
+
     if (url.pathname === "/e" && request.method === "POST") {
       // Cross-origin POSTs are answered but never written: sendBeacon sends an
       // Origin header, and same-site beacons match the request host.
@@ -667,6 +746,12 @@ const fleetWrappedWorker = {
             "SELECT SUM(CASE WHEN refunded=0 THEN 1 ELSE 0 END) AS paid, SUM(CASE WHEN refunded!=0 THEN 1 ELSE 0 END) AS refunded FROM tradetwin_orders"
           ).first().catch(() => null);
           money.tradetwin_orders_by_state = ord ? { paid: ord.paid | 0, refunded: ord.refunded | 0 } : { paid: 0, refunded: 0 };
+          const pord = await env.EV.prepare(
+            "SELECT SUM(CASE WHEN refunded=0 THEN 1 ELSE 0 END) AS paid, SUM(CASE WHEN refunded!=0 THEN 1 ELSE 0 END) AS refunded FROM pack_orders"
+          ).first().catch(() => null);
+          money.pack_orders_by_state = pord ? { paid: pord.paid | 0, refunded: pord.refunded | 0 } : { paid: 0, refunded: 0 };
+          const subRow = await env.EV.prepare("SELECT COUNT(*) AS n FROM subs").first().catch(() => null);
+          if (subRow && subRow.n != null) money.subs_total = subRow.n | 0;
         } catch (e) { money = null; }
         // 机器面读数(同窗 28 天)。只回聚合计数,**永不回 UA 字符串** —— 采集器的 UA 里出现过
         // 联系邮箱,原样吐出来就是把别人的个人信息搬上公开端点。

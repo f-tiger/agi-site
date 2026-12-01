@@ -1018,3 +1018,143 @@ export function buildAuditRemediationMarkdown(report = {}) {
   return lines.join("\n");
 }
 
+function csvCell(val) {
+  const s = String(val ?? "").replace(/\r?\n/g, " ").trim();
+  if (/[",]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+export function discoverProductUrls({ html = "", sitemapXml = "", origin = "", seedUrl = "", maxUrls = 3 } = {}) {
+  let originUrl;
+  try { originUrl = new URL(origin || seedUrl); } catch { return []; }
+  const host = originUrl.hostname.toLowerCase();
+  const candidates = [];
+  const seen = new Set();
+
+  const skipRe = /\.(?:jpg|jpeg|png|gif|webp|svg|ico|pdf|zip|rar|css|js|mjs|json|xml|woff2?|ttf|mp4)(?:\?|$)/i;
+  const nonProductPathRe = /^\/(?:wp-admin|wp-json|wp-content|cart|checkout|my-account|account|login|register|privacy|terms|cookie|contact|about|blog|news|tag|author|feed|search)(?:\/|$)/i;
+  const productHintRe = /\/(?:product|products|item|items|catalog|shop|sku|part|parts|series|model|cnc|enclosure|housing|box|packaging|connector|cable|harness|led|molding|oem|odm)s?(?:\/|-|_|\b)/i;
+
+  const addCandidate = (rawHref, bonus = 0) => {
+    if (!rawHref) return;
+    let u;
+    try { u = new URL(rawHref.trim(), originUrl.origin); } catch { return; }
+    if (u.protocol !== "https:" || u.hostname.toLowerCase() !== host) return;
+    u.hash = "";
+    u.search = "";
+    const norm = u.toString().replace(/\/$/, "") || u.origin + "/";
+    if (seen.has(norm)) return;
+    if (skipRe.test(u.pathname) || nonProductPathRe.test(u.pathname)) return;
+    if (u.pathname === "/" || u.pathname === "") return;
+    seen.add(norm);
+    const segs = u.pathname.split("/").filter(Boolean);
+    let score = bonus;
+    if (productHintRe.test(u.pathname)) score += 10;
+    if (segs.length >= 2) score += 4;
+    if (/[a-z0-9]+-[a-z0-9]+/i.test(segs[segs.length - 1] || "")) score += 2;
+    candidates.push({ url: u.toString(), score });
+  };
+
+  let locMatch;
+  const locRe = /<loc>\s*([^<\s]+)\s*<\/loc>/gi;
+  while ((locMatch = locRe.exec(String(sitemapXml || ""))) !== null) {
+    addCandidate(locMatch[1].replace(/&amp;/g, "&"), 3);
+  }
+
+  let hrefMatch;
+  const hrefRe = /<a\b[^>]*\bhref=["']([^"'#]+)["']/gi;
+  while ((hrefMatch = hrefRe.exec(String(html || ""))) !== null) {
+    addCandidate(hrefMatch[1].replace(/&amp;/g, "&"), 1);
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  const picked = candidates.slice(0, Math.max(1, maxUrls)).map((c) => c.url);
+  if (!picked.length && seedUrl) {
+    try {
+      const su = new URL(seedUrl);
+      if (su.protocol === "https:" && su.hostname.toLowerCase() === host) picked.push(su.toString());
+    } catch {}
+  }
+  return picked.slice(0, Math.max(1, maxUrls));
+}
+
+function findFirstProductLd(node) {
+  if (!node || typeof node !== "object") return null;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      const hit = findFirstProductLd(item);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  const t = node["@type"];
+  if (t === "Product" || t === "IndividualProduct" || (Array.isArray(t) && t.includes("Product"))) return node;
+  for (const v of Object.values(node)) {
+    if (v && typeof v === "object") {
+      const hit = findFirstProductLd(v);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+export function pagesToBatchCsv(pages = []) {
+  const header = "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email";
+  const lines = [header];
+  pages.forEach((p, idx) => {
+    const html = String(p.html || "");
+    const url = String(p.url || "");
+    const audit = analyzeExporterPage({ html, finalUrl: url, robotsFetched: false });
+    const cs = audit.candidateSpec || {};
+
+    let prodLd = null;
+    const ldRe = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    let m;
+    while ((m = ldRe.exec(html)) !== null) {
+      try {
+        prodLd = findFirstProductLd(JSON.parse(m[1].trim()));
+        if (prodLd) break;
+      } catch {}
+    }
+
+    const brand = (prodLd && prodLd.brand && (prodLd.brand.name || (typeof prodLd.brand === "string" ? prodLd.brand : ""))) || cs.brand || "OEM Factory";
+    const rawSku = (prodLd && (prodLd.sku || prodLd.mpn)) || (cs.sku && cs.sku !== "OEM-SKU-01" ? cs.sku : `AUTO-SKU-${String(idx + 1).padStart(2, "0")}`);
+    const name = (prodLd && prodLd.name) || cs.productName || `OEM Product ${idx + 1}`;
+    const material = (prodLd && prodLd.material) || cs.material || "OEM Industrial Grade";
+    const tolerance = cs.tolerance || "Standard OEM Spec";
+    const certs = cs.certs || "ISO 9001:2015";
+    const moq1 = cs.moq1 || 100;
+
+    let fobLow = 5.0;
+    let fobHigh = 5.8;
+    const offers = prodLd && prodLd.offers ? (Array.isArray(prodLd.offers) ? prodLd.offers[0] : prodLd.offers) : null;
+    if (offers) {
+      const lp = Number(offers.lowPrice || offers.price);
+      const hp = Number(offers.highPrice || offers.price);
+      if (Number.isFinite(lp) && lp > 0) {
+        fobLow = round2(lp);
+        fobHigh = Number.isFinite(hp) && hp >= fobLow ? round2(hp) : round2(fobLow * 1.12);
+      }
+    } else {
+      const priceMatch = /\$\s*(\d{1,4}(?:\.\d{1,2})?)\s*(?:–|-|to|~)\s*\$?\s*(\d{1,4}(?:\.\d{1,2})?)/.exec(html);
+      if (priceMatch) {
+        const a = Number(priceMatch[1]), b = Number(priceMatch[2]);
+        if (a > 0 && b >= a) { fobLow = round2(a); fobHigh = round2(b); }
+      }
+    }
+
+    let domainHost = "example-exporter.com";
+    try { domainHost = new URL(url).hostname.replace(/^www\./, ""); } catch {}
+    const emailMatch = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/.exec(html);
+    const rfqEmail = emailMatch ? emailMatch[1].slice(0, 100) : `sales@${domainHost}`;
+
+    const row = [
+      brand, rawSku, name, url, material, tolerance, certs,
+      moq1, fobLow, fobHigh, 24, 48, 36, 32, 13.5,
+      "Confirm on hts.usitc.gov", 2.5, 25, 3.7, 45, rfqEmail,
+    ].map(csvCell).join(",");
+    lines.push(row);
+  });
+  return lines.join("\n");
+}
+
