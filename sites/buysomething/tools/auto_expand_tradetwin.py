@@ -44,7 +44,7 @@ def short_slug(raw_slug: str) -> str:
 
 def build_signal_corpus(changes: dict, ladder: dict, recalls: dict) -> tuple[str, list[dict]]:
     notices = []
-    for item in (changes.get("items") or changes.get("documents") or [])[:25]:
+    for item in (changes.get("changes") or changes.get("items") or changes.get("documents") or [])[:25]:
         title = str(item.get("title") or "")
         pub = str(item.get("publication_date") or item.get("date") or "")
         abstract = str(item.get("abstract") or item.get("summary") or "")
@@ -147,6 +147,14 @@ def selftest() -> None:
     sample_recalls = {"picks": {}}
     known = set(playbooks.VERTICAL_BY_SLUG.keys())
     biz_mjs = "cnc-enclosures|custom-fasteners-valves"
+
+    # Gate 0: Live import-rule-changes.json stores Federal Register documents under "changes"
+    live_shape_corpus, live_shape_notices = build_signal_corpus(
+        {"changes": [{"title": "Adjusting Imports of Robotics and Industrial Machinery", "date": "2026-11-02"}]},
+        sample_ladder,
+        sample_recalls,
+    )
+    assert len(live_shape_notices) == 1 and "robotics" in live_shape_corpus
 
     # Gate 1: Does NOT promote on 2026-12-01 because cnc-enclosures already has built_at == 2026-12-01
     same_day_doc, promo0 = evaluate_promotion(

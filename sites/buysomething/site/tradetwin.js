@@ -99,13 +99,47 @@
   function r2(n) { return Math.round((Number(n) + 1e-9) * 100) / 100; }
   function r3(n) { return Math.round((Number(n) + 1e-9) * 1000) / 1000; }
 
+  function shouldSuppressBeacon() {
+    try {
+      if (typeof navigator !== "undefined" && navigator) {
+        if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
+      }
+    } catch (e) {}
+    try {
+      if (typeof localStorage !== "undefined" && localStorage && localStorage.getItem("fleet_ga4_choice_v1") === "denied") {
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if (typeof location !== "undefined" && location) {
+        var path = String(location.pathname || "");
+        if (path.indexOf("/__ci") === 0) return true;
+        var rawSearch = String(location.search || "").replace(/^\?/, "");
+        if (rawSearch) {
+          var parts = rawSearch.split("&");
+          for (var i = 0; i < parts.length; i++) {
+            if (!parts[i]) continue;
+            var eq = parts[i].indexOf("=");
+            var k = decodeURIComponent(eq === -1 ? parts[i] : parts[i].slice(0, eq)).toLowerCase();
+            var v = eq === -1 ? "" : decodeURIComponent(parts[i].slice(eq + 1)).toLowerCase();
+            if (["ci", "__ci", "__probe", "qa", "__qa"].some(function (qk) { return qk === k; })) return true;
+            if (k === "utm_source" && v === "verify") return true;
+          }
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function emitBusiness(name) {
     try {
       window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: name } }));
     } catch (e) {}
     try {
-      var shortLabel = name.replace(/^tradetwin_/, "");
-      navigator.sendBeacon("/e", JSON.stringify({ n: "tradetwin_action", l: shortLabel, p: location.pathname }));
+      if (!shouldSuppressBeacon() && navigator.sendBeacon) {
+        var shortLabel = name.replace(/^tradetwin_/, "");
+        navigator.sendBeacon("/e", JSON.stringify({ n: "tradetwin_action", l: shortLabel, p: location.pathname }));
+      }
     } catch (e) {}
   }
 
@@ -695,17 +729,100 @@
     }
 
     // --- Section 3: Multi-SKU CSV / BOM Batch Spec-Hub Compiler ---
+    var SAMPLE_CSV_HEADER = "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,s232_pct,eu_duty_pct,sample_usd,rfq_email";
+
     var SAMPLE_3SKU_CSV = [
-      "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email",
-      "ApexPrecision OEM,APX-ENC-6061,IP67 CNC 6061-T6 Sensor Enclosure,https://example-cnc-factory.com/products/apx-enc-6061,6061-T6 Aluminum Anodized,±0.02 mm IP67,\"ISO 9001:2015, RoHS, EN 60529\",100,6.20,6.90,24,48,36,32,13.6,7616.99.51,2.5,25,6.0,45,rfq@example-cnc-factory.com",
-      "ApexPrecision OEM,APX-HS-6063,Extruded 6063-T5 Industrial LED Heatsink Housing,https://example-cnc-factory.com/products/apx-hs-6063,6063-T5 Aluminum Clear Anodized,±0.05 mm Ra1.6,\"ISO 9001:2015, IATF 16949, REACH\",200,4.10,4.65,30,52,38,30,15.2,7616.99.51,2.5,25,6.0,39,rfq@example-cnc-factory.com",
-      "ApexPrecision OEM,APX-BRK-304,SUS304 Laser-Cut & Stamped DIN-Rail Mounting Bracket,https://example-cnc-factory.com/products/apx-brk-304,SUS304 Stainless Steel Passivated,±0.08 mm,\"ISO 9001:2015, RoHS 3\",500,1.45,1.72,100,42,32,26,14.8,7326.90.86,2.9,25,2.7,25,rfq@example-cnc-factory.com"
+      SAMPLE_CSV_HEADER,
+      "ApexPrecision OEM,APX-ENC-6061,IP67 CNC 6061-T6 Sensor Enclosure,https://example-cnc-factory.com/products/apx-enc-6061,6061-T6 Aluminum Anodized,±0.02 mm IP67,\"ISO 9001:2015, RoHS, EN 60529\",100,6.20,6.90,24,48,36,32,13.6,7616.99 (Confirm on hts.usitc.gov),2.5,25,0,6.0,45,rfq@example-cnc-factory.com",
+      "VoltLink HV OEM,VL-NACS-350A,SAE J3400 UL 2251 350A EV Charging Cable Assembly,https://example-evcable-factory.com/products/vl-nacs-350a,6N OFC Copper TPU Jacket,1000V DC 350A PT1000 IP67,\"UL 2251, SAE J3400, IEC 62196-3, IATF 16949\",20,158.00,174.00,2,62,52,26,28.4,8544.42 (Confirm on hts.usitc.gov),2.6,25,0,3.7,210,rfq@example-evcable-factory.com",
+      "HydroForge OEM,HF-CYL-3524,ISO 6020-2 3000 PSI Welded Hydraulic Cylinder SAE #8 ORB,https://example-hydraulics-factory.com/products/hf-cyl-3524,ST52-3 Barrel 42CrMo4 Chrome Rod,3000 PSI SAE J514 ORB,\"ISO 6020-2, NFPA T3.6.7, ISO 9001:2015\",25,138.00,154.00,4,92,46,28,108.0,8412.21 (Confirm on hts.usitc.gov),0.0,25,0,1.7,165,rfq@example-hydraulics-factory.com"
     ].join("\n");
 
+    var SAMPLE_TEMPLATE_CSV = SAMPLE_3SKU_CSV;
+
     var BLANK_CSV_TEMPLATE = [
-      "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,eu_duty_pct,sample_usd,rfq_email",
-      "YourFactory Ltd.,SKU-001,Custom Industrial Product Name,https://your-factory.com/products/sku-001,6061-T6 Aluminum,±0.02 mm,\"ISO 9001:2015, RoHS\",100,5.20,5.90,24,48,36,32,13.5,7616.99 (buyer confirms),2.5,25,6.0,45,sales@your-factory.com"
+      SAMPLE_CSV_HEADER,
+      "YourFactory Ltd.,SKU-001,Custom Industrial Product Name,https://your-factory.com/products/sku-001,6061-T6 Aluminum,±0.02 mm,\"ISO 9001:2015, RoHS\",100,5.20,5.90,24,48,36,32,13.5,7616.99 (Confirm on hts.usitc.gov),2.5,25,0,6.0,45,sales@your-factory.com"
     ].join("\n");
+
+    function normCsvFixture(s) {
+      return String(s || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
+    }
+
+    var SAMPLE_FIXTURES = [
+      normCsvFixture(SAMPLE_3SKU_CSV),
+      normCsvFixture(SAMPLE_TEMPLATE_CSV),
+      normCsvFixture(BLANK_CSV_TEMPLATE),
+    ];
+
+    var SAMPLE_ROW_SIGNATURES = [
+      "apexprecision oem,apx-enc-6061,",
+      "apexprecision oem,apx-hs-6063,",
+      "apexprecision oem,apx-brk-304,",
+      "voltlink hv oem,vl-nacs-350a,",
+      "hydroforge oem,hf-cyl-3524,",
+      "yourfactory ltd.,sku-001,",
+    ];
+
+    function splitSampleRowCells(line, delimiter) {
+      var out = [];
+      var cur = "";
+      var inQuotes = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line.charAt(i);
+        if (ch === '"') {
+          if (inQuotes && line.charAt(i + 1) === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delimiter && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function normSampleCell(cell) {
+      return String(cell || "").replace(/^"+|"+$/g, "").replace(/""/g, '"').trim().toLowerCase();
+    }
+
+    function isSampleCsvPayload(csvText) {
+      var clean = normCsvFixture(csvText);
+      if (!clean) return false;
+      for (var i = 0; i < SAMPLE_FIXTURES.length; i++) {
+        if (clean === SAMPLE_FIXTURES[i]) return true;
+      }
+      var lines = clean.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      if (lines.length < 2) return false;
+      var delimiter = lines[0].indexOf("\t") !== -1 && lines[0].indexOf(",") === -1 ? "\t" : ",";
+      for (var r = 1; r < lines.length; r++) {
+        var rowLow = lines[r].toLowerCase();
+        var cols = splitSampleRowCells(lines[r], delimiter);
+        var brandSku = normSampleCell(cols[0]) + "," + normSampleCell(cols[1]) + ",";
+        var matchesKnownSample = false;
+        for (var s = 0; s < SAMPLE_ROW_SIGNATURES.length; s++) {
+          if (brandSku === SAMPLE_ROW_SIGNATURES[s] &&
+              (rowLow.indexOf("@example-") !== -1 || rowLow.indexOf("@your-factory.com") !== -1)) {
+            matchesKnownSample = true;
+            break;
+          }
+        }
+        if (!matchesKnownSample) return false;
+      }
+      return true;
+    }
+
+    window.TradeTwinApp = {
+      isSampleCsvPayload: isSampleCsvPayload,
+      shouldSuppressBeacon: shouldSuppressBeacon,
+      SAMPLE_TEMPLATE_CSV: "\uFEFF" + SAMPLE_TEMPLATE_CSV,
+    };
 
     var isDemoBatch = false;
     var activeBatchTab = "llmsTxt";
@@ -740,6 +857,7 @@
         if (errEl) { errEl.textContent = I18N.batchEmptyErr; errEl.hidden = false; }
         return;
       }
+      isDemoBatch = isSampleCsvPayload(csvText);
       var token = tokenInput ? tokenInput.value.trim() : "";
 
       if (btn) { btn.disabled = true; btn.textContent = I18N.compilingBatch; }
@@ -771,7 +889,10 @@
         }
         currentBatch = data;
         if (token) {
-          try { localStorage.setItem("tradetwin_batch_token", token); } catch (e) {}
+          try {
+            localStorage.setItem("tradetwin_batch_token", token);
+            localStorage.setItem("tradetwin_pass_token", token);
+          } catch (e) {}
         }
         renderBatchOutput();
         if (okEl) {
@@ -840,7 +961,9 @@
     }
 
     var savedToken = "";
-    try { savedToken = localStorage.getItem("tradetwin_batch_token") || ""; } catch (e) {}
+    try {
+      savedToken = localStorage.getItem("tradetwin_pass_token") || localStorage.getItem("tradetwin_batch_token") || "";
+    } catch (e) {}
     if (savedToken && $("ttBatchToken")) {
       $("ttBatchToken").value = savedToken;
     }
@@ -858,7 +981,9 @@
 
     var batchCsvEl = $("ttBatchCsv");
     if (batchCsvEl) {
-      batchCsvEl.addEventListener("input", function () { isDemoBatch = false; });
+      batchCsvEl.addEventListener("input", function () {
+        isDemoBatch = isSampleCsvPayload(batchCsvEl.value);
+      });
     }
 
     var batchSampleBtn = $("ttBatchSampleBtn");
@@ -873,7 +998,8 @@
     var batchTplBtn = $("ttBatchTemplateBtn");
     if (batchTplBtn) {
       batchTplBtn.addEventListener("click", function () {
-        triggerDownload("tradetwin-50sku-template.csv", BLANK_CSV_TEMPLATE, "text/csv;charset=utf-8");
+        triggerDownload("tradetwin-sample-3sku-template.csv", "\uFEFF" + SAMPLE_TEMPLATE_CSV, "text/csv;charset=utf-8");
+        emitBusiness("tradetwin_export_demo");
       });
     }
 
@@ -884,8 +1010,9 @@
         if (!f) return;
         var reader = new FileReader();
         reader.onload = function () {
-          isDemoBatch = false;
-          batchCsvEl.value = String(reader.result || "");
+          var rawLoaded = String(reader.result || "");
+          isDemoBatch = isSampleCsvPayload(rawLoaded);
+          batchCsvEl.value = rawLoaded;
         };
         reader.readAsText(f);
       });
@@ -936,15 +1063,6 @@
     }
 
     renderBatchOutput();
-
-    // Restore previously verified pass token from local browser storage (never transmitted unless compiling 4-50 SKUs)
-    try {
-      var savedPass = localStorage.getItem("tradetwin_pass_token");
-      var batchTokenEl = $("ttBatchToken");
-      if (savedPass && batchTokenEl && !batchTokenEl.value) {
-        batchTokenEl.value = savedPass;
-      }
-    } catch (e) {}
 
     var activeWeb3OrderId = null;
 
@@ -1059,7 +1177,10 @@
               msgEl.hidden = false;
             }
           } else if (r.ok && data && data.ok && data.state === "paid" && data.token) {
-            try { localStorage.setItem("tradetwin_pass_token", data.token); } catch (e) {}
+            try {
+              localStorage.setItem("tradetwin_pass_token", data.token);
+              localStorage.setItem("tradetwin_batch_token", data.token);
+            } catch (e) {}
             if ($("ttBatchToken")) $("ttBatchToken").value = data.token;
             if ($("ttBatchUnlockBox")) $("ttBatchUnlockBox").hidden = true;
             if ($("ttWeb3IssuedToken")) $("ttWeb3IssuedToken").textContent = data.token;
@@ -1186,6 +1307,30 @@
         btn.textContent = I18N.copied;
         setTimeout(function () { btn.textContent = orig; }, 1800);
         emitBusiness("tradetwin_playbook_copy");
+      });
+    }
+
+    // MCP 1-line CLI & JSON config copy buttons (first-party /e mcp_install_click only; zero UTMs on /api/mcp)
+    var mcpCopyBtns = document.querySelectorAll("[data-mcp-copy]");
+    for (var m = 0; m < mcpCopyBtns.length; m++) {
+      mcpCopyBtns[m].addEventListener("click", function (ev) {
+        var b = ev.currentTarget;
+        var targetEl = $(b.getAttribute("data-mcp-copy"));
+        var client = b.getAttribute("data-mcp-client") || "claude-code";
+        var txt = targetEl ? (targetEl.textContent || "").trim() : "";
+        var orig = b.textContent;
+        var done = function () { b.textContent = I18N.copied; setTimeout(function () { b.textContent = orig; }, 1600); };
+        if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          done();
+        }
+        try {
+          if (!shouldSuppressBeacon() && navigator.sendBeacon) {
+            var body = JSON.stringify({ n: "mcp_install_click", l: client, v: 0, p: location.pathname });
+            navigator.sendBeacon("/e", body);
+          }
+        } catch (e) {}
       });
     }
 

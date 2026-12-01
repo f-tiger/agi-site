@@ -59,6 +59,16 @@ ZH_NUM = {
     8: "八",
     9: "九",
     10: "十",
+    11: "十一",
+    12: "十二",
+    13: "十三",
+    14: "十四",
+    15: "十五",
+    16: "十六",
+    17: "十七",
+    18: "十八",
+    19: "十九",
+    20: "二十",
 }
 
 
@@ -836,7 +846,7 @@ VERTICALS = [
             "material": "1045 Drop-Forged Steel Rig + Mold-On Polyurethane (Shore 95A) on Cast-Iron Core",
             "brand": {"@type": "Organization", "name": "Your Industrial Caster Factory Ltd."},
             "additionalProperty": [
-                {"@type": "PropertyValue", "name": "Dynamic & Static Load Rating", "value": "1,250 lbs (567 kg) dynamic / 2,500 lbs static, tested per ANSI ICWM / EN 12532"},
+                {"@type": "PropertyValue", "name": "Dynamic & Static Load Rating", "value": "1,250 lbs (567 kg) dynamic / 2,500 lbs static, tested per ANSI ICWM / EN 12532 · ISO 9001:2015, RoHS"},
                 {"@type": "PropertyValue", "name": "Top Plate & Mounting", "value": "4.0 x 4.5 in US standard top plate, 1/4 in plate thickness, precision double ball raceway"},
                 {"@type": "PropertyValue", "name": "Heavy-Cargo Master Carton", "value": "6 pcs/ctn · 48x34x22 cm (0.036 CBM) · 24.6 kg G.W. (palletized fumigation-free)"},
                 {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8302.20 / 8716.90 (confirm on hts.usitc.gov + check §232 steel derivative status)"},
@@ -888,7 +898,7 @@ VERTICALS = [
             "spec_rows": [
                 ("英制/公制双标尺寸与载荷", "只放中文画册改成的公制毫米截图", "HTML 表格同列展示：6x2 寸（150x50mm）、动载 1,250 lbs（567kg）、美标 4x4.5 寸安装底板孔距"),
                 ("支架锻造与包胶材料", "标题笼统写『重型万向轮厂家』", "明文标注 1045 模锻无主销（Kingpinless）支架、MDI 浇注型聚氨酯（Shore 95A）铸铁芯、双精密滚珠轴承"),
-                ("寿命测试与美欧标准", "未写任何检测依据", "纯文本声明通过 ANSI ICWM-2018（美标脚轮协会）与欧盟 EN 12532 动态越障疲劳测试"),
+                ("寿命测试与美欧标准", "未写任何检测依据", "纯文本声明通过 ANSI ICWM-2018（美标脚轮协会）与欧盟 EN 12532 动态越障疲劳测试，符合 ISO 9001:2015 与 RoHS"),
                 ("重货空海运价差拆解", "客户被首单国际快递每只 $20 运费吓跑", "6只/箱（24.6kg / 0.036 CBM）自动对比海运拼箱（运费仅约 $1/只）+ 301/232 关税自测"),
             ],
             "tariff_note": "工业脚轮与推车底盘件常归入美线 HTS 8302.20 或 8716.90。由于支架与轮芯钢铁占比高，美国进口商除了核查 MFN 基础税率与 301 关税外，还会核实是否涉及 232 钢铁衍生品清单——在页面提供清晰税率输入栏能大幅缩短商务确认周期。",
@@ -1197,9 +1207,9 @@ VERTICALS = [
             "material": "7075-T6 Aerospace Aluminum Housing, 20CrMnTi Carburized Ground Gears",
             "brand": {"@type": "Organization", "name": "Your Robotics Actuator Factory Ltd."},
             "additionalProperty": [
-                {"@type": "PropertyValue", "name": "Rated / Peak Torque & Mass", "value": "16 Nm continuous / 48 Nm peak · 9:1 planetary stage · 820 g total mass"},
-                {"@type": "PropertyValue", "name": "Precision & Stiffness", "value": "Backlash <= 3 arcmin · Dual 17-bit absolute magnetic/optical encoders · L10 life 20,000 hrs"},
-                {"@type": "PropertyValue", "name": "Fieldbus & SDK", "value": "48VDC · CAN-FD / CANopen CiA 402 / EtherCAT · ROS 2 Humble/Jazzy C++ & Python SDK"},
+                {"@type": "PropertyValue", "name": "Rated / Peak Torque & Mass", "value": "16 Nm continuous / 48 Nm peak · 9:1 planetary · 820 g"},
+                {"@type": "PropertyValue", "name": "Precision & Stiffness", "value": "Backlash <= 3 arcmin · Dual 17-bit encoders · L10 20,000 hrs"},
+                {"@type": "PropertyValue", "name": "Safety Compliance, Fieldbus & SDK", "value": "ISO 9001:2015, CE, RoHS 3, IEC 61800-5-2 STO · 48VDC CAN-FD / CANopen CiA 402 / EtherCAT · ROS 2 Humble/Jazzy SDK"},
                 {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "8 pcs/ctn · 46x34x26 cm (0.041 CBM) · 15.2 kg G.W."},
                 {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8501.31 integrated DC servo actuator vs 8483.40 standalone speed changer (confirm on hts.usitc.gov)"},
             ],
@@ -1221,7 +1231,7 @@ VERTICALS = [
             "lead": "Western AMR, quadruped, and humanoid robotics teams use AI coding and sourcing agents to shortlist quasi-direct-drive (QDD) joints, strain-wave reducers, and precision planetary gearboxes. Publishing HTML torque-to-mass tables, <=3 arcmin backlash, CiA 402 / ROS 2 driver links, and honest Chapter 84/85 landed cost turns engineering searches into prototype orders.",
             "spec_rows": [
                 ("Backlash & Torque Density", "Marketing banner with zero Nm/kg or arcmin figures", "HTML table: 16 Nm rated / 48 Nm peak, 820 g (58.5 Nm/kg peak), <=3 arcmin backlash, L10 20,000 hrs"),
-                ("Encoder & Fieldbus SDK", "No mention of CiA 402 or ROS 2 compatibility", "Selectable text: Dual 17-bit absolute encoders, CAN-FD / EtherCAT CiA 402, public ROS 2 C++/Python repo"),
+                ("Encoder, Safety & ROS 2 SDK", "No mention of CiA 402, STO safety, or ROS 2 compatibility", "Selectable text: Dual 17-bit absolute encoders, CAN-FD / EtherCAT CiA 402, ROS 2 SDK, ISO 9001:2015, CE, RoHS 3, IEC 61800-5-2 STO"),
                 ("Ch. 8483 vs Ch. 8501 Tariffs", "Leaves US hardware startups guessing customs duty", "Separates standalone gear reducers (HTS 8483.40) from integrated DC servo actuators (HTS 8501.31) + 25% §301"),
                 ("Prototype Joint Kit", "Weeks of back-and-forth for 4 leg/arm joints", "10 / 100 / 500 pcs FOB guardrails + $240 5-day DHL calibrated dev-kit actuator with CAN dongle"),
             ],
@@ -1249,7 +1259,7 @@ VERTICALS = [
             "lead": "硅谷与欧洲的仓储 AMR、机械臂及人形机器人团队正密集使用 Claude / ChatGPT 搜寻高性价比准直驱关节（QDD）、谐波减速机与无框力矩电机。只要把峰值扭矩密度、≤1–3 弧分背隙、CANopen/EtherCAT 协议与美欧含税样机价写成机器可读 HTML，就能直接截获研发打样采购。",
             "spec_rows": [
                 ("背隙精度与峰值扭矩密度", "只写『高精度机器人关节厂家』无实测数值", "HTML 表格列明：额定 16 Nm / 峰值 48 Nm、自重 820g、背隙 ≤3 arcmin、L10 寿命 20,000 小时"),
-                ("双编码器与 ROS 2 生态", "不写通信协议与开源仿真模型支持", "纯文本声明双 17 位绝对值编码器、CAN-FD / EtherCAT CiA 402 总线、附带 ROS 2 与 MuJoCo URDF 模型"),
+                ("双编码器、安规与 ROS 2 生态", "不写通信协议、安全关断与开源仿真模型支持", "纯文本声明双 17 位绝对值编码器、CAN-FD / EtherCAT CiA 402、ROS 2 与 URDF 模型，符合 ISO 9001:2015、CE、RoHS 3、IEC 61800-5-2 STO"),
                 ("第 84 章与第 85 章税栈区分", "海外初创硬件团队算不清样机与量产清关费", "清晰区分独立减速器（8483.40）与含电机一体化伺服关节（8501.31），自动叠加 MFN + 25% 301 + MPF"),
                 ("研发打样包极速成交", "买 4 颗关节做整机验证还要反复发邮件询价", "公开 10/100/500 颗量产 FOB 护栏区间 + $240 含调试器校准样机 5–7 天直发硅谷/慕尼黑实验室"),
             ],
@@ -1266,6 +1276,490 @@ VERTICALS = [
                 (
                     "我们有谐波 14/17/20/25/32 及行星全系列几十个速比，如何批量编译整站 /llms.txt？",
                     "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 个主力型号，或使用 39 USDT (BEP-20) 自助通道秒领通行码，单次一键批量导出多达 50 个减速比与机座号。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "ev-charging-power-cables",
+        "chapter_hint": "HTS Chapter 85 (e.g. 8544.42 <=1,000V / 8544.60 >1,000V / 8536.69 couplers — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "EV Charging Cables & HV Harnesses · Ch. 85 · UL 2251 / NACS",
+            "h3": "SAE J3400 (NACS) & Liquid-Cooled EV Charging Cable Assemblies: UL 2251 Schema & §301/§232 Playbook",
+            "p": "Publish 350A–500A / 1,000V DC ratings, PT1000 sensor specs, NEVI/BABA private-depot scope, and 25% §301 vs 100% EV duty clarity.",
+            "cta": "Open EV Charging Cable Playbook →",
+        },
+        "card_zh": {
+            "meta": "充电桩大电流枪线与高压线束 · 第 85 章 · UL 2251 / NACS",
+            "h3": "SAE J3400 (NACS) 与液冷直流充电枪线总成出海：UL 2251 存证与 301/232 核价指南",
+            "p": "把 350A–500A 1000V DC 温升、PT1000 测温、非 NEVI 商业车队定位及 8544 线束 25% 301 与整车 100% 关税边界写成 AI 可引结构。",
+            "cta": "进入充电枪线与高压线束实战指南 →",
+        },
+        "widget": {
+            "brand": "VoltLink HV Harness OEM",
+            "sku": "VL-NACS-350A-5M",
+            "productName": "SAE J3400 (NACS) / UL 2251 350A DC Fast-Charging Cable Assembly (5m, 1000V DC)",
+            "tiers": [
+                {"minQty": 20, "fobLow": 158.00, "fobHigh": 174.00},
+                {"minQty": 100, "fobLow": 136.00, "fobHigh": 149.00},
+                {"minQty": 500, "fobLow": 118.00, "fobHigh": 129.00},
+            ],
+            "pcsPerCarton": 2,
+            "cartonLcm": 62,
+            "cartonWcm": 52,
+            "cartonHcm": 26,
+            "cartonGwKg": 28.4,
+            "htsHint": "8544.42 / 8544.60 / 8536.69 (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 2.6,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 3.7,
+            "sampleUsd": 210,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-evcable-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "SAE J3400 (NACS) / UL 2251 350A DC Fast-Charging Coupler & Cable Assembly (5m, 1000V DC)",
+            "sku": "VL-NACS-350A-5M",
+            "mpn": "VL-NACS-350A-5M",
+            "material": "6N Oxygen-Free Stranded Copper, TPU Low-Temp Jacket (-40C to +50C), Silver-Plated Tellurium Copper Pins",
+            "brand": {"@type": "Organization", "name": "Your HV Charging Cable Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Electrical & Thermal Rating", "value": "1,000V DC · 350A continuous (500A boost / liquid-cooled variant) · Dual PT1000 DC+/DC- sensors · <=50K temp rise"},
+                {"@type": "PropertyValue", "name": "Standards & Compliance", "value": "UL 2251 & UL 2263 (UL File E######) · SAE J3400 (NACS) · IEC 62196-3 (CCS1/CCS2) · IP67 mated · IATF 16949 · ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "Deployment Scope Note", "value": "Engineered for private commercial fleet depots, workplace/multifamily non-NEVI sites, OEM sub-tier integration, and EU CCS2 (FHWA NEVI highway builds require US final assembly under BABA)"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "2 pcs/ctn · 62x52x26 cm (0.084 CBM) · 28.4 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8544.42 (<=1,000V) vs 8544.60 (>1,000V) vs 8536.69 un-cabled couplers + Section 232 copper weight check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "118.00",
+                "highPrice": "174.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 20, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "EV Charging Cables & HV Harnesses Playbook · Chapter 85 · UL 2251 / SAE J3400 (NACS) / IEC 62196-3",
+            "title": "SAE J3400 (NACS) & Liquid-Cooled EV Charging Cables: UL 2251 Schema & 2026 §301/§232 Playbook",
+            "meta_desc": "How UL 2251, SAE J3400 (NACS), and IEC 62196-3 high-voltage EV charging cable & coupler exporters publish 350A–500A thermal tables, private-depot NEVI/BABA disclosures, and 2026 §301/§232 landed cost.",
+            "h1": "Separate High-Power SAE J3400 / CCS Cable Assemblies from the 100% EV Tariff Myth — and Win Commercial Depot RFQs",
+            "lead": "Unlike low-voltage 30V M12 sensor cords, 250A–800A DC fast-charging coupler harnesses (SAE J3400 NACS, CCS1, CCS2) are evaluated by EVSE hardware engineers on continuous ampacity, dual PT1000 pin thermistors, UL 2251 / UL 2263 file traceability, and heavy copper freight math. Publishing clean HTML spec tables, honest US FHWA NEVI/BABA scope boundaries, and accurate Chapter 85 landed unit ranges converts engineering diligence into $210 bench-test sample orders.",
+            "spec_rows": [
+                ("Ampacity, Voltage & Thermistors", "PDF brochure saying 'DC Fast Charger Gun' with no thermal curve", "HTML table: 1,000V DC, 350A air-cooled / 500A liquid-cooled, dual PT1000 sensors, >=10,000 mating cycles, IP67"),
+                ("UL 2251 / NACS / CCS Proof", "Raster logo wall with unsearchable certification badges", "Selectable text: UL 2251 & UL 2263 (UL File E######), SAE J3400 NACS, IEC 62196-3 CCS1/CCS2, IATF 16949, ISO 9001:2015"),
+                ("Ch. 8544 vs 100% EV Duty Clarity", "US buyers fear 100% Note 31 EV tariffs apply to cables", "Clarifies 8544.42 (<=1,000V, 2.6% MFN) & 8544.60 (>1,000V, 3.7% MFN) + 25% §301 vs 8703.80 complete EVs + §232 Cu check"),
+                ("NEVI/BABA Honest Positioning", "Vague 'US highway compliant' claims that fail legal review", "Explicitly targets private commercial fleet depots, workplace/multifamily non-NEVI sites, OEM sub-assemblies & EU CCS2"),
+            ],
+            "tariff_note": "High-voltage insulated charging cable assemblies fitted with connectors generally fall in HTS Chapter 85 under candidate headings 8544.42 (<=1,000V, 2.6% MFN) or 8544.60 (>1,000V, 3.7% MFN), while un-cabled charging inlets/plugs fall near 8536.69 (2.7% MFN) — distinct from complete electric vehicles (8703.80 at 100% Note 31) and complete EVSE cabinet chargers (8504.40). Importers stack MFN + 25% China Section 301 + CBP MPF (0.3464%) / HMF, verify April 2026 Section 232 copper weight derivative applicability (HTSUS 9903.82) on hts.usitc.gov, and note that federally funded US FHWA NEVI highway chargers require domestic US final assembly under BABA (making private fleet depots, non-NEVI commercial sites, and OEM sub-tier integration the primary US buyer segments).",
+            "faqs": [
+                (
+                    "Do high-voltage EV charging cable harnesses face the 100% US Section 301 electric vehicle tariff?",
+                    "No. The 100% USTR Note 31(d) duty (HTSUS 9903.91.03) targets complete electric vehicles in heading 8703.80. Standalone EV charging cable/coupler harnesses generally classify under candidate HTS headings 8544.42 (<=1,000V) or 8544.60 (>1,000V), or 8536.69 for un-cabled inlets, which carry MFN base duty plus 25% China Section 301 alongside any applicable Section 232 copper derivative check confirmed by the importer on hts.usitc.gov.",
+                ),
+                (
+                    "How should Chinese EV cable OEMs address US FHWA NEVI and Build America, Buy America (BABA) rules?",
+                    "State scope boundaries transparently in plain HTML: federally funded NEVI highway corridors require US final charger assembly and >=55% domestic component cost, whereas private commercial fleet depots, logistics yards, multifamily/workplace non-NEVI installations, global EVSE sub-assembly programs, and European IEC 62196-3 (CCS2) networks buy certified OEM cable harnesses directly.",
+                ),
+                (
+                    "Why does the $800 de minimis suspension on 2026-06-24 matter for $210 NACS coupler bench samples?",
+                    "Since 2026-06-24, even a single $210 air-express engineering sample requires formal or dutiable entry into the United States. Embedding TradeTwin's 3-second calculator lets US hardware engineers preview air-express vs dense ocean LCL landed cost immediately before ordering.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "充电桩大电流枪线与高压线束出海 · 海关编码第 85 章 · UL 2251 / SAE J3400 / IEC 62196-3",
+            "title": "SAE J3400 (NACS) 与液冷直流充电枪线独立站：UL 2251 存证与 2026 301/232 核价指南",
+            "meta_desc": "面向苏州、常州、无锡、深圳东莞新能源汽车直流快充枪线（NACS/CCS1/CCS2）与高压线束出海工厂：把 UL 2251 认证、PT1000 温升、非 NEVI 商业车队场景与第 85 章关税栈写成 AI 优先引用结构。",
+            "h1": "大功率充电枪线与高压线束独立站：破除『100% 整车关税误区』，直连欧美商业车队与充电桩 OEM",
+            "lead": "不同于第 3 号手册中的 30V 弱电传感器连接线，250A–800A 液冷/风冷直流快充枪线总成（SAE J3400 NACS、CCS1、CCS2）重铜材、高客单，欧美充电设备工程师在 AI 寻源时会严格核查 UL 2251 档案号、双 PT1000 端子温升、美国联邦 NEVI 补贴适用边界与铜线重货海运成本。公开机器可读规格表与 3 秒到岸核价能显著缩短 $210 测样成交周期。",
+            "spec_rows": [
+                ("载流温升与测温冗余", "详情页只放充电枪渲染图，无持续电流与温升数据", "HTML 表格列明：1000V DC、风冷 350A / 液冷 500A、正负极双 PT1000 传感器、温升 <=50K、IP67"),
+                ("UL 2251 / NACS 文本存证", "把证书缩略图拼成海报，AI 检索完全抓不到标准号", "可复制纯文本：UL 2251 & UL 2263 (UL File E######)、SAE J3400 (NACS)、IEC 62196-3、IATF 16949、ISO 9001:2015"),
+                ("8544 线束 vs 整车 100% 关税澄清", "美国采购商误以为充电配件也要交 100% 新能源车关税", "清晰拆解 8544.42 (<=1000V) / 8544.60 (>1000V) + 25% 301 与 8703.80 整车 100% 边界，并提示 232 铜含量核查"),
+                ("NEVI 联邦法案诚实合规声明", "盲目声称『符合美国所有联邦补贴』引发法务拒单", "如实定位商业物流车队私桩、非 NEVI 商业园区、全球桩企二级零部件配套及欧洲 CCS2 市场"),
+            ],
+            "tariff_note": "带连接器的高压绝缘充电枪线总成输美通常归入第 85 章候选税目 8544.42（<=1,000V，MFN 2.6%）或 8544.60（>1,000V，MFN 3.7%），不带线充电插座/枪头常归入 8536.69（MFN 2.7%）——与征收 100% Note 31 关税的电动整车（8703.80）及整机充电柜（8504.40）完全不同。实际清关叠加 MFN + 25% 对华 301 + MPF (0.3464%)/HMF，并须由美国进口商在 hts.usitc.gov 核查 2026 年 4 月第 232 条款铜衍生品权重规则（HTSUS 9903.82）；同时需如实说明美国 FHWA NEVI 联邦公路补贴桩要求美国本土总装（BABA），私营物流车队场站、商业地产非补贴桩与欧洲 CCS2 才是直接采购主力。",
+            "faqs": [
+                (
+                    "出口美国的新能源充电枪线总成会被征收 100% 电动汽车 301 关税吗？",
+                    "不会混淆。美国 Note 31(d) 的 100% 关税（9903.91.03）针对 8703.80 项下完整电动汽车；独立的充电枪线束总成通常归入候选税目 8544.42（<=1000V）或 8544.60（>1000V），基础 MFN 税率叠加 25% 对华 301 关税及报关规费，具体 10 位税号及第 232 条款铜衍生品适用性由进口商在 hts.usitc.gov 核准。",
+                ),
+                (
+                    "面对美国 NEVI / BABA 本土制造法案，中国充电枪线独立站该如何精准定位客户？",
+                    "切勿做虚假联邦补贴承诺，应在页面清晰标明适用范围：受联邦公路署 NEVI 资金资助的公共高速站要求美国本土组装与组件占比，而大量亚马逊/商超私营电动物流车队场站、商业办公楼非补贴充电站、海外桩企子件配套以及欧洲 IEC 62196-3 (CCS2) 运营商均可直接采购高性价比认证线束。",
+                ),
+                (
+                    "自 2026-06-24 美国取消 $800 免税后，单条 $210 的大电流枪线测样该如何促成？",
+                    "2026-06-24 起快递寄送单根测试枪线也需正式缴税清关。通过页面嵌入 TradeTwin 核价器展示 20/100/500 条海运拼箱到岸区间与单根含税快递成本，能让北美硬件总监当场拍板打样。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "nema-electrical-enclosures",
+        "chapter_hint": "HTS Chapter 85 (e.g. 8538.10 unpopulated electrical cabinets / 8537.10 wired control panels — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "NEMA 4X Control Cabinets & Switchgear · Ch. 85 / 73 · UL 508A / UL 50E",
+            "h3": "UL 508A / NEMA 4X Stainless & Carbon-Steel Electrical Enclosures: CBM & §232/§301 Playbook",
+            "p": "Expose 600–2000 mm welded cabinet gauges, poured FIPG gasket IP66/IK10 ratings, 8538.10 vs 8537.10 duties, and high-CBM container math.",
+            "cta": "Open NEMA Electrical Enclosures Playbook →",
+        },
+        "card_zh": {
+            "meta": "NEMA 4X 工业配电柜与电气控制箱 · 第 85 / 73 章 · UL 508A / UL 50E",
+            "h3": "UL 508A / NEMA 4X 不锈钢与碳钢工业电气柜出海：大体积 CBM 与 232/301 核价指南",
+            "p": "区分小型机加工壳体，把 600–2000mm 焊接配电柜板厚、FIPG 发泡密封 IP66/IK10 与 8538 空柜/8537 成套盘税率写成北美盘厂可读 HTML。",
+            "cta": "进入工业配电柜与控制箱实战指南 →",
+        },
+        "widget": {
+            "brand": "ShieldGrid Switchgear OEM",
+            "sku": "SG-NEMA4X-605025",
+            "productName": "UL 508A / UL 50E NEMA 4X SS316L Wall-Mount Electrical Control Cabinet (600x500x250 mm, IP66/IK10)",
+            "tiers": [
+                {"minQty": 30, "fobLow": 118.00, "fobHigh": 132.00},
+                {"minQty": 100, "fobLow": 98.00, "fobHigh": 109.00},
+                {"minQty": 300, "fobLow": 84.00, "fobHigh": 93.00},
+            ],
+            "pcsPerCarton": 1,
+            "cartonLcm": 64,
+            "cartonWcm": 54,
+            "cartonHcm": 29,
+            "cartonGwKg": 19.6,
+            "htsHint": "8538.10 unpopulated cabinets / 8537.10 wired panels (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 3.7,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.7,
+            "sampleUsd": 155,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-switchgear-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "UL 508A / UL 50E NEMA 4X SS316L Wall-Mount Electrical Control Cabinet (600x500x250 mm, 2.0mm Subplate)",
+            "sku": "SG-NEMA4X-605025",
+            "mpn": "SG-NEMA4X-605025",
+            "material": "14-Gauge (2.0 mm) AISI 316L Brushed Stainless Steel Body & Door + 2.5 mm Galvanized Mounting Backplate",
+            "brand": {"@type": "Organization", "name": "Your Industrial Switchgear Cabinet Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Cabinet Dimensions & Construction", "value": "600 x 500 x 250 mm (welded industrial switchgear series 600–2000 mm) · Continuous seam-welded corners · Sloped washdown roof option"},
+                {"@type": "PropertyValue", "name": "Ingress & Impact Standards", "value": "UL 50E & UL 508A (UL File E######) · NEMA 250 Type 4X / Type 12 · IEC 60529 IP66 · IEC 62208 · IEC 62262 IK10 · ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "Gasket & Grounding", "value": "Seamless poured-in-place FIPG polyurethane foam gasket (-40C to +80C) · M8 copper-plated door/body earth studs"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "1 pc/ctn · 64x54x29 cm (0.100 CBM) · 19.6 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8538.10 unpopulated electrical control cabinets (3.7% MFN) vs 8537.10 populated control panels (2.7% MFN) + Section 232 steel/aluminum derivative check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "84.00",
+                "highPrice": "132.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 30, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "NEMA 4X Electrical Control Cabinets & Switchgear Playbook · Chapters 85 & 73 · UL 508A / UL 50E",
+            "title": "UL 508A / NEMA 4X Electrical Control Cabinets: Volumetric CBM & 2026 §232/§301 Playbook",
+            "meta_desc": "How welded SS316L and powder-coated carbon-steel NEMA 4X / IP66 industrial electrical cabinet and switchgear housing OEMs publish UL 50E specs, 8538.10 vs 8537.10 duties, and container CBM landed cost.",
+            "h1": "Win UL 508A Panel-Shop & BESS Integrator Orders with Machine-Readable NEMA 4X Specs and Container CBM Math",
+            "lead": "Unlike palm-sized CNC-milled sensor boxes (#1 cnc-enclosures), 600–2,000 mm welded stainless and carbon-steel electrical control cabinets, hygienic washdown housings, and industrial switchgear enclosures carry 0.10–1.05 CBM per unit. North American UL 508A panel shops, water-treatment EPCs, and solar/BESS integrators use AI search to verify sheet-metal gauge, poured FIPG gaskets, UL 50E Type 4X ratings, and whether ocean freight + Section 301/232 duties still beat domestic lead times.",
+            "spec_rows": [
+                ("Sheet Gauge, FIPG & Hardware", "Generic catalog photo hiding steel thickness and backplate gauge", "HTML table: 14-gauge (2.0 mm) SS316L body/door, 2.5 mm galvanized subplate, poured FIPG PU gasket, 316L quarter-turn latches"),
+                ("UL 50E / NEMA 4X / IK10 Proof", "Scanned PDF certificate unreadable to ChatGPT and Perplexity", "Selectable text: UL 50E & UL 508A (UL File E######), NEMA 250 Type 4X, IEC 60529 IP66, IEC 62208, IEC 62262 IK10, ISO 9001:2015"),
+                ("8538.10 Empty vs 8537.10 Wired", "Leaves US panel shops guessing switchgear vs sheet-metal tariffs", "Contrasts 8538.10 unpopulated electrical cabinets (3.7% MFN) vs 8537.10 wired PLC/breaker panels (2.7% MFN) + 25% §301 + §232 check"),
+                ("High-CBM LCL vs 20GP Container Math", "Air-freight shock kills 30-cabinet quotes on empty volume", "0.100 CBM master carton calculator compares $14.50/pc LCL vs 20GP FCL container load + $155 Laser-Cut Cutout Sample"),
+            ],
+            "tariff_note": "Unpopulated industrial electrical control cabinets, switchgear housings, and mounting boards dedicated to heading 8537 apparatus generally classify under candidate HTS heading 8538.10 (3.7% MFN), whereas pre-wired PLC/breaker control panels (<=1,000V) classify under 8537.10 (2.7% MFN), distinct from general sheet-metal boxes in 7326.90. US entries stack MFN + 25% China Section 301 + CBP MPF (0.3464%) / HMF, and importers must verify April 2026 Section 232 steel/aluminum derivative applicability (HTSUS 9903.82) on hts.usitc.gov — interactive via the Section 232 % field in the widget.",
+            "faqs": [
+                (
+                    "How does NEMA 4X electrical cabinet sourcing differ from small CNC electronics enclosures?",
+                    "Small milled aluminum housings (100–200 mm, HTS 7616.99) ship 20–50 units per carton for PCB sensors, whereas industrial NEMA 4X / NEMA 12 control cabinets (600–2,000 mm welded 14-gauge SS316L or carbon steel, HTS 8538.10 / 8537.10) hold DIN-rail breakers, VFDs, and PLCs, requiring UL 50E / UL 508A environmental ratings and container-level CBM freight optimization.",
+                ),
+                (
+                    "What is the US tariff difference between shipping empty UL 50E cabinets vs pre-wired UL 508A panels in 2026?",
+                    "Unpopulated electrical cabinets/boards for control apparatus generally fall under candidate HTS 8538.10 (3.7% MFN base), while populated control panels (<=1,000V) fall under 8537.10 (2.7% MFN base). Both stack 25% China Section 301 plus MPF/HMF, and the US importer of record must verify whether specific 10-digit suffixes trigger Section 232 steel/aluminum derivative duties on hts.usitc.gov.",
+                ),
+                (
+                    "Can panel shops test a custom CNC-punched door cutout sample after the 2026-06-24 de minimis suspension?",
+                    "Yes. Although the $800 de minimis exemption ended on 2026-06-24, publishing exact 64x54x29 cm carton dimensions and a $155 pre-punched sample option lets US integrators compare air-express prototype landed cost against 30–300 unit Ocean LCL/FCL production batches in 3 seconds.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "NEMA 4X 工业配电柜与电气控制箱出海 · 海关编码第 85 / 73 章 · UL 508A / UL 50E",
+            "title": "UL 508A / NEMA 4X 不锈钢与碳钢配电柜独立站：大体积 CBM 与 2026 232/301 核价指南",
+            "meta_desc": "面向乐清温州、昆山苏州、佛山东莞工业电气控制柜、NEMA 4X 不锈钢防腐蚀洗消电箱与储能开关柜壳体工厂：把 UL 50E 认证、8538/8537 税号边界与高材积整柜运费写成 AI 首选结构。",
+            "h1": "工业电气控制柜与 NEMA 4X 不锈钢电箱出海：用『UL 50E 结构化规格 + 拼箱/整柜 CBM 秒算』直连北美盘厂",
+            "lead": "完全不同于第 1 号手册的巴掌大 CNC 传感器铝盒，600–2000mm 焊接成型不锈钢（SS316L/304）及冷轧钢喷涂电气控制柜单台材积高达 0.10–1.05 CBM。北美 UL 508A 成套盘厂、食品医药冲洗产线及光伏储能系统集成商在 ChatGPT / Perplexity 寻源时，最看重钢板实测厚度、FIPG 现场发泡密封条、UL 50E Type 4X 认证及海运分摊后的真实到岸成本。",
+            "spec_rows": [
+                ("板厚量规与 FIPG 发泡密封", "画册只写『加厚不锈钢防水电箱』无美制 Gauge 参数", "HTML 表格列明：箱体/门板 14-Gauge (2.0mm) SS316L、2.5mm 镀锌安装板、FIPG 聚氨酯一体发泡密封条"),
+                ("UL 50E / NEMA 4X 文本存证", "UL 证书锁在扫描图片里，海外盘厂 AI 无法核验", "可检索文本：UL 50E & UL 508A (UL File E######)、NEMA 250 Type 4X、IEC 60529 IP66、IEC 62208、IK10、ISO 9001:2015"),
+                ("8538.10 空柜 vs 8537.10 成套柜", "把专用电气控制柜与普通五金杂项箱混为一谈", "清晰区分 8538.10 未装器件专用控制柜体（MFN 3.7%）与 8537.10 已接线控制盘（MFN 2.7%）+ 25% 301 + 232 钢铝核查"),
+                ("大材积空运泡重 vs 拼箱/整柜核价", "空箱材积大，客户被快递泡重吓退不敢拿样", "内置 0.100 CBM 单箱算法，3 秒对比海运拼箱 LCL ($14.5/台运费) 与 20GP 整柜到岸单价 + $155 激光开孔样箱"),
+            ],
+            "tariff_note": "专用于 8537 电气控制设备的未装配空柜体、开关柜壳及安装板输美通常归入候选税目 8538.10（MFN 3.7%），已预装断路器/PLC 的成套控制柜（<=1,000V）归入 8537.10（MFN 2.7%），均需叠加 25% 对华 301 关税 + MPF (0.3464%)/HMF，且自 2026-06-24 起寄送单台样箱也已无 $800 免税。美国进口商须在 hts.usitc.gov 核查具体 10 位税号是否触发 2026 年 4 月第 232 条款钢铁/铝衍生品全额关税（买家可在右侧插件『Section 232 %』框实时切换测算）。",
+            "faqs": [
+                (
+                    "工业配电柜（NEMA 4X 控制箱）赛道与 CNC 小型铝合金电子壳体有什么本质区别？",
+                    "CNC 铝壳多为 100–200mm 机加工弱电传感器盒（第 76 章），一箱可装几十件；而工业电气控制柜为 600–2000mm 钣金激光焊接箱体（第 85 章 8538.10 / 8537.10），面向北美 UL 508A 成套盘厂、水处理与储能集成商，核心壁垒在于 UL 50E Type 4X 防腐防水认证、激光预开孔精度及大体积海运拼箱/整柜成本测算。",
+                ),
+                (
+                    "出口空壳电气控制柜（8538.10）和预接线成套控制盘（8537.10）到美国关税怎么算？",
+                    "未装电气元件的专用控制柜壳体候选税目 8538.10 基础 MFN 税率为 3.7%，已装配元器件的控制盘（<=1000V）候选税目 8537.10 基础 MFN 为 2.7%，两者均叠加 25% 对华 301 关税及报关规费；此外进口商需在 hts.usitc.gov 核实具体税号是否适用第 232 条款钢铁衍生品附加税。",
+                ),
+                (
+                    "我们有几十种标准尺寸和斜顶防积水规格，如何一次性生成整站 AI 检索目录？",
+                    "在工作台第三步（/zh/tradetwin#batch）下载含 s232_pct 列的 UTF-8 CSV 模板，1–3 款规格永久免费导出，或使用 39 USDT (BEP-20) 通行证一次批量生成多达 50 款箱体规格的 /llms.txt 与 ItemList JSON-LD。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "cleanroom-hepa-filtration",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8421.39 passive HEPA/ULPA filter cassettes vs 8414.59 motorized EC FFUs — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Cleanroom HEPA/ULPA & FFUs · Ch. 84 · EN 1822 / ISO 29463",
+            "h3": "EN 1822 H14/U15 Cleanroom Gel-Seal HEPA Cassettes & EC FFUs: PAO Scan Schema & CBP Duty Guide",
+            "p": "Publish MPPS >=99.995% efficiency, low-boron PTFE specs, UL 900 proof, and the critical CBP 8421.39 passive filter vs 8414.59 motorized FFU tariff split.",
+            "cta": "Open Cleanroom HEPA & FFU Playbook →",
+        },
+        "card_zh": {
+            "meta": "半导体/算力洁净室液槽 HEPA 与 FFU · 第 84 章 · EN 1822 / ISO 29463",
+            "h3": "EN 1822 H14/U15 液槽式高效过滤器与洁净室 FFU 出海：PAO 扫描存证与美国海关归类指南",
+            "p": "把 MPPS >=99.995% 效率、低硼 PTFE 滤材、UL 900 阻燃及美国海关 8421.39 无动力滤芯 vs 8414.59 带电机 FFU 税率差异写成 AI 首选结构。",
+            "cta": "进入洁净室 HEPA 与 FFU 实战指南 →",
+        },
+        "widget": {
+            "brand": "AeroPure Cleanroom OEM",
+            "sku": "AP-GEL-H14-1170",
+            "productName": "EN 1822 H14 / ISO 29463 Passive Gel-Seal Cleanroom HEPA Filter Cassette (1170x570x69 mm, UL 900)",
+            "tiers": [
+                {"minQty": 30, "fobLow": 96.00, "fobHigh": 108.00},
+                {"minQty": 120, "fobLow": 82.00, "fobHigh": 91.00},
+                {"minQty": 400, "fobLow": 71.00, "fobHigh": 79.00},
+            ],
+            "pcsPerCarton": 2,
+            "cartonLcm": 122,
+            "cartonWcm": 62,
+            "cartonHcm": 20,
+            "cartonGwKg": 18.8,
+            "htsHint": "8421.39 passive HEPA vs 8414.59 motorized FFU (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 0.0,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 1.7,
+            "sampleUsd": 135,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-cleanroom-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "EN 1822 H14 / ISO 29463 Passive Gel-Seal Cleanroom HEPA Filter Cassette (1170x570x69 mm, 100% PAO Scanned)",
+            "sku": "AP-GEL-H14-1170",
+            "mpn": "AP-GEL-H14-1170",
+            "material": "Low-Boron Micro-Glass / ePTFE Membrane Media, Anodized 6063-T5 Extruded Aluminum Frame, Non-Volatile Polyurethane Knife-Edge Gel",
+            "brand": {"@type": "Organization", "name": "Your Cleanroom Filtration Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "MPPS Efficiency & Resistance", "value": "EN 1822 H14 (>=99.995% @ MPPS, U15 >=99.9995% optional) · ISO 29463-1 · Initial dP <=110 Pa @ 0.45 m/s face velocity"},
+                {"@type": "PropertyValue", "name": "Cleanroom & Fire Certifications", "value": "UL 900 Flammability (UL File R######) · IEST-RP-CC001.6 · ISO 14644-1 ISO Class 5–7 · Serialized 100% PAO/DEHS Scan Report · ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "Semiconductor Outgassing Option", "value": "Boron-free ePTFE membrane variant available to prevent wafer/optics boron doping"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "2 pcs/ctn · 122x62x20 cm (0.151 CBM) · 18.8 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8421.39 passive gas-filtering HEPA/ULPA cassettes (0.0% MFN) vs 8414.59 motorized EC Fan-Filter Units (2.3% MFN per CBP rulings) + Section 232 frame check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "71.00",
+                "highPrice": "108.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 30, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Cleanroom HEPA/ULPA & FFU Playbook · Chapter 84 · EN 1822 H14/U15 · ISO 29463 · UL 900",
+            "title": "EN 1822 H14/U15 Cleanroom HEPA Filters & FFUs: PAO Scan Schema & 2026 CBP Tariff Playbook",
+            "meta_desc": "How semiconductor, battery dry-room, and AI datacenter cleanroom HEPA/ULPA filter cassette and EC FFU exporters publish EN 1822 MPPS curves, low-boron PTFE specs, and 8421.39 vs 8414.59 US landed cost.",
+            "h1": "Make EN 1822 MPPS Efficiency, Boron-Free PTFE & 8421.39 vs 8414.59 CBP Rules Machine-Readable for Cleanroom EPCs",
+            "lead": "Semiconductor fab contractors, lithium dry-room builders, and modular cleanroom EPCs use AI sourcing assistants to shortlist T-grid Gel-Seal HEPA/ULPA replacement cassettes and ceiling Fan-Filter Units (FFUs). Unlike bare HVAC blowers (#9 hvac-ec-fans-blowers), filtration awards hinge on serialized EN 1822 / ISO 29463 MPPS scan certificates, low-boron PTFE outgassing specs, UL 900 fire ratings, and separating passive filter elements from motorized FFUs at US customs.",
+            "spec_rows": [
+                ("MPPS Efficiency & Pressure Drop", "Marketing text saying '99.99% HEPA' with no particle size or Pa drop", "HTML table: EN 1822 H14 (>=99.995% @ MPPS) / U15 (>=99.9995%), ISO 29463, <=110 Pa @ 0.45 m/s, 1170x570x69 mm"),
+                ("PAO Scan, UL 900 & Low-Boron PTFE", "Unsearchable PDF test reports hidden behind email walls", "Selectable text: 100% serialized PAO/DEHS scan report, UL 900 (UL File R######), IEST-RP-CC001, boron-free ePTFE option, ISO 9001:2015"),
+                ("CBP 8421.39 Filter vs 8414.59 FFU", "Quoting 0% MFN across motorized FFUs and surprising US brokers", "Explicitly distinguishes passive HEPA cassettes (8421.39, 0.0% MFN) from motorized EC FFUs (often 8414.59, 2.3% MFN) + 25% §301"),
+                ("Fragile Pallet CBM Landed Math", "Lightweight filter crates trigger 3x–4x air dimensional weight", "2 pcs/ctn (0.151 CBM) calculator proves Ocean LCL/FCL landed unit economics + $135 serialized qualification sample"),
+            ],
+            "tariff_note": "Passive cleanroom HEPA/ULPA filter cassettes without motors generally fall under candidate HTS heading 8421.39 (0.0% MFN Free + 25% China Section 301), whereas motorized Cleanroom Fan-Filter Units (FFUs integrating an EC blower + housing + UL 507 motor) are frequently classified by US CBP CROSS rulings under heading 8414.59 (2.3% MFN + 25% Section 301). Both require CBP MPF (0.3464%) / HMF and importer verification of Section 232 extruded-aluminum/galvalume housing rules on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why must cleanroom exporters separate passive HEPA cassettes (8421.39) from motorized FFUs (8414.59) in US tariff quotes?",
+                    "Passive gas-filtering HEPA/ULPA cassettes without fans generally classify under candidate HTS 8421.39 (0.0% MFN base + 25% Section 301), whereas complete motorized Fan-Filter Units (FFUs) are frequently classified by US Customs and Border Protection under 8414.59 centrifugal/axial fans (2.3% MFN base + 25% Section 301). Stating both candidate headings upfront builds immediate credibility with US customs brokers.",
+                ),
+                (
+                    "What technical proof do semiconductor and cleanroom engineers require before qualifying a new HEPA/ULPA supplier?",
+                    "Facility engineers filter for exact MPPS efficiency class under EN 1822 (H14 >=99.995%, U15 >=99.9995%) and ISO 29463, initial resistance (Pa at 0.45 m/s), knife-edge polyurethane gel-seal compatibility, UL 900 flammability, boron-free ePTFE media for wafer fabs, and serialized 100% PAO/DEHS scan reports.",
+                ),
+                (
+                    "How does carton CBM affect cleanroom HEPA replacement contracts after the 2026-06-24 de minimis suspension?",
+                    "Cleanroom filter cassettes are high-volume, low-density cargo (0.151 CBM for 2 units at 18.8 kg, or 24.4 kg air volumetric weight) and no longer qualify for $800 duty-free sample entry. TradeTwin's embedded widget lets US facility managers compare a single qualification cassette by air against 120–400 unit Ocean LCL/FCL replenishment batches.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "半导体/锂电/算力洁净室过滤出海 · 海关编码第 84 章 · EN 1822 H14/U15 · ISO 29463 · UL 900",
+            "title": "EN 1822 H14/U15 洁净室高效过滤器与 FFU 独立站：PAO 扫描存证与美国海关归类指南",
+            "meta_desc": "面向苏州吴江、深圳东莞、无锡洁净室液槽式 HEPA/ULPA 高效过滤器与群控 EC FFU 出海工厂：把 MPPS 效率、低硼 PTFE 滤膜、UL 900 阻燃与美国 8421.39 vs 8414.59 税率边界写成 AI 首选结构。",
+            "h1": "洁净室液槽式 HEPA/ULPA 与 FFU 独立站：用『MPPS 逐台扫描存证 + 8421/8414 海关透明核价』切入北美洁净工程包",
+            "lead": "北美半导体晶圆厂、锂电干燥房及模块化洁净室总包商（EPC）正高频通过 Claude 与 Perplexity 寻找耗材级液槽式 HEPA/ULPA 滤芯与吊顶 FFU 替代供应商。不同于第 9 号手册的裸机风机，洁净过滤中标取决于 EN 1822 / ISO 29463 最易穿透粒径（MPPS）效率、低硼挥发 PTFE 滤膜、UL 900 防火等级，以及如实区分『无动力滤芯（8421.39）』与『带电机 FFU（8414.59）』的美国清关税率。",
+            "spec_rows": [
+                ("MPPS 效率与初阻力工况", "只写『99.99% 高效过滤』不标注粒径与 0.45m/s 初阻力", "HTML 表格列明：EN 1822 H14 (>=99.995% @ MPPS) / U15、ISO 29463、0.45 m/s 下初阻力 <=110 Pa、1170x570x69mm"),
+                ("逐台 PAO 扫描与低硼 PTFE", "出厂检漏报告全锁在扫描 PDF 内，AI 无法识别资质", "纯文本声明：100% 逐台编码 PAO/DEHS 扫描检漏报告、UL 900 (UL File R######)、半导体级低硼 ePTFE 滤膜、ISO 9001:2015"),
+                ("8421.39 滤芯 vs 8414.59 FFU 税号", "把带风机的整机 FFU 也按 0% MFN 报价导致清关补税争议", "如实区分无动力 HEPA 滤芯（8421.39，MFN 0.0%）与含电机 EC FFU（CBP 常归入 8414.59，MFN 2.3%）+ 25% 301"),
+                ("轻泡货海运拼箱换芯复购测算", "滤芯体积大重量轻，空运材积重高达实重 1.3 倍以上", "内置 2 片/箱 (0.151 CBM) 算法，当场对比 $135 认证样芯与 120–400 片海运拼箱/整柜年度换芯到岸单价"),
+            ],
+            "tariff_note": "不含电机的无动力洁净室液槽式 HEPA/ULPA 过滤芯输美通常归入候选税目 8421.39（MFN 0.0% 免基础税 + 25% 对华 301 关税），而集成 EC 风机与箱体的动力型风机过滤单元（FFU）在美国海关 CBP 裁定中常按风机归入 8414.59（MFN 2.3% + 25% 301 关税，且需符合 UL 507）。两者均叠加 MPF (0.3464%)/HMF，且自 2026-06-24 起寄送样芯已无 $800 免税，须由进口商在 hts.usitc.gov 核查铝型材/镀铝锌外框是否涉及第 232 条款衍生品规则。",
+            "faqs": [
+                (
+                    "为什么出口美国洁净室客户时必须分开标注无动力 HEPA 滤芯（8421.39）和带电机 FFU（8414.59）？",
+                    "因为美国海关 CBP 对两者的基础税率归类不同：纯过滤芯模组通常归入候选税目 8421.39（基础 MFN 0.0% + 25% 301），而集成电机叶轮的成套 FFU 常按离心/轴流风机归入 8414.59（基础 MFN 2.3% + 25% 301）。在页面提前拆清这两档参考税率能赢得北美报关行与洁净总包商的高度信任。",
+                ),
+                (
+                    "北美晶圆厂与高标准洁净室工程商在 AI 搜索耗材滤芯时最关注哪些硬指标？",
+                    "工程商重点检索 EN 1822（H14 >=99.995%、U15 >=99.9995%）与 ISO 29463 MPPS 效率、0.45 m/s 面风速初阻力（Pa）、聚氨酯果冻胶刀口密封尺寸、UL 900 阻燃等级、防晶圆硼污染的低硼 ePTFE 滤膜以及 100% 逐台 PAO 扫描报告。",
+                ),
+                (
+                    "洁净室滤芯非标尺寸多达几十种（2x4 英尺、4x4 英尺及不同褶深），如何一键生成整站 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 款标准尺寸滤芯，或使用 39 USDT (BEP-20) 通行证单次批量导出多达 50 种尺寸与效率等级的整站 /llms.txt 与 ItemList JSON-LD。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "hydraulic-cylinders-manifolds",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8412.21 linear hydraulic cylinders vs 8481.20 oleohydraulic valve manifolds — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Heavy Hydraulic Cylinders & Manifolds · Ch. 84 · ISO 6020-2 / NFPA",
+            "h3": "ISO 6020-2 / NFPA 3,000 PSI Hydraulic Cylinders & CNC Manifolds: SAE ORB Schema & §232/§301 Guide",
+            "p": "Publish bore/stroke/rod chrome specs, North American SAE J514 ORB ports, Sun/HydraForce cavities, and 8412.21 (0% MFN) vs 8481.20 (2% MFN) duty math.",
+            "cta": "Open Hydraulic Cylinders & Manifolds Playbook →",
+        },
+        "card_zh": {
+            "meta": "重型液压油缸与五轴集成阀块 · 第 84 章 · ISO 6020-2 / NFPA",
+            "h3": "3000 PSI 工程液压油缸与插装阀集成块出海：美制 SAE 油口存证与 232/301 核价指南",
+            "p": "把缸径行程、42CrMo4 镀铬杆盐雾等级、北美 SAE ORB 英制油口、Sun/HydraForce 阀孔及 8412.21 (0% MFN) vs 8481.20 (2% MFN) 税栈写成 AI 可读表格。",
+            "cta": "进入液压油缸与集成阀块实战指南 →",
+        },
+        "widget": {
+            "brand": "HydroForge Fluid Power OEM",
+            "sku": "HF-CYL-3524-SAE8",
+            "productName": "ISO 6020-2 / NFPA T3.6.7 3,000 PSI Welded Double-Acting Hydraulic Cylinder (3.5\" Bore x 24\" Stroke, SAE #8 ORB)",
+            "tiers": [
+                {"minQty": 25, "fobLow": 138.00, "fobHigh": 154.00},
+                {"minQty": 100, "fobLow": 116.00, "fobHigh": 128.00},
+                {"minQty": 300, "fobLow": 99.00, "fobHigh": 109.00},
+            ],
+            "pcsPerCarton": 4,
+            "cartonLcm": 92,
+            "cartonWcm": 46,
+            "cartonHcm": 28,
+            "cartonGwKg": 108.0,
+            "htsHint": "8412.21 cylinders (0% MFN) / 8481.20 valves (2% MFN) (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 0.0,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 1.7,
+            "sampleUsd": 165,
+            "sampleDays": "6–8 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-hydraulics-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "3,000 PSI Welded Double-Acting Hydraulic Cylinder (3.5 in Bore x 24 in Stroke x 1.75 in Chrome Rod, SAE #8 ORB)",
+            "sku": "HF-CYL-3524-SAE8",
+            "mpn": "HF-CYL-3524-SAE8",
+            "material": "ST52-3 Cold-Drawn Honed Barrel (Ra <=0.4 um), 42CrMo4 (AISI 4140) Induction-Hardened Hard-Chrome Rod",
+            "brand": {"@type": "Organization", "name": "Your Hydraulic Cylinder & Manifold Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Pressure & Standards", "value": "3,000 PSI (210 bar) continuous working · 4,500 PSI 100% hydraulic proof-test · ISO 6020-2 · NFPA T3.6.7 · ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "Porting, Seals & Corrosion", "value": "SAE J514 / SAE J1926 #8 O-Ring Boss (ORB) & JIC 37-deg flare options · Hallite/Parker PU seal kit (-30C to +100C) · ASTM B117 96h neutral salt spray"},
+                {"@type": "PropertyValue", "name": "Companion CNC Manifold Capability", "value": "5-axis CNC 6061-T6 / ductile-iron hydraulic manifolds machined to Sun Hydraulics & HydraForce cartridge cavity tolerances"},
+                {"@type": "PropertyValue", "name": "Export Plywood Case Packing", "value": "4 pcs/fumigation-free case · 92x46x28 cm (0.119 CBM) · 108.0 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8412.21 linear hydraulic power cylinders (0.0% MFN) vs 8481.20 oleohydraulic transmission valves/manifolds (2.0% MFN) + Section 232 steel check vs 7304 raw tubing AD/CVD (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "99.00",
+                "highPrice": "154.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 25, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Heavy Hydraulic Cylinders & CNC Manifolds Playbook · Chapter 84 · ISO 6020-2 · NFPA T3.6.7 · SAE ORB",
+            "title": "ISO 6020-2 / NFPA Hydraulic Cylinders & CNC Valve Manifolds: SAE Schema & 2026 §232/§301 Playbook",
+            "meta_desc": "How 3,000–5,000 PSI hydraulic cylinder and 5-axis CNC cartridge valve manifold OEMs publish SAE J514 ORB porting, ASTM B117 chrome-rod proof, and 8412.21 vs 8481.20 US landed cost.",
+            "h1": "Publish Inch-Standard SAE ORB Ports, 4,500 PSI Proof Tests & Accurate 8412.21 vs 8481.20 Duty Math for US Fluid-Power OEMs",
+            "lead": "North American agricultural, construction, compact-loader, and liftgate OEMs reject hydraulic catalogs that list only metric BSPP ports or trap bore/rod/seal tolerances inside scanned PDFs. Distinct from process piping ball valves (#8 custom-fasteners-valves), fluid-power buyers shortlist suppliers on SAE J514 / J1926 O-Ring Boss ports, induction-hardened chrome rod salt-spray life, Sun/HydraForce manifold cavity precision, and dense ocean LCL landed cost.",
+            "spec_rows": [
+                ("Inch Bore/Rod & SAE ORB Ports", "Metric-only G3/8 BSPP drawings that leak on US mobile equipment", "HTML table: 3.5\" bore x 24\" stroke x 1.75\" rod, SAE J514 / J1926 #8 ORB or JIC 37-deg ports, NFPA T3.6.7 / ISO 6020-2"),
+                ("Rod Metallurgy, Salt Spray & Cavities", "Vague 'chrome plated rod' claim with zero hardness or seal spec", "Selectable text: 42CrMo4 induction-hardened HRC 50–55, >=25 um hard chrome (ASTM B117 96h), Hallite seals, Sun/HydraForce cavities, ISO 9001:2015"),
+                ("8412.21 Cylinders vs 8481.20 Valves", "Blending cylinder and valve duties into one inaccurate percentage", "Configures 8412.21 linear hydraulic cylinders (0.0% MFN) separately from 8481.20 oleohydraulic valves/manifolds (2.0% MFN) + 25% §301"),
+                ("Finished Cylinder vs Raw 7304 Tube", "US buyers worry raw steel tubing AD/CVD applies identically", "Notes why OEMs import pressure-tested 8412.21 cylinders vs raw 7304 seamless steel tubes, with interactive Section 232 % check"),
+            ],
+            "tariff_note": "Linear-acting hydraulic power cylinders generally classify under candidate HTS heading 8412.21 (0.0% MFN Free + 25% China Section 301), whereas oleohydraulic transmission valves and valve manifolds classify under 8481.20 (2.0% MFN + 25% Section 301) — never blend the two into a fabricated rate. By contrast, importing raw cold-drawn seamless steel mechanical tubing (HTS 7304) faces steep AD/CVD orders and Section 232 steel tariffs, one reason US equipment builders source finished, 100% pressure-tested cylinders while confirming April 2026 Section 232 steel/aluminum derivative rules (HTSUS 9903.82) and 10-digit suffixes on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why must hydraulic exporters separate HTS 8412.21 cylinders from HTS 8481.20 valve manifolds in landed-cost calculators?",
+                    "Under the US Harmonized Tariff Schedule, linear-acting hydraulic power cylinders in candidate heading 8412.21 carry a 0.0% (Free) Column 1 General MFN base rate plus 25% China Section 301, whereas oleohydraulic transmission valves and manifolds in candidate heading 8481.20 carry a 2.0% MFN base rate plus 25% Section 301. Keeping them separate (and letting buyers toggle Section 232 % when applicable on hts.usitc.gov) ensures forensic accuracy.",
+                ),
+                (
+                    "Why do US mobile-machinery engineers insist on SAE J514 ORB / JIC 37-degree ports instead of BSPP?",
+                    "North American skid-steers, aerial lifts, forestry attachments, and refuse trucks standardize on inch-series SAE J514 / SAE J1926 straight-thread O-Ring Boss (ORB) and JIC 37-degree flare hoses; metric or BSPP threads force leaky field adapters. Listing exact SAE port sizes, bore/rod inches, and 4,500 PSI proof-test certificates in HTML gets your page cited by AI sourcing tools.",
+                ),
+                (
+                    "How does Ocean LCL vs Air Express compare for a 108 kg crate of 4 hydraulic cylinders in 2026?",
+                    "Four 3.5-inch welded cylinders pack into 0.119 CBM at 108 kg gross weight: air express bills on actual 108 kg weight (~$626), whereas Ocean LCL bills at the 1 CBM minimum ($145 total, ~$36.25/cylinder across 4 units or ~$3.63/cylinder across 40 units). With the $800 de minimis exemption suspended since 2026-06-24, instant ocean vs air landed-cost visibility closes both single $165 test cylinders and 100-unit OEM lots.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "重型液压油缸与五轴插装阀块出海 · 海关编码第 84 章 · ISO 6020-2 · NFPA T3.6.7 · SAE ORB",
+            "title": "3000 PSI 工程液压油缸与 CNC 液压阀块独立站：美制 SAE 存证与 2026 232/301 核价指南",
+            "meta_desc": "面向宁波鄞州、常州、无锡、山东济南临沂液压油缸与五轴 CNC 插装阀集成块出海工厂：把美制 SAE ORB 油口、镀铬活塞杆盐雾等级、Sun/HydraForce 阀孔与 8412.21 vs 8481.20 关税栈写成 AI 优先引用结构。",
+            "h1": "工程液压油缸与 CNC 集成阀块独立站：用『美制 SAE 油口表 + 8412/8481 精准税栈』拿下北美农机与工程机械 OEM",
+            "lead": "北美滑移装载机、高空作业车、农林属具与环卫车主机厂在 AI 寻源时，会直接跳过只标公制G牙油口或把行程公差锁在扫描画册里的工厂。区别于第 8 号手册的管道球阀，流体动力买家聚焦于美制英制缸径杆径、SAE J514 ORB 直螺纹 O 型圈油口、42CrMo4 中频淬火镀铬杆耐盐雾小时数、Sun/HydraForce 插装阀孔精度以及重货海运拼箱到岸成本。",
+            "spec_rows": [
+                ("英制缸径与美标 SAE 油口", "全站只标公制缸径和英管 G 螺纹，北美客户怕漏油直接划走", "HTML 表格列明：3.5\" 缸径 x 24\" 行程 x 1.75\" 杆径、SAE J514 / J1926 #8 ORB 及 JIC 37° 锥面油口、NFPA / ISO 6020-2"),
+                ("活塞杆盐雾与 Sun 阀孔精度", "笼统写『高强镀铬杆、精密加工阀块』无检测标准", "纯文本声明：42CrMo4 调质中频淬火 HRC 50–55、硬铬 >=25um (ASTM B117 96h)、Hallite 密封件、Sun/HydraForce 标准插件孔、ISO 9001:2015"),
+                ("8412.21 油缸 vs 8481.20 阀块", "把油缸和液压阀混报同一个基础关税引发专业买家质疑", "严格拆开 8412.21 直线液压缸（MFN 0.0% 免基础税）与 8481.20 液压传动阀/阀块（MFN 2.0%）+ 25% 301 关税"),
+                ("成品测试油缸 vs 7304 原材料无缝管", "北美买家担心成品油缸等同于高双反税率裸钢管", "说明 100% 4500 PSI 耐压测试成品液压缸（8412.21）与 7304 冷拔无缝裸管双反税差异，支持插件实时微调 232 钢铝税率"),
+            ],
+            "tariff_note": "直线作用的液压动力油缸输美通常归入候选税目 8412.21（基础 MFN 0.0% 免税 + 25% 对华 301 关税），而油压传动控制阀及集成阀块通常归入候选税目 8481.20（基础 MFN 2.0% + 25% 301 关税）——切勿将两者混编为虚假单一税率。相比直接进口面临高额双反（AD/CVD）及钢铁关税的第 7304 税目冷拔无缝钢管，北美主机厂普遍采购已完成机加工装配与 4,500 PSI 保压测试的成品油缸总成，并由进口商在 hts.usitc.gov 核查 2026 年 4 月第 232 条款钢铁/铝衍生品适用性及 10 位税号。",
+            "faqs": [
+                (
+                    "为什么液压件独立站核价必须把液压油缸（8412.21）和液压集成阀块（8481.20）分开设置税率？",
+                    "根据美国协调关税表（HTSUS），直线液压缸候选税目 8412.21 的基础 MFN 税率为 0.0%（Free），叠加 25% 对华 301 关税；而油压传动阀与插装阀块候选税目 8481.20 的基础 MFN 税率为 2.0%，叠加 25% 301 关税。分开精准配置并开放第 232 条款百分比微调框，才能经受北美主机厂采购与报关行的核验。",
+                ),
+                (
+                    "北美农机与高空车 OEM 为什么强烈要求注明 SAE J514 ORB 或 JIC 37° 油口？",
+                    "北美移动液压设备管路全面采用美制英制标准（SAE J514 / SAE J1926 直螺纹 O 型圈密封油口 ORB 与 JIC 37° 扩口接头），公制或英管 BSPP 螺纹在高压冲击下极易渗漏且售后配件难买。用 HTML 表格公开原生 SAE 油口型号与 4,500 PSI 出厂保压测试记录，能大幅提升 AI 推荐入围率。",
+                ),
+                (
+                    "液压油缸属于典型重货（4 支木箱毛重 108 kg、体积仅 0.119 CBM），嵌入核价插件有什么转化优势？",
+                    "重货走快递按 108 kg 实重计费（约 $626），而走海运拼箱 LCL 按最低 1 CBM 起算仅约 $145（凑够 40 支约 1.19 CBM 时每支海运费仅 $4.3 左右）。结合 2026-06-24 美国暂停 $800 小包免税的现行规则，买家 3 秒即可对比单支 $165 测样空运价与大货拼箱含税到岸单价。",
                 ),
             ],
         },
@@ -1369,7 +1863,10 @@ def render_playbook(v: dict, lang: str, ctx: dict, active_verticals: list[dict])
     )
 
     schema_code = json.dumps(v["schema_sample"], ensure_ascii=False, indent=2)
-    widget_attr = esc(json.dumps(v["widget"], ensure_ascii=False))
+    w_cfg = v["widget"]
+    t0 = w_cfg["tiers"][0]
+    w_cbm = (float(w_cfg["cartonLcm"]) * float(w_cfg["cartonWcm"]) * float(w_cfg["cartonHcm"])) / 1_000_000.0
+    widget_attr = esc(json.dumps(w_cfg, ensure_ascii=False))
 
     if is_zh:
         nav_html = (
@@ -1390,6 +1887,11 @@ def render_playbook(v: dict, lang: str, ctx: dict, active_verticals: list[dict])
         schema_title = "可直接复制的行业 Product + AggregateOffer JSON-LD 模板"
         copy_btn_label = "一键复制行业 JSON-LD"
         widget_label = "海外买家端实时到岸核价预览（已预载本行业参数）"
+        widget_summary = (
+            f'起订量 MOQ &gt;={int(t0["minQty"])} pcs · 参考护栏价 Indicative FOB ${float(t0["fobLow"]):.2f}–${float(t0["fobHigh"]):.2f} · '
+            f'标准外箱 {int(w_cfg["pcsPerCarton"])} pcs/ctn（{w_cbm:.3f} CBM，{w_cfg["cartonGwKg"]} kg G.W.）· '
+            f'量产交期 lead time 15–22 business days · 支持寄样 Order Sample：${w_cfg["sampleUsd"]}（{esc(w_cfg["sampleDays"])}）。'
+        )
         cta_primary = "用免费扫描器实测我的独立站网址 →"
         cta_batch = "上传 CSV 批量生成整站 /llms.txt →"
         more_heading = "更多外贸制造产业带实战手册"
@@ -1413,6 +1915,11 @@ def render_playbook(v: dict, lang: str, ctx: dict, active_verticals: list[dict])
         schema_title = "Copyable Industry Product + AggregateOffer JSON-LD Template"
         copy_btn_label = "Copy Industry JSON-LD"
         widget_label = "Live Overseas Buyer 3-Second Landed-Cost Widget (Pre-Configured)"
+        widget_summary = (
+            f'MOQ &gt;={int(t0["minQty"])} pcs · Indicative FOB ${float(t0["fobLow"]):.2f}–${float(t0["fobHigh"]):.2f} · '
+            f'Master carton {int(w_cfg["pcsPerCarton"])} pcs/ctn ({w_cbm:.3f} CBM, {w_cfg["cartonGwKg"]} kg G.W.) · '
+            f'Production lead time 15–22 business days · Order Sample: ${w_cfg["sampleUsd"]} ({esc(w_cfg["sampleDays"])}).'
+        )
         cta_primary = "Audit Your Live Factory URL Free →"
         cta_batch = "Compile Multi-SKU CSV into /llms.txt →"
         more_heading = "More Manufacturing Vertical Playbooks"
@@ -1508,7 +2015,8 @@ def render_playbook(v: dict, lang: str, ctx: dict, active_verticals: list[dict])
             <div class="tt-panel" style="position:sticky;top:20px">
               <p class="tt-step-tag" style="margin-bottom:10px">{esc(widget_label)}</p>
               <div class="tradetwin-landed-widget" data-tradetwin-config="{widget_attr}"></div>
-              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+              <p class="tt-widget-summary" style="margin-top:12px;font-size:0.8rem;color:var(--text-dim);line-height:1.55">{widget_summary}</p>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
                 <a class="tt-btn tt-btn-primary tt-btn-sm" href="{wb_path}#builder">{"定制我工厂专属的核价组件 →" if is_zh else "Customize This Widget for Your SKU →"}</a>
               </div>
             </div>
@@ -1668,7 +2176,7 @@ def selftest() -> None:
         "items": [{"slug": f"tradetwin/{v['slug']}", "status": "built", "built_at": "2026-12-01"} for v in VERTICALS],
     }
     pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls, all_curated_queue)
-    assert len(VERTICALS) >= 10 and len(pages) == 2 * len(VERTICALS), f"expected {2 * len(VERTICALS)} pages across {len(VERTICALS)} curated verticals, got {len(pages)}"
+    assert len(VERTICALS) >= 14 and len(pages) == 2 * len(VERTICALS), f"expected {2 * len(VERTICALS)} pages across {len(VERTICALS)} curated verticals, got {len(pages)}"
     for path, html_doc in pages.items():
         assert html_doc.count("<h1") == 1, f"{path} must have exactly one <h1>"
         assert 'class="site-header"' in html_doc, f"{path} missing site-header"
@@ -1684,6 +2192,8 @@ def selftest() -> None:
     assert "9 High-Ticket Manufacturing Playbooks" in synced_en
     synced_zh = sync_workbench_html(sample_wb, VERTICALS[:9], "zh")
     assert "九大高客单外贸制造赛道" in synced_zh
+    synced_zh_14 = sync_workbench_html(sample_wb, VERTICALS[:14], "zh")
+    assert "十四大高客单外贸制造赛道" in synced_zh_14
     print(f"gen_tradetwin_playbooks selftest: OK (all {len(VERTICALS)} verticals / {len(pages)} bilingual pages + workbench/sitemap sync verified)")
 
 

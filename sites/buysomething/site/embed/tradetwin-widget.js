@@ -210,7 +210,8 @@
           [0, 7.5, 10, 15, 25, 50, 100].map(function (v) {
             return '<option value="' + v + '"' + (Number(state.s301Pct) === v ? " selected" : "") + ">" + v + "%</option>";
           }).join("") +
-          "</select></div>"
+          "</select></div>" +
+          '<div class="tt-field"><label>Section 232 %</label><input type="number" step="0.5" min="0" max="100" data-k="s232Pct" value="' + esc(state.s232Pct) + '"></div>'
         : '<div class="tt-field"><label>EU TARIC Duty %</label><input type="number" step="0.1" min="0" max="100" data-k="euDutyPct" value="' + esc(state.euDutyPct) + '"></div>';
 
       root.innerHTML =

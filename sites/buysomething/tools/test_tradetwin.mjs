@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -12,6 +13,7 @@ import {
   analyzeExporterPage,
   computeGuardrailedLandedCost,
   generateAgentSpecPack,
+  parseBatchSkuCsv,
   compileBatchSpecHub,
   buildAuditRemediationMarkdown,
   discoverProductUrls,
@@ -271,11 +273,12 @@ ok(
 );
 
 // 7e) /e endpoint rejects arbitrary PII labels on tradetwin_action
+const HUMAN_BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 loggedRows.length = 0;
 await worker.fetch(
   new Request("https://source.agiscorecard.com/e", {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA },
     body: JSON.stringify({ n: "tradetwin_action", l: "https://secret-url.com", p: "/tradetwin" }),
   }),
   mockEnv,
@@ -284,7 +287,7 @@ await worker.fetch(
 await worker.fetch(
   new Request("https://source.agiscorecard.com/e", {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA },
     body: JSON.stringify({ n: "tradetwin_action", l: "export_own", p: "/tradetwin" }),
   }),
   mockEnv,
@@ -548,10 +551,12 @@ try {
   );
   const extJson = await extRes.json();
   ok(
-    "/api/tradetwin/extract-catalog auto-discovers 2 product pages, extracts JSON-LD into CSV + /llms.txt, and stores zero customer rows in D1",
+    "/api/tradetwin/extract-catalog auto-discovers 2 product pages, extracts JSON-LD into 22-column CSV (incl. s232_pct) + /llms.txt, and stores zero customer rows in D1",
     extRes.status === 200 &&
       extJson.ok === true &&
       extJson.compiledCount === 2 &&
+      extJson.csvText.split("\n")[0].split(",").length === 22 &&
+      extJson.csvText.includes(",s232_pct,") &&
       extJson.csvText.includes("ACM-UFO-150") &&
       extJson.llmsTxt.includes("ACM-LIN-80") &&
       loggedRows.length === 0
@@ -797,25 +802,440 @@ try {
   memD1.close();
 }
 
-// 12. Bilingual HTML structural & SEO invariants across all 16 public TradeTwin pages (2 workbenches + 14 vertical playbooks)
-for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
-  ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "en"],
-  ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN"],
-  ["tradetwin/cnc-enclosures.html", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "en"],
-  ["zh/tradetwin/cnc-enclosures.html", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/tradetwin/cnc-enclosures", "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures", "zh-CN"],
-  ["tradetwin/custom-packaging.html", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "en"],
-  ["zh/tradetwin/custom-packaging.html", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "https://source.agiscorecard.com/tradetwin/custom-packaging", "https://source.agiscorecard.com/zh/tradetwin/custom-packaging", "zh-CN"],
-  ["tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "en"],
-  ["zh/tradetwin/electronics-assemblies.html", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/tradetwin/electronics-assemblies", "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies", "zh-CN"],
-  ["tradetwin/led-industrial-lighting.html", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "en"],
-  ["zh/tradetwin/led-industrial-lighting.html", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "zh-CN"],
-  ["tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "en"],
-  ["zh/tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "zh-CN"],
-  ["tradetwin/solar-energy-hardware.html", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "en"],
-  ["zh/tradetwin/solar-energy-hardware.html", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "zh-CN"],
-  ["tradetwin/casters-material-handling.html", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "en"],
-  ["zh/tradetwin/casters-material-handling.html", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "zh-CN"],
+// 11c. Full 16-label TRADETWIN_LABELS parity + bot/probe/DNT/GPC/QA exclusions + __ci smoke preservation across /e, /api/selftest, and /api/pulse
+const funnelDb = new DatabaseSync(":memory:");
+funnelDb.exec(`
+  CREATE TABLE ev (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT, ts TEXT, name TEXT, label TEXT, value INTEGER,
+    path TEXT, ref TEXT, ua_class TEXT, country TEXT
+  );
+  CREATE TABLE tradetwin_orders (session TEXT PRIMARY KEY, provider TEXT, refunded INTEGER DEFAULT 0);
+  CREATE TABLE pack_orders (session TEXT PRIMARY KEY, refunded INTEGER DEFAULT 0);
+  CREATE TABLE subs (email TEXT PRIMARY KEY, day TEXT, ref TEXT);
+`);
+const ALL_16_LABELS = [
+  "scan_own", "scan_demo", "autofill_own", "autocrawl_own",
+  "pack_own", "pack_demo", "export_own", "export_demo",
+  "batch_free_own", "batch_free_demo", "batch_paid_own",
+  "checkout_open", "checkout_quote", "checkout_verified",
+  "pilot_intent", "playbook_copy",
+];
+try {
+  const pendingWrites = [];
+  const syncCtx = { waitUntil(p) { pendingWrites.push(p); return p; } };
+  const funnelEnv = { EV: wrapSqliteAsD1(funnelDb) };
+
+  // Negative exclusion checks FIRST: FleetAnalyticsProbe/1.0, DNT: 1, Sec-GPC: 1, HeadlessChrome, ?__probe=1 Referer, utm_source=verify, and ci: true MUST write 0 rows
+  const blockedBeaconCases = [
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": "FleetAnalyticsProbe/1.0" }, body: { n: "tradetwin_action", l: "checkout_verified", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA, dnt: "1" }, body: { n: "tradetwin_action", l: "checkout_verified", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA, "sec-gpc": "1" }, body: { n: "tradetwin_action", l: "batch_free_own", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36" }, body: { n: "tradetwin_action", l: "scan_own", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA, referer: "https://source.agiscorecard.com/tradetwin?__probe=1" }, body: { n: "tradetwin_action", l: "scan_own", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA, referer: "https://source.agiscorecard.com/tradetwin?utm_source=verify" }, body: { n: "mcp_install_click", l: "claude-code", p: "/tradetwin" } },
+    { hdrs: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA }, body: { n: "tradetwin_action", l: "scan_own", p: "/tradetwin", ci: true } },
+  ];
+  for (const bc of blockedBeaconCases) {
+    const bRes = await worker.fetch(
+      new Request("https://source.agiscorecard.com/e", { method: "POST", headers: bc.hdrs, body: JSON.stringify(bc.body) }),
+      funnelEnv,
+      syncCtx
+    );
+    assert.equal(bRes.status, 200);
+  }
+  await Promise.all(pendingWrites);
+  const blockedRowCount = funnelDb.prepare("SELECT COUNT(*) AS n FROM ev").get().n;
+  const emptyPulse = await (await worker.fetch(new Request("https://source.agiscorecard.com/api/pulse"), funnelEnv, syncCtx)).json();
+  ok(
+    "POST /e drops FleetAnalyticsProbe/1.0, DNT: 1, Sec-GPC: 1, HeadlessChrome, ?__probe=1 / utm_source=verify Referer, and ci:true (0 rows in ev, {} in tradetwin_funnel_28d)",
+    blockedRowCount === 0 && Object.keys(emptyPulse?.money?.tradetwin_funnel_28d || {}).length === 0
+  );
+
+  // CI deploy smoke safeguard: bare curl/8.5.0 posting {"n":"calc_use","l":"__ci","p":"/__ci"} MUST reach /api/selftest?label=__ci without polluting money.tradetwin_funnel_28d
+  pendingWrites.length = 0;
+  await worker.fetch(
+    new Request("https://source.agiscorecard.com/e", {
+      method: "POST",
+      headers: { "content-type": "text/plain", "user-agent": "curl/8.5.0" },
+      body: JSON.stringify({ n: "calc_use", l: "__ci", p: "/__ci" }),
+    }),
+    funnelEnv,
+    syncCtx
+  );
+  await Promise.all(pendingWrites);
+  const selfTestRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/selftest?label=__ci"), funnelEnv, syncCtx);
+  const selfTestJson = await selfTestRes.json();
+  ok(
+    "Deploy CI smoke beacon ({n:'calc_use', l:'__ci', p:'/__ci'} with curl/8.5.0) increments /api/selftest?label=__ci (n >= 1)",
+    selfTestRes.status === 200 && selfTestJson.ok === true && selfTestJson.n >= 1
+  );
+
+  // Positive human funnel parity across all 16 allowlisted labels
+  pendingWrites.length = 0;
+  for (const lbl of [...ALL_16_LABELS, "purchase_fake", "https://secret-leak.test"]) {
+    await worker.fetch(
+      new Request("https://source.agiscorecard.com/e", {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA },
+        body: JSON.stringify({ n: "tradetwin_action", l: lbl, p: "/tradetwin" }),
+      }),
+      funnelEnv,
+      syncCtx
+    );
+  }
+  await Promise.all(pendingWrites);
+  const fPulseRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/pulse?nocache=1"), funnelEnv, syncCtx);
+  const fPulse = await fPulseRes.json();
+  const funnel28d = fPulse?.money?.tradetwin_funnel_28d || {};
+  ok(
+    "/e and /api/pulse money.tradetwin_funnel_28d accept all 16 allowlisted human labels (including checkout_quote & checkout_verified) and drop unallowlisted labels",
+    Object.keys(funnel28d).length === 16 &&
+      ALL_16_LABELS.every((l) => funnel28d[l] === 1) &&
+      funnel28d.checkout_quote === 1 &&
+      funnel28d.checkout_verified === 1 &&
+      funnel28d.purchase_fake === undefined
+  );
+} finally {
+  funnelDb.close();
+}
+
+// 11d. Genuine industrial certPatterns/unitPatterns (unpadded), ZH $800 de minimis negation, >=90/100 spec-pack readiness, and Widget s232Pct control
+for (const [label, certsOnly] of [
+  ["hydraulics (ISO 6020-2 + NFPA T3.6.7 + SAE J514)", "ISO 6020-2, NFPA T3.6.7, SAE J514"],
+  ["cleanroom HEPA (EN 1822 + ISO 29463 + ISO 14644)", "EN 1822 H14, ISO 29463, ISO 14644-1"],
+  ["NEMA switchgear (UL 50E + NEMA 4X + IEC 60529)", "UL 50E, NEMA 4X, IEC 60529"],
+  ["robotics actuator (ISO 9001:2015 + CE + RoHS 3 + IEC 61800-5-2)", "ISO 9001:2015, CE, RoHS 3, IEC 61800-5-2 STO"],
 ]) {
+  const rep = analyzeExporterPage({
+    html: `<!doctype html><html><head><title>Spec</title></head><body><h1>Part</h1><p>Verified compliance: ${certsOnly}</p></body></html>`,
+    robotsTxt: "User-agent: *\nAllow: /\n",
+    robotsFetched: true,
+  });
+  const certGate = rep.checks.find((c) => c.id === "cert_proof");
+  ok(`Gate 4 cert_proof passes (>=14/15) without generic padding for ${label}`, certGate && certGate.score >= 14 && certGate.status === "pass");
+}
+
+const zhDeMinimisNegated = analyzeExporterPage({
+  html: '<!doctype html><html lang="zh-CN"><head><title>核价</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","dateModified":"2026-12-01"}</script></head><body><h1>关税说明</h1><p>CBP 暂停小包免税（2026-06-24）：$800 de minimis 免税在所有运输方式下无限期暂停，已无免税额。</p></body></html>',
+  robotsTxt: "User-agent: *\nAllow: /\n",
+  robotsFetched: true,
+});
+const zhDeMinimisStale = analyzeExporterPage({
+  html: '<!doctype html><html lang="zh-CN"><head><title>旧版</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","dateModified":"2026-12-01"}</script></head><body><h1>快递说明</h1><p>发往美国小额包裹继续享受 $800 de minimis 免税清关！</p></body></html>',
+  robotsTxt: "User-agent: *\nAllow: /\n",
+  robotsFetched: true,
+});
+ok(
+  "Chinese $800 de minimis suspension disclosure ('暂停/取消/已无') scores 10/10 freshness while genuinely stale Chinese claim drops to 4/10",
+  zhDeMinimisNegated.checks.find((c) => c.id === "freshness")?.score === 10 &&
+    zhDeMinimisStale.checks.find((c) => c.id === "freshness")?.score === 4
+);
+
+for (const [slugName, packSpec] of [
+  ["hydraulic-cylinders-manifolds", {
+    brand: "HydroForge OEM",
+    sku: "HF-CYL-3524-ORB",
+    productName: "3.5\" Bore x 24\" Stroke 3,000 PSI Welded Hydraulic Cylinder (SAE #8 ORB)",
+    material: "ST52-3 Cold-Drawn Honed Tube + 42CrMo4 (AISI 4140) Hard-Chrome Rod",
+    tolerance: "3,000 PSI (210 bar) working · 4,500 PSI proof",
+    certs: "ISO 6020-2, NFPA T3.6.7, SAE J514, ISO 9001:2015",
+    tiers: [{ minQty: 25, fobLow: 138, fobHigh: 154 }],
+    pcsPerCarton: 4, cartonLcm: 92, cartonWcm: 46, cartonHcm: 28, cartonGwKg: 108,
+    htsHint: "8412.21 (confirm on hts.usitc.gov)", htsBasePct: 0, s301Pct: 25, s232Pct: 0, euDutyPct: 1.7, sampleUsd: 165,
+  }],
+  ["robotics-motion-actuators", {
+    brand: "KineDrive Robotics OEM",
+    sku: "KD-QDD-80-CAN",
+    productName: "80mm Quasi-Direct-Drive Robotic Joint Actuator (48VDC, Peak 48 Nm)",
+    material: "7075-T6 Aerospace Aluminum Housing, 20CrMnTi Ground Gears",
+    tolerance: "16 Nm rated / 48 Nm peak · 820 g · <=3 arcmin",
+    certs: "ISO 9001:2015, CE, RoHS 3, IEC 61800-5-2 STO",
+    tiers: [{ minQty: 10, fobLow: 185, fobHigh: 205 }],
+    pcsPerCarton: 8, cartonLcm: 46, cartonWcm: 34, cartonHcm: 26, cartonGwKg: 15.2,
+    htsHint: "8501.31 / 8483.40 (confirm on hts.usitc.gov)", htsBasePct: 2.5, s301Pct: 25, s232Pct: 0, euDutyPct: 2.7, sampleUsd: 240,
+  }],
+]) {
+  const sp = generateAgentSpecPack(packSpec);
+  const spAudit = analyzeExporterPage({
+    html: `<!doctype html><html><head><title>${packSpec.productName}</title></head><body><h1>${packSpec.productName}</h1>${sp.htmlSpecBlock}${sp.embedSnippet}</body></html>`,
+    robotsTxt: "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n",
+    robotsFetched: true,
+  });
+  ok(`${slugName} generateAgentSpecPack output scores >=90/100 (${spAudit.overallScore}/100) across 6 gates`, spAudit.overallScore >= 90);
+}
+
+const widgetJsSrc = fs.readFileSync(path.join(SITE, "embed", "tradetwin-widget.js"), "utf8");
+ok(
+  "tradetwin-widget.js exposes interactive Section 232 % (data-k=\"s232Pct\") input control alongside htsBasePct and s301Pct",
+  widgetJsSrc.includes('data-k="s232Pct"') && widgetJsSrc.includes("Section 232 %")
+);
+
+// 11e. Browser controller VM harness: UTF-8 BOM 22-column CSV round-trip, s232_pct math, unedited sample CSV demo-guard, and Web3 dual token sync
+{
+  const emittedEvents = [];
+  const beacons = [];
+  const storageMap = new Map();
+  const elements = new Map();
+  const makeEl = (id) => {
+    const listeners = {};
+    return {
+      id,
+      value: "",
+      textContent: "",
+      innerHTML: "",
+      hidden: false,
+      disabled: false,
+      checked: true,
+      style: {},
+      files: [],
+      classList: { add() {}, remove() {}, toggle() {} },
+      getAttribute(k) { return this[k] || ""; },
+      removeAttribute() {},
+      appendChild() {},
+      removeChild() {},
+      scrollIntoView() {},
+      addEventListener(ev, fn) { (listeners[ev] ||= []).push(fn); },
+      dispatch(ev, payload = {}) {
+        for (const fn of listeners[ev] || []) fn({ currentTarget: this, target: this, preventDefault() {}, ...payload });
+      },
+      _listeners: listeners,
+    };
+  };
+  for (const id of [
+    "ttBatchCsv", "ttBatchToken", "ttBatchCompileBtn", "ttBatchError", "ttBatchSummary",
+    "ttBatchUnlockBox", "ttBatchSampleBtn", "ttBatchTemplateBtn", "ttBatchFile",
+    "ttCopyBatchBtn", "ttDownloadBatchBtn", "ttBatchCodeOut", "ttBatchToast",
+    "ttWeb3AcceptTerms", "ttWeb3QuoteBtn", "ttWeb3Msg", "ttWeb3QuoteDetails",
+    "ttWeb3Amount", "ttWeb3Address", "ttWeb3Expires", "ttWeb3TxInput",
+    "ttWeb3VerifyBtn", "ttWeb3TokenReady", "ttWeb3IssuedToken",
+  ]) {
+    elements.set(id, makeEl(id));
+  }
+  const mcpBtn = makeEl("mcpBtn1");
+  mcpBtn["data-mcp-copy"] = "ttMcpClaudeCmd";
+  mcpBtn["data-mcp-client"] = "claude-code";
+  const mcpCodeEl = makeEl("ttMcpClaudeCmd");
+  mcpCodeEl.textContent = "claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp";
+  elements.set("ttMcpClaudeCmd", mcpCodeEl);
+
+  let lastDownloaded = null;
+  class MockFileReader {
+    readAsText(file) {
+      this.result = file.content;
+      if (typeof this.onload === "function") this.onload();
+    }
+  }
+  const sandbox = {
+    window: {
+      dispatchEvent(ev) { if (ev?.detail?.name) emittedEvents.push(ev.detail.name); },
+    },
+    CustomEvent: class { constructor(type, opts) { this.type = type; this.detail = opts?.detail; } },
+    document: {
+      readyState: "complete",
+      documentElement: { lang: "en" },
+      body: {
+        appendChild(a) { lastDownloaded = a; },
+        removeChild() {},
+      },
+      getElementById(id) { return elements.get(id) || null; },
+      createElement(tag) {
+        return { tag, href: "", download: "", click() {} };
+      },
+      querySelectorAll(sel) {
+        if (sel === "[data-mcp-copy]") return [mcpBtn];
+        return [];
+      },
+      addEventListener() {},
+    },
+    localStorage: {
+      getItem(k) { return storageMap.has(k) ? storageMap.get(k) : null; },
+      setItem(k, v) { storageMap.set(k, String(v)); },
+    },
+    navigator: {
+      clipboard: { async writeText() {} },
+      sendBeacon(url, body) { beacons.push({ url, body: JSON.parse(body) }); return true; },
+    },
+    location: { pathname: "/tradetwin" },
+    Blob: class { constructor(parts, opts) { this.parts = parts; this.type = opts?.type; } },
+    URL: {
+      createObjectURL(blob) { lastDownloaded = { ...(lastDownloaded || {}), blob }; return "blob:tradetwin-test"; },
+      revokeObjectURL() {},
+    },
+    FileReader: MockFileReader,
+    setTimeout(fn) { return 0; },
+    fetch: async (url, init) => {
+      if (url === "/api/tradetwin/batch") {
+        const body = JSON.parse(init?.body || "{}");
+        const compiled = compileBatchSpecHub(body.csvText, { unlocked: Boolean(body.token) });
+        return new Response(JSON.stringify(compiled), { status: compiled.ok ? 200 : 400, headers: { "content-type": "application/json" } });
+      }
+      if (url === "/api/tradetwin/web3/quote") {
+        return new Response(JSON.stringify({ ok: true, order: { id: "w3_ord_test_1", amount: "39.000009", address: TEST_WALLET, expires_at: Date.now() + 600000 } }), { status: 200 });
+      }
+      if (url === "/api/tradetwin/web3/verify") {
+        return new Response(JSON.stringify({ ok: true, state: "paid", token: "tt_w3_ord_test_1.verified_sig" }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: false }), { status: 404 });
+    },
+  };
+  const tradetwinJsSrc = fs.readFileSync(path.join(SITE, "tradetwin.js"), "utf8");
+  vm.runInNewContext(tradetwinJsSrc, sandbox);
+
+  const app = sandbox.window.TradeTwinApp;
+  ok("tradetwin.js exposes UTF-8 BOM (\\uFEFF) 22-column sample CSV template including s232_pct and matches pagesToBatchCsv header 1:1",
+    app &&
+      app.SAMPLE_TEMPLATE_CSV.startsWith("\uFEFF") &&
+      app.SAMPLE_TEMPLATE_CSV.includes(",s232_pct,") &&
+      pagesToBatchCsv([]).trim() === app.SAMPLE_TEMPLATE_CSV.replace(/^\uFEFF/, "").split("\n")[0].trim()
+  );
+
+  const parsedSampleRows = parseBatchSkuCsv(app.SAMPLE_TEMPLATE_CSV);
+  const s232EditedCsv = app.SAMPLE_TEMPLATE_CSV.replace(",2.5,25,0,6.0,", ",2.5,25,25,6.0,");
+  const s232Batch = compileBatchSpecHub(s232EditedCsv, { unlocked: false });
+  ok(
+    "UTF-8 BOM sample CSV round-trips 3 SKUs cleanly without mojibake on ±0.02 mm and applies s232_pct in widget config",
+    parsedSampleRows.length === 3 &&
+      parsedSampleRows[0].tolerance.includes("±0.02 mm") &&
+      Object.keys(parsedSampleRows[0]).length === 22 &&
+      s232Batch.ok === true &&
+      s232Batch.specsHubHtml.includes("&quot;s232Pct&quot;:25")
+  );
+
+  const flushAsync = () => new Promise((r) => setImmediate(r));
+
+  // Unedited sample CSV file upload via #ttBatchFile MUST keep isDemoBatch = true (*_demo, never *_own)
+  emittedEvents.length = 0;
+  const fileInput = elements.get("ttBatchFile");
+  fileInput.files = [{ content: app.SAMPLE_TEMPLATE_CSV.replace(/\n/g, "\r\n") }];
+  fileInput.dispatch("change");
+  elements.get("ttBatchCompileBtn").dispatch("click");
+  await flushAsync();
+  elements.get("ttCopyBatchBtn").dispatch("click");
+  ok(
+    "Uploading unedited UTF-8 BOM / CRLF sample CSV via #ttBatchFile emits tradetwin_batch_free_demo & tradetwin_export_demo (never *_own)",
+    emittedEvents.includes("tradetwin_batch_free_demo") &&
+      emittedEvents.includes("tradetwin_export_demo") &&
+      !emittedEvents.includes("tradetwin_batch_free_own") &&
+      !emittedEvents.includes("tradetwin_export_own")
+  );
+
+  // Unedited sample re-saved as .tsv AND as RFC-4180 fully-quoted .csv MUST also stay *_demo (never *_own)
+  const sampleTsv = app.SAMPLE_TEMPLATE_CSV
+    .replace(/^\uFEFF/, "")
+    .split("\n")
+    .map((l) => l.replace(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/g, "\t"))
+    .join("\r\n");
+  const sampleQuotedCsv = app.SAMPLE_TEMPLATE_CSV
+    .replace(/^\uFEFF/, "")
+    .split("\n")
+    .map((l) =>
+      l
+        .split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+        .map((c) => `"${c.replace(/^"|"$/g, "").replace(/"/g, '""')}"`)
+        .join(",")
+    )
+    .join("\r\n");
+  for (const [fmtName, payload] of [[".tsv", sampleTsv], ["RFC-4180 quoted .csv", sampleQuotedCsv]]) {
+    emittedEvents.length = 0;
+    fileInput.files = [{ content: payload }];
+    fileInput.dispatch("change");
+    elements.get("ttBatchCompileBtn").dispatch("click");
+    await flushAsync();
+    elements.get("ttCopyBatchBtn").dispatch("click");
+    ok(
+      `Uploading unedited sample re-saved as ${fmtName} via #ttBatchFile stays tradetwin_batch_free_demo & tradetwin_export_demo (never *_own)`,
+      app.isSampleCsvPayload(payload) === true &&
+        emittedEvents.includes("tradetwin_batch_free_demo") &&
+        emittedEvents.includes("tradetwin_export_demo") &&
+        !emittedEvents.includes("tradetwin_batch_free_own") &&
+        !emittedEvents.includes("tradetwin_export_own")
+    );
+  }
+
+  // Uploading real/edited factory CSV via #ttBatchFile MUST flip isDemoBatch = false (*_own)
+  emittedEvents.length = 0;
+  const realFactoryCsv = [
+    "brand,sku,product_name,page_url,material,tolerance,certs,moq_1,fob_1_low,fob_1_high,pcs_per_carton,carton_l_cm,carton_w_cm,carton_h_cm,carton_gw_kg,hts_hint,hts_base_pct,s301_pct,s232_pct,eu_duty_pct,sample_usd,rfq_email",
+    "Ningbo FluidTech Ltd.,NFT-CYL-400,3000 PSI Welded Cylinder,https://ningbofluidtech.com/p/cyl400,42CrMo4,SAE #8 ORB,ISO 6020-2,30,125.00,139.00,4,90,45,28,104,8412.21,0,25,15,1.7,160,sales@ningbofluidtech.com",
+  ].join("\n");
+  fileInput.files = [{ content: realFactoryCsv }];
+  fileInput.dispatch("change");
+  elements.get("ttBatchCompileBtn").dispatch("click");
+  await flushAsync();
+  elements.get("ttCopyBatchBtn").dispatch("click");
+  ok(
+    "Uploading edited real factory CSV via #ttBatchFile emits tradetwin_batch_free_own & tradetwin_export_own",
+    app.isSampleCsvPayload(realFactoryCsv) === false &&
+      emittedEvents.includes("tradetwin_batch_free_own") &&
+      emittedEvents.includes("tradetwin_export_own")
+  );
+
+  // Web3 BEP-20 verify syncs BOTH tradetwin_pass_token and tradetwin_batch_token + MCP copy button beacons mcp_install_click
+  elements.get("ttWeb3QuoteBtn").dispatch("click");
+  await flushAsync();
+  elements.get("ttWeb3TxInput").value = "0x" + "12".repeat(32);
+  elements.get("ttWeb3VerifyBtn").dispatch("click");
+  await flushAsync();
+  ok(
+    "Web3 BEP-20 verification persists token to BOTH localStorage['tradetwin_pass_token'] and localStorage['tradetwin_batch_token']",
+    storageMap.get("tradetwin_pass_token") === "tt_w3_ord_test_1.verified_sig" &&
+      storageMap.get("tradetwin_batch_token") === "tt_w3_ord_test_1.verified_sig"
+  );
+
+  beacons.length = 0;
+  mcpBtn.dispatch("click");
+  ok(
+    "MCP 1-line copy button posts { n: 'mcp_install_click', l: 'claude-code', v: 0, p: '/tradetwin' } to /e",
+    beacons.length === 1 && beacons[0].url === "/e" && beacons[0].body.n === "mcp_install_click" && beacons[0].body.l === "claude-code"
+  );
+
+  // Client-side shouldSuppressBeacon() drops /e beacons under DNT, GPC, stored opt-out, ?__probe=1, or /__ci
+  for (const mutate of [
+    () => { sandbox.navigator.doNotTrack = "1"; },
+    () => { sandbox.navigator.doNotTrack = null; sandbox.navigator.globalPrivacyControl = true; },
+    () => { sandbox.navigator.globalPrivacyControl = false; storageMap.set("fleet_ga4_choice_v1", "denied"); },
+    () => { storageMap.delete("fleet_ga4_choice_v1"); sandbox.location.search = "?__probe=1"; },
+    () => { sandbox.location.search = ""; sandbox.location.pathname = "/__ci"; },
+  ]) {
+    mutate();
+    beacons.length = 0;
+    mcpBtn.dispatch("click");
+    elements.get("ttCopyBatchBtn").dispatch("click");
+    assert.equal(beacons.length, 0);
+  }
+  sandbox.location.pathname = "/tradetwin";
+  ok("Client-side shouldSuppressBeacon() suppresses /e sendBeacon under DNT:1, GPC, fleet_ga4_choice_v1=denied, ?__probe=1, and /__ci", app.shouldSuppressBeacon() === false);
+}
+
+// 12. Bilingual HTML structural, V2.0 CRO, FAQ JSON-LD parity, and >=90/100 6-gate readiness dynamically across all built pages in expansion-queue.json
+function unescHtml(s) {
+  return s
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/gi, "'");
+}
+
+const expansionQueueDoc = JSON.parse(fs.readFileSync(path.resolve(HERE, "..", "data", "expansion-queue.json"), "utf8"));
+const builtVerticalSlugs = (expansionQueueDoc.items || [])
+  .filter((it) => it && it.status === "built" && typeof it.slug === "string" && it.slug.startsWith("tradetwin/"))
+  .map((it) => it.slug.replace(/^tradetwin\//, ""));
+ok("expansion-queue.json lists >=9 built TradeTwin vertical playbooks", builtVerticalSlugs.length >= 9);
+
+const siteRobotsTxt = fs.readFileSync(path.join(SITE, "robots.txt"), "utf8");
+const pageTargets = [
+  ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "en", false],
+  ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN", false],
+  ...builtVerticalSlugs.flatMap((slug) => [
+    [`tradetwin/${slug}.html`, `https://source.agiscorecard.com/tradetwin/${slug}`, `https://source.agiscorecard.com/tradetwin/${slug}`, `https://source.agiscorecard.com/zh/tradetwin/${slug}`, "en", true],
+    [`zh/tradetwin/${slug}.html`, `https://source.agiscorecard.com/zh/tradetwin/${slug}`, `https://source.agiscorecard.com/tradetwin/${slug}`, `https://source.agiscorecard.com/zh/tradetwin/${slug}`, "zh-CN", true],
+  ]),
+];
+
+for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang, isPlaybook] of pageTargets) {
   const html = fs.readFileSync(path.join(SITE, rel), "utf8");
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   ok(`${rel} has lang=${expectedLang}, exact canonical, paired hreflang, and single <h1>`,
@@ -823,10 +1243,52 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
       html.includes(`<link rel="canonical" href="${expectedCanonical}">`) &&
       html.includes(`hreflang="en" href="${expectedEn}"`) &&
       html.includes(`hreflang="zh" href="${expectedZh}"`) &&
-      h1Count === 1
+      h1Count === 1 &&
+      !html.includes("67,422") &&
+      !html.includes("67422")
   );
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)];
-  ok(`${rel} embeds valid parseable JSON-LD blocks (${ldMatches.length})`, ldMatches.length >= 2 && ldMatches.every((m) => !!JSON.parse(m[1])));
+  const parsedLds = ldMatches.map((m) => JSON.parse(m[1]));
+  ok(`${rel} embeds valid parseable JSON-LD blocks (${parsedLds.length})`, parsedLds.length >= 2);
+  const faqLd = parsedLds.find((x) => x["@type"] === "FAQPage");
+  const visibleFaqMatches = [...html.matchAll(/<article class="tt-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>\s*<\/article>/g)];
+  ok(
+    `${rel} keeps visible #faq questions & answers word-for-word identical to FAQPage JSON-LD (${visibleFaqMatches.length})`,
+    Boolean(faqLd) &&
+      visibleFaqMatches.length === faqLd.mainEntity.length &&
+      faqLd.mainEntity.every((ent, idx) =>
+        unescHtml(visibleFaqMatches[idx][1].trim()) === ent.name &&
+        unescHtml(visibleFaqMatches[idx][2].trim()) === ent.acceptedAnswer.text
+      )
+  );
+  if (isPlaybook) {
+    const auditRep = analyzeExporterPage({ html, robotsTxt: siteRobotsTxt, robotsFetched: true });
+    const freshGate = auditRep.checks.find((c) => c.id === "freshness");
+    const noSibHtml = html.replace(/<div class="tt-playbook-grid">[\s\S]*?<\/div>/i, "");
+    const noSibAudit = analyzeExporterPage({ html: noSibHtml, robotsTxt: siteRobotsTxt, robotsFetched: true });
+    ok(
+      `${rel} scores >=90/100 (${auditRep.overallScore}/100, isolated=${noSibAudit.overallScore}/100) and 10/10 freshness on analyzeExporterPage`,
+      auditRep.overallScore >= 90 &&
+        noSibAudit.overallScore >= 90 &&
+        freshGate?.score === 10 &&
+        freshGate?.status === "pass"
+    );
+  }
+}
+
+for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
+  const wbHtml = fs.readFileSync(path.join(SITE, wbRel), "utf8");
+  ok(
+    `${wbRel} includes #proof Before/After cards, copyable 1-line MCP install (zero UTMs on /api/mcp), and Free vs 39 USDT tier table`,
+    wbHtml.includes('id="proof"') &&
+      wbHtml.includes("tt-proof-before") &&
+      wbHtml.includes("tt-proof-after") &&
+      wbHtml.includes('id="mcp-install"') &&
+      wbHtml.includes("claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp") &&
+      !wbHtml.includes("api/mcp?utm_") &&
+      wbHtml.includes('id="ttTierCompareTable"') &&
+      wbHtml.includes("39 USDT")
+  );
 }
 
 console.log(`\nall ${passed} TradeTwin assertions pass`);

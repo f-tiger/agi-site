@@ -67,7 +67,7 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     return {name, tool_id: 'mcp-directory', repeat: name === 'mcp_catalog_open'};
   }
   if (host === 'source.agiscorecard.com' &&
-      /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies|led-industrial-lighting|injection-molding-silicone|solar-energy-hardware|casters-material-handling|custom-fasteners-valves|hvac-ec-fans-blowers|robotics-motion-actuators))?$/.test(pathname) &&
+      /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies|led-industrial-lighting|injection-molding-silicone|solar-energy-hardware|casters-material-handling|custom-fasteners-valves|hvac-ec-fans-blowers|robotics-motion-actuators|ev-charging-power-cables|nema-electrical-enclosures|cleanroom-hepa-filtration|hydraulic-cylinders-manifolds))?$/.test(pathname) &&
       ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_checkout_quote', 'tradetwin_checkout_verified', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
     return {name, tool_id: 'tradetwin', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
   }

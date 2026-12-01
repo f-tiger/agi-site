@@ -382,6 +382,8 @@ CSS_SHARED = """
 .warn,.broken{font-size:13.5px;border-radius:9px;padding:10px 12px;margin:12px 0}
 .inv{font-size:11px;padding:1px 5px;border-radius:5px}
 .v{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.updated{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.faq .faq-q{font-weight:700;margin:16px 0 4px}
 @media(max-width:520px){.big{font-size:42px}}
 """
 
@@ -512,6 +514,7 @@ COPY = {
  "desc": "Pick the AI stocks you hold and get one auditable 0-100 score: how much of your basket rides on AGI predictions that are actually holding up.",
  "kicker": "AGI Scorecard · Invest",
  "h1": "AI Stock Exposure Check",
+ "updated": "Last updated: December 1, 2026 · Regenerated when verdicts or 13F filings update",
  "lead": "Pick the AI names you hold. Get one number on the same 0&ndash;100 scale as our AGI-2027 Thesis Tracker &mdash; so you can read your basket directly against the thesis it is priced on.",
  "capsule": "<strong>You almost certainly cannot buy the AGI-2027 thesis.</strong> It scores <strong>__BASE__/100</strong> today. A standard AI infrastructure basket scores <strong>99</strong> against it &mdash; while about <strong>2%</strong> of its weight rides on whether AGI actually arrives. The other 98% is the buildout: capex, compute, and knowledge-work capability that is already shipping. High score, different bet. This tool tells you which one you are holding.",
  "names": {
@@ -562,6 +565,8 @@ COPY = {
  "covwarn": "Most of what you picked has <b>low coverage</b>: the eight predictions only reach a small part of these companies' stories. The score above is about that part, not the whole stock.",
  "h_method": "How the score is computed",
  "method": "<p>Each prediction carries the same weight the <a href=\"/progress-index\">Thesis Tracker</a> gives it: supportive&nbsp;=&nbsp;1, open or pending&nbsp;=&nbsp;0.5, refuted&nbsp;=&nbsp;0. A ticker's score is the weighted average of the predictions its AI valuation rides on; a basket is the average of its tickers. Inverse positions score <code>1&nbsp;&minus;&nbsp;weight</code>, because they pay off when the prediction fails.</p><p>That is deliberately the same arithmetic as the Tracker, which is why <strong>__BASE__</strong> is a meaningful line to compare against rather than an arbitrary benchmark. Verdicts come from <a href=\"/data.json\">/data.json</a> (CC BY 4.0) and this page is regenerated whenever one changes.</p><p><strong>The part to argue with:</strong> which predictions each ticker is mapped to is an editorial judgement, not a filing. It is an argument about what a company's AI valuation depends on. Holdings are not &mdash; those come straight from public 13F filings and nothing is inferred beyond them. There are no prices here and no performance claims: this measures what a basket is <em>exposed</em> to, not what it is worth.</p>",
+ "h_13f": "When are 13F filings due? (2026–2027 SEC quarterly deadline calendar)",
+ "cal_13f": "<p>Under <strong>SEC Rule 13f-1 (<code>17 CFR &sect; 240.13f-1</code>)</strong>, institutional investment managers exercising investment discretion over <strong>$100 million or more</strong> in US Section 13(f) securities must file Form 13F <strong>within 45 calendar days after each calendar quarter-end</strong>. Under <strong>SEC Rule 0-3 (<code>17 CFR &sect; 240.0-3(a)</code>)</strong>, whenever day 45 falls on a Saturday, Sunday, or US federal holiday, the deadline rolls to the <strong>next business day</strong> (source: <a href=\"https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f\" target=\"_blank\" rel=\"noopener\">SEC Form 13F FAQ</a>):</p><div class=\"scroll\"><table class=\"tbl\"><thead><tr><th>Quarter</th><th>Holdings cutoff</th><th>Statutory +45 day</th><th>2026–2027 SEC EDGAR deadline</th><th>Weekend / holiday rollover note</th></tr></thead><tbody><tr><td><strong>Q1</strong></td><td>March 31</td><td>May 15</td><td><strong>Fri, May 15, 2026</strong> &middot; <strong>Mon, May 17, 2027</strong></td><td>May 15, 2027 falls on Saturday &rarr; rolls to Mon, May 17, 2027</td></tr><tr><td><strong>Q2</strong></td><td>June 30</td><td>August 14</td><td><strong>Fri, Aug 14, 2026</strong> &middot; <strong>Mon, Aug 16, 2027</strong></td><td>Aug 14, 2027 falls on Saturday &rarr; rolls to Mon, Aug 16, 2027</td></tr><tr><td><strong>Q3</strong></td><td>September 30</td><td>November 14</td><td><strong>Mon, Nov 16, 2026</strong> &middot; <strong>Mon, Nov 15, 2027</strong></td><td>Nov 14, 2026 (Sat) &amp; Nov 14, 2027 (Sun) roll to Monday</td></tr><tr><td><strong>Q4</strong></td><td>December 31</td><td>February 14</td><td><strong>Tue, Feb 16, 2027</strong> <em>(Q4 2026 &mdash; next due)</em></td><td>Sun Feb 14 + Mon Feb 15, 2027 Presidents' Day federal holiday &rarr; rolls to <strong>Tue, Feb 16, 2027</strong> <em>(Q4 2025 rolled to Tue, Feb 17, 2026)</em></td></tr></tbody></table></div><p><strong>45-day lag &amp; US-only Section 13(f) scope:</strong> Form 13F reports only <em>US-listed</em> long equities, certain ETFs, and listed call/put options as of the quarter-end snapshot &mdash; up to 45 days before public release. Short positions, cash balances, private stakes (such as <strong>Anthropic</strong>), and non-US exchange shares traded in Seoul or Tokyo (such as <strong>SK Hynix</strong>, <strong>Samsung</strong>, and <strong>Kioxia</strong>) are excluded from Form 13F. Compare what a fund's LP letter claims against what its 13F actually shows: <a href=\"/aschenbrenner-q3-2026-letter\">SALP's 167-page Q3 2026 letter &amp; Q3 13F audit (SHAZ + BE calls vs. non-13F memory bets) &rarr;</a> &middot; <a href=\"/does-copying-13f-work\">Does copying 13F filings at next-session close actually work? &rarr;</a></p>",
  "h_pro": "What a paid tier would add",
  "pro": "<p>This tool is free and stays free. The recurring version is a different product, and it is not built yet:</p><ul><li>An alert the day a verdict flips &mdash; that is the day every basket score on this page moves.</li><li>Quarterly 13F diffs against the basket in your saved link, filed within days of each deadline.</li><li>The full ticker map rather than the seventeen names here.</li></ul><p>There is no waitlist form and no pre-order. The briefing below is where it would be announced, and subscribers get asked what it should cost before anything is priced.</p>",
  "h_bridge": "The one paid product that does exist",
@@ -581,6 +586,8 @@ COPY = {
  "faq": [
    ("Is this investment advice?",
     "No. There are no prices, no targets, no buy or sell calls, and no performance claims anywhere in this tool. It measures one narrow thing: how much of a basket's story depends on AGI predictions that are currently holding up, using verdicts published openly at /data.json. What you do with that is your decision, and you should talk to someone licensed before acting on any of it."),
+   ("When are 13F filings due?",
+    "Under SEC Rule 13f-1 (17 CFR 240.13f-1), institutional investment managers with $100M or more in US Section 13(f) securities must file Form 13F within 45 calendar days after each calendar quarter-end (statutory deadlines: May 15 for Q1, August 14 for Q2, November 14 for Q3, and February 14 for Q4). Under SEC Rule 0-3, weekend and US federal holiday deadlines roll to the next business day: for 2026-2027, Q1 2026 was due Fri May 15, 2026 (Q1 2027: Mon May 17, 2027), Q2 2026 was due Fri Aug 14, 2026 (Q2 2027: Mon Aug 16, 2027), Q3 2026 rolled from Sat Nov 14 to Mon Nov 16, 2026 (Q3 2027: Mon Nov 15, 2027), and Q4 2026 rolls past Sun Feb 14 and Mon Feb 15 Presidents' Day to Tue Feb 16, 2027 (Q4 2025 rolled to Tue Feb 17, 2026). Form 13F covers US-listed Section 13(f) positions only — shorts, cash, private stakes like Anthropic, and non-US Seoul/Tokyo shares like SK Hynix, Samsung, and Kioxia are excluded."),
    ("Where do the holdings come from?",
     "Public SEC 13F filings for Q2 2026 — holdings as of June 30, 2026, filed August 14, 2026 — already audited into this site's investor profiles. Only Berkshire Hathaway and ARK Invest have line-by-line filings here; the other six investors tracked on /invest have qualitative stances only, so they are left out of the holdings table rather than guessed at."),
    ("Why does my infrastructure basket score higher than the thesis?",
@@ -592,6 +599,8 @@ COPY = {
  ],
  "disclaimer": "Not investment advice. No prices, targets or performance claims. Holdings are from public 13F filings as of 2026-06-30 and may be out of date; the prediction mapping is editorial. Do your own research.",
  "related": "Related", "rel": [
+   ("/aschenbrenner-q3-2026-letter", "SALP's 167-page Q3 2026 letter & Q3 13F, audited"),
+   ("/does-copying-13f-work", "Does copying 13F filings work?"),
    ("/invest", "The Invest section — how 8 legends are positioned"),
    ("/progress-index", "AGI-2027 Thesis Tracker — the score this is read against"),
    ("/is-the-ai-capex-a-bubble", "Is the AI capex a bubble?"),
@@ -610,6 +619,7 @@ COPY = {
  "desc": "选出你持有的 AI 标的，得到一个 0-100 的可审计分数：你的组合有多少押在「目前仍然成立」的 AGI 预测上。",
  "kicker": "AGI 记分牌 · 投资",
  "h1": "AI 持仓敞口自查",
+ "updated": "最后更新：2026 年 12 月 1 日 · 随预注册判定或季度 13F 更新自动重算",
  "lead": "选出你手上的 AI 标的，得到一个分数——和我们的 AGI-2027 追踪指数<strong>同一把尺子</strong>，可以直接和它定价所依赖的那条命题对读。",
  "capsule": "<strong>你大概率买不到 AGI-2027 这条命题。</strong>它今天的分数是 <strong>__BASE__/100</strong>。一个标准的 AI 基建组合对照它能打到 <strong>99</strong> 分——但其中只有约 <strong>2%</strong> 的权重真正压在「AGI 会不会到来」上，另外 98% 压的是基建：资本开支、算力，以及已经在出货的知识工作能力。分数很高，赌的却是另一件事。这个工具告诉你，你手上的是哪一个。",
  "names": {
@@ -660,6 +670,8 @@ COPY = {
  "covwarn": "你选的大多数标的<b>链路较弱</b>：这 8 条预测只能覆盖它们故事的一小部分。上面的分数说的是那一部分，不是整只股票。",
  "h_method": "分数怎么算出来的",
  "method": "<p>每条预测的权重与<a href=\"/zh/progress-index\">追踪指数</a>完全一致：成立&nbsp;=&nbsp;1，未决或待定&nbsp;=&nbsp;0.5，落空&nbsp;=&nbsp;0。单个标的的分数，是它的 AI 估值所依赖的那些预测的加权平均；组合分数是各标的的平均。反向仓位按 <code>1&nbsp;&minus;&nbsp;权重</code> 计分，因为它们是在预测失败时获利。</p><p>这套算术和追踪指数<strong>刻意保持一致</strong>——所以 <strong>__BASE__</strong> 是一条有意义的对照线，而不是随便找来的基准。判定来自 <a href=\"/data.json\">/data.json</a>（CC BY 4.0），任何一条判定变动，本页都会重新生成。</p><p><strong>该被质疑的部分：</strong>每个标的映射到哪几条预测，是编辑判断，不是文件事实——它是一个关于「这家公司的 AI 估值到底依赖什么」的论证。持仓不是：那部分直接来自公开 13F，没有任何超出文件的推断。这里没有价格，也没有任何收益率主张：它衡量的是组合<em>暴露在什么上</em>，不是它值多少钱。</p>",
+ "h_13f": "SEC 13F 持仓报告什么时候披露？（2026–2027 季度法定截止日历）",
+ "cal_13f": "<p>根据美国证监会 <strong>SEC Rule 13f-1（<code>17 CFR &sect; 240.13f-1</code>）</strong>，管理美国第 13(f) 条规定证券达 <strong>1 亿美元及以上</strong>的机构投资管理人，必须在<strong>每个自然季度结束后 45 个自然日内</strong>提交 Form 13F。根据 <strong>SEC Rule 0-3（<code>17 CFR &sect; 240.0-3(a)</code>）</strong>，若第 45 天恰逢周六、周日或美国联邦法定假日，申报截止日顺延至<strong>下一个工作日</strong>（官方依据：<a href=\"https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f\" target=\"_blank\" rel=\"noopener\">SEC Form 13F 官方问答</a>）：</p><div class=\"scroll\"><table class=\"tbl\"><thead><tr><th>季度</th><th>持仓截点</th><th>法定 +45 自然日</th><th>2026–2027 SEC EDGAR 实际截止日</th><th>周末 / 联邦假日顺延说明</th></tr></thead><tbody><tr><td><strong>Q1</strong></td><td>3 月 31 日</td><td>5 月 15 日</td><td><strong>2026-05-15（周五）</strong> &middot; <strong>2027-05-17（周一）</strong></td><td>2027 年 5 月 15 日为周六 &rarr; 顺延至 5 月 17 日周一</td></tr><tr><td><strong>Q2</strong></td><td>6 月 30 日</td><td>8 月 14 日</td><td><strong>2026-08-14（周五）</strong> &middot; <strong>2027-08-16（周一）</strong></td><td>2027 年 8 月 14 日为周六 &rarr; 顺延至 8 月 16 日周一</td></tr><tr><td><strong>Q3</strong></td><td>9 月 30 日</td><td>11 月 14 日</td><td><strong>2026-11-16（周一）</strong> &middot; <strong>2027-11-15（周一）</strong></td><td>2026-11-14（周六）与 2027-11-14（周日）均顺延至周一</td></tr><tr><td><strong>Q4</strong></td><td>12 月 31 日</td><td>次年 2 月 14 日</td><td><strong>2027-02-16（周二）</strong><em>（Q4 2026 下一期截止）</em></td><td>2027-02-14 周日 + 02-15 总统日联邦假日 &rarr; 顺延至 <strong>2027-02-16 周二</strong><em>（Q4 2025 曾顺延至 2026-02-17 周二）</em></td></tr></tbody></table></div><p><strong>45 天滞后与仅限美股 13(f) 披露边界：</strong>13F 仅披露截至季末截点的<strong>美国上市</strong>多头正股、部分 ETF 及挂牌期权，距公开日最长滞后 45 天；空头仓位、现金、一级市场私募股权（如 <strong>Anthropic</strong>）以及首尔/东京交易所非美上市股份（如 <strong>SK 海力士</strong>、<strong>三星电子</strong>、<strong>铠侠 Kioxia</strong>）均不在美国 13F 申报范围内。对照基金长信口径与 13F 真实底牌：<a href=\"/zh/aschenbrenner-q3-2026-letter\">阿申布伦纳 167 页 Q3 投资者信与 Q3 13F 双栏审计（SHAZ + BE 看涨期权 vs 韩日存储非 13F 仓位）&rarr;</a> &middot; <a href=\"/zh/does-copying-13f-work\">按申报后首个完整交易日收盘价抄 13F 作业到底赚不赚钱？&rarr;</a></p>",
  "h_pro": "如果做成付费版，会多什么",
  "pro": "<p>这个工具免费，而且会一直免费。真正可以订阅的是另一件东西，目前<strong>还没做</strong>：</p><ul><li>判定翻转当天的提醒——那一天，本页所有组合分数都会变。</li><li>按季度把新 13F 与你保存的那个链接里的组合做差分，截止日后几天内出。</li><li>完整标的映射，而不是这里的 17 个。</li></ul><p>没有等待名单表单，也没有预售。要发布的话会发在下面这份简报里，而且定价之前会先问订阅者应该定多少。</p>",
  "h_bridge": "本域名下唯一一个真的在收费的产品",
@@ -679,6 +691,8 @@ COPY = {
  "faq": [
    ("这算投资建议吗？",
     "不算。整个工具里没有价格、没有目标价、没有买卖建议，也没有任何收益率主张。它只衡量一件很窄的事：一个组合的故事，有多少依赖于目前仍然成立的 AGI 预测——判定全部公开在 /data.json。至于你据此做什么，是你自己的决定，行动前请咨询有牌照的专业人士。"),
+   ("SEC 13F 持仓报告什么时候披露（截止日期怎么算）？",
+    "根据美国 SEC Rule 13f-1（17 CFR 240.13f-1），管理美国第 13(f) 条规定证券达 1 亿美元及以上的机构，必须在每个自然季度结束后 45 个自然日内提交 Form 13F（法定基准日：Q1 为 5 月 15 日，Q2 为 8 月 14 日，Q3 为 11 月 14 日，Q4 为次年 2 月 14 日）。根据 SEC Rule 0-3，遇周末或美国联邦法定假日顺延至下一个工作日：2026-2027 年实际截止日为 Q1 2026 周五 5 月 15 日（Q1 2027 顺延至周一 5 月 17 日）、Q2 2026 周五 8 月 14 日（Q2 2027 顺延至周一 8 月 16 日）、Q3 2026 由周六顺延至周一 11 月 16 日（Q3 2027 顺延至周一 11 月 15 日），下一期 Q4 2026 因 2027 年 2 月 14 日为周日且 2 月 15 日为总统日联邦假日，顺延至 2027 年 2 月 16 日周二（Q4 2025 曾顺延至 2026 年 2 月 17 日周二）。13F 仅披露美股第 13(f) 条多头正股与挂牌期权，空头、现金、Anthropic 等私募股权及 SK 海力士、三星、铠侠等韩日非美上市股份均不在披露范围内。"),
    ("持仓数据是哪来的？",
     "来自 2026 年 Q2 的公开 SEC 13F 文件——持仓截至 2026 年 6 月 30 日，申报于 2026 年 8 月 14 日，已经审入本站的投资者档案页。本站只有伯克希尔与 ARK 有逐笔持仓；/zh/invest 上跟踪的另外 6 位只有定性立场，因此不进持仓表，而不是拿定性描述当持仓用。"),
    ("为什么我的基建组合分数比命题本身还高？",
@@ -690,6 +704,8 @@ COPY = {
  ],
  "disclaimer": "非投资建议。无价格、无目标价、无收益率主张。持仓来自截至 2026-06-30 的公开 13F，可能已过时；预测映射为编辑判断。请自行研究。",
  "related": "相关", "rel": [
+   ("/zh/aschenbrenner-q3-2026-letter", "阿申布伦纳 167 页 Q3 信与 Q3 13F 双栏审计"),
+   ("/zh/does-copying-13f-work", "抄 13F 作业到底赚不赚钱？"),
    ("/zh/invest", "AI 投资板块 — 8 位传奇的真实仓位"),
    ("/zh/progress-index", "AGI-2027 追踪指数 — 本页对照的那条线"),
    ("/zh/is-agi-just-hype", "AGI 是不是炒作？"),
@@ -740,6 +756,7 @@ __LD__
 <header><a class="brand" href="__HOMEHREF__">__BRAND__</a><a href="__HOMEHREF__">__HOME__</a></header>
 <div class="kicker">__KICKER__</div>
 <h1>__H1__</h1>
+<div class="updated">__UPDATED__</div>
 <p class="lead">__LEAD__</p>
 <div class="capsule">__CAPSULE__</div>
 
@@ -757,6 +774,9 @@ __LD__
 <div class="marketing">
 <h2>__H_METHOD__</h2>
 __METHOD__
+
+<h2>__H_13F__</h2>
+__CAL_13F__
 
 <div class="pro">
 <h3 style="margin-top:0">__H_BRIDGE__</h3>
@@ -818,18 +838,19 @@ def build(lang, preds, base, asof):
         '<button type="button" class="btn sec" onclick=\'preset(%s)\'>%s</button>'
         % (json.dumps(t), c["presets"][k]) for k, t in PRESETS)
 
-    faq_html = "".join("<b>%s</b><p>%s</p>" % (q, a) for q, a in c["faq"])
+    faq_html = "".join('<div class="faq-q">%s</div><p>%s</p>' % (q, a) for q, a in c["faq"])
     rel = " · ".join('<a href="%s">%s</a>' % (u, t) for u, t in c["rel"])
 
     ld = [
         {"@context": "https://schema.org", "@type": "WebApplication",
-         "name": c["h1"], "url": canon, "description": c["desc"],
+         "name": c["h1"], "url": canon, "dateModified": "2026-12-01", "description": c["desc"],
          "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)",
          "browserRequirements": "Requires JavaScript", "isAccessibleForFree": True,
          "inLanguage": c["lang"],
          "featureList": ["17 AI tickers mapped to eight graded AGI predictions",
                          "Basket score on the same 0-100 scale as the AGI-2027 Thesis Tracker",
                          "Public Q2 2026 13F holdings for Berkshire and ARK",
+                         "SEC Form 13F 45-day quarterly filing deadline calendar (2026-2027)",
                          "Embeddable via ?embed=1"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
          "publisher": {"@type": "Organization", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"},
@@ -855,13 +876,14 @@ def build(lang, preds, base, asof):
         ("__LD__", ld_html), ("__CSS_SHARED__", CSS_SHARED),
         ("__CSS__", CSS_ZH if lang == "zh" else CSS_EN),
         ("__HOMEHREF__", "/cn" if lang == "zh" else "/"), ("__HOME__", c["home"]),
-        ("__KICKER__", c["kicker"]), ("__H1__", c["h1"]), ("__LEAD__", c["lead"]),
+        ("__KICKER__", c["kicker"]), ("__H1__", c["h1"]), ("__UPDATED__", c["updated"]), ("__LEAD__", c["lead"]),
         ("__CAPSULE__", c["capsule"]), ("__H_PICK__", c["h_pick"]),
         ("__PRESETS__", presets), ("__CLEAR__", c["clear"]),
         ("__SUB__", c["sub"]), ("__SUBP__", c["subp"]), ("__SUBBTN__", c["subbtn"]),
         ("__UTM__", "exposure_" + lang), ("__SUBLOC__", c["loc"]),
         ("__PROLOC__", c["loc"] + "_pro"),
         ("__H_METHOD__", c["h_method"]), ("__METHOD__", c["method"]),
+        ("__H_13F__", c["h_13f"]), ("__CAL_13F__", c["cal_13f"]),
         ("__H_PRO__", c["h_pro"]), ("__PRO__", c["pro"]),
         ("__H_BRIDGE__", c["h_bridge"]), ("__BRIDGE__", c["bridge"]),
         ("__BRIDGEBTN__", c["bridgebtn"]),
