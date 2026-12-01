@@ -1,21 +1,21 @@
 {
- "generated": "2026-11-30T20:41:11Z",
+ "generated": "2026-12-01T06:51:28Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
  "errors": [],
  "fleet": {
-  "search": 1195,
-  "ai": 29,
-  "fleet": 56,
-  "social": 3,
-  "self": 20574,
-  "direct": 59866,
-  "other": 156,
+  "search": 1164,
+  "ai": 28,
+  "fleet": 48,
+  "social": 2,
+  "self": 20443,
+  "direct": 59327,
+  "other": 152,
   "unattributed": 0
  },
- "fleet_human_pv": 81879,
- "fleet_observations": 81879,
+ "fleet_human_pv": 81164,
+ "fleet_observations": 81164,
  "measurement": {
   "unit": "endpoint_observations",
   "verified_people": false,
@@ -29,40 +29,40 @@
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 67238,
+   "human_pv": 66653,
    "by_source": {
-    "search": 214,
+    "search": 205,
     "ai": 7,
-    "fleet": 36,
+    "fleet": 30,
     "social": 0,
-    "self": 15261,
-    "direct": 51620,
+    "self": 15175,
+    "direct": 51136,
     "other": 100
    },
    "by_search": {
-    "google.com": 87,
-    "duckduckgo.com": 57,
-    "bing.com": 43,
-    "cn.bing.com": 12,
+    "google.com": 81,
+    "duckduckgo.com": 54,
+    "bing.com": 44,
+    "cn.bing.com": 13,
     "search.brave.com": 3,
     "ecosia.org": 2,
     "m.baidu.com": 2,
-    "html.duckduckgo.com": 2,
-    "yandex.com": 1,
     "qwant.com": 1,
     "search.yahoo.com": 1,
-    "noai.duckduckgo.com": 1
+    "noai.duckduckgo.com": 1,
+    "html.duckduckgo.com": 1,
+    "espanol.search.yahoo.com": 1
    },
    "by_fleet": {
     "gushen.agiscorecard.com": 11,
-    "play.agiscorecard.com": 7,
     "getecoback.com": 5,
     "35.agiscorecard.com": 4,
     "thedollscout.com": 2,
-    "compass.agiscorecard.com": 2,
+    "play.agiscorecard.com": 2,
     "tools.agiscorecard.com": 1,
     "mcppulse.agiscorecard.com": 1,
     "goldrush.agiscorecard.com": 1,
+    "compass.agiscorecard.com": 1,
     "closecalc.agiscorecard.com": 1,
     "baipiaoji.com": 1
    },
@@ -82,7 +82,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 67238,
+   "observations": 66653,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -92,32 +92,32 @@
   },
   {
    "site": "baipiaoji",
-   "human_pv": 555,
+   "human_pv": 536,
    "by_source": {
-    "search": 496,
+    "search": 479,
     "ai": 19,
     "fleet": 0,
-    "social": 3,
+    "social": 2,
     "self": 0,
     "direct": 0,
-    "other": 37
+    "other": 36
    },
    "by_search": {
-    "google.com": 220,
-    "cn.bing.com": 193,
-    "bing.com": 42,
+    "google.com": 210,
+    "cn.bing.com": 186,
+    "bing.com": 41,
     "m.sogou.com": 13,
     "duckduckgo.com": 11,
     "m.baidu.com": 7,
     "yandex.ru": 3,
     "baidu.com": 3,
     "search.brave.com": 2,
-    "sogou.com": 1,
+    "sogou.com": 2,
     "yandex.kz": 1
    },
    "by_fleet": {},
    "by_other": {
-    "l.meta.ai": 17,
+    "l.meta.ai": 16,
     "127.0.0.1": 6,
     "aigate.icic.us.ci": 4,
     "ym.loveauto.top": 2,
@@ -125,13 +125,13 @@
     "114.114.114.114": 1,
     "ai.grownbags.com": 1,
     "docs.qq.com": 1,
-    "localhost": 1,
+    "dvl3vy0y7r.feishu.cn": 1,
     "orb-cna.xaminim.com": 1,
     "showcase.vineai.tech": 1
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 555,
+   "observations": 536,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -141,35 +141,35 @@
   },
   {
    "site": "getecoback",
-   "human_pv": 797,
+   "human_pv": 791,
    "by_source": {
-    "search": 277,
-    "ai": 1,
+    "search": 271,
+    "ai": 0,
     "fleet": 0,
     "social": 0,
     "self": 39,
-    "direct": 480,
+    "direct": 481,
     "other": 0
    },
    "by_search": {
-    "bing.com": 135,
+    "bing.com": 130,
     "duckduckgo.com": 79,
     "ecosia.org": 29,
     "google.com": 10,
     "de.search.yahoo.com": 9,
     "search.yahoo.com": 6,
-    "cn.bing.com": 2,
     "ch.search.yahoo.com": 2,
     "startpage.com": 1,
     "qwant.com": 1,
     "uk.search.yahoo.com": 1,
-    "search.brave.com": 1
+    "search.brave.com": 1,
+    "cn.bing.com": 1
    },
    "by_fleet": {},
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 797,
+   "observations": 791,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -179,14 +179,14 @@
   },
   {
    "site": "thedollscout",
-   "human_pv": 3050,
+   "human_pv": 3053,
    "by_source": {
     "search": 44,
     "ai": 0,
     "fleet": 0,
     "social": 0,
     "self": 35,
-    "direct": 2970,
+    "direct": 2973,
     "other": 1
    },
    "by_search": {
@@ -202,7 +202,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3050,
+   "observations": 3053,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -212,14 +212,14 @@
   },
   {
    "site": "goldrush",
-   "human_pv": 465,
+   "human_pv": 420,
    "by_source": {
     "search": 8,
     "ai": 0,
     "fleet": 0,
     "social": 0,
     "self": 88,
-    "direct": 368,
+    "direct": 323,
     "other": 1
    },
    "by_search": {
@@ -231,7 +231,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 465,
+   "observations": 420,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -241,18 +241,18 @@
   },
   {
    "site": "gridlings",
-   "human_pv": 3579,
+   "human_pv": 3537,
    "by_source": {
-    "search": 53,
+    "search": 54,
     "ai": 1,
-    "fleet": 5,
+    "fleet": 3,
     "social": 0,
-    "self": 2658,
-    "direct": 857,
-    "other": 5
+    "self": 2648,
+    "direct": 829,
+    "other": 2
    },
    "by_search": {
-    "cn.bing.com": 28,
+    "cn.bing.com": 29,
     "bing.com": 12,
     "google.com": 5,
     "wenxin.baidu.com": 2,
@@ -262,15 +262,15 @@
     "baidu.com": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 5
+    "agiscorecard.com": 3
    },
    "by_other": {
-    "html-classic.itch.zone": 4,
-    "search.ebscohost.com": 1
+    "search.ebscohost.com": 1,
+    "html-classic.itch.zone": 1
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3579,
+   "observations": 3537,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -280,14 +280,14 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 290,
+   "human_pv": 289,
    "by_source": {
     "search": 11,
     "ai": 0,
     "fleet": 0,
     "social": 0,
     "self": 22,
-    "direct": 255,
+    "direct": 254,
     "other": 2
    },
    "by_search": {
@@ -299,7 +299,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 290,
+   "observations": 289,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -309,19 +309,19 @@
   },
   {
    "site": "gamesledger",
-   "human_pv": 1008,
+   "human_pv": 1009,
    "by_source": {
     "search": 49,
     "ai": 1,
     "fleet": 3,
     "social": 0,
-    "self": 475,
-    "direct": 479,
+    "self": 470,
+    "direct": 485,
     "other": 1
    },
    "by_search": {
-    "google.com": 18,
-    "duckduckgo.com": 16,
+    "google.com": 17,
+    "duckduckgo.com": 17,
     "bing.com": 9,
     "noai.duckduckgo.com": 2,
     "yahoo.com": 1,
@@ -337,7 +337,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1008,
+   "observations": 1009,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -347,14 +347,14 @@
   },
   {
    "site": "after35",
-   "human_pv": 1212,
+   "human_pv": 1206,
    "by_source": {
     "search": 6,
     "ai": 0,
     "fleet": 4,
     "social": 0,
-    "self": 451,
-    "direct": 749,
+    "self": 443,
+    "direct": 751,
     "other": 2
    },
    "by_search": {
@@ -370,7 +370,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1212,
+   "observations": 1206,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -380,14 +380,14 @@
   },
   {
    "site": "learn",
-   "human_pv": 597,
+   "human_pv": 594,
    "by_source": {
     "search": 2,
     "ai": 0,
     "fleet": 2,
     "social": 0,
-    "self": 251,
-    "direct": 341,
+    "self": 246,
+    "direct": 343,
     "other": 1
    },
    "by_search": {
@@ -403,33 +403,6 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 597,
-   "measurement": {
-    "unit": "endpoint_observations",
-    "verified_people": false,
-    "scope": "endpoint_specific_filters"
-   },
-   "note": "Endpoint observations may include unrecognized automated requests; not verified people."
-  },
-  {
-   "site": "fanzha",
-   "human_pv": 594,
-   "by_source": {
-    "search": 8,
-    "ai": 0,
-    "fleet": 0,
-    "social": 0,
-    "self": 150,
-    "direct": 436,
-    "other": 0
-   },
-   "by_search": {
-    "google.com": 8
-   },
-   "by_fleet": {},
-   "by_other": {},
-   "unattributed": 0,
-   "via": "endpoint",
    "observations": 594,
    "measurement": {
     "unit": "endpoint_observations",
@@ -439,15 +412,42 @@
    "note": "Endpoint observations may include unrecognized automated requests; not verified people."
   },
   {
+   "site": "fanzha",
+   "human_pv": 596,
+   "by_source": {
+    "search": 8,
+    "ai": 0,
+    "fleet": 0,
+    "social": 0,
+    "self": 150,
+    "direct": 438,
+    "other": 0
+   },
+   "by_search": {
+    "google.com": 8
+   },
+   "by_fleet": {},
+   "by_other": {},
+   "unattributed": 0,
+   "via": "endpoint",
+   "observations": 596,
+   "measurement": {
+    "unit": "endpoint_observations",
+    "verified_people": false,
+    "scope": "endpoint_specific_filters"
+   },
+   "note": "Endpoint observations may include unrecognized automated requests; not verified people."
+  },
+  {
    "site": "firstjob",
-   "human_pv": 570,
+   "human_pv": 568,
    "by_source": {
     "search": 3,
     "ai": 0,
     "fleet": 1,
     "social": 0,
-    "self": 254,
-    "direct": 310,
+    "self": 247,
+    "direct": 315,
     "other": 2
    },
    "by_search": {
@@ -463,7 +463,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 570,
+   "observations": 568,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -473,13 +473,13 @@
   },
   {
    "site": "codeword",
-   "human_pv": 1040,
+   "human_pv": 1032,
    "by_source": {
     "search": 9,
     "ai": 0,
     "fleet": 2,
     "social": 0,
-    "self": 471,
+    "self": 463,
     "direct": 555,
     "other": 3
    },
@@ -497,7 +497,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1040,
+   "observations": 1032,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -507,14 +507,14 @@
   },
   {
    "site": "powerbill",
-   "human_pv": 884,
+   "human_pv": 880,
    "by_source": {
     "search": 15,
     "ai": 0,
     "fleet": 3,
     "social": 0,
-    "self": 419,
-    "direct": 446,
+    "self": 417,
+    "direct": 444,
     "other": 1
    },
    "by_search": {
@@ -530,7 +530,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 884,
+   "observations": 880,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
