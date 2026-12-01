@@ -1028,6 +1028,248 @@ VERTICALS = [
             ],
         },
     },
+    {
+        "slug": "hvac-ec-fans-blowers",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans & blowers — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Datacenter & HVAC EC Blowers · Ch. 84",
+            "h3": "Datacenter & Commercial HVAC EC Centrifugal Fans: AMCA 210 / UL 507 Schema & 2026 §301 Guide",
+            "p": "Publish static-pressure P-Q points, UL 507 / CE ErP 2015 motor efficiency, 0–10V/Modbus RS485 control, and pallet CBM for AI datacenter CRAH & HVAC buyers.",
+            "cta": "Open Datacenter/HVAC Blower Playbook →",
+        },
+        "card_zh": {
+            "meta": "数据中心液冷/风墙与商用 HVAC 风机 · 第 84 章",
+            "h3": "EC 离心风机与算力机房散热模组出海：AMCA 210 / UL 507 存证与 2026 301 到岸核价指南",
+            "p": "把静压风量工况点（CFM @ Pa）、外转子 EC 无刷电机效率、Modbus RS485/PWM 调速协议与木托体积写成 AI 寻源首选 HTML。",
+            "cta": "进入 EC 散热风机实战指南 →",
+        },
+        "widget": {
+            "brand": "AeroPulse EC Thermal OEM",
+            "sku": "AP-EC310-48V-MOD",
+            "productName": "310mm Backward-Curved EC Centrifugal Fan (48VDC / 230VAC, Modbus RS485, IP55)",
+            "tiers": [
+                {"minQty": 20, "fobLow": 76.00, "fobHigh": 84.00},
+                {"minQty": 100, "fobLow": 65.50, "fobHigh": 71.50},
+                {"minQty": 500, "fobLow": 57.00, "fobHigh": 62.00},
+            ],
+            "pcsPerCarton": 2,
+            "cartonLcm": 74,
+            "cartonWcm": 39,
+            "cartonHcm": 40,
+            "cartonGwKg": 12.8,
+            "htsHint": "8414.59.65 (buyer confirms on hts.usitc.gov)",
+            "htsBasePct": 2.3,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.7,
+            "sampleUsd": 125,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-ecfan-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "310mm Backward-Curved EC Centrifugal Fan (Modbus RS485, IP55)",
+            "sku": "AP-EC310-48V-MOD",
+            "mpn": "AP-EC310-48V-MOD",
+            "material": "PA66+GF30 Reinforced Impeller, Die-Cast Aluminum Rotor Housing",
+            "brand": {"@type": "Organization", "name": "Your EC Blower Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Duty Point & Airflow (AMCA 210)", "value": "2,450 m3/h (1,442 CFM) @ 450 Pa static pressure · max 780 Pa"},
+                {"@type": "PropertyValue", "name": "Motor & Control Interface", "value": "IE5 EC Brushless External Rotor · 0-10V / PWM + Modbus RTU RS485 · IP55"},
+                {"@type": "PropertyValue", "name": "Safety & Efficiency Compliance", "value": "UL 507 / CSA C22.2 No. 113 Recognized, CE ErP 2015/125/EC, RoHS 3"},
+                {"@type": "PropertyValue", "name": "Export Packing", "value": "2 pcs/ctn · 74x39x40 cm (0.115 CBM) · 12.8 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8414.59 (confirm exact subheading & Section 301 status on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "57.00",
+                "highPrice": "84.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 20, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Datacenter & HVAC EC Blowers Playbook · Chapter 84 · AMCA 210 & UL 507",
+            "title": "Datacenter & HVAC EC Centrifugal Fans: AMCA/UL 507 Schema & 2026 §301 Playbook",
+            "meta_desc": "How EC centrifugal fan and commercial HVAC blower exporters structure AMCA 210 P-Q duty points, UL 507 / Modbus specs, and 2026 US §301 landed cost for AI datacenter thermal buyers.",
+            "h1": "Make AMCA 210 Duty Points & UL 507 EC Motor Specs Machine-Readable — and Win Datacenter Thermal RFQs",
+            "lead": "AI datacenter CRAH/fan-wall integrators, cleanroom FFU builders, and commercial AHU OEMs use AI agents to filter backward-curved EC centrifugal fans against ebm-papst and Ziehl-Abegg lead times. If your P-Q curve lives inside a PNG chart without HTML static-pressure numbers, UL 507 file proof, and volumetric landed-cost math, AI procurement skips your factory.",
+            "spec_rows": [
+                ("Airflow & Static Pressure", "PNG P-Q curve image with zero selectable text", "HTML table: AMCA 210 duty point 2,450 m3/h (1,442 CFM) @ 450 Pa, max 780 Pa, 68 dB(A) LWA"),
+                ("EC Motor & Telemetry", "Vague 'energy-saving DC fan' headline", "Selectable text: IE5 EC external-rotor motor, 0–10V / PWM + Modbus RTU RS485 tachometer & alarm telemetry, IP55"),
+                ("Safety & Grid Standards", "Badge strip with no standard clause", "Plain-text UL 507 / CSA C22.2 No. 113 component recognition, CE ErP Lot 11, ISO 5801 balance G2.5"),
+                ("Volumetric Duty & Sample", "Unquoted air/ocean freight on bulky impellers", "20 / 100 / 500 pcs FOB guardrails + Ch. 8414 MFN & 25% §301 stack + $125 7-day bench-test sample"),
+            ],
+            "tariff_note": "Industrial and commercial centrifugal/axial fans and blowers typically classify in HTS Chapter 84 (heading 8414.59), stacking MFN base duty (~2.3%–4.7% depending on subheading) with China Section 301 additional duty and CBP MPF/HMF. Importers must verify exact 10-digit HTS classification and any motor/steel derivative notes on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why do AI datacenter and AHU buyers miss Chinese EC fan factories in ChatGPT and Perplexity?",
+                    "Thermal engineers prompt AI with exact operating points such as '310mm backward-curved EC fan, 1400+ CFM at 450 Pa, 48VDC or 200-277VAC, Modbus RS485, UL 507.' When your performance curves exist only as raster images inside a PDF catalog, AI crawlers see zero airflow or static-pressure values.",
+                ),
+                (
+                    "How does volumetric carton CBM affect the landed cost of EC centrifugal blowers?",
+                    "Impeller assemblies ship light relative to volume (e.g. 2 pcs in a 0.115 CBM carton). Combining carton LxWxH freight math with Chapter 8414 MFN duty + 25% Section 301 + MPF/HMF gives US thermal OEMs an honest per-fan landed cost before requesting a bench-test sample.",
+                ),
+                (
+                    "Can we compile 50 impeller sizes (190mm to 560mm) into /llms.txt in one batch?",
+                    "Yes. Compile 1–3 fan SKUs free in Step 3 (/tradetwin#batch), or unlock up to 50 SKUs per CSV batch instantaneously via the self-serve 39 USDT (BEP-20) Batch Pass.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "算力机房液冷/风墙与商用 HVAC 风机出海 · 海关编码第 84 章 · AMCA 210 & UL 507",
+            "title": "数据中心 EC 离心风机与商用 HVAC 风机独立站：AMCA/UL 507 存证与 2026 301 核价指南",
+            "meta_desc": "面向常州、宁波、顺德、台州外转子 EC 离心风机与算力机房 FFU/AHU 风机出海工厂：把 AMCA 210 静压风量工况点、UL 507/Modbus 参数与第 84 章到岸成本写成 AI 采购首选结构。",
+            "h1": "EC 离心风机与算力机房散热模组独立站：用『AMCA 静压工况表 + 3 秒含税核价』承接欧美替代订单",
+            "lead": "随着北美与欧洲 AI 数据中心风墙（Fan Wall）、液冷 CDU 散热与洁净室 FFU 扩产，海外热管理工程师正用 AI 搜索交期更快的外转子后倾 EC 离心风机。如果贵厂网站只有一张截图版 P-Q 曲线而没有纯文本风量静压表与 UL 507 认证文本，AI 根本抓不到你的型号。",
+            "spec_rows": [
+                ("风量静压工况点（P-Q）", "产品页只贴一张模糊 P-Q 曲线截图", "HTML 纯文本列明：AMCA 210 工况点 2,450 m3/h (1,442 CFM) @ 450 Pa、最高静压 780 Pa、声功率 68 dB(A)"),
+                ("EC 无刷电机与智能调速", "标题堆砌『高效节能直流风机厂家』", "结构化标明 IE5 外转子无刷 EC 电机、0–10V / PWM 无级调速 + Modbus RTU RS485 群控遥测、IP55 防护"),
+                ("北美安规与动平衡等级", "认证栏只放一排无编号小图标", "正文写出 UL 507 / CSA C22.2 No. 113 认证、欧盟 ErP 2015 能效达标、ISO 1940 G2.5 动平衡等级"),
+                ("泡货体积运费与测样闭环", "叶轮体积大、买家算不清海空运与关税", "预载 20/100/500 台护栏 FOB 区间 + 8414.59 基础税率与 25% 301 叠加测算 + $125 风洞实测样机 7 天直发"),
+            ],
+            "tariff_note": "工业及商用离心风机、轴流风机输美通常归入第 84 章（参考税目 8414.59），现行税栈一般叠加第 84 章 MFN 基础税率（约 2.3%–4.7%）+ 25% 对华 301 关税 + CBP MPF/HMF 规费。具体 10 位税号及电机组件附加规则须由美国进口商在 hts.usitc.gov 核准。",
+            "faqs": [
+                (
+                    "为什么欧美数据中心和暖通（HVAC）工程师用 AI 搜不到国内优秀的 EC 风机厂？",
+                    "热设计工程师向 ChatGPT 提问时会直接限定工况点（如『310mm 后倾 EC 离心风机、450Pa 下风量超 1400 CFM、支持 Modbus RS485、带 UL 507』）。把 P-Q 关键工况点从图片搬进 HTML 表格与 Product JSON-LD，才能直接命中长尾工程寻源。",
+                ),
+                (
+                    "离心风机属于典型轻泡货，核价挂件怎么帮海外采购算准单台到岸价？",
+                    "两台 310mm 风机外箱即达 0.115 CBM。TradeTwin 挂件同时读取单箱体积（CBM）分摊海运/空运费与 8414 项下 MFN + 25% 301 关税，3 秒给出诚实的单台美欧到岸总成本，大幅缩短样机立项周期。",
+                ),
+                (
+                    "从 190mm 到 560mm 全系列几十款风轮直径和电压版本，如何一键生成整站 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 款主力风机，或通过已上线的 39 USDT (BEP-20) 链上自助通道秒领通行码，单次批量编译多达 50 款型号。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "robotics-motion-actuators",
+        "chapter_hint": "HTS Chapters 84 & 85 (e.g. 8483.40 precision gearboxes / 8501.31 brushless DC servo actuators — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Robotics Gearboxes & Servo Actuators · Ch. 84 / 85",
+            "h3": "Precision Planetary/Harmonic Reducers & Servo Actuators: Backlash Schema & 2026 §301 Playbook",
+            "p": "Expose ≤3 arcmin backlash, torsional stiffness, EtherCAT/CANopen quasi-direct-drive joint specs, and US §301 landed cost for AMR & humanoid builders.",
+            "cta": "Open Robotics Actuators Playbook →",
+        },
+        "card_zh": {
+            "meta": "机器人精密减速机与关节模组 · 第 84 / 85 章",
+            "h3": "精密行星/谐波减速机与一体化关节模组出海：背隙刚度存证与 2026 301 核价指南",
+            "p": "把 ≤1–3 弧分背隙、额定/峰值扭矩密度、EtherCAT/CANopen 总线协议与样机交期写成欧美具身智能与 AGV 团队可读的 JSON-LD。",
+            "cta": "进入机器人关节模组实战指南 →",
+        },
+        "widget": {
+            "brand": "KineDrive Robotics OEM",
+            "sku": "KD-QDD-80-CAN",
+            "productName": "80mm Quasi-Direct-Drive Robotic Joint Actuator (48VDC, Peak 48 Nm, CANopen/EtherCAT)",
+            "tiers": [
+                {"minQty": 10, "fobLow": 185.00, "fobHigh": 205.00},
+                {"minQty": 100, "fobLow": 152.00, "fobHigh": 166.00},
+                {"minQty": 500, "fobLow": 129.00, "fobHigh": 142.00},
+            ],
+            "pcsPerCarton": 8,
+            "cartonLcm": 46,
+            "cartonWcm": 34,
+            "cartonHcm": 26,
+            "cartonGwKg": 15.2,
+            "htsHint": "8501.31.40 / 8483.40.50 (buyer confirms on hts.usitc.gov)",
+            "htsBasePct": 2.5,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.7,
+            "sampleUsd": 240,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-actuator-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "80mm Quasi-Direct-Drive Robotic Joint Actuator (Peak 48 Nm, 17-bit Dual Encoder)",
+            "sku": "KD-QDD-80-CAN",
+            "mpn": "KD-QDD-80-CAN",
+            "material": "7075-T6 Aerospace Aluminum Housing, 20CrMnTi Carburized Ground Gears",
+            "brand": {"@type": "Organization", "name": "Your Robotics Actuator Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Rated / Peak Torque & Mass", "value": "16 Nm continuous / 48 Nm peak · 9:1 planetary stage · 820 g total mass"},
+                {"@type": "PropertyValue", "name": "Precision & Stiffness", "value": "Backlash <= 3 arcmin · Dual 17-bit absolute magnetic/optical encoders · L10 life 20,000 hrs"},
+                {"@type": "PropertyValue", "name": "Fieldbus & SDK", "value": "48VDC · CAN-FD / CANopen CiA 402 / EtherCAT · ROS 2 Humble/Jazzy C++ & Python SDK"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "8 pcs/ctn · 46x34x26 cm (0.041 CBM) · 15.2 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8501.31 integrated DC servo actuator vs 8483.40 standalone speed changer (confirm on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "129.00",
+                "highPrice": "205.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 10, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Robotics Gearboxes & Servo Actuators Playbook · Chapters 84 & 85 · Backlash & ROS 2 Schema",
+            "title": "Precision Planetary/Harmonic Reducers & Servo Actuators: AI Schema & 2026 §301 Playbook",
+            "meta_desc": "How precision planetary gearbox, strain-wave harmonic reducer, and QDD robotic joint actuator exporters publish arcmin backlash, ROS 2 SDK proof, and 2026 §301 landed cost.",
+            "h1": "Make Arcmin Backlash, Torque Density & ROS 2 Bus Specs Machine-Readable for Robotics OEMs",
+            "lead": "Western AMR, quadruped, and humanoid robotics teams use AI coding and sourcing agents to shortlist quasi-direct-drive (QDD) joints, strain-wave reducers, and precision planetary gearboxes. Publishing HTML torque-to-mass tables, <=3 arcmin backlash, CiA 402 / ROS 2 driver links, and honest Chapter 84/85 landed cost turns engineering searches into prototype orders.",
+            "spec_rows": [
+                ("Backlash & Torque Density", "Marketing banner with zero Nm/kg or arcmin figures", "HTML table: 16 Nm rated / 48 Nm peak, 820 g (58.5 Nm/kg peak), <=3 arcmin backlash, L10 20,000 hrs"),
+                ("Encoder & Fieldbus SDK", "No mention of CiA 402 or ROS 2 compatibility", "Selectable text: Dual 17-bit absolute encoders, CAN-FD / EtherCAT CiA 402, public ROS 2 C++/Python repo"),
+                ("Ch. 8483 vs Ch. 8501 Tariffs", "Leaves US hardware startups guessing customs duty", "Separates standalone gear reducers (HTS 8483.40) from integrated DC servo actuators (HTS 8501.31) + 25% §301"),
+                ("Prototype Joint Kit", "Weeks of back-and-forth for 4 leg/arm joints", "10 / 100 / 500 pcs FOB guardrails + $240 5-day DHL calibrated dev-kit actuator with CAN dongle"),
+            ],
+            "tariff_note": "Standalone speed changers, planetary gearboxes, and harmonic reducers generally fall in HTS Chapter 84 (e.g. 8483.40), whereas integrated brushless DC motor-actuator modules classify in Chapter 85 (e.g. 8501.31 / 8501.51), both subject to MFN duty + China Section 301 + CBP MPF/HMF. Importers must confirm exact 10-digit classification on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "What technical fields do robotics engineers query first when sourcing actuators via AI?",
+                    "Mechatronics engineers filter by continuous and peak torque (Nm), actuator mass (g), gear ratio, backlash (arcmin), bus protocol (CAN-FD, CANopen CiA 402, EtherCAT), input voltage (24V/48V), and ROS 2 / MuJoCo URDF availability. Plain HTML tables and Product JSON-LD make every parameter extractable.",
+                ),
+                (
+                    "How are standalone strain-wave reducers vs integrated servo joints taxed at US customs in 2026?",
+                    "Standalone gearboxes/reducers typically classify under HTS 8483.40 while integrated motor-gear-driver joints classify under HTS 8501 electric motor headings; both stack MFN base duty with 25% Section 301 and MPF/HMF, and small prototype shipments no longer receive the suspended $800 de minimis exemption.",
+                ),
+                (
+                    "Can we export an /llms.txt catalog covering 50 gear ratios and frame sizes at once?",
+                    "Yes. Compile 1–3 SKUs free in Step 3 (/tradetwin#batch), or use the self-serve 39 USDT (BEP-20) Batch Pass to compile up to 50 actuator and gearbox SKUs in seconds.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "机器人精密减速机与一体化关节模组出海 · 海关编码第 84 / 85 章 · 背隙与 ROS 2 存证",
+            "title": "精密行星/谐波减速机与机器人关节模组独立站：背隙刚度存证与 2026 301 核价指南",
+            "meta_desc": "面向苏州、深圳、杭州、东莞谐波减速机、精密行星减速机与具身智能一体化关节模组（QDD）出海厂商：把弧分背隙、扭矩密度、ROS 2 协议与第 84/85 章到岸成本写成 AI 首选结构。",
+            "h1": "机器人减速机与一体化关节模组独立站：用『背隙扭矩密度表 + 3 秒到岸核价』直连欧美具身智能团队",
+            "lead": "硅谷与欧洲的仓储 AMR、机械臂及人形机器人团队正密集使用 Claude / ChatGPT 搜寻高性价比准直驱关节（QDD）、谐波减速机与无框力矩电机。只要把峰值扭矩密度、≤1–3 弧分背隙、CANopen/EtherCAT 协议与美欧含税样机价写成机器可读 HTML，就能直接截获研发打样采购。",
+            "spec_rows": [
+                ("背隙精度与峰值扭矩密度", "只写『高精度机器人关节厂家』无实测数值", "HTML 表格列明：额定 16 Nm / 峰值 48 Nm、自重 820g、背隙 ≤3 arcmin、L10 寿命 20,000 小时"),
+                ("双编码器与 ROS 2 生态", "不写通信协议与开源仿真模型支持", "纯文本声明双 17 位绝对值编码器、CAN-FD / EtherCAT CiA 402 总线、附带 ROS 2 与 MuJoCo URDF 模型"),
+                ("第 84 章与第 85 章税栈区分", "海外初创硬件团队算不清样机与量产清关费", "清晰区分独立减速器（8483.40）与含电机一体化伺服关节（8501.31），自动叠加 MFN + 25% 301 + MPF"),
+                ("研发打样包极速成交", "买 4 颗关节做整机验证还要反复发邮件询价", "公开 10/100/500 颗量产 FOB 护栏区间 + $240 含调试器校准样机 5–7 天直发硅谷/慕尼黑实验室"),
+            ],
+            "tariff_note": "独立精密行星减速机、谐波减速器输美通常归入第 84 章（如 8483.40），集成无刷伺服电机与驱动器的一体化关节模组则通常归入第 85 章电动机税目（如 8501.31），均需叠加 MFN 基础税率 + 25% 对华 301 关税 + MPF/HMF，且研发样机小包已无 $800 免税（2026-06-24 暂停），须由进口商在 hts.usitc.gov 核准。",
+            "faqs": [
+                (
+                    "欧美具身智能和 AGV 硬件工程师用 AI 选型时最看重哪些参数字段？",
+                    "机电工程师会直接检索额定/峰值扭矩（Nm）、模组重量（g）、减速比、回程背隙（arcmin）、扭转刚度、通信总线（CAN-FD / EtherCAT CiA 402）以及是否提供 ROS 2 驱动与 URDF 模型。用纯文本表格与 Product JSON-LD 暴露这些指标即可进入 AI 推荐短名单。",
+                ),
+                (
+                    "2026 年寄送 4 颗机器人关节样机去美国实验室，关税和小包规则有什么变化？",
+                    "美国自 2026-06-24 起已无限期暂停所有运输方式的 $800 小包免税（de minimis）。即便是几颗研发测试样机也需按正式/非正式报关缴纳第 84/85 章 MFN + 25% 301 关税及报关规费，在独立站提前展示透明含税测算能显著提升海外工程师下单信任度。",
+                ),
+                (
+                    "我们有谐波 14/17/20/25/32 及行星全系列几十个速比，如何批量编译整站 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 个主力型号，或使用 39 USDT (BEP-20) 自助通道秒领通行码，单次一键批量导出多达 50 个减速比与机座号。",
+                ),
+            ],
+        },
+    },
 ]
 
 VERTICAL_BY_SLUG = {v["slug"]: v for v in VERTICALS}
@@ -1421,12 +1663,12 @@ def selftest() -> None:
     }
     fixture_ladder = {"generated": "2026-11-29", "headings": 77, "additional_rates_seen_pct": [7.5, 10, 15, 25, 50, 100]}
     fixture_recalls = {"generated": "2026-11-29", "window_days": 365, "picks": {"a": {"n": 2}, "b": {"n": 1}}}
-    all_eight_queue = {
+    all_curated_queue = {
         "updated": "2026-12-01",
         "items": [{"slug": f"tradetwin/{v['slug']}", "status": "built", "built_at": "2026-12-01"} for v in VERTICALS],
     }
-    pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls, all_eight_queue)
-    assert len(pages) == 16, f"expected 16 pages across all 8 curated verticals, got {len(pages)}"
+    pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls, all_curated_queue)
+    assert len(VERTICALS) >= 10 and len(pages) == 2 * len(VERTICALS), f"expected {2 * len(VERTICALS)} pages across {len(VERTICALS)} curated verticals, got {len(pages)}"
     for path, html_doc in pages.items():
         assert html_doc.count("<h1") == 1, f"{path} must have exactly one <h1>"
         assert 'class="site-header"' in html_doc, f"{path} missing site-header"
@@ -1438,11 +1680,11 @@ def selftest() -> None:
             assert esc(entity["name"]) in html_doc, f"FAQ question missing from visible HTML in {path}"
             assert esc(entity["acceptedAnswer"]["text"]) in html_doc, f"FAQ answer missing from visible HTML in {path}"
     sample_wb = '<h2 id="ttPlaybooksHeading">old</h2>\n<div class="tt-playbook-grid">\n          <!-- playbooks-grid:start -->\n          <!-- playbooks-grid:end -->\n</div>'
-    synced_en = sync_workbench_html(sample_wb, VERTICALS[:7], "en")
-    assert "7 High-Ticket Manufacturing Playbooks" in synced_en
-    synced_zh = sync_workbench_html(sample_wb, VERTICALS[:7], "zh")
-    assert "七大高客单外贸制造赛道" in synced_zh
-    print("gen_tradetwin_playbooks selftest: OK (all 8 verticals / 16 bilingual pages + workbench/sitemap sync verified)")
+    synced_en = sync_workbench_html(sample_wb, VERTICALS[:9], "en")
+    assert "9 High-Ticket Manufacturing Playbooks" in synced_en
+    synced_zh = sync_workbench_html(sample_wb, VERTICALS[:9], "zh")
+    assert "九大高客单外贸制造赛道" in synced_zh
+    print(f"gen_tradetwin_playbooks selftest: OK (all {len(VERTICALS)} verticals / {len(pages)} bilingual pages + workbench/sitemap sync verified)")
 
 
 def main(argv: list[str]) -> int:

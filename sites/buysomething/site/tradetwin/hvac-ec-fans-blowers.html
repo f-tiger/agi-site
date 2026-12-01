@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datacenter &amp; HVAC EC Centrifugal Fans: AMCA/UL 507 Schema &amp; 2026 §301 Playbook</title>
+  <meta name="description" content="How EC centrifugal fan and commercial HVAC blower exporters structure AMCA 210 P-Q duty points, UL 507 / Modbus specs, and 2026 US §301 landed cost for AI datacenter thermal buyers.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <meta property="og:title" content="Datacenter &amp; HVAC EC Centrifugal Fans: AMCA/UL 507 Schema &amp; 2026 §301 Playbook">
+  <meta property="og:description" content="How EC centrifugal fan and commercial HVAC blower exporters structure AMCA 210 P-Q duty points, UL 507 / Modbus specs, and 2026 US §301 landed cost for AI datacenter thermal buyers.">
+  <meta property="og:url" content="https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Datacenter & HVAC EC Centrifugal Fans: AMCA/UL 507 Schema & 2026 §301 Playbook",
+  "description": "How EC centrifugal fan and commercial HVAC blower exporters structure AMCA 210 P-Q duty points, UL 507 / Modbus specs, and 2026 US §301 landed cost for AI datacenter thermal buyers.",
+  "url": "https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers",
+  "inLanguage": "en",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "SourceRadar · TradeTwin AI",
+    "url": "https://source.agiscorecard.com/tradetwin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SourceRadar (AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do AI datacenter and AHU buyers miss Chinese EC fan factories in ChatGPT and Perplexity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thermal engineers prompt AI with exact operating points such as '310mm backward-curved EC fan, 1400+ CFM at 450 Pa, 48VDC or 200-277VAC, Modbus RS485, UL 507.' When your performance curves exist only as raster images inside a PDF catalog, AI crawlers see zero airflow or static-pressure values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does volumetric carton CBM affect the landed cost of EC centrifugal blowers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Impeller assemblies ship light relative to volume (e.g. 2 pcs in a 0.115 CBM carton). Combining carton LxWxH freight math with Chapter 8414 MFN duty + 25% Section 301 + MPF/HMF gives US thermal OEMs an honest per-fan landed cost before requesting a bench-test sample."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we compile 50 impeller sizes (190mm to 560mm) into /llms.txt in one batch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Compile 1–3 fan SKUs free in Step 3 (/tradetwin#batch), or unlock up to 50 SKUs per CSV batch instantaneously via the self-serve 39 USDT (BEP-20) Batch Pass."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="Primary"><a href="/tradetwin" class="active-nav">TradeTwin Workbench</a><a href="/landed-cost">2026 Duty Stack</a><a href="/import-rule-changes">Rule Changes</a><a href="/mcp">MCP</a><a href="/zh/tradetwin/hvac-ec-fans-blowers" lang="zh-CN">中文版</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">Datacenter &amp; HVAC EC Blowers Playbook · Chapter 84 · AMCA 210 &amp; UL 507</p>
+        <h1>Make AMCA 210 Duty Points &amp; UL 507 EC Motor Specs Machine-Readable — and Win Datacenter Thermal RFQs</h1>
+        <p class="tt-hero-lead">AI datacenter CRAH/fan-wall integrators, cleanroom FFU builders, and commercial AHU OEMs use AI agents to filter backward-curved EC centrifugal fans against ebm-papst and Ziehl-Abegg lead times. If your P-Q curve lives inside a PNG chart without HTML static-pressure numbers, UL 507 file proof, and volumetric landed-cost math, AI procurement skips your factory.</p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="/tradetwin#scanner">Audit Your Live Factory URL Free →</a>
+          <a class="tt-btn tt-btn-secondary" href="/tradetwin#batch">Compile Multi-SKU CSV into /llms.txt →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <div class="tt-playbook-article">
+          <div>
+            <div class="tt-panel" style="margin-bottom:20px">
+              <p class="tt-step-tag">HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans &amp; blowers — importer confirms on hts.usitc.gov)</p>
+              <h2 style="font-size:1.3rem;margin-bottom:10px">Dated Official US Tariff &amp; Safety Records Synced Into This Playbook</h2>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-dim);line-height:1.55">
+                <li><strong>IEEPA Ruling (2026-02-20)</strong>: Supreme Court struck down IEEPA tariffs; active stack is HTS base + Section 301 + Section 232 + MPF/HMF.</li><li><strong>De Minimis Suspended (2026-06-24)</strong>: CBP indefinitely suspended the $800 exemption across all transport modes — including small B2B sample parcels.</li><li><strong>USITC Section 301 Ladder (refreshed 2026-11-30)</strong>: 77 Chapter 99 headings offering official additional rates of <code>7.5%, 10%, 15%, 25%, 50%, 100%</code> (USTR Section 301 record as of 2026-03-11).</li><li><strong>CBP Fees & CPSC Feed (refreshed 2026-11-30)</strong>: MPF 0.3464% ($33 placeholder floor) + ocean HMF 0.125%; 19 matched CPSC recall notices in the 365-day official window.</li>
+              </ul>
+              <p style="margin-top:12px;font-size:0.86rem;color:var(--text)">Industrial and commercial centrifugal/axial fans and blowers typically classify in HTS Chapter 84 (heading 8414.59), stacking MFN base duty (~2.3%–4.7% depending on subheading) with China Section 301 additional duty and CBP MPF/HMF. Importers must verify exact 10-digit HTS classification and any motor/steel derivative notes on hts.usitc.gov.</p>
+            </div>
+
+            <div class="tt-panel" style="margin-bottom:20px">
+              <h2 style="font-size:1.25rem;margin-bottom:6px">Sourcing Signal vs AI Retrieval</h2>
+              <div class="tt-compare-wrap" style="margin-top:10px">
+                <table class="tt-compare-table">
+                  <thead>
+                    <tr>
+                      <th>Sourcing Signal</th>
+                      <th>Legacy Factory Trap (Skipped by AI)</th>
+                      <th>TradeTwin Agent-Ready Pattern (Shortlisted)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th>Airflow &amp; Static Pressure</th><td style="color:var(--red)">PNG P-Q curve image with zero selectable text</td><td style="color:var(--green)"><strong>HTML table: AMCA 210 duty point 2,450 m3/h (1,442 CFM) @ 450 Pa, max 780 Pa, 68 dB(A) LWA</strong></td></tr>
+              <tr><th>EC Motor &amp; Telemetry</th><td style="color:var(--red)">Vague &#x27;energy-saving DC fan&#x27; headline</td><td style="color:var(--green)"><strong>Selectable text: IE5 EC external-rotor motor, 0–10V / PWM + Modbus RTU RS485 tachometer &amp; alarm telemetry, IP55</strong></td></tr>
+              <tr><th>Safety &amp; Grid Standards</th><td style="color:var(--red)">Badge strip with no standard clause</td><td style="color:var(--green)"><strong>Plain-text UL 507 / CSA C22.2 No. 113 component recognition, CE ErP Lot 11, ISO 5801 balance G2.5</strong></td></tr>
+              <tr><th>Volumetric Duty &amp; Sample</th><td style="color:var(--red)">Unquoted air/ocean freight on bulky impellers</td><td style="color:var(--green)"><strong>20 / 100 / 500 pcs FOB guardrails + Ch. 8414 MFN &amp; 25% §301 stack + $125 7-day bench-test sample</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tt-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                <h2 style="font-size:1.15rem">Copyable Industry Product + AggregateOffer JSON-LD Template</h2>
+                <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-playbook-copy="pbJsonLd">Copy Industry JSON-LD</button>
+              </div>
+              <pre id="pbJsonLd" class="tt-code-out">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;310mm Backward-Curved EC Centrifugal Fan (Modbus RS485, IP55)&quot;,
+  &quot;sku&quot;: &quot;AP-EC310-48V-MOD&quot;,
+  &quot;mpn&quot;: &quot;AP-EC310-48V-MOD&quot;,
+  &quot;material&quot;: &quot;PA66+GF30 Reinforced Impeller, Die-Cast Aluminum Rotor Housing&quot;,
+  &quot;brand&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Your EC Blower Factory Ltd.&quot;
+  },
+  &quot;additionalProperty&quot;: [
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Duty Point &amp; Airflow (AMCA 210)&quot;,
+      &quot;value&quot;: &quot;2,450 m3/h (1,442 CFM) @ 450 Pa static pressure · max 780 Pa&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Motor &amp; Control Interface&quot;,
+      &quot;value&quot;: &quot;IE5 EC Brushless External Rotor · 0-10V / PWM + Modbus RTU RS485 · IP55&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Safety &amp; Efficiency Compliance&quot;,
+      &quot;value&quot;: &quot;UL 507 / CSA C22.2 No. 113 Recognized, CE ErP 2015/125/EC, RoHS 3&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Export Packing&quot;,
+      &quot;value&quot;: &quot;2 pcs/ctn · 74x39x40 cm (0.115 CBM) · 12.8 kg G.W.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Reference HTS Heading Hint (Buyer Confirms)&quot;,
+      &quot;value&quot;: &quot;8414.59 (confirm exact subheading &amp; Section 301 status on hts.usitc.gov)&quot;
+    }
+  ],
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;lowPrice&quot;: &quot;57.00&quot;,
+    &quot;highPrice&quot;: &quot;84.00&quot;,
+    &quot;offerCount&quot;: &quot;3&quot;,
+    &quot;eligibleQuantity&quot;: {
+      &quot;@type&quot;: &quot;QuantitativeValue&quot;,
+      &quot;minValue&quot;: 20,
+      &quot;unitCode&quot;: &quot;H87&quot;
+    },
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+            </div>
+          </div>
+
+          <aside>
+            <div class="tt-panel" style="position:sticky;top:20px">
+              <p class="tt-step-tag" style="margin-bottom:10px">Live Overseas Buyer 3-Second Landed-Cost Widget (Pre-Configured)</p>
+              <div class="tradetwin-landed-widget" data-tradetwin-config="{&quot;brand&quot;: &quot;AeroPulse EC Thermal OEM&quot;, &quot;sku&quot;: &quot;AP-EC310-48V-MOD&quot;, &quot;productName&quot;: &quot;310mm Backward-Curved EC Centrifugal Fan (48VDC / 230VAC, Modbus RS485, IP55)&quot;, &quot;tiers&quot;: [{&quot;minQty&quot;: 20, &quot;fobLow&quot;: 76.0, &quot;fobHigh&quot;: 84.0}, {&quot;minQty&quot;: 100, &quot;fobLow&quot;: 65.5, &quot;fobHigh&quot;: 71.5}, {&quot;minQty&quot;: 500, &quot;fobLow&quot;: 57.0, &quot;fobHigh&quot;: 62.0}], &quot;pcsPerCarton&quot;: 2, &quot;cartonLcm&quot;: 74, &quot;cartonWcm&quot;: 39, &quot;cartonHcm&quot;: 40, &quot;cartonGwKg&quot;: 12.8, &quot;htsHint&quot;: &quot;8414.59.65 (buyer confirms on hts.usitc.gov)&quot;, &quot;htsBasePct&quot;: 2.3, &quot;s301Pct&quot;: 25, &quot;s232Pct&quot;: 0, &quot;euDutyPct&quot;: 2.7, &quot;sampleUsd&quot;: 125, &quot;sampleDays&quot;: &quot;5–7 days&quot;, &quot;sampleUrl&quot;: &quot;&quot;, &quot;rfqEmail&quot;: &quot;rfq@example-ecfan-factory.com&quot;}"></div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+                <a class="tt-btn tt-btn-primary tt-btn-sm" href="/tradetwin#builder">Customize This Widget for Your SKU →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:18px">FAQ</h2>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item"><h3>Why do AI datacenter and AHU buyers miss Chinese EC fan factories in ChatGPT and Perplexity?</h3><p>Thermal engineers prompt AI with exact operating points such as &#x27;310mm backward-curved EC fan, 1400+ CFM at 450 Pa, 48VDC or 200-277VAC, Modbus RS485, UL 507.&#x27; When your performance curves exist only as raster images inside a PDF catalog, AI crawlers see zero airflow or static-pressure values.</p></article>
+          <article class="tt-faq-item"><h3>How does volumetric carton CBM affect the landed cost of EC centrifugal blowers?</h3><p>Impeller assemblies ship light relative to volume (e.g. 2 pcs in a 0.115 CBM carton). Combining carton LxWxH freight math with Chapter 8414 MFN duty + 25% Section 301 + MPF/HMF gives US thermal OEMs an honest per-fan landed cost before requesting a bench-test sample.</p></article>
+          <article class="tt-faq-item"><h3>Can we compile 50 impeller sizes (190mm to 560mm) into /llms.txt in one batch?</h3><p>Yes. Compile 1–3 fan SKUs free in Step 3 (/tradetwin#batch), or unlock up to 50 SKUs per CSV batch instantaneously via the self-serve 39 USDT (BEP-20) Batch Pass.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <h2 style="font-size:1.35rem;margin-bottom:6px">More Manufacturing Vertical Playbooks</h2>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/tradetwin/cnc-enclosures"><span class="tt-playbook-meta">CNC Machining &amp; Sheet Metal Playbook · Chapters 76 &amp; 73</span><h3>CNC Aluminum &amp; Sheet-Metal Enclosures: B2B AI-Sourcing &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-packaging"><span class="tt-playbook-meta">Custom Rigid Packaging &amp; Print Playbook · Chapter 48 · FSC</span><h3>Custom Rigid Boxes &amp; Folding Cartons: FSC AI-Visibility &amp; Volumetric Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/electronics-assemblies"><span class="tt-playbook-meta">Industrial Interconnects, Harnesses &amp; Electronics · Chapter 85 · UL/FCC/CPSC</span><h3>Industrial Connectors, Cable Harnesses &amp; Electronics: UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/led-industrial-lighting"><span class="tt-playbook-meta">Commercial &amp; Industrial LED Lighting Playbook · Chapter 94 · UL/DLC</span><h3>Industrial &amp; Commercial LED Lighting: DLC/UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/injection-molding-silicone"><span class="tt-playbook-meta">Custom Injection Molding &amp; LSR Silicone Playbook · Chapter 39 · FDA/ISO 13485</span><h3>Plastic Injection Molding &amp; LSR Silicone: FDA/ISO Text Proof &amp; Unit Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/solar-energy-hardware"><span class="tt-playbook-meta">Solar Racking &amp; BOS Hardware Playbook · Chapters 76, 73 &amp; 85 · UL 2703</span><h3>Commercial Solar Mounting &amp; BOS Hardware: UL 2703 Proof &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/casters-material-handling"><span class="tt-playbook-meta">Industrial Casters &amp; Material Handling Playbook · Chapters 83 &amp; 87 · ANSI ICWM</span><h3>Heavy-Duty Industrial Casters &amp; AGV Wheels: Load-Rating Schema &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-fasteners-valves"><span class="tt-playbook-meta">Stainless Fasteners &amp; Industrial Valves Playbook · Chapters 73 &amp; 84 · EN 10204 3.1</span><h3>DIN/ASME Stainless Fasteners &amp; Industrial Valves: MTR Schema &amp; 2026 §232/§301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · <a href="/tradetwin" style="color:var(--gold)">TradeTwin AI</a> · <a href="/landed-cost" style="color:var(--gold)">2026 US Duty Stack</a> · <a href="/mcp" style="color:var(--gold)">MCP</a></p>
+      <p class="footer-note">For informational purposes only — never a customs classification ruling. Candidate chapter hint (HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans &amp; blowers — importer confirms on hts.usitc.gov)) must be confirmed by the importer of record on hts.usitc.gov.</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>
