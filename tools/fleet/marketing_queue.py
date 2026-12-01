@@ -64,23 +64,25 @@ def compile_plan(catalog, doctor, today):
         rows.append(row)
     return {'as_of':today,'kind':'marketing_preparation_not_distribution','sends':0,'campaigns':rows,'measurement':{'visits':None,'qualified_tasks':None,'paid_buyers':None,'net_revenue':None},'notes':['No social post or email was sent. Unknown metrics remain null, never zero.','One-time sponsored orders are not membership MRR. Draft readiness is not payment acceptance.']}
 
+def fetch_json(url):
+    req=urllib.request.Request(url,headers={'User-Agent':'fleet-autopilot/marketing_queue (+https://github.com/f-tiger/agi-site)'})
+    with urllib.request.urlopen(req,timeout=15) as r:
+        return json.load(r)
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--today',default=dt.datetime.now(dt.timezone.utc).date().isoformat());p.add_argument('--check',action='store_true');p.add_argument('--doctor-file');p.add_argument('--growth-file');a=p.parse_args()
     if a.doctor_file:doctor=json.loads(pathlib.Path(a.doctor_file).read_text())
     else:
-        try:
-            with urllib.request.urlopen('https://baipiaoji.com/api/ads?doctor=1',timeout=15) as r:doctor=json.load(r)
+        try:doctor=fetch_json('https://baipiaoji.com/api/ads?doctor=1')
         except Exception:doctor={'ok':False,'selling':False}
-        try:
-            with urllib.request.urlopen('https://source.agiscorecard.com/api/tradetwin/status',timeout=15) as r:tt_doc=json.load(r)
+        try:tt_doc=fetch_json('https://source.agiscorecard.com/api/tradetwin/status')
         except Exception:tt_doc={'ok':False,'selling':False}
         if isinstance(doctor,dict):doctor['sites']={'buysomething':tt_doc}
     catalog=json.loads((ROOT/'data/marketing/campaigns.json').read_text());report=compile_plan(catalog,doctor,a.today)
     experiment=json.loads((ROOT/'data/marketing/traffic-experiment.json').read_text())
     if a.growth_file:measurement=json.loads(pathlib.Path(a.growth_file).read_text())
     else:
-        try:
-            with urllib.request.urlopen('https://baipiaoji.com/api/growth?days=14',timeout=15) as r:measurement=json.load(r)
+        try:measurement=fetch_json('https://baipiaoji.com/api/growth?days=14')
         except Exception:measurement={'ok':False}
     report['growth_review']=acquisition_decision(experiment,measurement,a.today)
     output=ROOT/'data/autopilot/marketing';
