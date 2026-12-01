@@ -573,7 +573,231 @@ ok(
     pulseJson.money.pack_orders_by_state
 );
 
-// 12. Bilingual HTML structural & SEO invariants across all 12 public TradeTwin pages (2 workbenches + 10 vertical playbooks)
+// 11b. Self-serve BSC BEP-20 USDT live checkout (quote -> finalized block verify -> 5-SKU batch unlock -> replay block)
+const { DatabaseSync } = await import("node:sqlite");
+const memD1 = new DatabaseSync(":memory:");
+function wrapSqliteAsD1(db) {
+  return {
+    prepare(sql) {
+      let bound = [];
+      return {
+        bind(...args) { bound = args; return this; },
+        async run() {
+          const stmt = db.prepare(sql);
+          const res = stmt.run(...bound);
+          return { meta: { changes: Number(res.changes || 0), last_row_id: Number(res.lastInsertRowid || 0) } };
+        },
+        async first() {
+          const stmt = db.prepare(sql);
+          return stmt.get(...bound) || null;
+        },
+        async all() {
+          const stmt = db.prepare(sql);
+          return { results: stmt.all(...bound) || [] };
+        },
+      };
+    },
+    async batch(stmts) {
+      const out = [];
+      for (const s of stmts) out.push(await s.run());
+      return out;
+    },
+  };
+}
+
+const TEST_WALLET = "0x1111111111111111111111111111111111111111";
+const web3Env = {
+  TRADETWIN_WALLET: TEST_WALLET,
+  TRADETWIN_TOKEN_SECRET: "toksec_web3_tradetwin_test_secret_777777",
+  EV: wrapSqliteAsD1(memD1),
+};
+
+const liveW3StatusRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/status"), web3Env, mockCtx);
+const liveW3Status = await liveW3StatusRes.json();
+ok(
+  "/api/tradetwin/status flips to configured=true, selling=true, mode='live' when TRADETWIN_WALLET + TRADETWIN_TOKEN_SECRET are present",
+  liveW3Status.ok === true &&
+    liveW3Status.configured === true &&
+    liveW3Status.selling === true &&
+    liveW3Status.mode === "live" &&
+    liveW3Status.rails.web3_bsc_usdt === true &&
+    liveW3Status.web3.micro_usdt_range === "39000001-39009999"
+);
+
+const noConsentQuote = await worker.fetch(
+  new Request("https://source.agiscorecard.com/api/tradetwin/web3/quote", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+    body: JSON.stringify({ accept_terms: false }),
+  }),
+  web3Env,
+  mockCtx
+);
+ok("/api/tradetwin/web3/quote rejects missing consent with 400", noConsentQuote.status === 400);
+
+const VALID_TX = "0x" + "ab".repeat(32);
+const WRONG_AMT_TX = "0x" + "cd".repeat(32);
+const UNFINAL_TX = "0x" + "ef".repeat(32);
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+const PADDED_RECIP = "0x0000000000000000000000001111111111111111111111111111111111111111";
+const PADDED_BUYER = "0x0000000000000000000000002222222222222222222222222222222222222222";
+const BLOCK_100_HASH = "0x" + "99".repeat(32);
+const nowUnixHex = "0x" + Math.floor(Date.now() / 1000).toString(16);
+
+function hexWeiForMicro(micro) {
+  return "0x" + (BigInt(micro) * 1000000000000n).toString(16).padStart(64, "0");
+}
+
+globalThis.fetch = async (_input, init) => {
+  const rpc = JSON.parse(init?.body || "{}");
+  const { id, method, params } = rpc;
+  const reply = (result) => new Response(JSON.stringify({ jsonrpc: "2.0", id, result }), { status: 200, headers: { "content-type": "application/json" } });
+  if (method === "eth_chainId") return reply("0x38");
+  if (method === "eth_call") return reply("0x" + (18).toString(16).padStart(64, "0"));
+  if (method === "eth_getBlockByNumber") {
+    if (params[0] === "finalized") return reply({ number: "0x105", hash: "0x" + "88".repeat(32), timestamp: nowUnixHex });
+    if (params[0] === "0x100") return reply({ number: "0x100", hash: BLOCK_100_HASH, timestamp: nowUnixHex });
+  }
+  if (method === "eth_getTransactionReceipt") {
+    const tx = String(params[0]).toLowerCase();
+    if (tx === UNFINAL_TX) {
+      return reply({
+        transactionHash: tx,
+        status: "0x1",
+        blockNumber: "0x109",
+        blockHash: "0x" + "77".repeat(32),
+        logs: [
+          {
+            address: "0x55d398326f99059ff775485246999027b3197955",
+            removed: false,
+            topics: [TRANSFER_TOPIC, PADDED_BUYER, PADDED_RECIP],
+            data: hexWeiForMicro(39000001),
+          },
+        ],
+      });
+    }
+    if (tx === VALID_TX || tx === WRONG_AMT_TX) {
+      const micro = tx === VALID_TX ? 39000001 : 39000099;
+      return reply({
+        transactionHash: tx,
+        status: "0x1",
+        blockNumber: "0x100",
+        blockHash: BLOCK_100_HASH,
+        logs: [
+          {
+            address: "0x55d398326f99059ff775485246999027b3197955",
+            removed: false,
+            topics: [TRANSFER_TOPIC, PADDED_BUYER, PADDED_RECIP],
+            data: hexWeiForMicro(micro),
+          },
+        ],
+      });
+    }
+  }
+  return reply(null);
+};
+
+try {
+  const q1Res = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/quote", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "cf-connecting-ip": "203.0.113.10" },
+      body: JSON.stringify({ accept_terms: true }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  const q1 = await q1Res.json();
+  const q2Res = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/quote", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "cf-connecting-ip": "203.0.113.11" },
+      body: JSON.stringify({ accept_terms: true }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  const q2 = await q2Res.json();
+  ok(
+    "BSC USDT quotes allocate strictly monotonic, non-recycled 6-decimal amounts (39.000001 -> 39.000002)",
+    q1Res.status === 200 && q1.order.amount === "39.000001" && q2Res.status === 200 && q2.order.amount === "39.000002"
+  );
+
+  const pendingRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/verify", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ order_id: q1.order.id, tx: UNFINAL_TX }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  const pendingJson = await pendingRes.json();
+  ok("Unfinalized BSC block returns state='confirming' without issuing token", pendingRes.status === 200 && pendingJson.state === "confirming" && !pendingJson.token);
+
+  // Reset 5-second per-order rate-limit timestamp in SQLite before next immediate check
+  memD1.prepare("UPDATE tradetwin_web3_quotes SET checked_at = 0 WHERE order_id = ?").run(q1.order.id);
+
+  const wrongAmtRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/verify", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ order_id: q1.order.id, tx: WRONG_AMT_TX }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  ok("Mismatched BEP-20 USDT micro-amount is rejected with HTTP 422", wrongAmtRes.status === 422);
+
+  memD1.prepare("UPDATE tradetwin_web3_quotes SET checked_at = 0 WHERE order_id = ?").run(q1.order.id);
+
+  const okVerifyRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/verify", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", dnt: "1" },
+      body: JSON.stringify({ order_id: q1.order.id, tx: VALID_TX }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  const okVerify = await okVerifyRes.json();
+  const storedOrder = memD1.prepare("SELECT * FROM tradetwin_orders WHERE session = ?").get(q1.order.id);
+  ok(
+    "Finalized canonical BEP-20 USDT Transfer issues stateless tt_w3_... token and records bsc_usdt order",
+    okVerifyRes.status === 200 &&
+      okVerify.state === "paid" &&
+      okVerify.token.startsWith(`tt_${q1.order.id}.`) &&
+      storedOrder?.provider === "bsc_usdt" &&
+      storedOrder?.amount === "39.000001 USDT"
+  );
+
+  const w3BatchRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/batch", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ csvText: fiveSkuCsv, token: okVerify.token }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  ok("Issued tt_w3_... token unlocks 5-SKU /api/tradetwin/batch compilation (HTTP 200)", w3BatchRes.status === 200 && (await w3BatchRes.json()).compiledCount === 5);
+
+  const replayRes = await worker.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/web3/verify", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ order_id: q2.order.id, tx: VALID_TX }),
+    }),
+    web3Env,
+    mockCtx
+  );
+  ok("Replaying an already-claimed BSC tx hash against another order is blocked with HTTP 409", replayRes.status === 409);
+} finally {
+  globalThis.fetch = origFetch;
+  memD1.close();
+}
+
+// 12. Bilingual HTML structural & SEO invariants across all 16 public TradeTwin pages (2 workbenches + 14 vertical playbooks)
 for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
   ["tradetwin.html", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "en"],
   ["zh/tradetwin.html", "https://source.agiscorecard.com/zh/tradetwin", "https://source.agiscorecard.com/tradetwin", "https://source.agiscorecard.com/zh/tradetwin", "zh-CN"],
@@ -587,6 +811,10 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang] of [
   ["zh/tradetwin/led-industrial-lighting.html", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/tradetwin/led-industrial-lighting", "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting", "zh-CN"],
   ["tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "en"],
   ["zh/tradetwin/injection-molding-silicone.html", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/tradetwin/injection-molding-silicone", "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone", "zh-CN"],
+  ["tradetwin/solar-energy-hardware.html", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "en"],
+  ["zh/tradetwin/solar-energy-hardware.html", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/tradetwin/solar-energy-hardware", "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware", "zh-CN"],
+  ["tradetwin/casters-material-handling.html", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "en"],
+  ["zh/tradetwin/casters-material-handling.html", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "https://source.agiscorecard.com/tradetwin/casters-material-handling", "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling", "zh-CN"],
 ]) {
   const html = fs.readFileSync(path.join(SITE, rel), "utf8");
   const h1Count = (html.match(/<h1\b/gi) || []).length;

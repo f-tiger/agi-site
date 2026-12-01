@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Deterministic generator for 6 bilingual B2B Exporter AI-Sourcing & Landed-Cost Playbooks.
+"""Deterministic generator for bilingual B2B Exporter AI-Sourcing & Landed-Cost Playbooks.
 
 Reads real official records from:
   - site/duty-stack.json (dated US post-IEEPA rules, MPF/HMF rates, de minimis suspension)
   - site/s301-ladder.json (official USITC Chapter 99 heading count & additional rate ladder)
   - site/recalls.json (official CPSC recall feed window & matched item count)
+  - data/expansion-queue.json (active `"status": "built"` vertical slugs)
 
-Outputs:
-  - site/tradetwin/cnc-enclosures.html
-  - site/tradetwin/custom-packaging.html
-  - site/tradetwin/electronics-assemblies.html
-  - site/zh/tradetwin/cnc-enclosures.html
-  - site/zh/tradetwin/custom-packaging.html
-  - site/zh/tradetwin/electronics-assemblies.html
+Outputs & syncs:
+  - site/tradetwin/<slug>.html and site/zh/tradetwin/<slug>.html for every built vertical
+  - site/tradetwin.html (`#ttPlaybooksHeading` + `<!-- playbooks-grid:start -->...<!-- playbooks-grid:end -->`)
+  - site/zh/tradetwin.html (`#ttPlaybooksHeading` + `<!-- playbooks-grid:start -->...<!-- playbooks-grid:end -->`)
+  - site/sitemap.xml (`<!-- playbooks-sitemap:start -->...<!-- playbooks-sitemap:end -->`)
 
 Zero fabrication invariant:
   - Never guesses or assigns binding HS/HTS codes or product duty rates.
@@ -29,9 +28,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "..", "site")
+DATA = os.path.join(HERE, "..", "data")
 DUTY_PATH = os.path.join(SITE, "duty-stack.json")
 LADDER_PATH = os.path.join(SITE, "s301-ladder.json")
 RECALLS_PATH = os.path.join(SITE, "recalls.json")
+QUEUE_PATH = os.path.join(DATA, "expansion-queue.json")
+EN_WB_PATH = os.path.join(SITE, "tradetwin.html")
+ZH_WB_PATH = os.path.join(SITE, "zh", "tradetwin.html")
+SITEMAP_PATH = os.path.join(SITE, "sitemap.xml")
 
 CANONICAL_ORIGIN = "https://source.agiscorecard.com"
 
@@ -44,10 +48,36 @@ def safe_json_ld(obj: object) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+ZH_NUM = {
+    1: "一",
+    2: "二",
+    3: "三",
+    4: "四",
+    5: "五",
+    6: "六",
+    7: "七",
+    8: "八",
+    9: "九",
+    10: "十",
+}
+
+
 VERTICALS = [
     {
         "slug": "cnc-enclosures",
         "chapter_hint": "HTS Chapters 76 & 73 (e.g. 7616.99 / 7326.90 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "CNC Machining & Sheet Metal · Ch. 76 / 73",
+            "h3": "CNC Aluminum & Sheet-Metal Enclosures: AI Shortlist & 2026 §301/§232 Landed-Cost Guide",
+            "p": "Expose ±0.02 mm tolerances, 6061-T6 / SUS304 grades, IP67 test clauses, and master carton CBM without leaking floor machining rates.",
+            "cta": "Open CNC Playbook & Live Calculator →",
+        },
+        "card_zh": {
+            "meta": "CNC 机加工与精密钣金 · 第 76 / 73 章",
+            "h3": "CNC 铝合金壳体与精密五金出海：AI 寻源参数暴露法与 2026 301/232 核价指南",
+            "p": "如何把 ±0.02mm 公差、6061-T6 阳极氧化、IP67 测试标准与外箱毛重变成 ChatGPT 可引用的 HTML 表，同时守住机加工工时底价。",
+            "cta": "进入 CNC 精密件实战指南 →",
+        },
         "widget": {
             "brand": "ApexPrecision CNC OEM",
             "sku": "APX-ENC-6061-IP67",
@@ -157,6 +187,18 @@ VERTICALS = [
     {
         "slug": "custom-packaging",
         "chapter_hint": "HTS Chapter 48 (e.g. 4819.20 / 4819.10 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Rigid Boxes & Print · Ch. 48 · FSC",
+            "h3": "Custom Rigid Packaging & Folding Cartons: FSC Text Proof & Volumetric Freight Closer",
+            "p": "Why dimensional weight (L×W×H / 5000) shocks Western packaging buyers — and how collapsible rigid-box specs + 2026 duty math win sample POs.",
+            "cta": "Open Packaging Playbook & Live Calculator →",
+        },
+        "card_zh": {
+            "meta": "彩盒礼盒与纸塑包装 · 第 48 章 · FSC",
+            "h3": "定制磁吸礼盒与环保包装出海：FSC 文本存证与泡重海空运到岸核价实战",
+            "p": "包装体积重（L×W×H/5000）往往让欧美新买家被运费吓退——用折叠礼盒材积测算 + 2026 关税栈当场促成打样付款。",
+            "cta": "进入定制包装实战指南 →",
+        },
         "widget": {
             "brand": "GreenFold Rigid Pack OEM",
             "sku": "GFP-MAG-1200-FSC",
@@ -266,6 +308,18 @@ VERTICALS = [
     {
         "slug": "electronics-assemblies",
         "chapter_hint": "HTS Chapter 85 (e.g. 8544.42 / 8536.69 / 8504.40 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Interconnects, PCBA & Power · Ch. 85 · UL/FCC",
+            "h3": "Industrial Connectors, Cable Harnesses & Electronics: UL/CPSC Proof & 2026 Duty Stack",
+            "p": "Turn UL 2238 / FCC Part 15 / UN38.3 PDF certificates into agent-verifiable HTML specs paired with CPSC recall risk checks.",
+            "cta": "Open Electronics Playbook & Live Calculator →",
+        },
+        "card_zh": {
+            "meta": "工业连接器、线束与电子组件 · 第 85 章 · UL/FCC",
+            "h3": "工业防水连接器、线束与电子模组：UL/CPSC 合规存证与 2026 美国关税栈",
+            "p": "告别扫描版证书死图：把 UL 2238、FCC Part 15 与 UN38.3 转化为 AI 采购代理可检索文本，规避 CPSC 通报召回雷区。",
+            "cta": "进入电子连接器实战指南 →",
+        },
         "widget": {
             "brand": "VoltLink Interconnect OEM",
             "sku": "VL-M12-8P-IP68",
@@ -375,6 +429,18 @@ VERTICALS = [
     {
         "slug": "led-industrial-lighting",
         "chapter_hint": "HTS Chapter 94 (e.g. 9405.42 / 9405.11 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Commercial & Industrial LED · Ch. 94 · UL/DLC",
+            "h3": "Commercial & Industrial LED Luminaires: DLC 5.1 Rebate Proof & Container Landed-Cost Guide",
+            "p": "Surface 210 lm/W efficacy, 120–277V/480V specs, UL 1598 & DLC 5.1 QPL text, plus LCL/FCL container landed unit math for US contractors.",
+            "cta": "Open LED Lighting Playbook & Calculator →",
+        },
+        "card_zh": {
+            "meta": "商用与工业 LED 照明 · 第 94 章 · UL/DLC",
+            "h3": "工矿灯、线条灯与商业照明：DLC 5.1 北美电费补贴存证与整柜/拼箱核价指南",
+            "p": "把 210 lm/W 光效、120–277V/480V 宽压、UL 1598 与 DLC 5.1 认证写成北美工程商 AI 秒查文本，当场算清海运到岸毛利。",
+            "cta": "进入 LED 工程照明实战指南 →",
+        },
         "widget": {
             "brand": "LumenForge Industrial Lighting",
             "sku": "LF-UFO-150W-DLC",
@@ -484,6 +550,18 @@ VERTICALS = [
     {
         "slug": "injection-molding-silicone",
         "chapter_hint": "HTS Chapter 39 (e.g. 3926.90 / 3923.50 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Injection Molding & LSR Silicone · Ch. 39 · FDA/ISO",
+            "h3": "Plastic Injection Molding & LSR Silicone: FDA/ISO 13485 Proof & Piece-Part Landed Cost",
+            "p": "Separate custom NRE mold tooling from reference piece-part FOB guardrails with Shore A durometers, S136 steel, and FDA 21 CFR 177.2600 proof.",
+            "cta": "Open Molding & Silicone Playbook →",
+        },
+        "card_zh": {
+            "meta": "精密注塑与液态硅胶 LSR · 第 39 章 · FDA/ISO",
+            "h3": "精密注塑开模与液态硅胶：FDA/ISO 13485 法规存证与量产单件到岸核价指南",
+            "p": "将一次性模具开发费与量产单件参考 FOB 分离展示，用 S136 模钢、邵氏硬度与 FDA 21 CFR 177.2600 文本抢占欧美 DFM 图纸。",
+            "cta": "进入注塑硅胶实战指南 →",
+        },
         "widget": {
             "brand": "Silicore Precision Molding",
             "sku": "SPM-LSR-VALVE-04",
@@ -590,7 +668,387 @@ VERTICALS = [
             ],
         },
     },
+    {
+        "slug": "solar-energy-hardware",
+        "chapter_hint": "HTS Chapters 76, 73 & 85 (e.g. 7610.90 / 7308.90 / 8537.10 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Solar Mounting & BOS Hardware · Ch. 76 / 73 / 85 · UL 2703",
+            "h3": "Commercial Solar Racking & BOS Hardware: UL 2703 Proof & §301/§232 Tariff Playbook",
+            "p": "Clarify 6005-T5 aluminum rail wind/snow ratings, UL 2703 bonding clauses, and exact §232 vs §301 Note 31 boundaries for EPC buyers.",
+            "cta": "Open Solar BOS Playbook & Live Calculator →",
+        },
+        "card_zh": {
+            "meta": "光伏支架与储能连接件 BOS · 第 76 / 73 / 85 章 · UL 2703",
+            "h3": "光伏铝合金支架与汇流配电硬件：UL 2703 存证与 2026 美欧关税核价指南",
+            "p": "把 6005-T5 导轨风雪荷载、UL 2703 接地认证与 232 铝衍生品 / 301 Note 31 边界写成海外光伏 EPC 秒查的结构化规格。",
+            "cta": "进入光伏支架与 BOS 实战指南 →",
+        },
+        "widget": {
+            "brand": "HelioRack BOS Hardware OEM",
+            "sku": "HR-RAIL-6005-UL2703",
+            "productName": "UL 2703 Anodized 6005-T5 Solar Roof Mounting Rail & Mid-Clamp Kit (4.2m Eq.)",
+            "tiers": [
+                {"minQty": 200, "fobLow": 14.80, "fobHigh": 16.40},
+                {"minQty": 1000, "fobLow": 12.90, "fobHigh": 14.20},
+                {"minQty": 5000, "fobLow": 11.40, "fobHigh": 12.50},
+            ],
+            "pcsPerCarton": 8,
+            "cartonLcm": 215,
+            "cartonWcm": 24,
+            "cartonHcm": 18,
+            "cartonGwKg": 26.4,
+            "htsHint": "7610.90.00 (buyer confirms on hts.usitc.gov + §232 check)",
+            "htsBasePct": 5.7,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 6.0,
+            "sampleUsd": 55,
+            "sampleDays": "4–6 days (cut-section + clamp kit)",
+            "sampleUrl": "",
+            "rfqEmail": "epc@example-solarrack-oem.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "UL 2703 Anodized 6005-T5 Commercial Solar Mounting Rail & Bonding Clamp Kit",
+            "sku": "HR-RAIL-6005-UL2703",
+            "mpn": "HR-RAIL-6005-UL2703",
+            "material": "6005-T5 Extruded Aluminum (15 um Clear Anodized) + SUS304 Fasteners",
+            "brand": {"@type": "Organization", "name": "Your Solar BOS Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Structural & Wind/Snow Load", "value": "ASCE 7-16 compliant, up to 60 m/s wind load, 1.8 kN/m2 snow load"},
+                {"@type": "PropertyValue", "name": "Bonding & Fire Rating Certs", "value": "UL 2703 (bonding & grounding), Class A fire system rating, TUV, EN 1090, ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "Export Bundle / Carton", "value": "8 splice-kits/ctn · 215x24x18 cm (0.093 CBM) · 26.4 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "7610.90 (confirm on hts.usitc.gov + verify §232 aluminum derivative proclamations)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "11.40",
+                "highPrice": "16.40",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 200, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Solar Racking & BOS Hardware Playbook · Chapters 76, 73 & 85 · UL 2703",
+            "title": "Commercial Solar Mounting & BOS Hardware: UL 2703 Proof & 2026 §301/§232 Landed-Cost Playbook",
+            "meta_desc": "How solar racking, L-foot, and combiner-box manufacturers get cited by EPC procurement AI using UL 2703 / ASCE 7-16 HTML tables and transparent §301 vs §232 landed-cost guardrails.",
+            "h1": "Win Commercial Solar Racking & BOS RFQs in AI Search — Without Tariff Ambiguity Killing the Bid",
+            "lead": "Solar EPCs and C&I distributors use Perplexity and ChatGPT Search to source UL 2703 aluminum rails, roof hooks, ground-mount steel piles, and DC combiner hardware — but immediately disqualify suppliers who blur photovoltaic cell tariffs (50% Note 31) with structural balance-of-system (BOS) hardware.",
+            "spec_rows": [
+                ("Alloy & Structural Load", "Brochure graphic 'Strong Solar Bracket'", "HTML table: 6005-T5 aluminum (15 um anodize) + SUS304 bolts, ASCE 7-16 60 m/s wind & 1.8 kN/m2 snow load"),
+                ("UL 2703 & EN 1090 Proof", "Unindexed PDF certificate scan", "Selectable text: UL 2703 integrated bonding/grounding, Class A fire rating, EN 1090 EXC2, TUV"),
+                ("BOS Tariff Separation", "Leaves US buyer guessing between 25%, 50%, or §232", "Distinguishes Ch. 76/73 structural BOS from Ch. 8541 solar cells and prompts exact §232 derivative check on hts.usitc.gov"),
+                ("Cut-Sample & Container Math", "Requires full project BOM before quoting rail/clamp kit", "200 / 1,000 / 5,000 kit FOB guardrails + $55 30cm anodized rail + clamp sample box"),
+            ],
+            "tariff_note": "Balance-of-system (BOS) structural aluminum rails (Chapter 76) and galvanized/stainless steel mounts (Chapter 73) have completely different US tariff rules from solar cells/modules (50% under Section 301 Note 31). Importers of aluminum/steel racking must check both Section 301 and Section 232 derivative applicability on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Do commercial solar aluminum mounting rails face the 50% Section 301 solar-cell tariff?",
+                    "Structural aluminum or steel mounting hardware is classified separately from HTS 8541.42/8541.43 photovoltaic cells and modules (which carry higher Note 31 rates), but aluminum extrusions and steel structures may face Chapter 76/73 MFN duty, Section 301, Section 232 derivative tariffs, or AD/CVD scope rules. The US importer of record must verify the exact 10-digit HTS code on hts.usitc.gov.",
+                ),
+                (
+                    "What technical strings make AI procurement tools shortlist a solar racking manufacturer?",
+                    "Publish exact alloy temper (6005-T5 / 6063-T6 / Zn-Al-Mg S350GD), anodizing thickness (>=15 um), UL 2703 bonding/grounding listing status, ASCE 7-16 wind/snow load ratings, and pallet/bundle CBM inside semantic HTML tables and Product JSON-LD.",
+                ),
+                (
+                    "How do we close a C&I solar distributor sample without shipping a 4.2-meter rail by air?",
+                    "Offer a standardized $55 engineering cut-sample kit (300 mm anodized rail section + pre-assembled SUS304 mid/end clamps + L-foot + mill certificate) alongside transparent Ocean LCL/FCL landed unit math.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "光伏支架与储能 BOS 硬件出海实战 · 海关编码第 76 / 73 / 85 章 · UL 2703",
+            "title": "光伏铝合金支架与 BOS 配电硬件独立站：UL 2703 存证与 2026 美欧关税核价指南",
+            "meta_desc": "面向厦门、无锡、佛山、宁波光伏支架、挂钩压块与汇流箱出海工厂：厘清光伏组件 50% 关税与 BOS 结构件 301/232 税栈边界，用 UL 2703 文本抢占海外 EPC 短名单。",
+            "h1": "光伏支架与 BOS 辅材独立站：厘清 301/232 税栈误区，让海外 EPC 采购 AI 直接锁定你",
+            "lead": "北美与欧洲工商业光伏（C&I）安装商与分销商在找源头辅材厂时，极易把『光伏电池片 50% Note 31 关税』误套在铝合金导轨、不锈钢挂钩与防水汇流箱上。把 UL 2703 结构参数与透明到岸核价器摆在台面上，能瞬间打消海外 EPC 顾虑。",
+            "spec_rows": [
+                ("型材牌号与风雪荷载", "海报只写『高品质太阳能支架系统』", "HTML 表格列明：6005-T5 铝合金（阳极氧化 >=15 um）+ SUS304 紧固件、ASCE 7-16 抗风 60 m/s"),
+                ("UL 2703 与欧标存证", "把 TUV / UL 证书缩略图拼成一张背景图", "纯文本声明 UL 2703 等电位接地认证、Class A 防火等级、欧盟 EN 1090 EXC2 结构认证"),
+                ("BOS 辅材税号边界说明", "不解释税率结构，买家误以为全按 50% 光伏税计征", "清晰区分第 76/73 章金属支架与 8541 光伏电池片，提示进口商在 hts.usitc.gov 核验 232 衍生品与双反范围"),
+                ("短截样品盒快速寄送", "4.2 米长导轨没法寄快递导致迟迟拿不到首单", "提供 $55 工程短截样品箱（30cm 导轨段 + 中边压块 + L 脚 + 材质单）+ 海运整柜/拼箱到岸测算"),
+            ],
+            "tariff_note": "光伏铝合金支架与钢制地桩（第 76 / 73 章）与光伏电池/组件（Note 31 下的 50% 税率）适用完全不同的税号体系；但铝型材与钢铁结构件须重点核查 301 清单、232 钢铝衍生品附加税以及特定铝型材双反（AD/CVD）范围，务必提示美国进口商在 hts.usitc.gov 逐项确认。",
+            "faqs": [
+                (
+                    "光伏铝合金支架和不锈钢挂钩出口美国，也要交 50% 的光伏电池 301 关税吗？",
+                    "不混同：50% 税率主要针对 HTS 8541 项下太阳能电池与组件（Note 31），而金属支架导轨、挂钩属于第 76/73 章结构辅材（BOS）。但铝型材与钢件可能涉及 301 关税、232 钢铝衍生品关税或特定双反调查，须由美国登记进口商在 hts.usitc.gov 核实。",
+                ),
+                (
+                    "海外光伏 EPC 用 ChatGPT 寻源支架辅材时，最看重哪些网页文本？",
+                    "必须明文写出铝材牌号（6005-T5）、氧化膜厚（>=15 um）、锌铝镁镀层克重、UL 2703 接地认证、ASCE 7-16 风雪荷载数据及托盘/外箱 CBM。",
+                ),
+                (
+                    "4 米长的导轨怎么在独立站设计『低门槛付样』促成当场成交？",
+                    "标准做法是在核价组件里配置『$55 30cm 截段样品工具箱（含导轨截段、预装压块、不锈钢屋顶挂钩与检验证书）』4–6 天空运直达，配合整柜/拼箱海运到岸单价表直接锁定大单。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "casters-material-handling",
+        "chapter_hint": "HTS Chapters 83 & 87 (e.g. 8302.20 / 8716.90 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Industrial Casters & Wheels · Ch. 83 / 87 · ANSI ICWM",
+            "h3": "Heavy-Duty Industrial Casters & Material-Handling Wheels: ANSI ICWM Schema & §232/§301 Guide",
+            "p": "Publish dynamic load ratings (kg/lbs), PU-on-cast-iron Shore hardness, kingpinless rig specs, and dense ocean LCL landed cost.",
+            "cta": "Open Casters & Handling Playbook →",
+        },
+        "card_zh": {
+            "meta": "重型工业脚轮与物流搬运件 · 第 83 / 87 章 · ANSI ICWM",
+            "h3": "重型工业脚轮与 AGV 聚氨酯轮：ANSI 动态载荷存证与 2026 美欧到岸核价指南",
+            "p": "把单轮动载 lbs/kg、浇注聚氨酯 Shore 95A、无主销锻钢支架与海运重货分摊算法写成北美设备商 AI 优先引用的结构。",
+            "cta": "进入工业脚轮实战指南 →",
+        },
+        "widget": {
+            "brand": "TitanRoll Caster OEM",
+            "sku": "TR-6X2-PU-KP",
+            "productName": "6x2 Inch Kingpinless Forged-Steel Swivel Caster, Cast-Iron Core PU Wheel (1,250 lbs Load)",
+            "tiers": [
+                {"minQty": 100, "fobLow": 11.80, "fobHigh": 13.40},
+                {"minQty": 500, "fobLow": 9.95, "fobHigh": 11.20},
+                {"minQty": 2000, "fobLow": 8.60, "fobHigh": 9.50},
+            ],
+            "pcsPerCarton": 6,
+            "cartonLcm": 48,
+            "cartonWcm": 34,
+            "cartonHcm": 22,
+            "cartonGwKg": 24.6,
+            "htsHint": "8302.20.00 (buyer confirms on hts.usitc.gov + §232 check)",
+            "htsBasePct": 5.7,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.7,
+            "sampleUsd": 49,
+            "sampleDays": "4–6 days (pair of swivel + rigid)",
+            "sampleUrl": "",
+            "rfqEmail": "oem@example-caster-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "6x2 Inch Kingpinless Heavy-Duty Swivel Caster (PU on Cast-Iron, 1,250 lbs Capacity)",
+            "sku": "TR-6X2-PU-KP",
+            "mpn": "TR-6X2-PU-KP",
+            "material": "1045 Drop-Forged Steel Rig + Mold-On Polyurethane (Shore 95A) on Cast-Iron Core",
+            "brand": {"@type": "Organization", "name": "Your Industrial Caster Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Dynamic & Static Load Rating", "value": "1,250 lbs (567 kg) dynamic / 2,500 lbs static, tested per ANSI ICWM / EN 12532"},
+                {"@type": "PropertyValue", "name": "Top Plate & Mounting", "value": "4.0 x 4.5 in US standard top plate, 1/4 in plate thickness, precision double ball raceway"},
+                {"@type": "PropertyValue", "name": "Heavy-Cargo Master Carton", "value": "6 pcs/ctn · 48x34x22 cm (0.036 CBM) · 24.6 kg G.W. (palletized fumigation-free)"},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8302.20 / 8716.90 (confirm on hts.usitc.gov + check §232 steel derivative status)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "8.60",
+                "highPrice": "13.40",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 100, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Industrial Casters & Material Handling Playbook · Chapters 83 & 87 · ANSI ICWM",
+            "title": "Heavy-Duty Industrial Casters & AGV Wheels: Load-Rating Schema & 2026 Landed-Cost Playbook",
+            "meta_desc": "How industrial caster, AGV polyurethane wheel, and cart hardware factories win US/EU OEM shortlists with US 4x4.5 top-plate tables, ANSI ICWM test proof, and dense ocean freight math.",
+            "h1": "Get Industrial Casters & AGV Wheels Shortlisted by OEM Engineers — and Prove Ocean Landed Margin",
+            "lead": "Warehouse-automation, medical-cart, and AGV manufacturers query AI search for exact wheel diameter, US 4x4.5 inch top-plate bolt patterns, dynamic load capacity, and ANSI ICWM / EN 12532 Drum Test endurance. Because casters are high-density steel/PU cargo, air vs ocean freight math makes or breaks the quote.",
+            "spec_rows": [
+                ("Load & Top-Plate Pattern", "Catalog image with metric-only numbers buried in JPG", "HTML table with dual units: 6x2 in (150x50 mm), 1,250 lbs (567 kg) load, 4x4.5 in US bolt hole spacing"),
+                ("Tread & Rig Engineering", "Vague 'Heavy Duty PU Wheel' title", "1045 drop-forged kingpinless rig, Shore 95A MDI polyurethane chemically bonded to cast-iron core, 6204RS bearings"),
+                ("Endurance Standards", "No test standard cited", "Plain text: ANSI ICWM-2018 / EN 12532 dynamic drum & obstacle test, ISO 9001:2015, RoHS"),
+                ("Dense-Cargo Freight Math", "Buyer panics at $18/pc air courier quote", "Shows 24.6 kg / 0.036 CBM carton on Ocean LCL (~$0.90/pc freight) + §301/§232 duty check"),
+            ],
+            "tariff_note": "Base-metal mountings and industrial casters often fall under HTS 8302.20 or 8716.90 (trailer/cart parts). Because rigs and cores contain significant steel/iron weight, US importers must check MFN base duty, China Section 301, and any applicable Section 232 steel derivative proclamations on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why must caster exporters show both Air and Ocean LCL landed cost on the product page?",
+                    "A single 6x2 inch forged-steel caster weighs ~4 kg. Air express costs $20+ per wheel in actual gross weight, whereas Ocean LCL bills per CBM/ton and drops freight below $1.00–$1.50 per wheel. Showing both side-by-side keeps buyers from mistaking sample air courier cost for production freight.",
+                ),
+                (
+                    "What dimensional specs do North American OEM buyers filter for in AI search?",
+                    "US buyers search in inches and pounds first: 4x2, 5x2, 6x2, or 8x2 wheel size, 4 x 4-1/2 inch top plate, 7-1/2 inch overall height, dynamic load in lbs, and ANSI ICWM compliance. Including both imperial and metric values in HTML tables captures both US and EU shortlists.",
+                ),
+                (
+                    "How do Section 301 and Section 232 apply to steel-rig industrial casters?",
+                    "Depending on whether the caster is classified under HTS 8302.20 (mountings/casters) or 8716.90 (industrial cart/vehicular parts) and whether its 10-digit code appears on a Section 232 steel derivative annex, total US duties vary significantly. Always let the importer confirm exact rates on hts.usitc.gov.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "重型工业脚轮与 AGV 驱动轮出海实战 · 海关编码第 83 / 87 章 · ANSI ICWM",
+            "title": "重型工业脚轮与聚氨酯 AGV 轮独立站：美标安装板参数化与 2026 海运核价指南",
+            "meta_desc": "面向中山小榄、宁波、青岛、衡水工业脚轮与 AGV 聚氨酯包胶轮出海工厂：把美标 4x4.5 寸底板孔距、ANSI ICWM 寿命测试与重货海运分摊写成 AI 短名单代码包。",
+            "h1": "工业脚轮与 AGV 包胶轮独立站：用『美制/公制双标参数 + 重货海运核价』拿稳北美设备厂订单",
+            "lead": "北美仓储物流车、医疗推车与 AGV 机器人厂商在用 AI 搜索脚轮供应商时，直接按英制尺寸（如 6x2 inch、4x4.5 寸底板、动载 1,250 lbs、Kingpinless 无主销锻钢）精准过滤。脚轮属于典型重货（单箱近 25kg），当场算清海运低摊销成本是留住买家的关键。",
+            "spec_rows": [
+                ("英制/公制双标尺寸与载荷", "只放中文画册改成的公制毫米截图", "HTML 表格同列展示：6x2 寸（150x50mm）、动载 1,250 lbs（567kg）、美标 4x4.5 寸安装底板孔距"),
+                ("支架锻造与包胶材料", "标题笼统写『重型万向轮厂家』", "明文标注 1045 模锻无主销（Kingpinless）支架、MDI 浇注型聚氨酯（Shore 95A）铸铁芯、双精密滚珠轴承"),
+                ("寿命测试与美欧标准", "未写任何检测依据", "纯文本声明通过 ANSI ICWM-2018（美标脚轮协会）与欧盟 EN 12532 动态越障疲劳测试"),
+                ("重货空海运价差拆解", "客户被首单国际快递每只 $20 运费吓跑", "6只/箱（24.6kg / 0.036 CBM）自动对比海运拼箱（运费仅约 $1/只）+ 301/232 关税自测"),
+            ],
+            "tariff_note": "工业脚轮与推车底盘件常归入美线 HTS 8302.20 或 8716.90。由于支架与轮芯钢铁占比高，美国进口商除了核查 MFN 基础税率与 301 关税外，还会核实是否涉及 232 钢铁衍生品清单——在页面提供清晰税率输入栏能大幅缩短商务确认周期。",
+            "faqs": [
+                (
+                    "为什么重型脚轮独立站一定要把『海运拼箱 vs 空运快递』运费拆开给客户看？",
+                    "一只 6 寸锻钢脚轮实重近 4 公斤，寄空运样品运费比轮子本身还贵；而走海运拼箱（LCL）0.036 CBM 单只运费往往不到 $1.2。用核价组件 3 秒展示大货海运含税到岸总价，能防止买家把打样快递费误当成量产成本。",
+                ),
+                (
+                    "做美国工业脚轮客户，网页表格里最不能漏掉哪几个英制参数？",
+                    "必须同时写出英制与公制：轮径轮宽（如 6x2 in）、安装高度（Overall Height 7.5 in）、美标顶板尺寸与孔距（4 x 4.5 in Top Plate）、额定动载（lbs）以及 Kingpinless（无主销）结构词。",
+                ),
+                (
+                    "脚轮厂有上百种寸数、刹车与材质组合，怎么一键生成 AI 检索目录？",
+                    "打开工作台第三步（/zh/tradetwin#batch），输入网站网址自动抽取或上传 CSV（1–3 款永久免费，39 USDT 通行证可单次批量编译 50 款型号生成整站 /llms.txt）。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "custom-fasteners-valves",
+        "chapter_hint": "HTS Chapters 73 & 84 (e.g. 7318.15 / 8481.80 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Stainless Fasteners & Valves · Ch. 73 / 84 · ASME/DIN",
+            "h3": "DIN/ASME Stainless Fasteners & Ball Valves: EN 10204 3.1 MTR Proof & §232/§301 Guide",
+            "p": "Turn SS316L chemical heat numbers, EN 10204 3.1 Mill Test Reports, NACE MR0175/API 607 clauses, and §232 steel rules into AI-ready HTML.",
+            "cta": "Open Fasteners & Valves Playbook →",
+        },
+        "card_zh": {
+            "meta": "不锈钢紧固件与工业阀门 · 第 73 / 84 章 · ASME/API",
+            "h3": "美标/德标紧固件与不锈钢球阀：EN 10204 3.1 材质单存证与 232/301 核价指南",
+            "p": "把 SS316L/A193-B7 炉批号溯源、EN 10204 3.1 材质证明、API 607 防火认证与 232 钢铁衍生品税栈写成工业买家 AI 首选。",
+            "cta": "进入紧固件与阀门实战指南 →",
+        },
+        "widget": {
+            "brand": "ValveBolt Precision Alloy OEM",
+            "sku": "VB-BV-3PC-SS316-1IN",
+            "productName": "1-Inch 3-Piece Full-Port SS316 (CF8M) 1000 WOG Ball Valve, API 607 Fire-Safe + EN 10204 3.1 MTR",
+            "tiers": [
+                {"minQty": 100, "fobLow": 12.40, "fobHigh": 14.10},
+                {"minQty": 500, "fobLow": 10.60, "fobHigh": 11.80},
+                {"minQty": 2000, "fobLow": 9.20, "fobHigh": 10.10},
+            ],
+            "pcsPerCarton": 12,
+            "cartonLcm": 40,
+            "cartonWcm": 32,
+            "cartonHcm": 24,
+            "cartonGwKg": 21.8,
+            "htsHint": "8481.80.30 / 7318.15 (buyer confirms on hts.usitc.gov)",
+            "htsBasePct": 5.6,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.2,
+            "sampleUsd": 42,
+            "sampleDays": "4–6 days (with 3.1 MTR + pressure sheet)",
+            "sampleUrl": "",
+            "rfqEmail": "mtr@example-valvefastener-oem.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "1-Inch 3-Piece Full-Port CF8M/SS316 1000 WOG Industrial Ball Valve (ISO 5211 Direct Mount)",
+            "sku": "VB-BV-3PC-SS316-1IN",
+            "mpn": "VB-BV-3PC-SS316-1IN",
+            "material": "ASTM A351 CF8M (SS316) Body & Ball, RPTFE Seats, Blowout-Proof Stem",
+            "brand": {"@type": "Organization", "name": "Your Valve & Fastener Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Pressure, Thread & Mounting", "value": "1000 PSI WOG (PN63), ASME B1.20.1 NPT / BSPT, ISO 5211 actuator pad"},
+                {"@type": "PropertyValue", "name": "Material Traceability & Fire/Shell Test", "value": "EN 10204 3.1 Mill Test Report (heat-number stamped), API 598 hydrotest, API 607, NACE MR0175"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "12 pcs/ctn · 40x32x24 cm (0.031 CBM) · 21.8 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8481.80 for valves / 7318.15 for threaded fasteners (confirm §232 & §301 on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "9.20",
+                "highPrice": "14.10",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 100, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Stainless Fasteners & Industrial Valves Playbook · Chapters 73 & 84 · EN 10204 3.1",
+            "title": "DIN/ASME Stainless Fasteners & Industrial Valves: MTR Schema & 2026 §232/§301 Playbook",
+            "meta_desc": "How stainless fastener (ASTM A193/DIN 912) and industrial valve (CF8M/API 607) exporters prove EN 10204 3.1 heat-number traceability and transparent §232/§301 landed cost in AI search.",
+            "h1": "Make EN 10204 3.1 Traceability & ASME/API Specs Machine-Readable — and Close MRO Sample Orders",
+            "lead": "Industrial MRO distributors and process-piping engineers use AI search to vet ASTM A193-B7 / SS316L fasteners and CF8M ball valves. Without explicit EN 10204 3.1 Mill Test Report traceability, API 598 / NACE MR0175 standard strings, and clear Chapter 73 (§232) vs Chapter 84 (§301) tariff separation, AI agents skip your catalog.",
+            "spec_rows": [
+                ("Alloy & Thread Standard", "Generic 'Stainless Steel Valve & Bolt' title", "HTML table: ASTM A351 CF8M / A193-B7 / A4-80 (SS316L), ASME B1.20.1 NPT / ASME B18.2.1"),
+                ("MTR & Pressure Proof", "Unsearchable scan of a Chinese mill sheet", "Selectable text: EN 10204 3.1 heat-number traceability, API 598 100% shell/seat test, API 607, NACE MR0175"),
+                ("Ch. 73 vs Ch. 84 Tariffs", "Ignores §232 steel derivative rules on bolts", "Clearly separates Ch. 7318 threaded steel fasteners (check §232 + AD/CVD) from Ch. 8481 valves (check §301)"),
+                ("Traceable Sample Kit", "Slow email RFQ for 2 test valves", "100 / 500 / 2,000 pcs FOB guardrails + $42 pressure-tested sample shipped with heat-matched 3.1 MTR"),
+            ],
+            "tariff_note": "Threaded iron/steel fasteners in HTS Chapter 73 (e.g. 7318.15) frequently implicate Section 232 steel derivative tariffs and specific AD/CVD orders in addition to MFN and Section 301 duties, whereas industrial valves in Chapter 84 (e.g. 8481.80) follow Chapter 84 MFN + Section 301 rules. Importers must verify exact 10-digit HTS applicability on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why is EN 10204 3.1 Mill Test Report (MTR) text essential for fastener and valve SEO/GEO?",
+                    "Western oil-and-gas, chemical, and food-processing buyers cannot install uncertified pressure components. Stating EN 10204 3.1 heat-number traceability, PMI (Positive Material Identification), API 598, and NACE MR0175 in plain HTML and JSON-LD satisfies strict AI procurement filters.",
+                ),
+                (
+                    "How do US tariff rules differ between Chapter 73 stainless fasteners and Chapter 84 ball valves?",
+                    "Steel fasteners under HTS 7318 must be checked closely for Section 232 steel derivative proclamations (and product-specific antidumping/countervailing duty scope), while industrial valves under HTS 8481 primarily stack MFN base duty with China Section 301 and MPF/HMF. Always verify exact 10-digit subheadings on hts.usitc.gov.",
+                ),
+                (
+                    "Can we batch-compile 50 valve DN sizes or bolt lengths into /llms.txt at once?",
+                    "Yes. Use Step 3 (/tradetwin#batch) to compile 1–3 SKUs free right now, or use the instant 39 USDT (BEP-20) 50-SKU Batch Pass to export a full 50-size dimensional catalog.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "不锈钢紧固件与工业阀门出海实战 · 海关编码第 73 / 84 章 · EN 10204 3.1",
+            "title": "美标/德标紧固件与不锈钢阀门独立站：3.1 材质单存证与 2026 232/301 核价指南",
+            "meta_desc": "面向温州龙湾、温岭、永年、海盐、戴南不锈钢球阀与高强度紧固件出海工厂：把 EN 10204 3.1 炉批号材质单、API 598/607 与第 73/84 章税栈写成 AI 采购首选结构。",
+            "h1": "不锈钢阀门与工业紧固件独立站：用『3.1 炉号溯源 + 232/301 透明核价』打入欧美工业 MRO 供应链",
+            "lead": "欧美石油化工、食品流体与工业 MRO 分销商在用 AI 筛选球阀、蝶阀与高强度螺栓时，必须确认『ASTM A351 CF8M / A193-B7 材质、EN 10204 3.1 炉批号可追溯报告、API 598 试压标准』。把硬核标准写成结构化 HTML 并附上含税到岸测算，询盘精准度倍增。",
+            "spec_rows": [
+                ("材质牌号与螺纹/法兰标准", "页面只写『316 不锈钢球阀螺栓厂家』", "HTML 表格列明：ASTM A351 CF8M / A4-80 (SS316L)、ASME B1.20.1 NPT 美制螺纹、ISO 5211 高平台"),
+                ("3.1 材质单与试压认证", "只贴一张模糊光谱仪照片无标准号", "纯文本声明随货附 EN 10204 3.1 炉批号材质单（MTR）、光谱 PMI 复检、API 598 壳体密封试压与 API 607 防火"),
+                ("第 73 章与第 84 章税栈区分", "不提示 232 钢铁衍生品与双反风险", "清晰区分 7318 紧固件（重点核查 232 钢铁衍生品及特定双反范围）与 8481 工业阀门（MFN + 301 税栈）"),
+                ("带证测样快速成交", "寄两只测试阀也要反复拉扯运费与证书模板", "展示 100/500/2000 只护栏 FOB 区间 + $42 带炉号 3.1 材质单与试压报告样品包直发"),
+            ],
+            "tariff_note": "第 73 章钢铁紧固件（如 7318.15）输美除常规 MFN 与 301 关税外，往往涉及 232 钢铁衍生品关税及特定紧固件反倾销/反补贴（AD/CVD）范围核查；第 84 章工业阀门（如 8481.80）则主要叠加第 84 章 MFN 基础税率 + 25% 301 关税 + MPF/HMF。务必提示美国进口商在 hts.usitc.gov 核准。",
+            "faqs": [
+                (
+                    "为什么阀门和紧固件外贸站必须在 HTML 正文写出 EN 10204 3.1 和 API 598？",
+                    "欧美工业管道工程严禁采购无炉批号溯源的承压件。将 EN 10204 3.1 Mill Test Report、PMI 光谱检测、API 598 与 NACE MR0175 写入 HTML 表格与 Product JSON-LD，AI 采购代理才会判定贵厂具备合格工业供货资质。",
+                ),
+                (
+                    "2026 年不锈钢螺栓（第 73 章）与不锈钢球阀（第 84 章）出口美国关税有什么区别？",
+                    "7318 项下钢铁紧固件需重点排查 232 钢铁及衍生品附加税与双反税号边界；8481 项下工业阀门主要适用 MFN 基础税率 + 301 关税 + 海关规费。两者均不再享有已于 2026-06-24 暂停的 $800 小包免税，须由进口商在 hts.usitc.gov 核实。",
+                ),
+                (
+                    "阀门从 1/4 寸到 4 寸有几十个通径规格，怎么批量生成整站 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 个通径规格，或通过已开通的 39 USDT (BEP-20) 自助通道当场领码，单次一键批量编译多达 50 个规格型号。",
+                ),
+            ],
+        },
+    },
 ]
+
+VERTICAL_BY_SLUG = {v["slug"]: v for v in VERTICALS}
+
+
+def load_active_verticals(queue_doc: dict | None = None) -> tuple[list[dict], dict[str, str]]:
+    """Return ordered list of `status == 'built'` vertical dicts plus `{slug: built_at}`."""
+    if queue_doc is None:
+        queue_doc = json.load(open(QUEUE_PATH, encoding="utf-8"))
+    built_dates: dict[str, str] = {}
+    active: list[dict] = []
+    for item in queue_doc.get("items", []):
+        if item.get("status") != "built":
+            continue
+        raw_slug = str(item.get("slug") or "")
+        short_slug = raw_slug.split("/", 1)[1] if raw_slug.startswith("tradetwin/") else raw_slug
+        if short_slug not in VERTICAL_BY_SLUG:
+            raise KeyError(f"expansion-queue built slug {short_slug!r} missing from VERTICALS")
+        active.append(VERTICAL_BY_SLUG[short_slug])
+        built_dates[short_slug] = str(item.get("built_at") or queue_doc.get("updated") or "2026-12-01")
+    return active, built_dates
 
 
 def extract_official_context(duty: dict, ladder: dict, recalls: dict) -> dict:
@@ -619,7 +1077,7 @@ def extract_official_context(duty: dict, ladder: dict, recalls: dict) -> dict:
     }
 
 
-def render_playbook(v: dict, lang: str, ctx: dict) -> str:
+def render_playbook(v: dict, lang: str, ctx: dict, active_verticals: list[dict]) -> str:
     is_zh = lang == "zh"
     copy = v["zh"] if is_zh else v["en"]
     slug = v["slug"]
@@ -649,7 +1107,7 @@ def render_playbook(v: dict, lang: str, ctx: dict) -> str:
         ],
     }
 
-    siblings = [other for other in VERTICALS if other["slug"] != slug]
+    siblings = [other for other in active_verticals if other["slug"] != slug]
     sibling_cards = "\n".join(
         f'          <a class="tt-playbook-card" href="{("/zh/tradetwin/" if is_zh else "/tradetwin/") + esc(s["slug"])}">'
         f'<span class="tt-playbook-meta">{esc((s["zh"] if is_zh else s["en"])["eyebrow"])}</span>'
@@ -850,13 +1308,98 @@ def render_playbook(v: dict, lang: str, ctx: dict) -> str:
 """
 
 
-def expected_outputs(duty: dict, ladder: dict, recalls: dict) -> dict[str, str]:
-    ctx = extract_official_context(duty, ladder, recalls)
-    out: dict[str, str] = {}
-    for v in VERTICALS:
+def render_workbench_cards(active_verticals: list[dict], lang: str) -> str:
+    is_zh = lang == "zh"
+    prefix = "/zh/tradetwin/" if is_zh else "/tradetwin/"
+    key = "card_zh" if is_zh else "card_en"
+    cards = []
+    for v in active_verticals:
+        c = v[key]
+        cta_html = esc(c["cta"]).replace("→", "&rarr;")
+        cards.append(
+            f'          <a class="tt-playbook-card" href="{prefix}{esc(v["slug"])}">\n'
+            f'            <span class="tt-playbook-meta">{esc(c["meta"])}</span>\n'
+            f'            <h3>{esc(c["h3"])}</h3>\n'
+            f'            <p>{esc(c["p"])}</p>\n'
+            f'            <span class="tt-playbook-cta">{cta_html}</span>\n'
+            f'          </a>'
+        )
+    return "\n".join(cards)
+
+
+def sync_workbench_html(raw_html: str, active_verticals: list[dict], lang: str) -> str:
+    n = len(active_verticals)
+    if lang == "zh":
+        zh_count = ZH_NUM.get(n, str(n))
+        heading = f'<h2 id="ttPlaybooksHeading">{zh_count}大高客单外贸制造赛道：AI 寻源结构化模板与到岸核价实操</h2>'
+    else:
+        heading = f'<h2 id="ttPlaybooksHeading">{n} High-Ticket Manufacturing Playbooks: AI-Sourcing Schema &amp; Landed-Cost Blueprints</h2>'
+
+    updated, h_count = re.subn(
+        r'<h2 id="ttPlaybooksHeading">.*?</h2>',
+        heading,
+        raw_html,
+        count=1,
+    )
+    if h_count != 1:
+        raise ValueError(f"missing #ttPlaybooksHeading in {lang} workbench HTML")
+
+    cards_block = (
+        "<!-- playbooks-grid:start -->\n"
+        + render_workbench_cards(active_verticals, lang)
+        + "\n          <!-- playbooks-grid:end -->"
+    )
+    updated, g_count = re.subn(
+        r"<!-- playbooks-grid:start -->[\s\S]*?<!-- playbooks-grid:end -->",
+        lambda _m: cards_block,
+        updated,
+        count=1,
+    )
+    if g_count != 1:
+        raise ValueError(f"missing playbooks-grid markers in {lang} workbench HTML")
+    return updated
+
+
+def sync_sitemap_xml(raw_xml: str, active_verticals: list[dict], built_dates: dict[str, str]) -> str:
+    lines = ["<!-- playbooks-sitemap:start -->"]
+    for v in active_verticals:
         slug = v["slug"]
-        out[os.path.join(SITE, "tradetwin", f"{slug}.html")] = render_playbook(v, "en", ctx)
-        out[os.path.join(SITE, "zh", "tradetwin", f"{slug}.html")] = render_playbook(v, "zh", ctx)
+        d = built_dates.get(slug, "2026-12-01")
+        lines.append(
+            f"  <url><loc>{CANONICAL_ORIGIN}/tradetwin/{slug}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
+        )
+    for v in active_verticals:
+        slug = v["slug"]
+        d = built_dates.get(slug, "2026-12-01")
+        lines.append(
+            f"  <url><loc>{CANONICAL_ORIGIN}/zh/tradetwin/{slug}</loc><lastmod>{d}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
+        )
+    lines.append("  <!-- playbooks-sitemap:end -->")
+    block = "\n".join(lines)
+    updated, count = re.subn(
+        r"<!-- playbooks-sitemap:start -->[\s\S]*?<!-- playbooks-sitemap:end -->",
+        lambda _m: block,
+        raw_xml,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("missing playbooks-sitemap markers in sitemap.xml")
+    return updated
+
+
+def expected_outputs(
+    duty: dict,
+    ladder: dict,
+    recalls: dict,
+    queue_doc: dict | None = None,
+) -> dict[str, str]:
+    ctx = extract_official_context(duty, ladder, recalls)
+    active_verticals, built_dates = load_active_verticals(queue_doc)
+    out: dict[str, str] = {}
+    for v in active_verticals:
+        slug = v["slug"]
+        out[os.path.join(SITE, "tradetwin", f"{slug}.html")] = render_playbook(v, "en", ctx, active_verticals)
+        out[os.path.join(SITE, "zh", "tradetwin", f"{slug}.html")] = render_playbook(v, "zh", ctx, active_verticals)
     return out
 
 
@@ -872,8 +1415,12 @@ def selftest() -> None:
     }
     fixture_ladder = {"generated": "2026-11-29", "headings": 77, "additional_rates_seen_pct": [7.5, 10, 15, 25, 50, 100]}
     fixture_recalls = {"generated": "2026-11-29", "window_days": 365, "picks": {"a": {"n": 2}, "b": {"n": 1}}}
-    pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls)
-    assert len(pages) == 10, f"expected 10 pages, got {len(pages)}"
+    all_eight_queue = {
+        "updated": "2026-12-01",
+        "items": [{"slug": f"tradetwin/{v['slug']}", "status": "built", "built_at": "2026-12-01"} for v in VERTICALS],
+    }
+    pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls, all_eight_queue)
+    assert len(pages) == 16, f"expected 16 pages across all 8 curated verticals, got {len(pages)}"
     for path, html_doc in pages.items():
         assert html_doc.count("<h1") == 1, f"{path} must have exactly one <h1>"
         assert 'class="site-header"' in html_doc, f"{path} missing site-header"
@@ -884,7 +1431,12 @@ def selftest() -> None:
         for entity in ld_blocks[1]["mainEntity"]:
             assert esc(entity["name"]) in html_doc, f"FAQ question missing from visible HTML in {path}"
             assert esc(entity["acceptedAnswer"]["text"]) in html_doc, f"FAQ answer missing from visible HTML in {path}"
-    print("gen_tradetwin_playbooks selftest: OK (10 pages verified)")
+    sample_wb = '<h2 id="ttPlaybooksHeading">old</h2>\n<div class="tt-playbook-grid">\n          <!-- playbooks-grid:start -->\n          <!-- playbooks-grid:end -->\n</div>'
+    synced_en = sync_workbench_html(sample_wb, VERTICALS[:7], "en")
+    assert "7 High-Ticket Manufacturing Playbooks" in synced_en
+    synced_zh = sync_workbench_html(sample_wb, VERTICALS[:7], "zh")
+    assert "七大高客单外贸制造赛道" in synced_zh
+    print("gen_tradetwin_playbooks selftest: OK (all 8 verticals / 16 bilingual pages + workbench/sitemap sync verified)")
 
 
 def main(argv: list[str]) -> int:
@@ -894,7 +1446,13 @@ def main(argv: list[str]) -> int:
     duty = json.load(open(DUTY_PATH, encoding="utf-8"))
     ladder = json.load(open(LADDER_PATH, encoding="utf-8"))
     recalls = json.load(open(RECALLS_PATH, encoding="utf-8"))
-    outputs = expected_outputs(duty, ladder, recalls)
+    queue_doc = json.load(open(QUEUE_PATH, encoding="utf-8"))
+    active_verticals, built_dates = load_active_verticals(queue_doc)
+    outputs = expected_outputs(duty, ladder, recalls, queue_doc)
+
+    outputs[EN_WB_PATH] = sync_workbench_html(open(EN_WB_PATH, encoding="utf-8").read(), active_verticals, "en")
+    outputs[ZH_WB_PATH] = sync_workbench_html(open(ZH_WB_PATH, encoding="utf-8").read(), active_verticals, "zh")
+    outputs[SITEMAP_PATH] = sync_sitemap_xml(open(SITEMAP_PATH, encoding="utf-8").read(), active_verticals, built_dates)
 
     if "--check" in argv:
         bad = []
@@ -909,14 +1467,14 @@ def main(argv: list[str]) -> int:
             for msg in bad:
                 print("::error::" + msg)
             return 1
-        print(f"gen_tradetwin_playbooks --check: OK ({len(outputs)} pages in sync)")
+        print(f"gen_tradetwin_playbooks --check: OK ({len(active_verticals) * 2} playbook pages + workbenches + sitemap in sync)")
         return 0
 
     for path, content in outputs.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
-    print(f"gen_tradetwin_playbooks: wrote {len(outputs)} bilingual vertical playbooks")
+    print(f"gen_tradetwin_playbooks: wrote {len(active_verticals) * 2} bilingual vertical playbooks + synced workbenches & sitemap")
     return 0
 
 

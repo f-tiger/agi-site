@@ -15,8 +15,14 @@
 //   ① 零编造:产品自身税率永远不由本服务给出,缺 rate 就报错并指向 hts.usitc.gov;
 //   ② 每条结果带 sources + as_of;
 //   ③ 输出里永远不出现联盟/推荐链接或 ref/tag/utm 参数。
+import {
+  validateScanTarget,
+  analyzeExporterPage,
+  computeGuardrailedLandedCost,
+} from "./tradetwin-audit.js";
+
 const PROTO = ["2025-06-18", "2025-03-26"];
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.2.0";
 const CITE = "SourceRadar (source.agiscorecard.com)";
 const HTS_LOOKUP = "https://hts.usitc.gov/";
 
@@ -121,6 +127,46 @@ const TOOLS = [
         query: { type: "string", description: "Keyword matched against the tracked categories and recall titles" },
         only_hits: { type: "boolean", description: "Only categories with at least one recall; default true when no pick/query given" },
       },
+    },
+  },
+  {
+    name: "audit_supplier_page",
+    description:
+      "Deterministic 6-gate AI-sourcing readiness audit for a B2B manufacturer or exporter product page (public https:// URL or raw HTML): checks OAI-SearchBot/PerplexityBot/Claude-SearchBot robots.txt access vs GPTBot training opt-out, Product + AggregateOffer JSON-LD, semantic HTML engineering tables vs PDF/image traps, plain-text certifications (ISO/UL/DLC/FSC/FDA), MOQ/master-carton CBM completeness, and 2026 tariff freshness (flagging superseded $800 de minimis claims). Zero customer HTML or URLs are stored.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Public https:// manufacturer product page URL (SSRF-guarded)" },
+        html: { type: "string", description: "Optional raw HTML source when auditing offline or behind a WAF" },
+        product: { type: "string", description: "Optional product description for buyer-intent verification prompts" },
+        market: { type: "string", enum: ["US", "EU", "GLOBAL"], description: "Target import market; default US" },
+      },
+    },
+  },
+  {
+    name: "b2b_carton_landed_cost",
+    description:
+      "Calculate B2B master-carton CBM (L×W×H cm / 1,000,000), air volumetric kg (L×W×H / 5,000), chargeable freight, and 2026 US or EU landed unit cost across MOQ guardrail FOB ranges. US math applies HTS base + Section 301 + Section 232 + MPF 0.3464% (with CBP floor disclosed) + ocean HMF 0.125%, and refuses to run if hts_base_rate_pct is omitted (never guesses your duty rate). EU math assesses TARIC duty on CIF and discloses recoverable B2B import VAT separately.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        qty: { type: "number", description: "Order quantity in pieces" },
+        fob_low_usd: { type: "number", description: "Unit FOB low guardrail in USD" },
+        fob_high_usd: { type: "number", description: "Unit FOB high guardrail in USD (defaults to fob_low_usd)" },
+        pcs_per_carton: { type: "number", description: "Units packed per master carton" },
+        carton_l_cm: { type: "number", description: "Master carton length in cm" },
+        carton_w_cm: { type: "number", description: "Master carton width in cm" },
+        carton_h_cm: { type: "number", description: "Master carton height in cm" },
+        carton_gw_kg: { type: "number", description: "Master carton gross weight in kg" },
+        destination: { type: "string", enum: ["US", "EU"], description: "Import destination; default US" },
+        mode: { type: "string", enum: ["ocean_lcl", "air_express", "ocean_fcl20"], description: "Freight mode; default ocean_lcl" },
+        hts_base_rate_pct: { type: "number", description: "Required for US entries: MFN general duty rate in percent (confirm on hts.usitc.gov)" },
+        section_301_pct: { type: "number", description: "US Section 301 addition in percent (0 / 7.5 / 10 / 15 / 25 / 50 / 100); default 0" },
+        section_232_pct: { type: "number", description: "US Section 232 steel/aluminum addition in percent; default 0" },
+        eu_duty_pct: { type: "number", description: "EU TARIC third-country duty rate in percent; default 0" },
+        eu_vat_pct: { type: "number", description: "EU import VAT rate in percent (disclosed separately as recoverable for VAT-registered B2B buyers); default 19" },
+      },
+      required: ["qty", "fob_low_usd", "pcs_per_carton", "carton_l_cm", "carton_w_cm", "carton_h_cm", "carton_gw_kg"],
     },
   },
 ];
@@ -378,6 +424,162 @@ async function runTool(name, args, env, origin) {
       return matched && (!onlyHits || (row.n | 0) > 0);
     });
     return { ...base, count: keys.length, categories: keys.map((k) => ({ pick: k, n: picks[k].n | 0, latest: picks[k].latest, keywords: picks[k].keywords, items: picks[k].items })) };
+  }
+
+  if (name === "audit_supplier_page") {
+    const d = await asset(env, origin, "/duty-stack.json");
+    const htmlIn = String(args.html || "").trim();
+    const urlIn = String(args.url || "").trim();
+    const product = String(args.product || "").trim().slice(0, 120);
+    const market = ["US", "EU", "GLOBAL"].includes(String(args.market || "").toUpperCase())
+      ? String(args.market).toUpperCase()
+      : "US";
+    const ruleSources = (d.rules || []).flatMap((r) => r.sources || []);
+
+    if (!htmlIn && !urlIn) {
+      return {
+        error: "Provide either a public https:// supplier product 'url' or raw 'html' to audit.",
+        as_of: d.updated,
+        sources: ruleSources,
+        workbench: origin + "/tradetwin",
+        cite: CITE,
+      };
+    }
+
+    if (htmlIn) {
+      const rep = analyzeExporterPage({
+        html: htmlIn.slice(0, 260000),
+        robotsFetched: false,
+        productQuery: product,
+        targetMarket: market,
+      });
+      return {
+        ...rep,
+        as_of: d.updated,
+        sources: ruleSources,
+        workbench: origin + "/tradetwin",
+        cite: CITE,
+      };
+    }
+
+    const selfHost = new URL(origin).hostname;
+    const target = validateScanTarget(urlIn, selfHost);
+    if (!target.ok) {
+      return {
+        error: target.message || "Invalid or private URL blocked by SSRF policy.",
+        code: target.code,
+        as_of: d.updated,
+        sources: ruleSources,
+        cite: CITE,
+      };
+    }
+
+    let pageHtml = "";
+    let pageStatus = 0;
+    let wafBlocked = false;
+    let robotsTxt = "";
+    let robotsFetched = false;
+    try {
+      const [pRes, rRes] = await Promise.all([
+        fetch(target.url, {
+          method: "GET",
+          redirect: "manual",
+          signal: AbortSignal.timeout(6000),
+          headers: { "user-agent": "TradeTwinMcpAudit/1.2 (+https://source.agiscorecard.com/mcp)", accept: "text/html,text/plain;q=0.9" },
+        }),
+        fetch(target.origin + "/robots.txt", {
+          method: "GET",
+          redirect: "manual",
+          signal: AbortSignal.timeout(4000),
+          headers: { "user-agent": "TradeTwinMcpAudit/1.2 (+https://source.agiscorecard.com/mcp)", accept: "text/plain" },
+        }).catch(() => null),
+      ]);
+      pageStatus = pRes.status;
+      if ([401, 403, 429, 503].includes(pRes.status)) {
+        wafBlocked = true;
+      } else if (pRes.ok) {
+        pageHtml = (await pRes.text()).slice(0, 260000);
+      } else {
+        return { error: `Supplier URL returned HTTP ${pRes.status}`, as_of: d.updated, sources: ruleSources, cite: CITE };
+      }
+      if (rRes && rRes.ok) {
+        robotsTxt = (await rRes.text()).slice(0, 80000);
+        robotsFetched = true;
+      }
+    } catch {
+      return { error: "Timed out or failed TLS handshake fetching supplier URL; pass raw 'html' instead.", as_of: d.updated, sources: ruleSources, cite: CITE };
+    }
+
+    const rep = analyzeExporterPage({
+      html: pageHtml,
+      robotsTxt,
+      robotsFetched,
+      finalUrl: target.url,
+      status: pageStatus,
+      wafBlocked,
+      productQuery: product,
+      targetMarket: market,
+    });
+    return {
+      ...rep,
+      as_of: d.updated,
+      sources: ruleSources,
+      workbench: origin + "/tradetwin",
+      cite: CITE,
+    };
+  }
+
+  if (name === "b2b_carton_landed_cost") {
+    const d = await asset(env, origin, "/duty-stack.json");
+    const ruleSources = (d.rules || []).flatMap((r) => r.sources || []);
+    const dest = String(args.destination || "US").toUpperCase() === "EU" ? "EU" : "US";
+    if (dest === "US" && (args.hts_base_rate_pct === undefined || args.hts_base_rate_pct === null || args.hts_base_rate_pct === "")) {
+      return {
+        error: "This server never guesses a product's HTS base duty rate — classification belongs to the US importer of record.",
+        how_to_get_it: [
+          "Look up your 8/10-digit heading on " + HTS_LOOKUP,
+          "Or call duty_passport / classification_rulings on this MCP server for official USITC/CBP candidates",
+        ],
+        as_of: d.updated,
+        sources: ruleSources,
+        cite: CITE,
+      };
+    }
+    const fobLo = Number(args.fob_low_usd);
+    const fobHi = args.fob_high_usd !== undefined ? Number(args.fob_high_usd) : fobLo;
+    const calc = computeGuardrailedLandedCost({
+      qty: Number(args.qty),
+      tiers: [{ minQty: 1, fobLow: fobLo, fobHigh: Math.max(fobLo, fobHi) }],
+      pcsPerCarton: Number(args.pcs_per_carton),
+      cartonLcm: Number(args.carton_l_cm),
+      cartonWcm: Number(args.carton_w_cm),
+      cartonHcm: Number(args.carton_h_cm),
+      cartonGwKg: Number(args.carton_gw_kg),
+      mode: String(args.mode || "ocean_lcl"),
+      destination: dest,
+      htsBasePct: dest === "US" ? Number(args.hts_base_rate_pct) : 0,
+      s301Pct: Number(args.section_301_pct || 0),
+      s232Pct: Number(args.section_232_pct || 0),
+      euDutyPct: Number(args.eu_duty_pct || 0),
+      euVatPct: args.eu_vat_pct !== undefined ? Number(args.eu_vat_pct) : 19,
+    });
+    if (!calc.ok) {
+      return {
+        error: calc.message || "Invalid landed-cost inputs.",
+        how_to_get_it: [HTS_LOOKUP],
+        as_of: d.updated,
+        sources: ruleSources,
+        cite: CITE,
+      };
+    }
+    return {
+      ...calc,
+      as_of: d.updated,
+      sources: ruleSources,
+      disclaimer: d.disclaimer,
+      workbench: origin + "/tradetwin",
+      cite: CITE,
+    };
   }
 
   return { error: "unknown tool: " + name, available: TOOLS.map((t) => t.name), cite: CITE };

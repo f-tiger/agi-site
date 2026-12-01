@@ -71,7 +71,9 @@ jobs:
           python3 tools/probe_sources.py || echo "::warning::source probe failed"
           # Opportunity packs (paid product): deterministic, gated at >=10 dossiers; sample.json always public.
           python3 tools/gen_idea_packs.py || echo "::warning::pack generation failed"
-          # TradeTwin bilingual vertical playbooks (synced with duty-stack.json, s301-ladder.json, recalls.json)
+          # Autonomous 24/7 vertical expansion (bounded at <=1 verified_ready vertical/UTC day, analytics-gated)
+          python3 tools/auto_expand_tradetwin.py || echo "::warning::tradetwin auto-expand failed"
+          # TradeTwin bilingual vertical playbooks + workbench/sitemap sync
           python3 tools/gen_tradetwin_playbooks.py || echo "::warning::tradetwin playbooks render failed"
           # TradeTwin deterministic Google Ads Editor CSV + daily Federal Register tariff social drafts (published=false)
           python3 tools/gen_tradetwin_growth_pack.py || echo "::warning::tradetwin growth pack render failed"
@@ -89,13 +91,12 @@ jobs:
                    sites/buysomething/site/passports.json sites/buysomething/site/recalls.json \
                    sites/buysomething/site/s301-ladder.json sites/buysomething/site/landed-cost.html \
                    sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html \
-                   sites/buysomething/site/tradetwin/cnc-enclosures.html sites/buysomething/site/tradetwin/custom-packaging.html sites/buysomething/site/tradetwin/electronics-assemblies.html \
-                   sites/buysomething/site/tradetwin/led-industrial-lighting.html sites/buysomething/site/tradetwin/injection-molding-silicone.html \
-                   sites/buysomething/site/zh/tradetwin/cnc-enclosures.html sites/buysomething/site/zh/tradetwin/custom-packaging.html sites/buysomething/site/zh/tradetwin/electronics-assemblies.html \
-                   sites/buysomething/site/zh/tradetwin/led-industrial-lighting.html sites/buysomething/site/zh/tradetwin/injection-molding-silicone.html \
+                   sites/buysomething/data/expansion-queue.json sites/buysomething/site/tradetwin.html sites/buysomething/site/zh/tradetwin.html sites/buysomething/site/sitemap.xml \
                    sites/buysomething/data/growth-pack/google-ads-editor-import.csv sites/buysomething/data/growth-pack/tariff-social-drafts.json sites/buysomething/data/growth-pack/tariff-social-drafts.md; do
             git add "$f" 2>/dev/null || true
           done
+          git add sites/buysomething/site/tradetwin/*.html 2>/dev/null || true
+          git add sites/buysomething/site/zh/tradetwin/*.html 2>/dev/null || true
           git add sites/buysomething/site/packs/*-W*.json 2>/dev/null || true
           git diff --cached --quiet || { git commit -m "chore(buysomething): daily trends + reader-popularity refresh $(date -u +%F)"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Pin committed daily data before the build
@@ -115,8 +116,10 @@ jobs:
                    site/delivery/tradetwin-pack.html \
                    site/tradetwin/cnc-enclosures.html site/tradetwin/custom-packaging.html site/tradetwin/electronics-assemblies.html \
                    site/tradetwin/led-industrial-lighting.html site/tradetwin/injection-molding-silicone.html \
+                   site/tradetwin/solar-energy-hardware.html site/tradetwin/casters-material-handling.html \
                    site/zh/tradetwin/cnc-enclosures.html site/zh/tradetwin/custom-packaging.html site/zh/tradetwin/electronics-assemblies.html \
                    site/zh/tradetwin/led-industrial-lighting.html site/zh/tradetwin/injection-molding-silicone.html \
+                   site/zh/tradetwin/solar-energy-hardware.html site/zh/tradetwin/casters-material-handling.html \
                    data/growth-pack/google-ads-editor-import.csv data/growth-pack/tariff-social-drafts.json data/growth-pack/tariff-social-drafts.md \
                    data/expansion-queue.json \
                    site/embed/tradetwin-widget.js tradetwin-audit.js \
@@ -147,11 +150,13 @@ jobs:
           python3 tools/fetch_rule_changes.py --selftest
           python3 tools/gen_rule_changes_page.py --selftest
           python3 tools/gen_rule_changes_page.py --check
+          python3 tools/auto_expand_tradetwin.py --selftest
           python3 tools/gen_tradetwin_playbooks.py --selftest
           python3 tools/gen_tradetwin_playbooks.py --check
           python3 tools/gen_tradetwin_growth_pack.py --selftest
           python3 tools/gen_tradetwin_growth_pack.py --check
           node tools/activate_tradetwin_checkout.mjs --selftest
+          node tools/sync_tradetwin_web3.mjs --selftest
           node tools/test_mcp.mjs
           node tools/test_tradetwin.mjs
           echo "gate ok"
@@ -193,6 +198,17 @@ jobs:
           wranglerVersion: "4"
           workingDirectory: sites/buysomething
           command: deploy
+
+      - name: Configure TradeTwin BSC USDT live checkout secrets
+        if: github.ref == 'refs/heads/main' && env.OUTCOME_READONLY_RELEASE != 'true'
+        working-directory: ${{ github.workspace }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADS_WALLET: ${{ secrets.ADS_WALLET }}
+          ADS_WATCH_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
+        run: node sites/buysomething/tools/sync_tradetwin_web3.mjs configure
+
       # Post-deploy self-check (2026-09-04): asserts the shape of a working deploy —
       # routing, sitemap/robots/llms discovery files, the IndexNow key, JSON feeds
       # and a real 404. One deliberate POST to /e with label "__ci" (beacon truth test); never /subscribe.
@@ -210,7 +226,7 @@ jobs:
           UA='buysomething-deploy-selfcheck-bot (+ci; classified as bot by design)'
           fail=0
           # 1) 200 + zero redirects
-          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /tradetwin /zh/tradetwin /tradetwin/cnc-enclosures /tradetwin/custom-packaging /tradetwin/electronics-assemblies /tradetwin/led-industrial-lighting /tradetwin/injection-molding-silicone /zh/tradetwin/cnc-enclosures /zh/tradetwin/led-industrial-lighting /zh/tradetwin/injection-molding-silicone /styles.css /app.js /data.js /tradetwin.css /tradetwin.js /embed/tradetwin-widget.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
+          for p in / /landed-cost /is-alibaba-legit /sourcing-margins /mcp /import-rule-changes /tradetwin /zh/tradetwin /tradetwin/cnc-enclosures /tradetwin/custom-packaging /tradetwin/electronics-assemblies /tradetwin/led-industrial-lighting /tradetwin/injection-molding-silicone /tradetwin/solar-energy-hardware /tradetwin/casters-material-handling /zh/tradetwin/cnc-enclosures /zh/tradetwin/led-industrial-lighting /zh/tradetwin/injection-molding-silicone /zh/tradetwin/solar-energy-hardware /zh/tradetwin/casters-material-handling /styles.css /app.js /data.js /tradetwin.css /tradetwin.js /embed/tradetwin-widget.js /duty-stack.json /s301-ladder.json /import-rule-changes.json; do
             ok=0; code=000; redirs=0
             for try in 1 2 3 4 5; do
               res=$(curl -s -o /dev/null -w '%{http_code} %{num_redirects}' -L --max-redirs 5 \
@@ -239,15 +255,17 @@ jobs:
             if [ "$ok" = "1" ]; then echo "OK    $p body contains: $*"
             else echo "::error::$p -> HTTP $code or body missing one of: $*"; fail=1; fi
           }
-          check_body /sitemap.xml '<loc>' '/sourcing-margins' '/tradetwin' '/zh/tradetwin' '/tradetwin/cnc-enclosures' '/tradetwin/led-industrial-lighting' '/tradetwin/injection-molding-silicone'
+          check_body /sitemap.xml '<loc>' '/sourcing-margins' '/tradetwin' '/zh/tradetwin' '/tradetwin/cnc-enclosures' '/tradetwin/solar-energy-hardware' '/tradetwin/casters-material-handling'
           check_body /robots.txt 'Sitemap:'
-          check_body /llms.txt 'sourcing-margins' 'tradetwin' 'cnc-enclosures' 'led-industrial-lighting' 'injection-molding-silicone'
+          check_body /llms.txt 'sourcing-margins' 'tradetwin' 'cnc-enclosures' 'solar-energy-hardware' 'casters-material-handling'
           check_body / 'SourceRadar'
-          check_body /tradetwin 'TradeTwin AI' 'llms.txt' 'ttAutoExtractUrl'
-          check_body /zh/tradetwin 'TradeTwin' 'llms.txt' 'ttAutoExtractUrl'
+          check_body /tradetwin 'TradeTwin AI' 'llms.txt' 'ttAutoExtractUrl' 'ttWeb3Drawer'
+          check_body /zh/tradetwin 'TradeTwin' 'llms.txt' 'ttAutoExtractUrl' 'ttWeb3Drawer'
           check_body /tradetwin/cnc-enclosures '6061-T6'
           check_body /tradetwin/led-industrial-lighting 'DLC 5.1'
           check_body /tradetwin/injection-molding-silicone '177.2600'
+          check_body /tradetwin/solar-energy-hardware 'UL 2703'
+          check_body /tradetwin/casters-material-handling 'ANSI ICWM'
           check_body /embed/tradetwin-widget.js 'TradeTwinWidget'
           check_body /16507d8e1997c4be371f5fbaf7ac1985.txt ''
           tt_scan=$(curl -s -X POST -A "$UA" -H 'content-type: application/json' \

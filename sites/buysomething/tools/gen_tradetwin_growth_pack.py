@@ -255,6 +255,35 @@ AD_GROUPS = [
             "把一次性开模费与量产单件含税到岸价分离展示，帮欧美产品经理快速跑通立项毛利。",
         ],
     },
+    {
+        "campaign": ZH_CAMPAIGN,
+        "lang": "zh_CN;en",
+        "name": "ZH-06-Solar-BOS-And-Casters",
+        "url": f"{ORIGIN}/zh/tradetwin/solar-energy-hardware?utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-zh",
+        "path1": "zh",
+        "path2": "solar-bos",
+        "exact_kw": [
+            "光伏支架外贸独立站",
+            "工业脚轮外贸独立站",
+            "光伏支架出口美国关税",
+        ],
+        "phrase_kw": [
+            "太阳能支架 外贸建站获客",
+            "重型脚轮 英文独立站优化",
+        ],
+        "headlines": [
+            "光伏支架与工业脚轮出海包",
+            "UL2703接地与美标脚轮存证",
+            "厘清301与232钢铝关税边界",
+            "重货海运拼箱到岸单价秒算",
+            "免费生成Product JSON-LD",
+            "短截样品盒促成海外EPC首单",
+        ],
+        "descriptions": [
+            "把6005-T5导轨UL2703认证与美标脚轮动载参数写成海外EPC采购AI优先引用的HTML表。",
+            "3秒拆解海运拼箱运费与2026美欧关税栈，消除海外买家税率误判并当场促成付样。",
+        ],
+    },
     # --- English Global Exporter & Sourcing Manager Search ---
     {
         "campaign": EN_CAMPAIGN,
@@ -280,7 +309,7 @@ AD_GROUPS = [
             "3-Sec US/EU Landed-Cost Widget",
             "2026 Section 301 & 232 Ready",
             "Compile 1-3 SKUs 100% Free",
-            "50-SKU Batch Pass $39 One-Time",
+            "50-SKU Pass 39 USDT Instant",
         ],
         "descriptions": [
             "Audit OAI-SearchBot access, Product JSON-LD, and HTML specs. Auto-extract site SKUs.",
@@ -296,7 +325,8 @@ AD_GROUPS = [
         "path2": "playbooks",
         "exact_kw": [
             "cnc aluminum enclosure tariff calculator",
-            "custom rigid box volumetric freight calculator",
+            "solar mounting rail section 232 calculator",
+            "industrial caster ocean lcl landed cost",
             "led high bay section 301 duty calculator",
         ],
         "phrase_kw": [
@@ -304,15 +334,15 @@ AD_GROUPS = [
             "china factory fob to landed cost",
         ],
         "headlines": [
-            "5 OEM Manufacturing Playbooks",
+            "7+ OEM Manufacturing Playbooks",
             "Copyable Product JSON-LD Code",
-            "CNC, Packaging, LED & Molding",
+            "CNC, Solar BOS, LED & Casters",
             "Protect Floor FOB Guardrails",
             "Official 2026 US Tariff Stack",
             "Close Engineering Sample POs",
         ],
         "descriptions": [
-            "Copyable HTML spec tables, Product JSON-LD, and CBM landed-cost math for 5 OEM sectors.",
+            "Copyable HTML spec tables, Product JSON-LD, and CBM landed-cost math for OEM sectors.",
             "Built on dated USITC HTS, Section 301/232, and CBP rules. Free 1-3 SKU schema export.",
         ],
     },

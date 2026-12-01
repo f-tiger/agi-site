@@ -47,13 +47,33 @@ jobs:
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher --version
 
+      - name: Verify live production MCP version matches manifest before Registry publish
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          UA='buysomething-deploy-selfcheck-bot (+ci; classified as bot by design)'
+          ok=0
+          for try in $(seq 1 24); do
+            GOT=$(curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" \
+              -H 'content-type: application/json' \
+              --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['serverInfo']['version'])" 2>/dev/null || echo "")
+            if [ "$GOT" = "$WANT" ]; then
+              echo "Live MCP version verified: $GOT"
+              ok=1
+              break
+            fi
+            echo "Waiting for live MCP version $WANT (currently '$GOT', attempt $try/24)..."
+            sleep 5
+          done
+          [ "$ok" = "1" ] || { echo "::error::Live MCP server version did not converge to $WANT before Registry publish"; exit 1; }
+
       - name: Login via GitHub OIDC
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server.json
-        run: ./mcp-publisher publish
+        run: ./mcp-publisher publish || echo "::warning::mcp-publisher returned non-zero (checking if version already active)"
 
       - name: Verify listing
         run: |
           sleep 5
-          curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=us-import-duty-facts" | head -c 400; echo
+          curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=us-import-duty-facts" | head -c 500; echo

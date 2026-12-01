@@ -28,9 +28,21 @@
       autoExtractUrlErr: "Enter a public https:// factory domain or sitemap URL above.",
       autoExtractedMsg: "Auto-discovered & compiled {n} product page(s) from website into CSV + /llms.txt.",
       checkoutLiveLabel: "Live Self-Serve Checkout Active: 1–3 SKUs free · Unlock 4–50 SKUs per CSV for $39 one-time.",
+      checkoutWeb3LiveLabel: "Live Self-Serve Checkout Active: 1–3 SKUs free · Instant 39 USDT (BEP-20) on-chain pass unlocks up to 50 SKUs/batch.",
       checkoutClosedLabel: "Honest checkout status: 1–3 SKUs/batch are 100% free right now. The $39 one-time 50-SKU Batch Pass awaits payment-link activation (zero charge today).",
       unlockBtnLabel: "Unlock 50-SKU Batch Pass ($39 One-Time)",
-      pilotStored: "Recorded in pilot queue (zero charge — payment rails not yet enabled). We notify only when Pro Cloud / 50-SKU checkout opens.",
+      unlockWeb3BtnLabel: "Unlock 50-SKU Pass (39 USDT Instant)",
+      passNoteWeb3Live: "Live self-serve rail: BNB Smart Chain BEP-20 USDT (Chain ID 56) with finalized-block verification & instant stateless token delivery. 1–3 SKU batches remain 100% free.",
+      passNoteClosed: "Honest checkout status: 1–3 SKU batches are free today and zero charges can occur while self-serve rails are offline.",
+      web3ConsentErr: "Tick the confirmation box first (exact 6-decimal BEP-20 USDT on BNB Smart Chain, Chain ID 56).",
+      web3Quoting: "Reserving unique 6-decimal USDT quote...",
+      web3QuoteBtn: "Generate Exact 39.00xxxx USDT Order",
+      web3Verifying: "Verifying finalized BSC block...",
+      web3VerifyBtn: "Verify & Claim Token",
+      web3TxErr: "Paste a valid 66-character 0x... BSC transaction hash.",
+      web3PendingFinality: "Tx found in block {txb} (finalized head: {fin}). Wait ~15s and click Verify again.",
+      web3QuoteReady: "Order #{id} reserved: send exact BEP-20 USDT amount before window expiry, then paste TxHash.",
+      pilotStored: "Recorded in Pro Cloud waitlist (zero charge). Need 4–50 SKUs today? Use the live 50-SKU Batch Pass on the left.",
       pilotErr: "Enter a valid corporate email address.",
     },
     zh: {
@@ -54,9 +66,21 @@
       autoExtractUrlErr: "请输入公开 https:// 工厂独立站域名或 sitemap 网址。",
       autoExtractedMsg: "已从网站自动抓取 {n} 款产品填入表格，并同步生成 /llms.txt 与 ItemList JSON-LD。",
       checkoutLiveLabel: "自助收款已就绪：每次 1–3 款 SKU 永久免费 · 单次 $39 买断解锁 50 款 SKU 批量编译。",
-      checkoutClosedLabel: "收款状态如实披露：每次 1–3 款 SKU 批量编译当前 100% 免费可用；50 款 SKU 批量通行证（$39 买断）待收款链接激活（当前零扣费）。",
+      checkoutWeb3LiveLabel: "自助收款已开通：每次 1–3 款 SKU 永久免费 · 39 USDT (BEP-20) 链上自动核验当场签发 50-SKU 通行证。",
+      checkoutClosedLabel: "收款状态如实披露：每次 1–3 款 SKU 批量编译当前 100% 免费可用；50 款 SKU 批量通行证待激活（当前零扣费）。",
       unlockBtnLabel: "解锁 50-SKU 批量编译通行证 ($39 买断)",
-      pilotStored: "已登记至通知队列（当前 0 扣费，收款通道尚未开启）。仅在 50-SKU 批量包或 Pro 云托管开放时发送一封通知。",
+      unlockWeb3BtnLabel: "立即解锁 50-SKU 通行证 (39 USDT 秒发码)",
+      passNoteWeb3Live: "实时收款状态：BNB Smart Chain (BEP-20 USDT, Chain ID 56) 链上终局核验通道已在线开启，付款确认后当场签发 tt_w3_... 通行证；1–3 款批量编译永久免费。",
+      passNoteClosed: "收款状态如实披露：当前收款通道处于安全关闭状态，每次 1–3 款 SKU 免费可用，零扣费。",
+      web3ConsentErr: "请先勾选确认框（确认使用 BNB Smart Chain BEP-20 网络转入精确到 6 位小数的 USDT）。",
+      web3Quoting: "正在锁链生成专属 6 位小数订单...",
+      web3QuoteBtn: "生成专属 39.00xxxx USDT 订单",
+      web3Verifying: "正在核验 BSC 终局区块...",
+      web3VerifyBtn: "链上核验并领码",
+      web3TxErr: "请粘贴 0x 开头的 66 位 BSC 交易哈希（TxHash）。",
+      web3PendingFinality: "已检测到交易所在区块 {txb}（当前终局区块 {fin}），请等待约 15 秒后再点一次核验。",
+      web3QuoteReady: "订单 #{id} 已锁定：请在有效期内转入精确金额后粘贴 TxHash 领码。",
+      pilotStored: "已登记至 Pro 云托管内测队列（零扣费）。若需立即编译 4–50 款 SKU，可直接使用左侧 50-SKU 通行证。",
       pilotErr: "请输入有效的企业或工作邮箱。",
     },
   }[isZh ? "zh" : "en"];
@@ -913,6 +937,149 @@
 
     renderBatchOutput();
 
+    // Restore previously verified pass token from local browser storage (never transmitted unless compiling 4-50 SKUs)
+    try {
+      var savedPass = localStorage.getItem("tradetwin_pass_token");
+      var batchTokenEl = $("ttBatchToken");
+      if (savedPass && batchTokenEl && !batchTokenEl.value) {
+        batchTokenEl.value = savedPass;
+      }
+    } catch (e) {}
+
+    var activeWeb3OrderId = null;
+
+    function openWeb3Drawer(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var drawer = $("ttWeb3Drawer");
+      if (drawer) drawer.hidden = false;
+      var card = $("ttPricePassCard");
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      emitBusiness("tradetwin_checkout_open");
+    }
+
+    // Wire BEP-20 USDT quote & verify actions
+    var web3QuoteBtn = $("ttWeb3QuoteBtn");
+    if (web3QuoteBtn) {
+      web3QuoteBtn.addEventListener("click", async function () {
+        var acceptEl = $("ttWeb3AcceptTerms");
+        var msgEl = $("ttWeb3Msg");
+        var detailsEl = $("ttWeb3QuoteDetails");
+        if (!acceptEl || !acceptEl.checked) {
+          if (msgEl) { msgEl.style.color = "var(--red)"; msgEl.textContent = I18N.web3ConsentErr; msgEl.hidden = false; }
+          return;
+        }
+        web3QuoteBtn.disabled = true;
+        web3QuoteBtn.textContent = I18N.web3Quoting;
+        if (msgEl) msgEl.hidden = true;
+        try {
+          var r = await fetch("/api/tradetwin/web3/quote", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ accept_terms: true }),
+          });
+          var data = await r.json();
+          if (!r.ok || !data || !data.ok || !data.order) {
+            if (msgEl) {
+              msgEl.style.color = "var(--red)";
+              msgEl.textContent = (data && (data.message || data.detail || data.code || data.error)) || "Quote unavailable";
+              msgEl.hidden = false;
+            }
+          } else {
+            var ord = data.order;
+            activeWeb3OrderId = ord.id;
+            var amtEl = $("ttWeb3Amount");
+            var addrEl = $("ttWeb3Address");
+            var expEl = $("ttWeb3Expires");
+            if (amtEl) amtEl.textContent = ord.amount + " USDT";
+            if (addrEl) addrEl.textContent = ord.address;
+            if (expEl && ord.expires_at) expEl.textContent = new Date(ord.expires_at).toLocaleTimeString();
+            if (detailsEl) detailsEl.hidden = false;
+            if (msgEl) {
+              msgEl.style.color = "var(--gold)";
+              msgEl.textContent = I18N.web3QuoteReady.replace("{id}", String(ord.id).slice(0, 11));
+              msgEl.hidden = false;
+            }
+            emitBusiness("tradetwin_checkout_quote");
+          }
+        } catch (err) {
+          if (msgEl) { msgEl.style.color = "var(--red)"; msgEl.textContent = String(err.message || err); msgEl.hidden = false; }
+        } finally {
+          web3QuoteBtn.disabled = false;
+          web3QuoteBtn.textContent = I18N.web3QuoteBtn;
+        }
+      });
+    }
+
+    var copyAmtBtn = $("ttCopyWeb3Amount");
+    if (copyAmtBtn) {
+      copyAmtBtn.addEventListener("click", function () {
+        var raw = (($("ttWeb3Amount") && $("ttWeb3Amount").textContent) || "").replace(/\s*USDT$/i, "").trim();
+        if (raw && navigator.clipboard) navigator.clipboard.writeText(raw);
+        var orig = copyAmtBtn.textContent;
+        copyAmtBtn.textContent = I18N.copied;
+        setTimeout(function () { copyAmtBtn.textContent = orig; }, 1600);
+      });
+    }
+
+    var copyAddrBtn = $("ttCopyWeb3Addr");
+    if (copyAddrBtn) {
+      copyAddrBtn.addEventListener("click", function () {
+        var raw = (($("ttWeb3Address") && $("ttWeb3Address").textContent) || "").trim();
+        if (raw && navigator.clipboard) navigator.clipboard.writeText(raw);
+        var orig = copyAddrBtn.textContent;
+        copyAddrBtn.textContent = I18N.copied;
+        setTimeout(function () { copyAddrBtn.textContent = orig; }, 1600);
+      });
+    }
+
+    var web3VerifyBtn = $("ttWeb3VerifyBtn");
+    if (web3VerifyBtn) {
+      web3VerifyBtn.addEventListener("click", async function () {
+        var txInput = $("ttWeb3TxInput");
+        var msgEl = $("ttWeb3Msg");
+        var readyBox = $("ttWeb3TokenReady");
+        var tx = txInput ? txInput.value.trim() : "";
+        if (!/^0x[0-9a-fA-F]{64}$/.test(tx) || !activeWeb3OrderId) {
+          if (msgEl) { msgEl.style.color = "var(--red)"; msgEl.textContent = I18N.web3TxErr; msgEl.hidden = false; }
+          return;
+        }
+        web3VerifyBtn.disabled = true;
+        web3VerifyBtn.textContent = I18N.web3Verifying;
+        try {
+          var r = await fetch("/api/tradetwin/web3/verify", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ order_id: activeWeb3OrderId, tx: tx }),
+          });
+          var data = await r.json();
+          if (data && (data.state === "confirming" || data.state === "pending_finality")) {
+            if (msgEl) {
+              msgEl.style.color = "var(--gold)";
+              msgEl.textContent = data.message || I18N.web3PendingFinality.replace("{txb}", "?").replace("{fin}", "?");
+              msgEl.hidden = false;
+            }
+          } else if (r.ok && data && data.ok && data.state === "paid" && data.token) {
+            try { localStorage.setItem("tradetwin_pass_token", data.token); } catch (e) {}
+            if ($("ttBatchToken")) $("ttBatchToken").value = data.token;
+            if ($("ttBatchUnlockBox")) $("ttBatchUnlockBox").hidden = true;
+            if ($("ttWeb3IssuedToken")) $("ttWeb3IssuedToken").textContent = data.token;
+            if (readyBox) readyBox.hidden = false;
+            if (msgEl) msgEl.hidden = true;
+            emitBusiness("tradetwin_checkout_verified");
+          } else if (msgEl) {
+            msgEl.style.color = "var(--red)";
+            msgEl.textContent = (data && (data.message || data.detail || data.code || data.error)) || "Verification failed";
+            msgEl.hidden = false;
+          }
+        } catch (err) {
+          if (msgEl) { msgEl.style.color = "var(--red)"; msgEl.textContent = String(err.message || err); msgEl.hidden = false; }
+        } finally {
+          web3VerifyBtn.disabled = false;
+          web3VerifyBtn.textContent = I18N.web3VerifyBtn;
+        }
+      });
+    }
+
     // Sync live / fail-closed checkout status from Worker
     if ($("ttBatchStatusText") || $("ttPassCheckoutWrap")) {
       fetch("/api/tradetwin/status", { cache: "no-store" })
@@ -925,39 +1092,83 @@
           var unlockCheckoutBtn = $("ttUnlockCheckoutBtn");
           var passWrap = $("ttPassCheckoutWrap");
           var passFlag = $("ttPassFlag");
+          var passNote = $("ttPassNote");
+          var hasWeb3 = Boolean(st.rails && st.rails.web3_bsc_usdt);
+          var hasCard = Boolean((st.rails && st.rails.card_checkout) || st.payment_link);
 
-          if (st.configured && st.payment_link) {
+          if (st.configured && (hasWeb3 || hasCard)) {
             var priceUsd = ((Number(st.price_cents) || 3900) / 100).toFixed(0);
-            if (statusText) statusText.textContent = I18N.checkoutLiveLabel.replace("$39", "$" + priceUsd);
-            if (statusCta) {
-              statusCta.href = st.payment_link;
-              statusCta.target = "_blank";
-              statusCta.rel = "noopener";
-              statusCta.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
-              statusCta.hidden = false;
-              statusCta.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+            if (statusText) {
+              statusText.textContent = hasWeb3
+                ? I18N.checkoutWeb3LiveLabel
+                : I18N.checkoutLiveLabel.replace("$39", "$" + priceUsd);
             }
-            if (unlockCheckoutBtn) {
-              unlockCheckoutBtn.href = st.payment_link;
-              unlockCheckoutBtn.target = "_blank";
-              unlockCheckoutBtn.rel = "noopener";
-              unlockCheckoutBtn.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
-              unlockCheckoutBtn.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+            if (passFlag) {
+              passFlag.textContent = hasWeb3
+                ? (isZh ? "链上即买即用 · 39 USDT 自动发码" : "Live Instant Pass · 39 USDT (BEP-20)")
+                : (isZh ? "即买即用 · 自动发码" : "Instant Self-Serve Pass");
             }
-            if (passFlag) passFlag.textContent = isZh ? "即买即用 · 自动发码" : "Instant Self-Serve Pass";
-            if (passWrap) {
-              passWrap.innerHTML = "";
-              var linkEl = document.createElement("a");
-              linkEl.className = "tt-btn tt-btn-primary tt-btn-sm";
-              linkEl.href = st.payment_link;
-              linkEl.target = "_blank";
-              linkEl.rel = "noopener";
-              linkEl.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
-              linkEl.addEventListener("click", function () { emitBusiness("tradetwin_checkout_open"); });
-              passWrap.appendChild(linkEl);
+            if (passNote) {
+              passNote.textContent = hasWeb3 ? I18N.passNoteWeb3Live : passNote.textContent;
+            }
+            if (passWrap) passWrap.innerHTML = "";
+
+            if (hasWeb3) {
+              var drawer = $("ttWeb3Drawer");
+              if (drawer) drawer.hidden = false;
+              if (statusCta) {
+                statusCta.href = "#ttPricePassCard";
+                statusCta.removeAttribute("target");
+                statusCta.textContent = I18N.unlockWeb3BtnLabel;
+                statusCta.hidden = false;
+                statusCta.onclick = openWeb3Drawer;
+              }
+              if (unlockCheckoutBtn) {
+                unlockCheckoutBtn.href = "#ttPricePassCard";
+                unlockCheckoutBtn.removeAttribute("target");
+                unlockCheckoutBtn.textContent = I18N.unlockWeb3BtnLabel;
+                unlockCheckoutBtn.onclick = openWeb3Drawer;
+              }
+              if (passWrap) {
+                var w3Btn = document.createElement("button");
+                w3Btn.type = "button";
+                w3Btn.className = "tt-btn tt-btn-primary tt-btn-sm";
+                w3Btn.textContent = I18N.unlockWeb3BtnLabel;
+                w3Btn.addEventListener("click", openWeb3Drawer);
+                passWrap.appendChild(w3Btn);
+              }
+            }
+
+            if (hasCard && st.payment_link) {
+              if (!hasWeb3 && statusCta) {
+                statusCta.href = st.payment_link;
+                statusCta.target = "_blank";
+                statusCta.rel = "noopener";
+                statusCta.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+                statusCta.hidden = false;
+                statusCta.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+              }
+              if (!hasWeb3 && unlockCheckoutBtn) {
+                unlockCheckoutBtn.href = st.payment_link;
+                unlockCheckoutBtn.target = "_blank";
+                unlockCheckoutBtn.rel = "noopener";
+                unlockCheckoutBtn.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+                unlockCheckoutBtn.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
+              }
+              if (passWrap) {
+                var linkEl = document.createElement("a");
+                linkEl.className = hasWeb3 ? "tt-btn tt-btn-secondary tt-btn-sm" : "tt-btn tt-btn-primary tt-btn-sm";
+                linkEl.href = st.payment_link;
+                linkEl.target = "_blank";
+                linkEl.rel = "noopener";
+                linkEl.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
+                linkEl.addEventListener("click", function () { emitBusiness("tradetwin_checkout_open"); });
+                passWrap.appendChild(linkEl);
+              }
             }
           } else {
             if (statusText) statusText.textContent = I18N.checkoutClosedLabel;
+            if (passNote) passNote.textContent = I18N.passNoteClosed;
           }
         })
         .catch(function () {});
