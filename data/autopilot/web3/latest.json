@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-01T06:48:29.031Z",
+  "asOf": "2026-12-01T09:34:44.461Z",
   "ok": true,
   "checks": [
     {
@@ -23,7 +23,7 @@
       "ok": true
     },
     {
-      "name": "reconcile.agiscorecard.com",
+      "name": "route.agiscorecard.com",
       "ok": true
     },
     {
@@ -31,11 +31,11 @@
       "ok": true
     },
     {
-      "name": "route.agiscorecard.com",
+      "name": "calls.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "incentives.agiscorecard.com",
+      "name": "reconcile.agiscorecard.com",
       "ok": true
     },
     {
@@ -43,11 +43,11 @@
       "ok": true
     },
     {
-      "name": "proof.agiscorecard.com",
+      "name": "incentives.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "calls.agiscorecard.com",
+      "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T06:48:29.786Z",
+      "retrievedAt": "2026-12-01T09:34:44.926Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 60397.55,
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "price": 61198.7,
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1694.92214475,
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "price": 1711.2070244999998,
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.9997438767,
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
-          "deviationBps": -2.561233000000218
+          "price": 0.9997940054999999,
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
+          "deviationBps": -2.0599450000013952
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99880027,
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
-          "deviationBps": -11.997299999999544
+          "price": 0.9989,
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
+          "deviationBps": -10.999999999999899
         }
       ],
       "source": {
@@ -110,70 +110,25 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T06:48:29.558Z",
+      "retrievedAt": "2026-12-01T09:34:44.762Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-01T06:48:29.272Z"
+          "checkedAt": "2026-12-01T09:34:44.707Z"
         },
         {
           "id": "x402",
-          "status": "ok",
-          "checkedAt": "2026-12-01T06:48:29.272Z"
+          "status": "unavailable",
+          "checkedAt": "2026-12-01T09:34:44.762Z"
         },
         {
           "id": "ezkl",
-          "status": "ok",
-          "checkedAt": "2026-12-01T06:48:29.272Z"
+          "status": "unavailable",
+          "checkedAt": "2026-12-01T09:34:44.762Z"
         }
       ],
       "items": [
-        {
-          "title": "Update docs/core-concepts/network-and-token-support.mdx (#4537)",
-          "url": "https://github.com/x402-foundation/x402/commit/32272f2cd581fbc973213be1840ea34088c6fcc0",
-          "publishedAt": "2026-11-30T19:51:44.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "feat(evm): add Avalanche Fuji USDC as default asset (#4527)",
-          "url": "https://github.com/x402-foundation/x402/commit/8b08d997bf845161cfc224e049739be3f87ac64a",
-          "publishedAt": "2026-11-30T19:49:54.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "chore(go): fold settlement-failure header tests into middleware suites (#4533)",
-          "url": "https://github.com/x402-foundation/x402/commit/315864c8cd84fe6a717b8ad062a941843a1c328a",
-          "publishedAt": "2026-11-30T13:46:22.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "fix(examples): fix Python MCP client example imports (#4506)",
-          "url": "https://github.com/x402-foundation/x402/commit/4ca731b487f9b78888baddbaf6a0fa949021ba74",
-          "publishedAt": "2026-11-29T08:56:31.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "Update docs/extensions/sign-in-with-x.mdx (#4505)",
-          "url": "https://github.com/x402-foundation/x402/commit/0916131ace0c5e12472d09cfc166d35a2ba40a68",
-          "publishedAt": "2026-11-28T10:21:36.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
         {
           "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
           "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
@@ -223,134 +178,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T06:48:30.382Z",
+      "retrievedAt": "2026-12-01T09:34:45.166Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": 0.567464125717998,
-            "from": "2026-11-30T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 2.8391006817143127,
+            "from": "2026-11-30T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": -0.2551259471267775,
-            "from": "2026-11-24T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 1.659167189235622,
+            "from": "2026-11-24T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": 1.3359935224207753,
-            "from": "2026-11-30T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 3.261113298356766,
+            "from": "2026-11-30T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": -0.5267055724192282,
-            "from": "2026-11-24T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 1.1773764652148522,
+            "from": "2026-11-24T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": 0.01730426399424445,
-            "from": "2026-11-30T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 0.017854980981790725,
+            "from": "2026-11-30T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": 0.016625136160541842,
-            "from": "2026-11-24T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 0.016336429564689503,
+            "from": "2026-11-24T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": -0.052130846125097996,
-            "from": "2026-11-30T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": -0.03453657208207783,
+            "from": "2026-11-30T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": -0.031370566575950054,
-            "from": "2026-11-24T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": -0.023219702550147936,
+            "from": "2026-11-24T09:00:00.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:35.000Z",
           "day": {
-            "percent": -0.4244287398729618,
-            "from": "2026-11-30T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 1.6431210782320793,
+            "from": "2026-11-30T09:00:00.000Z",
+            "to": "2026-12-01T09:34:35.000Z"
           },
           "week": {
-            "percent": -3.9707847562645893,
-            "from": "2026-11-24T06:00:00.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": -0.25821308705137325,
+            "from": "2026-11-24T09:00:00.000Z",
+            "to": "2026-12-01T09:34:35.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": -0.3902815564752582,
-            "from": "2026-11-30T05:59:38.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 2.6345803502109133,
+            "from": "2026-11-30T08:59:58.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": 0.2637712970069206,
-            "from": "2026-11-24T06:00:24.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 2.748574332875342,
+            "from": "2026-11-24T08:59:37.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:36.000Z",
           "day": {
-            "percent": -1.783535275900272,
-            "from": "2026-11-30T05:59:38.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 0.965172806251835,
+            "from": "2026-11-30T08:59:58.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           },
           "week": {
-            "percent": 10.413487313385872,
-            "from": "2026-11-24T06:00:24.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 15.196580736795905,
+            "from": "2026-11-24T08:59:37.000Z",
+            "to": "2026-12-01T09:34:36.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T06:48:16.000Z",
+          "sourceUpdatedAt": "2026-12-01T09:34:35.000Z",
           "day": {
-            "percent": 1.568638087140739,
-            "from": "2026-11-30T05:59:37.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 0.7717520433183411,
+            "from": "2026-11-30T08:59:58.000Z",
+            "to": "2026-12-01T09:34:35.000Z"
           },
           "week": {
-            "percent": -2.01974955547487,
-            "from": "2026-11-24T05:56:06.000Z",
-            "to": "2026-12-01T06:48:16.000Z"
+            "percent": 0.5936345081726468,
+            "from": "2026-11-24T08:59:37.000Z",
+            "to": "2026-12-01T09:34:35.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-01T06:48:30.000Z",
+    "asOf": "2026-12-01T09:34:45.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -359,29 +314,7 @@
     "groups": [],
     "measurement": "Self-reported submissions, not independent buyers."
   },
-  "changes": [
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/32272f2cd581fbc973213be1840ea34088c6fcc0",
-      "title": "Update docs/core-concepts/network-and-token-support.mdx (#4537)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/8b08d997bf845161cfc224e049739be3f87ac64a",
-      "title": "feat(evm): add Avalanche Fuji USDC as default asset (#4527)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/315864c8cd84fe6a717b8ad062a941843a1c328a",
-      "title": "chore(go): fold settlement-failure header tests into middleware suites (#4533)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    }
-  ],
+  "changes": [],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
