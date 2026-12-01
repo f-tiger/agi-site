@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30T12:14:46.016Z",
+  "as_of": "2026-12-01T06:49:05.911Z",
   "kind": "owned_page_health_not_market_validation",
   "ok": false,
   "site_checks": [
@@ -732,7 +732,7 @@
   },
   "marketing": {
     "queue_fresh": true,
-    "draft_ready": 0,
+    "draft_ready": 2,
     "blocked": [
       {
         "id": "bpj-sponsored-placement",
@@ -1095,6 +1095,12 @@
         "id": "studio-embedpuzzles-zh",
         "reasons": [
           "review_stale"
+        ]
+      },
+      {
+        "id": "tradetwin-batch50-pass",
+        "reasons": [
+          "live_checkout_not_ready"
         ]
       }
     ],

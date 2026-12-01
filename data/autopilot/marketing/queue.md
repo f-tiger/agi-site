@@ -1,6 +1,6 @@
 # 自动营销准备清单
 
-2026-11-30；只生成草稿，未外发。
+2026-12-01；只生成草稿，未外发。
 
 ## 当前唯一获客实验
 
@@ -456,3 +456,24 @@ blocked / review_stale
 生成可配置、可独立运行的交互谜题，嵌入网站或教学页面。
 
 https://agiscorecard.com/zh/workbench/embedpuzzles?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-embedpuzzles-zh&utm_content=v1
+
+## tradetwin-audit-zh
+
+draft_ready / 
+30秒实测外贸独立站为什么不被ChatGPT与Perplexity推荐：检测OAI-SearchBot权限、Product JSON-LD与HTML工程参数表，免费导出1-3款SKU的/llms.txt与2026美欧关税3秒到岸核价插件。
+
+https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-zh&utm_content=v1
+
+## tradetwin-audit-en
+
+draft_ready / 
+Audit why AI sourcing agents skip your factory website across 6 deterministic HTTP/JSON-LD/spec gates, then export 1-3 SKUs of /llms.txt and an embeddable 2026 US/EU landed-cost widget free.
+
+https://source.agiscorecard.com/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-en&utm_content=v1
+
+## tradetwin-batch50-pass
+
+blocked / live_checkout_not_ready
+外贸工厂整站多SKU升级：先免费批量编译3款主打品验证效果，再按需使用$39买断通行证单次转换最多50款CSV产品表为/llms.txt与ItemList JSON-LD。
+
+https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1
