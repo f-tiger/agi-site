@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 6,
+  "queryIndex": 12,
   "page": 1,
   "pending": [
-   {
-    "repo": "microsoft/fara",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
-   {
-    "repo": "Anil-matcha/open-dots",
-    "topic": "agents",
-    "foundAt": "2026-10-05T06:14:17.704Z"
-   },
    {
     "repo": "arcboxlabs/arcbox",
     "topic": "agents",
@@ -250,18 +240,8 @@
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
-    "repo": "qufei1993/skills-hub",
-    "topic": "coding",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
     "repo": "DSH-EAC/EAC-Desktop",
     "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "chriswritescode-dev/opencode-manager",
-    "topic": "coding",
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
@@ -585,18 +565,8 @@
     "foundAt": "2026-10-13T07:04:30.117Z"
    },
    {
-    "repo": "sgl-project/sglang-omni",
-    "topic": "audio",
-    "foundAt": "2026-10-14T05:19:33.308Z"
-   },
-   {
     "repo": "jjang-ai/mlxstudio",
     "topic": "agents",
-    "foundAt": "2026-10-14T05:19:33.308Z"
-   },
-   {
-    "repo": "cyrusbehr/tensorrt-cpp-api",
-    "topic": "local",
     "foundAt": "2026-10-14T05:19:33.308Z"
    },
    {
@@ -782,11 +752,6 @@
    {
     "repo": "cocoindex-io/cocoindex",
     "topic": "agents",
-    "foundAt": "2026-10-19T05:13:57.229Z"
-   },
-   {
-    "repo": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
-    "topic": "knowledge",
     "foundAt": "2026-10-19T05:13:57.229Z"
    },
    {
@@ -1507,11 +1472,6 @@
    {
     "repo": "algorithmicsuperintelligence/optillm",
     "topic": "agents",
-    "foundAt": "2026-11-03T07:12:58.127Z"
-   },
-   {
-    "repo": "urchade/GLiNER",
-    "topic": "ai",
     "foundAt": "2026-11-03T07:12:58.127Z"
    },
    {
@@ -2355,11 +2315,6 @@
     "foundAt": "2026-11-21T07:41:14.489Z"
    },
    {
-    "repo": "datalab-to/marker",
-    "topic": "documents",
-    "foundAt": "2026-11-21T07:41:14.489Z"
-   },
-   {
     "repo": "JaidedAI/EasyOCR",
     "topic": "documents",
     "foundAt": "2026-11-21T07:41:14.489Z"
@@ -2845,11 +2800,6 @@
     "foundAt": "2026-11-29T07:55:24.391Z"
    },
    {
-    "repo": "unhappychoice/gitlogue",
-    "topic": "everyday",
-    "foundAt": "2026-11-29T07:55:24.391Z"
-   },
-   {
     "repo": "OpenIntroStat/ims",
     "topic": "local",
     "foundAt": "2026-11-29T09:06:29.660Z"
@@ -2935,11 +2885,6 @@
     "foundAt": "2026-11-30T08:58:01.897Z"
    },
    {
-    "repo": "NikoDemon80/ComfyUI-H3-Motion-Context",
-    "topic": "video",
-    "foundAt": "2026-11-30T08:58:01.897Z"
-   },
-   {
     "repo": "HeyChengC/wallstreet-explainer",
     "topic": "coding",
     "foundAt": "2026-11-30T08:58:01.897Z"
@@ -2973,6 +2918,31 @@
     "repo": "0xShug0/audio.cpp",
     "topic": "audio",
     "foundAt": "2026-12-01T16:36:41.985Z"
+   },
+   {
+    "repo": "different-ai/openwork",
+    "topic": "agents",
+    "foundAt": "2026-12-02T22:00:01.273Z"
+   },
+   {
+    "repo": "opensetlabs/openset-llm",
+    "topic": "local",
+    "foundAt": "2026-12-02T22:00:01.273Z"
+   },
+   {
+    "repo": "digitalsamba/agent-video-toolkit",
+    "topic": "coding",
+    "foundAt": "2026-12-02T22:00:01.273Z"
+   },
+   {
+    "repo": "Anil-matcha/Seedance-3-API",
+    "topic": "agents",
+    "foundAt": "2026-12-02T22:00:01.273Z"
+   },
+   {
+    "repo": "sous-labs/songe",
+    "topic": "local",
+    "foundAt": "2026-12-02T22:00:01.273Z"
    }
   ],
   "checked": {
@@ -3000,8 +2970,8 @@
    "gh-tesseract-ocr-tesseract-65d070": "2026-11-16T07:12:41.275Z",
    "gh-ohmyzsh-ohmyzsh-76ac06": "2026-11-16T07:12:41.275Z",
    "gh-shareai-lab-learn-claude-code-bed633": "2026-11-16T07:12:41.275Z",
-   "gh-hiyouga-llamafactory-e1e932": "2026-10-24T04:59:36.505Z",
-   "gh-pathwaycom-llm-app-bdeacb": "2026-10-24T04:59:36.505Z",
+   "gh-hiyouga-llamafactory-e1e932": "2026-12-02T22:00:01.273Z",
+   "gh-pathwaycom-llm-app-bdeacb": "2026-12-02T22:00:01.273Z",
    "gh-thedaviddias-front-end-checklist-b8be7b": "2026-10-24T04:59:36.505Z",
    "gh-tirth8205-code-review-graph-152ccb": "2026-10-24T04:59:36.505Z",
    "gh-hbai-ltd-toonflow-app-e1ff64": "2026-10-24T04:59:36.505Z",
@@ -3215,11 +3185,15 @@
    "gh-aqm857886159-nomi-d41018": "2026-12-01T16:36:41.985Z",
    "gh-moonintheriver-diffsinger-5d2d14": "2026-12-01T16:36:41.985Z",
    "gh-laofeng-mouse-flyingmouse-format-4e8dd0": "2026-12-01T16:36:41.985Z",
-   "gh-conardli-easy-dataset-0480e2": "2026-12-01T16:36:41.985Z"
+   "gh-conardli-easy-dataset-0480e2": "2026-12-01T16:36:41.985Z",
+   "gh-streetwriters-notesnook-d7d4c2": "2026-12-02T22:00:01.273Z",
+   "gh-gufo-org-gufo-a9c8ba": "2026-12-02T22:00:01.273Z",
+   "gh-xlrpa-flowbot-8c70eb": "2026-12-02T22:00:01.273Z",
+   "gh-anasfik-openai-d61a21": "2026-12-02T22:00:01.273Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.amerged-org/ohmyhost-mcp:0.1.93",
+  "cursor": "io.github.calebevans/mulder:1.6.4",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -5145,7 +5119,47 @@
    "zrev-zrev": "2026-11-30T08:58:01.897Z",
    "eurolytics-eurolytics": "2026-12-01T16:36:41.985Z",
    "everjust-mcp": "2026-12-01T16:36:41.985Z",
-   "everpop-everpop": "2026-12-01T16:36:41.985Z"
+   "everpop-everpop": "2026-12-01T16:36:41.985Z",
+   "factscanai-factscan": "2026-12-02T22:00:01.273Z",
+   "fairstash-roblox-trade-values": "2026-12-02T22:00:01.273Z",
+   "fakto-fakturownia": "2026-12-02T22:00:01.273Z",
+   "fakto-wfirma": "2026-12-02T22:00:01.273Z",
+   "favorize-assistant": "2026-12-02T22:00:01.273Z",
+   "fawtar-fawtar": "2026-12-02T22:00:01.273Z",
+   "fftcompanion-fft-companion": "2026-12-02T22:00:01.273Z",
+   "filmee-anime-video": "2026-12-02T22:00:01.273Z",
+   "finfam-calculators": "2026-12-02T22:00:01.273Z",
+   "flamap-flamap": "2026-12-02T22:00:01.273Z",
+   "flowral-mcp-planner": "2026-12-02T22:00:01.273Z",
+   "formedge-formedge": "2026-12-02T22:00:01.273Z",
+   "formmy-formmy": "2026-12-02T22:00:01.273Z",
+   "fotify-mcp": "2026-12-02T22:00:01.273Z",
+   "fotohub-fotohub": "2026-12-02T22:00:01.273Z",
+   "framezone-framezone": "2026-12-02T22:00:01.273Z",
+   "fryd-mcp-server": "2026-12-02T22:00:01.273Z",
+   "g-guest-g-guest": "2026-12-02T22:00:01.273Z",
+   "gardeners-almanac-gardeners-almanac": "2026-12-02T22:00:01.273Z",
+   "genlook-virtual-try-on": "2026-12-02T22:00:01.273Z",
+   "getcallme-call-me": "2026-12-02T22:00:01.273Z",
+   "getdomus-domus": "2026-12-02T22:00:01.273Z",
+   "getquieta-quieta-mcp": "2026-12-02T22:00:01.273Z",
+   "goaichat-tools": "2026-12-02T22:00:01.273Z",
+   "hadl-portfolio": "2026-12-02T22:00:01.273Z",
+   "health-os-health-os": "2026-12-02T22:00:01.273Z",
+   "higgsfield-mizan-bazar-mizan": "2026-12-02T22:00:01.273Z",
+   "hinducalendar-hinducalendar": "2026-12-02T22:00:01.273Z",
+   "hologallery-pocket-pokemon-tcg-pocket-catalog": "2026-12-02T22:00:01.273Z",
+   "hoodex-hoodex": "2026-12-02T22:00:01.273Z",
+   "htmldrop-mcp": "2026-12-02T22:00:01.273Z",
+   "hvacbuilder-hvac-builder": "2026-12-02T22:00:01.273Z",
+   "immoapi-immoapi": "2026-12-02T22:00:01.273Z",
+   "insightsocial-insightsocial": "2026-12-02T22:00:01.273Z",
+   "interbang-interbang": "2026-12-02T22:00:01.273Z",
+   "iomarkets-topup": "2026-12-02T22:00:01.273Z",
+   "ip-ipinfo": "2026-12-02T22:00:01.273Z",
+   "jadehosting-mcp": "2026-12-02T22:00:01.273Z",
+   "jetopolis-game": "2026-12-02T22:00:01.273Z",
+   "jobwyre-jobwyre": "2026-12-02T22:00:01.273Z"
   }
  }
 }

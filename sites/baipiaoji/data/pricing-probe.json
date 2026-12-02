@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "tongyi",
-  "metaso",
-  "mistral",
-  "caiyun",
-  "consensus",
-  "tongyi-wanxiang",
-  "qingying",
-  "ima"
+  "immersive-translate",
+  "yige",
+  "liblib",
+  "marscode",
+  "quillbot",
+  "wordvice",
+  "ante",
+  "dify"
  ],
- "cursor": "ima",
+ "cursor": "dify",
  "summary": {
   "ready": 44,
-  "empty": 34,
-  "blocked": 30,
+  "empty": 33,
+  "blocked": 31,
   "probed_total": 108
  },
  "tools": {
@@ -151,8 +151,8 @@
    "slug": "quillbot",
    "name": "QuillBot",
    "cat": "writing",
-   "reach": 6,
-   "probed": "2026-11-19",
+   "reach": 3,
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -345,7 +345,7 @@
    "name": "沉浸式翻译",
    "cat": "writing",
    "reach": 4,
-   "probed": "2026-11-20",
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -871,26 +871,26 @@
    "name": "Ante",
    "cat": "coding",
    "reach": 2,
-   "probed": "2026-11-21",
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://ante.run/pricing",
      "status": 200,
-     "bytes": 1055,
+     "bytes": 1224,
      "tokens": 0
     },
     {
      "url": "https://ante.run/price",
      "status": 200,
-     "bytes": 1055,
+     "bytes": 1224,
      "tokens": 0
     },
     {
      "url": "https://ante.run/plans",
      "status": 200,
-     "bytes": 1055,
+     "bytes": 1224,
      "tokens": 0
     }
    ],
@@ -1265,22 +1265,22 @@
    "slug": "dify",
    "name": "Dify",
    "cat": "agent",
-   "reach": 0,
-   "probed": "2026-11-23",
+   "reach": 2,
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://dify.ai/pricing",
      "status": 200,
-     "bytes": 145976,
+     "bytes": 147360,
      "tokens": 6
     }
    ],
    "best": {
     "url": "https://dify.ai/pricing",
     "tokens": 6,
-    "excerpt": "lly Bill Annually Save 17% Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building 5,000 message credits / month Message credits are provided to help you easily try out different models from OpenAI, Anthropic, Gemini, xAI, Tongyi in Dify. Credits are consumed based on the model type. Once they&#39;re used up, you can switch to your own API key. 1 Team Workspace 3 Team Members 50 Apps 500 Knowledge Documents Quota on the number of documents imported from the Knowledge Data Source. 5GB Knowledge Data Storage Documents with the High Quality indexing mode will consume Knowledge Data Storage resources. When Knowledge Da"
+    "excerpt": "14. See what’s changing → Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building 5,000 message credits / month Message credits are provided to help you easily try out different models from OpenAI, Anthropic, Gemini, xAI, Tongyi in Dify. Credits are consumed based on the model type. Once they&#39;re used up, you can switch to your own API key. 1 Team Workspace 3 Team Members 50 Apps 500 Knowledge Documents Quota on the number of documents imported from the Knowledge Data Source. 5GB Knowledge Data Storage Documents with the High Quality indexing mode will consume Knowledge Data Storage resources. When Knowledge Dat"
    }
   },
   "doubao-aixue": {
@@ -1946,7 +1946,7 @@
    "name": "MarsCode（字节）",
    "cat": "coding",
    "reach": 3,
-   "probed": "2026-11-21",
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2859,35 +2859,31 @@
    "slug": "yige",
    "name": "文心一格（百度）",
    "cat": "image",
-   "reach": 3,
-   "probed": "2026-11-21",
+   "reach": 4,
+   "probed": "2026-12-02",
    "env": "runner",
-   "state": "empty",
+   "state": "blocked",
    "tried": [
     {
      "url": "https://yige.baidu.com/pricing",
-     "status": 200,
-     "bytes": 10997,
+     "status": 403,
+     "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://yige.baidu.com/price",
-     "status": 200,
-     "bytes": 11009,
+     "status": 403,
+     "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://yige.baidu.com/plans",
-     "status": 200,
-     "bytes": 11003,
+     "status": 403,
+     "bytes": 0,
      "tokens": 0
     }
    ],
-   "best": {
-    "url": "https://yige.baidu.com/pricing",
-    "tokens": 0,
-    "excerpt": ""
-   }
+   "best": null
   },
   "youdao": {
    "slug": "youdao",
@@ -2958,7 +2954,7 @@
    "name": "LiblibAI 哩布哩布",
    "cat": "image",
    "reach": 3,
-   "probed": "2026-11-21",
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -3021,8 +3017,8 @@
    "slug": "wordvice",
    "name": "Wordvice AI",
    "cat": "writing",
-   "reach": 4,
-   "probed": "2026-11-20",
+   "reach": 3,
+   "probed": "2026-12-02",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -3041,7 +3037,7 @@
     {
      "url": "https://wordvice.ai/plans",
      "status": 200,
-     "bytes": 116839,
+     "bytes": 116966,
      "tokens": 20
     }
    ],
