@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Includes bot and crawler traffic, which on a new site is most of it — read it as a floor, not as humans.",
   "zone": "thedollscout.com",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-11-29"
+    "until": "2026-12-01"
   },
   "days": {
     "2026-07-26": {
@@ -7515,6 +7515,145 @@
         "KR": 404,
         "DE": 364,
         "HK": 316
+      }
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "requests": 19933,
+      "pageViews": 7434,
+      "uniques": 4607,
+      "byIpType": {
+        "noRecord": 12982,
+        "unknown": 5818,
+        "searchEngine": 1075,
+        "allowlist": 58
+      },
+      "byBrowser": {
+        "Unknown": 2693,
+        "Chrome": 2314,
+        "AppleBot": 858,
+        "YandexBot": 785,
+        "Curl": 279,
+        "Edge": 139,
+        "MobileSafari": 115,
+        "ChromeMobile": 93,
+        "Safari": 71,
+        "Firefox": 48,
+        "BingBot": 23,
+        "GoogleBot": 14,
+        "Opera": 1,
+        "ChromeMobileWebview": 1
+      },
+      "byContentType": {
+        "html": 8644,
+        "json": 6137,
+        "empty": 1828,
+        "js": 1566,
+        "txt": 1317,
+        "css": 318,
+        "xml": 39,
+        "unknown": 27,
+        "svg": 26,
+        "pdf": 19,
+        "png": 8,
+        "zip": 3,
+        "jpeg": 1
+      },
+      "byStatus": {
+        "200": 15024,
+        "202": 503,
+        "204": 50,
+        "301": 709,
+        "303": 412,
+        "304": 51,
+        "308": 131,
+        "400": 1787,
+        "401": 9,
+        "403": 30,
+        "404": 1104,
+        "405": 73,
+        "410": 39,
+        "499": 11
+      },
+      "topCountries": {
+        "US": 12079,
+        "SG": 1596,
+        "NL": 974,
+        "KR": 899,
+        "RU": 825,
+        "FI": 480,
+        "FR": 381,
+        "BE": 315
+      }
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "requests": 23069,
+      "pageViews": 7033,
+      "uniques": 3840,
+      "byIpType": {
+        "noRecord": 16339,
+        "unknown": 6509,
+        "searchEngine": 154,
+        "allowlist": 65,
+        "monitoringService": 2
+      },
+      "byBrowser": {
+        "Unknown": 2684,
+        "Chrome": 2483,
+        "AppleBot": 596,
+        "ChromeMobile": 550,
+        "Curl": 372,
+        "MobileSafari": 116,
+        "Safari": 79,
+        "Firefox": 71,
+        "Edge": 47,
+        "YandexBot": 16,
+        "BingBot": 9,
+        "GoogleBot": 6,
+        "ChromeMobileWebview": 3,
+        "Opera": 1
+      },
+      "byContentType": {
+        "html": 10502,
+        "json": 6149,
+        "empty": 2377,
+        "txt": 1972,
+        "js": 1548,
+        "css": 350,
+        "unknown": 48,
+        "xml": 45,
+        "svg": 36,
+        "pdf": 24,
+        "png": 12,
+        "zip": 4,
+        "jpeg": 2
+      },
+      "byStatus": {
+        "200": 15241,
+        "202": 480,
+        "204": 61,
+        "301": 1614,
+        "303": 165,
+        "304": 65,
+        "308": 127,
+        "400": 1881,
+        "401": 12,
+        "403": 69,
+        "404": 3226,
+        "405": 71,
+        "410": 48,
+        "499": 9
+      },
+      "topCountries": {
+        "US": 12721,
+        "NL": 2659,
+        "BE": 1707,
+        "SG": 1493,
+        "FI": 475,
+        "BR": 462,
+        "KR": 402,
+        "FR": 397
       }
     }
   }
