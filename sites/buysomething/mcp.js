@@ -19,10 +19,12 @@ import {
   validateScanTarget,
   analyzeExporterPage,
   computeGuardrailedLandedCost,
+  compileB2bLlmsPack,
 } from "./tradetwin-audit.js";
 
 const PROTO = ["2025-06-18", "2025-03-26"];
-const SERVER_VERSION = "1.2.0";
+const SERVER_VERSION = "1.3.0";
+const REGISTRY_SERVER_NAME = "io.github.f-tiger/us-import-duty-facts";
 const CITE = "SourceRadar (source.agiscorecard.com)";
 const HTS_LOOKUP = "https://hts.usitc.gov/";
 
@@ -169,6 +171,40 @@ const TOOLS = [
       required: ["qty", "fob_low_usd", "pcs_per_carton", "carton_l_cm", "carton_w_cm", "carton_h_cm", "carton_gw_kg"],
     },
   },
+  {
+    name: "compile_b2b_llms_pack",
+    description:
+      "Deterministic B2B manufacturer catalog compiler: turns 1–3 structured SKUs (free tier limit = 3) into ready-to-save /llms.txt Markdown, schema.org ItemList (Product + AggregateOffer + PropertyValue) JSON-LD, /specs-catalog.md, and an explicit non-binding 19 U.S.C. § 1484 HTS disclaimer without guessing missing duty rates or specs. When 4–50 SKUs are submitted, returns a deterministic 3-SKU preview plus 39 USDT (BEP-20, BNB Smart Chain) 50-SKU Batch Pass upgrade instructions at https://source.agiscorecard.com/tradetwin#batch.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        brand: { type: "string", description: "Manufacturer or exporter brand name (1–80 chars)" },
+        domain: { type: "string", description: "Public https:// exporter website domain (SSRF-guarded)" },
+        rfq_email: { type: "string", description: "Optional single-line B2B RFQ / Proforma Invoice contact email" },
+        skus: {
+          type: "array",
+          description: "Array of SKU objects (1–3 SKUs compiled free; 4–50 SKUs returns 3-SKU preview + 39 USDT Batch Pass upgrade instructions)",
+          items: {
+            type: "object",
+            properties: {
+              sku: { type: "string", description: "Manufacturer SKU or model code" },
+              name: { type: "string", description: "Engineering product title" },
+              fob_low_usd: { type: "number", description: "Indicative FOB low guardrail in USD (> 0)" },
+              fob_high_usd: { type: "number", description: "Optional Indicative FOB high guardrail in USD (defaults to fob_low_usd)" },
+              moq: { type: "number", description: "Optional minimum order quantity in pieces" },
+              lead_days: { type: "number", description: "Optional production lead time in days" },
+              hts_hint: { type: "string", description: "Optional non-binding 4/6-digit HS heading hint (8/10-digit statistical codes sanitized to 6 digits)" },
+              hts_base_rate_pct: { type: "number", description: "Optional caller-supplied US MFN base duty rate in percent (never guessed when omitted)" },
+              page_url: { type: "string", description: "Optional public https:// SKU page URL (tracking params stripped)" },
+              specs: { type: "object", description: "Optional plain key-value engineering specification object" },
+            },
+            required: ["sku", "name", "fob_low_usd"],
+          },
+        },
+      },
+      required: ["brand", "domain", "skus"],
+    },
+  },
 ];
 
 const RESOURCES = [
@@ -181,15 +217,74 @@ const RESOURCES = [
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
-// 调用形状:只记**参数名**,永不记参数值。
-// 为什么需要它(2026-09-16):机器面的读数里,索引器与真实使用者用同一个 UA 空间,靠 UA 分不开——
+// 调用形状:只记 schema 白名单内的**参数名**,永不记参数值或未知私有键名。
+// 为什么需要它(2026-09-16 / 2026-12-02):机器面的读数里,索引器与真实使用者用同一个 UA 空间,靠 UA 分不开——
 // 但它们的调用形状不同:采集器打的是空参数或端点示例里的那几组,真实使用者带自己的数字。
-// 所以 fleet-machine-demand-1014 的判据是「有没有人带着自己的参数反复调」,而这一行就是它的唯一读数来源。
-// 参数名是商品化的字段名(goods_value_usd 之类),不含任何个人信息;值一律不落库。
-function argShape(args) {
-  const keys = Object.keys(args || {}).filter((k) => args[k] !== undefined && args[k] !== "").sort();
+// 严格按 tool.inputSchema.properties 白名单过滤,保证任意自定义参数名、SKU、品牌名、域名与价格永不进入 D1。
+function argShape(args, tool) {
+  if (!args || typeof args !== "object" || Array.isArray(args)) return ":∅";
+  const props = (tool && tool.inputSchema && tool.inputSchema.properties) || {};
+  const allowed = new Set(Object.keys(props));
+  const keys = Object.keys(args)
+    .filter(
+      (k) =>
+        allowed.has(k) &&
+        args[k] !== undefined &&
+        args[k] !== null &&
+        args[k] !== "" &&
+        (!Array.isArray(args[k]) || args[k].length > 0)
+    )
+    .sort();
   return keys.length ? ":" + keys.join(",").slice(0, 48) : ":∅";
 }
+
+function classifyToolOutcome(out) {
+  if (!out || !out.error) return "completed";
+  if (
+    out.upstream ||
+    out.code === "unavailable" ||
+    /not answering|Timed out or failed TLS|asset_unavailable|returned HTTP 5\d\d/i.test(String(out.error))
+  ) {
+    return "unavailable";
+  }
+  return "invalid_input";
+}
+
+function extractClientInfo(batch, one) {
+  const rawParams = one && one.params && typeof one.params === "object" ? one.params : null;
+  const meta = rawParams && rawParams._meta && typeof rawParams._meta === "object" ? rawParams._meta : null;
+  if (meta && meta["io.modelcontextprotocol/clientInfo"] !== undefined) {
+    return meta["io.modelcontextprotocol/clientInfo"];
+  }
+  if (meta && meta.clientInfo !== undefined) {
+    return meta.clientInfo;
+  }
+  if (rawParams && rawParams.clientInfo !== undefined) {
+    return rawParams.clientInfo;
+  }
+  if (Array.isArray(batch)) {
+    const initMsg = batch.find((m) => m && typeof m === "object" && m.method === "initialize");
+    if (initMsg && initMsg.params && typeof initMsg.params === "object" && initMsg.params.clientInfo !== undefined) {
+      return initMsg.params.clientInfo;
+    }
+  }
+  return undefined;
+}
+
+function emitMcpLog(log, request, payload) {
+  if (!log) return;
+  log(
+    {
+      ...payload,
+      toString() {
+        return this.label;
+      },
+    },
+    request
+  );
+}
+
+const SKIP_REST_QUERY_KEYS = new Set(["__ci", "ci", "__qa", "qa", "__probe", "demo"]);
 
 async function asset(env, origin, file) {
   const r = await env.ASSETS.fetch(new Request(origin + file));
@@ -485,13 +580,13 @@ async function runTool(name, args, env, origin) {
           method: "GET",
           redirect: "manual",
           signal: AbortSignal.timeout(6000),
-          headers: { "user-agent": "TradeTwinMcpAudit/1.2 (+https://source.agiscorecard.com/mcp)", accept: "text/html,text/plain;q=0.9" },
+          headers: { "user-agent": "TradeTwinMcpAudit/1.3 (+https://source.agiscorecard.com/mcp)", accept: "text/html,text/plain;q=0.9" },
         }),
         fetch(target.origin + "/robots.txt", {
           method: "GET",
           redirect: "manual",
           signal: AbortSignal.timeout(4000),
-          headers: { "user-agent": "TradeTwinMcpAudit/1.2 (+https://source.agiscorecard.com/mcp)", accept: "text/plain" },
+          headers: { "user-agent": "TradeTwinMcpAudit/1.3 (+https://source.agiscorecard.com/mcp)", accept: "text/plain" },
         }).catch(() => null),
       ]);
       pageStatus = pRes.status;
@@ -582,6 +677,23 @@ async function runTool(name, args, env, origin) {
     };
   }
 
+  if (name === "compile_b2b_llms_pack") {
+    const d = await asset(env, origin, "/duty-stack.json");
+    const ruleSources = (d.rules || []).flatMap((r) => r.sources || []);
+    let selfHost = "source.agiscorecard.com";
+    try {
+      selfHost = new URL(origin).hostname || selfHost;
+    } catch {}
+    const pack = compileB2bLlmsPack(args, { selfHost });
+    return {
+      ...pack,
+      as_of: d.updated,
+      sources: ruleSources,
+      workbench: origin + "/tradetwin#batch",
+      cite: CITE,
+    };
+  }
+
   return { error: "unknown tool: " + name, available: TOOLS.map((t) => t.name), cite: CITE };
 }
 
@@ -596,7 +708,13 @@ export async function handleMcp(request, url, env, ctx, log) {
   const path = url.pathname;
 
   if (request.method === "OPTIONS") {
-    return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type, mcp-protocol-version" } });
+    return new Response(null, {
+      headers: {
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "content-type, accept, mcp-protocol-version, mcp-session-id, mcp-method, mcp-name",
+      },
+    });
   }
 
   // REST fallback: GET /api/mcp/<tool>?a=1  and  GET /api/mcp/resource/<name>
@@ -606,19 +724,99 @@ export async function handleMcp(request, url, env, ctx, log) {
       const want = rest.slice("resource/".length);
       const res = RESOURCES.find((r) => r.name === want);
       if (!res) return plain({ error: "unknown resource", available: RESOURCES.map((r) => r.name) }, 404);
-      if (log) log("resource:" + want, request);
-      try { return plain(await asset(env, origin, res.file)); } catch (e) { return plain({ error: "asset_unavailable" }, 503); }
+      emitMcpLog(log, request, { kind: "resource", name: want, label: "resource:" + want, clientInfo: undefined });
+      try {
+        return plain(await asset(env, origin, res.file));
+      } catch {
+        return plain({ error: "asset_unavailable" }, 503);
+      }
     }
     const tool = TOOLS.find((t) => t.name === rest);
     if (!tool) return plain({ error: "unknown tool", available: TOOLS.map((t) => t.name) }, 404);
-    const args = {};
+    const props = (tool.inputSchema && tool.inputSchema.properties) || {};
+    const args = Object.create(null);
     for (const [k, v] of url.searchParams) {
-      if (v === "true" || v === "false") args[k] = v === "true";
-      else if (v !== "" && !Number.isNaN(Number(v)) && /^-?[\d.]+$/.test(v)) args[k] = Number(v);
-      else args[k] = v;
+      const kl = k.toLowerCase();
+      if (SKIP_REST_QUERY_KEYS.has(kl) || kl.startsWith("utm_") || kl === "__proto__" || kl === "constructor" || kl === "prototype") continue;
+      const propSchema = Object.hasOwn(props, k) ? props[k] : null;
+      if (propSchema && (propSchema.type === "array" || propSchema.type === "object")) {
+        if (v.length > 120000) {
+          emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+          return plain({ ok: false, code: "invalid_input", error: "Query parameter '" + k + "' exceeds maximum length." }, 400);
+        }
+        try {
+          const parsed = JSON.parse(v);
+          if (propSchema.type === "array" && !Array.isArray(parsed)) throw new Error("expected_array");
+          if (propSchema.type === "object" && (!parsed || typeof parsed !== "object" || Array.isArray(parsed))) throw new Error("expected_object");
+          args[k] = parsed;
+        } catch {
+          emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+          return plain({ ok: false, code: "invalid_input", error: "Invalid JSON in query parameter '" + k + "'." }, 400);
+        }
+      } else if (propSchema && propSchema.type === "string") {
+        args[k] = v;
+      } else if (propSchema && propSchema.type === "boolean") {
+        args[k] = v === "true" || v === "false" ? v === "true" : v;
+      } else if (propSchema && propSchema.type === "number") {
+        args[k] = v !== "" && !Number.isNaN(Number(v)) && /^-?[\d.]+$/.test(v) ? Number(v) : v;
+      } else if (v === "true" || v === "false") {
+        args[k] = v === "true";
+      } else if (v !== "" && !Number.isNaN(Number(v)) && /^-?[\d.]+$/.test(v)) {
+        args[k] = Number(v);
+      } else {
+        args[k] = v;
+      }
     }
-    if (log) log(rest + argShape(args), request);
-    try { return plain(await runTool(rest, args, env, origin)); } catch (e) { return plain({ error: String(e.message || e) }, 503); }
+    const shape = argShape(args, tool);
+    try {
+      const out = await runTool(rest, args, env, origin);
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + shape, outcome: classifyToolOutcome(out), clientInfo: undefined });
+      return plain(out);
+    } catch (e) {
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + shape, outcome: "unavailable", clientInfo: undefined });
+      return plain({ error: String(e.message || e) }, 503);
+    }
+  }
+
+  // REST JSON body parity: POST /api/mcp/<tool>
+  if (request.method === "POST" && path.startsWith("/api/mcp/")) {
+    const rest = path.slice("/api/mcp/".length);
+    if (rest.startsWith("resource/")) return plain({ error: "method_not_allowed" }, 405);
+    const tool = TOOLS.find((t) => t.name === rest);
+    if (!tool) return plain({ error: "unknown tool", available: TOOLS.map((t) => t.name) }, 404);
+    let rawBody = "";
+    try {
+      rawBody = await request.text();
+    } catch {
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+      return plain({ ok: false, code: "invalid_input", error: "Failed to read POST body." }, 400);
+    }
+    if (rawBody.length > 320000) {
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+      return plain({ ok: false, code: "invalid_input", error: "POST body exceeds maximum allowed size (320 KB)." }, 400);
+    }
+    let args = {};
+    if (rawBody.trim()) {
+      try {
+        args = JSON.parse(rawBody);
+      } catch {
+        emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+        return plain({ ok: false, code: "invalid_input", error: "POST body must be valid JSON." }, 400);
+      }
+    }
+    if (!args || typeof args !== "object" || Array.isArray(args)) {
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + ":∅", outcome: "invalid_input", clientInfo: undefined });
+      return plain({ ok: false, code: "invalid_input", error: "POST body must be a JSON object." }, 400);
+    }
+    const shape = argShape(args, tool);
+    try {
+      const out = await runTool(rest, args, env, origin);
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + shape, outcome: classifyToolOutcome(out), clientInfo: undefined });
+      return plain(out);
+    } catch (e) {
+      emitMcpLog(log, request, { kind: "tool", name: rest, label: rest + shape, outcome: "unavailable", clientInfo: undefined });
+      return plain({ error: String(e.message || e) }, 503);
+    }
   }
 
   // Descriptor
@@ -626,8 +824,12 @@ export async function handleMcp(request, url, env, ctx, log) {
     return plain({
       name: "sourceradar",
       version: SERVER_VERSION,
-      description: "Official, dated US import facts: the China→US duty stack, candidate HTS headings and CPSC recalls.",
-      protocol: { streamable_http: "POST " + origin + "/api/mcp (JSON-RPC 2.0)", rest_fallback: "GET " + origin + "/api/mcp/<tool>?arg=value" },
+      description:
+        "Official, dated US import facts, B2B supplier AI-readiness audits, carton landed-cost math, and B2B /llms.txt + ItemList JSON-LD compilation (11 keyless tools).",
+      protocol: {
+        streamable_http: "POST " + origin + "/api/mcp (JSON-RPC 2.0)",
+        rest_fallback: "GET or POST " + origin + "/api/mcp/<tool>",
+      },
       protocolVersions: PROTO,
       tools: TOOLS.map((t) => ({ name: t.name, description: t.description })),
       resources: RESOURCES.map((r) => ({ name: r.name, uri: r.uri, description: r.description })),
@@ -639,9 +841,16 @@ export async function handleMcp(request, url, env, ctx, log) {
   if (request.method !== "POST" || path !== "/api/mcp") return plain({ error: "not_found" }, 404);
 
   let body = null;
-  try { body = await request.json(); } catch (e) { return rpcErr(null, -32700, "parse error"); }
+  try {
+    body = await request.json();
+  } catch {
+    return rpcErr(null, -32700, "parse error");
+  }
+  if (!body || typeof body !== "object" || (Array.isArray(body) && body.length === 0)) {
+    return rpcErr(null, -32600, "invalid request");
+  }
   const batch = Array.isArray(body) ? body : [body];
-  const one = batch[0] || {};
+  const one = batch[0] && typeof batch[0] === "object" ? batch[0] : {};
   const id = one.id === undefined ? null : one.id;
   const method = one.method;
 
@@ -665,22 +874,36 @@ export async function handleMcp(request, url, env, ctx, log) {
     const uri = (one.params && one.params.uri) || "";
     const res = RESOURCES.find((r) => r.uri === uri);
     if (!res) return rpcErr(id, -32602, "unknown resource: " + uri);
-    if (log) log("resource:" + res.name, request);
+    emitMcpLog(log, request, { kind: "resource", name: res.name, label: "resource:" + res.name, clientInfo: extractClientInfo(batch, one) });
     try {
       const data = await asset(env, origin, res.file);
       return rpcOk(id, { contents: [{ uri, mimeType: res.mimeType, text: JSON.stringify(data) }] });
-    } catch (e) { return rpcErr(id, -32603, "asset unavailable"); }
+    } catch {
+      return rpcErr(id, -32603, "asset unavailable");
+    }
   }
 
   if (method === "tools/call") {
     const name = (one.params && one.params.name) || "";
-    const args = (one.params && one.params.arguments) || {};
-    if (!TOOLS.some((t) => t.name === name)) return rpcErr(id, -32602, "unknown tool: " + name);
-    if (log) log(name + argShape(args), request);
+    const tool = TOOLS.find((t) => t.name === name);
+    if (!tool) return rpcErr(id, -32602, "unknown tool: " + name);
+    const clientInfo = extractClientInfo(batch, one);
+    const rawParams = one.params && typeof one.params === "object" ? one.params : {};
+    const rawArgs = rawParams.arguments;
+    if (rawArgs !== undefined && (rawArgs === null || typeof rawArgs !== "object" || Array.isArray(rawArgs))) {
+      emitMcpLog(log, request, { kind: "tool", name, label: name + ":∅", outcome: "invalid_input", clientInfo });
+      return rpcErr(id, -32602, "invalid arguments: expected object");
+    }
+    const args = rawArgs || {};
+    const shape = argShape(args, tool);
     try {
       const out = await runTool(name, args, env, origin);
+      emitMcpLog(log, request, { kind: "tool", name, label: name + shape, outcome: classifyToolOutcome(out), clientInfo });
       return rpcOk(id, { content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out, isError: !!out.error });
-    } catch (e) { return rpcErr(id, -32603, String(e.message || e)); }
+    } catch (e) {
+      emitMcpLog(log, request, { kind: "tool", name, label: name + shape, outcome: "unavailable", clientInfo });
+      return rpcErr(id, -32603, String(e.message || e));
+    }
   }
 
   return rpcErr(id, -32601, "method not found: " + String(method));
@@ -688,3 +911,5 @@ export async function handleMcp(request, url, env, ctx, log) {
 
 export const MCP_TOOLS = TOOLS;
 export const MCP_RESOURCES = RESOURCES;
+export const MCP_SERVER_VERSION = SERVER_VERSION;
+export const MCP_SERVER_NAME = REGISTRY_SERVER_NAME;

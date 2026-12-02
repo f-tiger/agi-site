@@ -1,6 +1,7 @@
 // Automated test suite for TradeTwin AI (SSRF, WAF, robots.txt, deterministic scoring,
 // 2026 US/EU landed-cost parity with duty-stack.json, XSS neutralization, Worker privacy & bilingual HTML).
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,6 +16,8 @@ import {
   generateAgentSpecPack,
   parseBatchSkuCsv,
   compileBatchSpecHub,
+  compileB2bLlmsPack,
+  NON_BINDING_HTS_DISCLAIMER,
   buildAuditRemediationMarkdown,
   discoverProductUrls,
   pagesToBatchCsv,
@@ -896,8 +899,103 @@ try {
       funnel28d.checkout_verified === 1 &&
       funnel28d.purchase_fake === undefined
   );
+
+  // Server-side F10 defense-in-depth: Referer/path ?url= query strings MUST NEVER enter ev.ref, ev.path, or subs.ref, while external AI host attribution still works
+  funnelDb.exec("CREATE TABLE IF NOT EXISTS ua_audit (day TEXT, ua_prefix TEXT, ua_class TEXT, hits INTEGER, PRIMARY KEY(day, ua_prefix, ua_class));");
+  const funnelEnvWithHtml = {
+    EV: wrapSqliteAsD1(funnelDb),
+    ASSETS: {
+      async fetch() {
+        return new Response("<!doctype html><html><body>TradeTwin</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      },
+    },
+  };
+  const secretReferer = "https://source.agiscorecard.com/tradetwin?url=https%3A%2F%2Fsecret-client-domain.com%2Fsku-77#scanner";
+  pendingWrites.length = 0;
+  await worker.fetch(
+    new Request("https://source.agiscorecard.com/e", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com", "user-agent": HUMAN_BROWSER_UA, referer: secretReferer },
+      body: JSON.stringify({ n: "tradetwin_action", l: "export_own", p: "/tradetwin?url=https://secret-client-domain.com/sku-77#scanner" }),
+    }),
+    funnelEnvWithHtml,
+    syncCtx
+  );
+  await worker.fetch(
+    new Request("https://source.agiscorecard.com/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json", "user-agent": HUMAN_BROWSER_UA, referer: secretReferer },
+      body: JSON.stringify({ email: "ops@factory-example.com" }),
+    }),
+    funnelEnvWithHtml,
+    syncCtx
+  );
+  await worker.fetch(
+    new Request("https://source.agiscorecard.com/tradetwin", {
+      method: "GET",
+      headers: { accept: "text/html", "user-agent": HUMAN_BROWSER_UA, referer: secretReferer },
+    }),
+    funnelEnvWithHtml,
+    syncCtx
+  );
+  await worker.fetch(
+    new Request("https://source.agiscorecard.com/tradetwin", {
+      method: "GET",
+      headers: { accept: "text/html", "user-agent": HUMAN_BROWSER_UA, referer: "https://chatgpt.com/?q=private_buyer_prompt" },
+    }),
+    funnelEnvWithHtml,
+    syncCtx
+  );
+  await Promise.all(pendingWrites);
+  const allEvDump = JSON.stringify(funnelDb.prepare("SELECT path, ref FROM ev").all());
+  const allSubsDump = JSON.stringify(funnelDb.prepare("SELECT email, ref FROM subs").all());
+  const aiPulse = await (await worker.fetch(new Request("https://source.agiscorecard.com/api/pulse?nocache=2"), funnelEnvWithHtml, syncCtx)).json();
+  ok(
+    "Worker strips ?url= query/hash from /e, /subscribe, and HTML page_view Referer/path (0 leaks in D1) while preserving ChatGPT AI referrer attribution",
+    !allEvDump.includes("secret-client-domain.com") &&
+      !allEvDump.includes("?url=") &&
+      !allEvDump.includes("private_buyer_prompt") &&
+      !allSubsDump.includes("secret-client-domain.com") &&
+      allSubsDump.includes('"https://source.agiscorecard.com/tradetwin"') &&
+      aiPulse.ai_ref >= 1 &&
+      aiPulse.by_source.ai >= 1
+  );
 } finally {
   funnelDb.close();
+}
+
+// 11c-bis. Direct unit check on compileB2bLlmsPack (F7 zero-fabrication MCP compiler)
+{
+  const freeOut = compileB2bLlmsPack({
+    brand: "Dongguan Motion OEM",
+    domain: "https://dg-motion-oem.org/en?utm_source=leak",
+    skus: [
+      { sku: "LM-20-C5", name: "Linear Guide Block </script>", fob_low_usd: 18.4, moq: 40, hts_hint: "8482.10.5068" },
+      { sku: "dp", name: "Ball Screw Nut", fob_low_usd: 22.0 },
+    ],
+  });
+  const unlockOut = compileB2bLlmsPack({
+    brand: "Dongguan Motion OEM",
+    domain: "https://dg-motion-oem.org",
+    skus: [1, 2, 3, 4].map((i) => ({ sku: `S-${i}`, name: `Part ${i}`, fob_low_usd: 9 + i })),
+  });
+  ok(
+    "compileB2bLlmsPack compiles 1-3 SKUs free without fabricating duty rates/emails, sanitizes 10-digit HTS & </script>, and gates 4-50 SKUs with 3-SKU preview + 39 USDT upgrade",
+    freeOut.ok === true &&
+      freeOut.tier === "free" &&
+      freeOut.domain === "https://dg-motion-oem.org" &&
+      freeOut.json_ld_script.includes("<\\/script>") &&
+      !JSON.stringify(freeOut).includes("8482.10.5068") &&
+      !JSON.stringify(freeOut).includes("2.5%") &&
+      freeOut.hts_disclaimer === NON_BINDING_HTS_DISCLAIMER &&
+      unlockOut.ok === false &&
+      unlockOut.code === "batch_unlock_required" &&
+      unlockOut.preview.compiled_count === 3 &&
+      unlockOut.upgrade.checkout_url === "https://source.agiscorecard.com/tradetwin#batch"
+  );
 }
 
 // 11d. Genuine industrial certPatterns/unitPatterns (unpadded), ZH $800 de minimis negation, >=90/100 spec-pack readiness, and Widget s232Pct control
@@ -1003,15 +1101,20 @@ ok(
     };
   };
   for (const id of [
+    "ttScanUrl", "ttScanProduct", "ttScanMarket", "ttScanBtn", "ttScanError", "ttScanPrefillNotice",
+    "ttScanReport", "ttDemoLegacyBtn", "ttCopyShareLinkBtn",
     "ttBatchCsv", "ttBatchToken", "ttBatchCompileBtn", "ttBatchError", "ttBatchSummary",
     "ttBatchUnlockBox", "ttBatchSampleBtn", "ttBatchTemplateBtn", "ttBatchFile",
     "ttCopyBatchBtn", "ttDownloadBatchBtn", "ttBatchCodeOut", "ttBatchToast",
     "ttWeb3AcceptTerms", "ttWeb3QuoteBtn", "ttWeb3Msg", "ttWeb3QuoteDetails",
     "ttWeb3Amount", "ttWeb3Address", "ttWeb3Expires", "ttWeb3TxInput",
     "ttWeb3VerifyBtn", "ttWeb3TokenReady", "ttWeb3IssuedToken",
+    "ttVoucherLiveBox", "ttVoucherCompanyInput", "ttVoucherCard", "ttPrintVoucherBtn", "ttDownloadVoucherBtn",
   ]) {
     elements.set(id, makeEl(id));
   }
+  elements.get("ttScanPrefillNotice").hidden = true;
+  elements.get("ttVoucherLiveBox").hidden = true;
   const mcpBtn = makeEl("mcpBtn1");
   mcpBtn["data-mcp-copy"] = "ttMcpClaudeCmd";
   mcpBtn["data-mcp-client"] = "claude-code";
@@ -1020,21 +1123,39 @@ ok(
   elements.set("ttMcpClaudeCmd", mcpCodeEl);
 
   let lastDownloaded = null;
+  let lastDownloadedBlob = null;
+  let printCount = 0;
+  let vmFetchCalls = 0;
   class MockFileReader {
     readAsText(file) {
       this.result = file.content;
       if (typeof this.onload === "function") this.onload();
     }
   }
+  const UrlCtor = Object.assign(
+    function (u, b) {
+      return b !== undefined ? new globalThis.URL(u, b) : new globalThis.URL(u);
+    },
+    {
+      createObjectURL(blob) {
+        lastDownloadedBlob = blob;
+        return "blob:tradetwin-test";
+      },
+      revokeObjectURL() {},
+    }
+  );
   const sandbox = {
     window: {
       dispatchEvent(ev) { if (ev?.detail?.name) emittedEvents.push(ev.detail.name); },
+      addEventListener() {},
+      print() { printCount++; },
     },
     CustomEvent: class { constructor(type, opts) { this.type = type; this.detail = opts?.detail; } },
     document: {
       readyState: "complete",
       documentElement: { lang: "en" },
       body: {
+        classList: { add() {}, remove() {} },
         appendChild(a) { lastDownloaded = a; },
         removeChild() {},
       },
@@ -1056,15 +1177,14 @@ ok(
       clipboard: { async writeText() {} },
       sendBeacon(url, body) { beacons.push({ url, body: JSON.parse(body) }); return true; },
     },
-    location: { pathname: "/tradetwin" },
+    location: { origin: "https://source.agiscorecard.com", pathname: "/tradetwin", search: "", hash: "" },
+    history: { replaceState() {} },
     Blob: class { constructor(parts, opts) { this.parts = parts; this.type = opts?.type; } },
-    URL: {
-      createObjectURL(blob) { lastDownloaded = { ...(lastDownloaded || {}), blob }; return "blob:tradetwin-test"; },
-      revokeObjectURL() {},
-    },
+    URL: UrlCtor,
     FileReader: MockFileReader,
-    setTimeout(fn) { return 0; },
+    setTimeout() { return 0; },
     fetch: async (url, init) => {
+      vmFetchCalls++;
       if (url === "/api/tradetwin/batch") {
         const body = JSON.parse(init?.body || "{}");
         const compiled = compileBatchSpecHub(body.csvText, { unlocked: Boolean(body.token) });
@@ -1183,6 +1303,99 @@ ok(
       storageMap.get("tradetwin_batch_token") === "tt_w3_ord_test_1.verified_sig"
   );
 
+  // Commercial Receipt / Technical Service Voucher (F11): immediate render on verify, HMAC masking, XSS escaping, 0 network/beacon/storage PII
+  const voucherBox = elements.get("ttVoucherLiveBox");
+  const voucherCard = elements.get("ttVoucherCard");
+  const companyInput = elements.get("ttVoucherCompanyInput");
+  ok(
+    "Commercial Receipt voucher renders immediately on checkout_verified with 39.000009 USDT, txHash, TT-RCPT-w3_ord_test_1, and masked token secret",
+    voucherBox.hidden === false &&
+      voucherCard.innerHTML.includes("39.000009") &&
+      voucherCard.innerHTML.includes("0x" + "12".repeat(32)) &&
+      voucherCard.innerHTML.includes("TT-RCPT-w3_ord_test_1") &&
+      voucherCard.innerHTML.includes("tt_w3_ord_test_1.[HMAC-MASKED]") &&
+      !voucherCard.innerHTML.includes("verified_sig")
+  );
+
+  const fetchBeforeCompany = vmFetchCalls;
+  beacons.length = 0;
+  emittedEvents.length = 0;
+  companyInput.value = "Shenzhen <img src=x onerror=alert(1)> & Precision Co., Ltd.";
+  companyInput.dispatch("input");
+  ok(
+    "Typing company title into #ttVoucherCompanyInput escapes HTML in #ttVoucherCard and triggers 0 fetch, 0 beacons, 0 events, and 0 localStorage writes",
+    voucherCard.innerHTML.includes("&lt;img src=x onerror=alert(1)&gt;") &&
+      !voucherCard.innerHTML.includes("<img") &&
+      vmFetchCalls === fetchBeforeCompany &&
+      beacons.length === 0 &&
+      emittedEvents.length === 0 &&
+      ![...storageMap.values()].some((v) => v.includes("Shenzhen"))
+  );
+
+  lastDownloaded = null;
+  lastDownloadedBlob = null;
+  elements.get("ttDownloadVoucherBtn").dispatch("click");
+  const receiptHtml = String(lastDownloadedBlob?.parts?.[0] || "");
+  ok(
+    "Downloading Commercial Receipt (.html) produces offline CSP-locked HTML (0 <script>, escaped company title, honest non-fapiao note, masked HMAC, 0 network calls)",
+    lastDownloaded?.download === "tradetwin-commercial-receipt-w3_ord_test_1.html" &&
+      receiptHtml.startsWith("<!DOCTYPE html>") &&
+      receiptHtml.includes("default-src 'none'") &&
+      receiptHtml.includes('name="referrer" content="no-referrer"') &&
+      receiptHtml.includes("39.000009") &&
+      receiptHtml.includes("0x" + "12".repeat(32)) &&
+      receiptHtml.includes("&lt;img src=x onerror=alert(1)&gt;") &&
+      receiptHtml.includes("fapiao") &&
+      !receiptHtml.toLowerCase().includes("<script") &&
+      !receiptHtml.includes("verified_sig") &&
+      vmFetchCalls === fetchBeforeCompany &&
+      beacons.length === 0
+  );
+
+  elements.get("ttPrintVoucherBtn").dispatch("click");
+  ok("#ttPrintVoucherBtn invokes window.print() cleanly with 0 network/beacon calls", printCount === 1 && vmFetchCalls === fetchBeforeCompany && beacons.length === 0);
+
+  // Unit-test validateShareableScanUrl across valid http/https public URLs and 25+ SSRF/XSS hostile inputs (F10)
+  ok(
+    "validateShareableScanUrl accepts valid https:// and http:// public URLs and strips #fragments",
+    app.validateShareableScanUrl("https://acme-cnc-oem.com/products/housing?sku=1#top") === "https://acme-cnc-oem.com/products/housing?sku=1" &&
+      app.validateShareableScanUrl("http://acme-cnc-oem.com/products/housing#sec") === "http://acme-cnc-oem.com/products/housing"
+  );
+  const hostileShareUrls = [
+    "",
+    null,
+    undefined,
+    "bare-domain.com/products",
+    "//evil.com/path",
+    "javascript:alert(1)",
+    "data:text/html,<script>alert(1)</script>",
+    "file:///etc/passwd",
+    "blob:https://acme.com/123",
+    "vbscript:msgbox(1)",
+    "https://user:pass@acme.com/",
+    "https://acme.com:8443/p",
+    "http://acme.com:8080/p",
+    "http://localhost/admin",
+    "https://127.0.0.1/secret",
+    "http://2130706433/",
+    "http://10.0.0.1/",
+    "http://172.16.0.1/",
+    "http://192.168.1.1/",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://0.0.0.0/",
+    "http://[::1]/",
+    "https://foo.local/",
+    "https://foo.workers.dev/",
+    "https://foo.pages.dev/",
+    "https://source.agiscorecard.com/tradetwin",
+    "https://sub.source.agiscorecard.com/p",
+    "https://good.com\\@127.0.0.1/",
+  ];
+  ok(
+    `validateShareableScanUrl rejects all ${hostileShareUrls.length} SSRF/XSS/credential/port/self-host inputs`,
+    hostileShareUrls.every((badInput) => app.validateShareableScanUrl(badInput) === null)
+  );
+
   beacons.length = 0;
   mcpBtn.dispatch("click");
   ok(
@@ -1208,7 +1421,177 @@ ok(
   ok("Client-side shouldSuppressBeacon() suppresses /e sendBeacon under DNT:1, GPC, fleet_ga4_choice_v1=denied, ?__probe=1, and /__ci", app.shouldSuppressBeacon() === false);
 }
 
-// 12. Bilingual HTML structural, V2.0 CRO, FAQ JSON-LD parity, and >=90/100 6-gate readiness dynamically across all built pages in expansion-queue.json
+// 11f. Dedicated F10 VM lifecycle test: synchronous history.replaceState BEFORE DOMContentLoaded, non-auto-scan prefill, http->https upgrade, and #ttCopyShareLinkBtn
+{
+  const tradetwinJsSrc = fs.readFileSync(path.join(SITE, "tradetwin.js"), "utf8");
+  const flushAsync = () => new Promise((r) => setImmediate(r));
+  let replacedUrl = null;
+  let copiedText = "";
+  let scanPayloads = [];
+  const beacons = [];
+  const emitted = [];
+  const domListeners = {};
+  const els = new Map();
+  const mk = (id) => {
+    const ls = {};
+    return {
+      id,
+      value: "",
+      textContent: "",
+      innerHTML: "",
+      hidden: id === "ttScanPrefillNotice" || id === "ttScanError" || id === "ttScanReport",
+      disabled: false,
+      style: {},
+      classList: { add() {}, remove() {}, toggle() {} },
+      getAttribute(k) { return this[k] || ""; },
+      removeAttribute() {},
+      addEventListener(ev, fn) { (ls[ev] ||= []).push(fn); },
+      removeEventListener(ev, fn) { if (ls[ev]) ls[ev] = ls[ev].filter((x) => x !== fn); },
+      dispatch(ev) { for (const fn of ls[ev] || []) fn({ currentTarget: this, target: this, preventDefault() {} }); },
+      querySelectorAll() { return []; },
+      _listeners: ls,
+    };
+  };
+  for (const id of [
+    "ttScanUrl", "ttScanProduct", "ttScanMarket", "ttScanBtn", "ttScanError",
+    "ttScanPrefillNotice", "ttScanReport", "ttDemoLegacyBtn", "ttCopyShareLinkBtn",
+  ]) {
+    els.set(id, mk(id));
+  }
+  const loc = {
+    origin: "https://source.agiscorecard.com",
+    pathname: "/tradetwin",
+    search: "?url=http%3A%2F%2Facme-cnc-oem.com%2Fproducts%2Fhousing&utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-en",
+    hash: "#scanner",
+  };
+  const prefillSandbox = {
+    window: { dispatchEvent(ev) { if (ev?.detail?.name) emitted.push(ev.detail.name); }, addEventListener() {} },
+    CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o?.detail; } },
+    document: {
+      readyState: "loading",
+      documentElement: { lang: "en" },
+      body: { classList: { add() {}, remove() {} }, appendChild() {}, removeChild() {} },
+      getElementById(id) { return els.get(id) || null; },
+      createElement() { return { click() {} }; },
+      querySelectorAll() { return []; },
+      addEventListener(ev, fn) { (domListeners[ev] ||= []).push(fn); },
+    },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    navigator: {
+      clipboard: { async writeText(t) { copiedText = t; } },
+      sendBeacon(u, b) { beacons.push({ url: u, body: JSON.parse(b) }); return true; },
+    },
+    location: loc,
+    history: {
+      replaceState(_s, _t, u) {
+        replacedUrl = u;
+        const parsed = new globalThis.URL(u, loc.origin);
+        loc.pathname = parsed.pathname;
+        loc.search = parsed.search;
+        loc.hash = parsed.hash;
+      },
+    },
+    URL: globalThis.URL,
+    setTimeout() { return 0; },
+    fetch: async (url, init) => {
+      if (url === "/api/tradetwin/scan") {
+        const p = JSON.parse(init?.body || "{}");
+        scanPayloads.push(p);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            finalUrl: p.url || "",
+            overallScore: 88,
+            grade: "Strong",
+            summary: "Ready",
+            checks: [],
+            verificationPrompts: [],
+          }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        );
+      }
+      return new Response(JSON.stringify({ ok: false }), { status: 404 });
+    },
+  };
+  vm.runInNewContext(tradetwinJsSrc, prefillSandbox);
+  ok(
+    "tradetwin.js strips ?url= synchronously via history.replaceState BEFORE DOMContentLoaded while preserving utm_* and #scanner",
+    replacedUrl === "/tradetwin?utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-en#scanner" &&
+      els.get("ttScanUrl").value === "" &&
+      scanPayloads.length === 0
+  );
+
+  for (const fn of domListeners.DOMContentLoaded || []) fn();
+  ok(
+    "DOMContentLoaded prefills #ttScanUrl + #ttScanPrefillNotice WITHOUT auto-submitting /api/tradetwin/scan or firing beacons",
+    els.get("ttScanUrl").value === "http://acme-cnc-oem.com/products/housing" &&
+      els.get("ttScanPrefillNotice").hidden === false &&
+      scanPayloads.length === 0 &&
+      beacons.length === 0
+  );
+
+  els.get("ttScanBtn").dispatch("click");
+  await flushAsync();
+  ok(
+    "User-clicked #ttScanBtn upgrades http:// -> https://, hides prefill notice, and mounts #ttCopyShareLinkBtn",
+    scanPayloads.length === 1 &&
+      scanPayloads[0].url === "https://acme-cnc-oem.com/products/housing" &&
+      els.get("ttScanUrl").value === "https://acme-cnc-oem.com/products/housing" &&
+      els.get("ttScanPrefillNotice").hidden === true &&
+      els.get("ttScanReport").innerHTML.includes('id="ttCopyShareLinkBtn"')
+  );
+
+  beacons.length = 0;
+  emitted.length = 0;
+  els.get("ttCopyShareLinkBtn").dispatch("click");
+  await flushAsync();
+  ok(
+    "#ttCopyShareLinkBtn copies canonical ?url=...#scanner link and emits tradetwin_export_own with 0 URL leakage in /e beacon",
+    copiedText === "https://source.agiscorecard.com/tradetwin?url=https%3A%2F%2Facme-cnc-oem.com%2Fproducts%2Fhousing#scanner" &&
+      emitted.includes("tradetwin_export_own") &&
+      beacons.length === 1 &&
+      beacons[0].body.l === "export_own" &&
+      !JSON.stringify(beacons).includes("acme-cnc-oem.com")
+  );
+
+  els.get("ttDemoLegacyBtn").dispatch("click");
+  await flushAsync();
+  ok(
+    "Demo preset scan does NOT render #ttCopyShareLinkBtn",
+    !els.get("ttScanReport").innerHTML.includes('id="ttCopyShareLinkBtn"')
+  );
+
+  // ZH malicious ?url=javascript:alert(1) check
+  let zhReplaced = null;
+  const zhScanUrl = mk("ttScanUrl");
+  const zhNotice = mk("ttScanPrefillNotice");
+  vm.runInNewContext(tradetwinJsSrc, {
+    window: { dispatchEvent() {}, addEventListener() {} },
+    CustomEvent: class {},
+    document: {
+      readyState: "complete",
+      documentElement: { lang: "zh-CN" },
+      body: { classList: { add() {}, remove() {} }, appendChild() {}, removeChild() {} },
+      getElementById(id) { return id === "ttScanUrl" ? zhScanUrl : id === "ttScanPrefillNotice" ? zhNotice : null; },
+      createElement() { return { click() {} }; },
+      querySelectorAll() { return []; },
+      addEventListener() {},
+    },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    navigator: { sendBeacon() { return true; } },
+    location: { origin: "https://source.agiscorecard.com", pathname: "/zh/tradetwin", search: "?url=javascript%3Aalert(1)", hash: "" },
+    history: { replaceState(_s, _t, u) { zhReplaced = u; } },
+    URL: globalThis.URL,
+    setTimeout() { return 0; },
+    fetch: async () => new Response("{}", { status: 404 }),
+  });
+  ok(
+    "ZH /zh/tradetwin strips malicious ?url=javascript:alert(1) to /zh/tradetwin while leaving #ttScanUrl empty and #ttScanPrefillNotice hidden",
+    zhReplaced === "/zh/tradetwin" && zhScanUrl.value === "" && zhNotice.hidden === true
+  );
+}
+
+// 12. Bilingual HTML structural, V3.0 CRO, FAQ JSON-LD parity, and >=99/100 6-gate readiness across built + all 18 curated verticals (36 pages)
 function unescHtml(s) {
   return s
     .replace(/&amp;/g, "&")
@@ -1219,11 +1602,12 @@ function unescHtml(s) {
     .replace(/&#x27;/gi, "'");
 }
 
+const HTS_10_DIGIT_CHECK_RE = /\b\d{4}\.\d{2}\.(?:\d{4}|\d{2}\.\d{2})\b/;
 const expansionQueueDoc = JSON.parse(fs.readFileSync(path.resolve(HERE, "..", "data", "expansion-queue.json"), "utf8"));
 const builtVerticalSlugs = (expansionQueueDoc.items || [])
   .filter((it) => it && it.status === "built" && typeof it.slug === "string" && it.slug.startsWith("tradetwin/"))
   .map((it) => it.slug.replace(/^tradetwin\//, ""));
-ok("expansion-queue.json lists >=9 built TradeTwin vertical playbooks", builtVerticalSlugs.length >= 9);
+ok("expansion-queue.json lists >=10 built TradeTwin vertical playbooks", builtVerticalSlugs.length >= 10);
 
 const siteRobotsTxt = fs.readFileSync(path.join(SITE, "robots.txt"), "utf8");
 const pageTargets = [
@@ -1267,27 +1651,118 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang, isPlay
     const noSibHtml = html.replace(/<div class="tt-playbook-grid">[\s\S]*?<\/div>/i, "");
     const noSibAudit = analyzeExporterPage({ html: noSibHtml, robotsTxt: siteRobotsTxt, robotsFetched: true });
     ok(
-      `${rel} scores >=90/100 (${auditRep.overallScore}/100, isolated=${noSibAudit.overallScore}/100) and 10/10 freshness on analyzeExporterPage`,
-      auditRep.overallScore >= 90 &&
-        noSibAudit.overallScore >= 90 &&
+      `${rel} scores >=95/100 (${auditRep.overallScore}/100, isolated=${noSibAudit.overallScore}/100), 10/10 freshness, and 0 10-digit HTS claims`,
+      auditRep.overallScore >= 95 &&
+        noSibAudit.overallScore >= 95 &&
         freshGate?.score === 10 &&
-        freshGate?.status === "pass"
+        freshGate?.status === "pass" &&
+        !HTS_10_DIGIT_CHECK_RE.test(html)
     );
   }
 }
 
+// Verify ALL 18 curated bilingual verticals (36 pages: 10 built + 8 verified_ready) in-memory from gen_tradetwin_playbooks.py (0 disk writes)
+{
+  const wave2Slugs = new Set([
+    "linear-motion-guides-ballscrews",
+    "industrial-heat-exchangers-chillers",
+    "pneumatic-valves-air-prep",
+    "optical-transceivers-fiber-cables",
+  ]);
+  const pyScript = [
+    "import importlib.util, json, pathlib",
+    "here = pathlib.Path('sites/buysomething/tools/gen_tradetwin_playbooks.py').resolve()",
+    "spec = importlib.util.spec_from_file_location('gtp', here)",
+    "mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)",
+    "site = here.parent.parent / 'site'",
+    "duty = json.loads((site / 'duty-stack.json').read_text(encoding='utf-8'))",
+    "ladder = json.loads((site / 's301-ladder.json').read_text(encoding='utf-8'))",
+    "recalls = json.loads((site / 'recalls.json').read_text(encoding='utf-8'))",
+    "q = {'updated':'2026-12-02','items':[{'slug':'tradetwin/'+v['slug'],'status':'built','built_at':'2026-12-02'} for v in mod.VERTICALS]}",
+    "pages = mod.expected_outputs(duty, ladder, recalls, q)",
+    "print(json.dumps({str(pathlib.Path(k).resolve().relative_to(site)): v for k, v in pages.items()}))",
+  ].join("; ");
+  const renderedMap = JSON.parse(
+    execFileSync("python3", ["-B", "-c", pyScript], {
+      cwd: path.resolve(HERE, "../../.."),
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+    })
+  );
+  const relKeys = Object.keys(renderedMap).sort();
+  ok("gen_tradetwin_playbooks.py renders all 18 curated verticals into 36 bilingual pages in memory", relKeys.length === 36);
+  let all36Pass = true;
+  for (const rel of relKeys) {
+    const html = renderedMap[rel];
+    const slug = path.basename(rel, ".html");
+    const minFull = wave2Slugs.has(slug) ? 99 : 95;
+    const auditRep = analyzeExporterPage({ html, robotsTxt: siteRobotsTxt, robotsFetched: true });
+    const freshGate = auditRep.checks.find((c) => c.id === "freshness");
+    const noSibHtml = html.replace(/<div class="tt-playbook-grid">[\s\S]*?<\/div>/i, "");
+    const noSibAudit = analyzeExporterPage({ html: noSibHtml, robotsTxt: siteRobotsTxt, robotsFetched: true });
+    const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)];
+    const faqLd = ldMatches.map((m) => JSON.parse(m[1])).find((x) => x["@type"] === "FAQPage");
+    const visibleFaqMatches = [...html.matchAll(/<article class="tt-faq-item">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>\s*<\/article>/g)];
+    const faqOk =
+      Boolean(faqLd) &&
+      visibleFaqMatches.length === faqLd.mainEntity.length &&
+      faqLd.mainEntity.every(
+        (ent, idx) =>
+          unescHtml(visibleFaqMatches[idx][1].trim()) === ent.name &&
+          unescHtml(visibleFaqMatches[idx][2].trim()) === ent.acceptedAnswer.text
+      );
+    if (
+      auditRep.overallScore < minFull ||
+      noSibAudit.overallScore < 95 ||
+      freshGate?.score !== 10 ||
+      freshGate?.status !== "pass" ||
+      HTS_10_DIGIT_CHECK_RE.test(html) ||
+      !faqOk
+    ) {
+      console.error(`FAIL curated playbook ${rel}: full=${auditRep.overallScore} (min ${minFull}), iso=${noSibAudit.overallScore}, fresh=${freshGate?.score}, faqOk=${faqOk}`);
+      all36Pass = false;
+    }
+  }
+  ok(
+    "All 36 bilingual pages across all 18 curated verticals score >=95/100 full & isolated (and >=99/100 on all 8 Wave-2 pages), 10/10 freshness, 0 10-digit HTS, and 100% FAQPage parity",
+    all36Pass
+  );
+}
+
 for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
   const wbHtml = fs.readFileSync(path.join(SITE, wbRel), "utf8");
+  const isZhWb = wbRel.startsWith("zh/");
+  const companyTagMatch = wbHtml.match(/<input\b[^>]*\bid="ttVoucherCompanyInput"[^>]*>/i);
+  const formsWithoutVoucher = [...wbHtml.matchAll(/<form\b[\s\S]*?<\/form>/gi)].every((fm) => !fm[0].includes("ttVoucherCompanyInput"));
+  const honestAccountingCopy = isZhWb
+    ? wbHtml.includes("商业收据") && wbHtml.includes("非中国国家税务总局") && wbHtml.includes("增值税")
+    : wbHtml.includes("Commercial Receipt / Technical Service Voucher") && wbHtml.includes("not a PRC State Taxation Administration VAT invoice") && wbHtml.includes("fapiao");
   ok(
-    `${wbRel} includes #proof Before/After cards, copyable 1-line MCP install (zero UTMs on /api/mcp), and Free vs 39 USDT tier table`,
+    `${wbRel} includes #proof, v1.3.0 11-tool #mcp-install (compile_b2b_llms_pack, 0 UTMs), #ttScanPrefillNotice, #ttVoucherSamplePreview, #ttVoucherLiveBox (outside <form>, no name attr), and honest non-fapiao copy`,
     wbHtml.includes('id="proof"') &&
       wbHtml.includes("tt-proof-before") &&
       wbHtml.includes("tt-proof-after") &&
       wbHtml.includes('id="mcp-install"') &&
+      wbHtml.includes("v1.3.0 · 11") &&
+      wbHtml.includes("compile_b2b_llms_pack") &&
+      !wbHtml.includes("v1.2 · 10") &&
+      !wbHtml.includes("View All 10 MCP Tools") &&
+      !wbHtml.includes("查看全部 10 个 MCP 工具") &&
       wbHtml.includes("claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp") &&
       !wbHtml.includes("api/mcp?utm_") &&
       wbHtml.includes('id="ttTierCompareTable"') &&
-      wbHtml.includes("39 USDT")
+      wbHtml.includes("39 USDT") &&
+      wbHtml.includes('id="ttScanPrefillNotice"') &&
+      wbHtml.includes('id="ttVoucherSamplePreview"') &&
+      wbHtml.includes('id="ttVoucherLiveBox"') &&
+      wbHtml.includes('id="ttVoucherCard"') &&
+      wbHtml.includes('id="ttPrintVoucherBtn"') &&
+      wbHtml.includes('id="ttDownloadVoucherBtn"') &&
+      Boolean(companyTagMatch) &&
+      companyTagMatch[0].includes('autocomplete="off"') &&
+      !/\bname\s*=/i.test(companyTagMatch[0]) &&
+      formsWithoutVoucher &&
+      honestAccountingCopy
   );
 }
 

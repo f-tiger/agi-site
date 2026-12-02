@@ -95,9 +95,18 @@ class MarketingQueueTests(unittest.TestCase):
  def test_tradetwin_entries_isolate_checkout_and_retain_campaign_fields(self):
   root=pathlib.Path(__file__).resolve().parents[2]
   catalog=json.loads((root/'data/marketing/campaigns.json').read_text())
+  tt_ids=['tradetwin-audit-zh','tradetwin-audit-en','tradetwin-batch50-pass']
+  tt_entries=[c for c in catalog['campaigns'] if c['id'].startswith('tradetwin-')]
+  self.assertEqual([c['id'] for c in tt_entries],tt_ids)
+  for c in tt_entries:
+   self.assertEqual(dt.date.fromisoformat(c['reviewed_at']).isoformat(),'2026-12-02')
+   self.assertNotIn('—',c['draft'])
+  tt_day=max(c['reviewed_at'] for c in tt_entries)
+  self.assertEqual(tt_day,'2026-12-02')
+  self.assertLessEqual(tt_day,dt.date.today().isoformat())
   # Even when BPJ checkout is live, buysomething paid pass must stay blocked until buysomething's own status is live.
   bpj_only={'ok':True,'selling':True,'mode':'live'}
-  plan=compile_plan(catalog,bpj_only,'2026-11-30')
+  plan=compile_plan(catalog,bpj_only,tt_day)
   by_id={r['id']:r for r in plan['campaigns']}
   self.assertEqual(by_id['tradetwin-audit-zh']['state'],'draft_ready')
   self.assertEqual(by_id['tradetwin-audit-en']['state'],'draft_ready')
@@ -105,10 +114,16 @@ class MarketingQueueTests(unittest.TestCase):
   self.assertEqual(by_id['tradetwin-batch50-pass']['blockers'],['live_checkout_not_ready'])
   # Once buysomething reports live checkout, tradetwin-batch50-pass becomes draft_ready automatically.
   both_live={'ok':True,'selling':True,'mode':'live','sites':{'buysomething':{'ok':True,'selling':True,'mode':'live'}}}
-  plan_live=compile_plan(catalog,both_live,'2026-11-30')
+  plan_live=compile_plan(catalog,both_live,tt_day)
   by_id_live={r['id']:r for r in plan_live['campaigns']}
   self.assertEqual(by_id_live['tradetwin-batch50-pass']['state'],'draft_ready')
-  for cid in ['tradetwin-audit-zh','tradetwin-audit-en','tradetwin-batch50-pass']:
+  # Fail-closed guard when today < reviewed_at (age < 0) or today - reviewed_at > 30 days (age = 31 > 30).
+  for stale_day in ['2026-11-30','2027-01-02']:
+   by_stale={r['id']:r for r in compile_plan(catalog,both_live,stale_day)['campaigns']}
+   for cid in tt_ids:
+    self.assertEqual(by_stale[cid]['state'],'blocked')
+    self.assertEqual(by_stale[cid]['blockers'],['review_stale'])
+  for cid in tt_ids:
    script="import {campaignFields} from './tools/fleet-analytics/campaign.mjs'; console.log(JSON.stringify(campaignFields(new URL(process.argv[1]).search)));"
    parsed=json.loads(subprocess.check_output(['node','--input-type=module','-e',script,by_id_live[cid]['url']],cwd=root,text=True))
    self.assertEqual(parsed,{'campaign_source':'owned','campaign_medium':'owned','campaign_name':cid})

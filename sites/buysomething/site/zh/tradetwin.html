@@ -211,6 +211,7 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
             </div>
           </div>
 
+          <p id="ttScanPrefillNotice" class="tt-prefill-notice" role="status" aria-live="polite" hidden>已为您预填待检独立站网址 — 请点击上方「立即实测诊断」开始 6 项抓取检测（未点击前绝不自动发起扫描）。</p>
           <p id="ttScanError" style="margin-top:12px;color:var(--red);font-size:0.88rem;font-weight:600" hidden></p>
           <div id="ttScanReport" class="tt-report" hidden aria-live="polite"></div>
         </div>
@@ -422,11 +423,11 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
         <div class="tt-panel tt-mcp-box" id="mcp-install">
           <div class="tt-mcp-head">
             <div>
-              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.2 · 10 个免密钥机器工具 (CC BY 4.0)</p>
+              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.3.0 · 11 个免密钥机器工具 (CC BY 4.0)</p>
               <h3>一行命令把 SourceRadar + TradeTwin 接入 Claude Code、Cursor 与海外 AI 寻源工作流</h3>
-              <p class="tt-section-sub" style="margin-top:4px">无需 API Key、无需注册账号。让建站工程师或采购代理实时调用 2026-06-24 最新美国关税栈、77 项 301 加征阶梯、CBP CROSS 海关裁定、CPSC 召回核查、<code>audit_supplier_page</code> 与 <code>b2b_carton_landed_cost</code>。</p>
+              <p class="tt-section-sub" style="margin-top:4px">无需 API Key、无需注册账号。让建站工程师或采购代理实时调用 2026-06-24 最新美国关税栈、77 项 301 加征阶梯、CBP CROSS 海关裁定、CPSC 召回核查、<code>audit_supplier_page</code>、<code>b2b_carton_landed_cost</code> 与 <code>compile_b2b_llms_pack</code>（1–3 款 SKU 免费编译 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD）。</p>
             </div>
-            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">查看全部 10 个 MCP 工具 &rarr;</a>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">查看全部 11 个 MCP 工具 &rarr;</a>
           </div>
           <div class="tt-mcp-rows">
             <div class="tt-mcp-cmd-row">
@@ -622,6 +623,11 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
                 <td>内存瞬时编译 — 服务端 D1 数据库 <code>0</code> 留存客户 SKU、FOB 价格或 CSV 明细</td>
                 <td>内存瞬时编译 — 服务端 D1 数据库 <code>0</code> 留存客户 SKU、FOB 价格或 CSV 明细</td>
               </tr>
+              <tr>
+                <td><strong>企业财务报销与入账凭证</strong></td>
+                <td>$0 免费版无需付款入账</td>
+                <td>随单附赠：可打印 / 下载<strong>《商业收据 / 软件技术服务报销入账凭证》</strong>（含链上 <code>TxHash</code>、<code>39.00 USDT</code> 结算额、UTC 时间戳及纯浏览器内存填写的公司抬头 · 服务端 <code>0</code> 留存；属跨境数字技术服务商业收据，非中国税务局增值税发票）</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -648,6 +654,7 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
               <li>输出整站 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + 多品核价中枢</li>
               <li>BSC 链上终局区块确认后当场签发无状态 <code>tt_...</code> 通行证</li>
               <li>无自动续费月租 · 服务端零留存工厂价格表数据</li>
+              <li>附赠可打印<strong>《商业收据 / 软件技术服务报销入账凭证》</strong>（含 <code>TxHash</code> 与纯本地填写公司抬头）</li>
             </ul>
             <div id="ttPassCheckoutWrap" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px">
               <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">先免费试用 3-SKU 批量编译 &uarr;</a>
@@ -659,6 +666,20 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
                 <span>我确认将通过 <strong>BNB Smart Chain (BEP-20, Chain ID 56)</strong> 转入精确到小数点后 6 位的 <strong>USDT</strong> 金额，购买一次性买断（无自动续费）的 50-SKU 批量编译通行证。</span>
               </label>
               <button id="ttWeb3QuoteBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">生成专属 39.00xxxx USDT 订单</button>
+              <details id="ttVoucherSamplePreview" class="tt-voucher-sample">
+                <summary>需要企业财务报销入账？点击预览随单附赠《商业收据 / 技术服务凭证》样本</summary>
+                <div class="tt-voucher-sample-body">
+                  <p class="tt-voucher-badge">报销凭证样本预览 · 链上核验通过后当场生成</p>
+                  <p class="tt-voucher-title">商业收据 / 软件技术服务报销入账凭证 (Commercial Receipt / Technical Service Voucher)</p>
+                  <dl class="tt-voucher-dl">
+                    <div><dt>单据编号与 UTC 时间</dt><dd>TT-RCPT-w3_sample · YYYY-MM-DDTHH:MM:SSZ</dd></div>
+                    <div><dt>采购方 / 报销公司抬头</dt><dd>［核验通过后在浏览器本地选填公司名称 —— 100% 纯前端内存生成，服务端 0 留存］</dd></div>
+                    <div><dt>软件技术服务明细</dt><dd>TradeTwin AI 50-SKU 外贸独立站 /llms.txt 与 ItemList JSON-LD 批量编译通行证（一次性买断，无自动续费）</dd></div>
+                    <div><dt>实付金额与链上凭据</dt><dd>39.00xxxx USDT（BNB Smart Chain BEP-20, Chain ID 56 · 标价折合 $39.00 USD）+ BSC 终局区块 TxHash</dd></div>
+                  </dl>
+                  <p class="tt-voucher-note">财务合规说明：本单据为跨境数字软件技术服务商业收据及链上结算核验凭证（支持一键打印 / 另存 PDF / 下载离线 HTML），供企业内部财务报销入账留档；明确非中国国家税务总局监制增值税专用/普通发票（非税务抵扣 Fapiao）。</p>
+                </div>
+              </details>
               <div id="ttWeb3QuoteDetails" class="tt-web3-quote-box" hidden>
                 <div class="tt-web3-kv">
                   <span>精确转账金额 (BEP-20 USDT): <strong id="ttWeb3Amount" class="tt-web3-mono"></strong></span>
@@ -679,6 +700,17 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
                 <p style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:4px">链上终局确认成功！您的 50-SKU 通行证已自动填入上方第三步：</p>
                 <code id="ttWeb3IssuedToken" class="tt-web3-mono" style="display:block;margin-bottom:8px"></code>
                 <a id="ttWeb3JumpBatchBtn" href="#batch" class="tt-btn tt-btn-primary tt-btn-sm">立即上传 50 款 SKU 批量编译 &uarr;</a>
+                <div id="ttVoucherLiveBox" class="tt-voucher-live" hidden>
+                  <div class="tt-voucher-input-wrap">
+                    <label for="ttVoucherCompanyInput">选填采购企业 / 报销抬头（100% 仅保存在当前浏览器内存，绝不上传服务器）：</label>
+                    <input id="ttVoucherCompanyInput" type="text" maxlength="120" autocomplete="off" placeholder="例如：深圳市某某精密五金制品有限公司 / Apex Hardware Co., Ltd.">
+                  </div>
+                  <div id="ttVoucherCard" class="tt-voucher-card" role="region" aria-label="商业收据与软件技术服务报销入账凭证"></div>
+                  <div class="tt-voucher-actions">
+                    <button id="ttPrintVoucherBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">打印凭证 / 另存 PDF</button>
+                    <button id="ttDownloadVoucherBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">下载商业收据 (.html)</button>
+                  </div>
+                </div>
               </div>
             </div>
             <p class="price-note" id="ttPassNote"><strong>收款状态如实披露：</strong>正在检测实时自助收款通道… 每次 1–3 款 SKU 批量编译永久免费。</p>

@@ -261,6 +261,86 @@
       "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
+      "slug": "tradetwin/linear-motion-guides-ballscrews",
+      "working_title": "ISO 3408 / ISO 12090 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §232/§301 Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-02",
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "ball screw",
+        "linear guide",
+        "8483",
+        "8482",
+        "bearing",
+        "steel",
+        "section 232",
+        "section 301"
+      ],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+    },
+    {
+      "slug": "tradetwin/industrial-heat-exchangers-chillers",
+      "working_title": "ASME BPVC Sec. VIII / UL 1995 Brazed Plate Heat Exchangers & C11000/SS316L Liquid Cold Plates: Thermal Schema & §301 Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-02",
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "heat exchanger",
+        "cold plate",
+        "chiller",
+        "8419",
+        "8418",
+        "datacenter",
+        "cooling",
+        "section 301"
+      ],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+    },
+    {
+      "slug": "tradetwin/pneumatic-valves-air-prep",
+      "working_title": "ISO 15407 / ISO 8573-1 IO-Link Solenoid Valve Islands & FRL Air Preparation Units: Cv Flow Schema & §301 Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-02",
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "pneumatic",
+        "solenoid valve",
+        "manifold",
+        "frl",
+        "8481",
+        "8421",
+        "automation",
+        "section 301"
+      ],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+    },
+    {
+      "slug": "tradetwin/optical-transceivers-fiber-cables",
+      "working_title": "IEEE 802.3ck / CMIS 5.2 400G/800G OSFP/QSFP-DD Optical Transceivers, AOCs & <500m Pre-Terminated MTP/MPO Fiber Patch Cords (Excluding Bulk Telecom Drums): MSA Schema & §301/EU Duty Guide",
+      "status": "verified_ready",
+      "verified_at": "2026-12-02",
+      "hts_chapters": [
+        "85",
+        "90"
+      ],
+      "signal_keywords": [
+        "optical",
+        "transceiver",
+        "fiber",
+        "8517",
+        "8544",
+        "datacenter",
+        "section 301"
+      ],
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+    },
+    {
       "slug": "tradetwin/medical-lab-consumables",
       "working_title": "ISO 13485 Labware & Medical Disposables: FDA 510(k)/CE MDR Text Proof & Landed-Cost Guide",
       "status": "rejected",
@@ -279,58 +359,65 @@
       "rejected_reason": "Red-Team veto (.agents/product-marketing.md Anti-Persona a): USTR Note 31 imposes 100% Section 301 tariffs on syringes/needles (HTSUS 9903.91.03, exclusion 9903.91.10 expired 2026-01-01) and medical/surgical gloves (9903.91.08), hospital procurement is locked behind closed GPO contracts (Vizient/Premier/HealthTrust) & FDA 510(k) registration, and non-clinical Ch. 39 / ISO 13485 cleanroom polymers overlap #5 tradetwin/injection-molding-silicone."
     },
     {
-      "slug": "tradetwin/linear-motion-guides-ballscrews",
-      "working_title": "ISO 3408 / DIN 69051 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §232/§301 Guide",
-      "status": "queued",
+      "slug": "tradetwin/precision-die-casting-heatsinks",
+      "working_title": "IATF 16949 Aluminum Die-Cast Housings & Skived-Fin Liquid/Air Heatsinks: Thermal Resistance Schema & §232/§301 Guide",
+      "status": "rejected",
+      "rejected_at": "2026-12-02",
+      "vetoed_by": "red_team_advocate_r2",
       "hts_chapters": [
-        "84"
+        "76",
+        "84",
+        "85"
       ],
       "signal_keywords": [
-        "ball screw",
-        "linear guide",
-        "8483",
-        "8482",
-        "bearing",
-        "steel",
+        "die casting",
+        "heatsink",
+        "aluminum",
+        "7616",
+        "8419",
+        "8503",
         "section 232"
       ],
-      "next_action": "Wave-2 industrial reserve: author bilingual playbook (8483.40 vs 8482.10 + A-570-601 bearing AD scope check) + register in business.mjs after robotics-motion-actuators promotes."
+      "rejected_reason": "Red-Team veto (.agents/product-marketing.md v2 Wargame / Anti-Persona d): (1) Presidential Proclamations 11021 (2026-04-02) & 11032 (2026-06-01, 91 FR 34085) impose a 50% full-value Section 232 tariff across HTSUS Chapter 76 aluminum articles (including 7616.99 castings/heatsinks) on top of 25% China Section 301 + 2.5% MFN (= 77.5% duty before AD/CVD); (2) Commerce's active China Aluminum Extrusions AD/CVD Orders (A-570-967 / C-570-968, continued 87 FR 66130, 86.01% PRC-wide AD + 374%+ PRC-wide CVD) trap extruded/skived 6063/6061 heatsink blanks & fabricated heatsinks that fail the narrow finished-thermal-testing exclusion; (3) IATF 16949 HPDC housings require $15k-$80k H13 steel dies and closed Tier-1 automotive PPAP portals rather than self-serve web samples; and (4) severe cannibalization across #1 tradetwin/cnc-enclosures (7616.99), #4 tradetwin/led-industrial-lighting, #10 tradetwin/robotics-motion-actuators (8503), and #16 tradetwin/industrial-heat-exchangers-chillers (8419.50 copper/SS316L cold plates)."
     },
     {
-      "slug": "tradetwin/industrial-heat-exchangers-chillers",
-      "working_title": "ASME BPVC Sec VIII / UL 1995 Brazed Plate Heat Exchangers & Datacenter Liquid Cold Plates: Thermal Schema & §301 Guide",
+      "slug": "tradetwin/machine-vision-telecentric-optics",
+      "working_title": "C-Mount Bi-Telecentric Machine-Vision Lenses & Coaxial AOI Inspection Subassemblies: MTF/Distortion Schema & §301 Guide",
       "status": "queued",
       "hts_chapters": [
-        "84"
+        "90"
       ],
       "signal_keywords": [
-        "heat exchanger",
-        "cold plate",
-        "chiller",
-        "8419",
-        "datacenter",
-        "cooling",
+        "telecentric",
+        "machine vision",
+        "lens",
+        "optics",
+        "9002",
+        "9031",
+        "semiconductor",
         "section 301"
       ],
-      "next_action": "Wave-2 industrial reserve: verify HTS 8419.50 vs §232 copper/stainless derivative scope + author bilingual playbook + register route in business.mjs."
+      "next_action": "Wave-3 CMI industrial reserve (non-medical Ch. 90, 0% MFN + 25% §301, 0% §232, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-2 runway drains below 3."
     },
     {
-      "slug": "tradetwin/pneumatic-valves-air-prep",
-      "working_title": "ISO 15407 / ISO 8573-1 Industrial Solenoid Valve Islands & FRL Air Preparation Units: Cv Flow Schema & §301 Guide",
+      "slug": "tradetwin/technical-ceramics-alumina-aln",
+      "working_title": "Mohs >=9 Precision Sintered Alumina (Al2O3) & Aluminum Nitride (AlN) Substrates & Semiconductor Vacuum Chucks: Dielectric/Thermal Schema & §301 Guide",
       "status": "queued",
       "hts_chapters": [
-        "84"
+        "69",
+        "85"
       ],
       "signal_keywords": [
-        "pneumatic",
-        "solenoid valve",
-        "manifold",
-        "frl",
-        "8481",
-        "8421",
-        "automation"
+        "alumina",
+        "aluminum nitride",
+        "ceramic",
+        "substrate",
+        "6909",
+        "8546",
+        "semiconductor",
+        "section 301"
       ],
-      "next_action": "Wave-2 industrial reserve: verify HTS 8481.20 pneumatic transmission valves vs 8421.39 FRL dryers + author bilingual playbook + register route in business.mjs."
+      "next_action": "Wave-3 CMI industrial reserve (untouched Ch. 69 non-metallic inorganic ceramics, 0% §232 immunity, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-2 runway drains below 3."
     }
   ]
 }

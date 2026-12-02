@@ -44,6 +44,15 @@
       web3QuoteReady: "Order #{id} reserved: send exact BEP-20 USDT amount before window expiry, then paste TxHash.",
       pilotStored: "Recorded in Pro Cloud waitlist (zero charge). Need 4–50 SKUs today? Use the live 50-SKU Batch Pass on the left.",
       pilotErr: "Enter a valid corporate email address.",
+      prefillNotice: 'Diagnostic URL prefilled — click "Run Live Audit" above to run the 6-gate check (zero network scan fires until you click).',
+      copyShareLinkBtn: "Copy Shareable Audit Link",
+      copiedShareLink: "Copied Shareable Audit Link",
+      voucherBadge: "VERIFIED ON-CHAIN · COMMERCIAL RECEIPT",
+      voucherTitle: "Commercial Receipt / Technical Service Voucher",
+      voucherDefaultBuyer: "(Corporate / Export Operations Buyer — enter company title above if needed)",
+      voucherServiceDesc: "TradeTwin AI — 50-SKU B2B Catalog /llms.txt & ItemList JSON-LD Batch Compiler Pass (One-Time Technical Software Service, $0 Recurring)",
+      voucherNote:
+        "Accounting & privacy disclosure: International digital software technical service receipt and verified on-chain settlement voucher for corporate expense reimbursement. Explicitly not a PRC State Taxation Administration VAT invoice (fapiao). Buyer / Company Title is rendered 100% in local browser memory — 0 PII transmitted to or stored on server.",
     },
     zh: {
       scanning: "正在实时抓取 HTTP / robots.txt / JSON-LD 结构化规格...",
@@ -82,6 +91,15 @@
       web3QuoteReady: "订单 #{id} 已锁定：请在有效期内转入精确金额后粘贴 TxHash 领码。",
       pilotStored: "已登记至 Pro 云托管内测队列（零扣费）。若需立即编译 4–50 款 SKU，可直接使用左侧 50-SKU 通行证。",
       pilotErr: "请输入有效的企业或工作邮箱。",
+      prefillNotice: "已为您预填待检独立站网址 — 请点击上方「立即实测诊断」开始 6 项抓取检测（未点击前绝不自动发起扫描）。",
+      copyShareLinkBtn: "复制可分享诊断链接",
+      copiedShareLink: "已复制诊断分享链接",
+      voucherBadge: "链上终局已核验 · 财务报销凭证",
+      voucherTitle: "商业收据 / 软件技术服务报销入账凭证 (Commercial Receipt / Technical Service Voucher)",
+      voucherDefaultBuyer: "（采购企业 —— 如需报销抬头请在上方输入框本地填写）",
+      voucherServiceDesc: "TradeTwin AI — 50-SKU 外贸独立站 /llms.txt 与 ItemList JSON-LD 批量编译通行证（一次性软件技术服务，无自动续费）",
+      voucherNote:
+        "财务合规与隐私声明：本单据为跨境数字软件技术服务商业收据及链上终局结算核验凭证，供企业内部财务报销入账归档；明确非中国国家税务总局监制增值税专用/普通发票（非税务抵扣 Fapiao）。采购企业抬头 100% 在本地浏览器内存生成，服务端 0 上传、0 留存。",
     },
   }[isZh ? "zh" : "en"];
 
@@ -152,6 +170,276 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  var SHAREABLE_BLOCKED_SUFFIXES = [
+    ".local", ".localhost", ".internal", ".invalid", ".test", ".example",
+    ".lan", ".home", ".arpa", ".onion", ".workers.dev", ".pages.dev", ".localdomain"
+  ];
+
+  function validateShareableScanUrl(raw) {
+    if (typeof raw !== "string") return null;
+    var trimmed = raw.trim();
+    if (!trimmed || trimmed.length > 512) return null;
+    if (/[\u0000-\u001f\u007f]/.test(trimmed)) return null;
+    if (!/^https?:\/\//i.test(trimmed)) return null;
+    var authorityPart = trimmed.split(/[?#]/)[0];
+    if (authorityPart.indexOf("\\") !== -1) return null;
+
+    var proto = "";
+    var rawHost = "";
+    var port = "";
+    var pathname = "/";
+    var search = "";
+
+    if (typeof URL === "function") {
+      var u;
+      try {
+        u = new URL(trimmed);
+      } catch (e) {
+        return null;
+      }
+      if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+      if (u.username || u.password) return null;
+      proto = u.protocol;
+      port = u.port || "";
+      rawHost = String(u.hostname || "").toLowerCase();
+      var cleanHost = rawHost.replace(/\.$/, "");
+      if (!cleanHost || cleanHost.slice(-1) === "." || cleanHost === "localhost" || cleanHost.indexOf(":") !== -1 || cleanHost.charAt(0) === "[" || cleanHost.slice(-1) === "]") {
+        return null;
+      }
+      if (port && !((proto === "https:" && port === "443") || (proto === "http:" && port === "80"))) {
+        return null;
+      }
+      if (rawHost !== cleanHost) u.hostname = cleanHost;
+      rawHost = cleanHost;
+      u.hash = "";
+      pathname = u.pathname || "/";
+      search = u.search || "";
+    } else {
+      var m = /^(https?:)\/\/([^/?#]*)([^?#]*)(\?[^#]*)?(?:#[\s\S]*)?$/i.exec(trimmed);
+      if (!m) return null;
+      proto = m[1].toLowerCase();
+      var auth = m[2];
+      if (!auth || auth.indexOf("@") !== -1 || auth.indexOf("[") !== -1 || auth.indexOf("]") !== -1) return null;
+      var colonIdx = auth.indexOf(":");
+      if (colonIdx !== -1) {
+        if (auth.indexOf(":", colonIdx + 1) !== -1) return null;
+        port = auth.slice(colonIdx + 1);
+        if (!/^\d+$/.test(port)) return null;
+        if (!((proto === "https:" && port === "443") || (proto === "http:" && port === "80"))) return null;
+        rawHost = auth.slice(0, colonIdx).toLowerCase();
+      } else {
+        rawHost = auth.toLowerCase();
+      }
+      rawHost = rawHost.replace(/\.$/, "");
+      if (!rawHost || rawHost.slice(-1) === "." || rawHost === "localhost") return null;
+      pathname = m[3] || "/";
+      search = m[4] || "";
+    }
+
+    var selfSuf = ".source.agiscorecard.com";
+    if (rawHost === "source.agiscorecard.com" || rawHost.slice(-selfSuf.length) === selfSuf) {
+      return null;
+    }
+    var labels = rawHost.split(".");
+    if (labels.length < 2) return null;
+    for (var i = 0; i < labels.length; i++) {
+      var l = labels[i];
+      if (!l || l.length > 63 || !/^[a-z0-9-]+$/.test(l) || l.charAt(0) === "-" || l.slice(-1) === "-") {
+        return null;
+      }
+    }
+    var tld = labels[labels.length - 1];
+    if (!/^[a-z]{2,24}$/.test(tld)) return null;
+    for (var s = 0; s < SHAREABLE_BLOCKED_SUFFIXES.length; s++) {
+      var suf = SHAREABLE_BLOCKED_SUFFIXES[s];
+      if (rawHost === suf.slice(1) || rawHost.slice(-suf.length) === suf) return null;
+    }
+    return proto + "//" + rawHost + pathname + search;
+  }
+
+  function toCanonicalHttpsScanUrl(raw) {
+    var valid = validateShareableScanUrl(raw);
+    if (!valid) return null;
+    return valid.replace(/^http:\/\//i, "https://");
+  }
+
+  function consumeShareableUrlFromLocation() {
+    try {
+      if (typeof location === "undefined" || !location || !location.search) return null;
+      var rawSearch = String(location.search || "").replace(/^\?/, "");
+      if (!rawSearch) return null;
+      var pairs = rawSearch.split("&");
+      var foundKey = false;
+      var rawValues = [];
+      var keptPairs = [];
+      for (var i = 0; i < pairs.length; i++) {
+        var pair = pairs[i];
+        if (!pair) continue;
+        var eq = pair.indexOf("=");
+        var rawK = eq === -1 ? pair : pair.slice(0, eq);
+        var rawV = eq === -1 ? "" : pair.slice(eq + 1);
+        var decK = "";
+        var decV = "";
+        try {
+          decK = decodeURIComponent(rawK.replace(/\+/g, " "));
+        } catch (e) {
+          decK = rawK;
+        }
+        if (String(decK).toLowerCase() === "url") {
+          foundKey = true;
+          if (decK === "url") {
+            try {
+              decV = decodeURIComponent(rawV.replace(/\+/g, " "));
+            } catch (e2) {
+              decV = rawV;
+            }
+            rawValues.push(decV);
+          }
+        } else {
+          keptPairs.push(pair);
+        }
+      }
+      if (!foundKey) return null;
+      var qs = keptPairs.join("&");
+      var cleanRel = (location.pathname || "/") + (qs ? "?" + qs : "") + (location.hash || "");
+      if (typeof history !== "undefined" && history && typeof history.replaceState === "function") {
+        history.replaceState(null, "", cleanRel);
+      }
+      return rawValues.length === 1 ? rawValues[0] : "";
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Strip ?url= synchronously at script execution BEFORE deferred ES modules (consent.mjs) evaluate location.search.
+  var pendingShareableUrlParam = consumeShareableUrlFromLocation();
+
+  function maskPassToken(tok) {
+    var s = String(tok || "").trim();
+    if (!s) return "tt_verified.[HMAC-MASKED]";
+    var dot = s.indexOf(".");
+    var pub = dot > 0 ? s.slice(0, dot) : s.slice(0, 12);
+    return pub.slice(0, 28) + ".[HMAC-MASKED]";
+  }
+
+  function cleanCompanyTitle(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/[\u0000-\u001f\u007f]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 120);
+  }
+
+  function buildCommercialReceiptHtml(receiptState, companyTitle, lang) {
+    var st = receiptState && typeof receiptState === "object" ? receiptState : {};
+    var useZh = lang ? String(lang).toLowerCase().indexOf("zh") === 0 : isZh;
+    var rawOrd = String(st.orderId || "verified").replace(/^tt_/, "").slice(0, 48);
+    var receiptNo = "TT-RCPT-" + rawOrd;
+    var issuedAt = String(st.issuedAtUtc || new Date().toISOString().replace(/\.\d{3}Z$/, "Z"));
+    var cleanTitle = cleanCompanyTitle(companyTitle);
+    var buyerFallback = useZh
+      ? "（采购企业 —— 本地留空未填）"
+      : "(Corporate Buyer — optional company title left blank)";
+    var buyerText = cleanTitle || buyerFallback;
+    var amountUsdt = String(st.amountUsdt || "39.00");
+    var chainLabel = String(st.chainLabel || "BNB Smart Chain (BEP-20, Chain ID 56)");
+    var contractAddr = String(st.contractAddress || "0x55d398326f99059ff775485246999027b3197955");
+    var recipientAddr = String(st.recipientAddress || "");
+    var txHash = String(st.txHash || "");
+    var maskedToken = maskPassToken(st.tokenPrefix || st.token || "");
+
+    var docTitle = useZh
+      ? "商业收据 / 软件技术服务报销入账凭证 — " + receiptNo
+      : "Commercial Receipt / Technical Service Voucher — " + receiptNo;
+    var heading = useZh
+      ? "商业收据 / 软件技术服务报销入账凭证 (Commercial Receipt / Technical Service Voucher)"
+      : "Commercial Receipt / Technical Service Voucher";
+    var badge = useZh
+      ? "链上终局结算已核验 · 商业技术服务收据"
+      : "VERIFIED ON-CHAIN SETTLEMENT · COMMERCIAL RECEIPT";
+    var serviceDesc = useZh
+      ? "TradeTwin AI — 50-SKU 外贸独立站 /llms.txt 与 ItemList JSON-LD 批量编译通行证（一次性软件技术服务，$0 自动续费）"
+      : "TradeTwin AI — 50-SKU B2B Catalog /llms.txt & ItemList JSON-LD Batch Compiler Pass (One-Time Technical Software Service, $0 Recurring)";
+    var note = useZh
+      ? "财务合规与隐私声明：本文件系跨境数字软件技术服务商业收据及区块链终局结算核验凭证，仅供企业内部财务报销入账留档；明确非中国国家税务总局监制增值税专用发票或普通发票（非税务抵扣 Fapiao）。采购企业抬头 100% 由浏览器本地内存生成，服务端 0 上传、0 存储。"
+      : "Accounting & Privacy Disclosure: This document is an international digital software technical service commercial receipt and verified blockchain settlement voucher for corporate expense reimbursement. Explicitly not a PRC State Taxation Administration VAT invoice (fapiao). Buyer / Company Title was entered 100% in local browser memory — 0 PII transmitted to or stored on server.";
+
+    var rows = useZh
+      ? [
+          ["单据编号 (Receipt No.)", esc(receiptNo)],
+          ["签发时间 (Issued UTC)", esc(issuedAt)],
+          ["采购企业 / 报销抬头 (Buyer / Company Title)", esc(buyerText)],
+          ["服务提供方 (Service Provider)", "SourceRadar &middot; TradeTwin AI (https://source.agiscorecard.com/tradetwin)"],
+          ["软件技术服务项目 (Technical Service)", esc(serviceDesc)],
+          ["实付结算金额 (Amount Paid)", "<strong>" + esc(amountUsdt) + " USDT</strong>（标价 39.00 USDT / 折合 $39.00 USD 一次性买断）"],
+          ["结算网络与合约 (Settlement Network)", esc(chainLabel) + " &middot; USDT Contract <code>" + esc(contractAddr) + "</code>"],
+          ["链上终局交易哈希 (Verified BSC TxHash)", "<code>" + esc(txHash) + "</code>" + (recipientAddr ? "<br>收款地址 (Recipient): <code>" + esc(recipientAddr) + "</code>" : "")],
+          ["通行证脱敏编号 (Pass Reference)", "<code>" + esc(maskedToken) + "</code>"],
+        ]
+      : [
+          ["Receipt Number", esc(receiptNo)],
+          ["Issued Timestamp (UTC)", esc(issuedAt)],
+          ["Buyer / Company Title", esc(buyerText)],
+          ["Service Provider", "SourceRadar &middot; TradeTwin AI (https://source.agiscorecard.com/tradetwin)"],
+          ["Technical Service Description", esc(serviceDesc)],
+          ["Settlement Amount Paid", "<strong>" + esc(amountUsdt) + " USDT</strong> (List Price: 39.00 USDT / $39.00 USD equiv. &middot; One-Time)"],
+          ["Blockchain Settlement Network", esc(chainLabel) + " &middot; USDT Contract <code>" + esc(contractAddr) + "</code>"],
+          ["Verified Finalized TxHash", "<code>" + esc(txHash) + "</code>" + (recipientAddr ? "<br>Recipient: <code>" + esc(recipientAddr) + "</code>" : "")],
+          ["Masked Pass Reference", "<code>" + esc(maskedToken) + "</code>"],
+        ];
+
+    var trHtml = rows
+      .map(function (pair) {
+        return "<tr><th>" + pair[0] + "</th><td>" + pair[1] + "</td></tr>";
+      })
+      .join("\n        ");
+
+    return (
+      "<!DOCTYPE html>\n" +
+      '<html lang="' + (useZh ? "zh-CN" : "en") + '">\n' +
+      "<head>\n" +
+      '  <meta charset="UTF-8">\n' +
+      '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '  <meta name="referrer" content="no-referrer">\n' +
+      '  <meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\';">\n' +
+      "  <title>" + esc(docTitle) + "</title>\n" +
+      "  <style>\n" +
+      '    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #ffffff; color: #111827; margin: 0; padding: 28px 16px; line-height: 1.5; }\n' +
+      "    .sheet { max-width: 720px; margin: 0 auto; border: 1.5px solid #111827; border-radius: 8px; padding: 24px; }\n" +
+      "    .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid #374151; padding: 2px 8px; border-radius: 999px; color: #111827; margin-bottom: 8px; }\n" +
+      "    h1 { font-size: 18px; margin: 0 0 16px; color: #111827; }\n" +
+      "    table { width: 100%; border-collapse: collapse; font-size: 13px; }\n" +
+      "    th, td { border: 1px solid #d1d5db; padding: 9px 11px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }\n" +
+      "    th { width: 32%; background: #f9fafb; color: #374151; font-weight: 700; }\n" +
+      '    code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }\n' +
+      "    .note { margin-top: 14px; font-size: 12px; color: #374151; border-top: 1px dashed #9ca3af; padding-top: 10px; }\n" +
+      "  </style>\n" +
+      "</head>\n" +
+      "<body>\n" +
+      '  <div class="sheet">\n' +
+      '    <div class="badge">' + esc(badge) + "</div>\n" +
+      "    <h1>" + esc(heading) + "</h1>\n" +
+      "    <table>\n" +
+      "      <tbody>\n" +
+      "        " + trHtml + "\n" +
+      "      </tbody>\n" +
+      "    </table>\n" +
+      '    <p class="note">' + esc(note) + "</p>\n" +
+      "  </div>\n" +
+      "</body>\n" +
+      "</html>\n"
+    );
+  }
+
+  if (typeof window !== "undefined" && window) {
+    window.TradeTwinApp = {
+      shouldSuppressBeacon: shouldSuppressBeacon,
+      validateShareableScanUrl: validateShareableScanUrl,
+      buildCommercialReceiptHtml: buildCommercialReceiptHtml,
+      maskPassToken: maskPassToken,
+    };
   }
 
   var SCAN_DEMOS = {
@@ -307,6 +595,10 @@
       );
     }).join("");
 
+    var shareTarget = !isDemo
+      ? toCanonicalHttpsScanUrl(data.finalUrl || (!pasteMode && $("ttScanUrl") ? $("ttScanUrl").value : ""))
+      : null;
+
     var actionBarHtml =
       '<div class="tt-report-actions">' +
         '<span class="tt-report-actions-hint">' + esc(I18N.reportActionHint) + "</span>" +
@@ -314,6 +606,9 @@
           ? '<button id="ttAutoFillStep2Btn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">' + esc(I18N.autoFillBtn) + "</button>"
           : "") +
         '<button id="ttDownloadAuditMdBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">' + esc(I18N.downloadAuditBtn) + "</button>" +
+        (shareTarget
+          ? '<button id="ttCopyShareLinkBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">' + esc(I18N.copyShareLinkBtn) + "</button>"
+          : "") +
       "</div>";
 
     box.innerHTML =
@@ -378,6 +673,36 @@
       });
     }
 
+    var copyShareBtn = shareTarget ? $("ttCopyShareLinkBtn") : null;
+    if (copyShareBtn && shareTarget) {
+      var onShareClick = function () {
+        var baseOrigin =
+          typeof location !== "undefined" && location && location.origin && location.origin !== "null"
+            ? location.origin
+            : "https://source.agiscorecard.com";
+        var basePath =
+          typeof location !== "undefined" && location && location.pathname
+            ? location.pathname
+            : isZh
+              ? "/zh/tradetwin"
+              : "/tradetwin";
+        var shareHref = baseOrigin + basePath + "?url=" + encodeURIComponent(shareTarget) + "#scanner";
+        if (typeof navigator !== "undefined" && navigator && navigator.clipboard && navigator.clipboard.writeText) {
+          Promise.resolve(navigator.clipboard.writeText(shareHref)).catch(function () {});
+        }
+        copyShareBtn.textContent = I18N.copiedShareLink;
+        setTimeout(function () { copyShareBtn.textContent = I18N.copyShareLinkBtn; }, 1800);
+        emitBusiness("tradetwin_export_own");
+      };
+      if (copyShareBtn._ttShareHandler && typeof copyShareBtn.removeEventListener === "function") {
+        copyShareBtn.removeEventListener("click", copyShareBtn._ttShareHandler);
+      } else if (copyShareBtn._listeners && Array.isArray(copyShareBtn._listeners.click)) {
+        copyShareBtn._listeners.click.length = 0;
+      }
+      copyShareBtn._ttShareHandler = onShareClick;
+      copyShareBtn.addEventListener("click", onShareClick);
+    }
+
     var copyBtns = box.querySelectorAll("[data-copy-prompt]");
     for (var i = 0; i < copyBtns.length; i++) {
       copyBtns[i].addEventListener("click", function (ev) {
@@ -393,7 +718,9 @@
   async function runScan(opts) {
     var btn = $("ttScanBtn");
     var errEl = $("ttScanError");
+    var noticeEl = $("ttScanPrefillNotice");
     if (errEl) errEl.hidden = true;
+    if (noticeEl) noticeEl.hidden = true;
 
     var payload = {
       url: opts.url || "",
@@ -405,6 +732,14 @@
     if (!payload.htmlPaste && !payload.url) {
       if (errEl) { errEl.textContent = I18N.enterUrlErr; errEl.hidden = false; }
       return;
+    }
+
+    if (payload.url && /^http:\/\//i.test(payload.url)) {
+      var upgradedUrl = toCanonicalHttpsScanUrl(payload.url);
+      if (upgradedUrl) {
+        payload.url = upgradedUrl;
+        if ($("ttScanUrl")) $("ttScanUrl").value = upgradedUrl;
+      }
     }
 
     if (btn) { btn.disabled = true; btn.textContent = I18N.scanning; }
@@ -612,6 +947,21 @@
   }
 
   function init() {
+    // Apply validated ?url= prefill into #ttScanUrl WITHOUT auto-running any network scan
+    var prefillCandidate = pendingShareableUrlParam !== null ? pendingShareableUrlParam : consumeShareableUrlFromLocation();
+    pendingShareableUrlParam = null;
+    if (prefillCandidate) {
+      var validPrefill = validateShareableScanUrl(prefillCandidate);
+      if (validPrefill && $("ttScanUrl")) {
+        $("ttScanUrl").value = validPrefill;
+        var prefillNoticeEl = $("ttScanPrefillNotice");
+        if (prefillNoticeEl) {
+          prefillNoticeEl.textContent = I18N.prefillNotice;
+          prefillNoticeEl.hidden = false;
+        }
+      }
+    }
+
     // Scanner mode toggle
     var pasteToggle = $("ttTogglePasteBtn");
     var pasteDrawer = $("ttPasteDrawer");
@@ -821,6 +1171,9 @@
     window.TradeTwinApp = {
       isSampleCsvPayload: isSampleCsvPayload,
       shouldSuppressBeacon: shouldSuppressBeacon,
+      validateShareableScanUrl: validateShareableScanUrl,
+      buildCommercialReceiptHtml: buildCommercialReceiptHtml,
+      maskPassToken: maskPassToken,
       SAMPLE_TEMPLATE_CSV: "\uFEFF" + SAMPLE_TEMPLATE_CSV,
     };
 
@@ -1065,6 +1418,75 @@
     renderBatchOutput();
 
     var activeWeb3OrderId = null;
+    var activeWeb3Order = null;
+    var verifiedReceiptState = null;
+
+    function renderLiveVoucherCard() {
+      var cardEl = $("ttVoucherCard");
+      if (!cardEl || !verifiedReceiptState) return;
+      var compInput = $("ttVoucherCompanyInput");
+      var cleanComp = cleanCompanyTitle(compInput ? compInput.value : "");
+      var buyerLabel = cleanComp || I18N.voucherDefaultBuyer;
+      var rawOrd = String(verifiedReceiptState.orderId || "verified").replace(/^tt_/, "").slice(0, 48);
+      var receiptNo = "TT-RCPT-" + rawOrd;
+      var dtReceipt = isZh ? "单据编号与 UTC 时间" : "Receipt No. & UTC Time";
+      var dtBuyer = isZh ? "采购企业 / 报销抬头" : "Buyer / Company Title";
+      var dtService = isZh ? "软件技术服务明细" : "Technical Service";
+      var dtSettlement = isZh ? "实付金额与结算网络" : "Settlement & Network";
+      var dtTx = isZh ? "链上终局哈希与脱敏编号" : "Verified TxHash & Pass Ref";
+
+      cardEl.innerHTML =
+        '<p class="tt-voucher-badge">' + esc(I18N.voucherBadge) + "</p>" +
+        '<p class="tt-voucher-title">' + esc(I18N.voucherTitle) + "</p>" +
+        '<dl class="tt-voucher-dl">' +
+          "<div><dt>" + esc(dtReceipt) + "</dt><dd><span class=\"tt-voucher-mono\">" + esc(receiptNo) + "</span> &middot; " + esc(verifiedReceiptState.issuedAtUtc) + "</dd></div>" +
+          "<div><dt>" + esc(dtBuyer) + "</dt><dd>" + esc(buyerLabel) + "</dd></div>" +
+          "<div><dt>" + esc(dtService) + "</dt><dd>" + esc(I18N.voucherServiceDesc) + "</dd></div>" +
+          "<div><dt>" + esc(dtSettlement) + "</dt><dd><strong>" + esc(verifiedReceiptState.amountUsdt) + " USDT</strong> &middot; " + esc(verifiedReceiptState.chainLabel) + "</dd></div>" +
+          "<div><dt>" + esc(dtTx) + "</dt><dd><span class=\"tt-voucher-mono\">" + esc(verifiedReceiptState.txHash) + "</span><br><span class=\"tt-voucher-mono\">" + esc(verifiedReceiptState.tokenPrefix) + "</span></dd></div>" +
+        "</dl>" +
+        '<p class="tt-voucher-note">' + esc(I18N.voucherNote) + "</p>";
+    }
+
+    var voucherCompanyEl = $("ttVoucherCompanyInput");
+    if (voucherCompanyEl) {
+      voucherCompanyEl.addEventListener("input", function () {
+        renderLiveVoucherCard();
+      });
+    }
+
+    var dlVoucherBtn = $("ttDownloadVoucherBtn");
+    if (dlVoucherBtn) {
+      dlVoucherBtn.addEventListener("click", function () {
+        if (!verifiedReceiptState) return;
+        var compVal = $("ttVoucherCompanyInput") ? $("ttVoucherCompanyInput").value : "";
+        var htmlDoc = buildCommercialReceiptHtml(verifiedReceiptState, compVal, isZh ? "zh" : "en");
+        var safeOrd = String(verifiedReceiptState.orderId || "verified").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 36);
+        triggerDownload("tradetwin-commercial-receipt-" + safeOrd + ".html", htmlDoc, "text/html;charset=utf-8");
+      });
+    }
+
+    var printVoucherBtn = $("ttPrintVoucherBtn");
+    if (printVoucherBtn) {
+      printVoucherBtn.addEventListener("click", function () {
+        if (!verifiedReceiptState) return;
+        var cleanupPrint = function () {
+          if (document.body && document.body.classList) {
+            document.body.classList.remove("tt-printing-voucher");
+          }
+        };
+        if (document.body && document.body.classList) {
+          document.body.classList.add("tt-printing-voucher");
+        }
+        if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") {
+          window.addEventListener("afterprint", cleanupPrint, { once: true });
+        }
+        if (typeof window !== "undefined" && window && typeof window.print === "function") {
+          window.print();
+        }
+        setTimeout(cleanupPrint, 1000);
+      });
+    }
 
     function openWeb3Drawer(ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
@@ -1105,6 +1527,13 @@
           } else {
             var ord = data.order;
             activeWeb3OrderId = ord.id;
+            activeWeb3Order = {
+              id: ord.id,
+              amount: ord.amount,
+              address: ord.address,
+              chain: ord.chain,
+              contract: ord.contract,
+            };
             var amtEl = $("ttWeb3Amount");
             var addrEl = $("ttWeb3Address");
             var expEl = $("ttWeb3Expires");
@@ -1186,6 +1615,18 @@
             if ($("ttWeb3IssuedToken")) $("ttWeb3IssuedToken").textContent = data.token;
             if (readyBox) readyBox.hidden = false;
             if (msgEl) msgEl.hidden = true;
+            verifiedReceiptState = {
+              orderId: String(data.session || activeWeb3OrderId || "verified"),
+              amountUsdt: (activeWeb3Order && activeWeb3Order.amount) || "39.00",
+              recipientAddress: (activeWeb3Order && activeWeb3Order.address) || "",
+              contractAddress: (activeWeb3Order && activeWeb3Order.contract) || "0x55d398326f99059ff775485246999027b3197955",
+              chainLabel: "BNB Smart Chain (BEP-20, Chain ID 56)",
+              txHash: tx.toLowerCase(),
+              issuedAtUtc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+              tokenPrefix: maskPassToken(data.token),
+            };
+            if ($("ttVoucherLiveBox")) $("ttVoucherLiveBox").hidden = false;
+            renderLiveVoucherCard();
             emitBusiness("tradetwin_checkout_verified");
           } else if (msgEl) {
             msgEl.style.color = "var(--red)";
