@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精密行星/谐波减速机与机器人关节模组独立站：背隙刚度存证与 2026 301 核价指南</title>
+  <meta name="description" content="面向苏州、深圳、杭州、东莞谐波减速机、精密行星减速机与具身智能一体化关节模组（QDD）出海厂商：把弧分背隙、扭矩密度、ROS 2 协议与第 84/85 章到岸成本写成 AI 首选结构。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/zh/tradetwin/robotics-motion-actuators">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin/robotics-motion-actuators">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin/robotics-motion-actuators">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin/robotics-motion-actuators">
+  <meta property="og:title" content="精密行星/谐波减速机与机器人关节模组独立站：背隙刚度存证与 2026 301 核价指南">
+  <meta property="og:description" content="面向苏州、深圳、杭州、东莞谐波减速机、精密行星减速机与具身智能一体化关节模组（QDD）出海厂商：把弧分背隙、扭矩密度、ROS 2 协议与第 84/85 章到岸成本写成 AI 首选结构。">
+  <meta property="og:url" content="https://source.agiscorecard.com/zh/tradetwin/robotics-motion-actuators">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "精密行星/谐波减速机与机器人关节模组独立站：背隙刚度存证与 2026 301 核价指南",
+  "description": "面向苏州、深圳、杭州、东莞谐波减速机、精密行星减速机与具身智能一体化关节模组（QDD）出海厂商：把弧分背隙、扭矩密度、ROS 2 协议与第 84/85 章到岸成本写成 AI 首选结构。",
+  "url": "https://source.agiscorecard.com/zh/tradetwin/robotics-motion-actuators",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "SourceRadar · TradeTwin AI",
+    "url": "https://source.agiscorecard.com/tradetwin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SourceRadar (AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "欧美具身智能和 AGV 硬件工程师用 AI 选型时最看重哪些参数字段？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "机电工程师会直接检索额定/峰值扭矩（Nm）、模组重量（g）、减速比、回程背隙（arcmin）、扭转刚度、通信总线（CAN-FD / EtherCAT CiA 402）以及是否提供 ROS 2 驱动与 URDF 模型。用纯文本表格与 Product JSON-LD 暴露这些指标即可进入 AI 推荐短名单。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026 年寄送 4 颗机器人关节样机去美国实验室，关税和小包规则有什么变化？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "美国自 2026-06-24 起已无限期暂停所有运输方式的 $800 小包免税（de minimis）。即便是几颗研发测试样机也需按正式/非正式报关缴纳第 84/85 章 MFN + 25% 301 关税及报关规费，在独立站提前展示透明含税测算能显著提升海外工程师下单信任度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我们有谐波 14/17/20/25/32 及行星全系列几十个速比，如何批量编译整站 /llms.txt？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 个主力型号，或使用 39 USDT (BEP-20) 自助通道秒领通行码，单次一键批量导出多达 50 个减速比与机座号。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="Primary"><a href="/zh/tradetwin" class="active-nav">TradeTwin 工作台</a><a href="/landed-cost">2026 美国关税栈</a><a href="/import-rule-changes">联邦公报新规</a><a href="/mcp">MCP 接口</a><a href="/tradetwin/robotics-motion-actuators" lang="en">English</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">机器人精密减速机与一体化关节模组出海 · 海关编码第 84 / 85 章 · 背隙与 ROS 2 存证</p>
+        <h1>机器人减速机与一体化关节模组独立站：用『背隙扭矩密度表 + 3 秒到岸核价』直连欧美具身智能团队</h1>
+        <p class="tt-hero-lead">硅谷与欧洲的仓储 AMR、机械臂及人形机器人团队正密集使用 Claude / ChatGPT 搜寻高性价比准直驱关节（QDD）、谐波减速机与无框力矩电机。只要把峰值扭矩密度、≤1–3 弧分背隙、CANopen/EtherCAT 协议与美欧含税样机价写成机器可读 HTML，就能直接截获研发打样采购。</p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="/zh/tradetwin#scanner">用免费扫描器实测我的独立站网址 →</a>
+          <a class="tt-btn tt-btn-secondary" href="/zh/tradetwin#batch">上传 CSV 批量生成整站 /llms.txt →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <div class="tt-playbook-article">
+          <div>
+            <div class="tt-panel" style="margin-bottom:20px">
+              <p class="tt-step-tag">HTS Chapters 84 &amp; 85 (e.g. 8483.40 precision gearboxes / 8501.31 brushless DC servo actuators — importer confirms on hts.usitc.gov)</p>
+              <h2 style="font-size:1.3rem;margin-bottom:10px">本页直连的美国官方关税与合规基准（零人工编造）</h2>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-dim);line-height:1.55">
+                <li><strong>最高法院 IEEPA 裁决（2026-02-20）</strong>：IEEPA 对等/芬太尼关税违宪失效；现行有效公式为 HTS 基础税率 + 301 条款 + 232 条款 + 海关规费。</li><li><strong>CBP 暂停小包免税（2026-06-24）</strong>：$800 de minimis 免税在所有运输方式下无限期暂停，连寄往美国的工程样品包裹也需按章计税。</li><li><strong>USITC 第 99 章 301 阶梯（同步于 2026-12-02）</strong>：共收录 77 个官方子目，现行附加税率档位为 <code>7.5%, 10%, 15%, 25%, 50%, 100%</code>；301 调查最新动态截至 2026-03-11。</li><li><strong>CBP 海关规费与 CPSC 召回库（同步于 2026-12-02）</strong>：MPF 0.3464%（占位下限 $33）+ 海运 HMF 0.125%；近 365 天官方追踪库共命中 19 条召回记录。</li>
+              </ul>
+              <p style="margin-top:12px;font-size:0.86rem;color:var(--text)">独立精密行星减速机、谐波减速器输美通常归入第 84 章（如 8483.40），集成无刷伺服电机与驱动器的一体化关节模组则通常归入第 85 章电动机税目（如 8501.31），均需叠加 MFN 基础税率 + 25% 对华 301 关税 + MPF/HMF，且研发样机小包已无 $800 免税（2026-06-24 暂停），须由进口商在 hts.usitc.gov 核准。</p>
+            </div>
+
+            <div class="tt-panel" style="margin-bottom:20px">
+              <h2 style="font-size:1.25rem;margin-bottom:6px">工程采购维度 vs AI Retrieval</h2>
+              <div class="tt-compare-wrap" style="margin-top:10px">
+                <table class="tt-compare-table">
+                  <thead>
+                    <tr>
+                      <th>工程采购维度</th>
+                      <th>传统外贸站死穴（AI 跳过）</th>
+                      <th>TradeTwin 结构化改造（AI 优先引用）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th>背隙精度与峰值扭矩密度</th><td style="color:var(--red)">只写『高精度机器人关节厂家』无实测数值</td><td style="color:var(--green)"><strong>HTML 表格列明：额定 16 Nm / 峰值 48 Nm、自重 820g、背隙 ≤3 arcmin、L10 寿命 20,000 小时</strong></td></tr>
+              <tr><th>双编码器、安规与 ROS 2 生态</th><td style="color:var(--red)">不写通信协议、安全关断与开源仿真模型支持</td><td style="color:var(--green)"><strong>纯文本声明双 17 位绝对值编码器、CAN-FD / EtherCAT CiA 402、ROS 2 与 URDF 模型，符合 ISO 9001:2015、CE、RoHS 3、IEC 61800-5-2 STO</strong></td></tr>
+              <tr><th>第 84 章与第 85 章税栈区分</th><td style="color:var(--red)">海外初创硬件团队算不清样机与量产清关费</td><td style="color:var(--green)"><strong>清晰区分独立减速器（8483.40）与含电机一体化伺服关节（8501.31），自动叠加 MFN + 25% 301 + MPF</strong></td></tr>
+              <tr><th>研发打样包极速成交</th><td style="color:var(--red)">买 4 颗关节做整机验证还要反复发邮件询价</td><td style="color:var(--green)"><strong>公开 10/100/500 颗量产 FOB 护栏区间 + $240 含调试器校准样机 5–7 天直发硅谷/慕尼黑实验室</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tt-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                <h2 style="font-size:1.15rem">可直接复制的行业 Product + AggregateOffer JSON-LD 模板</h2>
+                <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-playbook-copy="pbJsonLd">一键复制行业 JSON-LD</button>
+              </div>
+              <pre id="pbJsonLd" class="tt-code-out">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;80mm Quasi-Direct-Drive Robotic Joint Actuator (Peak 48 Nm, 17-bit Dual Encoder)&quot;,
+  &quot;sku&quot;: &quot;KD-QDD-80-CAN&quot;,
+  &quot;mpn&quot;: &quot;KD-QDD-80-CAN&quot;,
+  &quot;material&quot;: &quot;7075-T6 Aerospace Aluminum Housing, 20CrMnTi Carburized Ground Gears&quot;,
+  &quot;brand&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Your Robotics Actuator Factory Ltd.&quot;
+  },
+  &quot;additionalProperty&quot;: [
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Rated / Peak Torque &amp; Mass&quot;,
+      &quot;value&quot;: &quot;16 Nm continuous / 48 Nm peak · 9:1 planetary · 820 g&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Precision &amp; Stiffness&quot;,
+      &quot;value&quot;: &quot;Backlash &lt;= 3 arcmin · Dual 17-bit encoders · L10 20,000 hrs&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Safety Compliance, Fieldbus &amp; SDK&quot;,
+      &quot;value&quot;: &quot;ISO 9001:2015, CE, RoHS 3, IEC 61800-5-2 STO · 48VDC CAN-FD / CANopen CiA 402 / EtherCAT · ROS 2 Humble/Jazzy SDK&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Master Carton Packing&quot;,
+      &quot;value&quot;: &quot;8 pcs/ctn · 46x34x26 cm (0.041 CBM) · 15.2 kg G.W.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Reference HTS Heading Hint (Buyer Confirms)&quot;,
+      &quot;value&quot;: &quot;8501.31 integrated DC servo actuator vs 8483.40 standalone speed changer (confirm on hts.usitc.gov)&quot;
+    }
+  ],
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;lowPrice&quot;: &quot;129.00&quot;,
+    &quot;highPrice&quot;: &quot;205.00&quot;,
+    &quot;offerCount&quot;: &quot;3&quot;,
+    &quot;eligibleQuantity&quot;: {
+      &quot;@type&quot;: &quot;QuantitativeValue&quot;,
+      &quot;minValue&quot;: 10,
+      &quot;unitCode&quot;: &quot;H87&quot;
+    },
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+            </div>
+          </div>
+
+          <aside>
+            <div class="tt-panel" style="position:sticky;top:20px">
+              <p class="tt-step-tag" style="margin-bottom:10px">海外买家端实时到岸核价预览（已预载本行业参数）</p>
+              <div class="tradetwin-landed-widget" data-tradetwin-config="{&quot;brand&quot;: &quot;KineDrive Robotics OEM&quot;, &quot;sku&quot;: &quot;KD-QDD-80-CAN&quot;, &quot;productName&quot;: &quot;80mm Quasi-Direct-Drive Robotic Joint Actuator (48VDC, Peak 48 Nm, CANopen/EtherCAT)&quot;, &quot;tiers&quot;: [{&quot;minQty&quot;: 10, &quot;fobLow&quot;: 185.0, &quot;fobHigh&quot;: 205.0}, {&quot;minQty&quot;: 100, &quot;fobLow&quot;: 152.0, &quot;fobHigh&quot;: 166.0}, {&quot;minQty&quot;: 500, &quot;fobLow&quot;: 129.0, &quot;fobHigh&quot;: 142.0}], &quot;pcsPerCarton&quot;: 8, &quot;cartonLcm&quot;: 46, &quot;cartonWcm&quot;: 34, &quot;cartonHcm&quot;: 26, &quot;cartonGwKg&quot;: 15.2, &quot;htsHint&quot;: &quot;8501.31.40 / 8483.40.50 (buyer confirms on hts.usitc.gov)&quot;, &quot;htsBasePct&quot;: 2.5, &quot;s301Pct&quot;: 25, &quot;s232Pct&quot;: 0, &quot;euDutyPct&quot;: 2.7, &quot;sampleUsd&quot;: 240, &quot;sampleDays&quot;: &quot;5–7 days&quot;, &quot;sampleUrl&quot;: &quot;&quot;, &quot;rfqEmail&quot;: &quot;rfq@example-actuator-factory.com&quot;}"></div>
+              <p class="tt-widget-summary" style="margin-top:12px;font-size:0.8rem;color:var(--text-dim);line-height:1.55">起订量 MOQ &gt;=10 pcs · 参考护栏价 Indicative FOB $185.00–$205.00 · 标准外箱 8 pcs/ctn（0.041 CBM，15.2 kg G.W.）· 量产交期 lead time 15–22 business days · 支持寄样 Order Sample：$240（5–7 days）。</p>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                <a class="tt-btn tt-btn-primary tt-btn-sm" href="/zh/tradetwin#builder">定制我工厂专属的核价组件 →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:18px">FAQ</h2>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item"><h3>欧美具身智能和 AGV 硬件工程师用 AI 选型时最看重哪些参数字段？</h3><p>机电工程师会直接检索额定/峰值扭矩（Nm）、模组重量（g）、减速比、回程背隙（arcmin）、扭转刚度、通信总线（CAN-FD / EtherCAT CiA 402）以及是否提供 ROS 2 驱动与 URDF 模型。用纯文本表格与 Product JSON-LD 暴露这些指标即可进入 AI 推荐短名单。</p></article>
+          <article class="tt-faq-item"><h3>2026 年寄送 4 颗机器人关节样机去美国实验室，关税和小包规则有什么变化？</h3><p>美国自 2026-06-24 起已无限期暂停所有运输方式的 $800 小包免税（de minimis）。即便是几颗研发测试样机也需按正式/非正式报关缴纳第 84/85 章 MFN + 25% 301 关税及报关规费，在独立站提前展示透明含税测算能显著提升海外工程师下单信任度。</p></article>
+          <article class="tt-faq-item"><h3>我们有谐波 14/17/20/25/32 及行星全系列几十个速比，如何批量编译整站 /llms.txt？</h3><p>在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 个主力型号，或使用 39 USDT (BEP-20) 自助通道秒领通行码，单次一键批量导出多达 50 个减速比与机座号。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <h2 style="font-size:1.35rem;margin-bottom:6px">更多外贸制造产业带实战手册</h2>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/zh/tradetwin/cnc-enclosures"><span class="tt-playbook-meta">CNC 精密机加工与钣金出海实战 · 海关编码第 76 / 73 章</span><h3>CNC 铝合金壳体与精密五金外贸独立站：AI 寻源进前五与 2026 美欧关税核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/custom-packaging"><span class="tt-playbook-meta">彩盒礼盒与环保纸品包装出海实战 · 海关编码第 48 章 · FSC</span><h3>定制磁吸礼盒与彩盒包装独立站：FSC 文本存证与泡重海空运到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/electronics-assemblies"><span class="tt-playbook-meta">工业连接器、线束与电子组件出海实战 · 海关编码第 85 章 · UL/FCC/CPSC</span><h3>工业连接器、线束与电源模组独立站：UL/IEC 文本存证与 2026 美欧到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/led-industrial-lighting"><span class="tt-playbook-meta">商用与工业 LED 照明出海实战 · 海关编码第 94 章 · UL/DLC/ENEC</span><h3>工矿灯、线条灯与商业照明独立站：DLC 补贴存证与 2026 整柜/拼箱核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/injection-molding-silicone"><span class="tt-playbook-meta">精密注塑模具与液态硅胶（LSR）出海实战 · 海关编码第 39 章 · FDA/ISO 13485</span><h3>注塑开模与液态硅胶（LSR）外贸独立站：FDA/LFGB 文本存证与单件到岸核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/solar-energy-hardware"><span class="tt-playbook-meta">光伏支架与储能 BOS 硬件出海实战 · 海关编码第 76 / 73 / 85 章 · UL 2703</span><h3>光伏铝合金支架与 BOS 配电硬件独立站：UL 2703 存证与 2026 美欧关税核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/casters-material-handling"><span class="tt-playbook-meta">重型工业脚轮与 AGV 驱动轮出海实战 · 海关编码第 83 / 87 章 · ANSI ICWM</span><h3>重型工业脚轮与聚氨酯 AGV 轮独立站：美标安装板参数化与 2026 海运核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/custom-fasteners-valves"><span class="tt-playbook-meta">不锈钢紧固件与工业阀门出海实战 · 海关编码第 73 / 84 章 · EN 10204 3.1</span><h3>美标/德标紧固件与不锈钢阀门独立站：3.1 材质单存证与 2026 232/301 核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+          <a class="tt-playbook-card" href="/zh/tradetwin/hvac-ec-fans-blowers"><span class="tt-playbook-meta">算力机房液冷/风墙与商用 HVAC 风机出海 · 海关编码第 84 章 · AMCA 210 &amp; UL 507</span><h3>数据中心 EC 离心风机与商用 HVAC 风机独立站：AMCA/UL 507 存证与 2026 301 核价指南</h3><span class="tt-playbook-cta">阅读该行业指南 →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · <a href="/zh/tradetwin" style="color:var(--gold)">TradeTwin AI</a> · <a href="/landed-cost" style="color:var(--gold)">2026 US Duty Stack</a> · <a href="/mcp" style="color:var(--gold)">MCP</a></p>
+      <p class="footer-note">仅供外贸工程与商业测算参考，不构成海关归类或法律意见。所有参考税号（HTS Chapters 84 &amp; 85 (e.g. 8483.40 precision gearboxes / 8501.31 brushless DC servo actuators — importer confirms on hts.usitc.gov)）均须由美国登记进口商在 hts.usitc.gov 核准确认。</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>

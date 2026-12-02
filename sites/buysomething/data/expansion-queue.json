@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -13,89 +13,189 @@
       "working_title": "CNC Aluminum & Sheet-Metal Enclosures: B2B AI-Sourcing & 2026 §301/§232 Playbook",
       "status": "built",
       "built_at": "2026-11-30",
-      "hts_chapters": ["76", "73"],
-      "signal_keywords": ["aluminum", "steel", "enclosure", "section 232", "machining"]
+      "hts_chapters": [
+        "76",
+        "73"
+      ],
+      "signal_keywords": [
+        "aluminum",
+        "steel",
+        "enclosure",
+        "section 232",
+        "machining"
+      ]
     },
     {
       "slug": "tradetwin/custom-packaging",
       "working_title": "Custom Rigid Packaging & Folding Cartons: FSC Proof & Volumetric Landed-Cost Playbook",
       "status": "built",
       "built_at": "2026-11-30",
-      "hts_chapters": ["48"],
-      "signal_keywords": ["paperboard", "carton", "packaging", "fsc"]
+      "hts_chapters": [
+        "48"
+      ],
+      "signal_keywords": [
+        "paperboard",
+        "carton",
+        "packaging",
+        "fsc"
+      ]
     },
     {
       "slug": "tradetwin/electronics-assemblies",
       "working_title": "Industrial Connectors, Cable Harnesses & Electronics: UL/CPSC Proof & 2026 Duty Stack",
       "status": "built",
       "built_at": "2026-11-30",
-      "hts_chapters": ["85"],
-      "signal_keywords": ["connector", "cable", "lithium", "charger", "electrical"]
+      "hts_chapters": [
+        "85"
+      ],
+      "signal_keywords": [
+        "connector",
+        "cable",
+        "lithium",
+        "charger",
+        "electrical"
+      ]
     },
     {
       "slug": "tradetwin/led-industrial-lighting",
       "working_title": "Commercial & Industrial LED Lighting: DLC 5.1/UL 1598 Proof & Container CBM Closer",
       "status": "built",
       "built_at": "2026-11-30",
-      "hts_chapters": ["94"],
-      "signal_keywords": ["luminaire", "lighting", "led", "high-bay"]
+      "hts_chapters": [
+        "94"
+      ],
+      "signal_keywords": [
+        "luminaire",
+        "lighting",
+        "led",
+        "high-bay"
+      ]
     },
     {
       "slug": "tradetwin/injection-molding-silicone",
       "working_title": "Plastic Injection Molding & LSR Silicone: FDA/ISO 13485 Proof & Unit Landed-Cost Playbook",
       "status": "built",
       "built_at": "2026-11-30",
-      "hts_chapters": ["39"],
-      "signal_keywords": ["silicone", "plastic", "molded", "elastomer"]
+      "hts_chapters": [
+        "39"
+      ],
+      "signal_keywords": [
+        "silicone",
+        "plastic",
+        "molded",
+        "elastomer"
+      ]
     },
     {
       "slug": "tradetwin/solar-energy-hardware",
       "working_title": "Commercial Solar Mounting & BOS Hardware: §301 Note 31 / §232 Aluminum Tariff Playbook",
       "status": "built",
       "built_at": "2026-12-01",
-      "hts_chapters": ["76", "73", "85"],
-      "signal_keywords": ["solar", "photovoltaic", "inverter", "aluminum", "note 31"]
+      "hts_chapters": [
+        "76",
+        "73",
+        "85"
+      ],
+      "signal_keywords": [
+        "solar",
+        "photovoltaic",
+        "inverter",
+        "aluminum",
+        "note 31"
+      ]
     },
     {
       "slug": "tradetwin/casters-material-handling",
       "working_title": "Heavy-Duty Industrial Casters & Material-Handling Wheels: Load-Rating Schema & §232/§301 Guide",
       "status": "built",
       "built_at": "2026-12-01",
-      "hts_chapters": ["83", "87"],
-      "signal_keywords": ["caster", "wheel", "polyurethane", "material handling", "steel"]
+      "hts_chapters": [
+        "83",
+        "87"
+      ],
+      "signal_keywords": [
+        "caster",
+        "wheel",
+        "polyurethane",
+        "material handling",
+        "steel"
+      ]
     },
     {
       "slug": "tradetwin/custom-fasteners-valves",
       "working_title": "DIN/ASME Stainless Fasteners & Industrial Ball Valves: Mill Test Report Schema & §232 Guide",
       "status": "built",
       "built_at": "2026-12-01",
-      "hts_chapters": ["73", "84"],
-      "signal_keywords": ["fastener", "bolt", "stainless", "valve", "steel", "section 232", "301"]
+      "hts_chapters": [
+        "73",
+        "84"
+      ],
+      "signal_keywords": [
+        "fastener",
+        "bolt",
+        "stainless",
+        "valve",
+        "steel",
+        "section 232",
+        "301"
+      ]
     },
     {
       "slug": "tradetwin/hvac-ec-fans-blowers",
       "working_title": "Datacenter & HVAC EC Centrifugal Fans & Blowers: AMCA 210/UL 507 Schema & Landed-Cost Playbook",
       "status": "built",
       "built_at": "2026-12-01",
-      "hts_chapters": ["84"],
-      "signal_keywords": ["fan", "blower", "hvac", "motor", "datacenter", "cooling"]
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "fan",
+        "blower",
+        "hvac",
+        "motor",
+        "datacenter",
+        "cooling"
+      ]
     },
     {
       "slug": "tradetwin/robotics-motion-actuators",
       "working_title": "Precision Planetary Gearboxes, Strain-Wave Reducers & Servo Actuators: AGV/Robotics Schema & §301 Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-01",
-      "hts_chapters": ["84", "85"],
-      "signal_keywords": ["gearbox", "actuator", "servo", "robotics", "motor", "301", "tariff"],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "hts_chapters": [
+        "84",
+        "85"
+      ],
+      "signal_keywords": [
+        "gearbox",
+        "actuator",
+        "servo",
+        "robotics",
+        "motor",
+        "301",
+        "tariff"
+      ],
+      "built_at": "2026-12-02",
+      "promoted_by_auto_expand_at": "2026-12-02",
+      "promoted_signal": "Federal Register (2026-11-30): Request for Comments Concerning Proposed Modification of Section 301 Action on Brazil's Acts, Policies, and Pr"
     },
     {
       "slug": "tradetwin/ev-charging-power-cables",
       "working_title": "UL 2251 / SAE J3400 (NACS) / IEC 62196-3 EV Charging Cable Assemblies & HV Harnesses: Schema & §301/§232 Guide",
       "status": "verified_ready",
       "verified_at": "2026-12-01",
-      "hts_chapters": ["85"],
-      "signal_keywords": ["ev charging", "cable", "connector", "8544", "copper", "section 301", "section 232"],
+      "hts_chapters": [
+        "85"
+      ],
+      "signal_keywords": [
+        "ev charging",
+        "cable",
+        "connector",
+        "8544",
+        "copper",
+        "section 301",
+        "section 232"
+      ],
       "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
@@ -103,8 +203,20 @@
       "working_title": "UL 508A / UL 50E NEMA 4X SS316L & Sheet-Metal Electrical Control Cabinets & Switchgear Housings: Schema & §232/§301 Guide",
       "status": "verified_ready",
       "verified_at": "2026-12-01",
-      "hts_chapters": ["85", "73"],
-      "signal_keywords": ["enclosure", "switchgear", "panel", "8538", "8537", "steel", "section 232", "section 301"],
+      "hts_chapters": [
+        "85",
+        "73"
+      ],
+      "signal_keywords": [
+        "enclosure",
+        "switchgear",
+        "panel",
+        "8538",
+        "8537",
+        "steel",
+        "section 232",
+        "section 301"
+      ],
       "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
@@ -112,8 +224,18 @@
       "working_title": "EN 1822 H14/U15 / ISO 29463 Semiconductor & Datacenter Cleanroom Gel-Seal HEPA Cassettes & EC FFUs: Schema & CBP Duty Guide",
       "status": "verified_ready",
       "verified_at": "2026-12-01",
-      "hts_chapters": ["84"],
-      "signal_keywords": ["cleanroom", "hepa", "filter", "8421", "semiconductor", "section 301", "section 232"],
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "cleanroom",
+        "hepa",
+        "filter",
+        "8421",
+        "semiconductor",
+        "section 301",
+        "section 232"
+      ],
       "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
@@ -121,8 +243,21 @@
       "working_title": "ISO 6020-2 / NFPA T3.6.7 Heavy Hydraulic Cylinders & CNC Cartridge Valve Manifolds: SAE ORB Schema & §232/§301 Guide",
       "status": "verified_ready",
       "verified_at": "2026-12-01",
-      "hts_chapters": ["84", "73"],
-      "signal_keywords": ["hydraulic", "cylinder", "manifold", "valve", "8412", "8481", "steel", "section 232", "section 301"],
+      "hts_chapters": [
+        "84",
+        "73"
+      ],
+      "signal_keywords": [
+        "hydraulic",
+        "cylinder",
+        "manifold",
+        "valve",
+        "8412",
+        "8481",
+        "steel",
+        "section 232",
+        "section 301"
+      ],
       "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
@@ -131,32 +266,70 @@
       "status": "rejected",
       "rejected_at": "2026-12-01",
       "vetoed_by": "red_team_advocate_r1",
-      "hts_chapters": ["90", "39"],
-      "signal_keywords": ["medical", "pipette", "labware", "syringe"],
+      "hts_chapters": [
+        "90",
+        "39"
+      ],
+      "signal_keywords": [
+        "medical",
+        "pipette",
+        "labware",
+        "syringe"
+      ],
       "rejected_reason": "Red-Team veto (.agents/product-marketing.md Anti-Persona a): USTR Note 31 imposes 100% Section 301 tariffs on syringes/needles (HTSUS 9903.91.03, exclusion 9903.91.10 expired 2026-01-01) and medical/surgical gloves (9903.91.08), hospital procurement is locked behind closed GPO contracts (Vizient/Premier/HealthTrust) & FDA 510(k) registration, and non-clinical Ch. 39 / ISO 13485 cleanroom polymers overlap #5 tradetwin/injection-molding-silicone."
     },
     {
       "slug": "tradetwin/linear-motion-guides-ballscrews",
       "working_title": "ISO 3408 / DIN 69051 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §232/§301 Guide",
       "status": "queued",
-      "hts_chapters": ["84"],
-      "signal_keywords": ["ball screw", "linear guide", "8483", "8482", "bearing", "steel", "section 232"],
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "ball screw",
+        "linear guide",
+        "8483",
+        "8482",
+        "bearing",
+        "steel",
+        "section 232"
+      ],
       "next_action": "Wave-2 industrial reserve: author bilingual playbook (8483.40 vs 8482.10 + A-570-601 bearing AD scope check) + register in business.mjs after robotics-motion-actuators promotes."
     },
     {
       "slug": "tradetwin/industrial-heat-exchangers-chillers",
       "working_title": "ASME BPVC Sec VIII / UL 1995 Brazed Plate Heat Exchangers & Datacenter Liquid Cold Plates: Thermal Schema & §301 Guide",
       "status": "queued",
-      "hts_chapters": ["84"],
-      "signal_keywords": ["heat exchanger", "cold plate", "chiller", "8419", "datacenter", "cooling", "section 301"],
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "heat exchanger",
+        "cold plate",
+        "chiller",
+        "8419",
+        "datacenter",
+        "cooling",
+        "section 301"
+      ],
       "next_action": "Wave-2 industrial reserve: verify HTS 8419.50 vs §232 copper/stainless derivative scope + author bilingual playbook + register route in business.mjs."
     },
     {
       "slug": "tradetwin/pneumatic-valves-air-prep",
       "working_title": "ISO 15407 / ISO 8573-1 Industrial Solenoid Valve Islands & FRL Air Preparation Units: Cv Flow Schema & §301 Guide",
       "status": "queued",
-      "hts_chapters": ["84"],
-      "signal_keywords": ["pneumatic", "solenoid valve", "manifold", "frl", "8481", "8421", "automation"],
+      "hts_chapters": [
+        "84"
+      ],
+      "signal_keywords": [
+        "pneumatic",
+        "solenoid valve",
+        "manifold",
+        "frl",
+        "8481",
+        "8421",
+        "automation"
+      ],
       "next_action": "Wave-2 industrial reserve: verify HTS 8481.20 pneumatic transmission valves vs 8421.39 FRL dryers + author bilingual playbook + register route in business.mjs."
     }
   ]
