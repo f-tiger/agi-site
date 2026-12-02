@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 25,
+    "candidate": 26,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -26,14 +26,74 @@
   },
   "items": [
     {
-      "id": "drift:dify",
+      "id": "drift:deepl",
       "type": "source_drift",
-      "title": "来源页变动：Dify（2026-12-01 确认）",
-      "why": "官方来源页的数字令牌变了——新增 162k；消失 161k。本站条目仍是 2026-08-04 的版本",
-      "action": "打开 https://dify.ai 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：DeepL（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 €24.99 / €49.99 / €7.49；消失 无。本站条目仍是 2026-09-21 的版本",
+      "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "dify",
-        "https://dify.ai"
+        "deepl",
+        "https://www.deepl.com/pricing"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:metaso",
+      "type": "source_drift",
+      "title": "来源页变动：秘塔 AI 搜索（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 18周；消失 无。本站条目仍是 2026-08-13 的版本",
+      "action": "打开 https://metaso.cn/meta-user-policy 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "metaso",
+        "https://metaso.cn/meta-user-policy"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:notebooklm",
+      "type": "source_drift",
+      "title": "来源页变动：NotebookLM（Google）（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 0,k；消失 32,b / 50%。本站条目仍是 2026-08-13 的版本",
+      "action": "打开 https://support.google.com/gemininotebook 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "notebooklm",
+        "https://support.google.com/gemininotebook"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:suno",
+      "type": "source_drift",
+      "title": "来源页变动：Suno（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 无；消失 30%。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://help.suno.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "suno",
+        "https://help.suno.com"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:google-flow",
+      "type": "source_drift",
+      "title": "来源页变动：Google Flow（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 0,k；消失 32,b。本站条目仍是 2026-08-06 的版本",
+      "action": "打开 https://support.google.com/flow/answer/16526234 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "google-flow",
+        "https://support.google.com/flow/answer/16526234"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:cursor",
+      "type": "source_drift",
+      "title": "来源页变动：Cursor（2026-12-02 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $0 / $0/mo / $100 / $100/mo；消失 $0/月 / $100/月 / $200/月 / $30/月。本站条目仍是 2026-11-01 的版本",
+      "action": "打开 https://cursor.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "cursor",
+        "https://cursor.com/pricing"
       ],
       "score": 75
     },
@@ -50,66 +110,6 @@
         "/en/tools/qwen-chat"
       ],
       "score": 70
-    },
-    {
-      "id": "drift:fireworks",
-      "type": "source_drift",
-      "title": "来源页变动：Fireworks AI（2026-12-01 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 0b / 58740b。本站条目仍是 2026-09-12 的版本",
-      "action": "打开 https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "fireworks",
-        "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:devv",
-      "type": "source_drift",
-      "title": "来源页变动：Devv AI（2026-12-01 确认）",
-      "why": "官方来源页的数字令牌变了——新增 10k / 2m / 40m / 4hours；消失 无。本站条目仍是 2026-08-04 的版本",
-      "action": "打开 https://devv.ai 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "devv",
-        "https://devv.ai"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:replit",
-      "type": "source_drift",
-      "title": "来源页变动：Replit（2026-12-01 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 201293b。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://docs.replit.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "replit",
-        "https://docs.replit.com"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:framer",
-      "type": "source_drift",
-      "title": "来源页变动：Framer（2026-11-30 确认）",
-      "why": "官方来源页的数字令牌变了——新增 50%；消失 无。本站条目仍是 2026-08-06 的版本",
-      "action": "打开 https://framer.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "framer",
-        "https://framer.com/pricing"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:v0",
-      "type": "source_drift",
-      "title": "来源页变动：v0（Vercel）（2026-11-30 确认）",
-      "why": "官方来源页的数字令牌变了——新增 100% / 9%；消失 无。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://v0.app 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "v0",
-        "https://v0.app"
-      ],
-      "score": 65
     },
     {
       "id": "candidate:github.com",
@@ -136,21 +136,21 @@
       "score": 60
     },
     {
-      "id": "candidate:llmspeed.dev",
+      "id": "candidate:sphinx-six-theta.vercel.app",
       "type": "verify_candidate",
-      "title": "核实候选：Llmspeed – feel how fast a local LLM runs before you buy the hardware",
-      "why": "HN 268 分 / 78 评论（2026-10-18 发现）——外部热度已验证，站内尚未收录",
-      "action": "按收录标准核实 https://llmspeed.dev/；合格则中英同步入库，limits 走 limits-edit.mjs",
+      "title": "核实候选：Sphinx – A hook that quizzes you on your AI's code before shipping",
+      "why": "HN 242 分 / 85 评论（2026-10-19 发现）——外部热度已验证，站内尚未收录",
+      "action": "按收录标准核实 https://sphinx-six-theta.vercel.app/；合格则中英同步入库，limits 走 limits-edit.mjs",
       "refs": [
-        "https://llmspeed.dev/",
-        "https://news.ycombinator.com/item?id=50127979"
+        "https://sphinx-six-theta.vercel.app/",
+        "https://news.ycombinator.com/item?id=50137950"
       ],
       "score": 60
     },
     {
       "id": "paidgap:kimi",
       "type": "paid_gap",
-      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 50 次，无付费档）",
+      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 48 次，无付费档）",
       "why": "有需求、无判定页：is-kimi-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
       "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
       "refs": [
@@ -159,15 +159,15 @@
       "score": 60
     },
     {
-      "id": "paidgap:exa",
-      "type": "paid_gap",
-      "title": "补付费档：Exa（工具页 28 天带来源真人 21 次，无付费档）",
-      "why": "有需求、无判定页：is-exa-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
-      "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
+      "id": "stale:zhipu-glm",
+      "type": "refresh",
+      "title": "复核过期：智谱开放平台（123 天未核实）",
+      "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
+      "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
-        "exa"
+        "zhipu-glm"
       ],
-      "score": 51
+      "score": 50
     }
   ]
 }
