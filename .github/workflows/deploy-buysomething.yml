@@ -91,7 +91,7 @@ jobs:
                    sites/buysomething/site/passports.json sites/buysomething/site/recalls.json \
                    sites/buysomething/site/s301-ladder.json sites/buysomething/site/landed-cost.html \
                    sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html \
-                   sites/buysomething/data/expansion-queue.json sites/buysomething/site/tradetwin.html sites/buysomething/site/zh/tradetwin.html sites/buysomething/site/sitemap.xml \
+                   sites/buysomething/data/expansion-queue.json sites/buysomething/site/tradetwin.html sites/buysomething/site/zh/tradetwin.html sites/buysomething/site/sitemap.xml sites/buysomething/site/llms.txt \
                    sites/buysomething/data/growth-pack/google-ads-editor-import.csv sites/buysomething/data/growth-pack/tariff-social-drafts.json sites/buysomething/data/growth-pack/tariff-social-drafts.md; do
             git add "$f" 2>/dev/null || true
           done
@@ -280,7 +280,7 @@ jobs:
           check_json() { # path, python-assert-expr
             p="$1"; expr="$2"; ok=0; code=000
             if [ "$OUTCOME_READONLY_RELEASE" = "true" ]; then
-              case "$p" in /api/pop|/api/pulse|/api/mcp/*)
+              case "$p" in /api/pop|/api/pulse|/api/mcp-usage|/api/mcp/*)
                 echo "Outcome read-only release: skip aggregate or MCP tool read $p"; return 0 ;;
               esac
             fi
@@ -302,6 +302,7 @@ jobs:
           check_json /api/pulse 'j.get("ok") is True and isinstance(j.get("ai_ref"), int) and j.get("days") == 28 and isinstance(j.get("by_source"), dict) and sum(j["by_source"].values()) == j["human_pv"] and isinstance(j.get("money"), dict)'
           # 机器面块是 fleet-machine-demand-1014 / sr-mcp-calls-1014 的唯一读数源;缺了就等于没读数。
           check_json /api/pulse 'isinstance(j["mcp"]["calls"], int) and isinstance(j["mcp"]["demand_callers"], int) and j["mcp"]["variety"] == "shape_only"'
+          check_json /api/mcp-usage 'j.get("ok") is True and j.get("version") == json.load(open("sites/buysomething/server.json"))["version"] and j.get("window", {}).get("days") == 28 and j.get("authenticated_principals") is None and isinstance(j.get("groups"), list)'
           rm -f body.json
           if [ "$OUTCOME_READONLY_RELEASE" != "true" ]; then
             # 3b) PRD P0-1 beacon truth test: POST a CI-labelled event, then read it back through the aggregate endpoint.
@@ -333,7 +334,12 @@ jobs:
           # 零编造的线上证据:不给税率就必须拒算,而不是默认一个
           check_json '/api/mcp/landed_cost?goods_value_usd=1000' '"never guesses" in j.get("error","") and "hts.usitc.gov" in " ".join(j.get("how_to_get_it", []))'
           if [ "$OUTCOME_READONLY_RELEASE" != "true" ]; then
-            # JSON-RPC:initialize 与一次真实 tools/call(断言在 tools/assert_mcp_live.py,能单测)
+            mcp_pack_ok=$(curl -s -X POST -A "$UA" "$BASE/api/mcp/compile_b2b_llms_pack" -H 'content-type: application/json' \
+              --data '{"brand":"CI Precision OEM","domain":"https://ci-oem-check.org","skus":[{"sku":"CI-SKU-01","name":"CNC 6061 Housing","fob_low_usd":6.2,"fob_high_usd":6.8,"moq":100}]}' \
+              | python3 -c "import json,sys; j=json.load(sys.stdin); print('1' if j.get('ok') is True and j.get('tier') == 'free' and j.get('item_list_json_ld', {}).get('@type') == 'ItemList' and 'hts.usitc.gov' in j.get('hts_disclaimer', '') else '0')" 2>/dev/null || echo 0)
+            if [ "$mcp_pack_ok" = "1" ]; then echo "OK    POST /api/mcp/compile_b2b_llms_pack free-tier compiler (selfcheck UA, 0 D1 rows)"
+            else echo "::error::POST /api/mcp/compile_b2b_llms_pack failed live self-check"; fail=1; fi
+            # JSON-RPC:initialize + check_import_claim + tools/list (断言在 tools/assert_mcp_live.py,能单测)
             # -A "$UA"(2026-09-24):不带时 curl 默认 UA 被 worker 记成外部调用方 —— 09-17→09-24 的 80 次 mcp_call
             # 里 58 次是本步自己(45 带 selfcheck UA + 13 次裸 curl),它会把 sr-mcp-calls/sr-vertical/fleet-machine-demand 三条线
             # 用自测撑过线。读数一律剔 ref LIKE 'buysomething-deploy-selfcheck%' 与 09-24 前的裸 curl/。
@@ -343,11 +349,13 @@ jobs:
                 --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' -o mcp1.json || true
               curl -s -X POST -A "$UA" "$BASE/api/mcp" -H 'content-type: application/json' \
                 --data '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"check_import_claim","arguments":{"claim":"under $800 is duty free"}}}' -o mcp2.json || true
-              if python3 sites/buysomething/tools/assert_mcp_live.py mcp1.json mcp2.json; then ok=1; break; fi
+              curl -s -X POST -A "$UA" "$BASE/api/mcp" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{}}' -o mcp3.json || true
+              if python3 sites/buysomething/tools/assert_mcp_live.py mcp1.json mcp2.json mcp3.json; then ok=1; break; fi
               sleep 5
             done
             [ "$ok" = "1" ] || { echo "::error::MCP live self-check failed after 5 tries"; fail=1; }
-            rm -f mcp1.json mcp2.json
+            rm -f mcp1.json mcp2.json mcp3.json
           else
             echo "Outcome read-only release: live business probes and aggregate rereads deferred."
           fi

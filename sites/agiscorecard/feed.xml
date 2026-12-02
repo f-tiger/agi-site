@@ -7,15 +7,36 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="hub" href="https://pubsubhubbub.superfeedr.com/"/>
   <id>https://agiscorecard.com/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>The AGI Scorecard</name></author>
   <rights>CC BY 4.0 — reuse with attribution and a link to https://agiscorecard.com</rights>
   <entry>
     <title>AGI Scorecard Data for AI Agents: JSON, Feed, llms.txt</title>
     <link href="https://agiscorecard.com/for-agents"/>
     <id>https://agiscorecard.com/for-agents</id>
-    <updated>2026-12-01T00:00:00Z</updated>
+    <updated>2026-12-02T00:00:00Z</updated>
     <summary>Free, machine-readable AGI verdict data: /data.json (CC BY 4.0), an Atom feed and llms.txt. Copy-paste prompt to add verdict-change alerts to any AI agent.</summary>
+  </entry>
+  <entry>
+    <title>Which AI Agent Protocols Are Actually Used? (2026)</title>
+    <link href="https://agiscorecard.com/which-agent-protocols-are-actually-used"/>
+    <id>https://agiscorecard.com/which-agent-protocols-are-actually-used</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>MCP has verifiable production adoption. A2A is backed but thin. The agent-payments layer — x402, ACP, AP2 — is a standards war ahead of its market.</summary>
+  </entry>
+  <entry>
+    <title>Free AI &amp; AGI Tools and Workplace Practice</title>
+    <link href="https://agiscorecard.com/ai-tools"/>
+    <id>https://agiscorecard.com/ai-tools</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Free AI tools for research and work. Check Codex CLI and Claude Code releases, browse MCP servers by task, and explore evidence behind AGI forecasts.</summary>
+  </entry>
+  <entry>
+    <title>AGI Questions, Answered — The Full Scorecard Index</title>
+    <link href="https://agiscorecard.com/agi-questions"/>
+    <id>https://agiscorecard.com/agi-questions</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Every question the AGI Scorecard answers: was Aschenbrenner right, when will AGI arrive, is AGI hype, forecaster comparisons.</summary>
   </entry>
   <entry>
     <title>Aschenbrenner&#x27;s 167-Page Q3 2026 Letter, Graded &amp; Audited</title>
@@ -37,13 +58,6 @@
     <id>https://agiscorecard.com/cn</id>
     <updated>2026-12-01T00:00:00Z</updated>
     <summary>按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。</summary>
-  </entry>
-  <entry>
-    <title>Free AI &amp; AGI Tools and Workplace Practice</title>
-    <link href="https://agiscorecard.com/ai-tools"/>
-    <id>https://agiscorecard.com/ai-tools</id>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <summary>Free AI tools for research and work. Check Codex CLI and Claude Code releases, browse MCP servers by task, and explore evidence behind AGI forecasts.</summary>
   </entry>
   <entry>
     <title>AI Stock Exposure Check — Score Your AI Basket</title>
@@ -130,24 +144,10 @@
     <summary>Break the Matrix scenario into five preconditions that must all hold, set your own probability for each, and see the joint number. Four links carry real graded evidence; one carries none.</summary>
   </entry>
   <entry>
-    <title>AGI Questions, Answered — The Full Scorecard Index</title>
-    <link href="https://agiscorecard.com/agi-questions"/>
-    <id>https://agiscorecard.com/agi-questions</id>
-    <updated>2026-10-09T00:00:00Z</updated>
-    <summary>Every question the AGI Scorecard answers: was Aschenbrenner right, when will AGI arrive, is AGI hype, forecaster comparisons.</summary>
-  </entry>
-  <entry>
     <title>AGI-2027 Thesis Tracker: One Score for the 2027 Bet</title>
     <link href="https://agiscorecard.com/progress-index"/>
     <id>https://agiscorecard.com/progress-index</id>
     <updated>2026-10-09T00:00:00Z</updated>
     <summary>A single auditable 0-100 score of how much of Aschenbrenner&#x27;s Situational Awareness thesis is holding up. Currently 62.5/100, from 8 graded verdicts. CC BY 4.0.</summary>
-  </entry>
-  <entry>
-    <title>What&#x27;s Your AGI Type? A 30-Second Test | AGI Scorecard</title>
-    <link href="https://agiscorecard.com/agi-test"/>
-    <id>https://agiscorecard.com/agi-test</id>
-    <updated>2026-10-09T00:00:00Z</updated>
-    <summary>Take the 30-second AGI test: pick when you think AGI arrives and get your archetype — Accelerationist, True Believer, Realist, Skeptic or Contrarian — placed against Musk, Aschenbrenner, Hassabis and Metaculus.</summary>
   </entry>
 </feed>

@@ -334,7 +334,7 @@ AD_GROUPS = [
             "china factory fob to landed cost",
         ],
         "headlines": [
-            "7+ OEM Vertical Playbooks",
+            "10+ OEM Vertical Playbooks",
             "Copyable Product JSON-LD Code",
             "CNC, Solar BOS, LED & Casters",
             "Protect Floor FOB Guardrails",
@@ -394,14 +394,14 @@ AD_GROUPS = [
         "headlines": [
             "EC Blower & Valve Tariff Math",
             "AMCA 210 & MTR HTML Schemas",
-            "10-Tool Keyless US Tariff MCP",
+            "11-Tool Keyless US Tariff MCP",
             "Section 232 & 301 Calculator",
             "Indicative MOQ FOB Guardrails",
             "Free 1-3 SKU llms.txt Export",
         ],
         "descriptions": [
             "Publish AMCA 210 P-Q curves, EN 10204 3.1 MTRs, and 2026 US landed-cost widgets.",
-            "Includes keyless Claude/Cursor MCP and 39 USDT 50-SKU batch compiler. Zero lock-in.",
+            "Includes keyless 11-tool v1.3.0 MCP and 39 USDT 50-SKU batch pass. Zero lock-in.",
         ],
     },
 ]
@@ -411,8 +411,12 @@ MCP_INSTALL_CMD = "claude mcp add --transport http sourceradar https://source.ag
 VANITY_BLACKLIST = [
     "67,422",
     "67422",
+    "66,171",
+    "66171",
     "300 human",
     "300 pv",
+    "295 human",
+    "295 pv",
 ]
 
 
@@ -532,9 +536,97 @@ AI_TELL_BLACKLIST = [
     "💡",
 ]
 
+STRICT_GLOBAL_TELLS = ("—", "\u2015", "🚀", "✅", "💡")
+PHRASE_AI_TELLS = tuple(t for t in AI_TELL_BLACKLIST if t not in STRICT_GLOBAL_TELLS)
+
+ZH_READY_LABELS: dict[str, str] = {
+    # Built verticals (mapped so future promotion checks can verify zero built labels leak into zh_ready_note)
+    "cnc-enclosures": "CNC 铝合金与钣金壳体",
+    "custom-packaging": "FSC 定制彩盒包装",
+    "electronics-assemblies": "工业连接器与线束组件",
+    "led-industrial-lighting": "商用与工矿 LED 照明",
+    "injection-molding-silicone": "精密注塑与液态硅胶",
+    "solar-energy-hardware": "商用光伏支架配件",
+    "casters-material-handling": "重型工业脚轮",
+    "custom-fasteners-valves": "不锈钢紧固件与球阀",
+    "hvac-ec-fans-blowers": "数据中心 EC 离心风机",
+    "robotics-motion-actuators": "机器人减速机与伺服执行器",
+    # Verified-ready Wave-1 & Wave-2 verticals
+    "ev-charging-power-cables": "充电枪线",
+    "nema-electrical-enclosures": "NEMA 4X 电气柜",
+    "cleanroom-hepa-filtration": "洁净室 HEPA 过滤",
+    "hydraulic-cylinders-manifolds": "重型液压油缸阀块",
+    "linear-motion-guides-ballscrews": "滚珠丝杠导轨",
+    "industrial-heat-exchangers-chillers": "液冷板换",
+    "pneumatic-valves-air-prep": "气动阀岛",
+    "optical-transceivers-fiber-cables": "400G/800G 光模块跳线",
+    # Queued Wave-3 reserves
+    "machine-vision-telecentric-optics": "远心机器视觉镜头",
+    "technical-ceramics-alumina-aln": "精密氧化铝/氮化铝陶瓷",
+}
+
+
+def format_zh_ready_note(ready_slugs: list[str]) -> str:
+    labels = [ZH_READY_LABELS.get(s, s) for s in ready_slugs if s]
+    n = len(labels)
+    if n == 0:
+        return ""
+    if n == 1:
+        return f"（另已储备{labels[0]} 1 个自动排期赛道）"
+    if n in (2, 3):
+        return f"（另已储备{'、'.join(labels[:-1])}与{labels[-1]}共 {n} 个自动排期赛道）"
+    return f"（另已储备{'、'.join(labels[:4])}等 {n} 个自动排期赛道）"
+
+
+def sanitize_fr_text(raw: str) -> str:
+    text = re.sub(r"[\u2013\u2014\u2015\u2e3a\u2e3b\ufe58]+", " - ", str(raw or ""))
+    for ch in ("🚀", "✅", "💡"):
+        text = text.replace(ch, "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def sanitize_fr_id(raw: str) -> str:
+    text = re.sub(r"[\u2013\u2014\u2015\u2e3a\u2e3b\ufe58]+", "-", str(raw or ""))
+    for ch in ("🚀", "✅", "💡"):
+        text = text.replace(ch, "")
+    return re.sub(r"\s+", "-", text.strip())
+
+
+def _iter_strings(obj: object):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(k, str):
+                yield k
+            yield from _iter_strings(v)
+    elif isinstance(obj, (list, tuple)):
+        for elem in obj:
+            yield from _iter_strings(elem)
+
+
+def assert_item_hygiene(item: dict, masked_fr_wrappers: tuple[str, ...] = ()) -> None:
+    item_id = str(item.get("id") or "<item>")
+    raw_blob = json.dumps(item, ensure_ascii=False)
+    raw_lower = raw_blob.lower()
+    assert "—" not in raw_blob and "\u2015" not in raw_blob, f"Em-dash found in {item_id}"
+    for global_tell in STRICT_GLOBAL_TELLS:
+        assert global_tell not in raw_lower, f"Banned AI-tell '{global_tell}' found in {item_id}"
+    for vanity in VANITY_BLACKLIST:
+        assert vanity not in raw_lower, f"Vanity metric '{vanity}' forbidden in {item_id}"
+
+    for s in _iter_strings(item):
+        cleaned = s
+        for wrapper in masked_fr_wrappers:
+            if wrapper:
+                cleaned = cleaned.replace(wrapper, "[FR_FILING_TITLE]")
+        cleaned_lower = cleaned.lower()
+        for banned in PHRASE_AI_TELLS:
+            assert banned not in cleaned_lower, f"Banned AI-tell '{banned}' found in {item_id}"
+
 
 def select_highlight_docs(changes_data: dict) -> list[dict]:
-    docs = list(changes_data.get("changes") or [])
+    docs = list(changes_data.get("changes") or changes_data.get("items") or changes_data.get("documents") or [])
     primary = [d for d in docs if d.get("matched_in") == "title_or_abstract"]
     chosen = primary[:3] if len(primary) >= 3 else (primary + [d for d in docs if d not in primary])[:3]
     return chosen
@@ -547,18 +639,19 @@ def build_social_drafts(
     allow: dict[str, set[str]],
     queue_data: dict | None = None,
 ) -> tuple[dict, str]:
-    generated_day = str(changes_data.get("generated") or duty_data.get("updated") or "")
+    generated_day = sanitize_fr_id(str(changes_data.get("generated") or duty_data.get("updated") or ""))
     docs = select_highlight_docs(changes_data)
     if not docs:
         raise ValueError("import-rule-changes.json contains zero Federal Register documents")
 
     built_count, built_slugs, ready_slugs = load_queue_counts(queue_data or {})
     top = docs[0]
-    doc_num = top["document_number"]
-    doc_date = top["date"]
-    doc_title = top["title"].strip()
-    doc_url = top["url"].strip()
-    matched_terms = ", ".join(top.get("matched") or ["import rules"])
+    doc_num = sanitize_fr_id(str(top.get("document_number") or ""))[:32]
+    doc_date = sanitize_fr_id(str(top.get("date") or top.get("publication_date") or ""))[:16]
+    doc_title = sanitize_fr_text(str(top.get("title") or ""))
+    doc_url = sanitize_fr_id(str(top.get("url") or ""))
+    matched_list = [sanitize_fr_text(str(m)) for m in (top.get("matched") or ["import rules"])]
+    matched_terms = ", ".join(m for m in matched_list if m) or "import rules"
     mpf_pct = duty_data["fees"]["mpf"]["rate_pct"]
     s301_count = int(ladder_data.get("headings") or ladder_data.get("count") or 77)
 
@@ -571,6 +664,7 @@ def build_social_drafts(
 
     short_en_title = doc_title if len(doc_title) <= 115 else (doc_title[:112].rstrip() + "...")
 
+    zh_ready_note = format_zh_ready_note(ready_slugs)
     zh_body = (
         f"【美国联邦公报关税与清关动态 · {doc_date}】\n"
         f"官方文号 FR Doc. {doc_num}（命中关键词：{matched_terms}）：\n"
@@ -578,13 +672,15 @@ def build_social_drafts(
         f"外贸工厂独立站普遍卡在两个盲区：第一，公差、材质与 UL/FSC/EN 10204 证书全锁在详情长图或 20MB PDF 画册里，"
         f"海外工程师用 ChatGPT 和 Perplexity 寻源时直接跳过；第二，欧美买家算不清 2026-02-20 取消 IEEPA 后"
         f"（HTS 基础税率 + {s301_count} 个第 99 章 301 加征项 + 232 钢铝铜规则 + {mpf_pct}% MPF，且 $800 小包免税自 2026-06-24 起全面暂停）的到岸单价。\n\n"
-        f"TradeTwin 智采双擎现已覆盖 {built_count}+ 大高客单制造赛道（并储备充电枪线、NEMA 4X 电气柜、洁净室 HEPA、重型液压缸与机器人关节）："
-        f"支持改造前后 AI 抓取效果直观对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件（4-50 款可用 39 USDT BEP-20 一次性买断通行证，服务端零留存底价）。\n"
-        f"Claude Code 一行接入 10 工具关税 MCP：{MCP_INSTALL_CMD}\n"
+        f"TradeTwin 智采双擎现已覆盖 {built_count}+ 大高客单制造赛道{zh_ready_note}："
+        f"支持 ?url= 诊断链接预填与改造前后 AI 抓取对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件"
+        f"（4-50 款可用 39 USDT BEP-20 一次性买断通行证，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头）。\n"
+        f"Claude Code 一行接入 11 工具关税与目录编译 MCP (v1.3.0，含 compile_b2b_llms_pack)：{MCP_INSTALL_CMD}\n"
         f"免费实测入口：{zh_url}\n"
         f"联邦公报原文：{doc_url}"
     )
 
+    ready_noun = "vertical" if len(ready_slugs) == 1 else "verticals"
     li_body = (
         f"New Federal Register trade filing ({doc_date}, Doc. {doc_num}) matched '{matched_terms}': "
         f"\"{short_en_title}\".\n\n"
@@ -593,17 +689,25 @@ def build_social_drafts(
         f"assistants skip. Second, US importers hesitate to order samples until they verify post-IEEPA landed unit cost "
         f"(MFN HTS base + {s301_count} Chapter-99 Section 301 headings + Section 232 + {mpf_pct}% MPF, with the $800 de minimis "
         f"exemption suspended across all modes since 2026-06-24).\n\n"
-        f"TradeTwin AI now ships with {built_count}+ OEM vertical playbooks, a visual Before/After AI extraction proof, "
-        f"1-3 SKU free /llms.txt + Product JSON-LD compilation (and a one-time 39 USDT BEP-20 pass for up to 50 SKUs), "
-        f"plus a 10-tool keyless HTTP MCP ({MCP_INSTALL_CMD}).\n"
+        f"TradeTwin AI now ships with {built_count}+ OEM vertical playbooks"
+        + (f" (+{len(ready_slugs)} verified_ready {ready_noun} queued for daily rollout)" if ready_slugs else "")
+        + ", shareable ?url= 6-gate audit links, 1-3 SKU free /llms.txt + ItemList JSON-LD compilation "
+        f"(and a one-time 39 USDT BEP-20 50-SKU pass with a browser-memory printable Commercial Receipt / Technical Service Voucher), "
+        f"plus an 11-tool keyless HTTP MCP v1.3.0 including compile_b2b_llms_pack ({MCP_INSTALL_CMD}).\n"
         f"Workbench: {li_url}\n"
         f"Official filing: {doc_url}"
     )
 
-    x_short_title = doc_title if len(doc_title) <= 42 else (doc_title[:39].rstrip() + "...")
+    x_frame_len = len(
+        f"Federal Register ({doc_date}, {doc_num}): \"\"\n\n"
+        f"Compile 1-3 OEM SKUs free via 11-tool MCP v1.3.0 (/llms.txt + §301 math):\n"
+        f"{x_url}"
+    )
+    x_max_title = min(38, max(8, 280 - x_frame_len))
+    x_short_title = doc_title if len(doc_title) <= x_max_title else (doc_title[: x_max_title - 3].rstrip() + "...")
     x_body = (
         f"Federal Register ({doc_date}, {doc_num}): \"{x_short_title}\"\n\n"
-        f"Auto-extract 1-3 OEM SKUs to /llms.txt + JSON-LD & check 2026 §301 landed cost:\n"
+        f"Compile 1-3 OEM SKUs free via 11-tool MCP v1.3.0 (/llms.txt + §301 math):\n"
         f"{x_url}"
     )
     assert len(x_body) <= 280, f"X post length {len(x_body)} exceeds 280 chars"
@@ -654,7 +758,7 @@ def build_social_drafts(
     founder_outbound_playbooks = [
         {
             "id": "outbound-zh-industrial-belt-audit",
-            "target_icp": "苏州/昆山/乐清/宁波/深圳东莞 10-300 人外贸独立站工厂（CNC、NEMA 4X 电气柜、新能源充电枪线、洁净室 HEPA、重型液压件、紧固件与 EC 风机）",
+            "target_icp": "苏州/昆山/乐清/宁波/深圳东莞 10-300 人外贸独立站工厂（CNC、NEMA 4X 电气柜、充电枪线、洁净室 HEPA、重型液压件、紧固件、EC 风机、滚珠丝杠导轨、液冷板换与 400G/800G 光模块跳线）",
             "channel": "owner_1to1_diagnostic_review_only",
             "lang": "zh-CN",
             "published": False,
@@ -664,15 +768,16 @@ def build_social_drafts(
             "positioning_dunford": (
                 "对比通用 llms.txt 导出工具（Firecrawl/Mintlify 仅抓营销散文、无工程公差 PropertyValue 与关税栈）、"
                 "传统建站 SaaS（询盘云/领动仍困在长图+PDF 画册）及进口商端工具（SimplyDuty 按次收费且不可嵌入产品页），"
-                "TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢与 3 秒到岸核价转化基础设施。"
+                "TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢、11 工具免密钥 MCP (v1.3.0) 与 3 秒到岸核价转化基础设施。"
             ),
             "moat_helmer_7_powers": (
                 f"Process Power + 官方数据管线：每日自动同步美国联邦公报（如 FR Doc. {doc_num}）、USITC {s301_count} 项第 99 章 301 阶梯、"
-                "CPSC 召回库及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 6020-2、EN 10204 3.1），通用 CMS 插件无法复制。"
+                "CPSC 召回库、11 工具 MCP (含 compile_b2b_llms_pack) 及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 3408、UL 1995、CMIS 5.2、EN 10204 3.1），通用 CMS 插件无法复制。"
             ),
             "jtbd_four_forces": (
-                "破除惯性（Habit）：网址一键自动抓品 + 含 UTF-8 BOM 的 3-SKU 示例 CSV 模板免除手填表格；"
-                "消除焦虑（Anxiety）：三档参考 FOB 价格护栏保护工厂极限底价不外泄，且明确标注非约束性参考税目（由进口商在 hts.usitc.gov 核准）。"
+                "破除惯性（Habit）：支持 ?url= 参数安全预填专属体检链接（仅限公开 http/https 域名、绝不自动发包且自动从地址栏剥离不入库）、一键复制诊断链接、网址自动抓品及 1-3 款免费编译；"
+                "消除焦虑（Anxiety）：三档参考 FOB 价格护栏保护工厂底价不外泄，明确标注非约束性参考税目（由进口商在 hts.usitc.gov 核准），"
+                "且 39 USDT 结账弹窗提供凭证样本预览、验真后在纯浏览器内存生成可打印商业收据 / 技术服务凭证（含 txHash 与公司抬头，零服务端留存，如实定位为商业技术服务凭证而非国内税务发票）。"
             ),
             "landing_url": zh_url,
             "copy": (
@@ -680,8 +785,9 @@ def build_social_drafts(
                 f"主题：贵司独立站产品页在 ChatGPT/Perplexity 寻源中的 PDF 参数盲区与 2026 美国 301/232 核价实测\n\n"
                 f"您好，我们对照最新美国联邦公报（{doc_date} FR Doc. {doc_num}）和 AI 寻源检索规则做了一轮独立站技术体检："
                 f"当公差、UL/ISO 标准号与外箱材积锁在图片或 PDF 画册时，OAI-SearchBot 与 PerplexityBot 会直接跳过页面。\n"
-                f"您可在 TradeTwin 智采双擎免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比，"
-                f"一键导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（若需整站 50 款批量编译，支持 39 USDT BEP-20 买断通行证）：\n"
+                f"您可在 TradeTwin 智采双擎打开 ?url= 预填体检链接或免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比并一键复制专属诊断链接，"
+                f"免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.3.0 11 工具免密钥 MCP 的 compile_b2b_llms_pack；"
+                f"若需整站 50 款批量编译，支持 39 USDT BEP-20 一次性买断通行证，链上验真即享纯浏览器内存可打印商业收据 / 技术服务凭证）：\n"
                 f"{zh_url}"
             ),
         },
@@ -696,30 +802,31 @@ def build_social_drafts(
             "requires_owner_review": True,
             "positioning_dunford": (
                 "Unlike static LLM training cutoffs that hallucinate expired $800 de minimis rules or paid-per-call customs APIs (SimplyDuty/Freightos), "
-                "SourceRadar + TradeTwin provides a keyless 10-tool streamable HTTP MCP server backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets."
+                "SourceRadar + TradeTwin provides a keyless 11-tool streamable HTTP MCP server (v1.3.0) backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets."
             ),
             "moat_helmer_7_powers": (
                 f"Cornered Official Pipeline + Zero-Friction Distribution: {s301_count} Chapter-99 Section 301 headings, post-2026-02-20 IEEPA stack, "
-                "2026-06-24 de minimis suspension check, live supplier HTML 6-gate audit, and carton CBM landed-cost math in one keyless endpoint."
+                "2026-06-24 de minimis suspension check, live supplier HTML 6-gate audit, carton CBM landed-cost math, and 1-3 SKU free /llms.txt + ItemList JSON-LD compilation (compile_b2b_llms_pack) in one keyless endpoint."
             ),
             "jtbd_four_forces": (
-                "Crushes Habit friction via 1-line CLI install (`claude mcp add`); neutralizes compliance Anxiety by refusing to guess missing HTS rates "
-                "and requiring importer confirmation on hts.usitc.gov."
+                "Crushes Habit friction via 1-line CLI install (`claude mcp add`) and direct in-agent `compile_b2b_llms_pack` compilation (1-3 SKUs free, 4-50 SKUs previews 3 and links to /tradetwin#batch); "
+                "neutralizes compliance and finance Anxiety by refusing to guess missing HTS rates (confirm on hts.usitc.gov), exposing bounded /api/mcp-usage telemetry, and providing a browser-memory printable Commercial Receipt / Technical Service Voucher on 39 USDT passes."
             ),
             "landing_url": mcp_gh_url,
             "copy": (
                 f"[Owner-Review Draft Only - sends: 0]\n"
                 f"Most AI coding and procurement agents still rely on pre-2026 tariff assumptions and quote the suspended $800 US de minimis threshold.\n\n"
-                f"Connect the official keyless SourceRadar + TradeTwin 10-tool HTTP MCP server in one line:\n"
+                f"Connect the official keyless SourceRadar + TradeTwin 11-tool HTTP MCP server (v1.3.0) in one line:\n"
                 f"{MCP_INSTALL_CMD}\n\n"
-                f"Tools include us_duty_stack_2026, section_301_ladder ({s301_count} Chapter-99 headings), import_rule_changes (latest: {doc_date} Doc. {doc_num}), "
-                f"cbp_rulings_search, cpsc_recalls_by_category, audit_supplier_page, and b2b_carton_landed_cost (never guesses HTS rates; confirm on hts.usitc.gov).\n"
+                f"Tools include duty_stack_rules, check_import_claim, landed_cost, duty_passport, section_301_ladder ({s301_count} Chapter-99 headings), "
+                f"classification_rulings, import_rule_changes (latest: {doc_date} Doc. {doc_num}), recall_check, audit_supplier_page, b2b_carton_landed_cost, "
+                f"and compile_b2b_llms_pack (compiles 1-3 OEM SKUs free into /llms.txt + ItemList JSON-LD, never guesses HTS rates; confirm on hts.usitc.gov).\n"
                 f"Docs & schema workbench: {mcp_gh_url}"
             ),
         },
         {
             "id": "outbound-en-industrial-buyer-playbooks",
-            "target_icp": "US/EU UL 508A panel shops, EV depot engineers, cleanroom EPCs, robotics & fluid-power OEMs",
+            "target_icp": "US/EU UL 508A panel shops, EV depot engineers, cleanroom EPCs, robotics, linear-motion, liquid-cooling & 400G/800G optical OEMs",
             "channel": "linkedin_engineering_communities_review_only",
             "lang": "en",
             "published": False,
@@ -729,7 +836,7 @@ def build_social_drafts(
             "positioning_dunford": (
                 f"Replaces 48-hour WeChat freight-forwarder quotes and unverified directory listings with {built_count}+ deterministic OEM vertical playbooks"
                 + (
-                    f" (+{len(ready_slugs)} staged industrial verticals: {', '.join(ready_slugs[:5])})"
+                    f" (+{len(ready_slugs)} staged industrial {ready_noun}: {', '.join(ready_slugs)})"
                     if ready_slugs
                     else " across CNC, EV HV cables, NEMA 4X cabinets, HEPA filtration, and hydraulics"
                 )
@@ -737,47 +844,55 @@ def build_social_drafts(
             ),
             "moat_helmer_7_powers": (
                 "Category-Specific Boundary Disambiguation + Embedded Switching Costs: separates 8544.42 EV cables (25% Section 301) from 8703.80 EVs (100%), "
-                "8538.10 empty NEMA 4X cabinets from 8537.10 wired panels, 8421.39 passive HEPA cassettes from 8414.59 motorized FFUs, and 8412.21 cylinders from 8481.20 valves."
+                "8538.10 empty NEMA 4X cabinets from 8537.10 wired panels, 8421.39 passive HEPA cassettes from 8414.59 motorized FFUs, and 8483.40 ball screws from 8482.10 linear blocks."
             ),
             "jtbd_four_forces": (
-                "Maximizes 5-second Pull via Before/After AI extraction proof and interactive Section 232 % / Section 301 % Shadow-DOM calculator; "
-                "protects factory floor prices with 3-Tier Indicative FOB Guardrails."
+                "Maximizes 5-second Pull via shareable ?url= 6-gate audit prefill links, Before/After AI extraction proof, and interactive Section 232 % / Section 301 % Shadow-DOM calculator; "
+                "reduces B2B Anxiety via 3-Tier Indicative FOB Guardrails and a browser-memory printable Commercial Receipt / Technical Service Voucher (txHash + company title, zero server PII) for the 39 USDT 50-SKU pass."
             ),
             "landing_url": li_url,
             "copy": (
                 f"[Owner-Review Draft Only - sends: 0]\n"
                 f"Why do 90% of OEM supplier pages get skipped when hardware engineers prompt ChatGPT or Claude for UL 508A cabinets, SAE J3400 HV cables, "
-                f"EN 1822 H14 HEPA cassettes, or ISO 6020-2 hydraulic cylinders?\n\n"
+                f"ISO 3408 C3 ball screws, UL 1995 cold plates, or CMIS 5.2 400G/800G transceivers?\n\n"
                 f"Specs sit inside raster PDFs, and nobody wants to wait 48 hours on WhatsApp just to check post-2026-06-24 Ocean LCL + Section 301/232 landed cost.\n"
-                f"Run a free 30-second 6-gate audit, test 1-3 SKUs free (or unlock 50 SKUs one-time for 39 USDT BEP-20), and preview our {built_count}+ vertical playbooks:\n"
+                f"Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 11-tool MCP v1.3.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview {built_count}+ vertical playbooks:\n"
                 f"{li_url}"
             ),
         },
     ]
 
-    for item in drafts + founder_outbound_playbooks:
-        blob_check = json.dumps(item, ensure_ascii=False).lower()
-        for banned in AI_TELL_BLACKLIST:
-            assert banned not in item["copy"].lower(), f"Banned AI-tell '{banned}' found in {item['id']}"
-            assert "—" not in json.dumps(item, ensure_ascii=False), f"Em-dash found in {item['id']}"
-        for vanity in VANITY_BLACKLIST:
-            assert vanity not in blob_check, f"Vanity metric '{vanity}' forbidden in {item['id']}"
+    fr_wrappers = (
+        f"《{short_en_title}》",
+        f'"{short_en_title}".',
+        f'Federal Register ({doc_date}, {doc_num}): "{x_short_title}"',
+    )
+    for item in drafts:
+        assert_item_hygiene(item, fr_wrappers)
+    for item in founder_outbound_playbooks:
+        assert_item_hygiene(item, ())
 
     sanitized_telemetry = {
-        "methodology": "V2.0 OPC 3-Tier Sanitized Funnel (Avinash Kaushik Anti-Vanity Rule - raw edge human_pv excluded)",
+        "methodology": "V3.0 7-Role OPC 3-Tier Sanitized Funnel (Avinash Kaushik Anti-Vanity Rule - raw edge human_pv excluded)",
+        "as_of_date": "2026-12-02",
         "probed_with_user_agent": "FleetAnalyticsProbe/1.0",
+        "probed_headers": ["User-Agent: FleetAnalyticsProbe/1.0", "DNT: 1"],
         "tier1_commercial_28d": {
             "paid_orders": 0,
             "tradetwin_own_events": 0,
             "mcp_demand_callers": 0,
-            "mcp_non_indexer_with_args_calls": 15,
-            "mcp_non_indexer_caller_shapes": 10,
+            "mcp_calls_28d": 167,
+            "mcp_indexer_calls_28d": 69,
+            "mcp_non_indexer_with_args_calls": 21,
+            "mcp_non_indexer_caller_shapes": 11,
+            "calc_use_28d": 11,
+            "pick_open_28d": 23,
             "web3_bep20_39usdt_checkout": "live",
         },
         "tier2_verified_external_discovery_28d": {
             "sourceradar_google_organic": 11,
             "sourceradar_ai_referrals": 1,
-            "agiscorecard_organic_search": 209,
+            "agiscorecard_organic_search": 203,
             "agiscorecard_ai_referrals": 7,
         },
         "vertical_buffer": {
@@ -799,11 +914,15 @@ def build_social_drafts(
         "sanitized_telemetry_baseline": sanitized_telemetry,
         "recent_federal_register_highlights": [
             {
-                "document_number": d["document_number"],
-                "date": d["date"],
-                "title": d["title"],
-                "matched": d.get("matched") or [],
-                "url": d["url"],
+                "document_number": sanitize_fr_id(str(d.get("document_number") or "")),
+                "date": sanitize_fr_id(str(d.get("date") or d.get("publication_date") or "")),
+                "title": sanitize_fr_text(str(d.get("title") or "")),
+                "matched": [
+                    sanitize_fr_text(str(m))
+                    for m in (d.get("matched") or [])
+                    if sanitize_fr_text(str(m))
+                ],
+                "url": sanitize_fr_id(str(d.get("url") or "")),
             }
             for d in docs
         ],
@@ -811,6 +930,8 @@ def build_social_drafts(
         "founder_outbound_playbooks": founder_outbound_playbooks,
     }
 
+    t1 = sanitized_telemetry["tier1_commercial_28d"]
+    t2 = sanitized_telemetry["tier2_verified_external_discovery_28d"]
     md_lines = [
         "# TradeTwin Daily Tariff, Outbound & MCP Growth Pack (Auto-Generated · `published: false`, `sends: 0`, `$0` Spend)",
         "",
@@ -818,8 +939,18 @@ def build_social_drafts(
         "- **Publishing & Spend Status**: `0 published`, `sends: 0`, `ad_spend_usd: 0` (Owner review required; never auto-sent)",
         f"- **Primary Cited Filing**: `{doc_date}` · `FR Doc. {doc_num}` - [{short_en_title}]({doc_url})",
         f"- **Active B2B Playbooks**: `{built_count}` live (`{len(ready_slugs)}` `verified_ready` staged for daily `05:20 UTC` promotion)",
-        f"- **1-Line Keyless MCP Install**: `{MCP_INSTALL_CMD}`",
-        "- **3-Tier Sanitized Telemetry Baseline (28d)**: Tier-1 `paid: 0`, `tradetwin_*_own: 0`, `demand_callers: 0` (`15` `with_args` calls across `10` non-indexer callers; `39 USDT` BEP-20 live) · Tier-2 `11` Google + `1` ChatGPT on SourceRadar, `209` search + `7` AI on AGI Scorecard (raw edge hits excluded per Anti-Vanity Rule)",
+        f"- **1-Line Keyless 11-Tool MCP Install (`v1.3.0`)**: `{MCP_INSTALL_CMD}`",
+        (
+            f"- **3-Tier Sanitized Telemetry Baseline (28d, `{sanitized_telemetry['as_of_date']}`)**: "
+            f"Tier-1 `paid: {t1['paid_orders']}`, `tradetwin_*_own: {t1['tradetwin_own_events']}`, "
+            f"`demand_callers: {t1['mcp_demand_callers']}` (`{t1['mcp_calls_28d']}` non-CI MCP calls: "
+            f"`{t1['mcp_indexer_calls_28d']}` indexers, `{t1['mcp_non_indexer_with_args_calls']}` `with_args` calls "
+            f"across `{t1['mcp_non_indexer_caller_shapes']}` non-indexer callers; `calc_use_28d: {t1['calc_use_28d']}`, "
+            f"`pick_open_28d: {t1['pick_open_28d']}`; `39 USDT` BEP-20 `{t1['web3_bep20_39usdt_checkout']}`) · "
+            f"Tier-2 `{t2['sourceradar_google_organic']}` Google + `{t2['sourceradar_ai_referrals']}` ChatGPT on SourceRadar, "
+            f"`{t2['agiscorecard_organic_search']}` search + `{t2['agiscorecard_ai_referrals']}` AI on AGI Scorecard "
+            f"(raw edge hits excluded per Anti-Vanity Rule)"
+        ),
         "",
     ]
     for d in drafts:
@@ -844,10 +975,19 @@ def build_social_drafts(
         md_lines.append("```")
         md_lines.append("")
 
+    payload_blob = json.dumps(payload, ensure_ascii=False)
+    assert "—" not in payload_blob and "\u2015" not in payload_blob, "Em-dash forbidden in growth-pack JSON output"
+    for global_tell in STRICT_GLOBAL_TELLS:
+        assert global_tell not in payload_blob.lower(), f"Banned AI-tell '{global_tell}' forbidden in JSON output"
+    for vanity in VANITY_BLACKLIST:
+        assert vanity not in payload_blob.lower(), f"Vanity metric '{vanity}' forbidden in JSON output"
+
     md_text = "\n".join(md_lines)
+    assert "—" not in md_text and "\u2015" not in md_text, "Em-dash forbidden in growth-pack markdown output"
+    for global_tell in STRICT_GLOBAL_TELLS:
+        assert global_tell not in md_text.lower(), f"Banned AI-tell '{global_tell}' forbidden in markdown output"
     for vanity in VANITY_BLACKLIST:
         assert vanity not in md_text.lower(), f"Vanity metric '{vanity}' forbidden in markdown output"
-    assert "—" not in md_text, "Em-dash forbidden in growth-pack markdown output"
 
     return payload, md_text
 
@@ -876,11 +1016,13 @@ def selftest() -> None:
     assert gads_width("外贸独立站") == 10
     assert gads_width("CNC机加工") == 9
     assert gads_width("14+ OEM Vertical Playbooks") <= 26
+    assert gads_width("11-Tool Keyless US Tariff MCP") == 29
     allow = load_campaign_allowlists()
     assert "tradetwin-audit-zh" in allow["CAMPAIGNS"]
     assert "tradetwin-audit-en" in allow["CAMPAIGNS"]
     outputs = render_all()
     csv_text = outputs[OUT_DIR / "google-ads-editor-import.csv"]
+    assert "11-Tool Keyless US Tariff MCP" in csv_text and "10-Tool Keyless US Tariff MCP" not in csv_text
     rows = list(csv.DictReader(io.StringIO(csv_text)))
     campaign_rows = [r for r in rows if r["Campaign Type"] == "Search"]
     rsa_rows = [r for r in rows if r["Ad type"] == "Responsive search ad"]
@@ -907,6 +1049,30 @@ def selftest() -> None:
     assert drafts_obj["ad_spend_usd"] == 0
     assert drafts_obj["mcp_install_command"] == MCP_INSTALL_CMD
     assert MCP_INSTALL_CMD in json_text and MCP_INSTALL_CMD in md_text
+    assert "compile_b2b_llms_pack" in json_text and "compile_b2b_llms_pack" in md_text and "1.3.0" in json_text
+    for stale in ("10-tool", "10 工具", "us_duty_stack_2026", "cbp_rulings_search", "cpsc_recalls_by_category"):
+        assert stale not in json_text.lower() and stale not in md_text.lower(), f"Stale token '{stale}' found"
+    assert "?url=" in json_text and "Commercial Receipt" in json_text and "商业收据" in json_text
+    assert "增值税专用发票" not in json_text and "增值税专用发票" not in md_text
+    tb = drafts_obj["sanitized_telemetry_baseline"]
+    assert tb["as_of_date"] == "2026-12-02"
+    assert tb["tier1_commercial_28d"]["mcp_calls_28d"] == 167
+    assert tb["tier1_commercial_28d"]["mcp_indexer_calls_28d"] == 69
+    assert tb["tier1_commercial_28d"]["mcp_non_indexer_with_args_calls"] == 21
+    assert tb["tier1_commercial_28d"]["mcp_non_indexer_caller_shapes"] == 11
+    assert tb["tier1_commercial_28d"]["calc_use_28d"] == 11
+    assert tb["tier1_commercial_28d"]["pick_open_28d"] == 23
+    assert tb["tier2_verified_external_discovery_28d"]["sourceradar_google_organic"] == 11
+    assert tb["tier2_verified_external_discovery_28d"]["sourceradar_ai_referrals"] == 1
+    assert tb["tier2_verified_external_discovery_28d"]["agiscorecard_organic_search"] == 203
+    assert tb["tier2_verified_external_discovery_28d"]["agiscorecard_ai_referrals"] == 7
+    disk_q = json.loads((SITE_DIR / "data" / "expansion-queue.json").read_text("utf-8"))
+    exp_built_cnt, exp_built_slugs, exp_ready_slugs = load_queue_counts(disk_q)
+    assert tb["vertical_buffer"]["built_live_count"] == exp_built_cnt >= 10
+    assert tb["vertical_buffer"]["built_slugs"] == exp_built_slugs
+    assert tb["vertical_buffer"]["verified_ready_count"] == len(exp_ready_slugs)
+    assert tb["vertical_buffer"]["verified_ready_slugs"] == exp_ready_slugs
+    assert exp_built_cnt + len(exp_ready_slugs) >= 18
     assert len(drafts_obj["drafts"]) == 3
     assert all(d["published"] is False and d["sends"] == 0 for d in drafts_obj["drafts"])
     playbooks = drafts_obj.get("founder_outbound_playbooks") or []
@@ -922,10 +1088,138 @@ def selftest() -> None:
     assert ": )" not in exhausted_json and ": )" not in exhausted_md and "(+0 " not in exhausted_json
     for vanity in VANITY_BLACKLIST:
         assert vanity not in json_text.lower() and vanity not in md_text.lower()
+
+    # Vector 1: Full 9-state unattended promotion loop (10 -> 18 built, 8 -> 0 verified_ready)
+    wave2_ready_order = [
+        "ev-charging-power-cables",
+        "nema-electrical-enclosures",
+        "cleanroom-hepa-filtration",
+        "hydraulic-cylinders-manifolds",
+        "linear-motion-guides-ballscrews",
+        "industrial-heat-exchangers-chillers",
+        "pneumatic-valves-air-prep",
+        "optical-transceivers-fiber-cables",
+    ]
+    sim_q = json.loads(json.dumps(disk_q))
+    for it in sim_q.get("items") or []:
+        raw_s = str(it.get("slug") or "")
+        short_s = raw_s.split("/", 1)[1] if raw_s.startswith("tradetwin/") else raw_s
+        if short_s in wave2_ready_order:
+            it["status"] = "verified_ready"
+        elif short_s in ZH_READY_LABELS and it.get("status") not in ("queued", "rejected"):
+            it["status"] = "built"
+
+    for promo_step in range(len(wave2_ready_order) + 1):
+        if promo_step > 0:
+            promoted_slug = wave2_ready_order[promo_step - 1]
+            for it in sim_q["items"]:
+                if it.get("slug") == f"tradetwin/{promoted_slug}":
+                    it["status"] = "built"
+        b_cnt, b_list, r_list = load_queue_counts(sim_q)
+        assert b_cnt == 10 + promo_step and len(r_list) == 8 - promo_step
+        step_csv = build_google_ads_csv(allow, sim_q)
+        assert f"{b_cnt}+ OEM Vertical Playbooks" in step_csv
+        step_obj, step_md = build_social_drafts(changes_data, duty_data, ladder_data, allow, sim_q)
+        step_json = json.dumps(step_obj, ensure_ascii=False)
+        zh_copy = step_obj["drafts"][0]["copy"]
+        li_copy = step_obj["drafts"][1]["copy"]
+        m_note = re.search(r"现已覆盖 \d+\+ 大高客单制造赛道(.*?)：", zh_copy)
+        assert m_note is not None, f"Missing coverage header at step {promo_step}"
+        zh_note = m_note.group(1)
+        assert zh_note == format_zh_ready_note(r_list)
+        for built_s in b_list:
+            assert ZH_READY_LABELS[built_s] not in zh_note, (
+                f"Built vertical '{built_s}' leaked into zh_ready_note on step {promo_step}: {zh_note}"
+            )
+        if 1 <= len(r_list) <= 3:
+            assert f" {len(r_list)} 个自动排期赛道" in zh_note
+            assert "等 " not in zh_note
+            for ready_s in r_list:
+                assert ZH_READY_LABELS[ready_s] in zh_note
+        elif len(r_list) >= 4:
+            m_ge4 = re.fullmatch(r"（另已储备(.+)等 (\d+) 个自动排期赛道）", zh_note)
+            assert m_ge4 is not None, f"Unexpected >=4 zh_ready_note format: {zh_note}"
+            listed_items = m_ge4.group(1).split("、")
+            assert 1 <= len(listed_items) <= 4 <= len(r_list)
+            assert int(m_ge4.group(2)) == len(r_list)
+        else:
+            assert zh_note == ""
+            assert "自动排期赛道" not in zh_copy and "自动排期赛道" not in step_json and "自动排期赛道" not in step_md
+            assert "verified_ready verticals" not in li_copy and "verified_ready vertical" not in li_copy
+
+    assert format_zh_ready_note(["custom-titanium-bellows"]) == "（另已储备custom-titanium-bellows 1 个自动排期赛道）"
+
+    # Vector 2 & 3: Adversarial Federal Register titles (em-dashes, legal phrases, quotes, CJK, 45-char doc_num)
+    adv_changes_a = {
+        "generated": "2026-12-02",
+        "changes": [
+            {
+                "document_number": "C1-2026-99999-EXTREME-DOC-NUM-123456789012345",
+                "date": "2026-12-02",
+                "title": (
+                    'Determination "Not Because" of Prior Exclusion \u2014 It\'s Not Final —— '
+                    "Section 301\u2015 Tariff Notice 🚀 (" + ("A" * 70) + ")"
+                ),
+                "url": "https://www.federalregister.gov/documents/2026/12/02/C1-2026-99999/test",
+                "matched": ["section 301\u2014tariff"],
+                "matched_in": "title_or_abstract",
+            },
+            {
+                "document_number": "2026-88888",
+                "date": "2026-12-01",
+                "title": "Secondary Filing \u2014 Let That Sink In Under Harmonized Tariff Schedule ✅",
+                "url": "https://www.federalregister.gov/documents/2026/12/01/2026-88888/secondary",
+                "matched": ["harmonized tariff schedule"],
+                "matched_in": "title_or_abstract",
+            },
+        ],
+    }
+    adv_obj_a, adv_md_a = build_social_drafts(adv_changes_a, duty_data, ladder_data, allow, disk_q)
+    adv_json_a = json.dumps(adv_obj_a, ensure_ascii=False)
+    assert "—" not in adv_json_a and "\u2015" not in adv_json_a and "—" not in adv_md_a
+    assert "🚀" not in adv_json_a and "✅" not in adv_json_a
+    x_draft_a = next(d for d in adv_obj_a["drafts"] if d["channel"] == "x")
+    assert len(x_draft_a["copy"]) <= 280 and x_draft_a["char_count"] <= 280
+
+    adv_changes_b = {
+        "generated": "2026-12-02",
+        "items": [
+            {
+                "document_number": "C2\u20142026\u201477777-EXTREME-DOC-NUM-123456789012345",
+                "publication_date": "2026-12-02T05:20:00Z",
+                "title": "联邦公报关税复审公告 \u2014 精密机电与光学组件 301 条款排除延期说明（" + ("中英混合测试ABC123" * 12) + "）",
+                "url": "https://www.federalregister.gov/documents/2026/12/02/C2-2026-77777/cjk",
+                "matched": ["section 301"],
+                "matched_in": "title_or_abstract",
+            }
+        ],
+    }
+    adv_obj_b, adv_md_b = build_social_drafts(adv_changes_b, duty_data, ladder_data, allow, disk_q)
+    adv_json_b = json.dumps(adv_obj_b, ensure_ascii=False)
+    assert "—" not in adv_json_b and "—" not in adv_md_b
+    x_draft_b = next(d for d in adv_obj_b["drafts"] if d["channel"] == "x")
+    assert len(x_draft_b["copy"]) <= 280 and x_draft_b["char_count"] <= 280
+
+    # Negative non-weakening checks: TradeTwin's own authored copy MUST still fail AI_TELL_BLACKLIST & VANITY_BLACKLIST
+    sample_wrappers = (
+        f"《{adv_obj_a['recent_federal_register_highlights'][0]['title'][:112].rstrip()}...》",
+        f'"{adv_obj_a["recent_federal_register_highlights"][0]["title"][:112].rstrip()}...".',
+    )
+    for bad_injection in ("not because we guessed", "it's not magic", "fast — accurate", "ship 🚀 now", "67,422 views"):
+        poisoned = dict(adv_obj_a["drafts"][1])
+        poisoned["copy"] = poisoned["copy"] + "\n" + bad_injection
+        raised = False
+        try:
+            assert_item_hygiene(poisoned, sample_wrappers)
+        except AssertionError:
+            raised = True
+        assert raised, f"assert_item_hygiene failed to reject poisoned authored copy: {bad_injection!r}"
+
     print(
         f"gen_tradetwin_growth_pack --selftest: OK "
         f"({len(rows)} Google Ads Editor CSV rows across {len(AD_GROUPS)} ad groups, "
-        f"3 cited social drafts + {len(playbooks)} zero-spend founder playbooks)"
+        f"3 cited social drafts + {len(playbooks)} zero-spend founder playbooks, "
+        f"9-state promotion + adversarial FR checks passed)"
     )
 
 

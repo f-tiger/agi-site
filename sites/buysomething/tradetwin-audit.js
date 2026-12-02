@@ -1201,3 +1201,512 @@ export function pagesToBatchCsv(pages = []) {
   return lines.join("\n");
 }
 
+export const NON_BINDING_HTS_DISCLAIMER =
+  "Non-binding B2B catalog metadata only — never a customs classification ruling or legal/tax advice. Under 19 U.S.C. § 1484 (Reasonable Care), legal tariff classification and duty rates belong exclusively to the US importer of record; confirm 8/10-digit HTSUS codes, Section 301/232 additions, and AD/CVD scope on https://hts.usitc.gov/ or via CBP CROSS rulings before entry (the US $800 de minimis exemption was suspended indefinitely across all modes on 2026-06-24, and IEEPA tariffs were struck down on 2026-02-20).";
+
+const FORBIDDEN_TRACKER_PATTERNS = [
+  /utm_/i,
+  /[?&](?:tag|ref|aff|aff_id|affiliate|fbclid|gclid|msclkid)=/i,
+  /amzn\.to/i,
+  /amazon\.[a-z.]+/i,
+  /\/dp(?:\/|$|\?)/i,
+];
+
+const HTS_8_OR_10_DOTTED_RE = /\b(\d{4}\.\d{2})\.(?:\d{4}|\d{2}\.\d{2}|\d{2})\b/g;
+const HTS_10_PLAIN_RE = /\b(\d{4})(\d{2})\d{4}\b/g;
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+
+function sanitizeNonBindingHtsText(str) {
+  return String(str || "")
+    .replace(HTS_8_OR_10_DOTTED_RE, "$1")
+    .replace(HTS_10_PLAIN_RE, "$1.$2");
+}
+
+function parseStrictFiniteNumber(val) {
+  if (val === undefined || val === null || val === "" || typeof val === "boolean" || typeof val === "object") {
+    return NaN;
+  }
+  const str = typeof val === "string" ? val.trim() : String(val);
+  if (!str) return NaN;
+  const n = Number(str);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function invalidB2bPack(error, extra = {}) {
+  return {
+    ok: false,
+    code: "invalid_input",
+    error,
+    free_tier_limit: FREE_BATCH_SKU_LIMIT,
+    paid_batch_limit: PAID_BATCH_SKU_LIMIT,
+    hts_disclaimer: NON_BINDING_HTS_DISCLAIMER,
+    ...extra,
+  };
+}
+
+export function compileB2bLlmsPack(raw = {}, opts = {}) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return invalidB2bPack("Input must be a JSON object containing 'brand', 'domain', and 'skus'.");
+  }
+
+  if (typeof raw.brand !== "string" || CONTROL_CHAR_RE.test(raw.brand)) {
+    return invalidB2bPack("'brand' is required and must be a single-line string (1–80 chars).");
+  }
+  const rawBrand = raw.brand.replace(/\s+/g, " ").trim();
+  if (rawBrand.length < 1 || rawBrand.length > 80) {
+    return invalidB2bPack("'brand' must be between 1 and 80 characters.");
+  }
+  if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(rawBrand))) {
+    return invalidB2bPack("'brand' must not contain affiliate, marketplace '/dp/', or UTM tracking parameters.");
+  }
+  const brand = sanitizeNonBindingHtsText(rawBrand).trim();
+  if (!brand) {
+    return invalidB2bPack("'brand' is invalid after sanitization.");
+  }
+
+  if (typeof raw.domain !== "string" || CONTROL_CHAR_RE.test(raw.domain)) {
+    return invalidB2bPack("'domain' is required and must be a public https:// domain string.");
+  }
+  const trimmedDomain = raw.domain.trim();
+  if (
+    !trimmedDomain ||
+    trimmedDomain.split(/[?#]/)[0].includes("\\") ||
+    /amzn\.to/i.test(trimmedDomain) ||
+    /amazon\.[a-z.]+/i.test(trimmedDomain) ||
+    /\/dp(?:\/|$|\?)/i.test(trimmedDomain)
+  ) {
+    return invalidB2bPack("'domain' must be an independent public B2B domain (marketplace/affiliate domains are rejected).");
+  }
+  const selfHost = opts.selfHost || "source.agiscorecard.com";
+  const domainCheck = validateScanTarget(trimmedDomain, selfHost);
+  if (!domainCheck.ok) {
+    return invalidB2bPack(`Invalid 'domain': ${domainCheck.message}`, { reason_code: domainCheck.code });
+  }
+  const domainOrigin = domainCheck.origin;
+  if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(domainOrigin))) {
+    return invalidB2bPack("'domain' must be an independent public B2B domain (marketplace/affiliate domains are rejected).");
+  }
+
+  let rfqEmail = null;
+  if (raw.rfq_email !== undefined && raw.rfq_email !== null && raw.rfq_email !== "") {
+    if (typeof raw.rfq_email !== "string" || CONTROL_CHAR_RE.test(raw.rfq_email)) {
+      return invalidB2bPack("'rfq_email' must be a valid single-line email string.");
+    }
+    const cleanEmail = raw.rfq_email.trim();
+    if (
+      cleanEmail.length > 120 ||
+      /[<>\[\]()\s?&#]/.test(cleanEmail) ||
+      !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}$/.test(cleanEmail) ||
+      FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(cleanEmail))
+    ) {
+      return invalidB2bPack("'rfq_email' must be a valid single-line corporate email address.");
+    }
+    rfqEmail = cleanEmail;
+  }
+
+  if (!Array.isArray(raw.skus) || raw.skus.length === 0) {
+    return invalidB2bPack(
+      "Provide 1–3 SKU objects in 'skus' (or 4–50 SKUs for a deterministic 3-SKU preview + Batch Pass upgrade instructions)."
+    );
+  }
+  if (raw.skus.length > PAID_BATCH_SKU_LIMIT) {
+    return {
+      ok: false,
+      code: "max_batch_exceeded",
+      error: `Maximum ${PAID_BATCH_SKU_LIMIT} SKUs per batch (received ${raw.skus.length} SKUs). Split larger catalogs into ${PAID_BATCH_SKU_LIMIT}-SKU batches.`,
+      submitted_sku_count: raw.skus.length,
+      free_tier_limit: FREE_BATCH_SKU_LIMIT,
+      paid_batch_limit: PAID_BATCH_SKU_LIMIT,
+      hts_disclaimer: NON_BINDING_HTS_DISCLAIMER,
+    };
+  }
+
+  const normalizedSkus = [];
+  for (let idx = 0; idx < raw.skus.length; idx++) {
+    const item = raw.skus[idx];
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      return invalidB2bPack(`skus[${idx}] must be a JSON object.`);
+    }
+
+    const rawSkuVal = item.sku !== undefined ? item.sku : item.model;
+    if (typeof rawSkuVal !== "string" || CONTROL_CHAR_RE.test(rawSkuVal)) {
+      return invalidB2bPack(`skus[${idx}].sku is required and must be a string (1–60 chars).`);
+    }
+    const trimmedSku = rawSkuVal.replace(/\s+/g, " ").trim();
+    if (trimmedSku.length < 1 || trimmedSku.length > 60) {
+      return invalidB2bPack(`skus[${idx}].sku must be between 1 and 60 characters.`);
+    }
+    if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(trimmedSku))) {
+      return invalidB2bPack(`skus[${idx}].sku contains forbidden tracking or affiliate tokens.`);
+    }
+    const sku = sanitizeNonBindingHtsText(trimmedSku).trim();
+
+    const rawNameVal = item.name !== undefined ? item.name : item.product_name !== undefined ? item.product_name : item.productName;
+    if (typeof rawNameVal !== "string" || CONTROL_CHAR_RE.test(rawNameVal)) {
+      return invalidB2bPack(`skus[${idx}].name is required and must be a string (1–160 chars).`);
+    }
+    const trimmedName = rawNameVal.replace(/\s+/g, " ").trim();
+    if (trimmedName.length < 1 || trimmedName.length > 160) {
+      return invalidB2bPack(`skus[${idx}].name must be between 1 and 160 characters.`);
+    }
+    if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(trimmedName))) {
+      return invalidB2bPack(`skus[${idx}].name contains forbidden tracking or affiliate tokens.`);
+    }
+    const name = sanitizeNonBindingHtsText(trimmedName).trim();
+
+    const rawFobLow = item.fob_low_usd !== undefined ? item.fob_low_usd : item.fob_low !== undefined ? item.fob_low : item.fobLow;
+    const parsedFobLow = parseStrictFiniteNumber(rawFobLow);
+    const fobLow = Number.isFinite(parsedFobLow) ? round2(parsedFobLow) : NaN;
+    if (!Number.isFinite(fobLow) || fobLow <= 0 || parsedFobLow > 1e7) {
+      return invalidB2bPack(`skus[${idx}].fob_low_usd is required and must be a finite positive USD number.`);
+    }
+
+    const rawFobHigh = item.fob_high_usd !== undefined ? item.fob_high_usd : item.fob_high !== undefined ? item.fob_high : item.fobHigh;
+    let fobHigh = fobLow;
+    if (rawFobHigh !== undefined && rawFobHigh !== null && rawFobHigh !== "") {
+      const parsedFobHigh = parseStrictFiniteNumber(rawFobHigh);
+      const roundedHigh = Number.isFinite(parsedFobHigh) ? round2(parsedFobHigh) : NaN;
+      if (!Number.isFinite(roundedHigh) || parsedFobHigh < parsedFobLow || roundedHigh < fobLow || parsedFobHigh > 1e7) {
+        return invalidB2bPack(`skus[${idx}].fob_high_usd must be a finite number >= fob_low_usd.`);
+      }
+      fobHigh = roundedHigh;
+    }
+
+    const rawMoq = item.moq !== undefined ? item.moq : item.moq_1;
+    let moq = null;
+    if (rawMoq !== undefined && rawMoq !== null && rawMoq !== "") {
+      const parsedMoq = parseStrictFiniteNumber(rawMoq);
+      if (!Number.isFinite(parsedMoq) || parsedMoq < 1 || parsedMoq > 1e8) {
+        return invalidB2bPack(`skus[${idx}].moq must be a finite number >= 1.`);
+      }
+      moq = Math.floor(parsedMoq);
+    }
+
+    const hasNumericLeadKey = item.lead_days !== undefined || item.lead_time_days !== undefined;
+    const rawLead = item.lead_days !== undefined ? item.lead_days : item.lead_time_days !== undefined ? item.lead_time_days : item.lead_time;
+    let leadTimeText = null;
+    if (rawLead !== undefined && rawLead !== null && rawLead !== "") {
+      if (hasNumericLeadKey || typeof rawLead === "number" || (typeof rawLead === "string" && /^\s*-?\d+(?:\.\d+)?\s*$/.test(rawLead))) {
+        const parsedLead = parseStrictFiniteNumber(rawLead);
+        if (!Number.isFinite(parsedLead) || parsedLead < 1 || parsedLead > 730) {
+          return invalidB2bPack(`skus[${idx}].lead_days must be between 1 and 730 days.`);
+        }
+        leadTimeText = `${round2(parsedLead)} days`;
+      } else if (typeof rawLead === "string") {
+        if (CONTROL_CHAR_RE.test(rawLead)) {
+          return invalidB2bPack(`skus[${idx}].lead_time contains invalid control characters.`);
+        }
+        const cleanLead = sanitizeNonBindingHtsText(rawLead.replace(/\s+/g, " ").trim());
+        if (
+          !cleanLead ||
+          cleanLead.length > 60 ||
+          !/[1-9]/.test(cleanLead) ||
+          /^(?:nan|[-+]?infinity|true|false|null|undefined)$/i.test(cleanLead) ||
+          FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(cleanLead))
+        ) {
+          return invalidB2bPack(`skus[${idx}].lead_time must be a valid lead-time string (<= 60 chars) without tracking parameters.`);
+        }
+        leadTimeText = cleanLead;
+      } else {
+        return invalidB2bPack(`skus[${idx}].lead_days must be between 1 and 730 days.`);
+      }
+    }
+
+    let htsBaseRatePct = null;
+    if (item.hts_base_rate_pct !== undefined && item.hts_base_rate_pct !== null && item.hts_base_rate_pct !== "") {
+      const parsedRate = parseStrictFiniteNumber(item.hts_base_rate_pct);
+      if (!Number.isFinite(parsedRate) || parsedRate < 0 || parsedRate > 100) {
+        return invalidB2bPack(`skus[${idx}].hts_base_rate_pct must be between 0 and 100 when supplied.`);
+      }
+      htsBaseRatePct = round2(parsedRate);
+    }
+
+    const rawHtsHint = item.hts_hint !== undefined ? item.hts_hint : item.htsHint;
+    let htsHintDisplay =
+      "Not supplied — confirm 8/10-digit HTSUS classification on https://hts.usitc.gov/ (never guessed by this server)";
+    if (rawHtsHint !== undefined && rawHtsHint !== null && rawHtsHint !== "") {
+      if (typeof rawHtsHint !== "string" || CONTROL_CHAR_RE.test(rawHtsHint)) {
+        return invalidB2bPack(`skus[${idx}].hts_hint must be a string (<= 100 chars) when supplied.`);
+      }
+      const trimmedHint = rawHtsHint.replace(/\s+/g, " ").trim();
+      if (trimmedHint.length > 100 || FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(trimmedHint))) {
+        return invalidB2bPack(`skus[${idx}].hts_hint must be <= 100 characters without tracking parameters.`);
+      }
+      const cleanHint = sanitizeNonBindingHtsText(trimmedHint)
+        .replace(/\b(?!non-)binding\b/gi, "candidate")
+        .trim();
+      if (cleanHint) {
+        htsHintDisplay = `${cleanHint} (non-binding HS heading hint; US importer of record classifies under 19 U.S.C. § 1484 on https://hts.usitc.gov/)`;
+      }
+    }
+
+    const rawPageUrl = item.page_url !== undefined ? item.page_url : item.pageUrl;
+    let pageUrl;
+    if (rawPageUrl === undefined || rawPageUrl === null || rawPageUrl === "") {
+      let slug = sku.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || `item-${idx + 1}`;
+      if (slug === "dp") slug = "sku-dp";
+      pageUrl = `${domainOrigin}/products/${slug}`;
+    } else {
+      if (typeof rawPageUrl !== "string" || CONTROL_CHAR_RE.test(rawPageUrl)) {
+        return invalidB2bPack(`skus[${idx}].page_url must be a public https:// URL string.`);
+      }
+      const trimmedPageUrl = rawPageUrl.trim();
+      if (
+        !trimmedPageUrl ||
+        trimmedPageUrl.split(/[?#]/)[0].includes("\\") ||
+        /amzn\.to/i.test(trimmedPageUrl) ||
+        /amazon\.[a-z.]+/i.test(trimmedPageUrl) ||
+        /\/dp(?:\/|$|\?)/i.test(trimmedPageUrl)
+      ) {
+        return invalidB2bPack(`skus[${idx}].page_url must be an independent public B2B URL (affiliate/marketplace URLs rejected).`);
+      }
+      const pCheck = validateScanTarget(trimmedPageUrl, selfHost);
+      if (!pCheck.ok) {
+        return invalidB2bPack(`Invalid skus[${idx}].page_url: ${pCheck.message}`, { reason_code: pCheck.code });
+      }
+      const u = new URL(pCheck.url);
+      const keysToStrip = [];
+      for (const [qk, qv] of u.searchParams) {
+        if (/^(?:utm_|tag$|ref$|aff$|aff_id$|affiliate$|fbclid$|gclid$|msclkid$)/i.test(qk) || /utm_/i.test(qk) || /utm_/i.test(qv)) {
+          keysToStrip.push(qk);
+        }
+      }
+      for (const qk of keysToStrip) u.searchParams.delete(qk);
+      u.hash = "";
+      pageUrl = u.toString();
+      if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(pageUrl))) {
+        return invalidB2bPack(`skus[${idx}].page_url contains forbidden tracking tokens.`);
+      }
+    }
+
+    const specPairs = [];
+    const seenSpecKeys = new Set();
+    if (item.specs !== undefined && item.specs !== null) {
+      if (typeof item.specs !== "object" || Array.isArray(item.specs)) {
+        return invalidB2bPack(`skus[${idx}].specs must be a plain key-value object when supplied.`);
+      }
+      const entries = Object.entries(item.specs);
+      for (let sIdx = 0; sIdx < entries.length && specPairs.length < 12; sIdx++) {
+        const [rawK, rawV] = entries[sIdx];
+        if (rawV === undefined || rawV === null || rawV === "") continue;
+        if (typeof rawV !== "string" && typeof rawV !== "number" && typeof rawV !== "boolean") {
+          return invalidB2bPack(`skus[${idx}].specs.${rawK} must be a string, number, or boolean.`);
+        }
+        if (typeof rawV === "number" && !Number.isFinite(rawV)) {
+          return invalidB2bPack(`skus[${idx}].specs.${rawK} must be a finite number.`);
+        }
+        if (CONTROL_CHAR_RE.test(rawK) || CONTROL_CHAR_RE.test(String(rawV))) {
+          return invalidB2bPack(`skus[${idx}].specs.${rawK} contains invalid control characters.`);
+        }
+        const cleanK = sanitizeNonBindingHtsText(rawK.replace(/\s+/g, " ").trim());
+        const cleanV = sanitizeNonBindingHtsText(String(rawV).replace(/\s+/g, " ").trim());
+        if (!cleanK || cleanK.length > 60 || !cleanV || cleanV.length > 160) {
+          return invalidB2bPack(`skus[${idx}].specs.${rawK} exceeds key (60) or value (160) character limits.`);
+        }
+        if (FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(cleanK) || re.test(cleanV))) {
+          return invalidB2bPack(`skus[${idx}].specs.${rawK} contains forbidden tracking tokens.`);
+        }
+        seenSpecKeys.add(cleanK.toLowerCase());
+        specPairs.push([cleanK, cleanV]);
+      }
+    }
+
+    for (const [optField, optLabel] of [
+      ["material", "Material"],
+      ["tolerance", "Tolerance"],
+      ["certs", "Certifications"],
+    ]) {
+      const optVal = item[optField];
+      if (optVal !== undefined && optVal !== null && optVal !== "" && !seenSpecKeys.has(optLabel.toLowerCase()) && specPairs.length < 12) {
+        if (typeof optVal !== "string" || CONTROL_CHAR_RE.test(optVal)) {
+          return invalidB2bPack(`skus[${idx}].${optField} must be a string when supplied.`);
+        }
+        const cleanOpt = sanitizeNonBindingHtsText(optVal.replace(/\s+/g, " ").trim());
+        if (cleanOpt.length > 160 || FORBIDDEN_TRACKER_PATTERNS.some((re) => re.test(cleanOpt))) {
+          return invalidB2bPack(`skus[${idx}].${optField} must be <= 160 chars without tracking tokens.`);
+        }
+        if (cleanOpt) {
+          seenSpecKeys.add(optLabel.toLowerCase());
+          specPairs.push([optLabel, cleanOpt]);
+        }
+      }
+    }
+
+    normalizedSkus.push({
+      sku,
+      name,
+      pageUrl,
+      fobLow,
+      fobHigh,
+      moq,
+      leadTimeText,
+      htsBaseRatePct,
+      htsHintDisplay,
+      specPairs,
+    });
+  }
+
+  function compileSlice(slice) {
+    const itemListLd = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${brand} — B2B OEM Specification & Guardrailed FOB Catalog`,
+      url: domainOrigin,
+      numberOfItems: slice.length,
+      itemListElement: slice.map((s, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          name: s.name,
+          sku: s.sku,
+          mpn: s.sku,
+          url: s.pageUrl,
+          brand: { "@type": "Organization", name: brand },
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "USD",
+            lowPrice: s.fobLow.toFixed(2),
+            highPrice: s.fobHigh.toFixed(2),
+            offerCount: 1,
+            ...(s.moq !== null
+              ? { eligibleQuantity: { "@type": "QuantitativeValue", minValue: s.moq, unitCode: "H87" } }
+              : {}),
+          },
+          additionalProperty: [
+            ...(s.moq !== null ? [{ "@type": "PropertyValue", name: "MOQ (pcs)", value: String(s.moq) }] : []),
+            ...(s.leadTimeText ? [{ "@type": "PropertyValue", name: "Production Lead Time", value: s.leadTimeText }] : []),
+            ...s.specPairs.map(([k, v]) => ({ "@type": "PropertyValue", name: k, value: v })),
+            ...(s.htsBaseRatePct !== null
+              ? [
+                  {
+                    "@type": "PropertyValue",
+                    name: "Caller-Supplied US MFN Base Duty Input (%)",
+                    value: `${s.htsBaseRatePct}% (importer confirms on https://hts.usitc.gov/)`,
+                  },
+                ]
+              : []),
+            { "@type": "PropertyValue", name: "Candidate HS Heading Status", value: s.htsHintDisplay },
+          ],
+        },
+      })),
+    };
+
+    const safeJsonLd = JSON.stringify(itemListLd, null, 2)
+      .replace(/<\//g, "<\\/")
+      .replace(/<!--/g, "\\u003c!--")
+      .replace(/-->/g, "--\\u003e");
+    const jsonLdScript = `<script type="application/ld+json">\n${safeJsonLd}\n</script>`;
+
+    const contactText = rfqEmail ? `Formal 24h PI contact: ${rfqEmail}` : `Contact via ${domainOrigin}`;
+    const safeBrandMd = brand.replace(/<\//g, "<\\/");
+    const skuLines = slice.map((s) => {
+      const safeLabel = `${s.name} (${s.sku})`.replace(/\[/g, "(").replace(/\]/g, ")").replace(/<\//g, "<\\/");
+      const fobRange =
+        s.fobLow === s.fobHigh
+          ? `$${s.fobLow.toFixed(2)} USD FOB`
+          : `$${s.fobLow.toFixed(2)}–$${s.fobHigh.toFixed(2)} USD FOB`;
+      const parts = [fobRange];
+      if (s.moq !== null) parts.push(`MOQ >=${s.moq} pcs`);
+      if (s.leadTimeText) parts.push(`Lead time ${s.leadTimeText}`);
+      for (const [k, v] of s.specPairs) {
+        parts.push(`${k}: ${v.replace(/<\//g, "<\\/")}`);
+      }
+      if (s.htsBaseRatePct !== null) {
+        parts.push(`Caller-supplied US MFN base rate input: ${s.htsBaseRatePct}%`);
+      }
+      parts.push(`HTS status: ${s.htsHintDisplay}`);
+      return `- [${safeLabel}](${s.pageUrl}): ${parts.join(" · ")}`;
+    });
+
+    const llmsTxt = [
+      `# ${safeBrandMd} — B2B OEM Specification & Guardrailed FOB Index`,
+      ``,
+      `> Machine-readable B2B exporter catalog (${slice.length} compiled SKU${slice.length === 1 ? "" : "s"}) at ${domainOrigin}. Publishes caller-supplied engineering specifications and Indicative FOB guardrails without fabricating missing duty rates or specs. ${contactText}.`,
+      `> ${NON_BINDING_HTS_DISCLAIMER}`,
+      ``,
+      ...skuLines,
+      ``,
+    ].join("\n");
+
+    const specsCatalogMd = slice
+      .map((s) => {
+        const fobRange =
+          s.fobLow === s.fobHigh
+            ? `$${s.fobLow.toFixed(2)} USD`
+            : `$${s.fobLow.toFixed(2)}–$${s.fobHigh.toFixed(2)} USD`;
+        const rows = [
+          `## ${s.name.replace(/<\//g, "<\\/")} (SKU: \`${s.sku.replace(/`/g, "")}\`)`,
+          `- **Canonical Product URL**: ${s.pageUrl}`,
+          `- **Indicative FOB Guardrail**: ${fobRange}`,
+          ...(s.moq !== null ? [`- **Minimum Order Quantity (MOQ)**: ${s.moq} pcs`] : []),
+          ...(s.leadTimeText ? [`- **Production Lead Time**: ${s.leadTimeText}`] : []),
+          ...s.specPairs.map(([k, v]) => `- **${k}**: ${v.replace(/<\//g, "<\\/")}`),
+          `- **US HTS Base Duty Input**: ${
+            s.htsBaseRatePct !== null
+              ? `${s.htsBaseRatePct}% (caller-supplied; importer confirms on https://hts.usitc.gov/)`
+              : "Not supplied — confirm on https://hts.usitc.gov/ (never guessed by this server)"
+          }`,
+          `- **Candidate HS Heading Status**: ${s.htsHintDisplay}`,
+        ];
+        return rows.join("\n");
+      })
+      .join("\n\n---\n\n");
+
+    return {
+      llms_txt: llmsTxt,
+      item_list_json_ld: itemListLd,
+      json_ld_script: jsonLdScript,
+      specs_catalog_md: specsCatalogMd,
+    };
+  }
+
+  if (normalizedSkus.length <= FREE_BATCH_SKU_LIMIT) {
+    return {
+      ok: true,
+      tier: "free",
+      brand,
+      domain: domainOrigin,
+      ...(rfqEmail ? { rfq_email: rfqEmail } : {}),
+      compiled_count: normalizedSkus.length,
+      free_tier_limit: FREE_BATCH_SKU_LIMIT,
+      paid_batch_limit: PAID_BATCH_SKU_LIMIT,
+      ...compileSlice(normalizedSkus),
+      hts_disclaimer: NON_BINDING_HTS_DISCLAIMER,
+    };
+  }
+
+  const previewBundle = compileSlice(normalizedSkus.slice(0, FREE_BATCH_SKU_LIMIT));
+  return {
+    ok: false,
+    code: "batch_unlock_required",
+    error: `Free MCP tier compiles 1–3 SKUs per call (received ${normalizedSkus.length} SKUs). Deterministic 3-SKU preview attached; unlock 4–50 SKUs per batch at https://source.agiscorecard.com/tradetwin#batch with the one-time 39 USDT (BEP-20, BNB Smart Chain) 50-SKU Batch Pass.`,
+    brand,
+    domain: domainOrigin,
+    ...(rfqEmail ? { rfq_email: rfqEmail } : {}),
+    submitted_sku_count: normalizedSkus.length,
+    free_tier_limit: FREE_BATCH_SKU_LIMIT,
+    paid_batch_limit: PAID_BATCH_SKU_LIMIT,
+    preview: {
+      compiled_count: FREE_BATCH_SKU_LIMIT,
+      truncated_count: normalizedSkus.length - FREE_BATCH_SKU_LIMIT,
+      ...previewBundle,
+    },
+    upgrade: {
+      pass_name: "TradeTwin 50-SKU Batch Compiler Pass",
+      price: "39 USDT",
+      payment_rail: "BNB Smart Chain (BEP-20 USDT, Chain ID 56, one-time, $0 recurring)",
+      max_skus_per_batch: PAID_BATCH_SKU_LIMIT,
+      checkout_url: "https://source.agiscorecard.com/tradetwin#batch",
+      instructions: [
+        "Open https://source.agiscorecard.com/tradetwin#batch in a browser.",
+        "Click 'Unlock 50-SKU Pass (39 USDT Instant)' to generate an exact BEP-20 USDT quote on BNB Smart Chain (Chain ID 56).",
+        "Transfer the quoted 39 USDT amount and paste the BSC transaction hash to receive your 50-SKU Batch Pass token and printable Commercial Receipt immediately.",
+        "Compile up to 50 SKUs per batch via the Step 3 Batch Compiler or website multi-SKU auto-extractor.",
+      ],
+    },
+    hts_disclaimer: NON_BINDING_HTS_DISCLAIMER,
+  };
+}
+
+

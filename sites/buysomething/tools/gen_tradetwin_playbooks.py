@@ -12,6 +12,7 @@ Outputs & syncs:
   - site/tradetwin.html (`#ttPlaybooksHeading` + `<!-- playbooks-grid:start -->...<!-- playbooks-grid:end -->`)
   - site/zh/tradetwin.html (`#ttPlaybooksHeading` + `<!-- playbooks-grid:start -->...<!-- playbooks-grid:end -->`)
   - site/sitemap.xml (`<!-- playbooks-sitemap:start -->...<!-- playbooks-sitemap:end -->`)
+  - site/llms.txt (TradeTwin manufacturing vertical playbooks count & links)
 
 Zero fabrication invariant:
   - Never guesses or assigns binding HS/HTS codes or product duty rates.
@@ -36,6 +37,9 @@ QUEUE_PATH = os.path.join(DATA, "expansion-queue.json")
 EN_WB_PATH = os.path.join(SITE, "tradetwin.html")
 ZH_WB_PATH = os.path.join(SITE, "zh", "tradetwin.html")
 SITEMAP_PATH = os.path.join(SITE, "sitemap.xml")
+LLMS_PATH = os.path.join(SITE, "llms.txt")
+LLMS_STALE_FIGURES = ("$80–$200", "$80-200", "54%", "$100 flat", "$800")
+HTS_10_DIGIT_RE = re.compile(r"\b\d{4}\.\d{2}\.(?:\d{4}|\d{2}\.\d{2})\b")
 
 CANONICAL_ORIGIN = "https://source.agiscorecard.com"
 
@@ -69,12 +73,23 @@ ZH_NUM = {
     18: "十八",
     19: "十九",
     20: "二十",
+    21: "二十一",
+    22: "二十二",
+    23: "二十三",
+    24: "二十四",
+    25: "二十五",
+    26: "二十六",
+    27: "二十七",
+    28: "二十八",
+    29: "二十九",
+    30: "三十",
 }
 
 
 VERTICALS = [
     {
         "slug": "cnc-enclosures",
+        "llms_label": "CNC & sheet-metal enclosures",
         "chapter_hint": "HTS Chapters 76 & 73 (e.g. 7616.99 / 7326.90 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "CNC Machining & Sheet Metal · Ch. 76 / 73",
@@ -196,6 +211,7 @@ VERTICALS = [
     },
     {
         "slug": "custom-packaging",
+        "llms_label": "FSC custom rigid packaging",
         "chapter_hint": "HTS Chapter 48 (e.g. 4819.20 / 4819.10 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Rigid Boxes & Print · Ch. 48 · FSC",
@@ -317,6 +333,7 @@ VERTICALS = [
     },
     {
         "slug": "electronics-assemblies",
+        "llms_label": "industrial connectors & electronics",
         "chapter_hint": "HTS Chapter 85 (e.g. 8544.42 / 8536.69 / 8504.40 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Interconnects, PCBA & Power · Ch. 85 · UL/FCC",
@@ -438,6 +455,7 @@ VERTICALS = [
     },
     {
         "slug": "led-industrial-lighting",
+        "llms_label": "commercial & industrial LED lighting",
         "chapter_hint": "HTS Chapter 94 (e.g. 9405.42 / 9405.11 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Commercial & Industrial LED · Ch. 94 · UL/DLC",
@@ -559,6 +577,7 @@ VERTICALS = [
     },
     {
         "slug": "injection-molding-silicone",
+        "llms_label": "plastic injection molding & LSR silicone",
         "chapter_hint": "HTS Chapter 39 (e.g. 3926.90 / 3923.50 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Injection Molding & LSR Silicone · Ch. 39 · FDA/ISO",
@@ -680,6 +699,7 @@ VERTICALS = [
     },
     {
         "slug": "solar-energy-hardware",
+        "llms_label": "commercial solar racking & BOS hardware",
         "chapter_hint": "HTS Chapters 76, 73 & 85 (e.g. 7610.90 / 7308.90 / 8537.10 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Solar Mounting & BOS Hardware · Ch. 76 / 73 / 85 · UL 2703",
@@ -800,6 +820,7 @@ VERTICALS = [
     },
     {
         "slug": "casters-material-handling",
+        "llms_label": "heavy-duty industrial casters & AGV wheels",
         "chapter_hint": "HTS Chapters 83 & 87 (e.g. 8302.20 / 8716.90 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Industrial Casters & Wheels · Ch. 83 / 87 · ANSI ICWM",
@@ -920,6 +941,7 @@ VERTICALS = [
     },
     {
         "slug": "custom-fasteners-valves",
+        "llms_label": "DIN/ASME stainless fasteners & industrial ball valves",
         "chapter_hint": "HTS Chapters 73 & 84 (e.g. 7318.15 / 8481.80 — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Stainless Fasteners & Valves · Ch. 73 / 84 · ASME/DIN",
@@ -1040,6 +1062,7 @@ VERTICALS = [
     },
     {
         "slug": "hvac-ec-fans-blowers",
+        "llms_label": "datacenter & commercial HVAC EC centrifugal fans",
         "chapter_hint": "HTS Chapter 84 (e.g. 8414.59 centrifugal/axial fans & blowers — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Datacenter & HVAC EC Blowers · Ch. 84",
@@ -1161,6 +1184,7 @@ VERTICALS = [
     },
     {
         "slug": "robotics-motion-actuators",
+        "llms_label": "robotics gearboxes & servo actuators",
         "chapter_hint": "HTS Chapters 84 & 85 (e.g. 8483.40 precision gearboxes / 8501.31 brushless DC servo actuators — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Robotics Gearboxes & Servo Actuators · Ch. 84 / 85",
@@ -1282,6 +1306,7 @@ VERTICALS = [
     },
     {
         "slug": "ev-charging-power-cables",
+        "llms_label": "SAE J3400 (NACS) & HV EV charging cables",
         "chapter_hint": "HTS Chapter 85 (e.g. 8544.42 <=1,000V / 8544.60 >1,000V / 8536.69 couplers — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "EV Charging Cables & HV Harnesses · Ch. 85 · UL 2251 / NACS",
@@ -1403,6 +1428,7 @@ VERTICALS = [
     },
     {
         "slug": "nema-electrical-enclosures",
+        "llms_label": "UL 508A / NEMA 4X electrical control cabinets",
         "chapter_hint": "HTS Chapter 85 (e.g. 8538.10 unpopulated electrical cabinets / 8537.10 wired control panels — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "NEMA 4X Control Cabinets & Switchgear · Ch. 85 / 73 · UL 508A / UL 50E",
@@ -1524,6 +1550,7 @@ VERTICALS = [
     },
     {
         "slug": "cleanroom-hepa-filtration",
+        "llms_label": "EN 1822 cleanroom HEPA cassettes & EC FFUs",
         "chapter_hint": "HTS Chapter 84 (e.g. 8421.39 passive HEPA/ULPA filter cassettes vs 8414.59 motorized EC FFUs — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Cleanroom HEPA/ULPA & FFUs · Ch. 84 · EN 1822 / ISO 29463",
@@ -1645,6 +1672,7 @@ VERTICALS = [
     },
     {
         "slug": "hydraulic-cylinders-manifolds",
+        "llms_label": "ISO 6020-2 hydraulic cylinders & CNC manifolds",
         "chapter_hint": "HTS Chapter 84 (e.g. 8412.21 linear hydraulic cylinders vs 8481.20 oleohydraulic valve manifolds — importer confirms on hts.usitc.gov)",
         "card_en": {
             "meta": "Heavy Hydraulic Cylinders & Manifolds · Ch. 84 · ISO 6020-2 / NFPA",
@@ -1760,6 +1788,494 @@ VERTICALS = [
                 (
                     "液压油缸属于典型重货（4 支木箱毛重 108 kg、体积仅 0.119 CBM），嵌入核价插件有什么转化优势？",
                     "重货走快递按 108 kg 实重计费（约 $626），而走海运拼箱 LCL 按最低 1 CBM 起算仅约 $145（凑够 40 支约 1.19 CBM 时每支海运费仅 $4.3 左右）。结合 2026-06-24 美国暂停 $800 小包免税的现行规则，买家 3 秒即可对比单支 $165 测样空运价与大货拼箱含税到岸单价。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "linear-motion-guides-ballscrews",
+        "llms_label": "ISO 3408 ground ball screws & linear guideways",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8483.40 ball or roller screws vs 8482.10 linear ball bearing blocks / 8482.99 guide rails — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Linear Motion Guides & Ball Screws · Ch. 84 · ISO 3408 / ISO 12090",
+            "h3": "ISO 3408 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §301/§232 Guide",
+            "p": "Publish ±0.008 mm/300 mm lead error, Z0/ZA/ZB preload, HGH/EGH hole interchangeability, and separated 8483.40 (3.8% MFN) vs 8482.10 (9.0% MFN) duty math.",
+            "cta": "Open Linear Motion & Ballscrews Playbook →",
+        },
+        "card_zh": {
+            "meta": "精密滚珠丝杠与直线导轨 · 第 84 章 · ISO 3408 / ISO 12090",
+            "h3": "ISO 3408 C3/C5 研磨滚珠丝杠与直线导轨副出海：预压刚度存证与 301/232 核价指南",
+            "p": "把 ±0.008mm/300mm 导程精度、ZA/ZB 预压等级、HGH/EGH 互换孔距及 8483.40 (3.8% MFN) vs 8482.10 (9.0% MFN) 税栈写成 AI 可读表格。",
+            "cta": "进入滚珠丝杠与直线导轨实战指南 →",
+        },
+        "widget": {
+            "brand": "AxisGround Motion OEM",
+            "sku": "AG-SFU2505-C5-HGH25",
+            "productName": "ISO 3408-3 C5 Ground Ball Screw (SFU2505, 1000 mm, ±0.018 mm/300 mm) + ISO 12090-1 HGH25CA ZA-Preload Linear Guideway Set",
+            "tiers": [
+                {"minQty": 20, "fobLow": 88.00, "fobHigh": 98.00},
+                {"minQty": 100, "fobLow": 74.00, "fobHigh": 82.00},
+                {"minQty": 300, "fobLow": 63.00, "fobHigh": 70.00},
+            ],
+            "pcsPerCarton": 4,
+            "cartonLcm": 112,
+            "cartonWcm": 28,
+            "cartonHcm": 22,
+            "cartonGwKg": 34.5,
+            "htsHint": "8483.40 ball screws (3.8% MFN) / 8482.10 linear blocks (9.0% MFN) (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 3.8,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 2.7,
+            "sampleUsd": 145,
+            "sampleDays": "5–7 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-linearmotion-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "ISO 3408-3 C5 Ground Ball Screw (SFU2505, 1000 mm) + ISO 12090-1 HGH25CA ZA-Preload Linear Carriage Set",
+            "sku": "AG-SFU2505-C5-HGH25",
+            "mpn": "AG-SFU2505-C5-HGH25",
+            "material": "SCM415 Carburized Ground Screw Shaft (HRC 58–62), GCr15 Bearing Steel Carriage, SUS304 Dust Shield, PA66 Return Cap & PTFE Wiper",
+            "brand": {"@type": "Organization", "name": "Your Precision Linear Motion Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Lead Accuracy & Preload", "value": "ISO 3408-3 / DIN 69051 C5 (±0.018 mm/300 mm; C3 ±0.008 mm option) · ISO 12090-1 ZA medium preload · Dynamic C 26.5 kN"},
+                {"@type": "PropertyValue", "name": "Sealing, Lubrication & Sensor Integration", "value": "IP65 double-lip PTFE + metal scraper wipers · 6 bar centralized oil-lube port · 24VDC NPN/PNP home-limit sensor bracket"},
+                {"@type": "PropertyValue", "name": "Standards & Mill Traceability", "value": "ISO 3408-3 · ISO 12090-1 · DIN 69051 · EN 10204 3.1 heat-treatment cert · ISO 9001:2015 · CE · RoHS 3 · REACH"},
+                {"@type": "PropertyValue", "name": "Export Crate Packing", "value": "4 sets/ISPM-15 plywood case · 112x28x22 cm (0.069 CBM) · 34.5 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8483.40 ball/roller screws (3.8% MFN) vs 8482.10 linear ball bearing blocks (9.0% MFN per CBP HQ 965613) / 8482.99 bare rails (9.9% MFN) + Section 232 steel check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "63.00",
+                "highPrice": "98.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 20, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Linear Motion Guides & Ball Screws Playbook · Chapter 84 · ISO 3408 · ISO 12090 · DIN 69051",
+            "title": "ISO 3408 C3/C5 Ball Screws & Linear Guideways: Preload Schema & 2026 §301/§232 Playbook",
+            "meta_desc": "How C3/C5 ground ball screw and profiled linear guideway OEMs publish ISO 3408 lead-error tables, HGH/EGH drop-in preload specs, A-570-601 scope clarity, and 8483.40 vs 8482.10 US landed cost.",
+            "h1": "Publish Machine-Readable C3/C5 Lead Accuracy, ZA/ZB Preload & 8483.40 vs 8482.10 Duty Math to Replace 12-Week Motion Lead Times",
+            "lead": "Distinct from rotary servo joints (#10 robotics-motion-actuators), CNC gantry, semiconductor wafer-stage, laser-cutter, and lab-automation OEMs ask AI sourcing tools for drop-in HGH/EGH/MGN profiled linear guideways and cut-to-length ISO 3408 C3/C5 ground ball screws. Factories that expose ±0.008 mm/300 mm lead charts, dynamic load ratings (C/C0 kN), bearing antidumping scope facts, and heavy rail Ocean LCL landed cost win $145 custom-machined bench samples.",
+            "spec_rows": [
+                ("Lead Error, Preload & Drop-In Pitch", "40-page scanned PDF hiding C3/C5 travel deviation and mounting holes", "HTML table: ISO 3408-3 C5 (±0.018 mm/300 mm) & C3 (±0.008 mm/300 mm), ISO 12090-1 ZA preload, HGH25 drop-in bolt pitch, 1000 mm"),
+                ("Wipers, Metallurgy & Standards", "Vague 'high precision bearing steel rail' banner with zero test clauses", "Selectable text: HRC 58–62 SCM415/GCr15, SUS304 dust cover, IP65 PTFE wiper, 6 bar oil port, 24VDC limit-sensor mount, DIN 69051, EN 10204 3.1, ISO 9001:2015, CE, RoHS 3"),
+                ("8483.40 Screws vs 8482.10 Blocks", "Blending ball screw and linear bearing tariffs or guessing 0% MFN", "Separates 8483.40 ball/roller screws (3.8% MFN) from 8482.10 linear ball blocks (9.0% MFN, CBP HQ 965613) & 8482.99 rails (9.9% MFN) + 25% §301"),
+                ("A-570-601 AD Scope & Rail Crate Math", "US buyers hesitate over tapered roller bearing antidumping rumors", "Clarifies A-570-601 covers conical tapered roller bearings (8482.20), not recirculating ball guides/screws + dense 34.5 kg LCL crate math"),
+            ],
+            "tariff_note": "Under the US Harmonized Tariff Schedule, ball or roller screws generally classify under candidate heading 8483.40 (3.8% MFN on ball/roller screw lines — distinct from torque converters or speed changers in the same heading), whereas recirculating linear ball bearing blocks classify under 8482.10 (9.0% MFN per CBP CROSS Rulings HQ 965613 & HQ 964815) and unmounted steel guide rails imported without ball carriages classify under 8482.99 (9.9% MFN). Entries stack MFN + 25% China Section 301 (HTSUS 9903.88) + CBP MPF (0.3464%) / HMF. Presidential Proclamation 11077 (2026-10-28, 91 FR 69199) opened 180-day machinery negotiations with 0% new Section 232 duty today, Commerce's A-570-601 antidumping order is scoped to conical tapered roller bearings (8482.20) rather than ball screws or linear ball guideways, and importers must confirm April/June 2026 Section 232 steel derivative applicability (HTSUS 9903.82) on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why must linear motion exporters separate HTS 8483.40 ball screws from HTS 8482.10 linear guide blocks in US quotes?",
+                    "Ball or roller screws in candidate heading 8483.40 carry a 3.8% US Column 1 General MFN rate, whereas recirculating linear ball bearing carriages fall under 8482.10 at 9.0% MFN (per CBP Rulings HQ 965613 and HQ 964815) and bare guide rails without balls fall under 8482.99 at 9.9% MFN, each stacking 25% China Section 301 plus MPF/HMF. Publishing separated rates lets US automation buyers verify broker estimates immediately.",
+                ),
+                (
+                    "Does the US antidumping order on Chinese tapered roller bearings (A-570-601) apply to linear ball guideways or ball screws?",
+                    "Commerce's A-570-601 antidumping order covers conical tapered roller bearings and parts thereof (generally heading 8482.20). Recirculating ball linear motion guideways (8482.10) and ground/rolled ball screws (8483.40) are distinct mechanical architectures, though the US importer of record should always confirm exact 10-digit classification and Section 232 steel derivative status on hts.usitc.gov.",
+                ),
+                (
+                    "How do automation OEMs order custom end-machined BK/BF ball screw samples after the 2026-06-24 de minimis suspension?",
+                    "With the $800 de minimis exemption suspended across all modes since 2026-06-24, even a single $145 BK15/BF15 end-machined 1000 mm C5 screw + HGH25 carriage sample clears as a dutiable entry. TradeTwin's 3-second calculator compares air-express prototype delivery against 34.5 kg ISPM-15 plywood crate Ocean LCL batches.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "精密滚珠丝杠与直线导轨副出海 · 海关编码第 84 章 · ISO 3408 · ISO 12090 · DIN 69051",
+            "title": "ISO 3408 C3/C5 滚珠丝杠与直线导轨独立站：预压刚度存证与 2026 301/232 核价指南",
+            "meta_desc": "面向丽水、苏州、南京、东莞精密研磨/轧制滚珠丝杠与直线导轨滑块出海工厂：把 C3/C5 导程精度、HGH/EGH 互换尺寸、A-570-601 双反边界与 8483.40 vs 8482.10 税栈写成 AI 优先引用结构。",
+            "h1": "精密滚珠丝杠与直线导轨独立站：用『C3/C5 导程表 + 8483/8482 精准税栈』替代欧美 12 周品牌交期",
+            "lead": "完全不同于第 10 号手册的旋转伺服关节，北美与欧洲激光切割、半导体晶圆移载台、CNC 龙门及医疗移液设备 OEM 高频通过 ChatGPT / Perplexity 搜寻可原位替换上银/THK 孔距的 HGH/EGH/MGN 直线导轨与按图车削轴端的 ISO 3408 C3/C5 滚珠丝杠。公开 ±0.008 mm/300 mm 导程误差表、轴承反倾销边界声明与重货木箱海运拼箱价，可直接促成 $145 轴端加工测样单。",
+            "spec_rows": [
+                ("导程精度、预压与互换孔距", "40 页扫描版 PDF 藏着 C3/C5 任意 300mm 行程变动量", "HTML 表格列明：ISO 3408-3 C5 (±0.018 mm/300 mm) 与 C3 (±0.008 mm/300 mm)、ISO 12090-1 ZA 中预压、1000 mm 行程"),
+                ("防尘刮油片与热处理存证", "只写『高刚性耐磨轴承钢导轨』无硬度与密封等级", "纯文本声明：SCM415/GCr15 渗碳淬火 HRC 58–62、SUS304 防尘钢带、IP65 PTFE 双唇刮油片、6 bar 集中注油口、24VDC 限位支架、DIN 69051、EN 10204 3.1、ISO 9001:2015、CE、RoHS 3"),
+                ("8483.40 丝杠 vs 8482.10 滑块税率", "把滚珠丝杠与直线轴承滑块混报单一税率甚至误填免税", "精准拆开 8483.40 滚珠/滚柱丝杠（MFN 3.8%）与 8482.10 循环滚珠直线滑块（MFN 9.0%，CBP HQ 965613）/ 8482.99 裸轨（9.9%）+ 25% 301"),
+                ("A-570-601 轴承双反澄清与木箱核价", "美国买家担心直线导轨落入圆锥滚子轴承高额反倾销", "列明美国 A-570-601 仅针对 8482.20 圆锥滚子轴承，不含循环滚珠导轨与丝杠，并附 34.5 kg 免熏蒸木箱拼箱测算"),
+            ],
+            "tariff_note": "滚珠或滚柱丝杠输美通常归入候选税目 8483.40（丝杠子目基础 MFN 3.8%，切勿与同目下的液力变矩器免税子目混淆）；带循环钢球的直线导轨滑块按美国海关裁定（CBP HQ 965613 / HQ 964815）通常归入 8482.10（基础 MFN 9.0%），不带钢球单独进口的导轨条常归入 8482.99（MFN 9.9%），均叠加 25% 对华 301 关税（HTSUS 9903.88）+ MPF (0.3464%)/HMF。2026-10-28 第 11077 号总统公告（91 FR 69199）处于 180 天谈判期、暂未加征新机械 232 关税，美国 A-570-601 反倾销令仅针对圆锥滚子轴承（8482.20），且自 2026-06-24 起寄送样件已无 $800 免税，须由进口商在 hts.usitc.gov 核查第 232 条款钢铁衍生品规则（HTSUS 9903.82）。",
+            "faqs": [
+                (
+                    "为什么滚珠丝杠（8483.40）和直线导轨滑块（8482.10）出口美国不能共用同一个基础关税率？",
+                    "根据美国协调关税表与 CBP 裁定（HQ 965613），候选税目 8483.40 项下滚珠/滚柱丝杠基础 MFN 税率为 3.8%，而 8482.10 循环滚珠直线轴承滑块基础 MFN 为 9.0%（单独无球导轨条 8482.99 为 9.9%），均需叠加 25% 对华 301 关税与报关规费。在独立站拆清三者税率能立刻赢得欧美自动化设备厂信任。",
+                ),
+                (
+                    "美国对中国圆锥滚子轴承的反倾销令（A-570-601）会影响直线滚珠导轨或滚珠丝杠吗？",
+                    "A-570-601 反倾销令明确限定于圆锥滚子轴承及其零件（通常归入 8482.20）。循环滚珠直线导轨副（8482.10）与研磨/轧制滚珠丝杠（8483.40）属于不同机械结构，但仍须由美国登记进口商在 hts.usitc.gov 核准最终 10 位税号及第 232 条款钢铁衍生品申报要求。",
+                ),
+                (
+                    "丝杠导轨有 SFU1605 到 6310、HGH15 到 45 等几十种导程与长度组合，如何批量生成 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可永久免费编译 1–3 款代表型号，或通过 39 USDT (BEP-20) 自助通道单次批量导出多达 50 款丝杠导轨规格的 /llms.txt 与 ItemList JSON-LD。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "industrial-heat-exchangers-chillers",
+        "llms_label": "ASME brazed plate heat exchangers & liquid cold plates",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8419.50 SS316L/copper brazed plate heat exchangers & liquid cold plates vs 8418.69 process chillers/CDUs — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Brazed Plate Heat Exchangers & Cold Plates · Ch. 84 · ASME / UL 1995",
+            "h3": "ASME BPVC Sec. VIII / UL 1995 Brazed Plate Heat Exchangers & Liquid Cold Plates: Thermal Schema & §301 Guide",
+            "p": "Expose 45 bar burst proof, helium leak <=1e-7 mbar·L/s, SS316L/C11000 copper thermal curves (avoiding Ch. 76 Al traps), and 8419.50 landed cost.",
+            "cta": "Open Heat Exchangers & Cold Plates Playbook →",
+        },
+        "card_zh": {
+            "meta": "钎焊板式换热器与算力液冷板 · 第 84 章 · ASME / UL 1995",
+            "h3": "ASME / UL 1995 不锈钢铜钎焊板换与数据中心紫铜液冷板出海：氦检存证与 301 核价指南",
+            "p": "把 45 bar 耐压、氦质谱检漏 <=1e-7 mbar·L/s、SS316L/C11000 紫铜材质边界（规避铝挤压双反陷阱）与 8419.50 税栈写成 AI 首选结构。",
+            "cta": "进入工业换热器与液冷板实战指南 →",
+        },
+        "widget": {
+            "brand": "ThermoPlate Process OEM",
+            "sku": "TP-BPHE-316L-60P-45B",
+            "productName": "ASME BPVC Sec. VIII / UL 1995 Vacuum-Brazed SS316L & C11000 Copper Plate Heat Exchanger (60 Plates, 85 kW, 45 bar)",
+            "tiers": [
+                {"minQty": 15, "fobLow": 146.00, "fobHigh": 162.00},
+                {"minQty": 60, "fobLow": 124.00, "fobHigh": 136.00},
+                {"minQty": 200, "fobLow": 106.00, "fobHigh": 117.00},
+            ],
+            "pcsPerCarton": 2,
+            "cartonLcm": 58,
+            "cartonWcm": 34,
+            "cartonHcm": 32,
+            "cartonGwKg": 31.6,
+            "htsHint": "8419.50 SS316L/Cu heat exchangers (0% MFN) vs Al plate-fin (4.2% MFN) (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 0.0,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 1.7,
+            "sampleUsd": 185,
+            "sampleDays": "6–8 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-thermal-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "ASME BPVC Sec. VIII / UL 1995 Vacuum-Brazed SS316L & C11000 Copper Plate Heat Exchanger (526x119 mm, 60 Plates, 85 kW)",
+            "sku": "TP-BPHE-316L-60P-45B",
+            "mpn": "TP-BPHE-316L-60P-45B",
+            "material": "0.4 mm AISI 316L (SS316L) Corrugated Plates, 99.99% C11000 Oxygen-Free Copper Braze Foil, EPDM / PTFE Port Gaskets",
+            "brand": {"@type": "Organization", "name": "Your Industrial Heat Exchanger & Cold Plate Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Thermal Duty & Pressure Rating", "value": "85 kW nominal heat transfer (companion FSW C11000 cold plate 120 W/cm2, ±0.05 mm flatness) · 45 bar working / 68 bar hydrostatic proof"},
+                {"@type": "PropertyValue", "name": "Helium Leak & Control Sensor Spec", "value": "100% vacuum helium mass-spectrometer leak test <=1.0e-7 mbar·L/s · IP65 24VDC Pt1000/pressure transducer CDU port option"},
+                {"@type": "PropertyValue", "name": "Pressure-Vessel Certifications", "value": "ASME BPVC Section VIII Div. 1 · UL 1995 & UL 207 (UL File SA#####) · PED 2014/68/EU CE · EN 10204 3.1 · ISO 9001:2015 · RoHS 3 · REACH"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "2 pcs/ctn · 58x34x32 cm (0.063 CBM) · 31.6 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8419.50 SS316L/copper heat-exchange units (0.0% MFN) vs brazed Al plate-fin (4.2% MFN) vs 8418.69 chillers (0.0% MFN) + §232 derivative check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "106.00",
+                "highPrice": "162.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 15, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Brazed Plate Heat Exchangers & Cold Plates Playbook · Chapter 84 · ASME Sec. VIII · UL 1995 · PED",
+            "title": "ASME / UL 1995 Brazed Plate Heat Exchangers & Liquid Cold Plates: Schema & 2026 §301 Playbook",
+            "meta_desc": "How SS316L vacuum-brazed plate heat exchanger, C11000 copper AI liquid cold plate, and industrial chiller OEMs publish ASME/UL 1995 proof, avoid extruded-aluminum AD/CVD traps, and quote 8419.50 landed cost.",
+            "h1": "Win AI Datacenter CDU & Heat-Pump RFQs with Machine-Readable ASME / UL 1995 Thermal Specs and SS316L/Copper Tariff Clarity",
+            "lead": "While air-cooled EC blowers (#9 hvac-ec-fans-blowers) handle cabinet airflow, AI rack Coolant Distribution Units (CDUs), R290/CO2 commercial heat pumps, and laser chillers require pressurized liquid-to-liquid thermal transfer. Engineering buyers use AI search to verify kW capacity, ±0.05 mm cold-plate flatness, 45 bar burst proof, helium-leak rates, and why C11000 copper / SS316L construction avoids Chapter 76 aluminum tariff and AD/CVD pitfalls.",
+            "spec_rows": [
+                ("Thermal kW, Pressure & Flatness", "Brochure JPG saying 'Custom Liquid Cold Plate & BPHE' with no dP or bar rating", "HTML table: 85 kW BPHE (526x119 mm, 0.4 mm SS316L), 45 bar working / 68 bar proof, ±0.05 mm C11000 cold-plate flatness, 120 W/cm2"),
+                ("ASME / UL 1995 / Helium Leak Proof", "Unindexed pressure-vessel certificates hidden behind sales forms", "Selectable text: ASME BPVC Sec. VIII Div. 1, UL 1995 & UL 207, PED 2014/68/EU CE, <=1e-7 mbar·L/s helium test, IP65 24VDC sensor port, EN 10204 3.1, ISO 9001:2015, RoHS 3"),
+                ("8419.50 SS316L/Cu vs Al Tariff Split", "Quoting generic heatsink tariffs that trigger broker AD/CVD holds", "Contrasts 8419.50 SS316L/copper exchangers (0.0% MFN) & 8418.69 chillers (0.0% MFN) vs brazed Al plate-fin (4.2% MFN) + 25% §301"),
+                ("Copper/SS316L Scope Guardrail", "Mixing extruded 6063 aluminum heatsinks into cold-plate quotes", "Focuses on vacuum-brazed SS316L & FSW C11000 copper to steer clear of Ch. 76 50% §232 & A-570-967 extruded-Al AD/CVD"),
+            ],
+            "tariff_note": "Vacuum-brazed stainless-steel/copper plate heat exchangers and C11000 copper liquid cold plates generally classify under candidate HTS heading 8419.50 ('Other' heat-exchange units: 0.0% MFN Free, vs 4.2% MFN for brazed aluminum plate-fin units), while packaged industrial liquid chillers and CDUs classify near 8418.69 (0.0% MFN Free). Standard China entries stack 25% Section 301 (HTSUS 9903.88; importers should also verify whether specific industrial heat-exchange exclusions extended under FR Doc. 2026-22925 through 2027-01-09 apply) + CBP MPF (0.3464%) / HMF. Scoping catalogs to SS316L stainless and C11000 copper avoids both 50% Chapter 76 aluminum Section 232 tariffs (Proclamations 11021/11032) and China Aluminum Extrusions AD/CVD orders (A-570-967 / C-570-968), while importers verify HTSUS 9903.82 stainless/copper derivative rules on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "Why does this playbook focus on SS316L stainless and C11000 copper heat exchangers instead of extruded aluminum heatsinks?",
+                    "Extruded or skived aluminum heatsinks in HTS Chapter 76 face steep 50% full-value Section 232 aluminum duties (Proclamations 11021/11032) plus Commerce's active A-570-967 / C-570-968 China Aluminum Extrusions AD/CVD orders unless strict finished thermal-testing exclusions are met. Vacuum-brazed SS316L plate heat exchangers and friction-stir-welded C11000 copper cold plates under candidate heading 8419.50 carry 0.0% MFN base duty plus 25% Section 301 (subject to importer-verified HTSUS 9903.82 derivative checks on hts.usitc.gov).",
+                ),
+                (
+                    "What pressure and leak-test credentials do AI datacenter CDU and heat-pump OEMs require in plain HTML?",
+                    "Thermal engineers filter for ASME BPVC Section VIII Division 1 design compliance, UL 1995 / UL 207 refrigeration pressure recognition (for North America), PED 2014/68/EU CE marking (for Europe), 45 bar working / 68 bar hydrostatic proof pressure, and 100% serialized vacuum helium leak-test reports (<=1.0e-7 mbar·L/s).",
+                ),
+                (
+                    "How can US thermal engineers evaluate a $185 helium-tested BPHE or cold-plate sample after 2026-06-24?",
+                    "Because CBP suspended the $800 de minimis exemption on 2026-06-24, air-express thermal prototypes enter as dutiable shipments. TradeTwin's pre-configured calculator shows exact 31.6 kg carton air vs Ocean LCL unit landed cost alongside a $185 serialized test sample.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "钎焊板式换热器与算力液冷板出海 · 海关编码第 84 章 · ASME Sec. VIII · UL 1995 · PED",
+            "title": "ASME / UL 1995 钎焊板换与紫铜液冷板独立站：氦检存证与 2026 301 核价指南",
+            "meta_desc": "面向无锡江阴、四平、深圳东莞真空钎焊不锈钢板式换热器（BPHE）、AI 服务器 C11000 紫铜液冷板与工业冷水机工厂：把 ASME/UL 1995 认证、规避铝挤压双反边界与 8419.50 税栈写成 AI 首选结构。",
+            "h1": "工业钎焊板换与算力紫铜液冷板独立站：用『ASME/UL 耐压氦检表 + 8419 税栈澄清』直连欧美液冷与热泵 OEM",
+            "lead": "区别于第 9 号手册的风冷 EC 离心风机，欧美 AI 机柜液冷分配单元（CDU）、R290 商用热泵、储能温控与激光冷水机厂商在 ChatGPT / Perplexity 寻源时，最核心的筛选门槛是换热功率（kW）、±0.05 mm 冷板平面度、45 bar 工作压力、氦质谱检漏指标，以及用 SS316L 不锈钢/C11000 无氧紫铜工艺规避第 76 章铝制品 50% 232 关税与铝型材双反审查。",
+            "spec_rows": [
+                ("换热功率、耐压与冷板平面度", "详情页只放板换外观图，不写设计压力与热流密度", "HTML 表格列明：85 kW 钎焊板换 (526x119 mm, 0.4 mm SS316L)、45 bar 工作/68 bar 保压、紫铜冷板 ±0.05 mm 平面度与 120 W/cm2"),
+                ("ASME / UL 1995 与氦检文本存证", "承压设备证书全锁在扫描图片里，AI 无法抓取标准号", "纯文本声明：ASME BPVC Sec. VIII Div. 1、UL 1995 & UL 207、欧盟 PED 2014/68/EU CE、氦检 <=1e-7 mbar·L/s、IP65 24VDC 传感接口、EN 10204 3.1、ISO 9001:2015、RoHS 3"),
+                ("8419.50 不锈钢/铜 vs 铝板翅税率", "与普通铝散热片混为一谈导致美国报关行触发双反核查", "拆清 8419.50 不锈钢/铜换热单元（MFN 0.0%）及 8418.69 冷水机（MFN 0.0%）vs 铝板翅换热器（MFN 4.2%）+ 25% 301"),
+                ("严选紫铜/不锈钢规避铝型材双反", "盲目混卖 6063 铝挤压铲齿散热器踩中 77.5% 税栈与双反", "聚焦真空钎焊 SS316L 与搅拌摩擦焊 C11000 紫铜液冷板，避开第 76 章 50% 232 铝关税及 A-570-967 铝挤压双反令"),
+            ],
+            "tariff_note": "真空钎焊 SS316L 不锈钢/紫铜板式换热器及 C11000 无氧铜液冷板输美通常归入候选税目 8419.50 项下其他换热装置（基础 MFN 0.0% 免税；同目下铝钎焊板翅式为 MFN 4.2%），成套工业冷水机与 CDU 常归入 8418.69（基础 MFN 0.0% 免税）。常规对华出口叠加 25% 301 关税（HTSUS 9903.88；进口商亦可核查联邦公报 FR Doc. 2026-22925 延展至 2027-01-09 的部分工业换热排除条款是否适用）+ MPF (0.3464%)/HMF，且 2026-06-24 起寄样已暂停 $800 免税。专注 SS316L 与紫铜结构可有效规避第 76 章铝制品 50% 第 232 关税（第 11021/11032 号公告）及对华铝挤压材双反令（A-570-967 / C-570-968），最终 10 位税号与 9903.82 衍生品核查由进口商在 hts.usitc.gov 确认。",
+            "faqs": [
+                (
+                    "为什么算力热管理出海要主推 8419.50 紫铜液冷板与不锈钢钎焊板换，而不是普通铝挤压散热片？",
+                    "第 76 章普通铝挤压/铲齿散热器不仅面临 2026 年高达 50% 的第 232 条款铝全额关税叠加 25% 301 关税，一旦未满足严苛的热测试成品豁免还会踩中美国现行有效的对华铝挤压材双反令（A-570-967 / C-570-968）。而归入候选税目 8419.50 的 SS316L 钎焊板换与搅拌摩擦焊 C11000 紫铜液冷板基础 MFN 为 0.0%，税栈清晰可控。",
+                ),
+                (
+                    "北美 AI 液冷 CDU 集成商与商用热泵厂在 AI 寻源时最看重哪些承压与检漏标准？",
+                    "欧美热设计工程师会直接检索 ASME BPVC Section VIII Div. 1 承压规范、北美制冷空调安规 UL 1995 / UL 207、欧盟承压设备指令 PED 2014/68/EU CE、45 bar 工作压力 / 68 bar 水压保压记录以及逐台真空氦质谱检漏报告（<=1.0e-7 mbar·L/s）。",
+                ),
+                (
+                    "我们有 20 片到 120 片全系列板换及定制微通道冷板，如何一键导出整站 /llms.txt？",
+                    "打开工作台第三步（/zh/tradetwin#batch）可永久免费编译 1–3 款代表板换或冷板，或通过 39 USDT (BEP-20) 自助通道单次批量生成多达 50 款片数与接口规格的 /llms.txt 与 ItemList JSON-LD。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "pneumatic-valves-air-prep",
+        "llms_label": "ISO 15407 IO-Link pneumatic valve islands & FRLs",
+        "chapter_hint": "HTS Chapter 84 (e.g. 8481.20 pneumatic transmission solenoid valves/manifolds vs 8421.39 FRL compressed-air filters/dryers — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "Pneumatic Valve Islands & FRL Air-Prep · Ch. 84 · ISO 15407 / ISO 8573-1",
+            "h3": "ISO 15407 IO-Link Solenoid Valve Islands & ISO 8573-1 FRL Units: Cv Flow Schema & §301 Guide",
+            "p": "Publish Cv / Qn flow rates, native North American NPT ports, 24VDC 0.9 W UL 429 coils, IP65 IO-Link IODD specs, and 8481.20 (2% MFN) vs 8421.39 (0% MFN) duties.",
+            "cta": "Open Pneumatic Valves & FRL Playbook →",
+        },
+        "card_zh": {
+            "meta": "工业气动电磁阀岛与 FRL 气源处理 · 第 84 章 · ISO 15407 / ISO 8573-1",
+            "h3": "ISO 15407 总线电磁阀岛与 ISO 8573-1 气源三联件出海：Cv 流量存证与 301 核价指南",
+            "p": "把 Cv 流量值、原生美制 NPT 螺纹、24VDC 0.9W UL 429 低功耗线圈、IP65 IO-Link 协议及 8481.20 (2% MFN) vs 8421.39 (0% MFN) 税栈写成 AI 可读结构。",
+            "cta": "进入气动阀岛与气源处理实战指南 →",
+        },
+        "widget": {
+            "brand": "PneumoLink Automation OEM",
+            "sku": "PL-VI8-15407-NPT-IOL",
+            "productName": "ISO 15407-1 8-Station IO-Link Solenoid Valve Island (24VDC 0.9 W, 1/4\" NPT Ports, IP65) + ISO 8573-1 Air-Prep Compatibility",
+            "tiers": [
+                {"minQty": 20, "fobLow": 92.00, "fobHigh": 104.00},
+                {"minQty": 80, "fobLow": 78.00, "fobHigh": 87.00},
+                {"minQty": 250, "fobLow": 66.00, "fobHigh": 74.00},
+            ],
+            "pcsPerCarton": 6,
+            "cartonLcm": 52,
+            "cartonWcm": 38,
+            "cartonHcm": 28,
+            "cartonGwKg": 17.4,
+            "htsHint": "8481.20 pneumatic valves (2.0% MFN) / 8421.39 FRL filters (0% MFN) (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 2.0,
+            "s301Pct": 25,
+            "s232Pct": 0,
+            "euDutyPct": 1.7,
+            "sampleUsd": 115,
+            "sampleDays": "4–6 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-pneumatics-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "ISO 15407-1 8-Station IO-Link 5/2-Way Pneumatic Solenoid Valve Island (18 mm Slice, 24VDC 0.9 W, 1/4 in NPT, IP65)",
+            "sku": "PL-VI8-15407-NPT-IOL",
+            "mpn": "PL-VI8-15407-NPT-IOL",
+            "material": "6061-T6 Hard-Anodized Manifold Subbase (±0.01 mm Lapped Spool Sleeve), SUS304 Pilot Tube, EPDM Seals, PA66 UL94 V-0 Coil",
+            "brand": {"@type": "Organization", "name": "Your Pneumatic Automation Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Flow Capacity & Pressure Range", "value": "Cv 0.65 (Qn 650 L/min @ 6 bar) · Operating pressure 1.5–10 bar (145 psi) · 18 mm slice width · Native 1/4 in NPT or G1/4 BSPP ports"},
+                {"@type": "PropertyValue", "name": "Fieldbus, Coil & Air Purity Standards", "value": "IEC 61131-9 IO-Link Class A/B (IODD file included) & EtherCAT option · 24VDC 0.9 W surge-suppressed coil · UL 429 · ISO 15407-1 · ISO 8573-1 [1:4:2] FRL air prep · IP65 · ISO 9001:2015 · CE · RoHS 3 · REACH"},
+                {"@type": "PropertyValue", "name": "Cycle Life & Response Time", "value": ">=50,000,000 dry-air switching cycles · <=15 ms actuation response"},
+                {"@type": "PropertyValue", "name": "Master Carton Packing", "value": "6 manifolds/ctn · 52x38x28 cm (0.055 CBM) · 17.4 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8481.20 pneumatic power transmission valves/manifolds (2.0% MFN) vs 8421.39 compressed-air FRL coalescing filters/dryers (0.0% MFN) + §232 check (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "66.00",
+                "highPrice": "104.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 20, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "Industrial Pneumatic Valve Islands & FRL Air-Prep Playbook · Chapter 84 · ISO 15407 · ISO 8573-1 · IO-Link",
+            "title": "ISO 15407 Pneumatic Solenoid Valve Islands & FRL Air-Prep: IO-Link Schema & 2026 §301 Playbook",
+            "meta_desc": "How industrial pneumatic solenoid valve island and ISO 8573-1 FRL air-preparation OEMs publish Cv flow, native NPT threads, IODD fieldbus files, and 8481.20 vs 8421.39 US landed cost.",
+            "h1": "Make Cv Flow, Native NPT Porting & IO-Link IODD Specs Machine-Readable for Packaging and Factory-Automation OEMs",
+            "lead": "Distinct from ASME process pipe ball valves (#8 custom-fasteners-valves) and 3,000 PSI hydraulic oil cylinders (#14 hydraulic-cylinders-manifolds), packaging, palletizing, and battery-assembly builders run on 6–10 bar clean compressed air. Controls engineers query AI assistants for 24VDC IO-Link / EtherCAT solenoid valve islands with native North American NPT ports, downloadable IODD files, ISO 8573-1 FRL filtration classes, and transparent Chapter 84 landed cost.",
+            "spec_rows": [
+                ("Cv Flow, NPT Threads & Spool Life", "300-page scanned catalog listing only PT metric threads and no Cv", "HTML table: Cv 0.65 (650 L/min @ 6 bar, max 10 bar / 145 psi), native 1/4\" NPT & UNF ports, ±0.01 mm lapped 6061 spool, 50M cycles"),
+                ("IO-Link IODD, UL 429 & ISO 8573-1", "Zero mention of PLC device description files or coil wattage", "Selectable text: IEC 61131-9 IO-Link (IODD download), 24VDC 0.9 W UL 429 PA66 UL94 V-0 coil, ISO 15407-1, ISO 8573-1 [1:4:2], IP65, ISO 9001:2015, CE, RoHS 3"),
+                ("8481.20 Valve Islands vs 8421.39 FRLs", "Quoting one flat tariff across valves, FRL dryers, and air cylinders", "Separates 8481.20 pneumatic transmission valves (2.0% MFN) from 8421.39 FRL coalescing filters/dryers (0.0% MFN) & 8412.31 air cylinders (0.0% MFN) + 25% §301"),
+                ("Pre-Assembled 8-Station Sample Kit", "4-week distributor wait to test PLC fieldbus commissioning", "20 / 80 / 250 manifold FOB guardrails + $115 pre-wired 8-station M12 IO-Link bench sample in 4–6 days"),
+            ],
+            "tariff_note": "Directional solenoid valves and multi-station valve islands for pneumatic power transmissions generally classify under candidate HTS heading 8481.20 (2.0% MFN + 25% China Section 301 under HTSUS 9903.88), whereas compressed-air Filter-Regulator-Lubricator (FRL) coalescing filters and membrane dryers (>=550 kPa) generally classify under 8421.39 (0.0% MFN Free + 25% Section 301) and linear pneumatic cylinders classify under 8412.31 (0.0% MFN Free + 25% Section 301). All US shipments add CBP MPF (0.3464%) / HMF (with the $800 de minimis exemption suspended since 2026-06-24), and importers confirm exact 10-digit suffixes and HTSUS 9903.82 aluminum/steel derivative applicability on hts.usitc.gov.",
+            "faqs": [
+                (
+                    "How do industrial pneumatic valve islands differ from process ball valves (#8) and mobile hydraulic manifolds (#14)?",
+                    "Process valves in heading 8481.80 regulate plant water, steam, or chemical pipelines, and mobile hydraulic manifolds handle 210–350 bar oil circuits. Factory-automation pneumatic valve islands (ISO 15407-1 / ISO 5599-1, heading 8481.20) switch 6–10 bar compressed air at <=15 ms using 24VDC 0.9 W solenoid coils controlled over IO-Link or EtherCAT for packaging and assembly machines.",
+                ),
+                (
+                    "Why should pneumatic catalogs separate HTS 8481.20 solenoid manifolds from HTS 8421.39 FRL air-preparation units?",
+                    "Under the US Harmonized Tariff Schedule, pneumatic power-transmission valves and manifolds in candidate heading 8481.20 carry a 2.0% MFN base duty plus 25% China Section 301, whereas compressed-air coalescing filters and dryers in candidate heading 8421.39 (and pneumatic cylinders in 8412.31) carry a 0.0% (Free) MFN base duty plus 25% Section 301. Listing each component's accurate MFN baseline prevents customs broker rework.",
+                ),
+                (
+                    "Why do North American machine builders require native NPT threads and downloadable IODD files before ordering a $115 sample?",
+                    "US packaging plants plumb compressed air with ANSI/ASME NPT tapered pipe threads and inch push-to-connect tubing, and PLC engineers import IEC 61131-9 IODD XML files directly into Rockwell Studio 5000, Siemens TIA Portal, or Beckhoff TwinCAT. Exposing both in plain HTML turns AI searches into immediate bench-sample orders.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "工业气动电磁阀岛与气源处理出海 · 海关编码第 84 章 · ISO 15407 · ISO 8573-1 · IO-Link",
+            "title": "ISO 15407 气动电磁阀岛与 FRL 气源三联件独立站：IO-Link 存证与 2026 301 核价指南",
+            "meta_desc": "面向宁波奉化、温州乐清、无锡工业气动总线阀岛、5/2 通电磁阀与 ISO 8573-1 精密气源处理（FRL）出海工厂：把 Cv 流量、美制 NPT 螺纹、IODD 驱动文件与 8481.20 vs 8421.39 税栈写成 AI 优先引用结构。",
+            "h1": "工业气动总线阀岛与 FRL 气源处理独立站：用『美制 NPT + IO-Link 流量表 + 8481/8421 税栈』切入欧美包装与锂电设备厂",
+            "lead": "区别于第 8 号手册的化工管道球阀与第 14 号手册的 3000 PSI 工程液压阀块，食品包装机、码垛线与自动化装配机运行在 6–10 bar 洁净压缩空气系统上。欧美电气与机械工程师在 ChatGPT / Perplexity 选型时，会直接检索原生美制 NPT 螺纹、Cv 流量系数、24VDC 0.9 W 低功耗线圈、可下载的 IO-Link IODD 配置文件以及透明的第 84 章到岸成本。",
+            "spec_rows": [
+                ("Cv 流量、NPT 螺纹与阀芯寿命", "300 页扫描画册只标公制 PT 牙，无美制Cv流量与寿命", "HTML 表格列明：Cv 0.65 (6 bar 下 650 L/min，最高 10 bar / 145 psi)、原生 1/4\" NPT 接口、6061 硬质阳极阀体 ±0.01 mm 配磨阀芯、5000 万次寿命"),
+                ("IO-Link 协议、UL 429 与气源等级", "不提 PLC 设备描述文件（IODD）与线圈安规认证", "纯文本声明：IEC 61131-9 IO-Link (附 IODD 文件)、24VDC 0.9 W UL 429 认证 PA66 UL94 V-0 线圈、ISO 15407-1、ISO 8573-1 [1:4:2]、IP65、ISO 9001:2015、CE、RoHS 3"),
+                ("8481.20 阀岛 vs 8421.39 气源三联件", "把电磁阀岛、精密油水分离器与气缸混报同一税率", "严格拆开 8481.20 气压传动控制阀/阀岛（MFN 2.0%）与 8421.39 压缩空气过滤干燥三联件（MFN 0.0%）及 8412.31 气缸（MFN 0.0%）+ 25% 301"),
+                ("预组装 8 工位总线阀岛快样", "海外品牌阀岛交期长达 8 周，客户急需样机联调 PLC", "公开 20/80/250 套量产 FOB 护栏价 + $115 预接线 M12 接口 8 工位阀岛样机 4–6 天直发海外实验室"),
+            ],
+            "tariff_note": "气压动力传动用方向控制电磁阀及总线阀岛输美通常归入候选税目 8481.20（基础 MFN 2.0% + 25% 对华 301 关税，HTSUS 9903.88），而工作压力 >=550 kPa 的压缩空气精密过滤器、除油器及干燥机（FRL 气源处理单元）通常归入 8421.39（基础 MFN 0.0% 免税 + 25% 301），直线气缸常归入 8412.31（基础 MFN 0.0% 免税 + 25% 301）。所有输美批次叠加 MPF (0.3464%)/HMF，且自 2026-06-24 起寄送单套阀岛样机已暂停 $800 免税，须由进口商在 hts.usitc.gov 核准最终 10 位税号及 HTSUS 9903.82 铝/钢衍生品规则。",
+            "faqs": [
+                (
+                    "工业气动总线阀岛赛道与第 8 号管道球阀、第 14 号高压液压阀块有什么区别？",
+                    "8481.80 工业球阀用于水汽化工管道通断，液压插装阀块用于 210–350 bar 高压油路；而自动化气动阀岛（ISO 15407-1 / ISO 5599-1，候选税目 8481.20）通过 24VDC 0.9 W 低功耗电磁先导阀与 IO-Link / EtherCAT 现场总线，在 6–10 bar 压缩空气下实现 <=15 ms 高频换向，专供高速包装与电子装配产线。",
+                ),
+                (
+                    "为什么气动工厂独立站需要把电磁阀岛（8481.20）与 FRL 气源过滤器（8421.39）分开列明美国税率？",
+                    "在美国协调关税表（HTSUS）中，候选税目 8481.20 项下气压传动阀基础 MFN 税率为 2.0%（叠加 25% 301 关税），而 8421.39 项下压缩空气过滤净化装置及 8412.31 气缸的基础 MFN 税率为 0.0% 免税（叠加 25% 301 关税）。按品类如实配置基础税率能避免北美客户清关复核争议。",
+                ),
+                (
+                    "从 10 mm 微型阀到 ISO 15407 标准阀岛及 FRL 组合有上百个编码，如何一键生成整站 /llms.txt？",
+                    "在工作台第三步（/zh/tradetwin#batch）可免费编译 1–3 款主打阀岛或三联件，或使用 39 USDT (BEP-20) 通行证单次批量导出多达 50 款气动选型编码的 /llms.txt 与 ItemList JSON-LD。",
+                ),
+            ],
+        },
+    },
+    {
+        "slug": "optical-transceivers-fiber-cables",
+        "llms_label": "400G/800G optical transceivers & MTP/MPO patch cords",
+        "chapter_hint": "HTS Chapters 85 & 90 (e.g. 8517.62 400G/800G optical transceivers & AOCs vs 8544.70 <500m pre-terminated MTP/MPO patch cords / 9001.10 — importer confirms on hts.usitc.gov)",
+        "card_en": {
+            "meta": "400G/800G Optical Transceivers & MTP Trunks · Ch. 85 / 90 · IEEE 802.3ck",
+            "h3": "400G/800G OSFP/QSFP-DD Optical Transceivers, AOCs & <500m MTP/MPO Patch Cords: MSA Schema & §301/EU Duty Guide",
+            "p": "Publish CMIS 5.2 EEPROM switch compatibility, IEC 60825-1 Class 1 eye safety, US 7.5% List 4A vs 25% List 3 split, and EU (EU) 2023/1617 <500m connectorized scope.",
+            "cta": "Open Optical Transceivers & Fiber Playbook →",
+        },
+        "card_zh": {
+            "meta": "算力中心 400G/800G 光模块与 MTP 预端接跳线 · 第 85 / 90 章 · IEEE 802.3ck",
+            "h3": "400G/800G OSFP/QSFP-DD 光模块、AOC 与 <500m MTP/MPO 铠装跳线出海：MSA 存证与美欧税栈指南",
+            "p": "把 CMIS 5.2 交换机兼容矩阵、IEC 60825-1 人眼安全、美线 8517.62 (7.5% vs 25% 301) 与欧盟 2023/1617 (<500m 带头跳线排除双反) 写成 AI 可读结构。",
+            "cta": "进入算力光模块与光纤跳线实战指南 →",
+        },
+        "widget": {
+            "brand": "PhotonLink Datacenter OEM",
+            "sku": "PL-OSFP-800G-DR8-MPO12",
+            "productName": "IEEE 802.3ck / CMIS 5.2 800G OSFP DR8 Silicon-Photonics Transceiver (3.3V 14 W, MPO-12/APC, 500m SMF) & <500m Pre-Terminated Trunk Scope",
+            "tiers": [
+                {"minQty": 20, "fobLow": 265.00, "fobHigh": 295.00},
+                {"minQty": 100, "fobLow": 228.00, "fobHigh": 252.00},
+                {"minQty": 500, "fobLow": 196.00, "fobHigh": 216.00},
+            ],
+            "pcsPerCarton": 20,
+            "cartonLcm": 44,
+            "cartonWcm": 34,
+            "cartonHcm": 24,
+            "cartonGwKg": 6.8,
+            "htsHint": "8517.62 transceivers (0% MFN + 7.5% List 4A or 25% List 3 §301) / 8544.70 <500m patch cords (importer confirms on hts.usitc.gov)",
+            "htsBasePct": 0.0,
+            "s301Pct": 7.5,
+            "s232Pct": 0,
+            "euDutyPct": 0.0,
+            "sampleUsd": 195,
+            "sampleDays": "3–5 days",
+            "sampleUrl": "",
+            "rfqEmail": "rfq@example-optics-factory.com",
+        },
+        "schema_sample": {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "IEEE 802.3ck / CMIS 5.2 800G OSFP DR8 Silicon-Photonics Optical Transceiver (3.3V, 14 W Max, MPO-12/APC, 500m SMF)",
+            "sku": "PL-OSFP-800G-DR8-MPO12",
+            "mpn": "PL-OSFP-800G-DR8-MPO12",
+            "material": "Die-Cast Zinc-Nickel EMI Shell, Silicon-Photonics 8x100G PAM4 Engine; Companion <500m 3.0 mm SUS304 Micro-Armored UL94 V-0 OFNP/LSZH MTP Trunk",
+            "brand": {"@type": "Organization", "name": "Your Datacenter Optical Interconnect Factory Ltd."},
+            "additionalProperty": [
+                {"@type": "PropertyValue", "name": "Optical & Electrical Spec", "value": "800GBASE-DR8 (8x106.25 Gbps PAM4, 1310 nm) · 3.3V supply, 14 W max (8.5 W LPO option) · Pre-FEC BER <2.4e-4 · 100 MHz CMIS 5.2 I2C DOM · ±0.01 mm MT ferrule guide-pin pitch · Optional IP67 FTTA bulkhead boot"},
+                {"@type": "PropertyValue", "name": "Laser Safety, Fire & EMC Standards", "value": "IEC 60825-1 Class 1 Laser & FDA CDRH 21 CFR 1040.10 · UL 1651 OFNP Plenum · EN 50575 CPR Euroclass B2ca · FCC Part 15 Class B · TÜV · CE · RoHS 3 · REACH · ISO 9001:2015"},
+                {"@type": "PropertyValue", "name": "EU Anti-Dumping Scope Guardrail", "value": "Strictly scoped to active 8517.62 transceivers/AOCs, OM4/OM5 multimode, and <500m pre-terminated MTP/MPO/LC patch cords — excludes >=500m un-connectorized single-mode telecom cable drums subject to (EU) 2023/1617 AD"},
+                {"@type": "PropertyValue", "name": "ESD Master Carton Packing", "value": "20 modules/ESD clamshell carton · 44x34x24 cm (0.036 CBM) · 6.8 kg G.W."},
+                {"@type": "PropertyValue", "name": "Reference HTS Heading Hint (Buyer Confirms)", "value": "8517.62 optical transceivers/AOCs (0.0% MFN + 7.5% List 4A or 25% List 3 Section 301) vs 8544.70 <500m sheathed fiber patch cords (0.0% MFN + 25% Section 301) vs 9001.10 un-individually-sheathed fiber bundles (6.7% MFN + 25% Section 301) (importer confirms on hts.usitc.gov)"},
+            ],
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "196.00",
+                "highPrice": "295.00",
+                "offerCount": "3",
+                "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 20, "unitCode": "H87"},
+                "availability": "https://schema.org/InStock",
+            },
+        },
+        "en": {
+            "eyebrow": "AI Datacenter Optical Transceivers & Pre-Terminated Fiber Playbook · Chapters 85 & 90 · IEEE 802.3ck · CMIS 5.2",
+            "title": "400G/800G Optical Transceivers & <500m MTP/MPO Fiber Patch Cords: MSA Schema & 2026 §301/EU Playbook",
+            "meta_desc": "How 400G/800G OSFP/QSFP-DD transceiver, AOC, and <500m pre-terminated MTP/MPO patch-cord OEMs publish CMIS 5.2 switch compatibility, IEC 60825-1 proof, US 7.5% vs 25% §301 split, and EU 2023/1617 scope exclusions.",
+            "h1": "Publish Switch-Vendor CMIS 5.2 EEPROM Matrices, Class 1 Laser Proof & Accurate 8517.62 vs 8544.70 US/EU Tariff Boundaries",
+            "lead": "GPU neoclouds, colocation operators, and AI spine-leaf integrators use coding and procurement agents to source third-party 400G/800G OSFP and QSFP-DD transceivers, Active Optical Cables (AOCs), and pre-terminated <500m MTP/MPO breakout harnesses without 4x OEM brand markups. Distinct from low-voltage M12 copper cords (#3) and 350A EV cables (#11), optical awards hinge on multi-vendor EEPROM coding, insertion loss (<=0.35 dB), US List 4A vs List 3 clarity, and avoiding EU bulk-telecom-cable antidumping scope.",
+            "spec_rows": [
+                ("PAM4 BER, Power & EEPROM Coding", "Generic product grid hiding DSP wattage, CMIS revision, and switch OS matrix", "HTML table: 800GBASE-DR8 (3.3V, 14 W max / 8.5 W LPO, BER <2.4e-4, 100 MHz CMIS 5.2), ±0.01 mm MT ferrule, NVIDIA/Arista/Cisco EEPROM"),
+                ("IEC 60825-1, FDA & Plenum Jacket Proof", "Missing CDRH accession or UL 1651 / CPR fire ratings required by colos", "Selectable text: IEC 60825-1 Class 1, FDA CDRH 21 CFR 1040.10, UL 1651 OFNP, EN 50575 CPR B2ca, 3.0 mm SUS304 armor UL94 V-0, IP67 FTTA option, FCC, TÜV, CE, RoHS 3, ISO 9001:2015"),
+                ("US 8517.62 (7.5% vs 25%) & 8544.70", "Quoting 0% total US duty or confusing transceivers with passive fiber cords", "Separates 8517.62 electro-optical transceivers/AOCs (0% MFN + 7.5% List 4A or 25% List 3 §301) from 8544.70 <500m patch cords (0% MFN + 25% §301)"),
+                ("EU Reg. 2023/1617 <500m Exclusion", "Mixing bulk >=500m outdoor single-mode cable drums into EU datacenter quotes", "Strictly scopes to active 8517.62 modules, OM4/OM5 multimode & <500m pre-connectorized MTP/LC trunks exempt from 39.4%–88.0% EU bulk-cable AD"),
+            ],
+            "tariff_note": "Electro-optical datacenter transceivers (400G/800G OSFP, QSFP-DD, SFP28/QSFP28) and Active Optical Cables (AOCs) generally classify under ITA-covered candidate HTS heading 8517.62 (0.0% MFN Free), where China Section 301 splits by exact 10-digit statistical suffix between List 4A at 7.5% and List 3 at 25% under HTSUS 9903.88. Pre-terminated, individually sheathed optical fiber patch cords (<500m MTP/MPO or LC) generally classify under 8544.70 (0.0% MFN Free + 25% List 3 Section 301), distinct from un-individually-sheathed optical fiber bundles in 9001.10 (6.7% MFN + 25% Section 301) and 26 AWG twinax copper DACs in 8544.42; toggle Section 301 % between 7.5% and 25% in the widget and confirm exact 10-digit lines on hts.usitc.gov. For European Union shipments, this playbook strictly excludes >=500m un-connectorized single-mode telecom optical fiber cable drums (CN ex 8544 70 00, subject to 39.4%–88.0% anti-dumping duties under Implementing Regulation (EU) 2023/1617 and (EU) 2022/72 CVD, expiry review initiated 2026-11-17), focusing exclusively on active 8517.62 transceivers/AOCs, multimode assemblies, and <500m pre-terminated connectorized datacenter patch cords.",
+            "faqs": [
+                (
+                    "Why does China Section 301 differ between 8517.62 optical transceivers and 8544.70 pre-terminated MTP/MPO fiber patch cords?",
+                    "Both candidate headings carry a 0.0% (Free) US Column 1 General MFN base rate under the Information Technology Agreement, plus CBP MPF (0.3464%) / HMF. However, under HTSUS 9903.88, standalone optical transceivers on specific 8517.62 statistical suffixes sit on List 4A (7.5% Section 301), whereas other 8517.62 apparatus and individually sheathed 8544.70 optical fiber patch cords sit on List 3 (25% Section 301). Buyers can toggle 7.5% vs 25% in the calculator and confirm exact 10-digit classification on hts.usitc.gov.",
+                ),
+                (
+                    "How does scoping to <500m pre-terminated MTP/MPO patch cords and 8517.62 transceivers avoid EU optical cable anti-dumping duties?",
+                    "European Commission Implementing Regulation (EU) 2023/1617 (amending (EU) 2021/2011, 39.4%–88.0% AD, with expiry review opened 2026-11-17) targets bulk single-mode optical fiber telecom cables, explicitly excluding active electro-optical transceivers/AOCs (CN 8517 62 00), multimode OM4/OM5 cables, and cables <500m individually fitted with operational MTP/MPO or LC connectors at one or both ends.",
+                ),
+                (
+                    "Can AI cluster engineers order a $195 dual-coded switch compatibility test kit after the 2026-06-24 US de minimis suspension?",
+                    "Yes. Although small air-express parcels no longer enter duty-free under the suspended $800 de minimis rule, 20 OSFP transceivers weigh just 6.8 kg in a 0.036 CBM ESD carton — making air express ($58–$85 total carton freight) extraordinarily fast and predictable for both $195 2-module lab kits and 100-unit rack rollouts.",
+                ),
+            ],
+        },
+        "zh": {
+            "eyebrow": "AI 算力中心光模块与预端接光纤跳线出海 · 海关编码第 85 / 90 章 · IEEE 802.3ck · CMIS 5.2",
+            "title": "400G/800G 光模块与 <500m MTP/MPO 铠装跳线独立站：MSA 兼容存证与 2026 美欧税栈指南",
+            "meta_desc": "面向武汉光谷、深圳、苏州 400G/800G OSFP/QSFP-DD 光模块、AOC 有源光缆与 <500m 预端接 MTP/MPO 数据中心跳线出海厂商：把 CMIS 5.2 兼容表、IEC 60825-1 认证、美线 7.5%/25% 301 税差与欧盟 2023/1617 反倾销排除边界写成 AI 首选结构。",
+            "h1": "400G/800G 算力光模块与 MTP 预端接跳线独立站：用『CMIS 兼容矩阵 + 美欧精准税栈』直连海外智算中心",
+            "lead": "北美与欧洲 GPU 算力云（Neoclouds）、智算托管机房及叶脊网络集成商正高频使用 AI 编程与采购助手寻找可兼容 NVIDIA/Mellanox、Arista、Cisco 交换机的第三方 400G/800G OSFP/QSFP-DD 光模块、AOC 及 <500m 预端接 MTP/MPO 主干跳线。区别于第 3 号弱电铜线束与第 11 号充电枪线，光互连中标取决于实测误码率（BER）、人眼激光安规、美线 7.5% 与 25% 301 清单区分，以及严守欧盟大盘光缆反倾销排除边界。",
+            "spec_rows": [
+                ("PAM4 误码率、功耗与写码矩阵", "只标『800G 高速光模块』不写 DSP 功耗、CMIS 版本与兼容品牌", "HTML 表格列明：800GBASE-DR8 (3.3V, 最大 14 W / LPO 8.5 W, BER <2.4e-4, 100 MHz CMIS 5.2)、MT 插芯 ±0.01 mm 导针公差、多品牌独立写码"),
+                ("IEC 60825-1 人眼安全与阻燃护套", "缺少北美机房强制核查的 FDA 激光准入与 UL 1651 阻燃等级", "纯文本声明：IEC 60825-1 Class 1、FDA CDRH 21 CFR 1040.10、UL 1651 OFNP 阻燃、EN 50575 CPR B2ca、3.0 mm SUS304 微铠装 UL94 V-0、IP67 室外选配、FCC、TÜV、CE、RoHS 3、ISO 9001:2015"),
+                ("美线 8517.62 (7.5% vs 25%) 与 8544.70", "笼统宣称免税或把有源光模块与无源光纤跳线混用同一 301 税率", "清晰拆开 8517.62 光模块/AOC（MFN 0% + List 4A 7.5% 或 List 3 25% 301）与 8544.70 预端接跳线（MFN 0% + 25% 301）"),
+                ("欧盟 2023/1617 (<500m 带头跳线豁免)", "误将 >=500m 无接头室外单模通信大盘光缆混入欧洲机房报价", "严格限定 8517.62 有源模块、OM4/OM5 多模及 <500m 两端预装 MTP/LC 连接器的机房跳线，规避欧盟 39.4%–88.0% 散装光缆反倾销税"),
+            ],
+            "tariff_note": "数据中心 400G/800G 光收发模块与有源光缆（AOC）输美通常归入 ITA 信息技术协定覆盖的候选税目 8517.62（基础 MFN 0.0% 免税），但其对华 301 关税按具体 10 位统计后缀分为 List 4A（7.5%）与 List 3（25%，HTSUS 9903.88）两档；而单根护套预端接光纤跳线（<500m MTP/MPO 或 LC）通常归入 8544.70（基础 MFN 0.0% + List 3 25% 301），未单根护套光纤束常归入 9001.10（MFN 6.7% + 25% 301），26 AWG 铜缆 DAC 常归入 8544.42（买家可在右侧插件一键切换 7.5% / 25% 并由进口商在 hts.usitc.gov 核准）。出口欧盟市场时，本指南严格排除 >=500m 无连接器散装单模室外通信光缆盘（CN ex 8544 70 00，受欧盟执行法规 (EU) 2023/1617 高达 39.4%–88.0% 反倾销税及 (EU) 2022/72 反补贴税约束，2026-11-17 启动期满复审），专注在反倾销范围之外的 8517.62 有源光模块/AOC、多模跳线及 <500m 带工作连接器的机房预端接跳线。",
+            "faqs": [
+                (
+                    "为什么出口美国的 8517.62 光模块和 8544.70 预端接 MTP/MPO 光纤跳线要区分 7.5% 与 25% 两档 301 关税？",
+                    "虽然候选税目 8517.62 与 8544.70 的美国基础 MFN 税率均为 0.0%（Free），但在 HTSUS 9903.88 项下，部分独立光收发模块 10 位子目适用 List 4A 的 7.5% 附加税，而其他 8517.62 传输设备及 8544.70 带护套光纤跳线适用 List 3 的 25% 附加税（另加 0.3464% MPF）。在核价组件中支持一键切换 7.5% 与 25% 能帮助北美智算采购商精准预算。",
+                ),
+                (
+                    "出口欧洲数据中心光纤产品时，为什么要严格限定 <500m 带连接器预端接跳线与有源光模块？",
+                    "欧盟执行法规 (EU) 2023/1617（修订 (EU) 2021/2011，税率 39.4%–88.0%，并于 2026-11-17 启动期满复审）针对大长度散装单模通信光缆，明文排除 8517.62 有源光模块/AOC、OM4/OM5 多模光缆以及单根长度 <500m 且一端或两端已装配工作连接器（如 MTP/MPO、LC）的数据中心预端接跳线。",
+                ),
+                (
+                    "光模块与跳线覆盖 SR8/DR8/FR4 及几十种米数与交换机写码版本，如何一键生成整站 /llms.txt？",
+                    "打开工作台第三步（/zh/tradetwin#batch）可永久免费编译 1–3 款主打光模块或 MTP 主干跳线，或通过 39 USDT (BEP-20) 自助通道单次批量导出多达 50 款速率、距离与兼容写码 SKU 的 /llms.txt 与 ItemList JSON-LD。",
                 ),
             ],
         },
@@ -2143,6 +2659,53 @@ def sync_sitemap_xml(raw_xml: str, active_verticals: list[dict], built_dates: di
     return updated
 
 
+def sync_llms_txt(raw_llms: str, active_verticals: list[dict]) -> str:
+    if not active_verticals:
+        raise ValueError("active_verticals must not be empty when syncing llms.txt")
+    links: list[str] = []
+    for v in active_verticals:
+        slug = str(v["slug"]).strip()
+        label = str(v.get("llms_label") or "").strip()
+        if not label:
+            raise ValueError(f"vertical {slug!r} missing non-empty llms_label")
+        if any(ch in label for ch in ("[", "]", "\n", "\r")) or "utm_" in label.lower():
+            raise ValueError(f"vertical {slug!r} has invalid markdown/UTM characters in llms_label: {label!r}")
+        for tok in LLMS_STALE_FIGURES:
+            if tok in label or tok in slug:
+                raise ValueError(f"vertical {slug!r} llms_label/slug contains forbidden stale figure {tok!r}")
+        links.append(f"[{label}]({CANONICAL_ORIGIN}/tradetwin/{slug})")
+
+    n_vert = len(links)
+    if n_vert == 1:
+        count_phrase = "1 vertical"
+        joined_links = links[0]
+    elif n_vert == 2:
+        count_phrase = "2 verticals"
+        joined_links = f"{links[0]} and {links[1]}"
+    else:
+        count_phrase = f"{n_vert} verticals"
+        joined_links = ", ".join(links[:-1]) + ", and " + links[-1]
+
+    lead_slug = str(active_verticals[0]["slug"]).strip()
+    bullet_line = (
+        f"- [TradeTwin manufacturing vertical playbooks]({CANONICAL_ORIGIN}/tradetwin/{lead_slug}): "
+        f"copyable `Product` + `AggregateOffer` JSON-LD templates, "
+        f"CPSC/UL/DLC/FSC/FDA/ANSI/AMCA/EN10204 text-proof checklists, "
+        f"and pre-configured landed-cost calculators across {count_phrase} — "
+        f"{joined_links} (bilingual `/zh/tradetwin/...` editions included)."
+    )
+    updated, count = re.subn(
+        r"^- \[TradeTwin manufacturing vertical playbooks\]\(https://source\.agiscorecard\.com/tradetwin/[^)]+\): [^\n]+$",
+        lambda _m: bullet_line,
+        raw_llms,
+        count=1,
+        flags=re.M,
+    )
+    if count != 1:
+        raise ValueError("missing TradeTwin manufacturing vertical playbooks bullet in llms.txt")
+    return updated
+
+
 def expected_outputs(
     duty: dict,
     ladder: dict,
@@ -2176,17 +2739,34 @@ def selftest() -> None:
         "items": [{"slug": f"tradetwin/{v['slug']}", "status": "built", "built_at": "2026-12-01"} for v in VERTICALS],
     }
     pages = expected_outputs(fixture_duty, fixture_ladder, fixture_recalls, all_curated_queue)
-    assert len(VERTICALS) >= 14 and len(pages) == 2 * len(VERTICALS), f"expected {2 * len(VERTICALS)} pages across {len(VERTICALS)} curated verticals, got {len(pages)}"
+    assert len(VERTICALS) >= 18 and len(pages) == 2 * len(VERTICALS), f"expected {2 * len(VERTICALS)} pages across {len(VERTICALS)} curated verticals, got {len(pages)}"
+    seen_slugs, seen_labels = set(), set()
+    for v in VERTICALS:
+        s = v["slug"]
+        lbl = str(v.get("llms_label") or "").strip()
+        assert s and s not in seen_slugs, f"duplicate or empty slug: {s!r}"
+        assert lbl and lbl not in seen_labels, f"duplicate or empty llms_label on {s!r}: {lbl!r}"
+        assert not any(tok in lbl for tok in LLMS_STALE_FIGURES), f"stale figure in llms_label on {s!r}: {lbl!r}"
+        seen_slugs.add(s)
+        seen_labels.add(lbl)
     for path, html_doc in pages.items():
         assert html_doc.count("<h1") == 1, f"{path} must have exactly one <h1>"
         assert 'class="site-header"' in html_doc, f"{path} missing site-header"
         assert "tradetwin-landed-widget" in html_doc, f"{path} missing live widget"
         assert "0.3464%" in html_doc and "2026-02-20" in html_doc and "2026-06-24" in html_doc, f"{path} missing official dates/rates"
+        hts10_hits = HTS_10_DIGIT_RE.findall(html_doc)
+        assert not hts10_hits, f"{path} contains forbidden 10-digit HTS code(s): {hts10_hits}"
         ld_blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">\s*([\s\S]*?)\s*</script>', html_doc)]
         assert len(ld_blocks) == 2 and ld_blocks[1]["@type"] == "FAQPage"
+        visible_faqs = re.findall(r'<article class="tt-faq-item"><h3>([\s\S]*?)</h3><p>([\s\S]*?)</p></article>', html_doc)
+        assert len(visible_faqs) == len(ld_blocks[1]["mainEntity"]), f"FAQ count mismatch in {path}"
+        for (vq, va), entity in zip(visible_faqs, ld_blocks[1]["mainEntity"]):
+            assert html.unescape(vq.strip()) == entity["name"], f"FAQ question parity mismatch in {path}"
+            assert html.unescape(va.strip()) == entity["acceptedAnswer"]["text"], f"FAQ answer parity mismatch in {path}"
         for entity in ld_blocks[1]["mainEntity"]:
             assert esc(entity["name"]) in html_doc, f"FAQ question missing from visible HTML in {path}"
             assert esc(entity["acceptedAnswer"]["text"]) in html_doc, f"FAQ answer missing from visible HTML in {path}"
+    assert ZH_NUM[18] == "十八" and ZH_NUM[30] == "三十"
     sample_wb = '<h2 id="ttPlaybooksHeading">old</h2>\n<div class="tt-playbook-grid">\n          <!-- playbooks-grid:start -->\n          <!-- playbooks-grid:end -->\n</div>'
     synced_en = sync_workbench_html(sample_wb, VERTICALS[:9], "en")
     assert "9 High-Ticket Manufacturing Playbooks" in synced_en
@@ -2194,7 +2774,32 @@ def selftest() -> None:
     assert "九大高客单外贸制造赛道" in synced_zh
     synced_zh_14 = sync_workbench_html(sample_wb, VERTICALS[:14], "zh")
     assert "十四大高客单外贸制造赛道" in synced_zh_14
-    print(f"gen_tradetwin_playbooks selftest: OK (all {len(VERTICALS)} verticals / {len(pages)} bilingual pages + workbench/sitemap sync verified)")
+    synced_zh_18 = sync_workbench_html(sample_wb, VERTICALS[:18], "zh")
+    assert "十八大高客单外贸制造赛道" in synced_zh_18
+    sample_llms = (
+        "# SourceRadar\n"
+        "- [Sourcing margins](https://source.agiscorecard.com/sourcing-margins): margins.\n"
+        "- [TradeTwin manufacturing vertical playbooks](https://source.agiscorecard.com/tradetwin/cnc-enclosures): old across 9 verticals.\n"
+        "- [Demand board](https://source.agiscorecard.com/demand-board): recurring public product requests.\n"
+    )
+    llms_1 = sync_llms_txt(sample_llms, VERTICALS[:1])
+    assert "across 1 vertical — [CNC & sheet-metal enclosures](https://source.agiscorecard.com/tradetwin/cnc-enclosures) (bilingual" in llms_1
+    llms_2 = sync_llms_txt(sample_llms, VERTICALS[:2])
+    assert "across 2 verticals — [CNC & sheet-metal enclosures](https://source.agiscorecard.com/tradetwin/cnc-enclosures) and [FSC custom rigid packaging](https://source.agiscorecard.com/tradetwin/custom-packaging) (bilingual" in llms_2
+    llms_10 = sync_llms_txt(sample_llms, VERTICALS[:10])
+    assert "across 10 verticals — " in llms_10
+    assert ", and [robotics gearboxes & servo actuators](https://source.agiscorecard.com/tradetwin/robotics-motion-actuators) (bilingual" in llms_10
+    llms_all = sync_llms_txt(sample_llms, VERTICALS)
+    assert f"across {len(VERTICALS)} verticals — " in llms_all
+    assert llms_all.endswith("\n- [Demand board](https://source.agiscorecard.com/demand-board): recurring public product requests.\n")
+    for req_sub in ("sourcing-margins", "tradetwin", "cnc-enclosures", "solar-energy-hardware", "casters-material-handling"):
+        assert req_sub in llms_all, f"synced llms.txt missing required deploy check_body substring {req_sub!r}"
+    try:
+        sync_llms_txt("# Missing bullet\n", VERTICALS[:3])
+        raise AssertionError("sync_llms_txt must raise ValueError when bullet is missing")
+    except ValueError:
+        pass
+    print(f"gen_tradetwin_playbooks selftest: OK (all {len(VERTICALS)} verticals / {len(pages)} bilingual pages + workbench/sitemap/llms.txt sync verified)")
 
 
 def main(argv: list[str]) -> int:
@@ -2211,6 +2816,7 @@ def main(argv: list[str]) -> int:
     outputs[EN_WB_PATH] = sync_workbench_html(open(EN_WB_PATH, encoding="utf-8").read(), active_verticals, "en")
     outputs[ZH_WB_PATH] = sync_workbench_html(open(ZH_WB_PATH, encoding="utf-8").read(), active_verticals, "zh")
     outputs[SITEMAP_PATH] = sync_sitemap_xml(open(SITEMAP_PATH, encoding="utf-8").read(), active_verticals, built_dates)
+    outputs[LLMS_PATH] = sync_llms_txt(open(LLMS_PATH, encoding="utf-8").read(), active_verticals)
 
     if "--check" in argv:
         bad = []
@@ -2225,14 +2831,14 @@ def main(argv: list[str]) -> int:
             for msg in bad:
                 print("::error::" + msg)
             return 1
-        print(f"gen_tradetwin_playbooks --check: OK ({len(active_verticals) * 2} playbook pages + workbenches + sitemap in sync)")
+        print(f"gen_tradetwin_playbooks --check: OK ({len(active_verticals) * 2} playbook pages + workbenches + sitemap + llms.txt in sync)")
         return 0
 
     for path, content in outputs.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
-    print(f"gen_tradetwin_playbooks: wrote {len(active_verticals) * 2} bilingual vertical playbooks + synced workbenches & sitemap")
+    print(f"gen_tradetwin_playbooks: wrote {len(active_verticals) * 2} bilingual vertical playbooks + synced workbenches, sitemap & llms.txt")
     return 0
 
 

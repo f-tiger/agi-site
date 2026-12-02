@@ -211,6 +211,7 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
             </div>
           </div>
 
+          <p id="ttScanPrefillNotice" class="tt-prefill-notice" role="status" aria-live="polite" hidden>Diagnostic URL prefilled — click &ldquo;Run Live Audit&rdquo; above to run the 6-gate check (zero network scan fires until you click).</p>
           <p id="ttScanError" style="margin-top:12px;color:var(--red);font-size:0.88rem;font-weight:600" hidden></p>
           <div id="ttScanReport" class="tt-report" hidden aria-live="polite"></div>
         </div>
@@ -422,11 +423,11 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
         <div class="tt-panel tt-mcp-box" id="mcp-install">
           <div class="tt-mcp-head">
             <div>
-              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.2 · 10 Keyless Tools (CC BY 4.0)</p>
+              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.3.0 · 11 Keyless Tools (CC BY 4.0)</p>
               <h3>Connect SourceRadar + TradeTwin Directly Inside Claude Code, Cursor &amp; AI Sourcing Agents</h3>
-              <p class="tt-section-sub" style="margin-top:4px">One command, zero API key, zero account. Gives your coding or procurement agent live access to the 2026-06-24 US tariff stack, 77-heading §301 ladder, CBP CROSS rulings, CPSC recalls, <code>audit_supplier_page</code>, and <code>b2b_carton_landed_cost</code>.</p>
+              <p class="tt-section-sub" style="margin-top:4px">One command, zero API key, zero account. Gives your coding or procurement agent live access to the 2026-06-24 US tariff stack, 77-heading §301 ladder, CBP CROSS rulings, CPSC recalls, <code>audit_supplier_page</code>, <code>b2b_carton_landed_cost</code>, and <code>compile_b2b_llms_pack</code> (1–3 SKU free <code>/llms.txt</code> + <code>ItemList</code> JSON-LD compiler).</p>
             </div>
-            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">View All 10 MCP Tools &rarr;</a>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">View All 11 MCP Tools &rarr;</a>
           </div>
           <div class="tt-mcp-rows">
             <div class="tt-mcp-cmd-row">
@@ -622,6 +623,11 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
                 <td>Ephemeral compilation — <code>0</code> customer SKUs, FOB prices, or CSV rows stored in server D1</td>
                 <td>Ephemeral compilation — <code>0</code> customer SKUs, FOB prices, or CSV rows stored in server D1</td>
               </tr>
+              <tr>
+                <td><strong>B2B Accounting &amp; Reimbursement Proof</strong></td>
+                <td>$0 free tier (no payment voucher needed)</td>
+                <td>Included: Printable / downloadable <strong>Commercial Receipt / Technical Service Voucher</strong> (<code>txHash</code>, <code>39.00 USDT</code>, UTC timestamp &amp; browser-memory company title · <code>0</code> PII stored on server; commercial technical service receipt, not a PRC VAT tax <em>fapiao</em>)</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -648,6 +654,7 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
               <li>Full-factory <code>/llms.txt</code> + <code>ItemList</code> JSON-LD + multi-widget HTML</li>
               <li>Stateless <code>tt_...</code> token issued instantly on finalized BSC confirmation</li>
               <li>Zero recurring subscription · zero CSV data retained on server</li>
+              <li>Printable <strong>Commercial Receipt / Technical Service Voucher</strong> (<code>txHash</code> + browser-memory company title)</li>
             </ul>
             <div id="ttPassCheckoutWrap" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px">
               <a class="tt-btn tt-btn-secondary tt-btn-sm" href="#batch">Use Free 3-SKU Batch Now &uarr;</a>
@@ -659,6 +666,20 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
                 <span>I confirm sending the exact 6-decimal <strong>BEP-20 USDT</strong> amount on <strong>BNB Smart Chain (Chain ID 56)</strong> for a one-time, non-recurring 50-SKU Batch Compiler Pass.</span>
               </label>
               <button id="ttWeb3QuoteBtn" type="button" class="tt-btn tt-btn-primary tt-btn-sm">Generate Exact 39.00xxxx USDT Order</button>
+              <details id="ttVoucherSamplePreview" class="tt-voucher-sample">
+                <summary>Need B2B expense proof? Preview included Commercial Receipt / Technical Service Voucher</summary>
+                <div class="tt-voucher-sample-body">
+                  <p class="tt-voucher-badge">SAMPLE PREVIEW · ISSUED INSTANTLY ON VERIFICATION</p>
+                  <p class="tt-voucher-title">Commercial Receipt / Technical Service Voucher</p>
+                  <dl class="tt-voucher-dl">
+                    <div><dt>Receipt No. &amp; UTC Time</dt><dd>TT-RCPT-w3_sample · YYYY-MM-DDTHH:MM:SSZ</dd></div>
+                    <div><dt>Buyer / Company Title</dt><dd>[Typed locally in your browser after verification — 0 PII sent to server]</dd></div>
+                    <div><dt>Technical Service</dt><dd>TradeTwin AI 50-SKU B2B /llms.txt &amp; ItemList JSON-LD Batch Compiler Pass (One-Time, $0 recurring)</dd></div>
+                    <div><dt>Settlement &amp; Proof</dt><dd>39.00xxxx USDT (BEP-20, Chain ID 56 · List Price $39.00 USD equiv.) + Finalized BSC TxHash</dd></div>
+                  </dl>
+                  <p class="tt-voucher-note">Accounting note: International digital software technical service receipt &amp; on-chain settlement voucher for corporate expense reimbursement (printable to PDF or offline HTML). Explicitly not a PRC State Taxation Administration VAT invoice (<em>fapiao</em>).</p>
+                </div>
+              </details>
               <div id="ttWeb3QuoteDetails" class="tt-web3-quote-box" hidden>
                 <div class="tt-web3-kv">
                   <span>Exact Amount (BEP-20 USDT): <strong id="ttWeb3Amount" class="tt-web3-mono"></strong></span>
@@ -679,6 +700,17 @@ Master Carton:         24 pcs/ctn · 48x36x32 cm (0.055 CBM) · 13.6 kg G.W.
                 <p style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:4px">Verified on-chain! Your 50-SKU Pass Token is loaded into Step 3:</p>
                 <code id="ttWeb3IssuedToken" class="tt-web3-mono" style="display:block;margin-bottom:8px"></code>
                 <a id="ttWeb3JumpBatchBtn" href="#batch" class="tt-btn tt-btn-primary tt-btn-sm">Compile Up to 50 SKUs Now &uarr;</a>
+                <div id="ttVoucherLiveBox" class="tt-voucher-live" hidden>
+                  <div class="tt-voucher-input-wrap">
+                    <label for="ttVoucherCompanyInput">Optional Buyer / Company Title for Accounting Receipt (100% browser memory — never sent to server):</label>
+                    <input id="ttVoucherCompanyInput" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Shenzhen Apex Precision Hardware Co., Ltd.">
+                  </div>
+                  <div id="ttVoucherCard" class="tt-voucher-card" role="region" aria-label="Commercial Receipt and Technical Service Voucher"></div>
+                  <div class="tt-voucher-actions">
+                    <button id="ttPrintVoucherBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">Print / Save PDF</button>
+                    <button id="ttDownloadVoucherBtn" type="button" class="tt-btn tt-btn-secondary tt-btn-sm">Download Receipt (.html)</button>
+                  </div>
+                </div>
               </div>
             </div>
             <p class="price-note" id="ttPassNote"><strong>Honest checkout status:</strong> Checking live self-serve payment rails… 1–3 SKU batches are always 100% free.</p>

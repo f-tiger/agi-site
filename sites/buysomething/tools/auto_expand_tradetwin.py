@@ -176,7 +176,79 @@ def selftest() -> None:
         sample_queue, "2026-12-02", known, "cnc-enclosures-only", sample_changes, sample_ladder, sample_recalls
     )
     assert promo_missing_analytics is None, "must refuse promotion if route is missing from business.mjs"
-    print("auto_expand_tradetwin selftest: OK (cadence, verified_ready, and analytics gates verified)")
+
+    # Gate 4: Non-destructive 9-day Wave-2 sequential promotion simulation (2026-12-02 Day 0 cap ->
+    # 2026-12-03..2026-12-10 promoting 10 -> 18 built + sync_llms_txt -> 2026-12-11 Day 9 idle)
+    import check_duty_stack as cds  # noqa: E402
+
+    real_biz = open(BUSINESS_MJS_PATH, encoding="utf-8").read()
+    real_llms = open(playbooks.LLMS_PATH, encoding="utf-8").read()
+    real_changes = json.load(open(CHANGES_PATH, encoding="utf-8")) if os.path.exists(CHANGES_PATH) else sample_changes
+    real_ladder = json.load(open(LADDER_PATH, encoding="utf-8")) if os.path.exists(LADDER_PATH) else sample_ladder
+    real_recalls = json.load(open(RECALLS_PATH, encoding="utf-8")) if os.path.exists(RECALLS_PATH) else sample_recalls
+    disk_q = json.load(open(QUEUE_PATH, encoding="utf-8"))
+
+    # Construct canonical 2026-12-02 Wave-2 baseline (10 built + 8 verified_ready + 2 rejected + 2 queued)
+    # so selftest remains future-proof even after buysomething-bot promotes items on 2026-12-03+
+    wave2_ready_order = [
+        "ev-charging-power-cables",
+        "nema-electrical-enclosures",
+        "cleanroom-hepa-filtration",
+        "hydraulic-cylinders-manifolds",
+        "linear-motion-guides-ballscrews",
+        "industrial-heat-exchangers-chillers",
+        "pneumatic-valves-air-prep",
+        "optical-transceivers-fiber-cables",
+    ]
+    sim_q = json.loads(json.dumps(disk_q))
+    for it in sim_q.get("items", []):
+        s = short_slug(str(it.get("slug") or ""))
+        if s in wave2_ready_order:
+            it["status"] = "verified_ready"
+            it.pop("built_at", None)
+            it.pop("promoted_by_auto_expand_at", None)
+            it.pop("promoted_signal", None)
+        elif s == "robotics-motion-actuators":
+            it["status"] = "built"
+            it["built_at"] = "2026-12-02"
+
+    # Day 0 (2026-12-02): cadence cap met (robotics-motion-actuators built_at == 2026-12-02)
+    sim_q, pr_day0 = evaluate_promotion(sim_q, "2026-12-02", known, real_biz, real_changes, real_ladder, real_recalls)
+    assert pr_day0 is None, "Day 0 (2026-12-02) must respect 1/day cadence cap"
+    active_0, _ = playbooks.load_active_verticals(sim_q)
+    assert len(active_0) == 10
+    llms_0 = playbooks.sync_llms_txt(real_llms, active_0)
+    assert "across 10 verticals" in llms_0 and "/tradetwin/robotics-motion-actuators" in llms_0
+    assert cds.check_llms(llms_0) == [], f"llms.txt stale figure check failed on Day 0: {cds.check_llms(llms_0)}"
+
+    # Days 1..8 (2026-12-03 .. 2026-12-10): sequential promotion 10 -> 18 built
+    seen_promoted: set[str] = set()
+    for step in range(1, 9):
+        sim_day = (dt.date(2026, 12, 2) + dt.timedelta(days=step)).isoformat()
+        sim_q, pr_step = evaluate_promotion(sim_q, sim_day, known, real_biz, real_changes, real_ladder, real_recalls)
+        assert pr_step is not None, f"expected promotion on {sim_day} (step {step})"
+        assert pr_step["slug"] not in seen_promoted
+        seen_promoted.add(pr_step["slug"])
+        active_n, _ = playbooks.load_active_verticals(sim_q)
+        assert len(active_n) == 10 + step
+        llms_n = playbooks.sync_llms_txt(real_llms, active_n)
+        assert f"across {10 + step} verticals" in llms_n
+        assert f"/tradetwin/{pr_step['slug']}" in llms_n
+        assert cds.check_llms(llms_n) == [], f"llms.txt stale figure check failed on {sim_day}"
+    assert seen_promoted == set(wave2_ready_order)
+
+    # Day 9 (2026-12-11): queue drained -> idle; rejected & queued untouched
+    sim_q, pr_day9 = evaluate_promotion(sim_q, "2026-12-11", known, real_biz, real_changes, real_ladder, real_recalls)
+    assert pr_day9 is None, "Day 9 (2026-12-11) must exit cleanly with 0 promotions"
+    final_by_status: dict[str, list[str]] = {}
+    for it in sim_q.get("items", []):
+        final_by_status.setdefault(str(it.get("status")), []).append(short_slug(str(it.get("slug") or "")))
+    assert len(final_by_status.get("built", [])) == 18
+    assert final_by_status.get("verified_ready", []) == []
+    assert {"medical-lab-consumables", "precision-die-casting-heatsinks"} <= set(final_by_status.get("rejected", []))
+    assert {"machine-vision-telecentric-optics", "technical-ceramics-alumina-aln"} <= set(final_by_status.get("queued", []))
+
+    print("auto_expand_tradetwin selftest: OK (cadence, verified_ready, analytics, and 9-day 10->18 simulation verified)")
 
 
 def main(argv: list[str]) -> int:

@@ -1074,3 +1074,270 @@ header.site-header .main-nav a.active-nav {
   }
 }
 
+/* Wave 2 V3.0 MECLABS CRO: ?url= Prefill Notice, Shareable Audit Link & Commercial Receipt Voucher */
+.tt-btn {
+  max-width: 100%;
+  text-align: center;
+}
+
+.tt-prefill-notice {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: rgba(245, 185, 66, 0.1);
+  border: 1px solid rgba(245, 185, 66, 0.38);
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tt-prefill-notice[hidden],
+.tt-voucher-live[hidden] {
+  display: none;
+}
+
+.tt-voucher-sample {
+  margin-top: 10px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  border: 1px dashed rgba(245, 185, 66, 0.4);
+  padding: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tt-voucher-sample > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-sample-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.tt-voucher-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: rgba(62, 207, 142, 0.12);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-live {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(62, 207, 142, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tt-voucher-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tt-voucher-input-wrap label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-family: inherit;
+}
+
+.tt-voucher-card {
+  padding: 12px;
+  border-radius: 9px;
+  background: #0b0f15;
+  border: 1px solid var(--line);
+  color: var(--text);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+}
+
+.tt-voucher-dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(147, 161, 181, 0.2);
+  min-width: 0;
+}
+
+.tt-voucher-dl > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tt-voucher-dl dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.tt-voucher-dl dd {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tt-voucher-mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-note {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tt-voucher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tt-voucher-actions .tt-btn {
+  flex: 1 1 140px;
+  min-width: 0;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .price-flag {
+    max-width: calc(100% - 32px);
+    white-space: normal;
+  }
+  .tt-report-actions .tt-btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  body.tt-printing-voucher .site-header,
+  body.tt-printing-voucher .tt-hero,
+  body.tt-printing-voucher #proof,
+  body.tt-printing-voucher #scanner,
+  body.tt-printing-voucher #builder,
+  body.tt-printing-voucher #batch,
+  body.tt-printing-voucher #playbooks,
+  body.tt-printing-voucher #faq,
+  body.tt-printing-voucher .site-footer,
+  body.tt-printing-voucher #fleet-analytics-settings,
+  body.tt-printing-voucher #pricing .tt-section-head,
+  body.tt-printing-voucher #pricing .tt-compare-wrap,
+  body.tt-printing-voucher #pricing .tt-tier-subhead,
+  body.tt-printing-voucher #pricing .tt-disclosure-box,
+  body.tt-printing-voucher #pricing .price-card:not(#ttPricePassCard),
+  body.tt-printing-voucher #ttPricePassCard > *:not(#ttWeb3Drawer),
+  body.tt-printing-voucher #ttWeb3Drawer > *:not(#ttWeb3TokenReady),
+  body.tt-printing-voucher #ttWeb3TokenReady > *:not(#ttVoucherLiveBox),
+  body.tt-printing-voucher .tt-voucher-input-wrap,
+  body.tt-printing-voucher .tt-voucher-actions {
+    display: none !important;
+  }
+  body.tt-printing-voucher #pricing,
+  body.tt-printing-voucher #pricing .container,
+  body.tt-printing-voucher #pricing .price-grid,
+  body.tt-printing-voucher #ttPricePassCard,
+  body.tt-printing-voucher #ttWeb3Drawer,
+  body.tt-printing-voucher #ttWeb3TokenReady,
+  body.tt-printing-voucher #ttVoucherLiveBox {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  body.tt-printing-voucher #ttVoucherCard,
+  #ttVoucherCard {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1.5px solid #111827 !important;
+    padding: 20px !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+  }
+  body.tt-printing-voucher .tt-voucher-title,
+  body.tt-printing-voucher .tt-voucher-dl dd,
+  body.tt-printing-voucher .tt-voucher-mono {
+    color: #111827 !important;
+  }
+  body.tt-printing-voucher .tt-voucher-dl dt,
+  body.tt-printing-voucher .tt-voucher-note,
+  body.tt-printing-voucher .tt-voucher-badge {
+    color: #374151 !important;
+    background: transparent !important;
+    border-color: #9ca3af !important;
+  }
+}
+

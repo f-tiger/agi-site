@@ -1,7 +1,8 @@
 import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
-import { handleMcp } from "./mcp.js";
+import { MCP_CLIENT_SIGNALS, mcpClientSignal } from "../getecoback/src/mcp-client-signal.mjs";
+import { handleMcp, MCP_TOOLS, MCP_SERVER_VERSION, MCP_SERVER_NAME } from "./mcp.js";
 import { validateScanTarget, analyzeExporterPage, compileBatchSpecHub, discoverProductUrls, pagesToBatchCsv } from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
@@ -97,13 +98,214 @@ function auditUa(env, ctx, ua, cls) {
 
 async function logRow(env, ctx, row) {
   if (!env.EV) return;
-  ctx.waitUntil((async () => {
+  const p = (async () => {
     try {
       await env.EV.prepare(
         "INSERT INTO ev (day, ts, name, label, value, path, ref, ua_class, country) VALUES (date('now'), datetime('now'), ?, ?, ?, ?, ?, ?, ?)"
       ).bind(row.name, row.label || "", row.value | 0, row.path || "", row.ref || "", row.ua_class || "", row.country || "").run();
     } catch (e) { /* analytics must never break the site */ }
-  })());
+  })();
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+  else await p;
+}
+
+const MCP_OUTCOMES = ["completed", "invalid_input", "unavailable"];
+const MCP_TOOL_NAMES = new Set(MCP_TOOLS.map((t) => t.name));
+const MCP_SIGNAL_NAMES = new Set([...MCP_CLIENT_SIGNALS, "operator", "indexer", "demo_or_probe"]);
+const MCP_CI_OR_PROBE_UA =
+  /buysomething-deploy-selfcheck-bot|deploy-selfcheck-bot|deploy-smoke-bot|agi-site-deploy-selfcheck|agi-site-fleet-mcp-usage|fleet[-_]?analytics[-_]?probe|fleet-qa-mcp-audit|getecoback-ci|bpj-ci-selftest|crawlprobe|github-actions/i;
+
+function hasXProbe(request) {
+  const v = (request.headers.get("x-probe") || "").trim().toLowerCase();
+  return v !== "" && v !== "0" && v !== "false";
+}
+
+function hasQaFlag(raw, baseOrigin = "https://source.agiscorecard.com") {
+  if (!raw) return false;
+  try {
+    const u = raw instanceof URL ? raw : new URL(String(raw), baseOrigin);
+    if (u.pathname.startsWith("/__ci")) return true;
+    const q = u.searchParams;
+    const truthyFlag = (k) => q.has(k) && !["0", "false"].includes((q.get(k) || "").toLowerCase());
+    return (
+      truthyFlag("ci") ||
+      truthyFlag("__ci") ||
+      truthyFlag("qa") ||
+      truthyFlag("__qa") ||
+      truthyFlag("__probe") ||
+      (q.get("utm_source") || "").toLowerCase() === "verify"
+    );
+  } catch {
+    return /(?:^|[?&])(?:ci|__ci|qa|__qa|__probe)(?:=|&|$)|(?:^|[?&])utm_source=verify(?:&|$)/i.test(String(raw));
+  }
+}
+
+function sanitizeReferer(raw) {
+  if (!raw) return "";
+  const s = String(raw).trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    return (u.origin + u.pathname).slice(0, 120);
+  } catch {
+    return s
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/@]+@/i, "$1")
+      .slice(0, 120);
+  }
+}
+
+function sanitizeEventPath(raw, baseOrigin = "https://source.agiscorecard.com") {
+  if (!raw) return "";
+  const s = String(raw).trim();
+  if (!s) return "";
+  try {
+    return new URL(s, baseOrigin).pathname.slice(0, 80);
+  } catch {
+    return s.split("?")[0].split("#")[0].slice(0, 80);
+  }
+}
+
+function isMcpExcluded(request, url, clientInfo) {
+  const h = request.headers;
+  const ua = h.get("user-agent") || "";
+  const ciName = clientInfo && typeof clientInfo === "object" && typeof clientInfo.name === "string" ? clientInfo.name : "";
+  return (
+    h.get("dnt") === "1" ||
+    h.get("sec-gpc") === "1" ||
+    hasXProbe(request) ||
+    hasQaFlag(url, url.origin) ||
+    hasQaFlag(h.get("referer") || "", url.origin) ||
+    MCP_CI_OR_PROBE_UA.test(ua) ||
+    MCP_CI_OR_PROBE_UA.test(ciName)
+  );
+}
+
+function classifyMcpCallerSignal(request, url, clientInfo) {
+  if (isMcpExcluded(request, url, clientInfo)) return null;
+  const ua = request.headers.get("user-agent") || "";
+  if (/indexer|crawler|collector|census|verifier|mcp-audit|sentineloracle|uptime|spider/i.test(ua)) return "indexer";
+  if (url.searchParams.get("demo") === "1" || /smoke|probe|test-fixture|headless/i.test(ua)) return "demo_or_probe";
+  const sig = mcpClientSignal(clientInfo, ua);
+  if (sig !== "unknown") return sig;
+  if (/^(?:curl|wget|httpie|python(?:-requests|-httpx)?|node(?:-fetch)?|undici|go-http-client|libwww|okhttp|postmanruntime)\b/i.test(ua)) {
+    return "operator";
+  }
+  return "unknown";
+}
+
+const MCP_UNSUPPORTED_ROUTES = [
+  "GET /api/mcp (server descriptor discovery; not a tool invocation)",
+  "POST /api/mcp initialize, ping, notifications/*, tools/list, prompts/list, resources/list (protocol handshake and discovery metadata)",
+  "POST /api/mcp resources/read and GET /api/mcp/resource/<name> (static JSON resource reads; tracked separately in /api/pulse mcp_call, not tool outcomes)",
+  "Unknown tool names or unsupported HTTP methods returning 404/-32601/-32602 (dropped before storage to prevent arbitrary caller strings in telemetry)",
+];
+
+export async function mcpUsageResponse(db, now = new Date(), cacheControl = "public, max-age=3600") {
+  const generated = now.toISOString();
+  const endExclusive = generated.slice(0, 10);
+  const endUtc = new Date(endExclusive + "T00:00:00.000Z");
+  const startUtc = new Date(endUtc);
+  startUtc.setUTCDate(startUtc.getUTCDate() - 28);
+  const window = {
+    start: startUtc.toISOString().slice(0, 10),
+    end_exclusive: endExclusive,
+    days: 28,
+    timezone: "UTC",
+  };
+  const baseHeaders = {
+    "content-type": "application/json; charset=utf-8",
+    "x-robots-tag": "noindex",
+    "access-control-allow-origin": "*",
+  };
+  const noStoreHeaders = { ...baseHeaders, "cache-control": "no-store" };
+  if (!db) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        server: MCP_SERVER_NAME,
+        version: MCP_SERVER_VERSION,
+        generated,
+        window,
+        groups: null,
+        summary_28d: null,
+        first_observed_day: null,
+        authenticated_principals: null,
+        unsupported_routes: MCP_UNSUPPORTED_ROUTES,
+        error: "Measurement unavailable",
+      }),
+      { status: 503, headers: noStoreHeaders }
+    );
+  }
+  try {
+    const eventNames = MCP_OUTCOMES.map((o) => "mcp_tool_" + o);
+    const q = await db
+      .prepare(
+        "SELECT day, name, label, ua_class, COUNT(*) AS n FROM ev " +
+          "WHERE name IN (?, ?, ?) AND path = '/api/mcp' AND day >= ? AND day < ? " +
+          "GROUP BY day, name, label, ua_class ORDER BY day, name, label, ua_class"
+      )
+      .bind(...eventNames, window.start, window.end_exclusive)
+      .all();
+    const rawResults = q && Array.isArray(q.results) ? q.results : [];
+    const groups = [];
+    const by_outcome = { completed: 0, invalid_input: 0, unavailable: 0 };
+    const by_caller_signal = {};
+    const by_tool = {};
+    let total_calls = 0;
+    for (const r of rawResults) {
+      const day = String((r && r.day) || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < window.start || day >= window.end_exclusive) continue;
+      const idx = eventNames.indexOf(String((r && r.name) || ""));
+      const outcome = idx >= 0 ? MCP_OUTCOMES[idx] : "";
+      const rawLabel = String((r && r.label) || "");
+      const tool = rawLabel.startsWith("tool:") ? rawLabel.slice(5) : "";
+      const signal = String((r && r.ua_class) || "");
+      const calls = (r && r.n) | 0;
+      if (!outcome || !MCP_TOOL_NAMES.has(tool) || !MCP_SIGNAL_NAMES.has(signal) || calls <= 0) continue;
+      groups.push({ day, tool, outcome, caller_signal: signal, calls });
+      total_calls += calls;
+      by_outcome[outcome] = (by_outcome[outcome] || 0) + calls;
+      by_caller_signal[signal] = (by_caller_signal[signal] || 0) + calls;
+      by_tool[tool] = (by_tool[tool] || 0) + calls;
+    }
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        server: MCP_SERVER_NAME,
+        version: MCP_SERVER_VERSION,
+        generated,
+        window,
+        groups,
+        summary_28d: { total_calls, by_outcome, by_caller_signal, by_tool },
+        first_observed_day: groups.length ? groups[0].day : null,
+        authenticated_principals: null,
+        unsupported_routes: MCP_UNSUPPORTED_ROUTES,
+        limitations:
+          "Recognized tool-call outcomes only across 28 complete UTC days (partial current UTC day excluded). Keyless server: authenticated_principals is null. client_info:* is self-declared JSON-RPC metadata and user_agent:* is a leading User-Agent product heuristic; neither establishes verified people, unique users, referring websites, retention, or revenue. CI, QA, DNT, Sec-GPC, X-Probe, and FleetAnalyticsProbe requests are excluded (0 rows). Operator, indexer, and demo_or_probe rows are separated from unknown/client signals. Calls returning isError (missing duty rates, SSRF-blocked URLs, >50 SKUs, or 4-50 SKU free-tier batch_unlock_required previews) are counted under invalid_input, never completed. Structured mcp_tool_* logging began in v1.3.0 (2026-12-02); earlier legacy mcp_call shape counts remain in /api/pulse and are excluded here.",
+      }),
+      { status: 200, headers: { ...baseHeaders, "cache-control": cacheControl } }
+    );
+  } catch {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        server: MCP_SERVER_NAME,
+        version: MCP_SERVER_VERSION,
+        generated,
+        window,
+        groups: null,
+        summary_28d: null,
+        first_observed_day: null,
+        authenticated_principals: null,
+        unsupported_routes: MCP_UNSUPPORTED_ROUTES,
+        error: "Measurement unavailable",
+      }),
+      { status: 503, headers: noStoreHeaders }
+    );
+  }
 }
 
 // ── Opportunity packs (2026-09-13, owner: 付费的包 → 营收) ──────────────────────────
@@ -474,18 +676,35 @@ const fleetWrappedWorker = {
     // 每次调用记一行 mcp_call(只记工具名与 UA 前缀,零 PII),它是 fleet-machine-demand-1014 的读数来源。
     if (url.pathname === "/api/mcp" || url.pathname.startsWith("/api/mcp/")) {
       const ua = request.headers.get("user-agent") || "";
-      // 部署自检的调用不落库:它每天固定打 5–6 次,会把 fleet-machine-demand-1014 的分子
-      // 顶成噪音(09-24 读数:80 次里 45 次是它)。工具本身仍然照常回答,自检照样能红。
-      const isCi = /deploy-selfcheck-bot|deploy-smoke-bot/i.test(ua);
-      const log = (tool) => isCi ? undefined : logRow(env, ctx, {
-        name: "mcp_call",
-        label: String(tool).slice(0, 60),
-        value: 0,
-        path: "/api/mcp",
-        ref: ua.slice(0, 120),
-        ua_class: uaClass(ua),
-        country: (request.cf && request.cf.country) || "",
-      });
+      const log = (entry) => {
+        const isObj = entry && typeof entry === "object";
+        const clientInfo = isObj ? entry.clientInfo : undefined;
+        if (isMcpExcluded(request, url, clientInfo)) return;
+        const legacyLabel = String(isObj ? entry.label : entry).slice(0, 60);
+        logRow(env, ctx, {
+          name: "mcp_call",
+          label: legacyLabel,
+          value: 0,
+          path: "/api/mcp",
+          ref: ua.slice(0, 120),
+          ua_class: uaClass(ua),
+          country: (request.cf && request.cf.country) || "",
+        });
+        if (isObj && entry.kind === "tool" && MCP_TOOL_NAMES.has(entry.name) && MCP_OUTCOMES.includes(entry.outcome)) {
+          const callerSignal = classifyMcpCallerSignal(request, url, clientInfo);
+          if (callerSignal && MCP_SIGNAL_NAMES.has(callerSignal)) {
+            logRow(env, ctx, {
+              name: "mcp_tool_" + entry.outcome,
+              label: "tool:" + entry.name,
+              value: 0,
+              path: "/api/mcp",
+              ref: "",
+              ua_class: callerSignal,
+              country: "",
+            });
+          }
+        }
+      };
       return await handleMcp(request, url, env, ctx, log);
     }
 
@@ -524,7 +743,7 @@ const fleetWrappedWorker = {
       const marketHint = payload.market === "EU" ? "EU" : "US";
       const htmlPaste = typeof payload.htmlPaste === "string" ? payload.htmlPaste.trim() : "";
       const ua = request.headers.get("user-agent") || "";
-      const isCiOrBot = uaClass(ua) === "bot" || payload.ci === true || request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1";
+      const isCiOrBot = uaClass(ua) === "bot" || payload.ci === true || isMcpExcluded(request, url);
 
       if (htmlPaste.length >= 40) {
         const report = analyzeExporterPage({
@@ -1010,24 +1229,6 @@ const fleetWrappedWorker = {
       if (origin) {
         try { sameOrigin = new URL(origin).hostname === url.hostname; } catch (e) { sameOrigin = false; }
       }
-      const hasQaFlag = (raw) => {
-        if (!raw) return false;
-        try {
-          const u = new URL(String(raw), url.origin);
-          if (u.pathname.startsWith("/__ci")) return true;
-          const q = u.searchParams;
-          return (
-            q.has("ci") ||
-            q.has("__ci") ||
-            q.has("qa") ||
-            q.has("__qa") ||
-            q.has("__probe") ||
-            (q.get("utm_source") || "").toLowerCase() === "verify"
-          );
-        } catch {
-          return /(?:^|[?&])(?:ci|__ci|qa|__qa|__probe)(?:=|&|$)|(?:^|[?&])utm_source=verify(?:&|$)/i.test(String(raw));
-        }
-      };
       try {
         const b = await request.json();
         const label = String(b.l || "").slice(0, 80);
@@ -1038,23 +1239,27 @@ const fleetWrappedWorker = {
         // Preserve deploy-buysomething.yml smoke beacon ({"n":"calc_use","l":"__ci","p":"/__ci"} via curl)
         // so /api/selftest?label=__ci remains green while /api/pulse filters out __ci rows.
         const isCiBeacon = label === "__ci" || rawPath.startsWith("/__ci");
-        const isExcluded = !isCiBeacon && (
+        const hasPrivacyOptOut =
           request.headers.get("dnt") === "1" ||
           request.headers.get("sec-gpc") === "1" ||
-          cls !== "human" ||
-          b.ci === true ||
-          hasQaFlag(rawRef) ||
-          hasQaFlag(rawPath) ||
-          hasQaFlag(request.url)
-        );
+          hasXProbe(request);
+        const isExcluded =
+          hasPrivacyOptOut ||
+          (!isCiBeacon &&
+            (cls !== "human" ||
+              b.ci === true ||
+              hasQaFlag(rawRef, url.origin) ||
+              hasQaFlag(rawPath, url.origin) ||
+              hasQaFlag(request.url, url.origin) ||
+              MCP_CI_OR_PROBE_UA.test(ua)));
         const labelAllowed = b.n !== "tradetwin_action" || TRADETWIN_LABELS.has(label) || label === "__ci";
         if (sameOrigin && ALLOWED.has(b.n) && labelAllowed && !isExcluded) {
           await logRow(env, ctx, {
             name: b.n,
             label,
             value: b.v | 0,
-            path: rawPath.slice(0, 80),
-            ref: rawRef.slice(0, 120),
+            path: isCiBeacon ? rawPath.slice(0, 80) : sanitizeEventPath(rawPath, url.origin),
+            ref: sanitizeReferer(rawRef),
             ua_class: isCiBeacon ? cls : "human",
             country: request.cf && request.cf.country || ""
           });
@@ -1074,15 +1279,45 @@ const fleetWrappedWorker = {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
           return new Response(JSON.stringify({ ok: false }), { status: 400, headers: { "content-type": "application/json" } });
         }
+        const cleanSubRef = sanitizeReferer(request.headers.get("referer") || "");
         if (env.EV) {
           await env.EV.prepare("INSERT OR IGNORE INTO subs (email, day, ref) VALUES (?, date('now'), ?)")
-            .bind(email, (request.headers.get("referer") || "").slice(0, 120)).run();
+            .bind(email, cleanSubRef).run();
         }
-        await logRow(env, ctx, { name: "sub_ok", label: "sourceradar", value: 0, path: "/subscribe", ref: "", ua_class: "human", country: request.cf && request.cf.country || "" });
+        if (!isMcpExcluded(request, url)) {
+          await logRow(env, ctx, { name: "sub_ok", label: "sourceradar", value: 0, path: "/subscribe", ref: "", ua_class: "human", country: request.cf && request.cf.country || "" });
+        }
         return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json" } });
       } catch (e) {
         return new Response(JSON.stringify({ ok: false }), { status: 400, headers: { "content-type": "application/json" } });
       }
+    }
+
+    // Bounded, privacy-preserving MCP tool/outcome observability across 28 complete UTC days (AGENTS.md 2026-11-27).
+    if (url.pathname === "/api/mcp-usage") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "access-control-allow-origin": "*",
+            "access-control-allow-methods": "GET, HEAD, OPTIONS",
+            "x-robots-tag": "noindex",
+          },
+        });
+      }
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response(JSON.stringify({ ok: false, error: "method_not_allowed" }), {
+          status: 405,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "no-store",
+            "x-robots-tag": "noindex",
+            "allow": "GET, HEAD, OPTIONS",
+          },
+        });
+      }
+      const res = await cachedJson(request, env, ctx, 3600, () => mcpUsageResponse(env.EV));
+      return request.method === "HEAD" ? new Response(null, { status: res.status, headers: res.headers }) : res;
     }
 
     // Reader-heat feed for the self-evolution sort (replaces the CI bake,
@@ -1233,7 +1468,7 @@ const fleetWrappedWorker = {
       res = new Response(res.body, res);
       res.headers.set("cache-control", ctype.includes("json") ? "public, max-age=600" : "public, max-age=86400");
     }
-    if (request.method === "GET" && accept.includes("text/html") && res.status === 200 && !isPrivateDelivery) {
+    if (request.method === "GET" && accept.includes("text/html") && res.status === 200 && !isPrivateDelivery && !isMcpExcluded(request, url)) {
       const pvUa = request.headers.get("user-agent") || "";
       const pvCls = uaClass(pvUa);
       auditUa(env, ctx, pvUa, pvCls);
@@ -1242,7 +1477,7 @@ const fleetWrappedWorker = {
         label: "",
         value: 0,
         path: url.pathname.slice(0, 80),
-        ref: (request.headers.get("referer") || "").slice(0, 120),
+        ref: sanitizeReferer(request.headers.get("referer") || ""),
         ua_class: pvCls,
         country: request.cf && request.cf.country || ""
       });

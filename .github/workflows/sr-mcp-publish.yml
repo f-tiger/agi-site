@@ -47,33 +47,81 @@ jobs:
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher --version
 
-      - name: Verify live production MCP version matches manifest before Registry publish
+      - name: Verify live production MCP version & 11-tool contract before Registry publish
         run: |
+          python3 tools/assert_mcp_live.py --selftest
           WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
           UA='buysomething-deploy-selfcheck-bot (+ci; classified as bot by design)'
           ok=0
-          for try in $(seq 1 24); do
+          for try in $(seq 1 60); do
             GOT=$(curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" \
               -H 'content-type: application/json' \
               --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
               | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['serverInfo']['version'])" 2>/dev/null || echo "")
             if [ "$GOT" = "$WANT" ]; then
-              echo "Live MCP version verified: $GOT"
-              ok=1
-              break
+              curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' -o mcp_init.json || true
+              curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"check_import_claim","arguments":{"claim":"under $800 is duty free"}}}' -o mcp_call.json || true
+              curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{}}' -o mcp_list.json || true
+              curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"compile_b2b_llms_pack","arguments":{"brand":"CI OEM Check","domain":"https://ci-oem-check.org","skus":[{"sku":"CI-01","name":"CNC Housing","fob_low_usd":6.2}]}}}' -o mcp_compile.json || true
+              if python3 tools/assert_mcp_live.py mcp_init.json mcp_call.json mcp_list.json mcp_compile.json; then
+                echo "Live MCP version $GOT and 11-tool contract verified."
+                ok=1
+                break
+              fi
             fi
-            echo "Waiting for live MCP version $WANT (currently '$GOT', attempt $try/24)..."
+            echo "Waiting for live MCP version $WANT & 11-tool convergence (currently '$GOT', attempt $try/60)..."
             sleep 5
           done
-          [ "$ok" = "1" ] || { echo "::error::Live MCP server version did not converge to $WANT before Registry publish"; exit 1; }
+          rm -f mcp_init.json mcp_call.json mcp_list.json mcp_compile.json
+          [ "$ok" = "1" ] || { echo "::error::Live MCP server did not converge to $WANT (11 tools) within 300s before Registry publish"; exit 1; }
+
+      - name: Check if target version is already active in Official MCP Registry
+        id: reg_check
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          ALREADY=$(curl -s "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fus-import-duty-facts/versions/latest" \
+            | python3 -c "import json,sys; j=json.load(sys.stdin); srv=j.get('server',{}); meta=j.get('_meta',{}).get('io.modelcontextprotocol.registry/official',{}); print('1' if srv.get('version') == '$WANT' and meta.get('status') == 'active' and meta.get('isLatest') is True else '0')" 2>/dev/null || echo 0)
+          echo "already_active=$ALREADY" >> "$GITHUB_OUTPUT"
+          echo "Registry versions/latest already_active=$ALREADY for target $WANT"
 
       - name: Login via GitHub OIDC
+        if: steps.reg_check.outputs.already_active != '1'
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server.json
-        run: ./mcp-publisher publish || echo "::warning::mcp-publisher returned non-zero (checking if version already active)"
+        if: steps.reg_check.outputs.already_active != '1'
+        run: ./mcp-publisher publish || echo "::warning::mcp-publisher returned non-zero (verifying Registry versions/latest below)"
 
-      - name: Verify listing
+      - name: Verify Official MCP Registry versions/latest matches server.json
         run: |
-          sleep 5
-          curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=us-import-duty-facts" | head -c 500; echo
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          ok=0
+          for try in $(seq 1 12); do
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fus-import-duty-facts/versions/latest" -o reg_latest.json 2>/dev/null; then
+              if python3 - "$WANT" <<'PY'
+          import json, sys
+          want = sys.argv[1]
+          j = json.load(open("reg_latest.json", encoding="utf-8"))
+          srv = j.get("server", {})
+          meta = j.get("_meta", {}).get("io.modelcontextprotocol.registry/official", {})
+          assert srv.get("name") == "io.github.f-tiger/us-import-duty-facts", srv.get("name")
+          assert srv.get("version") == want, f"registry version {srv.get('version')} != {want}"
+          assert srv.get("remotes", [{}])[0].get("url") == "https://source.agiscorecard.com/api/mcp", srv.get("remotes")
+          assert meta.get("status") == "active", meta
+          assert meta.get("isLatest") is True, meta
+          print("OK    Official MCP Registry active latest:", srv["name"], srv["version"])
+          PY
+              then
+                ok=1
+                break
+              fi
+            fi
+            echo "Waiting for Registry versions/latest to reflect $WANT (attempt $try/12)..."
+            sleep 5
+          done
+          rm -f reg_latest.json
+          [ "$ok" = "1" ] || { echo "::error::Official MCP Registry versions/latest did not match $WANT"; exit 1; }
