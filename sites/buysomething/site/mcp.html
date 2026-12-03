@@ -6,14 +6,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
   <link rel="stylesheet" href="styles.css">
   <title>SourceRadar MCP server: dated US import facts for agents</title>
-  <meta name="description" content="Eleven keyless tools an AI agent can call (v1.3.0): dated China→US duty stack, $800 de minimis fact-check, landed-cost &amp; carton calculators, USITC HTS &amp; Section 301 ladder, CBP CROSS rulings, Federal Register changes, CPSC recalls, 6-gate B2B supplier audits, and B2B /llms.txt + ItemList JSON-LD compilation.">
+  <meta name="description" content="Twelve keyless tools an AI agent can call (v1.4.0): dated China→US duty stack, $800 de minimis fact-check, landed-cost &amp; carton calculators, USITC HTS &amp; Section 301 ladder, CBP CROSS rulings, Federal Register changes, CPSC recalls, 6-gate B2B supplier page &amp; sitemap audits, and B2B /llms.txt + ItemList JSON-LD compilation.">
   <link rel="canonical" href="https://source.agiscorecard.com/mcp">
-  <meta property="og:title" content="SourceRadar MCP server v1.3.0: 11 keyless US import &amp; B2B supplier tools for agents">
-  <meta property="og:description" content="The 2025 import guidance in most training data is superseded. These eleven keyless tools answer from the dated official record and compile B2B /llms.txt catalogs.">
+  <meta property="og:title" content="SourceRadar MCP server v1.4.0: 12 keyless US import &amp; B2B supplier tools for agents">
+  <meta property="og:description" content="The 2025 import guidance in most training data is superseded. These twelve keyless tools answer from the dated official record, audit supplier sitemaps, and compile B2B /llms.txt catalogs.">
   <meta property="og:url" content="https://source.agiscorecard.com/mcp">
   <meta property="og:type" content="article">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "SourceRadar MCP server", "url": "https://source.agiscorecard.com/mcp", "documentation": "https://source.agiscorecard.com/mcp", "termsOfService": "https://source.agiscorecard.com/", "provider": {"@type": "Organization", "name": "SourceRadar (AGI Scorecard)", "url": "https://source.agiscorecard.com/"}, "description": "Model Context Protocol server v1.3.0 exposing eleven keyless tools: the dated China to US duty stack, Section 301 ladder, USITC HTS candidates, CBP CROSS rulings, Federal Register rule changes, CPSC recalls, B2B supplier AI-readiness audits, carton landed-cost math, and B2B /llms.txt + ItemList JSON-LD compilation."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the $800 de minimis exemption still available for US imports?", "acceptedAnswer": {"@type": "Answer", "text": "No. CBP published two notices on 2026-06-24 suspending the de minimis exemption indefinitely, one for postal and one for all other modes. The suspension rests on Section 321 and TFTEA authority, so the Supreme Court's IEEPA ruling of 2026-02-20 did not restore it. The check_import_claim tool returns this verdict with the Federal Register source."}}, {"@type": "Question", "name": "Will this server tell me my product's duty rate?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is deliberate. Classification is the importer of record's responsibility and a wrong rate carries penalties, so landed_cost refuses to run without a duty rate you supply and points at hts.usitc.gov. duty_passport gives candidate headings for a category with their published general rates, labelled as candidates rather than a classification ruling."}}, {"@type": "Question", "name": "How do I connect an MCP client to it?", "acceptedAnswer": {"@type": "Answer", "text": "Point a streamable-HTTP MCP client at https://source.agiscorecard.com/api/mcp. There is no key and no account. Clients that cannot speak JSON-RPC can call the same eleven tools over GET or POST at /api/mcp/<tool>."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "SourceRadar MCP server", "url": "https://source.agiscorecard.com/mcp", "documentation": "https://source.agiscorecard.com/mcp", "termsOfService": "https://source.agiscorecard.com/", "provider": {"@type": "Organization", "name": "SourceRadar (AGI Scorecard)", "url": "https://source.agiscorecard.com/"}, "description": "Model Context Protocol server v1.4.0 exposing twelve keyless tools: the dated China to US duty stack, Section 301 ladder, USITC HTS candidates, CBP CROSS rulings, Federal Register rule changes, CPSC recalls, B2B supplier page and sitemap AI-readiness audits, carton landed-cost math, and B2B /llms.txt + ItemList JSON-LD compilation."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the $800 de minimis exemption still available for US imports?", "acceptedAnswer": {"@type": "Answer", "text": "No. CBP published two notices on 2026-06-24 suspending the de minimis exemption indefinitely, one for postal and one for all other modes. The suspension rests on Section 321 and TFTEA authority, so the Supreme Court's IEEPA ruling of 2026-02-20 did not restore it. The check_import_claim tool returns this verdict with the Federal Register source."}}, {"@type": "Question", "name": "Will this server tell me my product's duty rate?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is deliberate. Classification is the importer of record's responsibility and a wrong rate carries penalties, so landed_cost refuses to run without a duty rate you supply and points at hts.usitc.gov. duty_passport gives candidate headings for a category with their published general rates, labelled as candidates rather than a classification ruling."}}, {"@type": "Question", "name": "How do I connect an MCP client to it?", "acceptedAnswer": {"@type": "Answer", "text": "Point a streamable-HTTP MCP client at https://source.agiscorecard.com/api/mcp. There is no key and no account. Clients that cannot speak JSON-RPC can call the same twelve tools over GET or POST at /api/mcp/<tool>."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -36,13 +36,13 @@
 
   <main>
     <section class="hero container">
-      <p class="hero-kicker">MCP server v1.3.0 &middot; 11 keyless tools, no account, CC BY 4.0</p>
+      <p class="hero-kicker">MCP server v1.4.0 &middot; 12 keyless tools, no account, CC BY 4.0</p>
       <h1>US import facts &amp; B2B supplier readiness <span class="accent">with the date attached</span></h1>
       <p class="hero-sub">
         Most of the US import guidance in a model's training data is from 2025 and is now wrong: the $800 de minimis
         exemption was suspended indefinitely on <strong>2026-06-24</strong>, the postal flat duty expired on
         <strong>2026-02-28</strong>, and the IEEPA tariffs were struck down on <strong>2026-02-20</strong>.
-        These eleven keyless tools answer from the dated official record, audit OEM product pages for AI-sourcing readiness, compile B2B <code>/llms.txt</code> + <code>ItemList</code> JSON-LD catalogs, and refuse to guess what they cannot source.
+        These twelve keyless tools answer from the dated official record, audit single OEM pages or full sitemaps for AI-sourcing readiness, compile B2B <code>/llms.txt</code> + <code>ItemList</code> JSON-LD catalogs, and refuse to guess what they cannot source.
       </p>
     </section>
 
@@ -50,7 +50,7 @@
       <div class="calc">
         <h2>Connect</h2>
         <p><strong>Streamable HTTP (JSON-RPC 2.0):</strong> <code>https://source.agiscorecard.com/api/mcp</code></p>
-        <p><strong>REST GET or POST, same 11 tools:</strong> <code>https://source.agiscorecard.com/api/mcp/&lt;tool&gt;</code></p>
+        <p><strong>REST GET or POST, same 12 tools:</strong> <code>https://source.agiscorecard.com/api/mcp/&lt;tool&gt;</code></p>
         <p class="calc-note">
           Example: <code>/api/mcp/check_import_claim?claim=under%20$800%20is%20duty%20free</code> returns the verdict,
           why, and the Federal Register notice, or <code>POST /api/mcp/compile_b2b_llms_pack</code> compiles 1–3 SKUs into <code>/llms.txt</code> + <code>ItemList</code> JSON-LD. Every result carries <code>sources</code> and an <code>as_of</code> date.
@@ -69,13 +69,13 @@
         <p><strong>Any client that takes a JSON config</strong> (Cursor, VS Code, Windsurf…)<br>
           <code id="cmd-json">{"mcpServers":{"sourceradar":{"type":"http","url":"https://source.agiscorecard.com/api/mcp"}}}</code>
           <button type="button" class="copy-btn" data-copy="cmd-json" data-client="json-config">Copy</button></p>
-        <p class="calc-note">No client at hand? The same 11 tools answer REST GET or POST:
+        <p class="calc-note">No client at hand? The same 12 tools answer REST GET or POST:
           <code>/api/mcp/check_import_claim?claim=under%20$800%20is%20duty%20free</code></p>
       </div>
     </section>
 
     <section class="container" style="padding:0 0 1.5rem">
-      <h2>The eleven tools</h2>
+      <h2>The twelve tools</h2>
       <p class="rule"><strong>duty_stack_rules</strong> — the stack rule by rule (HTS base, Section 301, Section 232, IEEPA struck down, de minimis suspended, postal flat expired, MPF 0.3464% / HMF 0.125%), each with its record and date.</p>
       <p class="rule"><strong>check_import_claim</strong> — fact-checks the four figures still repeated everywhere in 2026 and says plainly when a claim is not one it holds a record for.</p>
       <p class="rule"><strong>landed_cost</strong> — itemised duties, MPF (with the CBP floor disclosed as a placeholder), HMF on ocean entries, freight. <strong>It will not invent your duty rate:</strong> omit it and the tool errors and points at the official schedule.</p>
@@ -87,6 +87,7 @@
       <p class="rule"><strong>audit_supplier_page</strong> — deterministic 6-gate AI-sourcing readiness audit for B2B manufacturer/exporter product URLs or HTML (<code>OAI-SearchBot</code>/<code>PerplexityBot</code> access, <code>Product</code> JSON-LD, HTML spec tables vs PDF/JPG traps, plain-text certifications, MOQ/carton CBM completeness, and 2026 tariff freshness).</p>
       <p class="rule"><strong>b2b_carton_landed_cost</strong> — master-carton CBM, air volumetric kg (<code>L×W×H / 5000</code>), and 2026 US/EU landed unit cost across MOQ tiers. Refuses to guess missing US HTS base rates and separates recoverable EU B2B import VAT.</p>
       <p class="rule"><strong>compile_b2b_llms_pack</strong> — deterministic B2B catalog compiler: turns 1–3 structured SKUs free into ready-to-save <code>/llms.txt</code> Markdown, <code>ItemList</code> (<code>Product</code> + <code>AggregateOffer</code>) JSON-LD, and an explicit non-binding <code>19 U.S.C. § 1484</code> HTS disclaimer without guessing missing duty rates; 4–50 SKUs returns a 3-SKU preview plus upgrade instructions to <a href="/tradetwin#batch">/tradetwin#batch</a> (39 USDT BEP-20 50-SKU Batch Pass).</p>
+      <p class="rule"><strong>audit_supplier_sitemap</strong> — site-wide multi-page AI-sourcing readiness auditor for a B2B manufacturer domain or <code>/sitemap.xml</code>: discovers product URLs (SSRF-guarded), audits up to 3 pages free against the 6 deterministic gates, reports average/min/max readiness score and top recurring gaps across pages, and points catalogs with &gt;3 SKUs to <a href="/tradetwin#batch">/tradetwin#batch</a> (39 USDT BEP-20 50-SKU Batch Pass).</p>
     </section>
 
     <section class="container" style="padding:0 0 2rem">

@@ -394,14 +394,14 @@ AD_GROUPS = [
         "headlines": [
             "EC Blower & Valve Tariff Math",
             "AMCA 210 & MTR HTML Schemas",
-            "11-Tool Keyless US Tariff MCP",
+            "12-Tool Keyless US Tariff MCP",
             "Section 232 & 301 Calculator",
             "Indicative MOQ FOB Guardrails",
             "Free 1-3 SKU llms.txt Export",
         ],
         "descriptions": [
             "Publish AMCA 210 P-Q curves, EN 10204 3.1 MTRs, and 2026 US landed-cost widgets.",
-            "Includes keyless 11-tool v1.3.0 MCP and 39 USDT 50-SKU batch pass. Zero lock-in.",
+            "Includes keyless 12-tool v1.4.0 MCP and 39 USDT 50-SKU batch pass. Zero lock-in.",
         ],
     },
 ]
@@ -675,7 +675,7 @@ def build_social_drafts(
         f"TradeTwin 智采双擎现已覆盖 {built_count}+ 大高客单制造赛道{zh_ready_note}："
         f"支持 ?url= 诊断链接预填与改造前后 AI 抓取对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件"
         f"（4-50 款可用 39 USDT BEP-20 一次性买断通行证，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头）。\n"
-        f"Claude Code 一行接入 11 工具关税与目录编译 MCP (v1.3.0，含 compile_b2b_llms_pack)：{MCP_INSTALL_CMD}\n"
+        f"Claude Code 一行接入 12 工具关税、整站体检与目录编译 MCP (v1.4.0，含 audit_supplier_sitemap & compile_b2b_llms_pack)：{MCP_INSTALL_CMD}\n"
         f"免费实测入口：{zh_url}\n"
         f"联邦公报原文：{doc_url}"
     )
@@ -693,21 +693,21 @@ def build_social_drafts(
         + (f" (+{len(ready_slugs)} verified_ready {ready_noun} queued for daily rollout)" if ready_slugs else "")
         + ", shareable ?url= 6-gate audit links, 1-3 SKU free /llms.txt + ItemList JSON-LD compilation "
         f"(and a one-time 39 USDT BEP-20 50-SKU pass with a browser-memory printable Commercial Receipt / Technical Service Voucher), "
-        f"plus an 11-tool keyless HTTP MCP v1.3.0 including compile_b2b_llms_pack ({MCP_INSTALL_CMD}).\n"
+        f"plus an 12-tool keyless HTTP MCP v1.4.0 including audit_supplier_sitemap & compile_b2b_llms_pack ({MCP_INSTALL_CMD}).\n"
         f"Workbench: {li_url}\n"
         f"Official filing: {doc_url}"
     )
 
     x_frame_len = len(
         f"Federal Register ({doc_date}, {doc_num}): \"\"\n\n"
-        f"Compile 1-3 OEM SKUs free via 11-tool MCP v1.3.0 (/llms.txt + §301 math):\n"
+        f"Compile 1-3 OEM SKUs free via 12-tool MCP v1.4.0 (/llms.txt + §301 math):\n"
         f"{x_url}"
     )
     x_max_title = min(38, max(8, 280 - x_frame_len))
     x_short_title = doc_title if len(doc_title) <= x_max_title else (doc_title[: x_max_title - 3].rstrip() + "...")
     x_body = (
         f"Federal Register ({doc_date}, {doc_num}): \"{x_short_title}\"\n\n"
-        f"Compile 1-3 OEM SKUs free via 11-tool MCP v1.3.0 (/llms.txt + §301 math):\n"
+        f"Compile 1-3 OEM SKUs free via 12-tool MCP v1.4.0 (/llms.txt + §301 math):\n"
         f"{x_url}"
     )
     assert len(x_body) <= 280, f"X post length {len(x_body)} exceeds 280 chars"
@@ -768,11 +768,11 @@ def build_social_drafts(
             "positioning_dunford": (
                 "对比通用 llms.txt 导出工具（Firecrawl/Mintlify 仅抓营销散文、无工程公差 PropertyValue 与关税栈）、"
                 "传统建站 SaaS（询盘云/领动仍困在长图+PDF 画册）及进口商端工具（SimplyDuty 按次收费且不可嵌入产品页），"
-                "TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢、11 工具免密钥 MCP (v1.3.0) 与 3 秒到岸核价转化基础设施。"
+                "TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢、12 工具免密钥 MCP (v1.4.0) 与 3 秒到岸核价转化基础设施。"
             ),
             "moat_helmer_7_powers": (
                 f"Process Power + 官方数据管线：每日自动同步美国联邦公报（如 FR Doc. {doc_num}）、USITC {s301_count} 项第 99 章 301 阶梯、"
-                "CPSC 召回库、11 工具 MCP (含 compile_b2b_llms_pack) 及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 3408、UL 1995、CMIS 5.2、EN 10204 3.1），通用 CMS 插件无法复制。"
+                "CPSC 召回库、12 工具 MCP (含 audit_supplier_sitemap 与 compile_b2b_llms_pack) 及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 3408、UL 1995、CMIS 5.2、EN 10204 3.1），通用 CMS 插件无法复制。"
             ),
             "jtbd_four_forces": (
                 "破除惯性（Habit）：支持 ?url= 参数安全预填专属体检链接（仅限公开 http/https 域名、绝不自动发包且自动从地址栏剥离不入库）、一键复制诊断链接、网址自动抓品及 1-3 款免费编译；"
@@ -786,7 +786,7 @@ def build_social_drafts(
                 f"您好，我们对照最新美国联邦公报（{doc_date} FR Doc. {doc_num}）和 AI 寻源检索规则做了一轮独立站技术体检："
                 f"当公差、UL/ISO 标准号与外箱材积锁在图片或 PDF 画册时，OAI-SearchBot 与 PerplexityBot 会直接跳过页面。\n"
                 f"您可在 TradeTwin 智采双擎打开 ?url= 预填体检链接或免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比并一键复制专属诊断链接，"
-                f"免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.3.0 11 工具免密钥 MCP 的 compile_b2b_llms_pack；"
+                f"免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.4.0 12 工具免密钥 MCP 的 compile_b2b_llms_pack；"
                 f"若需整站 50 款批量编译，支持 39 USDT BEP-20 一次性买断通行证，链上验真即享纯浏览器内存可打印商业收据 / 技术服务凭证）：\n"
                 f"{zh_url}"
             ),
@@ -802,7 +802,7 @@ def build_social_drafts(
             "requires_owner_review": True,
             "positioning_dunford": (
                 "Unlike static LLM training cutoffs that hallucinate expired $800 de minimis rules or paid-per-call customs APIs (SimplyDuty/Freightos), "
-                "SourceRadar + TradeTwin provides a keyless 11-tool streamable HTTP MCP server (v1.3.0) backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets."
+                "SourceRadar + TradeTwin provides a keyless 12-tool streamable HTTP MCP server (v1.4.0) backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets."
             ),
             "moat_helmer_7_powers": (
                 f"Cornered Official Pipeline + Zero-Friction Distribution: {s301_count} Chapter-99 Section 301 headings, post-2026-02-20 IEEPA stack, "
@@ -816,7 +816,7 @@ def build_social_drafts(
             "copy": (
                 f"[Owner-Review Draft Only - sends: 0]\n"
                 f"Most AI coding and procurement agents still rely on pre-2026 tariff assumptions and quote the suspended $800 US de minimis threshold.\n\n"
-                f"Connect the official keyless SourceRadar + TradeTwin 11-tool HTTP MCP server (v1.3.0) in one line:\n"
+                f"Connect the official keyless SourceRadar + TradeTwin 12-tool HTTP MCP server (v1.4.0) in one line:\n"
                 f"{MCP_INSTALL_CMD}\n\n"
                 f"Tools include duty_stack_rules, check_import_claim, landed_cost, duty_passport, section_301_ladder ({s301_count} Chapter-99 headings), "
                 f"classification_rulings, import_rule_changes (latest: {doc_date} Doc. {doc_num}), recall_check, audit_supplier_page, b2b_carton_landed_cost, "
@@ -856,7 +856,7 @@ def build_social_drafts(
                 f"Why do 90% of OEM supplier pages get skipped when hardware engineers prompt ChatGPT or Claude for UL 508A cabinets, SAE J3400 HV cables, "
                 f"ISO 3408 C3 ball screws, UL 1995 cold plates, or CMIS 5.2 400G/800G transceivers?\n\n"
                 f"Specs sit inside raster PDFs, and nobody wants to wait 48 hours on WhatsApp just to check post-2026-06-24 Ocean LCL + Section 301/232 landed cost.\n"
-                f"Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 11-tool MCP v1.3.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview {built_count}+ vertical playbooks:\n"
+                f"Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 12-tool MCP v1.4.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview {built_count}+ vertical playbooks:\n"
                 f"{li_url}"
             ),
         },
@@ -939,7 +939,7 @@ def build_social_drafts(
         "- **Publishing & Spend Status**: `0 published`, `sends: 0`, `ad_spend_usd: 0` (Owner review required; never auto-sent)",
         f"- **Primary Cited Filing**: `{doc_date}` · `FR Doc. {doc_num}` - [{short_en_title}]({doc_url})",
         f"- **Active B2B Playbooks**: `{built_count}` live (`{len(ready_slugs)}` `verified_ready` staged for daily `05:20 UTC` promotion)",
-        f"- **1-Line Keyless 11-Tool MCP Install (`v1.3.0`)**: `{MCP_INSTALL_CMD}`",
+        f"- **1-Line Keyless 12-Tool MCP Install (`v1.4.0`)**: `{MCP_INSTALL_CMD}`",
         (
             f"- **3-Tier Sanitized Telemetry Baseline (28d, `{sanitized_telemetry['as_of_date']}`)**: "
             f"Tier-1 `paid: {t1['paid_orders']}`, `tradetwin_*_own: {t1['tradetwin_own_events']}`, "
@@ -1016,13 +1016,13 @@ def selftest() -> None:
     assert gads_width("外贸独立站") == 10
     assert gads_width("CNC机加工") == 9
     assert gads_width("14+ OEM Vertical Playbooks") <= 26
-    assert gads_width("11-Tool Keyless US Tariff MCP") == 29
+    assert gads_width("12-Tool Keyless US Tariff MCP") == 29
     allow = load_campaign_allowlists()
     assert "tradetwin-audit-zh" in allow["CAMPAIGNS"]
     assert "tradetwin-audit-en" in allow["CAMPAIGNS"]
     outputs = render_all()
     csv_text = outputs[OUT_DIR / "google-ads-editor-import.csv"]
-    assert "11-Tool Keyless US Tariff MCP" in csv_text and "10-Tool Keyless US Tariff MCP" not in csv_text
+    assert "12-Tool Keyless US Tariff MCP" in csv_text and "10-Tool Keyless US Tariff MCP" not in csv_text
     rows = list(csv.DictReader(io.StringIO(csv_text)))
     campaign_rows = [r for r in rows if r["Campaign Type"] == "Search"]
     rsa_rows = [r for r in rows if r["Ad type"] == "Responsive search ad"]
@@ -1049,7 +1049,7 @@ def selftest() -> None:
     assert drafts_obj["ad_spend_usd"] == 0
     assert drafts_obj["mcp_install_command"] == MCP_INSTALL_CMD
     assert MCP_INSTALL_CMD in json_text and MCP_INSTALL_CMD in md_text
-    assert "compile_b2b_llms_pack" in json_text and "compile_b2b_llms_pack" in md_text and "1.3.0" in json_text
+    assert "compile_b2b_llms_pack" in json_text and "audit_supplier_sitemap" in json_text and "1.4.0" in json_text
     for stale in ("10-tool", "10 工具", "us_duty_stack_2026", "cbp_rulings_search", "cpsc_recalls_by_category"):
         assert stale not in json_text.lower() and stale not in md_text.lower(), f"Stale token '{stale}' found"
     assert "?url=" in json_text and "Commercial Receipt" in json_text and "商业收据" in json_text
@@ -1089,8 +1089,8 @@ def selftest() -> None:
     for vanity in VANITY_BLACKLIST:
         assert vanity not in json_text.lower() and vanity not in md_text.lower()
 
-    # Vector 1: Full 9-state unattended promotion loop (10 -> 18 built, 8 -> 0 verified_ready)
-    wave2_ready_order = [
+    # Vector 1: Full 11-state unattended promotion loop (10 -> 20 built, 10 -> 0 verified_ready)
+    wave3_ready_order = [
         "ev-charging-power-cables",
         "nema-electrical-enclosures",
         "cleanroom-hepa-filtration",
@@ -1099,24 +1099,26 @@ def selftest() -> None:
         "industrial-heat-exchangers-chillers",
         "pneumatic-valves-air-prep",
         "optical-transceivers-fiber-cables",
+        "machine-vision-telecentric-optics",
+        "technical-ceramics-alumina-aln",
     ]
     sim_q = json.loads(json.dumps(disk_q))
     for it in sim_q.get("items") or []:
         raw_s = str(it.get("slug") or "")
         short_s = raw_s.split("/", 1)[1] if raw_s.startswith("tradetwin/") else raw_s
-        if short_s in wave2_ready_order:
+        if short_s in wave3_ready_order:
             it["status"] = "verified_ready"
         elif short_s in ZH_READY_LABELS and it.get("status") not in ("queued", "rejected"):
             it["status"] = "built"
 
-    for promo_step in range(len(wave2_ready_order) + 1):
+    for promo_step in range(len(wave3_ready_order) + 1):
         if promo_step > 0:
-            promoted_slug = wave2_ready_order[promo_step - 1]
+            promoted_slug = wave3_ready_order[promo_step - 1]
             for it in sim_q["items"]:
                 if it.get("slug") == f"tradetwin/{promoted_slug}":
                     it["status"] = "built"
         b_cnt, b_list, r_list = load_queue_counts(sim_q)
-        assert b_cnt == 10 + promo_step and len(r_list) == 8 - promo_step
+        assert b_cnt == 10 + promo_step and len(r_list) == len(wave3_ready_order) - promo_step
         step_csv = build_google_ads_csv(allow, sim_q)
         assert f"{b_cnt}+ OEM Vertical Playbooks" in step_csv
         step_obj, step_md = build_social_drafts(changes_data, duty_data, ladder_data, allow, sim_q)

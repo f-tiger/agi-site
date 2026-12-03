@@ -200,6 +200,7 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
               <span class="tt-preset-label">一键对比典型样本：</span>
               <button id="ttDemoLegacyBtn" type="button" class="tt-chip-btn">反面样本：传统长图+PDF画册外贸站（低分）</button>
               <button id="ttDemoReadyBtn" type="button" class="tt-chip-btn">标杆样本：AI 寻源就绪型精密制造站（90+分）</button>
+              <button id="ttSitemapAuditBtn" type="button" class="tt-chip-btn">整站 Sitemap 多页体检（免费 3 页预览）</button>
             </div>
             <button id="ttTogglePasteBtn" type="button" class="tt-chip-btn">建站防火墙拦截？切换粘贴 HTML 源码体检</button>
           </div>
@@ -214,6 +215,7 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
           <p id="ttScanPrefillNotice" class="tt-prefill-notice" role="status" aria-live="polite" hidden>已为您预填待检独立站网址 — 请点击上方「立即实测诊断」开始 6 项抓取检测（未点击前绝不自动发起扫描）。</p>
           <p id="ttScanError" style="margin-top:12px;color:var(--red);font-size:0.88rem;font-weight:600" hidden></p>
           <div id="ttScanReport" class="tt-report" hidden aria-live="polite"></div>
+          <div id="ttSitemapAuditResult" class="tt-sitemap-report" hidden aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -423,11 +425,11 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
         <div class="tt-panel tt-mcp-box" id="mcp-install">
           <div class="tt-mcp-head">
             <div>
-              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.3.0 · 11 个免密钥机器工具 (CC BY 4.0)</p>
+              <p class="tt-step-tag" style="margin-bottom:4px">Official MCP Server v1.4.0 · 12 个免密钥机器工具 (CC BY 4.0)</p>
               <h3>一行命令把 SourceRadar + TradeTwin 接入 Claude Code、Cursor 与海外 AI 寻源工作流</h3>
-              <p class="tt-section-sub" style="margin-top:4px">无需 API Key、无需注册账号。让建站工程师或采购代理实时调用 2026-06-24 最新美国关税栈、77 项 301 加征阶梯、CBP CROSS 海关裁定、CPSC 召回核查、<code>audit_supplier_page</code>、<code>b2b_carton_landed_cost</code> 与 <code>compile_b2b_llms_pack</code>（1–3 款 SKU 免费编译 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD）。</p>
+              <p class="tt-section-sub" style="margin-top:4px">无需 API Key、无需注册账号。让建站工程师或采购代理实时调用 2026-06-24 最新美国关税栈、77 项 301 加征阶梯、CBP CROSS 海关裁定、CPSC 召回核查、<code>audit_supplier_page</code>、<code>audit_supplier_sitemap</code>（整站 3 页免费体检）、<code>b2b_carton_landed_cost</code> 与 <code>compile_b2b_llms_pack</code>（1–3 款 SKU 免费编译 <code>/llms.txt</code> + <code>ItemList</code> JSON-LD）。</p>
             </div>
-            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">查看全部 11 个 MCP 工具 &rarr;</a>
+            <a class="tt-btn tt-btn-secondary tt-btn-sm" href="/mcp">查看全部 12 个 MCP 工具 &rarr;</a>
           </div>
           <div class="tt-mcp-rows">
             <div class="tt-mcp-cmd-row">
@@ -718,6 +720,10 @@ MOQ 与外箱 CBM:        MISSING（只写 "Contact Us on WhatsApp"，买家苦�
                   </div>
                 </div>
               </div>
+            </div>
+            <div id="ttFiatDemandWrap" class="tt-fiat-demand" hidden>
+              <button id="ttFiatDemandBtn" type="button" class="tt-chip-btn">不便使用 USDT？登记信用卡 / 对公转账需求（不扣费）</button>
+              <p id="ttFiatDemandNotice" class="tt-fiat-notice" role="status" aria-live="polite" hidden></p>
             </div>
             <p class="price-note" id="ttPassNote"><strong>收款状态如实披露：</strong>正在检测实时自助收款通道… 每次 1–3 款 SKU 批量编译永久免费。</p>
           </div>

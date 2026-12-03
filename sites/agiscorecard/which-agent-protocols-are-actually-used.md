@@ -1,6 +1,6 @@
 # Which AI Agent Protocols Are Actually Used? (2026)
 
-_Last updated: December 2, 2026 · Adoption scoreboard, re-checked as evidence changes_
+_Last updated: December 3, 2026 · Adoption scoreboard, re-checked as evidence changes_
 
 **Answer:** Two tiers, one honest read. MCP is the only agent protocol with cross-vendor production adoption you can verify. A2A is institutionally backed but shows little observable usage. And the agent- payments layer — x402, ACP, AP2, TAP — is a standards war running well ahead of its market: x402 transactions collapsed ~92% and OpenAI itself retreated from in-chat checkout in March 2026.
 

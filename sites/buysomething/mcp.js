@@ -20,10 +20,13 @@ import {
   analyzeExporterPage,
   computeGuardrailedLandedCost,
   compileB2bLlmsPack,
+  discoverProductUrls,
+  summarizeSitemapAudit,
+  FREE_SITEMAP_AUDIT_LIMIT,
 } from "./tradetwin-audit.js";
 
 const PROTO = ["2025-06-18", "2025-03-26"];
-const SERVER_VERSION = "1.3.0";
+const SERVER_VERSION = "1.4.0";
 const REGISTRY_SERVER_NAME = "io.github.f-tiger/us-import-duty-facts";
 const CITE = "SourceRadar (source.agiscorecard.com)";
 const HTS_LOOKUP = "https://hts.usitc.gov/";
@@ -203,6 +206,20 @@ const TOOLS = [
         },
       },
       required: ["brand", "domain", "skus"],
+    },
+  },
+  {
+    name: "audit_supplier_sitemap",
+    description:
+      "Site-wide multi-page AI-sourcing readiness auditor for a B2B manufacturer website or /sitemap.xml: discovers product URLs (SSRF-guarded), audits up to 3 pages on the free keyless tier against the same 6 deterministic gates as audit_supplier_page, returns site-wide average/min/max score, lowest-scoring page, and top recurring gaps across pages, and points catalogs with >3 SKUs to the one-time 39 USDT 50-SKU Batch Pass at https://source.agiscorecard.com/tradetwin#batch. Zero customer URLs or HTML are stored.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Public https:// manufacturer homepage or /sitemap.xml URL (SSRF-guarded)" },
+        max_urls: { type: "number", description: "Maximum product URLs to audit on free keyless tier (1–3; default 3)" },
+        market: { type: "string", enum: ["US", "EU", "GLOBAL"], description: "Target import market; default US" },
+      },
+      required: ["url"],
     },
   },
 ];
@@ -687,6 +704,165 @@ async function runTool(name, args, env, origin) {
     const pack = compileB2bLlmsPack(args, { selfHost });
     return {
       ...pack,
+      as_of: d.updated,
+      sources: ruleSources,
+      workbench: origin + "/tradetwin#batch",
+      cite: CITE,
+    };
+  }
+
+  if (name === "audit_supplier_sitemap") {
+    const d = await asset(env, origin, "/duty-stack.json");
+    const ruleSources = (d.rules || []).flatMap((r) => r.sources || []);
+    const market = ["US", "EU", "GLOBAL"].includes(String(args.market || "US").toUpperCase())
+      ? String(args.market || "US").toUpperCase()
+      : "US";
+    const rawUrl = String(args.url || "").trim();
+    if (!rawUrl) {
+      return {
+        error: "Supply a public https:// manufacturer homepage or /sitemap.xml URL.",
+        as_of: d.updated,
+        sources: ruleSources,
+        cite: CITE,
+      };
+    }
+    let selfHost = "source.agiscorecard.com";
+    try {
+      selfHost = new URL(origin).hostname || selfHost;
+    } catch {}
+    const target = validateScanTarget(rawUrl, selfHost);
+    if (!target.ok) {
+      return { error: target.message, as_of: d.updated, sources: ruleSources, cite: CITE };
+    }
+    const rawMax = args.max_urls !== undefined && args.max_urls !== null && args.max_urls !== ""
+      ? Number(args.max_urls)
+      : FREE_SITEMAP_AUDIT_LIMIT;
+    if (!Number.isFinite(rawMax) || rawMax < 1) {
+      return { error: "max_urls must be a positive integer (1–3 on free keyless tier).", as_of: d.updated, sources: ruleSources, cite: CITE };
+    }
+    const maxUrls = Math.min(FREE_SITEMAP_AUDIT_LIMIT, Math.max(1, Math.floor(rawMax)));
+    const ua = "TradeTwinMcpAudit/1.4 (+https://source.agiscorecard.com/mcp)";
+    const isSitemapSeed = /sitemap[^/]*\.xml$/i.test(new URL(target.url).pathname);
+
+    let seedHtml = "";
+    let sitemapXml = "";
+    let robotsTxt = "";
+    let robotsFetched = false;
+    try {
+      const [seedRes, smRes, robRes] = await Promise.all([
+        fetch(target.url, {
+          method: "GET",
+          redirect: "manual",
+          signal: AbortSignal.timeout(6000),
+          headers: { "user-agent": ua, accept: isSitemapSeed ? "application/xml,text/xml;q=0.9" : "text/html,text/plain;q=0.9" },
+        }).catch(() => null),
+        isSitemapSeed
+          ? Promise.resolve(null)
+          : fetch(target.origin + "/sitemap.xml", {
+              method: "GET",
+              redirect: "manual",
+              signal: AbortSignal.timeout(4000),
+              headers: { "user-agent": ua, accept: "application/xml,text/xml;q=0.9" },
+            }).catch(() => null),
+        fetch(target.origin + "/robots.txt", {
+          method: "GET",
+          redirect: "manual",
+          signal: AbortSignal.timeout(4000),
+          headers: { "user-agent": ua, accept: "text/plain" },
+        }).catch(() => null),
+      ]);
+      if (seedRes && seedRes.ok) {
+        const bodyText = (await seedRes.text()).slice(0, 220000);
+        if (isSitemapSeed || /^\s*<\?xml|<(?:urlset|sitemapindex)\b/i.test(bodyText)) {
+          sitemapXml = bodyText;
+        } else {
+          seedHtml = bodyText;
+        }
+      }
+      if (!sitemapXml && smRes && smRes.ok) {
+        sitemapXml = (await smRes.text()).slice(0, 180000);
+      }
+      if (robRes && robRes.ok) {
+        robotsTxt = (await robRes.text()).slice(0, 80000);
+        robotsFetched = true;
+      }
+    } catch {
+      return { error: "Timed out or failed TLS handshake fetching supplier website/sitemap.", as_of: d.updated, sources: ruleSources, cite: CITE };
+    }
+
+    if (!seedHtml && !sitemapXml) {
+      return {
+        error: "Could not retrieve public HTML or /sitemap.xml from that domain (origin may block automated crawlers).",
+        as_of: d.updated,
+        sources: ruleSources,
+        workbench: origin + "/tradetwin",
+        cite: CITE,
+      };
+    }
+
+    const allDiscovered = discoverProductUrls({
+      html: seedHtml,
+      sitemapXml,
+      origin: target.origin,
+      seedUrl: isSitemapSeed ? "" : target.url,
+      maxUrls: 50,
+    });
+    const toAudit = allDiscovered.slice(0, maxUrls);
+    if (!toAudit.length) {
+      return {
+        error: "No crawlable HTTPS product pages discovered on that domain or sitemap.",
+        as_of: d.updated,
+        sources: ruleSources,
+        workbench: origin + "/tradetwin",
+        cite: CITE,
+      };
+    }
+
+    const fetchedPages = await Promise.all(
+      toAudit.map(async (u) => {
+        const check = validateScanTarget(u, selfHost);
+        if (!check.ok) return null;
+        if (seedHtml && check.url.replace(/\/$/, "") === target.url.replace(/\/$/, "")) {
+          return { url: check.url, html: seedHtml, status: 200, wafBlocked: false };
+        }
+        try {
+          const r = await fetch(check.url, {
+            method: "GET",
+            redirect: "manual",
+            signal: AbortSignal.timeout(5000),
+            headers: { "user-agent": ua, accept: "text/html,text/plain;q=0.9" },
+          });
+          if ([401, 403, 429, 503].includes(r.status)) {
+            return { url: check.url, html: "", status: r.status, wafBlocked: true };
+          }
+          if (!r.ok) return null;
+          return { url: check.url, html: (await r.text()).slice(0, 220000), status: r.status, wafBlocked: false };
+        } catch {
+          return null;
+        }
+      })
+    );
+    const validPages = fetchedPages.filter(Boolean);
+    const summary = summarizeSitemapAudit({
+      origin: target.origin,
+      discoveredTotal: allDiscovered.length,
+      pages: validPages,
+      robotsTxt,
+      robotsFetched,
+      targetMarket: market,
+      freeLimit: maxUrls,
+    });
+    if (!summary.ok) {
+      return {
+        error: summary.error,
+        as_of: d.updated,
+        sources: ruleSources,
+        workbench: origin + "/tradetwin",
+        cite: CITE,
+      };
+    }
+    return {
+      ...summary,
       as_of: d.updated,
       sources: ruleSources,
       workbench: origin + "/tradetwin#batch",

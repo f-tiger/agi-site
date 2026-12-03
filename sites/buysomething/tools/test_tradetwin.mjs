@@ -1690,8 +1690,8 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang, isPlay
     })
   );
   const relKeys = Object.keys(renderedMap).sort();
-  ok("gen_tradetwin_playbooks.py renders all 18 curated verticals into 36 bilingual pages in memory", relKeys.length === 36);
-  let all36Pass = true;
+  ok("gen_tradetwin_playbooks.py renders all 20 curated verticals into 40 bilingual pages in memory", relKeys.length === 40);
+  let all40Pass = true;
   for (const rel of relKeys) {
     const html = renderedMap[rel];
     const slug = path.basename(rel, ".html");
@@ -1720,12 +1720,12 @@ for (const [rel, expectedCanonical, expectedEn, expectedZh, expectedLang, isPlay
       !faqOk
     ) {
       console.error(`FAIL curated playbook ${rel}: full=${auditRep.overallScore} (min ${minFull}), iso=${noSibAudit.overallScore}, fresh=${freshGate?.score}, faqOk=${faqOk}`);
-      all36Pass = false;
+      all40Pass = false;
     }
   }
   ok(
-    "All 36 bilingual pages across all 18 curated verticals score >=95/100 full & isolated (and >=99/100 on all 8 Wave-2 pages), 10/10 freshness, 0 10-digit HTS, and 100% FAQPage parity",
-    all36Pass
+    "All 40 bilingual pages across all 20 curated verticals score >=95/100 full & isolated (and >=99/100 on all Wave-2/3 pages), 10/10 freshness, 0 10-digit HTS, and 100% FAQPage parity",
+    all40Pass
   );
 }
 
@@ -1738,16 +1738,21 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
     ? wbHtml.includes("商业收据") && wbHtml.includes("非中国国家税务总局") && wbHtml.includes("增值税")
     : wbHtml.includes("Commercial Receipt / Technical Service Voucher") && wbHtml.includes("not a PRC State Taxation Administration VAT invoice") && wbHtml.includes("fapiao");
   ok(
-    `${wbRel} includes #proof, v1.3.0 11-tool #mcp-install (compile_b2b_llms_pack, 0 UTMs), #ttScanPrefillNotice, #ttVoucherSamplePreview, #ttVoucherLiveBox (outside <form>, no name attr), and honest non-fapiao copy`,
+    `${wbRel} includes #proof, v1.4.0 12-tool #mcp-install (audit_supplier_sitemap + compile_b2b_llms_pack, 0 UTMs), #ttSitemapAuditBtn, #ttFiatDemandBtn, #ttScanPrefillNotice, #ttVoucherSamplePreview, #ttVoucherLiveBox (outside <form>, no name attr), and honest non-fapiao copy`,
     wbHtml.includes('id="proof"') &&
       wbHtml.includes("tt-proof-before") &&
       wbHtml.includes("tt-proof-after") &&
       wbHtml.includes('id="mcp-install"') &&
-      wbHtml.includes("v1.3.0 · 11") &&
+      wbHtml.includes("v1.4.0 · 12") &&
       wbHtml.includes("compile_b2b_llms_pack") &&
-      !wbHtml.includes("v1.2 · 10") &&
-      !wbHtml.includes("View All 10 MCP Tools") &&
-      !wbHtml.includes("查看全部 10 个 MCP 工具") &&
+      wbHtml.includes("audit_supplier_sitemap") &&
+      wbHtml.includes('id="ttSitemapAuditBtn"') &&
+      wbHtml.includes('id="ttSitemapAuditResult"') &&
+      wbHtml.includes('id="ttFiatDemandBtn"') &&
+      wbHtml.includes('id="ttFiatDemandNotice"') &&
+      !wbHtml.includes("v1.3.0 · 11") &&
+      !wbHtml.includes("View All 11 MCP Tools") &&
+      !wbHtml.includes("查看全部 11 个 MCP 工具") &&
       wbHtml.includes("claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp") &&
       !wbHtml.includes("api/mcp?utm_") &&
       wbHtml.includes('id="ttTierCompareTable"') &&
@@ -1763,6 +1768,102 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
       !/\bname\s*=/i.test(companyTagMatch[0]) &&
       formsWithoutVoucher &&
       honestAccountingCopy
+  );
+}
+
+// 13. Wave 3: POST /api/tradetwin/sitemap-audit (SSRF + 3-page free ceiling) & /e fiat_demand + sitemap_audit_own allowlist
+{
+  const workerMod = await import("../worker.js");
+  const w = workerMod.default;
+  const written = [];
+  const mockEnv = {
+    EV: {
+      prepare(sql) {
+        return {
+          bind(...args) {
+            return {
+              async run() {
+                if (/INSERT INTO ev/i.test(sql)) written.push(args);
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    },
+    ASSETS: { fetch: async () => new Response("ok", { status: 200 }) },
+  };
+  const mockCtx = { waitUntil(p) { Promise.resolve(p).catch(() => {}); } };
+
+  const ssrfRes = await w.fetch(
+    new Request("https://source.agiscorecard.com/api/tradetwin/sitemap-audit", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+      body: JSON.stringify({ url: "http://127.0.0.1/sitemap.xml" }),
+    }),
+    mockEnv,
+    mockCtx
+  );
+  ok("POST /api/tradetwin/sitemap-audit rejects loopback SSRF with HTTP 400", ssrfRes.status === 400);
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /\n", { status: 200 });
+    if (s.endsWith("/sitemap.xml")) {
+      return new Response(
+        "<urlset>" +
+          "<url><loc>https://ceramic-oem.com/products/aln-180</loc></url>" +
+          "<url><loc>https://ceramic-oem.com/products/al2o3-996</loc></url>" +
+          "<url><loc>https://ceramic-oem.com/products/zro2-ring</loc></url>" +
+          "<url><loc>https://ceramic-oem.com/products/sic-chuck</loc></url>" +
+          "</urlset>",
+        { status: 200 }
+      );
+    }
+    return new Response("<!doctype html><html><head><title>AlN Ceramic</title></head><body><h1>AlN</h1></body></html>", { status: 200 });
+  };
+  try {
+    const okRes = await w.fetch(
+      new Request("https://source.agiscorecard.com/api/tradetwin/sitemap-audit", {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: "https://source.agiscorecard.com" },
+        body: JSON.stringify({ url: "https://ceramic-oem.com/sitemap.xml", market: "US" }),
+      }),
+      mockEnv,
+      mockCtx
+    );
+    const body = await okRes.json();
+    ok(
+      "POST /api/tradetwin/sitemap-audit audits 3 of 4 URLs with numeric avg_score, truncated_count=1, and 39 USDT upgrade",
+      okRes.status === 200 &&
+        body.ok === true &&
+        body.pages_audited === 3 &&
+        body.discovered_total === 4 &&
+        body.truncated_count === 1 &&
+        typeof body.avg_score === "number" &&
+        body.upgrade?.price === "39 USDT"
+    );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  const HUMAN_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+  for (const label of ["sitemap_audit_own", "fiat_demand"]) {
+    await w.fetch(
+      new Request("https://source.agiscorecard.com/e", {
+        method: "POST",
+        headers: { "content-type": "application/json", "user-agent": HUMAN_UA },
+        body: JSON.stringify({ n: "tradetwin_action", l: label, v: 0, p: "/tradetwin" }),
+      }),
+      mockEnv,
+      mockCtx
+    );
+  }
+  await new Promise((r) => setTimeout(r, 20));
+  ok(
+    "POST /e accepts Wave 3 tradetwin_action labels (sitemap_audit_own, fiat_demand) for real browser UA",
+    written.some((a) => a.includes("sitemap_audit_own")) && written.some((a) => a.includes("fiat_demand"))
   );
 }
 

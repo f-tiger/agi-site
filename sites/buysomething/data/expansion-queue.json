@@ -385,7 +385,8 @@
     {
       "slug": "tradetwin/machine-vision-telecentric-optics",
       "working_title": "C-Mount Bi-Telecentric Machine-Vision Lenses & Coaxial AOI Inspection Subassemblies: MTF/Distortion Schema & §301 Guide",
-      "status": "queued",
+      "status": "verified_ready",
+      "verified_at": "2026-12-03",
       "hts_chapters": [
         "90"
       ],
@@ -399,12 +400,13 @@
         "semiconductor",
         "section 301"
       ],
-      "next_action": "Wave-3 CMI industrial reserve (non-medical Ch. 90, 0% MFN + 25% §301, 0% §232, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-2 runway drains below 3."
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
     },
     {
       "slug": "tradetwin/technical-ceramics-alumina-aln",
       "working_title": "Mohs >=9 Precision Sintered Alumina (Al2O3) & Aluminum Nitride (AlN) Substrates & Semiconductor Vacuum Chucks: Dielectric/Thermal Schema & §301 Guide",
-      "status": "queued",
+      "status": "verified_ready",
+      "verified_at": "2026-12-03",
       "hts_chapters": [
         "69",
         "85"
@@ -419,7 +421,63 @@
         "semiconductor",
         "section 301"
       ],
-      "next_action": "Wave-3 CMI industrial reserve (untouched Ch. 69 non-metallic inorganic ceramics, 0% §232 immunity, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-2 runway drains below 3."
+      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+    },
+    {
+      "slug": "tradetwin/lithium-ion-ess-battery-packs",
+      "working_title": "LiFePO4 48V Rackmount & Commercial BESS Lithium-Ion Battery Packs: UL 9540A & §301 Note 31 Guide",
+      "status": "rejected",
+      "rejected_at": "2026-12-03",
+      "vetoed_by": "red_team_advocate_r3",
+      "hts_chapters": [
+        "85"
+      ],
+      "signal_keywords": [
+        "lithium",
+        "battery",
+        "bess",
+        "8507",
+        "ess"
+      ],
+      "rejected_reason": "Red-Team veto (.agents/product-marketing.md v3 Wargame / Anti-Persona e): (1) USTR Section 301 Note 31 subdivision (g) (HTSUS 9903.91.06, effective 2026-01-01) stepped non-EV lithium-ion batteries (8507.60.00.30 BESS) up from 7.5% to 25% on top of 3.4% MFN (alongside 9903.91.01 25% on EV packs); (2) UN3480 / UN38.3 Class 9 dangerous-goods ocean/air hazmat surcharges invalidate standard CBM LCL/express landed-cost math; and (3) UL 9540 / UL 9540A thermal-runaway certification and active anode-material trade-remedy scrutiny make self-serve web sample quoting misleading."
+    },
+    {
+      "slug": "tradetwin/precision-spring-probes-test-sockets",
+      "working_title": "Kelvin BGA/QFN Semiconductor Burn-In Test Sockets & Gold-Plated Pogo Spring Probes: Pitch/Contact Resistance Schema & §301 Guide",
+      "status": "queued",
+      "hts_chapters": [
+        "85",
+        "90"
+      ],
+      "signal_keywords": [
+        "pogo pin",
+        "test socket",
+        "burn-in",
+        "8536",
+        "9030",
+        "semiconductor",
+        "section 301"
+      ],
+      "next_action": "Wave-4 CMI industrial reserve (semiconductor ATE/burn-in sockets & spring probes, 0% §232, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-3 runway drains below 4."
+    },
+    {
+      "slug": "tradetwin/ultrasonic-welding-transducers-horns",
+      "working_title": "20kHz/40kHz Titanium Ultrasonic Welding Horns, Boosters & Piezo Transducers: FEA Resonance Schema & §301 Guide",
+      "status": "queued",
+      "hts_chapters": [
+        "85",
+        "84"
+      ],
+      "signal_keywords": [
+        "ultrasonic",
+        "transducer",
+        "sonotrode",
+        "8515",
+        "8479",
+        "automation",
+        "section 301"
+      ],
+      "next_action": "Wave-4 CMI industrial reserve (ultrasonic welding tooling & piezo stacks, 0% §232 steel/aluminum, zero AD/CVD): author bilingual playbook + register route in business.mjs after Wave-3 runway drains below 4."
     }
   ]
 }

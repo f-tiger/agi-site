@@ -47,7 +47,7 @@ jobs:
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher --version
 
-      - name: Verify live production MCP version & 11-tool contract before Registry publish
+      - name: Verify live production MCP version & 12-tool contract before Registry publish
         run: |
           python3 tools/assert_mcp_live.py --selftest
           WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
@@ -68,16 +68,16 @@ jobs:
               curl -s -X POST -A "$UA" "https://source.agiscorecard.com/api/mcp" -H 'content-type: application/json' \
                 --data '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"compile_b2b_llms_pack","arguments":{"brand":"CI OEM Check","domain":"https://ci-oem-check.org","skus":[{"sku":"CI-01","name":"CNC Housing","fob_low_usd":6.2}]}}}' -o mcp_compile.json || true
               if python3 tools/assert_mcp_live.py mcp_init.json mcp_call.json mcp_list.json mcp_compile.json; then
-                echo "Live MCP version $GOT and 11-tool contract verified."
+                echo "Live MCP version $GOT and 12-tool contract verified."
                 ok=1
                 break
               fi
             fi
-            echo "Waiting for live MCP version $WANT & 11-tool convergence (currently '$GOT', attempt $try/60)..."
+            echo "Waiting for live MCP version $WANT & 12-tool convergence (currently '$GOT', attempt $try/60)..."
             sleep 5
           done
           rm -f mcp_init.json mcp_call.json mcp_list.json mcp_compile.json
-          [ "$ok" = "1" ] || { echo "::error::Live MCP server did not converge to $WANT (11 tools) within 300s before Registry publish"; exit 1; }
+          [ "$ok" = "1" ] || { echo "::error::Live MCP server did not converge to $WANT (12 tools) within 300s before Registry publish"; exit 1; }
 
       - name: Check if target version is already active in Official MCP Registry
         id: reg_check

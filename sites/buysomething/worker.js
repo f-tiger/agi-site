@@ -3,16 +3,24 @@ import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import { MCP_CLIENT_SIGNALS, mcpClientSignal } from "../getecoback/src/mcp-client-signal.mjs";
 import { handleMcp, MCP_TOOLS, MCP_SERVER_VERSION, MCP_SERVER_NAME } from "./mcp.js";
-import { validateScanTarget, analyzeExporterPage, compileBatchSpecHub, discoverProductUrls, pagesToBatchCsv } from "./tradetwin-audit.js";
+import {
+  validateScanTarget,
+  analyzeExporterPage,
+  compileBatchSpecHub,
+  discoverProductUrls,
+  pagesToBatchCsv,
+  summarizeSitemapAudit,
+  FREE_SITEMAP_AUDIT_LIMIT,
+} from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
 const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action"]);
 const TRADETWIN_LABELS = new Set([
-  "scan_own", "scan_demo", "autofill_own", "autocrawl_own",
+  "scan_own", "scan_demo", "autofill_own", "autocrawl_own", "sitemap_audit_own",
   "pack_own", "pack_demo", "export_own", "export_demo",
   "batch_free_own", "batch_free_demo", "batch_paid_own",
   "checkout_open", "checkout_quote", "checkout_verified",
-  "pilot_intent", "playbook_copy",
+  "fiat_demand", "pilot_intent", "playbook_copy",
 ]);
 
 async function readBoundedText(res, maxBytes) {
@@ -1218,6 +1226,96 @@ const fleetWrappedWorker = {
         });
       } catch {
         return jsonNoStore({ ok: false, code: "extract_timeout", message: "Timed out while discovering product pages." }, 502);
+      }
+    }
+
+    // 1-Click Site-Wide Sitemap Multi-Page AI-Readiness Audit Preview (free 3-page sample; SSRF-safe, zero customer data stored).
+    if (url.pathname === "/api/tradetwin/sitemap-audit" && request.method === "POST") {
+      const origin = request.headers.get("origin");
+      if (origin) {
+        let sameHost = false;
+        try { sameHost = new URL(origin).hostname === url.hostname; } catch {}
+        if (!sameHost) return jsonNoStore({ ok: false, code: "forbidden_origin" }, 403);
+      }
+      let rawBody = "";
+      try { rawBody = await readBoundedText(request, 64000); } catch { return jsonNoStore({ ok: false, code: "bad_body" }, 400); }
+      let payload;
+      try { payload = JSON.parse(rawBody || "{}"); } catch { return jsonNoStore({ ok: false, code: "bad_json" }, 400); }
+
+      const target = validateScanTarget(payload.url, url.hostname);
+      if (!target.ok) return jsonNoStore({ ok: false, code: target.code, message: target.message }, 400);
+      const market = ["US", "EU", "GLOBAL"].includes(String(payload.market || "US").toUpperCase())
+        ? String(payload.market || "US").toUpperCase()
+        : "US";
+      const isSitemapSeed = /sitemap[^/]*\.xml$/i.test(new URL(target.url).pathname);
+
+      try {
+        const [seedRes, smRes, robRes] = await Promise.all([
+          fetchSafePublicText(target.url, url.hostname, 220000, 6000).catch(() => ({ ok: false })),
+          isSitemapSeed
+            ? Promise.resolve({ ok: false })
+            : fetchSafePublicText(target.origin + "/sitemap.xml", url.hostname, 180000, 4000).catch(() => ({ ok: false })),
+          fetchSafePublicText(target.origin + "/robots.txt", url.hostname, 80000, 4000).catch(() => ({ ok: false })),
+        ]);
+
+        let seedHtml = "";
+        let sitemapXml = "";
+        if (seedRes && seedRes.ok && !seedRes.wafBlocked) {
+          if (isSitemapSeed || /^\s*<\?xml|<(?:urlset|sitemapindex)\b/i.test(seedRes.text || "")) {
+            sitemapXml = seedRes.text || "";
+          } else {
+            seedHtml = seedRes.text || "";
+          }
+        }
+        if (!sitemapXml && smRes && smRes.ok && !smRes.wafBlocked) {
+          sitemapXml = smRes.text || "";
+        }
+        const robotsTxt = robRes && robRes.ok && !robRes.wafBlocked ? (robRes.text || "") : "";
+        const robotsFetched = Boolean(robRes && robRes.ok && !robRes.wafBlocked);
+
+        if (!seedHtml && !sitemapXml) {
+          return jsonNoStore({
+            ok: false,
+            code: seedRes && seedRes.wafBlocked ? "waf_blocked" : "fetch_failed",
+            message: "Target website blocked automated retrieval or timed out. Audit a single URL or paste raw HTML instead.",
+          }, 422);
+        }
+
+        const allDiscovered = discoverProductUrls({
+          html: seedHtml,
+          sitemapXml,
+          origin: target.origin,
+          seedUrl: isSitemapSeed ? "" : target.url,
+          maxUrls: 50,
+        });
+        const toAudit = allDiscovered.slice(0, FREE_SITEMAP_AUDIT_LIMIT);
+        if (!toAudit.length) {
+          return jsonNoStore({ ok: false, code: "no_urls_found", message: "No crawlable HTTPS product pages discovered on that domain." }, 422);
+        }
+
+        const fetchedPages = await Promise.all(
+          toAudit.map(async (u) => {
+            if (seedHtml && u.replace(/\/$/, "") === (seedRes.finalUrl || target.url).replace(/\/$/, "")) {
+              return { url: u, html: seedHtml, status: 200, wafBlocked: false };
+            }
+            const r = await fetchSafePublicText(u, url.hostname, 200000, 5000).catch(() => ({ ok: false }));
+            if (r && r.wafBlocked) return { url: u, html: "", status: r.status || 403, wafBlocked: true };
+            return r && r.ok && r.text ? { url: r.finalUrl || u, html: r.text, status: r.status || 200, wafBlocked: false } : null;
+          })
+        );
+        const validPages = fetchedPages.filter(Boolean);
+        const summary = summarizeSitemapAudit({
+          origin: target.origin,
+          discoveredTotal: allDiscovered.length,
+          pages: validPages,
+          robotsTxt,
+          robotsFetched,
+          targetMarket: market,
+          freeLimit: FREE_SITEMAP_AUDIT_LIMIT,
+        });
+        return jsonNoStore(summary, summary.ok ? 200 : 422);
+      } catch {
+        return jsonNoStore({ ok: false, code: "audit_timeout", message: "Timed out while running site-wide sitemap audit." }, 502);
       }
     }
 

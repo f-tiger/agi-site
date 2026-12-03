@@ -188,9 +188,9 @@ def selftest() -> None:
     real_recalls = json.load(open(RECALLS_PATH, encoding="utf-8")) if os.path.exists(RECALLS_PATH) else sample_recalls
     disk_q = json.load(open(QUEUE_PATH, encoding="utf-8"))
 
-    # Construct canonical 2026-12-02 Wave-2 baseline (10 built + 8 verified_ready + 2 rejected + 2 queued)
+    # Construct canonical 2026-12-02 Wave-3 baseline (10 built + 10 verified_ready + 3 rejected + 2 queued)
     # so selftest remains future-proof even after buysomething-bot promotes items on 2026-12-03+
-    wave2_ready_order = [
+    wave3_ready_order = [
         "ev-charging-power-cables",
         "nema-electrical-enclosures",
         "cleanroom-hepa-filtration",
@@ -199,11 +199,13 @@ def selftest() -> None:
         "industrial-heat-exchangers-chillers",
         "pneumatic-valves-air-prep",
         "optical-transceivers-fiber-cables",
+        "machine-vision-telecentric-optics",
+        "technical-ceramics-alumina-aln",
     ]
     sim_q = json.loads(json.dumps(disk_q))
     for it in sim_q.get("items", []):
         s = short_slug(str(it.get("slug") or ""))
-        if s in wave2_ready_order:
+        if s in wave3_ready_order:
             it["status"] = "verified_ready"
             it.pop("built_at", None)
             it.pop("promoted_by_auto_expand_at", None)
@@ -221,9 +223,9 @@ def selftest() -> None:
     assert "across 10 verticals" in llms_0 and "/tradetwin/robotics-motion-actuators" in llms_0
     assert cds.check_llms(llms_0) == [], f"llms.txt stale figure check failed on Day 0: {cds.check_llms(llms_0)}"
 
-    # Days 1..8 (2026-12-03 .. 2026-12-10): sequential promotion 10 -> 18 built
+    # Days 1..10 (2026-12-03 .. 2026-12-12): sequential promotion 10 -> 20 built
     seen_promoted: set[str] = set()
-    for step in range(1, 9):
+    for step in range(1, len(wave3_ready_order) + 1):
         sim_day = (dt.date(2026, 12, 2) + dt.timedelta(days=step)).isoformat()
         sim_q, pr_step = evaluate_promotion(sim_q, sim_day, known, real_biz, real_changes, real_ladder, real_recalls)
         assert pr_step is not None, f"expected promotion on {sim_day} (step {step})"
@@ -235,20 +237,20 @@ def selftest() -> None:
         assert f"across {10 + step} verticals" in llms_n
         assert f"/tradetwin/{pr_step['slug']}" in llms_n
         assert cds.check_llms(llms_n) == [], f"llms.txt stale figure check failed on {sim_day}"
-    assert seen_promoted == set(wave2_ready_order)
+    assert seen_promoted == set(wave3_ready_order)
 
-    # Day 9 (2026-12-11): queue drained -> idle; rejected & queued untouched
-    sim_q, pr_day9 = evaluate_promotion(sim_q, "2026-12-11", known, real_biz, real_changes, real_ladder, real_recalls)
-    assert pr_day9 is None, "Day 9 (2026-12-11) must exit cleanly with 0 promotions"
+    # Day 11 (2026-12-13): queue drained -> idle; rejected & queued untouched
+    sim_q, pr_day11 = evaluate_promotion(sim_q, "2026-12-13", known, real_biz, real_changes, real_ladder, real_recalls)
+    assert pr_day11 is None, "Day 11 (2026-12-13) must exit cleanly with 0 promotions"
     final_by_status: dict[str, list[str]] = {}
     for it in sim_q.get("items", []):
         final_by_status.setdefault(str(it.get("status")), []).append(short_slug(str(it.get("slug") or "")))
-    assert len(final_by_status.get("built", [])) == 18
+    assert len(final_by_status.get("built", [])) == 20
     assert final_by_status.get("verified_ready", []) == []
-    assert {"medical-lab-consumables", "precision-die-casting-heatsinks"} <= set(final_by_status.get("rejected", []))
-    assert {"machine-vision-telecentric-optics", "technical-ceramics-alumina-aln"} <= set(final_by_status.get("queued", []))
+    assert {"medical-lab-consumables", "precision-die-casting-heatsinks", "lithium-ion-ess-battery-packs"} <= set(final_by_status.get("rejected", []))
+    assert {"precision-spring-probes-test-sockets", "ultrasonic-welding-transducers-horns"} <= set(final_by_status.get("queued", []))
 
-    print("auto_expand_tradetwin selftest: OK (cadence, verified_ready, analytics, and 9-day 10->18 simulation verified)")
+    print("auto_expand_tradetwin selftest: OK (cadence, verified_ready, analytics, and 11-day 10->20 simulation verified)")
 
 
 def main(argv: list[str]) -> int:

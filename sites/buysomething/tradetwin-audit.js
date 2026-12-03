@@ -1709,4 +1709,103 @@ export function compileB2bLlmsPack(raw = {}, opts = {}) {
   };
 }
 
+export const FREE_SITEMAP_AUDIT_LIMIT = 3;
+
+export function summarizeSitemapAudit({
+  origin = "",
+  discoveredTotal = 0,
+  pages = [],
+  robotsTxt = "",
+  robotsFetched = false,
+  targetMarket = "US",
+  freeLimit = FREE_SITEMAP_AUDIT_LIMIT,
+} = {}) {
+  const list = Array.isArray(pages) ? pages.slice(0, Math.max(1, Math.min(10, Number(freeLimit) || FREE_SITEMAP_AUDIT_LIMIT))) : [];
+  if (!list.length) {
+    return {
+      ok: false,
+      code: "no_pages_audited",
+      error: "No crawlable HTTPS product pages could be audited on that domain.",
+    };
+  }
+
+  const gapMap = new Map();
+  const audited = list.map((p) => {
+    const rep = analyzeExporterPage({
+      html: String(p.html || ""),
+      robotsTxt,
+      robotsFetched,
+      finalUrl: String(p.url || origin),
+      status: Number(p.status || 200),
+      wafBlocked: Boolean(p.wafBlocked),
+      targetMarket,
+    });
+    const weakChecks = (rep.checks || []).filter((c) => c.status !== "pass");
+    for (const c of weakChecks) {
+      const key = String(c.id || c.title || "gap");
+      const prev = gapMap.get(key) || { id: c.id, title: c.title, affected_pages: 0, fix: c.fix || "" };
+      prev.affected_pages += 1;
+      gapMap.set(key, prev);
+    }
+    const topFix = weakChecks.length ? weakChecks[0].fix || weakChecks[0].title : "All 6 AI-sourcing gates passed.";
+    return {
+      url: String(p.url || ""),
+      score: Number(rep.overallScore || 0),
+      grade: rep.grade,
+      status: Number(p.status || 200),
+      waf_blocked: Boolean(p.wafBlocked),
+      checks_failed: weakChecks.length,
+      top_fix: topFix,
+    };
+  });
+
+  const scores = audited.map((a) => a.score);
+  const avgScore = Math.round(scores.reduce((s, n) => s + n, 0) / scores.length);
+  const minScore = Math.min(...scores);
+  const maxScore = Math.max(...scores);
+  const grade = avgScore >= 85 ? "A" : avgScore >= 70 ? "B" : avgScore >= 55 ? "C" : "D";
+  const lowest = audited.reduce((best, cur) => (cur.score < best.score ? cur : best), audited[0]);
+  const siteWideTopGaps = [...gapMap.values()]
+    .sort((a, b) => b.affected_pages - a.affected_pages || a.id.localeCompare(b.id))
+    .slice(0, 3);
+
+  const totalDiscovered = Math.max(Number(discoveredTotal) || 0, audited.length);
+  const truncatedCount = Math.max(0, totalDiscovered - audited.length);
+
+  return {
+    ok: true,
+    origin: String(origin || ""),
+    target_market: targetMarket,
+    pages_audited: audited.length,
+    discovered_total: totalDiscovered,
+    free_audit_limit: freeLimit,
+    truncated_count: truncatedCount,
+    avg_score: avgScore,
+    min_score: minScore,
+    max_score: maxScore,
+    grade,
+    lowest_scoring_page: {
+      url: lowest.url,
+      score: lowest.score,
+      grade: lowest.grade,
+      top_fix: lowest.top_fix,
+    },
+    site_wide_top_gaps: siteWideTopGaps,
+    pages: audited,
+    ...(truncatedCount > 0
+      ? {
+          upgrade: {
+            pass_name: "TradeTwin 50-SKU Batch Compiler Pass",
+            price: "39 USDT",
+            payment_rail: "BNB Smart Chain (BEP-20 USDT, Chain ID 56, one-time, $0 recurring)",
+            checkout_url: "https://source.agiscorecard.com/tradetwin#batch",
+            note: `Free site-wide preview audited ${audited.length} of ${totalDiscovered} discovered URLs. Unlock up to 50 SKUs per batch (multi-SKU /llms.txt + ItemList JSON-LD + Commercial Receipt) at https://source.agiscorecard.com/tradetwin#batch.`,
+          },
+        }
+      : {}),
+    hts_disclaimer: NON_BINDING_HTS_DISCLAIMER,
+  };
+}
+
+
 

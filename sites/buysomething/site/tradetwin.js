@@ -998,6 +998,97 @@
       });
     }
 
+    var sitemapAuditBtn = $("ttSitemapAuditBtn");
+    if (sitemapAuditBtn) {
+      sitemapAuditBtn.addEventListener("click", function () {
+        var urlVal = $("ttScanUrl") ? $("ttScanUrl").value.trim() : "";
+        var marketVal = $("ttScanMarket") ? $("ttScanMarket").value : "US";
+        var errEl = $("ttScanError");
+        var boxEl = $("ttSitemapAuditResult");
+        if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+        if (!urlVal) {
+          if (errEl) {
+            errEl.textContent = isZh
+              ? "请先在上方输入公开 HTTPS 独立站首页或 /sitemap.xml 网址，再运行整站 3 页体检。"
+              : "Enter a public HTTPS factory domain or /sitemap.xml URL above first.";
+            errEl.hidden = false;
+          }
+          return;
+        }
+        var origLabel = sitemapAuditBtn.textContent;
+        sitemapAuditBtn.disabled = true;
+        sitemapAuditBtn.textContent = isZh ? "正在扫描 Sitemap（最多 3 页）…" : "Auditing Sitemap (up to 3 pages)…";
+        fetch("/api/tradetwin/sitemap-audit", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ url: urlVal, market: marketVal }),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data || !res.data.ok) {
+              if (errEl) {
+                errEl.textContent = (res.data && (res.data.message || res.data.error)) || (isZh ? "整站体检失败，请尝试单页诊断或粘贴 HTML 源码。" : "Site-wide sitemap audit failed. Try single-page audit or paste HTML.");
+                errEl.hidden = false;
+              }
+              return;
+            }
+            var d = res.data;
+            emitBusiness("tradetwin_sitemap_audit_own");
+            if (!boxEl) return;
+            var rowsHtml = (d.pages || []).map(function (p) {
+              var badge = p.score >= 85 ? "pass" : p.score >= 55 ? "warn" : "fail";
+              return (
+                "<tr>" +
+                "<td class=\"tt-sm-url\">" + esc(p.url) + "</td>" +
+                "<td><span class=\"tt-sm-score " + badge + "\">" + esc(String(p.score)) + "/100 (" + esc(p.grade) + ")</span></td>" +
+                "<td>" + esc(p.top_fix) + "</td>" +
+                "</tr>"
+              );
+            }).join("");
+            var gapsHtml = (d.site_wide_top_gaps || []).map(function (g) {
+              return "<li><strong>" + esc(g.title) + "</strong> (" + esc(String(g.affected_pages)) + "/" + esc(String(d.pages_audited)) + " " + (isZh ? "页缺失" : "pages affected") + "): " + esc(g.fix) + "</li>";
+            }).join("");
+            var upgradeNote = d.truncated_count > 0
+              ? "<p class=\"tt-sm-upgrade\">" + (isZh
+                  ? "共发现 " + esc(String(d.discovered_total)) + " 个产品页，免费预览已体检前 " + esc(String(d.pages_audited)) + " 页（剩余 " + esc(String(d.truncated_count)) + " 页可通过第三步 39 USDT 50-SKU 通行证一键批量编译）。"
+                  : "Discovered " + esc(String(d.discovered_total)) + " URLs; free preview audited " + esc(String(d.pages_audited)) + " pages (" + esc(String(d.truncated_count)) + " remaining — compile up to 50 SKUs in Step 3 with the 39 USDT Batch Pass).") + "</p>"
+              : "";
+            boxEl.innerHTML =
+              "<div class=\"tt-sm-head\">" +
+                "<div>" +
+                  "<p class=\"tt-step-tag\" style=\"margin-bottom:4px\">" + (isZh ? "整站 Sitemap 多页体检预览" : "Site-Wide Sitemap Readiness Preview") + "</p>" +
+                  "<h3>" + (isZh ? "整站平均就绪分：" : "Site-Wide Average Score: ") + esc(String(d.avg_score)) + "/100 (" + esc(d.grade) + ") · " + esc(String(d.pages_audited)) + " " + (isZh ? "页已测" : "pages audited") + "</h3>" +
+                "</div>" +
+                "<a href=\"#batch\" id=\"ttSitemapJumpBatchBtn\" class=\"tt-btn tt-btn-primary tt-btn-sm\">" + (isZh ? "去第三步一键批量修复 &darr;" : "Fix Discovered SKUs in Step 3 &darr;") + "</a>" +
+              "</div>" +
+              "<div class=\"tt-table-wrap\"><table class=\"tt-sm-table\"><thead><tr>" +
+                "<th>" + (isZh ? "已检产品页 URL" : "Audited Page URL") + "</th>" +
+                "<th>" + (isZh ? "就绪分" : "Score") + "</th>" +
+                "<th>" + (isZh ? "首要阻塞修复项" : "Top Blocking Fix") + "</th>" +
+              "</tr></thead><tbody>" + rowsHtml + "</tbody></table></div>" +
+              (gapsHtml ? "<ul class=\"tt-sm-gaps\">" + gapsHtml + "</ul>" : "") +
+              upgradeNote;
+            boxEl.hidden = false;
+            var jumpBtn = $("ttSitemapJumpBatchBtn");
+            if (jumpBtn) {
+              jumpBtn.addEventListener("click", function () {
+                if ($("ttCrawlUrl")) $("ttCrawlUrl").value = d.origin || urlVal;
+              });
+            }
+          })
+          .catch(function () {
+            if (errEl) {
+              errEl.textContent = isZh ? "网络请求超时，请稍后重试或粘贴 HTML 源码。" : "Network error running sitemap audit. Try again or paste HTML.";
+              errEl.hidden = false;
+            }
+          })
+          .finally(function () {
+            sitemapAuditBtn.disabled = false;
+            sitemapAuditBtn.textContent = origLabel;
+          });
+      });
+    }
+
     // Spec presets
     var presetBtns = document.querySelectorAll("[data-spec-preset]");
     for (var i = 0; i < presetBtns.length; i++) {
@@ -1728,12 +1819,35 @@
                 passWrap.appendChild(linkEl);
               }
             }
+            if (!hasCard) {
+              var fiatWrap = $("ttFiatDemandWrap");
+              if (fiatWrap) fiatWrap.hidden = false;
+            }
           } else {
             if (statusText) statusText.textContent = I18N.checkoutClosedLabel;
             if (passNote) passNote.textContent = I18N.passNoteClosed;
           }
         })
         .catch(function () {});
+    }
+
+    var fiatDemandBtn = $("ttFiatDemandBtn");
+    var fiatDemandLogged = false;
+    if (fiatDemandBtn) {
+      fiatDemandBtn.addEventListener("click", function () {
+        if (!fiatDemandLogged) {
+          fiatDemandLogged = true;
+          emitBusiness("tradetwin_fiat_demand");
+        }
+        var notice = $("ttFiatDemandNotice");
+        if (notice) {
+          notice.textContent = isZh
+            ? "已记录 1 次信用卡/对公转账需求信号（0 扣费、0 个人信息留存）。当前仅 BEP-20 39 USDT 链上自助发码已开通，我们正依据真实需求计数决定法币通道上线优先级。"
+            : "Card / corporate wire demand logged (no card charged, 0 PII stored). Only BEP-20 39 USDT instant checkout is live today; real demand counts prioritize fiat rail onboarding.";
+          notice.hidden = false;
+        }
+        fiatDemandBtn.disabled = true;
+      });
     }
 
     // Playbook schema copy buttons (if mounted on /tradetwin/<vertical>)
