@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-01",
+ "fetched": "2026-12-03",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -78,102 +78,66 @@
    "fetched": "2026-11-28"
   },
   "luftentfeuchter": {
-   "rising": [
-    {
-     "q": "ukraine krim brücke",
-     "v": 66850
-    },
-    {
-     "q": "mogelpackung",
-     "v": 58650
-    },
-    {
-     "q": "amazon verliert 40 satelliten",
-     "v": 58200
-    },
-    {
-     "q": "christian lell privatinsolvenz",
-     "v": 50900
-    },
-    {
-     "q": "rentennachzahlung",
-     "v": 41350
-    },
-    {
-     "q": "avreno",
-     "v": 38300
-    },
-    {
-     "q": "biermösl blosn gestorben",
-     "v": 36350
-    },
-    {
-     "q": "luftentfeuchter kissen auto",
-     "v": 33700
-    },
-    {
-     "q": "luftentfeuchter fürs auto",
-     "v": 33250
-    },
-    {
-     "q": "absodry luftentfeuchter",
-     "v": 30250
-    }
+   "auto": [
+    "luftentfeuchter",
+    "luftentfeuchter auto",
+    "luftentfeuchter test",
+    "luftentfeuchter keller",
+    "luftentfeuchter wohnung",
+    "luftentfeuchter elektrisch",
+    "luftentfeuchter granulat",
+    "luftentfeuchter ohne strom",
+    "luftentfeuchter badezimmer",
+    "luftentfeuchter schlafzimmer"
    ],
-   "source": "related-queries",
-   "fetched": "2026-11-24",
-   "polluted": true,
-   "last_attempt_at": "2026-11-24T15:06:47.371637+00:00",
-   "last_attempt_status": "ok"
+   "new_vocabulary": [
+    "luftentfeuchter auto",
+    "luftentfeuchter test",
+    "luftentfeuchter keller",
+    "luftentfeuchter wohnung",
+    "luftentfeuchter elektrisch",
+    "luftentfeuchter granulat",
+    "luftentfeuchter ohne strom",
+    "luftentfeuchter badezimmer",
+    "luftentfeuchter schlafzimmer"
+   ],
+   "rising": [],
+   "source": "autocomplete-vocabulary",
+   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
+   "last_attempt_at": "2026-12-03T04:09:10.349266+00:00",
+   "last_attempt_status": "failed",
+   "fetched": "2026-12-03"
   },
   "heizlüfter": {
-   "rising": [
-    {
-     "q": "akku heizlüfter auto",
-     "v": 171250
-    },
-    {
-     "q": "auto heizlüfter mit akku",
-     "v": 113100
-    },
-    {
-     "q": "makita heizlüfter",
-     "v": 88050
-    },
-    {
-     "q": "makita akku heizlüfter",
-     "v": 59550
-    },
-    {
-     "q": "9kw heizlüfter",
-     "v": 59400
-    },
-    {
-     "q": "steckdosen heizlüfter",
-     "v": 58200
-    },
-    {
-     "q": "heizlüfter 12v auto",
-     "v": 56750
-    },
-    {
-     "q": "heizlüfter 12 volt",
-     "v": 56550
-    },
-    {
-     "q": "heizlüfter garage",
-     "v": 53350
-    },
-    {
-     "q": "keramik heizlüfter test",
-     "v": 50350
-    }
+   "auto": [
+    "heizlüfter",
+    "heizlüfter test",
+    "heizlüfter bad",
+    "heizlüfter mit akku",
+    "heizlüfter test stiftung warentest",
+    "heizlüfter media markt",
+    "heizlüfter testsieger",
+    "heizlüfter lidl",
+    "heizlüfter obi",
+    "heizlüfter camping"
    ],
-   "source": "related-queries",
-   "fetched": "2026-11-25",
-   "polluted": false,
-   "last_attempt_at": "2026-11-25T14:47:09.859762+00:00",
-   "last_attempt_status": "ok"
+   "new_vocabulary": [
+    "heizlüfter test",
+    "heizlüfter bad",
+    "heizlüfter mit akku",
+    "heizlüfter test stiftung warentest",
+    "heizlüfter media markt",
+    "heizlüfter testsieger",
+    "heizlüfter lidl",
+    "heizlüfter obi",
+    "heizlüfter camping"
+   ],
+   "rising": [],
+   "source": "autocomplete-vocabulary",
+   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
+   "last_attempt_at": "2026-12-03T04:12:10.446338+00:00",
+   "last_attempt_status": "failed",
+   "fetched": "2026-12-03"
   },
   "kaffeevollautomat": {
    "auto": [
