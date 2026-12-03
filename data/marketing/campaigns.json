@@ -704,6 +704,45 @@
       "status": "approved_entry",
       "reviewed_at": "2026-12-03",
       "campaign_tracking_ready": true
+    },
+    {
+      "id": "skillshield-audit-en",
+      "site": "agi",
+      "language": "en",
+      "url": "https://agiscorecard.com/skillshield",
+      "goal": "own_task_complete",
+      "requires_checkout": false,
+      "draft": "Before running npx skills add or claude plugin install, check any public GitHub agent skill/MCP repo or local mcp.json, Codex config.toml, YAML, and SKILL.md across 6 static gates for unpinned commands, Trojan Unicode, leaked API keys, and AGPL/CC-BY-NC license traps (or connect our 4-tool keyless MCP: `claude mcp add --transport http skillshield https://agiscorecard.com/api/skillshield/mcp`).",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-12-03",
+      "campaign_tracking_ready": true
+    },
+    {
+      "id": "skillshield-audit-zh",
+      "site": "agi",
+      "language": "zh",
+      "url": "https://agiscorecard.com/zh/skillshield",
+      "goal": "own_task_complete",
+      "requires_checkout": false,
+      "draft": "在执行 npx skills add 或向客户交付 AI 编码仓库前，2秒排查公开 GitHub 技能仓或本机 mcp.json、Codex config.toml、YAML 与 SKILL.md 中的未锁版本管道、隐形 Unicode 提示词注入、明文密钥泄露与 AGPL/CC-BY-NC 商用传染协议（本地文件100%浏览器内存运行，支持一行接入免密钥 MCP：`claude mcp add --transport http skillshield https://agiscorecard.com/api/skillshield/mcp`）。",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-12-03",
+      "campaign_tracking_ready": true
+    },
+    {
+      "id": "skillshield-bom-pass",
+      "site": "agi",
+      "language": "en",
+      "url": "https://agiscorecard.com/skillshield",
+      "goal": "paid_bom_pass",
+      "requires_checkout": true,
+      "draft": "Agency and engineering repo handover upgrade: test 1-3 local config/SKILL.md files or public GitHub repos free first, then unlock the 29.00 USDT (BEP-20) one-time pass (no recurring fee, zero file upload) to compile up to 50 workspace files in browser memory into an OWASP LLM Top 10 AI-BOM report, drop-in Node 20+ CI gate, and printable Commercial Receipt / Technical Service Voucher.",
+      "channel": "owned",
+      "status": "approved_entry",
+      "reviewed_at": "2026-12-03",
+      "campaign_tracking_ready": true
     }
   ]
 }

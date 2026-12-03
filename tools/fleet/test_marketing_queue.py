@@ -127,4 +127,27 @@ class MarketingQueueTests(unittest.TestCase):
    script="import {campaignFields} from './tools/fleet-analytics/campaign.mjs'; console.log(JSON.stringify(campaignFields(new URL(process.argv[1]).search)));"
    parsed=json.loads(subprocess.check_output(['node','--input-type=module','-e',script,by_id_live[cid]['url']],cwd=root,text=True))
    self.assertEqual(parsed,{'campaign_source':'owned','campaign_medium':'owned','campaign_name':cid})
+ def test_skillshield_entries_isolate_checkout_and_retain_campaign_fields(self):
+  root=pathlib.Path(__file__).resolve().parents[2]
+  catalog=json.loads((root/'data/marketing/campaigns.json').read_text())
+  ss_ids=['skillshield-audit-en','skillshield-audit-zh','skillshield-bom-pass']
+  ss_entries=[c for c in catalog['campaigns'] if c['id'].startswith('skillshield-')]
+  self.assertEqual([c['id'] for c in ss_entries],ss_ids)
+  for c in ss_entries:
+   self.assertEqual(dt.date.fromisoformat(c['reviewed_at']).isoformat(),'2026-12-03')
+   self.assertNotIn('—',c['draft'])
+  ss_day='2026-12-03'
+  bpj_only={'ok':True,'selling':True,'mode':'live'}
+  by_id={r['id']:r for r in compile_plan(catalog,bpj_only,ss_day)['campaigns']}
+  self.assertEqual(by_id['skillshield-audit-en']['state'],'draft_ready')
+  self.assertEqual(by_id['skillshield-audit-zh']['state'],'draft_ready')
+  self.assertEqual(by_id['skillshield-bom-pass']['state'],'blocked')
+  self.assertEqual(by_id['skillshield-bom-pass']['blockers'],['live_checkout_not_ready'])
+  agi_live={'ok':True,'selling':True,'mode':'live','sites':{'agi':{'ok':True,'selling':True,'mode':'live'}}}
+  by_id_live={r['id']:r for r in compile_plan(catalog,agi_live,ss_day)['campaigns']}
+  self.assertEqual(by_id_live['skillshield-bom-pass']['state'],'draft_ready')
+  for cid in ss_ids:
+   script="import {campaignFields} from './tools/fleet-analytics/campaign.mjs'; console.log(JSON.stringify(campaignFields(new URL(process.argv[1]).search)));"
+   parsed=json.loads(subprocess.check_output(['node','--input-type=module','-e',script,by_id_live[cid]['url']],cwd=root,text=True))
+   self.assertEqual(parsed,{'campaign_source':'owned','campaign_medium':'owned','campaign_name':cid})
 if __name__=='__main__':unittest.main()

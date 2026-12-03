@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.f-tiger/agent-skill-audit",
+  "title": "SkillShield · AI Agent Skill & MCP Supply-Chain Auditor",
+  "description": "Static 6-gate supply-chain, Trojan-Unicode & AGPL check for GitHub SKILL.md and MCP configs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agiscorecard.com/skillshield",
+  "repository": {
+    "url": "https://github.com/f-tiger/agi-site",
+    "source": "github",
+    "subfolder": "sites/agiscorecard"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agiscorecard.com/api/skillshield/mcp"
+    }
+  ]
+}

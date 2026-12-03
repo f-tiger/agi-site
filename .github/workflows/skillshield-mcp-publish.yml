@@ -1,0 +1,106 @@
+name: Publish SkillShield MCP server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sites/agiscorecard/skillshield-server.json', '.github/workflows/skillshield-mcp-publish.yml']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sites/agiscorecard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Sanity — manifest points at live endpoint and <=100 char description
+        run: |
+          python3 - <<'PY'
+          import json
+          m = json.load(open('skillshield-server.json'))
+          assert m['name'] == 'io.github.f-tiger/agent-skill-audit', m['name']
+          assert m['remotes'][0]['url'] == 'https://agiscorecard.com/api/skillshield/mcp'
+          assert len(m['description']) <= 100, f"description {len(m['description'])} chars > 100"
+          print('manifest ok:', m['name'], m['version'], '| description', len(m['description']), 'chars')
+          PY
+          node --test tools/skillshield/test.mjs
+
+      - name: Install pinned mcp-publisher with SHA-256 digest
+        run: |
+          curl -4 -fLsS --retry 3 --connect-timeout 10 --max-time 90 \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz \
+            -o mcp-publisher.tar.gz
+          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+          rm -f mcp-publisher.tar.gz
+          ./mcp-publisher --version
+
+      - name: Verify live production MCP version & repo-matched tool contract BEFORE Registry publish
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('skillshield-server.json'))['version'])")
+          WANT_TOOLS=$(node --input-type=module -e "import { SKILLSHIELD_MCP_TOOLS } from './tools/skillshield/server.mjs'; console.log(SKILLSHIELD_MCP_TOOLS.map(t => t.name).sort().join(','));")
+          UA='agi-site-deploy-selfcheck (+ci; excluded from MCP observability)'
+          ok=0
+          for try in $(seq 1 90); do
+            GOT=$(curl -s -X POST -A "$UA" -H 'DNT: 1' -H 'X-Probe: 1' -H 'content-type: application/json' \
+              "https://agiscorecard.com/api/skillshield/mcp?ci=1" \
+              --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['serverInfo']['version'])" 2>/dev/null || echo "")
+            if [ "$GOT" = "$WANT" ]; then
+              GOT_TOOLS=$(curl -s -X POST -A "$UA" -H 'DNT: 1' -H 'X-Probe: 1' -H 'content-type: application/json' \
+                "https://agiscorecard.com/api/skillshield/mcp?ci=1" \
+                --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+                | python3 -c "import json,sys; print(','.join(sorted(t['name'] for t in json.load(sys.stdin)['result']['tools'])))" 2>/dev/null || echo "")
+              USAGE_OK=$(curl -s -A "$UA" -H 'DNT: 1' -H 'X-Probe: 1' "https://agiscorecard.com/api/skillshield/mcp-usage?ci=1" \
+                | python3 -c "import json,sys; print('1' if json.load(sys.stdin).get('ok') is True else '0')" 2>/dev/null || echo "0")
+              if [ "$GOT_TOOLS" = "$WANT_TOOLS" ] && [ "$USAGE_OK" = "1" ]; then
+                echo "Live SkillShield MCP $GOT ($GOT_TOOLS + /api/skillshield/mcp-usage) verified."
+                ok=1
+                break
+              fi
+            fi
+            echo "Waiting for live SkillShield MCP $WANT convergence (got='$GOT', attempt $try/90)..."
+            sleep 6
+          done
+          [ "$ok" = "1" ] || { echo "::error::Live SkillShield MCP did not converge to $WANT within 540s before Registry publish"; exit 1; }
+
+      - name: Check if target version is already active in Official MCP Registry
+        id: reg_check
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('skillshield-server.json'))['version'])")
+          ALREADY=$(curl -s "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fagent-skill-audit/versions/latest" \
+            | python3 -c "import json,sys; j=json.load(sys.stdin); srv=j.get('server',{}); meta=j.get('_meta',{}).get('io.modelcontextprotocol.registry/official',{}); print('1' if srv.get('version') == '$WANT' and meta.get('status') == 'active' and meta.get('isLatest') is True else '0')" 2>/dev/null || echo 0)
+          echo "already_active=$ALREADY" >> "$GITHUB_OUTPUT"
+
+      - name: Login via GitHub OIDC and publish skillshield-server.json
+        if: steps.reg_check.outputs.already_active != '1'
+        run: |
+          cp skillshield-server.json server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish || echo "::warning::mcp-publisher returned non-zero (checking Registry versions/latest)"
+          rm -f server.json
+
+      - name: Verify Official MCP Registry versions/latest matches skillshield-server.json
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('skillshield-server.json'))['version'])")
+          ok=0
+          for try in $(seq 1 20); do
+            GOT=$(curl -s "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fagent-skill-audit/versions/latest" \
+              | python3 -c "import json,sys; j=json.load(sys.stdin); print(j.get('server',{}).get('version',''))" 2>/dev/null || echo "")
+            if [ "$GOT" = "$WANT" ]; then
+              echo "Official MCP Registry confirmed io.github.f-tiger/agent-skill-audit@$GOT"
+              ok=1
+              break
+            fi
+            sleep 3
+          done
+          [ "$ok" = "1" ] || { echo "::error::Registry did not reflect io.github.f-tiger/agent-skill-audit@$WANT"; exit 1; }

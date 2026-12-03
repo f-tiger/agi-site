@@ -2,6 +2,13 @@
   "note": "Real, dated site changes only — the changelog generator refuses invented entries. Newest first. Maintained by the daily run; every entry must correspond to a shipped commit.",
   "entries": [
     {
+      "date": "2026-12-03",
+      "title": "SkillShield: static supply-chain, Trojan-Unicode & license check for AI agent skills and MCP configs",
+      "title_zh": "上线智盾 SkillShield：AI Agent 技能 (SKILL.md) 与 MCP 配置静态供应链体检台",
+      "url": "/skillshield",
+      "note": "Bilingual workbench (/skillshield and /zh/skillshield) plus keyless 4-tool HTTP MCP server (io.github.f-tiger/agent-skill-audit v1.0.0 at /api/skillshield/mcp, 28-day aggregate usage at /api/skillshield/mcp-usage). Audits public GitHub skill/MCP repositories and local mcp.json, Codex config.toml, YAML and SKILL.md manifests across 6 deterministic gates without uploading local files. Static manifest check only; existing AGI verdicts and dates are unchanged."
+    },
+    {
       "date": "2026-10-03",
       "title": "Choose an action plan from dropdowns, with an instant preview",
       "title_zh": "行动规划器改为联动下拉选择，即时生成计划，无需手写",

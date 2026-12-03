@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SkillShield: AI Agent Skill (SKILL.md) & MCP Supply-Chain Auditor | AGI Scorecard</title>
+<meta name="description" content="Audit public GitHub agent skills/MCP repos or local mcp.json, Codex config.toml, YAML, and SKILL.md files in 2 seconds for unpinned npx/curl pipes, Trojan Unicode prompt injection, leaked keys, and AGPL/CC-BY-NC license traps. Local files stay 100% in browser memory.">
+<link rel="canonical" href="https://agiscorecard.com/skillshield">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/skillshield">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/skillshield">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/skillshield">
+<link rel="alternate" type="text/markdown" href="https://agiscorecard.com/skillshield.md">
+<meta property="og:title" content="SkillShield: AI Agent Skill (SKILL.md) & MCP Supply-Chain Auditor | AGI Scorecard">
+<meta property="og:description" content="Audit public GitHub agent skills/MCP repos or local mcp.json, Codex config.toml, YAML, and SKILL.md files in 2 seconds for unpinned npx/curl pipes, Trojan Unicode prompt injection, leaked keys, and AGPL/CC-BY-NC license traps. Local files stay 100% in browser memory.">
+<meta property="og:url" content="https://agiscorecard.com/skillshield">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://agiscorecard.com/og-image.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/skillshield-assets/skillshield.css?v=20261203v1">
+<script type="module" src="/skillshield-assets/app.mjs?v=20261203v1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillShield: AI Agent Skill & MCP Supply-Chain Auditor","url":"https://agiscorecard.com/skillshield","dateModified":"2026-12-03","description":"Audit public GitHub agent skills/MCP repos or local mcp.json, Codex config.toml, YAML, and SKILL.md files in 2 seconds for unpinned npx/curl pipes, Trojan Unicode prompt injection, leaked keys, and AGPL/CC-BY-NC license traps. Local files stay 100% in browser memory.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"featureList":["Read-only public GitHub SKILL.md and MCP repository manifest audit","100% in-browser local inspection for mcp.json, Codex config.toml, Continue YAML, and SKILL.md","Trojan Source bidirectional & Unicode Tag prompt-injection scanner","Commercial SaaS/client handover license classifier (AGPL-3.0, CC-BY-NC, SSPL, MIT, Apache-2.0)","Keyless Streamable-HTTP MCP server (io.github.f-tiger/agent-skill-audit v1.0.0)"],"isPartOf":{"@type":"WebPage","url":"https://agiscorecard.com/ai-tools"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does SkillShield differ from Perplexity Bumblebee (v0.1)?","acceptedAnswer":{"@type":"Answer","text":"Perplexity Bumblebee (Apache-2.0, Go 1.25 CLI) inventories local lockfiles and JSON MCP host configs on macOS/Linux endpoints, and documents in its README that Codex config.toml, Continue YAML, and loose SKILL.md files are out of v0.1 scope. SkillShield runs in your browser or over keyless HTTP MCP without installing Go, parses Codex config.toml, Continue YAML, and loose SKILL.md / CLAUDE.md files, and scans for Trojan Unicode, hidden HTML-comment prompt overrides, unpinned npx/curl pipes, and AGPL/CC-BY-NC commercial license traps."}},{"@type":"Question","name":"Are my local mcp.json, .claude.json, or SKILL.md files uploaded to your server?","acceptedAnswer":{"@type":"Answer","text":"No. Local drag-and-drop and pasted files are parsed 100% inside browser memory using our shared zero-dependency ESM engine (/skillshield-assets/core.mjs). Detected API keys are masked locally (for example sk-ant-•••[REDACTED]) and never transmitted. Only public GitHub owner/repo scans call /api/skillshield/gh-scan to read public repository manifests."}},{"@type":"Question","name":"Does a 90+/100 score certify that an MCP server or skill is safe to execute?","acceptedAnswer":{"@type":"Answer","text":"No. SkillShield performs deterministic static inspection of manifests, lockfiles, license metadata, and instruction text. It does not execute code, decompile binaries, or replace runtime sandboxing, network firewalls, or a formal security audit."}},{"@type":"Question","name":"What is free forever vs. included in the 29.00 USDT One-Time Pass?","acceptedAnswer":{"@type":"Answer","text":"Public GitHub repository scans (?gh=owner/repo), 1-3 file local browser audits, hardened single-config exports (.mcp.json and .claude/settings.json), and the 4-tool keyless MCP server (https://agiscorecard.com/api/skillshield/mcp) are free without registration. The optional 29.00 USDT (BNB Smart Chain BEP-20) one-time pass unlocks 50-file full-repo batch compilation in browser memory, an OWASP LLM Top 10 AI-BOM Markdown report with SHA-256 digests, a zero-dependency Node 20+ CI gate script + GitHub Actions workflow, and a printable browser-memory Commercial Receipt / Technical Service Voucher."}},{"@type":"Question","name":"Can Claude Code, Cursor, or Codex call SkillShield directly via MCP before installing a skill?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect the keyless Streamable-HTTP MCP server at https://agiscorecard.com/api/skillshield/mcp (registered as io.github.f-tiger/agent-skill-audit v1.0.0) and invoke audit_github_skill_repo or audit_agent_config_manifest before running npx skills add or claude mcp add."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The AGI Scorecard","item":"https://agiscorecard.com/"},{"@type":"ListItem","position":2,"name":"AI Tools","item":"https://agiscorecard.com/ai-tools"},{"@type":"ListItem","position":3,"name":"Audit AI Agent Skills, MCP Configs & Repo Manifests Before They Touch Your Keys","item":"https://agiscorecard.com/skillshield"}]}</script>
+</head>
+<body class="ss-body">
+<header class="agi-header"><a href="/">AGI Scorecard</a></header>
+<a class="ss-skip" href="#main">Skip to main content</a>
+<main id="main" class="ss-wrap">
+  <section class="ss-hero">
+    <div class="updated">Last updated: December 3, 2026 · No signup · Zero local file upload · Keyless HTTP MCP</div>
+    <h1>Audit AI Agent Skills, MCP Configs & Repo Manifests Before They Touch Your Keys</h1>
+    <div class="capsule">Before running npx skills add, claude plugin install, or handing an AI-coded repository to a client, check any public GitHub skill/MCP repo or local workspace config across 6 deterministic static gates: version pinning, Trojan Unicode & hidden prompt overrides, secret & host-mount hygiene, Codex TOML / YAML / SKILL.md schema & AGPL/CC-BY-NC license safety, network binds, and hardened policy output. Local files stay 100% in browser memory; static manifest check only, never runtime safety certification.</div>
+    <div class="ss-proof-strip">
+      <div class="ss-proof-item">
+        <strong>Beyond Bumblebee v0.1 CLI</strong>
+        <span>Zero Go install; parses Codex config.toml, YAML & loose SKILL.md</span>
+      </div>
+      <div class="ss-proof-item">
+        <strong>6 Deterministic 100-Pt Gates</strong>
+        <span>Pinning · Trojan Unicode · Secret Masks · License · Binds · Policy</span>
+      </div>
+      <div class="ss-proof-item">
+        <strong>Web + Keyless HTTP MCP</strong>
+        <span><code>https://agiscorecard.com/api/skillshield/mcp</code></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-workbench" aria-label="SkillShield Interactive Audit Workbench">
+    <div class="ss-panel">
+      <div class="ss-tabs" role="tablist">
+        <button type="button" class="ss-tab" id="ssTabRepo" role="tab" aria-selected="true" aria-controls="ssPaneRepo">1. Audit Public GitHub Repo</button>
+        <button type="button" class="ss-tab" id="ssTabLocal" role="tab" aria-selected="false" aria-controls="ssPaneLocal">2. Local Config / SKILL.md (0 Upload)</button>
+      </div>
+
+      <div id="ssPaneRepo" role="tabpanel" aria-labelledby="ssTabRepo">
+        <form id="ssRepoForm">
+          <label class="ss-field-label" for="ssRepoInput">GitHub owner/repo or URL (read-only manifest check without git clone)</label>
+          <div class="ss-input-row">
+            <input id="ssRepoInput" class="ss-input" type="text" placeholder="perplexityai/bumblebee" autocomplete="off" spellcheck="false">
+            <button id="ssRepoSubmit" class="ss-btn ss-btn-primary" type="submit">Audit Repo →</button>
+          </div>
+        </form>
+        <div class="ss-chip-row" aria-label="Trending late-2026 GitHub repositories">
+          <button type="button" class="ss-chip" data-ss-repo-chip="perplexityai/bumblebee">perplexityai/bumblebee</button>
+          <button type="button" class="ss-chip" data-ss-repo-chip="heydamir/unslop">heydamir/unslop</button>
+          <button type="button" class="ss-chip" data-ss-repo-chip="kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</button>
+          <button type="button" class="ss-chip" data-ss-repo-chip="backnotprop/plannotator">backnotprop/plannotator</button>
+        </div>
+        <p class="ss-privacy-note">Privacy: ?gh= share parameters are stripped via history.replaceState on load and never sent to GA4.</p>
+      </div>
+
+      <div id="ssPaneLocal" role="tabpanel" aria-labelledby="ssTabLocal" hidden>
+        <div id="ssDropzone" class="ss-dropzone">
+          <label class="ss-field-label" for="ssFileInput">Drop or select local files (1-3 free; up to 50 with Pass)</label>
+          <input id="ssFileInput" type="file" multiple accept=".json,.toml,.yaml,.yml,.md,.txt,.cursorrules,.windsurfrules,.gitmodules">
+          <p class="ss-privacy-note">Supports .mcp.json, .claude.json, Codex config.toml, SKILL.md, CLAUDE.md, skills-lock.json, package.json. 100% browser memory.</p>
+        </div>
+        <label class="ss-field-label" for="ssPasteFilename">Or paste single file content (masked locally)</label>
+        <input id="ssPasteFilename" class="ss-input" type="text" value=".mcp.json" style="margin-bottom:8px" aria-label="Filename">
+        <textarea id="ssPasteContent" class="ss-textarea" rows="5" placeholder="{&quot;mcpServers&quot;: { ... }}"></textarea>
+        <div class="ss-action-bar">
+          <button type="button" id="ssRunPasteBtn" class="ss-btn ss-btn-primary">Run Local Check</button>
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--ss-line);margin:18px 0">
+      <div>
+        <span class="ss-field-label">Try deterministic synthetic fixtures (labeled demo, separated in telemetry)</span>
+        <div class="ss-chip-row">
+          <button type="button" class="ss-chip" data-ss-demo="poisoned_mcp_skill">Poisoned MCP + Trojan Unicode</button>
+          <button type="button" class="ss-chip" data-ss-demo="vibecoded_agency_repo">Agency Repo: Unpinned + AGPL</button>
+          <button type="button" class="ss-chip" data-ss-demo="hardened_enterprise">Hardened Enterprise Baseline</button>
+        </div>
+      </div>
+      <p id="ssStatusMsg" class="ss-status-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="ss-panel">
+      <div class="ss-score-header">
+        <div>
+          <strong id="ssResultTarget" style="display:block;font-size:1.02rem">Audit Scorecard</strong>
+          <span id="ssLicenseSummary" style="font-size:0.82rem;color:var(--ss-ink-muted)"></span>
+        </div>
+        <div>
+          <span id="ssPassStateBadge" class="ss-chip" hidden style="margin-right:6px;background:var(--ss-ok-bg);color:var(--ss-ok)"></span>
+          <span id="ssScoreBadge" class="ss-score-badge" data-grade="D">--/100</span>
+        </div>
+      </div>
+
+      <p id="ssTruncBanner" class="ss-capsule" hidden></p>
+
+      <h2 style="font-size:1rem;margin:0 0 8px">6-Gate Deterministic Breakdown</h2>
+      <ul id="ssGateList" class="ss-gate-list"></ul>
+
+      <h2 style="font-size:1rem;margin:0 0 8px">Detected Findings & Exact Remediations</h2>
+      <ul id="ssFindingList" class="ss-finding-list"></ul>
+
+      <details>
+        <summary style="cursor:pointer;font-weight:600;font-size:0.9rem">Inspect Auto-Generated Hardened .mcp.json & .claude/settings.json</summary>
+        <pre id="ssHardenedMcp" class="ss-code-box"></pre>
+        <pre id="ssHardenedClaude" class="ss-code-box"></pre>
+      </details>
+
+      <details style="margin-top:8px">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.9rem">Preview AI-BOM Supply-Chain Report (Markdown)</summary>
+        <pre id="ssBomPreview" class="ss-code-box"></pre>
+      </details>
+
+      <div class="ss-action-bar">
+        <button type="button" id="ssExportHardenedBtn" class="ss-btn ss-btn-primary">Download Hardened Configs (.json)</button>
+        <button type="button" id="ssExportBomBtn" class="ss-btn">Export AI-BOM Report (.md)</button>
+        <button type="button" id="ssCopyShareBtn" class="ss-btn">Copy ?gh= Audit Link</button>
+        <button type="button" id="ssCopyBadgeBtn" class="ss-btn">Copy README Badge</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="batch" class="ss-section ss-hide-embed">
+    <h2>Free Forever Baseline vs. 50-File AI-BOM & CI Handover Pass</h2>
+    <p style="margin:0;color:var(--ss-ink-secondary)">Everyday pre-install checks remain free without an account. Engineering leads, fractional CTOs, and AI dev agencies delivering client repos can unlock full 50-file workspace compilation and drop-in CI gates via a one-time pass.</p>
+
+    <div class="ss-tier-grid">
+      <div class="ss-tier-card">
+        <h3 style="margin:0">Community & Solo Dev</h3>
+        <div class="ss-price">$0 <small>/ forever · no login</small></div>
+        <ul style="padding-left:18px;font-size:0.9rem;color:var(--ss-ink-secondary)">
+          <li>Unlimited public GitHub skill/MCP repo 6-gate checks & ?gh= links</li>
+          <li>1-3 local config/skill files audited 100% in browser memory</li>
+          <li>Single hardened .mcp.json & .claude/settings.json download</li>
+          <li>4-tool keyless HTTP MCP server access</li>
+        </ul>
+      </div>
+
+      <div class="ss-tier-card ss-tier-paid">
+        <h3 style="margin:0">Repo Handover & CI Governance Pass</h3>
+        <div class="ss-price">29.00 USDT <small>/ one-time · BEP-20 · no subscription</small></div>
+        <ul style="padding-left:18px;font-size:0.9rem;color:var(--ss-ink-secondary)">
+          <li>Batch-audit up to 50 workspace files locally in browser memory (zero file upload)</li>
+          <li>Export client-ready OWASP LLM Top 10 AI-BOM Markdown with SHA-256 provenance</li>
+          <li>Drop-in zero-dependency Node 20+ skillshield-ci.mjs + GitHub Actions PR gate</li>
+          <li>Browser-memory printable Commercial Receipt / Technical Service Voucher (with txHash)</li>
+        </ul>
+        <p id="ssCheckoutReadiness" style="font-size:0.82rem;color:var(--ss-accent);margin:8px 0">Checking live BNB Smart Chain readiness…</p>
+        <div class="ss-action-bar">
+          <button type="button" id="ssOpenCheckoutBtn" class="ss-btn ss-btn-primary">Unlock 29.00 USDT Pass →</button>
+          <button type="button" id="ssPreviewVoucherBtn" class="ss-btn">Preview Commercial Receipt</button>
+          <button type="button" id="ssFiatDemandBtn" class="ss-btn">Need Card / Corporate Invoice?</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ssCheckoutDrawer" class="ss-checkout-drawer" hidden>
+      <h3 style="margin:0 0 8px">Self-Serve On-Chain Checkout (BNB Smart Chain BEP-20 USDT)</h3>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.87rem;margin-bottom:12px">
+        <input id="ssAcceptScope" type="checkbox" style="margin-top:4px">
+        <span>I confirm SkillShield is a deterministic static manifest & instruction-layer utility (not runtime safety certification or legal advice), and this 29.00 USDT BEP-20 transfer is a one-time non-recurring pass.</span>
+      </label>
+      <button type="button" id="ssCreateQuoteBtn" class="ss-btn ss-btn-primary">1. Generate Unique 29.00XXXX USDT Quote</button>
+
+      <div id="ssQuoteDetails" class="ss-voucher" hidden></div>
+
+      <div id="ssVerifyBox" style="margin-top:14px" hidden>
+        <label class="ss-field-label" for="ssTxHashInput">2. Paste Completed BSC Transaction Hash (0x...)</label>
+        <div class="ss-input-row">
+          <input id="ssSessionInput" class="ss-input" type="text" placeholder="Quote session (auto-filled or ssq_...)" style="max-width:260px">
+          <input id="ssTxHashInput" class="ss-input" type="text" placeholder="0x...">
+          <button type="button" id="ssVerifyTxBtn" class="ss-btn ss-btn-primary">Verify & Issue Pass</button>
+        </div>
+        <pre id="ssPassTokenDisplay" class="ss-code-box" hidden></pre>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--ss-line-strong);margin:16px 0">
+      <div>
+        <label class="ss-field-label" for="ssRestoreTokenInput">Already hold a Pass Token (ss_...)? Restore in this browser</label>
+        <div class="ss-input-row">
+          <input id="ssRestoreTokenInput" class="ss-input" type="text" placeholder="ss_...">
+          <button type="button" id="ssRestoreTokenBtn" class="ss-btn">Restore Pass</button>
+          <a class="ss-btn" href="/delivery/skillshield-pack">Open Private Delivery Vault</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="ssVoucherBox" class="ss-voucher" hidden>
+      <div class="ss-input-row" style="margin-bottom:10px">
+        <input id="ssVoucherCompany" class="ss-input" type="text" maxlength="120" placeholder="Optional company title for expense receipt (100% browser memory, never sent)">
+        <button type="button" id="ssPrintVoucherBtn" class="ss-btn">Print / Save PDF Voucher</button>
+      </div>
+      <div id="ssVoucherContent"></div>
+    </div>
+  </section>
+
+  <section id="mcp" class="ss-section ss-hide-embed">
+    <h2>Keyless HTTP MCP Server for Claude Code, Cursor & Codex</h2>
+    <p style="margin:0 0 10px;color:var(--ss-ink-secondary)">Published as io.github.f-tiger/agent-skill-audit (v1.0.0) with 4 deterministic tools and privacy-preserving 28-day aggregate observability (/api/skillshield/mcp-usage).</p>
+    <pre class="ss-code-box">claude mcp add --transport http skillshield https://agiscorecard.com/api/skillshield/mcp</pre>
+    <div class="ss-table-scroll">
+      <table class="ss-table">
+        <thead>
+          <tr>
+            <th>MCP Tool</th>
+            <th>Purpose & Input Boundary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>audit_github_skill_repo</code></td><td>Audit any public GitHub owner/repo across all 6 static gates before cloning or running npx</td></tr>
+          <tr><td><code>audit_agent_config_manifest</code></td><td>Audit 1-3 inline config/skill manifests in memory and return redacted, pinned configs</td></tr>
+          <tr><td><code>generate_hardened_agent_policy</code></td><td>Generate least-privilege .claude/settings.json + zero-dep Node 20+ CI gate script</td></tr>
+          <tr><td><code>check_license_commercial_safety</code></td><td>Classify SPDX or LICENSE text for AGPL-3.0 / CC-BY-NC / SSPL commercial obligations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ss-privacy-note">Aggregate observability & methodology:  <a href="/api/skillshield/mcp-usage">/api/skillshield/mcp-usage</a> · <a href="/agents/">Browse AGI MCP Directory</a> · <a href="/for-agents">All Agent Endpoints</a></p>
+
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:600;font-size:0.9rem">Embed this free auditor on your internal docs or blog (?embed=1)</summary>
+      <pre id="ssEmbedCode" class="ss-code-box">&lt;iframe src="https://agiscorecard.com/skillshield?embed=1" title="SkillShield Agent &amp; MCP Auditor" width="100%" height="780" loading="lazy" style="border:1px solid #e2e8f0;border-radius:12px"&gt;&lt;/iframe&gt;</pre>
+      <button type="button" id="ssCopyEmbedBtn" class="ss-btn">Copy Embed Snippet</button>
+    </details>
+  </section>
+
+  <section id="faq" class="ss-section ss-hide-embed">
+    <h2>Frequently Asked Questions & Scope Boundaries</h2>
+    <div class="ss-faq-item"><h3 class="faq-q">How does SkillShield differ from Perplexity Bumblebee (v0.1)?</h3><p>Perplexity Bumblebee (Apache-2.0, Go 1.25 CLI) inventories local lockfiles and JSON MCP host configs on macOS/Linux endpoints, and documents in its README that Codex config.toml, Continue YAML, and loose SKILL.md files are out of v0.1 scope. SkillShield runs in your browser or over keyless HTTP MCP without installing Go, parses Codex config.toml, Continue YAML, and loose SKILL.md / CLAUDE.md files, and scans for Trojan Unicode, hidden HTML-comment prompt overrides, unpinned npx/curl pipes, and AGPL/CC-BY-NC commercial license traps.</p></div>
+    <div class="ss-faq-item"><h3 class="faq-q">Are my local mcp.json, .claude.json, or SKILL.md files uploaded to your server?</h3><p>No. Local drag-and-drop and pasted files are parsed 100% inside browser memory using our shared zero-dependency ESM engine (/skillshield-assets/core.mjs). Detected API keys are masked locally (for example sk-ant-•••[REDACTED]) and never transmitted. Only public GitHub owner/repo scans call /api/skillshield/gh-scan to read public repository manifests.</p></div>
+    <div class="ss-faq-item"><h3 class="faq-q">Does a 90+/100 score certify that an MCP server or skill is safe to execute?</h3><p>No. SkillShield performs deterministic static inspection of manifests, lockfiles, license metadata, and instruction text. It does not execute code, decompile binaries, or replace runtime sandboxing, network firewalls, or a formal security audit.</p></div>
+    <div class="ss-faq-item"><h3 class="faq-q">What is free forever vs. included in the 29.00 USDT One-Time Pass?</h3><p>Public GitHub repository scans (?gh=owner/repo), 1-3 file local browser audits, hardened single-config exports (.mcp.json and .claude/settings.json), and the 4-tool keyless MCP server (https://agiscorecard.com/api/skillshield/mcp) are free without registration. The optional 29.00 USDT (BNB Smart Chain BEP-20) one-time pass unlocks 50-file full-repo batch compilation in browser memory, an OWASP LLM Top 10 AI-BOM Markdown report with SHA-256 digests, a zero-dependency Node 20+ CI gate script + GitHub Actions workflow, and a printable browser-memory Commercial Receipt / Technical Service Voucher.</p></div>
+    <div class="ss-faq-item"><h3 class="faq-q">Can Claude Code, Cursor, or Codex call SkillShield directly via MCP before installing a skill?</h3><p>Yes. Connect the keyless Streamable-HTTP MCP server at https://agiscorecard.com/api/skillshield/mcp (registered as io.github.f-tiger/agent-skill-audit v1.0.0) and invoke audit_github_skill_repo or audit_agent_config_manifest before running npx skills add or claude mcp add.</p></div>
+  </section>
+</main>
+<footer class="ss-footer">
+  <span><a href="/">AGI Scorecard</a> · SkillShield v1.0.0</span>
+  <nav aria-label="Footer">
+    <a href="/ai-tools">All AI Tools</a>
+    <a href="/agents/">MCP Directory</a>
+    <a href="/for-agents">For Agents</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>
+</body>
+</html>

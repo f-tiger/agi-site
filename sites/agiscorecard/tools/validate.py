@@ -31,6 +31,8 @@ try:
         ['node', os.path.join(ROOT, 'tools/portfolio/validate-route.mjs')], text=True)))
     DYNAMIC_ROUTES.update(json.loads(subprocess.check_output(
         ['node', os.path.join(ROOT, 'tools/capital-radar/validate-route.mjs')], text=True)))
+    DYNAMIC_ROUTES.update(json.loads(subprocess.check_output(
+        ['node', os.path.join(ROOT, 'tools/skillshield/validate-route.mjs')], text=True)))
 except Exception as exc:
     DYNAMIC_ROUTES = set()
     problems.append('Community route validation failed: %r' % (exc,))

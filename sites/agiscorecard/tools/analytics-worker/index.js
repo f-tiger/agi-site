@@ -18,6 +18,7 @@ import {THESIS_EVENTS,cleanThesisEvent,thesisGrowth} from './thesis-growth.mjs';
 import {categories as catalogCategories, searchCatalog} from '../../mcp-directory-assets/query.mjs';
 import {legacyMcpVersion,mcpRequestProtocol,SERVER_INFO_KEY,SUPPORTED_MCP_VERSIONS} from '../../../getecoback/src/mcp-protocol.mjs';
 import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
+import {skillshieldRoute} from '../skillshield/server.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -44,6 +45,11 @@ import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 
 const ALLOWED_EVENTS = new Set([
   ...THESIS_EVENTS,
+  'skillshield_scan_repo_own', 'skillshield_scan_local_own', 'skillshield_scan_demo',
+  'skillshield_export_own', 'skillshield_export_demo', 'skillshield_badge_copy', 'skillshield_share_copy',
+  'skillshield_batch_free_own', 'skillshield_batch_paid_own',
+  'skillshield_checkout_open', 'skillshield_checkout_quote', 'skillshield_checkout_verified',
+  'skillshield_fiat_demand',
   'mcp_catalog_search', 'mcp_catalog_open',
   'focus_entry', 'task_start', 'task_complete', 'result_copy', 'evidence_action', 'share_arrival',
   'discussion_click', 'discussion_home_view',
@@ -327,6 +333,7 @@ const fleetWrappedWorker = {
     const createResponse=await createRoute(request,env);if(createResponse)return createResponse;
     const communityResponse=await communityRoute(request,env);if(communityResponse)return communityResponse;
     const evidenceResponse=await evidenceFunnelRoute(request,env);if(evidenceResponse)return evidenceResponse;
+    const skillshieldResponse=await skillshieldRoute(request,env,ctx);if(skillshieldResponse)return skillshieldResponse;
     const memberResponse=await memberRoute(request,env,'agi');if(memberResponse)return memberResponse;
     if(memberPage(entryURL.pathname))return secureMemberPage(await env.ASSETS.fetch(request));
     const url = entryURL;

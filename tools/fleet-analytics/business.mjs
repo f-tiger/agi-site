@@ -66,6 +66,10 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
       ['mcp_catalog_search', 'mcp_catalog_open'].includes(name)) {
     return {name, tool_id: 'mcp-directory', repeat: name === 'mcp_catalog_open'};
   }
+  if (host === 'agiscorecard.com' && ['/skillshield', '/zh/skillshield'].includes(pathname) &&
+      ['skillshield_scan_repo_own', 'skillshield_scan_local_own', 'skillshield_scan_demo', 'skillshield_export_own', 'skillshield_export_demo', 'skillshield_badge_copy', 'skillshield_share_copy', 'skillshield_batch_free_own', 'skillshield_batch_paid_own', 'skillshield_checkout_open', 'skillshield_checkout_quote', 'skillshield_checkout_verified', 'skillshield_fiat_demand'].includes(name)) {
+    return {name, tool_id: 'skillshield', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
+  }
   if (host === 'source.agiscorecard.com' &&
       /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies|led-industrial-lighting|injection-molding-silicone|solar-energy-hardware|casters-material-handling|custom-fasteners-valves|hvac-ec-fans-blowers|robotics-motion-actuators|ev-charging-power-cables|nema-electrical-enclosures|cleanroom-hepa-filtration|hydraulic-cylinders-manifolds|linear-motion-guides-ballscrews|industrial-heat-exchangers-chillers|pneumatic-valves-air-prep|optical-transceivers-fiber-cables|machine-vision-telecentric-optics|technical-ceramics-alumina-aln))?$/.test(pathname) &&
       ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_sitemap_audit_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_checkout_quote', 'tradetwin_checkout_verified', 'tradetwin_fiat_demand', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
