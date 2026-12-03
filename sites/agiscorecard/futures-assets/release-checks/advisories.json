@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-01T19:56:50Z",
+  "checkedAt": "2026-12-03T01:06:25Z",
   "sources": [
     {
       "id": "codex",
       "package": "@openai/codex",
       "sourceUrl": "https://github.com/openai/codex/security/advisories",
-      "checkedAt": "2026-12-01T19:56:50Z",
-      "lastSuccessAt": "2026-12-01T19:56:50Z",
+      "checkedAt": "2026-12-03T01:06:25Z",
+      "lastSuccessAt": "2026-12-03T01:06:25Z",
       "status": "ok",
       "error": null,
       "advisories": [
@@ -27,6 +27,11 @@
         }
       ],
       "versions": {
+        "0.173.0": {
+          "status": "no_match",
+          "matches": [],
+          "unparsed": []
+        },
         "0.172.0": {
           "status": "no_match",
           "matches": [],
@@ -58,8 +63,8 @@
       "id": "claude-code",
       "package": "@anthropic-ai/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/security/advisories",
-      "checkedAt": "2026-12-01T19:56:50Z",
-      "lastSuccessAt": "2026-12-01T19:56:50Z",
+      "checkedAt": "2026-12-03T01:06:25Z",
+      "lastSuccessAt": "2026-12-03T01:06:25Z",
       "status": "ok",
       "error": null,
       "advisories": [
@@ -437,6 +442,16 @@
         }
       ],
       "versions": {
+        "2.1.335": {
+          "status": "no_match",
+          "matches": [],
+          "unparsed": []
+        },
+        "2.1.334": {
+          "status": "no_match",
+          "matches": [],
+          "unparsed": []
+        },
         "2.1.333": {
           "status": "no_match",
           "matches": [],

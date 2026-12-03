@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-01T19:56:47Z",
+  "checkedAt": "2026-12-03T01:06:21Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-01T19:56:47Z",
-      "lastSuccessAt": "2026-12-01T19:56:47Z",
+      "checkedAt": "2026-12-03T01:06:21Z",
+      "lastSuccessAt": "2026-12-03T01:06:21Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-01T19:56:47Z",
-      "lastSuccessAt": "2026-12-01T19:56:47Z",
+      "checkedAt": "2026-12-03T01:06:21Z",
+      "lastSuccessAt": "2026-12-03T01:06:21Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-01T19:56:47Z",
-      "lastSuccessAt": "2026-12-01T19:56:47Z",
+      "checkedAt": "2026-12-03T01:06:21Z",
+      "lastSuccessAt": "2026-12-03T01:06:21Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-01T19:56:47Z",
+      "checkedAt": "2026-12-03T01:06:21Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,53 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-01T19:56:47Z",
-      "lastSuccessAt": "2026-12-01T19:56:47Z",
+      "checkedAt": "2026-12-03T01:06:21Z",
+      "lastSuccessAt": "2026-12-03T01:06:21Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "b29cd02dde08de0185ebe863",
+      "company": "OpenAI",
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "publishedAt": "2026-12-02T20:00:00Z",
+      "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "08479cdc76c7358139ecf7e0",
+      "company": "Meta",
+      "title": "Build Your Facebook Dating Profile With Instagram",
+      "url": "https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram",
+      "publishedAt": "2026-12-02T18:00:51Z",
+      "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "1e64b36b869d8d72f4a236f7",
+      "company": "OpenAI",
+      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "publishedAt": "2026-12-02T01:05:00Z",
+      "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "02aec8b53abe4b2322f6e84c",
+      "company": "OpenAI",
+      "title": "Bringing dots to more people in ChatGPT",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "publishedAt": "2026-12-02T00:00:00Z",
+      "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "a65a484546ff728e74a1be1e",
       "company": "Google DeepMind",
@@ -276,6 +316,16 @@
       "publishedAt": "2026-11-19T06:05:13Z",
       "discoveredAt": "2026-11-19T10:46:40Z",
       "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "a946de570e778246012ff6af",
+      "company": "Google DeepMind",
+      "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+      "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
+      "publishedAt": "2026-11-18T21:35:43Z",
+      "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "capability",
       "reviewStatus": "automatic"
     },
     {
