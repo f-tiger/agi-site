@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-01T19:51:50.972Z",
+  "asOf": "2026-12-03T01:00:55.729Z",
   "ok": true,
   "checks": [
     {
@@ -15,11 +15,23 @@
       "ok": true
     },
     {
+      "name": "reconcile.agiscorecard.com",
+      "ok": true
+    },
+    {
       "name": "protocol.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "reconcile.agiscorecard.com",
+      "name": "compute.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "route.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "evidence.agiscorecard.com",
       "ok": true
     },
     {
@@ -31,15 +43,7 @@
       "ok": true
     },
     {
-      "name": "route.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "compute.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "evidence.agiscorecard.com",
+      "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
@@ -47,15 +51,11 @@
       "ok": true
     },
     {
-      "name": "disclosures.agiscorecard.com",
-      "ok": true
-    },
-    {
       "name": "web3.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "proof.agiscorecard.com",
+      "name": "disclosures.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T19:51:52.023Z",
+      "retrievedAt": "2026-12-03T01:00:56.319Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 60600,
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "price": 59191.914203500004,
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1687.0926408000003,
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "price": 1656.6548936000002,
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.9998592479999999,
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
-          "deviationBps": -1.4075200000007726
+          "price": 0.9997737301,
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
+          "deviationBps": -2.262698999999646
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99902,
-          "sourceUpdatedAt": "2026-12-01T19:51:38.000Z",
-          "deviationBps": -9.799999999999809
+          "price": 0.99876,
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
+          "deviationBps": -12.400000000000189
         }
       ],
       "source": {
@@ -110,25 +110,70 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T19:51:51.611Z",
+      "retrievedAt": "2026-12-03T01:00:56.285Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-01T19:51:51.328Z"
+          "checkedAt": "2026-12-03T01:00:56.035Z"
         },
         {
           "id": "x402",
-          "status": "unavailable",
-          "checkedAt": "2026-12-01T19:51:51.611Z"
+          "status": "ok",
+          "checkedAt": "2026-12-03T01:00:56.035Z"
         },
         {
           "id": "ezkl",
           "status": "unavailable",
-          "checkedAt": "2026-12-01T19:51:51.611Z"
+          "checkedAt": "2026-12-03T01:00:56.089Z"
         }
       ],
       "items": [
+        {
+          "title": "docs: fix svm and offer-receipt README snippets that import missing exports (#4567)",
+          "url": "https://github.com/x402-foundation/x402/commit/c0b465d57feaa53422ab92b835f8e50b32be836d",
+          "publishedAt": "2026-12-02T14:20:41.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "chore(go): release (#4552)",
+          "url": "https://github.com/x402-foundation/x402/commit/60d769393d3814b1f588325dcd8d3422411de9ff",
+          "publishedAt": "2026-12-01T20:27:58.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "chore: version typescript packages (#4555)",
+          "url": "https://github.com/x402-foundation/x402/commit/90e3913076b8c5a4681ca80f3658ea0c13af1bee",
+          "publishedAt": "2026-12-01T20:27:42.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "chore: version python package (#4553)",
+          "url": "https://github.com/x402-foundation/x402/commit/7d944fcd080d88bc4bc4ac0ad83565de135ad16a",
+          "publishedAt": "2026-12-01T20:27:26.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
+        {
+          "title": "fix(svm): isolate the fee payer from every exact protocol instruction (#4550)",
+          "url": "https://github.com/x402-foundation/x402/commit/57ac79b43ec3c601326ce984a4bf66b7d510c352",
+          "publishedAt": "2026-12-01T17:29:52.000Z",
+          "source": "x402 Foundation repository",
+          "sourceId": "x402",
+          "kind": "commits",
+          "task": "stablecoin"
+        },
         {
           "title": "Glamsterdam Hoodi Testnet Reschedule",
           "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
@@ -178,126 +223,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-01T19:51:52.812Z",
+      "retrievedAt": "2026-12-03T01:00:56.549Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 4.008417464978842,
-            "from": "2026-11-30T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -1.0310878762651687,
+            "from": "2026-12-02T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 1.2917795692151124,
-            "from": "2026-11-24T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -2.0769710799514174,
+            "from": "2026-11-26T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 3.5936008946995113,
-            "from": "2026-11-30T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -0.46062129839726795,
+            "from": "2026-12-02T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 0.565406147628611,
-            "from": "2026-11-24T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -2.2586559306084664,
+            "from": "2026-11-26T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 0.032579385987041576,
-            "from": "2026-11-30T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": 0.019774116639870165,
+            "from": "2026-12-02T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 0.026751882931175253,
-            "from": "2026-11-24T19:00:00.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": 0.034848001925391614,
+            "from": "2026-11-26T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:38.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": -0.0042431018390298725,
-            "from": "2026-11-30T19:00:00.000Z",
-            "to": "2026-12-01T19:51:38.000Z"
+            "percent": -0.035007326553782026,
+            "from": "2026-12-02T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": -0.013712771991858386,
-            "from": "2026-11-24T19:00:00.000Z",
-            "to": "2026-12-01T19:51:38.000Z"
+            "percent": -0.013886700468679347,
+            "from": "2026-11-26T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 3.862787527819078,
-            "from": "2026-11-30T18:59:35.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": 0.3907811795624605,
+            "from": "2026-12-02T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 2.281714603918683,
-            "from": "2026-11-24T18:59:55.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -0.6384489308301045,
+            "from": "2026-11-26T01:00:00.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 3.2958136274988448,
-            "from": "2026-11-30T18:59:36.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -1.0271236700185704,
+            "from": "2026-12-02T00:59:55.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 1.5378362457113992,
-            "from": "2026-11-24T18:59:54.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -3.7782446177988205,
+            "from": "2026-11-26T01:00:06.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-01T19:51:39.000Z",
+          "sourceUpdatedAt": "2026-12-03T01:00:52.000Z",
           "day": {
-            "percent": 4.029465969613555,
-            "from": "2026-11-30T18:59:36.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": -0.34647096346532846,
+            "from": "2026-12-02T00:59:55.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           },
           "week": {
-            "percent": 15.35289753021203,
-            "from": "2026-11-24T18:59:54.000Z",
-            "to": "2026-12-01T19:51:39.000Z"
+            "percent": 9.209477366365615,
+            "from": "2026-11-26T01:00:06.000Z",
+            "to": "2026-12-03T01:00:52.000Z"
           }
         },
         {
           "symbol": "AKT",
-          "status": "stale",
-          "sourceUpdatedAt": "2026-12-01T19:23:02.000Z",
-          "day": null,
-          "week": null
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-03T00:53:04.000Z",
+          "day": {
+            "percent": -1.6491335910994276,
+            "from": "2026-12-02T00:53:02.000Z",
+            "to": "2026-12-03T00:53:04.000Z"
+          },
+          "week": {
+            "percent": -3.8511956034992023,
+            "from": "2026-11-26T01:01:12.000Z",
+            "to": "2026-12-03T00:53:04.000Z"
+          }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-01T19:51:52.000Z",
+    "asOf": "2026-12-03T01:00:56.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -308,9 +361,37 @@
   },
   "changes": [
     {
-      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-      "title": "Glamsterdam Hoodi Testnet Reschedule",
-      "task": "protocol-change",
+      "url": "https://github.com/x402-foundation/x402/commit/c0b465d57feaa53422ab92b835f8e50b32be836d",
+      "title": "docs: fix svm and offer-receipt README snippets that import missing exports (#4567)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/60d769393d3814b1f588325dcd8d3422411de9ff",
+      "title": "chore(go): release (#4552)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/90e3913076b8c5a4681ca80f3658ea0c13af1bee",
+      "title": "chore: version typescript packages (#4555)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/7d944fcd080d88bc4bc4ac0ad83565de135ad16a",
+      "title": "chore: version python package (#4553)",
+      "task": "stablecoin",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/commit/57ac79b43ec3c601326ce984a4bf66b7d510c352",
+      "title": "fix(svm): isolate the fee payer from every exact protocol instruction (#4550)",
+      "task": "stablecoin",
       "kind": "new_since_previous_check",
       "requiresReview": true
     }
