@@ -1,6 +1,6 @@
 # 自动营销准备清单
 
-2026-12-01；只生成草稿，未外发。
+2026-12-03；只生成草稿，未外发。
 
 ## 当前唯一获客实验
 
@@ -460,20 +460,20 @@ https://agiscorecard.com/zh/workbench/embedpuzzles?utm_source=owned_task_tutoria
 ## tradetwin-audit-zh
 
 draft_ready / 
-30秒实测外贸独立站为什么被ChatGPT与Perplexity跳过：直观对比长图PDF盲区与结构化改造效果，覆盖9+制造赛道手册，免费导出1-3款SKU的/llms.txt与不漏底价的2026美欧关税3秒核价组件（支持一行接入10工具MCP：claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp）。
+30秒实测外贸独立站为什么被ChatGPT与Perplexity跳过：支持?url=预填专属体检链接直观对比长图PDF盲区与结构化改造效果，覆盖10+制造赛道手册，免费导出1-3款SKU的/llms.txt与不漏底价的2026美欧关税3秒核价组件（支持一行接入11工具MCP v1.3.0含compile_b2b_llms_pack：claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp）。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-zh&utm_content=v1
 
 ## tradetwin-audit-en
 
 draft_ready / 
-See what AI sourcing agents miss on PDF factory pages vs. after TradeTwin: run a free 6-gate HTTP/JSON-LD audit across 9+ OEM vertical playbooks, compile 1-3 SKUs into /llms.txt + MOQ-guardrailed 2026 US/EU landed-cost widgets free, or connect our 10-tool MCP (`claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp`).
+See what AI sourcing agents miss on PDF factory pages vs. after TradeTwin: open a shareable ?url= 6-gate HTTP/JSON-LD audit across 10+ OEM vertical playbooks, compile 1-3 SKUs into /llms.txt + MOQ-guardrailed 2026 US/EU landed-cost widgets free, or connect our 11-tool MCP (v1.3.0, including compile_b2b_llms_pack: `claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp`).
 
 https://source.agiscorecard.com/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-audit-en&utm_content=v1
 
 ## tradetwin-batch50-pass
 
 draft_ready / 
-外贸工厂整站多SKU升级：先下载含s232_pct的UTF-8示例CSV模板免费编译1-3款主打品验证效果，再按需使用39 USDT (BEP-20) 一次性买断通行证（约45秒链上终局发码，零月租，服务端零留存底价）单次一键转换最多50款产品为/llms.txt与ItemList JSON-LD。
+外贸工厂整站多SKU升级：先下载含s232_pct的UTF-8示例CSV模板或通过11工具MCP (v1.3.0)免费编译1-3款主打品验证效果，再按需使用39 USDT (BEP-20) 一次性买断通行证（约45秒链上终局发码，内置纯浏览器内存可打印商业收据/技术服务凭证，零月租，服务端零留存底价与抬头）单次一键转换最多50款产品为/llms.txt与ItemList JSON-LD。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1

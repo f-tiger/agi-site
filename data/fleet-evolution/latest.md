@@ -1,12 +1,12 @@
-# Fleet evolution report — 2026-12-01
+# Fleet evolution report — 2026-12-03
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: 1 · paid members: 0 · active members: 0
-- Opportunity candidates: 6 · stale inputs: 0
+- Membership ready: 0 · paid members: 0 · active members: 0
+- Opportunity candidates: 7 · stale inputs: 0
 
 ## Priority actions
 
@@ -14,22 +14,20 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 |---:|---|---|---|---|
 | 92 | agiscorecard | membership_health | alert | public_ok=True; ready=False |
 | 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
+| 92 | getecoback | membership_health | alert | public_ok=True; ready=False |
 | 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
-| 80 | agiscorecard | optimize_existing_page | queue | count=2; query=when are 13f filings due; page=ai-stock-exposure.html; value=420250 |
-| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-01T19:52:13.812Z |
-| 55 | agiscorecard | content_gap | queue | count=4; query=rzai stock; value=17900 |
-| 55 | getecoback | content_gap | queue | count=14; query=makita heizlüfter; value=88050 |
-| 55 | thedollscout | content_gap | queue | count=14; query=cat mode labubu; value=86750 |
-| 52 | getecoback | improve_hot_page | queue | page=/guide/klimaanlage-wann-kaufen.html; n7=33; p7=5 |
-| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=791; ai_referrer_events=0 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=420; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3053; ai_referrer_events=0 |
+| 55 | buysomething | content_gap | queue | count=2; query=leg compression boots costco; value=1 |
+| 55 | getecoback | content_gap | queue | count=13; query=makita heizlüfter; value=88050 |
+| 52 | getecoback | improve_hot_page | queue | page=/guide/klimaanlage-wann-kaufen.html; n7=26; p7=16 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=794; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=422; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3060; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-03 through 2026-12-01 (exclusive).
+- Complete UTC window: 2026-11-05 through 2026-12-03 (exclusive).
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
@@ -50,11 +48,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-01T19:52:13.812Z | 0 |
-| health | 2026-12-01T06:51:04Z | 0 |
-| ai_referrals | 2026-12-01T06:51:27Z | 0 |
-| opportunities | 2026-11-30 | 1 |
-| autopilot_receipt | 2026-12-01 | 0 |
+| membership | 2026-12-03T01:01:07.023Z | 0 |
+| health | 2026-12-02T05:15:19Z | 1 |
+| ai_referrals | 2026-12-02T05:15:45Z | 1 |
+| opportunities | 2026-12-01 | 2 |
+| autopilot_receipt | 2026-12-03 | 0 |
 
 ## Growth directions
 

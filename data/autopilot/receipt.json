@@ -2,36 +2,33 @@
  "runs": [
   {
    "changed_urls": [
-    "https://agiscorecard.com/agi-questions.html",
-    "https://agiscorecard.com/ai-stock-exposure.html",
     "https://agiscorecard.com/ai-tools.html",
-    "https://agiscorecard.com/aschenbrenner-fund-collapse.html",
-    "https://agiscorecard.com/cn.html",
-    "https://agiscorecard.com/index.html",
-    "https://agiscorecard.com/zh/ai-stock-exposure.html",
+    "https://agiscorecard.com/for-agents.html",
+    "https://agiscorecard.com/which-agent-protocols-are-actually-used.html",
     "https://agiscorecard.com/zh/ai-tools.html"
    ],
    "counts": {
-    "bootstrapped": 2,
-    "changed": 8,
-    "covered": 2,
-    "demand_terms": 11,
-    "gaps": 4,
+    "bootstrapped": 0,
+    "changed": 4,
+    "covered": 1,
+    "demand_terms": 2,
+    "gaps": 0,
     "hot_pages": 0,
-    "lastmod_updated": 1,
-    "offtopic": 5,
+    "lastmod_updated": 4,
+    "offtopic": 1,
     "pages": 363,
     "undatable": 28,
-    "underserved": 2
+    "underserved": 0
    },
    "notes": [
     "34 URL(s) left untouched for want of a defensible date",
+    "sites/agiscorecard/trends-rising.json: 2 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (agi timeline, artificial general intelligence). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
     "sites/agiscorecard/trends-rising.json: 2 fresh seed(s) used; 2 stale and 0 undated dropped",
-    "heat: measured 2026-12-01 (0 pages); no notes"
+    "heat: measured 2026-12-03 (0 pages); no notes"
    ],
    "outcome": "ok",
    "site": "agiscorecard",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
     "sites/agiscorecard/sitemap.xml",
     "data/autopilot/agiscorecard.json",
@@ -41,46 +38,50 @@
   {
    "changed_urls": [
     "https://source.agiscorecard.com/import-rule-changes.html",
-    "https://source.agiscorecard.com/is-alibaba-legit.html",
-    "https://source.agiscorecard.com/sourcing-margins.html",
+    "https://source.agiscorecard.com/landed-cost.html",
+    "https://source.agiscorecard.com/mcp.html",
     "https://source.agiscorecard.com/tradetwin.html",
     "https://source.agiscorecard.com/tradetwin/casters-material-handling.html",
     "https://source.agiscorecard.com/tradetwin/cnc-enclosures.html",
+    "https://source.agiscorecard.com/tradetwin/custom-fasteners-valves.html",
     "https://source.agiscorecard.com/tradetwin/custom-packaging.html",
     "https://source.agiscorecard.com/tradetwin/electronics-assemblies.html",
+    "https://source.agiscorecard.com/tradetwin/hvac-ec-fans-blowers.html",
     "https://source.agiscorecard.com/tradetwin/injection-molding-silicone.html",
     "https://source.agiscorecard.com/tradetwin/led-industrial-lighting.html",
     "https://source.agiscorecard.com/tradetwin/solar-energy-hardware.html",
     "https://source.agiscorecard.com/zh/tradetwin.html",
     "https://source.agiscorecard.com/zh/tradetwin/casters-material-handling.html",
     "https://source.agiscorecard.com/zh/tradetwin/cnc-enclosures.html",
+    "https://source.agiscorecard.com/zh/tradetwin/custom-fasteners-valves.html",
     "https://source.agiscorecard.com/zh/tradetwin/custom-packaging.html",
     "https://source.agiscorecard.com/zh/tradetwin/electronics-assemblies.html",
+    "https://source.agiscorecard.com/zh/tradetwin/hvac-ec-fans-blowers.html",
     "https://source.agiscorecard.com/zh/tradetwin/injection-molding-silicone.html",
     "https://source.agiscorecard.com/zh/tradetwin/led-industrial-lighting.html",
     "https://source.agiscorecard.com/zh/tradetwin/solar-energy-hardware.html"
    ],
    "counts": {
-    "bootstrapped": 4,
-    "changed": 19,
+    "bootstrapped": 2,
+    "changed": 23,
     "covered": 0,
-    "demand_terms": 24,
-    "gaps": 0,
+    "demand_terms": 28,
+    "gaps": 2,
     "hot_pages": 0,
-    "lastmod_updated": 2,
-    "offtopic": 24,
-    "pages": 27,
+    "lastmod_updated": 23,
+    "offtopic": 26,
+    "pages": 29,
     "undatable": 0,
     "underserved": 0
    },
    "notes": [
-    "sites/buysomething/site/rising.json: 4 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (balkonkraftwerk speicher, electric spin scrubber, heatless curls, robot pet companion). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
+    "sites/buysomething/site/rising.json: 6 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (balkonkraftwerk speicher, electric spin scrubber, heatless curls, leg compression boots, robot pet companion, solar camp). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
     "sites/buysomething/site/rising.json: 11 fresh seed(s) used; 20 stale and 0 undated dropped",
-    "heat: measured 2026-12-01 (0 pages); no notes"
+    "heat: measured 2026-12-03 (0 pages); no notes"
    ],
    "outcome": "ok",
    "site": "buysomething",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
     "sites/buysomething/site/sitemap.xml",
     "data/autopilot/buysomething.json",
@@ -88,26 +89,28 @@
    ]
   },
   {
-   "changed_urls": [],
+   "changed_urls": [
+    "https://getecoback.com/guide/trotec-ttk-127-e-betriebskosten.html"
+   ],
    "counts": {
     "bootstrapped": 0,
-    "changed": 0,
+    "changed": 1,
     "covered": 8,
-    "demand_terms": 30,
-    "gaps": 14,
+    "demand_terms": 28,
+    "gaps": 13,
     "hot_pages": 15,
-    "offtopic": 8,
+    "offtopic": 7,
     "pages": 299,
     "undatable": 0,
     "underserved": 0
    },
    "notes": [
     "sitemap owned by this site's own generator — not touched",
-    "heat: measured 2026-12-01 (25 pages); no notes"
+    "heat: measured 2026-12-03 (25 pages); no notes"
    ],
    "outcome": "ok",
    "site": "getecoback",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
     "data/autopilot/getecoback.json",
     "data/autopilot/getecoback-demand.json"
@@ -133,7 +136,7 @@
    ],
    "outcome": "ok",
    "site": "goldrush",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
     "data/autopilot/goldrush.json",
     "data/autopilot/goldrush-demand.json"
@@ -159,40 +162,93 @@
    ],
    "outcome": "ok",
    "site": "gridlings",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
     "data/autopilot/gridlings.json",
     "data/autopilot/gridlings-demand.json"
    ]
   },
   {
-   "changed_urls": [],
+   "changed_urls": [
+    "https://thedollscout.com/collecting/event-kit.html",
+    "https://thedollscout.com/de/collecting/event-kit.html",
+    "https://thedollscout.com/de/series.html",
+    "https://thedollscout.com/de/series/smiski-dressing.html",
+    "https://thedollscout.com/de/series/smiski-exercising.html",
+    "https://thedollscout.com/de/series/smiski-moving.html",
+    "https://thedollscout.com/de/series/smiski-sunday.html",
+    "https://thedollscout.com/de/series/smiski-work.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/de/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-vegetable-series.html",
+    "https://thedollscout.com/series.html",
+    "https://thedollscout.com/series/smiski-dressing.html",
+    "https://thedollscout.com/series/smiski-exercising.html",
+    "https://thedollscout.com/series/smiski-moving.html",
+    "https://thedollscout.com/series/smiski-sunday.html",
+    "https://thedollscout.com/series/smiski-work.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/series/sonny-angel-vegetable-series.html",
+    "https://thedollscout.com/zh/collecting/event-kit.html",
+    "https://thedollscout.com/zh/series.html",
+    "https://thedollscout.com/zh/series/smiski-dressing.html",
+    "https://thedollscout.com/zh/series/smiski-exercising.html",
+    "https://thedollscout.com/zh/series/smiski-moving.html",
+    "https://thedollscout.com/zh/series/smiski-sunday.html",
+    "https://thedollscout.com/zh/series/smiski-work.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/zh/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-vegetable-series.html"
+   ],
    "counts": {
     "bootstrapped": 0,
-    "changed": 0,
-    "covered": 3,
-    "demand_terms": 21,
-    "gaps": 14,
+    "changed": 51,
+    "covered": 1,
+    "demand_terms": 1,
+    "gaps": 0,
     "hot_pages": 0,
-    "lastmod_updated": 0,
-    "offtopic": 4,
+    "lastmod_updated": 53,
+    "offtopic": 0,
     "pages": 345,
     "undatable": 0,
     "underserved": 0
    },
    "notes": [
     "sites/thedollscout/content/trends-rising.json: 1 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (sonny angel). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
-    "sites/thedollscout/content/trends-rising.json: 3 fresh seed(s) used; 5 stale and 0 undated dropped",
+    "sites/thedollscout/content/trends-rising.json: 1 fresh seed(s) used; 7 stale and 0 undated dropped",
     "heat: no public aggregate endpoint on this site — heat needs either a Worker /api/* aggregate route or the D1 read permission on the deploy token"
    ],
    "outcome": "ok",
    "site": "thedollscout",
-   "today": "2026-12-01",
+   "today": "2026-12-03",
    "wrote": [
+    "sites/thedollscout/sitemap.xml",
     "data/autopilot/thedollscout.json",
     "data/autopilot/thedollscout-demand.json"
    ]
   }
  ],
- "today": "2026-12-01"
+ "today": "2026-12-03"
 }
