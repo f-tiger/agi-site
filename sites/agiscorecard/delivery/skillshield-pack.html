@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>SkillShield Private 50-File AI-BOM &amp; CI Delivery Vault</title>
+<link rel="stylesheet" href="/skillshield-assets/skillshield.css?v=20261203v1">
+<script type="module" src="/skillshield-assets/app.mjs?v=20261203v1"></script>
+</head>
+<body class="ss-body">
+<main id="main" class="ss-wrap">
+  <section class="ss-hero">
+    <div class="ss-meta-line">Private Purchase-Delivery Vault · noindex · Zero Analytics · 100% Browser-Memory Execution</div>
+    <h1>SkillShield 50-File AI-BOM &amp; CI Governance Delivery Vault</h1>
+    <p class="ss-capsule">Paste or restore your <code>ss_...</code> Pass Token below, then drop up to 50 workspace files (<code>.mcp.json</code>, <code>config.toml</code>, <code>SKILL.md</code>, <code>CLAUDE.md</code>, <code>skills-lock.json</code>, <code>package.json</code>, <code>.github/workflows/*.yml</code>). All compilation and Commercial Receipt generation stays 100% inside your browser memory; no third-party analytics runs on this route.</p>
+    <div class="ss-input-row">
+      <input id="ssRestoreTokenInput" class="ss-input" type="text" placeholder="ss_...">
+      <button type="button" id="ssRestoreTokenBtn" class="ss-btn ss-btn-primary">Verify &amp; Unlock 50-File Compiler</button>
+      <a class="ss-btn" href="/skillshield">Back to Public Workbench</a>
+    </div>
+    <p id="ssStatusMsg" class="ss-status-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ss-workbench">
+    <div class="ss-panel">
+      <div id="ssDropzone" class="ss-dropzone">
+        <label class="ss-field-label" for="ssFileInput">Drop up to 50 local agent config, lockfile &amp; SKILL.md files (0 bytes uploaded)</label>
+        <input id="ssFileInput" type="file" multiple accept=".json,.toml,.yaml,.yml,.md,.txt,.cursorrules,.windsurfrules,.gitmodules">
+      </div>
+      <div id="ssVoucherBox" class="ss-voucher">
+        <div class="ss-input-row" style="margin-bottom:10px">
+          <input id="ssVoucherCompany" class="ss-input" type="text" maxlength="120" placeholder="Optional company title for Commercial Receipt (browser memory only)">
+          <button type="button" id="ssPrintVoucherBtn" class="ss-btn">Print / Save PDF Receipt</button>
+        </div>
+        <div id="ssVoucherContent"></div>
+      </div>
+    </div>
+
+    <div class="ss-panel">
+      <div class="ss-score-header">
+        <div>
+          <strong id="ssResultTarget">Workspace Scorecard</strong>
+          <span id="ssLicenseSummary" style="display:block;font-size:0.82rem;color:var(--ss-ink-muted)"></span>
+        </div>
+        <div>
+          <span id="ssPassStateBadge" class="ss-chip" hidden></span>
+          <span id="ssScoreBadge" class="ss-score-badge" data-grade="A">--/100</span>
+        </div>
+      </div>
+      <p id="ssTruncBanner" class="ss-capsule" hidden></p>
+      <ul id="ssGateList" class="ss-gate-list"></ul>
+      <ul id="ssFindingList" class="ss-finding-list"></ul>
+      <pre id="ssBomPreview" class="ss-code-box"></pre>
+      <div class="ss-action-bar">
+        <button type="button" id="ssExportBomBtn" class="ss-btn ss-btn-primary">Download Full AI-BOM + CI Gate (.md)</button>
+        <button type="button" id="ssExportHardenedBtn" class="ss-btn">Download Hardened Configs (.json)</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

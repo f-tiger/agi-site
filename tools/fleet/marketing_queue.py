@@ -40,9 +40,9 @@ def compile_plan(catalog, doctor, today):
         if c['requires_checkout']:
             if site_doctors is not None and c['site'] in site_doctors:
                 active_doc = site_doctors[c['site']]
-            elif c['site'] == 'buysomething':
-                # Never let BPJ live checkout satisfy SourceRadar/TradeTwin checkout readiness.
-                active_doc = doctor.get('buysomething', {}) if isinstance(doctor, dict) else {}
+            elif c['site'] in ('buysomething', 'agi'):
+                # Never let BPJ live checkout satisfy SourceRadar/TradeTwin or AGI/SkillShield checkout readiness.
+                active_doc = doctor.get(c['site'], {}) if isinstance(doctor, dict) else {}
             else:
                 active_doc = doctor if isinstance(doctor, dict) else {}
             if not (isinstance(active_doc, dict) and active_doc.get('ok') is True and active_doc.get('selling') is True and active_doc.get('mode')=='live'):
@@ -77,7 +77,9 @@ def main():
         except Exception:doctor={'ok':False,'selling':False}
         try:tt_doc=fetch_json('https://source.agiscorecard.com/api/tradetwin/status')
         except Exception:tt_doc={'ok':False,'selling':False}
-        if isinstance(doctor,dict):doctor['sites']={'buysomething':tt_doc}
+        try:ss_doc=fetch_json('https://agiscorecard.com/api/skillshield/status')
+        except Exception:ss_doc={'ok':False,'selling':False}
+        if isinstance(doctor,dict):doctor['sites']={'buysomething':tt_doc,'agi':ss_doc}
     catalog=json.loads((ROOT/'data/marketing/campaigns.json').read_text());report=compile_plan(catalog,doctor,a.today)
     experiment=json.loads((ROOT/'data/marketing/traffic-experiment.json').read_text())
     if a.growth_file:measurement=json.loads(pathlib.Path(a.growth_file).read_text())

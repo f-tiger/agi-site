@@ -312,3 +312,20 @@ test('TradeTwin exporter workbench keeps own vs demo actions separate on exact s
  for(const badHost of ['agiscorecard.com','baipiaoji.com','evil.source.agiscorecard.com'])
   assert.equal(businessEvent(badHost,'/tradetwin',{name:'tradetwin_scan_own'}),null);
 });
+
+test('SkillShield agent supply-chain auditor keeps own vs demo actions separate on exact agiscorecard.com routes without secrets or repo payloads',()=>{
+ const actions=['scan_repo_own','scan_local_own','scan_demo','export_own','export_demo','badge_copy','share_copy','batch_free_own','batch_paid_own','checkout_open','checkout_quote','checkout_verified','fiat_demand'];
+ for(const [path,ed] of [['/skillshield','en'],['/zh/skillshield','zh']]){
+  for(const action of actions){
+   const name='skillshield_'+action;
+   assert.deepEqual(businessEvent('agiscorecard.com',path,{name}),{name,tool_id:'skillshield',site_edition:ed,repeat:true});
+   for(const field of ['repo','gh','file','content','secret','token','tx','email','url'])assert.equal(businessEvent('agiscorecard.com',path,{name,[field]:'PRIVATE'}),null);
+   assert.equal(businessEvent('agiscorecard.com',path+'?gh=owner/private',{name}),null);
+  }
+  for(const bad of ['skillshield_purchase','skillshield_revenue','skillshield_paid'])assert.equal(businessEvent('agiscorecard.com',path,{name:bad}),null);
+ }
+ for(const badPath of ['/','/agents/','/delivery/skillshield-pack','/delivery/skillshield-pack.html','/auth/account','/skillshield.html','/de/skillshield'])
+  assert.equal(businessEvent('agiscorecard.com',badPath,{name:'skillshield_scan_repo_own'}),null);
+ for(const badHost of ['source.agiscorecard.com','baipiaoji.com','evil.agiscorecard.com'])
+  assert.equal(businessEvent(badHost,'/skillshield',{name:'skillshield_scan_repo_own'}),null);
+});

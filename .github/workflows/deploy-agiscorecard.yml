@@ -167,6 +167,12 @@ jobs:
       - name: Build annual financial thesis workspace
         run: python3 sites/agiscorecard/tools/infrastructure/build.py
 
+      - name: Build and test SkillShield agent supply-chain auditor
+        run: |
+          node sites/agiscorecard/tools/skillshield/build.mjs
+          node sites/agiscorecard/tools/skillshield/build.mjs --check
+          node --test sites/agiscorecard/tools/skillshield/test.mjs
+
       - name: Regenerate feed and agent-readable mirrors from current pages
         working-directory: sites/agiscorecard
         run: |
@@ -313,6 +319,7 @@ jobs:
           node sites/agiscorecard/tools/jarvis/screening-browser-test.mjs
           node sites/agiscorecard/tools/jarvis/handoff-browser-test.mjs
           node sites/agiscorecard/tools/jarvis/handoff-race-browser-test.mjs
+          node sites/agiscorecard/tools/skillshield/browser-test.mjs
           node tools/revenue-studio/verify.mjs --site agi --out sites/agiscorecard
           node tools/member-studio/test-isolation.mjs
           node tools/member-studio/test-receipts.mjs
@@ -438,6 +445,9 @@ jobs:
         run: node sites/agiscorecard/tools/release-checks/verify-live.mjs
       - name: Verify production MCP catalog search without recording QA events
         run: node sites/agiscorecard/tools/mcp-directory/verify-live.mjs
+      - name: Verify live SkillShield pages, checkout status, MCP and observability
+        if: env.OUTCOME_READONLY_RELEASE != 'true'
+        run: node sites/agiscorecard/tools/skillshield/verify-live.mjs
       - name: Verify live shared navigation and destinations
         run: node sites/agiscorecard/tools/navigation/verify.mjs
 

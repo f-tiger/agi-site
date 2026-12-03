@@ -2,7 +2,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {siteHeader,navAssets,VERSION} from '../../site-nav/render.mjs';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const excluded=new Set(['widget.html','404.html','analytics-assets/frame.html']);
-export function eligible(html,rel){const lang=html.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1];return !excluded.has(rel)&&/^(en|zh)(-|$)/i.test(lang||'')&&!/<meta[^>]*http-equiv=["']refresh/i.test(html)&&!rel.startsWith('tools/');}
+export function eligible(html,rel){const lang=html.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1];return !excluded.has(rel)&&!rel.startsWith('delivery/')&&/^(en|zh)(-|$)/i.test(lang||'')&&!/<meta[^>]*http-equiv=["']refresh/i.test(html)&&!rel.startsWith('tools/');}
 const attr=(tag,name)=>tag.match(new RegExp('\\b'+name+'=["\']([^"\']+)["\']','i'))?.[1];
 export function normalize(html,rel){
  if(!eligible(html,rel))return html;
