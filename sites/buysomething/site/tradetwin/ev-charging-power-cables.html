@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE J3400 (NACS) &amp; Liquid-Cooled EV Charging Cables: UL 2251 Schema &amp; 2026 §301/§232 Playbook</title>
+  <meta name="description" content="How UL 2251, SAE J3400 (NACS), and IEC 62196-3 high-voltage EV charging cable &amp; coupler exporters publish 350A–500A thermal tables, private-depot NEVI/BABA disclosures, and 2026 §301/§232 landed cost.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/tradetwin/ev-charging-power-cables">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin/ev-charging-power-cables">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin/ev-charging-power-cables">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin/ev-charging-power-cables">
+  <meta property="og:title" content="SAE J3400 (NACS) &amp; Liquid-Cooled EV Charging Cables: UL 2251 Schema &amp; 2026 §301/§232 Playbook">
+  <meta property="og:description" content="How UL 2251, SAE J3400 (NACS), and IEC 62196-3 high-voltage EV charging cable &amp; coupler exporters publish 350A–500A thermal tables, private-depot NEVI/BABA disclosures, and 2026 §301/§232 landed cost.">
+  <meta property="og:url" content="https://source.agiscorecard.com/tradetwin/ev-charging-power-cables">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "SAE J3400 (NACS) & Liquid-Cooled EV Charging Cables: UL 2251 Schema & 2026 §301/§232 Playbook",
+  "description": "How UL 2251, SAE J3400 (NACS), and IEC 62196-3 high-voltage EV charging cable & coupler exporters publish 350A–500A thermal tables, private-depot NEVI/BABA disclosures, and 2026 §301/§232 landed cost.",
+  "url": "https://source.agiscorecard.com/tradetwin/ev-charging-power-cables",
+  "inLanguage": "en",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Organization",
+    "name": "SourceRadar · TradeTwin AI",
+    "url": "https://source.agiscorecard.com/tradetwin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SourceRadar (AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do high-voltage EV charging cable harnesses face the 100% US Section 301 electric vehicle tariff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 100% USTR Note 31(d) duty (HTSUS 9903.91.03) targets complete electric vehicles in heading 8703.80. Standalone EV charging cable/coupler harnesses generally classify under candidate HTS headings 8544.42 (<=1,000V) or 8544.60 (>1,000V), or 8536.69 for un-cabled inlets, which carry MFN base duty plus 25% China Section 301 alongside any applicable Section 232 copper derivative check confirmed by the importer on hts.usitc.gov."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should Chinese EV cable OEMs address US FHWA NEVI and Build America, Buy America (BABA) rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "State scope boundaries transparently in plain HTML: federally funded NEVI highway corridors require US final charger assembly and >=55% domestic component cost, whereas private commercial fleet depots, logistics yards, multifamily/workplace non-NEVI installations, global EVSE sub-assembly programs, and European IEC 62196-3 (CCS2) networks buy certified OEM cable harnesses directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the $800 de minimis suspension on 2026-06-24 matter for $210 NACS coupler bench samples?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Since 2026-06-24, even a single $210 air-express engineering sample requires formal or dutiable entry into the United States. Embedding TradeTwin's 3-second calculator lets US hardware engineers preview air-express vs dense ocean LCL landed cost immediately before ordering."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="Primary"><a href="/tradetwin" class="active-nav">TradeTwin Workbench</a><a href="/landed-cost">2026 Duty Stack</a><a href="/import-rule-changes">Rule Changes</a><a href="/mcp">MCP</a><a href="/zh/tradetwin/ev-charging-power-cables" lang="zh-CN">中文版</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">EV Charging Cables &amp; HV Harnesses Playbook · Chapter 85 · UL 2251 / SAE J3400 (NACS) / IEC 62196-3</p>
+        <h1>Separate High-Power SAE J3400 / CCS Cable Assemblies from the 100% EV Tariff Myth — and Win Commercial Depot RFQs</h1>
+        <p class="tt-hero-lead">Unlike low-voltage 30V M12 sensor cords, 250A–800A DC fast-charging coupler harnesses (SAE J3400 NACS, CCS1, CCS2) are evaluated by EVSE hardware engineers on continuous ampacity, dual PT1000 pin thermistors, UL 2251 / UL 2263 file traceability, and heavy copper freight math. Publishing clean HTML spec tables, honest US FHWA NEVI/BABA scope boundaries, and accurate Chapter 85 landed unit ranges converts engineering diligence into $210 bench-test sample orders.</p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="/tradetwin#scanner">Audit Your Live Factory URL Free →</a>
+          <a class="tt-btn tt-btn-secondary" href="/tradetwin#batch">Compile Multi-SKU CSV into /llms.txt →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <div class="tt-playbook-article">
+          <div>
+            <div class="tt-panel" style="margin-bottom:20px">
+              <p class="tt-step-tag">HTS Chapter 85 (e.g. 8544.42 &lt;=1,000V / 8544.60 &gt;1,000V / 8536.69 couplers — importer confirms on hts.usitc.gov)</p>
+              <h2 style="font-size:1.3rem;margin-bottom:10px">Dated Official US Tariff &amp; Safety Records Synced Into This Playbook</h2>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-dim);line-height:1.55">
+                <li><strong>IEEPA Ruling (2026-02-20)</strong>: Supreme Court struck down IEEPA tariffs; active stack is HTS base + Section 301 + Section 232 + MPF/HMF.</li><li><strong>De Minimis Suspended (2026-06-24)</strong>: CBP indefinitely suspended the $800 exemption across all transport modes — including small B2B sample parcels.</li><li><strong>USITC Section 301 Ladder (refreshed 2026-12-03)</strong>: 77 Chapter 99 headings offering official additional rates of <code>7.5%, 10%, 15%, 25%, 50%, 100%</code> (USTR Section 301 record as of 2026-03-11).</li><li><strong>CBP Fees & CPSC Feed (refreshed 2026-12-03)</strong>: MPF 0.3464% ($33 placeholder floor) + ocean HMF 0.125%; 19 matched CPSC recall notices in the 365-day official window.</li>
+              </ul>
+              <p style="margin-top:12px;font-size:0.86rem;color:var(--text)">High-voltage insulated charging cable assemblies fitted with connectors generally fall in HTS Chapter 85 under candidate headings 8544.42 (&lt;=1,000V, 2.6% MFN) or 8544.60 (&gt;1,000V, 3.7% MFN), while un-cabled charging inlets/plugs fall near 8536.69 (2.7% MFN) — distinct from complete electric vehicles (8703.80 at 100% Note 31) and complete EVSE cabinet chargers (8504.40). Importers stack MFN + 25% China Section 301 + CBP MPF (0.3464%) / HMF, verify April 2026 Section 232 copper weight derivative applicability (HTSUS 9903.82) on hts.usitc.gov, and note that federally funded US FHWA NEVI highway chargers require domestic US final assembly under BABA (making private fleet depots, non-NEVI commercial sites, and OEM sub-tier integration the primary US buyer segments).</p>
+            </div>
+
+            <div class="tt-panel" style="margin-bottom:20px">
+              <h2 style="font-size:1.25rem;margin-bottom:6px">Sourcing Signal vs AI Retrieval</h2>
+              <div class="tt-compare-wrap" style="margin-top:10px">
+                <table class="tt-compare-table">
+                  <thead>
+                    <tr>
+                      <th>Sourcing Signal</th>
+                      <th>Legacy Factory Trap (Skipped by AI)</th>
+                      <th>TradeTwin Agent-Ready Pattern (Shortlisted)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th>Ampacity, Voltage &amp; Thermistors</th><td style="color:var(--red)">PDF brochure saying &#x27;DC Fast Charger Gun&#x27; with no thermal curve</td><td style="color:var(--green)"><strong>HTML table: 1,000V DC, 350A air-cooled / 500A liquid-cooled, dual PT1000 sensors, &gt;=10,000 mating cycles, IP67</strong></td></tr>
+              <tr><th>UL 2251 / NACS / CCS Proof</th><td style="color:var(--red)">Raster logo wall with unsearchable certification badges</td><td style="color:var(--green)"><strong>Selectable text: UL 2251 &amp; UL 2263 (UL File E######), SAE J3400 NACS, IEC 62196-3 CCS1/CCS2, IATF 16949, ISO 9001:2015</strong></td></tr>
+              <tr><th>Ch. 8544 vs 100% EV Duty Clarity</th><td style="color:var(--red)">US buyers fear 100% Note 31 EV tariffs apply to cables</td><td style="color:var(--green)"><strong>Clarifies 8544.42 (&lt;=1,000V, 2.6% MFN) &amp; 8544.60 (&gt;1,000V, 3.7% MFN) + 25% §301 vs 8703.80 complete EVs + §232 Cu check</strong></td></tr>
+              <tr><th>NEVI/BABA Honest Positioning</th><td style="color:var(--red)">Vague &#x27;US highway compliant&#x27; claims that fail legal review</td><td style="color:var(--green)"><strong>Explicitly targets private commercial fleet depots, workplace/multifamily non-NEVI sites, OEM sub-assemblies &amp; EU CCS2</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tt-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                <h2 style="font-size:1.15rem">Copyable Industry Product + AggregateOffer JSON-LD Template</h2>
+                <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-playbook-copy="pbJsonLd">Copy Industry JSON-LD</button>
+              </div>
+              <pre id="pbJsonLd" class="tt-code-out">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;SAE J3400 (NACS) / UL 2251 350A DC Fast-Charging Coupler &amp; Cable Assembly (5m, 1000V DC)&quot;,
+  &quot;sku&quot;: &quot;VL-NACS-350A-5M&quot;,
+  &quot;mpn&quot;: &quot;VL-NACS-350A-5M&quot;,
+  &quot;material&quot;: &quot;6N Oxygen-Free Stranded Copper, TPU Low-Temp Jacket (-40C to +50C), Silver-Plated Tellurium Copper Pins&quot;,
+  &quot;brand&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Your HV Charging Cable Factory Ltd.&quot;
+  },
+  &quot;additionalProperty&quot;: [
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Electrical &amp; Thermal Rating&quot;,
+      &quot;value&quot;: &quot;1,000V DC · 350A continuous (500A boost / liquid-cooled variant) · Dual PT1000 DC+/DC- sensors · &lt;=50K temp rise&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Standards &amp; Compliance&quot;,
+      &quot;value&quot;: &quot;UL 2251 &amp; UL 2263 (UL File E######) · SAE J3400 (NACS) · IEC 62196-3 (CCS1/CCS2) · IP67 mated · IATF 16949 · ISO 9001:2015&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Deployment Scope Note&quot;,
+      &quot;value&quot;: &quot;Engineered for private commercial fleet depots, workplace/multifamily non-NEVI sites, OEM sub-tier integration, and EU CCS2 (FHWA NEVI highway builds require US final assembly under BABA)&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Master Carton Packing&quot;,
+      &quot;value&quot;: &quot;2 pcs/ctn · 62x52x26 cm (0.084 CBM) · 28.4 kg G.W.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Reference HTS Heading Hint (Buyer Confirms)&quot;,
+      &quot;value&quot;: &quot;8544.42 (&lt;=1,000V) vs 8544.60 (&gt;1,000V) vs 8536.69 un-cabled couplers + Section 232 copper weight check (importer confirms on hts.usitc.gov)&quot;
+    }
+  ],
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;lowPrice&quot;: &quot;118.00&quot;,
+    &quot;highPrice&quot;: &quot;174.00&quot;,
+    &quot;offerCount&quot;: &quot;3&quot;,
+    &quot;eligibleQuantity&quot;: {
+      &quot;@type&quot;: &quot;QuantitativeValue&quot;,
+      &quot;minValue&quot;: 20,
+      &quot;unitCode&quot;: &quot;H87&quot;
+    },
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+            </div>
+          </div>
+
+          <aside>
+            <div class="tt-panel" style="position:sticky;top:20px">
+              <p class="tt-step-tag" style="margin-bottom:10px">Live Overseas Buyer 3-Second Landed-Cost Widget (Pre-Configured)</p>
+              <div class="tradetwin-landed-widget" data-tradetwin-config="{&quot;brand&quot;: &quot;VoltLink HV Harness OEM&quot;, &quot;sku&quot;: &quot;VL-NACS-350A-5M&quot;, &quot;productName&quot;: &quot;SAE J3400 (NACS) / UL 2251 350A DC Fast-Charging Cable Assembly (5m, 1000V DC)&quot;, &quot;tiers&quot;: [{&quot;minQty&quot;: 20, &quot;fobLow&quot;: 158.0, &quot;fobHigh&quot;: 174.0}, {&quot;minQty&quot;: 100, &quot;fobLow&quot;: 136.0, &quot;fobHigh&quot;: 149.0}, {&quot;minQty&quot;: 500, &quot;fobLow&quot;: 118.0, &quot;fobHigh&quot;: 129.0}], &quot;pcsPerCarton&quot;: 2, &quot;cartonLcm&quot;: 62, &quot;cartonWcm&quot;: 52, &quot;cartonHcm&quot;: 26, &quot;cartonGwKg&quot;: 28.4, &quot;htsHint&quot;: &quot;8544.42 / 8544.60 / 8536.69 (importer confirms on hts.usitc.gov)&quot;, &quot;htsBasePct&quot;: 2.6, &quot;s301Pct&quot;: 25, &quot;s232Pct&quot;: 0, &quot;euDutyPct&quot;: 3.7, &quot;sampleUsd&quot;: 210, &quot;sampleDays&quot;: &quot;5–7 days&quot;, &quot;sampleUrl&quot;: &quot;&quot;, &quot;rfqEmail&quot;: &quot;rfq@example-evcable-factory.com&quot;}"></div>
+              <p class="tt-widget-summary" style="margin-top:12px;font-size:0.8rem;color:var(--text-dim);line-height:1.55">MOQ &gt;=20 pcs · Indicative FOB $158.00–$174.00 · Master carton 2 pcs/ctn (0.084 CBM, 28.4 kg G.W.) · Production lead time 15–22 business days · Order Sample: $210 (5–7 days).</p>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                <a class="tt-btn tt-btn-primary tt-btn-sm" href="/tradetwin#builder">Customize This Widget for Your SKU →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:18px">FAQ</h2>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item"><h3>Do high-voltage EV charging cable harnesses face the 100% US Section 301 electric vehicle tariff?</h3><p>No. The 100% USTR Note 31(d) duty (HTSUS 9903.91.03) targets complete electric vehicles in heading 8703.80. Standalone EV charging cable/coupler harnesses generally classify under candidate HTS headings 8544.42 (&lt;=1,000V) or 8544.60 (&gt;1,000V), or 8536.69 for un-cabled inlets, which carry MFN base duty plus 25% China Section 301 alongside any applicable Section 232 copper derivative check confirmed by the importer on hts.usitc.gov.</p></article>
+          <article class="tt-faq-item"><h3>How should Chinese EV cable OEMs address US FHWA NEVI and Build America, Buy America (BABA) rules?</h3><p>State scope boundaries transparently in plain HTML: federally funded NEVI highway corridors require US final charger assembly and &gt;=55% domestic component cost, whereas private commercial fleet depots, logistics yards, multifamily/workplace non-NEVI installations, global EVSE sub-assembly programs, and European IEC 62196-3 (CCS2) networks buy certified OEM cable harnesses directly.</p></article>
+          <article class="tt-faq-item"><h3>Why does the $800 de minimis suspension on 2026-06-24 matter for $210 NACS coupler bench samples?</h3><p>Since 2026-06-24, even a single $210 air-express engineering sample requires formal or dutiable entry into the United States. Embedding TradeTwin&#x27;s 3-second calculator lets US hardware engineers preview air-express vs dense ocean LCL landed cost immediately before ordering.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <h2 style="font-size:1.35rem;margin-bottom:6px">More Manufacturing Vertical Playbooks</h2>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/tradetwin/cnc-enclosures"><span class="tt-playbook-meta">CNC Machining &amp; Sheet Metal Playbook · Chapters 76 &amp; 73</span><h3>CNC Aluminum &amp; Sheet-Metal Enclosures: B2B AI-Sourcing &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-packaging"><span class="tt-playbook-meta">Custom Rigid Packaging &amp; Print Playbook · Chapter 48 · FSC</span><h3>Custom Rigid Boxes &amp; Folding Cartons: FSC AI-Visibility &amp; Volumetric Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/electronics-assemblies"><span class="tt-playbook-meta">Industrial Interconnects, Harnesses &amp; Electronics · Chapter 85 · UL/FCC/CPSC</span><h3>Industrial Connectors, Cable Harnesses &amp; Electronics: UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/led-industrial-lighting"><span class="tt-playbook-meta">Commercial &amp; Industrial LED Lighting Playbook · Chapter 94 · UL/DLC</span><h3>Industrial &amp; Commercial LED Lighting: DLC/UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/injection-molding-silicone"><span class="tt-playbook-meta">Custom Injection Molding &amp; LSR Silicone Playbook · Chapter 39 · FDA/ISO 13485</span><h3>Plastic Injection Molding &amp; LSR Silicone: FDA/ISO Text Proof &amp; Unit Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/solar-energy-hardware"><span class="tt-playbook-meta">Solar Racking &amp; BOS Hardware Playbook · Chapters 76, 73 &amp; 85 · UL 2703</span><h3>Commercial Solar Mounting &amp; BOS Hardware: UL 2703 Proof &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/casters-material-handling"><span class="tt-playbook-meta">Industrial Casters &amp; Material Handling Playbook · Chapters 83 &amp; 87 · ANSI ICWM</span><h3>Heavy-Duty Industrial Casters &amp; AGV Wheels: Load-Rating Schema &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-fasteners-valves"><span class="tt-playbook-meta">Stainless Fasteners &amp; Industrial Valves Playbook · Chapters 73 &amp; 84 · EN 10204 3.1</span><h3>DIN/ASME Stainless Fasteners &amp; Industrial Valves: MTR Schema &amp; 2026 §232/§301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/hvac-ec-fans-blowers"><span class="tt-playbook-meta">Datacenter &amp; HVAC EC Blowers Playbook · Chapter 84 · AMCA 210 &amp; UL 507</span><h3>Datacenter &amp; HVAC EC Centrifugal Fans: AMCA/UL 507 Schema &amp; 2026 §301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/robotics-motion-actuators"><span class="tt-playbook-meta">Robotics Gearboxes &amp; Servo Actuators Playbook · Chapters 84 &amp; 85 · Backlash &amp; ROS 2 Schema</span><h3>Precision Planetary/Harmonic Reducers &amp; Servo Actuators: AI Schema &amp; 2026 §301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · <a href="/tradetwin" style="color:var(--gold)">TradeTwin AI</a> · <a href="/landed-cost" style="color:var(--gold)">2026 US Duty Stack</a> · <a href="/mcp" style="color:var(--gold)">MCP</a></p>
+      <p class="footer-note">For informational purposes only — never a customs classification ruling. Candidate chapter hint (HTS Chapter 85 (e.g. 8544.42 &lt;=1,000V / 8544.60 &gt;1,000V / 8536.69 couplers — importer confirms on hts.usitc.gov)) must be confirmed by the importer of record on hts.usitc.gov.</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>

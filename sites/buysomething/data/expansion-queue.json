@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -182,7 +182,7 @@
     {
       "slug": "tradetwin/ev-charging-power-cables",
       "working_title": "UL 2251 / SAE J3400 (NACS) / IEC 62196-3 EV Charging Cable Assemblies & HV Harnesses: Schema & §301/§232 Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-01",
       "hts_chapters": [
         "85"
@@ -196,7 +196,9 @@
         "section 301",
         "section 232"
       ],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "built_at": "2026-12-03",
+      "promoted_by_auto_expand_at": "2026-12-03",
+      "promoted_signal": "Federal Register (2026-11-30): Request for Comments Concerning Proposed Modification of Section 301 Action on Brazil's Acts, Policies, and Pr"
     },
     {
       "slug": "tradetwin/nema-electrical-enclosures",
