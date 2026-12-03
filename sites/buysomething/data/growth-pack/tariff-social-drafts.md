@@ -3,8 +3,8 @@
 - **Source Federal Register Radar Date**: `2026-12-03`
 - **Publishing & Spend Status**: `0 published`, `sends: 0`, `ad_spend_usd: 0` (Owner review required; never auto-sent)
 - **Primary Cited Filing**: `2026-11-30` · `FR Doc. 2026-24231` - [Request for Comments Concerning Proposed Modification of Section 301 Action on Brazil's Acts, Policies, and Prac...](https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies)
-- **Active B2B Playbooks**: `11` live (`7` `verified_ready` staged for daily `05:20 UTC` promotion)
-- **1-Line Keyless 11-Tool MCP Install (`v1.3.0`)**: `claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp`
+- **Active B2B Playbooks**: `11` live (`9` `verified_ready` staged for daily `05:20 UTC` promotion)
+- **1-Line Keyless 12-Tool MCP Install (`v1.4.0`)**: `claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp`
 - **3-Tier Sanitized Telemetry Baseline (28d, `2026-12-02`)**: Tier-1 `paid: 0`, `tradetwin_*_own: 0`, `demand_callers: 0` (`167` non-CI MCP calls: `69` indexers, `21` `with_args` calls across `11` non-indexer callers; `calc_use_28d: 11`, `pick_open_28d: 23`; `39 USDT` BEP-20 `live`) · Tier-2 `11` Google + `1` ChatGPT on SourceRadar, `203` search + `7` AI on AGI Scorecard (raw edge hits excluded per Anti-Vanity Rule)
 
 ## Social Draft: `wechat_zhihu_xiaohongshu` (`zh-CN` · `published: false`, `sends: 0`)
@@ -16,8 +16,8 @@
 
 外贸工厂独立站普遍卡在两个盲区：第一，公差、材质与 UL/FSC/EN 10204 证书全锁在详情长图或 20MB PDF 画册里，海外工程师用 ChatGPT 和 Perplexity 寻源时直接跳过；第二，欧美买家算不清 2026-02-20 取消 IEEPA 后（HTS 基础税率 + 77 个第 99 章 301 加征项 + 232 钢铝铜规则 + 0.3464% MPF，且 $800 小包免税自 2026-06-24 起全面暂停）的到岸单价。
 
-TradeTwin 智采双擎现已覆盖 11+ 大高客单制造赛道（另已储备NEMA 4X 电气柜、洁净室 HEPA 过滤、重型液压油缸阀块、滚珠丝杠导轨等 7 个自动排期赛道）：支持 ?url= 诊断链接预填与改造前后 AI 抓取对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件（4-50 款可用 39 USDT BEP-20 一次性买断通行证，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头）。
-Claude Code 一行接入 11 工具关税与目录编译 MCP (v1.3.0，含 compile_b2b_llms_pack)：claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp
+TradeTwin 智采双擎现已覆盖 11+ 大高客单制造赛道（另已储备NEMA 4X 电气柜、洁净室 HEPA 过滤、重型液压油缸阀块、滚珠丝杠导轨等 9 个自动排期赛道）：支持 ?url= 诊断链接预填与改造前后 AI 抓取对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件（4-50 款可用 39 USDT BEP-20 一次性买断通行证，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头）。
+Claude Code 一行接入 12 工具关税、整站体检与目录编译 MCP (v1.4.0，含 audit_supplier_sitemap & compile_b2b_llms_pack)：claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp
 免费实测入口：https://source.agiscorecard.com/zh/tradetwin?utm_source=zh_social&utm_medium=social&utm_campaign=tradetwin-audit-zh
 联邦公报原文：https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies
 ```
@@ -29,7 +29,7 @@ New Federal Register trade filing (2026-11-30, Doc. 2026-24231) matched 'section
 
 Two bottlenecks stall B2B factory shortlists in 2026. First, OEM capabilities (tolerances, alloy grades, UL/DLC/FSC/AMCA/EN 10204 test clauses) sit inside rasterized JPG banners or PDF catalogs that AI sourcing assistants skip. Second, US importers hesitate to order samples until they verify post-IEEPA landed unit cost (MFN HTS base + 77 Chapter-99 Section 301 headings + Section 232 + 0.3464% MPF, with the $800 de minimis exemption suspended across all modes since 2026-06-24).
 
-TradeTwin AI now ships with 11+ OEM vertical playbooks (+7 verified_ready verticals queued for daily rollout), shareable ?url= 6-gate audit links, 1-3 SKU free /llms.txt + ItemList JSON-LD compilation (and a one-time 39 USDT BEP-20 50-SKU pass with a browser-memory printable Commercial Receipt / Technical Service Voucher), plus an 11-tool keyless HTTP MCP v1.3.0 including compile_b2b_llms_pack (claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp).
+TradeTwin AI now ships with 11+ OEM vertical playbooks (+9 verified_ready verticals queued for daily rollout), shareable ?url= 6-gate audit links, 1-3 SKU free /llms.txt + ItemList JSON-LD compilation (and a one-time 39 USDT BEP-20 50-SKU pass with a browser-memory printable Commercial Receipt / Technical Service Voucher), plus an 12-tool keyless HTTP MCP v1.4.0 including audit_supplier_sitemap & compile_b2b_llms_pack (claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp).
 Workbench: https://source.agiscorecard.com/tradetwin?utm_source=linkedin&utm_medium=social&utm_campaign=tradetwin-audit-en
 Official filing: https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies
 ```
@@ -39,7 +39,7 @@ Official filing: https://www.federalregister.gov/documents/2026/11/30/2026-24231
 ```text
 Federal Register (2026-11-30, 2026-24231): "Request for Comments Concerning Pro..."
 
-Compile 1-3 OEM SKUs free via 11-tool MCP v1.3.0 (/llms.txt + §301 math):
+Compile 1-3 OEM SKUs free via 12-tool MCP v1.4.0 (/llms.txt + §301 math):
 https://source.agiscorecard.com/tradetwin?utm_source=x&utm_medium=social&utm_campaign=tradetwin-audit-en
 ```
 
@@ -47,8 +47,8 @@ https://source.agiscorecard.com/tradetwin?utm_source=x&utm_medium=social&utm_cam
 
 ### `outbound-zh-industrial-belt-audit` (`zh-CN` · `owner_1to1_diagnostic_review_only`)
 - **Target ICP**: 苏州/昆山/乐清/宁波/深圳东莞 10-300 人外贸独立站工厂（CNC、NEMA 4X 电气柜、充电枪线、洁净室 HEPA、重型液压件、紧固件、EC 风机、滚珠丝杠导轨、液冷板换与 400G/800G 光模块跳线）
-- **April Dunford Positioning**: 对比通用 llms.txt 导出工具（Firecrawl/Mintlify 仅抓营销散文、无工程公差 PropertyValue 与关税栈）、传统建站 SaaS（询盘云/领动仍困在长图+PDF 画册）及进口商端工具（SimplyDuty 按次收费且不可嵌入产品页），TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢、11 工具免密钥 MCP (v1.3.0) 与 3 秒到岸核价转化基础设施。
-- **Helmer 7 Powers Moat**: Process Power + 官方数据管线：每日自动同步美国联邦公报（如 FR Doc. 2026-24231）、USITC 77 项第 99 章 301 阶梯、CPSC 召回库、11 工具 MCP (含 compile_b2b_llms_pack) 及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 3408、UL 1995、CMIS 5.2、EN 10204 3.1），通用 CMS 插件无法复制。
+- **April Dunford Positioning**: 对比通用 llms.txt 导出工具（Firecrawl/Mintlify 仅抓营销散文、无工程公差 PropertyValue 与关税栈）、传统建站 SaaS（询盘云/领动仍困在长图+PDF 画册）及进口商端工具（SimplyDuty 按次收费且不可嵌入产品页），TradeTwin 是专为离散制造出海独立站打造的 AI 寻源规格中枢、12 工具免密钥 MCP (v1.4.0) 与 3 秒到岸核价转化基础设施。
+- **Helmer 7 Powers Moat**: Process Power + 官方数据管线：每日自动同步美国联邦公报（如 FR Doc. 2026-24231）、USITC 77 项第 99 章 301 阶梯、CPSC 召回库、12 工具 MCP (含 audit_supplier_sitemap 与 compile_b2b_llms_pack) 及细分行业工程标准核验（UL 508A、UL 2251、EN 1822、ISO 3408、UL 1995、CMIS 5.2、EN 10204 3.1），通用 CMS 插件无法复制。
 - **JTBD Four Forces**: 破除惯性（Habit）：支持 ?url= 参数安全预填专属体检链接（仅限公开 http/https 域名、绝不自动发包且自动从地址栏剥离不入库）、一键复制诊断链接、网址自动抓品及 1-3 款免费编译；消除焦虑（Anxiety）：三档参考 FOB 价格护栏保护工厂底价不外泄，明确标注非约束性参考税目（由进口商在 hts.usitc.gov 核准），且 39 USDT 结账弹窗提供凭证样本预览、验真后在纯浏览器内存生成可打印商业收据 / 技术服务凭证（含 txHash 与公司抬头，零服务端留存，如实定位为商业技术服务凭证而非国内税务发票）。
 
 ```text
@@ -56,13 +56,13 @@ https://source.agiscorecard.com/tradetwin?utm_source=x&utm_medium=social&utm_cam
 主题：贵司独立站产品页在 ChatGPT/Perplexity 寻源中的 PDF 参数盲区与 2026 美国 301/232 核价实测
 
 您好，我们对照最新美国联邦公报（2026-11-30 FR Doc. 2026-24231）和 AI 寻源检索规则做了一轮独立站技术体检：当公差、UL/ISO 标准号与外箱材积锁在图片或 PDF 画册时，OAI-SearchBot 与 PerplexityBot 会直接跳过页面。
-您可在 TradeTwin 智采双擎打开 ?url= 预填体检链接或免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比并一键复制专属诊断链接，免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.3.0 11 工具免密钥 MCP 的 compile_b2b_llms_pack；若需整站 50 款批量编译，支持 39 USDT BEP-20 一次性买断通行证，链上验真即享纯浏览器内存可打印商业收据 / 技术服务凭证）：
+您可在 TradeTwin 智采双擎打开 ?url= 预填体检链接或免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比并一键复制专属诊断链接，免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.4.0 12 工具免密钥 MCP 的 compile_b2b_llms_pack；若需整站 50 款批量编译，支持 39 USDT BEP-20 一次性买断通行证，链上验真即享纯浏览器内存可打印商业收据 / 技术服务凭证）：
 https://source.agiscorecard.com/zh/tradetwin?utm_source=zh_social&utm_medium=social&utm_campaign=tradetwin-audit-zh
 ```
 
 ### `outbound-en-mcp-developer-procurement` (`en` · `github_mcp_registry_docs_review_only`)
 - **Target ICP**: AI coding/procurement workflow builders (Claude Code, Cursor, Windsurf) & US/EU hardware sourcing leads
-- **April Dunford Positioning**: Unlike static LLM training cutoffs that hallucinate expired $800 de minimis rules or paid-per-call customs APIs (SimplyDuty/Freightos), SourceRadar + TradeTwin provides a keyless 11-tool streamable HTTP MCP server (v1.3.0) backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets.
+- **April Dunford Positioning**: Unlike static LLM training cutoffs that hallucinate expired $800 de minimis rules or paid-per-call customs APIs (SimplyDuty/Freightos), SourceRadar + TradeTwin provides a keyless 12-tool streamable HTTP MCP server (v1.4.0) backed by dated Federal Register, USITC, CBP CROSS, and CPSC datasets.
 - **Helmer 7 Powers Moat**: Cornered Official Pipeline + Zero-Friction Distribution: 77 Chapter-99 Section 301 headings, post-2026-02-20 IEEPA stack, 2026-06-24 de minimis suspension check, live supplier HTML 6-gate audit, carton CBM landed-cost math, and 1-3 SKU free /llms.txt + ItemList JSON-LD compilation (compile_b2b_llms_pack) in one keyless endpoint.
 - **JTBD Four Forces**: Crushes Habit friction via 1-line CLI install (`claude mcp add`) and direct in-agent `compile_b2b_llms_pack` compilation (1-3 SKUs free, 4-50 SKUs previews 3 and links to /tradetwin#batch); neutralizes compliance and finance Anxiety by refusing to guess missing HTS rates (confirm on hts.usitc.gov), exposing bounded /api/mcp-usage telemetry, and providing a browser-memory printable Commercial Receipt / Technical Service Voucher on 39 USDT passes.
 
@@ -70,7 +70,7 @@ https://source.agiscorecard.com/zh/tradetwin?utm_source=zh_social&utm_medium=soc
 [Owner-Review Draft Only - sends: 0]
 Most AI coding and procurement agents still rely on pre-2026 tariff assumptions and quote the suspended $800 US de minimis threshold.
 
-Connect the official keyless SourceRadar + TradeTwin 11-tool HTTP MCP server (v1.3.0) in one line:
+Connect the official keyless SourceRadar + TradeTwin 12-tool HTTP MCP server (v1.4.0) in one line:
 claude mcp add --transport http sourceradar https://source.agiscorecard.com/api/mcp
 
 Tools include duty_stack_rules, check_import_claim, landed_cost, duty_passport, section_301_ladder (77 Chapter-99 headings), classification_rulings, import_rule_changes (latest: 2026-11-30 Doc. 2026-24231), recall_check, audit_supplier_page, b2b_carton_landed_cost, and compile_b2b_llms_pack (compiles 1-3 OEM SKUs free into /llms.txt + ItemList JSON-LD, never guesses HTS rates; confirm on hts.usitc.gov).
@@ -79,7 +79,7 @@ Docs & schema workbench: https://source.agiscorecard.com/mcp?utm_source=github&u
 
 ### `outbound-en-industrial-buyer-playbooks` (`en` · `linkedin_engineering_communities_review_only`)
 - **Target ICP**: US/EU UL 508A panel shops, EV depot engineers, cleanroom EPCs, robotics, linear-motion, liquid-cooling & 400G/800G optical OEMs
-- **April Dunford Positioning**: Replaces 48-hour WeChat freight-forwarder quotes and unverified directory listings with 11+ deterministic OEM vertical playbooks (+7 staged industrial verticals: nema-electrical-enclosures, cleanroom-hepa-filtration, hydraulic-cylinders-manifolds, linear-motion-guides-ballscrews, industrial-heat-exchangers-chillers, pneumatic-valves-air-prep, optical-transceivers-fiber-cables) pairing HTML engineering clauses with 3-second CBM landed cost.
+- **April Dunford Positioning**: Replaces 48-hour WeChat freight-forwarder quotes and unverified directory listings with 11+ deterministic OEM vertical playbooks (+9 staged industrial verticals: nema-electrical-enclosures, cleanroom-hepa-filtration, hydraulic-cylinders-manifolds, linear-motion-guides-ballscrews, industrial-heat-exchangers-chillers, pneumatic-valves-air-prep, optical-transceivers-fiber-cables, machine-vision-telecentric-optics, technical-ceramics-alumina-aln) pairing HTML engineering clauses with 3-second CBM landed cost.
 - **Helmer 7 Powers Moat**: Category-Specific Boundary Disambiguation + Embedded Switching Costs: separates 8544.42 EV cables (25% Section 301) from 8703.80 EVs (100%), 8538.10 empty NEMA 4X cabinets from 8537.10 wired panels, 8421.39 passive HEPA cassettes from 8414.59 motorized FFUs, and 8483.40 ball screws from 8482.10 linear blocks.
 - **JTBD Four Forces**: Maximizes 5-second Pull via shareable ?url= 6-gate audit prefill links, Before/After AI extraction proof, and interactive Section 232 % / Section 301 % Shadow-DOM calculator; reduces B2B Anxiety via 3-Tier Indicative FOB Guardrails and a browser-memory printable Commercial Receipt / Technical Service Voucher (txHash + company title, zero server PII) for the 39 USDT 50-SKU pass.
 
@@ -88,6 +88,6 @@ Docs & schema workbench: https://source.agiscorecard.com/mcp?utm_source=github&u
 Why do 90% of OEM supplier pages get skipped when hardware engineers prompt ChatGPT or Claude for UL 508A cabinets, SAE J3400 HV cables, ISO 3408 C3 ball screws, UL 1995 cold plates, or CMIS 5.2 400G/800G transceivers?
 
 Specs sit inside raster PDFs, and nobody wants to wait 48 hours on WhatsApp just to check post-2026-06-24 Ocean LCL + Section 301/232 landed cost.
-Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 11-tool MCP v1.3.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview 11+ vertical playbooks:
+Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 12-tool MCP v1.4.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview 11+ vertical playbooks:
 https://source.agiscorecard.com/tradetwin?utm_source=linkedin&utm_medium=social&utm_campaign=tradetwin-audit-en
 ```

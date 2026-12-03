@@ -1,6 +1,6 @@
 # Free AI & AGI Tools and Workplace Practice
 
-_Last updated: December 2, 2026 · Start free without an account_
+_Last updated: December 3, 2026 · Start free without an account_
 
 **Answer:** Start with a concrete question: examine prediction evidence, change AI development assumptions or practise a work task. Each tool identifies its own data and limits. Trackers use published verdicts; the future simulator combines company sources with explicit model assumptions. Simulation frequencies are not calibrated future probabilities. Local records and exports are free; optional AGI membership adds cloud storage and version history.
 
@@ -13,8 +13,8 @@ This Markdown mirror is generated from the page; the HTML page is canonical.
 
 Check which published security advisories apply to Codex CLI and Claude Code, then test a model response using a fictional task.
 
-Codex CLI Newest stable version in snapshot 0.172.0 (https://github.com/openai/codex/releases/tag/rust-v0.172.0) · 2026-11-24 00:03:55 UTC Release source checked · 2026-12-01 19:56:48 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-01 19:56:50 UTC Official releases (https://github.com/openai/codex/releases)
+Codex CLI Newest stable version in snapshot 0.173.0 (https://github.com/openai/codex/releases/tag/rust-v0.173.0) · 2026-12-02 02:16:28 UTC Release source checked · 2026-12-03 01:06:22 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-03 01:06:25 UTC Official releases (https://github.com/openai/codex/releases)
 
-Claude Code Newest stable version in snapshot 2.1.333 (https://github.com/anthropics/claude-code/releases/tag/v2.1.333) · 2026-11-30 22:30:49 UTC Release source checked · 2026-12-01 19:56:48 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-01 19:56:50 UTC Official releases (https://github.com/anthropics/claude-code/releases)
+Claude Code Newest stable version in snapshot 2.1.335 (https://github.com/anthropics/claude-code/releases/tag/v2.1.335) · 2026-12-03 00:17:36 UTC Release source checked · 2026-12-03 01:06:22 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-03 01:06:25 UTC Official releases (https://github.com/anthropics/claude-code/releases)
 
 Source records: stable releases (https://agiscorecard.com/futures-assets/release-checks/releases.json), package advisories (https://agiscorecard.com/futures-assets/release-checks/advisories.json), model announcements (https://agiscorecard.com/futures-assets/release-checks/models.json) and public run evidence (https://agiscorecard.com/futures-assets/release-checks/runs.json).

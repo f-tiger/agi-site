@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.f-tiger/us-import-duty-facts",
-  "description": "US import tariffs (301/CBP/recalls) + B2B supplier audit, carton landed-cost & /llms.txt MCP.",
-  "version": "1.3.0",
+  "description": "US import tariffs (301/CBP/recalls) + B2B sitemap/page audit, carton landed-cost & /llms.txt MCP.",
+  "version": "1.4.0",
   "websiteUrl": "https://source.agiscorecard.com/mcp",
   "remotes": [
     {

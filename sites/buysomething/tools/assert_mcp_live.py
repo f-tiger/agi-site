@@ -15,7 +15,7 @@ import sys
 
 REGISTRY_VERSION = json.loads((Path(__file__).resolve().parent.parent / "server.json").read_text())["version"]
 TRACKERS = ["?tag=", "&tag=", "?ref=", "&ref=", "utm_", "amzn.to", "/dp/"]
-EXPECTED_TOOL_COUNT = 11
+EXPECTED_TOOL_COUNT = 12
 
 
 def check(init_resp, call_resp, list_resp=None, compile_resp=None):
@@ -50,6 +50,8 @@ def check(init_resp, call_resp, list_resp=None, compile_resp=None):
                 bad.append("tools/list returned %d tools (expected %d)" % (len(tools), EXPECTED_TOOL_COUNT))
             if "compile_b2b_llms_pack" not in names:
                 bad.append("tools/list missing compile_b2b_llms_pack")
+            if "audit_supplier_sitemap" not in names:
+                bad.append("tools/list missing audit_supplier_sitemap")
         except Exception as e:
             bad.append("tools/list response unusable: %s" % e)
 
@@ -85,7 +87,8 @@ def selftest():
     good_call = {"result": {"structuredContent": {"matched": [{"verdict": "false since 2026-06-24", "sources": ["https://www.federalregister.gov/x"]}]}}}
     good_list = {
         "result": {
-            "tools": [{"name": "compile_b2b_llms_pack"}] + [{"name": "tool_%d" % i} for i in range(EXPECTED_TOOL_COUNT - 1)]
+            "tools": [{"name": "compile_b2b_llms_pack"}, {"name": "audit_supplier_sitemap"}]
+            + [{"name": "tool_%d" % i} for i in range(EXPECTED_TOOL_COUNT - 2)]
         }
     }
     good_compile = {

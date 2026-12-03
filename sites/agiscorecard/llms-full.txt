@@ -153,7 +153,7 @@ URL: https://agiscorecard.com/zh/agents/
 ## AGI Scorecard Data for AI Agents: JSON, Feed, llms.txt
 
 URL: https://agiscorecard.com/for-agents
-Last updated: December 2, 2026 · Updated as verdicts change
+Last updated: December 3, 2026 · Updated as verdicts change
 
 AGI Scorecard verdicts can be reused under CC BY 4.0 through data.json. The AGI Scorecard publishes its full dataset at /data.json (all 8 graded Situational Awareness predictions with verdicts, evidence, sources and, for each, a written flip condition, a resolution date, a watch item or the stated blocker, plus the forecaster-timeline table), an Atom feed of new & updated pages at /feed.xml, and an AI-crawler index at /llms.txt. Credit AGI Scorecard and link to the dataset. Independent grades and other third-party materials retain their source terms.
 
@@ -450,7 +450,7 @@ A: Up to €15 million or 3% of total worldwide annual turnover, whichever is hi
 ## Which AI Agent Protocols Are Actually Used? (2026)
 
 URL: https://agiscorecard.com/which-agent-protocols-are-actually-used
-Last updated: December 2, 2026 · Adoption scoreboard, re-checked as evidence changes
+Last updated: December 3, 2026 · Adoption scoreboard, re-checked as evidence changes
 
 Two tiers, one honest read. MCP is the only agent protocol with cross-vendor production adoption you can verify. A2A is institutionally backed but shows little observable usage. And the agent- payments layer — x402, ACP, AP2, TAP — is a standards war running well ahead of its market: x402 transactions collapsed ~92% and OpenAI itself retreated from in-chat checkout in March 2026.
 
@@ -1648,7 +1648,7 @@ A: It's ranked by how soon each forecaster says AGI arrives — soonest date fir
 ## Free AI & AGI Tools and Workplace Practice
 
 URL: https://agiscorecard.com/ai-tools
-Last updated: December 2, 2026 · Start free without an account
+Last updated: December 3, 2026 · Start free without an account
 
 Start with a concrete question: examine prediction evidence, change AI development assumptions or practise a work task. Each tool identifies its own data and limits. Trackers use published verdicts; the future simulator combines company sources with explicit model assumptions. Simulation frequencies are not calibrated future probabilities. Local records and exports are free; optional AGI membership adds cloud storage and version history.
 
@@ -1656,9 +1656,9 @@ Start with a concrete question: examine prediction evidence, change AI developme
 
 Check which published security advisories apply to Codex CLI and Claude Code, then test a model response using a fictional task.
 
-Codex CLI Newest stable version in snapshot 0.172.0 (https://github.com/openai/codex/releases/tag/rust-v0.172.0) · 2026-11-24 00:03:55 UTC Release source checked · 2026-12-01 19:56:48 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-01 19:56:50 UTC Official releases (https://github.com/openai/codex/releases)
+Codex CLI Newest stable version in snapshot 0.173.0 (https://github.com/openai/codex/releases/tag/rust-v0.173.0) · 2026-12-02 02:16:28 UTC Release source checked · 2026-12-03 01:06:22 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-03 01:06:25 UTC Official releases (https://github.com/openai/codex/releases)
 
-Claude Code Newest stable version in snapshot 2.1.333 (https://github.com/anthropics/claude-code/releases/tag/v2.1.333) · 2026-11-30 22:30:49 UTC Release source checked · 2026-12-01 19:56:48 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-01 19:56:50 UTC Official releases (https://github.com/anthropics/claude-code/releases)
+Claude Code Newest stable version in snapshot 2.1.335 (https://github.com/anthropics/claude-code/releases/tag/v2.1.335) · 2026-12-03 00:17:36 UTC Release source checked · 2026-12-03 01:06:22 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-03 01:06:25 UTC Official releases (https://github.com/anthropics/claude-code/releases)
 
 Source records: stable releases (https://agiscorecard.com/futures-assets/release-checks/releases.json), package advisories (https://agiscorecard.com/futures-assets/release-checks/advisories.json), model announcements (https://agiscorecard.com/futures-assets/release-checks/models.json) and public run evidence (https://agiscorecard.com/futures-assets/release-checks/runs.json).
 
@@ -1667,7 +1667,7 @@ Source records: stable releases (https://agiscorecard.com/futures-assets/release
 ## 免费 AI 工具合集：研究、情景推演与工作实操
 
 URL: https://agiscorecard.com/zh/ai-tools
-工具合集更新：2026 年 12 月 2 日。部分工具可选云端会员。
+工具合集更新：2026 年 12 月 3 日。部分工具可选云端会员。
 
 从具体问题开始：核对预测证据、调整 AI 发展假设，或练习工作任务。各工具标明自己的数据、方法与限制；预测追踪器使用 公开判定数据 ，未来推演使用公开公司来源和明确的模型假设。推演路径比例不代表未来真实概率。本机记录与导出免费；需要跨设备保留版本时可选择现有 AGI 云端会员。
 
@@ -1687,9 +1687,9 @@ A: 不能，任何诚实的工具都做不到。它们做的是另一件更有�
 
 按版本核对 Codex CLI 和 Claude Code 适用的公开安全公告，再用虚构任务检验模型回答。
 
-Codex CLI 快照中的最新稳定版 0.172.0 (https://github.com/openai/codex/releases/tag/rust-v0.172.0) · 2026-11-24 00:03:55 UTC 已核对来源 · 2026-12-01 19:56:48 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 最近一次读取成功 · 2026-12-01 19:56:50 UTC 官方发布记录 (https://github.com/openai/codex/releases)
+Codex CLI 快照中的最新稳定版 0.173.0 (https://github.com/openai/codex/releases/tag/rust-v0.173.0) · 2026-12-02 02:16:28 UTC 已核对来源 · 2026-12-03 01:06:22 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 最近一次读取成功 · 2026-12-03 01:06:25 UTC 官方发布记录 (https://github.com/openai/codex/releases)
 
-Claude Code 快照中的最新稳定版 2.1.333 (https://github.com/anthropics/claude-code/releases/tag/v2.1.333) · 2026-11-30 22:30:49 UTC 已核对来源 · 2026-12-01 19:56:48 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 最近一次读取成功 · 2026-12-01 19:56:50 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
+Claude Code 快照中的最新稳定版 2.1.335 (https://github.com/anthropics/claude-code/releases/tag/v2.1.335) · 2026-12-03 00:17:36 UTC 已核对来源 · 2026-12-03 01:06:22 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 最近一次读取成功 · 2026-12-03 01:06:25 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
 
 来源数据：稳定版本 (https://agiscorecard.com/futures-assets/release-checks/releases.json)、公开安全公告 (https://agiscorecard.com/futures-assets/release-checks/advisories.json)、模型发布 (https://agiscorecard.com/futures-assets/release-checks/models.json)、公开实测 (https://agiscorecard.com/futures-assets/release-checks/runs.json)。
 

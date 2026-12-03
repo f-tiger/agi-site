@@ -1341,3 +1341,91 @@ header.site-header .main-nav a.active-nav {
   }
 }
 
+.tt-sitemap-report {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.tt-sm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tt-sm-head h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.tt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tt-sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.tt-sm-table th,
+.tt-sm-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tt-sm-url {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 260px;
+}
+
+.tt-sm-score {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tt-sm-score.pass { color: var(--green); }
+.tt-sm-score.warn { color: var(--gold); }
+.tt-sm-score.fail { color: var(--red); }
+
+.tt-sm-gaps {
+  margin: 12px 0 0 18px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.tt-sm-upgrade {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tt-fiat-demand {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  max-width: 100%;
+}
+
+.tt-fiat-notice {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+

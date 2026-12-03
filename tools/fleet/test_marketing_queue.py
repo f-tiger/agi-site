@@ -99,10 +99,10 @@ class MarketingQueueTests(unittest.TestCase):
   tt_entries=[c for c in catalog['campaigns'] if c['id'].startswith('tradetwin-')]
   self.assertEqual([c['id'] for c in tt_entries],tt_ids)
   for c in tt_entries:
-   self.assertEqual(dt.date.fromisoformat(c['reviewed_at']).isoformat(),'2026-12-02')
+   self.assertEqual(dt.date.fromisoformat(c['reviewed_at']).isoformat(),'2026-12-03')
    self.assertNotIn('—',c['draft'])
   tt_day=max(c['reviewed_at'] for c in tt_entries)
-  self.assertEqual(tt_day,'2026-12-02')
+  self.assertEqual(tt_day,'2026-12-03')
   self.assertLessEqual(tt_day,dt.date.today().isoformat())
   # Even when BPJ checkout is live, buysomething paid pass must stay blocked until buysomething's own status is live.
   bpj_only={'ok':True,'selling':True,'mode':'live'}
@@ -118,7 +118,7 @@ class MarketingQueueTests(unittest.TestCase):
   by_id_live={r['id']:r for r in plan_live['campaigns']}
   self.assertEqual(by_id_live['tradetwin-batch50-pass']['state'],'draft_ready')
   # Fail-closed guard when today < reviewed_at (age < 0) or today - reviewed_at > 30 days (age = 31 > 30).
-  for stale_day in ['2026-11-30','2027-01-02']:
+  for stale_day in ['2026-11-30','2027-01-03']:
    by_stale={r['id']:r for r in compile_plan(catalog,both_live,stale_day)['campaigns']}
    for cid in tt_ids:
     self.assertEqual(by_stale[cid]['state'],'blocked')

@@ -1,6 +1,6 @@
 # 免费 AI 工具合集：研究、情景推演与工作实操
 
-_工具合集更新：2026 年 12 月 2 日。部分工具可选云端会员。_
+_工具合集更新：2026 年 12 月 3 日。部分工具可选云端会员。_
 
 **Answer:** 从具体问题开始：核对预测证据、调整 AI 发展假设，或练习工作任务。各工具标明自己的数据、方法与限制；预测追踪器使用 公开判定数据 ，未来推演使用公开公司来源和明确的模型假设。推演路径比例不代表未来真实概率。本机记录与导出免费；需要跨设备保留版本时可选择现有 AGI 云端会员。
 
@@ -31,8 +31,8 @@ This Markdown mirror is generated from the page; the HTML page is canonical.
 
 按版本核对 Codex CLI 和 Claude Code 适用的公开安全公告，再用虚构任务检验模型回答。
 
-Codex CLI 快照中的最新稳定版 0.172.0 (https://github.com/openai/codex/releases/tag/rust-v0.172.0) · 2026-11-24 00:03:55 UTC 已核对来源 · 2026-12-01 19:56:48 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 最近一次读取成功 · 2026-12-01 19:56:50 UTC 官方发布记录 (https://github.com/openai/codex/releases)
+Codex CLI 快照中的最新稳定版 0.173.0 (https://github.com/openai/codex/releases/tag/rust-v0.173.0) · 2026-12-02 02:16:28 UTC 已核对来源 · 2026-12-03 01:06:22 UTC 发布方安全公告 (https://github.com/openai/codex/security/advisories) · 最近一次读取成功 · 2026-12-03 01:06:25 UTC 官方发布记录 (https://github.com/openai/codex/releases)
 
-Claude Code 快照中的最新稳定版 2.1.333 (https://github.com/anthropics/claude-code/releases/tag/v2.1.333) · 2026-11-30 22:30:49 UTC 已核对来源 · 2026-12-01 19:56:48 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 最近一次读取成功 · 2026-12-01 19:56:50 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
+Claude Code 快照中的最新稳定版 2.1.335 (https://github.com/anthropics/claude-code/releases/tag/v2.1.335) · 2026-12-03 00:17:36 UTC 已核对来源 · 2026-12-03 01:06:22 UTC 发布方安全公告 (https://github.com/anthropics/claude-code/security/advisories) · 最近一次读取成功 · 2026-12-03 01:06:25 UTC 官方发布记录 (https://github.com/anthropics/claude-code/releases)
 
 来源数据：稳定版本 (https://agiscorecard.com/futures-assets/release-checks/releases.json)、公开安全公告 (https://agiscorecard.com/futures-assets/release-checks/advisories.json)、模型发布 (https://agiscorecard.com/futures-assets/release-checks/models.json)、公开实测 (https://agiscorecard.com/futures-assets/release-checks/runs.json)。

@@ -96,27 +96,28 @@ const ok = (c, m) => {
 const serverManifest = JSON.parse(await readFile(new URL("../server.json", import.meta.url), "utf8"));
 const registryVersion = serverManifest.version;
 ok(
-  registryVersion === "1.3.0" && serverManifest.description.length <= 100 && serverManifest.name === "io.github.f-tiger/us-import-duty-facts",
-  "server.json:v1.3.0 且 description <= 100 字符(" + serverManifest.description.length + " chars)"
+  registryVersion === "1.4.0" && serverManifest.description.length <= 100 && serverManifest.name === "io.github.f-tiger/us-import-duty-facts",
+  "server.json:v1.4.0 且 description <= 100 字符(" + serverManifest.description.length + " chars)"
 );
 const mcpHtml = await readFile(path.join(SITE, "mcp.html"), "utf8");
 ok(
-  mcpHtml.includes("v1.3.0") &&
-    mcpHtml.includes("11 keyless tools") &&
-    mcpHtml.includes("The eleven tools") &&
+  mcpHtml.includes("v1.4.0") &&
+    mcpHtml.includes("12 keyless tools") &&
+    mcpHtml.includes("The twelve tools") &&
     mcpHtml.includes("compile_b2b_llms_pack") &&
-    !mcpHtml.includes("MCP server v1.2") &&
-    !mcpHtml.includes("The ten tools") &&
+    mcpHtml.includes("audit_supplier_sitemap") &&
+    !mcpHtml.includes("MCP server v1.3") &&
+    !mcpHtml.includes("The eleven tools") &&
     !/five tools/i.test(mcpHtml),
-  "site/mcp.html:已同步 v1.3.0 / 11 个工具 / compile_b2b_llms_pack,零陈旧 5/10 工具漂移"
+  "site/mcp.html:已同步 v1.4.0 / 12 个工具 / audit_supplier_sitemap,零陈旧 5/10/11 工具漂移"
 );
 const d = await (await call("/api/mcp")).json();
 ok(
-  d.tools.length === 11 &&
+  d.tools.length === 12 &&
     d.version === registryVersion &&
     d.protocol.streamable_http.includes("/api/mcp") &&
     /GET or POST/.test(d.protocol.rest_fallback),
-  "GET /api/mcp 描述符:11 个工具 + v1.3.0 + JSON-RPC 与 GET/POST REST 调用方式"
+  "GET /api/mcp 描述符:12 个工具 + v1.4.0 + JSON-RPC 与 GET/POST REST 调用方式"
 );
 
 // 2) initialize
@@ -132,10 +133,11 @@ ok(
 // 3) tools/list
 const list = await rpc("tools/list", {});
 ok(
-  list.result.tools.length === 11 &&
+  list.result.tools.length === 12 &&
     list.result.tools.some((t) => t.name === "compile_b2b_llms_pack") &&
+    list.result.tools.some((t) => t.name === "audit_supplier_sitemap") &&
     list.result.tools.every((t) => t.description && t.inputSchema),
-  "tools/list:11 个工具(含 compile_b2b_llms_pack)都有描述与 schema"
+  "tools/list:12 个工具(含 compile_b2b_llms_pack 与 audit_supplier_sitemap)都有描述与 schema"
 );
 
 // 4) landed_cost 算术逐项可核对
@@ -741,7 +743,7 @@ ok(rows.length === beforeNoLog, "协议握手、列表发现与未知工具均 0
       usageRes.headers.get("x-robots-tag") === "noindex" &&
       usageJson.ok === true &&
       usageJson.server === "io.github.f-tiger/us-import-duty-facts" &&
-      usageJson.version === "1.3.0" &&
+      usageJson.version === "1.4.0" &&
       usageJson.authenticated_principals === null &&
       usageJson.window.start === "2026-11-04" &&
       usageJson.window.end_exclusive === "2026-12-02" &&
@@ -759,6 +761,58 @@ ok(rows.length === beforeNoLog, "协议握手、列表发现与未知工具均 0
       typeof usageJson.limitations === "string",
     "GET /api/mcp-usage(SQLite):严格闭区间 [2026-11-04, 2026-12-02) 排除首尾界外日/旧 mcp_call/非法工具与信号,汇总精确对齐"
   );
+
+  // 15b) audit_supplier_sitemap (12th tool): SSRF block + multi-page sitemap audit + 3-page free ceiling
+  const smSsrf = await rpc("tools/call", {
+    name: "audit_supplier_sitemap",
+    arguments: { url: "http://127.0.0.1/sitemap.xml" },
+  });
+  ok(
+    smSsrf.result && smSsrf.result.isError === true,
+    "audit_supplier_sitemap:拦截内网/loopback SSRF 目标"
+  );
+  const origFetchSm = globalThis.fetch;
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /\n", { status: 200 });
+    if (s.endsWith("/sitemap.xml")) {
+      return new Response(
+        '<?xml version="1.0"?><urlset>' +
+          "<url><loc>https://optics-oem.com/products/lens-05x</loc></url>" +
+          "<url><loc>https://optics-oem.com/products/lens-10x</loc></url>" +
+          "<url><loc>https://optics-oem.com/products/lens-20x</loc></url>" +
+          "<url><loc>https://optics-oem.com/products/lens-40x</loc></url>" +
+          "</urlset>",
+        { status: 200 }
+      );
+    }
+    return new Response(
+      '<!doctype html><html><head><title>OEM Bi-Telecentric Lens</title></head><body><h1>0.5x Lens</h1><table><tr><th>MOQ</th><td>10 pcs</td></tr></table></body></html>',
+      { status: 200 }
+    );
+  };
+  try {
+    const smOk = await rpc("tools/call", {
+      name: "audit_supplier_sitemap",
+      arguments: { url: "https://optics-oem.com/sitemap.xml", max_urls: 5, market: "US" },
+    });
+    const sc = smOk.result && smOk.result.structuredContent;
+    ok(
+      smOk.result.isError === false &&
+        sc.ok === true &&
+        sc.pages_audited === 3 &&
+        sc.discovered_total === 4 &&
+        sc.truncated_count === 1 &&
+        typeof sc.avg_score === "number" &&
+        sc.upgrade &&
+        sc.upgrade.price === "39 USDT" &&
+        sc.sources &&
+        sc.as_of,
+      "audit_supplier_sitemap:4 页 sitemap 免费审计 3 页 + 返回 truncated_count=1 与 39 USDT 升级指引"
+    );
+  } finally {
+    globalThis.fetch = origFetchSm;
+  }
 
   const workerUsageRes = await worker.fetch(new Request("https://source.agiscorecard.com/api/mcp-usage"), { EV: d1Adapter, ASSETS: env.ASSETS }, ctx);
   const workerUsageMethodRes = await worker.fetch(
