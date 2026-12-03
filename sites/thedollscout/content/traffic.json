@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Includes bot and crawler traffic, which on a new site is most of it — read it as a floor, not as humans.",
   "zone": "thedollscout.com",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-12-01"
+    "until": "2026-12-02"
   },
   "days": {
     "2026-07-26": {
@@ -7654,6 +7654,75 @@
         "BR": 462,
         "KR": 402,
         "FR": 397
+      }
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "requests": 15699,
+      "pageViews": 4262,
+      "uniques": 3076,
+      "byIpType": {
+        "noRecord": 11090,
+        "unknown": 4157,
+        "searchEngine": 375,
+        "allowlist": 77
+      },
+      "byBrowser": {
+        "Unknown": 1875,
+        "Chrome": 1223,
+        "AppleBot": 477,
+        "Curl": 186,
+        "MobileSafari": 138,
+        "Firefox": 116,
+        "Safari": 74,
+        "ChromeMobile": 41,
+        "Edge": 34,
+        "BingBot": 32,
+        "FirefoxMobile": 25,
+        "GoogleBot": 23,
+        "YandexBot": 18
+      },
+      "byContentType": {
+        "json": 6079,
+        "html": 4851,
+        "txt": 1716,
+        "empty": 1428,
+        "js": 1272,
+        "css": 245,
+        "xml": 28,
+        "svg": 25,
+        "unknown": 21,
+        "pdf": 18,
+        "png": 10,
+        "zip": 3,
+        "jpeg": 3
+      },
+      "byStatus": {
+        "200": 11733,
+        "202": 482,
+        "204": 53,
+        "206": 14,
+        "301": 119,
+        "303": 161,
+        "304": 90,
+        "308": 97,
+        "400": 1806,
+        "401": 6,
+        "403": 12,
+        "404": 502,
+        "405": 584,
+        "410": 31,
+        "499": 9
+      },
+      "topCountries": {
+        "US": 10536,
+        "CN": 584,
+        "FI": 519,
+        "SG": 477,
+        "KR": 445,
+        "FR": 403,
+        "HK": 357,
+        "NL": 340
       }
     }
   }
