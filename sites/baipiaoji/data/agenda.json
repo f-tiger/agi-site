@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-04",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 26,
+    "candidate": 24,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -62,42 +62,6 @@
       "score": 75
     },
     {
-      "id": "drift:suno",
-      "type": "source_drift",
-      "title": "来源页变动：Suno（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 30%。本站条目仍是 2026-08-04 的版本",
-      "action": "打开 https://help.suno.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "suno",
-        "https://help.suno.com"
-      ],
-      "score": 75
-    },
-    {
-      "id": "drift:google-flow",
-      "type": "source_drift",
-      "title": "来源页变动：Google Flow（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 0,k；消失 32,b。本站条目仍是 2026-08-06 的版本",
-      "action": "打开 https://support.google.com/flow/answer/16526234 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "google-flow",
-        "https://support.google.com/flow/answer/16526234"
-      ],
-      "score": 75
-    },
-    {
-      "id": "drift:cursor",
-      "type": "source_drift",
-      "title": "来源页变动：Cursor（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $0 / $0/mo / $100 / $100/mo；消失 $0/月 / $100/月 / $200/月 / $30/月。本站条目仍是 2026-11-01 的版本",
-      "action": "打开 https://cursor.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "cursor",
-        "https://cursor.com/pricing"
-      ],
-      "score": 75
-    },
-    {
       "id": "aiflow:first",
       "type": "ai_referral",
       "title": "AI 助手引流出现：kagi.com×2、www.perplexity.ai×4",
@@ -110,6 +74,42 @@
         "/en/tools/qwen-chat"
       ],
       "score": 70
+    },
+    {
+      "id": "drift:gptzero",
+      "type": "source_drift",
+      "title": "来源页变动：GPTZero（2026-12-04 确认）",
+      "why": "官方来源页的数字令牌变了——新增 1200words / 75%；消失 无。本站条目仍是 2026-08-17 的版本",
+      "action": "打开 https://gptzero.me 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "gptzero",
+        "https://gptzero.me"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:exa",
+      "type": "source_drift",
+      "title": "来源页变动：Exa（2026-12-04 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $1,000 / $100；消失 $1000。本站条目仍是 2026-08-13 的版本",
+      "action": "打开 https://exa.ai/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "exa",
+        "https://exa.ai/pricing"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:fish-audio",
+      "type": "source_drift",
+      "title": "来源页变动：Fish Audio（2026-12-04 确认）",
+      "why": "官方来源页的数字令牌变了——新增 无；消失 1year。本站条目仍是 2026-08-03 的版本",
+      "action": "打开 https://fish.audio 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "fish-audio",
+        "https://fish.audio"
+      ],
+      "score": 65
     },
     {
       "id": "candidate:github.com",
@@ -136,21 +136,21 @@
       "score": 60
     },
     {
-      "id": "candidate:sphinx-six-theta.vercel.app",
+      "id": "candidate:kobi.music",
       "type": "verify_candidate",
-      "title": "核实候选：Sphinx – A hook that quizzes you on your AI's code before shipping",
-      "why": "HN 242 分 / 85 评论（2026-10-19 发现）——外部热度已验证，站内尚未收录",
-      "action": "按收录标准核实 https://sphinx-six-theta.vercel.app/；合格则中英同步入库，limits 走 limits-edit.mjs",
+      "title": "核实候选：I made an audio-to-MIDI model 60x more efficient",
+      "why": "HN 272 分 / 57 评论（2026-11-21 发现）——外部热度已验证，站内尚未收录",
+      "action": "按收录标准核实 https://kobi.music/research/dettato；合格则中英同步入库，limits 走 limits-edit.mjs",
       "refs": [
-        "https://sphinx-six-theta.vercel.app/",
-        "https://news.ycombinator.com/item?id=50137950"
+        "https://kobi.music/research/dettato",
+        "https://news.ycombinator.com/item?id=50526023"
       ],
       "score": 60
     },
     {
       "id": "paidgap:kimi",
       "type": "paid_gap",
-      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 48 次，无付费档）",
+      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 42 次，无付费档）",
       "why": "有需求、无判定页：is-kimi-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
       "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
       "refs": [
@@ -161,7 +161,7 @@
     {
       "id": "stale:zhipu-glm",
       "type": "refresh",
-      "title": "复核过期：智谱开放平台（123 天未核实）",
+      "title": "复核过期：智谱开放平台（125 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
