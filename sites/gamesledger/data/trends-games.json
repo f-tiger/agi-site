@@ -1,12 +1,12 @@
 {
- "d": "2026-12-03",
+ "d": "2026-12-04",
  "hits": [],
  "discovered": [
   {
-   "query": "housing market",
-   "appid": 4068560,
-   "name": "Housing Market",
-   "sim": 1.0
+   "query": "all i want for christmas is you",
+   "appid": 2741950,
+   "name": "All She Wants For Christmas Is YOU",
+   "sim": 0.92
   }
  ],
  "watch": [
@@ -59,6 +59,11 @@
    "appid": 864010,
    "name": "Space Force",
    "first_seen": "2026-11-11"
+  },
+  {
+   "appid": 2741950,
+   "name": "All She Wants For Christmas Is YOU",
+   "first_seen": "2026-12-04"
   }
  ],
  "note": "hits=in-pool trending; discovered=new games surfaced by trends via Steam official storesearch (>=0.85 name similarity); watch feeds the search pool only — verdict pages stay hand-curated."
