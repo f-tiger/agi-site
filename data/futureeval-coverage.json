@@ -1,14 +1,43 @@
 {
- "generated": "2026-12-03T09:39:52+00:00",
+ "generated": "2026-12-04T16:34:19+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
  ],
- "sampled": 1,
- "covered": 0,
- "coverage_share": 0.0,
+ "sampled": 4,
+ "covered": 1,
+ "coverage_share": 0.25,
  "stale": false,
  "sample": [
+  {
+   "post_id": 46920,
+   "title": "What will be the maximum intraday value of the VIX over these biweekly periods in Q4 2026? (Dec 7 - Dec 18)",
+   "hosts": [
+    "www.cboe.com",
+    "www.metaculus.com"
+   ],
+   "covered_by": null,
+   "tournament": "33121"
+  },
+  {
+   "post_id": 46919,
+   "title": "How much will Nvidia's stock price returns exceed Microsoft's in these biweekly periods of Q4 2026? (Dec 7 - Dec 18)",
+   "hosts": [
+    "finance.yahoo.com",
+    "www.metaculus.com"
+   ],
+   "covered_by": "finance.yahoo.com",
+   "tournament": "33121"
+  },
+  {
+   "post_id": 46802,
+   "title": "Will Gadi Eisenkot be serving as Prime Minister of Israel on December 31, 2026?",
+   "hosts": [
+    "www.metaculus.com"
+   ],
+   "covered_by": null,
+   "tournament": "33121"
+  },
   {
    "post_id": 45615,
    "title": "Announcing Fall 2026 FutureEval Bot Tournament",
