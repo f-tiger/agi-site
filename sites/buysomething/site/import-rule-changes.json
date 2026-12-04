@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "source": "https://www.federalregister.gov/developers/documentation/api/v1 (official Federal Register API, keyless)",
  "window_days": 120,
- "since": "2026-08-05",
+ "since": "2026-08-06",
  "queries": [
   "section 301",
   "section 232",
@@ -19,8 +19,258 @@
  "out_of_scope": "Case-specific trade-remedy paperwork is deliberately excluded: Commerce/ITA antidumping and countervailing notices, International Trade Commission investigation and scheduling notices, and Foreign-Trade Zones Board notices. They run to dozens a week and bind one product in one case; this radar is for the rules that apply across shipments. Check the ITC and ITA dockets directly if your product is under a case.",
  "failed_queries": [],
  "note": "Documents whose full text matches an import-duty query in the window, newest first. Titles and abstracts are the Federal Register's own words, trimmed but never rewritten. A match means the phrase appears in the document, not that the document affects any particular shipment. matched_in says whether the phrase surfaced in the title/abstract or only deeper in the full text — the latter often means the document is about something else.",
- "count": 21,
+ "count": 33,
  "changes": [
+  {
+   "document_number": "2026-24559",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Cambodia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Cambodia's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade A…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24559/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24558",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Taiwan Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Taiwan's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24558/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24555",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Korea Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Korea's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24555/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24554",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Thailand Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Thailand's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade A…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24554/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24551",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Japan Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Japan's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24551/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24550",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of India Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that India's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24549",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of China Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that China's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24549/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24548",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Bangladesh Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Bangladesh's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24547",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trad…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24546",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Singapore Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Singapore's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24546/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24545",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Vietnam Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Vietnam's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Ac…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24545/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24544",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Indonesia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Indonesia's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24544/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24543",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of the European Union Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that the European Union's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of t…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24543/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24542",
+   "date": "2026-12-03",
+   "type": "Notice",
+   "title": "Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Malaysia Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+   "abstract": "The United States Trade Representative (Trade Representative) has determined that Malaysia's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade A…",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24542/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+   "matched": [
+    "harmonized tariff schedule",
+    "section 232",
+    "section 301"
+   ],
+   "matched_in": "title_or_abstract"
+  },
+  {
+   "document_number": "2026-24487",
+   "date": "2026-12-03",
+   "type": "Rule",
+   "title": "Extension of Import Restrictions Imposed on Archaeological and Ethnological Material of Bolivia",
+   "abstract": "This document amends U.S. Customs and Border Protection (CBP) regulations to reflect the extension of import restrictions on certain categories of archaeological and ethnological material from the Plurinational State of Bolivia (Bolivia), which were originally imposed by Treasury Decision (T.D.) 01-86, and last exte…",
+   "agencies": [
+    "Homeland Security Department",
+    "U.S. Customs and Border Protection"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24487/extension-of-import-restrictions-imposed-on-archaeological-and-ethnological-material-of-bolivia",
+   "matched": [
+    "harmonized tariff schedule"
+   ],
+   "matched_in": "full_text_only"
+  },
   {
    "document_number": "2026-24231",
    "date": "2026-11-30",
@@ -79,7 +329,6 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22925/notice-of-product-exclusion-extensions-chinas-acts-policies-and-practices-related-to-technology",
    "matched": [
-    "harmonized tariff schedule",
     "section 301"
    ],
    "matched_in": "title_or_abstract"
@@ -110,7 +359,6 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22867/notice-of-modification-of-section-301-action-chinas-targeting-of-the-maritime-logistics-and",
    "matched": [
-    "harmonized tariff schedule",
     "section 301"
    ],
    "matched_in": "title_or_abstract"
@@ -127,8 +375,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22735/heightened-requirements-for-foreign-importers-of-record",
    "matched": [
-    "de minimis exemption",
-    "harmonized tariff schedule"
+    "de minimis exemption"
    ],
    "matched_in": "full_text_only"
   },
@@ -196,21 +443,6 @@
    "matched_in": "full_text_only"
   },
   {
-   "document_number": "2026-21755",
-   "date": "2026-10-26",
-   "type": "Notice",
-   "title": "Request for Comments on Further Suspension of Section 301 Action: China's Targeting of the Maritime, Logistics, and Shipbuilding Sectors for Dominance",
-   "abstract": "To allow for further negotiation with China regarding the acts, policies, and practices at issue in this investigation, the U.S. Trade Representative (Trade Representative) is proposing to modify the action taken in this investigation to further suspend that action for two months, through January 9, 2027. This notic…",
-   "agencies": [
-    "Trade Representative, Office of United States"
-   ],
-   "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21755/request-for-comments-on-further-suspension-of-section-301-action-chinas-targeting-of-the-maritime",
-   "matched": [
-    "section 301"
-   ],
-   "matched_in": "title_or_abstract"
-  },
-  {
    "document_number": "2026-21706",
    "date": "2026-10-23",
    "type": "Rule",
@@ -254,8 +486,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/22/2026-21570/modification-of-the-test-of-the-new-electronic-informal-entry-process-for-mail",
    "matched": [
-    "section 232",
-    "section 301"
+    "section 232"
    ],
    "matched_in": "full_text_only"
   },
@@ -270,8 +501,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21599/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026",
    "matched": [
-    "section 232",
-    "section 301"
+    "section 232"
    ],
    "matched_in": "full_text_only"
   },
@@ -287,39 +517,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/08/2026-20650/low-value-shipments",
    "matched": [
-    "de minimis exemption",
-    "section 232"
-   ],
-   "matched_in": "full_text_only"
-  },
-  {
-   "document_number": "2026-20228",
-   "date": "2026-10-05",
-   "type": "Notice",
-   "title": "Agency Information Collection Activities; Court-Ordered Refunds Under the International Emergency Economic Powers Act Worksheet",
-   "abstract": "The Department of Homeland Security, U.S. Customs and Border Protection (CBP) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995 (PRA). The information collection is published in t…",
-   "agencies": [
-    "Homeland Security Department",
-    "U.S. Customs and Border Protection"
-   ],
-   "url": "https://www.federalregister.gov/documents/2026/10/05/2026-20228/agency-information-collection-activities-court-ordered-refunds-under-the-international-emergency",
-   "matched": [
-    "section 232"
-   ],
-   "matched_in": "full_text_only"
-  },
-  {
-   "document_number": "2026-18839",
-   "date": "2026-09-14",
-   "type": "Presidential Document",
-   "title": "Modifying the Scope of Products of Canada Subject to the Additional Duties Imposed To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Motor Vehicles",
-   "abstract": "",
-   "agencies": [
-    "Executive Office of the President"
-   ],
-   "url": "https://www.federalregister.gov/documents/2026/09/14/2026-18839/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
-   "matched": [
-    "section 232"
+    "de minimis exemption"
    ],
    "matched_in": "full_text_only"
   },

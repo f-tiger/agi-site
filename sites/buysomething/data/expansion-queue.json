@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -203,7 +203,7 @@
     {
       "slug": "tradetwin/nema-electrical-enclosures",
       "working_title": "UL 508A / UL 50E NEMA 4X SS316L & Sheet-Metal Electrical Control Cabinets & Switchgear Housings: Schema & §232/§301 Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-01",
       "hts_chapters": [
         "85",
@@ -219,7 +219,9 @@
         "section 232",
         "section 301"
       ],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "built_at": "2026-12-04",
+      "promoted_by_auto_expand_at": "2026-12-04",
+      "promoted_signal": "Federal Register (2026-12-03): Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation o"
     },
     {
       "slug": "tradetwin/cleanroom-hepa-filtration",

@@ -1,19 +1,15 @@
 {
- "checked": "2026-12-03T06:22:18Z",
+ "checked": "2026-12-04T06:35:17Z",
  "endpoints": {
   "usitc_hts_search": {
    "url": "https://hts.usitc.gov/reststop/search?keyword=water%20fountain",
-   "status": 200,
-   "type": "application/json;charset=UTF-8",
-   "bytes": 132711,
-   "head": "[{\"additionalDuties\":null,\"description\":\"Pike\",\"effectivePeriod\":null,\"footnotes\":[],\"general\":\"\",\"hasHighlight\":null,\"h"
+   "status": 0,
+   "error": "HTTP Error 403: Forbidden"
   },
   "usitc_hts_export": {
    "url": "https://hts.usitc.gov/reststop/exportList?from=8509&to=8510&format=JSON&styles=false",
-   "status": 200,
-   "type": "application/octet-stream",
-   "bytes": 7990,
-   "head": "[ {\n  \"htsno\" : \"8509\",\n  \"indent\" : \"0\",\n  \"description\" : \"Electromechanical domestic appliances, with self-contained "
+   "status": 0,
+   "error": "HTTP Error 403: Forbidden"
   },
   "cpsc_recalls": {
    "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallTitle=fountain",
@@ -26,7 +22,7 @@
    "url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertsSearch",
    "status": 200,
    "type": "text/html;charset=UTF-8",
-   "bytes": 1958,
+   "bytes": 1959,
    "head": "<!doctype html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <title>Safety Gate: the EU rapid alert system for dangerous"
   },
   "ustr_301_lists": {
