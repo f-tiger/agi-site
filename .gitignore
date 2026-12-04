@@ -20,3 +20,6 @@ sites/thedollscout/dist/
 *.m4v
 *.avi
 *.mkv
+
+# Local Miniflare/wrangler runtime cache (expected-html live smoke helper)
+/.wrangler/
