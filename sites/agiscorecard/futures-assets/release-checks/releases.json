@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-03T01:06:22Z",
+  "checkedAt": "2026-12-04T03:36:32Z",
   "sources": [
     {
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
       "sourceUrl": "https://github.com/openai/codex/releases",
-      "checkedAt": "2026-12-03T01:06:22Z",
+      "checkedAt": "2026-12-04T03:36:32Z",
       "lastSuccessAt": "2026-12-03T01:06:22Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
@@ -84,9 +84,9 @@
           }
         }
       ],
-      "error": null,
+      "error": "http_403",
       "anchorId": 465721177,
-      "status": "ok",
+      "status": "unavailable",
       "backlog": null
     },
     {
@@ -94,7 +94,7 @@
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/releases",
-      "checkedAt": "2026-12-03T01:06:22Z",
+      "checkedAt": "2026-12-04T03:36:32Z",
       "lastSuccessAt": "2026-12-03T01:06:22Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
@@ -411,9 +411,9 @@
           }
         }
       ],
-      "error": null,
+      "error": "http_403",
       "anchorId": 466942621,
-      "status": "ok",
+      "status": "unavailable",
       "backlog": null
     }
   ]

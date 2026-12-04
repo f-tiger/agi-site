@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-03T01:06:21Z",
+  "checkedAt": "2026-12-04T03:36:30Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-03T01:06:21Z",
-      "lastSuccessAt": "2026-12-03T01:06:21Z",
+      "checkedAt": "2026-12-04T03:36:30Z",
+      "lastSuccessAt": "2026-12-04T03:36:30Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-03T01:06:21Z",
-      "lastSuccessAt": "2026-12-03T01:06:21Z",
+      "checkedAt": "2026-12-04T03:36:30Z",
+      "lastSuccessAt": "2026-12-04T03:36:30Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-03T01:06:21Z",
-      "lastSuccessAt": "2026-12-03T01:06:21Z",
+      "checkedAt": "2026-12-04T03:36:30Z",
+      "lastSuccessAt": "2026-12-04T03:36:30Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-03T01:06:21Z",
+      "checkedAt": "2026-12-04T03:36:30Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,43 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-03T01:06:21Z",
-      "lastSuccessAt": "2026-12-03T01:06:21Z",
+      "checkedAt": "2026-12-04T03:36:30Z",
+      "lastSuccessAt": "2026-12-04T03:36:30Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "14ff37d9495ff5d6fabb7caf",
+      "company": "Meta",
+      "title": "New Updates to Messenger Kids: A Simpler Experience for Parents, With More Controls",
+      "url": "https://about.fb.com/news/2026/12/new-updates-to-messenger-kids-more-control-for-parents",
+      "publishedAt": "2026-12-03T17:00:21Z",
+      "discoveredAt": "2026-12-04T03:36:30Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "b322dc6d685d72046c06f1bb",
+      "company": "Meta",
+      "title": "Meet Muse Charm, the First Device Made Just for Your Muse",
+      "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse",
+      "publishedAt": "2026-12-03T14:00:27Z",
+      "discoveredAt": "2026-12-04T03:36:30Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "945434b71ed25cba06492454",
+      "company": "OpenAI",
+      "title": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "publishedAt": "2026-12-03T12:00:00Z",
+      "discoveredAt": "2026-12-04T03:36:30Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "b29cd02dde08de0185ebe863",
       "company": "OpenAI",
@@ -69,12 +99,32 @@
       "reviewStatus": "automatic"
     },
     {
+      "id": "5bd1befd09e03063d77ca0e1",
+      "company": "OpenAI",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "publishedAt": "2026-12-02T08:00:00Z",
+      "discoveredAt": "2026-12-04T03:36:30Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
       "id": "1e64b36b869d8d72f4a236f7",
       "company": "OpenAI",
       "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
       "url": "https://openai.com/index/expanding-our-salesforce-partnership",
       "publishedAt": "2026-12-02T01:05:00Z",
       "discoveredAt": "2026-12-03T01:06:21Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "4c2c7dfad467dffbb2ecd4b4",
+      "company": "Anthropic",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "publishedAt": "2026-12-02T00:00:00Z",
+      "discoveredAt": "2026-12-04T03:36:30Z",
       "signal": "neutral",
       "reviewStatus": "automatic"
     },
