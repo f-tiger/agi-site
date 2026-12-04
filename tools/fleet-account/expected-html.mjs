@@ -6,7 +6,9 @@ const require=createRequire((process.env.FREE_ACCOUNT_RUNTIME_MODULES||'/tmp/fle
 const {build}=require('esbuild'),{Miniflare}=require('miniflare');
 let runtime;
 async function start(){
- const bundle=await build({stdin:{contents:`import {withFleetAccount} from './edge.mjs';const wrapped=withFleetAccount({fetch(req,env){return new Response(env.html,{headers:env.headers})}});export default {async fetch(req){const data=await req.json();return wrapped.fetch(new Request(data.url),data)}}`,resolveDir:fileURLToPath(new URL('.',import.meta.url))},bundle:true,format:'esm',platform:'neutral',write:false});
+ // Workers that mark the GA4 loader (Analytics Shield) announce it in a response
+ // header; replay the same mark from that header instead of loosening the hash.
+ const bundle=await build({stdin:{contents:`import {withFleetAccount} from './edge.mjs';import {shieldHtml,SHIELD_HEADER} from '../fleet-analytics/shield.mjs';const wrapped=withFleetAccount({fetch(req,env){const page=new Response(env.html,{headers:env.headers});return shieldHtml(req,page,page.headers.get(SHIELD_HEADER)||'')}});export default {async fetch(req){const data=await req.json();return wrapped.fetch(new Request(data.url),data)}}`,resolveDir:fileURLToPath(new URL('.',import.meta.url))},bundle:true,format:'esm',platform:'neutral',write:false});
  return new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-08-01'});
 }
 export async function expectedHTML(bytes,url,headers){
