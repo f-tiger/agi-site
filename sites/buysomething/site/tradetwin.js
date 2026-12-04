@@ -161,6 +161,22 @@
     } catch (e) {}
   }
 
+  // Human-verified funnel mirror (2026-12-04). The shared consent runtime emits
+  // fleet:funnel with one of five fixed names only after a trusted pointer/key/
+  // touch interaction on a non-webdriver page; D1 gets the same fixed name and
+  // the fixed source action as label. Intent only, never a purchase.
+  var FUNNEL_EVENTS = ["tool_use_verified", "scan_submit", "checkout_quote_click", "fiat_demand_click", "matrix_bridge_click"];
+  try {
+    window.addEventListener("fleet:funnel", function (event) {
+      try {
+        var d = (event && event.detail) || {};
+        if (FUNNEL_EVENTS.indexOf(d.name) === -1 || shouldSuppressBeacon() || !navigator.sendBeacon) return;
+        var source = String(d.tool || "").replace(/^tradetwin_/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+        navigator.sendBeacon("/e", JSON.stringify({ n: d.name, l: source, p: location.pathname }));
+      } catch (e) {}
+    });
+  } catch (e) {}
+
   function triggerDownload(filename, content, mime) {
     var blob = new Blob([content || ""], { type: mime || "text/plain;charset=utf-8" });
     var a = document.createElement("a");

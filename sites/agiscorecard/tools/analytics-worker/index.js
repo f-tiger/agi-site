@@ -19,6 +19,7 @@ import {categories as catalogCategories, searchCatalog} from '../../mcp-director
 import {legacyMcpVersion,mcpRequestProtocol,SERVER_INFO_KEY,SUPPORTED_MCP_VERSIONS} from '../../../getecoback/src/mcp-protocol.mjs';
 import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 import {skillshieldRoute} from '../skillshield/server.mjs';
+import {SHIELD_HEADER,markLoader,scannerResponse,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -90,6 +91,10 @@ const ALLOWED_EVENTS = new Set([
   // satisfy agi-ots-verified-1124 ② or agi-consensus-mcp-1124 ②, which count hand fetches of
   // /ots/ and /agi-consensus.json. verify_run is a separate reading, not those lines' metric.
   'verify_run',
+  // Human-verified funnel (2026-12-04). Mirrored from the consent runtime's
+  // fleet:funnel event only after a trusted pointer/key/touch interaction on a
+  // non-webdriver page. location = source tool/target; never revenue.
+  'tool_use_verified', 'scan_submit', 'checkout_quote_click', 'fiat_demand_click', 'matrix_bridge_click',
 ]);
 
 // Campaign tags are the one part of a query string worth keeping: GA4 attributed
@@ -320,6 +325,10 @@ function ensureAgiEventIndexes(db, ctx) {
 
 const fleetWrappedWorker = {
   async fetch(request, env, ctx) {
+    // Analytics Shield: obvious vulnerability-scanner paths get a constant cacheable
+    // 404 before any route handler, asset read, D1 write or HTML rewrite runs.
+    const scanned = scannerResponse(request);
+    if (scanned) return scanned;
     const entryURL = new URL(request.url);
     if ((request.method === 'GET' || request.method === 'HEAD') && entryURL.hostname === 'www.agiscorecard.com' && !entryURL.pathname.startsWith('/api/') && entryURL.pathname !== '/mcp') {
       entryURL.hostname = 'agiscorecard.com';
@@ -1010,7 +1019,11 @@ const fleetWrappedWorker = {
       return res;
     }
 
-    if (request.method === 'GET' && (res.status === 200 || res.status === 304)) {
+    // Analytics Shield (2026-12-04): explicit probes (verify-live, deploy checks)
+    // never write a D1 pageview. Automation and datacenter visits keep the
+    // unchanged first-party UA classifier; only GA4 eligibility changes for them.
+    const shield = shieldReason(request);
+    if (request.method === 'GET' && (res.status === 200 || res.status === 304) && shield !== 'probe') {
       try { recordView(env, ctx, request, url); } catch (e) {}
     }
 
@@ -1021,12 +1034,19 @@ const fleetWrappedWorker = {
     let extra = '';
     try { extra = slideinFor(url.pathname); } catch (e) {}
     const nonce = isJarvisPage(url.pathname) ? crypto.randomUUID().replaceAll('-','') : null;
-    const inject = (BEACON + SUBFORM + extra).replace(/<script>/g,nonce?'<script nonce="'+nonce+'">':'<script>');
+    // Shielded requests get no JS page_view beacon; the GA4 loader stays in the
+    // HTML (verify-live proves the tag) but is marked so consent.mjs never starts.
+    const inject = ((shield ? '' : BEACON) + SUBFORM + extra).replace(/<script>/g,nonce?'<script nonce="'+nonce+'">':'<script>');
     const rewriter = new HTMLRewriter()
       .on('body', { element: function (el) { el.append(inject, { html: true }); } });
     // These scripts come from trusted static assets; private/model text is never HTML.
     if(nonce)rewriter.on('script',{element(el){el.setAttribute('nonce',nonce);}});
-    const page = rewriter.transform(res);
+    markLoader(rewriter, shield);
+    let page = rewriter.transform(res);
+    if (shield) {
+      const h = new Headers(page.headers); h.set(SHIELD_HEADER, shield);
+      page = new Response(page.body, {status: page.status, statusText: page.statusText, headers: h});
+    }
     return nonce ? secureJarvisPage(page,nonce) : page;
   },
 };
@@ -1078,6 +1098,9 @@ const BEACON = '<script>(function(){' +
   // how many readers the site has. It was briefly removed on 2026-08-05 to avoid a
   // perceived overlap; that left the human/bot split resting on a UA guess alone.
   "send('page_view',null);" +
+  // Human-verified funnel mirror: consent.mjs dispatches fleet:funnel with a fixed
+  // canonical name and a fixed tool/target id only after a trusted interaction.
+  "window.addEventListener('fleet:funnel',function(e){try{var d=e.detail||{};send(d.name,{location:d.tool,label:'human_verified'});}catch(x){}});" +
 '})();</script>';
 
 // Turns every outbound beehiiv link into an on-site form, in place.

@@ -1,7 +1,12 @@
 // Idempotent configuration only. Never read traffic or log credentials/API bodies.
 import {createSign} from 'node:crypto';
 const properties={agi:'541489054',eco:'544688614',bpj:'547077892',tds:'547130808'};
-const dimensions={tool_id:'Tool ID',home_block:'Homepage block',home_destination:'Homepage destination',site_edition:'Site edition',merchant:'Affiliate merchant',market:'Affiliate marketplace',placement:'Affiliate placement'};
+const dimensions={tool_id:'Tool ID',home_block:'Homepage block',home_destination:'Homepage destination',site_edition:'Site edition',merchant:'Affiliate merchant',market:'Affiliate marketplace',placement:'Affiliate placement',funnel_source:'Funnel source action',bridge_target:'Matrix bridge target',human_verified:'Human-verified interaction'};
+// Human-verified funnel (2026-12-04). These names only fire on AGI-family hosts
+// after a trusted interaction; they are intent signals, never purchases. Marking
+// them as key events changes reporting only; verified revenue stays first-party.
+const keyEvents={agi:['tool_use_verified','scan_submit','checkout_quote_click','fiat_demand_click','matrix_bridge_click']};
+const keyReport=[];
 const report=[];
 const raw=process.env.GA4_SERVICE_ACCOUNT_JSON;
 if(!raw){console.log(JSON.stringify({status:'blocked',reason:'GA4_SERVICE_ACCOUNT_JSON is not configured; no changes made'}));process.exit(0);}
@@ -34,4 +39,22 @@ for(const [site,id] of Object.entries(properties)){
   report.push({site,status:'configured',created,existing});
  }catch(e){report.push({site,status:'blocked',created,existing,reason:/^Admin (read|create) HTTP \d+$/.test(e.message)?e.message:'Admin request unavailable'});}
 }
-console.log(JSON.stringify({customDimensions:report,keyEvents:'unchanged',revenueSettings:'unchanged',trafficRead:false}));
+for(const [site,names] of Object.entries(keyEvents)){
+ const endpoint='https://analyticsadmin.googleapis.com/v1beta/properties/'+properties[site]+'/keyEvents';
+ let created=0,existing=0;
+ try{
+  const records=[];let page='';
+  do{
+   const r=await fetch(endpoint+'?pageSize=200'+(page?'&pageToken='+encodeURIComponent(page):''),{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});
+   if(!r.ok)throw Error('Admin read HTTP '+r.status);
+   const data=await r.json();records.push(...(data.keyEvents||[]));page=data.nextPageToken||'';
+  }while(page);
+  for(const eventName of names){
+   if(records.some(k=>k.eventName===eventName)){existing++;continue;}
+   const r=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({eventName,countingMethod:'ONCE_PER_EVENT'}),signal:AbortSignal.timeout(20000)});
+   if(!r.ok)throw Error('Admin create HTTP '+r.status);created++;
+  }
+  keyReport.push({site,status:'configured',created,existing});
+ }catch(e){keyReport.push({site,status:'blocked',created,existing,reason:/^Admin (read|create) HTTP \d+$/.test(e.message)?e.message:'Admin request unavailable'});}
+}
+console.log(JSON.stringify({customDimensions:report,keyEvents:keyReport,revenueSettings:'unchanged',trafficRead:false}));

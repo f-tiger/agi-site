@@ -58,6 +58,9 @@ export function headerBlock(site,files){
  // Never use /* for this marker: ASSETS.fetch also serves Worker-owned HTML.
  for(const path of [...analyticsBypassFor(site),...policy.sites[site].paths])add(path,{'X-Fleet-Delivery':'static-worker-v1'});
  if(site==='agiscorecard')for(const path of ['/share/*','/badge/*'])add(path,{'Cache-Control':'public, max-age=604800'});
+ // Read-only agent/crawler text surfaces (2026-12-04): served asset-first so crawler
+ // fetches no longer spend Worker invocations; one hour keeps daily regenerations visible.
+ if(site==='agiscorecard')for(const path of ['/llms.txt','/llms-full.txt','/robots.txt','/sitemap.xml','/feed.xml'])add(path,{'Cache-Control':'public, max-age=3600'});
  if(site==='getecoback')for(const [path,cache] of ecoCacheRules(files))add(path,{'Cache-Control':cache});
  if(site==='buysomething')for(const path of files)add(path,{'Cache-Control':'public, max-age=86400'});
  if(site==='agent-delivery-lab')for(const path of files)add(path,labHeaders);

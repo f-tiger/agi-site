@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {verifyPublishedAsset} from './verify-asset.mjs';
+import {SHIELD_HEADER,probeHeaders} from './shield.mjs';
 const registry=JSON.parse(fs.readFileSync(new URL('registry.json',import.meta.url)));
 const site=process.argv[2],cfg=registry[site];assert(cfg,'Pass a site key from registry.json');
 const names=['consent.mjs','collector.mjs','consent.css','frame.html','frame-loader.mjs','business.mjs','legacy.mjs','campaign.mjs','engagement.mjs'];
@@ -13,7 +14,9 @@ async function read(host,path){
  let failure;
  for(let attempt=0;attempt<4;attempt++){
   try{
-   const r=await fetch(url,{headers:{'user-agent':'fleet-analytics-probe/1.0','x-probe':'1'},signal:AbortSignal.timeout(25000)});
+   // Every live check announces itself (UA + X-Agi-Probe + DNT) so shielded edges never
+    // let this verification traffic reach GA4 or first-party business counts.
+    const r=await fetch(url,{headers:probeHeaders('fleet analytics release verification'),signal:AbortSignal.timeout(25000)});
    if(r.status===200)return {text:await r.text(),headers:r.headers};
    failure=new Error(url.pathname+' returned HTTP '+r.status);
   }catch(error){failure=error;}
@@ -46,22 +49,24 @@ for(const host of cfg.hosts){
    if((/^\/$|\/privacy|\/legal|\/workbench\/?$|\/earn$|stromtarif-werkstatt|\/datenschutz|\/start/.test(path))||(!groups.has(group)&&groups.size<24)){chosen.add(url);groups.add(group);}
   }
  }
- const routes=[...chosen];let next=0;
+ const routes=[...chosen];let next=0,shielded=0;
  await Promise.all(Array.from({length:6},async()=>{while(next<routes.length){
-  const route=routes[next++];let html=(await read(host,route)).text;
+  const route=routes[next++];let page=await read(host,route),html=page.text;
   // An edge may serve the new manifest before replacing a cached HTML page.
   // Retry that version transition briefly; never accept missing/wrong tags.
   for(let attempt=0;!html.includes('/analytics-assets/consent.mjs?v='+version)&&attempt<6;attempt++){
    if((html.match(/src="\/analytics-assets\/consent\.mjs\?v=/g)||[]).length>1)break;
    await new Promise(resolve=>setTimeout(resolve,5000));
-   html=(await read(host,route)).text;
+   page=await read(host,route);html=page.text;
   }
+  // Informational: shielded edges answer probes with a marked (not removed) loader.
+  if(page.headers.get(SHIELD_HEADER)==='probe'&&html.includes('data-ga4-exclude="probe"'))shielded++;
   assert.equal((html.match(/src="\/analytics-assets\/consent\.mjs\?v=/g)||[]).length,1,route);
   assert(html.includes('data-ga4-id="'+cfg.id+'"'),route);
   assert(html.includes('data-ga4-host="'+host+'"'),route);
   assert(html.includes('/analytics-assets/consent.mjs?v='+version),route);
   assert(!/<script\b[^>]*src=["']https:\/\/(?:www\.)?googletagmanager\.com\/gtag\/js/.test(html),'Legacy Google loader: '+route);
  }}));
- results.push({host,buildCoveredRoutes:all.length,liveRoutesVerified:routes.length});
+ results.push({host,buildCoveredRoutes:all.length,liveRoutesVerified:routes.length,probeShieldedRoutes:shielded});
 }
 console.log(JSON.stringify({site,version,hosts:results,ga4BackendReceipt:'not-tested'}));

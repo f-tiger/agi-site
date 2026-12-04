@@ -44,6 +44,8 @@ async function fixture(routePath, mode='normal') {
     const rel=u.pathname.endsWith('/')?u.pathname+'index.html':path.extname(u.pathname)?u.pathname:u.pathname+'.html';
     const file=path.join(root,rel);
     if(!fs.existsSync(file))return route.fulfill({status:404});
+    // Analytics Shield: the edge marks (never removes) the loader for probes/automation.
+    if(mode==='shield'&&!path.extname(file).match(/\.(?:mjs|js|css|json)$/))return route.fulfill({contentType:'text/html',body:fs.readFileSync(file,'utf8').replace(/data-ga4-id=/,'data-ga4-exclude="automation" data-ga4-id=')});
     return route.fulfill({body:fs.readFileSync(file),contentType:{'.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json'}[path.extname(file)]||'text/html'});
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -51,7 +53,9 @@ async function fixture(routePath, mode='normal') {
   await page.goto(origin+routePath,{referer:'https://www.google.com/search?q=SECRET_REFERRER'});
   const rows=()=>page.evaluate(()=>Array.from(document.querySelector('iframe[title="Optional analytics"]')?.contentWindow.dataLayer||[]).map(x=>Array.from(x)));
   const engage=async()=> (await rows()).filter(x=>x[1]==='fleet_page_engagement');
-  const blur=()=>page.evaluate(()=>{window.__focused=false;window.dispatchEvent(new Event('blur'));});
+  // One trusted key press stands in for a reader's interaction; 'idle' proves
+  // that foreground time without any trusted interaction is never reported.
+  const blur=async()=>{if(mode!=='idle')await page.keyboard.press('Shift');await page.evaluate(()=>{window.__focused=false;window.dispatchEvent(new Event('blur'));});};
   return {context,page,hits,errors,rows,engage,blur};
 }
 try {
@@ -110,7 +114,15 @@ try {
     }
     assert.deepEqual(f.errors,[]);await f.context.close();
   }
-  if(!real)for(const mode of ['denied','webdriver','dnt','gpc','qa','__qa','__ci','__probe','ci','verify','private']) {
+  if(!real){
+    const f=await fixture('/article','idle');
+    await f.page.waitForFunction(()=>document.querySelector('iframe[title="Optional analytics"]')?.contentWindow.dataLayer?.some(x=>x[0]==='config'));
+    await f.page.clock.runFor(6000);await f.blur();
+    assert.equal((await f.engage()).length,0,'No trusted interaction, no engagement');
+    assert.equal((await f.rows()).filter(x=>x[1]==='page_view').length,1,'Idle readers still count as one page view');
+    await f.context.close();
+  }
+  if(!real)for(const mode of ['denied','webdriver','dnt','gpc','qa','__qa','__ci','__probe','ci','verify','private','shield']) {
     const route=mode==='private'?'/members':['qa','__qa','__ci','__probe','ci'].includes(mode)?'/article?'+mode+'=1':mode==='verify'?'/article?utm_source=verify':'/article';
     const f=await fixture(route,mode);await f.page.clock.runFor(6000);await f.blur();
     assert.equal((await f.engage()).length,0,mode);assert.equal(await f.page.locator('iframe[title="Optional analytics"]').count(),0,mode);
@@ -118,5 +130,5 @@ try {
     await f.context.close();
   }
   }
-  console.log(JSON.stringify({site,ok:true,realGoogleTag:!!real,collectionIntercepted:true,foregroundOnly:true,noKeepAlive:true,noPrivateMarkers:true,referrerOriginPreserved:true}));
+  console.log(JSON.stringify({site,ok:true,realGoogleTag:!!real,collectionIntercepted:true,foregroundOnly:true,noKeepAlive:true,noPrivateMarkers:true,referrerOriginPreserved:true,interactionRequired:true,shieldMarkHonoured:true}));
 } finally {await browser.close();fs.rmSync(root,{recursive:true,force:true});}

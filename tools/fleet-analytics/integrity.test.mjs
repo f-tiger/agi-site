@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {campaignFields,validatedCampaign} from './campaign.mjs';
-import {businessEvent,publicAccountEntryPath} from './business.mjs';
+import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget} from './business.mjs';
 import {affiliateAction,legacyEvent} from './legacy.mjs';
 import {analyticsResponse,isAnalyticsPath} from './edge.mjs';
 
@@ -22,6 +22,7 @@ test('Only registered campaign fields survive, including inside the frame',()=>{
  assert.deepEqual(campaignFields('?utm_source=youtube&utm_medium=organic-video'),{campaign_source:'youtube',campaign_medium:'organic-video'});
  assert.deepEqual(campaignFields('?utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-zh&gclid=SECRET'),{campaign_source:'google_ads',campaign_medium:'paid_search',campaign_name:'tradetwin-audit-zh'});
  assert.deepEqual(campaignFields('?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1'),{campaign_source:'owned',campaign_medium:'owned',campaign_name:'tradetwin-batch50-pass'});
+ assert.deepEqual(campaignFields('?utm_source=agiscorecard&utm_medium=referral&utm_campaign=matrix-bridge-web3'),{campaign_source:'agiscorecard',campaign_medium:'referral',campaign_name:'matrix-bridge-web3'});
 });
 test('One merchant click classification, no raw URLs, arbitrary merchants or purchase events',()=>{
  const action=affiliateAction('https://www.amazon.de/s?k=SECRET&tag=getecoback-21','home-herbst');
@@ -35,17 +36,18 @@ test('One merchant click classification, no raw URLs, arbitrary merchants or pur
 const consentSource=fs.readFileSync(new URL('./consent.mjs',import.meta.url),'utf8').replace(/^const \{[^}]+\} = await import\([^\n]+\);\n/gm,'');
 const registry=JSON.parse(fs.readFileSync(new URL('./registry.json',import.meta.url),'utf8'));
 const allowed=Object.fromEntries(Object.values(registry).flatMap(site=>site.hosts.map(host=>[host,site.id])));
-function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',title='Public title'}={}) {
+function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',title='Public title',exclude=''}={}) {
  const listeners={},clicks=[],elements=[],posts=[],cookies=[],store=new Map(choice?[['fleet_ga4_choice_v1',choice]]:[]);
  const on=(name,fn)=>{(listeners[name]??=[]).push(fn);};
  const element=tag=>{const e={tag,dataset:{},children:[],hidden:false,append(...v){this.children.push(...v);},setAttribute(){},addEventListener(n,f){this[n]=f;},querySelector(){return this.children.find(x=>x.tag==='button');},focus(){},remove(){this.removed=true;}};if(tag==='iframe')e.contentWindow={postMessage:(d,origin)=>posts.push({d,origin})};elements.push(e);return e;};
- const script={dataset:{ga4Id:allowed[host]||'G-E2V0Q9SJ9V',ga4Host:host,ga4Page:'https://'+host+path,ga4Title:title},src:'https://'+host+'/analytics-assets/consent.mjs?v=test'};
+ const script={dataset:{ga4Id:allowed[host]||'G-E2V0Q9SJ9V',ga4Host:host,ga4Page:'https://'+host+path,ga4Title:title,...(exclude?{ga4Exclude:exclude}:{})},src:'https://'+host+'/analytics-assets/consent.mjs?v=test'};
  const document={documentElement:{lang:'en'},referrer:'https://www.google.com/search?q=SECRET',body:element('body'),getElementById:()=>null,querySelector:s=>s.startsWith('script[')?script:null,createElement:element,addEventListener:(n,f)=>{if(n==='click')clicks.push(f);}};
  Object.defineProperty(document,'cookie',{get:()=>'_ga=old; fleet_'+host.replaceAll('.','_')+'_ga=new; unrelated=keep',set:v=>cookies.push(v)});
- const window={addEventListener:on,dataLayer:[]};window.self=window;window.top=window;
+ const funnels=[];
+ const window={addEventListener:on,dataLayer:[],dispatchEvent:e=>{if(e.type==='fleet:funnel')funnels.push(e.detail);return true;}};window.self=window;window.top=window;
  window.gtag=function(){window.dataLayer.push(arguments);};
  const firstParty=[];const original=window.gtag;window.gtag=function(){firstParty.push(Array.from(arguments));original(...arguments);};
- const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,allowed,affiliateAction,legacyEvent};
+ const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,allowed,affiliateAction,legacyEvent};
  vm.runInNewContext(consentSource.replaceAll('new URL(import.meta.url).search',"'?v=test'"),context);
  const frame=()=>elements.filter(e=>e.tag==='iframe'&&!e.removed).at(-1);
  const emit=(n,e)=>{for(const f of listeners[n]||[])f(e);};
@@ -56,7 +58,12 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
   const a={href,matches:s=>marked&&native&&s==='[data-fleet-account-entry]',closest:s=>marked&&!native&&s==='.fleet-account-entry'?{}:null};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
- return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,firstParty,emit,elements};
+ const bridgeClick=({target='skillshield',href='https://agiscorecard.com/skillshield?utm_source=agiscorecard&utm_medium=referral&utm_campaign=matrix-bridge-web3',trusted=true}={})=>{
+  const a={href,getAttribute:n=>n==='data-matrix-bridge'?target:null,matches:()=>false,closest:()=>null};
+  for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
+ };
+ const interact=(trusted=true)=>emit('pointerdown',{isTrusted:trusted});
+ return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,bridgeClick,interact,funnels,firstParty,emit,elements};
 }
 test('Shared and native account links emit one fixed entry action per trusted click without context',()=>{
  const f=fixture({host:'agiscorecard.com',query:'?private=SECRET_QUERY'});f.handshake();
@@ -98,6 +105,46 @@ test('Stored decline and every probe/privacy signal prevent the Google frame',()
  assert.equal(fixture({choice:'denied'}).frame(),undefined);
  for(const query of ['?ci=1','?__ci=1','?__probe=1','?qa=1','?__qa=1','?utm_source=verify'])assert.equal(fixture({choice:'granted',query}).frame(),undefined);
  for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true}])assert.equal(fixture({choice:'granted',privacy}).frame(),undefined);
+});
+test('Analytics Shield mark from the edge prevents the Google frame and every business action',()=>{
+ for(const exclude of ['probe','automation','datacenter']){
+  const f=fixture({choice:'granted',exclude,host:'source.agiscorecard.com',path:'/tradetwin'});
+  f.interact();f.emit('fleet:business',{detail:{name:'tradetwin_scan_own'}});f.bridgeClick();
+  assert.equal(f.frame(),undefined,exclude);assert.equal(f.posts.length,0,exclude);assert.equal(f.funnels.length,0,exclude);
+ }
+});
+test('Canonical funnel events need a trusted interaction and a valid route-bound source',()=>{
+ const f=fixture({host:'source.agiscorecard.com',path:'/tradetwin',query:'?private=SECRET_QUERY'});f.handshake();
+ const names=()=>f.posts.filter(x=>x.d.type==='fleet-ga4-business').map(x=>x.d.detail.name);
+ f.emit('fleet:business',{detail:{name:'tradetwin_scan_own'}});
+ assert.deepEqual(names(),['tradetwin_scan_own'],'No funnel event before a trusted interaction');
+ f.interact(false);f.emit('fleet:business',{detail:{name:'tradetwin_scan_own'}});
+ assert.equal(names().filter(n=>n.startsWith('funnel:')).length,0,'Synthetic events never latch');
+ f.interact();
+ for(const name of ['tradetwin_scan_own','tradetwin_export_own','tradetwin_checkout_quote','tradetwin_fiat_demand','tradetwin_scan_demo','skillshield_scan_repo_own'])f.emit('fleet:business',{detail:{name}});
+ assert.deepEqual(names().filter(n=>n.startsWith('funnel:')),['funnel:tradetwin_scan_own','funnel:tradetwin_export_own','funnel:tradetwin_checkout_quote','funnel:tradetwin_fiat_demand']);
+ assert.deepEqual(f.funnels.map(x=>x.name),['scan_submit','tool_use_verified','checkout_quote_click','fiat_demand_click']);
+ assert(f.posts.every(x=>x.d.type!=='fleet-ga4-business'||Object.keys(x.d.detail).join(',')==='name'));
+ assert(!JSON.stringify(f.posts).includes('SECRET'));
+ assert.deepEqual(businessEvent('source.agiscorecard.com','/tradetwin',{name:'funnel:tradetwin_scan_own'},allowed),{name:'scan_submit',tool_id:'tradetwin',funnel_source:'tradetwin_scan_own',human_verified:'yes',repeat:true});
+ assert.equal(businessEvent('agiscorecard.com','/tradetwin',{name:'funnel:tradetwin_scan_own'},allowed),null,'Route binding still applies');
+ assert.equal(businessEvent('source.agiscorecard.com','/tradetwin',{name:'funnel:tradetwin_scan_demo'},allowed),null,'Demo actions are not funnel events');
+ assert.deepEqual(businessEvent('compute.agiscorecard.com','/',{name:'funnel:web3_own_run'},allowed),{name:'tool_use_verified',tool_id:'compute',funnel_source:'web3_own_run',human_verified:'yes',repeat:true});
+ assert.equal(businessEvent('web3.agiscorecard.com','/',{name:'web3_own_run'},allowed),null,'Hub is not a tool');
+ f.click('denied');const n=f.posts.length;f.emit('fleet:business',{detail:{name:'tradetwin_scan_own'}});assert.equal(f.posts.length,n);
+});
+test('Matrix bridge clicks are fixed targets on registered public pages after a trusted interaction',()=>{
+ const f=fixture({host:'evidence.agiscorecard.com',path:'/'});f.handshake();
+ const bridges=()=>f.posts.filter(x=>x.d.type==='fleet-ga4-business'&&x.d.detail.name.startsWith('bridge:')).map(x=>x.d.detail.name);
+ f.bridgeClick();assert.deepEqual(bridges(),[],'No bridge event without prior interaction');
+ f.interact();f.bridgeClick();f.bridgeClick({trusted:false});f.bridgeClick({target:'evil'});f.bridgeClick({href:'https://agiscorecard.com.evil.test/skillshield'});f.bridgeClick({target:'tradetwin',href:'https://agiscorecard.com/skillshield'});
+ f.bridgeClick({target:'tradetwin',href:'https://source.agiscorecard.com/tradetwin/optical-transceivers-fiber-cables?utm_source=agiscorecard'});
+ assert.deepEqual(bridges(),['bridge:skillshield','bridge:tradetwin']);
+ assert.equal(JSON.stringify(f.funnels),JSON.stringify([{name:'matrix_bridge_click',tool:'skillshield'},{name:'matrix_bridge_click',tool:'tradetwin'}]));
+ assert.deepEqual(businessEvent('evidence.agiscorecard.com','/',{name:'bridge:skillshield'},allowed),{name:'matrix_bridge_click',tool_id:'matrix-bridge',bridge_target:'skillshield',human_verified:'yes',repeat:true});
+ assert.equal(businessEvent('evidence.agiscorecard.com','/members',{name:'bridge:skillshield'},allowed),null);
+ assert.equal(businessEvent('preview.example','/',{name:'bridge:skillshield'},allowed),null);
+ assert.equal(funnelName('tradetwin_scan_demo'),'');assert.equal(bridgeTarget('sourceradar','https://source.agiscorecard.com/mcp'),'sourceradar');
 });
 test('Analytics edge assets bypass private tool policies narrowly, not for arbitrary files',async()=>{
  assert(isAnalyticsPath('/analytics-assets/frame'));

@@ -1,5 +1,6 @@
 import {monitorOptOut} from '../../../tools/fleet/mcp-liveness-optout.mjs';
 import {isAnalyticsPath,protectAnalyticsResponse} from '../../../tools/fleet-analytics/edge.mjs';
+import {scannerResponse,shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
 import {isTradeMcpKeysPage,protectAccountPage} from '../lib/account-page-privacy.js';
 // 服务端爬虫可见性：页面级打点此前 100% 依赖客户端 JS beacon（build.mjs 的 sendBeacon），
 // 而 GPTBot / ClaudeBot / PerplexityBot 这些 AI 检索爬虫**不执行 JavaScript**——
@@ -130,8 +131,11 @@ async function handleRequest(ctx) {
 // Public asset responses carry static-pages-v1 from the generated _headers.
 // Override it whenever this middleware actually ran so live checks can prove
 // the Pages routing boundary, including HTML responses from ctx.next().
+// Analytics Shield (2026-12-04): scanner paths get a constant cacheable 404 before
+// ctx.next(); probe/automation/datacenter HTML keeps the GA4 loader tag but marked
+// so it never starts. Nothing is blocked: every reader still receives the page.
 export async function onRequest(ctx) {
-  const response=monitorOptOut(ctx.request)||await handleRequest(ctx);
+  const response=monitorOptOut(ctx.request)||scannerResponse(ctx.request)||await shieldHtml(ctx.request,await handleRequest(ctx));
   const result=new Response(response.body,response);
   result.headers.set('X-Fleet-Delivery','pages-function');
   return result;

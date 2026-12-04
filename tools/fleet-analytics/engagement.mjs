@@ -20,7 +20,7 @@ export function installPublicEngagement({allowed,publicAccountEntryPath} = {}) {
   // Never double count the existing dedicated adapters. The registry and public
   // route predicate come from the same consent module that owns this frame.
   if (!allowed || allowed[host] !== id || ['baipiaoji.com','getecoback.com'].includes(host) ||
-      !publicAccountEntryPath?.(location.pathname)) return;
+      !publicAccountEntryPath?.(location.pathname) || loader?.dataset.ga4Exclude) return;
   const query = new URLSearchParams(location.search);
   if (location.hostname !== host || window.top !== window.self || navigator.webdriver ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
@@ -35,7 +35,11 @@ export function installPublicEngagement({allowed,publicAccountEntryPath} = {}) {
   const fields = {send_to:id, page_location:page.href, page_title:loader.dataset.ga4Title, page_referrer:referrer};
   const key = host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';
   const clock = engagementClock();
-  let frame, timer;
+  let frame, timer, human = false;
+  // Analytics Shield: foreground time is reported only after one trusted
+  // pointer, key, touch or wheel interaction. Idle headless loads never count.
+  const latch = event => { if (event.isTrusted !== false && !navigator.webdriver) human = true; };
+  for (const type of ['pointerdown','keydown','touchstart','wheel']) window.addEventListener(type, latch, {capture:true, passive:true});
   const permitted = () => {
     try { if (localStorage.getItem(key) === 'denied') return false; } catch {}
     return !!frame?.isConnected && !frame.contentWindow['ga-disable-' + id];
@@ -49,7 +53,7 @@ export function installPublicEngagement({allowed,publicAccountEntryPath} = {}) {
   const flush = () => {
     if (!sample(false)) return;
     const ms = clock.take();
-    if (!ms) return;
+    if (!ms || !human) return;
     // Use the frame's existing tag/cookies and fixed public metadata. No form,
     // input, query, fragment, account identity or new client/session ID is read.
     (function () { frame.contentWindow.dataLayer.push(arguments); })('event', 'fleet_page_engagement', {

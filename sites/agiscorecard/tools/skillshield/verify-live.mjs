@@ -12,6 +12,7 @@ const HEADERS = {
   DNT: '1',
   'Sec-GPC': '1',
   'X-Probe': '1',
+  'X-Agi-Probe': '1',
 };
 const EXPECTED_TOOLS = SKILLSHIELD_MCP_TOOLS.map((t) => t.name).sort();
 
