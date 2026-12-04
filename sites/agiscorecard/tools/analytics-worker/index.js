@@ -1034,9 +1034,11 @@ const fleetWrappedWorker = {
     let extra = '';
     try { extra = slideinFor(url.pathname); } catch (e) {}
     const nonce = isJarvisPage(url.pathname) ? crypto.randomUUID().replaceAll('-','') : null;
-    // Shielded requests get no JS page_view beacon; the GA4 loader stays in the
-    // HTML (verify-live proves the tag) but is marked so consent.mjs never starts.
-    const inject = ((shield ? '' : BEACON) + SUBFORM + extra).replace(/<script>/g,nonce?'<script nonce="'+nonce+'">':'<script>');
+    // The GA4 loader stays in the HTML (verify-live proves the tag) but shielded
+    // requests mark it so consent.mjs never starts Google collection.
+    // First-party D1 measurement keeps its own server-side bot classifier; the
+    // shield only marks the GA4 loader (and skips probe page views above).
+    const inject = (BEACON + SUBFORM + extra).replace(/<script>/g,nonce?'<script nonce="'+nonce+'">':'<script>');
     const rewriter = new HTMLRewriter()
       .on('body', { element: function (el) { el.append(inject, { html: true }); } });
     // These scripts come from trusted static assets; private/model text is never HTML.
