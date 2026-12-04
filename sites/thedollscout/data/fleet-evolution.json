@@ -15,7 +15,7 @@
     },
     "demand": {
       "has_underserved": false,
-      "has_gaps": false,
+      "has_gaps": true,
       "has_hot_pages": false,
       "top_underserved_page": null,
       "top_hot_page": null
@@ -32,6 +32,17 @@
       "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
       "evidence": {},
       "mode": "alert"
+    },
+    {
+      "kind": "content_gap",
+      "priority": 55,
+      "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
+      "evidence": {
+        "count_band": "10-99",
+        "query": "labubu meaning",
+        "value_band": "1-9"
+      },
+      "mode": "queue"
     },
     {
       "kind": "ai_attribution_review",

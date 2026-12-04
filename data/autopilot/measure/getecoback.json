@@ -3,7 +3,7 @@
   "events": {
    "affiliate_click": {
     "n7": 6,
-    "p7": 6
+    "p7": 4
    },
    "btu_calc": {
     "n7": 2,
@@ -18,40 +18,32 @@
     "p7": 1
    },
    "cold_now": {
-    "n7": 69,
+    "n7": 56,
     "p7": 100
    },
    "feuchte_now": {
-    "n7": 12,
-    "p7": 61
+    "n7": 9,
+    "p7": 65
    },
    "laundry_view": {
     "n7": 0,
     "p7": 6
    },
-   "md_serve": {
-    "n7": 0,
-    "p7": 1
-   },
    "page_view": {
-    "n7": 169,
-    "p7": 349
-   },
-   "popup_click": {
-    "n7": 0,
-    "p7": 1
+    "n7": 149,
+    "p7": 358
    },
    "popup_close": {
-    "n7": 6,
-    "p7": 10
+    "n7": 7,
+    "p7": 8
    },
    "popup_view": {
-    "n7": 10,
-    "p7": 21
+    "n7": 12,
+    "p7": 17
    },
    "strom_now": {
-    "n7": 10,
-    "p7": 39
+    "n7": 9,
+    "p7": 40
    },
    "watt_calc": {
     "n7": 0,
@@ -60,18 +52,14 @@
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 15,
-   "p7": 7
-  },
-  "/guide/dachgeschoss-kuehlen.html": {
-   "n7": 4,
-   "p7": 0
+   "n7": 17,
+   "p7": 4
   },
   "/guide/fenster-beschlagen-aussen.html": {
    "n7": 2,
@@ -79,6 +67,10 @@
   },
   "/guide/heizdecke-stromverbrauch.html": {
    "n7": 6,
+   "p7": 1
+  },
+  "/guide/heizluefter-stromverbrauch.html": {
+   "n7": 2,
    "p7": 1
   },
   "/guide/heizung-50-qm.html": {
@@ -89,45 +81,37 @@
    "n7": 2,
    "p7": 0
   },
+  "/guide/infrarotheizung-garage.html": {
+   "n7": 2,
+   "p7": 0
+  },
   "/guide/infrarotheizung-ratgeber.html": {
    "n7": 2,
    "p7": 0
   },
-  "/guide/infrarotheizung-watt-rechner.html": {
-   "n7": 5,
-   "p7": 2
-  },
-  "/guide/klimaanlage-30-qm.html": {
-   "n7": 3,
-   "p7": 1
-  },
   "/guide/klimaanlage-40-qm.html": {
    "n7": 2,
-   "p7": 9
+   "p7": 8
   },
   "/guide/klimaanlage-wann-kaufen.html": {
-   "n7": 26,
-   "p7": 16
+   "n7": 12,
+   "p7": 31
   },
   "/guide/klimaanlage-wohnmobil.html": {
    "n7": 2,
-   "p7": 2
+   "p7": 1
   },
   "/guide/luftentfeuchter-25-qm.html": {
    "n7": 3,
    "p7": 0
   },
   "/guide/luftentfeuchter-ratgeber.html": {
-   "n7": 9,
-   "p7": 8
+   "n7": 4,
+   "p7": 14
   },
   "/guide/midea-portasplit-ausverkauft-alternativen.html": {
    "n7": 2,
-   "p7": 4
-  },
-  "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
-   "n7": 2,
-   "p7": 30
+   "p7": 2
   },
   "/guide/split-klimaanlage-ohne-kernbohrung.html": {
    "n7": 3,
@@ -157,9 +141,17 @@
    "n7": 2,
    "p7": 0
   },
+  "/kategorie/klimaanlagen.html": {
+   "n7": 2,
+   "p7": 0
+  },
+  "/kategorie/luftqualitaet.html": {
+   "n7": 2,
+   "p7": 0
+  },
   "/mcp.html": {
-   "n7": 3,
-   "p7": 10
+   "n7": 4,
+   "p7": 11
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
    "n7": 16,

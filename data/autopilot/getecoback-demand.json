@@ -1,118 +1,9 @@
 {
- "covered": [
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.983,
-   "page": "guide/akku-heizluefter.html",
-   "q": "akku heizlüfter auto",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 171250
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.987,
-   "page": "guide/akku-heizluefter.html",
-   "q": "auto heizlüfter mit akku",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 113100
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.667,
-   "page": "guide/akku-heizluefter.html",
-   "q": "makita akku heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 59550
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.875,
-   "page": "guide/heizluefter-stromverbrauch.html",
-   "q": "steckdosen heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 58200
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.65,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter 12v auto",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 56750
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.875,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter 12 volt",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 56550
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.875,
-   "page": "guide/infrarotheizung-garage.html",
-   "q": "heizlüfter garage",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 53350
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.65,
-   "page": "guide/heizluefter-stromsparend.html",
-   "q": "keramik heizlüfter test",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 50350
-  }
- ],
+ "covered": [],
  "first_party_demand": {
   "zero_hit_records": 0
  },
  "gaps": [
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "makita heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 88050
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "9kw heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-11-25",
-   "v": 59400
-  },
   {
    "kind": "value",
    "match": 0.2,
@@ -224,14 +115,14 @@
    "v": 60
   }
  ],
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "geo": "DE",
- "heat_source": "measured 2026-12-03 (25 pages); no notes",
+ "heat_source": "measured 2026-12-04 (25 pages); no notes",
  "hot_pages": [
   {
-   "n7": 26,
-   "p7": 16,
-   "page": "/guide/klimaanlage-wann-kaufen.html"
+   "n7": 17,
+   "p7": 4,
+   "page": "/"
   },
   {
    "n7": 16,
@@ -239,14 +130,9 @@
    "page": "/waeschetrockner-oder-luftentfeuchter.html"
   },
   {
-   "n7": 15,
-   "p7": 7,
-   "page": "/"
-  },
-  {
-   "n7": 9,
-   "p7": 8,
-   "page": "/guide/luftentfeuchter-ratgeber.html"
+   "n7": 12,
+   "p7": 31,
+   "page": "/guide/klimaanlage-wann-kaufen.html"
   },
   {
    "n7": 6,
@@ -255,23 +141,18 @@
   },
   {
    "n7": 5,
-   "p7": 2,
-   "page": "/guide/infrarotheizung-watt-rechner.html"
-  },
-  {
-   "n7": 5,
    "p7": 5,
    "page": "/guide/was-bedeutet-btu.html"
   },
   {
    "n7": 4,
-   "p7": 0,
-   "page": "/guide/dachgeschoss-kuehlen.html"
+   "p7": 14,
+   "page": "/guide/luftentfeuchter-ratgeber.html"
   },
   {
-   "n7": 3,
-   "p7": 1,
-   "page": "/guide/klimaanlage-30-qm.html"
+   "n7": 4,
+   "p7": 11,
+   "page": "/mcp.html"
   },
   {
    "n7": 3,
@@ -284,14 +165,14 @@
    "page": "/guide/split-klimaanlage-ohne-kernbohrung.html"
   },
   {
-   "n7": 3,
-   "p7": 10,
-   "page": "/mcp.html"
-  },
-  {
    "n7": 2,
    "p7": 9,
    "page": "/guide/fenster-beschlagen-aussen.html"
+  },
+  {
+   "n7": 2,
+   "p7": 1,
+   "page": "/guide/heizluefter-stromverbrauch.html"
   },
   {
    "n7": 2,
@@ -302,6 +183,16 @@
    "n7": 2,
    "p7": 0,
    "page": "/guide/homeoffice-warm-bleiben.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/infrarotheizung-garage.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/infrarotheizung-ratgeber.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",

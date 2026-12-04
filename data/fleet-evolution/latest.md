@@ -1,4 +1,4 @@
-# Fleet evolution report — 2026-12-03
+# Fleet evolution report — 2026-12-04
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
@@ -6,7 +6,7 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 - Sites: 14 (healthy probes: 31)
 - Membership ready: 0 · paid members: 0 · active members: 0
-- Opportunity candidates: 7 · stale inputs: 0
+- Opportunity candidates: 6 · stale inputs: 0
 
 ## Priority actions
 
@@ -16,18 +16,19 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 | 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
 | 92 | getecoback | membership_health | alert | public_ok=True; ready=False |
 | 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
-| 55 | buysomething | content_gap | queue | count=2; query=leg compression boots costco; value=1 |
-| 55 | getecoback | content_gap | queue | count=13; query=makita heizlüfter; value=88050 |
-| 52 | getecoback | improve_hot_page | queue | page=/guide/klimaanlage-wann-kaufen.html; n7=26; p7=16 |
-| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=794; ai_referrer_events=0 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=422; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3060; ai_referrer_events=0 |
+| 55 | buysomething | content_gap | queue | count=1; query=leg compression boots costco; value=1 |
+| 55 | getecoback | content_gap | queue | count=11; query=cleanmaxx akku zyklon staubsauger 30427; value=10450 |
+| 55 | thedollscout | content_gap | queue | count=14; query=labubu meaning; value=1 |
+| 52 | getecoback | improve_hot_page | queue | page=/; n7=17; p7=4 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=809; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=398; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3070; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-05 through 2026-12-03 (exclusive).
+- Complete UTC window: 2026-11-06 through 2026-12-04 (exclusive).
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
@@ -48,11 +49,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-03T01:01:07.023Z | 0 |
-| health | 2026-12-02T05:15:19Z | 1 |
-| ai_referrals | 2026-12-02T05:15:45Z | 1 |
-| opportunities | 2026-12-01 | 2 |
-| autopilot_receipt | 2026-12-03 | 0 |
+| membership | 2026-12-04T03:33:06.932Z | 0 |
+| health | 2026-12-03T09:39:20Z | 1 |
+| ai_referrals | 2026-12-03T09:39:50Z | 1 |
+| opportunities | 2026-12-03 | 1 |
+| autopilot_receipt | 2026-12-04 | 0 |
 
 ## Growth directions
 
