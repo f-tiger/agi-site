@@ -1,0 +1,13 @@
+{
+  "name": "agi-site-ops",
+  "private": true,
+  "description": "Repository operations scripts (no dependencies). Kept out of the repo root so fleet .js modules keep their current type resolution.",
+  "scripts": {
+    "waf:dry-run": "node sync-cloudflare-waf.mjs --dry-run",
+    "waf:sync": "node sync-cloudflare-waf.mjs",
+    "test:waf": "node --test sync-cloudflare-waf.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
