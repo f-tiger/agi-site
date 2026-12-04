@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "immersive-translate",
-  "yige",
-  "liblib",
-  "marscode",
-  "quillbot",
-  "wordvice",
-  "ante",
-  "dify"
+  "doubao-aixue",
+  "elicit",
+  "google-ai-studio",
+  "playground-ai",
+  "ai360",
+  "aider",
+  "aippt",
+  "bing-image"
  ],
- "cursor": "dify",
+ "cursor": "bing-image",
  "summary": {
   "ready": 44,
   "empty": 33,
@@ -322,21 +322,21 @@
    "slug": "google-ai-studio",
    "name": "Google AI Studio",
    "cat": "api",
-   "reach": 4,
-   "probed": "2026-11-20",
+   "reach": 2,
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ai.google.dev/gemini-api/docs/pricing",
      "status": 200,
-     "bytes": 156013,
-     "tokens": 774
+     "bytes": 151618,
+     "tokens": 701
     }
    ],
    "best": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
-    "tokens": 774,
+    "tokens": 701,
     "excerpt": "ugh December 31, 2026. $0.75 starting January 1, 2027. --- * Output price (including thinking tokens) * Not available * $1.875 through December 31, 2026. $3.75 starting January 1, 2027. --- * Context caching price * Not available * $0.0375 through December 31, 2026. $0.075 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027. --- * Used to improve our products * [Yes](/docs/terms) * [No](/docs/terms) {% /table %} {% /tab %} {% tab title=&quot;Flex&quot; %} {% table %} * Feature * Free Tier * Paid Tier, per 1M tokens in USD --- * Input price * Not available * $0.375 thr"
    }
   },
@@ -773,7 +773,7 @@
    "name": "360 AI 搜索",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-11-21",
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -807,7 +807,7 @@
    "name": "Aider",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-21",
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -837,7 +837,7 @@
    "name": "AiPPT",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-11-21",
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -850,7 +850,7 @@
     {
      "url": "https://www.aippt.cn/price",
      "status": 200,
-     "bytes": 58737,
+     "bytes": 58736,
      "tokens": 0
     },
     {
@@ -905,7 +905,7 @@
    "name": "Bing 图像创作",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-22",
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1287,27 +1287,27 @@
    "slug": "doubao-aixue",
    "name": "豆包爱学",
    "cat": "study",
-   "reach": 0,
-   "probed": "2026-11-23",
+   "reach": 2,
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.doubao.com/pricing",
      "status": 200,
-     "bytes": 186805,
+     "bytes": 201955,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/price",
      "status": 200,
-     "bytes": 186805,
+     "bytes": 201955,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/plans",
      "status": 200,
-     "bytes": 186805,
+     "bytes": 201955,
      "tokens": 0
     }
    ],
@@ -1377,15 +1377,15 @@
    "slug": "elicit",
    "name": "Elicit",
    "cat": "study",
-   "reach": 0,
-   "probed": "2026-11-24",
+   "reach": 2,
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://elicit.com/pricing",
      "status": 200,
-     "bytes": 527861,
+     "bytes": 526618,
      "tokens": 27
     }
    ],
@@ -2343,8 +2343,8 @@
    "slug": "playground-ai",
    "name": "Playground AI",
    "cat": "image",
-   "reach": 0,
-   "probed": "2026-11-28",
+   "reach": 2,
+   "probed": "2026-12-04",
    "env": "runner",
    "state": "ready",
    "tried": [

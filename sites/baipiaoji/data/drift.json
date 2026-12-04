@@ -1,10 +1,47 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-04",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 106,
-  "fetched_fail": 21,
-  "pending": 17,
+  "fetched_ok": 107,
+  "fetched_fail": 20,
+  "pending": 14,
   "items": [
+    {
+      "slug": "gptzero",
+      "url": "https://gptzero.me",
+      "confirmed": "2026-12-04",
+      "first_seen": "2026-12-02",
+      "added": [
+        "1200words",
+        "75%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-17"
+    },
+    {
+      "slug": "exa",
+      "url": "https://exa.ai/pricing",
+      "confirmed": "2026-12-04",
+      "first_seen": "2026-12-02",
+      "added": [
+        "$1,000",
+        "$100"
+      ],
+      "removed": [
+        "$1000"
+      ],
+      "checked_then": "2026-08-13"
+    },
+    {
+      "slug": "fish-audio",
+      "url": "https://fish.audio",
+      "confirmed": "2026-12-04",
+      "first_seen": "2026-12-02",
+      "added": [],
+      "removed": [
+        "1year"
+      ],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "deepl",
       "url": "https://www.deepl.com/pricing",
@@ -311,24 +348,6 @@
       "checked_then": "2026-09-21"
     },
     {
-      "slug": "gptzero",
-      "url": "https://gptzero.me",
-      "confirmed": "2026-11-26",
-      "first_seen": "2026-11-25",
-      "added": [
-        "0.002%",
-        "0.03%",
-        "300words",
-        "97.34%"
-      ],
-      "removed": [
-        "1%",
-        "95.7%",
-        "96.5%"
-      ],
-      "checked_then": "2026-08-17"
-    },
-    {
       "slug": "continue",
       "url": "https://github.com/continuedev/continue",
       "confirmed": "2026-11-26",
@@ -357,17 +376,6 @@
         "62%"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "exa",
-      "url": "https://exa.ai/pricing",
-      "confirmed": "2026-11-25",
-      "first_seen": "2026-11-24",
-      "added": [],
-      "removed": [
-        "$12,000"
-      ],
-      "checked_then": "2026-08-13"
     },
     {
       "slug": "ragflow",
