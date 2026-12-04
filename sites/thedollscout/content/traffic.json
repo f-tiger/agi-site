@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Includes bot and crawler traffic, which on a new site is most of it — read it as a floor, not as humans.",
   "zone": "thedollscout.com",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-12-02"
+    "until": "2026-12-03"
   },
   "days": {
     "2026-07-26": {
@@ -7723,6 +7723,76 @@
         "FR": 403,
         "HK": 357,
         "NL": 340
+      }
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "requests": 14712,
+      "pageViews": 3669,
+      "uniques": 2533,
+      "byIpType": {
+        "noRecord": 9675,
+        "unknown": 4533,
+        "searchEngine": 339,
+        "allowlist": 151,
+        "tor": 13,
+        "badHost": 1
+      },
+      "byBrowser": {
+        "Unknown": 1901,
+        "Chrome": 877,
+        "Curl": 279,
+        "ChromeMobile": 175,
+        "AppleBot": 86,
+        "Edge": 81,
+        "YandexBot": 71,
+        "Safari": 66,
+        "Firefox": 50,
+        "MobileSafari": 46,
+        "BingBot": 26,
+        "GoogleBot": 7,
+        "Opera": 4
+      },
+      "byContentType": {
+        "json": 6054,
+        "html": 4569,
+        "txt": 1606,
+        "js": 1081,
+        "empty": 1065,
+        "css": 223,
+        "xml": 32,
+        "unknown": 28,
+        "svg": 21,
+        "pdf": 18,
+        "png": 9,
+        "zip": 3,
+        "jpeg": 3
+      },
+      "byStatus": {
+        "200": 10852,
+        "202": 457,
+        "204": 38,
+        "301": 444,
+        "303": 72,
+        "304": 17,
+        "308": 81,
+        "400": 1812,
+        "401": 9,
+        "403": 18,
+        "404": 786,
+        "405": 73,
+        "410": 48,
+        "499": 5
+      },
+      "topCountries": {
+        "US": 10015,
+        "SG": 678,
+        "FI": 485,
+        "NL": 477,
+        "GB": 393,
+        "HK": 390,
+        "FR": 387,
+        "CN": 317
       }
     }
   }
