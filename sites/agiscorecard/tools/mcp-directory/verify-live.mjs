@@ -17,7 +17,7 @@ const meta = {
 async function read(path, options = {}) {
   const response = await fetch(origin + path, {
     ...options,
-    headers: {'user-agent':'agi-site-deploy-selfcheck/1.0 (+https://github.com/f-tiger/agi-site)', ...options.headers},
+    headers: {'user-agent':'agi-site-deploy-selfcheck/1.0 (+https://github.com/f-tiger/agi-site)', 'X-Agi-Probe':'1','X-Probe':'1','DNT':'1', ...options.headers},
     signal: AbortSignal.timeout(15000),
   });
   assert.equal(response.status, 200, path);

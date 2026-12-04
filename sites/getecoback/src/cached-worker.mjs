@@ -4,15 +4,23 @@ import worker from './worker.js';
 import {laundryBookmarkRoute} from './laundry-bookmark.mjs';
 import {laundrySignupIntentRoute} from './laundry-signup-intent.mjs';
 import {createPulseCache} from './pulse-cache.mjs';
+import {scannerResponse, shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
 const pulseCache = createPulseCache();
+async function route(request, env, ctx) {
+  const intent = await laundrySignupIntentRoute(request,env);
+  if (intent) return intent;
+  const bookmark = await laundryBookmarkRoute(request);
+  if (bookmark) return bookmark;
+  return pulseCache(request, () => worker.fetch(request, env, ctx));
+}
 const fleetWrappedWorker = {
   ...worker,
   async fetch(request, env, ctx) {
-    const intent = await laundrySignupIntentRoute(request,env);
-    if (intent) return intent;
-    const bookmark = await laundryBookmarkRoute(request);
-    if (bookmark) return bookmark;
-    return pulseCache(request, () => worker.fetch(request, env, ctx));
+    // Analytics Shield (2026-12-04): constant cacheable 404 for scanner paths, and
+    // probe/automation/datacenter HTML keeps its GA4 loader tag but marked inert.
+    const scanned = scannerResponse(request);
+    if (scanned) return scanned;
+    return shieldHtml(request, await route(request, env, ctx));
   }
 };
 

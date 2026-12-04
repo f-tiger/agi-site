@@ -1,7 +1,7 @@
 // GET-only production checks: no synthetic signup, telemetry or notification.
 import assert from 'node:assert/strict';
 const origin='https://agiscorecard.com';
-const get=path=>fetch(origin+path,{redirect:'manual',headers:{'User-Agent':'FleetAnalyticsProbe/1.0 (capital radar release verification)'},signal:AbortSignal.timeout(30000)});
+const get=path=>fetch(origin+path,{redirect:'manual',headers:{'User-Agent':'FleetAnalyticsProbe/1.0 (capital radar release verification)','X-Agi-Probe':'1','X-Probe':'1','DNT':'1'},signal:AbortSignal.timeout(30000)});
 const landing=await get('/capital-radar-about?__qa=1');
 assert.equal(landing.status,200,'Public methodology must be available');
 const html=await landing.text();

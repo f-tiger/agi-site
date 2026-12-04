@@ -6,7 +6,7 @@ const base='https://agiscorecard.com',root=new URL('../../',import.meta.url);
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function get(route){
  const response=await fetch(base+route+(route.includes('?')?'&':'?')+'__qa=1',{
-  redirect:'manual',headers:{'user-agent':'FleetAnalyticsProbe/1.0 (AI futures read-only release check)'},signal:AbortSignal.timeout(20000)
+  redirect:'manual',headers:{'user-agent':'FleetAnalyticsProbe/1.0 (AI futures read-only release check)','X-Agi-Probe':'1','X-Probe':'1','DNT':'1'},signal:AbortSignal.timeout(20000)
  });
  assert.equal(response.status,200,route);return response;
 }
@@ -38,7 +38,7 @@ assert.equal(forecast.kind,'conditional_simulation');assert.equal(forecast.snaps
 assert.equal(forecast.result.n,1024);assert.ok(Number.isFinite(forecast.result.rsi)&&forecast.result.si<=forecast.result.rsi);
 console.log('AI futures: bilingual public pages, related entries, exact model assets, member product, sitemap and Markdown verified. No write requests or payments.');
 console.log('Source snapshot:',snapshot.checkedAt,';',snapshot.items.length,'items;',snapshot.sources.filter(s=>!s.ok).length,'unavailable sources (cached evidence may remain).');
-const response=await fetch(base+'/api/member?__qa=1',{redirect:'manual',headers:{'user-agent':'FleetAnalyticsProbe/1.0 (membership availability only)'},signal:AbortSignal.timeout(20000)});
+const response=await fetch(base+'/api/member?__qa=1',{redirect:'manual',headers:{'user-agent':'FleetAnalyticsProbe/1.0 (membership availability only)','X-Agi-Probe':'1','X-Probe':'1','DNT':'1'},signal:AbortSignal.timeout(20000)});
 assert.ok([200,503].includes(response.status),'member availability status');
 const membership=await response.json();
 console.log('Membership availability:',JSON.stringify({httpStatus:response.status,site:membership.site||null,ready:membership.ready===true,code:membership.code||null}),'This is not a paid transaction or delivery test.');

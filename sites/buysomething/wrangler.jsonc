@@ -20,7 +20,10 @@
       "!/styles.css",
       "!/data.js",
       "!/tradetwin.css",
-      "!/tradetwin.js"
+      "!/tradetwin.js",
+      "!/llms.txt",
+      "!/robots.txt",
+      "!/sitemap.xml"
 ] },
   "routes": [{ "pattern": "source.agiscorecard.com", "custom_domain": true }],
   // 2026-09-26:cachedJson 用部署版本做 Cache API 键的一部分(D1 读预算事故)。

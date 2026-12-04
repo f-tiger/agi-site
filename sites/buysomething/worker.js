@@ -1,6 +1,7 @@
 import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {scannerResponse, shieldHtml} from '../../tools/fleet-analytics/shield.mjs';
 import { MCP_CLIENT_SIGNALS, mcpClientSignal } from "../getecoback/src/mcp-client-signal.mjs";
 import { handleMcp, MCP_TOOLS, MCP_SERVER_VERSION, MCP_SERVER_NAME } from "./mcp.js";
 import {
@@ -14,7 +15,10 @@ import {
 } from "./tradetwin-audit.js";
 // buysomething(SourceRadar)worker:静态资产透传 + /e 事件白名单 + 服务端 pageview。
 // 舰队模式(同 gridlings/gamesledger):所有 D1 写都 try/catch + waitUntil,埋点永不 500 页面。
-const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action"]);
+// The last five are the human-verified funnel (2026-12-04): fixed names mirrored from
+// fleet:funnel after a trusted interaction. Intent signals, never verified revenue.
+const ALLOWED = new Set(["pick_open", "calc_use", "out_click", "search_use", "mcp_install_click", "tradetwin_action",
+  "tool_use_verified", "scan_submit", "checkout_quote_click", "fiat_demand_click", "matrix_bridge_click"]);
 const TRADETWIN_LABELS = new Set([
   "scan_own", "scan_demo", "autofill_own", "autocrawl_own", "sitemap_audit_own",
   "pack_own", "pack_demo", "export_own", "export_demo",
@@ -607,6 +611,9 @@ const fleetWrappedWorker = {
   async fetch(request, env, ctx) {
     // The isolated analytics document must not create a second first-party visit.
     if (isAnalyticsPath(new URL(request.url).pathname)) return analyticsResponse(request, env);
+    // Analytics Shield: constant cacheable 404 for vulnerability-scanner paths.
+    const scanned = scannerResponse(request);
+    if (scanned) return scanned;
     const url = new URL(request.url);
 
     // Beacon truth test (PRD P0-1): the deploy self-check POSTs /e with label "__ci" and reads it back here.
@@ -1580,7 +1587,9 @@ const fleetWrappedWorker = {
         country: request.cf && request.cf.country || ""
       });
     }
-    return res;
+    // Analytics Shield: probes/automation/datacenter visits keep the page and the
+    // GA4 loader tag, but the loader is marked so no gtag, page_view or engagement runs.
+    return shieldHtml(request, res);
   }
 };
 

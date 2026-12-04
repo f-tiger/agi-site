@@ -36,8 +36,55 @@ export function publicAccountEntryPath(pathname) {
   if (path.split('/').some(part => /^(?:auth|api|analytics-assets|\.well-known|account|accounts|member|members|private|share|shared|delivery|download|downloads|packs-thanks|checkout|payment|receipt|embed|widget|widgets)(?:[.~-]|$)/i.test(part) || /^__(?:ci|qa|probe)/i.test(part) || part === '.' || part === '..')) return false;
   return !/^\/(?:[a-z]{2}\/)?(?:discuss\/moderate|studio\/quote-builder)(?:[/.]|$)/i.test(path);
 }
+// Human-verified funnel (owner instruction, 2026-12-04). Five canonical GA4
+// names sit on top of the route-bound actions below; consent.mjs only asks for
+// them after a trusted pointer/key/touch interaction on a non-webdriver page.
+// A funnel event is product intent, never a purchase or verified revenue.
+const FUNNEL = {
+  scan_submit: ['tradetwin_scan_own', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_sitemap_audit_own', 'skillshield_scan_repo_own', 'skillshield_scan_local_own'],
+  tool_use_verified: ['tradetwin_pack_own', 'tradetwin_export_own', 'tradetwin_batch_free_own', 'skillshield_export_own', 'skillshield_batch_free_own', 'workbench_complete', 'futures_run_own', 'tianya_calculate_own', 'thesis_check_own', 'web3_own_run', 'web3_report_export'],
+  checkout_quote_click: ['tradetwin_checkout_quote', 'skillshield_checkout_quote'],
+  fiat_demand_click: ['tradetwin_fiat_demand', 'skillshield_fiat_demand']
+};
+export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click']);
+export function funnelName(name) {
+  if (typeof name !== 'string') return '';
+  return Object.keys(FUNNEL).find(canon => FUNNEL[canon].includes(name)) || '';
+}
+// Cross-site bridge cards may only point at these live product surfaces.
+export const BRIDGE_TARGETS = Object.freeze({
+  skillshield: ['agiscorecard.com', /^\/(?:zh\/)?skillshield$/],
+  sourceradar: ['source.agiscorecard.com', /^\/(?:zh\/)?(?:mcp|landed-cost)?$/],
+  tradetwin: ['source.agiscorecard.com', /^\/(?:zh\/)?tradetwin(?:\/[a-z0-9-]{1,64})?$/]
+});
+export function bridgeTarget(target, href) {
+  if (typeof target !== 'string' || !Object.hasOwn(BRIDGE_TARGETS, target)) return '';
+  try {
+    const url = new URL(href);
+    const [host, path] = BRIDGE_TARGETS[target];
+    return url.protocol === 'https:' && url.hostname === host && path.test(url.pathname) ? target : '';
+  } catch { return ''; }
+}
+const WEB3_TOOLS = ['reconcile', 'evidence', 'route', 'protocol', 'permit', 'compute', 'incentives', 'proof', 'calls', 'disclosures'];
+
 export function businessEvent(host, pathname, detail, allowed = {}) {
   if (!detail || typeof detail !== 'object' || Object.keys(detail).some(k => k !== 'name') || typeof detail.name !== 'string') return null;
+  if (detail.name.startsWith('funnel:')) {
+    const source = detail.name.slice(7), canon = funnelName(source);
+    if (!canon || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host])) return null;
+    const base = businessEvent(host, pathname, {name: source}, allowed);
+    if (!base) return null;
+    return {name: canon, tool_id: base.tool_id, funnel_source: source, human_verified: 'yes', repeat: true};
+  }
+  if (detail.name.startsWith('bridge:')) {
+    const target = detail.name.slice(7);
+    if (!Object.hasOwn(BRIDGE_TARGETS, target) || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;
+    return {name: 'matrix_bridge_click', tool_id: 'matrix-bridge', bridge_target: target, human_verified: 'yes', repeat: true};
+  }
+  const web3Tool = /^([a-z]+)\.agiscorecard\.com$/.exec(host)?.[1];
+  if (WEB3_TOOLS.includes(web3Tool) && pathname === '/' && ['web3_own_run', 'web3_report_export'].includes(detail.name)) {
+    return {name: detail.name, tool_id: web3Tool, repeat: true};
+  }
   if (detail.name === 'fleet_account_entry') {
     // BPJ keeps its existing tool account_entry and homepage entry definitions.
     if (host === 'baipiaoji.com' || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;

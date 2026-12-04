@@ -9,9 +9,11 @@ const id = script?.dataset.ga4Id, host = script?.dataset.ga4Host;
 const query = new URLSearchParams(location.search);
 const excluded = !/^G-[A-Z0-9]+$/.test(id || '') || location.hostname !== host || window.top !== window.self ||
   ['ci','__ci','__probe'].some(k => query.has(k)) || query.has('qa') || query.has('__qa') || query.get('utm_source') === 'verify' || location.pathname.startsWith('/__ci') ||
-  navigator.webdriver || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  navigator.webdriver || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+  // Analytics Shield: the edge marked this request as a probe, automation or datacenter visit.
+  !!script?.dataset.ga4Exclude;
 const key = host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';
-const {businessEvent, publicAccountEntryPath} = await import('./business.mjs' + new URL(import.meta.url).search);
+const {businessEvent, publicAccountEntryPath, funnelName, bridgeTarget} = await import('./business.mjs' + new URL(import.meta.url).search);
 const {allowed} = await import('./registry.mjs' + new URL(import.meta.url).search);
 const copy = {
  en:['Disable analytics','Enable analytics'], zh:['关闭访问统计','开启访问统计'],
@@ -61,8 +63,21 @@ function stop() {
     for (const domain of ['', '; domain=' + host, '; domain=.' + host]) document.cookie = name + '=; Max-Age=0; path=/' + domain;
   }
 }
+// Human-verified funnel: canonical events need one trusted pointer, key, touch
+// or wheel interaction on a non-webdriver page. Only fixed names cross over.
+let human = false;
+const latch = event => { if (event.isTrusted !== false && !navigator.webdriver) human = true; };
+function funnel(name, tool) {
+  try { window.dispatchEvent(new CustomEvent('fleet:funnel', {detail:{name, tool}})); } catch {}
+}
 if (!excluded && !document.getElementById('fleet-analytics-settings')) {
-  window.addEventListener('fleet:business', event => accept(event.detail));
+  for (const type of ['pointerdown','keydown','touchstart','wheel']) window.addEventListener(type, latch, {capture:true, passive:true});
+  window.addEventListener('fleet:business', event => {
+    accept(event.detail);
+    const source = event.detail?.name, canon = funnelName(source);
+    if (!human || !canon || choice !== 'granted' || !businessEvent(host, new URL(canonical).pathname, {name:source}, allowed)) return;
+    accept({name:'funnel:'+source}); funnel(canon, source);
+  });
   // Legacy gtag calls continue through their existing D1 wrappers. Listen to the
   // queue only for NEW fixed actions; never replay pre-consent dataLayer entries.
   window.dataLayer = window.dataLayer || [];
@@ -84,6 +99,8 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
         allowed[host] === id && publicAccountEntryPath(location.pathname)) {
       try { const destination = new URL(a.href); if (destination.origin === location.origin && destination.pathname === '/auth/account') accept({name:'fleet_account_entry'}); } catch {}
     }
+    const target = human && bridgeTarget(a.getAttribute?.('data-matrix-bridge'), a.href);
+    if (target && choice === 'granted') { accept({name:'bridge:'+target}); funnel('matrix_bridge_click', target); }
     const selectors=[['#eb-herbst','home-herbst'],['#eb-rising','home-rising'],['[data-eb-tp]','toppick'],['[data-winter-table]','winter-table'],['[data-winter-compare]','models'],['#eb-models','models'],['#eb-ac-finder','ac-finder'],['.eb-shop-grid','grid'],['#eb-seal-fit, #eb-heater-cost, [data-tool]','tool'],['.notice-bar','notice-bar'],['.hero','hero'],['.card','card'],['article','article']];
     const placement=selectors.find(([selector])=>a.closest(selector))?.[1]||'other';
     const action=affiliateAction(a.href,placement);if(action)accept(action);

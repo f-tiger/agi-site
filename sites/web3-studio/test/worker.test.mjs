@@ -21,3 +21,32 @@ test('deployment manifest covers every canonical page and has resolvable normali
 test('hub Chinese locale root resolves like the English root: /zh/ serves the page, /zh/index.html redirects to it',async()=>{const r=await get(hubHost,'/zh/');assert.equal(r.status,200);assert.ok((await r.text()).includes('href="https://web3.agiscorecard.com/zh/"'));const rd=await get(hubHost,'/zh/index.html');assert.equal(rd.status,308);assert.equal(rd.headers.get('Location'),'https://'+hubHost+'/zh/');assert.equal((await get(sites[0].host,'/zh/')).status,404);});
 
 test('research context is read-only, scoped and rejects arbitrary source URLs',async()=>{for(const path of ['/api/research?url=https://evil.test','/api/research?format=json','/api/research?format=html&format=html'])assert.equal((await get(hubHost,path)).status,400);assert.equal((await get(hubHost,'/api/research','POST')).status,405);assert.equal((await get(sites[0].host,'/api/research')).status,404);const r=await get(hubHost,'/api/research');assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'noindex');const body=await r.json();assert.ok(body.quotes.every(q=>q.price===null&&q.day===null));});
+
+test('Analytics Shield: scanner paths short-circuit and probe HTML keeps one marked GA4 loader',async()=>{
+ const before=assetCalls.length;
+ for(const path of ['/.env','/wp-login.php','/.git/config','/xmlrpc.php']){const r=await get(sites[0].host,path);assert.equal(r.status,404);assert.equal(r.headers.get('X-Fleet-Analytics-Shield'),'scanner');}
+ assert.equal(assetCalls.length,before,'scanner requests never read assets');
+ const browser='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+ // Production ASSETS responses carry Content-Type; mirror that for the HTML check.
+ const typed={ASSETS:{fetch:async request=>{const r=await env.ASSETS.fetch(request);return new Response(r.body,{status:r.status,headers:{'content-type':new URL(request.url).pathname.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'}});}}};
+ const probe=await worker.fetch(new Request('https://'+sites[0].host+'/',{headers:{'user-agent':browser,'X-Agi-Probe':'1'}}),typed);const html=await probe.text();
+ assert.equal(probe.headers.get('X-Fleet-Analytics-Shield'),'probe');assert.equal((html.match(/data-ga4-exclude="probe"/g)||[]).length,(html.match(/data-ga4-id=/g)||[]).length);
+ const reader=await worker.fetch(new Request('https://'+sites[0].host+'/',{headers:{'user-agent':browser}}),typed);
+ assert.equal(reader.headers.get('X-Fleet-Analytics-Shield'),null);assert.ok(!(await reader.text()).includes('data-ga4-exclude'));
+ assert.equal((await get(sites[0].host,'/offline-tools.zip')).status,200,'shipped zip download is not a scanner path');
+});
+
+test('Matrix bridge cards: fixed live targets, registered campaign, no claims beyond the product pages',async()=>{
+ const expect={'evidence.agiscorecard.com':'skillshield','calls.agiscorecard.com':'skillshield','compute.agiscorecard.com':'sourceradar'};
+ for(const s of sites){
+  const html=await(await get(s.host)).text(),target=expect[s.host];
+  const links=[...html.matchAll(/<a [^>]*data-matrix-bridge="([a-z]+)"[^>]*>/g)];
+  if(!target){assert.equal(links.length,0,s.host);continue;}
+  assert.equal(links.length,1,s.host);assert.equal(links[0][1],target);
+  assert.match(links[0][0],/utm_source=agiscorecard&amp;utm_medium=referral&amp;utm_campaign=matrix-bridge-web3/);
+  assert.match(links[0][0],target==='skillshield'?/href="https:\/\/agiscorecard\.com\/skillshield\?/:/href="https:\/\/source\.agiscorecard\.com\/landed-cost\?/);
+  assert.doesNotMatch(html,/testimonial|customers trust|guaranteed compliance|\d+[,\d]* (?:users|teams|customers)/i);
+ }
+ const mcp=await(await get(hubHost,'/for-agents.html')).text();
+ assert.deepEqual([...mcp.matchAll(/data-matrix-bridge="([a-z]+)"/g)].map(m=>m[1]),['skillshield','sourceradar']);
+});

@@ -50,10 +50,34 @@ exclusion just to silence a build failure. Dynamic private/reader-specific pages
 retain their existing first-party handling and need a separate privacy review
 before GA enrollment.
 
+## Analytics Shield (2026-12-04)
+
+`shield.mjs` classifies each HTML request at the edge as `probe` (fleet
+verifiers send `X-Agi-Probe: 1` via `probeHeaders()`), `automation`
+(HeadlessChrome, Playwright, Puppeteer, the shared `tools/fleet/bot_ua.txt`
+tokens, legacy X11 Linux Chrome ≤120) or `datacenter` (Cloudflare ASN list).
+A hit keeps the loader tag (coverage and live checks still see it) but marks it
+`data-ga4-exclude="<reason>"` and returns `X-Fleet-Analytics-Shield`; consent and
+engagement then never start GA4. The AGI worker also skips first-party D1 page
+views for probes. The datacenter rule can hide cloud-VPN humans from GA4; D1
+classification is unchanged. Common scanner paths (`/wp-login.php`, `/.env`,
+`/xmlrpc.php`, …) short-circuit with a cacheable 404 before any routing; this
+reduces CPU, not Worker invocation counts. Asset-first routes in
+`tools/fleet/worker-budget-routing.json` are the real quota saving.
+
+`fleet_page_engagement` is flushed only after a trusted pointer, key, touch or
+wheel interaction. Human-verified funnel events (`tool_use_verified`,
+`scan_submit`, `checkout_quote_click`, `fiat_demand_click`,
+`matrix_bridge_click`) are mapped in `business.mjs` (`FUNNEL`, `BRIDGE_TARGETS`)
+and only fire after that latch with `human_verified=yes`. AGI and buysomething
+mirror them to D1; web3-studio is GA4-only. They are intent signals, never
+revenue. `admin-setup.mjs` registers them as AGI key events when the admin
+secret is available.
+
 ```sh
 python3 tools/fleet-analytics/test_coverage.py
 python3 tools/fleet-analytics/check-registry.py
-node --test tools/fleet-analytics/business.test.mjs tools/fleet-analytics/integrity.test.mjs tools/fleet-analytics/test-worker.mjs
+node --test tools/fleet-analytics/business.test.mjs tools/fleet-analytics/integrity.test.mjs tools/fleet-analytics/shield.test.mjs tools/fleet-analytics/test-worker.mjs
 ```
 
 Browser checks use the pinned Playwright dependency and intercept all Google
