@@ -1,100 +1,72 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-04T03:33:06.932Z",
+  "generated": "2026-12-05T11:07:38.972Z",
   "source": "same-origin /api/member and /api/member-admin stats",
   "privacy": "aggregate counters only; no member, order, support, token or wallet data",
   "ok": false,
-  "counters_complete": true,
+  "counters_complete": false,
   "sites": [
     {
       "site": "bpj",
       "origin": "https://baipiaoji.com",
       "public": {
-        "ok": true,
-        "ready": false,
-        "site": "bpj",
-        "auto_renew": false,
-        "plan_price_units": 9000000,
-        "plan_days": 30
+        "ok": false
       },
       "admin": {
-        "ok": true,
-        "paid_orders": 0,
-        "paid_members": 0,
-        "active_members": 0,
-        "unexpired_pending": 0,
-        "recurring_billing": false
+        "ok": false
       },
-      "errors": []
+      "errors": [
+        "public:HTTP 403",
+        "admin:HTTP 403"
+      ]
     },
     {
       "site": "agi",
       "origin": "https://agiscorecard.com",
       "public": {
-        "ok": true,
-        "ready": false,
-        "site": "agi",
-        "auto_renew": false,
-        "plan_price_units": 9000000,
-        "plan_days": 30
+        "ok": false
       },
       "admin": {
-        "ok": true,
-        "paid_orders": 0,
-        "paid_members": 0,
-        "active_members": 0,
-        "unexpired_pending": 0,
-        "recurring_billing": false
+        "ok": false
       },
-      "errors": []
+      "errors": [
+        "public:HTTP 403",
+        "admin:HTTP 403"
+      ]
     },
     {
       "site": "eco",
       "origin": "https://getecoback.com",
       "public": {
-        "ok": true,
-        "ready": false,
-        "site": "eco",
-        "auto_renew": false,
-        "plan_price_units": 9000000,
-        "plan_days": 30
+        "ok": false
       },
       "admin": {
-        "ok": true,
-        "paid_orders": 0,
-        "paid_members": 0,
-        "active_members": 0,
-        "unexpired_pending": 0,
-        "recurring_billing": false
+        "ok": false
       },
-      "errors": []
+      "errors": [
+        "public:HTTP 403",
+        "admin:HTTP 403"
+      ]
     },
     {
       "site": "tds",
       "origin": "https://thedollscout.com",
       "public": {
-        "ok": true,
-        "ready": false,
-        "site": "tds",
-        "auto_renew": false,
-        "plan_price_units": 9000000,
-        "plan_days": 30
+        "ok": false
       },
       "admin": {
-        "ok": true,
-        "paid_orders": 0,
-        "paid_members": 0,
-        "active_members": 0,
-        "unexpired_pending": 0,
-        "recurring_billing": false
+        "ok": false
       },
-      "errors": []
+      "errors": [
+        "public:HTTP 403",
+        "admin:HTTP 403"
+      ]
     }
   ],
   "totals": {
-    "paid_orders": 0,
-    "paid_members": 0,
-    "active_members": 0,
-    "unexpired_pending": 0
+    "paid_orders": null,
+    "paid_members": null,
+    "active_members": null,
+    "unexpired_pending": null
   }
 }
