@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const origin='https://getecoback.com',route='/ersatzfilter.html';
-async function get(path){const r=await fetch(origin+path,{headers:{'User-Agent':'getecoback-ci'},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200,path);return r.text();}
+async function get(path){const r=await fetch(origin+path,{headers:{'User-Agent':'FleetAnalyticsProbe/1.0'},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200,path);return r.text();}
 const html=await get(route+'?__probe=1');
 assert(html.includes(`rel="canonical" href="${origin+route}"`));
 assert(html.includes('data-ga4-id="G-E2V0Q9SJ9V"')&&html.includes('/auth/account'));

@@ -20,7 +20,7 @@ async function main() {
   const [mode,file]=process.argv.slice(2);
   assert(['snapshot','verify'].includes(mode)&&file,'Use snapshot|verify <baseline-file>');
   const response=await fetch('https://getecoback.com/api/member',{
-    headers:{'User-Agent':'fleet-outcome-readonly-probe/1.0'},signal:AbortSignal.timeout(25000)});
+    headers:{'User-Agent':'FleetAnalyticsProbe/1.0 (fleet-outcome-readonly-probe/1.0)'},signal:AbortSignal.timeout(25000)});
   assert.equal(response.status,200);
   // Persist only public booleans, never payment configuration or user records.
   const current=state(await response.json());

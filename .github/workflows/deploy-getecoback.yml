@@ -101,7 +101,7 @@ jobs:
       # means, whichever generator produced it. Snapshot the live inventory first.
       # Fail-open: no baseline = no new-URL submissions this run, never a flood.
       - name: Snapshot the live sitemap (baseline for the IndexNow delta)
-        run: curl -sf --max-time 20 -A "getecoback-ci" https://getecoback.com/sitemap.xml -o /tmp/prev_sitemap.xml || echo "::warning::live sitemap not reachable — new-URL detection is off for this run"
+        run: curl -sf --max-time 20 -A "FleetAnalyticsProbe/1.0" https://getecoback.com/sitemap.xml -o /tmp/prev_sitemap.xml || echo "::warning::live sitemap not reachable — new-URL detection is off for this run"
       - name: Record existing membership readiness before a content-only release
         if: env.OUTCOME_READ_ONLY_RELEASE == 'true'
         run: |
@@ -1059,7 +1059,7 @@ jobs:
           # Prove the server-side crawler log actually writes in production.
           # Uses a self-test agent, never a real crawler's, so the dataset the
           # Google question depends on is never polluted by our own probes.
-          curl -s -o /dev/null --max-time 20 -A "getecoback-crawlprobe/1.0" \
+          curl -s -o /dev/null --max-time 20 -A "FleetAnalyticsProbe/1.0" \
             "https://getecoback.com/guide/klimaanlage-wohnmobil.html" || true
           echo "crawl-log probe sent (verify in D1: name='crawl', bot='_selftest')"
           geo_cc=$(curl -A "FleetAnalyticsProbe/1.0" -sI --max-time 20 "https://getecoback.com/api/geo" | tr -d '\r' | grep -i '^cache-control:' || true)
