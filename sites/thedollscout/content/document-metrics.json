@@ -2,7 +2,7 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-04T14:31:32.485Z",
+  "generated": "2026-12-05T15:23:07.877Z",
   "cache_seconds": 300,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 5 minutes.",
   "events": {
@@ -167,14 +167,14 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 71
-    },
-    {
-      "path": "/llms.txt",
-      "n": 13
+      "n": 63
     },
     {
       "path": "/llms-full.txt",
+      "n": 12
+    },
+    {
+      "path": "/llms.txt",
       "n": 12
     },
     {
@@ -537,7 +537,7 @@
   "crawler_agents": [
     {
       "claimed_agent": "ClaudeBot",
-      "n": 136
+      "n": 127
     },
     {
       "claimed_agent": "GPTBot",
@@ -549,7 +549,7 @@
     },
     {
       "claimed_agent": "YandexBot",
-      "n": 14
+      "n": 13
     },
     {
       "claimed_agent": "Googlebot",
@@ -566,6 +566,10 @@
     {
       "claimed_agent": "OAI-SearchBot",
       "n": 2
+    },
+    {
+      "claimed_agent": "Applebot",
+      "n": 1
     },
     {
       "claimed_agent": "ChatGPT-User",
@@ -648,5 +652,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 35,
-  "query_rows_read": 11033
+  "query_rows_read": 11023
 }

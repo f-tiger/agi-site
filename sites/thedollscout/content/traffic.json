@@ -1,11 +1,11 @@
 {
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
-  "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Includes bot and crawler traffic, which on a new site is most of it — read it as a floor, not as humans.",
+  "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Raw requests/page views include bots and unclassified traffic. byBrowser contains reported user-agent families, not verified browsers or people; byIpType is IP reputation. These counts cannot measure qualified visitors or substitute for GA4 events, first-party actions or the collector's qualified-visit gate. Missing breakdowns are unavailable, not zero people.",
   "zone": "thedollscout.com",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-12-03"
+    "until": "2026-12-04"
   },
   "days": {
     "2026-07-26": {
@@ -7793,6 +7793,78 @@
         "HK": 390,
         "FR": 387,
         "CN": 317
+      }
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "requests": 15802,
+      "pageViews": 4955,
+      "uniques": 2797,
+      "byIpType": {
+        "noRecord": 10811,
+        "unknown": 4149,
+        "searchEngine": 558,
+        "allowlist": 271,
+        "tor": 13
+      },
+      "byBrowser": {
+        "Unknown": 2524,
+        "Chrome": 1221,
+        "ChromeMobile": 408,
+        "Curl": 278,
+        "Edge": 129,
+        "MobileSafari": 92,
+        "GoogleBot": 85,
+        "Safari": 81,
+        "Firefox": 75,
+        "BingBot": 27,
+        "YandexBot": 23,
+        "Opera": 6,
+        "AppleBot": 2,
+        "ChromeMobileWebview": 2,
+        "ChromeDerivative": 2
+      },
+      "byContentType": {
+        "json": 6126,
+        "html": 5418,
+        "txt": 1452,
+        "js": 1410,
+        "empty": 885,
+        "css": 380,
+        "svg": 38,
+        "xml": 33,
+        "unknown": 26,
+        "pdf": 19,
+        "png": 11,
+        "zip": 3,
+        "webp": 1
+      },
+      "byStatus": {
+        "200": 12563,
+        "202": 463,
+        "204": 65,
+        "301": 175,
+        "303": 68,
+        "304": 62,
+        "308": 99,
+        "400": 1805,
+        "401": 6,
+        "403": 8,
+        "404": 372,
+        "405": 68,
+        "410": 42,
+        "499": 5,
+        "503": 1
+      },
+      "topCountries": {
+        "US": 9726,
+        "SG": 1167,
+        "CN": 724,
+        "KR": 537,
+        "FI": 532,
+        "NL": 448,
+        "FR": 407,
+        "HK": 379
       }
     }
   }
