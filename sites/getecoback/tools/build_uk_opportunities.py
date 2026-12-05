@@ -1,3 +1,9 @@
+def localize_laundry_copy(s):
+    gbp, eur = chr(163), chr(8364)
+    for old, new in [('costs EUR 0.70 at EUR 0.35/kWh', f"costs {gbp}0.70 at {gbp}0.35/kWh"), (f"{eur}0.35/kWh = {eur}0.45", f"{gbp}0.35/kWh = {gbp}0.45"), (f"<strong>{eur}0.30/kWh</strong>", f"<strong>{gbp}0.30/kWh</strong>"), (f"<td>6.0 ct</td><td>{eur}0.36</td><td>{eur}4.32</td>", f"<td>6.0p</td><td>{gbp}0.36</td><td>{gbp}4.32</td>"), (f"<td>9.0 ct</td><td>{eur}0.54</td><td>{eur}6.48</td>", f"<td>9.0p</td><td>{gbp}0.54</td><td>{gbp}6.48</td>"), (f"<td>15.0 ct</td><td>{eur}0.90</td><td>{eur}10.80</td>", f"<td>15.0p</td><td>{gbp}0.90</td><td>{gbp}10.80</td>"), (f"The {eur}0.30 used above is a round number", f"The {gbp}0.30 used above is a round number")]:
+        s = s.replace(old, new)
+    return s
+
 #!/usr/bin/env python3
 """Source-led UK decision routes; no popularity or hands-on testing claims."""
 from pathlib import Path
@@ -41,6 +47,7 @@ def main():
   if path=='en/guide/dehumidifier-drying-clothes-cost.html':
    # These generic promotions select a German store independently of the
    # buyer module's explicit market choice. No verified UK affiliate route yet.
+   s=localize_laundry_copy(s)
    for marker in ['EB_STICKY','EB_PROFILE']:
     s=re.sub(r'<!--'+marker+r'-->.*?<!--/'+marker+r'-->','',s,flags=re.S)
   label='Großbritannien: Feuchtigkeit, Wäsche und Heizkosten (Englisch)' if path=='index.html' else 'UK: damp, laundry and heating decisions'
