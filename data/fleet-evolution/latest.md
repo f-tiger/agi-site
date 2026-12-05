@@ -1,42 +1,41 @@
-# Fleet evolution report — 2026-12-04
+# Fleet evolution report — 2026-12-05
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: 0 · paid members: 0 · active members: 0
+- Membership ready: unknown · paid members: unknown · active members: unknown
 - Opportunity candidates: 6 · stale inputs: 0
 
 ## Priority actions
 
 | Priority | Site | Action | Mode | Evidence |
 |---:|---|---|---|---|
-| 92 | agiscorecard | membership_health | alert | public_ok=True; ready=False |
-| 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
-| 92 | getecoback | membership_health | alert | public_ok=True; ready=False |
-| 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
+| 68 | agiscorecard | membership_observability | observe | public_ok=False |
+| 68 | baipiaoji | membership_observability | observe | public_ok=False |
+| 68 | getecoback | membership_observability | observe | public_ok=False |
+| 68 | thedollscout | membership_observability | observe | public_ok=False |
 | 55 | buysomething | content_gap | queue | count=1; query=leg compression boots costco; value=1 |
 | 55 | getecoback | content_gap | queue | count=11; query=cleanmaxx akku zyklon staubsauger 30427; value=10450 |
-| 55 | thedollscout | content_gap | queue | count=14; query=labubu meaning; value=1 |
-| 52 | getecoback | improve_hot_page | queue | page=/; n7=17; p7=4 |
-| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=809; ai_referrer_events=0 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=398; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3070; ai_referrer_events=0 |
+| 55 | thedollscout | content_gap | queue | count=15; query=labubu meaning; value=1 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=810; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=382; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3086; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-06 through 2026-12-04 (exclusive).
+- Complete UTC window: unknown.
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
-- Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
+- Quote actions in the window: signup opened unknown, ready own unknown, needs information own unknown, ready demo unknown, needs information demo unknown.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
 - Workbench milestones in the window: first use unknown, repeat use unknown.
 - Direct Workbench source. Surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Direct Workbench source usage through the last complete UTC day: first use unknown, repeat use unknown. Window milestones: first use unknown, repeat use unknown.
 - Registration scope: known, non-test accounts with a verified first source. Usage counts each account's first and second distinct UTC days with a successful own-input web Workbench task. Browser actions can repeat. Email verification is a separate account status.
-- Next action: Verify the first-source registration readout before evaluating the signup funnel.
+- Next action: Check whether the current 28 complete UTC days are available before evaluating acquisition.
 - [First-party conversion report](https://baipiaoji.com/api/reach?days=28)
 
 ## TradeTwin B2B growth (SourceRadar)
@@ -49,11 +48,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-04T03:33:06.932Z | 0 |
-| health | 2026-12-03T09:39:20Z | 1 |
-| ai_referrals | 2026-12-03T09:39:50Z | 1 |
-| opportunities | 2026-12-03 | 1 |
-| autopilot_receipt | 2026-12-04 | 0 |
+| membership | 2026-12-05T11:07:38.972Z | 0 |
+| health | 2026-12-04T16:33:32Z | 1 |
+| ai_referrals | 2026-12-04T16:34:17Z | 1 |
+| opportunities | 2026-12-04 | 1 |
+| autopilot_receipt | 2026-12-05 | 0 |
 
 ## Growth directions
 

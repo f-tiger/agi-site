@@ -3,9 +3,9 @@
   "site": "getecoback",
   "signals": {
     "membership": {
-      "ready": false,
-      "has_paid_members": false,
-      "has_active_members": false
+      "ready": null,
+      "has_paid_members": null,
+      "has_active_members": null
     },
     "traffic": {
       "human_pv_band": "100+",
@@ -16,9 +16,9 @@
     "demand": {
       "has_underserved": false,
       "has_gaps": true,
-      "has_hot_pages": true,
+      "has_hot_pages": false,
       "top_underserved_page": null,
-      "top_hot_page": "/"
+      "top_hot_page": null
     },
     "health": {
       "http": "200",
@@ -27,11 +27,11 @@
   },
   "actions": [
     {
-      "kind": "membership_health",
-      "priority": 92,
-      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "kind": "membership_observability",
+      "priority": 68,
+      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
       "evidence": {},
-      "mode": "alert"
+      "mode": "observe"
     },
     {
       "kind": "content_gap",
@@ -41,17 +41,6 @@
         "count_band": "10-99",
         "query": "cleanmaxx akku zyklon staubsauger 30427",
         "value_band": "100+"
-      },
-      "mode": "queue"
-    },
-    {
-      "kind": "improve_hot_page",
-      "priority": 52,
-      "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
-      "evidence": {
-        "page": "/",
-        "n7_band": "10-99",
-        "p7_band": "1-9"
       },
       "mode": "queue"
     },

@@ -1,8 +1,6 @@
 {
  "covered": [],
- "first_party_demand": {
-  "zero_hit_records": 0
- },
+ "first_party_demand": {},
  "gaps": [
   {
    "kind": "value",
@@ -115,86 +113,10 @@
    "v": 60
   }
  ],
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "geo": "DE",
- "heat_source": "measured 2026-12-04 (25 pages); no notes",
- "hot_pages": [
-  {
-   "n7": 17,
-   "p7": 4,
-   "page": "/"
-  },
-  {
-   "n7": 16,
-   "p7": 32,
-   "page": "/waeschetrockner-oder-luftentfeuchter.html"
-  },
-  {
-   "n7": 12,
-   "p7": 31,
-   "page": "/guide/klimaanlage-wann-kaufen.html"
-  },
-  {
-   "n7": 6,
-   "p7": 1,
-   "page": "/guide/heizdecke-stromverbrauch.html"
-  },
-  {
-   "n7": 5,
-   "p7": 5,
-   "page": "/guide/was-bedeutet-btu.html"
-  },
-  {
-   "n7": 4,
-   "p7": 14,
-   "page": "/guide/luftentfeuchter-ratgeber.html"
-  },
-  {
-   "n7": 4,
-   "p7": 11,
-   "page": "/mcp.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/guide/luftentfeuchter-25-qm.html"
-  },
-  {
-   "n7": 3,
-   "p7": 1,
-   "page": "/guide/split-klimaanlage-ohne-kernbohrung.html"
-  },
-  {
-   "n7": 2,
-   "p7": 9,
-   "page": "/guide/fenster-beschlagen-aussen.html"
-  },
-  {
-   "n7": 2,
-   "p7": 1,
-   "page": "/guide/heizluefter-stromverbrauch.html"
-  },
-  {
-   "n7": 2,
-   "p7": 3,
-   "page": "/guide/heizung-50-qm.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/homeoffice-warm-bleiben.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/infrarotheizung-garage.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/infrarotheizung-ratgeber.html"
-  }
- ],
+ "heat_source": "measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden",
+ "hot_pages": [],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [

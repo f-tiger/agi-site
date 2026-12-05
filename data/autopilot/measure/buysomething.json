@@ -1,58 +1,11 @@
 {
- "extra": {
-  "days": 28,
-  "picks": {
-   "bottle-warmer": {
-    "open": 2,
-    "out": 0
-   },
-   "carpet-cleaner": {
-    "open": 1,
-    "out": 0
-   },
-   "hair-dryer": {
-    "open": 1,
-    "out": 0
-   },
-   "led-mask": {
-    "open": 7,
-    "out": 0
-   },
-   "mamian-skirt": {
-    "open": 3,
-    "out": 0
-   },
-   "massage-gun": {
-    "open": 2,
-    "out": 0
-   },
-   "pruning-set": {
-    "open": 1,
-    "out": 0
-   },
-   "solar-camp-lights": {
-    "open": 1,
-    "out": 0
-   },
-   "spin-scrubber": {
-    "open": 4,
-    "out": 0
-   },
-   "vac-consumables": {
-    "open": 2,
-    "out": 0
-   },
-   "veg-chopper": {
-    "open": 3,
-    "out": 0
-   }
-  }
- },
- "fetched": "2026-12-04",
+ "extra": {},
+ "fetched": "2026-12-05",
  "kind": "sr-pop",
  "notes": [],
- "ok": true,
+ "ok": false,
  "pages": {},
+ "reason": "fetch failed: HTTPError: HTTP Error 403: Forbidden",
  "site": "buysomething",
  "source": "https://source.agiscorecard.com/api/pop"
 }

@@ -1,13 +1,11 @@
 {
- "extra": {
-  "search_no_result": [],
-  "site_search": []
- },
- "fetched": "2026-12-04",
+ "extra": {},
+ "fetched": "2026-12-05",
  "kind": "agi-trends",
  "notes": [],
- "ok": true,
+ "ok": false,
  "pages": {},
+ "reason": "fetch failed: HTTPError: HTTP Error 403: Forbidden",
  "site": "agiscorecard",
  "source": "https://agiscorecard.com/api/trends"
 }
