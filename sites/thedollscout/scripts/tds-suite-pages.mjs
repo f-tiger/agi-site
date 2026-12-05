@@ -308,7 +308,7 @@ for (const [lang,c] of Object.entries(words)) {
     const metadata = { name:tool.name, locale:lang, inputSchema:tool.inputSchema, example:examplesFor(lang,tool), ui:energy ? {...c, energy, review} : c };
     const evidence = evidenceFor(lang,tool);
     const checked = evidence?.checked ? ` <time datetime="${esc(evidence.checked)}">${esc(evidence.checked)}</time>` : '';
-    const source = evidence?.url?.startsWith('https://') ? `<section class="section"><h2>${esc(c.evidence)}</h2><p><a href="${esc(evidence.url)}" rel="noopener noreferrer">${esc(new URL(evidence.url).hostname)}</a>${checked}</p><p>${esc(c.scope)}</p></section>` : '';
+    const source = evidence?.url?.startsWith('https://') ? `<section class="section"><h2>${esc(c.evidence)}</h2><p><a href="${esc(evidence.url)}" rel="noopener noreferrer" data-source-citation>${esc(new URL(evidence.url).hostname)}</a>${checked}</p><p>${esc(c.scope)}</p></section>` : '';
     const category = { href:categoryRoute(lang,tool.category), label:categoryLabel(lang,tool.category) };
     const checklistLink = advice ? `<p><a href="#messplan">${esc(advice.checklist)}</a></p>` : '';
     const checklist = advice ? `<section class="section" id="messplan" aria-labelledby="messplan-heading"><h2 id="messplan-heading">${esc(advice.checklist)}</h2><ol>${advice.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol><ul>${advice.sources.map(([label, url]) => `<li><a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')}</ul><p class="tds-suite-meta">${updateLabel[lang]} <time datetime="${advice.updated}">${advice.updated}</time></p></section>` : '';

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildCategoryPages, categoryPageSlugs, categoryPageHTML, loadCategoryGuides, validateCategoryGuides} from './category-pages.mjs';
-import {homeCatalogCategories, loadHomeCatalog, homeCatalogHTML, homeCatalogText} from './home-catalog.mjs';
+import {homeCatalogCategories, loadHomeCatalog, homeCatalogHTML, homeCatalogText, germanModelText, US_TYPE_TERM} from './home-catalog.mjs';
 import {merchantURL, shoppingCopy} from './shopping.mjs';
 import {origin, route, locales} from './content.mjs';
 import {SHOPPING_EXACT_ITEMS, shoppingLinkPayload} from '../../collector-assets/shopping-contract.mjs';
@@ -252,7 +252,9 @@ test('category Amazon exits retain market, exact-model provenance and sanitized 
    assert.equal(german,false);const id=a['data-shopping-item'];assert.equal(id,card.attrs['data-home-product']);assert.ok(Object.hasOwn(SHOPPING_EXACT_ITEMS,id));
    assert.equal(url.pathname,'/dp/'+SHOPPING_EXACT_ITEMS[id].asin);assert.equal(a['data-shopping-placement'],'guide');assert.equal(payload.item,id);assert.equal(payload.placement,'guide');
   }else{
-   const product=products.find(p=>p.id===card.attrs['data-home-product']);assert.equal(url.pathname,'/s');assert.equal(url.searchParams.get('k'),product.brand+' '+((german&&product.deVariant?.model)||product.model));
+   const product=products.find(p=>p.id===card.attrs['data-home-product']);assert.equal(url.pathname,'/s');
+    const expected=!german&&germanModelText(product.model)?product.brand+' '+(US_TYPE_TERM[product.category]||'home'):product.brand+' '+((german&&product.deVariant?.model)||product.model);
+    assert.equal(url.searchParams.get('k'),expected);if(!german)assert.equal(germanModelText(url.searchParams.get('k').slice(product.brand.length)),false,'amazon.com searches never carry German model text');
    assert.deepEqual(Object.keys(payload).sort(),['e','p','r']);assert.match(link.text,/search|suchen|suche|搜索|搜尋/i);
   }
   assert.doesNotMatch(JSON.stringify(payload),/[?&](?:k|tag)=|\/dp\/|B000KN4DQ4|B07KN5G9CQ/,'Model searches and merchant query parameters stay outside event payloads');

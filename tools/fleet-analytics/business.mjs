@@ -1,4 +1,4 @@
-import {affiliateEvent, legacyEvent} from './legacy.mjs';
+import {affiliateEvent, legacyEvent, outboundEvent} from './legacy.mjs';
 // Public route + fixed action only. Never accept labels, values or customer data.
 const workbench = {
   'agiscorecard.com': ['evidencewatch','agentfit','filinglens-workspace','tradecheck-team','localebatch-qa','rfq-roundbook','evidencebrief','modelmeter-reconcile','workflowcost','job-evidence','scamchecklist'],
@@ -46,7 +46,7 @@ const FUNNEL = {
   checkout_quote_click: ['tradetwin_checkout_quote', 'skillshield_checkout_quote'],
   fiat_demand_click: ['tradetwin_fiat_demand', 'skillshield_fiat_demand']
 };
-export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click']);
+export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click', 'affiliate_outbound_click']);
 export function funnelName(name) {
   if (typeof name !== 'string') return '';
   return Object.keys(FUNNEL).find(canon => FUNNEL[canon].includes(name)) || '';
@@ -80,6 +80,11 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     const target = detail.name.slice(7);
     if (!Object.hasOwn(BRIDGE_TARGETS, target) || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;
     return {name: 'matrix_bridge_click', tool_id: 'matrix-bridge', bridge_target: target, human_verified: 'yes', repeat: true};
+  }
+  if (detail.name.startsWith('outbound:')) {
+    // consent.mjs only sends this after the trusted-interaction latch.
+    if (!Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;
+    return outboundEvent(host, pathname, detail);
   }
   const web3Tool = /^([a-z]+)\.agiscorecard\.com$/.exec(host)?.[1];
   if (WEB3_TOOLS.includes(web3Tool) && pathname === '/' && ['web3_own_run', 'web3_report_export'].includes(detail.name)) {
