@@ -1,10 +1,137 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 107,
-  "fetched_fail": 20,
-  "pending": 14,
+  "fetched_ok": 106,
+  "fetched_fail": 21,
+  "pending": 10,
   "items": [
+    {
+      "slug": "codex",
+      "url": "https://developers.openai.com/codex/pricing",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [],
+      "removed": [
+        "100credits",
+        "500credits"
+      ],
+      "checked_then": "2026-09-25"
+    },
+    {
+      "slug": "framer",
+      "url": "https://framer.com/pricing",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [
+        "22m"
+      ],
+      "removed": [
+        "50%"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "elevenlabs",
+      "url": "https://elevenlabs.io/pricing",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [
+        "100minutes",
+        "10minutes",
+        "11,000minutes",
+        "11minutes",
+        "12,500seconds",
+        "152minutes",
+        "1k",
+        "1m",
+        "2,000minutes",
+        "2,400minutes",
+        "2,500seconds",
+        "25%"
+      ],
+      "removed": [
+        "$17",
+        "$18",
+        "$2",
+        "$21",
+        "$23",
+        "$24",
+        "$25",
+        "$26",
+        "$27",
+        "$28",
+        "$29",
+        "$3"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [
+        "$1.77",
+        "$1.80",
+        "$1.87",
+        "$12.00",
+        "$124.75",
+        "$168",
+        "$176.99",
+        "$19.99",
+        "$2.00",
+        "$2.40",
+        "$2.50",
+        "$24.95"
+      ],
+      "removed": [
+        "1,080images",
+        "1,285images",
+        "1,317images",
+        "1,350images",
+        "1,500images",
+        "10,000images",
+        "10,285images",
+        "102images",
+        "112images",
+        "12,000images",
+        "164images",
+        "168images"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [
+        "10b",
+        "77185b"
+      ],
+      "removed": [
+        "73b"
+      ],
+      "checked_then": "2026-08-01"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-05",
+      "first_seen": "2026-12-04",
+      "added": [
+        "$42",
+        "$49",
+        "$99",
+        "0b"
+      ],
+      "removed": [
+        "$41",
+        "$48",
+        "$97"
+      ],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "gptzero",
       "url": "https://gptzero.me",
@@ -197,17 +324,6 @@
       "checked_then": "2026-08-03"
     },
     {
-      "slug": "framer",
-      "url": "https://framer.com/pricing",
-      "confirmed": "2026-11-30",
-      "first_seen": "2026-11-29",
-      "added": [
-        "50%"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-06"
-    },
-    {
       "slug": "v0",
       "url": "https://v0.app",
       "confirmed": "2026-11-30",
@@ -218,19 +334,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "elevenlabs",
-      "url": "https://elevenlabs.io/pricing",
-      "confirmed": "2026-11-30",
-      "first_seen": "2026-11-29",
-      "added": [
-        "00m"
-      ],
-      "removed": [
-        "$54"
-      ],
-      "checked_then": "2026-08-02"
     },
     {
       "slug": "pixverse",
@@ -390,17 +493,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-11-25",
-      "first_seen": "2026-11-24",
-      "added": [
-        "6b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-01"
-    },
-    {
       "slug": "lovable",
       "url": "https://docs.lovable.dev",
       "confirmed": "2026-11-23",
@@ -455,30 +547,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-11-22",
-      "first_seen": "2026-11-21",
-      "added": [
-        "$41",
-        "$48",
-        "$80",
-        "$97"
-      ],
-      "removed": [
-        "$3",
-        "$40/mo",
-        "$47",
-        "$49",
-        "$80/mo",
-        "41b",
-        "6,m",
-        "8b",
-        "9b"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "cloudflare-workers-ai",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "confirmed": "2026-11-20",
@@ -499,23 +567,6 @@
         "3image"
       ],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "codex",
-      "url": "https://developers.openai.com/codex/pricing",
-      "confirmed": "2026-11-19",
-      "first_seen": "2026-11-18",
-      "added": [
-        "$0.10,",
-        "$0.40",
-        "$10",
-        "$2,",
-        "$40",
-        "$8",
-        "1,000credits"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-25"
     },
     {
       "slug": "hailuo",
@@ -688,19 +739,6 @@
         "3天"
       ],
       "checked_then": "2026-09-29"
-    },
-    {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-11-01",
-      "first_seen": "2026-10-31",
-      "added": [],
-      "removed": [
-        "1,125images",
-        "4,500images",
-        "9,000images"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "tongyi",

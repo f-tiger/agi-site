@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-04T01:28:19.351Z",
+  "lastRun": "2026-12-05T08:22:55.883Z",
   "status": "degraded",
-  "checkedSources": 9,
+  "checkedSources": 8,
   "queue": [
     {
       "caseId": "photo-ai",
@@ -259,13 +259,13 @@
       "caseId": "poppy",
       "reason": "source-unreachable",
       "sourceUrl": "https://getpoppy.app/blog/sunset",
-      "lastChecked": "2026-11-21T07:42:45.361Z"
+      "lastChecked": "2026-12-05T08:22:55.883Z"
     },
     {
       "caseId": "yara-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
-      "lastChecked": "2026-11-22T07:24:35.170Z"
+      "lastChecked": "2026-12-05T08:22:55.883Z"
     },
     {
       "caseId": "windsurf",
@@ -859,7 +859,7 @@
     "poppy|https://getpoppy.app/blog/sunset": {
       "caseId": "poppy",
       "sourceUrl": "https://getpoppy.app/blog/sunset",
-      "lastAttempt": "2026-11-21T07:42:45.361Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -867,10 +867,10 @@
     "poppy|https://www.juyoungkim.net/posts/poppy-second-nature": {
       "caseId": "poppy",
       "sourceUrl": "https://www.juyoungkim.net/posts/poppy-second-nature",
-      "lastAttempt": "2026-11-21T07:42:45.361Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-21T07:42:45.361Z",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
       "lastHash": "f884c00e6ca3bd46dbd438b37dc5225c3b8129fd79c2bfb25c7818bb6d9897d0",
       "hash": "f884c00e6ca3bd46dbd438b37dc5225c3b8129fd79c2bfb25c7818bb6d9897d0",
       "simhash": "227630541f4ce077",
@@ -880,24 +880,24 @@
     "super-ai|https://gravity.fast/blog/super-ai-postmortem/": {
       "caseId": "super-ai",
       "sourceUrl": "https://gravity.fast/blog/super-ai-postmortem/",
-      "lastAttempt": "2026-11-21T07:42:45.361Z",
-      "status": "change-pending",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
+      "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-21T07:42:45.361Z",
-      "lastHash": "eac42892f271c4acbb09488d9178fafebc33759acc31a8480862593de449f8e9",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
+      "lastHash": "e2230ff492561db903083712538285be317bbc889059bd84de0f0a9266c18d5d",
       "hash": "2a038809a3773a17c88b265e3b0d112c42444aaf22ee824a9bfdd71fb8e87fe4",
       "simhash": "be02d0295cfd039f",
       "words": 1873,
-      "consecutiveChange": 1
+      "consecutiveChange": 0
     },
     "vibe-ai|https://gravity.fast/blog/vibe-ai-postmortem/": {
       "caseId": "vibe-ai",
       "sourceUrl": "https://gravity.fast/blog/vibe-ai-postmortem/",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
-      "lastHash": "6cc4c541ae2ab901d7bc1d7eb520c03fe337340e3188176914363b24a022c8bc",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
+      "lastHash": "195feba1b31c837d626b3736988399184765e5e4ebe7ed7eb5d1f516f804683a",
       "hash": "b93f7e1d5d4ee6b40b12ba45c3dfac55ef74a68d2359db423d84b11bcc8d6174",
       "simhash": "a412d97a8edc039e",
       "words": 1817,
@@ -906,10 +906,10 @@
     "yara-ai|https://www.meetyara.com/privacy": {
       "caseId": "yara-ai",
       "sourceUrl": "https://www.meetyara.com/privacy",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
       "lastHash": "5e6975e6bdabb2a423b170160fa14be847e9ba23dddc59556ffb3c70e1211364",
       "hash": "5e6975e6bdabb2a423b170160fa14be847e9ba23dddc59556ffb3c70e1211364",
       "simhash": "6827315ae4e4d68c",
@@ -919,7 +919,7 @@
     "yara-ai|https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/": {
       "caseId": "yara-ai",
       "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -927,10 +927,10 @@
     "brainstory|https://cassidoo.co/post/getting-paid-is-weird/": {
       "caseId": "brainstory",
       "sourceUrl": "https://cassidoo.co/post/getting-paid-is-weird/",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
       "lastHash": "281689e2a2109dc4bca3c73d863039e29e99e7d412714f03d526304b6a7d0953",
       "hash": "281689e2a2109dc4bca3c73d863039e29e99e7d412714f03d526304b6a7d0953",
       "simhash": "b4163553cd7da715",
@@ -940,10 +940,10 @@
     "brainstory|https://cassidoo.co/post/adios-2024/": {
       "caseId": "brainstory",
       "sourceUrl": "https://cassidoo.co/post/adios-2024/",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-05T08:22:55.883Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
+      "lastSuccess": "2026-12-05T08:22:55.883Z",
       "lastHash": "1d58247358c85afa9918da94473bc8c2cc73fbcd0857ff829b6b835c6e58c6f3",
       "hash": "1d58247358c85afa9918da94473bc8c2cc73fbcd0857ff829b6b835c6e58c6f3",
       "simhash": "e2d23450c5f4a79d",
@@ -1170,31 +1170,16 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 42,
+  "cursor": 47,
   "errors": [
     {
-      "caseId": "builder-ai",
-      "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "reason": "unsafe-source"
+      "caseId": "poppy",
+      "sourceUrl": "https://getpoppy.app/blog/sunset",
+      "reason": "network-error"
     },
     {
-      "caseId": "embodied",
-      "sourceUrl": "https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "ghost-autonomy",
-      "sourceUrl": "https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319",
-      "reason": "unsafe-source"
-    },
-    {
-      "caseId": "argo-ai",
-      "sourceUrl": "https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "cruise-robotaxi",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+      "caseId": "yara-ai",
+      "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
       "reason": "body-limit"
     }
   ]

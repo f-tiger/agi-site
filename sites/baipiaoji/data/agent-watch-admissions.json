@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5220,345 +5220,45 @@
    "source_http": 403,
    "repo_http": null,
    "reason": "source HTTP 403"
+  },
+  "localselections-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-05",
+   "last_attempt": "2026-12-05",
+   "attemptedAt": "2026-12-05T08:22:01.299Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
+  },
+  "lucidrents-building-intelligence": {
+   "attempts": 1,
+   "first_attempt": "2026-12-05",
+   "last_attempt": "2026-12-05",
+   "attemptedAt": "2026-12-05T08:22:01.299Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
+  },
+  "lumnika-ai-crawler-readiness": {
+   "attempts": 1,
+   "first_attempt": "2026-12-05",
+   "last_attempt": "2026-12-05",
+   "attemptedAt": "2026-12-05T08:22:01.299Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "luneresearch-lune": {
+   "attempts": 1,
+   "first_attempt": "2026-12-05",
+   "last_attempt": "2026-12-05",
+   "attemptedAt": "2026-12-05T08:22:01.299Z",
+   "source_http": 429,
+   "repo_http": 200,
+   "reason": "source HTTP 429"
   }
  },
  "admitted": [
-  {
-   "slug": "decibelshield-decibel-shield",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "bareun-bareun",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ironscout-ironscout",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "deinai-creator-skill",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "threadminder-threadminder",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ganty-mcp-server",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "painspotter-painspotter",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "marketintell-marketintell",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "slideless-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "haymon-dbmcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "law-mcp-lawyer-search",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "tensorfeed-x402-base-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "redditgrow-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "roopslaw-legalsearch",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "tunnelmind-scry",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cooperpetcare-cooper",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dynsoft-sac",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "marketcore-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "steep-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "humantaste-taste-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ninar-ninar",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "sendfast-sendfast",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "calendarmcp-server",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "agenticterminal-directory",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "boolsai-signals",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "nausika-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "auxen-auxen",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "presentations-ai",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "autorfp-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "orggen-orggen",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "adeu-adeu",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "rolli-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "trydock-dock",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "gethal-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 403
-  },
-  {
-   "slug": "agentdm-agentdm",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "3dstreet-3dstreet",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dreamlit-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "agenticshelf-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cosmonote-notes",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "compeller-compel",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "social-api-socialapi",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "tuteliq-mcp",
-   "date": "2026-10-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "readypermit-geo",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "getperspective-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bankee-inferventis-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "selis-mcp-pmo",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "traderouter-trade-router-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "nexustoken-sdk",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "example4-xmp4",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "tandem-docs-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "radiusos-crm",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "contendeo-contendeo",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "paperlantern-code",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "anomalyarmor-armor-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "undisk-mcp-stdio-proxy",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "nocturnus-logic-server",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "cueapi-mcp",
    "date": "2026-10-10",
@@ -23222,6 +22922,342 @@
    "date": "2026-12-04",
    "source_http": 200,
    "repo_http": null
+  },
+  {
+   "slug": "livereacting-livereacting",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "liz6-docs",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llclane-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llm-bus-llm-bus",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "llmabacus-pricing",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-fable-5-1",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-fable-5-agent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-gpt-5-6-luna-agent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-gpt-5-6-sol-agent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-gpt-6-astra",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-gpt-6-sol",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-opus-4-8-agent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-opus-5-5",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "llmotions-farm-sonnet-5-agent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lobbyvo-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lobbyvoices-receptionist-toolkit",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loc8id-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "localcan-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "localhelpnow-localhelpnow",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "localkiagent-kiagent",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lodekeep-memory",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "logiccommons-calculators",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loglune-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "logokit-brand-data",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "logospell-logospell",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "longbridge-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "longserviceleavecalc-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "longtailo-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loopgantt-mcp-server",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loopholetape-solana-token-safety",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "loopwise-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "loopxxi-loop-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loppix-catalog-configuration",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lorensaisolutions-preflight-agent-preflight",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowerscript-prices",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-dev-tools",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-eu-marketplaces",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-eu-real-estate",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-events",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-jobs",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-procurement-alerts",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-resale",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowlanddata-tcg-prices",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lowtoxgear-scanner",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lowvyn-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "loxoneai-loxone-ai",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lpreportly-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lucernanoetica-lucerna",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lucyesl-jobs",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lugtorq-site",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lumethic-verify",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lunarwerx-lunarwerx",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "luniumpay-pix-brazilian-payments",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lunoo-rankings",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lusha-mcp-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "luthersystems-insideout-mcp",
+   "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."
