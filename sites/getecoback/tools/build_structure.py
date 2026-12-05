@@ -1644,6 +1644,20 @@ MODEL_PROCON_EN = {
 }
 
 
+# Static product prices beside an affiliate link are out (owner instruction
+# 2026-12-04, Amazon display rule): a hand-kept band such as "ca. 250–320 €"
+# ages silently. Keep only the €-tier symbol; a dated live price (data-eb-live)
+# still replaces it when the API overlay is fresh.
+_PRICE_DIGIT = re.compile(r"\d")
+
+
+def price_tier(price):
+    if not _PRICE_DIGIT.search(price or ""):
+        return price
+    tier = re.match(r"\s*(€+)", price)
+    return tier.group(1) if tier else ""
+
+
 def model_card(entry, en=False, url=None):
     """`url` overrides the marketplace. The US shelf passes an amazon.com link
     with the US associates tag; everything else keeps the .de default."""
@@ -1655,6 +1669,7 @@ def model_card(entry, en=False, url=None):
         return (f'<div class="eb-shop-card"><div class="bd"><span class="cro-spec">{escape(product["bestForBadge"])}</span>'
                 f'<h3>{escape(product["name"])}</h3><p class="ds">{specs}</p>' + buttons(product, 'data-winter-compare') + '</div></div>')
     url = url or amazon_url(q, name)
+    price = price_tier(price)
     live_txt = live_price_text(live_product(q), en=en)
     if live_txt:
         price = f'<span data-eb-live="1">{live_txt}</span>'
@@ -2276,7 +2291,7 @@ def popup_rows(entries, us=False):
                  '<span style="background:#0f6ba8;color:#fff;font-size:10.5px;font-weight:800;border-radius:12px;'
                  f'padding:3px 8px;grid-column:1/-1;justify-self:start;overflow-wrap:anywhere;">{role}</span>'
                  f'<span style="min-width:0;color:#1a2733;font-weight:700;font-size:13.5px;overflow-wrap:anywhere;">{name}</span>'
-                 f'<span style="grid-column:1;color:#7a8b98;font-size:11.5px;">{price}</span>'
+                 f'<span style="grid-column:1;color:#7a8b98;font-size:11.5px;">{price_tier(price)}</span>'
                  '<span style="grid-column:2;grid-row:2/4;color:#0f6ba8;font-weight:800;">→</span></a>')
     return rows
 

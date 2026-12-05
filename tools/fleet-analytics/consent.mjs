@@ -3,7 +3,7 @@ const {installPublicEngagement} = await import('./engagement.mjs' + new URL(impo
 // One optional Google channel for every public template; first-party callbacks remain independent.
 // The Google tag runs in an empty frame, not alongside user forms or file inputs.
 const {campaignFields} = await import('./campaign.mjs' + new URL(import.meta.url).search);
-const {affiliateAction, legacyEvent} = await import('./legacy.mjs' + new URL(import.meta.url).search);
+const {affiliateAction, outboundAction, legacyEvent} = await import('./legacy.mjs' + new URL(import.meta.url).search);
 const script = document.querySelector('script[data-ga4-id][data-ga4-host]');
 const id = script?.dataset.ga4Id, host = script?.dataset.ga4Host;
 const query = new URLSearchParams(location.search);
@@ -104,6 +104,14 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     const selectors=[['#eb-herbst','home-herbst'],['#eb-rising','home-rising'],['[data-eb-tp]','toppick'],['[data-winter-table]','winter-table'],['[data-winter-compare]','models'],['#eb-models','models'],['#eb-ac-finder','ac-finder'],['.eb-shop-grid','grid'],['#eb-seal-fit, #eb-heater-cost, [data-tool]','tool'],['.notice-bar','notice-bar'],['.hero','hero'],['.card','card'],['article','article']];
     const placement=selectors.find(([selector])=>a.closest(selector))?.[1]||'other';
     const action=affiliateAction(a.href,placement);if(action)accept(action);
+    // Human-verified outbound layer: one fixed slot, only after the trusted
+    // interaction latch; headless/webdriver/probe pages never reach this point.
+    if (action && human && choice === 'granted') {
+      const marked=a.closest('[data-aff-slot]')?.getAttribute?.('data-aff-slot');
+      const slot=marked||(a.closest('[data-eb-tp], .winter-picks, .eb-schnellcheck')?'hero_quickpick':a.closest('[data-winter-table], [data-winter-compare], #eb-models, table')?'comparison_table':'inline');
+      const outbound=outboundAction(a.href,slot);
+      if (outbound) { accept(outbound); funnel('affiliate_outbound_click', outbound.name.split(':')[3]); }
+    }
   },true);
   window.addEventListener('message', event => {
     if (choice === 'granted' && frame && event.source === frame.contentWindow && event.origin === 'https://'+host && event.data?.type === 'fleet-ga4-started') {

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {campaignFields,validatedCampaign} from './campaign.mjs';
 import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget} from './business.mjs';
-import {affiliateAction,legacyEvent} from './legacy.mjs';
+import {affiliateAction,outboundAction,legacyEvent} from './legacy.mjs';
 import {analyticsResponse,isAnalyticsPath} from './edge.mjs';
 
 test('Only registered campaign fields survive, including inside the frame',()=>{
@@ -47,7 +47,7 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
  const window={addEventListener:on,dataLayer:[],dispatchEvent:e=>{if(e.type==='fleet:funnel')funnels.push(e.detail);return true;}};window.self=window;window.top=window;
  window.gtag=function(){window.dataLayer.push(arguments);};
  const firstParty=[];const original=window.gtag;window.gtag=function(){firstParty.push(Array.from(arguments));original(...arguments);};
- const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,allowed,affiliateAction,legacyEvent};
+ const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,allowed,affiliateAction,outboundAction,legacyEvent};
  vm.runInNewContext(consentSource.replaceAll('new URL(import.meta.url).search',"'?v=test'"),context);
  const frame=()=>elements.filter(e=>e.tag==='iframe'&&!e.removed).at(-1);
  const emit=(n,e)=>{for(const f of listeners[n]||[])f(e);};
@@ -62,8 +62,13 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
   const a={href,getAttribute:n=>n==='data-matrix-bridge'?target:null,matches:()=>false,closest:()=>null};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
+ const outboundClick=({href='https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21',slot='',within='',trusted=true}={})=>{
+  const zones={hero:'[data-eb-tp], .winter-picks, .eb-schnellcheck',table:'[data-winter-table], [data-winter-compare], #eb-models, table'};
+  const a={href,getAttribute:()=>null,matches:()=>false,closest:s=>s==='[data-aff-slot]'?(slot?{getAttribute:n=>n==='data-aff-slot'?slot:null}:null):(zones[within]===s?{}:null)};
+  for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
+ };
  const interact=(trusted=true)=>emit('pointerdown',{isTrusted:trusted});
- return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,bridgeClick,interact,funnels,firstParty,emit,elements};
+ return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,bridgeClick,outboundClick,interact,funnels,firstParty,emit,elements};
 }
 test('Shared and native account links emit one fixed entry action per trusted click without context',()=>{
  const f=fixture({host:'agiscorecard.com',query:'?private=SECRET_QUERY'});f.handshake();
@@ -145,6 +150,32 @@ test('Matrix bridge clicks are fixed targets on registered public pages after a 
  assert.equal(businessEvent('evidence.agiscorecard.com','/members',{name:'bridge:skillshield'},allowed),null);
  assert.equal(businessEvent('preview.example','/',{name:'bridge:skillshield'},allowed),null);
  assert.equal(funnelName('tradetwin_scan_demo'),'');assert.equal(bridgeTarget('sourceradar','https://source.agiscorecard.com/mcp'),'sourceradar');
+});
+test('Outbound affiliate clicks are human-verified, slot-bound and never mix store tags',()=>{
+ const f=fixture({host:'getecoback.com',path:'/guide/luftentfeuchter-gegen-schimmel.html'});f.handshake();
+ const out=()=>f.posts.filter(x=>x.d.type==='fleet-ga4-business'&&x.d.detail.name.startsWith('outbound:')).map(x=>x.d.detail.name);
+ f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'No outbound event before a trusted interaction');
+ f.interact(false);f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'Synthetic interactions never latch');
+ f.interact();
+ f.outboundClick({slot:'hero_quickpick'});f.outboundClick({within:'hero'});f.outboundClick({within:'table'});
+ f.outboundClick({slot:'bounty',href:'https://www.amazon.de/prime?tag=getecoback-21'});f.outboundClick();f.outboundClick({slot:'evil_slot'});
+ f.outboundClick({href:'https://www.amazon.com/dp/B000KN4DQ4?tag=getecoback-21'});f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M?tag=ecoback0d-20'});
+ f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M'});f.outboundClick({trusted:false});
+ assert.deepEqual(out(),['outbound:amazon:de:hero_quickpick','outbound:amazon:de:hero_quickpick','outbound:amazon:de:comparison_table','outbound:amazon:de:bounty','outbound:amazon:de:inline','outbound:amazon:de:inline']);
+ assert(f.posts.filter(x=>x.d.type==='fleet-ga4-business').every(x=>Object.keys(x.d.detail).join(',')==='name'));
+ assert(f.funnels.length===6&&f.funnels.every(x=>x.name==='affiliate_outbound_click'));
+ assert.deepEqual(businessEvent('getecoback.com','/guide/luftentfeuchter-gegen-schimmel.html',{name:'outbound:amazon:de:hero_quickpick'},allowed),
+  {name:'affiliate_outbound_click',merchant:'amazon',market:'de',store_tag:'getecoback-21',site:'getecoback.com',slug:'guide/luftentfeuchter-gegen-schimmel',slot:'hero_quickpick',human_verified:'yes',repeat:true});
+ assert.equal(businessEvent('thedollscout.com','/en/smiski-checklist',{name:'outbound:amazon:us:inline'},allowed).store_tag,'ecoback0d-20');
+ assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:evil'},allowed),null);
+ assert.equal(businessEvent('agiscorecard.com','/',{name:'outbound:amazon:us:inline'},allowed),null,'Only the two affiliate sites');
+ assert.equal(businessEvent('getecoback.com','/members/x',{name:'outbound:amazon:de:inline'},allowed),null,'Private routes excluded');
+ assert.equal(businessEvent('getecoback.com','/',{name:'outbound:amazon:de:inline',slug:'x'},allowed),null,'No extra fields');
+ assert.equal(outboundAction('https://www.amazon.com/s?k=Luftentfeuchter&tag=getecoback-21','inline'),null);
+ for(const config of [{privacy:{webdriver:true}},{privacy:{doNotTrack:'1'}},{query:'?__probe=1'},{exclude:'automation'},{choice:'denied'}]){
+  const g=fixture({...config,host:'getecoback.com',path:'/'});try{g.handshake();}catch{}g.interact();g.outboundClick({slot:'hero_quickpick'});
+  assert.equal(g.posts.filter(x=>x.d.type==='fleet-ga4-business').length,0,JSON.stringify(config));
+ }
 });
 test('Analytics edge assets bypass private tool policies narrowly, not for arbitrary files',async()=>{
  assert(isAnalyticsPath('/analytics-assets/frame'));
