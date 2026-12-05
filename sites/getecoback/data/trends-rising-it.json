@@ -1,52 +1,60 @@
 {
- "fetched": "2026-12-04",
+ "fetched": "2026-12-05",
  "geo": "IT",
  "seeds": {
   "condizionatore portatile": {
+   "auto": [
+    "condizionatore portatile",
+    "condizionatore portatile senza tubo",
+    "condizionatore portatile caldo freddo",
+    "condizionatore portatile 12000 btu",
+    "condizionatore portatile silenzioso",
+    "condizionatore portatile con tubo",
+    "condizionatore portatile split",
+    "condizionatore portatile senza tubo esterno",
+    "condizionatore portatile unieuro",
+    "condizionatore portatile 9000 btu"
+   ],
    "rising": [
     {
-     "q": "condizionatore portatile 12v per auto camper furgone",
-     "v": 32600
+     "q": "condizionatore portatile senza tubo",
+     "v": "new"
     },
     {
      "q": "condizionatore portatile caldo freddo",
-     "v": 250
+     "v": "new"
     },
     {
-     "q": "equation condizionatore portatile",
-     "v": 250
+     "q": "condizionatore portatile 12000 btu",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile con pompa di calore",
-     "v": 130
+     "q": "condizionatore portatile silenzioso",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile 13000 btu",
-     "v": 120
+     "q": "condizionatore portatile con tubo",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile vinco",
-     "v": 120
+     "q": "condizionatore portatile split",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile delonghi",
-     "v": 120
+     "q": "condizionatore portatile senza tubo esterno",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile inverter",
-     "v": 100
+     "q": "condizionatore portatile unieuro",
+     "v": "new"
     },
     {
-     "q": "condizionatore portatile senza tubo 12000 btu",
-     "v": 100
-    },
-    {
-     "q": "condizionatore portatile auto",
-     "v": 70
+     "q": "condizionatore portatile 9000 btu",
+     "v": "new"
     }
    ],
-   "source": "related-queries",
-   "fetched": "2026-11-24"
+   "source": "autocomplete-diff",
+   "fetched": "2026-12-05"
   },
   "deumidificatore": {
    "auto": [

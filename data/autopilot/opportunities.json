@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04",
- "radar_fetched": "2026-12-04",
+ "generated": "2026-12-05",
+ "radar_fetched": "2026-12-05",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,28 +13,13 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 6,
+  "candidates": 4,
   "demand_confirmed": 0,
   "recurring": 0,
-  "scout": 6,
+  "scout": 4,
   "supplied": 0
  },
  "opportunities": [
-  {
-   "theme": "yc startup not paying for a take home what to do",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-11-28"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 3.26,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
   {
    "theme": "tls ssl stats dashboard",
    "site": "",
@@ -46,36 +31,6 @@
    "state": "scout",
    "supplied": false,
    "score": 2.12,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "converter from 3d movie to normal movie",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "softwarerecs",
-   "days_seen": [
-    "2026-11-27"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.07,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "is there a firebase for agentic backends",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-11-27"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.07,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -96,16 +51,31 @@
    "fleet_pages": []
   },
   {
-   "theme": "benchmarking top commercial digitizers what software are the leading us digitizi",
+   "theme": "could rumorored crypto advances break bitcoin",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-05"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.04,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "lightweight alternatives to tailwind css for static sites",
    "site": "",
    "kind": "request-board",
    "subreddit": "softwarerecs",
    "days_seen": [
-    "2026-12-03"
+    "2026-12-05"
    ],
    "state": "scout",
    "supplied": false,
-   "score": 1.92,
+   "score": 2.0,
    "demand": [],
    "supply": [],
    "fleet_pages": []
