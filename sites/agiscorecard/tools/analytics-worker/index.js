@@ -584,8 +584,13 @@ const fleetWrappedWorker = {
 
     // /api/trends 同样有服务端缓存:SunWatch、autopilot、部署自检与外部调用方(09-26 一天 53 次)共用一份结果。
     if (url.pathname === '/api/trends') {
-      return aggregateCache(request, ctx, 'trends', 1800, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return trendsResponse(env); });
-    }
+    const allow = { 'allow': 'GET, HEAD, OPTIONS', 'access-control-allow-origin': '*', 'cache-control': 'no-store' };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...allow, 'access-control-allow-methods': 'GET, HEAD, OPTIONS' } });
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('method', { status: 405, headers: allow });
+    const getRequest = request.method === 'HEAD' ? new Request(request, { method: 'GET' }) : request;
+    const response = await aggregateCache(getRequest, ctx, 'trends', 1800, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return trendsResponse(env); });
+    return request.method === 'HEAD' ? new Response(null, response) : response;
+  }
 
     // Owner alert feed — the "major information only" channel (owner request 2026-08-16:
     // 使用已接好的股票提醒 telegram 通道, 有重大信息给我指导提醒).
