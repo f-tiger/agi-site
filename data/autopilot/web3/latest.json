@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04T03:32:53.467Z",
+  "asOf": "2026-12-05T11:07:15.763Z",
   "ok": true,
   "checks": [
     {
@@ -15,11 +15,7 @@
       "ok": true
     },
     {
-      "name": "evidence.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "protocol.agiscorecard.com",
+      "name": "reconcile.agiscorecard.com",
       "ok": true
     },
     {
@@ -27,11 +23,11 @@
       "ok": true
     },
     {
-      "name": "route.agiscorecard.com",
+      "name": "web3.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "reconcile.agiscorecard.com",
+      "name": "route.agiscorecard.com",
       "ok": true
     },
     {
@@ -39,7 +35,7 @@
       "ok": true
     },
     {
-      "name": "permit.agiscorecard.com",
+      "name": "calls.agiscorecard.com",
       "ok": true
     },
     {
@@ -47,15 +43,19 @@
       "ok": true
     },
     {
-      "name": "calls.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "web3.agiscorecard.com",
+      "name": "protocol.agiscorecard.com",
       "ok": true
     },
     {
       "name": "proof.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "permit.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "evidence.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-04T03:32:54.131Z",
+      "retrievedAt": "2026-12-05T11:07:16.037Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 52438.87,
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "price": 43684.3,
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1596.9624671,
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "price": 1393.7493444000002,
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.9998871974,
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
-          "deviationBps": -1.1280260000001707
+          "price": 0.9998228540999999,
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
+          "deviationBps": -1.7714590000006414
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99824,
-          "sourceUpdatedAt": "2026-12-04T03:32:51.000Z",
-          "deviationBps": -17.599999999999838
+          "price": 0.99839,
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
+          "deviationBps": -16.1
         }
       ],
       "source": {
@@ -110,22 +110,22 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-04T03:32:54.102Z",
+      "retrievedAt": "2026-12-05T11:07:16.060Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-04T03:32:53.967Z"
+          "checkedAt": "2026-12-05T11:07:15.971Z"
         },
         {
           "id": "x402",
           "status": "unavailable",
-          "checkedAt": "2026-12-04T03:32:54.102Z"
+          "checkedAt": "2026-12-05T11:07:16.058Z"
         },
         {
           "id": "ezkl",
           "status": "unavailable",
-          "checkedAt": "2026-12-04T03:32:53.982Z"
+          "checkedAt": "2026-12-05T11:07:16.060Z"
         }
       ],
       "items": [
@@ -178,134 +178,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-04T03:32:54.322Z",
+      "retrievedAt": "2026-12-05T11:07:16.604Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": -11.496692955449095,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -14.65777438229784,
+            "from": "2026-12-04T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": -14.405405251155301,
-            "from": "2026-11-27T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -26.21381429820896,
+            "from": "2026-11-28T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": -3.6948016090518676,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -11.067469385754203,
+            "from": "2026-12-04T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": -7.17238747177028,
-            "from": "2026-11-27T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -15.294164970545342,
+            "from": "2026-11-28T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": 0.04711742652476758,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": 0.07193148936568416,
+            "from": "2026-12-04T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": 0.03674160514306468,
-            "from": "2026-11-27T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": 0.014824698208526499,
+            "from": "2026-11-28T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:51.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": -0.0769058279657786,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:51.000Z"
+            "percent": -0.03186051204709939,
+            "from": "2026-12-04T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": -0.07042144761603142,
-            "from": "2026-11-27T03:00:00.000Z",
-            "to": "2026-12-04T03:32:51.000Z"
+            "percent": -0.09298257141532318,
+            "from": "2026-11-28T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": -4.629927530160838,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -13.518652605965642,
+            "from": "2026-12-04T11:00:00.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": -6.262052352212089,
-            "from": "2026-11-27T02:59:57.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -20.325492123238774,
+            "from": "2026-11-28T11:00:19.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T10:57:02.000Z",
           "day": {
-            "percent": -3.427663124300029,
-            "from": "2026-12-03T03:00:07.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -15.090163709383841,
+            "from": "2026-12-04T10:57:04.000Z",
+            "to": "2026-12-05T10:57:02.000Z"
           },
           "week": {
-            "percent": -9.039665267352825,
-            "from": "2026-11-27T02:59:57.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -23.23174871049445,
+            "from": "2026-11-28T11:00:20.000Z",
+            "to": "2026-12-05T10:57:02.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:32:52.000Z",
+          "sourceUpdatedAt": "2026-12-05T11:07:14.000Z",
           "day": {
-            "percent": -1.0355587019851842,
-            "from": "2026-12-03T03:00:00.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -18.668674815875598,
+            "from": "2026-12-04T10:59:38.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           },
           "week": {
-            "percent": -2.41958977665907,
-            "from": "2026-11-27T02:59:57.000Z",
-            "to": "2026-12-04T03:32:52.000Z"
+            "percent": -21.40332321645637,
+            "from": "2026-11-28T11:00:20.000Z",
+            "to": "2026-12-05T11:07:14.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-04T03:22:54.000Z",
+          "sourceUpdatedAt": "2026-12-05T10:52:59.000Z",
           "day": {
-            "percent": -8.743795070275395,
-            "from": "2026-12-03T02:52:53.000Z",
-            "to": "2026-12-04T03:22:54.000Z"
+            "percent": -10.646987913946205,
+            "from": "2026-12-04T10:59:38.000Z",
+            "to": "2026-12-05T10:52:59.000Z"
           },
           "week": {
-            "percent": -15.749750239923143,
-            "from": "2026-11-27T02:59:57.000Z",
-            "to": "2026-12-04T03:22:54.000Z"
+            "percent": -21.73440836629945,
+            "from": "2026-11-28T11:00:19.000Z",
+            "to": "2026-12-05T10:52:59.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-04T03:32:54.000Z",
+    "asOf": "2026-12-05T11:07:16.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
