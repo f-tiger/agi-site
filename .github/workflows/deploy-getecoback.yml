@@ -707,7 +707,7 @@ jobs:
           check() {
             url="$1"; must_contain="$2"
             for attempt in 1 2 3; do
-              body=$(curl -sL --max-time 20 -w "\n%{http_code}" "$url" || echo -e "\n000")
+              body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 -w "\n%{http_code}" "$url" || echo -e "\n000")
               code=$(tail -1 <<<"$body")
               [ "$code" = "200" ] && break
               [ "$attempt" -lt 3 ] && sleep 3
@@ -720,7 +720,7 @@ jobs:
               # 的缓存键含部署版本,重抓没有意义(2026-09-26,D1 读预算)。
               case "$url" in
                 */api/*) ;;
-                *) sleep 5; body=$(curl -sL --max-time 20 -H 'Cache-Control: no-cache' "${url}?__nocache=$(date +%s)" || echo "") ;;
+                *) sleep 5; body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 -H 'Cache-Control: no-cache' "${url}?__nocache=$(date +%s)" || echo "") ;;
               esac
               if grep -q -- "$must_contain" <<<"$body"; then echo "OK $url ($code, after one cache-busting re-fetch)"; else
               echo "::error::$url is 200 but missing expected content: $must_contain"
@@ -734,7 +734,7 @@ jobs:
           check "https://getecoback.com/feed.xml" "<rss"
           check "https://getecoback.com/en/feed.xml" "<language>en</language>"
           check "https://getecoback.com/guide/dachgeschoss-kuehlen.html?__probe=1" 'id="dachgeschoss-ohne-durchzug"'
-          attic=$(curl -fsSL --max-time 20 -A "getecoback-ci" "https://getecoback.com/guide/dachgeschoss-kuehlen.html?__probe=1")
+          attic=$(curl -fsSL --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/guide/dachgeschoss-kuehlen.html?__probe=1")
           if echo "$attic" | grep -qE '<a[^>]*href="https?://[^"]*amazon\.'; then
             echo "::error::Dachgeschoss guide links directly to an Amazon merchant before the purchase decision"
             fail=1
@@ -762,7 +762,7 @@ jobs:
           # 注册表说 hvac-btu-heat-klimaanlage,连上来的客户端却被告知是已废弃的 getecoback-raumklima。
           # 一个实体三个名字正是 entity stacking 最忌讳的事,所以这条要能红。
           want=$(python3 -c "import json;print(json.load(open('mcp/server.json'))['name'].split('/')[-1])")
-          got=$(curl -s -m 25 -X POST "https://getecoback.com/mcp/v1" \
+          got=$(curl -A "FleetAnalyticsProbe/1.0" -s -m 25 -X POST "https://getecoback.com/mcp/v1" \
                  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
                  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"deploy-check","version":"0"}}}' \
                  | grep -oE '"name":"[^"]*"' | head -1 | sed 's/.*:"//;s/"//')
@@ -886,7 +886,7 @@ jobs:
           # a monoblock for 35 m²+). Assert the reconciled ceiling is there AND the
           # old rule is gone — the second half is what an old build would fail.
           check "https://getecoback.com/guide/wie-viel-btu-brauche-ich.html" '13.600 BTU'
-          btu_body=$(curl -sL --max-time 20 "https://getecoback.com/guide/wie-viel-btu-brauche-ich.html" || true)
+          btu_body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/guide/wie-viel-btu-brauche-ich.html" || true)
           if echo "$btu_body" | grep -q "350–400 BTU"; then
             echo "::error::wie-viel-btu-brauche-ich still states 350–400 BTU/m² (contradicts sizing-data.json)"; fail=1
           else
@@ -913,7 +913,7 @@ jobs:
           # Nothing to buy on the outside-condensation page: a shelf there would
           # sell a fix for a sign that the window works. Scripts stripped first,
           # same reason as the UK pages below.
-          n=$(curl -sL --max-time 20 "https://getecoback.com/guide/fenster-beschlagen-aussen.html" \
+          n=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/guide/fenster-beschlagen-aussen.html" \
                | python3 -c "import re,sys;h=re.sub(r'<script\b.*?</script>','',sys.stdin.read(),flags=re.S);print(len(re.findall(r'href=\"[^\"]*amazon[^\"]*\"',h)))" 2>/dev/null || echo ERR)
           if [ "$n" != "0" ]; then echo "::error::fenster-beschlagen-aussen carries $n amazon link(s) — the page sells nothing by design"; fail=1; else echo "OK fenster-beschlagen-aussen sells nothing"; fi
           # Storage products are off the site (2026-09-27). Checked on what the edge
@@ -925,7 +925,7 @@ jobs:
           for pg in kategorie/energie-sparen.html guide/strompreis-radar.html ""; do
             sn=ERR
             for i in 1 2 3 4; do
-              sn=$(curl -sL --max-time 20 -A "getecoback-ci" "https://getecoback.com/$pg" \
+              sn=$(curl -sL --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/$pg" \
                    | python3 -c "import sys;sys.path.insert(0,'tools');import check_storage_veto as c,storage_veto as v;b=sys.stdin.read();print(len(c.scan(b,v.load())) if '</html>' in b else 'ERR')" 2>/dev/null || echo ERR)
               [ "$sn" = "0" ] && break
               sleep 10
@@ -937,16 +937,16 @@ jobs:
           # list any of them. 200 here means the worker change did not ship or a
           # page file came back; 404 means the list and the worker disagree.
           for slug in $(grep -v '^#' tools/gone_pages.txt | grep -v '^$'); do
-            gc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "getecoback-ci" "https://getecoback.com/guide/$slug.html")
+            gc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/guide/$slug.html")
             if [ "$gc" != "410" ]; then
               sleep 10
-              gc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "getecoback-ci" "https://getecoback.com/guide/$slug.html")
+              gc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/guide/$slug.html")
             fi
             if [ "$gc" != "410" ]; then echo "::error::/guide/$slug.html answers $gc, expected 410 (removed page)"; fail=1; fi
           done
-          gm=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "getecoback-ci" "https://getecoback.com/guide/growatt-noah-2000-probleme.md")
+          gm=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/guide/growatt-noah-2000-probleme.md")
           if [ "$gm" != "410" ]; then echo "::error::removed page .md mirror answers $gm, expected 410"; fail=1; else echo "OK removed pages answer 410"; fi
-          gs=$(curl -s --max-time 20 -A "getecoback-ci" https://getecoback.com/sitemap.xml | grep -c -E "/guide/($(grep -v '^#' tools/gone_pages.txt | grep -v '^$' | paste -sd'|'))\.html" || true)
+          gs=$(curl -s --max-time 20 -A "FleetAnalyticsProbe/1.0" https://getecoback.com/sitemap.xml | grep -c -E "/guide/($(grep -v '^#' tools/gone_pages.txt | grep -v '^$' | paste -sd'|'))\.html" || true)
           if [ "$gs" != "0" ]; then echo "::error::live sitemap still lists $gs removed page(s)"; fail=1; fi
           # Decision-first pages deliberately have no unconditional product shelf
           # or Prime trial. Keep the positive deal check on a shelf page below,
@@ -955,7 +955,7 @@ jobs:
           check "https://getecoback.com/guide/heizluefter-stromverbrauch.html" 'id="eb-heater-cost"'
           check "https://getecoback.com/en/guide/portable-ac-tilt-and-turn-windows.html" 'id="eb-seal-fit"'
           check "https://getecoback.com/assets/demand-tools.mjs" "stromkosten_calc"
-          decision=$(curl -fsSL --max-time 20 -A "getecoback-ci" "https://getecoback.com/guide/luftentfeuchter-20-qm.html?__probe=1")
+          decision=$(curl -fsSL --max-time 20 -A "FleetAnalyticsProbe/1.0" "https://getecoback.com/guide/luftentfeuchter-20-qm.html?__probe=1")
           if echo "$decision" | grep -qE '<!--EB_(TOPPICK|MODELS|USSWITCH|DEALS)-->'; then
             echo "::error::20 m² decision guide carries an unconditional or redirected purchase surface"
             fail=1
@@ -970,7 +970,7 @@ jobs:
           # can still answer with the previous build for a few seconds.
           for u in "https://getecoback.com/guide/luftentfeuchter-40-qm.html"; do
             for attempt in 1 2 3 4; do
-              has=$(curl -sL --max-time 20 "$u" | grep -c 'id="eb-deals" hidden' || true)
+              has=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "$u" | grep -c 'id="eb-deals" hidden' || true)
               if { [ -n "$deal" ] && [ "$has" != "0" ]; } || { [ -z "$deal" ] && [ "$has" = "0" ]; }; then break; fi
               [ "$attempt" -lt 4 ] && sleep 10
             done
@@ -980,7 +980,7 @@ jobs:
           done
           # The humidifier page must never carry the dehumidifier shelf (the
           # opposite appliance), and no storage page may carry the vetoed brand.
-          body=$(curl -sL --max-time 20 "https://getecoback.com/guide/luftbefeuchter-weisser-staub.html" || true)
+          body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/guide/luftbefeuchter-weisser-staub.html" || true)
           if echo "$body" | grep -q "MeacoDry"; then echo "::error::white-dust page carries a dehumidifier shelf — context override lost"; fail=1; else echo "OK white-dust page sells no dehumidifier"; fi
           # The German tenancy pages point Austrian readers to Austrian
           # law; losing that pointer would silently return them to § 554 BGB.
@@ -993,7 +993,7 @@ jobs:
           # right shelf is present and the wrong component absent, on the live HTML.
           for pair in "electric-heater-spain-apartment|Schmidbauer" "mould-italian-apartment-winter|MeacoDry"; do
             u="${pair%%|*}"; must="${pair##*|}"
-            body=$(curl -sL --max-time 20 "https://getecoback.com/en/guide/$u.html" || true)
+            body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/en/guide/$u.html" || true)
             if ! echo "$body" | grep -q "$must"; then echo "::error::/en/guide/$u.html lacks its $must shelf"; fail=1; fi
             if echo "$body" | grep -q "EB_SIZER"; then echo "::error::/en/guide/$u.html carries the AC sizer — misfiled device family"; fail=1; fi
             [ "$fail" = "1" ] || echo "OK $u has the right shelf and no sizer"
@@ -1005,7 +1005,7 @@ jobs:
           # Google Trends with no human in the loop, so the veto has to be checked
           # where it can actually be violated, not only at build time.
           for vb in $(sed "s/#.*//" tools/brand_veto.txt | tr -d " \t" | grep -v "^$"); do
-            if curl -sL --max-time 20 "https://getecoback.com/" | grep -qi "$vb"; then
+            if curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/" | grep -qi "$vb"; then
               echo "::error::the live homepage publishes vetoed brand $vb"; fail=1
             else echo "OK homepage free of $vb"; fi
           done
@@ -1015,7 +1015,7 @@ jobs:
           # renders none — a false positive, not a find. Same reasoning as
           # check_dataset.py, which was bitten by this first.
           for u in desiccant-vs-compressor-dehumidifier heated-airer-vs-dehumidifier rising-damp-penetrating-damp-or-condensation; do
-            n=$(curl -sL --max-time 20 "https://getecoback.com/en/guide/$u.html" \
+            n=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/en/guide/$u.html" \
                  | python3 -c "import re,sys;h=re.sub(r'<script\b.*?</script>','',sys.stdin.read(),flags=re.S);print(len(re.findall(r'href=\"[^\"]*amazon[^\"]*\"',h)))" 2>/dev/null || echo ERR)
             if [ "$n" != "0" ]; then echo "::error::/en/guide/$u.html carries $n marked-up amazon link(s) — these three pages route to the sized pages instead of selling"; fail=1; else echo "OK $u sells nothing"; fi
           done
@@ -1023,7 +1023,7 @@ jobs:
           # If the edge serves it as octet-stream or HTML the claim is false and
           # the file is useless to the tools that would consume it, while the
           # page still looks perfect. So assert the header, not just the body.
-          csv_ct=$(curl -sIL --max-time 20 "https://getecoback.com/sizing-data.csv" | tr -d '\r' | grep -i '^content-type:' | tail -1 || true)
+          csv_ct=$(curl -A "FleetAnalyticsProbe/1.0" -sIL --max-time 20 "https://getecoback.com/sizing-data.csv" | tr -d '\r' | grep -i '^content-type:' | tail -1 || true)
           case "$csv_ct" in
             *csv*) echo "OK /sizing-data.csv is $csv_ct" ;;
             *) echo "::error::/sizing-data.csv must be served as text/csv, got: ${csv_ct:-<none>}"; fail=1 ;;
@@ -1062,7 +1062,7 @@ jobs:
           curl -s -o /dev/null --max-time 20 -A "getecoback-crawlprobe/1.0" \
             "https://getecoback.com/guide/klimaanlage-wohnmobil.html" || true
           echo "crawl-log probe sent (verify in D1: name='crawl', bot='_selftest')"
-          geo_cc=$(curl -sI --max-time 20 "https://getecoback.com/api/geo" | tr -d '\r' | grep -i '^cache-control:' || true)
+          geo_cc=$(curl -A "FleetAnalyticsProbe/1.0" -sI --max-time 20 "https://getecoback.com/api/geo" | tr -d '\r' | grep -i '^cache-control:' || true)
           case "$geo_cc" in
             *no-store*) echo "OK /api/geo is no-store" ;;
             *) echo "::error::/api/geo must be no-store, got: ${geo_cc:-<none>}"; fail=1 ;;
@@ -1071,7 +1071,7 @@ jobs:
           check "https://getecoback.com/en/guide/portable-ac-vs-air-cooler.html" 'id="eb-market-us-fallback"'
           # A failed fetch must not count as proof that the old rewriter is absent.
           for path in /guide/klimaanlage-wohnmobil.html /en/guide/portable-ac-vs-air-cooler.html /en/guide/portable-air-conditioner-france.html; do
-            if market_body=$(curl --fail -sL --retry 2 --max-time 20 "https://getecoback.com$path"); then
+            if market_body=$(curl -A "FleetAnalyticsProbe/1.0" --fail -sL --retry 2 --max-time 20 "https://getecoback.com$path"); then
               if echo "$market_body" | grep -q 'EB_USSWITCH'; then
                 echo "::error::$path still carries automatic marketplace rewriting"; fail=1
               else
@@ -1098,7 +1098,7 @@ jobs:
           # both directions, since a silent override failure looks like nothing.
           check "https://getecoback.com/guide/luftbefeuchter-ratgeber.html" "data-humidifier-guide"
           check "https://getecoback.com/guide/saugroboter-kaufberatung.html" "data-robot-guide"
-          if curl -sL --max-time 20 "https://getecoback.com/guide/luftbefeuchter-ratgeber.html" | grep -q "MeacoDry\|Comfee MDDF"; then
+          if curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/guide/luftbefeuchter-ratgeber.html" | grep -q "MeacoDry\|Comfee MDDF"; then
             echo "::error::the humidifier guide is showing dehumidifiers — curated category exclusion lost"
             fail=1
           else
@@ -1109,7 +1109,7 @@ jobs:
           for u in "https://getecoback.com/guide/richtig-lueften-im-winter.html" \
                    "https://getecoback.com/guide/schimmel-am-fenster.html" \
                    "https://getecoback.com/en/guide/tilt-and-turn-windows-winter-condensation.html"; do
-            if curl -sL --max-time 20 "$u" | grep -q "EB_SIZER"; then
+            if curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "$u" | grep -q "EB_SIZER"; then
               echo "::error::$u carries the cooling sizer — it has been misfiled as an 'ac' page"
               fail=1
             else
@@ -1131,7 +1131,7 @@ jobs:
           # ships hidden — visible, it greets every German reader with
           # "Reading this in the US?", which is the louder failure of the two.
           check "https://getecoback.com/en/guide/electric-heater-20-sqm.html" "20 m² is about 215 sq ft"
-          if curl -sL --max-time 20 "https://getecoback.com/en/guide/electric-heater-20-sqm.html" \
+          if curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/en/guide/electric-heater-20-sqm.html" \
              | grep -q 'id="eb-usunits" hidden'; then
             echo "OK sq-ft box ships hidden"
           else
@@ -1142,16 +1142,16 @@ jobs:
           # is 115 V and will not run on a 230 V socket in Spain.
           # Match rendered surface attributes, not harmless JS selectors that
           # query these optional nodes. Include the delayed purchase popup.
-          es_body=$(curl --fail -sL --retry 2 --max-time 20 "https://getecoback.com/en/guide/best-portable-air-conditioner-spain.html")
+          es_body=$(curl -A "FleetAnalyticsProbe/1.0" --fail -sL --retry 2 --max-time 20 "https://getecoback.com/en/guide/best-portable-air-conditioner-spain.html")
           if echo "$es_body" | grep -qE 'id="eb-(ustop|usshelf)"|data-eb-popup-market="us"'; then
             echo "::error::Spain page carries a US surface (115 V goods for 230 V readers)"; fail=1
           else
             echo "OK Spain page carries no US surface"
           fi
-          heater=$(curl -fsSL --max-time 20 "https://getecoback.com/guide/heizluefter-stromsparend.html")
+          heater=$(curl -A "FleetAnalyticsProbe/1.0" -fsSL --max-time 20 "https://getecoback.com/guide/heizluefter-stromsparend.html")
           if grep -q 'id="eb-stromheat"' <<<"$heater"; then echo "::error::Wholesale banner on household heating guide"; fail=1; fi
           check "https://getecoback.com/guide/heizluefter-stromsparend.html" "/assets/german-tariffs.js"
-          strom=$(curl -sL --max-time 20 "https://getecoback.com/api/strom" || true)
+          strom=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/api/strom" || true)
           if echo "$strom" | grep -q '"ok":true'; then
             echo "OK /api/strom serving prices"
           else
@@ -1159,7 +1159,7 @@ jobs:
           fi
           # A cooling page must NOT carry the winter band: it would put the
           # buy-side framing on a page that already runs the weather band.
-          wo_body=$(curl -sL --max-time 20 "https://getecoback.com/guide/klimaanlage-wohnmobil.html" || true)
+          wo_body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/guide/klimaanlage-wohnmobil.html" || true)
           if echo "$wo_body" | grep -q "eb-stromheat"; then
             echo "::error::klimaanlage-wohnmobil carries the winter price band"; fail=1
           else
@@ -1171,7 +1171,7 @@ jobs:
           # path to .html, so follow redirects and assert the final status.
           nf=""
           for attempt in 1 2 3; do
-            nf=$(curl -sL -o /dev/null --max-time 20 -w "%{http_code}" "https://getecoback.com/__nope-ci" || echo "000")
+            nf=$(curl -A "FleetAnalyticsProbe/1.0" -sL -o /dev/null --max-time 20 -w "%{http_code}" "https://getecoback.com/__nope-ci" || echo "000")
             [ "$nf" = "404" ] && break
             sleep 3
           done
@@ -1187,7 +1187,7 @@ jobs:
           check_301() {
             url="$1"; expect="$2"
             for attempt in 1 2 3; do
-              out=$(curl -s -o /dev/null --max-time 20 -w "%{http_code} %{redirect_url}" "$url" || echo "000")
+              out=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null --max-time 20 -w "%{http_code} %{redirect_url}" "$url" || echo "000")
               code="${out%% *}"
               # "${out#* }" on a space-less "000" returns "000" itself, which
               # used to print as "got 000 -> 000". Empty loc = no redirect seen.
@@ -1197,7 +1197,7 @@ jobs:
               sleep 3
             done
             if [ "$code" = "000" ]; then
-              echo "::error::$url unreachable after 3 tries (curl failed) — expected 301 -> $expect"
+              echo "::error::$url unreachable after 3 tries (curl -A "FleetAnalyticsProbe/1.0" failed) — expected 301 -> $expect"
               fail=1
             elif [ "$code" != "301" ] || [ "$loc" != "$expect" ]; then
               echo "::error::$url expected 301 -> $expect, got $code -> ${loc:-<no Location>}"
@@ -1214,7 +1214,7 @@ jobs:
           # 2026-09-28: the Italian hub's canonical and sitemap URL is /it/. It used
           # to 301 to /it.html, which is a 404; the slash form must now answer 200.
           check_301 "https://getecoback.com/it" "https://getecoback.com/it/"
-          it_code=$(curl -s -o /dev/null --max-time 20 -w "%{http_code}" "https://getecoback.com/it/" || echo "000")
+          it_code=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null --max-time 20 -w "%{http_code}" "https://getecoback.com/it/" || echo "000")
           if [ "$it_code" = "200" ]; then echo "OK 200 https://getecoback.com/it/"
           else echo "::error::https://getecoback.com/it/ answered $it_code (canonical + sitemap URL of the Italian hub)"; fail=1; fi
 
@@ -1222,7 +1222,7 @@ jobs:
             # First-party event pipeline: the endpoint must accept a whitelisted
             # event and confirm the D1 write. Without this the funnel goes blind
             # silently (a missing binding only shows up as {"ok":false}).
-            ev=$(curl -s --max-time 20 -X POST "https://getecoback.com/api/ev" \
+            ev=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -X POST "https://getecoback.com/api/ev" \
                    -H "Content-Type: text/plain" \
                    -d '{"n":"page_view","p":"/__ci_healthcheck","r":"","m":{"ci":1}}' || echo "")
             echo "event endpoint said: $ev"
@@ -1235,7 +1235,7 @@ jobs:
             # affiliate_click added 2026-09-04: it is the money event of the whole
             # site, and the only one this loop did not assert.
             for evn in lead_intent cold_now affiliate_click; do
-              r=$(curl -s --max-time 20 -X POST "https://getecoback.com/api/ev" \
+              r=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -X POST "https://getecoback.com/api/ev" \
                    -H "Content-Type: text/plain" \
                    -d '{"n":"'$evn'","p":"/__ci_healthcheck","r":"","m":{"ci":1}}' || echo "")
               case "$r" in
@@ -1244,7 +1244,7 @@ jobs:
               esac
             done
             for endpoint in subscribe sub2; do
-              status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -d '{}' "https://getecoback.com/api/$endpoint")
+              status=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -d '{}' "https://getecoback.com/api/$endpoint")
               if [ "$status" != 503 ]; then echo "::error::Unexpected capture response: $status"; fail=1; fi
             done
           else
@@ -1254,7 +1254,7 @@ jobs:
           # would simply mean the site says nothing on the days that matter most.
           heat=""
           for attempt in 1 2 3; do
-            heat=$(curl -s --max-time 20 "https://getecoback.com/api/heat" || echo "")
+            heat=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 "https://getecoback.com/api/heat" || echo "")
             case "$heat" in *'"level"'*) break ;; esac
             sleep 5
           done
@@ -1277,7 +1277,7 @@ jobs:
           # correctly renders as nothing — a missing field is the real failure.
           feuchte=""
           for attempt in 1 2 3; do
-            feuchte=$(curl -s --max-time 20 "https://getecoback.com/api/feuchte" || echo "")
+            feuchte=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 "https://getecoback.com/api/feuchte" || echo "")
             case "$feuchte" in *'"ok"'*) break ;; esac
             sleep 5
           done
@@ -1291,7 +1291,7 @@ jobs:
           # breaks, the site's flagship energy tool shows nothing, quietly.
           strom=""
           for attempt in 1 2 3; do
-            strom=$(curl -s --max-time 20 "https://getecoback.com/api/strom" || echo "")
+            strom=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 "https://getecoback.com/api/strom" || echo "")
             case "$strom" in *'"ok"'*) break ;; esac
             sleep 5
           done
@@ -1303,12 +1303,12 @@ jobs:
           # Markdown content negotiation: AI crawlers outnumber human visitors
           # here, so a silent regression to HTML would be invisible and costly.
           # Assert both directions — Markdown when asked, HTML when not.
-          md=$(curl -s --max-time 20 -A "getecoback-ci" -H "Accept: text/markdown" "https://getecoback.com/guide/btu-rechner.html" || echo "")
+          md=$(curl -s --max-time 20 -A "FleetAnalyticsProbe/1.0" -H "Accept: text/markdown" "https://getecoback.com/guide/btu-rechner.html" || echo "")
           case "$md" in
             '# '*) echo "OK markdown negotiation" ;;
             *) echo "::error::markdown negotiation broken: '${md:0:120}'"; fail=1 ;;
           esac
-          plain=$(curl -s --max-time 20 -H "Accept: text/html" "https://getecoback.com/guide/btu-rechner.html" || echo "")
+          plain=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -H "Accept: text/html" "https://getecoback.com/guide/btu-rechner.html" || echo "")
           case "$plain" in
             *'<!DOCTYPE'*|*'<!doctype'*) echo "OK html still html" ;;
             *) echo "::error::browsers no longer get HTML: '${plain:0:120}'"; fail=1 ;;
@@ -1318,7 +1318,7 @@ jobs:
             # 2026-09-26:只在非 2xx/网络错误时重试(最多 3 次);D1 坏了 worker 现在回 503 {ok:false},不再是空数组 200。
             trend=""; tcode=000
             for attempt in 1 2 3; do
-              out=$(curl -s --max-time 20 -w "\n%{http_code}" "https://getecoback.com/api/trend" || echo -e "\n000")
+              out=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -w "\n%{http_code}" "https://getecoback.com/api/trend" || echo -e "\n000")
               tcode=$(tail -1 <<<"$out"); trend=$(sed '$d' <<<"$out")
               case "$tcode" in 2*) break ;; esac
               [ "$attempt" -lt 3 ] && sleep 5
@@ -1339,7 +1339,7 @@ jobs:
           mcp_init_ok() {
             python3 -c 'import json,sys;d=json.load(sys.stdin);sys.exit(not (d.get("jsonrpc")=="2.0" and d.get("id")==1 and d.get("result",{}).get("serverInfo",{}).get("name")==sys.argv[1]))' "$want" <<< "$1"
           }
-          mcp=$(curl -s --max-time 20 -X POST "https://getecoback.com/mcp" \
+          mcp=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -X POST "https://getecoback.com/mcp" \
                  -H "Content-Type: application/json" \
                  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' || echo "")
           echo "mcp said: ${mcp:0:150}"
@@ -1347,7 +1347,7 @@ jobs:
           else echo "::error::mcp endpoint broken: '$mcp'"; fail=1; fi
           # The URL the official registry listing actually points at. A pointer
           # nobody checks is how you end up advertising a dead server.
-          mcpv1=$(curl -s --max-time 20 -X POST "https://getecoback.com/mcp/v1" \
+          mcpv1=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -X POST "https://getecoback.com/mcp/v1" \
                  -H "Content-Type: application/json" \
                  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' || echo "")
           echo "mcp/v1 said: ${mcpv1:0:150}"
@@ -1358,7 +1358,7 @@ jobs:
             # 2026-09-26:同上,只在非 2xx/网络错误时重试(最多 3 次)。
             top=""; pcode=000
             for attempt in 1 2 3; do
-              out=$(curl -s --max-time 20 -w "\n%{http_code}" "https://getecoback.com/api/top" || echo -e "\n000")
+              out=$(curl -A "FleetAnalyticsProbe/1.0" -s --max-time 20 -w "\n%{http_code}" "https://getecoback.com/api/top" || echo -e "\n000")
               pcode=$(tail -1 <<<"$out"); top=$(sed '$d' <<<"$out")
               case "$pcode" in 2*) break ;; esac
               [ "$attempt" -lt 3 ] && sleep 5
