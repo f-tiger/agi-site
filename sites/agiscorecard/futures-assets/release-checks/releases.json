@@ -1,16 +1,28 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-04T03:36:32Z",
+  "checkedAt": "2026-12-05T11:13:18Z",
   "sources": [
     {
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
       "sourceUrl": "https://github.com/openai/codex/releases",
-      "checkedAt": "2026-12-04T03:36:32Z",
-      "lastSuccessAt": "2026-12-03T01:06:22Z",
+      "checkedAt": "2026-12-05T11:13:18Z",
+      "lastSuccessAt": "2026-12-05T11:13:18Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 468588976,
+          "tag": "rust-v0.174.0",
+          "version": "0.174.0",
+          "publishedAt": "2026-12-04T02:05:06Z",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 465721177,
           "tag": "rust-v0.173.0",
@@ -84,9 +96,9 @@
           }
         }
       ],
-      "error": "http_403",
-      "anchorId": 465721177,
-      "status": "unavailable",
+      "error": null,
+      "anchorId": 470070228,
+      "status": "ok",
       "backlog": null
     },
     {
@@ -94,10 +106,34 @@
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/releases",
-      "checkedAt": "2026-12-04T03:36:32Z",
-      "lastSuccessAt": "2026-12-03T01:06:22Z",
+      "checkedAt": "2026-12-05T11:13:18Z",
+      "lastSuccessAt": "2026-12-05T11:13:18Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 469465747,
+          "tag": "v2.1.337",
+          "version": "2.1.337",
+          "publishedAt": "2026-12-04T19:25:32Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
+        {
+          "id": 468155424,
+          "tag": "v2.1.336",
+          "version": "2.1.336",
+          "publishedAt": "2026-12-03T20:16:11Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 466942621,
           "tag": "v2.1.335",
@@ -411,9 +447,9 @@
           }
         }
       ],
-      "error": "http_403",
-      "anchorId": 466942621,
-      "status": "unavailable",
+      "error": null,
+      "anchorId": 469465747,
+      "status": "ok",
       "backlog": null
     }
   ]

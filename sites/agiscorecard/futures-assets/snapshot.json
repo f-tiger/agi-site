@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-04T03:36:30Z",
+  "checkedAt": "2026-12-05T11:13:17Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-04T03:36:30Z",
-      "lastSuccessAt": "2026-12-04T03:36:30Z",
+      "checkedAt": "2026-12-05T11:13:17Z",
+      "lastSuccessAt": "2026-12-05T11:13:17Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-04T03:36:30Z",
-      "lastSuccessAt": "2026-12-04T03:36:30Z",
+      "checkedAt": "2026-12-05T11:13:17Z",
+      "lastSuccessAt": "2026-12-05T11:13:17Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-04T03:36:30Z",
-      "lastSuccessAt": "2026-12-04T03:36:30Z",
+      "checkedAt": "2026-12-05T11:13:17Z",
+      "lastSuccessAt": "2026-12-05T11:13:17Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-04T03:36:30Z",
+      "checkedAt": "2026-12-05T11:13:17Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,43 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-04T03:36:30Z",
-      "lastSuccessAt": "2026-12-04T03:36:30Z",
+      "checkedAt": "2026-12-05T11:13:17Z",
+      "lastSuccessAt": "2026-12-05T11:13:17Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "7dd96501f27b5a89d487bc23",
+      "company": "OpenAI",
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "publishedAt": "2026-12-04T16:00:00Z",
+      "discoveredAt": "2026-12-05T11:13:17Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "acbcfa53dacf7db8054f93a5",
+      "company": "Meta",
+      "title": "Meta Continues Sextortion Crackdown With Enhanced Detection and Law Enforcement Collaboration",
+      "url": "https://about.fb.com/news/2026/12/meta-continues-sextortion-crackdown-with-enhanced-detection-and-law-enforcement-collaboration",
+      "publishedAt": "2026-12-04T15:00:37Z",
+      "discoveredAt": "2026-12-05T11:13:17Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "ffc3f3101ac0963820094633",
+      "company": "Meta",
+      "title": "Messaging Interoperability: WhatsApp brings group messaging to third-party chats in Europe",
+      "url": "https://about.fb.com/news/2026/12/messaging-interoperability-whatsapp-brings-group-messaging-to-third-party-chats-in-europe",
+      "publishedAt": "2026-12-04T10:00:25Z",
+      "discoveredAt": "2026-12-05T11:13:17Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "14ff37d9495ff5d6fabb7caf",
       "company": "Meta",
