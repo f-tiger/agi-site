@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const origin='https://getecoback.com',route='/en/filter-finder.html';
 const catalog=JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/filter-finder.json',import.meta.url)),'utf8'));
 async function get(path) {
-  const response=await fetch(origin+path,{headers:{'User-Agent':'getecoback-ci'},signal:AbortSignal.timeout(25000)});
+  const response=await fetch(origin+path,{headers:{'User-Agent':'FleetAnalyticsProbe/1.0'},signal:AbortSignal.timeout(25000)});
   assert.equal(response.status,200,path);
   return response.text();
 }

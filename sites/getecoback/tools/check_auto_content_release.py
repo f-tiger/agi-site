@@ -242,7 +242,7 @@ def live_targets(state, receipt=None):
 
 
 def fetch_live(url):
-    request = urllib.request.Request(url, headers={'User-Agent': 'EcoBack-Automatic-Release-Probe/1.0', 'Accept': 'text/html'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'FleetAnalyticsProbe/1.0 (EcoBack-Automatic-Release-Probe/1.0)', 'Accept': 'text/html'})
     with urllib.request.build_opener(NoRedirect()).open(request, timeout=20) as response:
         require(response.status == 200, url, 'live response is not 200')
         body = response.read(MAX_BYTES + 1)

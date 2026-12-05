@@ -12,7 +12,7 @@ OFFICIAL = 'io.modelcontextprotocol.registry/official'
 
 
 def read_latest(url):
-    request = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'getecoback-ci'})
+    request = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'FleetAnalyticsProbe/1.0'})
     try:
         with urlopen(request, timeout=15) as response:
             return json.load(response)
