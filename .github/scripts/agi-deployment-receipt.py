@@ -92,7 +92,7 @@ def check_source(sha, cwd=None):
     run('git', 'diff', '--exit-code', sha, 'HEAD', '--', *SOURCES, cwd=cwd)
 
 
-MAX_RUNS = 1000
+MAX_RUNS = 10000
 MAX_ZIP = 16384
 MAX_JSON = 4096
 

@@ -120,7 +120,7 @@ class Contract(unittest.TestCase):
             m.latest_attempt()
 
     def test_history_budget_incomplete_duplicate_and_pagination_drift(self):
-        for response in ({'total_count': 1001, 'workflow_runs': [DEPLOY]},
+        for response in ({'total_count': m.MAX_RUNS + 1, 'workflow_runs': [DEPLOY]},
                          {'total_count': 2, 'workflow_runs': [DEPLOY, DEPLOY]}):
             with patch.object(m, 'api', return_value=response), self.assertRaises(ValueError): m.latest_attempt()
         with patch.object(m, 'api', side_effect=[{'total_count': 2, 'workflow_runs': [DEPLOY]},
