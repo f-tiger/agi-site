@@ -21,7 +21,7 @@ export async function requestWatchJSON(url,options={}, {retryProbes=false,reques
  const deadline=Date.now()+120000;
  for(let attempt=0;attempt<3;attempt++){
   let response;
-  try{response=await request(url,{...options,redirect:'manual',signal:AbortSignal.timeout(Math.max(1,deadline-Date.now()))});}
+  const rawHeaders=options?.headers&&typeof options.headers==='object'?options.headers:{};const headers=Object.keys(rawHeaders).some(k=>k.toLowerCase()==='user-agent')?rawHeaders:{...rawHeaders,'User-Agent':'FleetAnalyticsProbe/1.0 (member-studio-ops)'};try{response=await request(url,{...options,headers,redirect:'manual',signal:AbortSignal.timeout(Math.max(1,deadline-Date.now()))});}
   catch{throw new WatchRequestError(0,'unknown','unspecified');}
   let data;try{data=await response.json();}catch{throw new WatchRequestError(response.status,'unknown','unspecified');}
   if(response.ok&&data&&typeof data==='object'&&!Array.isArray(data)&&data.ok===true)return data;
