@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "window_days": 365,
- "since": "2025-12-04",
+ "since": "2025-12-05",
  "sources": {
   "cpsc": "https://www.saferproducts.gov/RestWebServices/Recall (official CPSC API)",
   "eu_safety_gate": "not wired: probed URL serves HTML, JSON endpoint unconfirmed (2026-09-13)"
@@ -171,9 +171,16 @@
    "stale": false
   },
   "hair-dryer": {
-   "n": 2,
-   "latest": "2026-09-10",
+   "n": 3,
+   "latest": "2026-12-03",
    "items": [
+    {
+     "id": 11083,
+     "date": "2026-12-03",
+     "title": "Yucenan Recalls Sonew Hair Dryers Due to Risk of Serious Injury or Death from Shock and Electrocution; Violate Federal Regulations for Haird",
+     "hazard": "The recalled hair dryer brushes are in violation of federal regulations for hair dryers as they lack an integrated immer",
+     "url": "https://www.cpsc.gov/Recalls/2027/Yucenan-Recalls-Sonew-Hair-Dryers-Due-To-Risk-of-Serious-Injury-or-Death-from-Shock-and-Electrocution-Violate-Federal-Regulations-for-Hairdryers"
+    },
     {
      "id": 10967,
      "date": "2026-09-10",

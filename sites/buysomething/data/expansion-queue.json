@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -245,7 +245,7 @@
     {
       "slug": "tradetwin/hydraulic-cylinders-manifolds",
       "working_title": "ISO 6020-2 / NFPA T3.6.7 Heavy Hydraulic Cylinders & CNC Cartridge Valve Manifolds: SAE ORB Schema & §232/§301 Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-01",
       "hts_chapters": [
         "84",
@@ -262,7 +262,9 @@
         "section 232",
         "section 301"
       ],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "built_at": "2026-12-05",
+      "promoted_by_auto_expand_at": "2026-12-05",
+      "promoted_signal": "Federal Register (2026-12-03): Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation o"
     },
     {
       "slug": "tradetwin/linear-motion-guides-ballscrews",

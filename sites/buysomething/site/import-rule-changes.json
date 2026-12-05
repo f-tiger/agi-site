@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "source": "https://www.federalregister.gov/developers/documentation/api/v1 (official Federal Register API, keyless)",
  "window_days": 120,
- "since": "2026-08-06",
+ "since": "2026-08-07",
  "queries": [
   "section 301",
   "section 232",
@@ -21,6 +21,21 @@
  "note": "Documents whose full text matches an import-duty query in the window, newest first. Titles and abstracts are the Federal Register's own words, trimmed but never rewritten. A match means the phrase appears in the document, not that the document affects any particular shipment. matched_in says whether the phrase surfaced in the title/abstract or only deeper in the full text — the latter often means the document is about something else.",
  "count": 33,
  "changes": [
+  {
+   "document_number": "2026-24600",
+   "date": "2026-12-04",
+   "type": "Notice",
+   "title": "Technical Corrections to the Harmonized Tariff Schedule of the United States",
+   "abstract": "The United States Trade Representative (Trade Representative) is making technical corrections to the Harmonized Tariff Schedule of the United States (HTSUS), as set forth in the Annex to this notice.",
+   "agencies": [
+    "Trade Representative, Office of United States"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24600/technical-corrections-to-the-harmonized-tariff-schedule-of-the-united-states",
+   "matched": [
+    "harmonized tariff schedule"
+   ],
+   "matched_in": "title_or_abstract"
+  },
   {
    "document_number": "2026-24559",
    "date": "2026-12-03",
@@ -421,8 +436,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22292/further-modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
    "matched": [
-    "section 232",
-    "section 301"
+    "section 232"
    ],
    "matched_in": "full_text_only"
   },
@@ -437,8 +451,7 @@
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/28/2026-22049/adjusting-imports-of-wind-turbines-and-their-parts-and-components-into-the-united-states",
    "matched": [
-    "section 232",
-    "section 301"
+    "section 232"
    ],
    "matched_in": "full_text_only"
   },
@@ -485,21 +498,6 @@
     "U.S. Customs and Border Protection"
    ],
    "url": "https://www.federalregister.gov/documents/2026/10/22/2026-21570/modification-of-the-test-of-the-new-electronic-informal-entry-process-for-mail",
-   "matched": [
-    "section 232"
-   ],
-   "matched_in": "full_text_only"
-  },
-  {
-   "document_number": "2026-21599",
-   "date": "2026-10-21",
-   "type": "Presidential Document",
-   "title": "Implementing the Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
-   "abstract": "",
-   "agencies": [
-    "Executive Office of the President"
-   ],
-   "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21599/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026",
    "matched": [
     "section 232"
    ],
