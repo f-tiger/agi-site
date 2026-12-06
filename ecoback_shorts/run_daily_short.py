@@ -7,6 +7,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 os.environ.pop("GEMINI_API_KEY", None)
 os.environ.pop("GOOGLE_API_KEY", None)
@@ -21,10 +22,21 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 BASE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BASE_DIR.parent
 HISTORY_PATH = BASE_DIR / "published_history.json"
 BASE_URL = "https://getecoback.com"
 PRIORITY_URL = "https://getecoback.com/guide/waesche-trocknen-wohnung.html"
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "bpj-website-510603").strip() or "bpj-website-510603"
+
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
+}
 
 TEXT_MODELS = [
     ("global", "gemini-3.5-flash-lite"),
@@ -77,7 +89,7 @@ def save_history(history: list) -> None:
 def discover_guide_urls() -> list[str]:
     urls = []
     try:
-        resp = requests.get(f"{BASE_URL}/sitemap.xml", timeout=20)
+        resp = requests.get(f"{BASE_URL}/sitemap.xml", headers=HTTP_HEADERS, timeout=20)
         if resp.ok:
             root = ET.fromstring(resp.text)
             for elem in root.iter():
@@ -90,17 +102,24 @@ def discover_guide_urls() -> list[str]:
 
     if not urls:
         try:
-            resp = requests.get(BASE_URL, timeout=20)
-            resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
-                if "/guide/" in href and href.endswith(".html"):
-                    full = href if href.startswith("http") else f"{BASE_URL}/{href.lstrip('/')}"
-                    if full not in urls:
-                        urls.append(full)
+            resp = requests.get(BASE_URL, headers=HTTP_HEADERS, timeout=20)
+            if resp.ok:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for a in soup.find_all("a", href=True):
+                    href = a["href"].strip()
+                    if "/guide/" in href and href.endswith(".html"):
+                        full = href if href.startswith("http") else f"{BASE_URL}/{href.lstrip('/')}"
+                        if full not in urls:
+                            urls.append(full)
         except Exception as exc:
             print(f"Homepage crawl warning: {exc}")
+
+    if not urls:
+        for html_file in sorted(REPO_ROOT.rglob("guide/*.html")):
+            rel = html_file.relative_to(REPO_ROOT).as_posix()
+            idx = rel.find("guide/")
+            if idx != -1:
+                urls.append(f"{BASE_URL}/{rel[idx:]}")
 
     if PRIORITY_URL not in urls:
         urls.insert(0, PRIORITY_URL)
@@ -122,15 +141,39 @@ def pick_target_url(history: list) -> str:
     return PRIORITY_URL
 
 
-def fetch_page_summary(url: str) -> tuple[str, str]:
-    resp = requests.get(url, timeout=25)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+def _parse_html_summary(html: str) -> tuple[str, str]:
+    soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(strip=True) if soup.title else "EcoBack Spartipp"
     for tag in soup(["script", "style", "nav", "footer", "header"]):
         tag.decompose()
     text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
     return title, text[:3500]
+
+
+def fetch_page_summary(url: str) -> tuple[str, str]:
+    try:
+        resp = requests.get(url, headers=HTTP_HEADERS, timeout=25)
+        resp.raise_for_status()
+        return _parse_html_summary(resp.text)
+    except Exception as exc:
+        print(f"HTTP fetch failed for {url} ({exc}); trying local repository fallback...")
+        path_part = urlparse(url).path.lstrip("/")
+        local_candidates = [REPO_ROOT / path_part]
+        filename = Path(path_part).name
+        if filename:
+            local_candidates.extend(REPO_ROOT.rglob(filename))
+        for candidate in local_candidates:
+            if candidate.is_file():
+                print(f"Loaded local HTML fallback: {candidate}")
+                return _parse_html_summary(candidate.read_text(encoding="utf-8", errors="ignore"))
+
+        slug_topic = Path(path_part).stem.replace("-", " ").strip() or "Energie sparen im Haushalt"
+        print(f"Using URL topic fallback: {slug_topic}")
+        return (
+            f"EcoBack Ratgeber: {slug_topic}",
+            f"Praktischer deutscher Spartipp zum Thema '{slug_topic}' auf getecoback.com ({url}). "
+            f"Zeigt konkrete Maßnahmen, um in einer deutschen Wohnung Strom, Heizkosten und Geld zu sparen.",
+        )
 
 
 def generate_script_and_metadata(guide_url: str, page_title: str, page_text: str) -> dict:
