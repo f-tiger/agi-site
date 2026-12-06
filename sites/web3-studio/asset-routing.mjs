@@ -28,7 +28,8 @@ export const sharedAssets=[
   "proof-core.mjs",
   "finance-core.mjs",
   "16507d8e1997c4be371f5fbaf7ac1985.txt",
-  "active-refresh.mjs"
+  "active-refresh.mjs",
+  "feedback.mjs"
 ];
 export const staticSecurity={'Content-Security-Policy':"default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self'; img-src 'self' https://*.agiscorecard.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000; includeSubDomains'};
 export const assetHeaders=()=>['/*',...Object.entries(staticSecurity).map(([k,v])=>'  '+k+': '+v),'',...sharedAssets.flatMap(path=>['/'+path,'  Cache-Control: public, max-age=300','  X-Fleet-Asset-Delivery: static',''])].join('\n');

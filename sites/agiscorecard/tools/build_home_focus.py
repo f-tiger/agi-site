@@ -69,6 +69,19 @@ def capital_radar(zh):
 <div class="home-capital-entry">{action('/capital-radar','进入资本雷达' if zh else 'Open capital radar','capital_open','focus-primary')}{action('/capital-radar-about','了解来源与预测方法' if zh else 'Sources and forecasting method','capital_method')}<small>{'每条回到来源；历史不足，不发布预测。' if zh else 'Trace each signal. No forecast without enough history.'}</small></div>
 </section>'''
 
+def siteready_hero(zh):
+    eyebrow='SiteReady AI · 独立站无障碍合规与 AI 搜索体检' if zh else 'SiteReady AI · Accessibility & AI Search Readiness'
+    title='秒级检测网站 DOM 无障碍合规与 AI 搜索可发现性。' if zh else 'Audit any website’s DOM accessibility and AI search readiness in seconds.'
+    desc=('免费扫描 WCAG / 欧盟 EAA 无障碍缺陷、缺失 aria-label、标题跳级与 llms.txt 结构化引用信号；可选修复方案包（$19 单站 · $49 专业版 · $149 Agency 25 站修复包）。'
+          if zh else
+          'Free instant scan for WCAG / EAA accessibility blockers, missing aria-labels, heading hierarchy jumps, and llms.txt / structured citation signals — plus $19 Starter, $49 Pro, and $149 Agency 25-site remediation packs.')
+    cta='免费扫描网站就绪度 ↗' if zh else 'Run free SiteReady scan ↗'
+    note='免注册秒级 DOM 扫描 · Agency 25 站批量修复包已就绪' if zh else 'No signup · Instant DOM check · Agency 25-site pack ready'
+    return f'''<section class="home-siteready" id="siteready-entry" aria-labelledby="home-siteready-title">
+<div class="home-siteready-copy"><p class="home-siteready-label">{eyebrow}</p><h2 id="home-siteready-title">{title}</h2><p>{desc}</p></div>
+<div class="home-siteready-actions"><a class="focus-primary" href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=internal_banner" target="_blank" rel="noopener" data-siteready-cta="agi_hero">{cta}</a><small>{note}</small></div>
+</section>'''
+
 def hero(d, zh):
     score=d['thesisTracker']['score']; date=d['thesisTracker']['asOf']; base='/zh' if zh else ''
     snapshot=json.loads((ROOT/'foresight-assets/home.json').read_text()); content=snapshot['locales']['zh' if zh else 'en']
@@ -77,7 +90,7 @@ def hero(d, zh):
     return f'''<section class="focus-intro home-editorial" aria-labelledby="focus-title" data-release="agi-focus-20261001">
 <div class="home-opening"><div><h1 id="focus-title">{headline}</h1><p class="home-lead">{intro}</p></div><a class="focus-primary" href="{base}/future-guide" data-home-action="library">{'探索视频与观点' if zh else 'Explore videos & ideas'} ↗</a></div>
 <div class="home-stats" id="home-stats">{content['stats']}</div>
-<div class="home-hero-grid"><div class="home-feature-column">{evidence_desk(d,zh)}<div id="home-feature">{content['feature']}</div></div><aside class="home-outlook" aria-label="{'AGI 倒计时与投票' if zh else 'AGI countdown and poll'}">{countdown(zh)}{poll(zh)}</aside></div>
+<div class="home-hero-grid"><div class="home-feature-column">{siteready_hero(zh)}{evidence_desk(d,zh)}<div id="home-feature">{content['feature']}</div></div><aside class="home-outlook" aria-label="{'AGI 倒计时与投票' if zh else 'AGI countdown and poll'}">{countdown(zh)}{poll(zh)}</aside></div>
 {capital_radar(zh)}
 <div id="home-feed">{content['feed']}</div>
 <section class="home-next"><div><h2>{'看完之后，继续追问。' if zh else 'Turn a good question into a next step.'}</h2><p>{'收藏观点、核对证据，或让贾维斯围绕你的问题继续研究。' if zh else 'Save a perspective, inspect the evidence, or give Jarvis a question to investigate.'}</p></div><nav><a href="{base}/future-guide#notebook" data-home-action="notebook">{'我的收藏与行动' if zh else 'My saved views & actions'}</a><a href="{base}/jarvis" data-home-action="jarvis">{'让贾维斯继续研究' if zh else 'Research with Jarvis'}</a></nav></section>
@@ -121,7 +134,11 @@ def changes(cl, zh):
 
 def context(d,zh,page_date):
     base='/zh' if zh else '';score=d['thesisTracker']['score'];date=d['thesisTracker']['asOf']
-    return f'''<aside class="evidence-context" aria-label="{'证据与版本' if zh else 'Evidence and versions'}"><p>{'本文版本日期' if zh else 'Article version dated'}: <time>{page_date}</time> · {'台账读数日期' if zh else 'Ledger reading dated'}: <time>{date}</time></p><p>{'命题追踪分数' if zh else 'Thesis score'}: <strong>{score}/100</strong> — {'编辑判定综合分数，不是概率。' if zh else 'an editorial composite, not a probability.'}</p><nav>{action(base+'/progress-index','方法与历史' if zh else 'Method and history','context_method')} {action('/data.json','公开判定数据 JSON' if zh else 'Public verdict data (JSON)','context_data')} {action('/index-history.json','分数历史 JSON' if zh else 'Score history (JSON)','context_history')}</nav></aside>'''
+    sr_copy=('独立站体检：免费秒级检测 DOM 无障碍合规（WCAG/EAA）与 llms.txt AI 搜索就绪度（含 $149 Agency 25 站修复包）— '
+             if zh else
+             'Website audit: free instant DOM accessibility (WCAG/EAA) & llms.txt AI search readiness scan (+ $149 Agency 25-site pack) — ')
+    sr_cta='打开 SiteReady AI ↗' if zh else 'Run SiteReady AI scan ↗'
+    return f'''<aside class="evidence-context" aria-label="{'证据与版本' if zh else 'Evidence and versions'}"><p>{'本文版本日期' if zh else 'Article version dated'}: <time>{page_date}</time> · {'台账读数日期' if zh else 'Ledger reading dated'}: <time>{date}</time></p><p>{'命题追踪分数' if zh else 'Thesis score'}: <strong>{score}/100</strong> — {'编辑判定综合分数，不是概率。' if zh else 'an editorial composite, not a probability.'}</p><nav>{action(base+'/progress-index','方法与历史' if zh else 'Method and history','context_method')} {action('/data.json','公开判定数据 JSON' if zh else 'Public verdict data (JSON)','context_data')} {action('/index-history.json','分数历史 JSON' if zh else 'Score history (JSON)','context_history')}</nav><p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">{sr_copy}<a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=internal_banner" target="_blank" rel="noopener" data-siteready-cta="agi_banner">{sr_cta}</a></p></aside>'''
 
 def render():
     d=json.loads((ROOT/'data.json').read_text());cl=json.loads((ROOT/'changelog.json').read_text())

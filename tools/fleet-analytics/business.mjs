@@ -46,7 +46,7 @@ const FUNNEL = {
   checkout_quote_click: ['tradetwin_checkout_quote', 'skillshield_checkout_quote'],
   fiat_demand_click: ['tradetwin_fiat_demand', 'skillshield_fiat_demand']
 };
-export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click', 'affiliate_outbound_click']);
+export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click', 'affiliate_outbound_click', 'siteready_audit_cta_click']);
 export function funnelName(name) {
   if (typeof name !== 'string') return '';
   return Object.keys(FUNNEL).find(canon => FUNNEL[canon].includes(name)) || '';
@@ -65,6 +65,15 @@ export function bridgeTarget(target, href) {
     return url.protocol === 'https:' && url.hostname === host && path.test(url.pathname) ? target : '';
   } catch { return ''; }
 }
+export const SITEREADY_SURFACES = Object.freeze(['agi_hero', 'agi_banner', 'agi_footer', 'web3_banner', 'web3_footer', 'bpj_submit', 'bpj_claim', 'bpj_discover', 'bpj_manju', 'inline']);
+export function sitereadySurface(surface, href) {
+  const slot = surface === null || surface === undefined || surface === '' ? 'inline' : surface;
+  if (typeof slot !== 'string' || !SITEREADY_SURFACES.includes(slot)) return '';
+  try {
+    const url = new URL(href);
+    return url.protocol === 'https:' && url.hostname === 'siteready.agiscorecard.com' && !url.username && !url.password ? slot : '';
+  } catch { return ''; }
+}
 const WEB3_TOOLS = ['reconcile', 'evidence', 'route', 'protocol', 'permit', 'compute', 'incentives', 'proof', 'calls', 'disclosures'];
 
 export function businessEvent(host, pathname, detail, allowed = {}) {
@@ -80,6 +89,11 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     const target = detail.name.slice(7);
     if (!Object.hasOwn(BRIDGE_TARGETS, target) || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;
     return {name: 'matrix_bridge_click', tool_id: 'matrix-bridge', bridge_target: target, human_verified: 'yes', repeat: true};
+  }
+  if (detail.name.startsWith('siteready:')) {
+    const surface = detail.name.slice(10);
+    if (!SITEREADY_SURFACES.includes(surface) || !Object.hasOwn(allowed, host) || !/^G-[A-Z0-9]+$/.test(allowed[host]) || !publicAccountEntryPath(pathname)) return null;
+    return {name: 'siteready_audit_cta_click', tool_id: 'siteready-ai', slot: surface, site: host, human_verified: 'yes', repeat: true};
   }
   if (detail.name.startsWith('outbound:')) {
     // consent.mjs only sends this after the trusted-interaction latch.
@@ -245,8 +259,8 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
   // Homepage events use fixed public labels only, never destinations or search input.
   if (host === 'baipiaoji.com' && ['/', '/en', '/en/'].includes(pathname)) {
     const parts = name.split(':');
-    const blocks = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','nav','footer','header','other','legacy-other'];
-    const destinations = ['ai-solo','ai-solo-agent','ai-solo-success','ai-solo-failure','github-tools','homepage','tool-directory','toolbox','free-account','membership','pdf-tools','product-images','video-variants','quote-builder','quote-compare','proposal-deck','ai-tools','codex-efficiency','work-plan','video-hub','agents','feature-map','mcp','developers','workbench','creatorops','launchdesk','quotawatch','work-plans','business-workflows','workflow-packs','coding-quota','tokenizer','api-calculator','subscription-audit','stack-builder','paid-tiers','comparisons','external-link','tool-profile','tool-category','agent-directory','other-destination',
+    const blocks = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','siteready','nav','footer','header','other','legacy-other'];
+    const destinations = ['ai-solo','ai-solo-agent','ai-solo-success','ai-solo-failure','github-tools','homepage','tool-directory','toolbox','free-account','membership','pdf-tools','product-images','video-variants','quote-builder','quote-compare','proposal-deck','ai-tools','codex-efficiency','work-plan','video-hub','agents','feature-map','mcp','developers','workbench','creatorops','launchdesk','quotawatch','work-plans','business-workflows','workflow-packs','coding-quota','coding-access','dev-buying','chat-limits','siteready-audit','tokenizer','api-calculator','subscription-audit','stack-builder','paid-tiers','comparisons','external-link','tool-profile','tool-category','agent-directory','other-destination',
       'manju','ai-video','trade-workbench','trade-leads','allowance-changes','commercial-use','site-report','source-method','table-review','ai-tool-workspace'];
     if (parts.length === 3 && parts[0] === 'home' && blocks.includes(parts[1]) && destinations.includes(parts[2]))
       return {name:'home_click', home_block:parts[1], home_destination:parts[2], site_edition:pathname.startsWith('/en')?'en':'zh', repeat:true};

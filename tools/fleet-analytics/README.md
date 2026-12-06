@@ -68,22 +68,27 @@ reduces CPU, not Worker invocation counts. Asset-first routes in
 `fleet_page_engagement` is flushed only after a trusted pointer, key, touch or
 wheel interaction. Human-verified funnel events (`tool_use_verified`,
 `scan_submit`, `checkout_quote_click`, `fiat_demand_click`,
-`matrix_bridge_click`) are mapped in `business.mjs` (`FUNNEL`, `BRIDGE_TARGETS`)
-and only fire after that latch with `human_verified=yes`. AGI and buysomething
-mirror them to D1; web3-studio is GA4-only. They are intent signals, never
-revenue. `admin-setup.mjs` registers them as AGI key events when the admin
-secret is available.
+`matrix_bridge_click`, `siteready_audit_cta_click`) are mapped in `business.mjs`
+(`FUNNEL`, `BRIDGE_TARGETS`, `SITEREADY_SURFACES`) and only fire after that latch
+with `human_verified=yes`. `siteready_audit_cta_click` tracks clicks from
+`agiscorecard.com`, `web3-studio` (`permit`/`proof`/`web3`), and `baipiaoji.com`
+(`/submit`, `/claim`, homepage, Manju) into `siteready.agiscorecard.com`. AGI and
+buysomething mirror them to D1; web3-studio is GA4-only. They are intent signals,
+never revenue. `admin-setup.mjs` registers them as AGI and BPJ key events when the
+admin secret is available.
 
 `affiliate_outbound_click` (2026-12-04) is the human-verified layer on top of
-`affiliate_click` for getecoback.com and thedollscout.com. After the same latch
-a validated Amazon link (amazon.de + `getecoback-21` or amazon.com +
-`ecoback0d-20`; mixed or missing tags never count) sends only
-`outbound:amazon:<de|us>:<slot>:<dp|search>`; the frame derives `store_tag`, `site`,
-`slug` (public path), `destination_type` (`dp` or `search`), and `slot`
+`affiliate_click` for `getecoback.com`, `thedollscout.com`, and `baipiaoji.com`.
+After the same latch, a validated Amazon link (amazon.de + `getecoback-21` or
+amazon.com + `ecoback0d-20`; mixed or missing tags never count) sends only
+`outbound:amazon:<de|us>:<slot>:<dp|search>`, and an explicit `baipiaoji.com`
+affiliate CTA (`data-affiliate-event="affiliate_outbound_click"`) sends
+`outbound:bpj:<slot>`; the frame derives `store_tag`, `site`, `slug` (public path),
+`destination_type` (`dp`, `search`, or `partner`), and `slot`
 (`hero_quickpick`, `comparison_table`, `product_card`, `catalog_card`, `guide_exit`,
 `accessory_callout`, `bounty`, `inline`, from `data-slot`, `data-aff-slot`, or fixed
 surface selectors). No product, query or page text is sent. It is click intent:
-Amazon PartnerNet reports remain the only commission evidence.
+partner and Amazon PartnerNet reports remain the only commission evidence.
 
 ```sh
 python3 tools/fleet-analytics/test_coverage.py

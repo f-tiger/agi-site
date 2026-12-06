@@ -572,7 +572,7 @@ function toolCard(tool, rank) {
     </div>
   </div>
   <a class="go" href="${esc(outLink(tool))}" target="_blank" rel="noopener nofollow"
-     data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="card">${tool.catalog_status === 'discovery' ? (LOCALE.code === 'zh' ? '访问官网' : 'Visit site') : UI('claim', '领福利')}</a>
+     data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="product_card"' : ''} data-place="card">${tool.catalog_status === 'discovery' ? (LOCALE.code === 'zh' ? '访问官网' : 'Visit site') : UI('claim', '领福利')}</a>
 </article>`;
 }
 
@@ -6660,27 +6660,42 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '提交' : 'Submit'}<span>1</span></h2>
-    <form class="submit-form" id="submitForm" method="post" action="/api/submit">
-      <label><span>${zh ? '工具名' : 'Tool name'}</span>
-        <input type="text" name="name" required maxlength="80" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
-      <label><span>${zh ? '官方网址' : 'Official URL'}</span>
-        <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
-      <label><span>${zh ? '备注（可选）：免费额度是什么、官方哪一页写着' : 'Note (optional): what the free tier is, and which official page says so'}</span>
-        <textarea name="note" maxlength="500" rows="3"></textarea></label>
-      <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果）' : 'Your email (optional, only to tell you the outcome)'}</span>
-        <input type="email" name="email" maxlength="254"></label>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button type="submit">${zh ? '提交' : 'Submit'}</button>
-      <p class="sub-msg" role="status" aria-live="polite"></p>
-    </form>
-    <p class="sub-note" id="vendorPath" hidden>${zh
-      ? `你是这个工具的厂商、希望更快拿到结论？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可以询价加急核实 →</b></a>　买到的只是队列位置：收录与否、站内排序、以及页面上的每一个数字，都不受付费影响。`
-      : `Are you this tool's vendor and want the verdict sooner? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Expedited verification is available on inquiry →</b></a>　What that buys is queue position only: inclusion, ranking and every figure on the page stay unaffected by payment.`}</p>
-    <div class="sub-note" id="vendorSponsor" hidden>
-      <h3>${zh ? '投稿已进队列，接下来由你选择' : 'Your submission is queued. Choose what happens next.'}</h3>
-      <p>${zh ? '免费等候核实即可，不需要付款。若你负责这个工具的推广，也可以查看独立赞助位：买到的是标注为广告的展示，不是收录、排序或更快的审核；没有曝光、点击或销量保证。' : 'You can wait for verification for free. If you manage this tool’s promotion, you can also review a separate sponsored placement. It buys labeled ad space, not inclusion, ranking or faster review. Views, clicks and sales are not guaranteed.'}</p>
-      <p><a href="${BASE}/advertise.html?source=submit#adDecision" data-commercial-action="vendor-sponsor">${zh ? '先看实际触达、价格和付款方式 →' : 'Review actual reach, price and payment methods →'}</a></p>
-      <button type="button" data-commercial-action="vendor-wait">${zh ? '继续免费等候核实' : 'Continue with free verification'}</button>
+    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05)}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important}.maker-preflight-cta:hover{opacity:.92}</style>
+    <div class="maker-funnel-grid">
+      <div>
+        <form class="submit-form" id="submitForm" method="post" action="/api/submit">
+          <label><span>${zh ? '工具名' : 'Tool name'}</span>
+            <input type="text" name="name" required maxlength="80" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
+          <label><span>${zh ? '官方网址' : 'Official URL'}</span>
+            <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
+          <label><span>${zh ? '备注（可选）：免费额度是什么、官方哪一页写着' : 'Note (optional): what the free tier is, and which official page says so'}</span>
+            <textarea name="note" maxlength="500" rows="3"></textarea></label>
+          <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果）' : 'Your email (optional, only to tell you the outcome)'}</span>
+            <input type="email" name="email" maxlength="254"></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit">${zh ? '提交' : 'Submit'}</button>
+          <p class="sub-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="sub-note" id="vendorPath" hidden>${zh
+          ? `你是这个工具的厂商、希望更快拿到结论？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可以询价加急核实 →</b></a>　买到的只是队列位置：收录与否、站内排序、以及页面上的每一个数字，都不受付费影响。`
+          : `Are you this tool's vendor and want the verdict sooner? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Expedited verification is available on inquiry →</b></a>　What that buys is queue position only: inclusion, ranking and every figure on the page stay unaffected by payment.`}</p>
+        <div class="sub-note" id="vendorSponsor" hidden>
+          <h3>${zh ? '投稿已进队列，接下来由你选择' : 'Your submission is queued. Choose what happens next.'}</h3>
+          <p>${zh ? '免费等候核实即可，不需要付款。若你负责这个工具的推广，也可以查看独立赞助位：买到的是标注为广告的展示，不是收录、排序或更快的审核；没有曝光、点击或销量保证。' : 'You can wait for verification for free. If you manage this tool’s promotion, you can also review a separate sponsored placement. It buys labeled ad space, not inclusion, ranking or faster review. Views, clicks and sales are not guaranteed.'}</p>
+          <p><a href="${BASE}/advertise.html?source=submit#adDecision" data-commercial-action="vendor-sponsor">${zh ? '先看实际触达、价格和付款方式 →' : 'Review actual reach, price and payment methods →'}</a></p>
+          <button type="button" data-commercial-action="vendor-wait">${zh ? '继续免费等候核实' : 'Continue with free verification'}</button>
+        </div>
+      </div>
+      <aside class="maker-preflight-card" aria-labelledby="submit-preflight-title">
+        <span class="maker-preflight-badge">${zh ? '创始人收录前免费预检 · SiteReady AI' : 'Founder preflight before listing · SiteReady AI'}</span>
+        <h3 id="submit-preflight-title">${zh ? '提交收录前，先测一下你的官网无障碍合规与 AI 搜索可发现性' : 'Check your site’s accessibility compliance & AI search discoverability first'}</h3>
+        <p>${zh ? '不少独立站因为缺失语义标签或机器可读索引，在欧美合规审查（EAA / WCAG / ADA）与 ChatGPT、Perplexity 引用中直接丢分。免费秒级扫描，不影响本站收录审核：' : 'Many AI product sites lose European/US enterprise buyers and AI search citations (ChatGPT, Perplexity) due to DOM accessibility gaps or missing machine-readable indexes. Run a free instant check before listing:'}</p>
+        <ul>
+          <li>${zh ? 'DOM 无障碍体检：检测缺失 aria-label、表单标签、对比度与标题跳级（WCAG / EAA / BFSG）' : 'DOM accessibility check: missing aria-labels, form labels, heading jumps & WCAG / EAA blockers'}</li>
+          <li>${zh ? 'AI 搜索就绪度：核验 llms.txt、JSON-LD 结构化元数据与爬虫可抓取状态' : 'AI search discoverability: llms.txt, JSON-LD structured metadata & crawler readiness'}</li>
+        </ul>
+        <a class="maker-preflight-cta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '免费检测独立站合规与 AI 搜索就绪度 ↗' : 'Run free accessibility & AI search scan ↗'}</a>
+      </aside>
     </div>
   </section>
 </main>
@@ -6837,30 +6852,45 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '认领' : 'Claim'}<span>1</span></h2>
-    <form class="submit-form" id="claimForm">
-      <label><span>${zh ? '工具 slug（工具页网址最后一段）' : 'Tool slug (last segment of the tool page URL)'}</span>
-        <input type="text" name="slug" required maxlength="60" list="toolSlugs" autocomplete="off" placeholder="kimi" pattern="[a-z0-9-]+"></label>
-      <datalist id="toolSlugs">${tools.map((t) => `<option value="${esc(t.slug)}">${esc(zh || !hasCjk(t.name) ? t.name : t.slug)}</option>`).join('')}</datalist>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <p><button type="button" id="claimLookup">${zh ? '查看状态与令牌' : 'Show status & token'}</button> <button type="submit">${zh ? '验证' : 'Verify'}</button></p>
-      <div id="claimStatus" role="status" aria-live="polite"></div>
-      <div id="claimHow" class="sub-note" hidden></div>
-    </form>
-    <form class="submit-form" id="attestForm" hidden>
-      <h3>${zh ? '提交一条更正' : 'File a correction'}</h3>
-      <input type="hidden" name="slug" value="">
-      <label><span>${zh ? '字段' : 'Field'}</span>
-        <select name="field">${FIELD_OPTS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
-      <label><span>${zh ? '正确的内容（官方页面怎么写就怎么写）' : 'The correct content (as the official page states it)'}</span>
-        <textarea name="value" required maxlength="800" rows="3"></textarea></label>
-      <label><span>${zh ? '官方出处网址（必须在你们的域名上，https）' : 'Official source URL (must be on your domain, https)'}</span>
-        <input type="url" name="official_url" required maxlength="300" placeholder="https://"></label>
-      <label><span>${zh ? '备注（可选；邮箱会被抹掉）' : 'Note (optional; emails are redacted)'}</span>
-        <textarea name="note" maxlength="500" rows="2"></textarea></label>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button type="submit">${zh ? '进入核实队列' : 'Send to the review queue'}</button>
-      <p class="sub-msg" role="status" aria-live="polite"></p>
-    </form>
+    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05)}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important}.maker-preflight-cta:hover{opacity:.92}</style>
+    <div class="maker-funnel-grid">
+      <div>
+        <form class="submit-form" id="claimForm">
+          <label><span>${zh ? '工具 slug（工具页网址最后一段）' : 'Tool slug (last segment of the tool page URL)'}</span>
+            <input type="text" name="slug" required maxlength="60" list="toolSlugs" autocomplete="off" placeholder="kimi" pattern="[a-z0-9-]+"></label>
+          <datalist id="toolSlugs">${tools.map((t) => `<option value="${esc(t.slug)}">${esc(zh || !hasCjk(t.name) ? t.name : t.slug)}</option>`).join('')}</datalist>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <p><button type="button" id="claimLookup">${zh ? '查看状态与令牌' : 'Show status & token'}</button> <button type="submit">${zh ? '验证' : 'Verify'}</button></p>
+          <div id="claimStatus" role="status" aria-live="polite"></div>
+          <div id="claimHow" class="sub-note" hidden></div>
+        </form>
+        <form class="submit-form" id="attestForm" hidden>
+          <h3>${zh ? '提交一条更正' : 'File a correction'}</h3>
+          <input type="hidden" name="slug" value="">
+          <label><span>${zh ? '字段' : 'Field'}</span>
+            <select name="field">${FIELD_OPTS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+          <label><span>${zh ? '正确的内容（官方页面怎么写就怎么写）' : 'The correct content (as the official page states it)'}</span>
+            <textarea name="value" required maxlength="800" rows="3"></textarea></label>
+          <label><span>${zh ? '官方出处网址（必须在你们的域名上，https）' : 'Official source URL (must be on your domain, https)'}</span>
+            <input type="url" name="official_url" required maxlength="300" placeholder="https://"></label>
+          <label><span>${zh ? '备注（可选；邮箱会被抹掉）' : 'Note (optional; emails are redacted)'}</span>
+            <textarea name="note" maxlength="500" rows="2"></textarea></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit">${zh ? '进入核实队列' : 'Send to the review queue'}</button>
+          <p class="sub-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="maker-preflight-card" aria-labelledby="claim-preflight-title">
+        <span class="maker-preflight-badge">${zh ? '官方域名顺手自检 · SiteReady AI' : 'Domain preflight for makers · SiteReady AI'}</span>
+        <h3 id="claim-preflight-title">${zh ? '验证官方域名的同时，顺手检测无障碍合规与 AI 搜索可发现性' : 'While verifying your domain, audit its accessibility & AI search readiness'}</h3>
+        <p>${zh ? '既然你正在配置官方域名的 /.well-known 或 DNS 记录，不妨用旗舰 SiteReady AI 秒级扫描一次你的产品官网：' : 'Since you already manage your domain’s /.well-known or DNS records, run a free instant scan on your product website with SiteReady AI:'}</p>
+        <ul>
+          <li>${zh ? '定位 EAA / WCAG / ADA 无障碍阻塞项（缺失 aria-label、按钮无读屏文本、标题跳级）' : 'Catch WCAG / EAA / ADA DOM blockers (missing aria-labels, unlabeled buttons, heading skips)'}</li>
+          <li>${zh ? '检查 llms.txt、开放结构化元数据与 AI 搜索引擎引用就绪度' : 'Verify llms.txt, structured schema & AI search engine citation discoverability'}</li>
+        </ul>
+        <a class="maker-preflight-cta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_claim">${zh ? '免费扫描官方域名合规与 AI 就绪度 ↗' : 'Scan your domain free on SiteReady AI ↗'}</a>
+      </aside>
+    </div>
   </section>
 </main>
 <script>
