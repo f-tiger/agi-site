@@ -109,7 +109,8 @@ test('Legacy fixed actions are bridged only after consent and never with user fi
 test('Stored decline and every probe/privacy signal prevent the Google frame',()=>{
  assert.equal(fixture({choice:'denied'}).frame(),undefined);
  for(const query of ['?ci=1','?__ci=1','?__probe=1','?qa=1','?__qa=1','?utm_source=verify'])assert.equal(fixture({choice:'granted',query}).frame(),undefined);
- for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true}])assert.equal(fixture({choice:'granted',privacy}).frame(),undefined);
+ for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true},{userAgent:'FleetAnalyticsProbe/1.0'},{userAgent:'agi-site-fleet-heartbeat'},{userAgent:'Mozilla/5.0 (compatible; Googlebot/2.1)'},{userAgent:'Mozilla/5.0 Chrome-Lighthouse'}])assert.equal(fixture({choice:'granted',privacy}).frame(),undefined);
+ assert(fixture({choice:'granted',privacy:{userAgent:'Mozilla/5.0 (Linux; Android 13; Cubot KingKong) Chrome/142.0.0.0 Mobile Safari/537.36'}}).frame());
 });
 test('Analytics Shield mark from the edge prevents the Google frame and every business action',()=>{
  for(const exclude of ['probe','automation','datacenter']){

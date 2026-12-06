@@ -23,11 +23,6 @@ name: Metaculus forecasting bot
 # 不写回仓库,不碰任何站点;与 8 条 deploy 互不相干。
 
 on:
-  schedule:
-    # 2026-09-27:每 2 小时 → 每 6 小时(题目开放窗口以天计;创业复盘的现金视角把「净美元」列为护栏指标,
-    # 2 小时 × $3/次最坏 $36/天)。叠加 BOT_MAX_USD_PER_DAY(缺省 $4)从已提交的 runs.jsonl 读当日花费。
-    # 分钟账:≤5 分/次 × 4 次/天 ≈ 600 分/月,公开仓免费;未启用时 0。
-    - cron: "13 */6 * * *"
   workflow_dispatch:
     inputs:
       mode:

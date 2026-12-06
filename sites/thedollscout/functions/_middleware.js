@@ -3,6 +3,7 @@ import {homeLanguageRedirect} from './home-language.mjs';
 import {pageLanguage} from '../collector-assets/site-locale.mjs';
 import {accountRoute,addAccountEntry} from '../../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath,protectAnalyticsResponse} from '../../../tools/fleet-analytics/edge.mjs';
+import {scannerResponse,shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
 import {isRetiredPath} from './retired-paths.mjs';
 import {canonicalHostRedirect} from './canonical-host.mjs';
 import {memberPage,secureMemberPage} from '../../../tools/member-studio/server.mjs';
@@ -96,7 +97,7 @@ async function handleRequest(ctx) {
 // The final Pages build sets static-pages-v1 only on bypassed public assets.
 // Mark the actual middleware path for bounded post-deploy verification.
 export async function onRequest(ctx) {
-  const response=monitorOptOut(ctx.request)||await handleRequest(ctx);
+  const response=monitorOptOut(ctx.request)||scannerResponse(ctx.request)||await shieldHtml(ctx.request,await handleRequest(ctx));
   const result=new Response(response.body,response);
   result.headers.set('X-Fleet-Delivery','pages-function');
   return result;

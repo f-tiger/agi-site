@@ -549,7 +549,7 @@ jobs:
           check() {
             url="$1"; must="$2"
             for i in 1 2 3; do
-              body=$(curl -sL --max-time 20 -w "\n%{http_code}" "$url" || echo -e "\n000")
+              body=$(curl -sL --max-time 20 -A "FleetAnalyticsProbe/1.0 (agi-deploy-smoke)" -H "X-Agi-Probe: 1" -H "X-Probe: 1" -H "DNT: 1" -w "\n%{http_code}" "$url" || echo -e "\n000")
               code=$(echo "$body" | tail -1)
               [ "$code" = "200" ] && break
               sleep 5

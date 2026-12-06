@@ -7,9 +7,11 @@ const {affiliateAction, outboundAction, legacyEvent} = await import('./legacy.mj
 const script = document.querySelector('script[data-ga4-id][data-ga4-host]');
 const id = script?.dataset.ga4Id, host = script?.dataset.ga4Host;
 const query = new URLSearchParams(location.search);
+const ua = String(navigator.userAgent || '').replace(/\bCubot\b/gi, '');
+const probeOrBotUa = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci|bot|crawler|spider|slurp|lighthouse|pagespeed|PhantomJS|SlimerJS|HtmlUnit|jsdom|Chrome-Lighthouse|Google-InspectionTool|PTST\/|\bprobe\b/i.test(ua);
 const excluded = !/^G-[A-Z0-9]+$/.test(id || '') || location.hostname !== host || window.top !== window.self ||
   ['ci','__ci','__probe'].some(k => query.has(k)) || query.has('qa') || query.has('__qa') || query.get('utm_source') === 'verify' || location.pathname.startsWith('/__ci') ||
-  navigator.webdriver || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+  navigator.webdriver || probeOrBotUa || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
   // Analytics Shield: the edge marked this request as a probe, automation or datacenter visit.
   !!script?.dataset.ga4Exclude;
 const key = host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';

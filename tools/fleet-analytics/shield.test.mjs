@@ -32,7 +32,7 @@ test('Explicit probes are recognised by header, UA, query and CI path', () => {
   assert.equal(isProbeRequest(req('https://agiscorecard.com/', {headers: {'X-Agi-Probe': '1'}})), true);
   assert.equal(isProbeRequest(req('https://agiscorecard.com/', {headers: {'X-Probe': '1'}})), true);
   assert.equal(isProbeRequest(req('https://agiscorecard.com/', {headers: {'X-Agi-Probe': '0'}})), false);
-  for (const ua of ['FleetAnalyticsProbe/1.0', 'fleet-analytics-probe/1.0', 'FleetRegistrationProbe/1.0 (x)', 'agi-site-deploy-selfcheck/1.0']) assert.equal(isProbeRequest(req('https://agiscorecard.com/', {ua})), true, ua);
+  for (const ua of ['FleetAnalyticsProbe/1.0', 'fleet-analytics-probe/1.0', 'FleetRegistrationProbe/1.0 (x)', 'agi-site-deploy-selfcheck/1.0', 'agi-site-fleet-heartbeat', 'fleet-heartbeat/traffic_sources (+https://github.com/f-tiger/agi-site)', 'getecoback-ci/1.0']) assert.equal(isProbeRequest(req('https://agiscorecard.com/', {ua})), true, ua);
   for (const q of ['__probe=1', '__qa=1', '__ci=1', 'qa=1', 'ci=1', 'utm_source=verify']) assert.equal(isProbeRequest(req('https://agiscorecard.com/x?' + q)), true, q);
   assert.equal(isProbeRequest(req('https://agiscorecard.com/__ci/health')), true);
   assert.equal(isProbeRequest(req('https://agiscorecard.com/?utm_source=agiscorecard&utm_medium=referral')), false);

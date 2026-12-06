@@ -28,7 +28,7 @@ export function probeHeaders(purpose = 'release verification', extra = {}) {
   return {'User-Agent': PROBE_AGENT + ' (' + String(purpose).replace(/[^\w .:/+-]/g, '').slice(0, 80) + '; +https://github.com/f-tiger/agi-site)', ...PROBE_HEADERS, ...extra};
 }
 
-const PROBE_UA = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|deploy-selfcheck|deploy-smoke|agi-site-deploy/i;
+const PROBE_UA = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci/i;
 const PROBE_QUERY = ['__probe', '__qa', '__ci', 'qa', 'ci'];
 
 export function isProbeRequest(request) {
@@ -74,10 +74,11 @@ export function automatedAgent(ua) {
 // VPN may be excluded from GA4 as a cost of a cleaner property; D1 is unchanged.
 export const DATACENTER_ASNS = new Set([
   15169, 396982, 19527, 36040,          // Google / Google Cloud
-  16509, 14618, 8987,                   // Amazon AWS
+  16509, 14618, 8987,                   // Amazon AWS (Boardman / Singapore / Ashburn)
   8075, 8068,                           // Microsoft / Azure
   14061, 24940, 16276, 63949, 20473,    // DigitalOcean, Hetzner, OVH, Linode, Vultr
   31898, 51167, 12876, 9009, 212238,    // Oracle, Contabo, Scaleway, M247, Datacamp
+  60068, 36352, 135377, 55990,          // CDN77/Datacamp, ColoCrossing, UCloud, Huawei Cloud SG
   45102, 37963, 132203, 45090, 136907,  // Alibaba, Tencent, Huawei Cloud
   396986, 138699, 55967, 38365          // ByteDance, Baidu
 ]);
