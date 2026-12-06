@@ -142,32 +142,18 @@
       "published": "2026-10-30"
     },
     "/guide/trotec-ttk-26-e-betriebskosten.html": {
-      "modified": "2026-11-13",
+      "modified": "2026-12-06",
       "product": {
         "brand": "Trotec",
-        "checked_at": "2026-11-13T11:03:51.648680+00:00",
+        "checked_at": "2026-12-06T11:59:37.638255+00:00",
         "country": "DE",
         "facts": [
           {
-            "context": "bei 30 °C / 80 % r.F. [l/24h]",
-            "key": "extraction_l_per_day",
-            "label": "Entfeuchtung unter Prüfbedingungen",
-            "unit": "L/24h",
-            "value": 8.56
-          },
-          {
             "context": "",
-            "key": "operating_temperature_min_c",
-            "label": "Betriebstemperatur mindestens",
-            "unit": "°C",
-            "value": 5.0
-          },
-          {
-            "context": "",
-            "key": "operating_temperature_max_c",
-            "label": "Betriebstemperatur höchstens",
-            "unit": "°C",
-            "value": 32.0
+            "key": "tank_l",
+            "label": "Wasserbehälter",
+            "unit": "L",
+            "value": 1.8
           },
           {
             "context": "Herstellerangabe; keine gemessene mittlere Nutzung",
@@ -178,50 +164,36 @@
           },
           {
             "context": "",
-            "key": "plug",
-            "label": "Anschlussstecker",
-            "unit": "",
-            "value": "CEE 7/7"
+            "key": "operating_temperature_max_c",
+            "label": "Betriebstemperatur höchstens",
+            "unit": "°C",
+            "value": 32.0
           },
           {
             "context": "",
-            "key": "tank_l",
-            "label": "Wasserbehälter",
-            "unit": "L",
-            "value": 1.8
+            "key": "operating_temperature_min_c",
+            "label": "Betriebstemperatur mindestens",
+            "unit": "°C",
+            "value": 5.0
           },
           {
-            "context": "Abstand 1 m [dB(A)]",
-            "key": "noise_db",
-            "label": "Geräuschangabe",
-            "unit": "dB(A)",
-            "value": 40.0
-          },
-          {
-            "context": "",
-            "key": "weight_kg",
-            "label": "Gewicht ohne Verpackung",
-            "unit": "kg",
-            "value": 9.5
-          },
-          {
-            "context": "ohne Verpackung",
-            "key": "dimensions_mm",
-            "label": "Abmessungen L × B × H",
-            "unit": "mm",
-            "value": "217 × 296 × 416"
+            "context": "30 °C / 80 % r.F.",
+            "key": "extraction_l_per_day",
+            "label": "Entfeuchtung unter Prüfbedingungen",
+            "unit": "L/24h",
+            "value": 8.56
           }
         ],
         "language": "de",
         "market": {
           "currency": "EUR",
-          "plug": "CEE 7/7"
+          "plug": null
         },
         "model": "TTK 26 E",
         "name": "Luftentfeuchter TTK 26 E",
         "power_watts": 200.0,
         "product_url": "https://de.trotec.com/shop/luftentfeuchter-ttk-26-e.html",
-        "source_hash": "14102cfc7d87aa32d7b52c98a0365747dd690ecbe53f7a2abbf704aceca215e3",
+        "source_hash": "bb29292bfda8d738ff4ba93e7b30c231ff0e6afbe56ead3c3117a079159baf40",
         "source_id": "trotec-de:f5ad2823ca5e",
         "source_urls": [
           "https://de.trotec.com/shop/luftentfeuchter-ttk-26-e.html"
