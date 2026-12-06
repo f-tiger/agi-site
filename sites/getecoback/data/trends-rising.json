@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-05",
+ "fetched": "2026-12-06",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -28,50 +28,76 @@
    "fetched": "2026-12-05"
   },
   "schimmel entfernen": {
-   "auto": [
-    "schimmel entfernen",
-    "schimmel entfernen wand",
-    "schimmel entfernen hausmittel",
-    "schimmel entfernen dusche",
-    "schimmel entfernen bad fugen",
-    "schimmel entfernen wand innen",
-    "schimmel entfernen dm",
-    "schimmel entfernen tapete",
-    "schimmel entfernen alkohol",
-    "schimmel entfernen spray"
+   "rising": [
+    {
+     "q": "schimmel an der wand dauerhaft entfernen",
+     "v": 108850
+    },
+    {
+     "q": "schimmel am fenster entfernen",
+     "v": 107400
+    },
+    {
+     "q": "schimmel am fenster",
+     "v": 71150
+    },
+    {
+     "q": "isopropylalkohol",
+     "v": 48000
+    },
+    {
+     "q": "schimmelentferner wand",
+     "v": 40700
+    },
+    {
+     "q": "fahrrad kette wechseln anleitung",
+     "v": 37000
+    },
+    {
+     "q": "anti schimmel farbe",
+     "v": 33200
+    },
+    {
+     "q": "rezept kartoffelsuppe einfach",
+     "v": 27850
+    },
+    {
+     "q": "isopropanol dm",
+     "v": 23850
+    },
+    {
+     "q": "luftentfeuchter",
+     "v": 19600
+    }
    ],
-   "new_vocabulary": [
-    "schimmel entfernen spray"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-05T13:42:38.632969+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-05"
+   "source": "related-queries",
+   "fetched": "2026-12-06",
+   "polluted": false,
+   "last_attempt_at": "2026-12-06T13:51:24.425852+00:00",
+   "last_attempt_status": "ok"
   },
   "infrarotheizung": {
    "auto": [
     "infrarotheizung",
-    "infrarotheizung wand",
     "infrarotheizung decke",
+    "infrarotheizung wand",
     "infrarotheizung badezimmer",
     "infrarotheizung standgerät",
     "infrarotheizung test",
     "infrarotheizung bild",
     "infrarotheizungen",
     "infrarotheizung test stiftung warentest",
-    "infrarotheizung mit thermostat"
+    "infrarotheizung könighaus"
    ],
    "new_vocabulary": [
-    "infrarotheizung mit thermostat"
+    "infrarotheizung könighaus"
    ],
    "rising": [],
    "source": "autocomplete-vocabulary",
    "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-11-28T13:28:28.371673+00:00",
+   "last_attempt_at": "2026-12-06T13:54:24.527309+00:00",
    "last_attempt_status": "failed",
-   "fetched": "2026-11-28"
+   "fetched": "2026-12-06"
   },
   "luftentfeuchter": {
    "auto": [
