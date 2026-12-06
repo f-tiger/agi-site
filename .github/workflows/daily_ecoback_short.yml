@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   run-daily-short:
@@ -14,6 +15,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
+          service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -30,9 +37,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
 
-      - name: Run EcoBack Daily Short script
+      - name: Generate and upload daily YouTube Short
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CLOUD_PROJECT: bpj-website-510603
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -40,12 +47,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python ecoback_shorts/run_daily_short.py
 
-      - name: Commit and push published history
+      - name: Commit updated published_history.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ecoback_shorts/published_history.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update ecoback_shorts published history"
+            git commit -m "chore: update ecoback shorts published history [skip ci]"
             git push
           fi
