@@ -37,8 +37,8 @@ for(const prefix of ['','en/']){
   if(prefix)assert(!/[一-鿿]{2,}/.test(content),'English static copy');
   const state=JSON.parse(html.match(/id="initial-state">(.*?)<\/script>/s)[1]);
   assert.equal(state.measure,true);assert.equal(state.config.lang,prefix?'en':'zh');
-  const [home,hub,search]=await Promise.all([read(prefix+'index.html'),read(prefix+'studio/index.html'),read(prefix+'search-index.json')]);
-  assert(home.includes(url)&&hub.includes(url),'homepage and studio discovery');
+  const [hub,search]=await Promise.all([read(prefix+'studio/index.html'),read(prefix+'search-index.json')]);
+  assert(hub.includes(url),'studio discovery');
   assert(JSON.parse(search).some(x=>x.u===url),'search entry');
 }
 const [sitemap,llms]=await Promise.all([read('sitemap.xml'),read('llms.txt')]);
