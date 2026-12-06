@@ -78,7 +78,8 @@ async function cards(root,lang,label){
    assert.deepEqual(await card.locator('.choice-facts dd').allTextContents(),[cold,warm]);
    const offer=card.locator('[data-choice-action=shop]');
    assert.equal(await offer.getAttribute('href'),url);
-   assert.deepEqual((await offer.getAttribute('rel')).split(' ').sort(),['nofollow','noopener','sponsored']);
+   const offerRel=(await offer.getAttribute('rel')).split(/\s+/).filter(Boolean);
+   assert(offerRel.includes('sponsored')&&offerRel.includes('noopener'),label+' winter offer rel');
    const detail=card.locator('[data-choice-evidence]');await detail.locator('summary').click();
    assert.equal(await detail.locator('a').getAttribute('href'),'https://eu.meaco.com/products/meacodry-arete-'+slug+'-luftentfeuchter-luftreiniger');
    await detail.locator('summary').click();continue;
@@ -87,7 +88,7 @@ async function cards(root,lang,label){
   assert.equal((await card.locator('h4').innerText()).trim(),expected.name,label+' candidate identity');
   assert.equal(await card.locator('[data-choice-action=shop]').getAttribute('href'),expected.href,label+' original offer mapping');
   const rel=(await card.locator('[data-choice-action=shop]').getAttribute('rel')).split(/\s+/);
-  check(rel.includes('sponsored')&&rel.includes('nofollow')&&rel.includes('noopener'),label+' affiliate disclosure attributes');
+  check(rel.includes('sponsored')&&rel.includes('noopener'),label+' affiliate disclosure attributes');
   check((await card.innerText()).includes(lang==='de'?'kein eigener Test':'not hands-on tested'),label+' manufacturer evidence disclosure');
   check((await card.innerText()).includes(lang==='de'?'06.11.2026':'6 November 2026'),label+' evidence check date');
   const labels=await card.locator('.choice-facts dt').allTextContents();headings.push(labels);

@@ -19,7 +19,9 @@ if (started || event.data?.type !== 'fleet-ga4-page') return;
 const data = event.data.data || {};
 let url;
 try { url = new URL(data.page); } catch { return; }
-if (window !== window.parent && allowed[data.host] === data.id && url.hostname === data.host &&
+const cleanUa = String(navigator.userAgent || '').replace(/\bCubot\b/gi, '');
+const blockedUa = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci|bot|crawler|spider|slurp|lighthouse|pagespeed|PhantomJS|SlimerJS|HtmlUnit|jsdom|Chrome-Lighthouse|Google-InspectionTool|PTST\/|\bprobe\b/i.test(cleanUa);
+if (!navigator.webdriver && !blockedUa && window !== window.parent && allowed[data.host] === data.id && url.hostname === data.host &&
     window.parent.location.hostname === data.host && url.protocol === 'https:' && !url.search && !url.hash) {
   started = true;
   window.dataLayer = [];

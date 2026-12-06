@@ -834,8 +834,8 @@ def shop_card(entry):
     url = amazon_url(q, title)
     return (f'<div class="eb-shop-card"><div class="bd"><span class="cro-spec">{role}</span>'
             f'<h3>{title}</h3><p class="ds">{desc}</p>'
-            f'<a class="go" href="{url}" target="_blank" rel="nofollow sponsored noopener">'
-            'Aktuellen Preis bei Amazon prüfen * →</a></div></div>')
+            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="{url}" target="_blank" rel="sponsored noopener">'
+            'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></div></div>')
 
 
 def shop_section(cat_key):
@@ -1682,14 +1682,15 @@ def model_card(entry, en=False, url=None):
                   f'<span style="color:#9a3412;">✕ {pc[1]}</span></p>')
     thumb = (f'<div class="th" style="background:linear-gradient(135deg,{grad});">'
              f'<span class="rl">{role}</span>{SVG[svg_key]}</div>') if en else f'<span class="cro-spec">{role}</span>'
+    store_tag = "ecoback0d-20" if (url and "amazon.com" in url) else "getecoback-21"
     return (f'<div class="eb-shop-card">{thumb}'
             f'<div class="bd"><h3>{name}</h3><p class="ds">{why}</p>{pcline}'
             f'<div class="pr">{price}</div>'
             # The card takes `en` for its pro/con text but the button was hard-coded
             # German, so every English guide page shipped a German call to action —
             # on the pages that produce 36% of this site's affiliate clicks.
-            f'<a class="go" href="{url}" target="_blank" rel="sponsored noopener">'
-            f'{"Check the price on Amazon →" if en else "Aktuellen Preis bei Amazon prüfen * →"}</a>'
+            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="{store_tag}" data-slot="product_card" href="{url}" target="_blank" rel="sponsored noopener">'
+            f'{"Check the price on Amazon →" if en else "Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *"}</a>'
             '</div></div>')
 
 
@@ -1905,6 +1906,7 @@ def us_toppick_block(device):
     for name, role, _note in picks:
         url = "https://www.amazon.com/s?k=" + urllib.parse.quote_plus(name) + "&tag=" + US_TAG
         pills += ('<a href="' + url + '" target="_blank" rel="sponsored noopener" data-eb-tp="1" '
+                  'data-affiliate-event="affiliate_outbound_click" data-store-tag="' + US_TAG + '" data-slot="hero_quickpick" '
                   'style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfe0ea;'
                   'border-radius:22px;padding:6px 13px;margin:0 7px 7px 0;text-decoration:none;font-size:13.5px;">'
                   '<span style="background:#0f6ba8;color:#fff;font-size:11px;font-weight:800;border-radius:12px;'
@@ -2157,6 +2159,7 @@ def toppick_block(device, en=False, slug=None, entries=None, more_href="#eb-mode
     for name, role, _why, _price, q, _svg in entries:
         url = amazon_url(q, name)
         pills += ('<a href="' + url + '" target="_blank" rel="sponsored noopener" data-eb-tp="1" '
+                  'data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero_quickpick" '
                   'style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfe0ea;'
                   'border-radius:22px;padding:6px 13px;margin:0 7px 7px 0;text-decoration:none;font-size:13.5px;">'
                   '<span style="background:#0f6ba8;color:#fff;font-size:11px;font-weight:800;border-radius:12px;'

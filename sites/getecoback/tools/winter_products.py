@@ -28,12 +28,30 @@ def validate():
             raise ValueError('Secondary offer requires HTTPS')
 
 
-def buttons(p, placement='data-eb-tp="1"'):
-    def link(url, label):
-        return (f'<a class="winter-pick-cta cro-cta" {placement} target="_blank" '
+CTA = 'Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *'
+
+
+def _slot_for(placement):
+    if 'data-eb-tp' in placement:
+        return 'hero_quickpick'
+    if 'data-winter-table' in placement or 'data-winter-compare' in placement:
+        return 'comparison_table'
+    return 'product_card'
+
+
+def buttons(p, placement='data-eb-tp="1"', slot=None):
+    chosen_slot = slot or _slot_for(placement)
+
+    def link(url, label, is_amazon=False):
+        tracking = (
+            f' data-affiliate-event="affiliate_outbound_click"'
+            f' data-store-tag="getecoback-21" data-slot="{chosen_slot}"'
+        ) if is_amazon else ''
+        return (f'<a class="winter-pick-cta cro-cta" {placement}{tracking} target="_blank" '
                 f'aria-label="{escape(label + " – " + p["name"], quote=True)}" '
-                f'rel="nofollow sponsored noopener" href="{escape(url, quote=True)}">{escape(label)}</a>')
-    result = link(p['amazonUrl'], 'Aktuellen Preis bei Amazon prüfen * →')
+                f'rel="sponsored noopener" href="{escape(url, quote=True)}">{escape(label)}</a>')
+
+    result = link(p['amazonUrl'], CTA, is_amazon=True)
     if p['secondaryShopUrl']:
         result += link(p['secondaryShopUrl'], 'Bei ' + p['secondaryShopName'] + ' vergleichen *')
     return result

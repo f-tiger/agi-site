@@ -9,8 +9,6 @@ on:
     branches: [main]
     paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', '.github/scripts/deploy-main-guard*', "sites/fanzha/**", ".github/workflows/deploy-fanzha.yml"]
   workflow_dispatch: {}
-  schedule:
-    - cron: "20 8 * * *"
 
 concurrency:
   group: deploy-fanzha

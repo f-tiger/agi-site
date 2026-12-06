@@ -26,6 +26,7 @@
 
 @media(max-width:600px){
   body:has(.eb-language-nav) .winter-wrap>.winter-languages{display:none}
-  .winter-wrap .winter-hero:has(.cro-scenarios) h1{font-size:1.65rem;line-height:1.18;margin:.2rem 0}
+  .winter-wrap .winter-hero:has(.cro-scenarios) h1{font-size:1.58rem;line-height:1.16;margin:.15rem 0}
   .winter-wrap .winter-hero:has(.cro-scenarios) .winter-kicker{display:none}
+  .cro-scenarios a[target="_blank"],.winter-picks a[target="_blank"]{font-size:.85rem;line-height:1.22;padding:.35rem .65rem;min-height:44px}
 }

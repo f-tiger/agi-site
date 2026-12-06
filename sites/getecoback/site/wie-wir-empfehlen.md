@@ -42,7 +42,7 @@ Ergebnisse hängen von den Eingaben und den jeweils genannten Annahmen ab:
 
 Und weil „offengelegt" wenig wert ist, wenn man es nicht prüfen kann: Dieselben Rechenwege laufen als
 **quelloffener Server** unter
-github.com/f-tiger/getecoback-mcp.
+[github.com/f-tiger/getecoback-mcp](https://github.com/f-tiger/getecoback-mcp).
 Du kannst den Code lesen, ihn selbst starten und deine Werte einsetzen. Ein automatischer Test vergleicht
 täglich, ob dieser Server und die Rechner auf dieser Website zeichengenau dasselbe ausgeben —
 weicht eines ab, schlägt der Test fehl. Auch KI-Assistenten können die Tools direkt aufrufen

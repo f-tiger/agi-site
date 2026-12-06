@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {campaignFields,validatedCampaign} from './campaign.mjs';
-import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget} from './business.mjs';
-import {affiliateAction,outboundAction,legacyEvent} from './legacy.mjs';
+import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface} from './business.mjs';
+import {affiliateAction,outboundAction,bpjOutboundAction,legacyEvent} from './legacy.mjs';
 import {analyticsResponse,isAnalyticsPath} from './edge.mjs';
 
 test('Only registered campaign fields survive, including inside the frame',()=>{
@@ -23,6 +23,8 @@ test('Only registered campaign fields survive, including inside the frame',()=>{
  assert.deepEqual(campaignFields('?utm_source=google_ads&utm_medium=paid_search&utm_campaign=tradetwin-audit-zh&gclid=SECRET'),{campaign_source:'google_ads',campaign_medium:'paid_search',campaign_name:'tradetwin-audit-zh'});
  assert.deepEqual(campaignFields('?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1'),{campaign_source:'owned',campaign_medium:'owned',campaign_name:'tradetwin-batch50-pass'});
  assert.deepEqual(campaignFields('?utm_source=agiscorecard&utm_medium=referral&utm_campaign=matrix-bridge-web3'),{campaign_source:'agiscorecard',campaign_medium:'referral',campaign_name:'matrix-bridge-web3'});
+ assert.deepEqual(campaignFields('?utm_source=baipiaoji&utm_medium=tool_submit&utm_campaign=maker_funnel'),{campaign_source:'baipiaoji',campaign_medium:'tool_submit',campaign_name:'maker_funnel'});
+ assert.deepEqual(campaignFields('?utm_source=agiscorecard&utm_medium=internal_banner'),{campaign_source:'agiscorecard',campaign_medium:'internal_banner'});
 });
 test('One merchant click classification, no raw URLs, arbitrary merchants or purchase events',()=>{
  const action=affiliateAction('https://www.amazon.de/s?k=SECRET&tag=getecoback-21','home-herbst');
@@ -47,7 +49,7 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
  const window={addEventListener:on,dataLayer:[],dispatchEvent:e=>{if(e.type==='fleet:funnel')funnels.push(e.detail);return true;}};window.self=window;window.top=window;
  window.gtag=function(){window.dataLayer.push(arguments);};
  const firstParty=[];const original=window.gtag;window.gtag=function(){firstParty.push(Array.from(arguments));original(...arguments);};
- const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,allowed,affiliateAction,outboundAction,legacyEvent};
+ const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface,allowed,affiliateAction,outboundAction,bpjOutboundAction,legacyEvent};
  vm.runInNewContext(consentSource.replaceAll('new URL(import.meta.url).search',"'?v=test'"),context);
  const frame=()=>elements.filter(e=>e.tag==='iframe'&&!e.removed).at(-1);
  const emit=(n,e)=>{for(const f of listeners[n]||[])f(e);};
@@ -62,13 +64,18 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
   const a={href,getAttribute:n=>n==='data-matrix-bridge'?target:null,matches:()=>false,closest:()=>null};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
- const outboundClick=({href='https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21',slot='',within='',trusted=true}={})=>{
+ const sitereadyClick=({surface='bpj_submit',href='https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=tool_submit&utm_campaign=maker_funnel',trusted=true}={})=>{
+  const a={href,getAttribute:n=>n==='data-siteready-cta'?surface:null,matches:()=>false,closest:()=>null};
+  for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
+ };
+ const outboundClick=({href='https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21',slot='',dataSlot='',storeTag='',affEvent='',dataAff='',dataTool='',within='',trusted=true}={})=>{
   const zones={hero:'[data-eb-tp], .winter-picks, .eb-schnellcheck',table:'[data-winter-table], [data-winter-compare], #eb-models, table'};
-  const a={href,getAttribute:()=>null,matches:()=>false,closest:s=>s==='[data-aff-slot]'?(slot?{getAttribute:n=>n==='data-aff-slot'?slot:null}:null):(zones[within]===s?{}:null)};
+  const attrs={'data-slot':dataSlot||null,'data-store-tag':storeTag||null,'data-affiliate-event':affEvent||null,'data-aff':dataAff||null,'data-tool':dataTool||null};
+  const a={href,getAttribute:n=>attrs[n]??null,matches:()=>false,closest:s=>s==='[data-slot]'?(dataSlot?{getAttribute:n=>n==='data-slot'?dataSlot:null}:null):s==='[data-aff-slot]'?(slot?{getAttribute:n=>n==='data-aff-slot'?slot:null}:null):(zones[within]===s?{}:null)};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
  const interact=(trusted=true)=>emit('pointerdown',{isTrusted:trusted});
- return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,bridgeClick,outboundClick,interact,funnels,firstParty,emit,elements};
+ return {window,posts,cookies,store,frame,click,handshake,affiliateClick,accountClick,bridgeClick,sitereadyClick,outboundClick,interact,funnels,firstParty,emit,elements};
 }
 test('Shared and native account links emit one fixed entry action per trusted click without context',()=>{
  const f=fixture({host:'agiscorecard.com',query:'?private=SECRET_QUERY'});f.handshake();
@@ -109,7 +116,8 @@ test('Legacy fixed actions are bridged only after consent and never with user fi
 test('Stored decline and every probe/privacy signal prevent the Google frame',()=>{
  assert.equal(fixture({choice:'denied'}).frame(),undefined);
  for(const query of ['?ci=1','?__ci=1','?__probe=1','?qa=1','?__qa=1','?utm_source=verify'])assert.equal(fixture({choice:'granted',query}).frame(),undefined);
- for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true}])assert.equal(fixture({choice:'granted',privacy}).frame(),undefined);
+ for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true},{userAgent:'FleetAnalyticsProbe/1.0'},{userAgent:'agi-site-fleet-heartbeat'},{userAgent:'Mozilla/5.0 (compatible; Googlebot/2.1)'},{userAgent:'Mozilla/5.0 Chrome-Lighthouse'}])assert.equal(fixture({choice:'granted',privacy}).frame(),undefined);
+ assert(fixture({choice:'granted',privacy:{userAgent:'Mozilla/5.0 (Linux; Android 13; Cubot KingKong) Chrome/142.0.0.0 Mobile Safari/537.36'}}).frame());
 });
 test('Analytics Shield mark from the edge prevents the Google frame and every business action',()=>{
  for(const exclude of ['probe','automation','datacenter']){
@@ -157,20 +165,28 @@ test('Outbound affiliate clicks are human-verified, slot-bound and never mix sto
  f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'No outbound event before a trusted interaction');
  f.interact(false);f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'Synthetic interactions never latch');
  f.interact();
- f.outboundClick({slot:'hero_quickpick'});f.outboundClick({within:'hero'});f.outboundClick({within:'table'});
- f.outboundClick({slot:'bounty',href:'https://www.amazon.de/prime?tag=getecoback-21'});f.outboundClick();f.outboundClick({slot:'evil_slot'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'getecoback-21',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({within:'hero'});f.outboundClick({within:'table'});
+ f.outboundClick({slot:'bounty',href:'https://www.amazon.de/prime?tag=getecoback-21'});
+ f.outboundClick({href:'https://www.amazon.de/s?k=Bosch+Dry+4000&tag=getecoback-21',dataSlot:'catalog_card',storeTag:'getecoback-21',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({slot:'evil_slot'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'ecoback0d-20',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'getecoback-21',affEvent:'evil_event'});
  f.outboundClick({href:'https://www.amazon.com/dp/B000KN4DQ4?tag=getecoback-21'});f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M?tag=ecoback0d-20'});
  f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M'});f.outboundClick({trusted:false});
- assert.deepEqual(out(),['outbound:amazon:de:hero_quickpick','outbound:amazon:de:hero_quickpick','outbound:amazon:de:comparison_table','outbound:amazon:de:bounty','outbound:amazon:de:inline','outbound:amazon:de:inline']);
+ assert.deepEqual(out(),['outbound:amazon:de:product_card:dp','outbound:amazon:de:hero_quickpick:dp','outbound:amazon:de:comparison_table:dp','outbound:amazon:de:bounty:search','outbound:amazon:de:catalog_card:search','outbound:amazon:de:inline:dp']);
  assert(f.posts.filter(x=>x.d.type==='fleet-ga4-business').every(x=>Object.keys(x.d.detail).join(',')==='name'));
  assert(f.funnels.length===6&&f.funnels.every(x=>x.name==='affiliate_outbound_click'));
- assert.deepEqual(businessEvent('getecoback.com','/guide/luftentfeuchter-gegen-schimmel.html',{name:'outbound:amazon:de:hero_quickpick'},allowed),
-  {name:'affiliate_outbound_click',merchant:'amazon',market:'de',store_tag:'getecoback-21',site:'getecoback.com',slug:'guide/luftentfeuchter-gegen-schimmel',slot:'hero_quickpick',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('getecoback.com','/guide/luftentfeuchter-gegen-schimmel.html',{name:'outbound:amazon:de:hero_quickpick:dp'},allowed),
+  {name:'affiliate_outbound_click',merchant:'amazon',market:'de',store_tag:'getecoback-21',site:'getecoback.com',slug:'guide/luftentfeuchter-gegen-schimmel',slot:'hero_quickpick',destination_type:'dp',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('thedollscout.com','/shop/display-cases',{name:'outbound:amazon:us:guide_exit:search'},allowed),
+  {name:'affiliate_outbound_click',merchant:'amazon',market:'us',store_tag:'ecoback0d-20',site:'thedollscout.com',slug:'shop/display-cases',slot:'guide_exit',destination_type:'search',human_verified:'yes',repeat:true});
  assert.equal(businessEvent('thedollscout.com','/en/smiski-checklist',{name:'outbound:amazon:us:inline'},allowed).store_tag,'ecoback0d-20');
- assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:evil'},allowed),null);
- assert.equal(businessEvent('agiscorecard.com','/',{name:'outbound:amazon:us:inline'},allowed),null,'Only the two affiliate sites');
- assert.equal(businessEvent('getecoback.com','/members/x',{name:'outbound:amazon:de:inline'},allowed),null,'Private routes excluded');
- assert.equal(businessEvent('getecoback.com','/',{name:'outbound:amazon:de:inline',slug:'x'},allowed),null,'No extra fields');
+ assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:evil:dp'},allowed),null);
+ assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:inline:evil'},allowed),null);
+ assert.equal(businessEvent('agiscorecard.com','/',{name:'outbound:amazon:us:inline:dp'},allowed),null,'Only the two affiliate sites');
+ assert.equal(businessEvent('getecoback.com','/members/x',{name:'outbound:amazon:de:inline:dp'},allowed),null,'Private routes excluded');
+ assert.equal(businessEvent('getecoback.com','/',{name:'outbound:amazon:de:inline:dp',slug:'x'},allowed),null,'No extra fields');
  assert.equal(outboundAction('https://www.amazon.com/s?k=Luftentfeuchter&tag=getecoback-21','inline'),null);
  for(const config of [{privacy:{webdriver:true}},{privacy:{doNotTrack:'1'}},{query:'?__probe=1'},{exclude:'automation'},{choice:'denied'}]){
   const g=fixture({...config,host:'getecoback.com',path:'/'});try{g.handshake();}catch{}g.interact();g.outboundClick({slot:'hero_quickpick'});
@@ -224,4 +240,31 @@ test('TDS native tool actions are confined to public tool URLs and have no user 
   assert.equal(businessEvent('thedollscout.com',allowedPath,{name:action,input:'private'}), null);
   assert.equal(businessEvent('preview.example',allowedPath,{name:action}), null);
  }
+});
+
+test('SiteReady audit CTA and BPJ partner outbound clicks require trusted interaction and sanitize context', () => {
+ const bpj = fixture({host:'baipiaoji.com', path:'/submit.html', query:'?private=SECRET'}); bpj.handshake();
+ const srNames = () => bpj.posts.filter(x => x.d.type === 'fleet-ga4-business' && x.d.detail.name.startsWith('siteready:')).map(x => x.d.detail.name);
+ bpj.sitereadyClick({surface:'bpj_submit'});
+ assert.deepEqual(srNames(), [], 'No SiteReady event before trusted interaction');
+ bpj.interact();
+ bpj.sitereadyClick({surface:'bpj_submit'});
+ bpj.sitereadyClick({surface:'evil_surface'});
+ bpj.sitereadyClick({surface:'bpj_submit', href:'https://evil.example/'});
+ bpj.sitereadyClick({surface:'bpj_claim', trusted:false});
+ bpj.outboundClick({href:'https://cursor.com/?ref=bpj', dataAff:'1', dataTool:'cursor', dataSlot:'product_card'});
+ assert.deepEqual(srNames(), ['siteready:bpj_submit']);
+ assert.deepEqual(bpj.posts.filter(x => x.d.type === 'fleet-ga4-business' && x.d.detail.name.startsWith('outbound:')).map(x => x.d.detail.name), ['outbound:bpj:product_card']);
+ assert.deepEqual(businessEvent('baipiaoji.com', '/submit.html', {name:'siteready:bpj_submit'}, allowed), {
+  name:'siteready_audit_cta_click', tool_id:'siteready-ai', slot:'bpj_submit', site:'baipiaoji.com', human_verified:'yes', repeat:true
+ });
+ assert.deepEqual(businessEvent('permit.agiscorecard.com', '/', {name:'siteready:web3_banner'}, allowed), {
+  name:'siteready_audit_cta_click', tool_id:'siteready-ai', slot:'web3_banner', site:'permit.agiscorecard.com', human_verified:'yes', repeat:true
+ });
+ assert.deepEqual(businessEvent('baipiaoji.com', '/tools/cursor.html', {name:'outbound:bpj:product_card'}, allowed), {
+  name:'affiliate_outbound_click', merchant:'partner', site:'baipiaoji.com', slug:'tools/cursor', slot:'product_card', destination_type:'outbound', human_verified:'yes', repeat:true
+ });
+ assert.equal(businessEvent('baipiaoji.com', '/account.html', {name:'siteready:bpj_submit'}, allowed), null);
+ assert.equal(businessEvent('baipiaoji.com', '/submit.html', {name:'siteready:evil'}, allowed), null);
+ assert(!JSON.stringify(bpj.posts).includes('SECRET'));
 });

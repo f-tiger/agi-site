@@ -19,7 +19,7 @@ import {categories as catalogCategories, searchCatalog} from '../../mcp-director
 import {legacyMcpVersion,mcpRequestProtocol,SERVER_INFO_KEY,SUPPORTED_MCP_VERSIONS} from '../../../getecoback/src/mcp-protocol.mjs';
 import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 import {skillshieldRoute} from '../skillshield/server.mjs';
-import {SHIELD_HEADER,markLoader,scannerResponse,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
+import {SHIELD_HEADER,markLoader,scannerResponse,shieldHtml,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -334,15 +334,15 @@ const fleetWrappedWorker = {
       entryURL.hostname = 'agiscorecard.com';
       return Response.redirect(entryURL.toString(), 301);
     }
-    const capitalRadarResponse=await capitalRadarRoute(request,env);if(capitalRadarResponse)return capitalRadarResponse;
-    const jarvisResponse=await jarvisRoute(request,env,ctx);if(jarvisResponse)return jarvisResponse;
-    const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return portfolioResponse;
-    const mentorResponse=await mentorRoute(request,env);if(mentorResponse)return mentorResponse;
-    const infrastructureResponse=await infrastructureRoute(request,env);if(infrastructureResponse)return infrastructureResponse;
-    const createResponse=await createRoute(request,env);if(createResponse)return createResponse;
-    const communityResponse=await communityRoute(request,env);if(communityResponse)return communityResponse;
-    const evidenceResponse=await evidenceFunnelRoute(request,env);if(evidenceResponse)return evidenceResponse;
-    const skillshieldResponse=await skillshieldRoute(request,env,ctx);if(skillshieldResponse)return skillshieldResponse;
+    const capitalRadarResponse=await capitalRadarRoute(request,env);if(capitalRadarResponse)return shieldHtml(request,capitalRadarResponse);
+    const jarvisResponse=await jarvisRoute(request,env,ctx);if(jarvisResponse)return shieldHtml(request,jarvisResponse);
+    const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return shieldHtml(request,portfolioResponse);
+    const mentorResponse=await mentorRoute(request,env);if(mentorResponse)return shieldHtml(request,mentorResponse);
+    const infrastructureResponse=await infrastructureRoute(request,env);if(infrastructureResponse)return shieldHtml(request,infrastructureResponse);
+    const createResponse=await createRoute(request,env);if(createResponse)return shieldHtml(request,createResponse);
+    const communityResponse=await communityRoute(request,env);if(communityResponse)return shieldHtml(request,communityResponse);
+    const evidenceResponse=await evidenceFunnelRoute(request,env);if(evidenceResponse)return shieldHtml(request,evidenceResponse);
+    const skillshieldResponse=await skillshieldRoute(request,env,ctx);if(skillshieldResponse)return shieldHtml(request,skillshieldResponse);
     const memberResponse=await memberRoute(request,env,'agi');if(memberResponse)return memberResponse;
     if(memberPage(entryURL.pathname))return secureMemberPage(await env.ASSETS.fetch(request));
     const url = entryURL;

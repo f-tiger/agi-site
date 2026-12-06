@@ -10,6 +10,7 @@ import {drainTool, drainDecision} from './mcp-drain.mjs';
 import {finderName, runnerName, compactTools, compactInstructions, compactSearch, validCompactRun, cellarResourceContents, cellarResourceListing} from './mcp-assistant.mjs';
 import {exactGermanGuide, normalize as normalizeSearch} from '../site/assets/demand-discovery.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../../tools/fleet-analytics/edge.mjs';
+import {scannerResponse, shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
 import {DISTRIBUTION_EVENTS,validDistribution,distributionGrowth} from './distribution-growth.mjs';
 import {LAUNDRY_EVENTS,LAUNDRY_SEASON_EVENTS,validLaundryEvent} from './laundry-events.mjs';
 import {BUYER_EVENTS,validBuyerEvent} from './buyer-events.mjs';
@@ -411,7 +412,7 @@ async function serveAsset(request, env, pathname, ctx) {
         request.headers.get("cf-ipcountry") || "").run().catch(() => {}));
     }
   }
-  return out;
+  return shieldHtml(request, out);
 }
 
 // First-party, cookieless event collection (own D1). Replaces the dependency on
@@ -1974,6 +1975,8 @@ const DIR_INDEXES = new Set(["/", "/en/", "/it/", "/agents/trade/"]);
 export default {
   async fetch(request, env, ctx) {
     if (isAnalyticsPath(new URL(request.url).pathname)) return analyticsResponse(request, env);
+    const scanned = scannerResponse(request);
+    if (scanned) return scanned;
     const memberResponse=await memberRoute(request,env,'eco');if(memberResponse)return memberResponse;
     if(memberPage(new URL(request.url).pathname))return secureMemberPage(await env.ASSETS.fetch(request));
     const url = new URL(request.url);

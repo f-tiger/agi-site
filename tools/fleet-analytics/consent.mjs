@@ -3,17 +3,19 @@ const {installPublicEngagement} = await import('./engagement.mjs' + new URL(impo
 // One optional Google channel for every public template; first-party callbacks remain independent.
 // The Google tag runs in an empty frame, not alongside user forms or file inputs.
 const {campaignFields} = await import('./campaign.mjs' + new URL(import.meta.url).search);
-const {affiliateAction, outboundAction, legacyEvent} = await import('./legacy.mjs' + new URL(import.meta.url).search);
+const {affiliateAction, outboundAction, bpjOutboundAction, legacyEvent} = await import('./legacy.mjs' + new URL(import.meta.url).search);
 const script = document.querySelector('script[data-ga4-id][data-ga4-host]');
 const id = script?.dataset.ga4Id, host = script?.dataset.ga4Host;
 const query = new URLSearchParams(location.search);
+const ua = String(navigator.userAgent || '').replace(/\bCubot\b/gi, '');
+const probeOrBotUa = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci|bot|crawler|spider|slurp|lighthouse|pagespeed|PhantomJS|SlimerJS|HtmlUnit|jsdom|Chrome-Lighthouse|Google-InspectionTool|PTST\/|\bprobe\b/i.test(ua);
 const excluded = !/^G-[A-Z0-9]+$/.test(id || '') || location.hostname !== host || window.top !== window.self ||
   ['ci','__ci','__probe'].some(k => query.has(k)) || query.has('qa') || query.has('__qa') || query.get('utm_source') === 'verify' || location.pathname.startsWith('/__ci') ||
-  navigator.webdriver || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+  navigator.webdriver || probeOrBotUa || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
   // Analytics Shield: the edge marked this request as a probe, automation or datacenter visit.
   !!script?.dataset.ga4Exclude;
 const key = host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';
-const {businessEvent, publicAccountEntryPath, funnelName, bridgeTarget} = await import('./business.mjs' + new URL(import.meta.url).search);
+const {businessEvent, publicAccountEntryPath, funnelName, bridgeTarget, sitereadySurface} = await import('./business.mjs' + new URL(import.meta.url).search);
 const {allowed} = await import('./registry.mjs' + new URL(import.meta.url).search);
 const copy = {
  en:['Disable analytics','Enable analytics'], zh:['关闭访问统计','开启访问统计'],
@@ -101,16 +103,36 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     }
     const target = human && bridgeTarget(a.getAttribute?.('data-matrix-bridge'), a.href);
     if (target && choice === 'granted') { accept({name:'bridge:'+target}); funnel('matrix_bridge_click', target); }
+    const rawSiteready = a.getAttribute?.('data-siteready-cta');
+    let isSitereadyHref = false;
+    try { const su = new URL(a.href); isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
+    if (human && choice === 'granted' && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
+      const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', a.href);
+      if (srSurface) { accept({name:'siteready:'+srSurface}); funnel('siteready_audit_cta_click', srSurface); }
+    }
     const selectors=[['#eb-herbst','home-herbst'],['#eb-rising','home-rising'],['[data-eb-tp]','toppick'],['[data-winter-table]','winter-table'],['[data-winter-compare]','models'],['#eb-models','models'],['#eb-ac-finder','ac-finder'],['.eb-shop-grid','grid'],['#eb-seal-fit, #eb-heater-cost, [data-tool]','tool'],['.notice-bar','notice-bar'],['.hero','hero'],['.card','card'],['article','article']];
     const placement=selectors.find(([selector])=>a.closest(selector))?.[1]||'other';
     const action=affiliateAction(a.href,placement);if(action)accept(action);
     // Human-verified outbound layer: one fixed slot, only after the trusted
     // interaction latch; headless/webdriver/probe pages never reach this point.
     if (action && human && choice === 'granted') {
-      const marked=a.closest('[data-aff-slot]')?.getAttribute?.('data-aff-slot');
-      const slot=marked||(a.closest('[data-eb-tp], .winter-picks, .eb-schnellcheck')?'hero_quickpick':a.closest('[data-winter-table], [data-winter-compare], #eb-models, table')?'comparison_table':'inline');
-      const outbound=outboundAction(a.href,slot);
-      if (outbound) { accept(outbound); funnel('affiliate_outbound_click', outbound.name.split(':')[3]); }
+      const affEvent=a.getAttribute?.('data-affiliate-event');
+      const declaredTag=a.getAttribute?.('data-store-tag');
+      const expectedTag=action.name.split(':')[2]==='de'?'getecoback-21':'ecoback0d-20';
+      if ((!affEvent || affEvent === 'affiliate_outbound_click') && (!declaredTag || declaredTag === expectedTag)) {
+        const marked=a.getAttribute?.('data-slot')||a.closest?.('[data-slot]')?.getAttribute?.('data-slot')||a.closest?.('[data-aff-slot]')?.getAttribute?.('data-aff-slot');
+        const slot=marked||(a.closest('[data-eb-tp], .winter-picks, .eb-schnellcheck')?'hero_quickpick':a.closest('[data-winter-table], [data-winter-compare], #eb-models, table')?'comparison_table':'inline');
+        const outbound=outboundAction(a.href,slot);
+        if (outbound) { accept(outbound); funnel('affiliate_outbound_click', outbound.name.split(':')[3]); }
+      }
+    } else if (!action && host === 'baipiaoji.com' && human && choice === 'granted') {
+      const affEvent=a.getAttribute?.('data-affiliate-event');
+      const isAffTool=a.getAttribute?.('data-aff')==='1'&&a.getAttribute?.('data-tool');
+      if (affEvent === 'affiliate_outbound_click' || (!affEvent && isAffTool)) {
+        const marked=a.getAttribute?.('data-slot')||a.closest?.('[data-slot]')?.getAttribute?.('data-slot')||'product_card';
+        const bpjOut=bpjOutboundAction(a.href,marked);
+        if (bpjOut) { accept(bpjOut); funnel('affiliate_outbound_click', bpjOut.name.split(':')[2]); }
+      }
     }
   },true);
   window.addEventListener('message', event => {

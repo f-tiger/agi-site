@@ -10,13 +10,13 @@ EcoBack is funded through Amazon affiliate links. We have not tested these machi
 
 ## What does a dehumidifier cost per load?
 
-The table below assumes six hours at a constant average power and **€0.30/kWh**. These are arithmetic examples. They do not establish how long your laundry takes to dry. Replace both runtime and unit price with your own values.
+The table below assumes six hours at a constant average power and **£0.30/kWh**. These are arithmetic examples. They do not establish how long your laundry takes to dry. Replace both runtime and unit price with your own values.
 
 | Machine | Power | Per hour | 6 hours (assumed run) | 3 runs a week, 4 weeks |
 | --- | --- | --- | --- | --- |
-| Example A | 200 W | 6.0 ct | €0.36 | €4.32 |
-| Example B | 300 W | 9.0 ct | €0.54 | €6.48 |
-| Example C | 500 W | 15.0 ct | €0.90 | €10.80 |
+| Example A | 200 W | 6.0p | £0.36 | £4.32 |
+| Example B | 300 W | 9.0p | £0.54 | £6.48 |
+| Example C | 500 W | 15.0p | £0.90 | £10.80 |
 
 These are neither guaranteed upper limits nor measurements. Compressor cycling, fan operation, temperature and the selected programme affect average power and runtime. Read total kWh over a complete run for a more useful comparison.
 
@@ -28,7 +28,7 @@ Match the laundry mass, spin speed and final dryness before deciding which costs
 
 ## Where do I find my electricity rate?
 
-On your own bill or in your supplier's app, as the unit rate per kWh. Together with actual kWh, it determines direct electricity cost, and it varies a lot by country and by tariff — a fixed contract, a standard variable one and a time-of-use tariff can be far apart. The €0.30 used above is a round number to make the arithmetic checkable, not a claim about what you pay. Substitute your own rate and the table still works, whatever your currency.
+On your own bill or in your supplier's app, as the unit rate per kWh. Together with actual kWh, it determines direct electricity cost, and it varies a lot by country and by tariff — a fixed contract, a standard variable one and a time-of-use tariff can be far apart. The £0.30 used above is a round number to make the arithmetic checkable, not a claim about what you pay. Substitute your own rate and the table still works, whatever your currency.
 
 ## The humidity rule that matters more than the cost
 
@@ -46,7 +46,7 @@ Indoor drying adds moisture to room air. The [Verbraucherzentrale guidance on he
 
 ## Frequently asked questions
 
-**How much does it cost to dry clothes with a dehumidifier?**Multiply the energy for the whole run in kWh by your unit price. As a fictional example, 250 W average power for eight hours uses 2 kWh and costs EUR 0.70 at EUR 0.35/kWh. Rated watts and an assumed runtime are estimates, not a measured cost per dry load.
+**How much does it cost to dry clothes with a dehumidifier?**Multiply the energy for the whole run in kWh by your unit price. As a fictional example, 250 W average power for eight hours uses 2 kWh and costs £0.70 at £0.35/kWh. Rated watts and an assumed runtime are estimates, not a measured cost per dry load.
 
 **Is a dehumidifier cheaper than a tumble dryer?**Either can cost less. Compare the same amount of equally dry laundry using whole-run kWh and the same tariff. For a dryer label showing kWh per 100 cycles, divide by 100. The label programme may differ from your actual use; a meter reading is more specific to your run.
 
@@ -72,7 +72,7 @@ Manufacturer extraction and power figures; checked on 6 November 2026
 
 The model documents associate 20 L/day with 30°C / 80% RH. That is not a promise for a basement or a laundry load. The linked Comfee documents do not verify figures at the two conditions in this table. Connection ratings or rated input must not be substituted for this missing data.
 Model boundaries: Comfee MDDF-20DEN7 here is the variant without WF. MeacoDry Arete One 20L is neither Arete Two nor One 25L. The UK model page does not verify a German retailer’s equipment, plug, availability or returns. Match voltage, rating plate and manual to the actual offer. Neither candidate replaces investigating moisture sources or suitable ventilation.
-Example calculation: 216 W × 6 h ÷ 1,000 × €0.35/kWh = €0.45. This is not a measured laundry load or a savings promise.
+Example calculation: 216 W × 6 h ÷ 1,000 × £0.35/kWh = £0.45. This is not a measured laundry load or a savings promise.
 Sources checked on 6 November 2026: [Meaco One 20L](https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier) · [Comfee MDDF-20DEN7](https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7) · [Comfee data sheet, page 2](https://www.feelcomfee.com/content/dam/comfee-aem/de/produkte/klimatisieren-heizen/mddf-20den7/comfee-MDDF-20DEN7-Datenblatt.pdf#page=2) · [Comfee operating instructions](https://www.feelcomfee.com/content/dam/comfee-aem/global/products/heating-cooling/dehumidifier-mddf-20den7/DF-Owners-Manual.pdf) · [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/heizen-und-lueften-so-gehts-richtig-10426). Manufacturer figures, not our own measurements. Guidance, not a remote diagnosis.Fictional example, not a product measurement: 250 W × 8 h ÷ 1,000 = 2 kWh; at GBP 0.35/kWh that costs GBP 0.70. A dryer using 1.5 kWh costs GBP 0.525. This assumes the same load and final dryness; room heating and ventilation heat are excluded.
 
 ## Reproducible laundry cost comparison

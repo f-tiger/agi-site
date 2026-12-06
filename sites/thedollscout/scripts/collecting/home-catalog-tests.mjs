@@ -196,7 +196,8 @@ test('model searches stay merchant-only while the two verified US exits retain e
    const a=link.attrs,url=new URL(a.href),german=lang==='de';
    assert.equal(url.protocol,'https:');assert.equal(url.hostname,german?'www.amazon.de':'www.amazon.com');
    assert.deepEqual(url.searchParams.getAll('tag'),[german?'getecoback-21':'ecoback0d-20']);
-   for(const rel of ['sponsored','nofollow','noopener'])assert.ok(a.rel.split(/\s+/).includes(rel));
+   if(german){for(const rel of ['sponsored','nofollow','noopener'])assert.ok(a.rel.split(/\s+/).includes(rel));}
+   else{assert.equal(a.rel,'sponsored noopener');assert.equal(a['data-affiliate-event'],'affiliate_outbound_click');assert.equal(a['data-store-tag'],'ecoback0d-20');assert.equal(a['data-slot'],'catalog_card');}
    const payload=shoppingLinkPayload({p,href:a.href,item:a['data-shopping-item'],placement:a['data-shopping-placement'],affiliate:true,official:false});
    assert.ok(payload,a.href);
    if(a['data-shopping-item']){

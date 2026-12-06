@@ -245,7 +245,8 @@ test('category Amazon exits retain market, exact-model provenance and sanitized 
   const link=exits[0],a=link.attrs,url=new URL(a.href),german=page.lang==='de';
   assert.equal(url.hostname,german?'www.amazon.de':'www.amazon.com');assert.equal(url.protocol,'https:');
   assert.deepEqual(url.searchParams.getAll('tag'),[german?'getecoback-21':'ecoback0d-20']);
-  for(const rel of ['sponsored','nofollow','noopener'])assert.ok(a.rel.split(/\s+/).includes(rel));
+  if(german){for(const rel of ['sponsored','nofollow','noopener'])assert.ok(a.rel.split(/\s+/).includes(rel));}
+  else{assert.equal(a.rel,'sponsored noopener');assert.equal(a['data-affiliate-event'],'affiliate_outbound_click');assert.equal(a['data-store-tag'],'ecoback0d-20');assert.equal(a['data-slot'],'catalog_card');}
   const payload=shoppingLinkPayload({p:path,href:a.href,item:a['data-shopping-item'],placement:a['data-shopping-placement'],affiliate:true,official:false});
   assert.ok(payload,path+' must have a measurable affiliate action');assert.equal(payload.e,'affiliate_click');assert.equal(payload.p,path);
   if(a['data-shopping-item']){

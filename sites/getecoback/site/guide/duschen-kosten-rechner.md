@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/duschen-kosten-rechner.html
 
-[Mindestdurchfluss vor dem Kauf prüfen](https://getecoback.com/guide/duschen-kosten-rechner.html#durchlauferhitzer-mindestdurchfluss)
-
 ## Mit eigenen Werten rechnen
 Alle Vorgaben sind frei gewählte Beispiele, keine aktuellen Tarife, Produktmessungen oder Sparversprechen. Für Deutschland und Österreich EUR, für die Schweiz CHF wählen. Alle Geldbeträge müssen dieselbe Währung verwenden; keine Wechselkursumrechnung.
 
@@ -14,6 +12,14 @@ Eigene Berechnungen benötigen JavaScript. Rechenweg und Beispiel stehen darunte
 
 ## Rechenweg und Beispiel
 12 Liter/Minute × 8 Minuten = 96 Liter. Bei 10 °C Kaltwasser und 38 °C Duschwasser: 96 × 28 × 0,001163 = 3,126144 kWh Wärme. Mit Faktor 1, 0,35 €/kWh und 5 €/m³ Wasser kostet das rund 1,57 € pro Dusche. 8 Liter/Minute ergeben unter gleichen Annahmen rund 1,05 €.
+
+## Passt ein Handbrausenhalter an meine Wand und welche Durchflussangabe gilt?
+
+Miss den Kontaktbereich an der gewünschten Stelle, prüfe den Sitz der vorhandenen Handbrause getrennt und halte die erreichbare Bedienhöhe fest. IKEA Deutschland nennt für den TISKEN Handduschenhalter 504.003.07 glatte Oberflächen wie Glas, Spiegel und Fliesen. Der Badezimmerleitfaden in der Ausgabe 06/2026 verlangt, dass Saugnäpfe nicht auf Fugen sitzen. Der Wandkontakt sagt noch nichts über den Sitz der vorhandenen Handbrause oder die Langzeithaftung aus.
+
+Die deutsche hansgrohe-Tabelle zur Pulsify S Handbrause 24121000 nennt für PowderRain maximal 5,7 l/min bei 3 bar. Die EcoSmart+-Information nennt bis zu 6 l/min. Für die Kopfbrause 24151000 weist die technische Tabelle bei 3 bar 7,8 l/min für PowderRain und 7,1 l/min für Intense PowderRain aus. Halte Artikelnummer, Brausenart, Strahlart, Prüfdruck und Messquelle fest. Diese Angaben helfen bei der Auswahl. Deinen tatsächlichen Durchfluss kannst du am vorhandenen Gerät beobachten.
+
+Herstellerquellen Deutschland, gelesen am 20.11.2026. [IKEA TISKEN 504.003.07](https://www.ikea.com/de/de/p/tisken-handduschenhalter-mit-saugnapf-weiss-50400307/) · [IKEA Badezimmerleitfaden 06/2026](https://www.ikea.com/de/de/files/pdf/35/49/35494be2/bf_installation_guide_badezimmer_06-2026_online.pdf) · [hansgrohe 24121000 technische Daten](https://www.hansgrohe.de/articledetail-pulsify-s-handbrause-105-1jet-ecosmart-24121000) · [hansgrohe 24151000 technische Daten](https://www.hansgrohe.de/articledetail-pulsify-s-kopfbrause-260-2jet-ecosmart-mit-wandanschluss-24151000).
 
 ## Den Durchfluss im eigenen Bad messen
 Fange Wasser bei deiner üblichen Einstellung in einem geeigneten Behälter auf und miss die Zeit. Liter ÷ Sekunden × 60 ergeben Liter pro Minute. Achte auf sicheren Stand und Verbrühungsschutz. Eine Messung bei voll aufgedrehtem Kaltwasser beschreibt nicht zwingend den üblichen Duschbetrieb.
@@ -47,14 +53,6 @@ Die folgenden Quellen wurden am 4. Oktober 2026 geprüft. Rechenbeispiele sind e
 
 - [co2online: Sparduschkopf und Durchlauferhitzer](https://www.co2online.de/energie-sparen/wasser-sparen/wasserspartipps/sparduschkopf/)
 - [Verbraucherzentrale: Warmwasser und Hygiene](https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/kosten-fuer-warmwasser-senken-das-koennen-sie-als-hausbesitzer-tun-17755)
-
-## Passt ein Handbrausenhalter an meine Wand und welche Durchflussangabe gilt?
-
-Miss den Kontaktbereich an der gewünschten Stelle, prüfe den Sitz der vorhandenen Handbrause getrennt und halte die erreichbare Bedienhöhe fest. IKEA Deutschland nennt für den TISKEN Handduschenhalter 504.003.07 glatte Oberflächen wie Glas, Spiegel und Fliesen. Der Badezimmerleitfaden in der Ausgabe 06/2026 verlangt, dass Saugnäpfe nicht auf Fugen sitzen. Der Wandkontakt sagt noch nichts über den Sitz der vorhandenen Handbrause oder die Langzeithaftung aus.
-
-Die deutsche hansgrohe-Tabelle zur Pulsify S Handbrause 24121000 nennt für PowderRain maximal 5,7 l/min bei 3 bar. Die EcoSmart+-Information nennt bis zu 6 l/min. Für die Kopfbrause 24151000 weist die technische Tabelle bei 3 bar 7,8 l/min für PowderRain und 7,1 l/min für Intense PowderRain aus. Halte Artikelnummer, Brausenart, Strahlart, Prüfdruck und Messquelle fest. Diese Angaben helfen bei der Auswahl. Deinen tatsächlichen Durchfluss kannst du am vorhandenen Gerät beobachten.
-
-Herstellerquellen Deutschland, gelesen am 20.11.2026. [IKEA TISKEN 504.003.07](https://www.ikea.com/de/de/p/tisken-handduschenhalter-mit-saugnapf-weiss-50400307/) · [IKEA Badezimmerleitfaden 06/2026](https://www.ikea.com/de/de/files/pdf/35/49/35494be2/bf_installation_guide_badezimmer_06-2026_online.pdf) · [hansgrohe 24121000 technische Daten](https://www.hansgrohe.de/articledetail-pulsify-s-handbrause-105-1jet-ecosmart-24121000) · [hansgrohe 24151000 technische Daten](https://www.hansgrohe.de/articledetail-pulsify-s-kopfbrause-260-2jet-ecosmart-mit-wandanschluss-24151000).
 
 ## Weniger kaufen, besser vergleichen
 Vergleiche Energielabel, Geschirrspülen und Duschköpfe. Beispiel öffnen, Land und Entscheidung wählen. Ohne Konto oder persönliche Angaben.

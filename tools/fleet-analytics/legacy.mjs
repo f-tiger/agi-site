@@ -23,24 +23,40 @@ export function affiliateAction(href,placement='other') {
 // Human-verified outbound layer (owner instruction, 2026-12-04). One fixed slot
 // per surface and the store tag implied by the validated market; never the
 // product, query string or page text. A click is intent, never a sale.
-export const OUTBOUND_SLOTS = Object.freeze(['hero_quickpick','comparison_table','bounty','inline']);
+export const OUTBOUND_SLOTS = Object.freeze(['hero_quickpick','comparison_table','product_card','catalog_card','guide_exit','accessory_callout','bounty','inline']);
 export const STORE_TAGS = Object.freeze({de:'getecoback-21',us:'ecoback0d-20'});
 const OUTBOUND_HOSTS = ['getecoback.com','thedollscout.com'];
+export function outboundDestinationType(href) {
+ let url;try{url=new URL(href);}catch{return null;}
+ return /^\/(?:[^/]+\/)?dp\/[A-Z0-9]{10}(?:\/|$)/i.test(url.pathname)?'dp':'search';
+}
 export function outboundAction(href,slot='inline') {
  const base=affiliateAction(href);
  if(!base)return null;
  const market=base.name.split(':')[2];
- return {name:'outbound:amazon:'+market+':'+(OUTBOUND_SLOTS.includes(slot)?slot:'inline')};
+ const dest=outboundDestinationType(href)||'search';
+ return {name:'outbound:amazon:'+market+':'+(OUTBOUND_SLOTS.includes(slot)?slot:'inline')+':'+dest};
+}
+export function bpjOutboundAction(href,slot='inline') {
+ let url;try{url=new URL(href);}catch{return null;}
+ const host=url.hostname.replace(/^www\./,'');
+ if(url.protocol!=='https:' || url.username || url.password || host==='baipiaoji.com' || host.endsWith('.baipiaoji.com') || host==='siteready.agiscorecard.com')return null;
+ return {name:'outbound:bpj:'+(OUTBOUND_SLOTS.includes(slot)?slot:'inline')};
 }
 export function outboundSlug(pathname) {
  return String(pathname||'').replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/[^a-z0-9/_-]/gi,'').slice(0,90)||'homepage';
 }
 export function outboundEvent(host,pathname,detail) {
- if(!OUTBOUND_HOSTS.includes(host))return null;
  if(!detail || Object.keys(detail).some(k=>k!=='name'))return null;
- const match=/^outbound:amazon:(de|us):([a-z_]+)$/.exec(detail.name||'');
+ if(host==='baipiaoji.com') {
+  const bpjMatch=/^outbound:bpj:([a-z_]+)$/.exec(detail.name||'');
+  if(!bpjMatch || !OUTBOUND_SLOTS.includes(bpjMatch[1]))return null;
+  return {name:'affiliate_outbound_click',merchant:'partner',site:'baipiaoji.com',slug:outboundSlug(pathname),slot:bpjMatch[1],destination_type:'outbound',human_verified:'yes',repeat:true};
+ }
+ if(!OUTBOUND_HOSTS.includes(host))return null;
+ const match=/^outbound:amazon:(de|us):([a-z_]+)(?::(dp|search))?$/.exec(detail.name||'');
  if(!match || !OUTBOUND_SLOTS.includes(match[2]))return null;
- return {name:'affiliate_outbound_click',merchant:'amazon',market:match[1],store_tag:STORE_TAGS[match[1]],site:host,slug:outboundSlug(pathname),slot:match[2],human_verified:'yes',repeat:true};
+ return {name:'affiliate_outbound_click',merchant:'amazon',market:match[1],store_tag:STORE_TAGS[match[1]],site:host,slug:outboundSlug(pathname),slot:match[2],destination_type:match[3]||'search',human_verified:'yes',repeat:true};
 }
 export function affiliateEvent(host,detail) {
  if(!['agiscorecard.com','getecoback.com','thedollscout.com','source.agiscorecard.com'].includes(host))return null;

@@ -72,7 +72,14 @@ test('All 18 rendered canonical entry points distinguish type searches from veri
       assert.equal(url.protocol, 'https:'); assert.equal(url.hostname, german ? 'www.amazon.de' : 'www.amazon.com', path);
       assert.deepEqual(url.searchParams.getAll('tag'), [german ? 'getecoback-21' : 'ecoback0d-20']);
       assert.equal(url.username + url.password + url.port, '');
-      for (const rel of ['sponsored', 'nofollow', 'noopener']) assert.ok(link.attrs.rel.split(/\s+/).includes(rel));
+      if (german) {
+        for (const rel of ['sponsored', 'nofollow', 'noopener']) assert.ok(link.attrs.rel.split(/\s+/).includes(rel));
+      } else {
+        assert.equal(link.attrs.rel, 'sponsored noopener');
+        assert.equal(link.attrs['data-affiliate-event'], 'affiliate_outbound_click');
+        assert.equal(link.attrs['data-store-tag'], 'ecoback0d-20');
+        assert.ok(['product_card', 'guide_exit'].includes(link.attrs['data-slot']));
+      }
       if (item) {
         assert.equal(german, false, 'No unverified German exact product exit');
         assert.ok(['niubee-risers', 'rub-4l'].includes(item)); observedExact.add(item);

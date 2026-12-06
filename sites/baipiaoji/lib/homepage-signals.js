@@ -1,7 +1,7 @@
 import {EVENT_ROWS} from './hits-schema.js';
 
 export const HOME_TRACKING_START = '2026-09-22';
-export const HOME_BLOCKS = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','nav','footer','header','other'];
+export const HOME_BLOCKS = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','siteready','nav','footer','header','other'];
 // Only public, fixed destination labels leave the read API. Unknown URLs, query
 // strings, fragments, search terms and external hostnames are never returned.
 export const HOME_DESTINATIONS = {
@@ -17,7 +17,8 @@ export const HOME_DESTINATIONS = {
   '/workbench':'workbench','/workbench/creatorops':'creatorops',
   '/workbench/launchdesk':'launchdesk','/workbench/quotawatch-pro':'quotawatch',
   '/plans':'work-plans','/money':'business-workflows','/earn':'workflow-packs',
-  '/coding-quota-board':'coding-quota','/tokenizer':'tokenizer',
+  '/coding-quota-board':'coding-quota','/coding-access':'coding-access','/dev-buying':'dev-buying','/chat-limits-board':'chat-limits',
+  '/ext/siteready.agiscorecard.com':'siteready-audit','/tokenizer':'tokenizer',
   '/llm-api-calculator':'api-calculator','/subscription-audit':'subscription-audit',
   '/stack-builder':'stack-builder','/upgrade':'paid-tiers','/vs':'comparisons',
   '/manju':'manju','/ai-video':'ai-video','/studio/trade-tools':'trade-workbench','/studio/trade':'trade-leads',

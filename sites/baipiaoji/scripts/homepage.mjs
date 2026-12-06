@@ -37,15 +37,17 @@ export function homepageModel(lang, base, categories, guidance, countOf, agentCo
     categories: categoryOrder.map(id => categoryLinks.find(category => category.id === id)).filter(Boolean),
     moreCategories: categoryLinks.filter(category => !categoryOrder.includes(category.id))
       .map(({id, name, href}) => ({id, name, href})),
-    toolsTitle: t('用 BPJ 工具直接做事', 'Get work done with BPJ tools'),
+    toolsTitle: t('用 BPJ 工具与额度工具直接做事', 'Developer quota & practical BPJ tools'),
     toolbox: {href: base + '/studio/', name: t('全部自研工具', 'All BPJ tools')},
     videoStudio: {href: base + '/video/', name: t('视频工作室', 'Video studio')},
-    clientQuote: {href: base + '/studio/quote-builder?source=home', name: t('制作客户报价', 'Build a client quote')},
+    codingQuota: {href: base + '/coding-quota-board', name: t('编程额度实测对比', 'Coding quota comparisons')},
     tools: links([
       ['/studio/pdf-tools', t('PDF 工具', 'PDF tools'), t('合并、拆分和重排页面', 'Merge, split, and reorder pages'), 'PDF'],
+      ['/coding-access/', t('AI 编程订阅与免费额度对比', 'AI coding subscriptions & free tiers'), t('实测对比 Codex、Claude Code 官方订阅、中转与免费上限', 'Compare verified Codex & Claude Code subscriptions, relays, and free caps'), '</>'],
+      ['/llm-api-calculator', t('API 免费层与防爆表路由选型', 'API free tiers & budget-guard routing'), t('对比主流模型 API 免费层、单价与月度防超支预算', 'Compare LLM API free tiers, token rates, and monthly spend-cap routing'), 'API'],
+      ['/subscription-audit', t('AI 编程与订阅账单核查', 'AI coding & subscription audit'), t('排查重复付费席位与闲置额度，算清升级回本线', 'Audit overlapping seats and unused quotas before paying for another tier'), '¥/$'],
       ['/studio/product-images', t('商品图片', 'Product images'), t('批量调整尺寸与导出', 'Resize and export images in batches'), 'IMG'],
       ['/studio/video-variants', t('视频变体', 'Video variants'), t('用现有素材生成多版本视频', 'Create video variants from your assets'), '▶'],
-      ['/work-plan', t('AI 工作规划', 'AI work planner'), t('按岗位与工作量选工具', 'Match tools to your role and workload'), 'AI'],
     ]),
     discoverTitle: t('更多目录与工作台', 'Specialized directories and workspaces'),
     discover: [
@@ -56,9 +58,17 @@ export function homepageModel(lang, base, categories, guidance, countOf, agentCo
         ['/github-tools/', t('GitHub 项目', 'GitHub projects'), t('按任务找开源项目和上手指南。', 'Find open-source projects and setup guides by task.'), '', 'github-tools', 'github-tools'],
         ['/agents/', t('Agent 与 MCP', 'Agents and MCP'), t(`查 ${agentCount} 条智能体与 MCP 服务记录。`, `Explore ${agentCount} agent and MCP records.`), '', 'agents', 'agents'],
         ['/studio/ai/', t('AI 工作工具', 'AI workflow tools'), t('处理数据、文档和业务任务。', 'Work with data, documents, and business workflows.'), '', 'ai-tools', 'ai-tools'],
-        ['/studio/trade-tools/', t('外贸工作台', 'Export workbench'), t('核报价、核单证、算结汇。', 'Review quotes and documents, and estimate currency proceeds.')],
+        ['/dev-buying/', t('AI 代码审查与防爆表预算', 'AI code review & budget routing'), t('已有编程助手还要再买吗？核对免费层与月预算上限。', 'Already have a coding assistant? Check free tiers and cap monthly spend.'), '', 'ai-tools', 'dev-buying'],
         ['/ai-solo/', t('AI Solo 商业案例', 'AI Solo business cases'), t('查看创业案例与可复用的工作流。', 'Explore business cases and reusable workflows.'), '', 'ai-solo', 'ai-solo'],
       ]),
+      {
+        href: 'https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=homepage_discover&utm_campaign=maker_funnel',
+        name: t('SiteReady AI 独立站合规与 AI 搜索预检', 'SiteReady AI: Accessibility & AI Search Audit'),
+        description: t('免费秒级检测独立站 DOM 无障碍合规（EAA/WCAG）与 llms.txt AI 搜索可发现性。', 'Free instant DOM accessibility (EAA/WCAG) & llms.txt AI search discoverability scan.'),
+        block: 'siteready',
+        id: 'siteready-ai',
+        sitereadyCta: 'bpj_discover',
+      },
     ],
     methodTitle: t('免费额度是怎样核实的？', 'How does BPJ verify free-tier limits?'),
     method: t('额度记录来自厂商的定价页、文档或条款，每条附核实日期。上限未公开时会标明。有些目录条目仍待核实；链接巡检只确认链接可访问。',
@@ -127,10 +137,10 @@ export function renderHomepage({model, featured = [], esc, search, limitCheck, a
   <section class="home-section" id="studio" data-home-block="featured-tools" aria-labelledby="home-studio-title">
     <div class="home-section-heading">
       <div><h2 id="home-studio-title">${esc(model.toolsTitle)}</h2>
-      <p>${t('PDF 和商品图片工具在浏览器本机处理文件。', 'PDF and product image tools process your files locally in the browser.')}</p></div>
+      <p>${t('编程额度与 API 预算对标官方来源，PDF 和图片工具在浏览器本机处理。', 'Coding allowances and API budgets cite official sources; PDF and image tools run locally in your browser.')}</p></div>
       <nav class="home-section-actions" aria-label="${t('浏览自研工作台', 'Browse BPJ workspaces')}">
+        <a href="${url(model.codingQuota.href)}">${esc(model.codingQuota.name)}</a>
         <a data-video-nav href="${url(model.videoStudio.href)}">${esc(model.videoStudio.name)}</a>
-        <a href="${url(model.clientQuote.href)}">${esc(model.clientQuote.name)}</a>
         <a class="bpj-home-toolbox" href="${url(model.toolbox.href)}">${esc(model.toolbox.name)}</a>
       </nav>
     </div>
@@ -146,8 +156,8 @@ export function renderHomepage({model, featured = [], esc, search, limitCheck, a
       <div><h2 id="home-explore-title">${esc(model.discoverTitle)}</h2></div>
       <a href="${canonical}discover/">${t('全部功能', 'Explore all features')}</a>
     </div>
-    <div class="home-explore-grid">${model.discover.map(({href, name, description, block, id}) => `
-      <a class="home-explore-link" href="${url(href)}"${id ? ` id="${esc(id)}"` : ''}${block ? ` data-home-block="${esc(block)}"` : ''}>
+    <div class="home-explore-grid">${model.discover.map(({href, name, description, block, id, sitereadyCta}) => `
+      <a class="home-explore-link" href="${url(href)}"${id ? ` id="${esc(id)}"` : ''}${block ? ` data-home-block="${esc(block)}"` : ''}${sitereadyCta ? ` data-siteready-cta="${esc(sitereadyCta)}" target="_blank" rel="noopener"` : ''}>
         <strong>${esc(name)}</strong><p>${esc(description)}</p>${arrow}
       </a>`).join('')}
     </div>
@@ -172,7 +182,7 @@ export function homepageMarkdown(model) {
     '', `${label('HTML 正典', 'Canonical HTML')}: ${model.canonical}`,
     '', `## ${model.evidenceTitle}`, '', model.evidenceIntro, '', ...list(model.evidence),
     '', `## ${model.categoriesTitle}`, '', ...list([...model.categories, ...model.moreCategories]),
-    '', `## ${model.toolsTitle}`, '', ...list(model.tools), ...list([model.videoStudio, model.clientQuote, model.toolbox]),
+    '', `## ${model.toolsTitle}`, '', ...list(model.tools), ...list([model.codingQuota, model.videoStudio, model.toolbox]),
     '', `## ${model.discoverTitle}`, '', ...list(model.discover),
     '', `## ${model.methodTitle}`, '', model.method, '', ...list(model.sources),
     '',

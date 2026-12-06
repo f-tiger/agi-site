@@ -26,6 +26,9 @@ VERIFIED_QUERIES = {
     "B07NC5CP6F": ("pac n90 eco silent", "de longhi pac n90 eco silent", "delonghi pac n90 eco silent"),
     "B08VWSP8FW": ("kraftwerk smart 12k", "klarstein kraftwerk smart 12k"),
     "B0F3XL6LK6": ("pac ap98", "pinguino gentlejet pac ap98", "de longhi pinguino gentlejet pac ap98"),
+    "B0D2Q8DF1M": ("meacodry arete two 12l", "meaco arete two 12l"),
+    "B09477NMMJ": ("meacodry arete one 25l", "meaco arete one 25l", "meacodry arete one 25l luftentfeuchter"),
+    "B08T9HDMCZ": ("trotec ttk 53 e", "trotec ttk 53 e luftentfeuchter"),
 }
 ASIN_BY_QUERY = {query: asin for asin, queries in VERIFIED_QUERIES.items() for query in queries}
 

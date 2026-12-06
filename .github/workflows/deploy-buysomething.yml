@@ -8,8 +8,6 @@ on:
   push:
     branches: [main]
     paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', 'tools/fleet/mcp-liveness-optout*', '.github/scripts/deploy-main-guard*', "sites/buysomething/**", ".github/workflows/deploy-buysomething.yml"]
-  schedule:
-    - cron: "20 5 * * *"
   workflow_dispatch:
     inputs:
       skip_trends:

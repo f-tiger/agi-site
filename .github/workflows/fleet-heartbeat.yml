@@ -51,37 +51,37 @@ jobs:
           # 重发只挂在带 workflow 的那一行,否则一次 run 会把同一条 workflow 派发多次)。
           # The last four were deployed (push-only, no schedule) but in no fleet
           # instrument until 2026-09-23: a stall or an outage there alerted nobody.
-          SITES='agiscorecard|https://agiscorecard.com/|deploy-agiscorecard.yml
-          baipiaoji|https://baipiaoji.com/|deploy-baipiaoji.yml
-          getecoback|https://getecoback.com/|deploy-getecoback.yml
-          thedollscout|https://thedollscout.com/|deploy-thedollscout.yml
-          goldrush|https://goldrush.agiscorecard.com/?ci=1|deploy-goldrush.yml
-          gridlings|https://play.agiscorecard.com/|deploy-gridlings.yml
-          buysomething|https://source.agiscorecard.com/|deploy-buysomething.yml
-          gamesledger|https://games.agiscorecard.com/|deploy-gamesledger.yml
-          after35|https://35.agiscorecard.com/?ci=1|deploy-after35.yml
-          learn|https://learn.agiscorecard.com/?ci=1|deploy-learn.yml
-          fanzha|https://fanzha.agiscorecard.com/?ci=1|deploy-fanzha.yml
-          firstjob|https://firstjob.agiscorecard.com/?ci=1|deploy-firstjob.yml
-          codeword|https://codeword.agiscorecard.com/?ci=1|deploy-codeword.yml
-          powerbill|https://powerbill.agiscorecard.com/?ci=1|deploy-powerbill.yml
-          localebatch|https://localebatch.agiscorecard.com/?ci=1|deploy-localebatch.yml
-          agent-delivery-lab|https://verify.agiscorecard.com/?ci=1|deploy-agent-delivery-lab.yml
-          venture-lab|https://rfqdesk.agiscorecard.com/?ci=1|deploy-venture-lab.yml
-          web3-studio|https://web3.agiscorecard.com/?ci=1|deploy-web3-studio.yml
-          venture-lab/modelmeter|https://modelmeter.agiscorecard.com/?ci=1|
-          venture-lab/querysprint|https://querysprint.agiscorecard.com/?ci=1|
-          venture-lab/filinglens|https://filinglens.agiscorecard.com/?ci=1|
-          web3-studio/reconcile|https://reconcile.agiscorecard.com/?ci=1|
-          web3-studio/evidence|https://evidence.agiscorecard.com/?ci=1|
-          web3-studio/route|https://route.agiscorecard.com/?ci=1|
-          web3-studio/protocol|https://protocol.agiscorecard.com/?ci=1|
-          web3-studio/permit|https://permit.agiscorecard.com/?ci=1|
-          web3-studio/compute|https://compute.agiscorecard.com/?ci=1|
-          web3-studio/incentives|https://incentives.agiscorecard.com/?ci=1|
-          web3-studio/proof|https://proof.agiscorecard.com/?ci=1|
-          web3-studio/calls|https://calls.agiscorecard.com/?ci=1|
-          web3-studio/disclosures|https://disclosures.agiscorecard.com/?ci=1|'
+          SITES='agiscorecard|https://agiscorecard.com/?__probe=1|deploy-agiscorecard.yml
+          baipiaoji|https://baipiaoji.com/?__probe=1|deploy-baipiaoji.yml
+          getecoback|https://getecoback.com/?__probe=1|deploy-getecoback.yml
+          thedollscout|https://thedollscout.com/?__probe=1|deploy-thedollscout.yml
+          goldrush|https://goldrush.agiscorecard.com/?ci=1&__probe=1|
+          gridlings|https://play.agiscorecard.com/?ci=1&__probe=1|
+          buysomething|https://source.agiscorecard.com/?ci=1&__probe=1|
+          gamesledger|https://games.agiscorecard.com/?ci=1&__probe=1|
+          after35|https://35.agiscorecard.com/?ci=1&__probe=1|
+          learn|https://learn.agiscorecard.com/?ci=1&__probe=1|
+          fanzha|https://fanzha.agiscorecard.com/?ci=1&__probe=1|
+          firstjob|https://firstjob.agiscorecard.com/?ci=1&__probe=1|
+          codeword|https://codeword.agiscorecard.com/?ci=1&__probe=1|
+          powerbill|https://powerbill.agiscorecard.com/?ci=1&__probe=1|
+          localebatch|https://localebatch.agiscorecard.com/?ci=1&__probe=1|
+          agent-delivery-lab|https://verify.agiscorecard.com/?ci=1&__probe=1|
+          venture-lab|https://rfqdesk.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio|https://web3.agiscorecard.com/?ci=1&__probe=1|
+          venture-lab/modelmeter|https://modelmeter.agiscorecard.com/?ci=1&__probe=1|
+          venture-lab/querysprint|https://querysprint.agiscorecard.com/?ci=1&__probe=1|
+          venture-lab/filinglens|https://filinglens.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/reconcile|https://reconcile.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/evidence|https://evidence.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/route|https://route.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/protocol|https://protocol.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/permit|https://permit.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/compute|https://compute.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/incentives|https://incentives.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/proof|https://proof.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/calls|https://calls.agiscorecard.com/?ci=1&__probe=1|
+          web3-studio/disclosures|https://disclosures.agiscorecard.com/?ci=1&__probe=1|'
 
           NOW=$(date -u +%s)
           BAD=0
@@ -94,9 +94,10 @@ jobs:
             name=$(echo "$name" | xargs); url=$(echo "$url" | xargs); wf=$(echo "$wf" | xargs)
             [ -z "$name" ] && continue
 
-            # ① 探活:3 次重试,只认最终 200(重定向跟随)。
+            # ① 探活:3 次重试,只认最终 200(重定向跟随)。统一携带防自刷探针头。
             code=$(curl -sS -o /dev/null -w '%{http_code}' -L --retry 3 --retry-delay 3 \
-                     --max-time 25 -A 'agi-site-fleet-heartbeat' "$url" || echo 000)
+                     --max-time 25 -A 'FleetAnalyticsProbe/1.0 (agi-site-fleet-heartbeat)' \
+                     -H 'X-Agi-Probe: 1' -H 'X-Probe: 1' -H 'DNT: 1' -H 'Sec-GPC: 1' "$url" || echo 000)
 
             # ② 最近一次成功部署的年龄。
             #

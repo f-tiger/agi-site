@@ -33,6 +33,7 @@ La potenza massima dell’alimentatore è il consumo?Non necessariamente. Usa la
 Le fonti tecniche seguenti sono in tedesco, verificate per la guida originale il 4 ottobre 2026. L’adattamento non stabilisce norme locali su affitto, installazione o tariffe. Rispetta i requisiti locali e le istruzioni del tuo impianto.
 
 - [Verbraucherzentrale: LED-Lichterketten (DE)](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/energiesparende-lichterketten-leds-sind-die-beste-wahl-10902)
+- [Vonovia Energie: Stromverbrauch mehrerer Weihnachtslichter berechnen (DE)](https://www.energie.vonovia.de/weihnachtsbeleuchtung/)
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json

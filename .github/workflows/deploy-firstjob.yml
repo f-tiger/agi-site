@@ -9,8 +9,6 @@ on:
     branches: [main]
     paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', '.github/scripts/deploy-main-guard*', "sites/firstjob/**", ".github/workflows/deploy-firstjob.yml"]
   workflow_dispatch: {}
-  schedule:
-    - cron: "35 8 * * *"
 
 concurrency:
   group: deploy-firstjob
