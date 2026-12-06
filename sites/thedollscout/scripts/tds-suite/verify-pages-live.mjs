@@ -30,24 +30,17 @@ async function canonicalPage(url, noindex = false) {
   assert.equal(noindexTag, noindex, 'Unexpected indexing directive on ' + url);
 }
 
-const [descriptor, discovery, manifest, wellKnown] = await Promise.all([
-  fetchChecked(origin + '/mcp/home-tools/server.json').then(response => response.json()),
-  fetchChecked(origin + '/api/home-mcp').then(response => response.json()),
+const [homeOptOut, manifest, wellKnown] = await Promise.all([
+  fetch(origin + '/api/home-mcp', { headers, redirect: 'error', signal: AbortSignal.timeout(20_000) }),
   fetchChecked(origin + manifestPath).then(response => response.json()),
   fetchChecked(origin + '/.well-known/mcp.json').then(response => response.json()),
 ]);
-assert.equal(descriptor.name, TDS_HOME_REGISTRY_NAME);
-assert.equal(descriptor.version, TDS_HOME_SERVER.version);
-assert.deepEqual(descriptor.remotes, [{ type: 'streamable-http', url: origin + '/api/home-mcp' }]);
-assert.equal(discovery.toolCount, TDS_HOME_TOOL_COUNT);
-assert.deepEqual(discovery.server, TDS_HOME_SERVER);
+assert.equal(homeOptOut.status, 410);
+assert.equal(homeOptOut.headers.get('x-robots-tag'), 'noindex, nofollow');
+assert.equal((await homeOptOut.json()).status, 'mcp_opt_out');
 assert.equal(manifest.count, TDS_HOME_TOOL_COUNT);
 assert.equal(wellKnown.endpoint, origin + '/mcp');
-const entry = wellKnown.additionalServers.find(item => item.registryName === descriptor.name);
-assert.equal(entry.endpoint, descriptor.remotes[0].url);
-assert.equal(entry.version, descriptor.version);
-assert.equal(entry.toolCount, manifest.count);
-assert.equal(entry.catalog, discovery.catalog);
+assert.equal(wellKnown.additionalServers, undefined);
 const indexable = [...new Set(regional ? manifest.regionalIndexable : manifest.indexable)];
 const regionalExisting = new Set(['/', '/de/shop/categories/smart-home', '/uk/indoor-laundry']);
 if (regional) {

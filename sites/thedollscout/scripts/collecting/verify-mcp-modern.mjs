@@ -60,5 +60,5 @@ export async function verifyMcpGrowth(base) {
   assert.equal(report.unit, 'anonymous_successful_tool_calls');
   const today = new Date().toISOString().slice(0, 10);
   assert.equal(report.window.end_exclusive, today);
-  for (const path of ['/mcp', '/api/home-mcp']) assert.ok(Number.isSafeInteger(report.endpoints[path].successful_calls));
+  assert.ok(Number.isSafeInteger(report.endpoints['/mcp'].successful_calls));
 }
