@@ -62,9 +62,10 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
   const a={href,getAttribute:n=>n==='data-matrix-bridge'?target:null,matches:()=>false,closest:()=>null};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
- const outboundClick=({href='https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21',slot='',within='',trusted=true}={})=>{
+ const outboundClick=({href='https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21',slot='',dataSlot='',storeTag='',affEvent='',within='',trusted=true}={})=>{
   const zones={hero:'[data-eb-tp], .winter-picks, .eb-schnellcheck',table:'[data-winter-table], [data-winter-compare], #eb-models, table'};
-  const a={href,getAttribute:()=>null,matches:()=>false,closest:s=>s==='[data-aff-slot]'?(slot?{getAttribute:n=>n==='data-aff-slot'?slot:null}:null):(zones[within]===s?{}:null)};
+  const attrs={'data-slot':dataSlot||null,'data-store-tag':storeTag||null,'data-affiliate-event':affEvent||null};
+  const a={href,getAttribute:n=>attrs[n]??null,matches:()=>false,closest:s=>s==='[data-slot]'?(dataSlot?{getAttribute:n=>n==='data-slot'?dataSlot:null}:null):s==='[data-aff-slot]'?(slot?{getAttribute:n=>n==='data-aff-slot'?slot:null}:null):(zones[within]===s?{}:null)};
   for(const f of clicks)f({isTrusted:trusted,target:{closest:()=>a}});
  };
  const interact=(trusted=true)=>emit('pointerdown',{isTrusted:trusted});
@@ -158,20 +159,28 @@ test('Outbound affiliate clicks are human-verified, slot-bound and never mix sto
  f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'No outbound event before a trusted interaction');
  f.interact(false);f.outboundClick({slot:'hero_quickpick'});assert.deepEqual(out(),[],'Synthetic interactions never latch');
  f.interact();
- f.outboundClick({slot:'hero_quickpick'});f.outboundClick({within:'hero'});f.outboundClick({within:'table'});
- f.outboundClick({slot:'bounty',href:'https://www.amazon.de/prime?tag=getecoback-21'});f.outboundClick();f.outboundClick({slot:'evil_slot'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'getecoback-21',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({within:'hero'});f.outboundClick({within:'table'});
+ f.outboundClick({slot:'bounty',href:'https://www.amazon.de/prime?tag=getecoback-21'});
+ f.outboundClick({href:'https://www.amazon.de/s?k=Bosch+Dry+4000&tag=getecoback-21',dataSlot:'catalog_card',storeTag:'getecoback-21',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({slot:'evil_slot'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'ecoback0d-20',affEvent:'affiliate_outbound_click'});
+ f.outboundClick({dataSlot:'product_card',storeTag:'getecoback-21',affEvent:'evil_event'});
  f.outboundClick({href:'https://www.amazon.com/dp/B000KN4DQ4?tag=getecoback-21'});f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M?tag=ecoback0d-20'});
  f.outboundClick({href:'https://www.amazon.de/dp/B0D2Q8DF1M'});f.outboundClick({trusted:false});
- assert.deepEqual(out(),['outbound:amazon:de:hero_quickpick','outbound:amazon:de:hero_quickpick','outbound:amazon:de:comparison_table','outbound:amazon:de:bounty','outbound:amazon:de:inline','outbound:amazon:de:inline']);
+ assert.deepEqual(out(),['outbound:amazon:de:product_card:dp','outbound:amazon:de:hero_quickpick:dp','outbound:amazon:de:comparison_table:dp','outbound:amazon:de:bounty:search','outbound:amazon:de:catalog_card:search','outbound:amazon:de:inline:dp']);
  assert(f.posts.filter(x=>x.d.type==='fleet-ga4-business').every(x=>Object.keys(x.d.detail).join(',')==='name'));
  assert(f.funnels.length===6&&f.funnels.every(x=>x.name==='affiliate_outbound_click'));
- assert.deepEqual(businessEvent('getecoback.com','/guide/luftentfeuchter-gegen-schimmel.html',{name:'outbound:amazon:de:hero_quickpick'},allowed),
-  {name:'affiliate_outbound_click',merchant:'amazon',market:'de',store_tag:'getecoback-21',site:'getecoback.com',slug:'guide/luftentfeuchter-gegen-schimmel',slot:'hero_quickpick',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('getecoback.com','/guide/luftentfeuchter-gegen-schimmel.html',{name:'outbound:amazon:de:hero_quickpick:dp'},allowed),
+  {name:'affiliate_outbound_click',merchant:'amazon',market:'de',store_tag:'getecoback-21',site:'getecoback.com',slug:'guide/luftentfeuchter-gegen-schimmel',slot:'hero_quickpick',destination_type:'dp',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('thedollscout.com','/shop/display-cases',{name:'outbound:amazon:us:guide_exit:search'},allowed),
+  {name:'affiliate_outbound_click',merchant:'amazon',market:'us',store_tag:'ecoback0d-20',site:'thedollscout.com',slug:'shop/display-cases',slot:'guide_exit',destination_type:'search',human_verified:'yes',repeat:true});
  assert.equal(businessEvent('thedollscout.com','/en/smiski-checklist',{name:'outbound:amazon:us:inline'},allowed).store_tag,'ecoback0d-20');
- assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:evil'},allowed),null);
- assert.equal(businessEvent('agiscorecard.com','/',{name:'outbound:amazon:us:inline'},allowed),null,'Only the two affiliate sites');
- assert.equal(businessEvent('getecoback.com','/members/x',{name:'outbound:amazon:de:inline'},allowed),null,'Private routes excluded');
- assert.equal(businessEvent('getecoback.com','/',{name:'outbound:amazon:de:inline',slug:'x'},allowed),null,'No extra fields');
+ assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:evil:dp'},allowed),null);
+ assert.equal(businessEvent('thedollscout.com','/',{name:'outbound:amazon:us:inline:evil'},allowed),null);
+ assert.equal(businessEvent('agiscorecard.com','/',{name:'outbound:amazon:us:inline:dp'},allowed),null,'Only the two affiliate sites');
+ assert.equal(businessEvent('getecoback.com','/members/x',{name:'outbound:amazon:de:inline:dp'},allowed),null,'Private routes excluded');
+ assert.equal(businessEvent('getecoback.com','/',{name:'outbound:amazon:de:inline:dp',slug:'x'},allowed),null,'No extra fields');
  assert.equal(outboundAction('https://www.amazon.com/s?k=Luftentfeuchter&tag=getecoback-21','inline'),null);
  for(const config of [{privacy:{webdriver:true}},{privacy:{doNotTrack:'1'}},{query:'?__probe=1'},{exclude:'automation'},{choice:'denied'}]){
   const g=fixture({...config,host:'getecoback.com',path:'/'});try{g.handshake();}catch{}g.interact();g.outboundClick({slot:'hero_quickpick'});

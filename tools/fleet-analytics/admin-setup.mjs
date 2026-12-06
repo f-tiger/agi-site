@@ -1,7 +1,7 @@
 // Idempotent configuration only. Never read traffic or log credentials/API bodies.
 import {createSign} from 'node:crypto';
 const properties={agi:'541489054',eco:'544688614',bpj:'547077892',tds:'547130808'};
-const dimensions={tool_id:'Tool ID',home_block:'Homepage block',home_destination:'Homepage destination',site_edition:'Site edition',merchant:'Affiliate merchant',market:'Affiliate marketplace',placement:'Affiliate placement',funnel_source:'Funnel source action',bridge_target:'Matrix bridge target',human_verified:'Human-verified interaction',store_tag:'Affiliate store tag',slot:'Affiliate slot',slug:'Page slug'};
+const dimensions={tool_id:'Tool ID',home_block:'Homepage block',home_destination:'Homepage destination',site_edition:'Site edition',merchant:'Affiliate merchant',market:'Affiliate marketplace',placement:'Affiliate placement',funnel_source:'Funnel source action',bridge_target:'Matrix bridge target',human_verified:'Human-verified interaction',store_tag:'Affiliate store tag',slot:'Affiliate slot',destination_type:'Affiliate destination type',slug:'Page slug'};
 // Human-verified funnel (2026-12-04). These names only fire on AGI-family hosts
 // after a trusted interaction; they are intent signals, never purchases. Marking
 // them as key events changes reporting only; verified revenue stays first-party.

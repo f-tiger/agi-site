@@ -262,7 +262,7 @@ class CatalogTest(unittest.TestCase):
         d=copy.deepcopy(C.load());d['products'][0]['status']='conflict'
         s=C.block('luftentfeuchter-ratgeber',dt.date(2026,11,12),d)
         self.assertNotIn('k=Bosch',s)
-        self.assertEqual(s.count('rel="nofollow sponsored noopener"'),5)
+        self.assertEqual(s.count('rel="sponsored noopener"'),5)
 
     def test_mirror_preserves_all_evidence_without_shopping_and_does_not_invent_sources(self):
         s=C.block('luftentfeuchter-ratgeber',dt.date(2026,11,12))

@@ -78,11 +78,12 @@ secret is available.
 `affiliate_click` for getecoback.com and thedollscout.com. After the same latch
 a validated Amazon link (amazon.de + `getecoback-21` or amazon.com +
 `ecoback0d-20`; mixed or missing tags never count) sends only
-`outbound:amazon:<de|us>:<slot>`; the frame derives `store_tag`, `site`,
-`slug` (public path) and `slot` (`hero_quickpick`, `comparison_table`,
-`bounty`, `inline`, from `data-aff-slot` or fixed surface selectors). No product,
-query or page text is sent. It is click intent: Amazon PartnerNet reports remain
-the only commission evidence.
+`outbound:amazon:<de|us>:<slot>:<dp|search>`; the frame derives `store_tag`, `site`,
+`slug` (public path), `destination_type` (`dp` or `search`), and `slot`
+(`hero_quickpick`, `comparison_table`, `product_card`, `catalog_card`, `guide_exit`,
+`accessory_callout`, `bounty`, `inline`, from `data-slot`, `data-aff-slot`, or fixed
+surface selectors). No product, query or page text is sent. It is click intent:
+Amazon PartnerNet reports remain the only commission evidence.
 
 ```sh
 python3 tools/fleet-analytics/test_coverage.py

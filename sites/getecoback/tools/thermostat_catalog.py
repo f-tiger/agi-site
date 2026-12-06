@@ -118,7 +118,7 @@ def render(today=None, data=None):
                                  buttons(product, 'data-winter-shop data-winter-compare') + '</p>')
                     continue
                 href = 'https://www.amazon.de/s?k=' + quote_plus(query) + '&tag=getecoback-21'
-                links.append(f'<p class="tc-commerce"><small>Werbung · {e(label)}</small><a data-winter-shop data-winter-compare href="{e(href, quote=True)}" target="_blank" rel="sponsored nofollow noopener">Aktuellen Preis bei Amazon prüfen * →</a></p>')
+                links.append(f'<p class="tc-commerce"><small>Werbung · {e(label)}</small><a data-winter-shop data-winter-compare data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="comparison_table" href="{e(href, quote=True)}" target="_blank" rel="sponsored noopener">Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></p>')
             action = ''.join(links)
         adapter_check = adapter_checks.get(item['id'], '')
         cards.append(f'<section class="tc-card" id="{target}" aria-labelledby="{target}-title"><h3 id="{target}-title">{e(item["name"])}</h3>'

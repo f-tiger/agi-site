@@ -18,7 +18,7 @@ VIDEOS = {
 }
 FOREIGN = {'au','nl','en','it','fr','es','zh','uk'}
 ARCHIVED = re.compile(r'cbam|eudr|/agents/(?:trade|compliance)|poolrein|poolrobot|maehrob|mährob|rasenrobot|3d[-_ ]?(?:druck|print)|familienwerkstatt|fuer-betriebe',re.I)
-CTA = 'Aktuellen Preis bei Amazon prüfen * →'
+CTA = 'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *'
 AMOUNT = r'\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?\s*(?:€|&euro;)'
 PRICE_LABEL = re.compile(r'(<(?:span|div)\b[^>]*>)(?:€+\s*·\s*)?(?:(?:ab|ca\.)\s*){0,2}'+AMOUNT+r'(?:\s*\(normaler Preis\))?(</(?:span|div)>)',re.I)
 # Restrict bare numbers to known purchase-price slots; a standalone table cell

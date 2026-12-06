@@ -51,7 +51,7 @@ Luftentfeuchter ansehen →
 ## Für den Waschkeller den Strombedarf durchrechnen
 **Trotec TTK 53 E**Vergleiche die Laufzeit mit deinem eigenen Tarif. Aus der Raumfläche allein ergibt sich keine tägliche Entzugsmenge.
 Modellunterlagen prüfen
-Aktuellen Preis bei Amazon prüfen * →
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json

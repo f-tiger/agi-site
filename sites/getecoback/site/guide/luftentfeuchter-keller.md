@@ -152,7 +152,7 @@ Redaktionell geprüft am 30. Oktober 2026. Technische Einordnung anhand öffentl
 ## Kälter als der dokumentierte Prüfpunkt?
 **Meaco DD8L Junior**Beim DD8L Junior übernimmt ein Adsorptionsrotor den Feuchteentzug. Vergleiche Einsatztemperatur, Stromaufnahme und Ablauf für deinen Keller. Bei nassen Wänden zuerst die Ursache klären.
 Modellunterlagen prüfen
-Aktuellen Preis bei Amazon prüfen * →
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ## Herstellerdaten vor dem Kauf prüfen
 **So vergleichst du die Herstellerdaten**

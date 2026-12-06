@@ -109,10 +109,15 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     // Human-verified outbound layer: one fixed slot, only after the trusted
     // interaction latch; headless/webdriver/probe pages never reach this point.
     if (action && human && choice === 'granted') {
-      const marked=a.closest('[data-aff-slot]')?.getAttribute?.('data-aff-slot');
-      const slot=marked||(a.closest('[data-eb-tp], .winter-picks, .eb-schnellcheck')?'hero_quickpick':a.closest('[data-winter-table], [data-winter-compare], #eb-models, table')?'comparison_table':'inline');
-      const outbound=outboundAction(a.href,slot);
-      if (outbound) { accept(outbound); funnel('affiliate_outbound_click', outbound.name.split(':')[3]); }
+      const affEvent=a.getAttribute?.('data-affiliate-event');
+      const declaredTag=a.getAttribute?.('data-store-tag');
+      const expectedTag=action.name.split(':')[2]==='de'?'getecoback-21':'ecoback0d-20';
+      if ((!affEvent || affEvent === 'affiliate_outbound_click') && (!declaredTag || declaredTag === expectedTag)) {
+        const marked=a.getAttribute?.('data-slot')||a.closest?.('[data-slot]')?.getAttribute?.('data-slot')||a.closest?.('[data-aff-slot]')?.getAttribute?.('data-aff-slot');
+        const slot=marked||(a.closest('[data-eb-tp], .winter-picks, .eb-schnellcheck')?'hero_quickpick':a.closest('[data-winter-table], [data-winter-compare], #eb-models, table')?'comparison_table':'inline');
+        const outbound=outboundAction(a.href,slot);
+        if (outbound) { accept(outbound); funnel('affiliate_outbound_click', outbound.name.split(':')[3]); }
+      }
     }
   },true);
   window.addEventListener('message', event => {

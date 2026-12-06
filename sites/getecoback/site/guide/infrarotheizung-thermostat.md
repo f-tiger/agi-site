@@ -96,7 +96,7 @@ Es kann den Stromverbrauch senken, wenn es die Einschaltzeit verkürzt. Wie viel
 ## Eine vorhandene Platte nach Raumtemperatur schalten
 **Trotec BN30**Prüfe zuerst, ob die Platte nach einer Stromunterbrechung wieder heizt und der Hersteller eine externe Schaltung erlaubt. Danach die zulässige Schaltlast des BN30 mit dem Typenschild abgleichen.
 Modellunterlagen prüfen
-Aktuellen Preis bei Amazon prüfen * →
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json

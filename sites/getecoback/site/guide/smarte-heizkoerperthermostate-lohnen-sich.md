@@ -181,7 +181,7 @@ Neues tado° X-System mit enthaltener Bridge
 **Betrieb und Funktionen:** Abnehmbarer, per USB-C ladbarer Akku. Die kostenlose App enthält Zeitpläne; zusätzliche Automatisierungen können das optionale AI-Assist-Abo benötigen. Gewünschte Funktion vor dem Kauf prüfen.
 **Vor der Bestellung:** tado° X und die V3+-Geräte/Internet Bridge sind nicht miteinander kompatibel. Die V3+-Ventiltabelle auf dieser Seite bestätigt keine Passung für X. In diesem Starter Kit ist kein Heizkreis-Regler für die Therme enthalten. Die Bridge X verbindet die Geräte mit dem Netzwerk. Wer Wärme für einen anderen Raum anfordern will, prüft die Anlagenregelung vor Bestellung.
 [tado°: X Starter Kit, Packung und Kompatibilität](https://shop.tado.com/products/smart-radiator-thermostat-x-starter-kit-1) · geprüft am 2026-11-12
-Werbung · tado° Smartes Heizkörper-Thermostat X – Starter KitAktuellen Preis bei Amazon prüfen * →
+Werbung · tado° Smartes Heizkörper-Thermostat X – Starter KitAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### Bosch Heizkörper-Thermostat II [+M]
 Vorhandenes Bosch-System oder geprüftes Matter-System nutzen
@@ -192,7 +192,7 @@ Vorhandenes Bosch-System oder geprüftes Matter-System nutzen
 [Für Bosch II [+M]: Danfoss RA, RAV und RAVL abgleichen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#bosch-ii-m-danfoss-adapter)
 [Bosch II [+M] zeigt E03? Kalibrierung prüfen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#bosch-ii-m-e03)
 [Bosch: Modellvarianten und Systemfunktionen](https://www.bosch-smarthome.com/de/de/produkte/heizung/heizkoerper-thermostat/) · [Bosch: Anleitung II [+M], Matter-/Thread-Anforderungen](https://www.bosch-smarthome.com/res/web/produkt/heizkoerper-thermostat2/pdf/8-750-002-924_BTH-RAD_OM_11L.pdf) · geprüft am 2026-11-12
-Werbung · Bosch Heizkörper-Thermostat II [+M]Aktuellen Preis bei Amazon prüfen * →
+Werbung · Bosch Heizkörper-Thermostat II [+M]Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### FRITZ!Smart Thermo 302 · Artikel 20003120
 Passende FRITZ!Box mit DECT bereits vorhanden
@@ -202,7 +202,7 @@ Passende FRITZ!Box mit DECT bereits vorhanden
 **Vor der Bestellung:** Artikelnummer 20003120 und Paketinhalt abgleichen. Nicht allein aus dem Namen FRITZ! oder einem M30-Anschluss auf System- oder Ventilkompatibilität schließen.
 [Für FRITZ! 302: Danfoss-Adapter und Lieferumfang prüfen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#fritz-302-danfoss-adapter)
 [FRITZ!: Thermo 302, Voraussetzungen und Lieferumfang](https://fritz.com/products/fritz-smart-thermo-302-20003120) · geprüft am 2026-11-12
-Werbung · FRITZ!Smart Thermo 302 · Artikel 20003120Aktuellen Preis bei Amazon prüfen * →
+Werbung · FRITZ!Smart Thermo 302 · Artikel 20003120Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?
 Vorhandenen KH100 erweitern oder erstmals ein Kasa-System einrichten
@@ -211,8 +211,8 @@ Vorhandenen KH100 erweitern oder erstmals ein Kasa-System einrichten
 **Betrieb und Funktionen:** Der KE100 verwendet zwei AA/LR6-Batterien. Für die in der Hersteller-FAQ beschriebene Fenstererkennung wird ein separater Tapo T110 am selben Kasa-Hub benötigt.
 **Vor der Bestellung:** TP-Link nennt M30 × 1,5 als Anschluss und dokumentiert Adapter für weitere Ventile. Gleiche Ventil und Inhalt des konkreten EU-Angebots ab. Erst bei bestätigtem Ventil und passendem Paket bestellen.
 [TP-Link: KE100 KIT mit KH100, Lieferumfang und Matter](https://www.tp-link.com/de/home-networking/smart-thermostat/ke100-kit/) · [TP-Link: Kasa-App, Hub, Funk und Fensterkontakt](https://www.tp-link.com/de/support/faq/3602/) · geprüft am 2026-11-27
-Werbung · KE100 Einzelkopf ohne HubAktuellen Preis bei Amazon prüfen * →
-Werbung · KE100 KIT mit KH100 HubAktuellen Preis bei Amazon prüfen * →
+Werbung · KE100 Einzelkopf ohne HubAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+Werbung · KE100 KIT mit KH100 HubAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### Deutschland, Österreich oder Schweiz?
 Bei Modellsuchen Generation, Starter Kit und Verkäufer im Ergebnis abgleichen.
