@@ -1353,6 +1353,16 @@
      "$3"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-06",
+    "hash": "e41492cf3ffb9661",
+    "added": [
+     "$25"
+    ],
+    "removed": [
+     "1m"
+    ]
    }
   },
   "fish-audio": {
@@ -1410,10 +1420,11 @@
   "perplexity": {
    "url": "https://perplexity.ai",
    "fetched": "2026-12-06",
-   "status": 200,
+   "status": 403,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13"
+   "baseline": "2026-10-13",
+   "note": "HTTP 403"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
@@ -1469,7 +1480,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-06",
-   "status": 0,
+   "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1498,8 +1509,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1868,12 +1878,12 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-06",
-    "hash": "7460cc86e3f4cc66",
+    "hash": "04fdcbf338473a9a",
     "added": [
      "1.0天",
-     "112k",
      "1千",
-     "71k"
+     "257k",
+     "5.3k"
     ],
     "removed": [
      "1.1k",
@@ -1886,6 +1896,7 @@
      "3.3k",
      "44video",
      "50k",
+     "5k",
      "7.9k"
     ]
    }
@@ -2101,7 +2112,7 @@
   "quark-ai": {
    "url": "https://quark.cn",
    "fetched": "2026-12-06",
-   "status": 0,
+   "status": 200,
    "hash": "d08dca2355438ee7",
    "facts": [
     "1分钟",
@@ -2123,8 +2134,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "youdao": {
    "url": "https://ai.youdao.com",
@@ -2300,6 +2310,17 @@
      "40%"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-06",
+    "hash": "074dcefb9669ff02",
+    "added": [
+     "31b",
+     "35b",
+     "3b",
+     "9b"
+    ],
+    "removed": []
    }
   },
   "dify": {
@@ -2737,13 +2758,13 @@
    },
    "pending": {
     "seen": "2026-12-06",
-    "hash": "d1cf73293c19d132",
+    "hash": "bced01d8e999195a",
     "added": [
      "1.1k",
      "189.3k",
      "189k",
      "19.4k",
-     "2.2k"
+     "2.3k"
     ],
     "removed": [
      "1.0k",

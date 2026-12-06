@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-06T08:06:16.181Z",
+  "lastRun": "2026-12-06T14:25:32.737Z",
   "status": "degraded",
   "checkedSources": 6,
   "queue": [
@@ -289,31 +289,31 @@
       "caseId": "github-copilot",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
-      "lastChecked": "2026-11-23T08:09:02.536Z"
+      "lastChecked": "2026-12-06T14:25:32.737Z"
     },
     {
       "caseId": "donotpay",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-06T14:25:32.737Z"
     },
     {
       "caseId": "anki",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-06T14:25:32.737Z"
     },
     {
       "caseId": "glam-up",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-06T14:25:32.737Z"
     },
     {
       "caseId": "glam-up",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/nicole",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-06T14:25:32.737Z"
     },
     {
       "caseId": "glow-ai",
@@ -1016,7 +1016,7 @@
     "github-copilot|https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4": {
       "caseId": "github-copilot",
       "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
-      "lastAttempt": "2026-11-23T08:09:02.536Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1024,10 +1024,10 @@
     "ross-intelligence|https://blog.rossintelligence.com/post/announcement": {
       "caseId": "ross-intelligence",
       "sourceUrl": "https://blog.rossintelligence.com/post/announcement",
-      "lastAttempt": "2026-11-23T08:09:02.536Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-23T08:09:02.536Z",
+      "lastSuccess": "2026-12-06T14:25:32.737Z",
       "lastHash": "527e97ecea00971adf19bba3d5f3c09be8f13d474ae1862717ccb7daba28f410",
       "hash": "527e97ecea00971adf19bba3d5f3c09be8f13d474ae1862717ccb7daba28f410",
       "simhash": "02983b528ed8a79f",
@@ -1037,7 +1037,7 @@
     "donotpay|https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires": {
       "caseId": "donotpay",
       "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1045,7 +1045,7 @@
     "anki|https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/": {
       "caseId": "anki",
       "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1053,7 +1053,7 @@
     "glam-up|https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3": {
       "caseId": "glam-up",
       "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1061,7 +1061,7 @@
     "glam-up|https://www.starterstory.com/nicole": {
       "caseId": "glam-up",
       "sourceUrl": "https://www.starterstory.com/nicole",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-06T14:25:32.737Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1170,21 +1170,31 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 52,
+  "cursor": 57,
   "errors": [
     {
-      "caseId": "windsurf",
-      "sourceUrl": "https://cognition.com/blog/windsurf",
+      "caseId": "github-copilot",
+      "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
       "reason": "body-limit"
     },
     {
-      "caseId": "casetext",
-      "sourceUrl": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
+      "caseId": "donotpay",
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
       "reason": "body-limit"
     },
     {
-      "caseId": "jasper",
-      "sourceUrl": "https://www.prnewswire.com/news-releases/jasper-accelerates-enterprise-strategy-following-record-growth-introduces-new-purpose-built-products-for-marketers-302291388.html",
+      "caseId": "anki",
+      "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "glam-up",
+      "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "glam-up",
+      "sourceUrl": "https://www.starterstory.com/nicole",
       "reason": "body-limit"
     }
   ]

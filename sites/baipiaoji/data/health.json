@@ -230,9 +230,8 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-06"
     },
     {
@@ -351,9 +350,8 @@
     {
       "slug": "zhiwen",
       "url": "https://zhiwen.xfyun.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-06"
     },
     {
@@ -485,16 +483,15 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-06"
     },
     {
       "slug": "perplexity",
       "url": "https://www.perplexity.ai",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-12-06"
     },
     {
@@ -542,8 +539,8 @@
     {
       "slug": "poe",
       "url": "https://poe.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-12-06"
     },
     {
@@ -557,9 +554,8 @@
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-06"
     },
     {
@@ -908,9 +904,8 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-06"
     },
     {
