@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "canva",
-  "cerebras",
-  "character-ai",
-  "chatgpt",
-  "codebuddy",
-  "cody",
-  "cohere",
-  "comate"
+  "continue",
+  "coze",
+  "d-id",
+  "devv",
+  "duckduckgo-ai",
+  "elevenlabs",
+  "feishu-miaoji",
+  "felo"
  ],
- "cursor": "comate",
+ "cursor": "felo",
  "summary": {
   "ready": 44,
   "empty": 33,
@@ -59,15 +59,15 @@
    "slug": "feishu-miaoji",
    "name": "飞书妙记",
    "cat": "office",
-   "reach": 4,
-   "probed": "2026-11-20",
+   "reach": 0,
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.feishu.cn/pricing",
      "status": 200,
-     "bytes": 4577,
+     "bytes": 4799,
      "tokens": 0
     },
     {
@@ -1132,7 +1132,7 @@
    "name": "Continue",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-23",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1162,26 +1162,26 @@
    "name": "扣子 Coze（字节）",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-11-23",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.coze.cn/pricing",
      "status": 200,
-     "bytes": 89603,
+     "bytes": 83741,
      "tokens": 0
     },
     {
      "url": "https://www.coze.cn/price",
      "status": 200,
-     "bytes": 89603,
+     "bytes": 83741,
      "tokens": 0
     },
     {
      "url": "https://www.coze.cn/plans",
      "status": 200,
-     "bytes": 89603,
+     "bytes": 83741,
      "tokens": 0
     }
    ],
@@ -1196,20 +1196,20 @@
    "name": "D-ID",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-11-23",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://d-id.com/pricing/studio",
      "status": 200,
-     "bytes": 158677,
+     "bytes": 158519,
      "tokens": 0
     },
     {
      "url": "https://www.d-id.com/pricing",
      "status": 200,
-     "bytes": 158677,
+     "bytes": 158519,
      "tokens": 0
     },
     {
@@ -1230,26 +1230,26 @@
    "name": "Devv AI",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-23",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://devv.ai/pricing",
      "status": 200,
-     "bytes": 104670,
+     "bytes": 420212,
      "tokens": 0
     },
     {
      "url": "https://devv.ai/price",
-     "status": 404,
-     "bytes": 0,
+     "status": 200,
+     "bytes": 420212,
      "tokens": 0
     },
     {
      "url": "https://devv.ai/plans",
-     "status": 404,
-     "bytes": 0,
+     "status": 200,
+     "bytes": 420212,
      "tokens": 0
     }
    ],
@@ -1320,26 +1320,26 @@
    "name": "DuckDuckGo AI Chat",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-11-24",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://duck.ai/pricing",
      "status": 200,
-     "bytes": 26289,
+     "bytes": 27059,
      "tokens": 0
     },
     {
      "url": "https://duck.ai/price",
      "status": 200,
-     "bytes": 26289,
+     "bytes": 27059,
      "tokens": 0
     },
     {
      "url": "https://duck.ai/plans",
      "status": 200,
-     "bytes": 26289,
+     "bytes": 27059,
      "tokens": 0
     }
    ],
@@ -1354,7 +1354,7 @@
    "name": "ElevenLabs",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-11-24",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1362,13 +1362,13 @@
      "url": "https://elevenlabs.io/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 61
+     "tokens": 95
     }
    ],
    "best": {
     "url": "https://elevenlabs.io/pricing",
-    "tokens": 61,
-    "excerpt": "% &)]:tw-overflow-x-hidden\"> Black Friday Up to 55% off Get up to 55% off Ends December 1 Get the offer First month for $1 Get your first month for only $1 Ends September 30 Subscribe Skip to content Products Solutions Customers Resources Enterprise Pricing Log in Sign up Contact sales Log in Sign up ElevenLabs Black Friday pricing Up to 55% off ElevenCreative Creative ElevenAgents Agents ElevenAPI API ElevenCreative Creative ElevenAgents Agents ElevenAPI API Monthly billing Monthly billing Yearly billing Free $0 /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 10k credits per month Starter $1 first month Then $6 per mon"
+    "tokens": 95,
+    "excerpt": "enAPI API ElevenCreative Creative ElevenAgents Agents ElevenAPI API Monthly billing Monthly billing Yearly billing Free $0 /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercial License Instant Voice Cloning 20 Projects in Studio Music commercial use Dubbing Studio Image &amp; Video 30k credits per month Creator Popular Billed monthly $11 first month Then $22 per month Billed yearly, $220 a year regular price $22 , now $18.33 /mo 2"
    }
   },
   "elicit": {
@@ -1420,14 +1420,14 @@
    "name": "Felo Search",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-11-24",
+   "probed": "2026-12-06",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://felo.ai/pricing",
      "status": 200,
-     "bytes": 124218,
+     "bytes": 124659,
      "tokens": 0
     },
     {

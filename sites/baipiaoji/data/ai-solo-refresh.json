@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-05T08:22:55.883Z",
+  "lastRun": "2026-12-06T08:06:16.181Z",
   "status": "degraded",
-  "checkedSources": 8,
+  "checkedSources": 6,
   "queue": [
     {
       "caseId": "photo-ai",
@@ -271,19 +271,19 @@
       "caseId": "windsurf",
       "reason": "source-unreachable",
       "sourceUrl": "https://cognition.com/blog/windsurf",
-      "lastChecked": "2026-11-23T08:09:02.536Z"
+      "lastChecked": "2026-12-06T08:06:16.181Z"
     },
     {
       "caseId": "casetext",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
-      "lastChecked": "2026-11-23T08:09:02.536Z"
+      "lastChecked": "2026-12-06T08:06:16.181Z"
     },
     {
       "caseId": "jasper",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.prnewswire.com/news-releases/jasper-accelerates-enterprise-strategy-following-record-growth-introduces-new-purpose-built-products-for-marketers-302291388.html",
-      "lastChecked": "2026-11-23T08:09:02.536Z"
+      "lastChecked": "2026-12-06T08:06:16.181Z"
     },
     {
       "caseId": "github-copilot",
@@ -953,10 +953,10 @@
     "contenda-studio|https://dev.to/contenda/lessons-in-pivoting-from-studio-to-brainstory-cli": {
       "caseId": "contenda-studio",
       "sourceUrl": "https://dev.to/contenda/lessons-in-pivoting-from-studio-to-brainstory-cli",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
+      "lastSuccess": "2026-12-06T08:06:16.181Z",
       "lastHash": "3a18d776d2421a445b564a26c9b00463d1dd9bafc2a0b7a24b4e2414c285d722",
       "hash": "76d043d18d305a9a11c8fec9ab8de85f0c1b3ff302a7aec8b53525185f8bf97c",
       "simhash": "286e88152c5aa317",
@@ -966,10 +966,10 @@
     "contenda-studio|https://cassidoo.co/post/bye-bye-2023/": {
       "caseId": "contenda-studio",
       "sourceUrl": "https://cassidoo.co/post/bye-bye-2023/",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
+      "lastSuccess": "2026-12-06T08:06:16.181Z",
       "lastHash": "f88f5aefef56b4d5ece23b25d0f96b5669a7d589c37a1da889e8aae166f3b98e",
       "hash": "f88f5aefef56b4d5ece23b25d0f96b5669a7d589c37a1da889e8aae166f3b98e",
       "simhash": "a24a26d04c34853f",
@@ -979,11 +979,11 @@
     "otter-ai|https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite": {
       "caseId": "otter-ai",
       "sourceUrl": "https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite",
-      "lastAttempt": "2026-11-22T07:24:35.170Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-22T07:24:35.170Z",
-      "lastHash": "111e12d0a42a0fe2af6cfcba7881fbc1eed94276222ed234cd342d8d47550bfd",
+      "lastSuccess": "2026-12-06T08:06:16.181Z",
+      "lastHash": "117d3a0e6d98ead7965e7a16977b74a699134785193a647713815166471a83b0",
       "hash": "dd7e913edc1229f76ee72ced886e8700b872712073767af5fb19ec27c5505cb7",
       "simhash": "b27b3118eed2839d",
       "words": 1065,
@@ -992,7 +992,7 @@
     "windsurf|https://cognition.com/blog/windsurf": {
       "caseId": "windsurf",
       "sourceUrl": "https://cognition.com/blog/windsurf",
-      "lastAttempt": "2026-11-23T08:09:02.536Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1000,7 +1000,7 @@
     "casetext|https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc": {
       "caseId": "casetext",
       "sourceUrl": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
-      "lastAttempt": "2026-11-23T08:09:02.536Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1008,7 +1008,7 @@
     "jasper|https://www.prnewswire.com/news-releases/jasper-accelerates-enterprise-strategy-following-record-growth-introduces-new-purpose-built-products-for-marketers-302291388.html": {
       "caseId": "jasper",
       "sourceUrl": "https://www.prnewswire.com/news-releases/jasper-accelerates-enterprise-strategy-following-record-growth-introduces-new-purpose-built-products-for-marketers-302291388.html",
-      "lastAttempt": "2026-11-23T08:09:02.536Z",
+      "lastAttempt": "2026-12-06T08:06:16.181Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1170,16 +1170,21 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 47,
+  "cursor": 52,
   "errors": [
     {
-      "caseId": "poppy",
-      "sourceUrl": "https://getpoppy.app/blog/sunset",
-      "reason": "network-error"
+      "caseId": "windsurf",
+      "sourceUrl": "https://cognition.com/blog/windsurf",
+      "reason": "body-limit"
     },
     {
-      "caseId": "yara-ai",
-      "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
+      "caseId": "casetext",
+      "sourceUrl": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "jasper",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/jasper-accelerates-enterprise-strategy-following-record-growth-introduces-new-purpose-built-products-for-marketers-302291388.html",
       "reason": "body-limit"
     }
   ]

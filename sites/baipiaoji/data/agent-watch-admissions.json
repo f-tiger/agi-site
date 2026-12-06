@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5256,357 +5256,27 @@
    "source_http": 429,
    "repo_http": 200,
    "reason": "source HTTP 429"
+  },
+  "malgorath-scrub-mcp-scrub-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-06",
+   "last_attempt": "2026-12-06",
+   "attemptedAt": "2026-12-06T08:05:26.458Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "malwagon-malwagon": {
+   "attempts": 1,
+   "first_attempt": "2026-12-06",
+   "last_attempt": "2026-12-06",
+   "attemptedAt": "2026-12-06T08:05:26.458Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "cueapi-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "elasticflow-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "scanbim-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "newzai-api-news-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "agentic-news-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "proofslip-mcp-server",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "nefesh-human-state",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "preclick-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "businys-mcp-server",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "inflowpay-inflow",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "gavelin-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "paichart-mcp-hub",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "windsor-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "i18nagent-i18n-agent",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "stompy-stompy",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "obris-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "imboard-dossier",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "unulu-unulu",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "agenttrust-mcp-server",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fiber-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "himalayas-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clarid-hmda",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "agency-lona-trading",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "telbase-deploy",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "trustrails-server",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "qwady-borough",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "mcp-strava",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "websitepublisher-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "mcp-skills-search",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "specproof-mcp",
-   "date": "2026-10-10",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "parallel-search-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "parallel-task-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "mcp-hapi-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "tradeit-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "packmind-mcp-server",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "explorium-mcp-explorium",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-ref-tools-ref-tools-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-linkupplatform-linkup-mcp-server",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-scrapegraphai-scrapegraph-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-browserbasehq-mcp-browserbase",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aliengiraffe-spotdb",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "edgechat-edgepedia",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "klavis-strata",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "openswitchboard-switchboard",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "papyruslabs-seshat-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-222wcnm-bilistalkermcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-aman-amith-shastry-scientific-computation-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-artin0123-gemini-image-mcp-server",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-badroobot-test-m",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-bigvik193-reddit-ads-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-bigvik193-reddit-ads-mcp-api",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-bigvik193-reddit-user-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-bowenxu0126-aistudio-hw3",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-chir24-unreal-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-cryptocultcurt-appfolio-mcp-server",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-danushkumar-v-mcp-discord",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-felixyifeiwang-felix-mcp-smithery",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "smithery-hint-services-obsidian-github-mcp",
-   "date": "2026-10-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "smithery-ilyagusev-academia-mcp",
    "date": "2026-10-11",
@@ -23256,6 +22926,354 @@
   {
    "slug": "luthersystems-insideout-mcp",
    "date": "2026-12-05",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lutolearn-myaitwin",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "luxurylodgingpm-stay-luxury-lodging",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lvlltd-skill-market",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "lycatra-lycatra",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lyntahq-public-documentation",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "lyrenth-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "lyssna-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mabl-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "macfax-macfax",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "machineeconomyobservatory-meo-preflight",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "machineinbox-machine-inbox",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "macro-view-macroview",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mactechsolutionsllc-cmmc",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mactechsolutionsllc-federal-market",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mactechsolutionsllc-stig",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "madeinmexicosuppliers-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "madvisorfees-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maggiegeller-bookings",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "magic-envelope-invitations",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "magicmarkets-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "magnificentjobs-jobs",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "magstackonline-site-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mahastrategies-context-review",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailbox-mcp-mailbox-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailbuttons-mcp-server",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mailcheer-mailcheer",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maileroo-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailfixture-mailfixture",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailfornet-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailmergepdf-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailopoly-mailopoly",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailrith-mailrith",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mailsenpai-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mailtester-email-verification",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mailvakt-mailvakt",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mailzzy-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "makepartsnow-manufacturing",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makerreels-makerreels",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makespdf-makespdf",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makeupar-beauty",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makeupar-creators",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makeupar-fashion",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "makometrics-mako-metrics",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "maltacompanycost-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltacryptolicence-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltamprp-mprp-guide",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltapayrollcalculator-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltapropertytax-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltaresidencycost-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltastampduty-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltataxrefundcalculator-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltavatregistration-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "maltaworkpermitchecker-site",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mamanida-mcp",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mambabuilt-mcp-agent-accessibility-auditor",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mambabuilt-mcp-ai-tooling-detector",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mambabuilt-mcp-b2b-prospect-engine",
+   "date": "2026-12-06",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mambabuilt-mcp-bluesky-brand-presence-mapper",
+   "date": "2026-12-06",
    "source_http": 200,
    "repo_http": 200
   }

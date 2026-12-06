@@ -1,10 +1,79 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 106,
-  "fetched_fail": 21,
-  "pending": 10,
+  "fetched_ok": 105,
+  "fetched_fail": 22,
+  "pending": 5,
   "items": [
+    {
+      "slug": "fireworks",
+      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+      "confirmed": "2026-12-06",
+      "first_seen": "2026-12-05",
+      "added": [
+        "41b",
+        "98b"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-12"
+    },
+    {
+      "slug": "deepinfra",
+      "url": "https://deepinfra.com",
+      "confirmed": "2026-12-06",
+      "first_seen": "2026-12-05",
+      "added": [
+        "$0",
+        "$0.00",
+        "$0.0005",
+        "$0.03",
+        "$0.042",
+        "$0.054",
+        "$0.7",
+        "$0.8",
+        "$0.834",
+        "$0.9",
+        "$1,000",
+        "$2.501"
+      ],
+      "removed": [
+        "$0.036",
+        "$0.09",
+        "$0.30",
+        "$0.709",
+        "$2.126",
+        "15%",
+        "27b",
+        "35b",
+        "3b",
+        "40%"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "bolt",
+      "url": "https://support.bolt.new",
+      "confirmed": "2026-12-06",
+      "first_seen": "2026-12-05",
+      "added": [
+        "81b"
+      ],
+      "removed": [
+        "07004b"
+      ],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "recraft",
+      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
+      "confirmed": "2026-12-06",
+      "first_seen": "2026-12-05",
+      "added": [
+        "3.1image"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-06"
+    },
     {
       "slug": "codex",
       "url": "https://developers.openai.com/codex/pricing",
@@ -274,18 +343,6 @@
       "checked_then": "2026-08-13"
     },
     {
-      "slug": "fireworks",
-      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
-      "confirmed": "2026-12-01",
-      "first_seen": "2026-11-30",
-      "added": [],
-      "removed": [
-        "0b",
-        "58740b"
-      ],
-      "checked_then": "2026-09-12"
-    },
-    {
       "slug": "dify",
       "url": "https://dify.ai",
       "confirmed": "2026-12-01",
@@ -375,34 +432,6 @@
       "checked_then": "2026-08-03"
     },
     {
-      "slug": "deepinfra",
-      "url": "https://deepinfra.com",
-      "confirmed": "2026-11-27",
-      "first_seen": "2026-11-26",
-      "added": [
-        "$0.018",
-        "$0.036",
-        "$0.07",
-        "$0.281",
-        "$0.30",
-        "$0.709",
-        "$2.126",
-        "15%",
-        "220b",
-        "27b",
-        "35b",
-        "3b"
-      ],
-      "removed": [
-        "$0.015",
-        "$0.03",
-        "$0.042",
-        "$0.834",
-        "$2.501"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "immersive-translate",
       "url": "https://immersivetranslate.com",
       "confirmed": "2026-11-27",
@@ -436,19 +465,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "bolt",
-      "url": "https://support.bolt.new",
-      "confirmed": "2026-11-27",
-      "first_seen": "2026-11-26",
-      "added": [
-        "07004b"
-      ],
-      "removed": [
-        "66b"
-      ],
-      "checked_then": "2026-09-21"
     },
     {
       "slug": "continue",
@@ -556,17 +572,6 @@
       ],
       "removed": [],
       "checked_then": "2026-09-16"
-    },
-    {
-      "slug": "recraft",
-      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
-      "confirmed": "2026-11-20",
-      "first_seen": "2026-11-19",
-      "added": [],
-      "removed": [
-        "3image"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "hailuo",
