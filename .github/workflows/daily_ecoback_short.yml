@@ -2,12 +2,23 @@ name: Daily EcoBack Short
 
 on:
   schedule:
-    - cron: '0 17 * * *'
+    - cron: '0 7 * * *'    # 08:00 CET 德国早高峰通勤档
+    - cron: '0 12 * * *'   # 13:00 CET 德国午休档
+    - cron: '30 17 * * *'  # 18:30 CET 德国晚间黄金档
   workflow_dispatch:
+    inputs:
+      count:
+        description: '本次手动运行连续生成的视频条数（默认 1，最大建议 3）'
+        required: false
+        default: '1'
 
 permissions:
   contents: write
   id-token: write
+
+concurrency:
+  group: ecoback-daily-short
+  cancel-in-progress: false
 
 jobs:
   run-daily-short:
@@ -40,6 +51,8 @@ jobs:
       - name: Generate and upload daily YouTube Short
         env:
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
+          BATCH_COUNT: ${{ github.event.inputs.count || '1' }}
+          ENABLE_AUTO_COMMENT: 'true'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -54,5 +67,14 @@ jobs:
           git add ecoback_shorts/published_history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update ecoback shorts published history [skip ci]"
-            git push
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              echo "Push attempt $attempt failed; retrying in 5s..."
+              sleep 5
+            done
+            [ "$pushed" -eq 1 ]
           fi
