@@ -1,6 +1,8 @@
 {
  "covered": [],
- "first_party_demand": {},
+ "first_party_demand": {
+  "zero_hit_records": 0
+ },
  "gaps": [
   {
    "kind": "value",
@@ -113,10 +115,86 @@
    "v": 60
   }
  ],
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "geo": "DE",
- "heat_source": "measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden",
- "hot_pages": [],
+ "heat_source": "measured 2026-12-06 (25 pages); no notes",
+ "hot_pages": [
+  {
+   "n7": 18,
+   "p7": 8,
+   "page": "/"
+  },
+  {
+   "n7": 11,
+   "p7": 32,
+   "page": "/guide/klimaanlage-wann-kaufen.html"
+  },
+  {
+   "n7": 6,
+   "p7": 9,
+   "page": "/mcp.html"
+  },
+  {
+   "n7": 4,
+   "p7": 5,
+   "page": "/guide/was-bedeutet-btu.html"
+  },
+  {
+   "n7": 4,
+   "p7": 0,
+   "page": "/kategorie/heizen.html"
+  },
+  {
+   "n7": 4,
+   "p7": 0,
+   "page": "/kategorie/klimaanlagen.html"
+  },
+  {
+   "n7": 3,
+   "p7": 1,
+   "page": "/guide/split-klimaanlage-ohne-kernbohrung.html"
+  },
+  {
+   "n7": 3,
+   "p7": 0,
+   "page": "/kategorie/energie-sparen.html"
+  },
+  {
+   "n7": 3,
+   "p7": 0,
+   "page": "/kategorie/luftqualitaet.html"
+  },
+  {
+   "n7": 2,
+   "p7": 1,
+   "page": "/en/guide/evaporative-cooler-vs-fan.html"
+  },
+  {
+   "n7": 2,
+   "p7": 1,
+   "page": "/guide/heizluefter-stromverbrauch.html"
+  },
+  {
+   "n7": 2,
+   "p7": 2,
+   "page": "/guide/heizung-50-qm.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/homeoffice-warm-bleiben.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/infrarotheizung-garage.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/infrarotheizung-ratgeber.html"
+  }
+ ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [

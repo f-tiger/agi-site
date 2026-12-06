@@ -1,136 +1,137 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
-    "healthy": 31,
-    "membership_ready": null,
-    "paid_members": null,
-    "active_members": null,
-    "opportunities": 6,
+    "healthy": 0,
+    "membership_ready": 0,
+    "paid_members": 0,
+    "active_members": 0,
+    "opportunities": 4,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-05T11:07:38.972Z",
-    "health": "2026-12-04T16:33:32Z",
+    "membership": "2026-12-06T10:49:48.630Z",
+    "health": "2026-12-05T16:43:10Z",
     "ai_referrals": "2026-12-04T16:34:17Z",
-    "opportunities": "2026-12-04",
-    "autopilot_receipt": "2026-12-05"
+    "opportunities": "2026-12-05",
+    "autopilot_receipt": "2026-12-06"
   },
   "input_ages_days": {
     "membership": 0,
     "health": 1,
-    "ai_referrals": 1,
+    "ai_referrals": 2,
     "opportunities": 1,
     "autopilot_receipt": 0
   },
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-05T11:07:38.972Z",
+    "generated": "2026-12-06T10:49:48.630Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": false,
-    "counters_complete": false,
+    "counters_complete": true,
     "sites": [
       {
         "site": "bpj",
         "origin": "https://baipiaoji.com",
         "public": {
-          "ok": false
+          "ok": true,
+          "ready": false,
+          "site": "bpj",
+          "auto_renew": false,
+          "plan_price_units": 9000000,
+          "plan_days": 30
         },
         "admin": {
-          "ok": false
+          "ok": true,
+          "paid_orders": 0,
+          "paid_members": 0,
+          "active_members": 0,
+          "unexpired_pending": 0,
+          "recurring_billing": false
         },
-        "errors": [
-          "public:HTTP 403",
-          "admin:HTTP 403"
-        ]
+        "errors": []
       },
       {
         "site": "agi",
         "origin": "https://agiscorecard.com",
         "public": {
-          "ok": false
+          "ok": true,
+          "ready": false,
+          "site": "agi",
+          "auto_renew": false,
+          "plan_price_units": 9000000,
+          "plan_days": 30
         },
         "admin": {
-          "ok": false
+          "ok": true,
+          "paid_orders": 0,
+          "paid_members": 0,
+          "active_members": 0,
+          "unexpired_pending": 0,
+          "recurring_billing": false
         },
-        "errors": [
-          "public:HTTP 403",
-          "admin:HTTP 403"
-        ]
+        "errors": []
       },
       {
         "site": "eco",
         "origin": "https://getecoback.com",
         "public": {
-          "ok": false
+          "ok": true,
+          "ready": false,
+          "site": "eco",
+          "auto_renew": false,
+          "plan_price_units": 9000000,
+          "plan_days": 30
         },
         "admin": {
-          "ok": false
+          "ok": true,
+          "paid_orders": 0,
+          "paid_members": 0,
+          "active_members": 0,
+          "unexpired_pending": 0,
+          "recurring_billing": false
         },
-        "errors": [
-          "public:HTTP 403",
-          "admin:HTTP 403"
-        ]
+        "errors": []
       },
       {
         "site": "tds",
         "origin": "https://thedollscout.com",
         "public": {
-          "ok": false
+          "ok": true,
+          "ready": false,
+          "site": "tds",
+          "auto_renew": false,
+          "plan_price_units": 9000000,
+          "plan_days": 30
         },
         "admin": {
-          "ok": false
+          "ok": true,
+          "paid_orders": 0,
+          "paid_members": 0,
+          "active_members": 0,
+          "unexpired_pending": 0,
+          "recurring_billing": false
         },
-        "errors": [
-          "public:HTTP 403",
-          "admin:HTTP 403"
-        ]
+        "errors": []
       }
     ],
     "totals": {
-      "paid_orders": null,
-      "paid_members": null,
-      "active_members": null,
-      "unexpired_pending": null
+      "paid_orders": 0,
+      "paid_members": 0,
+      "active_members": 0,
+      "unexpired_pending": 0
     }
   },
   "opportunities": [
-    {
-      "theme": "yc startup not paying for a take home what to do",
-      "site": null,
-      "state": "scout",
-      "score": 3.26,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
     {
       "theme": "tls ssl stats dashboard",
       "site": null,
       "state": "scout",
       "score": 2.12,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
-    {
-      "theme": "converter from 3d movie to normal movie",
-      "site": null,
-      "state": "scout",
-      "score": 2.07,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
-    {
-      "theme": "is there a firebase for agentic backends",
-      "site": null,
-      "state": "scout",
-      "score": 2.07,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -145,10 +146,19 @@
       "supply": 0
     },
     {
-      "theme": "benchmarking top commercial digitizers what software are the leading us digitizi",
+      "theme": "could rumorored crypto advances break bitcoin",
       "site": null,
       "state": "scout",
-      "score": 1.92,
+      "score": 2.04,
+      "days_seen": 1,
+      "demand": 0,
+      "supply": 0
+    },
+    {
+      "theme": "lightweight alternatives to tailwind css for static sites",
+      "site": null,
+      "state": "scout",
+      "score": 2.0,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -271,44 +281,188 @@
   ],
   "actions": [
     {
-      "site": "agiscorecard",
-      "kind": "membership_observability",
-      "priority": 68,
-      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
+      "site": "after35",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
       "evidence": {
-        "public_ok": false
+        "http": "403"
       },
-      "mode": "observe"
+      "mode": "alert"
+    },
+    {
+      "site": "agiscorecard",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
     },
     {
       "site": "baipiaoji",
-      "kind": "membership_observability",
-      "priority": 68,
-      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
       "evidence": {
-        "public_ok": false
+        "http": "403"
       },
-      "mode": "observe"
+      "mode": "alert"
+    },
+    {
+      "site": "buysomething",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "codeword",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "fanzha",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "firstjob",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "gamesledger",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
     },
     {
       "site": "getecoback",
-      "kind": "membership_observability",
-      "priority": 68,
-      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
       "evidence": {
-        "public_ok": false
+        "http": "403"
       },
-      "mode": "observe"
+      "mode": "alert"
+    },
+    {
+      "site": "goldrush",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "gridlings",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "learn",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "powerbill",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
+      "evidence": {
+        "http": "403"
+      },
+      "mode": "alert"
     },
     {
       "site": "thedollscout",
-      "kind": "membership_observability",
-      "priority": 68,
-      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
+      "kind": "site_health",
+      "priority": 100,
+      "reason": "live probe is not HTTP 200",
       "evidence": {
-        "public_ok": false
+        "http": "403"
       },
-      "mode": "observe"
+      "mode": "alert"
+    },
+    {
+      "site": "agiscorecard",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "baipiaoji",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "getecoback",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
+      "site": "thedollscout",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
     },
     {
       "site": "buysomething",
@@ -343,6 +497,30 @@
         "count": 15,
         "query": "labubu meaning",
         "value": 1
+      },
+      "mode": "queue"
+    },
+    {
+      "site": "agiscorecard",
+      "kind": "improve_hot_page",
+      "priority": 52,
+      "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
+      "evidence": {
+        "page": "/will-agi-arrive-2027",
+        "n7": 1508,
+        "p7": 264
+      },
+      "mode": "queue"
+    },
+    {
+      "site": "getecoback",
+      "kind": "improve_hot_page",
+      "priority": 52,
+      "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
+      "evidence": {
+        "page": "/",
+        "n7": 18,
+        "p7": 8
       },
       "mode": "queue"
     },
@@ -383,59 +561,59 @@
   "site_manifests": {
     "agiscorecard": {
       "path": "sites/agiscorecard/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 3
     },
     "baipiaoji": {
       "path": "sites/baipiaoji/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 2
     },
     "getecoback": {
       "path": "sites/getecoback/data/fleet-evolution.json",
-      "action_count": 3
+      "action_count": 5
     },
     "thedollscout": {
       "path": "sites/thedollscout/data/fleet-evolution.json",
-      "action_count": 3
+      "action_count": 4
     },
     "buysomething": {
       "path": "sites/buysomething/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 2
     },
     "goldrush": {
       "path": "sites/goldrush/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 2
     },
     "gridlings": {
       "path": "sites/gridlings/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "gamesledger": {
       "path": "sites/gamesledger/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "after35": {
       "path": "sites/after35/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "learn": {
       "path": "sites/learn/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "fanzha": {
       "path": "sites/fanzha/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "firstjob": {
       "path": "sites/firstjob/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "codeword": {
       "path": "sites/codeword/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     },
     "powerbill": {
       "path": "sites/powerbill/data/fleet-evolution.json",
-      "action_count": 0
+      "action_count": 1
     }
   },
   "growth_policy": {
@@ -516,9 +694,20 @@
   },
   "bpj_trade_quote_growth": {
     "source": "https://baipiaoji.com/api/reach?days=28",
-    "window": null,
+    "window": {
+      "start": "2026-11-08",
+      "end_exclusive": "2026-12-06",
+      "complete_days": 28,
+      "date_basis": "UTC"
+    },
     "accounts": null,
-    "actions": null,
+    "actions": {
+      "signup_open": 0,
+      "ready_own": 0,
+      "ready_demo": 0,
+      "needs_info_own": 0,
+      "needs_info_demo": 0
+    },
     "workbench_use": null,
     "direct_workbench_accounts": null,
     "direct_workbench_use": null,
@@ -529,7 +718,7 @@
     "use_source_coverage": [],
     "initial_target": 25,
     "long_target": 1000,
-    "next_action": "Check whether the current 28 complete UTC days are available before evaluating acquisition."
+    "next_action": "Verify the first-source registration readout before evaluating the signup funnel."
   },
   "tradetwin_growth": {
     "source": "data/fleet-money.json (buysomething /api/pulse)",
