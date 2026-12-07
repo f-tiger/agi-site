@@ -23,11 +23,15 @@ assert.equal(r.unclassified_records,1);assert.equal(r.entries.find(x=>x.block===
 assert.equal(r.daily.reduce((sum,d)=>sum+d.clicks,0),r.clicks);assert.equal(r.entries.reduce((sum,d)=>sum+d.n,0),r.clicks);
 assert(!JSON.stringify(r).includes('customer-private-name'));assert(!JSON.stringify(r).includes('token=secret'));
 assert.equal(parseHomepageClick('/discovery/share/copy'),null);
-for(const [path,destination] of [['/manju/','manju'],['/en/studio/trade-tools/','trade-workbench'],['/en/studio/ai/csv-to-json','ai-tool-workspace'],['/changes.html','allowance-changes'],['/report','site-report'],['/coding-access/','coding-access'],['/en/dev-buying/','dev-buying'],['/ext/siteready.agiscorecard.com','siteready-audit']]){
+for(const [path,destination] of [['/manju/','manju'],['/en/studio/trade-tools/','trade-workbench'],['/en/studio/ai/csv-to-json','ai-tool-workspace'],['/changes.html','allowance-changes'],['/report','site-report'],['/coding-access/','coding-access'],['/en/dev-buying/','dev-buying'],['/ext/siteready.agiscorecard.com','siteready-audit'],['/ext/agiscorecard.com','agiscorecard'],['/siteready-launchpad','siteready-audit'],['/en/siteready-launchpad','siteready-audit']]){
  assert.equal(parseHomepageClick('/home/hero'+path).destination,destination);
  assert.equal(parseHomepageClick('/home/hero'+path+'?query=private'),null);
+ assert.equal(parseHomepageClick('/home/siteready'+path+'?url=https://private-client.example'),null);
 }
 assert.deepEqual(parseHomepageClick('/home/siteready/ext/siteready.agiscorecard.com'),{block:'siteready',destination:'siteready-audit'});
+assert.deepEqual(parseHomepageClick('/home/siteready/ext/agiscorecard.com'),{block:'siteready',destination:'agiscorecard'});
+assert.deepEqual(parseHomepageClick('/home/task-lanes/ext/agiscorecard.com'),{block:'task-lanes',destination:'agiscorecard'});
+assert.equal(parseHomepageClick('/home/siteready/ext/siteready.agiscorecard.com?url=https%3A%2F%2Fsecret.internal'),null);
 const plan=db.prepare('EXPLAIN QUERY PLAN '+HOMEPAGE_SQL).all('2026-09-22','2026-10-01').map(x=>x.detail).join(' ');
 assert.match(plan,/SEARCH hits USING INDEX hits_events/);assert(!plan.includes('SCAN hits'));
 assert.equal((await readHomepageSignals({prepare(){throw Error('unavailable')}},'2026-09-24','2026-10-01')).clicks,null);
@@ -36,8 +40,11 @@ const empty=await readHomepageSignals(binding,'2026-10-03','2026-10-04');assert.
 const post=(headers={},path='/home/hero/studio/')=>onRequestPost({env:{HITS:binding},request:new Request('https://baipiaoji.com/api/hit',{method:'POST',headers:{'user-agent':'Mozilla/5.0 Chrome/153','referer':'https://baipiaoji.com/',...headers},body:JSON.stringify({e:'home',p:path,l:'zh'})})});
 const before=db.prepare('SELECT count(*) n FROM hits').get().n;
 for(const headers of [{'referer':'https://baipiaoji.com/?__ci=1'},{'referer':'https://baipiaoji.com/?qa=1'},{'referer':'https://baipiaoji.com/?ci=1'},{'user-agent':'HeadlessChrome/153'},{'user-agent':'bpj-ci-selfcheck'},{dnt:'1'},{'sec-gpc':'1'}])await post(headers);
-await post({},'/home/hero/account?secret=1');assert.equal(db.prepare('SELECT count(*) n FROM hits').get().n,before);
-await post();await post({},'/discovery/share/copy');assert.equal(db.prepare('SELECT count(*) n FROM hits').get().n,before+2);
+await post({},'/home/hero/account?secret=1');
+await post({},'/home/siteready/ext/siteready.agiscorecard.com?url=https://private-customer.example/staging');
+assert.equal(db.prepare('SELECT count(*) n FROM hits').get().n,before);
+await post();await post({},'/home/siteready/ext/agiscorecard.com');await post({},'/discovery/share/copy');assert.equal(db.prepare('SELECT count(*) n FROM hits').get().n,before+3);
+assert(!JSON.stringify(db.prepare('SELECT path FROM hits').all()).includes('private-customer.example'));
 console.log('PASS homepage daily/language/block/destination aggregates, legacy labels, partial day, privacy, missing≠zero, indexed SQL, QA/bot/DNT/GPC ingestion.');
 
 const liveHTML=`data-home-block="hero" sec.classList.contains('bpj-site-header') !navigator.webdriver`;

@@ -3,10 +3,10 @@ import {DECK_COPY,deckWorkspace} from '../assets/studio/deck-view.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 export function buildDeck({layout,railOf,BASE,LOCALE,site,write,pushPage,faqLd}){
  const lang=LOCALE.code==='zh'?'zh':'en',zh=lang==='zh',L=DECK_COPY[lang],path='/studio/proposal-deck',asset=site.base_url+'/studio-assets',guide=path+'/guide';
- // The homepage is already written at this build stage. Keep this small product
- // entry here so the standard final content hash includes the promotion.
+ // Keep the homepage focused on developer quota and launchpad funnels; ProposalDeck
+ // remains discoverable via /studio/, site search, and /discover/ (site-journeys).
  const homeFile=new URL('../dist/'+(zh?'':'en/')+'index.html',import.meta.url);
- if(existsSync(homeFile)){const original=readFileSync(homeFile,'utf8').replace(/<!-- deck-promotion:start -->[\s\S]*?<!-- deck-promotion:end -->/g,'');const promotion=`<!-- deck-promotion:start --><section class="bpj-journey-section" data-deck-promotion><h2><a href="${BASE}${path}?source=home">${zh?'客户提案，直接交付可编辑 PPT':'Deliver your client proposal as editable PowerPoint'}</a></h2><p>${L.intro}</p><p><a href="${BASE}${path}?source=home">${zh?'免费制作提案演示':'Create a proposal deck free'}</a> · <a href="${BASE}${guide}">${zh?'查看提案、复盘与月报示例':'See proposal, review and report examples'}</a></p></section><!-- deck-promotion:end -->`;write('index.html',original.replace('</main>',promotion+'</main>'));}
+ if(existsSync(homeFile)){const original=readFileSync(homeFile,'utf8'),cleaned=original.replace(/<!-- deck-promotion:start -->[\s\S]*?<!-- deck-promotion:end -->/g,'');if(cleaned!==original)write('index.html',cleaned);}
  const links=`<nav class="crumb"><a href="${BASE}/studio/">${zh?'BPJ 自研工具':'BPJ tools'}</a><span>/</span><a href="${BASE}${path}">ProposalDeck</a><a href="${BASE}${guide}">${zh?'使用说明与示例':'Guide and examples'}</a></nav>`;
  const shell=content=>`${railOf()}<link rel="stylesheet" href="${asset}/deck.css?v=${DECK_VERSION}"><main class="stage deck-main" id="main-content">${links}${content}</main>`;
  const faq=[{q:zh?'这是自动生成 PPT 的 AI Agent 吗？':'Does this automatically run an AI agent?',a:L.aiHint},{q:zh?'可以免费导出和继续修改吗？':'Are exports free and editable?',a:zh?'可以。文字、表格和图表以原生对象导出到 PPTX，讲稿进入演讲者备注。长正文和表格会分页。你可以在 PowerPoint 或兼容软件里继续修改，字体和排版可能随软件变化，请交付前检查。':'Yes. Text, tables and charts are native PPTX objects, with speaker notes. Long text and tables are paginated. Continue editing in PowerPoint or compatible software. Fonts and layout may vary, so review before delivery.'},{q:zh?'哪些功能收费？':'What is paid?',a:L.paid},{q:zh?'客户资料会上传吗？':'Does client material upload?',a:L.privacy}];

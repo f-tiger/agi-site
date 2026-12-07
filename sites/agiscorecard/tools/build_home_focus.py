@@ -70,16 +70,40 @@ def capital_radar(zh):
 </section>'''
 
 def siteready_hero(zh):
-    eyebrow='SiteReady AI · 独立站无障碍合规与 AI 搜索体检' if zh else 'SiteReady AI · Accessibility & AI Search Readiness'
-    title='秒级检测网站 DOM 无障碍合规与 AI 搜索可发现性。' if zh else 'Audit any website’s DOM accessibility and AI search readiness in seconds.'
-    desc=('免费扫描 WCAG / 欧盟 EAA 无障碍缺陷、缺失 aria-label、标题跳级与 llms.txt 结构化引用信号；可选修复方案包（$19 单站 · $49 专业版 · $149 Agency 25 站修复包）。'
-          if zh else
-          'Free instant scan for WCAG / EAA accessibility blockers, missing aria-labels, heading hierarchy jumps, and llms.txt / structured citation signals — plus $19 Starter, $49 Pro, and $149 Agency 25-site remediation packs.')
-    cta='免费扫描网站就绪度 ↗' if zh else 'Run free SiteReady scan ↗'
-    note='免注册秒级 DOM 扫描 · Agency 25 站批量修复包已就绪' if zh else 'No signup · Instant DOM check · Agency 25-site pack ready'
-    return f'''<section class="home-siteready" id="siteready-entry" aria-labelledby="home-siteready-title">
-<div class="home-siteready-copy"><p class="home-siteready-label">{eyebrow}</p><h2 id="home-siteready-title">{title}</h2><p>{desc}</p></div>
-<div class="home-siteready-actions"><a class="focus-primary" href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=internal_banner" target="_blank" rel="noopener" data-siteready-cta="agi_hero">{cta}</a><small>{note}</small></div>
+    if zh:
+        return '''<section class="home-siteready home-builder-strip" id="siteready-entry" aria-labelledby="home-siteready-title">
+<article class="home-builder-card home-builder-primary">
+<p class="home-siteready-label">SiteReady AI · 独立站无障碍与 AI 搜索秒级预检</p>
+<h2 id="home-siteready-title">输入网址，秒查 DOM 无障碍与 llms.txt 就绪度</h2>
+<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">
+<label class="home-builder-label" for="agi-siteready-url-zh">待检测的公开网址</label>
+<div class="home-builder-row"><input id="agi-siteready-url-zh" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard_cn"><input type="hidden" name="utm_medium" value="cn_home"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">免费秒检网站 ↗</button></div>
+</form>
+<p class="home-builder-note">覆盖约 35% 可机器自动检测的 WCAG 2.2 AA DOM 项与脱敏 llms.txt v2.1 预览；属工程自检工具，非法律意见。<a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">打开扫描台 ↗</a></p>
+</article>
+<article class="home-builder-card home-builder-companion">
+<p class="home-siteready-label">白嫖计 BPJ · AI 编程订阅与免费额度核验库</p>
+<h3>官方出处核验：Codex、Claude Code 与 API 免费上限</h3>
+<p>按任务对比 AI 工具免费额度、撞墙限制、商用条款与 API 防爆表预算计算器，每条记录附厂商出处与核查日期。</p>
+<div class="home-builder-links"><a class="focus-secondary" href="https://baipiaoji.com/coding-access/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">AI 编程订阅与中转对比 ↗</a><a class="home-builder-textlink" href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">进入白嫖计免费额度库 ↗</a></div>
+</article>
+</section>'''
+    return '''<section class="home-siteready home-builder-strip" id="siteready-entry" aria-labelledby="home-siteready-title">
+<article class="home-builder-card home-builder-primary">
+<p class="home-siteready-label">SiteReady AI · Accessibility &amp; AI Search Pre-Scan</p>
+<h2 id="home-siteready-title">Audit any website’s DOM &amp; llms.txt readiness</h2>
+<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_hero">
+<label class="home-builder-label" for="agi-siteready-url">Public website URL</label>
+<div class="home-builder-row"><input id="agi-siteready-url" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="home_scanner"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">Scan DOM &amp; llms.txt ↗</button></div>
+</form>
+<p class="home-builder-note">Covers ~35% automated WCAG 2.2 AA DOM checks + sanitized llms.txt v2.1 generator; developer tool, not legal advice. <a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=home_scanner&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Open full scanner ↗</a></p>
+</article>
+<article class="home-builder-card home-builder-companion">
+<p class="home-siteready-label">BPJ · Verified AI Free-Tier &amp; Coding Quota Hub</p>
+<h3>Source-verified Cursor, Claude Code &amp; LLM API limits</h3>
+<p>Compare vendor-sourced coding allowances, relay disclosures, commercial-use terms, and monthly budget-guard calculators for builders.</p>
+<div class="home-builder-links"><a class="focus-secondary" href="https://baipiaoji.com/en/coding-access/?utm_source=agiscorecard&amp;utm_medium=home_builder_strip" target="_blank" rel="noopener">Coding quotas &amp; relays ↗</a><a class="home-builder-textlink" href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=home_builder_strip" target="_blank" rel="noopener">BPJ free-tier directory ↗</a></div>
+</article>
 </section>'''
 
 def hero(d, zh):
@@ -134,9 +158,9 @@ def changes(cl, zh):
 
 def context(d,zh,page_date):
     base='/zh' if zh else '';score=d['thesisTracker']['score'];date=d['thesisTracker']['asOf']
-    sr_copy=('独立站体检：免费秒级检测 DOM 无障碍合规（WCAG/EAA）与 llms.txt AI 搜索就绪度（含 $149 Agency 25 站修复包）— '
+    sr_copy=('独立站体检：免费秒级检测 DOM 无障碍项（约 35% 机器可测 WCAG 2.2 AA）与 llms.txt 就绪度 — '
              if zh else
-             'Website audit: free instant DOM accessibility (WCAG/EAA) & llms.txt AI search readiness scan (+ $149 Agency 25-site pack) — ')
+             'Website audit: free instant DOM accessibility (~35% automated WCAG 2.2 AA) & llms.txt readiness scan — ')
     sr_cta='打开 SiteReady AI ↗' if zh else 'Run SiteReady AI scan ↗'
     return f'''<aside class="evidence-context" aria-label="{'证据与版本' if zh else 'Evidence and versions'}"><p>{'本文版本日期' if zh else 'Article version dated'}: <time>{page_date}</time> · {'台账读数日期' if zh else 'Ledger reading dated'}: <time>{date}</time></p><p>{'命题追踪分数' if zh else 'Thesis score'}: <strong>{score}/100</strong> — {'编辑判定综合分数，不是概率。' if zh else 'an editorial composite, not a probability.'}</p><nav>{action(base+'/progress-index','方法与历史' if zh else 'Method and history','context_method')} {action('/data.json','公开判定数据 JSON' if zh else 'Public verdict data (JSON)','context_data')} {action('/index-history.json','分数历史 JSON' if zh else 'Score history (JSON)','context_history')}</nav><p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">{sr_copy}<a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=internal_banner" target="_blank" rel="noopener" data-siteready-cta="agi_banner">{sr_cta}</a></p></aside>'''
 
@@ -149,12 +173,13 @@ def render():
         p=ROOT/name;s=assets(p.read_text())
         snapshot=json.loads((ROOT/'foresight-assets/home.json').read_text())
         s=re.sub(r'<header.*?</header>',lambda _:snapshot['locales']['zh' if zh else 'en']['header'],s,count=1,flags=re.S)
-        s=re.sub(r'/home-focus/nav\.css\?v=[^\"]+', '/home-focus/nav.css?v=20261003-nav2', s)
-        if '/site-nav/app.mjs' not in s:s=s.replace('</head>','<script type="module" src="/site-nav/app.mjs?v=20261003-nav2"></script>\n</head>')
+        s=re.sub(r'/home-focus/nav\.css\?v=[^\"]+', '/home-focus/nav.css?v=20261120-mcp', s)
+        s=re.sub(r'/site-nav/app\.mjs\?v=[^\"]+', '/site-nav/app.mjs?v=20261120-mcp', s)
+        if '/site-nav/app.mjs' not in s:s=s.replace('</head>','<script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>\n</head>')
         s=re.sub(r'/home-focus/media\.mjs\?v=[^\"]+', '/home-focus/media.mjs?v=20261003-daily1', s)
         if '/home-focus/media.mjs' not in s:s=s.replace('</head>','<script type="module" src="/home-focus/media.mjs?v=20261003-daily1"></script>\n</head>')
-        if '/home-focus/nav.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/home-focus/nav.css?v=20261003-nav2">\n</head>')
-        s=re.sub(r'/home-focus/focus\.css\?v=[^"\s]+', '/home-focus/focus.css?v=20261125', s)
+        if '/home-focus/nav.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp">\n</head>')
+        s=re.sub(r'/home-focus/focus\.css\?v=[^"\s]+', '/home-focus/focus.css?v=20261206', s)
         if '/home-focus/countdown.js' not in s:
             s=s.replace('</head>', '<script type="module" src="/home-focus/countdown.js"></script>\n</head>')
         if '/home-focus/vote.js' not in s:

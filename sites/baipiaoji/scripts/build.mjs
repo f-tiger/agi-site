@@ -705,10 +705,26 @@ if (window.bpjEv && (location.pathname === '/' || location.pathname === '/en/' |
     var sec = a.closest('[data-home-block]') || a.closest('.bpj-site-header,.bpj-footer') || a.closest('section[id],header.hero,nav,footer');
     var id = sec ? (sec.getAttribute('data-home-block') || (sec.classList.contains('bpj-site-header') ? 'site-header' : sec.classList.contains('bpj-footer') ? 'site-footer' : '') || sec.id || sec.tagName.toLowerCase()) : 'other';
     var t = '/ext';
-    try { var u = new URL(a.getAttribute('href'), location.href); t = (u.hostname === location.hostname) ? (u.pathname + (u.hash === '#directory' ? 'directory' : '')) : '/ext/' + u.hostname; } catch (err) {}
+    try { var u = new URL(a.getAttribute('href'), location.href); t = (u.hostname === location.hostname) ? (u.pathname + (u.hash === '#directory' ? 'directory' : u.hash === '#siteready-launchpad' ? 'siteready-launchpad' : '')) : '/ext/' + u.hostname; } catch (err) {}
     window.bpjEv('home', ('/home/' + id + t).slice(0, 200));
     var action = parseHomepageClick('/home/' + id + t);
     if (action) window.dispatchEvent(new CustomEvent('fleet:business', {detail:{name:'home:' + action.block + ':' + action.destination}}));
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target && e.target.closest ? e.target.closest('form[action]') : null;
+    if (!f) return;
+    var sec = f.closest('[data-home-block]');
+    if (!sec) return;
+    var id = sec.getAttribute('data-home-block') || 'other';
+    try {
+      var u = new URL(f.getAttribute('action'), location.href);
+      if (u.hostname !== location.hostname) {
+        var p = ('/home/' + id + '/ext/' + u.hostname).slice(0, 200);
+        window.bpjEv('home', p);
+        var action = parseHomepageClick(p);
+        if (action) window.dispatchEvent(new CustomEvent('fleet:business', {detail:{name:'home:' + action.block + ':' + action.destination}}));
+      }
+    } catch (err) {}
   });
 }
 

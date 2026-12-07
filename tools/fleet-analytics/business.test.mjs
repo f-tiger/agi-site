@@ -113,11 +113,16 @@ test('Every form workbench has the correct property and fixed tool id',()=>{
 });
 
 test('BPJ homepage accepts fixed labels only and keeps repeated clicks',()=>{
- for(const destination of ['manju','trade-workbench','ai-tool-workspace','allowance-changes','site-report']){
+ for(const destination of ['manju','trade-workbench','ai-tool-workspace','allowance-changes','site-report','agiscorecard']){
   assert.deepEqual(businessEvent('baipiaoji.com','/en/',{name:'home:ai-tools:'+destination}),{name:'home_click',home_block:'ai-tools',home_destination:destination,site_edition:'en',repeat:true});
  }
+ assert.deepEqual(businessEvent('baipiaoji.com','/',{name:'home:siteready:agiscorecard'}),{name:'home_click',home_block:'siteready',home_destination:'agiscorecard',site_edition:'zh',repeat:true});
  assert.deepEqual(businessEvent('baipiaoji.com','/en/',{name:'home:hero:tool-directory'}),{name:'home_click',home_block:'hero',home_destination:'tool-directory',site_edition:'en',repeat:true});
- for(const [host,path,detail] of [['baipiaoji.com','/tools/grok',{name:'home:hero:toolbox'}],['getecoback.com','/',{name:'home:hero:toolbox'}],['baipiaoji.com','/',{name:'home:SECRET:toolbox'}],['baipiaoji.com','/',{name:'home:hero:https://private.invalid'}],['baipiaoji.com','/',{name:'home:hero:toolbox',query:'SECRET'}]])assert.equal(businessEvent(host,path,detail),null);
+ assert.deepEqual(businessEvent('baipiaoji.com','/',{name:'siteready:bpj_launchpad'},registeredHosts),{name:'siteready_audit_cta_click',tool_id:'siteready-ai',slot:'bpj_launchpad',site:'baipiaoji.com',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('agiscorecard.com','/cn',{name:'siteready:agi_cn_home'},registeredHosts),{name:'siteready_audit_cta_click',tool_id:'siteready-ai',slot:'agi_cn_home',site:'agiscorecard.com',human_verified:'yes',repeat:true});
+ assert.deepEqual(businessEvent('agiscorecard.com','/',{name:'nav_bpj'}),{name:'nav_bpj',tool_id:'agi-navigation',site_edition:'en',repeat:true});
+ assert.deepEqual(businessEvent('agiscorecard.com','/cn',{name:'nav_bpj'}),{name:'nav_bpj',tool_id:'agi-navigation',site_edition:'zh',repeat:true});
+ for(const [host,path,detail] of [['baipiaoji.com','/tools/grok',{name:'home:hero:toolbox'}],['getecoback.com','/',{name:'home:hero:toolbox'}],['baipiaoji.com','/',{name:'home:SECRET:toolbox'}],['baipiaoji.com','/',{name:'home:hero:https://private.invalid'}],['baipiaoji.com','/',{name:'home:hero:toolbox',query:'SECRET'}],['baipiaoji.com','/',{name:'siteready:bpj_launchpad',url:'https://secret.example'}]])assert.equal(businessEvent(host,path,detail,registeredHosts),null);
 });
 
 test('AI Solo actions stay on public BPJ routes and exclude consultation payloads',()=>{
