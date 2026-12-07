@@ -325,7 +325,8 @@ test('German vacuum bundle questions reach the buying check without stealing bag
  assert.notEqual(searchEntries(index,'Miele Guard S1 Performance oder Guard M1 Cat & Dog: Welche Bodendüse ist dabei?','de')[0]?.entry.u,offer);
 });
 test('Natural needs, umlauts, case and filler words resolve to reviewed tasks',()=>{
- for(const [q,l,path] of [['Wie kann ich kalte Füße','de','/guide/homeoffice-warm-bleiben.html'],['waesche trocknen','de','/waeschetrockner-oder-luftentfeuchter.html'],['dry my clothes','en','/en/guide/heated-airer-vs-dehumidifier.html'],['replacement filter','en','/en/filter-finder.html'],['vocht','nl','/nl/ventilatie-of-luchtontvochtiger.html'],['CBAM','zh-CN','/zh/agents/cbam-supplier-data.html']])assert(searchEntries(index,q,l).some(h=>h.entry.u===path),q);
+ for(const [q,l,path] of [['Wie kann ich kalte Füße','de','/guide/homeoffice-warm-bleiben.html'],['waesche trocknen','de','/waeschetrockner-oder-luftentfeuchter.html'],['dry my clothes','en','/en/guide/heated-airer-vs-dehumidifier.html'],['replacement filter','en','/en/filter-finder.html'],['vocht','nl','/nl/ventilatie-of-luchtontvochtiger.html']])assert(searchEntries(index,q,l).some(h=>h.entry.u===path),q);
+ assert(!index.some(x=>x.u.includes('/agents/')), 'quarantined industrial /agents/ pages must stay out of public search');
  assert.equal(normalize('FÜẞE'),normalize('fuesse'));
  assert.deepEqual(searchEntries(index,'the my','en'),[]);
 });

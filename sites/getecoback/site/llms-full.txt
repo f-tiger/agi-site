@@ -8623,9 +8623,12 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
 [Deutschland](https://getecoback.com/wohnen.html) / Messleitfaden
 
 # Luftfeuchtigkeit messen, ohne vorschnell ein Gerät zu kaufen
+
 Ein Hygrometer ist ein guter Anfang. Aussagekräftig wird es mit einem festen Messort und etwas Kontext: Wie warm war der Raum, wurde gerade geduscht, gelüftet oder Wäsche aufgehängt?
 [Direkt zum Vergleich: 55 % und 60 %](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-vergleichen)
 [Hygrometer an zwei Messorten vergleichen](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-standorte-tauschen)
@@ -15998,7 +16001,7 @@ Manufacturer extraction and power figures; checked on 6 November 2026
 
 The model documents associate 20 L/day with 30°C / 80% RH. That is not a promise for a basement or a laundry load. The linked Comfee documents do not verify figures at the two conditions in this table. Connection ratings or rated input must not be substituted for this missing data.
 Model boundaries: Comfee MDDF-20DEN7 here is the variant without WF. MeacoDry Arete One 20L is neither Arete Two nor One 25L. The UK model page does not verify a German retailer’s equipment, plug, availability or returns. Match voltage, rating plate and manual to the actual offer. Neither candidate replaces investigating moisture sources or suitable ventilation.
-Example calculation: 216 W × 6 h ÷ 1,000 × £0.35/kWh = £0.45. This is not a measured laundry load or a savings promise.
+Example calculation: 216 W × 6 h ÷ 1,000 × €0.35/kWh = €0.45. This is not a measured laundry load or a savings promise.
 Sources checked on 6 November 2026: [Meaco One 20L](https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier) · [Comfee MDDF-20DEN7](https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7) · [Comfee data sheet, page 2](https://www.feelcomfee.com/content/dam/comfee-aem/de/produkte/klimatisieren-heizen/mddf-20den7/comfee-MDDF-20DEN7-Datenblatt.pdf#page=2) · [Comfee operating instructions](https://www.feelcomfee.com/content/dam/comfee-aem/global/products/heating-cooling/dehumidifier-mddf-20den7/DF-Owners-Manual.pdf) · [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/heizen-und-lueften-so-gehts-richtig-10426). Manufacturer figures, not our own measurements. Guidance, not a remote diagnosis.Fictional example, not a product measurement: 250 W × 8 h ÷ 1,000 = 2 kWh; at GBP 0.35/kWh that costs GBP 0.70. A dryer using 1.5 kWh costs GBP 0.525. This assumes the same load and final dryness; room heating and ventilation heat are excluded.
 
 ## Reproducible laundry cost comparison
@@ -16113,6 +16116,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Find out whether cold air comes through a gap or off a cold pane. Check seals, ventilation and repair responsibilities before buying draught-proofing.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/draughty-windows-rented-home.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Find the source without a flame
 With the window shut, observe movement of a light tissue near the frame on a windy day. This is only a rough indication, not an airtightness test. Cold air moving down a cold pane can feel like a draught even with intact seals. Check visible damage and whether the sash closes correctly; do not force the hardware.
@@ -16844,6 +16849,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/fairy-lights-electricity-cost.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -17224,6 +17231,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/heating-night-setback.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Check how quickly the home responds
 A radiator system in a responsive room behaves differently from slow underfloor heating. A well-insulated home may lose little temperature overnight, so a deep setback can add little benefit. Heat pumps and weather-compensated systems can lose efficiency if recovery needs much hotter water. Follow the installer’s control guidance rather than imposing one schedule on every system.
 
@@ -17494,6 +17503,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Compare personal warmth and room heating for home working. Calculate electricity from actual use and keep ventilation, moisture and safety in view.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/keep-warm-working-from-home.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Start with the workspace
 Move away from a cold pane or a draught where possible. Add clothing and floor insulation under your feet without blocking vents or creating trip hazards. Check the existing heating schedule and whether furniture obstructs a radiator. These reversible changes can improve comfort before another appliance is needed.
@@ -18601,6 +18612,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/radiator-not-heating.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## One radiator or the whole home?
 Confirm that heating is scheduled on, that the room needs heat and that the room thermostat is requesting it. A radiator can correctly cool down once its target is reached. If several radiators stay cold, check the permitted user controls and report the pattern; a new radiator head will not repair a boiler or circulation fault.
 
@@ -18718,6 +18731,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/shower-cost-calculator.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -18787,6 +18802,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Check radiator valve compatibility, routines and total costs. Calculate simple payback using your own savings assumptions before buying smart controls.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/smart-radiator-valves-worth-it.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
@@ -21284,382 +21301,6 @@ The following public Australian sources were read on 4 October 2026. Calculation
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
 MCP-Server für Assistenten: https://getecoback.com/mcp
 Editorial buying guidance, not hands-on product testing. The HTML page contains ordinary retailer links; this text view does not.
-
----
-
-# CBAM supplier data missing? Check the O3CI handoff
-
-https://getecoback.com/en/agents/cbam-supplier-data.html
-
-Official sources checked 25 September 2026
-
-Your supplier says the data was shared, but the importer cannot find it. Start by separating portal access, installation identity and data-sharing issues. This tool checks your answers, not the official registry.
-
-For teams already considering the O3CI sharing route. This is not an assessment of whether your goods fall within CBAM, whether an exemption applies, or whether O3CI registration is mandatory for your business.
-
-## Free handoff checker
-
-No login, uploads or personal information. Your answers stay in this page and are never sent. We only count page views, checklist runs and downloads, without cookies.
-
-- Does the non-EU installation operator have working O3CI access?
-
-  Ask the operator to check EU Login, two-factor authentication and the access request status.
-
-- Have both parties agreed which installation record they mean?
-
-  Ask for the installation reference and a named data owner; avoid exchanging unrelated factory records.
-
-- Has the declarant shared the correct EORI with the operator?
-
-  Confirm the declarant identity and EORI directly through your trusted business contact.
-
-- Has the operator confirmed the relevant emissions data is shared?
-
-  Ask which record and reporting period were shared, with whom and when.
-
-- Can the declarant retrieve the record from the registry?
-
-  Ask the declarant to check the third-country installation search in the Emissions area.
-
-## A practical handoff
-
-- Choose one product family and one installation to troubleshoot first.
-
-- Record the problem, owner and next step for each unanswered item.
-
-- Keep sensitive supporting documents in an agreed secure channel, not a public group.
-
-## Common questions
-
-### Does this tool submit anything to the EU?
-
-No. It only prepares a local coordination checklist. Use the official registry for official actions.
-
-### Is shared data automatically verified?
-
-No. Registry sharing is not independent verification. If using actual emissions, consult the Commission's rules for accredited independent verifiers; this checker cannot verify emissions.
-
-### Does a missing verification report in September 2026 prove a failure?
-
-No. The Commission's published timeline places the first verification reports in January 2027. Ask for the status and expected availability, rather than assuming a report must already exist.
-
-### What should I ask my supplier to send next?
-
-Start with one installation and reporting period. Ask for the sharing recipient, retrieval status and, where actual emissions are planned, the verification owner and report status. Use the free request template and an agreed secure channel.
-
-### Can I buy the €299 evidence pack here?
-
-Not yet. €299 is an indicative pilot price, not an active checkout. The separate EcoBack storage membership is not this evidence pack.
-
-## CBAM data shared but not verified: what to request
-
-Treat this as a coordination question, not a failed-compliance verdict. The next step depends on where the handoff stopped.
-
-### Record not visible
-
-Confirm the installation, reporting period and intended recipient together. A resent spreadsheet does not show that the right registry record is visible.
-
-### Record visible, verification unclear
-
-If actual emissions are planned, identify the verification owner and report status. Sharing a record does not replace an accredited independent verifier.
-
-### Report not yet available
-
-Record the planned next step and expected availability. The Commission's timeline puts first reports in January 2027; do not mark an absent report in September 2026 as an automatic failure.
-
-[Download the free supplier request (.txt)](https://getecoback.com/downloads/cbam-supplier-request-en.txt)
-
-Editable text with blank placeholders. Complete it locally and review it before sending. EcoBack does not send messages or upload your files.
-
-The checklist and supplier request template are free. A proposed €299 evidence-pack pilot would organise one product family's bilingual document index and tailored follow-up list. It is not verification or a declaration service. Scope, tax treatment and delivery terms must be agreed before any charge; checkout is not connected.
-
-The EcoBack storage membership is a separate product and does not buy this evidence service.
-
-## Official references
-
-- [Commission: CBAM Registry and O3CI](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-registry_en)
-
-- [Commission: legislation and verification guidance](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en)
-
-- [Commission: verification roles and timeline](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en)
-
-Independent preparation aid. Not an EU service, legal advice, certification, verification or a compliance decision.
-
----
-
-# EUDR geolocation evidence: supplier readiness check
-
-https://getecoback.com/en/agents/eudr-geolocation-evidence.html
-
-Official sources checked 25 September 2026
-
-Coordinates alone are not a complete evidence chain. Check whether each batch can be linked to a current product-scope decision, its production origin, quantity and supporting due-diligence work before a statement is prepared.
-
-This tool records your own readiness answers. It does not determine whether a product is in Annex I, whether your organisation is an operator or trader, whether an exception applies, or whether a due diligence statement is valid.
-
-## Free supplier-evidence pre-check
-
-No login or upload. Your answers stay in this browser page and can be downloaded as a local text checklist; they are never sent. We only count page views, checklist runs and downloads, without cookies.
-
-Confirm the product code, applicable amendment and organisation category before relying on a date.
-
-Planning date shown by the Commission: 30 December 2026.
-
-Planning date shown by the Commission: 30 June 2027.
-
-Commission date for products newly added by Regulation (EU) 2026/2102: 30 December 2027. Confirm your exact product code.
-
-The Regulation covers specified products made from the listed commodities. Confirm the exact product code against the current Annex I and amendments; do not infer scope from the family name alone. Products newly added by Delegated Regulation (EU) 2026/2102 have a separate application date of 30 December 2027.
-
-- Has the exact product code been checked against the current EUDR scope?
-
-  Record the code, legal source version and the person who made the scope decision.
-
-- Is the country of production known for every batch or shipment being reviewed?
-
-  Ask the supplier to map each batch to its country of production.
-
-- Are production plots represented by usable coordinates or areas?
-
-  Request coordinates in an agreed format; the Information System supports map entry and bulk GeoJSON.
-
-- Can the coordinates be linked to the product description, HS code and quantity?
-
-  Create a batch-level cross-reference so location data is not an unlabelled file.
-
-- Are legality and deforestation-free supporting records assigned to the same batch?
-
-  List the evidence owner, document date and batch reference; do not upload confidential files here.
-
-- Has the responsible operator confirmed access to the correct production environment?
-
-  Production submissions have legal value; acceptance-server submissions are for testing only.
-
-## A practical supplier request
-
-- Choose one product code and one shipment instead of asking for every supplier file at once.
-
-- Request a batch-to-plot map plus the named evidence owner.
-
-- Test formatting in the acceptance environment, then complete the authorised production workflow separately.
-
-## Common questions
-
-### Which commodities does EUDR address?
-
-The Commission lists cattle, wood, cocoa, soy, palm oil, coffee and rubber, plus specified derived products. Exact product scope depends on the current legal annex and amendments.
-
-### When does EUDR apply?
-
-The Commission lists 30 December 2026 for large and medium operators and micro or small operators already covered by EUTR, and 30 June 2027 for other micro and small operators. Confirm how your organisation is classified. Products newly added by Delegated Regulation (EU) 2026/2102 apply from 30 December 2027; check the exact code and amendment.
-
-### Can I use the acceptance server for a legal submission?
-
-No. The Commission states that acceptance-server submissions have no legal value. Production-server submissions can have legal value and may be checked by competent authorities.
-
-### Does EcoBack verify my coordinates or documents?
-
-No. This page only creates a local checklist from your answers; it does not access the EU system or verify evidence.
-
-Use this checker before buying help. A proposed €299 evidence-readiness pilot would cover one product family, a bilingual evidence index and supplier request templates. Checkout, tax treatment, scope and delivery terms are not connected or agreed yet.
-
-The EcoBack storage membership is a separate product and does not buy this evidence service.
-
-## Official references
-
-- [European Commission: EUDR overview and application dates](https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en)
-
-- [European Commission: EUDR Information System](https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en)
-
-Independent preparation aid. Not an EU service, legal advice, product-scope decision, certification, verification or due diligence statement.
-
----
-
-# 进口商看不到供应商的 CBAM 数据？先排查 O3CI 交接
-
-https://getecoback.com/zh/agents/cbam-supplier-data.html
-
-官方来源核查日期：2026 年 9 月 25 日
-
-供应商说已经共享数据，进口商却查不到？先分清账号访问、生产设施和数据共享的问题。检查器只整理你的回答，不连接或核验欧盟注册系统。
-
-适用于已经考虑通过 O3CI 共享数据的团队。本页不判断产品是否属于 CBAM、是否适用豁免，也不认定你的企业必须注册 O3CI。
-
-## 免费交接检查器
-
-无需登录或上传个人信息。你的答案只在当前页面处理，不会发送给任何人。我们只统计页面浏览、生成清单和下载的次数，不使用 Cookie。
-
-- 非欧盟生产设施运营者能否正常访问 O3CI？
-
-  请运营者检查欧盟登录账号、双重验证和访问申请状态。
-
-- 双方是否确认了同一个生产设施记录？
-
-  请确认设施标识和资料负责人，避免拿错工厂的记录。
-
-- 申报方是否已向运营者提供正确的 EORI？
-
-  通过可信的业务联系人核对申报方身份和 EORI 编号。
-
-- 运营者是否确认相关排放数据已经共享？
-
-  请说明共享了哪个记录、哪个报告期、向谁共享，以及共享时间。
-
-- 申报方能否在注册系统中检索到该记录？
-
-  请申报方在排放区域检查第三国生产设施的检索入口。
-
-## 把问题变成可执行的交接
-
-- 先选择一个产品族和一处生产设施排查。
-
-- 为未确认事项记录负责人和下一步动作。
-
-- 敏感资料通过双方约定的安全渠道传递，不放在公开群里。
-
-## 常见问题
-
-### 这个工具会向欧盟提交资料吗？
-
-不会。它只在本地整理交接清单，正式操作应在官方注册系统完成。
-
-### 共享了数据，就等于排放已经核查吗？
-
-不是。注册系统中的共享不等于独立核查。采用实际排放数据时，应查阅欧盟委员会关于获认可的独立核查机构的规则；本检查器不能核验排放。
-
-### 2026 年 9 月还没有核查报告，就代表不合规吗？
-
-不能这样判断。欧盟委员会公布的时间线将首批核查报告安排在 2027 年 1 月。应询问当前状态和预计可提供时间，而不是假定报告现在就必须存在。
-
-### 下一步应向供应商索取什么？
-
-先限定一处设施和一个报告期，确认共享对象及检索状态；如拟采用实际排放数据，再确认核查负责人和报告状态。可用本页免费补件模板，通过双方约定的安全渠道沟通。
-
-### 现在可以购买 €299 证据包吗？
-
-暂不可以。€299 是试点参考价，尚未接通收款；另一个 EcoBack 云存储会员并不是此证据包。
-
-## CBAM 数据已共享但未核查：接下来索取什么？
-
-先把它当作资料交接问题，而不是直接判定不合规。下一步取决于交接停在哪个环节。
-
-### 看不到记录
-
-双方一起核对设施、报告期和共享对象。再次发送电子表格，并不能证明注册系统中的正确记录已经可见。
-
-### 能看到记录，但核查状态不清楚
-
-如拟使用实际排放数据，确认核查负责人及报告状态。记录共享不能代替获认可的独立核查机构。
-
-### 报告暂时未出具
-
-记录下一步和预计可提供时间。欧盟委员会时间线将首批报告放在 2027 年 1 月；不能仅因 2026 年 9 月还没有报告就判定失败。
-
-[免费下载供应商补件模板（.txt）](https://getecoback.com/downloads/cbam-supplier-request-zh.txt)
-
-模板含待填写占位符，可在本地编辑，发送前请自行核对。EcoBack 不会代发消息，也不会上传你的文件。
-
-检查清单和供应商补件模板均可免费使用。拟议的 €299 证据包试点针对一个产品族，整理双语资料目录和定制的跟进事项，不提供核查或代申报。收费前需确认服务范围、税费与交付条款，目前未开放结账。
-
-EcoBack 云存储会员是独立产品，不包含此证据服务。
-
-## 官方参考来源
-
-- [欧盟委员会：CBAM 注册系统及 O3CI](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-registry_en)
-
-- [欧盟委员会：法规与核查指引](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en)
-
-- [欧盟委员会：核查参与方与时间线](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en)
-
-独立的资料准备辅助工具。不是欧盟官方服务，不提供法律意见、认证、核查或合规结论。
-
----
-
-# EUDR 地块坐标资料：供应商证据预检
-
-https://getecoback.com/zh/agents/eudr-geolocation-evidence.html
-
-官方来源核查日期：2026 年 9 月 25 日
-
-只有一份坐标文件，并不等于证据链完整。准备尽调声明前，先确认每个批次是否能关联到当前产品范围判断、生产原产地、数量以及相应的尽调资料。
-
-本工具只整理你选择的准备状态，不判断产品是否属于附件一、不认定你的组织属于经营者或交易商、不判断是否适用例外，也不验证尽调声明是否有效。
-
-## 免费供应商证据预检
-
-无需登录或上传。你的答案只在当前浏览器页面处理，可下载为本地文本清单，不会发送给任何人。我们只统计页面浏览、生成清单和下载的次数，不使用 Cookie。
-
-请先确认产品编码、适用修订和企业类别，再使用日期。
-
-欧盟委员会页面列出的准备日期：2026 年 12 月 30 日。
-
-欧盟委员会页面列出的准备日期：2027 年 6 月 30 日。
-
-欧委会公布的 (EU) 2026/2102 新增产品适用日期：2027 年 12 月 30 日。请核对确切产品编码。
-
-法规覆盖这些商品制成的特定产品。必须根据当前附件一及修订确认准确产品代码，不能只凭商品家族名称判断范围。 授权条例 (EU) 2026/2102 新增产品另有适用日期：2027 年 12 月 30 日。
-
-- 是否已按当前 EUDR 产品范围核对准确产品代码？
-
-  记录产品代码、所用法律文本版本以及范围判断负责人。
-
-- 是否掌握本次核查中每个批次或货运的生产国？
-
-  请供应商把每个批次对应到生产国。
-
-- 生产地块是否已有可用的坐标点或区域数据？
-
-  请按约定格式索取坐标；欧盟信息系统支持地图录入及批量 GeoJSON。
-
-- 坐标能否关联到产品描述、HS 编码和数量？
-
-  建立批次级对应表，避免坐标文件无法识别属于哪批产品。
-
-- 合法性及无毁林支持资料是否与同一批次关联？
-
-  记录资料负责人、文件日期和批次标识；不要在本页上传机密文件。
-
-- 负责的经营者是否确认能访问正确的正式环境？
-
-  正式环境提交具有法律效力；验收环境仅用于培训和测试。
-
-## 可执行的供应商补件方式
-
-- 先选择一个产品代码和一票货，不要一次索取供应商所有资料。
-
-- 索取批次到地块的对应表，并明确证据负责人。
-
-- 先在验收环境测试格式，再单独完成已授权的正式环境流程。
-
-## 常见问题
-
-### EUDR 涉及哪些商品？
-
-欧盟委员会列出牛、木材、可可、大豆、棕榈油、咖啡和橡胶，以及特定衍生产品。准确产品范围取决于当前法律附件及修订。
-
-### EUDR 从什么时候适用？
-
-欧盟委员会列出的日期为：大型和中型经营者、以及已受欧盟木材法规约束的微型或小型经营者从 2026 年 12 月 30 日适用；其他微型和小型经营者从 2027 年 6 月 30 日适用。请确认你的组织分类。 授权条例 (EU) 2026/2102 新增产品从 2027 年 12 月 30 日适用，应核对产品编码及修订。
-
-### 验收环境可以用于正式提交吗？
-
-不可以。欧盟委员会明确说明验收环境提交不具有法律效力；正式环境提交具有法律效力，并可能受到主管机关检查。
-
-### EcoBack 会核验坐标或文件吗？
-
-不会。本页只根据你的回答生成本地清单，不连接欧盟信息系统，也不核验资料。
-
-先使用免费检查器。拟议的 €299 证据准备试点针对一个产品家族，提供双语证据目录和供应商补件模板。目前未接通结账，税费、范围和交付条款也尚未约定。
-
-EcoBack 云存储会员是独立产品，不包含此证据服务。
-
-## 官方参考来源
-
-- [欧盟委员会：EUDR 概览与适用日期](https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en)
-
-- [欧盟委员会：EUDR 信息系统](https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en)
-
-独立的资料准备辅助工具。不是欧盟官方服务，不提供法律意见、产品范围判断、认证、核查或尽调声明。
 
 ---
 

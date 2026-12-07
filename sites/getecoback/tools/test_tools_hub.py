@@ -92,11 +92,11 @@ class ToolsHubTest(unittest.TestCase):
     def test_existing_family_pro_and_international_assets_remain_discoverable(self):
         required = {
             "/familienwerkstatt.html", "/en/home-workshop.html", "/pro-werkzeuge.html",
-            "/agents/compliance.html", "/zh/agents/cbam-supplier-data.html",
             "/nl/wonen.html", "/au/fan-running-cost.html", "/it/calcolatore.html",
             "/es/calculadora.html", "/fr/calculateur.html", "/en/solution-calculator.html",
         }
         self.assertTrue(required <= self.tools.keys(), required - self.tools.keys())
+        self.assertFalse(any("/agents/" in k for k in self.tools.keys()))
 
     def test_checker_rejects_stale_categories_with_complete_inventory(self):
         current = B.render(self.tools, 11)

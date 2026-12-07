@@ -15,7 +15,7 @@ import re
 SITE = Path(__file__).resolve().parents[1] / 'site'
 BASE = 'https://getecoback.com'
 NAMES = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'nl': 'Nederlands', 'it': 'Italiano', 'es': 'Español', 'en-AU': 'English (Australia)', 'zh-CN': '中文'}
-ENTRIES = {'de': ('/', 'Startseite'), 'en': ('/en/', 'Home'), 'fr': ('/fr/calculateur.html', 'Calculateur'), 'nl': ('/nl/wonen.html', 'Wonen'), 'it': ('/it/', 'Home'), 'es': ('/es/calculadora.html', 'Calculadora'), 'en-AU': ('/au/home-comfort.html', 'Home comfort'), 'zh-CN': ('/zh/agents/cbam-supplier-data.html', 'CBAM 工具')}
+ENTRIES = {'de': ('/', 'Startseite'), 'en': ('/en/', 'Home'), 'fr': ('/fr/calculateur.html', 'Calculateur'), 'nl': ('/nl/wonen.html', 'Wonen'), 'it': ('/it/', 'Home'), 'es': ('/es/calculadora.html', 'Calculadora'), 'en-AU': ('/au/home-comfort.html', 'Home comfort')}
 COPY = {
  'de': ('Sprache', 'Diese Seite in anderen Sprachen / Regionen', 'Für diese Seite ist noch keine andere Sprachversion verfügbar.', 'Weitere Inhalte nach Sprache', 'Diese Einstiege sind keine Übersetzungen dieser Seite. Lokale Preise, Regeln und Annahmen können abweichen.'),
  'en': ('Language', 'This page in other languages / regions', 'This page is not yet available in another language.', 'Explore other languages', 'These entry points are not translations of this page. Local prices, rules and assumptions may differ.'),

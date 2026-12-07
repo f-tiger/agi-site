@@ -1,2 +1,67 @@
 /assets/search-index.json
   X-Robots-Tag: noindex
+
+# FLEET-GA4-HEADERS
+/analytics-assets/frame.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+/analytics-assets/frame
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+# /FLEET-GA4-HEADERS
+
+# FLEET-WORKER-STATIC-HEADERS
+/analytics-assets/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Frame-Options: SAMEORIGIN
+/analytics-assets/consent.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/collector.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/consent.css
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/frame-loader.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/business.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/legacy.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/campaign.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/engagement.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/registry.mjs
+  X-Fleet-Delivery: static-worker-v1
+/favicon.svg
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=31536000, immutable
+/eco-engagement.mjs
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+/assets/*
+  X-Fleet-Delivery: static-worker-v1
+/css/*
+  X-Fleet-Delivery: static-worker-v1
+/js/*
+  X-Fleet-Delivery: static-worker-v1
+/assets/*.css
+  Cache-Control: public, max-age=86400
+/assets/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.js
+  Cache-Control: public, max-age=86400
+/assets/*.json
+  Cache-Control: public, max-age=3600
+/assets/*.mjs
+  Cache-Control: public, max-age=3600
+/assets/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/css/*.css
+  Cache-Control: public, max-age=86400
+/js/*.js
+  Cache-Control: public, max-age=86400
+# /FLEET-WORKER-STATIC-HEADERS

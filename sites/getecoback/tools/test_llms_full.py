@@ -880,12 +880,13 @@ class LlmsFull(unittest.TestCase):
 
     def test_current_specialized_mirrors_remain_supported(self):
         for relative in ['fr/calculateur.html', 'es/calculadora.html', 'fr/creator-kit.html',
-                         'es/creator-kit.html', 'en/agents/cbam-supplier-data.html',
-                         'zh/agents/eudr-geolocation-evidence.html',
+                         'es/creator-kit.html',
                          'stromtarif-werkstatt.html', 'en/energy-tariff-workbench.html']:
             with self.subTest(relative=relative):
                 path = SITE / relative
                 self.assertEqual(FULL.body_text(path), path.with_suffix('.md').read_text())
+        for quarantined in ['en/agents/cbam-supplier-data.html', 'zh/agents/eudr-geolocation-evidence.html']:
+            self.assertEqual(FULL.body_text(SITE / quarantined), '')
 
     def test_current_winter_articles_keep_every_cited_evidence_url(self):
         for slug in ['klimaanlage-mit-heizfunktion', 'mobile-klimaanlage-ueberwintern',

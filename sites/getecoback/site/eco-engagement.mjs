@@ -27,22 +27,38 @@ export function countryScenarioEvent(pathname, detail) {
 
 // Eco-only additions: an exact public route and a fixed action, never values,
 // selected products, household answers or a share URL. Each is once per page.
+const mcpSetupPages = new Set(['/mcp.html', '/for-agents.html']);
+const mcpSetupAction = 'eco_mcpb_setup_open';
 export function ecoPublicBusinessEvent(pathname, detail) {
   if (!detail || typeof detail !== 'object' || !Object.hasOwn(detail,'name') || Object.keys(detail).length !== 1 || typeof detail.name !== 'string') return null;
-  if (pathname === '/strommess-protokoll.html' && ['eco_meter_guide_view','eco_meter_guide_click'].includes(detail.name))
+  if (mcpSetupPages.has(pathname) && detail.name === mcpSetupAction)
+    return {name:detail.name, tool_id:'eco-offline-mcpb'};
+  if (pathname === '/strommess-protokoll.html' && ['eco_meter_from_guide','eco_meter_guide_view','eco_meter_guide_click'].includes(detail.name))
     return {name:detail.name, tool_id:'eco-meter-guide'};
   if (/^\/(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+\.html)?$/.test(pathname) &&
       !pathname.split('/').some(p => /^(?:auth|api|account|members|widgets|analytics-assets|member-assets)(?:\.html)?$/.test(p)) &&
       ['eco_discovery_open','eco_discovery_task','eco_discovery_result'].includes(detail.name))
     return {name:detail.name, tool_id:'eco-discovery'};
   if (['/guide/luftfeuchtigkeit-senken.html','/guide/richtig-lueften-im-winter.html'].includes(pathname) && ['eco_moisture_example','eco_moisture_check','eco_moisture_save','eco_moisture_export'].includes(detail.name)) return {name:detail.name,tool_id:'eco-moisture-check'};
+  if (pathname === '/guide/richtig-lueften-im-winter.html' && detail.name === 'eco_ventilation_effect')
+    return {name:detail.name, tool_id:'eco-ventilation-effect'};
+  if (pathname === '/guide/luftbefeuchter-ratgeber.html' && detail.name === 'eco_oskar_stock_check')
+    return {name:detail.name, tool_id:'eco-oskar-stock'};
+  if (pathname === '/guide/fensterabdichtung-selber-bauen.html' && detail.name === 'eco_panel_cutout_check')
+    return {name:detail.name, tool_id:'eco-panel-cutout'};
+  if (pathname === '/guide/thermovorhang-ratgeber.html' && detail.name === 'eco_curtain_panel_check')
+    return {name:detail.name, tool_id:'eco-curtain-panels'};
   const country = countryScenarioEvent(pathname, detail);
   if (country) return {name:country, tool_id:pathname === '/wohnen.html' ? 'eco-country-de' : 'eco-country-nl'};
   const routes = {
     '/guide/luftentfeuchter-keller.html': {tool_id:'eco-cellar-drain', names:['eco_cellar_model_open']},
     '/guide/heizdecke-stromverbrauch.html': {tool_id:'eco-personal-warmth', names:['eco_warmth_example','eco_warmth_calculate','eco_warmth_share']},
     '/guide/smarte-heizkoerperthermostate-lohnen-sich.html': {tool_id:'eco-valve-fit', names:['eco_valve_result','eco_valve_official','eco_valve_share']},
-    '/guide/richtig-lueften-im-winter.html': {tool_id:'eco-wall-moisture', names:['eco_dewpoint_example','eco_dewpoint_check']}
+    '/guide/richtig-lueften-im-winter.html': {tool_id:'eco-wall-moisture', names:['eco_dewpoint_example','eco_dewpoint_check']},
+    '/guide/fenster-beschlagen-innen.html': {tool_id:'eco-window-condensation', names:['eco_window_dewpoint_calculate','eco_window_condensation_check','eco_window_width_open']},
+    '/guide/klimaanlage-wann-kaufen.html': {tool_id:'eco-cooling-offer', names:['eco_cooling_offer_check']},
+    '/waeschetrockner-oder-luftentfeuchter.html': {tool_id:'eco-laundry-season', names:['eco_laundry_season_check']},
+    '/produkte.html': {tool_id:'eco-window-width', names:['eco_window_width_check']}
   };
   if (!Object.hasOwn(routes, pathname) || !routes[pathname].names.includes(detail.name)) return null;
   return {name:detail.name, tool_id:routes[pathname].tool_id};
@@ -70,6 +86,15 @@ export function installPublicEngagement() {
     return !!frame?.isConnected && !frame.contentWindow['ga-disable-' + id];
   };
   const actionsSent = new Set();
+  const recordAction = detail => {
+    const action = ecoPublicBusinessEvent(page.pathname, detail);
+    if (!action || !permitted() || actionsSent.has(action.name)) return;
+    actionsSent.add(action.name);
+    // No replay of actions before the existing analytics frame was enabled.
+    (function () { frame.contentWindow.dataLayer.push(arguments); })('event', action.name, {
+      ...fields, tool_id:action.tool_id, transport_type:'beacon'
+    });
+  };
   if (page.pathname === '/guide/luftentfeuchter-keller.html') {
     document.addEventListener('click', event => {
       if (event.isTrusted && event.target.closest?.('.dc-drain-paths a[href^="#modell-"]')) {
@@ -77,14 +102,22 @@ export function installPublicEngagement() {
       }
     });
   }
-  window.addEventListener('fleet:business', event => {
-    const action = ecoPublicBusinessEvent(page.pathname, event.detail);
-    if (!action || !permitted() || actionsSent.has(action.name)) return;
-    actionsSent.add(action.name);
-    // No replay of actions before the existing analytics frame was enabled.
-    (function () { frame.contentWindow.dataLayer.push(arguments); })('event', action.name, {
-      ...fields, tool_id:action.tool_id, transport_type:'beacon'
+  if (page.pathname === '/guide/fenster-beschlagen-innen.html') {
+    document.addEventListener('click', event => {
+      if (event.isTrusted && event.target.closest?.('a[data-window-width-open]')) {
+        window.dispatchEvent(new CustomEvent('fleet:business', {detail:{name:'eco_window_width_open'}}));
+      }
     });
+  }
+  if (mcpSetupPages.has(page.pathname)) {
+    document.addEventListener('click', event => {
+      if (event.isTrusted && event.target.closest?.('a[data-eco-mcpb-setup-open][href="https://github.com/f-tiger/getecoback-mcp#connect"]')) {
+        recordAction({name:mcpSetupAction});
+      }
+    });
+  }
+  window.addEventListener('fleet:business', event => {
+    if (event.detail?.name !== mcpSetupAction) recordAction(event.detail);
   });
   const stop = () => { clearInterval(timer); timer = undefined; frame = undefined; clock.reset(); };
   const active = () => document.visibilityState === 'visible' && document.hasFocus();

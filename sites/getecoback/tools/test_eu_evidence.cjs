@@ -89,11 +89,13 @@ for (const lang of ['en', 'zh']) for (const slug of slugs) {
     }
   });
 }
-if(process.argv.includes('--discovery'))test('Both languages are linked by hub, search, sitemap and AI index',()=>{
+if(process.argv.includes('--discovery'))test('Both languages are quarantined with noindex, follow and excluded from household homepage and sitemap',()=>{
   for(const lang of ['en','zh'])for(const slug of slugs){
     const url=`/${lang}/agents/${slug}.html`;
-    for(const file of ['tools.html','search-index.json','sitemap.xml','llms.txt'])assert.ok(fs.readFileSync(path.join(site,file),'utf8').includes(url),`${file} misses ${url}`);
+    const html=fs.readFileSync(path.join(site,lang,'agents',slug+'.html'),'utf8');
+    assert.match(html,/<meta name="robots" content="noindex,\s*follow">/i);
+    for(const file of ['index.html','en/index.html','sitemap.xml']){
+      assert.ok(!fs.readFileSync(path.join(site,file),'utf8').includes(url),`${file} still exposes quarantined ${url}`);
+    }
   }
-  const entries=JSON.parse(fs.readFileSync(path.join(site,'search-index.json'),'utf8'));
-  assert.equal(entries.find(x=>x.u==='/zh/agents/cbam-supplier-data.html').l,'zh-CN');
 });

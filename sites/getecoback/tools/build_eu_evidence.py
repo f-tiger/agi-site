@@ -73,6 +73,7 @@ def render(t):
     body = f'''<!doctype html>
 <html lang="{TAGS[lang]}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>{esc(t['title'])} | EcoBack</title>
 <meta name="description" content="{esc(t['description'])}">
 <link rel="canonical" href="{url}">
@@ -102,7 +103,7 @@ def render(t):
 {request_section}<section class="faq" id="faq"><h2>{esc(t['faqTitle'])}</h2>{faqs}</section>
 <section class="panel" id="pricing"><h2>{esc(t['offerTitle'])}</h2><p>{esc(t['offer'])}</p><p class="small muted">{c['paid']}</p>{pricing_cta}</section>
 <section class="sources" id="sources"><h2>{esc(t['sourcesTitle'])}</h2><ul>{sources}</ul><p class="small muted">{esc(t['disclaimer'])}</p></section>
-</main><footer class="eb-footer"><div class="wrap"><strong>EcoBack</strong><p>{esc(t['disclaimer'])}</p><a href="/tools.html">{c['tools']}</a> · <a href="/datenschutz.html">{c['privacy']}</a> · <a href="/kontakt.html">{c['contact']}</a></div></footer>
+</main><footer class="eb-footer"><div class="wrap"><strong>EcoBack</strong><p>{esc(t['disclaimer'])}</p><a href="/tools.html">{c['tools']}</a> · <a href="/datenschutz.html">{c['privacy']}</a> · <a href="/kontakt.html">{c['contact']}</a> · <a href="https://www.youtube.com/@ecobackde">EcoBack auf YouTube · @ecobackde</a></div></footer>
 </body></html>
 '''
     md = [f'# {t["title"]}', url, t['checked'], t['intro'], t['boundary'], '## '+t['checkTitle'], t['privacy']]
@@ -119,8 +120,18 @@ def render(t):
     return body, '\n\n'.join(md)+'\n'
 
 
+def strip_discovery(path):
+    """Ensure off-topic industrial CBAM/EUDR blocks do not appear on household climate surfaces."""
+    if not path.exists():
+        return
+    h = path.read_text()
+    cleaned = re.sub(r'\n?<!--eco-evidence:start-->.*?<!--eco-evidence:end-->', '', h, flags=re.S)
+    if cleaned != h:
+        put(path, cleaned)
+
+
 def discovery(path, lang):
-    """A focused entry on existing homes/workbench/compliance, without new nav tiers."""
+    """Cross-link only within quarantined compliance overview pages."""
     if not path.exists():
         return
     en = lang == 'en'
@@ -130,12 +141,11 @@ def discovery(path, lang):
     block = f'<!--eco-evidence:start--><section id="eu-evidence-tools" style="max-width:1080px;margin:26px auto;padding:0 20px"><div style="background:#fff;border:1px solid #dce7ed;border-left:4px solid #2ea86b;border-radius:12px;padding:20px"><h2 style="font-size:22px;color:#0a4d7a;margin:0 0 8px">{title}</h2><p style="color:#5b6b78;margin:0 0 8px">{desc}</p><div>{links}</div></div></section><!--eco-evidence:end-->'
     h = path.read_text()
     h = re.sub(r'\n?<!--eco-evidence:start-->.*?<!--eco-evidence:end-->', '', h, flags=re.S)
-    # Keep the home page's first H2 in place: the household-link injector uses it.
-    anchor = '<!--/EB_HOMETABLE-->' if path == SITE/'index.html' else '</header>'
+    anchor = '</header>'
     if anchor not in h:
         raise ValueError(f'Missing discovery anchor in {path}')
     h = h.replace(anchor, anchor+'\n'+block, 1)
-    put(path,h)
+    put(path, h)
 
 
 def main():
@@ -148,9 +158,11 @@ def main():
         if t.get('request'):
             template = '\n\n'.join([t['title'],t['checked'],BASE+route(t['topic'],t['lang']),*t['request']['template'],t['sourcesTitle'],*['%s\n%s'%(label,url) for url,label in t['sources']]])+'\n'
             put(SITE/'downloads'/f'cbam-supplier-request-{t["lang"]}.txt',template)
-    for p, lang in [('index.html','de'),('en/index.html','en'),('pro-werkzeuge.html','de'),('agents/compliance.html','de'),('en/agents/compliance.html','en')]:
-        discovery(SITE/p,lang)
-    print('EU evidence: CBAM + EUDR, English + Chinese, native EcoBack pages and discovery links')
+    for p in ('index.html', 'en/index.html', 'pro-werkzeuge.html'):
+        strip_discovery(SITE / p)
+    for p, lang in [('agents/compliance.html', 'de'), ('en/agents/compliance.html', 'en')]:
+        discovery(SITE / p, lang)
+    print('EU evidence: CBAM + EUDR rendered with noindex, follow quarantine; removed from household homepages')
 
 
 if __name__ == '__main__':

@@ -104,9 +104,12 @@ def main():
             if not f.endswith(".html"):
                 continue
             full = os.path.join(dirpath, f)
+            rel_check = "/" + os.path.relpath(full, SITE).replace(os.sep, "/")
+            if "/agents/" in rel_check:
+                continue
             html = open(full, encoding="utf-8").read()
             if NOINDEX_RE.search(html):
-                continue  # legal pages etc. stay out of the sitemap
+                continue  # legal and quarantined pages stay out of the sitemap
             m = CANON_RE.search(html)
             if m:
                 url = m.group(1)

@@ -426,5 +426,27 @@ class CatalogTest(unittest.TestCase):
             # Building at another time does not fabricate editorial freshness.
             self.assertIn('"dateModified":"2026-11-13"',C.render(data,dt.date(2027,1,1)))
 
+    def test_verified_asin_renders_direct_dp_link_and_withdraws_when_stale_or_invalid(self):
+        data=fixture()
+        data['products'][0]['asin']='B07KJX6RDK'
+        data['products'][0]['asin_checked_at']='2026-11-13'
+        html=C.render(data,dt.date(2026,11,13))
+        doc=Document(html)
+        merchants=[a for a in doc.links if a.get('href','').startswith('https://www.amazon.')]
+        self.assertEqual(len(merchants),1)
+        self.assertEqual(merchants[0]['href'],'https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21')
+        self.assertEqual(merchants[0]['rel'],'sponsored noopener')
+        self.assertEqual(merchants[0]['data-affiliate-event'],'affiliate_outbound_click')
+        self.assertIn('Anzeige · Geprüfte Produktseite.',html)
+        md=C.to_markdown(html,C.ROUTE,'de')
+        self.assertNotIn('amazon.',md)
+        self.assertNotIn('getecoback-21',md)
+        stale=C.render(data,dt.date(2027,3,1))
+        self.assertNotIn('amazon.de/dp/',stale)
+        self.assertIn('Händlersuche pausiert',stale)
+        for bad_asin in ['1234567890','B0SHORT','C07KJX6RDK','b07kjx6rdk']:
+            broken=copy.deepcopy(data);broken['products'][0]['asin']=bad_asin
+            with self.assertRaises(ValueError):C.validate(broken)
+
 
 if __name__=='__main__':unittest.main()

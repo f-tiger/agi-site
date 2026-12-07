@@ -395,11 +395,6 @@ Die Antworten enthalten Quellen zum Nachlesen; ob ein Assistent sie zitiert, ent
 [Rechner als Widget für deine Website →](https://getecoback.com/widgets.html)
 [llms.txt — Maschinenlesbare Übersicht dieser Website →](https://getecoback.com/llms.txt)
 
-Weitere MCP-Server desselben Betreibers (englischsprachig):
-US-Importzölle mit Quellen und Datum ·
-geprüfte Gratis-Kontingente von KI-Tools ·
-ein Verzeichnis von MCP-Servern mit Prüfdatum je URL.
-
 ## Haushalt: Modell, Messung und Etikett prüfen
 [Filterkannen](https://getecoback.com/api/mcp-tools?category=Filterkannen&view=compact) · [Textilzeichen](https://getecoback.com/api/mcp-tools?category=Textilzeichen&view=compact) · [Türbodenspalt](https://getecoback.com/api/mcp-tools?category=T%C3%BCrbodenspalt&view=compact) · [Roboterpflege](https://getecoback.com/api/mcp-tools?category=Roboterpflege&view=compact) · [Kühlgerätekauf](https://getecoback.com/api/mcp-tools?category=K%C3%BChlger%C3%A4tekauf&view=compact) · [LED-Kaufprüfung](https://getecoback.com/api/mcp-tools?category=LED-Kaufpr%C3%BCfung&view=compact)
 

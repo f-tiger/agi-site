@@ -1,0 +1,51 @@
+name: eco ASIN sync & self-healing refresh
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eco-asin-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard — operate on main tip
+        run: |
+          git fetch origin main -q && git reset --hard origin/main
+      - name: Install Playwright Chromium for Tier B fallback
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install chromium
+      - name: Run 5-gate ASIN sync & --refresh self-healing check
+        working-directory: sites/getecoback
+        env:
+          AMAZON_PAAPI_ACCESS_KEY: ${{ secrets.AMAZON_PAAPI_ACCESS_KEY }}
+          AMAZON_PAAPI_SECRET_KEY: ${{ secrets.AMAZON_PAAPI_SECRET_KEY }}
+        run: |
+          python3 tools/test_sync_asins.py
+          python3 tools/sync_asins.py --browser --refresh --apply
+          python3 tools/winter_products.py
+          python3 tools/build_product_catalog.py
+          python3 tools/build_asin_links.py
+          python3 tools/check_storage_veto.py
+      - name: Commit verified ASIN updates if any changed
+        run: |
+          if git diff --quiet sites/getecoback/data/winter-products-de.json sites/getecoback/data/product-catalog.json sites/getecoback/tools/build_structure.py; then
+            echo "No ASIN assignments changed — skipping commit"
+            exit 0
+          fi
+          git config user.name "EcoBack Automation"
+          git config user.email "noreply@getecoback.com"
+          git add sites/getecoback/data/winter-products-de.json sites/getecoback/data/product-catalog.json sites/getecoback/data/asin-sync-report.json sites/getecoback/tools/build_structure.py sites/getecoback/site
+          git commit -m "chore(eco): automated 5-gate ASIN sync and self-healing refresh"
+          git pull --rebase --autostash origin main
+          git push

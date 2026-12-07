@@ -2071,13 +2071,29 @@ export default {
       }
     }
 
+    // Removed pages answer 410 before any redirect, asset or markdown lookup (see GONE PAGES).
+    const gone = goneResponse(url.pathname);
+    if (gone) return gone;
+
+    const rootHtmlMatch = /^\/([a-z0-9-]+)\.html$/.exec(url.pathname);
+    if (rootHtmlMatch && GONE_PAGES.has(rootHtmlMatch[1])) {
+      return goneResponse(`/guide/${rootHtmlMatch[1]}.html`);
+    }
+    if (rootHtmlMatch && rootHtmlMatch[1] !== "404" && !GONE_PAGES.has(rootHtmlMatch[1]) && env && env.ASSETS) {
+      const slug = rootHtmlMatch[1];
+      const probeRoot = await env.ASSETS.fetch(new Request(new URL(`/${slug}.html`, "https://getecoback.com")));
+      if (probeRoot.status === 404) {
+        const probeGuide = await env.ASSETS.fetch(new Request(new URL(`/guide/${slug}.html`, "https://getecoback.com")));
+        if (probeGuide.status === 200) {
+          url.pathname = `/guide/${slug}.html`;
+          return Response.redirect(url.toString(), 301);
+        }
+      }
+    }
+
     if (changed) {
       return Response.redirect(url.toString(), 301);
     }
-
-    // Removed pages answer 410 before any asset or markdown lookup (see GONE PAGES).
-    const gone = goneResponse(url.pathname);
-    if (gone) return gone;
 
     if (wantsMarkdown(request, url.pathname)) {
       const assetPath = DIR_INDEXES.has(url.pathname) ? url.pathname + "index.html" : url.pathname;

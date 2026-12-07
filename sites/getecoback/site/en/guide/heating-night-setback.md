@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/heating-night-setback.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Check how quickly the home responds
 A radiator system in a responsive room behaves differently from slow underfloor heating. A well-insulated home may lose little temperature overnight, so a deep setback can add little benefit. Heat pumps and weather-compensated systems can lose efficiency if recovery needs much hotter water. Follow the installer’s control guidance rather than imposing one schedule on every system.
 

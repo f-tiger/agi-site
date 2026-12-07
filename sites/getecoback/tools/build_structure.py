@@ -92,10 +92,11 @@ CAT_OF.update({slug: page['cat'] for slug, page in WINTER_PAGES.items()})
 NAV = ("<!--EB_NAV--><nav class=\"eb-nav\"><div class=\"eb-nav-in\">"
        "<a class=\"eb-logo\" href=\"/\">❄️ EcoBack</a>"
        "<div class=\"eb-links\">"
+       "<a href=\"/produkte.html\">Produkte</a>"
+       "<a href=\"/winter-energiesparen.html\">Winter-Check</a>"
        "<a href=\"/kategorie/heizen.html\">Heizen</a>"
        "<a href=\"/kategorie/luftqualitaet.html\">Luftqualität</a>"
        "<a href=\"/kategorie/klimaanlagen.html\">Klimaanlagen</a>"
-       "<a href=\"/kategorie/energie-sparen.html\">Energie sparen</a>"
        "<a class=\"eb-nav-tools\" href=\"/tools.html\">🧮 Tools</a>"
        "</div></div></nav><!--/EB_NAV-->\n")
 
@@ -758,6 +759,11 @@ MODEL_ASIN = {
     # ("COMFEE' Luftentfeuchter 20L/Tag … MDDF-20DEN7") — non-WF confirmed —
     # + amazon.es/.ae/.co.uk + ubuy
     "Comfee MDDF-20DEN7": "B07KJX6RDK",
+    "MeacoDry Arete Two 12L": "B0D2Q8DF1M",
+    "MeacoDry Arete One 25L": "B09477NMMJ",
+    "Trotec TTK 53 E": "B08T9HDMCZ",
+    "Könighaus P600 Eco (600 W)": "B0BWFPKH28",
+    "FRITZ!Smart Thermo 302": "B0G2T5J493",
     # Storage rows removed 2026-09-27 (storage shelf taken down).
 }
 ASIN_RE = re.compile(r"^B[0-9A-Z]{9}$")
@@ -2494,7 +2500,7 @@ def poplive_block():
     titles = {}
     for path in sorted(glob.glob(os.path.join(GUIDE, "*.html"))):
         slug = os.path.basename(path)[:-5]
-        if slug == "404":
+        if slug == "404" or slug.endswith("-betriebskosten"):
             continue
         h = open(path, encoding="utf-8").read()
         t = h1(h)
@@ -2548,11 +2554,13 @@ NEWEST_N = 12
 def newest_guides(n=NEWEST_N):
     rows = []
     for path in glob.glob(os.path.join(GUIDE, "*.html")):
+        slug = os.path.basename(path)[:-5]
+        if slug.endswith("-betriebskosten"):
+            continue
         page = open(path, encoding="utf-8").read()
         m = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', page)
         if not m:
             continue
-        slug = os.path.basename(path)[:-5]
         rows.append((m.group(1), slug, h1(page) or slug))
     rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
     return rows[:n]
@@ -2592,13 +2600,12 @@ def current_season():
     return season_of(month)
 
 
-# Homepage top strip for September–February: the same products as the autumn
-# block (home_storage_block), no named model beyond the dehumidifier that block
-# already names.
+# Homepage top strip for September–February: concrete verified flagship models
+# resolving directly to /dp/<ASIN>?tag=getecoback-21 product pages.
 HOME_COLD_PICKS = [
-    ("Hygrometer", "Erst messen", "", "", "hygrometer+innen", "dehum"),
-    ("Comfee MDDF-20DEN7", "Keller-Favorit", "", "", "Comfee+MDDF-20DEN7+Luftentfeuchter", "dehum"),
-    ("Infrarotheizung mit Thermostat", "Heizen ohne Dauerlauf", "", "", "infrarotheizung+mit+thermostat", "heater"),
+    ("MeacoDry Arete Two 12L", "10-°C-Kellerdaten", "", "", "MeacoDry+Arete+Two+12L+Luftentfeuchter", "dehum"),
+    ("Comfee MDDF-20DEN7", "Keller-Favorit", "", "", "Comfee+MDDF-20DEN7", "dehum"),
+    ("Könighaus P600 Eco (600 W)", "Heizen mit Thermostat", "", "", "K%C3%B6nighaus+Infrarotheizung+Eco+600+W+wei%C3%9F", "heater"),
 ]
 
 
@@ -3598,9 +3605,9 @@ def home_storage_block():
     def card(badge, bg, svg, title, desc, pros, cons, term):
         checks = {
             'Comfee MDDF-20DEN7': ('Temperatur im Raum, Entzugsleistung bei diesen Bedingungen, Schlauchanschluss und Geräusch prüfen.', '/guide/luftentfeuchter-keller.html'),
-            'Adsorptions-Luftentfeuchter': ('Für die gemessene Raumtemperatur vergleichen; Stromaufnahme und geplante Laufzeit mitrechnen.', '/guide/luftentfeuchter-keller.html'),
-            'Infrarotheizung mit Thermostat': ('Wattzahl und tägliche Nutzungsdauer rechnen; Montageort und Herstellerfreigabe prüfen.', '/guide/heizkosten-vergleich-rechner.html'),
-            'Hygrometer': ('Vorhandenes Messgerät zuerst nutzen. Sonst Messbereich und Genauigkeit vergleichen.', '/guide/fenster-beschlagen-innen.html'),
+            'MeacoDry Arete Two 12L': ('Dokumentierte 10-°C-Prüfwerte (1,97 L/Tag bei 111 W) mit der gemessenen Kellertemperatur abgleichen.', '/guide/luftentfeuchter-keller.html'),
+            'Könighaus P600 Eco (600 W)': ('Wattzahl und tägliche Nutzungsdauer rechnen; Steckdosenthermostat und Herstellerfreigabe prüfen.', '/guide/heizkosten-vergleich-rechner.html'),
+            'FRITZ!Smart Thermo 302': ('Kompatible FRITZ!Box mit DECT (FRITZ!OS ab 6.83) und Ventilgewinde am Heizkörper vorher prüfen.', '/guide/smarte-heizkoerperthermostate-lohnen-sich.html'),
         }
         check, guide = checks[title]
         return ('<div class="eb-shop-card"><span class="cro-spec">' + badge + '</span>'
@@ -3610,28 +3617,24 @@ def home_storage_block():
                 '<p class="ds"><strong>Vor dem Kauf:</strong> ' + check + '</p>'
                 '<p><a href="' + guide + '">Passt das zu meinem Raum? →</a></p>'
                 '<div class="pr">Preis, Variante und Lieferumfang beim Händler prüfen</div>'
-                '<a class="go" href="' + amazon_url(term, title) + '" target="_blank" rel="sponsored noopener">Preis auf Amazon prüfen →</a></div></div>')
+                '<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="' + amazon_url(term, title) + '" target="_blank" rel="sponsored noopener">Preis auf Amazon prüfen →</a></div></div>')
     cards = (
-        card('Modell vergleichen', 'linear-gradient(135deg,#eaf6ff,#cfe6f7)', drip, 'Comfee MDDF-20DEN7',
-             'Kompressor-Modell mit Hygrostat und Dauerablauf. Die Nennleistung ist kein Versprechen für deinen Keller.',
-             'Hygrostat &amp; Schlauchanschluss an Bord', 'Kompressor verliert unter ca. 10–15 °C Leistung',
-             'Comfee+MDDF-20DEN7+Luftentfeuchter')
-        # 2026-09-27: this card was "Pro Breeze 20 L — das aktuell meistgesuchte
-        # Einzelmodell", a present-tense Trends claim written in August that no
-        # current reading supports. Replaced by the cold-room answer the site's
-        # own pages give (desiccant-vs-compressor, luftentfeuchter-zieht-kein-wasser).
-        + card('Für kalte Räume', 'linear-gradient(135deg,#eaf6ff,#cfe6f7)', drip, 'Adsorptions-Luftentfeuchter',
-               'Unter etwa 15 °C verliert ein Kompressorgerät Leistung — für Keller, Garage und unbeheizte Räume ist diese Bauart gemacht.',
-               'Arbeitet auch in kalten Räumen', 'Braucht pro Stunde meist mehr Strom',
-               'adsorptions+luftentfeuchter')
-        + card('Heizen ohne Dauerlauf', 'linear-gradient(135deg,#fff7ed,#fed7aa)', heat, 'Infrarotheizung mit Thermostat',
-               'Strahlungswärme für Bad, Büro oder Garage — mit Thermostat schaltet sie nur, wenn der Raum es braucht.',
-               'Thermostat = der eigentliche Spar-Hebel', 'Watt-Bedarf vorher rechnen (Rechner oben)',
-               'infrarotheizung+mit+thermostat')
-        + card('Vor jedem Kauf', 'linear-gradient(135deg,#eefaf3,#cdeede)', hyg, 'Hygrometer',
-               'Ob Keller, Bad oder Schlafzimmer zu feucht sind, entscheidet der Messwert — nicht die Nase.',
-               'Wenige Euro, beantwortet die erste Frage', 'Ersetzt keine Ursachen-Behebung',
-               'hygrometer+innen'))
+        card('Keller &amp; Waschküche', 'linear-gradient(135deg,#eaf6ff,#cfe6f7)', drip, 'Comfee MDDF-20DEN7',
+             'Kompressor-Modell mit 3-Liter-Tank, Hygrostat und Dauerablauf. Die Nennleistung ist kein Versprechen für kalte Keller.',
+             'Hygrostat &amp; Schlauchanschluss an Bord', 'Kompressor verliert unter ca. 12–15 °C Leistung',
+             'Comfee+MDDF-20DEN7')
+        + card('Mit 10-°C-Prüfwerten', 'linear-gradient(135deg,#eaf6ff,#cfe6f7)', drip, 'MeacoDry Arete Two 12L',
+               'Ausgewiesene Kältedaten laut deutscher Anbietertabelle: 1,97 L/Tag bei 111 W (10 °C / 60 % RH) und Wäschemodus.',
+               'Belegte 10-°C-Werte &amp; nur 111 W Aufnahme', '2,5-Liter-Tank kleiner als bei 20L-Geräten',
+               'MeacoDry+Arete+Two+12L+Luftentfeuchter')
+        + card('Heizen mit Thermostat', 'linear-gradient(135deg,#fff7ed,#fed7aa)', heat, 'Könighaus P600 Eco (600 W)',
+               '600-W-Infrarotpaneel inklusive Steckdosenthermostat — schaltet am Sollwert ab statt durchzulaufen.',
+               'Steckdosenthermostat begrenzt die Laufzeit', 'Für Zonenwärme, nicht als Vollheizung im Altbau',
+               'K%C3%B6nighaus+Infrarotheizung+Eco+600+W+wei%C3%9F')
+        + card('Heizkörper regeln', 'linear-gradient(135deg,#eefaf3,#cdeede)', hyg, 'FRITZ!Smart Thermo 302',
+               'DECT-ULE-Thermostat (Art. 20003120) für Haushalte mit vorhandener FRITZ!Box — ohne zusätzliche Bridge.',
+               'Direkt an kompatibler FRITZ!Box ohne extra Hub', 'Ventiladapter und FRITZ!Box-Modell vorab prüfen',
+               'FRITZ+Smart+Thermo+302+20003120'))
     tools = [
         ('💧', 'Taupunkt-Check: Lüften — hilft es gerade oder schadet es?', '/guide/keller-lueften-sommer.html'),
         ('🔥', 'Heizkosten-Vergleich: Was kostet welche Heizart?', '/guide/heizkosten-vergleich-rechner.html'),

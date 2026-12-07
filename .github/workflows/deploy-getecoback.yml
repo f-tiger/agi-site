@@ -200,7 +200,11 @@ jobs:
           node --test tools/test_product_category_tools.mjs
           python3 tools/build_product_catalog.py
           python3 tools/link_product_catalog.py
+          python3 tools/build_go_hub.py
+          python3 tools/build_winter_handoff.py
           python3 tools/build_structure.py
+          python3 tools/test_sync_asins.py
+          node --test tools/test_root_guide_redirects.mjs
           python3 -m unittest discover -s tools -p test_heatpump_intent.py
           python3 -m unittest discover -s tools -p test_toppick_anchor.py
           python3 -m unittest discover -s tools -p test_buyer_comparison.py
@@ -493,10 +497,11 @@ jobs:
       # Order only after those builders; otherwise they undo the winter order.
       - name: Order homepage sections by season
         run: |
-          python3 tools/test_home_order.py
-          python3 tools/build_home_order.py
-          # Final writers can rebuild household pages; restore catalog entries last.
+          # Final writers can rebuild household pages; restore catalog entries before ordering.
           python3 tools/link_product_catalog.py
+          python3 tools/build_home_order.py
+          python3 tools/build_home_order.py --check
+          python3 tools/test_home_order.py
           python3 tools/build_social_previews.py
           python3 tools/build_social_previews.py --check
           python3 tools/build_german_entry.py

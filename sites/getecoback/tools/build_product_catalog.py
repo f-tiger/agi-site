@@ -34,7 +34,8 @@ DESCRIPTION = 'Vergleiche konkrete Haushaltsgeräte nach Aufgabe und genauer Var
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 PRODUCT_FIELDS = ('id', 'category', 'name', 'brand', 'variant', 'role', 'facts',
                   'limit', 'source', 'source_label', 'query', 'checked', 'status')
-FORBIDDEN = {'asin', 'tag', 'affiliate_tag', 'merchant_url', 'affiliate_url', 'price', 'rating', 'stock'}
+ASIN_RE = re.compile(r'^B[0-9A-Z]{9}$')
+FORBIDDEN = {'tag', 'affiliate_tag', 'merchant_url', 'affiliate_url', 'price', 'rating', 'stock'}
 
 
 # These comparisons have their own reviewed catalogs and merchant eligibility.
@@ -552,6 +553,12 @@ def validate(data):
             raise ValueError('Missing reviewed product fields')
         if FORBIDDEN.intersection(product):
             raise ValueError('Merchant, price, stock and rating fields are not catalog inputs')
+        asin = product.get('asin')
+        if asin is not None and (not isinstance(asin, str) or not ASIN_RE.fullmatch(asin)):
+            raise ValueError('Invalid ASIN: ' + str(product.get('id')))
+        asin_checked = product.get('asin_checked_at')
+        if asin_checked is not None:
+            date(asin_checked)
         key, model, query = product['id'], normalized(product['brand'] + ' ' + product['name']), normalized(product['query'])
         if not SLUG.fullmatch(key) or key in ids or model in models or query in queries:
             raise ValueError('Invalid or duplicate exact model identity')
@@ -665,8 +672,25 @@ def render(data, today=None):
             if product['category'] != category['id']:
                 continue
             if eligible(product, data, today):
-                url = 'https://www.amazon.de/s?' + urlencode({'k': product['query'], 'tag': 'getecoback-21'})
-                merchant = f'<p class="pc-commerce"><a href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener">Modellsuche bei Amazon.de →</a><small>Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.</small></p>'
+                asin = product.get('asin')
+                if asin:
+                    url = f'https://www.amazon.de/dp/{asin}?tag=getecoback-21'
+                    merchant = (
+                        f'<p class="pc-commerce"><a href="{esc(url)}" target="_blank" '
+                        f'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" '
+                        f'data-store-tag="getecoback-21" data-slot="product_card">'
+                        f'Produktseite bei Amazon.de →</a>'
+                        f'<small>Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.</small></p>'
+                    )
+                else:
+                    url = 'https://www.amazon.de/s?' + urlencode({'k': product['query'], 'tag': 'getecoback-21'})
+                    merchant = (
+                        f'<p class="pc-commerce"><a href="{esc(url)}" target="_blank" '
+                        f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+                        f'data-store-tag="getecoback-21" data-slot="product_card">'
+                        f'Modellsuche bei Amazon.de →</a>'
+                        f'<small>Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.</small></p>'
+                    )
             else:
                 merchant = '<p class="pc-commerce pc-paused">Händlersuche pausiert: Quellenprüfung ausstehend. Die Angaben unten sind der dokumentierte Stand, keine aktuelle Kaufempfehlung.</p>'
             care_link = (f'<p class="pc-care"><a href="/ersatzfilter.html#{esc(product["id"])}">Ersatzfilter zuordnen &amp; Pflege notieren →</a></p>'

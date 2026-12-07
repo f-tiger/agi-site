@@ -6,7 +6,7 @@ bundles and comparisons. A model token alone inside a longer search does not
 identify the offered product. Keep the site's existing affiliate tag on links
 that do go directly to a German product page.
 """
-import glob, os, re, sys, urllib.parse
+import glob, json, os, re, sys, urllib.parse
 from winter_products import PRODUCTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,9 +26,11 @@ VERIFIED_QUERIES = {
     "B07NC5CP6F": ("pac n90 eco silent", "de longhi pac n90 eco silent", "delonghi pac n90 eco silent"),
     "B08VWSP8FW": ("kraftwerk smart 12k", "klarstein kraftwerk smart 12k"),
     "B0F3XL6LK6": ("pac ap98", "pinguino gentlejet pac ap98", "de longhi pinguino gentlejet pac ap98"),
-    "B0D2Q8DF1M": ("meacodry arete two 12l", "meaco arete two 12l"),
+    "B0D2Q8DF1M": ("meacodry arete two 12l", "meaco arete two 12l", "meacodry arete two 12l luftentfeuchter"),
     "B09477NMMJ": ("meacodry arete one 25l", "meaco arete one 25l", "meacodry arete one 25l luftentfeuchter"),
     "B08T9HDMCZ": ("trotec ttk 53 e", "trotec ttk 53 e luftentfeuchter"),
+    "B0BWFPKH28": ("könighaus infrarotheizung eco 600 w weiß", "könighaus p600 eco 600 w"),
+    "B0G2T5J493": ("fritz smart thermo 302 20003120", "fritz smart thermo 302"),
 }
 ASIN_BY_QUERY = {query: asin for asin, queries in VERIFIED_QUERIES.items() for query in queries}
 
@@ -36,6 +38,14 @@ for product in PRODUCTS.values():
     if product['asin']:
         key = re.sub(r'[\W_]+', ' ', product['query'].lower()).strip()
         ASIN_BY_QUERY[key] = product['asin']
+
+CATALOG_PATH = os.path.join(ROOT, "data", "product-catalog.json")
+if os.path.exists(CATALOG_PATH):
+    with open(CATALOG_PATH, encoding="utf-8") as _fh:
+        for product in json.load(_fh).get("products", []):
+            if product.get("status") == "verified" and product.get("asin"):
+                key = re.sub(r"[\W_]+", " ", product["query"].lower()).strip()
+                ASIN_BY_QUERY[key] = product["asin"]
 
 SEARCH = re.compile(
     r'''(?P<quote>["'])https://www[.]amazon[.]de/s[?]k=(?P<term>[^"'&<>\s#]+)&(?:amp;)?tag='''

@@ -1,0 +1,1346 @@
+{
+  "checkedAt": "2026-12-07",
+  "providerTierA_paapi": false,
+  "providerTierB_browser": true,
+  "refreshMode": false,
+  "applied": true,
+  "stats": {
+    "resolved_new": 0,
+    "already_verified": 11,
+    "reverted_dead": 0,
+    "kept_search_fallback": 73,
+    "skipped_deliberate_family": 3
+  },
+  "records": [
+    {
+      "source": "winter-products-de.json",
+      "id": "bosch-d4000-eu",
+      "name": "Bosch Dry 4000",
+      "query": "Bosch Dry 4000 D4000-EU Luftentfeuchter",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": false,
+        "serp_blocked": false
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "meaco-two-12",
+      "name": "MeacoDry Arete Two 12L",
+      "query": "MeacoDry Arete Two 12L Luftentfeuchter",
+      "asin": "B0D2Q8DF1M",
+      "url": "https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+Two+12L+Luftentfeuchter&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "stadler-lukas",
+      "name": "Stadler Form Lukas",
+      "query": "Stadler Form Lukas L-031E Luftentfeuchter",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": false,
+        "serp_blocked": false
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "comfee-mddf20",
+      "name": "Comfee MDDF-20DEN7",
+      "query": "Comfee MDDF-20DEN7",
+      "asin": "B07KJX6RDK",
+      "url": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MDDF-20DEN7&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "meaco-one-20",
+      "name": "MeacoDry Arete One 20L",
+      "query": "MeacoDry Arete One 20L",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": false,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "meaco-one-25",
+      "name": "MeacoDry Arete One 25L",
+      "query": "MeacoDry Arete One 25L",
+      "asin": "B09477NMMJ",
+      "url": "https://www.amazon.de/dp/B09477NMMJ?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+25L&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "tado-x-starter",
+      "name": "tado° Smartes Heizkörper-Thermostat X – Starter Kit",
+      "query": "tado Smartes Heizkörper Thermostat X Starter Kit Bridge X",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "bosch-ii-m",
+      "name": "Bosch Heizkörper-Thermostat II [+M]",
+      "query": "Bosch Heizkörper Thermostat II +M",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+Heizk%C3%B6rper+Thermostat+II+%2BM&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Heizk%C3%B6rper+Thermostat+II+%2BM&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "fritz-302",
+      "name": "FRITZ!Smart Thermo 302 · Artikel 20003120",
+      "query": "FRITZ Smart Thermo 302 20003120",
+      "asin": "B0G2T5J493",
+      "url": "https://www.amazon.de/dp/B0G2T5J493?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=FRITZ+Smart+Thermo+302+20003120&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "kasa-ke100",
+      "name": "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
+      "query": "TP-Link Kasa KE100 Einzelkopf ohne Hub",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-127-e",
+      "name": "Trotec TTK 127 E",
+      "query": "Trotec TTK 127 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-26-e",
+      "name": "Trotec TTK 26 E",
+      "query": "Trotec TTK 26 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+26+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+26+E&tag=getecoback-21",
+      "outcome": "B07BQTMKXG:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "evidence": {
+        "candidate": "B07BQTMKXG",
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-27-e",
+      "name": "Trotec TTK 27 E",
+      "query": "Trotec TTK 27 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+27+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+27+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-30-e",
+      "name": "Trotec TTK 30 E",
+      "query": "Trotec TTK 30 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+30+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+30+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-32-e",
+      "name": "Trotec TTK 32 E",
+      "query": "Trotec TTK 32 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+32+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+32+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-52-e",
+      "name": "Trotec TTK 52 E",
+      "query": "Trotec TTK 52 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-53-e",
+      "name": "Trotec TTK 53 E",
+      "query": "Trotec TTK 53 E",
+      "asin": "B08T9HDMCZ",
+      "url": "https://www.amazon.de/dp/B08T9HDMCZ?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+53+E&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-54-e",
+      "name": "Trotec TTK 54 E",
+      "query": "Trotec TTK 54 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+54+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+54+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-66-e",
+      "name": "Trotec TTK 66 E",
+      "query": "Trotec TTK 66 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-72-e",
+      "name": "Trotec TTK 72 E",
+      "query": "Trotec TTK 72 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+72+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+72+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-75-e",
+      "name": "Trotec TTK 75 E",
+      "query": "Trotec TTK 75 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+75+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+75+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-90-e",
+      "name": "Trotec TTK 90 E",
+      "query": "Trotec TTK 90 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+90+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+90+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-95-e",
+      "name": "Trotec TTK 95 E",
+      "query": "Trotec TTK 95 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+95+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+95+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ttk-96-e",
+      "name": "Trotec TTK 96 E",
+      "query": "Trotec TTK 96 E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+TTK+96+E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+96+E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "dd8l-junior",
+      "name": "Meaco DD8L Junior",
+      "query": "Meaco DD8L Junior Adsorptionsentfeuchter EU",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Meaco+DD8L+Junior+Adsorptionsentfeuchter+EU&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Meaco+DD8L+Junior+Adsorptionsentfeuchter+EU&tag=getecoback-21",
+      "outcome": "B085D9N28F:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "evidence": {
+        "candidate": "B085D9N28F",
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "tp50",
+      "name": "ThermoPro TP50",
+      "query": "ThermoPro TP50 digitales Thermo Hygrometer Einzelgerät",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
+      "outcome": "B01H1R0K68:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "evidence": {
+        "candidate": "B01H1R0K68",
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "hd75",
+      "name": "Beurer HD 75 Nordic",
+      "query": "Beurer HD 75 Nordic 421.03 Wärmezudecke",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Beurer+HD+75+Nordic+421.03+W%C3%A4rmezudecke&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+HD+75+Nordic+421.03+W%C3%A4rmezudecke&tag=getecoback-21",
+      "outcome": "B08KB3FHGH:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "evidence": {
+        "candidate": "B08KB3FHGH",
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
+      }
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "ir600",
+      "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
+      "query": "Könighaus Infrarotheizung Eco 600 W weiß",
+      "asin": "B0BWFPKH28",
+      "url": "https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%B6nighaus+Infrarotheizung+Eco+600+W+wei%C3%9F&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "winter-products-de.json",
+      "id": "bn30",
+      "name": "Trotec BN30",
+      "query": "Trotec BN30 Steckdosen Thermostat",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Trotec+BN30+Steckdosen+Thermostat&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+BN30+Steckdosen+Thermostat&tag=getecoback-21",
+      "outcome": "B0193J499Q:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "evidence": {
+        "candidate": "B0193J499Q",
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "levoit-core-300s",
+      "name": "Levoit Core 300S",
+      "brand": "Levoit",
+      "query": "Levoit Core 300S Luftreiniger",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-air-4000",
+      "name": "Bosch Air 4000",
+      "brand": "Bosch",
+      "query": "Bosch Air 4000 7733701943 Luftreiniger",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+Air+4000+7733701943+Luftreiniger&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Air+4000+7733701943+Luftreiniger&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "beurer-lr401",
+      "name": "Beurer LR 401",
+      "brand": "Beurer",
+      "query": "Beurer LR 401 68013 Luftreiniger",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Beurer+LR+401+68013+Luftreiniger&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+LR+401+68013+Luftreiniger&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-roger-little-r015",
+      "name": "Stadler Form Roger little",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Roger little R-015 Luftreiniger",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Roger+little+R-015+Luftreiniger&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Roger+little+R-015+Luftreiniger&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-peter-p018",
+      "name": "Stadler Form Peter",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Peter P-018 Turmventilator",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Peter+P-018+Turmventilator&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+P-018+Turmventilator&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-peter-little-p015",
+      "name": "Stadler Form Peter little",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Peter little P-015 Ventilator",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-finn-mobile-f023",
+      "name": "Stadler Form Finn mobile",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Finn mobile F-023 Akku Ventilator",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Finn+mobile+F-023+Akku+Ventilator&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Finn+mobile+F-023+Akku+Ventilator&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-leo-l035",
+      "name": "Stadler Form Leo",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Leo L-035 Ventilator",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tfa-comfort-control-305011",
+      "name": "TFA COMFORT CONTROL 30.5011",
+      "brand": "TFA Dostmann",
+      "query": "TFA COMFORT CONTROL 30.5011 Thermo Hygrometer",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=TFA+COMFORT+CONTROL+30.5011+Thermo+Hygrometer&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+COMFORT+CONTROL+30.5011+Thermo+Hygrometer&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tfa-thermohygro-30505501",
+      "name": "TFA Thermo-Hygrometer 30.5055.01",
+      "brand": "TFA Dostmann",
+      "query": "TFA 30.5055.01 Thermo Hygrometer",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=TFA+30.5055.01+Thermo+Hygrometer&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+30.5055.01+Thermo+Hygrometer&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tfa-exacto-30504754",
+      "name": "TFA EXACTO 30.5047.54",
+      "brand": "TFA Dostmann",
+      "query": "TFA EXACTO 30.5047.54 Thermo Hygrometer",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=TFA+EXACTO+30.5047.54+Thermo+Hygrometer&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+EXACTO+30.5047.54+Thermo+Hygrometer&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tfa-analog-45204502",
+      "name": "TFA Thermo-Hygrometer 45.2045.02",
+      "brand": "TFA Dostmann",
+      "query": "TFA 45.2045.02 analog Thermo Hygrometer",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=TFA+45.2045.02+analog+Thermo+Hygrometer&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+45.2045.02+analog+Thermo+Hygrometer&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-sc1-multi",
+      "name": "Kärcher SC 1 Multi",
+      "brand": "Kärcher",
+      "query": "Kärcher SC 1 Multi 1.516-404.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+1+Multi+1.516-404.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+1+Multi+1.516-404.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-sc2-easyfix",
+      "name": "Kärcher SC 2 EasyFix",
+      "brand": "Kärcher",
+      "query": "Kärcher SC 2 EasyFix 1.512-600.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+2+EasyFix+1.512-600.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+2+EasyFix+1.512-600.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-sc3-easyfix",
+      "name": "Kärcher SC 3 EasyFix",
+      "brand": "Kärcher",
+      "query": "Kärcher SC 3 EasyFix 1.513-650.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+3+EasyFix+1.513-650.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+3+EasyFix+1.513-650.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-sc4-easyfix",
+      "name": "Kärcher SC 4 EasyFix",
+      "brand": "Kärcher",
+      "query": "Kärcher SC 4 EasyFix 1.512-630.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+4+EasyFix+1.512-630.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+4+EasyFix+1.512-630.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wv2-multi",
+      "name": "Kärcher WV 2 Plus Multi Edition",
+      "brand": "Kärcher",
+      "query": "Kärcher WV 2 Plus Multi Edition 1.633-662.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+2+Plus+Multi+Edition+1.633-662.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+2+Plus+Multi+Edition+1.633-662.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wv3-precision",
+      "name": "Kärcher WV 3 Comfort Precision+ Black",
+      "brand": "Kärcher",
+      "query": "Kärcher WV 3 Comfort Precision Black 1.633-698.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+3+Comfort+Precision+Black+1.633-698.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+3+Comfort+Precision+Black+1.633-698.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wv8-signature",
+      "name": "Kärcher WV 8 Signature Line",
+      "brand": "Kärcher",
+      "query": "Kärcher WV 8 Signature Line 1.633-785.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+8+Signature+Line+1.633-785.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+8+Signature+Line+1.633-785.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-glassvac-set",
+      "name": "Bosch GlassVAC – Set",
+      "brand": "Bosch",
+      "query": "Bosch GlassVAC Set 06008B7000",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wd3-v17420",
+      "name": "Kärcher WD 3 V-17/4/20",
+      "brand": "Kärcher",
+      "query": "Kärcher WD 3 V-17/4/20 1.628-130.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+3+V-17%2F4%2F20+1.628-130.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+3+V-17%2F4%2F20+1.628-130.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wd4p-v20522",
+      "name": "Kärcher WD 4 P V-20/5/22",
+      "brand": "Kärcher",
+      "query": "Kärcher WD 4 P V-20/5/22 1.628-270.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4+P+V-20%2F5%2F22+1.628-270.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4+P+V-20%2F5%2F22+1.628-270.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wd5-control-s",
+      "name": "Kärcher WD 5 Control S 25/5/22",
+      "brand": "Kärcher",
+      "query": "Kärcher WD 5 Control S 25/5/22 1.628-384.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+5+Control+S+25%2F5%2F22+1.628-384.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+5+Control+S+25%2F5%2F22+1.628-384.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "kaercher-wd4-18-dual",
+      "name": "Kärcher WD 4-18 Dual Battery Set",
+      "brand": "Kärcher",
+      "query": "Kärcher WD 4-18 Dual Battery Set 1.628-601.0",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4-18+Dual+Battery+Set+1.628-601.0&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4-18+Dual+Battery+Set+1.628-601.0&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "miele-guard-s1",
+      "name": "Miele Guard S1",
+      "brand": "Miele",
+      "query": "Miele Guard S1 12558410",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Miele+Guard+S1+12558410&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Miele+Guard+S1+12558410&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "miele-guard-m1-parquet-flex",
+      "name": "Miele Guard M1 Parquet Flex",
+      "brand": "Miele",
+      "query": "Miele Guard M1 Parquet Flex 12560320",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Miele+Guard+M1+Parquet+Flex+12560320&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Miele+Guard+M1+Parquet+Flex+12560320&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "miele-guard-l1",
+      "name": "Miele Guard L1",
+      "brand": "Miele",
+      "query": "Miele Guard L1 12558870",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Miele+Guard+L1+12558870&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Miele+Guard+L1+12558870&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-bgbs2ba1p",
+      "name": "Bosch BGBS2BA1P",
+      "brand": "Bosch",
+      "query": "Bosch BGBS2BA1P Serie 2",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+BGBS2BA1P+Serie+2&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+BGBS2BA1P+Serie+2&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-anna",
+      "name": "Stadler Form Anna",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Anna A-021E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Anna+A-021E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+A-021E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-anna-big",
+      "name": "Stadler Form Anna big",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Anna big A-061E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Anna+big+A-061E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+big+A-061E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-sam-little",
+      "name": "Stadler Form Sam little",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Sam little S-009E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Sam+little+S-009E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+little+S-009E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "stadler-sam",
+      "name": "Stadler Form Sam",
+      "brand": "Stadler Form",
+      "query": "Stadler Form Sam S-007E",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Stadler+Form+Sam+S-007E&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+S-007E&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-wth83v03",
+      "name": "Bosch WTH83V03",
+      "brand": "Bosch",
+      "query": "Bosch WTH83V03 Serie 4",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+WTH83V03+Serie+4&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WTH83V03+Serie+4&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-wqg235d00",
+      "name": "Bosch WQG235D00",
+      "brand": "Bosch",
+      "query": "Bosch WQG235D00 Serie 6",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+WQG235D00+Serie+6&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG235D00+Serie+6&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-wqg241001",
+      "name": "Bosch WQG241001",
+      "brand": "Bosch",
+      "query": "Bosch WQG241001 Serie 6",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+WQG241001+Serie+6&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG241001+Serie+6&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "bosch-wqg233d01",
+      "name": "Bosch WQG233D01",
+      "brand": "Bosch",
+      "query": "Bosch WQG233D01 Serie 6",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Bosch+WQG233D01+Serie+6&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG233D01+Serie+6&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "braun-wk3000",
+      "name": "Braun PurEase WK 3000",
+      "brand": "Braun",
+      "query": "Braun PurEase WK 3000 BK Wasserkocher",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Braun+PurEase+WK+3000+BK+Wasserkocher&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Braun+PurEase+WK+3000+BK+Wasserkocher&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "severin-wk3418",
+      "name": "SEVERIN WK 3418",
+      "brand": "SEVERIN",
+      "query": "SEVERIN WK 3418 Wasserkocher",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=SEVERIN+WK+3418+Wasserkocher&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3418+Wasserkocher&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "severin-wk3420",
+      "name": "SEVERIN WK 3420",
+      "brand": "SEVERIN",
+      "query": "SEVERIN WK 3420 Glas Wasserkocher",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=SEVERIN+WK+3420+Glas+Wasserkocher&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3420+Glas+Wasserkocher&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "severin-wk3473",
+      "name": "SEVERIN WK 3473 Deluxe Mini",
+      "brand": "SEVERIN",
+      "query": "SEVERIN WK 3473 Deluxe Mini Tee Wasserkocher",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=SEVERIN+WK+3473+Deluxe+Mini+Tee+Wasserkocher&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3473+Deluxe+Mini+Tee+Wasserkocher&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "ninja-af180eu",
+      "name": "Ninja MAX PRO AF180EU",
+      "brand": "Ninja",
+      "query": "Ninja AF180EU MAX PRO 6.2 L Heissluftfritteuse",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Ninja+AF180EU+MAX+PRO+6.2+L+Heissluftfritteuse&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Ninja+AF180EU+MAX+PRO+6.2+L+Heissluftfritteuse&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "ninja-af550eu",
+      "name": "Ninja FlexDrawer AF550EU",
+      "brand": "Ninja",
+      "query": "Ninja FlexDrawer AF550EU 6.6 L Heissluftfritteuse",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Ninja+FlexDrawer+AF550EU+6.6+L+Heissluftfritteuse&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Ninja+FlexDrawer+AF550EU+6.6+L+Heissluftfritteuse&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tefal-ey9018",
+      "name": "Tefal Dual Easy Fry EY9018",
+      "brand": "Tefal",
+      "query": "Tefal Dual Easy Fry EY901810 8.3 L",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tefal-ey5058",
+      "name": "Tefal Easy Fry & Grill Precision EY5058",
+      "brand": "Tefal",
+      "query": "Tefal Easy Fry Grill Precision EY505815",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Tefal+Easy+Fry+Grill+Precision+EY505815&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+Easy+Fry+Grill+Precision+EY505815&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tefal-gc750d",
+      "name": "Tefal OptiGrill Elite GC750D",
+      "brand": "Tefal",
+      "query": "Tefal OptiGrill Elite GC750D12",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Tefal+OptiGrill+Elite+GC750D12&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+OptiGrill+Elite+GC750D12&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "tefal-gc772d",
+      "name": "Tefal OptiGrill 2in1 GC772D",
+      "brand": "Tefal",
+      "query": "Tefal OptiGrill 2in1 GC772D10",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Tefal+OptiGrill+2in1+GC772D10&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+OptiGrill+2in1+GC772D10&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "severin-kg2394",
+      "name": "SEVERIN KG 2394 Kompakt-Multigrill",
+      "brand": "SEVERIN",
+      "query": "SEVERIN KG 2394 Kompakt Multigrill",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=SEVERIN+KG+2394+Kompakt+Multigrill&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+KG+2394+Kompakt+Multigrill&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "product-catalog.json",
+      "id": "severin-kg2395",
+      "name": "SEVERIN KG 2395 SEVINI Pro",
+      "brand": "SEVERIN",
+      "query": "SEVERIN KG 2395 SEVINI Pro Kontaktgrill",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=SEVERIN+KG+2395+SEVINI+Pro+Kontaktgrill&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+KG+2395+SEVINI+Pro+Kontaktgrill&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "De'Longhi Pinguino PAC EX105",
+      "name": "De'Longhi Pinguino PAC EX105",
+      "query": "De'Longhi Pinguino PAC EX105",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&tag=getecoback-21",
+      "outcome": "skipped_deliberate_family_or_no_buybox",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "De'Longhi Pinguino GentleJet PAC AP98",
+      "name": "De'Longhi Pinguino GentleJet PAC AP98",
+      "query": "De'Longhi Pinguino GentleJet PAC AP98",
+      "asin": "B0F3XL6LK6",
+      "url": "https://www.amazon.de/dp/B0F3XL6LK6?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=De%27Longhi+Pinguino+GentleJet+PAC+AP98&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "De'Longhi PAC N90 ECO Silent",
+      "name": "De'Longhi PAC N90 ECO Silent",
+      "query": "De'Longhi PAC N90 ECO Silent",
+      "asin": "B07NC5CP6F",
+      "url": "https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=De%27Longhi+PAC+N90+ECO+Silent&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "Comfee MPPH-09CRN7",
+      "name": "Comfee MPPH-09CRN7",
+      "query": "Comfee MPPH-09CRN7",
+      "asin": "B07KJYD1ZP",
+      "url": "https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MPPH-09CRN7&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "AEG ChillFlex Pro",
+      "name": "AEG ChillFlex Pro",
+      "query": "AEG ChillFlex Pro",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=AEG+ChillFlex+Pro&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=AEG+ChillFlex+Pro&tag=getecoback-21",
+      "outcome": "skipped_deliberate_family_or_no_buybox",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "Klarstein Kraftwerk Smart 12K",
+      "name": "Klarstein Kraftwerk Smart 12K",
+      "query": "Klarstein Kraftwerk Smart 12K",
+      "asin": "B08VWSP8FW",
+      "url": "https://www.amazon.de/dp/B08VWSP8FW?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Klarstein+Kraftwerk+Smart+12K&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "Midea PortaSplit",
+      "name": "Midea PortaSplit",
+      "query": "Midea PortaSplit",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Midea+PortaSplit&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Midea+PortaSplit&tag=getecoback-21",
+      "outcome": "skipped_deliberate_family_or_no_buybox",
+      "evidence": {}
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "MeacoFan 1056",
+      "name": "MeacoFan 1056",
+      "query": "MeacoFan 1056",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=MeacoFan+1056&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoFan+1056&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "Rowenta VU5690 Eole Infinite",
+      "name": "Rowenta VU5690 Eole Infinite",
+      "query": "Rowenta VU5690 Eole Infinite",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=Rowenta+VU5690+Eole+Infinite&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Rowenta+VU5690+Eole+Infinite&tag=getecoback-21",
+      "outcome": "no_organic_candidates_discovered",
+      "evidence": {
+        "amazon_blocked": true,
+        "serp_blocked": true
+      }
+    },
+    {
+      "source": "build_structure.py:MODEL_ASIN",
+      "id": "Comfee MDDF-20DEN7",
+      "name": "Comfee MDDF-20DEN7",
+      "query": "Comfee MDDF-20DEN7",
+      "asin": "B07KJX6RDK",
+      "url": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MDDF-20DEN7&tag=getecoback-21",
+      "outcome": "already_verified",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/energie-sparen.html",
+      "id": "strommessgeraet steckdose",
+      "name": "strommessgeraet steckdose",
+      "query": "strommessgeraet steckdose",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=strommessgeraet+steckdose&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=strommessgeraet+steckdose&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/energie-sparen.html",
+      "id": "thermo rollo verdunkelung",
+      "name": "thermo rollo verdunkelung",
+      "query": "thermo rollo verdunkelung",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=thermo+rollo+verdunkelung&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=thermo+rollo+verdunkelung&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/energie-sparen.html",
+      "id": "hitzeschutzfolie fenster",
+      "name": "hitzeschutzfolie fenster",
+      "query": "hitzeschutzfolie fenster",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=hitzeschutzfolie+fenster&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=hitzeschutzfolie+fenster&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/heizen.html",
+      "id": "infrarotheizung",
+      "name": "infrarotheizung",
+      "query": "infrarotheizung",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=infrarotheizung&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=infrarotheizung&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/heizen.html",
+      "id": "heizlüfter stromsparend",
+      "name": "heizlüfter stromsparend",
+      "query": "heizlüfter stromsparend",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=heizl%C3%BCfter+stromsparend&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=heizl%C3%BCfter+stromsparend&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    },
+    {
+      "source": "site/kategorie/heizen.html",
+      "id": "klimaanlage mit heizfunktion",
+      "name": "klimaanlage mit heizfunktion",
+      "query": "klimaanlage mit heizfunktion",
+      "asin": null,
+      "url": "https://www.amazon.de/s?k=klimaanlage+mit+heizfunktion&tag=getecoback-21",
+      "searchFallbackUrl": "https://www.amazon.de/s?k=klimaanlage+mit+heizfunktion&tag=getecoback-21",
+      "outcome": "generic_category_query_kept_as_search",
+      "evidence": {}
+    }
+  ]
+}

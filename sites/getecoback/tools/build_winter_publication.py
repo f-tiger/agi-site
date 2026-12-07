@@ -123,7 +123,7 @@ def render(path,s):
     s=clean_price_copy(s,slug)
     s=PRICE_LABEL.sub(lambda m:m[1]+'Aktuellen Tagespreis prüfen'+m[2] if re.search(r'>\s*(?:€+ · )?(?:ab|ca\.)',m[0]) else m[0],s)
     s=re.sub(r'(<nav\b[^>]*>.*?</nav>|<footer\b[^>]*>.*?</footer>)',lambda m:clean_links(m[0]),s,flags=re.S)
-    nav='<div class="eb-links"><a href="/guide/luftentfeuchter-ratgeber.html">Entfeuchten</a><a href="/guide/heizkosten-vergleich-rechner.html">Heizkosten</a><a href="/guide/smarte-heizkoerperthermostate-lohnen-sich.html">Ventil prüfen</a><a href="/tools.html">Rechner</a></div>'
+    nav='<div class="eb-links"><a href="/produkte.html">Produkte</a><a href="/winter-energiesparen.html">Winter-Check</a><a href="/guide/luftentfeuchter-ratgeber.html">Entfeuchten</a><a href="/guide/heizkosten-vergleich-rechner.html">Heizkosten</a><a href="/guide/smarte-heizkoerperthermostate-lohnen-sich.html">Ventil prüfen</a><a href="/tools.html">Rechner</a></div>'
     if de: s=re.sub(r'<div class="eb-links">.*?</div>',nav,s,flags=re.S)
     foot=f'<p class="eco-channel"><a href="{CHANNEL}">EcoBack auf YouTube · @ecobackde</a> · <a href="/#sommer-archiv">Sommer-Archiv</a></p>'
     if 'class="eco-channel"' not in s:

@@ -274,7 +274,12 @@ def main():
         print("FAIL build_home_order: second run differs — ordering is not idempotent")
         return 1
     if "--check" in sys.argv:
-        print("check only:", "changes" if new != html else "no change")
+        tail_after_footer = html[html.index(FOOTER):] if FOOTER in html else ""
+        dangling = re.findall(r"<(section|aside)\b", tail_after_footer, re.I)
+        if new != html or dangling:
+            print(f"FAIL build_home_order --check: dirty={new != html}, dangling_after_footer={len(dangling)}")
+            return 1
+        print("check only: no change (0 elements below footer)")
         return 0
     if new != html:
         open(INDEX, "w", encoding="utf-8").write(new)

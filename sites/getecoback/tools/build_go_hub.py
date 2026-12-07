@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Build fast mobile-first YouTube Shorts profile bio hub (site/go.html).
+
+Served at https://getecoback.com/go (301 -> https://getecoback.com/go.html) and
+/go-youtube (302 with YouTube campaign tags). Uses robots="noindex, follow" so
+it never cannibalizes canonical /guide/*.html search rankings.
+"""
+from __future__ import annotations
+
+from html import escape
+from pathlib import Path
+import urllib.parse
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "site" / "go.html"
+CANONICAL = "https://getecoback.com/go.html"
+CAMPAIGN_PARAMS = {
+    "utm_source": "youtube",
+    "utm_medium": "organic_video",
+    "utm_campaign": "eco-youtube-bio-01",
+}
+
+CARDS = (
+    (
+        "keller-10c",
+        "💧",
+        "10 °C Keller-Entfeuchter Check",
+        "Kompressor vs. Adsorption unter 15 °C — mit echten 10-°C-Prüfwerten und Modellvergleich.",
+        "/guide/luftentfeuchter-keller.html",
+        "eb-models",
+    ),
+    (
+        "stromkosten",
+        "⚡",
+        "Stromkosten-Rechner",
+        "Watt × Laufzeit × Strompreis: was Entfeuchter, Heizlüfter oder Infrarot pro Tag & Monat kosten.",
+        "/guide/stromkosten-rechner.html",
+        "",
+    ),
+    (
+        "thermostat-ventil",
+        "🌡️",
+        "Thermostatventil Kompatibilitäts-Check",
+        "M30 × 1,5, Danfoss RA/RAV oder Bridge nötig? Erst Ventil & Zentrale prüfen, dann bestellen.",
+        "/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+        "thermostat-start",
+    ),
+    (
+        "infrarot-schreibtisch",
+        "🔥",
+        "Infrarotheizung am Schreibtisch",
+        "Wann 300–600 W mit Steckdosenthermostat sinnvoll sind — und wann sie zur Stromfalle werden.",
+        "/guide/infrarotheizung-ratgeber.html",
+        "",
+    ),
+    (
+        "thermovorhang-fenster",
+        "🪟",
+        "Thermovorhang & Fensterabdichtung",
+        "Zugluft am Rahmen oder kalte Scheibe? Bahnenbreite messen und Kältebrücken unterscheiden.",
+        "/guide/thermovorhang-ratgeber.html",
+        "",
+    ),
+    (
+        "wohnmobil-winter",
+        "🚐",
+        "Wohnmobil Winter-Feuchtigkeit",
+        "Kondenswasser und Schimmel im abgestellten Camper verhindern: Lüften, Salzgranulat & Stromgrenzen.",
+        "/guide/wohnmobil-feuchtigkeit-winter.html",
+        "",
+    ),
+)
+
+
+def _tracked_href(path: str, fragment: str, card_id: str) -> str:
+    params = dict(CAMPAIGN_PARAMS, utm_content=card_id)
+    url = f"{path}?{urllib.parse.urlencode(params)}"
+    if fragment:
+        url += f"#{fragment}"
+    return url
+
+
+def render() -> str:
+    card_items = []
+    for card_id, icon, title, desc, path, frag in CARDS:
+        href = escape(_tracked_href(path, frag, card_id), quote=True)
+        card_items.append(
+            f'<a class="go-card" href="{href}" data-go-card="{escape(card_id, quote=True)}">'
+            f'<span class="go-icon" aria-hidden="true">{icon}</span>'
+            f'<span class="go-body"><strong>{escape(title)}</strong><span>{escape(desc)}</span></span>'
+            f'<span class="go-arrow" aria-hidden="true">→</span></a>'
+        )
+
+    return f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Alle Tools &amp; Checks aus unseren Shorts | EcoBack</title>
+<meta name="description" content="Direkte Links zu den Rechnern und Checklisten von @ecobackde: 10-°C-Kellercheck, Stromkosten-Rechner, Thermostatventil-Check, Infrarot &amp; Wohnmobil.">
+<link rel="canonical" href="{CANONICAL}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alle Tools &amp; Checks aus unseren Shorts | EcoBack">
+<meta property="og:description" content="Direkt zum passenden Rechner oder Check aus den @ecobackde YouTube Shorts — kostenlos &amp; ohne Anmeldung.">
+<meta property="og:url" content="{CANONICAL}">
+<meta name="theme-color" content="#0a4d7a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {{ --brand:#0a4d7a; --accent:#0f6ba8; --bg:#f4f8fb; --card:#ffffff; --line:#d8e4ee; --ink:#172531; --muted:#526371; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }}
+  .go-top {{ background:var(--brand); color:#fff; padding:18px 16px 20px; text-align:center; }}
+  .go-brand {{ display:inline-block; color:#fff; text-decoration:none; font-weight:800; font-size:15px; opacity:.92; margin-bottom:6px; }}
+  .go-top h1 {{ margin:0 0 6px; font-size:22px; line-height:1.25; }}
+  .go-top p {{ margin:0 auto; max-width:46ch; font-size:14px; color:rgba(255,255,255,.88); }}
+  main {{ max-width:560px; margin:0 auto; padding:16px 14px 28px; }}
+  .go-list {{ display:flex; flex-direction:column; gap:11px; }}
+  .go-card {{ display:flex; align-items:center; gap:12px; min-height:68px; padding:13px 14px; background:var(--card); border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); box-shadow:0 2px 6px rgba(10,77,122,.05); transition:border-color .15s,transform .12s; }}
+  .go-card:hover,.go-card:focus-visible {{ border-color:var(--accent); transform:translateY(-1px); outline:none; }}
+  .go-icon {{ flex:0 0 40px; height:40px; border-radius:10px; background:#eaf4fc; display:flex; align-items:center; justify-content:center; font-size:21px; }}
+  .go-body {{ flex:1 1 auto; min-width:0; }}
+  .go-body strong {{ display:block; font-size:15.5px; line-height:1.3; color:var(--brand); margin-bottom:2px; }}
+  .go-body span {{ display:block; font-size:13px; line-height:1.4; color:var(--muted); }}
+  .go-arrow {{ flex:0 0 auto; font-weight:800; color:var(--accent); font-size:18px; }}
+  .go-more {{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+  .go-pill {{ display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 12px; border-radius:11px; background:#fff; border:1px solid var(--line); color:var(--brand); font-weight:700; font-size:13.5px; text-decoration:none; text-align:center; }}
+  .go-pill:hover {{ border-color:var(--accent); }}
+  .go-note {{ margin:16px 0 0; font-size:12.5px; color:var(--muted); text-align:center; }}
+  footer {{ max-width:560px; margin:0 auto; padding:16px 14px 34px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; color:var(--muted); }}
+  footer a {{ color:var(--accent); text-decoration:none; }}
+  footer a:hover {{ text-decoration:underline; }}
+</style>
+</head>
+<body>
+<header class="go-top">
+  <a class="go-brand" href="/">❄️ EcoBack · @ecobackde</a>
+  <h1>Welches Short hast du gerade gesehen?</h1>
+  <p>Wähle direkt den passenden Rechner oder Check — kostenlos, im Browser und ohne Anmeldung.</p>
+</header>
+<main>
+  <nav class="go-list" aria-label="Themen aus den YouTube Shorts">
+    {"".join(card_items)}
+  </nav>
+  <div class="go-more">
+    <a class="go-pill" href="/produkte.html">📦 Alle 48 Geräte-Checks</a>
+    <a class="go-pill" href="/winter-energiesparen.html">❄️ Winter-Übersicht</a>
+  </div>
+  <p class="go-note">Unabhängige Orientierung anhand verlinkter Hersteller- und Behördenquellen. Unsere Ratgeber finanzieren sich über gekennzeichnete Affiliate-Links.</p>
+</main>
+<footer class="eb-footer">
+  <p class="eco-channel"><a href="https://www.youtube.com/@ecobackde">EcoBack auf YouTube · @ecobackde</a> · <a href="/">Startseite</a> · <a href="/tools.html">Alle Rechner</a></p>
+  <p><a href="/wie-wir-empfehlen.html">Wie wir empfehlen</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p>
+</footer>
+<script>
+(function(){{
+  var q = new URLSearchParams(location.search);
+  function excluded() {{
+    if (window.__probe || navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
+    if (["__probe","__ci","ci","qa","__qa"].some(function(k){{ return q.has(k); }}) || q.get("utm_source") === "verify") return true;
+    try {{ if (localStorage.getItem("fleet_ga4_choice_v1") === "denied") return true; }} catch (e) {{ return true; }}
+    return false;
+  }}
+  function send(name, meta) {{
+    if (excluded() || !navigator.sendBeacon) return;
+    try {{
+      navigator.sendBeacon("/api/ev", new Blob([JSON.stringify({{
+        n: name,
+        p: "/go.html",
+        r: document.referrer ? (new URL(document.referrer).hostname || "") : "",
+        m: meta
+      }})], {{type: "application/json"}}));
+    }} catch (e) {{}}
+  }}
+  send("page_view", {{c: "eco-youtube-bio-01", s: q.get("utm_source") || "bio_direct"}});
+  document.querySelectorAll("[data-go-card]").forEach(function(el){{
+    el.addEventListener("click", function(){{
+      var card = el.getAttribute("data-go-card") || "";
+      send("bio_card_click", {{c: "eco-youtube-bio-01", card: card}});
+      if (!excluded() && typeof window.gtag === "function") {{
+        window.gtag("event", "select_content", {{content_type: "shorts_bio_card", item_id: card}});
+      }}
+    }});
+  }});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    html = render()
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != html:
+        OUT.write_text(html, encoding="utf-8")
+    print(f"build_go_hub: wrote {OUT.relative_to(ROOT)} ({len(CARDS)} Shorts cards)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

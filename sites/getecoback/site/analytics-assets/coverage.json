@@ -1,0 +1,1582 @@
+{
+  "site": "eco",
+  "hosts": [
+    "getecoback.com"
+  ],
+  "measurementId": "G-E2V0Q9SJ9V",
+  "version": "ff3a8580cb0a",
+  "assets": [
+    "consent.mjs",
+    "collector.mjs",
+    "consent.css",
+    "frame.html",
+    "frame-loader.mjs",
+    "business.mjs",
+    "legacy.mjs",
+    "campaign.mjs",
+    "engagement.mjs",
+    "registry.mjs"
+  ],
+  "records": [
+    {
+      "file": "404.html",
+      "mode": "excluded",
+      "reason": "probe-or-error"
+    },
+    {
+      "file": "agents/compliance.html",
+      "url": "https://getecoback.com/agents/compliance.html",
+      "mode": "consent"
+    },
+    {
+      "file": "agents/trade/index.html",
+      "url": "https://getecoback.com/agents/trade/",
+      "mode": "consent"
+    },
+    {
+      "file": "agents/trade.html",
+      "url": "https://getecoback.com/agents/trade/",
+      "mode": "consent"
+    },
+    {
+      "file": "analytics-assets/frame.html",
+      "mode": "excluded",
+      "reason": "internal-analytics-frame"
+    },
+    {
+      "file": "au/cool-bedroom-at-night.html",
+      "url": "https://getecoback.com/au/cool-bedroom-at-night.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/evaporative-cooler-or-portable-ac.html",
+      "url": "https://getecoback.com/au/evaporative-cooler-or-portable-ac.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/fan-running-cost.html",
+      "url": "https://getecoback.com/au/fan-running-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/home-comfort.html",
+      "url": "https://getecoback.com/au/home-comfort.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/portable-air-conditioner-running-cost.html",
+      "url": "https://getecoback.com/au/portable-air-conditioner-running-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/portable-air-conditioner-window-kit.html",
+      "url": "https://getecoback.com/au/portable-air-conditioner-window-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "au/rental-window-shade.html",
+      "url": "https://getecoback.com/au/rental-window-shade.html",
+      "mode": "consent"
+    },
+    {
+      "file": "creator-kit.html",
+      "url": "https://getecoback.com/creator-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "daten.html",
+      "url": "https://getecoback.com/daten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "datenschutz.html",
+      "url": "https://getecoback.com/datenschutz.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/agents/cbam-supplier-data.html",
+      "url": "https://getecoback.com/en/agents/cbam-supplier-data.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/agents/compliance.html",
+      "url": "https://getecoback.com/en/agents/compliance.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/agents/eudr-geolocation-evidence.html",
+      "url": "https://getecoback.com/en/agents/eudr-geolocation-evidence.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/creator-kit.html",
+      "url": "https://getecoback.com/en/creator-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/energy-tariff-workbench.html",
+      "url": "https://getecoback.com/en/energy-tariff-workbench.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/filter-finder.html",
+      "url": "https://getecoback.com/en/filter-finder.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/12l-vs-20l-dehumidifier-uk.html",
+      "url": "https://getecoback.com/en/guide/12l-vs-20l-dehumidifier-uk.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/best-portable-air-conditioner-europe-heatwave.html",
+      "url": "https://getecoback.com/en/guide/best-portable-air-conditioner-europe-heatwave.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/best-portable-air-conditioner-for-bedroom.html",
+      "url": "https://getecoback.com/en/guide/best-portable-air-conditioner-for-bedroom.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/best-portable-air-conditioner-italy.html",
+      "url": "https://getecoback.com/en/guide/best-portable-air-conditioner-italy.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/best-portable-air-conditioner-spain.html",
+      "url": "https://getecoback.com/en/guide/best-portable-air-conditioner-spain.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/btu-calculator.html",
+      "url": "https://getecoback.com/en/guide/btu-calculator.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/cheapest-way-to-cool-a-room-without-installation.html",
+      "url": "https://getecoback.com/en/guide/cheapest-way-to-cool-a-room-without-installation.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/cool-attic-bedroom-top-floor.html",
+      "url": "https://getecoback.com/en/guide/cool-attic-bedroom-top-floor.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-10-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-10-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-15-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-15-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-20-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-20-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-25-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-25-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-30-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-30-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-40-sqm.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-40-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/dehumidifier-drying-clothes-cost.html",
+      "url": "https://getecoback.com/en/guide/dehumidifier-drying-clothes-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/desiccant-vs-compressor-dehumidifier.html",
+      "url": "https://getecoback.com/en/guide/desiccant-vs-compressor-dehumidifier.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/draughty-windows-rented-home.html",
+      "url": "https://getecoback.com/en/guide/draughty-windows-rented-home.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-10-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-10-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-15-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-15-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-20-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-20-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-25-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-25-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-30-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-30-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-40-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-40-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-50-sqm.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-50-sqm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/electric-heater-spain-apartment.html",
+      "url": "https://getecoback.com/en/guide/electric-heater-spain-apartment.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/evaporative-cooler-vs-fan.html",
+      "url": "https://getecoback.com/en/guide/evaporative-cooler-vs-fan.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/fairy-lights-electricity-cost.html",
+      "url": "https://getecoback.com/en/guide/fairy-lights-electricity-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/fan-with-ice-cool-room.html",
+      "url": "https://getecoback.com/en/guide/fan-with-ice-cool-room.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/gaming-pc-overheating-summer.html",
+      "url": "https://getecoback.com/en/guide/gaming-pc-overheating-summer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/heat-check.html",
+      "url": "https://getecoback.com/en/guide/heat-check.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/heated-airer-vs-dehumidifier.html",
+      "url": "https://getecoback.com/en/guide/heated-airer-vs-dehumidifier.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/heating-night-setback.html",
+      "url": "https://getecoback.com/en/guide/heating-night-setback.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/how-many-btu-do-i-need.html",
+      "url": "https://getecoback.com/en/guide/how-many-btu-do-i-need.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/how-to-clean-portable-air-conditioner.html",
+      "url": "https://getecoback.com/en/guide/how-to-clean-portable-air-conditioner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/how-to-sleep-in-a-heatwave-without-ac.html",
+      "url": "https://getecoback.com/en/guide/how-to-sleep-in-a-heatwave-without-ac.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/keep-warm-working-from-home.html",
+      "url": "https://getecoback.com/en/guide/keep-warm-working-from-home.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/meaco-meacodry-arete-one-10l-running-cost.html",
+      "url": "https://getecoback.com/en/guide/meaco-meacodry-arete-one-10l-running-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/mould-italian-apartment-winter.html",
+      "url": "https://getecoback.com/en/guide/mould-italian-apartment-winter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-hose-extension.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-hose-extension.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-leaking-water.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-leaking-water.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-not-cooling.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-not-cooling.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-rented-apartment.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-rented-apartment.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-running-cost.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-running-cost.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-skylight-roof-window.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-skylight-roof-window.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-smells-musty.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-smells-musty.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-tilt-and-turn-windows.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-tilt-and-turn-windows.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-ac-vs-air-cooler.html",
+      "url": "https://getecoback.com/en/guide/portable-ac-vs-air-cooler.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/portable-air-conditioner-france.html",
+      "url": "https://getecoback.com/en/guide/portable-air-conditioner-france.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/radiator-not-heating.html",
+      "url": "https://getecoback.com/en/guide/radiator-not-heating.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/rising-damp-penetrating-damp-or-condensation.html",
+      "url": "https://getecoback.com/en/guide/rising-damp-penetrating-damp-or-condensation.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/shower-cost-calculator.html",
+      "url": "https://getecoback.com/en/guide/shower-cost-calculator.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/smart-radiator-valves-worth-it.html",
+      "url": "https://getecoback.com/en/guide/smart-radiator-valves-worth-it.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/tilt-and-turn-windows-winter-condensation.html",
+      "url": "https://getecoback.com/en/guide/tilt-and-turn-windows-winter-condensation.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/uk-damp-and-heating-decisions.html",
+      "url": "https://getecoback.com/en/guide/uk-damp-and-heating-decisions.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/vent-portable-ac-without-window.html",
+      "url": "https://getecoback.com/en/guide/vent-portable-ac-without-window.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/guide/window-seal-portable-ac.html",
+      "url": "https://getecoback.com/en/guide/window-seal-portable-ac.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/heat-radar.html",
+      "url": "https://getecoback.com/en/heat-radar.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/home-workshop.html",
+      "url": "https://getecoback.com/en/home-workshop.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/how-we-recommend.html",
+      "url": "https://getecoback.com/en/how-we-recommend.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/index.html",
+      "url": "https://getecoback.com/en/",
+      "mode": "consent"
+    },
+    {
+      "file": "en/solution-calculator.html",
+      "url": "https://getecoback.com/en/solution-calculator.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/winter-energy-saving.html",
+      "url": "https://getecoback.com/en/winter-energy-saving.html",
+      "mode": "consent"
+    },
+    {
+      "file": "ersatzfilter.html",
+      "url": "https://getecoback.com/ersatzfilter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "es/calculadora.html",
+      "url": "https://getecoback.com/es/calculadora.html",
+      "mode": "consent"
+    },
+    {
+      "file": "es/comparar-tarifas-luz.html",
+      "url": "https://getecoback.com/es/comparar-tarifas-luz.html",
+      "mode": "consent"
+    },
+    {
+      "file": "es/creator-kit.html",
+      "url": "https://getecoback.com/es/creator-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "familienwerkstatt.html",
+      "url": "https://getecoback.com/familienwerkstatt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "for-agents.html",
+      "url": "https://getecoback.com/for-agents.html",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/calculateur.html",
+      "url": "https://getecoback.com/fr/calculateur.html",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/comparateur-electricite.html",
+      "url": "https://getecoback.com/fr/comparateur-electricite.html",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/creator-kit.html",
+      "url": "https://getecoback.com/fr/creator-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "fuer-betriebe.html",
+      "url": "https://getecoback.com/fuer-betriebe.html",
+      "mode": "consent"
+    },
+    {
+      "file": "geraete-austausch-rechner.html",
+      "url": "https://getecoback.com/geraete-austausch-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "go.html",
+      "url": "https://getecoback.com/go.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/abluftschlauch-verlaengern.html",
+      "url": "https://getecoback.com/guide/abluftschlauch-verlaengern.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/aeg-chillflex-pro-test.html",
+      "url": "https://getecoback.com/guide/aeg-chillflex-pro-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/air-zuma-erfahrungen.html",
+      "url": "https://getecoback.com/guide/air-zuma-erfahrungen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/akku-heizluefter.html",
+      "url": "https://getecoback.com/guide/akku-heizluefter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/auto-bei-hitze-kuehlen.html",
+      "url": "https://getecoback.com/guide/auto-bei-hitze-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/balkon-terrasse-beschatten.html",
+      "url": "https://getecoback.com/guide/balkon-terrasse-beschatten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/beheizter-waeschestaender.html",
+      "url": "https://getecoback.com/guide/beheizter-waeschestaender.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/bei-hitze-schlafen.html",
+      "url": "https://getecoback.com/guide/bei-hitze-schlafen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/beste-tragbare-klimaanlage-hitzewelle.html",
+      "url": "https://getecoback.com/guide/beste-tragbare-klimaanlage-hitzewelle.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/beste-tragbare-klimaanlage-schlafzimmer.html",
+      "url": "https://getecoback.com/guide/beste-tragbare-klimaanlage-schlafzimmer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/bester-luftkuehler.html",
+      "url": "https://getecoback.com/guide/bester-luftkuehler.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/btu-rechner.html",
+      "url": "https://getecoback.com/guide/btu-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/comfee-geraete-test.html",
+      "url": "https://getecoback.com/guide/comfee-geraete-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/comfee-mpph-09crn7-test.html",
+      "url": "https://getecoback.com/guide/comfee-mpph-09crn7-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/coolizi-erfahrungen.html",
+      "url": "https://getecoback.com/guide/coolizi-erfahrungen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/dachgeschoss-kuehlen.html",
+      "url": "https://getecoback.com/guide/dachgeschoss-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/delonghi-pac-n90-test.html",
+      "url": "https://getecoback.com/guide/delonghi-pac-n90-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/delonghi-pinguino-vergleich.html",
+      "url": "https://getecoback.com/guide/delonghi-pinguino-vergleich.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/duschen-kosten-rechner.html",
+      "url": "https://getecoback.com/guide/duschen-kosten-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/epicooler-erfahrungen.html",
+      "url": "https://getecoback.com/guide/epicooler-erfahrungen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/fenster-beschlagen-aussen.html",
+      "url": "https://getecoback.com/guide/fenster-beschlagen-aussen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/fenster-beschlagen-innen.html",
+      "url": "https://getecoback.com/guide/fenster-beschlagen-innen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/fenster-zugluft-mietwohnung.html",
+      "url": "https://getecoback.com/guide/fenster-zugluft-mietwohnung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/fensterabdichtung-klimaanlage.html",
+      "url": "https://getecoback.com/guide/fensterabdichtung-klimaanlage.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/fensterabdichtung-selber-bauen.html",
+      "url": "https://getecoback.com/guide/fensterabdichtung-selber-bauen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/guenstige-klimaanlage-unter-300-euro.html",
+      "url": "https://getecoback.com/guide/guenstige-klimaanlage-unter-300-euro.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/haustier-hitze-kuehlen.html",
+      "url": "https://getecoback.com/guide/haustier-hitze-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizdecke-stromverbrauch.html",
+      "url": "https://getecoback.com/guide/heizdecke-stromverbrauch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizkoerper-wird-nicht-warm.html",
+      "url": "https://getecoback.com/guide/heizkoerper-wird-nicht-warm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizkosten-senken-als-mieter.html",
+      "url": "https://getecoback.com/guide/heizkosten-senken-als-mieter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizkosten-vergleich-rechner.html",
+      "url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizluefter-schaltet-sich-aus.html",
+      "url": "https://getecoback.com/guide/heizluefter-schaltet-sich-aus.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizluefter-stromsparend.html",
+      "url": "https://getecoback.com/guide/heizluefter-stromsparend.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizluefter-stromverbrauch.html",
+      "url": "https://getecoback.com/guide/heizluefter-stromverbrauch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-10-qm.html",
+      "url": "https://getecoback.com/guide/heizung-10-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-15-qm.html",
+      "url": "https://getecoback.com/guide/heizung-15-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-20-qm.html",
+      "url": "https://getecoback.com/guide/heizung-20-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-25-qm.html",
+      "url": "https://getecoback.com/guide/heizung-25-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-30-qm.html",
+      "url": "https://getecoback.com/guide/heizung-30-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-40-qm.html",
+      "url": "https://getecoback.com/guide/heizung-40-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-50-qm.html",
+      "url": "https://getecoback.com/guide/heizung-50-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/heizung-tauschen-oder-warten-gmodg.html",
+      "url": "https://getecoback.com/guide/heizung-tauschen-oder-warten-gmodg.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/hitze-check.html",
+      "url": "https://getecoback.com/guide/hitze-check.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/hitzeschutz-fenster.html",
+      "url": "https://getecoback.com/guide/hitzeschutz-fenster.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/homeoffice-buero-kuehlen.html",
+      "url": "https://getecoback.com/guide/homeoffice-buero-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/homeoffice-warm-bleiben.html",
+      "url": "https://getecoback.com/guide/homeoffice-warm-bleiben.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-badezimmer.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-badezimmer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-decke-oder-wand.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-decke-oder-wand.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-garage.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-garage.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-gegen-schimmel.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-gegen-schimmel.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-ratgeber.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-standgeraet.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-standgeraet.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-thermostat.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-thermostat.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/infrarotheizung-watt-rechner.html",
+      "url": "https://getecoback.com/guide/infrarotheizung-watt-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/keller-lueften-sommer.html",
+      "url": "https://getecoback.com/guide/keller-lueften-sommer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/kinderzimmer-kuehlen.html",
+      "url": "https://getecoback.com/guide/kinderzimmer-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klarstein-geraete-test.html",
+      "url": "https://getecoback.com/guide/klarstein-geraete-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klarstein-kraftwerk-smart-12k-test.html",
+      "url": "https://getecoback.com/guide/klarstein-kraftwerk-smart-12k-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-10-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-10-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-15-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-15-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-20-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-20-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-25-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-25-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-30-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-30-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-40-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-40-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-50-qm.html",
+      "url": "https://getecoback.com/guide/klimaanlage-50-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-dachfenster.html",
+      "url": "https://getecoback.com/guide/klimaanlage-dachfenster.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-fenster-einbruchschutz.html",
+      "url": "https://getecoback.com/guide/klimaanlage-fenster-einbruchschutz.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-kippfenster.html",
+      "url": "https://getecoback.com/guide/klimaanlage-kippfenster.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-mietwohnung-oesterreich.html",
+      "url": "https://getecoback.com/guide/klimaanlage-mietwohnung-oesterreich.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-mietwohnung.html",
+      "url": "https://getecoback.com/guide/klimaanlage-mietwohnung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-mit-heizfunktion.html",
+      "url": "https://getecoback.com/guide/klimaanlage-mit-heizfunktion.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-nachts-laufen-lassen.html",
+      "url": "https://getecoback.com/guide/klimaanlage-nachts-laufen-lassen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-oder-ventilator.html",
+      "url": "https://getecoback.com/guide/klimaanlage-oder-ventilator.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-ohne-abluftschlauch.html",
+      "url": "https://getecoback.com/guide/klimaanlage-ohne-abluftschlauch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-ohne-balkon.html",
+      "url": "https://getecoback.com/guide/klimaanlage-ohne-balkon.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-reinigen.html",
+      "url": "https://getecoback.com/guide/klimaanlage-reinigen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-stromkosten.html",
+      "url": "https://getecoback.com/guide/klimaanlage-stromkosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-vs-luftkuehler.html",
+      "url": "https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-wann-kaufen.html",
+      "url": "https://getecoback.com/guide/klimaanlage-wann-kaufen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-wohnmobil.html",
+      "url": "https://getecoback.com/guide/klimaanlage-wohnmobil.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-zubehoer-guenstig.html",
+      "url": "https://getecoback.com/guide/klimaanlage-zubehoer-guenstig.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/klimaanlage-zugluft-nackenschmerzen.html",
+      "url": "https://getecoback.com/guide/klimaanlage-zugluft-nackenschmerzen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/lichterkette-stromkosten.html",
+      "url": "https://getecoback.com/guide/lichterkette-stromkosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/lidl-tronic-klimaanlage-test.html",
+      "url": "https://getecoback.com/guide/lidl-tronic-klimaanlage-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftbefeuchter-ratgeber.html",
+      "url": "https://getecoback.com/guide/luftbefeuchter-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftbefeuchter-stromverbrauch.html",
+      "url": "https://getecoback.com/guide/luftbefeuchter-stromverbrauch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftbefeuchter-weisser-staub.html",
+      "url": "https://getecoback.com/guide/luftbefeuchter-weisser-staub.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-10-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-10-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-15-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-15-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-20-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-20-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-25-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-25-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-30-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-30-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-40-qm.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-40-qm.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-dauerbetrieb-stromkosten.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-dauerbetrieb-stromkosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-gegen-schimmel.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-gegen-schimmel.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-granulat-oder-elektrisch.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-granulat-oder-elektrisch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-keller.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-keller.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-oder-luftreiniger.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-oder-luftreiniger.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-ratgeber.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-stinkt.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-stinkt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftentfeuchter-zieht-kein-wasser.html",
+      "url": "https://getecoback.com/guide/luftentfeuchter-zieht-kein-wasser.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftfeuchtigkeit-richtig-messen.html",
+      "url": "https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftfeuchtigkeit-senken.html",
+      "url": "https://getecoback.com/guide/luftfeuchtigkeit-senken.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/luftreiniger-ratgeber.html",
+      "url": "https://getecoback.com/guide/luftreiniger-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/meacodry-arete-one-test.html",
+      "url": "https://getecoback.com/guide/meacodry-arete-one-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/midea-geraete-test.html",
+      "url": "https://getecoback.com/guide/midea-geraete-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/midea-portasplit-ausverkauft-alternativen.html",
+      "url": "https://getecoback.com/guide/midea-portasplit-ausverkauft-alternativen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/midea-portasplit-kaufen.html",
+      "url": "https://getecoback.com/guide/midea-portasplit-kaufen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-kuehlt-nicht.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-kuehlt-nicht.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-stinkt-schimmel.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-stinkt-schimmel.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-tropft-wasser.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-tropft-wasser.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-ueberwintern.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-ueberwintern.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-vergleich.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-vergleich.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/mobile-klimaanlage-zu-laut.html",
+      "url": "https://getecoback.com/guide/mobile-klimaanlage-zu-laut.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/nachtabsenkung-heizung.html",
+      "url": "https://getecoback.com/guide/nachtabsenkung-heizung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/pc-ueberhitzt-sommer.html",
+      "url": "https://getecoback.com/guide/pc-ueberhitzt-sommer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/pinguino-pac-ex105-test.html",
+      "url": "https://getecoback.com/guide/pinguino-pac-ex105-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/portasplit-vs-monoblock.html",
+      "url": "https://getecoback.com/guide/portasplit-vs-monoblock.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/pro-breeze-luftentfeuchter-test.html",
+      "url": "https://getecoback.com/guide/pro-breeze-luftentfeuchter-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/raum-ohne-fenster-kuehlen.html",
+      "url": "https://getecoback.com/guide/raum-ohne-fenster-kuehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/richtig-lueften-bei-hitze.html",
+      "url": "https://getecoback.com/guide/richtig-lueften-bei-hitze.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/richtig-lueften-im-winter.html",
+      "url": "https://getecoback.com/guide/richtig-lueften-im-winter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/saugroboter-kaufberatung.html",
+      "url": "https://getecoback.com/guide/saugroboter-kaufberatung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/saugwischer-kaufberatung.html",
+      "url": "https://getecoback.com/guide/saugwischer-kaufberatung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schimmel-am-fenster.html",
+      "url": "https://getecoback.com/guide/schimmel-am-fenster.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schimmel-bad-fugen.html",
+      "url": "https://getecoback.com/guide/schimmel-bad-fugen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schimmel-im-keller-entfernen.html",
+      "url": "https://getecoback.com/guide/schimmel-im-keller-entfernen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schimmel-kleiderschrank.html",
+      "url": "https://getecoback.com/guide/schimmel-kleiderschrank.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schimmel-wand-kommt-wieder.html",
+      "url": "https://getecoback.com/guide/schimmel-wand-kommt-wieder.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/schmidbauer-infrarotheizung-test.html",
+      "url": "https://getecoback.com/guide/schmidbauer-infrarotheizung-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+      "url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/split-klimaanlage-ohne-kernbohrung.html",
+      "url": "https://getecoback.com/guide/split-klimaanlage-ohne-kernbohrung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/strom-sparen-haushalt.html",
+      "url": "https://getecoback.com/guide/strom-sparen-haushalt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/stromkosten-rechner.html",
+      "url": "https://getecoback.com/guide/stromkosten-rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/strompreis-radar.html",
+      "url": "https://getecoback.com/guide/strompreis-radar.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/stromvergleich-check.html",
+      "url": "https://getecoback.com/guide/stromvergleich-check.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/thermovorhang-ratgeber.html",
+      "url": "https://getecoback.com/guide/thermovorhang-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/tineco-saugt-nicht-mehr.html",
+      "url": "https://getecoback.com/guide/tineco-saugt-nicht-mehr.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/treiben-rechenzentren-die-strompreise.html",
+      "url": "https://getecoback.com/guide/treiben-rechenzentren-die-strompreise.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-luftentfeuchter-test.html",
+      "url": "https://getecoback.com/guide/trotec-luftentfeuchter-test.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-127-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-127-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-26-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-26-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-27-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-27-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-30-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-30-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-32-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-32-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-52-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-52-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-53-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-53-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-54-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-54-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-66-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-66-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-72-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-72-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-75-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-75-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-90-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-90-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-95-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-95-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/trotec-ttk-96-e-betriebskosten.html",
+      "url": "https://getecoback.com/guide/trotec-ttk-96-e-betriebskosten.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/turmventilator-vs-standventilator.html",
+      "url": "https://getecoback.com/guide/turmventilator-vs-standventilator.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/unterschied-klimaanlage-lueftungsanlage.html",
+      "url": "https://getecoback.com/guide/unterschied-klimaanlage-lueftungsanlage.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/ventilator-kaufen-ratgeber.html",
+      "url": "https://getecoback.com/guide/ventilator-kaufen-ratgeber.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/ventilator-mit-eis.html",
+      "url": "https://getecoback.com/guide/ventilator-mit-eis.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/ventilator-nachts-schlafen.html",
+      "url": "https://getecoback.com/guide/ventilator-nachts-schlafen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/ventilator-stromverbrauch.html",
+      "url": "https://getecoback.com/guide/ventilator-stromverbrauch.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/waesche-trocknen-wohnung.html",
+      "url": "https://getecoback.com/guide/waesche-trocknen-wohnung.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/was-bedeutet-btu.html",
+      "url": "https://getecoback.com/guide/was-bedeutet-btu.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/wie-viel-btu-brauche-ich.html",
+      "url": "https://getecoback.com/guide/wie-viel-btu-brauche-ich.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/wohnmobil-feuchtigkeit-winter.html",
+      "url": "https://getecoback.com/guide/wohnmobil-feuchtigkeit-winter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "guide/zimmer-kuehlen-ohne-installation.html",
+      "url": "https://getecoback.com/guide/zimmer-kuehlen-ohne-installation.html",
+      "mode": "consent"
+    },
+    {
+      "file": "hitze-radar.html",
+      "url": "https://getecoback.com/hitze-radar.html",
+      "mode": "consent"
+    },
+    {
+      "file": "impressum.html",
+      "url": "https://getecoback.com/impressum.html",
+      "mode": "consent"
+    },
+    {
+      "file": "index.html",
+      "url": "https://getecoback.com/",
+      "mode": "consent"
+    },
+    {
+      "file": "it/calcolatore.html",
+      "url": "https://getecoback.com/it/calcolatore.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/confronto-tariffe-luce.html",
+      "url": "https://getecoback.com/it/confronto-tariffe-luce.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/creator-kit.html",
+      "url": "https://getecoback.com/it/creator-kit.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/abbassare-riscaldamento-notte.html",
+      "url": "https://getecoback.com/it/guide/abbassare-riscaldamento-notte.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/climatizzatore-senza-unita-esterna.html",
+      "url": "https://getecoback.com/it/guide/climatizzatore-senza-unita-esterna.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-finestra-anta-ribalta.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-finestra-anta-ribalta.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-portatile-15-mq.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-portatile-15-mq.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-portatile-25-mq.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-portatile-25-mq.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-portatile-30-mq.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-portatile-30-mq.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-portatile-camper.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-portatile-camper.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-portatile-rumoroso.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-portatile-rumoroso.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/condizionatore-senza-finestra.html",
+      "url": "https://getecoback.com/it/guide/condizionatore-senza-finestra.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/consumo-luci-natalizie-timer.html",
+      "url": "https://getecoback.com/it/guide/consumo-luci-natalizie-timer.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/costo-doccia-calcolatore.html",
+      "url": "https://getecoback.com/it/guide/costo-doccia-calcolatore.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/deumidificatore-40-mq.html",
+      "url": "https://getecoback.com/it/guide/deumidificatore-40-mq.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/miglior-condizionatore-portatile-italia.html",
+      "url": "https://getecoback.com/it/guide/miglior-condizionatore-portatile-italia.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/spifferi-finestre-casa-affitto.html",
+      "url": "https://getecoback.com/it/guide/spifferi-finestre-casa-affitto.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/stare-caldi-lavoro-da-casa.html",
+      "url": "https://getecoback.com/it/guide/stare-caldi-lavoro-da-casa.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/termosifone-non-scalda.html",
+      "url": "https://getecoback.com/it/guide/termosifone-non-scalda.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/guide/valvole-termostatiche-smart-convengono.html",
+      "url": "https://getecoback.com/it/guide/valvole-termostatiche-smart-convengono.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/index.html",
+      "url": "https://getecoback.com/it/",
+      "mode": "consent"
+    },
+    {
+      "file": "it/risparmio-energia-inverno.html",
+      "url": "https://getecoback.com/it/risparmio-energia-inverno.html",
+      "mode": "consent"
+    },
+    {
+      "file": "kategorie/energie-sparen.html",
+      "url": "https://getecoback.com/kategorie/energie-sparen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "kategorie/heizen.html",
+      "url": "https://getecoback.com/kategorie/heizen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "kategorie/klimaanlagen.html",
+      "url": "https://getecoback.com/kategorie/klimaanlagen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "kategorie/luftqualitaet.html",
+      "url": "https://getecoback.com/kategorie/luftqualitaet.html",
+      "mode": "consent"
+    },
+    {
+      "file": "kontakt.html",
+      "url": "https://getecoback.com/kontakt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "mcp.html",
+      "url": "https://getecoback.com/mcp.html",
+      "mode": "consent"
+    },
+    {
+      "file": "nl/ventilatie-of-luchtontvochtiger.html",
+      "url": "https://getecoback.com/nl/ventilatie-of-luchtontvochtiger.html",
+      "mode": "consent"
+    },
+    {
+      "file": "nl/wonen.html",
+      "url": "https://getecoback.com/nl/wonen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "pro-werkzeuge.html",
+      "url": "https://getecoback.com/pro-werkzeuge.html",
+      "mode": "consent"
+    },
+    {
+      "file": "produkte.html",
+      "url": "https://getecoback.com/produkte.html",
+      "mode": "consent"
+    },
+    {
+      "file": "radar-bestaetigt.html",
+      "url": "https://getecoback.com/radar-bestaetigt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "rechner.html",
+      "url": "https://getecoback.com/rechner.html",
+      "mode": "consent"
+    },
+    {
+      "file": "strommess-protokoll.html",
+      "url": "https://getecoback.com/strommess-protokoll.html",
+      "mode": "consent"
+    },
+    {
+      "file": "stromtarif-werkstatt.html",
+      "url": "https://getecoback.com/stromtarif-werkstatt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "tools.html",
+      "url": "https://getecoback.com/tools.html",
+      "mode": "consent"
+    },
+    {
+      "file": "ueber-uns.html",
+      "url": "https://getecoback.com/ueber-uns.html",
+      "mode": "consent"
+    },
+    {
+      "file": "waeschetrockner-oder-luftentfeuchter.html",
+      "url": "https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html",
+      "mode": "consent"
+    },
+    {
+      "file": "widgets/btu.html",
+      "mode": "excluded",
+      "reason": "embedded-widget"
+    },
+    {
+      "file": "widgets/stromkosten.html",
+      "mode": "excluded",
+      "reason": "embedded-widget"
+    },
+    {
+      "file": "widgets/taupunkt.html",
+      "mode": "excluded",
+      "reason": "embedded-widget"
+    },
+    {
+      "file": "widgets.html",
+      "url": "https://getecoback.com/widgets.html",
+      "mode": "consent"
+    },
+    {
+      "file": "wie-wir-empfehlen.html",
+      "url": "https://getecoback.com/wie-wir-empfehlen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "winter-energiesparen.html",
+      "url": "https://getecoback.com/winter-energiesparen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "wohnen.html",
+      "url": "https://getecoback.com/wohnen.html",
+      "mode": "consent"
+    },
+    {
+      "file": "wohnkosten-werkstatt.html",
+      "url": "https://getecoback.com/wohnkosten-werkstatt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agents/cbam-supplier-data.html",
+      "url": "https://getecoback.com/zh/agents/cbam-supplier-data.html",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agents/eudr-geolocation-evidence.html",
+      "url": "https://getecoback.com/zh/agents/eudr-geolocation-evidence.html",
+      "mode": "consent"
+    }
+  ]
+}

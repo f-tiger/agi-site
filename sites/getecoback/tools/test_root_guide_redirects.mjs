@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+
+import worker from '../src/worker.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE = path.join(__dirname, '..', 'site');
+const GONE = fs.readFileSync(path.join(__dirname, 'gone_pages.txt'), 'utf8')
+  .split('\n')
+  .map((line) => line.split('#')[0].trim())
+  .filter(Boolean);
+
+function createMockEnv() {
+  return {
+    ASSETS: {
+      async fetch(request) {
+        const url = new URL(request.url);
+        const rel = url.pathname.replace(/^\/+/, '');
+        const target = path.join(SITE, rel);
+        if (fs.existsSync(target) && fs.statSync(target).isFile()) {
+          return new Response(fs.readFileSync(target), {
+            status: 200,
+            headers: {'content-type': 'text/html; charset=utf-8'},
+          });
+        }
+        return new Response('Not Found', {status: 404});
+      },
+    },
+  };
+}
+
+const ctx = {waitUntil() {}};
+
+test('root short-path guide leaks 301 in a single hop to /guide/<slug>.html preserving utm query params', async () => {
+  const env = createMockEnv();
+  const cases = [
+    [
+      'https://getecoback.com/stromkosten-rechner?utm_source=youtube&utm_campaign=eco-youtube-bio-01',
+      'https://getecoback.com/guide/stromkosten-rechner.html?utm_source=youtube&utm_campaign=eco-youtube-bio-01',
+    ],
+    [
+      'https://getecoback.com/stromkosten-rechner.html?utm_source=youtube&utm_medium=organic_video',
+      'https://getecoback.com/guide/stromkosten-rechner.html?utm_source=youtube&utm_medium=organic_video',
+    ],
+    [
+      'https://getecoback.com/infrarotheizung-ratgeber.html',
+      'https://getecoback.com/guide/infrarotheizung-ratgeber.html',
+    ],
+    [
+      'https://getecoback.com/thermovorhang-ratgeber.html?utm_source=tiktok',
+      'https://getecoback.com/guide/thermovorhang-ratgeber.html?utm_source=tiktok',
+    ],
+  ];
+
+  for (const [input, expected] of cases) {
+    const res = await worker.fetch(new Request(input), env, ctx);
+    assert.equal(res.status, 301, input);
+    assert.equal(res.headers.get('location'), expected, input);
+  }
+});
+
+test('root static pages serve 200 directly and extensionless /go redirects to /go.html', async () => {
+  const env = createMockEnv();
+  for (const rootPage of ['/produkte.html', '/winter-energiesparen.html', '/wohnen.html', '/go.html']) {
+    const res = await worker.fetch(new Request(`https://getecoback.com${rootPage}`), env, ctx);
+    assert.equal(res.status, 200, rootPage);
+  }
+  const goShort = await worker.fetch(new Request('https://getecoback.com/go'), env, ctx);
+  assert.equal(goShort.status, 301);
+  assert.equal(goShort.headers.get('location'), 'https://getecoback.com/go.html');
+});
+
+test('all 14 gone_pages.txt routes return 410 Gone and never redirect from /guide/ or root', async () => {
+  const env = createMockEnv();
+  assert.equal(GONE.length, 14);
+  for (const slug of GONE) {
+    for (const candidate of [
+      `https://getecoback.com/guide/${slug}.html`,
+      `https://getecoback.com/guide/${slug}.md`,
+      `https://getecoback.com/guide/${slug}`,
+      `https://getecoback.com/${slug}.html`,
+      `https://getecoback.com/${slug}`,
+    ]) {
+      const res = await worker.fetch(new Request(candidate), env, ctx);
+      assert.equal(res.status, 410, `${candidate} must return 410 Gone`);
+      assert.equal(res.headers.get('x-robots-tag'), 'noindex', candidate);
+    }
+  }
+});

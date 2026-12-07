@@ -20,6 +20,14 @@ export function videoEntry(url, method='GET') {
  if (url.pathname === WINDOW_TIKTOK_ENTRY) {
   return new Response(null,{status:405,headers:{allow:'GET, HEAD','cache-control':'no-store','x-robots-tag':'noindex'}});
  }
+ if (url.pathname === '/go-youtube' && ['GET','HEAD'].includes(method)) {
+  const target = new URL('/go.html','https://getecoback.com');
+  target.searchParams.set('utm_source','youtube');
+  target.searchParams.set('utm_medium','organic_video');
+  target.searchParams.set('utm_campaign','eco-youtube-bio-01');
+  if (url.searchParams.has('__ci') || url.searchParams.has('__probe')) target.searchParams.set('__probe','1');
+  return new Response(null,{status:302,headers:{location:target.href,'cache-control':'no-store','x-robots-tag':'noindex'}});
+ }
  const robotSource={'/robot-youtube':'youtube','/robot-tiktok':'tiktok'}[url.pathname];
  if(robotSource && ['GET','HEAD'].includes(method)) {
   const target=new URL('/guide/saugroboter-kaufberatung.html','https://getecoback.com');
