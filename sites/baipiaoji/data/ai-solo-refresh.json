@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-06T14:25:32.737Z",
+  "lastRun": "2026-12-07T08:54:03.335Z",
   "status": "degraded",
   "checkedSources": 6,
   "queue": [
@@ -319,25 +319,25 @@
       "caseId": "glow-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-07T08:54:03.335Z"
     },
     {
       "caseId": "glowly-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/stories/the-lazy-method-how-i-build-10k-month-apps",
-      "lastChecked": "2026-11-24T10:24:16.546Z"
+      "lastChecked": "2026-12-07T08:54:03.335Z"
     },
     {
       "caseId": "glamour-color",
       "reason": "source-unreachable",
       "sourceUrl": "https://trustmrr.com/startup/glamour",
-      "lastChecked": "2026-11-25T09:05:31.497Z"
+      "lastChecked": "2026-12-07T08:54:03.335Z"
     },
     {
       "caseId": "social-wizard",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/kelechi",
-      "lastChecked": "2026-11-25T09:05:31.497Z"
+      "lastChecked": "2026-12-07T08:54:03.335Z"
     },
     {
       "caseId": "boltai",
@@ -1069,7 +1069,7 @@
     "glow-ai|https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days": {
       "caseId": "glow-ai",
       "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1077,7 +1077,7 @@
     "glowly-ai|https://www.starterstory.com/stories/the-lazy-method-how-i-build-10k-month-apps": {
       "caseId": "glowly-ai",
       "sourceUrl": "https://www.starterstory.com/stories/the-lazy-method-how-i-build-10k-month-apps",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1085,10 +1085,10 @@
     "glowly-ai|https://www.glowlyaiapp.com/": {
       "caseId": "glowly-ai",
       "sourceUrl": "https://www.glowlyaiapp.com/",
-      "lastAttempt": "2026-11-24T10:24:16.546Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-24T10:24:16.546Z",
+      "lastSuccess": "2026-12-07T08:54:03.335Z",
       "lastHash": "cc3aafa3cbd179b03af2892e6c21fa0d06dbb50c8e76122f97fd32b4e12292c9",
       "hash": "cc3aafa3cbd179b03af2892e6c21fa0d06dbb50c8e76122f97fd32b4e12292c9",
       "simhash": "440cb482eefa425c",
@@ -1098,7 +1098,7 @@
     "glamour-color|https://trustmrr.com/startup/glamour": {
       "caseId": "glamour-color",
       "sourceUrl": "https://trustmrr.com/startup/glamour",
-      "lastAttempt": "2026-11-25T09:05:31.497Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1106,7 +1106,7 @@
     "social-wizard|https://www.starterstory.com/kelechi": {
       "caseId": "social-wizard",
       "sourceUrl": "https://www.starterstory.com/kelechi",
-      "lastAttempt": "2026-11-25T09:05:31.497Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1114,11 +1114,11 @@
     "solo-color-microcase|https://www.microns.io/startup-listings/ai-personal-color-analysis-platform": {
       "caseId": "solo-color-microcase",
       "sourceUrl": "https://www.microns.io/startup-listings/ai-personal-color-analysis-platform",
-      "lastAttempt": "2026-11-25T09:05:31.497Z",
+      "lastAttempt": "2026-12-07T08:54:03.335Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-25T09:05:31.497Z",
-      "lastHash": "3297787dbb791fab118f3ef303d27809b013d886d4ff6af05a44429b290fc674",
+      "lastSuccess": "2026-12-07T08:54:03.335Z",
+      "lastHash": "9c8a73458501637200f2b10cdfbd74757380e94746d75996d3caec4e4c6cc427",
       "hash": "bb146f7ec633dfc4f79fdce10f15dc44f5f073d33164e00d94ed74d3eb5d4ef4",
       "simhash": "067205528ac607ad",
       "words": 1336,
@@ -1170,31 +1170,26 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 57,
+  "cursor": 62,
   "errors": [
     {
-      "caseId": "github-copilot",
-      "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
+      "caseId": "glow-ai",
+      "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
       "reason": "body-limit"
     },
     {
-      "caseId": "donotpay",
-      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+      "caseId": "glowly-ai",
+      "sourceUrl": "https://www.starterstory.com/stories/the-lazy-method-how-i-build-10k-month-apps",
       "reason": "body-limit"
     },
     {
-      "caseId": "anki",
-      "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
+      "caseId": "glamour-color",
+      "sourceUrl": "https://trustmrr.com/startup/glamour",
       "reason": "body-limit"
     },
     {
-      "caseId": "glam-up",
-      "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "glam-up",
-      "sourceUrl": "https://www.starterstory.com/nicole",
+      "caseId": "social-wizard",
+      "sourceUrl": "https://www.starterstory.com/kelechi",
       "reason": "body-limit"
     }
   ]

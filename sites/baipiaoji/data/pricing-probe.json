@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "figma",
-  "fish-audio",
-  "framer",
-  "gamma",
-  "gaoding",
-  "gemini",
-  "gemini-cli",
-  "gezhe"
+  "github-models",
+  "gptzero",
+  "grammarly",
+  "groq",
+  "guojia-fanzha",
+  "heygen",
+  "huggingface",
+  "ideogram"
  ],
- "cursor": "gezhe",
+ "cursor": "ideogram",
  "summary": {
-  "ready": 45,
+  "ready": 46,
   "empty": 33,
-  "blocked": 30,
+  "blocked": 29,
   "probed_total": 108
  },
  "tools": {
@@ -620,8 +620,8 @@
    "slug": "github-models",
    "name": "GitHub Models",
    "cat": "coding",
-   "reach": 5,
-   "probed": "2026-10-30",
+   "reach": 0,
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -629,12 +629,12 @@
      "url": "https://github.com/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 17
+     "tokens": 21
     }
    ],
    "best": {
     "url": "https://github.com/pricing",
-    "tokens": 17,
+    "tokens": 21,
     "excerpt": "ize your Dependabot alerts with automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes access to GitHub Copilot. Learn more Everything from Team, plus: GitHub Copilot access Agent governance Data residency Enterprise Managed Users User provisioning through SCIM Enterprise Account to centrally manage multiple organizations Environment protection rules Repository rules Audit Log API SOC1, SOC2, type 2 reports annually FedRAMP Tailored Authority to Operate (ATO) SAML single sign-on Advanced auditing GitHub Connect 50,000 CI/CD minutes/month 50GB of Packages storage Exclusiv"
    }
   },
@@ -642,16 +642,16 @@
    "slug": "groq",
    "name": "Groq",
    "cat": "api",
-   "reach": 6,
-   "probed": "2026-11-19",
+   "reach": 0,
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://groq.com/pricing",
      "status": 200,
-     "bytes": 54990,
-     "tokens": 1
+     "bytes": 66365,
+     "tokens": 2
     },
     {
      "url": "https://groq.com/price",
@@ -668,8 +668,8 @@
    ],
    "best": {
     "url": "https://groq.com/pricing",
-    "tokens": 1,
-    "excerpt": "Groq is the premier neocloud for fast inference Groq Closes $350 million Series A, Building the World&#x27;s Leading AI Inference Cloud Read more &gt; Every customer served. Every product sold. Every commit merged. Every agent task completed. That’s inference. Training creates the possibility. Inference creates the value. The more we ask of AI, the more inference it takes. And inference is becoming the bottleneck. Groq was built for this. We pioneered the LPU. Now, with LPX, it works alongside NVIDIA’s next-generation GPUs to deliver unparalleled inference capability, reliably, affordably, at scale. Fast or affordable is no longer a tradeoff. We’re building hundreds of megawatts of capacity,"
+    "tokens": 2,
+    "excerpt": "rastructure Groq Names Former Google Cloud Infrastructure GM Sachin Gupta as CEO Read more &gt; Q3 2026: Groq concludes $1 billion Series A to expand the world&#x27;s leading AI inference cloud Read more &gt; Groq Names Former Google Cloud Infrastructure GM Sachin Gupta as CEO Read more &gt; Q3 2026: Groq concludes $1 billion Series A to expand the world&#x27;s leading AI inference cloud Read more &gt; Groq Names Former Google Cloud Infrastructure GM Sachin Gupta as CEO Read more &gt; Fast, secure, reliable infrastructure for production AI Groq is the inference cloud built for speed, security, and reliability. We invented the LPU, and are expanding with the latest NVIDIA Groq 3 LPX and Vera "
    }
   },
   "guojia-fanzha": {
@@ -677,7 +677,7 @@
    "name": "国家反诈中心",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-11-25",
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1636,14 +1636,14 @@
    "name": "GPTZero",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-11-25",
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://gptzero.me/pricing",
      "status": 200,
-     "bytes": 236948,
+     "bytes": 237248,
      "tokens": 6
     }
    ],
@@ -1658,7 +1658,7 @@
    "name": "Grammarly",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-11-25",
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1666,13 +1666,13 @@
      "url": "https://www.grammarly.com/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 7
+     "tokens": 10
     }
    ],
    "best": {
     "url": "https://www.grammarly.com/pricing",
-    "tokens": 7,
-    "excerpt": "million people and 50,000 organizations Most popular For individuals Free Write without spelling and grammar mistakes. $0 USD / month Create account Write without mistakes See your writing tone Generate text with 100 AI prompts Most popular For eligible individuals and teams Pro Achieve your goals with clear and confident writing. $12 USD Try for free Email reminder 2 days before trial ends. $0 payment today Start 7-day Free Trial Everything in Free, plus: Rewrite full sentences with a click Adjust your writing tone with ease Write fluently in English Unlimited personalized suggestions Detect plagiarism and AI generated text Generate text with 2,000 AI prompts Most popular For larger organiz"
+    "tokens": 10,
+    "excerpt": "ator Word Counter AI agents Resume Builder Citation Finder AI Grader Reader Reactions Request a demo Log in Try Pro for $0 today Trusted by over 40 million people and 50,000 organizations Most popular For individuals Free Write without spelling and grammar mistakes. $0 USD / month Create account Write without mistakes See your writing tone Generate text with 100 AI prompts Most popular For eligible individuals and teams Pro Achieve your goals with clear and confident writing. $12 USD Try for free Email reminder 2 days before trial ends. $0 payment today Try 14 days for $0.00 Everything in Free, plus: Rewrite full sentences with a click Adjust your writing tone with ease Write fluently in Eng"
    }
   },
   "heygen": {
@@ -1680,7 +1680,7 @@
    "name": "HeyGen",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-11-25",
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1702,14 +1702,14 @@
    "name": "Hugging Face",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-11-26",
+   "probed": "2026-12-07",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://huggingface.co/docs/inference-providers/pricing",
      "status": 200,
-     "bytes": 138308,
+     "bytes": 138329,
      "tokens": 4
     }
    ],
@@ -1724,30 +1724,22 @@
    "name": "Ideogram",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-26",
+   "probed": "2026-12-07",
    "env": "runner",
-   "state": "blocked",
+   "state": "ready",
    "tried": [
     {
      "url": "https://ideogram.ai/pricing",
-     "status": 403,
-     "bytes": 0,
-     "tokens": 0
-    },
-    {
-     "url": "https://ideogram.ai/price",
-     "status": 403,
-     "bytes": 0,
-     "tokens": 0
-    },
-    {
-     "url": "https://ideogram.ai/plans",
-     "status": 403,
-     "bytes": 0,
-     "tokens": 0
+     "status": 200,
+     "bytes": 350922,
+     "tokens": 5
     }
    ],
-   "best": null
+   "best": {
+    "url": "https://ideogram.ai/pricing",
+    "tokens": 5,
+    "excerpt": "amp; pricing Credits Subscription API Monthly Yearly Up to 33% off Plus Best for everyday creative projects Recommended $20 We value your privacy We use cookies to keep the site working, understand how it’s used, and support our marketing. Optional cookies are on by default. You can change your preferences at any time. Privacy Policy . Essential cookies Keep the site secure and remember your preferences. These are always on. Always on Analytics cookies Help us understand how people use Ideogram and improve the website. Marketing cookies Help us understand interest in Ideogram and support our marketing efforts. Your browser’s privacy signal keeps marketing cookies off. Your browser couldn’t s"
+   }
   },
   "ima": {
    "slug": "ima",
