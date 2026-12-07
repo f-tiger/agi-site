@@ -202,7 +202,7 @@ const endpoint = origin + '/api/home-mcp';
 const discovery = [];
 const allRecords = [];
 const groups = new Map();
-const featured = (tool) => !tool.name.startsWith('tds_purchase_');
+const featured = () => false;
 for (const tool of TDS_TOOLS) {
   if (!groups.has(tool.category)) groups.set(tool.category, []);
   groups.get(tool.category).push(tool);
@@ -216,18 +216,18 @@ const categoryRoute = (lang, key) => route(lang, slugPath('categories/' + key));
 const fileFor = (publicRoute) => publicRoute.replace(/^\//, '') + '.html';
 const datasetUrl = (lang) => `${assets}/catalog-${lang}.json`;
 const alt = (slug) => Object.entries(locales).map(([lang, item]) => `<link rel="alternate" hreflang="${item.tag}" href="${origin + route(lang, slug)}">`).join('') +
-  `<link rel="alternate" hreflang="x-default" href="${origin + route('de', slug)}">`;
+  `<link rel="alternate" hreflang="x-default" href="${origin + route('en', slug)}">`;
 const nameFor = (lang, tool) => lc(lang, tool.title);
 const examplesFor = (lang,tool) => tool.examples?.[lang] ?? tool.example;
 const evidenceFor = (lang,tool) => tool.evidenceByLocale?.[lang] ?? tool.evidence;
-function page({ lang, slug, title, description, content, graph, discover = true, shoppingPath }) {
+function page({ lang, slug, title, description, content, graph, discover = false, shoppingPath }) {
   const c = words[lang];
   const full = origin + route(lang, slug);
   const machine = `${assets}/text/${lang}/${slug.replace(/^ai-tools\/?/, '') || 'index'}.txt`;
   const isUkLaundry = slug === slugPath(UK_LAUNDRY_TOOL.slug);
   const browserVersion = isUkLaundry ? '?v=20261125-paid'
     : regionalSlugs.has(slug.split('/').at(-1)) ? '?v=20261123' : '';
-  const body = `<!doctype html><html lang="${locales[lang].tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4002b"><title>${esc(title)} | The Doll Scout</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${discover ? 'index,follow,max-image-preview:large' : 'noindex,follow'}"><link rel="canonical" href="${full}">${alt(slug)}<link rel="alternate" type="text/plain" href="${origin+machine}"><link rel="alternate" type="application/json" href="${origin+datasetUrl(lang)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${full}"><link rel="stylesheet" href="/document-assets/style.css"><link rel="stylesheet" href="${assets}/suite.css${isUkLaundry ? browserVersion : ''}"><script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script></head><body><a class="skip" href="#main">${esc(c.catalog)}</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="${route(lang)}"><img width="34" height="34" src="/collector-assets/icon.svg" alt=""><span>The Doll Scout</span></a><nav class="main-nav" aria-label="${esc(c.nav)}"><a href="${shoppingPath ?? route(lang,'shop')}">${esc(c.buying)}</a><a href="${route(lang,slugPath())}" aria-current="page">${esc(c.suite)}</a></nav><nav class="languages" aria-label="Language">${Object.entries(locales).map(([key, value]) => `<a href="${route(key, slug)}" lang="${value.tag}"${key === lang ? ' aria-current="page"' : ''}>${value.label}</a>`).join('')}</nav></div></header><main id="main" class="wrap tds-suite">${content}</main><footer class="site-footer"><div class="wrap"><a href="${route(lang)}">The Doll Scout</a> · <a href="${route(lang,'document-privacy')}">${esc(c.privacyLink)}</a></div></footer><script type="module" src="${assets}/browser.mjs${browserVersion}"></script></body></html>`;
+  const body = `<!doctype html><html lang="${locales[lang].tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4002b"><title>${esc(title)} | The Doll Scout</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${discover ? 'index,follow,max-image-preview:large' : 'noindex, nofollow'}"><link rel="canonical" href="${full}">${alt(slug)}<link rel="alternate" type="text/plain" href="${origin+machine}"><link rel="alternate" type="application/json" href="${origin+datasetUrl(lang)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${full}"><link rel="stylesheet" href="/document-assets/style.css"><link rel="stylesheet" href="${assets}/suite.css${isUkLaundry ? browserVersion : ''}"><script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script></head><body><a class="skip" href="#main">${esc(c.catalog)}</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="${route(lang)}"><img width="34" height="34" src="/collector-assets/icon.svg" alt=""><span>The Doll Scout</span></a><nav class="main-nav" aria-label="${esc(c.nav)}"><a href="${shoppingPath ?? route(lang,'shop')}">${esc(c.buying)}</a><a href="${route(lang,slugPath())}" aria-current="page">${esc(c.suite)}</a></nav><nav class="languages" aria-label="Language">${Object.entries(locales).map(([key, value]) => `<a href="${route(key, slug)}" lang="${value.tag}"${key === lang ? ' aria-current="page"' : ''}>${value.label}</a>`).join('')}</nav></div></header><main id="main" class="wrap tds-suite">${content}</main><footer class="site-footer"><div class="wrap"><a href="${route(lang)}">The Doll Scout</a> · <a href="${route(lang,'document-privacy')}">${esc(c.privacyLink)}</a></div></footer><script type="module" src="${assets}/browser.mjs${browserVersion}"></script></body></html>`;
   write(fileFor(route(lang,slug)),body);
   if (discover) discovery.push(full);
   allRecords.push({lang, slug, url:full, machine, title, discover});
@@ -326,41 +326,25 @@ for (const [lang,c] of Object.entries(words)) {
 const sitemapFile = path.join(output,'sitemap.xml');
 let xml = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile,'utf8') : '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';
 xml = xml.replace(/<url>\s*<loc>https:\/\/thedollscout\.com\/(?:de\/|zh\/)?ai-tools(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>\n?/g,'');
-const regionalIndexable = [...new Set([
-  ...Object.keys(locales).flatMap(lang => [
-    origin + route(lang,slugPath()),
-    ...REGIONAL_TDS_TOOLS.map(tool => origin + toolRoute(lang,tool)),
-    ...REGIONAL_TDS_TOOLS.map(tool => origin + categoryRoute(lang,tool.category)),
-  ]),
-  ...Object.values(REGIONAL_GUIDE_PATHS).map(path => origin + path),
-  origin + '/',
-])];
-const touched = new Set(regionalIndexable);
-const ukLaundryUrls = new Set(Object.keys(locales).map(lang => origin + toolRoute(lang, UK_LAUNDRY_TOOL)));
-const lastmod = url => url === origin + germanMeterPath ? germanMeterAdvice.updated
-  : ukLaundryUrls.has(url) ? ukLaundryUpdated : touched.has(url) ? updated : initialRelease;
-xml = xml.replace('</urlset>',discovery.map(url=>`<url><loc>${url}</loc><lastmod>${lastmod(url)}</lastmod></url>`).join('\n')+'\n</urlset>');
+const regionalIndexable = [];
 write('sitemap.xml',xml);
-const discoveryBody = '\n<!-- tds-suite:start -->\n## TDS AI and MCP tools\n\n' +
-  Object.entries(words).map(([lang,c]) => `- ${c.hub} ${origin+route(lang,slugPath())} · ${c.catalogData} ${origin+datasetUrl(lang)}`).join('\n') +
-  Object.keys(locales).flatMap(lang=>REGIONAL_TDS_TOOLS.map(tool=>`\n- ${nameFor(lang,tool)} ${origin+toolRoute(lang,tool)}`)).join('') +
-  `\n- MCP endpoint ${endpoint}\n- ${TDS_TOOLS.length} executable tool definitions. Browser execution processes form input on the user's device. MCP execution processes request arguments on the server.\n<!-- tds-suite:end -->\n`;
 for (const filename of ['llms.txt','llms-full.txt']) {
   const file = path.join(output,filename);
-  const before = fs.existsSync(file) ? fs.readFileSync(file,'utf8') : '# The Doll Scout\n';
-  write(filename,before.replace(/\n?<!-- tds-suite:start -->[\s\S]*?<!-- tds-suite:end -->\n?/g,'') + discoveryBody);
+  if (!fs.existsSync(file)) continue;
+  const before = fs.readFileSync(file,'utf8');
+  write(filename,before.replace(/\n?<!-- tds-suite:start -->[\s\S]*?<!-- tds-suite:end -->\n?/g,'\n').trimEnd()+'\n');
 }
 write('collector-assets/tds-suite/manifest.json',json({updated,count:TDS_TOOLS.length,indexable:discovery,regionalIndexable,pages:allRecords})+'\n');
 
-for (const [lang,c] of Object.entries(words)) {
+for (const lang of Object.keys(words)) {
   for (const target of [route(lang), route(lang,'document-tools')]) {
     const filename = target.endsWith('/') ? target.slice(1) + 'index.html' : fileFor(target);
     const file = path.join(output,filename);
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file,'utf8');
-    if (before.includes('data-tds-suite-entry')) continue;
-    const entry = `<section class="section" data-tds-suite-entry><h2>${esc(c.hub)}</h2><p>${esc(c.intro)}</p><a class="button primary" href="${route(lang,slugPath())}">${esc(c.tools)}</a></section>`;
-    write(filename,before.replace('</main>',entry+'</main>'));
+    if (before.includes('data-tds-suite-entry')) {
+      write(filename,before.replace(/<section class="section" data-tds-suite-entry>[\s\S]*?<\/section>/g,''));
+    }
   }
 }
 const headers = path.join(output,'_headers');

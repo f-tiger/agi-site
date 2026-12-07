@@ -158,7 +158,7 @@ jobs:
       - name: Verify collector tools and generated pages
         run: |
           node --test scripts/collector-tools.test.cjs scripts/display-calculator-ui.test.cjs scripts/collection-sync.test.cjs scripts/collection-tracker-ui.test.cjs scripts/legacy-analytics.test.cjs scripts/collection-cloud.test.mjs scripts/collection-cloud-ui.test.mjs
-          sha256sum index.html en/index.html zh/index.html > "$RUNNER_TEMP/tds-homepages.sha256"
+          sha256sum index.html de/index.html zh/index.html > "$RUNNER_TEMP/tds-homepages.sha256"
           node scripts/gen-collector-pages.mjs
           sha256sum --check "$RUNNER_TEMP/tds-homepages.sha256"
           git diff --exit-code -- collection-tracker.html display-calculator.html collector-guide.html de/collection-tracker.html de/display-calculator.html de/collector-guide.html
@@ -407,24 +407,24 @@ jobs:
           else
             echo "www canonical-host redirect ok: $www_location"
           fi
-          for p in / /collection-tracker /display-calculator /collector-guide /de/collection-tracker /de/display-calculator /de/collector-guide /js/collector-core.js /js/collector-tools.js /css/collector.css /rarity /fake-check /where-to-buy /how-blind-boxes-work /glossary /start /psychology /checker /finder /lookup /zh/ /th/ /en/ /de/rarity /de/fake-check /de/where-to-buy /de/how-blind-boxes-work /de/glossary /de/start /de/psychology /de/checker /de/finder /de/lookup /data/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /img/og.png /data/rarity-odds.json /data/labubu-glossary.json /data/labubu-fake-signals.json /data/pull-math.json /.well-known/mcp.json /legal/affiliate-disclosure /legal/privacy /odds/ /odds/one-box /odds/six-boxes /odds/twelve-boxes-full-case /odds/twenty-four-boxes /odds/seventy-two-boxes /de/odds/ /de/odds/one-box /de/odds/six-boxes /de/odds/twelve-boxes-full-case /de/odds/twenty-four-boxes /de/odds/seventy-two-boxes /0252657e77641154c50b39045dc829f8.txt; do
+          for p in / /collection-tracker /display-calculator /collector-guide /de/collection-tracker /de/display-calculator /de/collector-guide /js/collector-core.js /js/collector-tools.js /css/collector.css /rarity /fake-check /where-to-buy /how-blind-boxes-work /glossary /start /psychology /checker /finder /lookup /zh/ /th/ /de/ /de/rarity /de/fake-check /de/where-to-buy /de/how-blind-boxes-work /de/glossary /de/start /de/psychology /de/checker /de/finder /de/lookup /data/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /img/og.png /data/rarity-odds.json /data/labubu-glossary.json /data/labubu-fake-signals.json /data/pull-math.json /.well-known/mcp.json /legal/affiliate-disclosure /legal/privacy /odds/ /odds/one-box /odds/six-boxes /odds/twelve-boxes-full-case /odds/twenty-four-boxes /odds/seventy-two-boxes /de/odds/ /de/odds/one-box /de/odds/six-boxes /de/odds/twelve-boxes-full-case /de/odds/twenty-four-boxes /de/odds/seventy-two-boxes /0252657e77641154c50b39045dc829f8.txt; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
             redirs=$(curl -s -o /dev/null -w "%{num_redirects}" -L --max-redirs 5 --max-time 20 "https://thedollscout.com$p" || echo 99)
             echo "$p -> HTTP $code, redirects $redirs"
             [ "$code" = "200" ] || { echo "::error::$p returned $code (expected 200)"; fail=1; }
             [ "$redirs" = "0" ] || { echo "::error::$p redirected $redirs times (expected 0)"; fail=1; }
           done
-          # Home aliases are intentional308s; never put them in the200-only list.
-          for alias in /de /de/ /de/index.html /index.html /en /en/index.html; do
+          # Home aliases are intentional 308s; never put them in the 200-only list.
+          for alias in /en /en/ /en/index.html /index.html /de /de/index.html /zh /zh/index.html; do
             target=/
-            case "$alias" in /en|/en/index.html) target=/en/ ;; esac
+            case "$alias" in /de|/de/index.html) target=/de/ ;; /zh|/zh/index.html) target=/zh/ ;; esac
             result=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${alias}?ci=1")
             expected="308 https://thedollscout.com${target}?ci=1"
             [ "$result" = "$expected" ] || { echo "::error::homepage alias $alias did not preserve its canonical target"; fail=1; }
           done
-          for home in / /en/ /zh/; do
-            expected=de
-            case "$home" in /en/) expected=en ;; /zh/) expected=zh-Hans ;; esac
+          for home in / /de/ /zh/; do
+            expected=en
+            case "$home" in /de/) expected=de ;; /zh/) expected=zh-Hans ;; esac
             html=$(curl -fsS --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${home}?ci=1")
             [[ "$html" == *"<html lang=\"$expected\">"* ]] || { echo "::error::homepage $home has the wrong language"; fail=1; }
           done
@@ -560,47 +560,6 @@ jobs:
       - name: Verify the official registry listing
         run: node scripts/collecting/registry-check.mjs
 
-
-  publish-home-tools-mcp:
-    needs: deploy
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[tds-home-mcp-publish]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install jsonschema==4.25.1
-      - name: Check the remote-only server manifest and live tool contract
-        run: |
-          npm ci --prefix sites/thedollscout/mcp --ignore-scripts
-          npm run --prefix sites/thedollscout/mcp verify:home-live
-          python tools/mcp-registry/registry.py validate --manifest-dir sites/thedollscout/mcp/home-tools
-      - name: Install pinned official publisher
-        run: |
-          mkdir -p "$RUNNER_TEMP/tds-home-publisher"
-          curl -4 -fLsS --retry 3 --connect-timeout 10 --max-time 90 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz -o "$RUNNER_TEMP/tds-home-publisher.tgz"
-          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  $RUNNER_TEMP/tds-home-publisher.tgz" | sha256sum -c -
-          tar xzf "$RUNNER_TEMP/tds-home-publisher.tgz" -C "$RUNNER_TEMP/tds-home-publisher" mcp-publisher
-      - name: Publish and read back the exact home-tools registry version
-        run: |
-          publisher="$RUNNER_TEMP/tds-home-publisher/mcp-publisher"
-          "$publisher" login github-oidc
-          python tools/mcp-registry/registry.py publish --publisher "$publisher" --manifest-dir sites/thedollscout/mcp/home-tools --receipt "$RUNNER_TEMP/tds-home-registry.json"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tds-home-mcp-registry-receipt
-          path: ${{ runner.temp }}/tds-home-registry.json
-          if-no-files-found: warn
-          retention-days: 30
 
 concurrency:
   group: deploy-thedollscout

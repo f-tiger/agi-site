@@ -1,7 +1,7 @@
 import {cachedAggregate} from '../../lib/aggregate-cache.js';
 import {findDateIndex, resultRows, usesDateRangeIndex} from './collector-growth.js';
 import {databaseFailure} from './doc-events.js';
-import {SHOPPING_PATHS, SHOPPING_MERCHANTS, SHOPPING_TUPLES, decodeShoppingRef, readShoppingTupleAllowed, ROOT_MARKET_TRANSITION} from '../../collector-assets/shopping-contract.mjs';
+import {SHOPPING_PATHS, SHOPPING_EXACT_ITEMS, SHOPPING_MERCHANTS, SHOPPING_TUPLES, decodeShoppingRef, readShoppingTupleAllowed, ROOT_MARKET_TRANSITION} from '../../collector-assets/shopping-contract.mjs';
 
 // The buying-guide release is 2026-11-07 UTC; never backfill its partial day.
 export const FIRST_FULL_UTC_DAY = '2026-11-08';
@@ -14,7 +14,7 @@ const COUNTRY_CODES = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD 
 const countries = new Set(COUNTRY_CODES), paths = new Set(SHOPPING_PATHS);
 // Decode only complete fixed tuples. Invalid new metadata is an error rather
 // than a misleading unknown-item success; historical unlabelled clicks remain.
-const knownTuples = SHOPPING_TUPLES.map(tuple => `(ev='${tuple.event}' AND ref='${tuple.ref}'${tuple.item === 'niubee-risers' ? " AND path NOT LIKE '/de/%'" : ''})`).join(' OR ');
+const knownTuples = SHOPPING_TUPLES.map(tuple => `(ev='${tuple.event}' AND ref='${tuple.ref}'${Object.hasOwn(SHOPPING_EXACT_ITEMS, tuple.item) ? " AND path NOT LIKE '/de/%'" : ''})`).join(' OR ');
 export const SHOPPING_QUERY = `SELECT d,path,
  CASE WHEN upper(country) IN (${COUNTRY_CODES.map(code => `'${code}'`).join(',')}) THEN upper(country) ELSE 'unknown' END AS country_code,
  ev,CASE WHEN ev='' OR (ev='shopping_compare' AND ref='') THEN ''

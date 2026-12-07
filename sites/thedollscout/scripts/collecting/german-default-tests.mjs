@@ -4,13 +4,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {origin, locales, route} from './content.mjs';
-import {homeCatalogFeatured, homeCatalogCopy, loadHomeCatalog} from './home-catalog.mjs';
+import {origin, locales, route, brands} from './content.mjs';
+import {homeCatalogCopy} from './home-catalog.mjs';
 import {shoppingHomeHTML, shoppingHomeText} from './shopping.mjs';
-import {shoppingLinkPayload} from '../../collector-assets/shopping-contract.mjs';
+import {SHOPPING_EXACT_ITEMS, shoppingLinkPayload} from '../../collector-assets/shopping-contract.mjs';
 
 const root = new URL('../../', import.meta.url);
-const read = path => fs.readFileSync(new URL(path, root), 'utf8');
+const read = rel => fs.readFileSync(new URL(rel, root), 'utf8');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 function anchors(html) {
@@ -20,16 +20,15 @@ function anchors(html) {
   return {attrs, text: decode(match[2].replace(/<[^>]*>/g, ' ')).trim()};
  });
 }
-const homeFiles = {de: 'index.html', en: 'en/index.html', zh: 'zh/index.html'};
+const homeFiles = {en: 'index.html', de: 'de/index.html', zh: 'zh/index.html'};
 
-// The migration is intentionally limited to homepages; existing indexed guide
-// addresses stay valid and are not recreated beneath a new English prefix.
-test('German is the default home while explicit English, Chinese and deep URLs remain deterministic', async () => {
- const {HOME_PATHS, pageLanguage} = await import('../../collector-assets/site-locale.mjs');
- assert.deepEqual({...HOME_PATHS}, {de: '/', en: '/en/', zh: '/zh/'});
- for (const [lang, path] of Object.entries(HOME_PATHS)) {
-  assert.equal(route(lang), path);
-  assert.equal(pageLanguage(path), lang);
+test('English US is the canonical root home while German /de/, Chinese /zh/ and deep URLs remain deterministic', async () => {
+ const {HOME_PATHS, DEFAULT_LANGUAGE, pageLanguage} = await import('../../collector-assets/site-locale.mjs');
+ assert.equal(DEFAULT_LANGUAGE, 'en');
+ assert.deepEqual({...HOME_PATHS}, {en: '/', de: '/de/', zh: '/zh/'});
+ for (const [lang, pathname] of Object.entries(HOME_PATHS)) {
+  assert.equal(route(lang), pathname);
+  assert.equal(pageLanguage(pathname), lang);
  }
  for (const slug of ['shop', 'shop/categories/storage', 'series', 'brands/smiski', 'for-agents']) {
   assert.equal(route('en', slug), '/' + slug);
@@ -41,61 +40,77 @@ test('German is the default home while explicit English, Chinese and deep URLs r
  assert.equal(pageLanguage('/zh/shop'), 'zh');
 });
 
-test('old German home aliases redirect once to the German root without language or country negotiation', async () => {
+test('former /en/ aliases redirect cleanly to root / while /de and /zh normalize without IP or Accept-Language negotiation', async () => {
  const {homeLanguageRedirect} = await import('../../functions/home-language.mjs');
- for (const path of ['/de', '/de/', '/de/index.html']) for (const method of ['GET', 'HEAD']) {
-  const request = new Request(origin + path + '?utm_source=example&next=https%3A%2F%2Fexample.org', {
-   method, headers: {'accept-language': 'en-US,en;q=0.9', 'cf-ipcountry': 'US'}
-  });
-  const response = homeLanguageRedirect(request);
-  assert.ok(response, path);
-  assert.equal(response.status, 308, path);
-  const target = new URL(response.headers.get('location'), origin);
-  assert.equal(target.origin, origin);
-  assert.equal(target.pathname, '/');
-  assert.equal(target.search, new URL(request.url).search, 'Preserve actual campaign attribution, never promote query input to the target host');
-  assert.equal(homeLanguageRedirect(new Request(target, {headers: request.headers})), null, 'No redirect loop');
+ for (const [alias, expectedTarget] of [
+  ['/index.html', '/'],
+  ['/en', '/'],
+  ['/en/', '/'],
+  ['/en/index.html', '/'],
+  ['/de', '/de/'],
+  ['/de/index.html', '/de/'],
+  ['/zh', '/zh/'],
+  ['/zh/index.html', '/zh/']
+ ]) {
+  for (const method of ['GET', 'HEAD']) {
+   const request = new Request(origin + alias + '?utm_source=example&next=https%3A%2F%2Fexample.org', {
+    method, headers: {'accept-language': 'de-DE,de;q=0.9', 'cf-ipcountry': 'DE'}
+   });
+   const response = homeLanguageRedirect(request);
+   assert.ok(response, alias);
+   assert.equal(response.status, 308, alias);
+   const target = new URL(response.headers.get('location'), origin);
+   assert.equal(target.origin, origin);
+   assert.equal(target.pathname, expectedTarget);
+   assert.equal(target.search, new URL(request.url).search, 'Preserve campaign attribution without host promotion');
+   assert.equal(homeLanguageRedirect(new Request(target, {headers: request.headers})), null, 'No redirect loop');
+  }
  }
- const english = homeLanguageRedirect(new Request(origin + '/en?ci=1'));
- assert.ok(english); assert.equal(english.status, 308);
- assert.equal(new URL(english.headers.get('location'), origin).pathname, '/en/');
- for (const path of ['/', '/en/', '/zh/', '/de/shop', '/de/shop/categories/storage', '/api/ev', '/auth/account']) {
-  for (const language of ['de-DE', 'en-US', 'zh-CN']) assert.equal(homeLanguageRedirect(new Request(origin + path, {headers: {'accept-language': language, 'cf-ipcountry': 'CN'}})), null, path);
+ for (const pathname of ['/', '/de/', '/zh/', '/shop', '/de/shop', '/de/shop/categories/storage', '/api/ev', '/auth/account']) {
+  for (const language of ['de-DE', 'en-US', 'zh-CN']) {
+   assert.equal(homeLanguageRedirect(new Request(origin + pathname, {headers: {'accept-language': language, 'cf-ipcountry': 'CN'}})), null, pathname);
+  }
  }
 });
 
-test('German home gives German shopping and useful local task entry points before the catalogue', () => {
+test('restored English root home leads with collectibles brands, authenticity/odds tools and verified US ASIN picks', () => {
+ const body = shoppingHomeHTML({lang: 'en', route, esc});
+ assert.ok(body.includes('<h1>' + esc(homeCatalogCopy('en').homeTitle) + '</h1>'));
+ for (const toolPath of ['/fake-check', '/rarity', '/display-calculator', '/collection-tracker', '/where-to-buy', '/series', '/collector-tools']) {
+  assert.ok(anchors(body).some(a => a.attrs.href === toolPath), 'Root hero links ' + toolPath);
+ }
+ for (const b of brands) {
+  assert.ok(anchors(body).some(a => a.attrs.href === '/brands/' + b.id), 'Root brand card ' + b.id);
+ }
+ assert.equal(body.includes('/ua/internet-bez-svitla'), false, 'Quarantined UA power page removed from homepage');
+ assert.equal(body.includes('/de/ai-tools/dach-meter-fit'), false, 'Quarantined DACH meter tool removed from homepage');
+ const exits = anchors(body).filter(a => (a.attrs.rel || '').split(/\s+/).includes('sponsored'));
+ assert.ok(exits.length >= 16, 'Root homepage renders verified US ASIN and task exits');
+ const dpExits = exits.filter(a => new URL(a.attrs.href).pathname.startsWith('/dp/'));
+ assert.ok(dpExits.length >= 12, 'Root homepage renders direct SSR /dp/<ASIN> cards');
+ for (const a of exits) {
+  const url = new URL(a.attrs.href);
+  assert.equal(url.hostname, 'www.amazon.com');
+  assert.deepEqual(url.searchParams.getAll('tag'), ['ecoback0d-20']);
+  const payload = shoppingLinkPayload({p: '/', href: a.attrs.href, affiliate: true, item: a.attrs['data-shopping-item'], placement: a.attrs['data-shopping-placement']});
+  assert.ok(payload, a.attrs.href);
+  assert.equal(payload.r, 'https://amazon.com');
+  if (a.attrs['data-shopping-item']) {
+   assert.ok(Object.hasOwn(SHOPPING_EXACT_ITEMS, a.attrs['data-shopping-item']));
+  }
+ }
+});
+
+test('German /de/ home uses Amazon.de category searches without US ASIN links or quarantined tools', () => {
  const body = shoppingHomeHTML({lang: 'de', route, esc});
- const priceCheck = '/de/shop/categories/smart-home#black-friday-preischeck';
- assert.equal(anchors(body).filter(link => link.attrs.href === priceCheck).length, 1);
- assert.ok(body.indexOf(priceCheck) < body.indexOf('id="home-catalog"'));
- assert.ok(shoppingHomeText('de', route, origin).some(line => line.endsWith(origin + priceCheck)));
- for (const lang of ['en', 'zh']) assert.ok(!shoppingHomeHTML({lang, route, esc}).includes(priceCheck));
- assert.ok(body.includes('<h1>' + homeCatalogCopy('de').homeTitle + '</h1>'));
+ assert.ok(body.includes('<h1>' + esc(homeCatalogCopy('de').homeTitle) + '</h1>'));
+ assert.equal(body.includes('/ua/internet-bez-svitla'), false);
+ assert.equal(body.includes('/de/ai-tools/dach-meter-fit'), false);
  const market = /<nav\b[^>]*class="[^"]*shop-market-shortcuts[^"]*"[^>]*>([\s\S]*?)<\/nav>/.exec(body);
  assert.ok(market, 'Market choice remains visible');
  const marketLinks = anchors(market[1]);
- assert.equal(marketLinks[0].attrs.href, '/de/shop#home-catalog', 'Germany is first, rather than the US destination');
- assert.ok(marketLinks.some(a => a.attrs.href === '/shop#home-catalog'), 'US context remains an explicit alternative');
- const localTool = '/de/ai-tools/dach-meter-fit';
- const localGuide = '/de/shop/categories/smart-home#strommessung';
- const [primary, comparison] = anchors(body);
- assert.equal(primary.attrs.href, localTool, 'First shopping action opens the regional selection tool');
- assert.ok(primary.text.includes('Messsteckdose'));
- assert.equal(comparison.attrs.href, localGuide, 'Direct access to the model comparison remains available');
- assert.ok(comparison.text.includes('P110M'));
- assert.ok(body.indexOf('class="market-bridge"') > body.indexOf('href="' + localGuide + '"'));
- const mirror = shoppingHomeText('de', route, origin);
- assert.ok(mirror.includes('Messsteckdose nach Land und App auswählen: ' + origin + localTool));
- assert.ok(mirror.includes('Tapo P110 und P110M vergleichen: ' + origin + localGuide));
- const catalogue = body.indexOf('id="home-catalog"');
- for (const id of ['storage', 'smart-home', 'home-care']) {
-  const destination = route('de', 'shop/categories/' + id);
-  const location = body.indexOf('href="' + destination + '"');
-  assert.ok(location >= 0 && location < catalogue, id + ': task entry is discoverable before the model inventory');
-  assert.ok(shoppingHomeText('de', route, origin).join('\n').includes(origin + destination), id + ': same destination in text mirror');
- }
- assert.equal((body.match(/data-home-product=/g) || []).length, homeCatalogFeatured(loadHomeCatalog(), 'de').length);
+ assert.equal(marketLinks[0].attrs.href, '/de/shop#collector-corner');
+ assert.ok(marketLinks.some(a => a.attrs.href === '/shop#collector-corner'));
  const destinations = anchors(body).filter(a => (a.attrs.rel || '').split(/\s+/).includes('sponsored'));
  assert.ok(destinations.length > 0);
  for (const a of destinations) {
@@ -104,27 +119,14 @@ test('German home gives German shopping and useful local task entry points befor
   assert.equal(url.pathname, '/s', 'Do not manufacture exact German ASIN links');
   assert.deepEqual(url.searchParams.getAll('tag'), ['getecoback-21']);
   assert.equal(Object.hasOwn(a.attrs, 'data-shopping-item'), false);
-  assert.ok(shoppingLinkPayload({p: '/', href: a.attrs.href, affiliate: true}), 'Root exits remain measurable without passing model searches to analytics');
+  assert.ok(shoppingLinkPayload({p: '/de/', href: a.attrs.href, affiliate: true}));
  }
 });
 
-test('explicit English home keeps model exits and routes legacy comparison to its measured catalogue', () => {
- const body = shoppingHomeHTML({lang: 'en', route, esc});
- assert.ok(body.includes('href="/shop#collector-corner"'));
- assert.equal(/\bdata-shortlist-(?:select|compare|config)\b|\bdata-shopping-official\b/.test(body), false, 'Do not render controls whose fixed shared GA4 path contract excludes /en/');
- assert.ok(body.includes('data-home-product='));
- const exits = anchors(body).filter(a => (a.attrs.rel || '').split(/\s+/).includes('sponsored'));
- assert.ok(exits.length > 0);
- for (const a of exits) {
-  const payload = shoppingLinkPayload({p: '/en/', href: a.attrs.href, affiliate: true, item: a.attrs['data-shopping-item'], placement: a.attrs['data-shopping-placement']});
-  assert.ok(payload, a.attrs.href);
-  assert.equal(payload.r, 'https://amazon.com');
- }
-});
-
-test('published homes have reciprocal language links, German x-default, readable content and one canonical', () => {
+test('published homes have reciprocal language links, English x-default, readable content and one canonical', () => {
+ assert.equal(fs.existsSync(new URL('en/index.html', root)), false, 'Retired /en/index.html must not exist');
  for (const [lang, file] of Object.entries(homeFiles)) {
-  const html = read(file), path = route(lang), url = origin + path;
+  const html = read(file), pathname = route(lang), url = origin + pathname;
   assert.ok(html.includes('<html lang="' + locales[lang].tag + '"'), file + ': language matches canonical homepage');
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), file);
@@ -141,51 +143,48 @@ test('published homes have reciprocal language links, German x-default, readable
  }
 });
 
-test('manifest and sitemap describe canonical homes and keep all localized guides on their existing URLs', () => {
+test('manifest and sitemap describe canonical /, /de/ and /zh/ homes with English x-default and exclude /en/', () => {
  const manifest = JSON.parse(read('collector-assets/manifest.json')), sitemap = read('sitemap.xml');
  const homes = manifest.records.filter(record => record.slug === '');
  assert.equal(homes.length, 3);
  for (const record of homes) assert.equal(record.url, origin + route(record.lang));
  const urls = manifest.records.map(record => record.url);
- assert.equal(new Set(urls).size, urls.length, 'No English/German home collision');
- assert.equal(urls.includes(origin + '/de/'), false, 'Redirect alias is not a canonical content record');
- assert.equal(sitemap.includes('<loc>' + origin + '/de/</loc>'), false);
+ assert.equal(new Set(urls).size, urls.length, 'No homepage collision');
+ assert.equal(urls.includes(origin + '/en/'), false, 'Redirect alias /en/ is not a canonical content record');
+ assert.equal(sitemap.includes('<loc>' + origin + '/en/</loc>'), false);
+ assert.equal(urls.includes(origin + '/de/'), true);
  for (const record of manifest.records) {
   assert.equal(sitemap.split('<loc>' + record.url + '</loc>').length - 1, 1, record.url);
   const pathname = new URL(record.url).pathname;
   const file = pathname === '/' ? 'index.html' : pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.slice(1) + '.html';
   const html = read(file);
-  assert.ok(html.includes('hreflang="x-default" href="' + origin + route('de', record.slug) + '"'), record.url);
- }
- for (const lang of Object.keys(locales)) for (const id of ['storage', 'workspace', 'lighting', 'smart-home', 'electronics', 'kitchen', 'home-care', 'daily-care', 'creative']) {
-  assert.ok(urls.includes(origin + route(lang, 'shop/categories/' + id)), lang + '/' + id);
+  assert.ok(html.includes('hreflang="x-default" href="' + origin + route('en', record.slug) + '"'), record.url);
  }
  const notified = read('scripts/urls.txt').trim().split('\n');
- for (const path of ['/', '/en/', '/zh/']) assert.ok(notified.includes(origin + path));
- assert.equal(notified.includes(origin + '/de/'), false, 'Do not treat the old alias as another current content homepage');
+ for (const pathname of ['/', '/de/', '/zh/']) assert.ok(notified.includes(origin + pathname), pathname);
+ assert.equal(notified.includes(origin + '/en/'), false, 'Retired /en/ alias excluded from IndexNow list');
 });
 
-
-// Exercise the actual pre-upload workflow sequence in an isolated site, rather
-// than importing the builder or requiring a retired /de/ homepage fixture.
-test('legacy generation workflow preserves all three canonical homepages without the retired German index file', () => {
+test('legacy generation workflow preserves all three canonical homepages without recreating /en/index.html', () => {
  const workflow = fs.readFileSync(new URL('../../../../.github/workflows/deploy-thedollscout.yml', import.meta.url), 'utf8');
  const step = workflow.match(/      - name: Verify collector tools and generated pages\r?\n        run: \|\r?\n([\s\S]*?)(?=      - name:|$)/);
  assert.ok(step, 'Use the real legacy collector verification step');
  const commands = step[1].split('\n').map(line => line.trim()).filter(line => line.startsWith('sha256sum ') || line === 'node scripts/gen-collector-pages.mjs');
  assert.equal(commands.length, 3, 'Run real sha256sum → legacy generator → sha256sum --check commands');
  assert.ok(commands[0].startsWith('sha256sum ') && commands[1] === 'node scripts/gen-collector-pages.mjs' && commands[2].startsWith('sha256sum --check '));
- const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'tds-german-legacy-'));
+ const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'tds-us-root-legacy-'));
  try {
-  for (const dir of ['scripts/collecting', 'collector-assets', 'de', 'en', 'zh', 'runner-temp']) fs.mkdirSync(path.join(fixture, dir), {recursive: true});
-  for (const file of ['scripts/gen-collector-pages.mjs', 'collector-assets/site-locale.mjs', 'collector-assets/cloud-copy.mjs', 'scripts/collecting/wish-card.mjs', 'scripts/collecting/event-kit.mjs']) fs.copyFileSync(new URL(file, root), path.join(fixture, file));
+  for (const dir of ['scripts/collecting', 'collector-assets', 'de', 'zh', 'runner-temp']) fs.mkdirSync(path.join(fixture, dir), {recursive: true});
+  for (const file of ['scripts/gen-collector-pages.mjs', 'collector-assets/site-locale.mjs', 'collector-assets/cloud-copy.mjs', 'collector-assets/us-verified-asins.mjs', 'scripts/collecting/us-asin-cards.mjs', 'scripts/collecting/wish-card.mjs', 'scripts/collecting/event-kit.mjs']) {
+   fs.copyFileSync(new URL(file, root), path.join(fixture, file));
+  }
   const before = new Map();
   for (const file of Object.values(homeFiles)) {
    const bytes = fs.readFileSync(new URL(file, root));
    assert.ok(bytes.includes(Buffer.from('data-collector-edition=')), file + ': seed the actual generated homepage');
    before.set(file, bytes); fs.writeFileSync(path.join(fixture, file), bytes);
   }
-  assert.equal(fs.existsSync(path.join(fixture, 'de/index.html')), false);
+  assert.equal(fs.existsSync(path.join(fixture, 'en/index.html')), false);
   const output = execFileSync('bash', ['-e', '-u', '-o', 'pipefail', '-c', commands.join('\n')], {
    cwd: fixture, env: {...process.env, RUNNER_TEMP: path.join(fixture, 'runner-temp')}, encoding: 'utf8', timeout: 20000
   });
@@ -198,12 +197,10 @@ test('legacy generation workflow preserves all three canonical homepages without
    assert.ok(html.includes('data-collector-tool-workspace'), file + ': original tool generated');
    assert.ok(html.includes('rel="canonical" href="' + origin + '/' + prefix + slug + '"'), file + ': no tool URL migration');
   }
-  assert.equal(fs.existsSync(path.join(fixture, 'de/index.html')), false, 'The redirect alias must not be required or recreated');
+  assert.equal(fs.existsSync(path.join(fixture, 'en/index.html')), false, 'Retired /en/ alias must not be recreated');
  } finally {fs.rmSync(fixture, {recursive: true, force: true});}
 });
 
-// The live checker must distinguish an intentionally redirected old homepage
-// from a canonical page; inspect its real probe list against the route policy.
 test('post-deploy 200-only probes cover every canonical home and exclude intentional homepage aliases', async () => {
  const {HOME_PATHS} = await import('../../collector-assets/site-locale.mjs');
  const {homeLanguageRedirect} = await import('../../functions/home-language.mjs');

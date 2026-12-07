@@ -1,5 +1,5 @@
 // Interaction never sends filter choices, clipboard data or user inputs.
-import {installAffiliateMeasurement} from './affiliate-measurement.mjs?v=2026-11-15.german1';
+import {installAffiliateMeasurement} from './affiliate-measurement.mjs?v=2026-12-07.us1';
 import {winterHumidityArrival} from './winter-humidity-referral.mjs';
 installAffiliateMeasurement();
 const filters=document.querySelector('.filters');

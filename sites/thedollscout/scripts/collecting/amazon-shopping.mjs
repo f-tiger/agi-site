@@ -1,13 +1,21 @@
-// Two US model identities and task-based searches. No live offers or fit claims.
+// Four verified US model identities (one per collector task) and task-based searches. No live offers or fit claims.
 export const amazonProductReferences = Object.freeze([
- {id:'niubee-risers',task:'display-cases',asin:'B07KN5G9CQ',checked:'2026-11-13',
-  en:{name:'NIUBEE acrylic risers',detail:'Two sets of graduated 3-, 4- and 5-inch sizes. An open option for separating rows on an existing shelf.',check:'Listing dimensions conflict. Confirm the variant and usable top surfaces. No verified load rating; open to dust.'},
+ {id:'niubee-risers',task:'display-cases',asin:'B07KN5G9CQ',checked:'2026-12-07',
+  en:{name:'NIUBEE acrylic risers (2 sets)',detail:'Two sets of graduated 3-, 4- and 5-inch sizes. An open option for separating blind-box rows on an existing shelf.',check:'Listing dimensions conflict. Confirm the variant and usable top surfaces. No verified load rating; open to dust.'},
   de:{name:'NIUBEE Acrylstufen',detail:'US-Modell; keine deutsche Produktseite bestätigt.',check:'Nutzflächen und Traglast sind nicht verifiziert.'},
-  zh:{name:'NIUBEE 亚克力展示台',detail:'两组，每组三种 3、4、5 英寸规格，可作为在现有层架上分开前后排的开放式选项。',check:'商品页的尺寸信息有冲突。请确认每个可用台面和所选款式；没有已核实的承重数据，也没有防尘围护。'}},
- {id:'rub-4l',task:'storage-transport',asin:'B000KN4DQ4',checked:'2026-11-13',source:'https://www.reallyusefulproducts.co.uk/usa/html/onlineshop/rub/b04_0litreUS.php',
-  en:{name:'Really Useful Box 4L · US model 4C',detail:'Clear box with a clip-lock lid. Consider it for small accessories stored indoors.',check:'Manufacturer’s approximate minimum inside L × W × depth: 12½ × 8½ × 2¾ in. Allow for padding and check the exact US 4C model. TDS has not tested shipping, moisture or archival protection.'},
+  zh:{name:'NIUBEE 亚克力阶梯展示台（2 组）',detail:'两组，每组三种 3、4、5 英寸规格，可作为在现有层架上分开前后排的开放式选项。',check:'商品页的尺寸信息有冲突。请确认每个可用台面和所选款式；没有已核实的承重数据，也没有防尘围护。'}},
+ {id:'rub-4l',task:'storage-transport',asin:'B000KN4DQ4',checked:'2026-12-07',source:'https://www.reallyusefulproducts.co.uk/usa/html/onlineshop/rub/b04_0litreUS.php',
+  en:{name:'Really Useful Box 4L · US model 4C',detail:'Clear box with a clip-lock lid. Consider it for small accessories and cards stored indoors.',check:'Manufacturer’s approximate minimum inside L × W × depth: 12½ × 8½ × 2¾ in. Allow for padding and check the exact US 4C model. TDS has not tested shipping, moisture or archival protection.'},
   de:{name:'Really Useful Box 4L · US-Modell 4C',detail:'US-Modell; keine deutsche Produktseite bestätigt.',check:'US- und UK-Maße dürfen nicht gleichgesetzt werden.'},
-  zh:{name:'Really Useful Box 4L · 美国 4C 型号',detail:'透明箱体，配夹扣式箱盖。可考虑用于室内小配件收纳。',check:'厂家标示的近似最小内部长 × 宽 × 深为 12½ × 8½ × 2¾ 英寸。须预留衬垫空间，并核对美国 4C 型号；TDS 未实测运输、防潮或长期收藏保护性能。'}}
+  zh:{name:'Really Useful Box 4L · 美国 4C 型号',detail:'透明箱体，配夹扣式箱盖。可考虑用于室内小配件收纳。',check:'厂家标示的近似最小内部长 × 宽 × 深为 12½ × 8½ × 2¾ 英寸。须预留衬垫空间，并核对美国 4C 型号；TDS 未实测运输、防潮或长期收藏保护性能。'}},
+ {id:'pvc-plush-pendant-pouch',task:'plush-display',asin:'B0FJS6GHDH',checked:'2026-12-07',
+  en:{name:'Clear PVC plush pendant protective bag (19 cm)',detail:'Zippered clear display carry pouch with keychain clip for vinyl-face plush bag pendants.',check:'Measure full ear-to-foot plush height and depth so vinyl faces and fur are not compressed against PVC walls.'},
+  de:{name:'Transparente Plüsch-Schutztasche (19 cm)',detail:'US-Modell; keine deutsche Produktseite bestätigt.',check:'Plüschhöhe inklusive Ohren vorab messen.'},
+  zh:{name:'19cm 透明 PVC 搪胶毛绒防尘挂件包',detail:'带钥匙扣挂环的拉链透明外出展示保护袋，适合搪胶毛绒包挂。',check:'测量含耳朵在内的玩偶总高度与厚度，避免挤压毛绒或摩擦搪胶面部涂装。'}},
+ {id:'popmart-labubu-1',task:'collector-gifts',asin:'B0DT44TSM2',checked:'2026-12-07',
+  en:{name:'POP MART THE MONSTERS Big into Energy Vinyl Plush Pendant Blind Box',detail:'Official POP MART Store blind-box listing on Amazon.com for a recipient who collects THE MONSTERS pendants.',check:'Verify "Sold by" names POP MART at checkout; a sealed blind box contains a random design and never guarantees a specific style or secret.'},
+  de:{name:'POP MART THE MONSTERS Blind Box',detail:'US-Markenshop-Eintrag; keine deutsche Produktseite bestätigt.',check:'Verkäuferangabe und Zufallsprinzip prüfen.'},
+  zh:{name:'POP MART THE MONSTERS 前方高能系列搪胶毛绒挂件盲盒',detail:'Amazon 美国站 POP MART 官方旗舰店盲盒，适合明确喜欢该系列拆盒惊喜的收礼人。',check:'结账前确认 Sold by 为官方渠道；密封随机盲盒不保证抽中指定款式或隐藏款。'}}
 ]);
 
 const copy={

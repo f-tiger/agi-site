@@ -16,5 +16,5 @@ for(const r of manifest.records){
  for(const a of h.matchAll(/href="(https:\/\/www\.amazon[^\"]+)"/g)){const u=new URL(a[1]);assert.equal(u.hostname,'www.'+MARKET_HOSTS[r.market]);assert(!u.searchParams.has('tag'));assert.equal(u.pathname,'/s');}
  assert(h.includes('market-guides.mjs?v=20261115.uknl1'));
 }
-for(const p of ['/','/en/','/zh/','/shop','/de/shop','/zh/shop']){const h=await read(p);assert(h.includes('href="/uk/"'));assert(h.includes('href="/nl/"'));if(p==='/')assert(h.includes('<html lang="de">'));}
+for(const p of ['/','/de/','/zh/','/shop','/de/shop','/zh/shop']){const h=await read(p);assert(h.includes('href="/uk/"'));assert(h.includes('href="/nl/"'));if(p==='/')assert(h.includes('<html lang="en">'));if(p==='/de/')assert(h.includes('<html lang="de">'));}
 console.log(JSON.stringify({market_pages:8,existing_entry_pages:6,mode:live?'production':'build',business_events:0,merchant_visits:0,result:'pass'}));

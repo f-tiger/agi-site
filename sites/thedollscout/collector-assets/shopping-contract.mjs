@@ -1,11 +1,12 @@
+import {US_VERIFIED_ASINS} from './us-verified-asins.mjs';
+
 // Fixed public catalogue labels only. No customer data, dimensions or free text.
 export const SHOPPING_IDS = Object.freeze(['blaliden', 'baggebo', 'lustigt', 'samla', 'my-bestie', 'niubee-risers']);
 // Exact marketplace choices are separate from the six saved-shortlist IDs.
 // Keep old IDs/tuples readable when the active storefront changes.
-export const SHOPPING_EXACT_ITEMS = Object.freeze({
-  'niubee-risers': Object.freeze({market: 'US', merchant: 'amazon.com', asin: 'B07KN5G9CQ'}),
-  'rub-4l': Object.freeze({market: 'US', merchant: 'amazon.com', asin: 'B000KN4DQ4'}),
-});
+export const SHOPPING_EXACT_ITEMS = Object.freeze(Object.fromEntries(
+  US_VERIFIED_ASINS.map(entry => [entry.id, Object.freeze({market: 'US', merchant: 'amazon.com', asin: entry.asin})])
+));
 export const SHOPPING_EXACT_IDS = Object.freeze(Object.keys(SHOPPING_EXACT_ITEMS));
 export const SHOPPING_PLACEMENTS = Object.freeze(['card', 'compare', 'guide']);
 // Historical 18-page reporting scope. New guides must not retroactively widen
@@ -16,11 +17,13 @@ export const SHOPPING_PATHS = Object.freeze(['/', '/de/', '/zh/'].flatMap(prefix
 // These are canonical routes, never a wildcard or a user-provided category.
 export const SHOPPING_CATEGORY_PATHS = Object.freeze(['/', '/de/', '/zh/'].flatMap(prefix =>
   ['storage', 'workspace', 'lighting', 'smart-home', 'electronics', 'kitchen', 'home-care', 'daily-care', 'creative'].map(id => prefix + 'shop/categories/' + id)));
-// Current English homepage is admitted separately from the historical report scope.
-export const SHOPPING_HOME_PATHS = Object.freeze(['/en/']);
-export const ROOT_MARKET_TRANSITION = Object.freeze({path:'/', changed_on:'2026-11-15', previous_market:'US', current_market:'DE', historical_rows:'unchanged'});
+// Canonical collector brand guides admitted for first-party shopping click measurement.
+export const SHOPPING_BRAND_PATHS = Object.freeze(['/', '/de/', '/zh/'].flatMap(prefix =>
+  ['labubu', 'skullpanda', 'jellycat', 'sonny-angel', 'smiski', 'hirono', 'dimoo', 'molly'].map(id => prefix + 'brands/' + id)));
+export const SHOPPING_HOME_PATHS = Object.freeze([]);
+export const ROOT_MARKET_TRANSITION = Object.freeze({path: '/', changed_on: '2026-12-07', previous_market: 'DE', current_market: 'US', historical_rows: 'unchanged'});
 export const SHOPPING_MERCHANTS = Object.freeze(['amazon.com', 'amazon.de', 'ikea.com', 'sonnyangelstore.com']);
-const paths = new Set([...SHOPPING_PATHS, ...SHOPPING_CATEGORY_PATHS, ...SHOPPING_HOME_PATHS]);
+const paths = new Set([...SHOPPING_PATHS, ...SHOPPING_CATEGORY_PATHS, ...SHOPPING_BRAND_PATHS, ...SHOPPING_HOME_PATHS]);
 const ikeaPaths = Object.freeze({
   blaliden: {US: '/us/en/p/blaliden-glass-door-cabinet-black-00520519/', DE: '/de/de/p/blaliden-vitrine-schwarz-00520519/'},
   baggebo: {US: '/us/en/p/baggebo-glass-door-cabinet-metal-white-80502998/', DE: '/de/de/p/baggebo-vitrine-metall-weiss-80502998/'},
@@ -28,7 +31,7 @@ const ikeaPaths = Object.freeze({
   samla: {US: '/us/en/p/samla-box-clear-70102972/', DE: '/de/de/p/samla-box-transparent-70102972/'}
 });
 
-export function shoppingMarket(path) {return paths.has(path) ? path === '/' || path.startsWith('/de/') ? 'DE' : 'US' : null;}
+export function shoppingMarket(path) {return paths.has(path) ? path.startsWith('/de/') ? 'DE' : 'US' : null;}
 export function shoppingItemAllowed(item, market) {
   if (typeof item !== 'string') return false;
   const exact = Object.hasOwn(SHOPPING_EXACT_ITEMS, item) ? SHOPPING_EXACT_ITEMS[item] : null;
@@ -42,18 +45,10 @@ export function shoppingTupleAllowed({path, event, merchant, item, placement}) {
   return event === 'shopping_official_click' && (item === 'my-bestie' ? merchant === 'sonnyangelstore.com' :
     Object.hasOwn(ikeaPaths, item) && merchant === 'ikea.com');
 }
-// Read-only compatibility for stored fixed labels from the former US root.
-// Current browser/server admission above remains German at '/' and never uses
-// this fallback. No historical row or reporting path is rewritten.
+// Read-only compatibility check for stored fixed tuples across root market transitions.
 export function readShoppingTupleAllowed(tuple) {
   if (!tuple || typeof tuple !== 'object') return false;
-  if (shoppingTupleAllowed(tuple)) return true;
-  const {path, event, merchant, item, placement} = tuple || {};
-  return path === '/' && event === 'affiliate_click' &&
-    Object.hasOwn(SHOPPING_EXACT_ITEMS, item) &&
-    SHOPPING_EXACT_ITEMS[item].market === 'US' &&
-    merchant === SHOPPING_EXACT_ITEMS[item].merchant &&
-    SHOPPING_PLACEMENTS.includes(placement);
+  return shoppingTupleAllowed(tuple);
 }
 export function encodeShoppingRef({merchant, item, placement}) {return `s1|${merchant}|${item}|${placement}`;}
 export const SHOPPING_TUPLES = Object.freeze([...new Set([...SHOPPING_IDS, ...SHOPPING_EXACT_IDS])].flatMap(item => SHOPPING_PLACEMENTS.map(placement => {

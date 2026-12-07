@@ -160,7 +160,6 @@ test('the actual catalogue renders 1,000 real models in every language and a bou
   const featuredGroups=new Set(featured.map(card=>card.attrs['data-catalog-category']));
   assert.equal(featuredGroups.size,9,'Homepage features every nonempty household category');
   if(lang==='de') {
-   assert.equal(featured[0].attrs['data-home-product'],'c13','German shelf opens with the Leifheit duster');
    assert.ok(featured.every(card=>!['niubee-risers','rub-4l'].includes(card.attrs['data-home-product'])));
   } else {
    assert.ok(featured.some(card=>card.attrs['data-home-product']==='niubee-risers'));
@@ -169,17 +168,18 @@ test('the actual catalogue renders 1,000 real models in every language and a bou
  }
 });
 
-test('actual shopping page generation wires the full no-JavaScript catalogue and home selection without losing the original shortlist',()=>{
- const products=loadHomeCatalog(),emitted=new Map();
+test('actual shopping page generation wires the collector-first hero, verified US ASINs, shortlist and collapsible archive',()=>{
+ const emitted=new Map();
  buildShopping({emit:(lang,slug,title,description,html,text)=>emitted.set(route(lang,slug),{html,text}),route,esc,locales,origin});
  for(const lang of ['en','de','zh']){
   const hub=emitted.get(route(lang,'shop'));assert.ok(hub);
   assert.equal(cards(hub.html).length,HOME_CATALOG_COUNT);
+  assert.ok(hub.html.includes('class="shop-general-archive"'),'Broader room archive is demoted below primary collector shelves');
   for(const id of SHOPPING_IDS)assert.match(hub.html,new RegExp('data-shopping-card[^>]*data-shopping-item="'+id+'"'),'Original shortlist card '+id);
-  const home=shoppingHomeHTML({lang,route,esc}),featured=cards(home);
-  assert.ok(featured.length>=9&&featured.length<=12);
-  assert.deepEqual(featured.map(card=>card.attrs['data-home-product']),homeCatalogFeatured(products,lang).map(p=>p.id));
-  assert.ok(anchors(home).some(link=>link.attrs.href===route(lang,'shop')&&/1[,.]?000/.test(link.text)),'Homepage opens the complete 1,000-model catalogue');
+  const home=shoppingHomeHTML({lang,route,esc});
+  assert.equal(cards(home).length,0,'Homepage hero removes general household duster/grater/highlighter catalogue cards');
+  assert.ok(anchors(home).some(link=>link.attrs.href===route(lang,'shop')),'Homepage links directly to the collector shop');
+  if(lang!=='de')assert.ok((home.match(/data-us-asin=/g)||[]).length>=12,'Homepage leads with verified US collector ASINs');
   for(const text of [hub.text,shoppingHomeText(lang,route,origin)])assert.doesNotMatch(text.join('\n'),/https?:\/\/(?:www\.)?amazon\.|[?&]tag=/i);
  }
 });

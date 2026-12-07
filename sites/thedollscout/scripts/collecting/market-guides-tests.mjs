@@ -108,7 +108,7 @@ async function record(body,headers={}){
 }
 test('server stores host-only local actions, rejects private fields, wrong markets and QA',async()=>{
  const b={p:'/nl/opbergboxen',e:'market_shop_click',r:'https://amazon.nl'};
- const rows=await record(b);assert.equal(rows.length,1);assert.equal(rows[0][2],'nl');assert.equal(rows[0][4],'amazon.nl');assert.equal(rows[0][5],'market_shop_click');assert.equal(langOf('/uk/'),'en');assert.equal(langOf('/'),'de');
+ const rows=await record(b);assert.equal(rows.length,1);assert.equal(rows[0][2],'nl');assert.equal(rows[0][4],'amazon.nl');assert.equal(rows[0][5],'market_shop_click');assert.equal(langOf('/uk/'),'en');assert.equal(langOf('/'),'en');assert.equal(langOf('/de/'),'de');
  for(const body of [{...b,item:'private'},{...b,p:'/nl/no-page'},{...b,r:'https://amazon.co.uk'},{...b,r:'https://amazon.nl/s?k=SECRET'},{...b,r:'https://amazon.nl/?x=secret'},{...b,r:'https://amazon.nl.evil.test'},{...b,r:'https://user@amazon.nl'},{...b,p:'/nl/opbergboxen?qa=1'}])assert.deepEqual(await record(body),[]);
  for(const headers of [{'x-probe':'1'},{dnt:'1'},{'sec-gpc':'1'},{'user-agent':'Googlebot'},{cookie:'tds_analytics_choice_v1=denied'}])assert.deepEqual(await record(b,headers),[]);
  assert.equal(marketMeasurement({...b,r:'https://amazon.nl:444/'}),null);

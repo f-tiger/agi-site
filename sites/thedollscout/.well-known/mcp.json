@@ -1,6 +1,6 @@
 {
   "name": "dollscout",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Source-backed series search, collection checklists, blind-box math and display planning.",
   "endpoint": "https://thedollscout.com/mcp",
   "transport": "streamable-http",
@@ -45,11 +45,6 @@
     {
       "uri": "https://thedollscout.com/collector-assets/brand-guides.json",
       "name": "Published collecting guides",
-      "mimeType": "application/json"
-    },
-    {
-      "uri": "https://thedollscout.com/document-assets/tool-capabilities.json",
-      "name": "Existing browser-only digital tools",
       "mimeType": "application/json"
     }
   ],

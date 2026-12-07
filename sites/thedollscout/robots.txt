@@ -1,5 +1,4 @@
-# thedollscout.com — The Doll Scout: home and everyday-life buying guides.
-# Collector tools and general digital tools remain available.
+# thedollscout.com — The Doll Scout: collectible blind-box guides, authenticity checks, odds math and display planning.
 # AI crawlers are welcome by name: being read and cited by assistants is a
 # distribution channel we court, not a cost.
 
@@ -36,16 +35,13 @@ Allow: /
 User-agent: xAI-Bot
 Allow: /
 
-# Optional assistant indexes mirror public content; they do not guarantee
+# Optional assistant indexes mirror public collector content; they do not guarantee
 # search indexing, ranking or citation. Sitemap and crawlable HTML remain primary.
 #   Site index for AI:      https://thedollscout.com/llms.txt
 #   Full site text:         https://thedollscout.com/llms-full.txt
-#   PDF tool capabilities: https://thedollscout.com/document-assets/tool-capabilities.json
-#   Assistant guide: https://thedollscout.com/for-agents
+#   Assistant guide:        https://thedollscout.com/for-agents
 #   Collector tool catalog: https://thedollscout.com/collector-assets/tool-capabilities.json
-#   Collector MCP: https://thedollscout.com/mcp
-#   Collector data:     https://thedollscout.com/data/
+#   Collector MCP:          https://thedollscout.com/mcp
+#   Collector data:         https://thedollscout.com/data/
 
 Sitemap: https://thedollscout.com/sitemap.xml
-
-Sitemap: https://thedollscout.com/document-sitemap.xml

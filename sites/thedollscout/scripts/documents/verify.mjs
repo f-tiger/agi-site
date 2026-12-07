@@ -31,15 +31,15 @@ assert.equal(manifest.edition,edition); assert.equal(manifest.records.length,57+
 const analyticsConfig = await read('/js/config.js?v=2026-10-01.1');
 assert.ok(/ga4Id:\s*"G-2SEHFY33H8"/.test(analyticsConfig),'TDS retains its own existing GA4 stream');
 const sitemap = await read('/sitemap.xml');
-const documentSitemap = await read('/document-sitemap.xml');
-assert.equal((documentSitemap.match(/<loc>/g)||[]).length,54+growthSlugs.length*3);
+if (!live) assert.equal(fs.existsSync(localFile('/document-sitemap.xml')), false, 'Retired document-sitemap.xml must not ship');
 const titles = new Set();
 for (const record of manifest.records) {
   const route = new URL(record.url).pathname, html = await read(route);
   assert.ok(html.includes(`data-document-edition="${edition}"`),'Old edition ' + route);
   assert.ok(html.includes(`rel="canonical" href="${record.url}"`),'Canonical ' + route);
   assert.equal((html.match(/<h1[ >]/g) || []).length,1,'One visible h1: ' + route);
-  assert.ok(!/noindex|googletagmanager|\/js\/main\.js/.test(html),'Unexpected direct Google loader or indexing block ' + route);
+  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'), 'Quarantined page must carry noindex, nofollow: ' + route);
+  assert.ok(!/googletagmanager|\/js\/main\.js/.test(html),'Unexpected direct Google loader ' + route);
   assert.equal((html.match(/src="\/js\/config\.js\?v=2026-10-01\.1"/g)||[]).length,1,'GA4 configuration: '+route);
   const unifiedAnalytics = live || fs.existsSync(path.join(output,'analytics-assets/coverage.json'));
   if (unifiedAnalytics) {
@@ -53,9 +53,7 @@ for (const record of manifest.records) {
   assert.ok(html.includes(`lang="${languages[record.lang].tag}"`));
   for (const [lang, data] of Object.entries(languages)) assert.ok(html.includes(`hreflang="${data.tag}" href="${origin + data.prefix}/${record.slug || 'document-tools'}"`),'Hreflang ' + route + ' ' + lang);
   assert.ok(html.includes('hreflang="x-default"'));
-  assert.ok(sitemap.includes('<loc>' + record.url + '</loc>'),'Sitemap ' + route);
-  assert.equal(sitemap.split('<loc>' + record.url + '</loc>').length - 1,1,'One sitemap entry: ' + route);
-  assert.equal(documentSitemap.includes('<loc>'+record.url+'</loc>'),record.slug!=='collectors','Document sitemap scope '+route);
+  assert.equal(sitemap.includes('<loc>' + record.url + '</loc>'), false, 'Quarantined document URL must not appear in sitemap.xml: ' + route);
   assert.ok(html.includes('page-embed-html'),'Reusable public link '+route);
   if(Object.values(AI_TOOLS).includes(record.slug)){assert.ok(html.includes('id="ai-panel"')&&html.includes('id="ai-load"')&&html.includes('id="ai-method"'),'AI model controls and method '+route);assert.ok(!html.includes('preload" href="https://huggingface.co'),'No automatic model download');}
   if(Object.values(utilitySlugs).includes(record.slug)){assert.ok(html.includes('id="utility-form"')&&html.includes('id="worked-example"'),'Working tool and example '+route);}
@@ -138,7 +136,7 @@ for (const css of ['/document-assets/style.css','/document-assets/archive.css','
 }
 assert.ok((await read('/document-assets/favicon.svg')).includes('#e4002b'), 'Brand-matched document icon');
 for (const file of ['/document-assets/llms.txt','/document-assets/llms-full.txt']) {
-  const text = await read(file); assert.ok(text.startsWith('# TDS Document Scout')); assert.ok(text.includes('/pdf-batch-audit'));
+  const text = await read(file); assert.ok(text.startsWith('# TDS Document Scout')); assert.ok(text.includes('Quarantined Legacy Browser Utilities'));
 }
 if (live && !args.includes('--skip-events')) await import('./verify-events.mjs');
 

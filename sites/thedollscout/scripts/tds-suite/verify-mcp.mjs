@@ -102,13 +102,16 @@ async function verifyCollecting() {
     assert.deepEqual(client.getServerVersion(), COLLECTOR_SERVER);
     const { tools } = await client.listTools({}, deadline);
     assert.deepEqual(tools.map(tool => tool.name).sort(), COLLECTOR_TOOLS.map(tool => tool.name).sort());
+    const payloadBytes = Buffer.byteLength(JSON.stringify({ tools }), 'utf8');
+    const approxTokens = Math.ceil(payloadBytes / 4);
+    assert.ok(approxTokens <= 1800, `Expected slimmed tools/list <= 1800 tokens, got ~${approxTokens} (${payloadBytes} bytes)`);
     const result = await client.callTool({
       name: 'calculate_style_probability',
       arguments: { target: 'regular', regularStyles: 6, secretOddsN: 72, boxes: 12 },
     }, undefined, deadline);
     assert.notEqual(result.isError, true);
     assert.ok(Math.abs(result.structuredContent.probabilityPerBox - 71 / 432) < 1e-12);
-    return { version: COLLECTOR_SERVER.version, tools: tools.length };
+    return { version: COLLECTOR_SERVER.version, tools: tools.length, payloadBytes, approxTokens };
   } finally {
     await client.close();
   }

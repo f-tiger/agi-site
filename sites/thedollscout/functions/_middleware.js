@@ -54,20 +54,36 @@ function botOf(ua) {
 }
 
 async function handleRequest(ctx) {
+  if (!['GET', 'HEAD', 'POST', 'OPTIONS'].includes(ctx.request.method)) {
+    return new Response('Method Not Allowed', {
+      status: 405,
+      headers: {'allow': 'GET, HEAD, POST, OPTIONS', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex, nofollow'},
+    });
+  }
+  let reqUrl;
+  try {
+    reqUrl = new URL(ctx.request.url);
+  } catch {
+    return new Response('Bad Request', {status: 400, headers: {'x-robots-tag': 'noindex, nofollow'}});
+  }
+  const rawPath = reqUrl.pathname;
+  if (rawPath.length > 256 || /[\x00-\x1f\x7f\\]|%00|%5c|(?:^|\/)\.\.(?:\/|$)/i.test(rawPath)) {
+    return new Response('Bad Request', {
+      status: 400,
+      headers: {'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex, nofollow'},
+    });
+  }
   const canonicalRedirect=canonicalHostRedirect(ctx.request);if(canonicalRedirect)return canonicalRedirect;
   const languageRedirect=homeLanguageRedirect(ctx.request);if(languageRedirect)return languageRedirect;
   const account=await accountRoute(ctx.request,ctx.env);if(account)return account;
-  if(isAnalyticsPath(new URL(ctx.request.url).pathname))return protectAnalyticsResponse(await ctx.next(),ctx.request.method);
-  if(memberPage(new URL(ctx.request.url).pathname))return secureMemberPage(await ctx.next());
-  try {
-    const path = new URL(ctx.request.url).pathname;
-    if (isRetiredPath(path)) {
-      return new Response('Gone. This page has been permanently removed.', {
-        status:410,
-        headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public, max-age=300','x-robots-tag':'noindex'},
-      });
-    }
-  } catch (e) { /* fall through to normal serving */ }
+  if(isAnalyticsPath(rawPath))return protectAnalyticsResponse(await ctx.next(),ctx.request.method);
+  if(memberPage(rawPath))return secureMemberPage(await ctx.next());
+  if (isRetiredPath(rawPath)) {
+    return new Response('Gone. This page has been permanently removed.', {
+      status:410,
+      headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public, max-age=300','x-robots-tag':'noindex, nofollow'},
+    });
+  }
   const res = addAccountEntry(ctx.request,await ctx.next());
   try {
     const url = new URL(ctx.request.url);

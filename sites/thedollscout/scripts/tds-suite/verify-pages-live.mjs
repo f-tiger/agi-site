@@ -42,26 +42,14 @@ assert.equal(manifest.count, TDS_HOME_TOOL_COUNT);
 assert.equal(wellKnown.endpoint, origin + '/mcp');
 assert.equal(wellKnown.additionalServers, undefined);
 const indexable = [...new Set(regional ? manifest.regionalIndexable : manifest.indexable)];
-const regionalExisting = new Set(['/', '/de/shop/categories/smart-home', '/uk/indoor-laundry']);
-if (regional) {
-  assert.ok(indexable.length >= 9 && indexable.length <= 20);
-  for (const p of regionalExisting) assert.ok(indexable.includes(origin + p));
-}
-assert.ok(indexable.length >= hubs.length && indexable.length <= 3100);
-for (const raw of indexable) {
-  const url = new URL(raw);
-  assert.equal(url.origin, origin);
-  assert.equal(url.href, raw);
-  assert.ok((pathPattern.test(url.pathname) || (regional && regionalExisting.has(url.pathname))) && !url.search && !url.hash, 'Invalid suite page ' + raw);
-}
-for (const hub of hubs) assert.ok(indexable.includes(origin + hub));
+assert.equal(indexable.length, 0, 'Off-topic suite pages must remain quarantined from search indexing');
 await Promise.all(hubs.flatMap(hub => [
-  canonicalPage(origin + hub),
+  canonicalPage(origin + hub, true),
   canonicalPage(origin + hub + '/purchase-a04', true),
-  canonicalPage(origin + hub + '/dach-meter-fit'),
-  canonicalPage(origin + hub + '/uk-laundry-session'),
+  canonicalPage(origin + hub + '/dach-meter-fit', true),
+  canonicalPage(origin + hub + '/uk-laundry-session', true),
 ]));
-console.log(JSON.stringify({ verified: 'tds-home-pages', tools: manifest.count, locales: hubs.length, samplePages: hubs.length, indexable: indexable.length }));
+console.log(JSON.stringify({ verified: 'tds-home-pages-quarantined', tools: manifest.count, locales: hubs.length, samplePages: hubs.length, indexable: indexable.length }));
 if (submit) {
   // Only advertise the final verified canonical pages generated for this release.
   const sitemap = await fetchChecked(origin + '/sitemap.xml').then(response => response.text());

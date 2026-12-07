@@ -1,0 +1,59 @@
+name: TDS US Amazon ASIN Health Refresh (ecoback0d-20)
+
+on:
+  schedule:
+    - cron: "40 8 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tds-asin-sync
+  cancel-in-progress: true
+
+jobs:
+  refresh-us-asins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Guard — operate on current main tip
+        run: |
+          git fetch origin main -q && git reset --hard origin/main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Playwright runtime from revenue-studio
+        run: |
+          npm ci --prefix tools/revenue-studio --ignore-scripts
+          npx --prefix tools/revenue-studio playwright install --with-deps chromium
+
+      - name: Run 5-gate US ASIN --refresh health check and rebuild collector pages
+        working-directory: sites/thedollscout
+        env:
+          AMAZON_US_PAAPI_ACCESS_KEY: ${{ secrets.AMAZON_US_PAAPI_ACCESS_KEY }}
+          AMAZON_US_PAAPI_SECRET_KEY: ${{ secrets.AMAZON_US_PAAPI_SECRET_KEY }}
+        run: |
+          node scripts/collecting/sync-us-asins.mjs --refresh --apply
+          node scripts/gen-collector-pages.mjs
+          node scripts/collecting/build.mjs
+          node scripts/build-llms-full.mjs
+
+      - name: Commit reverted or refreshed ASIN audit if changed
+        run: |
+          if git diff --quiet sites/thedollscout/collector-assets/us-verified-asins.mjs; then
+            echo "All verified US ASINs remain healthy; no page update required."
+            exit 0
+          fi
+          git config user.name "tds-asin-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sites/thedollscout/content/us-asin-audit.json sites/thedollscout/collector-assets/us-verified-asins.mjs sites/thedollscout/
+          git commit -m "chore(tds): weekly 5-gate US ASIN availability refresh"
+          git pull --rebase --autostash origin main
+          git push

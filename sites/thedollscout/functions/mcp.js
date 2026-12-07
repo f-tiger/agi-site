@@ -34,7 +34,7 @@ async function callTool(name, args, ctx) {
   if(name==='find_collector_tools'){
     const data=await ctx.load('/collector-assets/tool-capabilities.json');
     const lang=args.language||'en';
-    return {tools:data.tools.filter(t=>!args.task||args.task==='all'||t.task===args.task).map(t=>({...t,selectedUrl:t.urls[lang]||t.urls.en,requestedLanguage:lang,languageFallback:!t.urls[lang]})),otherCatalog:data.digitalTools,limitations:data.limitations};
+    return {tools:data.tools.filter(t=>!args.task||args.task==='all'||t.task===args.task).map(t=>({...t,selectedUrl:t.urls[lang]||t.urls.en,requestedLanguage:lang,languageFallback:!t.urls[lang]})),limitations:data.limitations};
   }
   if(name==='get_collecting_guide'){
     const data=await ctx.load('/collector-assets/brand-guides.json');

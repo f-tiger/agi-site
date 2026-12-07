@@ -56,8 +56,8 @@ async function submit(payload, {headers = {}, url = origin + '/api/ev'} = {}) {
 }
 
 test('All 18 rendered canonical entry points distinguish type searches from verified US ASINs and reach the existing event writer once', async () => {
-  assert.deepEqual([...rendered.keys()].sort(), [...SHOPPING_PATHS.filter(path=>path!=='/de/'),'/en/'].sort());
-  assert.equal(SHOPPING_PATHS.length,18,'Historical aggregate scope remains18 paths');
+  assert.deepEqual([...rendered.keys()].sort(), [...SHOPPING_PATHS].sort());
+  assert.equal(SHOPPING_PATHS.length,18,'Historical aggregate scope remains 18 paths');
   const observedExact = new Set();
   for (const [path, page] of rendered) {
     const region = mainRegion(page.html), german = page.lang === 'de';
@@ -82,7 +82,7 @@ test('All 18 rendered canonical entry points distinguish type searches from veri
       }
       if (item) {
         assert.equal(german, false, 'No unverified German exact product exit');
-        assert.ok(['niubee-risers', 'rub-4l'].includes(item)); observedExact.add(item);
+        assert.ok(Object.hasOwn(SHOPPING_EXACT_ITEMS, item), item); observedExact.add(item);
         assert.equal(url.pathname, '/dp/' + SHOPPING_EXACT_ITEMS[item].asin);
         assert.ok(['card', 'guide'].includes(link.attrs['data-shopping-placement']));
         assert.equal(Object.hasOwn(link.attrs, 'data-shopping-official'), false);
@@ -106,7 +106,7 @@ test('All 18 rendered canonical entry points distinguish type searches from veri
     assert.ok(searches >= expectedTasks.length, path + ': every task has a type-search route');
     assert.doesNotMatch(page.text.join('\n'), /https?:\/\/(?:www\.)?amazon\.|[?&]tag=/, 'Machine mirrors omit affiliate URLs');
   }
-  assert.deepEqual([...observedExact].sort(), ['niubee-risers', 'rub-4l']);
+  assert.deepEqual([...observedExact].sort(), ['niubee-risers', 'popmart-labubu-1', 'pvc-plush-pendant-pouch', 'rub-4l']);
 });
 
 test('The new exact storage item is US-only, cannot impersonate a search or another ASIN, and never sends query values', async () => {

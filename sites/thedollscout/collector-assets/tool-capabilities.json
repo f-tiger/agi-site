@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-10-31",
+  "updated": "2026-12-07",
   "server": {
     "name": "dollscout",
-    "version": "2.7.0"
+    "version": "2.8.0"
   },
   "endpoint": "https://thedollscout.com/mcp",
   "documentation": "https://thedollscout.com/for-agents",
@@ -376,19 +376,13 @@
       "mcpTool": "get_collecting_guide",
       "execution": "read-published-evidence",
       "urls": {
-        "en": "https://thedollscout.com/en/#collections",
-        "de": "https://thedollscout.com/#collections",
+        "en": "https://thedollscout.com/#collections",
+        "de": "https://thedollscout.com/de/#collections",
         "zh": "https://thedollscout.com/zh/#collections"
       },
       "limitations": "No live stock, popularity ranking, resale value or authenticity guarantee."
     }
   ],
-  "digitalTools": {
-    "catalog": "https://thedollscout.com/document-assets/tool-capabilities.json",
-    "hub": "https://thedollscout.com/document-tools",
-    "bpj": "https://baipiaoji.com/en/studio/toolkit",
-    "execution": "browser-only"
-  },
   "limitations": [
     "Stateless collection comparisons use only names explicitly sent by the client. No purchase, private file, account or browser-storage access.",
     "Listing and crawl access do not guarantee indexing, citation or automatic tool activation."

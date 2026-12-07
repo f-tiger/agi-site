@@ -40,6 +40,8 @@ rsync -a \
   --exclude 'wrangler.toml' \
   --exclude '/mcp/package.json' \
   --exclude '/mcp/package-lock.json' \
+  --exclude '/mcp/home-tools' \
+  --exclude '/document-sitemap.xml' \
   ./ dist/
 
 echo "--- files that will be published:"

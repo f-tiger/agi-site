@@ -26,3 +26,31 @@
 /* Brand tools share the established form language, with distinct collection colors. */
 .style-odds[data-brand=skullpanda]{background:#f2edff;border-color:#ded0f5}.style-odds[data-brand=sonny-angel]{background:#fff7db;border-color:#eedda0}.display-fit[data-brand=jellycat]{background:#edf5e8;border-color:#d7e7cc}.display-fit .odds-result{box-shadow:7px 7px 0 #d1dcca}.brand-tools-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}.brand-tools-nav a{font-size:14px;font-weight:700;border:1px solid #b59ca7;border-radius:99px;padding:12px 20px;background:#fff}.display-fit fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}.display-fit legend{font-size:14px;font-weight:800;margin-bottom:12px}.fit-dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fit-dimensions label{font-size:12px;font-weight:700;display:grid;gap:7px;min-width:0}.fit-dimensions input{font:inherit;font-size:15px;min-height:46px;padding:10px;width:100%;min-width:0;border:1px solid #b59ca7;border-radius:9px;background:white}.display-fit .fit-rotation{display:flex;align-items:center;gap:10px}.display-fit .fit-rotation input{width:20px;min-height:20px;flex-shrink:0}.fit-grid{display:grid;grid-template-columns:repeat(var(--fit-columns),minmax(0,1fr));gap:5px;padding:10px;border:1px dashed #83788d;border-radius:9px}.fit-grid span{display:block;aspect-ratio:1/1;border:1px solid #947baf;border-radius:5px;background:#e3d6f6;max-height:32px}.display-fit[data-brand=jellycat] .fit-grid span{background:#dae9ce;border-radius:50%;border-color:#80966d}[data-fit-error]{color:#b40029;font-size:13px;margin:12px 0}.style-odds .actions .button{font-size:13px}.style-odds .actions [hidden]{display:none}.fit-dimensions input:user-invalid{border-color:#bc173e}
 @media(max-width:370px){.fit-dimensions{grid-template-columns:1fr}.brand-tools-nav a{padding:10px 14px}}
+/* Restored US Collectibles Launchpad & 5-Gate Verified Amazon.com Cards */
+.collectibles-launchpad{padding:36px 0 26px;border-bottom:1px solid var(--tds-line)}
+.collectibles-launchpad-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.collectibles-launchpad h1{font-size:clamp(2.3rem,4.6vw,3.75rem);line-height:1.05;margin-bottom:16px;max-width:17ch}
+.collectibles-lead{font-size:17px;color:#3d3d46;margin-bottom:22px;max-width:56ch}
+.collectibles-tool-pills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.collectibles-brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.collectibles-brand-pill{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #dcdce2;border-radius:14px;background:#fff;text-decoration:none;transition:border-color .15s}
+.collectibles-brand-pill:hover{border-color:#e4002b}
+.collectibles-brand-pill strong{font-size:15px;color:#111114}
+.collectibles-brand-pill span{font-size:12px;color:#5a5a64}
+.us-verified-picks{margin:34px 0;padding:28px;border:1px solid #e4e4ea;border-top:4px solid #e4002b;border-radius:18px;background:#fff}
+.us-verified-header h2{margin:6px 0 10px}
+.us-verified-intro{color:#45454f;margin-bottom:10px}
+.us-verified-disclosure{font-size:12px;color:#585863;background:#fafafa;padding:10px 14px;border-radius:10px;border:1px solid #ececf0;margin-bottom:20px;max-width:92ch}
+.us-asin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.us-asin-card{display:flex;flex-direction:column;justify-content:space-between;padding:18px;border:1px solid #dedee5;border-radius:14px;background:#fff;min-width:0}
+.us-asin-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.us-asin-badge{font-size:11px;font-weight:750;padding:3px 9px;border-radius:99px;background:#f2f2f6;color:#222228}
+.us-asin-badge.is-official{background:#ffe8ed;color:#b80023}
+.us-asin-byline{font-size:11px;color:#5b5b66}
+.us-asin-card h3{font-size:17px;margin-bottom:8px}
+.us-asin-listing-title{font-size:13px;color:#4a4a55;margin-bottom:10px;overflow-wrap:anywhere}
+.us-asin-check{font-size:13px;color:#292930;background:#f8f8fa;padding:10px 12px;border-radius:10px;margin-bottom:14px}
+.us-asin-actions{margin-top:auto}
+.us-asin-verified{margin:10px 0 0;font-size:11px;color:#666670}
+@media(max-width:850px){.collectibles-launchpad-hero{grid-template-columns:1fr}.collectibles-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.us-verified-picks{padding:20px 16px}}
+@media(max-width:480px){.us-asin-grid{grid-template-columns:1fr}}

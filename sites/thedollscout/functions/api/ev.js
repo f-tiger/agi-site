@@ -19,15 +19,23 @@ export function langOf(path) {
 
 export async function onRequestPost(ctx) {
   try {
+    if (ctx.request.method && ctx.request.method !== 'POST') return new Response(null, {status:204});
     if (!measurableRequest(ctx.request)) return new Response(null, {status:204});
     const origin = ctx.request.headers.get('origin');
     if (origin && origin !== 'https://thedollscout.com' || ctx.request.headers.get('sec-fetch-site') === 'cross-site') return new Response(null, {status:204});
-    if (Number(ctx.request.headers.get('content-length')) > 2048) return new Response(null, {status:204});
-    let body = {};
-    try { const raw = await ctx.request.text(); if (raw.length > 2048) return new Response(null, {status:204}); body = JSON.parse(raw); } catch (e) {}
-    if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(k => !['p','e','r','item','placement'].includes(k))) return new Response(null, {status:204});
-    const path = String(body.p || '').split('?')[0].slice(0, 120);
-    if (!path.startsWith('/') || !ctx.env.HITS) return new Response(null, { status: 204 });
+    const declaredLen = ctx.request.headers.get('content-length');
+    if (declaredLen !== null && (!/^\d+$/.test(declaredLen) || Number(declaredLen) > 2048 || Number(declaredLen) < 2)) return new Response(null, {status:204});
+    const ctype = (ctx.request.headers.get('content-type') || '').toLowerCase();
+    if (ctype && !ctype.includes('json') && !ctype.includes('text/plain')) return new Response(null, {status:204});
+    let body = null;
+    try {
+      const raw = (await ctx.request.text()).trim();
+      if (raw.length < 2 || raw.length > 2048 || raw[0] !== '{') return new Response(null, {status:204});
+      body = JSON.parse(raw);
+    } catch (e) { return new Response(null, {status:204}); }
+    if (!body || typeof body !== 'object' || Array.isArray(body) || typeof body.p !== 'string' || Object.keys(body).some(k => !['p','e','r','item','placement'].includes(k))) return new Response(null, {status:204});
+    const path = body.p.split('?')[0].slice(0, 120);
+    if (!path.startsWith('/') || path.startsWith('//') || /[\s\x00-\x1f\x7f\\]|\.\./.test(path) || !ctx.env.HITS) return new Response(null, { status: 204 });
     if (qaURL('https://thedollscout.com'+String(body.p))) return new Response(null, {status:204});
     let ref = '';
     try { ref = body.r ? new URL(body.r).hostname.slice(0, 60) : ''; } catch (e) {}

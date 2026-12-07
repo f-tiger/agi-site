@@ -28,7 +28,7 @@ test('shopping clicks send only canonical route, fixed action and merchant host 
   for (const lang of ['', 'de/', 'zh/']) for (const slug of ['', 'shop', 'shop/display-cases', 'shop/storage-transport', 'shop/plush-display', 'shop/collector-gifts']) {
     const path = '/' + lang + slug;
     const ui = browser({path});
-    const germanMarket = path === '/' || lang === 'de/';
+    const germanMarket = lang === 'de/';
     const merchant = germanMarket ? 'https://www.amazon.de/s?k=PRIVATE&tag=getecoback-21' : undefined;
     assert.deepEqual(affiliatePayload(ui.event(merchant), ui.runtime), {p: path, e: 'affiliate_click', r: germanMarket ? 'https://amazon.de' : 'https://amazon.com'});
   }
@@ -154,10 +154,12 @@ test('Item and placement measurement requires a verified product link and the co
   ]) assert.equal(affiliatePayload(ui.event(href, attrs), ui.runtime), null, href + JSON.stringify(attrs));
 });
 
-test('The shared contract preserves six shortlist IDs and admits only fixed product/market/placement tuples', () => {
+test('The shared contract preserves six shortlist IDs and admits only fixed product/market/placement tuples', async () => {
+  const {SHOPPING_EXACT_IDS} = await import('../../collector-assets/shopping-contract.mjs');
+  const expectedItems = [...new Set([...SHOPPING_IDS, ...SHOPPING_EXACT_IDS])];
   assert.equal(SHOPPING_IDS.length, 6);
-  assert.deepEqual([...new Set(SHOPPING_TUPLES.map(tuple => tuple.item))], [...SHOPPING_IDS, 'rub-4l']);
-  for (const item of [...SHOPPING_IDS, 'rub-4l']) assert.deepEqual(SHOPPING_TUPLES.filter(tuple => tuple.item === item).map(tuple => tuple.placement), ['card', 'compare', 'guide']);
+  assert.deepEqual([...new Set(SHOPPING_TUPLES.map(tuple => tuple.item))], expectedItems);
+  for (const item of expectedItems) assert.deepEqual(SHOPPING_TUPLES.filter(tuple => tuple.item === item).map(tuple => tuple.placement), ['card', 'compare', 'guide']);
   assert.equal(shoppingMarket('/zh/shop'), 'US'); assert.equal(shoppingMarket('/de/shop'), 'DE');
   assert.equal(shoppingMarket('/uk/shop'), null); assert.equal(shoppingItemAllowed('niubee-risers', 'DE'), false);
   assert.ok(SHOPPING_TUPLES.every(tuple => tuple.ref.length <= 60));

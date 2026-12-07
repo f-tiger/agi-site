@@ -10,9 +10,11 @@ test('shopping publishes every route in all languages with useful comparison and
  const out=pages();assert.equal(out.length,15);
  for(const l of Object.keys(locales))for(const slug of shoppingSlugs){const p=out.find(x=>x[0]===l&&x[1]===slug);assert.ok(p,l+slug);const html=p[4];assert.equal((html.match(/<h1>/g)||[]).length,1);assert.ok(html.includes(shoppingCopy[l].methodBody));if(slug!=='shop'){assert.ok(html.includes('<table>'));assert.ok(html.includes(shoppingCopy[l].skip));assert.ok((html.match(/<li>/g)||[]).length>=6);assert.ok(html.includes(l==='de'?'rel="sponsored nofollow noopener"':'rel="sponsored noopener"'));}}
 });
-test('merchant markets and tags remain explicit, exact and separate',()=>{
+test('merchant markets and tags remain explicit, exact and separate',async ()=>{
+ const {SHOPPING_EXACT_ITEMS}=await import('../../collector-assets/shopping-contract.mjs');
+ const validDpPaths=new Set(Object.values(SHOPPING_EXACT_ITEMS).map(x=>'/dp/'+x.asin));
  for(const l of Object.keys(locales)){const u=new URL(merchantURL(l,'case & riser'));assert.equal(u.hostname,l==='de'?'www.amazon.de':'www.amazon.com');assert.equal(u.searchParams.get('tag'),l==='de'?'getecoback-21':'ecoback0d-20');assert.equal(u.searchParams.get('k'),'case & riser');
-  for(const p of pages().filter(p=>p[0]===l)){const html=p[4];for(const m of html.matchAll(/href="(https:\/\/www\.amazon\.[^"]+)"/g)){const a=new URL(m[1].replaceAll('&amp;','&'));assert.equal(a.hostname,u.hostname);assert.equal(a.searchParams.get('tag'),u.searchParams.get('tag'));assert.ok(a.pathname==='/s'||(l!=='de'&&['/dp/B07KN5G9CQ','/dp/B000KN4DQ4'].includes(a.pathname)));if(a.pathname==='/s')assert.ok(html.includes(shoppingCopy[l].market));}}
+  for(const p of pages().filter(p=>p[0]===l)){const html=p[4];for(const m of html.matchAll(/href="(https:\/\/www\.amazon\.[^"]+)"/g)){const a=new URL(m[1].replaceAll('&amp;','&'));assert.equal(a.hostname,u.hostname);assert.equal(a.searchParams.get('tag'),u.searchParams.get('tag'));assert.ok(a.pathname==='/s'||(l!=='de'&&validDpPaths.has(a.pathname)),a.pathname);if(a.pathname==='/s')assert.ok(html.includes(shoppingCopy[l].market));}}
  }
 });
 test('agent text has canonical guides and official sources but never merchant links',()=>{
@@ -23,13 +25,12 @@ test('homepage provides direct functional buying paths without a script or form 
  for(const lang of Object.keys(locales)){const html=shoppingHomeHTML({lang,route,esc});assert.equal((html.match(/<h1>/g)||[]).length,1);for(const slug of shoppingSlugs)assert.ok(html.includes('href="'+route(lang,slug)+'"'));assert.ok(html.includes(shoppingCopy[lang].market));assert.ok(html.includes(shoppingCopy[lang].disclosure));for(const script of html.matchAll(/<script\b([^>]*)>/g))assert.match(script[1],/^ type="application\/json"/);}
 });
 
-test('the buying journey presents the task and measurement decision before product exits',()=>{
+test('the buying journey presents the brand launchpad, task navigation and measurement decision before comparison shortlist cards',()=>{
  for(const lang of Object.keys(locales)){
   const home=shoppingHomeHTML({lang,route,esc});
   const tasks=home.indexOf('class="shop-task-nav"'),firstProduct=home.indexOf('data-shopping-card');
-  assert.ok(home.indexOf('data-home-catalog')<home.indexOf('id="collector-corner"'),'Home/lifestyle catalogue precedes the collector corner');
-  if(lang==='en'){assert.ok(tasks>=0);assert.ok(home.includes('href="/shop#collector-corner"'));assert.equal(firstProduct,-1,'English home routes comparisons to the established catalogue');}
-  else assert.ok(tasks>=0&&tasks<firstProduct, 'Choose a task before the homepage product list: '+lang);
+  assert.ok(home.indexOf('id="collections"')<home.indexOf('id="collector-corner"'),'Brand & series launchpad precedes the collector corner');
+  assert.ok(tasks>=0&&tasks<firstProduct, 'Choose a task before the homepage shortlist comparison: '+lang);
   for(const p of pages().filter(p=>p[0]===lang&&p[1]!=='shop')){
    const html=p[4],checkpoint=html.match(/<section class="shop-decision-start"[\s\S]*?<\/section>/)?.[0];
    assert.ok(checkpoint, 'Guide has a decision checkpoint: '+p[1]);

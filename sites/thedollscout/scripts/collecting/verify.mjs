@@ -34,7 +34,7 @@ for(const record of manifest.records){const p=new URL(record.url).pathname,html=
  if(record.slug.startsWith('series/'))assert.ok(html.includes('data-checklist-print'));
 }
 for(const url of [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))assert.equal(isRetiredPath(new URL(url).pathname),false,url);
-for(const file of ['/llms.txt','/llms-full.txt']){const text=await read(file);assert.ok(text.startsWith('# The Doll Scout'));for(const b of brands)assert.ok(text.includes('/brands/'+b.id));assert.ok(text.includes('/document-assets/llms.txt'));}
+for(const file of ['/llms.txt','/llms-full.txt']){const text=await read(file);assert.ok(text.startsWith('# The Doll Scout'));for(const b of brands)assert.ok(text.includes('/brands/'+b.id));}
 const retired=['/vendors/yourdoll','/de/vendors/yourdoll','/VENDORS/yourdoll','/%76endors/yourdoll','/scam-check','/guides/importing'];
 if(live)for(const p of retired){const r=await fetch(origin+p,{headers:{'x-probe':'collector-release','user-agent':'tds-release-probe'},redirect:'manual',signal:AbortSignal.timeout(20000)});assert.ok([404,410].includes(r.status),p+' must be gone, got '+r.status);}
 if(!live){const forbidden=/rating["']?\s*(?:content=)?["']?adult|ds_age_ok|yourdoll|(?:sex[- ]doll|realdoll|wm-doll)/i;function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(['scripts','content','functions','node_modules','.agents','.git'].includes(e.name))continue;const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else if(/\.(html|xml|txt|json|svg)$/i.test(e.name))assert.ok(!forbidden.test(fs.readFileSync(f,'utf8')),'Retired content in '+f);}}walk(out);}

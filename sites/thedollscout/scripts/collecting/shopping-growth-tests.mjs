@@ -84,7 +84,7 @@ test('Real indexed SQL groups country/path/day/action and exposes only fixed mer
   db.close();
 });
 
-test('SQLite retains existing affiliate totals while grouping known items, placement and separate official/compare actions', () => {
+test('SQLite retains existing affiliate totals while grouping known items, placement and separate official/compare actions', async () => {
   const db = database(), insert = db.prepare('INSERT INTO hits(d,path,country,ev,ref) VALUES (?,?,?,?,?)');
   for (const path of SHOPPING_PATHS) {
     insert.run('2026-11-08', path, 'US', '', 'PRIVATE referrer');
@@ -94,9 +94,11 @@ test('SQLite retains existing affiliate totals while grouping known items, place
       insert.run('2026-11-08', path, 'US', tuple.event, tuple.ref);
   }
   const rows = db.prepare(SHOPPING_QUERY).all('2026-11-08', '2026-11-09'), report = aggregateShopping(rows, firstWindow);
-  // Eighteen legacy route clicks plus two US-only exact items on twelve routes
+  const {SHOPPING_EXACT_ITEMS} = await import('../../collector-assets/shopping-contract.mjs');
+  const exactCount = Object.keys(SHOPPING_EXACT_ITEMS).length;
+  // Eighteen legacy route clicks plus all US-only exact items on twelve US/ZH routes
   // in three placements. The five official references retain all eighteen routes.
-  assert.deepEqual(report.counts, {pageviews: 18, affiliate_clicks: 18 + 2 * 12 * 3, official_clicks: 5 * 18 * 3, compare_actions: 18});
+  assert.deepEqual(report.counts, {pageviews: 18, affiliate_clicks: 18 + exactCount * 12 * 3, official_clicks: 5 * 18 * 3, compare_actions: 18});
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM hits WHERE ev='affiliate_click'").get().n, report.counts.affiliate_clicks);
   assert.ok(report.daily.filter(row => row.event === 'shopping_compare').every(row => row.merchant === null && row.item === null && row.placement === null));
   for (const placement of ['card', 'compare', 'guide']) assert.equal(report.daily.filter(row => row.item === 'niubee-risers' && row.placement === placement).length, 12);

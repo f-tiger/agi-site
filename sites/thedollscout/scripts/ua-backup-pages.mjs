@@ -106,7 +106,7 @@ function page(title, description, pathname, mirror, kit) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | The Doll Scout</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#092a35">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" type="text/plain" href="${mirror}" title="Текстова версія">

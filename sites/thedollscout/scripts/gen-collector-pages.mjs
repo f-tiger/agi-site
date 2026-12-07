@@ -4,6 +4,7 @@ import {cloudPanel} from '../collector-assets/cloud-copy.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {wishSlug,wishCopy} from './collecting/wish-card.mjs';
+import {renderVerifiedAsinSection} from './collecting/us-asin-cards.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const copy={
@@ -46,7 +47,15 @@ for(const [lang,c] of Object.entries(copy)) {
  const attrs=keys=>keys.map(k=>'data-'+k.replace(/[A-Z]/g,l=>'-'+l.toLowerCase())+'="'+esc(c[k])+'"').join(' ');
  const linkCards=`<div class="collector-grid">${['collection','display','guide'].map((k,i)=>`<a class="card" href="${href(k==='collection'?'collection-tracker':k==='display'?'display-calculator':'collector-guide')}"><span class="number" aria-hidden="true">0${i+1}</span><h2>${c[k]}</h2><p>${c[k+'Desc']}</p><strong>${k==='guide'?c.read:c.open}</strong></a>`).join('')}</div>`;
  const affAttrs=lang==='de'?'rel="sponsored nofollow noopener"':'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="accessory_callout"';
- const affiliate=`<aside id="accessories" class="callout"><h2>${c.accessories}</h2><p>${c.shopping}</p><div class="actions">${[['cases',lang==='de'?'Sammelfiguren Vitrine':'figure display case'],['stands',lang==='de'?'Figuren Ständer':'figure display stand']].map(([k,term])=>`<a class="btn secondary" ${affAttrs} href="https://www.amazon.${lang==='de'?'de':'com'}/s?k=${encodeURIComponent(term)}&amp;tag=${lang==='de'?'getecoback-21':'ecoback0d-20'}">${c.cases===c[k]?c.cases:c.stands} · ${c.market}</a>`).join('')}</div></aside>`;
+ const verifiedDisplaySection=renderVerifiedAsinSection({
+  target:'display-calculator',
+  lang,
+  sectionId:'verified-display-picks',
+  heading:'Verified US Display Cases, Acrylic Risers & Cabinet Lighting',
+  intro:'Match your calculated shelf dimensions above against these verified Amazon.com magnetic dustproof blind-box cases, graduated acrylic risers, clear museum gel and low-heat LED cabinet lights.',
+  maxItems:12
+ });
+ const affiliate=`${verifiedDisplaySection}<aside id="accessories" class="callout"><h2>${c.accessories}</h2><p>${c.shopping}</p><div class="actions">${[['cases',lang==='de'?'Sammelfiguren Vitrine':'figure display case'],['stands',lang==='de'?'Figuren Ständer':'figure display stand']].map(([k,term])=>`<a class="btn secondary" ${affAttrs} href="https://www.amazon.${lang==='de'?'de':'com'}/s?k=${encodeURIComponent(term)}&amp;tag=${lang==='de'?'getecoback-21':'ecoback0d-20'}">${c.cases===c[k]?c.cases:c.stands} · ${c.market}</a>`).join('')}</div></aside>`;
  function page(slug,title,description,body,tool=false) {
   const url='https://thedollscout.com'+href(slug);
   const schema={'@context':'https://schema.org','@type':tool?'WebApplication':'WebPage',name:title,url,description,inLanguage:lang,...(tool?{applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true}: {})};
