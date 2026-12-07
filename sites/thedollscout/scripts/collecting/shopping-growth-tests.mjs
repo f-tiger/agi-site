@@ -29,10 +29,11 @@ async function atDate(value, callback) {
 const firstWindow = shoppingWindow(new Date('2026-11-09T12:00:00Z'));
 const validRow = () => ({d: '2026-11-08', path: '/shop/display-cases', country_code: 'US', ev: 'affiliate_click', merchant: 'amazon.com', item: 'unknown', placement: 'unknown', n: 1});
 
-test('Historical shopping scope preserves the original home and five guide paths in all three languages', () => {
+test('Historical shopping scope preserves the original home and five guide paths in all three languages and keeps D1 AST depth bounded', () => {
   assert.deepEqual(SHOPPING_PATHS, ['/', '/de/', '/zh/'].flatMap(prefix => ['', ...shoppingSlugs].map(path => prefix + path)));
   assert.equal(SHOPPING_PATHS.length, 18);
   assert.ok(SHOPPING_PATHS.every(path => !path.includes('__ci')));
+  assert.ok((SHOPPING_QUERY.match(/\b(?:AND|OR)\b/g) || []).length < 25, 'Keep binary boolean AST depth far below Cloudflare D1 SQLITE_MAX_EXPR_DEPTH=100');
 });
 
 test('The release day and today are excluded; the first complete day appears only on November 9', () => {
