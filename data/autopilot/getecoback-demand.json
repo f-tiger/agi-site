@@ -1,9 +1,75 @@
 {
- "covered": [],
+ "covered": [
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.75,
+   "page": "guide/schimmel-am-fenster.html",
+   "q": "schimmel an der wand dauerhaft entfernen",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 108850
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 1.0,
+   "page": "guide/schimmel-am-fenster.html",
+   "q": "schimmel am fenster entfernen",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 107400
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 1.0,
+   "page": "guide/schimmel-am-fenster.html",
+   "q": "schimmel am fenster",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 71150
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.6,
+   "page": "widgets.html",
+   "q": "anti schimmel farbe",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 33200
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 1.0,
+   "page": "guide/luftentfeuchter-10-qm.html",
+   "q": "luftentfeuchter",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 19600
+  }
+ ],
  "first_party_demand": {
   "zero_hit_records": 0
  },
  "gaps": [
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/infrarotheizung-decke-oder-wand.html",
+   "q": "schimmelentferner wand",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-06",
+   "v": 40700
+  },
   {
    "kind": "value",
    "match": 0.2,
@@ -115,13 +181,13 @@
    "v": 60
   }
  ],
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "geo": "DE",
- "heat_source": "measured 2026-12-06 (25 pages); no notes",
+ "heat_source": "measured 2026-12-07 (24 pages); no notes",
  "hot_pages": [
   {
-   "n7": 18,
-   "p7": 8,
+   "n7": 15,
+   "p7": 13,
    "page": "/"
   },
   {
@@ -131,7 +197,7 @@
   },
   {
    "n7": 6,
-   "p7": 9,
+   "p7": 10,
    "page": "/mcp.html"
   },
   {
@@ -151,8 +217,18 @@
   },
   {
    "n7": 3,
+   "p7": 6,
+   "page": "/geraete-austausch-rechner.html"
+  },
+  {
+   "n7": 3,
    "p7": 1,
    "page": "/guide/split-klimaanlage-ohne-kernbohrung.html"
+  },
+  {
+   "n7": 3,
+   "p7": 6,
+   "page": "/guide/waesche-trocknen-wohnung.html"
   },
   {
    "n7": 3,
@@ -166,7 +242,12 @@
   },
   {
    "n7": 2,
-   "p7": 1,
+   "p7": 0,
+   "page": "/en/guide/best-portable-air-conditioner-europe-heatwave.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
    "page": "/en/guide/evaporative-cooler-vs-fan.html"
   },
   {
@@ -176,28 +257,17 @@
   },
   {
    "n7": 2,
-   "p7": 2,
-   "page": "/guide/heizung-50-qm.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/homeoffice-warm-bleiben.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/infrarotheizung-garage.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/infrarotheizung-ratgeber.html"
+   "p7": 8,
+   "page": "/guide/klimaanlage-40-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [
+  "isopropylalkohol",
+  "fahrrad kette wechseln anleitung",
+  "rezept kartoffelsuppe einfach",
+  "isopropanol dm",
   "vekto v18 akkusauger",
   "beco maxima plus",
   "shark powerdetect clean & empty",

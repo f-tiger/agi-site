@@ -21,20 +21,11 @@
       "top_hot_page": null
     },
     "health": {
-      "http": "403",
-      "stale_deploy": false
+      "http": "200",
+      "stale_deploy": true
     }
   },
   "actions": [
-    {
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
     {
       "kind": "content_gap",
       "priority": 55,

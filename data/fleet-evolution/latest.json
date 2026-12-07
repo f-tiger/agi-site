@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
-    "healthy": 0,
+    "healthy": 31,
     "membership_ready": 0,
     "paid_members": 0,
     "active_members": 0,
@@ -12,23 +12,23 @@
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-06T10:49:48.630Z",
-    "health": "2026-12-05T16:43:10Z",
-    "ai_referrals": "2026-12-04T16:34:17Z",
-    "opportunities": "2026-12-05",
-    "autopilot_receipt": "2026-12-06"
+    "membership": "2026-12-07T12:02:01.927Z",
+    "health": "2026-12-06T16:43:31Z",
+    "ai_referrals": "2026-12-06T16:43:50Z",
+    "opportunities": "2026-12-06",
+    "autopilot_receipt": "2026-12-07"
   },
   "input_ages_days": {
     "membership": 0,
     "health": 1,
-    "ai_referrals": 2,
+    "ai_referrals": 1,
     "opportunities": 1,
     "autopilot_receipt": 0
   },
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-06T10:49:48.630Z",
+    "generated": "2026-12-07T12:02:01.927Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": false,
@@ -281,146 +281,6 @@
   ],
   "actions": [
     {
-      "site": "after35",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "agiscorecard",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "baipiaoji",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "buysomething",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "codeword",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "fanzha",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "firstjob",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "gamesledger",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "getecoback",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "goldrush",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "gridlings",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "learn",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "powerbill",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
-      "site": "thedollscout",
-      "kind": "site_health",
-      "priority": 100,
-      "reason": "live probe is not HTTP 200",
-      "evidence": {
-        "http": "403"
-      },
-      "mode": "alert"
-    },
-    {
       "site": "agiscorecard",
       "kind": "membership_health",
       "priority": 92,
@@ -482,9 +342,9 @@
       "priority": 55,
       "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
       "evidence": {
-        "count": 11,
-        "query": "cleanmaxx akku zyklon staubsauger 30427",
-        "value": 10450
+        "count": 12,
+        "query": "schimmelentferner wand",
+        "value": 40700
       },
       "mode": "queue"
     },
@@ -507,8 +367,8 @@
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
         "page": "/will-agi-arrive-2027",
-        "n7": 1508,
-        "p7": 264
+        "n7": 1499,
+        "p7": 287
       },
       "mode": "queue"
     },
@@ -519,8 +379,8 @@
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
         "page": "/",
-        "n7": 18,
-        "p7": 8
+        "n7": 15,
+        "p7": 13
       },
       "mode": "queue"
     },
@@ -530,7 +390,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 810,
+        "legacy_page_view_events": 815,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -541,7 +401,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 382,
+        "legacy_page_view_events": 376,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -552,7 +412,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 3086,
+        "legacy_page_view_events": 3113,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -561,59 +421,59 @@
   "site_manifests": {
     "agiscorecard": {
       "path": "sites/agiscorecard/data/fleet-evolution.json",
-      "action_count": 3
+      "action_count": 2
     },
     "baipiaoji": {
       "path": "sites/baipiaoji/data/fleet-evolution.json",
-      "action_count": 2
+      "action_count": 1
     },
     "getecoback": {
       "path": "sites/getecoback/data/fleet-evolution.json",
-      "action_count": 5
+      "action_count": 4
     },
     "thedollscout": {
       "path": "sites/thedollscout/data/fleet-evolution.json",
-      "action_count": 4
+      "action_count": 3
     },
     "buysomething": {
       "path": "sites/buysomething/data/fleet-evolution.json",
-      "action_count": 2
+      "action_count": 1
     },
     "goldrush": {
       "path": "sites/goldrush/data/fleet-evolution.json",
-      "action_count": 2
+      "action_count": 1
     },
     "gridlings": {
       "path": "sites/gridlings/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "gamesledger": {
       "path": "sites/gamesledger/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "after35": {
       "path": "sites/after35/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "learn": {
       "path": "sites/learn/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "fanzha": {
       "path": "sites/fanzha/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "firstjob": {
       "path": "sites/firstjob/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "codeword": {
       "path": "sites/codeword/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     },
     "powerbill": {
       "path": "sites/powerbill/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 0
     }
   },
   "growth_policy": {
@@ -695,8 +555,8 @@
   "bpj_trade_quote_growth": {
     "source": "https://baipiaoji.com/api/reach?days=28",
     "window": {
-      "start": "2026-11-08",
-      "end_exclusive": "2026-12-06",
+      "start": "2026-11-09",
+      "end_exclusive": "2026-12-07",
       "complete_days": 28,
       "date_basis": "UTC"
     },
@@ -722,7 +582,7 @@
   },
   "tradetwin_growth": {
     "source": "data/fleet-money.json (buysomething /api/pulse)",
-    "snapshot_generated": "2026-12-04T16:34:20+00:00",
+    "snapshot_generated": "2026-12-06T16:43:52+00:00",
     "checkout_ready": null,
     "funnel_28d": {
       "scan_own": 0,

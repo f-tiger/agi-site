@@ -1,124 +1,5 @@
 [
   {
-    "as_of": "2026-11-06",
-    "fleet": {
-      "sites": 14,
-      "healthy": 31,
-      "membership_ready": 4,
-      "paid_members": 0,
-      "active_members": 0,
-      "opportunities": 7,
-      "stale_inputs": 0
-    },
-    "actions": [
-      {
-        "site": "baipiaoji",
-        "kind": "membership_conversion",
-        "priority": 64,
-        "reason": "ready membership has qualified referred traffic but no paid members",
-        "evidence": {
-          "referred_humans_28d": 594,
-          "paid_members": 0
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "agiscorecard",
-        "kind": "content_gap",
-        "priority": 55,
-        "reason": "rising demand has no matching page; editorial judgement is required",
-        "evidence": {
-          "count": 4,
-          "query": "ai stocks down",
-          "value": 1
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "buysomething",
-        "kind": "content_gap",
-        "priority": 55,
-        "reason": "rising demand has no matching page; editorial judgement is required",
-        "evidence": {
-          "count": 1,
-          "query": "costco",
-          "value": 250
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "getecoback",
-        "kind": "content_gap",
-        "priority": 55,
-        "reason": "rising demand has no matching page; editorial judgement is required",
-        "evidence": {
-          "count": 20,
-          "query": "infrarotheizung wandmontage",
-          "value": 88250
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "thedollscout",
-        "kind": "content_gap",
-        "priority": 55,
-        "reason": "rising demand has no matching page; editorial judgement is required",
-        "evidence": {
-          "count": 21,
-          "query": "cat mode labubu",
-          "value": 61150
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "agiscorecard",
-        "kind": "improve_hot_page",
-        "priority": 52,
-        "reason": "prioritize a page with measured reader heat",
-        "evidence": {
-          "page": "/ai-futures",
-          "n7": 91,
-          "p7": 0
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "getecoback",
-        "kind": "improve_hot_page",
-        "priority": 52,
-        "reason": "prioritize a page with measured reader heat",
-        "evidence": {
-          "page": "/",
-          "n7": 8,
-          "p7": 4
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "goldrush",
-        "kind": "ai_discovery",
-        "priority": 48,
-        "reason": "referred traffic exists but no AI-assistant referral is measured",
-        "evidence": {
-          "human_pv_28d": 617,
-          "ai_ref_28d": 0
-        },
-        "mode": "queue"
-      },
-      {
-        "site": "thedollscout",
-        "kind": "ai_discovery",
-        "priority": 48,
-        "reason": "referred traffic exists but no AI-assistant referral is measured",
-        "evidence": {
-          "human_pv_28d": 293,
-          "ai_ref_28d": 0
-        },
-        "mode": "queue"
-      }
-    ]
-  },
-  {
     "as_of": "2026-11-07",
     "fleet": {
       "sites": 14,
@@ -4662,6 +4543,185 @@
       "window": {
         "start": "2026-11-08",
         "end_exclusive": "2026-12-06",
+        "complete_days": 28,
+        "date_basis": "UTC"
+      },
+      "accounts": null,
+      "actions": {
+        "signup_open": 0,
+        "ready_own": 0,
+        "ready_demo": 0,
+        "needs_info_own": 0,
+        "needs_info_demo": 0
+      },
+      "workbench_use": null,
+      "direct_workbench_accounts": null,
+      "direct_workbench_use": null,
+      "combined_accounts": null,
+      "combined_workbench_use": null,
+      "confirmed_registration_lower_bound": null,
+      "account_source_coverage": [],
+      "use_source_coverage": [],
+      "initial_target": 25,
+      "long_target": 1000,
+      "next_action": "Verify the first-source registration readout before evaluating the signup funnel."
+    }
+  },
+  {
+    "as_of": "2026-12-07",
+    "fleet": {
+      "sites": 14,
+      "healthy": 31,
+      "membership_ready": 0,
+      "paid_members": 0,
+      "active_members": 0,
+      "opportunities": 4,
+      "stale_inputs": 0
+    },
+    "actions": [
+      {
+        "site": "agiscorecard",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "baipiaoji",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "getecoback",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "thedollscout",
+        "kind": "membership_health",
+        "priority": 92,
+        "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+        "evidence": {
+          "public_ok": true,
+          "ready": false
+        },
+        "mode": "alert"
+      },
+      {
+        "site": "buysomething",
+        "kind": "content_gap",
+        "priority": 55,
+        "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
+        "evidence": {
+          "count": 1,
+          "query": "leg compression boots costco",
+          "value": 1
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "getecoback",
+        "kind": "content_gap",
+        "priority": 55,
+        "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
+        "evidence": {
+          "count": 12,
+          "query": "schimmelentferner wand",
+          "value": 40700
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "thedollscout",
+        "kind": "content_gap",
+        "priority": 55,
+        "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
+        "evidence": {
+          "count": 15,
+          "query": "labubu meaning",
+          "value": 1
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "agiscorecard",
+        "kind": "improve_hot_page",
+        "priority": 52,
+        "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
+        "evidence": {
+          "page": "/will-agi-arrive-2027",
+          "n7": 1499,
+          "p7": 287
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "getecoback",
+        "kind": "improve_hot_page",
+        "priority": 52,
+        "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
+        "evidence": {
+          "page": "/",
+          "n7": 15,
+          "p7": 13
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "getecoback",
+        "kind": "ai_attribution_review",
+        "priority": 48,
+        "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
+        "evidence": {
+          "legacy_page_view_events": 815,
+          "ai_referrer_events": 0
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "goldrush",
+        "kind": "ai_attribution_review",
+        "priority": 48,
+        "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
+        "evidence": {
+          "legacy_page_view_events": 376,
+          "ai_referrer_events": 0
+        },
+        "mode": "queue"
+      },
+      {
+        "site": "thedollscout",
+        "kind": "ai_attribution_review",
+        "priority": 48,
+        "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
+        "evidence": {
+          "legacy_page_view_events": 3113,
+          "ai_referrer_events": 0
+        },
+        "mode": "queue"
+      }
+    ],
+    "bpj_trade_quote_growth": {
+      "source": "https://baipiaoji.com/api/reach?days=28",
+      "window": {
+        "start": "2026-11-09",
+        "end_exclusive": "2026-12-07",
         "complete_days": 28,
         "date_basis": "UTC"
       },
