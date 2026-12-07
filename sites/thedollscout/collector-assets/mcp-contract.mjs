@@ -11,63 +11,6 @@ const dim = { type: 'number', exclusiveMinimum: 0, maximum: 100000 };
 
 export const TOOLS = [
   {
-    name: 'labubu_rarity_odds',
-    description: 'Sourced Labubu / The Monsters secret odds by series format (printed box odds govern).',
-    inputSchema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'labubu_fake_signals',
-    description: 'Eight sourced Labubu authenticity checks (teeth, box, QR seal, markings, price, seller).',
-    inputSchema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'secret_pull_probability',
-    description: 'Independent-draw secret chance in N boxes at 1:oddsN odds, plus 50%/90% box counts.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        oddsN: { type: 'integer', minimum: 2, maximum: 100000 },
-        boxes: { type: 'integer', minimum: 1, maximum: 100000 },
-      },
-      required: ['oddsN', 'boxes'],
-    },
-  },
-  {
-    name: 'define_labubu_term',
-    description: 'Define a Labubu or blind-box collecting term (e.g. lafufu, secret, case).',
-    inputSchema: {
-      type: 'object',
-      properties: { term: { type: 'string', maxLength: 120 } },
-      required: ['term'],
-    },
-  },
-  {
-    name: 'calculate_style_probability',
-    description: 'Draw odds for regular (regularStyles+secretOddsN), secret (secretOddsN), or printed (probabilityPercent).',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        target: { type: 'string', enum: ['regular', 'secret', 'printed'] },
-        boxes: { type: 'integer', minimum: 1, maximum: 100000 },
-        regularStyles: { type: 'integer', minimum: 1, maximum: 1000 },
-        secretOddsN: { type: 'integer', minimum: 2, maximum: 100000 },
-        probabilityPercent: { type: 'number', minimum: 0, maximum: 100 },
-      },
-      required: ['target', 'boxes'],
-    },
-  },
-  {
-    name: 'find_collector_tools',
-    description: 'List TDS collecting tools and guides by task with URLs and MCP callability.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        task: { type: 'string', enum: ['all', 'odds', 'display', 'collection', 'guides', 'budget', 'progress', 'events'], default: 'all' },
-        language,
-      },
-    },
-  },
-  {
     name: 'get_collecting_guide',
     description: 'Read a sourced brand collecting guide with official links and review date.',
     inputSchema: {
@@ -77,53 +20,6 @@ export const TOOLS = [
         language,
       },
       required: ['brand'],
-    },
-  },
-  {
-    name: 'plan_display_fit',
-    description: 'Single-layer rectangular shelf grid fit (same unit for all inputs; optional 90-deg rotation).',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        width: dim,
-        depth: dim,
-        height: dim,
-        itemWidth: dim,
-        itemDepth: dim,
-        itemHeight: dim,
-        gap: { type: 'number', minimum: 0, maximum: 100000 },
-        rotate: { type: 'boolean', default: true },
-      },
-      required: ['width', 'depth', 'height', 'itemWidth', 'itemDepth', 'itemHeight', 'gap'],
-    },
-  },
-  {
-    name: 'compare_blind_box_budget',
-    description: 'Compare capped blind-box draw budget vs confirmed-figure price (stop-on-first-hit).',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        budget: { type: 'number', minimum: 0, maximum: 1000000 },
-        boxCost: { type: 'number', minimum: 0.01, maximum: 1000000 },
-        fixedCost: { type: 'number', minimum: 0, maximum: 1000000 },
-        confirmedCost: { type: 'number', minimum: 0, maximum: 1000000 },
-        probabilityPercent: { type: 'number', minimum: 0, maximum: 100 },
-      },
-      required: ['budget', 'boxCost', 'fixedCost', 'confirmedCost', 'probabilityPercent'],
-    },
-  },
-  {
-    name: 'estimate_collection_progress',
-    description: 'Estimate expected new regular styles, duplicates, and secrets from blind boxes.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        regularStyles: { type: 'integer', minimum: 1, maximum: 1000 },
-        ownedStyles: { type: 'integer', minimum: 0, maximum: 1000 },
-        boxes: { type: 'integer', minimum: 0, maximum: 100000 },
-        secretPercent: { type: 'number', minimum: 0, maximum: 100 },
-      },
-      required: ['regularStyles', 'ownedStyles', 'boxes', 'secretPercent'],
     },
   },
   {
@@ -155,6 +51,113 @@ export const TOOLS = [
     },
   },
   {
+    name: 'calculate_style_probability',
+    description: 'Draw odds for regular (regularStyles+secretOddsN), secret (secretOddsN), or printed (probabilityPercent).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', enum: ['regular', 'secret', 'printed'] },
+        boxes: { type: 'integer', minimum: 1, maximum: 100000 },
+        regularStyles: { type: 'integer', minimum: 1, maximum: 1000 },
+        secretOddsN: { type: 'integer', minimum: 2, maximum: 100000 },
+        probabilityPercent: { type: 'number', minimum: 0, maximum: 100 },
+      },
+      required: ['target', 'boxes'],
+    },
+  },
+  {
+    name: 'secret_pull_probability',
+    description: 'Independent-draw secret chance in N boxes at 1:oddsN odds, plus 50%/90% box counts.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        oddsN: { type: 'integer', minimum: 2, maximum: 100000 },
+        boxes: { type: 'integer', minimum: 1, maximum: 100000 },
+      },
+      required: ['oddsN', 'boxes'],
+    },
+  },
+  {
+    name: 'plan_display_fit',
+    description: 'Single-layer rectangular shelf grid fit (same unit for all inputs; optional 90-deg rotation).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        width: dim,
+        depth: dim,
+        height: dim,
+        itemWidth: dim,
+        itemDepth: dim,
+        itemHeight: dim,
+        gap: { type: 'number', minimum: 0, maximum: 100000 },
+        rotate: { type: 'boolean', default: true },
+      },
+      required: ['width', 'depth', 'height', 'itemWidth', 'itemDepth', 'itemHeight', 'gap'],
+    },
+  },
+  {
+    name: 'find_collector_tools',
+    description: 'List TDS collecting tools and guides by task with URLs and MCP callability.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        task: { type: 'string', enum: ['all', 'odds', 'display', 'collection', 'guides', 'budget', 'progress', 'events'], default: 'all' },
+        language,
+      },
+    },
+  },
+  {
+    name: 'define_labubu_term',
+    description: 'Define a Labubu or blind-box collecting term (e.g. lafufu, secret, case).',
+    inputSchema: {
+      type: 'object',
+      properties: { term: { type: 'string', maxLength: 120 } },
+      required: ['term'],
+    },
+  },
+];
+
+export const COMPAT_TOOLS = [
+  {
+    name: 'labubu_rarity_odds',
+    description: 'Sourced Labubu / The Monsters secret odds by series format (printed box odds govern).',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'labubu_fake_signals',
+    description: 'Eight sourced Labubu authenticity checks (teeth, box, QR seal, markings, price, seller).',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'compare_blind_box_budget',
+    description: 'Compare capped blind-box draw budget vs confirmed-figure price (stop-on-first-hit).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        budget: { type: 'number', minimum: 0, maximum: 1000000 },
+        boxCost: { type: 'number', minimum: 0.01, maximum: 1000000 },
+        fixedCost: { type: 'number', minimum: 0, maximum: 1000000 },
+        confirmedCost: { type: 'number', minimum: 0, maximum: 1000000 },
+        probabilityPercent: { type: 'number', minimum: 0, maximum: 100 },
+      },
+      required: ['budget', 'boxCost', 'fixedCost', 'confirmedCost', 'probabilityPercent'],
+    },
+  },
+  {
+    name: 'estimate_collection_progress',
+    description: 'Estimate expected new regular styles, duplicates, and secrets from blind boxes.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        regularStyles: { type: 'integer', minimum: 1, maximum: 1000 },
+        ownedStyles: { type: 'integer', minimum: 0, maximum: 1000 },
+        boxes: { type: 'integer', minimum: 0, maximum: 100000 },
+        secretPercent: { type: 'number', minimum: 0, maximum: 100 },
+      },
+      required: ['regularStyles', 'ownedStyles', 'boxes', 'secretPercent'],
+    },
+  },
+  {
     name: 'prepare_swap_event_card',
     description: 'Build an unverified swap-event template or wanted/offered card (YYYY-MM-DD eventDate).',
     inputSchema: {
@@ -175,7 +178,7 @@ export const TOOLS = [
   },
 ];
 
-for (const t of TOOLS) {
+for (const t of [...TOOLS, ...COMPAT_TOOLS]) {
   t.annotations = { readOnlyHint: true };
   t.inputSchema.additionalProperties = false;
 }

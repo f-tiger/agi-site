@@ -20,111 +20,7 @@ claude mcp get tds</pre><p>In Claude Code, open /mcp to check the server and its
     ],
     &quot;language&quot;: &quot;en&quot;
   }
-}</pre><h2>Example result from the current named catalog</h2><h3>Marked owned (2)</h3><ul><li>Smiski Dali</li><li>Smiski Pearl Earring</li></ul><h3>Not marked owned (4)</h3><ul><li>Smiski The Source</li><li>Smiski Fuzin&amp;Raijin</li><li>Smiski Bacchus</li><li>Smiski Vela’zquez</li></ul><h3>Explicit wishlist (1)</h3><ul><li>Smiski Bacchus</li></ul><p><a href="https://smiski.com/e/products/museumseries/" rel="noopener">Official series source</a> · Source checked: <time datetime="2026-12-06">2026-12-06</time></p><p>This compares the named figures verified in TDS, not every item ever released. Secret figures or variants may be absent. It cannot certify a complete set, ownership, authenticity, stock or value. Repeated name inputs are not duplicate-figure quantities or trade offers.</p><p class="small">Example only. Reading this page does not call a tool, save a collection or count as a completed collection task.</p></section><section class="agent-catalog"><h2>Prepare for a collector meetup</h2><p>Call prepare_swap_event_card with your event rules and explicit wanted/offered names to get a reviewable preparation card and share link. Event details are user supplied; TDS does not verify organizers, register attendance or match trades.</p><a class="button primary" href="/collecting/event-kit">Open the event tool</a></section><section class="agent-catalog"><h2>What your assistant can use</h2><p>These names and descriptions are the exact public tool contract.</p><details><summary><code>labubu_rarity_odds</code></summary><p lang="en">Sourced Labubu / The Monsters secret odds by series format (printed box odds govern).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {},
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>labubu_fake_signals</code></summary><p lang="en">Eight sourced Labubu authenticity checks (teeth, box, QR seal, markings, price, seller).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {},
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>secret_pull_probability</code></summary><p lang="en">Independent-draw secret chance in N boxes at 1:oddsN odds, plus 50%/90% box counts.</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;oddsN&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 2,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;boxes&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;maximum&quot;: 100000
-    }
-  },
-  &quot;required&quot;: [
-    &quot;oddsN&quot;,
-    &quot;boxes&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>define_labubu_term</code></summary><p lang="en">Define a Labubu or blind-box collecting term (e.g. lafufu, secret, case).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;term&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;maxLength&quot;: 120
-    }
-  },
-  &quot;required&quot;: [
-    &quot;term&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>calculate_style_probability</code></summary><p lang="en">Draw odds for regular (regularStyles+secretOddsN), secret (secretOddsN), or printed (probabilityPercent).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;target&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;enum&quot;: [
-        &quot;regular&quot;,
-        &quot;secret&quot;,
-        &quot;printed&quot;
-      ]
-    },
-    &quot;boxes&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;regularStyles&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;maximum&quot;: 1000
-    },
-    &quot;secretOddsN&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 2,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;probabilityPercent&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 100
-    }
-  },
-  &quot;required&quot;: [
-    &quot;target&quot;,
-    &quot;boxes&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>find_collector_tools</code></summary><p lang="en">List TDS collecting tools and guides by task with URLs and MCP callability.</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;task&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;enum&quot;: [
-        &quot;all&quot;,
-        &quot;odds&quot;,
-        &quot;display&quot;,
-        &quot;collection&quot;,
-        &quot;guides&quot;,
-        &quot;budget&quot;,
-        &quot;progress&quot;,
-        &quot;events&quot;
-      ],
-      &quot;default&quot;: &quot;all&quot;
-    },
-    &quot;language&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;enum&quot;: [
-        &quot;en&quot;,
-        &quot;de&quot;,
-        &quot;zh&quot;
-      ],
-      &quot;default&quot;: &quot;en&quot;
-    }
-  },
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>get_collecting_guide</code></summary><p lang="en">Read a sourced brand collecting guide with official links and review date.</p><pre lang="en">{
+}</pre><h2>Example result from the current named catalog</h2><h3>Marked owned (2)</h3><ul><li>Smiski Dali</li><li>Smiski Pearl Earring</li></ul><h3>Not marked owned (4)</h3><ul><li>Smiski The Source</li><li>Smiski Fuzin&amp;Raijin</li><li>Smiski Bacchus</li><li>Smiski Vela’zquez</li></ul><h3>Explicit wishlist (1)</h3><ul><li>Smiski Bacchus</li></ul><p><a href="https://smiski.com/e/products/museumseries/" rel="noopener">Official series source</a> · Source checked: <time datetime="2026-12-06">2026-12-06</time></p><p>This compares the named figures verified in TDS, not every item ever released. Secret figures or variants may be absent. It cannot certify a complete set, ownership, authenticity, stock or value. Repeated name inputs are not duplicate-figure quantities or trade offers.</p><p class="small">Example only. Reading this page does not call a tool, save a collection or count as a completed collection task.</p></section><section class="agent-catalog"><h2>Prepare for a collector meetup</h2><p>Call prepare_swap_event_card with your event rules and explicit wanted/offered names to get a reviewable preparation card and share link. Event details are user supplied; TDS does not verify organizers, register attendance or match trades.</p><a class="button primary" href="/collecting/event-kit">Open the event tool</a></section><section class="agent-catalog"><h2>What your assistant can use</h2><p>These names and descriptions are the exact public tool contract.</p><details><summary><code>get_collecting_guide</code></summary><p lang="en">Read a sourced brand collecting guide with official links and review date.</p><pre lang="en">{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;brand&quot;: {
@@ -152,127 +48,6 @@ claude mcp get tds</pre><p>In Claude Code, open /mcp to check the server and its
   },
   &quot;required&quot;: [
     &quot;brand&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>plan_display_fit</code></summary><p lang="en">Single-layer rectangular shelf grid fit (same unit for all inputs; optional 90-deg rotation).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;width&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;depth&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;height&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;itemWidth&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;itemDepth&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;itemHeight&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;gap&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;rotate&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;,
-      &quot;default&quot;: true
-    }
-  },
-  &quot;required&quot;: [
-    &quot;width&quot;,
-    &quot;depth&quot;,
-    &quot;height&quot;,
-    &quot;itemWidth&quot;,
-    &quot;itemDepth&quot;,
-    &quot;itemHeight&quot;,
-    &quot;gap&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>compare_blind_box_budget</code></summary><p lang="en">Compare capped blind-box draw budget vs confirmed-figure price (stop-on-first-hit).</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;budget&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 1000000
-    },
-    &quot;boxCost&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0.01,
-      &quot;maximum&quot;: 1000000
-    },
-    &quot;fixedCost&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 1000000
-    },
-    &quot;confirmedCost&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 1000000
-    },
-    &quot;probabilityPercent&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 100
-    }
-  },
-  &quot;required&quot;: [
-    &quot;budget&quot;,
-    &quot;boxCost&quot;,
-    &quot;fixedCost&quot;,
-    &quot;confirmedCost&quot;,
-    &quot;probabilityPercent&quot;
-  ],
-  &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>estimate_collection_progress</code></summary><p lang="en">Estimate expected new regular styles, duplicates, and secrets from blind boxes.</p><pre lang="en">{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;regularStyles&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;maximum&quot;: 1000
-    },
-    &quot;ownedStyles&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 1000
-    },
-    &quot;boxes&quot;: {
-      &quot;type&quot;: &quot;integer&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 100000
-    },
-    &quot;secretPercent&quot;: {
-      &quot;type&quot;: &quot;number&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;maximum&quot;: 100
-    }
-  },
-  &quot;required&quot;: [
-    &quot;regularStyles&quot;,
-    &quot;ownedStyles&quot;,
-    &quot;boxes&quot;,
-    &quot;secretPercent&quot;
   ],
   &quot;additionalProperties&quot;: false
 }</pre></details><details><summary><code>search_collection_series</code></summary><p lang="en">Search verified SMISKI and Sonny Angel series/figure names with sources.</p><pre lang="en">{
@@ -351,59 +126,131 @@ claude mcp get tds</pre><p>In Claude Code, open /mcp to check the server and its
     &quot;owned&quot;
   ],
   &quot;additionalProperties&quot;: false
-}</pre></details><details><summary><code>prepare_swap_event_card</code></summary><p lang="en">Build an unverified swap-event template or wanted/offered card (YYYY-MM-DD eventDate).</p><pre lang="en">{
+}</pre></details><details><summary><code>calculate_style_probability</code></summary><p lang="en">Draw odds for regular (regularStyles+secretOddsN), secret (secretOddsN), or printed (probabilityPercent).</p><pre lang="en">{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
-    &quot;kind&quot;: {
+    &quot;target&quot;: {
       &quot;type&quot;: &quot;string&quot;,
       &quot;enum&quot;: [
-        &quot;event&quot;,
-        &quot;card&quot;
+        &quot;regular&quot;,
+        &quot;secret&quot;,
+        &quot;printed&quot;
       ]
     },
-    &quot;eventName&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;maxLength&quot;: 80
+    &quot;boxes&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;maximum&quot;: 100000
     },
-    &quot;eventDate&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;minLength&quot;: 10,
-      &quot;maxLength&quot;: 10
+    &quot;regularStyles&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;maximum&quot;: 1000
     },
-    &quot;exchangeMode&quot;: {
+    &quot;secretOddsN&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 2,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;probabilityPercent&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;maximum&quot;: 100
+    }
+  },
+  &quot;required&quot;: [
+    &quot;target&quot;,
+    &quot;boxes&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre></details><details><summary><code>secret_pull_probability</code></summary><p lang="en">Independent-draw secret chance in N boxes at 1:oddsN odds, plus 50%/90% box counts.</p><pre lang="en">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;oddsN&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 2,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;boxes&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;maximum&quot;: 100000
+    }
+  },
+  &quot;required&quot;: [
+    &quot;oddsN&quot;,
+    &quot;boxes&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre></details><details><summary><code>plan_display_fit</code></summary><p lang="en">Single-layer rectangular shelf grid fit (same unit for all inputs; optional 90-deg rotation).</p><pre lang="en">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;width&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;depth&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;height&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;itemWidth&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;itemDepth&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;itemHeight&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;gap&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;maximum&quot;: 100000
+    },
+    &quot;rotate&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;,
+      &quot;default&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;width&quot;,
+    &quot;depth&quot;,
+    &quot;height&quot;,
+    &quot;itemWidth&quot;,
+    &quot;itemDepth&quot;,
+    &quot;itemHeight&quot;,
+    &quot;gap&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre></details><details><summary><code>find_collector_tools</code></summary><p lang="en">List TDS collecting tools and guides by task with URLs and MCP callability.</p><pre lang="en">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;task&quot;: {
       &quot;type&quot;: &quot;string&quot;,
       &quot;enum&quot;: [
-        &quot;peer&quot;,
-        &quot;store&quot;,
-        &quot;display&quot;
-      ]
-    },
-    &quot;rulesUrl&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;maxLength&quot;: 500
-    },
-    &quot;note&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;maxLength&quot;: 240
-    },
-    &quot;wanted&quot;: {
-      &quot;type&quot;: &quot;array&quot;,
-      &quot;maxItems&quot;: 8,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;,
-        &quot;minLength&quot;: 1,
-        &quot;maxLength&quot;: 120
-      }
-    },
-    &quot;offered&quot;: {
-      &quot;type&quot;: &quot;array&quot;,
-      &quot;maxItems&quot;: 8,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;,
-        &quot;minLength&quot;: 1,
-        &quot;maxLength&quot;: 120
-      }
+        &quot;all&quot;,
+        &quot;odds&quot;,
+        &quot;display&quot;,
+        &quot;collection&quot;,
+        &quot;guides&quot;,
+        &quot;budget&quot;,
+        &quot;progress&quot;,
+        &quot;events&quot;
+      ],
+      &quot;default&quot;: &quot;all&quot;
     },
     &quot;language&quot;: {
       &quot;type&quot;: &quot;string&quot;,
@@ -415,11 +262,17 @@ claude mcp get tds</pre><p>In Claude Code, open /mcp to check the server and its
       &quot;default&quot;: &quot;en&quot;
     }
   },
+  &quot;additionalProperties&quot;: false
+}</pre></details><details><summary><code>define_labubu_term</code></summary><p lang="en">Define a Labubu or blind-box collecting term (e.g. lafufu, secret, case).</p><pre lang="en">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;term&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 120
+    }
+  },
   &quot;required&quot;: [
-    &quot;kind&quot;,
-    &quot;eventName&quot;,
-    &quot;eventDate&quot;,
-    &quot;exchangeMode&quot;
+    &quot;term&quot;
   ],
   &quot;additionalProperties&quot;: false
 }</pre></details></section><section class="agent-limits"><h2>You choose what to send</h2><p>The assistant sends the names you choose to the TDS MCP server to prepare the result. TDS does not save those arguments or include them in its usage telemetry; successful calls may record only a fixed tool name and result category. Your assistant provider has its own data handling. MCP cannot read or update your browser collection, private files, account or membership. Browser tracking and backups remain separate.</p><h2>Public discovery files</h2><ul><li><a href="/collector-assets/tool-capabilities.json">Collector tool catalog · JSON</a></li><li><a href="/collector-assets/brand-guides.json">Brand guides · JSON</a></li><li><a href="/collector-assets/series-catalog.json">Daily series checklists · JSON</a></li><li><a href="/collector-assets/learning-guides.json">Collecting field guide · JSON</a></li><li><a href="/.well-known/mcp.json">MCP discovery · JSON</a></li><li><a href="/mcp/server.json">MCP Registry manifest · JSON</a></li><li><a href="/llms.txt">Site index · text</a></li></ul><h2>Discovery is an entry point</h2><p>Public pages, text mirrors and the MCP catalog help compatible services discover the tools. Search inclusion, a recommendation and permission to call a tool are separate; none is guaranteed by this page.</p></section></main><footer class="wrap collect-footer"><p>Independent of POP MART, Jellycat and Dreams / Sonny Angel. Brand names identify the products discussed. Some existing buying guides contain clearly labeled affiliate links.</p><nav><a href="/">Home</a><a href="/legal/privacy">Privacy</a><a href="/legal/affiliate-disclosure">Affiliate disclosure</a><a href="/collector-assets/text/en/for-agents.txt">Plain text</a><a href="/for-agents">Connect an AI assistant</a><a href="/editorial">How TDS builds its guides</a><a href="/collector-tools">All tools</a><a href="/data/">Data &amp; MCP</a></nav></footer><script src="/js/collector-core.js?v=2026-10-30.3" defer></script><script type="module" src="/collector-assets/collecting.mjs?v=2026-10-30.3.us1"></script><script type="module" src="/collector-assets/workspace.mjs?v=2026-10-30.3"></script></body></html>

@@ -36,16 +36,30 @@ ASIN_BY_QUERY = {query: asin for asin, queries in VERIFIED_QUERIES.items() for q
 
 for product in PRODUCTS.values():
     if product['asin']:
-        key = re.sub(r'[\W_]+', ' ', product['query'].lower()).strip()
-        ASIN_BY_QUERY[key] = product['asin']
+        for raw in (product['query'], product['name']):
+            key = re.sub(r'[\W_]+', ' ', raw.lower()).strip()
+            if key:
+                ASIN_BY_QUERY.setdefault(key, product['asin'])
 
 CATALOG_PATH = os.path.join(ROOT, "data", "product-catalog.json")
 if os.path.exists(CATALOG_PATH):
     with open(CATALOG_PATH, encoding="utf-8") as _fh:
         for product in json.load(_fh).get("products", []):
             if product.get("status") == "verified" and product.get("asin"):
-                key = re.sub(r"[\W_]+", " ", product["query"].lower()).strip()
-                ASIN_BY_QUERY[key] = product["asin"]
+                for raw in (product["query"], product["name"]):
+                    key = re.sub(r"[\W_]+", " ", raw.lower()).strip()
+                    if key:
+                        ASIN_BY_QUERY.setdefault(key, product["asin"])
+
+try:
+    from build_structure import MODEL_ASIN as _STRUCT_MODEL_ASIN
+    for _mname, _masin in _STRUCT_MODEL_ASIN.items():
+        if _masin:
+            _mkey = re.sub(r"[\W_]+", " ", _mname.lower()).strip()
+            if _mkey:
+                ASIN_BY_QUERY.setdefault(_mkey, _masin)
+except Exception:
+    pass
 
 SEARCH = re.compile(
     r'''(?P<quote>["'])https://www[.]amazon[.]de/s[?]k=(?P<term>[^"'&<>\s#]+)&(?:amp;)?tag='''

@@ -18,13 +18,17 @@ class FakeBrowserResolver:
         self.amazon_blocked = False
         self.serp_blocked = False
 
-    def discover_candidates(self, query: str, candidate_hint: str | None = None) -> list[str]:
+    def discover_candidates(self, query: str, candidate_hint: str | None = None, concise_query: str | None = None) -> list[str]:
         out = []
         if candidate_hint:
             out.append(candidate_hint)
         for a in self.search_map.get(query, []):
             if a not in out:
                 out.append(a)
+        if len(out) < 2 and concise_query:
+            for a in self.search_map.get(concise_query, []):
+                if a not in out:
+                    out.append(a)
         return out
 
     def fetch_dp(self, asin: str) -> dict:

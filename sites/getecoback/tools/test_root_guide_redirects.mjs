@@ -90,3 +90,14 @@ test('all 14 gone_pages.txt routes return 410 Gone and never redirect from /guid
     }
   }
 });
+
+test('quarantined /zh/agents/ and /en/agents/ directory roots return 410 on first hop without 301 loop', async () => {
+  const env = createMockEnv();
+  for (const retiredDir of ['/zh/agents/', '/zh/agents', '/en/agents/', '/en/agents', '/agents/', '/agents']) {
+    const res = await worker.fetch(new Request(`https://getecoback.com${retiredDir}`), env, ctx);
+    assert.equal(res.status, 410, retiredDir);
+    assert.equal(res.headers.get('x-robots-tag'), 'noindex', retiredDir);
+  }
+  const keptArchive = await worker.fetch(new Request('https://getecoback.com/en/agents/cbam-supplier-data.html'), env, ctx);
+  assert.equal(keptArchive.status, 200);
+});

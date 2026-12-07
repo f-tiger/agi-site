@@ -153,7 +153,9 @@ async function checkCellarEntry(browser) {
  const modelHash='#modell-meaco-one-20';
  const otherHash='#modell-meaco-one-25';
  const markerQuery='?mcp_entry=keller-pruefpunkt';
- const modelSearch='https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21';
+ const winterItems=JSON.parse(fs.readFileSync(new URL('../data/winter-products-de.json',import.meta.url),'utf8'));
+ const meaco20=winterItems.find(x=>x.id==='meaco-one-20');
+ const modelSearch=meaco20?.asin?`https://www.amazon.de/dp/${meaco20.asin}?tag=getecoback-21`:'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21';
  const otherSearch='https://www.amazon.de/dp/B09477NMMJ?tag=getecoback-21';
  const cases=[];
  for(const mode of ['tagged','untagged','wrong-fragment','extra-query','opted-out','probe','other-model','no-script']){
@@ -494,7 +496,7 @@ async function checkCatalog(browser){
    const card=page.locator('#produkt-'+product.id);assert.equal(await card.count(),1);
    const eligible=expected.some(p=>p.id===product.id),merchant=card.locator('a[href*="amazon.de"]');
    assert.equal(await merchant.count(),eligible?1:0);
-   if(eligible){const url=new URL(await merchant.getAttribute('href'));assert.equal(url.hostname,'www.amazon.de');assert.equal(url.pathname,'/s');assert.equal(url.searchParams.get('k'),product.query);assert.equal(url.searchParams.get('tag'),'getecoback-21');assert.match(await merchant.getAttribute('rel'),/sponsored/);}
+   if(eligible){const url=new URL(await merchant.getAttribute('href'));assert.equal(url.hostname,'www.amazon.de');if(product.asin){assert.equal(url.pathname,'/dp/'+product.asin);}else{assert.equal(url.pathname,'/s');assert.equal(url.searchParams.get('k'),product.query);}assert.equal(url.searchParams.get('tag'),'getecoback-21');assert.match(await merchant.getAttribute('rel'),/sponsored/);}
    assert(await card.locator('a[href="'+product.source+'"]').count());
   }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

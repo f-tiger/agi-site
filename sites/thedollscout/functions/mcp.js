@@ -8,7 +8,7 @@ import {compareBlindBoxBudget,estimateCollectionProgress} from '../collector-ass
    automatic local-collection access, accounts, uploads or paid actions are exposed here.
    Explicitly supplied figure lists are processed statelessly; never persisted in telemetry. */
 
-import {SERVER,PROTOCOL_VERSION,TOOLS,RESOURCES} from '../collector-assets/mcp-contract.mjs';
+import {SERVER,PROTOCOL_VERSION,TOOLS,COMPAT_TOOLS,RESOURCES} from '../collector-assets/mcp-contract.mjs';
 import '../js/collector-core.js';
 import {styleProbability} from '../collector-assets/style-odds-core.mjs';
 import {recordMcpSuccess} from '../lib/collector-measurement.js';
@@ -199,7 +199,7 @@ export async function onRequest(context) {
       return reply({contents:[{uri:resource.uri,mimeType:resource.mimeType,text:JSON.stringify(value)}]});
     }
     if (method === "tools/call") {
-      const tool=TOOLS.find(t=>t.name===params?.name);
+      const tool=TOOLS.find(t=>t.name===params?.name)||COMPAT_TOOLS.find(t=>t.name===params?.name);
       if(!tool)return invalid(-32602,'Unknown tool');
       const args=params?.arguments??{};
       if(!matchesInputSchema(args,tool.inputSchema))return reply({isError:true,content:[{type:'text',text:'Invalid arguments. Use the types, required fields and bounds published by tools/list.'}]});

@@ -367,9 +367,28 @@ def _extract_negative_sibling_tokens(variant: str) -> list[str]:
     return negatives
 
 
+def _clean_model_head(name: str) -> str:
+    """Strip explanatory subtitle tails like ': Einzelkopf oder KE100 KIT?' or '· Artikel 20003120'."""
+    head = re.split(r"\s*[:·]\s*", name or "", maxsplit=1)[0]
+    head = re.sub(r"\s*[–—-]\s*(?:Set\b.*)$", "", head, flags=re.I)
+    return head.strip()
+
+
+def build_concise_model_query(spec: dict) -> str:
+    """Synthesize concise 'brand + core model' fallback query when verbose query yields <2 hits."""
+    brand = (spec.get("brand") or "").strip()
+    head = _clean_model_head(spec.get("name", ""))
+    head = re.sub(r"\[([^\]]+)\]", r" \1 ", head)
+    head = re.sub(r"[°®™!]", " ", head)
+    head = re.sub(r"\s+", " ", head).strip()
+    if brand and not _brand_matches(brand, f" {_norm(head)} "):
+        return f"{brand} {head}".strip()
+    return head
+
+
 def _extract_required_discriminators(spec: dict) -> tuple[list[str], list[str]]:
-    """Build required model/capacity tokens and conflicting sibling tokens for Gate 3."""
-    text_for_req = f"{spec.get('name', '')} {spec.get('query', '')}"
+    """Build required model/capacity tokens from canonical name and conflicting sibling tokens for Gate 3."""
+    clean_name = _clean_model_head(spec.get("name", ""))
     brand_words = set()
     brand = (spec.get("brand") or "").casefold().strip()
     if brand:
@@ -385,50 +404,70 @@ def _extract_required_discriminators(spec: dict) -> tuple[list[str], list[str]]:
         "infrarotheizung", "weiß", "weiss", "schwarz", "black", "mit", "ohne", "oder",
         "für", "fuer", "set", "serie", "artikel", "eu", "adsorptionsentfeuchter",
         "steckdosen", "steckdosenthermostat", "wärmezudecke", "waermezudecke",
+        "comfort", "edition", "line", "signature", "nordic", "purease", "deluxe",
     }
 
     required: list[str] = []
-    # 1. Explicit capacity tokens like 12L, 20L, 25L, 600 W, 6.2 L
-    for cap in re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(l|liter|w|watt|btu|k)\b", text_for_req, flags=re.I):
+    # 1. Explicit capacity tokens from canonical model name (e.g. 12L, 20L, 25L, 600 W)
+    for cap in re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(l|liter|w|watt|btu|k)\b", clean_name, flags=re.I):
         num = cap[0].replace(",", ".")
-        unit = cap[1].lower()[0]  # l, w, b, k
+        unit = cap[1].lower()[0]
         required.append(f"CAP:{num}:{unit}")
 
-    # 2. Alphanumeric model codes & distinctive family tokens from name + query
-    raw_tokens = re.findall(r"[A-Za-z0-9ÄÖÜäöüß]+(?:[-./][A-Za-z0-9]+)*", spec.get("name", "") + " " + spec.get("query", ""))
+    # 2. Alphanumeric model codes & distinctive family tokens from canonical clean_name
+    name_without_brackets = re.sub(r"\[[^\]]*\]", " ", clean_name)
+    raw_tokens = re.findall(r"[A-Za-z0-9ÄÖÜäöüß]+(?:[-./][A-Za-z0-9]+)*", name_without_brackets)
     for tok in raw_tokens:
         low = tok.casefold()
         norm_tok = _norm(tok)
         if not norm_tok or norm_tok in brand_words or norm_tok in generic_words:
             continue
         if re.fullmatch(r"\d+", norm_tok) and len(norm_tok) == 1:
-            # Single-digit series numbers like SC 3, WD 4, S1 -> pair with preceding word if possible
             continue
-        # Skip standalone unit tokens if already captured in CAP
-        if low in ("l", "w", "bk", "de"):
+        if low in ("l", "w", "bk", "de", "p", "v", "s"):
+            continue
+        # Skip sub-measurement ratios like 17/4/20 or 20/5/22 when WD 3 / WD 4 P series already discriminates
+        if re.fullmatch(r"v?-?\d+/\d+/\d+", low):
             continue
         if tok not in required and norm_tok not in {_norm(r) for r in required if not r.startswith("CAP:")}:
             required.append(tok)
 
-    # 3. Pair numbered series like "SC 3", "SC 1", "SC 2", "SC 4", "WD 3", "WD 4 P", "WV 2", "WV 3", "WV 8", "TTK 53 E"
+    # 3. Pair numbered series like "SC 3", "WD 4 P", "WV 2", "TTK 53 E", "HD 75", "WK 3418", "KG 2394", "Dry 4000", "Air 4000", "Core 300S", "Guard S1"
     for series in re.findall(
-        r"\b((?:SC|WD|WV|TTK|LR|WK|KG)\s*\d+(?:\s*[A-Z])?)\b",
-        spec.get("name", "") + " " + spec.get("query", ""),
+        r"\b((?:SC|WD|WV|TTK|LR|WK|KG|HD|BN)\s*\d+(?:\s*[A-Z])?|(?:Dry|Air)\s*\d+[A-Za-z]?|Core\s*\d+[A-Za-z]?|Guard\s*[A-Z]\d+)\b",
+        clean_name,
         flags=re.I,
     ):
         required.append(f"SERIES:{_norm(series)}")
 
-    # Starter Kit / Einzelkopf discriminator
-    q_low = (spec.get("name", "") + " " + spec.get("query", "")).casefold()
+    # 4. Sibling negative guards (strictly prevent Core 300S vs 300S Pro / Core 300, Air 4000 vs 4000i, Anna vs Anna big, etc.)
+    q_low = (clean_name + " " + spec.get("query", "")).casefold()
+    name_low = f" {_norm(clean_name)} "
     negatives = _extract_negative_sibling_tokens(spec.get("variant", ""))
+
     if "starter kit" in q_low or "bridge" in q_low:
-        required.append("starter")
+        if "starter" not in {_norm(r) for r in required}:
+            required.append("starter")
     if "einzelkopf" in q_low and "ohne hub" in q_low:
         negatives.extend(["starter kit", "ke100 kit"])
-    if "arete one" in q_low:
-        negatives.append("meacodry abc")
-    if "arete two" in q_low:
+    if "[+m]" in clean_name.casefold() or "+m" in spec.get("query", "").casefold():
+        required.append("MATTER_OR_PLUS_M")
+    if "arete one" in name_low:
+        negatives.extend(["arete two", "meacodry abc"])
+    if "arete two" in name_low:
         negatives.extend(["arete one", "meacodry abc"])
+    if " core 300s " in name_low and " pro " not in name_low:
+        negatives.extend(["300s pro", "core 200s", "core 400s", "core 600s", "core mini"])
+    if " air 4000 " in name_low and " 4000i " not in name_low:
+        negatives.extend(["air 4000i", "air 2000", "air 6000"])
+    if " dry 4000 " in name_low:
+        negatives.extend(["dry 2000", "dry 1000"])
+    for base_model in ("anna", "sam", "peter", "roger"):
+        if f" {base_model} " in name_low:
+            if " little " not in name_low:
+                negatives.append(f"{base_model} little")
+            if " big " not in name_low:
+                negatives.append(f"{base_model} big")
 
     return required, negatives
 
@@ -447,7 +486,6 @@ def _capacity_matches(num: str, unit: str, haystack: str) -> tuple[bool, str | N
         pat = rf"\b(?:{re.escape(num)}|{re.escape(num_de)})\s*(?:l|liter)\b"
         if not re.search(pat, haystack, flags=re.I):
             return False, f"missing capacity {num}L"
-        # Ensure a conflicting integer liter capacity isn't the headline capacity
         if "." not in num:
             found_caps = {m.group(1) for m in re.finditer(r"\b(\d{1,2})\s*(?:l|liter)\b", haystack, flags=re.I)}
             siblings = {"8", "10", "12", "16", "18", "20", "25", "30"} - {num}
@@ -475,7 +513,6 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
         "gate5_storage_veto": False,
     }
 
-    # Gate 5 first on query/spec itself AND later on fetched title
     spec_blob = " ".join(str(spec.get(k, "")) for k in ("id", "name", "brand", "variant", "query"))
     if storage_veto.is_storage(spec_blob, veto_patterns):
         return False, "gate5_storage_veto_on_spec", gates
@@ -483,7 +520,6 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
     if not gates["gate1_non_sponsored"]:
         return False, "gate1_sponsored_result", gates
 
-    # Gate 2: HTTP 200 + real #productTitle + not bot/CAPTCHA + not dead/unavailable
     status = page_info.get("status", 0)
     title = (page_info.get("title") or "").strip()
     details = (page_info.get("details") or "").strip()
@@ -494,12 +530,10 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
         return False, "gate2_bot_title", gates
     gates["gate2_live_dp_200"] = True
 
-    # Gate 5 on fetched title & details
     if storage_veto.is_storage(f"{title} {details}", veto_patterns):
         return False, "gate5_storage_veto_on_listing", gates
     gates["gate5_storage_veto"] = True
 
-    # Gate 4: Negative accessory filter (unless the spec itself is an accessory)
     spec_low = spec_blob.casefold()
     target_is_accessory = any(term in spec_low for term in ACCESSORY_NEGATIVE_TERMS)
     title_low = title.casefold()
@@ -509,29 +543,24 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
             return False, f"gate4_accessory_rejected({hit_acc})", gates
     gates["gate4_not_accessory"] = True
 
-    # Gate 3: Brand + exact variant/capacity/model discriminator
     combined = f"{title} {details}"
     combined_norm = f" {_norm(combined)} "
+    title_norm = f" {_norm(title)} "
     combined_compact = re.sub(r"[\W_]+", "", combined.casefold())
 
-    brand = spec.get("brand") or (spec.get("name", "").split()[0] if spec.get("name") else "")
+    brand = spec.get("brand") or (_clean_model_head(spec.get("name", "")).split()[0] if spec.get("name") else "")
     if not _brand_matches(brand, combined_norm):
         return False, f"gate3_brand_mismatch({brand})", gates
 
     required, negatives = _extract_required_discriminators(spec)
-    # Check negative sibling clauses ("nicht Core 300S Pro", "MeacoDry ABC", etc.)
-    req_norms = {_norm(r) for r in required if not r.startswith(("CAP:", "SERIES:"))}
+    req_norms = {_norm(r) for r in required if not r.startswith(("CAP:", "SERIES:", "MATTER_"))}
+    # Check negative sibling conflicts against product title first (details often say "Auch erhältlich als Roger big")
     for neg in negatives:
         neg_norm = _norm(neg)
-        if not neg_norm:
+        if not neg_norm or neg_norm in req_norms:
             continue
-        # Only reject if neg_norm is more specific or distinct from our required model name
-        if neg_norm in req_norms:
-            continue
-        if f" {neg_norm} " in combined_norm:
-            # Make sure neg_norm is not just a prefix of an exact required token present in title
-            # e.g., "nicht Core 300" when title has "Core 300S"
-            stripped_check = combined_norm
+        if f" {neg_norm} " in title_norm:
+            stripped_check = title_norm
             for rn in sorted(req_norms, key=len, reverse=True):
                 if neg_norm in rn and rn != neg_norm:
                     stripped_check = stripped_check.replace(f" {rn} ", " ")
@@ -539,7 +568,10 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
                 return False, f"gate3_negative_variant_conflict({neg})", gates
 
     for req in required:
-        if req.startswith("CAP:"):
+        if req == "MATTER_OR_PLUS_M":
+            if "+m" not in title.casefold() and "matter" not in combined.casefold():
+                return False, "gate3_missing_matter_plus_m", gates
+        elif req.startswith("CAP:"):
             _, num, unit = req.split(":")
             ok, why = _capacity_matches(num, unit, combined)
             if not ok:
@@ -547,27 +579,22 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
         elif req.startswith("SERIES:"):
             series_norm = req.split(":", 1)[1]
             series_compact = series_norm.replace(" ", "")
-            # Ensure exact series number match (e.g. "sc 3" != "sc 2", "wd 4 p" != "wd 3")
             if f" {series_norm} " not in combined_norm and series_compact not in combined_compact:
                 return False, f"gate3_series_mismatch({series_norm})", gates
-            # Check conflicting series numbers for same prefix
             parts = series_norm.split()
-            if len(parts) >= 2 and parts[1].isdigit():
-                prefix, num = parts[0], parts[1]
-                other_nums = {
+            if len(parts) >= 2 and re.fullmatch(r"\d+[a-z]?", parts[1]):
+                prefix, code = parts[0], parts[1]
+                title_codes = {
                     m.group(1)
-                    for m in re.finditer(rf"\b{re.escape(prefix)}\s*(\d+)\b", combined_norm)
+                    for m in re.finditer(rf"\b{re.escape(prefix)}\s*(\d+[a-z]?)\b", title_norm)
                 }
-                if num not in other_nums and other_nums:
-                    return False, f"gate3_conflicting_series({prefix} {sorted(other_nums)})", gates
+                if title_codes and code not in title_codes:
+                    return False, f"gate3_conflicting_series({prefix} {sorted(title_codes)})", gates
         else:
             rn = _norm(req)
             rc = re.sub(r"[\W_]+", "", req.casefold())
             if not rn:
                 continue
-            # Long numeric OEM article numbers (e.g. 1.513-650.0 -> 15136500, 7733701943, 20003120)
-            # are optional in Amazon titles IF the rest of the exact model name matches AND no
-            # conflicting article number appears in details; short/alphanumeric model codes MUST match.
             is_pure_long_article_num = rc.isdigit() and len(rc) >= 7
             matched = (f" {rn} " in combined_norm) or (len(rc) >= 4 and rc in combined_compact)
             if not matched and not is_pure_long_article_num:
@@ -578,53 +605,56 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
 
 
 # ---------------------------------------------------------------------------
-# Provider Tier B: Playwright Real Chromium (de-DE) + Bing/DDG SERP Fallback
+# Provider Tier B: Persistent Node Playwright Real Google Chrome (de-DE) + SERP
 # ---------------------------------------------------------------------------
 
 class BrowserResolver:
-    def __init__(self, use_circuit_breaker: bool = True, timeout_ms: int = 8000):
+    def __init__(self, use_circuit_breaker: bool = True, timeout_ms: int = 20000):
         self.use_circuit_breaker = use_circuit_breaker
         self.timeout_ms = timeout_ms
-        self._pw = None
-        self._browser = None
-        self._context = None
-        self._page = None
+        self._proc = None
         self._dp_cache: dict[str, dict] = {}
+        self._search_cache: dict[str, list[str]] = {}
         self.amazon_consecutive_blocks = 0
         self.serp_consecutive_empty = 0
         self.amazon_blocked = False
         self.serp_blocked = False
 
     def __enter__(self):
-        from playwright.sync_api import sync_playwright
-        self._pw = sync_playwright().start()
-        chrome_path = "/usr/bin/google-chrome"
-        launch_kwargs = {
-            "headless": True,
-            "args": ["--no-sandbox", "--disable-blink-features=AutomationControlled", "--lang=de-DE"],
-        }
-        if os.path.exists(chrome_path):
-            launch_kwargs["executable_path"] = chrome_path
-        self._browser = self._pw.chromium.launch(**launch_kwargs)
-        self._context = self._browser.new_context(
-            locale="de-DE",
-            timezone_id="Europe/Berlin",
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            ),
-            extra_http_headers={"Accept-Language": "de-DE,de;q=0.9"},
+        import subprocess
+        worker_script = Path(__file__).resolve().parent / "sync_asins_browser.mjs"
+        self._proc = subprocess.Popen(
+            ["node", str(worker_script)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=sys.stderr,
+            text=True,
+            bufsize=1,
         )
-        self._page = self._context.new_page()
         return self
 
     def __exit__(self, exc_type, exc, tb):
-        if self._context:
-            self._context.close()
-        if self._browser:
-            self._browser.close()
-        if self._pw:
-            self._pw.stop()
+        if self._proc is not None:
+            try:
+                if self._proc.stdin:
+                    self._proc.stdin.write(json.dumps({"cmd": "quit"}) + "\n")
+                    self._proc.stdin.flush()
+                self._proc.wait(timeout=5)
+            except Exception:
+                self._proc.kill()
+            finally:
+                self._proc = None
+
+    def _rpc(self, payload: dict) -> dict:
+        if self._proc is None or self._proc.stdin is None or self._proc.stdout is None:
+            return {}
+        try:
+            self._proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            self._proc.stdin.flush()
+            line = self._proc.stdout.readline()
+            return json.loads(line) if line else {}
+        except Exception as exc:
+            return {"error": str(exc)[:120]}
 
     def fetch_dp(self, asin: str) -> dict:
         if asin in self._dp_cache:
@@ -637,97 +667,89 @@ class BrowserResolver:
                 "details": "",
                 "is_bot": True,
                 "unavailable": False,
+                "sponsored": False,
                 "source": "chromium_circuit_breaker_503",
             }
             self._dp_cache[asin] = info
             return info
-        url = f"https://www.amazon.de/dp/{asin}"
-        try:
-            resp = self._page.goto(url, wait_until="domcontentloaded", timeout=self.timeout_ms)
-            status = resp.status if resp else 0
-            html = self._page.content()
-            parsed = parse_dp_html(status, html)
-            parsed["asin"] = asin
-            parsed["source"] = "chromium_dp"
-        except Exception as exc:
+        import time
+        time.sleep(1.1)
+        parsed = self._rpc({"cmd": "fetch_dp", "asin": asin})
+        if not parsed or "status" not in parsed:
             parsed = {
                 "asin": asin,
                 "status": 0,
                 "title": "",
-                "details": str(exc)[:120],
-                "is_bot": True,
+                "details": parsed.get("error", ""),
+                "is_bot": False,
                 "unavailable": False,
+                "sponsored": False,
                 "source": "chromium_dp_error",
             }
-        if parsed["is_bot"]:
+        if parsed.get("is_bot"):
             self.amazon_consecutive_blocks += 1
-            if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 4:
+            if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 5:
                 self.amazon_blocked = True
-        else:
+        elif parsed.get("status") == 200:
             self.amazon_consecutive_blocks = 0
         self._dp_cache[asin] = parsed
         return parsed
 
-    def discover_candidates(self, query: str, candidate_hint: str | None = None) -> list[str]:
+    def _amz_search_once(self, query: str) -> list[str]:
+        if query in self._search_cache:
+            return self._search_cache[query]
+        if self.use_circuit_breaker and self.amazon_blocked:
+            return []
+        import time
+        time.sleep(1.1)
+        res = self._rpc({"cmd": "search_amz", "query": query})
+        if res.get("is_bot"):
+            self.amazon_consecutive_blocks += 1
+            if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 5:
+                self.amazon_blocked = True
+            self._search_cache[query] = []
+            return []
+        asins = [a for a in (res.get("asins") or []) if ASIN_RE.fullmatch(a)]
+        if asins:
+            self.amazon_consecutive_blocks = 0
+        self._search_cache[query] = asins[:6]
+        return self._search_cache[query]
+
+    def discover_candidates(self, query: str, candidate_hint: str | None = None, concise_query: str | None = None) -> list[str]:
         candidates: list[str] = []
         if candidate_hint and ASIN_RE.fullmatch(candidate_hint):
             candidates.append(candidate_hint)
 
-        # 1. Amazon.de organic search (stripping sponsored ads)
-        if not (self.use_circuit_breaker and self.amazon_blocked):
-            s_url = "https://www.amazon.de/s?" + urllib.parse.urlencode({"k": query})
-            try:
-                resp = self._page.goto(s_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
-                status = resp.status if resp else 0
-                html = self._page.content()
-                if status in (429, 503) or any(m in html.casefold() for m in BOT_MARKERS):
-                    self.amazon_consecutive_blocks += 1
-                    if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 4:
-                        self.amazon_blocked = True
-                else:
-                    for asin in extract_organic_asins_from_search_html(html):
-                        if asin not in candidates:
-                            candidates.append(asin)
-                    if not candidates:
-                        self.amazon_consecutive_blocks += 1
-                        if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 4:
-                            self.amazon_blocked = True
-                    else:
-                        self.amazon_consecutive_blocks = 0
-            except Exception:
-                self.amazon_consecutive_blocks += 1
-                if self.use_circuit_breaker and self.amazon_consecutive_blocks >= 4:
-                    self.amazon_blocked = True
+        # Tier 1: Full query on Amazon.de organic search (EU cookies accepted, sponsored stripped)
+        for asin in self._amz_search_once(query):
+            if asin not in candidates:
+                candidates.append(asin)
 
-        # 2. Bing & DuckDuckGo SERP fallback (site:amazon.de/dp <query>)
+        # Tier 2a: Concise "brand + core model" fallback on Amazon.de when verbose query yields < 2 hits
+        if len(candidates) < 2 and concise_query and concise_query.casefold() != query.casefold():
+            for asin in self._amz_search_once(concise_query):
+                if asin not in candidates:
+                    candidates.append(asin)
+
+        # Tier 2b: Bing de-DE (&u=a1<base64> + direct /dp/) & DuckDuckGo HTML SERP fallback
         if len(candidates) < 2 and not (self.use_circuit_breaker and self.serp_blocked):
+            import time
+            time.sleep(0.8)
+            serp_q = concise_query or query
+            res = self._rpc({"cmd": "search_serp", "query": serp_q})
             found_serp = 0
-            serp_urls = [
-                "https://www.bing.com/search?" + urllib.parse.urlencode({"q": f'site:amazon.de/dp {query}'}),
-                "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": f'site:amazon.de/dp {query}'}),
-            ]
-            for s_url in serp_urls:
-                try:
-                    resp = self._page.goto(s_url, wait_until="domcontentloaded", timeout=5000)
-                    if resp and resp.status == 200:
-                        text = urllib.parse.unquote(self._page.content())
-                        for m in INLINE_ASIN_RE.finditer(text):
-                            asin = m.group(1)
-                            if asin not in candidates:
-                                candidates.append(asin)
-                                found_serp += 1
-                    if found_serp:
-                        break
-                except Exception:
-                    continue
+            for asin in (res.get("asins") or []):
+                if ASIN_RE.fullmatch(asin) and asin not in candidates:
+                    candidates.append(asin)
+                    found_serp += 1
             if found_serp == 0:
                 self.serp_consecutive_empty += 1
-                if self.use_circuit_breaker and self.serp_consecutive_empty >= 3:
+                if self.use_circuit_breaker and self.serp_consecutive_empty >= 15:
                     self.serp_blocked = True
             else:
                 self.serp_consecutive_empty = 0
 
-        return candidates[:5]
+        return candidates[:6]
 
 
 # ---------------------------------------------------------------------------
@@ -882,25 +904,46 @@ def sync_all(
                         return asin, "resolved_paapi5", {"title": cand["title"], "gates": gates}
 
             if browser_resolver:
-                cands = browser_resolver.discover_candidates(spec["query"], candidate_hint=candidate_hint)
+                concise_q = build_concise_model_query(spec)
+                cands = browser_resolver.discover_candidates(
+                    spec["query"],
+                    candidate_hint=candidate_hint,
+                    concise_query=concise_q,
+                )
                 last_reason = "no_organic_candidates_discovered"
                 last_meta: dict = {
+                    "concise_query": concise_q,
                     "amazon_blocked": getattr(browser_resolver, "amazon_blocked", False),
                     "serp_blocked": getattr(browser_resolver, "serp_blocked", False),
                 }
                 for asin in cands:
+                    if source_name == "product-catalog.json" and asin in catalog_assigned_asins:
+                        last_reason = f"{asin}:already_assigned_to_sibling_catalog_model"
+                        continue
                     dp_info = browser_resolver.fetch_dp(asin)
                     ok, reason, gates = verify_candidate(spec, dp_info, veto)
                     last_reason = f"{asin}:{reason}"
-                    last_meta = {"candidate": asin, "title": dp_info.get("title", ""), "status": dp_info.get("status"), "gates": gates}
+                    last_meta = {
+                        "candidate": asin,
+                        "concise_query": concise_q,
+                        "title": dp_info.get("title", ""),
+                        "status": dp_info.get("status"),
+                        "gates": gates,
+                    }
                     if ok:
                         stats["resolved_new"] += 1
+                        print(f"[sync_asins] + RESOLVED [{source_name}] {spec.get('name')} -> {asin} ({dp_info.get('title', '')[:72]})", file=sys.stderr)
                         return asin, "resolved_browser_5gate", last_meta
                 stats["kept_search_fallback"] += 1
+                print(f"[sync_asins] - FALLBACK [{source_name}] {spec.get('name')} ({last_reason})", file=sys.stderr)
                 return None, last_reason, last_meta
 
             stats["kept_search_fallback"] += 1
             return None, "no_live_provider_enabled", {}
+
+        catalog_assigned_asins: set[str] = {
+            p["asin"] for p in catalog_data.get("products", []) if p.get("asin")
+        }
 
         # 1. Process data/winter-products-de.json
         for item in winter_items:
@@ -940,6 +983,8 @@ def sync_all(
         # 2. Process data/product-catalog.json
         for prod in catalog_data.get("products", []):
             new_asin, outcome, meta = resolve_one("product-catalog.json", prod, prod.get("asin"))
+            if new_asin:
+                catalog_assigned_asins.add(new_asin)
             if new_asin != prod.get("asin"):
                 prod["asin"] = new_asin
                 prod["asin_checked_at"] = today_iso if new_asin else None
@@ -1047,15 +1092,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--browser", action="store_true", help="Enable Tier B Playwright Chromium + SERP resolution")
+    parser.add_argument("--no-browser", action="store_true", help="Disable Tier B Playwright even when --apply or --refresh is passed")
     parser.add_argument("--refresh", action="store_true", help="Re-verify existing ASINs and revert 404/dead ones to null")
     parser.add_argument("--apply", action="store_true", help="Atomically write updates and audit report to disk")
     parser.add_argument("--no-circuit-breaker", action="store_true", help="Probe every target even under datacenter 503 blocks")
     parser.add_argument("--list-missing", action="store_true", help="Print prioritized missing-ASIN lookup table")
     args = parser.parse_args()
 
+    use_browser = (not args.no_browser) and (args.browser or args.apply or args.refresh)
     report = sync_all(
         root=args.root,
-        use_browser=args.browser,
+        use_browser=use_browser,
         refresh=args.refresh,
         apply_changes=args.apply,
         use_circuit_breaker=not args.no_circuit_breaker,

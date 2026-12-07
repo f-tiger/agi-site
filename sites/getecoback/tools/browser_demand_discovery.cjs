@@ -73,8 +73,11 @@ async function checkExactDelonghiPurchase(page,base){
  const boschFilter=boschCard.locator('section[aria-labelledby="bosch-dry-4000-aktivkohlefilter"]');
  const boschFacts=await boschFilter.innerText();
  for(const phrase of ['Staubfilter im Lufteintrittsgitter integriert','7733703602','2er-Pack','verschiebe den Kauf']) assert(boschFacts.includes(phrase),phrase);
+ const winterData=JSON.parse(require('node:fs').readFileSync(path.join(__dirname,'../data/winter-products-de.json'),'utf8'));
+ const boschItem=winterData.find(x=>x.id==='bosch-d4000-eu');
+ const expectedBoschHref=boschItem&&boschItem.asin?`https://www.amazon.de/dp/${boschItem.asin}?tag=getecoback-21`:'https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21';
  const boschMerchant=boschCard.locator('[data-catalog-commerce] a[rel~="sponsored"]');
- assert.equal(await boschMerchant.getAttribute('href'),'https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21');
+ assert.equal(await boschMerchant.getAttribute('href'),expectedBoschHref);
  assert(await boschFilterHeading.evaluate((heading, shop)=>Boolean(heading.compareDocumentPosition(shop)&Node.DOCUMENT_POSITION_FOLLOWING),await boschMerchant.elementHandle()));
  assert.equal(await boschFilter.locator('a[rel~="sponsored"]').count(),0);
  await page.goto(base+'/guide/smarte-heizkoerperthermostate-lohnen-sich.html?__ci=1#tado-x-vaillant-305-adapter');
@@ -105,7 +108,9 @@ async function checkExactDelonghiPurchase(page,base){
  assert.equal(await areteCompare.locator('table tbody tr').count(),2);
  const areteStores=page.locator('a[href^="https://www.amazon.de/"]');
  assert.equal(await areteStores.count(),1);
- assert.equal(await areteStores.first().getAttribute('href'),'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21');
+ const meaco20Item=winterData.find(x=>x.id==='meaco-one-20');
+ const expectedAreteHref=meaco20Item&&meaco20Item.asin?`https://www.amazon.de/dp/${meaco20Item.asin}?tag=getecoback-21`:'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21';
+ assert.equal(await areteStores.first().getAttribute('href'),expectedAreteHref);
  assert(await areteCompare.locator('a[href="https://eu.meaco.com/products/meacodry-arete-two-20l-luftentfeuchter-luftreiniger"]').last().isVisible());
  assert.equal(await page.locator('#eb-toppick,#eb-sticky,#eb-usmarket,#eb-pu').count(),0);
  return outcomes.length*5+42;

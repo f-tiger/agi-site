@@ -346,10 +346,14 @@ class CatalogTest(unittest.TestCase):
             self.assertNotIn('amazon.',surface)
         self.assertNotIn('Ich möchte neue Sets vergleichen',readable)
         bosch_card=html.split('id="produkt-bosch-glassvac-set"',1)[1].split('</section>',1)[0]
-        for term in ('06008B7000 (EAN 3165140920148)', '06008B7200 (EAN 3165140976374)',
-                     'www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&amp;tag=getecoback-21'):
+        bosch_prod=next(p for p in C.load()['products'] if p['id']=='bosch-glassvac-set')
+        for term in ('06008B7000 (EAN 3165140920148)', '06008B7200 (EAN 3165140976374)'):
             self.assertIn(term,bosch_card)
-        self.assertNotIn('amazon.de/dp/',bosch_card)
+        if bosch_prod.get('asin'):
+            self.assertIn(f"www.amazon.de/dp/{bosch_prod['asin']}?tag=getecoback-21",bosch_card)
+        else:
+            self.assertIn('www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&amp;tag=getecoback-21',bosch_card)
+            self.assertNotIn('amazon.de/dp/',bosch_card)
 
     def test_freshness_boundaries_keep_facts_but_withdraw_merchant_action(self):
         data=fixture(); p=data['products'][0]

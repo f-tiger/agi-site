@@ -2056,6 +2056,26 @@ export default {
       changed = true;
     }
 
+    if (
+      url.pathname === "/zh/agents" ||
+      url.pathname === "/zh/agents/" ||
+      url.pathname === "/en/agents" ||
+      url.pathname === "/en/agents/" ||
+      url.pathname === "/agents" ||
+      url.pathname === "/agents/" ||
+      url.pathname === "/zh/agents.html" ||
+      url.pathname === "/en/agents.html" ||
+      url.pathname === "/agents.html"
+    ) {
+      return new Response("Gone", {
+        status: 410,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "x-robots-tag": "noindex",
+        },
+      });
+    }
+
     const path = url.pathname;
     if (DIR_INDEXES.has(path + "/")) {
       url.pathname = path + "/";

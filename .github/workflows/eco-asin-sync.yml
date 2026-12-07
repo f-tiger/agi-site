@@ -14,17 +14,20 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Guard — operate on main tip
         run: |
           git fetch origin main -q && git reset --hard origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install Playwright Chromium for Tier B fallback
         run: |
-          python3 -m pip install --quiet playwright
-          python3 -m playwright install chromium
+          npm ci --prefix tools/revenue-studio --ignore-scripts
+          npx --prefix tools/revenue-studio playwright install --with-deps chromium
       - name: Run 5-gate ASIN sync & --refresh self-healing check
         working-directory: sites/getecoback
         env:
@@ -33,10 +36,18 @@ jobs:
         run: |
           python3 tools/test_sync_asins.py
           python3 tools/sync_asins.py --browser --refresh --apply
-          python3 tools/winter_products.py
           python3 tools/build_product_catalog.py
+          python3 tools/build_structure.py
+          python3 tools/build_language_nav.py
           python3 tools/build_asin_links.py
+          python3 tools/link_product_catalog.py
+          python3 tools/build_home_order.py
+          python3 tools/build_home_order.py --check
+          python3 tools/check_products.py
           python3 tools/check_storage_veto.py
+          python3 tools/check_gone.py
+          python3 ../../tools/fleet-analytics/coverage.py --site eco --write
+          python3 ../../tools/fleet-analytics/coverage.py --site eco
       - name: Commit verified ASIN updates if any changed
         run: |
           if git diff --quiet sites/getecoback/data/winter-products-de.json sites/getecoback/data/product-catalog.json sites/getecoback/tools/build_structure.py; then

@@ -13,6 +13,12 @@ export const RETIRED_PREFIXES = Object.freeze([
   '/love-doll', '/torso', '/deals', '/coupons', '/cart', '/checkout', '/my-account',
 ]);
 
+const RETIRED_EXACT_HTML = Object.freeze([
+  '/ai-audio-to-text.html',
+  '/ai-portrait-background-remover.html',
+  '/ai-text-summarizer.html',
+]);
+
 export function isRetiredPath(pathname) {
   let p = String(pathname || '');
   try {
@@ -25,6 +31,7 @@ export function isRetiredPath(pathname) {
     /* Match the decodable portion without ever serving archived content. */
   }
   p = p.toLowerCase().replace(/\/{2,}/g, '/').replace(/^\/(?:en|de|zh|th)(?=\/)/, '');
+  if (RETIRED_EXACT_HTML.includes(p)) return true;
   return RETIRED_PREFIXES.some(
     prefix => p === prefix || p.startsWith(prefix + '/') || p === prefix + '.html' || p === prefix + '.htm'
   );

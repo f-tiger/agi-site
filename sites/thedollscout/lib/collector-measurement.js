@@ -1,7 +1,7 @@
-import {TOOLS} from '../collector-assets/mcp-contract.mjs';
+import {TOOLS, COMPAT_TOOLS} from '../collector-assets/mcp-contract.mjs';
 
 // These labels are fixed public capabilities, never caller-supplied dimensions.
-export const MCP_TOOLS = new Set(TOOLS.map(tool => tool.name));
+export const MCP_TOOLS = new Set([...TOOLS, ...COMPAT_TOOLS].map(tool => tool.name));
 export const MCP_TOOL_RELEASES = Object.freeze({search_collection_series:'2026-10-31',prepare_collection_checklist:'2026-10-31',prepare_swap_event_card:'2026-10-31'});
 // Compatibility marker for the original 2.5 collection tools; individual releases govern coverage.
 export const MCP_TOOL_FIRST_FULL_DAY = '2026-11-01';
