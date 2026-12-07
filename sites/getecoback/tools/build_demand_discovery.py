@@ -40,6 +40,12 @@ def build():
    hub='<section class="eco-demand-hub" aria-labelledby="eco-demand-title"><h2 id="eco-demand-title">Was möchtest du lösen?</h2><p>Starte mit deiner Aufgabe. Die Hilfen sind kostenlos und ohne Konto nutzbar.</p>'+''.join(f'<a data-eco-task href="{escape(x["url"])}">{escape(x["label"])}</a>' for x in chosen)+'</section>'
    clean=re.sub(r'(</h1>)',lambda m:m[1]+'<!--EB_DEMAND_HUB-->'+hub+'<!--/EB_DEMAND_HUB-->',clean,count=1)
   if clean!=text:path.write_text(clean)
+ public_paths={p for p,_,_,_ in pages}
+ for p in SITE.rglob('*.html'):
+  if p in public_paths:continue
+  text=p.read_text()
+  clean=ASSETS.sub('',re.sub(r'<script id="eco-chrome-copy".*?</script>','',BLOCK.sub('',text),flags=re.S))
+  if clean!=text:p.write_text(clean)
  search_index()
  print(json.dumps({'public_pages':len(pages),'locales':len(TASKS),'version':version,'raw_query_collection':False}))
  return len(pages)

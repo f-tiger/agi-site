@@ -326,7 +326,7 @@ CHROME_STYLE = ("<style id=\"eb-chrome\">"
               # first screen (920–1000 px of 844). Links become one scrollable row,
               # the trust strip one scrollable line; nothing is hidden.
               "@media(max-width:560px){.eb-nav-in{padding:7px 14px;gap:4px 10px}"
-              ".eb-links{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;padding:2px 0}"
+              ".eb-links{order:3;flex:1 1 100%;min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;padding:2px 0}"
               ".eb-links::-webkit-scrollbar{display:none}.eb-links a{white-space:nowrap;flex:none}"
               ".eb-links a.eb-nav-tools{padding:3px 10px}"
               ".eb-crumb{padding:8px 14px 0}"
