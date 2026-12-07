@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06T10:49:31.170Z",
+  "asOf": "2026-12-07T12:01:43.599Z",
   "ok": true,
   "checks": [
     {
@@ -15,11 +15,11 @@
       "ok": true
     },
     {
-      "name": "permit.agiscorecard.com",
+      "name": "reconcile.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "incentives.agiscorecard.com",
+      "name": "evidence.agiscorecard.com",
       "ok": true
     },
     {
@@ -27,11 +27,7 @@
       "ok": true
     },
     {
-      "name": "proof.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "reconcile.agiscorecard.com",
+      "name": "permit.agiscorecard.com",
       "ok": true
     },
     {
@@ -43,11 +39,11 @@
       "ok": true
     },
     {
-      "name": "evidence.agiscorecard.com",
+      "name": "protocol.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "protocol.agiscorecard.com",
+      "name": "incentives.agiscorecard.com",
       "ok": true
     },
     {
@@ -56,6 +52,10 @@
     },
     {
       "name": "web3.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-06T10:49:31.687Z",
+      "retrievedAt": "2026-12-07T12:01:43.908Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 44825.17,
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "price": 47584.708054099996,
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1409.37,
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "price": 1478.9254774,
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.999759168,
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
-          "deviationBps": -2.4083200000002414
+          "price": 0.9998346904000001,
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
+          "deviationBps": -1.65309599999941
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99895,
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
-          "deviationBps": -10.499999999999954
+          "price": 0.99935,
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
+          "deviationBps": -6.500000000000394
         }
       ],
       "source": {
@@ -110,25 +110,34 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-06T09:54:55.232Z",
+      "retrievedAt": "2026-12-07T12:01:43.961Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-06T09:54:55.187Z"
+          "checkedAt": "2026-12-07T12:01:43.758Z"
         },
         {
           "id": "x402",
           "status": "unavailable",
-          "checkedAt": "2026-12-06T09:54:55.227Z"
+          "checkedAt": "2026-12-07T12:01:43.774Z"
         },
         {
           "id": "ezkl",
-          "status": "unavailable",
-          "checkedAt": "2026-12-06T09:54:55.232Z"
+          "status": "ok",
+          "checkedAt": "2026-12-07T12:01:43.758Z"
         }
       ],
       "items": [
+        {
+          "title": "A security warning about the BN254 curve",
+          "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+          "publishedAt": "2026-12-06T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        },
         {
           "title": "Glamsterdam Hoodi Testnet Reschedule",
           "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
@@ -164,148 +173,139 @@
           "sourceId": "ethereum",
           "kind": "rss",
           "task": "protocol-change"
-        },
-        {
-          "title": "EIP-8037/EIP-8038 Glamsterdam",
-          "url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
-          "publishedAt": "2026-11-06T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
         }
       ]
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-06T10:49:31.936Z",
+      "retrievedAt": "2026-12-07T12:01:44.160Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": -0.6758508806404273,
-            "from": "2026-12-05T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 5.804839513334792,
+            "from": "2026-12-06T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -23.62352415893032,
-            "from": "2026-11-29T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": -19.807665992205557,
+            "from": "2026-11-30T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": 0.08997560572294727,
-            "from": "2026-12-05T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 5.292641706360013,
+            "from": "2026-12-06T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -13.270991424853861,
-            "from": "2026-11-29T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": -10.619981782603405,
+            "from": "2026-11-30T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": 0.030093687700438743,
-            "from": "2026-12-05T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 0.019000625503506896,
+            "from": "2026-12-06T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -0.0018722904863377465,
-            "from": "2026-11-29T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 0.025185616104561603,
+            "from": "2026-11-30T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": 0.0068317641279902475,
-            "from": "2026-12-05T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 0.01570077343353571,
+            "from": "2026-12-06T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -0.04228788193602062,
-            "from": "2026-11-29T09:00:00.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 0.022922922965440407,
+            "from": "2026-11-30T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:21.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": 2.637793532195354,
-            "from": "2026-12-05T09:00:00.000Z",
-            "to": "2026-12-06T10:49:21.000Z"
+            "percent": 3.0905965888968323,
+            "from": "2026-12-06T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -14.777763191124915,
-            "from": "2026-11-29T09:00:30.000Z",
-            "to": "2026-12-06T10:49:21.000Z"
+            "percent": -14.339515551036897,
+            "from": "2026-11-30T12:00:00.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": -0.9607894439208176,
-            "from": "2026-12-05T09:02:23.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": 2.5656737044727818,
+            "from": "2026-12-06T12:00:02.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -18.909226070363026,
-            "from": "2026-11-29T09:00:30.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": -15.086563921409013,
+            "from": "2026-11-30T11:59:42.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:22.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": -2.1634680997905,
-            "from": "2026-12-05T08:59:54.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": -0.9594211160059762,
+            "from": "2026-12-06T12:00:02.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -19.513026399291267,
-            "from": "2026-11-29T09:00:30.000Z",
-            "to": "2026-12-06T10:49:22.000Z"
+            "percent": -21.20308344926547,
+            "from": "2026-11-30T11:59:42.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-06T10:49:21.000Z",
+          "sourceUpdatedAt": "2026-12-07T12:01:40.000Z",
           "day": {
-            "percent": -0.43153810150186045,
-            "from": "2026-12-05T09:00:10.000Z",
-            "to": "2026-12-06T10:49:21.000Z"
+            "percent": 2.5576840044136295,
+            "from": "2026-12-06T12:00:02.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           },
           "week": {
-            "percent": -16.32482343867675,
-            "from": "2026-11-29T08:58:23.000Z",
-            "to": "2026-12-06T10:49:21.000Z"
+            "percent": -17.453079576437037,
+            "from": "2026-11-30T11:59:42.000Z",
+            "to": "2026-12-07T12:01:40.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-06T10:49:31.000Z",
+    "asOf": "2026-12-07T12:01:44.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -314,7 +314,15 @@
     "groups": [],
     "measurement": "Self-reported submissions, not independent buyers."
   },
-  "changes": [],
+  "changes": [
+    {
+      "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+      "title": "A security warning about the BN254 curve",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    }
+  ],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
