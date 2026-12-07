@@ -3,7 +3,7 @@ import {summarizeShoppingReport} from './shopping-report.mjs';
 
 // Read-only metadata/index and aggregate verification. Never send synthetic events.
 const response = await fetch('https://thedollscout.com/api/shopping-growth?ci=1', {
-  headers: {'user-agent': 'tds-ci-selfcheck/1.0', 'x-probe': 'shopping-measurement-release'},
+  headers: {'user-agent': 'tds-ci-selfcheck/1.0 FleetAnalyticsProbe/1.0', 'x-probe': 'shopping-measurement-release'},
   redirect: 'error', signal: AbortSignal.timeout(20000)
 });
 const report = await response.json();

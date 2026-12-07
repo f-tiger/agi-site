@@ -21,7 +21,7 @@ const local = process.argv.includes('--local');
 assert.ok(process.argv.slice(2).every(value => ['--local', '--live'].includes(value)), 'Use --local or --live.');
 assert.ok(!(local && process.argv.includes('--live')), 'Choose one verification target.');
 const timeout = {timeout: 15000};
-const headers = {'User-Agent':'tds-ci-selfcheck-sdk/1.0', 'x-probe':'mcp-sdk-release'};
+const headers = {'User-Agent':'tds-ci-selfcheck-sdk/1.0 FleetAnalyticsProbe/1.0', 'x-probe':'mcp-sdk-release'};
 let server;
 let endpoint = new URL('https://thedollscout.com/mcp?ci=1');
 

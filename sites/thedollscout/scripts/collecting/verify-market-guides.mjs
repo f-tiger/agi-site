@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {MARKET_PATHS,MARKET_HOSTS} from '../../collector-assets/market-contract.mjs';
 const args=process.argv.slice(2),live=args.includes('--live'),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),out=args.includes('--out')?path.resolve(args[args.indexOf('--out')+1]):root;
-async function read(p){if(!live)return fs.readFileSync(path.join(out,p.replace(/^\//,'')+(p.endsWith('/')?'index.html':path.extname(p)?'':'.html')),'utf8');const r=await fetch('https://thedollscout.com'+p,{headers:{'x-probe':'uk-nl-release','user-agent':'FleetContentDeliveryProbe/1.0'},redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(r.status,200,p);return r.text();}
+async function read(p){if(!live)return fs.readFileSync(path.join(out,p.replace(/^\//,'')+(p.endsWith('/')?'index.html':path.extname(p)?'':'.html')),'utf8');const r=await fetch('https://thedollscout.com'+p,{headers:{'x-probe':'uk-nl-release','user-agent':'FleetContentDeliveryProbe/1.0 FleetAnalyticsProbe/1.0'},redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(r.status,200,p);return r.text();}
 const manifest=JSON.parse(await read('/collector-assets/market-manifest.json'));assert.equal(manifest.records.length,8);
 const sitemap=await read('/sitemap.xml'),llms=await read('/llms.txt');
 for(const r of manifest.records){

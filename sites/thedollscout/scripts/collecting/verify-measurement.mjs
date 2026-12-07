@@ -3,7 +3,7 @@ import {collectorWindow, FIRST_FULL_UTC_DAY} from '../../functions/api/collector
 
 // Read-only: EXPLAIN verifies the production date index even before a full day exists.
 const response = await fetch('https://thedollscout.com/api/collector-growth?ci=1', {
-  headers: {'user-agent':'tds-ci-selfcheck/1.0','x-probe':'collector-measurement-release'},
+  headers: {'user-agent':'tds-ci-selfcheck/1.0 FleetAnalyticsProbe/1.0','x-probe':'collector-measurement-release'},
   signal: AbortSignal.timeout(20000)
 });
 const report = await response.json();

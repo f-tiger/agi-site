@@ -4,7 +4,7 @@ import { MODERN_MCP_PROTOCOL, TDS_MCP_PROTOCOLS } from '../../lib/mcp-transport.
 export async function verifyModernMcp(base, path, server, sample) {
   const endpoint = new URL(path + '?ci=1', base);
   const origin = 'https://chatgpt.com';
-  const qa = { 'User-Agent': 'tds-ci-selfcheck/1.0', 'X-Probe': 'tds-modern-mcp-release', 'X-Analytics-Consent': 'denied' };
+  const qa = { 'User-Agent': 'tds-ci-selfcheck/1.0 FleetAnalyticsProbe/1.0', 'X-Probe': 'tds-modern-mcp-release', 'X-Analytics-Consent': 'denied' };
   const metadata = {
     'io.modelcontextprotocol/protocolVersion': MODERN_MCP_PROTOCOL,
     'io.modelcontextprotocol/clientCapabilities': {},
@@ -51,7 +51,7 @@ export async function verifyModernMcp(base, path, server, sample) {
 
 export async function verifyMcpGrowth(base) {
   const response = await fetch(new URL('/api/mcp-growth?ci=1', base), {
-    headers: { 'User-Agent': 'tds-ci-selfcheck/1.0', 'X-Probe': 'tds-modern-mcp-release' },
+    headers: { 'User-Agent': 'tds-ci-selfcheck/1.0 FleetAnalyticsProbe/1.0', 'X-Probe': 'tds-modern-mcp-release' },
     signal: AbortSignal.timeout(15000),
   });
   assert.equal(response.status, 200);

@@ -9,7 +9,7 @@ const submit = regional || process.argv[2] === '--indexnow';
 assert.ok(process.argv.length === (submit ? 3 : 2), 'Expected no arguments or --indexnow.');
 const hubs = ['/ai-tools', '/de/ai-tools', '/zh/ai-tools'];
 const headers = {
-  'User-Agent': 'tds-home-ci-selfcheck/1.0',
+  'User-Agent': 'tds-home-ci-selfcheck/1.0 FleetAnalyticsProbe/1.0',
   'X-Probe': 'tds-home-suite-release',
 };
 const pathPattern = /^\/(?:(?:de|zh)\/)?ai-tools(?:\/(?:categories\/)?[a-z0-9-]+)?$/;

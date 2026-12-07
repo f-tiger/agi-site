@@ -338,7 +338,7 @@ jobs:
         if: ${{ env.OUTCOME_READONLY_RELEASE != 'true' && (!cancelled() && steps.publish.outcome == 'success') }}
         run: |
           node --input-type=module -e '
-            const r = await fetch("https://thedollscout.com/api/video-growth?ci=1", {headers:{"user-agent":"tds-deploy-qa"}});
+            const r = await fetch("https://thedollscout.com/api/video-growth?ci=1", {headers:{"user-agent":"tds-deploy-qa FleetAnalyticsProbe/1.0"}});
             const j = await r.json();
             if (!r.ok || !j.ok || j.campaign !== "tds-image-01" || j.metric !== "browser_events_not_users" || !Array.isArray(j.rows) || j.window?.complete_utc_days !== 14) throw Error("Invalid video measurement report");
             console.log("Video measurement report verified");
@@ -395,21 +395,22 @@ jobs:
         run: |
           sleep 20
           fail=0
-          live=$(curl -s --max-time 20 "https://thedollscout.com/__build.txt" | tr -d '[:space:]')
+          PROBE_UA="FleetAnalyticsProbe/1.0"
+          live=$(curl -s -A "$PROBE_UA" --max-time 20 "https://thedollscout.com/__build.txt" | tr -d '[:space:]')
           if [ "$live" != "${TDS_RELEASE_SHA:-$GITHUB_SHA}" ]; then
             echo "::error::live build stamp is '${live:-<none>}', expected ${TDS_RELEASE_SHA:-$GITHUB_SHA} — this deploy did not reach production"; fail=1
           else
             echo "build stamp ok: $live"
           fi
-          www_location=$(curl -s -o /dev/null -w "%{redirect_url}" --max-time 20 "https://www.thedollscout.com/series/smiski-museum?host-check=1")
+          www_location=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{redirect_url}" --max-time 20 "https://www.thedollscout.com/series/smiski-museum?host-check=1")
           if [ "$www_location" != "https://thedollscout.com/series/smiski-museum?host-check=1" ]; then
             echo "::error::www host did not redirect to the apex URL; got '${www_location:-<none>}'"; fail=1
           else
             echo "www canonical-host redirect ok: $www_location"
           fi
           for p in / /collection-tracker /display-calculator /collector-guide /de/collection-tracker /de/display-calculator /de/collector-guide /js/collector-core.js /js/collector-tools.js /css/collector.css /rarity /fake-check /where-to-buy /how-blind-boxes-work /glossary /start /psychology /checker /finder /lookup /zh/ /th/ /de/ /de/rarity /de/fake-check /de/where-to-buy /de/how-blind-boxes-work /de/glossary /de/start /de/psychology /de/checker /de/finder /de/lookup /data/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /img/og.png /data/rarity-odds.json /data/labubu-glossary.json /data/labubu-fake-signals.json /data/pull-math.json /.well-known/mcp.json /legal/affiliate-disclosure /legal/privacy /odds/ /odds/one-box /odds/six-boxes /odds/twelve-boxes-full-case /odds/twenty-four-boxes /odds/seventy-two-boxes /de/odds/ /de/odds/one-box /de/odds/six-boxes /de/odds/twelve-boxes-full-case /de/odds/twenty-four-boxes /de/odds/seventy-two-boxes /0252657e77641154c50b39045dc829f8.txt; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
-            redirs=$(curl -s -o /dev/null -w "%{num_redirects}" -L --max-redirs 5 --max-time 20 "https://thedollscout.com$p" || echo 99)
+            code=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
+            redirs=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{num_redirects}" -L --max-redirs 5 --max-time 20 "https://thedollscout.com$p" || echo 99)
             echo "$p -> HTTP $code, redirects $redirs"
             [ "$code" = "200" ] || { echo "::error::$p returned $code (expected 200)"; fail=1; }
             [ "$redirs" = "0" ] || { echo "::error::$p redirected $redirs times (expected 0)"; fail=1; }
@@ -418,24 +419,24 @@ jobs:
           for alias in /en /en/ /en/index.html /index.html /de /de/index.html /zh /zh/index.html; do
             target=/
             case "$alias" in /de|/de/index.html) target=/de/ ;; /zh|/zh/index.html) target=/zh/ ;; esac
-            result=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${alias}?ci=1")
+            result=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${alias}?ci=1")
             expected="308 https://thedollscout.com${target}?ci=1"
             [ "$result" = "$expected" ] || { echo "::error::homepage alias $alias did not preserve its canonical target"; fail=1; }
           done
           for home in / /de/ /zh/; do
             expected=en
             case "$home" in /de/) expected=de ;; /zh/) expected=zh-Hans ;; esac
-            html=$(curl -fsS --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${home}?ci=1")
+            html=$(curl -fsS -A "$PROBE_UA" --max-time 20 -H 'x-probe: home-language-check' "https://thedollscout.com${home}?ci=1")
             [[ "$html" == *"<html lang=\"$expected\">"* ]] || { echo "::error::homepage $home has the wrong language"; fail=1; }
           done
           # 旧页断言:middleware 对退役路径回 410；404/410 均表示内容已移除；
           # 边缘缓存抖动(run #21/#25 实测 /scam-check 忽 200 忽 404)给一次 15s
           # 重试机会,连续两次非 404/410 才判失败。
           for p in /scam-check /guides/tpe-vs-silicone /picks; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
+            code=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
             if [ "$code" != "404" ] && [ "$code" != "410" ]; then
               sleep 15
-              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
+              code=$(curl -s -A "$PROBE_UA" -o /dev/null -w "%{http_code}" --max-time 20 "https://thedollscout.com$p")
             fi
             echo "retired $p -> HTTP $code"
             case "$code" in 404|410) ;; *) echo "::error::retired page $p returned $code (expected 404/410) — takedown not effective"; fail=1 ;; esac
@@ -444,27 +445,27 @@ jobs:
           if [ "$OUTCOME_READONLY_RELEASE" != "true" ]; then
             # 必须回 15.x%(纯数学,答案确定)。/mcp 曾在退役 410 列表里——这两条
             # 断言同时守住「函数活着」与「410 没有误伤」。
-            mcp=$(curl -s --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
+            mcp=$(curl -s -A "$PROBE_UA" --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
               -H 'Content-Type: application/json' \
               -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}')
             echo "mcp initialize -> $mcp"
             echo "$mcp" | grep -q '"protocolVersion"' || { echo "::error::MCP initialize did not return protocolVersion"; fail=1; }
-            calc=$(curl -s --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
+            calc=$(curl -s -A "$PROBE_UA" --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
               -H 'Content-Type: application/json' \
               -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"secret_pull_probability","arguments":{"oddsN":72,"boxes":12}}}')
             echo "mcp secret_pull_probability(72,12) -> $calc"
             echo "$calc" | grep -q '15\.' || { echo "::error::MCP calculator did not return ~15% for 1:72 x 12 boxes"; fail=1; }
-            def=$(curl -s --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
+            def=$(curl -s -A "$PROBE_UA" --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
               -H 'Content-Type: application/json' \
               -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"define_labubu_term","arguments":{"term":"lafufu"}}}')
             echo "mcp define_labubu_term(lafufu) -> $def"
             # 这两个工具此前从未被冒烟覆盖(2026-08-30 深审发现):它们各自读一个
             # 已发布数据集,数据集换名/换形状时只有这里会喊。
-            odds=$(curl -s --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
+            odds=$(curl -s -A "$PROBE_UA" --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
               -H 'Content-Type: application/json' \
               -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"labubu_rarity_odds","arguments":{}}}')
             echo "$odds" | grep -q '1:72\|"72"\|:72' || { echo "::error::MCP labubu_rarity_odds returned no 1:72 row"; fail=1; }
-            sig=$(curl -s --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
+            sig=$(curl -s -A "$PROBE_UA" --max-time 20 -X POST 'https://thedollscout.com/mcp?ci=1' \
               -H 'Content-Type: application/json' \
               -d '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"labubu_fake_signals","arguments":{}}}')
             echo "$sig" | grep -qi 'teeth' || { echo "::error::MCP labubu_fake_signals returned no teeth-count signal"; fail=1; }
@@ -491,7 +492,7 @@ jobs:
         if: ${{ env.OUTCOME_READONLY_RELEASE != 'true' && (!cancelled() && steps.publish.outcome == 'success') }}
         continue-on-error: true
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://thedollscout.com/api/ev \
+          code=$(curl -s -A "FleetAnalyticsProbe/1.0" -o /dev/null -w "%{http_code}" -X POST https://thedollscout.com/api/ev \
             -H 'Content-Type: text/plain' -d '{"p":"/__ci","r":""}' --max-time 15)
           echo "beacon self-test HTTP $code"
           [ "$code" = "204" ] || echo "::warning::beacon endpoint returned $code (expected 204) — D1 binding may be missing"
@@ -506,7 +507,7 @@ jobs:
           # 响应现在按部署版本缓存,对一个 200 反复重抓只会重复扫表,不会换来不同结果。
           code=000; pulse=""
           for try in 1 2 3; do
-            pulse=$(curl -s --max-time 20 -w "\n%{http_code}" "https://thedollscout.com/api/pulse" || echo -e "\n000")
+            pulse=$(curl -s -A "FleetAnalyticsProbe/1.0" --max-time 20 -w "\n%{http_code}" "https://thedollscout.com/api/pulse" || echo -e "\n000")
             code=$(tail -1 <<<"$pulse"); pulse=$(sed '$d' <<<"$pulse")
             [ "$code" = "200" ] && break
             [ "$try" -lt 3 ] && sleep 5
