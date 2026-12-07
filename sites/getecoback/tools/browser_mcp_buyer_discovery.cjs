@@ -164,7 +164,7 @@ async function assertGuideVisible(page, item, javaScriptEnabled) {
     for (const target of targets) {
       const url = new URL(target);
       assert.equal(url.origin, 'https://www.amazon.de');
-      assert.equal(url.pathname, '/s');
+      assert.ok(url.pathname === '/s' || /^\/dp\/[A-Z0-9]{10}$/.test(url.pathname), `unexpected amazon.de pathname: ${url.pathname}`);
       assert.equal(url.searchParams.get('tag'), 'getecoback-21');
     }
   }

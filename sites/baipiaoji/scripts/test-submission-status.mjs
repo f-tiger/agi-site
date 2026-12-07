@@ -121,4 +121,11 @@ const ciRes = await onRequestGet({
 });
 assert.equal((await ciRes.json()).state, 'not_found');
 
+// 6. http:// input canonicalizes cleanly to https:// origin
+assert.deepEqual(normalizeLookupTarget('http://zapmatte.com/pricing'), {
+  origin: 'https://zapmatte.com',
+  host: 'zapmatte.com',
+  bareHost: 'zapmatte.com',
+});
+
 console.log('PASS test-submission-status (listed, queued, UTM match, SSRF block, zero-PII)');
