@@ -432,7 +432,7 @@ const EV_NAMES = new Set([
   "crawl",
   "tool_complete", // Local category tools; path and empty-metadata gate below.
   "eco_window_width_check",
-  "page_view", "affiliate_click", "b2b_intent", "lead_intent", "outbound_choice", "cold_now", "strom_now",
+  "page_view", "bio_card_click", "affiliate_click", "b2b_intent", "lead_intent", "outbound_choice", "cold_now", "strom_now",
   "feuchte_now",
   "embed_copy", "share", "video_play", "btu_calc", "hitze_check", "heat_check",
   "strom_check", "bkw_calc", "heizkosten_calc", "taupunkt_check",

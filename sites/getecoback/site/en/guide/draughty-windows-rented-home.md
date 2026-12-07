@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/draughty-windows-rented-home.html
 
-Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
-
 ## Find the source without a flame
 With the window shut, observe movement of a light tissue near the frame on a windy day. This is only a rough indication, not an airtightness test. Cold air moving down a cold pane can feel like a draught even with intact seals. Check visible damage and whether the sash closes correctly; do not force the hardware.
 

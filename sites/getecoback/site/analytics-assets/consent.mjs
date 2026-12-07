@@ -135,6 +135,19 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
       }
     }
   },true);
+  document.addEventListener('submit', event => {
+    if (event.isTrusted === false || !human || choice !== 'granted') return;
+    const form = event.target?.closest?.('form[action]');
+    if (!form) return;
+    const actionAttr = form.getAttribute?.('action') || '';
+    const rawSiteready = form.getAttribute?.('data-siteready-cta');
+    let actionHref = '', isSitereadyHref = false;
+    try { const su = new URL(actionAttr, location.href); actionHref = su.href; isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
+    if (actionHref && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
+      const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', actionHref);
+      if (srSurface) { accept({name:'siteready:'+srSurface}); funnel('siteready_audit_cta_click', srSurface); }
+    }
+  },true);
   window.addEventListener('message', event => {
     if (choice === 'granted' && frame && event.source === frame.contentWindow && event.origin === 'https://'+host && event.data?.type === 'fleet-ga4-started') {
       ready = true;

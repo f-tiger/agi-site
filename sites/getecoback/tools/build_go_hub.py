@@ -178,7 +178,7 @@ def render() -> str:
       var card = el.getAttribute("data-go-card") || "";
       send("bio_card_click", {{c: "eco-youtube-bio-01", card: card}});
       if (!excluded() && typeof window.gtag === "function") {{
-        window.gtag("event", "select_content", {{content_type: "shorts_bio_card", item_id: card}});
+        window.gtag("event", "bio_card_click", {{card: card}});
       }}
     }});
   }});

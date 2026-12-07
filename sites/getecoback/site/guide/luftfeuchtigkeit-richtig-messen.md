@@ -4,12 +4,9 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
-
 [Deutschland](https://getecoback.com/wohnen.html) / Messleitfaden
 
 # Luftfeuchtigkeit messen, ohne vorschnell ein Gerät zu kaufen
-
 Ein Hygrometer ist ein guter Anfang. Aussagekräftig wird es mit einem festen Messort und etwas Kontext: Wie warm war der Raum, wurde gerade geduscht, gelüftet oder Wäsche aufgehängt?
 [Direkt zum Vergleich: 55 % und 60 %](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-vergleichen)
 [Hygrometer an zwei Messorten vergleichen](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-standorte-tauschen)
@@ -92,6 +89,7 @@ Fester Messort gewählt und Geräteanleitung gelesen.Temperatur und Feuchte geme
 
 ## Wenn dir ein geeignetes Messgerät fehlt
 Die Suche unten ist ein Ausgangspunkt für deinen Vergleich. EcoBack hat die dort angezeigten Modelle nicht selbst getestet. Wenn dein vorhandenes Gerät die Aufgabe erfüllt, ist kein Neukauf nötig.
+Anzeige · Affiliate-Link zu einer Produktsuche, keine geprüfte Modell-Empfehlung.
 Hygrometer auf Amazon.de vergleichen ↗
 [Alle Wohn-Themen für Deutschland](https://getecoback.com/wohnen.html)
 

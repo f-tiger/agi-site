@@ -65,7 +65,7 @@ export function bridgeTarget(target, href) {
     return url.protocol === 'https:' && url.hostname === host && path.test(url.pathname) ? target : '';
   } catch { return ''; }
 }
-export const SITEREADY_SURFACES = Object.freeze(['agi_hero', 'agi_banner', 'agi_footer', 'web3_banner', 'web3_footer', 'bpj_submit', 'bpj_claim', 'bpj_discover', 'bpj_manju', 'inline']);
+export const SITEREADY_SURFACES = Object.freeze(['agi_hero', 'agi_banner', 'agi_footer', 'agi_cn_home', 'web3_banner', 'web3_footer', 'bpj_submit', 'bpj_claim', 'bpj_discover', 'bpj_launchpad', 'bpj_manju', 'inline']);
 export function sitereadySurface(surface, href) {
   const slot = surface === null || surface === undefined || surface === '' ? 'inline' : surface;
   if (typeof slot !== 'string' || !SITEREADY_SURFACES.includes(slot)) return '';
@@ -253,14 +253,14 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     return {name, tool_id:'agi-home', site_edition:route==='/cn'?'zh':'en', repeat:true};
   }
   if (host === 'agiscorecard.com' && !/^\/(?:members|discuss\/(?:account|moderate))(?:\/|$)/.test(route) &&
-      ['menu_open','home','videos','evidence','jarvis','tools','invest','discuss','search','workbench','earn','mentor','create','agents','portfolio','infrastructure','futures','tianya','exposure','notebook','account','members','newsletter','language'].some(a=>name==='nav_'+a)) {
+      ['menu_open','home','videos','evidence','jarvis','tools','invest','discuss','search','workbench','earn','mentor','create','agents','bpj','portfolio','infrastructure','futures','tianya','exposure','notebook','account','members','newsletter','language'].some(a=>name==='nav_'+a)) {
     return {name, tool_id:'agi-navigation', site_edition:pathname.startsWith('/zh/')||pathname==='/cn'?'zh':'en',repeat:true};
   }
   // Homepage events use fixed public labels only, never destinations or search input.
   if (host === 'baipiaoji.com' && ['/', '/en', '/en/'].includes(pathname)) {
     const parts = name.split(':');
     const blocks = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','siteready','nav','footer','header','other','legacy-other'];
-    const destinations = ['ai-solo','ai-solo-agent','ai-solo-success','ai-solo-failure','github-tools','homepage','tool-directory','toolbox','free-account','membership','pdf-tools','product-images','video-variants','quote-builder','quote-compare','proposal-deck','ai-tools','codex-efficiency','work-plan','video-hub','agents','feature-map','mcp','developers','workbench','creatorops','launchdesk','quotawatch','work-plans','business-workflows','workflow-packs','coding-quota','coding-access','dev-buying','chat-limits','siteready-audit','tokenizer','api-calculator','subscription-audit','stack-builder','paid-tiers','comparisons','external-link','tool-profile','tool-category','agent-directory','other-destination',
+    const destinations = ['ai-solo','ai-solo-agent','ai-solo-success','ai-solo-failure','github-tools','homepage','tool-directory','toolbox','free-account','membership','pdf-tools','product-images','video-variants','quote-builder','quote-compare','proposal-deck','ai-tools','codex-efficiency','work-plan','video-hub','agents','feature-map','mcp','developers','workbench','creatorops','launchdesk','quotawatch','work-plans','business-workflows','workflow-packs','coding-quota','coding-access','dev-buying','chat-limits','siteready-audit','agiscorecard','tokenizer','api-calculator','subscription-audit','stack-builder','paid-tiers','comparisons','external-link','tool-profile','tool-category','agent-directory','other-destination',
       'manju','ai-video','trade-workbench','trade-leads','allowance-changes','commercial-use','site-report','source-method','table-review','ai-tool-workspace'];
     if (parts.length === 3 && parts[0] === 'home' && blocks.includes(parts[1]) && destinations.includes(parts[2]))
       return {name:'home_click', home_block:parts[1], home_destination:parts[2], site_edition:pathname.startsWith('/en')?'en':'zh', repeat:true};

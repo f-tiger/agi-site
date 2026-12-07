@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/radiator-not-heating.html
 
-Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
-
 ## One radiator or the whole home?
 Confirm that heating is scheduled on, that the room needs heat and that the room thermostat is requesting it. A radiator can correctly cool down once its target is reached. If several radiators stay cold, check the permitted user controls and report the pattern; a new radiator head will not repair a boiler or circulation fault.
 
