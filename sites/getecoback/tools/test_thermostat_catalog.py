@@ -17,14 +17,22 @@ class CatalogTests(unittest.TestCase):
         text = catalog.render(today=dt.date(2026, 11, 27), data=data)
         links = re.findall(r'href="([^"]*amazon[^\"]*)"', text)
         queries = [product['query'] for product in data['products']] + ['TP-Link Kasa KE100 KIT mit KH100 Hub']
+        from winter_products import BY_QUERY
         # Only Bosch's comparison source had been checked by Nov 27.
         self.assertEqual(len(links), len(queries) + 1)
-        self.assertEqual(parse_qs(urlsplit(unescape(links.pop(0))).query)['k'], [data['products'][1]['query']])
+        first_url = urlsplit(unescape(links.pop(0)))
+        bosch_wp = BY_QUERY.get(data['products'][1]['query'].casefold())
+        if bosch_wp and bosch_wp.get('asin'):
+            self.assertEqual(first_url.path, '/dp/' + bosch_wp['asin'])
+            self.assertEqual(parse_qs(first_url.query), {'tag': ['getecoback-21']})
+        else:
+            self.assertEqual(parse_qs(first_url.query)['k'], [data['products'][1]['query']])
         for link, query in zip(links, queries):
             url = urlsplit(unescape(link))
             self.assertEqual(url.netloc, 'www.amazon.de')
-            if query == 'FRITZ Smart Thermo 302 20003120':
-                self.assertEqual(url.path, '/dp/B0G2T5J493')
+            wp = BY_QUERY.get(query.casefold())
+            if wp and wp.get('asin'):
+                self.assertEqual(url.path, '/dp/' + wp['asin'])
                 self.assertEqual(parse_qs(url.query), {'tag': ['getecoback-21']})
                 continue
             self.assertEqual(url.path, '/s')

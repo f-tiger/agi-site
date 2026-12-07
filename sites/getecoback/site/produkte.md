@@ -106,7 +106,7 @@ Die deutsche Produktseite nennt einen Partikelsensor, Auto- und Schlafmodus sowi
 
 Quelle: [Levoit: Levoit Core 300S – deutsche Herstellerseite](https://levoit.de/products/levoit-core-300s-luftreiniger) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 [Ersatzfilter zuordnen & Pflege notieren →](https://getecoback.com/ersatzfilter.html#levoit-core-300s)
 
 ### Bosch Air 4000
@@ -119,7 +119,7 @@ Bosch nennt einen 3-in-1-Filter aus Vorfilter, Aktivkohle und HEPA-Schicht sowie
 
 Quelle: [Bosch: Bosch Air 4000 – deutsche Herstellerseite](https://www.bosch-homecomfort.com/de/de/ocs/wohngebaeude/air-4000-19287220-p/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Beurer LR 401
 Beurer · LR 401, Artikel 68013; nicht LR 500
@@ -131,7 +131,7 @@ Die offizielle Seite beschreibt App-Steuerung mit beurer FreshHome, einen Automa
 
 Quelle: [Beurer: Beurer LR 401 – deutsche Herstellerseite](https://www.beurer.com/de/p/68013/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 [Ersatzfilter zuordnen & Pflege notieren →](https://getecoback.com/ersatzfilter.html#beurer-lr401)
 
 ### Stadler Form Roger little
@@ -144,7 +144,7 @@ Die Herstellerseite nennt fünf Leistungsstufen und einen Auto-Modus. Enthalten 
 
 Quelle: [Stadler Form: Stadler Form Roger little – deutsche Herstellerseite](https://www.stadlerform.com/de-de/luftreiniger/roger-little-weiss-r-015) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Ventilatoren 4 Modelle
 
@@ -188,7 +188,7 @@ Die aktuelle deutsche Seite nennt sechs Geschwindigkeitsstufen, horizontale Schw
 
 Quelle: [Stadler Form: Stadler Form Peter – deutsche Herstellerseite](https://www.stadlerform.com/de-de/ventilator/peter-schwarz-p-018) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Peter little
 Stadler Form · Peter little weiß P-015; Tischventilator
@@ -212,7 +212,7 @@ Die deutsche Produktseite nennt Akkubetrieb, acht Geschwindigkeitsstufen, horizo
 
 Quelle: [Stadler Form: Stadler Form Finn mobile – deutsche Herstellerseite](https://www.stadlerform.com/de-de/ventilator/finn-mobile-weiss-f-023) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Leo
 Stadler Form · Leo weiß L-035; 3D-Luftzirkulator
@@ -270,7 +270,7 @@ Das Gerät zeigt Temperatur, relative Luftfeuchte, Taupunkt und Höchst-/Tiefstw
 
 Quelle: [TFA Dostmann: TFA COMFORT CONTROL 30.5011 – deutsche Herstellerseite](https://www.tfa-dostmann.de/produkt/digitales-thermo-hygrometer-comfort-control-30-5011/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA Thermo-Hygrometer 30.5055.01
 TFA Dostmann · 30.5055.01; nicht das Set 95.2020
@@ -282,7 +282,7 @@ Die Herstellerseite nennt Messung von Innentemperatur und Luftfeuchte, Max.-Min.
 
 Quelle: [TFA Dostmann: TFA Thermo-Hygrometer 30.5055.01 – deutsche Herstellerseite](https://www.tfa-dostmann.de/produkt/digitales-thermo-hygrometer-30-5055/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA EXACTO 30.5047.54
 TFA Dostmann · EXACTO 30.5047.54; Edelstahlrahmen
@@ -294,7 +294,7 @@ EXACTO hat laut Hersteller Hintergrundbeleuchtung, Trendpfeile und zwei Max.-Min
 
 Quelle: [TFA Dostmann: TFA EXACTO 30.5047.54 – deutsche Herstellerseite](https://www.tfa-dostmann.de/produkt/digitales-thermo-hygrometer-exacto-30-5047/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA Thermo-Hygrometer 45.2045.02
 TFA Dostmann · 45.2045.02; analoge Anzeige
@@ -306,7 +306,7 @@ Das analoge Thermo-Hygrometer benötigt laut Hersteller keine Batterien. Es hat 
 
 Quelle: [TFA Dostmann: TFA Thermo-Hygrometer 45.2045.02 – deutsche Herstellerseite](https://www.tfa-dostmann.de/produkt/analoges-thermo-hygrometer-fuer-innen-und-aussen-45-2045/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Dampfreiniger 4 Modelle
 
@@ -390,7 +390,7 @@ Der Hersteller nennt einen entnehmbaren, permanent wiederbefüllbaren 0,8-Liter-
 
 Quelle: [Kärcher Deutschland: Kärcher SC 4 EasyFix](https://www.karcher.com/de/de/home-and-garden/produkte/sc-4-easyfix-p15126300) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Fenstersauger 4 Modelle
 
@@ -448,7 +448,7 @@ Der Hersteller nennt einen 200-ml-Tank und führt 280-mm- sowie 170-mm-Absaugdü
 
 Quelle: [Kärcher Deutschland: Kärcher WV 3 Comfort Precision+ Black](https://www.karcher.com/de/de/home-and-garden/produkte/wv-3-comfort-precision-black-p16336980) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WV 8 Signature Line
 Kärcher · WV 8 Signature Line · 1.633-785.0
@@ -460,7 +460,7 @@ Der Hersteller nennt eine Xtra!Flex-Silikonlippe, 150 ml Tankkapazität und bis 
 
 Quelle: [Kärcher Deutschland: Kärcher WV 8 Signature Line](https://www.karcher.com/de/de/home-and-garden/produkte/wv-8-signature-line-p16337850) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch GlassVAC – Set
 Bosch · GlassVAC Set · 06008B7000
@@ -472,7 +472,7 @@ Bosch nennt 30 Minuten Betriebszeit und 100 ml Schmutzwassertank. Das Set 06008B
 
 Quelle: [Bosch Deutschland: Bosch GlassVAC – Set](https://www.bosch-diy.com/de/de/p/glassvac-06008b7000) · geprüft am 20.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Nass-/Trockensauger 4 Modelle
 
@@ -519,7 +519,7 @@ Der Hersteller nennt einen 17-Liter-Kunststoffbehälter, 4 m Kabel und 2 m Saugs
 Quelle: [Kärcher Deutschland: Kärcher WD 3 V-17/4/20](https://www.karcher.com/de/de/home-and-garden/produkte/wd-3-v-17-4-20-p16281300) · geprüft am 13.11.2026.
 
 [Passenden Vliesfilterbeutel prüfen →](https://getecoback.com/produkte.html#kaercher-wd3-wd4-filterbeutel)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 4 P V-20/5/22
 Kärcher · WD 4 P V-20/5/22 · 1.628-270.0
@@ -532,7 +532,7 @@ Der Hersteller nennt einen 20-Liter-Kunststoffbehälter, 5 m Kabel und 2,2 m Sch
 Quelle: [Kärcher Deutschland: Kärcher WD 4 P V-20/5/22](https://www.karcher.com/de/de/home-and-garden/produkte/wd-4-p-v-20-5-22-p16282700) · geprüft am 13.11.2026.
 
 [Passenden Vliesfilterbeutel prüfen →](https://getecoback.com/produkte.html#kaercher-wd3-wd4-filterbeutel)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 5 Control S 25/5/22
 Kärcher · WD 5 Control S 25/5/22 · 1.628-384.0
@@ -719,7 +719,7 @@ Anna nutzt ein PTC-Keramikelement; der Hersteller nennt 1.200 und 2.000 W als Le
 
 Quelle: [Stadler Form Deutschland: Stadler Form Anna](https://www.stadlerform.com/de-de/heizluefter/anna-schwarz-a-021e) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Anna big
 Stadler Form · Anna big A-061E
@@ -731,7 +731,7 @@ Der PTC-Keramikheizer bietet laut Hersteller acht Stufen von 300 bis 2.000 W und
 
 Quelle: [Stadler Form Deutschland: Stadler Form Anna big](https://www.stadlerform.com/de-de/heizluefter/anna-big-schwarz-a-061e) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Sam little
 Stadler Form · Sam little S-009E
@@ -743,7 +743,7 @@ Der Hersteller nennt zwei PTC-Heizstufen mit 800 und 1.500 W sowie einen einstel
 
 Quelle: [Stadler Form Deutschland: Stadler Form Sam little](https://www.stadlerform.com/de-de/heizluefter/sam-little-weiss-s-009e) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Sam
 Stadler Form · Sam S-007E
@@ -755,7 +755,7 @@ Sam hat laut deutscher Produktseite WiFi-Anbindung und vier PTC-Heizstufen im Be
 
 Quelle: [Stadler Form Deutschland: Stadler Form Sam](https://www.stadlerform.com/de-de/heizluefter/sam-weiss-s-007e) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Wärmepumpen-Wäschetrockner 4 Modelle
 
@@ -824,7 +824,7 @@ Die deutsche Produktseite nennt maximal 7 kg Beladung und die feuchtegeführte A
 Quelle: [Bosch Deutschland: Bosch WTH83V03](https://www.bosch-home.com/de/de/product/WTH83V03) · geprüft am 26.11.2026.
 
 [Lieferumfang und Kondensatablauf mit WTZ1110 prüfen](https://getecoback.com/produkte.html#bosch-wth83v03-kondensatablauf)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG235D00
 Bosch · WQG235D00 Serie 6
@@ -837,7 +837,7 @@ Bosch nennt maximal 8 kg Beladung sowie einen selbstreinigenden Kondensator.
 Quelle: [Bosch Deutschland: Bosch WQG235D00](https://www.bosch-home.com/de/de/product/waschen-trocknen/waeschetrockner/waermepumpentrockner/WQG235D00) · geprüft am 26.11.2026.
 
 [Selbstreinigung und Pflege des zweiteiligen Flusensiebs prüfen](https://getecoback.com/produkte.html#bosch-wqg235d00-filterpflege)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG241001
 Bosch · WQG241001 Serie 6
@@ -850,7 +850,7 @@ Der Wärmepumpentrockner ist laut Bosch für maximal 9 kg Beladung ausgelegt und
 Quelle: [Bosch Deutschland: Bosch WQG241001](https://www.bosch-home.com/de/de/product/waschen-trocknen/waeschetrockner/waermepumpentrockner/WQG241001) · geprüft am 13.11.2026.
 
 [Verbindungssatz für die Wasch-Trocken-Säule prüfen →](https://getecoback.com/produkte.html#waeschesaeule-zubehoer)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG233D01
 Bosch · WQG233D01 Serie 6
@@ -908,7 +908,7 @@ Die deutsche Produktseite nennt eine breite Frontöffnung und eine Ein-Tassen-An
 
 Quelle: [Braun Deutschland: PurEase WK 3000 BK](https://www.braunhousehold.com/de-de/p/wasserkocher-purease-wasserkocher-wk-3000-bk/WK304AI-WK3000BK.html) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3418
 SEVERIN · WK 3418; Artikel 10003418000
@@ -920,7 +920,7 @@ Der Hersteller nennt 1,7 Liter und Temperaturwahl von 40 bis 100 °C in 5-°C-Sc
 
 Quelle: [SEVERIN Deutschland: digitaler Wasserkocher WK 3418](https://severin.com/de-de/ernaehrung-und-zubereitung/kaffee-fruehstueck/wasserkocher-teekocher/wk-3418-digitaler-wasserkocher/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3420
 SEVERIN · WK 3420; Artikel 10003420000
@@ -932,7 +932,7 @@ Die deutsche Produktseite nennt 1,7 Liter, einen herausnehmbaren Kalkfilter und 
 
 Quelle: [SEVERIN Deutschland: Glas-Wasserkocher WK 3420](https://severin.com/de-de/ernaehrung-und-zubereitung/kaffee-fruehstueck/wasserkocher-teekocher/wk-3420-glas-wasserkocher/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3473 Deluxe Mini
 SEVERIN · WK 3473; Artikel 10003473000
@@ -992,7 +992,7 @@ Die deutsche Modellseite nennt eine 6,2-Liter-Schublade und sechs Garfunktionen,
 
 Quelle: [SharkNinja Deutschland: MAX PRO AF180EU](https://www.sharkninja.de/ninja-heissluftfritteuse-max-pro-62-l/AF180EU-MASTER.html) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Ninja FlexDrawer AF550EU
 Ninja · AF550EU; 6,6-Liter-FlexDrawer
@@ -1086,7 +1086,7 @@ Die offizielle Modellseite beschreibt Kontaktgrill- und Barbecue-Betrieb sowie n
 
 Quelle: [Tefal Deutschland: OptiGrill 2in1 GC772D10](https://www.tefal.de/bedienungsanleitungen/elektrisches-kochen/kontaktgrill/optigrill-2in1-gc772d/csp/7211004963) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN KG 2394 Kompakt-Multigrill
 SEVERIN · KG 2394; Artikel 10002394000
@@ -1110,7 +1110,7 @@ Der Hersteller nennt sieben Automatikprogramme plus ein manuelles Grillprogramm 
 
 Quelle: [SEVERIN Deutschland: KG 2395 Kontaktgrill SEVINI Pro](https://severin.com/de-de/grillen-geselligkeit/grillen/kontaktgrill/kg-2395-kontaktgrill-sevini-pro/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Passt ein Einbaugeschirrspüler auch bei geöffneter Tür?
 

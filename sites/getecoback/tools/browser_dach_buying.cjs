@@ -67,8 +67,13 @@ async function assertCatalogCommerce(box,spec,catalog,today){
  assert.deepEqual(queries.sort(),[...expected].sort(),'Wrong or duplicate eligible model searches');
  return expected.length;
 }
+const winterAsinQueries=Object.fromEntries(
+ JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/winter-products-de.json'),'utf8'))
+  .filter(p=>p.asin)
+  .map(p=>['/dp/'+p.asin,p.query])
+);
 function exactQuery(url){
- if(url.pathname==='/dp/B0G2T5J493')return 'FRITZ Smart Thermo 302 20003120';
+ if(Object.hasOwn(winterAsinQueries,url.pathname))return winterAsinQueries[url.pathname];
  assert.equal(url.pathname,'/s');return url.searchParams.get('k');
 }
 async function contextFor(browser,width,js=true){

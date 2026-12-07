@@ -54,6 +54,15 @@ ACCESSORY_NEGATIVE_TERMS = (
     "staubbeutel",
     "vliesfilterbeutel",
     "filterbeutel",
+    "staubsaugerbeutel",
+    "filtertüte",
+    "filtertüt",
+    "vacuum nozzle",
+    "düse für",
+    "set für ",
+    "passend für",
+    "kompatibel mit",
+    "geeignet für",
     "entkalker",
     "entkalkungskartusche",
     "adapter",
@@ -566,6 +575,13 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
                     stripped_check = stripped_check.replace(f" {rn} ", " ")
             if f" {neg_norm} " in stripped_check:
                 return False, f"gate3_negative_variant_conflict({neg})", gates
+
+    spec_head_low = f"{spec.get('name', '')} {spec.get('variant', '')}".casefold()
+    for sub_mod in ("upright", "deluxe"):
+        if f" {sub_mod} " in title_norm and sub_mod not in spec_head_low:
+            return False, f"gate3_unexpected_subvariant({sub_mod})", gates
+    if ("multi & up" in title.casefold() or "multi &amp; up" in title.casefold()) and "& up" not in spec_head_low:
+        return False, "gate3_unexpected_subvariant(multi_and_up)", gates
 
     for req in required:
         if req == "MATTER_OR_PLUS_M":

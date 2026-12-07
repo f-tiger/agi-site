@@ -534,8 +534,11 @@ async function checkGermanFocusedDiscovery(browser,base){
  await page.waitForURL(base+'/produkte.html?__ci=1#produkt-bosch-wqg241001');
  const dryerShop=page.locator('#produkt-bosch-wqg241001 a[rel~="sponsored"]');
  const dryerDestination=new URL(await dryerShop.getAttribute('href'));
- equal(dryerDestination.origin+dryerDestination.pathname,'https://www.amazon.de/s','Only the existing dryer search is offered');
- equal(dryerDestination.searchParams.get('tag'),'getecoback-21','The existing dryer search has the approved tag');
+ const catalogProducts=require('../data/product-catalog.json').products;
+ const wqgItem=catalogProducts.find(p=>p.id==='bosch-wqg241001');
+ const expectedDryerBase=wqgItem&&wqgItem.asin?`https://www.amazon.de/dp/${wqgItem.asin}`:'https://www.amazon.de/s';
+ equal(dryerDestination.origin+dryerDestination.pathname,expectedDryerBase,'Only the reviewed dryer product/search destination is offered');
+ equal(dryerDestination.searchParams.get('tag'),'getecoback-21','The existing dryer destination has the approved tag');
  await page.goto(base+'/guide/luftbefeuchter-ratgeber.html?__ci=1#ersatzteile-zuordnen');
  const stockStatic=page.locator('[aria-labelledby="oskar-filtervorrat"]');
  check(await stockStatic.getByText('Reicht der Vorrat, brauchst du keine zusätzliche Packung.',{exact:false}).isVisible(),

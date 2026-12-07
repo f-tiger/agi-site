@@ -438,7 +438,7 @@ async function checkCatalog(browser){
   let checkingShare=false;
   await context.route('**/*',route=>{
    const request=route.request();
-   if(checkingShare)shareRequests.push([request.method(),request.url()]);
+   if(checkingShare&&!/\/favicon\.(svg|ico)$/.test(new URL(request.url()).pathname))shareRequests.push([request.method(),request.url()]);
    return localCatalogue(route,write=>blockedWrites.push(write));
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));

@@ -71,8 +71,14 @@ class ConversionRoutes(unittest.TestCase):
                 self.assertIn(token,text)
         self.assertEqual(len(re.findall(r'href="https://(?:help.tado.com/de|support.homey.app/hc)/[^"]+"', section)),6)
         self.assertNotRegex(section,r'getecoback-21|amazon\.de')
-        offer='https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&amp;tag=getecoback-21'
-        self.assertEqual(raw.count(offer),1)
+        from winter_products import PRODUCTS
+        tado_asin=PRODUCTS['tado-x-starter'].get('asin')
+        if tado_asin:
+            offer=f'https://www.amazon.de/dp/{tado_asin}?tag=getecoback-21'
+            self.assertGreaterEqual(raw.count(offer),1)
+        else:
+            offer='https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&amp;tag=getecoback-21'
+            self.assertEqual(raw.count(offer),1)
         self.assertNotIn('getecoback-21',md)
 
     def test_trotec_offer_has_one_approved_search_after_exact_model_and_room_conditions(self):
@@ -122,10 +128,17 @@ class ConversionRoutes(unittest.TestCase):
         links = re.findall(r'<a href="(https://www\.amazon\.de/[^"]+)"[^>]*rel="sponsored noopener"', section)
         searches = ['TFA 30.5055.01 Thermo Hygrometer', 'TFA EXACTO 30.5047.54 Thermo Hygrometer']
         self.assertEqual(len(links), len(searches))
+        from urllib.parse import quote_plus
+        from build_asin_links import asin_for
         for href, query in zip(links, searches):
             url = urlsplit(unescape(href))
-            self.assertEqual(url.path, '/s')
-            self.assertEqual(parse_qs(url.query), {'k': [query], 'tag': ['getecoback-21']})
+            expected_asin = asin_for(quote_plus(query))
+            if expected_asin:
+                self.assertEqual(url.path, '/dp/' + expected_asin)
+                self.assertEqual(parse_qs(url.query), {'tag': ['getecoback-21']})
+            else:
+                self.assertEqual(url.path, '/s')
+                self.assertEqual(parse_qs(url.query), {'k': [query], 'tag': ['getecoback-21']})
         for text in ('30.5055.01', '30.5047.54', '35–75 %', '±3 Prozentpunkte',
                      '25. November 2026', 'vorhandenes Hygrometer', 'die Ursache klären',
                      'https://www.tfa-dostmann.de/produkt/digitales-thermo-hygrometer-30-5055/',

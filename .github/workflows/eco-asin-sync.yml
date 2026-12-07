@@ -50,13 +50,13 @@ jobs:
           python3 ../../tools/fleet-analytics/coverage.py --site eco
       - name: Commit verified ASIN updates if any changed
         run: |
-          if git diff --quiet sites/getecoback/data/winter-products-de.json sites/getecoback/data/product-catalog.json sites/getecoback/tools/build_structure.py; then
+          if git diff --quiet sites/getecoback/data/winter-products-de.json sites/getecoback/data/dehum-catalog.json sites/getecoback/data/product-catalog.json sites/getecoback/tools/build_structure.py; then
             echo "No ASIN assignments changed — skipping commit"
             exit 0
           fi
           git config user.name "EcoBack Automation"
           git config user.email "noreply@getecoback.com"
-          git add sites/getecoback/data/winter-products-de.json sites/getecoback/data/product-catalog.json sites/getecoback/data/asin-sync-report.json sites/getecoback/tools/build_structure.py sites/getecoback/site
+          git add sites/getecoback/data/winter-products-de.json sites/getecoback/data/dehum-catalog.json sites/getecoback/data/product-catalog.json sites/getecoback/data/asin-sync-report.json sites/getecoback/tools/build_structure.py sites/getecoback/site
           git commit -m "chore(eco): automated 5-gate ASIN sync and self-healing refresh"
           git pull --rebase --autostash origin main
           git push

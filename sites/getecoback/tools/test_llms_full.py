@@ -180,8 +180,13 @@ class LlmsFull(unittest.TestCase):
             self.assertNotRegex(document, r'Bestseller|hunderttausend|Fünffachen deiner Raumfläche')
         self.assertNotRegex(raw, r'<!--EB_(?:TOPPICK|MODELS|POPUP|STICKY|PROFILE|QUICKPICK|EXPLAINER|RADAR|USMARKET)-->')
         links = re.findall(r'href="(https://www.amazon.[^"]+)"', raw)
+        catalog = json.loads((SITE.parent / 'data/product-catalog.json').read_text())['products']
+        levoit = next(p for p in catalog if p['id'] == 'levoit-core-300s')
+        expected_levoit = (f"https://www.amazon.de/dp/{levoit['asin']}?tag=getecoback-21"
+                           if levoit.get('asin')
+                           else 'https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&amp;tag=getecoback-21')
         self.assertEqual(links, [
-            'https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&amp;tag=getecoback-21',
+            expected_levoit,
             'https://www.amazon.de/s?k=Philips+Series+2000+AC2887&amp;tag=getecoback-21',
         ])
         self.assertLess(raw.index('href="/ersatzfilter.html#levoit-core-300s"'),raw.index(links[0]))
