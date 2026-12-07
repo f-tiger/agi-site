@@ -1053,8 +1053,8 @@ jobs:
             check "https://getecoback.com/$lang/agents/cbam-supplier-data.html" 'id="supplier-request"'
             check "https://getecoback.com/downloads/cbam-supplier-request-$lang.txt" "CBAM"
           done
-          check "https://getecoback.com/tools.html" "/zh/agents/eudr-geolocation-evidence.html"
-          check "https://getecoback.com/search-index.json" "/en/agents/cbam-supplier-data.html"
+          check "https://getecoback.com/en/agents/cbam-supplier-data.html" "noindex"
+          check "https://getecoback.com/go.html" "eco-youtube-bio-01"
           # Crawler/agent entry points that are rebuilt every deploy.
           check "https://getecoback.com/robots.txt" "Sitemap:"
           check "https://getecoback.com/llms.txt" "getecoback.com"
