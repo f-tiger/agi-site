@@ -78,7 +78,12 @@ async function handleRequest(ctx) {
   const account=await accountRoute(ctx.request,ctx.env);if(account)return account;
   if(isAnalyticsPath(rawPath))return protectAnalyticsResponse(await ctx.next(),ctx.request.method);
   if(memberPage(rawPath))return secureMemberPage(await ctx.next());
-  if (isRetiredPath(rawPath)) {
+  if (
+    isRetiredPath(rawPath) ||
+    rawPath.toLowerCase() === '/ai-audio-to-text.html' ||
+    rawPath.toLowerCase() === '/ai-portrait-background-remover.html' ||
+    rawPath.toLowerCase() === '/ai-text-summarizer.html'
+  ) {
     return new Response('Gone. This page has been permanently removed.', {
       status:410,
       headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public, max-age=300','x-robots-tag':'noindex, nofollow'},
