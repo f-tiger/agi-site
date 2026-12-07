@@ -1,0 +1,610 @@
+{
+  "generatedAt": "2026-12-07T17:09:39.365887+00:00",
+  "selectedModules": [
+    "funnel",
+    "siteready",
+    "eco",
+    "tds",
+    "redirects",
+    "ga4",
+    "creem",
+    "kv_guard"
+  ],
+  "totals": {
+    "PASS": 75,
+    "WARN": 0,
+    "FAIL": 5
+  },
+  "modules": {
+    "funnel": {
+      "counts": {
+        "PASS": 23,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "bpj_200:https://baipiaoji.com/",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_siteready_form:https://baipiaoji.com/",
+          "detail": "GET ?url= form to siteready.agiscorecard.com"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_to_agi_link:https://baipiaoji.com/",
+          "detail": "links to agiscorecard ecosystem (['agiscorecard.com', 'siteready.agiscorecard.com'])"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_isolation:https://baipiaoji.com/",
+          "detail": "forbidden cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_200:https://baipiaoji.com/en/",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_siteready_form:https://baipiaoji.com/en/",
+          "detail": "GET ?url= form to siteready.agiscorecard.com"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_to_agi_link:https://baipiaoji.com/en/",
+          "detail": "links to agiscorecard ecosystem (['agiscorecard.com', 'siteready.agiscorecard.com'])"
+        },
+        {
+          "status": "PASS",
+          "name": "bpj_isolation:https://baipiaoji.com/en/",
+          "detail": "forbidden cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_200:https://agiscorecard.com/",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_siteready_form:https://agiscorecard.com/",
+          "detail": "GET ?url= form to siteready.agiscorecard.com"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_wcag_35_disclosure:https://agiscorecard.com/",
+          "detail": "35% + WCAG methodology disclosure present"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_to_bpj_return:https://agiscorecard.com/",
+          "detail": "contains /coding-access or baipiaoji.com return path"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_isolation:https://agiscorecard.com/",
+          "detail": "forbidden cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_200:https://agiscorecard.com/cn",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_siteready_form:https://agiscorecard.com/cn",
+          "detail": "GET ?url= form to siteready.agiscorecard.com"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_wcag_35_disclosure:https://agiscorecard.com/cn",
+          "detail": "35% + WCAG methodology disclosure present"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_to_bpj_return:https://agiscorecard.com/cn",
+          "detail": "contains /coding-access or baipiaoji.com return path"
+        },
+        {
+          "status": "PASS",
+          "name": "agi_isolation:https://agiscorecard.com/cn",
+          "detail": "forbidden cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "siteready_home_200",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "siteready_return_nav",
+          "detail": "return nav hosts=['agiscorecard.com', 'baipiaoji.com']"
+        },
+        {
+          "status": "PASS",
+          "name": "siteready_isolation",
+          "detail": "forbidden cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "consumer_site_isolation:https://getecoback.com/",
+          "detail": "HTTP 200, cross-links=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "consumer_site_isolation:https://thedollscout.com/",
+          "detail": "HTTP 200, cross-links=[]"
+        }
+      ]
+    },
+    "siteready": {
+      "counts": {
+        "PASS": 3,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {
+        "public_audit_keys": [
+          "preview"
+        ]
+      },
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "siteready_deep_url_200",
+          "detail": "HTTP 200 len=75732"
+        },
+        {
+          "status": "PASS",
+          "name": "siteready_api_audit_public",
+          "detail": "HTTP 200 keys=['preview']"
+        },
+        {
+          "status": "PASS",
+          "name": "siteready_api_audit_ssrf_400",
+          "detail": "HTTP 400 body={\"error\":\"Access to host \\\"127.0.0.1\\\" is blocked by SSRF policy.\",\"code\":\"BLOCKED_HOST\"}"
+        }
+      ]
+    },
+    "eco": {
+      "counts": {
+        "PASS": 15,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {
+        "dp_links": 40,
+        "search_links": 55,
+        "total_amazon_links": 95,
+        "dp_coverage_pct": 42.11,
+        "unique_asins": 38,
+        "per_page": {
+          "/": {
+            "dp": 0,
+            "sk": 1
+          },
+          "/produkte.html": {
+            "dp": 29,
+            "sk": 22
+          },
+          "/go.html": {
+            "dp": 0,
+            "sk": 0
+          },
+          "/guide/luftentfeuchter-keller.html": {
+            "dp": 6,
+            "sk": 5
+          },
+          "/guide/infrarotheizung-ratgeber.html": {
+            "dp": 1,
+            "sk": 13
+          },
+          "/guide/thermovorhang-ratgeber.html": {
+            "dp": 0,
+            "sk": 1
+          },
+          "/guide/klimaanlage-wann-kaufen.html": {
+            "dp": 3,
+            "sk": 1
+          },
+          "/guide/midea-portasplit-ausverkauft-alternativen.html": {
+            "dp": 1,
+            "sk": 12
+          }
+        }
+      },
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "eco_200:/",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_home_clean_after_footer",
+          "detail": "dangling_after_footer=0"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/produkte.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/go.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/guide/luftentfeuchter-keller.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/guide/infrarotheizung-ratgeber.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/guide/thermovorhang-ratgeber.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/guide/klimaanlage-wann-kaufen.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_200:/guide/midea-portasplit-ausverkauft-alternativen.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_has_verified_dp_links",
+          "detail": "dp=40, search=55, dp_ratio=42.1%, unique_asins=38"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_all_de_links_tagged",
+          "detail": "untagged=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_zero_amazon_com",
+          "detail": "amazon.com_leaks=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_storage_veto_clean",
+          "detail": "veto_hits=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_zero_cbam_eudr",
+          "detail": "cbam_eudr_hits=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_api_pulse_200_json",
+          "detail": "HTTP 200"
+        }
+      ]
+    },
+    "tds": {
+      "counts": {
+        "PASS": 11,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {
+        "dp_links": 82,
+        "search_links": 17,
+        "total_amazon_links": 99,
+        "dp_coverage_pct": 82.83,
+        "unique_asins": 35,
+        "mcp_tool_count": 8,
+        "per_page": {
+          "/": {
+            "dp": 22,
+            "sk": 8
+          },
+          "/shop.html": {
+            "dp": 43,
+            "sk": 8
+          },
+          "/brands/labubu.html": {
+            "dp": 6,
+            "sk": 0
+          },
+          "/brands/sonny-angel.html": {
+            "dp": 6,
+            "sk": 0
+          },
+          "/fake-check.html": {
+            "dp": 5,
+            "sk": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "tds_200:/",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_root_lang_en",
+          "detail": "html lang='en'"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_root_zero_german_hardware",
+          "detail": "hits=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_200:/shop.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_200:/brands/labubu.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_200:/brands/sonny-angel.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_200:/fake-check.html",
+          "detail": "HTTP 200"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_us_dp_coverage_ge_75pct",
+          "detail": "dp=82/99 (82.8%), unique_asins=35"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_all_us_links_tagged",
+          "detail": "untagged=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_zero_amazon_de_on_en",
+          "detail": "amazon.de_leaks=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_mcp_slim_le_8_tools",
+          "detail": "HTTP 200 count=8 tools=['get_collecting_guide', 'search_collection_series', 'prepare_collection_checklist', 'calculate_style_probability', 'secret_pull_probability', 'plan_display_fit', 'find_collector_tools', 'define_labubu_term'] bloat=[]"
+        }
+      ]
+    },
+    "redirects": {
+      "counts": {
+        "PASS": 11,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "eco_root_to_guide_301:stromkosten-rechner.html",
+          "detail": "HTTP 301 -> https://getecoback.com/guide/stromkosten-rechner.html"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_root_to_guide_301:infrarotheizung-ratgeber.html",
+          "detail": "HTTP 301 -> https://getecoback.com/guide/infrarotheizung-ratgeber.html"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_root_to_guide_301:thermovorhang-ratgeber.html",
+          "detail": "HTTP 301 -> https://getecoback.com/guide/thermovorhang-ratgeber.html"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_storage_410:/guide/balkonkraftwerk-speicher-nachruesten.html",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_storage_410:/guide/growatt-noah-2000-probleme.html",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_storage_410:/guide/stromausfall-heizen.html",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_industrial_gone:/zh/agents/",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "eco_industrial_gone:/en/agents/",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_api_home_mcp_410",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_retired_gone:/ai-audio-to-text.html",
+          "detail": "HTTP 410"
+        },
+        {
+          "status": "PASS",
+          "name": "tds_retired_gone:/document-sitemap.xml",
+          "detail": "HTTP 410"
+        }
+      ]
+    },
+    "ga4": {
+      "counts": {
+        "PASS": 8,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {
+        "agiscorecard.com": {
+          "expected": "G-FZXLMBB5QB",
+          "coverageId": "G-FZXLMBB5QB",
+          "consentTags": 1
+        },
+        "baipiaoji.com": {
+          "expected": "G-H79D948F4Z",
+          "coverageId": "G-H79D948F4Z",
+          "consentTags": 1
+        },
+        "getecoback.com": {
+          "expected": "G-E2V0Q9SJ9V",
+          "coverageId": "G-E2V0Q9SJ9V",
+          "consentTags": 1
+        },
+        "thedollscout.com": {
+          "expected": "G-2SEHFY33H8",
+          "coverageId": "G-2SEHFY33H8",
+          "consentTags": 1
+        }
+      },
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "ga4_coverage_json:agiscorecard.com",
+          "detail": "HTTP 200 measurementId=G-FZXLMBB5QB expected=G-FZXLMBB5QB"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_single_consent_loader:agiscorecard.com",
+          "detail": "consent_tags=1, id_match=True, raw_gtag=0, foreign_ids=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_coverage_json:baipiaoji.com",
+          "detail": "HTTP 200 measurementId=G-H79D948F4Z expected=G-H79D948F4Z"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_single_consent_loader:baipiaoji.com",
+          "detail": "consent_tags=1, id_match=True, raw_gtag=0, foreign_ids=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_coverage_json:getecoback.com",
+          "detail": "HTTP 200 measurementId=G-E2V0Q9SJ9V expected=G-E2V0Q9SJ9V"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_single_consent_loader:getecoback.com",
+          "detail": "consent_tags=1, id_match=True, raw_gtag=0, foreign_ids=[]"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_coverage_json:thedollscout.com",
+          "detail": "HTTP 200 measurementId=G-2SEHFY33H8 expected=G-2SEHFY33H8"
+        },
+        {
+          "status": "PASS",
+          "name": "ga4_single_consent_loader:thedollscout.com",
+          "detail": "consent_tags=1, id_match=True, raw_gtag=0, foreign_ids=[]"
+        }
+      ]
+    },
+    "creem": {
+      "counts": {
+        "PASS": 4,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "metrics": {
+        "starter": {
+          "status": 200,
+          "mode": "live",
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4jrI4Tyb0mp9bn5KJDV7ve/ch_1AY"
+        },
+        "pro": {
+          "status": 200,
+          "mode": "live",
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_1FtJuHnYj2bvv0hqKiw0Au/ch_2Hw"
+        },
+        "agency": {
+          "status": 200,
+          "mode": "live",
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_1iWTbTRtzAjGdtehBymJK6/ch_70Y"
+        }
+      },
+      "checks": [
+        {
+          "status": "PASS",
+          "name": "creem_webhook_forged_sig_rejected",
+          "detail": "HTTP 401"
+        },
+        {
+          "status": "PASS",
+          "name": "creem_live_checkout:starter",
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4jrI4Tyb0mp9bn5KJDV7ve/ch_1AYLPbmtRZu"
+        },
+        {
+          "status": "PASS",
+          "name": "creem_live_checkout:pro",
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_1FtJuHnYj2bvv0hqKiw0Au/ch_2HwNzm2DB4z"
+        },
+        {
+          "status": "PASS",
+          "name": "creem_live_checkout:agency",
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_1iWTbTRtzAjGdtehBymJK6/ch_70YF3t3MAEi"
+        }
+      ]
+    },
+    "kv_guard": {
+      "counts": {
+        "PASS": 0,
+        "WARN": 0,
+        "FAIL": 5
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "status": "FAIL",
+          "name": "agentready_301:/",
+          "detail": "HTTP 200 -> "
+        },
+        {
+          "status": "FAIL",
+          "name": "agentready_301:/pricing",
+          "detail": "HTTP 200 -> "
+        },
+        {
+          "status": "FAIL",
+          "name": "agentready_301_url_passthrough",
+          "detail": "HTTP 200 -> "
+        },
+        {
+          "status": "FAIL",
+          "name": "agentready_stats_cached_zero_kv",
+          "detail": "HTTP 200 Cache-Control='no-store'"
+        },
+        {
+          "status": "FAIL",
+          "name": "agentready_verify_410_zero_kv_write",
+          "detail": "HTTP 200 body={\"ok\":true,\"eligible\":true,\"score\":85,\"grade\":\"B\",\"threshold\":75,\"id\":\"75ff9b20\",\"token\":\"0b3dddcd474ad5ebddf472d499fc9b"
+        }
+      ]
+    }
+  }
+}
