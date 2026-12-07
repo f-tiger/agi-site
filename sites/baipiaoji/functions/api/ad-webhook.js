@@ -1,7 +1,41 @@
-import {json,ensure,signature,fulfill,seconds} from '../../lib/ad-commerce.js';
+import {json,settings,ensure,signature,creemSignature,fulfill,fulfillCreem,seconds} from '../../lib/ad-commerce.js';
 import {onRequestPost as legacy} from '../../lib/legacy-ad-webhook.js';
 export async function onRequestPost(ctx) {
  const {request,env}=ctx;
+ const creemSig=request.headers.get('creem-signature');
+ if(creemSig!==null){
+  const cfg=settings(env);
+  if(!env.HITS||!cfg.webhook_secret)return json({ok:false,code:'not_configured'},503);
+  const raw=await request.text();
+  if(!await creemSignature(cfg.webhook_secret,creemSig,raw).catch(()=>false))return json({ok:false,code:'badsig'},401);
+  let ev;try{ev=JSON.parse(raw);}catch{return json({ok:false,code:'badjson'},400);}
+  const evType=String(ev.eventType||ev.type||''), obj=ev.object||ev.data?.object;
+  const evId=String(ev.id||(evType+':'+(obj?.id||'')));
+  if(!evType||!obj||!evId)return json({ok:false,code:'bad_event'},400);
+  const now=seconds();
+  try{
+   await ensure(env.HITS);
+   const p=(sql,...args)=>env.HITS.prepare(sql).bind(...args);
+   if(await p('SELECT id FROM bpj_ad_events WHERE id=?',evId).first())return json({ok:true,code:'already'});
+   if(['refund.created','dispute.created'].includes(evType)){
+    const tx=obj?.transaction?.id||obj?.transaction||obj?.order?.transaction||obj?.order?.id||obj?.checkout?.id;
+    if(!tx)return json({ok:true,code:'ignored'});
+    const intent='creem:'+String(tx);
+    const reason=evType==='refund.created'?'refunded':'disputed';
+    await env.HITS.batch([
+     p('INSERT OR REPLACE INTO bpj_ad_reversals(intent,reason,created) VALUES(?,?,?)',intent,reason,now),
+     p('UPDATE bpj_ad_checkout SET state=? WHERE intent=?',reason,intent),
+     p('INSERT OR IGNORE INTO bpj_ad_events(id,type,created) VALUES(?,?,?)',evId,evType,now)
+    ]);
+    return json({ok:true,code:reason});
+   }
+   if(evType==='checkout.completed'){
+    const result=await fulfillCreem(env.HITS,obj,evId,evType,now);
+    return json(result,result.ok?200:409);
+   }
+   return json({ok:true,code:'ignored'});
+  }catch{return json({ok:false,code:'retry'},503);}
+ }
  if(!env.HITS||!env.STRIPE_WEBHOOK_SECRET)return json({ok:false,code:'not_configured'},503);
  const raw=await request.text();
  if(!await signature(env.STRIPE_WEBHOOK_SECRET,request.headers.get('Stripe-Signature'),raw).catch(()=>false))return json({ok:false,code:'badsig'},400);

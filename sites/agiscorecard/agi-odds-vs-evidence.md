@@ -1,8 +1,8 @@
 # AGI Timeline: Prediction Markets vs Evidence
 
-_Last updated: September 21, 2026 · Updated as verdicts change_
+_Last updated: December 7, 2026 · Updated as verdicts change_
 
-**Answer:** Prediction markets and this scorecard are measuring different things — and the difference is the insight. Polymarket prices an announcement event; the scorecard grades a capability claim against pre-registered criteria. Issue #5 of a running comparison: the market's AGI-by-2027 contract vs the Thesis Tracker's 62.5/100 evidence read.
+**Answer:** Prediction markets and this scorecard are measuring different things — and the difference is the insight. Polymarket prices an announcement event; the scorecard grades a capability claim against pre-registered criteria. Issue #6 of a running comparison: the market's AGI-by-2027 contract vs the Thesis Tracker's 62.5/100 evidence read.
 
 ## FAQ
 

@@ -1,4 +1,4 @@
-import {json,settings,validate,ensure,digest,stripe,seconds} from '../../lib/ad-commerce.js';
+import {json,settings,validate,ensure,digest,creem,stripe,seconds} from '../../lib/ad-commerce.js';
 export async function onRequestPost({request,env}) {
  const config=settings(env);
  if(!config.ready)return json({ok:false,code:'not_configured'},503);
@@ -25,9 +25,24 @@ export async function onRequestPost({request,env}) {
   if(!row)return json({ok:false,code:'rate_limited'},429);
   if(!['creating','pending'].includes(row.state))return json({ok:false,code:'order_exists',id},409);
   if(row.name!==input.name||row.url!==input.url||row.pitch!==input.pitch||row.cat!==input.cat)return json({ok:false,code:'order_changed',id},409);
-  // Stripe idempotency records may be pruned after 24h: don't create another charge on an old retry.
   if(now-row.created>23*3600||(!row.session&&now-row.created>1800))return json({ok:false,code:'order_expired',id},409);
   const base=config.origin+(row.lang==='en'?'/en':'');
+  if(config.provider==='creem'){
+   let s;
+   if(row.session)s=await creem(env,'checkouts?checkout_id='+encodeURIComponent(row.session),null,config.mode);
+   else s=await creem(env,'checkouts',{
+    product_id:config.product_id,
+    request_id:id,
+    success_url:base+'/advertise.html?payment=returned',
+    metadata:{bpj_order:id,cat:row.cat,days:String(row.days)}
+   },config.mode);
+   const liveSession=s?.mode==='prod'||s?.mode==='live'?1:0;
+   const checkoutUrl=String(s?.checkout_url||'');
+   if(!/^ch_/.test(s?.id||'')||!/^https:\/\/([a-z0-9-]+\.)?creem\.io\//.test(checkoutUrl)||liveSession!==row.livemode)
+    return json({ok:false,code:'checkout_unavailable',id},502);
+   await env.HITS.prepare("UPDATE bpj_ad_checkout SET session=?,state='pending' WHERE id=? AND state='creating'").bind(s.id,id).run();
+   return json({ok:true,id,provider:'creem',pay_url:checkoutUrl});
+  }
   let s;
   if(row.session)s=await stripe(env,'checkout/sessions/'+encodeURIComponent(row.session));
   else s=await stripe(env,'checkout/sessions',{
@@ -44,6 +59,6 @@ export async function onRequestPost({request,env}) {
   },'bpj-ad-'+id);
   if(!s.url||!s.url.startsWith('https://checkout.stripe.com/')||Number(s.livemode)!==row.livemode)return json({ok:false,code:'checkout_unavailable',id},502);
   await env.HITS.prepare("UPDATE bpj_ad_checkout SET session=?,state='pending' WHERE id=? AND state='creating'").bind(s.id,id).run();
-  return json({ok:true,id,pay_url:s.url});
+  return json({ok:true,id,provider:'stripe',pay_url:s.url});
  }catch{return json({ok:false,code:'temporarily_unavailable',id},503);}
 }

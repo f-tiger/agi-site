@@ -1,8 +1,8 @@
 # When Will AGI Arrive? Every Major Forecast Compared (2026)
 
-_Last updated: September 6, 2026 · Updated as verdicts change_
+_Last updated: December 7, 2026 · Synced with live graded verdicts_
 
-**Answer:** No consensus — but the range has narrowed sharply. Public AGI forecasts now cluster between 2026 and 2047: Musk says 2026, Aschenbrenner 2027, Hassabis ~50% by 2030, Metaculus 50% by 2033, and academic surveys 50% by 2047. Expert medians have compressed from roughly 2060 to roughly 2033 in about six years.
+**Answer:** No consensus — and the earliest 2026 call is days from expiring. Public AGI forecasts cluster between late 2026 and 2047: Elon Musk said end of 2026 (24 days remaining, unfulfilled on autonomous AI R&D), Leopold Aschenbrenner 2027, Demis Hassabis ~50% by 2030, Metaculus 50% by 2033, and academic surveys 50% by 2047. Expert medians compressed from ~2060 to ~2033 in six years.
 
 ## FAQ
 

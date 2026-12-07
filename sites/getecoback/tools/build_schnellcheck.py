@@ -23,6 +23,7 @@ Rules this file must keep:
 Idempotent: the bounded block is replaced in place on every run.
 """
 from html import escape
+import json
 from pathlib import Path
 import re
 import sys
@@ -32,6 +33,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from winter_products import PRODUCTS  # noqa: E402
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
+CATALOG_PATH = Path(__file__).resolve().parents[1] / 'data' / 'product-catalog.json'
+CATALOG = {
+    p['id']: p
+    for p in json.loads(CATALOG_PATH.read_text(encoding='utf-8')).get('products', [])
+    if p.get('status') == 'verified'
+}
 TAG = 'getecoback-21'
 START, END = '<!--EB_SCHNELLCHECK-->', '<!--/EB_SCHNELLCHECK-->'
 CTA = 'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *'
@@ -61,6 +68,12 @@ def target(ref):
     if ref in HUMIDIFIER_SEARCH:
         name, query = HUMIDIFIER_SEARCH[ref]
         return name, f'https://www.amazon.de/s?k={quote_plus(query)}&tag={TAG}', 'model-search'
+    if ref in CATALOG:
+        p = CATALOG[ref]
+        asin = p.get('asin')
+        if asin:
+            return p['name'], f'https://www.amazon.de/dp/{asin}?tag={TAG}', 'dp'
+        return p['name'], f'https://www.amazon.de/s?k={quote_plus(p["query"])}&tag={TAG}', 'model-search'
     raise KeyError(ref)
 
 
@@ -69,7 +82,20 @@ DEHUM_TWO = ('meaco-two-12', ['5,40 L/Tag bei 20 °C / 60 % RH', '136 W', '2,5-L
 DEHUM_ONE25 = ('meaco-one-25', ['4,8-Liter-Tank', 'seltener leeren'])
 DEHUM_COMFEE = ('comfee-mddf20', ['3-Liter-Tank', 'Feuchtigkeitskontrolle', 'Timer', 'Auto-Restart'])
 DEHUM_BOSCH = ('bosch-d4000-eu', ['Auto-, Nacht- und Wäschemodus', '2,5-Liter-Tank', 'kontinuierlicher Ablauf'])
+DRYER_BOSCH_9KG = ('bosch-wqg241001', ['Wärmepumpentrockner · max. 9 kg', 'Feuchtegeführtes Auto Dry', 'Stellmaß & E-Nr. vorab prüfen'])
+HEAT_IR600 = ('ir600', ['600 W Infrarotpaneel', 'mit Steckdosenthermostat', 'für gezielte Zonenwärme'])
+HEAT_FRITZ = ('fritz-302', ['DECT-ULE für FRITZ!Box', 'Zeitpläne am Heizkörper', 'Ventilgewinde M30 × 1,5 mm prüfen'])
 MEASURE = ('tp50', ['Temperatur und relative Feuchte am selben Ort'])
+
+HEAT_QM_SPEC = {
+    'title': 'Schnell-Check: Zonenwärme & Heizkörper-Regelung',
+    'rows': [
+        ('Gezielte Zonenwärme per Steckdose', *HEAT_IR600),
+        ('Vorhandene Heizkörper zeitsteuern', *HEAT_FRITZ),
+        ('Raumtemperatur & Feuchte prüfen', *MEASURE),
+    ],
+    'note': 'Direktstrom ersetzt keine Vollheizung im ungedämmten Dauerbetrieb. Heizlast und Laufzeit unten nach Raumgröße gegenrechnen.',
+}
 
 CARDS = {
     'guide/luftentfeuchter-gegen-schimmel.html': {
@@ -87,12 +113,16 @@ CARDS = {
         'note': 'Außerhalb der Saison vergleichen: Variante, 30-Tage-Preis und Lieferumfang beim Händler prüfen. Raumbedarf vorher mit dem BTU-Rechner schätzen.',
     },
     'waeschetrockner-oder-luftentfeuchter.html': {
-        'title': 'Schnell-Check: Wäsche ohne Trockner trocknen',
-        'rows': [('Wäscheraum um 20 °C, sparsam', *DEHUM_TWO),
-                 ('Fester Wäschemodus gewünscht', *DEHUM_BOSCH),
-                 ('Bewährtes Kompressorgerät', *DEHUM_COMFEE)],
-        'note': 'Der Rechner unten vergleicht die Stromkosten beider Wege mit deinen eigenen Werten.',
+        'title': 'Schnell-Check: Entfeuchter oder Wärmepumpentrockner?',
+        'rows': [('Entfeuchter sparsam · Raum um 20 °C', *DEHUM_TWO),
+                 ('Entfeuchter mit 3-Liter-Tank', *DEHUM_COMFEE),
+                 ('Wärmepumpentrockner · bis 9 kg', *DRYER_BOSCH_9KG)],
+        'note': 'Der Rechner unten vergleicht die Stromkosten beider Wege mit deinen eigenen Werten — erst rechnen, dann entscheiden.',
     },
+    'guide/heizung-20-qm.html': HEAT_QM_SPEC,
+    'guide/heizung-30-qm.html': HEAT_QM_SPEC,
+    'guide/heizung-40-qm.html': HEAT_QM_SPEC,
+    'guide/heizung-50-qm.html': HEAT_QM_SPEC,
     'guide/richtig-lueften-im-winter.html': {
         'title': 'Schnell-Check: Lüften reicht nicht?',
         'steps': [('1. Erst messen', 'Hilft Lüften gerade?', 'moisture-check'),

@@ -17,19 +17,28 @@ export async function onRequestGet(ctx) {
   try{if(env.HITS){await ensureWeb3(env.HITS);database=true;}}catch{}
   const wallet=await web3Health(env);
   const blockers=[];
-  if(!env.STRIPE_SECRET_KEY)blockers.push('缺 STRIPE_SECRET_KEY：服务端无法创建结账订单');
-  if(!env.STRIPE_WEBHOOK_SECRET)blockers.push('缺 STRIPE_WEBHOOK_SECRET：无法验签到账通知');
+  const usingCreem=cfg.provider==='creem';
+  if(usingCreem){
+   if(!cfg.product_id)blockers.push('缺 CREEM_AD_PRODUCT_ID（或 CREEM_PRODUCT_ID）：服务端无法创建 Creem 结账会话');
+   if(!cfg.webhook_secret)blockers.push('缺 CREEM_WEBHOOK_SECRET：无法验签 Creem 到账通知');
+   if(!cfg.ready)blockers.push('检查 CREEM_API_KEY 模式（test/live）与产品 ID 格式是否匹配');
+  }else{
+   if(!env.STRIPE_SECRET_KEY)blockers.push('缺 CREEM_API_KEY（或 STRIPE_SECRET_KEY）：服务端无法创建法币卡结账订单');
+   if(!env.STRIPE_WEBHOOK_SECRET)blockers.push('缺 CREEM_WEBHOOK_SECRET（或 STRIPE_WEBHOOK_SECRET）：无法验签到账通知');
+   if(env.STRIPE_SECRET_KEY&&!cfg.ready)blockers.push('检查 Stripe key 与 ADS_STRIPE_MODE 是否匹配');
+  }
   if(!cfg.valid)blockers.push('价格、币种或投放天数配置无效');
   if(!database)blockers.push('订单数据库不可用');
-  if(env.STRIPE_SECRET_KEY&&!cfg.ready)blockers.push('检查 Stripe key 与 ADS_STRIPE_MODE 是否匹配');
   if(!wallet.ready)blockers.push('Web3 待配置或后台链上核验尚未正常运行');
-  return json({ok:true,selling:(cfg.ready||wallet.ready)&&database,mode:wallet.ready?(wallet.network.live?'live':'test'):cfg.mode,
+  return json({ok:true,selling:(cfg.ready||wallet.ready)&&database,mode:cfg.ready?cfg.mode:(wallet.ready?(wallet.network.live?'live':'test'):cfg.mode),
+   card_provider:cfg.provider,
    rails:{card:cfg.ready&&database,wallet:wallet.ready&&database},
-   configured:{stripe_api:!!env.STRIPE_SECRET_KEY,stripe_webhook:!!env.STRIPE_WEBHOOK_SECRET,database,
+   configured:{creem_api:!!env.CREEM_API_KEY,creem_product:!!cfg.product_id,creem_webhook:!!cfg.webhook_secret,
+    stripe_api:!!env.STRIPE_SECRET_KEY,stripe_webhook:!!env.STRIPE_WEBHOOK_SECRET,database,
     payment_link:!!env.ADS_PAYMENT_LINK,wallet:!!env.ADS_WALLET,claim_secret:!!env.ADS_WATCH_SECRET},
    web3:{configured:wallet.configured,enabled:wallet.enabled,watch_healthy:wallet.healthy,chain:wallet.chain,token:wallet.network?.token||'',price_cents:wallet.cents,quote_extra_max:'0.009999'},
    price_cents:cfg.price||0,currency:cfg.currency.toUpperCase(),days:cfg.days,slots:3,blockers,
-   hint:'配置齐全不代表已完成真实付款验收。新订单支持 Web3 与 Stripe；Web3 按链上已确认的精确金额验款。旧订单继续保留。'});
+   hint:'配置齐全不代表已完成真实付款验收。新订单支持 Creem（国际卡 / Apple Pay / MoR 账单）与 Web3 USDT 双轨收银；Web3 按链上已确认的精确金额验款。旧订单继续保留。'});
  }
  if(!env.HITS)return json({ok:false,ads:[]},503);
  const rawCat=String(u.searchParams.get('cat')||'');

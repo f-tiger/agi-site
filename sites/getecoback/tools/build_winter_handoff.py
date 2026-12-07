@@ -17,12 +17,24 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = ROOT / "site" / "guide"
+SITE = ROOT / "site"
+GUIDE = SITE / "guide"
 MARKER_RE = re.compile(r"\n?<!--EB_WINTER_HANDOFF-->.*?<!--/EB_WINTER_HANDOFF-->\n?", re.S)
 
 BOX_STYLE = (
     "background:#f3f8fc;border:1px solid #c9dff0;border-left:4px solid #0f6ba8;"
     "border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14.5px;line-height:1.55;color:#1a2733;"
+)
+
+EN_WINTER_AC_CALLOUT = (
+    f'<!--EB_WINTER_HANDOFF--><aside class="eb-winter-handoff" aria-label="Winter heating and humidity check" style="{BOX_STYLE}">'
+    '<strong style="display:block;color:#0a4d7a;margin-bottom:4px;">❄️ Visiting in winter? Compare zone heating &amp; indoor laundry drying</strong>'
+    '<p style="margin:0 0 6px;">Off-season portable AC research often overlaps with cold-season room heating or window condensation. Compare kWh running costs before buying a winter appliance:</p>'
+    '<p style="margin:0;">'
+    '🔥 <a href="/en/guide/electric-heater-40-sqm.html" style="font-weight:700;">Electric heater sizing &amp; kWh cost (40 m²) →</a> · '
+    '💧 <a href="/en/guide/dehumidifier-20-sqm.html" style="font-weight:700;">Dehumidifier sizing (20 m²) →</a> · '
+    '👕 <a href="/en/guide/dehumidifier-drying-clothes-cost.html" style="font-weight:700;">Drying clothes indoors: cost calculator →</a></p>'
+    '</aside><!--/EB_WINTER_HANDOFF-->\n'
 )
 
 CALLOUTS: dict[str, str] = {
@@ -46,6 +58,16 @@ CALLOUTS: dict[str, str] = {
         '🔥 <a href="/guide/klimaanlage-mit-heizfunktion.html" style="font-weight:700;">Klimaanlage mit Heizfunktion →</a> · '
         '🪟 <a href="/guide/thermovorhang-ratgeber.html" style="font-weight:700;">Thermovorhang am kalten Fenster →</a> · '
         '💧 <a href="/guide/luftentfeuchter-keller.html" style="font-weight:700;">10-°C-Keller-Entfeuchter prüfen →</a></p>'
+        '</aside><!--/EB_WINTER_HANDOFF-->\n'
+    ),
+    "was-bedeutet-btu.html": (
+        f'<!--EB_WINTER_HANDOFF--><aside class="eb-winter-handoff" aria-label="Winter-Hinweis BTU und Heizleistung" style="{BOX_STYLE}">'
+        '<strong style="display:block;color:#0a4d7a;margin-bottom:4px;">❄️ BTU im Winter umrechnen? Heizleistung (kW) &amp; Wärmepumpen-Check</strong>'
+        '<p style="margin:0 0 6px;">9.000 BTU/h entsprechen rund 2,6 kW, 12.000 BTU/h rund 3,5 kW thermischer Leistung. Wenn du ein Klimagerät mit Wärmepumpe zum Übergangs- oder Zonenheizen prüfst, vergleiche vorab Strombedarf und Geräteklasse:</p>'
+        '<p style="margin:0;">'
+        '🔥 <a href="/guide/klimaanlage-mit-heizfunktion.html" style="font-weight:700;">Klimaanlage mit Heizfunktion (Wärmepumpe) →</a> · '
+        '🧮 <a href="/guide/heizkosten-vergleich-rechner.html" style="font-weight:700;">Heizkosten-Vergleichsrechner →</a> · '
+        '📦 <a href="/guide/midea-portasplit-kaufen.html#portasplit-original-angebot" style="font-weight:700;">Midea PortaSplit (Heiz- &amp; Kühlbetrieb) prüfen →</a></p>'
         '</aside><!--/EB_WINTER_HANDOFF-->\n'
     ),
     "mobile-klimaanlage-ueberwintern.html": (
@@ -84,11 +106,13 @@ CALLOUTS: dict[str, str] = {
         '<a href="#ablauf-vor-kauf" style="display:inline-flex;align-items:center;min-height:42px;padding:7px 13px;border-radius:8px;background:#fff;border:1px solid #9ab5c9;color:#1a2733;font-weight:700;text-decoration:none;">Schlauchablauf vor Kauf prüfen ↓</a>'
         '</div></nav><!--/EB_WINTER_HANDOFF-->\n'
     ),
+    "en/guide/best-portable-air-conditioner-italy.html": EN_WINTER_AC_CALLOUT,
+    "en/guide/best-portable-air-conditioner-europe-heatwave.html": EN_WINTER_AC_CALLOUT,
 }
 
 
 def inject_one(filename: str, block: str) -> bool:
-    path = GUIDE / filename
+    path = (SITE / filename) if "/" in filename else (GUIDE / filename)
     if not path.exists():
         raise FileNotFoundError(path)
     original = path.read_text(encoding="utf-8")

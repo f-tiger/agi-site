@@ -17,14 +17,24 @@ export async function ensure(db) { await db.batch(SCHEMA.map(s=>db.prepare(s)));
 export const seconds = ()=>Math.floor(Date.now()/1000);
 export async function digest(value) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 export function settings(env) {
- const price=Number(env.ADS_PRICE_CENTS), days=Number(env.ADS_DAYS||30), currency=String(env.ADS_CURRENCY||'EUR').toLowerCase();
+ const price=Number(env.ADS_PRICE_CENTS||4900), days=Number(env.ADS_DAYS||30), currency=String(env.ADS_CURRENCY||'USD').toLowerCase();
  const valid=Number.isSafeInteger(price)&&price>0&&price<=1000000&&Number.isSafeInteger(days)&&days>0&&days<=366&&['eur','usd','gbp'].includes(currency);
+ let origin=String(env.ADS_PUBLIC_ORIGIN||'https://baipiaoji.com');
+ let originOK=false;try{const u=new URL(origin);originOK=u.protocol==='https:'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash;origin=u.origin;}catch{}
+ const creemKey=String(env.CREEM_API_KEY||'').trim();
+ const creemProduct=String(env.CREEM_AD_PRODUCT_ID||env.CREEM_PRODUCT_ID||'').trim();
+ const creemSecret=String(env.CREEM_WEBHOOK_SECRET||env.CREEM_WEBHOOK_SECRET_V2||'').trim();
+ if(creemKey){
+  const isTestKey=creemKey.startsWith('creem_test_')||env.ADS_CREEM_MODE==='test';
+  const mode=env.ADS_CREEM_MODE||(isTestKey?'test':'live');
+  const keyOK=['live','test'].includes(mode)&&(mode==='test'?isTestKey:!creemKey.startsWith('creem_test_'));
+  const prodOK=/^prod_[A-Za-z0-9]+$/.test(creemProduct);
+  return {provider:'creem',price,days,currency,mode,origin,valid,product_id:creemProduct,webhook_secret:creemSecret,ready:valid&&originOK&&!!env.HITS&&keyOK&&prodOK&&!!creemSecret};
+ }
  const mode=env.ADS_STRIPE_MODE||'live';
  const key=String(env.STRIPE_SECRET_KEY||'');
  const keyOK=['live','test'].includes(mode)&&(mode==='test'?/^(sk|rk)_test_/:/^(sk|rk)_live_/).test(key);
- let origin=String(env.ADS_PUBLIC_ORIGIN||'https://baipiaoji.com');
- let originOK=false;try{const u=new URL(origin);originOK=u.protocol==='https:'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash;origin=u.origin;}catch{}
- return {price,days,currency,mode,origin,valid,ready:valid&&originOK&&!!env.HITS&&keyOK&&!!env.STRIPE_WEBHOOK_SECRET};
+ return {provider:'stripe',price,days,currency,mode,origin,valid,ready:valid&&originOK&&!!env.HITS&&keyOK&&!!env.STRIPE_WEBHOOK_SECRET};
 }
 export function validate(b) {
  const name=String(b.name||'').trim(), pitch=String(b.pitch||'').trim();
@@ -37,6 +47,24 @@ export function validate(b) {
  const banned=['casino','gambling','betting','porn','escort','nsfw','crack','keygen','nulled','phishing','airdrop','forex signal','博彩','赌博','色情','成人','破解','私服','刷单','代开'];
  if(banned.some(w=>(name+' '+pitch+' '+host).toLowerCase().includes(w)))return {error:'refused'};
  return {name,pitch,url:u.href,cat:b.cat,lang:b.lang==='en'?'en':'zh'};
+}
+export async function creem(env,path,payload,mode='live') {
+ const base=mode==='test'?'https://test-api.creem.io/v1/':'https://api.creem.io/v1/';
+ const headers={'x-api-key':String(env.CREEM_API_KEY||'').trim(),'Accept':'application/json'};
+ if(payload)headers['Content-Type']='application/json';
+ const r=await fetch(base+path,{method:payload?'POST':'GET',headers,body:payload?JSON.stringify(payload):undefined,signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw Error('payment_provider_unavailable');
+ return r.json();
+}
+export async function creemSignature(secret,header,raw) {
+ const clean=String(header||'').trim().replace(/^sha256=/i,'').toLowerCase();
+ if(!secret||!/^[a-f0-9]{64}$/.test(clean))return false;
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const bytes=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(raw));
+ const want=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(clean.length!==want.length)return false;
+ let d=0;for(let i=0;i<want.length;i++)d|=clean.charCodeAt(i)^want.charCodeAt(i);
+ return d===0;
 }
 export async function stripe(env,path,form,key) {
  const headers={Authorization:`Bearer ${env.STRIPE_SECRET_KEY}`,'Stripe-Version':'2025-06-30.basil'};
@@ -59,6 +87,33 @@ export function publicStatus(row,now=seconds()) {
  let state=row.state;
  if(state==='paid')state=now<row.starts_at?'queued':now>=row.ends_at?'expired':'live';
  return {ok:true,id:row.id,state,slot:row.slot,starts_at:row.starts_at?new Date(row.starts_at*1000).toISOString():null,ends_at:row.ends_at?new Date(row.ends_at*1000).toISOString():null,cat:row.cat};
+}
+export async function fulfillCreem(db,obj,eventID,eventType,now=seconds()) {
+ const id=obj?.metadata?.bpj_order||obj?.request_id;
+ const row=await db.prepare('SELECT * FROM bpj_ad_checkout WHERE id=?').bind(id||'').first();
+ if(!row)throw Error('order_not_found');
+ const order=obj?.order||{};
+ const livemode=obj?.mode==='prod'||obj?.mode==='live'?1:0;
+ const sessionID=String(obj?.id||'');
+ const txID='creem:'+String(order.transaction||order.id||sessionID);
+ const subtotal=Number(order.sub_total??order.amount??row.price_cents);
+ const tax=Number(order.tax_amount??0);
+ const total=Number(order.amount_paid??order.amount_due??(subtotal+tax));
+ const currency=String(order.currency||row.currency).toLowerCase();
+ if(!/^ch_/.test(sessionID)||livemode!==row.livemode||(row.session&&row.session!==sessionID)||
+    subtotal!==row.price_cents||currency!==row.currency||!Number.isSafeInteger(tax)||tax<0)
+  return {ok:false,code:'payment_mismatch'};
+ const active=['creating','pending'].includes(row.state);
+ if(!active)return {ok:true,code:'already',...publicStatus(row,now)};
+ const p=(sql,...args)=>db.prepare(sql).bind(...args);
+ await db.batch([
+  p(`UPDATE bpj_ad_checkout SET session=?,intent=?,total_cents=?,tax_cents=?,paid_at=?,
+    state=COALESCE((SELECT reason FROM bpj_ad_reversals WHERE intent=?),'pending')
+    WHERE id=? AND state IN ('creating','pending')`,sessionID,txID,total,tax,now,txID,id),
+  ...scheduleStatements(db,row,now),
+  p('INSERT OR IGNORE INTO bpj_ad_events(id,type,created) VALUES(?,?,?)',eventID,eventType,now)
+ ]);
+ return publicStatus(await p('SELECT * FROM bpj_ad_checkout WHERE id=?',id).first(),now);
 }
 // All statements run in ONE D1 transaction. Lane selection is serialized with the
 // update, so two concurrent payments cannot reserve the same lane/time interval.
