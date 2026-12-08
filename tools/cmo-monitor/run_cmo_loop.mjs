@@ -246,6 +246,7 @@ export async function collectD1FunnelMetrics({
 
   const funnel7d = {
     submitPostViews: 0,
+    statusLookupViews: 0,
     vendorCardViews: 0,
     livePreflightScans: 0,
     siteReadyClicks: 0,
@@ -264,6 +265,7 @@ export async function collectD1FunnelMetrics({
             WHERE d >= ?
               AND path IN (
                 '/biz/from-submit/view',
+                '/biz/status-lookup/view',
                 '/biz/trigger/vendor-view',
                 '/biz/preflight/ok',
                 '/biz/siteready/click',
@@ -277,6 +279,7 @@ export async function collectD1FunnelMetrics({
     });
     const map = new Map(hitRows.map((r) => [String(r.path), Number(r.n) || 0]));
     funnel7d.submitPostViews = map.get('/biz/from-submit/view') || 0;
+    funnel7d.statusLookupViews = map.get('/biz/status-lookup/view') || 0;
     funnel7d.vendorCardViews = map.get('/biz/trigger/vendor-view') || 0;
     funnel7d.livePreflightScans = map.get('/biz/preflight/ok') || 0;
     funnel7d.siteReadyClicks = map.get('/biz/siteready/click') || 0;
@@ -345,6 +348,39 @@ export async function collectD1FunnelMetrics({
     }
   }
 
+  const siteReadyWeb7d = {
+    externalScansOk: 0,
+    externalCheckoutStartsOk: 0,
+    externalCheckoutErrors: 0,
+    externalUnlocksOk: 0,
+    emailS30Events: 0,
+  };
+  if (tables.has('sr_web_telemetry')) {
+    const webRows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT stage, utm_bucket, outcome, SUM(calls) AS n
+            FROM sr_web_telemetry
+            WHERE day >= ? AND traffic_class != 'ci_probe'
+            GROUP BY stage, utm_bucket, outcome`,
+      params: [day7d],
+      fetchImpl,
+    });
+    for (const wr of webRows) {
+      const n = Number(wr.n) || 0;
+      if (wr.utm_bucket === 'email_s30') siteReadyWeb7d.emailS30Events += n;
+      if (wr.stage === 'audit_preview' && wr.outcome === 'ok') {
+        siteReadyWeb7d.externalScansOk += n;
+      } else if (wr.stage === 'checkout_start') {
+        if (wr.outcome === 'ok') siteReadyWeb7d.externalCheckoutStartsOk += n;
+        else siteReadyWeb7d.externalCheckoutErrors += n;
+      } else if (wr.stage === 'unlock_verify' && wr.outcome === 'ok') {
+        siteReadyWeb7d.externalUnlocksOk += n;
+      }
+    }
+  }
+
   return {
     configured: true,
     error: null,
@@ -369,6 +405,7 @@ export async function collectD1FunnelMetrics({
       externalUnverifiedCalls: mcpExternalCalls7d,
       ciProbeCallsExcluded: mcpCiCalls7d,
     },
+    siteReadyWeb7d,
   };
 }
 
@@ -745,15 +782,21 @@ export function diagnoseNextBestAction(report) {
   const clicks =
     (report.d1?.submitFunnel7d?.siteReadyClicks || 0) +
     (report.d1?.submitFunnel7d?.sponsorCtaClicks || 0);
+  const srCheckoutStarts = report.d1?.siteReadyWeb7d?.externalCheckoutStartsOk || 0;
+  const srCheckoutErrors = report.d1?.siteReadyWeb7d?.externalCheckoutErrors || 0;
   const drafts =
     (report.d1?.checkoutIntentAndOrders?.bpjCardDraftsCreated || 0) +
-    (report.d1?.checkoutIntentAndOrders?.bpjWeb3OrdersIntent || 0);
+    (report.d1?.checkoutIntentAndOrders?.bpjWeb3OrdersIntent || 0) +
+    srCheckoutStarts;
 
+  if (srCheckoutErrors > 0) {
+    return `SITEREADY CHECKOUT API ERROR DETECTED (${srCheckoutErrors} failed /api/checkout attempt(s)): Inspect Creem product IDs & Worker env secrets.`;
+  }
   if (netUsd > 0) {
     return `REVENUE ACTIVE ($${netUsd.toFixed(2)} verified net): Double down on top-converting SKU and keep 6h rail watch green.`;
   }
   if (drafts > 0 && netUsd === 0) {
-    return `CHECKOUT DROPOFF DETECTED (${drafts} order draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.`;
+    return `CHECKOUT DROPOFF DETECTED (${drafts} order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.`;
   }
   if (views >= 20 && clicks === 0) {
     return `POST-SUBMIT CTR BOTTLENECK (${views} post-submit views, ${scans} live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.`;
@@ -767,6 +810,7 @@ export function renderScoreboardMarkdown(report) {
   const f = report.d1?.submitFunnel7d || {};
   const co = report.d1?.checkoutIntentAndOrders || {};
   const mcp = report.d1?.siteReadyMcp7d || {};
+  const srw = report.d1?.siteReadyWeb7d || {};
   const r = report.railHealth?.rails || {};
   const badge = (ok) => (ok ? 'PASS' : 'ALERT');
 
@@ -783,6 +827,7 @@ export function renderScoreboardMarkdown(report) {
     '| --- | --- | --- |',
     `| **Creem Verified Net Revenue (USD)** | **$${Number(c.verifiedNetUsd || 0).toFixed(2)}** (${c.verifiedPaidOrders || 0} paid orders) | Verified Paid Revenue (\`amount_paid > 0\`) |`,
     `| Creem $0 Test / Promo Rows Excluded | ${c.zeroDollarTestOrPromoOrders || 0} | Test / Non-Revenue (Excluded) |`,
+    `| SiteReady Web Checkout Starts / Unlocks | ${srw.externalCheckoutStartsOk || 0} starts (Errors: ${srw.externalCheckoutErrors || 0} / Unlocked: ${srw.externalUnlocksOk || 0}) | Checkout Intent -> Verified Unlock |`,
     `| BaiPiaoJi Card Checkout Drafts Created | ${co.bpjCardDraftsCreated || 0} (Paid: ${co.bpjCardPaidOrders || 0}) | Checkout Intent -> Verified Paid |`,
     `| BaiPiaoJi Web3 BSC USDT Orders Created | ${co.bpjWeb3OrdersIntent || 0} (Paid: ${co.bpjWeb3PaidOrders || 0}) | Checkout Intent -> On-Chain Paid |`,
     '',
@@ -791,9 +836,10 @@ export function renderScoreboardMarkdown(report) {
     '| Stage | Count | Notes |',
     '| --- | --- | --- |',
     `| New Real Tool Submissions (Last 24h / 7d / Total) | **${sub.last24h ?? 'n/a'}** / **${sub.last7d ?? 'n/a'}** / ${sub.totalReal ?? 'n/a'} | Organic Feishu/Tencent-doc founder inflow |`,
-    `| Post-Submit Receipt Views (\`/biz/from-submit/view\`) | ${f.submitPostViews ?? 0} | Founders seeing post-submit receipt card |`,
-    `| Live 1.5s Domain Preflight Scans (\`/biz/preflight/ok\`) | ${f.livePreflightScans ?? 0} | Auto-audited WCAG 2.2 AA & \`llms.txt\` on founder URL |`,
-    `| SiteReady $9.90 Fix-Pack Clicks (\`/biz/siteready/click\`) | ${f.siteReadyClicks ?? 0} | High-intent clicks to \`siteready.agiscorecard.com/?url=\` |`,
+    `| Post-Submit Receipt Views (\`/biz/from-submit/view\`) | ${f.submitPostViews ?? 0} (Status lookups: ${f.statusLookupViews ?? 0}) | Founders seeing post-submit or \`?check=\` card |`,
+    `| Live 1.5s Domain Preflight Scans (\`/biz/preflight/ok\`) | ${f.livePreflightScans ?? 0} | Auto-audited WCAG 2.2 AA & \`/llms.txt\` on founder URL |`,
+    `| SiteReady Free Preview Clicks (\`/biz/siteready/click\`) | ${f.siteReadyClicks ?? 0} | High-intent clicks to \`siteready.agiscorecard.com/?url=\` |`,
+    `| SiteReady Direct Web Scans (Total / Email S-30) | **${srw.externalScansOk ?? 0}** (Email S-30 events: ${srw.emailS30Events ?? 0}) | Zero-PII direct \`siteready.agiscorecard.com\` scans |`,
     `| BaiPiaoJi $9.90 / 14d Sponsor Clicks (\`vendor-sponsor\`) | ${f.sponsorCtaClicks ?? 0} | High-intent clicks to prefilled \`/advertise#adForm\` |`,
     `| **Post-Submit Commercial CTR** | **${Number(f.postSubmitActionCtrPct || 0).toFixed(2)}%** | Closed-window \`(SiteReady + Sponsor clicks) / Post-submit views\` |`,
     `| SiteReady Remote MCP Calls (External vs CI Excluded) | **${mcp.externalUnverifiedCalls ?? 0}** (CI excluded: ${mcp.ciProbeCallsExcluded ?? 0}) | Bounded zero-PII counter (\`io.github.f-tiger/siteready-ai\`) |`,
@@ -853,6 +899,7 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
 
   const vendorViews = eventMap.get('/biz/trigger/vendor-view') ?? Number(trig['vendor-view'] || 0);
   const submitPostViews = eventMap.get('/biz/from-submit/view') ?? vendorViews;
+  const statusLookupViews = eventMap.get('/biz/status-lookup/view') ?? 0;
   const livePreflightScans = eventMap.get('/biz/preflight/ok') ?? 0;
   const siteReadyClicks = eventMap.get('/biz/siteready/click') ?? 0;
   const sponsorCtaClicks =
@@ -884,6 +931,8 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     }
   }
 
+  const wf = mcp?.webFunnel || {};
+
   return {
     configured: true,
     source: 'bpj_edge_runtime_aggregates',
@@ -897,6 +946,7 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     },
     submitFunnel7d: {
       submitPostViews,
+      statusLookupViews,
       vendorCardViews: vendorViews,
       livePreflightScans,
       siteReadyClicks,
@@ -914,6 +964,13 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     siteReadyMcp7d: {
       externalUnverifiedCalls: Number(mcp?.totals?.externalUnverifiedCalls || 0),
       ciProbeCallsExcluded: Number(mcp?.totals?.ciProbeCallsExcludedFromBusiness || 0),
+    },
+    siteReadyWeb7d: {
+      externalScansOk: Number(wf.externalScansOk || 0),
+      externalCheckoutStartsOk: Number(wf.externalCheckoutStartsOk || 0),
+      externalCheckoutErrors: Number(wf.externalCheckoutErrors || 0),
+      externalUnlocksOk: Number(wf.externalUnlocksOk || 0),
+      emailS30Events: Number(wf.byUtmBucket?.email_s30 || 0),
     },
   };
 }

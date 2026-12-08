@@ -6687,7 +6687,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <h3>${zh ? '✅ 投稿已进核实队列 · 你的官网实时预检与加速选项' : '✅ Submission queued · Live site preflight & visibility options'}</h3>
           <div id="livePreflightBox" class="receipt-diag-box" hidden></div>
           <div class="receipt-cta-row">
-            <a id="postSubmitSiteReadyLink" class="receipt-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🛠️ 查看官网预检详情 & $9.90 一键修复包 ↗' : '🛠️ View site audit & $9.90 instant Fix-Pack ↗'}</a>
+            <a id="postSubmitSiteReadyLink" class="receipt-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看完整预检报告（可选 $9.90 导出修复包）↗' : '🔍 View free full audit preview (optional $9.90 Fix-Pack) ↗'}</a>
             <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit#adForm" data-commercial-action="vendor-sponsor">${zh ? '🚀 不等免费队列：$9.90 / 14 天类目置顶 →' : '🚀 Skip waiting: $9.90 / 14-day category slot →'}</a>
           </div>
           <p id="postSubmitSiteReady" style="font-size:12.5px;margin:8px 0">${zh ? '免费等候核实即可，不需要付款。独立赞助位（$9.90 / 14 天尝鲜排期，支持国际卡 / Apple Pay 自动开具账单或链上 USDT）买到的是标注为广告的展示，不是收录、排序或更快的审核；没有曝光、点击或销量保证。' : 'You can wait for verification for free. A separate sponsored placement ($9.90 / 14-day trial slot via card / Apple Pay with tax invoice or on-chain USDT) buys labeled ad space, not inclusion, ranking or faster review. Views, clicks and sales are not guaranteed.'}</p>
@@ -6806,32 +6806,63 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     targetEl.className='receipt-diag-box';
     targetEl.hidden=false;
     targetEl.textContent=ZH
-      ?('⏳ 正在对 '+hostLabel+' 运行 1.5 秒 WCAG 2.2 AA 无障碍与 llms.txt 实时预检…')
-      :('⏳ Running 1.5s WCAG 2.2 AA & llms.txt preflight scan on '+hostLabel+'…');
+      ?('⏳ 正在对 '+hostLabel+' 运行 1.5 秒 WCAG 2.2 AA 无障碍与 /llms.txt 实时预检…')
+      :('⏳ Running 1.5s WCAG 2.2 AA & /llms.txt preflight scan on '+hostLabel+'…');
     fetch('/api/preflight-preview?url='+encodeURIComponent(cleanOrigin))
       .then(function(r){return r.json().catch(function(){return{ok:false}})})
       .then(function(d){
         if(!d||!d.ok){
           targetEl.textContent=ZH
-            ?('💡 已为 '+hostLabel+' 准备好无障碍合规（WCAG 2.2 AA）与 Nov 2026 llms.txt v2.1 深度扫描通道，点击下方按钮立即免费查看完整预检结果：')
-            :('💡 Instant WCAG 2.2 AA & Nov 2026 llms.txt v2.1 deep scan is ready for '+hostLabel+'. Click below to inspect your live preview:');
+            ?('💡 已为 '+hostLabel+' 准备好无障碍合规（WCAG 2.2 AA）与 Nov 2026 llms.txt v2.1 免费扫描预览，点击下方按钮立即免费查看：')
+            :('💡 Free instant WCAG 2.2 AA & Nov 2026 llms.txt v2.1 preview is ready for '+hostLabel+'. Click below to inspect your report:');
           return;
         }
         if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/preflight/ok');
         var errs=Number(d.errorCount)||0, warns=Number(d.warningCount)||0, links=Number(d.linkCount)||0;
         var passed=Number(d.passedChecks)||0, total=Number(d.totalChecks)||6;
-        if(errs>0||warns>0){
-          var detail=d.topCriterion?('（首项：'+d.topCriterion+(d.topIssue?' — '+d.topIssue:'')+'）'):'';
-          targetEl.className='receipt-diag-box';
-          targetEl.textContent=ZH
-            ?('⚠️ 实时检出 '+(d.host||hostLabel)+' 存在 '+errs+' 项 WCAG 2.2 AA 无障碍报错、'+warns+' 项警告（DOM 检查通过 '+passed+'/'+total+'）'+detail+'；同时已提取 '+links+' 条同源链接可立即生成标准 llms.txt（$9.90 解锁完整修复包 + Cursor/Claude 自动修复提示词）。')
-            :('⚠️ Live scan found '+errs+' WCAG 2.2 AA error(s) and '+warns+' warning(s) on '+(d.host||hostLabel)+' ('+passed+'/'+total+' DOM checks passed)'+(d.topCriterion?' [Top: '+d.topCriterion+']':'')+'. Extracted '+links+' same-origin links ready for Nov 2026 llms.txt v2.1 ($9.90 unlocks full Fix-Pack + Cursor/Claude auto-fix prompt).');
+        var hasLlms=d.hasNativeLlmsTxt===true, missingLlms=d.hasNativeLlmsTxt===false;
+        var isAllClean=(errs===0&&warns===0&&hasLlms);
+        targetEl.className=isAllClean?'receipt-diag-box is-clean':'receipt-diag-box';
+        targetEl.textContent='';
+
+        var titleLine=document.createElement('div');
+        titleLine.style.fontWeight='700';
+        titleLine.style.marginBottom='4px';
+        titleLine.textContent=ZH
+          ?('📊 '+(d.host||hostLabel)+' 实时预检快照（点击下方按钮免费查看完整代码级预览）：')
+          :('📊 Live preflight snapshot for '+(d.host||hostLabel)+' (click below for free full preview):');
+        targetEl.appendChild(titleLine);
+
+        var row1=document.createElement('div');
+        if(missingLlms){
+          row1.textContent=ZH
+            ?('• AI 搜索索引 (/llms.txt)：❌ 未检测到原生 /llms.txt（ChatGPT / Perplexity 缺少结构化索引；已提取 '+links+' 条同源链接可立即免费预览 v2.1 模板）')
+            :('• AI Search Index (/llms.txt): ❌ Missing native /llms.txt (extracted '+links+' same-origin links ready for free Nov 2026 v2.1 preview)');
+        }else if(hasLlms){
+          row1.textContent=ZH
+            ?('• AI 搜索索引 (/llms.txt)：✅ 已检测到 /llms.txt（另提取 '+links+' 条同源链接可核对 Nov 2026 v2.1 规范）')
+            :('• AI Search Index (/llms.txt): ✅ Detected /llms.txt ('+links+' same-origin links checked against Nov 2026 v2.1 spec)');
         }else{
-          targetEl.className='receipt-diag-box is-clean';
-          targetEl.textContent=ZH
-            ?('✅ '+(d.host||hostLabel)+' 已通过基础 '+passed+'/'+total+' 项自动化 DOM 无障碍检查！已提取 '+links+' 条站内链接，可一键生成标准 Nov 2026 llms.txt v2.1 与合规徽章，让 ChatGPT / Perplexity 更容易准确引用你的产品。')
-            :('✅ '+(d.host||hostLabel)+' passed '+passed+'/'+total+' automated WCAG DOM checks! Extracted '+links+' internal links ready to export a Nov 2026 llms.txt v2.1 index & verified badge for ChatGPT / Perplexity citations.');
+          row1.textContent=ZH
+            ?('• AI 搜索索引 (/llms.txt)：已提取 '+links+' 条同源链接，可免费生成标准 Nov 2026 llms.txt v2.1 预览')
+            :('• AI Search Index (/llms.txt): Extracted '+links+' same-origin links ready for free Nov 2026 v2.1 preview');
         }
+        targetEl.appendChild(row1);
+
+        var row2=document.createElement('div');
+        row2.style.marginTop='3px';
+        if(errs>0||warns>0){
+          var locPart=d.topSelector?(' @ '+d.topSelector):'';
+          var critPart=d.topCriterion?(' ['+d.topCriterion+locPart+(d.topIssue?' — '+d.topIssue:'')+']'):'';
+          row2.textContent=ZH
+            ?('• 欧美无障碍合规 (WCAG 2.2 AA)：⚠️ 检出 '+errs+' 项报错、'+warns+' 项警告（DOM 检查通过 '+passed+'/'+total+'）'+critPart)
+            :('• WCAG 2.2 AA DOM Compliance: ⚠️ '+errs+' error(s), '+warns+' warning(s) ('+passed+'/'+total+' checks passed)'+critPart);
+        }else{
+          row2.textContent=ZH
+            ?('• 欧美无障碍合规 (WCAG 2.2 AA)：✅ 基础 '+passed+'/'+total+' 项自动化 DOM 无障碍检查零报错')
+            :('• WCAG 2.2 AA DOM Compliance: ✅ Passed '+passed+'/'+total+' automated DOM checks with 0 errors');
+        }
+        targetEl.appendChild(row2);
       })
       .catch(function(){
         targetEl.hidden=true;
@@ -6953,6 +6984,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       scOut.textContent=ZH?'请输入有效的公开 https:// 官方网址。':'Please enter a valid public https:// official URL.';
       return;
     }
+    if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/status-lookup/view');
     scOut.textContent=ZH?'正在核对队列…':'Checking queue…';
     fetch('/api/submission-status?url='+encodeURIComponent(clean))
       .then(function(r){return r.json().catch(function(){return{ok:false}})})
@@ -6968,10 +7000,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         var p=document.createElement('p');
         p.style.margin='6px 0';
         if(d.state==='listed'&&d.slug){
-          p.textContent=ZH?'已正式收录上站。你可以认领官方域名，或查看独立分类赞助位（$9.90 / 14 天）：':'Already verified and listed. You can claim your domain or review category sponsorship ($9.90 / 14 days):';
+          p.textContent=ZH?'✅ 已正式收录上站。你可以认领官方域名、查看下方官网实时预检，或自助投放分类赞助位（$9.90 / 14 天）：':'✅ Verified and listed. Claim your domain, inspect your live WCAG & llms.txt preflight below, or book a $9.90 / 14-day category sponsorship:';
           scOut.appendChild(p);
           var links=document.createElement('p');
-          links.style.margin='6px 0 0';
+          links.style.margin='6px 0';
           var a1=document.createElement('a');
           a1.href=BASE_PATH+'/tools/'+encodeURIComponent(d.slug)+'.html';
           a1.textContent=ZH?'查看工具页 →':'View listing →';
@@ -6979,19 +7011,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           var a2=document.createElement('a');
           a2.href=BASE_PATH+'/claim.html';
           a2.textContent=ZH?'域名认领 →':'Claim domain →';
-          a2.style.marginRight='12px';
-          var a3=document.createElement('a');
-          a3.href=BASE_PATH+'/advertise.html?source=status_listed#adForm';
-          a3.textContent=ZH?'$9.90 分类置顶赞助 →':'$9.90 Category sponsor →';
-          links.appendChild(a1);links.appendChild(a2);links.appendChild(a3);
+          links.appendChild(a1);links.appendChild(a2);
           scOut.appendChild(links);
-          return;
-        }
-        if(d.state==='queued'){
+        }else if(d.state==='queued'){
           var ym=d.created_month?(' ('+d.created_month+')'):'';
           p.textContent=ZH
-            ?('已在核实队列'+ym+'，无需重复提交。排期核实期间，可先查看官网实时无障碍与 llms.txt 预检，或自助投放 $9.90 / 14 天分类置顶赞助位：')
-            :('In the verification queue'+ym+' — no need to resubmit. While waiting, inspect your live WCAG & llms.txt preflight below, or book a $9.90 / 14-day category sponsorship:');
+            ?('⏳ 已在核实队列'+ym+'，无需重复提交。排期核实期间，可先免费查看官网实时无障碍与 /llms.txt 预检：')
+            :('⏳ In the verification queue'+ym+' — no need to resubmit. While waiting, inspect your free live WCAG & /llms.txt preflight below:');
           scOut.appendChild(p);
         }else{
           p.textContent=ZH
@@ -7003,19 +7029,20 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         diag.className='receipt-diag-box';
         scOut.appendChild(diag);
         runLivePreflight(d.origin||clean, diag);
-        var actions=document.createElement('p');
-        actions.style.margin='8px 0 0';
+        var actions=document.createElement('div');
+        actions.className='receipt-cta-row';
+        actions.style.marginTop='10px';
         var sLink=document.createElement('a');
         sLink.href=srUrl;
         sLink.target='_blank';
         sLink.rel='noopener';
+        sLink.className='receipt-btn-primary';
         sLink.dataset.sitereadyCta='bpj_status_lookup';
-        sLink.style.fontWeight='600';
-        sLink.style.marginRight='12px';
-        sLink.textContent=ZH?'打开完整报告 & $9.90 修复包 ↗':'Open full report & $9.90 Fix-Pack ↗';
+        sLink.textContent=ZH?'🔍 免费查看完整预检报告（可选 $9.90 修复包）↗':'🔍 View free full audit preview (optional $9.90 Fix-Pack) ↗';
         var adLink=document.createElement('a');
-        adLink.href=BASE_PATH+'/advertise.html?source=status_lookup#adForm';
-        adLink.textContent=ZH?'$9.90 / 14 天分类赞助位 →':'$9.90 / 14-day sponsor slot →';
+        adLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'#adForm';
+        adLink.className='receipt-btn-secondary';
+        adLink.textContent=ZH?'🚀 $9.90 / 14 天分类置顶赞助 →':'🚀 $9.90 / 14-day category slot →';
         actions.appendChild(sLink);
         actions.appendChild(adLink);
         scOut.appendChild(actions);
@@ -7032,6 +7059,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     var qCheck=new URLSearchParams(location.search).get('check');
     if(qCheck){
       scInput.value=qCheck;
+      var scBox=document.getElementById('statusCheck');
+      if(scBox){
+        scBox.style.padding='12px';
+        scBox.style.borderRadius='10px';
+        scBox.style.border='1.5px solid #2563eb';
+        scBox.style.background='rgba(37,99,235,.06)';
+        setTimeout(function(){
+          if(scBox.scrollIntoView)scBox.scrollIntoView({behavior:'smooth',block:'center'});
+        },120);
+      }
       renderStatusLookup(qCheck);
     }
   }

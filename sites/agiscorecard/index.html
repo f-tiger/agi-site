@@ -750,7 +750,7 @@
   <div style="max-width:960px; margin:0 auto 1rem; padding:0 1rem;">
     <form onsubmit="var q=this.q.value.trim();if(q){gtag('event','site_search',{location:'home',label:q.slice(0,80)});location='/search?q='+encodeURIComponent(q);}return false;"
       style="display:flex; gap:8px;">
-      <input name="q" type="search" autocomplete="off" placeholder="Search predictions, tools, investing…"
+      <input name="q" type="search" autocomplete="off" aria-label="Search predictions, tools, and investing" placeholder="Search predictions, tools, investing…"
         style="flex:1; background:var(--bg2); border:1px solid var(--border2); border-radius:10px; padding:11px 14px; color:var(--text); font-size:14.5px; outline:none; font-family:inherit;">
       <button type="submit" style="background:var(--accent); color:#fff; border:0; border-radius:10px; padding:0 18px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;">Search</button>
     </form>

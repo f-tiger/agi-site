@@ -132,7 +132,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def request(url, *, method="GET", data=None, token=None):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode() if data is not None else None
-    headers = {"User-Agent": "AGICapitalRadar/1.0 (+https://agiscorecard.com/capital-radar)", "Accept": "application/json, application/rss+xml, application/atom+xml, text/xml"}
+    ua = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0 AGICapitalRadar/1.0"
+        if url.startswith(ORIGIN)
+        else "AGICapitalRadar/1.0 (+https://agiscorecard.com/capital-radar)"
+    )
+    headers = {"User-Agent": ua, "Accept": "application/json, application/rss+xml, application/atom+xml, text/xml"}
     if payload is not None:
         headers["Content-Type"] = "application/json"
     if token:

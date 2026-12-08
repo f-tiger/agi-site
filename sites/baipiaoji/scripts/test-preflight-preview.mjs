@@ -19,6 +19,12 @@ import {
   const okRes = await handlePreflightPreview(
     new Request('https://baipiaoji.com/api/preflight-preview?url=https://video2text.co/app?secret=1'),
     async (url, init) => {
+      if (url === 'https://video2text.co/llms.txt') {
+        return new Response('<!doctype html><html><body>404 Not Found</body></html>', {
+          status: 404,
+          headers: { 'Content-Type': 'text/html' },
+        });
+      }
       assert.equal(url, 'https://siteready.agiscorecard.com/api/audit');
       const sent = JSON.parse(init.body);
       // Must strip path & query secrets, sending only clean origin
@@ -35,6 +41,7 @@ import {
                 {
                   wcagCriterion: 'WCAG 2.2 AA 1.1.1 Non-text Content',
                   message: '3 <img> elements are missing alt attributes.',
+                  selector: 'img.hero-banner',
                 },
               ],
             },
@@ -52,13 +59,16 @@ import {
   assert.equal(data.totalChecks, 6);
   assert.equal(data.errorCount, 3);
   assert.equal(data.linkCount, 14);
+  assert.equal(data.hasNativeLlmsTxt, false);
+  assert.equal(data.topSelector, 'img.hero-banner');
   assert.match(data.topCriterion, /WCAG 2\.2 AA/);
   assert.equal(summarizeSiteReadyAudit({ bareHost: 'a.com', origin: 'https://a.com' }, {}), null);
 }
 
-// 2. Test sr-mcp-telemetry bounded enum validation, DNT/GPC exclusions, CI separation & 7-day window
+// 2. Test sr-mcp-telemetry bounded enum validation, DNT/GPC exclusions, CI separation, web_funnel & 7-day window
 {
   const rows = new Map();
+  const webRows = new Map();
   const mockDb = {
     prepare(sql) {
       return {
@@ -68,11 +78,24 @@ import {
               if (sql.includes('INSERT INTO sr_mcp_telemetry')) {
                 const key = args.join('|');
                 rows.set(key, (rows.get(key) || 0) + 1);
+              } else if (sql.includes('INSERT INTO sr_web_telemetry')) {
+                const key = args.join('|');
+                webRows.set(key, (webRows.get(key) || 0) + 1);
               }
               return { success: true };
             },
             async all() {
               const [startDay, endDay] = args;
+              if (sql.includes('FROM sr_web_telemetry')) {
+                const results = [];
+                for (const [key, calls] of webRows.entries()) {
+                  const [day, stage, tier, utm_bucket, outcome, traffic_class] = key.split('|');
+                  if (day >= startDay && day <= endDay) {
+                    results.push({ day, stage, tier, utm_bucket, outcome, traffic_class, calls });
+                  }
+                }
+                return { results };
+              }
               const results = [];
               for (const [key, calls] of rows.entries()) {
                 const [day, tool, outcome, traffic_class, client_signal] = key.split('|');
@@ -149,7 +172,22 @@ import {
         tool: 'initialize',
         outcome: 'ok',
         trafficClass: 'ci_probe',
-        clientSignal: 'unknown',
+        clientSignal: 'user_agent:node_runtime',
+      }),
+    }),
+    env,
+  });
+  await postMcpEvent({
+    request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        surface: 'web_funnel',
+        stage: 'checkout_start',
+        tier: 'starter',
+        utmBucket: 'email_s30',
+        outcome: 'ok',
+        trafficClass: 'external_unverified',
       }),
     }),
     env,
@@ -167,6 +205,8 @@ import {
   assert.equal(rep.totals.ciProbeCallsExcludedFromBusiness, 1);
   assert.equal(rep.externalBreakdown.byTool.audit_site_readiness, 1);
   assert.equal(rep.externalBreakdown.byClientSignal['client_info:cursor'], 1);
+  assert.equal(rep.webFunnel.externalCheckoutStartsOk, 1);
+  assert.equal(rep.webFunnel.byUtmBucket.email_s30, 1);
 }
 
 // 3. Test cmo-outreach-dispatch auth guard, S-Tier 1-to-1 filter, SHA-256 idempotency & zero-PII output

@@ -50,7 +50,7 @@ export function healthSummary(report){
 
 export async function fetchShoppingReport({fetcher=fetch,now=new Date()}={}){
  const response=await fetcher('https://thedollscout.com/api/shopping-growth',{
-  headers:{'user-agent':'fleet-report-probe'},signal:AbortSignal.timeout(20000),redirect:'error'
+  headers:{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0','x-probe':'shopping-report'},signal:AbortSignal.timeout(20000),redirect:'error'
  });
  if(!response.ok)fail();
  const raw=await response.text();if(raw.length>1000000)fail();

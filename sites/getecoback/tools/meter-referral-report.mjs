@@ -3,7 +3,11 @@ import {appendFileSync} from 'node:fs';
 const worksheetUrl = 'https://getecoback.com/api/meter-referral';
 const guideUrl = 'https://thedollscout.com/api/smart-home-growth';
 const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-const headers = {'user-agent':'fleet-report-probe', 'x-probe':'meter-referral-report'};
+const headers = {
+  'user-agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0',
+  'x-probe': 'meter-referral-report',
+};
 
 async function read(url) {
   const response = await fetch(url, {headers, redirect:'error', signal:AbortSignal.timeout(20000)});

@@ -29,6 +29,7 @@ export async function onRequestGet({request,env}){
       '/biz/from-submit/view',
       '/biz/from-submit/click',
       '/biz/from-submit/account-claim',
+      '/biz/status-lookup/view',
       '/biz/preflight/ok',
       '/biz/siteready/click',
       '/biz/submit/sponsor',

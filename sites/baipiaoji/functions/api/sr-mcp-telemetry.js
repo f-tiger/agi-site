@@ -37,11 +37,33 @@ const CLIENT_FAMILIES = [
   'codex',
   'cline',
   'zed',
+  'mcp_sdk',
 ];
 export const ALLOWED_CLIENT_SIGNALS = new Set([
   'unknown',
+  'user_agent:node_runtime',
+  'user_agent:python_runtime',
+  'user_agent:browser_runtime',
   ...CLIENT_FAMILIES.flatMap((f) => [`client_info:${f}`, `user_agent:${f}`]),
 ]);
+
+export const ALLOWED_WEB_STAGES = new Set([
+  'audit_preview',
+  'checkout_start',
+  'unlock_verify',
+]);
+
+export const ALLOWED_WEB_TIERS = new Set(['none', 'starter', 'pro', 'agency']);
+
+export const ALLOWED_WEB_UTM_BUCKETS = new Set([
+  'email_s30',
+  'bpj_submit',
+  'bpj_status',
+  'mcp_ide',
+  'organic_other',
+]);
+
+export const ALLOWED_WEB_OUTCOMES = new Set(['ok', 'client_error', 'upstream_error']);
 
 const CREATE_TABLE_SQL = `
 CREATE TABLE IF NOT EXISTS sr_mcp_telemetry (
@@ -52,6 +74,18 @@ CREATE TABLE IF NOT EXISTS sr_mcp_telemetry (
   client_signal TEXT NOT NULL,
   calls INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, tool, outcome, traffic_class, client_signal)
+)`;
+
+const CREATE_WEB_TABLE_SQL = `
+CREATE TABLE IF NOT EXISTS sr_web_telemetry (
+  day TEXT NOT NULL,
+  stage TEXT NOT NULL,
+  tier TEXT NOT NULL,
+  utm_bucket TEXT NOT NULL,
+  outcome TEXT NOT NULL,
+  traffic_class TEXT NOT NULL,
+  calls INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, stage, tier, utm_bucket, outcome, traffic_class)
 )`;
 
 const json = (obj, status = 200) =>
@@ -83,6 +117,7 @@ function isoDayOffset(daysAgo = 0) {
 
 export async function ensureSrMcpTable(db) {
   await db.prepare(CREATE_TABLE_SQL).run();
+  await db.prepare(CREATE_WEB_TABLE_SQL).run();
 }
 
 export async function onRequestPost({ request, env }) {
@@ -99,6 +134,55 @@ export async function onRequestPost({ request, env }) {
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return json({ ok: false, code: 'bad_payload' }, 400);
+  }
+
+  if (body.surface === 'web_funnel') {
+    const allowedWebKeys = new Set([
+      'surface',
+      'stage',
+      'tier',
+      'utmBucket',
+      'outcome',
+      'trafficClass',
+    ]);
+    for (const key of Object.keys(body)) {
+      if (!allowedWebKeys.has(key)) {
+        return json({ ok: false, code: 'unexpected_field' }, 400);
+      }
+    }
+    const stage = String(body.stage || '');
+    const tier = String(body.tier || 'none');
+    const utmBucket = String(body.utmBucket || 'organic_other');
+    const outcome = String(body.outcome || '');
+    const trafficClass = String(body.trafficClass || '');
+    if (
+      !ALLOWED_WEB_STAGES.has(stage) ||
+      !ALLOWED_WEB_TIERS.has(tier) ||
+      !ALLOWED_WEB_UTM_BUCKETS.has(utmBucket) ||
+      !ALLOWED_WEB_OUTCOMES.has(outcome) ||
+      !ALLOWED_TRAFFIC_CLASSES.has(trafficClass)
+    ) {
+      return json({ ok: false, code: 'enum_violation' }, 400);
+    }
+    if (!env?.HITS) {
+      return json({ ok: false, code: 'no_db' }, 503);
+    }
+    try {
+      await ensureSrMcpTable(env.HITS);
+      const today = isoDayOffset(0);
+      await env.HITS
+        .prepare(
+          `INSERT INTO sr_web_telemetry (day, stage, tier, utm_bucket, outcome, traffic_class, calls)
+           VALUES (?, ?, ?, ?, ?, ?, 1)
+           ON CONFLICT(day, stage, tier, utm_bucket, outcome, traffic_class)
+           DO UPDATE SET calls = calls + 1`
+        )
+        .bind(today, stage, tier, utmBucket, outcome, trafficClass)
+        .run();
+      return json({ ok: true, recorded: true, surface: 'web_funnel', day: today }, 200);
+    } catch {
+      return json({ ok: false, code: 'db_error' }, 500);
+    }
   }
 
   const allowedKeys = new Set(['tool', 'outcome', 'trafficClass', 'clientSignal', 'authPrincipal']);
@@ -157,16 +241,28 @@ export async function onRequestGet({ request, env }) {
 
   try {
     await ensureSrMcpTable(env.HITS);
-    const rows = await env.HITS
-      .prepare(
-        `SELECT day, tool, outcome, traffic_class, client_signal, calls
-         FROM sr_mcp_telemetry
-         WHERE day >= ? AND day <= ?
-         ORDER BY day DESC, calls DESC`
-      )
-      .bind(windowStart, windowEnd)
-      .all()
-      .then((r) => (r && r.results) || []);
+    const [rows, webRows] = await Promise.all([
+      env.HITS
+        .prepare(
+          `SELECT day, tool, outcome, traffic_class, client_signal, calls
+           FROM sr_mcp_telemetry
+           WHERE day >= ? AND day <= ?
+           ORDER BY day DESC, calls DESC`
+        )
+        .bind(windowStart, windowEnd)
+        .all()
+        .then((r) => (r && r.results) || []),
+      env.HITS
+        .prepare(
+          `SELECT day, stage, tier, utm_bucket, outcome, traffic_class, calls
+           FROM sr_web_telemetry
+           WHERE day >= ? AND day <= ?
+           ORDER BY day DESC, calls DESC`
+        )
+        .bind(windowStart, windowEnd)
+        .all()
+        .then((r) => (r && r.results) || []),
+    ]);
 
     let externalUnverifiedCalls = 0;
     let ciProbeCalls = 0;
@@ -184,6 +280,38 @@ export async function onRequestGet({ request, env }) {
         byClientSignalExternal[r.client_signal] =
           (byClientSignalExternal[r.client_signal] || 0) + n;
         byOutcomeExternal[r.outcome] = (byOutcomeExternal[r.outcome] || 0) + n;
+      }
+    }
+
+    const webFunnel = {
+      externalScansOk: 0,
+      externalCheckoutStartsOk: 0,
+      externalCheckoutErrors: 0,
+      externalUnlocksOk: 0,
+      ciProbeExcluded: 0,
+      byTierCheckoutStart: {},
+      byUtmBucket: {},
+    };
+
+    for (const wr of webRows) {
+      const n = Number(wr.calls) || 0;
+      if (wr.traffic_class === 'ci_probe') {
+        webFunnel.ciProbeExcluded += n;
+        continue;
+      }
+      webFunnel.byUtmBucket[wr.utm_bucket] = (webFunnel.byUtmBucket[wr.utm_bucket] || 0) + n;
+      if (wr.stage === 'audit_preview' && wr.outcome === 'ok') {
+        webFunnel.externalScansOk += n;
+      } else if (wr.stage === 'checkout_start') {
+        if (wr.outcome === 'ok') {
+          webFunnel.externalCheckoutStartsOk += n;
+          webFunnel.byTierCheckoutStart[wr.tier] =
+            (webFunnel.byTierCheckoutStart[wr.tier] || 0) + n;
+        } else {
+          webFunnel.externalCheckoutErrors += n;
+        }
+      } else if (wr.stage === 'unlock_verify' && wr.outcome === 'ok') {
+        webFunnel.externalUnlocksOk += n;
       }
     }
 
@@ -207,6 +335,7 @@ export async function onRequestGet({ request, env }) {
         byOutcome: byOutcomeExternal,
         byClientSignal: byClientSignalExternal,
       },
+      webFunnel,
       disclosures: {
         signalAttribution:
           'client_info:* is self-declared MCP initialize metadata and user_agent:* is a User-Agent heuristic; neither proves verified users or referring websites.',
