@@ -7422,8 +7422,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? 'è¿™å
       : 'We store public ad details, order references and delivery state. Chain transactions are public. This browser saves your order access token. Keep your payment receipt. Chain refunds require contacting the site for review.'}</p>
   </section>
 </main>
-<script src="/ad-checkout.js?v=20261126-1" defer></script>
-<script src="/commercial-trigger.js?v=20261126-1" defer></script>`;
+<script src="/ad-checkout.js?v=20261208-1" defer></script>
+<script src="/commercial-trigger.js?v=20261208-1" defer></script>`;
 
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'advertise.html'), layout({
     title: `${h1} - ${NAME}`, description: desc, path: '/advertise.html', body,

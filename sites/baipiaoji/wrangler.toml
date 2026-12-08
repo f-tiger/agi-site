@@ -12,11 +12,12 @@ database_name = "baipiaoji-hits"
 database_id = "1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05"
 
 # Server-created one-time Checkout. Secret values live only in Cloudflare:
-# STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET. Test/live keys must match mode.
-# Existing EUR49 / 30-day price is a hypothesis, not market validation.
+# CREEM_API_KEY and CREEM_WEBHOOK_SECRET (or legacy STRIPE_*). Test/live keys must match mode.
+# USD 49.00 / 30-day category sponsorship aligns with Creem MoR store currency and 49 USDT Web3 rail.
 [vars]
 ADS_PRICE_CENTS = "4900"
-ADS_CURRENCY = "EUR"
+ADS_CURRENCY = "USD"
+CREEM_PRODUCT_ID = "prod_12mmDbksrH0i2fwHgtcBFW"
 ADS_DAYS = "30"
 ADS_STRIPE_MODE = "live"
 ADS_AUTOMATIC_TAX = "false"

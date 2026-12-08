@@ -1,4 +1,4 @@
-# Read-only credential/configuration check; no payment or production mutations.
+# Sync live Creem secrets onto Cloudflare Pages project `aiyangmao` (preserving existing bindings) and verify readiness.
 name: BPJ payment configuration
 on:
   workflow_dispatch:
@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/bpj-payment-config.yml'
       - 'sites/baipiaoji/scripts/ad-config-check.mjs'
+      - 'sites/baipiaoji/scripts/provision-creem-live.mjs'
 permissions:
   contents: read
 jobs:
@@ -18,10 +19,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Bind live Creem secrets to Cloudflare Pages project aiyangmao
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CREEM_LIVE_API_KEY: ${{ secrets.CREEM_API_KEY }}
+          CREEM_LIVE_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
+          CREEM_PRODUCT_ID: ${{ vars.CREEM_PRODUCT_ID }}
+        run: |
+          node sites/baipiaoji/scripts/provision-creem-live.mjs --selftest
+          node sites/baipiaoji/scripts/provision-creem-live.mjs --bind-only
       - name: Check existing GitHub credentials and Cloudflare configuration
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ADS_WALLET: ${{ secrets.ADS_WALLET }}
           ADS_WATCH_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
+          CREEM_API_KEY: ${{ secrets.CREEM_API_KEY }}
+          CREEM_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
+          CREEM_PRODUCT_ID: ${{ vars.CREEM_PRODUCT_ID }}
         run: node sites/baipiaoji/scripts/ad-config-check.mjs

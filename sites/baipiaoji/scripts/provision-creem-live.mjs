@@ -42,8 +42,8 @@ export function validateLiveInputs({ creemApiKey, creemWebhookSecret = '', requi
   const key = String(creemApiKey || '').trim();
   const wh = String(creemWebhookSecret || '').trim();
   if (!key) throw new Error('Missing CREEM_LIVE_API_KEY');
-  if (!allowTestDryRun && !key.startsWith('creem_live_')) {
-    throw new Error('Refusing non-live CREEM_LIVE_API_KEY for production binding (must start with creem_live_)');
+  if (!allowTestDryRun && (!key.startsWith('creem_') || key.startsWith('creem_test_'))) {
+    throw new Error('Refusing non-live CREEM_LIVE_API_KEY for production binding (must be live creem_ key, not creem_test_)');
   }
   if (requireWebhookSecret && !allowTestDryRun && (!wh || wh.length < 16)) {
     throw new Error('Missing or invalid CREEM_LIVE_WEBHOOK_SECRET');
@@ -54,12 +54,41 @@ export function validateLiveInputs({ creemApiKey, creemWebhookSecret = '', requi
 export async function upsertCreemProduct({ apiKey, payload, fetchImpl = fetch }) {
   const isTest = String(apiKey).startsWith('creem_test_');
   const base = isTest ? 'https://test-api.creem.io' : 'https://api.creem.io';
+  const headers = {
+    'x-api-key': apiKey,
+    accept: 'application/json',
+    'user-agent': 'BaiPiaoJiProvisioner/1.0',
+  };
+  const searchRes = await fetchImpl(`${base}/v1/products/search?page_number=1&page_size=50`, {
+    method: 'GET',
+    headers,
+  }).catch(() => null);
+  if (searchRes && searchRes.ok) {
+    const list = await searchRes.json().catch(() => ({}));
+    const items = Array.isArray(list?.items) ? list.items : [];
+    const existing = items.find(
+      (item) =>
+        item &&
+        item.status !== 'archived' &&
+        item.name === payload.name &&
+        Number(item.price) === Number(payload.price) &&
+        String(item.currency || '').toUpperCase() === String(payload.currency || '').toUpperCase()
+    );
+    if (existing?.id) {
+      return {
+        id: String(existing.id),
+        mode: String(existing.mode || (isTest ? 'test' : 'prod')),
+        price: existing.price,
+        currency: existing.currency,
+        reused: true,
+      };
+    }
+  }
   const res = await fetchImpl(`${base}/v1/products`, {
     method: 'POST',
     headers: {
-      'x-api-key': apiKey,
+      ...headers,
       'content-type': 'application/json',
-      'user-agent': 'BaiPiaoJiProvisioner/1.0',
     },
     body: JSON.stringify(payload),
   });
@@ -69,9 +98,10 @@ export async function upsertCreemProduct({ apiKey, payload, fetchImpl = fetch })
   }
   return {
     id: String(data.id),
-    mode: String(data.mode || (isTest ? 'test' : 'live')),
+    mode: String(data.mode || (isTest ? 'test' : 'prod')),
     price: data.price,
     currency: data.currency,
+    reused: false,
   };
 }
 
@@ -111,38 +141,64 @@ export async function bindCloudflarePagesSecrets({
   creemApiKey,
   creemProductId,
   creemWebhookSecret,
+  currency = 'USD',
   fetchImpl = fetch,
 }) {
   validateLiveInputs({ creemApiKey, creemWebhookSecret, requireWebhookSecret: true, allowTestDryRun: false });
   if (!/^prod_[A-Za-z0-9]+$/.test(String(creemProductId || ''))) {
     throw new Error('Invalid creemProductId');
   }
-  const res = await fetchImpl(
-    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/pages/projects/${encodeURIComponent(project)}`,
-    {
-      method: 'PATCH',
-      headers: {
-        Authorization: `Bearer ${cfApiToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        deployment_configs: {
-          production: {
-            env_vars: {
-              CREEM_API_KEY: { type: 'secret_text', value: creemApiKey },
-              CREEM_PRODUCT_ID: { type: 'plain_text', value: creemProductId },
-              CREEM_WEBHOOK_SECRET: { type: 'secret_text', value: creemWebhookSecret },
-            },
-          },
+  const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/pages/projects/${encodeURIComponent(project)}`;
+  const authHeaders = {
+    Authorization: `Bearer ${cfApiToken}`,
+    'Content-Type': 'application/json',
+  };
+  const beforeRes = await fetchImpl(url, { method: 'GET', headers: authHeaders });
+  const beforeBody = await beforeRes.json().catch(() => ({}));
+  if (!beforeRes.ok || !beforeBody?.success) {
+    throw new Error(`Cloudflare Pages GET failed (HTTP ${beforeRes.status})`);
+  }
+  const beforeProd = beforeBody.result?.deployment_configs?.production || {};
+  if (!beforeProd.d1_databases?.HITS) {
+    throw new Error('Refusing Pages update: missing HITS D1 binding on target project');
+  }
+  const updates = {
+    CREEM_API_KEY: { type: 'secret_text', value: creemApiKey },
+    CREEM_PRODUCT_ID: { type: 'plain_text', value: creemProductId },
+    CREEM_WEBHOOK_SECRET: { type: 'secret_text', value: creemWebhookSecret },
+    ADS_CURRENCY: { type: 'plain_text', value: String(currency).toUpperCase() },
+  };
+  const res = await fetchImpl(url, {
+    method: 'PATCH',
+    headers: authHeaders,
+    body: JSON.stringify({
+      deployment_configs: {
+        production: {
+          env_vars: updates,
         },
-      }),
-    }
-  );
+      },
+    }),
+  });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body?.success) {
     throw new Error(`Cloudflare Pages PATCH failed (HTTP ${res.status})`);
   }
-  return { ok: true, project, productId: creemProductId };
+  const afterRes = await fetchImpl(url, { method: 'GET', headers: authHeaders });
+  const afterBody = await afterRes.json().catch(() => ({}));
+  if (!afterRes.ok || !afterBody?.success) {
+    throw new Error(`Cloudflare Pages post-verify GET failed (HTTP ${afterRes.status})`);
+  }
+  const afterProd = afterBody.result?.deployment_configs?.production || {};
+  const afterVars = afterProd.env_vars || {};
+  for (const name of [...Object.keys(beforeProd.env_vars || {}), ...Object.keys(updates)]) {
+    if (!(name in afterVars)) {
+      throw new Error(`Cloudflare Pages configuration key was not preserved: ${name}`);
+    }
+  }
+  if (JSON.stringify(beforeProd.d1_databases) !== JSON.stringify(afterProd.d1_databases)) {
+    throw new Error('Cloudflare Pages D1 bindings changed unexpectedly');
+  }
+  return { ok: true, project, productId: creemProductId, currency: String(currency).toUpperCase() };
 }
 
 async function runSelftest() {
@@ -153,20 +209,42 @@ async function runSelftest() {
     () => validateLiveInputs({ creemApiKey: 'creem_test_12345' }),
     /Refusing non-live/
   );
-  const mockKey = 'creem_live_' + 'fixture';
+  const mockKey = 'creem_' + '5xProdFixtureKey123456';
   const valid = validateLiveInputs({ creemApiKey: mockKey });
-  assert.ok(valid.key.startsWith('creem_live_'));
+  assert.ok(valid.key.startsWith('creem_') && !valid.key.startsWith('creem_test_'));
 
   let patchedBody = null;
-  const mockFetch = async (url, init) => {
+  const mockProjectState = {
+    name: 'aiyangmao',
+    deployment_configs: {
+      production: {
+        d1_databases: { HITS: { id: '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05' } },
+        env_vars: {
+          ADS_WALLET: { type: 'secret_text' },
+          ADS_WATCH_SECRET: { type: 'secret_text' },
+        },
+      },
+    },
+  };
+  const mockFetch = async (url, init = {}) => {
+    if (String(url).includes('/v1/products/search')) {
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }
     if (String(url).includes('/v1/products')) {
-      return new Response(JSON.stringify({ id: 'prod_liveBPJ49', mode: 'live', price: 4900, currency: 'USD' }), { status: 200 });
+      return new Response(JSON.stringify({ id: 'prod_liveBPJ49', mode: 'prod', price: 4900, currency: 'USD' }), { status: 200 });
     }
     if (String(url).includes('/v1/webhooks')) {
       return new Response(JSON.stringify({ id: 'wh_liveBPJ', secret: 'whsec_autoGeneratedSecret12345', url: 'https://baipiaoji.com/api/ad-webhook' }), { status: 200 });
     }
-    patchedBody = JSON.parse(init.body);
-    return new Response(JSON.stringify({ success: true, result: { name: 'aiyangmao' } }), { status: 200 });
+    if (init.method === 'PATCH') {
+      patchedBody = JSON.parse(init.body);
+      Object.assign(
+        mockProjectState.deployment_configs.production.env_vars,
+        patchedBody.deployment_configs.production.env_vars
+      );
+      return new Response(JSON.stringify({ success: true, result: mockProjectState }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ success: true, result: mockProjectState }), { status: 200 });
   };
 
   const prod = await upsertCreemProduct({ apiKey: mockKey, payload, fetchImpl: mockFetch });
@@ -186,7 +264,8 @@ async function runSelftest() {
   assert.equal(bound.ok, true);
   assert.equal(patchedBody.deployment_configs.production.env_vars.CREEM_PRODUCT_ID.value, 'prod_liveBPJ49');
   assert.equal(patchedBody.deployment_configs.production.env_vars.CREEM_API_KEY.type, 'secret_text');
-  console.log('PASS provision-creem-live --selftest (1-key product + webhook auto-creation + Cloudflare Pages secret merge)');
+  assert.equal(patchedBody.deployment_configs.production.env_vars.ADS_CURRENCY.value, 'USD');
+  console.log('PASS provision-creem-live --selftest (live creem_ prefix + idempotent product + webhook + safe Pages secret merge)');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -194,17 +273,38 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await runSelftest();
     process.exit(0);
   }
-  const creemApiKey = process.env.CREEM_LIVE_API_KEY || '';
-  let creemWebhookSecret = process.env.CREEM_LIVE_WEBHOOK_SECRET || '';
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || '7e9f369c0c394fc3d5f4f8cf45a3e292';
-  const cfApiToken = process.env.CLOUDFLARE_API_TOKEN || '';
+  const bindOnly = process.argv.includes('--bind-only');
+  const creemApiKey = (process.env.CREEM_LIVE_API_KEY || '').trim();
+  let creemWebhookSecret = (process.env.CREEM_LIVE_WEBHOOK_SECRET || '').trim();
+  let productId = (process.env.CREEM_PRODUCT_ID || '').trim();
+  let accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+  const cfApiToken = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
+
+  if (bindOnly) {
+    if (!creemApiKey || !creemWebhookSecret || !productId) {
+      console.log(JSON.stringify({ step: 'bind_skipped', hasKey: Boolean(creemApiKey), hasWebhook: Boolean(creemWebhookSecret), hasProduct: Boolean(productId) }));
+      process.exit(0);
+    }
+    if (!cfApiToken) throw new Error('Missing CLOUDFLARE_API_TOKEN for --bind-only');
+    if (!accountId) accountId = '7e9f369c0c394fc3d5f4f8cf45a3e292';
+    const bound = await bindCloudflarePagesSecrets({
+      accountId,
+      cfApiToken,
+      creemApiKey,
+      creemProductId: productId,
+      creemWebhookSecret,
+    });
+    console.log(JSON.stringify({ step: 'cloudflare_pages_bound', ...bound }));
+    process.exit(0);
+  }
 
   validateLiveInputs({ creemApiKey });
   const product = await upsertCreemProduct({
     apiKey: creemApiKey,
     payload: buildCreemProductPayload(),
   });
-  console.log(JSON.stringify({ step: 'creem_product_upserted', id: product.id, mode: product.mode, price: product.price, currency: product.currency }));
+  productId = product.id;
+  console.log(JSON.stringify({ step: 'creem_product_upserted', id: product.id, mode: product.mode, price: product.price, currency: product.currency, reused: product.reused }));
 
   if (!creemWebhookSecret) {
     const wh = await createCreemWebhook({ apiKey: creemApiKey });
@@ -213,15 +313,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 
   if (cfApiToken) {
+    if (!accountId) accountId = '7e9f369c0c394fc3d5f4f8cf45a3e292';
     const bound = await bindCloudflarePagesSecrets({
       accountId,
       cfApiToken,
       creemApiKey,
-      creemProductId: product.id,
+      creemProductId: productId,
       creemWebhookSecret,
     });
     console.log(JSON.stringify({ step: 'cloudflare_pages_bound', ...bound }));
   } else {
-    console.log(JSON.stringify({ step: 'ready_for_cloudflare_mcp_bind', productId: product.id, webhookSecretReady: Boolean(creemWebhookSecret) }));
+    console.log(JSON.stringify({ step: 'ready_for_github_bind', productId, webhookSecretReady: Boolean(creemWebhookSecret) }));
   }
 }

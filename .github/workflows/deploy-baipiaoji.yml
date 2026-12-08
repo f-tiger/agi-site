@@ -461,6 +461,16 @@ jobs:
           ACCOUNT_MAIL_FROM: ${{ vars.ACCOUNT_MAIL_FROM || secrets.ACCOUNT_MAIL_FROM }}
         run: node scripts/account-configure.mjs
 
+      - name: Sync live Creem payment secrets without replacing existing settings
+        if: (env.BPJ_RECEIPTS_RECOVERY != 'true') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CREEM_LIVE_API_KEY: ${{ secrets.CREEM_API_KEY }}
+          CREEM_LIVE_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
+          CREEM_PRODUCT_ID: ${{ vars.CREEM_PRODUCT_ID || 'prod_12mmDbksrH0i2fwHgtcBFW' }}
+        run: node scripts/provision-creem-live.mjs --bind-only
+
       # Keep the same public OAuth binding in the build without any API/config write.
       - name: Preserve public account binding when reusing existing configuration
         if: env.BPJ_RECEIPTS_RECOVERY == 'true' || env.OUTCOME_READ_ONLY_RELEASE == 'true'
