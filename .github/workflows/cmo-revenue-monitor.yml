@@ -81,6 +81,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cmo-monitor
-          git pull --rebase origin main
           git commit -m "chore(cmo-monitor): update 6h autonomous revenue & funnel scoreboard [skip ci]" || exit 0
+          git pull --rebase origin main
           git push origin HEAD:main
