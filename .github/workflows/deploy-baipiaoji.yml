@@ -468,7 +468,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CREEM_LIVE_API_KEY: ${{ secrets.CREEM_API_KEY }}
           CREEM_LIVE_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
-          CREEM_PRODUCT_ID: ${{ vars.CREEM_PRODUCT_ID || 'prod_12mmDbksrH0i2fwHgtcBFW' }}
+          CREEM_PRODUCT_ID: ${{ vars.CREEM_PRODUCT_ID || 'prod_59Q9WyDkWlvvUyZstynSOy' }}
         run: node scripts/provision-creem-live.mjs --bind-only
 
       # Keep the same public OAuth binding in the build without any API/config write.

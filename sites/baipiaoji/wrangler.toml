@@ -13,22 +13,22 @@ database_id = "1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05"
 
 # Server-created one-time Checkout. Secret values live only in Cloudflare:
 # CREEM_API_KEY and CREEM_WEBHOOK_SECRET (or legacy STRIPE_*). Test/live keys must match mode.
-# USD 49.00 / 30-day category sponsorship aligns with Creem MoR store currency and 49 USDT Web3 rail.
+# USD 9.90 / 14-day category sponsorship aligns with Creem MoR store currency and 9.90 USDT Web3 rail.
 [vars]
-ADS_PRICE_CENTS = "4900"
+ADS_PRICE_CENTS = "990"
 ADS_CURRENCY = "USD"
-CREEM_PRODUCT_ID = "prod_12mmDbksrH0i2fwHgtcBFW"
-ADS_DAYS = "30"
+CREEM_PRODUCT_ID = "prod_59Q9WyDkWlvvUyZstynSOy"
+ADS_DAYS = "14"
 ADS_STRIPE_MODE = "live"
 ADS_AUTOMATIC_TAX = "false"
 ADS_WATCH_ETA = "2h"
 
 # BNB Smart Chain USDT. Recipient and watch credential stay outside git.
 # Availability additionally requires configured secrets and healthy background checks.
-# Independent 49 USDT experiment price, not an exchange-rate conversion of EUR49.
+# 9.90 USDT / 14-day trial sponsorship (9_900_001..9_909_999 units; disjoint from 9.00x membership & 19.00x ce_orders).
 ADS_WEB3_ENABLED = "true"
 ADS_WALLET_CHAIN = "bsc"
-ADS_WEB3_PRICE_USD = "49.00"
+ADS_WEB3_PRICE_USD = "9.90"
 ADS_WEB3_RPC_URL = "https://rpc-bsc.48.club"
 
 

@@ -56,11 +56,11 @@ try{
  const env={
   HITS,
   CREEM_API_KEY:'creem_live_unit_key',
-  CREEM_AD_PRODUCT_ID:'prod_bpjAdSlot49',
+  CREEM_AD_PRODUCT_ID:'prod_59Q9WyDkWlvvUyZstynSOy',
   CREEM_WEBHOOK_SECRET:SECRET,
-  ADS_PRICE_CENTS:'4900',
+  ADS_PRICE_CENTS:'990',
   ADS_CURRENCY:'USD',
-  ADS_DAYS:'30',
+  ADS_DAYS:'14',
   ADS_PUBLIC_ORIGIN:'https://baipiaoji.com'
  };
 
@@ -68,11 +68,15 @@ try{
  assert.equal(cfg.provider,'creem');
  assert.equal(cfg.mode,'live');
  assert.equal(cfg.ready,true);
+ assert.equal(cfg.price,990);
+ assert.equal(cfg.days,14);
 
  const docRes=await adsEndpoint({request:new Request('https://baipiaoji.com/api/ads?doctor=1'),env});
  const doc=await docRes.json();
  assert.equal(doc.card_provider,'creem');
  assert.equal(doc.rails.card,true);
+ assert.equal(doc.price_cents,990);
+ assert.equal(doc.days,14);
 
  const token='a'.repeat(64);
  const draftReq=new Request('https://baipiaoji.com/api/ad-draft',{
@@ -95,7 +99,7 @@ try{
  assert.equal(draft.provider,'creem');
  assert.equal(draft.pay_url,'https://checkout.creem.io/ch_creem_live_001');
  assert.equal(creemCalls[0].url,'https://api.creem.io/v1/checkouts');
- assert.equal(creemCalls[0].body.product_id,'prod_bpjAdSlot49');
+ assert.equal(creemCalls[0].body.product_id,'prod_59Q9WyDkWlvvUyZstynSOy');
  assert.equal(creemCalls[0].body.metadata.bpj_order,draft.id);
 
  // Forged signature must be rejected with 401
@@ -110,9 +114,9 @@ try{
    order:{
     id:'ord_001',
     transaction:'tran_001',
-    sub_total:4900,
-    tax_amount:392,
-    amount_paid:5292,
+    sub_total:990,
+    tax_amount:79,
+    amount_paid:1069,
     currency:'USD',
     status:'paid'
    }

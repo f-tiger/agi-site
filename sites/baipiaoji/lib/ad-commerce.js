@@ -17,7 +17,7 @@ export async function ensure(db) { await db.batch(SCHEMA.map(s=>db.prepare(s)));
 export const seconds = ()=>Math.floor(Date.now()/1000);
 export async function digest(value) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 export function settings(env) {
- const price=Number(env.ADS_PRICE_CENTS||4900), days=Number(env.ADS_DAYS||30), currency=String(env.ADS_CURRENCY||'USD').toLowerCase();
+ const price=Number(env.ADS_PRICE_CENTS||990), days=Number(env.ADS_DAYS||14), currency=String(env.ADS_CURRENCY||'USD').toLowerCase();
  const valid=Number.isSafeInteger(price)&&price>0&&price<=1000000&&Number.isSafeInteger(days)&&days>0&&days<=366&&['eur','usd','gbp'].includes(currency);
  let origin=String(env.ADS_PUBLIC_ORIGIN||'https://baipiaoji.com');
  let originOK=false;try{const u=new URL(origin);originOK=u.protocol==='https:'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash;origin=u.origin;}catch{}
