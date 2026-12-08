@@ -46,17 +46,20 @@ jobs:
       - name: Install Playwright runtime for Scene 3 real UI recording
         run: |
           npm ci --prefix tools/revenue-studio --ignore-scripts
-          npx --prefix tools/revenue-studio playwright install --with-deps chromium
+          DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install system dependencies (ffmpeg, libsndfile1, fonts-dejavu-core)
+      - name: Ensure ffmpeg & DejaVu fonts (fast-skip if preinstalled on ubuntu-24.04)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libsndfile1 fonts-dejavu-core
+          if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          ffmpeg -version | head -n 1
 
       - name: Install Python dependencies & run 6-Gate QA unit tests
         run: |
