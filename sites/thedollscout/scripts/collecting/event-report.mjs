@@ -55,7 +55,7 @@ export function healthSummary(report){
 }
 
 export async function fetchEventReport({fetcher=fetch,now=new Date()}={}){
- const response=await fetcher('https://thedollscout.com/api/collector-growth',{headers:{'user-agent':'tds-daily-event-report/1.0'},signal:AbortSignal.timeout(20000),redirect:'error'});
+ const response=await fetcher('https://thedollscout.com/api/collector-growth',{headers:{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0'},signal:AbortSignal.timeout(20000),redirect:'error'});
  if(!response.ok)fail();
  const raw=await response.text();if(raw.length>1000000)fail();
  let data;try{data=JSON.parse(raw);}catch{fail();}

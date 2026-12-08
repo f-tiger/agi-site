@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const response = await fetch('https://thedollscout.com/api/document-stats', { headers:{ 'User-Agent':'tds-document-probe/1.0', 'x-probe':'1' }, signal:AbortSignal.timeout(20000) });
+const response = await fetch('https://thedollscout.com/api/document-stats', { headers:{ 'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0', 'x-probe':'1' }, signal:AbortSignal.timeout(20000) });
 if (!response.ok) throw new Error('Document metrics HTTP ' + response.status);
 const data = await response.json();
 if (data.ok !== true || data.since !== '2026-09-25' || !data.events || !data.excluded) throw new Error('Document measurement contract missing');

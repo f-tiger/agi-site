@@ -91,7 +91,7 @@ test('Daily report makes exactly one cached GET with the QA user-agent and no re
  }});
  assert.equal(report.ok,true);assert.equal(calls.length,1);
  assert.equal(calls[0].url,'https://thedollscout.com/api/shopping-growth');
- assert.deepEqual(calls[0].options.headers,{'user-agent':'fleet-report-probe'});
+ assert.deepEqual(calls[0].options.headers,{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0'});
  assert.equal(calls[0].options.redirect,'error');assert.ok(calls[0].options.signal instanceof AbortSignal);
  let attempts=0;
  await assert.rejects(()=>fetchShoppingReport({now,fetcher:async()=>{
