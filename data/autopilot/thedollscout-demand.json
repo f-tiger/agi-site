@@ -32,6 +32,26 @@
   },
   {
    "kind": "autocomplete-new",
+   "match": 0.875,
+   "page": "brands/labubu.html",
+   "q": "labubu keychain",
+   "seed": "labubu",
+   "source": "autocomplete-diff",
+   "stand": "2026-12-03",
+   "v": 1
+  },
+  {
+   "kind": "autocomplete-new",
+   "match": 0.875,
+   "page": "brands/jellycat.html",
+   "q": "jellycat bunny",
+   "seed": "jellycat",
+   "source": "autocomplete-diff",
+   "stand": "2026-12-03",
+   "v": 1
+  },
+  {
+   "kind": "autocomplete-new",
    "match": 0.75,
    "page": "legal/affiliate-disclosure.html",
    "q": "jellycat near me",
@@ -42,8 +62,28 @@
   },
   {
    "kind": "autocomplete-new",
+   "match": 0.925,
+   "page": "zh/index.html",
+   "q": "jellycat keychain",
+   "seed": "jellycat",
+   "source": "autocomplete-diff",
+   "stand": "2026-12-03",
+   "v": 1
+  },
+  {
+   "kind": "autocomplete-new",
+   "match": 0.6,
+   "page": "zh/index.html",
+   "q": "sonny angel advent calendar 2026",
+   "seed": "sonny angel",
+   "source": "autocomplete-diff",
+   "stand": "2026-12-04",
+   "v": 1
+  },
+  {
+   "kind": "autocomplete-new",
    "match": 0.667,
-   "page": "brands/sonny-angel.html",
+   "page": "index.html",
    "q": "sonny angel costume",
    "seed": "sonny angel",
    "source": "autocomplete-diff",
@@ -105,18 +145,8 @@
   },
   {
    "kind": "autocomplete-new",
-   "match": 0.5,
-   "page": "rarity.html",
-   "q": "labubu keychain",
-   "seed": "labubu",
-   "source": "autocomplete-diff",
-   "stand": "2026-12-03",
-   "v": 1
-  },
-  {
-   "kind": "autocomplete-new",
    "match": 0.333,
-   "page": "time-zone-planner.html",
+   "page": "index.html",
    "q": "jellycat advent calendar",
    "seed": "jellycat",
    "source": "autocomplete-diff",
@@ -126,17 +156,7 @@
   {
    "kind": "autocomplete-new",
    "match": 0.5,
-   "page": "brands/jellycat.html",
-   "q": "jellycat bunny",
-   "seed": "jellycat",
-   "source": "autocomplete-diff",
-   "stand": "2026-12-03",
-   "v": 1
-  },
-  {
-   "kind": "autocomplete-new",
-   "match": 0.5,
-   "page": "brands/jellycat.html",
+   "page": "index.html",
    "q": "jellycat dragon",
    "seed": "jellycat",
    "source": "autocomplete-diff",
@@ -146,7 +166,7 @@
   {
    "kind": "autocomplete-new",
    "match": 0.5,
-   "page": "brands/jellycat.html",
+   "page": "index.html",
    "q": "jellycat iowa",
    "seed": "jellycat",
    "source": "autocomplete-diff",
@@ -166,17 +186,7 @@
   {
    "kind": "autocomplete-new",
    "match": 0.5,
-   "page": "brands/jellycat.html",
-   "q": "jellycat keychain",
-   "seed": "jellycat",
-   "source": "autocomplete-diff",
-   "stand": "2026-12-03",
-   "v": 1
-  },
-  {
-   "kind": "autocomplete-new",
-   "match": 0.5,
-   "page": "brands/jellycat.html",
+   "page": "index.html",
    "q": "jellycat pickle",
    "seed": "jellycat",
    "source": "autocomplete-diff",
@@ -186,25 +196,15 @@
   {
    "kind": "autocomplete-new",
    "match": 0.333,
-   "page": "brands/jellycat.html",
+   "page": "index.html",
    "q": "jellycat diner nyc",
    "seed": "jellycat",
    "source": "autocomplete-diff",
    "stand": "2026-12-03",
    "v": 1
-  },
-  {
-   "kind": "autocomplete-new",
-   "match": 0.59,
-   "page": "collecting/trading-meetup-checklist.html",
-   "q": "sonny angel advent calendar 2026",
-   "seed": "sonny angel",
-   "source": "autocomplete-diff",
-   "stand": "2026-12-04",
-   "v": 1
   }
  ],
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "geo": "US",
  "heat_source": "no public aggregate endpoint on this site — heat needs either a Worker /api/* aggregate route or the D1 read permission on the deploy token",
  "hot_pages": [],

@@ -1,65 +1,149 @@
 {
- "dropped_last_run": [],
- "generated": "2026-12-07",
+ "dropped_last_run": [
+  "ai-audio-to-text.html",
+  "ai-portrait-background-remover.html",
+  "ai-text-summarizer.html",
+  "collectors.html",
+  "compare-pdf-text.html",
+  "creator-kit.html",
+  "de/ai-audio-to-text.html",
+  "de/ai-portrait-background-remover.html",
+  "de/ai-text-summarizer.html",
+  "de/collectors.html",
+  "de/compare-pdf-text.html",
+  "de/creator-kit.html",
+  "de/delivery-evidence.html",
+  "de/document-privacy.html",
+  "de/document-tools.html",
+  "de/image-compressor.html",
+  "de/json-compare.html",
+  "de/learn/pdf-accessibility-checklist.html",
+  "de/learn/pdf-reading-order.html",
+  "de/learn/scanned-pdf-vs-text-pdf.html",
+  "de/methodology.html",
+  "de/open-source.html",
+  "de/open-source/audacity.html",
+  "de/open-source/obs.html",
+  "de/open-source/ollama.html",
+  "de/open-source/shotcut.html",
+  "de/open-source/upscayl.html",
+  "de/open-source/whisper.html",
+  "de/pdf-accessibility-checker.html",
+  "de/pdf-batch-audit.html",
+  "de/pdf-to-text.html",
+  "de/time-zone-planner.html",
+  "de/verify-file.html",
+  "de/videos.html",
+  "de/videos/audacity.html",
+  "de/videos/shotcut.html",
+  "de/videos/upscayl.html",
+  "delivery-evidence.html",
+  "document-privacy.html",
+  "document-tools.html",
+  "en/index.html",
+  "image-compressor.html",
+  "json-compare.html",
+  "learn/pdf-accessibility-checklist.html",
+  "learn/pdf-reading-order.html",
+  "learn/scanned-pdf-vs-text-pdf.html",
+  "methodology.html",
+  "open-source.html",
+  "open-source/audacity.html",
+  "open-source/obs.html",
+  "open-source/ollama.html",
+  "open-source/shotcut.html",
+  "open-source/upscayl.html",
+  "open-source/whisper.html",
+  "pdf-accessibility-checker.html",
+  "pdf-batch-audit.html",
+  "pdf-to-text.html",
+  "time-zone-planner.html",
+  "ua/dbzh/archer-ax23-xz000-g7.html",
+  "ua/dbzh/archer-ax55-xz000-g3.html",
+  "ua/dbzh/archer-c6-xz000-g3.html",
+  "ua/internet-bez-svitla.html",
+  "verify-file.html",
+  "videos.html",
+  "videos/audacity.html",
+  "videos/shotcut.html",
+  "videos/upscayl.html",
+  "zh/ai-audio-to-text.html",
+  "zh/ai-portrait-background-remover.html",
+  "zh/ai-text-summarizer.html",
+  "zh/collectors.html",
+  "zh/compare-pdf-text.html",
+  "zh/creator-kit.html",
+  "zh/delivery-evidence.html",
+  "zh/document-privacy.html",
+  "zh/document-tools.html",
+  "zh/image-compressor.html",
+  "zh/json-compare.html",
+  "zh/learn/pdf-accessibility-checklist.html",
+  "zh/learn/pdf-reading-order.html",
+  "zh/learn/scanned-pdf-vs-text-pdf.html",
+  "zh/methodology.html",
+  "zh/open-source.html",
+  "zh/open-source/audacity.html",
+  "zh/open-source/obs.html",
+  "zh/open-source/ollama.html",
+  "zh/open-source/shotcut.html",
+  "zh/open-source/upscayl.html",
+  "zh/open-source/whisper.html",
+  "zh/pdf-accessibility-checker.html",
+  "zh/pdf-batch-audit.html",
+  "zh/pdf-to-text.html",
+  "zh/time-zone-planner.html",
+  "zh/verify-file.html",
+  "zh/videos.html",
+  "zh/videos/audacity.html",
+  "zh/videos/shotcut.html",
+  "zh/videos/upscayl.html"
+ ],
+ "generated": "2026-12-08",
  "pages": {
-  "ai-audio-to-text.html": {
-   "changed": "2026-12-07",
-   "h": "9daa74af437c5b4d",
-   "origin": "observed"
-  },
-  "ai-portrait-background-remover.html": {
-   "changed": "2026-12-07",
-   "h": "3e411c29606d113d",
-   "origin": "observed"
-  },
-  "ai-text-summarizer.html": {
-   "changed": "2026-12-07",
-   "h": "299bb4a24028be0e",
-   "origin": "observed"
-  },
   "brands.html": {
-   "changed": "2026-11-16",
-   "h": "d1c68adafe80dd27",
+   "changed": "2026-12-08",
+   "h": "76317d1905b71a51",
    "origin": "observed"
   },
   "brands/dimoo.html": {
-   "changed": "2026-11-16",
-   "h": "6b32a259e49a9014",
+   "changed": "2026-12-08",
+   "h": "d8b6f6f01953d27f",
    "origin": "observed"
   },
   "brands/hirono.html": {
-   "changed": "2026-11-16",
-   "h": "77be967e8c6ed9ce",
+   "changed": "2026-12-08",
+   "h": "82783b117b1995aa",
    "origin": "observed"
   },
   "brands/jellycat.html": {
-   "changed": "2026-11-16",
-   "h": "20a2e1d009bd1e72",
+   "changed": "2026-12-08",
+   "h": "b729414817147326",
    "origin": "observed"
   },
   "brands/labubu.html": {
-   "changed": "2026-11-16",
-   "h": "db157dc2fe9e9065",
+   "changed": "2026-12-08",
+   "h": "e62e578df61f2c80",
    "origin": "observed"
   },
   "brands/molly.html": {
-   "changed": "2026-11-16",
-   "h": "9dfd257d224f396c",
+   "changed": "2026-12-08",
+   "h": "c1e30e402872a89c",
    "origin": "observed"
   },
   "brands/skullpanda.html": {
-   "changed": "2026-11-16",
-   "h": "7a808ea659e45070",
+   "changed": "2026-12-08",
+   "h": "d0ad76ecf37661fb",
    "origin": "observed"
   },
   "brands/smiski.html": {
-   "changed": "2026-11-16",
-   "h": "43700772a4af617f",
+   "changed": "2026-12-08",
+   "h": "cca4bce5fdd8c8c9",
    "origin": "observed"
   },
   "brands/sonny-angel.html": {
-   "changed": "2026-11-16",
-   "h": "673cae13076053a9",
+   "changed": "2026-12-08",
+   "h": "f97f75195f495f33",
    "origin": "observed"
   },
   "checker.html": {
@@ -68,53 +152,53 @@
    "origin": "bootstrap"
   },
   "collecting.html": {
-   "changed": "2026-11-16",
-   "h": "1bcae89bd214db86",
+   "changed": "2026-12-08",
+   "h": "7996a2528a11e90f",
    "origin": "observed"
   },
   "collecting/blind-box-rules.html": {
-   "changed": "2026-11-16",
-   "h": "59dd3eaba6b0816f",
+   "changed": "2026-12-08",
+   "h": "ea12a6f38f14973f",
    "origin": "observed"
   },
   "collecting/budget.html": {
-   "changed": "2026-11-16",
-   "h": "0549e21bb266b634",
+   "changed": "2026-12-08",
+   "h": "387c90d246276127",
    "origin": "observed"
   },
   "collecting/check-retailers.html": {
-   "changed": "2026-11-16",
-   "h": "2a10402fe2818515",
+   "changed": "2026-12-08",
+   "h": "51b2403c8bc73feb",
    "origin": "observed"
   },
   "collecting/display-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "774d03ab12be1854",
+   "changed": "2026-12-08",
+   "h": "78baa1c780ead61f",
    "origin": "observed"
   },
   "collecting/duplicates.html": {
-   "changed": "2026-11-16",
-   "h": "20616dba28cb211c",
+   "changed": "2026-12-08",
+   "h": "05e370d6c0c6aac2",
    "origin": "observed"
   },
   "collecting/event-kit.html": {
-   "changed": "2026-12-07",
-   "h": "9ba44b8d57b7d52c",
+   "changed": "2026-12-08",
+   "h": "371c64c47382e38f",
    "origin": "observed"
   },
   "collecting/start-a-collection.html": {
-   "changed": "2026-11-16",
-   "h": "7a3be0f18f63bec9",
+   "changed": "2026-12-08",
+   "h": "dd94a17b5c59a6fc",
    "origin": "observed"
   },
   "collecting/trading-meetup-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "f353714aabd06899",
+   "changed": "2026-12-08",
+   "h": "aea12d4ed5b06bed",
    "origin": "observed"
   },
   "collecting/wish-card.html": {
-   "changed": "2026-11-16",
-   "h": "a23cf9b1c652868b",
+   "changed": "2026-12-08",
+   "h": "7a21a002304310be",
    "origin": "observed"
   },
   "collection-tracker.html": {
@@ -123,28 +207,13 @@
    "origin": "observed"
   },
   "collector-guide.html": {
-   "changed": "2026-12-07",
-   "h": "8c7a44bacadd899c",
+   "changed": "2026-12-08",
+   "h": "ee57f184113549be",
    "origin": "observed"
   },
   "collector-tools.html": {
-   "changed": "2026-11-16",
-   "h": "6f7571ee8a1701ea",
-   "origin": "observed"
-  },
-  "collectors.html": {
-   "changed": "2026-12-07",
-   "h": "f98fc5ca11421bbf",
-   "origin": "observed"
-  },
-  "compare-pdf-text.html": {
-   "changed": "2026-12-07",
-   "h": "89bf5158ccc8cdd8",
-   "origin": "observed"
-  },
-  "creator-kit.html": {
-   "changed": "2026-12-07",
-   "h": "d81552d6c16264ef",
+   "changed": "2026-12-08",
+   "h": "c13cee4ae6e69721",
    "origin": "observed"
   },
   "data/index.html": {
@@ -152,64 +221,49 @@
    "h": "9dfccbf199ec321f",
    "origin": "bootstrap"
   },
-  "de/ai-audio-to-text.html": {
-   "changed": "2026-09-27",
-   "h": "42c345f3194207b0",
-   "origin": "bootstrap"
-  },
-  "de/ai-portrait-background-remover.html": {
-   "changed": "2026-09-27",
-   "h": "7cdc1ee6c0226d15",
-   "origin": "bootstrap"
-  },
-  "de/ai-text-summarizer.html": {
-   "changed": "2026-09-27",
-   "h": "de0c3c96d2760317",
-   "origin": "bootstrap"
-  },
   "de/brands.html": {
-   "changed": "2026-11-16",
-   "h": "47f4b106fc0d15c9",
+   "changed": "2026-12-08",
+   "h": "27c3fbb8a3e13550",
    "origin": "observed"
   },
   "de/brands/dimoo.html": {
-   "changed": "2026-11-16",
-   "h": "8d6360817dcba471",
+   "changed": "2026-12-08",
+   "h": "2d146a4430fe3aae",
    "origin": "observed"
   },
   "de/brands/hirono.html": {
-   "changed": "2026-11-16",
-   "h": "c7edbc4662d3b485",
+   "changed": "2026-12-08",
+   "h": "2b8668fa8425efd9",
    "origin": "observed"
   },
   "de/brands/jellycat.html": {
-   "changed": "2026-11-16",
-   "h": "cf672f1c35210d3d",
+   "changed": "2026-12-08",
+   "h": "49c047e03f5639ac",
    "origin": "observed"
   },
   "de/brands/labubu.html": {
-   "changed": "2026-11-16",
-   "h": "130cfd935676de1c",
+   "changed": "2026-12-08",
+   "h": "001698111ce52376",
    "origin": "observed"
   },
   "de/brands/molly.html": {
-   "changed": "2026-11-16",
-   "h": "93c95670f40fd836",
+   "changed": "2026-12-08",
+   "h": "95387dad8ab71522",
    "origin": "observed"
   },
   "de/brands/skullpanda.html": {
-   "changed": "2026-11-16",
-   "h": "a0a2aa83bb0988b6",
+   "changed": "2026-12-08",
+   "h": "ae680474e4a4a9ec",
    "origin": "observed"
   },
   "de/brands/smiski.html": {
-   "changed": "2026-11-16",
-   "h": "f840ae643a359fad",
+   "changed": "2026-12-08",
+   "h": "3b40f672dcf94068",
    "origin": "observed"
   },
   "de/brands/sonny-angel.html": {
-   "changed": "2026-11-16",
-   "h": "90a0e09aaf2035aa",
+   "changed": "2026-12-08",
+   "h": "199686ab7cb02b18",
    "origin": "observed"
   },
   "de/checker.html": {
@@ -218,53 +272,53 @@
    "origin": "bootstrap"
   },
   "de/collecting.html": {
-   "changed": "2026-11-16",
-   "h": "a5608e6cba869417",
+   "changed": "2026-12-08",
+   "h": "d672e6cd2d42d35b",
    "origin": "observed"
   },
   "de/collecting/blind-box-rules.html": {
-   "changed": "2026-11-16",
-   "h": "d6df656f9c9ed979",
+   "changed": "2026-12-08",
+   "h": "591e9f7f793f9660",
    "origin": "observed"
   },
   "de/collecting/budget.html": {
-   "changed": "2026-11-16",
-   "h": "2d3155aebc92ce03",
+   "changed": "2026-12-08",
+   "h": "2677020974053e1a",
    "origin": "observed"
   },
   "de/collecting/check-retailers.html": {
-   "changed": "2026-11-16",
-   "h": "0fa0b8d5412d555f",
+   "changed": "2026-12-08",
+   "h": "f7025bf19f95db35",
    "origin": "observed"
   },
   "de/collecting/display-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "aa92ccfe7e43bf6e",
+   "changed": "2026-12-08",
+   "h": "be100021c43ab587",
    "origin": "observed"
   },
   "de/collecting/duplicates.html": {
-   "changed": "2026-11-16",
-   "h": "67a93bdb16ef12c0",
+   "changed": "2026-12-08",
+   "h": "d048423a9c627793",
    "origin": "observed"
   },
   "de/collecting/event-kit.html": {
-   "changed": "2026-12-07",
-   "h": "6f174352524603a4",
+   "changed": "2026-12-08",
+   "h": "53c48307acfc7022",
    "origin": "observed"
   },
   "de/collecting/start-a-collection.html": {
-   "changed": "2026-11-16",
-   "h": "c7892d7879c5b9d2",
+   "changed": "2026-12-08",
+   "h": "20b7406eecb6595a",
    "origin": "observed"
   },
   "de/collecting/trading-meetup-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "c7835cfe221ed09a",
+   "changed": "2026-12-08",
+   "h": "9e87eb559c89e37e",
    "origin": "observed"
   },
   "de/collecting/wish-card.html": {
-   "changed": "2026-11-16",
-   "h": "47bb4d76f5ebe998",
+   "changed": "2026-12-08",
+   "h": "082a8841485624eb",
    "origin": "observed"
   },
   "de/collection-tracker.html": {
@@ -278,48 +332,18 @@
    "origin": "observed"
   },
   "de/collector-tools.html": {
-   "changed": "2026-11-16",
-   "h": "3bccb1d220ff5d3c",
+   "changed": "2026-12-08",
+   "h": "051d331d1fa0c4d5",
    "origin": "observed"
-  },
-  "de/collectors.html": {
-   "changed": "2026-09-27",
-   "h": "06ab91fde29bfbdc",
-   "origin": "bootstrap"
-  },
-  "de/compare-pdf-text.html": {
-   "changed": "2026-09-27",
-   "h": "c558b65fa2b40818",
-   "origin": "bootstrap"
-  },
-  "de/creator-kit.html": {
-   "changed": "2026-09-27",
-   "h": "fa3b14a98c44e80d",
-   "origin": "bootstrap"
-  },
-  "de/delivery-evidence.html": {
-   "changed": "2026-09-27",
-   "h": "0e51573389ffe6bb",
-   "origin": "bootstrap"
   },
   "de/display-calculator.html": {
    "changed": "2026-10-30",
    "h": "f0b58bd1032ac21a",
    "origin": "observed"
   },
-  "de/document-privacy.html": {
-   "changed": "2026-09-27",
-   "h": "4c66e2761897904a",
-   "origin": "bootstrap"
-  },
-  "de/document-tools.html": {
-   "changed": "2026-09-27",
-   "h": "1cb2873089d59d4e",
-   "origin": "bootstrap"
-  },
   "de/editorial.html": {
-   "changed": "2026-11-16",
-   "h": "686f277873ce19cc",
+   "changed": "2026-12-08",
+   "h": "08db2cb037ff1536",
    "origin": "observed"
   },
   "de/fake-check.html": {
@@ -333,8 +357,8 @@
    "origin": "observed"
   },
   "de/for-agents.html": {
-   "changed": "2026-12-07",
-   "h": "c537616479c9d7b0",
+   "changed": "2026-12-08",
+   "h": "6faeb4b068c5dbb2",
    "origin": "observed"
   },
   "de/glossary.html": {
@@ -347,39 +371,14 @@
    "h": "39c25dfa8cb36009",
    "origin": "bootstrap"
   },
-  "de/image-compressor.html": {
-   "changed": "2026-09-27",
-   "h": "08e409387e0b5e55",
-   "origin": "bootstrap"
-  },
-  "de/json-compare.html": {
-   "changed": "2026-09-27",
-   "h": "e447311a5d1a36f3",
-   "origin": "bootstrap"
-  },
-  "de/learn/pdf-accessibility-checklist.html": {
-   "changed": "2026-09-27",
-   "h": "6a1803db15122a4c",
-   "origin": "bootstrap"
-  },
-  "de/learn/pdf-reading-order.html": {
-   "changed": "2026-09-27",
-   "h": "d6c454f3ed6e923e",
-   "origin": "bootstrap"
-  },
-  "de/learn/scanned-pdf-vs-text-pdf.html": {
-   "changed": "2026-09-27",
-   "h": "90119c7cf890272f",
+  "de/index.html": {
+   "changed": "2026-12-07",
+   "h": "4ac9c43a8c04ebee",
    "origin": "bootstrap"
   },
   "de/lookup.html": {
    "changed": "2026-08-30",
    "h": "84d4c46d229abb7b",
-   "origin": "bootstrap"
-  },
-  "de/methodology.html": {
-   "changed": "2026-09-27",
-   "h": "08edd8a3ee843ba0",
    "origin": "bootstrap"
   },
   "de/odds/index.html": {
@@ -412,56 +411,6 @@
    "h": "5955e534bec201e9",
    "origin": "bootstrap"
   },
-  "de/open-source.html": {
-   "changed": "2026-09-27",
-   "h": "f98fa5f7e9e217bf",
-   "origin": "bootstrap"
-  },
-  "de/open-source/audacity.html": {
-   "changed": "2026-09-27",
-   "h": "83037e3dd000e0fa",
-   "origin": "bootstrap"
-  },
-  "de/open-source/obs.html": {
-   "changed": "2026-09-27",
-   "h": "20baf8fbbb23590e",
-   "origin": "bootstrap"
-  },
-  "de/open-source/ollama.html": {
-   "changed": "2026-09-27",
-   "h": "3b3c6042e58e9236",
-   "origin": "bootstrap"
-  },
-  "de/open-source/shotcut.html": {
-   "changed": "2026-09-27",
-   "h": "ab2e3b72c36d1d95",
-   "origin": "bootstrap"
-  },
-  "de/open-source/upscayl.html": {
-   "changed": "2026-09-27",
-   "h": "5c7a0e54521fbf03",
-   "origin": "bootstrap"
-  },
-  "de/open-source/whisper.html": {
-   "changed": "2026-09-27",
-   "h": "c105e6e5236c61e7",
-   "origin": "bootstrap"
-  },
-  "de/pdf-accessibility-checker.html": {
-   "changed": "2026-09-27",
-   "h": "083e375763f15a2a",
-   "origin": "bootstrap"
-  },
-  "de/pdf-batch-audit.html": {
-   "changed": "2026-09-27",
-   "h": "7fad538a525aaad3",
-   "origin": "bootstrap"
-  },
-  "de/pdf-to-text.html": {
-   "changed": "2026-09-27",
-   "h": "22571cacc8da278d",
-   "origin": "bootstrap"
-  },
   "de/psychology.html": {
    "changed": "2026-08-30",
    "h": "0fe7380c7ce49b70",
@@ -473,218 +422,218 @@
    "origin": "observed"
   },
   "de/series.html": {
-   "changed": "2026-12-07",
-   "h": "db309285ca30d80d",
+   "changed": "2026-12-08",
+   "h": "675e34b2bcbc7d42",
    "origin": "observed"
   },
   "de/series/smiski-bath-series.html": {
-   "changed": "2026-12-04",
-   "h": "dc970e76285d8fa3",
+   "changed": "2026-12-08",
+   "h": "3efe702474d36872",
    "origin": "observed"
   },
   "de/series/smiski-bed-series.html": {
-   "changed": "2026-12-07",
-   "h": "65a95e3a8c15b6a1",
+   "changed": "2026-12-08",
+   "h": "09b553f974f4024c",
    "origin": "observed"
   },
   "de/series/smiski-birthday.html": {
-   "changed": "2026-12-06",
-   "h": "ca73ee8e4ae9d8bd",
+   "changed": "2026-12-08",
+   "h": "76a0929598316982",
    "origin": "observed"
   },
   "de/series/smiski-cheer.html": {
-   "changed": "2026-12-07",
-   "h": "2795f59bdd307a24",
+   "changed": "2026-12-08",
+   "h": "4acaf8b56e26d5af",
    "origin": "observed"
   },
   "de/series/smiski-construction.html": {
-   "changed": "2026-12-05",
-   "h": "868f76250af052cc",
+   "changed": "2026-12-08",
+   "h": "b21f35873675c2d4",
    "origin": "observed"
   },
   "de/series/smiski-dressing.html": {
-   "changed": "2026-12-06",
-   "h": "3a297ab198722e58",
+   "changed": "2026-12-08",
+   "h": "ddf9056068663780",
    "origin": "observed"
   },
   "de/series/smiski-exercising.html": {
-   "changed": "2026-12-06",
-   "h": "1f38932a9ffedbc1",
+   "changed": "2026-12-08",
+   "h": "ee5e1225c50e1b22",
    "origin": "observed"
   },
   "de/series/smiski-living-series.html": {
-   "changed": "2026-12-07",
-   "h": "8da547e023d7f64e",
+   "changed": "2026-12-08",
+   "h": "de387cc058400bbd",
    "origin": "observed"
   },
   "de/series/smiski-moving.html": {
-   "changed": "2026-12-06",
-   "h": "ff870b65da5d6c33",
+   "changed": "2026-12-08",
+   "h": "ae7f61da7d6da4b0",
    "origin": "observed"
   },
   "de/series/smiski-museum.html": {
-   "changed": "2026-12-07",
-   "h": "ed396ef3ffd60f4c",
+   "changed": "2026-12-08",
+   "h": "97df6e4a9468583e",
    "origin": "observed"
   },
   "de/series/smiski-series1.html": {
-   "changed": "2026-12-05",
-   "h": "3e00fb968b753263",
+   "changed": "2026-12-08",
+   "h": "dc1c6089513da742",
    "origin": "observed"
   },
   "de/series/smiski-series2.html": {
-   "changed": "2026-12-05",
-   "h": "b8beedc5af8784bc",
+   "changed": "2026-12-08",
+   "h": "e04c5a8ed3c182d4",
    "origin": "observed"
   },
   "de/series/smiski-series3.html": {
-   "changed": "2026-12-05",
-   "h": "35438350e6ce4a5d",
+   "changed": "2026-12-08",
+   "h": "6ebcf502f47409f8",
    "origin": "observed"
   },
   "de/series/smiski-series4.html": {
-   "changed": "2026-12-05",
-   "h": "5d7fa11e0766b4d5",
+   "changed": "2026-12-08",
+   "h": "7cda0e7b3d8908c3",
    "origin": "observed"
   },
   "de/series/smiski-sunday.html": {
-   "changed": "2026-12-06",
-   "h": "cedb7ab834d8d48e",
+   "changed": "2026-12-08",
+   "h": "b46fb3af9aa6d60b",
    "origin": "observed"
   },
   "de/series/smiski-toilet-series.html": {
-   "changed": "2026-12-05",
-   "h": "8945e2312c21a06b",
+   "changed": "2026-12-08",
+   "h": "17ead348790b4d47",
    "origin": "observed"
   },
   "de/series/smiski-work.html": {
-   "changed": "2026-12-07",
-   "h": "161d931ec350d188",
+   "changed": "2026-12-08",
+   "h": "326adf667835efc9",
    "origin": "observed"
   },
   "de/series/smiski-yoga-series.html": {
-   "changed": "2026-12-07",
-   "h": "7db83c3787d8d3ff",
+   "changed": "2026-12-08",
+   "h": "0011167760c3d9bf",
    "origin": "observed"
   },
   "de/series/sonny-angel-animal-series-1.html": {
-   "changed": "2026-12-07",
-   "h": "a0a9aca9eef9d3c3",
+   "changed": "2026-12-08",
+   "h": "a866333b5877d4ac",
    "origin": "observed"
   },
   "de/series/sonny-angel-animal-series-2.html": {
-   "changed": "2026-12-07",
-   "h": "92016969d3f11b8c",
+   "changed": "2026-12-08",
+   "h": "131c199f3cc4b7bb",
    "origin": "observed"
   },
   "de/series/sonny-angel-animal-series-3.html": {
-   "changed": "2026-12-07",
-   "h": "c11a4c2861e589c5",
+   "changed": "2026-12-08",
+   "h": "123727474b3710c1",
    "origin": "observed"
   },
   "de/series/sonny-angel-animal-series-4.html": {
-   "changed": "2026-12-07",
-   "h": "c670a8e2146b6836",
+   "changed": "2026-12-08",
+   "h": "0ce42089b6110513",
    "origin": "observed"
   },
   "de/series/sonny-angel-flower-series.html": {
-   "changed": "2026-12-07",
-   "h": "e98cc5ed84247ef9",
+   "changed": "2026-12-08",
+   "h": "e6cbb269a0338262",
    "origin": "observed"
   },
   "de/series/sonny-angel-fruit-series.html": {
-   "changed": "2026-12-07",
-   "h": "5df2e9cd5b92b4b8",
+   "changed": "2026-12-08",
+   "h": "3cbc6c7d2fd2fd9b",
    "origin": "observed"
   },
   "de/series/sonny-angel-marine-series.html": {
-   "changed": "2026-12-07",
-   "h": "44740138bbb1d349",
+   "changed": "2026-12-08",
+   "h": "dc5f7105cfd9400a",
    "origin": "observed"
   },
   "de/series/sonny-angel-snack-series.html": {
-   "changed": "2026-12-07",
-   "h": "4bd5dcda44739692",
+   "changed": "2026-12-08",
+   "h": "eabdff94346c856e",
    "origin": "observed"
   },
   "de/series/sonny-angel-sweets-series.html": {
-   "changed": "2026-12-07",
-   "h": "7f52b1e7b861d8f1",
+   "changed": "2026-12-08",
+   "h": "55547c36b30cd510",
    "origin": "observed"
   },
   "de/series/sonny-angel-vegetable-series.html": {
-   "changed": "2026-12-07",
-   "h": "ef8ee7a30f22c326",
+   "changed": "2026-12-08",
+   "h": "7e91affbfa55e9ed",
    "origin": "observed"
   },
   "de/shop.html": {
-   "changed": "2026-11-22",
-   "h": "552a2926cfc805d7",
+   "changed": "2026-12-08",
+   "h": "1c8051619dca4377",
    "origin": "observed"
   },
   "de/shop/categories/creative.html": {
-   "changed": "2026-11-22",
-   "h": "fa537527cfbc52fc",
+   "changed": "2026-12-08",
+   "h": "29cad8f8d672777b",
    "origin": "observed"
   },
   "de/shop/categories/daily-care.html": {
-   "changed": "2026-11-22",
-   "h": "c838b7bb92e4b7bf",
+   "changed": "2026-12-08",
+   "h": "6febea1adb6fe86b",
    "origin": "observed"
   },
   "de/shop/categories/electronics.html": {
-   "changed": "2026-11-22",
-   "h": "2006f17d82a4bf50",
+   "changed": "2026-12-08",
+   "h": "d0d61326235af783",
    "origin": "observed"
   },
   "de/shop/categories/home-care.html": {
-   "changed": "2026-11-22",
-   "h": "a6e68207e561704d",
+   "changed": "2026-12-08",
+   "h": "ed5c50f59f7c5cfc",
    "origin": "observed"
   },
   "de/shop/categories/kitchen.html": {
-   "changed": "2026-11-22",
-   "h": "be64043c3f033b71",
+   "changed": "2026-12-08",
+   "h": "71055c607aeabae2",
    "origin": "observed"
   },
   "de/shop/categories/lighting.html": {
-   "changed": "2026-11-22",
-   "h": "c6e8a1581ac3d05a",
+   "changed": "2026-12-08",
+   "h": "3e01e558a3587279",
    "origin": "observed"
   },
   "de/shop/categories/smart-home.html": {
-   "changed": "2026-11-27",
-   "h": "ad69ed1a2ecbee44",
+   "changed": "2026-12-08",
+   "h": "c00efe5174309f24",
    "origin": "observed"
   },
   "de/shop/categories/storage.html": {
-   "changed": "2026-11-22",
-   "h": "23e91ada6bcdf21e",
+   "changed": "2026-12-08",
+   "h": "5bf83ca4d6f7ff77",
    "origin": "observed"
   },
   "de/shop/categories/workspace.html": {
-   "changed": "2026-11-22",
-   "h": "17b4203c972ed9c7",
+   "changed": "2026-12-08",
+   "h": "18df80384fadf90f",
    "origin": "observed"
   },
   "de/shop/collector-gifts.html": {
-   "changed": "2026-11-16",
-   "h": "5102777fa49eb917",
+   "changed": "2026-12-08",
+   "h": "7c9c1f20236a4be2",
    "origin": "observed"
   },
   "de/shop/display-cases.html": {
-   "changed": "2026-11-16",
-   "h": "961d8e89fed6c024",
+   "changed": "2026-12-08",
+   "h": "3ae25637025cf0a1",
    "origin": "observed"
   },
   "de/shop/plush-display.html": {
-   "changed": "2026-11-16",
-   "h": "d75019fede404af0",
+   "changed": "2026-12-08",
+   "h": "b40b5d1d50f67c8e",
    "origin": "observed"
   },
   "de/shop/storage-transport.html": {
-   "changed": "2026-11-16",
-   "h": "290bc83913005c4a",
+   "changed": "2026-12-08",
+   "h": "6ca7139e0c52d379",
    "origin": "observed"
   },
   "de/start.html": {
@@ -692,74 +641,24 @@
    "h": "61cf7608cf1c5b04",
    "origin": "observed"
   },
-  "de/time-zone-planner.html": {
-   "changed": "2026-09-27",
-   "h": "2fea3d3832943421",
-   "origin": "bootstrap"
-  },
-  "de/verify-file.html": {
-   "changed": "2026-09-27",
-   "h": "504a330e018ba161",
-   "origin": "bootstrap"
-  },
-  "de/videos.html": {
-   "changed": "2026-09-27",
-   "h": "0447296a58f423eb",
-   "origin": "bootstrap"
-  },
-  "de/videos/audacity.html": {
-   "changed": "2026-09-27",
-   "h": "87a786fe2431d940",
-   "origin": "bootstrap"
-  },
-  "de/videos/shotcut.html": {
-   "changed": "2026-09-27",
-   "h": "9da07cffdfa4f119",
-   "origin": "bootstrap"
-  },
-  "de/videos/upscayl.html": {
-   "changed": "2026-09-27",
-   "h": "e43e26cfcb8e1246",
-   "origin": "bootstrap"
-  },
   "de/where-to-buy.html": {
    "changed": "2026-09-20",
    "h": "6387001314e02bbc",
    "origin": "observed"
   },
-  "delivery-evidence.html": {
-   "changed": "2026-12-07",
-   "h": "516b9f477fb4dcf1",
-   "origin": "observed"
-  },
   "display-calculator.html": {
-   "changed": "2026-12-07",
-   "h": "12604e69d254b732",
-   "origin": "observed"
-  },
-  "document-privacy.html": {
-   "changed": "2026-09-27",
-   "h": "8bd0a3c818029dfb",
-   "origin": "bootstrap"
-  },
-  "document-tools.html": {
-   "changed": "2026-12-07",
-   "h": "5908e17791ab44b8",
+   "changed": "2026-12-08",
+   "h": "2e94b45eb6b95753",
    "origin": "observed"
   },
   "editorial.html": {
-   "changed": "2026-11-16",
-   "h": "d63547c39fbd8ab5",
-   "origin": "observed"
-  },
-  "en/index.html": {
-   "changed": "2026-12-07",
-   "h": "01916d64cae44942",
+   "changed": "2026-12-08",
+   "h": "9e0d1baa6aba9172",
    "origin": "observed"
   },
   "fake-check.html": {
-   "changed": "2026-12-07",
-   "h": "3b75a18568dc45c2",
+   "changed": "2026-12-08",
+   "h": "ed72fbdb0bac5d88",
    "origin": "observed"
   },
   "finder.html": {
@@ -768,8 +667,8 @@
    "origin": "observed"
   },
   "for-agents.html": {
-   "changed": "2026-12-07",
-   "h": "8157b36a1d5718c3",
+   "changed": "2026-12-08",
+   "h": "3de58191a41b931b",
    "origin": "observed"
   },
   "glossary.html": {
@@ -782,34 +681,9 @@
    "h": "5c8b9baa7d725bc4",
    "origin": "bootstrap"
   },
-  "image-compressor.html": {
-   "changed": "2026-12-07",
-   "h": "9e3b0c4eb84184b7",
-   "origin": "observed"
-  },
   "index.html": {
-   "changed": "2026-11-28",
-   "h": "1affe904f7d239ef",
-   "origin": "observed"
-  },
-  "json-compare.html": {
-   "changed": "2026-12-07",
-   "h": "f1da987081b5878f",
-   "origin": "observed"
-  },
-  "learn/pdf-accessibility-checklist.html": {
-   "changed": "2026-12-07",
-   "h": "e7ae68dd72d6f16e",
-   "origin": "observed"
-  },
-  "learn/pdf-reading-order.html": {
-   "changed": "2026-12-07",
-   "h": "d0a0bee850dc3601",
-   "origin": "observed"
-  },
-  "learn/scanned-pdf-vs-text-pdf.html": {
-   "changed": "2026-12-07",
-   "h": "6fdd2948a62c6f55",
+   "changed": "2026-12-08",
+   "h": "65e6ed5ddb746318",
    "origin": "observed"
   },
   "legal/affiliate-disclosure.html": {
@@ -827,29 +701,24 @@
    "h": "794e317891db50fc",
    "origin": "bootstrap"
   },
-  "methodology.html": {
-   "changed": "2026-12-07",
-   "h": "7d4663977312df28",
-   "origin": "observed"
-  },
   "nl/binnenklimaat.html": {
-   "changed": "2026-12-07",
-   "h": "9382a31e5f339c7a",
+   "changed": "2026-12-08",
+   "h": "56994bad84f29c32",
    "origin": "observed"
   },
   "nl/index.html": {
-   "changed": "2026-12-07",
-   "h": "7060c42bfe364608",
+   "changed": "2026-12-08",
+   "h": "84b6228f4e19b805",
    "origin": "observed"
   },
   "nl/opbergboxen.html": {
-   "changed": "2026-12-07",
-   "h": "0ff4dfd733ee9325",
+   "changed": "2026-12-08",
+   "h": "ba7fb93073ea4fd2",
    "origin": "observed"
   },
   "nl/slimme-stekkers.html": {
-   "changed": "2026-12-07",
-   "h": "6054734ed9d32953",
+   "changed": "2026-12-08",
+   "h": "99c072edc5022b8f",
    "origin": "observed"
   },
   "odds/index.html": {
@@ -882,56 +751,6 @@
    "h": "16e896bea9f3dee4",
    "origin": "bootstrap"
   },
-  "open-source.html": {
-   "changed": "2026-12-07",
-   "h": "99ac0e65f61f1bff",
-   "origin": "observed"
-  },
-  "open-source/audacity.html": {
-   "changed": "2026-12-07",
-   "h": "fdcbeec7c98df3e0",
-   "origin": "observed"
-  },
-  "open-source/obs.html": {
-   "changed": "2026-12-07",
-   "h": "df5458b437f3959f",
-   "origin": "observed"
-  },
-  "open-source/ollama.html": {
-   "changed": "2026-12-07",
-   "h": "d60232c74cb72155",
-   "origin": "observed"
-  },
-  "open-source/shotcut.html": {
-   "changed": "2026-12-07",
-   "h": "f832c7fe88f2f837",
-   "origin": "observed"
-  },
-  "open-source/upscayl.html": {
-   "changed": "2026-12-07",
-   "h": "873f2aeed749a229",
-   "origin": "observed"
-  },
-  "open-source/whisper.html": {
-   "changed": "2026-12-07",
-   "h": "a8a79c66be41ab1e",
-   "origin": "observed"
-  },
-  "pdf-accessibility-checker.html": {
-   "changed": "2026-12-07",
-   "h": "a63af6af47604017",
-   "origin": "observed"
-  },
-  "pdf-batch-audit.html": {
-   "changed": "2026-12-07",
-   "h": "c10ef89b01126b8b",
-   "origin": "observed"
-  },
-  "pdf-to-text.html": {
-   "changed": "2026-12-07",
-   "h": "0324b75d907c44c9",
-   "origin": "observed"
-  },
   "psychology.html": {
    "changed": "2026-08-30",
    "h": "be8cc5b411fb6030",
@@ -943,218 +762,218 @@
    "origin": "observed"
   },
   "series.html": {
-   "changed": "2026-12-07",
-   "h": "68ea0fe3aee5a873",
+   "changed": "2026-12-08",
+   "h": "d8b735ce73ca89c8",
    "origin": "observed"
   },
   "series/smiski-bath-series.html": {
-   "changed": "2026-12-04",
-   "h": "7a9d61a31b983463",
+   "changed": "2026-12-08",
+   "h": "51ef357e694c642d",
    "origin": "observed"
   },
   "series/smiski-bed-series.html": {
-   "changed": "2026-12-07",
-   "h": "b0ed6fb6936a478d",
+   "changed": "2026-12-08",
+   "h": "acfcdd84b9d55caf",
    "origin": "observed"
   },
   "series/smiski-birthday.html": {
-   "changed": "2026-12-06",
-   "h": "7a81dcc81420b225",
+   "changed": "2026-12-08",
+   "h": "0200c3bc253f19e2",
    "origin": "observed"
   },
   "series/smiski-cheer.html": {
-   "changed": "2026-12-07",
-   "h": "4d22f0f20744afd1",
+   "changed": "2026-12-08",
+   "h": "42ab647eccd4d608",
    "origin": "observed"
   },
   "series/smiski-construction.html": {
-   "changed": "2026-12-05",
-   "h": "d28c26d8b7382cd2",
+   "changed": "2026-12-08",
+   "h": "c29352b130e45227",
    "origin": "observed"
   },
   "series/smiski-dressing.html": {
-   "changed": "2026-12-06",
-   "h": "1a920b8627285d4c",
+   "changed": "2026-12-08",
+   "h": "a81c28a9e0c0082d",
    "origin": "observed"
   },
   "series/smiski-exercising.html": {
-   "changed": "2026-12-06",
-   "h": "b097b4a05a660b36",
+   "changed": "2026-12-08",
+   "h": "8c6aefa405d6045f",
    "origin": "observed"
   },
   "series/smiski-living-series.html": {
-   "changed": "2026-12-07",
-   "h": "827485e82f5a37ee",
+   "changed": "2026-12-08",
+   "h": "066e3f59aa56170b",
    "origin": "observed"
   },
   "series/smiski-moving.html": {
-   "changed": "2026-12-06",
-   "h": "71ea1dd10b5b3293",
+   "changed": "2026-12-08",
+   "h": "cf663158f4dd204b",
    "origin": "observed"
   },
   "series/smiski-museum.html": {
-   "changed": "2026-12-07",
-   "h": "0e2eeb3699d959d5",
+   "changed": "2026-12-08",
+   "h": "9dcba12b7c437863",
    "origin": "observed"
   },
   "series/smiski-series1.html": {
-   "changed": "2026-12-05",
-   "h": "7e14d5615ea41a5b",
+   "changed": "2026-12-08",
+   "h": "1e23bd5d517d0383",
    "origin": "observed"
   },
   "series/smiski-series2.html": {
-   "changed": "2026-12-05",
-   "h": "d494428a0533f1fe",
+   "changed": "2026-12-08",
+   "h": "7bcde6e1b429b927",
    "origin": "observed"
   },
   "series/smiski-series3.html": {
-   "changed": "2026-12-05",
-   "h": "0ce861a871a98716",
+   "changed": "2026-12-08",
+   "h": "7216b39ca17674b8",
    "origin": "observed"
   },
   "series/smiski-series4.html": {
-   "changed": "2026-12-05",
-   "h": "7e1e63278b6edfa4",
+   "changed": "2026-12-08",
+   "h": "c2d94f7a2c061b52",
    "origin": "observed"
   },
   "series/smiski-sunday.html": {
-   "changed": "2026-12-06",
-   "h": "e4624d444f570373",
+   "changed": "2026-12-08",
+   "h": "98e61dd7e4cdb7b9",
    "origin": "observed"
   },
   "series/smiski-toilet-series.html": {
-   "changed": "2026-12-05",
-   "h": "14504217298e3c19",
+   "changed": "2026-12-08",
+   "h": "ea5bd1ce80cc8ec6",
    "origin": "observed"
   },
   "series/smiski-work.html": {
-   "changed": "2026-12-07",
-   "h": "b83829c3d3f57e92",
+   "changed": "2026-12-08",
+   "h": "375d8ddb515076f5",
    "origin": "observed"
   },
   "series/smiski-yoga-series.html": {
-   "changed": "2026-12-07",
-   "h": "c074e3434fd9fda4",
+   "changed": "2026-12-08",
+   "h": "aa7bc05aa5488eb2",
    "origin": "observed"
   },
   "series/sonny-angel-animal-series-1.html": {
-   "changed": "2026-12-07",
-   "h": "914d42431ed8dea5",
+   "changed": "2026-12-08",
+   "h": "d613ed1544acc6c7",
    "origin": "observed"
   },
   "series/sonny-angel-animal-series-2.html": {
-   "changed": "2026-12-07",
-   "h": "0dbd6753758e472e",
+   "changed": "2026-12-08",
+   "h": "8960711c08b5eb13",
    "origin": "observed"
   },
   "series/sonny-angel-animal-series-3.html": {
-   "changed": "2026-12-07",
-   "h": "a5a86e8a5914df4d",
+   "changed": "2026-12-08",
+   "h": "9ed0c3a1eedf6963",
    "origin": "observed"
   },
   "series/sonny-angel-animal-series-4.html": {
-   "changed": "2026-12-07",
-   "h": "9261c387e2f76e72",
+   "changed": "2026-12-08",
+   "h": "d9a1595e51bfa98b",
    "origin": "observed"
   },
   "series/sonny-angel-flower-series.html": {
-   "changed": "2026-12-07",
-   "h": "5e5253d0aea0081a",
+   "changed": "2026-12-08",
+   "h": "b2a02f3800efdc8a",
    "origin": "observed"
   },
   "series/sonny-angel-fruit-series.html": {
-   "changed": "2026-12-07",
-   "h": "9ee7ce91ce59de86",
+   "changed": "2026-12-08",
+   "h": "5588f07a651e1ef7",
    "origin": "observed"
   },
   "series/sonny-angel-marine-series.html": {
-   "changed": "2026-12-07",
-   "h": "64158c8589a75faa",
+   "changed": "2026-12-08",
+   "h": "1339cb4808c65c5c",
    "origin": "observed"
   },
   "series/sonny-angel-snack-series.html": {
-   "changed": "2026-12-07",
-   "h": "740df18d50c49f0e",
+   "changed": "2026-12-08",
+   "h": "29f18c12e9a3eb8f",
    "origin": "observed"
   },
   "series/sonny-angel-sweets-series.html": {
-   "changed": "2026-12-07",
-   "h": "fef74d79b7e36196",
+   "changed": "2026-12-08",
+   "h": "8c93effc6f5fcc2b",
    "origin": "observed"
   },
   "series/sonny-angel-vegetable-series.html": {
-   "changed": "2026-12-07",
-   "h": "dc2ea761214ed4d6",
+   "changed": "2026-12-08",
+   "h": "04386680417b5024",
    "origin": "observed"
   },
   "shop.html": {
-   "changed": "2026-12-07",
-   "h": "95695e90b9d783bb",
+   "changed": "2026-12-08",
+   "h": "e57c847b959cc2f9",
    "origin": "observed"
   },
   "shop/categories/creative.html": {
-   "changed": "2026-12-07",
-   "h": "241565184d7c1363",
+   "changed": "2026-12-08",
+   "h": "a00f40a668f6cd22",
    "origin": "observed"
   },
   "shop/categories/daily-care.html": {
-   "changed": "2026-12-07",
-   "h": "fd6aac7b92614361",
+   "changed": "2026-12-08",
+   "h": "138539daf68c1789",
    "origin": "observed"
   },
   "shop/categories/electronics.html": {
-   "changed": "2026-12-07",
-   "h": "43d82d2669e046e2",
+   "changed": "2026-12-08",
+   "h": "388cb46b9c40c819",
    "origin": "observed"
   },
   "shop/categories/home-care.html": {
-   "changed": "2026-12-07",
-   "h": "82c96d4a5457c2df",
+   "changed": "2026-12-08",
+   "h": "6a8697b241a5e833",
    "origin": "observed"
   },
   "shop/categories/kitchen.html": {
-   "changed": "2026-12-07",
-   "h": "44394a5f3b023cac",
+   "changed": "2026-12-08",
+   "h": "5b49f4c20ab3072b",
    "origin": "observed"
   },
   "shop/categories/lighting.html": {
-   "changed": "2026-12-07",
-   "h": "3967ce7e764a45fb",
+   "changed": "2026-12-08",
+   "h": "278582e3780656ec",
    "origin": "observed"
   },
   "shop/categories/smart-home.html": {
-   "changed": "2026-12-07",
-   "h": "786546ff78fd9e11",
+   "changed": "2026-12-08",
+   "h": "48072a7e61430ab6",
    "origin": "observed"
   },
   "shop/categories/storage.html": {
-   "changed": "2026-12-07",
-   "h": "6766d28591cadac0",
+   "changed": "2026-12-08",
+   "h": "3e9a25c9af600ce5",
    "origin": "observed"
   },
   "shop/categories/workspace.html": {
-   "changed": "2026-12-07",
-   "h": "2ed099129b0992c8",
+   "changed": "2026-12-08",
+   "h": "78c45bccbf067d4c",
    "origin": "observed"
   },
   "shop/collector-gifts.html": {
-   "changed": "2026-12-07",
-   "h": "0e818340aa97f27e",
+   "changed": "2026-12-08",
+   "h": "df3a6544e8895584",
    "origin": "observed"
   },
   "shop/display-cases.html": {
-   "changed": "2026-12-07",
-   "h": "5fcffb8c1dc89545",
+   "changed": "2026-12-08",
+   "h": "dd0a54a8d7a9fd6c",
    "origin": "observed"
   },
   "shop/plush-display.html": {
-   "changed": "2026-12-07",
-   "h": "74bcfbd3a28c58fc",
+   "changed": "2026-12-08",
+   "h": "381822728a8df219",
    "origin": "observed"
   },
   "shop/storage-transport.html": {
-   "changed": "2026-12-07",
-   "h": "eda69043807e454d",
+   "changed": "2026-12-08",
+   "h": "8f29064709fa0a81",
    "origin": "observed"
   },
   "start.html": {
@@ -1167,565 +986,360 @@
    "h": "3243ca47691fd9fb",
    "origin": "observed"
   },
-  "time-zone-planner.html": {
-   "changed": "2026-12-07",
-   "h": "20192f0fed2d0ea4",
-   "origin": "observed"
-  },
-  "ua/dbzh/archer-ax23-xz000-g7.html": {
-   "changed": "2026-11-27",
-   "h": "2b4f4329edae0717",
-   "origin": "bootstrap"
-  },
-  "ua/dbzh/archer-ax55-xz000-g3.html": {
-   "changed": "2026-11-27",
-   "h": "62f1aff4b5be80cc",
-   "origin": "bootstrap"
-  },
-  "ua/dbzh/archer-c6-xz000-g3.html": {
-   "changed": "2026-11-27",
-   "h": "4d05ca9e01d9b5fd",
-   "origin": "bootstrap"
-  },
-  "ua/internet-bez-svitla.html": {
-   "changed": "2026-11-27",
-   "h": "c884509be6eba970",
-   "origin": "bootstrap"
-  },
   "uk/index.html": {
-   "changed": "2026-12-07",
-   "h": "8ff0b7b8b0e62b5c",
+   "changed": "2026-12-08",
+   "h": "39cad2f218dec88a",
    "origin": "observed"
   },
   "uk/indoor-laundry.html": {
-   "changed": "2026-12-07",
-   "h": "4442b594b04545d2",
+   "changed": "2026-12-08",
+   "h": "55f7756bcf0decd7",
    "origin": "observed"
   },
   "uk/smart-plugs.html": {
-   "changed": "2026-12-07",
-   "h": "9cbcb1be9a03b9e1",
+   "changed": "2026-12-08",
+   "h": "5e1b125b4dbbce49",
    "origin": "observed"
   },
   "uk/storage-boxes.html": {
-   "changed": "2026-12-07",
-   "h": "60bfce60a88b9084",
-   "origin": "observed"
-  },
-  "verify-file.html": {
-   "changed": "2026-12-07",
-   "h": "bca9ba8ab9c4b0f4",
-   "origin": "observed"
-  },
-  "videos.html": {
-   "changed": "2026-12-07",
-   "h": "e8438cccf4123668",
-   "origin": "observed"
-  },
-  "videos/audacity.html": {
-   "changed": "2026-12-07",
-   "h": "714510c0dea95d13",
-   "origin": "observed"
-  },
-  "videos/shotcut.html": {
-   "changed": "2026-12-07",
-   "h": "b5b36f4bca6dc227",
-   "origin": "observed"
-  },
-  "videos/upscayl.html": {
-   "changed": "2026-12-07",
-   "h": "d1630945d209be68",
+   "changed": "2026-12-08",
+   "h": "d2fd2fdae56c54a9",
    "origin": "observed"
   },
   "where-to-buy.html": {
-   "changed": "2026-12-07",
-   "h": "4f5db57dd3f9c3ad",
+   "changed": "2026-12-08",
+   "h": "4fec852249bb7f3a",
    "origin": "observed"
   },
-  "zh/ai-audio-to-text.html": {
-   "changed": "2026-09-27",
-   "h": "48009d716201be3c",
-   "origin": "bootstrap"
-  },
-  "zh/ai-portrait-background-remover.html": {
-   "changed": "2026-09-27",
-   "h": "70e0f743f4c3502f",
-   "origin": "bootstrap"
-  },
-  "zh/ai-text-summarizer.html": {
-   "changed": "2026-09-27",
-   "h": "e70a463734142627",
-   "origin": "bootstrap"
-  },
   "zh/brands.html": {
-   "changed": "2026-11-16",
-   "h": "2890953aff36ee72",
+   "changed": "2026-12-08",
+   "h": "1db7a438689135aa",
    "origin": "observed"
   },
   "zh/brands/dimoo.html": {
-   "changed": "2026-11-16",
-   "h": "88a5976155577d32",
+   "changed": "2026-12-08",
+   "h": "e2ec27ad191bc9fd",
    "origin": "observed"
   },
   "zh/brands/hirono.html": {
-   "changed": "2026-11-16",
-   "h": "485c1bb27912f17d",
+   "changed": "2026-12-08",
+   "h": "aea4a45d68c684ed",
    "origin": "observed"
   },
   "zh/brands/jellycat.html": {
-   "changed": "2026-11-16",
-   "h": "fe12122d4697d707",
+   "changed": "2026-12-08",
+   "h": "10afbde8ec1c06d3",
    "origin": "observed"
   },
   "zh/brands/labubu.html": {
-   "changed": "2026-11-16",
-   "h": "ddbf20a75672fd49",
+   "changed": "2026-12-08",
+   "h": "0bbdf31c42500212",
    "origin": "observed"
   },
   "zh/brands/molly.html": {
-   "changed": "2026-11-16",
-   "h": "e7237abe5ef247bf",
+   "changed": "2026-12-08",
+   "h": "db84f14eeedfe1a8",
    "origin": "observed"
   },
   "zh/brands/skullpanda.html": {
-   "changed": "2026-11-16",
-   "h": "65781308c7bcf7bc",
+   "changed": "2026-12-08",
+   "h": "0a32bfc60f89eace",
    "origin": "observed"
   },
   "zh/brands/smiski.html": {
-   "changed": "2026-11-16",
-   "h": "c7444c8cfa26025b",
+   "changed": "2026-12-08",
+   "h": "c5a3a7e4258a4209",
    "origin": "observed"
   },
   "zh/brands/sonny-angel.html": {
-   "changed": "2026-11-16",
-   "h": "2539a82b376b92ce",
+   "changed": "2026-12-08",
+   "h": "41315d9021dda9cd",
    "origin": "observed"
   },
   "zh/collecting.html": {
-   "changed": "2026-11-16",
-   "h": "985cd7807a3d5d97",
+   "changed": "2026-12-08",
+   "h": "11c4e67a551ae98d",
    "origin": "observed"
   },
   "zh/collecting/blind-box-rules.html": {
-   "changed": "2026-11-16",
-   "h": "aa5cac4b99d581a2",
+   "changed": "2026-12-08",
+   "h": "00cbfc465502e89f",
    "origin": "observed"
   },
   "zh/collecting/budget.html": {
-   "changed": "2026-11-16",
-   "h": "de90bc22d508d67e",
+   "changed": "2026-12-08",
+   "h": "b23094b59d47c386",
    "origin": "observed"
   },
   "zh/collecting/check-retailers.html": {
-   "changed": "2026-11-16",
-   "h": "80f2b2ea7b576e2b",
+   "changed": "2026-12-08",
+   "h": "5a12f193e5e54eb4",
    "origin": "observed"
   },
   "zh/collecting/display-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "28305897509457a3",
+   "changed": "2026-12-08",
+   "h": "02c95c5107df6bc4",
    "origin": "observed"
   },
   "zh/collecting/duplicates.html": {
-   "changed": "2026-11-16",
-   "h": "8e9f2ade31318605",
+   "changed": "2026-12-08",
+   "h": "3262d87112537e02",
    "origin": "observed"
   },
   "zh/collecting/event-kit.html": {
-   "changed": "2026-12-07",
-   "h": "ab3ce5e55d56e260",
+   "changed": "2026-12-08",
+   "h": "30b538b9adf54dfb",
    "origin": "observed"
   },
   "zh/collecting/start-a-collection.html": {
-   "changed": "2026-11-16",
-   "h": "b64d80252424faf4",
+   "changed": "2026-12-08",
+   "h": "abdc4b6745abad22",
    "origin": "observed"
   },
   "zh/collecting/trading-meetup-checklist.html": {
-   "changed": "2026-11-16",
-   "h": "161b2fb62c47d4f5",
+   "changed": "2026-12-08",
+   "h": "b0e9e9efa0e944fa",
    "origin": "observed"
   },
   "zh/collecting/wish-card.html": {
-   "changed": "2026-11-16",
-   "h": "b650c9c7764fb96a",
+   "changed": "2026-12-08",
+   "h": "2b7b293d270ac937",
    "origin": "observed"
   },
   "zh/collector-tools.html": {
-   "changed": "2026-11-16",
-   "h": "8f7f54372d4046fe",
+   "changed": "2026-12-08",
+   "h": "056cb351539696bd",
    "origin": "observed"
-  },
-  "zh/collectors.html": {
-   "changed": "2026-09-27",
-   "h": "6ea4e1dbbd311bad",
-   "origin": "bootstrap"
-  },
-  "zh/compare-pdf-text.html": {
-   "changed": "2026-09-27",
-   "h": "37a60c2794dcb6c1",
-   "origin": "bootstrap"
-  },
-  "zh/creator-kit.html": {
-   "changed": "2026-12-07",
-   "h": "4f457653ec699459",
-   "origin": "observed"
-  },
-  "zh/delivery-evidence.html": {
-   "changed": "2026-09-27",
-   "h": "f2cbbff098ebc7c5",
-   "origin": "bootstrap"
-  },
-  "zh/document-privacy.html": {
-   "changed": "2026-09-27",
-   "h": "0122098ac96d1cb5",
-   "origin": "bootstrap"
-  },
-  "zh/document-tools.html": {
-   "changed": "2026-09-27",
-   "h": "577c05d1f374af35",
-   "origin": "bootstrap"
   },
   "zh/editorial.html": {
-   "changed": "2026-11-16",
-   "h": "ba124608781d2aaa",
+   "changed": "2026-12-08",
+   "h": "f1a866dafb402d06",
    "origin": "observed"
   },
   "zh/for-agents.html": {
-   "changed": "2026-12-07",
-   "h": "7bddb0dedc136898",
+   "changed": "2026-12-08",
+   "h": "90eb00bd04aa2432",
    "origin": "observed"
-  },
-  "zh/image-compressor.html": {
-   "changed": "2026-09-27",
-   "h": "7e42d594b57cebad",
-   "origin": "bootstrap"
   },
   "zh/index.html": {
-   "changed": "2026-12-07",
-   "h": "18736906fb1e6221",
+   "changed": "2026-12-08",
+   "h": "43a0e0cf4268e38b",
    "origin": "observed"
   },
-  "zh/json-compare.html": {
-   "changed": "2026-09-27",
-   "h": "13760a7b433e5f50",
-   "origin": "bootstrap"
-  },
-  "zh/learn/pdf-accessibility-checklist.html": {
-   "changed": "2026-09-27",
-   "h": "68eaca8c051ee9d6",
-   "origin": "bootstrap"
-  },
-  "zh/learn/pdf-reading-order.html": {
-   "changed": "2026-09-27",
-   "h": "44484a8ffcd9b513",
-   "origin": "bootstrap"
-  },
-  "zh/learn/scanned-pdf-vs-text-pdf.html": {
-   "changed": "2026-09-27",
-   "h": "4a3b4c992d592ecb",
-   "origin": "bootstrap"
-  },
-  "zh/methodology.html": {
-   "changed": "2026-09-27",
-   "h": "237271e1c9822483",
-   "origin": "bootstrap"
-  },
-  "zh/open-source.html": {
-   "changed": "2026-09-27",
-   "h": "4d76015150456649",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/audacity.html": {
-   "changed": "2026-09-27",
-   "h": "f6d644de19848188",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/obs.html": {
-   "changed": "2026-09-27",
-   "h": "cd2667e10796e195",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/ollama.html": {
-   "changed": "2026-09-27",
-   "h": "c6d30138f72adab2",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/shotcut.html": {
-   "changed": "2026-09-27",
-   "h": "1b776bd0fc700ccf",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/upscayl.html": {
-   "changed": "2026-09-27",
-   "h": "062dfac1c5fca4bc",
-   "origin": "bootstrap"
-  },
-  "zh/open-source/whisper.html": {
-   "changed": "2026-09-27",
-   "h": "7b14e932b45f67de",
-   "origin": "bootstrap"
-  },
-  "zh/pdf-accessibility-checker.html": {
-   "changed": "2026-09-27",
-   "h": "b8d59732afc70e0f",
-   "origin": "bootstrap"
-  },
-  "zh/pdf-batch-audit.html": {
-   "changed": "2026-09-27",
-   "h": "84a75a8c87ac1c1d",
-   "origin": "bootstrap"
-  },
-  "zh/pdf-to-text.html": {
-   "changed": "2026-09-27",
-   "h": "94492bf7399351fb",
-   "origin": "bootstrap"
-  },
   "zh/series.html": {
-   "changed": "2026-12-07",
-   "h": "94abf9d13ded089d",
+   "changed": "2026-12-08",
+   "h": "1f70e0df28e98d63",
    "origin": "observed"
   },
   "zh/series/smiski-bath-series.html": {
-   "changed": "2026-12-04",
-   "h": "7c65709e17071a27",
+   "changed": "2026-12-08",
+   "h": "75ed69b34c15ee52",
    "origin": "observed"
   },
   "zh/series/smiski-bed-series.html": {
-   "changed": "2026-12-07",
-   "h": "1bda6f60809596f5",
+   "changed": "2026-12-08",
+   "h": "9326587db8b663f5",
    "origin": "observed"
   },
   "zh/series/smiski-birthday.html": {
-   "changed": "2026-12-06",
-   "h": "7b259b8aadb27b57",
+   "changed": "2026-12-08",
+   "h": "8aac21c6703004a6",
    "origin": "observed"
   },
   "zh/series/smiski-cheer.html": {
-   "changed": "2026-12-07",
-   "h": "91808d383f47748e",
+   "changed": "2026-12-08",
+   "h": "4474d437ed0c5bb6",
    "origin": "observed"
   },
   "zh/series/smiski-construction.html": {
-   "changed": "2026-12-05",
-   "h": "54be7da86260d480",
+   "changed": "2026-12-08",
+   "h": "861e36cee330a602",
    "origin": "observed"
   },
   "zh/series/smiski-dressing.html": {
-   "changed": "2026-12-06",
-   "h": "5deb64135dbc1517",
+   "changed": "2026-12-08",
+   "h": "3262b8211ef5b6a4",
    "origin": "observed"
   },
   "zh/series/smiski-exercising.html": {
-   "changed": "2026-12-06",
-   "h": "9159f6d99292e2a1",
+   "changed": "2026-12-08",
+   "h": "e5c4115b7eee5146",
    "origin": "observed"
   },
   "zh/series/smiski-living-series.html": {
-   "changed": "2026-12-07",
-   "h": "c177089572e4e387",
+   "changed": "2026-12-08",
+   "h": "befdbb28a69ee116",
    "origin": "observed"
   },
   "zh/series/smiski-moving.html": {
-   "changed": "2026-12-06",
-   "h": "6b86f501941ca245",
+   "changed": "2026-12-08",
+   "h": "55fa5a1b96117011",
    "origin": "observed"
   },
   "zh/series/smiski-museum.html": {
-   "changed": "2026-12-07",
-   "h": "ddfd907b5dd6f3a7",
+   "changed": "2026-12-08",
+   "h": "d67b3ebe235b1c5d",
    "origin": "observed"
   },
   "zh/series/smiski-series1.html": {
-   "changed": "2026-12-05",
-   "h": "6114cbd78f3c9080",
+   "changed": "2026-12-08",
+   "h": "99186aca624f4660",
    "origin": "observed"
   },
   "zh/series/smiski-series2.html": {
-   "changed": "2026-12-05",
-   "h": "310debd6a20aff71",
+   "changed": "2026-12-08",
+   "h": "055fe3baba57f17c",
    "origin": "observed"
   },
   "zh/series/smiski-series3.html": {
-   "changed": "2026-12-05",
-   "h": "e32c5525e0009b3b",
+   "changed": "2026-12-08",
+   "h": "fb5b621196b5f3d9",
    "origin": "observed"
   },
   "zh/series/smiski-series4.html": {
-   "changed": "2026-12-05",
-   "h": "1e658dd1c30cde86",
+   "changed": "2026-12-08",
+   "h": "1b7faffc964e2ba9",
    "origin": "observed"
   },
   "zh/series/smiski-sunday.html": {
-   "changed": "2026-12-06",
-   "h": "648c7fc502418005",
+   "changed": "2026-12-08",
+   "h": "9ff6e309598ab336",
    "origin": "observed"
   },
   "zh/series/smiski-toilet-series.html": {
-   "changed": "2026-12-05",
-   "h": "b73b228021a76056",
+   "changed": "2026-12-08",
+   "h": "91c144c5cd02ddf1",
    "origin": "observed"
   },
   "zh/series/smiski-work.html": {
-   "changed": "2026-12-07",
-   "h": "b51e292feaa39e1a",
+   "changed": "2026-12-08",
+   "h": "1c2fce734460aeaa",
    "origin": "observed"
   },
   "zh/series/smiski-yoga-series.html": {
-   "changed": "2026-12-07",
-   "h": "04cfc4a96b429950",
+   "changed": "2026-12-08",
+   "h": "c212c027def39831",
    "origin": "observed"
   },
   "zh/series/sonny-angel-animal-series-1.html": {
-   "changed": "2026-12-07",
-   "h": "c7d6fa0375d28f6e",
+   "changed": "2026-12-08",
+   "h": "f513617a14967194",
    "origin": "observed"
   },
   "zh/series/sonny-angel-animal-series-2.html": {
-   "changed": "2026-12-07",
-   "h": "ca0eaed093fc62f6",
+   "changed": "2026-12-08",
+   "h": "db4be135dd09f3ac",
    "origin": "observed"
   },
   "zh/series/sonny-angel-animal-series-3.html": {
-   "changed": "2026-12-07",
-   "h": "9f0e9cc6d90d4116",
+   "changed": "2026-12-08",
+   "h": "846bfef6dff4a605",
    "origin": "observed"
   },
   "zh/series/sonny-angel-animal-series-4.html": {
-   "changed": "2026-12-07",
-   "h": "8845b24e197673a5",
+   "changed": "2026-12-08",
+   "h": "4c815309bb3a8bfd",
    "origin": "observed"
   },
   "zh/series/sonny-angel-flower-series.html": {
-   "changed": "2026-12-07",
-   "h": "e1a28502e5f8394d",
+   "changed": "2026-12-08",
+   "h": "b763bbf3e3e549d5",
    "origin": "observed"
   },
   "zh/series/sonny-angel-fruit-series.html": {
-   "changed": "2026-12-07",
-   "h": "127ac2fcbfb33c6f",
+   "changed": "2026-12-08",
+   "h": "fe887d8e2826c61c",
    "origin": "observed"
   },
   "zh/series/sonny-angel-marine-series.html": {
-   "changed": "2026-12-07",
-   "h": "6b13caeb494610b4",
+   "changed": "2026-12-08",
+   "h": "43cf3b79fd332dbf",
    "origin": "observed"
   },
   "zh/series/sonny-angel-snack-series.html": {
-   "changed": "2026-12-07",
-   "h": "51357b75c84066d3",
+   "changed": "2026-12-08",
+   "h": "9b05df0cab5db371",
    "origin": "observed"
   },
   "zh/series/sonny-angel-sweets-series.html": {
-   "changed": "2026-12-07",
-   "h": "d738be67d324259d",
+   "changed": "2026-12-08",
+   "h": "41249545a5b68610",
    "origin": "observed"
   },
   "zh/series/sonny-angel-vegetable-series.html": {
-   "changed": "2026-12-07",
-   "h": "fae85676dd5cb613",
+   "changed": "2026-12-08",
+   "h": "e44495cba006bb0f",
    "origin": "observed"
   },
   "zh/shop.html": {
-   "changed": "2026-12-07",
-   "h": "d7d05955740bf50c",
+   "changed": "2026-12-08",
+   "h": "8ba0dbf2fa170e8d",
    "origin": "observed"
   },
   "zh/shop/categories/creative.html": {
-   "changed": "2026-12-07",
-   "h": "f57e514b5f091495",
+   "changed": "2026-12-08",
+   "h": "8c8e35247631e517",
    "origin": "observed"
   },
   "zh/shop/categories/daily-care.html": {
-   "changed": "2026-12-07",
-   "h": "7fc7354df2636bbb",
+   "changed": "2026-12-08",
+   "h": "cbc3e63eef221e92",
    "origin": "observed"
   },
   "zh/shop/categories/electronics.html": {
-   "changed": "2026-12-07",
-   "h": "7efc2e2b937ee966",
+   "changed": "2026-12-08",
+   "h": "6682b27a9cc9ceda",
    "origin": "observed"
   },
   "zh/shop/categories/home-care.html": {
-   "changed": "2026-12-07",
-   "h": "a744c7a2fb1c1d1b",
+   "changed": "2026-12-08",
+   "h": "36f5bdc39a81c60d",
    "origin": "observed"
   },
   "zh/shop/categories/kitchen.html": {
-   "changed": "2026-12-07",
-   "h": "a84a012a9a183a25",
+   "changed": "2026-12-08",
+   "h": "5ac553c91a8bc49b",
    "origin": "observed"
   },
   "zh/shop/categories/lighting.html": {
-   "changed": "2026-12-07",
-   "h": "f8022555a5ce967e",
+   "changed": "2026-12-08",
+   "h": "02ed54212821496f",
    "origin": "observed"
   },
   "zh/shop/categories/smart-home.html": {
-   "changed": "2026-12-07",
-   "h": "7ee009ea9b6faea4",
+   "changed": "2026-12-08",
+   "h": "0ab09c0163a88187",
    "origin": "observed"
   },
   "zh/shop/categories/storage.html": {
-   "changed": "2026-12-07",
-   "h": "6b94ddcc2e5426f6",
+   "changed": "2026-12-08",
+   "h": "b57cbb7e0904867d",
    "origin": "observed"
   },
   "zh/shop/categories/workspace.html": {
-   "changed": "2026-12-07",
-   "h": "4e4591792a57b018",
+   "changed": "2026-12-08",
+   "h": "b71e610478206c9e",
    "origin": "observed"
   },
   "zh/shop/collector-gifts.html": {
-   "changed": "2026-12-07",
-   "h": "a22eef0af9dcb49f",
+   "changed": "2026-12-08",
+   "h": "b68c286f0b3c9418",
    "origin": "observed"
   },
   "zh/shop/display-cases.html": {
-   "changed": "2026-12-07",
-   "h": "529907edf2fb4c53",
+   "changed": "2026-12-08",
+   "h": "509ac8f67176857b",
    "origin": "observed"
   },
   "zh/shop/plush-display.html": {
-   "changed": "2026-12-07",
-   "h": "435e41356c9a119c",
+   "changed": "2026-12-08",
+   "h": "8fcfa8adf1011354",
    "origin": "observed"
   },
   "zh/shop/storage-transport.html": {
-   "changed": "2026-12-07",
-   "h": "a6c887d220597fe6",
+   "changed": "2026-12-08",
+   "h": "d80255eb3db54dbd",
    "origin": "observed"
-  },
-  "zh/time-zone-planner.html": {
-   "changed": "2026-09-27",
-   "h": "f1e308bb3f42b464",
-   "origin": "bootstrap"
-  },
-  "zh/verify-file.html": {
-   "changed": "2026-09-27",
-   "h": "3c9ad523dc08faed",
-   "origin": "bootstrap"
-  },
-  "zh/videos.html": {
-   "changed": "2026-09-27",
-   "h": "55f361ddd448cdf3",
-   "origin": "bootstrap"
-  },
-  "zh/videos/audacity.html": {
-   "changed": "2026-09-27",
-   "h": "ab481a2ca68868bf",
-   "origin": "bootstrap"
-  },
-  "zh/videos/shotcut.html": {
-   "changed": "2026-09-27",
-   "h": "21c2cfa19582325c",
-   "origin": "bootstrap"
-  },
-  "zh/videos/upscayl.html": {
-   "changed": "2026-09-27",
-   "h": "915aaad079c027d5",
-   "origin": "bootstrap"
   }
  },
  "site": "thedollscout"

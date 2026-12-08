@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07T12:02:23.692Z",
+  "as_of": "2026-12-08T13:40:06.776Z",
   "kind": "owned_page_health_not_market_validation",
   "ok": false,
   "site_checks": [
@@ -22,13 +22,7 @@
     },
     {
       "site": "tds",
-      "errors": [
-        "collector_entry:/collector-tools",
-        "collector_entry:/brands/labubu#style-probability",
-        "collector_entry:/brands/skullpanda#display-fit",
-        "collector_entry:/collection-tracker",
-        "collector_home:de"
-      ],
+      "errors": [],
       "discovery_pages": 6
     }
   ],
@@ -726,7 +720,7 @@
     }
   ],
   "checkout": {
-    "ready": false,
+    "ready": true,
     "status": "observed",
     "real_payment_verified": null
   },
@@ -737,8 +731,7 @@
       {
         "id": "bpj-sponsored-placement",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
@@ -792,15 +785,13 @@
       {
         "id": "studio-launchdesk-zh",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
         "id": "studio-launchdesk-en",
         "reasons": [
-          "review_stale",
-          "live_checkout_not_ready"
+          "review_stale"
         ]
       },
       {
@@ -1117,11 +1108,6 @@
     },
     {
       "priority": "repair",
-      "url": "https://thedollscout.com",
-      "reason": "collector_entry:/collector-tools, collector_entry:/brands/labubu#style-probability, collector_entry:/brands/skullpanda#display-fit, collector_entry:/collection-tracker, collector_home:de"
-    },
-    {
-      "priority": "repair",
       "url": "https://baipiaoji.com/workbench",
       "reason": "hreflang:zh"
     },
@@ -1219,10 +1205,6 @@
       "priority": "repair",
       "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
       "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "checkout",
-      "reason": "Verify BPJ live Web3 readiness before promoting paid placements."
     },
     {
       "priority": "evidence",

@@ -112,8 +112,8 @@
   },
   {
    "kind": "value",
-   "match": 0.308,
-   "page": "en/filter-finder.html",
+   "match": 0.283,
+   "page": "kategorie/heizen.html",
    "q": "levoit akku staubsauger lvac 200 max",
    "seed": "akku staubsauger",
    "source": "related-queries",
@@ -152,7 +152,7 @@
   },
   {
    "kind": "value",
-   "match": 0.475,
+   "match": 0.467,
    "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
@@ -181,32 +181,27 @@
    "v": 60
   }
  ],
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "geo": "DE",
- "heat_source": "measured 2026-12-07 (24 pages); no notes",
+ "heat_source": "measured 2026-12-08 (25 pages); no notes",
  "hot_pages": [
   {
-   "n7": 15,
-   "p7": 13,
+   "n7": 14,
+   "p7": 15,
    "page": "/"
   },
   {
-   "n7": 11,
-   "p7": 32,
+   "n7": 10,
+   "p7": 33,
    "page": "/guide/klimaanlage-wann-kaufen.html"
   },
   {
    "n7": 6,
-   "p7": 10,
+   "p7": 9,
    "page": "/mcp.html"
   },
   {
-   "n7": 4,
-   "p7": 5,
-   "page": "/guide/was-bedeutet-btu.html"
-  },
-  {
-   "n7": 4,
+   "n7": 5,
    "p7": 0,
    "page": "/kategorie/heizen.html"
   },
@@ -217,13 +212,23 @@
   },
   {
    "n7": 3,
+   "p7": 0,
+   "page": "/en/guide/portable-ac-not-cooling.html"
+  },
+  {
+   "n7": 3,
    "p7": 6,
    "page": "/geraete-austausch-rechner.html"
   },
   {
    "n7": 3,
    "p7": 1,
-   "page": "/guide/split-klimaanlage-ohne-kernbohrung.html"
+   "page": "/guide/akku-heizluefter.html"
+  },
+  {
+   "n7": 3,
+   "p7": 0,
+   "page": "/guide/beheizter-waeschestaender.html"
   },
   {
    "n7": 3,
@@ -252,13 +257,8 @@
   },
   {
    "n7": 2,
-   "p7": 1,
-   "page": "/guide/heizluefter-stromverbrauch.html"
-  },
-  {
-   "n7": 2,
-   "p7": 8,
-   "page": "/guide/klimaanlage-40-qm.html"
+   "p7": 6,
+   "page": "/guide/duschen-kosten-rechner.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",

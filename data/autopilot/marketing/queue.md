@@ -1,6 +1,6 @@
 # 自动营销准备清单
 
-2026-12-07；只生成草稿，未外发。
+2026-12-08；只生成草稿，未外发。
 
 ## 当前唯一获客实验
 
@@ -12,7 +12,7 @@ Verify one relevant social account, its audience and allowed publishing scope.
 
 ## bpj-sponsored-placement
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。
 
 https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1
@@ -102,14 +102,14 @@ https://localebatch.agiscorecard.com/?utm_source=owned_task_tutorial&utm_medium=
 
 ## studio-launchdesk-zh
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。
 
 https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1
 
 ## studio-launchdesk-en
 
-blocked / review_stale, live_checkout_not_ready
+blocked / review_stale
 Prepare a sponsored tool placement, then check live inventory and pay through BPJ.
 
 https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1

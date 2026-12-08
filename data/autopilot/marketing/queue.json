@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "kind": "marketing_preparation_not_distribution",
   "sends": 0,
   "campaigns": [
@@ -8,8 +8,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。",
       "url": "https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1",
@@ -261,8 +260,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。",
       "url": "https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1",
@@ -275,8 +273,7 @@
       "site": "bpj",
       "state": "blocked",
       "blockers": [
-        "review_stale",
-        "live_checkout_not_ready"
+        "review_stale"
       ],
       "draft": "Prepare a sponsored tool placement, then check live inventory and pay through BPJ.",
       "url": "https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1",

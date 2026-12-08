@@ -1,4 +1,4 @@
-# Fleet evolution report — 2026-12-07
+# Fleet evolution report — 2026-12-08
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
@@ -6,7 +6,7 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 - Sites: 14 (healthy probes: 31)
 - Membership ready: 0 · paid members: 0 · active members: 0
-- Opportunity candidates: 4 · stale inputs: 0
+- Opportunity candidates: 6 · stale inputs: 0
 
 ## Priority actions
 
@@ -18,18 +18,18 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 | 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
 | 55 | buysomething | content_gap | queue | count=1; query=leg compression boots costco; value=1 |
 | 55 | getecoback | content_gap | queue | count=12; query=schimmelentferner wand; value=40700 |
-| 55 | thedollscout | content_gap | queue | count=15; query=labubu meaning; value=1 |
-| 52 | agiscorecard | improve_hot_page | queue | page=/will-agi-arrive-2027; n7=1499; p7=287 |
-| 52 | getecoback | improve_hot_page | queue | page=/; n7=15; p7=13 |
-| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=815; ai_referrer_events=0 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=376; ai_referrer_events=0 |
-| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=3113; ai_referrer_events=0 |
+| 55 | thedollscout | content_gap | queue | count=11; query=labubu meaning; value=1 |
+| 52 | agiscorecard | improve_hot_page | queue | page=/will-agi-arrive-2027; n7=1487; p7=300 |
+| 52 | getecoback | improve_hot_page | queue | page=/; n7=14; p7=15 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=830; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=389; ai_referrer_events=0 |
+| 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=2951; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-09 through 2026-12-07 (exclusive).
+- Complete UTC window: 2026-11-10 through 2026-12-08 (exclusive).
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
@@ -50,11 +50,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-07T12:02:01.927Z | 0 |
-| health | 2026-12-06T16:43:31Z | 1 |
-| ai_referrals | 2026-12-06T16:43:50Z | 1 |
-| opportunities | 2026-12-06 | 1 |
-| autopilot_receipt | 2026-12-07 | 0 |
+| membership | 2026-12-08T13:39:39.351Z | 0 |
+| health | 2026-12-07T21:14:22Z | 1 |
+| ai_referrals | 2026-12-07T21:14:44Z | 1 |
+| opportunities | 2026-12-07 | 1 |
+| autopilot_receipt | 2026-12-08 | 0 |
 
 ## Growth directions
 
