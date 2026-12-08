@@ -5,9 +5,11 @@ import registry from '../fleet-analytics/registry.json' with {type:'json'};
 import {HUB,HOSTS,VERSION} from './config.mjs';
 import {HEADER_VERSION} from './header.mjs';
 
-// Avoid false ETIMEDOUT on dual-stack Linux runners without IPv6 egress.
+// Avoid false UND_ERR_CONNECT_TIMEOUT on Linux runners/containers without IPv6 egress.
 dns.setDefaultResultOrder('ipv4first');
 net.setDefaultAutoSelectFamily(false);
+const origLookup=dns.lookup.bind(dns);
+dns.lookup=(host,opts,cb)=>typeof opts==='function'?origLookup(host,{family:4},opts):origLookup(host,{...(typeof opts==='number'?{family:4}:{...opts,family:4})},cb);
 
 const ALIASES={
  sunwatch:['invest.agiscorecard.com'],
@@ -34,7 +36,12 @@ const PROBE_HEADERS={
 };
 
 async function get(url,follow=false){
- return fetch(url,{headers:PROBE_HEADERS,redirect:follow?'follow':'manual',signal:AbortSignal.timeout(20000)});
+ let last;
+ for(let i=0;i<3;i++){
+  try{return await fetch(url,{headers:PROBE_HEADERS,redirect:follow?'follow':'manual',signal:AbortSignal.timeout(15000)});}
+  catch(e){last=e;if(i<2)await new Promise(r=>setTimeout(r,1000));}
+ }
+ throw last;
 }
 
 async function check(host){
@@ -52,33 +59,37 @@ async function check(host){
 
 export async function inspectHost(host){
  if(host==='baipiaoji.com'){
-  const [readinessRes,fleetRes,googleRes,emailRes,zhPage,enPage]=await Promise.all([
-   get(HUB+'/api/account?readiness=1'),
-   get(HUB+'/api/account-fleet'),
-   get(HUB+'/api/account-google'),
-   get(HUB+'/api/account-email'),
-   get(HUB+'/account?__ci=1'),
-   get(HUB+'/en/account?__ci=1')
-  ]);
-  const readiness=readinessRes.status===200?await readinessRes.json().catch(()=>({})):{};
-  const fleet=fleetRes.status===200?await fleetRes.json().catch(()=>({})):{};
-  const google=googleRes.status===200?await googleRes.json().catch(()=>({})):{};
-  const email=emailRes.status===200?await emailRes.json().catch(()=>({})):{};
-  const zhHtml=zhPage.status===200?await zhPage.text():'';
-  const enHtml=enPage.status===200?await enPage.text():'';
-  const issues=[];
-  if(!readiness.ready)issues.push('HUB_D1_NOT_READY');
-  if(fleet.version!==VERSION||!fleet.available)issues.push('HUB_FLEET_VERSION:'+(fleet.version||'unavailable'));
-  if(!zhHtml.includes('/account-fleet.js')||!enHtml.includes('/account-fleet.js'))issues.push('HUB_FLEET_JS_MISSING');
-  if(zhHtml.includes('googletagmanager')||enHtml.includes('googletagmanager'))issues.push('HUB_PRIVACY_GTAG_LEAK');
-  return {
-   host,
-   site:'BPJ Hub',
-   state:issues.length?'BROKEN':'PASS',
-   accountVersion:fleet.version||null,
-   providers:{password_recovery:!!readiness.ready,google_gis:!!google.available,transactional_email:!!email.available},
-   issues
-  };
+  try{
+   const [readinessRes,fleetRes,googleRes,emailRes,zhPage,enPage]=await Promise.all([
+    get(HUB+'/api/account?readiness=1'),
+    get(HUB+'/api/account-fleet'),
+    get(HUB+'/api/account-google'),
+    get(HUB+'/api/account-email'),
+    get(HUB+'/account?__ci=1'),
+    get(HUB+'/en/account?__ci=1')
+   ]);
+   const readiness=readinessRes.status===200?await readinessRes.json().catch(()=>({})):{};
+   const fleet=fleetRes.status===200?await fleetRes.json().catch(()=>({})):{};
+   const google=googleRes.status===200?await googleRes.json().catch(()=>({})):{};
+   const email=emailRes.status===200?await emailRes.json().catch(()=>({})):{};
+   const zhHtml=zhPage.status===200?await zhPage.text():'';
+   const enHtml=enPage.status===200?await enPage.text():'';
+   const issues=[];
+   if(!readiness.ready)issues.push('HUB_D1_NOT_READY');
+   if(fleet.version!==VERSION||!fleet.available)issues.push('HUB_FLEET_VERSION:'+(fleet.version||'unavailable'));
+   if(!zhHtml.includes('/account-fleet.js')||!enHtml.includes('/account-fleet.js'))issues.push('HUB_FLEET_JS_MISSING');
+   if(zhHtml.includes('googletagmanager')||enHtml.includes('googletagmanager'))issues.push('HUB_PRIVACY_GTAG_LEAK');
+   return {
+    host,
+    site:'BPJ Hub',
+    state:issues.length?'BROKEN':'PASS',
+    accountVersion:fleet.version||null,
+    providers:{password_recovery:!!readiness.ready,google_gis:!!google.available,transactional_email:!!email.available},
+    issues
+   };
+  }catch(e){
+   return {host,site:'BPJ Hub',state:'BROKEN',accountVersion:null,issues:['NETWORK:'+(e.cause?.code||e.message||String(e))]};
+  }
  }
  const base='https://'+host,issues=[];
  try{
