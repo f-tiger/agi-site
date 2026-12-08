@@ -1,6 +1,6 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-08T11:46:45.381Z`
+- **Last 6h Check (UTC)**: `2026-12-08T11:47:29.052Z`
 - **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (88 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
 - **Automated Actions Executed**: `dispatched_s_tier_receipts_15`
 
@@ -23,8 +23,8 @@
 | SiteReady $9.90 Fix-Pack Clicks (`/biz/siteready/click`) | 0 | High-intent clicks to `siteready.agiscorecard.com/?url=` |
 | BaiPiaoJi $9.90 / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(SiteReady + Sponsor clicks) / Post-submit views` |
-| SiteReady Remote MCP Calls (External vs CI Excluded) | **127** (CI excluded: 834) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| S-Tier 1-to-1 Founder Outreach Queue | Sent: **15** / Remaining: **232** (Mode: `active_resend_edge`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
+| SiteReady Remote MCP Calls (External vs CI Excluded) | **129** (CI excluded: 834) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| S-Tier 1-to-1 Founder Outreach Queue | Sent: **30** / Remaining: **217** (Mode: `active_resend_edge`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
