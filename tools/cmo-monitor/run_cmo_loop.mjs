@@ -376,7 +376,7 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
   let bpjDoctor = null;
   try {
     const r = await fetchImpl('https://baipiaoji.com/api/ads?doctor=1', {
-      headers: { Accept: 'application/json', 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+      headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
       signal: AbortSignal.timeout(12000),
     });
     bpjDoctor = r.ok ? await r.json() : null;
@@ -427,14 +427,14 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
   try {
     const [prMd, mcpInit, ar301] = await Promise.all([
       fetchImpl('https://siteready.agiscorecard.com/pricing.md', {
-        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
         signal: AbortSignal.timeout(10000),
       }),
       fetchImpl('https://siteready.agiscorecard.com/api/mcp?__qa=1', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0',
         },
         body: JSON.stringify({
           jsonrpc: '2.0',
@@ -446,7 +446,7 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
       }),
       fetchImpl('https://agentready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com', {
         redirect: 'manual',
-        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
         signal: AbortSignal.timeout(10000),
       }),
     ]);
@@ -477,11 +477,11 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
   try {
     const [ecoRes, tdsRes] = await Promise.all([
       fetchImpl('https://getecoback.com/', {
-        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
         signal: AbortSignal.timeout(10000),
       }),
       fetchImpl('https://thedollscout.com/', {
-        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
         signal: AbortSignal.timeout(10000),
       }),
     ]);
