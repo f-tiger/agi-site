@@ -1,7 +1,19 @@
-name: Deploy SiteReady AI ($9.90 / $29 / $99 & Official Email)
+name: Deploy SiteReady AI & External AGI Fleet Account Sync
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Target external site to sync & deploy"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - siteready
+          - x402
+          - gushen
+          - compass
 
 permissions:
   contents: read
@@ -11,16 +23,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  deploy-siteready:
+    if: ${{ inputs.target == '' || inputs.target == 'all' || inputs.target == 'siteready' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Checkout agi-site patch bundle
         uses: actions/checkout@v4
 
-      - name: Clone siteready-ai and apply verified $9.90 ladder patch
+      - name: Verify BPJ Hub allowlist recognizes siteready.agiscorecard.com
         run: |
-          git clone https://github.com/f-tiger/siteready-ai.git /tmp/siteready-ai
+          for i in $(seq 1 20); do
+            body=$(curl -s -A "FleetAnalyticsProbe/1.0" "https://baipiaoji.com/api/account-fleet?host=siteready.agiscorecard.com" || true)
+            echo "Hub check ($i): $body"
+            if echo "$body" | grep -q '"site":"SiteReady AI"'; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::baipiaoji.com/api/account-fleet does not yet recognize siteready.agiscorecard.com"
+          exit 1
+
+      - name: Clone siteready-ai and apply verified $9.90 + Fleet Account patch
+        run: |
+          git clone --depth 1 https://github.com/f-tiger/siteready-ai.git /tmp/siteready-ai
           git -C /tmp/siteready-ai apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
           git -C /tmp/siteready-ai apply "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
           ! grep -rn "thomasedisonfault" /tmp/siteready-ai/apps /tmp/siteready-ai/packages /tmp/siteready-ai/tests
@@ -48,3 +74,111 @@ jobs:
           pnpm test
           pnpm typecheck
           pnpm --filter @siteready/web run deploy:cf
+
+      - name: Verify live Fleet Account registration on siteready.agiscorecard.com
+        run: node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" siteready
+
+  deploy-x402:
+    if: ${{ inputs.target == '' || inputs.target == 'all' || inputs.target == 'x402' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout agi-site patch bundle
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone sellSomething and apply x402 Fleet Account patch
+        run: |
+          git clone --depth 1 https://github.com/f-tiger/sellSomething.git /tmp/sellSomething
+          git -C /tmp/sellSomething apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/x402-fleet-account.patch"
+          git -C /tmp/sellSomething apply "$GITHUB_WORKSPACE/tools/siteready-sync/x402-fleet-account.patch"
+
+      - name: Deploy x402 Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: /tmp/sellSomething/sites/x402
+          wranglerVersion: "4.112.0"
+
+      - name: Verify x402 payment gate and Fleet Account registration live
+        run: |
+          UA="FleetAnalyticsProbe/1.0"
+          body=$(curl -s -A "$UA" --retry 6 --retry-delay 5 --retry-all-errors https://x402.agiscorecard.com/.well-known/x402)
+          echo "$body" | grep -q '"payToConfigured": *true'
+          code=$(curl -s -A "$UA" -o /dev/null -w "%{http_code}" "https://x402.agiscorecard.com/api/scan?url=https://example.com")
+          [ "$code" = "402" ]
+          node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" x402
+
+  deploy-gushen:
+    if: ${{ inputs.target == '' || inputs.target == 'all' || inputs.target == 'gushen' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout agi-site patch bundle
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone gushen and apply Fleet Account patch
+        run: |
+          git clone --depth 1 https://github.com/f-tiger/gushen.git /tmp/gushen
+          git -C /tmp/gushen apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/gushen-fleet-account.patch"
+          git -C /tmp/gushen apply "$GITHUB_WORKSPACE/tools/siteready-sync/gushen-fleet-account.patch"
+
+      - name: Test, build price snapshot & deploy Gushen to Cloudflare Pages
+        working-directory: /tmp/gushen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREV_URL: https://gushen.agiscorecard.com/data/prices.json
+        run: |
+          npm --prefix frontend ci --no-audit --no-fund
+          npm --prefix frontend test
+          node scripts/build-prices.mjs
+          npm --prefix frontend run build
+          npx --yes wrangler@3 pages deploy frontend/dist --project-name=gushen --branch=main --commit-dirty=true
+
+      - name: Verify live Fleet Account registration on gushen.agiscorecard.com
+        run: node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" gushen
+
+  deploy-compass:
+    if: ${{ inputs.target == '' || inputs.target == 'all' || inputs.target == 'compass' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout agi-site patch bundle
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone aistock and apply Compass Fleet Account patch
+        run: |
+          git clone --depth 1 https://github.com/f-tiger/aistock.git /tmp/aistock
+          git -C /tmp/aistock apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/aistock-fleet-account.patch"
+          git -C /tmp/aistock apply "$GITHUB_WORKSPACE/tools/siteready-sync/aistock-fleet-account.patch"
+
+      - name: Build static export & deploy Compass to Cloudflare Pages
+        working-directory: /tmp/aistock
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SITE_URL: https://compass.agiscorecard.com
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx -y wrangler@latest pages deploy out --project-name ai-investing-compass --branch main --commit-dirty=true
+
+      - name: Verify live Fleet Account registration on compass.agiscorecard.com
+        run: node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" compass

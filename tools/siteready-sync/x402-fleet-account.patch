@@ -1,0 +1,511 @@
+diff --git a/sites/x402/public/index.html b/sites/x402/public/index.html
+index dc7333b..7d04695 100644
+--- a/sites/x402/public/index.html
++++ b/sites/x402/public/index.html
+@@ -32,8 +32,12 @@
+   ]
+ }
+ </script>
+-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FZXLMBB5QB"></script>
+-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FZXLMBB5QB');</script>
++<script>
++if(!navigator.webdriver&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl&&!/[?&](?:__ci|__qa|__probe|ci)=1\b/.test(location.search)){
++  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FZXLMBB5QB';document.head.appendChild(s);
++  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','G-FZXLMBB5QB');
++}
++</script>
+ <style>
+ :root{--bg:#0b0a12;--panel:#141221;--panel2:#1a1730;--line:#2a2547;--text:#efecff;--dim:#a49cc9;--acc:#f0b429;--acc2:#8b7cf6;--good:#a3e635;--warn:#fbbf24;--bad:#f87171;--r:14px}
+ *{margin:0;padding:0;box-sizing:border-box}
+diff --git a/sites/x402/src/fleet-account/config.mjs b/sites/x402/src/fleet-account/config.mjs
+new file mode 100644
+index 0000000..c7bdb0a
+--- /dev/null
++++ b/sites/x402/src/fleet-account/config.mjs
+@@ -0,0 +1,44 @@
++// Public routing allowlist. No wildcard or caller-supplied return URLs.
++export const HUB='https://baipiaoji.com';
++export const VERSION='fleet-account-20261012.1';
++export const HOSTS=new Map([
++ ['agiscorecard.com','AGI Scorecard'],['getecoback.com','EcoBack'],['thedollscout.com','The Doll Scout'],
++ ['goldrush.agiscorecard.com','GoldRush'],['play.agiscorecard.com','Gridlings'],['source.agiscorecard.com','SourceRadar'],['games.agiscorecard.com','GamesLedger'],
++ ['35.agiscorecard.com','After35'],['learn.agiscorecard.com','Learn'],['fanzha.agiscorecard.com','Fanzha'],['firstjob.agiscorecard.com','FirstJob'],['codeword.agiscorecard.com','Codeword'],['powerbill.agiscorecard.com','PowerBill'],
++ ['localebatch.agiscorecard.com','LocaleBatch'],['verify.agiscorecard.com','Agent Delivery Lab'],['siteready.agiscorecard.com','SiteReady AI'],
++ ['rfqdesk.agiscorecard.com','RFQ Desk'],['modelmeter.agiscorecard.com','ModelMeter'],['querysprint.agiscorecard.com','QuerySprint'],['filinglens.agiscorecard.com','FilingLens'],
++ ...['web3','reconcile','evidence','route','protocol','permit','compute','incentives','proof','calls','disclosures'].map(x=>[x+'.agiscorecard.com',x]),
++ ['invest.agiscorecard.com','SunWatch'],
++ ['compass.agiscorecard.com','AI Investing Compass'],['gushen.agiscorecard.com','Gushen'],
++ ['agents.agiscorecard.com','Agentic Finance'],['index.agiscorecard.com','Agentic Finance Index'],['x402.agiscorecard.com','x402 Watch'],['wallets.agiscorecard.com','Agent Wallets'],['pay.agiscorecard.com','Agent Settlement']
++]);
++export const TOKEN=/^[A-Za-z0-9_-]{43}$/;
++export const SESSION_COOKIE='__Host-fleet_account';
++export const FLOW_COOKIE='__Host-fleet_flow';
++export const ACCOUNT_LOCALES=['zh','en','de','fr','it','es','nl'];
++export function accountLocale(value){const code=typeof value==='string'?value.toLowerCase().split('-')[0]:'';return ACCOUNT_LOCALES.includes(code)?code:'en';}
++// Only a bounded public pathname is carried through sign-in. Queries, fragments,
++// encoded separators and private/delivery routes never leave the original tool.
++export function publicReturnPath(value){
++ if(typeof value!=='string'||value.length>512||!/^\/[A-Za-z0-9/._~%-]*$/.test(value)||value.includes('//'))return null;
++ try{
++  const decoded=decodeURIComponent(value),u=new URL(value,'https://fleet.invalid');
++  if(u.origin!=='https://fleet.invalid'||u.pathname!==value||u.search||u.hash||/%[0-9a-f]{2}/i.test(decoded)||/%(?:2f|5c)/i.test(value)||/[\\?#\u0000-\u0020\u007f]/.test(decoded))return null;
++  if(decoded.split('/').some(part=>/^(?:auth|api|analytics-assets|\.well-known|member|members|account|accounts|private|share|shared|delivery|download|downloads|packs-thanks|checkout|payment|receipt|order|orders|invoice|invoices|unlock|logout|login|register|unsubscribe|admin|go|out|redirect|embed|widget|widgets)(?:[.~-]|$)/i.test(part)||/^__(?:ci|probe|qa)/i.test(part)||part==='.'||part==='..'))return null;
++  if(/^\/(?:[a-z]{2}\/)?(?:discuss\/moderate|studio\/quote-builder)(?:[/.]|$)/i.test(decoded))return null;
++  if(/^\/(?:en\/)?studio\/trade-tools\/mcp\/keys(?:[/.]|$)/i.test(decoded))return null;
++  return value;
++ }catch{return null;}
++}
++export function accountEntryURL(pathname,lang){const q=new URLSearchParams({next:publicReturnPath(pathname)||'/',lang:accountLocale(lang)});return '/auth/account?'+q;}
++export const SESSION_SECONDS=30*86400;
++export const now=()=>Math.floor(Date.now()/1000);
++export const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
++export const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
++export const digest=async value=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));
++export const cookie=(name,value,age)=>`${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`;
++export function cookieValue(request,name){const matches=(request.headers.get('cookie')||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));return matches.length===1?matches[0].slice(name.length+1):'';}
++export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++export const privateHeaders={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
++export function response(body,status=200,headers={}){return new Response(body,{status,headers:{...privateHeaders,...headers}});}
++export const json=(body,status=200)=>response(JSON.stringify(body),status,{'Content-Type':'application/json; charset=utf-8'});
+diff --git a/sites/x402/src/fleet-account/edge.mjs b/sites/x402/src/fleet-account/edge.mjs
+new file mode 100644
+index 0000000..5bc3c8a
+--- /dev/null
++++ b/sites/x402/src/fleet-account/edge.mjs
+@@ -0,0 +1,88 @@
++import {HUB,HOSTS,VERSION,TOKEN,FLOW_COOKIE,SESSION_COOKIE,SESSION_SECONDS,random,digest,b64,cookie,cookieValue,escape,response,json,accountLocale,publicReturnPath,accountEntryURL} from './config.mjs';
++import {navScript} from './nav.mjs';
++import {integrateHeader,headerCSS,excludedPath} from './header.mjs';
++const ROOT='/auth/account';
++const css=headerCSS+`.fleet-account-entry{display:flex;justify-content:flex-end;gap:8px;padding:8px 16px;font:14px/1.4 system-ui,sans-serif;background:#f5f6f8;color:#172033}.fleet-account-entry a{max-width:240px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:inherit;text-decoration:underline}.fleet-account-page{box-sizing:border-box;max-width:580px;margin:8vh auto;padding:24px;font:16px/1.65 system-ui,sans-serif;color:#172033;background:#fff}.fleet-account-page h1{font-size:28px}.fleet-account-page button,.fleet-account-page .fleet-button{display:inline-block;margin:4px 4px 4px 0;padding:12px 18px;border:1px solid #172033;border-radius:8px;background:#172033;color:#fff;cursor:pointer;font:inherit;text-decoration:none}.fleet-account-page a{overflow-wrap:anywhere}.fleet-account-page button:disabled{opacity:.55}.fleet-account-page .fleet-muted{font-size:14px;color:#505b6e}.fleet-account-page [hidden]{display:none!important}`;
++export const accountPageCopy={
++ en:{title:'Free account',back:'Return to your previous page',create:'Create a free account or sign in',start:'Continue to your free account',intro:'Continue securely on baipiaoji.com.',provider:'Use email and password, or Google when available. New Google users also choose a display name and backup password.',form:'The registration form is in English.',preserve:'If you opened this page in a new tab, your original tab stays open. This account step does not save or transfer its inputs or results.',privacy:'BPJ provides the account service. Sign-in details are excluded from analytics. Registration does not subscribe you to marketing or grant paid access.',manage:'Manage BPJ account',privacyLink:'Privacy',signed:'Signed in as',signedNote:'Your free account signs you in to this site. Each tool has its own options for saving results.',logout:'Sign out of this site',logoutError:'Could not sign out. Please retry.',storageError:'Browser storage is unavailable. Your workspace was not changed.',expired:'The sign-in link has expired. Please start again.',retry:'Retry sign-in',unavailable:'The account service is temporarily unavailable. Please retry.',jarvis:'Open Jarvis',discussions:'Join discussions',workspace:'An existing AGI workspace key stays selected. You can switch workspaces inside the tool.'},
++ zh:{title:'免费账户',back:'返回刚才的页面',create:'创建免费账户或登录',start:'继续注册或登录',intro:'前往 baipiaoji.com 安全完成登录。',provider:'可使用邮箱和密码，Google 可用时也可选择。Google 新用户仍需设置显示名和备用密码。',form:'注册表单使用中文。',preserve:'若通过新标签页进入，原标签页仍保留。本次账户操作不会保存或转移其中的输入或结果。',privacy:'账户服务由 BPJ 提供。登录资料不发送给统计服务；注册不会订阅营销邮件或获得付费权益。',manage:'管理 BPJ 账户',privacyLink:'隐私',signed:'已登录为',signedNote:'免费账户用于本站身份登录。结果保存方式以各工具的说明为准。',logout:'退出本站',logoutError:'暂时无法退出，请重试。',storageError:'浏览器存储不可用，原工作区未被更改。',expired:'登录链接已失效，请重新开始。',retry:'重新登录',unavailable:'账户服务暂时不可用，请稍后重试。',jarvis:'打开贾维斯',discussions:'加入讨论',workspace:'已有 AGI 工作区密钥会保留。可在工具内另行切换工作区。'},
++ de:{title:'Kostenloses Konto',back:'Zurück zur vorherigen Seite',create:'Kostenloses Konto erstellen oder anmelden',start:'Weiter zum kostenlosen Konto',intro:'Die sichere Anmeldung erfolgt auf baipiaoji.com.',provider:'E-Mail und Passwort sind möglich, Google bei Verfügbarkeit. Neue Google-Nutzer wählen zusätzlich einen Anzeigenamen und ein Ersatzpasswort.',form:'Das Registrierungsformular ist auf Englisch.',preserve:'Bei Öffnung in einem neuen Tab bleibt der ursprüngliche Tab erhalten. Dieser Kontoschritt speichert oder überträgt keine Eingaben oder Ergebnisse.',privacy:'BPJ stellt den Kontodienst bereit. Anmeldedaten gehen nicht an die Webanalyse. Die Registrierung aktiviert weder Werbemails noch kostenpflichtige Leistungen.',manage:'BPJ-Konto verwalten',privacyLink:'Datenschutz',signed:'Angemeldet als',signedNote:'Das kostenlose Konto meldet dich auf dieser Website an. Jedes Werkzeug hat eigene Möglichkeiten zum Speichern von Ergebnissen.',logout:'Von dieser Website abmelden',logoutError:'Abmeldung fehlgeschlagen. Bitte erneut versuchen.',storageError:'Der Browserspeicher ist nicht verfügbar. Dein Arbeitsbereich wurde nicht geändert.',expired:'Der Anmeldelink ist abgelaufen. Bitte neu beginnen.',retry:'Anmeldung erneut starten',unavailable:'Der Kontodienst ist vorübergehend nicht verfügbar. Bitte erneut versuchen.',jarvis:'Jarvis öffnen',discussions:'An Diskussionen teilnehmen',workspace:'Ein vorhandener AGI-Arbeitsbereichsschlüssel bleibt ausgewählt. Du kannst den Arbeitsbereich im Werkzeug wechseln.'},
++ fr:{title:'Compte gratuit',back:'Revenir à la page précédente',create:'Créer un compte gratuit ou se connecter',start:'Continuer vers le compte gratuit',intro:'La connexion sécurisée se poursuit sur baipiaoji.com.',provider:'Utilisez une adresse e-mail et un mot de passe, ou Google si disponible. Les nouveaux utilisateurs Google choisissent aussi un nom affiché et un mot de passe de secours.',form:'Le formulaire d’inscription est en anglais.',preserve:'Si cette page s’ouvre dans un nouvel onglet, l’onglet d’origine reste ouvert. Cette étape ne sauvegarde ni ne transfère ses saisies ou résultats.',privacy:'BPJ fournit le service de compte. Les données de connexion ne sont pas envoyées aux statistiques. L’inscription n’active ni e-mails commerciaux ni accès payant.',manage:'Gérer le compte BPJ',privacyLink:'Confidentialité',signed:'Connecté en tant que',signedNote:'Le compte gratuit vous connecte à ce site. Chaque outil propose ses propres options de sauvegarde des résultats.',logout:'Se déconnecter de ce site',logoutError:'Déconnexion impossible. Veuillez réessayer.',storageError:'Le stockage du navigateur est indisponible. Votre espace de travail n’a pas été modifié.',expired:'Le lien de connexion a expiré. Veuillez recommencer.',retry:'Réessayer la connexion',unavailable:'Le service de compte est temporairement indisponible. Veuillez réessayer.',jarvis:'Ouvrir Jarvis',discussions:'Participer aux discussions',workspace:'La clé de l’espace AGI existant reste sélectionnée. Vous pouvez changer d’espace dans l’outil.'},
++ it:{title:'Account gratuito',back:'Torna alla pagina precedente',create:'Crea un account gratuito o accedi',start:'Continua con l’account gratuito',intro:'L’accesso sicuro continua su baipiaoji.com.',provider:'Usa email e password oppure Google, quando disponibile. I nuovi utenti Google scelgono anche un nome visualizzato e una password di riserva.',form:'Il modulo di registrazione è in inglese.',preserve:'Se questa pagina si apre in una nuova scheda, quella originale resta aperta. Questo passaggio non salva né trasferisce i dati inseriti o i risultati.',privacy:'BPJ fornisce il servizio account. I dati di accesso non vengono inviati alle statistiche. La registrazione non attiva email promozionali né servizi a pagamento.',manage:'Gestisci l’account BPJ',privacyLink:'Privacy',signed:'Accesso effettuato come',signedNote:'L’account gratuito consente l’accesso a questo sito. Ogni strumento ha le proprie opzioni per salvare i risultati.',logout:'Esci da questo sito',logoutError:'Impossibile uscire. Riprova.',storageError:'La memoria del browser non è disponibile. L’area di lavoro non è stata modificata.',expired:'Il link di accesso è scaduto. Ricomincia.',retry:'Riprova l’accesso',unavailable:'Il servizio account non è disponibile al momento. Riprova.',jarvis:'Apri Jarvis',discussions:'Partecipa alle discussioni',workspace:'La chiave dell’area AGI esistente resta selezionata. Puoi cambiare area all’interno dello strumento.'},
++ es:{title:'Cuenta gratuita',back:'Volver a la página anterior',create:'Crear una cuenta gratuita o iniciar sesión',start:'Continuar con la cuenta gratuita',intro:'El acceso seguro continúa en baipiaoji.com.',provider:'Usa correo y contraseña, o Google cuando esté disponible. Los nuevos usuarios de Google también eligen un nombre visible y una contraseña de respaldo.',form:'El formulario de registro está en inglés.',preserve:'Si esta página se abre en una pestaña nueva, la original sigue abierta. Este paso no guarda ni transfiere sus datos o resultados.',privacy:'BPJ presta el servicio de cuentas. Los datos de acceso no se envían a las estadísticas. El registro no activa mensajes comerciales ni acceso de pago.',manage:'Gestionar la cuenta BPJ',privacyLink:'Privacidad',signed:'Sesión iniciada como',signedNote:'La cuenta gratuita permite iniciar sesión en este sitio. Cada herramienta ofrece sus propias opciones para guardar resultados.',logout:'Cerrar sesión en este sitio',logoutError:'No se pudo cerrar la sesión. Vuelve a intentarlo.',storageError:'El almacenamiento del navegador no está disponible. Tu espacio de trabajo no ha cambiado.',expired:'El enlace de acceso ha caducado. Empieza de nuevo.',retry:'Reintentar el acceso',unavailable:'El servicio de cuentas no está disponible temporalmente. Vuelve a intentarlo.',jarvis:'Abrir Jarvis',discussions:'Participar en los debates',workspace:'La clave del espacio AGI existente sigue seleccionada. Puedes cambiar de espacio dentro de la herramienta.'},
++ nl:{title:'Gratis account',back:'Terug naar de vorige pagina',create:'Maak een gratis account of log in',start:'Doorgaan naar het gratis account',intro:'Veilig inloggen gaat verder op baipiaoji.com.',provider:'Gebruik e-mail en een wachtwoord, of Google wanneer beschikbaar. Nieuwe Google-gebruikers kiezen ook een weergavenaam en een reservewachtwoord.',form:'Het registratieformulier is in het Engels.',preserve:'Bij openen in een nieuw tabblad blijft het oorspronkelijke tabblad open. Deze accountstap slaat de invoer of resultaten niet op en draagt ze niet over.',privacy:'BPJ verzorgt de accountdienst. Inloggegevens worden niet naar statistiekdiensten gestuurd. Registratie activeert geen marketingmails of betaalde toegang.',manage:'BPJ-account beheren',privacyLink:'Privacy',signed:'Ingelogd als',signedNote:'Het gratis account geeft toegang tot deze website. Elke tool heeft eigen opties om resultaten op te slaan.',logout:'Uitloggen op deze website',logoutError:'Uitloggen is niet gelukt. Probeer het opnieuw.',storageError:'Browseropslag is niet beschikbaar. Je werkruimte is niet gewijzigd.',expired:'De inloglink is verlopen. Begin opnieuw.',retry:'Opnieuw inloggen',unavailable:'De accountdienst is tijdelijk niet beschikbaar. Probeer het opnieuw.',jarvis:'Jarvis openen',discussions:'Deelnemen aan discussies',workspace:'De sleutel van een bestaande AGI-werkruimte blijft geselecteerd. Je kunt binnen de tool van werkruimte wisselen.'}
++};
++const app=`const note=document.getElementById('fleet-status');for(const a of document.querySelectorAll('[data-fleet-app]'))a.onclick=e=>{try{if(!sessionStorage.getItem('workbench-member-key:agi'))sessionStorage.setItem('workbench-member-key:agi','fleet');}catch{e.preventDefault();note.textContent=note.dataset.storageError;}};const logout=document.getElementById('fleet-logout');if(logout)logout.onclick=async()=>{logout.disabled=true;try{const r=await fetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const j=await r.json();if(!r.ok||!j.ok)throw Error();location.replace(logout.dataset.return);}catch{note.textContent=note.dataset.logoutError;logout.disabled=false;}};`;
++const defaultContext=()=>({next:'/',lang:'en'});
++function requestContext(url){return {next:url.searchParams.getAll('next').length===1?publicReturnPath(url.searchParams.get('next'))||'/':'/',lang:url.searchParams.getAll('lang').length===1?accountLocale(url.searchParams.get('lang')):'en'};}
++function readFlow(request){
++ const raw=cookieValue(request,FLOW_COOKIE);if(raw.length>2048)return null;const parts=raw.split('.');
++ if(![2,3].includes(parts.length)||!parts.slice(0,2).every(v=>TOKEN.test(v)))return null;
++ // Old in-flight sign-ins can finish after a deployment, without carrying context.
++ if(parts.length===2)return {state:parts[0],verifier:parts[1],...defaultContext()};
++ try{if(!/^[A-Za-z0-9_-]+$/.test(parts[2]))return null;const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(parts[2].replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));if(!Array.isArray(value)||value.length!==2||publicReturnPath(value[0])!==value[0]||accountLocale(value[1])!==value[1])return null;return {state:parts[0],verifier:parts[1],next:value[0],lang:value[1]};}catch{return null;}
++}
++const startURL=context=>accountEntryURL(context.next,context.lang).replace('/auth/account?','/auth/google?');
++const bridgeReturn=(host,context)=>host==='agiscorecard.com'&&/^\/(?:zh\/)?jarvis\/?$/.test(context.next);
++async function hub(action,host,values={},token,fetcher=fetch){
++ const r=await fetcher(HUB+'/api/account-fleet',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({action,host,...values}),redirect:'manual',signal:AbortSignal.timeout(12000)});
++ const body=await r.json();if(!r.ok||!body.ok)throw Object.assign(Error('Account service unavailable'),{status:r.status});return body;
++}
++function page(host,context,body,status=200,signed=false){const t=accountPageCopy[context.lang],pre=context.lang==='zh'?'':'/en';return response(`<!doctype html><html lang="${context.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(t.title)} · ${escape(HOSTS.get(host))}</title><link rel="stylesheet" href="/auth/fleet.css"><script src="/auth/fleet.js" defer></script></head><body><main class="fleet-account-page"><a data-fleet-return${signed&&bridgeReturn(host,context)?' data-fleet-app':''} href="${escape(context.next)}">← ${escape(t.back)}</a><h1>${escape(t.title)} · ${escape(HOSTS.get(host))}</h1>${body}<p id="fleet-status" role="status" data-storage-error="${escape(t.storageError)}" data-logout-error="${escape(t.logoutError)}"></p><p class="fleet-muted">${escape(t.privacy)}</p><a href="${HUB}${pre}/account">${escape(t.manage)}</a> · <a href="${HUB}${pre}/privacy">${escape(t.privacyLink)}</a></main></body></html>`,status,{'Content-Type':'text/html; charset=utf-8','X-Fleet-Account-Version':VERSION});}
++export async function accountRoute(request,env={},fetcher=fetch){
++ const url=new URL(request.url),host=url.hostname,p=url.pathname;
++ const flow=p==='/auth/callback'?readFlow(request):null,context=p==='/auth/callback'?(flow||defaultContext()):requestContext(url),t=accountPageCopy[context.lang];
++ if(!HOSTS.has(host)||!p.startsWith('/auth/'))return null;
++ if(url.origin!=='https://'+host)return json({error:'https_required'},403);
++ if(p==='/auth/fleet.css'&&['GET','HEAD'].includes(request.method))return response(request.method==='HEAD'?null:css,200,{'Content-Type':'text/css; charset=utf-8'});
++ if(p==='/auth/fleet.js'&&['GET','HEAD'].includes(request.method))return response(request.method==='HEAD'?null:app,200,{'Content-Type':'text/javascript; charset=utf-8'});
++ if(p==='/auth/nav.js'&&['GET','HEAD'].includes(request.method))return response(request.method==='HEAD'?null:navScript,200,{'Content-Type':'text/javascript; charset=utf-8'});
++ if(![ROOT,'/auth/google','/auth/callback','/auth/logout','/auth/status'].includes(p))return null;
++ if(request.method==='HEAD'&&p===ROOT){const out=page(host,context,'');return new Response(null,{status:out.status,headers:out.headers});}
++ if(request.method!==(p==='/auth/logout'?'POST':'GET'))return json({error:'method_not_allowed'},405);
++ try{
++  if(p==='/auth/google'){
++   const state=random(),verifier=random(),target=new URL(context.lang==='zh'?'/account':'/en/account',HUB);
++   target.searchParams.set('fleet',host);target.searchParams.set('state',state);target.searchParams.set('challenge',await digest(verifier));
++   target.searchParams.set('lang',context.lang);
++   const encoded=b64(new TextEncoder().encode(JSON.stringify([context.next,context.lang])));
++   return response(null,303,{Location:target.href,'Set-Cookie':cookie(FLOW_COOKIE,state+'.'+verifier+'.'+encoded,900)});
++  }
++  if(p==='/auth/callback'){
++   const code=url.searchParams.get('code'),state=url.searchParams.get('state');
++   if(!flow||!TOKEN.test(code||'')||state!==flow.state||url.searchParams.getAll('state').length!==1||url.searchParams.getAll('code').length!==1)return page(host,context,`<p>${escape(t.expired)}</p><a data-fleet-start href="${escape(startURL(context))}">${escape(t.retry)}</a>`,400);
++   const session=await hub('exchange',host,{code,verifier:flow.verifier},undefined,fetcher);
++   if(!TOKEN.test(session.token||''))throw Error('Invalid account response');
++   // AGI's existing tools need an explicit browser-local bridge selection.
++   // Keep that step on the private success page; never replace an existing key.
++   const out=response(null,303,{Location:host==='agiscorecard.com'?accountEntryURL(context.next,context.lang):context.next});out.headers.append('Set-Cookie',cookie(SESSION_COOKIE,session.token,SESSION_SECONDS));out.headers.append('Set-Cookie',cookie(FLOW_COOKIE,'',0));return out;
++  }
++  const token=cookieValue(request,SESSION_COOKIE);
++  if(p==='/auth/logout'){
++   if(request.headers.get('Origin')!==url.origin||request.headers.get('Sec-Fetch-Site')==='cross-site')return json({error:'origin_rejected'},403);
++   if(TOKEN.test(token)){try{await hub('logout',host,{},token,fetcher);}catch(e){if(e.status!==401)throw e;}}
++   const out=json({ok:true});out.headers.append('Set-Cookie',cookie(SESSION_COOKIE,'',0));return out;
++  }
++  let user=null,expired=false;
++  if(TOKEN.test(token)){try{user=(await hub('session',host,{},token,fetcher)).user;}catch(e){if(e.status!==401)throw e;expired=true;}}
++  if(p==='/auth/status'){
++   const out=json({ok:true,user:user?{username:user.username}:null});
++   if(expired)out.headers.append('Set-Cookie',cookie(SESSION_COOKIE,'',0));
++   return out;
++  }
++  const pre=context.lang==='zh'?'/zh':'',appLinks=host==='agiscorecard.com'?`<p><a data-fleet-app class="fleet-button" href="${pre}/jarvis">${escape(t.jarvis)}</a> <a data-fleet-app href="${pre}/discuss/account">${escape(t.discussions)}</a></p><p class="fleet-muted">${escape(t.workspace)}</p>`:'';
++  const out=page(host,context,user?`<p>${escape(t.signed)} <strong>${escape(user.username)}</strong></p><p>${escape(user.email||'')}</p><p>${escape(t.signedNote)}</p>${appLinks}<a data-fleet-return${bridgeReturn(host,context)?' data-fleet-app':''} class="fleet-button" href="${escape(context.next)}">${escape(t.back)}</a> <button id="fleet-logout" data-return="${escape(accountEntryURL(context.next,context.lang))}" type="button">${escape(t.logout)}</button>`:`<h2>${escape(t.create)}</h2><p>${escape(t.intro)}</p><a data-fleet-start class="fleet-button" href="${escape(startURL(context))}">${escape(t.start)}</a><p>${escape(t.provider)}</p><p>${escape(t.form)}</p><p class="fleet-muted">${escape(t.preserve)}</p>`,200,!!user);
++  if(expired)out.headers.append('Set-Cookie',cookie(SESSION_COOKIE,'',0));return out;
++ }catch{if(p==='/auth/status')return json({ok:false,error:'unavailable'},503);return page(host,context,`<p>${escape(t.unavailable)}</p><a href="${escape(accountEntryURL(context.next,context.lang))}">${escape(t.retry)}</a>`,503);}
++}
++export function addAccountEntry(request,res){
++ const url=new URL(request.url);
++ if(!HOSTS.has(url.hostname)||request.method!=='GET'||res.status!==200||!res.headers.get('Content-Type')?.includes('text/html')||typeof HTMLRewriter==='undefined')return res;
++ if(excludedPath(url.pathname)||/noindex/i.test(res.headers.get('X-Robots-Tag')||''))return res;
++ // Preserve each site's response-specific CSP rather than weakening it or
++ // injecting a script that the original policy rejects.
++ const nonce=/\bscript-src(?:-elem)?\s+[^;]*'nonce-([A-Za-z0-9+/_=-]{1,256})'/.exec(res.headers.get('Content-Security-Policy')||'')?.[1];
++ const script='<script defer src="/auth/nav.js"'+(nonce?' nonce="'+nonce+'"':'')+'></script>';
++ return integrateHeader(request,res,script);
++}
++export function withFleetAccount(worker,adaptRequest){return {...worker,async fetch(request,env,ctx){const result=await accountRoute(request,env);if(result)return result;if(adaptRequest){const adapted=await adaptRequest(request,env);if(adapted instanceof Response)return adapted;request=adapted;}return addAccountEntry(request,await worker.fetch.call(worker,request,env,ctx));}};}
+diff --git a/sites/x402/src/fleet-account/header.mjs b/sites/x402/src/fleet-account/header.mjs
+new file mode 100644
+index 0000000..e2c043f
+--- /dev/null
++++ b/sites/x402/src/fleet-account/header.mjs
+@@ -0,0 +1,100 @@
++import {escape,HOSTS,accountEntryURL,publicReturnPath} from './config.mjs';
++export const HEADER_VERSION='fleet-header-20261012.1';
++const names={en:'English',de:'Deutsch',fr:'Français',it:'Italiano',es:'Español',nl:'Nederlands',zh:'中文','en-AU':'English (Australia)'};
++export const locale=lang=>lang==='en-AU'?lang:lang?.startsWith('zh')?'zh':(lang||'en').split('-')[0];
++export const accountCopy={en:['Free account','Account','Signed in: ','Open account','Opens in a new tab'],de:['Gratis-Konto','Konto','Angemeldet: ','Konto öffnen','Öffnet einen neuen Tab'],fr:['Compte gratuit','Compte','Connecté : ','Ouvrir le compte','Ouvre un nouvel onglet'],it:['Account gratuito','Account','Accesso: ','Apri account','Si apre in una nuova scheda'],es:['Cuenta gratis','Cuenta','Sesión: ','Abrir cuenta','Se abre en otra pestaña'],nl:['Gratis account','Account','Ingelogd: ','Account openen','Opent in een nieuw tabblad'],zh:['免费账户','账户','已登录：','打开账户','在新标签页打开']};
++const words={en:['Language','Other versions of this page','No other language version is available for this page.','Browse other language content (not a translation of this page)'],de:['Sprache','Andere Versionen dieser Seite','Für diese Seite ist keine andere Sprachversion verfügbar.','Weitere Sprachinhalte (keine Übersetzung dieser Seite)'],fr:['Langue','Autres versions de cette page','Cette page n’a pas d’autre version linguistique.','Autres contenus linguistiques (pas une traduction de cette page)'],it:['Lingua','Altre versioni di questa pagina','Questa pagina non ha altre versioni linguistiche.','Altri contenuti linguistici (non una traduzione di questa pagina)'],es:['Idioma','Otras versiones de esta página','Esta página no tiene otra versión de idioma.','Otros contenidos por idioma (no una traducción de esta página)'],nl:['Taal','Andere versies van deze pagina','Deze pagina heeft geen andere taalversie.','Andere taalinhoud (geen vertaling van deze pagina)'],zh:['语言','本页的其他版本','本页暂无其他语言版本。','浏览其他语言内容（不是本页译文）']};
++export function headerTargets(host){
++ if(host==='agiscorecard.com')return ['#agi-nav .agi-header-inner'];
++ if(host==='getecoback.com')return ['.eb-nav .eb-nav-in','body > nav.nav','body > nav:not(.eb-language-nav):not(.fleet-account-entry)'];
++ if(host==='thedollscout.com')return ['.collect-header .header-inner','.site-header > .wrap'];
++ if(host==='invest.agiscorecard.com')return ['.sunwatch-site-header .sunwatch-header-inner','body > nav[aria-label="披露监控"]','body > nav[aria-label="Research monitor"]'];
++ return ['header.top > .wrap','header.site-header','body > header > .wrap','body > header','body > .wrap > header','body > .container > header'];
++}
++export function excludedPath(path){return publicReturnPath(path)===null;}
++export function safeLanguageURL(value,url){try{const u=new URL(value,url);if(u.origin!==url.origin||u.username||u.password||u.search||u.hash||excludedPath(u.pathname))return null;return u.pathname;}catch{return null;}}
++function languages(meta,url){
++ const l=locale(meta.lang),t=words[l]||words.en,pairs=new Map();
++ for(const a of meta.alternates){const path=safeLanguageURL(a.href,url),lang=locale(a.lang);if(path&&names[lang]&&path!==url.pathname&&lang!==l)pairs.set(lang,path);}
++ // AGI's existing header mapping also covers dynamic pages with verified pairs.
++ for(const a of meta.languageLinks){const path=safeLanguageURL(a.href,url),lang=locale(a.lang);if(a.kind==='translation'&&path&&names[lang]&&lang!==l)pairs.set(lang,path);}
++ const entries=meta.entries.filter(a=>!pairs.has(locale(a.lang))&&locale(a.lang)!==l&&safeLanguageURL(a.href,url));
++ const links=(items,kind)=>items.map(([lang,path])=>`<a href="${escape(path)}" lang="${lang}" hreflang="${lang}" data-language-target="${kind}">${names[lang]}</a>`).join('');
++ const paired=pairs.size?`<p>${t[1]}</p>${links([...pairs],'page')}`:`<p>${t[2]}</p>`;
++ const extra=entries.length?`<p>${t[3]}</p>${links(entries.map(a=>[locale(a.lang),safeLanguageURL(a.href,url)]),'entry')}`:'';
++ return `<details class="fleet-language"><summary aria-label="${t[0]} / Language">${names[l]||escape(meta.lang)} <span aria-hidden="true">⌄</span></summary><div class="fleet-language-panel">${paired}${extra}</div></details>`;
++}
++export function headerTools(meta,url){const copy=accountCopy[locale(meta.lang)]||accountCopy.en;return `<div class="fleet-header-tools">${meta.nativeLanguage?'':languages(meta,url)}<span class="fleet-account-entry"><a data-fleet-account-entry href="${escape(accountEntryURL(url.pathname,meta.lang))}" target="_blank" rel="nofollow noopener noreferrer" title="${escape(copy[4])}" aria-label="${escape(copy[0]+', '+copy[4])}">${copy[0]}</a></span></div>`;}
++export const headerCSS=`
++[data-fleet-header]{position:relative;min-width:0;height:auto!important;overflow:visible!important}
++header[data-fleet-header],header:has([data-fleet-header]){height:auto!important;min-height:56px}
++[data-fleet-header] .fleet-header-tools{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-inline-start:auto;flex:0 1 auto;min-width:0;font:14px/1.4 system-ui,sans-serif;color:inherit}
++[data-fleet-header] .fleet-account-entry{display:flex;padding:0;margin:0;background:none;color:inherit;font:inherit;min-width:0}
++[data-fleet-header] .fleet-account-entry a{display:block;max-width:180px;min-height:44px;box-sizing:border-box;padding:12px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit!important;background:transparent;border:1px solid currentColor;border-radius:6px;font:inherit;text-decoration:none}
++[data-fleet-header] .fleet-language{position:static;flex:none;margin:0;padding:0;border:0;background:none;color:inherit}
++[data-fleet-header] .fleet-language>summary{display:flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:10px 8px;cursor:pointer;list-style:none;font:inherit;color:inherit;background:none;border:0}
++[data-fleet-header] .fleet-language>summary::-webkit-details-marker{display:none}
++[data-fleet-header] .fleet-language-panel{position:absolute;right:0;top:100%;z-index:1500;box-sizing:border-box;width:320px;max-width:calc(100vw - 32px);padding:16px;background:#fff;color:#172033;border:1px solid #ccd3dc;border-radius:8px;box-shadow:0 8px 24px #10284026;text-align:left;max-height:65vh;overflow:auto}
++[data-fleet-header] .fleet-language-panel p{font:14px/1.5 system-ui,sans-serif;color:#344358;margin:4px 0 10px;white-space:normal}
++[data-fleet-header] .fleet-language-panel a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;margin:0 5px 6px 0;box-sizing:border-box;color:#174b75!important;background:#f3f7fa;border:1px solid #c8d4df;border-radius:5px;text-decoration:underline;font:14px/1.4 system-ui,sans-serif;white-space:normal}
++[data-fleet-header] .fleet-header-tools a:focus-visible,[data-fleet-header] .fleet-language summary:focus-visible{outline:3px solid #6396d5;outline-offset:3px}
++.fleet-site-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 20px;background:#fff;color:#172033;border-bottom:1px solid #d5dde5;font:15px/1.5 system-ui,sans-serif}
++.fleet-site-header>a{font-weight:700;color:inherit}
++.sunwatch-site-header{background:#122237;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:0}
++.sunwatch-header-inner{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;max-width:1200px;margin:auto;padding:12px 16px}
++.sunwatch-site-header a{color:#d6e8ff;text-decoration:none}.sunwatch-site-header .sunwatch-brand{font-size:20px;font-weight:750;color:#fff}.sunwatch-site-header nav{display:flex;flex-wrap:wrap;gap:16px}
++
++.eb-nav [data-fleet-header]{color:#fff;flex-wrap:wrap}
++.eb-nav [data-fleet-header] .fleet-header-tools{order:2}
++header [data-fleet-header],header[data-fleet-header]{flex-wrap:wrap}
++#agi-nav .agi-header-inner[data-fleet-header]{flex-wrap:wrap;gap:12px}
++@media(max-width:850px){
++ #agi-nav .agi-header-inner[data-fleet-header]{grid-template-columns:1fr auto auto;gap:0 8px}
++ #agi-nav [data-fleet-header] .fleet-header-tools{grid-column:1/-1;grid-row:3;justify-content:flex-end;margin:0;padding:4px 0 8px}
++ #agi-nav [data-fleet-header] .agi-primary-nav{min-width:0}
++ [data-fleet-header] .fleet-account-entry a{max-width:160px}
++}
++@media(max-width:560px){
++ [data-fleet-header] .fleet-header-tools{flex-basis:100%;margin:4px 0 0;justify-content:flex-end;gap:8px}
++
++ [data-fleet-header] .fleet-account-entry a{max-width:150px}
++}
++@media(max-width:560px){
++ #agi-nav .agi-header-inner[data-fleet-header]{grid-template-columns:minmax(0,1fr) auto auto auto;gap:0 6px}
++ #agi-nav [data-fleet-header] .fleet-header-tools{grid-column:2;grid-row:1;padding:0;flex-basis:auto;margin:0}
++ #agi-nav [data-fleet-header] .fleet-account-entry a{max-width:105px;padding:11px 7px;font-size:12px}
++ #agi-nav [data-fleet-header] .agi-language{grid-column:3;grid-row:1}
++ #agi-nav [data-fleet-header] .agi-menu{grid-column:4;grid-row:1}
++ #agi-nav [data-fleet-header] .agi-menu>summary>span:last-child{display:none}
++ #agi-nav [data-fleet-header] .agi-brand{font-size:14px;gap:5px;min-width:0;white-space:normal}
++ .eb-nav .eb-nav-in[data-fleet-header]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
++ .eb-nav [data-fleet-header]>.eb-logo{grid-column:1;grid-row:1}
++ .eb-nav [data-fleet-header]>.fleet-header-tools{grid-column:2;grid-row:1;margin:0;flex-basis:auto;gap:4px;font-size:12px}
++ .eb-nav [data-fleet-header] .fleet-account-entry a{max-width:120px;padding:12px 8px}
++ .eb-nav [data-fleet-header]>.eb-links{grid-column:1/-1;grid-row:2;min-width:0;padding-right:44px}
++ .eb-nav [data-fleet-header]>#eb-se,.eb-nav [data-fleet-header]>.eb-search{grid-column:2;grid-row:2;justify-self:end;background:#0a4d7a;z-index:2}
++}
++@media print{.fleet-header-tools{display:none!important}}
++`;
++// Two HTMLRewriter passes use the same public HTML for every visitor. No session
++// reads, guessed translation slugs or personal data enter the cached document.
++export async function integrateHeader(request,res,script){
++ const url=new URL(request.url),text=await res.text(),meta={lang:'en',alternates:[],languageLinks:[],entries:[],nativeLanguage:false,noindex:false};
++ const targets=headerTargets(url.hostname),found=new Set();let scan=new HTMLRewriter();
++ scan=scan.on('html',{element(e){meta.lang=e.getAttribute('lang')||'en';}}).on('meta[name="robots"]',{element(e){if(/noindex/i.test(e.getAttribute('content')||''))meta.noindex=true;}}).on('link[rel="alternate"][hreflang]',{element(e){meta.alternates.push({lang:e.getAttribute('hreflang'),href:e.getAttribute('href')});}});
++ for(const target of targets)scan.on(target,{element(){found.add(target);}});
++ scan.on('.agi-language,.language-nav,.bpj-languages',{element(){meta.nativeLanguage=true;}});
++ scan.on('[data-language-target="entry"]',{element(e){meta.entries.push({lang:e.getAttribute('lang'),href:e.getAttribute('href')});}});
++ await scan.transform(new Response(text)).text();
++ const headers=new Headers(res.headers);headers.delete('Content-Length');headers.delete('ETag');
++ if(meta.noindex)return new Response(text,{status:res.status,headers});
++ const chosen=targets.find(t=>found.has(t)),tools=headerTools(meta,url);let inserted=false;
++ let rewrite=new HTMLRewriter().on('head',{element(e){e.append('<link rel="stylesheet" href="/auth/fleet.css">'+script,{html:true});}}).on('.fleet-account-entry,.eb-language-nav',{element(e){e.remove();}});
++ if(url.hostname==='goldrush.agiscorecard.com')rewrite.on('header span.logo',{element(e){e.tagName='a';e.setAttribute('href','/');}});
++ if(url.hostname==='getecoback.com')rewrite.on('.language-switch,.winter-languages,.hero .lang-switch',{element(e){e.remove();}});
++ if(url.hostname==='thedollscout.com'&&!meta.nativeLanguage)rewrite.on('.site-header .nav a[lang]',{element(e){e.remove();}});
++ if(chosen)rewrite.on(chosen,{element(e){if(inserted)return;inserted=true;e.setAttribute('data-fleet-header',HEADER_VERSION);e.append(tools,{html:true});}});
++ else rewrite.on('body',{element(e){e.prepend(`<header class="fleet-site-header" data-fleet-header="${HEADER_VERSION}"><a href="/">${escape(HOSTS.get(url.hostname))}</a>${tools}</header>`,{html:true});}});
++ headers.set('X-Fleet-Header-Version',HEADER_VERSION);
++ return rewrite.transform(new Response(text,{status:res.status,headers}));
++}
+diff --git a/sites/x402/src/fleet-account/nav.mjs b/sites/x402/src/fleet-account/nav.mjs
+new file mode 100644
+index 0000000..2043cdc
+--- /dev/null
++++ b/sites/x402/src/fleet-account/nav.mjs
+@@ -0,0 +1,17 @@
++import {accountCopy} from './header.mjs';
++import {ACCOUNT_LOCALES,accountLocale,publicReturnPath,accountEntryURL} from './config.mjs';
++// Only private, same-origin status JSON supplies a name. Never persist identity
++// in storage or bake it into public/cached HTML or analytics events.
++export const navScript=`(()=>{
++const links=[...document.querySelectorAll('.fleet-account-entry a')];if(!links.length)return;
++const ACCOUNT_LOCALES=${JSON.stringify(ACCOUNT_LOCALES)};
++const accountLocale=${accountLocale.toString()},publicReturnPath=${publicReturnPath.toString()},accountEntryURL=${accountEntryURL.toString()};
++const lang=accountLocale(document.documentElement.lang);const copy=${JSON.stringify(accountCopy)}[lang];let pending=false,last=0;
++function context(a){a.setAttribute('href',accountEntryURL(location.pathname,lang));a.target='_blank';a.rel='nofollow noopener noreferrer';a.setAttribute('data-fleet-account-entry','');}
++for(const a of links){context(a);a.addEventListener('click',()=>context(a));}
++function show(user,unknown=false){for(const a of links){context(a);a.textContent=user?'✓ '+user.username:unknown?copy[1]:copy[0];a.title=(user?copy[2]+user.username+' · ':'')+copy[4];a.setAttribute('aria-label',(user?copy[2]+user.username+', '+copy[3]:a.textContent)+', '+copy[4]);}}
++async function refresh(force=false){if(pending||(!force&&Date.now()-last<15000))return;pending=true;last=Date.now();try{const r=await fetch('/auth/status',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error();const j=await r.json();if(!j.ok)throw Error();show(j.user);}catch{show(null,true);}finally{pending=false;}}
++document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.fleet-language[open]').forEach(d=>{d.open=false;d.querySelector('summary')?.focus();});});
++document.addEventListener('click',e=>document.querySelectorAll('.fleet-language[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;}));
++refresh(true);window.addEventListener('focus',()=>refresh());window.addEventListener('pageshow',e=>{if(e.persisted)refresh(true);});
++})();`;
+diff --git a/sites/x402/src/fleet-account/verify-live.mjs b/sites/x402/src/fleet-account/verify-live.mjs
+new file mode 100644
+index 0000000..d88f7d9
+--- /dev/null
++++ b/sites/x402/src/fleet-account/verify-live.mjs
+@@ -0,0 +1,189 @@
++import assert from 'node:assert/strict';
++import dns from 'node:dns';
++import net from 'node:net';
++import registry from '../fleet-analytics/registry.json' with {type:'json'};
++import {HUB,HOSTS,VERSION} from './config.mjs';
++import {HEADER_VERSION} from './header.mjs';
++
++// Avoid false ETIMEDOUT on dual-stack Linux runners without IPv6 egress.
++dns.setDefaultResultOrder('ipv4first');
++net.setDefaultAutoSelectFamily(false);
++
++const ALIASES={
++ sunwatch:['invest.agiscorecard.com'],
++ siteready:['siteready.agiscorecard.com'],
++ x402:['x402.agiscorecard.com'],
++ gushen:['gushen.agiscorecard.com'],
++ compass:['compass.agiscorecard.com']
++};
++
++const args=process.argv.slice(2);
++const reportMode=args.includes('--report');
++const allowLegacy=args.includes('--allow-legacy');
++const jsonMode=args.includes('--json');
++const key=args.find(a=>!a.startsWith('--'));
++const hosts=ALIASES[key]||(key==='all'?[...HOSTS.keys(),'baipiaoji.com']:registry[key]?.hosts);
++if(!hosts)throw Error('Unknown site');
++
++const PROBE_HEADERS={
++ 'User-Agent':'FleetAnalyticsProbe/1.0 (FleetRegistrationProbe/1.0) (read-only account surface check; no sign-in)',
++ 'X-Agi-Probe':'1',
++ 'X-Probe':'1',
++ 'DNT':'1',
++ 'Sec-GPC':'1'
++};
++
++async function get(url,follow=false){
++ return fetch(url,{headers:PROBE_HEADERS,redirect:follow?'follow':'manual',signal:AbortSignal.timeout(20000)});
++}
++
++async function check(host){
++ if(host==='baipiaoji.com'){
++  const r=await get(HUB+'/api/account-fleet'),j=await r.json();assert.equal(r.status,200);assert.equal(j.version,VERSION);assert.equal(j.available,true);
++  for(const path of ['/account','/en/account']){const p=await get(HUB+path+'?__ci=1');assert.equal(p.status,200);const html=await p.text();assert(html.includes('/account-fleet.js'));assert(!html.includes('googletagmanager'));}
++  const script=await get(HUB+'/account-fleet.js');assert.equal(script.status,200);assert.match(await script.text(),/confirmed:true/);return;
++ }
++ assert(HOSTS.has(host));const base='https://'+host;
++ const status=await get(base+'/auth/status');assert.equal(status.status,200);assert.deepEqual(await status.json(),{ok:true,user:null});assert.match(status.headers.get('Cache-Control')||'',/no-store/);
++ const nav=await get(base+'/auth/nav.js');assert.equal(nav.status,200);assert((await nav.text()).includes('/auth/status'));
++ const page=await get(base+'/auth/account');assert.equal(page.status,200);assert.equal(page.headers.get('X-Fleet-Account-Version'),VERSION);assert.match(page.headers.get('Cache-Control')||'',/no-store/);assert.match(page.headers.get('X-Robots-Tag')||'',/noindex/);const html=await page.text();assert(html.includes('data-fleet-start'),'Public registration choice missing on '+host);assert(!html.includes('googletagmanager'));
++ const home=await get(base+'/?__ci=1',true);assert.equal(home.status,200);const publicHTML=await home.text();assert(/href="\/auth\/account(?:\?|")/.test(publicHTML),'Public entry missing on '+host);assert(publicHTML.includes('src="/auth/nav.js"'),'Account state script missing on '+host);assert.equal(home.headers.get('X-Fleet-Header-Version'),HEADER_VERSION);assert.equal((publicHTML.match(/data-fleet-header=/g)||[]).length,1,'One integrated header required on '+host);assert(!publicHTML.includes('<nav class="fleet-account-entry"'),'Detached account bar on '+host);
++}
++
++async function inspectHost(host){
++ if(host==='baipiaoji.com'){
++  const [readinessRes,fleetRes,googleRes,emailRes,zhPage,enPage]=await Promise.all([
++   get(HUB+'/api/account?readiness=1'),
++   get(HUB+'/api/account-fleet'),
++   get(HUB+'/api/account-google'),
++   get(HUB+'/api/account-email'),
++   get(HUB+'/account?__ci=1'),
++   get(HUB+'/en/account?__ci=1')
++  ]);
++  const readiness=readinessRes.status===200?await readinessRes.json().catch(()=>({})):{};
++  const fleet=fleetRes.status===200?await fleetRes.json().catch(()=>({})):{};
++  const google=googleRes.status===200?await googleRes.json().catch(()=>({})):{};
++  const email=emailRes.status===200?await emailRes.json().catch(()=>({})):{};
++  const zhHtml=zhPage.status===200?await zhPage.text():'';
++  const enHtml=enPage.status===200?await enPage.text():'';
++  const issues=[];
++  if(!readiness.ready)issues.push('HUB_D1_NOT_READY');
++  if(fleet.version!==VERSION||!fleet.available)issues.push('HUB_FLEET_VERSION:'+(fleet.version||'unavailable'));
++  if(!zhHtml.includes('/account-fleet.js')||!enHtml.includes('/account-fleet.js'))issues.push('HUB_FLEET_JS_MISSING');
++  if(zhHtml.includes('googletagmanager')||enHtml.includes('googletagmanager'))issues.push('HUB_PRIVACY_GTAG_LEAK');
++  return {
++   host,
++   site:'BPJ Hub',
++   state:issues.length?'BROKEN':'PASS',
++   accountVersion:fleet.version||null,
++   providers:{password_recovery:!!readiness.ready,google_gis:!!google.available,transactional_email:!!email.available},
++   issues
++  };
++ }
++ const base='https://'+host,issues=[];
++ try{
++  const [statusRes,navRes,accRes,homeRes]=await Promise.all([
++   get(base+'/auth/status'),
++   get(base+'/auth/nav.js'),
++   get(base+'/auth/account'),
++   get(base+'/?__ci=1',true)
++  ]);
++  const statusJson=statusRes.status===200?await statusRes.json().catch(()=>null):null;
++  const navText=navRes.status===200?await navRes.text():'';
++  const accText=accRes.status===200?await accRes.text():'';
++  const homeText=homeRes.status===200?await homeRes.text():'';
++  const accVer=accRes.headers.get('X-Fleet-Account-Version');
++  const hdrVer=homeRes.headers.get('X-Fleet-Header-Version');
++  if(statusRes.status!==200||statusJson?.ok!==true||statusJson?.user!==null)issues.push('AUTH_STATUS:'+statusRes.status);
++  if(!/no-store/i.test(statusRes.headers.get('Cache-Control')||''))issues.push('AUTH_STATUS_CACHE');
++  if(navRes.status!==200||!navText.includes('/auth/status'))issues.push('AUTH_NAV_JS:'+navRes.status);
++  if(accRes.status!==200)issues.push('AUTH_ACCOUNT:'+accRes.status);
++  else{
++   if(!/no-store/i.test(accRes.headers.get('Cache-Control')||''))issues.push('AUTH_ACCOUNT_CACHE');
++   if(!/noindex/i.test(accRes.headers.get('X-Robots-Tag')||''))issues.push('AUTH_ACCOUNT_NOINDEX');
++   if(accText.includes('googletagmanager'))issues.push('PRIVACY_GTAG_LEAK');
++  }
++  if(homeRes.status!==200)issues.push('HOME_HTTP:'+homeRes.status);
++  else{
++   if(!/href="\/auth\/account(?:\?|")/.test(homeText))issues.push('PUBLIC_ENTRY_MISSING');
++   if(!homeText.includes('src="/auth/nav.js"'))issues.push('PUBLIC_NAV_JS_MISSING');
++   if(homeText.includes('<nav class="fleet-account-entry"'))issues.push('DETACHED_ACCOUNT_BAR');
++  }
++  if(issues.length>0)return {host,site:HOSTS.get(host)||null,state:'BROKEN',accountVersion:accVer,headerVersion:hdrVer,issues};
++  const headerCount=(homeText.match(/data-fleet-header=/g)||[]).length;
++  const isCurrent=accVer===VERSION&&hdrVer===HEADER_VERSION&&accText.includes('data-fleet-start')&&headerCount===1;
++  const versionNotes=[];
++  if(accVer!==VERSION)versionNotes.push('ACCOUNT_VER:'+(accVer||'MISSING'));
++  if(hdrVer!==HEADER_VERSION)versionNotes.push('HEADER_VER:'+(hdrVer||'MISSING'));
++  if(!accText.includes('data-fleet-start'))versionNotes.push('LEGACY_START_BUTTON');
++  if(headerCount!==1)versionNotes.push('HEADER_COUNT:'+headerCount);
++  return {
++   host,
++   site:HOSTS.get(host)||null,
++   state:isCurrent?'PASS':'LEGACY_COMPAT',
++   accountVersion:accVer,
++   headerVersion:hdrVer,
++   issues:versionNotes
++  };
++ }catch(e){
++  return {host,site:HOSTS.get(host)||null,state:'BROKEN',accountVersion:null,headerVersion:null,issues:['NETWORK:'+(e.cause?.code||e.message||String(e))]};
++ }
++}
++
++async function inspectAgiBridges(){
++ const checks=[
++  {path:'/discuss/account?__ci=1',expect:200},
++  {path:'/zh/discuss/account?__ci=1',expect:200},
++  {path:'/capital-radar',expect:303},
++  {path:'/api/capital-radar',expect:401},
++  {path:'/jarvis?__ci=1',expect:200}
++ ];
++ const out=[];
++ for(const item of checks){
++  const r=await get('https://agiscorecard.com'+item.path);
++  const body=await r.text();
++  const ok=r.status===item.expect&&!body.includes('googletagmanager')&&/no-store/i.test(r.headers.get('Cache-Control')||'');
++  out.push({path:item.path,status:r.status,ok});
++ }
++ return out;
++}
++
++if(!reportMode){
++ for(const host of hosts){
++  let error;
++  for(let attempt=0;attempt<6;attempt++){
++   try{await check(host);error=null;break;}
++   catch(e){error=e;if(attempt<5)await new Promise(r=>setTimeout(r,5000));}
++  }
++  if(error)throw error;
++  console.log('PASS '+host+': public entry and private account surface checked with GET only; no OAuth flow, registration, authorization or business event performed.');
++ }
++}else{
++ const results=[];let idx=0;
++ await Promise.all(Array.from({length:4},async()=>{
++  while(idx<hosts.length){
++   const i=idx++,host=hosts[i];
++   results[i]=await inspectHost(host);
++  }
++ }));
++ const agiBridges=hosts.includes('agiscorecard.com')?await inspectAgiBridges():[];
++ const counts={
++  pass:results.filter(r=>r.state==='PASS').length,
++  legacy:results.filter(r=>r.state==='LEGACY_COMPAT').length,
++  broken:results.filter(r=>r.state==='BROKEN').length,
++  agiBridgesOk:agiBridges.every(b=>b.ok)
++ };
++ if(jsonMode){
++  console.log(JSON.stringify({version:VERSION,headerVersion:HEADER_VERSION,counts,agiBridges,results},null,2));
++ }else{
++  for(const r of results){
++   const extra=r.providers?` providers=${JSON.stringify(r.providers)}`:r.issues.length?` [${r.issues.join(', ')}]`:'';
++   console.log(`${r.state.padEnd(13)} ${r.host.padEnd(32)} (${r.site||'unknown'})${extra}`);
++  }
++  if(agiBridges.length){
++   console.log(`AGI_BRIDGES   ${counts.agiBridgesOk?'PASS':'BROKEN'} (${agiBridges.map(b=>`${b.path}:${b.status}`).join(', ')})`);
++  }
++  console.log(`SUMMARY       PASS=${counts.pass} LEGACY_COMPAT=${counts.legacy} BROKEN=${counts.broken} TOTAL=${results.length}`);
++ }
++ if(counts.broken>0||!counts.agiBridgesOk||(!allowLegacy&&counts.legacy>0))process.exitCode=1;
++}
+diff --git a/sites/x402/src/worker.js b/sites/x402/src/worker.js
+index 980cd23..bbd19c8 100644
+--- a/sites/x402/src/worker.js
++++ b/sites/x402/src/worker.js
+@@ -181,7 +181,9 @@ const ENDPOINTS = [
+   },
+ ];
+ 
+-export default {
++import { withFleetAccount } from "./fleet-account/edge.mjs";
++
++export default withFleetAccount({
+   async fetch(request, env) {
+     const url = new URL(request.url);
+     const isApi = url.pathname.startsWith("/api/") || url.pathname === "/.well-known/x402";
+@@ -197,7 +199,7 @@ export default {
+     }
+     return env.ASSETS.fetch(request);
+   },
+-};
++});
+ 
+ /* ---------------- paid endpoints ---------------- */
+ 
