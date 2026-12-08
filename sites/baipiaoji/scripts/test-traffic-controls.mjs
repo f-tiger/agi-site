@@ -124,9 +124,15 @@ test('operator readout counts stored inquiries independently of QA and browser a
  assert.equal(eco.eco_mcp_signups.committed_accounts,1);
  assert.equal(eco.eco_mcp_signups.daily.length,1);
  assert.equal((await load(secret)).status,503);
- HITS.sqlite.exec("CREATE TABLE hits(d,path,ev,lang); INSERT INTO hits VALUES(date('now'),'/biz/trigger/ad-inquiry','biz','en'),(date('now'),'/biz/trigger/ad-inquiry','biz','ci')");
+ HITS.sqlite.exec("CREATE TABLE hits(d,path,ev,lang); INSERT INTO hits VALUES(date('now'),'/biz/trigger/ad-inquiry','biz','en'),(date('now'),'/biz/trigger/ad-inquiry','biz','ci'),(date('now'),'/biz/from-submit/view','biz','zh'),(date('now'),'/biz/preflight/ok','biz','zh'),(date('now'),'/biz/siteready/click','biz','en'),(date('now'),'/biz/from-submit/account-claim','biz','zh')");
  const empty=await (await load(secret)).json();
- assert.equal(empty.provisioned,false);assert.equal(empty.events[0].n,1);
+ assert.equal(empty.provisioned,false);
+ const byPath=new Map(empty.events.map(r=>[r.path,r.n]));
+ assert.equal(byPath.get('/biz/trigger/ad-inquiry'),1);
+ assert.equal(byPath.get('/biz/from-submit/view'),1);
+ assert.equal(byPath.get('/biz/preflight/ok'),1);
+ assert.equal(byPath.get('/biz/siteready/click'),1);
+ assert.equal(byPath.get('/biz/from-submit/account-claim'),1);
  HITS.sqlite.exec("CREATE TABLE vendor_inquiries(created,kind,status,email); INSERT INTO vendor_inquiries VALUES(date('now'),'sponsor','new','private@example.test'),(date('now','-9 days'),'expedite','new','private@example.test')");
  const result=await (await load(secret)).json();
  assert.deepEqual(result.eco_mcp_registration,{start:eco.start,end_exclusive:eco.end_exclusive,eco_mcp_signups:eco.eco_mcp_signups});

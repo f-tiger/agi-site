@@ -49,7 +49,8 @@ try{
   const {ctx,p,state}=await fixture('en');await p.locator('.home-latest-card a').first().focus();
   const old=await actual(p);await p.clock.runFor(61000);assert.deepEqual((await actual(p)).picks,old.picks);assert.equal((await actual(p)).day,old.day,'label describes cards actually displayed while focused');
   await p.locator('h1').click();await p.clock.runFor(60000);await verify(p,'en',after);
-  const checked=day+'T15:00:00Z';state.data.checkedAt=checked;state.data.locales.en.feed=state.data.locales.en.feed.replaceAll(snapshot.checkedAt,checked);
+  const checked=new Date(Math.max(Date.parse(snapshot.checkedAt)||0,Date.parse(day+'T15:00:00Z'))+60000).toISOString().replace('.000Z','Z');
+  state.data.checkedAt=checked;state.data.locales.en.feed=state.data.locales.en.feed.replaceAll(snapshot.checkedAt,checked);
   await p.clock.runFor(180000);await p.waitForFunction(date=>document.querySelector('.home-sync-note time').dateTime===date,checked);
   const good=await actual(p);state.invalid=true;await p.clock.runFor(300000);assert.deepEqual(await actual(p),good,'invalid refresh preserves last accepted cards and source status');
   assert.deepEqual(state.errors,[]);await ctx.close();
@@ -59,13 +60,19 @@ try{
   await p.clock.runFor(300000);await p.waitForFunction(d=>document.documentElement.dataset.homeRotationDay===d,nextDay);await verify(p,'zh',after);assert.deepEqual(state.errors,[]);await ctx.close();
  }
 
+ const freshPublishedAt=videos=>{
+  const latestMs=Math.max(Date.parse(day+'T12:00:29Z'),...videos.filter(v=>v?.date<=day).map(v=>Date.parse(v.publishedAt||v.date+'T00:00:00Z')).filter(Number.isFinite));
+  return new Date(latestMs+1000).toISOString().replace('.000Z','Z');
+ };
+ const freshCheckedAt=()=>new Date(Math.max(Date.parse(snapshot.checkedAt)||0,Date.parse(day+'T12:01:00Z'))+60000).toISOString().replace('.000Z','Z');
+
  {
   const {ctx,p,state}=await fixture('en');await p.clock.setSystemTime(new Date(day+'T12:00:00Z'));await p.reload();
   await p.waitForFunction(d=>document.documentElement.dataset.homeRotationDay===d,day);
   const old=await actual(p);await p.locator('[data-home-video]').click();await p.locator('#home-feature iframe').waitFor();
   await p.locator('#home-feature iframe').evaluate(n=>n.dataset.survivor='same-player');
-  state.data.checkedAt=day+'T12:01:00Z';state.data.locales.en.feed=state.data.locales.en.feed.replaceAll(snapshot.checkedAt,state.data.checkedAt);
-  state.data.rotation.videos.push({...state.data.rotation.videos.find(v=>v.language==='en'),video:'freshEN0001',date:day,publishedAt:day+'T12:00:30Z',views:[],title:'Fixture new publication'});
+  state.data.checkedAt=freshCheckedAt();state.data.locales.en.feed=state.data.locales.en.feed.replaceAll(snapshot.checkedAt,state.data.checkedAt);
+  state.data.rotation.videos.push({...state.data.rotation.videos.find(v=>v.language==='en'),video:'freshEN0001',date:day,publishedAt:freshPublishedAt(state.data.rotation.videos),views:[],title:'Fixture new publication'});
   await p.locator('.home-latest-card a').first().focus();await p.clock.runFor(300000);
   assert.deepEqual((await actual(p)).picks,old.picks,'focused card survives same-day refresh');
   await p.locator('h1').click();await p.clock.runFor(60000);
@@ -81,8 +88,8 @@ try{
   const {ctx,p,state}=await fixture(lang);await p.clock.setSystemTime(new Date(day+'T12:00:00Z'));await p.reload();
   await p.waitForFunction(d=>document.documentElement.dataset.homeRotationDay===d,day);
   const old=await actual(p);await p.locator('#home-feature h2 a').focus();
-  state.data.checkedAt=day+'T12:01:00Z';state.data.locales[lang].feed=state.data.locales[lang].feed.replaceAll(snapshot.checkedAt,state.data.checkedAt);
-  state.data.rotation.videos.push({...state.data.rotation.videos[0],video:'freshEN0002',date:day,publishedAt:day+'T12:00:30Z',views:[],title:'Fixture newest main video',publisherExcerpt:'Fixture publisher introduction.'});
+  state.data.checkedAt=freshCheckedAt();state.data.locales[lang].feed=state.data.locales[lang].feed.replaceAll(snapshot.checkedAt,state.data.checkedAt);
+  state.data.rotation.videos.push({...state.data.rotation.videos[0],video:'freshEN0002',date:day,publishedAt:freshPublishedAt(state.data.rotation.videos),views:[],title:'Fixture newest main video',publisherExcerpt:'Fixture publisher introduction.'});
   await p.clock.runFor(300000);assert.equal((await actual(p)).feature,old.feature,'focused main card is preserved');
   await p.locator('h1').click();await p.clock.runFor(60000);
   assert.equal((await actual(p)).feature,'freshEN0002','same-day source update replaces the main card in both languages');

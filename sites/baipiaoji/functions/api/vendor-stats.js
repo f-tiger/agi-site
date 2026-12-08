@@ -20,7 +20,20 @@ export async function onRequestGet({request,env}){
       return {start:since,end_exclusive:until,eco_mcp_signups:await readEcoLaundrySignup(env.HITS,since,until)};
     }
     if(new URL(request.url).searchParams.get('view')==='eco_mcp_signups')return json({ok:true,...await ecoSignups()});
-    const paths=['/biz/trigger/vendor-view','/biz/trigger/vendor-wait','/biz/trigger/vendor-sponsor','/biz/trigger/ad-view','/biz/trigger/ad-inquiry','/biz/from-submit/click','/biz/submit/sponsor','/biz/submit/expedite'];
+    const paths=[
+      '/biz/trigger/vendor-view',
+      '/biz/trigger/vendor-wait',
+      '/biz/trigger/vendor-sponsor',
+      '/biz/trigger/ad-view',
+      '/biz/trigger/ad-inquiry',
+      '/biz/from-submit/view',
+      '/biz/from-submit/click',
+      '/biz/from-submit/account-claim',
+      '/biz/preflight/ok',
+      '/biz/siteready/click',
+      '/biz/submit/sponsor',
+      '/biz/submit/expedite',
+    ];
     const events=await read(`SELECT d,path,count(*) n FROM hits WHERE d BETWEEN ? AND ? AND ev!='' AND ev='biz' AND lang!='ci' AND path IN (${paths.map(()=>'?').join(',')}) GROUP BY d,path ORDER BY d,path`,[since,until,...paths]);
     const tables=await read("SELECT count(*) n FROM sqlite_schema WHERE type='table' AND name='vendor_inquiries'");
     const provisioned=tables[0]?.n===1;

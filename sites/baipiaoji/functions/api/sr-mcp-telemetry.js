@@ -26,7 +26,18 @@ export const ALLOWED_TRAFFIC_CLASSES = new Set([
   'external_unverified',
 ]);
 
-const CLIENT_FAMILIES = ['chatgpt', 'claude', 'cursor', 'vscode', 'copilot', 'gemini', 'windsurf'];
+const CLIENT_FAMILIES = [
+  'chatgpt',
+  'claude',
+  'cursor',
+  'vscode',
+  'copilot',
+  'gemini',
+  'windsurf',
+  'codex',
+  'cline',
+  'zed',
+];
 export const ALLOWED_CLIENT_SIGNALS = new Set([
   'unknown',
   ...CLIENT_FAMILIES.flatMap((f) => [`client_info:${f}`, `user_agent:${f}`]),

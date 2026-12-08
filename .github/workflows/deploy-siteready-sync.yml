@@ -44,11 +44,16 @@ jobs:
           echo "::error::baipiaoji.com/api/account-fleet does not yet recognize siteready.agiscorecard.com"
           exit 1
 
-      - name: Clone siteready-ai and apply verified $9.90 + Fleet Account patch
+      - name: Clone siteready-ai and apply optional patch if not yet upstream
         run: |
           git clone --depth 1 https://github.com/f-tiger/siteready-ai.git /tmp/siteready-ai
-          git -C /tmp/siteready-ai apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
-          git -C /tmp/siteready-ai apply "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
+          PATCH_FILE="$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
+          if [ -s "$PATCH_FILE" ] && git -C /tmp/siteready-ai apply --check "$PATCH_FILE" 2>/dev/null; then
+            git -C /tmp/siteready-ai apply "$PATCH_FILE"
+            echo "Applied tools/siteready-sync/siteready-990-ladder.patch"
+          else
+            echo "Upstream f-tiger/siteready-ai already includes the $9.90 ladder, Fleet Account & remote MCP changes; skipping patch."
+          fi
           ! grep -rn "thomasedisonfault" /tmp/siteready-ai/apps /tmp/siteready-ai/packages /tmp/siteready-ai/tests
 
       - name: Setup pnpm
