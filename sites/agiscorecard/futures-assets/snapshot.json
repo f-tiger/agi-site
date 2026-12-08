@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-07T12:10:09Z",
+  "checkedAt": "2026-12-08T13:42:56Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-07T12:10:09Z",
-      "lastSuccessAt": "2026-12-07T12:10:09Z",
+      "checkedAt": "2026-12-08T13:42:56Z",
+      "lastSuccessAt": "2026-12-08T13:42:56Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-07T12:10:09Z",
-      "lastSuccessAt": "2026-12-07T12:10:09Z",
+      "checkedAt": "2026-12-08T13:42:56Z",
+      "lastSuccessAt": "2026-12-08T13:42:56Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-07T12:10:09Z",
-      "lastSuccessAt": "2026-12-07T12:10:09Z",
+      "checkedAt": "2026-12-08T13:42:56Z",
+      "lastSuccessAt": "2026-12-08T13:42:56Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-07T12:10:09Z",
+      "checkedAt": "2026-12-08T13:42:56Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,83 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-07T12:10:09Z",
-      "lastSuccessAt": "2026-12-07T12:10:09Z",
+      "checkedAt": "2026-12-08T13:42:56Z",
+      "lastSuccessAt": "2026-12-08T13:42:56Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "9b591236f0392c31f0bc33b1",
+      "company": "Meta",
+      "title": "Aneet Padda and Ahaan Panday are the first international guests on Instagram’s original series Close Friends Only",
+      "url": "https://about.fb.com/news/2026/12/aneet-padda-and-ahaan-panday-are-the-first-international-guests-on-instagrams-original-series-close-friends-only",
+      "publishedAt": "2026-12-08T13:19:35Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "71f5a8c4e1822216ad775d24",
+      "company": "Meta",
+      "title": "WhatsApp Launches Scam Alert; Strengthens Collaboration With SEBI To Drive Awareness On Investment Scams In India",
+      "url": "https://about.fb.com/news/2026/12/whatsapp-launches-scam-alert-strengthens-collaboration-with-sebi-to-drive-awareness-on-investment-scams-in-india",
+      "publishedAt": "2026-12-08T12:35:10Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "85d93deabd46127b89b51251",
+      "company": "Meta",
+      "title": "Continuing Our Fight Against Sextortion: Educating Teens and Empowering Parents",
+      "url": "https://about.fb.com/news/2026/12/meta-continues-fight-against-sextortion-educating-teens-and-empowering-parents",
+      "publishedAt": "2026-12-08T12:00:20Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "c70b474b715157700a902783",
+      "company": "Meta",
+      "title": "Introducing Scam Alert on WhatsApp",
+      "url": "https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp",
+      "publishedAt": "2026-12-08T05:00:30Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "9d9823e93f22dcd61429d201",
+      "company": "OpenAI",
+      "title": "Millennium expands access to OpenAI models and expertise",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "publishedAt": "2026-12-08T05:00:00Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "97249ed72a0d5bf71838ea57",
+      "company": "Meta",
+      "title": "Learn How to Make Your Posts Go Further on Threads",
+      "url": "https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads",
+      "publishedAt": "2026-12-07T16:30:02Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "38c3d23e09275581e91104d2",
+      "company": "Meta",
+      "title": "Meet Muse: Your Personal AI Agent, Now in the EU",
+      "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu",
+      "publishedAt": "2026-12-07T14:00:55Z",
+      "discoveredAt": "2026-12-08T13:42:56Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "84fae09eadbea80e34d7fce0",
       "company": "Meta",
