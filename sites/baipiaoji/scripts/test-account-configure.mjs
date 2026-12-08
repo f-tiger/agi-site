@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {configure,withGoogleBinding} from './account-configure.mjs';
+import {configure,withGoogleBinding,withMailBinding} from './account-configure.mjs';
 let calls=0;
 assert.equal((await configure({},()=>{throw Error('unexpected request');})).updated,false);
 assert.equal((await configure({RESEND_API_KEY:'re_test'},()=>{throw Error('unexpected request');})).mail_incomplete,true);
@@ -17,5 +17,10 @@ assert.ok(withGoogleBinding(bound,'next.apps.googleusercontent.com').includes('G
 assert.throws(()=>withGoogleBinding(toml,'bad"\nINJECT="value'));
 assert.throws(()=>withGoogleBinding('[vars]\nGOOGLE_CLIENT_ID="one"\nGOOGLE_CLIENT_ID="two"',client));
 assert.throws(()=>withGoogleBinding('name="missing-vars"',client));
+const mailBound=withMailBinding(toml,'BaiPiaoJi <verify@baipiaoji.com>');
+assert.equal(withMailBinding(toml,''),toml);
+assert.equal(withMailBinding(mailBound,'BaiPiaoJi <verify@baipiaoji.com>'),mailBound);
+assert.ok(mailBound.includes('ACCOUNT_MAIL_FROM = "BaiPiaoJi <verify@baipiaoji.com>"\nKEEP'));
+assert.throws(()=>withMailBinding(toml,'bad\nINJECT=1@example.com'));
 console.log('Account configuration: missing inputs cause no calls; partial mail is skipped; existing settings and D1 preserved.');
 console.log('Deployment binding: exact vars table, preview isolation, idempotence and invalid/duplicate input refusal passed.');

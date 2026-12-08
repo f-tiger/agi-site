@@ -294,6 +294,7 @@ jobs:
           node scripts/test-member-recovery-runner.mjs
           node scripts/test-member-recovery-workflow.mjs
           node scripts/test-preflight-preview.mjs
+          node scripts/test-account-submissions.mjs
 
       - name: Pricing-probe selftest (zero network)
         run: node scripts/pricing-probe.mjs --selftest
@@ -475,12 +476,16 @@ jobs:
       # Keep the same public OAuth binding in the build without any API/config write.
       - name: Preserve public account binding when reusing existing configuration
         if: env.BPJ_RECEIPTS_RECOVERY == 'true' || env.OUTCOME_READ_ONLY_RELEASE == 'true'
+        env:
+          ACCOUNT_MAIL_FROM: ${{ vars.ACCOUNT_MAIL_FROM || secrets.ACCOUNT_MAIL_FROM }}
         run: |
           node --input-type=module <<'JS'
           import {readFileSync,writeFileSync} from 'node:fs';
-          import {withGoogleBinding} from './scripts/account-configure.mjs';
+          import {withGoogleBinding,withMailBinding} from './scripts/account-configure.mjs';
           const file='wrangler.toml';
-          writeFileSync(file,withGoogleBinding(readFileSync(file,'utf8'),process.env.GOOGLE_CLIENT_ID));
+          let toml=withGoogleBinding(readFileSync(file,'utf8'),process.env.GOOGLE_CLIENT_ID);
+          toml=withMailBinding(toml,process.env.ACCOUNT_MAIL_FROM);
+          writeFileSync(file,toml);
           JS
 
       - name: Build and validate practical tool workbench

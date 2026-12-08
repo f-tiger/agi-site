@@ -174,6 +174,7 @@ async function route(request,env){
   const deleted=await env.HITS.prepare('DELETE FROM free_accounts WHERE id=? AND password_hash=? AND session_version=?'+backupGuard+' RETURNING id').bind(user.id,record.password_hash,user.session_version).first();
   if(!deleted)return error('session_changed',409);
   await env.HITS.batch([env.HITS.prepare('DELETE FROM free_account_sessions WHERE account_id=?').bind(user.id),env.HITS.prepare('DELETE FROM free_account_favorites WHERE account_id=?').bind(user.id),...(hasBridge?[env.HITS.prepare('DELETE FROM bpj_account_members WHERE account_id=?').bind(user.id)]:[])]);
+  try{await env.HITS.prepare("UPDATE submissions SET account_id='' WHERE account_id=?").bind(user.id).run();}catch{}
   return json({ok:true,user:null,favorites:[]},200,clearCookie());
  }
  return error('invalid_request',400);

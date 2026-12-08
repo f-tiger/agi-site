@@ -108,6 +108,12 @@ try {
       intro:T('用 BPJ 免费账户运行外贸工具，每天共 10 次。登录或注册后可返回继续。','Use a free BPJ account to run export trade tools, with 10 runs a day across the directory. Sign in or join free to continue.'),
       ready:directory?T('返回外贸工具目录，选择需要运行的工具。','Return to the trade tools directory and choose a tool.'):T('返回刚才的外贸工具，即可开始试用。','Return to your trade tool to start a free run.'),
      };
+    } else if (accountParams.get('from')==='submit' && /^\/(?:en\/)?submit(?:\.html)?$/.test(path)) {
+     returnContext = {
+      label:T('返回工具提交页','Back to tool submission'),
+      intro:T('激活免费厂商账户：验证邮箱后自动归集你提交的工具、在线补充免费额度证据，并在收录后查看 7 天曝光与官网点击统计。','Activate your free Founder Console: verify your email to automatically claim your submitted tools, update free-tier proof, and view 7-day traffic stats.'),
+      ready:T('免费厂商账户已就绪！下方可查看和补充你的工具提交；若尚未验证邮箱，请先点击上方“验证邮箱”自动认领历史提交。','Your Founder Console is ready! Review and update your submitted tools below, or verify your email above to auto-claim matching submissions.'),
+     };
     }
    }
    accountReturn.href = path + (returnContext&&qa?'?__ci=1':'') + fragment;
@@ -119,6 +125,29 @@ try {
   }
  }
 } catch {}
+const fromSubmitFlow = accountParams.get('from') === 'submit' && !['fleet','state','challenge'].some(k => accountParams.has(k));
+if (fromSubmitFlow) {
+ try {
+  const rawHandoff = sessionStorage.getItem('bpj_submit_claim_v1');
+  sessionStorage.removeItem('bpj_submit_claim_v1');
+  if (rawHandoff) {
+   const h = JSON.parse(rawHandoff);
+   if (h && Number(h.expires) > Date.now()) {
+    if (typeof h.email === 'string' && h.email.includes('@') && !$('register-email').value.trim()) {
+     $('register-email').value = h.email.trim().slice(0, 254);
+    }
+    if (typeof h.host === 'string' && h.host && !$('register-username').value.trim()) {
+     const base = h.host.split('.')[0].replace(/[^a-z0-9_-]/gi, '_').replace(/^_+|_+$/g, '').slice(0, 18);
+     const rnd = new Uint8Array(2);
+     crypto.getRandomValues(rnd);
+     const suffix = Array.from(rnd, b => b.toString(16).padStart(2, '0')).join('');
+     const candidate = ('maker_' + (base || 'tool') + '_' + suffix).slice(0, 30);
+     if (/^[A-Za-z0-9_-]{3,32}$/.test(candidate)) $('register-username').value = candidate;
+    }
+   }
+  }
+ } catch {}
+}
 function clearTradeSignupClaim(key=returnContext?.signupClaimKey) {
  if (key) try { sessionStorage.removeItem(key); } catch {}
 }
@@ -252,6 +281,109 @@ $('account-google-retry').onclick=()=>retryGoogle(false,$('account-google-retry'
 $('account-google-link-retry').onclick=()=>retryGoogle(true,$('account-google-link-retry'));
 $('account-confirm-google').onsubmit=e=>{e.preventDefault();busy(e.currentTarget,async()=>{await providerApi('account-google',{action:'link',account_id:state.user?.id,password:$('google-link-password').value,confirmed:true});clearSecrets();googlePendingLink=false;$('account-confirm-google').hidden=true;await refresh();status(T('Google 已关联，以后可使用 Google 登录此账户。','Google linked. You can now use Google to sign in to this account.'));});};
 let googleOwner;document.addEventListener('bpj-account-state',()=>{if(!googleAvailable||state.error)return;const owner=state.user?.id||null;if(owner===googleOwner)return;googleOwner=owner;if(owner&&googlePendingLink){showGoogleLink();return;}if(owner)beginGoogle(true).catch(e=>{$('account-provider-note').textContent=e.message;});else beginGoogle(false).catch(e=>{$('account-google-status').textContent=e.message;});});
-document.addEventListener('bpj-account-identity',e=>{if(e.detail.oldId&&!e.detail.newUser){googlePendingLink=false;googlePendingEmail='';}googleFlowVersion++;googleOnboarding=false;$('register-email').readOnly=false;$('account-confirm-google').hidden=true;});
-ready.then(async()=>{const capabilities=await Promise.allSettled([fetch('/api/account-email',{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()),fetch('/api/account-google',{credentials:'same-origin',cache:'no-store'}).then(r=>r.json())]);mailAvailable=capabilities[0].status==='fulfilled'&&capabilities[0].value.available===true;googleAvailable=capabilities[1].status==='fulfilled'&&capabilities[1].value.available===true;accountFlow('providers_ready');$('account-mail-availability').textContent=mailAvailable?T('仅向已验证邮箱发送找回邮件。','Reset emails are sent only to verified addresses.'):T('邮件找回暂未接通，请使用下方恢复码找回。','Email reset is not configured yet. Use your recovery code below.');$('account-google').hidden=!googleAvailable;if(googleAvailable){const g=capabilities[1].value;googleOwner=state.user?.id||null;if(g.onboarding){googlePendingEmail=(g.onboarding.email||'').trim().toLowerCase();if(state.user){googlePendingLink=true;showGoogleLink();}else googleOnboard(g.onboarding);}else if(!state.error)await beginGoogle(!!state.user).catch(e=>{$('account-google-status').textContent=e.message;});}await render();});
+document.addEventListener('bpj-account-identity',e=>{if(e.detail.oldId&&!e.detail.newUser){googlePendingLink=false;googlePendingEmail='';}googleFlowVersion++;googleOnboarding=false;$('register-email').readOnly=false;$('account-confirm-google').hidden=true;if($('account-submissions-list'))$('account-submissions-list').replaceChildren();if($('account-maker-status'))$('account-maker-status').textContent='';});
+const genPwdBtn=$('account-gen-password');
+if(genPwdBtn){
+ genPwdBtn.onclick=async()=>{
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#';
+  const bytes=new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  const pwd=Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');
+  const inp=$('register-password');
+  inp.value=pwd;
+  let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(pwd);copied=true;}}catch{}
+  status(copied
+   ? T('已生成 16 位安全备用密码并复制到剪贴板（可直接使用浏览器密码管理器保存）。','Generated a 16-character backup password and copied it to your clipboard.')
+   : T('已生成并填入 16 位安全备用密码，提交注册时可使用浏览器密码管理器保存。','Generated and filled a 16-character backup password. Save it in your browser password manager on submit.'));
+ };
+}
+async function loadMakerSubmissions(){
+ const box=$('account-submissions-list'),note=$('account-maker-status'),btn=$('account-load-submissions');
+ if(!box||!note||!state.user)return;
+ const owner=state.user.id;
+ if(btn)btn.disabled=true;
+ note.textContent=T('正在读取你的工具提交与收录统计…','Loading your submitted tools & traffic stats…');
+ try{
+  const r=await fetch('/api/account-submissions',{credentials:'same-origin',cache:'no-store'});
+  const j=await r.json();
+  if(state.user?.id!==owner)return;
+  if(!r.ok||!j.ok)throw Error(message(j.error||'unavailable'));
+  box.replaceChildren();
+  const items=Array.isArray(j.submissions)?j.submissions:[];
+  if(!j.email_verified&&Number(j.unverified_match_count)>0){
+   note.textContent=T(
+    `检测到当前登录邮箱下有 ${j.unverified_match_count} 条待认领的工具提交！请先点击上方“验证邮箱”按钮完成验证，验证后立即自动归入此处。`,
+    `Found ${j.unverified_match_count} unlinked tool submission(s) under your email! Click “Verify email” above to confirm mailbox ownership and auto-claim them.`
+   );
+  }else if(!items.length){
+   note.textContent=j.email_verified
+    ? T('当前账户下暂无工具提交记录。去“提交新工具”入驻后将自动出现在这里。','No submitted tools under this account yet. Submit a tool and it will appear here automatically.')
+    : T('当前账户下暂无直接提交记录。如果你曾用该邮箱提交过工具，请先点击上方“验证邮箱”自动认领。','No linked submissions yet. If you previously submitted with this email, click “Verify email” above to auto-claim.');
+  }else{
+   note.textContent=T(`已归集 ${items.length} 个提交工具。可随时补充免费额度官方出处，免重复排队。`,`Claimed ${items.length} submitted tool(s). You can update official free-tier proof anytime without losing queue position.`);
+  }
+  for(const item of items){
+   const card=element('article');
+   card.className='account-item';
+   card.style.flexDirection='column';
+   card.style.alignItems='stretch';
+   const top=element('div');
+   const titleStrong=element('strong',item.name+(item.host?` (${item.host})`:''));
+   const badge=element('p',item.status==='listed'
+    ? T(`状态：✅ 已正式收录 · 近 7 天详情页浏览 ${item.views_7d} 次 · 官网点击 ${item.outbound_clicks_7d} 次`+(item.domain_claimed?' · 已获域名认证徽章':''),
+        `Status: ✅ Listed · 7-day views: ${item.views_7d} · Outbound clicks: ${item.outbound_clicks_7d}`+(item.domain_claimed?' · Domain badge verified':''))
+    : T(`状态：⏳ 核实排队中（提交日期：${item.created||'近期'}）`,`Status: ⏳ In verification queue (submitted: ${item.created||'recently'})`));
+   top.append(titleStrong,badge);
+   if(item.listed_slug){
+    const links=element('div');
+    links.className='account-actions';
+    const viewA=element('a',T('查看站内工具页 →','View listing →'));
+    viewA.href=pre+'/tools/'+encodeURIComponent(item.listed_slug);
+    const claimA=element('a',item.domain_claimed?T('域名认证已生效 ✓','Domain verified ✓'):T('申请官方域名认证徽章 →','Verify official domain badge →'));
+    claimA.href=pre+'/claim';
+    links.append(viewA,claimA);
+    top.append(links);
+   }
+   const editForm=element('form');
+   const lbl=element('label',T('免费额度与官方定价页出处（随时更新）：','Free-tier details & official pricing URL (editable anytime):'));
+   const ta=element('textarea');
+   ta.rows=2;ta.maxLength=500;ta.value=item.note||'';
+   ta.style.width='100%';ta.style.boxSizing='border-box';ta.style.padding='8px';ta.style.marginTop='6px';
+   const saveBtn=element('button',T('保存备注更新','Save note update'));
+   saveBtn.type='submit';
+   const saveMsg=element('small','');
+   editForm.append(lbl,ta,saveBtn,saveMsg);
+   editForm.onsubmit=async ev=>{
+    ev.preventDefault();
+    saveBtn.disabled=true;
+    saveMsg.textContent=T('保存中…','Saving…');
+    try{
+     const resp=await fetch('/api/account-submissions',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'update_note',account_id:owner,submission_id:item.id,note:ta.value})});
+     const resJ=await resp.json();
+     if(!resp.ok||!resJ.ok)throw Error(message(resJ.error||'unavailable'));
+     ta.value=resJ.note||'';
+     saveMsg.textContent=T('✓ 已更新免费额度备注（队列位置保持不变）。','✓ Free-tier note updated (queue position preserved).');
+    }catch(err){
+     saveMsg.textContent=err.message||T('保存失败，请重试。','Save failed. Please retry.');
+    }finally{
+     saveBtn.disabled=false;
+    }
+   };
+   card.append(top,editForm);
+   box.append(card);
+  }
+ }catch(e){
+  note.textContent=e.message||T('暂时无法读取工具提交记录，请稍后重试。','Submitted tools could not be loaded right now. Retry shortly.');
+ }finally{
+  if(btn)btn.disabled=state.error;
+ }
+}
+if($('account-load-submissions'))$('account-load-submissions').onclick=()=>loadMakerSubmissions();
+document.addEventListener('bpj-account-flow',e=>{
+ if((fromSubmitFlow||location.hash==='#account-maker-panel')&&state.user&&(e.detail?.stage==='signed_in'||e.detail?.stage==='recovery_confirmed')){
+  loadMakerSubmissions().catch(()=>{});
+ }
+});
+ready.then(async()=>{const capabilities=await Promise.allSettled([fetch('/api/account-email',{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()),fetch('/api/account-google',{credentials:'same-origin',cache:'no-store'}).then(r=>r.json())]);mailAvailable=capabilities[0].status==='fulfilled'&&capabilities[0].value.available===true;googleAvailable=capabilities[1].status==='fulfilled'&&capabilities[1].value.available===true;accountFlow('providers_ready');$('account-mail-availability').textContent=mailAvailable?T('仅向已验证邮箱发送找回邮件。','Reset emails are sent only to verified addresses.'):T('邮件找回暂未接通，请使用下方恢复码找回。','Email reset is not configured yet. Use your recovery code below.');$('account-google').hidden=!googleAvailable;if(googleAvailable){const g=capabilities[1].value;googleOwner=state.user?.id||null;if(g.onboarding){googlePendingEmail=(g.onboarding.email||'').trim().toLowerCase();if(state.user){googlePendingLink=true;showGoogleLink();}else googleOnboard(g.onboarding);}else if(!state.error)await beginGoogle(!!state.user).catch(e=>{$('account-google-status').textContent=e.message;});}await render();if(state.user&&(fromSubmitFlow||location.hash==='#account-maker-panel'))loadMakerSubmissions().catch(()=>{});});
 })();

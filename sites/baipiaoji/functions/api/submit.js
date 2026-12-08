@@ -5,6 +5,9 @@
 // 通道走自家 D1 而不是 mailto：站点没有对外邮箱，写一个 mailto 等于给用户一条死胡同，
 // 和「随时可退订」却没有退订实现是同一类假话。落进 submissions 表的东西
 // 每日循环与人都能直接读，看得见、处理得了，这才算真通道。
+import {getAccount, normalizeEmail} from '../../lib/free-account.js';
+import {BATCH_UNAUTHENTICATED_LIMIT, classifySubmissionSource, ensureSubmissionsSchema} from '../../lib/submissions-schema.js';
+
 export async function onRequestPost({ request, env }) {
   const json = (obj, status = 200) =>
     new Response(JSON.stringify(obj), {
@@ -20,7 +23,7 @@ export async function onRequestPost({ request, env }) {
 
     const name = String(b.name || '').trim().slice(0, 80);
     const note = String(b.note || '').trim().slice(0, 500);
-    const email = String(b.email || '').trim().toLowerCase().slice(0, 254);
+    let email = String(b.email || '').trim().toLowerCase().slice(0, 254);
     let url = String(b.url || '').trim().slice(0, 300);
 
     if (!name) return json({ ok: false, code: 'noname' }, 400);
@@ -37,25 +40,48 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: false, code: 'bademail' }, 400);
     }
 
-    // 表自举：首次请求时建表，省去对部署顺序的依赖（表先于代码还是代码先于表）
-    await env.HITS.prepare(
-      "CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, url TEXT NOT NULL, note TEXT DEFAULT '', email TEXT DEFAULT '', country TEXT DEFAULT '', created TEXT DEFAULT '', status TEXT DEFAULT 'new')"
-    ).run();
+    await ensureSubmissionsSchema(env.HITS);
+    const user = await getAccount(request, env).catch(() => null);
+    if (user && !email && user.email) {
+      email = normalizeEmail(user.email);
+    }
 
-    await env.HITS.prepare('CREATE INDEX IF NOT EXISTS submissions_url ON submissions(url)').run();
+    const submitterClass = classifySubmissionSource(request, email, user);
 
-    // 同一 URL 重复提交不报错也不重复记——对提交者来说「已经在队列里」就是成功
-    const dup = await env.HITS.prepare('SELECT id FROM submissions WHERE url = ?').bind(url).first();
-    if (dup) return json({ ok: true, code: 'already' });
+    // 同一 URL 重复提交不报错也不重复记——若当前已登录且原记录未绑账号（且无邮箱冲突或邮箱已验证一致），顺手认领归档
+    const dup = await env.HITS.prepare('SELECT id, email, account_id FROM submissions WHERE url = ?').bind(url).first();
+    if (dup) {
+      let boundAccount = !!(user && dup.account_id === user.id);
+      if (user && !dup.account_id) {
+        const dupEmail = String(dup.email || '').trim().toLowerCase();
+        const sameVerifiedEmail = !!(user.email && user.email_verified && dupEmail === user.email.toLowerCase());
+        if (sameVerifiedEmail) {
+          await env.HITS.prepare(
+            "UPDATE submissions SET account_id = ? WHERE id = ? AND (account_id IS NULL OR account_id = '')"
+          ).bind(user.id, dup.id).run();
+          boundAccount = true;
+        }
+      }
+      return json({ ok: true, code: 'already', bound_account: boundAccount });
+    }
+
+    // 拦截无账号批量刷榜号（≥5 条同邮箱未登录批量投递需先注册验证厂商账户，不伤单站创始人与 1对1 AI 代投 Agent）
+    if (!user && email) {
+      const prior = await env.HITS.prepare('SELECT COUNT(*) AS n FROM submissions WHERE LOWER(email) = ?').bind(email).first();
+      if (Number(prior?.n || 0) >= BATCH_UNAUTHENTICATED_LIMIT) {
+        return json({ ok: false, code: 'batch_requires_account', limit: BATCH_UNAUTHENTICATED_LIMIT }, 429);
+      }
+    }
 
     const country = (request.cf && request.cf.country) || '';
     const created = new Date().toISOString().slice(0, 10);
+    const accountId = user?.id || '';
     const inserted = await env.HITS.prepare(
-      'INSERT INTO submissions (name, url, note, email, country, created, status) SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM submissions WHERE url=?)'
-    ).bind(name, url, note, email, country, created, 'new', url).run();
-    if(inserted.meta?.changes===0)return json({ok:true,code:'already'});
+      'INSERT INTO submissions (name, url, note, email, country, created, status, account_id, submitter_class) SELECT ?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM submissions WHERE url=?)'
+    ).bind(name, url, note, email, country, created, 'new', accountId, submitterClass, url).run();
+    if (inserted.meta?.changes === 0) return json({ ok: true, code: 'already', bound_account: !!user });
 
-    return json({ ok: true, code: 'ok' });
+    return json({ ok: true, code: 'ok', bound_account: !!user, submitter_class: submitterClass });
   } catch (e) {
     return json({ ok: false, code: 'error' }, 500);
   }

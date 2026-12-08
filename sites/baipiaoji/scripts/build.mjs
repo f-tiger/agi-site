@@ -6691,11 +6691,17 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit#adForm" data-commercial-action="vendor-sponsor">${zh ? '🚀 不等免费队列：$9.90 / 14 天类目置顶 →' : '🚀 Skip waiting: $9.90 / 14-day category slot →'}</a>
           </div>
           <p id="postSubmitSiteReady" style="font-size:12.5px;margin:8px 0">${zh ? '免费等候核实即可，不需要付款。独立赞助位（$9.90 / 14 天尝鲜排期，支持国际卡 / Apple Pay 自动开具账单或链上 USDT）买到的是标注为广告的展示，不是收录、排序或更快的审核；没有曝光、点击或销量保证。' : 'You can wait for verification for free. A separate sponsored placement ($9.90 / 14-day trial slot via card / Apple Pay with tax invoice or on-chain USDT) buys labeled ad space, not inclusion, ranking or faster review. Views, clicks and sales are not guaranteed.'}</p>
+          <div id="postSubmitAccountClaim" style="margin:12px 0;padding:11px 13px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:13px;line-height:1.55">
+            <strong id="postSubmitAccountTitle">${zh ? '📌 绑定免费厂商账户（免重填邮箱）：' : '📌 Claim in your free Founder Console (no re-typing):'}</strong>
+            <span id="postSubmitAccountDesc">${zh ? '随时追踪核实排期、在线补充免费额度出处，并在收录后查看 7 天浏览与官网点击统计。' : 'Track review progress, update your free-tier proof anytime, and view 7-day listing views & outbound clicks once listed.'}</span>
+            <a id="postSubmitAccountLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}" style="display:inline-block;margin-top:5px;font-weight:700;color:#1d4ed8">${zh ? '10 秒激活免费厂商后台 →' : 'Activate free Founder Console in 10s →'}</a>
+          </div>
           <button type="button" data-commercial-action="vendor-wait" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(148,163,184,.5);background:transparent;font-size:12.5px;cursor:pointer">${zh ? '继续免费等候核实' : 'Continue with free verification'}</button>
         </div>
         <p class="sub-note" id="vendorPath" hidden>${zh
           ? `你是这个工具的厂商、希望更快拿到人工核实结论？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可以询价加急核实 →</b></a>　买到的只是队列位置：收录与否、站内排序、以及页面上的每一个数字，都不受付费影响。`
           : `Are you this tool's vendor and want the manual verdict sooner? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Expedited verification is available on inquiry →</b></a>　What that buys is queue position only: inclusion, ranking and every figure on the page stay unaffected by payment.`}</p>
+        <div id="submitAccountBar" class="receipt-accepted-bar" hidden style="margin-bottom:12px"></div>
         <form class="submit-form" id="submitForm" method="post" action="/api/submit">
           <label><span>${zh ? '工具名' : 'Tool name'}</span>
             <input type="text" name="name" required maxlength="80" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
@@ -6703,7 +6709,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
           <label><span>${zh ? '备注（可选）：免费额度是什么、官方哪一页写着' : 'Note (optional): what the free tier is, and which official page says so'}</span>
             <textarea name="note" maxlength="500" rows="3"></textarea></label>
-          <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果）' : 'Your email (optional, only to tell you the outcome)'}</span>
+          <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果或认领厂商后台）' : 'Your email (optional, for outcome notice or claiming your Founder Console)'}</span>
             <input type="email" name="email" maxlength="254"></label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
           <button type="submit">${zh ? '提交' : 'Submit'}</button>
@@ -6741,10 +6747,45 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   var acceptedTool=null;
   var qaVisit=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});
   var acceptedBar=document.getElementById('submitAcceptedBar'), acceptedText=document.getElementById('submitAcceptedText'), resubmitBtn=document.getElementById('resubmitAnotherBtn');
+  var accountBar=document.getElementById('submitAccountBar'), claimLink=document.getElementById('postSubmitAccountLink'), claimTitle=document.getElementById('postSubmitAccountTitle'), claimDesc=document.getElementById('postSubmitAccountDesc');
+  function syncSubmitAccountState(){
+    var u=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
+    if(!accountBar)return;
+    if(u){
+      accountBar.hidden=false;
+      accountBar.textContent=ZH
+        ?('✓ 已登录厂商账户 '+u.username+' —— 本次提交将自动归入你的账户控制台。')
+        :('✓ Signed in as '+u.username+' — submissions automatically bind to your Founder Console.');
+      if(u.email&&f.email&&!f.email.value.trim())f.email.value=u.email;
+    }else{
+      accountBar.hidden=true;
+      accountBar.textContent='';
+    }
+  }
+  document.addEventListener('bpj-account-state',syncSubmitAccountState);
+  syncSubmitAccountState();
+  if(claimLink){
+    claimLink.addEventListener('click',function(){
+      if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/from-submit/account-claim');
+    });
+  }
+  function saveSubmitClaimHandoff(toolName, rawUrl, rawEmail){
+    try{
+      var h='';
+      try{h=new URL(rawUrl).hostname.toLowerCase().replace(/^www\\./,'');}catch(e){}
+      sessionStorage.setItem('bpj_submit_claim_v1',JSON.stringify({
+        name:String(toolName||'').trim().slice(0,80),
+        host:h,
+        email:String(rawEmail||'').trim().toLowerCase().slice(0,254),
+        expires:Date.now()+600000
+      }));
+    }catch(e){}
+  }
   if(resubmitBtn){
     resubmitBtn.addEventListener('click',function(){
       f.hidden=false;
       if(acceptedBar)acceptedBar.hidden=true;
+      syncSubmitAccountState();
       var firstInput=f.querySelector('input[name="name"]');
       if(firstInput)firstInput.focus();
     });
@@ -6825,7 +6866,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     e.preventDefault();
     var msg=f.querySelector('.sub-msg'), btn=f.querySelector('button');
     msg.className='sub-msg'; msg.textContent=''; btn.disabled=true;
-    var submittedTool={name:f.elements.namedItem('name').value,url:f.elements.namedItem('url').value};
+    var submittedTool={name:f.elements.namedItem('name').value,url:f.elements.namedItem('url').value,email:f.elements.namedItem('email').value};
     var website=f.elements.namedItem('website').value;
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -6837,6 +6878,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       btn.disabled=false;
       if(!d.ok){
         msg.className='sub-msg is-err';
+        if(d.code==='batch_requires_account'){
+          saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
+          msg.textContent=ZH?'同一邮箱累计提交已达 5 个工具——请先激活免费厂商账户后再批量管理提交： ':'5+ tools submitted with this email — please sign in to your free Founder Console to submit in batch: ';
+          var accA=document.createElement('a');
+          accA.href=BASE_PATH+'/account?from=submit&next='+encodeURIComponent((BASE_PATH||'')+'/submit');
+          accA.textContent=ZH?'免费注册 / 登录厂商账户 →':'Join free / Sign in →';
+          accA.style.fontWeight='700';
+          msg.appendChild(accA);
+          return;
+        }
         msg.textContent = d.code==='rate_limited' ? (ZH?'提交过于频繁，请等待 '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' 秒后重试；输入已保留。':'Too many requests. Retry in '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' seconds; your input is preserved.')
           : d.code==='badurl' ? (ZH?'网址不对——需要以 http(s):// 开头的完整地址。':'That URL does not parse — a full http(s):// address is needed.')
           : d.code==='bademail' ? (ZH?'邮箱格式看起来不对。':'That email does not look right.')
@@ -6844,7 +6895,22 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         return;
       }
       acceptedTool=!website.trim()&&(d.code==='ok'||d.code==='already')?submittedTool:null;
+      if(acceptedTool)saveSubmitClaimHandoff(acceptedTool.name,acceptedTool.url,acceptedTool.email);
       f.reset();
+      var signedInUser=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
+      if(claimLink&&claimTitle&&claimDesc){
+        if(d.bound_account||signedInUser){
+          claimTitle.textContent=ZH?'✓ 已归入你的厂商账户：':'✓ Bound to your Founder Console: ';
+          claimDesc.textContent=ZH?'可随时在个人中心修改免费额度出处或查看收录后的流量数据。':'Edit free-tier proof anytime or inspect 7-day views & clicks once listed.';
+          claimLink.href=BASE_PATH+'/account?from=submit#account-maker-panel';
+          claimLink.textContent=ZH?'打开我的工具提交后台 →':'Open my submitted tools →';
+        }else{
+          claimTitle.textContent=ZH?'📌 绑定免费厂商账户（免重填邮箱）：':'📌 Claim in your free Founder Console (no re-typing): ';
+          claimDesc.textContent=ZH?'随时追踪核实排期、在线补充免费额度出处，并在收录后查看 7 天浏览与官网点击统计。':'Track review progress, update your free-tier proof anytime, and view 7-day listing views & outbound clicks once listed.';
+          claimLink.href=BASE_PATH+'/account?from=submit&next='+encodeURIComponent((BASE_PATH||'')+'/submit');
+          claimLink.textContent=ZH?'10 秒激活免费厂商后台 →':'Activate free Founder Console in 10s →';
+        }
+      }
       var okText = d.code==='already'
         ? (ZH?'这个网址已经在队列里了——不用重复提交。':'That URL is already in the queue — no need to resubmit.')
         : (ZH?'已进队列。我们按收录标准核实后处理；留了邮箱的话会告诉你结果。':'In the queue. We will verify it against the criteria; if you left an email, you will hear the outcome.');

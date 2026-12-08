@@ -12,6 +12,18 @@ export function withGoogleBinding(toml,client=''){
  const changed=matches.length?body.replace(pattern,line):'\n'+line+body;
  return toml.slice(0,start)+changed+toml.slice(end);
 }
+export function withMailBinding(toml,from=''){
+ from=from.trim();if(!from)return toml;
+ if(/[\r\n]/.test(from)||!from.includes('@'))throw Error('Invalid mail sender');
+ const header=/^\[vars\][ \t]*(?:#[^\r\n]*)?\r?$/m.exec(toml);
+ if(!header)throw Error('Missing deployment vars table');
+ const start=header.index+header[0].length,next=toml.slice(start).search(/^\[/m),end=next<0?toml.length:start+next;
+ const body=toml.slice(start,end),pattern=/^[ \t]*ACCOUNT_MAIL_FROM[ \t]*=[^\r\n]*$/gm;
+ const matches=[...body.matchAll(pattern)];if(matches.length>1)throw Error('Duplicate mail deployment binding');
+ const line='ACCOUNT_MAIL_FROM = '+JSON.stringify(from);
+ const changed=matches.length?body.replace(pattern,line):'\n'+line+body;
+ return toml.slice(0,start)+changed+toml.slice(end);
+}
 export async function configure(env,request=fetch){
  const updates={};
  const client=(env.GOOGLE_CLIENT_ID||'').trim(),key=(env.RESEND_API_KEY||'').trim(),from=(env.ACCOUNT_MAIL_FROM||'').trim();
@@ -29,7 +41,7 @@ export async function configure(env,request=fetch){
  return {updated:true,google_input:!!client,mail_input:!!(key&&from),mail_incomplete:!!key!==!!from};
 }
 if(import.meta.url===new URL(process.argv[1],'file:').href){try{
- const result=await configure(process.env),client=(process.env.GOOGLE_CLIENT_ID||'').trim();
- if(client){const config=new URL('../wrangler.toml',import.meta.url);writeFileSync(config,withGoogleBinding(readFileSync(config,'utf8'),client));}
- console.log(JSON.stringify({...result,deployment_google_binding:!!client}));
+ const result=await configure(process.env),client=(process.env.GOOGLE_CLIENT_ID||'').trim(),from=(process.env.ACCOUNT_MAIL_FROM||'').trim();
+ if(client||from){const config=new URL('../wrangler.toml',import.meta.url);let toml=readFileSync(config,'utf8');if(client)toml=withGoogleBinding(toml,client);if(from)toml=withMailBinding(toml,from);writeFileSync(config,toml);}
+ console.log(JSON.stringify({...result,deployment_google_binding:!!client,deployment_mail_binding:!!from}));
 }catch{console.error('Account provider setup failed. Verify optional Google/mail settings and Cloudflare Pages permissions. No values were logged.');process.exitCode=1;}}
