@@ -1,7 +1,8 @@
+import argparse
 import json
 import os
 import re
-import subprocess
+import shutil
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -22,11 +23,14 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+from ecoback_shorts.hybrid_renderer import VOICE_POOL, render_hybrid_short
+from ecoback_shorts.video_qa import verify_video_ready_for_publish
+
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
 HISTORY_PATH = BASE_DIR / "published_history.json"
 BASE_URL = "https://getecoback.com"
-PRIORITY_URL = "https://getecoback.com/guide/waesche-trocknen-wohnung.html"
+PIPELINE_VERSION = "hybrid-4scene-32s-v2"
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "bpj-website-510603").strip() or "bpj-website-510603"
 
 ECOBACK_SITE_DIRS = [
@@ -39,17 +43,17 @@ HTTP_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/126.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
 }
 
 TEXT_MODELS = [
-    ("global", "gemini-3.5-flash-lite"),
     ("global", "gemini-3.5-flash"),
-    ("global", "gemini-2.5-flash-lite"),
-    ("us-central1", "gemini-2.5-flash-lite"),
+    ("global", "gemini-2.5-flash"),
+    ("global", "gemini-3.5-flash-lite"),
+    ("us-central1", "gemini-2.5-flash"),
 ]
 
 VIDEO_MODELS = [
@@ -57,51 +61,20 @@ VIDEO_MODELS = [
     ("global", "veo-3.1-fast-generate-001"),
     ("us-central1", "veo-3.1-generate-001"),
     ("global", "veo-3.1-generate-001"),
-    ("us-central1", "veo-3.0-fast-generate-001"),
 ]
 
 FOREIGN_OR_INTERNAL_DIRS = {
-    "au",
-    "nl",
-    "en",
-    "it",
-    "fr",
-    "es",
-    "zh",
-    "uk",
-    "agents",
-    "widgets",
-    "workbench",
-    "analytics-assets",
-    "member-assets",
-    "workbench-assets",
-    "assets",
-    "tools",
-    "data",
-    "docs",
-    "src",
+    "au", "nl", "en", "it", "fr", "es", "zh", "uk",
+    "agents", "widgets", "workbench", "analytics-assets",
+    "member-assets", "workbench-assets", "assets", "tools",
+    "data", "docs", "src",
 }
 
 EXCLUDED_SLUGS = {
-    "index",
-    "404",
-    "impressum",
-    "datenschutz",
-    "privacy",
-    "terms",
-    "agb",
-    "kontakt",
-    "about",
-    "ueber-uns",
-    "wie-wir-empfehlen",
-    "radar-bestaetigt",
-    "for-agents",
-    "mcp",
-    "creator-kit",
-    "daten",
-    "widgets",
-    "members",
-    "fuer-betriebe",
+    "index", "404", "impressum", "datenschutz", "privacy", "terms",
+    "agb", "kontakt", "about", "ueber-uns", "wie-wir-empfehlen",
+    "radar-bestaetigt", "for-agents", "mcp", "creator-kit", "daten",
+    "widgets", "members", "fuer-betriebe",
 }
 
 ARCHIVED_PATH_RE = re.compile(
@@ -110,80 +83,113 @@ ARCHIVED_PATH_RE = re.compile(
     re.I,
 )
 
+WINTER_HIGH_INTENT_RE = re.compile(
+    r"waeschetrockner-oder-luftentfeuchter|heizung-\d+-qm|luftentfeuchter|"
+    r"heizluefter|smarte-heizkoerperthermostate|infrarotheizung|heizdecke|"
+    r"waermedecke|heizkosten|waesche-trocknen|beheizter-waeschestaender",
+    re.I,
+)
+
 WINTER_PRIORITY_RE = re.compile(
-    r"schimmel|luftentfeuchter|waesche|wäsche|heiz|thermostat|fenster|taupunkt|"
-    r"keller|luftfeucht|luftbefeuchter|infrarot|waermedecke|wärmedecke|"
-    r"stromtarif|stromverbrauch|strommess|rechner|winter|wohnkosten|ersatzfilter",
+    r"schimmel|luftentfeuchter|waesche|wäsche|heiz|thermostat|taupunkt|"
+    r"keller|luftfeucht|infrarot|waermedecke|wärmedecke|stromtarif|"
+    r"stromverbrauch|strommess|rechner|winter|wohnkosten",
     re.I,
 )
 
 SUMMER_PRIORITY_RE = re.compile(
-    r"klima|hitze|kuehl|kühl|ventilator|balkonkraftwerk|sommer|stromtarif|rechner",
+    r"klima|hitze|kuehl|kühl|ventilator|sommer|stromtarif|rechner",
     re.I,
 )
 
 ANGLES = [
     {
         "index": 0,
-        "name": "Bauphysik & Risiko-Mechanismus (建筑物理与成因剖析)",
+        "name": "Euro-Kostencheck & Stromrechnung",
         "instruction": (
-            "Angle 0 — Bauphysik & Risiko-Mechanismus (Warnung & Risiko): Explain the concrete "
-            "building-physics mechanism behind the risk — e.g. dew point (Taupunkt), cold exterior "
-            "wall thermal bridges (Wärmebrücke im Altbau), condensation above 60–65 % r.F., or hidden "
-            "24/7 standby load (Grundlast). Emphasize 'Erst messen, dann handeln/kaufen' using a "
-            "Hygrometer or Strommessgerät rather than blind purchases."
+            "Format 0 — Euro-Kostencheck: Open with a surprising real Euro/kWh household cost contrast. "
+            "Walk step-by-step through Watt × reale Laufzeit [h] × Stromtarif [ct/kWh] = Euro-Betrag "
+            "and show why viewers should verify their own room size & tariff in the live calculator."
         ),
     },
     {
         "index": 1,
-        "name": "Transparente Praxis-Rechnung (真实工况欧元精算)",
+        "name": "Geräte-Duell A vs. B (Praxis-Entscheidung)",
         "instruction": (
-            "Angle 1 — Transparente Praxis-Rechnung (Euro-Rechnung & Vergleich): Walk through transparent, "
-            "verifiable household math step by step (Leistung [W] × reale Laufzeit [h] × Arbeitspreis "
-            "in ct/kWh = Euro-Betrag mit deutschem Dezimalkomma). Contrast real DACH apartment conditions "
-            "against optimistic brochure numbers, and invite viewers in DE/AT/CH to enter their own "
-            "Strom-/Heiztarif on the page."
+            "Format 1 — Geräte-Duell A vs. B: Pit two concrete household approaches or appliance classes "
+            "head-to-head using real physical numbers from the page (e.g. Kompressor-Luftentfeuchter vs. "
+            "Wärmepumpentrockner, or Infrarotpanel vs. Heizlüfter) and give a clear decision boundary."
         ),
     },
     {
         "index": 2,
-        "name": "Datenblatt-Falle & Alltags-Irrtum (铭牌陷阱与误区纠偏)",
+        "name": "Datenblatt-Irrtum & Labor-Falle",
         "instruction": (
-            "Angle 2 — Datenblatt-Falle & Alltags-Irrtum (Typischer Mieter-Fehler): Expose a widespread "
-            "DACH household misconception or manufacturer test-condition trap — e.g. dehumidifiers "
-            "tested at 30 °C / 80 % r.F. losing >60 % capacity in a 12 °C cellar, Kipplüften cooling "
-            "masonry walls, or Thermostat Stufe 5 myth — and state the exact physically sound 30-second rule."
+            "Format 2 — Datenblatt-Irrtum: Expose the gap between optimistic manufacturer lab test conditions "
+            "(e.g. 30 °C / 80 % r.F. or ideal insulation) and real DACH winter apartment/cellar conditions, "
+            "backed by exact numbers from the dossier."
         ),
     },
     {
         "index": 3,
-        "name": "Mess-Protokoll & Richtwert-Check (德国标准走廊与实测自检)",
+        "name": "30-Sekunden-Messprotokoll & Richtwerte",
         "instruction": (
-            "Angle 3 — Mess-Protokoll & Richtwert-Check (30-Sekunden-Check): Provide crisp, bookmark-worthy "
-            "technical target corridors (Richtwerte: exact % r.F., °C room/surface temperature, Watt/m², "
-            "dB(A), or liter/day sizing boundary from the page) so DACH viewers save the Short as a "
-            "factual household reference."
+            "Format 3 — 30-Sekunden-Messprotokoll: Deliver crisp, save-worthy German engineering corridors "
+            "(exact % r.F., °C, W/m², dB(A), or L/Tag sizing threshold) plus how to check verified models "
+            "on the page's Schnell-Check."
         ),
     },
+]
+
+# 8 Distinct Visual Archetypes so consecutive Shorts NEVER share the same camera shot
+VISUAL_ARCHETYPES = [
+    (
+        "wattmeter_macro",
+        "Close-up macro shot of a digital plug-in electricity power meter (Strommessgerät) plugged into a European Type-F Schuko wall outlet, crisp backlit LCD showing fluctuating Watt numbers, warm indoor lamp bokeh, slow dolly-in, 50mm cinema lens, photorealistic documentary, no human faces, no overlaid graphic text.",
+    ),
+    (
+        "appliance_duel",
+        "Clean split-perspective documentary shot inside a bright European utility laundry room: a compact white compressor dehumidifier beside a modern heat-pump dryer drum with folded cotton towels, soft natural morning sidelight, smooth lateral camera slider pan, 35mm cinema lens, no human faces, no text.",
+    ),
+    (
+        "datasheet_caliper",
+        "Overhead editorial studio shot on an oak desk: a brushed-aluminum appliance rating plate and technical energy efficiency chart under a glass inspection loupe next to a digital pocket calculator, dramatic warm desk lamp rim light, slow crane push-in, photorealistic, no human faces, no readable words.",
+    ),
+    (
+        "hygrometer_condensation",
+        "Macro documentary shot of a sleek digital thermo-hygrometer standing on a stone windowsill next to subtle morning condensation droplets on glass, crisp focus rack from water droplets to the hygrometer sensor housing, cool winter daylight, 85mm macro lens, no human faces, no overlaid text.",
+    ),
+    (
+        "smart_thermostat_dial",
+        "Close-up tracking shot of a modern digital programmable radiator thermostat valve mounted on a European panel radiator in a cozy timber-floored apartment, subtle warm convection light, shallow depth of field, smooth slow orbit, photorealistic commercial documentary, no human faces.",
+    ),
+    (
+        "infrared_panel_room",
+        "Architectural medium-close shot of a minimalist flat white infrared heating panel on a clean plastered European living-room wall beside an indoor plant and armchair, soft golden winter afternoon sunlight streaming across parquet floor, gentle dolly push, 35mm lens, no human faces.",
+    ),
+    (
+        "cellar_drying_rack",
+        "Atmospheric documentary shot of damp winter laundry hanging neatly on a metal drying rack in a cool European basement room while a compact air dehumidifier runs quietly beside it with gentle airflow indicator light, slow tracking camera movement, crisp realistic lighting, no human faces.",
+    ),
+    (
+        "copper_pipe_insulation",
+        "Detailed engineering close-up of insulated domestic heating pipes, brass valve fittings, and an analog pressure/temperature gauge in a tidy modern German household utility room, soft key light, smooth slow vertical tilt, documentary cinematography, no human faces.",
+    ),
 ]
 
 AUTHORITY_DOMAIN_LABELS = {
     "umweltbundesamt.de": "Umweltbundesamt (UBA)",
     "verbraucherzentrale.de": "Verbraucherzentrale",
-    "destatis.de": "Statistisches Bundesamt (Destatis)",
-    "eprel.ec.europa.eu": "EU-Produktdatenbank EPREL",
+    "destatis.de": "Statistisches Bundesamt",
+    "eprel.ec.europa.eu": "EU-Datenbank EPREL",
     "bafa.de": "BAFA",
     "test.de": "Stiftung Warentest",
     "din.de": "DIN-Normung",
-    "dwd.de": "Deutscher Wetterdienst (DWD)",
-    "danfoss.com": "Danfoss-Herstellerdatenblatt",
-    "fritz.com": "AVM FRITZ!-Herstellerangaben",
-    "avm.de": "AVM-Herstellerangaben",
+    "dwd.de": "Deutscher Wetterdienst",
+    "danfoss.com": "Danfoss-Datenblatt",
     "bosch-home.com": "Bosch-Produktdatenblatt",
-    "bsh-group.com": "BSH-Technikunterlagen",
     "meaco.com": "Meaco-Prüfdatenblatt",
     "trotec.de": "Trotec-Technikdatenblatt",
-    "karcher.com": "Kärcher-Datenblatt",
 }
 
 ALLOWED_UPPER_ACRONYMS = {
@@ -194,19 +200,16 @@ ALLOWED_UPPER_ACRONYMS = {
 
 CLICKBAIT_REPLACEMENTS = [
     (re.compile(r"\bSCHOCKIEREND(?:E|ER|ES|EN)?\b", re.I), "Messbar"),
-    (re.compile(r"\bUNGLAUBLICH(?:E|ER|ES|EN)?\b", re.I), "Beachtlich"),
+    (re.compile(r"\bUNGLAUBLICH(?:E|ER|ES|EN)?\b", re.I), "Deutlich"),
     (re.compile(r"\bGEHEIMTRICK\b", re.I), "Praxis-Richtwert"),
     (re.compile(r"\bSOFORT REICH\b", re.I), "Kosten senken"),
 ]
 
 
 def normalize_german_typography(text: str) -> str:
-    """Apply authentic DACH typography (comma decimals before units, proper unit spacing, no screaming caps)."""
     raw = str(text or "").strip()
     if not raw:
         return ""
-
-    # Protect URLs and #Shorts hashtags during typographic substitutions
     protected: list[str] = []
 
     def _stash(match: re.Match) -> str:
@@ -214,20 +217,16 @@ def normalize_german_typography(text: str) -> str:
         return f"__URL_TOKEN_{len(protected) - 1}__"
 
     working = re.sub(r"https?://\S+|#[A-Za-z0-9_ÄÖÜäöüß]+", _stash, raw)
-
     for pattern, repl in CLICKBAIT_REPLACEMENTS:
         working = pattern.sub(repl, working)
 
-    # Convert decimal point to German decimal comma when followed by 1-2 digits and a unit/currency
     working = re.sub(
         r"\b(\d{1,3})\.(\d{1,2})(?=\s*(?:€|%|°C|kWh|Wh|W\b|ct\b|Rp\b|L\b|l\b|Liter|m²|qm|dB|Std|h\b|Min))",
         r"\1,\2",
         working,
     )
-    # Insert standard space between number and unit (e.g. 20°C -> 20 °C, 55% -> 55 %)
     working = re.sub(r"(\d)(°C|%|kWh\b|ct/kWh\b|Rp\./kWh\b|€)", r"\1 \2", working)
 
-    # Demote screaming ALL-CAPS German words (>3 letters) unless known technical acronym
     def _calm_caps(match: re.Match) -> str:
         word = match.group(0)
         if word in ALLOWED_UPPER_ACRONYMS or any(ch.isdigit() for ch in word):
@@ -235,7 +234,6 @@ def normalize_german_typography(text: str) -> str:
         return word.capitalize()
 
     working = re.sub(r"\b[A-ZÄÖÜ]{4,}\b", _calm_caps, working)
-
     for idx, original in enumerate(protected):
         working = working.replace(f"__URL_TOKEN_{idx}__", original)
     return working
@@ -271,94 +269,28 @@ def default_pinned_comment(target_url: str, has_calculator: bool = True) -> str:
             "Unabhängige Rechner & Prüfprotokolle für den Haushalt: https://getecoback.com"
         )
     return (
-        "📐 Alle Richtwerte, Prüfbedingungen & die vollständige Checkliste "
+        "📐 Alle Richtwerte, Prüfbedingungen & geprüften Geräte-Vergleiche "
         "zum Nachlesen findest du direkt im Fachratgeber:\n"
         f"👉 {target_url}\n\n"
         "Mehr unabhängige Rechner & Haushalts-Checks: https://getecoback.com"
     )
 
 
-def send_telegram(message: str) -> None:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        print("Telegram credentials not configured; skipping notification.")
-        return
-    try:
-        resp = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": message, "disable_web_page_preview": False},
-            timeout=20,
-        )
-        resp.raise_for_status()
-        print("Telegram notification sent.")
-    except Exception as exc:
-        print(f"Telegram notification failed (non-fatal): {exc}")
-
-
 def load_history() -> dict:
-    """Load published_history.json with full backward compatibility for list or dict schemas."""
     if not HISTORY_PATH.exists():
         return {"published_urls": [], "records": []}
     try:
         raw = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
-    except Exception as exc:
-        print(f"Warning: failed to parse {HISTORY_PATH} ({exc}); starting fresh.")
+    except Exception:
         return {"published_urls": [], "records": []}
 
-    records: list[dict] = []
-    published_urls: list[str] = []
-
-    if isinstance(raw, list):
-        for idx, item in enumerate(raw):
-            if isinstance(item, dict):
-                g_url = normalize_url(item.get("guide_url") or item.get("url") or "")
-                yt_url = str(item.get("youtube_url") or "").strip()
-                vid = str(item.get("video_id") or extract_video_id(yt_url)).strip()
-                rec = {
-                    "video_id": vid,
-                    "youtube_url": yt_url or (f"https://www.youtube.com/shorts/{vid}" if vid else ""),
-                    "guide_url": g_url,
-                    "title": str(item.get("title") or "").strip(),
-                    "angle_index": int(item.get("angle_index", 0) or 0),
-                    "comment_id": item.get("comment_id"),
-                    "published_at": str(item.get("published_at") or ""),
-                }
-                records.append(rec)
-                if g_url:
-                    published_urls.append(g_url)
-            elif isinstance(item, str) and item.strip():
-                published_urls.append(normalize_url(item))
-    elif isinstance(raw, dict):
-        raw_urls = raw.get("published_urls", [])
-        raw_records = raw.get("records", [])
-        if isinstance(raw_urls, list):
-            for u in raw_urls:
-                if isinstance(u, str) and u.strip():
-                    published_urls.append(normalize_url(u))
-        if isinstance(raw_records, list):
-            for item in raw_records:
-                if not isinstance(item, dict):
-                    continue
-                g_url = normalize_url(item.get("guide_url") or item.get("url") or "")
-                yt_url = str(item.get("youtube_url") or "").strip()
-                vid = str(item.get("video_id") or extract_video_id(yt_url)).strip()
-                rec = {
-                    "video_id": vid,
-                    "youtube_url": yt_url or (f"https://www.youtube.com/shorts/{vid}" if vid else ""),
-                    "guide_url": g_url,
-                    "title": str(item.get("title") or "").strip(),
-                    "angle_index": int(item.get("angle_index", 0) or 0),
-                    "comment_id": item.get("comment_id"),
-                    "published_at": str(item.get("published_at") or ""),
-                }
-                records.append(rec)
-
-        # Ensure any record URL not yet reflected in published_urls is preserved in order
-        if not published_urls and records:
-            published_urls = [r["guide_url"] for r in records if r.get("guide_url")]
-
-    return {"published_urls": published_urls, "records": records}
+    if isinstance(raw, dict):
+        pub_urls = [normalize_url(u) for u in (raw.get("published_urls") or []) if isinstance(u, str) and u.strip()]
+        records = [r for r in (raw.get("records") or []) if isinstance(r, dict)]
+        if not pub_urls and records:
+            pub_urls = [normalize_url(r.get("guide_url") or "") for r in records if r.get("guide_url")]
+        return {"published_urls": pub_urls, "records": records}
+    return {"published_urls": [], "records": []}
 
 
 def save_history(history: dict) -> None:
@@ -382,28 +314,20 @@ def is_valid_landing_url(url: str, html_content: str | None = None) -> bool:
         return False
     rel_path = urlparse(norm).path.lstrip("/")
     if not rel_path:
-        return False  # Exclude root homepage index.html from daily product/guide rotation
-
+        return False
     parts = [p for p in rel_path.split("/") if p]
     if not parts:
         return False
-
     first_seg = parts[0].lower()
     if first_seg in FOREIGN_OR_INTERNAL_DIRS:
         return False
-
     stem = Path(parts[-1]).stem.lower()
-    if stem in EXCLUDED_SLUGS:
-        return False
-    if any(seg.lower() in EXCLUDED_SLUGS for seg in parts[:-1]):
+    if stem in EXCLUDED_SLUGS or any(seg.lower() in EXCLUDED_SLUGS for seg in parts[:-1]):
         return False
     if ARCHIVED_PATH_RE.search(rel_path):
         return False
-
-    # Accept German guides, calculators, tools, categories, or root functional HTML pages
-    allowed_shape = (
-        first_seg in {"guide", "rechner", "tools", "kategorie"}
-        or (len(parts) == 1 and parts[0].endswith(".html"))
+    allowed_shape = first_seg in {"guide", "rechner", "tools", "kategorie"} or (
+        len(parts) == 1 and parts[0].endswith(".html")
     )
     if not allowed_shape:
         return False
@@ -411,48 +335,63 @@ def is_valid_landing_url(url: str, html_content: str | None = None) -> bool:
     if html_content is not None:
         if re.search(r'http-equiv=["\']refresh["\']', html_content, re.I):
             return False
-        if re.search(
-            r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex',
-            html_content,
-            re.I,
-        ):
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html_content, re.I):
             return False
         if "<h1" not in html_content.lower():
             return False
         lang_match = re.search(r'<html\b[^>]*\blang=["\']([^"\']+)["\']', html_content, re.I)
         if lang_match and not lang_match.group(1).lower().startswith("de"):
             return False
-
     return True
 
 
-def _seasonal_sort_key(url: str, month: int | None = None) -> tuple[int, int, str]:
+def _commercial_tier_score(url: str, html_text: str = "", month: int | None = None) -> tuple[int, int, str]:
+    """Rank high-converting money pages (Amazon.de /dp/ASIN Schnell-Checks + live calculators) FIRST."""
     now_month = month if month is not None else datetime.now(timezone.utc).month
-    is_winter_season = now_month in {10, 11, 12, 1, 2, 3}
-    if is_winter_season:
-        summer_only = bool(re.search(r"btu|klima|hitze|kuehl|kühl|sommer", url, re.I))
-        is_seasonal_hit = 0 if (WINTER_PRIORITY_RE.search(url) and not summer_only) else (2 if summer_only else 1)
+    is_winter = now_month in {10, 11, 12, 1, 2, 3}
+    summer_only = bool(re.search(r"btu|klima|hitze|kuehl|kühl|sommer", url, re.I))
+
+    has_dp = bool(re.search(r'amazon\.de/(?:[^"\'>]+/)?dp/[A-Z0-9]{10}', html_text, re.I))
+    has_schnellcheck = "schnellcheck" in html_text.lower()
+    has_calc = bool(
+        re.search(r'type=["\'](?:number|range)["\']|inputmode=["\'](?:decimal|numeric)["\']', html_text, re.I)
+    )
+
+    points = 0
+    if has_dp or has_schnellcheck:
+        points += 5
+    if has_calc:
+        points += 4
+    if is_winter:
+        if WINTER_HIGH_INTENT_RE.search(url) and not summer_only:
+            points += 5
+        elif WINTER_PRIORITY_RE.search(url) and not summer_only:
+            points += 2
+        elif summer_only:
+            points -= 6
     else:
-        is_seasonal_hit = 0 if SUMMER_PRIORITY_RE.search(url) else 1
-    is_guide_or_calc = 0 if ("/guide/" in url or "rechner" in url or "werkstatt" in url) else 1
-    return (is_seasonal_hit, is_guide_or_calc, url)
+        if SUMMER_PRIORITY_RE.search(url):
+            points += 4
+
+    # Higher points sort first (negated), then calculator/guide preference
+    return (-points, 0 if has_dp else 1, url)
 
 
 def discover_landing_urls() -> list[str]:
-    discovered: list[str] = []
+    scored: list[tuple[tuple[int, int, str], str]] = []
     site_root = _resolve_local_site_root()
 
     if site_root is not None:
-        sitemap_Urls: set[str] = set()
+        sitemap_urls: set[str] = set()
         local_sitemap = site_root / "sitemap.xml"
         if local_sitemap.is_file():
             try:
                 root = ET.fromstring(local_sitemap.read_text(encoding="utf-8", errors="ignore"))
                 for elem in root.iter():
                     if elem.tag.endswith("loc") and elem.text:
-                        sitemap_Urls.add(normalize_url(elem.text.strip()))
-            except Exception as exc:
-                print(f"Local sitemap parse warning: {exc}")
+                        sitemap_urls.add(normalize_url(elem.text.strip()))
+            except Exception:
+                pass
 
         for html_file in sorted(site_root.rglob("*.html")):
             rel = html_file.relative_to(site_root).as_posix()
@@ -463,133 +402,106 @@ def discover_landing_urls() -> list[str]:
                 continue
             if not is_valid_landing_url(url, html_text):
                 continue
-            # If local sitemap.xml exists, cross-check that the page is published in sitemap
-            if sitemap_Urls and url not in sitemap_Urls:
+            if sitemap_urls and url not in sitemap_urls:
                 continue
-            discovered.append(url)
-    else:
-        print("Local sites/getecoback directory not found; falling back to live sitemap & homepage...")
-        try:
-            resp = requests.get(f"{BASE_URL}/sitemap.xml", headers=HTTP_HEADERS, timeout=20)
-            if resp.ok:
-                root = ET.fromstring(resp.text)
-                for elem in root.iter():
-                    if elem.tag.endswith("loc") and elem.text:
-                        loc = normalize_url(elem.text.strip())
-                        if is_valid_landing_url(loc):
-                            discovered.append(loc)
-        except Exception as exc:
-            print(f"Live sitemap fetch warning: {exc}")
+            scored.append((_commercial_tier_score(url, html_text), url))
 
-        if not discovered:
-            try:
-                resp = requests.get(BASE_URL, headers=HTTP_HEADERS, timeout=20)
-                if resp.ok:
-                    soup = BeautifulSoup(resp.text, "html.parser")
-                    for a in soup.find_all("a", href=True):
-                        href = a["href"].strip()
-                        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
-                            continue
-                        full = href if href.startswith("http") else f"{BASE_URL}/{href.lstrip('/')}"
-                        norm = normalize_url(full)
-                        if is_valid_landing_url(norm):
-                            discovered.append(norm)
-            except Exception as exc:
-                print(f"Live homepage crawl warning: {exc}")
-
-    unique = list(dict.fromkeys(discovered))
-    unique.sort(key=_seasonal_sort_key)
-
-    if PRIORITY_URL in unique:
-        unique.remove(PRIORITY_URL)
-        unique.insert(0, PRIORITY_URL)
-    elif not unique:
-        return [BASE_URL]
-
-    return unique
+    scored.sort(key=lambda item: item[0])
+    unique = list(dict.fromkeys(u for _, u in scored))
+    return unique or [f"{BASE_URL}/waeschetrockner-oder-luftentfeuchter.html"]
 
 
-def _chronological_published_urls(history: dict) -> list[str]:
-    records = history.get("records", []) if isinstance(history, dict) else []
-    pub_urls = history.get("published_urls", []) if isinstance(history, dict) else []
-
-    rec_urls = [
-        normalize_url(r.get("guide_url") or r.get("url") or "")
-        for r in records
-        if isinstance(r, dict) and (r.get("guide_url") or r.get("url"))
-    ]
-    if not pub_urls:
-        return rec_urls
-    if not rec_urls:
-        return [normalize_url(u) for u in pub_urls if u]
-
-    # Merge any legacy published_urls that predate detailed records, followed by chronological records
-    rec_set = set(rec_urls)
-    prefix = [normalize_url(u) for u in pub_urls if u and normalize_url(u) not in rec_set]
-    return prefix + rec_urls if len(rec_urls) >= len(pub_urls) else [normalize_url(u) for u in pub_urls if u]
-
-
-def pick_next_target(history: dict, candidates: list[str] | None = None) -> tuple[str, int, int, list[str]]:
-    """Return (target_url, pub_count, angle_index, previous_titles)."""
+def pick_next_production_plan(history: dict, candidates: list[str] | None = None) -> dict:
+    """Select next high-intent URL while strictly rotating Format Angle, Voice, Visual Archetype & Musical Score."""
     all_candidates = candidates if candidates is not None else discover_landing_urls()
-    if not all_candidates:
-        return BASE_URL, 0, 0, []
+    records = [r for r in (history.get("records") or []) if isinstance(r, dict)]
+    pub_urls = [normalize_url(r.get("guide_url") or "") for r in records if r.get("guide_url")]
+    if not pub_urls:
+        pub_urls = [normalize_url(u) for u in (history.get("published_urls") or []) if u]
 
-    events = _chronological_published_urls(history)
     pub_counts: dict[str, int] = {}
     last_pos: dict[str, int] = {}
-    for pos, u in enumerate(events):
+    for pos, u in enumerate(pub_urls):
         pub_counts[u] = pub_counts.get(u, 0) + 1
         last_pos[u] = pos
 
-    recent_6 = set(events[-6:]) if events else set()
-    if len(all_candidates) >= 7:
-        eligible = [u for u in all_candidates if u not in recent_6]
-        if not eligible:
-            eligible = list(all_candidates)
-    else:
+    recent_12 = set(pub_urls[-12:]) if pub_urls else set()
+    eligible = [u for u in all_candidates if u not in recent_12] if len(all_candidates) > 12 else list(all_candidates)
+    if not eligible:
         eligible = list(all_candidates)
 
-    cand_order = {u: idx for idx, u in enumerate(all_candidates)}
+    cand_rank = {u: idx for idx, u in enumerate(all_candidates)}
     eligible.sort(
         key=lambda u: (
-            pub_counts.get(u, 0),      # 1. Minimum published count (finish Round 1 before Round 2)
-            last_pos.get(u, -1),       # 2. Longest time since last publish (-1 = never published)
-            cand_order.get(u, 99999),  # 3. Seasonal German intent priority
+            pub_counts.get(u, 0),
+            cand_rank.get(u, 99999),
+            last_pos.get(u, -1),
         )
     )
+    chosen_url = eligible[0]
 
-    chosen = eligible[0]
-    count = pub_counts.get(chosen, 0)
-    angle_index = count % 4
+    # Global rotation guarantees consecutive Shorts NEVER lock onto Angle 0!
+    seq = len(records)
+    last_angle = records[-1].get("angle_index") if records else None
+    angle_index = (seq + 1) % len(ANGLES)
+    if last_angle is not None and angle_index == int(last_angle):
+        angle_index = (angle_index + 1) % len(ANGLES)
 
-    records = history.get("records", []) if isinstance(history, dict) else []
-    previous_titles = [
-        str(r.get("title")).strip()
-        for r in records
-        if isinstance(r, dict)
-        and normalize_url(r.get("guide_url") or r.get("url") or "") == chosen
-        and str(r.get("title") or "").strip()
-    ]
-    return chosen, count, angle_index, previous_titles
+    # Rotate neural German voice so consecutive Shorts never share the exact same narrator
+    last_voice = records[-1].get("voice") if records else None
+    voice_index = seq % len(VOICE_POOL)
+    if last_voice and VOICE_POOL[voice_index] == last_voice:
+        voice_index = (voice_index + 1) % len(VOICE_POOL)
+
+    # Rotate visual archetype so consecutive Shorts never share the same Veo opening shot
+    used_recent_archetypes = {r.get("visual_archetype") for r in records[-3:] if r.get("visual_archetype")}
+    arch_index = seq % len(VISUAL_ARCHETYPES)
+    for offset in range(len(VISUAL_ARCHETYPES)):
+        cand_idx = (arch_index + offset) % len(VISUAL_ARCHETYPES)
+        if VISUAL_ARCHETYPES[cand_idx][0] not in used_recent_archetypes:
+            arch_index = cand_idx
+            break
+
+    recent_titles = [str(r.get("title") or "").strip() for r in records[-8:] if r.get("title")]
+
+    return {
+        "target_url": chosen_url,
+        "pub_count": pub_counts.get(chosen_url, 0),
+        "angle_index": angle_index,
+        "voice_index": voice_index,
+        "score_index": seq % 4,
+        "visual_archetype_id": VISUAL_ARCHETYPES[arch_index][0],
+        "visual_archetype_prompt": VISUAL_ARCHETYPES[arch_index][1],
+        "recent_titles": recent_titles,
+    }
+
+
+def _find_local_html_for_url(url: str) -> Path | None:
+    site_root = _resolve_local_site_root()
+    rel_path = urlparse(normalize_url(url)).path.lstrip("/") or "index.html"
+    if rel_path.endswith("/"):
+        rel_path += "index.html"
+    candidates: list[Path] = []
+    if site_root is not None:
+        candidates.extend([site_root / rel_path, site_root / f"{rel_path}.html", site_root / rel_path / "index.html"])
+    for c in candidates:
+        if c.is_file():
+            return c
+    return None
 
 
 def extract_page_dossier(html: str) -> dict:
-    """Extract structured technical evidence (tables, dl specs, JSON-LD FAQs, cited DACH authorities, calculator presence)."""
     soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else "EcoBack Fachratgeber"
-    meta_desc = ""
     meta_tag = soup.find("meta", attrs={"name": re.compile(r"^description$", re.I)})
-    if meta_tag and meta_tag.get("content"):
-        meta_desc = str(meta_tag["content"]).strip()
+    meta_desc = str(meta_tag["content"]).strip() if (meta_tag and meta_tag.get("content")) else ""
 
-    # 1. Detect interactive calculator inputs on the page
     has_calculator = bool(
         soup.find("input", attrs={"type": re.compile(r"^(?:number|range)$", re.I)})
         or soup.find("input", attrs={"inputmode": re.compile(r"decimal|numeric", re.I)})
     )
+    has_schnellcheck = bool(soup.select(".schnellcheck, .schnellcheck-card"))
 
-    # 2. Extract JSON-LD FAQPage Q&A pairs before stripping <script> tags
     faqs: list[str] = []
     for script_tag in soup.find_all("script", attrs={"type": "application/ld+json"}):
         raw_ld = (script_tag.string or script_tag.get_text() or "").strip()
@@ -597,304 +509,214 @@ def extract_page_dossier(html: str) -> dict:
             continue
         try:
             parsed_ld = json.loads(raw_ld)
-            nodes = (
-                parsed_ld
-                if isinstance(parsed_ld, list)
-                else (parsed_ld.get("@graph", [parsed_ld]) if isinstance(parsed_ld, dict) else [])
-            )
+            nodes = parsed_ld if isinstance(parsed_ld, list) else (parsed_ld.get("@graph", [parsed_ld]) if isinstance(parsed_ld, dict) else [])
             for node in nodes:
                 if isinstance(node, dict) and node.get("@type") == "FAQPage":
                     for ent in node.get("mainEntity", [])[:4]:
                         q = re.sub(r"\s+", " ", str(ent.get("name") or "")).strip()
-                        ans_obj = ent.get("acceptedAnswer") or {}
-                        a = re.sub(r"<[^>]+>", " ", str(ans_obj.get("text") or ""))
+                        a = re.sub(r"<[^>]+>", " ", str((ent.get("acceptedAnswer") or {}).get("text") or ""))
                         a = re.sub(r"\s+", " ", a).strip()
                         if q and a:
                             faqs.append(f"F: {q} -> A: {a[:220]}")
         except Exception:
             continue
 
-    # 3. Extract cited European / German institutional & manufacturer datasheet authorities
     cited_authorities: list[str] = []
     for link in soup.find_all("a", href=True):
         href = str(link["href"]).strip().lower()
-        if not href.startswith("https://"):
-            continue
-        host = urlparse(href).hostname or ""
-        for dom_suffix, label in AUTHORITY_DOMAIN_LABELS.items():
-            if host == dom_suffix or host.endswith("." + dom_suffix):
-                if label not in cited_authorities:
+        if href.startswith("https://"):
+            host = urlparse(href).hostname or ""
+            for dom_suffix, label in AUTHORITY_DOMAIN_LABELS.items():
+                if (host == dom_suffix or host.endswith("." + dom_suffix)) and label not in cited_authorities:
                     cited_authorities.append(label)
 
     for tag in soup(["script", "style", "nav", "footer", "header", "noscript", "svg"]):
         tag.decompose()
-
     container = soup.find("main") or soup.find("article") or soup.body or soup
 
-    # 4. Extract structured comparison tables & <dl> measurement condition pairs
     structured_specs: list[str] = []
+    for card in container.select(".schnellcheck-card")[:4]:
+        txt = re.sub(r"\s+", " ", card.get_text(" ", strip=True))
+        txt = re.sub(r"Bei Amazon\.de prüfen.*", "", txt, flags=re.I).strip()
+        if txt:
+            structured_specs.append(f"Schnell-Check Modell: {txt[:190]}")
+
     for table in container.find_all("table")[:3]:
-        headers = [re.sub(r"\s+", " ", th.get_text(" ", strip=True)) for th in table.find_all("th")[:5]]
         for tr in table.find_all("tr")[:5]:
             cells = [re.sub(r"\s+", " ", c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"])[:5]]
             cells = [c for c in cells if c and "amazon" not in c.lower()]
-            if len(cells) >= 2 and cells != headers:
+            if len(cells) >= 2:
                 structured_specs.append(" | ".join(cells)[:180])
-                if len(structured_specs) >= 10:
+                if len(structured_specs) >= 12:
                     break
-        if len(structured_specs) >= 10:
-            break
 
-    for dl in container.find_all("dl")[:4]:
-        dts = dl.find_all("dt")
-        dds = dl.find_all("dd")
-        for dt_el, dd_el in zip(dts, dds):
-            k = re.sub(r"\s+", " ", dt_el.get_text(" ", strip=True))
-            v = re.sub(r"\s+", " ", dd_el.get_text(" ", strip=True))
-            if k and v and len(structured_specs) < 14:
-                structured_specs.append(f"{k}: {v[:140]}")
-
-    paragraphs = [
-        re.sub(r"\s+", " ", p.get_text(" ", strip=True))
-        for p in container.find_all(["h1", "h2", "h3", "p", "li"])
-    ]
-    core_text = " ".join(p for p in paragraphs if len(p) >= 15)
-    if not core_text:
-        core_text = re.sub(r"\s+", " ", container.get_text(" ", strip=True))
+    paragraphs = [re.sub(r"\s+", " ", p.get_text(" ", strip=True)) for p in container.find_all(["h1", "h2", "h3", "p", "li"])]
+    core_text = " ".join(p for p in paragraphs if len(p) >= 15)[:3600]
 
     return {
         "title": title,
         "meta_desc": meta_desc,
         "has_calculator": has_calculator,
+        "has_schnellcheck": has_schnellcheck,
         "cited_authorities": cited_authorities[:6],
         "structured_specs": structured_specs[:12],
         "faqs": faqs[:4],
-        "core_text": core_text[:3200],
+        "core_text": core_text,
     }
 
 
-def _parse_html_summary(html: str) -> tuple[str, str, str]:
-    d = extract_page_dossier(html)
-    return d["title"], d["meta_desc"], d["core_text"]
-
-
-def _find_local_html_for_url(url: str) -> Path | None:
-    site_root = _resolve_local_site_root()
-    rel_path = urlparse(normalize_url(url)).path.lstrip("/")
-    if not rel_path:
-        rel_path = "index.html"
-    elif rel_path.endswith("/"):
-        rel_path = f"{rel_path}index.html"
-
-    candidates: list[Path] = []
-    if site_root is not None:
-        candidates.append(site_root / rel_path)
-        if not rel_path.endswith(".html"):
-            candidates.append(site_root / f"{rel_path}.html")
-            candidates.append(site_root / rel_path / "index.html")
-
-    for extra_dir in ECOBACK_SITE_DIRS:
-        candidates.append(extra_dir / rel_path)
-
-    for candidate in candidates:
-        if candidate.is_file():
-            return candidate
-    return None
-
-
 def fetch_page_dossier(url: str) -> dict:
-    """Read local sites/getecoback HTML first into a structured engineering dossier; fall back to live HTTP."""
     local_file = _find_local_html_for_url(url)
     if local_file is not None:
-        try:
-            html_text = local_file.read_text(encoding="utf-8", errors="ignore")
-            print(f"Loaded local HTML from repository: {local_file.relative_to(REPO_ROOT)}")
-            return extract_page_dossier(html_text)
-        except Exception as exc:
-            print(f"Local HTML read warning for {local_file}: {exc}")
-
-    try:
-        resp = requests.get(url, headers=HTTP_HEADERS, timeout=25)
-        resp.raise_for_status()
-        print(f"Fetched live HTML for {url}")
-        return extract_page_dossier(resp.text)
-    except Exception as exc:
-        print(f"Live HTTP fetch failed for {url} ({exc}); using URL topic fallback...")
-        path_part = urlparse(url).path.lstrip("/")
-        slug_topic = Path(path_part).stem.replace("-", " ").strip() or "Energie sparen im Haushalt"
-        has_calc = "rechner" in path_part.lower() or "werkstatt" in path_part.lower()
-        return {
-            "title": f"EcoBack Fachratgeber: {slug_topic}",
-            "meta_desc": f"Sachlicher Praxis-Ratgeber zu {slug_topic} für Haushalte in Deutschland, Österreich und der Schweiz.",
-            "has_calculator": has_calc,
-            "cited_authorities": [],
-            "structured_specs": [],
-            "faqs": [],
-            "core_text": (
-                f"Sachlicher deutscher Fachratgeber zum Thema '{slug_topic}' auf getecoback.com ({url}). "
-                "Erklärt bauphysikalische Zusammenhänge, realistische Messwerte und nachvollziehbare "
-                "kWh-Rechnungen für Wohnungen im DACH-Raum."
-            ),
-        }
-
-
-def fetch_page_summary(url: str) -> tuple[str, str, str]:
-    d = fetch_page_dossier(url)
-    return d["title"], d["meta_desc"], d["core_text"]
+        return extract_page_dossier(local_file.read_text(encoding="utf-8", errors="ignore"))
+    resp = requests.get(url, headers=HTTP_HEADERS, timeout=25)
+    resp.raise_for_status()
+    return extract_page_dossier(resp.text)
 
 
 def generate_script_and_metadata(
-    target_url: str,
-    page_title: str,
-    meta_desc: str,
-    page_text: str,
-    angle_index: int = 0,
-    previous_titles: list[str] | None = None,
-    dossier: dict | None = None,
+    plan: dict,
+    dossier: dict,
+    qa_retry_feedback: str = "",
 ) -> dict:
-    angle = ANGLES[angle_index % len(ANGLES)]
-    has_calculator = bool(dossier.get("has_calculator")) if isinstance(dossier, dict) else ("rechner" in target_url)
-    authorities = (dossier.get("cited_authorities") or []) if isinstance(dossier, dict) else []
-    specs = (dossier.get("structured_specs") or []) if isinstance(dossier, dict) else []
-    faqs = (dossier.get("faqs") or []) if isinstance(dossier, dict) else []
+    target_url = plan["target_url"]
+    angle = ANGLES[plan["angle_index"] % len(ANGLES)]
+    recent_titles = plan.get("recent_titles") or []
+    visual_seed = plan["visual_archetype_prompt"]
 
-    evidence_sections: list[str] = []
-    if authorities:
-        evidence_sections.append("VERIFIED AUTHORITIES CITED ON THIS PAGE:\n  - " + ", ".join(authorities))
-    if specs:
-        evidence_sections.append("VERIFIED TECHNICAL TABLES & SPECS ON THIS PAGE:\n  - " + "\n  - ".join(specs))
-    if faqs:
-        evidence_sections.append("VERIFIED USER FAQs ON THIS PAGE:\n  - " + "\n  - ".join(faqs))
-    evidence_block = ("\n" + "\n\n".join(evidence_sections) + "\n") if evidence_sections else ""
+    evidence_lines: list[str] = []
+    if dossier.get("cited_authorities"):
+        evidence_lines.append("CITED AUTHORITIES: " + ", ".join(dossier["cited_authorities"]))
+    if dossier.get("structured_specs"):
+        evidence_lines.append("PAGE SPECS & SCHNELL-CHECK DATA:\n  - " + "\n  - ".join(dossier["structured_specs"]))
+    if dossier.get("faqs"):
+        evidence_lines.append("PAGE FAQs:\n  - " + "\n  - ".join(dossier["faqs"]))
 
-    history_block = ""
-    if previous_titles:
-        joined = "\n".join(f"  - {t}" for t in previous_titles)
-        history_block = f"""
-IMPORTANT ANTI-DUPLICATION REQUIREMENT:
-This landing page was covered in earlier videos with these titles:
-{joined}
-Your new title, opening 2-second hook, spoken German lines, and visual camera shots MUST be 100% distinct from all previous versions above!
-"""
+    anti_dup_block = ""
+    if recent_titles:
+        anti_dup_block = (
+            "RECENTLY PUBLISHED TITLES ON THIS CHANNEL (YOUR NEW TITLE & OPENING HOOK MUST BE COMPLETELY DISTINCT):\n"
+            + "\n".join(f"  - {t}" for t in recent_titles)
+        )
 
-    cta_surface_desc = (
-        "den kostenlosen Online-Rechner (eigene Werte/Tarife in ct/kWh bzw. Rp./kWh eingeben)"
-        if has_calculator
-        else "die vollständige Prüf-Checkliste und alle Datenblatt-Vergleiche im Fachratgeber"
-    )
+    retry_block = f"\nPREVIOUS QA CRITIC REJECTION TO FIX IMMEDIATELY:\n{qa_retry_feedback}\n" if qa_retry_feedback else ""
 
     prompt = f"""
-You are a senior German building-physics & household-energy science editor ("Wissenschafts- & Verbraucherschutz-Redaktion" in the tradition of ARD/ZDF Quarks, Marktcheck, Verbraucherzentrale, and Energiesparkommissar) producing high-trust YouTube Shorts for viewers across the DACH region (Germany, Austria, Switzerland) on getecoback.com.
+You are the executive producer of a high-retention 32-second German science & consumer-protection YouTube Shorts series (ARD Quarks / Marktcheck standard) for getecoback.com.
 
-SOURCE LANDING PAGE DOSSIER (GROUND ALL FACTS HERE — ZERO HALLUCINATION):
-URL: {target_url}
-Title: {page_title}
-Meta Description: {meta_desc}
-Interactive Calculator Present: {"Yes" if has_calculator else "No (Editorial Check & Datasheet Guide)"}
-{evidence_block}
-Core Editorial Text: {page_text}
+SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
+- URL: {target_url}
+- Title: {dossier['title']}
+- Meta: {dossier['meta_desc']}
+- Live Interactive Calculator on Page: {"Yes" if dossier.get("has_calculator") else "No"}
+- Verified Schnell-Check Device Comparison on Page: {"Yes" if dossier.get("has_schnellcheck") else "No"}
+{chr(10).join(evidence_lines)}
+- Core Text: {dossier['core_text']}
 
-MANDATORY EDITORIAL ANGLE FOR THIS SHORT:
+MANDATORY SHOW FORMAT FOR THIS EPISODE:
 {angle['instruction']}
-{history_block}
-STRICT DACH QUALITY & CREDIBILITY RULES (CRITICAL FOR EUROPEAN GERMAN-SPEAKING AUDIENCES):
-1. SACHLICHKEIT STATT CLICKBAIT: DACH viewers hate American tabloid hype! NEVER use screaming caps or clickbait words ("SCHOCKIEREND", "UNGLAUBLICH", "GEHEIMTRICK", "NIEMAND WEISS DAS"). Win retention with sharp technical precision, surprising physical cause-and-effect, and concrete numbers.
-2. HARD ENGINEERING SUBSTANCE: Include at least ONE exact physical figure or transparent calculation from the page dossier above (e.g. % r.F., °C Taupunkt/Prüfpunkt, Watt, kWh, L/Tag at 10 °C vs. 30 °C, ct/kWh). NEVER invent fake Euro savings guarantees or unverified product prices.
-3. IDIOMATIC HOCHDEUTSCH & GERMAN TYPOGRAPHY: Write crisp, natural Standard High German (understandable in DE, AT, CH; respectful "Du"-Ansprache). Use authentic technical terms (Stoßlüften, Kipplüften, Wärmebrücke, Taupunkt, Grundlast, Arbeitspreis, Thermostatventil, Typenschild) and German decimal commas ("12,6 °C", "0,35 €", "3,4 L/Tag", never English decimal dots). Avoid clumsy Anglicisms.
-4. 4-BEAT 8-SECOND SCRIPT ARCHITECTURE ("subtitles" array of EXACTLY 4 sentences, 5–8 words each, ~42–55 characters max per sentence so a calm narrator speaks all 4 cleanly in 8.0 seconds):
-   - Beat 1 (0–2s, Präziser Aufhänger): Sharp technical question, counter-intuitive contrast, or concrete measurement hook.
-   - Beat 2 (2–4s, Ursache / Prüfbedingung): The physical reason (Bauphysik) or spec-sheet boundary.
-   - Beat 3 (4–6s, Konkreter Zahlenbeleg): Exact figure, threshold, or kWh/Euro math from the dossier.
-   - Beat 4 (6–8s, Sachliche Praxis-Regel): Clear 30-second action rule / pointer to {cta_surface_desc}.
 
-Return ONLY a valid JSON object (no markdown fences) with these exact keys:
-- "title": Sachlicher, neugierig machender deutscher Fachtitel passend zum Winkel, inkl. "#Shorts" am Ende (max 92 Zeichen, deutsches Dezimalkomma falls Zahl enthalten).
-- "description": Strukturierte, fachlich fundierte deutsche Beschreibung (1. Kernaussage & physikalischer Hintergrund, 2. Konkretes Zahlen-/Messbeispiel mit transparenter Annahme, 3. Hinweis auf {cta_surface_desc}: {target_url} sowie {BASE_URL}). Relevant für Haushalte in Deutschland, Österreich & der Schweiz.
-- "tags": Array of 8-12 precise German DACH tags (e.g. "Bauphysik", "Energiesparen", "Stromverbrauch", "Schimmelprävention", "Heizkosten", "Verbraucherschutz", "Altbau", "Haushaltstipps", "Shorts").
-- "subtitles": Array of EXACTLY 4 crisp spoken German sentences following the 4-Beat architecture above (each 5-8 words, German comma decimals, zero clickbait).
-- "veo_prompt": Detailed English cinematography & audio prompt for an 8-second photorealistic 9:16 vertical documentary clip set inside an authentic Central European / German apartment (specify authentic DACH details: European white tilt-and-turn Drehkippfenster with triple glazing & rubber seal, white ribbed panel radiator Flachheizkörper with numbered Thermostatkopf 1-5, plastered masonry wall or oak parquet, Type-F Schuko socket or digital thermo-hygrometer — NO US sash windows, NO US NEMA outlets, NO human faces), natural Central European daylight, 50mm macro lens shallow depth of field, paired with a calm, authoritative, accent-free Standard High German (Hochdeutsch) public-broadcaster male science narrator speaking the exact 4 German subtitle sentences verbatim at a measured documentary pace within 8 seconds.
-- "pinned_comment": 1-2 sachliche, hilfreiche Sätze im Ingenieurs-/Fachredaktions-Ton (ohne Werbe-Floskeln), die einen konkreten Prüfpunkt nennen und direkt auf {cta_surface_desc} verweisen — MUSS exakt die vollständige URL {target_url} enthalten.
+{anti_dup_block}
+{retry_block}
+
+32-SECOND 6-BEAT SPOKEN GERMAN SCRIPT ARCHITECTURE (CRITICAL FOR WATCH TIME & RETENTION):
+Write EXACTLY 6 crisp spoken High German sentences ("beats"), each 10–15 words (max 105 characters per beat, ~68–88 words total so the neural narrator speaks for ~30–36 seconds). Write numbers and units with digits (e.g. "250 W", "0,70 €", "35 ct/kWh", "18 %") so on-screen captions highlight them in gold:
+- Beat 1 (Scene 1 Hook, ~0–5s): Immediate counter-intuitive contrast question or concrete Euro/Watt shock in the first 3 words.
+- Beat 2 (Scene 2 Problem/Trap, ~5–10s): Explain the typical household misconception or brochure lab test trap.
+- Beat 3 (Scene 2 Verified Math, ~10–15s): Give the exact physical comparison or Euro/kWh calculation with German decimal commas.
+- Beat 4 (Scene 3 Live Tool Demo A, ~15–21s): Narrate what viewers see right now in the live getecoback.com calculator / parameter check on screen.
+- Beat 5 (Scene 3 Live Tool Demo B, ~21–27s): Point out the side-by-side device comparison / sizing threshold shown on the page.
+- Beat 6 (Scene 4 30s Rule & CTA, ~27–33s): State one crisp 30-second household rule and invite viewers to test their own room & tariff at getecoback punkt com.
+
+Return ONLY valid JSON with these exact keys:
+- "title": Distinct German YouTube Short title matching the format, ending with "#Shorts" (max 90 chars, German comma decimals).
+- "hook_headline": Short punchy 5–9 word top banner headline for Scene 1 (e.g. "250 W vs. 2.000 W: Wer frisst im Winter mehr Strom?").
+- "card_heading": Title for Scene 2 Split Infographic (max 52 chars).
+- "card_left_label": Uppercase badge for Top Red/Rose Trap Box (max 28 chars, e.g. "HERSTELLER-LABOR (30 °C)").
+- "card_left_value": Big bold number/metric for Trap Box (max 26 chars, e.g. "20,0 L/Tag Prospektwert").
+- "card_left_sub": 1-sentence explanation for Trap Box (max 95 chars).
+- "card_right_label": Uppercase badge for Bottom Emerald Verified Box (max 30 chars, e.g. "REALER KELLER / WOHNUNG").
+- "card_right_value": Big bold verified number/Euro math (max 26 chars, e.g. "0,70 € je Trocknung (2 kWh)").
+- "card_right_sub": 1-sentence transparent math assumption (max 95 chars).
+- "authority_note": Short source line (e.g. "Basis: Verbraucherzentrale & Herstellerdaten · getecoback.com").
+- "ui_demo_heading": 5–9 word header above the Scene 3 live browser recording.
+- "takeaway_headline": 4–8 word title for Scene 4 summary card.
+- "takeaway_bullets": Array of EXACTLY 3 concise German takeaway rules (each 7–11 words, with concrete numbers/units).
+- "beats": Array of EXACTLY 6 spoken German sentences (10–15 words each, max 105 chars per sentence, digits + units, zero clickbait caps).
+- "veo_prompt": Photorealistic silent 9:16 cinematography prompt based on this mandatory visual archetype (do NOT include speech, voiceover, or overlaid text): "{visual_seed}"
+- "description": Rich German YouTube description summarizing the physical math + direct link {target_url} and {BASE_URL}.
+- "tags": Array of 10 precise German DACH tags including "Shorts".
+- "pinned_comment": Helpful 2-sentence engineering note containing {target_url}.
 """
+
     last_err = None
     for loc, model_name in TEXT_MODELS:
         try:
-            print(f"Trying text generation with {model_name} in {loc} (Angle {angle['index']}: {angle['name']})...")
             client = genai.Client(vertexai=True, project=PROJECT_ID, location=loc)
-            response = client.models.generate_content(
+            resp = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    temperature=0.55,
+                    temperature=0.6,
                     response_mime_type="application/json",
                 ),
             )
-            raw = (response.text or "").strip()
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (resp.text or "").strip(), flags=re.DOTALL).strip()
             data = json.loads(raw)
 
-            subs = data.get("subtitles")
-            if not isinstance(subs, list) or len(subs) < 4:
-                raise ValueError("Expected 4 spoken German subtitle sentences in JSON response")
-            norm_subs = [normalize_german_typography(str(s)) for s in subs[:4] if str(s).strip()]
-            if len(norm_subs) < 4:
-                raise ValueError("Empty subtitle sentence after normalization")
-            if not any(
-                re.search(r"\d|\b(?:prozent|grad|watt|euro|liter|stunde|minuten?|taupunkt|hygrometer)\b", s, re.I)
-                for s in norm_subs
+            beats = [normalize_german_typography(str(b)) for b in (data.get("beats") or []) if str(b).strip()]
+            if len(beats) != 6:
+                raise ValueError(f"Expected 6 beats, got {len(beats)}")
+            total_words = sum(len(b.split()) for b in beats)
+            if total_words < 50:
+                raise ValueError(f"Script too short ({total_words} words < 50); rejecting to guarantee >=28s Short")
+            if total_words > 120:
+                raise ValueError(f"Script too verbose ({total_words} words > 120); rejecting to keep brisk 30-42s Short")
+            data["beats"] = beats
+
+            for key in (
+                "hook_headline", "card_heading", "card_left_label", "card_left_value",
+                "card_left_sub", "card_right_label", "card_right_value", "card_right_sub",
+                "authority_note", "ui_demo_heading", "takeaway_headline",
             ):
-                raise ValueError("Subtitles lack concrete numerical/technical evidence; retrying")
-            data["subtitles"] = norm_subs
+                data[key] = normalize_german_typography(str(data.get(key) or ""))
+
+            bullets = [normalize_german_typography(str(x)) for x in (data.get("takeaway_bullets") or []) if str(x).strip()]
+            if len(bullets) >= 3:
+                data["takeaway_bullets"] = bullets[:3]
 
             title = normalize_german_typography(str(data.get("title") or "EcoBack Praxis-Check"))
             if "#shorts" not in title.lower():
-                suffix = " #Shorts"
-                title = f"{title[: 95 - len(suffix)].rstrip()}{suffix}"
-            else:
-                title = title[:95]
-            data["title"] = title
+                title = f"{title[:86].rstrip()} #Shorts"
+            data["title"] = title[:95]
 
             desc = normalize_german_typography(str(data.get("description") or ""))
             if target_url not in desc:
-                label = "Zum kostenlosen Rechner & Fachratgeber" if has_calculator else "Zum vollständigen Fachratgeber & Prüfprotokoll"
-                desc = f"{desc}\n\n📐 {label}:\n{target_url}".strip()
-            if "getecoback.com" not in desc:
-                desc = f"{desc}\nWeitere unabhängige Haushalts-Checks: {BASE_URL}".strip()
+                desc = f"{desc}\n\n📐 Kostenloser Online-Rechner & Fachratgeber:\n{target_url}\n{BASE_URL}".strip()
             data["description"] = desc
 
             pinned = normalize_german_typography(str(data.get("pinned_comment") or ""))
             if not pinned or target_url not in pinned:
-                pinned = default_pinned_comment(target_url, has_calculator=has_calculator)
+                pinned = default_pinned_comment(target_url, has_calculator=bool(dossier.get("has_calculator")))
             data["pinned_comment"] = pinned
 
-            veo_prompt = str(data.get("veo_prompt") or "").strip()
-            if not veo_prompt:
-                raise ValueError("Missing veo_prompt in JSON response")
-            spoken_joined = " ".join(norm_subs)
-            if "Hochdeutsch" not in veo_prompt and "German" not in veo_prompt:
-                veo_prompt += (
-                    f" Calm, authoritative Standard High German (Hochdeutsch) documentary male voiceover "
-                    f"speaking verbatim: \"{spoken_joined}\""
-                )
-            if "no human faces" not in veo_prompt.lower():
-                veo_prompt += (
-                    " Authentic Central European German apartment architecture (tilt-and-turn Drehkippfenster, "
-                    "Type-F Schuko socket, plastered masonry wall), documentary macro lens, no human faces."
-                )
-            data["veo_prompt"] = veo_prompt
-
-            print(f"Text generation succeeded with {model_name} ({loc}).")
+            veo_p = str(data.get("veo_prompt") or visual_seed).strip()
+            veo_p += " Silent photorealistic 9:16 vertical cinematography, natural European lighting, no human faces, no on-screen text."
+            data["veo_prompt"] = veo_p
+            data["format_name"] = angle["name"]
+            data["guide_url"] = target_url
             return data
         except Exception as exc:
-            print(f"Text generation failed for {model_name} ({loc}): {exc}")
+            print(f"Script generation attempt failed ({model_name} @ {loc}): {exc}")
             last_err = exc
-    raise RuntimeError(f"All text generation models failed: {last_err}")
+    raise RuntimeError(f"All text models failed: {last_err}")
 
 
-def generate_veo_video(veo_prompt: str, out_path: Path) -> None:
-    last_err = None
+def generate_silent_veo_hook(veo_prompt: str, out_path: Path) -> bool:
+    """Generate pure visual 9:16 B-roll for Scene 1 (`generate_audio=False` so Veo never mumbles speech)."""
     for loc, model_name in VIDEO_MODELS:
         try:
-            print(f"Trying video generation with {model_name} in {loc}...")
+            print(f"Generating Scene 1 silent Veo 9:16 hook with {model_name} ({loc})...")
             video_client = genai.Client(vertexai=True, project=PROJECT_ID, location=loc)
             try:
                 operation = video_client.models.generate_videos(
@@ -903,13 +725,11 @@ def generate_veo_video(veo_prompt: str, out_path: Path) -> None:
                     config=types.GenerateVideosConfig(
                         aspect_ratio="9:16",
                         number_of_videos=1,
-                        duration_seconds=8,
-                        resolution="720p",
-                        generate_audio=True,
+                        duration_seconds=6,
+                        generate_audio=False,
                     ),
                 )
-            except Exception as cfg_exc:
-                print(f"Retrying {model_name} without resolution param due to: {cfg_exc}")
+            except Exception:
                 operation = video_client.models.generate_videos(
                     model=model_name,
                     prompt=veo_prompt,
@@ -917,222 +737,41 @@ def generate_veo_video(veo_prompt: str, out_path: Path) -> None:
                         aspect_ratio="9:16",
                         number_of_videos=1,
                         duration_seconds=8,
-                        generate_audio=True,
                     ),
                 )
 
             while not operation.done:
-                print("Waiting 15s for Veo video generation...")
-                time.sleep(15)
+                print("Waiting 12s for Veo Scene 1 hook...")
+                time.sleep(12)
                 operation = video_client.operations.get(operation)
 
             if getattr(operation, "error", None):
-                raise RuntimeError(f"Veo operation error: {operation.error}")
+                raise RuntimeError(f"Veo error: {operation.error}")
 
             result = getattr(operation, "result", None) or getattr(operation, "response", None)
-            generated_videos = getattr(result, "generated_videos", None) or []
-            if not generated_videos:
-                raise RuntimeError("No generated_videos returned in operation result")
+            vids = getattr(result, "generated_videos", None) or []
+            if not vids or not getattr(vids[0].video, "video_bytes", None):
+                raise RuntimeError("Empty Veo video_bytes")
 
-            video_obj = generated_videos[0].video
-            video_bytes = getattr(video_obj, "video_bytes", None)
-            if not video_bytes:
-                raise RuntimeError("video_bytes is empty in generated video response")
-
-            out_path.write_bytes(video_bytes)
-            print(f"Veo video saved ({len(video_bytes)} bytes) using {model_name} ({loc}).")
-            return
+            out_path.write_bytes(vids[0].video.video_bytes)
+            print(f"Scene 1 Veo hook saved ({out_path.stat().st_size} bytes).")
+            return True
         except Exception as exc:
-            print(f"Video generation failed for {model_name} ({loc}): {exc}")
-            last_err = exc
-    raise RuntimeError(f"All Veo video models failed: {last_err}")
-
-
-def format_ass_time(seconds: float) -> str:
-    cs = int(round(seconds * 100))
-    h = cs // 360000
-    cs %= 360000
-    m = cs // 6000
-    cs %= 6000
-    s = cs // 100
-    cs %= 100
-    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
-
-
-def escape_ass_text(text: str) -> str:
-    """Escape ASS override characters while preserving German umlauts (äöüßÄÖÜ) and € symbols."""
-    cleaned = str(text or "").replace("\r", " ").replace("\n", " ")
-    cleaned = cleaned.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
-    return re.sub(r"\s+", " ", cleaned).strip()
-
-
-def wrap_german_subtitle(text: str, max_line_chars: int = 26) -> str:
-    """Split longer German subtitles at the most balanced word boundary using ASS \\N line break."""
-    clean = escape_ass_text(text)
-    if len(clean) <= max_line_chars or " " not in clean:
-        return clean
-
-    words = clean.split(" ")
-    if len(words) < 2:
-        return clean
-
-    best_idx = 1
-    best_diff = 10**9
-    for split_at in range(1, len(words)):
-        left = " ".join(words[:split_at])
-        right = " ".join(words[split_at:])
-        # Keep unit tokens attached to their preceding number (e.g., "20 °C", "55 %", "1,8 kWh")
-        if re.match(r"^(?:°C|%|€|kWh|Wh|W|ct|ct/kWh|Rp\.|L|L/Tag|dB\(A\))\b", right):
-            continue
-        diff = abs(len(left) - len(right))
-        if diff < best_diff:
-            best_diff = diff
-            best_idx = split_at
-
-    return " ".join(words[:best_idx]) + r"\N" + " ".join(words[best_idx:])
-
-
-def compute_speech_timings(subtitles: list[str], total_duration: float = 8.0) -> list[tuple[float, float]]:
-    """Weight subtitle intervals by spoken German syllable/digit length (digits take extra syllables in German)."""
-    if not subtitles:
-        return []
-    count = len(subtitles)
-    if count == 1:
-        return [(0.0, total_duration)]
-
-    weights: list[float] = []
-    for sub in subtitles:
-        plain = re.sub(r"\s+", " ", str(sub or "")).strip()
-        digit_bonus = len(re.findall(r"\d", plain)) * 3.5
-        unit_bonus = len(re.findall(r"%|°C|€|kWh", plain)) * 3.0
-        weights.append(max(12.0, len(plain) + digit_bonus + unit_bonus))
-
-    total_w = sum(weights)
-    raw_durs = [total_duration * (w / total_w) for w in weights]
-    clamped = [min(2.65, max(1.30, d)) for d in raw_durs]
-    scale = total_duration / sum(clamped)
-    final_durs = [d * scale for d in clamped]
-
-    intervals: list[tuple[float, float]] = []
-    cursor = 0.0
-    for idx, dur in enumerate(final_durs):
-        start = cursor
-        end = total_duration if idx == count - 1 else (cursor + dur)
-        intervals.append((start, end))
-        cursor = end
-    return intervals
-
-
-def write_ass_subtitles(subtitles: list[str], ass_path: Path, total_duration: float = 8.0) -> None:
-    lines = [
-        "[Script Info]",
-        "ScriptType: v4.00+",
-        "PlayResX: 1080",
-        "PlayResY: 1920",
-        "WrapStyle: 2",
-        "",
-        "[V4+ Styles]",
-        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Default,DejaVu Sans,60,&H0000FFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,70,70,340,1",
-        "",
-        "[Events]",
-        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    ]
-    intervals = compute_speech_timings(subtitles, total_duration=total_duration)
-    for (start_sec, end_sec), text in zip(intervals, subtitles):
-        start = format_ass_time(start_sec)
-        end = format_ass_time(end_sec)
-        wrapped = wrap_german_subtitle(text)
-        lines.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{wrapped}")
-    ass_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def render_final_video(raw_mp4: Path, ass_path: Path, final_mp4: Path) -> None:
-    ass_escaped = str(ass_path).replace("\\", "/").replace(":", "\\:")
-    vf = (
-        "scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,setsar=1,"
-        f"ass='{ass_escaped}',"
-        "drawtext=text='getecoback.com':fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-        "fontsize=36:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14:x=w-tw-40:y=60"
-    )
-    base_cmd = [
-        "ffmpeg",
-        "-y",
-        "-i",
-        str(raw_mp4),
-        "-vf",
-        vf,
-        "-map",
-        "0:v:0",
-        "-map",
-        "0:a?",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "medium",
-        "-crf",
-        "20",
-        "-pix_fmt",
-        "yuv420p",
-    ]
-    # Apply broadcast EBU/Shorts loudness target (-15 LUFS) for crisp German voiceover clarity,
-    # falling back cleanly if the raw clip has no audio stream or filter support.
-    cmd_loudnorm = base_cmd + [
-        "-af",
-        "loudnorm=I=-15:TP=-1.5:LRA=11",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "192k",
-        "-movflags",
-        "+faststart",
-        str(final_mp4),
-    ]
-    cmd_plain = base_cmd + [
-        "-c:a",
-        "aac",
-        "-b:a",
-        "192k",
-        "-movflags",
-        "+faststart",
-        str(final_mp4),
-    ]
-    print("Running ffmpeg post-processing (1080x1920 + ASS + badge + broadcast loudnorm)...")
-    proc = subprocess.run(cmd_loudnorm, capture_output=True, text=True)
-    if proc.returncode != 0:
-        print("Retrying ffmpeg without loudnorm audio filter...")
-        proc = subprocess.run(cmd_plain, capture_output=True, text=True)
-        if proc.returncode != 0:
-            raise RuntimeError(f"FFmpeg failed:\n{proc.stderr}")
-    print(f"Final MP4 rendered at {final_mp4} ({final_mp4.stat().st_size} bytes).")
+            print(f"Veo model {model_name} ({loc}) failed: {exc}")
+    return False
 
 
 def build_youtube_credentials() -> Credentials:
-    client_id = os.environ["YOUTUBE_CLIENT_ID"].strip()
-    client_secret = os.environ["YOUTUBE_CLIENT_SECRET"].strip()
-    refresh_token = os.environ["YOUTUBE_REFRESH_TOKEN"].strip()
-    if not (client_id and client_secret and refresh_token):
-        raise RuntimeError("Missing YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN")
-
-    # Pass scopes=None so refresh works seamlessly with both youtube.upload-only tokens
-    # and tokens upgraded with youtube.force-ssl for commentThreads.insert.
     creds = Credentials(
         token=None,
-        refresh_token=refresh_token,
+        refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"].strip(),
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=client_id,
-        client_secret=client_secret,
+        client_id=os.environ["YOUTUBE_CLIENT_ID"].strip(),
+        client_secret=os.environ["YOUTUBE_CLIENT_SECRET"].strip(),
         scopes=None,
     )
     creds.refresh(Request())
     return creds
-
-
-def get_youtube_service(creds: Credentials):
-    if not creds.valid or creds.expired:
-        creds.refresh(Request())
-    return build("youtube", "v3", credentials=creds)
 
 
 def upload_to_youtube(youtube, video_path: Path, meta: dict) -> tuple[str, str]:
@@ -1154,36 +793,15 @@ def upload_to_youtube(youtube, video_path: Path, meta: dict) -> tuple[str, str]:
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
     while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"YouTube upload progress: {int(status.progress() * 100)}%")
-
-    video_id = response["id"]
-    short_url = f"https://www.youtube.com/shorts/{video_id}"
-    print(f"YouTube upload complete! Video ID: {video_id} | URL: {short_url}")
-    return video_id, short_url
+        _, response = request.next_chunk()
+    vid = response["id"]
+    return vid, f"https://www.youtube.com/shorts/{vid}"
 
 
-def post_guide_comment(
-    youtube,
-    video_id: str,
-    target_url: str,
-    pinned_comment: str = "",
-    has_calculator: bool = True,
-) -> str | None:
-    """Attempt to post a top-level German guide CTA comment; strictly fault-isolated (never raises)."""
-    enabled = os.environ.get("ENABLE_AUTO_COMMENT", "true").strip().lower()
-    if enabled in {"0", "false", "no", "off"}:
-        print("ENABLE_AUTO_COMMENT is disabled; skipping top-level guide comment.")
+def post_guide_comment(youtube, video_id: str, target_url: str, pinned_comment: str, has_calculator: bool) -> str | None:
+    if os.environ.get("ENABLE_AUTO_COMMENT", "true").strip().lower() in {"0", "false", "no", "off"}:
         return None
-
-    comment_text = str(pinned_comment or "").strip()
-    if not comment_text or target_url not in comment_text:
-        comment_text = default_pinned_comment(target_url, has_calculator=has_calculator)
-
-    print(f"Waiting 8s for YouTube backend indexing before posting comment on {video_id}...")
-    time.sleep(8)
-
+    time.sleep(6)
     try:
         resp = (
             youtube.commentThreads()
@@ -1193,124 +811,199 @@ def post_guide_comment(
                     "snippet": {
                         "videoId": video_id,
                         "topLevelComment": {
-                            "snippet": {
-                                "textOriginal": comment_text[:9500],
-                            }
+                            "snippet": {"textOriginal": (pinned_comment or default_pinned_comment(target_url, has_calculator))[:9500]}
                         },
                     }
                 },
             )
             .execute()
         )
-        comment_id = resp.get("id")
-        print(f"Successfully posted German guide comment on {video_id} (comment_id={comment_id}).")
-        return comment_id
+        return resp.get("id")
     except Exception as exc:
-        msg = str(exc)
-        if "insufficientPermissions" in msg or "403" in msg:
-            print(
-                f"Auto-comment skipped (non-fatal): current YOUTUBE_REFRESH_TOKEN lacks "
-                f"'youtube.force-ssl' scope or comments are restricted ({exc})."
-            )
-        else:
-            print(f"Auto-comment failed (non-fatal, upload unaffected): {exc}")
+        print(f"Auto-comment skipped (non-fatal): {exc}")
         return None
 
 
-def parse_batch_count() -> int:
-    raw = os.environ.get("BATCH_COUNT", "1").strip()
-    try:
-        val = int(raw)
-    except ValueError:
-        val = 1
-    return max(1, min(3, val))
+def produce_and_verify_one_short(
+    history: dict,
+    candidates: list[str],
+    qa_artifact_dir: Path,
+    *,
+    dry_run: bool = False,
+    offline_demo_meta: dict | None = None,
+) -> tuple[Path, dict, dict, dict]:
+    """Produce 1 complete 30-36s 4-scene Short and enforce all 6 Pre-Publish QA Gates (with up to 2 auto-repairs)."""
+    plan = pick_next_production_plan(history, candidates)
+    dossier = fetch_page_dossier(plan["target_url"])
+    print(
+        f"Selected Money-Page Target: {plan['target_url']}\n"
+        f"  Format #{plan['angle_index']}: {ANGLES[plan['angle_index']]['name']}\n"
+        f"  Voice: {VOICE_POOL[plan['voice_index']]} | Visual Archetype: {plan['visual_archetype_id']}"
+    )
+
+    qa_artifact_dir.mkdir(parents=True, exist_ok=True)
+    feedback = ""
+    last_qa: dict = {}
+
+    for attempt in range(1, 3):
+        print(f"\n--- Production & 6-Gate QA Attempt {attempt}/2 ---")
+        if offline_demo_meta is not None:
+            meta = dict(offline_demo_meta)
+            meta.setdefault("format_name", ANGLES[plan["angle_index"]]["name"])
+            meta.setdefault("guide_url", plan["target_url"])
+        else:
+            meta = generate_script_and_metadata(plan, dossier, qa_retry_feedback=feedback)
+
+        meta["angle_index"] = plan["angle_index"]
+        meta["voice"] = VOICE_POOL[plan["voice_index"]]
+        meta["visual_archetype"] = plan["visual_archetype_id"]
+
+        work_dir = Path(tempfile.mkdtemp(prefix=f"ecoback_short_try{attempt}_"))
+        try:
+            raw_veo = work_dir / "raw_veo.mp4"
+            has_veo = False
+            if offline_demo_meta is None:
+                has_veo = generate_silent_veo_hook(meta["veo_prompt"], raw_veo)
+
+            final_mp4 = qa_artifact_dir / "final_short.mp4"
+            render_info = render_hybrid_short(
+                meta=meta,
+                target_url=plan["target_url"],
+                angle_index=plan["angle_index"],
+                voice_index=plan["voice_index"],
+                score_index=plan["score_index"],
+                work_dir=work_dir,
+                final_mp4=final_mp4,
+                raw_veo_mp4=raw_veo if has_veo else None,
+            )
+
+            qa_report = verify_video_ready_for_publish(
+                video_path=final_mp4,
+                meta=meta,
+                history=history,
+                out_dir=qa_artifact_dir,
+                scene_boundaries=render_info["scene_boundaries"],
+                enable_gemini_critic=(offline_demo_meta is None),
+                project_id=PROJECT_ID,
+            )
+            last_qa = qa_report
+            print(
+                f"QA Gate Verdict (Attempt {attempt}): passed={qa_report['passed']} | "
+                f"duration={qa_report['duration_sec']}s | score={qa_report['overall_qa_score']}/10 | "
+                f"issues={qa_report['blocking_issues']}"
+            )
+            if qa_report["passed"]:
+                return final_mp4, meta, plan, qa_report
+
+            feedback = "; ".join(qa_report.get("blocking_issues") or ["Improve visual clarity and script length"])
+            # Rotate voice & visual archetype on retry
+            plan["voice_index"] = (plan["voice_index"] + 1) % len(VOICE_POOL)
+        finally:
+            shutil.rmtree(work_dir, ignore_errors=True)
+
+    raise RuntimeError(
+        f"PRE-PUBLISH QA GATE BLOCKED UPLOAD after 2 attempts! Refusing to publish sub-standard video. "
+        f"Issues: {last_qa.get('blocking_issues')}"
+    )
 
 
 def main() -> None:
-    batch_count = parse_batch_count()
-    candidates = discover_landing_urls()
-    print(f"Discovered {len(candidates)} valid EcoBack landing pages | BATCH_COUNT={batch_count}")
+    parser = argparse.ArgumentParser(description="EcoBack 30-36s 4-Scene Hybrid YouTube Shorts Producer with 6-Gate QA")
+    parser.add_argument("--dry-run", action="store_true", help="Render and run all QA gates without uploading to YouTube")
+    parser.add_argument("--offline-sample", action="store_true", help="Render local sample using deterministic script without Vertex API")
+    parser.add_argument("--qa-dir", type=Path, default=Path(os.environ.get("QA_ARTIFACT_DIR", "/tmp/ecoback-short-qa")))
+    args = parser.parse_args()
 
-    creds = build_youtube_credentials()
+    dry_run = args.dry_run or os.environ.get("DRY_RUN", "").strip() in {"1", "true"}
+    batch_count = max(1, min(2, int(os.environ.get("BATCH_COUNT", "1") or "1")))
+    candidates = discover_landing_urls()
     history = load_history()
 
+    offline_meta = None
+    if args.offline_sample:
+        offline_meta = {
+            "title": "Smarte Heizkörperthermostate: 30 % Werbung vs. echte Ersparnis #Shorts",
+            "hook_headline": "30 % Heizkosten sparen mit Smart-Thermostaten — stimmt die Rechnung?",
+            "card_heading": "Werbewert vs. reale Mietwohnung im Winter",
+            "card_left_label": "HERSTELLER-WERBUNG (IDEALFALL)",
+            "card_left_value": "Bis zu 30 % Ersparnis",
+            "card_left_sub": "Gilt nur bei vorher dauerhaft offenen Ventilen ohne Nachtabsenkung.",
+            "card_right_label": "REALER ALLTAG (GUTER HEIZER)",
+            "card_right_value": "5–12 % = ca. 70–140 €/Jahr",
+            "card_right_sub": "Bei 1.200 € Heizkosten amortisieren sich 3 Ventile oft nach 1–2 Wintern.",
+            "authority_note": "Prüfdaten: Fritz!DECT 302, Bosch II & Danfoss M30 × 1,5 · getecoback.com",
+            "ui_demo_heading": "Eigenes Ventil & Amortisation live im Online-Rechner prüfen",
+            "takeaway_headline": "Der 30-Sekunden-Check vor dem Thermostat-Kauf",
+            "takeaway_bullets": [
+                "Erst Ventilgewinde prüfen: M30 × 1,5 passt meist ohne Adapter.",
+                "Bei Fritz!Box spart DECT-ULE eine zusätzliche Smart-Home-Bridge.",
+                "Amortisation mit eigenen Heizkosten im Online-Rechner gegenprüfen.",
+            ],
+            "beats": [
+                "Smarte Heizkörperthermostate versprechen bis zu 30 % weniger Heizkosten — doch wann rechnet sich der Umbau wirklich?",
+                "Der hohe Werbewert gilt nur, wenn Heizkörper bisher Tag und Nacht ungebremst durchliefen.",
+                "Wer ohnehin mitdenkt, spart realistisch 5 bis 12 %, also rund 95 € pro Winter.",
+                "Im kostenlosen Amortisations-Rechner auf getecoback punkt com trägst du deine Heizkosten und Heizkörperanzahl direkt ein.",
+                "Darunter zeigt der Schnell-Check sofort, ob M30-Ventile wie Fritz!DECT 302 ohne Bridge passen.",
+                "Prüfe dein Ventil und deine echte Ersparnis in 30 Sekunden kostenlos auf getecoback punkt com.",
+            ],
+            "description": "Smarte Heizkörperthermostate: Ventil prüfen & echte Amortisation berechnen: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+            "tags": ["Smarte Thermostate", "Heizkosten sparen", "Heizkörperthermostat", "Fritz DECT 302", "Energiesparen", "Shorts"],
+            "pinned_comment": "📐 Direkt zum kostenlosen Ventil- & Amortisations-Rechner: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+        }
+
+    creds = None if dry_run else build_youtube_credentials()
+
     for idx in range(batch_count):
-        print(f"\n=== Processing Short {idx + 1}/{batch_count} ===")
-        target_url, pub_count, angle_index, previous_titles = pick_next_target(history, candidates)
-        angle_info = ANGLES[angle_index]
-        round_num = pub_count + 1
-        print(
-            f"Selected URL: {target_url} | Round {round_num} (prev count={pub_count}) | "
-            f"Angle {angle_index}: {angle_info['name']}"
+        item_qa_dir = args.qa_dir / f"short_{idx + 1}"
+        final_mp4, meta, plan, qa_report = produce_and_verify_one_short(
+            history=history,
+            candidates=candidates,
+            qa_artifact_dir=item_qa_dir,
+            dry_run=dry_run,
+            offline_demo_meta=offline_meta,
         )
 
-        dossier = fetch_page_dossier(target_url)
-        print(
-            f"Loaded page dossier: {dossier['title']} | calculator={dossier['has_calculator']} | "
-            f"specs={len(dossier['structured_specs'])} | authorities={dossier['cited_authorities']}"
+        if dry_run:
+            print(f"DRY-RUN COMPLETE & ALL QA GATES PASSED: {final_mp4} | Contact sheet: {qa_report['contact_sheet_path']}")
+            continue
+
+        youtube = build("youtube", "v3", credentials=creds)
+        video_id, youtube_url = upload_to_youtube(youtube, final_mp4, meta)
+        comment_id = post_guide_comment(
+            youtube=youtube,
+            video_id=video_id,
+            target_url=plan["target_url"],
+            pinned_comment=meta.get("pinned_comment", ""),
+            has_calculator=True,
         )
-
-        meta = generate_script_and_metadata(
-            target_url=target_url,
-            page_title=dossier["title"],
-            meta_desc=dossier["meta_desc"],
-            page_text=dossier["core_text"],
-            angle_index=angle_index,
-            previous_titles=previous_titles,
-            dossier=dossier,
-        )
-        print(f"Generated title: {meta['title']}")
-        print(f"Generated subtitles: {meta['subtitles']}")
-
-        with tempfile.TemporaryDirectory() as tmpdir:
-            tmp = Path(tmpdir)
-            raw_mp4 = tmp / "raw_veo.mp4"
-            ass_path = tmp / "subtitles.ass"
-            final_mp4 = tmp / "final_short.mp4"
-
-            generate_veo_video(meta["veo_prompt"], raw_mp4)
-            write_ass_subtitles(meta["subtitles"], ass_path, total_duration=8.0)
-            render_final_video(raw_mp4, ass_path, final_mp4)
-            youtube = get_youtube_service(creds)
-            video_id, youtube_url = upload_to_youtube(youtube, final_mp4, meta)
-            comment_id = post_guide_comment(
-                youtube=youtube,
-                video_id=video_id,
-                target_url=target_url,
-                pinned_comment=meta.get("pinned_comment", ""),
-                has_calculator=bool(dossier.get("has_calculator")),
-            )
 
         published_at = datetime.now(timezone.utc).isoformat()
-        history.setdefault("published_urls", []).append(target_url)
+        history.setdefault("published_urls", []).append(plan["target_url"])
         history.setdefault("records", []).append(
             {
                 "video_id": video_id,
                 "youtube_url": youtube_url,
-                "guide_url": target_url,
+                "guide_url": plan["target_url"],
                 "title": meta["title"],
-                "angle_index": angle_index,
+                "opening_hook": meta["beats"][0],
+                "angle_index": plan["angle_index"],
+                "format_name": meta.get("format_name"),
+                "voice": meta.get("voice"),
+                "visual_archetype": plan["visual_archetype_id"],
+                "duration_sec": qa_report["duration_sec"],
+                "qa_score": qa_report["overall_qa_score"],
+                "pipeline_version": PIPELINE_VERSION,
                 "comment_id": comment_id,
                 "published_at": published_at,
             }
         )
         save_history(history)
-        print(f"Saved {HISTORY_PATH}: {target_url} -> {youtube_url} (comment_id={comment_id})")
-
-        comment_status = f"✅ {comment_id}" if comment_id else "⏭️ übersprungen (kein force-ssl / eingeschränkt)"
-        send_telegram(
-            f"Neuer EcoBack Short veröffentlicht! ({idx + 1}/{batch_count})\n"
-            f"Titel: {meta['title']}\n"
-            f"YouTube: {youtube_url}\n"
-            f"Guide: {target_url}\n"
-            f"Runde / Winkel: Runde {round_num} · #{angle_index} {angle_info['name']}\n"
-            f"Kommentar: {comment_status}"
-        )
-
-        if batch_count > 1 and idx < batch_count - 1:
-            print("Sleeping 15s before next batch item...")
-            time.sleep(15)
+        print(f"PUBLISHED VERIFIED 30s+ SHORT: {youtube_url} (duration={qa_report['duration_sec']}s, QA={qa_report['overall_qa_score']}/10)")
 
 
 if __name__ == "__main__":
+    import sys
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
     main()

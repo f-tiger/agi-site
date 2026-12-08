@@ -2,15 +2,19 @@ name: Daily EcoBack Short
 
 on:
   schedule:
-    - cron: '0 7 * * *'    # 08:00 CET 德国早高峰通勤档
-    - cron: '0 12 * * *'   # 13:00 CET 德国午休档
-    - cron: '30 17 * * *'  # 18:30 CET 德国晚间黄金档
+    # Single high-retention 30-36s broadcast Short per day at German evening prime time (18:00 CET)
+    # Replaces old 3x/day 8-second clip spam that triggered YouTube seed-impression throttling.
+    - cron: '0 17 * * *'
   workflow_dispatch:
     inputs:
       count:
-        description: '本次手动运行连续生成的视频条数（默认 1，最大建议 3）'
+        description: '本次手动运行生成的精品视频条数（默认 1，最大 2）'
         required: false
         default: '1'
+      dry_run:
+        description: '仅渲染与执行 6 道质检门并导出 8 宫格抽帧预览（不上传 YouTube）'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -23,6 +27,7 @@ concurrency:
 jobs:
   run-daily-short:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,48 +38,72 @@ jobs:
           workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
           service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
 
+      - name: Set up Node.js 22 & Playwright Chromium (for Scene 3 live UI demo)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright runtime for Scene 3 real UI recording
+        run: |
+          npm ci --prefix tools/revenue-studio --ignore-scripts
+          npx --prefix tools/revenue-studio playwright install --with-deps chromium
+
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install system dependencies (ffmpeg and fonts-dejavu-core)
+      - name: Install system dependencies (ffmpeg, libsndfile1, fonts-dejavu-core)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg libsndfile1 fonts-dejavu-core
 
-      - name: Install Python dependencies
+      - name: Install Python dependencies & run 6-Gate QA unit tests
         run: |
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py
 
-      - name: Generate and upload daily YouTube Short
+      - name: Generate, run 6-Gate Pre-Publish QA & upload verified 30-36s Short
         env:
+          PYTHONPATH: .
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
           BATCH_COUNT: ${{ github.event.inputs.count || '1' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+          QA_ARTIFACT_DIR: /tmp/ecoback-short-qa
           ENABLE_AUTO_COMMENT: 'true'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python ecoback_shorts/run_daily_short.py
 
-      - name: Commit updated published_history.json
+      - name: Upload 8-Frame QA Contact Sheet & QA Report Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecoback-short-qa-evidence-${{ github.run_id }}
+          path: |
+            /tmp/ecoback-short-qa/**/qa_contact_sheet.jpg
+            /tmp/ecoback-short-qa/**/qa_report.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Commit updated published_history.json (skip if BPJ deploy active)
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          git add ecoback_shorts/published_history.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ecoback_shorts/published_history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update ecoback shorts published history [skip ci]"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push origin HEAD:main; then
-                pushed=1
-                break
-              fi
-              echo "Push attempt $attempt failed; retrying in 5s..."
-              sleep 5
-            done
-            [ "$pushed" -eq 1 ]
-          fi
+          git commit -m "chore(shorts): record verified 30s+ hybrid Short & QA score [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
