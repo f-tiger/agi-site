@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:45:38.232Z",
+  "generatedAt": "2026-12-08T18:10:48.988Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,17 +20,17 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 662,
+      "totalReal": 665,
       "sTierUnsentReady": 247
     },
     "submitFunnel7d": {
-      "submitPostViews": 161,
-      "vendorCardViews": 92,
-      "livePreflightScans": 7,
+      "submitPostViews": 166,
+      "vendorCardViews": 97,
+      "livePreflightScans": 9,
       "siteReadyClicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 18,
-      "adPageViews": 9,
+      "adPageViews": 10,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -40,8 +40,8 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 224,
-      "ciProbeCallsExcluded": 894
+      "externalUnverifiedCalls": 246,
+      "ciProbeCallsExcluded": 907
     }
   },
   "railHealth": {
@@ -64,33 +64,12 @@
   },
   "outreach": {
     "ok": true,
-    "mode": "active_resend_edge",
-    "attempted": 15,
-    "sent": 15,
-    "failed": 0,
+    "mode": "daily_cap_60_reached",
+    "sent": 0,
     "sentTodayUtc": 60,
     "alreadySentTotal": 60,
-    "remainingSTier": 188,
-    "domainsDispatched": [
-      "adventfriends.org",
-      "convertok.com",
-      "myseasonalcoloranalysis.com",
-      "genedai.cv",
-      "wenbu.app",
-      "vocula.ai",
-      "gifgenerator.app",
-      "scanned.to",
-      "open-ltx.com",
-      "grasp.info",
-      "songinframes.com",
-      "macswarm.com",
-      "petalpic.com",
-      "tokvane.app",
-      "unvibe.site"
-    ]
+    "remainingSTier": 189
   },
-  "actionsExecuted": [
-    "dispatched_s_tier_receipts_15"
-  ],
-  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (161 post-submit views, 7 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+  "actionsExecuted": [],
+  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (166 post-submit views, 9 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
 }
