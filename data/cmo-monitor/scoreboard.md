@@ -1,8 +1,8 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-08T05:54:42.964Z`
-- **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (86 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
-- **Automated Actions Executed**: `pushed_siteready_indexnow_5_urls`
+- **Last 6h Check (UTC)**: `2026-12-08T11:43:50.429Z`
+- **CMO Diagnosis**: **URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> bpj_dual_rail_doctor_degraded**
+- **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -17,20 +17,20 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 655 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 86 | Founders seeing post-submit receipt card |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 658 | Organic Feishu/Tencent-doc founder inflow |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 88 | Founders seeing post-submit receipt card |
 | Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `llms.txt` on founder URL |
 | SiteReady $9.90 Fix-Pack Clicks (`/biz/siteready/click`) | 0 | High-intent clicks to `siteready.agiscorecard.com/?url=` |
 | BaiPiaoJi $9.90 / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(SiteReady + Sponsor clicks) / Post-submit views` |
-| SiteReady Remote MCP Calls (External vs CI Excluded) | **9** (CI excluded: 16) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| S-Tier 1-to-1 Founder Outreach Queue | 247 ready (Mode: `skipped_outreach_log_unavailable`) | Lifetime SHA-256 dedupe + 5% bounce circuit breaker |
+| SiteReady Remote MCP Calls (External vs CI Excluded) | **127** (CI excluded: 834) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| S-Tier 1-to-1 Founder Outreach Queue | Sent: **0** / Remaining: **247** (Mode: `skipped_outreach_log_unavailable`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
 | Property / Rail | Status |
 | --- | --- |
-| `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **PASS** (Web3 watch: `healthy`) |
+| `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **ALERT** (Web3 watch: `unhealthy`) |
 | `siteready.agiscorecard.com/pricing.md` ($9.90 / $29 / $99) | **PASS** |
 | `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **PASS** |
 | `agentready.agiscorecard.com` 301 Consolidation (`?url=` passthrough) | **PASS** |

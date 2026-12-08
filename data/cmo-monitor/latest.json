@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:54:42.964Z",
+  "generatedAt": "2026-12-08T11:43:50.429Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,17 +20,17 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 655,
+      "totalReal": 658,
       "sTierUnsentReady": 247
     },
     "submitFunnel7d": {
-      "submitPostViews": 86,
-      "vendorCardViews": 86,
+      "submitPostViews": 88,
+      "vendorCardViews": 88,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 18,
-      "adPageViews": 8,
+      "adPageViews": 9,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -40,14 +40,14 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 9,
-      "ciProbeCallsExcluded": 16
+      "externalUnverifiedCalls": 127,
+      "ciProbeCallsExcluded": 834
     }
   },
   "railHealth": {
     "rails": {
-      "bpjDualRail990": true,
-      "bpjWeb3WatchHealthy": true,
+      "bpjDualRail990": false,
+      "bpjWeb3WatchHealthy": false,
       "siteReadyPricingMd": true,
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
@@ -55,20 +55,19 @@
       "theDollScoutAmazonUs": true
     },
     "actionsTaken": [],
-    "alerts": []
+    "alerts": [
+      "bpj_dual_rail_doctor_degraded"
+    ]
   },
   "indexNow": {
-    "pushed": true,
-    "status": 200,
-    "fingerprint": "9782793e700f000a",
-    "count": 5
+    "pushed": false,
+    "reason": "unchanged_fingerprint",
+    "fingerprint": "9782793e700f000a"
   },
   "outreach": {
     "mode": "skipped_outreach_log_unavailable",
     "sent": 0
   },
-  "actionsExecuted": [
-    "pushed_siteready_indexnow_5_urls"
-  ],
-  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (86 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+  "actionsExecuted": [],
+  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> bpj_dual_rail_doctor_degraded"
 }
