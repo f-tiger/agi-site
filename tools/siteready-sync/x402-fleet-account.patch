@@ -509,3 +509,17 @@ index 980cd23..bbd19c8 100644
  
  /* ---------------- paid endpoints ---------------- */
  
+diff --git a/sites/x402/wrangler.jsonc b/sites/x402/wrangler.jsonc
+index f886c1d..9851734 100644
+--- a/sites/x402/wrangler.jsonc
++++ b/sites/x402/wrangler.jsonc
+@@ -8,7 +8,8 @@
+   "assets": {
+     "directory": "./public",
+     "binding": "ASSETS",
+-    "not_found_handling": "404-page"
++    "not_found_handling": "404-page",
++    "run_worker_first": true
+   },
+   "observability": {
+     "enabled": true
