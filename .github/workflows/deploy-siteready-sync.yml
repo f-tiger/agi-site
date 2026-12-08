@@ -1,0 +1,50 @@
+name: Deploy SiteReady AI ($9.90 / $29 / $99 & Official Email)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-siteready-sync
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout agi-site patch bundle
+        uses: actions/checkout@v4
+
+      - name: Clone siteready-ai and apply verified $9.90 ladder patch
+        run: |
+          git clone https://github.com/f-tiger/siteready-ai.git /tmp/siteready-ai
+          git -C /tmp/siteready-ai apply --check "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
+          git -C /tmp/siteready-ai apply "$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
+          ! grep -rn "thomasedisonfault" /tmp/siteready-ai/apps /tmp/siteready-ai/packages /tmp/siteready-ai/tests
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install, test, build OpenNext & deploy to Cloudflare Worker siteready-ai
+        working-directory: /tmp/siteready-ai
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @siteready/core-audit build
+          pnpm --filter @siteready/mcp-server build
+          pnpm test
+          pnpm typecheck
+          pnpm --filter @siteready/web run deploy:cf
