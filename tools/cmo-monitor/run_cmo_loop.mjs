@@ -547,10 +547,11 @@ export async function maybeDispatchSTierOutreach({
   databaseId = DEFAULT_BPJ_D1_ID,
   cfApiToken = '',
   resendApiKey = '',
+  adsWatchSecret = '',
   maxBatch = 15,
   fetchImpl = fetch,
 } = {}) {
-  if (!cfApiToken) {
+  if (!cfApiToken && !adsWatchSecret) {
     return { mode: 'skipped_no_cf_token', sent: 0 };
   }
 
@@ -576,6 +577,26 @@ export async function maybeDispatchSTierOutreach({
       }
     }
   } catch {
+    if (adsWatchSecret && adsWatchSecret.length >= 32) {
+      try {
+        const edgeRes = await fetchImpl('https://baipiaoji.com/api/cmo-outreach-dispatch', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${adsWatchSecret}`,
+            'Content-Type': 'application/json',
+            'User-Agent': PROBE_UA,
+          },
+          body: JSON.stringify({ maxBatch }),
+          signal: AbortSignal.timeout(45000),
+        });
+        if (edgeRes.ok) {
+          const edgeJson = await edgeRes.json().catch(() => null);
+          if (edgeJson?.ok) return edgeJson;
+        }
+      } catch {
+        // fall through
+      }
+    }
     return { mode: 'skipped_outreach_log_unavailable', sent: 0 };
   }
 
@@ -776,7 +797,7 @@ export function renderScoreboardMarkdown(report) {
     `| BaiPiaoJi $9.90 / 14d Sponsor Clicks (\`vendor-sponsor\`) | ${f.sponsorCtaClicks ?? 0} | High-intent clicks to prefilled \`/advertise#adForm\` |`,
     `| **Post-Submit Commercial CTR** | **${Number(f.postSubmitActionCtrPct || 0).toFixed(2)}%** | Closed-window \`(SiteReady + Sponsor clicks) / Post-submit views\` |`,
     `| SiteReady Remote MCP Calls (External vs CI Excluded) | **${mcp.externalUnverifiedCalls ?? 0}** (CI excluded: ${mcp.ciProbeCallsExcluded ?? 0}) | Bounded zero-PII counter (\`io.github.f-tiger/siteready-ai\`) |`,
-    `| S-Tier 1-to-1 Founder Outreach Queue | ${sub.sTierUnsentReady ?? 0} ready (Mode: \`${report.outreach?.mode || 'standby'}\`) | Lifetime SHA-256 dedupe + 5% bounce circuit breaker |`,
+    `| S-Tier 1-to-1 Founder Outreach Queue | Sent: **${report.outreach?.alreadySentTotal ?? 0}** / Remaining: **${report.outreach?.remainingSTier ?? sub.sTierUnsentReady ?? 0}** (Mode: \`${report.outreach?.mode || 'standby'}\`) | Resend \`verify@baipiaoji.com\` + SHA-256 dedupe + 5% bounce breaker |`,
     '',
     '## 3. 4-Site Payment & Affiliate Rail Health',
     '',
@@ -941,6 +962,7 @@ export async function runCmoLoop({
       accountId,
       cfApiToken,
       resendApiKey,
+      adsWatchSecret,
       fetchImpl,
     }),
   ]);

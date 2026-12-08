@@ -169,4 +169,94 @@ import {
   assert.equal(rep.externalBreakdown.byClientSignal['client_info:cursor'], 1);
 }
 
-console.log('PASS: preflight-preview & sr-mcp-telemetry unit tests');
+// 3. Test cmo-outreach-dispatch auth guard, S-Tier 1-to-1 filter, SHA-256 idempotency & zero-PII output
+{
+  const { handleOutreachDispatch } = await import('../functions/api/cmo-outreach-dispatch.js');
+  const secret = 's'.repeat(40);
+  const logStore = [];
+  const subsRows = [
+    { id: 1, name: 'Video2Text', url: 'https://video2text.co', email: 'founder@video2text.co', note: 'Free 30m', created: '2026-12-08' },
+    { id: 2, name: 'Bulk Spam 1', url: 'https://spam1.ai', email: 'bot@spam1.ai', note: '', created: '2026-12-08' },
+    { id: 3, name: 'Bulk Spam 2', url: 'https://spam2.ai', email: 'bot@spam1.ai', note: '', created: '2026-12-08' },
+  ];
+  const mockDb = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async all() {
+              if (sql.includes('FROM pilot_outreach_log')) return { results: [...logStore] };
+              return { results: [] };
+            },
+            async run() {
+              if (sql.includes('INSERT OR IGNORE INTO pilot_outreach_log')) {
+                logStore.push({
+                  email_sha256: args[0],
+                  host: args[1],
+                  campaign: args[2],
+                  status: args[3],
+                  sent_at: new Date().toISOString(),
+                });
+              }
+              return { success: true };
+            },
+          };
+        },
+        async all() {
+          if (sql.includes('FROM submissions')) return { results: subsRows };
+          return { results: [] };
+        },
+        async run() {
+          return { success: true };
+        },
+      };
+    },
+  };
+
+  const unauth = await handleOutreachDispatch({
+    request: new Request('https://baipiaoji.com/api/cmo-outreach-dispatch', { method: 'POST' }),
+    env: { HITS: mockDb, ADS_WATCH_SECRET: secret, RESEND_API_KEY: 're_mock123' },
+  });
+  assert.equal(unauth.status, 401);
+
+  let resendCalls = 0;
+  const firstRun = await handleOutreachDispatch({
+    request: new Request('https://baipiaoji.com/api/cmo-outreach-dispatch', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ maxBatch: 10 }),
+    }),
+    env: { HITS: mockDb, ADS_WATCH_SECRET: secret, RESEND_API_KEY: 're_mock123' },
+    fetchImpl: async (url, init) => {
+      assert.equal(url, 'https://api.resend.com/emails');
+      const payload = JSON.parse(init.body);
+      assert.deepEqual(payload.to, ['founder@video2text.co']);
+      resendCalls += 1;
+      return new Response(JSON.stringify({ id: 'msg_1' }), { status: 200 });
+    },
+  });
+  const firstJson = await firstRun.json();
+  assert.equal(firstJson.ok, true);
+  assert.equal(firstJson.sent, 1);
+  assert.equal(resendCalls, 1);
+  assert.equal(JSON.stringify(firstJson).includes('founder@'), false);
+  assert.deepEqual(firstJson.domainsDispatched, ['video2text.co']);
+
+  // Second run must send 0 due to SHA-256 idempotency
+  const secondRun = await handleOutreachDispatch({
+    request: new Request('https://baipiaoji.com/api/cmo-outreach-dispatch', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ maxBatch: 10 }),
+    }),
+    env: { HITS: mockDb, ADS_WATCH_SECRET: secret, RESEND_API_KEY: 're_mock123' },
+    fetchImpl: async () => {
+      throw new Error('must not resend already logged founder');
+    },
+  });
+  const secondJson = await secondRun.json();
+  assert.equal(secondJson.sent, 0);
+  assert.equal(secondJson.alreadySentTotal, 1);
+}
+
+console.log('PASS: preflight-preview, sr-mcp-telemetry & cmo-outreach-dispatch unit tests');
