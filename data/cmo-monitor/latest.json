@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:43:50.429Z",
+  "generatedAt": "2026-12-08T11:44:19.289Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -46,18 +46,18 @@
   },
   "railHealth": {
     "rails": {
-      "bpjDualRail990": false,
-      "bpjWeb3WatchHealthy": false,
+      "bpjDualRail990": true,
+      "bpjWeb3WatchHealthy": true,
       "siteReadyPricingMd": true,
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [],
-    "alerts": [
-      "bpj_dual_rail_doctor_degraded"
-    ]
+    "actionsTaken": [
+      "auto_healed_bpj_web3_watch_heartbeat"
+    ],
+    "alerts": []
   },
   "indexNow": {
     "pushed": false,
@@ -68,6 +68,8 @@
     "mode": "skipped_outreach_log_unavailable",
     "sent": 0
   },
-  "actionsExecuted": [],
-  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> bpj_dual_rail_doctor_degraded"
+  "actionsExecuted": [
+    "auto_healed_bpj_web3_watch_heartbeat"
+  ],
+  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (88 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
 }

@@ -1,8 +1,8 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-08T11:43:50.429Z`
-- **CMO Diagnosis**: **URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> bpj_dual_rail_doctor_degraded**
-- **Automated Actions Executed**: `none_needed`
+- **Last 6h Check (UTC)**: `2026-12-08T11:44:19.289Z`
+- **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (88 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
+- **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -30,7 +30,7 @@
 
 | Property / Rail | Status |
 | --- | --- |
-| `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **ALERT** (Web3 watch: `unhealthy`) |
+| `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **PASS** (Web3 watch: `healthy`) |
 | `siteready.agiscorecard.com/pricing.md` ($9.90 / $29 / $99) | **PASS** |
 | `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **PASS** |
 | `agentready.agiscorecard.com` 301 Consolidation (`?url=` passthrough) | **PASS** |
