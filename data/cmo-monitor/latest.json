@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:47:29.052Z",
+  "generatedAt": "2026-12-08T16:45:38.232Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,13 +20,13 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 658,
+      "totalReal": 662,
       "sTierUnsentReady": 247
     },
     "submitFunnel7d": {
-      "submitPostViews": 88,
-      "vendorCardViews": 88,
-      "livePreflightScans": 0,
+      "submitPostViews": 161,
+      "vendorCardViews": 92,
+      "livePreflightScans": 7,
       "siteReadyClicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 18,
@@ -40,8 +40,8 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 129,
-      "ciProbeCallsExcluded": 834
+      "externalUnverifiedCalls": 224,
+      "ciProbeCallsExcluded": 894
     }
   },
   "railHealth": {
@@ -68,29 +68,29 @@
     "attempted": 15,
     "sent": 15,
     "failed": 0,
-    "sentTodayUtc": 30,
-    "alreadySentTotal": 30,
-    "remainingSTier": 217,
+    "sentTodayUtc": 60,
+    "alreadySentTotal": 60,
+    "remainingSTier": 188,
     "domainsDispatched": [
-      "audiotwin.si",
-      "addsoundtovideo.com",
-      "coinduo.app",
-      "ergoaimodel.com",
-      "imgai.ai",
-      "loraai.me",
-      "aiphotoeditor.im",
-      "findmyaudiotwin.net",
-      "png-maker.com",
-      "tooldex.app",
-      "chartflow.net",
-      "picmava.com",
-      "magi2aivideo.app",
-      "ai-homedesign.app",
-      "aisnapgen.com"
+      "adventfriends.org",
+      "convertok.com",
+      "myseasonalcoloranalysis.com",
+      "genedai.cv",
+      "wenbu.app",
+      "vocula.ai",
+      "gifgenerator.app",
+      "scanned.to",
+      "open-ltx.com",
+      "grasp.info",
+      "songinframes.com",
+      "macswarm.com",
+      "petalpic.com",
+      "tokvane.app",
+      "unvibe.site"
     ]
   },
   "actionsExecuted": [
     "dispatched_s_tier_receipts_15"
   ],
-  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (88 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (161 post-submit views, 7 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
 }
