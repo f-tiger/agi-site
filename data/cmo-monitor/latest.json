@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:10:48.988Z",
+  "generatedAt": "2026-12-08T21:00:06.161Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,13 +20,14 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 665,
+      "totalReal": 667,
       "sTierUnsentReady": 247
     },
     "submitFunnel7d": {
-      "submitPostViews": 166,
-      "vendorCardViews": 97,
-      "livePreflightScans": 9,
+      "submitPostViews": 167,
+      "statusLookupViews": 0,
+      "vendorCardViews": 98,
+      "livePreflightScans": 11,
       "siteReadyClicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 18,
@@ -40,8 +41,15 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 246,
-      "ciProbeCallsExcluded": 907
+      "externalUnverifiedCalls": 286,
+      "ciProbeCallsExcluded": 954
+    },
+    "siteReadyWeb7d": {
+      "externalScansOk": 0,
+      "externalCheckoutStartsOk": 0,
+      "externalCheckoutErrors": 0,
+      "externalUnlocksOk": 0,
+      "emailS30Events": 0
     }
   },
   "railHealth": {
@@ -68,8 +76,8 @@
     "sent": 0,
     "sentTodayUtc": 60,
     "alreadySentTotal": 60,
-    "remainingSTier": 189
+    "remainingSTier": 191
   },
   "actionsExecuted": [],
-  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (166 post-submit views, 9 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (167 post-submit views, 11 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
 }

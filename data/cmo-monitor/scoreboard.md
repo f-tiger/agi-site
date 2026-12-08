@@ -1,7 +1,7 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-08T18:10:48.988Z`
-- **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (166 post-submit views, 9 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
+- **Last 6h Check (UTC)**: `2026-12-08T21:00:06.161Z`
+- **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (167 post-submit views, 11 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
 - **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | **Creem Verified Net Revenue (USD)** | **$0.00** (0 paid orders) | Verified Paid Revenue (`amount_paid > 0`) |
 | Creem $0 Test / Promo Rows Excluded | 1 | Test / Non-Revenue (Excluded) |
+| SiteReady Web Checkout Starts / Unlocks | 0 starts (Errors: 0 / Unlocked: 0) | Checkout Intent -> Verified Unlock |
 | BaiPiaoJi Card Checkout Drafts Created | 0 (Paid: 0) | Checkout Intent -> Verified Paid |
 | BaiPiaoJi Web3 BSC USDT Orders Created | 0 (Paid: 0) | Checkout Intent -> On-Chain Paid |
 
@@ -17,14 +18,15 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 665 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 166 | Founders seeing post-submit receipt card |
-| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 9 | Auto-audited WCAG 2.2 AA & `llms.txt` on founder URL |
-| SiteReady $9.90 Fix-Pack Clicks (`/biz/siteready/click`) | 0 | High-intent clicks to `siteready.agiscorecard.com/?url=` |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 667 | Organic Feishu/Tencent-doc founder inflow |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 167 (Status lookups: 0) | Founders seeing post-submit or `?check=` card |
+| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 11 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
+| SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | High-intent clicks to `siteready.agiscorecard.com/?url=` |
+| SiteReady Direct Web Scans (Total / Email S-30) | **0** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | BaiPiaoJi $9.90 / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(SiteReady + Sponsor clicks) / Post-submit views` |
-| SiteReady Remote MCP Calls (External vs CI Excluded) | **246** (CI excluded: 907) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| S-Tier 1-to-1 Founder Outreach Queue | Sent: **60** / Remaining: **189** (Mode: `daily_cap_60_reached`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
+| SiteReady Remote MCP Calls (External vs CI Excluded) | **286** (CI excluded: 954) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| S-Tier 1-to-1 Founder Outreach Queue | Sent: **60** / Remaining: **191** (Mode: `daily_cap_60_reached`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
