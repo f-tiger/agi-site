@@ -1,0 +1,877 @@
+#!/usr/bin/env node
+/**
+ * Autonomous 6-Hour CMO Revenue Monitor, Funnel Attribution & Self-Healing Loop.
+ *
+ * Strictly zero recurring/paid API spend ($0), zero PII/secret persistence, and
+ * hard separation between impressions, scans, clicks, checkout intent, $0 test
+ * rows, and verified paid revenue (amount_paid > 0).
+ */
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  CAMPAIGN_ID,
+  buildQueueReceiptEmail,
+  selectStrictSTierCandidates,
+} from '../../sites/baipiaoji/scripts/pilot-s30-outreach.mjs';
+
+export const DEFAULT_ACCOUNT_ID = '7e9f369c0c394fc3d5f4f8cf45a3e292';
+export const DEFAULT_BPJ_D1_ID = '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05';
+export const SITEREADY_INDEXNOW_KEY = 'e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f';
+
+export const KNOWN_CREEM_PRODUCTS = {
+  prod_59Q9WyDkWlvvUyZstynSOy: { site: 'baipiaoji', label: 'BPJ 14d Category Sponsor ($9.90)' },
+  prod_3dXQfjWEMWa7gpydvXAO0y: { site: 'siteready', label: 'SiteReady Starter Snapshot ($9.90)' },
+  prod_4i7fUimuVh5lmovhEzztFy: { site: 'siteready', label: 'SiteReady Indie Pro ($29)' },
+  prod_2urk07gOoC53JLM10gQ4jL: { site: 'siteready', label: 'SiteReady Agency ($99)' },
+  prod_4jrI4Tyb0mp9bn5KJDV7ve: { site: 'siteready', label: 'SiteReady Legacy Starter' },
+  prod_1FtJuHnYj2bvv0hqKiw0Au: { site: 'siteready', label: 'SiteReady Legacy Pro' },
+  prod_1iWTbTRtzAjGdtehBymJK6: { site: 'siteready', label: 'SiteReady Legacy Agency' },
+};
+
+const SITEREADY_MONEY_URLS = [
+  'https://siteready.agiscorecard.com/',
+  'https://siteready.agiscorecard.com/pricing',
+  'https://siteready.agiscorecard.com/pricing.md',
+  'https://siteready.agiscorecard.com/mcp',
+  'https://siteready.agiscorecard.com/llms.txt',
+];
+
+function isoDay(offsetDays = 0, nowMs = Date.now()) {
+  return new Date(nowMs - offsetDays * 86400_000).toISOString().slice(0, 10);
+}
+
+function sha256Short(input) {
+  return createHash('sha256').update(String(input)).digest('hex').slice(0, 16);
+}
+
+/**
+ * Summarizes Creem transactions while strictly separating verified paid orders
+ * (amount_paid > 0) from $0 promo/test transactions and stripping all customer PII.
+ */
+export function summarizeCreemTransactions(items = []) {
+  let verifiedPaidOrders = 0;
+  let verifiedGrossCents = 0;
+  let refundedCents = 0;
+  let zeroDollarTestOrPromoOrders = 0;
+  const byProduct = {};
+
+  for (const tx of items) {
+    if (!tx || typeof tx !== 'object') continue;
+    const status = String(tx.status || '').toLowerCase();
+    const amountPaid = Number(tx.amount_paid ?? 0) || 0;
+    const refunded = Number(tx.refunded_amount ?? 0) || 0;
+    const prodId =
+      typeof tx.product === 'string'
+        ? tx.product
+        : typeof tx.product?.id === 'string'
+          ? tx.product.id
+          : typeof tx.order?.product === 'string'
+            ? tx.order.product
+            : 'unknown_product';
+
+    if (amountPaid <= 0) {
+      zeroDollarTestOrPromoOrders += 1;
+      continue;
+    }
+
+    if (status === 'paid' || status === 'completed' || status === 'succeeded') {
+      verifiedPaidOrders += 1;
+      verifiedGrossCents += amountPaid;
+      refundedCents += refunded;
+      const meta = KNOWN_CREEM_PRODUCTS[prodId] || { site: 'other', label: prodId };
+      if (!byProduct[prodId]) {
+        byProduct[prodId] = {
+          productId: prodId,
+          site: meta.site,
+          label: meta.label,
+          paidOrders: 0,
+          netCents: 0,
+        };
+      }
+      byProduct[prodId].paidOrders += 1;
+      byProduct[prodId].netCents += Math.max(0, amountPaid - refunded);
+    }
+  }
+
+  const verifiedNetCents = Math.max(0, verifiedGrossCents - refundedCents);
+  return {
+    verifiedPaidOrders,
+    verifiedGrossUsd: Number((verifiedGrossCents / 100).toFixed(2)),
+    refundedUsd: Number((refundedCents / 100).toFixed(2)),
+    verifiedNetUsd: Number((verifiedNetCents / 100).toFixed(2)),
+    zeroDollarTestOrPromoOrders,
+    byProduct: Object.values(byProduct),
+  };
+}
+
+export async function fetchCreemRevenue({ creemApiKey, fetchImpl = fetch }) {
+  if (!creemApiKey) {
+    return { configured: false, error: 'missing_creem_api_key', summary: summarizeCreemTransactions([]) };
+  }
+  try {
+    const res = await fetchImpl('https://api.creem.io/v1/transactions/search?page_size=50', {
+      method: 'GET',
+      headers: {
+        'x-api-key': creemApiKey,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!res.ok) {
+      return {
+        configured: true,
+        error: `creem_http_${res.status}`,
+        summary: summarizeCreemTransactions([]),
+      };
+    }
+    const data = await res.json();
+    const items = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
+    return {
+      configured: true,
+      error: null,
+      summary: summarizeCreemTransactions(items),
+    };
+  } catch (err) {
+    return {
+      configured: true,
+      error: `creem_network_error:${err?.name || 'error'}`,
+      summary: summarizeCreemTransactions([]),
+    };
+  }
+}
+
+export async function d1Query({
+  accountId = DEFAULT_ACCOUNT_ID,
+  databaseId = DEFAULT_BPJ_D1_ID,
+  cfApiToken,
+  sql,
+  params = [],
+  fetchImpl = fetch,
+}) {
+  const res = await fetchImpl(
+    `https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${databaseId}/query`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfApiToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ sql, params }),
+      signal: AbortSignal.timeout(15000),
+    }
+  );
+  if (!res.ok) {
+    throw new Error(`D1 HTTP ${res.status}`);
+  }
+  const payload = await res.json();
+  const first = Array.isArray(payload?.result) ? payload.result[0] : null;
+  return Array.isArray(first?.results) ? first.results : [];
+}
+
+export async function collectD1FunnelMetrics({
+  accountId = DEFAULT_ACCOUNT_ID,
+  databaseId = DEFAULT_BPJ_D1_ID,
+  cfApiToken,
+  nowMs = Date.now(),
+  fetchImpl = fetch,
+}) {
+  if (!cfApiToken) {
+    return { configured: false, error: 'missing_cf_api_token' };
+  }
+
+  const day24h = isoDay(1, nowMs);
+  const day7d = isoDay(6, nowMs);
+
+  const tablesRows = await d1Query({
+    accountId,
+    databaseId,
+    cfApiToken,
+    sql: "SELECT name FROM sqlite_schema WHERE type='table'",
+    fetchImpl,
+  });
+  const tables = new Set(tablesRows.map((r) => String(r.name)));
+
+  let submissions24h = 0;
+  let submissions7d = 0;
+  let submissionsTotal = 0;
+  let sTierReadyCount = 0;
+
+  if (tables.has('submissions')) {
+    const subAgg = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT
+              COUNT(*) AS total,
+              SUM(CASE WHEN created >= ? THEN 1 ELSE 0 END) AS last_24h,
+              SUM(CASE WHEN created >= ? THEN 1 ELSE 0 END) AS last_7d
+            FROM submissions
+            WHERE name NOT LIKE '__ci%'`,
+      params: [day24h, day7d],
+      fetchImpl,
+    });
+    submissionsTotal = Number(subAgg[0]?.total) || 0;
+    submissions24h = Number(subAgg[0]?.last_24h) || 0;
+    submissions7d = Number(subAgg[0]?.last_7d) || 0;
+
+    const rawSubs = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800",
+      fetchImpl,
+    });
+    const sentHashes = new Set();
+    if (tables.has('pilot_outreach_log')) {
+      const sentRows = await d1Query({
+        accountId,
+        databaseId,
+        cfApiToken,
+        sql: 'SELECT email_sha256 FROM pilot_outreach_log WHERE campaign = ?',
+        params: [CAMPAIGN_ID],
+        fetchImpl,
+      });
+      for (const sr of sentRows) sentHashes.add(String(sr.email_sha256));
+    }
+    sTierReadyCount = selectStrictSTierCandidates(rawSubs, {
+      alreadySentHashes: sentHashes,
+      limit: 500,
+    }).length;
+  }
+
+  const funnel7d = {
+    submitPostViews: 0,
+    vendorCardViews: 0,
+    livePreflightScans: 0,
+    siteReadyClicks: 0,
+    sponsorCtaClicks: 0,
+    vendorWaitDismissals: 0,
+    adPageViews: 0,
+  };
+
+  if (tables.has('hits')) {
+    const hitRows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT path, COUNT(*) AS n
+            FROM hits
+            WHERE d >= ?
+              AND path IN (
+                '/biz/from-submit/view',
+                '/biz/trigger/vendor-view',
+                '/biz/preflight/ok',
+                '/biz/siteready/click',
+                '/biz/trigger/vendor-sponsor',
+                '/biz/trigger/vendor-wait',
+                '/biz/trigger/ad-view'
+              )
+            GROUP BY path`,
+      params: [day7d],
+      fetchImpl,
+    });
+    const map = new Map(hitRows.map((r) => [String(r.path), Number(r.n) || 0]));
+    funnel7d.submitPostViews = map.get('/biz/from-submit/view') || 0;
+    funnel7d.vendorCardViews = map.get('/biz/trigger/vendor-view') || 0;
+    funnel7d.livePreflightScans = map.get('/biz/preflight/ok') || 0;
+    funnel7d.siteReadyClicks = map.get('/biz/siteready/click') || 0;
+    funnel7d.sponsorCtaClicks = map.get('/biz/trigger/vendor-sponsor') || 0;
+    funnel7d.vendorWaitDismissals = map.get('/biz/trigger/vendor-wait') || 0;
+    funnel7d.adPageViews = map.get('/biz/trigger/ad-view') || 0;
+  }
+
+  const totalActionClicks = funnel7d.siteReadyClicks + funnel7d.sponsorCtaClicks;
+  const postSubmitActionCtrPct =
+    funnel7d.submitPostViews > 0
+      ? Number(((totalActionClicks / funnel7d.submitPostViews) * 100).toFixed(2))
+      : 0;
+
+  let bpjCardDraftsCreated = 0;
+  let bpjCardPaidOrders = 0;
+  if (tables.has('bpj_ad_checkout')) {
+    const coRows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT
+              COUNT(*) AS drafts,
+              SUM(CASE WHEN status IN ('paid', 'completed', 'active') THEN 1 ELSE 0 END) AS paid
+            FROM bpj_ad_checkout`,
+      fetchImpl,
+    });
+    bpjCardDraftsCreated = Number(coRows[0]?.drafts) || 0;
+    bpjCardPaidOrders = Number(coRows[0]?.paid) || 0;
+  }
+
+  let bpjWeb3OrdersIntent = 0;
+  let bpjWeb3PaidOrders = 0;
+  if (tables.has('ads_orders')) {
+    const w3Rows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT
+              COUNT(*) AS total,
+              SUM(CASE WHEN status IN ('paid', 'active', 'completed') THEN 1 ELSE 0 END) AS paid
+            FROM ads_orders`,
+      fetchImpl,
+    });
+    bpjWeb3OrdersIntent = Number(w3Rows[0]?.total) || 0;
+    bpjWeb3PaidOrders = Number(w3Rows[0]?.paid) || 0;
+  }
+
+  let mcpExternalCalls7d = 0;
+  let mcpCiCalls7d = 0;
+  if (tables.has('sr_mcp_telemetry')) {
+    const mcpRows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `SELECT traffic_class, SUM(calls) AS n
+            FROM sr_mcp_telemetry
+            WHERE day >= ?
+            GROUP BY traffic_class`,
+      params: [day7d],
+      fetchImpl,
+    });
+    for (const r of mcpRows) {
+      if (r.traffic_class === 'ci_probe') mcpCiCalls7d += Number(r.n) || 0;
+      else mcpExternalCalls7d += Number(r.n) || 0;
+    }
+  }
+
+  return {
+    configured: true,
+    error: null,
+    windowStart7d: day7d,
+    submissions: {
+      last24h: submissions24h,
+      last7d: submissions7d,
+      totalReal: submissionsTotal,
+      sTierUnsentReady: sTierReadyCount,
+    },
+    submitFunnel7d: {
+      ...funnel7d,
+      postSubmitActionCtrPct,
+    },
+    checkoutIntentAndOrders: {
+      bpjCardDraftsCreated,
+      bpjCardPaidOrders,
+      bpjWeb3OrdersIntent,
+      bpjWeb3PaidOrders,
+    },
+    siteReadyMcp7d: {
+      externalUnverifiedCalls: mcpExternalCalls7d,
+      ciProbeCallsExcluded: mcpCiCalls7d,
+    },
+  };
+}
+
+export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = fetch } = {}) {
+  const actionsTaken = [];
+  const alerts = [];
+
+  // 1. BaiPiaoJi Dual-Rail Doctor + Web3 Auto-Heal
+  let bpjDoctor = null;
+  try {
+    const r = await fetchImpl('https://baipiaoji.com/api/ads?doctor=1', {
+      headers: { Accept: 'application/json', 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+      signal: AbortSignal.timeout(12000),
+    });
+    bpjDoctor = r.ok ? await r.json() : null;
+  } catch {
+    bpjDoctor = null;
+  }
+
+  if (
+    bpjDoctor?.web3?.configured &&
+    bpjDoctor?.web3?.enabled &&
+    !bpjDoctor?.web3?.watch_healthy &&
+    adsWatchSecret &&
+    adsWatchSecret.length >= 32
+  ) {
+    try {
+      const healRes = await fetchImpl('https://baipiaoji.com/api/ad-web3-watch', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adsWatchSecret}` },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (healRes.ok) {
+        actionsTaken.push('auto_healed_bpj_web3_watch_heartbeat');
+        const r2 = await fetchImpl('https://baipiaoji.com/api/ads?doctor=1', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (r2.ok) bpjDoctor = await r2.json();
+      }
+    } catch {
+      alerts.push('bpj_web3_auto_heal_failed');
+    }
+  }
+
+  const bpjHealthy = Boolean(
+    bpjDoctor?.ok &&
+      bpjDoctor?.selling &&
+      bpjDoctor?.mode === 'live' &&
+      bpjDoctor?.rails?.card &&
+      bpjDoctor?.rails?.wallet &&
+      Number(bpjDoctor?.price_cents) === 990
+  );
+  if (!bpjHealthy) alerts.push('bpj_dual_rail_doctor_degraded');
+
+  // 2. SiteReady AI ($9.90 / $29 / $99 + /pricing.md + /api/mcp + agentready 301)
+  let siteReadyHealthy = false;
+  let siteReadyMcpLive = false;
+  let agentReady301Ok = false;
+  try {
+    const [prMd, mcpInit, ar301] = await Promise.all([
+      fetchImpl('https://siteready.agiscorecard.com/pricing.md', {
+        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetchImpl('https://siteready.agiscorecard.com/api/mcp?__qa=1', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: { protocolVersion: '2025-06-18' },
+        }),
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetchImpl('https://agentready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com', {
+        redirect: 'manual',
+        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        signal: AbortSignal.timeout(10000),
+      }),
+    ]);
+
+    const mdBody = prMd.ok ? await prMd.text() : '';
+    siteReadyHealthy = prMd.ok && mdBody.includes('$9.90') && mdBody.includes('$29');
+
+    if (mcpInit.ok) {
+      const j = await mcpInit.json().catch(() => null);
+      siteReadyMcpLive = j?.result?.serverInfo?.version === '1.0.0';
+    }
+
+    const loc = ar301.headers.get('location') || '';
+    agentReady301Ok =
+      ar301.status === 301 &&
+      loc.startsWith('https://siteready.agiscorecard.com/') &&
+      loc.includes('url=https%3A%2F%2Fagiscorecard.com');
+  } catch {
+    siteReadyHealthy = false;
+  }
+  if (!siteReadyHealthy) alerts.push('siteready_pricing_md_unavailable');
+  if (!siteReadyMcpLive) alerts.push('siteready_remote_mcp_unavailable');
+  if (!agentReady301Ok) alerts.push('agentready_301_consolidation_broken');
+
+  // 3. Affiliate Storefronts (EcoBack DE getecoback-21 & TheDollScout US ecoback0d-20)
+  let ecoHealthy = false;
+  let tdsHealthy = false;
+  try {
+    const [ecoRes, tdsRes] = await Promise.all([
+      fetchImpl('https://getecoback.com/', {
+        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetchImpl('https://thedollscout.com/', {
+        headers: { 'User-Agent': 'cmo-revenue-monitor/1.0 (+ci)' },
+        signal: AbortSignal.timeout(10000),
+      }),
+    ]);
+    const ecoHtml = ecoRes.ok ? await ecoRes.text() : '';
+    const tdsHtml = tdsRes.ok ? await tdsRes.text() : '';
+    ecoHealthy = ecoRes.status === 200 && ecoHtml.includes('getecoback-21');
+    tdsHealthy = tdsRes.status === 200 && tdsHtml.includes('ecoback0d-20');
+  } catch {
+    // leave false
+  }
+  if (!ecoHealthy) alerts.push('getecoback_affiliate_tag_missing_or_down');
+  if (!tdsHealthy) alerts.push('thedollscout_affiliate_tag_missing_or_down');
+
+  return {
+    rails: {
+      bpjDualRail990: bpjHealthy,
+      bpjWeb3WatchHealthy: Boolean(bpjDoctor?.web3?.watch_healthy),
+      siteReadyPricingMd: siteReadyHealthy,
+      siteReadyRemoteMcp: siteReadyMcpLive,
+      agentReady301Consolidation: agentReady301Ok,
+      ecoBackAmazonDe: ecoHealthy,
+      theDollScoutAmazonUs: tdsHealthy,
+    },
+    actionsTaken,
+    alerts,
+  };
+}
+
+export async function maybePushSiteReadyIndexNow({ state = {}, fetchImpl = fetch } = {}) {
+  const fingerprint = sha256Short(
+    JSON.stringify({ urls: SITEREADY_MONEY_URLS, pricingVersion: '990-29-99-mcp-v1' })
+  );
+  if (state.lastSiteReadyIndexNowHash === fingerprint) {
+    return { pushed: false, reason: 'unchanged_fingerprint', fingerprint };
+  }
+  try {
+    const res = await fetchImpl('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: 'siteready.agiscorecard.com',
+        key: SITEREADY_INDEXNOW_KEY,
+        keyLocation: `https://siteready.agiscorecard.com/${SITEREADY_INDEXNOW_KEY}.txt`,
+        urlList: SITEREADY_MONEY_URLS,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.status === 200 || res.status === 202) {
+      return { pushed: true, status: res.status, fingerprint, count: SITEREADY_MONEY_URLS.length };
+    }
+    return { pushed: false, reason: `indexnow_http_${res.status}`, fingerprint };
+  } catch {
+    return { pushed: false, reason: 'indexnow_network_error', fingerprint };
+  }
+}
+
+export async function maybeDispatchSTierOutreach({
+  accountId = DEFAULT_ACCOUNT_ID,
+  databaseId = DEFAULT_BPJ_D1_ID,
+  cfApiToken = '',
+  resendApiKey = '',
+  maxBatch = 15,
+  fetchImpl = fetch,
+} = {}) {
+  if (!cfApiToken) {
+    return { mode: 'skipped_no_cf_token', sent: 0 };
+  }
+
+  // Check 5% bounce circuit breaker first
+  let totalSentBefore = 0;
+  let totalBouncedBefore = 0;
+  const alreadySentHashes = new Set();
+
+  try {
+    const logs = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: 'SELECT email_sha256, status FROM pilot_outreach_log WHERE campaign = ?',
+      params: [CAMPAIGN_ID],
+      fetchImpl,
+    });
+    for (const row of logs) {
+      alreadySentHashes.add(String(row.email_sha256));
+      totalSentBefore += 1;
+      if (String(row.status).startsWith('bounced') || String(row.status) === 'failed') {
+        totalBouncedBefore += 1;
+      }
+    }
+  } catch {
+    return { mode: 'skipped_outreach_log_unavailable', sent: 0 };
+  }
+
+  const bounceRate = totalSentBefore > 0 ? totalBouncedBefore / totalSentBefore : 0;
+  if (totalSentBefore >= 5 && bounceRate > 0.05) {
+    return {
+      mode: 'circuit_breaker_tripped_bounce_gt_5pct',
+      sent: 0,
+      bounceRatePct: Number((bounceRate * 100).toFixed(2)),
+    };
+  }
+
+  // Determine outbound provider readiness ($0 cost strictly)
+  let provider = null;
+  if (resendApiKey) {
+    provider = 'resend_free_api';
+  } else {
+    try {
+      const limRes = await fetchImpl(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/limits`,
+        {
+          headers: { Authorization: `Bearer ${cfApiToken}` },
+          signal: AbortSignal.timeout(8000),
+        }
+      );
+      if (limRes.ok) {
+        const limData = await limRes.json();
+        const recMode = limData?.result?.recipient_mode;
+        if (recMode && recMode !== 'verified_only') {
+          provider = 'cloudflare_email_sending';
+        }
+      }
+    } catch {
+      provider = null;
+    }
+  }
+
+  if (!provider) {
+    return {
+      mode: 'standby_cloudflare_verified_only_zero_cost',
+      sent: 0,
+      alreadySentTotal: totalSentBefore,
+    };
+  }
+
+  // Fetch unsubscribed set & S-Tier candidates
+  const unsubSet = new Set();
+  try {
+    const unsubs = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: "SELECT lower(trim(email)) AS em FROM subs WHERE status IN ('unsubscribed', 'unsub', 'blocked')",
+      fetchImpl,
+    });
+    for (const u of unsubs) if (u.em) unsubSet.add(String(u.em));
+  } catch {
+    // subs table optional
+  }
+
+  const rawSubs = await d1Query({
+    accountId,
+    databaseId,
+    cfApiToken,
+    sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 600",
+    fetchImpl,
+  });
+
+  const batch = selectStrictSTierCandidates(rawSubs, {
+    unsubscribed: unsubSet,
+    alreadySentHashes,
+    limit: maxBatch,
+  });
+
+  let sentNow = 0;
+  for (const cand of batch) {
+    const msg = buildQueueReceiptEmail(cand);
+    let ok = false;
+    if (provider === 'resend_free_api') {
+      const r = await fetchImpl('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'BaiPiaoJi Editorial <verify@baipiaoji.com>',
+          to: [cand.email],
+          reply_to: 'hello@baipiaoji.com',
+          subject: msg.subject,
+          text: msg.text,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      ok = r.ok;
+    } else if (provider === 'cloudflare_email_sending') {
+      const r = await fetchImpl(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cfApiToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: { email: 'verify@baipiaoji.com', name: 'BaiPiaoJi Editorial' },
+            to: [cand.email],
+            reply_to: 'hello@baipiaoji.com',
+            subject: msg.subject,
+            text: msg.text,
+          }),
+          signal: AbortSignal.timeout(10000),
+        }
+      );
+      ok = r.ok;
+    }
+
+    await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: `INSERT OR IGNORE INTO pilot_outreach_log (email_sha256, host, campaign, status, sent_at)
+            VALUES (?, ?, ?, ?, datetime('now'))`,
+      params: [cand.emailHash, cand.host, CAMPAIGN_ID, ok ? 'sent' : 'failed'],
+      fetchImpl,
+    });
+    if (ok) sentNow += 1;
+  }
+
+  return {
+    mode: `active_${provider}`,
+    attempted: batch.length,
+    sent: sentNow,
+    alreadySentTotal: totalSentBefore + sentNow,
+  };
+}
+
+export function diagnoseNextBestAction(report) {
+  const alerts = report.railHealth?.alerts || [];
+  if (alerts.length > 0) {
+    return `URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> ${alerts.join(', ')}`;
+  }
+  const netUsd = report.creem?.summary?.verifiedNetUsd || 0;
+  const views = report.d1?.submitFunnel7d?.submitPostViews || 0;
+  const scans = report.d1?.submitFunnel7d?.livePreflightScans || 0;
+  const clicks =
+    (report.d1?.submitFunnel7d?.siteReadyClicks || 0) +
+    (report.d1?.submitFunnel7d?.sponsorCtaClicks || 0);
+  const drafts =
+    (report.d1?.checkoutIntentAndOrders?.bpjCardDraftsCreated || 0) +
+    (report.d1?.checkoutIntentAndOrders?.bpjWeb3OrdersIntent || 0);
+
+  if (netUsd > 0) {
+    return `REVENUE ACTIVE ($${netUsd.toFixed(2)} verified net): Double down on top-converting SKU and keep 6h rail watch green.`;
+  }
+  if (drafts > 0 && netUsd === 0) {
+    return `CHECKOUT DROPOFF DETECTED (${drafts} order draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.`;
+  }
+  if (views >= 20 && clicks === 0) {
+    return `POST-SUBMIT CTR BOTTLENECK (${views} post-submit views, ${scans} live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.`;
+  }
+  return `FUNNEL ARMED & COLLECTING POST-DEPLOY COHORT (${report.d1?.submissions?.last24h ?? 0} new founder submissions in 24h, ${report.d1?.submissions?.sTierUnsentReady ?? 0} S-Tier founders queued): Monitor /biz/preflight/ok -> /biz/siteready/click conversion over next 4x6h cycles.`;
+}
+
+export function renderScoreboardMarkdown(report) {
+  const c = report.creem?.summary || {};
+  const sub = report.d1?.submissions || {};
+  const f = report.d1?.submitFunnel7d || {};
+  const co = report.d1?.checkoutIntentAndOrders || {};
+  const mcp = report.d1?.siteReadyMcp7d || {};
+  const r = report.railHealth?.rails || {};
+  const badge = (ok) => (ok ? 'PASS' : 'ALERT');
+
+  return [
+    '# Autonomous CMO Revenue & Funnel Scoreboard',
+    '',
+    `- **Last 6h Check (UTC)**: \`${report.generatedAt}\``,
+    `- **CMO Diagnosis**: **${report.cmoDiagnosis}**`,
+    `- **Automated Actions Executed**: \`${(report.actionsExecuted || []).join(', ') || 'none_needed'}\``,
+    '',
+    '## 1. Verified Revenue vs. Checkout Intent (Strict Separation)',
+    '',
+    '| Metric | Reading | Evidence Class |',
+    '| --- | --- | --- |',
+    `| **Creem Verified Net Revenue (USD)** | **$${Number(c.verifiedNetUsd || 0).toFixed(2)}** (${c.verifiedPaidOrders || 0} paid orders) | Verified Paid Revenue (\`amount_paid > 0\`) |`,
+    `| Creem $0 Test / Promo Rows Excluded | ${c.zeroDollarTestOrPromoOrders || 0} | Test / Non-Revenue (Excluded) |`,
+    `| BaiPiaoJi Card Checkout Drafts Created | ${co.bpjCardDraftsCreated || 0} (Paid: ${co.bpjCardPaidOrders || 0}) | Checkout Intent -> Verified Paid |`,
+    `| BaiPiaoJi Web3 BSC USDT Orders Created | ${co.bpjWeb3OrdersIntent || 0} (Paid: ${co.bpjWeb3PaidOrders || 0}) | Checkout Intent -> On-Chain Paid |`,
+    '',
+    '## 2. Inbound Founder & IDE Acquisition Funnel (7-Day Rolling Window)',
+    '',
+    '| Stage | Count | Notes |',
+    '| --- | --- | --- |',
+    `| New Real Tool Submissions (Last 24h / 7d / Total) | **${sub.last24h ?? 'n/a'}** / **${sub.last7d ?? 'n/a'}** / ${sub.totalReal ?? 'n/a'} | Organic Feishu/Tencent-doc founder inflow |`,
+    `| Post-Submit Receipt Views (\`/biz/from-submit/view\`) | ${f.submitPostViews ?? 0} | Founders seeing post-submit receipt card |`,
+    `| Live 1.5s Domain Preflight Scans (\`/biz/preflight/ok\`) | ${f.livePreflightScans ?? 0} | Auto-audited WCAG 2.2 AA & \`llms.txt\` on founder URL |`,
+    `| SiteReady $9.90 Fix-Pack Clicks (\`/biz/siteready/click\`) | ${f.siteReadyClicks ?? 0} | High-intent clicks to \`siteready.agiscorecard.com/?url=\` |`,
+    `| BaiPiaoJi $9.90 / 14d Sponsor Clicks (\`vendor-sponsor\`) | ${f.sponsorCtaClicks ?? 0} | High-intent clicks to prefilled \`/advertise#adForm\` |`,
+    `| **Post-Submit Commercial CTR** | **${Number(f.postSubmitActionCtrPct || 0).toFixed(2)}%** | Closed-window \`(SiteReady + Sponsor clicks) / Post-submit views\` |`,
+    `| SiteReady Remote MCP Calls (External vs CI Excluded) | **${mcp.externalUnverifiedCalls ?? 0}** (CI excluded: ${mcp.ciProbeCallsExcluded ?? 0}) | Bounded zero-PII counter (\`io.github.f-tiger/siteready-ai\`) |`,
+    `| S-Tier 1-to-1 Founder Outreach Queue | ${sub.sTierUnsentReady ?? 0} ready (Mode: \`${report.outreach?.mode || 'standby'}\`) | Lifetime SHA-256 dedupe + 5% bounce circuit breaker |`,
+    '',
+    '## 3. 4-Site Payment & Affiliate Rail Health',
+    '',
+    '| Property / Rail | Status |',
+    '| --- | --- |',
+    `| \`baipiaoji.com\` $9.90 Creem Card + 9.90 USDT Dual-Rail | **${badge(r.bpjDualRail990)}** (Web3 watch: \`${r.bpjWeb3WatchHealthy ? 'healthy' : 'unhealthy'}\`) |`,
+    `| \`siteready.agiscorecard.com/pricing.md\` ($9.90 / $29 / $99) | **${badge(r.siteReadyPricingMd)}** |`,
+    `| \`siteready.agiscorecard.com/api/mcp\` (v1.0.0 Streamable-HTTP) | **${badge(r.siteReadyRemoteMcp)}** |`,
+    `| \`agentready.agiscorecard.com\` 301 Consolidation (\`?url=\` passthrough) | **${badge(r.agentReady301Consolidation)}** |`,
+    `| \`getecoback.com\` Amazon DE Affiliate (\`getecoback-21\`) | **${badge(r.ecoBackAmazonDe)}** |`,
+    `| \`thedollscout.com\` Amazon US Affiliate (\`ecoback0d-20\`) | **${badge(r.theDollScoutAmazonUs)}** |`,
+    '',
+  ].join('\n');
+}
+
+export async function runCmoLoop({
+  env = process.env,
+  outDir = path.resolve(process.cwd(), 'data/cmo-monitor'),
+  fetchImpl = fetch,
+  nowMs = Date.now(),
+} = {}) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const statePath = path.join(outDir, 'state.json');
+  let prevState = {};
+  if (fs.existsSync(statePath)) {
+    try {
+      prevState = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+    } catch {
+      prevState = {};
+    }
+  }
+
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim() || DEFAULT_ACCOUNT_ID;
+  const cfApiToken = env.CLOUDFLARE_API_TOKEN?.trim() || '';
+  const creemApiKey = (env.CREEM_LIVE_API_KEY || env.CREEM_API_KEY || '').trim();
+  const adsWatchSecret = env.ADS_WATCH_SECRET?.trim() || '';
+  const resendApiKey = env.RESEND_API_KEY?.trim() || '';
+
+  const [creem, d1, railHealth, indexNow, outreach] = await Promise.all([
+    fetchCreemRevenue({ creemApiKey, fetchImpl }),
+    collectD1FunnelMetrics({ accountId, cfApiToken, nowMs, fetchImpl }).catch((err) => ({
+      configured: Boolean(cfApiToken),
+      error: err?.message || 'd1_query_failed',
+    })),
+    auditAndHealFleetRails({ adsWatchSecret, fetchImpl }),
+    maybePushSiteReadyIndexNow({ state: prevState, fetchImpl }),
+    maybeDispatchSTierOutreach({
+      accountId,
+      cfApiToken,
+      resendApiKey,
+      fetchImpl,
+    }),
+  ]);
+
+  const actionsExecuted = [...(railHealth.actionsTaken || [])];
+  if (indexNow.pushed) actionsExecuted.push(`pushed_siteready_indexnow_${indexNow.count}_urls`);
+  if ((outreach.sent || 0) > 0) actionsExecuted.push(`dispatched_s_tier_receipts_${outreach.sent}`);
+
+  const nextState = {
+    ...prevState,
+    lastRunAt: new Date(nowMs).toISOString(),
+    lastSiteReadyIndexNowHash: indexNow.pushed
+      ? indexNow.fingerprint
+      : prevState.lastSiteReadyIndexNowHash || null,
+  };
+
+  const report = {
+    generatedAt: new Date(nowMs).toISOString(),
+    creem,
+    d1,
+    railHealth,
+    indexNow,
+    outreach,
+    actionsExecuted,
+    cmoDiagnosis: '',
+  };
+  report.cmoDiagnosis = diagnoseNextBestAction(report);
+
+  const scoreboardMd = renderScoreboardMarkdown(report);
+  fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(path.join(outDir, 'scoreboard.md'), scoreboardMd, 'utf8');
+
+  if (env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(env.GITHUB_STEP_SUMMARY, scoreboardMd + '\n', 'utf8');
+  }
+
+  return { report, scoreboardMd };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { report } = await runCmoLoop();
+  console.log(
+    JSON.stringify({
+      ok: true,
+      generatedAt: report.generatedAt,
+      verifiedNetUsd: report.creem?.summary?.verifiedNetUsd ?? 0,
+      alerts: report.railHealth?.alerts ?? [],
+      cmoDiagnosis: report.cmoDiagnosis,
+    })
+  );
+}

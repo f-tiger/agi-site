@@ -1,0 +1,129 @@
+name: Publish SiteReady AI MCP server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/siteready-sync/server.json', '.github/workflows/siteready-mcp-publish.yml']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/siteready-sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sanity — manifest points at live endpoint and <= 100 char description
+        run: |
+          python3 - <<'PY'
+          import json
+          m = json.load(open('server.json', encoding='utf-8'))
+          assert m['name'] == 'io.github.f-tiger/siteready-ai', m['name']
+          assert m['remotes'][0]['url'] == 'https://siteready.agiscorecard.com/api/mcp', m['remotes']
+          assert m['websiteUrl'] == 'https://siteready.agiscorecard.com/mcp', m['websiteUrl']
+          assert len(m['description']) <= 100, f"description {len(m['description'])} chars > 100"
+          print('manifest ok:', m['name'], m['version'], '| description', len(m['description']), 'chars')
+          PY
+
+      - name: Install mcp-publisher
+        run: |
+          OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+          ARCH=$(uname -m); [ "$ARCH" = "x86_64" ] && ARCH=amd64; [ "$ARCH" = "aarch64" ] && ARCH=arm64
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Verify live production MCP version, 3-tool contract, observability & /pricing.md before Registry publish
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          UA='siteready-deploy-selfcheck-bot (+ci; classified as ci_probe by design)'
+          ok=0
+          for try in $(seq 1 60); do
+            GOT=$(curl -s -X POST -A "$UA" "https://siteready.agiscorecard.com/api/mcp?__qa=1" \
+              -H 'content-type: application/json' \
+              --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['serverInfo']['version'])" 2>/dev/null || echo "")
+            if [ "$GOT" = "$WANT" ]; then
+              curl -s -X POST -A "$UA" "https://siteready.agiscorecard.com/api/mcp?__qa=1" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' -o mcp_list.json || true
+              curl -s -X POST -A "$UA" "https://siteready.agiscorecard.com/api/mcp?__qa=1" -H 'content-type: application/json' \
+                --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_fix_pack_options","arguments":{"url":"https://agiscorecard.com"}}}' -o mcp_opt.json || true
+              curl -s -A "$UA" "https://siteready.agiscorecard.com/api/mcp?days=7" -H 'accept: application/json' -o mcp_obs.json || true
+              curl -s -A "$UA" "https://siteready.agiscorecard.com/pricing.md" -o pricing_md.txt || true
+              if python3 - <<'PY'
+          import json
+          lst = json.load(open('mcp_list.json', encoding='utf-8'))
+          names = [t['name'] for t in lst['result']['tools']]
+          assert names == ['audit_site_readiness', 'preview_llms_txt', 'get_fix_pack_options'], names
+          opt = json.load(open('mcp_opt.json', encoding='utf-8'))
+          assert opt['result']['isError'] is False, opt
+          parsed = json.loads(opt['result']['content'][0]['text'])
+          assert [p['priceUsd'] for p in parsed['plans']] == [9.9, 29, 99], parsed
+          obs = json.load(open('mcp_obs.json', encoding='utf-8'))
+          assert obs['ok'] is True and obs['observability']['measurementStartedOn'] == '2026-12-08', obs
+          md = open('pricing_md.txt', encoding='utf-8').read()
+          assert '$9.90' in md and 'Starter Snapshot' in md, md[:200]
+          print('Live MCP version, 3-tool contract, observability & /pricing.md verified.')
+          PY
+              then
+                ok=1
+                break
+              fi
+            fi
+            echo "Waiting for live SiteReady MCP $WANT (currently '$GOT', attempt $try/60)..."
+            sleep 5
+          done
+          rm -f mcp_list.json mcp_opt.json mcp_obs.json pricing_md.txt
+          [ "$ok" = "1" ] || { echo "::error::Live SiteReady MCP did not converge to $WANT before Registry publish"; exit 1; }
+
+      - name: Check if target version is already active in Official MCP Registry
+        id: reg_check
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          ALREADY=$(curl -s "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fsiteready-ai/versions/latest" \
+            | python3 -c "import json,sys; j=json.load(sys.stdin); srv=j.get('server',{}); meta=j.get('_meta',{}).get('io.modelcontextprotocol.registry/official',{}); print('1' if srv.get('version') == '$WANT' and meta.get('status') == 'active' and meta.get('isLatest') is True else '0')" 2>/dev/null || echo 0)
+          echo "already_active=$ALREADY" >> "$GITHUB_OUTPUT"
+          echo "Registry versions/latest already_active=$ALREADY for target $WANT"
+
+      - name: Login via GitHub OIDC
+        if: steps.reg_check.outputs.already_active != '1'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json
+        if: steps.reg_check.outputs.already_active != '1'
+        run: ./mcp-publisher publish || echo "::warning::mcp-publisher returned non-zero (verifying Registry versions/latest below)"
+
+      - name: Verify Official MCP Registry versions/latest matches server.json
+        run: |
+          WANT=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          ok=0
+          for try in $(seq 1 12); do
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fsiteready-ai/versions/latest" -o reg_latest.json 2>/dev/null; then
+              if python3 - "$WANT" <<'PY'
+          import json, sys
+          want = sys.argv[1]
+          j = json.load(open("reg_latest.json", encoding="utf-8"))
+          srv = j.get("server", {})
+          meta = j.get("_meta", {}).get("io.modelcontextprotocol.registry/official", {})
+          assert srv.get("name") == "io.github.f-tiger/siteready-ai", srv.get("name")
+          assert srv.get("version") == want, f"registry version {srv.get('version')} != {want}"
+          assert srv.get("remotes", [{}])[0].get("url") == "https://siteready.agiscorecard.com/api/mcp", srv.get("remotes")
+          assert meta.get("status") == "active", meta
+          assert meta.get("isLatest") is True, meta
+          print("OK    Official MCP Registry active latest:", srv["name"], srv["version"])
+          PY
+              then
+                ok=1
+                break
+              fi
+            fi
+            echo "Waiting for Registry versions/latest to reflect $WANT (attempt $try/12)..."
+            sleep 5
+          done
+          rm -f reg_latest.json
+          [ "$ok" = "1" ] || { echo "::error::Official MCP Registry versions/latest did not match $WANT"; exit 1; }

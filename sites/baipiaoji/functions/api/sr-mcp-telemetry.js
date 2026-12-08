@@ -1,0 +1,215 @@
+// Bounded, zero-PII D1 aggregate counter & 7-day reporting window for SiteReady AI remote MCP
+// (AGENTS.md 2026-11-27 fleet MCP observability requirement).
+// Rejects any non-enum string so customer inputs, URLs, IPs, or identities can never enter D1.
+
+export const MEASUREMENT_STARTED_ON = '2026-12-08';
+
+export const ALLOWED_TOOLS = new Set([
+  'initialize',
+  'tools/list',
+  'audit_site_readiness',
+  'preview_llms_txt',
+  'get_fix_pack_options',
+  'unsupported_method',
+]);
+
+export const ALLOWED_OUTCOMES = new Set([
+  'ok',
+  'invalid_input',
+  'ssrf_blocked',
+  'upstream_error',
+  'method_not_found',
+]);
+
+export const ALLOWED_TRAFFIC_CLASSES = new Set([
+  'ci_probe',
+  'external_unverified',
+]);
+
+const CLIENT_FAMILIES = ['chatgpt', 'claude', 'cursor', 'vscode', 'copilot', 'gemini', 'windsurf'];
+export const ALLOWED_CLIENT_SIGNALS = new Set([
+  'unknown',
+  ...CLIENT_FAMILIES.flatMap((f) => [`client_info:${f}`, `user_agent:${f}`]),
+]);
+
+const CREATE_TABLE_SQL = `
+CREATE TABLE IF NOT EXISTS sr_mcp_telemetry (
+  day TEXT NOT NULL,
+  tool TEXT NOT NULL,
+  outcome TEXT NOT NULL,
+  traffic_class TEXT NOT NULL,
+  client_signal TEXT NOT NULL,
+  calls INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, tool, outcome, traffic_class, client_signal)
+)`;
+
+const json = (obj, status = 200) =>
+  new Response(JSON.stringify(obj), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+
+export function isExcludedByPrivacyOrQa(request) {
+  const dnt = (request.headers.get('dnt') || '').trim();
+  const gpc = (request.headers.get('sec-gpc') || '').trim();
+  const qaHdr = (request.headers.get('x-qa-skip-telemetry') || '').trim();
+  if (dnt === '1' || gpc === '1' || qaHdr === '1') return true;
+  try {
+    const u = new URL(request.url);
+    return ['qa', '__qa', 'dnt'].some((k) => u.searchParams.has(k));
+  } catch {
+    return false;
+  }
+}
+
+function isoDayOffset(daysAgo = 0) {
+  const d = new Date(Date.now() - daysAgo * 86400_000);
+  return d.toISOString().slice(0, 10);
+}
+
+export async function ensureSrMcpTable(db) {
+  await db.prepare(CREATE_TABLE_SQL).run();
+}
+
+export async function onRequestPost({ request, env }) {
+  if (isExcludedByPrivacyOrQa(request)) {
+    return json({ ok: true, recorded: false, reason: 'privacy_or_qa_exclusion' }, 200);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, code: 'bad_json' }, 400);
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return json({ ok: false, code: 'bad_payload' }, 400);
+  }
+
+  const allowedKeys = new Set(['tool', 'outcome', 'trafficClass', 'clientSignal', 'authPrincipal']);
+  for (const key of Object.keys(body)) {
+    if (!allowedKeys.has(key)) {
+      return json({ ok: false, code: 'unexpected_field' }, 400);
+    }
+  }
+
+  const tool = String(body.tool || '');
+  const outcome = String(body.outcome || '');
+  const trafficClass = String(body.trafficClass || '');
+  const clientSignal = String(body.clientSignal || '');
+
+  if (
+    !ALLOWED_TOOLS.has(tool) ||
+    !ALLOWED_OUTCOMES.has(outcome) ||
+    !ALLOWED_TRAFFIC_CLASSES.has(trafficClass) ||
+    !ALLOWED_CLIENT_SIGNALS.has(clientSignal)
+  ) {
+    return json({ ok: false, code: 'enum_violation' }, 400);
+  }
+
+  if (!env?.HITS) {
+    return json({ ok: false, code: 'no_db' }, 503);
+  }
+
+  try {
+    await ensureSrMcpTable(env.HITS);
+    const today = isoDayOffset(0);
+    await env.HITS
+      .prepare(
+        `INSERT INTO sr_mcp_telemetry (day, tool, outcome, traffic_class, client_signal, calls)
+         VALUES (?, ?, ?, ?, ?, 1)
+         ON CONFLICT(day, tool, outcome, traffic_class, client_signal)
+         DO UPDATE SET calls = calls + 1`
+      )
+      .bind(today, tool, outcome, trafficClass, clientSignal)
+      .run();
+
+    return json({ ok: true, recorded: true, day: today }, 200);
+  } catch {
+    return json({ ok: false, code: 'db_error' }, 500);
+  }
+}
+
+export async function onRequestGet({ request, env }) {
+  const reqUrl = new URL(request.url);
+  const days = Math.max(1, Math.min(30, Number(reqUrl.searchParams.get('days')) || 7));
+  const windowEnd = isoDayOffset(0);
+  const windowStart = isoDayOffset(days - 1);
+
+  if (!env?.HITS) {
+    return json({ ok: false, code: 'no_db' }, 503);
+  }
+
+  try {
+    await ensureSrMcpTable(env.HITS);
+    const rows = await env.HITS
+      .prepare(
+        `SELECT day, tool, outcome, traffic_class, client_signal, calls
+         FROM sr_mcp_telemetry
+         WHERE day >= ? AND day <= ?
+         ORDER BY day DESC, calls DESC`
+      )
+      .bind(windowStart, windowEnd)
+      .all()
+      .then((r) => (r && r.results) || []);
+
+    let externalUnverifiedCalls = 0;
+    let ciProbeCalls = 0;
+    const byToolExternal = {};
+    const byClientSignalExternal = {};
+    const byOutcomeExternal = {};
+
+    for (const r of rows) {
+      const n = Number(r.calls) || 0;
+      if (r.traffic_class === 'ci_probe') {
+        ciProbeCalls += n;
+      } else {
+        externalUnverifiedCalls += n;
+        byToolExternal[r.tool] = (byToolExternal[r.tool] || 0) + n;
+        byClientSignalExternal[r.client_signal] =
+          (byClientSignalExternal[r.client_signal] || 0) + n;
+        byOutcomeExternal[r.outcome] = (byOutcomeExternal[r.outcome] || 0) + n;
+      }
+    }
+
+    return json({
+      ok: true,
+      server: 'io.github.f-tiger/siteready-ai',
+      measurementStartedOn: MEASUREMENT_STARTED_ON,
+      window: {
+        days,
+        startDayUtc: windowStart,
+        endDayUtc: windowEnd,
+      },
+      authModel: 'public_unauthenticated',
+      authenticatedPrincipals: 0,
+      totals: {
+        externalUnverifiedCalls,
+        ciProbeCallsExcludedFromBusiness: ciProbeCalls,
+      },
+      externalBreakdown: {
+        byTool: byToolExternal,
+        byOutcome: byOutcomeExternal,
+        byClientSignal: byClientSignalExternal,
+      },
+      disclosures: {
+        signalAttribution:
+          'client_info:* is self-declared MCP initialize metadata and user_agent:* is a User-Agent heuristic; neither proves verified users or referring websites.',
+        privacyExclusions:
+          'Requests with DNT: 1, Sec-GPC: 1, X-QA-Skip-Telemetry: 1, or ?qa=1 / ?__qa=1 are excluded prior to storage. Audited URLs, IPs, and headers are never stored.',
+        unsupportedRoutes: [
+          'DELETE /api/mcp (stateless JSON-RPC mode)',
+          'GET /api/mcp SSE stream (use POST /api/mcp JSON-RPC 2.0)',
+        ],
+        historicalGap:
+          'Server-side bounded counter collection started on 2026-12-08; earlier local stdio @siteready/mcp-server runs were unmeasured server-side.',
+      },
+    });
+  } catch {
+    return json({ ok: false, code: 'db_error' }, 500);
+  }
+}

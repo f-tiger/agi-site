@@ -1,0 +1,85 @@
+name: Autonomous CMO Revenue & Funnel Monitor (6h Loop)
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cmo-revenue-monitor
+  cancel-in-progress: false
+
+jobs:
+  cmo-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run CMO unit self-tests
+        run: |
+          node --test tools/cmo-monitor/run_cmo_loop.test.mjs
+          node sites/baipiaoji/scripts/pilot-s30-outreach.mjs --selftest
+
+      - name: Execute 6-hour CMO reconciliation, funnel audit & self-healing loop
+        id: cmo
+        env:
+          CREEM_API_KEY: ${{ secrets.CREEM_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADS_WATCH_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          node tools/cmo-monitor/run_cmo_loop.mjs > /tmp/cmo_summary.json
+          cat /tmp/cmo_summary.json
+          ALERTS=$(python3 -c "import json; d=json.load(open('/tmp/cmo_summary.json')); print(','.join(d.get('alerts') or []))")
+          echo "alerts=$ALERTS" >> "$GITHUB_OUTPUT"
+
+      - name: Open or close deduplicated Payment Rail Alert Issue
+        if: always() && steps.cmo.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERTS: ${{ steps.cmo.outputs.alerts }}
+        run: |
+          TITLE="[CMO Monitor] Payment or Affiliate Rail Alert"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
+          if [ -n "$ALERTS" ]; then
+            BODY=$(printf "Autonomous 6-hour CMO loop detected degraded revenue rail(s): \`%s\`\n\nSee \`data/cmo-monitor/scoreboard.md\` and workflow run %s/%s/actions/runs/%s." "$ALERTS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$BODY" || true
+            else
+              gh issue create --title "$TITLE" --body "$BODY" || true
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "All 4-site payment and affiliate rails verified healthy again by 6-hour CMO loop." || true
+          fi
+
+      - name: Commit updated redacted CMO scoreboard (skip if deploy workflow is active)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/cmo-monitor; then
+            echo "No scoreboard diff to commit."
+            exit 0
+          fi
+          ACTIVE_DEPLOY=$(gh run list --workflow=deploy-baipiaoji.yml --status=in_progress --json databaseId --jq 'length' 2>/dev/null || echo "0")
+          if [ "${ACTIVE_DEPLOY:-0}" != "0" ]; then
+            echo "Skipping scoreboard commit while deploy-baipiaoji.yml is in progress to avoid release-guard race."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cmo-monitor
+          git pull --rebase origin main
+          git commit -m "chore(cmo-monitor): update 6h autonomous revenue & funnel scoreboard [skip ci]" || exit 0
+          git push origin HEAD:main

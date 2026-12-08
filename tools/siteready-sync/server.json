@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.f-tiger/siteready-ai",
+  "description": "Stateless WCAG 2.2 AA DOM accessibility auditor & Nov 2026 llms.txt v2.1 generator for any URL.",
+  "version": "1.0.0",
+  "websiteUrl": "https://siteready.agiscorecard.com/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://siteready.agiscorecard.com/api/mcp"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import {
+  diagnoseNextBestAction,
+  renderScoreboardMarkdown,
+  runCmoLoop,
+  summarizeCreemTransactions,
+} from './run_cmo_loop.mjs';
+
+test('summarizeCreemTransactions strictly excludes $0 test rows and strips customer PII', () => {
+  const summary = summarizeCreemTransactions([
+    {
+      id: 'tran_4XDApLIzW4IrNt81PbBdxn',
+      status: 'paid',
+      amount_paid: 0,
+      product: 'prod_59Q9WyDkWlvvUyZstynSOy',
+      customer: { email: 'test-founder@private.com' },
+    },
+    {
+      id: 'tran_live_990',
+      status: 'paid',
+      amount_paid: 990,
+      refunded_amount: 0,
+      product: 'prod_3dXQfjWEMWa7gpydvXAO0y',
+      customer: { email: 'buyer@startup.ai' },
+    },
+    {
+      id: 'tran_live_2900_partial_refund',
+      status: 'paid',
+      amount_paid: 2900,
+      refunded_amount: 900,
+      product: { id: 'prod_4i7fUimuVh5lmovhEzztFy' },
+    },
+  ]);
+
+  assert.equal(summary.zeroDollarTestOrPromoOrders, 1);
+  assert.equal(summary.verifiedPaidOrders, 2);
+  assert.equal(summary.verifiedGrossUsd, 38.9);
+  assert.equal(summary.refundedUsd, 9);
+  assert.equal(summary.verifiedNetUsd, 29.9);
+  assert.equal(JSON.stringify(summary).includes('private.com'), false);
+  assert.equal(JSON.stringify(summary).includes('startup.ai'), false);
+});
+
+test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and scoreboard generation', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmo-loop-test-'));
+  let doctorCalls = 0;
+  let web3WatchHealed = false;
+  let indexNowPushes = 0;
+
+  const mockFetch = async (url, init = {}) => {
+    const u = String(url);
+    if (u.startsWith('https://api.creem.io/v1/transactions/search')) {
+      return new Response(
+        JSON.stringify({
+          items: [{ id: 'tran_zero', status: 'paid', amount_paid: 0 }],
+        }),
+        { status: 200 }
+      );
+    }
+    if (u.includes('/d1/database/')) {
+      const { sql } = JSON.parse(init.body);
+      if (sql.includes('sqlite_schema')) {
+        return new Response(
+          JSON.stringify({
+            result: [
+              {
+                results: [
+                  { name: 'submissions' },
+                  { name: 'hits' },
+                  { name: 'bpj_ad_checkout' },
+                  { name: 'ads_orders' },
+                  { name: 'sr_mcp_telemetry' },
+                  { name: 'pilot_outreach_log' },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      if (sql.includes('COUNT(*) AS total') && sql.includes('FROM submissions')) {
+        return new Response(
+          JSON.stringify({ result: [{ results: [{ total: 656, last_24h: 13, last_7d: 89 }] }] }),
+          { status: 200 }
+        );
+      }
+      if (sql.includes('SELECT id, name, url, email')) {
+        return new Response(
+          JSON.stringify({
+            result: [
+              {
+                results: [
+                  {
+                    id: 1,
+                    name: 'Video2Text',
+                    url: 'https://video2text.co',
+                    email: 'hi@video2text.co',
+                    note: 'Free 30 mins',
+                    created: '2026-12-08',
+                  },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      if (sql.includes('FROM hits')) {
+        return new Response(
+          JSON.stringify({
+            result: [
+              {
+                results: [
+                  { path: '/biz/from-submit/view', n: 40 },
+                  { path: '/biz/preflight/ok', n: 32 },
+                  { path: '/biz/siteready/click', n: 6 },
+                  { path: '/biz/trigger/vendor-sponsor', n: 2 },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      if (sql.includes('FROM sr_mcp_telemetry')) {
+        return new Response(
+          JSON.stringify({
+            result: [
+              {
+                results: [
+                  { traffic_class: 'external_unverified', n: 9 },
+                  { traffic_class: 'ci_probe', n: 14 },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify({ result: [{ results: [] }] }), { status: 200 });
+    }
+    if (u.includes('/email/sending/limits')) {
+      return new Response(
+        JSON.stringify({ result: { recipient_mode: 'verified_only' } }),
+        { status: 200 }
+      );
+    }
+    if (u === 'https://baipiaoji.com/api/ads?doctor=1') {
+      doctorCalls += 1;
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          selling: true,
+          mode: 'live',
+          price_cents: 990,
+          rails: { card: true, wallet: true },
+          web3: { configured: true, enabled: true, watch_healthy: doctorCalls >= 2 },
+        }),
+        { status: 200 }
+      );
+    }
+    if (u === 'https://baipiaoji.com/api/ad-web3-watch') {
+      web3WatchHealed = true;
+      return new Response(JSON.stringify({ ok: true, processed: 0 }), { status: 200 });
+    }
+    if (u === 'https://siteready.agiscorecard.com/pricing.md') {
+      return new Response('# Pricing\n$9.90 Starter\n$29 Pro\n$99 Agency', { status: 200 });
+    }
+    if (u.startsWith('https://siteready.agiscorecard.com/api/mcp')) {
+      return new Response(
+        JSON.stringify({ result: { serverInfo: { version: '1.0.0' } } }),
+        { status: 200 }
+      );
+    }
+    if (u.startsWith('https://agentready.agiscorecard.com/')) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: 'https://siteready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com' },
+      });
+    }
+    if (u === 'https://getecoback.com/') {
+      return new Response('<a href="https://www.amazon.de/dp/B001?tag=getecoback-21">DE</a>', {
+        status: 200,
+      });
+    }
+    if (u === 'https://thedollscout.com/') {
+      return new Response('<a href="https://www.amazon.com/dp/B002?tag=ecoback0d-20">US</a>', {
+        status: 200,
+      });
+    }
+    if (u === 'https://api.indexnow.org/indexnow') {
+      indexNowPushes += 1;
+      return new Response('', { status: 202 });
+    }
+    throw new Error(`Unexpected URL in mockFetch: ${u}`);
+  };
+
+  const env = {
+    CREEM_API_KEY: 'creem_mock_key',
+    CLOUDFLARE_API_TOKEN: 'cf_mock_token',
+    CLOUDFLARE_ACCOUNT_ID: '7e9f369c0c394fc3d5f4f8cf45a3e292',
+    ADS_WATCH_SECRET: 'x'.repeat(40),
+  };
+
+  const first = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });
+  assert.equal(web3WatchHealed, true);
+  assert.equal(indexNowPushes, 1);
+  assert.deepEqual(first.report.railHealth.alerts, []);
+  assert.equal(first.report.d1.submitFunnel7d.postSubmitActionCtrPct, 20);
+  assert.equal(first.report.d1.siteReadyMcp7d.externalUnverifiedCalls, 9);
+  assert.equal(first.report.outreach.mode, 'standby_cloudflare_verified_only_zero_cost');
+  assert.match(first.scoreboardMd, /20\.00%/);
+
+  // Second run must NOT re-push unchanged IndexNow fingerprint
+  const second = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });
+  assert.equal(indexNowPushes, 1);
+  assert.equal(second.report.indexNow.reason, 'unchanged_fingerprint');
+  assert.ok(diagnoseNextBestAction(second.report).includes('FUNNEL ARMED'));
+
+  const md = renderScoreboardMarkdown(second.report);
+  assert.ok(md.includes('Verified Paid Revenue'));
+});

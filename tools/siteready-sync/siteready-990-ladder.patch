@@ -1,28 +1,468 @@
-From 16ed9fcba0d7deee48570835a38f9fc11e444251 Mon Sep 17 00:00:00 2001
-From: f-tiger <support@agiscorecard.com>
-Date: Tue, 8 Dec 2026 03:23:47 +0000
-Subject: [PATCH] feat(pricing): $9.90/$29/$99 ladder, 48h Starter window lock,
- and support@agiscorecard.com
-
----
- apps/web/src/app/api/unlock/license/route.ts  |  8 +-
- apps/web/src/app/api/unlock/route.ts          | 51 +++++++++++--
- apps/web/src/app/pricing/page.tsx             |  4 +-
- apps/web/src/app/privacy/page.tsx             |  2 +-
- apps/web/src/app/terms/page.tsx               | 22 +++---
- apps/web/src/components/PreviewResultView.tsx |  4 +-
- apps/web/src/components/PricingPlans.tsx      |  2 +-
- apps/web/src/components/SiteChrome.tsx        |  4 +-
- apps/web/src/lib/creem.ts                     |  7 +-
- apps/web/src/lib/pricing.ts                   | 76 ++++++++++++-------
- apps/web/src/lib/unlock-token.ts              |  3 +-
- apps/web/src/tests/analytics.test.ts          |  8 +-
- apps/web/src/tests/pricing.test.ts            | 34 +++++----
- apps/web/src/tests/unlock-route.test.ts       | 36 ++++++++-
- apps/web/wrangler.jsonc                       | 14 ++--
- tests/e2e/checkout-flow.e2e.test.ts           |  9 ++-
- 16 files changed, 192 insertions(+), 92 deletions(-)
-
+diff --git a/apps/web/src/app/api/mcp/route.ts b/apps/web/src/app/api/mcp/route.ts
+new file mode 100644
+index 0000000..fad346d
+--- /dev/null
++++ b/apps/web/src/app/api/mcp/route.ts
+@@ -0,0 +1,459 @@
++import { NextResponse } from "next/server";
++import {
++  AuditUrlInputSchema,
++  UrlGuardError,
++  WCAG_AUTOMATED_DISCLAIMER,
++  runSiteAudit,
++} from "@siteready/core-audit";
++import { createTruncatedPreview } from "@/lib/preview";
++import { PRICING_PLANS } from "@/lib/pricing";
++import { getSiteOrigin, SUPPORT_EMAIL } from "@/lib/site-config";
++import {
++  DEFAULT_TELEMETRY_ENDPOINT,
++  MCP_MEASUREMENT_STARTED_ON,
++  MCP_SERVER_NAME,
++  MCP_SERVER_VERSION,
++  buildBoundedMcpEvent,
++  emitBoundedMcpTelemetry,
++  type McpObservedOutcome,
++  type McpObservedTool,
++} from "@/lib/mcp-observability";
++
++const PROTOCOL_VERSION = "2025-06-18";
++
++const CORS_HEADERS: Record<string, string> = {
++  "Access-Control-Allow-Origin": "*",
++  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
++  "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version",
++  "Cache-Control": "no-store",
++};
++
++const MCP_TOOL_DEFINITIONS = [
++  {
++    name: "audit_site_readiness",
++    description:
++      "Run a stateless SiteReady AI readiness check on any public HTTP(S) URL: returns 6 deterministic automated WCAG 2.2 AA DOM checks (~35% machine-testable rule coverage), sample HTML selector findings, Nov 2026 llms.txt v2.1 link count, and a prefilled $9.90 Fix-Pack link.",
++    inputSchema: {
++      type: "object",
++      properties: {
++        url: {
++          type: "string",
++          description: "Public http:// or https:// URL to audit (RFC1918 and loopback blocked).",
++        },
++      },
++      required: ["url"],
++      additionalProperties: false,
++    },
++    annotations: {
++      title: "Audit WCAG 2.2 AA & AI Search Readiness",
++      readOnlyHint: true,
++      destructiveHint: false,
++      idempotentHint: true,
++      openWorldHint: true,
++    },
++  },
++  {
++    name: "preview_llms_txt",
++    description:
++      "Fetch a public HTTP(S) URL through SiteReady's SSRF guard and generate a sanitized 12-line Nov 2026 llmstxt.org v2.1 llms.txt preview plus section inventory.",
++    inputSchema: {
++      type: "object",
++      properties: {
++        url: {
++          type: "string",
++          description: "Public http:// or https:// URL to extract same-origin links from.",
++        },
++      },
++      required: ["url"],
++      additionalProperties: false,
++    },
++    annotations: {
++      title: "Preview Nov 2026 llms.txt v2.1",
++      readOnlyHint: true,
++      destructiveHint: false,
++      idempotentHint: true,
++      openWorldHint: true,
++    },
++  },
++  {
++    name: "get_fix_pack_options",
++    description:
++      "Return SiteReady AI's one-time Fix-Pack tiers ($9.90 Starter Snapshot for 1 URL / 48h fix window, $29 Indie Pro for 5 domains with unlimited re-scans, $99 Agency for 25 domains) and a prefilled checkout launch URL.",
++    inputSchema: {
++      type: "object",
++      properties: {
++        url: {
++          type: "string",
++          description: "Optional target website URL to prefill in the Fix-Pack launch link.",
++        },
++      },
++      additionalProperties: false,
++    },
++    annotations: {
++      title: "Get SiteReady Fix-Pack Pricing & Launch Link",
++      readOnlyHint: true,
++      destructiveHint: false,
++      idempotentHint: true,
++      openWorldHint: false,
++    },
++  },
++] as const;
++
++function jsonRpcSuccess(id: unknown, result: unknown) {
++  return NextResponse.json(
++    {
++      jsonrpc: "2.0",
++      id: id ?? null,
++      result,
++    },
++    { status: 200, headers: CORS_HEADERS }
++  );
++}
++
++function jsonRpcError(id: unknown, code: number, message: string, status = 200) {
++  return NextResponse.json(
++    {
++      jsonrpc: "2.0",
++      id: id ?? null,
++      error: { code, message },
++    },
++    { status, headers: CORS_HEADERS }
++  );
++}
++
++function buildFixPackLaunchUrl(targetOriginOrUrl?: string): string {
++  const siteOrigin = getSiteOrigin();
++  if (!targetOriginOrUrl) {
++    return `${siteOrigin}/pricing?utm_source=mcp_ide&utm_medium=tool_call&utm_campaign=mcp_registry`;
++  }
++  return `${siteOrigin}/?url=${encodeURIComponent(targetOriginOrUrl)}&utm_source=mcp_ide&utm_medium=tool_call&utm_campaign=mcp_registry`;
++}
++
++export async function OPTIONS() {
++  return new Response(null, { status: 204, headers: CORS_HEADERS });
++}
++
++export async function DELETE() {
++  return NextResponse.json(
++    {
++      ok: false,
++      error:
++        "Unsupported route: SiteReady AI /api/mcp is 100% stateless JSON-RPC 2.0 over HTTP POST and maintains no server-side sessions to delete.",
++    },
++    { status: 405, headers: { ...CORS_HEADERS, Allow: "GET, POST, OPTIONS" } }
++  );
++}
++
++export async function GET(req: Request) {
++  const accept = (req.headers.get("accept") || "").toLowerCase();
++  if (accept.includes("text/event-stream") && !accept.includes("application/json")) {
++    return NextResponse.json(
++      {
++        ok: false,
++        error:
++          "Unsupported route: stateless Streamable-HTTP mode does not open persistent GET SSE streams. Send JSON-RPC 2.0 requests via POST /api/mcp.",
++      },
++      { status: 405, headers: { ...CORS_HEADERS, Allow: "GET, POST, OPTIONS" } }
++    );
++  }
++
++  const siteOrigin = getSiteOrigin();
++  const u = new URL(req.url);
++  const days = Math.max(1, Math.min(30, Number(u.searchParams.get("days")) || 7));
++
++  let aggregateWindow: unknown = null;
++  const endpoint =
++    process.env.SITEReady_MCP_TELEMETRY_URL?.trim() || DEFAULT_TELEMETRY_ENDPOINT;
++  if (endpoint && endpoint !== "disabled") {
++    try {
++      const res = await fetch(`${endpoint}?days=${days}`, {
++        headers: { Accept: "application/json", "User-Agent": "siteready-mcp-report/1.0" },
++        signal: AbortSignal.timeout(2500),
++      });
++      if (res.ok) {
++        aggregateWindow = await res.json();
++      }
++    } catch {
++      aggregateWindow = null;
++    }
++  }
++
++  return NextResponse.json(
++    {
++      ok: true,
++      server: {
++        name: MCP_SERVER_NAME,
++        version: MCP_SERVER_VERSION,
++        protocolVersion: PROTOCOL_VERSION,
++        transport: "streamable-http-stateless-jsonrpc",
++        endpoint: `${siteOrigin}/api/mcp`,
++        docsUrl: `${siteOrigin}/mcp`,
++        pricingMarkdownUrl: `${siteOrigin}/pricing.md`,
++        tools: MCP_TOOL_DEFINITIONS.map((t) => t.name),
++      },
++      observability: {
++        measurementStartedOn: MCP_MEASUREMENT_STARTED_ON,
++        reportingWindowDays: days,
++        authModel: "public_unauthenticated",
++        authenticatedPrincipalsCounted: 0,
++        signalAttributionDisclosure:
++          "client_info:* reflects self-declared MCP initialize metadata; user_agent:* reflects leading User-Agent product tokens; neither represents verified people, accounts, or referring websites.",
++        trafficSeparationDisclosure:
++          "ci_probe separates CI, deploy verifiers, registry probes, and bot User-Agents from external_unverified tool traffic.",
++        privacyExclusionsHonored: [
++          "DNT: 1",
++          "Sec-GPC: 1",
++          "X-QA-Skip-Telemetry: 1",
++          "?qa=1 / ?__qa=1 / ?dnt=1",
++        ],
++        zeroPiiGuarantee:
++          "Only bounded enum counters (day, tool, outcome, traffic_class, client_signal) are aggregated; audited URLs, query parameters, IP addresses, and headers are never persisted.",
++        unsupportedRoutes: [
++          "DELETE /api/mcp (stateless JSON-RPC mode maintains no server-side session state)",
++          "GET /api/mcp with Accept: text/event-stream only (server-initiated SSE push is unsupported; use POST /api/mcp)",
++        ],
++        historicalGapDisclosure:
++          "Bounded server-side MCP measurement started on 2026-12-08 with remote /api/mcp v1.0.0; earlier local stdio @siteready/mcp-server executions had zero server-side telemetry.",
++        aggregateReport: aggregateWindow,
++      },
++    },
++    { status: 200, headers: CORS_HEADERS }
++  );
++}
++
++export async function POST(req: Request) {
++  let payload: unknown;
++  try {
++    payload = await req.json();
++  } catch {
++    await emitBoundedMcpTelemetry(
++      buildBoundedMcpEvent({ req, tool: "unsupported_method", outcome: "invalid_input" })
++    );
++    return jsonRpcError(null, -32700, "Parse error: invalid JSON body.", 400);
++  }
++
++  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
++    await emitBoundedMcpTelemetry(
++      buildBoundedMcpEvent({ req, tool: "unsupported_method", outcome: "invalid_input" })
++    );
++    return jsonRpcError(null, -32600, "Invalid JSON-RPC 2.0 request object.", 400);
++  }
++
++  const rpc = payload as Record<string, unknown>;
++  const id = rpc.id;
++  const method = typeof rpc.method === "string" ? rpc.method : "";
++  const params =
++    rpc.params && typeof rpc.params === "object" && !Array.isArray(rpc.params)
++      ? (rpc.params as Record<string, unknown>)
++      : {};
++
++  // JSON-RPC notifications (no id) such as notifications/initialized
++  if (id === undefined && method.startsWith("notifications/")) {
++    return new Response(null, { status: 202, headers: CORS_HEADERS });
++  }
++
++  if (method === "ping") {
++    return jsonRpcSuccess(id, {});
++  }
++
++  if (method === "initialize") {
++    await emitBoundedMcpTelemetry(
++      buildBoundedMcpEvent({
++        req,
++        tool: "initialize",
++        outcome: "ok",
++        clientInfo: params.clientInfo,
++      })
++    );
++    return jsonRpcSuccess(id, {
++      protocolVersion: PROTOCOL_VERSION,
++      capabilities: {
++        tools: {},
++      },
++      serverInfo: {
++        name: MCP_SERVER_NAME,
++        version: MCP_SERVER_VERSION,
++      },
++      instructions:
++        "Use audit_site_readiness or preview_llms_txt to run deterministic WCAG 2.2 AA DOM checks (~35% automated coverage) and Nov 2026 llms.txt v2.1 previews on any public URL. Use get_fix_pack_options for full Fix-Pack export links ($9.90 Starter Snapshot / $29 Indie Pro / $99 Agency).",
++    });
++  }
++
++  if (method === "tools/list") {
++    await emitBoundedMcpTelemetry(
++      buildBoundedMcpEvent({ req, tool: "tools/list", outcome: "ok" })
++    );
++    return jsonRpcSuccess(id, {
++      tools: MCP_TOOL_DEFINITIONS,
++    });
++  }
++
++  if (method === "tools/call") {
++    const rawName = typeof params.name === "string" ? params.name : "";
++    const args =
++      params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
++        ? (params.arguments as Record<string, unknown>)
++        : {};
++
++    if (rawName === "get_fix_pack_options") {
++      const candidateUrl = typeof args.url === "string" ? args.url.trim() : "";
++      let cleanOrigin: string | undefined;
++      if (candidateUrl) {
++        const parsed = AuditUrlInputSchema.safeParse({ url: candidateUrl });
++        if (parsed.success) {
++          try {
++            cleanOrigin = new URL(parsed.data.url).origin;
++          } catch {
++            cleanOrigin = undefined;
++          }
++        }
++      }
++      const siteOrigin = getSiteOrigin();
++      const launchUrl = buildFixPackLaunchUrl(cleanOrigin);
++      const summary = {
++        launchUrl,
++        pricingPageUrl: `${siteOrigin}/pricing`,
++        pricingMarkdownUrl: `${siteOrigin}/pricing.md`,
++        supportEmail: SUPPORT_EMAIL,
++        plans: PRICING_PLANS.map((p) => ({
++          tier: p.tier,
++          name: p.name,
++          priceUsd: p.priceUsd,
++          priceLabel: p.priceLabel,
++          billing: p.billing,
++          domains: p.domains,
++          licensed: p.licensed,
++          tagline: p.tagline,
++          features: p.features,
++        })),
++      };
++
++      await emitBoundedMcpTelemetry(
++        buildBoundedMcpEvent({ req, tool: "get_fix_pack_options", outcome: "ok" })
++      );
++      return jsonRpcSuccess(id, {
++        content: [
++          {
++            type: "text",
++            text: JSON.stringify(summary, null, 2),
++          },
++        ],
++        isError: false,
++      });
++    }
++
++    if (rawName === "audit_site_readiness" || rawName === "preview_llms_txt") {
++      const observedTool: McpObservedTool = rawName;
++      const parsed = AuditUrlInputSchema.safeParse(args);
++      if (!parsed.success) {
++        await emitBoundedMcpTelemetry(
++          buildBoundedMcpEvent({ req, tool: observedTool, outcome: "invalid_input" })
++        );
++        return jsonRpcSuccess(id, {
++          content: [
++            {
++              type: "text",
++              text: `Invalid URL input: ${parsed.error.issues.map((i) => i.message).join(", ")}`,
++            },
++          ],
++          isError: true,
++        });
++      }
++
++      try {
++        const report = await runSiteAudit(parsed.data.url);
++        const preview = createTruncatedPreview(report);
++        const fixPackUrl = buildFixPackLaunchUrl(report.origin);
++
++        await emitBoundedMcpTelemetry(
++          buildBoundedMcpEvent({ req, tool: observedTool, outcome: "ok" })
++        );
++
++        if (rawName === "preview_llms_txt") {
++          const payloadOut = {
++            url: preview.url,
++            origin: preview.origin,
++            specVersion: preview.llmsTxtPreview.specVersion,
++            title: preview.llmsTxtPreview.title,
++            baseUrl: preview.llmsTxtPreview.baseUrl,
++            sections: preview.llmsTxtPreview.sections,
++            linkCount: preview.llmsTxtPreview.linkCount,
++            isTruncated: preview.llmsTxtPreview.isTruncated,
++            previewContent: preview.llmsTxtPreview.truncatedContent,
++            unlockFullFixPackUrl: fixPackUrl,
++            starterPriceUsd: 9.9,
++            indieProPriceUsd: 29,
++          };
++          return jsonRpcSuccess(id, {
++            content: [{ type: "text", text: JSON.stringify(payloadOut, null, 2) }],
++            isError: false,
++          });
++        }
++
++        const auditOut = {
++          url: preview.url,
++          origin: preview.origin,
++          auditedAt: preview.auditedAt,
++          wcagSummary: {
++            standard: preview.wcagPreview.standard,
++            passedChecks: preview.wcagPreview.passedChecks,
++            totalChecks: preview.wcagPreview.totalChecks,
++            errors: preview.wcagPreview.issueCounts.errors,
++            warnings: preview.wcagPreview.issueCounts.warnings,
++            sampleIssues: preview.wcagPreview.sampleIssues,
++            hiddenIssueCount: preview.wcagPreview.hiddenIssueCount,
++            disclaimer: WCAG_AUTOMATED_DISCLAIMER,
++          },
++          llmsTxtSummary: {
++            specVersion: preview.llmsTxtPreview.specVersion,
++            linkCount: preview.llmsTxtPreview.linkCount,
++            sections: preview.llmsTxtPreview.sections,
++            isTruncated: preview.llmsTxtPreview.isTruncated,
++          },
++          fixPackUnlock: {
++            prefilledLaunchUrl: fixPackUrl,
++            starterSnapshot: "$9.90 USD one-time (1 URL, 48-hour fix & re-scan window, full llms.txt + Cursor/Claude auto-fix prompt)",
++            indieProLicense: "$29.00 USD one-time (up to 5 domains, unlimited post-deploy re-scans + live Verified SVG badge)",
++            pricingMarkdownUrl: `${getSiteOrigin()}/pricing.md`,
++          },
++        };
++
++        return jsonRpcSuccess(id, {
++          content: [{ type: "text", text: JSON.stringify(auditOut, null, 2) }],
++          isError: false,
++        });
++      } catch (err) {
++        let outcome: McpObservedOutcome = "upstream_error";
++        let message = "Failed to complete site audit.";
++        if (err instanceof UrlGuardError) {
++          message = `${err.code}: ${err.message}`;
++          outcome =
++            err.code === "BLOCKED_HOST" ||
++            err.code === "BLOCKED_IP" ||
++            err.code === "BLOCKED_SCHEME"
++              ? "ssrf_blocked"
++              : err.code === "INVALID_URL"
++                ? "invalid_input"
++                : "upstream_error";
++        }
++        await emitBoundedMcpTelemetry(
++          buildBoundedMcpEvent({ req, tool: observedTool, outcome })
++        );
++        return jsonRpcSuccess(id, {
++          content: [{ type: "text", text: `Audit blocked or failed (${message})` }],
++          isError: true,
++        });
++      }
++    }
++
++    await emitBoundedMcpTelemetry(
++      buildBoundedMcpEvent({ req, tool: "unsupported_method", outcome: "method_not_found" })
++    );
++    return jsonRpcError(id, -32601, `Unknown MCP tool: ${rawName}`);
++  }
++
++  await emitBoundedMcpTelemetry(
++    buildBoundedMcpEvent({ req, tool: "unsupported_method", outcome: "method_not_found" })
++  );
++  return jsonRpcError(id, -32601, `Method not found: ${method}`);
++}
 diff --git a/apps/web/src/app/api/unlock/license/route.ts b/apps/web/src/app/api/unlock/license/route.ts
 index 7b0c34c..f7f0bc2 100644
 --- a/apps/web/src/app/api/unlock/license/route.ts
@@ -156,6 +596,153 @@ index 10390af..b183093 100644
        });
      }
  
+diff --git a/apps/web/src/app/mcp/page.tsx b/apps/web/src/app/mcp/page.tsx
+index 8a81cb0..aefe565 100644
+--- a/apps/web/src/app/mcp/page.tsx
++++ b/apps/web/src/app/mcp/page.tsx
+@@ -13,9 +13,17 @@ export const metadata: Metadata = {
+   },
+ };
+ 
+-const MCP_CONFIG_SNIPPET = `{
++const REMOTE_MCP_SNIPPET = `{
+   "mcpServers": {
+     "siteready-ai": {
++      "url": "https://siteready.agiscorecard.com/api/mcp"
++    }
++  }
++}`;
++
++const MCP_CONFIG_SNIPPET = `{
++  "mcpServers": {
++    "siteready-ai-local": {
+       "command": "node",
+       "args": ["/absolute/path/to/siteready-ai/packages/mcp-server/dist/index.js"]
+     }
+@@ -31,16 +39,17 @@ export default function McpPage() {
+         <section className="space-y-4 max-w-3xl">
+           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+             <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+-            Model Context Protocol · Open-Source TypeScript Server
++            Model Context Protocol · Zero-Install Remote HTTP &amp; Open-Source Stdio
+           </div>
+           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+             SiteReady AI MCP Server
+           </h1>
+           <p className="text-slate-400 text-base sm:text-lg">
+             Equip Cursor, Claude Desktop, Claude Code, and Windsurf with deterministic{" "}
+-            <code className="text-indigo-300">audit_site</code> and{" "}
+-            <code className="text-indigo-300">generate_llms_txt</code> tools powered by our
+-            stateless SSRF-guarded engine.
++            <code className="text-indigo-300">audit_site_readiness</code>,{" "}
++            <code className="text-indigo-300">preview_llms_txt</code>, and{" "}
++            <code className="text-indigo-300">get_fix_pack_options</code> tools powered by our
++            stateless SSRF-guarded engine (<code className="text-emerald-300">io.github.f-tiger/siteready-ai</code>).
+           </p>
+         </section>
+ 
+@@ -48,34 +57,43 @@ export default function McpPage() {
+           <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+             <h2 id="tools-heading" className="text-lg font-semibold text-white flex items-center gap-2">
+               <CheckCircle2 className="h-5 w-5 text-indigo-400" aria-hidden="true" />
+-              Tool 1: <code>audit_site</code>
++              Tool 1: <code>audit_site_readiness</code>
+             </h2>
+             <p className="text-sm text-slate-300 leading-relaxed">
+               Fetches any public HTTP(S) URL through <code>url-guard.ts</code> (6s timeout, 1.5MB
+-              cap, RFC1918/loopback blocked) and returns a structured JSON report with all 6
+-              automated WCAG 2.2 AA DOM checks plus a complete Nov 2026 v2.1{" "}
+-              <code>llms.txt</code>.
++              cap, RFC1918/loopback blocked) and returns all 6 automated WCAG 2.2 AA DOM checks,
++              exact selector findings, <code>llms.txt</code> link count, and a prefilled{" "}
++              <strong>$9.90</strong> Fix-Pack link.
+             </p>
+           </div>
+ 
+           <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+             <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+               <CheckCircle2 className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+-              Tool 2: <code>generate_llms_txt</code>
++              Tool 2: <code>preview_llms_txt</code>
+             </h2>
+             <p className="text-sm text-slate-300 leading-relaxed">
+               Extracts verified same-origin links, strips control characters, escapes{" "}
+               <code>[ ] ( ) #</code> against Markdown injection, and outputs a clean Nov 2026{" "}
+-              <code>llmstxt.org</code> v2.1 document without deprecated{" "}
++              <code>llmstxt.org</code> v2.1 preview without deprecated{" "}
+               <code>## Optional</code> sections.
+             </p>
+           </div>
+         </section>
+ 
+         <section className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+-          <h2 className="text-xl font-bold text-white">Quickstart Configuration</h2>
++          <h2 className="text-xl font-bold text-white">Option 1 (Recommended): Zero-Install Remote HTTP MCP</h2>
+           <p className="text-sm text-slate-300">
+-            1. Clone and build{" "}
++            No clone or API key required. Paste our hosted Streamable-HTTP endpoint directly into{" "}
++            <code>.cursor/mcp.json</code>, Claude Code, or Windsurf:
++          </p>
++          <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 overflow-x-auto font-mono">
++            {REMOTE_MCP_SNIPPET}
++          </pre>
++
++          <h3 className="text-base font-semibold text-white pt-2">Option 2: Self-Hosted Local Stdio Server</h3>
++          <p className="text-sm text-slate-300">
++            Clone and build{" "}
+             <a
+               href="https://github.com/f-tiger/siteready-ai"
+               target="_blank"
+@@ -84,21 +102,21 @@ export default function McpPage() {
+             >
+               github.com/f-tiger/siteready-ai
+             </a>{" "}
+-            with <code>pnpm install &amp;&amp; pnpm build</code>.
+-          </p>
+-          <p className="text-sm text-slate-300">
+-            2. Add the stdio server to your Cursor (<code>.cursor/mcp.json</code>) or Claude Desktop
+-            configuration:
++            with <code>pnpm install &amp;&amp; pnpm build</code>, then configure stdio:
+           </p>
+           <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 overflow-x-auto font-mono">
+             {MCP_CONFIG_SNIPPET}
+           </pre>
+           <p className="text-xs text-slate-400">
+-            Prefer zero local setup? Use our{" "}
+-            <Link href="/" className="text-indigo-300 underline">
+-              hosted stateless web scanner and Fix-Pack exporter
++            Need full exports or multi-domain license keys? Visit{" "}
++            <Link href="/pricing" className="text-indigo-300 underline">
++              Pricing ($9.90 / $29 / $99)
+             </Link>{" "}
+-            in your browser.
++            or read the machine-readable{" "}
++            <a href="/pricing.md" className="text-indigo-300 underline">
++              /pricing.md
++            </a>{" "}
++            spec.
+           </p>
+         </section>
+ 
+diff --git a/apps/web/src/app/pricing.md/route.ts b/apps/web/src/app/pricing.md/route.ts
+new file mode 100644
+index 0000000..41eae7f
+--- /dev/null
++++ b/apps/web/src/app/pricing.md/route.ts
+@@ -0,0 +1,13 @@
++import { buildPricingMarkdown } from "@/lib/pricing-md";
++import { getSiteOrigin } from "@/lib/site-config";
++
++export async function GET() {
++  const body = buildPricingMarkdown(getSiteOrigin());
++  return new Response(body, {
++    status: 200,
++    headers: {
++      "Content-Type": "text/markdown; charset=utf-8",
++      "Cache-Control": "public, max-age=3600, s-maxage=86400",
++    },
++  });
++}
 diff --git a/apps/web/src/app/pricing/page.tsx b/apps/web/src/app/pricing/page.tsx
 index 6508b45..bd1e57b 100644
 --- a/apps/web/src/app/pricing/page.tsx
@@ -334,6 +921,266 @@ index 782e782..a69ae4f 100644
        product: { id: decoded.p, name: plan.name },
        request_id: decoded.r,
        metadata: { tier: decoded.t, ...(decoded.u ? { targetUrl: decoded.u } : {}) },
+diff --git a/apps/web/src/lib/mcp-observability.ts b/apps/web/src/lib/mcp-observability.ts
+new file mode 100644
+index 0000000..2ed5009
+--- /dev/null
++++ b/apps/web/src/lib/mcp-observability.ts
+@@ -0,0 +1,189 @@
++/**
++ * Bounded, privacy-preserving MCP observability helpers for SiteReady AI
++ * (AGENTS.md 2026-11-27 fleet MCP observability release requirement).
++ *
++ * Rules enforced:
++ * 1. Honor DNT: 1, Sec-GPC: 1, and QA query/header exclusions (record nothing when excluded).
++ * 2. Distinguish unauthenticated principal ("none"), self-declared clientInfo metadata,
++ *    User-Agent heuristics, and "unknown" — never present signals as verified users.
++ * 3. Separate CI / operator / indexer / probe traffic ("ci_probe") from external
++ *    unverified tool traffic ("external_unverified").
++ * 4. Record ONLY bounded enum counters (day, tool, outcome, trafficClass, clientSignal).
++ *    NEVER send or store target URLs, IP addresses, headers, or customer inputs.
++ */
++
++export const MCP_SERVER_NAME = "io.github.f-tiger/siteready-ai";
++export const MCP_SERVER_VERSION = "1.0.0";
++export const MCP_MEASUREMENT_STARTED_ON = "2026-12-08";
++export const DEFAULT_TELEMETRY_ENDPOINT = "https://baipiaoji.com/api/sr-mcp-telemetry";
++
++export const MCP_TOOLS_ENUM = [
++  "initialize",
++  "tools/list",
++  "audit_site_readiness",
++  "preview_llms_txt",
++  "get_fix_pack_options",
++  "unsupported_method",
++] as const;
++
++export type McpObservedTool = (typeof MCP_TOOLS_ENUM)[number];
++
++export const MCP_OUTCOMES_ENUM = [
++  "ok",
++  "invalid_input",
++  "ssrf_blocked",
++  "upstream_error",
++  "method_not_found",
++] as const;
++
++export type McpObservedOutcome = (typeof MCP_OUTCOMES_ENUM)[number];
++
++export type McpTrafficClass = "ci_probe" | "external_unverified";
++
++const CLIENT_FAMILIES: Readonly<Record<string, readonly string[]>> = {
++  chatgpt: ["chatgpt"],
++  claude: ["claude", "claude desktop", "claude-desktop", "claude code", "claude-code"],
++  cursor: ["cursor", "cursor-vscode"],
++  vscode: ["vscode", "visual studio code", "vscode-insiders"],
++  copilot: ["github copilot", "github-copilot"],
++  gemini: ["gemini cli", "gemini-cli"],
++  windsurf: ["windsurf"],
++};
++
++const CLIENT_NAME_MAP = new Map<string, string>(
++  Object.entries(CLIENT_FAMILIES).flatMap(([family, aliases]) =>
++    aliases.map((alias) => [alias, family] as const)
++  )
++);
++
++const UA_PRODUCT_RE = /^([\w-]+)\/\d[\w.+-]*(?:\s|$)/i;
++const CI_OR_PROBE_RE =
++  /\b(bot|spider|crawler|probe|ci|selfcheck|github-actions|fleetanalyticsprobe|curl|wget|python-urllib|python-requests|go-http-client|headlesschrome|playwright|mcp-publisher|inspector|uptimerobot)\b/i;
++
++const QA_QUERY_KEYS = ["qa", "__qa", "dnt"] as const;
++const CI_QUERY_KEYS = ["ci", "__ci", "__probe"] as const;
++
++export function isPrivacyOrQaExcluded(req: Request): boolean {
++  const dnt = req.headers.get("dnt")?.trim();
++  const gpc = req.headers.get("sec-gpc")?.trim();
++  const qaHeader = req.headers.get("x-qa-skip-telemetry")?.trim();
++  if (dnt === "1" || gpc === "1" || qaHeader === "1") {
++    return true;
++  }
++  try {
++    const u = new URL(req.url);
++    return QA_QUERY_KEYS.some((k) => u.searchParams.has(k));
++  } catch {
++    return false;
++  }
++}
++
++export function classifyMcpClientSignal(
++  clientInfo: unknown,
++  userAgent: string | null | undefined
++): string {
++  if (clientInfo !== undefined && clientInfo !== null) {
++    if (typeof clientInfo !== "object") return "unknown";
++    const rec = clientInfo as Record<string, unknown>;
++    const name = rec.name;
++    const version = rec.version;
++    if (
++      typeof name !== "string" ||
++      !name.trim() ||
++      name.length > 64 ||
++      typeof version !== "string" ||
++      !version.trim() ||
++      version.length > 64
++    ) {
++      return "unknown";
++    }
++    const family = CLIENT_NAME_MAP.get(name.trim().toLowerCase());
++    return family ? `client_info:${family}` : "unknown";
++  }
++
++  const ua = String(userAgent || "").slice(0, 120);
++  const product = UA_PRODUCT_RE.exec(ua)?.[1];
++  if (!product) return "unknown";
++  const family = CLIENT_NAME_MAP.get(product.toLowerCase());
++  return family ? `user_agent:${family}` : "unknown";
++}
++
++export function classifyMcpTrafficClass(
++  req: Request,
++  clientInfo?: unknown
++): McpTrafficClass {
++  if (req.headers.get("x-probe") || req.headers.get("x-ci-check")) {
++    return "ci_probe";
++  }
++  try {
++    const u = new URL(req.url);
++    if (CI_QUERY_KEYS.some((k) => u.searchParams.has(k))) {
++      return "ci_probe";
++    }
++  } catch {
++    // ignore malformed URL
++  }
++  const ua = String(req.headers.get("user-agent") || "").slice(0, 200);
++  if (!ua || CI_OR_PROBE_RE.test(ua)) {
++    return "ci_probe";
++  }
++  if (clientInfo && typeof clientInfo === "object") {
++    const rawName = String((clientInfo as Record<string, unknown>).name || "").slice(0, 80);
++    if (CI_OR_PROBE_RE.test(rawName)) {
++      return "ci_probe";
++    }
++  }
++  return "external_unverified";
++}
++
++export interface BoundedMcpEvent {
++  tool: McpObservedTool;
++  outcome: McpObservedOutcome;
++  trafficClass: McpTrafficClass;
++  clientSignal: string;
++  authPrincipal: "none";
++}
++
++export function buildBoundedMcpEvent(params: {
++  req: Request;
++  tool: McpObservedTool;
++  outcome: McpObservedOutcome;
++  clientInfo?: unknown;
++}): BoundedMcpEvent | null {
++  if (isPrivacyOrQaExcluded(params.req)) {
++    return null;
++  }
++  return {
++    tool: params.tool,
++    outcome: params.outcome,
++    trafficClass: classifyMcpTrafficClass(params.req, params.clientInfo),
++    clientSignal: classifyMcpClientSignal(
++      params.clientInfo,
++      params.req.headers.get("user-agent")
++    ),
++    authPrincipal: "none",
++  };
++}
++
++export async function emitBoundedMcpTelemetry(
++  event: BoundedMcpEvent | null,
++  fetchImpl: typeof fetch = fetch
++): Promise<void> {
++  if (!event) return;
++  const endpoint =
++    process.env.SITEReady_MCP_TELEMETRY_URL?.trim() || DEFAULT_TELEMETRY_ENDPOINT;
++  if (!endpoint || endpoint === "disabled") return;
++  try {
++    await fetchImpl(endpoint, {
++      method: "POST",
++      headers: {
++        "Content-Type": "application/json",
++        "User-Agent": "siteready-mcp-beacon/1.0",
++      },
++      body: JSON.stringify(event),
++      signal: AbortSignal.timeout(1500),
++    });
++  } catch {
++    // Telemetry is strictly best-effort and never blocks or fails MCP callers.
++  }
++}
+diff --git a/apps/web/src/lib/pricing-md.ts b/apps/web/src/lib/pricing-md.ts
+new file mode 100644
+index 0000000..bcbd611
+--- /dev/null
++++ b/apps/web/src/lib/pricing-md.ts
+@@ -0,0 +1,59 @@
++import { WCAG_AUTOMATED_DISCLAIMER } from "@siteready/core-audit";
++import { PRICING_PLANS } from "./pricing";
++import { getSiteOrigin, SUPPORT_EMAIL } from "./site-config";
++
++/**
++ * Generates a machine-readable Markdown pricing & capability specification
++ * at /pricing.md for AI procurement agents, IDE assistants, and founders.
++ */
++export function buildPricingMarkdown(origin = getSiteOrigin()): string {
++  const lines: string[] = [
++    "# SiteReady AI — Pricing & One-Time Fix-Pack Plans",
++    "",
++    "> Stateless Nov 2026 `llms.txt` v2.1 generator and automated WCAG 2.2 AA DOM checker (~35% machine-testable rule coverage). One-time payment via Creem (Merchant of Record, tax invoice included). No recurring subscription.",
++    "",
++    `- Canonical Web Scanner: ${origin}/`,
++    `- Human Pricing Page: ${origin}/pricing`,
++    `- Prefilled Domain Audit Pattern: \`${origin}/?url=https%3A%2F%2Fyour-domain.com\``,
++    `- Remote Streamable-HTTP MCP Endpoint: \`${origin}/api/mcp\` (\`io.github.f-tiger/siteready-ai\`)`,
++    `- Support & Refund Contact: \`${SUPPORT_EMAIL}\` (7-day refund policy)`,
++    "",
++    "## Free Tier ($0 — No Account Required)",
++    "",
++    "- Instant SSRF-guarded DOM scan of any public HTTP/HTTPS URL",
++    "- Automated WCAG 2.2 AA pass/fail summary across 6 machine-testable DOM checks + top 3 sample findings",
++    "- 12-line Nov 2026 `llmstxt.org` v2.1 `llms.txt` preview",
++    "- Free remote MCP tools (`audit_site_readiness`, `preview_llms_txt`, `get_fix_pack_options`) for Cursor, Claude Code, and Windsurf",
++    "",
++    "## Paid One-Time Plans (Creem Merchant of Record)",
++    "",
++    "| Tier ID | Plan Name | One-Time Price (USD) | Domains Covered | Unlock Mode | Re-Scan Window |",
++    "| --- | --- | --- | --- | --- | --- |",
++    "| `starter` | Starter Snapshot | $9.90 | 1 submitted URL | Signed checkout receipt | 48-hour fix & verify window |",
++    "| `pro` | Indie Pro License | $29.00 | Up to 5 domains ($5.80/domain) | Creem license key | Unlimited post-deploy re-scans (never expires) |",
++    "| `agency` | Agency License | $99.00 | Up to 25 domains ($3.96/domain) | Creem license key | Unlimited post-deploy re-scans (never expires) |",
++  ];
++
++  for (const plan of PRICING_PLANS) {
++    lines.push("", `### ${plan.name} — ${plan.priceLabel} USD (one-time, tier: \`${plan.tier}\`)`, "");
++    lines.push(`- **Tagline**: ${plan.tagline}`);
++    lines.push(`- **Domains**: ${plan.domains}`);
++    lines.push(
++      `- **Start Checkout**: Open \`${origin}/?url=https%3A%2F%2Fyour-domain.com\` (for 1-site Starter Snapshot) or \`${origin}/pricing\` (for Indie Pro / Agency license keys)`
++    );
++    for (const feat of plan.features) {
++      lines.push(`- ${feat}`);
++    }
++  }
++
++  lines.push(
++    "",
++    "## Scope & Automated Coverage Disclosure",
++    "",
++    `- ${WCAG_AUTOMATED_DISCLAIMER}`,
++    "- Zero-database architecture: scanned HTML and generated `llms.txt` deliverables are processed in memory and never stored server-side.",
++    ""
++  );
++
++  return lines.join("\n");
++}
 diff --git a/apps/web/src/lib/pricing.ts b/apps/web/src/lib/pricing.ts
 index 047d64a..c9cbd9b 100644
 --- a/apps/web/src/lib/pricing.ts
@@ -480,6 +1327,48 @@ index 047d64a..c9cbd9b 100644
 +    .map(([id]) => id);
 +  return Array.from(new Set([...active, ...legacyLicensed]));
  }
+diff --git a/apps/web/src/lib/site-config.ts b/apps/web/src/lib/site-config.ts
+index 7c7dedb..c5f7538 100644
+--- a/apps/web/src/lib/site-config.ts
++++ b/apps/web/src/lib/site-config.ts
+@@ -1,4 +1,5 @@
+ export const DEFAULT_SITE_ORIGIN = "https://siteready.agiscorecard.com";
++export const SUPPORT_EMAIL = "support@agiscorecard.com";
+ 
+ export function getSiteOrigin(): string {
+   const raw = process.env.APP_URL?.trim() || DEFAULT_SITE_ORIGIN;
+diff --git a/apps/web/src/lib/site-llms-txt.ts b/apps/web/src/lib/site-llms-txt.ts
+index bf74ad5..248ed13 100644
+--- a/apps/web/src/lib/site-llms-txt.ts
++++ b/apps/web/src/lib/site-llms-txt.ts
+@@ -46,15 +46,25 @@ export function buildSiteReadyLlmsTxt(origin = getSiteOrigin()): string {
+           path: "/benchmarks",
+           note: "Ground-truth public audit scorecards across major developer and web documentation properties",
+         },
++        {
++          label: "One-Time Fix-Pack Pricing & License Tiers",
++          path: "/pricing",
++          note: "Compare the USD 9.90 Starter Snapshot 1-site 48h window, USD 29 Indie Pro 5-domain license, and USD 99 Agency 25-domain license",
++        },
++        {
++          label: "Machine-Readable Pricing Specification Markdown",
++          path: "/pricing.md",
++          note: "Structured Markdown pricing table, scope disclosures, and prefilled URL launch format for AI agents",
++        },
+       ],
+     },
+     {
+       heading: "Documentation",
+       items: [
+         {
+-          label: "Model Context Protocol MCP Server Integration",
++          label: "Model Context Protocol Remote & Local MCP Server",
+           path: "/mcp",
+-          note: "Connect @siteready/mcp-server to Cursor, Claude Desktop, or Windsurf for instant local agent audits",
++          note: "Connect zero-install remote https://siteready.agiscorecard.com/api/mcp or local @siteready/mcp-server to Cursor, Claude Code, or Windsurf",
+         },
+         {
+           label: "Syndication Feed RSS 2.0",
 diff --git a/apps/web/src/lib/unlock-token.ts b/apps/web/src/lib/unlock-token.ts
 index f80f8ff..78cb099 100644
 --- a/apps/web/src/lib/unlock-token.ts
@@ -516,6 +1405,227 @@ index 9573501..b589223 100644
      ] as const) {
        expect(trackConversion("begin_checkout", { ...planConversionParams(tier), source: "pricing" })).toBe(true);
        expect(gtag).toHaveBeenLastCalledWith("event", "begin_checkout", {
+diff --git a/apps/web/src/tests/mcp-and-pricing-md.test.ts b/apps/web/src/tests/mcp-and-pricing-md.test.ts
+new file mode 100644
+index 0000000..4cf55be
+--- /dev/null
++++ b/apps/web/src/tests/mcp-and-pricing-md.test.ts
+@@ -0,0 +1,215 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { buildPricingMarkdown } from "@/lib/pricing-md";
++import { buildSiteReadyLlmsTxt } from "@/lib/site-llms-txt";
++import { GET as getPricingMd } from "@/app/pricing.md/route";
++import {
++  MCP_MEASUREMENT_STARTED_ON,
++  MCP_SERVER_NAME,
++  MCP_SERVER_VERSION,
++  buildBoundedMcpEvent,
++  classifyMcpClientSignal,
++  classifyMcpTrafficClass,
++} from "@/lib/mcp-observability";
++import { DELETE as deleteMcp, GET as getMcp, POST as postMcp } from "@/app/api/mcp/route";
++
++describe("SiteReady AI /pricing.md & remote /api/mcp with bounded observability", () => {
++  beforeEach(() => {
++    process.env.SITEReady_MCP_TELEMETRY_URL = "disabled";
++  });
++
++  it("serves structured /pricing.md and links /pricing + /pricing.md in /llms.txt", async () => {
++    const md = buildPricingMarkdown("https://siteready.agiscorecard.com");
++    expect(md).toContain("$9.90");
++    expect(md).toContain("48-hour fix & verify window");
++    expect(md).toContain("$29");
++    expect(md).toContain("$99");
++    expect(md).toContain("support@agiscorecard.com");
++    expect(md).toContain("io.github.f-tiger/siteready-ai");
++
++    const res = await getPricingMd();
++    expect(res.status).toBe(200);
++    expect(res.headers.get("content-type")).toContain("text/markdown");
++    expect(await res.text()).toContain("Starter Snapshot");
++
++    const llms = buildSiteReadyLlmsTxt("https://siteready.agiscorecard.com");
++    expect(llms).toContain("(/pricing)");
++    expect(llms).toContain("(/pricing.md)");
++  });
++
++  it("enforces DNT, GPC, QA exclusions, CI separation, and bounded client signals", () => {
++    const dntReq = new Request("https://siteready.agiscorecard.com/api/mcp", {
++      method: "POST",
++      headers: { DNT: "1", "User-Agent": "Cursor/1.2.0" },
++    });
++    expect(
++      buildBoundedMcpEvent({ req: dntReq, tool: "initialize", outcome: "ok" })
++    ).toBeNull();
++
++    const gpcReq = new Request("https://siteready.agiscorecard.com/api/mcp", {
++      method: "POST",
++      headers: { "Sec-GPC": "1", "User-Agent": "Cursor/1.2.0" },
++    });
++    expect(
++      buildBoundedMcpEvent({ req: gpcReq, tool: "tools/list", outcome: "ok" })
++    ).toBeNull();
++
++    const qaReq = new Request("https://siteready.agiscorecard.com/api/mcp?__qa=1", {
++      method: "POST",
++      headers: { "User-Agent": "Cursor/1.2.0" },
++    });
++    expect(
++      buildBoundedMcpEvent({ req: qaReq, tool: "tools/list", outcome: "ok" })
++    ).toBeNull();
++
++    const ciReq = new Request("https://siteready.agiscorecard.com/api/mcp", {
++      method: "POST",
++      headers: { "User-Agent": "siteready-deploy-selfcheck-bot (+ci)" },
++    });
++    expect(classifyMcpTrafficClass(ciReq)).toBe("ci_probe");
++
++    const cursorReq = new Request("https://siteready.agiscorecard.com/api/mcp", {
++      method: "POST",
++      headers: { "User-Agent": "node-fetch/3.0" },
++    });
++    const cursorEvent = buildBoundedMcpEvent({
++      req: cursorReq,
++      tool: "initialize",
++      outcome: "ok",
++      clientInfo: { name: "Cursor", version: "0.49.2" },
++    });
++    expect(cursorEvent).toEqual({
++      tool: "initialize",
++      outcome: "ok",
++      trafficClass: "external_unverified",
++      clientSignal: "client_info:cursor",
++      authPrincipal: "none",
++    });
++
++    expect(classifyMcpClientSignal(undefined, "Claude/1.4.0")).toBe("user_agent:claude");
++    expect(classifyMcpClientSignal({ name: "CustomUnknownAgent", version: "1.0" }, "Cursor/1.0")).toBe(
++      "unknown"
++    );
++  });
++
++  it("handles MCP JSON-RPC initialize, notifications, tools/list, get_fix_pack_options, and SSRF guard", async () => {
++    const initRes = await postMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        method: "POST",
++        headers: { "Content-Type": "application/json", "User-Agent": "Cursor/0.50.0" },
++        body: JSON.stringify({
++          jsonrpc: "2.0",
++          id: 1,
++          method: "initialize",
++          params: {
++            protocolVersion: "2025-06-18",
++            clientInfo: { name: "Cursor", version: "0.50.0" },
++          },
++        }),
++      })
++    );
++    expect(initRes.status).toBe(200);
++    const initJson = await initRes.json();
++    expect(initJson.result.serverInfo).toEqual({
++      name: MCP_SERVER_NAME,
++      version: MCP_SERVER_VERSION,
++    });
++
++    const notifRes = await postMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({
++          jsonrpc: "2.0",
++          method: "notifications/initialized",
++        }),
++      })
++    );
++    expect(notifRes.status).toBe(202);
++
++    const listRes = await postMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({
++          jsonrpc: "2.0",
++          id: 2,
++          method: "tools/list",
++          params: {},
++        }),
++      })
++    );
++    const listJson = await listRes.json();
++    expect(listJson.result.tools.map((t: { name: string }) => t.name)).toEqual([
++      "audit_site_readiness",
++      "preview_llms_txt",
++      "get_fix_pack_options",
++    ]);
++
++    const optRes = await postMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({
++          jsonrpc: "2.0",
++          id: 3,
++          method: "tools/call",
++          params: {
++            name: "get_fix_pack_options",
++            arguments: { url: "https://video2text.co/app?ref=secret" },
++          },
++        }),
++      })
++    );
++    const optJson = await optRes.json();
++    expect(optJson.result.isError).toBe(false);
++    const parsedOpt = JSON.parse(optJson.result.content[0].text);
++    expect(parsedOpt.launchUrl).toContain("url=https%3A%2F%2Fvideo2text.co");
++    expect(parsedOpt.launchUrl).not.toContain("secret");
++    expect(parsedOpt.plans.map((p: { priceUsd: number }) => p.priceUsd)).toEqual([9.9, 29, 99]);
++
++    const ssrfRes = await postMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        method: "POST",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({
++          jsonrpc: "2.0",
++          id: 4,
++          method: "tools/call",
++          params: {
++            name: "audit_site_readiness",
++            arguments: { url: "http://127.0.0.1:8080/admin" },
++          },
++        }),
++      })
++    );
++    const ssrfJson = await ssrfRes.json();
++    expect(ssrfJson.result.isError).toBe(true);
++    expect(ssrfJson.result.content[0].text).toMatch(/BLOCKED_/);
++  });
++
++  it("discloses reporting window, privacy exclusions, unsupported routes, and historical start date on GET/DELETE /api/mcp", async () => {
++    const delRes = await deleteMcp();
++    expect(delRes.status).toBe(405);
++
++    const sseRes = await getMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp", {
++        headers: { Accept: "text/event-stream" },
++      })
++    );
++    expect(sseRes.status).toBe(405);
++
++    const getRes = await getMcp(
++      new Request("https://siteready.agiscorecard.com/api/mcp?days=14", {
++        headers: { Accept: "application/json" },
++      })
++    );
++    expect(getRes.status).toBe(200);
++    const info = await getRes.json();
++    expect(info.ok).toBe(true);
++    expect(info.observability.measurementStartedOn).toBe(MCP_MEASUREMENT_STARTED_ON);
++    expect(info.observability.reportingWindowDays).toBe(14);
++    expect(info.observability.unsupportedRoutes.length).toBeGreaterThanOrEqual(2);
++    expect(info.observability.historicalGapDisclosure).toContain("2026-12-08");
++    vi.restoreAllMocks();
++  });
++});
 diff --git a/apps/web/src/tests/pricing.test.ts b/apps/web/src/tests/pricing.test.ts
 index df5258c..ab26b98 100644
 --- a/apps/web/src/tests/pricing.test.ts
@@ -694,6 +1804,3 @@ index 16a2abb..65da270 100644
    });
  
    it("sitemap lists /pricing and robots keeps transactional pages out", async () => {
--- 
-2.56.1
-

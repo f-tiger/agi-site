@@ -293,6 +293,7 @@ jobs:
           node scripts/test-member-recovery.mjs
           node scripts/test-member-recovery-runner.mjs
           node scripts/test-member-recovery-workflow.mjs
+          node scripts/test-preflight-preview.mjs
 
       - name: Pricing-probe selftest (zero network)
         run: node scripts/pricing-probe.mjs --selftest
