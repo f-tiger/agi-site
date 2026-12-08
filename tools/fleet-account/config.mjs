@@ -5,7 +5,7 @@ export const HOSTS=new Map([
  ['agiscorecard.com','AGI Scorecard'],['getecoback.com','EcoBack'],['thedollscout.com','The Doll Scout'],
  ['goldrush.agiscorecard.com','GoldRush'],['play.agiscorecard.com','Gridlings'],['source.agiscorecard.com','SourceRadar'],['games.agiscorecard.com','GamesLedger'],
  ['35.agiscorecard.com','After35'],['learn.agiscorecard.com','Learn'],['fanzha.agiscorecard.com','Fanzha'],['firstjob.agiscorecard.com','FirstJob'],['codeword.agiscorecard.com','Codeword'],['powerbill.agiscorecard.com','PowerBill'],
- ['localebatch.agiscorecard.com','LocaleBatch'],['verify.agiscorecard.com','Agent Delivery Lab'],
+ ['localebatch.agiscorecard.com','LocaleBatch'],['verify.agiscorecard.com','Agent Delivery Lab'],['siteready.agiscorecard.com','SiteReady AI'],
  ['rfqdesk.agiscorecard.com','RFQ Desk'],['modelmeter.agiscorecard.com','ModelMeter'],['querysprint.agiscorecard.com','QuerySprint'],['filinglens.agiscorecard.com','FilingLens'],
  ...['web3','reconcile','evidence','route','protocol','permit','compute','incentives','proof','calls','disclosures'].map(x=>[x+'.agiscorecard.com',x]),
  ['invest.agiscorecard.com','SunWatch'],
@@ -24,7 +24,7 @@ export function publicReturnPath(value){
  try{
   const decoded=decodeURIComponent(value),u=new URL(value,'https://fleet.invalid');
   if(u.origin!=='https://fleet.invalid'||u.pathname!==value||u.search||u.hash||/%[0-9a-f]{2}/i.test(decoded)||/%(?:2f|5c)/i.test(value)||/[\\?#\u0000-\u0020\u007f]/.test(decoded))return null;
-  if(decoded.split('/').some(part=>/^(?:auth|api|analytics-assets|\.well-known|member|members|account|accounts|private|share|shared|delivery|download|downloads|packs-thanks|checkout|payment|receipt|order|orders|invoice|invoices|logout|login|register|unsubscribe|admin|go|out|redirect|embed|widget|widgets)(?:[.~-]|$)/i.test(part)||/^__(?:ci|probe|qa)/i.test(part)||part==='.'||part==='..'))return null;
+  if(decoded.split('/').some(part=>/^(?:auth|api|analytics-assets|\.well-known|member|members|account|accounts|private|share|shared|delivery|download|downloads|packs-thanks|checkout|payment|receipt|order|orders|invoice|invoices|unlock|logout|login|register|unsubscribe|admin|go|out|redirect|embed|widget|widgets)(?:[.~-]|$)/i.test(part)||/^__(?:ci|probe|qa)/i.test(part)||part==='.'||part==='..'))return null;
   if(/^\/(?:[a-z]{2}\/)?(?:discuss\/moderate|studio\/quote-builder)(?:[/.]|$)/i.test(decoded))return null;
   if(/^\/(?:en\/)?studio\/trade-tools\/mcp\/keys(?:[/.]|$)/i.test(decoded))return null;
   return value;
