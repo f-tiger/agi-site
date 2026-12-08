@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:44:19.289Z",
+  "generatedAt": "2026-12-08T11:46:45.381Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -54,9 +54,7 @@
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
+    "actionsTaken": [],
     "alerts": []
   },
   "indexNow": {
@@ -65,11 +63,34 @@
     "fingerprint": "9782793e700f000a"
   },
   "outreach": {
-    "mode": "skipped_outreach_log_unavailable",
-    "sent": 0
+    "ok": true,
+    "mode": "active_resend_edge",
+    "attempted": 15,
+    "sent": 15,
+    "failed": 0,
+    "sentTodayUtc": 15,
+    "alreadySentTotal": 15,
+    "remainingSTier": 232,
+    "domainsDispatched": [
+      "mangapage.com",
+      "voicecloner.org",
+      "clean-audio.app",
+      "facecoda.com",
+      "houseexterior.ai",
+      "kyvenza.com",
+      "postcliq.com",
+      "zapmatte.com",
+      "saypix.io",
+      "stivio.ai",
+      "omnivisu.com",
+      "aivd.ai",
+      "voicetoinstrument.com",
+      "ainuancelabs.com",
+      "autosites.org"
+    ]
   },
   "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat"
+    "dispatched_s_tier_receipts_15"
   ],
   "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (88 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
 }
