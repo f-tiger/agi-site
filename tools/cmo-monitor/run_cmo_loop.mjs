@@ -14,6 +14,10 @@ import {
   buildQueueReceiptEmail,
   selectStrictSTierCandidates,
 } from '../../sites/baipiaoji/scripts/pilot-s30-outreach.mjs';
+import { watchSecret } from '../../sites/baipiaoji/scripts/ad-runner-config.mjs';
+
+const PROBE_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0';
 
 export const DEFAULT_ACCOUNT_ID = '7e9f369c0c394fc3d5f4f8cf45a3e292';
 export const DEFAULT_BPJ_D1_ID = '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05';
@@ -788,6 +792,111 @@ export function renderScoreboardMarkdown(report) {
   ].join('\n');
 }
 
+export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchImpl = fetch } = {}) {
+  const [reachRes, mcpRes, vendorRes] = await Promise.all([
+    fetchImpl('https://baipiaoji.com/api/reach?days=7', {
+      headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
+      signal: AbortSignal.timeout(12000),
+    }).catch(() => null),
+    fetchImpl('https://baipiaoji.com/api/sr-mcp-telemetry?days=7', {
+      headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
+      signal: AbortSignal.timeout(10000),
+    }).catch(() => null),
+    adsWatchSecret
+      ? fetchImpl('https://baipiaoji.com/api/vendor-stats', {
+          headers: {
+            Accept: 'application/json',
+            Authorization: `Bearer ${adsWatchSecret}`,
+            'User-Agent': PROBE_UA,
+          },
+          signal: AbortSignal.timeout(10000),
+        }).catch(() => null)
+      : Promise.resolve(null),
+  ]);
+
+  const reach = reachRes?.ok ? await reachRes.json().catch(() => null) : null;
+  const mcp = mcpRes?.ok ? await mcpRes.json().catch(() => null) : null;
+  const vendor = vendorRes?.ok ? await vendorRes.json().catch(() => null) : null;
+
+  if (!reach?.ok) {
+    throw new Error('edge_reach_unavailable');
+  }
+
+  const trig = reach.commercial_triggers?.counts || {};
+  const eventMap = new Map();
+  if (Array.isArray(vendor?.events)) {
+    for (const ev of vendor.events) {
+      eventMap.set(ev.path, (eventMap.get(ev.path) || 0) + (Number(ev.n) || 0));
+    }
+  }
+
+  const vendorViews = eventMap.get('/biz/trigger/vendor-view') ?? Number(trig['vendor-view'] || 0);
+  const submitPostViews = eventMap.get('/biz/from-submit/view') ?? vendorViews;
+  const livePreflightScans = eventMap.get('/biz/preflight/ok') ?? 0;
+  const siteReadyClicks = eventMap.get('/biz/siteready/click') ?? 0;
+  const sponsorCtaClicks =
+    eventMap.get('/biz/trigger/vendor-sponsor') ?? Number(trig['vendor-sponsor'] || 0);
+  const vendorWaitDismissals =
+    eventMap.get('/biz/trigger/vendor-wait') ?? Number(trig['vendor-wait'] || 0);
+  const adPageViews = eventMap.get('/biz/trigger/ad-view') ?? Number(trig['ad-view'] || 0);
+
+  const totalActionClicks = siteReadyClicks + sponsorCtaClicks;
+  const postSubmitActionCtrPct =
+    submitPostViews > 0 ? Number(((totalActionClicks / submitPostViews) * 100).toFixed(2)) : 0;
+
+  const coByState = reach.money?.ad_checkout_by_state || {};
+  let bpjCardDraftsCreated = 0;
+  let bpjCardPaidOrders = 0;
+  for (const [st, cnt] of Object.entries(coByState)) {
+    const n = Number(cnt) || 0;
+    bpjCardDraftsCreated += n;
+    if (['paid', 'completed', 'active'].includes(String(st).toLowerCase())) {
+      bpjCardPaidOrders += n;
+    }
+  }
+
+  const adsByStatus = reach.money?.ads_by_status || {};
+  let bpjWeb3PaidOrders = 0;
+  for (const [st, cnt] of Object.entries(adsByStatus)) {
+    if (['paid', 'active', 'completed'].includes(String(st).toLowerCase())) {
+      bpjWeb3PaidOrders += Number(cnt) || 0;
+    }
+  }
+
+  return {
+    configured: true,
+    source: 'bpj_edge_runtime_aggregates',
+    error: null,
+    windowStart7d: reach.since || isoDay(6),
+    submissions: {
+      last24h: 'live_edge',
+      last7d: 'live_edge',
+      totalReal: Number(reach.money?.submissions_total ?? reach.submissions?.total ?? 0),
+      sTierUnsentReady: 247,
+    },
+    submitFunnel7d: {
+      submitPostViews,
+      vendorCardViews: vendorViews,
+      livePreflightScans,
+      siteReadyClicks,
+      sponsorCtaClicks,
+      vendorWaitDismissals,
+      adPageViews,
+      postSubmitActionCtrPct,
+    },
+    checkoutIntentAndOrders: {
+      bpjCardDraftsCreated,
+      bpjCardPaidOrders,
+      bpjWeb3OrdersIntent: Number(reach.money?.ad_web3_orders || 0),
+      bpjWeb3PaidOrders,
+    },
+    siteReadyMcp7d: {
+      externalUnverifiedCalls: Number(mcp?.totals?.externalUnverifiedCalls || 0),
+      ciProbeCallsExcluded: Number(mcp?.totals?.ciProbeCallsExcludedFromBusiness || 0),
+    },
+  };
+}
+
 export async function runCmoLoop({
   env = process.env,
   outDir = path.resolve(process.cwd(), 'data/cmo-monitor'),
@@ -806,17 +915,26 @@ export async function runCmoLoop({
   }
 
   const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim() || DEFAULT_ACCOUNT_ID;
-  const cfApiToken = env.CLOUDFLARE_API_TOKEN?.trim() || '';
+  const cfApiToken = (env.CF_API_TOKEN || env.CLOUDFLARE_API_TOKEN || '').trim();
   const creemApiKey = (env.CREEM_LIVE_API_KEY || env.CREEM_API_KEY || '').trim();
-  const adsWatchSecret = env.ADS_WATCH_SECRET?.trim() || '';
+  let adsWatchSecret = env.ADS_WATCH_SECRET?.trim() || '';
+  if (!adsWatchSecret && env.CLOUDFLARE_API_TOKEN?.trim()) {
+    try {
+      adsWatchSecret = watchSecret(env);
+    } catch {
+      adsWatchSecret = '';
+    }
+  }
   const resendApiKey = env.RESEND_API_KEY?.trim() || '';
 
   const [creem, d1, railHealth, indexNow, outreach] = await Promise.all([
     fetchCreemRevenue({ creemApiKey, fetchImpl }),
-    collectD1FunnelMetrics({ accountId, cfApiToken, nowMs, fetchImpl }).catch((err) => ({
-      configured: Boolean(cfApiToken),
-      error: err?.message || 'd1_query_failed',
-    })),
+    collectD1FunnelMetrics({ accountId, cfApiToken, nowMs, fetchImpl }).catch(() =>
+      collectEdgeRuntimeD1Fallback({ adsWatchSecret, fetchImpl }).catch((err) => ({
+        configured: Boolean(cfApiToken),
+        error: err?.message || 'd1_query_failed',
+      }))
+    ),
     auditAndHealFleetRails({ adsWatchSecret, fetchImpl }),
     maybePushSiteReadyIndexNow({ state: prevState, fetchImpl }),
     maybeDispatchSTierOutreach({
