@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T17:09:39.365887+00:00",
+  "generatedAt": "2026-12-08T05:20:39.662968+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -11,9 +11,9 @@
     "kv_guard"
   ],
   "totals": {
-    "PASS": 75,
+    "PASS": 80,
     "WARN": 0,
-    "FAIL": 5
+    "FAIL": 0
   },
   "modules": {
     "funnel": {
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=75732"
+          "detail": "HTTP 200 len=75789"
         },
         {
           "status": "PASS",
@@ -535,17 +535,17 @@
         "starter": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4jrI4Tyb0mp9bn5KJDV7ve/ch_1AY"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_4OB"
         },
         "pro": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_1FtJuHnYj2bvv0hqKiw0Au/ch_2Hw"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_6h5"
         },
         "agency": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_1iWTbTRtzAjGdtehBymJK6/ch_70Y"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_5f2"
         }
       },
       "checks": [
@@ -557,52 +557,52 @@
         {
           "status": "PASS",
           "name": "creem_live_checkout:starter",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4jrI4Tyb0mp9bn5KJDV7ve/ch_1AYLPbmtRZu"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_4OBq38ZkARP"
         },
         {
           "status": "PASS",
           "name": "creem_live_checkout:pro",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_1FtJuHnYj2bvv0hqKiw0Au/ch_2HwNzm2DB4z"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_6h5b2WSY94f"
         },
         {
           "status": "PASS",
           "name": "creem_live_checkout:agency",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_1iWTbTRtzAjGdtehBymJK6/ch_70YF3t3MAEi"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_5f2Hje3PDzf"
         }
       ]
     },
     "kv_guard": {
       "counts": {
-        "PASS": 0,
+        "PASS": 5,
         "WARN": 0,
-        "FAIL": 5
+        "FAIL": 0
       },
       "metrics": {},
       "checks": [
         {
-          "status": "FAIL",
+          "status": "PASS",
           "name": "agentready_301:/",
-          "detail": "HTTP 200 -> "
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/"
         },
         {
-          "status": "FAIL",
+          "status": "PASS",
           "name": "agentready_301:/pricing",
-          "detail": "HTTP 200 -> "
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/pricing"
         },
         {
-          "status": "FAIL",
+          "status": "PASS",
           "name": "agentready_301_url_passthrough",
-          "detail": "HTTP 200 -> "
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com"
         },
         {
-          "status": "FAIL",
+          "status": "PASS",
           "name": "agentready_stats_cached_zero_kv",
-          "detail": "HTTP 200 Cache-Control='no-store'"
+          "detail": "HTTP 200 Cache-Control='public, max-age=3600, s-maxage=86400'"
         },
         {
-          "status": "FAIL",
+          "status": "PASS",
           "name": "agentready_verify_410_zero_kv_write",
-          "detail": "HTTP 200 body={\"ok\":true,\"eligible\":true,\"score\":85,\"grade\":\"B\",\"threshold\":75,\"id\":\"75ff9b20\",\"token\":\"0b3dddcd474ad5ebddf472d499fc9b"
+          "detail": "HTTP 410 body={\"ok\":false,\"code\":\"consolidated\",\"canonical\":\"https://siteready.agiscorecard.com/\",\"message\":\"AgentReady has consolidat"
         }
       ]
     }
