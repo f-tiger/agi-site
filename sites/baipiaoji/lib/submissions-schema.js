@@ -21,11 +21,9 @@ export async function ensureSubmissionsSchema(db) {
     try { await db.prepare("ALTER TABLE submissions ADD COLUMN submitter_class TEXT DEFAULT ''").run(); } catch {}
   }
 
-  await db.batch([
-    db.prepare('CREATE INDEX IF NOT EXISTS submissions_url ON submissions(url)'),
-    db.prepare('CREATE INDEX IF NOT EXISTS submissions_account_id ON submissions(account_id)'),
-    db.prepare('CREATE INDEX IF NOT EXISTS submissions_email ON submissions(email)'),
-  ]);
+  await db.prepare('CREATE INDEX IF NOT EXISTS submissions_url ON submissions(url)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS submissions_account_id ON submissions(account_id)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS submissions_email ON submissions(email)').run();
   schemaReadyForDb.add(db);
 }
 
