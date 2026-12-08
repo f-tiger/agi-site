@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-08T05:54:42.964Z",
+  "creem": {
+    "configured": true,
+    "error": null,
+    "summary": {
+      "verifiedPaidOrders": 0,
+      "verifiedGrossUsd": 0,
+      "refundedUsd": 0,
+      "verifiedNetUsd": 0,
+      "zeroDollarTestOrPromoOrders": 1,
+      "byProduct": []
+    }
+  },
+  "d1": {
+    "configured": true,
+    "source": "bpj_edge_runtime_aggregates",
+    "error": null,
+    "windowStart7d": "2026-12-01",
+    "submissions": {
+      "last24h": "live_edge",
+      "last7d": "live_edge",
+      "totalReal": 655,
+      "sTierUnsentReady": 247
+    },
+    "submitFunnel7d": {
+      "submitPostViews": 86,
+      "vendorCardViews": 86,
+      "livePreflightScans": 0,
+      "siteReadyClicks": 0,
+      "sponsorCtaClicks": 0,
+      "vendorWaitDismissals": 18,
+      "adPageViews": 8,
+      "postSubmitActionCtrPct": 0
+    },
+    "checkoutIntentAndOrders": {
+      "bpjCardDraftsCreated": 0,
+      "bpjCardPaidOrders": 0,
+      "bpjWeb3OrdersIntent": 0,
+      "bpjWeb3PaidOrders": 0
+    },
+    "siteReadyMcp7d": {
+      "externalUnverifiedCalls": 9,
+      "ciProbeCallsExcluded": 16
+    }
+  },
+  "railHealth": {
+    "rails": {
+      "bpjDualRail990": true,
+      "bpjWeb3WatchHealthy": true,
+      "siteReadyPricingMd": true,
+      "siteReadyRemoteMcp": true,
+      "agentReady301Consolidation": true,
+      "ecoBackAmazonDe": true,
+      "theDollScoutAmazonUs": true
+    },
+    "actionsTaken": [],
+    "alerts": []
+  },
+  "indexNow": {
+    "pushed": true,
+    "status": 200,
+    "fingerprint": "9782793e700f000a",
+    "count": 5
+  },
+  "outreach": {
+    "mode": "skipped_outreach_log_unavailable",
+    "sent": 0
+  },
+  "actionsExecuted": [
+    "pushed_siteready_indexnow_5_urls"
+  ],
+  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (86 post-submit views, 0 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+}
