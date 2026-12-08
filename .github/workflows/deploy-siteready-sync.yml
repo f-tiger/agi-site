@@ -144,7 +144,13 @@ jobs:
           npm --prefix frontend test
           node scripts/build-prices.mjs
           npm --prefix frontend run build
-          npx --yes wrangler@3 pages deploy frontend/dist --project-name=gushen --branch=main --commit-dirty=true
+          acct="$CLOUDFLARE_ACCOUNT_ID"
+          if [ -z "$acct" ]; then
+            acct=$(curl -s "https://api.cloudflare.com/client/v4/accounts" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import sys,json;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if r else '')")
+          fi
+          prod_branch=$(curl -s "https://api.cloudflare.com/client/v4/accounts/$acct/pages/projects/gushen" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('production_branch') or 'main')")
+          echo "Deploying Gushen to production_branch=$prod_branch"
+          npx --yes wrangler@3 pages deploy frontend/dist --project-name=gushen --branch="$prod_branch" --commit-dirty=true
 
       - name: Verify live Fleet Account registration on gushen.agiscorecard.com
         run: node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" gushen
@@ -178,7 +184,13 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
-          npx -y wrangler@latest pages deploy out --project-name ai-investing-compass --branch main --commit-dirty=true
+          acct="$CLOUDFLARE_ACCOUNT_ID"
+          if [ -z "$acct" ]; then
+            acct=$(curl -s "https://api.cloudflare.com/client/v4/accounts" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import sys,json;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if r else '')")
+          fi
+          prod_branch=$(curl -s "https://api.cloudflare.com/client/v4/accounts/$acct/pages/projects/ai-investing-compass" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('production_branch') or 'main')")
+          echo "Deploying Compass to production_branch=$prod_branch"
+          npx -y wrangler@latest pages deploy out --project-name ai-investing-compass --branch "$prod_branch" --commit-dirty=true
 
       - name: Verify live Fleet Account registration on compass.agiscorecard.com
         run: node "$GITHUB_WORKSPACE/tools/fleet-account/verify-live.mjs" compass

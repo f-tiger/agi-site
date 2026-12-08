@@ -50,7 +50,7 @@ async function check(host){
  const home=await get(base+'/?__ci=1',true);assert.equal(home.status,200);const publicHTML=await home.text();assert(/href="\/auth\/account(?:\?|")/.test(publicHTML),'Public entry missing on '+host);assert(publicHTML.includes('src="/auth/nav.js"'),'Account state script missing on '+host);assert.equal(home.headers.get('X-Fleet-Header-Version'),HEADER_VERSION);assert.equal((publicHTML.match(/data-fleet-header=/g)||[]).length,1,'One integrated header required on '+host);assert(!publicHTML.includes('<nav class="fleet-account-entry"'),'Detached account bar on '+host);
 }
 
-async function inspectHost(host){
+export async function inspectHost(host){
  if(host==='baipiaoji.com'){
   const [readinessRes,fleetRes,googleRes,emailRes,zhPage,enPage]=await Promise.all([
    get(HUB+'/api/account?readiness=1'),
