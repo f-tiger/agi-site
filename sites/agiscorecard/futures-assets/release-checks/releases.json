@@ -1,16 +1,28 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-08T13:42:57Z",
+  "checkedAt": "2026-12-09T15:32:27Z",
   "sources": [
     {
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
       "sourceUrl": "https://github.com/openai/codex/releases",
-      "checkedAt": "2026-12-08T13:42:57Z",
-      "lastSuccessAt": "2026-12-08T13:42:57Z",
+      "checkedAt": "2026-12-09T15:32:27Z",
+      "lastSuccessAt": "2026-12-09T15:32:27Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 474571381,
+          "tag": "rust-v0.175.0",
+          "version": "0.175.0",
+          "publishedAt": "2026-12-09T01:53:45Z",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 468588976,
           "tag": "rust-v0.174.0",
@@ -97,7 +109,7 @@
         }
       ],
       "error": null,
-      "anchorId": 473679453,
+      "anchorId": 474571381,
       "status": "ok",
       "backlog": null
     },
@@ -106,10 +118,22 @@
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/releases",
-      "checkedAt": "2026-12-08T13:42:57Z",
-      "lastSuccessAt": "2026-12-08T13:42:57Z",
+      "checkedAt": "2026-12-09T15:32:27Z",
+      "lastSuccessAt": "2026-12-09T15:32:27Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 474271659,
+          "tag": "v2.1.340",
+          "version": "2.1.340",
+          "publishedAt": "2026-12-08T22:05:51Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 472796646,
           "tag": "v2.1.339",
@@ -460,7 +484,7 @@
         }
       ],
       "error": null,
-      "anchorId": 472796646,
+      "anchorId": 474271659,
       "status": "ok",
       "backlog": null
     }

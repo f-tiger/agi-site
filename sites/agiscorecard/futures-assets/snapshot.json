@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-08T13:42:56Z",
+  "checkedAt": "2026-12-09T15:32:26Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-08T13:42:56Z",
-      "lastSuccessAt": "2026-12-08T13:42:56Z",
+      "checkedAt": "2026-12-09T15:32:26Z",
+      "lastSuccessAt": "2026-12-09T15:32:26Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-08T13:42:56Z",
-      "lastSuccessAt": "2026-12-08T13:42:56Z",
+      "checkedAt": "2026-12-09T15:32:26Z",
+      "lastSuccessAt": "2026-12-09T15:32:26Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-08T13:42:56Z",
-      "lastSuccessAt": "2026-12-08T13:42:56Z",
+      "checkedAt": "2026-12-09T15:32:26Z",
+      "lastSuccessAt": "2026-12-09T15:32:26Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-08T13:42:56Z",
+      "checkedAt": "2026-12-09T15:32:26Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,43 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-08T13:42:56Z",
-      "lastSuccessAt": "2026-12-08T13:42:56Z",
+      "checkedAt": "2026-12-09T15:32:26Z",
+      "lastSuccessAt": "2026-12-09T15:32:26Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "7b069ee120b90acd884273a8",
+      "company": "Meta",
+      "title": "Helping Older Adults Stay Safe From Scams",
+      "url": "https://about.fb.com/news/2026/12/helping-older-adults-stay-safe-from-scams",
+      "publishedAt": "2026-12-09T12:00:59Z",
+      "discoveredAt": "2026-12-09T15:32:26Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "ed1489c8631c87b39cf4db22",
+      "company": "OpenAI",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "publishedAt": "2026-12-08T18:00:00Z",
+      "discoveredAt": "2026-12-09T15:32:26Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "d8b919d25b6982d045125666",
+      "company": "Google DeepMind",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
+      "publishedAt": "2026-12-08T14:20:38Z",
+      "discoveredAt": "2026-12-09T15:32:26Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "9b591236f0392c31f0bc33b1",
       "company": "Meta",
