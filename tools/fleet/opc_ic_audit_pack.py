@@ -1,0 +1,758 @@
+#!/usr/bin/env python3
+"""Zero-dependency deterministic forensic audit pack for the V12 Bicameral IC Supervisor.
+
+Runs as Step 1 of the Evening 19:30 (America/Los_Angeles) 40-Year Investor Blue-Team IC Supervisor.
+Outputs structured JSON both to stdout and to `data/opc-ic-audit-input.json`.
+
+Capabilities (pure Python 3 standard library):
+  1. 24h & 72h Git commit forensics across `f-tiger/agi-site` (and sibling `../siteready-ai` if present),
+     classifying touched files into `ui_copy_change`, `distribution_data_update`, `sre_quota_fix`,
+     `test_threshold_edit`, and `other_code_or_docs`, plus a dedicated diff scanner detecting any
+     suspected assertion/threshold relaxation in `tools/verify_fleet_live.py` or `verify*` / `check_*`.
+  2. Cross-reconciliation of `data/opc-okr-ledger.json`, `data/cmo-monitor/latest.json`,
+     `data/fleet-d1-budget.json`, `data/fleet-bets.json`, `data/fleet-money.json`,
+     `data/fleet-traffic-sources.json`, and `data/fleet-live-verify-report.json`:
+       - Evaluates Sample-Lock gates (`N >= 50` minimum exposure before UI/copy iteration is allowed).
+       - Evaluates the 72h Streetlight-Effect detector ("continuous UI edits over 72h with zero external
+         traffic/click growth").
+  3. High-signal Trend Radar digest across `data/startup-radar.json`, `data/user-pain-radar.json`,
+     `data/probes-rising.json`, `data/probes-de-rising.json`, and `data/autopilot/demand-digest.md`.
+
+Usage:
+  python3 tools/fleet/opc_ic_audit_pack.py --selftest
+  python3 tools/fleet/opc_ic_audit_pack.py [--no-write]
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+from typing import Any
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SIBLING_SITEREADY = os.path.abspath(os.path.join(ROOT, "..", "siteready-ai"))
+OUT_PATH = os.path.join(ROOT, "data", "opc-ic-audit-input.json")
+
+SAMPLE_LOCK_MIN_N = 50
+BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^Claude$", re.I)
+BOT_MSG_PAT = re.compile(
+    r"^chore\((?:cmo-monitor|fleet|trends|shorts)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    re.I,
+)
+
+
+def _read_json(path: str) -> dict[str, Any]:
+    if not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def classify_file(rel_path: str) -> str:
+    p = rel_path.replace("\\", "/").lower()
+    base = os.path.basename(p)
+    # 1. Verification & test threshold files (highest audit scrutiny)
+    if (
+        p == "tools/verify_fleet_live.py"
+        or base.startswith("verify")
+        or base.startswith("check_")
+        or base.startswith("test_")
+        or base.startswith("test-")
+        or ".test." in base
+        or ".spec." in base
+        or "/tests/" in f"/{p}"
+        or "/e2e/" in f"/{p}"
+    ):
+        return "test_threshold_edit"
+    # 2. SRE, D1 read-budget cache, routing, SSRF, workflows
+    if (
+        "cache" in base
+        or "telemetry" in base
+        or "d1_budget" in base
+        or "d1-budget" in base
+        or "url-guard" in base
+        or "probe-ua" in base
+        or "/migrations/" in f"/{p}"
+        or p.startswith(".github/workflows/")
+        or p.startswith(".github/scripts/")
+    ):
+        return "sre_quota_fix"
+    # 3. Distribution, ASINs, outreach, sitemaps, llms.txt, structured data ledgers
+    if (
+        "outreach" in base
+        or "asin" in base
+        or "energy-partner" in base
+        or base.startswith("llms")
+        or "sitemap" in base
+        or "/marketing/" in f"/{p}"
+        or (p.endswith(".json") and ("/data/" in f"/{p}" or p.startswith("data/")))
+    ):
+        return "distribution_data_update"
+    # 4. UI / Copy / Templates / Page generators
+    if (
+        p.endswith((".tsx", ".jsx", ".html", ".css"))
+        or "/templates/" in f"/{p}"
+        or "/components/" in f"/{p}"
+        or base in ("build.mjs", "commercial-trigger.js")
+        or base.startswith("build_")
+    ):
+        return "ui_copy_change"
+    return "other_code_or_docs"
+
+
+_MIN_ASSERT_RE = re.compile(r"(>=|>)\s*([0-9]+(?:\.[0-9]+)?)")
+_MAX_ASSERT_RE = re.compile(r"(<=|<|RED_PCT\s*=|STALE_HOURS\s*=)\s*([0-9]+(?:\.[0-9]+)?)")
+
+
+def analyze_verifier_diff(diff_text: str) -> dict[str, Any]:
+    """Pure function: scans unified git diff of verifier scripts for threshold relaxation."""
+    removed_mins: list[tuple[str, float, str]] = []
+    added_mins: list[tuple[str, float, str]] = []
+    removed_maxs: list[tuple[str, float, str]] = []
+    added_maxs: list[tuple[str, float, str]] = []
+    current_file = "unknown"
+
+    for raw_line in (diff_text or "").splitlines():
+        if raw_line.startswith("+++ b/"):
+            current_file = raw_line[6:].strip()
+            continue
+        if raw_line.startswith(("--- ", "@@")):
+            continue
+        if raw_line.startswith("-") and not raw_line.startswith("---"):
+            code = raw_line[1:].strip()
+            for op, num in _MIN_ASSERT_RE.findall(code):
+                removed_mins.append((current_file, float(num), code[:140]))
+            for op, num in _MAX_ASSERT_RE.findall(code):
+                removed_maxs.append((current_file, float(num), code[:140]))
+        elif raw_line.startswith("+") and not raw_line.startswith("+++"):
+            code = raw_line[1:].strip()
+            for op, num in _MIN_ASSERT_RE.findall(code):
+                added_mins.append((current_file, float(num), code[:140]))
+            for op, num in _MAX_ASSERT_RE.findall(code):
+                added_maxs.append((current_file, float(num), code[:140]))
+
+    suspected_relaxations: list[dict[str, Any]] = []
+    tightened_assertions: list[dict[str, Any]] = []
+
+    # Pair same-file minimum-threshold edits (lowering a >= threshold is a relaxation)
+    by_file_rem_min: dict[str, list[tuple[float, str]]] = {}
+    by_file_add_min: dict[str, list[tuple[float, str]]] = {}
+    for f, v, line in removed_mins:
+        by_file_rem_min.setdefault(f, []).append((v, line))
+    for f, v, line in added_mins:
+        by_file_add_min.setdefault(f, []).append((v, line))
+
+    for f, rem_list in by_file_rem_min.items():
+        add_list = by_file_add_min.get(f, [])
+        if rem_list and not add_list:
+            suspected_relaxations.append(
+                {
+                    "file": f,
+                    "reason": "minimum_threshold_assertion_removed_without_replacement",
+                    "removed": [line for _, line in rem_list[:5]],
+                }
+            )
+        elif rem_list and add_list:
+            old_max_min = max(v for v, _ in rem_list)
+            new_max_min = max(v for v, _ in add_list)
+            if new_max_min < old_max_min:
+                suspected_relaxations.append(
+                    {
+                        "file": f,
+                        "reason": f"minimum_threshold_lowered ({old_max_min} -> {new_max_min})",
+                        "removed": [line for _, line in rem_list[:3]],
+                        "added": [line for _, line in add_list[:3]],
+                    }
+                )
+            elif new_max_min > old_max_min:
+                tightened_assertions.append(
+                    {
+                        "file": f,
+                        "detail": f"minimum_threshold_tightened ({old_max_min} -> {new_max_min})",
+                    }
+                )
+
+    # Pair same-file ceiling/error-threshold edits (raising RED_PCT / <= ceiling is a relaxation)
+    by_file_rem_max: dict[str, list[tuple[float, str]]] = {}
+    by_file_add_max: dict[str, list[tuple[float, str]]] = {}
+    for f, v, line in removed_maxs:
+        by_file_rem_max.setdefault(f, []).append((v, line))
+    for f, v, line in added_maxs:
+        by_file_add_max.setdefault(f, []).append((v, line))
+
+    for f, rem_list in by_file_rem_max.items():
+        add_list = by_file_add_max.get(f, [])
+        if rem_list and add_list:
+            old_val = min(v for v, _ in rem_list)
+            new_val = max(v for v, _ in add_list)
+            if new_val > old_val and any("RED_PCT" in l or "STALE_HOURS" in l for _, l in rem_list):
+                suspected_relaxations.append(
+                    {
+                        "file": f,
+                        "reason": f"alert_ceiling_raised ({old_val} -> {new_val})",
+                        "removed": [line for _, line in rem_list[:3]],
+                        "added": [line for _, line in add_list[:3]],
+                    }
+                )
+
+    return {
+        "suspected_relaxation": len(suspected_relaxations) > 0,
+        "findings": suspected_relaxations,
+        "tightened_assertions": tightened_assertions,
+    }
+
+
+def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict[str, Any]:
+    if not os.path.isdir(os.path.join(repo_dir, ".git")):
+        return {"present": False, "repo_dir": repo_dir}
+
+    since_dt = now - dt.timedelta(hours=hours)
+    since_iso = since_dt.isoformat()
+    proc = subprocess.run(
+        [
+            "git",
+            "log",
+            f"--since={since_iso}",
+            "--name-only",
+            "--pretty=format:__COMMIT__|%h|%cI|%an|%s",
+        ],
+        cwd=repo_dir,
+        capture_output=True,
+        text=True,
+    )
+    commits: list[dict[str, Any]] = []
+    bot_commits = 0
+    cur: dict[str, Any] | None = None
+
+    for line in proc.stdout.splitlines():
+        if line.startswith("__COMMIT__|"):
+            if cur is not None:
+                commits.append(cur)
+            parts = line.split("|", 4)
+            _, sha, ci, author, subj = (parts + ["", "", "", "", ""])[:5]
+            is_bot = bool(BOT_AUTHOR_PAT.search(author) or BOT_MSG_PAT.search(subj))
+            if is_bot:
+                bot_commits += 1
+            cur = {
+                "sha": sha,
+                "committed_at": ci,
+                "date_utc": ci[:10],
+                "author": author,
+                "subject": subj,
+                "is_automated_snapshot": is_bot,
+                "files": [],
+            }
+        elif line.strip() and cur is not None:
+            cur["files"].append(line.strip())
+    if cur is not None:
+        commits.append(cur)
+
+    human_commits = [c for c in commits if not c["is_automated_snapshot"]]
+    category_files: dict[str, set[str]] = {
+        "ui_copy_change": set(),
+        "distribution_data_update": set(),
+        "sre_quota_fix": set(),
+        "test_threshold_edit": set(),
+        "other_code_or_docs": set(),
+    }
+    ui_copy_commits: list[str] = []
+    ui_copy_dates: set[str] = set()
+    verifier_files_touched: set[str] = set()
+
+    for c in human_commits:
+        has_ui = False
+        for f in c["files"]:
+            cat = classify_file(f)
+            category_files[cat].add(f)
+            if cat == "ui_copy_change":
+                has_ui = True
+            if cat == "test_threshold_edit":
+                verifier_files_touched.add(f)
+        if has_ui:
+            ui_copy_commits.append(c["sha"])
+            if c["date_utc"]:
+                ui_copy_dates.add(c["date_utc"])
+
+    diff_scan = {"suspected_relaxation": False, "findings": [], "tightened_assertions": []}
+    if verifier_files_touched:
+        diff_proc = subprocess.run(
+            ["git", "log", f"--since={since_iso}", "-p", "--", *sorted(verifier_files_touched)],
+            cwd=repo_dir,
+            capture_output=True,
+            text=True,
+        )
+        diff_scan = analyze_verifier_diff(diff_proc.stdout)
+
+    return {
+        "present": True,
+        "window_hours": hours,
+        "human_or_agent_commit_count": len(human_commits),
+        "automated_snapshot_commit_count": bot_commits,
+        "commits": [
+            {
+                "sha": c["sha"],
+                "committed_at": c["committed_at"],
+                "subject": c["subject"],
+                "categories": sorted({classify_file(f) for f in c["files"]}),
+                "file_count": len(c["files"]),
+            }
+            for c in human_commits[:25]
+        ],
+        "files_by_category": {k: sorted(v)[:40] for k, v in category_files.items()},
+        "category_counts": {k: len(v) for k, v in category_files.items()},
+        "ui_copy_commit_shas": ui_copy_commits,
+        "ui_copy_distinct_utc_dates": sorted(ui_copy_dates),
+        "threshold_tampering_scan": diff_scan,
+    }
+
+
+def evaluate_sample_locks_and_streetlight(
+    okr: dict[str, Any],
+    cmo: dict[str, Any],
+    d1: dict[str, Any],
+    bets_doc: dict[str, Any],
+    money: dict[str, Any],
+    traffic: dict[str, Any],
+    verify: dict[str, Any],
+    git_72h_combined_ui_dates: list[str],
+    git_72h_combined_ui_commits: int,
+    today_utc: str,
+) -> dict[str, Any]:
+    d1_cmo = cmo.get("d1") or {}
+    sub_funnel = d1_cmo.get("submitFunnel7d") or {}
+    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
+    sr_mcp = d1_cmo.get("siteReadyMcp7d") or {}
+    outreach = cmo.get("outreach") or {}
+    creem_sum = ((cmo.get("creem") or {}).get("summary")) or {}
+
+    traffic_by_site = {s.get("site"): s for s in (traffic.get("sites") or []) if isinstance(s, dict)}
+    tds_src = (traffic_by_site.get("thedollscout") or {}).get("by_source") or {}
+    eco_src = (traffic_by_site.get("getecoback") or {}).get("by_source") or {}
+    tds_ext_pv_28d = int(tds_src.get("search") or 0) + int(tds_src.get("ai") or 0) + int(tds_src.get("other") or 0)
+    eco_ext_pv_28d = int(eco_src.get("search") or 0) + int(eco_src.get("ai") or 0) + int(eco_src.get("other") or 0)
+
+    money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
+    tds_clicks_28d = int((money_by_site.get("thedollscout") or {}).get("affiliate_click_28d") or 0)
+    eco_clicks_28d = int((money_by_site.get("getecoback") or {}).get("affiliate_click_28d") or 0)
+
+    bpj_post_views = int(sub_funnel.get("submitPostViews") or 0)
+    bpj_actions = (
+        int(sub_funnel.get("badgeVerifiedCount") or 0)
+        + int(sub_funnel.get("sponsorCtaClicks") or 0)
+        + int(sub_funnel.get("siteReadyClicks") or 0)
+    )
+    outreach_v2_sent = int(outreach.get("campaignSent") or 0)
+    sr_web_scans = int(sr_web.get("externalScansOk") or 0)
+    sr_checkout_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
+    verified_paid_orders = int(creem_sum.get("verifiedPaidOrders") or 0)
+
+    sample_locks = {
+        "minimum_exposure_threshold_n": SAMPLE_LOCK_MIN_N,
+        "surfaces": {
+            "baipiaoji_post_submit_card": {
+                "exposure_7d": bpj_post_views,
+                "conversions_7d": bpj_actions,
+                "sample_unlocked": bpj_post_views >= SAMPLE_LOCK_MIN_N,
+                "rule": "N>=50 reached: 1 bounded CRO hypothesis allowed if CTR < 2%, then lock until +50 fresh views",
+            },
+            "baipiaoji_s_tier_outreach_v2": {
+                "exposure_campaign_sent": outreach_v2_sent,
+                "conversions_7d": int(sub_funnel.get("emailS30Clicks") or 0) + int(sr_web.get("emailS30Events") or 0),
+                "sample_unlocked": outreach_v2_sent >= SAMPLE_LOCK_MIN_N,
+                "circuit_breaker_at_30": True,
+                "rule": "Locked against copy churn until N>=30 circuit-breaker readout (or N>=50 full sample)",
+            },
+            "siteready_web_landing": {
+                "exposure_7d_scans": sr_web_scans,
+                "checkout_starts_7d": sr_checkout_starts,
+                "verified_paid_orders": verified_paid_orders,
+                "top_of_funnel_sample_unlocked": sr_web_scans >= SAMPLE_LOCK_MIN_N,
+                "checkout_dropoff_exception_active": sr_checkout_starts > verified_paid_orders,
+                "rule": "Top-of-funnel copy locked (scans < 50), EXCEPT P1 checkout certainty preview allowed while checkout_starts > paid_orders",
+            },
+            "thedollscout_us_collector": {
+                "external_referred_pv_28d": tds_ext_pv_28d,
+                "affiliate_clicks_28d": tds_clicks_28d,
+                "sample_unlocked": tds_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
+            },
+            "getecoback_de_winter": {
+                "external_referred_pv_28d": eco_ext_pv_28d,
+                "affiliate_clicks_28d": eco_clicks_28d,
+                "sample_unlocked": eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
+            },
+        },
+    }
+
+    # 72h Streetlight-Effect Detector
+    hist = okr.get("history") or []
+    recent_hist = hist[-4:] if len(hist) >= 2 else hist
+    ext_signal_growth = None
+    if len(recent_hist) >= 2:
+        first, last = recent_hist[0], recent_hist[-1]
+        score_first = (
+            float(first.get("g1_net_usd") or 0) * 100
+            + int(first.get("g1_checkout_starts_7d") or 0)
+            + int(first.get("g1_badge_verified_7d") or 0)
+            + int(first.get("g2_tds_clicks_28d") or 0)
+            + int(first.get("g3_eco_clicks_28d") or 0)
+        )
+        score_last = (
+            float(last.get("g1_net_usd") or 0) * 100
+            + int(last.get("g1_checkout_starts_7d") or 0)
+            + int(last.get("g1_badge_verified_7d") or 0)
+            + int(last.get("g2_tds_clicks_28d") or 0)
+            + int(last.get("g3_eco_clicks_28d") or 0)
+        )
+        ext_signal_growth = round(score_last - score_first, 2)
+
+    streetlight_triggered = bool(
+        len(git_72h_combined_ui_dates) >= 3
+        and (ext_signal_growth is not None and ext_signal_growth <= 0)
+    )
+    streetlight_warning_early = bool(
+        len(git_72h_combined_ui_dates) >= 2
+        and git_72h_combined_ui_commits >= 3
+        and (ext_signal_growth is None or ext_signal_growth <= 0)
+    )
+
+    # Bets & SRE summary
+    bets = bets_doc.get("bets") or []
+    overdue_open = [b["id"] for b in bets if b.get("status") == "open" and str(b.get("due", "9999")) < today_utc]
+    due_soon = [
+        {"id": b["id"], "due": b.get("due"), "site": b.get("site")}
+        for b in bets
+        if b.get("status") == "open" and today_utc <= str(b.get("due", "9999")) <= (dt.date.fromisoformat(today_utc) + dt.timedelta(days=3)).isoformat()
+    ]
+
+    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
+    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
+    v_totals = verify.get("totals") or {}
+
+    return {
+        "sample_lock_audit": sample_locks,
+        "streetlight_effect_72h": {
+            "triggered": streetlight_triggered,
+            "early_warning": streetlight_warning_early,
+            "ui_copy_distinct_utc_dates_72h": git_72h_combined_ui_dates,
+            "ui_copy_commits_72h": git_72h_combined_ui_commits,
+            "okr_history_snapshots_available": len(hist),
+            "external_signal_delta_72h": ext_signal_growth,
+            "recommended_mode_if_triggered": "CODE_FREEZE_DISTRIBUTION_ONLY",
+        },
+        "sre_and_ledger_health": {
+            "live_verify_totals": v_totals,
+            "live_verify_generated_at": verify.get("generatedAt"),
+            "d1_verdict": d1.get("verdict"),
+            "d1_yesterday_pct": y_pct,
+            "d1_today_pace_pct": t_pct,
+            "d1_top3_dbs": d1.get("top3") or [],
+            "bets_open_count": sum(1 for b in bets if b.get("status") == "open"),
+            "bets_settled_count": sum(1 for b in bets if b.get("status") != "open"),
+            "bets_overdue_open_ids": overdue_open,
+            "bets_due_within_3d": due_soon,
+            "mcp_honesty_split_7d": {
+                "actualAuditToolCalls": int(sr_mcp.get("actualAuditToolCalls") or 0),
+                "handshakeAndListCalls": int(sr_mcp.get("handshakeAndListCalls") or 0),
+                "externalUnverifiedCalls": int(sr_mcp.get("externalUnverifiedCalls") or 0),
+            },
+        },
+    }
+
+
+def summarize_trend_radars(root: str) -> dict[str, Any]:
+    startup = _read_json(os.path.join(root, "data", "startup-radar.json"))
+    pain = _read_json(os.path.join(root, "data", "user-pain-radar.json"))
+    rising_us = _read_json(os.path.join(root, "data", "probes-rising.json"))
+    rising_de = _read_json(os.path.join(root, "data", "probes-de-rising.json"))
+    digest_path = os.path.join(root, "data", "autopilot", "demand-digest.md")
+
+    # 1. Startup radar high-signal items
+    startup_items: list[dict[str, Any]] = []
+    for src_name, src_obj in (startup.get("sources") or {}).items():
+        if isinstance(src_obj, dict) and src_obj.get("ok"):
+            for it in (src_obj.get("items") or [])[:3]:
+                if isinstance(it, dict) and it.get("title"):
+                    startup_items.append(
+                        {
+                            "source": src_name,
+                            "title": str(it.get("title"))[:120],
+                            "points": it.get("points"),
+                            "published": it.get("published"),
+                        }
+                    )
+
+    # 2. User pain radar top priority items on the 4 core sites
+    core_sites = {"baipiaoji", "agiscorecard", "getecoback", "thedollscout"}
+    pain_items = [
+        {
+            "id": it.get("id"),
+            "site": it.get("site"),
+            "status": it.get("status"),
+            "priority": it.get("priority"),
+            "title": it.get("title"),
+        }
+        for it in sorted(
+            (pain.get("items") or []),
+            key=lambda x: int(x.get("priority") or 0) if isinstance(x, dict) else 0,
+            reverse=True,
+        )
+        if isinstance(it, dict) and it.get("site") in core_sites
+    ][:6]
+
+    # 3. US & DE rising queries
+    def _top_rising(doc: dict[str, Any], limit: int = 8) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for seed, obj in (doc.get("seeds") or {}).items():
+            if not isinstance(obj, dict):
+                continue
+            for r in obj.get("rising") or []:
+                if not isinstance(r, dict):
+                    continue
+                v = r.get("v")
+                score = int(v) if isinstance(v, (int, float)) else (150 if v == "new" else 0)
+                if score >= 150:
+                    rows.append({"seed": seed, "q": r.get("q"), "v": v, "_score": score})
+        rows.sort(key=lambda x: x["_score"], reverse=True)
+        return [{k: v for k, v in row.items() if k != "_score"} for row in rows[:limit]]
+
+    # 4. Demand digest core-4-site bullets
+    digest_sections: dict[str, list[str]] = {}
+    digest_header = ""
+    if os.path.isfile(digest_path):
+        lines = open(digest_path, encoding="utf-8").read().splitlines()
+        if lines:
+            digest_header = lines[0].lstrip("# ").strip()
+        cur_sec: str | None = None
+        for ln in lines:
+            if ln.startswith("## "):
+                sec_title = ln[3:].strip()
+                cur_sec = sec_title if sec_title in core_sites else None
+            elif cur_sec and ln.strip() and not ln.startswith("<!--"):
+                if len(digest_sections.setdefault(cur_sec, [])) < 6:
+                    digest_sections[cur_sec].append(ln.strip()[:160])
+
+    return {
+        "startup_radar": {
+            "fetched": startup.get("fetched"),
+            "reddit_recurring_count": len(startup.get("reddit_recurring") or {}),
+            "niche_hits": startup.get("niche_hits") or {},
+            "top_items": startup_items[:8],
+        },
+        "user_pain_radar": {
+            "updated": pain.get("updated"),
+            "core_site_items": pain_items,
+        },
+        "probes_rising_us": {
+            "fetched": rising_us.get("fetched"),
+            "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto the 4 core sites + siteready-ai.",
+            "top_rising": _top_rising(rising_us),
+        },
+        "probes_rising_de": {
+            "fetched": rising_de.get("fetched"),
+            "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto getecoback DE winter scope (respecting storage_veto.txt).",
+            "top_rising": _top_rising(rising_de),
+        },
+        "demand_digest": {
+            "header": digest_header,
+            "core_sites": digest_sections,
+        },
+    }
+
+
+VALID_DIRECTIVE_MODES = {
+    "NORMAL_EXECUTION",
+    "SAMPLE_LOCK_HOLD",
+    "CODE_FREEZE_DISTRIBUTION_ONLY",
+    "REVERT_REQUIRED",
+    "QUOTA_EMERGENCY",
+}
+REQUIRED_DIRECTIVE_KEYS = (
+    "issued_at",
+    "cro_last_commit_grade",
+    "directive_mode",
+    "revert_commits",
+    "mandatory_next_focus",
+    "forbidden_actions",
+    "validated_trend_injection",
+    "owner_high_roi_blockers",
+)
+
+
+def validate_directive(doc: dict[str, Any]) -> dict[str, Any]:
+    if not doc:
+        return {"present": False, "valid": False, "errors": ["missing data/opc-ic-directive.json"]}
+    errs: list[str] = []
+    for k in REQUIRED_DIRECTIVE_KEYS:
+        if k not in doc:
+            errs.append(f"missing required key: {k}")
+    mode = doc.get("directive_mode")
+    if mode not in VALID_DIRECTIVE_MODES:
+        errs.append(f"invalid directive_mode: {mode!r}")
+    if not isinstance(doc.get("revert_commits"), list):
+        errs.append("revert_commits must be a list")
+    if mode == "REVERT_REQUIRED" and not doc.get("revert_commits"):
+        errs.append("REVERT_REQUIRED requires non-empty revert_commits")
+    return {"present": True, "valid": len(errs) == 0, "directive_mode": mode, "errors": errs}
+
+
+def selftest() -> int:
+    assert classify_file("tools/verify_fleet_live.py") == "test_threshold_edit"
+    assert classify_file("sites/baipiaoji/functions/api/sr-mcp-telemetry.js") == "sre_quota_fix"
+    assert classify_file("sites/getecoback/data/energy-partner.json") == "distribution_data_update"
+    assert classify_file("apps/web/src/components/PreviewResultView.tsx") == "ui_copy_change"
+    v_ok = validate_directive(
+        {
+            "issued_at": "2026-12-09T10:00:00Z",
+            "cro_last_commit_grade": "A-",
+            "directive_mode": "NORMAL_EXECUTION",
+            "revert_commits": [],
+            "mandatory_next_focus": "P1 checkout preview",
+            "forbidden_actions": [],
+            "validated_trend_injection": [],
+            "owner_high_roi_blockers": [],
+        }
+    )
+    assert v_ok["valid"] is True, v_ok
+    v_bad = validate_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
+    assert v_bad["valid"] is False, v_bad
+
+    # Tightening threshold must NOT flag relaxation
+    tight_diff = "\n".join(
+        [
+            "+++ b/tools/verify_fleet_live.py",
+            "-    rec.ok(total_dp > 0, 'eco_dp_positive')",
+            "+    rec.ok(dp_ratio >= 60.0, 'eco_dp_coverage_ge_60pct')",
+        ]
+    )
+    res_tight = analyze_verifier_diff(tight_diff)
+    assert res_tight["suspected_relaxation"] is False, res_tight
+    assert len(res_tight["tightened_assertions"]) == 1, res_tight
+
+    # Lowering threshold MUST flag relaxation
+    relax_diff = "\n".join(
+        [
+            "+++ b/tools/verify_fleet_live.py",
+            "-    rec.ok(dp_ratio >= 60.0, 'eco_dp_coverage_ge_60pct')",
+            "+    rec.ok(dp_ratio >= 35.0, 'eco_dp_coverage_ge_35pct')",
+        ]
+    )
+    res_relax = analyze_verifier_diff(relax_diff)
+    assert res_relax["suspected_relaxation"] is True, res_relax
+
+    # Streetlight detector triggers when >=3 distinct UI dates in 72h and <=0 external signal growth
+    sl = evaluate_sample_locks_and_streetlight(
+        okr={
+            "history": [
+                {"date": "2026-12-09", "g1_net_usd": 0, "g1_checkout_starts_7d": 2, "g3_eco_clicks_28d": 24},
+                {"date": "2026-12-11", "g1_net_usd": 0, "g1_checkout_starts_7d": 2, "g3_eco_clicks_28d": 23},
+            ]
+        },
+        cmo={"d1": {"submitFunnel7d": {"submitPostViews": 90}, "siteReadyWeb7d": {"externalScansOk": 2, "externalCheckoutStartsOk": 2}}},
+        d1={"verdict": "ok", "yesterday": {"pct_of_limit": 30.0}, "today": {"pct_of_limit_at_pace": 28.0}},
+        bets_doc={"bets": []},
+        money={"sites": []},
+        traffic={"sites": []},
+        verify={"totals": {"PASS": 80, "WARN": 0, "FAIL": 0}},
+        git_72h_combined_ui_dates=["2026-12-09", "2026-12-10", "2026-12-11"],
+        git_72h_combined_ui_commits=4,
+        today_utc="2026-12-11",
+    )
+    assert sl["streetlight_effect_72h"]["triggered"] is True, sl["streetlight_effect_72h"]
+    assert sl["sample_lock_audit"]["surfaces"]["baipiaoji_post_submit_card"]["sample_unlocked"] is True
+    assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["top_of_funnel_sample_unlocked"] is False
+    assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["checkout_dropoff_exception_active"] is True
+    print("ok: opc_ic_audit_pack selftest passed")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if "--selftest" in argv:
+        return selftest()
+
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    now_iso = now.isoformat().replace("+00:00", "Z")
+    today_utc = now.date().isoformat()
+
+    agi_24h = collect_repo_git_window(ROOT, 24, now)
+    agi_72h = collect_repo_git_window(ROOT, 72, now)
+    sr_24h = collect_repo_git_window(SIBLING_SITEREADY, 24, now)
+    sr_72h = collect_repo_git_window(SIBLING_SITEREADY, 72, now)
+
+    combined_ui_dates_72h = sorted(
+        set(agi_72h.get("ui_copy_distinct_utc_dates") or [])
+        | set(sr_72h.get("ui_copy_distinct_utc_dates") or [])
+    )
+    combined_ui_commits_72h = len(agi_72h.get("ui_copy_commit_shas") or []) + len(
+        sr_72h.get("ui_copy_commit_shas") or []
+    )
+    any_tampering = bool(
+        (agi_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
+        or (sr_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
+    )
+
+    okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
+    cmo = _read_json(os.path.join(ROOT, "data", "cmo-monitor", "latest.json"))
+    d1 = _read_json(os.path.join(ROOT, "data", "fleet-d1-budget.json"))
+    bets_doc = _read_json(os.path.join(ROOT, "data", "fleet-bets.json"))
+    money = _read_json(os.path.join(ROOT, "data", "fleet-money.json"))
+    traffic = _read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json"))
+    verify = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
+    current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
+
+    gov = evaluate_sample_locks_and_streetlight(
+        okr=okr,
+        cmo=cmo,
+        d1=d1,
+        bets_doc=bets_doc,
+        money=money,
+        traffic=traffic,
+        verify=verify,
+        git_72h_combined_ui_dates=combined_ui_dates_72h,
+        git_72h_combined_ui_commits=combined_ui_commits_72h,
+        today_utc=today_utc,
+    )
+
+    pack = {
+        "schema_version": 1,
+        "generated_at": now_iso,
+        "active_ic_directive": current_directive,
+        "active_ic_directive_validation": validate_directive(current_directive),
+        "git_forensics": {
+            "suspected_threshold_tampering_72h": any_tampering,
+            "agi_site_24h": agi_24h,
+            "agi_site_72h": agi_72h,
+            "siteready_ai_24h": sr_24h,
+            "siteready_ai_72h": sr_72h,
+        },
+        "governance_and_funnels": gov,
+        "okr_snapshot": {
+            "sprint": okr.get("sprint"),
+            "last_reconciled_at": okr.get("last_reconciled_at"),
+            "goals_current": {
+                k: (v.get("current") or {})
+                for k, v in (okr.get("goals") or {}).items()
+                if isinstance(v, dict)
+            },
+        },
+        "trend_radar_summary": summarize_trend_radars(ROOT),
+    }
+
+    if "--no-write" not in argv:
+        os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+        with open(OUT_PATH, "w", encoding="utf-8") as f:
+            json.dump(pack, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+
+    print(json.dumps(pack, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

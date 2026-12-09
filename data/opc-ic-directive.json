@@ -1,0 +1,53 @@
+{
+ "schema_version": 1,
+ "directive_id": "ic-2026-12-09-v12-init",
+ "issued_at": "2026-12-09T10:00:00Z",
+ "allowed_directive_modes": [
+  "NORMAL_EXECUTION",
+  "SAMPLE_LOCK_HOLD",
+  "CODE_FREEZE_DISTRIBUTION_ONLY",
+  "REVERT_REQUIRED",
+  "QUOTA_EMERGENCY"
+ ],
+ "cro_last_commit_sha": "495149e",
+ "cro_last_commit_grade": "A-",
+ "cro_last_commit_summary": "早间 CRO 首轮严格命中 P0 配额止血，为 agiscorecard /api/owner-alerts（1800s）与 /api/experiment（300s）补齐边缘 aggregateCache 并命中 pageviews_human 覆盖索引，单测 18/18 与实网 80/80 全绿，零阈值篡改。",
+ "directive_mode": "NORMAL_EXECUTION",
+ "revert_commits": [],
+ "mandatory_next_focus": "1) 早 07:30 先核对跨 UTC 零点刷新的 data/fleet-d1-budget.json：若今日或昨日 D1 rows_read 占比仍 >60%，当日唯一动作锁定为第三大耗读库 dollscout-events 未缓存的聚合接口加装 Cache API；2) 若 D1 已回落至安全水位，当日唯一动作锁定 P1 收银台弃单挽回（针对 SiteReady Web 已出现的 externalCheckoutStartsOk=2 而 verifiedPaidOrders=0，在 ../siteready-ai 的 PreviewResultView.tsx / PricingPlans.tsx 强化解锁即得的完整 llms.txt 预估行数、DOM 具体报错修复补丁及德/英双语 BFSG § 14 / EN 301 549 v4.1.1 法定无障碍声明成品文件清单确定性预览，消除付前最后一秒顾虑）。",
+ "forbidden_actions": [
+  "严禁新建任何域名、子站或触碰已冻结的 14 个零转化实验子站（含 probes-rising 中的 mattress fiberglass / counterfeit makeup / furniture scam 等探针词，一律严禁扩建新站）。",
+  "样本锁禁令（N < 50）：白嫖计 S-Tier v2 创始人邮件（pilot_990_v2_fasttrack 当前已发 0/30 封）在未满 30 封熔断读数或 50 封样本锁前，严禁改动邮件文案或调高每日 15 封上限。",
+  "样本锁禁令（N < 50）：SiteReady AI 顶层获客首页 Hero 文案（7d 外部真实扫描 N=1 < 50）处于样本锁冻结期，除 P1 收银台结账前确定性交付预览（checkout_starts=2 > paid=0 特批豁免）外，严禁无样本盲改顶层宣传语。",
+  "反作弊铁律：严禁放宽 tools/verify_fleet_live.py（含德国站 >=60.0% 与美国站 >=75.0% /dp/ 硬门槛）、tools/fleet/d1_budget.py、tools/fleet/check_bets.py 或 tools/fleet/check_master_run.py 的任何断言阈值。",
+  "合规铁律：严禁违反 sites/getecoback/tools/storage_veto.txt（禁售储能、便携电源、Balkonkraftwerk）与 sites/getecoback/tools/gone_pages.txt（14 页 410 Gone），严禁伪造 Amazon ASIN 或落库任何客户 URL/邮箱/IP 等 PII。"
+ ],
+ "validated_trend_injection": [
+  {
+   "target": "siteready-ai + baipiaoji",
+   "signal_source": "2026-12-16 欧盟 EN 301 549 v4.1.1 / 德国 BFSG § 14 法定节点 + data/autopilot/demand-digest.md (gemini cli / deepseek v4.1 flash 开发者工具热度)",
+   "actionable_guidance": "距离欧盟 EN 301 549 v4.1.1 标准节点仅剩 7 天，在 P1 收银台弃单挽回卡中重点突出解锁即下载德语 Barrierefreiheitserklärung 与英语 EAA Accessibility Statement 双语成品 HTML/MD 文件的交付确定性（严守 ~35% 机器可测自动化声明红线，不作法律免责承诺）。"
+  },
+  {
+   "target": "getecoback (DE)",
+   "signal_source": "data/autopilot/demand-digest.md (2026-12-08: bosch dry 4000 +19250%, dehumidifier for basement/bathroom new, portable air conditioner and heater new)",
+   "actionable_guidance": "德国 12 月寒潮除湿防霉与电采暖需求处于峰值，保持已达标的 69.7% /dp/ 直链覆盖率与 EnWG § 20a 电费计算器零第三方追踪体验稳定接单，不乱改页面结构。"
+  },
+  {
+   "target": "thedollscout (US)",
+   "signal_source": "data/autopilot/demand-digest.md (2026-12-08: labubu doll / fake labubu amazon / hirono mist walker)",
+   "actionable_guidance": "美区圣诞礼赠潮玩真伪鉴别需求上升，维持美区核心页 82.8% /dp/ 直链覆盖率（ecoback0d-20），静待自然搜索沉淀满 3 单保号。"
+  }
+ ],
+ "owner_high_roi_blockers": [
+  "【高优提现解锁】登录 Amazon DE PartnerNet（getecoback-21）与美区 Amazon Associates（ecoback0d-20）后台补齐税务与收款账户信息，解锁德国站已入账 €30.83 净佣金并核查美区 180 天满 3 单保号倒计时。",
+  "【高 CPA 第二引擎】申请德国电力比价联盟（Tarifcheck / CHECK24 / Verivox，单笔换电 CPA €35~€70）推广链接，写入 sites/getecoback/data/energy-partner.json 的 partnerUrl 字段即可一键激活三个高流量电费计算器的换电变现。"
+ ],
+ "obedience_protocol": {
+  "NORMAL_EXECUTION": "允许按 Step 2 P0->P1->P2->P3 决策树与 mandatory_next_focus 执行单次单刀（One-Mutation Rule），严守 forbidden_actions。",
+  "SAMPLE_LOCK_HOLD": "核心曝光样本未满 N>=50，禁止任何 UI/文案改版；当日仅允许执行 P0 故障/配额修复、到期赌注如实结算、或失效 ASIN 数据自愈。",
+  "CODE_FREEZE_DISTRIBUTION_ONLY": "触发 72h 路灯效应（连续改 UI 但外部流量/点击零增长）：全面冻结前端组件与文案代码修改，仅允许分发数据同步、ASIN 巡检自愈与索引提交。",
+  "REVERT_REQUIRED": "最高优先级强制回滚：Step 1 必须首先对 revert_commits 执行 git revert 并通过全套单测与实网门禁复验，回滚完成前严禁叠加任何新功能。",
+  "QUOTA_EMERGENCY": "免费层配额红灯紧急制动：当日唯一合法动作是将 D1/Workers 读写配速压回 50% 安全线以内，禁止一切非止血改动。"
+ }
+}

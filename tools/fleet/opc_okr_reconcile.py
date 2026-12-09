@@ -23,6 +23,7 @@ import sys
 from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DIRECTIVE_PATH = os.path.join(ROOT, "data", "opc-ic-directive.json")
 LEDGER_PATH = os.path.join(ROOT, "data", "opc-okr-ledger.json")
 CMO_PATH = os.path.join(ROOT, "data", "cmo-monitor", "latest.json")
 MONEY_PATH = os.path.join(ROOT, "data", "fleet-money.json")
@@ -31,6 +32,13 @@ D1_PATH = os.path.join(ROOT, "data", "fleet-d1-budget.json")
 ENERGY_PARTNER_PATH = os.path.join(ROOT, "sites", "getecoback", "data", "energy-partner.json")
 
 BPJ_WEB3_UNIT_USD = 9.90
+VALID_DIRECTIVE_MODES = {
+    "NORMAL_EXECUTION",
+    "SAMPLE_LOCK_HOLD",
+    "CODE_FREEZE_DISTRIBUTION_ONLY",
+    "REVERT_REQUIRED",
+    "QUOTA_EMERGENCY",
+}
 
 
 def _read_json(path: str) -> dict[str, Any]:
@@ -38,6 +46,40 @@ def _read_json(path: str) -> dict[str, Any]:
         return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
+    """Step 1.0 mandatory gate for Morning 07:30 CRO: parse & enforce Blue-Team IC directive."""
+    if not doc:
+        return {
+            "present": False,
+            "valid": False,
+            "directive_mode": "MISSING_DIRECTIVE",
+            "cro_obedience_rule": "WARNING: data/opc-ic-directive.json missing; default to conservative P0-only guard.",
+        }
+    mode = str(doc.get("directive_mode") or "")
+    reverts = doc.get("revert_commits") if isinstance(doc.get("revert_commits"), list) else []
+    valid = mode in VALID_DIRECTIVE_MODES and (mode != "REVERT_REQUIRED" or len(reverts) > 0)
+    rule_map = {
+        "REVERT_REQUIRED": f"MANDATORY IMMEDIATE REVERT: git revert {reverts} and re-verify all gates BEFORE any other work.",
+        "QUOTA_EMERGENCY": "MANDATORY QUOTA FREEZE: Today's single mutation MUST strictly reduce D1/Workers quota below 50%; all UI/feature edits forbidden.",
+        "SAMPLE_LOCK_HOLD": "MANDATORY SAMPLE LOCK (N < 50): Zero UI/copy changes allowed; restrict actions to P0 SRE fix, due bet settlement, or broken ASIN heal.",
+        "CODE_FREEZE_DISTRIBUTION_ONLY": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only.",
+        "NORMAL_EXECUTION": "Proceed with Step 2 (P0->P1->P2->P3) aligned with mandatory_next_focus while strictly obeying forbidden_actions.",
+    }
+    return {
+        "present": True,
+        "valid": valid,
+        "directive_id": doc.get("directive_id"),
+        "issued_at": doc.get("issued_at"),
+        "cro_last_commit_grade": doc.get("cro_last_commit_grade"),
+        "directive_mode": mode,
+        "revert_commits": reverts,
+        "mandatory_next_focus": doc.get("mandatory_next_focus"),
+        "forbidden_actions": doc.get("forbidden_actions") or [],
+        "owner_high_roi_blockers": doc.get("owner_high_roi_blockers") or [],
+        "cro_obedience_rule": rule_map.get(mode, f"INVALID DIRECTIVE MODE: {mode!r}"),
+    }
 
 
 def _extract_dp_pct(report: dict[str, Any], module_name: str, check_prefix: str) -> float | None:
@@ -299,6 +341,20 @@ def selftest() -> int:
     assert res["G3_de_winter_cashflow"]["direct_orders_cumulative"] == 3
     assert res["G3_de_winter_cashflow"]["status"] == "dual_engine_active"
     assert res["G4_sre_free_tier_guard"]["status"] == "all_green"
+
+    d_norm = summarize_ic_directive(
+        {
+            "directive_id": "ic-test",
+            "issued_at": "2026-12-09T10:00:00Z",
+            "cro_last_commit_grade": "A-",
+            "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+            "revert_commits": [],
+            "mandatory_next_focus": "ASIN heal only",
+        }
+    )
+    assert d_norm["valid"] is True and "CODE FREEZE" in d_norm["cro_obedience_rule"], d_norm
+    d_bad_rev = summarize_ic_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
+    assert d_bad_rev["valid"] is False, d_bad_rev
     print("ok: opc_okr_reconcile selftest passed")
     return 0
 
@@ -311,10 +367,13 @@ def main(argv: list[str]) -> int:
     now_iso = now.isoformat().replace("+00:00", "Z")
     day_str = now.date().isoformat()
 
+    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST
+    ic_summary = summarize_ic_directive(_read_json(DIRECTIVE_PATH))
+
     bets_rc, _ = _run_checker("tools/fleet/check_bets.py")
     master_rc, _ = _run_checker("tools/fleet/check_master_run.py")
 
-    snap = compute_readings(
+    readings = compute_readings(
         cmo=_read_json(CMO_PATH),
         money=_read_json(MONEY_PATH),
         verify=_read_json(VERIFY_PATH),
@@ -324,10 +383,23 @@ def main(argv: list[str]) -> int:
         master_rc=master_rc,
         now_iso=now_iso,
     )
+    snap = {
+        "ic_directive": ic_summary,
+        **readings,
+    }
 
     if "--write" in argv and os.path.isfile(LEDGER_PATH):
         ledger = _read_json(LEDGER_PATH)
         ledger["last_reconciled_at"] = now_iso
+        ledger["active_ic_directive"] = {
+            "directive_id": ic_summary.get("directive_id"),
+            "issued_at": ic_summary.get("issued_at"),
+            "cro_last_commit_grade": ic_summary.get("cro_last_commit_grade"),
+            "directive_mode": ic_summary.get("directive_mode"),
+            "revert_commits": ic_summary.get("revert_commits"),
+            "mandatory_next_focus": ic_summary.get("mandatory_next_focus"),
+            "cro_obedience_rule": ic_summary.get("cro_obedience_rule"),
+        }
         goals = ledger.get("goals") or {}
         for gk in ("G1_b2b_net_usd", "G2_us_associates_keepalive", "G3_de_winter_cashflow", "G4_sre_free_tier_guard"):
             if gk in goals:
@@ -337,6 +409,7 @@ def main(argv: list[str]) -> int:
             {
                 "date": day_str,
                 "at": now_iso,
+                "ic_directive_mode": ic_summary.get("directive_mode"),
                 "g1_net_usd": snap["G1_b2b_net_usd"]["verified_net_usd"],
                 "g1_checkout_starts_7d": snap["G1_b2b_net_usd"]["leading"]["externalCheckoutStartsOk"],
                 "g1_badge_verified_7d": snap["G1_b2b_net_usd"]["leading"]["badgeVerifiedCount"],
@@ -360,7 +433,7 @@ def main(argv: list[str]) -> int:
             f.write("\n")
 
     print(json.dumps(snap, ensure_ascii=False, indent=2))
-    return 0
+    return 0 if ic_summary.get("valid", False) else 2
 
 
 if __name__ == "__main__":

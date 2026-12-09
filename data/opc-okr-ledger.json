@@ -22,7 +22,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-09T08:29:03Z",
+ "last_reconciled_at": "2026-12-09T10:01:04Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -185,7 +185,8 @@
  "history": [
   {
    "date": "2026-12-09",
-   "at": "2026-12-09T08:29:03Z",
+   "at": "2026-12-09T10:01:04Z",
+   "ic_directive_mode": "NORMAL_EXECUTION",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 2,
    "g1_badge_verified_7d": 0,
@@ -202,5 +203,14 @@
    "g4_d1_today_pace_pct": 124.4,
    "g4_gates_ok": true
   }
- ]
+ ],
+ "active_ic_directive": {
+  "directive_id": "ic-2026-12-09-v12-init",
+  "issued_at": "2026-12-09T10:00:00Z",
+  "cro_last_commit_grade": "A-",
+  "directive_mode": "NORMAL_EXECUTION",
+  "revert_commits": [],
+  "mandatory_next_focus": "1) 早 07:30 先核对跨 UTC 零点刷新的 data/fleet-d1-budget.json：若今日或昨日 D1 rows_read 占比仍 >60%，当日唯一动作锁定为第三大耗读库 dollscout-events 未缓存的聚合接口加装 Cache API；2) 若 D1 已回落至安全水位，当日唯一动作锁定 P1 收银台弃单挽回（针对 SiteReady Web 已出现的 externalCheckoutStartsOk=2 而 verifiedPaidOrders=0，在 ../siteready-ai 的 PreviewResultView.tsx / PricingPlans.tsx 强化解锁即得的完整 llms.txt 预估行数、DOM 具体报错修复补丁及德/英双语 BFSG § 14 / EN 301 549 v4.1.1 法定无障碍声明成品文件清单确定性预览，消除付前最后一秒顾虑）。",
+  "cro_obedience_rule": "Proceed with Step 2 (P0->P1->P2->P3) aligned with mandatory_next_focus while strictly obeying forbidden_actions."
+ }
 }
