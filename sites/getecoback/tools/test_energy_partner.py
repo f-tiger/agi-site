@@ -61,6 +61,7 @@ class EnergyPartnerTest(unittest.TestCase):
             self.assertIn('rel="sponsored noopener"', block)
             self.assertIn("strom_partner_click", block)
             self.assertIn("EnWG § 20a", block)
+            self.assertIn("37,0 ct/kWh", block)
             # Still zero external <script src=...> requests before click
             self.assertNotRegex(block, r"<script[^>]+src=", re.I)
         finally:
