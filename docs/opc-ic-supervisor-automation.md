@@ -1,10 +1,10 @@
-# 一人公司（OPC）晚间 `19:30` 资深 40 年投资人蓝军督察定时任务（V12 Bicameral IC Supervisor）
+# 一人公司（OPC）晚间 `22:00` 资深 40 年投资人蓝军督察定时任务（V12 Bicameral IC Supervisor）
 
-- **生效周期（30 天冲刺）**：`2026-12-09` 至 `2027-01-08`（与早间 `07:30` PT 红军 CRO 执行任务精确错峰 12 小时）
-- **调度时区与 Cron**：`CRON_TZ=America/Los_Angeles`，`30 19 * * *`（每天晚上 `19:30` PT 自动唤醒）
+- **生效周期（30 天冲刺）**：`2026-12-09` 至 `2027-01-08`（与早间 `07:00` 红军 CRO 执行任务形成 `15h / 9h` 双院制错峰闭环）
+- **调度周期与 Cron**：每天晚上 **`22:00`**（`0 22 * * *`）自动唤醒
 - **工作区与隔离模式**：**独立 Git Worktree（Isolated Git Worktree）**，绑定 `f-tiger/agi-site`（`main`）并只读联动同级 `../siteready-ai`（`main`）
 - **司法分立边界**：严禁触碰 `sites/` 或 `../siteready-ai/apps/` 业务代码；仅运行只读取证 `tools/fleet/opc_ic_audit_pack.py` 与对账器 `tools/fleet/opc_okr_reconcile.py`，签发 `data/opc-ic-directive.json` 与 `docs/opc-ic-board-memo.md`（必要时批注 `data/fleet-bets.json`），且所有 Git 提交必须以 `[skip ci]` 结尾
-- **镜像一致性要求**：以下 Prompt 本体与宿主 `/automation` 面板注册的晚间 `19:30` 定时指令逐字一致
+- **镜像一致性要求**：以下 Prompt 本体与宿主 `Automations` 面板注册的晚间 `22:00` 定时指令一致
 
 ---
 

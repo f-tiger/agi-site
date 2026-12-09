@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-09T10:24:31Z",
+ "generated_at": "2026-12-09T13:32:34Z",
  "active_ic_directive": {
   "schema_version": 1,
   "directive_id": "ic-2026-12-09-v12-evening",
@@ -70,8 +70,18 @@
    "present": true,
    "window_hours": 24,
    "human_or_agent_commit_count": 29,
-   "automated_snapshot_commit_count": 23,
+   "automated_snapshot_commit_count": 18,
    "commits": [
+    {
+     "sha": "2b578c7",
+     "committed_at": "2026-12-09T10:24:33Z",
+     "subject": "chore(opc-ic): issue evening investor blue-team directive 2026-12-09 [skip ci]",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 5
+    },
     {
      "sha": "eb5769e",
      "committed_at": "2026-12-09T10:01:17Z",
@@ -307,18 +317,6 @@
       "other_code_or_docs"
      ],
      "file_count": 1
-    },
-    {
-     "sha": "3d3f626",
-     "committed_at": "2026-12-08T15:24:20Z",
-     "subject": "feat(bpj-account): fix ACCOUNT_MAIL_FROM deploy persistence, add Founder Console submission claiming & >=5 batch spam gate [deploy]",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 12
     }
    ],
    "files_by_category": {
@@ -413,6 +411,7 @@
     "other_code_or_docs": [
      "docs/opc-daily-automation.md",
      "docs/opc-ic-board-memo.md",
+     "docs/opc-ic-supervisor-automation.md",
      "ecoback_shorts/__init__.py",
      "ecoback_shorts/capture_page_demo.cjs",
      "ecoback_shorts/hybrid_renderer.py",
@@ -449,8 +448,7 @@
      "sites/thedollscout/collector-assets/text/de/series/smiski-construction.txt",
      "sites/thedollscout/collector-assets/text/de/series/smiski-exercising.txt",
      "sites/thedollscout/collector-assets/text/de/series/smiski-moving.txt",
-     "sites/thedollscout/collector-assets/text/de/series/smiski-sunday.txt",
-     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-animal-series-1.txt"
+     "sites/thedollscout/collector-assets/text/de/series/smiski-sunday.txt"
     ]
    },
    "category_counts": {
@@ -458,7 +456,7 @@
     "distribution_data_update": 16,
     "sre_quota_fix": 10,
     "test_threshold_edit": 14,
-    "other_code_or_docs": 101
+    "other_code_or_docs": 102
    },
    "ui_copy_commit_shas": [
     "6567b00",
@@ -484,9 +482,19 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 65,
+   "human_or_agent_commit_count": 66,
    "automated_snapshot_commit_count": 46,
    "commits": [
+    {
+     "sha": "2b578c7",
+     "committed_at": "2026-12-09T10:24:33Z",
+     "subject": "chore(opc-ic): issue evening investor blue-team directive 2026-12-09 [skip ci]",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 5
+    },
     {
      "sha": "eb5769e",
      "committed_at": "2026-12-09T10:01:17Z",
@@ -722,18 +730,6 @@
       "other_code_or_docs"
      ],
      "file_count": 1
-    },
-    {
-     "sha": "3d3f626",
-     "committed_at": "2026-12-08T15:24:20Z",
-     "subject": "feat(bpj-account): fix ACCOUNT_MAIL_FROM deploy persistence, add Founder Console submission claiming & >=5 batch spam gate [deploy]",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 12
     }
    ],
    "files_by_category": {
@@ -882,6 +878,7 @@
      "docs/growth-pack-2026-12-07.md",
      "docs/opc-daily-automation.md",
      "docs/opc-ic-board-memo.md",
+     "docs/opc-ic-supervisor-automation.md",
      "ecoback_shorts/__init__.py",
      "ecoback_shorts/capture_page_demo.cjs",
      "ecoback_shorts/hybrid_renderer.py",
@@ -917,8 +914,7 @@
      "sites/agiscorecard/future-guide/prototype-together.md",
      "sites/agiscorecard/future-guide/requirements-still-matter.md",
      "sites/agiscorecard/future-guide/safety-is-engineering.md",
-     "sites/agiscorecard/future-guide/simulation-gap.md",
-     "sites/agiscorecard/future-guide/small-decisions.md"
+     "sites/agiscorecard/future-guide/simulation-gap.md"
     ]
    },
    "category_counts": {
@@ -926,7 +922,7 @@
     "distribution_data_update": 37,
     "sre_quota_fix": 16,
     "test_threshold_edit": 54,
-    "other_code_or_docs": 360
+    "other_code_or_docs": 361
    },
    "ui_copy_commit_shas": [
     "6567b00",
@@ -1434,8 +1430,9 @@
    "end_date": "2027-01-08",
    "window_days": 30,
    "schedule": {
-    "cron": "30 7 * * *",
-    "cron_tz": "America/Los_Angeles",
+    "morning_cro_cron": "0 7 * * *",
+    "evening_ic_cron": "0 22 * * *",
+    "stagger_window": "07:00 CRO execution -> 15h daytime sample window -> 22:00 Blue-Team IC audit",
     "execution_mode": "isolated_git_worktree",
     "primary_repo": "f-tiger/agi-site",
     "linked_repo": "../siteready-ai"
@@ -1449,7 +1446,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-09T10:24:31Z",
+  "last_reconciled_at": "2026-12-09T13:32:33Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,

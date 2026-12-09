@@ -1,11 +1,11 @@
 # 一人公司（OPC）每日营收与目标推进定时自动化任务（Persistent Background Automation）
 
 - **生效周期（30 天冲刺）**：`2026-12-09` 至 `2027-01-08`（北极星账本：`data/opc-okr-ledger.json`；自动对账器：`tools/fleet/opc_okr_reconcile.py`）
-- **调度时区与 Cron**：`CRON_TZ=America/Los_Angeles`，`30 7 * * *`（每天早上 `07:30` PT 自动唤醒，与晚 `19:30` PT V12 蓝军投委会督察任务精确错峰 12 小时）
+- **调度周期与 Cron**：每天早上 **`07:00`**（`0 7 * * *`）自动唤醒，与晚上 **`22:00`**（`0 22 * * *`）V12 蓝军投委会督察任务形成 `15h` 白天数据沉淀 + `9h` 夜间军令冷却错峰
 - **工作区与隔离模式**：**独立 Git Worktree（Isolated Git Worktree）**，绑定 `f-tiger/agi-site`（`main`）并联动同级 `../siteready-ai`（`main`）
 - **双院制上位军令约束**：每次唤醒 Step 1 第一动作必须读取 `data/opc-ic-directive.json`（及 `docs/opc-ic-board-memo.md`），无条件服从晚间蓝军投委会签发的回滚令、样本锁与代码冻结令
 - **存活看门狗**：每轮运行末尾追加记录至 `data/fleet-master-run.json`（`via: "antigravity-automation"`），由 `.github/workflows/fleet-heartbeat.yml` 的 `tools/fleet/check_master_run.py`（50h 断更即标红告警）零 AI 独立监控
-- **镜像一致性要求**：以下 Prompt 本体须与宿主 `/automation` 面板注册的早间 `07:30` 定时指令保持同步更新
+- **镜像一致性要求**：以下 Prompt 本体与宿主 `Automations` 面板注册的早间 `07:00` 定时指令保持同步更新
 
 ---
 
