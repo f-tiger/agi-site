@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-09T13:32:34Z",
+ "generated_at": "2026-12-09T14:05:25Z",
  "active_ic_directive": {
   "schema_version": 1,
-  "directive_id": "ic-2026-12-09-v12-evening",
-  "issued_at": "2026-12-09T10:22:00Z",
+  "directive_id": "ic-2026-12-09-2200-v12",
+  "issued_at": "2026-12-09T14:06:00Z",
   "allowed_directive_modes": [
    "NORMAL_EXECUTION",
    "SAMPLE_LOCK_HOLD",
@@ -14,41 +14,42 @@
   ],
   "cro_last_commit_sha": "495149e",
   "cro_last_commit_grade": "B",
-  "cro_last_commit_summary": "评级 B（有效配额止血，但距现金流破局仍隔一层）：早间 CRO 诚实执行 P0 为 agiscorecard /api/owner-alerts（1800s）与 /api/experiment（300s）加装 aggregateCache 并保住 80/80 实网全绿与零阈值篡改；但过去 72h 双仓已累计 23 次 UI/模板提交，而真实实付仍为 $0.00（SiteReady 2 次拉起结账中含 1 单 $0 测试促销单，真实外部扫描仅 1 次），必须立即刹住改 UI 惯性。",
+  "cro_last_commit_summary": "评级 B（有效 SRE 止血且零放水，但距现金流破局仍差临门一脚）：早间 CRO 诚实执行 P0 为 agiscorecard /api/owner-alerts（1800s）与 /api/experiment（300s）补齐 aggregateCache 与 pageviews_human 索引并跑通 80/80 实网全绿；晚间 14:02Z 实盘复核显示，SiteReady 真实 MCP 工具调用已由 5 次翻倍至 11 次（handshake 仍占 527/583 = 90.4%），白嫖计当日新增 +7 条工具提交（676→683）、ad-view 升至 18，但 Creem 实付仍为 $0.00、SiteReady 外部 Web 扫描卡死在 1 次、反向徽章核验仍为 0，且过去 72h 双仓横跨 3 个 UTC 日（12-07/08/09）累计 9 个 UI/文案提交。必须坚持代码冻结，严防明日再度退回“改界面路灯”。",
   "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
   "revert_commits": [],
-  "mandatory_next_focus": "【72h 代码路灯冻结 + 样本锁生效】明早 07:30 全面冻结双仓一切前端 UI/文案/定价代码修改！唯一必做动作：1) 先核查跨 UTC 日刷新的 data/fleet-d1-budget.json——仅当 D1 日读取占比仍突破 55% 红线时，执行 P0 止血为第三耗读库 dollscout-events（sites/thedollscout/functions/api/pulse.js 等当前 0 边缘缓存、单次扫描逾千行）补齐 caches.default；2) 若 D1 已回落 <=55%，唯一单刀锁定纯数据分发与 ASIN 自愈：运行 python3 sites/getecoback/tools/sync_asins.py --refresh --apply 巡检自愈德国冬季库（尝试通过 5 道门禁补齐剩余 8/29 个空缺冬季 ASIN 并剔除失效库存，严守 storage_veto.txt），将刚升级达标的德站 69.7% / 美站 82.8% /dp/ 核心落地页批量推送 IndexNow 催熟外部搜索收录，并核验白嫖计 pilot_990_v2_fasttrack 跨 UTC 零点后按 <=15 封/日正常发信（严禁碰文案）。",
+  "mandatory_next_focus": "【72h 代码路灯冻结 + 样本锁生效（含时区与事实纠偏）】明早 07:00/07:30 CST（= 23:00/23:30 UTC，尚未跨至 12-10 UTC 零点）唤醒时，严禁修改双仓任何前端 UI/文案/定价代码！唯一合法单刀流程：1) 先核查 data/fleet-d1-budget.json 的 generated 时间戳：若为 04:17Z 旧快照（早于 09b605a 上线），严禁盲目重改；仅当更新后快照（generated > 2026-12-09T09:00Z）日读占比仍 > 55% 且 dollscout-events 居高不下时，才可特批 P0 把 sites/thedollscout/lib/aggregate-cache.js 默认 TTL 由 300s 提至 1800s 并缓存 paid-laundry-operating.js（纠偏前版误判：pulse.js 早已接入 cachedAggregate，真正消耗源是 300s 短缓存 + x-probe 绕过缓存）；2) 若无新 D1 红灯，唯一单刀锁定「纯数据分发与 ASIN 自愈」：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 抢修 winter-products-de.json 剩余 8 个因 Amazon 503 卡在 Gate 2 的冬季高潜型号（尤以 +19250% 飙升的 Bosch Dry 4000 [B0HNBRS2LM]、Trotec TTK 52/66/127 E、MeacoDry Arete One 20L [B0HTPHTF4V] 为优先，若仍遇 503 严禁硬写伪 ASIN，维持诚实 /s?k= 兜底），并将 DE（69.7% /dp/）/ US（82.8% /dp/）/ SiteReady /benchmarks 核心页批量推送 IndexNow 催熟外部收录；3) 核验 00:15Z UTC 零点后 cmo-revenue-monitor 跨日重置并自动发出 pilot_990_v2_fasttrack 首批 <=15 封创始人邮件，如实对账落盘。",
   "forbidden_actions": [
-   "【72h 路灯冻结禁令】过去 72h 已发生 23 次 UI/模板提交而实付净增 $0：明早严禁修改 ../siteready-ai（含 PreviewResultView.tsx / PricingPlans.tsx / page.tsx）及四大核心站的任何前端 UI 组件、按钮文案或价格结构。",
-   "【样本锁禁令（N < 50）】白嫖计三轨回执卡、S-Tier v2 创始人发信（pilot_990_v2_fasttrack 已发 0/30 封）与 SiteReady 双语 BFSG § 14 预览卡（真实外部扫描 N=1 < 50）上线均不足 24h，在真实目标曝光满 50 次（或邮件满 30 封熔断读数）前严禁推翻重改，严禁调高 15 封/日发信上限。",
-   "【反虚荣自嗨禁令】严禁把 SiteReady MCP 的 381 次注册表爬虫握手（initialize/tools/list，真实审计工具调用仅 5 次 = 1.2%）或 Creem 的 1 单 $0 促销测试解锁（zeroDollarTestOrPromoOrders=1）包装成付费客户增长。",
-   "【零扩张与恋战禁令】严禁根据 probes-rising（mattress fiberglass / counterfeit makeup / furniture scam）新建域名或解冻 14 个实验子站；美区 thedollscout 严控在“满 3 单保号拿 PA-API”边界内，禁止为其开发任何新功能。",
+   "【72h 路灯冻结禁令】过去 72h（2026-12-07/08/09 连续 3 个 UTC 日）双仓已有 9 次 UI/文案提交而实付净增 $0、Web 外部扫描仅 1 次：明早严禁修改 ../siteready-ai（含 PreviewResultView.tsx / PricingPlans.tsx / page.tsx）及四大核心站的任何前端 UI 组件、按钮文案或价格结构。",
+   "【样本锁禁令（N < 50）】白嫖计三轨回执卡（03:41Z 上线不足 24h）、S-Tier v2 创始人发信（pilot_990_v2_fasttrack 已发 0/30 封）与 SiteReady 双语 BFSG § 14 预览卡（外部 Web 扫描 N=1 < 50）全部未满 N=50 有效样本或 30 封熔断门槛前，严禁重改文案、不准改价、严禁调高 15 封/日发信上限。",
+   "【反虚荣指标禁令】严禁把 SiteReady MCP 的 527 次注册表爬虫握手（initialize 238 + tools/list 289，占外部调用 90.4%，真实审计工具仅 11 次 = 1.89%）、1 单 $0 测试促销解锁（zeroDollarTestOrPromoOrders=1）、或 agiscorecard 69,144 服务端 PV 包装成商业增长。",
+   "【零扩张与恋战禁令】严禁根据 probes-rising（mattress fiberglass +118200% / matratze fiberglas / counterfeit makeup）新建域名或解冻 14 个实验子站；美区 thedollscout 严控在“自然搜索凑满 3 单保号拿 PA-API”边界内，禁止为其开发任何新功能。",
    "【反放水与合规铁律】严禁放宽 tools/verify_fleet_live.py（德站 >=60.0%、美站 >=75.0% /dp/）、d1_budget.py、check_bets.py 任何断言阈值；严守 storage_veto.txt（禁储能/阳台光伏）、gone_pages.txt（14 页 410）及零客户 PII 落库红线。"
   ],
   "validated_trend_injection": [
    {
-    "trend": "德国在线商城 BFSG-Abmahnungen（无障碍警告函）常态化 vs 纯 llms.txt 沦为 Coding Agent 免费一句话商品",
-    "three_gates_check": "PASS（① 零新域名：100% 嫁接现有 siteready-ai + baipiaoji；② <72h 已上线双语 BFSG § 14 / EN 301 549 v4.1.1 声明生成器与 $9.90/$29/$99 收款；③ 单笔毛利 >= $9.90 且抗聊天替代——免费聊天无法自动抓取多页线上真实 DOM 并出具带时间戳的法定披露清单）",
-    "strategic_directive": "放弃把 llms.txt 当主卖点（OtterlyAI 实测仅 0.1% AI 爬虫访问 /llms.txt，且 Claude Code/Cursor 原生可写）；在后续外部引流与 Agency 分发中，全面以“防德国 BFSG 警告函的线上 DOM 实测双语 Barrierefreiheitserklärung 成品包（$9.90 单站 / $99 代运营 10 店包）”作为核心商业钩子。"
+    "trend": "Ahrefs 13.7 万域实证（97% llms.txt 无人读）+ TrustMRR 1.37 万站数据（电商/Agency 中位月收 $426–$449 远超通用开发者工具 $90）× 德国 BFSG / EN 301 549 V4.1.1（2026-09 发布）警告函刚需",
+    "three_gates_check": "PASS（① 零新域名：100% 嫁接 siteready.agiscorecard.com + baipiaoji.com；② <72h 已上线双语 BFSG § 14 / EN 301 549 V4.1.1 声明生成器与 $9.90/$29/$99 收款；③ 单笔毛利 $9.20~$95 >= $9.90 门槛且抗聊天替代——Claude Code/Codex/Cursor 可写 llms.txt，但无法代欧洲网店抓取线上真实 DOM 并出具带时间戳的法定无障碍声明成品）",
+    "strategic_directive": "彻底降级“独立 llms.txt 生成器”卖点，在后续外部分发中聚焦 DACH 电商与建站 Agency（$99 十店合规包），以“防 BFSG 律师警告函的线上真实 DOM 扫描 + 双语 Barrierefreiheitserklärung 成品”直击高付费意愿客群。"
    },
    {
-    "trend": "全球独立产品目录（Uneed DR75 / PeerPush 2026Q4 实盘定价）验证：免费队排期 30 天+ nofollow、挂徽章换 dofollow、付费 $14.99~$39.99 插队免徽章",
-    "three_gates_check": "PASS（① 嫁接 baipiaoji.com；② $0 SSRF 实时反链徽章核验 + $9.90 双轨 48h 极速 SLA 已上线；③ 单笔毛利 ~$9.20 且反向徽章直接复利推高域名 DR 护城河）",
-    "strategic_directive": "白嫖计 $9.90 定价仅为 Uneed 插队价（$29.99~$39.99）的 1/3，性价比极具杀伤力；当前严守样本锁不改价不改版，靠明日零点自动启动的 191 名单 S-Tier v2 分批触达验证首批徽章回链与付费插队。"
+    "trend": "全球独立目录 2026 Q4 变现标准（Uneed DR75-77：免费排 50+ 天、Fast-track $14.99、插队 $39.99；PeerPush DR79：$39 即时 dofollow；OpenHunts/Fazier：挂反向徽章免费插队换 dofollow）",
+    "three_gates_check": "PASS（① 嫁接 baipiaoji.com；② $0 实时反链核验 + $9.90 48h SLA + 14d 置顶卡已上线；③ 单笔毛利 ~$9.20 且反向徽章直接复利推高域名 DR 权威度）",
+    "strategic_directive": "白嫖计 $9.90 仅为 Uneed/PeerPush 插队价的 25%~33%（今日已自然新增 +7 提交至 683、ad-view 升至 18）；严守样本锁一字不改，静待 UTC 零点后 pilot_990_v2_fasttrack 首轮 15 封/日精准验证。"
    },
    {
-    "trend": "德国 12 月寒潮电采暖/除湿峰值（bosch dry 4000 +19250%）+ EnWG § 20a 24h 换电高 CPA 比价",
-    "three_gates_check": "PASS（① 嫁接 getecoback.com 现有 3 个电费/采暖计算器与冬季指南；② 本地省钱计算框与零 PII strom_partner_click 已上线；③ 德国换电联盟单笔 CPA €35~€70 >= €15，用户必须经持牌比价台签约，AI 聊天无法替代）",
-    "strategic_directive": "代码端保持冻结稳定接单，由人类 CEO 填入 Tarifcheck / CHECK24 / Verivox 联盟 partnerUrl 一键开闸变现。"
+    "trend": "德国 EnWG § 20a（LFW24 工作日 24h 换电已落地）+ Verivox/Tarifcheck 公开电力 CPA（Verivox 官网实表：Strom/Heizstrom 每单净佣金 €20.00 起）+ Bosch Dry 4000（+19250%）冬季除湿飙升",
+    "three_gates_check": "PASS（① 嫁接 getecoback.com 现有 3 个电费计算器与冬季除湿指南；② 本地算账框与零 PII strom_partner_click 已上线；③ 单笔 CPA >= €20 超过 €15 铁门且需经持牌比价台签约，AI 聊天无法替代）",
+    "strategic_directive": "前端零改动，优先用无代码数据流打通 Bosch Dry 4000 等 8 个 503 卡壳冬季 ASIN，并催办人类 CEO 填入 Verivox/Tarifcheck partnerUrl 一键开闸。"
    }
   ],
   "rejected_trends_watch_only": [
-   "probes-rising.json 中的 mattress fiberglass (+118200%) / counterfeit makeup / matratze fiberglas：未通过第一道铁门（需扩建新站或解冻废弃实验站），一律打入“只看不动”。",
-   "纯独立 llms.txt 生成器微工具：未通过第三道铁门（已被 Claude Code / Codex / Cursor 原生对话吞噬，缺乏独立付费壁垒）。"
+   "probes-rising.json 中的 mattress fiberglass (+118200%) / matratze fiberglas (new) / counterfeit makeup：未通过第一道铁门（需新建站点或解冻废弃子站），一律打入“只看不动”。",
+   "纯独立 llms.txt 生成器微工具：未通过第三道铁门（Ahrefs 13.7 万域证实 97% 零 AI 爬虫访问，且已被 Claude Code Opus 5.5 / GPT-6.1 Codex / Cursor 原生指令吞噬）。"
   ],
   "owner_high_roi_blockers": [
-   "【ROI #1 · 预计耗时 20 分钟 · 即刻解锁 €30.83 已赚现金 + 保号核查】登录 Amazon DE PartnerNet（getecoback-21）与美区 Amazon Associates（ecoback0d-20）填妥税务与收款银行表，提现德国站已发货 18 单产生的 €30.83 净佣金，并确认美区 180 天满 3 单截止日。",
-   "【ROI #2 · 预计耗时 15 分钟 · 激活单笔 €35~€70 高 CPA 现金牛】注册德国 Tarifcheck（或 CHECK24 / Verivox）电力比价联盟获取推广 URL，填入 sites/getecoback/data/energy-partner.json 的 partnerUrl 字段，立即激活 3 个冬季电费计算器的高额换电分佣。"
+   "【ROI #1 · 预计 20 分钟 · 即刻提现 €30.83 + 保号审计】登录 Amazon DE PartnerNet（getecoback-21）与美区 Amazon Associates（ecoback0d-20）补齐税务与收款银行表（当前因税务未填完锁定 €30.83 已发货 20 单净佣金），同时确认美区 180 天满 3 单截止日。",
+   "【ROI #2 · 预计 15 分钟 · 激活单笔 €20~€70 换电高 CPA 水龙头】注册德国 Verivox（€20 netto/单）或 Tarifcheck / CHECK24 电力比价联盟获取推广 URL，填入 sites/getecoback/data/energy-partner.json 的 partnerUrl 字段，立即激活全站 3 个冬季电费计算器的 EnWG § 20a 换电佣金。",
+   "【ROI #3 · 预计 10 分钟 · 解锁 8 个 +19250% 冬季刚需型号 /dp/ 直链】在本地德国住宅 IP 浏览器打开 Amazon.de 确认或人工复核 winter-products-de.json 中因数据中心 503 被拦的 8 个候选 ASIN（如 Bosch Dry 4000、Trotec TTK 52/66/127 E、MeacoDry Arete One 20L、Kasa KE100），补足后可直接拉升 Direct 订单零的突破。"
   ],
   "obedience_protocol": {
    "NORMAL_EXECUTION": "允许按 Step 2 P0->P1->P2->P3 决策树与 mandatory_next_focus 执行单次单刀（One-Mutation Rule），严守 forbidden_actions。",
@@ -69,9 +70,19 @@
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 29,
-   "automated_snapshot_commit_count": 18,
+   "human_or_agent_commit_count": 30,
+   "automated_snapshot_commit_count": 17,
    "commits": [
+    {
+     "sha": "3b69d1e",
+     "committed_at": "2026-12-09T13:32:39Z",
+     "subject": "docs(opc): align bicameral automation schedule metadata to 07:00 CRO and 22:00 IC [skip ci]",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 4
+    },
     {
      "sha": "2b578c7",
      "committed_at": "2026-12-09T10:24:33Z",
@@ -308,15 +319,6 @@
       "test_threshold_edit"
      ],
      "file_count": 3
-    },
-    {
-     "sha": "1510577",
-     "committed_at": "2026-12-08T15:27:38Z",
-     "subject": "fix(bpj-submit): avoid db.batch for minimal test-traffic-controls D1 mock compatibility [deploy]",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
     }
    ],
    "files_by_category": {
@@ -482,9 +484,19 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 66,
-   "automated_snapshot_commit_count": 46,
+   "human_or_agent_commit_count": 30,
+   "automated_snapshot_commit_count": 20,
    "commits": [
+    {
+     "sha": "3b69d1e",
+     "committed_at": "2026-12-09T13:32:39Z",
+     "subject": "docs(opc): align bicameral automation schedule metadata to 07:00 CRO and 22:00 IC [skip ci]",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 4
+    },
     {
      "sha": "2b578c7",
      "committed_at": "2026-12-09T10:24:33Z",
@@ -721,59 +733,50 @@
       "test_threshold_edit"
      ],
      "file_count": 3
-    },
-    {
-     "sha": "1510577",
-     "committed_at": "2026-12-08T15:27:38Z",
-     "subject": "fix(bpj-submit): avoid db.batch for minimal test-traffic-controls D1 mock compatibility [deploy]",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
     }
    ],
    "files_by_category": {
     "ui_copy_change": [
-     "sites/agiscorecard/ai-and-your-job.html",
-     "sites/agiscorecard/ai-tools.html",
-     "sites/agiscorecard/cn.html",
-     "sites/agiscorecard/future-guide.html",
-     "sites/agiscorecard/future-guide/agent-coordination.html",
-     "sites/agiscorecard/future-guide/agent-permissions.html",
-     "sites/agiscorecard/future-guide/agents-recover.html",
-     "sites/agiscorecard/future-guide/agents-take-time.html",
-     "sites/agiscorecard/future-guide/ai-work-organization.html",
-     "sites/agiscorecard/future-guide/career-change-together.html",
-     "sites/agiscorecard/future-guide/creative-control.html",
-     "sites/agiscorecard/future-guide/delegate-keep-judgment.html",
-     "sites/agiscorecard/future-guide/deployable-trust.html",
-     "sites/agiscorecard/future-guide/distribution-opportunity.html",
-     "sites/agiscorecard/future-guide/domain-knowledge.html",
-     "sites/agiscorecard/future-guide/durable-skills.html",
-     "sites/agiscorecard/future-guide/evaluate-your-task.html",
-     "sites/agiscorecard/future-guide/fast-ai-progress.html",
-     "sites/agiscorecard/future-guide/feedback-before-answers.html",
-     "sites/agiscorecard/future-guide/improvement-bottlenecks.html",
-     "sites/agiscorecard/future-guide/interactive-worlds.html",
-     "sites/agiscorecard/future-guide/learn-by-making.html",
-     "sites/agiscorecard/future-guide/learning-needs-people.html",
-     "sites/agiscorecard/future-guide/learning-with-ai.html",
-     "sites/agiscorecard/future-guide/many-models.html",
-     "sites/agiscorecard/future-guide/method.html",
-     "sites/agiscorecard/future-guide/metrics-versus-progress.html",
-     "sites/agiscorecard/future-guide/mutable-software.html",
-     "sites/agiscorecard/future-guide/prototype-together.html",
-     "sites/agiscorecard/future-guide/requirements-still-matter.html",
-     "sites/agiscorecard/future-guide/safety-is-engineering.html",
-     "sites/agiscorecard/future-guide/simulation-gap.html",
-     "sites/agiscorecard/future-guide/small-decisions.html",
-     "sites/agiscorecard/future-guide/software-judgment.html",
-     "sites/agiscorecard/home-focus/focus.css",
      "sites/agiscorecard/index.html",
-     "sites/agiscorecard/progress-index.html",
-     "sites/agiscorecard/tools/build_home_focus.py",
-     "sites/agiscorecard/tools/foresight/build.mjs",
-     "sites/agiscorecard/when-will-agi-arrive.html"
+     "sites/baipiaoji/assets/commercial-trigger.js",
+     "sites/baipiaoji/scripts/build.mjs",
+     "sites/getecoback/site/assets/eco-chrome.css",
+     "sites/getecoback/site/au/cool-bedroom-at-night.html",
+     "sites/getecoback/site/au/evaporative-cooler-or-portable-ac.html",
+     "sites/getecoback/site/au/fan-running-cost.html",
+     "sites/getecoback/site/au/home-comfort.html",
+     "sites/getecoback/site/au/portable-air-conditioner-running-cost.html",
+     "sites/getecoback/site/au/portable-air-conditioner-window-kit.html",
+     "sites/getecoback/site/au/rental-window-shade.html",
+     "sites/getecoback/site/creator-kit.html",
+     "sites/getecoback/site/daten.html",
+     "sites/getecoback/site/datenschutz.html",
+     "sites/getecoback/site/en/creator-kit.html",
+     "sites/getecoback/site/en/energy-tariff-workbench.html",
+     "sites/getecoback/site/en/filter-finder.html",
+     "sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.html",
+     "sites/getecoback/site/en/guide/best-portable-air-conditioner-europe-heatwave.html",
+     "sites/getecoback/site/en/guide/best-portable-air-conditioner-for-bedroom.html",
+     "sites/getecoback/site/en/guide/best-portable-air-conditioner-italy.html",
+     "sites/getecoback/site/en/guide/best-portable-air-conditioner-spain.html",
+     "sites/getecoback/site/en/guide/btu-calculator.html",
+     "sites/getecoback/site/en/guide/cheapest-way-to-cool-a-room-without-installation.html",
+     "sites/getecoback/site/en/guide/cool-attic-bedroom-top-floor.html",
+     "sites/getecoback/site/en/guide/dehumidifier-10-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-15-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-20-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-25-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-30-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-40-sqm.html",
+     "sites/getecoback/site/en/guide/dehumidifier-drying-clothes-cost.html",
+     "sites/getecoback/site/en/guide/desiccant-vs-compressor-dehumidifier.html",
+     "sites/getecoback/site/en/guide/draughty-windows-rented-home.html",
+     "sites/getecoback/site/en/guide/electric-heater-10-sqm.html",
+     "sites/getecoback/site/en/guide/electric-heater-15-sqm.html",
+     "sites/getecoback/site/en/guide/electric-heater-20-sqm.html",
+     "sites/getecoback/site/en/guide/electric-heater-25-sqm.html",
+     "sites/getecoback/site/en/guide/electric-heater-30-sqm.html",
+     "sites/getecoback/site/en/guide/electric-heater-40-sqm.html"
     ],
     "distribution_data_update": [
      "data/fleet-bets.json",
@@ -782,100 +785,46 @@
      "data/opc-ic-audit-input.json",
      "data/opc-ic-directive.json",
      "data/opc-okr-ledger.json",
-     "sites/agiscorecard/llms-full.txt",
-     "sites/agiscorecard/llms.txt",
-     "sites/agiscorecard/sitemap.xml",
      "sites/baipiaoji/data/page-lastmod.json",
      "sites/baipiaoji/functions/api/cmo-outreach-dispatch.js",
      "sites/baipiaoji/scripts/pilot-s30-outreach.mjs",
      "sites/getecoback/data/asin-sync-report.json",
-     "sites/getecoback/data/demand-discovery.json",
      "sites/getecoback/data/duplication.json",
      "sites/getecoback/data/energy-partner.json",
-     "sites/getecoback/data/product-catalog.json",
-     "sites/getecoback/data/winter-products-de.json",
      "sites/getecoback/site/llms-full.txt",
-     "sites/getecoback/site/llms.txt",
      "sites/getecoback/site/sitemap.xml",
      "sites/getecoback/tools/build_asin_links.py",
-     "sites/getecoback/tools/build_sitemap.py",
-     "sites/getecoback/tools/sync_asins.py",
-     "sites/getecoback/tools/sync_asins_browser.mjs",
-     "sites/thedollscout/collector-assets/us-verified-asins.mjs",
-     "sites/thedollscout/content/us-asin-audit.json",
-     "sites/thedollscout/document-assets/llms-full.txt",
-     "sites/thedollscout/document-assets/llms.txt",
-     "sites/thedollscout/document-sitemap.xml",
-     "sites/thedollscout/llms-full.txt",
-     "sites/thedollscout/llms.txt",
-     "sites/thedollscout/scripts/collecting/sync-us-asins.mjs",
-     "sites/thedollscout/scripts/collecting/us-asin-cards.mjs",
-     "sites/thedollscout/sitemap.xml",
-     "tools/marketing/eco-schnellcheck-04/capture.cjs",
-     "tools/marketing/eco-schnellcheck-04/render.py"
+     "sites/thedollscout/llms-full.txt"
     ],
     "sre_quota_fix": [
-     ".github/workflows/bpj-payment-config.yml",
-     ".github/workflows/cmo-revenue-monitor.yml",
      ".github/workflows/daily_ecoback_short.yml",
      ".github/workflows/deploy-after35.yml",
      ".github/workflows/deploy-agiscorecard.yml",
      ".github/workflows/deploy-baipiaoji.yml",
      ".github/workflows/deploy-getecoback.yml",
      ".github/workflows/deploy-siteready-sync.yml",
-     ".github/workflows/deploy-thedollscout.yml",
-     ".github/workflows/eco-asin-sync.yml",
-     ".github/workflows/siteready-mcp-publish.yml",
      ".github/workflows/sync-external-fleet.yml",
-     ".github/workflows/tds-asin-sync.yml",
      "sites/agiscorecard/tools/probe-ua-preload.mjs",
      "sites/baipiaoji/functions/api/sr-mcp-telemetry.js",
      "sites/baipiaoji/lib/reach-cache.js"
     ],
     "test_threshold_edit": [
      "ecoback_shorts/test_video_pipeline.py",
-     "sites/agiscorecard/future-guide/test-failure-cases.html",
-     "sites/agiscorecard/future-guide/test-failure-cases.md",
-     "sites/agiscorecard/tools/navigation/verify.mjs",
      "sites/agiscorecard/tools/test_analytics_d1.mjs",
      "sites/agiscorecard/tools/tianya/verify.mjs",
-     "sites/agiscorecard/zh/future-guide/test-failure-cases.html",
-     "sites/agiscorecard/zh/future-guide/test-failure-cases.md",
      "sites/baipiaoji/scripts/test-account-configure.mjs",
      "sites/baipiaoji/scripts/test-account-submissions.mjs",
-     "sites/baipiaoji/scripts/test-ad-creem.mjs",
      "sites/baipiaoji/scripts/test-hits-schema.mjs",
-     "sites/baipiaoji/scripts/test-homepage-clicks-browser.mjs",
-     "sites/baipiaoji/scripts/test-homepage-signals.mjs",
-     "sites/baipiaoji/scripts/test-manju.mjs",
      "sites/baipiaoji/scripts/test-preflight-preview.mjs",
      "sites/baipiaoji/scripts/test-submission-status.mjs",
      "sites/baipiaoji/scripts/test-traffic-controls.mjs",
-     "sites/baipiaoji/scripts/verify-deck-live.mjs",
-     "sites/getecoback/tools/test_conversion_routes.py",
-     "sites/getecoback/tools/test_demand_search.mjs",
      "sites/getecoback/tools/test_energy_partner.py",
-     "sites/getecoback/tools/test_eu_evidence.cjs",
-     "sites/getecoback/tools/test_llms_full.py",
-     "sites/getecoback/tools/test_product_catalog.py",
-     "sites/getecoback/tools/test_root_guide_redirects.mjs",
-     "sites/getecoback/tools/test_sync_asins.py",
-     "sites/getecoback/tools/test_thermostat_catalog.py",
-     "sites/getecoback/tools/test_tools_hub.py",
-     "sites/thedollscout/de/verify-file.html",
-     "sites/thedollscout/scripts/collecting/verify-market-guides.mjs",
-     "sites/thedollscout/scripts/collecting/verify-mcp-client.mjs",
-     "sites/thedollscout/scripts/collecting/verify-mcp-modern.mjs",
-     "sites/thedollscout/scripts/collecting/verify-mcp.mjs",
-     "sites/thedollscout/scripts/collecting/verify-measurement.mjs",
-     "sites/thedollscout/scripts/collecting/verify-shopping-growth.mjs",
-     "sites/thedollscout/scripts/collecting/verify.mjs",
-     "sites/thedollscout/scripts/documents/verify-events.mjs",
-     "sites/thedollscout/scripts/documents/verify.mjs",
-     "sites/thedollscout/scripts/tds-suite/test-ua-backup-page.mjs"
+     "tools/cmo-monitor/run_cmo_loop.test.mjs",
+     "tools/fleet-account/verify-live.mjs",
+     "tools/mcp-registry/test_primary_audit.py",
+     "tools/verify_fleet_live.py"
     ],
     "other_code_or_docs": [
-     "docs/growth-pack-2026-12-07.md",
      "docs/opc-daily-automation.md",
      "docs/opc-ic-board-memo.md",
      "docs/opc-ic-supervisor-automation.md",
@@ -885,68 +834,53 @@
      "ecoback_shorts/requirements.txt",
      "ecoback_shorts/run_daily_short.py",
      "ecoback_shorts/video_qa.py",
-     "sites/agiscorecard/agi-odds-vs-evidence.md",
-     "sites/agiscorecard/ai-tools.md",
-     "sites/agiscorecard/cn.md",
-     "sites/agiscorecard/foresight-assets/home.json",
-     "sites/agiscorecard/future-guide.md",
-     "sites/agiscorecard/future-guide/agent-coordination.md",
-     "sites/agiscorecard/future-guide/agent-permissions.md",
-     "sites/agiscorecard/future-guide/agents-recover.md",
-     "sites/agiscorecard/future-guide/agents-take-time.md",
-     "sites/agiscorecard/future-guide/ai-work-organization.md",
-     "sites/agiscorecard/future-guide/career-change-together.md",
-     "sites/agiscorecard/future-guide/delegate-keep-judgment.md",
-     "sites/agiscorecard/future-guide/deployable-trust.md",
-     "sites/agiscorecard/future-guide/domain-knowledge.md",
-     "sites/agiscorecard/future-guide/durable-skills.md",
-     "sites/agiscorecard/future-guide/evaluate-your-task.md",
-     "sites/agiscorecard/future-guide/fast-ai-progress.md",
-     "sites/agiscorecard/future-guide/feedback-before-answers.md",
-     "sites/agiscorecard/future-guide/improvement-bottlenecks.md",
-     "sites/agiscorecard/future-guide/interactive-worlds.md",
-     "sites/agiscorecard/future-guide/learn-by-making.md",
-     "sites/agiscorecard/future-guide/learning-needs-people.md",
-     "sites/agiscorecard/future-guide/learning-with-ai.md",
-     "sites/agiscorecard/future-guide/many-models.md",
-     "sites/agiscorecard/future-guide/metrics-versus-progress.md",
-     "sites/agiscorecard/future-guide/mutable-software.md",
-     "sites/agiscorecard/future-guide/prototype-together.md",
-     "sites/agiscorecard/future-guide/requirements-still-matter.md",
-     "sites/agiscorecard/future-guide/safety-is-engineering.md",
-     "sites/agiscorecard/future-guide/simulation-gap.md"
+     "sites/agiscorecard/tools/analytics-worker/index.js",
+     "sites/agiscorecard/tools/foresight/home-rotation.browser.mjs",
+     "sites/agiscorecard/tools/member-release-health.mjs",
+     "sites/baipiaoji/assets/account.js",
+     "sites/baipiaoji/data/earn-packs.generated.js",
+     "sites/baipiaoji/functions/api/account-submissions.js",
+     "sites/baipiaoji/functions/api/account.js",
+     "sites/baipiaoji/functions/api/preflight-preview.js",
+     "sites/baipiaoji/functions/api/submission-status.js",
+     "sites/baipiaoji/functions/api/submit.js",
+     "sites/baipiaoji/functions/api/vendor-stats.js",
+     "sites/baipiaoji/lib/submissions-schema.js",
+     "sites/baipiaoji/scripts/account-configure.mjs",
+     "sites/baipiaoji/scripts/account-pages.mjs",
+     "sites/baipiaoji/wrangler.toml",
+     "sites/getecoback/site/assets/search-index.json",
+     "sites/getecoback/site/en/feed.xml",
+     "sites/getecoback/site/en/filter-finder.md",
+     "sites/getecoback/site/en/guide/shower-cost-calculator.md",
+     "sites/getecoback/site/feed.xml",
+     "sites/getecoback/site/guide/luftfeuchtigkeit-richtig-messen.md",
+     "sites/getecoback/site/nl/wonen.md",
+     "sites/getecoback/site/search-index.json",
+     "sites/getecoback/src/worker.js",
+     "sites/getecoback/tools/meter-referral-report.mjs",
+     "sites/thedollscout/collector-assets/series-catalog.json",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-birthday.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-construction.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-exercising.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-moving.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-sunday.txt"
     ]
    },
    "category_counts": {
-    "ui_copy_change": 711,
-    "distribution_data_update": 37,
-    "sre_quota_fix": 16,
-    "test_threshold_edit": 54,
-    "other_code_or_docs": 361
+    "ui_copy_change": 360,
+    "distribution_data_update": 16,
+    "sre_quota_fix": 10,
+    "test_threshold_edit": 14,
+    "other_code_or_docs": 102
    },
    "ui_copy_commit_shas": [
     "6567b00",
     "70d4784",
     "35a0abf",
-    "3d3f626",
-    "03100fc",
-    "7699ef1",
-    "6b2bbbe",
-    "23a0c8b",
-    "dfad21b",
-    "aefabc0",
-    "3d1b6b9",
-    "c756efa",
-    "69aa935",
-    "c467931",
-    "ee0e34c",
-    "b6e06db",
-    "7050e81",
-    "e2385fb"
+    "3d3f626"
    ],
    "ui_copy_distinct_utc_dates": [
-    "2026-12-06",
-    "2026-12-07",
     "2026-12-08",
     "2026-12-09"
    ],
@@ -964,9 +898,19 @@
   "siteready_ai_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 6,
+   "human_or_agent_commit_count": 7,
    "automated_snapshot_commit_count": 0,
    "commits": [
+    {
+     "sha": "6fd7c77",
+     "committed_at": "2026-12-09T12:53:21Z",
+     "subject": "chore(benchmarks): auto-refresh live llms.txt & WCAG 2.2 DOM telemetry",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
     {
      "sha": "227578e",
      "committed_at": "2026-12-09T03:42:54Z",
@@ -1126,9 +1070,19 @@
   "siteready_ai_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 10,
+   "human_or_agent_commit_count": 11,
    "automated_snapshot_commit_count": 0,
    "commits": [
+    {
+     "sha": "6fd7c77",
+     "committed_at": "2026-12-09T12:53:21Z",
+     "subject": "chore(benchmarks): auto-refresh live llms.txt & WCAG 2.2 DOM telemetry",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
     {
      "sha": "227578e",
      "committed_at": "2026-12-09T03:42:54Z",
@@ -1376,12 +1330,11 @@
    "triggered": false,
    "early_warning": true,
    "ui_copy_distinct_utc_dates_72h": [
-    "2026-12-06",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09"
    ],
-   "ui_copy_commits_72h": 23,
+   "ui_copy_commits_72h": 9,
    "okr_history_snapshots_available": 1,
    "external_signal_delta_72h": null,
    "recommended_mode_if_triggered": "CODE_FREEZE_DISTRIBUTION_ONLY"
@@ -1446,7 +1399,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-09T13:32:33Z",
+  "last_reconciled_at": "2026-12-09T14:05:24Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,
