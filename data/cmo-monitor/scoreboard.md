@@ -1,8 +1,8 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-09T03:41:41.802Z`
-- **CMO Diagnosis**: **POST-SUBMIT CTR BOTTLENECK (152 post-submit views, 20 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.**
-- **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat, dispatched_s_tier_receipts_15`
+- **Last 6h Check (UTC)**: `2026-12-09T04:06:26.440Z`
+- **CMO Diagnosis**: **CHECKOUT DROPOFF DETECTED (2 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.**
+- **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | **Creem Verified Net Revenue (USD)** | **$0.00** (0 paid orders) | Verified Paid Revenue (`amount_paid > 0`) |
 | Creem $0 Test / Promo Rows Excluded | 1 | Test / Non-Revenue (Excluded) |
-| SiteReady Web Checkout Starts / Unlocks | 0 starts (Errors: 0 / Unlocked: 0) | Checkout Intent -> Verified Unlock |
+| SiteReady Web Checkout Starts / Unlocks | 2 starts (Errors: 0 / Unlocked: 1) | Checkout Intent -> Verified Unlock |
 | BaiPiaoJi Card Checkout Drafts Created | 0 (Paid: 0) | Checkout Intent -> Verified Paid |
 | BaiPiaoJi Web3 BSC USDT Orders Created | 0 (Paid: 0) | Checkout Intent -> On-Chain Paid |
 
@@ -19,14 +19,18 @@
 | Stage | Count | Notes |
 | --- | --- | --- |
 | New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 676 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 152 (Status lookups: 1) | Founders seeing post-submit or `?check=` card |
-| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 20 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
-| SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | High-intent clicks to `siteready.agiscorecard.com/?url=` |
-| SiteReady Direct Web Scans (Total / Email S-30) | **0** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
-| BaiPiaoJi $9.90 / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
-| **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(SiteReady + Sponsor clicks) / Post-submit views` |
-| SiteReady Remote MCP Calls (External vs CI Excluded) | **406** (CI excluded: 1054) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| S-Tier 1-to-1 Founder Outreach Queue | Sent: **75** / Remaining: **182** (Mode: `active_resend_edge`) | Resend `verify@baipiaoji.com` + SHA-256 dedupe + 5% bounce breaker |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 90 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
+| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
+| Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
+| Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
+| Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
+| SiteReady Direct Web Scans (Total / Email S-30) | **1** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
+| **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
+| SiteReady Remote MCP Total External Calls | **416** (CI excluded: 1063) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 381 | Registry indexers, crawler handshakes & session startups |
+| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **5** | Real audit / llms.txt / Fix-Pack tool invocations |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 404, `user_agent:node_runtime`: 6, `user_agent:python_runtime`: 4, `user_agent:browser_runtime`: 2 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **75** / V2 Sent: **0** / Remaining: **182** (Mode: `daily_cap_15_reached`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:41:41.802Z",
+  "generatedAt": "2026-12-09T04:06:26.440Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -21,14 +21,16 @@
       "last24h": "live_edge",
       "last7d": "live_edge",
       "totalReal": 676,
-      "sTierUnsentReady": 247
+      "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 152,
-      "statusLookupViews": 1,
+      "submitPostViews": 90,
+      "statusLookupViews": 0,
       "vendorCardViews": 90,
-      "livePreflightScans": 20,
+      "livePreflightScans": 0,
       "siteReadyClicks": 0,
+      "badgeVerifiedCount": 0,
+      "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 12,
       "adPageViews": 10,
@@ -41,14 +43,30 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 406,
-      "ciProbeCallsExcluded": 1054
+      "externalUnverifiedCalls": 416,
+      "handshakeAndListCalls": 381,
+      "actualAuditToolCalls": 5,
+      "unsupportedMethodCalls": 30,
+      "ciProbeCallsExcluded": 1063,
+      "byTool": {
+        "tools/list": 212,
+        "initialize": 169,
+        "unsupported_method": 30,
+        "get_fix_pack_options": 2,
+        "audit_site_readiness": 3
+      },
+      "byClientSignal": {
+        "unknown": 404,
+        "user_agent:python_runtime": 4,
+        "user_agent:node_runtime": 6,
+        "user_agent:browser_runtime": 2
+      }
     },
     "siteReadyWeb7d": {
-      "externalScansOk": 0,
-      "externalCheckoutStartsOk": 0,
+      "externalScansOk": 1,
+      "externalCheckoutStartsOk": 2,
       "externalCheckoutErrors": 0,
-      "externalUnlocksOk": 0,
+      "externalUnlocksOk": 1,
       "emailS30Events": 0
     }
   },
@@ -62,9 +80,7 @@
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
+    "actionsTaken": [],
     "alerts": []
   },
   "indexNow": {
@@ -74,34 +90,14 @@
   },
   "outreach": {
     "ok": true,
-    "mode": "active_resend_edge",
-    "attempted": 15,
-    "sent": 15,
-    "failed": 0,
+    "mode": "daily_cap_15_reached",
+    "campaign": "pilot_990_v2_fasttrack",
+    "sent": 0,
     "sentTodayUtc": 15,
+    "campaignSent": 0,
     "alreadySentTotal": 75,
-    "remainingSTier": 182,
-    "domainsDispatched": [
-      "sumtranscribe.com",
-      "smaltino.com",
-      "medinterviewlab.com",
-      "samplab.pro",
-      "betterhumanizer.ai",
-      "sherubhai.co",
-      "hackrouter.ai",
-      "skripsiai.com",
-      "nano-banana3.io",
-      "magiaimaker.com",
-      "shotcarry.com",
-      "aimakevideo.com",
-      "voxcribe.net",
-      "virtualstagenow.com",
-      "goshortsai.com"
-    ]
+    "remainingSTier": 182
   },
-  "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat",
-    "dispatched_s_tier_receipts_15"
-  ],
-  "cmoDiagnosis": "POST-SUBMIT CTR BOTTLENECK (152 post-submit views, 20 live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card."
+  "actionsExecuted": [],
+  "cmoDiagnosis": "CHECKOUT DROPOFF DETECTED (2 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing."
 }
