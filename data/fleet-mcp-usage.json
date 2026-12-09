@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T04:18:08Z",
+ "generated": "2026-12-09T22:58:40Z",
  "window_days": 28,
  "rule": "demand caller = >=10 argument-bearing calls, >=5 distinct days, argument variety >= 1/4 of those calls; ci/operator/indexer never count. Pre-registered 2026-09-24, before anything qualified.",
  "sites": [
@@ -9,13 +9,13 @@
    "exposed": true,
    "missing": [],
    "days": 28,
-   "calls": 196,
+   "calls": 203,
    "ci": 0,
-   "operator": 0,
-   "indexer": 72,
-   "other": 124,
-   "with_args": 40,
-   "callers": 15,
+   "operator": 3,
+   "indexer": 74,
+   "other": 126,
+   "with_args": 41,
+   "callers": 16,
    "demand_callers": 0,
    "variety": "shape_only",
    "best_caller": {
@@ -34,17 +34,17 @@
     "demand_callers"
    ],
    "days": 28,
-   "calls": 426,
+   "calls": 435,
    "by_tool": {
     "geraet_wahl": 97,
-    "hitzewelle_vorschau": 80,
+    "hitzewelle_vorschau": 83,
+    "klimaanlage_filterpflege_check": 36,
     "entfeuchter_leerer_tank_check": 36,
     "mobile_klima_einlagern_check": 35,
-    "klimaanlage_filterpflege_check": 35,
-    "entfeuchter_ablaufcheck": 33,
+    "entfeuchter_ablaufcheck": 35,
     "fensterabdichtung_laenge": 32,
+    "entfeuchter_kalt_modellbeleg": 32,
     "btu_empfehlung": 32,
-    "entfeuchter_kalt_modellbeleg": 29,
     "klimaanlage_stromkosten": 17
    },
    "ci": 0,
@@ -61,7 +61,7 @@
   }
  ],
  "fleet": {
-  "calls_28d": 622,
+  "calls_28d": 638,
   "demand_callers": 0,
   "demand_measurable_on": [
    "buysomething"

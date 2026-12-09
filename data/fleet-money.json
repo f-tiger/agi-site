@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T04:18:06+00:00",
+ "generated": "2026-12-09T22:58:39+00:00",
  "note": "aggregate counts read from each site's public pulse/reach endpoint; owner_reported figures are hand-entered from PartnerNet screenshots with their data window and are never extrapolated",
  "sites": [
   {
@@ -64,9 +64,9 @@
     "ev_invest_tool_click_28d": 1,
     "ev_subscribe_click_28d": 3,
     "ev_tool_click_28d": 5,
-    "pv_advertise_28d": 200,
-    "pv_audits_28d": 236,
-    "pv_workbench_28d": 753,
+    "pv_advertise_28d": 202,
+    "pv_audits_28d": 237,
+    "pv_workbench_28d": 756,
     "member_orders_by_state": {},
     "discuss_profiles": 0
    },
@@ -135,9 +135,9 @@
      "definition": "Membership orders first attributed to the trade workbench and created in this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Orders count once. A failed read is null."
     },
     "scope_note": "Inventory/state counts are lifetime unless a metric explicitly says window; go_28d and biz_28d retain legacy names and use the requested window. Video-order states are windowed. These are not an attributed acquisition funnel.",
-    "submissions_total": 676,
-    "go_28d": 180,
-    "biz_28d": 771,
+    "submissions_total": 691,
+    "go_28d": 181,
+    "biz_28d": 943,
     "claims_verified": 0,
     "attestations_queued": 0
    },
@@ -172,7 +172,7 @@
      "card_checkout": false
     },
     "calc_use_28d": 12,
-    "mcp_call_28d": 196,
+    "mcp_call_28d": 203,
     "pick_open_28d": 28,
     "tradetwin_funnel_28d": {},
     "tradetwin_orders_by_state": {
@@ -249,6 +249,6 @@
   "spend_usd_30d": 0,
   "net_usd_30d": null,
   "north_star_resolved_prelogged": 0,
-  "generated": "2026-12-09T04:18:06+00:00"
+  "generated": "2026-12-09T22:58:39+00:00"
  }
 }
