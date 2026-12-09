@@ -385,6 +385,9 @@ jobs:
           workingDirectory: sites/agiscorecard
           command: deploy
 
+      - name: Configure FleetAnalyticsProbe User-Agent for post-deploy live verifiers
+        run: echo "NODE_OPTIONS=${NODE_OPTIONS:+$NODE_OPTIONS }--import $GITHUB_WORKSPACE/sites/agiscorecard/tools/probe-ua-preload.mjs" >> "$GITHUB_ENV"
+
       - name: Verify Capital Radar live privacy boundary and homepage entry
         run: node sites/agiscorecard/tools/capital-radar/verify-live.mjs
 
@@ -584,20 +587,20 @@ jobs:
           if [ "$want" != "$got" ]; then echo "::error::MCP tools/list drift — repo: [$want] live: [$got]"; fail=1; else echo "OK /mcp tools/list == repo"; fi
           if [ "$OUTCOME_READONLY_RELEASE" != "true" ]; then
             # D1 read path: /api/trends serves live rows; broken binding = broken JSON here.
-            t=$(curl -s --max-time 20 -D trends-headers.txt "https://agiscorecard.com/api/trends" || echo "")
+            t=$(curl -s --max-time 20 -A "FleetAnalyticsProbe/1.0 (agi-deploy-smoke)" -D trends-headers.txt "https://agiscorecard.com/api/trends" || echo "")
             case "$t" in
               *'"ok":true'*) echo "OK /api/trends" ;;
               *) echo "::error::/api/trends broken (HTTP $code): ${t:0:120}"; fail=1 ;;
             esac
             check "https://agiscorecard.com/api/video-growth?ci=1" '"metric":"browser_events_not_users"'
             # /api/crowd (2026-09-27): the /agi-test crowd reveal reads this; five buckets, cached.
-            c=$(curl -s --max-time 20 "https://agiscorecard.com/api/crowd" || echo "")
+            c=$(curl -s --max-time 20 -A "FleetAnalyticsProbe/1.0 (agi-deploy-smoke)" "https://agiscorecard.com/api/crowd" || echo "")
             case "$c" in
               *'"ok":true'*'"buckets":{"accelerationist":'*'"contrarian":'*) echo "OK /api/crowd" ;;
               *) echo "::error::/api/crowd broken: ${c:0:120}"; fail=1 ;;
             esac
             # /api/pulse (2026-09-13): the fleet heartbeat reads AI-assistant referrals here, token-free.
-            p=$(curl -s --max-time 20 -D pulse-headers.txt "https://agiscorecard.com/api/pulse" || echo "")
+            p=$(curl -s --max-time 20 -A "FleetAnalyticsProbe/1.0 (agi-deploy-smoke)" -D pulse-headers.txt "https://agiscorecard.com/api/pulse" || echo "")
             case "$p" in
               *'"ok":true'*'"ai_ref"'*'"by_source"'*'"money":{'*) echo "OK /api/pulse" ;;
               *) echo "::error::/api/pulse broken (HTTP $code): ${p:0:120}"; fail=1 ;;
