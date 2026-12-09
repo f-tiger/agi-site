@@ -5,10 +5,10 @@ import primary_audit as audit
 
 
 class PrimaryAuditTests(unittest.TestCase):
-    def test_committed_inventory_covers_nine_canonical_servers(self):
+    def test_committed_inventory_covers_eight_canonical_servers(self):
         sites = audit.load_inventory()
         self.assertEqual(set(sites), {'agiscorecard', 'baipiaoji', 'getecoback', 'thedollscout'})
-        self.assertEqual(sum(len(entry['servers']) for entry in sites.values()), 9)
+        self.assertEqual(sum(len(entry['servers']) for entry in sites.values()), 8)
         self.assertEqual(len(sites['getecoback']['legacy_aliases']), 2)
 
     def test_legacy_propagates_negotiated_version_and_session(self):

@@ -31,10 +31,9 @@
     "thedollscout": {
       "source": "sites/thedollscout",
       "license": {"scope": "publicly readable source; no runtime reuse grant identified"},
-      "attribution": "collection and home MCP usage are separate; shared merchant tag earnings remain unallocated",
+      "attribution": "collector MCP usage measured via zero-PII counters; shared merchant tag earnings remain unallocated",
       "servers": [
-        {"name": "io.github.f-tiger/dollscout-collecting", "url": "https://thedollscout.com/mcp"},
-        {"name": "io.github.f-tiger/tds-home-tools", "url": "https://thedollscout.com/api/home-mcp"}
+        {"name": "io.github.f-tiger/dollscout-collecting", "url": "https://thedollscout.com/mcp"}
       ]
     }
   }
