@@ -167,9 +167,18 @@ const settle = () => Promise.all(waits.splice(0));
   ok(slow === 1, 'concurrent misses compute once');
 }
 
-// ── 4: the worker routes both endpoints through the cache ──
+// ── 4: the worker routes pulse, trends, experiment, and owner-alerts aggregates through the cache ──
 ok(/url\.pathname === '\/api\/pulse'[^\n]*\n\s*return aggregateCache\(request, ctx, 'pulse'/.test(WORKER), '/api/pulse goes through aggregateCache');
 ok(/aggregateCache\(getRequest, ctx, 'trends', 1800/.test(WORKER), '/api/trends goes through aggregateCache with its existing TTL');
+ok(/url\.pathname === '\/api\/experiment'[^\n]*\n\s*return aggregateCache\(request, ctx, 'experiment', 300/.test(WORKER), '/api/experiment goes through 300s aggregateCache');
+ok(/aggregateCache\(aggReq, ctx, 'owner-alerts-agg', 1800/.test(WORKER), '/api/owner-alerts aggregate block goes through 1800s aggregateCache after auth');
+{
+  const ownerAlertPvSql = "SELECT SUM(CASE WHEN day > date('now','-7 days') THEN hits ELSE 0 END) cur, SUM(CASE WHEN day <= date('now','-7 days') THEN hits ELSE 0 END) prev FROM pageviews WHERE ua_class='human' AND day > date('now','-14 days') AND (ref_host LIKE '%chatgpt%' OR ref_host LIKE '%perplexity%' OR ref_host LIKE '%claude%' OR ref_host LIKE '%copilot%' OR ref_host LIKE '%gemini%')";
+  ok(WORKER.includes("FROM pageviews WHERE ua_class='human' AND day > date('now','-14 days')"), '/api/owner-alerts filters pageviews by ua_class=human');
+  const plan = after.prepare('EXPLAIN QUERY PLAN ' + ownerAlertPvSql).all().map((r) => r.detail).join(' | ');
+  ok(/SEARCH pageviews USING COVERING INDEX pageviews_human/.test(plan) && !/\bSCAN pageviews\b/.test(plan),
+    `owner-alerts pageviews query uses pageviews_human covering index: ${plan}`);
+}
 
 // ── 5: real worker method boundary, without network or production bindings ──
 {

@@ -609,17 +609,20 @@ const fleetWrappedWorker = {
     // owner: ledger deep-optimization). Whitelisted columns only — size_note and
     // price_note may later hold personal figures and are never served. The public
     // page renders from this endpoint so page and ledger cannot drift apart.
-    if (url.pathname === '/api/experiment') {
-      try {
-        const rows = await env.EVENTS.prepare(
-          "SELECT day, action, asset, thesis, falsifier, status FROM experiment_ledger " +
-          "WHERE asset != '__design__' ORDER BY id").all();
-        return new Response(JSON.stringify({ ok: true, updated: new Date().toISOString().slice(0, 10), rows: rows.results || [] }), {
-          headers: { 'content-type': 'application/json; charset=utf-8',
-                     'access-control-allow-origin': '*',
-                     'cache-control': 'public, max-age=300' }
-        });
-      } catch (e) { return jsonRes({ ok: false }, 500); }
+    if (url.pathname === '/api/experiment' && request.method === 'GET') {
+      return aggregateCache(request, ctx, 'experiment', 300, async () => {
+        try {
+          const rows = await env.EVENTS.prepare(
+            "SELECT day, action, asset, thesis, falsifier, status FROM experiment_ledger " +
+            "WHERE asset != '__design__' ORDER BY id").all();
+          const nowIso = new Date().toISOString();
+          return new Response(JSON.stringify({ ok: true, updated: nowIso.slice(0, 10), generated: nowIso, rows: rows.results || [] }), {
+            headers: { 'content-type': 'application/json; charset=utf-8',
+                       'access-control-allow-origin': '*',
+                       'cache-control': 'public, max-age=300' }
+          });
+        } catch (e) { return jsonRes({ ok: false }, 500); }
+      });
     }
 
     if (url.pathname === '/api/owner-alerts') {
@@ -629,24 +632,46 @@ const fleetWrappedWorker = {
         const given = url.searchParams.get('k') || '';
         if (!want || !want.v || given !== want.v) return jsonRes({ ok: false, error: 'auth' }, 401);
 
-        const [subs, mcp, fails, topics, readers, ai] = await Promise.all([
-          env.EVENTS.prepare(
-            "SELECT COUNT(*) n, SUM(status='stored') stored FROM subscribers").first(),
-          env.EVENTS.prepare(
-            "SELECT COUNT(*) n FROM events WHERE name IN ('site_search','mcp_tool_completed') AND location='mcp'").first(),
-          env.EVENTS.prepare(
-            "SELECT COUNT(*) n FROM events WHERE name='sub_fail' AND day > date('now','-2 days')").first(),
-          env.EVENTS.prepare(
-            "SELECT topic, COUNT(*) n FROM subscribers WHERE topic IS NOT NULL AND topic<>'' GROUP BY topic").all(),
-          env.EVENTS.prepare(
-            "SELECT COUNT(*) n FROM events WHERE name='page_view' AND day > date('now','-28 days')").first(),
-          env.EVENTS.prepare(
-            "SELECT SUM(CASE WHEN day > date('now','-7 days') THEN hits ELSE 0 END) cur," +
-            " SUM(CASE WHEN day <= date('now','-7 days') THEN hits ELSE 0 END) prev" +
-            " FROM pageviews WHERE day > date('now','-14 days') AND (" +
-            "ref_host LIKE '%chatgpt%' OR ref_host LIKE '%perplexity%' OR ref_host LIKE '%claude%'" +
-            " OR ref_host LIKE '%copilot%' OR ref_host LIKE '%gemini%')").first(),
-        ]);
+        ensureAgiEventIndexes(env.EVENTS, ctx);
+        const aggReq = new Request(url.origin + '/__internal/owner-alerts-agg', { method: 'GET' });
+        const aggRes = await aggregateCache(aggReq, ctx, 'owner-alerts-agg', 1800, async () => {
+          const [subs, mcp, fails, topics, readers, ai] = await Promise.all([
+            env.EVENTS.prepare(
+              "SELECT COUNT(*) n, SUM(status='stored') stored FROM subscribers").first(),
+            env.EVENTS.prepare(
+              "SELECT COUNT(*) n FROM events WHERE name IN ('site_search','mcp_tool_completed') AND location='mcp'").first(),
+            env.EVENTS.prepare(
+              "SELECT COUNT(*) n FROM events WHERE name='sub_fail' AND day > date('now','-2 days')").first(),
+            env.EVENTS.prepare(
+              "SELECT topic, COUNT(*) n FROM subscribers WHERE topic IS NOT NULL AND topic<>'' GROUP BY topic").all(),
+            env.EVENTS.prepare(
+              "SELECT COUNT(*) n FROM events WHERE name='page_view' AND day > date('now','-28 days')").first(),
+            env.EVENTS.prepare(
+              "SELECT SUM(CASE WHEN day > date('now','-7 days') THEN hits ELSE 0 END) cur," +
+              " SUM(CASE WHEN day <= date('now','-7 days') THEN hits ELSE 0 END) prev" +
+              " FROM pageviews WHERE ua_class='human' AND day > date('now','-14 days') AND (" +
+              "ref_host LIKE '%chatgpt%' OR ref_host LIKE '%perplexity%' OR ref_host LIKE '%claude%'" +
+              " OR ref_host LIKE '%copilot%' OR ref_host LIKE '%gemini%')").first(),
+          ]);
+          let aud = null;
+          try {
+            aud = await env.EVENTS.prepare(
+              "SELECT COUNT(*) n FROM subscribers WHERE topic LIKE 'audit%'").first();
+          } catch (e) { aud = null; }
+          return new Response(JSON.stringify({
+            ok: true,
+            generated: new Date().toISOString(),
+            subs,
+            mcp,
+            fails,
+            topicsRows: topics.results || [],
+            readers,
+            ai,
+            aud,
+          }), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+        });
+        const aggData = await aggRes.json();
+        const { subs, mcp, fails, topicsRows, readers, ai, aud } = aggData;
 
         // Tracker score is read from the site's own published history, never recomputed
         // here — a second implementation of the weighting would drift from the first.
@@ -662,7 +687,7 @@ const fleetWrappedWorker = {
         } catch (e) {}
 
         const A = [];
-        const owed = (topics.results || []).map((t) => t.topic + '×' + t.n).join(', ');
+        const owed = (topicsRows || []).map((t) => t.topic + '×' + t.n).join(', ');
         if (Number.isFinite(score)) {
           A.push({ k: 'tracker-' + score, sev: 'high',
             title: 'AGI-2027 追踪指数 = ' + score + (asOf ? '（截至 ' + asOf + '）' : ''),
@@ -683,13 +708,9 @@ const fleetWrappedWorker = {
           title: '订阅提交失败 ' + fails.n + ' 次（近 48h）', action: '漏斗在漏 —— 优先于当日一切优化，先查 /api/sub。' });
         // Evidence Audits orders (2026-08-23): an inquiry is a revenue event with a
         // 48-hour reply promise on the page — alert per new count, count-encoded key.
-        try {
-          const aud = await env.EVENTS.prepare(
-            "SELECT COUNT(*) n FROM subscribers WHERE topic LIKE 'audit%'").first();
-          if (aud && aud.n > 0) A.push({ k: 'audit-inq-' + aud.n, sev: 'high',
-            title: '证据审计询单累计 ' + aud.n + ' 单（页面承诺 48h 内回范围）',
-            action: '让会话按 /audits 报价拟范围+账单草稿（USDT 地址走 SunWatch 现有轨道），你只需转发。首单即首笔已验证营收。' });
-        } catch (e) {}
+        if (aud && aud.n > 0) A.push({ k: 'audit-inq-' + aud.n, sev: 'high',
+          title: '证据审计询单累计 ' + aud.n + ' 单（页面承诺 48h 内回范围）',
+          action: '让会话按 /audits 报价拟范围+账单草稿（USDT 地址走 SunWatch 现有轨道），你只需转发。首单即首笔已验证营收。' });
         const rd = (readers && readers.n) || 0;
         [500, 2000, 10000].forEach((m) => {
           if (rd >= m) A.push({ k: 'readers-' + m, sev: 'med', title: '真人读者（JS 确认）28 天达 ' + rd,
