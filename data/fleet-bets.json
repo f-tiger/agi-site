@@ -2810,6 +2810,18 @@
    "source": "sites/agiscorecard/tools/analytics-worker/index.js:612-675",
    "status": "open",
    "t0_2026-12-09": "2026-12-08 agiscorecard-events rows_read=625,483 (read_queries=3,452)，全账号 3,548,096 (71.0%)"
+  },
+  {
+   "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
+   "site": "baipiaoji",
+   "due": "2026-12-23",
+   "metric": "data/cmo-monitor/latest.json 中 creem.summary.verifiedPaidOrders（amount_paid > 0）与 (externalCheckoutStartsOk + bpjCardDraftsCreated) 收银台拉起完付转化率",
+   "threshold": "累计收银台拉起 >= 10 次且 verifiedPaidOrders >= 1（实现首单真金白银破零）",
+   "win": "全系 4 款主力商品开启 abandoned_cart_recovery_enabled=true + tax_mode=inclusive（含税一口价消除欧盟 +19% VAT 跳价冲击）有效促成完付",
+   "lose": "若收银台拉起 < 10 次记 insufficient（前端引流瓶颈）；若拉起 >= 10 次仍 0 实付则记 lost 并复盘买方匹配度与支付方式摩擦",
+   "source": "sites/baipiaoji/lib/ad-commerce.js:96-107",
+   "status": "open",
+   "t0_2026-12-09": "verifiedPaidOrders=0 (verifiedNetUsd=$0.00, zeroDollarTestOrPromoOrders=1), siteReadyWeb7d.externalCheckoutStartsOk=2 (starter:1, pro:1), bpjCardDraftsCreated=0"
   }
  ]
 }
