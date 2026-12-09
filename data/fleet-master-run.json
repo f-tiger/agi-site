@@ -16,6 +16,14 @@
    "via": "git",
    "blocks": "A,B,C,D,E,G,H,周一:odds+分发+周报",
    "note": "2 线结算、停 Reddit 未鉴权读取、odds #5、cursor 付费档;F SunWatch 未改代码、sellSomething 周循环未做"
+  },
+  {
+   "at": "2026-12-09T08:16:45Z",
+   "repo_ok": true,
+   "pushed": true,
+   "via": "git",
+   "blocks": "OPC-OKR-baseline,G1-G4-reconcile,Phase1-6-live-80-80",
+   "note": "落盘 data/opc-okr-ledger.json 30天北极星账本与 opc_okr_reconcile.py；实网 80/80 PASS、151条逾期赌注清零、恢复每日主任务基准心跳"
   }
  ]
 }

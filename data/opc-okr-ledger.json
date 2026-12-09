@@ -1,0 +1,206 @@
+{
+ "schema_version": 1,
+ "title": "一人公司 (OPC) 30 天营收与保号冲刺北极星账本",
+ "sprint": {
+  "start_date": "2026-12-09",
+  "end_date": "2027-01-08",
+  "window_days": 30,
+  "schedule": {
+   "cron": "30 7 * * *",
+   "cron_tz": "America/Los_Angeles",
+   "execution_mode": "isolated_git_worktree",
+   "primary_repo": "f-tiger/agi-site",
+   "linked_repo": "../siteready-ai"
+  },
+  "hard_guardrails": {
+   "zero_new_domains": true,
+   "zero_new_edge_subsites": true,
+   "zero_customer_pii_persistence": true,
+   "zero_fabricated_asins_or_telemetry": true,
+   "zero_unapproved_ad_spend_or_unsolicited_spam": true,
+   "enforce_eco_storage_veto_and_410_gone": true
+  }
+ },
+ "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
+ "last_reconciled_at": "2026-12-09T08:16:47Z",
+ "goals": {
+  "G1_b2b_net_usd": {
+   "id": "G1_b2b_net_usd",
+   "name": "SiteReady AI + BaiPiaoJi 实付净收入",
+   "unit": "USD",
+   "milestone_1": {
+    "label": "首单破零",
+    "operator": ">",
+    "target_usd": 0.0
+   },
+   "target_30d_usd": 500.0,
+   "telemetry_sources": {
+    "creem_verified_net_usd": "data/cmo-monitor/latest.json#/creem/summary/verifiedNetUsd",
+    "bpj_web3_paid_orders": "data/cmo-monitor/latest.json#/d1/checkoutIntentAndOrders/bpjWeb3PaidOrders",
+    "external_checkout_starts_ok": "data/cmo-monitor/latest.json#/d1/siteReadyWeb7d/externalCheckoutStartsOk",
+    "badge_verified_count": "data/cmo-monitor/latest.json#/d1/submitFunnel7d/badgeVerifiedCount",
+    "post_submit_action_ctr_pct": "data/cmo-monitor/latest.json#/d1/submitFunnel7d/postSubmitActionCtrPct"
+   },
+   "baseline_2026_12_09": {
+    "verified_net_usd": 0.0,
+    "externalCheckoutStartsOk": 2,
+    "externalUnlocksOk": 1,
+    "badgeVerifiedCount": 0,
+    "postSubmitActionCtrPct": 0.0,
+    "actualAuditToolCalls7d": 5
+   },
+   "current": {
+    "verified_net_usd": 0.0,
+    "creem_verified_net_usd": 0.0,
+    "creem_paid_orders": 0,
+    "bpj_web3_paid_orders": 0,
+    "milestone_1_first_dollar_met": false,
+    "gap_to_30d_target_usd": 500.0,
+    "leading": {
+     "externalCheckoutStartsOk": 2,
+     "externalUnlocksOk": 1,
+     "externalScansOk": 1,
+     "bpjCardDraftsCreated": 0,
+     "bpjWeb3OrdersIntent": 0,
+     "badgeVerifiedCount": 0,
+     "postSubmitActionCtrPct": 0.0,
+     "actualAuditToolCalls7d": 5,
+     "handshakeAndListCalls7d": 381
+    },
+    "status": "checkout_dropoff_alert"
+   }
+  },
+  "G2_us_associates_keepalive": {
+   "id": "G2_us_associates_keepalive",
+   "name": "thedollscout 美区 Amazon Associates (ecoback0d-20) 180 天满 3 单保号并解锁 PA-API",
+   "store_tag": "ecoback0d-20",
+   "unit": "qualified_orders",
+   "target_orders_180d": 3,
+   "min_us_dp_coverage_pct": 80.0,
+   "telemetry_sources": {
+    "ordered_items": "data/fleet-money.json#/owner_reported/amazon_com_associates/ordered_items",
+    "tds_affiliate_click_28d": "data/fleet-money.json#/sites[thedollscout]/money/affiliate_click_28d",
+    "us_dp_coverage_pct": "data/fleet-live-verify-report.json#/modules/tds/checks[tds_us_dp_coverage_ge_75pct]"
+   },
+   "baseline_2026_12_09": {
+    "ordered_items_180d": 0,
+    "tds_affiliate_click_28d": 0,
+    "partnernet_us_clicks_cumulative": 25,
+    "us_dp_coverage_pct": 82.8
+   },
+   "current": {
+    "ordered_items_180d": 0,
+    "gap_orders_to_keepalive": 3,
+    "keepalive_3_orders_met": false,
+    "leading": {
+     "tds_affiliate_click_28d": 0,
+     "partnernet_us_clicks_cumulative": 25,
+     "us_dp_coverage_pct": 82.8,
+     "us_dp_coverage_ge_80pct": true
+    },
+    "status": "dp_green_needs_us_clicks_and_orders"
+   }
+  },
+  "G3_de_winter_cashflow": {
+   "id": "G3_de_winter_cashflow",
+   "name": "getecoback 德国站冬季联盟佣金 + EnWG § 20a 换电比价高 CPA (strom_partner_click) 双引擎变现",
+   "store_tag": "getecoback-21",
+   "unit": "EUR",
+   "min_core_dp_coverage_pct": 68.0,
+   "require_direct_order_gt_zero": true,
+   "telemetry_sources": {
+    "net_commission_eur": "data/fleet-money.json#/owner_reported/amazon_de_partnernet/net_commission_eur",
+    "order_mix": "data/fleet-money.json#/owner_reported/amazon_de_partnernet/order_mix",
+    "affiliate_click_28d": "data/fleet-money.json#/sites[getecoback]/money/affiliate_click_28d",
+    "destinations_28d": "data/fleet-money.json#/sites[getecoback]/money/affiliate_diagnostics/destinations_28d",
+    "core_dp_coverage_pct": "data/fleet-live-verify-report.json#/modules/eco/checks[eco_dp_coverage_ge_60pct]",
+    "energy_partner_config": "sites/getecoback/data/energy-partner.json"
+   },
+   "baseline_2026_12_09": {
+    "net_commission_eur_cumulative": 30.83,
+    "shipped_items_cumulative": 20,
+    "direct_orders_cumulative": 0,
+    "affiliate_click_28d": 25,
+    "product_dp_clicks_28d": 4,
+    "search_fallback_clicks_28d": 20,
+    "core_dp_coverage_pct": 69.7,
+    "tariff_partner_url_configured": false
+   },
+   "current": {
+    "net_commission_eur_cumulative": 30.83,
+    "shipped_items_cumulative": 20,
+    "direct_orders_cumulative": 0,
+    "direct_orders_broken_zero": false,
+    "leading": {
+     "affiliate_click_28d": 24,
+     "product_dp_clicks_28d": 4,
+     "search_fallback_clicks_28d": 20,
+     "core_dp_coverage_pct": 69.7,
+     "core_dp_coverage_ge_68pct": true,
+     "enwg_20a_module_live": true,
+     "tariff_partner_url_configured": false
+    },
+    "status": "dp_green_awaiting_direct_order_and_partner_url"
+   }
+  },
+  "G4_sre_free_tier_guard": {
+   "id": "G4_sre_free_tier_guard",
+   "name": "实网 80/80 全绿 + Cloudflare D1 稳态日读取 <= 50% + Fleet heartbeat 常绿",
+   "targets": {
+    "live_verify_pass_min": 80,
+    "live_verify_fail_max": 0,
+    "d1_steady_daily_read_pct_max": 50.0,
+    "check_bets_exit_code": 0,
+    "check_master_run_exit_code": 0
+   },
+   "telemetry_sources": {
+    "live_verify_totals": "data/fleet-live-verify-report.json#/totals",
+    "d1_budget": "data/fleet-d1-budget.json",
+    "check_bets": "tools/fleet/check_bets.py",
+    "check_master_run": "tools/fleet/check_master_run.py"
+   },
+   "baseline_2026_12_09": {
+    "live_verify_pass": 80,
+    "live_verify_fail": 0,
+    "d1_yesterday_pct": 71.0,
+    "d1_today_pace_pct": 124.4,
+    "d1_note": "2026-12-08 (71.0%) 为 Cache API 上线前历史账单；监控 1800s 边缘缓存上线后的下一自然日稳态回落至 <= 50%"
+   },
+   "current": {
+    "live_verify_pass": 80,
+    "live_verify_warn": 0,
+    "live_verify_fail": 0,
+    "live_verify_80_80_ok": true,
+    "d1_yesterday_pct": 71.0,
+    "d1_today_pace_pct": 124.4,
+    "d1_verdict": "error",
+    "d1_steady_le_50pct_ok": false,
+    "check_bets_exit_code": 0,
+    "check_master_run_exit_code": 0,
+    "heartbeat_code_gates_ok": true,
+    "status": "d1_post_cache_decay_watch"
+   }
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-09",
+   "at": "2026-12-09T08:16:47Z",
+   "g1_net_usd": 0.0,
+   "g1_checkout_starts_7d": 2,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 82.8,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 24,
+   "g3_de_dp_pct": 69.7,
+   "g4_verify_pass": 80,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 71.0,
+   "g4_d1_today_pace_pct": 124.4,
+   "g4_gates_ok": true
+  }
+ ]
+}

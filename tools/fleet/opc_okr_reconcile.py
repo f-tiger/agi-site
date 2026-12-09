@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Zero-AI reconciler for the 30-day One-Person Company (OPC) North Star OKR ledger.
+
+Reads committed repository telemetry snapshots and reconciles the 4 North Star goals in
+`data/opc-okr-ledger.json` (`2026-12-09` .. `2027-01-08`, zero new domains, zero new edge sub-sites):
+  - G1_b2b_net_usd: SiteReady AI + BaiPiaoJi verified net USD (Creem + on-chain) & checkout funnel
+  - G2_us_associates_keepalive: thedollscout US Amazon Associates (ecoback0d-20) 3-order keepalive & >=80% /dp/
+  - G3_de_winter_cashflow: getecoback DE winter affiliate + EnWG § 20a tariff CPA & >=68% /dp/ + Direct > 0
+  - G4_sre_free_tier_guard: 80/80 live verify (FAIL=0), D1 steady daily read <=50%, check_bets & check_master_run green
+
+Usage:
+  python3 tools/fleet/opc_okr_reconcile.py --selftest
+  python3 tools/fleet/opc_okr_reconcile.py [--write]
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+from typing import Any
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LEDGER_PATH = os.path.join(ROOT, "data", "opc-okr-ledger.json")
+CMO_PATH = os.path.join(ROOT, "data", "cmo-monitor", "latest.json")
+MONEY_PATH = os.path.join(ROOT, "data", "fleet-money.json")
+VERIFY_PATH = os.path.join(ROOT, "data", "fleet-live-verify-report.json")
+D1_PATH = os.path.join(ROOT, "data", "fleet-d1-budget.json")
+ENERGY_PARTNER_PATH = os.path.join(ROOT, "sites", "getecoback", "data", "energy-partner.json")
+
+BPJ_WEB3_UNIT_USD = 9.90
+
+
+def _read_json(path: str) -> dict[str, Any]:
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _extract_dp_pct(report: dict[str, Any], module_name: str, check_prefix: str) -> float | None:
+    checks = (((report.get("modules") or {}).get(module_name) or {}).get("checks")) or []
+    for c in checks:
+        if str(c.get("name", "")).startswith(check_prefix):
+            detail = str(c.get("detail", ""))
+            m = re.search(r"dp_ratio=([0-9]+(?:\.[0-9]+)?)%", detail)
+            if m:
+                return float(m.group(1))
+            m2 = re.search(r"\(([0-9]+(?:\.[0-9]+)?)%\)", detail)
+            if m2:
+                return float(m2.group(1))
+    return None
+
+
+def _extract_direct_orders(order_mix: str) -> int:
+    m = re.search(r"(\d+)\s*Direct", str(order_mix or ""), re.I)
+    return int(m.group(1)) if m else 0
+
+
+def _find_site_money(money_doc: dict[str, Any], site_name: str) -> dict[str, Any]:
+    for row in money_doc.get("sites") or []:
+        if row.get("site") == site_name:
+            return row.get("money") or {}
+    return {}
+
+
+def _run_checker(rel_script: str) -> tuple[int, str]:
+    proc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, rel_script)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    out = (proc.stdout + "\n" + proc.stderr).strip()
+    return proc.returncode, out.splitlines()[-1] if out else ""
+
+
+def compute_readings(
+    cmo: dict[str, Any],
+    money: dict[str, Any],
+    verify: dict[str, Any],
+    d1: dict[str, Any],
+    energy_cfg: dict[str, Any],
+    bets_rc: int,
+    master_rc: int,
+    now_iso: str,
+) -> dict[str, Any]:
+    # G1: B2B net USD (SiteReady AI + BaiPiaoJi)
+    creem_summary = ((cmo.get("creem") or {}).get("summary")) or {}
+    creem_net_usd = float(creem_summary.get("verifiedNetUsd") or 0.0)
+    creem_paid_orders = int(creem_summary.get("verifiedPaidOrders") or 0)
+    d1_cmo = cmo.get("d1") or {}
+    checkout_orders = d1_cmo.get("checkoutIntentAndOrders") or {}
+    web3_paid_orders = int(checkout_orders.get("bpjWeb3PaidOrders") or 0)
+    bpj_card_drafts = int(checkout_orders.get("bpjCardDraftsCreated") or 0)
+    bpj_web3_intents = int(checkout_orders.get("bpjWeb3OrdersIntent") or 0)
+    total_b2b_net_usd = round(creem_net_usd + web3_paid_orders * BPJ_WEB3_UNIT_USD, 2)
+
+    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
+    sr_mcp = d1_cmo.get("siteReadyMcp7d") or {}
+    sub_funnel = d1_cmo.get("submitFunnel7d") or {}
+    ext_checkout_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
+    ext_unlocks = int(sr_web.get("externalUnlocksOk") or 0)
+    ext_scans = int(sr_web.get("externalScansOk") or 0)
+    badge_verified = int(sub_funnel.get("badgeVerifiedCount") or 0)
+    post_submit_ctr = float(sub_funnel.get("postSubmitActionCtrPct") or 0.0)
+    actual_mcp_calls = int(sr_mcp.get("actualAuditToolCalls") or 0)
+    handshake_mcp_calls = int(sr_mcp.get("handshakeAndListCalls") or 0)
+
+    g1 = {
+        "verified_net_usd": total_b2b_net_usd,
+        "creem_verified_net_usd": creem_net_usd,
+        "creem_paid_orders": creem_paid_orders,
+        "bpj_web3_paid_orders": web3_paid_orders,
+        "milestone_1_first_dollar_met": total_b2b_net_usd > 0.0,
+        "gap_to_30d_target_usd": round(max(0.0, 500.0 - total_b2b_net_usd), 2),
+        "leading": {
+            "externalCheckoutStartsOk": ext_checkout_starts,
+            "externalUnlocksOk": ext_unlocks,
+            "externalScansOk": ext_scans,
+            "bpjCardDraftsCreated": bpj_card_drafts,
+            "bpjWeb3OrdersIntent": bpj_web3_intents,
+            "badgeVerifiedCount": badge_verified,
+            "postSubmitActionCtrPct": post_submit_ctr,
+            "actualAuditToolCalls7d": actual_mcp_calls,
+            "handshakeAndListCalls7d": handshake_mcp_calls,
+        },
+        "status": (
+            "target_met"
+            if total_b2b_net_usd >= 500.0
+            else "milestone_1_met_scaling"
+            if total_b2b_net_usd > 0.0
+            else "checkout_dropoff_alert"
+            if (ext_checkout_starts + bpj_card_drafts + bpj_web3_intents) > 0
+            else "pre_revenue"
+        ),
+    }
+
+    # G2: US Amazon Associates keepalive (thedollscout, ecoback0d-20)
+    owner_rep = money.get("owner_reported") or {}
+    us_assoc = owner_rep.get("amazon_com_associates") or {}
+    us_orders = int(us_assoc.get("ordered_items") or 0)
+    us_partnernet_clicks = int(us_assoc.get("clicks") or 0)
+    tds_money = _find_site_money(money, "thedollscout")
+    tds_clicks_28d = int(tds_money.get("affiliate_click_28d") or 0)
+    tds_dp_pct = _extract_dp_pct(verify, "tds", "tds_us_dp_coverage")
+
+    g2 = {
+        "ordered_items_180d": us_orders,
+        "gap_orders_to_keepalive": max(0, 3 - us_orders),
+        "keepalive_3_orders_met": us_orders >= 3,
+        "leading": {
+            "tds_affiliate_click_28d": tds_clicks_28d,
+            "partnernet_us_clicks_cumulative": us_partnernet_clicks,
+            "us_dp_coverage_pct": tds_dp_pct,
+            "us_dp_coverage_ge_80pct": (tds_dp_pct is not None and tds_dp_pct >= 80.0),
+        },
+        "status": (
+            "keepalive_secured"
+            if us_orders >= 3
+            else "dp_green_needs_us_clicks_and_orders"
+            if (tds_dp_pct is not None and tds_dp_pct >= 80.0)
+            else "dp_coverage_below_80pct"
+        ),
+    }
+
+    # G3: DE Winter Cashflow (getecoback Amazon DE + EnWG § 20a tariff CPA)
+    de_assoc = owner_rep.get("amazon_de_partnernet") or {}
+    de_net_eur = float(de_assoc.get("net_commission_eur") or 0.0)
+    de_shipped = int(de_assoc.get("shipped_items") or 0)
+    de_order_mix = str(de_assoc.get("order_mix") or "")
+    de_direct_orders = _extract_direct_orders(de_order_mix)
+    eco_money = _find_site_money(money, "getecoback")
+    eco_clicks_28d = int(eco_money.get("affiliate_click_28d") or 0)
+    eco_dest = ((eco_money.get("affiliate_diagnostics") or {}).get("destinations_28d")) or {}
+    eco_product_clicks_28d = int(eco_dest.get("product") or 0)
+    eco_search_clicks_28d = int(eco_dest.get("search") or 0)
+    eco_dp_pct = _extract_dp_pct(verify, "eco", "eco_dp_coverage")
+    partner_url = str(energy_cfg.get("partnerUrl") or "").strip()
+
+    g3 = {
+        "net_commission_eur_cumulative": de_net_eur,
+        "shipped_items_cumulative": de_shipped,
+        "direct_orders_cumulative": de_direct_orders,
+        "direct_orders_broken_zero": de_direct_orders > 0,
+        "leading": {
+            "affiliate_click_28d": eco_clicks_28d,
+            "product_dp_clicks_28d": eco_product_clicks_28d,
+            "search_fallback_clicks_28d": eco_search_clicks_28d,
+            "core_dp_coverage_pct": eco_dp_pct,
+            "core_dp_coverage_ge_68pct": (eco_dp_pct is not None and eco_dp_pct >= 68.0),
+            "enwg_20a_module_live": bool(energy_cfg.get("switchLawReference")),
+            "tariff_partner_url_configured": bool(partner_url),
+        },
+        "status": (
+            "dual_engine_active"
+            if (eco_dp_pct is not None and eco_dp_pct >= 68.0 and de_direct_orders > 0 and bool(partner_url))
+            else "dp_green_awaiting_direct_order_and_partner_url"
+            if (eco_dp_pct is not None and eco_dp_pct >= 68.0)
+            else "dp_coverage_below_68pct"
+        ),
+    }
+
+    # G4: SRE Free-Tier Guard & Heartbeat Green
+    totals = verify.get("totals") or {}
+    v_pass = int(totals.get("PASS") or 0)
+    v_warn = int(totals.get("WARN") or 0)
+    v_fail = int(totals.get("FAIL") or 0)
+    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
+    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
+    d1_verdict = str(d1.get("verdict") or "unknown")
+
+    live_ok = v_pass >= 80 and v_fail == 0
+    d1_steady_ok = y_pct <= 50.0 and t_pct <= 50.0
+    gates_ok = bets_rc == 0 and master_rc == 0
+
+    g4 = {
+        "live_verify_pass": v_pass,
+        "live_verify_warn": v_warn,
+        "live_verify_fail": v_fail,
+        "live_verify_80_80_ok": live_ok,
+        "d1_yesterday_pct": y_pct,
+        "d1_today_pace_pct": t_pct,
+        "d1_verdict": d1_verdict,
+        "d1_steady_le_50pct_ok": d1_steady_ok,
+        "check_bets_exit_code": bets_rc,
+        "check_master_run_exit_code": master_rc,
+        "heartbeat_code_gates_ok": gates_ok,
+        "status": (
+            "all_green"
+            if (live_ok and d1_steady_ok and gates_ok)
+            else "d1_post_cache_decay_watch"
+            if (live_ok and gates_ok and not d1_steady_ok)
+            else "action_required"
+        ),
+    }
+
+    return {
+        "reconciled_at": now_iso,
+        "G1_b2b_net_usd": g1,
+        "G2_us_associates_keepalive": g2,
+        "G3_de_winter_cashflow": g3,
+        "G4_sre_free_tier_guard": g4,
+    }
+
+
+def selftest() -> int:
+    sample_cmo = {
+        "creem": {"summary": {"verifiedNetUsd": 9.9, "verifiedPaidOrders": 1}},
+        "d1": {
+            "checkoutIntentAndOrders": {"bpjWeb3PaidOrders": 1, "bpjCardDraftsCreated": 0, "bpjWeb3OrdersIntent": 1},
+            "siteReadyWeb7d": {"externalCheckoutStartsOk": 3, "externalUnlocksOk": 2, "externalScansOk": 10},
+            "submitFunnel7d": {"badgeVerifiedCount": 2, "postSubmitActionCtrPct": 4.5},
+            "siteReadyMcp7d": {"actualAuditToolCalls": 8, "handshakeAndListCalls": 300},
+        },
+    }
+    sample_money = {
+        "sites": [
+            {"site": "thedollscout", "money": {"affiliate_click_28d": 12}},
+            {
+                "site": "getecoback",
+                "money": {
+                    "affiliate_click_28d": 35,
+                    "affiliate_diagnostics": {"destinations_28d": {"product": 18, "search": 17}},
+                },
+            },
+        ],
+        "owner_reported": {
+            "amazon_com_associates": {"ordered_items": 1, "clicks": 37},
+            "amazon_de_partnernet": {"net_commission_eur": 42.5, "shipped_items": 23, "order_mix": "20 Indirect, 3 Direct"},
+        },
+    }
+    sample_verify = {
+        "totals": {"PASS": 80, "WARN": 0, "FAIL": 0},
+        "modules": {
+            "tds": {"checks": [{"name": "tds_us_dp_coverage_ge_75pct", "detail": "dp=82/99 (82.8%), unique_asins=35"}]},
+            "eco": {"checks": [{"name": "eco_dp_coverage_ge_60pct", "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%)"}]},
+        },
+    }
+    sample_d1 = {"verdict": "ok", "yesterday": {"pct_of_limit": 32.4}, "today": {"pct_of_limit_at_pace": 28.1}}
+    sample_energy = {"switchLawReference": "EnWG § 20a (24h-Lieferantenwechsel)", "partnerUrl": "https://www.tarifcheck.de/strom/"}
+
+    res = compute_readings(
+        sample_cmo,
+        sample_money,
+        sample_verify,
+        sample_d1,
+        sample_energy,
+        bets_rc=0,
+        master_rc=0,
+        now_iso="2026-12-09T08:00:00Z",
+    )
+    assert res["G1_b2b_net_usd"]["verified_net_usd"] == 19.8, res["G1_b2b_net_usd"]
+    assert res["G1_b2b_net_usd"]["milestone_1_first_dollar_met"] is True
+    assert res["G2_us_associates_keepalive"]["gap_orders_to_keepalive"] == 2
+    assert res["G2_us_associates_keepalive"]["leading"]["us_dp_coverage_pct"] == 82.8
+    assert res["G3_de_winter_cashflow"]["direct_orders_cumulative"] == 3
+    assert res["G3_de_winter_cashflow"]["status"] == "dual_engine_active"
+    assert res["G4_sre_free_tier_guard"]["status"] == "all_green"
+    print("ok: opc_okr_reconcile selftest passed")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if "--selftest" in argv:
+        return selftest()
+
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    now_iso = now.isoformat().replace("+00:00", "Z")
+    day_str = now.date().isoformat()
+
+    bets_rc, _ = _run_checker("tools/fleet/check_bets.py")
+    master_rc, _ = _run_checker("tools/fleet/check_master_run.py")
+
+    snap = compute_readings(
+        cmo=_read_json(CMO_PATH),
+        money=_read_json(MONEY_PATH),
+        verify=_read_json(VERIFY_PATH),
+        d1=_read_json(D1_PATH),
+        energy_cfg=_read_json(ENERGY_PARTNER_PATH),
+        bets_rc=bets_rc,
+        master_rc=master_rc,
+        now_iso=now_iso,
+    )
+
+    if "--write" in argv and os.path.isfile(LEDGER_PATH):
+        ledger = _read_json(LEDGER_PATH)
+        ledger["last_reconciled_at"] = now_iso
+        goals = ledger.get("goals") or {}
+        for gk in ("G1_b2b_net_usd", "G2_us_associates_keepalive", "G3_de_winter_cashflow", "G4_sre_free_tier_guard"):
+            if gk in goals:
+                goals[gk]["current"] = snap[gk]
+        hist = [h for h in (ledger.get("history") or []) if h.get("date") != day_str]
+        hist.append(
+            {
+                "date": day_str,
+                "at": now_iso,
+                "g1_net_usd": snap["G1_b2b_net_usd"]["verified_net_usd"],
+                "g1_checkout_starts_7d": snap["G1_b2b_net_usd"]["leading"]["externalCheckoutStartsOk"],
+                "g1_badge_verified_7d": snap["G1_b2b_net_usd"]["leading"]["badgeVerifiedCount"],
+                "g2_us_orders": snap["G2_us_associates_keepalive"]["ordered_items_180d"],
+                "g2_tds_clicks_28d": snap["G2_us_associates_keepalive"]["leading"]["tds_affiliate_click_28d"],
+                "g2_us_dp_pct": snap["G2_us_associates_keepalive"]["leading"]["us_dp_coverage_pct"],
+                "g3_de_net_eur": snap["G3_de_winter_cashflow"]["net_commission_eur_cumulative"],
+                "g3_de_direct_orders": snap["G3_de_winter_cashflow"]["direct_orders_cumulative"],
+                "g3_eco_clicks_28d": snap["G3_de_winter_cashflow"]["leading"]["affiliate_click_28d"],
+                "g3_de_dp_pct": snap["G3_de_winter_cashflow"]["leading"]["core_dp_coverage_pct"],
+                "g4_verify_pass": snap["G4_sre_free_tier_guard"]["live_verify_pass"],
+                "g4_verify_fail": snap["G4_sre_free_tier_guard"]["live_verify_fail"],
+                "g4_d1_yesterday_pct": snap["G4_sre_free_tier_guard"]["d1_yesterday_pct"],
+                "g4_d1_today_pace_pct": snap["G4_sre_free_tier_guard"]["d1_today_pace_pct"],
+                "g4_gates_ok": snap["G4_sre_free_tier_guard"]["heartbeat_code_gates_ok"],
+            }
+        )
+        ledger["history"] = hist[-60:]
+        with open(LEDGER_PATH, "w", encoding="utf-8") as f:
+            json.dump(ledger, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+
+    print(json.dumps(snap, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
