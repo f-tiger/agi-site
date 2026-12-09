@@ -705,6 +705,7 @@ def main(argv: list[str]) -> int:
     traffic = _read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json"))
     verify = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
     current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
+    rainmaker_playbook = _read_json(os.path.join(ROOT, "data", "opc-founder-playbook.json"))
 
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
@@ -724,6 +725,7 @@ def main(argv: list[str]) -> int:
         "generated_at": now_iso,
         "active_ic_directive": current_directive,
         "active_ic_directive_validation": validate_directive(current_directive),
+        "rainmaker_playbook": rainmaker_playbook if rainmaker_playbook else None,
         "git_forensics": {
             "suspected_threshold_tampering_72h": any_tampering,
             "agi_site_24h": agi_24h,

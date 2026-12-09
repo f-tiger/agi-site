@@ -24,6 +24,7 @@ from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DIRECTIVE_PATH = os.path.join(ROOT, "data", "opc-ic-directive.json")
+PLAYBOOK_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
 LEDGER_PATH = os.path.join(ROOT, "data", "opc-okr-ledger.json")
 CMO_PATH = os.path.join(ROOT, "data", "cmo-monitor", "latest.json")
 MONEY_PATH = os.path.join(ROOT, "data", "fleet-money.json")
@@ -79,6 +80,25 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
         "forbidden_actions": doc.get("forbidden_actions") or [],
         "owner_high_roi_blockers": doc.get("owner_high_roi_blockers") or [],
         "cro_obedience_rule": rule_map.get(mode, f"INVALID DIRECTIVE MODE: {mode!r}"),
+    }
+
+
+def summarize_rainmaker_playbook(doc: dict[str, Any]) -> dict[str, Any] | None:
+    """Optional bridge for 21:00 V23 Rainmaker playbook into 07:00 Morning CRO ledger."""
+    if not doc or not isinstance(doc, dict):
+        return None
+    ammo1 = doc.get("ammo_1_ceo_15min_cash_unlocks")
+    ammo2 = doc.get("ammo_2_cro_zero_ui_data_and_watercourses") or {}
+    step1 = ammo2.get("step_1_de_winter_asin_refresh") or {}
+    return {
+        "schema_version": doc.get("schema_version"),
+        "playbook_id": doc.get("playbook_id"),
+        "generated_at": doc.get("generated_at"),
+        "execution_lane": doc.get("execution_lane"),
+        "ui_code_mutation_blocked": bool(doc.get("ui_code_mutation_blocked", True)),
+        "closing_surgery_exemption_request": doc.get("closing_surgery_exemption_request"),
+        "ceo_human_cash_blockers_count": len(ammo1) if isinstance(ammo1, list) else 0,
+        "de_winter_uncaptured_models_count": len(step1.get("target_uncaptured_models") or []),
     }
 
 
@@ -355,6 +375,25 @@ def selftest() -> int:
     assert d_norm["valid"] is True and "CODE FREEZE" in d_norm["cro_obedience_rule"], d_norm
     d_bad_rev = summarize_ic_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
     assert d_bad_rev["valid"] is False, d_bad_rev
+    assert VALID_DIRECTIVE_MODES == {
+        "NORMAL_EXECUTION",
+        "SAMPLE_LOCK_HOLD",
+        "CODE_FREEZE_DISTRIBUTION_ONLY",
+        "REVERT_REQUIRED",
+        "QUOTA_EMERGENCY",
+    }
+    rm_sum = summarize_rainmaker_playbook(
+        {
+            "schema_version": 23,
+            "playbook_id": "rainmaker-v23-test",
+            "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+            "ammo_1_ceo_15min_cash_unlocks": [{"id": "b1"}],
+            "ammo_2_cro_zero_ui_data_and_watercourses": {
+                "step_1_de_winter_asin_refresh": {"target_uncaptured_models": ["Bosch Dry 4000"]}
+            },
+        }
+    )
+    assert rm_sum is not None and rm_sum["schema_version"] == 23 and rm_sum["ceo_human_cash_blockers_count"] == 1
     print("ok: opc_okr_reconcile selftest passed")
     return 0
 
@@ -367,8 +406,9 @@ def main(argv: list[str]) -> int:
     now_iso = now.isoformat().replace("+00:00", "Z")
     day_str = now.date().isoformat()
 
-    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST
+    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST, then V23 Rainmaker playbook
     ic_summary = summarize_ic_directive(_read_json(DIRECTIVE_PATH))
+    rm_summary = summarize_rainmaker_playbook(_read_json(PLAYBOOK_PATH))
 
     bets_rc, _ = _run_checker("tools/fleet/check_bets.py")
     master_rc, _ = _run_checker("tools/fleet/check_master_run.py")
@@ -383,8 +423,9 @@ def main(argv: list[str]) -> int:
         master_rc=master_rc,
         now_iso=now_iso,
     )
-    snap = {
+    snap: dict[str, Any] = {
         "ic_directive": ic_summary,
+        "active_rainmaker_playbook": rm_summary,
         **readings,
     }
 
@@ -400,6 +441,8 @@ def main(argv: list[str]) -> int:
             "mandatory_next_focus": ic_summary.get("mandatory_next_focus"),
             "cro_obedience_rule": ic_summary.get("cro_obedience_rule"),
         }
+        if rm_summary is not None:
+            ledger["active_rainmaker_playbook"] = rm_summary
         goals = ledger.get("goals") or {}
         for gk in ("G1_b2b_net_usd", "G2_us_associates_keepalive", "G3_de_winter_cashflow", "G4_sre_free_tier_guard"):
             if gk in goals:

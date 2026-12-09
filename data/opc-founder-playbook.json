@@ -1,0 +1,172 @@
+{
+ "schema_version": 23,
+ "playbook_id": "rainmaker-v23-2026-12-09",
+ "generated_at": "2026-12-09T16:03:39Z",
+ "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
+ "bound_ic_directive_id": "ic-2026-12-09-2200-v12",
+ "bound_ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+ "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+ "ui_code_mutation_blocked": true,
+ "closing_surgery_exemption_request": null,
+ "ammo_1_ceo_15min_cash_unlocks": [
+  {
+   "id": "CEO_CASH_1_AMAZON_DE_PAYOUT",
+   "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
+   "est_minutes": 5,
+   "locked_cash_value": "€30.83 accrued net commission (20 shipped items)",
+   "blocker_detail": "未复核(上次记录:Complete your onboarding checklist)",
+   "action": "Log into Amazon.de PartnerNet (tag: getecoback-21) and complete onboarding/SEPA payout & tax checklist to release €30.83."
+  },
+  {
+   "id": "CEO_CASH_2_AMAZON_US_W8BEN_AND_KEEPALIVE",
+   "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
+   "est_minutes": 5,
+   "locked_cash_value": "PA-API unlock & account survival (3 qualifying orders needed within 180d window)",
+   "blocker_detail": "Steuerdaten unvollständig(税务信息未填完,未复核)",
+   "action": "Log into Amazon.com Associates (tag: ecoback0d-20), submit non-US W-8BEN tax form, and confirm exact 180-day 3-order deadline."
+  },
+  {
+   "id": "CEO_CASH_3_DE_ENWG20A_TARIFF_CPA_URL",
+   "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
+   "est_minutes": 5,
+   "locked_cash_value": "€20–€70 CPA per German household electricity switch (EnWG § 20a 24h switching)",
+   "blocker_detail": "sites/getecoback/data/energy-partner.json partnerUrl is empty",
+   "action": "Paste approved Verivox / Tarifcheck / CHECK24 electricity affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`."
+  }
+ ],
+ "ammo_2_cro_zero_ui_data_and_watercourses": {
+  "step_0_d1_freshness_gate": "Do NOT panic-refactor cached endpoints using a snapshot generated before 2026-12-09T08:59:20Z; verify post-09:00Z UTC rollover reading first.",
+  "step_1_de_winter_asin_refresh": {
+   "command": "python3 sites/getecoback/tools/sync_asins.py --refresh --apply",
+   "target_uncaptured_models": [
+    "Bosch Dry 4000",
+    "Stadler Form Lukas",
+    "MeacoDry Arete One 20L",
+    "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
+    "Trotec TTK 127 E",
+    "Trotec TTK 52 E",
+    "Trotec TTK 66 E",
+    "ThermoPro TP50"
+   ],
+   "guardrails": [
+    "Must pass all 5 verification gates in sync_asins.py; keep null / honest /s?k= search fallback if Amazon returns 503.",
+    "Strictly enforce sites/getecoback/tools/storage_veto.txt (0 energy storage / portable power / Balkonkraftwerk)."
+   ]
+  },
+  "step_2_indexnow_high_dp_push": {
+   "getecoback_de": {
+    "status": "PASS",
+    "dp_coverage_pct": 69.7,
+    "unique_asins": 43,
+    "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%), unique_asins=43",
+    "target_min_pct": 68.0,
+    "healthy": true,
+    "indexnow_priority_urls": [
+     "https://getecoback.com/",
+     "https://getecoback.com/produkte.html",
+     "https://getecoback.com/go.html",
+     "https://getecoback.com/guide/luftentfeuchter-keller.html",
+     "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
+     "https://getecoback.com/guide/midea-portasplit-ausverkauft-alternativen.html",
+     "https://getecoback.com/guide/stromkosten-rechner.html",
+     "https://getecoback.com/guide/heizkosten-vergleich-rechner.html"
+    ]
+   },
+   "thedollscout_us": {
+    "status": "PASS",
+    "dp_coverage_pct": 82.8,
+    "unique_asins": 35,
+    "detail": "dp=82/99 (82.8%), unique_asins=35",
+    "target_min_pct": 80.0,
+    "healthy": true,
+    "http_404_400_cleanup_note": "Dead ASIN 404/400 links reduced by >91%/-97%; physical domain isolation from getecoback enforced.",
+    "indexnow_priority_urls": [
+     "https://thedollscout.com/",
+     "https://thedollscout.com/guides/"
+    ]
+   },
+   "siteready_b2b": {
+    "indexnow_priority_urls": [
+     "https://siteready.agiscorecard.com/",
+     "https://siteready.agiscorecard.com/benchmarks",
+     "https://siteready.agiscorecard.com/pricing",
+     "https://siteready.agiscorecard.com/pricing.md"
+    ]
+   }
+  },
+  "step_3_stier_v2_cohort_check": "Verify UTC rollover dispatches <=15 emails/day for pilot_990_v2_fasttrack with 30-email 0-conversion circuit breaker intact."
+ },
+ "ammo_3_high_trust_templates_zero_pii": {
+  "s_tier_founder_working_backwards_email": {
+   "placeholders_only_zero_pii": true,
+   "subject_template": "[BaiPiaoJi] {{tool_name}} listing live + {{issue_count}} automated WCAG/BFSG preflight findings on {{founder_domain}}",
+   "body_template": "Hi {{tool_name}} team,\n\n1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our 1.5s stateless preflight spotted {{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (ahead of the 2026-12-16 EU EN 301 549 v4.1.1 / German BFSG § 14 citation).\n\n2) Zero-typing live preview (prefilled for your domain):\nhttps://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30\n\n3) Pick your BaiPiaoJi review track (optional — free queue stays open):\n- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}\n- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?url=https%3A%2F%2F{{founder_domain}}\n"
+  },
+  "bloomberg_empirical_community_post": {
+   "target_channels": [
+    "Hacker News (Show HN / empirical)",
+    "Reddit r/webdev & r/de_EDV",
+    "IndieHackers"
+   ],
+   "headline": "7 days before the EU cites EN 301 549 v4.1.1 (2026-12-16): 66.7% (8/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
+   "key_data_points": [
+    {
+     "domain": "nodejs.org",
+     "automated_wcag_errors": 7,
+     "warnings": 0,
+     "has_llms_txt": true
+    },
+    {
+     "domain": "react.dev",
+     "automated_wcag_errors": 6,
+     "warnings": 1,
+     "has_llms_txt": true
+    },
+    {
+     "domain": "vite.dev",
+     "automated_wcag_errors": 4,
+     "warnings": 0,
+     "has_llms_txt": true
+    },
+    {
+     "domain": "example.com",
+     "automated_wcag_errors": 2,
+     "warnings": 1,
+     "has_llms_txt": false
+    }
+   ],
+   "mandatory_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
+  }
+ },
+ "capital_allocation_summary": [
+  {
+   "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
+   "tier": "DOUBLE_DOWN",
+   "external_visits_28d": 255,
+   "d1_rows_read_yesterday": 386041,
+   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€70 tariff CPA upside."
+  },
+  {
+   "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
+   "tier": "HOLD_FOR_SAMPLE",
+   "external_visits_28d": 526,
+   "d1_rows_read_yesterday": 1884852,
+   "rationale": "UI locked under CODE_FREEZE_DISTRIBUTION_ONLY; Creem VAT-inclusive + cart recovery live; execute zero-UI S-Tier v2 30-email cohort & benchmark distribution to reach N>=50 sample."
+  },
+  {
+   "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
+   "tier": "MAINTENANCE_ONLY",
+   "external_visits_28d": 71,
+   "d1_rows_read_yesterday": 519716,
+   "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; zero feature engineering allowed—IndexNow + D1 cache watch only."
+  },
+  {
+   "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
+   "tier": "MAINTENANCE_ONLY",
+   "external_visits_28d": 353,
+   "d1_rows_read_yesterday": 625483,
+   "rationale": "Owner-alerts 1800s aggregateCache deployed; guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
+  }
+ ]
+}

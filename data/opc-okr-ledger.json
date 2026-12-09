@@ -7,8 +7,9 @@
   "window_days": 30,
   "schedule": {
    "morning_cro_cron": "0 7 * * *",
+   "evening_rainmaker_cron": "0 21 * * *",
    "evening_ic_cron": "0 22 * * *",
-   "stagger_window": "07:00 CRO execution -> 15h daytime sample window -> 22:00 Blue-Team IC audit",
+   "stagger_window": "21:00 Rainmaker (S1-S6 reverse commercial scout & playbook) -> 22:00 Blue-Team IC (forensic audit & directive lock) -> 07:00 Morning CRO (obedience gate & single-mutation execution)",
    "execution_mode": "isolated_git_worktree",
    "primary_repo": "f-tiger/agi-site",
    "linked_repo": "../siteready-ai"
@@ -23,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-09T14:05:24Z",
+ "last_reconciled_at": "2026-12-09T16:03:41Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -186,7 +187,7 @@
  "history": [
   {
    "date": "2026-12-09",
-   "at": "2026-12-09T14:05:24Z",
+   "at": "2026-12-09T16:03:41Z",
    "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 2,
@@ -213,5 +214,15 @@
   "revert_commits": [],
   "mandatory_next_focus": "【72h 代码路灯冻结 + 样本锁生效（含时区与事实纠偏）】明早 07:00/07:30 CST（= 23:00/23:30 UTC，尚未跨至 12-10 UTC 零点）唤醒时，严禁修改双仓任何前端 UI/文案/定价代码！唯一合法单刀流程：1) 先核查 data/fleet-d1-budget.json 的 generated 时间戳：若为 04:17Z 旧快照（早于 09b605a 上线），严禁盲目重改；仅当更新后快照（generated > 2026-12-09T09:00Z）日读占比仍 > 55% 且 dollscout-events 居高不下时，才可特批 P0 把 sites/thedollscout/lib/aggregate-cache.js 默认 TTL 由 300s 提至 1800s 并缓存 paid-laundry-operating.js（纠偏前版误判：pulse.js 早已接入 cachedAggregate，真正消耗源是 300s 短缓存 + x-probe 绕过缓存）；2) 若无新 D1 红灯，唯一单刀锁定「纯数据分发与 ASIN 自愈」：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 抢修 winter-products-de.json 剩余 8 个因 Amazon 503 卡在 Gate 2 的冬季高潜型号（尤以 +19250% 飙升的 Bosch Dry 4000 [B0HNBRS2LM]、Trotec TTK 52/66/127 E、MeacoDry Arete One 20L [B0HTPHTF4V] 为优先，若仍遇 503 严禁硬写伪 ASIN，维持诚实 /s?k= 兜底），并将 DE（69.7% /dp/）/ US（82.8% /dp/）/ SiteReady /benchmarks 核心页批量推送 IndexNow 催熟外部收录；3) 核验 00:15Z UTC 零点后 cmo-revenue-monitor 跨日重置并自动发出 pilot_990_v2_fasttrack 首批 <=15 封创始人邮件，如实对账落盘。",
   "cro_obedience_rule": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only."
+ },
+ "active_rainmaker_playbook": {
+  "schema_version": 23,
+  "playbook_id": "rainmaker-v23-2026-12-09",
+  "generated_at": "2026-12-09T16:03:39Z",
+  "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+  "ui_code_mutation_blocked": true,
+  "closing_surgery_exemption_request": null,
+  "ceo_human_cash_blockers_count": 3,
+  "de_winter_uncaptured_models_count": 8
  }
 }
