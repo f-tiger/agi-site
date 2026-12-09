@@ -11,7 +11,7 @@ export function validateMemberStatus(data,options={}){
  return {site:'agi',ready:data.ready,check:'non-destructive-release-readiness',freshChainProbe:false,watchKeyAuthentication:false,ordersProcessed:false};
 }
 export async function checkMemberReleaseHealth(request=fetch,options={}){
- const response=await request(origin+'/api/member',{method:'GET',headers:{'User-Agent':'FleetAnalyticsProbe/1.0 (agi-member-release-health)'},credentials:'omit',cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(20000)});
+ const response=await request(origin+'/api/member',{method:'GET',credentials:'omit',cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(20000)});
  if(response.status!==200)throw Error('Membership status HTTP '+response.status);
  let data;try{data=await response.json();}catch{throw Error('Membership status is not JSON');}
  return validateMemberStatus(data,options);
