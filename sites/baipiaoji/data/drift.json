@@ -1,10 +1,50 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 105,
-  "fetched_fail": 22,
+  "fetched_ok": 107,
+  "fetched_fail": 20,
   "pending": 14,
   "items": [
+    {
+      "slug": "deepl",
+      "url": "https://www.deepl.com/pricing",
+      "confirmed": "2026-12-09",
+      "first_seen": "2026-12-08",
+      "added": [
+        "2k",
+        "3mb",
+        "5m"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "bailian",
+      "url": "https://aliyun.com",
+      "confirmed": "2026-12-09",
+      "first_seen": "2026-12-08",
+      "added": [
+        "$3",
+        "45秒",
+        "70个"
+      ],
+      "removed": [
+        "30秒",
+        "3美元"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "google-ai-studio",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "confirmed": "2026-12-09",
+      "first_seen": "2026-12-08",
+      "added": [
+        "$5"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-29"
+    },
     {
       "slug": "fireworks",
       "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
@@ -239,19 +279,6 @@
       "checked_then": "2026-08-03"
     },
     {
-      "slug": "deepl",
-      "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-02",
-      "first_seen": "2026-12-01",
-      "added": [
-        "€24.99",
-        "€49.99",
-        "€7.49"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-21"
-    },
-    {
       "slug": "metaso",
       "url": "https://metaso.cn/meta-user-policy",
       "confirmed": "2026-12-02",
@@ -405,31 +432,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "bailian",
-      "url": "https://aliyun.com",
-      "confirmed": "2026-11-28",
-      "first_seen": "2026-11-27",
-      "added": [
-        "15万",
-        "2000万",
-        "200美元",
-        "30秒",
-        "3亿",
-        "3美元",
-        "40亿"
-      ],
-      "removed": [
-        "$150",
-        "$200",
-        "$6/mo",
-        "1m",
-        "30%",
-        "30seconds",
-        "60mins"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "immersive-translate",
@@ -711,39 +713,6 @@
         "37months"
       ],
       "checked_then": "2026-09-21"
-    },
-    {
-      "slug": "google-ai-studio",
-      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
-      "confirmed": "2026-11-04",
-      "first_seen": "2026-11-03",
-      "added": [
-        "$1,000",
-        "$100",
-        "$100,000",
-        "$20,000",
-        "1,500requests",
-        "10minutes",
-        "21requests",
-        "30days",
-        "3days",
-        "94k"
-      ],
-      "removed": [
-        "$50",
-        "1,000美元",
-        "1,500个",
-        "1000万",
-        "100万",
-        "100美元",
-        "10亿",
-        "10分钟",
-        "200万",
-        "21个",
-        "30天",
-        "3天"
-      ],
-      "checked_then": "2026-09-29"
     },
     {
       "slug": "tongyi",

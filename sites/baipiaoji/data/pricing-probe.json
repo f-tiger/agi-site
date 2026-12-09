@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "jsdesign",
-  "krea",
-  "languagetool",
-  "leonardo",
-  "liblib",
-  "lovable",
-  "luma",
-  "motiff"
+  "ms-copilot",
+  "n8n",
+  "napkin",
+  "notebooklm",
+  "notion-ai",
+  "nvidia-nim",
+  "ollama",
+  "perplexity"
  ],
- "cursor": "motiff",
+ "cursor": "perplexity",
  "summary": {
   "ready": 46,
   "empty": 33,
@@ -707,26 +707,26 @@
    "name": "微软 Copilot",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://copilot.microsoft.com/pricing",
      "status": 200,
-     "bytes": 352920,
+     "bytes": 360416,
      "tokens": 0
     },
     {
      "url": "https://copilot.microsoft.com/price",
      "status": 200,
-     "bytes": 352916,
+     "bytes": 360470,
      "tokens": 0
     },
     {
      "url": "https://copilot.microsoft.com/plans",
      "status": 200,
-     "bytes": 353079,
+     "bytes": 360408,
      "tokens": 0
     }
    ],
@@ -2044,7 +2044,7 @@
    "name": "n8n",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2066,14 +2066,14 @@
    "name": "Napkin AI",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.napkin.ai/pricing",
      "status": 200,
-     "bytes": 64380,
+     "bytes": 64387,
      "tokens": 7
     }
    ],
@@ -2088,7 +2088,7 @@
    "name": "NotebookLM（Google）",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2122,21 +2122,21 @@
    "name": "Notion AI",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.notion.so/pricing",
      "status": 200,
-     "bytes": 404142,
+     "bytes": 408120,
      "tokens": 20
     }
    ],
    "best": {
     "url": "https://www.notion.so/pricing",
     "tokens": 20,
-    "excerpt": "ect payment mode: Pay monthly Pay yearly Save up to 20% with yearly Price in USD Essentials for staying organized. Free $0 per seat / month For individuals to organize personal projects and life. Sign up Plus* $10 per seat / month For small teams and professionals to work together. Get started Includes: Limited storage Trial AI capabilities like generating docs, or autofilling databases Trial of Notion AI Capture, organize, and act on responses right inside Notion. Basic forms Publish a Notion page to the web Basic sites Connect multiple Calendars to manage work and time together. Notion Calendar Organize hundreds or thousands of items in one place, like projects or tasks Databases including"
+    "excerpt": "andard credits / month Per seat. Used for work where you pick the model, plus Custom Agents you own. 500 Select credits / month Everything in Business, and: When using Notion AI, our LLM providers utilize zero data retention for Enterprise plan workspaces Zero data retention with LLM providers Access the Notion SCIM API to provision and manage users and groups. User provisioning (SCIM) Unlock extra permission controls to prevent certain people from sharing pages externally, disable guests, and set workspace-level rules. Advanced security &amp; controls Access a detailed log of security and safety-related activity for your workspace account to identify potential security issues, investigate s"
    }
   },
   "nvidia-nim": {
@@ -2144,26 +2144,26 @@
    "name": "NVIDIA NIM",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://build.nvidia.com/pricing",
      "status": 200,
-     "bytes": 42405,
+     "bytes": 42326,
      "tokens": 0
     },
     {
      "url": "https://build.nvidia.com/price",
      "status": 200,
-     "bytes": 42397,
+     "bytes": 42318,
      "tokens": 0
     },
     {
      "url": "https://build.nvidia.com/plans",
      "status": 200,
-     "bytes": 42397,
+     "bytes": 42318,
      "tokens": 0
     }
    ],
@@ -2178,21 +2178,21 @@
    "name": "Ollama",
    "cat": "local",
    "reach": 0,
-   "probed": "2026-11-27",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ollama.com/pricing",
      "status": 200,
-     "bytes": 51417,
-     "tokens": 97
+     "bytes": 52336,
+     "tokens": 103
     }
    ],
    "best": {
     "url": "https://ollama.com/pricing",
-    "tokens": 97,
-    "excerpt": "lus: $300 of usage credits per month Early access to the newest models 10 concurrent requests Get Max Team Early access $500 / mo. For teams scaling with open models Everything in Pro, plus: Unlimited users $1,000 of usage credits per month, shared across the team Centralized billing and administration Priority support Shared projects, skills, and instructions (coming soon) Get Team Enterprise Custom For larger teams with volume usage pricing Everything in Team, plus: Model access controls Limit team access to specific models Set cost budgets for users and API keys Private Slack channel with dedicated support Custom security questionnaires Contact us Model pricing Pay as you go with usage cr"
+    "tokens": 103,
+    "excerpt": "dedicated support Custom security questionnaires Contact us Model pricing Pay as you go with usage credits. Prices are per million tokens. Off-peak pricing apply outside 12:00 and 18:00 UTC on weekdays and all day on weekends. Model Input Cached input Output beam $0.125 $0.015 $0.40 clef $0.24 - - deepseek-v4.1-flash $0.30 $0.006 $1.20 deepseek-v4.1-flash (Off-Peak) $0.15 $0.003 $0.60 deepseek-v4-pro $1.32 $0.044 $3.96 deepseek-v4-pro (Off-Peak) $0.66 $0.022 $1.98 ergo $1.10 $0.033 $3.30 gemma4 $0.14 $0.05 $0.40 glm-5.4 $1.40 $0.26 $4.40 glm-5.3 $1.40 $0.26 $4.40 glm-5.3-flash $0.15 $0.03 $0.50 glm-5.2 $1.40 $0.26 $4.40 gpt-oss:120b $0.15 $0.014 $0.60 gpt-oss:20b $0.07 $0.035 $0.30 hy4 $0.83"
    }
   },
   "opusclip": {
@@ -2222,25 +2222,25 @@
    "name": "Perplexity",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-11-28",
+   "probed": "2026-12-09",
    "env": "runner",
    "state": "blocked",
    "tried": [
     {
      "url": "https://www.perplexity.ai/pricing",
-     "status": 403,
+     "status": 404,
      "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://www.perplexity.ai/price",
-     "status": 403,
+     "status": 404,
      "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://www.perplexity.ai/plans",
-     "status": 403,
+     "status": 404,
      "bytes": 0,
      "tokens": 0
     }

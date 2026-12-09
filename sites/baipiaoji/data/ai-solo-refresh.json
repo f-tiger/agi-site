@@ -1,37 +1,25 @@
 {
-  "lastRun": "2026-12-08T11:15:47.733Z",
+  "lastRun": "2026-12-09T11:58:32.942Z",
   "status": "degraded",
-  "checkedSources": 5,
+  "checkedSources": 6,
   "queue": [
-    {
-      "caseId": "photo-ai",
-      "reason": "source-unreachable",
-      "sourceUrl": "https://levels.io/new-420k-mo-revenue-record-lex-fridman",
-      "lastChecked": "2026-11-26T08:54:12.783Z"
-    },
-    {
-      "caseId": "interior-ai",
-      "reason": "source-unreachable",
-      "sourceUrl": "https://levels.io/new-420k-mo-revenue-record-lex-fridman",
-      "lastChecked": "2026-11-26T08:54:12.783Z"
-    },
     {
       "caseId": "typingmind",
       "reason": "source-unreachable",
       "sourceUrl": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
-      "lastChecked": "2026-11-27T09:03:14.445Z"
+      "lastChecked": "2026-12-09T11:58:32.942Z"
     },
     {
       "caseId": "typingmind",
       "reason": "source-unreachable",
       "sourceUrl": "https://news.tonydinh.com/p/jun-2023-how-i-work-with-employees",
-      "lastChecked": "2026-11-27T09:03:14.445Z"
+      "lastChecked": "2026-12-09T11:58:32.942Z"
     },
     {
       "caseId": "pdf-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
-      "lastChecked": "2026-11-27T09:03:14.445Z"
+      "lastChecked": "2026-12-09T11:58:32.942Z"
     },
     {
       "caseId": "sitegpt",
@@ -380,23 +368,33 @@
     "photo-ai|https://levels.io/new-420k-mo-revenue-record-lex-fridman": {
       "caseId": "photo-ai",
       "sourceUrl": "https://levels.io/new-420k-mo-revenue-record-lex-fridman",
-      "lastAttempt": "2026-11-26T08:54:12.783Z",
-      "status": "unreachable",
-      "http": null,
-      "consecutiveChange": 0
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
+      "status": "baseline",
+      "http": 200,
+      "consecutiveChange": 0,
+      "lastSuccess": "2026-12-09T11:58:32.942Z",
+      "lastHash": "2582647f696e5face9209c64d7149c837ff458d1786c62fd6c4d8738f26f1d6f",
+      "hash": "2582647f696e5face9209c64d7149c837ff458d1786c62fd6c4d8738f26f1d6f",
+      "simhash": "3007af05afbd909d",
+      "words": 267
     },
     "interior-ai|https://levels.io/new-420k-mo-revenue-record-lex-fridman": {
       "caseId": "interior-ai",
       "sourceUrl": "https://levels.io/new-420k-mo-revenue-record-lex-fridman",
-      "lastAttempt": "2026-11-26T08:54:12.783Z",
-      "status": "unreachable",
-      "http": null,
-      "consecutiveChange": 0
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
+      "status": "baseline",
+      "http": 200,
+      "consecutiveChange": 0,
+      "lastSuccess": "2026-12-09T11:58:32.942Z",
+      "lastHash": "2582647f696e5face9209c64d7149c837ff458d1786c62fd6c4d8738f26f1d6f",
+      "hash": "2582647f696e5face9209c64d7149c837ff458d1786c62fd6c4d8738f26f1d6f",
+      "simhash": "3007af05afbd909d",
+      "words": 267
     },
     "typingmind|https://news.tonydinh.com/p/500k-milestone-my-reflections-after": {
       "caseId": "typingmind",
       "sourceUrl": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
-      "lastAttempt": "2026-11-27T09:03:14.445Z",
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -404,7 +402,7 @@
     "typingmind|https://news.tonydinh.com/p/jun-2023-how-i-work-with-employees": {
       "caseId": "typingmind",
       "sourceUrl": "https://news.tonydinh.com/p/jun-2023-how-i-work-with-employees",
-      "lastAttempt": "2026-11-27T09:03:14.445Z",
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -412,10 +410,10 @@
     "headshotpro|https://www.rewardful.com/case-studies/headshotpro": {
       "caseId": "headshotpro",
       "sourceUrl": "https://www.rewardful.com/case-studies/headshotpro",
-      "lastAttempt": "2026-11-27T09:03:14.445Z",
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-27T09:03:14.445Z",
+      "lastSuccess": "2026-12-09T11:58:32.942Z",
       "lastHash": "e4518a43ca185a8ae2aa74a9baaa1f2324568c73fe067990ebbc2c35f3a9a553",
       "hash": "e4518a43ca185a8ae2aa74a9baaa1f2324568c73fe067990ebbc2c35f3a9a553",
       "simhash": "ac082445adcec10d",
@@ -425,7 +423,7 @@
     "pdf-ai|https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW": {
       "caseId": "pdf-ai",
       "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
-      "lastAttempt": "2026-11-27T09:03:14.445Z",
+      "lastAttempt": "2026-12-09T11:58:32.942Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1170,26 +1168,21 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 0,
+  "cursor": 5,
   "errors": [
     {
-      "caseId": "boltai",
-      "sourceUrl": "https://newsletter.danielnguyen.me/p/sep-2024-interview-on-indie-hackers",
+      "caseId": "typingmind",
+      "sourceUrl": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
       "reason": "body-limit"
     },
     {
-      "caseId": "monai",
-      "sourceUrl": "https://www.starterstory.com/Florian",
+      "caseId": "typingmind",
+      "sourceUrl": "https://news.tonydinh.com/p/jun-2023-how-i-work-with-employees",
       "reason": "body-limit"
     },
     {
-      "caseId": "erly",
-      "sourceUrl": "https://www.starterstory.com/stories/this-insanely-simple-app-makes-50k-month",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "luca-running",
-      "sourceUrl": "https://chalsarboleya.substack.com/p/how-ai-hype-pushed-us-to-100k-arr",
+      "caseId": "pdf-ai",
+      "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
       "reason": "body-limit"
     }
   ]
