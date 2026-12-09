@@ -2,12 +2,12 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 2,
-    "p7": 7
+    "n7": 3,
+    "p7": 5
    },
    "btu_calc": {
     "n7": 0,
-    "p7": 6
+    "p7": 4
    },
    "buyer_result": {
     "n7": 0,
@@ -18,16 +18,20 @@
     "p7": 4
    },
    "cold_now": {
-    "n7": 38,
-    "p7": 115
+    "n7": 37,
+    "p7": 101
    },
    "feuchte_now": {
-    "n7": 14,
-    "p7": 69
+    "n7": 15,
+    "p7": 60
+   },
+   "laundry_view": {
+    "n7": 1,
+    "p7": 0
    },
    "page_view": {
-    "n7": 125,
-    "p7": 382
+    "n7": 138,
+    "p7": 344
    },
    "popup_close": {
     "n7": 5,
@@ -35,7 +39,7 @@
    },
    "popup_view": {
     "n7": 13,
-    "p7": 13
+    "p7": 12
    },
    "seal_fit": {
     "n7": 1,
@@ -43,31 +47,19 @@
    },
    "strom_now": {
     "n7": 1,
-    "p7": 42
-   },
-   "watt_calc": {
-    "n7": 0,
-    "p7": 3
+    "p7": 28
    }
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-08",
+ "fetched": "2026-12-09",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 14,
-   "p7": 15
-  },
-  "/en/guide/best-portable-air-conditioner-europe-heatwave.html": {
-   "n7": 2,
-   "p7": 0
-  },
-  "/en/guide/evaporative-cooler-vs-fan.html": {
-   "n7": 2,
-   "p7": 0
+   "n7": 17,
+   "p7": 14
   },
   "/en/guide/portable-ac-not-cooling.html": {
    "n7": 3,
@@ -78,7 +70,7 @@
    "p7": 6
   },
   "/guide/akku-heizluefter.html": {
-   "n7": 3,
+   "n7": 4,
    "p7": 1
   },
   "/guide/beheizter-waeschestaender.html": {
@@ -93,13 +85,17 @@
    "n7": 2,
    "p7": 11
   },
+  "/guide/fensterabdichtung-klimaanlage.html": {
+   "n7": 2,
+   "p7": 0
+  },
   "/guide/heizluefter-schaltet-sich-aus.html": {
    "n7": 2,
    "p7": 0
   },
   "/guide/klimaanlage-wann-kaufen.html": {
    "n7": 10,
-   "p7": 33
+   "p7": 32
   },
   "/guide/lidl-tronic-klimaanlage-test.html": {
    "n7": 2,
@@ -121,6 +117,10 @@
    "n7": 2,
    "p7": 0
   },
+  "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
+   "n7": 3,
+   "p7": 32
+  },
   "/guide/waesche-trocknen-wohnung.html": {
    "n7": 3,
    "p7": 6
@@ -134,12 +134,12 @@
    "p7": 0
   },
   "/kategorie/heizen.html": {
-   "n7": 5,
-   "p7": 0
+   "n7": 4,
+   "p7": 1
   },
   "/kategorie/klimaanlagen.html": {
    "n7": 4,
-   "p7": 0
+   "p7": 1
   },
   "/kategorie/luftqualitaet.html": {
    "n7": 3,
@@ -154,7 +154,7 @@
    "p7": 0
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
-   "n7": 2,
+   "n7": 4,
    "p7": 21
   }
  },

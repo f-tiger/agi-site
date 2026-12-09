@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08T13:40:06.776Z",
+  "as_of": "2026-12-09T15:26:53.416Z",
   "kind": "owned_page_health_not_market_validation",
   "ok": false,
   "site_checks": [
@@ -720,7 +720,7 @@
     }
   ],
   "checkout": {
-    "ready": true,
+    "ready": false,
     "status": "observed",
     "real_payment_verified": null
   },
@@ -1205,6 +1205,10 @@
       "priority": "repair",
       "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
       "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
+    },
+    {
+      "priority": "checkout",
+      "reason": "Verify BPJ live Web3 readiness before promoting paid placements."
     },
     {
       "priority": "evidence",
