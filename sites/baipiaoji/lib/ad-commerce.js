@@ -96,12 +96,15 @@ export async function fulfillCreem(db,obj,eventID,eventType,now=seconds()) {
  const livemode=obj?.mode==='prod'||obj?.mode==='live'?1:0;
  const sessionID=String(obj?.id||'');
  const txID='creem:'+String(order.transaction||order.id||sessionID);
+ const discount=Number(order.discount_amount??0);
  const subtotal=Number(order.sub_total??order.amount??row.price_cents);
  const tax=Number(order.tax_amount??0);
  const total=Number(order.amount_paid??order.amount_due??(subtotal+tax));
  const currency=String(order.currency||row.currency).toLowerCase();
+ const exclusiveOK=subtotal===row.price_cents&&total===subtotal+tax;
+ const inclusiveOK=subtotal+tax===row.price_cents&&total===row.price_cents;
  if(!/^ch_/.test(sessionID)||livemode!==row.livemode||(row.session&&row.session!==sessionID)||
-    subtotal!==row.price_cents||currency!==row.currency||!Number.isSafeInteger(tax)||tax<0)
+    discount!==0||(!exclusiveOK&&!inclusiveOK)||currency!==row.currency||!Number.isSafeInteger(tax)||tax<0)
   return {ok:false,code:'payment_mismatch'};
  const active=['creating','pending'].includes(row.state);
  if(!active)return {ok:true,code:'already',...publicStatus(row,now)};

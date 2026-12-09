@@ -28,8 +28,9 @@ export function buildCreemProductPayload({
     price: priceCents,
     currency,
     billing_type: 'onetime',
-    tax_mode: 'exclusive',
+    tax_mode: 'inclusive',
     tax_category: 'digital-goods-service',
+    abandoned_cart_recovery_enabled: true,
     default_success_url: successUrl,
     metadata: {
       site: 'baipiaoji.com',
