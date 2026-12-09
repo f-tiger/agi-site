@@ -216,4 +216,9 @@ for (const f of files) {
   for (const m of s.matchAll(/INSERT INTO hits[\s\S]{0,400}?\.run\(/g)) ok(!/'bot'/.test(m[0]), `${path.relative(root, f)} 仍往 hits 写 ev='bot'`);
 }
 
+const vendorStatsSrc = fs.readFileSync(path.join(root, 'functions/api/vendor-stats.js'), 'utf8');
+const srMcpSrc = fs.readFileSync(path.join(root, 'functions/api/sr-mcp-telemetry.js'), 'utf8');
+ok(vendorStatsSrc.includes('edgeJsonCache') && vendorStatsSrc.includes('1800'), 'vendor-stats.js 必须保持 1800s Cache API 读预算守卫');
+ok(srMcpSrc.includes('edgeJsonCache') && srMcpSrc.includes('tablesEnsured'), 'sr-mcp-telemetry.js 必须保持 1800s Cache API 与 Isolate 级建表锁');
+
 console.log(`✅ test-hits-schema: ${n} checks — migration conserves crawler counts, /api/reach reads through the partial indexes (never idx_hits_d) and returns identical numbers, crawlers go to bot_daily only`);

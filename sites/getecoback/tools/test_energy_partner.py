@@ -60,6 +60,7 @@ class EnergyPartnerTest(unittest.TestCase):
             self.assertIn('href="https://www.tarifcheck.de/strom/"', block)
             self.assertIn('rel="sponsored noopener"', block)
             self.assertIn("strom_partner_click", block)
+            self.assertIn("EnWG § 20a", block)
             # Still zero external <script src=...> requests before click
             self.assertNotRegex(block, r"<script[^>]+src=", re.I)
         finally:
