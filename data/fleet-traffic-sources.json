@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T04:07:13Z",
+ "generated": "2026-12-09T04:18:05Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
@@ -9,13 +9,13 @@
   "ai": 29,
   "fleet": 68,
   "social": 7,
-  "self": 16528,
-  "direct": 64752,
+  "self": 16529,
+  "direct": 64781,
   "other": 140,
   "unattributed": 5
  },
- "fleet_human_pv": 82723,
- "fleet_observations": 82723,
+ "fleet_human_pv": 82753,
+ "fleet_observations": 82753,
  "measurement": {
   "unit": "endpoint_observations",
   "verified_people": false,
@@ -29,14 +29,14 @@
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 68810,
+   "human_pv": 68837,
    "by_source": {
     "search": 251,
     "ai": 8,
     "fleet": 33,
     "social": 0,
-    "self": 12115,
-    "direct": 56309,
+    "self": 12116,
+    "direct": 56335,
     "other": 94
    },
    "by_search": {
@@ -83,7 +83,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 68810,
+   "observations": 68837,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -242,14 +242,14 @@
   },
   {
    "site": "gridlings",
-   "human_pv": 3196,
+   "human_pv": 3197,
    "by_source": {
     "search": 41,
     "ai": 1,
     "fleet": 7,
     "social": 0,
     "self": 2177,
-    "direct": 968,
+    "direct": 969,
     "other": 2
    },
    "by_search": {
@@ -269,7 +269,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3196,
+   "observations": 3197,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -311,14 +311,14 @@
   },
   {
    "site": "gamesledger",
-   "human_pv": 932,
+   "human_pv": 934,
    "by_source": {
     "search": 46,
     "ai": 1,
     "fleet": 5,
     "social": 0,
     "self": 379,
-    "direct": 500,
+    "direct": 502,
     "other": 1
    },
    "by_search": {
@@ -337,7 +337,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 932,
+   "observations": 934,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
