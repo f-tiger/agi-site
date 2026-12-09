@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08",
- "radar_fetched": "2026-12-08",
+ "generated": "2026-12-09",
+ "radar_fetched": "2026-12-09",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,11 +13,11 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 6,
+  "candidates": 7,
   "demand_confirmed": 0,
   "recurring": 0,
-  "scout": 6,
-  "supplied": 1
+  "scout": 7,
+  "supplied": 0
  },
  "opportunities": [
   {
@@ -30,7 +30,22 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 3.43,
+   "score": 3.73,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "how would you verify a developer s skills in the age of ai",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-09"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.42,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -66,6 +81,21 @@
    "fleet_pages": []
   },
   {
+   "theme": "is there a model that can validate pptx edits",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-07"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.04,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
    "theme": "lightweight alternatives to tailwind css for static sites",
    "site": "",
    "kind": "request-board",
@@ -75,7 +105,7 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.02,
+   "score": 2.04,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -93,31 +123,6 @@
    "score": 2.02,
    "demand": [],
    "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "is there a model that can validate pptx edits",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-12-07"
-   ],
-   "state": "scout",
-   "supplied": true,
-   "score": 1.04,
-   "demand": [],
-   "supply": [
-    {
-     "title": "Show HN: Wsr – an agent edits model weights, and a judge decides if it ships",
-     "url": "https://github.com/ayushh0110/Weight-Space-Repair",
-     "src": "hn_show",
-     "shared": [
-      "edits",
-      "model"
-     ]
-    }
-   ],
    "fleet_pages": []
   }
  ]
