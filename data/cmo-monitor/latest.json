@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:06:26.440Z",
+  "generatedAt": "2026-12-09T20:45:24.587Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,20 +20,20 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 676,
+      "totalReal": 691,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 90,
+      "submitPostViews": 155,
       "statusLookupViews": 0,
-      "vendorCardViews": 90,
+      "vendorCardViews": 155,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 12,
-      "adPageViews": 10,
+      "vendorWaitDismissals": 14,
+      "adPageViews": 15,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -43,22 +43,23 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 416,
-      "handshakeAndListCalls": 381,
-      "actualAuditToolCalls": 5,
-      "unsupportedMethodCalls": 30,
-      "ciProbeCallsExcluded": 1063,
+      "externalUnverifiedCalls": 681,
+      "handshakeAndListCalls": 615,
+      "actualAuditToolCalls": 12,
+      "unsupportedMethodCalls": 54,
+      "ciProbeCallsExcluded": 1410,
       "byTool": {
-        "tools/list": 212,
-        "initialize": 169,
-        "unsupported_method": 30,
-        "get_fix_pack_options": 2,
-        "audit_site_readiness": 3
+        "tools/list": 336,
+        "initialize": 279,
+        "unsupported_method": 54,
+        "get_fix_pack_options": 5,
+        "audit_site_readiness": 6,
+        "preview_llms_txt": 1
       },
       "byClientSignal": {
-        "unknown": 404,
-        "user_agent:python_runtime": 4,
-        "user_agent:node_runtime": 6,
+        "unknown": 650,
+        "user_agent:node_runtime": 21,
+        "user_agent:python_runtime": 8,
         "user_agent:browser_runtime": 2
       }
     },
@@ -80,7 +81,9 @@
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [],
+    "actionsTaken": [
+      "auto_healed_bpj_web3_watch_heartbeat"
+    ],
     "alerts": []
   },
   "indexNow": {
@@ -96,8 +99,10 @@
     "sentTodayUtc": 15,
     "campaignSent": 0,
     "alreadySentTotal": 75,
-    "remainingSTier": 182
+    "remainingSTier": 187
   },
-  "actionsExecuted": [],
+  "actionsExecuted": [
+    "auto_healed_bpj_web3_watch_heartbeat"
+  ],
   "cmoDiagnosis": "CHECKOUT DROPOFF DETECTED (2 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing."
 }

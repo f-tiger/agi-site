@@ -1,8 +1,8 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-09T04:06:26.440Z`
+- **Last 6h Check (UTC)**: `2026-12-09T20:45:24.587Z`
 - **CMO Diagnosis**: **CHECKOUT DROPOFF DETECTED (2 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.**
-- **Automated Actions Executed**: `none_needed`
+- **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -18,19 +18,19 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 676 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 90 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 691 | Organic Feishu/Tencent-doc founder inflow |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 155 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
 | Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
 | Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
 | Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
 | SiteReady Direct Web Scans (Total / Email S-30) | **1** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
-| SiteReady Remote MCP Total External Calls | **416** (CI excluded: 1063) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 381 | Registry indexers, crawler handshakes & session startups |
-| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **5** | Real audit / llms.txt / Fix-Pack tool invocations |
-| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 404, `user_agent:node_runtime`: 6, `user_agent:python_runtime`: 4, `user_agent:browser_runtime`: 2 | Self-declared `client_info:*` & `user_agent:*` heuristics |
-| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **75** / V2 Sent: **0** / Remaining: **182** (Mode: `daily_cap_15_reached`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
+| SiteReady Remote MCP Total External Calls | **681** (CI excluded: 1410) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 615 | Registry indexers, crawler handshakes & session startups |
+| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **12** | Real audit / llms.txt / Fix-Pack tool invocations |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 650, `user_agent:node_runtime`: 21, `user_agent:python_runtime`: 8, `user_agent:browser_runtime`: 2 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **75** / V2 Sent: **0** / Remaining: **187** (Mode: `daily_cap_15_reached`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
