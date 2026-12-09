@@ -181,7 +181,7 @@ test('aggregate cache avoids duplicate reads, bypasses probes and never caches f
  const saved=new Map();const cache={match:async r=>saved.get(r.url)?.clone(),put:async(r,s)=>{saved.set(r.url,s.clone());}};let calls=0;
  const compute=async()=>{calls++;return new Response('{"ok":true}',{headers:{'content-type':'application/json'}});};
  const ctx={request:new Request('https://thedollscout.com/api/document-stats?ignored=1')};
- assert.equal((await cachedAggregate(ctx,compute,cache)).headers.get('cache-control'),'public, max-age=300');
+ assert.equal((await cachedAggregate(ctx,compute,cache)).headers.get('cache-control'),'public, max-age=1800');
  assert.equal((await cachedAggregate({...ctx,request:new Request('https://thedollscout.com/api/document-stats')},compute,cache)).headers.get('x-tds-aggregate-cache'),'hit');assert.equal(calls,1);
  const pulseCtx={request:new Request('https://thedollscout.com/api/pulse')};
  const pulseRes=await cachedAggregate(pulseCtx,async()=>new Response('{"ok":true}',{headers:{'content-type':'application/json','cache-control':'public, max-age=3600'}}),cache);

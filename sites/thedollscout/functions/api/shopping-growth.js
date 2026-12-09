@@ -110,5 +110,5 @@ export async function onRequestGet(ctx) {
       return json({ok: false, error: error.shoppingIndexCode === 'date_index_plan_rejected' ? 'date_index_plan_rejected' : 'query_failed',
         reason: databaseFailure(error), counts: null}, 503);
     }
-  });
+  }, undefined, {ttl: CACHE_SECONDS});
 }

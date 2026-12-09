@@ -32,6 +32,14 @@
    "via": "antigravity-automation",
    "blocks": "OPC-Day1,P0-agiscorecard-owner-alerts-cache",
    "note": "P0一刀：为 agiscorecard /api/owner-alerts (1800s) 与 /api/experiment (300s) 加装 aggregateCache 并命中 pageviews_human 覆盖索引；归档 docs/opc-daily-automation.md 并登记 14 天验证线 agi-owner-alerts-d1-cache-1223"
+  },
+  {
+   "at": "2026-12-09T23:07:09Z",
+   "repo_ok": true,
+   "pushed": true,
+   "via": "antigravity-automation",
+   "blocks": "OPC-Day1-Evening,Gate0-P0-tds-d1-aggregate-cache",
+   "note": "遵蓝军 ic-2026-12-09-2200-v12 Gate0 P0 急救：因 22:58Z d1-budget 仍 74.0% 红灯且 dollscout-events 居高不下（391k/416q），零前端 UI 改动将 thedollscout aggregate-cache 默认 TTL 300s→1800s（并加并发去重，shopping/collector 分别保 300s/600s 满足 15m 报表契约），为 paid-laundry-operating 接入 1800s 私有缓存，登记 14 天验证线 tds-aggregate-cache-d1-1223"
   }
  ]
 }

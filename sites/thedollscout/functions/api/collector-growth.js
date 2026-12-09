@@ -104,7 +104,7 @@ export async function onRequestGet(ctx) {
       const read=(sql,params=[])=>ctx.env.HITS.prepare(sql).bind(...params).all();
       const query=await collectorQueryWithPlan(read,bounds);
       if (!query) return json({ok:false,error:'missing_date_index',reason:'schema',counts:null},503);
-      const base = {ok:true,...window,generated:new Date().toISOString(),cache_seconds:300,
+      const base = {ok:true,...window,generated:new Date().toISOString(),cache_seconds:600,
         unit:'anonymous_events_not_users',
         notes:'Event-kit preparation, card creation, successful copy, recipient opening, own-card start and print request are separate anonymous actions, not organizer adoption, attendance, matches, verified sharing, unique participants or repeat users. Wish response/fulfilled events are user-reported local status changes, not verified responses, matches, sales or unique requests. Card export is not proof of publication. Browser actions are deduplicated per event per page load. Export records a generated download action, not a verified saved file or share. MCP counts validated successful tools/call responses; no_result is separate. No user, session, citation, attribution or revenue measurement. QA and declared privacy opt-outs are excluded; open requests and user agents can be spoofed. Historical periods and the partial release day are excluded. Zero means no stored eligible events in a successfully queried measured window; silent write failures and unreported outages cannot be reconstructed.'};
       if (!window.coveredDays) return json({...base,counts:null,browser:[],mcp:[],query_rows_read:0});
@@ -112,5 +112,5 @@ export async function onRequestGet(ctx) {
       if (rows.length > 10000) return json({ok:false,error:'aggregate_capacity',counts:null},503);
       return json({...base,...aggregateCollector(rows),query_rows_read:result.meta?.rows_read??null});
     } catch (error) { return json({ok:false,error:error.collectorIndexCode==='date_index_plan_rejected'?'date_index_plan_rejected':'query_failed',reason:databaseFailure(error),counts:null},503); }
-  });
+  },undefined,{ttl:600});
 }

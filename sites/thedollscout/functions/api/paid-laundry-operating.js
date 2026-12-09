@@ -1,6 +1,7 @@
 import {digest} from '../../../baipiaoji/lib/ad-commerce.js';
 import {memberReady} from '../../../baipiaoji/lib/membership.js';
 import {siteEnv} from '../../../../tools/member-studio/server.mjs';
+import {cachedAggregate} from '../../lib/aggregate-cache.js';
 import {firstFullUTCDate} from '../../lib/collector-measurement.js';
 import {PAID_REVIEW_ACTIONS, PAID_REVIEW_PATHS} from '../../collector-assets/tds-suite/regional-measurement.mjs';
 import {collectorQueryWithPlan, resultRows} from './collector-growth.js';
@@ -8,6 +9,8 @@ import {collectorQueryWithPlan, resultRows} from './collector-growth.js';
 const PRODUCT = 'tds-uk-laundry-review';
 const RELEASE_DAY = '2026-11-25';
 const FIRST_FULL_DAY = firstFullUTCDate(RELEASE_DAY);
+export const PAID_LAUNDRY_CACHE_VERSION = 'v1';
+export const PAID_LAUNDRY_CACHE_TTL = 1800;
 const ENGAGEMENT_METRICS = Object.freeze({
   '': 'tool_pageviews',
   tds_regional_result: 'tool_result_events',
@@ -87,7 +90,8 @@ export async function paidLaundryReport(db, checkoutReady, now = new Date()) {
 }
 
 const json = (data,status = 200) => Response.json(data,{status,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
-export async function onRequestGet({request,env}) {
+export async function onRequestGet(ctx) {
+  const {request,env} = ctx;
   if (new URL(request.url).origin !== 'https://thedollscout.com') return json({ok:false,code:'wrong_site'},403);
   const secret = String(env.MEMBER_WATCH_SECRET || '');
   if (!env.HITS || secret.length < 32) return json({ok:false,code:'not_configured'},503);
@@ -95,6 +99,29 @@ export async function onRequestGet({request,env}) {
   if (!auth.startsWith('Bearer ') || auth.length > 519 || await digest(auth.slice(7)) !== await digest(secret)) {
     return json({ok:false,code:'unauthorized'},401);
   }
-  const ready = await memberReady(siteEnv('tds',env)).catch(() => null);
-  return json(await paidLaundryReport(env.HITS,ready));
+  return cachedAggregate(
+    ctx,
+    async () => {
+      const ready = await memberReady(siteEnv('tds',env)).catch(() => null);
+      return json(await paidLaundryReport(env.HITS,ready));
+    },
+    globalThis.caches?.default,
+    {
+      ttl: PAID_LAUNDRY_CACHE_TTL,
+      cachePath: `/__tds-cache/paid-laundry-operating/${PAID_LAUNDRY_CACHE_VERSION}`,
+      privateResponse: true,
+      shouldCache: async (res) => {
+        try {
+          const body = await res.json();
+          if (body?.ok !== true) return false;
+          if (body.measured_window && (body.engagement_coverage !== 'complete_utc_days' || body.order_coverage !== 'complete_utc_days')) {
+            return false;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      },
+    }
+  );
 }

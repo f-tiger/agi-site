@@ -2822,6 +2822,18 @@
    "source": "sites/baipiaoji/lib/ad-commerce.js:96-107",
    "status": "open",
    "t0_2026-12-09": "verifiedPaidOrders=0 (verifiedNetUsd=$0.00, zeroDollarTestOrPromoOrders=1), siteReadyWeb7d.externalCheckoutStartsOk=2 (starter:1, pro:1), bpjCardDraftsCreated=0"
+  },
+  {
+   "id": "tds-aggregate-cache-d1-1223",
+   "site": "thedollscout",
+   "due": "2026-12-23",
+   "metric": "data/fleet-d1-budget.json 中 dollscout-events 的每日 rows_read（基线 2026-12-08: 519,716 行/日；2026-12-09 22:58Z: 391,307 行/日），以及全账号稳态每日 rows_read 占比（基线 74.0%）",
+   "threshold": "dollscout-events 稳态每日 rows_read ≤ 220,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）",
+   "win": "thedollscout 默认聚合缓存由 300s 提至 1800s + paid-laundry-operating 1800s 私有缓存 + collector-growth 600s 缓存生效，D1 免费档读预算回落至 <=50% 安全线",
+   "lose": "若 dollscout-events 仍 > 220,000 行/日，继续按 d1AnalyticsAdaptiveGroups 排查 hits(d, ev) 部分索引或 /api/pulse 四联查询拆分",
+   "source": "sites/thedollscout/lib/aggregate-cache.js:1-60; sites/thedollscout/functions/api/paid-laundry-operating.js:88-120",
+   "status": "open",
+   "t0_2026-12-09": "2026-12-08 dollscout-events rows_read=519,716 (486 queries); 2026-12-09 22:58Z rows_read=391,307 (416 queries), account pace 74.0% (error)"
   }
  ]
 }

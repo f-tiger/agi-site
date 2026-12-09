@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-09T16:03:41Z",
+ "last_reconciled_at": "2026-12-09T23:07:16Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -66,8 +66,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 5,
-     "handshakeAndListCalls7d": 381
+     "actualAuditToolCalls7d": 12,
+     "handshakeAndListCalls7d": 615
     },
     "status": "checkout_dropoff_alert"
    }
@@ -174,7 +174,7 @@
     "live_verify_fail": 0,
     "live_verify_80_80_ok": true,
     "d1_yesterday_pct": 71.0,
-    "d1_today_pace_pct": 124.4,
+    "d1_today_pace_pct": 74.0,
     "d1_verdict": "error",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
@@ -187,7 +187,7 @@
  "history": [
   {
    "date": "2026-12-09",
-   "at": "2026-12-09T16:03:41Z",
+   "at": "2026-12-09T23:07:16Z",
    "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 2,
@@ -202,7 +202,7 @@
    "g4_verify_pass": 80,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 71.0,
-   "g4_d1_today_pace_pct": 124.4,
+   "g4_d1_today_pace_pct": 74.0,
    "g4_gates_ok": true
   }
  ],

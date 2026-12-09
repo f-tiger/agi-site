@@ -54,8 +54,8 @@ export async function onRequestGet(ctx) {
    // One grouped query replaces six repeated scans. An overflow fails instead of undercounting.
    const result=await ctx.env.HITS.prepare(DOCUMENT_QUERY).all();const rows=result.results||[];
    if(rows.length>10000)return json({ok:false,error:'aggregate_capacity'},503);
-   return json({ok:true,since:START,days:28,generated:new Date().toISOString(),cache_seconds:300,
-    unit:'Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 5 minutes.',
+   return json({ok:true,since:START,days:28,generated:new Date().toISOString(),cache_seconds:1800,
+    unit:'Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.',
     ...aggregateDocuments(rows),query_rows_read:result.meta?.rows_read??null});
   }catch(error){return json({ok:false,error:'query_failed',reason:databaseFailure(error)},500);}
  });
