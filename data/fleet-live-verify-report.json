@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:20:39.662968+00:00",
+  "generatedAt": "2026-12-09T04:11:55.287736+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=75789"
+          "detail": "HTTP 200 len=78079"
         },
         {
           "status": "PASS",
@@ -177,34 +177,34 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 40,
-        "search_links": 55,
-        "total_amazon_links": 95,
-        "dp_coverage_pct": 42.11,
-        "unique_asins": 38,
+        "dp_links": 83,
+        "search_links": 36,
+        "total_amazon_links": 119,
+        "dp_coverage_pct": 69.75,
+        "unique_asins": 43,
         "per_page": {
           "/": {
-            "dp": 0,
-            "sk": 1
+            "dp": 7,
+            "sk": 0
           },
           "/produkte.html": {
             "dp": 29,
             "sk": 22
           },
           "/go.html": {
-            "dp": 0,
+            "dp": 6,
             "sk": 0
           },
           "/guide/luftentfeuchter-keller.html": {
-            "dp": 6,
+            "dp": 9,
             "sk": 5
           },
           "/guide/infrarotheizung-ratgeber.html": {
-            "dp": 1,
-            "sk": 13
+            "dp": 13,
+            "sk": 4
           },
           "/guide/thermovorhang-ratgeber.html": {
-            "dp": 0,
+            "dp": 3,
             "sk": 1
           },
           "/guide/klimaanlage-wann-kaufen.html": {
@@ -212,8 +212,8 @@
             "sk": 1
           },
           "/guide/midea-portasplit-ausverkauft-alternativen.html": {
-            "dp": 1,
-            "sk": 12
+            "dp": 13,
+            "sk": 3
           }
         }
       },
@@ -265,8 +265,8 @@
         },
         {
           "status": "PASS",
-          "name": "eco_has_verified_dp_links",
-          "detail": "dp=40, search=55, dp_ratio=42.1%, unique_asins=38"
+          "name": "eco_dp_coverage_ge_60pct",
+          "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%), unique_asins=43"
         },
         {
           "status": "PASS",
@@ -535,17 +535,17 @@
         "starter": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_4OB"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_6zT"
         },
         "pro": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_6h5"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_4GH"
         },
         "agency": {
           "status": 200,
           "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_5f2"
+          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_7e6"
         }
       },
       "checks": [
@@ -557,17 +557,17 @@
         {
           "status": "PASS",
           "name": "creem_live_checkout:starter",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_4OBq38ZkARP"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_6zTgNxExxyI"
         },
         {
           "status": "PASS",
           "name": "creem_live_checkout:pro",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_6h5b2WSY94f"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_4GHfYwAYKqD"
         },
         {
           "status": "PASS",
           "name": "creem_live_checkout:agency",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_5f2Hje3PDzf"
+          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_7e6P5TbTLoC"
         }
       ]
     },
@@ -582,27 +582,27 @@
         {
           "status": "PASS",
           "name": "agentready_301:/",
-          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/"
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/?utm_source=agentready&utm_medium=301_consolidation"
         },
         {
           "status": "PASS",
           "name": "agentready_301:/pricing",
-          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/pricing"
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/?utm_source=agentready&utm_medium=301_consolidation"
         },
         {
           "status": "PASS",
           "name": "agentready_301_url_passthrough",
-          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com"
+          "detail": "HTTP 301 -> https://siteready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com&utm_source=agentready&utm_medium=301_consolidation"
         },
         {
           "status": "PASS",
           "name": "agentready_stats_cached_zero_kv",
-          "detail": "HTTP 200 Cache-Control='public, max-age=3600, s-maxage=86400'"
+          "detail": "HTTP 200 Cache-Control='public, max-age=3600'"
         },
         {
           "status": "PASS",
           "name": "agentready_verify_410_zero_kv_write",
-          "detail": "HTTP 410 body={\"ok\":false,\"code\":\"consolidated\",\"canonical\":\"https://siteready.agiscorecard.com/\",\"message\":\"AgentReady has consolidat"
+          "detail": "HTTP 410 body={\"ok\":false,\"deprecated\":true,\"movedTo\":\"https://siteready.agiscorecard.com\",\"message\":\"AgentReady has upgraded and cons"
         }
       ]
     }
