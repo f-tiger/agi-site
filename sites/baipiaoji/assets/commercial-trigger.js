@@ -1,14 +1,21 @@
 /* Optional vendor decision support and opt-in local handoff. */
 (()=>{
  const zh=document.documentElement.lang.startsWith('zh'),say=(cn,en)=>zh?cn:en;
- const params=new URLSearchParams(location.search),qa=['__ci','__probe','qa','ci'].some(k=>params.has(k));
+ const params=new URLSearchParams(location.search),qa=['__ci','__probe','qa','ci','__qa'].some(k=>params.has(k));
  if(qa)for(const a of document.querySelectorAll('a[data-commercial-action]')){const u=new URL(a.href,location.href);if(u.origin===location.origin){u.searchParams.set('__ci','1');a.href=u.href;}}
  const seen=new Set();
  function track(action){if(qa||seen.has(action)||typeof window.bpjEv!=='function')return;seen.add(action);window.bpjEv('biz','/biz/trigger/'+action);}
+ if(!qa&&params.get('utm_medium')==='email_s30'&&typeof window.bpjEv==='function'){
+  window.bpjEv('biz','/biz/email_s30/click');
+ }
  function observe(el,action){if(!el)return;if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5)){track(action);io.disconnect();}},{threshold:.5});io.observe(el);}
  const vendor=document.getElementById('vendorSponsor');
  document.addEventListener('bpj:submission-accepted',()=>{if(!vendor)return;vendor.hidden=false;observe(vendor,'vendor-view');},{once:true});
  const decision=document.getElementById('adDecision');observe(decision,'ad-view');
+ const fastNotice=document.getElementById('adFastTrackNotice');
+ if(fastNotice&&(params.get('fasttrack')==='1'||['submit','status_lookup','email_s30'].includes(params.get('source')))){
+  fastNotice.hidden=false;
+ }
  const adForm=document.getElementById('adForm'),inquiry=decision?.querySelector('[data-commercial-action="ad-inquiry"]');
  const sponsorKey='bpj-sponsor-handoff';
  let sponsorTool;
@@ -22,7 +29,8 @@
   };
   if(category.dataset.explicitSelection==='true')updateInquiry(category.value);
   category.addEventListener('change',()=>updateInquiry(category.value));
-  if(params.get('source')==='submit')try{
+  const src=params.get('source')||'';
+  if(['submit','status_lookup','status_listed'].includes(src))try{
    const raw=sessionStorage.getItem(sponsorKey);
    sessionStorage.removeItem(sponsorKey);
    const tool=JSON.parse(raw),name=adForm.elements.namedItem('name'),url=adForm.elements.namedItem('url');
@@ -31,6 +39,17 @@
     name.value=sponsorTool.name;url.value=sponsorTool.url;
    }
   }catch{}
+  else if(src==='email_s30'){
+   const name=adForm.elements.namedItem('name'),url=adForm.elements.namedItem('url');
+   const dom=(params.get('domain')||'').trim().toLowerCase().replace(/^www\./,'');
+   const nm=(params.get('name')||'').trim().slice(0,60);
+   if(dom&&/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(dom)&&!/\.(?:localhost|local|internal|test|invalid|example)$/.test(dom)&&!url.value){
+    url.value='https://'+dom;
+   }
+   if(nm&&!/[@<>]/.test(nm)&&!name.value){
+    name.value=nm;
+   }
+  }
  }
  document.addEventListener('click',e=>{
   const el=e.target.closest?.('[data-commercial-action]');if(!el)return;
@@ -42,7 +61,7 @@
      &&adForm.elements.namedItem('url').value===sponsorTool.url)try{sessionStorage.setItem(sponsorKey,JSON.stringify(sponsorTool));}catch{}
    return;
   }
-  if(action==='vendor-wait'){vendor.hidden=true;return;}
+  if(action==='vendor-wait'){if(vendor)vendor.hidden=true;return;}
   if(action.startsWith('ad-')){for(const b of decision.querySelectorAll('button[data-commercial-action]')){b.disabled=true;b.setAttribute('aria-pressed',String(b===el));}const msg=document.getElementById('adReasonStatus');if(msg)msg.textContent=say('已选择；你可以不创建订单。此反馈不订阅邮件，也不改变免费投稿。','Selected. You can leave without creating an order. This feedback does not subscribe you to emails or affect a free submission.');}
  });
  const availability=document.querySelector('[data-commercial-availability]');

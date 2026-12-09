@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 /**
- * Phase 1 Data-Gated S-Tier Founder Queue Status Receipt Pilot (`pilot_990_s30`).
+ * Phase 2 Data-Gated S-Tier Founder Fast-Track & Preflight Pilot (`pilot_990_v2_fasttrack`).
  *
- * Anti-spam & privacy invariants:
+ * Anti-spam, circuit-breaker & privacy invariants:
  * 1. Strict 1-to-1 S-Tier filter: `email_domain == url_host`, `count(email) == 1`,
- *    `count(host) == 1` — 100% excludes all 25 bulk/empty Blacklist accounts (199 rows).
- * 2. Excludes unsubscribed addresses (`subs.status IN ('unsubscribed','unsub','blocked')`)
- *    and non-AI / fan / clone domains.
- * 3. Idempotent via D1 `pilot_outreach_log` storing only `SHA-256(lower(trim(email)))`
- *    (never logs or prints raw email addresses).
- * 4. Supports either Resend Free API (`RESEND_API_KEY`, $0/mo 100/day) or Cloudflare
- *    Email Sending REST API (`CLOUDFLARE_API_TOKEN` when `recipient_mode != 'verified_only'`).
+ *    `count(host) == 1` — 100% excludes all bulk/empty Blacklist accounts.
+ * 2. Cross-campaign permanent dedupe: reads ALL `email_sha256` rows from `pilot_outreach_log`
+ *    regardless of `campaign`, so previously contacted founders never receive a second email.
+ * 3. Throttle & hard zero-conversion circuit breaker: <= 5 emails / 6h cycle, <= 15 / UTC day;
+ *    auto-halts at 30 sent in `pilot_990_v2_fasttrack` if D1 `email_s30` conversions == 0.
+ * 4. Runs a 2.5s lightweight preflight on `https://<host>` before sending (never invents findings).
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
-export const CAMPAIGN_ID = 'pilot_990_s30';
+export const CAMPAIGN_ID = 'pilot_990_v2_fasttrack';
+export const MAX_BATCH_PER_CYCLE = 5;
+export const DAILY_OUTREACH_CAP = 15;
+export const ZERO_CONVERSION_BREAKER_THRESHOLD = 30;
+
 const NON_AI_BLOCK_RE = /gta6|birthdaywebsite|haiperai\.org|casino|porn|betting|loan|example\.|invalid/i;
 
 export function sha256Hex(value) {
@@ -32,7 +35,115 @@ export function cleanHost(rawUrl) {
   }
 }
 
-export function selectStrictSTierCandidates(rows, { unsubscribed = new Set(), alreadySentHashes = new Set(), limit = 30 } = {}) {
+export function isSafePublicHost(host) {
+  const h = String(host || '').trim().toLowerCase().replace(/\.$/, '');
+  if (!h || !h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':')) return false;
+  if (h === 'localhost' || h === 'baipiaoji.com' || h.endsWith('.baipiaoji.com')) return false;
+  if (/\.(localhost|local|internal|test|invalid|example)$/.test(h)) return false;
+  return true;
+}
+
+export function inspectLightweightHomepageHtml(rawHtml) {
+  const html = String(rawHtml || '').slice(0, 65536);
+  const gaps = [];
+  if (!/<html\b[^>]*\blang\s*=\s*["']?[a-z]{2}/i.test(html)) {
+    gaps.push('missing_html_lang');
+  }
+  if (!/<meta\b[^>]*\bname\s*=\s*["']description["']/i.test(html)) {
+    gaps.push('missing_meta_description');
+  }
+  if (!/<main\b/i.test(html) && !/\brole\s*=\s*["']main["']/i.test(html)) {
+    gaps.push('missing_main_landmark');
+  }
+  let missingImgAlt = 0;
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt\s*=/i.test(m[0])) missingImgAlt += 1;
+  }
+  if (missingImgAlt > 0) {
+    gaps.push('missing_img_alt');
+  }
+  if (!/application\/ld\+json/i.test(html)) {
+    gaps.push('missing_json_ld');
+  }
+  return { metaA11yGaps: gaps.length, gapKeys: gaps };
+}
+
+/**
+ * Lightweight 2.5s timeout preflight against `https://<host>/llms.txt` and `https://<host>/`.
+ * Never fabricates numbers: if unreachable or timed out, `reachable: false` is returned.
+ */
+export async function probeFounderSiteLightweight(host, fetchImpl = fetch) {
+  if (!isSafePublicHost(host)) {
+    return { reachable: false, missingLlmsTxt: null, metaA11yGaps: 0, totalFindings: 0, gapKeys: [] };
+  }
+  const origin = `https://${host}`;
+  try {
+    const [llmsRes, homeRes] = await Promise.all([
+      fetchImpl(`${origin}/llms.txt`, {
+        method: 'GET',
+        redirect: 'manual',
+        headers: {
+          Accept: 'text/markdown, text/plain;q=0.9, */*;q=0.1',
+          'User-Agent': 'BaiPiaoJi-Preflight/2.0 (+https://baipiaoji.com)',
+        },
+        signal: AbortSignal.timeout(2500),
+      }).catch(() => null),
+      fetchImpl(`${origin}/`, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
+          'User-Agent': 'BaiPiaoJi-Preflight/2.0 (+https://baipiaoji.com)',
+        },
+        signal: AbortSignal.timeout(2500),
+      }).catch(() => null),
+    ]);
+
+    let hasLlmsTxt = false;
+    if (llmsRes && llmsRes.status === 200) {
+      const ct = (llmsRes.headers.get('content-type') || '').toLowerCase();
+      if (!ct.includes('text/html') && !ct.includes('application/xhtml+xml')) {
+        const snippet = (await llmsRes.text().catch(() => '')).slice(0, 1024).trim();
+        if (snippet && !/^<!doctype\s+html|^<html\b/i.test(snippet)) {
+          hasLlmsTxt = snippet.startsWith('#') || snippet.includes('\n#') || ct.includes('text/markdown');
+        }
+      }
+    } else if (llmsRes?.body?.cancel) {
+      await llmsRes.body.cancel().catch(() => {});
+    }
+
+    if (!homeRes || !homeRes.ok) {
+      if (homeRes?.body?.cancel) await homeRes.body.cancel().catch(() => {});
+      return {
+        reachable: false,
+        missingLlmsTxt: llmsRes ? !hasLlmsTxt : null,
+        metaA11yGaps: 0,
+        totalFindings: llmsRes && !hasLlmsTxt ? 1 : 0,
+        gapKeys: [],
+      };
+    }
+
+    const homeHtml = (await homeRes.text().catch(() => '')).slice(0, 65536);
+    const domCheck = inspectLightweightHomepageHtml(homeHtml);
+    const missingLlmsTxt = !hasLlmsTxt;
+    const totalFindings = (missingLlmsTxt ? 1 : 0) + domCheck.metaA11yGaps;
+
+    return {
+      reachable: true,
+      missingLlmsTxt,
+      metaA11yGaps: domCheck.metaA11yGaps,
+      totalFindings,
+      gapKeys: domCheck.gapKeys,
+    };
+  } catch {
+    return { reachable: false, missingLlmsTxt: null, metaA11yGaps: 0, totalFindings: 0, gapKeys: [] };
+  }
+}
+
+export function selectStrictSTierCandidates(
+  rows,
+  { unsubscribed = new Set(), alreadySentHashes = new Set(), limit = MAX_BATCH_PER_CYCLE } = {}
+) {
   const byEmail = new Map();
   const byHost = new Map();
 
@@ -71,81 +182,111 @@ export function selectStrictSTierCandidates(rows, { unsubscribed = new Set(), al
   return selected;
 }
 
-export function buildQueueReceiptEmail(candidate) {
+export function buildQueueReceiptEmail(candidate, preflight = null) {
   const originUrl = `https://${candidate.host}`;
   const isZh = /[\u4e00-\u9fff]/.test(`${candidate.name} ${candidate.note}`);
-  const statusUrl = `https://baipiaoji.com/submit?check=${encodeURIComponent(originUrl)}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990`;
-  const preflightUrl = `https://siteready.agiscorecard.com/?url=${encodeURIComponent(originUrl)}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990`;
-  const sponsorUrl = `https://baipiaoji.com/advertise?source=email_s30&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990#adDecision`;
+  const badgeTrackUrl = `https://baipiaoji.com/submit?check=${encodeURIComponent(originUrl)}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=${CAMPAIGN_ID}#vendorBadgeTrack`;
+  const fastTrackUrl = `https://baipiaoji.com/advertise?source=email_s30&fasttrack=1&domain=${encodeURIComponent(candidate.host)}&name=${encodeURIComponent(candidate.name)}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=${CAMPAIGN_ID}#adForm`;
+  const preflightUrl = `https://siteready.agiscorecard.com/?url=${encodeURIComponent(originUrl)}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=${CAMPAIGN_ID}`;
+
+  const findings = Number(preflight?.totalFindings) || 0;
+  const hasRealFindings = Boolean(preflight?.reachable && findings > 0);
+  const missingLlms = preflight?.missingLlmsTxt === true;
+  const domGaps = Number(preflight?.metaA11yGaps) || 0;
+
+  const zhPreflightLine = hasRealFindings
+    ? `我们刚对 ${originUrl} 做了轻量预检：发现 ${findings} 项可优化点（${missingLlms ? '未检测到原生 /llms.txt AI 搜索索引' : '/llms.txt 已就绪'}${domGaps > 0 ? `，另有 ${domGaps} 项基础无障碍/元数据缺失` : ''}）。`
+    : preflight?.reachable
+      ? `我们刚对 ${originUrl} 做了轻量预检：基础 /llms.txt 与首页核心元数据检查表现良好。`
+      : `已为 ${originUrl} 准备好 AI 搜索索引（/llms.txt）与欧美无障碍（WCAG 2.2 AA）在线预检面板。`;
+
+  const enPreflightLine = hasRealFindings
+    ? `Lightweight preflight on ${originUrl} spotted ${findings} actionable item(s) (${missingLlms ? 'missing native /llms.txt AI search index' : '/llms.txt detected'}${domGaps > 0 ? `${missingLlms ? ' + ' : ''}${domGaps} baseline accessibility/metadata gap(s)` : ''}).`
+    : preflight?.reachable
+      ? `Lightweight preflight on ${originUrl} passed baseline /llms.txt and homepage metadata checks.`
+      : `Your live /llms.txt AI search & WCAG 2.2 AA preflight report for ${originUrl} is ready to view.`;
 
   const subject = isZh
-    ? `[白嫖计收录回执] ${candidate.name} (${candidate.host}) 已在核实队列`
-    : `[BaiPiaoJi Queue Receipt] ${candidate.name} (${candidate.host}) is in the verification queue`;
+    ? hasRealFindings
+      ? `[白嫖计收录提速] ${candidate.name} (${candidate.host}) 7天/48h快车道与官网 ${findings} 项预检提示`
+      : `[白嫖计收录提速] ${candidate.name} (${candidate.host}) $0 挂徽章 7 天优先审核或 48h 极速通道`
+    : hasRealFindings
+      ? `[BaiPiaoJi Fast-Track] ${candidate.name} (${candidate.host}): 7d/48h review upgrade + ${findings} preflight finding(s)`
+      : `[BaiPiaoJi Fast-Track] ${candidate.name} (${candidate.host}): $0 7-day dofollow badge or 48h Express SLA`;
 
   const text = isZh
     ? [
         `你好，${candidate.name} 团队：`,
         ``,
-        `你在白嫖计（baipiaoji.com）提交的 ${originUrl} 已进入人工核实队列（提交日期：${candidate.created}），无需重复提交。`,
+        `你提交至白嫖计（baipiaoji.com）的 ${originUrl} 当前处于普通免费队列（常规人工核验排期约 30 天以上，收录后默认 rel="nofollow"）。`,
+        zhPreflightLine,
         ``,
-        `1. 实时排期进度回查（免登录，零隐私暴露）：`,
-        `   ${statusUrl}`,
+        `你可以任选以下加速或自检方案（免登录一键操作）：`,
         ``,
-        `2. 收录前官网 AI 搜索与合规免费自检：`,
-        `   可免费秒级检测 ${candidate.host} 的 llms.txt（ChatGPT / Perplexity 引用索引）与 WCAG 2.2 DOM 合规项（扫描免费；完整 v2.1 llms.txt + IDE 自动修复包 $9.90 一次性）：`,
+        `1. 【$0 反向徽章快车道 · 提速至 7 天 + 升级 dofollow 权重外链】`,
+        `   在官网页脚挂上 "Verified Free Tier on BaiPiaoJi" 反向链接徽章并点击实时核验，通过后自动转入 7 天优先人工核验队列，且收录后升级为 dofollow 链接：`,
+        `   ${badgeTrackUrl}`,
+        ``,
+        `2. 【$9.90 48 小时极速核验 SLA + 14 天类目新品置顶卡】`,
+        `   48 小时内完成人工核验并出具结论（若核实免费额度不达标，拒绝收录并 100% 原路全额退款）；核验通过享永久 dofollow 外链 + 14 天类目置顶展示卡（支持 Creem 国际卡 / Apple Pay 或 9.90 USDT）：`,
+        `   ${fastTrackUrl}`,
+        ``,
+        `3. 【免费查看 ${candidate.host} 官网预检明细】`,
+        `   查看 /llms.txt（ChatGPT / Perplexity 引用索引）与 WCAG 2.2 AA / 欧盟 BFSG 无障碍检测详情：`,
         `   ${preflightUrl}`,
-        ``,
-        `3. 免费收录说明与可选 14 天类目尝鲜位（$9.90）：`,
-        `   免费等候核实无需任何费用，付费不改变收录标准或额度数字。如需上线期即时分类展示，已开放 $9.90 / 14 天尝鲜位（Creem 国际卡/Apple Pay 或 9.90 USDT，每类限 3 席）：`,
-        `   ${sponsorUrl}`,
         ``,
         `——`,
         `白嫖计 BaiPiaoJi 核实组 (https://baipiaoji.com)`,
-        `退订后续排期状态通知：https://baipiaoji.com/unsubscribe 或回复 unsubscribe 至 hello@baipiaoji.com`,
+        `退订排期提速通知：https://baipiaoji.com/unsubscribe 或回复 unsubscribe 至 hello@baipiaoji.com`,
       ].join('\n')
     : [
         `Hi ${candidate.name} team,`,
         ``,
-        `Confirming that your submission for ${originUrl} on BaiPiaoJi (baipiaoji.com) is in our editorial verification queue (submitted: ${candidate.created}). No need to resubmit.`,
+        `Your submission for ${originUrl} on BaiPiaoJi (baipiaoji.com) is currently in the Standard Free Queue (manual review ~30+ days, default rel="nofollow" link upon listing).`,
+        enPreflightLine,
         ``,
-        `1. Check your live queue status anytime (no login required):`,
-        `   ${statusUrl}`,
+        `Choose how you would like to fast-track your review or inspect your preflight details (no login required):`,
         ``,
-        `2. Free pre-listing AI Search (llms.txt) & WCAG 2.2 DOM readiness scan for ${candidate.host}:`,
-        `   Run a free instant check for ChatGPT/Perplexity v2.1 llms.txt and automated WCAG 2.2 AA blockers (scan is free; optional full Fix-Pack is $9.90 one-time):`,
+        `1. [$0 Reverse-Badge Fast-Track -> 7-Day Priority Review + dofollow Backlink]`,
+        `   Add the "Verified Free Tier on BaiPiaoJi" badge to your homepage footer and click instant verify to jump into the 7-day priority manual review queue and upgrade your listing link to dofollow:`,
+        `   ${badgeTrackUrl}`,
+        ``,
+        `2. [$9.90 48-Hour Express Verification SLA + 14-Day Category Top Launch Card]`,
+        `   Get a manual verification verdict within 48 hours (if your free tier fails our editorial bar, we decline listing and issue a 100% full refund to your original payment method) + permanent dofollow link upon passing + 14-day category top showcase card (Card / Apple Pay via Creem or 9.90 USDT):`,
+        `   ${fastTrackUrl}`,
+        ``,
+        `3. [Free Site Preflight Report for ${candidate.host}]`,
+        `   Inspect your full /llms.txt (ChatGPT / Perplexity v2.1 index) and WCAG 2.2 AA / EU BFSG DOM findings for free:`,
         `   ${preflightUrl}`,
-        ``,
-        `3. Free verification & optional 14-day category trial slot ($9.90):`,
-        `   Editorial verification is 100% free and payment never alters inclusion or published figures. For immediate labeled category visibility during launch, 14-day self-serve trial slots are open at $9.90 (Card / Apple Pay via Creem or 9.90 USDT on BSC — max 3 slots per category):`,
-        `   ${sponsorUrl}`,
         ``,
         `--`,
         `BaiPiaoJi Editorial Verification (https://baipiaoji.com/en/)`,
-        `Opt out of future status updates: https://baipiaoji.com/en/unsubscribe or reply "unsubscribe" to hello@baipiaoji.com`,
+        `Opt out of queue updates: https://baipiaoji.com/en/unsubscribe or reply "unsubscribe" to hello@baipiaoji.com`,
       ].join('\n');
 
   return { isZh, subject, text };
 }
 
-function runSelftest() {
+async function runSelftest() {
   const fixture = [
     { id: 10, name: 'Clean Audio', url: 'https://clean-audio.app', email: 'founder@clean-audio.app', note: 'Free 10 mins/mo', created: '2026-12-08' },
     { id: 9, name: '智绘漫剧', url: 'https://manju-ai.cn', email: 'hi@manju-ai.cn', note: '每日免费 50 积分', created: '2026-12-07' },
-    // Bulk spammer submitting multiple sites with same inbox -> must be blocked
     { id: 8, name: 'Bulk 1', url: 'https://bulk1.ai', email: 'spam@pixwit.ai', note: '', created: '2026-12-07' },
     { id: 7, name: 'Bulk 2', url: 'https://pixwit.ai', email: 'spam@pixwit.ai', note: '', created: '2026-12-07' },
-    // Bulk mail.grokbot.com agent -> must be blocked from S-Tier
     { id: 6, name: 'Agent Sub', url: 'https://someapp.io', email: 'bot@mail.grokbot.com', note: '', created: '2026-12-07' },
-    // Non-AI game tracker -> must be blocked
     { id: 5, name: 'GTA 6 HDR', url: 'https://gta6hdrsettings.com', email: 'hi@gta6hdrsettings.com', note: '', created: '2026-12-07' },
-    // Unsubscribed -> must be blocked
     { id: 4, name: 'Opted Out', url: 'https://optout.ai', email: 'ceo@optout.ai', note: '', created: '2026-12-07' },
   ];
+
+  assert.equal(CAMPAIGN_ID, 'pilot_990_v2_fasttrack');
+  assert.equal(MAX_BATCH_PER_CYCLE, 5);
+  assert.equal(DAILY_OUTREACH_CAP, 15);
+  assert.equal(ZERO_CONVERSION_BREAKER_THRESHOLD, 30);
 
   const selected = selectStrictSTierCandidates(fixture, {
     unsubscribed: new Set(['ceo@optout.ai']),
     alreadySentHashes: new Set(),
-    limit: 30,
+    limit: MAX_BATCH_PER_CYCLE,
   });
 
   assert.deepEqual(
@@ -153,34 +294,56 @@ function runSelftest() {
     ['clean-audio.app', 'manju-ai.cn']
   );
 
-  const enMsg = buildQueueReceiptEmail(selected[0]);
+  const mockPreflight = await probeFounderSiteLightweight('clean-audio.app', async (url) => {
+    if (String(url).endsWith('/llms.txt')) {
+      return new Response('404', { status: 404, headers: { 'content-type': 'text/html' } });
+    }
+    return new Response('<html><head><title>Clean Audio</title></head><body><img src="/a.png"></body></html>', {
+      status: 200,
+      headers: { 'content-type': 'text/html' },
+    });
+  });
+  assert.equal(mockPreflight.reachable, true);
+  assert.equal(mockPreflight.missingLlmsTxt, true);
+  assert.ok(mockPreflight.totalFindings >= 3);
+
+  const enMsg = buildQueueReceiptEmail(selected[0], mockPreflight);
   assert.equal(enMsg.isZh, false);
-  assert.ok(enMsg.text.includes('$9.90') && enMsg.text.includes('utm_medium=email_s30'));
+  assert.ok(enMsg.subject.includes(`${mockPreflight.totalFindings} preflight finding(s)`));
+  assert.ok(enMsg.text.includes('$0 Reverse-Badge Fast-Track'));
+  assert.ok(enMsg.text.includes('48-Hour Express Verification SLA'));
+  assert.ok(enMsg.text.includes('100% full refund'));
+  assert.ok(enMsg.text.includes('utm_medium=email_s30'));
 
-  const zhMsg = buildQueueReceiptEmail(selected[1]);
+  const zhMsg = buildQueueReceiptEmail(selected[1], mockPreflight);
   assert.equal(zhMsg.isZh, true);
-  assert.ok(zhMsg.text.includes('$9.90 / 14 天') && zhMsg.text.includes('baipiaoji.com/unsubscribe'));
+  assert.ok(zhMsg.text.includes('7 天优先人工核验队列'));
+  assert.ok(zhMsg.text.includes('48 小时内完成人工核验'));
+  assert.ok(zhMsg.text.includes('100% 原路全额退款'));
+  assert.ok(zhMsg.text.includes('baipiaoji.com/unsubscribe'));
 
-  // Idempotency check
+  // Cross-campaign permanent idempotency check
   const secondRun = selectStrictSTierCandidates(fixture, {
     unsubscribed: new Set(['ceo@optout.ai']),
     alreadySentHashes: new Set([selected[0].emailHash]),
-    limit: 30,
+    limit: MAX_BATCH_PER_CYCLE,
   });
   assert.deepEqual(secondRun.map((c) => c.host), ['manju-ai.cn']);
-  console.log('PASS pilot-s30-outreach --selftest (S-Tier 1-to-1 filter + Blacklist isolation + SHA-256 idempotency + ZH/EN $9.90 copy)');
+  console.log('PASS pilot-s30-outreach --selftest (v2 fast-track 3-track copy, 2.5s preflight, cross-campaign SHA-256 dedupe, 5/cycle cap)');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv.includes('--selftest')) {
-    runSelftest();
+    await runSelftest();
     process.exit(0);
   }
   console.log(
     JSON.stringify({
       ready: true,
       campaign: CAMPAIGN_ID,
-      note: 'Run with RESEND_API_KEY ($0 free 100/day) or Workers Paid Email Sending after domain outbound unlock.',
+      maxBatchPerCycle: MAX_BATCH_PER_CYCLE,
+      dailyCap: DAILY_OUTREACH_CAP,
+      zeroConversionBreakerAt: ZERO_CONVERSION_BREAKER_THRESHOLD,
     })
   );
 }

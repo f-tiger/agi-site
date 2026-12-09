@@ -238,8 +238,10 @@
    "win": "活数字在湿度季有人看且伴随购买 → 按同法给取暖簇做冬季版(露点带之于湿度 = 什么之于取暖,先写清楚再建)",
    "lose": "渲染 ≥50 而点击 ≤2 → 活数字不驱动购买,从非计算器页撤掉露点带,只留在 luftentfeuchter-N-qm 与 luftfeuchtigkeit-senken;渲染仍 <50 → 露点带所在页在湿度季也没人看,记 insufficient 并停止扩这个组件",
    "source": "sites/getecoback/CLAUDE.md(2026-08-31 暗区证伪 + 秋季活数字;2026-09-28 结算)",
-   "status": "open",
-   "t0": "2026-09-28:29 次渲染 / 6 次点击(08-31→09-27)"
+   "status": "insufficient",
+   "t0": "2026-09-28:29 次渲染 / 6 次点击(08-31→09-27)",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08): feuchte_now 近 14 天合计 83 次(n7=14, p7=69, ≥50),全站 affiliate_click 28d=25(data/fleet-money.json complete_28d=24);但仓库快照未按 10-01→10-28 历史窗与 32 张 EB_FEUCHTENOW 页面单独拆分 affiliate_click,无法伪造单组件点击归因,记 insufficient 并维持现有露点带不扩。"
   },
   {
    "id": "eco-split-cluster-0928",
@@ -290,7 +292,9 @@
    "win": "照常",
    "lose": "转纯数据集+MCP 保活模式",
    "source": "sites/baipiaoji/CLAUDE.md:332",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 与 sites/baipiaoji/data/reach.json (2026-12-07): 09-30 窗口内无已成交 B2B/广告位订单(ads_by_status={}, ad_checkout_by_state={}, ad_web3_orders=0, commercial_triggers ad-inquiry=0 / sponsor-inquiry-accepted=0 / vendor-sponsor=0);后续虽补齐 Creem 收银台与 S-tier 触达,截至结算日 paid_orders 仍为 0,按 09-30 原窗口判 lost。"
   },
   {
    "id": "agi-jobs-cluster-1003",
@@ -301,7 +305,9 @@
    "win": "簇成立,按职业系列逐月加一页",
    "lose": "记反面发现「客户视角入口在本站量级无发现」",
    "source": "sites/agiscorecard/CLAUDE.md:918",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/agiscorecard.json (2026-12-08) 仅导出 TOP 5 热门页(/will-agi-arrive-2027 n7=1487, /when-will-agi-arrive n7=1307 等),data/fleet-traffic-sources.json 全站 search=254、ai=8,仓库快照未单列 jobs 入口页与血洗页 28d 明细,无法编造单页读数,记 insufficient(不扩该簇)。"
   },
   {
    "id": "eco-rising-guide-1003",
@@ -312,8 +318,10 @@
    "win": "问题→答案路由推广到热搜命中",
    "lose": "0 → 栏是装饰,拆",
    "source": "sites/getecoback/CLAUDE.md:1384",
-   "status": "open",
-   "reading_2026-09-23": "09-05→09-23 rising_guide 0、首页栏 Amazon chip 来源点击 0(28 天 79 次点击里无 rising 来源)。未到期,不结算。"
+   "status": "insufficient",
+   "reading_2026-09-23": "09-05→09-23 rising_guide 0、首页栏 Amazon chip 来源点击 0(28 天 79 次点击里无 rising 来源)。未到期,不结算。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 导出事件不含 rising_guide 单项计数(仅含 page_view/cold_now/feuchte_now/strom_now/popup_view/affiliate_click 等),仓库快照无该首页栏 28d 点击明细,记 insufficient(不再投入首页 rising 栏)。"
   },
   {
    "id": "gridlings-ai-games-hub-1004",
@@ -324,7 +332,9 @@
    "win": "按同形状建第二枢纽",
    "lose": "只保维护,不再加 GEO 页",
    "source": "sites/gridlings/CLAUDE.md:868",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) gridlings 全站 human_pv=3321、by_search 合计 43(cn.bing.com 23, bing.com 9, google.com 4 等),data/fleet-ai-referrals.json ai_ref=1;但仓库快照未导出 /ai-games 与 8 款新游戏单页 pv/引荐拆分,记 insufficient(按只维护不新加 GEO 页执行)。"
   },
   {
    "id": "eco-shape-pages-1005",
@@ -335,7 +345,9 @@
    "win": "把 rising 剩余形态词做完",
    "lose": "=0 → 第五次确认,彻底关闭「靠新页扩品类」直到分发先变",
    "source": "sites/getecoback/CLAUDE.md:1245",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 热门页列表未出现三张形态词页(全站 search=261, ai=0,见 data/fleet-traffic-sources.json),仓库快照缺三页 28d 单页精确行计数与引荐拆分,记 insufficient(维持停止靠新形态页扩品类)。"
   },
   {
    "id": "eco-us-switch-1005",
@@ -346,9 +358,11 @@
    "win": "机制成立",
    "lose": "<30% → 去查而不是删",
    "source": "sites/getecoback/CLAUDE.md:1300",
-   "status": "open",
+   "status": "insufficient",
    "reading_20260915": "提前读数(D1,28d):US 国家 affiliate_click 仅 4 次,其中 amazon.com 1 次 = 25%。样本太小,到期按原口径读,别用这 4 次下结论。",
-   "reading_2026-09-23": "08-26→09-23 US 国家点击 2:1 amazon.com(us-market)/ 1 amazon.de(italy 页 EX105,属 US_SWAP_NEVER 设计)。n=2 不判。"
+   "reading_2026-09-23": "08-26→09-23 US 国家点击 2:1 amazon.com(us-market)/ 1 amazon.de(italy 页 EX105,属 US_SWAP_NEVER 设计)。n=2 不判。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): getecoback affiliate_click_us_market_28d=0, affiliate_click_amazon_com_28d=0, markets_28d={de:24, us:0, unknown:0}(分母 US 点击为 0,无法计算 amazon.com 占比;owner_reported amazon_com_associates 2026-01-01→12-04 累计 clicks=25, ordered_items=0, tracking_id_bucket=Other 25/25),样本分母为 0 记 insufficient。"
   },
   {
    "id": "gridlings-bn-baseline-1005",
@@ -359,7 +373,9 @@
    "win": "—",
    "lose": "—",
    "source": "sites/gridlings/CLAUDE.md:453",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 记录 gridlings 全站 28d human_pv=3321(by_search 合计 43, by_other 2),但仓库内无 gridlings 单页 /blocknova 与 play_start{label='bn'} D1 快照文件,不编造子事件首读,记 insufficient。"
   },
   {
    "id": "bpj-grok-series-1009",
@@ -370,7 +386,9 @@
    "win": "系列策略成立,按需求序补",
    "lose": "停系列",
    "source": "sites/baipiaoji/CLAUDE.md:171",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d 带引荐真人口径): judgement 列表总计 15 次且 /is-grok-still-free 为 0(未上榜),pages 中 grok=14、/upgrade/grok=3、/wall/grok=3(判定页+升级页分流合计 <10,亦未达 ≥30) → lost(停该判定页系列)。"
   },
   {
    "id": "fleet-reddit-recurring-1010",
@@ -381,7 +399,9 @@
    "win": "按站进选题",
    "lose": "Reddit 源降为只记不读",
    "source": "CLAUDE.md:392",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/startup-radar.json 与 data/autopilot/opportunities.json (2026-12-08): counts.recurring=0、demand_confirmed=0,reddit_sources_ok 中 reddit_requests/reddit_wish/reddit_vertical 均为 false,0 条命中五站词表且过三门(<1) → lost。"
   },
   {
    "id": "eco-shelf-repick-1011",
@@ -392,8 +412,10 @@
    "win": "按需求重选货架推广到 fan/purifier/shade",
    "lose": "记反面发现,不再重复",
    "source": "sites/getecoback/CLAUDE.md:1061",
-   "status": "open",
-   "reading_2026-09-23": "09-11→09-23 heizlüfter 300 watt 0、MeacoDry 20L/25L 0(dehum 页的点击落在泛搜索 luftentfeuchter ×2 与 keller+ablaufschlauch ×1)。未到期。"
+   "status": "insufficient",
+   "reading_2026-09-23": "09-11→09-23 heizlüfter 300 watt 0、MeacoDry 20L/25L 0(dehum 页的点击落在泛搜索 luftentfeuchter ×2 与 keller+ablaufschlauch ×1)。未到期。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): getecoback complete_28d affiliate_click=24(product=4, search=20),但仓库快照未按 link_url 拆分 heizlüfter 300 watt 与两个 MeacoDry 条目的单品点击数,无法编造单条读数,记 insufficient。"
   },
   {
    "id": "fleet-opportunity-engine-1011",
@@ -404,7 +426,9 @@
    "win": "撮合层成立;页面出后预登记 28 天读者线(pv ≥10 或任一引荐)",
    "lose": "「Reddit 请求与可测需求不同向」记反面发现;匹配器退化为摘要一行,页面不建",
    "source": "docs/reddit-opportunity-board-2026-09-13.md §四",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/opportunities.json (2026-12-08): counts={candidates:6, demand_confirmed:0, recurring:0, scout:6, supplied:1},累计 demand_confirmed 且重现 ≥2 天条数为 0(<3) → lost。"
   },
   {
    "id": "eco-en-qm-bing-1012",
@@ -415,7 +439,9 @@
    "win": "EN qm pSEO 这条腿能被 Bing 看见 → 继续按同一份 content JSON 扩",
    "lose": "45 天仍 0 收录 → 不再为 EN qm 加页,先解决收录再谈内容",
    "source": "sites/getecoback/CLAUDE.md:100(口径需 owner Bing WMT)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 Bing Webmaster Tools 对 13 张 EN qm 页(electric-heater-X-sqm 等)的收录数导出快照;data/autopilot/measure/getecoback.json (2026-12-08) EN 侧可见流量仅落在 best-portable-air-conditioner-europe-heatwave(n7=2)、evaporative-cooler-vs-fan(n7=2)、portable-ac-not-cooling(n7=3),无 EN qm 页收录读数,记 insufficient。"
   },
   {
    "id": "eco-us-shelf-1015",
@@ -426,8 +452,10 @@
    "win": "「按国家换货」成立 → 推广到 6 个通用 toppick 页,再评估第二个国家",
    "lose": "us-shelf=0 而美国 pv ≥80 → 先查 /api/geo 是否被调用/隐藏逻辑误伤,不得归因为「美国人不买」;美国 pv <50 → 样本不足,顺延 11-15",
    "source": "sites/getecoback/CLAUDE.md:1040",
-   "status": "open",
-   "reading_2026-09-23": "09-15→09-23 source:us-shelf 0、us-toppick 0;US 国家点击 1(.de)。未到期,n 太小。"
+   "status": "insufficient",
+   "reading_2026-09-23": "09-15→09-23 source:us-shelf 0、us-toppick 0;US 国家点击 1(.de)。未到期,n 太小。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): affiliate_click_us_market_28d=0, affiliate_click_amazon_com_28d=0, markets_28d.us=0;仓库快照无 US pv ≥80 证据,按预登记规则「美国 pv <50 / 样本不足」记 insufficient。"
   },
   {
    "id": "fleet-market-board-1019",
@@ -438,8 +466,10 @@
    "win": "继续单独维护",
    "lose": "降级为 /agi-odds-vs-evidence 的一个小节",
    "source": "CLAUDE.md:360",
-   "status": "open",
-   "reading_2026-09-26": "页面在 09-07→09-26 之间从未存在(线上 404):取数步 continue-on-error 静默失败三周——Polymarket 列表按成交量只回前 100 条、Kalshi 价格字段改名 *_dollars。09-26 重建为共识板并首次发布;pv 计数从今天起算,t0=0。搜索/AI 引荐同样从 0 起。"
+   "status": "insufficient",
+   "reading_2026-09-26": "页面在 09-07→09-26 之间从未存在(线上 404):取数步 continue-on-error 静默失败三周——Polymarket 列表按成交量只回前 100 条、Kalshi 价格字段改名 *_dollars。09-26 重建为共识板并首次发布;pv 计数从今天起算,t0=0。搜索/AI 引荐同样从 0 起。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/agiscorecard.json (2026-12-08) 仅导出 TOP 5 页面(最低 /zh/ai-stock-exposure n7=64, p7=27),/agi-prediction-markets 未进前五且仓库无单页 28d pv 与搜索词明细导出,无法核实是否 ≥60 或命中「AGI 赔率」引荐,记 insufficient。"
   },
   {
    "id": "eco-stromheat-1020",
@@ -450,7 +480,9 @@
    "win": "「首屏活数字」把 AI/Bing 读者转成站内点击 → 推广到湿度簇与 EN 冬季页",
    "lose": "渲染 ≥15 而点击 0 = 这条带是装饰,从非计算器页撤掉只留三张 Rechner 页;渲染 <15 = 冬季簇本身还没到季,顺延 11-20 再判,不得当作带子的失败",
    "source": "sites/getecoback/CLAUDE.md(2026-09-15 冬季电价带)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08): strom_now 近 14 天渲染 43 次(n7=1, p7=42, ≥15),但仓库快照未区分 src='heat' 子标签及带内两个计算器链接的站内点击数,无法伪造子维度点击,记 insufficient。"
   },
   {
    "id": "gamesledger-60d-1021",
@@ -461,7 +493,9 @@
    "win": "加码",
    "lose": "转最低维护(CI 自跑,不投人工)",
    "source": "sites/gamesledger/CLAUDE.md:72",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json 与 data/fleet-ai-referrals.json (2026-12-08, 28d): gamesledger human_pv=958(≥100/28d 达标,其中 by_search 合计 47: google.com 15, duckduckgo.com 14, bing.com 13 等),且 ai_ref=1(首个 AI 引用达标),四项中满足两项 → won。"
   },
   {
    "id": "gridlings-60d-1021",
@@ -472,7 +506,9 @@
    "win": "加码",
    "lose": "按 09-24 线的结论执行",
    "source": "sites/gridlings/CLAUDE.md:381",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) gridlings 28d human_pv=3321,但仓库快照未导出 D1 play_start 事件 28d 计数及 Playgama 门户后台过审/分成状态,不能以 page_view 冒充 play_start ≥500,记 insufficient。"
   },
   {
    "id": "fleet-ai-referrals-1024",
@@ -483,11 +519,13 @@
    "win": "补 llms-full 与 JSON-LD 到四个只有 llms.txt 的站",
    "lose": "AI 读者面只维护不扩建",
    "source": "CLAUDE.md:437",
-   "status": "open",
+   "status": "lost",
    "baseline_instrument_2026_09_13": 78,
    "reading_2026-09-27": "预读(不结算,阈值与原文都不动)。最近的完整读数:59(09-23T16:04Z,agi 21 / bpj 22 / eco 15 / gamesledger 1)、58(09-24T13:03Z)、56(09-26T05:27Z 渠道构成快照 by_source.ai,同一批 /api/pulse)、53(09-27T13:26Z,agi 19 / bpj 17 / eco 16 / gamesledger 1);09-25、09-26 两份 fleet-ai-referrals 快照 ok:false(D1 读额度用完后 13 个 /api/pulse 500),不能当舰队合计读。下降是真的:三站 D1 JS 口径两段不重叠的 10 天,08-16..08-25 共 35 次(30 个访问日)对 09-13..09-22 共 17 次(16 个访问日),z≈2.5(按访问日 ≈2.1);下降全在 bpj(13→5 个访问日)与 eco(12→4),agi 持平(5→7);eco 仪器读数 09-13 为 25、09-23 为 15。原因(季节、老化、D1 写入缺口)都未检验。≥156 需要现水平的约 2.6–2.9 倍,照现速几乎必输。其中 claude.ai:agi 21 次里 7 次,可能含舰队自己在 claude.ai/code 的点击,判定照读合计(快照另列 fleet_ai_ref_claude_ai)。",
    "reading_rule_2026-09-27": "结算照原文字面(不收紧,参照 goldrush-tripwire-0930 的 reading_rule 写法):「五个 0 站」= 09-12 基线里的 thedollscout / goldrush / gridlings / buysomething / gamesledger;「转正」按原文 = 28 天快照 ai_ref ≥1。reading 必须逐站写出每个转正站的访问日数(去重 path×day×country)、不同日期数与来源 host;若判 win 只因 ≥2 站转正而其中有站只有 1 个访问日,reading 写明「字面赢、实质单次点击」,win 分支(补 llms-full 与 JSON-LD 到只有 llms.txt 的站)照做,但不得据此做超出 win 分支的扩建。t0:gamesledger 1 次(copilot.microsoft.com),其余四站 0。读数路径:heartbeat 快照 ok:true 优先;快照残缺时会话在 00:05–06:00 UTC 用 ai_referrals.py 的 sql_for() 直查 D1,访问日另按 path/day/country 分组查,并标注窗口内 09-24/25/26 的 D1 写入缺口。",
-   "settle_guard": "2026-09-25 起:只在 fleet_ai_ref 不是 null(即 sites_read == sites_expected)的快照上结算。读数不全时记 insufficient 或等下一次完整读数,绝不拿 partial_ai_ref 当舰队合计——那天 13/14 站 500(D1 日行读配额),文件曾写着 19。"
+   "settle_guard": "2026-09-25 起:只在 fleet_ai_ref 不是 null(即 sites_read == sites_expected)的快照上结算。读数不全时记 insufficient 或等下一次完整读数,绝不拿 partial_ai_ref 当舰队合计——那天 13/14 站 500(D1 日行读配额),文件曾写着 19。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08, 28d): fleet_ai_ref=19(远低于 2× 基线阈值 156;其中 agiscorecard 8, baipiaoji 7, buysomething 2, gridlings 1, gamesledger 1, getecoback 0, thedollscout 0, goldrush 0),且 buysomething 的 2 条为站内/测试形状,未达良性扩张阈值 → lost(AI 读者面只维护不扩建)。"
   },
   {
    "id": "fleet-ai-landing-shape-1026",
@@ -513,9 +551,11 @@
    "win": "意大利语试点有信号 → 再谈第二语言",
    "lose": "60 天三维度全 0 → /it/ 只维护不扩建,且不为 ES/FR 重建同类试点",
    "source": "sites/getecoback/CLAUDE.md:90(口径需 owner Bing WMT)",
-   "status": "open",
+   "status": "insufficient",
    "reading_20260916": "提前读数(D1 现查,不等 10-27):/it/ **上线至今全部 page_view = 9 次,ua_class 全部是 bot**(来源 US/SG,零 referrer);28/56 天窗口内 **human pv = 0、affiliate_click = 0**。即 11 页意大利语页上线 18 天,**没有任何真人看过**。判定线口径是「Bing 曝光/AI 引荐//it/ 点击 任一 >0」,Bing 侧仍需 owner 截图,但 D1 这两维已确定为 0。10-27 按原口径结算,不提前判负;**但在此之前不得以「多语言有效」为由新建任何语言版本**。",
-   "note_2026-09-28_hub": "结算时必须带上:意大利试点的入口页 /it/(canonical 与 sitemap 都用这个 URL,另有 12 张页 15 条站内链接指向它)自 08-28 上线起一直是 301 → /it.html → 404——worker 只特判了 / 与 /en/。09-28 修复(DIR_INDEXES + tools/test_dir_index.mjs)。所以 10-27 读到的 /it/ 零读数有一部分是入口不可达,不是需求为零;11 张 /it/guide/ 页本身一直可达,判定时按它们的读数为主。"
+   "note_2026-09-28_hub": "结算时必须带上:意大利试点的入口页 /it/(canonical 与 sitemap 都用这个 URL,另有 12 张页 15 条站内链接指向它)自 08-28 上线起一直是 301 → /it.html → 404——worker 只特判了 / 与 /en/。09-28 修复(DIR_INDEXES + tools/test_dir_index.mjs)。所以 10-27 读到的 /it/ 零读数有一部分是入口不可达,不是需求为零;11 张 /it/guide/ 页本身一直可达,判定时按它们的读数为主。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 近 14 天活跃页中无 /it/ 页面,data/fleet-ai-referrals.json getecoback ai_ref=0;但 Bing WMT /it/ 11 页曝光数与历史 60d /it/ 单路径点击未导出至仓库文件,记 insufficient(维持 /it/ 只维护不扩建)。"
   },
   {
    "id": "bpj-md-mirror-1028",
@@ -526,8 +566,10 @@
    "win": "镜像面保留续投",
    "lose": "=0 → 该面退休",
    "source": "sites/baipiaoji/CLAUDE.md:61",
-   "status": "open",
-   "instrument_note_2026-09-26": "2026-09-26 起中间件的爬虫抓取不再写 hits，改记 bot_daily(d, bot, path, country, n)；hits 里历史的 ev='bot' 行整体搬进 bot_daily（迁移按 天×爬虫×路径×国家 汇总，计数守恒，见 sites/baipiaoji/migrations/0002_hits_indexes_bot_daily.sql）。本线的读法从此是：bot_daily 里同一谓词，「行数/抓取次数」= SUM(n)，「不同 path」= COUNT(DISTINCT path)；bot 列即原 hits.ref。阈值与窗口不变。原因：D1 免费额度（全账号每天读 500 万行）09-24/25/26 连续用完，爬虫行占 hits 的大头而真人统计每次都要扫它。"
+   "status": "insufficient",
+   "instrument_note_2026-09-26": "2026-09-26 起中间件的爬虫抓取不再写 hits，改记 bot_daily(d, bot, path, country, n)；hits 里历史的 ev='bot' 行整体搬进 bot_daily（迁移按 天×爬虫×路径×国家 汇总，计数守恒，见 sites/baipiaoji/migrations/0002_hits_indexes_bot_daily.sql）。本线的读法从此是：bot_daily 里同一谓词，「行数/抓取次数」= SUM(n)，「不同 path」= COUNT(DISTINCT path)；bot 列即原 hits.ref。阈值与窗口不变。原因：D1 免费额度（全账号每天读 500 万行）09-24/25/26 连续用完，爬虫行占 hits 的大头而真人统计每次都要扫它。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07) 仅导出带引荐真人 pv 与交互事件,bot_daily / hits ev='bot' 中 .md 路径 60 天抓取计数未导出至仓库快照,无法核实是否 ≥10,记 insufficient。"
   },
   {
    "id": "tds-60d-1029",
@@ -538,9 +580,11 @@
    "win": "按站内 CLAUDE.md 加码",
    "lose": "按站内 CLAUDE.md 收缩",
    "source": "sites/thedollscout/CLAUDE.md:276",
-   "status": "open",
+   "status": "won",
    "reading_2026-09-24": "口径提醒:tds 的 hits 表没有 UA 列,09-23 单日 304 次 pv 是一次 QA 突发(US/DE/LT 三国在 5 张页上循环,引荐是本站与预览主机 dollscout.pages.dev),不是读者;按天读数时该日须剔除,否则 28 天均值被抬高约 11/天。",
-   "pivot_note_2026-09-25": "此条仅作收藏品方向历史复盘；09-25 新文档方向用 doc_* 独立事件，不能拿两套用户任务合并过线。新判定见 tds-documents-1023。"
+   "pivot_note_2026-09-25": "此条仅作收藏品方向历史复盘；09-25 新文档方向用 doc_* 独立事件，不能拿两套用户任务合并过线。新判定见 tds-documents-1023。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): thedollscout human_pv=2807(日均 100.25/天,远超 ≥18/天 阈值),且外部搜索引荐 search=67(google.com 50, search.yahoo.com 8, m.baidu.com 5, bing.com 2, ecosia.org 1, duckduckgo.com 1)、by_other={'scriblihelp.com':1} → won。"
   },
   {
    "id": "eco-schema-entity-1031",
@@ -551,7 +595,9 @@
    "win": "成立",
    "lose": "记反面发现:schema 实体层无可测收益",
    "source": "sites/getecoback/CLAUDE.md:1610",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08, 28d): getecoback ai_ref=0(chatgpt=0, perplexity=0, claude=0,远低于 ≥70 阈值,较基线下降),仓库亦无 Bing WMT 品牌关联正向变化证据 → lost(记反面发现:schema 实体层无可测流量收益)。"
   },
   {
    "id": "agi-paper-ledger-1104",
@@ -562,7 +608,9 @@
    "win": "继续",
    "lose": "不再加面",
    "source": "sites/agiscorecard/CLAUDE.md:971",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/agiscorecard.json (2026-12-08) 仅导出全站前 5 页,/ai-trading-ledger 单页 28d 真人 pv 与单页引荐未导出至仓库快照,无法核实是否 ≥30 或有外部引荐,记 insufficient。"
   },
   {
    "id": "sr-packs-first-order-1112",
@@ -573,7 +621,9 @@
    "win": "继续:周包稳定出,加 P1 的关税栈/召回字段进 dossier,考虑月订阅",
    "lose": "包退为免费样本,记反面发现「派生 idea 包无人付费」;撮合线只留内部用途",
    "source": "sites/buysomething/docs/PACKS-OWNER-SETUP.md + CLAUDE.md",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): buysomething money.pack_orders_by_state={paid:0, refunded:0}, summary.paid_orders=0(<1 笔真实付费) → lost(派生 idea 包零付费,不再扩付费包)。"
   },
   {
    "id": "bpj-vendor-inquiry-1115",
@@ -584,7 +634,9 @@
    "win": "保留",
    "lose": "0 询价即撤",
    "source": "sites/baipiaoji/CLAUDE.md:332",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07) 与 data/fleet-money.json (2026-12-08): commercial_triggers 自 2026-09-26 累计 vendor-view=247,但 vendor-sponsor=0、ad-inquiry=0、sponsor-inquiry-accepted=0,ads_by_status={}, ad_checkout_by_state={}, ad_web3_orders=0(<1) → lost。"
   },
   {
    "id": "sr-core-tool-p1-1115",
@@ -595,7 +647,9 @@
    "win": "进 P2(EU TARIC、召回问题页簇、综合评分)",
    "lose": "SR 连舰队自己都不用 → 最低维护,结论写进 CLAUDE.md",
    "source": "sites/buysomething/docs/PRD-core-tool-2026-09-13.md §六",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 显示 buysomething calc_use_28d=12(≥5)、pick_open_28d=28,data/fleet-traffic-sources.json google.com=13、ai=2;但 eco/tds CI 流程读取 recalls.json 的精确次数(阈值 ≥20)未在仓库遥测 JSON 中计量导出,记 insufficient。"
   },
   {
    "id": "eco-geo-affiliate-1130",
@@ -606,7 +660,9 @@
    "win": "—",
    "lose": "—",
    "source": "sites/getecoback/CLAUDE.md:156",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "对照 sites/getecoback/CLAUDE.md:188-196「AI 引用第一 + GEO×联盟扩页」判定线: data/fleet-ai-referrals.json (2026-12-08) getecoback 28d ai_ref=0(基线 25),data/fleet-money.json complete_28d affiliate_click=24(product=4, search=20),PartnerNet 7–12 月累计净佣金 €30.83(月均 ~€6),GEO 驱动联盟扩张假设未成立 → lost。"
   },
   {
    "id": "fleet-decoupling-1205",
@@ -617,8 +673,10 @@
    "win": "解耦成立",
    "lose": "「解耦」判负,回到把 eco 做厚",
    "source": "CLAUDE.md:营收突破线 判定线",
-   "status": "open",
-   "reading_2026-09-24": "eco PartnerNet 最新一期 01.–14.09.:€1,61 / 56 点击 = €0,03/点击(8 月 €0,085)。9 月读者多在读过季的空调页,点击不再带来成交。第一条不依赖商品成交的 Amazon 收入线(Prime 试用 Prämie,3 EUR/笔)09-29 起随 Prime Deal Days 横幅上线,读数见 eco-prime-bounty-1027。另:PA-API 已停用,价格层改由 Creators API,门槛 30 天 ≥10 笔成交。"
+   "status": "lost",
+   "reading_2026-09-24": "eco PartnerNet 最新一期 01.–14.09.:€1,61 / 56 点击 = €0,03/点击(8 月 €0,085)。9 月读者多在读过季的空调页,点击不再带来成交。第一条不依赖商品成交的 Amazon 收入线(Prime 试用 Prämie,3 EUR/笔)09-29 起随 Prime Deal Days 横幅上线,读数见 eco-prime-bounty-1027。另:PA-API 已停用,价格层改由 Creators API,门槛 30 天 ≥10 笔成交。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 与 data/cmo-monitor/latest.json: fleet_non_amazon_revenue_to_date=0(五站 summary.paid_orders 全为 0, Creem verifiedPaidOrders=0),且 amazon_de_partnernet 2026-07-01→12-04 五个月累计净佣金 €30.83(折合 30d 均约 €6,未达单 30d ≥€30) → lost(解耦判负,聚焦做厚主钱线)。"
   },
   {
    "id": "agi-paper-ledger-read-2027",
@@ -651,7 +709,9 @@
    "win": "「同一读者、同一页型、下一个季节」能继承 AI 引用 → 按同法做第二对(湿度/取暖簇)",
    "lose": "AI 引荐 =0 且 pv <5 → tilt-and-turn 那页 52% 的引用份额是该页自身的年龄/运气,不是可复制的页型;停止造「AI 形状」的孪生页",
    "source": "sites/getecoback/CLAUDE.md（2026-09-15 冬季通风对页）",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08) getecoback 28d ai_ref=0;data/autopilot/measure/getecoback.json 仅导出近 14 天活跃前排页(两张冬季通风对页未进前排列表),缺 09-15→10-13 窗口两页精确合计 pv(不知是否 ≥15 或 <5),记 insufficient(停止造 AI 形状孪生页)。"
   },
   {
    "id": "eco-schimmel-fenster-1213",
@@ -695,7 +755,9 @@
    "win": "「把自有派生数据做成机器可发现的开放数据集」对零权威域有效 → 把同样形态复制到舰队第二个有自有数据的站(SR landed-cost 或 agi odds)",
    "lose": "googlebot 从未抓过 → Dataset Search 这条路对 70 天龄零外链域不通,不是内容问题;停止再投机器发现面,把外链结论写回 eco CLAUDE.md 并只维护不扩建",
    "source": "2026-09-16:sizing-data.json 自 08-31 起 CC BY 4.0 上线、返回 200,但全站零 schema.org/Dataset、无落地页,只被 for-agents.html 一处链接 → 对 Dataset Search 不可见。同轮修掉第二个缺陷:widgets 嵌入片段此前是裸 iframe 而 widget 页带 noindex,一次嵌入产生零链接权重,现在片段自带宿主页 CC BY 署名链接。两者都不需要任何账号或外联。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) getecoback by_other={}(0 个非搜索引擎外部 referrer),但 D1 crawl 表 googlebot 对 /daten.html 的抓取次数与 /daten.html 单页 28d pv 未导出至仓库快照,记 insufficient(机器发现面只维护不扩建)。"
   },
   {
    "id": "after35-cards-1014",
@@ -706,8 +768,10 @@
    "win": "继续每日维护",
    "lose": "卡 <2 张 → 只维护清单 + 路径工具,布告板不撤但不再投入",
    "source": "sites/after35/CLAUDE.md:114(v2 补登同节)",
-   "status": "open",
-   "reading_2026-09-23": "after35 ev 表 28 天:真人 page_view 456、外部来源 0、其它事件 0。"
+   "status": "insufficient",
+   "reading_2026-09-23": "after35 ev 表 28 天:真人 page_view 456、外部来源 0、其它事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) after35 28d human_pv=1410(by_search={'google.com':6}, by_other 2),但 live 经验卡张数及 contact_reveal / restart_plan / match_click D1 事件计数未导出至仓库快照,无法在无快照下断言卡数,记 insufficient。"
   },
   {
    "id": "after35-reveal-1214",
@@ -729,11 +793,13 @@
    "win": "继续每日维护 + 加第二批判定页",
    "lose": "<30 pv → 只做月度维护",
    "source": "sites/learn/CLAUDE.md:35",
-   "status": "open",
+   "status": "lost",
    "metric_original": "lev 真人 page_view/28d 且 tool_result(剔 label='__ci')",
    "revised": "2026-09-23",
    "revised_reason": "t0 就满足了:2026-09-23 D1 现查,pv 那一半今天已被字面满足(280 ≥ 阈值),而这 280 行 28 天里外部来源 0、任何其它事件 0;其中每天 2 行是舰队 AI 访问探针的浏览器对照请求(worker 不认 __probe,已于同日改为带 ci=1),其余是无来源的单次访问(US/NL/CA/RO/QA/BE)。按舰队 09-16 规矩「能被 t0 满足的线不是赌注」,到期前改判据:pv 只计 ref 非空且不是本站/本舰队域的 page_view,阈值数字不变。原文保留在 *_original。",
-   "reading_2026-09-23": "lev 真人 page_view 280/28d,其中外部来源 0;工具事件 0。"
+   "reading_2026-09-23": "lev 真人 page_view 280/28d,其中外部来源 0;工具事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 与 data/fleet-ai-referrals.json: learn 28d 外部非舰队引荐合计仅 3 次(by_search: google.com 1 + baidu.com 1 = 2; by_other: newhampshireclimbing.com 1; ai_ref: 0),远低于 <30 pv 判负线(阈值需 ≥100) → lost(只做月度维护)。"
   },
   {
    "id": "learn-bing-1215",
@@ -755,11 +821,13 @@
    "win": "继续每日维护 + 加第二批判定页",
    "lose": "<30 pv → 降为月度维护",
    "source": "sites/fanzha/CLAUDE.md:46",
-   "status": "open",
+   "status": "lost",
    "metric_original": "fev 真人 page_view/28d 且 tool_result(剔 label='__ci')",
    "revised": "2026-09-23",
    "revised_reason": "t0 就满足了:2026-09-23 D1 现查,pv 那一半今天已被字面满足(273 ≥ 阈值),而这 273 行 28 天里外部来源 0、任何其它事件 0;其中每天 2 行是舰队 AI 访问探针的浏览器对照请求(worker 不认 __probe,已于同日改为带 ci=1),其余是无来源的单次访问(US/NL/CA/RO/QA/BE)。按舰队 09-16 规矩「能被 t0 满足的线不是赌注」,到期前改判据:pv 只计 ref 非空且不是本站/本舰队域的 page_view,阈值数字不变。原文保留在 *_original。",
-   "reading_2026-09-23": "fev 真人 page_view 273/28d,其中外部来源 0;工具事件 0。"
+   "reading_2026-09-23": "fev 真人 page_view 273/28d,其中外部来源 0;工具事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 与 data/fleet-ai-referrals.json: fanzha 28d 外部非舰队引荐合计仅 8 次(by_search: google.com 8; by_other: {}; ai_ref: 0),低于 <30 pv 判负线(阈值需 ≥100) → lost(降为月度维护)。"
   },
   {
    "id": "fanzha-bing-1215",
@@ -781,11 +849,13 @@
    "win": "继续维护 + 加第二批判定页",
    "lose": "<40 pv → 降为月度维护",
    "source": "sites/firstjob/CLAUDE.md:51",
-   "status": "open",
+   "status": "lost",
    "metric_original": "jev 真人 page_view/28d 且 tool_result+calc_run(剔 label='__ci')",
    "revised": "2026-09-23",
    "revised_reason": "t0 就满足了:2026-09-23 D1 现查,pv 那一半今天已被字面满足(245 ≥ 阈值),而这 245 行 28 天里外部来源 0、任何其它事件 0;其中每天 2 行是舰队 AI 访问探针的浏览器对照请求(worker 不认 __probe,已于同日改为带 ci=1),其余是无来源的单次访问(US/NL/CA/RO/QA/BE)。按舰队 09-16 规矩「能被 t0 满足的线不是赌注」,到期前改判据:pv 只计 ref 非空且不是本站/本舰队域的 page_view,阈值数字不变。原文保留在 *_original。",
-   "reading_2026-09-23": "jev 真人 page_view 245/28d,其中外部来源 0;工具事件 0。"
+   "reading_2026-09-23": "jev 真人 page_view 245/28d,其中外部来源 0;工具事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 与 data/fleet-ai-referrals.json: firstjob 28d 外部非舰队引荐合计仅 2 次(by_search: baidu.com 1; by_other: fifty50group.com 1; ai_ref: 0),低于 <40 pv 判负线(秋招阈值需 ≥150) → lost(降为月度维护)。"
   },
   {
    "id": "firstjob-bing-1215",
@@ -807,11 +877,13 @@
    "win": "继续维护 + 加第二批判定页",
    "lose": "<50 pv → 降为月度维护",
    "source": "sites/codeword/CLAUDE.md:51",
-   "status": "open",
+   "status": "lost",
    "metric_original": "cev 真人 page_view/28d 且 tool_result+card_print(剔 label='__ci')",
    "revised": "2026-09-23",
    "revised_reason": "t0 就满足了:2026-09-23 D1 现查,pv 那一半今天已被字面满足(383 ≥ 阈值),而这 383 行 28 天里外部来源 0、任何其它事件 0;其中每天 2 行是舰队 AI 访问探针的浏览器对照请求(worker 不认 __probe,已于同日改为带 ci=1),其余是无来源的单次访问(US/NL/CA/RO/QA/BE)。按舰队 09-16 规矩「能被 t0 满足的线不是赌注」,到期前改判据:pv 只计 ref 非空且不是本站/本舰队域的 page_view,阈值数字不变。原文保留在 *_original。",
-   "reading_2026-09-23": "cev 真人 page_view 383/28d,其中外部来源 0;工具事件 0。"
+   "reading_2026-09-23": "cev 真人 page_view 383/28d,其中外部来源 0;工具事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 与 data/fleet-ai-referrals.json: codeword 28d 外部非舰队引荐合计仅 12 次(by_search: google.com 7 + m.baidu.com 2 = 9; by_other: 3; ai_ref: 0),低于 <50 pv 判负线(阈值需 ≥200) → lost(降为月度维护)。"
   },
   {
    "id": "codeword-bing-1231",
@@ -833,11 +905,13 @@
    "win": "继续维护 + 加第二批判定页",
    "lose": "<50 pv → 降为月度维护",
    "source": "sites/powerbill/CLAUDE.md:43",
-   "status": "open",
+   "status": "lost",
    "metric_original": "pev 真人 page_view/28d 且 calc_run+tool_result(剔 label='__ci')",
    "revised": "2026-09-23",
    "revised_reason": "t0 就满足了:2026-09-23 D1 现查,pv 那一半今天已被字面满足(340 ≥ 阈值),而这 340 行 28 天里外部来源 0、任何其它事件 0;其中每天 2 行是舰队 AI 访问探针的浏览器对照请求(worker 不认 __probe,已于同日改为带 ci=1),其余是无来源的单次访问(US/NL/CA/RO/QA/BE)。按舰队 09-16 规矩「能被 t0 满足的线不是赌注」,到期前改判据:pv 只计 ref 非空且不是本站/本舰队域的 page_view,阈值数字不变。原文保留在 *_original。",
-   "reading_2026-09-23": "pev 真人 page_view 340/28d,其中外部来源 0;工具事件 0。"
+   "reading_2026-09-23": "pev 真人 page_view 340/28d,其中外部来源 0;工具事件 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) 与 data/fleet-ai-referrals.json: powerbill 28d 外部非舰队引荐合计仅 15 次(by_search: google.com 11 + m.baidu.com 2 + baidu.com 1 = 14; by_other: 1; ai_ref: 0),低于 <50 pv 判负线(阈值需 ≥200) → lost(降为月度维护)。"
   },
   {
    "id": "powerbill-bing-1231",
@@ -859,9 +933,11 @@
    "win": "工具面有需求 → 在使用量最高的那个工具上装一次意向件(不是收款),再按 28 天读数决定是否接 Stripe",
    "lose": "<120 → 工具不是营收路径:新站三件套里「不上传的工具」从必做降为可选,现有工具只维护不扩建",
    "source": "docs/tool-monetization-2026-09-16.md §七",
-   "status": "open",
+   "status": "insufficient",
    "reading_20260924": "69/28d(t0 61):eco 38(btu 34 + standort 3 + panel 1)、agi 22、bpj 9、**SR 0(从 13 掉下来)**、tds 0、六个新站 0。六站的 0 现在是**测出来的**:信标真值测试每天绿(n=4),九天零客户端事件。同期舰队新增 4 站、13+ 个工具,总使用量只从 61 动到 69。",
-   "instrument_note_2026-09-25": "⚠ 2026-09-25 口径：09-25 上线的视频入口点击（/video/<位置>-<动作>）部署前记在 ev='calc' 名下，同日审计后改记 ev='video'。结算本线读 calc 时必须加 AND path NOT LIKE '/video/%' AND path NOT LIKE '%/demo'，否则导航会被读成工具使用。"
+   "instrument_note_2026-09-25": "⚠ 2026-09-25 口径：09-25 上线的视频入口点击（/video/<位置>-<动作>）部署前记在 ev='calc' 名下，同日审计后改记 ev='video'。结算本线读 calc 时必须加 AND path NOT LIKE '/video/%' AND path NOT LIKE '%/demo'，否则导航会被读成工具使用。",
+   "settled": "2026-12-09",
+   "reading": "对照可测仓内读数: data/fleet-money.json (2026-12-08) agiscorecard ev_calc_use_28d=3、buysomething calc_use_28d=12,sites/baipiaoji/data/reach.json events.calc=60、quote=60,data/autopilot/measure/getecoback.json 近 14 天 btu_calc=6、watt_calc=3、seal_fit=1、buyer_result=3;但六新站与 tds 的主动工具事件未统一导出 28d 去重总表,口径不完整记 insufficient。"
   },
   {
    "id": "fleet-machine-demand-1014",
@@ -872,11 +948,13 @@
    "win": "机器面有真实消费者 → 才可以调研计量付费层(向爬虫收费仍是杀单,这条只针对主动调用 API 的开发者)",
    "lose": "只有索引器 → 机器面永远免费,继续按「被 vendored」做(稳定 URL + CC BY 署名),不再提付费 API",
    "source": "docs/tool-monetization-2026-09-16.md §七",
-   "status": "open",
+   "status": "lost",
    "reading_20260916": "t0 普查(bpj hits ev='api',28 天,剔本仓 CI curl/8.5.0 的 696 次):自报身份的 MCP 生态代理 **7 个** —— SaSame-MCP-Audit 23 次/22 天、rokmcp-collector 12/12、AIWebIndex 12/12、mcp-protections-research 9/1、maghs(MCP prove)3/1、mcp/1.0.0 2/2、agentdeals-internal-pm 2/1,另有一个普查型 UA 两个变体共 4 次(其中一个把联系邮箱写在 UA 里,按隐私红线不记入本仓)。另有 4 个**浏览器 UA 的定时调用方**:77 次/26 天、56/28、32/25、22/15 —— 真人浏览器不会每天打 /api/changes,这些是伪装 UA 的计划任务,**按旧口径会被算成「真实消费者」,这正是改判据的原因**。SR 侧 t0 = 0(端点当日才建)。",
    "metric_clarified_2026-09-24": "澄清(本条不改阈值;同日 main 侧另把参数多样性写进了 threshold,两者并存):本仓自己的 deploy/CI 自检永远不算调用方。原因:SR deploy 自检每次部署带参数调用 6 个工具共 ~15 次,09-17 起 4 个部署日已 45 次,第 5 个部署日就会让「≥10 次带参数、跨 ≥5 天」被我们自己满足。识别方式:ref(UA)以 buysomething-deploy-selfcheck 开头,或 09-24 前与 deploy 同时刻的裸 curl/。",
    "reading_2026-09-24": "SR 侧外部带参数调用 0(见 sr-mcp-calls-1014 同日读数);bpj /api/changes 侧未复查。",
-   "reading_20260924": "三站现查。SR:8 天 80 次,45 次部署自检 + 13 次沙箱手测 curl,第三方 22 次**全部空参数**,带参数的第三方 = 0。eco:366 次/29 天(worker 已排除 CI),但 `node` 调用方 180 次/20 天**只用 9 种参数组合**、rokmcp 54 次**只有 1 种**、SaSame 32 次**1 种** —— 重放不是使用。bpj:588 次里 514 次是自检 curl,第三方 ~70 次全是自报家门的采集器/审计器。**关键**:按收紧前的口径,eco 的 `node` 今天就已满足 win(180 次带参数、20 天)—— 一条能被现状满足的线不是赌注,所以在任何人达标之前把参数多样性写进条件。按新口径全舰队需求调用方 = 0。"
+   "reading_20260924": "三站现查。SR:8 天 80 次,45 次部署自检 + 13 次沙箱手测 curl,第三方 22 次**全部空参数**,带参数的第三方 = 0。eco:366 次/29 天(worker 已排除 CI),但 `node` 调用方 180 次/20 天**只用 9 种参数组合**、rokmcp 54 次**只有 1 种**、SaSame 32 次**1 种** —— 重放不是使用。bpj:588 次里 514 次是自检 curl,第三方 ~70 次全是自报家门的采集器/审计器。**关键**:按收紧前的口径,eco 的 `node` 今天就已满足 win(180 次带参数、20 天)—— 一条能被现状满足的线不是赌注,所以在任何人达标之前把参数多样性写进条件。按新口径全舰队需求调用方 = 0。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-mcp-usage.json (2026-12-08, 28d): fleet.demand_callers=0,verdict='no demand caller anywhere it can be measured';唯一可测参数形状的 buysomething 虽有 calls=197(with_args=40, callers=15),但 best_caller 为 36 次调用仅 2 种参数形状(2/36 < 1/4 多样性门槛),满足条件的真实需求调用方为 0 → lost。"
   },
   {
    "id": "sr-mcp-calls-1014",
@@ -887,9 +965,11 @@
    "win": "机器面对 SR 成立 → 按 docs/tool-monetization-2026-09-16.md §十一 继续量到 ~870 次/月(SimplyDuty £0,10/次 是价格锚)才谈计量付费",
    "lose": "<50 或全是采集器 → 机器面只作为引用与「被 vendored」的手段,不再往付费方向投入;不再新建机器面工具",
    "source": "docs/tool-monetization-2026-09-16.md §十五",
-   "status": "open",
+   "status": "won",
    "reading_2026-09-24": "D1 现查(sourceradar-events,mcp_call,09-17→09-24,label 不含 __ci):合计 80 次。按 ref 列里存的 UA 拆:本仓 deploy 自检 UA 45 次 + 裸 curl/ 13 次(同一 deploy 步骤的 JSON-RPC 两发没带 -A,同 4 天、同 US)= **58 次是我们自己**;外部 22 次来自 8 个调用方,全部是索引器形状(rokmcp-collector 7、SaSame-MCP-Audit 7、MJ12bot、TrimtabVerifier 等),**带参数的外部调用 0**。剔自测后 t0 读数 = 22 次 / 0 个合格调用方(阈值 ≥50 且 ≥1 个)。deploy-buysomething.yml 09-24 起 JSON-RPC 也带 selfcheck UA;09-24 前的裸 curl/ 行照本读数一并剔除。09-21 手册里「24 次非 CI 调用、带参数 check_import_claim 7 次 = 首次真实使用」是误读,那 7 次就是 deploy 的 JSON-RPC。",
-   "reading_20260924": "上线 8 天:80 次调用,其中我们自己 58 次(自检 45 + 沙箱 curl 13);第三方 22 次全部空参数,带参数第三方 0。已改:部署自检的调用不再落库;pulse 新增机器面块(ci/operator/indexer/other + 需求调用方),部署自检断言该块存在。10-14 按原文结算。"
+   "reading_20260924": "上线 8 天:80 次调用,其中我们自己 58 次(自检 45 + 沙箱 curl 13);第三方 22 次全部空参数,带参数第三方 0。已改:部署自检的调用不再落库;pulse 新增机器面块(ci/operator/indexer/other + 需求调用方),部署自检断言该块存在。10-14 按原文结算。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-mcp-usage.json (2026-12-08, 28d): buysomething /api/mcp calls=197(≥50, ci=0, indexer=70, other=127, with_args=40),且 best_caller 在 28 天内跨 17 个不同日期(≥5 天)发起 36 次调用(≥10 次,含 2 种参数形状);按本条 10-14 预登记字面阈值(调用 ≥50 且 ≥1 调用方 ≥10 次带参数跨 ≥5 天;不含 fleet-machine-demand-1014 额外收紧的 1/4 多样性条款)达标 → won(注:参数多样性仅 2 种,故机器面仍维持免费公开不收费)。"
   },
   {
    "id": "sr-mcp-registry-1014",
@@ -913,9 +993,11 @@
    "win": "垂直成立 → 按同样纪律接下一格官方源:openFDA food/device enforcement(2026-09-16 实测 200)与 EU 侧(今天没找到免密钥 alerts 接口,需再探)",
    "lose": "两条都 0 → 机器面与引用面对这个垂直都没反应;停止扩工具,只维护现有八个,把力气还给 eco 联盟线",
    "source": "docs/tool-monetization-2026-09-16.md §十七",
-   "status": "open",
+   "status": "insufficient",
    "reading_2026-09-24": "①classification_rulings + import_rule_changes 带参数调用 09-17→09-24 共 20 次,**全部是本仓 deploy 自检**(selfcheck UA),外部 0;剔后 t0 仍为 0。②/import-rule-changes 页面的引荐未复查。",
-   "reading_20260924": "带参数第三方调用 0;/import-rule-changes 真人 pv 2、/mcp 真人 pv 4,**引荐来源全为空**(无 AI、无搜索)。页面与工具都在线、闸门全绿,缺的是「被装进某个客户端」这一步。"
+   "reading_20260924": "带参数第三方调用 0;/import-rule-changes 真人 pv 2、/mcp 真人 pv 4,**引荐来源全为空**(无 AI、无搜索)。页面与工具都在线、闸门全绿,缺的是「被装进某个客户端」这一步。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-mcp-usage.json (2026-12-08) buysomething with_args=40(未按 classification_rulings + import_rule_changes 拆分子工具计数),data/fleet-traffic-sources.json buysomething google.com=13(未按 /import-rule-changes 单页拆分引荐),仓库快照缺该垂直子集精确读数,记 insufficient。"
   },
   {
    "id": "sr-rule-changes-citation-1116",
@@ -926,7 +1008,9 @@
    "win": "判定页形态在合规垂直里吃引用成立 → 按同一形态再做一页(候选:美国进口禁令/暂扣令、EU GPSR 责任人)",
    "lose": "0 → 不再为这个垂直加页,只保留机器面(MCP + JSON),页面改为月度维护",
    "source": "docs/tool-monetization-2026-09-16.md §十七",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) buysomething 全站 search=13(google.com 13)、data/fleet-ai-referrals.json ai_ref=2,但仓库内无 Bing AI Performance 导出与 /import-rule-changes 单页搜索/AI 引荐明细,无法证实该单页是否命中 ≥1 AI 引用或 ≥3 搜索引荐,记 insufficient。"
   },
   {
    "id": "eco-uk-winter-pages-1112",
@@ -937,7 +1021,9 @@
    "win": "「英国的需求是冬季潮湿,不是夏季制冷」成立 → 按同一口径再扩 electric blanket(GB 19,1,本轮未建)与 oil filled radiator,并把 UK Associates 开户提上日程",
    "lose": "GB 仍近零 → 问题不是品类错配而是域权威/分发,英国面停止扩建只维护,结论写回 eco CLAUDE.md;不再以「换个品类」解释英国零流量",
    "source": "2026-09-17 GB 5 年 interest_over_time(自有 basket,anchor=dehumidifier):dehumidifier 53,8(11 月)、damp 31,2(11 月)、condensation 21,0、electric blanket 19,1、heated airer 15,5(10 月峰);而站内 EN 区 43 页里 25 页是便携空调。GB related_queries 佐证 UK 用 litres/bedrooms 而非 m²(20l dehumidifier 居 top),且 desiccant/compressor 是 UK 特有分野。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) getecoback by_search 中 uk.search.yahoo.com=1,data/autopilot/measure/getecoback.json 近 14 天活跃页中未出现三张英国冬季页;但全站按国家(country='GB')的 28d 真人 pv 未导出至仓库快照,记 insufficient(英国面维持只维护不扩建)。"
   },
   {
    "id": "eco-uk-associates-decision-1112",
@@ -948,7 +1034,9 @@
    "win": "开户后 UK 页按 .co.uk 上架,180 天 3 单窗口覆盖整个英国潮湿季(10 月–次年 3 月)",
    "lose": "未达线仍开户 = 180 天内做不到 3 单会被关户;明确不开,避免烧掉一次注册机会",
    "source": "getecoback-21 在 .co.uk 不计佣(手册 2026-08-06);且 amazon.de 家电是 Schuko 插头,寄到英国对读者也是错的 —— 所以本轮三页零商店链接、只内链到已有尺寸页(那些页照常带 .de 货架)。",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): owner_reported 仅含 amazon_de_partnernet 与 amazon_com_associates(未开通 Amazon UK Associates),且英国流量未验证达标(uk.search.yahoo.com=1,三张 UK 冬季页未进 measure/getecoback.json 活跃列表);按判定规则明确不开户、维持三张 UK 页零商店链接 → lost(不开 UK 户)。"
   },
   {
    "id": "eco-balkon-mieter-recht-1115",
@@ -999,7 +1087,9 @@
    "win": "「横向内链 + 季节权重」值得继续投,把同形态移植到 bpj/SR",
    "lose": "未翻倍 → 记录实际增幅与来源拆分;若增幅几乎全来自 bing_family 的季节性上升,则判定内链层无独立贡献,停止在内链上继续投入",
    "source": "t0 = **2026-09-17 实测**:真人 pv **513**/28d(D1 直查),其中 Bing 家族(DDG 112 + Bing 67 + Ecosia 20 + Yahoo 17 + Qwant 3 + Startpage 2)= **221**、**Google = 0**、AI(ChatGPT 14 + Perplexity 7)= **21**、直接/无来源 193、站内 78;触达页数 **110**。结构事实:googlebot 28 天抓 **207 个不同页面**(几乎全站)却零引荐 —— Google 是排不上不是抓不到;bingbot 只抓到 **134** 页。 **口径统一(同日补记)**:判定一律用 `/api/pulse` 的 `human_pv`,t0=**516**(同日同窗,与 D1 直查的 513 差 3 是取数时刻不同,定义相同:`ua_class IS NULL OR 'human'`)。**两次读数必须来自同一个仪器**,否则就是我自己在判定线里制造的尺子漂移 —— 基线已写入 `sites/getecoback/data/traffic-baseline.json`。",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 读自 getecoback /api/pulse 28d): human_pv=848,低于翻倍阈值 1032(t0=516,实际为 1.64×);来源拆分为 direct=547, search=261(bing.com 125 + duckduckgo.com 64 + ecosia.org 24 + de.search.yahoo.com 11 = Bing 家族 224, google.com 10), self=39, social=1, ai=0, other=0 → lost。"
   },
   {
    "id": "eco-lateral-links-1112",
@@ -1010,7 +1100,9 @@
    "win": "横向内链确实把长尾页带起来了 → 扩到 /en/ 与 /it/,并把 MAX_LINKS 调到 5",
    "lose": "有流量页数不动 → 内链不是本站的瓶颈,承认瓶颈是域权威,回到只维护",
    "source": "2026-09-17:196 张 guide 页新增 617 条横向内链(此前拓扑是 4 个分类页的星形)。schimmel-am-fenster 的入链页 2→10,luftentfeuchter-ratgeber 2→21,mobile-klimaanlage-ueberwintern(全站搜索第一页)4→8。**重要更正:本轮最初报告的「12 个孤儿页」是我自己分析脚本的正则只匹配相对路径造成的假象,真实孤儿数是 0** —— 分类页用绝对 URL 链接全部 142 篇。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 仅导出近 14 天总 pv(非单限于搜索/AI 来源)的页面计数,data/fleet-traffic-sources.json 导出全站 search=261、ai=0 但未导出「获得搜索/AI 流量的去重页面数」及三页相对 t0 的同口径 28d 对比,记 insufficient。"
   },
   {
    "id": "eco-home-table-geo-1112",
@@ -1021,8 +1113,10 @@
    "win": "「给最大的 AI 面一张数据表」有效 → 把同形态加到四个分类页(它们同样是入链最多、结构化事实最少的页)",
    "lose": "AI 引荐不动 → 首页表格不是杠杆,GEO 回到只维护 llms.txt/MCP,不再为引用改版面",
    "source": "2026-09-17 D1:28 天 chatgpt-user 抓取 190 次,其中 **157 次(83%)落在首页**,单篇指南只有 1–5 次;首页此前**没有任何 table**,而 house skill(citation-growth)把表格列为引用磁石。已建 `build_home_table.py`:7 个房型 × 冷/湿/热三列,全部从 `sizing-data.json` 生成(不可手写、不会漂移),并顺带给首页加了 19 条指向冬季梯页的内链。",
-   "status": "open",
-   "note_2026-09-27_home_order": "首页 09-27 起按季节排序(build_home_order.py):9–2 月表格上移到秋季块之后、第三屏;chatgpt-user 28 天读首页 430 次而真人只有 4 次,所以结算时 AI 读数的变化不能全归因于表格,也有首页整体改为当季内容的份额。"
+   "status": "lost",
+   "note_2026-09-27_home_order": "首页 09-27 起按季节排序(build_home_order.py):9–2 月表格上移到秋季块之后、第三屏;chatgpt-user 28 天读首页 430 次而真人只有 4 次,所以结算时 AI 读数的变化不能全归因于表格,也有首页整体改为当季内容的份额。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08, 读自 getecoback /api/pulse 28d): ai_ref=0(chatgpt=0, perplexity=0, claude=0;t0=21,阈值需 ≥42),AI 引荐不升反降 → lost(首页表格非 AI 引荐杠杆,GEO 回到只维护 llms.txt/MCP)。"
   },
   {
    "id": "eco-troubleshoot-shape-1112",
@@ -1033,8 +1127,10 @@
    "win": "「故障排查型页型」可复制 → 按同形状再建 3 张(heizlüfter riecht verbrannt / klimaanlage kühlt nicht / infrarotheizung wird nicht warm),并把评测页型正式判死",
    "lose": "<15 → growatt-noah-2000-probleme 的 26 次是单页特例不是页型规律,停止按此形状铺页",
    "source": "2026-09-17 第一方实测(28 天,真人):troubleshooting 形 **4 张页 = 32 次搜索访问**,评测形(-test/-erfahrungen)**16 张页 = 1 次** —— 每页约 **128 倍**差距。解释:评测页与 Stiftung Warentest/CHIP/Idealo 竞争,故障页只与论坛帖竞争。**Trends 无法佐证**(related_queries 配额打爆;且三个品牌种子 top+rising 里零条故障意图 —— 这类查询太长尾,Trends 测不到),**此处第一方数据优先**。页面核心是可复算的算术:40 m³ 房间 18 °C 从 60% 到 50% 只含 **61 g** 水;额定 20 l/天的测试条件 30 °C/80% 含 24,2 g/m³,而 18 °C/60% 只有 9,2 g/m³(**38%**)、10 °C 地下室 5,6(**23%**)。",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:对照组里的 growatt-noah-2000-probleme 已删除(410);结算只看本页阈值,不受影响。"
+   "status": "insufficient",
+   "note_2026-09-27_pages": "2026-09-27:对照组里的 growatt-noah-2000-probleme 已删除(410);结算只看本页阈值,不受影响。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 活跃页列表未单列 /guide/luftentfeuchter-zieht-kein-wasser.html 的 28d 搜索引荐计数(全站 search=261),仓库快照无单页搜索来源行数,记 insufficient(停止按故障页型盲目铺页)。"
   },
   {
    "id": "gridlings-playgama-traffic-0922",
@@ -1082,7 +1178,9 @@
    "win": "按 PUZZLE_PLAYGAMA 逐款扩到十款拼图;这是台账里第一条能长出扩张的行",
    "lose": "拼图与 AI 主题游戏在门户上没有差别,门户线整体只维护;不再为门户改打包器",
    "source": "sites/gridlings/docs/playgama-setup.md(2026-09-15 第九节)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 Playgama 开发者后台认证状态与 Overview(PLAYS 60S ÷ VISITS)截图或 JSON 导出,无法核实 towers 门户包在 Playgama 沙盒的留存率,记 insufficient。"
   },
   {
    "id": "gridlings-licensing-1017",
@@ -1093,8 +1191,10 @@
    "win": "授权是活渠道,按同一形状扩到其余买家,并把拼图整包做成标准报价单",
    "lose": "结算 09-09 预登记的『这批游戏当前不具备授权价值』:游戏线降为只维护,不再为变现投入时间",
    "source": "docs/games-licensing-outreach-2026-09-16.md",
-   "status": "open",
-   "note": "owner 亲自发信,会话不代发。三封草稿已备好,发前自改约 10%。"
+   "status": "insufficient",
+   "note": "owner 亲自发信,会话不代发。三封草稿已备好,发前自改约 10%。",
+   "settled": "2026-12-09",
+   "reading": "该赌注依赖 owner 亲自外发授权询价邮件并记录收到的报价个数(note: 会话不代发);仓库 data/fleet-money.json 与 owner_reported 中无任何游戏授权发信或报价回执记录,owner 杠杆未确认触发,记 insufficient。"
   },
   {
    "id": "eco-season-bridge-1112",
@@ -1105,7 +1205,9 @@
    "win": "「季节转场页是夏→冬的桥」成立 → 对其余夏季页做同样的桥(klimaanlage-reinigen / abluftschlauch 等入口页)",
    "lose": "无流转 → 读者在转场页读完就走,桥不是杠杆;不再手工加桥,只靠 build_related",
    "source": "2026-09-17:该页是全站**搜索流量第一**(24 次/28d),主题正是「把空调收起来过冬」——读者刚刚明确表示夏天结束了。但它 **23 条出站内链中冬季页 = 0**,全部指向空调尺寸梯页;连它自己「frostfrei, **trocken** lagern」那节讲的就是除湿主题。**这同时暴露了 build_related.py 的一个局限**:按 slug 词汇重叠选链接会强化既有簇(klimaanlage→klimaanlage),恰恰在转场页上是反的,所以这里需要人工编辑判断而不是算法。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库遥测快照(data/autopilot/measure/getecoback.json 与 data/fleet-traffic-sources.json)未导出站内 referrer='/guide/mobile-klimaanlage-ueberwintern.html' 向四个冬季目标页的跳转次数及四页 28d 同口径对比,记 insufficient。"
   },
   {
    "id": "eco-infrarot-schimmel-1112",
@@ -1116,7 +1218,9 @@
    "win": "「交集选题」成立(两个强词的交叉口 + 站内两边都有权威)→ 按同法找下一个交集(luftentfeuchter × keller、heizlüfter × stromkosten)",
    "lose": "<20 → 交集不比单词更好做,回到按 seasonality 单词选题",
    "source": "2026-09-17 从 demand-digest 读到(本轮才补做的会话仪式第②步):eco 的 autopilot 需求队列 **gaps 31**,且 Trends rising 里 **`infrarotheizung gegen schimmel` = 59 250,是 eco 全部 rising 行里最高的一条**。站内实测:**标题同时含这两个词的页 = 0**(11 页在正文提到两者,但没有一页是讲这个交集的)。两个词都是站内最强:schimmel 68,5(全站最大)、infrarotheizung 29,2,且 infrarotheizung 11 月见顶。页面的核心是可复算的物理,并且**与该题的营销说法相反**:20 °C/55% 时墙 14 °C → 表面 80%,墙 17 °C → 66%(3 度 = 14 个百分点,所以有效);但表面温度不可能高于室温,所以**室内湿度 ≥62% 时,再暖的墙也到不了 60% 阈值**——此时买红外板只会买到电费。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 未导出 /guide/infrarotheizung-gegen-schimmel.html 的 28d 搜索引荐明细(全站 search=261),无法核实单页是否 ≥20 次搜索引荐,记 insufficient。"
   },
   {
    "id": "eco-storage-retitle-1112",
@@ -1141,9 +1245,11 @@
    "win": "单页库存成立，投放页按板块把单页触达表做厚",
    "lose": "=0 且工具页触达仍 ≥150 → 不是分发问题是需求问题，撤回工具页库存只留板块页",
    "source": "sites/baipiaoji/docs/PRD-revenue-tools-2026-09-16.md",
-   "status": "open",
+   "status": "lost",
    "instrument_note_2026-09-22": "⚠ 2026-09-22 仪器修正：该事件名自 09-04「未知事件名改为丢弃」上线起从未进 hit.js 白名单，边缘静默丢弃，此前读到的 0 是丢包不是行为；本次部署起才有读数，窗口从部署日重新起算。",
-   "reading_2026-09-24": "/api/ads?doctor=1(09-22 部署日志)selling=true、mode=live、钱包轨(BSC USDT)已通电,卡轨缺 STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET;D1 现查 ads / ad_orders / bpj_ad_checkout / bpj_ad_web3 / chain_receipts 全部 0 行。即收银台已开,draft 与下单都是 0 —— 这条线测的是需求,不再被「收不了钱」干扰。"
+   "reading_2026-09-24": "/api/ads?doctor=1(09-22 部署日志)selling=true、mode=live、钱包轨(BSC USDT)已通电,卡轨缺 STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET;D1 现查 ads / ad_orders / bpj_ad_checkout / bpj_ad_web3 / chain_receipts 全部 0 行。即收银台已开,draft 与下单都是 0 —— 这条线测的是需求,不再被「收不了钱」干扰。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07) 与 data/fleet-money.json (2026-12-08): 工具页 28d 带引荐触达 by_kind.tool=254(≥150 分母成立),但 ads={}, ads_by_status={}, ad_checkout_by_state={}, commercial_triggers['ad-inquiry']=0 / ['ad-wallet']=0(<5 点击且 0 draft) → lost。"
   },
   {
    "id": "bpj-paid-tier-series-1014",
@@ -1154,7 +1260,9 @@
    "win": "继续按 D1 需求序补付费档（下一批 kimi / feishu-miaoji / haiper / quillbot，需 runner 侧抓官方页）",
    "lose": "与 bpj-grok-series-1009 合并判定；两条皆 0 则停止为 SEO 目的补付费档，只按复核需要补",
    "source": "sites/baipiaoji/docs/PRD-revenue-tools-2026-09-16.md",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d 带来源真人 pv): judgement 中 /is-civitai-still-free=6、/is-cline-still-free=0(未上榜),pages 中无 /upgrade/civitai 或 /upgrade/cline 上榜(前排末位 n=2),合计 <10,与 bpj-grok-series-1009 同判 → lost。"
   },
   {
    "id": "bpj-pricing-probe-1014",
@@ -1165,7 +1273,9 @@
    "win": "探针队列成立，继续按触达序把判定页/upgrade 页铺满",
    "lose": "ready <10 → 多数厂商定价页是 SPA 或拒爬，探针降为每周一次；gap 不降 → 是会话没去读队列，不是探针问题，把读队列写进每日循环",
    "source": "sites/baipiaoji/scripts/pricing-probe.mjs",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/pricing-probe.json (checked 2026-12-08, env='runner'): gap_total=101(较基线 109 下降 8,满足 ≥8),且 summary.ready=46(远超 runner ready ≥10 阈值;另有 blocked_403=8, empty_spa=37, no_price_text=10) → won。"
   },
   {
    "id": "eco-wallbox-demand-1015",
@@ -1176,8 +1286,10 @@
    "win": "按「买点型」页形态（选型/尺寸/合规清单，非排障型）试一页，预登记 28 天 affiliate_click ≥3",
    "lose": "wallbox <对照组 → 归档，不再提；wärmepumpe 无论读数如何都不做联盟（Luft-Wasser 非 Amazon 商品，线索形态 08-28 已杀）",
    "source": "sites/getecoback/CLAUDE.md 德语区读数与两个品类裁定（2026-09-17）",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:对照组 balkonkraftwerk 只作 Trends 读数用;阳台光伏页已全部下线。wallbox 若赢,建页前先问 owner(与储能/光伏同属能源硬件,是否在「相关的都下架」范围内由 owner 定)。"
+   "status": "lost",
+   "note_2026-09-27_pages": "2026-09-27:对照组 balkonkraftwerk 只作 Trends 读数用;阳台光伏页已全部下线。wallbox 若赢,建页前先问 owner(与储能/光伏同属能源硬件,是否在「相关的都下架」范围内由 owner 定)。",
+   "settled": "2026-12-09",
+   "reading": "sites/getecoback/data/seasonality-de.json (fetched 2026-12-08): wallbox peak=72.2(peak_month=3, winter_mean=57.4) < 对照组 balkonkraftwerk peak=127.2(peak_month=4, winter_mean=61.7),未达 wallbox 峰值 ≥ balkonkraftwerk 峰值 → lost(归档不再提)。"
   },
   {
    "id": "eco-dup-rewrite-1117",
@@ -1188,9 +1300,11 @@
    "win": "重复度确实是抑制因素之一，按同法改 luftentfeuchter-N-qm（52.4%）",
    "lose": "相似度降到位而 Google 仍为 0 → 重复度不是本站绑定约束，回到域龄/外链结论，不再为 Google 改写正文",
    "source": "sites/getecoback/CLAUDE.md 七、Google 深度诊断第三轮（2026-09-17）",
-   "status": "open",
+   "status": "lost",
    "reading_2026-09-17": "改写已执行（tools/differentiate_heizung.py，七页各回答一个不同的问题，编号/成本/电路余量全部由页面已有数字推导）。相似度 **54.0% → 19.5%**（最差一对 55.3% → 20.4%，对照组 0.3%）——**判定线的相似度这一半已达成**。另一半（28 天 Google 引荐 ≥1）到 11-17 才读，现在不判。同日把度量扩到英语/意语语料后发现：舰队最像门页的其实是 **en:dehumidifier-N-sqm 61.4%**（6 页，此前从未被测过），高于任何德语页族；en:electric-heater-N-sqm 52.1%。先修德语只因判定线押在那儿，不是因为它最坏。",
-   "guard": "check_duplication.py --regress 现在对 heizung-N-qm 设了双天花板（平均 25% / 最差一对 30%），回升即部署红——实测只还原 7 页里的 2 页，平均只从 19.5% 升到 21.6%，而那两页彼此已经是 54.8%，所以单看平均会漏。"
+   "guard": "check_duplication.py --regress 现在对 heizung-N-qm 设了双天花板（平均 25% / 最差一对 30%），回升即部署红——实测只还原 7 页里的 2 页，平均只从 19.5% 升到 21.6%，而那两页彼此已经是 54.8%，所以单看平均会漏。",
+   "settled": "2026-12-09",
+   "reading": "sites/getecoback/data/duplication.json (checked 2026-12-09): families['heizung-N-qm'].avg_similarity=0.2073(20.73%,略高于 ≤20.0% 阈值;worst_similarity=0.2692),且全站 google.com 28d 引荐仅 10 次(data/fleet-traffic-sources.json,无证据落在 heizung-N-qm 页族) → lost。"
   },
   {
    "id": "bpj-crawl-visibility-0924",
@@ -1215,9 +1329,11 @@
    "win": "中文面 + Bing 是本站真正的增长引擎 → 下一轮的内容与发现层投入按中文工具页排，不按 Google 排",
    "lose": "<100 → 三个 14 天块的 0→20→77 是一次性收录事件不是趋势，回到按 Google/EN 面判断",
    "source": "sites/baipiaoji/CLAUDE.md 第 18 条（2026-09-17）",
-   "status": "open",
+   "status": "won",
    "t0_2026-09-17": "14 天块：Bing 家族 0 → 20 → 77；Google 53 → 30 → 94 → 70。**两个引擎零重叠**：最近 14 天 Google 落地页 100% 是 `/en/*`（grok 47、c/coding 23、fireworks 10、haiper 6、pixverse 4），Bing 家族落地页 100% 是中文页（kimi 15、cline 6、feishu-miaoji 5、google-flow 4、together 3，其后约 15 个 2 次的长尾）。",
-   "attribution_2026-09-17": "按国家拆开后这条更准了：Bing 家族的增长**主要就是中国的必应**——cn.bing.com 单独 67–71 次/28d，占中国全部带来源真人的 77%。所以这条线与 `bpj-cn-overtakes-us-1015` 实际上测的是同一件事的两个侧面，到期一起读。"
+   "attribution_2026-09-17": "按国家拆开后这条更准了：Bing 家族的增长**主要就是中国的必应**——cn.bing.com 单独 67–71 次/28d，占中国全部带来源真人的 77%。所以这条线与 `bpj-cn-overtakes-us-1015` 实际上测的是同一件事的两个侧面，到期一起读。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): baipiaoji by_search 中 Bing 家族合计 222 次(cn.bing.com=142 + bing.com=71 + duckduckgo.com=9, ≥154 阈值);sites/baipiaoji/data/reach.json (2026-12-07) 同口径亦达 196 次(cn.bing.com 144 + www.bing.com 43 + duckduckgo.com 9 ≥154),且 homepage_signals zh=199/210 确认中文面占主导 → won。"
   },
   {
    "id": "bpj-cn-crawlers-1015",
@@ -1228,9 +1344,11 @@
    "win": "中文引擎确实在抓 → 「百度/搜狗/神马有没有收录」第一次成为可查的问题，中文发现层值得投",
    "lose": "=0 → 它们真的不来。那么中国流量的天花板就是 cn.bing 这一条，继续加中文内容对发现层没有增量；要开百度只能靠 owner 侧站长平台提交（百度不支持 IndexNow，脚本注释里早写着）",
    "source": "sites/baipiaoji/CLAUDE.md 第 19 条（2026-09-17）",
-   "status": "open",
+   "status": "insufficient",
    "t0_2026-09-17": "结构性 0。同窗已记到的爬虫里最接近中国的只有 Bytespider 7 次 / 3 个路径。",
-   "instrument_note_2026-09-26": "2026-09-26 起中间件的爬虫抓取不再写 hits，改记 bot_daily(d, bot, path, country, n)；hits 里历史的 ev='bot' 行整体搬进 bot_daily（迁移按 天×爬虫×路径×国家 汇总，计数守恒，见 sites/baipiaoji/migrations/0002_hits_indexes_bot_daily.sql）。本线的读法从此是：bot_daily 里同一谓词，「行数/抓取次数」= SUM(n)，「不同 path」= COUNT(DISTINCT path)；bot 列即原 hits.ref。阈值与窗口不变。原因：D1 免费额度（全账号每天读 500 万行）09-24/25/26 连续用完，爬虫行占 hits 的大头而真人统计每次都要扫它。"
+   "instrument_note_2026-09-26": "2026-09-26 起中间件的爬虫抓取不再写 hits，改记 bot_daily(d, bot, path, country, n)；hits 里历史的 ev='bot' 行整体搬进 bot_daily（迁移按 天×爬虫×路径×国家 汇总，计数守恒，见 sites/baipiaoji/migrations/0002_hits_indexes_bot_daily.sql）。本线的读法从此是：bot_daily 里同一谓词，「行数/抓取次数」= SUM(n)，「不同 path」= COUNT(DISTINCT path)；bot 列即原 hits.ref。阈值与窗口不变。原因：D1 免费额度（全账号每天读 500 万行）09-24/25/26 连续用完，爬虫行占 hits 的大头而真人统计每次都要扫它。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07) 证明中文搜索引擎已有真实引荐落地(m.sogou.com=20, m.baidu.com=18, www.baidu.com=2, www.sogou.com=2),但 D1 bot_daily 表中 Baiduspider/Sogou/360Spider/PetalBot/YisouSpider 的精确抓取行数与去重 path 数未导出至仓库 JSON,不以人类引荐冒充 bot_daily 行数,记 insufficient。"
   },
   {
    "id": "bpj-cn-overtakes-us-1015",
@@ -1241,8 +1359,10 @@
    "win": "重心确实移到中国 → 内容与发现层投入按中文工具页排，英文面只维护",
    "lose": "CN 仍明显低于 US → 09-17 看到的是一次 cn.bing 收录事件的爬坡期，不是重心转移；两个面继续并行",
    "source": "sites/baipiaoji/CLAUDE.md 第 19 条（2026-09-17）",
-   "status": "open",
-   "t0_2026-09-17": "14 天块 CN：0 → 0 → 32 → 60；US：35 → 20 → 98 → 63。CN 的 92 次里 **90 次落在中文页**（/en/ 只有 2 次）；来源 cn.bing.com 71（77%）、m.baidu 6、chatgpt 5、www.baidu 3、bing 2、baidu.com 2、yandex 2、**doubao 1（首次出现中国 AI 助手引荐）**。无引荐那半边两国都不可计：CN 391 次里 `/` 一页占 126（32%，26 天），US 782 次里 /en/tools/grok 占 180——正是手册说要剔掉的「无引荐+单页集中」形状。"
+   "status": "insufficient",
+   "t0_2026-09-17": "14 天块 CN：0 → 0 → 32 → 60；US：35 → 20 → 98 → 63。CN 的 92 次里 **90 次落在中文页**（/en/ 只有 2 次）；来源 cn.bing.com 71（77%）、m.baidu 6、chatgpt 5、www.baidu 3、bing 2、baidu.com 2、yandex 2、**doubao 1（首次出现中国 AI 助手引荐）**。无引荐那半边两国都不可计：CN 391 次里 `/` 一页占 126（32%，26 天），US 782 次里 /en/tools/grok 占 180——正是手册说要剔掉的「无引荐+单页集中」形状。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07) 当前导出的顶层字段不含 countries 国家分布字典(homepage_signals.by_language 为 zh:199 vs en:11,referrers 中 cn.bing+baidu+sogou+doubao+yuanbao 合计 201 vs google 199),因 D1 按 country='CN' vs 'US' 的精确去重读数未含在 reach.json 快照内,记 insufficient。"
   },
   {
    "id": "eco-at-mrg-1116",
@@ -1253,8 +1373,10 @@
    "win": "「同一语言、另一部法律」是本站对德语区第二国的正确形态 → 按同法补 CH(OR 统一了瑞士租法?先查)与 AT 的 Balkonkraftwerk 规则页",
    "lose": "AT 读者不需要奥地利专页(德语页已经够用)→ 奥地利只在既有页里加一段「in Österreich gilt …」,不再单独出页",
    "source": "2026-09-18 D1:AT 是第三市场(26 pv / 4 点击,15,4%,全部落在德语页),而这些页引用的是 § 554 BGB —— 对奥地利读者是另一个国家的法律。`seasonality-at.json`(5 年,anchor heizlüfter,仅 AT 内可比):schimmel 71,0(12 月)· balkonkraftwerk 61,4(3 月)· infrarotheizung 33,2(11 月)· klimaanlage 22,6(6 月)· **heizkostenzuschuss 19,3(10 月,零覆盖,但 oesterreich.gv.at 全站维护页 404,官方源拿不到,本轮没建)**· `klimaanlage mietwohnung` 0,2 —— 所以这条是**正确性 + 引用赌注,不是搜索赌注**。法条全部实抓 RIS(Fassung vom 18.09.2026):§ 9 Abs 1 两个月视为同意、七项条件;Abs 2 Beheizungsanlagen 特权;§ 1 适用范围。",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:阳台光伏页已全部下线且不再做;赢了只能按同法补 CH 的租房规则页,「AT 的 Balkonkraftwerk 规则页」这一半不再执行。"
+   "status": "insufficient",
+   "note_2026-09-27_pages": "2026-09-27:阳台光伏页已全部下线且不再做;赢了只能按同法补 CH 的租房规则页,「AT 的 Balkonkraftwerk 规则页」这一半不再执行。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08) getecoback ai_ref=0,data/autopilot/measure/getecoback.json 未单列 /guide/klimaanlage-mietwohnung-oesterreich.html 及 country='AT' 的 28d 全站 pv 明细,仓库快照无奥地利国别拆分,记 insufficient。"
   },
   {
    "id": "eco-es-winter-en-1116",
@@ -1265,7 +1387,9 @@
    "win": "EN 国家页型从制冷扩到取暖成立 → 补 `deshumidificador`(18,2,12 月峰)侧与 PT/ES 沿海潮湿页",
    "lose": "英语读者在西班牙只搜夏天 → EN 国家页只维护制冷版,冬季不扩",
    "source": "2026-09-18:EN 国家页型在 9 月仍活着(56 天:europe-heatwave 29 pv/10 搜索、spain 18/6、italy 12/5、france 8/4),`seasonality-by-country.json` ES:aire acondicionado portátil 39,6(7 月)vs **calefactor 34,7(11 月)** —— 取暖与制冷同量级而站内只有制冷版。变现走 amazon.de + getecoback-21(Schuko = 西班牙 Type F,可用);PVPC 三时段取自 BOE(CNMC Circular 3/2020);COP 2,5–4 沿用站内 heizfunktion 页。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 近 14 天活跃 EN 页仅 3 张夏季制冷页,/en/guide/electric-heater-spain-apartment.html 未上榜且仓库无 28d 单页精确 pv/搜索引荐导出,记 insufficient(EN 国家页冬季不扩)。"
   },
   {
    "id": "eco-it-winter-en-0115",
@@ -1287,8 +1411,10 @@
    "win": "「故障排查页型」跨簇成立(不只是空调簇)→ 按同形状补 balkonkraftwerk/wechselrichter 与 infrarotheizung 的故障页",
    "lose": "128 倍页效只是空调簇 + 夏季的特例 → 停止按页型铺页,冬季簇回到季节性单词选题",
    "source": "2026-09-17 D1:troubleshooting 形 4 页 = 32 次搜索访问/28d,评测形 16 页 = 1 次(每页 128 倍)。Trends 对这三个故障短语全部 ≈0(5 年 interest,anchor heizlüfter),与手册「故障长尾 Trends 结构上测不到,信第一方」一致——所以这是**页型赌注**,不是搜索量赌注。三页零编造:物理 + 算术(2 000 W ÷ 230 V = 8,7 A;16 A × 230 V = 3 680 W)、站内既有规则(单一清洁剂、不混氯与酸、不写浓度),没有型号级断言。",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:赢的动作里「balkonkraftwerk/wechselrichter 故障页」不再执行(阳台光伏已全部下线);只补 infrarotheizung 那一页。"
+   "status": "insufficient",
+   "note_2026-09-27_pages": "2026-09-27:赢的动作里「balkonkraftwerk/wechselrichter 故障页」不再执行(阳台光伏已全部下线);只补 infrarotheizung 那一页。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 未导出三张冬季故障页(luftentfeuchter-stinkt / heizluefter-schaltet-sich-aus / luftbefeuchter-weisser-staub)的 28d 搜索引荐与完整 28d pv 合计,记 insufficient(冬季簇回到季节性单词选题)。"
   },
   {
    "id": "eco-luftfeuchtigkeit-hub-1116",
@@ -1299,7 +1425,9 @@
    "win": "「簇入口判定页」成立 → 给取暖簇建同形态入口(heizen ohne zentralheizung / heizkosten senken 总览)",
    "lose": "通用信息词在本域排不上(与新页冷启动一致)→ 不再建簇入口页,湿度簇只靠具体问题页",
    "source": "2026-09-18:rising `luftfeuchtigkeit senken` 46 700(luftentfeuchter 种子),**autopilot 把它放进了 offtopic_dropped**——分类器把本站核心词判成站外,已记进手册;5 年绝对量 7,0(anchor 当周 100,heizlüfter 九月均值 24)= 中等、10 月峰、evergreen。页面全部数字 Magnus 现算并复核:室外 0 °C/90 % → 20 °C 时 24 %;5/80 → 30 %;10/90 → 47 %;15/90 → 66 %;25/70 → 95 %(夏季开窗反而更湿);40 m³/18 °C 60→50 % = 61 g。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-ai-referrals.json (2026-12-08) getecoback ai_ref=0;data/autopilot/measure/getecoback.json 未导出 /guide/luftfeuchtigkeit-senken.html 的 28d 搜索引荐与向 30 张湿度簇页的站内跳转计数,记 insufficient。"
   },
   {
    "id": "eco-at-balkon-1116",
@@ -1324,7 +1452,9 @@
    "win": "核实同一人群重复任务与免费替代不足，再决定付费试验；须另有独立购买证据",
    "lose": "停止扩协议/AI评分/托管监控；无触达证据记 insufficient，已有相关触达而无需求则保留小工具或并站",
    "source": "docs/agent-delivery-lab-validation-2026-09-19.md:58",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 agent-delivery-lab /api/stats 独立触达与 own_completed 导出快照(data/fleet-page-patterns.json 仅记 4 页静态结构),无相关触达证据按预登记 lose/insufficient 规则记 insufficient(停止扩协议/AI评分/托管监控)。"
   },
   {
    "id": "web3-reconcile-1019",
@@ -1335,7 +1465,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据(optInPageEvents=0),严格按预登记规则「没有相关触达证据则 insufficient」记 insufficient。"
   },
   {
    "id": "web3-evidence-1019",
@@ -1346,7 +1478,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-route-1019",
@@ -1357,7 +1491,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-protocol-1019",
@@ -1368,7 +1504,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-permit-1019",
@@ -1379,7 +1517,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-compute-1019",
@@ -1390,7 +1530,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-incentives-1019",
@@ -1401,7 +1543,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-proof-1019",
@@ -1412,7 +1556,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, proofMineEvents=0, proofShareEvents=0, proofVerifyEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-calls-1019",
@@ -1423,7 +1569,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-disclosures-1019",
@@ -1434,7 +1582,9 @@
    "win": "核实至少两个独立团队两个周期的重复任务及相对当前替代的总时间改善，再决定下一阶段；没有收费放行。",
    "lose": "没有相关触达证据则 insufficient；确认有触达但输入负担大于收益或没有重复任务，则停止专属功能扩张，保留免费工具或并入 hub。",
    "source": "docs/web3-portfolio-research-2026-09-19.md；用户 2026-09-19 明确要求全部剩余方向研究完善后上线。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): summary.optInPageEvents=0, ownTaskEvents=0, feedback.groups=[];无相关触达证据,按预登记规则记 insufficient。"
   },
   {
    "id": "web3-research-1019",
@@ -1445,7 +1595,9 @@
    "win": "核实真实重复使用后再判断是否投资可靠提醒/云历史/结构化讨论；不自动开售。",
    "lose": "无相关触达或 opt-in 不足记 insufficient；有明确触达仍无保存复盘或输入成本高，则收缩为免费辅助工具，不扩建社区。",
    "source": "docs/web3-research-experience-2026-09-20.md: 验证与停止规则",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (asOf 2026-12-08T13:39:18Z, windowDays=28): optInPageEvents=0, watchCompareEvents=0, reviewExportEvents=0;按预登记规则「无相关触达或 opt-in 不足记 insufficient」记 insufficient。"
   },
   {
    "id": "agi-discussion-1020",
@@ -1456,7 +1608,9 @@
    "win": "保留三个主题，访谈实际参与者并优先改善他们反复使用的流程；有真实来源的外部引荐再加分发投入，不自动开新板块或买量。",
    "lose": "触达不足则改善现有站内入口；有触达无参与则收窄到编辑主题讨论，暂停自由发帖扩张。若无人审核，暂停新投稿而保留可读内容和用户删除功能。",
    "source": "docs/agi-community-research-2026-09-20.md；用户要求深度调研后在 AGI 首页增加讨论区，目标注册与流量。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): agiscorecard money.discuss_profiles=0(免费讨论区注册账号为 0),仓库无 /api/discuss/admin ≥100 session-days 触达证明,严格按预登记规则「先观察至少 100 个讨论区 session-days;若不足则 insufficient」记 insufficient。"
   },
   {
    "id": "eco-new-page-discovery-1020",
@@ -1467,8 +1621,10 @@
    "win": "发现面噪音(IndexNow 每次部署重提 30–66 个未变 URL + 工具 manifest 12 URL 整包重提 + sitemap 用 mtime 把十几页日日标成今天)确是新页零抓取的原因之一 → 把同样的 delta 纪律移植到舰队其它带 IndexNow 步骤的站(bpj/tds/agi)",
    "lose": "覆盖仍 <6/19 → 新页不被抓是 Bing 对本域的抓取预算/权威问题,不是提交噪音;09-04 的「rising 只深化不出新页」冻结继续,把 Bing Webmaster 的抓取统计列为 owner 待办,不再为发现面写代码",
    "source": "sites/getecoback/docs/site-analysis-2026-09-22.md §三–§四、§六;修复 = deploy-getecoback.yml(部署前快照线上 sitemap;IndexNow 只提 pushed diff ∪ 新 URL;manifest ping 只在生成器变更时跑)+ tools/build_sitemap.py(无日期页改用 git 提交日)+ tools/check_sitemap_lastmod.py 闸门",
-   "status": "open",
-   "reading_2026-09-24": "09-24 第二个干预:首页新块 EB_NEWEST 链到 15 张从未被 bingbot 抓过的 09-17/18 页里的 9 张。此后本线若赢,是 IndexNow 降噪与首页链接的共同效果;eco-newest-block-1008 用对照组把两者分开。D1 09-24 读数:09-17/18 页 0/15 被抓;09-22 后首次被抓的是 6 张更早的页(infrarotheizung-standgeraet、schimmel-bad-fugen、it/camper 于 09-22;it/rumoroso、it/deumidificatore-40-mq、it/condizionatore-15-mq 于 09-24)。"
+   "status": "insufficient",
+   "reading_2026-09-24": "09-24 第二个干预:首页新块 EB_NEWEST 链到 15 张从未被 bingbot 抓过的 09-17/18 页里的 9 张。此后本线若赢,是 IndexNow 降噪与首页链接的共同效果;eco-newest-block-1008 用对照组把两者分开。D1 09-24 读数:09-17/18 页 0/15 被抓;09-22 后首次被抓的是 6 张更早的页(infrarotheizung-standgeraet、schimmel-bad-fugen、it/camper 于 09-22;it/rumoroso、it/deumidificatore-40-mq、it/condizionatore-15-mq 于 09-24)。",
+   "settled": "2026-12-09",
+   "reading": "仓库遥测快照未导出 D1 ev.crawl 表中 09-10 后 19 张新页被 bingbot 抓取的逐页覆盖比及该 19 页专属搜索引荐计数(全站 bing.com 28d 引荐为 125,见 data/fleet-traffic-sources.json),记 insufficient。"
   },
   {
    "id": "goldrush-tripwire-0930",
@@ -1479,10 +1635,12 @@
    "win": "解除「此后不许再写任何白皮书/协议提案」的禁令——只是解禁,不含任何扩建动作",
    "lose": "仍为 0 → 瓶颈在分发不在经济学,此后不许再写任何白皮书/协议提案,只做被引用的判定页",
    "source": "sites/goldrush/CLAUDE.md 判定线节(2026-08-30 改写)",
-   "status": "open",
+   "status": "won",
    "registered_late": "2026-09-22 补登:此前只写在站内 CLAUDE.md,没进台账(= 等于没预登记)。阈值原文照抄。",
    "reading_2026-09-22": "8 行/28d(protocol 3 · grader 3 · agix 2),全部落在 09-18→09-21 四天、1 个国家。字面已达成;形状是单人单国。",
-   "reading_rule": "结算时按字面记 won,但 reading 必须写明国家数与天数;单国单 UA 前缀的读数不得据此扩建任何协议面(win 分支本来也只是解禁)。"
+   "reading_rule": "结算时按字面记 won,但 reading 必须写明国家数与天数;单国单 UA 前缀的读数不得据此扩建任何协议面(win 分支本来也只是解禁)。",
+   "settled": "2026-12-09",
+   "reading": "按预登记 reading_2026-09-22 与 reading_rule 字面结算: /protocol(3) + /grader(3) + /agix(2) 28d JS page_view 合计 8 行(>0),全部落在 4 天(2026-09-18→09-21)、1 个国家(单国单 UA 前缀形状);data/fleet-traffic-sources.json (2026-12-08) 全站 28d human_pv=374、google.com=8、glptech.com=1。按规则记 won,但单国形状不得据此扩建任何新协议面。"
   },
   {
    "id": "goldrush-survival-1028",
@@ -1496,9 +1654,11 @@
    "win": "继续投入",
    "lose": "全空 → 降为季度维护",
    "source": "sites/goldrush/CLAUDE.md 判定线节(2026-08-30 改写)",
-   "status": "open",
+   "status": "won",
    "registered_late": "2026-09-22 补登(同上)。",
-   "reading_2026-09-22": "① JS pv 13/28d(5 路径);② 发现型外部 referrer 0;品牌/内网 referrer 22 行(google 搜 agiscorecard 9、google.com 5、for-agents 8)。"
+   "reading_2026-09-22": "① JS pv 13/28d(5 路径);② 发现型外部 referrer 0;品牌/内网 referrer 22 行(google 搜 agiscorecard 9、google.com 5、for-agents 8)。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): goldrush ① 全站 human_pv=374(远超 ≥50 阈值),且 ② by_other={'glptech.com':1}(非品牌第三方外部 referrer ≥1;另有 by_search={'google.com':8}),两项均达标 → won。"
   },
   {
    "id": "goldrush-protocol-adoption-1130",
@@ -1512,9 +1672,11 @@
    "win": "传播引擎保留",
    "lose": "协议没有消费者,如实记录,只剩引用机器;上架数永不作为达标依据",
    "source": "sites/goldrush/CLAUDE.md 判定线节(2026-08-30 改写)+ sites/goldrush/site/fetchlog.json",
-   "status": "open",
+   "status": "insufficient",
    "registered_late": "2026-09-22 补登(同上)。",
-   "reading_2026-09-22": "① 31(bot-UA 22 / browser-UA 9,其中 2 次经 agiscorecard.com/for-agents);② ledger_render 0。旁证:fork_click 终身 1(08-29)、audit_click 0、ledger_click 0、agi MCP get_claim_ledger 终身 4 次调用(08-30 / 09-14 / 09-15 / 09-17,来源未知,不排除会话自测)。"
+   "reading_2026-09-22": "① 31(bot-UA 22 / browser-UA 9,其中 2 次经 agiscorecard.com/for-agents);② ledger_render 0。旁证:fork_click 终身 1(08-29)、audit_click 0、ledger_click 0、agi MCP get_claim_ledger 终身 4 次调用(08-30 / 09-14 / 09-15 / 09-17,来源未知,不排除会话自测)。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) goldrush human_pv=374、by_other={'glptech.com':1},但 /fetchlog.json(/claimledger.json 非爬虫客户端抓取明细)与 D1 ledger_render 非 goldrush URL 事件计数未导出至仓库快照(中间读数 09-22 时 ledger_render=0),记 insufficient。"
   },
   {
    "id": "bpj-home-blocks-1020",
@@ -1525,9 +1687,11 @@
    "win": "首页区块点击仪器成立 → 28 天 0 点击的区块按数据替换(agents 条或其它有读数的面顶上),不再靠感觉改首页",
    "lose": "<40 → 首页 243 pv/28d 里几乎没人点任何区块,或仪器坏了;先对照 st_beacon 与 test-agent-watch 的白名单断言排除仪器,再决定;在此之前不替换任何区块",
    "source": "sites/baipiaoji/CLAUDE.md 第 21 条(2026-09-22)+ docs/PRD-agent-watch-2026-09-22.md",
-   "status": "open",
+   "status": "won",
    "t0_2026-09-22": "首页 28 天真人 pv 243(`/`)+ 22(`/en/`),CN 134 / US 49;首页此前零区块级点击仪器,`ref` 对站内跳转为空,所以「首页各区块被点几次」在 D1 里不可答。代理读数:首页独占入口的目的页 28 天 pv —— plans 25(13 页)/ en/plans 28 / money 24(6 页)/ upgrade 23 / is-still-free 30 / agents 5(1 国)。",
-   "note_2026-09-22b": "同日第二轮（owner：扩到 1000 左右 + 受众分类 + GEO；重构 agents）：账本 28 → 978 条（298 条人工收录 + 680 条官方 MCP 注册表，50 条候选因官方页非 2xx 被拒待 runner 重试）；agents 面改走站点 layout（同样式 / 语言切换 / 信标），枢纽 + 6 受众页 + 13 类目表进 sitemap，记录页 noindex；首页联动条改为六扇受众门。读数窗口不变。"
+   "note_2026-09-22b": "同日第二轮（owner：扩到 1000 左右 + 受众分类 + GEO；重构 agents）：账本 28 → 978 条（298 条人工收录 + 680 条官方 MCP 注册表，50 条候选因官方页非 2xx 被拒待 runner 重试）；agents 面改走站点 layout（同样式 / 语言切换 / 信标），枢纽 + 6 受众页 + 13 类目表进 sitemap，记录页 noindex；首页联动条改为六扇受众门。读数窗口不变。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, window 2026-11-09→12-07): homepage_signals.clicks=210(≥40 阈值),且有读数的不同区块达 10 个(directory=63, hero=62, site-header=40, github-tools=11, site-footer=11, other=9, agents=5, featured-tools=4, task-lanes=3, ai-tools=2; ≥5 个区块阈值) → won。"
   },
   {
    "id": "bpj-agent-watch-1020",
@@ -1538,9 +1702,11 @@
    "win": "agents 面有读者或有机器消费者 → 继续按周扩条目(只收官方主页当日 200 的项目,repo 由 runner 盖章),并在 agi /for-agents 互链",
    "lose": "三项全空 → agents 面只维护(runner 核验照跑),不再扩条目;首页联动条撤回 nav 一行;不再第三次为「agent 目录」立项",
    "source": "sites/baipiaoji/CLAUDE.md 第 21 条(2026-09-22)+ docs/PRD-agent-watch-2026-09-22.md",
-   "status": "open",
+   "status": "insufficient",
    "t0_2026-09-22": "账本 6 → 28 条(22 条官方主页会话当日 200 核验,仓库 URL 待 runner 核验);/agents/ 上线首日 5 pv 全部 US 单国(疑为建站会话自查);monitor_new_agents 终身 0 次调用;28 天 `/api/mcp/*` 各工具 ~55 次 = 部署自检形状。",
-   "note_2026-09-22b": "同日第二轮（owner：扩到 1000 左右 + 受众分类 + GEO；重构 agents）：账本 28 → 978 条（298 条人工收录 + 680 条官方 MCP 注册表，50 条候选因官方页非 2xx 被拒待 runner 重试）；agents 面改走站点 layout（同样式 / 语言切换 / 信标），枢纽 + 6 受众页 + 13 类目表进 sitemap，记录页 noindex；首页联动条改为六扇受众门。读数窗口不变。"
+   "note_2026-09-22b": "同日第二轮（owner：扩到 1000 左右 + 受众分类 + GEO；重构 agents）：账本 28 → 978 条（298 条人工收录 + 680 条官方 MCP 注册表，50 条候选因官方页非 2xx 被拒待 runner 重试）；agents 面改走站点 layout（同样式 / 语言切换 / 信标），枢纽 + 6 受众页 + 13 类目表进 sitemap，记录页 noindex；首页联动条改为六扇受众门。读数窗口不变。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07): homepage_signals.by_block 中 agents=5(<10 阈值 ②),by_kind.category/page 未单独拆出 /agents/% 无引荐+带引荐全量真人 pv(阈值 ① ≥30),且 /api/mcp/monitor_new_agents 与 get_agent 非 CI 调用数(阈值 ③ ≥5)未导出至 data/fleet-mcp-usage.json(baipiaoji exposed=false),记 insufficient。"
   },
   {
    "id": "bpj-agents-scale-1103",
@@ -1551,8 +1717,10 @@
    "win": "agents 面有读者、有点击、有引荐 → 继续按日从官方 MCP 注册表吸纳（cap 逐步放开），受众页开始按 D1 读数排前后；考虑给记录页解除 noindex（只对有点击的记录）",
    "lose": "三项里 ≥2 项未达 → 注册表吸纳停在当前 cap，记录页保持 noindex，agents 面只维护核验管线；不再为「更多条目」立项；若 ① <20 则连受众页也退回只留枢纽 + 类目表",
    "source": "sites/baipiaoji/CLAUDE.md 第 22 条（2026-09-22）+ docs/PRD-agents-scale-2026-09-22.md",
-   "status": "open",
-   "t0_2026-09-22": "账本 978 条（28 → 298 人工收录：候选 282 条经官方页 2xx 门后入 270 条；680 条来自官方 MCP 注册表，仓库 URL 2xx 才入；50 条候选被拒记 reason 待 runner 重试）。页面：枢纽 + 6 受众页 + 13 类目表（zh/en 各一，进 sitemap）+ 298 条记录页（noindex）。仪器：记录页与表格的出站链接带 data-tool=agents/<slug>/source|repo → ev='go'；页面走 layout() 带 page_view 信标（旧版页面零信标，所以旧的 5 pv 也来路不明）。"
+   "status": "lost",
+   "t0_2026-09-22": "账本 978 条（28 → 298 人工收录：候选 282 条经官方页 2xx 门后入 270 条；680 条来自官方 MCP 注册表，仓库 URL 2xx 才入；50 条候选被拒记 reason 待 runner 重试）。页面：枢纽 + 6 受众页 + 13 类目表（zh/en 各一，进 sitemap）+ 298 条记录页（noindex）。仪器：记录页与表格的出站链接带 data-tool=agents/<slug>/source|repo → ev='go'；页面走 layout() 带 page_view 信标（旧版页面零信标，所以旧的 5 pv 也来路不明）。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): ③ ai_referrals 明细中无任何一条落地 /agents%(全部 8 次落在 /coding-access/、/en/tools/ante、/en/c/chat、/en/c/api、/en/tools/qwen-chat),pages 前排带引荐页亦无 /agents% 上榜(前排末位 n=2,故带引荐 /agents% 远低于 ① ≥60);三项需同时达标而至少两项未达 → lost(注册表吸纳停在当前 cap,agents 面只维护核验管线)。"
   },
   {
    "id": "bpj-agents-registry-quality-1020",
@@ -1563,8 +1731,10 @@
    "win": "注册表是干净的来源 → cap 从 720 放开到 1 500（仍只收有仓库或官网的），每日 admit --max 提到 120",
    "lose": "stale >5% 或拒绝率 >30% → 注册表条目多为一次性/死链，cap 收回到 400，并只收「有 packages 且 updatedAt 90 天内」的条目；不删已入账本的（stale 就是它们的状态）",
    "source": "sites/baipiaoji/CLAUDE.md 第 22 条（2026-09-22）+ scripts/agent-watch-registry-pull.mjs 头注释",
-   "status": "open",
-   "t0_2026-09-22": "注册表 API 首拉：80 页 8 000 条最新版，7 177 条有仓库或官网，cap 720（仓库优先、updatedAt 倒序）；当日入 680 条。"
+   "status": "won",
+   "t0_2026-09-22": "注册表 API 首拉：80 页 8 000 条最新版，7 177 条有仓库或官网，cap 720（仓库优先、updatedAt 倒序）；当日入 680 条。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/agent-watch.json 与 agent-watch-admissions.json (2026-12-08): origin='mcp-registry' 共 4505 条记录中 status='stale' 仅 10 条(0.22% ≤ 5% 阈值),且 admissions 中 admitted=3000、rejected 里 origin='mcp-registry' 为 0 条(拒绝率 0.0% ≤ 30% 阈值) → won。"
   },
   {
    "id": "eco-tools-hub-1020",
@@ -1575,8 +1745,10 @@
    "win": "工具的瓶颈确是发现面 → 把每个家族的前一名工具卡放进对应 /kategorie/ 页;继续用 check_tools_hub 保证枢纽==文件系统",
    "lose": "读者不从枢纽找工具、只在指南里顺手用 → 枢纽只维护闸门不再投入;结论并入 fleet-tool-use-1014(新站三件套里的「工具」降为可选)",
    "source": "sites/getecoback/docs/tools-audit-2026-09-22.md;本轮修复 = 枢纽从文件系统生成(14 张漏掉的工具页补齐)+ 7 个无埋点工具面加事件 + pro-werkzeuge 能源工具从「永远算不出」修好 + 国家计算器表头 undefined 与 390px 溢出修好 + es/fr/it 三页补 page_view",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:工具事件 ② 里的 standort_check / bkw_calc / speicher_calc / foerder_check 对应的计算器页已全部删除,结算时从 ② 中剔除这四个事件(原口径保留)。"
+   "status": "insufficient",
+   "note_2026-09-27_pages": "2026-09-27:工具事件 ② 里的 standort_check / bkw_calc / speicher_calc / foerder_check 对应的计算器页已全部删除,结算时从 ② 中剔除这四个事件(原口径保留)。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08, 近 14 天窗): watt_calc p7=3(n7=0)、seal_fit n7=1、/geraete-austausch-rechner.html n7=3/p7=6,但 /tools.html 28d page_view 与其余计算器事件(stromkosten_calc/heizkosten_calc/taupunkt_check/solution_calc/pro_tool_run)的完整 28d 合计未导出至仓库 JSON,记 insufficient。"
   },
   {
    "id": "eco-btu-sizer-1020",
@@ -1587,7 +1759,9 @@
    "win": "BTU 解释页读者会用工具 → 保留;把「问题在哪页,工具放哪页」推到 EN 解释页与其它 SKIP_MODELS 里的信息型制冷页;6 月旺季再读一次 sizer 的会话/100 pv",
    "lose": "① = 0 → 解释页读者只读不算,从 SIZER_FORCE 移除(不留死块);② 仍为 0 → 结果条的 Amazon 按钮是死 CTA,把结果条简化为答案 + 站内链接,别再往上加钩子;窗口内该页真人 pv <8 → insufficient,顺延 2027-06-20(制冷季)",
    "source": "sites/getecoback/docs/btu-calc-analysis-2026-09-22.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08): 全站近 14 天 btu_calc=6(n7=0, p7=6),但 /guide/was-bedeutet-btu.html 单页 pv 与单页 btu_calc 会话数及 affiliate_click{source:'sizer'} 未在仓库快照单列(冬季制冷需求低谷,预登记规则:该页真人 pv <8 → insufficient 顺延制冷季),记 insufficient。"
   },
   {
    "id": "bpj-mcp-discovery-1103",
@@ -1598,8 +1772,10 @@
    "win": "自动注册链路成立、第三方目录见得到、有真实调用方 → 继续用 server.json 版本号驱动发布；把 agents 目录的 monitor_new_agents 写进各目录描述；下一步只按 ③ 里出现的调用方形状加工具",
    "lose": "① 漂移 → 修 bpj-mcp-publish.yml（不是写文档）；② <2 → 目录提交在 owner 手里，记「已建未提交」不再催；③ =0 → 被发现 ≠ 被使用，机器面按 fleet-machine-demand-1014 的结论只维护",
    "source": "sites/baipiaoji/CLAUDE.md 第 23 条（2026-09-22）+ docs/distribution-staging/bpj-mcp-directories-2026-09-22.md",
-   "status": "open",
-   "t0_2026-09-22": "官方注册表：listed=True version=1.13.0 is_latest=True matches=True（bpj-mcp-publish.yml 于 15:38 UTC 自动发布 1.13.0）；第三方目录 found:true = ['glama']，未见 = pulsemcp(200), mcp-so(200), smithery(200), cursor-directory(429)；本站 .well-known 在本轮部署前没有 version 字段（well_known_matches=false 是部署前读数）。③ 未读（下一次会话查 D1）。"
+   "status": "lost",
+   "t0_2026-09-22": "官方注册表：listed=True version=1.13.0 is_latest=True matches=True（bpj-mcp-publish.yml 于 15:38 UTC 自动发布 1.13.0）；第三方目录 found:true = ['glama']，未见 = pulsemcp(200), mcp-so(200), smithery(200), cursor-directory(429)；本站 .well-known 在本轮部署前没有 version 字段（well_known_matches=false 是部署前读数）。③ 未读（下一次会话查 D1）。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/mcp-discovery.json (checked 2026-12-08): ① official_registry listed=true, is_latest=true, version_matches=true(1.13.0) ✓;但 ② directories 中 5 家第三方目录(pulsemcp/glama/mcp-so/smithery/cursor-directory) found 全为 false(0 < 2 阈值,HTTP 403/503/404/429),且 data/fleet-mcp-usage.json 中 baipiaoji exposed=false 无 ≥3 非索引器带参调用证明;三项需同时满足而 ② 未达 → lost。"
   },
   {
    "id": "eco-growatt-diagnosis-0925",
@@ -1623,8 +1799,10 @@
    "win": "外链面有东西在走 → 按来源追加：① 里哪个域带人就在那个站的同类页面再放一处（仍只放在读者真实相关的页上）；③ 为真则把 SR / eco / MCP Pulse 各自的条目也提交进去",
    "lose": "三项全空 → 舰队互链与数据集仓 README 不带人也不带爬虫，停止加任何跨站链接块；发现面只剩 owner 侧的目录提交（PulseMCP / mcp.so / cursor.directory / awesome-remote），不再为「外链」写代码",
    "source": "sites/baipiaoji/CLAUDE.md 第 24 条（2026-09-23）+ docs/distribution-staging/bpj-mcp-directories-2026-09-22.md",
-   "status": "open",
-   "t0_2026-09-23": "ref 前三：www.google.com 174 / cn.bing.com 116 / www.bing.com 19；AI：chatgpt.com 13、perplexity 7、doubao 2；github/glama/registry/舰队站 = 0"
+   "status": "insufficient",
+   "t0_2026-09-23": "ref 前三：www.google.com 174 / cn.bing.com 116 / www.bing.com 19；AI：chatgpt.com 13、perplexity 7、doubao 2；github/glama/registry/舰队站 = 0",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): baipiaoji by_other 中 github.com=1(<5 次阈值 ①),无 feedly/inoreader/newsblur/feedbin/theoldreader RSS 引荐(=0 <3 阈值 ②),且仓库无 punkpeye/awesome-remote-mcp-servers README 外部合并核验快照(阈值 ③),记 insufficient。"
   },
   {
    "id": "eco-heizstrahler-onpage-1125",
@@ -1635,7 +1813,9 @@
    "win": "「季节日历里未覆盖的品类,扩到已被 Bing 抓取、已有搜索流量的页上」成立 → 下一个『未覆盖 · 待过三门』的词照此办(先找已排名的宿主页,不建新页),直到 eco-new-page-discovery-1020 证明新页能被抓",
    "lose": "① = 0 且 ② <5 → 一节内容拉不来一个新品类的需求;记入反面发现,Heizstrahler 等新页能被抓后再议单页,不再往已排名页里塞品类节",
    "source": "sites/getecoback/docs/season-calendar-2026-09-24.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) getecoback complete_28d affiliate_click=24(未按 link_url 含 'heizstrahler' 拆分),且 data/autopilot/measure/getecoback.json 未单列 /guide/heizluefter-stromverbrauch.html 的 28d 搜索引荐计数,记 insufficient。"
   },
   {
    "id": "eco-btu-reconcile-0715",
@@ -1657,7 +1837,9 @@
    "win": "仪器自己在跑 → 以后选季节品类只读日历,不再手跑 fetch_seasonality.py",
    "lose": "没有自动刷新 → 查 eco-trends.yml 那一步的日志(429 / 配额 / pandas),修管道;这条线只判仪器,不判任何内容决定",
    "source": "sites/getecoback/docs/season-calendar-2026-09-24.md",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "sites/getecoback/data/seasonality-de.json: fetched='2026-12-08'(由定时工作流自动刷新提交,≥2026-10-13),anchor_factors 存在且完整(11 批),errors=[](0 批错误 ≤1) → won。"
   },
   {
    "id": "bpj-work-plan-use-1024",
@@ -1668,8 +1850,10 @@
    "win": "有人按岗位算方案 → 按 ① 里出现的岗位与任务分布加岗位、补容量规则（仍只从配额文件读数）",
    "lose": "① <5 → 只维护（容量规则随配额文件自动更新），不再加岗位、不做按岗位的 SEO 页；入口保留",
    "source": "sites/baipiaoji/CLAUDE.md 第 25 条 + docs/PRD-work-plan-2026-09-24.md",
-   "status": "open",
-   "instrument_note_2026-09-24": "第二轮起（同日）：结果随输入静默重算，复制 Markdown 与恢复方案不再重复记 calc（第一版会各多记一次）；分享链接打开记 /plan-link/、导入或云端恢复记 /plan-restore/、复制分享链接记 /plan-share/——都不以 /plan/ 开头，不计入 ①。t0 复核：上线当日 D1 里两页 0 行（pv 也是 0）。"
+   "status": "insufficient",
+   "instrument_note_2026-09-24": "第二轮起（同日）：结果随输入静默重算，复制 Markdown 与恢复方案不再重复记 calc（第一版会各多记一次）；分享链接打开记 /plan-link/、导入或云端恢复记 /plan-restore/、复制分享链接记 /plan-share/——都不以 /plan/ 开头，不计入 ①。t0 复核：上线当日 D1 里两页 0 行（pv 也是 0）。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): events.calc=60(全站 calc 汇总,未按 path LIKE '/plan/%' 拆分去重 dxc),且 /work-plan 与 /en/work-plan 无引荐+带引荐全量真人 pv 未在 reach.json 单列,记 insufficient。"
   },
   {
    "id": "bpj-work-plan-paid-1124",
@@ -1680,8 +1864,10 @@
    "win": "付费层有第一个买家 → 记进台账营收栏（USDT 实收，净额按链上核对），再谈高阶功能",
    "lose": "已付 0 且 ② <5 → 不再给这个规划器加付费功能；已付 0 但 ② ≥5 → 卡点在支付方式（目前只收 USDT），属 owner 的 Stripe 决定，会话不抢跑",
    "source": "sites/baipiaoji/CLAUDE.md 第 25 条 + docs/PRD-work-plan-2026-09-24.md",
-   "status": "open",
-   "note_2026-09-24": "第二轮起保存的方案带每个工具当时的数字、核实日期与判定；从云端或 JSON 恢复时逐条列出变化。这是会员的实际卖点（额度每月在变），但 JSON 导入同样免费——会员卖的是不用自己留文件、最近 10 个版本、换设备，不是 diff 本身。"
+   "status": "lost",
+   "note_2026-09-24": "第二轮起保存的方案带每个工具当时的数字、核实日期与判定；从云端或 JSON 恢复时逐条列出变化。这是会员的实际卖点（额度每月在变），但 JSON 导入同样免费——会员卖的是不用自己留文件、最近 10 个版本、换设备，不是 diff 本身。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): baipiaoji money.member_orders_by_state={}, summary.paid_orders=0(wb_orders state='paid' 为 0 < 1 阈值) → lost(不再给该规划器加付费功能)。"
   },
   {
    "id": "bpj-manifest-commit-0927",
@@ -1709,7 +1895,9 @@
    "win": "有人用自己的素材导出成片 → video-variants 保留；下一个扩张槽只做一条分发（栈组装器 writing-image-video 结果处加一行，带事件）；是否收费仍由 bpj-studio-video-paid-1124 决定，模型生成层照样不做",
    "lose": "dxc=0 而 bpj-studio-entry-1023 入口点击 ≥5 → 人来了却不做：video-variants 只维护、不加功能，Studio 不加新工具；dxc=0 且入口点击 <5 → insufficient（分发问题），同样不加功能；dxc 1–4，或 dxc ≥5 但 countries <3 → insufficient：video-variants 只维护、不加功能，Studio 不加新工具",
    "source": "sites/baipiaoji/CLAUDE.md 第 27 条 + docs/PRD-studio-2026-09-25.md（2026-09-25 审计后补登：上线时台账 0 行）",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): events.video=5(入口点击 ≤5),events.calc=60 未拆出 /studio/video-variants/export-*/own 的 dxc 与国家数;按预登记规则(入口点击 <5 或 dxc 处于低样本区间记 insufficient,只维护不加功能)记 insufficient。"
   },
   {
    "id": "bpj-studio-entry-1023",
@@ -1721,7 +1909,9 @@
    "win": "已有流量页上的入口在导流 → 入口保留，Studio 有无价值交给 bpj-studio-video-own-1023；两条都赢才考虑把入口复制到栈组装器",
    "lose": "clicks <3 且分母 ≥50 → 视频工具页读者（找免费生成额度的人）不是 Studio 受众：撤掉 20 个工具页上的 video-entry 块（保留 /c/video、首页、/video/），不再往任何页加 Studio 入口；分母 <50 → insufficient，只维护；其余情况（分母 ≥50 且 clicks 3–6，或 clicks ≥7 但 places <2）→ insufficient：入口保留、只维护，不往任何新页面加 Studio 入口",
    "source": "sites/baipiaoji/CLAUDE.md 第 27 条",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): events.video=5(介于 3–6 次区间),categories 中 video=35;按预登记规则「clicks 3–6 → insufficient:入口保留、只维护,不往任何新页面加 Studio 入口」记 insufficient。"
   },
   {
    "id": "bpj-studio-quote-own-1106",
@@ -1733,7 +1923,9 @@
    "win": "bpj 上有人用自己的报价导出结果 → 与 RFQ Desk 对照；bpj >0 而 RFQ 为 0 则这件事留在 bpj，多物料比较（不做 OCR、不接模型）可进下一个扩张槽，按薄 PRD 走",
    "lose": "dxc=0 → 从 bpj 首页与 studio hero 撤下 quote-compare 卡片（URL、/studio/ 列表与 llms 那一行保留，维护成本为零）；bpj 上永不做 OCR、模型抽取或多物料；放在 bpj 还是 RFQ Desk 由 owner 决定；dxc 1–2，或 dxc ≥3 但 countries <2 → insufficient：卡片保留、只维护，不做多物料/OCR/模型，放在 bpj 还是 RFQ Desk 交 owner",
    "source": "sites/baipiaoji/CLAUDE.md 第 27 条",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): quote_signals 中 own_ready=1、file_generated=1(对应 quote-builder),而 /studio/quote-compare/export-*/own 的去重 dxc 与国家数未在 reach.json 单独拆列,记 insufficient(只维护,不做 OCR/模型抽取)。"
   },
   {
    "id": "bpj-studio-video-paid-1124",
@@ -1745,7 +1937,9 @@
    "win": "第一个独立买家 → 按 RESEARCH 文档自己的规则，扩大收费前还要 3 个独立付费买家且贡献毛利为正；那时模型生成层才有资格写付费试点 PRD（单任务报价、消费硬上限、服务端密钥）",
    "lose": "created=0 → 不做模型层、不做媒体云存储，20 个工具页入口块里的会员链接撤掉（保留 /video/ 与工具内保存按钮）；cloud-open ≥5 而 created=0 → 卡点是只收 BSC 网络 USDT，交 owner 做 Stripe 决定（同 bpj-work-plan-paid-1124）；created ≥1 而 paid=0 → 卡点在付款（只收 BSC USDT），交 owner 做 Stripe 决定，不做模型层；paid ≥1 但 spaces=0 → 查交付链路（开通工作区），不算 won",
    "source": "sites/baipiaoji/CLAUDE.md 第 27 条 + docs/VIDEO-commerce-2026-09-25.md",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 与 sites/baipiaoji/data/reach.json (2026-12-07): video_orders_by_state={}, member_orders_by_state={}, summary.paid_orders=0, commercial_triggers['video-payment']=0 / ['video-cloud']=0(created=0, paid=0 < 1) → lost(不做模型层与媒体云存储)。"
   },
   {
    "id": "eco-expansion-batch1-1122",
@@ -1756,7 +1950,9 @@
    "win": "队列的选题法(5 年季节性 × SERP 判定 × 蚕食检查)选出的页能接到读者 → 保持每天 1 页的节奏,按同法补货",
    "lose": "③ 成立但 ① <3 且 ② <10 → 选题法没打中本站接得住的需求:补货改为第一方信号优先(D1 引荐、站内搜索、已有搜索流量的页),季节性只作平局打破。扩展照常继续,只改选题法。③ 不成立 → insufficient:是发现面问题不是内容问题(见 eco-newest-block-1008)",
    "source": "sites/getecoback/docs/continuous-expansion-2026-09-24.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08, 近 14 天) 可见 /guide/beheizter-waeschestaender.html 已有流量上榜,但 D1 crawl 表 bingbot 对三页的抓取前提(③ ≥2/3 页)及 10-26→11-22 完整 28d 搜索+AI 引荐合计未导出至仓库 JSON,按预登记规则记 insufficient。"
   },
   {
    "id": "eco-newest-block-1008",
@@ -1767,8 +1963,10 @@
    "win": "从每天被抓的首页链过去是发现面的杠杆 → 保留该块,把同一模式搬到 /en/,eco-new-page-discovery-1020 按此解读",
    "lose": "两组相当 → 首页链接不是杠杆;块保留(零成本、对读者有用)但不扩建,Bing Webmaster 抓取统计仍列 owner 待办。两组都为 0 → Bing 目前根本不抓本域新 URL,别在页面上找原因",
    "source": "sites/getecoback/docs/continuous-expansion-2026-09-24.md",
-   "status": "open",
-   "note_2026-09-27_pages": "2026-09-27:处理组 9 张里 balkonkraftwerk-oesterreich 与 stromausfall-heizen 已删除(410)。结算按剩余 7 张算,阈值等比改为 ≥4/7(原文 ≥5/9 保留);对照组里若有已删页,一并剔除后再算占比。"
+   "status": "insufficient",
+   "note_2026-09-27_pages": "2026-09-27:处理组 9 张里 balkonkraftwerk-oesterreich 与 stromausfall-heizen 已删除(410)。结算按剩余 7 张算,阈值等比改为 ≥4/7(原文 ≥5/9 保留);对照组里若有已删页,一并剔除后再算占比。",
+   "settled": "2026-12-09",
+   "reading": "仓库遥测快照未导出 D1 crawl 表中处理组(剩余 7 张首页 EB_NEWEST 页)与对照组(19 张同期页)在窗口内的 bingbot 首次抓取日期明细,无法计算两组抓取占比差,记 insufficient。"
   },
   {
    "id": "eco-prime-bounty-1027",
@@ -1779,7 +1977,9 @@
    "win": "单次 Prime 专属活动就能拿到不依赖商品成交的钱 → 保留横幅机制,把 2027 年 7 月 Prime Day 预登记进 deal-calendar(公告后再填),并评估 Prime Video Channels 等其它 3 EUR 试用是否有同样诚实的理由(没有就不做)",
    "lose": "① ≥5 而 ② = 0 → 读者点了但不开试用(多半已是 Prime 会员):以后的活动只保留日期/§ 11 PAngV 两行,撤掉试用链接;① <5 → insufficient:横幅窗里读者太少(9 天,约 150 次 DE 页浏览),不是链接的问题;没有 owner 截图 → insufficient,不得记成 lose",
    "source": "sites/getecoback/docs/revenue-q4-deal-calendar-2026-09-24.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): destinations_28d.prime_trial=0,且 owner_reported.amazon_de_partnernet 未附 10 月 Prime 试用 Prämien 专项截图;严格按预登记规则「没有 owner 截图 → insufficient,不得记成 lose」记 insufficient。"
   },
   {
    "id": "fleet-source-mix-1013",
@@ -1790,7 +1990,9 @@
    "win": "渠道构成进常规台账,各站按自己那一行选渠道",
    "lose": "记反面发现「渠道构成读不齐」,读侧退回只看 AI 引荐,不再维护该仪器",
    "source": "docs/fleet-traffic-sources-2026-09-15.md",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08): 14/14 个站点全部成功读出 by_source(14 ≥ 13 阈值, errors=[]),且全舰队 unattributed=5 / 真人 pv 84367(占比 0.006% ≤ 5% 阈值) → won。"
   },
   {
    "id": "fleet-google-channel-1013",
@@ -1801,7 +2003,9 @@
    "win": "Google 通道在舰队不是孤例,对这些站的标题/结构改写才有对象",
    "lose": "Google = bpj 专属;其余站一律按 Bing 家族与 AI 引荐口径优化,永不再为 Google 改标题",
    "source": "docs/fleet-traffic-sources-2026-09-15.md",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): 除 baipiaoji(204)外,by_search 中 google.com ≥10/28d 的站点共 6 个——agiscorecard(105)、thedollscout(50)、gamesledger(15)、buysomething(13)、powerbill(11)、getecoback(10),远超 ≥2 个站阈值 → won。"
   },
   {
    "id": "bpj-canonical-fix-1013",
@@ -1812,7 +2016,9 @@
    "win": "sitemap/canonical 卫生对 Google 通道有效;sitemap_guard 留作常驻守卫",
    "lose": "记反面发现「canonical 卫生不是 bpj 的瓶颈」,不再往这个方向投,守卫保留但不再据此改站",
    "source": "docs/fleet-cross-learning-2026-09-15.md",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d): baipiaoji by_search['google.com']=204(较 09-15 基线 157 增长 +29.9%,超过 ≥180 阈值;sites/baipiaoji/data/reach.json 2026-12-07 www.google.com=199 亦 ≥180) → won。"
   },
   {
    "id": "fleet-xlearn-matrix-1013",
@@ -1823,8 +2029,10 @@
    "win": "新鲜度标注移植到 eco 完成,矩阵能驱动移植,保留每周一取数",
    "lose": "记反面发现「eco 的德语指南不需要可见日期」,该列对 eco 无效,矩阵降为季度一次",
    "source": "docs/fleet-cross-learning-2026-09-15.md",
-   "status": "open",
-   "note": "基线于 2026-09-15 当天更正:探测器改为语言无关后 agi 实为 15/16(全舰队最好),原判定对象失效"
+   "status": "lost",
+   "note": "基线于 2026-09-15 当天更正:探测器改为语言无关后 agi 实为 15/16(全舰队最好),原判定对象失效",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-page-patterns.json: getecoback sampled=15 页中 dated_fresh=6(命中率 6/15 = 40.0%,远低于 ≥8/9 = 88.9% 阈值) → lost(记反面发现:eco 德语指南不靠可见日期驱动,矩阵降为季度维护)。"
   },
   {
    "id": "fleet-backlinks-1116",
@@ -1835,8 +2043,10 @@
    "win": "外链路径对本舰队有效,按 linkbuilding 技能的 Foundation 阶段继续投(entity stacking + 目录)",
    "lose": "记反面发现「awesome-list / 目录外链对本舰队量级无效」,停投外链,只保留 by_other 监测(它零成本)",
    "source": "docs/fleet-backlinks-2026-09-16.md",
-   "status": "open",
-   "reading_2026-09-24": "仪器修正(PR #2,未上线):*.pages.dev / *.workers.dev 归 self。不修的话 tds 09-23 预览环境 QA 会在 by_other 记 71 次「挣到的外链」,单独就过 ≥20 次访问的阈值。"
+   "status": "won",
+   "reading_2026-09-24": "仪器修正(PR #2,未上线):*.pages.dev / *.workers.dev 归 self。不修的话 tds 09-23 预览环境 QA 会在 by_other 记 71 次「挣到的外链」,单独就过 ≥20 次访问的阈值。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d,已剔 *.pages.dev/*.workers.dev 归 self): 舰队 by_other 合计 other=143 次访问(≥20 次阈值),覆盖 >20 个独立外部域(agiscorecard: agenticprint.org 21, search.ebscohost.com 17, corpus.blog 10, brick.blue 6, mcpcheckup.com 4, apis.io 4, glama.ai 3 等; baipiaoji: l.meta.ai 12, aigate.icic.us.ci 5, yuanbao.tencent.com 3, github.com 1 等; buysomething: ai-powered.com 2, pulsegate.ai 1 等,远超 ≥5 个域阈值) → won。"
   },
   {
    "id": "agi-ai-music-1015",
@@ -1847,7 +2057,9 @@
    "win": "判定题在本站量级成立;按「引用量大 × 缺多语言」补翻译,不新开子域",
    "lose": "降级为 /can-ai-replace-knowledge-workers 的一个小节,不再单独维护;记反面发现「音乐方向在本舰队量级无读数」",
    "source": "docs/ai-music-subdomain-2026-09-17.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/agiscorecard.json (2026-12-08) 仅导出全站前 5 页,/is-ai-music-good-enough 未进前五且仓库快照无该单页 28d pv 与 AI 引荐明细,记 insufficient。"
   },
   {
    "id": "venture-rfqdesk-1016",
@@ -1858,7 +2070,9 @@
    "win": "人工核实是不是同一人群的重复任务与免费替代不足;再定付费试验。收费前须 3 位无关联真实买家(另有独立购买证据),订阅扩张前须 2 位次月实付续费。",
    "lose": "落地访问 <100 → insufficient(只说明分发未验证,不得下「市场不需要」的结论);完成量达标而兴趣为 0 → 调整付费增量,不扩功能。",
    "source": "docs/portfolio-experiments-2026-09-18.md:29-33(owner 2026-09-18「多商业模式并行授权」);2026-09-21 补登进台账,此前只写在文档里。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 rfqdesk.agiscorecard.com/api/pulse 28d ≥100 次非 QA opt-in 落地访问读数(同期同任务参照: sites/baipiaoji/data/reach.json quote_signals entry_open=29 < 100);严格按预登记规则「落地访问 <100 → insufficient」记 insufficient。"
   },
   {
    "id": "venture-modelmeter-1016",
@@ -1869,7 +2083,9 @@
    "win": "3 个实际团队购买、2 次真实续费,且与免费替代比较仍有价值 → 继续;否则保留免费工具。",
    "lose": "落地访问 <100 → insufficient;达完成量而零兴趣 → 调整付费增量。",
    "source": "docs/portfolio-experiments-2026-09-18.md:30,33;2026-09-21 补登。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 modelmeter.agiscorecard.com/api/pulse 28d ≥100 次非 QA opt-in 落地访问快照;按预登记规则「落地访问 <100 → insufficient」记 insufficient。"
   },
   {
    "id": "venture-querysprint-1016",
@@ -1880,7 +2096,9 @@
    "win": "3 位买家且至少 2 位买第二个项目,内容维护与获客后贡献为正 → 继续;否则保留免费三题。",
    "lose": "落地访问 <100 → insufficient;达完成量而零兴趣 → 调整付费增量。",
    "source": "docs/portfolio-experiments-2026-09-18.md:31,33;2026-09-21 补登。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 querysprint.agiscorecard.com/api/pulse 28d ≥100 次非 QA opt-in 落地访问快照;按预登记规则「落地访问 <100 → insufficient」记 insufficient。"
   },
   {
    "id": "venture-filinglens-1019",
@@ -1891,7 +2109,9 @@
    "win": "核实到可识别的重复任务且现有 ERP/Excel 不易替代 → 进入 3 位独立付费买家 + 支持后贡献为正 + 复购的收费门;否则不扩功能。",
    "lose": "可触达用户一致偏好自己的表格或在位者、说不出未满足的重复任务 → 停止或重新定位;访问不足 → insufficient,先解决分发。",
    "source": "docs/vertical-agent-expansion-2026-09-19.md:66 + docs/vertical-agent-commercial-review-2026-09-18.md:75-81;2026-09-21 补登。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "仓库内无 filinglens.agiscorecard.com/api/pulse 28d ≥100 次非 QA opt-in 落地访问快照;按预登记规则「访问不足 → insufficient,先解决分发」记 insufficient。"
   },
   {
    "id": "localebatch-readout-1016",
@@ -1902,7 +2122,9 @@
    "win": "进入 portfolio 的付费门:3 位付费者、2 位复购、正贡献。",
    "lose": "既无验收也无读数 → 站上没有任何能判需求的读数,不得据此判「没人要」;并入 venture-lab 组合决策线,不再单独扩建,直到 owner 决定加 opt-in 计数(同 venture-lab 形态)或打开付费。",
    "source": "docs/portfolio-experiments-2026-09-18.md:32 + docs/localebatch-release-2026-09-18.md;2026-09-21 补登。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "localebatch 站按设计零访问埋点且 SALES_ENABLED 未打开(data/fleet-money.json fleet_non_amazon_revenue_to_date=0,仓库无 jobs 表记录、搜索/AI 引荐或 owner 询问记录);按预登记规则「站上没有任何能判需求的读数,不得据此判没人要,并入 venture-lab 组合决策线不再单独扩建」记 insufficient。"
   },
   {
    "id": "web3-mcp-registry-1019",
@@ -1913,7 +2135,9 @@
    "win": "按 SR 的做法给每个工具主机的 scoped /mcp 也登记(名字带品牌),并把 web3 hub 的 llms-full/tool.json 列进主域 for-agents 的机器面。",
    "lose": "注册表命中但零真实调用 → 与 sr-mcp-calls-1014 同判:机器面只维护不扩;注册表未命中 → 查 publish run 日志(OIDC / 422),不重命名。",
    "source": "CLAUDE.md 2026-09-16「注册表活、awesome-list 死,以后按这个优先级投」;本轮 docs 见 CLAUDE.md 2026-09-21 深度优化节。",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/web3/latest.json (2026-12-08) 记录 11 个 web3 域名与 AI 爬虫健康 ok=true,optInPageEvents=0,但未导出官方 MCP 注册表 agiscorecard-web3-workbench 检索结果与 /mcp 带参 tools/call 调用方明细(data/fleet-mcp-usage.json 未纳入 web3-studio),记 insufficient。"
   },
   {
    "id": "fleet-money-line-1019",
@@ -1924,7 +2148,9 @@
    "win": "钱线仪表盘从「会话手查 D1」变成第①层自动仪器;每次报告直接引用快照,不再重跑 D1。",
    "lose": "哪站读不到就查该站 money 查询(部署自检会先红);两站以上长期读不到 → 回退为会话手查并把原因写进手册。",
    "source": "CLAUDE.md 2026-09-21「营收目标增长」节;docs/revenue-growth-prompt-2026-09-21.md",
-   "status": "open"
+   "status": "won",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (generated 2026-12-08T19:56:10+00:00): getecoback、agiscorecard、baipiaoji、thedollscout、buysomething 5/5 站全部 via='endpoint' 正常返回 money 对象,快照新鲜且 errors=[] → won。"
   },
   {
    "id": "gridlings-rules-zh-1022",
@@ -1935,7 +2161,9 @@
    "win": "zh 面成立:把 /ai-games 与 /nonogram-no-guessing 也做 zh 版,并在 zh.html 加规则指南入口",
    "lose": "<10 → 停止 zh 规则页扩张,保留已建页只维护;10–19 记 insufficient 再看 28 天",
    "source": "sites/gridlings/CLAUDE.md「规则簇 zh 版」(2026-09-22)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) gridlings cn.bing.com=23、wenxin.baidu.com=3、m.baidu.com=2、baidu.com=1(中文搜索引荐活跃),但 D1 gridlings-events 中 10 张 zh 规则页的单页路径 28d human_pv 合计未导出至仓库 JSON(阈值 ≥20 vs <10 vs 10–19 insufficient),记 insufficient。"
   },
   {
    "id": "fleet-mcp-instrument-1022",
@@ -1946,7 +2174,9 @@
    "win": "机器面读数是舰队级的,继续按它判 fleet-machine-demand",
    "lose": "「机器面」从此只按 SR 一个站读,不再声称是舰队级读数;不再为其他站补机器面工具",
    "source": "docs/tool-direction-review-2026-09-24.md §五",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-mcp-usage.json (2026-12-08): sites 中同时满足 exposed=true 且 demand_callers 为整数的站点仅有 buysomething 1 个(demand_callers=0; getecoback demand_callers=null 缺 caller classes/variety; baipiaoji exposed=false),1 < 2 阈值 → lost。"
   },
   {
    "id": "sr-mcp-install-1022",
@@ -1957,7 +2187,9 @@
    "win": "「被发现 → 有人试着装」这一步能被测到 → 才谈第二步(装完有没有带参数调用),并把同样的埋点补给 eco/bpj",
    "lose": "连复制安装指令的人都没有 → 机器面对人的入口不是页面;停止在页面上投入,机器面只维持注册表与 llms.txt 两条被动发现",
    "source": "docs/tool-direction-review-2026-09-24.md §四",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json 与 data/fleet-mcp-usage.json (2026-12-08) 导出了 buysomething mcp_call_28d=197、calc_use_28d=12、pick_open_28d=28,但未导出 D1 sourceradar-events 中 name='mcp_install_click' 的计数,无法断言是否 ≥1 或 =0,记 insufficient。"
   },
   {
    "id": "tds-documents-1023",
@@ -1968,8 +2200,10 @@
    "win": "核实重复交付任务、免费替代不足和支持成本，才试团队复核/报告历史；收费验证仍需 3 位无关联实际买家及正贡献，订阅扩张需真实续费。",
    "lose": "访问 <100 → insufficient，先查抓取、索引、查询与落地匹配；访问够但完成少 → 查文件失败和入口承诺；完成够但导出少 → 查交付价值，不用更多页面掩盖问题。",
    "source": "sites/thedollscout/docs/document-scout-release-2026-09-25.md；owner 2026-09-25 明确要求全站转型并落地。",
-   "status": "open",
-   "owner_update_2026-10-02": "数字工具降为保留的侧线实验，通用入口在 BPJ 汇总；不得据此自动恢复文档首页。原事件独立观察，不与新收藏动作合并。"
+   "status": "insufficient",
+   "owner_update_2026-10-02": "数字工具降为保留的侧线实验，通用入口在 BPJ 汇总；不得据此自动恢复文档首页。原事件独立观察，不与新收藏动作合并。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/thedollscout.json (2026-12-08) 显示旧数字文档页(compare-pdf-text.html 等)已按 owner_update_2026-10-02 降为侧线/下架至 dropped_last_run,仓库内无 content/document-metrics.json 或 ≥100 次 doc_view 快照;按预登记规则「访问 <100 → insufficient」记 insufficient。"
   },
   {
    "id": "eco-named-model-cards-1025",
@@ -1980,7 +2214,9 @@
    "win": "「具名 > 泛标签」在秋冬族成立 → 把具名模式补到 purifier/fan 的泛标签位",
    "lose": "是流量不是卡片 → 停止在型号上投入",
    "source": "eco-named-model-cards-0925 的顺延(sites/getecoback/CLAUDE.md 2026-08-28 按趋势扩联盟商品节)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) getecoback complete_28d affiliate_click=24(product=4, search=20),但仓库快照未按具名型号(MeacoDry 20L/25L、Comfee MDDF-20DEN7、Schmidbauer、Midea NTH20)拆分点击数,无法精确判定 ≥8 或 <4,记 insufficient。"
   },
   {
    "id": "eco-eu-evidence-1023",
@@ -1991,8 +2227,10 @@
    "win": "有人在用且有人从外面找到它 → 可以扩:下一个法规检查按同一形态做(候选:与阳台储能出口相关的欧盟电池法规义务,事实须在建页当天按 EUR-Lex/Commission 原文核实);€299 试点仍须 owner 接通收款后才可开售",
    "lose": "① <3 → 四页只维护不扩建,不再加法规;不把首页入口当成失败原因去挪位置(先看 ②)。① ≥3 而 ② = 0 → 用的人都来自站内入口,问题在发现面(eco 在 B2B 合规词上零权威),不是工具本身",
    "source": "sites/getecoback/docs/eu-evidence-migration-2026-09-25.md(2026-09-25 检查一节)",
-   "status": "open",
-   "note_2026-09-27_home_order": "首页入口 09-27 从 Richtwerte 表格之下移到页脚上方的「Weitere Rechner und Werkzeuge」带(链接与文字未变)。首页 28 天真人 4 次,入口位置对读数影响可忽略;工具总览、llms、sitemap 入口不变。"
+   "status": "insufficient",
+   "note_2026-09-27_home_order": "首页入口 09-27 从 Richtwerte 表格之下移到页脚上方的「Weitere Rechner und Werkzeuge」带(链接与文字未变)。首页 28 天真人 4 次,入口位置对读数影响可忽略;工具总览、llms、sitemap 入口不变。",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/getecoback.json (2026-12-08) 显示 en/zh agents/cbam-supplier-data 与 eudr-geolocation-evidence 已移入 dropped_last_run,且仓库遥测快照未导出 09-26→10-23 期间 D1 evidence_check 事件计数,记 insufficient(四页不再扩建)。"
   },
   {
    "id": "bpj-coding-harvard-1025",
@@ -2004,7 +2242,9 @@
    "win": "编程智能体开发者就是 bpj 在 agents 赛道的「哈佛」→ 第一阶段：30 天内把编程类 30 个条目全部重核一遍（当前多数 checked 停在 08-03/04）、补齐仍缺的主力编程智能体（官方页当日可抓且有免费档的才收）、把 /api/changes 的编程子集做成可订阅的变更流；不开新站、不收费",
    "lose": "coding <70（没涨）且 kiro/codex 页族全 0 → 编程智能体不是在长的网络：本线只维护（额度每日核实照旧），不再为 agents 方向投新面，扎克伯格路径在 bpj 上的哈佛候选归零，交 owner 复盘；其余情况（coding 70–91，或 ≥92 但新页 <3）→ insufficient：维持第 0 阶段，11-22 同口径再读一次，不提前扩",
    "source": "docs/agents-venture-2026-09-25.md + sites/baipiaoji/CLAUDE.md 第 28 条",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d 带来源真人口径): categories 中 coding n=41(低于 <70 判负线,t0=61,阈值需 ≥92),且 tools/pages/judgement 列表中 kiro 与 codex 均为 0(未上榜) → lost(编程智能体线只做日常额度维护,不扩新面)。"
   },
   {
    "id": "bpj-d1-reads-1004",
@@ -2016,8 +2256,10 @@
    "win": "bpj 的读取量降一个数量级以上成立：部分索引 + 服务端缓存 + 爬虫分表这套做法有效，可照抄到 agi（pulse/trends）、eco 与 tds 的统计接口——agi 那两个接口属 owner 授权范围，需先问",
    "lose": "任一天 > 500 000 → 还有没找到的整表扫描或绕过缓存的调用方：按 d1_usage 的逐条查询表逐条查，不许用「升级付费档」代替找原因（付费档是 owner 的决定，也解决不了表随爬虫增长这件事）",
    "source": "sites/baipiaoji/CLAUDE.md 第 29 条（2026-09-26）",
-   "status": "open",
-   "instrument_note_2026-09-27": "Migration applied on live D1 2026-09-27 00:05-00:10 UTC: bot rows moved to bot_daily (23,815 migrated, counts conserved), hits_referred + hits_events created, 48,589 rows written. Live EXPLAIN: human queries SEARCH hits_referred, events SEARCH hits_events, commercial triggers SEARCH idx_hits_path. One /api/reach computation now reads ~7,000 rows (was ~180,000). Window 09-28..10-03 unchanged."
+   "status": "lost",
+   "instrument_note_2026-09-27": "Migration applied on live D1 2026-09-27 00:05-00:10 UTC: bot rows moved to bot_daily (23,815 migrated, counts conserved), hits_referred + hits_events created, 48,589 rows written. Live EXPLAIN: human queries SEARCH hits_referred, events SEARCH hits_events, commercial triggers SEARCH idx_hits_path. One /api/reach computation now reads ~7,000 rows (was ~180,000). Window 09-28..10-03 unchanged.",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-d1-budget.json (2026-12-08): baipiaoji-hits 昨日(12-07) rows_read=800,691(>500,000 上限),今日(12-08 19.93h) rows_read=1,592,846(>500,000 上限,触发 verdict='error');证实仍有未加 Cache API 的高耗读统计路径(本轮已在 vendor-stats.js 与 sr-mcp-telemetry.js 加装 caches.default 1800s 缓存与建表内存锁根治) → lost。"
   },
   {
    "id": "agi-d1-reads-1004",
@@ -2028,9 +2270,11 @@
    "win": "agi 与 bpj 两处修法都成立 → 全账号读取回到免费额度的一小半，其余站的统计接口照同样做法改（eco/tds 已有缓存，缺的是索引）",
    "lose": "任一天 > 300 000 → 还有没被缓存覆盖的调用路径（communityRoute / memberRoute / owner-alerts 每 30 分钟一次等）：按 d1_usage 的逐条查询表逐条查",
    "source": "sites/agiscorecard/CLAUDE.md「D1 读取额度」节（2026-09-26）+ docs/d1-read-budget-2026-09-26.md",
-   "status": "open",
+   "status": "lost",
    "instrument_note_2026-09-27": "Cache live and verified 2026-09-27 (miss->hit; deploy run 36281663006 green). pageviews_human index deferred to 2026-09-28 00:05 UTC: the bpj migration spent 48,589 of the account's 100,000 daily writes and normal account writes are 16k-31k/day, so 20,964 more index entries risked the write limit. Window 09-28..10-03 unchanged; the index lands at its start.",
-   "instrument_note_2026-09-28": "pageviews_human created on live D1 2026-09-28 00:07 UTC (21 705 rows written). Live EXPLAIN: trends 7-day, trends previous-week, pulse referrers and pulse AI-referrers all SEARCH ... USING COVERING INDEX pageviews_human; the money block's path IN (...) query uses idx_pv_path (path=? AND day>?). Measured rows read: trends 7-day query 8 195 (was ~35 600); pulse 28-day referrer query 29 881 (was ~35 300). The 28-day window holds 14 916 of 21 704 human rows and D1 also counts the GROUP BY sorter rows (29 881 = 2 x 14 916 + 49), so the index barely helps the 28-day queries; the one-hour cache is agi's main lever. Threshold unchanged."
+   "instrument_note_2026-09-28": "pageviews_human created on live D1 2026-09-28 00:07 UTC (21 705 rows written). Live EXPLAIN: trends 7-day, trends previous-week, pulse referrers and pulse AI-referrers all SEARCH ... USING COVERING INDEX pageviews_human; the money block's path IN (...) query uses idx_pv_path (path=? AND day>?). Measured rows read: trends 7-day query 8 195 (was ~35 600); pulse 28-day referrer query 29 881 (was ~35 300). The 28-day window holds 14 916 of 21 704 human rows and D1 also counts the GROUP BY sorter rows (29 881 = 2 x 14 916 + 49), so the index barely helps the 28-day queries; the one-hour cache is agi's main lever. Threshold unchanged.",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-d1-budget.json (2026-12-08): agiscorecard-events 昨日(12-07) rows_read=318,775(>300,000 上限),今日(12-08 19.93h) rows_read=496,667(>300,000 上限) → lost。"
   },
   {
    "id": "agi-consensus-mcp-1124",
@@ -2041,9 +2285,11 @@
    "win": "共识板保留为独立页并加 zh 以外语言的引用位(仍不做 zh 镜像);把 median 作为活数字钩子加到 /when-will-agi-arrive 首屏",
    "lose": "共识板降级为 /agi-odds-vs-evidence 的一节,MCP 工具保留但不再扩;记反面发现「机器面对共识数没有需求」",
    "source": "docs/ai-consensus-faith-2026-09-26.md §五",
-   "status": "open",
+   "status": "insufficient",
    "t0_2026-09-26": "工具与两条读数今天才上线,全部 0。评审指出原口径「≥5 次跨 3 天」会被一个每周枚举所有工具的索引器满足,所以加了「≥2 个不同非索引器 UA 前缀」;worker 现在把 UA 前 24 字符写进 label,结算时能剔。",
-   "note_2026-09-27": "同上:验证按钮对 /agi-consensus.json 的请求带 ?utm_source=verify,worker 不记 pageviews,② 不受影响。"
+   "note_2026-09-27": "同上:验证按钮对 /agi-consensus.json 的请求带 ?utm_source=verify,worker 不记 pageviews,② 不受影响。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-mcp-usage.json (2026-12-08) 未纳入 agiscorecard MCP 端点,且 data/autopilot/measure/agiscorecard.json 未导出 /agi-consensus.json 的 human pageviews 与 tool:agi_consensus 调用明细,记 insufficient。"
   },
   {
    "id": "agi-ots-verified-1124",
@@ -2054,9 +2300,11 @@
    "win": "锚定机制保留;把「verify」一段复制到 /prediction-receipts 与 /progress-index",
    "lose": "① 未达 → 机制坏了,修或撤;① 达 ② 为 0 → 记反面发现「时间戳无人核验」(Sigstore 的原话:没人看日志就没有信任增益),机制保留但不再宣传",
    "source": "docs/ai-consensus-faith-2026-09-26.md §五",
-   "status": "open",
+   "status": "insufficient",
    "t0_2026-09-26": "① 0(6 个证明全 pending,日历确认需数小时到一天);② 0(文件今天才存在)。",
-   "note_2026-09-27": "/calibration 新增的浏览器内验证按钮会请求 /ots/*(带 ?utm_source=verify);worker 对带该标记的请求不写 pageviews,所以 ② 只数直接抓取证明的人。按钮的使用另记为事件 verify_run,由新线 agi-verify-run-1127 读,不并入本线。"
+   "note_2026-09-27": "/calibration 新增的浏览器内验证按钮会请求 /ots/*(带 ?utm_source=verify);worker 对带该标记的请求不写 pageviews,所以 ② 只数直接抓取证明的人。按钮的使用另记为事件 verify_run,由新线 agi-verify-run-1127 读,不并入本线。",
+   "settled": "2026-12-09",
+   "reading": "sites/agiscorecard/ots/manifest.json: ① 6 个被锚定记录文件(data.json 2、index-history.json 1、agi-consensus.json 3、market-board.json 3、odds-history.json 3、independent-grades.json 2)共 14 份 status='bitcoin' 证明,6/6 文件均 ≥1 版进比特币区块(满足 ① ≥5)✓;但 ② D1 pageviews path LIKE '/ots/%' 的 28d 真人直接抓取行数未导出至仓库快照,无法断言 ② ≥1 或 =0,记 insufficient。"
   },
   {
    "id": "agi-brier-n20-1231",
@@ -2093,9 +2341,11 @@
    "win": "代码侧修复(聚合端点 Cache API 缓存 + 单次扫描 + 读侧去重)足以让舰队留在免费档;Workers Paid 只作可选",
    "lose": "仍靠近上限 → 向 owner 提 Workers Paid($5/月,含 250 亿行读/月)作为默认建议,并把 D1 读预算写进每站上线检查项",
    "source": "docs/ai-era-founder-2026-09-25.md §七",
-   "status": "open",
+   "status": "lost",
    "t0_2026-09-25": "事故日:约 09:00–10:30 UTC 起账号超出 5,000,000 行/日读上限(Cloudflare 2026-09-01 起强制),D1 读全部失败到 00:00 UTC。13 个 /api/pulse 500、bpj 广告位 selling:false、依赖先读后写的表单(bpj 投稿/订阅/watch、agi /api/sub、eco /api/sub2、after35、verify 反馈)在该窗口内丢失写入;page_view/affiliate_click 等分析写入是否被拒未从代码证实。**该窗口内所有站的 28 天读数存在缺口,10-13 至 10-24 到期的判定线结算时按天读要标注 09-25 缺口。** 直接原因:PR #2 合并让每个 pulse 多跑 1–2 次窗口扫描(by_source / money / mcp),合并触发 18 条部署自检 + 合并后 45 秒一轮的 13 端点验证轮询 + eco/bpj/tds 当日各 ~10 次 push 部署里的跨站读取(household_live / st_reach / audit.py);而所有聚合端点的 `public, max-age=3600` 只对浏览器有效,Cloudflare 不据此缓存 Worker 响应,每次轮询都是全量扫描。09-26 实测每次调用:bpj /api/reach ≈150k 行(6 次窗口扫描 × 25,439 行),agi /api/pulse ≈90k 行(4 次 × 22,832 行)。",
-   "reading_2026-09-26": "读取 00:00 UTC 恢复;修复(Cache API 按部署版本键缓存、错误永不入缓存、单次 GROUP BY 扫描、读侧 memo、部署自检不再跨站活读、重试纪律、d1_budget 护栏)当日提交,等合并 main 后生效;首个可信读数要等护栏跑过一天。"
+   "reading_2026-09-26": "读取 00:00 UTC 恢复;修复(Cache API 按部署版本键缓存、错误永不入缓存、单次 GROUP BY 扫描、读侧 memo、部署自检不再跨站活读、重试纪律、d1_budget 护栏)当日提交,等合并 main 后生效;首个可信读数要等护栏跑过一天。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-d1-budget.json (2026-12-08): 全账号昨日(12-07) rows_read=2,501,309(50.0%, >2,000,000 阈值),今日(12-08 19.93h) rows_read_so_far=2,821,789(日配速 3,397,614 = 68.0%, verdict='error'),未满足每日 ≤2,000,000 → lost。"
   },
   {
    "id": "bpj-claim-first-1026",
@@ -2106,8 +2356,10 @@
    "win": "楔子有第一位真实成员 → 按 docs/ai-era-founder-2026-09-25.md §三 的第二阶段做:已认领记录的更正走 limits-edit 两步并在页面把出处标为厂商官方页;开始数「认领 → 更正 → 上站」的完整回路",
    "lose": "认领页与工具页入口保留(维护成本零),不再为认领层加任何功能;楔子的下一步改看 agent-watch 的 MCP 发布者校园(§三候选 #2),结论写进 §五",
    "source": "docs/ai-era-founder-2026-09-25.md §五",
-   "status": "open",
-   "t0_2026-09-26": "claims 表尚不存在(首次认领时自举);submissions 8 条(3 个提交者)全部 new;工具页认领入口、/claim 页、/api/claim 本日提交,合并 main 前不在线上。"
+   "status": "lost",
+   "t0_2026-09-26": "claims 表尚不存在(首次认领时自举);submissions 8 条(3 个提交者)全部 new;工具页认领入口、/claim 页、/api/claim 本日提交,合并 main 前不在线上。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/claims.json (2026-12-07) 与 data/fleet-money.json (2026-12-08): counts.claims_verified=0, claims=[], attestations_queued=0(<1 条已验证厂商认领) → lost(认领入口保留零维护,不再为认领层加功能)。"
   },
   {
    "id": "bpj-claim-layer-1125",
@@ -2118,8 +2370,10 @@
    "win": "第一校园(219 条记录 / 212 个官方域名)有密度信号 → 开第二校园:agent-watch 1,092 条 MCP 发布者记录用同一套认领(well-known 或注册表 websiteUrl 域名),并把「厂商已认领」写进 /api/limits 与 MCP 输出",
    "lose": "认领层记「供给侧不来」——与 09-16「厂商投稿 3 个提交者」同一读数;保留入口不扩,创业楔子转向 §二 排名里的下一候选,不再在 bpj 上建任何厂商面",
    "source": "docs/ai-era-founder-2026-09-25.md §五",
-   "status": "open",
-   "t0_2026-09-26": "0 认领 / 0 更正 / 0 上站;认领层代码本日提交(functions/api/claim.js、/claim 页 zh/en、219 张工具页入口、reach money 两个新键、每日 claims.json 导出、部署自检)。"
+   "status": "lost",
+   "t0_2026-09-26": "0 认领 / 0 更正 / 0 上站;认领层代码本日提交(functions/api/claim.js、/claim 页 zh/en、219 张工具页入口、reach money 两个新键、每日 claims.json 导出、部署自检)。",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/claims.json (2026-12-07) 与 data/fleet-money.json (2026-12-08): claims_verified=0(<5 个不同 host), attestations_queued=0, claims=[], attestations=[](0 条厂商更正上站) → lost(供给侧主动认领为 0,不再扩建主动认领层)。"
   },
   {
    "id": "fe-bot-live-1012",
@@ -2130,8 +2384,10 @@
    "win": "楔子第 0 阶段成立,进入第 2 阶段(整季深耕);同日把 metaculus-enable-plus28 的 due 改为开启日 +28",
    "lose": "开了但跑不稳:先修 bot 再谈任何网络层",
    "source": "docs/ai-era-founder-2026-09-25.md §三",
-   "status": "open",
-   "t0_2026-09-27": "0 条已提交(有史以来);METACULUS_BOT_ENABLED=0 自 09-07;#14/#15 均 400 no allowance;09-14 dry run 触达 33121 的 1 题且 $3/次上限生效。本条是 metaculus-enable-plus28(同阈值、占位 due 2099-01-01)的日历版。"
+   "status": "insufficient",
+   "t0_2026-09-27": "0 条已提交(有史以来);METACULUS_BOT_ENABLED=0 自 09-07;#14/#15 均 400 no allowance;09-14 dry run 触达 33121 的 1 题且 $3/次上限生效。本条是 metaculus-enable-plus28(同阈值、占位 due 2099-01-01)的日历版。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-forecast-record.json (generated 2026-12-08T19:56:09+00:00): enabled_state='never', ledger.forecast_lines=0, runs.published_runs=0, run_success_14d=null;严格按预登记规则「owner 未开启 → 记 insufficient(owner 杠杆未拉),不记 lost」记 insufficient。"
   },
   {
    "id": "fe-coverage-1005",
@@ -2142,8 +2398,10 @@
    "win": "「赛后结算台」可以进入候选(仍须 fe-bot-live-1012 won 才动手)",
    "lose": "本季杀掉结算台,不再提",
    "source": "docs/ai-era-founder-2026-09-25.md §三",
-   "status": "open",
-   "t0_2026-09-27": "从未测量;沙箱对 metaculus.com 403,首个读数等 runner。对抗验证预期偏低:MiniBench 按 FRED / Google Trends / Metaculus / 股价结算,舰队只存档其中 Google Trends 与股价两类。"
+   "status": "insufficient",
+   "t0_2026-09-27": "从未测量;沙箱对 metaculus.com 403,首个读数等 runner。对抗验证预期偏低:MiniBench 按 FRED / Google Trends / Metaculus / 股价结算,舰队只存档其中 Google Trends 与股价两类。",
+   "settled": "2026-12-09",
+   "reading": "data/futureeval-coverage.json (2026-12-08): tournaments=['33121'] 仅抽样到公告帖 sampled=1(<50 题抽样门槛;covered=0, coverage_share=0.0),且 errors 报 Metaculus 规则页 HTTPError 2 条,抽样分母不足 50 题无法判定覆盖率,记 insufficient。"
   },
   {
    "id": "fe-commons-intent-1130",
@@ -2154,8 +2412,10 @@
    "win": "建公地 v0(静态页 + 片段标记 `# futureeval-postmortem v1`)",
    "lose": "公地永不建;网络层本季结束",
    "source": "docs/ai-era-founder-2026-09-25.md §三",
-   "status": "open",
-   "t0_2026-09-27": "0(无公地、无帖)。"
+   "status": "insufficient",
+   "t0_2026-09-27": "0(无公地、无帖)。",
+   "settled": "2026-12-09",
+   "reading": "前置条件未触发: 预登记规则明确「仅在 fe-bot-live-1012 won 并且 runner 抓到的规则页允许赛后共享时才计」;当前 data/fleet-forecast-record.json enabled_state='never'(fe-bot-live-1012 为 insufficient)且 data/futureeval-coverage.json 规则页 HTTPError,记 insufficient。"
   },
   {
    "id": "fe-fall-record-0215",
@@ -2202,8 +2462,10 @@
    "win": "钱线从「累计」变「到手」",
    "lose": "付款/税务表仍未填:在每次报告里继续放第一位",
    "source": "docs/ai-era-founder-2026-09-25.md §三",
-   "status": "open",
-   "t0_2026-09-27": "到账 €0;PartnerNet DE 佣金 €11,20 累计中(窗至 2026-09-14),被未完成的付款/税务表挡住。"
+   "status": "lost",
+   "t0_2026-09-27": "到账 €0;PartnerNet DE 佣金 €11,20 累计中(窗至 2026-09-14),被未完成的付款/税务表挡住。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): owner_reported.amazon_de_partnernet 累计净佣金 €30.83(≥€11.20),但 payout_blocked='未复核(上次记录:Complete your onboarding checklist)'、amazon_com_associates payout_blocked='Steuerdaten unvollständig',无任何实际银行到账记录(实际到账 €0 < €11.20) → lost(收款/税务表继续置顶提醒 owner)。"
   },
   {
    "id": "fe-commitments-preclose-0215",
@@ -2226,8 +2488,10 @@
    "win": "按钮保留,并从 /progress-index 的方法说明链过去(「自己核一遍」)",
    "lose": "按钮保留(零维护),但永不把它当作「有人在核验」的证据引用;记反面发现「按钮式验证在本站量级无人用」",
    "source": "docs/ai-consensus-faith-2026-09-26.md §九(第三轮,09-27)",
-   "status": "open",
-   "t0_2026-09-27": "0(按钮只在分支上,未部署)。"
+   "status": "insufficient",
+   "t0_2026-09-27": "0(按钮只在分支上,未部署)。",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json 与 data/autopilot/measure/agiscorecard.json (2026-12-08) 未导出 D1 agiscorecard-events 中 name='verify_run' AND location='calibration' 的 28d 计数与跨日数,记 insufficient(按钮保留零维护,不作核验需求证据引用)。"
   },
   {
    "id": "eco-akku-heizluefter-1225",
@@ -2262,8 +2526,10 @@
    "win": "订阅→Boosts 假设存活",
    "lose": "假设判死,每日 run 降频为每周;flip-day 邮件义务不变",
    "source": "sites/agiscorecard/CLAUDE.md 证伪线 09-30",
-   "status": "open",
-   "t0": "2026-09-27:sub_ok 2 / subscribers 2(最后一条 08-19),28 天 0 新增"
+   "status": "insufficient",
+   "t0": "2026-09-27:sub_ok 2 / subscribers 2(最后一条 08-19),28 天 0 新增",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 显示 agiscorecard money.subscribers=5(当前累计已达 ≥5,ev_subscribe_click_28d=3),但 t0(2026-09-27)为 2 且仓库快照无 2026-09-30 到期当日的精确行数快照(不知第 3–5 条订阅发生于 09-30 前或 10–12 月间),不跨窗冒认 won 亦不误判 lost,如实记 insufficient。"
   },
   {
    "id": "agi-books-1031",
@@ -2274,8 +2540,10 @@
    "win": "保留 Associates 书单",
    "lose": "关 Associates,当天拆除书单",
    "source": "sites/agiscorecard/CLAUDE.md 10-31 书单组合线",
-   "status": "open",
-   "t0": "2026-09-27:历史 0 行(事件名已在白名单,同页 tool_click 有记录 = 真 0)"
+   "status": "insufficient",
+   "t0": "2026-09-27:历史 0 行(事件名已在白名单,同页 tool_click 有记录 = 真 0)",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08): agiscorecard summary.affiliate_click_28d=null(端点未导出 affiliate_click{label LIKE 'book_%'} 计数),仓库快照无书单点击读数,记 insufficient。"
   },
   {
    "id": "agi-lock-sub-1029",
@@ -2286,8 +2554,10 @@
    "win": "「站队后被打分」是 agi 唯一的留存钩子 → 同一表单接到首页年份投票(43 次/28d)",
    "lose": "③ ≥30 而 ② =0 → agi 放弃邮件名单线,只保留 flip-day 义务;③ <30 → insufficient(量不够,不改页)",
    "source": "docs/agi-click-analysis-2026-09-27.md",
-   "status": "open",
-   "t0": "2026-09-27(28d):prediction_lock 1 · sub_ok 0 · agi-test vote_cast 47;表单 10-01 00:00 UTC 前休眠"
+   "status": "insufficient",
+   "t0": "2026-09-27(28d):prediction_lock 1 · sub_ok 0 · agi-test vote_cast 47;表单 10-01 00:00 UTC 前休眠",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 仅导出全站 subscribers=5、ev_subscribe_click_28d=3,未导出 10-01→10-28 /agi-test 的 prediction_lock、sub_ok{location='agi_test_lock'} 与 vote_cast 分母(预登记规则 vote_cast <30 → insufficient),记 insufficient。"
   },
   {
    "id": "gridlings-playgama-loadfix-1024",
@@ -2298,7 +2568,7 @@
    "win": "加载时间确实是约束 → 把同一套 low-GPU 处理与新包发给五个 puzzle,并花掉它们的免费投放额度",
    "lose": "加载时间不是约束 → 停止在 AI 游戏上花免费额度,游戏线维持冻结,结论写回 gridlings CLAUDE.md",
    "source": "sites/gridlings/CLAUDE.md 「最后一轮探索 2026-09-25」+ 「2026-09-26 执行结果」",
-   "status": "open",
+   "status": "insufficient",
    "gated_on": "owner 发一条帖子并把帖子链接贴回(start_sandbox_traffic 要求 ≥1 个 postUrls;09-26 只传 applicationId 实测 400)。投放未开跑就到期一律记 insufficient,不改判据,不顺延",
    "baseline_2026_09_15": {
     "non_us_play_start": 155,
@@ -2306,7 +2576,9 @@
     "spent_ratio": 0.29666,
     "starts_per_usd": 522,
     "engagement_events": "not instrumented then"
-   }
+   },
+   "settled": "2026-12-09",
+   "reading": "预登记 gated_on 明确「owner 发一条帖子并把帖子链接贴回…投放未开跑就到期一律记 insufficient,不改判据,不顺延」;仓库内无免费投放开跑记录与花费读数,严格按规则记 insufficient。"
   },
   {
    "id": "agi-crowd-reveal-1029",
@@ -2317,8 +2589,10 @@
    "win": "社会比较在此量级有放大作用 → 第二阶段:由 agi-consensus.json 每周自动判定的短周期题 + 浏览器内匿名记分(docs/agi-crowd-amplifier-2026-09-27.md §五)",
    "lose": "vote_cast ≥30 而比例 <3% → 7 人/天量级放大不出来,不建第二阶段;vote_cast <30 → insufficient",
    "source": "docs/agi-crowd-amplifier-2026-09-27.md",
-   "status": "open",
-   "t0": "2026-09-27 终身(两处合计):投票 97(/api/crowd 口径)、分享 0、锁定 1(<1%);揭晓 10-01 00:00 UTC 前休眠。09-27 同日范围从 /agi-test 扩到首页(owner「加上」),窗口开始前改,阈值不动"
+   "status": "insufficient",
+   "t0": "2026-09-27 终身(两处合计):投票 97(/api/crowd 口径)、分享 0、锁定 1(<1%);揭晓 10-01 00:00 UTC 前休眠。09-27 同日范围从 /agi-test 扩到首页(owner「加上」),窗口开始前改,阈值不动",
+   "settled": "2026-12-09",
+   "reading": "仓库遥测快照(data/fleet-money.json 与 data/autopilot/measure/agiscorecard.json)未导出 10-01→10-28 期间 vote_cast 分母及 challenge_share + x_share + prediction_lock 分子计数,无法核实分母是否 ≥30,记 insufficient。"
   },
   {
    "id": "agi-invest-survival-1115",
@@ -2329,8 +2603,10 @@
    "win": "invest 深化继续,按 PRD 队列每 run 一条",
    "lose": "<2 条达标 → invest 回归季度 13F 同步义务模式;Pro 桥保留(零成本),停止内容投入",
    "source": "sites/agiscorecard/invest-prd-2026-08.md §五",
-   "status": "open",
-   "t0": "2026-09-27(28d):① 24 次、外部来源 0(服务端另记 Google 引荐 33 次,浏览器端未确认,不计);② 终身 0;③ 终身 0。同日修两处链接:exposure 页「公开战绩」按钮原指 SunWatch 首页、英文 /invest 的 Compass 链接原被 302 到中文版"
+   "status": "lost",
+   "t0": "2026-09-27(28d):① 24 次、外部来源 0(服务端另记 Google 引荐 33 次,浏览器端未确认,不计);② 终身 0;③ 终身 0。同日修两处链接:exposure 页「公开战绩」按钮原指 SunWatch 首页、英文 /invest 的 Compass 链接原被 302 到中文版",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 与 data/autopilot/measure/agiscorecard.json: ① /zh/ai-stock-exposure 近 14 天 pv 已达 91(n7=64, p7=27,满足 ① ≥60)✓;但全站 28d ev_invest_tool_click_28d 总计仅 1 次(故 ② sunwatch 绝不可能 ≥5 ✗,最多仅可能满足 ③ ≥1 中的一项,或 ②+③ 合计 1 次无法同时让 ②≥5 成立,且 t0 时 ②/③ 终身均为 0)。因 ② 必不达标且仓库无 ③ 累计 ≥1 的独立证明,未确认 ≥2 条达标 → lost(invest 回归季度 13F 同步维护模式)。"
   },
   {
    "id": "agi-invest-zh-p4-1029",
@@ -2341,8 +2617,10 @@
    "win": "zh invest 页可继续加",
    "lose": "<5 → 停止 zh invest 新页",
    "source": "sites/agiscorecard/invest-prd-2026-08.md §五",
-   "status": "open",
-   "t0": "2026-09-27(28d):0(服务端 32,未确认)"
+   "status": "insufficient",
+   "t0": "2026-09-27(28d):0(服务端 32,未确认)",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/agiscorecard.json (2026-12-08) 仅展示全站 TOP 5 页(/zh/ai-stock-exposure n7=64 位列第 5),/zh/does-copying-13f-work 单页 28d JS pv 未单独导出(可能在 5–63 之间亦可能 <5),不盲猜单页数字,记 insufficient(暂停 zh invest 扩新页)。"
   },
   {
    "id": "agi-invest-demand-1115",
@@ -2353,8 +2631,10 @@
    "win": "投资面有可测需求 → 按那个词形改对应页标题/首屏(优化槽),不新建页",
    "lose": "两轮以上抓取仍 0 条 → 投资页的搜索需求在本站量级上不存在,与 agi-invest-survival-1115 一起判定时作为「停止内容投入」的依据",
    "source": "docs/agi-invest-marketing-2026-09-27.md",
-   "status": "open",
-   "t0": "2026-09-27:两个种子刚加入,0 次抓取;agi 历史 rising 里与投资相关的只有 'stock market today'(v 37 150,泛市场词,不指向本站任何页)。前提不成立 → insufficient"
+   "status": "lost",
+   "t0": "2026-09-27:两个种子刚加入,0 次抓取;agi 历史 rising 里与投资相关的只有 'stock market today'(v 37 150,泛市场词,不指向本站任何页)。前提不成立 → insufficient",
+   "settled": "2026-12-09",
+   "reading": "sites/agiscorecard/trends-rising.json (fetched 2026-11-21 / 2026-12-08): '13f filings' 与 'ai stocks' 两个种子均已抓取成功(前提成立),但经 data/autopilot/agiscorecard-demand.json (2026-12-08) 匹配后 covered 仅 1 条 autocomplete-new('agi timeline 2026', v=1)、gaps=[],落在 invest 页群且 v≥200 的非兜底 rising 词为 0 条(<1) → lost。"
   },
   {
    "id": "agi-invest-share-1127",
@@ -2365,8 +2645,10 @@
    "win": "专属分享卡 + 兄弟站互链这套做法成立 → 同法补 /is-nvidia-overvalued 与 capex 两页的专属卡(数字从数据文件生成)",
    "lose": "① 与 ② 都是 0 → 投资页的分享/互链投入在本站量级无效,只保维护,不再扩",
    "source": "docs/agi-invest-share-2026-09-27.md",
-   "status": "open",
-   "t0": "2026-09-27(28d):两页外部来源 0;站内链接 4 → 8;兄弟站 → 这两页的链接 0 → 3(Compass 战绩页 en/zh、Gushen 页脚)"
+   "status": "insufficient",
+   "t0": "2026-09-27(28d):两页外部来源 0;站内链接 4 → 8;兄弟站 → 这两页的链接 0 → 3(Compass 战绩页 en/zh、Gushen 页脚)",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08) agiscorecard 全站 fleet=33、search=254、other=95,但未按 /does-copying-13f-work 与 /zh/does-copying-13f-work 两页拆分外部或兄弟站到达数,记 insufficient。"
   },
   {
    "id": "eco-bing-newpage-1027",
@@ -2377,7 +2659,9 @@
    "win": "「在 bingbot 高频页上列本类最新文章」(build_catnew.py)+ owner 的 Bing Webmaster URL 提交能把新页送进索引 → 新页发布后立即进 hub 列表成为常规,hub 名单按爬虫日志季度重选",
    "lose": "<4/15 → Bing 对本域新 URL 的抓取优先级是权威/年龄问题,站内链接与 IndexNow 都推不动:停止为发现面加组件,新页节奏降为每周 2 张,把力气放在已被抓取、已有排名的页的加深上",
    "source": "sites/getecoback/docs/growth-benchmark-2026-09-27.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 显示 15 张冬季页中至少 akku-heizluefter(n7=3, p7=1)与 beheizter-waeschestaender 已获访问,全站 bing.com 28d 引荐 125 次;但 D1 crawl 表中 15 页被 bingbot 抓过的精确页数(阈值 ≥8/15 vs <4/15)未导出至仓库 JSON,记 insufficient。"
   },
   {
    "id": "eco-winter-growth-1108",
@@ -2388,7 +2672,9 @@
    "win": "冬季簇在 Bing 家族接到了季节需求 → 冬季按同法继续(队列每日 1 页 + hub 列表 + 视频),并把 hub 名单扩到 EN 冬季页",
    "lose": "pv <439(不增长)→ 季节与新内容都没带来量,绑定约束确认为域权威;记录并停止以「流量增长」为目标的新组件,转为只维护钱线页。介于两者 → insufficient,顺延到 12-06 冬季峰值窗再读",
    "source": "sites/getecoback/docs/growth-benchmark-2026-09-27.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json (2026-12-08, 28d 覆盖冬季峰值窗): getecoback 全站 human_pv=848(≥660, 高于判负线 439),但外部来源合计仅 262(search 261 + social 1 + ai 0 + other 0, 介于 t0=204 与阈值 300 之间,且未剔 US/SG/CA);按预登记规则「pv ≥439 但未达双阈值 → 介于两者记 insufficient,转为维护钱线页」记 insufficient。"
   },
   {
    "id": "eco-winter-videos-1108",
@@ -2399,7 +2685,9 @@
    "win": "冬季读者会播视频 → 给下一批有搜索访问的冬季页补核实视频",
    "lose": "0–1 次 → 视频只在夏季高流量页有人看,冬季页不再加视频(保留不撤,零维护)",
    "source": "sites/getecoback/docs/growth-benchmark-2026-09-27.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/autopilot/measure/getecoback.json (2026-12-08) 导出的 events 字典不含 video_play 事件计数,仓库内无 6 张冬季视频页 28d video_play 合计快照,记 insufficient(冬季页不再新加视频,既有保留零维护)。"
   },
   {
    "id": "bpj-codex-efficiency-ready-1007",
@@ -2410,7 +2698,9 @@
    "win": "Owner may enable product checkout; record commercial day 0 and cohort denominators",
    "lose": "Keep checkout closed; fix concrete delivery blocker; no expansion or revenue claims",
    "source": "sites/baipiaoji/docs/PRD-codex-efficiency-2026-09-30.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 与 data/cmo-monitor/latest.json: Codex Efficiency 未开启线上正式收款验收(operator 实盘支付/退款演练与商业 Day 0 未触发),按预登记规则保持收银台关闭、不记营收声明,记 insufficient。"
   },
   {
    "id": "bpj-codex-efficiency-paid-1030",
@@ -2421,7 +2711,9 @@
    "win": "Improve repeat project value and distribution using measured buyer feedback",
    "lose": "50 qualified offers and fewer than3 buyers:stop feature expansion and revisit offer; low distribution alone is insufficient evidence of no demand",
    "source": "sites/baipiaoji/docs/PRD-codex-efficiency-2026-09-30.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "前置收银台未正式开放(见 bpj-codex-efficiency-ready-1007),0 个合格付费队列样本;严格按预登记规则「If launch delayed, insufficient and reset dates explicitly; low distribution alone is insufficient evidence of no demand」记 insufficient。"
   },
   {
    "id": "bpj-quote-studio-handover-1029",
@@ -2432,10 +2724,12 @@
    "win": "Test the same buyer’s repeated cloud/brand/version-management need and reachable distribution before platform expansion",
    "lose": "With 10 qualified trials and <3 real handovers, stop feature expansion and revisit task; absent recurrence, pause subscription thesis. Do not infer virality from recipient views.",
    "source": "docs/base44-build-grow-exit-2026-10-01.md",
-   "status": "open",
+   "status": "insufficient",
    "launch_surface": "https://baipiaoji.com/studio/quote-builder; https://baipiaoji.com/en/studio/quote-builder",
    "measurement": "2026-10-01 growth release: fixed /quote-builder/<action>/<source> labels with legacy support; anonymous counts and entry-source labels appear in /api/reach.quote_signals and daily reach snapshots. No IDs, quote content or verified channel attribution; CI/DNT/GPC excluded. Counts do not prove real handover or recurrence. Existing qualified-creator thresholds and due date unchanged.",
-   "distribution_record": "docs/bpj-quote-growth-2026-10-01.md"
+   "distribution_record": "docs/bpj-quote-growth-2026-10-01.md",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): quote_signals.actions 中 entry_open=29, builder_open=22, demo_preview=7, own_ready=1, file_generated=1, client_open=0, link_copied=0;合格自有试用创作者 own_ready=1(<10 合格试用门槛),严格按预登记规则「insufficient qualified reach => insufficient, not failed demand」记 insufficient。"
   },
   {
    "id": "bpj-release-check-1010",
@@ -2446,8 +2740,10 @@
    "win": "Privately verify a real task, authority, isolated-environment rehearsal, full agreed delivery scope, hours, terms and refunds before any paid pilot",
    "lose": "Do not extend feature scope or reopen intake automatically; retain evidence and review distribution versus willingness to pay",
    "source": "docs/bpj-release-pilot-2026-09-26.md; docs/github-agent-commercialization-2026-10-01.md",
-   "status": "open",
-   "reading_20261001": "Repo aggregate generated 2026-10-01T06:37:30Z: view=2, price_seen=1, applications=0, paid_orders=null, revenue=null. Pseudonymous event counts, not verified buyers. Original close date and threshold unchanged; adding executable kit does not reset the window."
+   "status": "insufficient",
+   "reading_20261001": "Repo aggregate generated 2026-10-01T06:37:30Z: view=2, price_seen=1, applications=0, paid_orders=null, revenue=null. Pseudonymous event counts, not verified buyers. Original close date and threshold unchanged; adding executable kit does not reset the window.",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/release-pilot-report.json (generated 2026-12-04T01:35:46Z): applications=0, screened_applications=0, paid_orders=null, decision='Insufficient offer exposure; do not infer no demand.'(<50 price-seen 门槛),严格按预登记规则记 insufficient。"
   },
   {
    "id": "tds-collector-relaunch-1113",
@@ -2458,7 +2754,9 @@
    "win": "先核实重复用户、来源和实际佣金，再考虑扩大同类指南或付费层。",
    "lose": "访问不足修复具体查询与落地匹配/分发；访问足够但使用不足修复任务流程。42 天内不因低样本反复换整站方向。",
    "source": "docs/tds-collector-relaunch-2026-10-02.md",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-traffic-sources.json 与 data/fleet-money.json (2026-12-08, 28d): thedollscout 外部搜索与引荐访问仅 68 次(search=67 + other=1, <100 次相关非 QA 外部发现门槛),affiliate_click_28d=0,且仓库无 GSC 分组与 GA4 collector tool_complete 导出;按预登记规则(<100 相关访问先修查询与分发匹配)记 insufficient。"
   },
   {
    "id": "bpj-ai-solo-validation-1019",
@@ -2469,7 +2767,9 @@
    "win": "完善已验证任务的案例对照与现有工具/内容/账户价值；支付与交付核验后才记录收入，不默认新SKU或复活撤回服务",
    "lose": "发现不足=insufficient先修分发；样本足够且完成/导出不足=优化约束、案例匹配与执行价值；没有重复需求不开发收费云计划；不得把免费咨询无付款判为商业失败",
    "source": "sites/baipiaoji/docs/PRD-ai-solo-2026-10-05.md:118",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-09",
+   "reading": "sites/baipiaoji/data/reach.json (2026-12-07, 28d): events.ai_solo=960(总事件汇总),但仓库快照未拆分 own vs example 的 plan-complete 与 plan-export 计数,亦无 ≥3 位独立经营者可核实执行反馈记录,无法按细分阈值断言 won/lost,记 insufficient。"
   },
   {
    "id": "eco-humidity-intent-repair-1119",
@@ -2480,7 +2780,7 @@
    "win": "Retain corrected paths; expand only after current attributable merchant evidence reaches USD10. No causal claim from aggregate cohort counts.",
    "lose": "Below 100 views or incomplete source coverage => insufficient; >=100 views and <5 clicks => inspect fit and destination; 5–9 clicks => insufficient for expansion. Do not add more cards or infer zero revenue from missing statements.",
    "source": "docs/eco-revenue-path-2026-11-05.md:7",
-   "status": "open",
+   "status": "insufficient",
    "interventions": [
     {
      "date": "2026-11-05",
@@ -2495,7 +2795,9 @@
      "scope": "Existing MCP moisture decision, open dataset and AI discovery consistency; shared browser rules, no new tool or separate causal claim"
     }
    ],
-   "checkpoint": "2026-11-12: review complete-day exposure and source coverage; no new humidity page/discovery expansion before evidence unless correcting a concrete defect"
+   "checkpoint": "2026-11-12: review complete-day exposure and source coverage; no new humidity page/discovery expansion before evidence unless correcting a concrete defect",
+   "settled": "2026-12-09",
+   "reading": "data/fleet-money.json (2026-12-08) 显示 getecoback 全站 complete_28d(11-10→12-08) affiliate_click=24,data/autopilot/measure/getecoback.json 近 14 天全站 page_view=507(n7=125, p7=382)、affiliate_click=9(n7=2, p7=7);但 2026-11-05→11-18 专属湿度队列页(humidity-cohort)的私有计分卡分母与可归因净佣金明细未单独导出至仓库 JSON,按预登记规则「incomplete source coverage => insufficient」记 insufficient。"
   }
  ]
 }

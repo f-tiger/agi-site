@@ -1192,19 +1192,18 @@ CONTEXT_MODELS = {
  # searches are the honest form here, and they are all low-price durables — the
  # band this site's own PartnerNet data shows converting with zero returns.
  "wohnmobil-feuchtigkeit-winter": [
-   ("Adsorptionstrockner", "Wenn Strom anliegt", "Arbeitet im Gegensatz zum Kompressor-Gerät auch bei niedrigen Temperaturen — die übliche Empfehlung für den Standwinter.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "adsorptionstrockner+luftentfeuchter", "dehum"),
-   ("Granulat-Entfeuchter", "Ohne Strom", "Passiv, temperaturunabhängig — die einzige Bauart, die am Stellplatz ohne Anschluss überhaupt wirkt. Aufnahme ist begrenzt, lieber mehrere kleine verteilen.", "€ · ab ca. 10 €", "luftentfeuchter+granulat+wohnmobil", "dehum"),
-   ("Hygrometer", "Damit du es merkst", "Zeigt beim nächsten Besuch, ob die Maßnahme reicht. Zielbereich 50–60 % relative Luftfeuchte.", "€ · ab ca. 10 €", "hygrometer+innen+wohnmobil", "dehum"),
+   ("Meaco DD8L Junior (Adsorption)", "Wenn Landstrom anliegt", "Adsorptionstrockner ohne Kompressor — arbeitet im Gegensatz zu Kompressorgeräten auch bei niedrigen Wintertemperaturen.", "Aktuellen Preis bei Amazon prüfen * →", "Meaco+DD8L+Junior", "dehum"),
+   ("Granulat-Entfeuchter", "Ohne Strom am Stellplatz", "Passiv, temperaturunabhängig — die einzige Bauart, die ohne Anschluss wirkt. Aufnahme ist begrenzt, lieber mehrere kleine verteilen.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+granulat+wohnmobil", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Kontrollmessung im Camper", "Zeigt beim nächsten Besuch Temperatur und relative Luftfeuchte (Zielbereich 50–60 % rF), ob die Maßnahme reicht.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
  ],
 
- # A page whose entire job is "the bestseller is sold out, what else?" — the
- # strongest purchase intent on the site — was offering three unrelated monoblocs
- # while its own text names two specific alternatives and a fallback. 11 views,
- # zero clicks. Every model and figure below is quoted from the article itself.
+ # A page whose entire job is "the bestseller is sold out, what else?" — keep
+ # the in-article Clima Butler and Remko sections untouched while surfacing
+ # verified immediately checkable units in the quick-compare shelf.
  "midea-portasplit-ausverkauft-alternativen": [
-   ("Clima Butler Split 2 (CB-3500)", "Split-Kandidat", "Fischer führt 3,5 kW Kühlleistung. Fensterhalterung, Leitung und Lieferumfang für das genaue Modell prüfen.", "Preis und Bestand prüfen", "Clima+Butler+Split+2+CB-3500", "ac"),
-   ("Remko RKL 495 DC", "Andere Leistungsklasse", "4,3 kW laut Hersteller. Außenteil, Leitungsweg und Aufstellung vor dem Kauf prüfen; keine pauschale Raumfreigabe.", "Preis und Bestand prüfen", "Remko+RKL+495+DC", "ac"),
-   ("Fensterabdichtung", "Falls du Monoblock wählst", "Fensterbauart und Schlauchanschluss prüfen. Zubehör ersetzt weder ein passendes Gerät noch einen sicheren Abluftweg.", "Aktuellen Preis bei Amazon prüfen * →", "klimaanlage+fensterabdichtung", "shade"),
+   ("De'Longhi Pinguino GentleJet PAC AP98", "Leiser Premium-Monoblock", "Geprüfte Monoblock-Alternative mit GentleJet-Luftverteilung, wenn die PortaSplit vergriffen ist oder kein Außengerät passt.", "Aktuellen Preis bei Amazon prüfen * →", "De'Longhi+Pinguino+GentleJet+PAC+AP98", "ac"),
+   ("De'Longhi PAC N90 ECO Silent", "Monoblock mit Silent-Modus", "9.800 BTU/h Monoblock als sofort verfügbare Alternative, wenn am Fenster kein Außengerät gestellt werden darf.", "Aktuellen Preis bei Amazon prüfen * →", "De'Longhi+PAC+N90+ECO+Silent", "ac"),
+   ("Klarstein Kraftwerk Smart 12K", "Stärkere 12.000-BTU-Klasse", "12.000 BTU/h Monoblock mit App-Steuerung; Abluftschlauch und passende Fensterabdichtung separat prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "Klarstein+Kraftwerk+Smart+12K", "ac"),
  ],
  # ---- Autumn/first-sale iteration (2026-08-17) -------------------------------
  # Driven by three findings that survived adversarial review: the PartnerNet
@@ -1314,9 +1313,9 @@ CONTEXT_MODELS = {
    ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft das Panel durch — egal, ob es an der Wand oder an der Decke hängt.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
  ],
  "infrarotheizung-ratgeber": [
-   ("Schmidbauer Infrarotheizung", "Markenvergleich", "Vor dem Kauf Wattzahl, Thermostat und Montageart des konkreten Modells vergleichen. Nicht selbst getestet; die Marke allein entscheidet nicht über die Heizkosten.", "Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Infrarotheizung", "heater"),
-   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft die Paneele durch — mit schaltet sie nur, wenn der Raum es braucht.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
-   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Steckdosen-Messgerät zeigt, was die Heizung wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Könighaus P600 Eco (600 W)", "Geprüftes 600-W-Paneel", "600 W Nennleistung mit einfachem Steckdosenthermostat (4 Std. Volllast = 2,4 kWh). Nicht selbst getestet; für gezielte Zonenwärme statt ungedämmter Vollheizung.", "Aktuellen Preis bei Amazon prüfen * →", "Könighaus+P600+Eco+600+W", "heater"),
+   ("Trotec BN30 Steckdosenthermostat", "Abschaltung nachrüsten", "Schaltet ein vorhandenes Paneel temperaturgesteuert am Sollwert ab (Heizgerät muss externes Schalten erlauben) — verhindert teuren Dauerbetrieb.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Raumklima vor dem Kauf prüfen", "Zeigt Temperatur und relative Luftfeuchte am Aufstellort — kalte, feuchte Außenwände vor dem Heizen mit Direktstrom erkennen.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
  ],
  "heizluefter-stromsparend": [
    ("Heizlüfter mit Thermostat & Timer", "Das Sparmerkmal", "Der Stromspar-Hebel ist nicht das Gerät, sondern die Abschaltung — Thermostat und Timer machen den Unterschied.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+thermostat+timer", "heater"),
@@ -1339,9 +1338,9 @@ CONTEXT_MODELS = {
    ("Standtrockner", "Mehr Fläche, schneller trocken", "Je mehr Wäsche frei hängt, desto schneller ist sie trocken und desto kürzer die feuchte Phase.", "Aktuellen Preis bei Amazon prüfen * →", "w%C3%A4schest%C3%A4nder+standtrockner", "shade"),
  ],
  "luftentfeuchter-keller": [
-   ("Hygrometer", "Vor jedem Kauf", "Im Keller entscheidet der Messwert, ob Lüften hilft oder schadet — rate nicht.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
-   ("Raumentfeuchter (Granulat)", "Für kleine Kellerräume", "Kein Strom, kein Schlauch — für abgeschlossene kleine Räume oft ausreichend.", "Aktuellen Preis bei Amazon prüfen * →", "raumentfeuchter+granulat", "dehum"),
-   ("Luftentfeuchter mit Schlauchanschluss", "Dauerbetrieb ohne Eimer", "Im Keller will niemand täglich den Tank leeren — Schlauchanschluss in den Ablauf.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+schlauch", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Vor jedem Kauf messen", "Im Keller entscheidet der Messwert von Temperatur und Luftfeuchte, ob Lüften hilft oder schadet.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
+   ("Meaco DD8L Junior", "Kalter Keller unter 15 °C", "Adsorptionsentfeuchter ohne Kompressor — sinnvoll bei dauerhaft kühlen Kellertemperaturen.", "Aktuellen Preis bei Amazon prüfen * →", "Meaco+DD8L+Junior", "dehum"),
+   ("Trotec TTK 53 E", "Keller ab ca. 15 °C mit Ablauf", "Kompressorgerät (240 W laut Gerätedaten) für Räume bis 31 m² mit kontinuierlichem Kondensatablauf.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+TTK+53+E", "dehum"),
  ],
  # Fast-strike 2026-08-25 (rising: "schimmel im keller entfernen" v=108.750).
  # Every product type below is named in the article body itself; the third item

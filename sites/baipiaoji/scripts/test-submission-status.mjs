@@ -1,25 +1,38 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { onRequestGet, normalizeLookupTarget } from '../functions/api/submission-status.js';
+import {
+  BADGE_VERIFY_COOLDOWN_MS,
+  handleBadgeVerification,
+  inspectBaipiaojiBacklink,
+  normalizeLookupTarget,
+  onRequestGet,
+} from '../functions/api/submission-status.js';
 
 function createD1(db) {
   return {
     prepare(sql) {
-      const run = async (params) => {
+      const execAll = async (params) => {
         const stmt = db.prepare(sql);
         const rows = stmt.all(...params);
         return { success: true, results: rows };
       };
+      const execRun = async (params) => {
+        const stmt = db.prepare(sql);
+        stmt.run(...params);
+        return { success: true };
+      };
       return {
         bind(...params) {
           return {
-            all: () => run(params),
-            first: async () => (await run(params)).results[0] ?? null,
+            all: () => execAll(params),
+            first: async () => (await execAll(params)).results[0] ?? null,
+            run: () => execRun(params),
           };
         },
-        all: () => run([]),
-        first: async () => (await run([])).results[0] ?? null,
+        all: () => execAll([]),
+        first: async () => (await execAll([])).results[0] ?? null,
+        run: () => execRun([]),
       };
     },
   };
@@ -36,6 +49,15 @@ db.exec(`
     country TEXT DEFAULT '',
     created TEXT DEFAULT '',
     status TEXT DEFAULT 'new'
+  );
+  CREATE TABLE hits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    d TEXT NOT NULL,
+    path TEXT NOT NULL,
+    lang TEXT,
+    country TEXT,
+    ref TEXT,
+    ev TEXT DEFAULT ''
   );
 `);
 db.prepare('INSERT INTO submissions (name, url, note, email, country, created, status) VALUES (?, ?, ?, ?, ?, ?, ?)').run(
@@ -104,6 +126,8 @@ assert.ok(!queuedRaw.includes('Private founder note'), 'Must never leak submissi
 const queuedJson = JSON.parse(queuedRaw);
 assert.equal(queuedJson.state, 'queued');
 assert.equal(queuedJson.created_month, '2026-12');
+assert.equal(queuedJson.badge_verified, false);
+assert.equal(queuedJson.queue_track, 'standard_free_30d_nofollow');
 assert.equal(queuedJson.origin, 'https://www.postcliq.com');
 
 // 4. Prefix domain must not false-match another domain (postcliq.com.evil.io != postcliq.com)
@@ -128,4 +152,138 @@ assert.deepEqual(normalizeLookupTarget('http://zapmatte.com/pricing'), {
   bareHost: 'zapmatte.com',
 });
 
-console.log('PASS test-submission-status (listed, queued, UTM match, SSRF block, zero-PII)');
+// 7. Pure HTML backlink parser checks (comments, robots nofollow, link nofollow, valid dofollow)
+assert.equal(
+  inspectBaipiaojiBacklink('<!-- <a href="https://baipiaoji.com">BaiPiaoJi</a> -->').found,
+  false
+);
+assert.equal(
+  inspectBaipiaojiBacklink('<meta name="robots" content="index, nofollow"><a href="https://baipiaoji.com">BPJ</a>')
+    .reason,
+  'page_robots_nofollow'
+);
+assert.equal(
+  inspectBaipiaojiBacklink('<a href="https://baipiaoji.com/" rel="noopener nofollow">Verified Free Tier</a>')
+    .reason,
+  'nofollow_present'
+);
+assert.equal(
+  inspectBaipiaojiBacklink(
+    '<footer><a href="https://baipiaoji.com/?utm_source=partner_badge" rel="noopener">Verified Free Tier on BaiPiaoJi</a></footer>'
+  ).dofollow,
+  true
+);
+
+// 8. POST reverse-badge verifier: SSRF guard, unsubmitted 404, rate-limit, cross-domain redirect block, and verified upgrade
+const ssrfPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'http://169.254.169.254/latest/meta-data/' }),
+  }),
+  env,
+  fetchImpl: async () => {
+    throw new Error('SSRF target must never be fetched');
+  },
+});
+assert.equal(ssrfPost.status, 400);
+
+const unsubPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'https://never-submitted.app' }),
+  }),
+  env,
+  fetchImpl: async () => {
+    throw new Error('Unsubmitted domains must not trigger outbound fetches');
+  },
+});
+assert.equal(unsubPost.status, 404);
+
+let t0 = 1_800_000_000_000;
+// First attempt: has rel="nofollow" -> fails honestly
+const nofollowPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'https://postcliq.com' }),
+  }),
+  env,
+  nowMs: t0,
+  fetchImpl: async () =>
+    new Response('<a href="https://baipiaoji.com" rel="nofollow">BaiPiaoJi</a>', { status: 200 }),
+});
+const nfJson = await nofollowPost.json();
+assert.equal(nfJson.ok, true);
+assert.equal(nfJson.verified, false);
+assert.equal(nfJson.reason, 'nofollow_present');
+
+// Immediate retry within cooldown -> 429 rate_limited
+const rlPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'https://postcliq.com' }),
+  }),
+  env,
+  nowMs: t0 + 5_000,
+  fetchImpl: async () => {
+    throw new Error('Rate-limited retry must not fetch');
+  },
+});
+assert.equal(rlPost.status, 429);
+
+// Cross-domain redirect attempt after cooldown -> blocked
+t0 += BADGE_VERIFY_COOLDOWN_MS + 1_000;
+const xdomPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'https://postcliq.com' }),
+  }),
+  env,
+  nowMs: t0,
+  fetchImpl: async () =>
+    new Response(null, { status: 302, headers: { Location: 'https://other-site.com/' } }),
+});
+assert.equal((await xdomPost.json()).reason, 'cross_domain_redirect_blocked');
+
+// Valid dofollow footer badge after cooldown -> marks badge_verified_at & logs 1 zero-PII hit
+t0 += BADGE_VERIFY_COOLDOWN_MS + 1_000;
+const okPost = await handleBadgeVerification({
+  request: new Request('https://baipiaoji.com/api/submission-status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: 'https://postcliq.com' }),
+  }),
+  env,
+  nowMs: t0,
+  fetchImpl: async () =>
+    new Response(
+      '<html><body><footer><a href="https://baipiaoji.com/?utm_source=partner_badge" rel="noopener">Verified Free Tier on BaiPiaoJi</a></footer></body></html>',
+      { status: 200 }
+    ),
+});
+const okPostRaw = await okPost.text();
+assert.ok(!okPostRaw.includes('founder@postcliq.com'));
+const okPostJson = JSON.parse(okPostRaw);
+assert.equal(okPostJson.ok, true);
+assert.equal(okPostJson.verified, true);
+assert.equal(okPostJson.queue_track, 'badge_priority_7d_dofollow');
+
+// Subsequent GET reflects upgraded 7-day priority + dofollow track
+const upgradedGet = await (
+  await onRequestGet({
+    request: new Request('https://baipiaoji.com/api/submission-status?url=https://postcliq.com'),
+    env,
+  })
+).json();
+assert.equal(upgradedGet.badge_verified, true);
+assert.equal(upgradedGet.queue_track, 'badge_priority_7d_dofollow');
+assert.equal(
+  db.prepare("SELECT COUNT(*) AS n FROM hits WHERE path = '/biz/badge/verified' AND ev = 'biz'").get().n,
+  1
+);
+
+console.log('PASS test-submission-status (listed, queued, reverse-badge verifier, SSRF, rate-limit, zero-PII)');

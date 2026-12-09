@@ -440,7 +440,7 @@ const EV_NAMES = new Set([
   "stromkosten_calc", "speicher_calc", "subscribe", "subscribe_confirmed",
   "profile_save", "profile_use", "profile_clear", "heat_now", "seal_fit",
   "hose_fit", "panel_fit", "popup_view", "popup_click", "popup_close", "site_search",
-  "mcp_call", "mcp_probe", "mcp_install_click", "tariff_click", "foerder_check",
+  "mcp_call", "mcp_probe", "mcp_install_click", "tariff_click", "strom_partner_click", "foerder_check",
   "storage_home",
   // Autumn home block + self-updating rising rail (2026-08-25/26).
   "herbst_home", "rising_guide",

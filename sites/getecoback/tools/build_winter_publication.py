@@ -80,6 +80,38 @@ def clean_links(s):
     return re.sub(r'<a\b[^>]*?href=(["\'])(.*?)\1[^>]*>.*?</a>',link,s,flags=re.S|re.I)
 
 
+def home_verified_picks():
+    tfa = {
+        'name': 'TFA Thermo-Hygrometer 30.5055.01',
+        'amazonUrl': 'https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21',
+        'secondaryShopUrl': None,
+    }
+    rows = [
+        ('meaco-two-12', 'Wohnraum & Keller (1,97 L/Tag bei 10 °C / 60 % RH)'),
+        ('dd8l-junior', 'Kalter Keller & Camper (Adsorption ohne Kompressor)'),
+        ('ttk-53-e', 'Keller ab ca. 15 °C bis 31 m² (240 W laut Gerätedaten)'),
+        ('ir600', 'Gezielte Zonenwärme am Schreibtisch (600 W)'),
+        ('fritz-302', 'Heizkörperthermostat für FRITZ!Box (DECT ULE)'),
+        ('tado-x-starter', 'tado° X Starter Kit inkl. Bridge X (Matter/Thread)'),
+    ]
+    items = ''.join(
+        f'<li><strong>{escape(PRODUCTS[pid]["name"])}</strong> — {escape(label)} '
+        f'{buttons(PRODUCTS[pid], "data-winter-table")}</li>'
+        for pid, label in rows
+        if PRODUCTS.get(pid, {}).get('asin')
+    )
+    picks = (
+        '<section id="winter-direktvergleich">'
+        '<p><small>Anzeige · Affiliate-Links *</small></p>'
+        '<h2>Geprüfte Winter-Modelle im Direktvergleich</h2>'
+        '<p>Nur nach vorheriger Messung sinnvoll: Herstellerdaten vor dem Kauf mit Raumgröße, Temperatur und Anschluss abgleichen.</p>'
+        f'<ul>{items}</ul>'
+        '<p><small>* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen.</small></p>'
+        '</section>'
+    )
+    return buttons(tfa), picks
+
+
 def home(s):
     head=s[:s.index('</head>')]
     head=re.sub(r'<script type="application/ld\+json">.*?</script>', '', head,flags=re.S)
@@ -89,7 +121,8 @@ def home(s):
         m=re.search(fr'<!--{name}-->.*?<!--/{name}-->',s,re.S)
         return m[0] if m else ''
     runtime=''.join(m[0] for m in re.finditer(r'<(?:script\b[^>]*>.*?</script>|link\b[^>]*>)',s[s.index('</head>'):],re.S) if '/analytics-assets/' in m[0][:240] or '/eco-engagement.mjs' in m[0][:240])
-    body=(ROOT/'templates/winter-home.html').read_text().replace('{{videos}}',shorts(VIDEOS)).replace('{{hygrometer}}',buttons(PRODUCTS['tp50']))
+    hygro_html, picks_html = home_verified_picks()
+    body=(ROOT/'templates/winter-home.html').read_text().replace('{{videos}}',shorts(VIDEOS)).replace('{{hygrometer}}',hygro_html).replace('{{verified_picks}}',picks_html)
     return head+'<script type="application/ld+json">'+json.dumps(graph)+'</script></head><body>'+retained('EB_NAV')+body+retained('EB_FOOTER')+retained('EB_TRACK')+runtime+'</body></html>'
 
 

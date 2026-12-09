@@ -1,26 +1,26 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-09",
  "pages": 238,
  "control_by_lang": {
   "de": 0.0059,
-  "en": 0.0075,
-  "it": 0.0017
+  "en": 0.0077,
+  "it": 0.0018
  },
  "note": "剔除全站样板后的兄弟页 8-gram Jaccard 相似度。对照组是随机的不同主题两页；兄弟页远高于对照组 = Google 眼中的门页形态。本文件只报数，不改内容。",
  "shingle_n": 8,
- "boilerplate_shingles": 1415,
+ "boilerplate_shingles": 1508,
  "control_similarity": 0.0059,
  "threshold_pct": 40.0,
  "families": {
   "heizung-N-qm": {
    "pages": 7,
-   "avg_similarity": 0.2021,
-   "worst_similarity": 0.2399,
+   "avg_similarity": 0.2073,
+   "worst_similarity": 0.2692,
    "worst_pair": [
-    "heizung-15-qm",
-    "heizung-20-qm"
+    "heizung-40-qm",
+    "heizung-50-qm"
    ],
-   "median_unique_shingles": 1498,
+   "median_unique_shingles": 1593,
    "lang": "de",
    "pages_in_corpus": 165
   },
@@ -38,13 +38,13 @@
   },
   "luftentfeuchter-N-qm": {
    "pages": 6,
-   "avg_similarity": 0.315,
-   "worst_similarity": 0.5536,
+   "avg_similarity": 0.3154,
+   "worst_similarity": 0.5513,
    "worst_pair": [
     "luftentfeuchter-10-qm",
     "luftentfeuchter-15-qm"
    ],
-   "median_unique_shingles": 926,
+   "median_unique_shingles": 922,
    "lang": "de",
    "pages_in_corpus": 165
   },

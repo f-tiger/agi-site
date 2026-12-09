@@ -11,7 +11,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CAMPAIGN_ID,
+  DAILY_OUTREACH_CAP,
+  MAX_BATCH_PER_CYCLE,
+  ZERO_CONVERSION_BREAKER_THRESHOLD,
   buildQueueReceiptEmail,
+  probeFounderSiteLightweight,
   selectStrictSTierCandidates,
 } from '../../sites/baipiaoji/scripts/pilot-s30-outreach.mjs';
 import { watchSecret } from '../../sites/baipiaoji/scripts/ad-runner-config.mjs';
@@ -232,8 +236,7 @@ export async function collectD1FunnelMetrics({
         accountId,
         databaseId,
         cfApiToken,
-        sql: 'SELECT email_sha256 FROM pilot_outreach_log WHERE campaign = ?',
-        params: [CAMPAIGN_ID],
+        sql: 'SELECT email_sha256 FROM pilot_outreach_log',
         fetchImpl,
       });
       for (const sr of sentRows) sentHashes.add(String(sr.email_sha256));
@@ -250,6 +253,8 @@ export async function collectD1FunnelMetrics({
     vendorCardViews: 0,
     livePreflightScans: 0,
     siteReadyClicks: 0,
+    badgeVerifiedCount: 0,
+    emailS30Clicks: 0,
     sponsorCtaClicks: 0,
     vendorWaitDismissals: 0,
     adPageViews: 0,
@@ -263,12 +268,17 @@ export async function collectD1FunnelMetrics({
       sql: `SELECT path, COUNT(*) AS n
             FROM hits
             WHERE d >= ?
+              AND ev != ''
+              AND ev = 'biz'
+              AND COALESCE(lang, '') != 'ci'
               AND path IN (
                 '/biz/from-submit/view',
                 '/biz/status-lookup/view',
                 '/biz/trigger/vendor-view',
                 '/biz/preflight/ok',
                 '/biz/siteready/click',
+                '/biz/badge/verified',
+                '/biz/email_s30/click',
                 '/biz/trigger/vendor-sponsor',
                 '/biz/trigger/vendor-wait',
                 '/biz/trigger/ad-view'
@@ -283,12 +293,15 @@ export async function collectD1FunnelMetrics({
     funnel7d.vendorCardViews = map.get('/biz/trigger/vendor-view') || 0;
     funnel7d.livePreflightScans = map.get('/biz/preflight/ok') || 0;
     funnel7d.siteReadyClicks = map.get('/biz/siteready/click') || 0;
+    funnel7d.badgeVerifiedCount = map.get('/biz/badge/verified') || 0;
+    funnel7d.emailS30Clicks = map.get('/biz/email_s30/click') || 0;
     funnel7d.sponsorCtaClicks = map.get('/biz/trigger/vendor-sponsor') || 0;
     funnel7d.vendorWaitDismissals = map.get('/biz/trigger/vendor-wait') || 0;
     funnel7d.adPageViews = map.get('/biz/trigger/ad-view') || 0;
   }
 
-  const totalActionClicks = funnel7d.siteReadyClicks + funnel7d.sponsorCtaClicks;
+  const totalActionClicks =
+    funnel7d.siteReadyClicks + funnel7d.sponsorCtaClicks + funnel7d.badgeVerifiedCount;
   const postSubmitActionCtrPct =
     funnel7d.submitPostViews > 0
       ? Number(((totalActionClicks / funnel7d.submitPostViews) * 100).toFixed(2))
@@ -329,22 +342,45 @@ export async function collectD1FunnelMetrics({
   }
 
   let mcpExternalCalls7d = 0;
+  let mcpHandshakeAndList7d = 0;
+  let mcpActualAuditTool7d = 0;
+  let mcpUnsupported7d = 0;
   let mcpCiCalls7d = 0;
+  const mcpByTool7d = {};
+  const mcpByClientSignal7d = {};
+  const handshakeTools = new Set(['initialize', 'tools/list']);
+  const actualAuditTools = new Set([
+    'audit_site_readiness',
+    'preview_llms_txt',
+    'get_fix_pack_options',
+  ]);
+
   if (tables.has('sr_mcp_telemetry')) {
     const mcpRows = await d1Query({
       accountId,
       databaseId,
       cfApiToken,
-      sql: `SELECT traffic_class, SUM(calls) AS n
+      sql: `SELECT tool, traffic_class, client_signal, SUM(calls) AS n
             FROM sr_mcp_telemetry
             WHERE day >= ?
-            GROUP BY traffic_class`,
+            GROUP BY tool, traffic_class, client_signal`,
       params: [day7d],
       fetchImpl,
     });
     for (const r of mcpRows) {
-      if (r.traffic_class === 'ci_probe') mcpCiCalls7d += Number(r.n) || 0;
-      else mcpExternalCalls7d += Number(r.n) || 0;
+      const n = Number(r.n) || 0;
+      if (r.traffic_class === 'ci_probe') {
+        mcpCiCalls7d += n;
+      } else {
+        mcpExternalCalls7d += n;
+        const toolName = String(r.tool || 'unknown');
+        const sigName = String(r.client_signal || 'unknown');
+        if (handshakeTools.has(toolName)) mcpHandshakeAndList7d += n;
+        else if (actualAuditTools.has(toolName)) mcpActualAuditTool7d += n;
+        else mcpUnsupported7d += n;
+        mcpByTool7d[toolName] = (mcpByTool7d[toolName] || 0) + n;
+        mcpByClientSignal7d[sigName] = (mcpByClientSignal7d[sigName] || 0) + n;
+      }
     }
   }
 
@@ -403,7 +439,12 @@ export async function collectD1FunnelMetrics({
     },
     siteReadyMcp7d: {
       externalUnverifiedCalls: mcpExternalCalls7d,
+      handshakeAndListCalls: mcpHandshakeAndList7d,
+      actualAuditToolCalls: mcpActualAuditTool7d,
+      unsupportedMethodCalls: mcpUnsupported7d,
       ciProbeCallsExcluded: mcpCiCalls7d,
+      byTool: mcpByTool7d,
+      byClientSignal: mcpByClientSignal7d,
     },
     siteReadyWeb7d,
   };
@@ -585,32 +626,40 @@ export async function maybeDispatchSTierOutreach({
   cfApiToken = '',
   resendApiKey = '',
   adsWatchSecret = '',
-  maxBatch = 15,
+  maxBatch = MAX_BATCH_PER_CYCLE,
   fetchImpl = fetch,
 } = {}) {
+  const cappedBatch = Math.max(1, Math.min(MAX_BATCH_PER_CYCLE, Number(maxBatch) || MAX_BATCH_PER_CYCLE));
   if (!cfApiToken && !adsWatchSecret) {
     return { mode: 'skipped_no_cf_token', sent: 0 };
   }
 
-  // Check 5% bounce circuit breaker first
-  let totalSentBefore = 0;
-  let totalBouncedBefore = 0;
+  let campaignSentBefore = 0;
+  let campaignBouncedBefore = 0;
+  let sentTodayUtc = 0;
+  const todayUtc = new Date().toISOString().slice(0, 10);
   const alreadySentHashes = new Set();
 
   try {
+    // Cross-campaign permanent dedupe: read ALL rows across all campaigns
     const logs = await d1Query({
       accountId,
       databaseId,
       cfApiToken,
-      sql: 'SELECT email_sha256, status FROM pilot_outreach_log WHERE campaign = ?',
-      params: [CAMPAIGN_ID],
+      sql: 'SELECT email_sha256, campaign, status, sent_at FROM pilot_outreach_log',
       fetchImpl,
     });
     for (const row of logs) {
       alreadySentHashes.add(String(row.email_sha256));
-      totalSentBefore += 1;
-      if (String(row.status).startsWith('bounced') || String(row.status) === 'failed') {
-        totalBouncedBefore += 1;
+      const isCurrentCampaign = !row.campaign || String(row.campaign) === CAMPAIGN_ID;
+      if (isCurrentCampaign) {
+        if (String(row.status) === 'sent') campaignSentBefore += 1;
+        if (String(row.status).startsWith('bounced') || String(row.status) === 'failed') {
+          campaignBouncedBefore += 1;
+        }
+      }
+      if (String(row.sent_at || '').startsWith(todayUtc) && String(row.status) === 'sent') {
+        sentTodayUtc += 1;
       }
     }
   } catch {
@@ -623,7 +672,7 @@ export async function maybeDispatchSTierOutreach({
             'Content-Type': 'application/json',
             'User-Agent': PROBE_UA,
           },
-          body: JSON.stringify({ maxBatch }),
+          body: JSON.stringify({ maxBatch: cappedBatch }),
           signal: AbortSignal.timeout(45000),
         });
         if (edgeRes.ok) {
@@ -637,12 +686,70 @@ export async function maybeDispatchSTierOutreach({
     return { mode: 'skipped_outreach_log_unavailable', sent: 0 };
   }
 
-  const bounceRate = totalSentBefore > 0 ? totalBouncedBefore / totalSentBefore : 0;
-  if (totalSentBefore >= 5 && bounceRate > 0.05) {
+  const totalSentAllCampaigns = alreadySentHashes.size;
+
+  // Count D1 email_s30 conversions across SiteReady web telemetry + BaiPiaoJi hits
+  let emailS30Conversions = 0;
+  try {
+    const webConv = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: "SELECT COALESCE(SUM(calls), 0) AS n FROM sr_web_telemetry WHERE utm_bucket = 'email_s30' AND traffic_class != 'ci_probe'",
+      fetchImpl,
+    });
+    emailS30Conversions += Number(webConv[0]?.n) || 0;
+  } catch {
+    // optional table
+  }
+  try {
+    const hitConv = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: "SELECT COUNT(*) AS n FROM hits WHERE d >= '2026-12-08' AND ev != '' AND ev = 'biz' AND COALESCE(lang, '') != 'ci' AND path IN ('/biz/email_s30/click', '/biz/badge/verified')",
+      fetchImpl,
+    });
+    emailS30Conversions += Number(hitConv[0]?.n) || 0;
+  } catch {
+    // optional table
+  }
+
+  if (campaignSentBefore >= ZERO_CONVERSION_BREAKER_THRESHOLD && emailS30Conversions === 0) {
+    return {
+      mode: 'circuit_breaker_tripped_v2_30_zero_conversion',
+      circuitBreakerTripped: true,
+      campaign: CAMPAIGN_ID,
+      sent: 0,
+      campaignSent: campaignSentBefore,
+      emailS30Conversions: 0,
+      alreadySentTotal: totalSentAllCampaigns,
+    };
+  }
+
+  const campaignAttempts = campaignSentBefore + campaignBouncedBefore;
+  const bounceRate = campaignAttempts > 0 ? campaignBouncedBefore / campaignAttempts : 0;
+  if (campaignAttempts >= 5 && bounceRate > 0.05) {
     return {
       mode: 'circuit_breaker_tripped_bounce_gt_5pct',
+      circuitBreakerTripped: true,
+      campaign: CAMPAIGN_ID,
       sent: 0,
+      campaignSent: campaignSentBefore,
+      alreadySentTotal: totalSentAllCampaigns,
       bounceRatePct: Number((bounceRate * 100).toFixed(2)),
+    };
+  }
+
+  const dailyBudgetLeft = Math.max(0, DAILY_OUTREACH_CAP - sentTodayUtc);
+  if (dailyBudgetLeft === 0) {
+    return {
+      mode: 'daily_cap_15_reached',
+      campaign: CAMPAIGN_ID,
+      sent: 0,
+      sentTodayUtc,
+      campaignSent: campaignSentBefore,
+      alreadySentTotal: totalSentAllCampaigns,
     };
   }
 
@@ -674,8 +781,11 @@ export async function maybeDispatchSTierOutreach({
   if (!provider) {
     return {
       mode: 'standby_cloudflare_verified_only_zero_cost',
+      campaign: CAMPAIGN_ID,
       sent: 0,
-      alreadySentTotal: totalSentBefore,
+      campaignSent: campaignSentBefore,
+      emailS30Conversions,
+      alreadySentTotal: totalSentAllCampaigns,
     };
   }
 
@@ -698,19 +808,26 @@ export async function maybeDispatchSTierOutreach({
     accountId,
     databaseId,
     cfApiToken,
-    sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 600",
+    sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800",
     fetchImpl,
   });
+
+  const gateHeadroom =
+    emailS30Conversions === 0
+      ? Math.max(0, ZERO_CONVERSION_BREAKER_THRESHOLD - campaignSentBefore)
+      : cappedBatch;
+  const effectiveLimit = Math.min(cappedBatch, dailyBudgetLeft, gateHeadroom);
 
   const batch = selectStrictSTierCandidates(rawSubs, {
     unsubscribed: unsubSet,
     alreadySentHashes,
-    limit: maxBatch,
+    limit: effectiveLimit,
   });
 
   let sentNow = 0;
   for (const cand of batch) {
-    const msg = buildQueueReceiptEmail(cand);
+    const preflight = await probeFounderSiteLightweight(cand.host, fetchImpl);
+    const msg = buildQueueReceiptEmail(cand, preflight);
     let ok = false;
     if (provider === 'resend_free_api') {
       const r = await fetchImpl('https://api.resend.com/emails', {
@@ -765,9 +882,12 @@ export async function maybeDispatchSTierOutreach({
 
   return {
     mode: `active_${provider}`,
+    campaign: CAMPAIGN_ID,
     attempted: batch.length,
     sent: sentNow,
-    alreadySentTotal: totalSentBefore + sentNow,
+    campaignSent: campaignSentBefore + sentNow,
+    emailS30Conversions,
+    alreadySentTotal: totalSentAllCampaigns + sentNow,
   };
 }
 
@@ -776,12 +896,16 @@ export function diagnoseNextBestAction(report) {
   if (alerts.length > 0) {
     return `URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> ${alerts.join(', ')}`;
   }
+  if (report.outreach?.mode === 'circuit_breaker_tripped_v2_30_zero_conversion') {
+    return `OUTREACH CIRCUIT BREAKER TRIPPED (${CAMPAIGN_ID} reached ${report.outreach?.campaignSent ?? 30} sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming.`;
+  }
   const netUsd = report.creem?.summary?.verifiedNetUsd || 0;
   const views = report.d1?.submitFunnel7d?.submitPostViews || 0;
   const scans = report.d1?.submitFunnel7d?.livePreflightScans || 0;
   const clicks =
     (report.d1?.submitFunnel7d?.siteReadyClicks || 0) +
-    (report.d1?.submitFunnel7d?.sponsorCtaClicks || 0);
+    (report.d1?.submitFunnel7d?.sponsorCtaClicks || 0) +
+    (report.d1?.submitFunnel7d?.badgeVerifiedCount || 0);
   const srCheckoutStarts = report.d1?.siteReadyWeb7d?.externalCheckoutStartsOk || 0;
   const srCheckoutErrors = report.d1?.siteReadyWeb7d?.externalCheckoutErrors || 0;
   const drafts =
@@ -801,7 +925,7 @@ export function diagnoseNextBestAction(report) {
   if (views >= 20 && clicks === 0) {
     return `POST-SUBMIT CTR BOTTLENECK (${views} post-submit views, ${scans} live scans, 0 CTA clicks): Tighten headline hook on #vendorSponsor diagnostic card.`;
   }
-  return `FUNNEL ARMED & COLLECTING POST-DEPLOY COHORT (${report.d1?.submissions?.last24h ?? 0} new founder submissions in 24h, ${report.d1?.submissions?.sTierUnsentReady ?? 0} S-Tier founders queued): Monitor /biz/preflight/ok -> /biz/siteready/click conversion over next 4x6h cycles.`;
+  return `FUNNEL ARMED & COLLECTING POST-DEPLOY COHORT (${report.d1?.submissions?.last24h ?? 0} new founder submissions in 24h, ${report.d1?.submissions?.sTierUnsentReady ?? 0} S-Tier founders queued): Monitor 3-track /biz/badge/verified + /biz/trigger/vendor-sponsor + /biz/siteready/click conversion over next 4x6h cycles.`;
 }
 
 export function renderScoreboardMarkdown(report) {
@@ -814,9 +938,26 @@ export function renderScoreboardMarkdown(report) {
   const r = report.railHealth?.rails || {};
   const badge = (ok) => (ok ? 'PASS' : 'ALERT');
 
+  const clientSignalSummary =
+    mcp.byClientSignal && Object.keys(mcp.byClientSignal).length > 0
+      ? Object.entries(mcp.byClientSignal)
+          .sort((a, b) => Number(b[1]) - Number(a[1]))
+          .map(([k, v]) => `\`${k}\`: ${v}`)
+          .join(', ')
+      : 'none';
+
+  const topBannerLines =
+    report.outreach?.mode === 'circuit_breaker_tripped_v2_30_zero_conversion'
+      ? [
+          `> ⚠️ **[CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW]** Campaign \`${report.outreach?.campaign || CAMPAIGN_ID}\` reached **${report.outreach?.campaignSent ?? ZERO_CONVERSION_BREAKER_THRESHOLD}** sent emails with **0** \`email_s30\` conversions (status lookups + badge verifications + checkout/SiteReady clicks = 0). Outbound sending is automatically halted to protect the remaining **${report.outreach?.remainingSTier ?? sub.sTierUnsentReady ?? 'n/a'}** S-Tier founders. Review offer/copy positioning before resuming.`,
+          '',
+        ]
+      : [];
+
   return [
     '# Autonomous CMO Revenue & Funnel Scoreboard',
     '',
+    ...topBannerLines,
     `- **Last 6h Check (UTC)**: \`${report.generatedAt}\``,
     `- **CMO Diagnosis**: **${report.cmoDiagnosis}**`,
     `- **Automated Actions Executed**: \`${(report.actionsExecuted || []).join(', ') || 'none_needed'}\``,
@@ -836,14 +977,18 @@ export function renderScoreboardMarkdown(report) {
     '| Stage | Count | Notes |',
     '| --- | --- | --- |',
     `| New Real Tool Submissions (Last 24h / 7d / Total) | **${sub.last24h ?? 'n/a'}** / **${sub.last7d ?? 'n/a'}** / ${sub.totalReal ?? 'n/a'} | Organic Feishu/Tencent-doc founder inflow |`,
-    `| Post-Submit Receipt Views (\`/biz/from-submit/view\`) | ${f.submitPostViews ?? 0} (Status lookups: ${f.statusLookupViews ?? 0}) | Founders seeing post-submit or \`?check=\` card |`,
+    `| Post-Submit Receipt Views (\`/biz/from-submit/view\`) | ${f.submitPostViews ?? 0} (Status lookups: ${f.statusLookupViews ?? 0} / Email S-30 clicks: ${f.emailS30Clicks ?? 0}) | Founders seeing 3-track post-submit or \`?check=\` card |`,
     `| Live 1.5s Domain Preflight Scans (\`/biz/preflight/ok\`) | ${f.livePreflightScans ?? 0} | Auto-audited WCAG 2.2 AA & \`/llms.txt\` on founder URL |`,
-    `| SiteReady Free Preview Clicks (\`/biz/siteready/click\`) | ${f.siteReadyClicks ?? 0} | High-intent clicks to \`siteready.agiscorecard.com/?url=\` |`,
+    `| Track 2: $0 Reverse-Badge Verified (\`/biz/badge/verified\`) | **${f.badgeVerifiedCount ?? 0}** | Live dofollow footer backlink verified -> 7d priority queue |`,
+    `| Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (\`vendor-sponsor\`) | ${f.sponsorCtaClicks ?? 0} | High-intent clicks to prefilled \`/advertise#adForm\` |`,
+    `| Auxiliary: SiteReady Free Preview Clicks (\`/biz/siteready/click\`) | ${f.siteReadyClicks ?? 0} | Clicks to \`siteready.agiscorecard.com/?url=\` |`,
     `| SiteReady Direct Web Scans (Total / Email S-30) | **${srw.externalScansOk ?? 0}** (Email S-30 events: ${srw.emailS30Events ?? 0}) | Zero-PII direct \`siteready.agiscorecard.com\` scans |`,
-    `| BaiPiaoJi $9.90 / 14d Sponsor Clicks (\`vendor-sponsor\`) | ${f.sponsorCtaClicks ?? 0} | High-intent clicks to prefilled \`/advertise#adForm\` |`,
-    `| **Post-Submit Commercial CTR** | **${Number(f.postSubmitActionCtrPct || 0).toFixed(2)}%** | Closed-window \`(SiteReady + Sponsor clicks) / Post-submit views\` |`,
-    `| SiteReady Remote MCP Calls (External vs CI Excluded) | **${mcp.externalUnverifiedCalls ?? 0}** (CI excluded: ${mcp.ciProbeCallsExcluded ?? 0}) | Bounded zero-PII counter (\`io.github.f-tiger/siteready-ai\`) |`,
-    `| S-Tier 1-to-1 Founder Outreach Queue | Sent: **${report.outreach?.alreadySentTotal ?? 0}** / Remaining: **${report.outreach?.remainingSTier ?? sub.sTierUnsentReady ?? 0}** (Mode: \`${report.outreach?.mode || 'standby'}\`) | Resend \`verify@baipiaoji.com\` + SHA-256 dedupe + 5% bounce breaker |`,
+    `| **Post-Submit Commercial CTR** | **${Number(f.postSubmitActionCtrPct || 0).toFixed(2)}%** | Closed-window \`(Badge + Sponsor + SiteReady) / Post-submit views\` |`,
+    `| SiteReady Remote MCP Total External Calls | **${mcp.externalUnverifiedCalls ?? 0}** (CI excluded: ${mcp.ciProbeCallsExcluded ?? 0}) | Bounded zero-PII counter (\`io.github.f-tiger/siteready-ai\`) |`,
+    `| ├─ MCP Handshake & Discovery (\`initialize\` + \`tools/list\`) | ${mcp.handshakeAndListCalls ?? 0} | Registry indexers, crawler handshakes & session startups |`,
+    `| ├─ MCP Actual Audit Tool Calls (\`audit_*\` + \`preview_*\` + \`get_fix_*\`) | **${mcp.actualAuditToolCalls ?? 0}** | Real audit / llms.txt / Fix-Pack tool invocations |`,
+    `| └─ MCP Caller Signals (\`byClientSignal\`) | ${clientSignalSummary} | Self-declared \`client_info:*\` & \`user_agent:*\` heuristics |`,
+    `| S-Tier 1-to-1 Founder Outreach (\`${CAMPAIGN_ID}\`) | Total Sent (All): **${report.outreach?.alreadySentTotal ?? 0}** / V2 Sent: **${report.outreach?.campaignSent ?? 0}** / Remaining: **${report.outreach?.remainingSTier ?? sub.sTierUnsentReady ?? 0}** (Mode: \`${report.outreach?.mode || 'standby'}\`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |`,
     '',
     '## 3. 4-Site Payment & Affiliate Rail Health',
     '',
@@ -902,13 +1047,15 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
   const statusLookupViews = eventMap.get('/biz/status-lookup/view') ?? 0;
   const livePreflightScans = eventMap.get('/biz/preflight/ok') ?? 0;
   const siteReadyClicks = eventMap.get('/biz/siteready/click') ?? 0;
+  const badgeVerifiedCount = eventMap.get('/biz/badge/verified') ?? 0;
+  const emailS30Clicks = eventMap.get('/biz/email_s30/click') ?? 0;
   const sponsorCtaClicks =
     eventMap.get('/biz/trigger/vendor-sponsor') ?? Number(trig['vendor-sponsor'] || 0);
   const vendorWaitDismissals =
     eventMap.get('/biz/trigger/vendor-wait') ?? Number(trig['vendor-wait'] || 0);
   const adPageViews = eventMap.get('/biz/trigger/ad-view') ?? Number(trig['ad-view'] || 0);
 
-  const totalActionClicks = siteReadyClicks + sponsorCtaClicks;
+  const totalActionClicks = siteReadyClicks + sponsorCtaClicks + badgeVerifiedCount;
   const postSubmitActionCtrPct =
     submitPostViews > 0 ? Number(((totalActionClicks / submitPostViews) * 100).toFixed(2)) : 0;
 
@@ -932,6 +1079,16 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
   }
 
   const wf = mcp?.webFunnel || {};
+  const byTool = mcp?.externalBreakdown?.byTool || {};
+  const byClientSignal = mcp?.externalBreakdown?.byClientSignal || {};
+  const handshakeFallback =
+    mcp?.totals?.handshakeAndListCalls ??
+    Number(byTool.initialize || 0) + Number(byTool['tools/list'] || 0);
+  const actualToolFallback =
+    mcp?.totals?.actualAuditToolCalls ??
+    Number(byTool.audit_site_readiness || 0) +
+      Number(byTool.preview_llms_txt || 0) +
+      Number(byTool.get_fix_pack_options || 0);
 
   return {
     configured: true,
@@ -942,7 +1099,7 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
       last24h: 'live_edge',
       last7d: 'live_edge',
       totalReal: Number(reach.money?.submissions_total ?? reach.submissions?.total ?? 0),
-      sTierUnsentReady: 247,
+      sTierUnsentReady: 191,
     },
     submitFunnel7d: {
       submitPostViews,
@@ -950,6 +1107,8 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
       vendorCardViews: vendorViews,
       livePreflightScans,
       siteReadyClicks,
+      badgeVerifiedCount,
+      emailS30Clicks,
       sponsorCtaClicks,
       vendorWaitDismissals,
       adPageViews,
@@ -963,7 +1122,12 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     },
     siteReadyMcp7d: {
       externalUnverifiedCalls: Number(mcp?.totals?.externalUnverifiedCalls || 0),
+      handshakeAndListCalls: Number(handshakeFallback || 0),
+      actualAuditToolCalls: Number(actualToolFallback || 0),
+      unsupportedMethodCalls: Number(mcp?.totals?.unsupportedMethodCalls || 0),
       ciProbeCallsExcluded: Number(mcp?.totals?.ciProbeCallsExcludedFromBusiness || 0),
+      byTool,
+      byClientSignal,
     },
     siteReadyWeb7d: {
       externalScansOk: Number(wf.externalScansOk || 0),

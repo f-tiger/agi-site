@@ -547,6 +547,8 @@ function badgeOf(tool) {
   return i === -1 ? '' : (tool.tags[i] || '');
 }
 
+const toolRel = (t) => (t && t.dofollow ? 'noopener' : 'noopener nofollow');
+
 function toolCard(tool, rank) {
   const { char, hue } = markOf(tool);
   const badge = badgeOf(tool);
@@ -571,7 +573,7 @@ function toolCard(tool, rank) {
         : `<span class="seal" title="${UI('link_checked', '链接检查')} ${esc(tool.last_verified)}">${UI('link_checked', '链接检查')}<b>${esc(shortDate(tool.last_verified))}</b></span>`}
     </div>
   </div>
-  <a class="go" href="${esc(outLink(tool))}" target="_blank" rel="noopener nofollow"
+  <a class="go" href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
      data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="product_card"' : ''} data-place="card">${tool.catalog_status === 'discovery' ? (LOCALE.code === 'zh' ? '访问官网' : 'Visit site') : UI('claim', '领福利')}</a>
 </article>`;
 }
@@ -1045,10 +1047,10 @@ function discoveryToolPage(tool) {
     <article class="detail">
       <header class="detail-head"><div><h1>${esc(tool.name)}</h1><p class="tagline">${esc(tool.tagline)}</p></div></header>
       <p class="answer">${zh ? '目录收录 · 免费额度与价格尚未核实。以下功能介绍来自注明出处的公开目录，不代表 BPJ 已测试产品。' : 'Directory listing · Free allowances and pricing have not been verified. The feature summary is adapted from the attributed public directory; BPJ has not tested the product.'}</p>
-      <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="noopener nofollow" data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="0" data-place="tool_top">${zh ? '访问官网' : 'Visit official site'} — ${esc(tool.name)} →</a></p>
+      <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}" data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="0" data-place="tool_top">${zh ? '访问官网' : 'Visit official site'} — ${esc(tool.name)} →</a></p>
       <section><h2>${zh ? '用途与入口' : 'Purpose and access'}</h2>
         <p>${esc(tool.catalog_description || tool.tagline)}</p>
-        <dl><dt>${zh ? '分类' : 'Category'}</dt><dd>${esc(cat)}</dd><dt>${zh ? '网站' : 'Website'}</dt><dd><a href="${esc(tool.url)}" rel="noopener nofollow">${esc(new URL(tool.url).hostname)}</a></dd></dl>
+        <dl><dt>${zh ? '分类' : 'Category'}</dt><dd>${esc(cat)}</dd><dt>${zh ? '网站' : 'Website'}</dt><dd><a href="${esc(tool.url)}" rel="${toolRel(tool)}">${esc(new URL(tool.url).hostname)}</a></dd></dl>
         <p>${esc(tool.how)}</p>
       </section>
       <section><h2>${zh ? '费用与使用边界' : 'Cost and use boundaries'}</h2><p>${esc(tool.free)}</p><p>${zh ? '未核实注册要求、地区可用性和商用授权；请在官网确认适用条件后再使用。链接检查不等于功能测试。' : 'Signup requirements, regional availability and commercial rights have not been reviewed. Confirm applicable terms on the vendor site. A link check is not a product test.'}</p></section>
@@ -1102,7 +1104,7 @@ function toolPage(tool) {
       </div>
     </header>
     <p class="answer">${esc(answer)}</p>
-    <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="noopener nofollow"
+    <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
        data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
@@ -1172,7 +1174,7 @@ function toolPage(tool) {
       ${isPending(tool)
         ? `<span class="seal lg is-pending">${UI('pending', '待核实')}</span>`
         : `<span class="seal lg">${UI('link_checked', '链接检查')} <time datetime="${esc(tool.last_verified)}"><b>${esc(tool.last_verified)}</b></time></span>`}
-      <a class="go lg" href="${esc(outLink(tool))}" target="_blank" rel="noopener nofollow"
+      <a class="go lg" href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
          data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="tool_page">${UI('claim', '领福利')} — ${esc(tool.name)} →</a>
     </div>
     <section class="faq">
@@ -6676,7 +6678,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '提交' : 'Submit'}<span>1</span></h2>
-    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05)}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important;max-width:100%;box-sizing:border-box}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 14px;font-size:13px;line-height:1.6;word-break:break-word}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;background:#2563eb;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);color:#1d4ed8!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}</style>
+    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;background:#2563eb;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:10px 14px;border-radius:9px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);color:#1d4ed8!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.72);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2563eb;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2563eb;color:#fff}.jtbd-pill-free{background:rgba(16,185,129,.18);color:#047857}.jtbd-pill-std{background:rgba(148,163,184,.22);color:#475569}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.badge-code-box{display:block;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.06);border:1px solid rgba(148,163,184,.35);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all;margin:6px 0 8px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:7px}.badge-mini-btn{padding:7px 11px;border-radius:7px;border:1px solid rgba(37,99,235,.4);background:#fff;color:#1e3a8a;font-size:12px;font-weight:600;cursor:pointer}.badge-verify-btn{padding:7px 12px;border-radius:7px;border:0;background:#059669;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}</style>
     <div class="maker-funnel-grid">
       <div style="min-width:0">
         <div class="receipt-accepted-bar" id="submitAcceptedBar" hidden>
@@ -6684,23 +6686,52 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <button type="button" class="receipt-link-btn" id="resubmitAnotherBtn">${zh ? '+ 继续提交另一个工具' : '+ Submit another tool'}</button>
         </div>
         <div class="sub-note receipt-sponsor-card" id="vendorSponsor" hidden>
-          <h3>${zh ? '✅ 投稿已进核实队列 · 你的官网实时预检与加速选项' : '✅ Submission queued · Live site preflight & visibility options'}</h3>
+          <h3>${zh ? '✅ 已进入人工核验队列 · 选择你的收录排期轨道' : '✅ Submission received · Choose your verification & SEO track'}</h3>
           <div id="livePreflightBox" class="receipt-diag-box" hidden></div>
-          <div class="receipt-cta-row">
-            <a id="postSubmitSiteReadyLink" class="receipt-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看完整预检报告（可选 $9.90 导出修复包）↗' : '🔍 View free full audit preview (optional $9.90 Fix-Pack) ↗'}</a>
-            <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit#adForm" data-commercial-action="vendor-sponsor">${zh ? '🚀 不等免费队列：$9.90 / 14 天类目置顶 →' : '🚀 Skip waiting: $9.90 / 14-day category slot →'}</a>
+          <div class="receipt-cta-row" style="margin-top:6px">
+            <a id="postSubmitSiteReadyLink" class="receipt-btn-secondary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
           </div>
-          <p id="postSubmitSiteReady" style="font-size:12.5px;margin:8px 0">${zh ? '免费等候核实即可，不需要付款。独立赞助位（$9.90 / 14 天尝鲜排期，支持国际卡 / Apple Pay 自动开具账单或链上 USDT）买到的是标注为广告的展示，不是收录、排序或更快的审核；没有曝光、点击或销量保证。' : 'You can wait for verification for free. A separate sponsored placement ($9.90 / 14-day trial slot via card / Apple Pay with tax invoice or on-chain USDT) buys labeled ad space, not inclusion, ranking or faster review. Views, clicks and sales are not guaranteed.'}</p>
-          <div id="postSubmitAccountClaim" style="margin:12px 0;padding:11px 13px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:13px;line-height:1.55">
+          <div class="jtbd-track-stack">
+            <div class="jtbd-track jtbd-track-sla">
+              <div class="jtbd-track-head">
+                <span>${zh ? '⚡ 轨道 3：48 小时极速核验 SLA + 14 天新品置顶包' : '⚡ Track 3: 48-Hour Express Verification SLA + 14-Day Top Card'}</span>
+                <span class="jtbd-pill jtbd-pill-sla">$9.90 / 9.90 USDT</span>
+              </div>
+              <p>${zh
+                ? '承诺 48 小时内完成人工核验并出具结果（若核实免费额度虚假不达标，拒绝收录并 100% 原路全额退款）；核验通过享永久 dofollow 权重外链 + 14 天类目置顶新品展示卡。'
+                : 'Guaranteed manual verification verdict within 48 hours (100% full refund to original payment method if free tier fails our editorial criteria) + permanent dofollow backlink upon passing + 14-day category top launch showcase card.'}</p>
+              <a class="receipt-btn-primary" style="width:100%" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor">${zh ? '🚀 $9.90 开启 48h 极速核验 + 14 天置顶 →' : '🚀 $9.90 Book 48h Express SLA + 14-Day Top Card →'}</a>
+            </div>
+            <div class="jtbd-track jtbd-track-badge" id="vendorBadgeTrack">
+              <div class="jtbd-track-head">
+                <span>${zh ? '🏅 轨道 2：反向徽章提速快车道 · SEO 权重互换飞轮' : '🏅 Track 2: Reverse-Badge Fast-Track · SEO Backlink Flywheel'}</span>
+                <span class="jtbd-pill jtbd-pill-free">${zh ? '$0 免费提速至 7 天' : '$0 · 7-Day Priority'}</span>
+              </div>
+              <p>${zh
+                ? '将下方徽章挂到官网首页页脚（保留无 nofollow 链接），免登录一键实时核验，通过即自动进入 7 天优先人工核验队列，收录后升级为 dofollow 链接：'
+                : 'Add this footer link on your homepage (without rel="nofollow") and click instant verify to enter the 7-day priority manual review queue and upgrade your listing link to dofollow:'}</p>
+              <div id="postSubmitBadgeMount"></div>
+            </div>
+            <div class="jtbd-track">
+              <div class="jtbd-track-head">
+                <span>${zh ? '⏳ 轨道 1：普通免费队列' : '⏳ Track 1: Standard Free Queue'}</span>
+                <span class="jtbd-pill jtbd-pill-std">${zh ? '约 30 天以上 · nofollow' : '~30+ Days · nofollow'}</span>
+              </div>
+              <p>${zh
+                ? '无需任何操作，按提交先后顺序排队人工核验（当前排期约 30 天以上），核验通过收录后默认使用 rel="nofollow" 链接。'
+                : 'No action required. Reviewed manually in submission order (~30+ days queue), listed with a default rel="nofollow" outbound link.'}</p>
+              <button type="button" data-commercial-action="vendor-wait" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(148,163,184,.55);background:transparent;font-size:12.5px;cursor:pointer">${zh ? '继续在普通免费队列等候' : 'Stay in standard free queue'}</button>
+            </div>
+          </div>
+          <div id="postSubmitAccountClaim" style="margin:10px 0 0;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:12.8px;line-height:1.55">
             <strong id="postSubmitAccountTitle">${zh ? '📌 绑定免费厂商账户（免重填邮箱）：' : '📌 Claim in your free Founder Console (no re-typing):'}</strong>
             <span id="postSubmitAccountDesc">${zh ? '随时追踪核实排期、在线补充免费额度出处，并在收录后查看 7 天浏览与官网点击统计。' : 'Track review progress, update your free-tier proof anytime, and view 7-day listing views & outbound clicks once listed.'}</span>
-            <a id="postSubmitAccountLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}" style="display:inline-block;margin-top:5px;font-weight:700;color:#1d4ed8">${zh ? '10 秒激活免费厂商后台 →' : 'Activate free Founder Console in 10s →'}</a>
+            <a id="postSubmitAccountLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}" style="display:inline-block;margin-top:4px;font-weight:700;color:#1d4ed8">${zh ? '10 秒激活免费厂商后台 →' : 'Activate free Founder Console in 10s →'}</a>
           </div>
-          <button type="button" data-commercial-action="vendor-wait" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(148,163,184,.5);background:transparent;font-size:12.5px;cursor:pointer">${zh ? '继续免费等候核实' : 'Continue with free verification'}</button>
         </div>
         <p class="sub-note" id="vendorPath" hidden>${zh
-          ? `你是这个工具的厂商、希望更快拿到人工核实结论？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可以询价加急核实 →</b></a>　买到的只是队列位置：收录与否、站内排序、以及页面上的每一个数字，都不受付费影响。`
-          : `Are you this tool's vendor and want the manual verdict sooner? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Expedited verification is available on inquiry →</b></a>　What that buys is queue position only: inclusion, ranking and every figure on the page stay unaffected by payment.`}</p>
+          ? `你是这个工具的厂商、需要针对多产品定制排期咨询？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可提交人工加急询单 →</b></a>`
+          : `Need custom multi-product review scheduling? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Send an expedited inquiry →</b></a>`}</p>
         <div id="submitAccountBar" class="receipt-accepted-bar" hidden style="margin-bottom:12px"></div>
         <form class="submit-form" id="submitForm" method="post" action="/api/submit">
           <label><span>${zh ? '工具名' : 'Tool name'}</span>
@@ -6719,16 +6750,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       <aside class="maker-preflight-card" aria-labelledby="submit-preflight-title">
         <span class="maker-preflight-badge">${zh ? '创始人收录前免费预检 · SiteReady AI' : 'Founder preflight before listing · SiteReady AI'}</span>
         <h3 id="submit-preflight-title">${zh ? '提交收录前，先测一下你的官网无障碍合规与 AI 搜索可发现性' : 'Check your site’s accessibility compliance & AI search discoverability first'}</h3>
-        <p>${zh ? '不少独立站因为缺失语义标签或机器可读索引，在欧美合规审查（EAA / WCAG / ADA）与 ChatGPT、Perplexity 引用中直接丢分。免费秒级扫描，不影响本站收录审核：' : 'Many AI product sites lose European/US enterprise buyers and AI search citations (ChatGPT, Perplexity) due to DOM accessibility gaps or missing machine-readable indexes. Run a free instant check before listing:'}</p>
+        <p>${zh ? '不少独立站因为缺失语义标签或机器可读索引，在欧美合规审查（EAA / BFSG / WCAG）与 ChatGPT、Perplexity 引用中直接丢分。免费秒级扫描，不影响本站收录审核：' : 'Many AI product sites lose European/US enterprise buyers and AI search citations (ChatGPT, Perplexity) due to DOM accessibility gaps or missing machine-readable indexes. Run a free instant check before listing:'}</p>
         <ul>
-          <li>${zh ? 'DOM 无障碍体检：检测缺失 aria-label、表单标签、对比度与标题跳级（WCAG / EAA / BFSG）' : 'DOM accessibility check: missing aria-labels, form labels, heading jumps & WCAG / EAA blockers'}</li>
+          <li>${zh ? 'DOM 无障碍体检：检测缺失 aria-label、表单标签、标题跳级与欧盟 BFSG § 14 合规项' : 'DOM accessibility check: missing aria-labels, form labels, heading jumps & EU BFSG § 14 readiness'}</li>
           <li>${zh ? 'AI 搜索就绪度：核验 llms.txt、JSON-LD 结构化元数据与爬虫可抓取状态' : 'AI search discoverability: llms.txt, JSON-LD structured metadata & crawler readiness'}</li>
         </ul>
-        <a class="maker-preflight-cta" id="submitPreflightCta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '免费检测独立站合规与 AI 搜索就绪度 ↗' : 'Run free accessibility & AI search scan ↗'}</a>
+        <a class="maker-preflight-cta" id="submitPreflightCta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
         <hr style="border:0;border-top:1px solid rgba(37,99,235,.18);margin:16px 0">
         <div id="statusCheck">
-          <h3 style="font-size:15.5px;margin:0 0 6px">${zh ? '已提交过？输入网址查排期进度' : 'Already submitted? Check queue status'}</h3>
-          <p style="font-size:13px;margin:0 0 10px">${zh ? '输入官方网址即可核对是否已收录或已在核实队列（不返回任何邮箱或私密信息）。' : 'Enter your official URL to check whether it is already listed or in the verification queue (no email or private data is returned).'}</p>
+          <h3 style="font-size:15.5px;margin:0 0 6px">${zh ? '已提交过？输入网址查排期与提速通道' : 'Already submitted? Check queue & fast-track'}</h3>
+          <p style="font-size:13px;margin:0 0 10px">${zh ? '输入官方网址即可查看当前队列状态，并可免登录一键核验 $0 反向徽章提速或开启 48h 极速审核。' : 'Enter your official URL to check queue status, verify the $0 7-day dofollow badge, or book 48h Express review.'}</p>
           <form id="statusCheckForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
             <input type="text" id="statusCheckInput" name="check_url" maxlength="300" placeholder="https://your-tool.com" aria-label="${zh ? '查询排期进度的官方网址' : 'Official URL to check queue status'}" style="flex:1 1 170px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.45);font-size:13px">
             <button type="submit" style="padding:8px 13px;border-radius:8px;border:1px solid #2563eb;background:transparent;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer">${zh ? '查进度' : 'Check'}</button>
@@ -6743,6 +6774,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
 (function(){
   var ZH=${zh};
   var BASE_PATH=${JSON.stringify(BASE)};
+  var BADGE_HTML='<a href="https://baipiaoji.com/?utm_source=partner_badge" rel="noopener">Verified Free Tier on BaiPiaoJi</a>';
+  var BADGE_MD='[Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/?utm_source=partner_badge)';
   var f=document.getElementById('submitForm'); if(!f)return;
   var acceptedTool=null;
   var qaVisit=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});
@@ -6781,6 +6814,124 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       }));
     }catch(e){}
   }
+  function storeSponsorHandoff(rawName, rawUrl){
+    try{
+      var name=String(rawName||'').trim(),url=new URL(rawUrl),host=url.hostname.replace(/\\.$/,'');
+      if(!name||name.length>60||/[@<>]/.test(name)||url.protocol!=='https:'||url.username||url.password||url.port
+        ||!host.includes('.')||/^[\\d.]+$/.test(host)||/\\.(localhost|local|internal|test|invalid|example)$/.test(host)
+        ||decodeURIComponent(url.pathname).includes('@'))return;
+      url.search='';url.hash='';
+      if(url.href.length<=300)sessionStorage.setItem('bpj-sponsor-handoff',JSON.stringify({name:name,url:url.href,expires:Date.now()+300000}));
+    }catch(err){}
+  }
+  function mountBadgeVerifier(mountEl, getOrigin, alreadyVerified){
+    if(!mountEl)return;
+    mountEl.textContent='';
+    var codeEl=document.createElement('code');
+    codeEl.className='badge-code-box';
+    codeEl.textContent=BADGE_HTML;
+    mountEl.appendChild(codeEl);
+
+    var row=document.createElement('div');
+    row.className='badge-btn-row';
+    var copyHtmlBtn=document.createElement('button');
+    copyHtmlBtn.type='button';
+    copyHtmlBtn.className='badge-mini-btn';
+    copyHtmlBtn.textContent=ZH?'复制 HTML 徽章':'Copy HTML Badge';
+    var copyMdBtn=document.createElement('button');
+    copyMdBtn.type='button';
+    copyMdBtn.className='badge-mini-btn';
+    copyMdBtn.textContent=ZH?'复制 Markdown':'Copy Markdown';
+    var verifyBtn=document.createElement('button');
+    verifyBtn.type='button';
+    verifyBtn.className='badge-verify-btn';
+    verifyBtn.textContent=alreadyVerified
+      ?(ZH?'✓ 已激活 7 天优先 + dofollow':'✓ 7-Day Priority + dofollow Active')
+      :(ZH?'✅ 我已挂好，立即核验反链':'✅ Verify Homepage Backlink Now');
+    if(alreadyVerified)verifyBtn.disabled=true;
+
+    var statusMsg=document.createElement('div');
+    statusMsg.className='badge-verify-msg';
+    if(alreadyVerified){
+      statusMsg.style.color='#047857';
+      statusMsg.textContent=ZH
+        ?'🎉 该域名已完成反向徽章核验：已排入 7 天优先人工核验队列，收录后享 dofollow 权重外链。'
+        :'🎉 Reverse badge verified: queued in 7-day priority manual review with dofollow backlink upgrade.';
+    }
+
+    copyHtmlBtn.addEventListener('click',function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(BADGE_HTML).then(function(){
+        copyHtmlBtn.textContent=ZH?'✓ 已复制 HTML':'✓ Copied HTML';
+        setTimeout(function(){copyHtmlBtn.textContent=ZH?'复制 HTML 徽章':'Copy HTML Badge';},2000);
+      }).catch(function(){});
+    });
+    copyMdBtn.addEventListener('click',function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(BADGE_MD).then(function(){
+        copyMdBtn.textContent=ZH?'✓ 已复制 Markdown':'✓ Copied Markdown';
+        setTimeout(function(){copyMdBtn.textContent=ZH?'复制 Markdown':'Copy Markdown';},2000);
+      }).catch(function(){});
+    });
+    verifyBtn.addEventListener('click',function(){
+      var targetOrigin=getOrigin();
+      if(!targetOrigin){
+        statusMsg.style.color='#b45309';
+        statusMsg.textContent=ZH?'请先提交或输入有效的 https:// 官网地址。':'Please submit or enter a valid https:// official URL first.';
+        return;
+      }
+      verifyBtn.disabled=true;
+      statusMsg.style.color='#1d4ed8';
+      statusMsg.textContent=ZH?('⏳ 正在实时抓取 '+targetOrigin+' 首页检测反链…'):('⏳ Checking '+targetOrigin+' homepage for dofollow backlink…');
+      var apiPath='/api/submission-status'+(qaVisit?'?__qa=1':'');
+      fetch(apiPath,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({url:targetOrigin})
+      }).then(function(r){return r.json().catch(function(){return{ok:false}});}).then(function(res){
+        if(res&&res.ok&&res.verified){
+          verifyBtn.textContent=ZH?'✓ 已激活 7 天优先 + dofollow':'✓ 7-Day Priority + dofollow Active';
+          statusMsg.style.color='#047857';
+          statusMsg.textContent=ZH
+            ?'🎉 反链核验通过！已自动转入 7 天优先人工核验队列，收录后将升级为 dofollow 权重外链。'
+            :'🎉 Backlink verified! Automatically upgraded to the 7-day priority review queue with dofollow listing link.';
+          return;
+        }
+        verifyBtn.disabled=false;
+        statusMsg.style.color='#b45309';
+        var code=(res&&(res.reason||res.code))||'';
+        if(code==='nofollow_present'||code==='page_robots_nofollow'){
+          statusMsg.textContent=ZH
+            ?'⚠️ 已检测到链接但带有 rel="nofollow" 或整页 robots nofollow——移除 nofollow 后再次点击即可通过。'
+            :'⚠️ Link detected, but rel="nofollow" (or page robots nofollow) is set. Remove nofollow and verify again.';
+        }else if(code==='rate_limited'){
+          statusMsg.textContent=ZH
+            ?('核验请求过快，请等待 '+(res.retryAfter||30)+' 秒后重试。')
+            :('Please wait '+(res.retryAfter||30)+'s before verifying again.');
+        }else if(code==='not_submitted'){
+          statusMsg.textContent=ZH
+            ?'该域名尚未提交收录——请先在左侧免费提交工具后再点核验。'
+            :'This domain is not in our submission queue yet — submit it for free first, then verify.';
+        }else{
+          statusMsg.textContent=ZH
+            ?'尚未在官网首页 HTML 中检测到指向 https://baipiaoji.com 的有效 <a> 链接（请确认已发布至首页静态/SSR HTML 后重试）。'
+            :'No active <a href="https://baipiaoji.com..."> link detected in your homepage HTML yet. Publish the footer snippet and try again.';
+        }
+      }).catch(function(){
+        verifyBtn.disabled=false;
+        statusMsg.style.color='#b91c1c';
+        statusMsg.textContent=ZH?'网络异常，请稍后重试。':'Network error — please try again shortly.';
+      });
+    });
+
+    row.appendChild(copyHtmlBtn);
+    row.appendChild(copyMdBtn);
+    row.appendChild(verifyBtn);
+    mountEl.appendChild(row);
+    mountEl.appendChild(statusMsg);
+  }
+
+  var postBadgeMount=document.getElementById('postSubmitBadgeMount');
+  mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safePublicOrigin(acceptedTool.url):'';},false);
+
   if(resubmitBtn){
     resubmitBtn.addEventListener('click',function(){
       f.hidden=false;
@@ -6799,7 +6950,17 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       return u.origin;
     }catch(e){return '';}
   }
-  function runLivePreflight(cleanOrigin, targetEl){
+  function formatPreflightButtonLabel(issueCount){
+    if(issueCount>0){
+      return ZH
+        ?('🔍 免费查看官网预检报告（检出 '+issueCount+' 项待修复）↗')
+        :('🔍 View free site preflight report ('+issueCount+' issue'+(issueCount===1?'':'s')+' found) ↗');
+    }
+    return ZH
+      ?'🔍 免费查看官网预检报告（0 项报错）↗'
+      :'🔍 View free site preflight report (0 issues detected) ↗';
+  }
+  function runLivePreflight(cleanOrigin, targetEl, ctaBtnEl){
     if(!cleanOrigin||!targetEl)return;
     var hostLabel='';
     try{hostLabel=new URL(cleanOrigin).hostname.replace(/^www\\./,'');}catch(e){return;}
@@ -6813,14 +6974,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       .then(function(d){
         if(!d||!d.ok){
           targetEl.textContent=ZH
-            ?('💡 已为 '+hostLabel+' 准备好无障碍合规（WCAG 2.2 AA）与 Nov 2026 llms.txt v2.1 免费扫描预览，点击下方按钮立即免费查看：')
-            :('💡 Free instant WCAG 2.2 AA & Nov 2026 llms.txt v2.1 preview is ready for '+hostLabel+'. Click below to inspect your report:');
+            ?('💡 已为 '+hostLabel+' 准备好无障碍合规（WCAG 2.2 AA）与 Nov 2026 llms.txt v2.1 免费预检报告：')
+            :('💡 Free WCAG 2.2 AA & Nov 2026 llms.txt v2.1 preflight report is ready for '+hostLabel+':');
           return;
         }
         if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/preflight/ok');
         var errs=Number(d.errorCount)||0, warns=Number(d.warningCount)||0, links=Number(d.linkCount)||0;
         var passed=Number(d.passedChecks)||0, total=Number(d.totalChecks)||6;
         var hasLlms=d.hasNativeLlmsTxt===true, missingLlms=d.hasNativeLlmsTxt===false;
+        var totalIssues=errs+warns+(missingLlms?1:0);
+        if(ctaBtnEl)ctaBtnEl.textContent=formatPreflightButtonLabel(totalIssues);
+        var sideBtn=document.getElementById('submitPreflightCta');
+        if(sideBtn)sideBtn.textContent=formatPreflightButtonLabel(totalIssues);
+
         var isAllClean=(errs===0&&warns===0&&hasLlms);
         targetEl.className=isAllClean?'receipt-diag-box is-clean':'receipt-diag-box';
         targetEl.textContent='';
@@ -6829,15 +6995,15 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         titleLine.style.fontWeight='700';
         titleLine.style.marginBottom='4px';
         titleLine.textContent=ZH
-          ?('📊 '+(d.host||hostLabel)+' 实时预检快照（点击下方按钮免费查看完整代码级预览）：')
-          :('📊 Live preflight snapshot for '+(d.host||hostLabel)+' (click below for free full preview):');
+          ?('📊 '+(d.host||hostLabel)+' 1.5s 实时预检快照（共检出 '+totalIssues+' 项待修复）：')
+          :('📊 1.5s live preflight snapshot for '+(d.host||hostLabel)+' ('+totalIssues+' item(s) to fix):');
         targetEl.appendChild(titleLine);
 
         var row1=document.createElement('div');
         if(missingLlms){
           row1.textContent=ZH
-            ?('• AI 搜索索引 (/llms.txt)：❌ 未检测到原生 /llms.txt（ChatGPT / Perplexity 缺少结构化索引；已提取 '+links+' 条同源链接可立即免费预览 v2.1 模板）')
-            :('• AI Search Index (/llms.txt): ❌ Missing native /llms.txt (extracted '+links+' same-origin links ready for free Nov 2026 v2.1 preview)');
+            ?('• AI 搜索索引 (/llms.txt)：❌ 未检测到原生 /llms.txt（已提取 '+links+' 条同源链接可免费预览 v2.1 模板）')
+            :('• AI Search Index (/llms.txt): ❌ Missing native /llms.txt (extracted '+links+' same-origin links ready for free v2.1 preview)');
         }else if(hasLlms){
           row1.textContent=ZH
             ?('• AI 搜索索引 (/llms.txt)：✅ 已检测到 /llms.txt（另提取 '+links+' 条同源链接可核对 Nov 2026 v2.1 规范）')
@@ -6855,12 +7021,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           var locPart=d.topSelector?(' @ '+d.topSelector):'';
           var critPart=d.topCriterion?(' ['+d.topCriterion+locPart+(d.topIssue?' — '+d.topIssue:'')+']'):'';
           row2.textContent=ZH
-            ?('• 欧美无障碍合规 (WCAG 2.2 AA)：⚠️ 检出 '+errs+' 项报错、'+warns+' 项警告（DOM 检查通过 '+passed+'/'+total+'）'+critPart)
-            :('• WCAG 2.2 AA DOM Compliance: ⚠️ '+errs+' error(s), '+warns+' warning(s) ('+passed+'/'+total+' checks passed)'+critPart);
+            ?('• 欧美无障碍合规 (WCAG 2.2 AA / BFSG)：⚠️ 检出 '+errs+' 项报错、'+warns+' 项警告（DOM 通过 '+passed+'/'+total+'）'+critPart)
+            :('• WCAG 2.2 AA / EU BFSG DOM Compliance: ⚠️ '+errs+' error(s), '+warns+' warning(s) ('+passed+'/'+total+' checks passed)'+critPart);
         }else{
           row2.textContent=ZH
-            ?('• 欧美无障碍合规 (WCAG 2.2 AA)：✅ 基础 '+passed+'/'+total+' 项自动化 DOM 无障碍检查零报错')
-            :('• WCAG 2.2 AA DOM Compliance: ✅ Passed '+passed+'/'+total+' automated DOM checks with 0 errors');
+            ?('• 欧美无障碍合规 (WCAG 2.2 AA / BFSG)：✅ 基础 '+passed+'/'+total+' 项自动化 DOM 无障碍检查零报错')
+            :('• WCAG 2.2 AA / EU BFSG DOM Compliance: ✅ Passed '+passed+'/'+total+' automated DOM checks with 0 errors');
         }
         targetEl.appendChild(row2);
       })
@@ -6874,17 +7040,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/siteready/click');
       return;
     }
+    var stFast=e.target.closest?e.target.closest('[data-status-fasttrack]'):null;
+    if(stFast){
+      storeSponsorHandoff(stFast.dataset.toolName||'', stFast.dataset.toolOrigin||'');
+      if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/vendor-sponsor');
+      return;
+    }
     var a=e.target.closest?e.target.closest('[data-biz="from-submit"], [data-commercial-action="vendor-sponsor"]'):null;
     if(!a)return;
     if(a.dataset.commercialAction==='vendor-sponsor'){
-      if(acceptedTool)try{
-        var name=acceptedTool.name.trim(),url=new URL(acceptedTool.url),host=url.hostname.replace(/\\.$/,'');
-        if(!name||name.length>60||/[@<>]/.test(name)||url.protocol!=='https:'||url.username||url.password||url.port
-          ||!host.includes('.')||/^[\\d.]+$/.test(host)||/\\.(localhost|local|internal|test|invalid|example)$/.test(host)
-          ||decodeURIComponent(url.pathname).includes('@'))return;
-        url.search='';url.hash='';
-        if(url.href.length<=300)sessionStorage.setItem('bpj-sponsor-handoff',JSON.stringify({name:name,url:url.href,expires:Date.now()+300000}));
-      }catch(err){}
+      if(acceptedTool)storeSponsorHandoff(acceptedTool.name, acceptedTool.url);
       return;
     }
     if(qaVisit){var target=new URL(a.href);target.searchParams.set('__ci','1');a.href=target.href;}
@@ -6928,6 +7093,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       acceptedTool=!website.trim()&&(d.code==='ok'||d.code==='already')?submittedTool:null;
       if(acceptedTool)saveSubmitClaimHandoff(acceptedTool.name,acceptedTool.url,acceptedTool.email);
       f.reset();
+      mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safePublicOrigin(acceptedTool.url):'';},false);
       var signedInUser=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
       if(claimLink&&claimTitle&&claimDesc){
         if(d.bound_account||signedInUser){
@@ -6943,8 +7109,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         }
       }
       var okText = d.code==='already'
-        ? (ZH?'这个网址已经在队列里了——不用重复提交。':'That URL is already in the queue — no need to resubmit.')
-        : (ZH?'已进队列。我们按收录标准核实后处理；留了邮箱的话会告诉你结果。':'In the queue. We will verify it against the criteria; if you left an email, you will hear the outcome.');
+        ? (ZH?'这个网址已经在队列里了——可在下方直接选择提速通道。':'That URL is already in the queue — choose a fast-track option below.')
+        : (ZH?'已进队列。可在下方选择 $0 反向徽章 7 天快车道或 $9.90 48h 极速核验。':'In the queue. Choose the $0 7-day badge fast-track or $9.90 48h Express SLA below.');
       msg.className='sub-msg is-ok';
       msg.textContent = okText;
       f.hidden=true;
@@ -6955,11 +7121,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       document.dispatchEvent(new Event('bpj:submission-accepted'));
       var cleanOrigin=acceptedTool?safePublicOrigin(acceptedTool.url):'';
       var srLink=document.getElementById('postSubmitSiteReadyLink'), sideCta=document.getElementById('submitPreflightCta'), liveBox=document.getElementById('livePreflightBox');
+      if(srLink)srLink.textContent=ZH?'🔍 免费查看官网预检报告 ↗':'🔍 View free site preflight report ↗';
       if(cleanOrigin){
         var deepHref='https://siteready.agiscorecard.com/?url='+encodeURIComponent(cleanOrigin)+'&utm_source=baipiaoji&utm_medium=tool_submit_post&utm_campaign=maker_funnel';
         if(srLink)srLink.href=deepHref;
         if(sideCta)sideCta.href=deepHref;
-        runLivePreflight(cleanOrigin, liveBox);
+        runLivePreflight(cleanOrigin, liveBox, srLink);
       }else if(liveBox){
         liveBox.hidden=true;
       }
@@ -6994,13 +7161,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           scOut.textContent=ZH?'暂时无法读取队列状态，请稍后再试。':'Queue lookup is temporarily unavailable. Please try again.';
           return;
         }
-        var srUrl='https://siteready.agiscorecard.com/?url='+encodeURIComponent(d.origin||clean)+'&utm_source=baipiaoji&utm_medium=status_lookup&utm_campaign=stock_643';
+        var targetOrig=d.origin||clean;
+        var inferredName=d.tool_name||'';
+        if(!inferredName){
+          try{inferredName=new URL(targetOrig).hostname.replace(/^www\\./,'');}catch(e){}
+        }
+        var srUrl='https://siteready.agiscorecard.com/?url='+encodeURIComponent(targetOrig)+'&utm_source=baipiaoji&utm_medium=status_lookup&utm_campaign=stock_643';
         var sideCta=document.getElementById('submitPreflightCta');
         if(sideCta)sideCta.href=srUrl;
+
         var p=document.createElement('p');
         p.style.margin='6px 0';
         if(d.state==='listed'&&d.slug){
-          p.textContent=ZH?'✅ 已正式收录上站。你可以认领官方域名、查看下方官网实时预检，或自助投放分类赞助位（$9.90 / 14 天）：':'✅ Verified and listed. Claim your domain, inspect your live WCAG & llms.txt preflight below, or book a $9.90 / 14-day category sponsorship:';
+          p.textContent=ZH?'✅ 已正式收录上站。你可以认领官方域名、查看官网实时预检，或开启 14 天分类置顶展示（$9.90）：':'✅ Verified and listed. Claim your domain, inspect your live site preflight, or book a $9.90 / 14-day category top showcase card:';
           scOut.appendChild(p);
           var links=document.createElement('p');
           links.style.margin='6px 0';
@@ -7015,37 +7188,78 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           scOut.appendChild(links);
         }else if(d.state==='queued'){
           var ym=d.created_month?(' ('+d.created_month+')'):'';
-          p.textContent=ZH
-            ?('⏳ 已在核实队列'+ym+'，无需重复提交。排期核实期间，可先免费查看官网实时无障碍与 /llms.txt 预检：')
-            :('⏳ In the verification queue'+ym+' — no need to resubmit. While waiting, inspect your free live WCAG & /llms.txt preflight below:');
+          if(d.badge_verified){
+            p.textContent=ZH
+              ?('🏅 已在 7 天优先人工核验队列'+ym+'（反向徽章已核验通过，收录后享 dofollow 权重外链）。如需 48h 极速出结果 + 14 天类目置顶，也可升级轨道 3：')
+              :('🏅 Queued in 7-Day Priority Manual Review'+ym+' (reverse badge verified — dofollow backlink active on listing). Upgrade to Track 3 anytime for 48h SLA + 14-day top card:');
+          }else{
+            p.textContent=ZH
+              ?('⏳ 当前在轨道 1 普通免费队列'+ym+'（人工核验约 30 天以上，默认 nofollow）。可在下方选轨道 2（$0 挂徽章提速至 7 天 + dofollow）或轨道 3（$9.90 48h 极速核验 SLA + 14 天置顶）：')
+              :('⏳ Currently in Track 1 Standard Free Queue'+ym+' (~30+ days, default nofollow). Upgrade below via Track 2 ($0 footer badge -> 7-day priority + dofollow) or Track 3 ($9.90 48h Express SLA + 14-day top card):');
+          }
           scOut.appendChild(p);
         }else{
           p.textContent=ZH
-            ?'尚未在队列中查到该域名——可在左侧免费提交收录，并查看下方官网实时合规预检：'
-            :'Not found in the queue yet — submit it for free on the left, and check your live site readiness scan below:';
+            ?'尚未在队列中查到该域名——请先在左侧免费提交工具，随后即可一键激活 7 天反链快车道或 48h 极速核验：'
+            :'Not found in the queue yet — submit it for free on the left first to unlock the 7-day badge fast-track or 48h Express SLA:';
           scOut.appendChild(p);
         }
+
         var diag=document.createElement('div');
         diag.className='receipt-diag-box';
         scOut.appendChild(diag);
-        runLivePreflight(d.origin||clean, diag);
-        var actions=document.createElement('div');
-        actions.className='receipt-cta-row';
-        actions.style.marginTop='10px';
+
         var sLink=document.createElement('a');
         sLink.href=srUrl;
         sLink.target='_blank';
         sLink.rel='noopener';
-        sLink.className='receipt-btn-primary';
+        sLink.className='receipt-btn-secondary';
+        sLink.style.width='100%';
+        sLink.style.marginBottom='10px';
         sLink.dataset.sitereadyCta='bpj_status_lookup';
-        sLink.textContent=ZH?'🔍 免费查看完整预检报告（可选 $9.90 修复包）↗':'🔍 View free full audit preview (optional $9.90 Fix-Pack) ↗';
+        sLink.textContent=ZH?'🔍 免费查看官网预检报告 ↗':'🔍 View free site preflight report ↗';
+        scOut.appendChild(sLink);
+        runLivePreflight(targetOrig, diag, sLink);
+
+        if(d.state==='queued'){
+          var badgeCard=document.createElement('div');
+          badgeCard.className='jtbd-track jtbd-track-badge';
+          badgeCard.style.marginBottom='10px';
+          var bh=document.createElement('div');
+          bh.className='jtbd-track-head';
+          bh.textContent=ZH?'🏅 轨道 2：$0 挂徽章提速至 7 天 + dofollow':'🏅 Track 2: $0 Badge -> 7-Day Priority + dofollow';
+          badgeCard.appendChild(bh);
+          var bMount=document.createElement('div');
+          badgeCard.appendChild(bMount);
+          mountBadgeVerifier(bMount,function(){return targetOrig;},Boolean(d.badge_verified));
+          scOut.appendChild(badgeCard);
+        }
+
+        var slaCard=document.createElement('div');
+        slaCard.className='jtbd-track jtbd-track-sla';
+        var sh=document.createElement('div');
+        sh.className='jtbd-track-head';
+        sh.textContent=d.state==='listed'
+          ?(ZH?'⚡ $9.90 / 14 天类目置顶展示卡':'⚡ $9.90 / 14-Day Category Top Showcase')
+          :(ZH?'⚡ 轨道 3：$9.90 48h 极速核验 SLA + 14 天置顶':'⚡ Track 3: $9.90 48h Express SLA + 14d Top Card');
+        var sp=document.createElement('p');
+        sp.textContent=d.state==='listed'
+          ?(ZH?'支持 Creem 国际卡 / Apple Pay 或 9.90 USDT，付款后即刻在所选分类及工具页置顶展示 14 天。':'Card / Apple Pay via Creem or 9.90 USDT — live for 14 days across your chosen category and tool pages.')
+          :(ZH?'48 小时内人工核验出结果（若免费额度虚假不达标，拒绝收录并 100% 原路全额退款）+ 通过享永久 dofollow 外链 + 14 天类目置顶新品卡。':'48h manual review verdict (100% full refund if free tier fails editorial bar) + permanent dofollow link upon passing + 14-day category top card.');
         var adLink=document.createElement('a');
-        adLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'#adForm';
-        adLink.className='receipt-btn-secondary';
-        adLink.textContent=ZH?'🚀 $9.90 / 14 天分类置顶赞助 →':'🚀 $9.90 / 14-day category slot →';
-        actions.appendChild(sLink);
-        actions.appendChild(adLink);
-        scOut.appendChild(actions);
+        adLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'&fasttrack=1'+(qaVisit?'&__ci=1':'')+'#adForm';
+        adLink.className='receipt-btn-primary';
+        adLink.style.width='100%';
+        adLink.dataset.statusFasttrack='1';
+        adLink.dataset.toolName=inferredName;
+        adLink.dataset.toolOrigin=targetOrig;
+        adLink.textContent=d.state==='listed'
+          ?(ZH?'🚀 $9.90 预订 14 天分类置顶 →':'🚀 $9.90 Book 14-day category slot →')
+          :(ZH?'🚀 $9.90 开启 48h 极速核验 + 14 天置顶 →':'🚀 $9.90 Book 48h Express SLA + 14-Day Top Card →');
+        slaCard.appendChild(sh);
+        slaCard.appendChild(sp);
+        slaCard.appendChild(adLink);
+        scOut.appendChild(slaCard);
       })
       .catch(function(){
         scOut.textContent=ZH?'网络没通，稍后再试。':'Network error — please try again.';
@@ -7074,7 +7288,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   }
 })();
 </script>
-<script src="/commercial-trigger.js?v=20261126-1" defer></script>`;
+<script src="/commercial-trigger.js?v=20261209-1" defer></script>`;
 
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'submit.html'), layout({
     title: `${h1} - ${NAME}`,
@@ -7575,7 +7789,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>`;
   })()}
   <section class="limits-table">
-    <h2 class="group-title">${zh ? '投放' : 'Book a slot'}<span>1</span></h2>
+    <h2 class="group-title">${zh ? '投放与 48h 极速核验包' : 'Book a slot & 48h Express SLA'}<span>1</span></h2>
+    <div id="adFastTrackNotice" hidden style="padding:12px 14px;border-radius:10px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);margin:0 0 12px;font-size:13.2px;line-height:1.6">
+      <b>${zh ? '⚡ 已选择 $9.90（或 9.90 USDT）48 小时极速核验 SLA + 14 天类目置顶新品包：' : '⚡ $9.90 (or 9.90 USDT) 48-Hour Express Verification SLA + 14-Day Category Top Card:'}</b><br>
+      ${zh
+        ? '• 48 小时内完成人工核验并出具结果（若核实免费额度虚假或不达标，拒绝收录并 100% 原路全额退款）；<br>• 核验通过即享目录永久 dofollow 权重外链 + 14 天所选类目及工具页置顶新品展示卡。'
+        : '• Manual verification verdict within 48 hours (100% full refund to original payment method if free tier fails editorial criteria);<br>• Permanent dofollow editorial backlink upon passing + 14-day labeled top showcase card across your chosen category and tool pages.'}
+    </div>
     <p class="sub-note" id="adPrice">${zh ? '正在读取价格与开售状态…' : 'Loading price and availability…'}</p>
     <form class="submit-form" id="adForm">
       <label><span>${zh ? '工具名' : 'Tool name'}</span>
@@ -7592,12 +7812,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       <p class="sub-msg" role="status" aria-live="polite"></p>
     </form>
     <p class="sub-note">${zh
-      ? '保存公开投放资料、订单编号与投放状态；链上交易公开可查。此浏览器保存订单查询凭证，请保留付款凭据。链上退款需联系站方核对处理。'
-      : 'We store public ad details, order references and delivery state. Chain transactions are public. This browser saves your order access token. Keep your payment receipt. Chain refunds require contacting the site for review.'}</p>
+      ? '审核与商业边界说明：免费投稿无需付费；本订单购买的是 48 小时人工核验队列 SLA 与明确标注「广告」的 14 天分类展示空间，不出售收录结论、目录排序或额度数字（若极速核验发现免费额度不达标，拒绝收录并 100% 全额退款；不承诺曝光、点击或销量）。保存公开投放资料、订单编号与投放状态；链上交易公开可查，链上退款请联系站方核对原路退回。'
+      : 'Editorial & ad boundary disclosure: free queue verification requires no payment. This checkout buys a 48-hour review SLA and 14-day labeled ad space — never inclusion verdicts, ranking, or published figures (submissions failing free-tier verification are declined with a 100% full refund; impressions, clicks, and sales are not guaranteed). We store public ad details, order references, and delivery state; chain refunds require contacting the site for verification.'}</p>
   </section>
 </main>
-<script src="/ad-checkout.js?v=20261208-1" defer></script>
-<script src="/commercial-trigger.js?v=20261208-1" defer></script>`;
+<script src="/ad-checkout.js?v=20261209-1" defer></script>
+<script src="/commercial-trigger.js?v=20261209-1" defer></script>`;
 
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'advertise.html'), layout({
     title: `${h1} - ${NAME}`, description: desc, path: '/advertise.html', body,

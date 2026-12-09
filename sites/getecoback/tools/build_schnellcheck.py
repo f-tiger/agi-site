@@ -48,6 +48,7 @@ PRIME_URL = ('https://www.amazon.de/amazonprime?_encoding=UTF8&primeCampaignId=p
 MODEL_DP = {
     'comfee-mpph': ('Comfee MPPH-09CRN7', 'B07KJYD1ZP'),
     'delonghi-n90': ("De'Longhi PAC N90 ECO Silent", 'B07NC5CP6F'),
+    'delonghi-ap98': ("De'Longhi Pinguino GentleJet PAC AP98", 'B0F3XL6LK6'),
     'klarstein-12k': ('Klarstein Kraftwerk Smart 12K', 'B08VWSP8FW'),
 }
 HUMIDIFIER_SEARCH = {
@@ -81,11 +82,17 @@ def target(ref):
 DEHUM_TWO = ('meaco-two-12', ['5,40 L/Tag bei 20 °C / 60 % RH', '136 W', '2,5-Liter-Tank', 'App'])
 DEHUM_ONE25 = ('meaco-one-25', ['4,8-Liter-Tank', 'seltener leeren'])
 DEHUM_COMFEE = ('comfee-mddf20', ['3-Liter-Tank', 'Feuchtigkeitskontrolle', 'Timer', 'Auto-Restart'])
+DEHUM_DD8L = ('dd8l-junior', ['Adsorption ohne Kompressor', 'für kühle Räume unter 15 °C'])
+DEHUM_TTK53 = ('ttk-53-e', ['240 W laut Gerätedaten', 'Räume bis 31 m² / 78 m³'])
 DEHUM_BOSCH = ('bosch-d4000-eu', ['Auto-, Nacht- und Wäschemodus', '2,5-Liter-Tank', 'kontinuierlicher Ablauf'])
 DRYER_BOSCH_9KG = ('bosch-wqg241001', ['Wärmepumpentrockner · max. 9 kg', 'Feuchtegeführtes Auto Dry', 'Stellmaß & E-Nr. vorab prüfen'])
 HEAT_IR600 = ('ir600', ['600 W Infrarotpaneel', 'mit Steckdosenthermostat', 'für gezielte Zonenwärme'])
+HEAT_BN30 = ('bn30', ['Steckdosenthermostat', 'Heizgerät muss externes Schalten erlauben'])
 HEAT_FRITZ = ('fritz-302', ['DECT-ULE für FRITZ!Box', 'Zeitpläne am Heizkörper', 'Ventilgewinde M30 × 1,5 mm prüfen'])
+HEAT_TADO = ('tado-x-starter', ['Starter Kit inkl. Bridge X', 'Matter- & Thread-fähig'])
 MEASURE = ('tp50', ['Temperatur und relative Feuchte am selben Ort'])
+MEASURE_TFA = ('tfa-thermohygro-30505501', ['Digitales Thermo-Hygrometer', 'Temperatur & relative Feuchte am Messpunkt'])
+MEASURE_TFA_COMFORT = ('tfa-comfort-control-305011', ['Min-/Max-Speicher & Taupunktanzeige', 'Schimmelwarnung am kalten Stellplatz'])
 
 HEAT_QM_SPEC = {
     'title': 'Schnell-Check: Zonenwärme & Heizkörper-Regelung',
@@ -104,6 +111,41 @@ CARDS = {
                  ('Viel Feuchte, Tank seltener leeren', *DEHUM_ONE25),
                  ('Bewährtes Kompressorgerät', *DEHUM_COMFEE)],
         'note': 'Erst messen: Liegt die Feuchte wiederholt über 70 %, lohnt ein Gerät. Nasse Wände brauchen zuerst die Ursache.',
+    },
+    'guide/luftentfeuchter-keller.html': {
+        'title': 'Schnell-Check: Geprüfte Keller-Entfeuchter nach Temperatur',
+        'rows': [('Kalter Keller unter 15 °C', *DEHUM_DD8L),
+                 ('1,97 L/Tag bei 10 °C / 60 % RH', *DEHUM_TWO),
+                 ('Keller ab ca. 15 °C bis 31 m²', *DEHUM_TTK53)],
+        'note': 'Im Keller zuerst Temperatur, Luftfeuchte und Kondensatablauf prüfen — Nennwerte bei 30 °C gelten nicht im kühlen Keller.',
+    },
+    'guide/infrarotheizung-ratgeber.html': {
+        'title': 'Schnell-Check: Zonenwärme & Thermostat-Abschaltung',
+        'rows': [('600-W-Paneel für den Sitzplatz', *HEAT_IR600),
+                 ('Steckdosenthermostat nachrüsten', *HEAT_BN30),
+                 ('Vorhandenen Heizkörper steuern', *HEAT_FRITZ)],
+        'note': 'Vier Stunden Volllast bei 600 W sind 2,4 kWh Strom — als alleinige Vollheizung im Altbau wird Direktstrom teuer.',
+    },
+    'guide/thermovorhang-ratgeber.html': {
+        'title': 'Schnell-Check: Fensterkälte messen & Heizkörper frei regeln',
+        'rows': [('Temperatur & Feuchte am Fenster', *MEASURE_TFA),
+                 ('Heizkörper regeln (FRITZ!Box)', *HEAT_FRITZ),
+                 ('Smarter Thermostatkopf (Thread)', *HEAT_TADO)],
+        'note': 'Ein Vorhang darf Heizkörper und Thermostatkopf nicht verdecken. Bahnenbreite für passende Thermovorhänge unten im Rechner bestimmen.',
+    },
+    'guide/wohnmobil-feuchtigkeit-winter.html': {
+        'title': 'Schnell-Check: Winterfeuchte im abgestellten Wohnmobil',
+        'rows': [('Mit Landstrom bei Kälte', *DEHUM_DD8L),
+                 ('Feuchte beim Kontrollbesuch lesen', *MEASURE_TFA),
+                 ('Min-/Max-Verlauf & Taupunkt', *MEASURE_TFA_COMFORT)],
+        'note': 'Ohne Stromanschluss am Stellplatz wirken nur Lüften und passives Granulat; elektrische Geräte brauchen gesicherten Landstrom.',
+    },
+    'guide/midea-portasplit-ausverkauft-alternativen.html': {
+        'title': 'Schnell-Check: Geprüfte Alternativen ohne Außengerät',
+        'rows': [('Leiser Premium-Monoblock', 'delonghi-ap98', ['GentleJet-Luftverteilung', 'kein Außengerät vor dem Fenster nötig']),
+                 ('Monoblock mit Silent-Modus', 'delonghi-n90', ['9.800 BTU/h', 'kompakte Wohnraum-Klasse']),
+                 ('Stärkere 12.000-BTU-Klasse', 'klarstein-12k', ['12.000 BTU/h', 'Abluftschlauch & Abdichtung einplanen'])],
+        'note': 'Originale Midea PortaSplit (Fensterfalz-Check) sowie weitere Split-Kandidaten (Clima Butler, Remko) stehen direkt im Vergleich unten.',
     },
     'guide/klimaanlage-wann-kaufen.html': {
         'title': 'Schnell-Check: Kühlleistung nach Raumbedarf',

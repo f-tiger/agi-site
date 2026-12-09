@@ -154,6 +154,26 @@ for (const [q, args] of hitsQueries) {
   ok(!/\bSCAN hits\b/.test(plan) && !/\bidx_hits_d\b/.test(plan) && want.test(plan), `没走该走的索引：${q.slice(0, 90)}… → ${plan}`);
 }
 
+// ── 3b. /api/vendor-stats 与 cmo-monitor 的 ev='biz' 查询必须走 idx_hits_path 或 hits_events（零整表扫描、零 idx_hits_d） ──
+{
+  const { VENDOR_STATS_BIZ_PATHS } = await import('../functions/api/vendor-stats.js');
+  const bizQueries = [
+    [
+      `SELECT d,path,count(*) n FROM hits WHERE d BETWEEN ? AND ? AND ev!='' AND ev='biz' AND COALESCE(lang,'')!='ci' AND path IN (${VENDOR_STATS_BIZ_PATHS.map(() => '?').join(',')}) GROUP BY d,path ORDER BY d,path`,
+      [day(7), day(0), ...VENDOR_STATS_BIZ_PATHS],
+    ],
+    [
+      `SELECT path, COUNT(*) AS n FROM hits WHERE d >= ? AND ev != '' AND ev = 'biz' AND COALESCE(lang, '') != 'ci' AND path IN ('/biz/from-submit/view','/biz/status-lookup/view','/biz/trigger/vendor-view','/biz/preflight/ok','/biz/siteready/click','/biz/badge/verified','/biz/email_s30/click','/biz/trigger/vendor-sponsor','/biz/trigger/vendor-wait','/biz/trigger/ad-view') GROUP BY path`,
+      [day(6)],
+    ],
+  ];
+  for (const [q, args] of bizQueries) {
+    const plan = after.prepare('EXPLAIN QUERY PLAN ' + q).all(...args).map((r) => r.detail).join(' | ');
+    const want = /SEARCH hits USING (COVERING )?INDEX (hits_events\b|idx_hits_path \(path=\?\))/;
+    ok(!/\bSCAN hits\b/.test(plan) && !/\bidx_hits_d\b/.test(plan) && want.test(plan), `ev='biz' 查询未走索引：${plan}`);
+  }
+}
+
 // ── 4. 中间件：爬虫只写 bot_daily，表不存在时自建；浏览器与 __probe 不写 ──
 {
   const sql = new DatabaseSync(':memory:');

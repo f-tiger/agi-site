@@ -2,14 +2,22 @@
 // (AGENTS.md 2026-11-27 fleet MCP observability requirement).
 // Rejects any non-enum string so customer inputs, URLs, IPs, or identities can never enter D1.
 
-export const MEASUREMENT_STARTED_ON = '2026-12-08';
+import { createReachCache } from '../../lib/reach-cache.js';
 
-export const ALLOWED_TOOLS = new Set([
-  'initialize',
-  'tools/list',
+export const MEASUREMENT_STARTED_ON = '2026-12-08';
+export const SR_MCP_CACHE_VERSION = 'v2';
+export const SR_MCP_CACHE_TTL = 1800;
+
+export const HANDSHAKE_AND_LIST_TOOLS = new Set(['initialize', 'tools/list']);
+export const ACTUAL_AUDIT_TOOLS = new Set([
   'audit_site_readiness',
   'preview_llms_txt',
   'get_fix_pack_options',
+]);
+
+export const ALLOWED_TOOLS = new Set([
+  ...HANDSHAKE_AND_LIST_TOOLS,
+  ...ACTUAL_AUDIT_TOOLS,
   'unsupported_method',
 ]);
 
@@ -115,10 +123,36 @@ function isoDayOffset(daysAgo = 0) {
   return d.toISOString().slice(0, 10);
 }
 
+let tablesEnsured = false;
+
+export function resetSrMcpTablesEnsuredForTests() {
+  tablesEnsured = false;
+}
+
 export async function ensureSrMcpTable(db) {
+  if (tablesEnsured) return;
   await db.prepare(CREATE_TABLE_SQL).run();
   await db.prepare(CREATE_WEB_TABLE_SQL).run();
+  tablesEnsured = true;
 }
+
+async function withEnsuredTables(db, work) {
+  await ensureSrMcpTable(db);
+  try {
+    return await work();
+  } catch (err) {
+    if (!/no such table/i.test(String(err && err.message))) throw err;
+    tablesEnsured = false;
+    await ensureSrMcpTable(db);
+    return await work();
+  }
+}
+
+const srMcpGetCache = createReachCache({
+  cachePath: `/__bpj-cache/sr-mcp-telemetry/${SR_MCP_CACHE_VERSION}`,
+  ttl: SR_MCP_CACHE_TTL,
+  headerName: 'x-bpj-sr-mcp-cache',
+});
 
 export async function onRequestPost({ request, env }) {
   if (isExcludedByPrivacyOrQa(request)) {
@@ -168,17 +202,18 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: false, code: 'no_db' }, 503);
     }
     try {
-      await ensureSrMcpTable(env.HITS);
       const today = isoDayOffset(0);
-      await env.HITS
-        .prepare(
-          `INSERT INTO sr_web_telemetry (day, stage, tier, utm_bucket, outcome, traffic_class, calls)
-           VALUES (?, ?, ?, ?, ?, ?, 1)
-           ON CONFLICT(day, stage, tier, utm_bucket, outcome, traffic_class)
-           DO UPDATE SET calls = calls + 1`
-        )
-        .bind(today, stage, tier, utmBucket, outcome, trafficClass)
-        .run();
+      await withEnsuredTables(env.HITS, () =>
+        env.HITS
+          .prepare(
+            `INSERT INTO sr_web_telemetry (day, stage, tier, utm_bucket, outcome, traffic_class, calls)
+             VALUES (?, ?, ?, ?, ?, ?, 1)
+             ON CONFLICT(day, stage, tier, utm_bucket, outcome, traffic_class)
+             DO UPDATE SET calls = calls + 1`
+          )
+          .bind(today, stage, tier, utmBucket, outcome, trafficClass)
+          .run()
+      );
       return json({ ok: true, recorded: true, surface: 'web_funnel', day: today }, 200);
     } catch {
       return json({ ok: false, code: 'db_error' }, 500);
@@ -211,17 +246,18 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    await ensureSrMcpTable(env.HITS);
     const today = isoDayOffset(0);
-    await env.HITS
-      .prepare(
-        `INSERT INTO sr_mcp_telemetry (day, tool, outcome, traffic_class, client_signal, calls)
-         VALUES (?, ?, ?, ?, ?, 1)
-         ON CONFLICT(day, tool, outcome, traffic_class, client_signal)
-         DO UPDATE SET calls = calls + 1`
-      )
-      .bind(today, tool, outcome, trafficClass, clientSignal)
-      .run();
+    await withEnsuredTables(env.HITS, () =>
+      env.HITS
+        .prepare(
+          `INSERT INTO sr_mcp_telemetry (day, tool, outcome, traffic_class, client_signal, calls)
+           VALUES (?, ?, ?, ?, ?, 1)
+           ON CONFLICT(day, tool, outcome, traffic_class, client_signal)
+           DO UPDATE SET calls = calls + 1`
+        )
+        .bind(today, tool, outcome, trafficClass, clientSignal)
+        .run()
+    );
 
     return json({ ok: true, recorded: true, day: today }, 200);
   } catch {
@@ -229,127 +265,150 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(ctx) {
+  const { request, env } = ctx;
   const reqUrl = new URL(request.url);
   const days = Math.max(1, Math.min(30, Number(reqUrl.searchParams.get('days')) || 7));
-  const windowEnd = isoDayOffset(0);
-  const windowStart = isoDayOffset(days - 1);
 
   if (!env?.HITS) {
     return json({ ok: false, code: 'no_db' }, 503);
   }
 
-  try {
-    await ensureSrMcpTable(env.HITS);
-    const [rows, webRows] = await Promise.all([
-      env.HITS
-        .prepare(
-          `SELECT day, tool, outcome, traffic_class, client_signal, calls
-           FROM sr_mcp_telemetry
-           WHERE day >= ? AND day <= ?
-           ORDER BY day DESC, calls DESC`
-        )
-        .bind(windowStart, windowEnd)
-        .all()
-        .then((r) => (r && r.results) || []),
-      env.HITS
-        .prepare(
-          `SELECT day, stage, tier, utm_bucket, outcome, traffic_class, calls
-           FROM sr_web_telemetry
-           WHERE day >= ? AND day <= ?
-           ORDER BY day DESC, calls DESC`
-        )
-        .bind(windowStart, windowEnd)
-        .all()
-        .then((r) => (r && r.results) || []),
-    ]);
+  return srMcpGetCache(ctx, days, async () => {
+    const generated = new Date().toISOString();
+    const windowEnd = isoDayOffset(0);
+    const windowStart = isoDayOffset(days - 1);
 
-    let externalUnverifiedCalls = 0;
-    let ciProbeCalls = 0;
-    const byToolExternal = {};
-    const byClientSignalExternal = {};
-    const byOutcomeExternal = {};
+    try {
+      const [rows, webRows] = await withEnsuredTables(env.HITS, () =>
+        Promise.all([
+          env.HITS
+            .prepare(
+              `SELECT day, tool, outcome, traffic_class, client_signal, calls
+               FROM sr_mcp_telemetry
+               WHERE day >= ? AND day <= ?
+               ORDER BY day DESC, calls DESC`
+            )
+            .bind(windowStart, windowEnd)
+            .all()
+            .then((r) => (r && r.results) || []),
+          env.HITS
+            .prepare(
+              `SELECT day, stage, tier, utm_bucket, outcome, traffic_class, calls
+               FROM sr_web_telemetry
+               WHERE day >= ? AND day <= ?
+               ORDER BY day DESC, calls DESC`
+            )
+            .bind(windowStart, windowEnd)
+            .all()
+            .then((r) => (r && r.results) || []),
+        ])
+      );
 
-    for (const r of rows) {
-      const n = Number(r.calls) || 0;
-      if (r.traffic_class === 'ci_probe') {
-        ciProbeCalls += n;
-      } else {
-        externalUnverifiedCalls += n;
-        byToolExternal[r.tool] = (byToolExternal[r.tool] || 0) + n;
-        byClientSignalExternal[r.client_signal] =
-          (byClientSignalExternal[r.client_signal] || 0) + n;
-        byOutcomeExternal[r.outcome] = (byOutcomeExternal[r.outcome] || 0) + n;
-      }
-    }
+      let externalUnverifiedCalls = 0;
+      let handshakeAndListCalls = 0;
+      let actualAuditToolCalls = 0;
+      let unsupportedMethodCalls = 0;
+      let ciProbeCalls = 0;
+      const byToolExternal = {};
+      const byClientSignalExternal = {};
+      const byOutcomeExternal = {};
 
-    const webFunnel = {
-      externalScansOk: 0,
-      externalCheckoutStartsOk: 0,
-      externalCheckoutErrors: 0,
-      externalUnlocksOk: 0,
-      ciProbeExcluded: 0,
-      byTierCheckoutStart: {},
-      byUtmBucket: {},
-    };
-
-    for (const wr of webRows) {
-      const n = Number(wr.calls) || 0;
-      if (wr.traffic_class === 'ci_probe') {
-        webFunnel.ciProbeExcluded += n;
-        continue;
-      }
-      webFunnel.byUtmBucket[wr.utm_bucket] = (webFunnel.byUtmBucket[wr.utm_bucket] || 0) + n;
-      if (wr.stage === 'audit_preview' && wr.outcome === 'ok') {
-        webFunnel.externalScansOk += n;
-      } else if (wr.stage === 'checkout_start') {
-        if (wr.outcome === 'ok') {
-          webFunnel.externalCheckoutStartsOk += n;
-          webFunnel.byTierCheckoutStart[wr.tier] =
-            (webFunnel.byTierCheckoutStart[wr.tier] || 0) + n;
+      for (const r of rows) {
+        const n = Number(r.calls) || 0;
+        if (r.traffic_class === 'ci_probe') {
+          ciProbeCalls += n;
         } else {
-          webFunnel.externalCheckoutErrors += n;
+          externalUnverifiedCalls += n;
+          if (HANDSHAKE_AND_LIST_TOOLS.has(r.tool)) {
+            handshakeAndListCalls += n;
+          } else if (ACTUAL_AUDIT_TOOLS.has(r.tool)) {
+            actualAuditToolCalls += n;
+          } else {
+            unsupportedMethodCalls += n;
+          }
+          byToolExternal[r.tool] = (byToolExternal[r.tool] || 0) + n;
+          byClientSignalExternal[r.client_signal] =
+            (byClientSignalExternal[r.client_signal] || 0) + n;
+          byOutcomeExternal[r.outcome] = (byOutcomeExternal[r.outcome] || 0) + n;
         }
-      } else if (wr.stage === 'unlock_verify' && wr.outcome === 'ok') {
-        webFunnel.externalUnlocksOk += n;
       }
-    }
 
-    return json({
-      ok: true,
-      server: 'io.github.f-tiger/siteready-ai',
-      measurementStartedOn: MEASUREMENT_STARTED_ON,
-      window: {
-        days,
-        startDayUtc: windowStart,
-        endDayUtc: windowEnd,
-      },
-      authModel: 'public_unauthenticated',
-      authenticatedPrincipals: 0,
-      totals: {
-        externalUnverifiedCalls,
-        ciProbeCallsExcludedFromBusiness: ciProbeCalls,
-      },
-      externalBreakdown: {
-        byTool: byToolExternal,
-        byOutcome: byOutcomeExternal,
-        byClientSignal: byClientSignalExternal,
-      },
-      webFunnel,
-      disclosures: {
-        signalAttribution:
-          'client_info:* is self-declared MCP initialize metadata and user_agent:* is a User-Agent heuristic; neither proves verified users or referring websites.',
-        privacyExclusions:
-          'Requests with DNT: 1, Sec-GPC: 1, X-QA-Skip-Telemetry: 1, or ?qa=1 / ?__qa=1 are excluded prior to storage. Audited URLs, IPs, and headers are never stored.',
-        unsupportedRoutes: [
-          'DELETE /api/mcp (stateless JSON-RPC mode)',
-          'GET /api/mcp SSE stream (use POST /api/mcp JSON-RPC 2.0)',
-        ],
-        historicalGap:
-          'Server-side bounded counter collection started on 2026-12-08; earlier local stdio @siteready/mcp-server runs were unmeasured server-side.',
-      },
-    });
-  } catch {
-    return json({ ok: false, code: 'db_error' }, 500);
-  }
+      const webFunnel = {
+        externalScansOk: 0,
+        externalCheckoutStartsOk: 0,
+        externalCheckoutErrors: 0,
+        externalUnlocksOk: 0,
+        ciProbeExcluded: 0,
+        byTierCheckoutStart: {},
+        byUtmBucket: {},
+      };
+
+      for (const wr of webRows) {
+        const n = Number(wr.calls) || 0;
+        if (wr.traffic_class === 'ci_probe') {
+          webFunnel.ciProbeExcluded += n;
+          continue;
+        }
+        webFunnel.byUtmBucket[wr.utm_bucket] = (webFunnel.byUtmBucket[wr.utm_bucket] || 0) + n;
+        if (wr.stage === 'audit_preview' && wr.outcome === 'ok') {
+          webFunnel.externalScansOk += n;
+        } else if (wr.stage === 'checkout_start') {
+          if (wr.outcome === 'ok') {
+            webFunnel.externalCheckoutStartsOk += n;
+            webFunnel.byTierCheckoutStart[wr.tier] =
+              (webFunnel.byTierCheckoutStart[wr.tier] || 0) + n;
+          } else {
+            webFunnel.externalCheckoutErrors += n;
+          }
+        } else if (wr.stage === 'unlock_verify' && wr.outcome === 'ok') {
+          webFunnel.externalUnlocksOk += n;
+        }
+      }
+
+      return json({
+        ok: true,
+        generated,
+        server: 'io.github.f-tiger/siteready-ai',
+        measurementStartedOn: MEASUREMENT_STARTED_ON,
+        window: {
+          days,
+          startDayUtc: windowStart,
+          endDayUtc: windowEnd,
+        },
+        authModel: 'public_unauthenticated',
+        authenticatedPrincipals: 0,
+        totals: {
+          externalUnverifiedCalls,
+          handshakeAndListCalls,
+          actualAuditToolCalls,
+          unsupportedMethodCalls,
+          ciProbeCallsExcludedFromBusiness: ciProbeCalls,
+        },
+        externalBreakdown: {
+          handshakeAndListCalls,
+          actualAuditToolCalls,
+          unsupportedMethodCalls,
+          byTool: byToolExternal,
+          byOutcome: byOutcomeExternal,
+          byClientSignal: byClientSignalExternal,
+        },
+        webFunnel,
+        disclosures: {
+          signalAttribution:
+            'client_info:* is self-declared MCP initialize metadata and user_agent:* is a User-Agent heuristic; neither proves verified users or referring websites.',
+          privacyExclusions:
+            'Requests with DNT: 1, Sec-GPC: 1, X-QA-Skip-Telemetry: 1, or ?qa=1 / ?__qa=1 are excluded prior to storage. Audited URLs, IPs, and headers are never stored.',
+          unsupportedRoutes: [
+            'DELETE /api/mcp (stateless JSON-RPC mode)',
+            'GET /api/mcp SSE stream (use POST /api/mcp JSON-RPC 2.0)',
+          ],
+          historicalGap:
+            'Server-side bounded counter collection started on 2026-12-08; earlier local stdio @siteready/mcp-server runs were unmeasured server-side.',
+        },
+      });
+    } catch {
+      return json({ ok: false, code: 'db_error' }, 500);
+    }
+  });
 }

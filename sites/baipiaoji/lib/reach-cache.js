@@ -14,7 +14,14 @@
 export const REACH_CACHE_VERSION = 'v17';  // v17: separate direct workbench signup and use cohorts
 export const REACH_TTL = 3600;
 
-export function createReachCache({ getCache = () => globalThis.caches?.default, now = Date.now, cachePath = `/__bpj-cache/reach/${REACH_CACHE_VERSION}` } = {}) {
+export function createReachCache({
+  getCache = () => globalThis.caches?.default,
+  now = Date.now,
+  cachePath = `/__bpj-cache/reach/${REACH_CACHE_VERSION}`,
+  ttl = REACH_TTL,
+  headerName = 'x-bpj-reach-cache',
+  privateResponse = false,
+} = {}) {
   const pending = new Map();
 
   const keyOf = (url, days) => {
@@ -29,15 +36,19 @@ export function createReachCache({ getCache = () => globalThis.caches?.default, 
     try {
       const body = await res.clone().json();
       const age = (now() - Date.parse(body.generated)) / 1000;
-      return body.ok === true && body.partial !== true && Number.isFinite(age) && age >= 0 && age < REACH_TTL
-        ? Math.max(1, Math.floor(REACH_TTL - age)) : 0;
+      return body.ok === true && body.partial !== true && Number.isFinite(age) && age >= 0 && age < ttl
+        ? Math.max(1, Math.floor(ttl - age)) : 0;
     } catch { return 0; }
   }
 
-  function mark(res, state, seconds) {
+  function mark(res, state, seconds, forcePrivateNoStore = false) {
     const out = new Response(res.body, res);
-    out.headers.set('x-bpj-reach-cache', state);
-    out.headers.set('cache-control', seconds ? `public, max-age=${seconds}` : 'no-store');
+    out.headers.set(headerName, state);
+    if (forcePrivateNoStore) {
+      out.headers.set('cache-control', 'private, no-store');
+    } else {
+      out.headers.set('cache-control', seconds ? `public, max-age=${seconds}` : 'no-store');
+    }
     return out;
   }
 
@@ -50,17 +61,17 @@ export function createReachCache({ getCache = () => globalThis.caches?.default, 
     const key = keyOf(request.url, days);
     try {
       const hit = await cache.match(key);
-      if (hit) { const left = await freshFor(hit); if (left) return mark(hit, 'hit', left); }
+      if (hit) { const left = await freshFor(hit); if (left) return mark(hit, 'hit', left, privateResponse); }
     } catch { /* 缓存坏了就现算，统计接口不能因为缓存挂掉 */ }
     if (pending.has(key.url)) return (await pending.get(key.url)).clone();
     const work = (async () => {
       const res = await compute();
       const left = await freshFor(res);
-      if (!left) return mark(res, 'bypass', 0);
-      const out = mark(res, 'miss', left);
-      const save = Promise.resolve().then(() => cache.put(key, out.clone())).catch(() => {});
+      if (!left) return mark(res, 'bypass', 0, privateResponse);
+      const cacheable = mark(res, 'miss', left, false);
+      const save = Promise.resolve().then(() => cache.put(key, cacheable.clone())).catch(() => {});
       if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(save); else await save;
-      return out;
+      return privateResponse ? mark(cacheable, 'miss', left, true) : cacheable;
     })();
     pending.set(key.url, work);
     try { return (await work).clone(); } finally { pending.delete(key.url); }

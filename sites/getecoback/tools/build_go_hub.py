@@ -80,6 +80,17 @@ def _tracked_href(path: str, fragment: str, card_id: str) -> str:
     return url
 
 
+TAG = "getecoback-21"
+VERIFIED_SHORTS_PICKS = (
+    ("meaco-two-12", "B0D2Q8DF1M", "MeacoDry Arete Two 12L", "Wohnraum & Keller · 1,97 L/Tag bei 10 °C / 60 % RH"),
+    ("dd8l-junior", "B085D9N28F", "Meaco DD8L Junior", "Adsorption ohne Kompressor · kalter Keller & Camper"),
+    ("ttk-53-e", "B08T9HDMCZ", "Trotec TTK 53 E", "Kompressorgerät (240 W) · Räume bis 31 m²"),
+    ("ir600", "B0BWFPKH28", "Könighaus P600 Eco (600 W)", "Zonenwärme am Schreibtisch mit Steckdosenthermostat"),
+    ("fritz-302", "B0G2T5J493", "FRITZ!Smart Thermo 302", "DECT-ULE Heizkörperthermostat für FRITZ!Box"),
+    ("tfa-30505501", "B09T3K8HFN", "TFA Thermo-Hygrometer 30.5055.01", "Erst Temperatur & relative Feuchte am Messort prüfen"),
+)
+
+
 def render() -> str:
     card_items = []
     for card_id, icon, title, desc, path, frag in CARDS:
@@ -89,6 +100,19 @@ def render() -> str:
             f'<span class="go-icon" aria-hidden="true">{icon}</span>'
             f'<span class="go-body"><strong>{escape(title)}</strong><span>{escape(desc)}</span></span>'
             f'<span class="go-arrow" aria-hidden="true">→</span></a>'
+        )
+
+    pick_items = []
+    for pick_id, asin, model_name, use_case in VERIFIED_SHORTS_PICKS:
+        amz_url = f"https://www.amazon.de/dp/{asin}?tag={TAG}"
+        pick_items.append(
+            f'<div class="go-pick">'
+            f'<div class="go-pick-txt"><strong>{escape(model_name)}</strong><span>{escape(use_case)}</span></div>'
+            f'<a class="go-pick-cta" href="{escape(amz_url, quote=True)}" target="_blank" rel="sponsored noopener" '
+            f'data-go-pick="{escape(pick_id, quote=True)}" data-affiliate-event="affiliate_outbound_click" '
+            f'data-store-tag="{TAG}" data-slot="hero_quickpick">'
+            f'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a>'
+            f'</div>'
         )
 
     return f"""<!doctype html>
@@ -115,6 +139,17 @@ def render() -> str:
   .go-top h1 {{ margin:0 0 6px; font-size:22px; line-height:1.25; }}
   .go-top p {{ margin:0 auto; max-width:46ch; font-size:14px; color:rgba(255,255,255,.88); }}
   main {{ max-width:560px; margin:0 auto; padding:16px 14px 28px; }}
+  .go-picks {{ margin:0 0 18px; padding:13px 14px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 2px 6px rgba(10,77,122,.05); }}
+  .go-picks-head {{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px; }}
+  .go-picks-head h2 {{ margin:0; font-size:16px; color:var(--brand); }}
+  .go-ad {{ font-size:11.5px; color:var(--muted); }}
+  .go-pick-grid {{ display:flex; flex-direction:column; gap:9px; }}
+  .go-pick {{ padding:10px 11px; border:1px solid #e3edf5; border-radius:10px; background:#f9fcfe; }}
+  .go-pick-txt strong {{ display:block; font-size:14.5px; color:var(--ink); }}
+  .go-pick-txt span {{ display:block; font-size:12.5px; color:var(--muted); margin:2px 0 7px; }}
+  .go-pick-cta {{ display:inline-flex; align-items:center; min-height:40px; padding:6px 11px; border-radius:8px; background:#075444; color:#fff; font-weight:700; font-size:13px; text-decoration:none; }}
+  .go-pick-cta:hover,.go-pick-cta:focus-visible {{ background:#053f33; outline:none; }}
+  .go-picks-disc {{ margin:9px 0 0; font-size:11.5px; color:var(--muted); }}
   .go-list {{ display:flex; flex-direction:column; gap:11px; }}
   .go-card {{ display:flex; align-items:center; gap:12px; min-height:68px; padding:13px 14px; background:var(--card); border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); box-shadow:0 2px 6px rgba(10,77,122,.05); transition:border-color .15s,transform .12s; }}
   .go-card:hover,.go-card:focus-visible {{ border-color:var(--accent); transform:translateY(-1px); outline:none; }}
@@ -136,9 +171,19 @@ def render() -> str:
 <header class="go-top">
   <a class="go-brand" href="/">❄️ EcoBack · @ecobackde</a>
   <h1>Welches Short hast du gerade gesehen?</h1>
-  <p>Wähle direkt den passenden Rechner oder Check — kostenlos, im Browser und ohne Anmeldung.</p>
+  <p>Wähle direkt den passenden Rechner, Check oder das besprochene Gerät — kostenlos, im Browser und ohne Anmeldung.</p>
 </header>
 <main>
+  <!--EB_GO_VERIFIED--><section class="go-picks" aria-labelledby="go-picks-title">
+    <div class="go-picks-head">
+      <h2 id="go-picks-title">Geprüfte Geräte aus den Shorts</h2>
+      <span class="go-ad">Anzeige · Affiliate-Links *</span>
+    </div>
+    <div class="go-pick-grid">
+      {"".join(pick_items)}
+    </div>
+    <p class="go-picks-disc">* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen. Herstellerdaten ohne eigene Labortests; maßgeblich sind Preis und Verfügbarkeit beim Händler.</p>
+  </section><!--/EB_GO_VERIFIED-->
   <nav class="go-list" aria-label="Themen aus den YouTube Shorts">
     {"".join(card_items)}
   </nav>
@@ -179,6 +224,15 @@ def render() -> str:
       send("bio_card_click", {{c: "eco-youtube-bio-01", card: card}});
       if (!excluded() && typeof window.gtag === "function") {{
         window.gtag("event", "bio_card_click", {{card: card}});
+      }}
+    }});
+  }});
+  document.querySelectorAll("[data-go-pick]").forEach(function(el){{
+    el.addEventListener("click", function(){{
+      var pick = el.getAttribute("data-go-pick") || "";
+      send("affiliate_click", {{source: "go_shorts_pick", pick: pick, link_url: el.href}});
+      if (!excluded() && typeof window.gtag === "function") {{
+        window.gtag("event", "affiliate_click", {{source: "go_shorts_pick", link_url: el.href}});
       }}
     }});
   }});

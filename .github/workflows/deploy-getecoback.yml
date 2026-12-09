@@ -332,6 +332,8 @@ jobs:
           python3 tools/build_german_entry.py
           python3 tools/test_schnellcheck.py
           python3 tools/build_schnellcheck.py
+          python3 tools/test_energy_partner.py
+          python3 tools/build_energy_partner.py
           python3 tools/build_search.py
           python3 tools/check_country_categories.py
           python3 tools/check_winter_locales.py
@@ -506,6 +508,7 @@ jobs:
           python3 tools/build_social_previews.py --check
           python3 tools/build_german_entry.py
           python3 tools/build_schnellcheck.py
+          python3 tools/build_energy_partner.py
           python3 tools/build_agent_md.py
           python3 tools/build_feed.py
           python3 tools/test_feed.py

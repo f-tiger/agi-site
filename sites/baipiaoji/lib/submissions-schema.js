@@ -9,7 +9,7 @@ export async function ensureSubmissionsSchema(db) {
   if (schemaReadyForDb.has(db)) return;
 
   await db.prepare(
-    "CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, url TEXT NOT NULL, note TEXT DEFAULT '', email TEXT DEFAULT '', country TEXT DEFAULT '', created TEXT DEFAULT '', status TEXT DEFAULT 'new', account_id TEXT DEFAULT '', submitter_class TEXT DEFAULT '')"
+    "CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, url TEXT NOT NULL, note TEXT DEFAULT '', email TEXT DEFAULT '', country TEXT DEFAULT '', created TEXT DEFAULT '', status TEXT DEFAULT 'new', account_id TEXT DEFAULT '', submitter_class TEXT DEFAULT '', badge_verified_at TEXT DEFAULT '', badge_checked_at INTEGER DEFAULT 0)"
   ).run();
 
   const colsRes = await db.prepare('PRAGMA table_info(submissions)').all();
@@ -19,6 +19,12 @@ export async function ensureSubmissionsSchema(db) {
   }
   if (!colNames.has('submitter_class')) {
     try { await db.prepare("ALTER TABLE submissions ADD COLUMN submitter_class TEXT DEFAULT ''").run(); } catch {}
+  }
+  if (!colNames.has('badge_verified_at')) {
+    try { await db.prepare("ALTER TABLE submissions ADD COLUMN badge_verified_at TEXT DEFAULT ''").run(); } catch {}
+  }
+  if (!colNames.has('badge_checked_at')) {
+    try { await db.prepare("ALTER TABLE submissions ADD COLUMN badge_checked_at INTEGER DEFAULT 0").run(); } catch {}
   }
 
   await db.prepare('CREATE INDEX IF NOT EXISTS submissions_url ON submissions(url)').run();

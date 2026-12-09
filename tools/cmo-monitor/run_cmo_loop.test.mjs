@@ -132,8 +132,10 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
             result: [
               {
                 results: [
-                  { traffic_class: 'external_unverified', n: 9 },
-                  { traffic_class: 'ci_probe', n: 14 },
+                  { tool: 'initialize', traffic_class: 'external_unverified', client_signal: 'unknown', n: 5 },
+                  { tool: 'tools/list', traffic_class: 'external_unverified', client_signal: 'unknown', n: 2 },
+                  { tool: 'audit_site_readiness', traffic_class: 'external_unverified', client_signal: 'client_info:cursor', n: 2 },
+                  { tool: 'initialize', traffic_class: 'ci_probe', client_signal: 'user_agent:node_runtime', n: 14 },
                 ],
               },
             ],
@@ -212,8 +214,13 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.deepEqual(first.report.railHealth.alerts, []);
   assert.equal(first.report.d1.submitFunnel7d.postSubmitActionCtrPct, 20);
   assert.equal(first.report.d1.siteReadyMcp7d.externalUnverifiedCalls, 9);
+  assert.equal(first.report.d1.siteReadyMcp7d.handshakeAndListCalls, 7);
+  assert.equal(first.report.d1.siteReadyMcp7d.actualAuditToolCalls, 2);
+  assert.equal(first.report.d1.siteReadyMcp7d.byClientSignal['client_info:cursor'], 2);
   assert.equal(first.report.outreach.mode, 'standby_cloudflare_verified_only_zero_cost');
   assert.match(first.scoreboardMd, /20\.00%/);
+  assert.match(first.scoreboardMd, /MCP Handshake & Discovery/);
+  assert.match(first.scoreboardMd, /MCP Actual Audit Tool Calls/);
 
   // Second run must NOT re-push unchanged IndexNow fingerprint
   const second = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });
@@ -221,6 +228,20 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.equal(second.report.indexNow.reason, 'unchanged_fingerprint');
   assert.ok(diagnoseNextBestAction(second.report).includes('FUNNEL ARMED'));
 
-  const md = renderScoreboardMarkdown(second.report);
+  // Verify top-of-scoreboard circuit breaker banner when 30 v2 emails reach 0 conversions
+  const trippedReport = {
+    ...second.report,
+    outreach: {
+      mode: 'circuit_breaker_tripped_v2_30_zero_conversion',
+      circuitBreakerTripped: true,
+      campaign: 'pilot_990_v2_fasttrack',
+      campaignSent: 30,
+      remainingSTier: 161,
+    },
+  };
+  trippedReport.cmoDiagnosis = diagnoseNextBestAction(trippedReport);
+  assert.match(trippedReport.cmoDiagnosis, /OUTREACH CIRCUIT BREAKER TRIPPED/);
+  const md = renderScoreboardMarkdown(trippedReport);
+  assert.ok(md.includes('CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW'));
   assert.ok(md.includes('Verified Paid Revenue'));
 });

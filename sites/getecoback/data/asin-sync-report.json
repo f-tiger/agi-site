@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-09",
   "providerTierA_paapi": false,
   "providerTierB_browser": true,
   "refreshMode": false,
   "applied": true,
   "stats": {
-    "resolved_new": 44,
-    "already_verified": 16,
+    "resolved_new": 0,
+    "already_verified": 60,
     "reverted_dead": 0,
     "kept_search_fallback": 29,
     "skipped_deliberate_family": 3
@@ -20,11 +20,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HNBRS2LM:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HNBRS2LM",
         "concise_query": "Bosch Dry 4000",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -46,11 +54,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HMRMFB72:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HMRMFB72",
         "concise_query": "Stadler Form Lukas",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -72,11 +88,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HTPHTF4V:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HTPHTF4V",
         "concise_query": "MeacoDry Arete One 20L",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -98,20 +122,8 @@
       "asin": "B0CWPHPNFG",
       "url": "https://www.amazon.de/dp/B0CWPHPNFG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CWPHPNFG",
-        "concise_query": "tado Smartes Heizkörper-Thermostat X – Starter Kit",
-        "title": "tado° Smartes Heizkörperthermostat X – Starter Kit mit Bridge X",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -121,20 +133,8 @@
       "asin": "B0DHGSL6FC",
       "url": "https://www.amazon.de/dp/B0DHGSL6FC?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Heizk%C3%B6rper+Thermostat+II+%2BM&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0DHGSL6FC",
-        "concise_query": "Bosch Heizkörper-Thermostat II +M",
-        "title": "Bosch Smart Home Heizkörper-Thermostat II [+M], smartes Heizkörperthermo",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -155,11 +155,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HMFZR6NS:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HMFZR6NS",
         "concise_query": "TP-Link Kasa KE100",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -170,11 +178,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0DG5YQM6P:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0DG5YQM6P",
         "concise_query": "Trotec TTK 127 E",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -185,20 +201,8 @@
       "asin": "B07BQTMKXG",
       "url": "https://www.amazon.de/dp/B07BQTMKXG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+26+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B07BQTMKXG",
-        "concise_query": "Trotec TTK 26 E",
-        "title": "TROTEC TTK 26 E Luftentfeuchter Leistung 10 L/Tag – Fläche 15 m²/37 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -208,20 +212,8 @@
       "asin": "B0DQQ8GQFS",
       "url": "https://www.amazon.de/dp/B0DQQ8GQFS?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+27+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0DQQ8GQFS",
-        "concise_query": "Trotec TTK 27 E",
-        "title": "TROTEC TTK 27 E Luftentfeuchter Leistung 12 L/Tag – Fläche 15 m²/37 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -231,20 +223,8 @@
       "asin": "B08P4YM7KP",
       "url": "https://www.amazon.de/dp/B08P4YM7KP?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+30+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B08P4YM7KP",
-        "concise_query": "Trotec TTK 30 E",
-        "title": "TROTEC TTK 30 E Luftentfeuchter elektrisch – 12 L/Tag, bis 15 m²/37 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -254,20 +234,8 @@
       "asin": "B087CSSVP9",
       "url": "https://www.amazon.de/dp/B087CSSVP9?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+32+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B087CSSVP9",
-        "concise_query": "Trotec TTK 32 E",
-        "title": "TROTEC Luftentfeuchter elektrisch TTK 32 E",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -277,11 +245,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HTDQNZZY:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HTDQNZZY",
         "concise_query": "Trotec TTK 52 E",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -303,20 +279,8 @@
       "asin": "B06Y5H2G9L",
       "url": "https://www.amazon.de/dp/B06Y5H2G9L?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+54+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B06Y5H2G9L",
-        "concise_query": "Trotec TTK 54 E",
-        "title": "TROTEC TTK 54 E Luftentfeuchter Leistung 18 L/Tag – Fläche 40 m²/100 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -326,11 +290,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0HKNLBM15:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0HKNLBM15",
         "concise_query": "Trotec TTK 66 E",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -341,20 +313,8 @@
       "asin": "B01HMPAJS8",
       "url": "https://www.amazon.de/dp/B01HMPAJS8?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+72+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B01HMPAJS8",
-        "concise_query": "Trotec TTK 72 E",
-        "title": "TROTEC Luftentfeuchter elektrisch TTK 72 E – Leistung 24 L/Tag – Fläche ",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -364,20 +324,8 @@
       "asin": "B00FJ6DJLM",
       "url": "https://www.amazon.de/dp/B00FJ6DJLM?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+75+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B00FJ6DJLM",
-        "concise_query": "Trotec TTK 75 E",
-        "title": "TROTEC TTK 75 E Luftentfeuchter Leistung 20 L/Tag – Fläche 45 m²/110 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -387,20 +335,8 @@
       "asin": "B00EJJGSMC",
       "url": "https://www.amazon.de/dp/B00EJJGSMC?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+90+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B00EJJGSMC",
-        "concise_query": "Trotec TTK 90 E",
-        "title": "TROTEC TTK 90 E Luftentfeuchter Leistung 30 L/Tag – Fläche 90 m²/230 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -410,20 +346,8 @@
       "asin": "B088SZCVZJ",
       "url": "https://www.amazon.de/dp/B088SZCVZJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+95+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B088SZCVZJ",
-        "concise_query": "Trotec TTK 95 E",
-        "title": "TROTEC TTK 95 E Luftentfeuchter elektrisch – Leistung 30 L/Tag",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -433,20 +357,8 @@
       "asin": "B01ABVH0R8",
       "url": "https://www.amazon.de/dp/B01ABVH0R8?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+96+E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B01ABVH0R8",
-        "concise_query": "Trotec TTK 96 E",
-        "title": "TROTEC TTK 96 E Luftentfeuchter Leistung 30 L/Tag – Fläche 90 m²/230 m³",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -456,20 +368,8 @@
       "asin": "B085D9N28F",
       "url": "https://www.amazon.de/dp/B085D9N28F?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Meaco+DD8L+Junior+Adsorptionsentfeuchter+EU&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B085D9N28F",
-        "concise_query": "Meaco DD8L Junior",
-        "title": "Meaco DD8L Junior Luftentfeuchter – 8L/Tag, sehr leise & stromsparend | ",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -479,11 +379,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0FQ62QLJC:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0FQ62QLJC",
         "concise_query": "ThermoPro TP50",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -494,20 +402,8 @@
       "asin": "B08KB3FHGH",
       "url": "https://www.amazon.de/dp/B08KB3FHGH?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+HD+75+Nordic+421.03+W%C3%A4rmezudecke&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B08KB3FHGH",
-        "concise_query": "Beurer HD 75 Nordic",
-        "title": "Beurer HD 75 Nordic Heizdecke, kuschelige Wärmedecke in Kunstfelloptik, ",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "winter-products-de.json",
@@ -528,20 +424,8 @@
       "asin": "B0193J499Q",
       "url": "https://www.amazon.de/dp/B0193J499Q?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+BN30+Steckdosen+Thermostat&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0193J499Q",
-        "concise_query": "Trotec BN30",
-        "title": "TROTEC BN30 Steckdosen-Thermostat Thermoschalter für Infrarotheizung",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -552,20 +436,8 @@
       "asin": "B08L73QL1V",
       "url": "https://www.amazon.de/dp/B08L73QL1V?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B08L73QL1V",
-        "concise_query": "Levoit Core 300S",
-        "title": "Levoit Core 300S Luftreiniger Allergiker mit APP, Auto-Modus, bis 54㎡, W",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -576,20 +448,8 @@
       "asin": "B0B5D7H7VP",
       "url": "https://www.amazon.de/dp/B0B5D7H7VP?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Air+4000+7733701943+Luftreiniger&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0B5D7H7VP",
-        "concise_query": "Bosch Air 4000",
-        "title": "Bosch Air 4000, Luftreiniger, Für Räume bis zu 62,5 m²",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -600,20 +460,8 @@
       "asin": "B0BPRX68XV",
       "url": "https://www.amazon.de/dp/B0BPRX68XV?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+LR+401+68013+Luftreiniger&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0BPRX68XV",
-        "concise_query": "Beurer LR 401",
-        "title": "Beurer LR 401 Luftreiniger, Steuerung und Überwachung der Raumluft per A",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -624,20 +472,8 @@
       "asin": "B08XKMR87X",
       "url": "https://www.amazon.de/dp/B08XKMR87X?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Roger+little+R-015+Luftreiniger&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B08XKMR87X",
-        "concise_query": "Stadler Form Roger little",
-        "title": "Stadler Form Luftreiniger Roger little, HEPA-Filter, für Räume bis 92 m²",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -648,20 +484,8 @@
       "asin": "B0D95ZFVGJ",
       "url": "https://www.amazon.de/dp/B0D95ZFVGJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+P-018+Turmventilator&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0D95ZFVGJ",
-        "concise_query": "Stadler Form Peter",
-        "title": "Stadler Form Peter Tower Ventilator, energieeffizient und leise mit 29 d",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -672,11 +496,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0BBQHMXFP:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0BBQHMXFP",
         "concise_query": "Stadler Form Peter little",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -688,20 +520,8 @@
       "asin": "B0D1VSHCWV",
       "url": "https://www.amazon.de/dp/B0D1VSHCWV?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Finn+mobile+F-023+Akku+Ventilator&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0D1VSHCWV",
-        "concise_query": "Stadler Form Finn mobile",
-        "title": "Stadler Form Stand- und Tischventilator Finn mobile, leise, groß, mit Ak",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -712,11 +532,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B071XCTHW7:gate2_failed(status=0,bot=False,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B071XCTHW7",
         "concise_query": "Stadler Form Leo",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 0,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -728,20 +556,8 @@
       "asin": "B000JG2RAG",
       "url": "https://www.amazon.de/dp/B000JG2RAG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+COMFORT+CONTROL+30.5011+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B000JG2RAG",
-        "concise_query": "TFA COMFORT CONTROL 30.5011",
-        "title": "TFA Dostmann Digitales Thermo-Hygrometer Comfort Control Schimmelalarm,",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -752,20 +568,8 @@
       "asin": "B09T3K8HFN",
       "url": "https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+30.5055.01+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B09T3K8HFN",
-        "concise_query": "TFA Thermo-Hygrometer 30.5055.01",
-        "title": "TFA Dostmann Mini Thermo-Hygrometer digitaler Luftfeuchtigkeitsmesser",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -776,20 +580,8 @@
       "asin": "B07KJPBDFS",
       "url": "https://www.amazon.de/dp/B07KJPBDFS?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+EXACTO+30.5047.54+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B07KJPBDFS",
-        "concise_query": "TFA EXACTO 30.5047.54",
-        "title": "TFA Dostmann EXACTO Digitales Thermo-Hygrometer, 30.5047.54,",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -800,20 +592,8 @@
       "asin": "B081NPYSGF",
       "url": "https://www.amazon.de/dp/B081NPYSGF?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+45.2045.02+analog+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B081NPYSGF",
-        "concise_query": "TFA Thermo-Hygrometer 45.2045.02",
-        "title": "TFA Dostmann Analoges Thermo-Hygrometer für innen und außen, 45.2045",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -824,19 +604,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+1+Multi+1.516-404.0&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+1+Multi+1.516-404.0&tag=getecoback-21",
-      "outcome": "B0DFYYCB8J:gate3_unexpected_subvariant(multi_and_up)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0DFYYCB8J",
         "concise_query": "Kärcher SC 1 Multi",
-        "title": "Kärcher Dampfreiniger SC 1 Multi & Up, Aufheizzeit: 30 s, Tank: 0,2 l",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -848,19 +620,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+2+EasyFix+1.512-600.0&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+2+EasyFix+1.512-600.0&tag=getecoback-21",
-      "outcome": "B0CN6RX6X8:gate3_unexpected_subvariant(deluxe)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0CN6RX6X8",
         "concise_query": "Kärcher SC 2 EasyFix",
-        "title": "Kärcher Dampfreiniger SC 2 Deluxe, Dampfdruck:. 3,2 bar",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -872,19 +636,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+3+EasyFix+1.513-650.0&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+3+EasyFix+1.513-650.0&tag=getecoback-21",
-      "outcome": "B0CGF9B2JT:gate3_unexpected_subvariant(upright)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0CGF9B2JT",
         "concise_query": "Kärcher SC 3 EasyFix",
-        "title": "Kärcher Dampfreiniger SC 3 Upright EasyFix, Aufheizzeit: 30 sek.",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -896,20 +652,8 @@
       "asin": "B0CGF9DJND",
       "url": "https://www.amazon.de/dp/B0CGF9DJND?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+4+EasyFix+1.512-630.0&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CGF9DJND",
-        "concise_query": "Kärcher SC 4 EasyFix",
-        "title": "KÄRCHER Dampfreiniger SC 4 EasyFix, Dampfdruck: 3,5 bar",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -923,7 +667,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Kärcher WV 2 Plus Multi Edition",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -936,20 +680,8 @@
       "asin": "B0GVFRTKKL",
       "url": "https://www.amazon.de/dp/B0GVFRTKKL?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+3+Comfort+Precision+Black+1.633-698.0&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0GVFRTKKL",
-        "concise_query": "Kärcher WV 3 Comfort Precision+ Black",
-        "title": "Kärcher Akku-Fenstersauger WV 3 Comfort Precision+ Black",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -960,20 +692,8 @@
       "asin": "B0GVG3PQ2L",
       "url": "https://www.amazon.de/dp/B0GVG3PQ2L?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+8+Signature+Line+1.633-785.0&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0GVG3PQ2L",
-        "concise_query": "Kärcher WV 8 Signature Line",
-        "title": "KÄRCHER Akku-Fenstersauger WV 8 Signature Line mit Xtra!Flex® Silikonlip",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -984,20 +704,8 @@
       "asin": "B079GW7H9V",
       "url": "https://www.amazon.de/dp/B079GW7H9V?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B079GW7H9V",
-        "concise_query": "Bosch GlassVAC",
-        "title": "Bosch Akku Fenstersauger GlassVAC",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1008,20 +716,8 @@
       "asin": "B0GC6MPDLY",
       "url": "https://www.amazon.de/dp/B0GC6MPDLY?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+3+V-17%2F4%2F20+1.628-130.0&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0GC6MPDLY",
-        "concise_query": "Kärcher WD 3 V-17/4/20",
-        "title": "Kärcher Nass-/Trockensauger WD 3 V-17/4/20, Kunststoffbehälter: 17 l",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1032,20 +728,8 @@
       "asin": "B0CRVVJ7L9",
       "url": "https://www.amazon.de/dp/B0CRVVJ7L9?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4+P+V-20%2F5%2F22+1.628-270.0&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CRVVJ7L9",
-        "concise_query": "Kärcher WD 4 P V-20/5/22",
-        "title": "Kärcher Nass-/ Trockensauger WD 4 P V-20/5/22, 1.100 Watt",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1059,7 +743,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Kärcher WD 5 Control S 25/5/22",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1075,7 +759,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Kärcher WD 4-18 Dual Battery Set",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1091,7 +775,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Miele Guard S1",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1104,19 +788,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Miele+Guard+M1+Parquet+Flex+12560320&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Miele+Guard+M1+Parquet+Flex+12560320&tag=getecoback-21",
-      "outcome": "B0HT1MG8NV:gate4_accessory_rejected(staubsaugerbeutel)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HT1MG8NV",
         "concise_query": "Miele Guard M1 Parquet Flex",
-        "title": "4 Stk. Vlies-Staubsaugerbeutel für Miele Guard M1 Parquet Flex Filtertüt",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -1128,19 +804,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Miele+Guard+L1+12558870&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Miele+Guard+L1+12558870&tag=getecoback-21",
-      "outcome": "B0HT1TTP7Y:gate4_accessory_rejected(staubsaugerbeutel)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HT1TTP7Y",
         "concise_query": "Miele Guard L1",
-        "title": "8 Stk. Vlies-Staubsaugerbeutel für Miele Guard L1 Performance Filtertüte",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -1152,19 +820,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Bosch+BGBS2BA1P+Serie+2&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+BGBS2BA1P+Serie+2&tag=getecoback-21",
-      "outcome": "B0HSBL4SK6:gate4_accessory_rejected(vacuum nozzle)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HSBL4SK6",
         "concise_query": "Bosch BGBS2BA1P",
-        "title": "Staubsauger Set für Bosch Serie 2 BGBS2BA1P Vacuum Nozzle",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -1176,20 +836,8 @@
       "asin": "B005HGD9J6",
       "url": "https://www.amazon.de/dp/B005HGD9J6?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+A-021E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B005HGD9J6",
-        "concise_query": "Stadler Form Anna",
-        "title": "Stadler Form Heizlüfter Anna mit Temperaturregler, 2 Heizstufen (1200/20",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1200,20 +848,8 @@
       "asin": "B07H9KN99Q",
       "url": "https://www.amazon.de/dp/B07H9KN99Q?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+big+A-061E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B07H9KN99Q",
-        "concise_query": "Stadler Form Anna big",
-        "title": "Stadler Form Heizlüfter Anna big, 8 Stufen (300 bis 2’000 W), bis 25 m²",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1224,20 +860,8 @@
       "asin": "B0CFXXBS9R",
       "url": "https://www.amazon.de/dp/B0CFXXBS9R?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+little+S-009E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CFXXBS9R",
-        "concise_query": "Stadler Form Sam little",
-        "title": "Stadler Form Heizlüfter Sam little, 2 Stufen (800 / 1’500 W), bis 20 m²",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1248,20 +872,8 @@
       "asin": "B0CFXSMGZD",
       "url": "https://www.amazon.de/dp/B0CFXSMGZD?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+S-007E&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CFXSMGZD",
-        "concise_query": "Stadler Form Sam",
-        "title": "Stadler Form Heizlüfter Sam, 4 Stufen (700 bis 2’000 W), Räume bis 30 m²",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1272,20 +884,8 @@
       "asin": "B0BK557YJG",
       "url": "https://www.amazon.de/dp/B0BK557YJG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WTH83V03+Serie+4&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0BK557YJG",
-        "concise_query": "Bosch WTH83V03",
-        "title": "Bosch Wärmepumpentrockner für 7 kg Wäsche, Serie 4, A, 212 kWhJahr, Auto",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1296,20 +896,8 @@
       "asin": "B0BK547HL7",
       "url": "https://www.amazon.de/dp/B0BK547HL7?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG235D00+Serie+6&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0BK547HL7",
-        "concise_query": "Bosch WQG235D00",
-        "title": "Bosch Serie 6 Wärmepumpentrockner 8 kg SelfCleaning Kondensator WQG235D0",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1320,20 +908,8 @@
       "asin": "B0F48L5SF7",
       "url": "https://www.amazon.de/dp/B0F48L5SF7?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG241001+Serie+6&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0F48L5SF7",
-        "concise_query": "Bosch WQG241001",
-        "title": "Bosch Serie 6 Wärmepumpentrockner 9 kg AutoDry WQG241001 | Option Halbe ",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1347,7 +923,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Bosch WQG233D01",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1360,20 +936,8 @@
       "asin": "B0785ND713",
       "url": "https://www.amazon.de/dp/B0785ND713?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Braun+PurEase+WK+3000+BK+Wasserkocher&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0785ND713",
-        "concise_query": "Braun PurEase WK 3000",
-        "title": "Braun WK 3000 BK Wasserkocher | Füllmenge 1,0 l | 2.200 Watt | Schnellko",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1384,20 +948,8 @@
       "asin": "B08CHH91VY",
       "url": "https://www.amazon.de/dp/B08CHH91VY?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3418+Wasserkocher&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B08CHH91VY",
-        "concise_query": "SEVERIN WK 3418",
-        "title": "Severin Wasserkocher, 1,7 L, Kalkfilter, 1-Hand-Bedienung, 3000 W",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1408,20 +960,8 @@
       "asin": "B09CTQHW2X",
       "url": "https://www.amazon.de/dp/B09CTQHW2X?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3420+Glas+Wasserkocher&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B09CTQHW2X",
-        "concise_query": "SEVERIN WK 3420",
-        "title": "SEVERIN 3420-000 WK 3420 Wasserkocher, 2200, 1.7 liters, Glas-Edelstahl-",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1432,19 +972,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=SEVERIN+WK+3473+Deluxe+Mini+Tee+Wasserkocher&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3473+Deluxe+Mini+Tee+Wasserkocher&tag=getecoback-21",
-      "outcome": "B07PGKT35J:gate3_missing_token(Mini)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B07PGKT35J",
         "concise_query": "SEVERIN WK 3473 Deluxe Mini",
-        "title": "Severin Glas-Wasserkocher, 1,0L/0,75L, Kalkfilter, 1-Hand-Bedienung, 220",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -1456,20 +988,8 @@
       "asin": "B0GSS73FLQ",
       "url": "https://www.amazon.de/dp/B0GSS73FLQ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Ninja+AF180EU+MAX+PRO+6.2+L+Heissluftfritteuse&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0GSS73FLQ",
-        "concise_query": "Ninja MAX PRO AF180EU",
-        "title": "Ninja Heißluftfritteuse MAX PRO, 6,2 L, Antihaftbeschichtung, Stone Gold",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1483,7 +1003,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Ninja FlexDrawer AF550EU",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1496,11 +1016,19 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
-      "outcome": "no_organic_candidates_discovered",
+      "outcome": "B0DP8P4R4M:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
+        "candidate": "B0DP8P4R4M",
         "concise_query": "Tefal Dual Easy Fry EY9018",
-        "amazon_blocked": false,
-        "serp_blocked": false
+        "title": "",
+        "status": 503,
+        "gates": {
+          "gate1_non_sponsored": true,
+          "gate2_live_dp_200": false,
+          "gate3_brand_and_variant": false,
+          "gate4_not_accessory": false,
+          "gate5_storage_veto": false
+        }
       }
     },
     {
@@ -1515,7 +1043,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Tefal Easy Fry & Grill Precision EY5058",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1531,7 +1059,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Tefal OptiGrill Elite GC750D",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1544,20 +1072,8 @@
       "asin": "B0BWY87JKF",
       "url": "https://www.amazon.de/dp/B0BWY87JKF?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+OptiGrill+2in1+GC772D10&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0BWY87JKF",
-        "concise_query": "Tefal OptiGrill 2in1 GC772D",
-        "title": "TEFAL OptiGrill 2in1 Intelligenter Grill, BBQ, Perfektes Grillen, Keine ",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "product-catalog.json",
@@ -1571,7 +1087,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "SEVERIN KG 2394 Kompakt-Multigrill",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1584,20 +1100,8 @@
       "asin": "B0CN4LDFKL",
       "url": "https://www.amazon.de/dp/B0CN4LDFKL?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+KG+2395+SEVINI+Pro+Kontaktgrill&tag=getecoback-21",
-      "outcome": "resolved_browser_5gate",
-      "evidence": {
-        "candidate": "B0CN4LDFKL",
-        "concise_query": "SEVERIN KG 2395 SEVINI Pro",
-        "title": "SEVERIN SEVINI PRO Kontaktgrill für Sandwiches, Steak und als Panini Gri",
-        "status": 200,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": true,
-          "gate3_brand_and_variant": true,
-          "gate4_not_accessory": true,
-          "gate5_storage_veto": true
-        }
-      }
+      "outcome": "already_verified",
+      "evidence": {}
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1687,7 +1191,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "MeacoFan 1056",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -1702,7 +1206,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Rowenta VU5690 Eole Infinite",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },

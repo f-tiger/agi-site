@@ -401,7 +401,11 @@ def verify_eco(timeout: int) -> tuple[CheckRecorder, dict]:
 
     total_amz = total_dp + total_sk
     dp_ratio = (total_dp / total_amz * 100.0) if total_amz else 0.0
-    rec.ok(total_dp > 0, "eco_has_verified_dp_links", f"dp={total_dp}, search={total_sk}, dp_ratio={dp_ratio:.1f}%, unique_asins={len(unique_asins)}")
+    rec.ok(
+        dp_ratio >= 60.0,
+        "eco_dp_coverage_ge_60pct",
+        f"dp={total_dp}, search={total_sk}, dp_ratio={dp_ratio:.1f}% (min 60.0%), unique_asins={len(unique_asins)}",
+    )
     rec.ok(not untagged, "eco_all_de_links_tagged", f"untagged={untagged[:5]}")
     rec.ok(not us_leaks, "eco_zero_amazon_com", f"amazon.com_leaks={us_leaks[:5]}")
     rec.ok(not veto_hits, "eco_storage_veto_clean", f"veto_hits={veto_hits}")
