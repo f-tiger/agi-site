@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "directive_id": "ic-2026-12-09-v12-init",
- "issued_at": "2026-12-09T10:00:00Z",
+ "directive_id": "ic-2026-12-09-v12-evening",
+ "issued_at": "2026-12-09T10:22:00Z",
  "allowed_directive_modes": [
   "NORMAL_EXECUTION",
   "SAMPLE_LOCK_HOLD",
@@ -10,43 +10,47 @@
   "QUOTA_EMERGENCY"
  ],
  "cro_last_commit_sha": "495149e",
- "cro_last_commit_grade": "A-",
- "cro_last_commit_summary": "早间 CRO 首轮严格命中 P0 配额止血，为 agiscorecard /api/owner-alerts（1800s）与 /api/experiment（300s）补齐边缘 aggregateCache 并命中 pageviews_human 覆盖索引，单测 18/18 与实网 80/80 全绿，零阈值篡改。",
- "directive_mode": "NORMAL_EXECUTION",
+ "cro_last_commit_grade": "B",
+ "cro_last_commit_summary": "评级 B（有效配额止血，但距现金流破局仍隔一层）：早间 CRO 诚实执行 P0 为 agiscorecard /api/owner-alerts（1800s）与 /api/experiment（300s）加装 aggregateCache 并保住 80/80 实网全绿与零阈值篡改；但过去 72h 双仓已累计 23 次 UI/模板提交，而真实实付仍为 $0.00（SiteReady 2 次拉起结账中含 1 单 $0 测试促销单，真实外部扫描仅 1 次），必须立即刹住改 UI 惯性。",
+ "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
  "revert_commits": [],
- "mandatory_next_focus": "1) 早 07:30 先核对跨 UTC 零点刷新的 data/fleet-d1-budget.json：若今日或昨日 D1 rows_read 占比仍 >60%，当日唯一动作锁定为第三大耗读库 dollscout-events 未缓存的聚合接口加装 Cache API；2) 若 D1 已回落至安全水位，当日唯一动作锁定 P1 收银台弃单挽回（针对 SiteReady Web 已出现的 externalCheckoutStartsOk=2 而 verifiedPaidOrders=0，在 ../siteready-ai 的 PreviewResultView.tsx / PricingPlans.tsx 强化解锁即得的完整 llms.txt 预估行数、DOM 具体报错修复补丁及德/英双语 BFSG § 14 / EN 301 549 v4.1.1 法定无障碍声明成品文件清单确定性预览，消除付前最后一秒顾虑）。",
+ "mandatory_next_focus": "【72h 代码路灯冻结 + 样本锁生效】明早 07:30 全面冻结双仓一切前端 UI/文案/定价代码修改！唯一必做动作：1) 先核查跨 UTC 日刷新的 data/fleet-d1-budget.json——仅当 D1 日读取占比仍突破 55% 红线时，执行 P0 止血为第三耗读库 dollscout-events（sites/thedollscout/functions/api/pulse.js 等当前 0 边缘缓存、单次扫描逾千行）补齐 caches.default；2) 若 D1 已回落 <=55%，唯一单刀锁定纯数据分发与 ASIN 自愈：运行 python3 sites/getecoback/tools/sync_asins.py --refresh --apply 巡检自愈德国冬季库（尝试通过 5 道门禁补齐剩余 8/29 个空缺冬季 ASIN 并剔除失效库存，严守 storage_veto.txt），将刚升级达标的德站 69.7% / 美站 82.8% /dp/ 核心落地页批量推送 IndexNow 催熟外部搜索收录，并核验白嫖计 pilot_990_v2_fasttrack 跨 UTC 零点后按 <=15 封/日正常发信（严禁碰文案）。",
  "forbidden_actions": [
-  "严禁新建任何域名、子站或触碰已冻结的 14 个零转化实验子站（含 probes-rising 中的 mattress fiberglass / counterfeit makeup / furniture scam 等探针词，一律严禁扩建新站）。",
-  "样本锁禁令（N < 50）：白嫖计 S-Tier v2 创始人邮件（pilot_990_v2_fasttrack 当前已发 0/30 封）在未满 30 封熔断读数或 50 封样本锁前，严禁改动邮件文案或调高每日 15 封上限。",
-  "样本锁禁令（N < 50）：SiteReady AI 顶层获客首页 Hero 文案（7d 外部真实扫描 N=1 < 50）处于样本锁冻结期，除 P1 收银台结账前确定性交付预览（checkout_starts=2 > paid=0 特批豁免）外，严禁无样本盲改顶层宣传语。",
-  "反作弊铁律：严禁放宽 tools/verify_fleet_live.py（含德国站 >=60.0% 与美国站 >=75.0% /dp/ 硬门槛）、tools/fleet/d1_budget.py、tools/fleet/check_bets.py 或 tools/fleet/check_master_run.py 的任何断言阈值。",
-  "合规铁律：严禁违反 sites/getecoback/tools/storage_veto.txt（禁售储能、便携电源、Balkonkraftwerk）与 sites/getecoback/tools/gone_pages.txt（14 页 410 Gone），严禁伪造 Amazon ASIN 或落库任何客户 URL/邮箱/IP 等 PII。"
+  "【72h 路灯冻结禁令】过去 72h 已发生 23 次 UI/模板提交而实付净增 $0：明早严禁修改 ../siteready-ai（含 PreviewResultView.tsx / PricingPlans.tsx / page.tsx）及四大核心站的任何前端 UI 组件、按钮文案或价格结构。",
+  "【样本锁禁令（N < 50）】白嫖计三轨回执卡、S-Tier v2 创始人发信（pilot_990_v2_fasttrack 已发 0/30 封）与 SiteReady 双语 BFSG § 14 预览卡（真实外部扫描 N=1 < 50）上线均不足 24h，在真实目标曝光满 50 次（或邮件满 30 封熔断读数）前严禁推翻重改，严禁调高 15 封/日发信上限。",
+  "【反虚荣自嗨禁令】严禁把 SiteReady MCP 的 381 次注册表爬虫握手（initialize/tools/list，真实审计工具调用仅 5 次 = 1.2%）或 Creem 的 1 单 $0 促销测试解锁（zeroDollarTestOrPromoOrders=1）包装成付费客户增长。",
+  "【零扩张与恋战禁令】严禁根据 probes-rising（mattress fiberglass / counterfeit makeup / furniture scam）新建域名或解冻 14 个实验子站；美区 thedollscout 严控在“满 3 单保号拿 PA-API”边界内，禁止为其开发任何新功能。",
+  "【反放水与合规铁律】严禁放宽 tools/verify_fleet_live.py（德站 >=60.0%、美站 >=75.0% /dp/）、d1_budget.py、check_bets.py 任何断言阈值；严守 storage_veto.txt（禁储能/阳台光伏）、gone_pages.txt（14 页 410）及零客户 PII 落库红线。"
  ],
  "validated_trend_injection": [
   {
-   "target": "siteready-ai + baipiaoji",
-   "signal_source": "2026-12-16 欧盟 EN 301 549 v4.1.1 / 德国 BFSG § 14 法定节点 + data/autopilot/demand-digest.md (gemini cli / deepseek v4.1 flash 开发者工具热度)",
-   "actionable_guidance": "距离欧盟 EN 301 549 v4.1.1 标准节点仅剩 7 天，在 P1 收银台弃单挽回卡中重点突出解锁即下载德语 Barrierefreiheitserklärung 与英语 EAA Accessibility Statement 双语成品 HTML/MD 文件的交付确定性（严守 ~35% 机器可测自动化声明红线，不作法律免责承诺）。"
+   "trend": "德国在线商城 BFSG-Abmahnungen（无障碍警告函）常态化 vs 纯 llms.txt 沦为 Coding Agent 免费一句话商品",
+   "three_gates_check": "PASS（① 零新域名：100% 嫁接现有 siteready-ai + baipiaoji；② <72h 已上线双语 BFSG § 14 / EN 301 549 v4.1.1 声明生成器与 $9.90/$29/$99 收款；③ 单笔毛利 >= $9.90 且抗聊天替代——免费聊天无法自动抓取多页线上真实 DOM 并出具带时间戳的法定披露清单）",
+   "strategic_directive": "放弃把 llms.txt 当主卖点（OtterlyAI 实测仅 0.1% AI 爬虫访问 /llms.txt，且 Claude Code/Cursor 原生可写）；在后续外部引流与 Agency 分发中，全面以“防德国 BFSG 警告函的线上 DOM 实测双语 Barrierefreiheitserklärung 成品包（$9.90 单站 / $99 代运营 10 店包）”作为核心商业钩子。"
   },
   {
-   "target": "getecoback (DE)",
-   "signal_source": "data/autopilot/demand-digest.md (2026-12-08: bosch dry 4000 +19250%, dehumidifier for basement/bathroom new, portable air conditioner and heater new)",
-   "actionable_guidance": "德国 12 月寒潮除湿防霉与电采暖需求处于峰值，保持已达标的 69.7% /dp/ 直链覆盖率与 EnWG § 20a 电费计算器零第三方追踪体验稳定接单，不乱改页面结构。"
+   "trend": "全球独立产品目录（Uneed DR75 / PeerPush 2026Q4 实盘定价）验证：免费队排期 30 天+ nofollow、挂徽章换 dofollow、付费 $14.99~$39.99 插队免徽章",
+   "three_gates_check": "PASS（① 嫁接 baipiaoji.com；② $0 SSRF 实时反链徽章核验 + $9.90 双轨 48h 极速 SLA 已上线；③ 单笔毛利 ~$9.20 且反向徽章直接复利推高域名 DR 护城河）",
+   "strategic_directive": "白嫖计 $9.90 定价仅为 Uneed 插队价（$29.99~$39.99）的 1/3，性价比极具杀伤力；当前严守样本锁不改价不改版，靠明日零点自动启动的 191 名单 S-Tier v2 分批触达验证首批徽章回链与付费插队。"
   },
   {
-   "target": "thedollscout (US)",
-   "signal_source": "data/autopilot/demand-digest.md (2026-12-08: labubu doll / fake labubu amazon / hirono mist walker)",
-   "actionable_guidance": "美区圣诞礼赠潮玩真伪鉴别需求上升，维持美区核心页 82.8% /dp/ 直链覆盖率（ecoback0d-20），静待自然搜索沉淀满 3 单保号。"
+   "trend": "德国 12 月寒潮电采暖/除湿峰值（bosch dry 4000 +19250%）+ EnWG § 20a 24h 换电高 CPA 比价",
+   "three_gates_check": "PASS（① 嫁接 getecoback.com 现有 3 个电费/采暖计算器与冬季指南；② 本地省钱计算框与零 PII strom_partner_click 已上线；③ 德国换电联盟单笔 CPA €35~€70 >= €15，用户必须经持牌比价台签约，AI 聊天无法替代）",
+   "strategic_directive": "代码端保持冻结稳定接单，由人类 CEO 填入 Tarifcheck / CHECK24 / Verivox 联盟 partnerUrl 一键开闸变现。"
   }
  ],
+ "rejected_trends_watch_only": [
+  "probes-rising.json 中的 mattress fiberglass (+118200%) / counterfeit makeup / matratze fiberglas：未通过第一道铁门（需扩建新站或解冻废弃实验站），一律打入“只看不动”。",
+  "纯独立 llms.txt 生成器微工具：未通过第三道铁门（已被 Claude Code / Codex / Cursor 原生对话吞噬，缺乏独立付费壁垒）。"
+ ],
  "owner_high_roi_blockers": [
-  "【高优提现解锁】登录 Amazon DE PartnerNet（getecoback-21）与美区 Amazon Associates（ecoback0d-20）后台补齐税务与收款账户信息，解锁德国站已入账 €30.83 净佣金并核查美区 180 天满 3 单保号倒计时。",
-  "【高 CPA 第二引擎】申请德国电力比价联盟（Tarifcheck / CHECK24 / Verivox，单笔换电 CPA €35~€70）推广链接，写入 sites/getecoback/data/energy-partner.json 的 partnerUrl 字段即可一键激活三个高流量电费计算器的换电变现。"
+  "【ROI #1 · 预计耗时 20 分钟 · 即刻解锁 €30.83 已赚现金 + 保号核查】登录 Amazon DE PartnerNet（getecoback-21）与美区 Amazon Associates（ecoback0d-20）填妥税务与收款银行表，提现德国站已发货 18 单产生的 €30.83 净佣金，并确认美区 180 天满 3 单截止日。",
+  "【ROI #2 · 预计耗时 15 分钟 · 激活单笔 €35~€70 高 CPA 现金牛】注册德国 Tarifcheck（或 CHECK24 / Verivox）电力比价联盟获取推广 URL，填入 sites/getecoback/data/energy-partner.json 的 partnerUrl 字段，立即激活 3 个冬季电费计算器的高额换电分佣。"
  ],
  "obedience_protocol": {
   "NORMAL_EXECUTION": "允许按 Step 2 P0->P1->P2->P3 决策树与 mandatory_next_focus 执行单次单刀（One-Mutation Rule），严守 forbidden_actions。",
   "SAMPLE_LOCK_HOLD": "核心曝光样本未满 N>=50，禁止任何 UI/文案改版；当日仅允许执行 P0 故障/配额修复、到期赌注如实结算、或失效 ASIN 数据自愈。",
-  "CODE_FREEZE_DISTRIBUTION_ONLY": "触发 72h 路灯效应（连续改 UI 但外部流量/点击零增长）：全面冻结前端组件与文案代码修改，仅允许分发数据同步、ASIN 巡检自愈与索引提交。",
+  "CODE_FREEZE_DISTRIBUTION_ONLY": "触发 72h 路灯效应（连续改 UI 但外部流量/点击零增长）：全面冻结前端组件与文案代码修改，仅允许分发数据同步、ASIN 巡检自愈与索引提交（P0 配额超 55% 紧急止血除外）。",
   "REVERT_REQUIRED": "最高优先级强制回滚：Step 1 必须首先对 revert_commits 执行 git revert 并通过全套单测与实网门禁复验，回滚完成前严禁叠加任何新功能。",
   "QUOTA_EMERGENCY": "免费层配额红灯紧急制动：当日唯一合法动作是将 D1/Workers 读写配速压回 50% 安全线以内，禁止一切非止血改动。"
  }
