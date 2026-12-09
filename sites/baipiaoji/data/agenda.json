@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-09",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 24,
+    "candidate": 21,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -28,8 +28,8 @@
     {
       "id": "drift:deepl",
       "type": "source_drift",
-      "title": "来源页变动：DeepL（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 €24.99 / €49.99 / €7.49；消失 无。本站条目仍是 2026-09-21 的版本",
+      "title": "来源页变动：DeepL（2026-12-09 确认）",
+      "why": "官方来源页的数字令牌变了——新增 2k / 3mb / 5m；消失 无。本站条目仍是 2026-09-21 的版本",
       "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
         "deepl",
@@ -38,76 +38,78 @@
       "score": 75
     },
     {
-      "id": "drift:metaso",
+      "id": "drift:bailian",
       "type": "source_drift",
-      "title": "来源页变动：秘塔 AI 搜索（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 18周；消失 无。本站条目仍是 2026-08-13 的版本",
-      "action": "打开 https://metaso.cn/meta-user-policy 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：阿里云百炼（2026-12-09 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $3 / 45秒 / 70个；消失 30秒 / 3美元。本站条目仍是 2026-08-03 的版本",
+      "action": "打开 https://aliyun.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "metaso",
-        "https://metaso.cn/meta-user-policy"
+        "bailian",
+        "https://aliyun.com"
       ],
       "score": 75
     },
     {
-      "id": "drift:notebooklm",
+      "id": "drift:google-ai-studio",
       "type": "source_drift",
-      "title": "来源页变动：NotebookLM（Google）（2026-12-02 确认）",
-      "why": "官方来源页的数字令牌变了——新增 0,k；消失 32,b / 50%。本站条目仍是 2026-08-13 的版本",
-      "action": "打开 https://support.google.com/gemininotebook 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：Google AI Studio（2026-12-09 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $5；消失 无。本站条目仍是 2026-09-29 的版本",
+      "action": "打开 https://ai.google.dev/gemini-api/docs/rate-limits 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "notebooklm",
-        "https://support.google.com/gemininotebook"
+        "google-ai-studio",
+        "https://ai.google.dev/gemini-api/docs/rate-limits"
       ],
       "score": 75
     },
     {
       "id": "aiflow:first",
       "type": "ai_referral",
-      "title": "AI 助手引流出现：kagi.com×2、www.perplexity.ai×4",
+      "title": "AI 助手引流出现：chatgpt.com×3、www.perplexity.ai×4、kagi.com×1",
       "why": "这是 AI 引用第一次转化为点击——哪些页面被引用、答的是什么问题，决定下一批内容怎么写",
       "action": "查快照中这些 ref 的落地页；把被引用页的模式（问题形、数据形、日期形）复制到同类页面",
       "refs": [
-        "/en/tools/ante",
+        "/coding-access/",
         "/en/c/chat",
+        "/wall/google-flow",
+        "/en/tools/ante",
         "/en/c/api",
         "/en/tools/qwen-chat"
       ],
       "score": 70
     },
     {
-      "id": "drift:gptzero",
+      "id": "drift:fireworks",
       "type": "source_drift",
-      "title": "来源页变动：GPTZero（2026-12-04 确认）",
-      "why": "官方来源页的数字令牌变了——新增 1200words / 75%；消失 无。本站条目仍是 2026-08-17 的版本",
-      "action": "打开 https://gptzero.me 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：Fireworks AI（2026-12-06 确认）",
+      "why": "官方来源页的数字令牌变了——新增 41b / 98b；消失 无。本站条目仍是 2026-09-12 的版本",
+      "action": "打开 https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "gptzero",
-        "https://gptzero.me"
+        "fireworks",
+        "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost"
       ],
       "score": 65
     },
     {
-      "id": "drift:exa",
+      "id": "drift:deepinfra",
       "type": "source_drift",
-      "title": "来源页变动：Exa（2026-12-04 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $1,000 / $100；消失 $1000。本站条目仍是 2026-08-13 的版本",
-      "action": "打开 https://exa.ai/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：DeepInfra（2026-12-06 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $0 / $0.00 / $0.0005 / $0.03；消失 $0.036 / $0.09 / $0.30 / $0.709。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://deepinfra.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "exa",
-        "https://exa.ai/pricing"
+        "deepinfra",
+        "https://deepinfra.com"
       ],
       "score": 65
     },
     {
-      "id": "drift:fish-audio",
+      "id": "drift:bolt",
       "type": "source_drift",
-      "title": "来源页变动：Fish Audio（2026-12-04 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 1year。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://fish.audio 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：Bolt.new（2026-12-06 确认）",
+      "why": "官方来源页的数字令牌变了——新增 81b；消失 07004b。本站条目仍是 2026-09-21 的版本",
+      "action": "打开 https://support.bolt.new 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "fish-audio",
-        "https://fish.audio"
+        "bolt",
+        "https://support.bolt.new"
       ],
       "score": 65
     },
@@ -150,18 +152,18 @@
     {
       "id": "paidgap:kimi",
       "type": "paid_gap",
-      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 42 次，无付费档）",
+      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 29 次，无付费档）",
       "why": "有需求、无判定页：is-kimi-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
       "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
       "refs": [
         "kimi"
       ],
-      "score": 60
+      "score": 59
     },
     {
       "id": "stale:zhipu-glm",
       "type": "refresh",
-      "title": "复核过期：智谱开放平台（125 天未核实）",
+      "title": "复核过期：智谱开放平台（130 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
