@@ -28,6 +28,10 @@ from ecoback_shorts.partner_spotlight import (
     record_partner_spotlight,
     select_partner_short_payload,
 )
+from ecoback_shorts.tiktok_api_publisher import (
+    has_tiktok_api_credentials,
+    publish_tiktok_pack_dir,
+)
 from ecoback_shorts.tiktok_exporter import export_tiktok_bundle
 from ecoback_shorts.video_qa import verify_video_ready_for_publish
 
@@ -1201,6 +1205,20 @@ def main() -> None:
             has_calculator=True,
         )
 
+        tiktok_pub_info: dict = {}
+        if (
+            os.environ.get("ENABLE_TIKTOK_API_PUBLISH", "true").strip().lower() not in {"0", "false", "no", "off"}
+            and has_tiktok_api_credentials()
+        ):
+            try:
+                tiktok_pub_info = publish_tiktok_pack_dir(item_qa_dir / "tiktok_pack", mode="auto")
+                print(
+                    f"TIKTOK API PUBLISHED (@ecobackde): mode={tiktok_pub_info.get('mode')} | "
+                    f"status={tiktok_pub_info.get('status')} | publish_id={tiktok_pub_info.get('publish_id')}"
+                )
+            except Exception as tk_exc:
+                print(f"TikTok API publish skipped/failed (non-fatal; Ready-Pack artifact preserved): {tk_exc}")
+
         published_at = datetime.now(timezone.utc).isoformat()
         history.setdefault("published_urls", []).append(plan["target_url"])
         record_entry = {
@@ -1222,6 +1240,10 @@ def main() -> None:
             "comment_id": comment_id,
             "published_at": published_at,
         }
+        if tiktok_pub_info:
+            record_entry["tiktok_publish_id"] = tiktok_pub_info.get("publish_id")
+            record_entry["tiktok_publish_mode"] = tiktok_pub_info.get("mode")
+            record_entry["tiktok_publish_status"] = tiktok_pub_info.get("status")
         if partner_payload is not None:
             record_entry["is_partner_spotlight"] = True
             record_entry["partner_gtin14"] = partner_payload["gtin14"]

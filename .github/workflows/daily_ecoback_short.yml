@@ -61,13 +61,13 @@ jobs:
           fi
           ffmpeg -version | head -n 1
 
-      - name: Install Python dependencies & run 6-Gate QA + TikTok Safe-Zone unit tests
+      - name: Install Python dependencies & run 6-Gate QA + TikTok Safe-Zone + Official API unit tests
         run: |
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
-          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py
 
-      - name: Generate, run 6-Gate Anti-Clone QA, upload YouTube Short & export TikTok DE Ready-Pack
+      - name: Generate, run 6-Gate Anti-Clone QA, upload YouTube Short & publish/export TikTok DE
         env:
           PYTHONPATH: .
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
@@ -78,6 +78,9 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_R2_BUCKET: ${{ secrets.TIKTOK_R2_BUCKET }}
           CLOUDFLARE_R2_ENDPOINT: ${{ secrets.CLOUDFLARE_R2_ENDPOINT }}
           CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}

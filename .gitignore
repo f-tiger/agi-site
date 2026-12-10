@@ -23,3 +23,9 @@ sites/thedollscout/dist/
 
 # Local Miniflare/wrangler runtime cache (expected-html live smoke helper)
 /.wrangler/
+
+# Local OAuth setup state & token files (never commit credentials)
+.env.tiktok*
+.tiktok_*.json
+ecoback_shorts/.env.tiktok*
+ecoback_shorts/.tiktok_*.json
