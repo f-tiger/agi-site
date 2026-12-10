@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-09T15:32:26Z",
+  "checkedAt": "2026-12-10T17:19:28Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-09T15:32:26Z",
-      "lastSuccessAt": "2026-12-09T15:32:26Z",
+      "checkedAt": "2026-12-10T17:19:28Z",
+      "lastSuccessAt": "2026-12-10T17:19:28Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-09T15:32:26Z",
-      "lastSuccessAt": "2026-12-09T15:32:26Z",
+      "checkedAt": "2026-12-10T17:19:28Z",
+      "lastSuccessAt": "2026-12-10T17:19:28Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-09T15:32:26Z",
-      "lastSuccessAt": "2026-12-09T15:32:26Z",
+      "checkedAt": "2026-12-10T17:19:28Z",
+      "lastSuccessAt": "2026-12-10T17:19:28Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-09T15:32:26Z",
+      "checkedAt": "2026-12-10T17:19:28Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,103 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-09T15:32:26Z",
-      "lastSuccessAt": "2026-12-09T15:32:26Z",
+      "checkedAt": "2026-12-10T17:19:28Z",
+      "lastSuccessAt": "2026-12-10T17:19:28Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "a66c1182f9780ed0e404e200",
+      "company": "Google DeepMind",
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
+      "publishedAt": "2026-12-10T17:06:40Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "8e532edae025104e7ea7bd5c",
+      "company": "Meta",
+      "title": "Less busywork, more room to grow: Muse for Small Business launches in Australia",
+      "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia",
+      "publishedAt": "2026-12-10T16:00:49Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "41662e5aecd5b067d63cb06e",
+      "company": "OpenAI",
+      "title": "Investing in San Francisco",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "publishedAt": "2026-12-10T15:00:00Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "cf030aa2cfc262793e890312",
+      "company": "OpenAI",
+      "title": "Honoring human rights defenders",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "publishedAt": "2026-12-10T14:00:00Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "f3b98ebd5cc3efb04e7a2538",
+      "company": "Google DeepMind",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+      "publishedAt": "2026-12-10T13:59:25Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "988ab9cfff9bbe82c16077c9",
+      "company": "Meta",
+      "title": "Instagram Launches a Real-Time Microdrama, Celebrating the Connections Behind Creative Collaboration",
+      "url": "https://about.fb.com/news/2026/12/instagram-launches-a-real-time-microdrama-celebrating-the-connections-behind-creative-collaboration",
+      "publishedAt": "2026-12-10T13:03:47Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "3991cfb3bb228de3dc62ff6e",
+      "company": "Meta",
+      "title": "Introducing ReelTalk: Jimmy Rees asks what shapes your Instagram algorithms",
+      "url": "https://about.fb.com/news/2026/12/introducing-reeltalk-jimmy-rees-asks-what-shapes-your-instagram-algorithms",
+      "publishedAt": "2026-12-09T21:26:36Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "9aaa3714ce73d7126d38cbb6",
+      "company": "OpenAI",
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "publishedAt": "2026-12-09T18:00:00Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "8e6b1c07d0ac437b58100fde",
+      "company": "OpenAI",
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "publishedAt": "2026-12-09T16:00:00Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "7b069ee120b90acd884273a8",
       "company": "Meta",
@@ -55,6 +145,16 @@
       "url": "https://about.fb.com/news/2026/12/helping-older-adults-stay-safe-from-scams",
       "publishedAt": "2026-12-09T12:00:59Z",
       "discoveredAt": "2026-12-09T15:32:26Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "d07834eb3d561c9210d3e331",
+      "company": "OpenAI",
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "publishedAt": "2026-12-09T09:00:00Z",
+      "discoveredAt": "2026-12-10T17:19:28Z",
       "signal": "neutral",
       "reviewStatus": "automatic"
     },
