@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-10",
   "providerTierA_paapi": false,
   "providerTierB_browser": true,
-  "refreshMode": false,
+  "refreshMode": true,
   "applied": true,
   "stats": {
     "resolved_new": 0,
@@ -20,19 +20,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
-      "outcome": "B0HNBRS2LM:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HNBRS2LM",
         "concise_query": "Bosch Dry 4000",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": false,
+        "serp_blocked": false
       }
     },
     {
@@ -43,8 +35,17 @@
       "asin": "B0D2Q8DF1M",
       "url": "https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+Two+12L+Luftentfeuchter&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0D2Q8DF1M",
+        "status": 503,
+        "title": "",
+        "byline": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -54,19 +55,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
-      "outcome": "B0HMRMFB72:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HMRMFB72",
         "concise_query": "Stadler Form Lukas",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": false,
+        "serp_blocked": false
       }
     },
     {
@@ -77,8 +70,17 @@
       "asin": "B07KJX6RDK",
       "url": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MDDF-20DEN7&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07KJX6RDK",
+        "status": 503,
+        "title": "",
+        "byline": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -88,19 +90,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
-      "outcome": "B0HTPHTF4V:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HTPHTF4V",
         "concise_query": "MeacoDry Arete One 20L",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -111,8 +105,17 @@
       "asin": "B09477NMMJ",
       "url": "https://www.amazon.de/dp/B09477NMMJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+25L&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B09477NMMJ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -122,8 +125,17 @@
       "asin": "B0CWPHPNFG",
       "url": "https://www.amazon.de/dp/B0CWPHPNFG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=tado+Smartes+Heizk%C3%B6rper+Thermostat+X+Starter+Kit+Bridge+X&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CWPHPNFG",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -133,8 +145,17 @@
       "asin": "B0DHGSL6FC",
       "url": "https://www.amazon.de/dp/B0DHGSL6FC?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Heizk%C3%B6rper+Thermostat+II+%2BM&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0DHGSL6FC",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -144,8 +165,17 @@
       "asin": "B0G2T5J493",
       "url": "https://www.amazon.de/dp/B0G2T5J493?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=FRITZ+Smart+Thermo+302+20003120&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0G2T5J493",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -155,19 +185,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
-      "outcome": "B0HMFZR6NS:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HMFZR6NS",
         "concise_query": "TP-Link Kasa KE100",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -178,19 +200,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
-      "outcome": "B0DG5YQM6P:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0DG5YQM6P",
         "concise_query": "Trotec TTK 127 E",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -201,8 +215,17 @@
       "asin": "B07BQTMKXG",
       "url": "https://www.amazon.de/dp/B07BQTMKXG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+26+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07BQTMKXG",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -212,8 +235,17 @@
       "asin": "B0DQQ8GQFS",
       "url": "https://www.amazon.de/dp/B0DQQ8GQFS?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+27+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0DQQ8GQFS",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -223,8 +255,17 @@
       "asin": "B08P4YM7KP",
       "url": "https://www.amazon.de/dp/B08P4YM7KP?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+30+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08P4YM7KP",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -234,8 +275,17 @@
       "asin": "B087CSSVP9",
       "url": "https://www.amazon.de/dp/B087CSSVP9?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+32+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B087CSSVP9",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -245,19 +295,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
-      "outcome": "B0HTDQNZZY:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HTDQNZZY",
         "concise_query": "Trotec TTK 52 E",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -268,8 +310,17 @@
       "asin": "B08T9HDMCZ",
       "url": "https://www.amazon.de/dp/B08T9HDMCZ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+53+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08T9HDMCZ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -279,8 +330,17 @@
       "asin": "B06Y5H2G9L",
       "url": "https://www.amazon.de/dp/B06Y5H2G9L?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+54+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B06Y5H2G9L",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -290,19 +350,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
-      "outcome": "B0HKNLBM15:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0HKNLBM15",
         "concise_query": "Trotec TTK 66 E",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -313,8 +365,17 @@
       "asin": "B01HMPAJS8",
       "url": "https://www.amazon.de/dp/B01HMPAJS8?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+72+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B01HMPAJS8",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -324,8 +385,17 @@
       "asin": "B00FJ6DJLM",
       "url": "https://www.amazon.de/dp/B00FJ6DJLM?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+75+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B00FJ6DJLM",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -335,8 +405,17 @@
       "asin": "B00EJJGSMC",
       "url": "https://www.amazon.de/dp/B00EJJGSMC?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+90+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B00EJJGSMC",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -346,8 +425,17 @@
       "asin": "B088SZCVZJ",
       "url": "https://www.amazon.de/dp/B088SZCVZJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+95+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B088SZCVZJ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -357,8 +445,17 @@
       "asin": "B01ABVH0R8",
       "url": "https://www.amazon.de/dp/B01ABVH0R8?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+96+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B01ABVH0R8",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -368,8 +465,17 @@
       "asin": "B085D9N28F",
       "url": "https://www.amazon.de/dp/B085D9N28F?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Meaco+DD8L+Junior+Adsorptionsentfeuchter+EU&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B085D9N28F",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -379,9 +485,9 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
-      "outcome": "B0FQ62QLJC:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "B01H1R0K68:gate2_failed(status=503,bot=True,unavail=False,title=False)",
       "evidence": {
-        "candidate": "B0FQ62QLJC",
+        "candidate": "B01H1R0K68",
         "concise_query": "ThermoPro TP50",
         "title": "",
         "status": 503,
@@ -402,8 +508,17 @@
       "asin": "B08KB3FHGH",
       "url": "https://www.amazon.de/dp/B08KB3FHGH?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+HD+75+Nordic+421.03+W%C3%A4rmezudecke&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08KB3FHGH",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -413,8 +528,17 @@
       "asin": "B0BWFPKH28",
       "url": "https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%B6nighaus+Infrarotheizung+Eco+600+W+wei%C3%9F&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BWFPKH28",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "winter-products-de.json",
@@ -424,8 +548,17 @@
       "asin": "B0193J499Q",
       "url": "https://www.amazon.de/dp/B0193J499Q?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+BN30+Steckdosen+Thermostat&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0193J499Q",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -436,8 +569,17 @@
       "asin": "B08L73QL1V",
       "url": "https://www.amazon.de/dp/B08L73QL1V?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Levoit+Core+300S+Luftreiniger&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08L73QL1V",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -448,8 +590,17 @@
       "asin": "B0B5D7H7VP",
       "url": "https://www.amazon.de/dp/B0B5D7H7VP?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+Air+4000+7733701943+Luftreiniger&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0B5D7H7VP",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -460,8 +611,17 @@
       "asin": "B0BPRX68XV",
       "url": "https://www.amazon.de/dp/B0BPRX68XV?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Beurer+LR+401+68013+Luftreiniger&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BPRX68XV",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -472,8 +632,17 @@
       "asin": "B08XKMR87X",
       "url": "https://www.amazon.de/dp/B08XKMR87X?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Roger+little+R-015+Luftreiniger&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08XKMR87X",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -484,8 +653,17 @@
       "asin": "B0D95ZFVGJ",
       "url": "https://www.amazon.de/dp/B0D95ZFVGJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+P-018+Turmventilator&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0D95ZFVGJ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -496,19 +674,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Peter+little+P-015+Ventilator&tag=getecoback-21",
-      "outcome": "B0BBQHMXFP:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0BBQHMXFP",
         "concise_query": "Stadler Form Peter little",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -520,8 +690,17 @@
       "asin": "B0D1VSHCWV",
       "url": "https://www.amazon.de/dp/B0D1VSHCWV?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Finn+mobile+F-023+Akku+Ventilator&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0D1VSHCWV",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -532,19 +711,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Leo+L-035+Ventilator&tag=getecoback-21",
-      "outcome": "B071XCTHW7:gate2_failed(status=0,bot=False,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B071XCTHW7",
         "concise_query": "Stadler Form Leo",
-        "title": "",
-        "status": 0,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": false
       }
     },
     {
@@ -556,8 +727,17 @@
       "asin": "B000JG2RAG",
       "url": "https://www.amazon.de/dp/B000JG2RAG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+COMFORT+CONTROL+30.5011+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B000JG2RAG",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -568,8 +748,17 @@
       "asin": "B09T3K8HFN",
       "url": "https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+30.5055.01+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B09T3K8HFN",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -580,8 +769,17 @@
       "asin": "B07KJPBDFS",
       "url": "https://www.amazon.de/dp/B07KJPBDFS?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+EXACTO+30.5047.54+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07KJPBDFS",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -592,8 +790,17 @@
       "asin": "B081NPYSGF",
       "url": "https://www.amazon.de/dp/B081NPYSGF?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=TFA+45.2045.02+analog+Thermo+Hygrometer&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B081NPYSGF",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -652,8 +859,17 @@
       "asin": "B0CGF9DJND",
       "url": "https://www.amazon.de/dp/B0CGF9DJND?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+SC+4+EasyFix+1.512-630.0&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CGF9DJND",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -680,8 +896,17 @@
       "asin": "B0GVFRTKKL",
       "url": "https://www.amazon.de/dp/B0GVFRTKKL?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+3+Comfort+Precision+Black+1.633-698.0&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0GVFRTKKL",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -692,8 +917,17 @@
       "asin": "B0GVG3PQ2L",
       "url": "https://www.amazon.de/dp/B0GVG3PQ2L?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WV+8+Signature+Line+1.633-785.0&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0GVG3PQ2L",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -704,8 +938,17 @@
       "asin": "B079GW7H9V",
       "url": "https://www.amazon.de/dp/B079GW7H9V?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+GlassVAC+Set+06008B7000&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B079GW7H9V",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -716,8 +959,17 @@
       "asin": "B0GC6MPDLY",
       "url": "https://www.amazon.de/dp/B0GC6MPDLY?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+3+V-17%2F4%2F20+1.628-130.0&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0GC6MPDLY",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -728,8 +980,17 @@
       "asin": "B0CRVVJ7L9",
       "url": "https://www.amazon.de/dp/B0CRVVJ7L9?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%A4rcher+WD+4+P+V-20%2F5%2F22+1.628-270.0&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CRVVJ7L9",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -744,7 +1005,7 @@
       "evidence": {
         "concise_query": "Kärcher WD 5 Control S 25/5/22",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -760,7 +1021,7 @@
       "evidence": {
         "concise_query": "Kärcher WD 4-18 Dual Battery Set",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -776,7 +1037,7 @@
       "evidence": {
         "concise_query": "Miele Guard S1",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -792,7 +1053,7 @@
       "evidence": {
         "concise_query": "Miele Guard M1 Parquet Flex",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -808,7 +1069,7 @@
       "evidence": {
         "concise_query": "Miele Guard L1",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -824,7 +1085,7 @@
       "evidence": {
         "concise_query": "Bosch BGBS2BA1P",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -836,8 +1097,17 @@
       "asin": "B005HGD9J6",
       "url": "https://www.amazon.de/dp/B005HGD9J6?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+A-021E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B005HGD9J6",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -848,8 +1118,17 @@
       "asin": "B07H9KN99Q",
       "url": "https://www.amazon.de/dp/B07H9KN99Q?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Anna+big+A-061E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07H9KN99Q",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -860,8 +1139,17 @@
       "asin": "B0CFXXBS9R",
       "url": "https://www.amazon.de/dp/B0CFXXBS9R?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+little+S-009E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CFXXBS9R",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -872,8 +1160,17 @@
       "asin": "B0CFXSMGZD",
       "url": "https://www.amazon.de/dp/B0CFXSMGZD?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Stadler+Form+Sam+S-007E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CFXSMGZD",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -884,8 +1181,17 @@
       "asin": "B0BK557YJG",
       "url": "https://www.amazon.de/dp/B0BK557YJG?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WTH83V03+Serie+4&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BK557YJG",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -896,8 +1202,17 @@
       "asin": "B0BK547HL7",
       "url": "https://www.amazon.de/dp/B0BK547HL7?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG235D00+Serie+6&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BK547HL7",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -908,8 +1223,17 @@
       "asin": "B0F48L5SF7",
       "url": "https://www.amazon.de/dp/B0F48L5SF7?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Bosch+WQG241001+Serie+6&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0F48L5SF7",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -924,7 +1248,7 @@
       "evidence": {
         "concise_query": "Bosch WQG233D01",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -936,8 +1260,17 @@
       "asin": "B0785ND713",
       "url": "https://www.amazon.de/dp/B0785ND713?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Braun+PurEase+WK+3000+BK+Wasserkocher&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0785ND713",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -948,8 +1281,17 @@
       "asin": "B08CHH91VY",
       "url": "https://www.amazon.de/dp/B08CHH91VY?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3418+Wasserkocher&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08CHH91VY",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -960,8 +1302,17 @@
       "asin": "B09CTQHW2X",
       "url": "https://www.amazon.de/dp/B09CTQHW2X?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+WK+3420+Glas+Wasserkocher&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B09CTQHW2X",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -976,7 +1327,7 @@
       "evidence": {
         "concise_query": "SEVERIN WK 3473 Deluxe Mini",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -988,8 +1339,17 @@
       "asin": "B0GSS73FLQ",
       "url": "https://www.amazon.de/dp/B0GSS73FLQ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Ninja+AF180EU+MAX+PRO+6.2+L+Heissluftfritteuse&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0GSS73FLQ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -1004,7 +1364,7 @@
       "evidence": {
         "concise_query": "Ninja FlexDrawer AF550EU",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1016,19 +1376,11 @@
       "asin": null,
       "url": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+Dual+Easy+Fry+EY901810+8.3+L&tag=getecoback-21",
-      "outcome": "B0DP8P4R4M:gate2_failed(status=503,bot=True,unavail=False,title=False)",
+      "outcome": "no_organic_candidates_discovered",
       "evidence": {
-        "candidate": "B0DP8P4R4M",
         "concise_query": "Tefal Dual Easy Fry EY9018",
-        "title": "",
-        "status": 503,
-        "gates": {
-          "gate1_non_sponsored": true,
-          "gate2_live_dp_200": false,
-          "gate3_brand_and_variant": false,
-          "gate4_not_accessory": false,
-          "gate5_storage_veto": false
-        }
+        "amazon_blocked": true,
+        "serp_blocked": true
       }
     },
     {
@@ -1044,7 +1396,7 @@
       "evidence": {
         "concise_query": "Tefal Easy Fry & Grill Precision EY5058",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1060,7 +1412,7 @@
       "evidence": {
         "concise_query": "Tefal OptiGrill Elite GC750D",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1072,8 +1424,17 @@
       "asin": "B0BWY87JKF",
       "url": "https://www.amazon.de/dp/B0BWY87JKF?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Tefal+OptiGrill+2in1+GC772D10&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BWY87JKF",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "product-catalog.json",
@@ -1088,7 +1449,7 @@
       "evidence": {
         "concise_query": "SEVERIN KG 2394 Kompakt-Multigrill",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1100,8 +1461,17 @@
       "asin": "B0CN4LDFKL",
       "url": "https://www.amazon.de/dp/B0CN4LDFKL?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=SEVERIN+KG+2395+SEVINI+Pro+Kontaktgrill&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0CN4LDFKL",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1122,8 +1492,17 @@
       "asin": "B0F3XL6LK6",
       "url": "https://www.amazon.de/dp/B0F3XL6LK6?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=De%27Longhi+Pinguino+GentleJet+PAC+AP98&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0F3XL6LK6",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1133,8 +1512,17 @@
       "asin": "B07NC5CP6F",
       "url": "https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=De%27Longhi+PAC+N90+ECO+Silent&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07NC5CP6F",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1144,8 +1532,17 @@
       "asin": "B07KJYD1ZP",
       "url": "https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MPPH-09CRN7&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07KJYD1ZP",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1166,8 +1563,17 @@
       "asin": "B08VWSP8FW",
       "url": "https://www.amazon.de/dp/B08VWSP8FW?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Klarstein+Kraftwerk+Smart+12K&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08VWSP8FW",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1192,7 +1598,7 @@
       "evidence": {
         "concise_query": "MeacoFan 1056",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1207,7 +1613,7 @@
       "evidence": {
         "concise_query": "Rowenta VU5690 Eole Infinite",
         "amazon_blocked": true,
-        "serp_blocked": false
+        "serp_blocked": true
       }
     },
     {
@@ -1218,8 +1624,17 @@
       "asin": "B07KJX6RDK",
       "url": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Comfee+MDDF-20DEN7&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B07KJX6RDK",
+        "status": 503,
+        "title": "",
+        "byline": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1229,8 +1644,17 @@
       "asin": "B0D2Q8DF1M",
       "url": "https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+Two+12L&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0D2Q8DF1M",
+        "status": 503,
+        "title": "",
+        "byline": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1240,8 +1664,17 @@
       "asin": "B09477NMMJ",
       "url": "https://www.amazon.de/dp/B09477NMMJ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+25L&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B09477NMMJ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1251,8 +1684,17 @@
       "asin": "B08T9HDMCZ",
       "url": "https://www.amazon.de/dp/B08T9HDMCZ?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=Trotec+TTK+53+E&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B08T9HDMCZ",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1262,8 +1704,17 @@
       "asin": "B0BWFPKH28",
       "url": "https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=K%C3%B6nighaus+P600+Eco+%28600+W%29&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0BWFPKH28",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "build_structure.py:MODEL_ASIN",
@@ -1273,8 +1724,17 @@
       "asin": "B0G2T5J493",
       "url": "https://www.amazon.de/dp/B0G2T5J493?tag=getecoback-21",
       "searchFallbackUrl": "https://www.amazon.de/s?k=FRITZ%21Smart+Thermo+302&tag=getecoback-21",
-      "outcome": "already_verified",
-      "evidence": {}
+      "outcome": "refresh_inconclusive_bot_block_kept",
+      "evidence": {
+        "asin": "B0G2T5J493",
+        "status": 503,
+        "title": "",
+        "details": "",
+        "is_bot": true,
+        "unavailable": false,
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
+      }
     },
     {
       "source": "site/kategorie/energie-sparen.html",
