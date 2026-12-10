@@ -1,13 +1,65 @@
 {
  "schema_version": 23,
- "playbook_id": "rainmaker-v23-2026-12-09",
- "generated_at": "2026-12-09T16:03:39Z",
+ "playbook_id": "rainmaker-v23-2026-12-10",
+ "generated_at": "2026-12-10T13:06:10Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-09-2200-v12",
  "bound_ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
  "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
  "ui_code_mutation_blocked": true,
  "closing_surgery_exemption_request": null,
+ "s2_killed_pseudo_demands": [
+  {
+   "id": "KILL_STANDALONE_LLMSTXT_TOOL",
+   "reason": "Easily replaced by Claude Code / Codex / Cursor; zero defensibility when pitched without live WCAG 2.2 AA / BFSG § 14 compliance workflow."
+  },
+  {
+   "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
+   "reason": "SiteReady externalScansOk=1 (< 50 sample lock), v2 outreach sent=0/30, and active CODE_FREEZE_DISTRIBUTION_ONLY forbids frontend edits."
+  },
+  {
+   "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
+   "reason": "probes-rising (mattress fiberglass +118200%, counterfeit makeup, leg compression boots) & probes-de-rising (matratze mit fiberglas) have $0 cash gate and violate 30-day Zero-Expansion Iron Law."
+  },
+  {
+   "id": "KILL_VANITY_MCP_HANDSHAKE_AND_ZERO_PROMO_SIGNAL",
+   "reason": "Strip 90%+ MCP registry crawler initialize+tools/list foam and $0 promo unlock (zeroDollarTestOrPromoOrders=1) from commercial metrics; freeze thedollscout features strictly at 3-order keepalive."
+  },
+  {
+   "id": "KILL_PRE_FIX_D1_PANIC_REFACTOR",
+   "reason": "Committed fleet-d1-budget.json (2026-12-09T22:58:28Z) predates ea59ee5 (2026-12-09T23:07:35Z); refuse redundant cache churn until post-rollover reading."
+  }
+ ],
+ "external_trend_sources": {
+  "eu_en301549_v4_1_1_official_update": [
+   "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en",
+   "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+   "https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa",
+   "https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node"
+  ],
+  "de_electricity_tariff_cpa": [
+   "https://www.verivox.de/partnerprogramm/",
+   "https://www.100partnerprogramme.de/p/verivox-de-4739/",
+   "https://www.maxstrom.de/stromvergleich/",
+   "https://checkalle.de/stromvergleich/"
+  ]
+ },
+ "tomorrow_0700_cro_single_highest_odds_shot": {
+  "priority": "P1_ZERO_UI_DE_WINTER_ASIN_AND_HIGH_DP_INDEXNOW",
+  "precondition": "Do NOT panic-refactor cached endpoints using a snapshot generated before 2026-12-09T23:07:35Z (ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after 2026-12-09T23:07:35Z first.",
+  "action": "Run 5-gate sync_asins.py (--browser --refresh --apply) for the 8 null-ASIN DE winter models (preserving honest /s?k= fallback on Amazon 503) + push DE/US/SiteReady high-intent pages to IndexNow + inspect UTC rollover for pilot_990_v2_fasttrack.",
+  "due_soon_bets_within_3d": [
+   {
+    "id": "eco-schimmel-fenster-1213",
+    "site": "getecoback",
+    "due": "2026-12-13",
+    "days_remaining": 3,
+    "metric": "/guide/schimmel-am-fenster.html 28d 真人 pv + affiliate_click(读数日落在该词的 12 月峰值内)",
+    "threshold": "真人 pv ≥40 或 affiliate_click ≥4"
+   }
+  ],
+  "ui_edits_allowed": false
+ },
  "ammo_1_ceo_15min_cash_unlocks": [
   {
    "id": "CEO_CASH_1_AMAZON_DE_PAYOUT",
@@ -29,15 +81,20 @@
    "id": "CEO_CASH_3_DE_ENWG20A_TARIFF_CPA_URL",
    "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
    "est_minutes": 5,
-   "locked_cash_value": "€20–€70 CPA per German household electricity switch (EnWG § 20a 24h switching)",
+   "locked_cash_value": "€20–€55+ CPA per German household electricity switch (EnWG § 20a 24h switching; Verivox pays out monthly from €1 balance)",
    "blocker_detail": "sites/getecoback/data/energy-partner.json partnerUrl is empty",
-   "action": "Paste approved Verivox / Tarifcheck / CHECK24 electricity affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`."
+   "action": "Register free in 2 min at https://www.verivox.de/partnerprogramm/ (or Tarifcheck / CHECK24) and paste electricity click-out affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`.",
+   "verified_sources": [
+    "https://www.verivox.de/partnerprogramm/",
+    "https://www.100partnerprogramme.de/p/verivox-de-4739/",
+    "https://www.maxstrom.de/stromvergleich/"
+   ]
   }
  ],
  "ammo_2_cro_zero_ui_data_and_watercourses": {
-  "step_0_d1_freshness_gate": "Do NOT panic-refactor cached endpoints using a snapshot generated before 2026-12-09T08:59:20Z; verify post-09:00Z UTC rollover reading first.",
+  "step_0_d1_freshness_gate": "Do NOT panic-refactor cached endpoints using a snapshot generated before 2026-12-09T23:07:35Z (ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after 2026-12-09T23:07:35Z first.",
   "step_1_de_winter_asin_refresh": {
-   "command": "python3 sites/getecoback/tools/sync_asins.py --refresh --apply",
+   "command": "python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply",
    "target_uncaptured_models": [
     "Bosch Dry 4000",
     "Stadler Form Lukas",
@@ -47,6 +104,48 @@
     "Trotec TTK 52 E",
     "Trotec TTK 66 E",
     "ThermoPro TP50"
+   ],
+   "serp_candidates_blocked_at_gate2_503": [
+    {
+     "name": "Bosch Dry 4000",
+     "candidate_asin": "B0HNBRS2LM",
+     "outcome": "B0HNBRS2LM:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "Stadler Form Lukas",
+     "candidate_asin": "B0HMRMFB72",
+     "outcome": "B0HMRMFB72:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "MeacoDry Arete One 20L",
+     "candidate_asin": "B0HTPHTF4V",
+     "outcome": "B0HTPHTF4V:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
+     "candidate_asin": "B0HMFZR6NS",
+     "outcome": "B0HMFZR6NS:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "Trotec TTK 127 E",
+     "candidate_asin": "B0DG5YQM6P",
+     "outcome": "B0DG5YQM6P:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "Trotec TTK 52 E",
+     "candidate_asin": "B0HTDQNZZY",
+     "outcome": "B0HTDQNZZY:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "Trotec TTK 66 E",
+     "candidate_asin": "B0HKNLBM15",
+     "outcome": "B0HKNLBM15:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    },
+    {
+     "name": "ThermoPro TP50",
+     "candidate_asin": "B0FQ62QLJC",
+     "outcome": "B0FQ62QLJC:gate2_failed(status=503,bot=True,unavail=False,title=False)"
+    }
    ],
    "guardrails": [
     "Must pass all 5 verification gates in sync_asins.py; keep null / honest /s?k= search fallback if Amazon returns 503.",
@@ -68,6 +167,7 @@
      "https://getecoback.com/guide/luftentfeuchter-keller.html",
      "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
      "https://getecoback.com/guide/midea-portasplit-ausverkauft-alternativen.html",
+     "https://getecoback.com/guide/schimmel-am-fenster.html",
      "https://getecoback.com/guide/stromkosten-rechner.html",
      "https://getecoback.com/guide/heizkosten-vergleich-rechner.html"
     ]
@@ -82,7 +182,10 @@
     "http_404_400_cleanup_note": "Dead ASIN 404/400 links reduced by >91%/-97%; physical domain isolation from getecoback enforced.",
     "indexnow_priority_urls": [
      "https://thedollscout.com/",
-     "https://thedollscout.com/guides/"
+     "https://thedollscout.com/shop.html",
+     "https://thedollscout.com/brands/labubu.html",
+     "https://thedollscout.com/brands/sonny-angel.html",
+     "https://thedollscout.com/fake-check.html"
     ]
    },
    "siteready_b2b": {
@@ -99,8 +202,8 @@
  "ammo_3_high_trust_templates_zero_pii": {
   "s_tier_founder_working_backwards_email": {
    "placeholders_only_zero_pii": true,
-   "subject_template": "[BaiPiaoJi] {{tool_name}} listing live + {{issue_count}} automated WCAG/BFSG preflight findings on {{founder_domain}}",
-   "body_template": "Hi {{tool_name}} team,\n\n1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our 1.5s stateless preflight spotted {{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (ahead of the 2026-12-16 EU EN 301 549 v4.1.1 / German BFSG § 14 citation).\n\n2) Zero-typing live preview (prefilled for your domain):\nhttps://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30\n\n3) Pick your BaiPiaoJi review track (optional — free queue stays open):\n- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}\n- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?url=https%3A%2F%2F{{founder_domain}}\n"
+   "subject_template": "[BaiPiaoJi Fast-Track] {{tool_name}} ({{founder_domain}}): 7d/48h review upgrade + {{issue_count}} preflight finding(s)",
+   "body_template": "Hi {{tool_name}} team,\n\n1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our lightweight stateless preflight spotted {{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (ahead of the expected 2026-12-16 EU OJ citation of EN 301 549 v4.1.1 / German BFSG § 14).\n\n2) Zero-typing live preview (prefilled for your domain):\nhttps://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack\n\n3) Pick your BaiPiaoJi review track (optional — free queue stays open):\n- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#vendorBadgeTrack\n- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?source=email_s30&fasttrack=1&domain={{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#adForm\n"
   },
   "bloomberg_empirical_community_post": {
    "target_channels": [
@@ -108,7 +211,7 @@
     "Reddit r/webdev & r/de_EDV",
     "IndieHackers"
    ],
-   "headline": "7 days before the EU cites EN 301 549 v4.1.1 (2026-12-16): 66.7% (8/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "headline": "6 days before expected EU OJ citation of EN 301 549 v4.1.1 (2026-12-16): 66.7% (8/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
    "key_data_points": [
     {
@@ -143,14 +246,14 @@
   {
    "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
    "tier": "DOUBLE_DOWN",
-   "external_visits_28d": 255,
+   "external_visits_28d": 257,
    "d1_rows_read_yesterday": 386041,
-   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€70 tariff CPA upside."
+   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside."
   },
   {
    "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
    "tier": "HOLD_FOR_SAMPLE",
-   "external_visits_28d": 526,
+   "external_visits_28d": 532,
    "d1_rows_read_yesterday": 1884852,
    "rationale": "UI locked under CODE_FREEZE_DISTRIBUTION_ONLY; Creem VAT-inclusive + cart recovery live; execute zero-UI S-Tier v2 30-email cohort & benchmark distribution to reach N>=50 sample."
   },
@@ -159,12 +262,12 @@
    "tier": "MAINTENANCE_ONLY",
    "external_visits_28d": 71,
    "d1_rows_read_yesterday": 519716,
-   "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; zero feature engineering allowed—IndexNow + D1 cache watch only."
+   "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; 1800s cache deployed (ea59ee5); zero feature engineering allowed—IndexNow + D1 cache watch only."
   },
   {
    "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
    "tier": "MAINTENANCE_ONLY",
-   "external_visits_28d": 353,
+   "external_visits_28d": 361,
    "d1_rows_read_yesterday": 625483,
    "rationale": "Owner-alerts 1800s aggregateCache deployed; guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
   }

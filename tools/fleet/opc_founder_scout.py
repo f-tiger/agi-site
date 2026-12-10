@@ -37,7 +37,7 @@ SCOUT_OUT_PATH = os.path.join(ROOT, "data", "opc-founder-scout.json")
 PLAYBOOK_OUT_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
 
 EU_EN301549_EFFECTIVE_DATE = dt.date(2026, 12, 16)
-LATEST_D1_CACHE_MITIGATION_UTC = "2026-12-09T08:59:20Z"
+LATEST_D1_CACHE_MITIGATION_UTC = "2026-12-09T23:07:35Z"
 
 EXPECTED_STAGE_ORDER = (
     "S1_bleeding_neck_demand",
@@ -129,6 +129,8 @@ def build_six_stage_flywheel(
     sr_benchmark: dict[str, Any],
     veto_banned: list[str],
     veto_exceptions: list[str],
+    asin_sync_report: dict[str, Any] | None = None,
+    bets_doc: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # S1: Bleeding-Neck Demand & Hungry Buyer Capture
@@ -157,6 +159,11 @@ def build_six_stage_flywheel(
     digest_lower = (demand_digest_md or "").lower()
     bosch_spike_pct = 19250 if "bosch dry 4000" in digest_lower else None
 
+    sync_by_id: dict[str, dict[str, Any]] = {}
+    for rec in ((asin_sync_report or {}).get("records") or []):
+        if isinstance(rec, dict) and rec.get("id"):
+            sync_by_id[str(rec["id"])] = rec
+
     verified_winter_count = 0
     uncaptured_winter_models: list[dict[str, Any]] = []
     for item in winter_products or []:
@@ -168,21 +175,27 @@ def build_six_stage_flywheel(
         if item.get("asin"):
             verified_winter_count += 1
         else:
+            item_id = str(item.get("id") or "")
             name_str = str(item.get("name") or "")
             spike_hint = (
                 f"+{bosch_spike_pct}% rising demand"
                 if bosch_spike_pct and "bosch dry 4000" in name_str.lower()
                 else "core_de_winter_moisture_or_heating_intent"
             )
-            uncaptured_winter_models.append(
-                {
-                    "id": item.get("id"),
-                    "name": name_str,
-                    "query": item.get("query"),
-                    "link_status": item.get("linkStatus"),
-                    "demand_signal": spike_hint,
-                }
-            )
+            sync_rec = sync_by_id.get(item_id) or {}
+            sync_ev = sync_rec.get("evidence") if isinstance(sync_rec.get("evidence"), dict) else {}
+            model_row: dict[str, Any] = {
+                "id": item.get("id"),
+                "name": name_str,
+                "query": item.get("query"),
+                "link_status": item.get("linkStatus"),
+                "demand_signal": spike_hint,
+            }
+            if sync_ev.get("candidate"):
+                model_row["serp_candidate_asin_unverified"] = sync_ev.get("candidate")
+            if sync_rec.get("outcome"):
+                model_row["last_sync_gate_outcome"] = sync_rec.get("outcome")
+            uncaptured_winter_models.append(model_row)
 
     de_probe_signals: list[dict[str, Any]] = []
     for seed, obj in (probes_de.get("seeds") or {}).items():
@@ -210,14 +223,25 @@ def build_six_stage_flywheel(
             "today_utc": today_utc.isoformat(),
             "days_remaining": days_to_en301549,
             "urgency_index": bfsg_urgency,
-            "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung",
+            "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
+            "verified_external_references": [
+                "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en",
+                "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+                "https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa",
+                "https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node",
+            ],
         },
         "baipiaoji_founder_pool": {
             "total_real_submissions": total_real_submissions,
             "s_tier_same_domain_unsent_ready": s_tier_unsent_ready,
+            "remaining_s_tier_outreach": outreach.get("remainingSTier"),
             "active_campaign": outreach.get("campaign") or "pilot_990_v2_fasttrack",
+            "outreach_mode": outreach.get("mode") or "unknown",
+            "sent_today_utc": int(outreach.get("sentTodayUtc") or 0),
+            "already_sent_total_all_campaigns": int(outreach.get("alreadySentTotal") or 0),
             "v2_campaign_sent": int(outreach.get("campaignSent") or 0),
             "circuit_breaker_limit": 30,
+            "cmo_snapshot_generated_at": cmo.get("generatedAt"),
             "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown",
         },
         "de_winter_bleeding_neck_models": {
@@ -300,9 +324,14 @@ def build_six_stage_flywheel(
                 "id": "CEO_CASH_3_DE_ENWG20A_TARIFF_CPA_URL",
                 "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
                 "est_minutes": 5,
-                "locked_cash_value": "€20–€70 CPA per German household electricity switch (EnWG § 20a 24h switching)",
+                "locked_cash_value": "€20–€55+ CPA per German household electricity switch (EnWG § 20a 24h switching; Verivox pays out monthly from €1 balance)",
                 "blocker_detail": "sites/getecoback/data/energy-partner.json partnerUrl is empty",
-                "action": "Paste approved Verivox / Tarifcheck / CHECK24 electricity affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`.",
+                "action": "Register free in 2 min at https://www.verivox.de/partnerprogramm/ (or Tarifcheck / CHECK24) and paste electricity click-out affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`.",
+                "verified_sources": [
+                    "https://www.verivox.de/partnerprogramm/",
+                    "https://www.100partnerprogramme.de/p/verivox-de-4739/",
+                    "https://www.maxstrom.de/stromvergleich/",
+                ],
             }
         )
 
@@ -331,9 +360,38 @@ def build_six_stage_flywheel(
         },
     }
 
+    s2_killed_pseudo_demands = [
+        {
+            "id": "KILL_STANDALONE_LLMSTXT_TOOL",
+            "reason": "Easily replaced by Claude Code / Codex / Cursor; zero defensibility when pitched without live WCAG 2.2 AA / BFSG § 14 compliance workflow.",
+        },
+        {
+            "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
+            "reason": "SiteReady externalScansOk=1 (< 50 sample lock), v2 outreach sent=0/30, and active CODE_FREEZE_DISTRIBUTION_ONLY forbids frontend edits.",
+        },
+        {
+            "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
+            "reason": "probes-rising (mattress fiberglass +118200%, counterfeit makeup, leg compression boots) & probes-de-rising (matratze mit fiberglas) have $0 cash gate and violate 30-day Zero-Expansion Iron Law.",
+        },
+        {
+            "id": "KILL_VANITY_MCP_HANDSHAKE_AND_ZERO_PROMO_SIGNAL",
+            "reason": "Strip 90%+ MCP registry crawler initialize+tools/list foam and $0 promo unlock (zeroDollarTestOrPromoOrders=1) from commercial metrics; freeze thedollscout features strictly at 3-order keepalive.",
+        },
+        {
+            "id": "KILL_PRE_FIX_D1_PANIC_REFACTOR",
+            "reason": f"Committed fleet-d1-budget.json ({d1_budget.get('generated') or 'unknown'}) predates ea59ee5 ({LATEST_D1_CACHE_MITIGATION_UTC}); refuse redundant cache churn until post-rollover reading.",
+        },
+    ]
+
     s2 = {
         "has_critical_human_cash_blocker": len(ceo_blockers) > 0,
         "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER" if ceo_blockers else "NONE",
+        "snapshot_freshness_disclosures": {
+            "cmo_monitor_generated_at": cmo.get("generatedAt"),
+            "d1_budget_generated_at": d1_budget.get("generated"),
+            "live_verify_generated_at": live_verify.get("generatedAt"),
+            "sr_benchmark_generated_at": sr_benchmark.get("generatedAt"),
+        },
         "cash_register_forensics": {
             "creem_verified_net_usd": verified_net_usd,
             "creem_verified_paid_orders": verified_paid_orders,
@@ -353,6 +411,7 @@ def build_six_stage_flywheel(
         },
         "ceo_human_cash_unlocks": ceo_blockers,
         "pre_build_cash_gate_status": pre_build_cash_gate,
+        "s2_killed_pseudo_demands": s2_killed_pseudo_demands,
     }
 
     # ------------------------------------------------------------------
@@ -380,7 +439,7 @@ def build_six_stage_flywheel(
             "bpj_post_submit_views_7d": post_submit_views,
             "bpj_to_siteready_clicks_7d": sr_clicks_from_bpj,
             "bottleneck_verdict": "Manual URL typing kills top-of-funnel scans (scans=1 vs checkout_starts=2); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
-            "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=founder_audit",
+            "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack",
         },
         "mcp_foam_stripping": {
             "external_total_calls_7d": mcp_ext_total,
@@ -404,6 +463,7 @@ def build_six_stage_flywheel(
                     "https://getecoback.com/guide/luftentfeuchter-keller.html",
                     "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
                     "https://getecoback.com/guide/midea-portasplit-ausverkauft-alternativen.html",
+                    "https://getecoback.com/guide/schimmel-am-fenster.html",
                     "https://getecoback.com/guide/stromkosten-rechner.html",
                     "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
                 ],
@@ -415,7 +475,10 @@ def build_six_stage_flywheel(
                 "http_404_400_cleanup_note": "Dead ASIN 404/400 links reduced by >91%/-97%; physical domain isolation from getecoback enforced.",
                 "indexnow_priority_urls": [
                     "https://thedollscout.com/",
-                    "https://thedollscout.com/guides/",
+                    "https://thedollscout.com/shop.html",
+                    "https://thedollscout.com/brands/labubu.html",
+                    "https://thedollscout.com/brands/sonny-angel.html",
+                    "https://thedollscout.com/fake-check.html",
                 ],
             },
             "siteready_b2b": {
@@ -515,6 +578,28 @@ def build_six_stage_flywheel(
                 }
             )
 
+    due_soon_bets: list[dict[str, Any]] = []
+    for b in ((bets_doc or {}).get("bets") or []):
+        if not isinstance(b, dict) or b.get("status") != "open":
+            continue
+        due_str = str(b.get("due") or "")
+        try:
+            due_d = dt.date.fromisoformat(due_str)
+        except ValueError:
+            continue
+        days_left = (due_d - today_utc).days
+        if days_left <= 3:
+            due_soon_bets.append(
+                {
+                    "id": b.get("id"),
+                    "site": b.get("site"),
+                    "due": due_str,
+                    "days_remaining": days_left,
+                    "metric": b.get("metric"),
+                    "threshold": b.get("threshold"),
+                }
+            )
+
     closing_surgery_exemption: dict[str, Any] | None = None
     if ext_checkout_errors > 0 or fatal_payment_rail_down:
         closing_surgery_exemption = {
@@ -532,6 +617,7 @@ def build_six_stage_flywheel(
         "ui_code_mutation_blocked": is_ui_frozen,
         "approved_zero_ui_fulfillment_actions": approved_s4_actions,
         "blocked_from_s4_engineering": blocked_s4_actions,
+        "due_soon_bets_within_3d": due_soon_bets,
         "closing_surgery_exemption_request": closing_surgery_exemption,
     }
 
@@ -576,7 +662,7 @@ def build_six_stage_flywheel(
                 for e in top_offenders
             ],
             "cite_worthy_headline": (
-                f"{days_to_en301549} days before the EU cites EN 301 549 v4.1.1 (2026-12-16): "
+                f"{days_to_en301549} days before expected EU OJ citation of EN 301 549 v4.1.1 (2026-12-16): "
                 f"{bm_fail_pct}% ({len(bm_with_errors)}/{bm_total}) of flagship web framework & standards homepages "
                 "fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset)."
             ),
@@ -609,7 +695,7 @@ def build_six_stage_flywheel(
             "tier": "DOUBLE_DOWN",
             "external_visits_28d": _ext_organic("getecoback"),
             "d1_rows_read_yesterday": int((d1_by_db.get("ecoback-events") or {}).get("rows_read") or 0),
-            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€70 tariff CPA upside.",
+            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside.",
         },
         {
             "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
@@ -623,7 +709,7 @@ def build_six_stage_flywheel(
             "tier": "MAINTENANCE_ONLY",
             "external_visits_28d": _ext_organic("thedollscout"),
             "d1_rows_read_yesterday": int((d1_by_db.get("dollscout-events") or {}).get("rows_read") or 0),
-            "rationale": f"82.8% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; zero feature engineering allowed—IndexNow + D1 cache watch only.",
+            "rationale": f"82.8% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache deployed (ea59ee5); zero feature engineering allowed—IndexNow + D1 cache watch only.",
         },
         {
             "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
@@ -641,7 +727,11 @@ def build_six_stage_flywheel(
             "snapshot_predates_latest_cache_fix": d1_predates_cache_fix,
             "yesterday_pct_of_free_limit": d1_yesterday_pct,
             "today_pace_pct_at_snapshot": d1_today_pace_pct,
-            "anti_thrash_rule": "Do NOT panic-refactor cached endpoints using a snapshot generated before 2026-12-09T08:59:20Z; verify post-09:00Z UTC rollover reading first.",
+            "anti_thrash_rule": (
+                f"Do NOT panic-refactor cached endpoints using a snapshot generated before {LATEST_D1_CACHE_MITIGATION_UTC} "
+                "(ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after "
+                f"{LATEST_D1_CACHE_MITIGATION_UTC} first."
+            ),
         },
         "portfolio_capital_allocation": allocations,
         "feedback_into_next_s1": "Concentrate 80% of distribution energy on DE winter high-intent models + DACH BFSG § 14 countdown; starve zero-cash UI tinkering.",
@@ -683,12 +773,38 @@ def build_v23_playbook(
         "execution_lane": s4["allowed_manufacturing_scope"],
         "ui_code_mutation_blocked": s4["ui_code_mutation_blocked"],
         "closing_surgery_exemption_request": s4["closing_surgery_exemption_request"],
+        "s2_killed_pseudo_demands": s2["s2_killed_pseudo_demands"],
+        "external_trend_sources": {
+            "eu_en301549_v4_1_1_official_update": s1["eu_regulatory_catalyst"]["verified_external_references"],
+            "de_electricity_tariff_cpa": [
+                "https://www.verivox.de/partnerprogramm/",
+                "https://www.100partnerprogramme.de/p/verivox-de-4739/",
+                "https://www.maxstrom.de/stromvergleich/",
+                "https://checkalle.de/stromvergleich/",
+            ],
+        },
+        "tomorrow_0700_cro_single_highest_odds_shot": {
+            "priority": "P1_ZERO_UI_DE_WINTER_ASIN_AND_HIGH_DP_INDEXNOW",
+            "precondition": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
+            "action": "Run 5-gate sync_asins.py (--browser --refresh --apply) for the 8 null-ASIN DE winter models (preserving honest /s?k= fallback on Amazon 503) + push DE/US/SiteReady high-intent pages to IndexNow + inspect UTC rollover for pilot_990_v2_fasttrack.",
+            "due_soon_bets_within_3d": s4["due_soon_bets_within_3d"],
+            "ui_edits_allowed": False,
+        },
         "ammo_1_ceo_15min_cash_unlocks": s2["ceo_human_cash_unlocks"],
         "ammo_2_cro_zero_ui_data_and_watercourses": {
             "step_0_d1_freshness_gate": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
             "step_1_de_winter_asin_refresh": {
-                "command": "python3 sites/getecoback/tools/sync_asins.py --refresh --apply",
+                "command": "python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply",
                 "target_uncaptured_models": [m["name"] for m in null_models],
+                "serp_candidates_blocked_at_gate2_503": [
+                    {
+                        "name": m["name"],
+                        "candidate_asin": m.get("serp_candidate_asin_unverified"),
+                        "outcome": m.get("last_sync_gate_outcome"),
+                    }
+                    for m in null_models
+                    if m.get("serp_candidate_asin_unverified")
+                ],
                 "guardrails": [
                     "Must pass all 5 verification gates in sync_asins.py; keep null / honest /s?k= search fallback if Amazon returns 503.",
                     "Strictly enforce sites/getecoback/tools/storage_veto.txt (0 energy storage / portable power / Balkonkraftwerk).",
@@ -700,16 +816,16 @@ def build_v23_playbook(
         "ammo_3_high_trust_templates_zero_pii": {
             "s_tier_founder_working_backwards_email": {
                 "placeholders_only_zero_pii": True,
-                "subject_template": "[BaiPiaoJi] {{tool_name}} listing live + {{issue_count}} automated WCAG/BFSG preflight findings on {{founder_domain}}",
+                "subject_template": "[BaiPiaoJi Fast-Track] {{tool_name}} ({{founder_domain}}): 7d/48h review upgrade + {{issue_count}} preflight finding(s)",
                 "body_template": (
                     "Hi {{tool_name}} team,\n\n"
-                    "1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our 1.5s stateless preflight spotted "
-                    "{{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (ahead of the 2026-12-16 EU EN 301 549 v4.1.1 / German BFSG § 14 citation).\n\n"
+                    "1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our lightweight stateless preflight spotted "
+                    "{{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (ahead of the expected 2026-12-16 EU OJ citation of EN 301 549 v4.1.1 / German BFSG § 14).\n\n"
                     "2) Zero-typing live preview (prefilled for your domain):\n"
-                    "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30\n\n"
+                    "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack\n\n"
                     "3) Pick your BaiPiaoJi review track (optional — free queue stays open):\n"
-                    "- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}\n"
-                    "- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?url=https%3A%2F%2F{{founder_domain}}\n"
+                    "- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#vendorBadgeTrack\n"
+                    "- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?source=email_s30&fasttrack=1&domain={{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#adForm\n"
                 ),
             },
             "bloomberg_empirical_community_post": {
@@ -725,11 +841,12 @@ def build_v23_playbook(
 
 
 def selftest() -> int:
-    fixture_today = dt.date(2026, 12, 9)
+    fixture_today = dt.date(2026, 12, 10)
     fly = build_six_stage_flywheel(
         today_utc=fixture_today,
-        now_iso="2026-12-09T15:55:00Z",
+        now_iso="2026-12-10T13:00:00Z",
         cmo={
+            "generatedAt": "2026-12-09T20:45:24Z",
             "creem": {
                 "summary": {
                     "verifiedNetUsd": 0,
@@ -738,8 +855,8 @@ def selftest() -> int:
                 }
             },
             "d1": {
-                "submissions": {"totalReal": 683, "sTierUnsentReady": 191},
-                "submitFunnel7d": {"submitPostViews": 90, "siteReadyClicks": 0, "badgeVerifiedCount": 0},
+                "submissions": {"totalReal": 691, "sTierUnsentReady": 191},
+                "submitFunnel7d": {"submitPostViews": 155, "siteReadyClicks": 0, "badgeVerifiedCount": 0},
                 "checkoutIntentAndOrders": {
                     "bpjCardDraftsCreated": 0,
                     "bpjCardPaidOrders": 0,
@@ -760,7 +877,7 @@ def selftest() -> int:
                     "externalUnlocksOk": 1,
                 },
             },
-            "outreach": {"campaign": "pilot_990_v2_fasttrack", "campaignSent": 0},
+            "outreach": {"campaign": "pilot_990_v2_fasttrack", "campaignSent": 0, "sentTodayUtc": 15, "alreadySentTotal": 75, "remainingSTier": 187, "mode": "daily_cap_15_reached"},
             "railHealth": {"rails": {"bpjDualRail990": True, "bpjWeb3WatchHealthy": True, "siteReadyPricingMd": True}},
         },
         owner_money={
@@ -778,9 +895,9 @@ def selftest() -> int:
         demand_digest_md="- **deumidificatore** -> bosch dry 4000 (19250)",
         ic_directive={"directive_id": "ic-test", "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY"},
         d1_budget={
-            "generated": "2026-12-09T04:17:54Z",
+            "generated": "2026-12-09T22:58:28Z",
             "yesterday": {"pct_of_limit": 71.0, "by_db": {"ecoback-events": {"rows_read": 386041}}},
-            "today": {"pct_of_limit_at_pace": 124.4},
+            "today": {"pct_of_limit_at_pace": 74.0},
         },
         traffic_sources={"sites": [{"site": "getecoback", "by_source": {"search": 254}}]},
         live_verify={
@@ -790,7 +907,7 @@ def selftest() -> int:
             }
         },
         sr_benchmark={
-            "generatedAt": "2026-12-09T12:53:21Z",
+            "generatedAt": "2026-12-10T04:15:44Z",
             "entries": [
                 {"domain": "nodejs.org", "errors": 7, "warnings": 0, "hasNativeLlmsTxt": True},
                 {"domain": "astro.build", "errors": 0, "warnings": 0, "hasNativeLlmsTxt": False},
@@ -798,6 +915,8 @@ def selftest() -> int:
         },
         veto_banned=["ecoflow", "balkonkraftwerk", "speicher"],
         veto_exceptions=["nachtspeicher"],
+        asin_sync_report={"records": [{"id": "bosch-d4000-eu", "outcome": "B0HNBRS2LM:gate2_failed", "evidence": {"candidate": "B0HNBRS2LM"}}]},
+        bets_doc={"bets": [{"id": "eco-schimmel-fenster-1213", "site": "getecoback", "due": "2026-12-13", "status": "open", "metric": "pv", "threshold": ">=40"}]},
     )
 
     # 1. Exact 6-stage order & S2/S4 freeze gate blocking
@@ -806,30 +925,35 @@ def selftest() -> int:
     assert s4["allowed_manufacturing_scope"] == "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY", s4
     assert s4["ui_code_mutation_blocked"] is True
     assert s4["closing_surgery_exemption_request"] is None
+    assert len(s4["due_soon_bets_within_3d"]) == 1
     blocked_ids = {b["id"] for b in s4["blocked_from_s4_engineering"]}
     assert "INIT_SPECULATIVE_LANDING_UI_REWRITE" in blocked_ids
     assert "INIT_NEW_SUBSITE_FROM_RISING_PROBES" in blocked_ids
 
-    # 2. $0 promo order & MCP empty handshake stripping + storage veto filter
+    # 2. $0 promo order & MCP empty handshake stripping + storage veto filter + D1 pre-ea59ee5 check
     s2_cash = fly["S2_offer_and_cash_gate"]["cash_register_forensics"]
     assert s2_cash["creem_verified_net_usd"] == 0.0
     assert s2_cash["zero_dollar_promo_or_test_orders_stripped"] == 1
     assert s2_cash["siteready_unpaid_real_checkout_dropoff_gap"] == 1
+    assert len(fly["S2_offer_and_cash_gate"]["s2_killed_pseudo_demands"]) >= 4
     s3_mcp = fly["S3_distribution_wedge"]["mcp_foam_stripping"]
     assert s3_mcp["crawler_foam_share_pct"] == 90.0
     assert s3_mcp["actual_business_signal_pct"] == 2.0
-    uncaptured_names = [m["name"] for m in fly["S1_bleeding_neck_demand"]["de_winter_bleeding_neck_models"]["uncaptured_high_intent_models"]]
-    assert uncaptured_names == ["Bosch Dry 4000"], uncaptured_names
+    assert "https://thedollscout.com/guides/" not in fly["S3_distribution_wedge"]["affiliate_direct_dp_watercourses"]["thedollscout_us"]["indexnow_priority_urls"]
+    uncaptured = fly["S1_bleeding_neck_demand"]["de_winter_bleeding_neck_models"]["uncaptured_high_intent_models"]
+    assert [m["name"] for m in uncaptured] == ["Bosch Dry 4000"], uncaptured
+    assert uncaptured[0]["serp_candidate_asin_unverified"] == "B0HNBRS2LM"
+    assert fly["S6_unit_economics_allocation"]["d1_quota_freshness_audit"]["snapshot_predates_latest_cache_fix"] is True
 
     # 3. 2026-12-16 countdown & 3 CRITICAL_HUMAN_CASH_BLOCKER detections
-    assert fly["S1_bleeding_neck_demand"]["eu_regulatory_catalyst"]["days_remaining"] == 7
+    assert fly["S1_bleeding_neck_demand"]["eu_regulatory_catalyst"]["days_remaining"] == 6
     assert fly["S2_offer_and_cash_gate"]["top_alert"] == "CRITICAL_HUMAN_CASH_BLOCKER"
     assert len(fly["S2_offer_and_cash_gate"]["ceo_human_cash_unlocks"]) == 3
 
     # 4. Verify closing_surgery_exemption_request triggers ONLY when checkout hard errors occur
     fly_err = build_six_stage_flywheel(
         today_utc=fixture_today,
-        now_iso="2026-12-09T15:55:00Z",
+        now_iso="2026-12-10T13:00:00Z",
         cmo={"d1": {"siteReadyWeb7d": {"externalCheckoutErrors": 2}}},
         owner_money={},
         energy_cfg={"partnerUrl": "https://www.verivox.de/strom/"},
@@ -847,9 +971,10 @@ def selftest() -> int:
     )
     assert fly_err["S4_lean_fulfillment_gate"]["closing_surgery_exemption_request"] is not None
 
-    pb = build_v23_playbook(now_iso="2026-12-09T15:55:00Z", today_utc=fixture_today, flywheel=fly)
+    pb = build_v23_playbook(now_iso="2026-12-10T13:00:00Z", today_utc=fixture_today, flywheel=fly)
     assert pb["schema_version"] == 23
     assert pb["execution_lane"] == "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY"
+    assert pb["tomorrow_0700_cro_single_highest_odds_shot"]["ui_edits_allowed"] is False
 
     print("ok: opc_founder_scout selftest passed")
     return 0
@@ -892,6 +1017,8 @@ def main(argv: list[str]) -> int:
         sr_benchmark=_read_json(sr_bench_path),
         veto_banned=veto_banned,
         veto_exceptions=veto_exceptions,
+        asin_sync_report=_read_json(os.path.join(ROOT, "sites", "getecoback", "data", "asin-sync-report.json")),
+        bets_doc=_read_json(os.path.join(ROOT, "data", "fleet-bets.json")),
     )
 
     playbook = build_v23_playbook(now_iso=now_iso, today_utc=today_utc, flywheel=flywheel)

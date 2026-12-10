@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-09T23:07:16Z",
+ "last_reconciled_at": "2026-12-10T13:06:57Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -204,6 +204,26 @@
    "g4_d1_yesterday_pct": 71.0,
    "g4_d1_today_pace_pct": 74.0,
    "g4_gates_ok": true
+  },
+  {
+   "date": "2026-12-10",
+   "at": "2026-12-10T13:06:57Z",
+   "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+   "g1_net_usd": 0.0,
+   "g1_checkout_starts_7d": 2,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 82.8,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 24,
+   "g3_de_dp_pct": 69.7,
+   "g4_verify_pass": 80,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 71.0,
+   "g4_d1_today_pace_pct": 74.0,
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
@@ -217,8 +237,8 @@
  },
  "active_rainmaker_playbook": {
   "schema_version": 23,
-  "playbook_id": "rainmaker-v23-2026-12-09",
-  "generated_at": "2026-12-09T16:03:39Z",
+  "playbook_id": "rainmaker-v23-2026-12-10",
+  "generated_at": "2026-12-10T13:06:10Z",
   "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
   "ui_code_mutation_blocked": true,
   "closing_surgery_exemption_request": null,
