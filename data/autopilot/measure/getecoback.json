@@ -2,44 +2,44 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 3,
-    "p7": 5
+    "n7": 2,
+    "p7": 6
    },
    "btu_calc": {
     "n7": 0,
-    "p7": 4
+    "p7": 2
    },
    "buyer_result": {
     "n7": 0,
-    "p7": 3
+    "p7": 2
    },
    "buyer_view": {
     "n7": 1,
-    "p7": 4
+    "p7": 3
    },
    "cold_now": {
-    "n7": 37,
-    "p7": 101
+    "n7": 26,
+    "p7": 69
    },
    "feuchte_now": {
-    "n7": 15,
-    "p7": 60
+    "n7": 18,
+    "p7": 12
    },
    "laundry_view": {
     "n7": 1,
     "p7": 0
    },
    "page_view": {
-    "n7": 138,
-    "p7": 344
+    "n7": 126,
+    "p7": 169
    },
    "popup_close": {
-    "n7": 5,
-    "p7": 9
+    "n7": 4,
+    "p7": 6
    },
    "popup_view": {
-    "n7": 13,
-    "p7": 12
+    "n7": 12,
+    "p7": 10
    },
    "seal_fit": {
     "n7": 1,
@@ -47,19 +47,19 @@
    },
    "strom_now": {
     "n7": 1,
-    "p7": 28
+    "p7": 10
    }
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-09",
+ "fetched": "2026-12-10",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 17,
-   "p7": 14
+   "n7": 14,
+   "p7": 15
   },
   "/en/guide/portable-ac-not-cooling.html": {
    "n7": 3,
@@ -67,7 +67,11 @@
   },
   "/geraete-austausch-rechner.html": {
    "n7": 3,
-   "p7": 6
+   "p7": 0
+  },
+  "/go.html": {
+   "n7": 4,
+   "p7": 0
   },
   "/guide/akku-heizluefter.html": {
    "n7": 4,
@@ -77,25 +81,21 @@
    "n7": 3,
    "p7": 0
   },
-  "/guide/duschen-kosten-rechner.html": {
-   "n7": 2,
-   "p7": 6
-  },
-  "/guide/fenster-beschlagen-aussen.html": {
-   "n7": 2,
-   "p7": 11
-  },
-  "/guide/fensterabdichtung-klimaanlage.html": {
+  "/guide/heizluefter-stromsparend.html": {
    "n7": 2,
    "p7": 0
   },
-  "/guide/heizluefter-schaltet-sich-aus.html": {
+  "/guide/heizluefter-stromverbrauch.html": {
+   "n7": 2,
+   "p7": 1
+  },
+  "/guide/heizung-20-qm.html": {
    "n7": 2,
    "p7": 0
   },
   "/guide/klimaanlage-wann-kaufen.html": {
-   "n7": 10,
-   "p7": 32
+   "n7": 2,
+   "p7": 26
   },
   "/guide/lidl-tronic-klimaanlage-test.html": {
    "n7": 2,
@@ -111,31 +111,35 @@
   },
   "/guide/luftentfeuchter-ratgeber.html": {
    "n7": 2,
-   "p7": 17
+   "p7": 9
   },
   "/guide/luftentfeuchter-stinkt.html": {
-   "n7": 2,
+   "n7": 3,
    "p7": 0
+  },
+  "/guide/richtig-lueften-im-winter.html": {
+   "n7": 3,
+   "p7": 1
   },
   "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
    "n7": 3,
-   "p7": 32
+   "p7": 2
   },
   "/guide/waesche-trocknen-wohnung.html": {
    "n7": 3,
-   "p7": 6
+   "p7": 0
   },
   "/guide/was-bedeutet-btu.html": {
    "n7": 2,
-   "p7": 6
+   "p7": 5
   },
   "/kategorie/energie-sparen.html": {
-   "n7": 3,
-   "p7": 0
+   "n7": 2,
+   "p7": 2
   },
   "/kategorie/heizen.html": {
-   "n7": 4,
-   "p7": 1
+   "n7": 3,
+   "p7": 2
   },
   "/kategorie/klimaanlagen.html": {
    "n7": 4,
@@ -143,19 +147,15 @@
   },
   "/kategorie/luftqualitaet.html": {
    "n7": 3,
-   "p7": 0
+   "p7": 1
   },
   "/mcp.html": {
    "n7": 6,
-   "p7": 9
-  },
-  "/tools.html": {
-   "n7": 2,
-   "p7": 0
+   "p7": 3
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
-   "n7": 4,
-   "p7": 21
+   "n7": 2,
+   "p7": 16
   }
  },
  "site": "getecoback",

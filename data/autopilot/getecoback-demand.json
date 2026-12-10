@@ -77,8 +77,18 @@
    "q": "emma original flip matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-01",
-   "v": 350
+   "stand": "2026-12-09",
+   "v": 400
+  },
+  {
+   "kind": "value",
+   "match": 0.0,
+   "page": null,
+   "q": "beco matratzen",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-09",
+   "v": 150
   },
   {
    "kind": "value",
@@ -87,28 +97,8 @@
    "q": "emma flip matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-01",
-   "v": 140
-  },
-  {
-   "kind": "value",
-   "match": 0.475,
-   "page": "guide/delonghi-pac-n90-test.html",
-   "q": "bett 120x200 mit matratze und lattenrost",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-01",
-   "v": 110
-  },
-  {
-   "kind": "value",
-   "match": 0.333,
-   "page": "guide/air-zuma-erfahrungen.html",
-   "q": "emma matratze erfahrungen",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-01",
-   "v": 60
+   "stand": "2026-12-09",
+   "v": 120
   },
   {
    "kind": "value",
@@ -117,28 +107,58 @@
    "q": "betten 180x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-01",
+   "stand": "2026-12-09",
+   "v": 90
+  },
+  {
+   "kind": "value",
+   "match": 0.475,
+   "page": "guide/delonghi-pac-n90-test.html",
+   "q": "bett 120x200 mit matratze und lattenrost",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-09",
+   "v": 80
+  },
+  {
+   "kind": "value",
+   "match": 0.333,
+   "page": "index.html",
+   "q": "boxspringbett 140x200 mit matratze und topper",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-09",
+   "v": 80
+  },
+  {
+   "kind": "value",
+   "match": 0.333,
+   "page": "guide/air-zuma-erfahrungen.html",
+   "q": "emma matratze erfahrungen",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-09",
    "v": 60
   }
  ],
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "geo": "DE",
- "heat_source": "measured 2026-12-09 (25 pages); no notes",
+ "heat_source": "measured 2026-12-10 (25 pages); no notes",
  "hot_pages": [
   {
-   "n7": 17,
-   "p7": 14,
+   "n7": 14,
+   "p7": 15,
    "page": "/"
   },
   {
-   "n7": 10,
-   "p7": 32,
-   "page": "/guide/klimaanlage-wann-kaufen.html"
+   "n7": 6,
+   "p7": 3,
+   "page": "/mcp.html"
   },
   {
-   "n7": 6,
-   "p7": 9,
-   "page": "/mcp.html"
+   "n7": 4,
+   "p7": 0,
+   "page": "/go.html"
   },
   {
    "n7": 4,
@@ -148,17 +168,7 @@
   {
    "n7": 4,
    "p7": 1,
-   "page": "/kategorie/heizen.html"
-  },
-  {
-   "n7": 4,
-   "p7": 1,
    "page": "/kategorie/klimaanlagen.html"
-  },
-  {
-   "n7": 4,
-   "p7": 21,
-   "page": "/waeschetrockner-oder-luftentfeuchter.html"
   },
   {
    "n7": 3,
@@ -167,7 +177,7 @@
   },
   {
    "n7": 3,
-   "p7": 6,
+   "p7": 0,
    "page": "/geraete-austausch-rechner.html"
   },
   {
@@ -177,28 +187,38 @@
   },
   {
    "n7": 3,
-   "p7": 32,
+   "p7": 0,
+   "page": "/guide/luftentfeuchter-stinkt.html"
+  },
+  {
+   "n7": 3,
+   "p7": 1,
+   "page": "/guide/richtig-lueften-im-winter.html"
+  },
+  {
+   "n7": 3,
+   "p7": 2,
    "page": "/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
   },
   {
    "n7": 3,
-   "p7": 6,
+   "p7": 0,
    "page": "/guide/waesche-trocknen-wohnung.html"
   },
   {
    "n7": 3,
-   "p7": 0,
-   "page": "/kategorie/energie-sparen.html"
+   "p7": 2,
+   "page": "/kategorie/heizen.html"
   },
   {
    "n7": 3,
-   "p7": 0,
+   "p7": 1,
    "page": "/kategorie/luftqualitaet.html"
   },
   {
    "n7": 2,
-   "p7": 6,
-   "page": "/guide/duschen-kosten-rechner.html"
+   "p7": 0,
+   "page": "/guide/heizluefter-stromsparend.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
@@ -209,8 +229,7 @@
   "rezept kartoffelsuppe einfach",
   "isopropanol dm",
   "beco maxima plus",
-  "lattenrost 120x200",
-  "jysk online"
+  "lattenrost 120x200"
  ],
  "site": "getecoback",
  "source_notes": [],
