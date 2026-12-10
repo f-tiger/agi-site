@@ -418,7 +418,7 @@ export async function syncVerifiedDppFeed(options = {}) {
       method: "GET",
       headers: {
         Accept: "application/json",
-        "User-Agent": "EcoBack-DPP-FeedSync/1.0 (+https://getecoback.com)",
+        "User-Agent": "FleetAnalyticsProbe/1.0 (EcoBack-DPP-FeedSync/1.0; +https://getecoback.com)",
       },
       signal: controller.signal,
     });
