@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-10T13:06:57Z",
+ "last_reconciled_at": "2026-12-10T14:06:32Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -207,7 +207,7 @@
   },
   {
    "date": "2026-12-10",
-   "at": "2026-12-10T13:06:57Z",
+   "at": "2026-12-10T14:06:32Z",
    "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 2,
@@ -227,12 +227,12 @@
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-09-2200-v12",
-  "issued_at": "2026-12-09T14:06:00Z",
+  "directive_id": "ic-2026-12-10-2200-v23",
+  "issued_at": "2026-12-10T14:06:00Z",
   "cro_last_commit_grade": "B",
   "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
   "revert_commits": [],
-  "mandatory_next_focus": "【72h 代码路灯冻结 + 样本锁生效（含时区与事实纠偏）】明早 07:00/07:30 CST（= 23:00/23:30 UTC，尚未跨至 12-10 UTC 零点）唤醒时，严禁修改双仓任何前端 UI/文案/定价代码！唯一合法单刀流程：1) 先核查 data/fleet-d1-budget.json 的 generated 时间戳：若为 04:17Z 旧快照（早于 09b605a 上线），严禁盲目重改；仅当更新后快照（generated > 2026-12-09T09:00Z）日读占比仍 > 55% 且 dollscout-events 居高不下时，才可特批 P0 把 sites/thedollscout/lib/aggregate-cache.js 默认 TTL 由 300s 提至 1800s 并缓存 paid-laundry-operating.js（纠偏前版误判：pulse.js 早已接入 cachedAggregate，真正消耗源是 300s 短缓存 + x-probe 绕过缓存）；2) 若无新 D1 红灯，唯一单刀锁定「纯数据分发与 ASIN 自愈」：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 抢修 winter-products-de.json 剩余 8 个因 Amazon 503 卡在 Gate 2 的冬季高潜型号（尤以 +19250% 飙升的 Bosch Dry 4000 [B0HNBRS2LM]、Trotec TTK 52/66/127 E、MeacoDry Arete One 20L [B0HTPHTF4V] 为优先，若仍遇 503 严禁硬写伪 ASIN，维持诚实 /s?k= 兜底），并将 DE（69.7% /dp/）/ US（82.8% /dp/）/ SiteReady /benchmarks 核心页批量推送 IndexNow 催熟外部收录；3) 核验 00:15Z UTC 零点后 cmo-revenue-monitor 跨日重置并自动发出 pilot_990_v2_fasttrack 首批 <=15 封创始人邮件，如实对账落盘。",
+  "mandatory_next_focus": "【72h 路灯冻结 + 样本锁硬控 · 明日 07:00 CST（= 2026-12-10 23:00 UTC）唯一合规单刀】严禁修改双仓（agi-site 四大核心站与 ../siteready-ai，含新上线的 /eu-battery 与 VerifiedDppBadge.tsx）任何前端 HTML/CSS/TSX/文案/定价代码！唯一合法单刀链：Step 0（防冤杀时效门禁）：核对 data/fleet-d1-budget.json 的 generated 时间戳（当前停在 2026-12-09T22:58:28Z，早于 ea59ee5 上线 9 分钟）——若仍 <= 2026-12-09T23:07:35Z，严禁凭旧账单重改 D1 缓存；仅当跨日后新生成快照（generated > 2026-12-09T23:07:35Z）稳态占比仍 > 55% 时，才可特批无 UI 缓存止血（并重点盯防 siteready-ai 625a4db 共用 ecoback-events 带来的读量）。Step 1（零 UI 唯一主刀）：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 抢修 sites/getecoback/data/winter-products-de.json 剩余 8 款缺 ASIN 冬季刚需型号（Bosch Dry 4000、Stadler Form Lukas、MeacoDry Arete One 20L、TP-Link Kasa KE100、Trotec TTK 127/52/66 E、ThermoPro TP50），遇 Amazon 503 严禁硬写伪 ASIN、维持诚实 /s?k= 兜底并严守 storage_veto.txt。Step 2（既有水道 IndexNow + 队列与赌注核验）：将 DE 69.7% /dp/（含 2026-12-13 到期赌注 /guide/schimmel-am-fenster.html）、US 82.8% /dp/（仅限 /、/shop.html、/brands/labubu.html、/brands/sonny-angel.html、/fake-check.html）与 SiteReady（/、/benchmarks、/pricing、/pricing.md、/eu-battery）推送 IndexNow；核查 cmo-revenue-monitor.yml 与 fleet-heartbeat.yml 为何停更（必要时按流程核验 pilot_990_v2_fasttrack <=15/日 预填 ?url= 发信与 14:02Z 新增 2 次 SiteReady 解锁的 Creem 真钱状态）；预检 eco-schimmel-fenster-1213 读数，执行 opc_okr_reconcile.py --write 与全门禁后写入 fleet-master-run.json 推送。",
   "cro_obedience_rule": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only."
  },
  "active_rainmaker_playbook": {
