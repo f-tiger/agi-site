@@ -30,7 +30,8 @@ BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
 HISTORY_PATH = BASE_DIR / "published_history.json"
 BASE_URL = "https://getecoback.com"
-PIPELINE_VERSION = "hybrid-4scene-32s-v2"
+BIO_GO_URL = "https://getecoback.com/go"
+PIPELINE_VERSION = "hybrid-cinema-26s-v3"
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "bpj-website-510603").strip() or "bpj-website-510603"
 
 ECOBACK_SITE_DIRS = [
@@ -54,6 +55,7 @@ TEXT_MODELS = [
     ("global", "gemini-2.5-flash"),
     ("global", "gemini-3.5-flash-lite"),
     ("us-central1", "gemini-2.5-flash"),
+    ("us-central1", "gemini-2.5-flash-lite"),
 ]
 
 VIDEO_MODELS = [
@@ -61,6 +63,7 @@ VIDEO_MODELS = [
     ("global", "veo-3.1-fast-generate-001"),
     ("us-central1", "veo-3.1-generate-001"),
     ("global", "veo-3.1-generate-001"),
+    ("us-central1", "veo-3.0-fast-generate-001"),
 ]
 
 FOREIGN_OR_INTERNAL_DIRS = {
@@ -71,7 +74,7 @@ FOREIGN_OR_INTERNAL_DIRS = {
 }
 
 EXCLUDED_SLUGS = {
-    "index", "404", "impressum", "datenschutz", "privacy", "terms",
+    "index", "go", "404", "impressum", "datenschutz", "privacy", "terms",
     "agb", "kontakt", "about", "ueber-uns", "wie-wir-empfehlen",
     "radar-bestaetigt", "for-agents", "mcp", "creator-kit", "daten",
     "widgets", "members", "fuer-betriebe",
@@ -107,26 +110,26 @@ ANGLES = [
         "index": 0,
         "name": "Euro-Kostencheck & Stromrechnung",
         "instruction": (
-            "Format 0 — Euro-Kostencheck: Open with a surprising real Euro/kWh household cost contrast. "
-            "Walk step-by-step through Watt × reale Laufzeit [h] × Stromtarif [ct/kWh] = Euro-Betrag "
-            "and show why viewers should verify their own room size & tariff in the live calculator."
+            "Format 0 — Euro-Kostencheck: Open with a surprising real Euro/kWh household cost contrast in the first 3 words. "
+            "Walk crisply through Watt × reale Laufzeit [h] × Stromtarif [ct/kWh] = Euro-Betrag "
+            "and direct viewers to verify their own room & tariff via @ecobackde -> getecoback.com/go."
         ),
     },
     {
         "index": 1,
-        "name": "Geräte-Duell A vs. B (Praxis-Entscheidung)",
+        "name": "Praxis-Duell A vs. B (Entscheidung)",
         "instruction": (
-            "Format 1 — Geräte-Duell A vs. B: Pit two concrete household approaches or appliance classes "
-            "head-to-head using real physical numbers from the page (e.g. Kompressor-Luftentfeuchter vs. "
-            "Wärmepumpentrockner, or Infrarotpanel vs. Heizlüfter) and give a clear decision boundary."
+            "Format 1 — Praxis-Duell A vs. B: Pit two concrete household methods or appliance classes "
+            "head-to-head using exact physical numbers from the page (e.g. Kompressor-Luftentfeuchter vs. "
+            "Wärmepumpentrockner, Stoßlüften vs. Kippfenster, Infrarot vs. Heizlüfter) and give a clear winner boundary."
         ),
     },
     {
         "index": 2,
-        "name": "Datenblatt-Irrtum & Labor-Falle",
+        "name": "Mythos vs. Bauphysik (Typischer Mieter-Fehler)",
         "instruction": (
-            "Format 2 — Datenblatt-Irrtum: Expose the gap between optimistic manufacturer lab test conditions "
-            "(e.g. 30 °C / 80 % r.F. or ideal insulation) and real DACH winter apartment/cellar conditions, "
+            "Format 2 — Mythos vs. Bauphysik: Expose 1 costly misconception or optimistic brochure lab condition "
+            "(e.g. 30 °C / 80 % r.F. lab test vs. real 10–18 °C German winter room/cellar), "
             "backed by exact numbers from the dossier."
         ),
     },
@@ -135,47 +138,168 @@ ANGLES = [
         "name": "30-Sekunden-Messprotokoll & Richtwerte",
         "instruction": (
             "Format 3 — 30-Sekunden-Messprotokoll: Deliver crisp, save-worthy German engineering corridors "
-            "(exact % r.F., °C, W/m², dB(A), or L/Tag sizing threshold) plus how to check verified models "
-            "on the page's Schnell-Check."
+            "(exact % r.F., °C, W/m², dB(A), or L/Tag threshold) and show how to check verified models via getecoback.com/go."
         ),
     },
 ]
 
-# 8 Distinct Visual Archetypes so consecutive Shorts NEVER share the same camera shot
-VISUAL_ARCHETYPES = [
-    (
-        "wattmeter_macro",
-        "Close-up macro shot of a digital plug-in electricity power meter (Strommessgerät) plugged into a European Type-F Schuko wall outlet, crisp backlit LCD showing fluctuating Watt numbers, warm indoor lamp bokeh, slow dolly-in, 50mm cinema lens, photorealistic documentary, no human faces, no overlaid graphic text.",
-    ),
-    (
-        "appliance_duel",
-        "Clean split-perspective documentary shot inside a bright European utility laundry room: a compact white compressor dehumidifier beside a modern heat-pump dryer drum with folded cotton towels, soft natural morning sidelight, smooth lateral camera slider pan, 35mm cinema lens, no human faces, no text.",
-    ),
-    (
-        "datasheet_caliper",
-        "Overhead editorial studio shot on an oak desk: a brushed-aluminum appliance rating plate and technical energy efficiency chart under a glass inspection loupe next to a digital pocket calculator, dramatic warm desk lamp rim light, slow crane push-in, photorealistic, no human faces, no readable words.",
-    ),
-    (
-        "hygrometer_condensation",
-        "Macro documentary shot of a sleek digital thermo-hygrometer standing on a stone windowsill next to subtle morning condensation droplets on glass, crisp focus rack from water droplets to the hygrometer sensor housing, cool winter daylight, 85mm macro lens, no human faces, no overlaid text.",
-    ),
-    (
-        "smart_thermostat_dial",
-        "Close-up tracking shot of a modern digital programmable radiator thermostat valve mounted on a European panel radiator in a cozy timber-floored apartment, subtle warm convection light, shallow depth of field, smooth slow orbit, photorealistic commercial documentary, no human faces.",
-    ),
-    (
-        "infrared_panel_room",
-        "Architectural medium-close shot of a minimalist flat white infrared heating panel on a clean plastered European living-room wall beside an indoor plant and armchair, soft golden winter afternoon sunlight streaming across parquet floor, gentle dolly push, 35mm lens, no human faces.",
-    ),
-    (
-        "cellar_drying_rack",
-        "Atmospheric documentary shot of damp winter laundry hanging neatly on a metal drying rack in a cool European basement room while a compact air dehumidifier runs quietly beside it with gentle airflow indicator light, slow tracking camera movement, crisp realistic lighting, no human faces.",
-    ),
-    (
-        "copper_pipe_insulation",
-        "Detailed engineering close-up of insulated domestic heating pipes, brass valve fittings, and an analog pressure/temperature gauge in a tidy modern German household utility room, soft key light, smooth slow vertical tilt, documentary cinematography, no human faces.",
-    ),
-]
+# Topic-Semantic Dual-Camera Blueprints:
+# Every entry is (archetype_id, shot_a_hook_prompt, shot_b_midpoint_50pct_macro_prompt).
+# Guarantees 100% topic-visual match AND ensures YouTube's t=50% auto-thumbnail is a distinct photorealistic macro scene!
+TOPIC_VISUAL_DOMAINS: dict[str, list[tuple[str, str, str]]] = {
+    "ventilation_mold": [
+        (
+            "window_tilt_vs_wide_condensation",
+            "Medium architectural shot inside a bright German apartment on a frosty winter morning: a white triple-glazed tilt-and-turn window opened wide as crisp cold air mist meets warm indoor light, timber parquet floor, slow camera dolly-in, 35mm cinema lens, no human faces, no text.",
+            "Bright natural-light macro shot on a pale limestone German windowsill: glistening morning condensation water droplets on the lower window pane beside a sleek white thermo-hygrometer sensor housing, crisp winter daylight, shallow depth of field, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "exterior_corner_thermal_bridge",
+            "Clean documentary medium shot of a German Altbau bedroom corner with a tall casement window, sheer linen curtain gently moving in fresh winter air, soft morning sunbeams across light plaster wall, smooth slider pan, no human faces, no text.",
+            "Close-up macro architectural shot of an aluminum window frame rubber gasket seal and gleaming chrome locking cam against frosty outdoor garden bokeh, bright crisp daylight, slow focus pull, 50mm macro lens, no human faces, no text.",
+        ),
+        (
+            "bathroom_steam_mirror_vent",
+            "Bright modern European tiled bathroom right after a warm shower: gentle steam clearing as a frosted casement window swings open to crisp morning blue sky, clean natural lighting, smooth gimbal push-in, no human faces, no text.",
+            "Macro documentary shot of fine water condensation beads on glossy white ceramic bathroom tiles next to a brushed-steel ventilation grille, bright crisp daylight reflections, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "cellar_window_masonry_air",
+            "Well-lit European basement hobby room with painted white brick walls and a hopper window letting in bright cool daylight, neat wooden storage shelf, smooth tracking camera motion, 35mm documentary lens, no human faces, no text.",
+            "Detailed close-up of a compact white humidity sensor module resting on a rustic oak bench beside a cool masonry wall in bright directional sidelight, shallow depth of field, 50mm cinema lens, no human faces, no text.",
+        ),
+    ],
+    "radiator_thermostat": [
+        (
+            "thermostat_dial_oak_parquet",
+            "Medium-close documentary shot of a modern white European panel radiator beneath a sunlit living-room window with warm oak parquet flooring and an indoor Monstera plant, golden winter sunlight, smooth slider tracking, 35mm lens, no human faces, no text.",
+            "Crisp sunlit macro close-up of a brushed-metal M30x1.5 radiator valve collar and minimalist white smart thermostat housing mounted on a clean radiator, warm golden sunbeam bokeh, 85mm macro cinema lens, no human faces, no text.",
+        ),
+        (
+            "thermal_curtain_window_sill",
+            "Bright European living room in winter: heavy woven sage-gray thermal fabric curtain hanging cleanly beside a tall double-glazed window with snowy garden light outside, gentle camera push-in, 35mm cinema lens, no human faces, no text.",
+            "Macro textile & architecture shot: thick multi-layer thermal curtain weave illuminated by bright winter window sidelight above a white radiator convection grille, crisp tactile texture, 50mm lens, no human faces, no text.",
+        ),
+        (
+            "altbau_ribbed_radiator_sun",
+            "Architectural medium shot of a classic white cast-iron ribbed radiator in a high-ceilinged German Altbau apartment with herringbone parquet and bright morning window light, smooth lateral pan, 35mm lens, no human faces, no text.",
+            "Macro engineering shot of a gleaming brass radiator bleed valve (Entlüftungsventil) and chrome pipe fitting in crisp natural window sidelight, shallow depth of field, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "livingroom_heating_zone_sofa",
+            "Inviting bright Scandinavian-German apartment living room: wool throw on a light gray sofa near a clean white wall radiator and sunlit window, soft natural winter daylight, gentle dolly push, 35mm lens, no human faces, no text.",
+            "Close-up macro shot of warm rising air shimmer above the top slotted convection fins of a white steel panel radiator bathed in low golden afternoon sun, 85mm lens, no human faces, no text.",
+        ),
+        (
+            "copper_heating_manifold_bright",
+            "Clean well-lit modern German domestic utility room showing neatly insulated silver-gray heating pipes and red/blue shutoff valves against a white tiled wall, smooth vertical camera tilt, 35mm documentary lens, no human faces, no text.",
+            "Crisp macro engineering close-up of brushed brass heating manifold fittings and foam pipe insulation cross-section under bright studio-clean utility lighting, shallow depth of field, 85mm lens, no human faces, no text.",
+        ),
+        (
+            "hallway_door_draft_stopper",
+            "Bright European apartment hallway with a solid white wooden door, oak threshold, and natural daylight streaming across clean floorboards, low-angle smooth slider shot, 35mm cinema lens, no human faces, no text.",
+            "Macro detail shot of a precision silicone bottom door draft seal brushing smoothly against warm oak parquet flooring in crisp morning sidelight, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "bedroom_night_setback_morning",
+            "Airy minimalist German bedroom at sunrise: crisp white duvet, pale wood nightstand, and a white radiator under a bright window overlooking frosty rooftops, gentle camera push-in, 35mm lens, no human faces, no text.",
+            "Close-up shot of a sleek matte-white radiator valve head and stone windowsill bathed in cool-to-warm sunrise rim light, shallow depth of field, 50mm cinema lens, no human faces, no text.",
+        ),
+        (
+            "homeoffice_desk_radiator_alcove",
+            "Bright tidy German home-office alcove next to a tall window: wooden desk, ceramic mug with gentle steam, and a white panel radiator below the sill, natural morning light, smooth gimbal pan, no human faces, no text.",
+            "Macro close-up of a precision room temperature sensor puck standing on a natural birch desk surface with sunlit window bokeh behind, 85mm macro lens, no human faces, no text.",
+        ),
+    ],
+    "laundry_dehumidifier": [
+        (
+            "laundry_rack_dehumidifier_sunlit",
+            "Bright European apartment laundry corner: freshly washed cotton shirts and towels neatly hung on a foldable metal drying rack while a compact white air dehumidifier runs quietly beside it, natural morning window light, smooth slider pan, no human faces, no text.",
+            "Crisp macro close-up of a dehumidifier's translucent water collection tank showing clear condensed water rippling gently inside, bright daylight bathroom/utility bokeh, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "dryer_vs_dehumidifier_utility",
+            "Clean split-perspective documentary shot in a bright German utility laundry room: a modern white heat-pump tumble dryer drum with folded white towels beside a compact portable dehumidifier, crisp daylight, 35mm cinema lens, no human faces, no text.",
+            "Macro shot of soft folded white cotton bath towels stacked on an oak laundry counter beside top airflow louvers of a running white dehumidifier gently fluttering a small silk ribbon, bright natural light, 50mm lens, no human faces, no text.",
+        ),
+        (
+            "cold_cellar_dehumidifier_check",
+            "Well-lit clean German basement room with whitewashed masonry walls, a compact white adsorption/compressor dehumidifier operating on tiled floor with bright daylight from a high cellar window, smooth dolly push, no human faces, no text.",
+            "Macro close-up of a clean white air intake filter grille and condensed water droplet falling inside a transparent dehumidifier reservoir under crisp bright lighting, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "heated_drying_rack_apartment",
+            "Cozy sunlit European apartment room: damp winter laundry neatly arranged on an aluminum drying rack over warm timber floorboards, soft winter sunbeams through sheer curtains, gentle tracking shot, no human faces, no text.",
+            "Macro textile shot of damp woven cotton towel fibers drying in bright warm window sidelight with a sleek white compact humidity sensor nearby, shallow depth of field, 85mm lens, no human faces, no text.",
+        ),
+    ],
+    "electric_spot_heating": [
+        (
+            "infrared_panel_homeoffice_desk",
+            "Bright architectural medium shot of a minimalist flat white infrared heating panel mounted beside a clean German home-office wooden desk with indoor plant and warm winter sunlight, smooth dolly push-in, 35mm lens, no human faces, no text.",
+            "Crisp close-up of a sleek white plug-in socket thermostat adapter in a European Schuko wall outlet with warm sunlit oak parquet in the background, shallow depth of field, 50mm macro lens, no human faces, no text.",
+        ),
+        (
+            "ceramic_fan_heater_bathroom",
+            "Bright modern European bathroom in morning daylight: a compact white ceramic fan heater standing safely on dry floor tiles near folded bath towels, clean editorial lighting, smooth lateral pan, 35mm lens, no human faces, no text.",
+            "Macro engineering close-up of fine honeycomb ceramic heating grille louvers and a braided European power cord plugged into a crisp white wall socket in bright sidelight, 85mm lens, no human faces, no text.",
+        ),
+        (
+            "heated_blanket_sofa_winter",
+            "Warm sunlit German living room: a soft fleecy stone-beige electric heated throw draped over an armchair next to a frost-rimmed window and wooden side table with tea cup, smooth camera push, 35mm lens, no human faces, no text.",
+            "Macro tactile shot of plush woven fleece blanket texture and a neat braided cord connector resting on a sunlit oak armrest, warm natural daylight bokeh, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "frost_guard_garage_camper",
+            "Bright tidy European campervan / hobby workshop interior in winter daylight: compact finned electric frost-guard convector mounted cleanly near insulated wall paneling, smooth tracking shot, 35mm lens, no human faces, no text.",
+            "Macro close-up of clean powder-coated white convector fins and a rotary mechanical thermostat dial (no numbers) illuminated by crisp cool winter daylight, 85mm macro lens, no human faces, no text.",
+        ),
+    ],
+    "power_tariff_water": [
+        (
+            "schuko_wattmeter_sunlit_kitchen",
+            "Bright modern German kitchen counter in natural morning light: an appliance power plug connected through a sleek white energy monitor adapter in a European Schuko wall socket, smooth slider push-in, 35mm cinema lens, no human faces, no text.",
+            "Crisp macro close-up of a European Type-F Schuko plug seated firmly into a white energy meter socket adapter on a light plaster wall with warm sunlit kitchen bokeh, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "shower_head_warm_water_flow",
+            "Bright sunlit modern European glass shower enclosure: crystal-clear aerated water streams flowing from a brushed-chrome water-saving showerhead with gentle warm mist, high-shutter crisp droplets, 50mm cinema lens, no human faces, no text.",
+            "Macro high-speed cinematography of sparkling aerated water droplets emerging from clean silicone nozzles of a chrome eco-showerhead in bright natural bathroom daylight, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "fridge_kitchen_efficiency_seal",
+            "Bright contemporary German kitchen: a stainless-steel refrigerator door opening slightly to reveal neatly organized glass shelves and crisp LED interior illumination, smooth dolly movement, 35mm lens, no human faces, no text.",
+            "Macro close-up of a clean magnetic refrigerator door gasket seal and chilled glass carafe droplets inside bright crisp kitchen daylight, shallow depth of field, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "modern_household_meter_cabinet",
+            "Bright tidy German utility hallway: clean white electrical distribution cabinet with neat row of miniature circuit breaker switches under soft natural daylight, smooth slider pan, 35mm documentary lens, no human faces, no text.",
+            "Macro architectural close-up of neatly aligned DIN-rail breaker toggles and a pulsing optical LED indicator light in bright crisp indoor lighting, shallow depth of field, 85mm lens, no human faces, no text.",
+        ),
+    ],
+    "cooling_summer": [
+        (
+            "split_ac_bright_attic_room",
+            "Sun-drenched German attic apartment living room with skylights: a sleek quiet portable split air conditioner indoor unit circulating cool air while sheer curtains sway gently, 35mm cinema lens, no human faces, no text.",
+            "Macro close-up of motorized white air louvers on a modern split cooling unit gently directing cool airflow in bright summer daylight, shallow depth of field, 85mm lens, no human faces, no text.",
+        ),
+        (
+            "window_exhaust_seal_daylight",
+            "Bright European apartment casement window fitted neatly with a white textile hot-air seal zip around an air-conditioner exhaust duct against sunny blue sky, smooth tracking shot, 35mm lens, no human faces, no text.",
+            "Macro detail shot of a clean zippered white window seal fabric and flexible insulated duct coupling in bright natural sunlight, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "tower_fan_bedroom_breeze",
+            "Airy sunlit European bedroom: a minimalist white column tower fan standing on light oak parquet as linen curtains billow softly in the breeze, smooth dolly push-in, 35mm lens, no human faces, no text.",
+            "Macro close-up of precision aerodynamic fan grille slats with sunlit linen curtain bokeh moving gently behind, bright daylight, 85mm macro lens, no human faces, no text.",
+        ),
+        (
+            "exterior_shading_blinds_sun",
+            "Bright German balcony window with external aluminum venetian blinds angled against intense summer sun, keeping the timber-floored interior cool and calm, smooth pan, 35mm lens, no human faces, no text.",
+            "Macro architectural shot of sunlit silver exterior blind slats casting crisp geometric light stripes across a cool stone interior windowsill, 85mm lens, no human faces, no text.",
+        ),
+    ],
+}
 
 AUTHORITY_DOMAIN_LABELS = {
     "umweltbundesamt.de": "Umweltbundesamt (UBA)",
@@ -204,6 +328,22 @@ CLICKBAIT_REPLACEMENTS = [
     (re.compile(r"\bGEHEIMTRICK\b", re.I), "Praxis-Richtwert"),
     (re.compile(r"\bSOFORT REICH\b", re.I), "Kosten senken"),
 ]
+
+
+def classify_topic_domain(url: str, title: str = "") -> str:
+    """Map any EcoBack landing URL deterministically to its physical household cinematography domain."""
+    hay = f"{url} {title}".lower()
+    if re.search(r"waeschetrockner|luftentfeuchter|ttk-|waesche|wäsche|trockner|bautrockner|meaco|comfee|pro-breeze", hay):
+        return "laundry_dehumidifier"
+    if re.search(r"lueften|lüften|schimmel|fenster|taupunkt|feucht|bad-fugen|kleiderschrank", hay):
+        return "ventilation_mold"
+    if re.search(r"infrarot|heizluefter|heizlüfter|frostwaechter|heizdecke|waermedecke|wärmedecke|homeoffice-warm", hay):
+        return "electric_spot_heating"
+    if re.search(r"thermostat|heizkoerper|heizkörper|nachtabsenkung|heizung|heizkosten|entlueften|thermovorhang|zugluft", hay):
+        return "radiator_thermostat"
+    if re.search(r"klima|btu|hitze|ventilator|portasplit|monoblock|kuehl|kühl", hay):
+        return "cooling_summer"
+    return "power_tariff_water"
 
 
 def normalize_german_typography(text: str) -> str:
@@ -263,16 +403,16 @@ def extract_video_id(youtube_url_or_id: str) -> str:
 def default_pinned_comment(target_url: str, has_calculator: bool = True) -> str:
     if has_calculator:
         return (
-            "📐 Alle Messwerte, Rechenschritte & den kostenlosen Online-Rechner "
-            "(eigenen Tarif in ct/kWh bzw. Rp./kWh eintragen) findest du hier:\n"
-            f"👉 {target_url}\n\n"
-            "Unabhängige Rechner & Prüfprotokolle für den Haushalt: https://getecoback.com"
+            "📐 Den kostenlosen Online-Rechner & die geprüften Geräte aus diesem Short "
+            "findest du über den klickbaren Link im @ecobackde Kanalprofil:\n"
+            f"👉 {BIO_GO_URL}\n\n"
+            f"Direkt zum Fachratgeber: {target_url}"
         )
     return (
-        "📐 Alle Richtwerte, Prüfbedingungen & geprüften Geräte-Vergleiche "
-        "zum Nachlesen findest du direkt im Fachratgeber:\n"
-        f"👉 {target_url}\n\n"
-        "Mehr unabhängige Rechner & Haushalts-Checks: https://getecoback.com"
+        "📐 Alle Richtwerte & geprüften Geräte-Vergleiche aus diesem Short "
+        "findest du über den Link im @ecobackde Kanalprofil:\n"
+        f"👉 {BIO_GO_URL}\n\n"
+        f"Direkt zum Fachratgeber: {target_url}"
     )
 
 
@@ -373,7 +513,6 @@ def _commercial_tier_score(url: str, html_text: str = "", month: int | None = No
         if SUMMER_PRIORITY_RE.search(url):
             points += 4
 
-    # Higher points sort first (negated), then calculator/guide preference
     return (-points, 0 if has_dp else 1, url)
 
 
@@ -412,7 +551,7 @@ def discover_landing_urls() -> list[str]:
 
 
 def pick_next_production_plan(history: dict, candidates: list[str] | None = None) -> dict:
-    """Select next high-intent URL while strictly rotating Format Angle, Voice, Visual Archetype & Musical Score."""
+    """Select next high-intent URL with cross-domain cooldown, topic-semantic Dual-Veo shots & rotating Show Skin."""
     all_candidates = candidates if candidates is not None else discover_landing_urls()
     records = [r for r in (history.get("records") or []) if isinstance(r, dict)]
     pub_urls = [normalize_url(r.get("guide_url") or "") for r in records if r.get("guide_url")]
@@ -430,48 +569,58 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     if not eligible:
         eligible = list(all_candidates)
 
+    last_domain = ""
+    if records:
+        last_rec = records[-1]
+        last_domain = str(last_rec.get("topic_domain") or "") or classify_topic_domain(
+            str(last_rec.get("guide_url") or ""), str(last_rec.get("title") or "")
+        )
+
     cand_rank = {u: idx for idx, u in enumerate(all_candidates)}
     eligible.sort(
         key=lambda u: (
             pub_counts.get(u, 0),
+            1 if (last_domain and classify_topic_domain(u) == last_domain) else 0,
             cand_rank.get(u, 99999),
             last_pos.get(u, -1),
         )
     )
     chosen_url = eligible[0]
+    topic_domain = classify_topic_domain(chosen_url)
 
-    # Global rotation guarantees consecutive Shorts NEVER lock onto Angle 0!
     seq = len(records)
     last_angle = records[-1].get("angle_index") if records else None
     angle_index = (seq + 1) % len(ANGLES)
     if last_angle is not None and angle_index == int(last_angle):
         angle_index = (angle_index + 1) % len(ANGLES)
 
-    # Rotate neural German voice so consecutive Shorts never share the exact same narrator
     last_voice = records[-1].get("voice") if records else None
     voice_index = seq % len(VOICE_POOL)
     if last_voice and VOICE_POOL[voice_index] == last_voice:
         voice_index = (voice_index + 1) % len(VOICE_POOL)
 
-    # Rotate visual archetype so consecutive Shorts never share the same Veo opening shot
-    used_recent_archetypes = {r.get("visual_archetype") for r in records[-3:] if r.get("visual_archetype")}
-    arch_index = seq % len(VISUAL_ARCHETYPES)
-    for offset in range(len(VISUAL_ARCHETYPES)):
-        cand_idx = (arch_index + offset) % len(VISUAL_ARCHETYPES)
-        if VISUAL_ARCHETYPES[cand_idx][0] not in used_recent_archetypes:
-            arch_index = cand_idx
+    # Select topic-matched Dual-Shot pair (Shot A Hook + Shot B 50% Midpoint Macro), deduplicated against recent 8 Shorts
+    domain_pairs = TOPIC_VISUAL_DOMAINS.get(topic_domain) or TOPIC_VISUAL_DOMAINS["power_tariff_water"]
+    used_recent_archetypes = {r.get("visual_archetype") for r in records[-8:] if r.get("visual_archetype")}
+    chosen_pair = domain_pairs[seq % len(domain_pairs)]
+    for offset in range(len(domain_pairs)):
+        cand_pair = domain_pairs[(seq + offset) % len(domain_pairs)]
+        if cand_pair[0] not in used_recent_archetypes:
+            chosen_pair = cand_pair
             break
 
     recent_titles = [str(r.get("title") or "").strip() for r in records[-8:] if r.get("title")]
 
     return {
         "target_url": chosen_url,
+        "topic_domain": topic_domain,
         "pub_count": pub_counts.get(chosen_url, 0),
         "angle_index": angle_index,
         "voice_index": voice_index,
         "score_index": seq % 4,
-        "visual_archetype_id": VISUAL_ARCHETYPES[arch_index][0],
-        "visual_archetype_prompt": VISUAL_ARCHETYPES[arch_index][1],
+        "visual_archetype_id": chosen_pair[0],
+        "visual_archetype_prompt": chosen_pair[1],
+        "visual_midpoint_prompt": chosen_pair[2],
         "recent_titles": recent_titles,
     }
 
@@ -537,7 +686,7 @@ def extract_page_dossier(html: str) -> dict:
     structured_specs: list[str] = []
     for card in container.select(".schnellcheck-card")[:4]:
         txt = re.sub(r"\s+", " ", card.get_text(" ", strip=True))
-        txt = re.sub(r"Bei Amazon\.de prüfen.*", "", txt, flags=re.I).strip()
+        txt = re.sub(r"Bei Amazon\.de prüfen.*|Aktuellen Preis.*", "", txt, flags=re.I).strip()
         if txt:
             structured_specs.append(f"Schnell-Check Modell: {txt[:190]}")
 
@@ -582,7 +731,8 @@ def generate_script_and_metadata(
     target_url = plan["target_url"]
     angle = ANGLES[plan["angle_index"] % len(ANGLES)]
     recent_titles = plan.get("recent_titles") or []
-    visual_seed = plan["visual_archetype_prompt"]
+    shot_a_seed = plan["visual_archetype_prompt"]
+    shot_b_seed = plan["visual_midpoint_prompt"]
 
     evidence_lines: list[str] = []
     if dossier.get("cited_authorities"):
@@ -595,17 +745,18 @@ def generate_script_and_metadata(
     anti_dup_block = ""
     if recent_titles:
         anti_dup_block = (
-            "RECENTLY PUBLISHED TITLES ON THIS CHANNEL (YOUR NEW TITLE & OPENING HOOK MUST BE COMPLETELY DISTINCT):\n"
+            "RECENTLY PUBLISHED TITLES ON THIS CHANNEL (YOUR NEW TITLE, HOOK & NUMBERS ANGLE MUST BE COMPLETELY DISTINCT):\n"
             + "\n".join(f"  - {t}" for t in recent_titles)
         )
 
     retry_block = f"\nPREVIOUS QA CRITIC REJECTION TO FIX IMMEDIATELY:\n{qa_retry_feedback}\n" if qa_retry_feedback else ""
 
     prompt = f"""
-You are the executive producer of a high-retention 32-second German science & consumer-protection YouTube Shorts series (ARD Quarks / Marktcheck standard) for getecoback.com.
+You are a 30-year veteran German YouTube Shorts showrunner & consumer-protection science editor (WISO / Marktcheck / Quarks standard) producing a tight, cinema-first 25-second Short for @ecobackde (getecoback.com).
 
 SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
 - URL: {target_url}
+- Physical Topic Domain: {plan['topic_domain']}
 - Title: {dossier['title']}
 - Meta: {dossier['meta_desc']}
 - Live Interactive Calculator on Page: {"Yes" if dossier.get("has_calculator") else "No"}
@@ -619,34 +770,36 @@ MANDATORY SHOW FORMAT FOR THIS EPISODE:
 {anti_dup_block}
 {retry_block}
 
-32-SECOND 6-BEAT SPOKEN GERMAN SCRIPT ARCHITECTURE (CRITICAL FOR WATCH TIME & RETENTION):
-Write EXACTLY 6 crisp spoken High German sentences ("beats"), each 10–15 words (max 105 characters per beat, ~68–88 words total so the neural narrator speaks for ~30–36 seconds). Write numbers and units with digits (e.g. "250 W", "0,70 €", "35 ct/kWh", "18 %") so on-screen captions highlight them in gold:
-- Beat 1 (Scene 1 Hook, ~0–5s): Immediate counter-intuitive contrast question or concrete Euro/Watt shock in the first 3 words.
-- Beat 2 (Scene 2 Problem/Trap, ~5–10s): Explain the typical household misconception or brochure lab test trap.
-- Beat 3 (Scene 2 Verified Math, ~10–15s): Give the exact physical comparison or Euro/kWh calculation with German decimal commas.
-- Beat 4 (Scene 3 Live Tool Demo A, ~15–21s): Narrate what viewers see right now in the live getecoback.com calculator / parameter check on screen.
-- Beat 5 (Scene 3 Live Tool Demo B, ~21–27s): Point out the side-by-side device comparison / sizing threshold shown on the page.
-- Beat 6 (Scene 4 30s Rule & CTA, ~27–33s): State one crisp 30-second household rule and invite viewers to test their own room & tariff at getecoback punkt com.
+25-SECOND 5-BEAT HIGH-RETENTION SPOKEN GERMAN SCRIPT (TARGET >90% AVERAGE PERCENTAGE VIEWED):
+Write EXACTLY 5 punchy spoken High German sentences ("beats"), each 9–13 words (max 95 characters per beat, ~48–64 words total so neural delivery lands squarely in the 24–28s sweet spot). Write numbers and units as digits ("0,70 €", "14 °C", "55 %", "240 W", "37 ct/kWh"):
+- Beat 1 (0–4.5s Cold Open over Shot A): Pattern-interrupt contrast question or concrete Euro/°C/Watt number in the first 3 words — matching Shot A directly.
+- Beat 2 (4.5–9.8s Punch-In Trap): State the #1 costly misconception or manufacturer lab trap German tenants fall for.
+- Beat 3 (9.8–16.5s Midpoint 50% Hero Proof over Shot B): Give the verified physical comparison or Euro math with German decimal commas.
+- Beat 4 (16.5–22.0s Live Calculator Proof): Describe what viewers see right now in the live EcoBack calculator & verified Schnell-Check on screen.
+- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Seamless Loop): Direct mobile viewers to tap `@ecobackde` -> clickable profile link `getecoback punkt com schrägstrich go` to test their own values, ending with a sharp clause that loops naturally back to Beat 1's opening question.
 
 Return ONLY valid JSON with these exact keys:
-- "title": Distinct German YouTube Short title matching the format, ending with "#Shorts" (max 90 chars, German comma decimals).
-- "hook_headline": Short punchy 5–9 word top banner headline for Scene 1 (e.g. "250 W vs. 2.000 W: Wer frisst im Winter mehr Strom?").
-- "card_heading": Title for Scene 2 Split Infographic (max 52 chars).
-- "card_left_label": Uppercase badge for Top Red/Rose Trap Box (max 28 chars, e.g. "HERSTELLER-LABOR (30 °C)").
-- "card_left_value": Big bold number/metric for Trap Box (max 26 chars, e.g. "20,0 L/Tag Prospektwert").
-- "card_left_sub": 1-sentence explanation for Trap Box (max 95 chars).
-- "card_right_label": Uppercase badge for Bottom Emerald Verified Box (max 30 chars, e.g. "REALER KELLER / WOHNUNG").
-- "card_right_value": Big bold verified number/Euro math (max 26 chars, e.g. "0,70 € je Trocknung (2 kWh)").
-- "card_right_sub": 1-sentence transparent math assumption (max 95 chars).
-- "authority_note": Short source line (e.g. "Basis: Verbraucherzentrale & Herstellerdaten · getecoback.com").
-- "ui_demo_heading": 5–9 word header above the Scene 3 live browser recording.
-- "takeaway_headline": 4–8 word title for Scene 4 summary card.
-- "takeaway_bullets": Array of EXACTLY 3 concise German takeaway rules (each 7–11 words, with concrete numbers/units).
-- "beats": Array of EXACTLY 6 spoken German sentences (10–15 words each, max 105 chars per sentence, digits + units, zero clickbait caps).
-- "veo_prompt": Photorealistic silent 9:16 cinematography prompt based on this mandatory visual archetype (do NOT include speech, voiceover, or overlaid text): "{visual_seed}"
-- "description": Rich German YouTube description summarizing the physical math + direct link {target_url} and {BASE_URL}.
-- "tags": Array of 10 precise German DACH tags including "Shorts".
-- "pinned_comment": Helpful 2-sentence engineering note containing {target_url}.
+- "title": Search-optimized German YouTube Short title (front-load main keyword in first 42 chars, German comma decimals, end with "#Shorts", max 88 chars).
+- "hook_headline": Crisp 5–8 word cold-open top headline (max 56 chars, e.g. "Trockner vs. Entfeuchter: Wer spart im Winter wirklich?").
+- "midpoint_badge_kicker": Short uppercase kicker for the 50% thumbnail focal badge (max 24 chars, e.g. "STROMKOSTEN JE LADUNG").
+- "midpoint_badge_hero": Giant 3–5 word mobile-legible hero number for YouTube's 50% auto-thumbnail (max 22 chars, e.g. "0,70 € statt 1,85 €" or "Ab 12,6 °C Schimmel").
+- "card_heading": Short label of the live tool pinned on /go (max 46 chars, e.g. "Stromkosten- & Trocknungs-Rechner").
+- "card_left_label": Uppercase badge for Trap/Option A (max 22 chars, e.g. "PROSPEKT-LABOR (30 °C)").
+- "card_left_value": Short bold metric for Trap/Option A (max 22 chars, e.g. "1,85 € im Trockner").
+- "card_left_sub": 1-line explanation for Trap/Option A (max 74 chars).
+- "card_right_label": Uppercase badge for Verified Reality/Option B (max 22 chars, e.g. "REALER WOHNRAUM").
+- "card_right_value": Short bold verified metric (max 22 chars, e.g. "0,70 € je Trocknung").
+- "card_right_sub": 1-line transparent physical/tariff basis (max 78 chars).
+- "authority_note": Short source line (e.g. "Basis: Verbraucherzentrale & Prüfdaten · getecoback.com").
+- "ui_demo_heading": 4–7 word header above Scene 3 live calculator card.
+- "takeaway_headline": 4–7 word title for Scene 4 summary card.
+- "takeaway_bullets": Array of EXACTLY 2 ultra-crisp German takeaway rules (each 6–10 words with concrete numbers/units).
+- "beats": Array of EXACTLY 5 spoken German sentences (9–13 words each, max 95 chars per sentence, digits + units, zero clickbait ALL-CAPS).
+- "veo_prompt": Photorealistic silent 9:16 Shot A cinematography prompt tightly matching this episode's topic based on: "{shot_a_seed}" (no human faces, no text).
+- "veo_prompt_b": Photorealistic silent 9:16 Shot B macro cinematography prompt (DIFFERENT focal length & framing from Shot A, bright high-contrast subject for YouTube's 50% thumbnail) based on: "{shot_b_seed}" (no human faces, no text).
+- "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + 1-tap hub {BIO_GO_URL} + canonical guide {target_url}.
+- "tags": Array of 10 precise German DACH search tags including "Shorts".
+- "pinned_comment": Helpful 2-sentence German note pointing mobile viewers to @ecobackde profile link {BIO_GO_URL} and desktop viewers to {target_url}.
 """
 
     last_err = None
@@ -657,7 +810,7 @@ Return ONLY valid JSON with these exact keys:
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    temperature=0.6,
+                    temperature=0.55,
                     response_mime_type="application/json",
                 ),
             )
@@ -665,45 +818,55 @@ Return ONLY valid JSON with these exact keys:
             data = json.loads(raw)
 
             beats = [normalize_german_typography(str(b)) for b in (data.get("beats") or []) if str(b).strip()]
-            if len(beats) != 6:
-                raise ValueError(f"Expected 6 beats, got {len(beats)}")
+            if len(beats) not in (5, 6):
+                raise ValueError(f"Expected 5 spoken beats, got {len(beats)}")
+            beats = beats[:5]
             total_words = sum(len(b.split()) for b in beats)
-            if total_words < 50:
-                raise ValueError(f"Script too short ({total_words} words < 50); rejecting to guarantee >=28s Short")
-            if total_words > 120:
-                raise ValueError(f"Script too verbose ({total_words} words > 120); rejecting to keep brisk 30-42s Short")
+            if total_words < 38:
+                raise ValueError(f"Script too short ({total_words} words < 38); rejecting to guarantee >=23s Short")
+            if total_words > 92:
+                raise ValueError(f"Script too verbose ({total_words} words > 92); rejecting to keep tight 24-30s high-APV Short")
             data["beats"] = beats
 
             for key in (
-                "hook_headline", "card_heading", "card_left_label", "card_left_value",
+                "hook_headline", "midpoint_badge_kicker", "midpoint_badge_hero",
+                "card_heading", "card_left_label", "card_left_value",
                 "card_left_sub", "card_right_label", "card_right_value", "card_right_sub",
                 "authority_note", "ui_demo_heading", "takeaway_headline",
             ):
                 data[key] = normalize_german_typography(str(data.get(key) or ""))
 
+            if not data.get("midpoint_badge_hero"):
+                data["midpoint_badge_hero"] = data.get("card_right_value") or "Praxis-Richtwert"
+
             bullets = [normalize_german_typography(str(x)) for x in (data.get("takeaway_bullets") or []) if str(x).strip()]
-            if len(bullets) >= 3:
+            if bullets:
                 data["takeaway_bullets"] = bullets[:3]
 
             title = normalize_german_typography(str(data.get("title") or "EcoBack Praxis-Check"))
             if "#shorts" not in title.lower():
-                title = f"{title[:86].rstrip()} #Shorts"
+                title = f"{title[:84].rstrip()} #Shorts"
             data["title"] = title[:95]
 
             desc = normalize_german_typography(str(data.get("description") or ""))
-            if target_url not in desc:
-                desc = f"{desc}\n\n📐 Kostenloser Online-Rechner & Fachratgeber:\n{target_url}\n{BASE_URL}".strip()
+            if BIO_GO_URL not in desc or target_url not in desc:
+                desc = (
+                    f"{desc}\n\n"
+                    f"📲 Alle Rechner & geprüften Geräte aus den Shorts (1-Klick-Übersicht):\n{BIO_GO_URL}\n\n"
+                    f"📐 Direkter Fachratgeber & Online-Rechner:\n{target_url}"
+                ).strip()
             data["description"] = desc
 
             pinned = normalize_german_typography(str(data.get("pinned_comment") or ""))
-            if not pinned or target_url not in pinned:
+            if not pinned or (BIO_GO_URL not in pinned and target_url not in pinned):
                 pinned = default_pinned_comment(target_url, has_calculator=bool(dossier.get("has_calculator")))
             data["pinned_comment"] = pinned
 
-            veo_p = str(data.get("veo_prompt") or visual_seed).strip()
-            veo_p += " Silent photorealistic 9:16 vertical cinematography, natural European lighting, no human faces, no on-screen text."
-            data["veo_prompt"] = veo_p
+            tail_guard = " Silent photorealistic 9:16 vertical European cinematography, bright natural daylight, no human faces, no on-screen text."
+            data["veo_prompt"] = (str(data.get("veo_prompt") or shot_a_seed).strip() + tail_guard)
+            data["veo_prompt_b"] = (str(data.get("veo_prompt_b") or shot_b_seed).strip() + tail_guard)
             data["format_name"] = angle["name"]
+            data["topic_domain"] = plan["topic_domain"]
             data["guide_url"] = target_url
             return data
         except Exception as exc:
@@ -712,11 +875,11 @@ Return ONLY valid JSON with these exact keys:
     raise RuntimeError(f"All text models failed: {last_err}")
 
 
-def generate_silent_veo_hook(veo_prompt: str, out_path: Path) -> bool:
-    """Generate pure visual 9:16 B-roll for Scene 1 (`generate_audio=False` so Veo never mumbles speech)."""
+def generate_silent_veo_clip(veo_prompt: str, out_path: Path, label: str = "Clip A") -> bool:
+    """Generate pure visual 9:16 B-roll via Vertex AI Veo (`generate_audio=False`, consuming GCP credits)."""
     for loc, model_name in VIDEO_MODELS:
         try:
-            print(f"Generating Scene 1 silent Veo 9:16 hook with {model_name} ({loc})...")
+            print(f"Generating {label} silent Veo 9:16 B-roll with {model_name} ({loc})...")
             video_client = genai.Client(vertexai=True, project=PROJECT_ID, location=loc)
             try:
                 operation = video_client.models.generate_videos(
@@ -741,7 +904,7 @@ def generate_silent_veo_hook(veo_prompt: str, out_path: Path) -> bool:
                 )
 
             while not operation.done:
-                print("Waiting 12s for Veo Scene 1 hook...")
+                print(f"Waiting 12s for Veo {label}...")
                 time.sleep(12)
                 operation = video_client.operations.get(operation)
 
@@ -754,11 +917,16 @@ def generate_silent_veo_hook(veo_prompt: str, out_path: Path) -> bool:
                 raise RuntimeError("Empty Veo video_bytes")
 
             out_path.write_bytes(vids[0].video.video_bytes)
-            print(f"Scene 1 Veo hook saved ({out_path.stat().st_size} bytes).")
+            print(f"Veo {label} saved ({out_path.stat().st_size} bytes).")
             return True
         except Exception as exc:
-            print(f"Veo model {model_name} ({loc}) failed: {exc}")
+            print(f"Veo {label} model {model_name} ({loc}) failed: {exc}")
     return False
+
+
+# Keep legacy alias so external callers/imports never break
+def generate_silent_veo_hook(veo_prompt: str, out_path: Path) -> bool:
+    return generate_silent_veo_clip(veo_prompt, out_path, label="Scene 1 Hook")
 
 
 def build_youtube_credentials() -> Credentials:
@@ -801,7 +969,7 @@ def upload_to_youtube(youtube, video_path: Path, meta: dict) -> tuple[str, str]:
 def post_guide_comment(youtube, video_id: str, target_url: str, pinned_comment: str, has_calculator: bool) -> str | None:
     if os.environ.get("ENABLE_AUTO_COMMENT", "true").strip().lower() in {"0", "false", "no", "off"}:
         return None
-    time.sleep(6)
+    time.sleep(8)
     try:
         resp = (
             youtube.commentThreads()
@@ -820,7 +988,11 @@ def post_guide_comment(youtube, video_id: str, target_url: str, pinned_comment: 
         )
         return resp.get("id")
     except Exception as exc:
-        print(f"Auto-comment skipped (non-fatal): {exc}")
+        msg = str(exc)
+        if "insufficientPermissions" in msg or "403" in msg:
+            print("Auto-comment info: YOUTUBE_REFRESH_TOKEN is upload-only scope; mobile conversion routed via @ecobackde bio link getecoback.com/go.")
+        else:
+            print(f"Auto-comment skipped (non-fatal): {exc}")
         return None
 
 
@@ -832,13 +1004,13 @@ def produce_and_verify_one_short(
     dry_run: bool = False,
     offline_demo_meta: dict | None = None,
 ) -> tuple[Path, dict, dict, dict]:
-    """Produce 1 complete 30-36s 4-scene Short and enforce all 6 Pre-Publish QA Gates (with up to 2 auto-repairs)."""
+    """Produce 1 complete 24-29s Dual-Veo Cinema Short and enforce all 6 Pre-Publish QA Gates (with auto-repair)."""
     plan = pick_next_production_plan(history, candidates)
     dossier = fetch_page_dossier(plan["target_url"])
     print(
         f"Selected Money-Page Target: {plan['target_url']}\n"
-        f"  Format #{plan['angle_index']}: {ANGLES[plan['angle_index']]['name']}\n"
-        f"  Voice: {VOICE_POOL[plan['voice_index']]} | Visual Archetype: {plan['visual_archetype_id']}"
+        f"  Topic Domain: {plan['topic_domain']} | Format #{plan['angle_index']}: {ANGLES[plan['angle_index']]['name']}\n"
+        f"  Voice: {VOICE_POOL[plan['voice_index']]} | Dual-Shot Pair: {plan['visual_archetype_id']}"
     )
 
     qa_artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -846,10 +1018,11 @@ def produce_and_verify_one_short(
     last_qa: dict = {}
 
     for attempt in range(1, 3):
-        print(f"\n--- Production & 6-Gate QA Attempt {attempt}/2 ---")
+        print(f"\n--- Production & 6-Gate Anti-Clone QA Attempt {attempt}/2 ---")
         if offline_demo_meta is not None:
             meta = dict(offline_demo_meta)
             meta.setdefault("format_name", ANGLES[plan["angle_index"]]["name"])
+            meta.setdefault("topic_domain", plan["topic_domain"])
             meta.setdefault("guide_url", plan["target_url"])
         else:
             meta = generate_script_and_metadata(plan, dossier, qa_retry_feedback=feedback)
@@ -857,13 +1030,17 @@ def produce_and_verify_one_short(
         meta["angle_index"] = plan["angle_index"]
         meta["voice"] = VOICE_POOL[plan["voice_index"]]
         meta["visual_archetype"] = plan["visual_archetype_id"]
+        meta["topic_domain"] = plan["topic_domain"]
 
         work_dir = Path(tempfile.mkdtemp(prefix=f"ecoback_short_try{attempt}_"))
         try:
-            raw_veo = work_dir / "raw_veo.mp4"
-            has_veo = False
+            raw_veo_a = work_dir / "raw_veo_a.mp4"
+            raw_veo_b = work_dir / "raw_veo_b.mp4"
+            has_veo_a = False
+            has_veo_b = False
             if offline_demo_meta is None:
-                has_veo = generate_silent_veo_hook(meta["veo_prompt"], raw_veo)
+                has_veo_a = generate_silent_veo_clip(meta["veo_prompt"], raw_veo_a, label="Clip A (Hook)")
+                has_veo_b = generate_silent_veo_clip(meta["veo_prompt_b"], raw_veo_b, label="Clip B (50% Midpoint Macro)")
 
             final_mp4 = qa_artifact_dir / "final_short.mp4"
             render_info = render_hybrid_short(
@@ -874,7 +1051,8 @@ def produce_and_verify_one_short(
                 score_index=plan["score_index"],
                 work_dir=work_dir,
                 final_mp4=final_mp4,
-                raw_veo_mp4=raw_veo if has_veo else None,
+                raw_veo_mp4=raw_veo_a if has_veo_a else None,
+                raw_veo_b_mp4=raw_veo_b if has_veo_b else None,
             )
 
             qa_report = verify_video_ready_for_publish(
@@ -890,14 +1068,18 @@ def produce_and_verify_one_short(
             print(
                 f"QA Gate Verdict (Attempt {attempt}): passed={qa_report['passed']} | "
                 f"duration={qa_report['duration_sec']}s | score={qa_report['overall_qa_score']}/10 | "
-                f"issues={qa_report['blocking_issues']}"
+                f"thumb_dhash={qa_report.get('thumb_dhash')} | issues={qa_report['blocking_issues']}"
             )
             if qa_report["passed"]:
                 return final_mp4, meta, plan, qa_report
 
-            feedback = "; ".join(qa_report.get("blocking_issues") or ["Improve visual clarity and script length"])
-            # Rotate voice & visual archetype on retry
+            feedback = "; ".join(qa_report.get("blocking_issues") or ["Improve visual contrast and tighten 5-beat script"])
             plan["voice_index"] = (plan["voice_index"] + 1) % len(VOICE_POOL)
+            domain_pairs = TOPIC_VISUAL_DOMAINS.get(plan["topic_domain"]) or TOPIC_VISUAL_DOMAINS["power_tariff_water"]
+            alt_pair = domain_pairs[(attempt + len(history.get("records") or [])) % len(domain_pairs)]
+            plan["visual_archetype_id"] = alt_pair[0]
+            plan["visual_archetype_prompt"] = alt_pair[1]
+            plan["visual_midpoint_prompt"] = alt_pair[2]
         finally:
             shutil.rmtree(work_dir, ignore_errors=True)
 
@@ -908,7 +1090,7 @@ def produce_and_verify_one_short(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="EcoBack 30-36s 4-Scene Hybrid YouTube Shorts Producer with 6-Gate QA")
+    parser = argparse.ArgumentParser(description="EcoBack 24-29s Dual-Veo Cinema YouTube Shorts Producer with 6-Gate Anti-Clone QA")
     parser.add_argument("--dry-run", action="store_true", help="Render and run all QA gates without uploading to YouTube")
     parser.add_argument("--offline-sample", action="store_true", help="Render local sample using deterministic script without Vertex API")
     parser.add_argument("--qa-dir", type=Path, default=Path(os.environ.get("QA_ARTIFACT_DIR", "/tmp/ecoback-short-qa")))
@@ -922,34 +1104,38 @@ def main() -> None:
     offline_meta = None
     if args.offline_sample:
         offline_meta = {
-            "title": "Smarte Heizkörperthermostate: 30 % Werbung vs. echte Ersparnis #Shorts",
-            "hook_headline": "30 % Heizkosten sparen mit Smart-Thermostaten — stimmt die Rechnung?",
-            "card_heading": "Werbewert vs. reale Mietwohnung im Winter",
-            "card_left_label": "HERSTELLER-WERBUNG (IDEALFALL)",
-            "card_left_value": "Bis zu 30 % Ersparnis",
-            "card_left_sub": "Gilt nur bei vorher dauerhaft offenen Ventilen ohne Nachtabsenkung.",
-            "card_right_label": "REALER ALLTAG (GUTER HEIZER)",
-            "card_right_value": "5–12 % = ca. 70–140 €/Jahr",
-            "card_right_sub": "Bei 1.200 € Heizkosten amortisieren sich 3 Ventile oft nach 1–2 Wintern.",
-            "authority_note": "Prüfdaten: Fritz!DECT 302, Bosch II & Danfoss M30 × 1,5 · getecoback.com",
-            "ui_demo_heading": "Eigenes Ventil & Amortisation live im Online-Rechner prüfen",
-            "takeaway_headline": "Der 30-Sekunden-Check vor dem Thermostat-Kauf",
+            "title": "Heizkörperthermostat Test: 30 % Werbung vs. echte Ersparnis #Shorts",
+            "hook_headline": "30 % weniger Heizkosten — oder teurer Fehlkauf?",
+            "midpoint_badge_kicker": "REALE ERSPARNIS IM WINTER",
+            "midpoint_badge_hero": "5–12 % = ca. 95 €/Jahr",
+            "card_heading": "Thermostatventil- & Amortisations-Check",
+            "card_left_label": "PROSPEKT-IDEALFALL",
+            "card_left_value": "Bis zu 30 % Werbung",
+            "card_left_sub": "Nur wenn Ventile bisher Tag und Nacht ungebremst offen standen.",
+            "card_right_label": "REALER MIET-ALLTAG",
+            "card_right_value": "5–12 % (70–140 €/Jahr)",
+            "card_right_sub": "Bei 1.200 € Heizkosten zahlen sich 3 Ventile nach 1–2 Wintern aus.",
+            "authority_note": "Prüfdaten: Fritz!DECT 302, Bosch II & M30 × 1,5 · getecoback.com",
+            "ui_demo_heading": "Ventil & Amortisation live nachrechnen",
+            "takeaway_headline": "30-Sekunden-Check vor dem Ventil-Kauf",
             "takeaway_bullets": [
-                "Erst Ventilgewinde prüfen: M30 × 1,5 passt meist ohne Adapter.",
-                "Bei Fritz!Box spart DECT-ULE eine zusätzliche Smart-Home-Bridge.",
-                "Amortisation mit eigenen Heizkosten im Online-Rechner gegenprüfen.",
+                "Erst Gewinde prüfen: M30 × 1,5 passt meist ohne Adapter.",
+                "Mit Fritz!Box spart DECT-ULE eine extra Smart-Home-Bridge.",
             ],
             "beats": [
-                "Smarte Heizkörperthermostate versprechen bis zu 30 % weniger Heizkosten — doch wann rechnet sich der Umbau wirklich?",
-                "Der hohe Werbewert gilt nur, wenn Heizkörper bisher Tag und Nacht ungebremst durchliefen.",
-                "Wer ohnehin mitdenkt, spart realistisch 5 bis 12 %, also rund 95 € pro Winter.",
-                "Im kostenlosen Amortisations-Rechner auf getecoback punkt com trägst du deine Heizkosten und Heizkörperanzahl direkt ein.",
-                "Darunter zeigt der Schnell-Check sofort, ob M30-Ventile wie Fritz!DECT 302 ohne Bridge passen.",
-                "Prüfe dein Ventil und deine echte Ersparnis in 30 Sekunden kostenlos auf getecoback punkt com.",
+                "30 % weniger Heizkosten durch smarte Thermostate — stimmt diese Werberechnung in deiner Wohnung?",
+                "Der Prospektwert gilt nur, wenn Heizkörper bisher Tag und Nacht ungebremst durchliefen.",
+                "Wer normal heizt, spart realistisch 5 bis 12 %, also rund 95 € pro Winter.",
+                "Im kostenlosen Rechner siehst du sofort deine Amortisation und welche M30-Ventile ohne Bridge passen.",
+                "Tippe unten auf @ecobackde: Über getecoback punkt com schrägstrich go im Kanalprofil prüfst du dein Ventil direkt.",
             ],
-            "description": "Smarte Heizkörperthermostate: Ventil prüfen & echte Amortisation berechnen: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+            "description": (
+                "Smarte Heizkörperthermostate: Ventil prüfen & echte Amortisation berechnen.\n\n"
+                f"📲 Alle Rechner aus den Shorts: {BIO_GO_URL}\n"
+                "📐 Direkt zum Ratgeber: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
+            ),
             "tags": ["Smarte Thermostate", "Heizkosten sparen", "Heizkörperthermostat", "Fritz DECT 302", "Energiesparen", "Shorts"],
-            "pinned_comment": "📐 Direkt zum kostenlosen Ventil- & Amortisations-Rechner: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+            "pinned_comment": f"📲 Alle Rechner & Ventil-Checks im @ecobackde Kanalprofil: {BIO_GO_URL}",
         }
 
     creds = None if dry_run else build_youtube_credentials()
@@ -965,7 +1151,11 @@ def main() -> None:
         )
 
         if dry_run:
-            print(f"DRY-RUN COMPLETE & ALL QA GATES PASSED: {final_mp4} | Contact sheet: {qa_report['contact_sheet_path']}")
+            print(
+                f"DRY-RUN COMPLETE & ALL 6 QA GATES PASSED: {final_mp4}\n"
+                f"  Contact sheet: {qa_report['contact_sheet_path']}\n"
+                f"  50% Midpoint thumb: {qa_report.get('midpoint_thumb_path')} (dHash={qa_report.get('thumb_dhash')})"
+            )
             continue
 
         youtube = build("youtube", "v3", credentials=creds)
@@ -985,6 +1175,7 @@ def main() -> None:
                 "video_id": video_id,
                 "youtube_url": youtube_url,
                 "guide_url": plan["target_url"],
+                "topic_domain": plan["topic_domain"],
                 "title": meta["title"],
                 "opening_hook": meta["beats"][0],
                 "angle_index": plan["angle_index"],
@@ -993,13 +1184,18 @@ def main() -> None:
                 "visual_archetype": plan["visual_archetype_id"],
                 "duration_sec": qa_report["duration_sec"],
                 "qa_score": qa_report["overall_qa_score"],
+                "thumb_dhash": qa_report.get("thumb_dhash"),
+                "thumb_rgb": qa_report.get("thumb_rgb"),
                 "pipeline_version": PIPELINE_VERSION,
                 "comment_id": comment_id,
                 "published_at": published_at,
             }
         )
         save_history(history)
-        print(f"PUBLISHED VERIFIED 30s+ SHORT: {youtube_url} (duration={qa_report['duration_sec']}s, QA={qa_report['overall_qa_score']}/10)")
+        print(
+            f"PUBLISHED VERIFIED CINEMA SHORT: {youtube_url} "
+            f"(duration={qa_report['duration_sec']}s, QA={qa_report['overall_qa_score']}/10, dHash={qa_report.get('thumb_dhash')})"
+        )
 
 
 if __name__ == "__main__":

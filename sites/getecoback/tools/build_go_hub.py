@@ -8,11 +8,16 @@ it never cannibalizes canonical /guide/*.html search rankings.
 from __future__ import annotations
 
 from html import escape
+import json
 from pathlib import Path
+import re
 import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = ROOT.parent.parent
 OUT = ROOT / "site" / "go.html"
+SHORTS_HISTORY = REPO_ROOT / "ecoback_shorts" / "published_history.json"
+GONE_FILE = ROOT / "tools" / "gone_pages.txt"
 CANONICAL = "https://getecoback.com/go.html"
 CAMPAIGN_PARAMS = {
     "utm_source": "youtube",
@@ -80,6 +85,61 @@ def _tracked_href(path: str, fragment: str, card_id: str) -> str:
     return url
 
 
+def _load_latest_shorts_cards(limit: int = 3) -> list[tuple[str, str, str, str, str]]:
+    """Return up to `limit` newest unique (card_id, icon, title, desc, path) from published_history.json."""
+    if not SHORTS_HISTORY.is_file():
+        return []
+    gone_slugs: set[str] = set()
+    if GONE_FILE.is_file():
+        for ln in GONE_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            s = ln.split("#", 1)[0].strip()
+            if s:
+                gone_slugs.add(s)
+
+    try:
+        data = json.loads(SHORTS_HISTORY.read_text(encoding="utf-8"))
+        records = [r for r in (data.get("records") or []) if isinstance(r, dict)]
+    except Exception:
+        return []
+
+    seen_paths: set[str] = set()
+    latest: list[tuple[str, str, str, str, str]] = []
+    for rec in reversed(records):
+        guide_url = str(rec.get("guide_url") or "").strip()
+        if not guide_url.startswith("https://getecoback.com/"):
+            continue
+        path = urllib.parse.urlsplit(guide_url).path or ""
+        if not path or path in {"/", "/index.html", "/go.html"} or path in seen_paths:
+            continue
+        slug = Path(path).stem
+        if slug in gone_slugs or re.search(r"cbam|eudr", path, re.I):
+            continue
+        local_html = ROOT / "site" / path.lstrip("/")
+        if not local_html.is_file():
+            continue
+
+        raw_title = str(rec.get("title") or "").strip()
+        clean_title = re.sub(r"#shorts\b", "", raw_title, flags=re.I)
+        clean_title = re.sub(r"\s*\|\s*EcoBack.*$", "", clean_title, flags=re.I).strip(" -–·:")
+        if not clean_title:
+            html_txt = local_html.read_text(encoding="utf-8", errors="ignore")
+            m_h1 = re.search(r"<h1[^>]*>([\s\S]*?)</h1>", html_txt, re.I)
+            clean_title = re.sub(r"<[^>]+>", "", m_h1.group(1)).strip() if m_h1 else slug
+
+        hook = str(rec.get("opening_hook") or "").strip()
+        desc = hook if (hook and not re.search(r"cbam|eudr", hook, re.I)) else "Direkt zum besprochenen Online-Rechner & Praxis-Check aus dem aktuellen Short."
+        if len(desc) > 115:
+            desc = desc[:112].rstrip() + "…"
+
+        seen_paths.add(path)
+        card_id = f"latest-{slug[:28]}"
+        icon = "🎬" if len(latest) == 0 else "▶️"
+        latest.append((card_id, icon, clean_title, desc, path))
+        if len(latest) >= limit:
+            break
+    return latest
+
+
 TAG = "getecoback-21"
 VERIFIED_SHORTS_PICKS = (
     ("meaco-two-12", "B0D2Q8DF1M", "MeacoDry Arete Two 12L", "Wohnraum & Keller · 1,97 L/Tag bei 10 °C / 60 % RH"),
@@ -92,8 +152,36 @@ VERIFIED_SHORTS_PICKS = (
 
 
 def render() -> str:
+    latest_shorts = _load_latest_shorts_cards(limit=3)
+    latest_paths = {p for _, _, _, _, p in latest_shorts}
+
+    latest_items = []
+    for idx, (card_id, icon, title, desc, path) in enumerate(latest_shorts):
+        href = escape(_tracked_href(path, "", card_id), quote=True)
+        badge_tag = '<span class="go-new-pill">NEU</span> ' if idx == 0 else ""
+        latest_items.append(
+            f'<a class="go-card go-card-latest" href="{href}" data-go-card="{escape(card_id, quote=True)}">'
+            f'<span class="go-icon" aria-hidden="true">{icon}</span>'
+            f'<span class="go-body"><strong>{badge_tag}{escape(title)}</strong><span>{escape(desc)}</span></span>'
+            f'<span class="go-arrow" aria-hidden="true">→</span></a>'
+        )
+
+    latest_block = ""
+    if latest_items:
+        latest_block = (
+            '<section class="go-latest" aria-labelledby="go-latest-title">'
+            '<div class="go-picks-head">'
+            '<h2 id="go-latest-title">🎬 Neu aus unseren aktuellen Shorts</h2>'
+            '<span class="go-ad">1-Klick zum Rechner</span>'
+            '</div>'
+            f'<nav class="go-list" aria-label="Aktuelle YouTube Shorts">{"".join(latest_items)}</nav>'
+            '</section>'
+        )
+
     card_items = []
     for card_id, icon, title, desc, path, frag in CARDS:
+        if path in latest_paths:
+            continue
         href = escape(_tracked_href(path, frag, card_id), quote=True)
         card_items.append(
             f'<a class="go-card" href="{href}" data-go-card="{escape(card_id, quote=True)}">'
@@ -139,6 +227,9 @@ def render() -> str:
   .go-top h1 {{ margin:0 0 6px; font-size:22px; line-height:1.25; }}
   .go-top p {{ margin:0 auto; max-width:46ch; font-size:14px; color:rgba(255,255,255,.88); }}
   main {{ max-width:560px; margin:0 auto; padding:16px 14px 28px; }}
+  .go-latest {{ margin:0 0 18px; padding:13px 14px; background:#eaf4fc; border:1.5px solid #9dc6e6; border-radius:14px; }}
+  .go-card-latest {{ border-color:#b8d7ef; }}
+  .go-new-pill {{ display:inline-block; padding:1px 7px; margin-right:5px; border-radius:6px; background:#075444; color:#fff; font-size:11px; font-weight:800; vertical-align:middle; }}
   .go-picks {{ margin:0 0 18px; padding:13px 14px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 2px 6px rgba(10,77,122,.05); }}
   .go-picks-head {{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px; }}
   .go-picks-head h2 {{ margin:0; font-size:16px; color:var(--brand); }}
@@ -174,6 +265,7 @@ def render() -> str:
   <p>Wähle direkt den passenden Rechner, Check oder das besprochene Gerät — kostenlos, im Browser und ohne Anmeldung.</p>
 </header>
 <main>
+  {latest_block}
   <!--EB_GO_VERIFIED--><section class="go-picks" aria-labelledby="go-picks-title">
     <div class="go-picks-head">
       <h2 id="go-picks-title">Geprüfte Geräte aus den Shorts</h2>
@@ -245,6 +337,11 @@ def render() -> str:
 
 def main() -> int:
     html = render()
+    if OUT.exists():
+        prev = OUT.read_text(encoding="utf-8", errors="ignore")
+        m_tail = re.search(r"(<!--EB_TRACK-->[\s\S]*?)</body>", prev)
+        if m_tail and "<!--EB_TRACK-->" not in html:
+            html = html.replace("</body>", f"{m_tail.group(1)}</body>", 1)
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != html:
         OUT.write_text(html, encoding="utf-8")
     print(f"build_go_hub: wrote {OUT.relative_to(ROOT)} ({len(CARDS)} Shorts cards)")

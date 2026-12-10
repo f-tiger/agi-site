@@ -30,14 +30,14 @@ function parseArgs(argv) {
   const out = {
     route: '/waeschetrockner-oder-luftentfeuchter.html',
     outDir: '/tmp/ecoback-ui-demo',
-    durationSec: 13.5,
+    durationSec: 6.0,
   };
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--route=')) out.route = arg.slice('--route='.length).trim() || out.route;
     else if (arg.startsWith('--out=')) out.outDir = arg.slice('--out='.length).trim() || out.outDir;
     else if (arg.startsWith('--duration=')) {
       const v = Number(arg.slice('--duration='.length));
-      if (Number.isFinite(v) && v >= 6 && v <= 30) out.durationSec = v;
+      if (Number.isFinite(v) && v >= 3.5 && v <= 30) out.durationSec = v;
     }
   }
   if (!out.route.startsWith('/')) out.route = '/' + out.route;
@@ -93,12 +93,14 @@ function parseArgs(argv) {
   });
 
   try {
-    const width = 540;
-    const height = 860;
+    const width = 420;
+    const height = 680;
+    const videoWidth = 840;
+    const videoHeight = 1360;
     const context = await browser.newContext({
       viewport: { width, height },
-      deviceScaleFactor: 1,
-      recordVideo: { dir: args.outDir, size: { width, height } },
+      deviceScaleFactor: 2,
+      recordVideo: { dir: args.outDir, size: { width: videoWidth, height: videoHeight } },
     });
     const page = await context.newPage();
     const recordingStartedMs = Date.now();
@@ -190,13 +192,13 @@ function parseArgs(argv) {
     };
 
     const dur = args.durationSec;
-    const t1 = dur * 0.20;
-    const t2 = dur * 0.52;
-    const t3 = dur * 0.80;
+    const t1 = dur * 0.14;
+    const t2 = dur * 0.54;
+    const t3 = dur * 0.84;
 
-    // Phase A (0 -> t1): Hero headline & opening move
+    // Phase A (0 -> t1): Brief headline anchor then immediate jump to interactive calculator
     const h1Text = (await page.locator('h1').first().textContent().catch(() => '')) || '';
-    await page.mouse.move(width * 0.52, 180, { steps: 12 });
+    await page.mouse.move(width * 0.52, 160, { steps: 8 });
     await waitUntilSec(t1);
 
     // Phase B (t1 -> t2): Interactive calculator / presets / range or number input
@@ -244,9 +246,9 @@ function parseArgs(argv) {
         interactedCalculator = true;
       }
     } else {
-      await page.evaluate(() => window.scrollBy({ top: 380, behavior: 'smooth' }));
-      await page.waitForTimeout(650);
-      await page.mouse.move(width * 0.58, height * 0.46, { steps: 14 });
+      await page.evaluate(() => window.scrollBy({ top: 340, behavior: 'smooth' }));
+      await page.waitForTimeout(420);
+      await page.mouse.move(width * 0.58, height * 0.46, { steps: 10 });
     }
     await waitUntilSec(t2);
 
@@ -259,24 +261,18 @@ function parseArgs(argv) {
     if (cardLoc) {
       foundSchnellCheck = true;
       await moveCursorToLocator(cardLoc);
-      await page.waitForTimeout(700);
-      const secondCard = page.locator('.schnellcheck-card').nth(1);
-      if ((await secondCard.count()) > 0) {
-        await secondCard.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' })).catch(() => {});
-        await page.waitForTimeout(550);
-        await moveCursorToLocator(secondCard);
-      }
+      await page.waitForTimeout(450);
     } else {
-      await page.evaluate(() => window.scrollBy({ top: 420, behavior: 'smooth' }));
-      await page.waitForTimeout(650);
-      await page.mouse.move(width * 0.44, height * 0.54, { steps: 14 });
+      await page.evaluate(() => window.scrollBy({ top: 360, behavior: 'smooth' }));
+      await page.waitForTimeout(420);
+      await page.mouse.move(width * 0.44, height * 0.54, { steps: 10 });
     }
     await waitUntilSec(t3);
 
-    // Phase D (t3 -> dur + 0.6s): Highlight final comparison or primary table row cleanly
-    await page.evaluate(() => window.scrollBy({ top: 240, behavior: 'smooth' }));
-    await page.mouse.move(width * 0.5, height * 0.48, { steps: 12 });
-    await waitUntilSec(dur + 0.6);
+    // Phase D (t3 -> dur + 0.5s): Highlight verified Amazon.de / Schnell-Check action cleanly
+    await page.evaluate(() => window.scrollBy({ top: 180, behavior: 'smooth' }));
+    await page.mouse.move(width * 0.5, height * 0.5, { steps: 10 });
+    await waitUntilSec(dur + 0.5);
 
     const video = page.video();
     await context.close();
@@ -286,8 +282,8 @@ function parseArgs(argv) {
       videoPath: rawWebmPath,
       offsetSec: Number(offsetSec.toFixed(3)),
       durationSec: dur,
-      width,
-      height,
+      width: videoWidth,
+      height: videoHeight,
       route: args.route,
       h1: h1Text.trim().slice(0, 140),
       interactedCalculator,

@@ -67,7 +67,7 @@ jobs:
           pip install -r ecoback_shorts/requirements.txt
           PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py
 
-      - name: Generate, run 6-Gate Pre-Publish QA & upload verified 30-36s Short
+      - name: Generate, run 6-Gate Anti-Clone QA & upload verified 24-29s Dual-Veo Cinema Short
         env:
           PYTHONPATH: .
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
@@ -80,13 +80,14 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python ecoback_shorts/run_daily_short.py
 
-      - name: Upload 8-Frame QA Contact Sheet & QA Report Artifacts
+      - name: Upload 8-Frame QA Contact Sheet, 50% Midpoint Thumbnail & QA Report Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ecoback-short-qa-evidence-${{ github.run_id }}
           path: |
             /tmp/ecoback-short-qa/**/qa_contact_sheet.jpg
+            /tmp/ecoback-short-qa/**/qa_midpoint_thumb.jpg
             /tmp/ecoback-short-qa/**/qa_report.json
           retention-days: 14
           if-no-files-found: warn
@@ -102,7 +103,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(shorts): record verified 30s+ hybrid Short & QA score [skip ci]"
+          git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & thumbnail dHash [skip ci]"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               exit 0

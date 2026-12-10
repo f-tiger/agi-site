@@ -1,12 +1,12 @@
-"""30-36s 4-Scene Hybrid YouTube Shorts Renderer for EcoBack (1080x1920, 25fps).
+"""24-29s Cinema-First Dual-Veo Hybrid YouTube Shorts Renderer for EcoBack (1080x1920, 25fps).
 
-Combines:
-  - Scene 1: Veo 3.1 silent cinematic 9:16 visual hook (or animated Ken-Burns preview) + Top Hook Headline Card
-  - Scene 2: Progressive 2-stage ARD-Quarks-style Split Data Infographic (Beat 2 -> Beat 3) with smooth motion
-  - Scene 3: Real live Playwright mobile UI walkthrough (`capture_page_demo.cjs`) inside safe-zone browser chrome
-  - Scene 4: 30-Second Takeaway Checklist & Memorable Safe-Zone `getecoback.com` End-Card
-  - Audio: Deterministic German neural voiceover (`edge-tts`, 4 rotating voices) measured to exact millisecond
-           boundaries + 4 rotating original ambient musical scores ducked under speech (-15 LUFS).
+Architecture (`hybrid-cinema-26s-v3`):
+  - Segment 1A (Beat 1, ~0.0-4.8s): Full-bleed Veo 3.1 Clip A (topic-matched German home scene) + floating top pill & stroked hook headline (zero dark top box blocking frame 0.0s).
+  - Segment 1B (Beat 2, ~4.8-9.8s): 1.18x optical punch-in cut on Clip A + compact floating translucent myth/trap pill.
+  - Segment 2  (Beat 3, ~9.8-16.8s — COVERS t=50% YOUTUBE AUTO-THUMBNAIL!): Full-bleed Veo 3.1 Clip B (distinct macro physical proof shot) + 1 of 4 distinct German Consumer-TV editorial HUD layouts (>62% unobstructed photorealistic background + giant mobile-legible hero number).
+  - Segment 3  (Beat 4, ~16.8-22.4s): Crisp 2x retina Playwright live calculator & Schnell-Check walkthrough over bright frosted moving footage backdrop.
+  - Segment 4  (Beat 5, ~22.4-26.8s): High-converting `@ecobackde -> getecoback.com/go` bio-funnel action card over live moving blurred footage + seamless syntactic loop back to Beat 1.
+  - Captions: Brisk 2-line sub-beat phrase captions (~2.2s cadence) inside YouTube Shorts safe zone with highlighted numbers/units.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 
 import edge_tts
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import soundfile as sf
 
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -35,22 +35,84 @@ VOICE_POOL = [
     "de-DE-AmalaNeural",
 ]
 
+# 4 Distinct German Consumer-TV Editorial Skins (distinct palette, HUD layout & color mood)
+FORMAT_SKINS = [
+    {
+        "badge": "EURO-KOSTENCHECK",
+        "layout": "amber_receipt",
+        "pill_bg": (245, 158, 11, 248),
+        "pill_fg": (28, 25, 23, 255),
+        "card_bg": (255, 251, 235, 238),
+        "card_border": (217, 119, 6, 255),
+        "hero_fg": (120, 53, 15, 255),
+        "sub_fg": (68, 64, 60, 255),
+        "accent_hex": "#f59e0b",
+        "caption_hi": (251, 191, 36, 255),
+        "sky_top": (246, 224, 186),
+        "wall_mid": (229, 204, 168),
+        "floor_bot": (156, 112, 72),
+    },
+    {
+        "badge": "PRAXIS-DUELL A vs. B",
+        "layout": "split_duel",
+        "pill_bg": (2, 132, 199, 248),
+        "pill_fg": (255, 255, 255, 255),
+        "card_bg": (240, 249, 255, 238),
+        "card_border": (2, 132, 199, 255),
+        "hero_fg": (12, 74, 110, 255),
+        "sub_fg": (51, 65, 85, 255),
+        "accent_hex": "#0284c7",
+        "caption_hi": (56, 189, 248, 255),
+        "sky_top": (208, 232, 248),
+        "wall_mid": (232, 240, 246),
+        "floor_bot": (164, 178, 192),
+    },
+    {
+        "badge": "MYTHOS vs. BAUPHYSIK",
+        "layout": "crimson_stamp",
+        "pill_bg": (220, 38, 38, 248),
+        "pill_fg": (255, 255, 255, 255),
+        "card_bg": (254, 242, 242, 238),
+        "card_border": (220, 38, 38, 255),
+        "hero_fg": (153, 27, 27, 255),
+        "sub_fg": (51, 65, 85, 255),
+        "accent_hex": "#dc2626",
+        "caption_hi": (253, 224, 71, 255),
+        "sky_top": (196, 214, 230),
+        "wall_mid": (224, 231, 238),
+        "floor_bot": (132, 148, 164),
+    },
+    {
+        "badge": "30-SEK-MESSPROTOKOLL",
+        "layout": "emerald_gauge",
+        "pill_bg": (5, 150, 105, 248),
+        "pill_fg": (255, 255, 255, 255),
+        "card_bg": (236, 253, 245, 238),
+        "card_border": (5, 150, 105, 255),
+        "hero_fg": (6, 78, 59, 255),
+        "sub_fg": (45, 62, 56, 255),
+        "accent_hex": "#059669",
+        "caption_hi": (110, 231, 183, 255),
+        "sky_top": (214, 242, 230),
+        "wall_mid": (238, 246, 241),
+        "floor_bot": (176, 154, 124),
+    },
+]
+
+# Keep FORMAT_BADGES exported for any legacy caller compatibility
 FORMAT_BADGES = [
-    ("EURO-KOSTENCHECK", "#f59e0b", "#451a03"),
-    ("GERÄTE-DUELL A vs. B", "#38bdf8", "#082f49"),
-    ("DATENBLATT-IRRTUM", "#fb7185", "#4c0519"),
-    ("30-SEK-MESSPROTOKOLL", "#34d399", "#022c22"),
+    (s["badge"], s["accent_hex"], "#ffffff") for s in FORMAT_SKINS
 ]
 
 SCORE_PRESETS = [
-    {"bpm": 104, "notes": [220.0, 261.63, 329.63, 392.0, 196.0, 246.94, 293.66, 392.0]},
-    {"bpm": 108, "notes": [246.94, 293.66, 369.99, 440.0, 220.0, 277.18, 329.63, 440.0]},
-    {"bpm": 98, "notes": [196.0, 246.94, 293.66, 369.99, 174.61, 220.0, 261.63, 349.23]},
-    {"bpm": 112, "notes": [261.63, 329.63, 392.0, 493.88, 220.0, 261.63, 329.63, 440.0]},
+    {"bpm": 108, "notes": [220.0, 261.63, 329.63, 392.0, 196.0, 246.94, 293.66, 392.0]},
+    {"bpm": 112, "notes": [246.94, 293.66, 369.99, 440.0, 220.0, 277.18, 329.63, 440.0]},
+    {"bpm": 102, "notes": [196.0, 246.94, 293.66, 369.99, 174.61, 220.0, 261.63, 349.23]},
+    {"bpm": 116, "notes": [261.63, 329.63, 392.0, 493.88, 220.0, 261.63, 329.63, 440.0]},
 ]
 
 HIGHLIGHT_TOKEN_RE = re.compile(
-    r"^(?:[+\-~≈]?\d+[.,]?\d*(?:–\d+[.,]?\d*)?(?:%|°C|€)?|€|%|°C|kWh|Wh|W|ct/kWh|Rp\./kWh|ct|L/Tag|Liter|m²|qm|dB\(A\)|Std\.?|Min\.?)$",
+    r"^(?:[+\-~≈<>]?\d+[.,]?\d*(?:[–-]\d+[.,]?\d*)?(?:%|°C|€)?|€|%|°C|kWh|Wh|W|ct/kWh|Rp\./kWh|ct|L/Tag|Liter|m²|qm|dB\(A\)|Std\.?|Min\.?)$",
     re.I,
 )
 
@@ -62,7 +124,13 @@ def _font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
         return ImageFont.load_default()
 
 
-def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_width: int, max_lines: int = 3) -> list[str]:
+def _wrap_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.ImageFont,
+    max_width: int,
+    max_lines: int = 3,
+) -> list[str]:
     words = str(text or "").strip().split()
     if not words:
         return []
@@ -87,6 +155,35 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont,
     return lines
 
 
+def split_beat_into_subcaptions(beat_text: str, st: float, en: float) -> list[tuple[float, float, str]]:
+    """Split a ~4.5-5.5s spoken beat into 2 punchy 1-2 line sub-captions (~2.2s cadence)."""
+    clean = re.sub(r"\s+", " ", str(beat_text or "").strip())
+    words = clean.split()
+    dur = max(0.6, en - st)
+    if len(words) <= 7 or dur < 3.1:
+        return [(round(st, 3), round(en, 3), clean)]
+
+    # Prefer natural German clause boundary near midpoint
+    mid = len(words) // 2
+    best_split = mid
+    for idx in range(max(3, mid - 3), min(len(words) - 2, mid + 4)):
+        if words[idx - 1].endswith((",", ";", ":", "—", "–", "?")):
+            best_split = idx
+            break
+
+    part_a = " ".join(words[:best_split]).strip()
+    part_b = " ".join(words[best_split:]).strip()
+    if not part_a or not part_b:
+        return [(round(st, 3), round(en, 3), clean)]
+
+    ratio_a = max(0.32, min(0.68, len(part_a) / max(1, len(part_a) + len(part_b))))
+    t_mid = round(st + dur * ratio_a, 3)
+    return [
+        (round(st, 3), t_mid, part_a),
+        (t_mid, round(en, 3), part_b),
+    ]
+
+
 async def _synthesize_tts_beats(beats: list[str], voice: str, rate: str, work_dir: Path) -> list[Path]:
     out_paths: list[Path] = []
     for idx, text in enumerate(beats):
@@ -103,17 +200,17 @@ def build_measured_audio_timeline(
     score_index: int,
     work_dir: Path,
 ) -> tuple[Path, list[tuple[float, float]], float]:
-    """Synthesize all 6 German narration beats, measure exact durations, enforce >=28s total, and mix ducked score."""
-    if len(beats) < 6:
-        raise ValueError(f"Expected 6 narration beats for 30s+ Short, got {len(beats)}")
+    """Synthesize 5 (or 6) German narration beats, lock into 23.5-30.5s high-APV window, and mix ducked score."""
+    active_beats = [str(b).strip() for b in beats if str(b).strip()][:6]
+    if len(active_beats) < 5:
+        raise ValueError(f"Expected 5 narration beats for 24-29s Short, got {len(active_beats)}")
 
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    # Adaptive broadcast rate: +8% default; speed up to +18% if >42s, or slow to -4% if <27.6s
     def _synth_and_measure(rate_str: str) -> tuple[list[np.ndarray], float]:
         for old in work_dir.glob("beat_*.mp3"):
             old.unlink(missing_ok=True)
-        mp3_files = asyncio.run(_synthesize_tts_beats(beats[:6], voice, rate_str, work_dir))
+        mp3_files = asyncio.run(_synthesize_tts_beats(active_beats, voice, rate_str, work_dir))
         arrays: list[np.ndarray] = []
         for idx, mp3 in enumerate(mp3_files):
             wav_p = work_dir / f"beat_{idx}.wav"
@@ -125,27 +222,26 @@ def build_measured_audio_timeline(
             arrays.append(samples)
         return arrays, sum(len(a) / SAMPLE_RATE for a in arrays)
 
-    gap_sec, tail_hold = 0.28, 0.85
-    wav_arrays, spoken_sum = _synth_and_measure("+8%")
-    projected_total = 0.28 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+    gap_sec, tail_hold = 0.20, 0.58
+    wav_arrays, spoken_sum = _synth_and_measure("+9%")
+    projected_total = 0.20 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
 
-    if projected_total > 42.0:
-        gap_sec, tail_hold = 0.22, 0.75
+    if projected_total > 31.8:
+        gap_sec, tail_hold = 0.15, 0.45
         wav_arrays, spoken_sum = _synth_and_measure("+18%")
-        projected_total = 0.28 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
-    elif projected_total < 27.6:
-        gap_sec, tail_hold = 0.44, 1.35
-        wav_arrays, spoken_sum = _synth_and_measure("-4%")
-        projected_total = 0.28 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+        projected_total = 0.18 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+    elif projected_total < 23.2:
+        gap_sec, tail_hold = 0.32, 0.85
+        wav_arrays, spoken_sum = _synth_and_measure("+0%")
+        projected_total = 0.22 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
 
-    # If still slightly under 27.6s (ultra-short sentences), pad clean editorial pauses evenly
-    if projected_total < 27.6:
-        extra = 27.8 - projected_total
+    if projected_total < 23.2:
+        extra = 23.6 - projected_total
         gap_sec += extra / (len(wav_arrays) + 1)
         tail_hold += extra / (len(wav_arrays) + 1)
 
     intervals: list[tuple[float, float]] = []
-    cursor_sec = 0.28
+    cursor_sec = 0.20
     chunks_measure: list[tuple[int, np.ndarray]] = []
     for arr in wav_arrays:
         dur = len(arr) / SAMPLE_RATE
@@ -155,8 +251,7 @@ def build_measured_audio_timeline(
         chunks_measure.append((int(round(start_s * SAMPLE_RATE)), arr))
         cursor_sec = end_s + gap_sec
 
-    # NEVER clamp below final spoken beat + tail_hold so Beat 6 is 100% complete
-    total_duration = round(max(27.8, cursor_sec - gap_sec + tail_hold), 2)
+    total_duration = round(max(23.4, cursor_sec - gap_sec + tail_hold), 2)
     total_samples = int(round(total_duration * SAMPLE_RATE))
     narration = np.zeros(total_samples, dtype=np.float32)
 
@@ -165,28 +260,27 @@ def build_measured_audio_timeline(
         if end_idx > start_idx:
             narration[start_idx:end_idx] = arr[: end_idx - start_idx]
 
-    # Synthesize rotating original ambient chord score (zero copyright claims)
     preset = SCORE_PRESETS[score_index % len(SCORE_PRESETS)]
     music = np.zeros(total_samples, dtype=np.float32)
     beat_len = 60.0 / float(preset["bpm"])
     notes = preset["notes"]
     for i, t0 in enumerate(np.arange(0.0, total_duration, beat_len / 2.0)):
         idx0 = int(t0 * SAMPLE_RATE)
-        n = min(int(0.82 * SAMPLE_RATE), total_samples - idx0)
+        n = min(int(0.76 * SAMPLE_RATE), total_samples - idx0)
         if n <= 0:
             break
         t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
         freq = float(notes[i % len(notes)])
-        tone = 0.026 * (np.sin(2 * np.pi * freq * t) + 0.20 * np.sin(4 * np.pi * freq * t)) * np.exp(-5.8 * t)
+        tone = 0.025 * (np.sin(2 * np.pi * freq * t) + 0.20 * np.sin(4 * np.pi * freq * t)) * np.exp(-6.0 * t)
         music[idx0 : idx0 + n] += tone
 
-    win = max(1, int(0.09 * SAMPLE_RATE))
+    win = max(1, int(0.08 * SAMPLE_RATE))
     env = np.convolve(np.abs(narration), np.ones(win, dtype=np.float32) / win, mode="same")
-    duck = np.where(env > 0.014, 0.34, 0.88).astype(np.float32)
+    duck = np.where(env > 0.014, 0.32, 0.85).astype(np.float32)
     t_axis = np.arange(total_samples, dtype=np.float32) / SAMPLE_RATE
-    fade = np.minimum(1.0, np.minimum(t_axis / 0.25, np.maximum(0.0, (total_duration - t_axis) / 0.65)))
+    fade = np.minimum(1.0, np.minimum(t_axis / 0.18, np.maximum(0.0, (total_duration - t_axis) / 0.45)))
 
-    mixed = np.clip((narration * 0.94 + music * duck) * fade, -0.97, 0.97)
+    mixed = np.clip((narration * 0.95 + music * duck) * fade, -0.97, 0.97)
     mix_wav = work_dir / "master_mix.wav"
     sf.write(mix_wav, mixed, SAMPLE_RATE)
     return mix_wav, intervals, total_duration
@@ -200,218 +294,456 @@ def _draw_pill_badge(
     font: ImageFont.ImageFont,
     bg_fill,
     text_fill,
-    max_right: int = 892,
-    pad_x: int = 18,
-    height: int = 44,
-    radius: int = 11,
-) -> None:
+    max_right: int = 900,
+    pad_x: int = 20,
+    height: int = 46,
+    radius: int = 14,
+) -> int:
     label = str(text or "").strip()
     while len(label) > 6 and (x + pad_x * 2 + d.textlength(label, font=font)) > max_right:
         label = label[:-2].rstrip() + "…"
-    w = int(round(d.textlength(label, font=font))) + pad_x * 2
-    d.rounded_rectangle((x, y, min(max_right, x + w), y + height), radius=radius, fill=bg_fill)
+    w = min(max_right - x, int(round(d.textlength(label, font=font))) + pad_x * 2)
+    d.rounded_rectangle((x, y, x + w, y + height), radius=radius, fill=bg_fill)
     d.text((x + pad_x, y + (height - 24) // 2 - 1), label, font=font, fill=text_fill)
+    return w
+
+
+def _draw_stroked_text(
+    d: ImageDraw.ImageDraw,
+    pos: tuple[float, float],
+    text: str,
+    font: ImageFont.ImageFont,
+    fill=(255, 255, 255, 255),
+    stroke_fill=(10, 15, 26, 235),
+    stroke_width: int = 4,
+) -> None:
+    d.text(pos, text, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill)
+
+
+def render_synthetic_architectural_broll_png(
+    angle_index: int,
+    variant: int,
+    topic_domain: str,
+    out_png: Path,
+) -> None:
+    """Bright, high-entropy daylight European home backdrop for offline unit tests / Veo fallback (never dark PPT!)."""
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    w, h = 1080, 1920
+    yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    xx = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+
+    top_c = np.array(skin["sky_top"], dtype=np.float32)
+    mid_c = np.array(skin["wall_mid"], dtype=np.float32)
+    bot_c = np.array(skin["floor_bot"], dtype=np.float32)
+
+    # Vertical architectural room gradient + sunlit diagonal window beam + natural wood/plaster micro-texture
+    blend_upper = np.clip(yy / 0.62, 0.0, 1.0)[..., None]
+    blend_lower = np.clip((yy - 0.62) / 0.38, 0.0, 1.0)[..., None]
+    rgb = top_c * (1.0 - blend_upper) + mid_c * blend_upper
+    rgb = rgb * (1.0 - blend_lower) + bot_c * blend_lower
+
+    phase = 0.25 * variant + (hash(topic_domain) % 7) * 0.11
+    sun_beam = 30.0 * np.exp(-(((xx - (0.30 + 0.28 * (variant % 2))) * 1.35 + (yy - 0.28) * 0.65) ** 2) / 0.11)
+    vignette = -16.0 * ((xx - 0.5) ** 2 + (yy - 0.52) ** 2)
+    subtle_wave = 5.0 * np.sin(xx * 5.2 + phase) + 4.0 * np.cos(yy * 4.1 - phase)
+    rgb = np.clip(rgb + sun_beam[..., None] + vignette[..., None] + subtle_wave[..., None], 32, 252).astype(np.uint8)
+
+    im = Image.fromarray(rgb, mode="RGB")
+    d = ImageDraw.Draw(im, "RGBA")
+
+    scene_mode = (angle_index + variant * 2) % 4
+    if scene_mode == 0:
+        # Scene A: Tall German sunlit casement window + stone sill + panel radiator ribs
+        d.rounded_rectangle((110, 170, 960, 990), radius=18, fill=(245, 250, 255, 170), outline=(255, 255, 255, 238), width=12)
+        d.line([(535, 170), (535, 990)], fill=(255, 255, 255, 238), width=14)
+        d.line([(110, 580), (960, 580)], fill=(255, 255, 255, 228), width=12)
+        d.rectangle((70, 990, 1000, 1044), fill=(214, 208, 198, 245))
+        d.rounded_rectangle((140, 1085, 930, 1470), radius=18, fill=(244, 245, 247, 245), outline=(203, 213, 225, 255), width=4)
+        for rx in range(185, 900, 48):
+            d.line([(rx, 1110), (rx, 1445)], fill=(216, 224, 234, 255), width=7)
+    elif scene_mode == 1:
+        # Scene B: Utility laundry room split — circular dryer drum porthole left + slim white dehumidifier right
+        d.rectangle((0, 790, 1080, 1920), fill=(198, 186, 170, 185))
+        d.rounded_rectangle((64, 250, 520, 820), radius=28, fill=(246, 248, 250, 245), outline=(180, 194, 210, 255), width=6)
+        d.ellipse((132, 370, 452, 690), fill=(92, 118, 142, 225), outline=(215, 224, 234, 255), width=16)
+        d.rounded_rectangle((576, 330, 980, 830), radius=36, fill=(252, 253, 255, 248), outline=skin["card_border"], width=6)
+        d.rounded_rectangle((632, 540, 924, 775), radius=18, fill=(186, 230, 253, 215), outline=(125, 211, 252, 245), width=4)
+    elif scene_mode == 2:
+        # Scene C: Diagonal winter skylight & circular thermo-hygrometer dial on dark walnut shelf
+        d.polygon([(0, 120), (740, 120), (480, 760), (0, 760)], fill=(255, 255, 255, 110))
+        d.rectangle((0, 690, 1080, 760), fill=(112, 82, 56, 240))
+        d.ellipse((310, 210, 790, 690), fill=(250, 252, 255, 246), outline=(148, 163, 184, 255), width=14)
+        d.ellipse((368, 268, 732, 632), fill=(226, 238, 248, 245), outline=skin["card_border"], width=6)
+        d.line([(550, 450), (668, 344)], fill=(220, 38, 38, 245), width=10)
+    else:
+        # Scene D: Modern timber-slat living room wall + minimalist infrared panel & radiator valve macro right
+        for sx in range(40, 520, 38):
+            d.rectangle((sx, 140, sx + 22, 920), fill=(184, 142, 98, 210))
+        d.rounded_rectangle((548, 190, 996, 760), radius=24, fill=(252, 252, 250, 248), outline=(203, 213, 225, 255), width=7)
+        d.ellipse((680, 370, 880, 570), fill=skin["pill_bg"], outline=(255, 255, 255, 255), width=10)
+
+    im = im.filter(ImageFilter.GaussianBlur(radius=0.6))
+    im.save(out_png)
 
 
 def render_hook_top_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
-    """Transparent 1080x1920 overlay for Scene 1 top hook card (strictly inside safe zone)."""
+    """Floating Cold-Open Hook Overlay (NO giant dark rectangle blocking top 25% of frame 0.0s!)."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    badge_text, accent_hex, badge_text_hex = FORMAT_BADGES[angle_index % len(FORMAT_BADGES)]
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
 
-    # Safe-zone card x=56..928, y=138..428
-    d.rounded_rectangle((56, 138, 928, 428), radius=24, fill=(10, 18, 32, 228), outline=accent_hex, width=3)
-    f_badge = _font(BOLD_FONT, 21)
-    _draw_pill_badge(d, 82, 162, f"ECOBACK · {badge_text}", f_badge, accent_hex, badge_text_hex, max_right=900)
+    # Soft translucent top gradient scrim (max alpha 115 -> real footage remains clearly visible right behind!)
+    for y in range(0, 390):
+        alpha = int(max(0.0, 112.0 * (1.0 - (y / 390.0) ** 1.35)))
+        d.line([(0, y), (1080, y)], fill=(10, 16, 28, alpha))
 
-    f_hook = _font(BOLD_FONT, 39)
-    hook_headline = str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
-    lines = _wrap_lines(d, hook_headline, f_hook, max_width=812, max_lines=3)
-    y = 226
-    for ln in lines:
-        d.text((84, y), ln, font=f_hook, fill=(248, 250, 252, 255))
-        y += 51
-
-    im.save(out_png)
-
-
-def render_scene2_infographic(meta: dict, angle_index: int, stage: int, out_png: Path) -> None:
-    """1080x1920 high-contrast Split Data Comparison Card (Stage 1: Problem/Lab, Stage 2: + Real Apartment Math)."""
-    im = Image.new("RGB", (1080, 1920), (11, 19, 34))
-    d = ImageDraw.Draw(im)
-    badge_text, accent_hex, _ = FORMAT_BADGES[angle_index % len(FORMAT_BADGES)]
-
-    # Decorative grid lines for broadcast studio look
-    for gy in range(140, 1560, 120):
-        d.line([(48, gy), (930, gy)], fill=(25, 39, 64), width=1)
-
-    f_kicker = _font(BOLD_FONT, 23)
-    f_h2 = _font(BOLD_FONT, 42)
-    f_lbl = _font(BOLD_FONT, 25)
-    f_big = _font(BOLD_FONT, 52)
-    f_body = _font(REGULAR_FONT, 28)
-    f_small = _font(REGULAR_FONT, 21)
-    f_pill = _font(BOLD_FONT, 20)
-
-    d.text((64, 146), f"PRAXIS-DATENVERGLEICH · {badge_text}", font=f_kicker, fill=accent_hex)
-    sec_title = str(meta.get("card_heading") or "Hersteller-Angabe vs. Realer Alltag")
-    y = 188
-    for ln in _wrap_lines(d, sec_title, f_h2, max_width=840, max_lines=2):
-        d.text((64, y), ln, font=f_h2, fill=(248, 250, 252))
-        y += 52
-
-    # Top Box (Myth / Brochure / High-Cost Trap) — x=60..920, y=325..745
-    d.rounded_rectangle((60, 325, 920, 745), radius=26, fill=(32, 23, 36), outline="#fb7185", width=3)
-    left_label = str(meta.get("card_left_label") or "TYPISCHE FALLE / LABORWERT")
-    _draw_pill_badge(d, 88, 353, left_label, f_pill, "#fb7185", (45, 6, 18), max_right=892)
-
-    left_val = str(meta.get("card_left_value") or "2.000 W Dauerlast")
-    yv = 424
-    for ln in _wrap_lines(d, left_val, f_big, max_width=790, max_lines=2):
-        d.text((88, yv), ln, font=f_big, fill="#fda4af")
-        yv += 62
-
-    left_sub = str(meta.get("card_left_sub") or "Optimistische Prüfbedingung ohne Wärmeverluste im Altbau.")
-    ys = max(yv + 12, 565)
-    for ln in _wrap_lines(d, left_sub, f_body, max_width=790, max_lines=3):
-        d.text((88, ys), ln, font=f_body, fill=(226, 232, 240))
-        ys += 38
-
-    # Bottom Box (Verified Apartment Physics / Exact Euro Math) — highlighted strongly on stage == 2
-    if stage >= 2:
-        d.rounded_rectangle((60, 785, 920, 1245), radius=26, fill=(14, 38, 45), outline="#34d399", width=4)
-        right_label = str(meta.get("card_right_label") or "REALER HAUSHALTS-RICHTWERT")
-        _draw_pill_badge(d, 88, 815, right_label, f_pill, "#34d399", (4, 38, 28), max_right=892)
-
-        right_val = str(meta.get("card_right_value") or "0,70 € pro Trocknung")
-        yv2 = 888
-        for ln in _wrap_lines(d, right_val, f_big, max_width=790, max_lines=2):
-            d.text((88, yv2), ln, font=f_big, fill="#6ee7b7")
-            yv2 += 62
-
-        right_sub = str(meta.get("card_right_sub") or "Exakt nachgerechnet mit deutschem Stromtarif in ct/kWh.")
-        ys2 = max(yv2 + 12, 1030)
-        for ln in _wrap_lines(d, right_sub, f_body, max_width=790, max_lines=3):
-            d.text((88, ys2), ln, font=f_body, fill=(241, 245, 249))
-            ys2 += 38
-    else:
-        d.rounded_rectangle((60, 785, 920, 1010), radius=26, fill=(18, 28, 46), outline=(51, 65, 85), width=2)
-        d.text((88, 845), "Reale Messung & Euro-Rechnung im Vergleich …", font=f_lbl, fill=(148, 163, 184))
-        d.rounded_rectangle((88, 905, 620, 935), radius=8, fill=(30, 58, 95))
-
-    source_note = str(meta.get("authority_note") or "Unabhängige Bauphysik- & Tarif-Auswertung · getecoback.com")
-    for ln in _wrap_lines(d, source_note, f_small, max_width=850, max_lines=1):
-        d.text((64, 1272), ln, font=f_small, fill=(148, 163, 184))
-    im.save(out_png)
-
-
-def render_scene3_browser_frame(meta: dict, route: str, out_png: Path) -> None:
-    """1080x1920 background + mobile browser header frame for Scene 3 live Playwright UI video."""
-    im = Image.new("RGB", (1080, 1920), (13, 23, 38))
-    d = ImageDraw.Draw(im)
-
-    d.text((64, 146), "LIVE-WERKZEUG & SCHNELL-CHECK AUF GETECOBACK.COM", font=_font(BOLD_FONT, 22), fill="#38bdf8")
-    ui_heading = str(meta.get("ui_demo_heading") or "Eigene Werte & geprüfte Geräte direkt vergleichen")
-    yh = 182
-    for ln in _wrap_lines(d, ui_heading, _font(BOLD_FONT, 34), max_width=850, max_lines=2):
-        d.text((64, yh), ln, font=_font(BOLD_FONT, 34), fill=(248, 250, 252))
-        yh += 42
-
-    # Browser outer shell (x=60..916, y=278..1312 -> inner viewport 832x968 at x=72, y=336)
-    d.rounded_rectangle((60, 278, 916, 1314), radius=22, fill=(30, 41, 59), outline="#38bdf8", width=3)
-    d.rounded_rectangle((78, 290, 898, 326), radius=10, fill=(15, 23, 42))
-    f_url = _font(BOLD_FONT, 19)
-    slug_disp = _wrap_lines(d, f"getecoback.com{route}", f_url, max_width=790, max_lines=1)[0]
-    d.text((96, 297), slug_disp, font=f_url, fill=(125, 211, 252))
-
-    im.save(out_png)
-
-
-def render_scene4_endcard(meta: dict, route: str, out_png: Path) -> None:
-    """1080x1920 Safe-Zone 30-Second Rule & Memorable Domain End-Card."""
-    im = Image.new("RGB", (1080, 1920), (9, 19, 32))
-    d = ImageDraw.Draw(im)
-
-    d.rounded_rectangle((58, 170, 922, 1285), radius=30, fill=(16, 32, 52), outline="#34d399", width=4)
+    f_badge = _font(BOLD_FONT, 22)
     _draw_pill_badge(
-        d, 90, 208, "30-SEKUNDEN-FAZIT & RECHNER", _font(BOLD_FONT, 20), "#34d399", (4, 38, 28), max_right=890, height=46
+        d,
+        58,
+        132,
+        f"ECOBACK · {skin['badge']}",
+        f_badge,
+        skin["pill_bg"],
+        skin["pill_fg"],
+        max_right=900,
+        height=46,
+        radius=23,
     )
 
-    takeaway_title = str(meta.get("takeaway_headline") or "Erst messen, dann gezielt entscheiden")
-    yt = 286
-    for ln in _wrap_lines(d, takeaway_title, _font(BOLD_FONT, 42), max_width=770, max_lines=2):
-        d.text((90, yt), ln, font=_font(BOLD_FONT, 42), fill=(248, 250, 252))
-        yt += 54
-
-    bullets = meta.get("takeaway_bullets") or [
-        "Reale Laufzeit und Raumtemperatur bestimmen die kWh.",
-        "Eigenen Stromtarif in ct/kWh im Online-Rechner prüfen.",
-        "Geprüfte Geräte-Vergleiche ohne Werbe-Mythen.",
-    ]
-    yb = max(yt + 24, 420)
-    f_bul = _font(REGULAR_FONT, 30)
-    for b_txt in bullets[:3]:
-        d.rounded_rectangle((90, yb, 890, yb + 128), radius=18, fill=(11, 22, 38), outline=(51, 65, 85), width=2)
-        ly = yb + 22
-        for ln in _wrap_lines(d, f"✓  {b_txt}", f_bul, max_width=756, max_lines=2):
-            d.text((112, ly), ln, font=f_bul, fill=(226, 232, 240))
-            ly += 40
-        yb += 148
-
-    # Prominent domain search / URL pill strictly inside safe zone
-    d.rounded_rectangle((90, 915, 890, 1235), radius=24, fill=(6, 78, 59), outline="#6ee7b7", width=3)
-    d.text((120, 948), "KOSTENLOSER ONLINE-RECHNER & RATGEBER:", font=_font(BOLD_FONT, 23), fill="#a7f3d0")
-    d.text((120, 996), "getecoback.com", font=_font(BOLD_FONT, 58), fill="#ffffff")
-    f_path = _font(BOLD_FONT, 24)
-    short_path = route.replace("/guide/", "/").replace(".html", "")
-    path_line = _wrap_lines(d, f"Ratgeber: {short_path}", f_path, max_width=730, max_lines=1)[0]
-    d.text((120, 1082), path_line, font=f_path, fill="#6ee7b7")
-    d.text((120, 1142), "Für Haushalte in Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229))
+    f_hook = _font(BOLD_FONT, 42)
+    hook_headline = str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
+    lines = _wrap_lines(d, hook_headline, f_hook, max_width=820, max_lines=2)
+    y = 196
+    for ln in lines:
+        _draw_stroked_text(d, (60, y), ln, f_hook, fill=(255, 255, 255, 255), stroke_fill=(12, 18, 30, 240), stroke_width=5)
+        y += 54
 
     im.save(out_png)
 
 
-def render_subtitle_overlay(text: str, beat_idx: int, total_beats: int, out_png: Path) -> None:
-    """Compact 1080x276 RGBA rounded subtitle card overlaid at y=1324 (clear of right icons & bottom bar) with gold numbers."""
-    im = Image.new("RGBA", (1080, 276), (0, 0, 0, 0))
+def render_beat2_trap_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+    """Compact lower-middle floating Glass HUD Pill for Beat 2 (Trap / Common Tenant Mistake), keeping >78% real video open."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f_sub = _font(BOLD_FONT, 32)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
 
-    lines = _wrap_lines(d, str(text).strip(), f_sub, max_width=812, max_lines=4)
-    box_h = max(112, 42 + len(lines) * 43)
+    _draw_pill_badge(
+        d,
+        58,
+        132,
+        f"ECOBACK · {skin['badge']}",
+        _font(BOLD_FONT, 21),
+        skin["pill_bg"],
+        skin["pill_fg"],
+        max_right=890,
+        height=44,
+        radius=22,
+    )
+
+    # Compact floating trap card at y=980..1295 (strictly above subtitle zone y=1376 and below upper camera action)
+    d.rounded_rectangle((56, 980, 922, 1295), radius=26, fill=(255, 245, 245, 234), outline=(225, 29, 72, 255), width=4)
+    left_label = str(meta.get("card_left_label") or "TYPISCHE FALLE IM ALLTAG")
+    _draw_pill_badge(d, 84, 1006, left_label, _font(BOLD_FONT, 20), (225, 29, 72, 255), (255, 255, 255, 255), max_right=895, height=40, radius=12)
+
+    left_val = str(meta.get("card_left_value") or "2.000 W Dauerlast")
+    f_val = _font(BOLD_FONT, 52)
+    yv = 1064
+    for ln in _wrap_lines(d, left_val, f_val, max_width=790, max_lines=1):
+        d.text((84, yv), ln, font=f_val, fill=(159, 18, 57, 255))
+        yv += 60
+
+    left_sub = str(meta.get("card_left_sub") or "Optimistische Prüfbedingung ohne Wärmeverluste im Winter.")
+    f_sub = _font(BOLD_FONT, 27)
+    ys = max(yv + 6, 1138)
+    for ln in _wrap_lines(d, left_sub, f_sub, max_width=795, max_lines=2):
+        d.text((84, ys), ln, font=f_sub, fill=(51, 65, 85, 255))
+        ys += 37
+
+    im.save(out_png)
+
+
+def render_midpoint_hero_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+    """Scene 2 (t=50% YouTube Auto-Thumbnail Frame!) RGBA HUD Overlay with 4 distinct editorial visual layouts.
+
+    Leaves y=0..830 (>60% of frame) 100% open to full-bleed photorealistic Veo Clip B macro footage,
+    while placing 1 unmistakable, giant mobile-readable focal badge at y=840..1295.
+    """
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    layout = skin["layout"]
+
+    # Top series badge pill (clean, compact)
+    _draw_pill_badge(
+        d,
+        58,
+        132,
+        skin["badge"],
+        _font(BOLD_FONT, 24),
+        skin["pill_bg"],
+        skin["pill_fg"],
+        max_right=890,
+        height=50,
+        radius=25,
+    )
+
+    kicker = str(meta.get("midpoint_badge_kicker") or meta.get("card_right_label") or "PRAXIS-RICHTWERT").upper()
+    hero_val = str(meta.get("midpoint_badge_hero") or meta.get("card_right_value") or "0,70 € je Lauf")
+    left_val = str(meta.get("card_left_value") or "Hersteller-Labor")
+    right_sub = str(meta.get("card_right_sub") or "Nachgerechnet für DACH-Haushalte · getecoback.com")
+
+    if layout == "amber_receipt":
+        # Layout 0: Warm Amber Energy-Receipt Focal Card (x=54..924, y=850..1295)
+        d.rounded_rectangle((54, 850, 924, 1295), radius=30, fill=skin["card_bg"], outline=skin["card_border"], width=5)
+        _draw_pill_badge(d, 84, 880, f"€ · {kicker}", _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=895, height=44)
+        f_hero = _font(BOLD_FONT, 64)
+        yh = 946
+        for ln in _wrap_lines(d, hero_val, f_hero, max_width=806, max_lines=2):
+            d.text((84, yh), ln, font=f_hero, fill=skin["hero_fg"])
+            yh += 74
+        _draw_pill_badge(
+            d, 84, max(yh + 10, 1118), f"Statt {left_val}", _font(BOLD_FONT, 24), (254, 226, 226, 255), (153, 27, 27, 255), max_right=895, height=46
+        )
+        for ln in _wrap_lines(d, right_sub, _font(BOLD_FONT, 25), max_width=806, max_lines=2):
+            d.text((84, 1185), ln, font=_font(BOLD_FONT, 25), fill=skin["sub_fg"])
+            break
+
+    elif layout == "split_duel":
+        # Layout 1: Side-by-Side Daylight A vs. B Duel Cards + Central Circular VS Emblem
+        d.rounded_rectangle((50, 845, 472, 1290), radius=26, fill=(255, 247, 237, 242), outline=(234, 88, 12, 255), width=4)
+        d.rounded_rectangle((504, 845, 926, 1290), radius=26, fill=(240, 249, 255, 242), outline=(2, 132, 199, 255), width=5)
+        _draw_pill_badge(d, 74, 872, str(meta.get("card_left_label") or "OPTION A")[:18], _font(BOLD_FONT, 19), (234, 88, 12, 255), (255, 255, 255, 255), max_right=452, height=38)
+        _draw_pill_badge(d, 528, 872, str(meta.get("card_right_label") or "SIEGER IM TEST")[:18], _font(BOLD_FONT, 19), (2, 132, 199, 255), (255, 255, 255, 255), max_right=906, height=38)
+
+        f_duel = _font(BOLD_FONT, 44)
+        ya = 942
+        for ln in _wrap_lines(d, left_val, f_duel, max_width=372, max_lines=2):
+            d.text((74, ya), ln, font=f_duel, fill=(154, 52, 18, 255))
+            ya += 54
+        yb = 942
+        for ln in _wrap_lines(d, hero_val, f_duel, max_width=372, max_lines=2):
+            d.text((528, yb), ln, font=f_duel, fill=(12, 74, 110, 255))
+            yb += 54
+
+        f_sm = _font(BOLD_FONT, 23)
+        for idx_l, ln in enumerate(_wrap_lines(d, str(meta.get("card_left_sub") or ""), f_sm, max_width=372, max_lines=3)):
+            d.text((74, 1085 + idx_l * 32), ln, font=f_sm, fill=(87, 83, 78, 255))
+        for idx_r, ln in enumerate(_wrap_lines(d, right_sub, f_sm, max_width=372, max_lines=3)):
+            d.text((528, 1085 + idx_r * 32), ln, font=f_sm, fill=(30, 58, 138, 255))
+
+        d.ellipse((444, 1022, 532, 1110), fill=(15, 23, 42, 250), outline=(255, 255, 255, 255), width=4)
+        d.text((462, 1048), "VS", font=_font(BOLD_FONT, 28), fill=(250, 204, 21, 255))
+
+    elif layout == "crimson_stamp":
+        # Layout 2: Crimson Consumer-Warning Stamp + Dark Slate Bauphysik Fact Bar
+        d.rounded_rectangle((54, 855, 924, 1165), radius=28, fill=skin["card_bg"], outline=skin["card_border"], width=5)
+        _draw_pill_badge(d, 84, 882, f"!  {kicker}", _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=895, height=44)
+        f_hero = _font(BOLD_FONT, 62)
+        yh = 948
+        for ln in _wrap_lines(d, hero_val, f_hero, max_width=806, max_lines=2):
+            d.text((84, yh), ln, font=f_hero, fill=skin["hero_fg"])
+            yh += 72
+        d.rounded_rectangle((54, 1180, 924, 1300), radius=22, fill=(15, 23, 42, 240), outline=(248, 113, 113, 220), width=3)
+        for idx_s, ln in enumerate(_wrap_lines(d, right_sub, _font(BOLD_FONT, 26), max_width=815, max_lines=2)):
+            d.text((82, 1202 + idx_s * 36), ln, font=_font(BOLD_FONT, 26), fill=(248, 250, 252, 255))
+
+    else:
+        # Layout 3: Emerald Engineering Gauge Scale Bar + Threshold Readout
+        d.rounded_rectangle((54, 848, 924, 1295), radius=30, fill=skin["card_bg"], outline=skin["card_border"], width=5)
+        _draw_pill_badge(d, 84, 878, f"✓  {kicker}", _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=895, height=44)
+        d.rounded_rectangle((84, 944, 384, 974), radius=10, fill=(16, 185, 129, 255))
+        d.rounded_rectangle((394, 944, 634, 974), radius=10, fill=(245, 158, 11, 255))
+        d.rounded_rectangle((644, 944, 892, 974), radius=10, fill=(239, 68, 68, 255))
+        d.ellipse((218, 934, 268, 984), fill=(255, 255, 255, 255), outline=(6, 78, 59, 255), width=6)
+
+        f_hero = _font(BOLD_FONT, 62)
+        yh = 1002
+        for ln in _wrap_lines(d, hero_val, f_hero, max_width=806, max_lines=2):
+            d.text((84, yh), ln, font=f_hero, fill=skin["hero_fg"])
+            yh += 72
+        for idx_s, ln in enumerate(_wrap_lines(d, right_sub, _font(BOLD_FONT, 26), max_width=806, max_lines=2)):
+            d.text((84, max(yh + 8, 1166) + idx_s * 36), ln, font=_font(BOLD_FONT, 26), fill=skin["sub_fg"])
+
+    im.save(out_png)
+
+
+def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+    """Transparent RGBA daylight browser shell overlaid on frosted live moving background for Scene 3."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+
+    _draw_pill_badge(
+        d,
+        62,
+        124,
+        "LIVE-RECHNER · GETECOBACK.COM/GO",
+        _font(BOLD_FONT, 21),
+        skin["pill_bg"],
+        skin["pill_fg"],
+        max_right=900,
+        height=44,
+        radius=22,
+    )
+    ui_heading = str(meta.get("ui_demo_heading") or "Eigene Werte & geprüfte Geräte live vergleichen")
+    for idx_h, ln in enumerate(_wrap_lines(d, ui_heading, _font(BOLD_FONT, 33), max_width=846, max_lines=1)):
+        _draw_stroked_text(d, (64, 178 + idx_h * 40), ln, _font(BOLD_FONT, 33), fill=(255, 255, 255, 255), stroke_width=4)
+
+    # Crisp white daylight browser frame (x=60..920, y=232..1338 -> inner UI viewport 836x1036 at x=72, y=288)
+    d.rounded_rectangle((60, 232, 920, 1338), radius=26, fill=(255, 255, 255, 248), outline=skin["card_border"], width=4)
+    d.rounded_rectangle((76, 244, 904, 280), radius=12, fill=(241, 245, 249, 255))
+    d.ellipse((92, 255, 106, 269), fill=(239, 68, 68, 255))
+    d.ellipse((114, 255, 128, 269), fill=(245, 158, 11, 255))
+    d.ellipse((136, 255, 150, 269), fill=(16, 185, 129, 255))
+    d.text((172, 249), "https://getecoback.com/go — Kostenloser Rechner", font=_font(BOLD_FONT, 19), fill=(15, 23, 42, 255))
+
+    im.save(out_png)
+
+
+def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+    """Transparent RGBA High-Converting Bio-Funnel Action Card (`@ecobackde -> getecoback.com/go`) over moving footage."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+
+    d.rounded_rectangle((56, 168, 924, 1310), radius=32, fill=(255, 255, 255, 244), outline=skin["card_border"], width=5)
+    _draw_pill_badge(
+        d, 88, 202, f"30-SEKUNDEN-FAZIT · {skin['badge']}", _font(BOLD_FONT, 20), skin["pill_bg"], skin["pill_fg"], max_right=892, height=44
+    )
+
+    takeaway_title = str(meta.get("takeaway_headline") or "Erst messen, dann gezielt sparen")
+    yt = 268
+    for ln in _wrap_lines(d, takeaway_title, _font(BOLD_FONT, 40), max_width=780, max_lines=2):
+        d.text((88, yt), ln, font=_font(BOLD_FONT, 40), fill=(15, 23, 42, 255))
+        yt += 50
+
+    bullets = (meta.get("takeaway_bullets") or [
+        "Reale Laufzeit und Raumtemperatur bestimmen die kWh.",
+        "Eigenen Stromtarif in ct/kWh kostenlos gegenprüfen.",
+    ])[:2]
+    yb = max(yt + 16, 386)
+    f_bul = _font(BOLD_FONT, 28)
+    for b_txt in bullets:
+        d.rounded_rectangle((88, yb, 892, yb + 124), radius=18, fill=(241, 245, 249, 255), outline=(203, 213, 225, 255), width=2)
+        ly = yb + 22
+        for ln in _wrap_lines(d, f"✓  {b_txt}", f_bul, max_width=760, max_lines=2):
+            d.text((110, ly), ln, font=f_bul, fill=(30, 41, 59, 255))
+            ly += 38
+        yb += 142
+
+    d.rounded_rectangle((84, 706, 896, 1272), radius=28, fill=(6, 78, 59, 252), outline=(16, 185, 129, 255), width=4)
+    _draw_pill_badge(
+        d, 116, 738, "KOSTENLOSER RECHNER & GEPRÜFTE GERÄTE", _font(BOLD_FONT, 20), (16, 185, 129, 255), (4, 38, 28, 255), max_right=868, height=42
+    )
+    d.text((116, 804), "getecoback.com/go", font=_font(BOLD_FONT, 58), fill=(255, 255, 255, 255))
+
+    d.rounded_rectangle((116, 898, 864, 1036), radius=20, fill=(255, 255, 255, 248))
+    d.text((142, 920), "→ Tippe unten auf @ecobackde", font=_font(BOLD_FONT, 31), fill=(6, 78, 59, 255))
+    d.text((142, 968), "→ Klickbarer Link direkt im Kanalprofil!", font=_font(BOLD_FONT, 27), fill=(15, 23, 42, 255))
+
+    tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
+    for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 25), max_width=740, max_lines=2)):
+        d.text((116, 1068 + idx_t * 34), ln, font=_font(BOLD_FONT, 25), fill=(167, 243, 208, 255))
+    d.text((116, 1196), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
+
+    im.save(out_png)
+
+
+def render_subtitle_overlay(
+    text: str,
+    step_idx: int,
+    total_steps: int,
+    angle_index: int,
+    out_png: Path,
+) -> None:
+    """Brisk 2-line max RGBA floating phrase caption at y=1370 (clear of right icons & bottom bar)."""
+    im = Image.new("RGBA", (1080, 196), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    f_sub = _font(BOLD_FONT, 35)
+
+    lines = _wrap_lines(d, str(text).strip(), f_sub, max_width=800, max_lines=2)
+    box_h = max(92, 38 + len(lines) * 46)
     top_y = 6
-    bot_y = min(268, top_y + box_h)
+    bot_y = min(188, top_y + box_h)
 
-    d.rounded_rectangle((56, top_y, 924, bot_y), radius=22, fill=(9, 14, 26, 236), outline=(148, 163, 184, 155), width=2)
+    d.rounded_rectangle((56, top_y, 920, bot_y), radius=22, fill=(10, 15, 28, 224), outline=(255, 255, 255, 165), width=2)
 
-    # Progress indicator bar along top of subtitle pill
-    prog_w = int(822 * ((beat_idx + 1) / max(1, total_beats)))
-    d.rounded_rectangle((78, top_y + 12, 78 + prog_w, top_y + 18), radius=3, fill=(56, 189, 248, 235))
+    prog_w = int(818 * ((step_idx + 1) / max(1, total_steps)))
+    d.rounded_rectangle((78, top_y + 10, 78 + prog_w, top_y + 15), radius=3, fill=skin["pill_bg"])
 
-    y = top_y + 28
+    y = top_y + 24
     for ln in lines:
         x = 80.0
         for tok in ln.split(" "):
             stripped = tok.strip(".,:;!?()\"'„“")
-            color = (251, 191, 36, 255) if HIGHLIGHT_TOKEN_RE.match(stripped) else (248, 250, 252, 255)
+            color = skin["caption_hi"] if HIGHLIGHT_TOKEN_RE.match(stripped) else (255, 255, 255, 255)
             d.text((x, y), tok, font=f_sub, fill=color)
             x += d.textlength(tok + " ", font=f_sub)
-        y += 42
+        y += 45
 
     im.save(out_png)
 
 
-def _encode_image_zoom_segment(img_path: Path, dur_sec: float, out_mp4: Path, zoom_dir: str = "in") -> None:
+def _prepare_broll_video_source(
+    raw_mp4: Path | None,
+    fallback_png: Path,
+    dur_sec: float,
+    out_mp4: Path,
+    *,
+    crop_mode: str = "full",
+) -> None:
+    """Produce a smooth 1080x1920 25fps silent B-roll clip from Veo MP4 (or high-entropy architectural canvas)."""
+    if raw_mp4 is not None and raw_mp4.is_file():
+        if crop_mode == "punch_in":
+            vf = f"scale=1274:2266:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*0.58:(ih-1920)*0.42,fps={FPS},setsar=1,format=yuv420p"
+        elif crop_mode == "frosted_glass":
+            vf = (
+                f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+                f"boxblur=22:3,eq=brightness=0.07:saturation=1.10,fps={FPS},setsar=1,format=yuv420p"
+            )
+        else:
+            vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={FPS},setsar=1,format=yuv420p"
+
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-stream_loop",
+                "-1",
+                "-t",
+                f"{dur_sec:.3f}",
+                "-i",
+                str(raw_mp4),
+                "-vf",
+                vf,
+                "-t",
+                f"{dur_sec:.3f}",
+                "-r",
+                str(FPS),
+                "-an",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "20",
+                str(out_mp4),
+            ],
+            check=True,
+        )
+        return
+
     frames = max(25, int(round(dur_sec * FPS)))
-    z_expr = (
-        f"min(1.06,1.0+0.06*on/{frames})"
-        if zoom_dir == "in"
-        else f"max(1.0,1.06-0.06*on/{frames})"
-    )
+    z_expr = f"min(1.09,1.0+0.09*on/{frames})" if crop_mode != "punch_in" else f"max(1.04,1.15-0.08*on/{frames})"
+    blur_tail = ",boxblur=16:2" if crop_mode == "frosted_glass" else ""
     vf = (
-        f"scale=1160:2062,zoompan=z='{z_expr}':"
-        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps={FPS},"
-        "setsar=1,format=yuv420p"
+        f"scale=1220:2168,zoompan=z='{z_expr}':"
+        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps={FPS}"
+        f"{blur_tail},setsar=1,format=yuv420p"
     )
     subprocess.run(
         [
@@ -420,9 +752,47 @@ def _encode_image_zoom_segment(img_path: Path, dur_sec: float, out_mp4: Path, zo
             "error",
             "-y",
             "-i",
-            str(img_path),
+            str(fallback_png),
             "-vf",
             vf,
+            "-t",
+            f"{dur_sec:.3f}",
+            "-r",
+            str(FPS),
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "20",
+            str(out_mp4),
+        ],
+        check=True,
+    )
+
+
+def _overlay_png_on_video(bg_mp4: Path, ov_png: Path, dur_sec: float, out_mp4: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(bg_mp4),
+            "-loop",
+            "1",
+            "-framerate",
+            str(FPS),
+            "-t",
+            f"{dur_sec:.3f}",
+            "-i",
+            str(ov_png),
+            "-filter_complex",
+            f"[0:v]fps={FPS},setsar=1[bg];[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
+            "-map",
+            "[v]",
             "-t",
             f"{dur_sec:.3f}",
             "-r",
@@ -450,13 +820,15 @@ def render_hybrid_short(
     final_mp4: Path,
     *,
     raw_veo_mp4: Path | None = None,
+    raw_veo_b_mp4: Path | None = None,
     capture_script_path: Path | None = None,
 ) -> dict:
-    """Assemble the complete 30-36s 4-Scene Hybrid MP4 with exact audio-synced overlays."""
+    """Assemble the 24-29s Cinema-First Dual-Veo Hybrid MP4 with 4 editorial skins & 2-line dynamic captions."""
     work_dir.mkdir(parents=True, exist_ok=True)
     voice = VOICE_POOL[voice_index % len(VOICE_POOL)]
-    beats = list(meta.get("beats") or [])[:6]
+    beats = [str(b).strip() for b in (meta.get("beats") or []) if str(b).strip()][:6]
     route = urlparse(target_url).path or "/"
+    topic_domain = str(meta.get("topic_domain") or "general_dach")
 
     # 1. Measure exact narration audio timeline & mix background score
     mix_wav, intervals, total_dur = build_measured_audio_timeline(
@@ -466,21 +838,24 @@ def render_hybrid_short(
         work_dir=work_dir,
     )
 
-    # Derive exact 4-scene cut timestamps aligned cleanly with narration beat mid-gaps
-    s1_end = round((intervals[0][1] + intervals[1][0]) / 2.0, 2)        # End of Beat 1 (~5.2s)
-    s2a_end = round((intervals[1][1] + intervals[2][0]) / 2.0, 2)       # Split inside Scene 2 (Beat 2 -> Beat 3)
-    s2_end = round((intervals[2][1] + intervals[3][0]) / 2.0, 2)        # End of Beat 3 (~15.0s)
-    s3_end = round((intervals[4][1] + intervals[5][0]) / 2.0, 2)        # End of Beat 5 (~26.5s)
+    # Derive 5 cinema-first visual cuts aligned with beat mid-gaps
+    # For 5 beats: Beat 0 (Hook), Beat 1 (Trap punch-in), Beat 2 (Midpoint Hero @ 50%), Beat 3 (Live UI), Beat 4 (Bio CTA)
+    # If 6 beats passed by legacy caller: Beats 3 & 4 share Scene 3 Live UI
+    s1a_end = round((intervals[0][1] + intervals[1][0]) / 2.0, 2)
+    s1b_end = round((intervals[1][1] + intervals[2][0]) / 2.0, 2)
+    s2_end = round((intervals[2][1] + intervals[3][0]) / 2.0, 2)
+    if len(intervals) >= 6:
+        s3_end = round((intervals[4][1] + intervals[5][0]) / 2.0, 2)
+    else:
+        s3_end = round((intervals[3][1] + intervals[4][0]) / 2.0, 2)
 
-    d_s1 = max(2.5, round(s1_end, 3))
-    d_s2a = max(2.0, round(s2a_end - s1_end, 3))
-    d_s2b = max(2.0, round(s2_end - s2a_end, 3))
-    d_s3 = max(4.0, round(s3_end - s2_end, 3))
+    d_s1a = max(2.2, round(s1a_end, 3))
+    d_s1b = max(2.0, round(s1b_end - s1a_end, 3))
+    d_s2 = max(2.4, round(s2_end - s1b_end, 3))
+    d_s3 = max(3.5, round(s3_end - s2_end, 3))
+    d_s4 = max(2.2, round(total_dur - (d_s1a + d_s1b + d_s2 + d_s3), 3))
 
-    # Adjust final segment slightly so sum matches total_dur to the millisecond
-    d_s4 = max(2.5, round(total_dur - (d_s1 + d_s2a + d_s2b + d_s3), 3))
-
-    # 2. Record real Playwright mobile UI walkthrough for Scene 3
+    # 2. Record real 2x retina Playwright mobile UI walkthrough for Scene 3
     script_cjs = capture_script_path or (Path(__file__).resolve().parent / "capture_page_demo.cjs")
     ui_dir = work_dir / "ui_rec"
     subprocess.run(
@@ -489,85 +864,55 @@ def render_hybrid_short(
             str(script_cjs),
             f"--route={route}",
             f"--out={ui_dir}",
-            f"--duration={max(7.0, d_s3 + 0.8):.2f}",
+            f"--duration={max(4.5, d_s3 + 0.6):.2f}",
         ],
         check=True,
     )
     ui_meta = json.loads((ui_dir / "ui_capture.json").read_text(encoding="utf-8"))
 
-    # 3. Render Scene 1 video segment (Veo 9:16 B-roll + Top Hook Headline Card; fallback to animated UI hero zoom in offline tests)
-    hook_ov = work_dir / "s1_hook_ov.png"
-    render_hook_top_overlay(meta, angle_index, hook_ov)
-    seg_s1 = work_dir / "seg_s1.mp4"
+    # Prepare offline fallback daylight canvases (used only when Veo clips are absent)
+    fb_a = work_dir / "fallback_daylight_a.png"
+    fb_b = work_dir / "fallback_daylight_b.png"
+    render_synthetic_architectural_broll_png(angle_index, variant=0, topic_domain=topic_domain, out_png=fb_a)
+    render_synthetic_architectural_broll_png(angle_index, variant=1, topic_domain=topic_domain, out_png=fb_b)
 
-    if raw_veo_mp4 is not None and raw_veo_mp4.is_file():
-        # Loop or trim Veo B-roll cleanly to d_s1, strip Veo audio, burn top hook card
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-v",
-                "error",
-                "-y",
-                "-stream_loop",
-                "-1",
-                "-t",
-                f"{d_s1:.3f}",
-                "-i",
-                str(raw_veo_mp4),
-                "-loop",
-                "1",
-                "-framerate",
-                str(FPS),
-                "-t",
-                f"{d_s1:.3f}",
-                "-i",
-                str(hook_ov),
-                "-filter_complex",
-                f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={FPS},setsar=1[bg];"
-                "[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
-                "-map",
-                "[v]",
-                "-t",
-                f"{d_s1:.3f}",
-                "-an",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "20",
-                str(seg_s1),
-            ],
-            check=True,
-        )
+    clip_a_src = raw_veo_mp4 if (raw_veo_mp4 is not None and raw_veo_mp4.is_file()) else None
+    clip_b_src = raw_veo_b_mp4 if (raw_veo_b_mp4 is not None and raw_veo_b_mp4.is_file()) else None
+
+    # 3. Segment 1A: Full-bleed Clip A Cold Open + floating hook overlay
+    bg_s1a = work_dir / "bg_s1a.mp4"
+    _prepare_broll_video_source(clip_a_src, fb_a, d_s1a, bg_s1a, crop_mode="full")
+    ov_s1a = work_dir / "ov_s1a.png"
+    render_hook_top_overlay(meta, angle_index, ov_s1a)
+    seg_s1a = work_dir / "seg_s1a.mp4"
+    _overlay_png_on_video(bg_s1a, ov_s1a, d_s1a, seg_s1a)
+
+    # 4. Segment 1B: 1.18x Optical Punch-In on Clip A + compact floating Trap HUD
+    bg_s1b = work_dir / "bg_s1b.mp4"
+    _prepare_broll_video_source(clip_a_src, fb_a, d_s1b, bg_s1b, crop_mode="punch_in")
+    ov_s1b = work_dir / "ov_s1b.png"
+    render_beat2_trap_overlay(meta, angle_index, ov_s1b)
+    seg_s1b = work_dir / "seg_s1b.mp4"
+    _overlay_png_on_video(bg_s1b, ov_s1b, d_s1b, seg_s1b)
+
+    # 5. Segment 2 (Covers 50% Midpoint Thumbnail!): Full-bleed Clip B Macro + Distinct Skin Hero Badge
+    bg_s2 = work_dir / "bg_s2.mp4"
+    if clip_b_src is not None:
+        _prepare_broll_video_source(clip_b_src, fb_b, d_s2, bg_s2, crop_mode="full")
+    elif clip_a_src is not None:
+        _prepare_broll_video_source(clip_a_src, fb_b, d_s2, bg_s2, crop_mode="punch_in")
     else:
-        # Offline preview / unit-test fallback: rich stylized animated gauge backdrop + hook overlay
-        fallback_bg = work_dir / "s1_fallback_bg.png"
-        bg_im = Image.new("RGB", (1080, 1920), (14, 30, 52))
-        bd = ImageDraw.Draw(bg_im)
-        for rad in range(120, 820, 90):
-            bd.ellipse((540 - rad, 920 - rad, 540 + rad, 920 + rad), outline=(24, 58, 94), width=3)
-        bd.rounded_rectangle((96, 560, 888, 1180), radius=32, fill=(19, 44, 74), outline="#38bdf8", width=4)
-        bd.text((140, 650), str(meta.get("card_left_value") or "250 W vs. 2.000 W")[:26], font=_font(BOLD_FONT, 58), fill="#fbbf24")
-        bd.text((140, 770), "vs.", font=_font(BOLD_FONT, 44), fill="#94a3b8")
-        bd.text((140, 860), str(meta.get("card_right_value") or "0,70 € pro Lauf")[:26], font=_font(BOLD_FONT, 58), fill="#34d399")
-        bg_im.paste(Image.open(hook_ov), (0, 0), Image.open(hook_ov))
-        bg_im.save(fallback_bg)
-        _encode_image_zoom_segment(fallback_bg, d_s1, seg_s1, zoom_dir="in")
+        _prepare_broll_video_source(None, fb_b, d_s2, bg_s2, crop_mode="full")
+    ov_s2 = work_dir / "ov_s2_midpoint.png"
+    render_midpoint_hero_overlay(meta, angle_index, ov_s2)
+    seg_s2 = work_dir / "seg_s2.mp4"
+    _overlay_png_on_video(bg_s2, ov_s2, d_s2, seg_s2)
 
-    # 4. Render Scene 2 progressive Split Data Infographic segments (Stage 1 & Stage 2)
-    s2a_png = work_dir / "s2_stage1.png"
-    s2b_png = work_dir / "s2_stage2.png"
-    render_scene2_infographic(meta, angle_index, stage=1, out_png=s2a_png)
-    render_scene2_infographic(meta, angle_index, stage=2, out_png=s2b_png)
-    seg_s2a = work_dir / "seg_s2a.mp4"
-    seg_s2b = work_dir / "seg_s2b.mp4"
-    _encode_image_zoom_segment(s2a_png, d_s2a, seg_s2a, zoom_dir="in")
-    _encode_image_zoom_segment(s2b_png, d_s2b, seg_s2b, zoom_dir="out")
-
-    # 5. Render Scene 3 live Playwright mobile UI composite segment
-    s3_frame_png = work_dir / "s3_browser_frame.png"
-    render_scene3_browser_frame(meta, route, s3_frame_png)
+    # 6. Segment 3: Frosted moving footage backdrop + 2x retina Playwright live calculator card
+    bg_s3 = work_dir / "bg_s3.mp4"
+    _prepare_broll_video_source(clip_b_src or clip_a_src, fb_a, d_s3, bg_s3, crop_mode="frosted_glass")
+    ov_s3 = work_dir / "ov_s3_browser.png"
+    render_scene3_browser_overlay(meta, angle_index, ov_s3)
     seg_s3 = work_dir / "seg_s3.mp4"
     ui_offset = float(ui_meta.get("offsetSec") or 0.0)
     subprocess.run(
@@ -576,6 +921,8 @@ def render_hybrid_short(
             "-v",
             "error",
             "-y",
+            "-i",
+            str(bg_s3),
             "-loop",
             "1",
             "-framerate",
@@ -583,15 +930,16 @@ def render_hybrid_short(
             "-t",
             f"{d_s3:.3f}",
             "-i",
-            str(s3_frame_png),
+            str(ov_s3),
             "-ss",
             f"{ui_offset:.3f}",
             "-i",
             str(ui_meta["videoPath"]),
             "-filter_complex",
             f"[0:v]fps={FPS},setsar=1[bg];"
-            f"[1:v]scale=832:968:force_original_aspect_ratio=decrease,pad=832:968:(ow-iw)/2:(oh-ih)/2:color=white,fps={FPS},setsar=1[ui];"
-            "[bg][ui]overlay=72:336:shortest=1,format=yuv420p[v]",
+            "[bg][1:v]overlay=0:0:shortest=1[chrome];"
+            f"[2:v]scale=836:1036:force_original_aspect_ratio=decrease,pad=836:1036:(ow-iw)/2:(oh-ih)/2:color=white,fps={FPS},setsar=1[ui];"
+            "[chrome][ui]overlay=72:288:shortest=1,format=yuv420p[v]",
             "-map",
             "[v]",
             "-t",
@@ -610,20 +958,18 @@ def render_hybrid_short(
         check=True,
     )
 
-    # 6. Render Scene 4 Safe-Zone Takeaway & Domain End-Card segment
-    s4_png = work_dir / "s4_endcard.png"
-    render_scene4_endcard(meta, route, s4_png)
+    # 7. Segment 4: Frosted moving footage backdrop + `@ecobackde -> getecoback.com/go` conversion card
+    bg_s4 = work_dir / "bg_s4.mp4"
+    _prepare_broll_video_source(clip_a_src or clip_b_src, fb_b, d_s4, bg_s4, crop_mode="frosted_glass")
+    ov_s4 = work_dir / "ov_s4_endcard.png"
+    render_scene4_endcard_overlay(meta, angle_index, ov_s4)
     seg_s4 = work_dir / "seg_s4.mp4"
-    _encode_image_zoom_segment(s4_png, d_s4, seg_s4, zoom_dir="in")
+    _overlay_png_on_video(bg_s4, ov_s4, d_s4, seg_s4)
 
-    # 7. Concatenate all 5 video sub-segments into seamless 1080x1920 base video
+    # 8. Concatenate all 5 seamless 1080x1920 video segments
     concat_list = work_dir / "concat_list.txt"
     concat_list.write_text(
-        "\n".join(
-            f"file '{p.resolve()}'"
-            for p in [seg_s1, seg_s2a, seg_s2b, seg_s3, seg_s4]
-        )
-        + "\n",
+        "\n".join(f"file '{p.resolve()}'" for p in [seg_s1a, seg_s1b, seg_s2, seg_s3, seg_s4]) + "\n",
         encoding="utf-8",
     )
     concat_mp4 = work_dir / "base_concat.mp4"
@@ -646,23 +992,28 @@ def render_hybrid_short(
         check=True,
     )
 
-    # 8. Burn exact audio-timed Safe-Zone Rounded Subtitle Strips (1080x250 @ y=1335) + mux loudnormed master audio
+    # 9. Build brisk 2-line sub-beat caption timeline (~2.2s cadence) & mux broadcast-normalized master audio
+    sub_events: list[tuple[float, float, str]] = []
+    for (st, en), beat_txt in zip(intervals, beats):
+        sub_events.extend(split_beat_into_subcaptions(beat_txt, st, en))
+
     inputs = ["-i", str(concat_mp4)]
     filters: list[str] = ["[0:v]setsar=1[vbase]"]
     prev_label = "vbase"
 
-    for idx, ((st, en), beat_txt) in enumerate(zip(intervals, beats)):
+    for idx, (st, en, sub_txt) in enumerate(sub_events):
         sub_png = work_dir / f"sub_card_{idx}.png"
-        render_subtitle_overlay(beat_txt, idx, len(beats), sub_png)
+        render_subtitle_overlay(sub_txt, idx, len(sub_events), angle_index, sub_png)
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total_dur:.2f}", "-i", str(sub_png)]
         nxt = f"vsub{idx}"
+        end_vis = min(total_dur, en + (0.08 if idx == len(sub_events) - 1 else 0.0))
         filters.append(
-            f"[{prev_label}][{idx + 1}:v]overlay=0:1324:shortest=1:enable='gte(t,{st:.3f})*lt(t,{min(total_dur, en + 0.14):.3f})'[{nxt}]"
+            f"[{prev_label}][{idx + 1}:v]overlay=0:1372:shortest=1:enable='gte(t,{st:.3f})*lt(t,{end_vis:.3f})'[{nxt}]"
         )
         prev_label = nxt
 
     inputs += ["-i", str(mix_wav)]
-    audio_input_idx = len(beats) + 1
+    audio_input_idx = len(sub_events) + 1
 
     subprocess.run(
         [
@@ -704,11 +1055,14 @@ def render_hybrid_short(
         check=True,
     )
 
+    s1_total = round(d_s1a + d_s1b, 2)
+    s2_total = round(s1_total + d_s2, 2)
+    s3_total = round(s2_total + d_s3, 2)
     scene_boundaries = [
-        (0.0, round(d_s1, 2)),
-        (round(d_s1, 2), round(d_s1 + d_s2a + d_s2b, 2)),
-        (round(d_s1 + d_s2a + d_s2b, 2), round(d_s1 + d_s2a + d_s2b + d_s3, 2)),
-        (round(d_s1 + d_s2a + d_s2b + d_s3, 2), round(total_dur, 2)),
+        (0.0, s1_total),
+        (s1_total, s2_total),
+        (s2_total, s3_total),
+        (s3_total, round(total_dur, 2)),
     ]
 
     return {
@@ -716,6 +1070,7 @@ def render_hybrid_short(
         "duration_sec": total_dur,
         "voice": voice,
         "beat_intervals": intervals,
+        "subcaption_count": len(sub_events),
         "scene_boundaries": scene_boundaries,
         "ui_capture": ui_meta,
     }

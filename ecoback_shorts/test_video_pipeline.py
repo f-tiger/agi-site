@@ -3,13 +3,24 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ecoback_shorts.hybrid_renderer import VOICE_POOL
+from PIL import Image, ImageDraw
+
+from ecoback_shorts.hybrid_renderer import (
+    VOICE_POOL,
+    render_midpoint_hero_overlay,
+    render_synthetic_architectural_broll_png,
+    split_beat_into_subcaptions,
+)
 from ecoback_shorts.run_daily_short import (
     _commercial_tier_score,
+    classify_topic_domain,
     discover_landing_urls,
     pick_next_production_plan,
 )
-from ecoback_shorts.video_qa import verify_video_ready_for_publish
+from ecoback_shorts.video_qa import (
+    inspect_midpoint_thumbnail_diversity,
+    verify_video_ready_for_publish,
+)
 
 
 class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
@@ -31,7 +42,7 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
 
         urls = discover_landing_urls()
         self.assertGreater(len(urls), 10)
-        # First candidate in winter must be a Tier-S winter money page (not trivia like fenster-beschlagen-aussen)
+        self.assertNotIn("https://getecoback.com/go.html", urls)
         self.assertTrue(
             any(k in urls[0] for k in ("waeschetrockner-oder-luftentfeuchter", "smarte-heizkoerperthermostate", "heizung-")),
             f"Expected Tier-S winter money page first, got {urls[0]}",
@@ -61,6 +72,7 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
             self.assertNotEqual(plan["angle_index"], prev_angle, f"Angle repeated at step {step}")
             if prev_voice is not None:
                 self.assertNotEqual(voice_name, prev_voice, f"Voice repeated at step {step}")
+            self.assertNotEqual(plan["visual_archetype_prompt"], plan["visual_midpoint_prompt"])
             seen_archetypes.append(plan["visual_archetype_id"])
 
             prev_angle = plan["angle_index"]
@@ -70,15 +82,64 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
                 {
                     "video_id": f"vid_{step}",
                     "guide_url": plan["target_url"],
+                    "topic_domain": plan["topic_domain"],
                     "title": f"Test Episode {step} Heizkosten Berechnung #Shorts",
                     "angle_index": plan["angle_index"],
                     "voice": voice_name,
                     "visual_archetype": plan["visual_archetype_id"],
-                    "pipeline_version": "hybrid-4scene-32s-v2",
+                    "pipeline_version": "hybrid-cinema-26s-v3",
                 }
             )
 
-        self.assertEqual(len(set(seen_archetypes)), 8, "All 8 visual archetypes must rotate cleanly")
+        self.assertEqual(len(set(seen_archetypes)), 8, "All 8 radiator/heating camera pairs must rotate without repeat")
+
+    def test_topic_semantic_router_eliminates_visual_topic_mismatch_and_cools_down_domains(self):
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"),
+            "radiator_thermostat",
+        )
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html"),
+            "laundry_dehumidifier",
+        )
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/guide/richtig-lueften-im-winter.html"),
+            "ventilation_mold",
+        )
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/guide/infrarotheizung-ratgeber.html"),
+            "electric_spot_heating",
+        )
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/guide/stromkosten-rechner.html"),
+            "power_tariff_water",
+        )
+        self.assertEqual(
+            classify_topic_domain("https://getecoback.com/guide/portasplit-vs-monoblock.html"),
+            "cooling_summer",
+        )
+
+        # Verify cross-domain cooldown avoids picking back-to-back radiator pages when laundry/IR pages are eligible
+        mixed = [
+            "https://getecoback.com/guide/heizung-20-qm.html",
+            "https://getecoback.com/guide/heizung-30-qm.html",
+            "https://getecoback.com/guide/luftentfeuchter-keller.html",
+            "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
+        ]
+        hist = {
+            "published_urls": ["https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"],
+            "records": [
+                {
+                    "video_id": "v1",
+                    "guide_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+                    "topic_domain": "radiator_thermostat",
+                    "angle_index": 0,
+                }
+            ],
+        }
+        next_plan = pick_next_production_plan(hist, mixed)
+        self.assertEqual(next_plan["target_url"], "https://getecoback.com/guide/luftentfeuchter-keller.html")
+        self.assertEqual(next_plan["topic_domain"], "laundry_dehumidifier")
 
     def test_qa_gates_hard_block_8s_short_silent_static_and_clone_videos(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -106,20 +167,20 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
             self.assertFalse(rep_8s["passed"])
             self.assertTrue(any("duration_8" in x for x in rep_8s["blocking_issues"]))
 
-            # 2. Fault B: 30-second SILENT video MUST be blocked by Gate 2
-            silent_30s = tdir / "bad_silent.mp4"
+            # 2. Fault B: 26-second SILENT video MUST be blocked by Gate 2
+            silent_26s = tdir / "bad_silent.mp4"
             subprocess.run(
                 [
                     "ffmpeg", "-v", "error", "-y",
-                    "-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=25:duration=30",
-                    "-f", "lavfi", "-i", "aevalsrc=0:d=30",
+                    "-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=25:duration=26",
+                    "-f", "lavfi", "-i", "aevalsrc=0:d=26",
                     "-shortest", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                    str(silent_30s),
+                    str(silent_26s),
                 ],
                 check=True,
             )
             rep_silent = verify_video_ready_for_publish(
-                silent_30s,
+                silent_26s,
                 {"title": "Frischer Titel Zwei #Shorts", "beats": ["Eins"]},
                 {"records": []},
                 tdir / "qa_silent",
@@ -128,21 +189,21 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
             self.assertFalse(rep_silent["passed"])
             self.assertTrue(any("gate2_audio" in x for x in rep_silent["blocking_issues"]))
 
-            # 3. Fault C: 30-second STATIC single-color slideshow MUST be blocked by Gate 3
-            static_30s = tdir / "bad_static.mp4"
+            # 3. Fault C: 26-second STATIC dark-navy slide MUST be blocked by BOTH Gate 3 AND Gate 6
+            static_26s = tdir / "bad_static.mp4"
             subprocess.run(
                 [
                     "ffmpeg", "-v", "error", "-y",
-                    "-f", "lavfi", "-i", "color=c=0x1e293b:s=1080x1920:r=25:d=30",
-                    "-f", "lavfi", "-i", "sine=frequency=320:duration=30",
+                    "-f", "lavfi", "-i", "color=c=0x0b1322:s=1080x1920:r=25:d=26",
+                    "-f", "lavfi", "-i", "sine=frequency=320:duration=26",
                     "-af", "volume=-15dB",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                    str(static_30s),
+                    str(static_26s),
                 ],
                 check=True,
             )
             rep_static = verify_video_ready_for_publish(
-                static_30s,
+                static_26s,
                 {"title": "Frischer Titel Drei #Shorts", "beats": ["Eins"]},
                 {"records": []},
                 tdir / "qa_static",
@@ -150,10 +211,11 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
             )
             self.assertFalse(rep_static["passed"])
             self.assertTrue(any("gate3_four_scene" in x for x in rep_static["blocking_issues"]))
+            self.assertTrue(any("gate6_midpoint_thumbnail" in x for x in rep_static["blocking_issues"]))
 
             # 4. Fault D: Duplicate / near-clone title MUST be blocked by Gate 4
             rep_clone = verify_video_ready_for_publish(
-                static_30s,
+                static_26s,
                 {
                     "title": "Fenster beschlägt außen: Was die Bauphysik wirklich verrät #Shorts",
                     "beats": ["Beschlagen Fenster außen, ist das ein Qualitätsmerkmal."],
@@ -170,6 +232,104 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
             )
             self.assertFalse(rep_clone["passed"])
             self.assertTrue(any("gate4_anti_clone" in x for x in rep_clone["blocking_issues"]))
+
+    def test_gate6_blocks_dark_ppt_slides_and_thumbnail_clones_while_passing_all_4_skins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+
+            # A) Reproduce legacy RGB(11, 19, 34) dark-navy PPT slide with colored boxes -> MUST FAIL Gate 6!
+            legacy_png = tdir / "legacy_ppt.png"
+            im_bad = Image.new("RGB", (1080, 1920), (11, 19, 34))
+            d_bad = ImageDraw.Draw(im_bad)
+            d_bad.rounded_rectangle((60, 325, 920, 745), radius=26, fill=(32, 23, 36), outline="#fb7185", width=3)
+            d_bad.rounded_rectangle((60, 785, 920, 1245), radius=26, fill=(14, 38, 45), outline="#34d399", width=4)
+            im_bad.save(legacy_png)
+            legacy_mp4 = tdir / "legacy_ppt.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(legacy_png),
+                    "-t", "4", "-r", "25", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "ultrafast",
+                    str(legacy_mp4),
+                ],
+                check=True,
+            )
+            g6_bad = inspect_midpoint_thumbnail_diversity(legacy_mp4, 4.0, {"records": []}, tdir / "bad_thumb.jpg")
+            self.assertFalse(g6_bad["passed"], "Legacy dark-navy PPT slide must be hard-blocked by Gate 6")
+            self.assertTrue(any("dark_ppt_wall" in x for x in g6_bad["issues"]), str(g6_bad["issues"]))
+
+            # B) All 4 new editorial skins over bright architectural B-roll MUST PASS sequentially and reject exact clone
+            history_records = []
+            domains = ["laundry_dehumidifier", "ventilation_mold", "radiator_thermostat", "electric_spot_heating"]
+            last_mp4 = None
+            for skin_idx in range(4):
+                bg_png = tdir / f"skin_{skin_idx}_bg.png"
+                ov_png = tdir / f"skin_{skin_idx}_ov.png"
+                comp_png = tdir / f"skin_{skin_idx}_comp.png"
+                render_synthetic_architectural_broll_png(skin_idx, variant=1, topic_domain=domains[skin_idx], out_png=bg_png)
+                render_midpoint_hero_overlay(
+                    {
+                        "midpoint_badge_kicker": f"PRÜFWERT {skin_idx}",
+                        "midpoint_badge_hero": f"{skin_idx + 1},40 € Richtwert",
+                        "card_left_value": "2,90 € Alt",
+                        "card_right_sub": "Echte Messung im Winter-Alltag",
+                    },
+                    angle_index=skin_idx,
+                    out_png=ov_png,
+                )
+                base_im = Image.open(bg_png).convert("RGBA")
+                ov_im = Image.open(ov_png).convert("RGBA")
+                Image.alpha_composite(base_im, ov_im).convert("RGB").save(comp_png)
+
+                skin_mp4 = tdir / f"skin_{skin_idx}.mp4"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(comp_png),
+                        "-t", "4", "-r", "25", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "ultrafast",
+                        str(skin_mp4),
+                    ],
+                    check=True,
+                )
+                g6_ok = inspect_midpoint_thumbnail_diversity(
+                    skin_mp4, 4.0, {"records": history_records}, tdir / f"ok_thumb_{skin_idx}.jpg"
+                )
+                self.assertTrue(g6_ok["passed"], f"Skin {skin_idx} failed Gate 6: {g6_ok}")
+                history_records.append(
+                    {
+                        "video_id": f"skin_{skin_idx}",
+                        "thumb_dhash": g6_ok["thumb_dhash"],
+                        "thumb_rgb": g6_ok["thumb_rgb"],
+                    }
+                )
+                last_mp4 = skin_mp4
+
+            # C) Re-submitting an identical 50%-midpoint thumbnail MUST be blocked as visual clone
+            g6_clone = inspect_midpoint_thumbnail_diversity(
+                last_mp4, 4.0, {"records": history_records}, tdir / "clone_thumb.jpg"
+            )
+            self.assertFalse(g6_clone["passed"], "Identical 50% thumbnail must be blocked as visual clone")
+            self.assertTrue(any("visual_clone" in x for x in g6_clone["issues"]), str(g6_clone["issues"]))
+
+    def test_subcaptions_and_go_hub_dynamic_shorts_pinning(self):
+        subs = split_beat_into_subcaptions(
+            "30 % weniger Heizkosten durch smarte Thermostate — stimmt diese Werberechnung in deiner Wohnung?",
+            0.2,
+            5.0,
+        )
+        self.assertEqual(len(subs), 2)
+        self.assertAlmostEqual(subs[0][0], 0.2)
+        self.assertAlmostEqual(subs[1][1], 5.0)
+        self.assertEqual(subs[0][1], subs[1][0])
+
+        import importlib.util
+        go_script = Path(__file__).resolve().parents[1] / "sites" / "getecoback" / "tools" / "build_go_hub.py"
+        spec = importlib.util.spec_from_file_location("build_go_hub", go_script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        html = mod.render()
+        self.assertIn("Neu aus unseren aktuellen Shorts", html)
+        self.assertIn("utm_source=youtube", html)
+        self.assertIn("richtig-lueften-im-winter.html", html)
+        self.assertIn("waeschetrockner-oder-luftentfeuchter.html", html)
 
 
 if __name__ == "__main__":
