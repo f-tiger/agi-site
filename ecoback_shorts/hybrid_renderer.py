@@ -342,7 +342,8 @@ def render_synthetic_architectural_broll_png(
     rgb = top_c * (1.0 - blend_upper) + mid_c * blend_upper
     rgb = rgb * (1.0 - blend_lower) + bot_c * blend_lower
 
-    phase = 0.25 * variant + (hash(topic_domain) % 7) * 0.11
+    det_seed = sum(ord(c) for c in str(topic_domain)) % 7
+    phase = 0.25 * variant + det_seed * 0.11
     sun_beam = 30.0 * np.exp(-(((xx - (0.30 + 0.28 * (variant % 2))) * 1.35 + (yy - 0.28) * 0.65) ** 2) / 0.11)
     vignette = -16.0 * ((xx - 0.5) ** 2 + (yy - 0.52) ** 2)
     subtle_wave = 5.0 * np.sin(xx * 5.2 + phase) + 4.0 * np.cos(yy * 4.1 - phase)
@@ -1072,5 +1073,7 @@ def render_hybrid_short(
         "beat_intervals": intervals,
         "subcaption_count": len(sub_events),
         "scene_boundaries": scene_boundaries,
+        "segment_durations": [d_s1a, d_s1b, d_s2, d_s3, d_s4],
+        "mix_wav": str(mix_wav),
         "ui_capture": ui_meta,
     }

@@ -390,7 +390,7 @@ def inspect_midpoint_thumbnail_diversity(
                 if isinstance(prev_rgb, (list, tuple)) and len(prev_rgb) == 3
                 else 999.0
             )
-            if h_dist <= 9 and rgb_l1 < 34.0:
+            if h_dist <= 7 and rgb_l1 < 28.0:
                 issues.append(
                     f"midpoint_thumbnail_visual_clone_of_{rec.get('video_id') or 'recent'}_hamming_{h_dist}_rgbDiff_{rgb_l1:.1f}"
                 )

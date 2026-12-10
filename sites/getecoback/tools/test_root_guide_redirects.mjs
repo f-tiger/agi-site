@@ -62,7 +62,7 @@ test('root short-path guide leaks 301 in a single hop to /guide/<slug>.html pres
   }
 });
 
-test('root static pages serve 200 directly and extensionless /go redirects to /go.html', async () => {
+test('root static pages serve 200 directly and /go, /go-youtube, /go-tiktok route with clean attribution & probe isolation', async () => {
   const env = createMockEnv();
   for (const rootPage of ['/produkte.html', '/winter-energiesparen.html', '/wohnen.html', '/go.html']) {
     const res = await worker.fetch(new Request(`https://getecoback.com${rootPage}`), env, ctx);
@@ -71,6 +71,22 @@ test('root static pages serve 200 directly and extensionless /go redirects to /g
   const goShort = await worker.fetch(new Request('https://getecoback.com/go'), env, ctx);
   assert.equal(goShort.status, 301);
   assert.equal(goShort.headers.get('location'), 'https://getecoback.com/go.html');
+
+  const goYt = await worker.fetch(new Request('https://getecoback.com/go-youtube'), env, ctx);
+  assert.equal(goYt.status, 302);
+  assert.equal(goYt.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(
+    goYt.headers.get('location'),
+    'https://getecoback.com/go.html?utm_source=youtube&utm_medium=organic_video&utm_campaign=eco-youtube-bio-01'
+  );
+
+  const goTk = await worker.fetch(new Request('https://getecoback.com/go-tiktok?__probe=1'), env, ctx);
+  assert.equal(goTk.status, 302);
+  assert.equal(goTk.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(
+    goTk.headers.get('location'),
+    'https://getecoback.com/go.html?utm_source=tiktok&utm_medium=social&utm_campaign=eco-dach-catalog-01&__probe=1'
+  );
 });
 
 test('all 14 gone_pages.txt routes return 410 Gone and never redirect from /guide/ or root', async () => {

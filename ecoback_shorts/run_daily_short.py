@@ -28,6 +28,7 @@ from ecoback_shorts.partner_spotlight import (
     record_partner_spotlight,
     select_partner_short_payload,
 )
+from ecoback_shorts.tiktok_exporter import export_tiktok_bundle
 from ecoback_shorts.video_qa import verify_video_ready_for_publish
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -1078,6 +1079,21 @@ def produce_and_verify_one_short(
                 f"thumb_dhash={qa_report.get('thumb_dhash')} | issues={qa_report['blocking_issues']}"
             )
             if qa_report["passed"]:
+                tk_pack_dir = qa_artifact_dir / "tiktok_pack"
+                tk_manifest = export_tiktok_bundle(
+                    meta=meta,
+                    target_url=plan["target_url"],
+                    angle_index=plan["angle_index"],
+                    render_info=render_info,
+                    work_dir=work_dir,
+                    out_pack_dir=tk_pack_dir,
+                )
+                qa_report["tiktok_pack"] = tk_manifest
+                print(
+                    f"TikTok DE (@ecobackde) Ready-Pack exported: {tk_pack_dir} | "
+                    f"cover='{tk_manifest['cover_hook']}' ({tk_manifest['cover_hook_word_count']}w) | "
+                    f"caption={tk_manifest['caption_char_count']} chars"
+                )
                 return final_mp4, meta, plan, qa_report
 
             feedback = "; ".join(qa_report.get("blocking_issues") or ["Improve visual contrast and tighten 5-beat script"])

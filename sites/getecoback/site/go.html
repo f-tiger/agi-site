@@ -87,6 +87,23 @@
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
+  var refHost = "";
+  try { if (document.referrer) refHost = new URL(document.referrer).hostname || ""; } catch (e) {}
+  var rawSrc = (q.get("utm_source") || "").toLowerCase();
+  var channel = rawSrc === "tiktok" ? "tiktok" : (rawSrc === "youtube" ? "youtube" : (/(^|\.)tiktok\.com$/i.test(refHost) ? "tiktok" : (/(^|\.)(youtube\.com|youtu\.be)$/i.test(refHost) ? "youtube" : "bio_direct")));
+  var camp = channel === "tiktok" ? "eco-tiktok-bio-01" : "eco-youtube-bio-01";
+  var pickSrc = channel === "tiktok" ? "go_tiktok_pick" : "go_shorts_pick";
+  if (channel === "tiktok") {
+    document.querySelectorAll("a.go-card[href]").forEach(function(a){
+      try {
+        var u = new URL(a.getAttribute("href"), location.origin);
+        u.searchParams.set("utm_source", "tiktok");
+        u.searchParams.set("utm_medium", "social");
+        u.searchParams.set("utm_campaign", "eco-dach-catalog-01");
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+  }
   function excluded() {
     if (window.__probe || navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
     if (["__probe","__ci","ci","qa","__qa"].some(function(k){ return q.has(k); }) || q.get("utm_source") === "verify") return true;
@@ -99,27 +116,27 @@
       navigator.sendBeacon("/api/ev", new Blob([JSON.stringify({
         n: name,
         p: "/go.html",
-        r: document.referrer ? (new URL(document.referrer).hostname || "") : "",
+        r: refHost,
         m: meta
       })], {type: "application/json"}));
     } catch (e) {}
   }
-  send("page_view", {c: "eco-youtube-bio-01", s: q.get("utm_source") || "bio_direct"});
+  send("page_view", {c: camp, s: channel});
   document.querySelectorAll("[data-go-card]").forEach(function(el){
     el.addEventListener("click", function(){
       var card = el.getAttribute("data-go-card") || "";
-      send("bio_card_click", {c: "eco-youtube-bio-01", card: card});
+      send("bio_card_click", {c: camp, s: channel, card: card});
       if (!excluded() && typeof window.gtag === "function") {
-        window.gtag("event", "bio_card_click", {card: card});
+        window.gtag("event", "bio_card_click", {card: card, source: channel});
       }
     });
   });
   document.querySelectorAll("[data-go-pick]").forEach(function(el){
     el.addEventListener("click", function(){
       var pick = el.getAttribute("data-go-pick") || "";
-      send("affiliate_click", {source: "go_shorts_pick", pick: pick, link_url: el.href});
+      send("affiliate_click", {source: pickSrc, pick: pick, link_url: el.href});
       if (!excluded() && typeof window.gtag === "function") {
-        window.gtag("event", "affiliate_click", {source: "go_shorts_pick", link_url: el.href});
+        window.gtag("event", "affiliate_click", {source: pickSrc, link_url: el.href});
       }
     });
   });
