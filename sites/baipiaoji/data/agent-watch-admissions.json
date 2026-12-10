@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5553,339 +5553,54 @@
    "source_http": 404,
    "repo_http": null,
    "reason": "source HTTP 404"
+  },
+  "monikaskorykow-workshops": {
+   "attempts": 1,
+   "first_attempt": "2026-12-10",
+   "last_attempt": "2026-12-10",
+   "attemptedAt": "2026-12-10T14:51:03.289Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "monocrawl-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-10",
+   "last_attempt": "2026-12-10",
+   "attemptedAt": "2026-12-10T14:51:03.289Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "movesurge-movesurge": {
+   "attempts": 1,
+   "first_attempt": "2026-12-10",
+   "last_attempt": "2026-12-10",
+   "attemptedAt": "2026-12-10T14:51:03.289Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "mrtrades-desk": {
+   "attempts": 1,
+   "first_attempt": "2026-12-10",
+   "last_attempt": "2026-12-10",
+   "attemptedAt": "2026-12-10T14:51:03.289Z",
+   "source_http": 525,
+   "repo_http": null,
+   "reason": "source HTTP 525"
+  },
+  "myagentinbox-myagentinbox": {
+   "attempts": 1,
+   "first_attempt": "2026-12-10",
+   "last_attempt": "2026-12-10",
+   "attemptedAt": "2026-12-10T14:51:03.289Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "wem3-wem-price-compare",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "wiv-mcp",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "workforcegpt-workforcegpt",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "workingmemory-memory",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "workledge-workledge",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "yempik-company-brain",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "yokka-yokka",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "yourhuman-human-for-ai",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zdte-market-structure",
-   "date": "2026-10-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zencap-zencap",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zentrik-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zevari-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zicron-claims-medical-chronology",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zrev-zrev",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "al-flytravel-travel-prices",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "al-toyshub-catalog",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "acornonaut-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "actiondock-actiondock",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agendaforge-agendaforge",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agendaforge-docs",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agentnexus-agent-nexus",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agentsknow-agentboard",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aibacktester-aibacktester",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aitho-aitho",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "allagents-directory",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "anjal-anjal",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "applybolt-applybolt",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "askqa-structforge",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "auditae-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "auditfellow-auditfellow",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "avatalks-avatalks",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "awayfolk-awayfolk",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "baozugong-landlord",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bauta-bauta",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bestappify-shopify-app-store",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "blip-board-blipboard",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonsave-bonsave",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "botgigs-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brickway-brickway",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "busyboard-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "busymail-busymail",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cherrynotes-cherry-notes",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citeme-citeme",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clearpolicy-clearpolicy",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "codaphone-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "commandmail-mail",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "conduitmail-conduit-mail",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "courtrules-court-rules",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dailystudio-teleprompter",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dazbench-dazbench",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dealermax-public-search",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deepsearch-deepsearch",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deviceshelf-server",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "devmargin-devmargin",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "divekit-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "docbin-docbin",
    "date": "2026-10-15",
@@ -23553,6 +23268,336 @@
   {
    "slug": "momenticmarketing-momentic",
    "date": "2026-12-09",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "monday-com",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "moneyyoureowed-catalog",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "monsathletics-mons",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "monsitools-calculators",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "monthendly-site",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mooncatcherwire-wire",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "moonlora-moonlora",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "moovtips-moovtips",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "moregoodreviews-project",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mosaiden-souq",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mosaisley-cantina",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "moshid-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mostrecommendedbooks-books",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "movingplace-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mowrouteworks-site",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "moxlade-upwork-buyer-intelligence",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mozilladatacollective-datasets",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mozonic-mozonic",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mprpcalculator-site",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mr-bridge-tft-mcp-server",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mtgbench-mtgbench",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mttrly-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mubert-cast",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mubert-music",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mudko-agent-ready-kit",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mudko-onramperx",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "mukoko-nhimbe-events",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "multi-upload-tool-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "multicinesortega-cartelera",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "multilo-multilo",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "multilocale-multilocale",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "multiplesbook-site",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "multyplylabs-sec-fundamentals",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "munimind-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "murkuz-murkuz",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "murphys-laws-murphys-laws",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "musedin-musedin",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "musevate-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "musicatlas-musicatlas",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "musicboxmelodies-music-box",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "musokit-musokit",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mustertheforce-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "mustvo-site",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mux-mcp",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "muzecmo-ecommerce-ads",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mvisionpro-tools",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mxverdict-mxverdict",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "my-tv-channel-my-tv-channel",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myagentda-agentda",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myappstoreranking-myappstoreranking",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mybankstatementanalysis-bank-statements",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mybestangle-mybestangle",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mybiblecopilot-bible-copilot",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myboatguru-boat-advisor",
+   "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mycardfolio-cards",
+   "date": "2026-12-10",
    "source_http": 200,
    "repo_http": null
   }

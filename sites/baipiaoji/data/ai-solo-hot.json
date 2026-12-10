@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T11:58:34.114Z",
+  "updatedAt": "2026-12-10T14:52:12.157Z",
   "cadence": "daily-existing-bpj-workflow",
   "windowDays": 7,
   "historyDays": 14,
@@ -10,11 +10,11 @@
       "name": "Hacker News · Show HN",
       "sourceUrl": "https://news.ycombinator.com/show",
       "status": "ok",
-      "lastAttemptAt": "2026-12-09T11:58:34.114Z",
-      "observedAt": "2026-12-09T11:58:34.114Z",
-      "windowStart": "2026-12-02T11:58:34.114Z",
+      "lastAttemptAt": "2026-12-10T14:52:12.157Z",
+      "observedAt": "2026-12-10T14:52:12.157Z",
+      "windowStart": "2026-12-03T14:52:12.157Z",
       "order": "points-desc-comments-tiebreak",
-      "available": 1215,
+      "available": 1206,
       "limited": true,
       "items": [
         {
@@ -24,17 +24,17 @@
           "url": "https://defyallchallenges.com/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50799160",
           "publishedAt": "2026-12-07T19:11:24.000Z",
-          "points": 528,
-          "comments": 105,
+          "points": 542,
+          "comments": 110,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
           "rank": 1,
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 156,
+          "pointsChange": 14,
           "rankChange": 0
         },
         {
@@ -52,70 +52,10 @@
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
           "rank": 2,
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
+          "pointsChange": 0,
           "rankChange": 0
-        },
-        {
-          "id": "hn-50742379",
-          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
-          "summary": "",
-          "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50742379",
-          "publishedAt": "2026-12-03T08:07:51.000Z",
-          "points": 292,
-          "comments": 96,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 3,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 2,
-          "rankChange": 0
-        },
-        {
-          "id": "hn-50735795",
-          "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
-          "summary": "",
-          "url": "https://guitarist.tools/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50735795",
-          "publishedAt": "2026-12-02T20:40:38.000Z",
-          "points": 190,
-          "comments": 62,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 4,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50734761",
-          "title": "Show HN: Scene.p10node – A handbook of camera angles, shots and film technique",
-          "summary": "",
-          "url": "https://scene.p10node.org/en",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50734761",
-          "publishedAt": "2026-12-02T19:43:26.000Z",
-          "points": 187,
-          "comments": 33,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 5,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 1
         },
         {
           "id": "hn-50807506",
@@ -124,38 +64,18 @@
           "url": "https://superspl.at/scene/5a0f9818",
           "sourceUrl": "https://news.ycombinator.com/item?id=50807506",
           "publishedAt": "2026-12-08T12:47:49.000Z",
-          "points": 180,
-          "comments": 31,
+          "points": 195,
+          "comments": 33,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 6,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "hn-50730306",
-          "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
-          "summary": "",
-          "url": "https://pryzmera.com/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50730306",
-          "publishedAt": "2026-12-02T15:27:15.000Z",
-          "points": 178,
-          "comments": 76,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 7,
-          "comparisonDate": "2026-12-08",
+          "rank": 3,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": 0
+          "pointsChange": 15,
+          "rankChange": 3
         },
         {
           "id": "hn-50788058",
@@ -164,38 +84,18 @@
           "url": "https://raemond.com/enigma/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50788058",
           "publishedAt": "2026-12-06T21:36:50.000Z",
-          "points": 173,
-          "comments": 19,
+          "points": 175,
+          "comments": 20,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 8,
-          "comparisonDate": "2026-12-08",
+          "rank": 4,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 3,
-          "rankChange": 0
-        },
-        {
-          "id": "hn-50746009",
-          "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
-          "summary": "",
-          "url": "https://github.com/giovantenne/nixorium",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50746009",
-          "publishedAt": "2026-12-03T14:15:12.000Z",
-          "points": 153,
-          "comments": 52,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 9,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 0
+          "pointsChange": 2,
+          "rankChange": 4
         },
         {
           "id": "hn-50792969",
@@ -204,18 +104,18 @@
           "url": "https://helsinki.catjam.fi/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50792969",
           "publishedAt": "2026-12-07T09:06:16.000Z",
-          "points": 152,
-          "comments": 48,
+          "points": 154,
+          "comments": 49,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 10,
-          "comparisonDate": "2026-12-08",
+          "rank": 5,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 11,
-          "rankChange": 0
+          "pointsChange": 2,
+          "rankChange": 5
         },
         {
           "id": "hn-50798894",
@@ -224,38 +124,38 @@
           "url": "https://wheretoretire.app/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50798894",
           "publishedAt": "2026-12-07T18:50:29.000Z",
-          "points": 125,
-          "comments": 97,
+          "points": 127,
+          "comments": 101,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 11,
-          "comparisonDate": "2026-12-08",
+          "rank": 6,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 20,
-          "rankChange": 1
+          "pointsChange": 2,
+          "rankChange": 5
         },
         {
-          "id": "hn-50730725",
-          "title": "Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC",
+          "id": "hn-50782864",
+          "title": "Show HN: Clx 0.6 – Lua native compiler passes Lua 5.5.1 test suite",
           "summary": "",
-          "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50730725",
-          "publishedAt": "2026-12-02T15:51:19.000Z",
-          "points": 110,
-          "comments": 20,
+          "url": null,
+          "sourceUrl": "https://news.ycombinator.com/item?id=50782864",
+          "publishedAt": "2026-12-06T11:01:42.000Z",
+          "points": 99,
+          "comments": 33,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 12,
-          "comparisonDate": "2026-12-08",
+          "rank": 7,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": -1
+          "pointsChange": 5,
+          "rankChange": 8
         },
         {
           "id": "hn-50772972",
@@ -271,51 +171,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 13,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 2,
-          "rankChange": 0
-        },
-        {
-          "id": "hn-50744619",
-          "title": "Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust",
-          "summary": "",
-          "url": "https://github.com/hyscaler/HyScribe",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50744619",
-          "publishedAt": "2026-12-03T12:28:00.000Z",
-          "points": 94,
-          "comments": 82,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 14,
-          "comparisonDate": "2026-12-08",
+          "rank": 8,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": 0
-        },
-        {
-          "id": "hn-50782864",
-          "title": "Show HN: Clx 0.6 – Lua native compiler passes Lua 5.5.1 test suite",
-          "summary": "",
-          "url": null,
-          "sourceUrl": "https://news.ycombinator.com/item?id=50782864",
-          "publishedAt": "2026-12-06T11:01:42.000Z",
-          "points": 94,
-          "comments": 32,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 15,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rankChange": 5
         },
         {
           "id": "hn-50803342",
@@ -324,18 +184,18 @@
           "url": "https://postbirdapp.com/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50803342",
           "publishedAt": "2026-12-08T01:55:52.000Z",
-          "points": 80,
-          "comments": 20,
+          "points": 82,
+          "comments": 22,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 16,
-          "comparisonDate": "2026-12-08",
+          "rank": 9,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 14,
-          "rankChange": 1
+          "pointsChange": 2,
+          "rankChange": 7
         },
         {
           "id": "hn-50774390",
@@ -344,18 +204,38 @@
           "url": "https://github.com/gfire-sigs/gvx",
           "sourceUrl": "https://news.ycombinator.com/item?id=50774390",
           "publishedAt": "2026-12-05T15:20:15.000Z",
-          "points": 73,
+          "points": 76,
           "comments": 16,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 17,
-          "comparisonDate": "2026-12-08",
+          "rank": 10,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 3,
-          "rankChange": -2
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50777569",
+          "title": "Show HN: FiiO Snowsky Disc player custom firmware",
+          "summary": "",
+          "url": "https://github.com/olegantonyan/discfw",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50777569",
+          "publishedAt": "2026-12-05T20:37:56.000Z",
+          "points": 59,
+          "comments": 28,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 11,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 8,
+          "rankChange": 12
         },
         {
           "id": "hn-50765469",
@@ -371,31 +251,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 18,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50741720",
-          "title": "Show HN: Custom X64-86 Operating System Written from Scratch",
-          "summary": "",
-          "url": "https://github.com/adriantips/boltossource",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50741720",
-          "publishedAt": "2026-12-03T06:51:12.000Z",
-          "points": 55,
-          "comments": 58,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 19,
-          "comparisonDate": "2026-12-08",
+          "rank": 12,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": 1
+          "rankChange": 6
         },
         {
           "id": "hn-50802246",
@@ -404,38 +264,38 @@
           "url": "https://getfrostbyte.dev/?via=hn",
           "sourceUrl": "https://news.ycombinator.com/item?id=50802246",
           "publishedAt": "2026-12-07T23:38:36.000Z",
-          "points": 55,
-          "comments": 36,
+          "points": 56,
+          "comments": 39,
           "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 20,
-          "comparisonDate": "2026-12-08",
+          "rank": 13,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 13,
-          "rankChange": 3
+          "pointsChange": 1,
+          "rankChange": 7
         },
         {
-          "id": "hn-50740889",
-          "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+          "id": "hn-50807502",
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
           "summary": "",
-          "url": "https://github.com/dellarb/registreasy",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50740889",
-          "publishedAt": "2026-12-03T04:53:34.000Z",
-          "points": 52,
-          "comments": 33,
-          "aiSignal": false,
+          "url": "https://github.com/riseandignite/minimail",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50807502",
+          "publishedAt": "2026-12-08T12:47:36.000Z",
+          "points": 53,
+          "comments": 34,
+          "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 21,
-          "comparisonDate": "2026-12-08",
+          "rank": 14,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": 0
+          "pointsChange": 11,
+          "rankChange": 11
         },
         {
           "id": "hn-50749041",
@@ -451,68 +311,28 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 22,
-          "comparisonDate": "2026-12-08",
+          "rank": 15,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": 0
+          "rankChange": 7
         },
         {
-          "id": "hn-50777569",
-          "title": "Show HN: FiiO Snowsky Disc player custom firmware",
+          "id": "hn-50833907",
+          "title": "Show HN: Ultra-wideband pt. 1 – how it works",
           "summary": "",
-          "url": "https://github.com/olegantonyan/discfw",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50777569",
-          "publishedAt": "2026-12-05T20:37:56.000Z",
+          "url": "https://awill.co/uwb-pt1",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50833907",
+          "publishedAt": "2026-12-10T05:26:16.000Z",
           "points": 51,
-          "comments": 25,
+          "comments": 16,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 23,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "hn-50729254",
-          "title": "Show HN: Platen Reader, a free and OSS EPUB Reader for iOS and Mac",
-          "summary": "",
-          "url": "https://shahidhussain.com/projects/platen-reader/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50729254",
-          "publishedAt": "2026-12-02T14:11:38.000Z",
-          "points": 49,
-          "comments": 32,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 24,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 42,
-          "rankChange": 49
-        },
-        {
-          "id": "hn-50807502",
-          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
-          "summary": "",
-          "url": "https://github.com/riseandignite/minimail",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50807502",
-          "publishedAt": "2026-12-08T12:47:36.000Z",
-          "points": 42,
-          "comments": 25,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 25,
-          "comparisonDate": "2026-12-08",
+          "rank": 16,
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -524,18 +344,38 @@
           "url": "https://offlaneai.com/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50766754",
           "publishedAt": "2026-12-04T20:58:12.000Z",
-          "points": 39,
+          "points": 40,
           "comments": 18,
           "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 26,
-          "comparisonDate": "2026-12-08",
+          "rank": 17,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -2
+          "pointsChange": 1,
+          "rankChange": 9
+        },
+        {
+          "id": "hn-50829555",
+          "title": "Show HN: NearAuth – Your phone being next to your laptop is the second factor",
+          "summary": "",
+          "url": "https://nearauth.ai/continuous-authentication",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50829555",
+          "publishedAt": "2026-12-09T21:57:34.000Z",
+          "points": 37,
+          "comments": 47,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 18,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50746660",
@@ -545,17 +385,17 @@
           "sourceUrl": "https://news.ycombinator.com/item?id=50746660",
           "publishedAt": "2026-12-03T14:56:33.000Z",
           "points": 37,
-          "comments": 20,
+          "comments": 21,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 27,
-          "comparisonDate": "2026-12-08",
+          "rank": 19,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 8
         },
         {
           "id": "hn-50746858",
@@ -564,18 +404,18 @@
           "url": "https://github.com/gitkb/meta",
           "sourceUrl": "https://news.ycombinator.com/item?id=50746858",
           "publishedAt": "2026-12-03T15:07:59.000Z",
-          "points": 34,
+          "points": 36,
           "comments": 12,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 28,
-          "comparisonDate": "2026-12-08",
+          "rank": 20,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 4,
-          "rankChange": 3
+          "pointsChange": 2,
+          "rankChange": 8
         },
         {
           "id": "hn-50784033",
@@ -591,11 +431,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 29,
-          "comparisonDate": "2026-12-08",
+          "rank": 21,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 8
         },
         {
           "id": "hn-50785564",
@@ -605,17 +445,37 @@
           "sourceUrl": "https://news.ycombinator.com/item?id=50785564",
           "publishedAt": "2026-12-06T17:20:26.000Z",
           "points": 33,
-          "comments": 21,
+          "comments": 22,
           "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 30,
-          "comparisonDate": "2026-12-08",
+          "rank": 22,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 8
+        },
+        {
+          "id": "hn-50831784",
+          "title": "Show HN: Canaryfile. Post-quantum E2EE file sending",
+          "summary": "",
+          "url": "https://canaryfile.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50831784",
+          "publishedAt": "2026-12-10T00:56:54.000Z",
+          "points": 33,
+          "comments": 10,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 23,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50778122",
@@ -631,11 +491,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 31,
-          "comparisonDate": "2026-12-08",
+          "rank": 24,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 7
         },
         {
           "id": "hn-50783719",
@@ -651,11 +511,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 32,
-          "comparisonDate": "2026-12-08",
+          "rank": 25,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 7
         },
         {
           "id": "hn-50795469",
@@ -671,11 +531,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 33,
-          "comparisonDate": "2026-12-08",
+          "rank": 26,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 7
         },
         {
           "id": "hn-50763534",
@@ -691,11 +551,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 34,
-          "comparisonDate": "2026-12-08",
+          "rank": 27,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 7
         },
         {
           "id": "hn-50776426",
@@ -711,11 +571,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 35,
-          "comparisonDate": "2026-12-08",
+          "rank": 28,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 7
         },
         {
           "id": "hn-50747906",
@@ -731,11 +591,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 36,
-          "comparisonDate": "2026-12-08",
+          "rank": 29,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 7
         },
         {
           "id": "hn-50779728",
@@ -744,18 +604,18 @@
           "url": null,
           "sourceUrl": "https://news.ycombinator.com/item?id=50779728",
           "publishedAt": "2026-12-06T00:54:13.000Z",
-          "points": 24,
-          "comments": 7,
+          "points": 26,
+          "comments": 9,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 37,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rank": 30,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 2,
+          "rankChange": 7
         },
         {
           "id": "hn-50771404",
@@ -771,11 +631,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 38,
-          "comparisonDate": "2026-12-08",
+          "rank": 31,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": -3
+          "pointsChange": 0,
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50820622",
+          "title": "Show HN: Qwen4-35B running at 20tps a on phone NPU with a from-scratch C engine",
+          "summary": "",
+          "url": "https://twitter.com/redp314/status/2130027338125721705",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50820622",
+          "publishedAt": "2026-12-09T09:55:27.000Z",
+          "points": 22,
+          "comments": 2,
+          "aiSignal": false,
+          "consumerSignal": true,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 32,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 11,
+          "rankChange": 23
         },
         {
           "id": "hn-50795896",
@@ -785,37 +665,17 @@
           "sourceUrl": "https://news.ycombinator.com/item?id=50795896",
           "publishedAt": "2026-12-07T14:51:24.000Z",
           "points": 21,
-          "comments": 8,
+          "comments": 9,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 39,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 5,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50733032",
-          "title": "Show HN: Pump Up – Build agentic workflows to grow your startup",
-          "summary": "",
-          "url": "https://pumpup.com/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50733032",
-          "publishedAt": "2026-12-02T18:12:40.000Z",
-          "points": 20,
-          "comments": 19,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 40,
-          "comparisonDate": "2026-12-08",
+          "rank": 33,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 6
         },
         {
           "id": "hn-50788153",
@@ -824,18 +684,38 @@
           "url": "https://github.com/velocityzen/Plays",
           "sourceUrl": "https://news.ycombinator.com/item?id=50788153",
           "publishedAt": "2026-12-06T21:46:30.000Z",
-          "points": 18,
+          "points": 19,
           "comments": 3,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 41,
-          "comparisonDate": "2026-12-08",
+          "rank": 34,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 1,
-          "rankChange": -3
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50823019",
+          "title": "Show HN: The Sticker Kitchen – Turn one photo into fun, physical, vinyl stickers",
+          "summary": "",
+          "url": "https://thestickerkitchen.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50823019",
+          "publishedAt": "2026-12-09T14:30:26.000Z",
+          "points": 17,
+          "comments": 20,
+          "aiSignal": false,
+          "consumerSignal": true,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 35,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50760200",
@@ -851,11 +731,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 42,
-          "comparisonDate": "2026-12-08",
+          "rank": 36,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 6
         },
         {
           "id": "hn-50767278",
@@ -864,18 +744,58 @@
           "url": "https://superdurable.io/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50767278",
           "publishedAt": "2026-12-04T21:39:40.000Z",
-          "points": 15,
+          "points": 16,
           "comments": 12,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 43,
-          "comparisonDate": "2026-12-08",
+          "rank": 37,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -2
+          "pointsChange": 1,
+          "rankChange": 6
+        },
+        {
+          "id": "hn-50789458",
+          "title": "Show HN: WhatUpSF – A web radio app that plays artists performing in SF tonight",
+          "summary": "",
+          "url": "https://www.whatupsf.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50789458",
+          "publishedAt": "2026-12-07T00:32:19.000Z",
+          "points": 16,
+          "comments": 1,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 38,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 1,
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50822260",
+          "title": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
+          "summary": "",
+          "url": "https://commonplace-technologies.github.io/kernel/testbed/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50822260",
+          "publishedAt": "2026-12-09T13:21:22.000Z",
+          "points": 15,
+          "comments": 4,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 39,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50807427",
@@ -891,39 +811,39 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 44,
-          "comparisonDate": "2026-12-08",
+          "rank": 40,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 4
+        },
+        {
+          "id": "hn-50822726",
+          "title": "Show HN: Entity MCP for AI agents – schema, UI, and RLS/FLS, not raw SQL",
+          "summary": "",
+          "url": "https://github.com/yourappspace/yourappspace-mcp",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50822726",
+          "publishedAt": "2026-12-09T14:05:34.000Z",
+          "points": 15,
+          "comments": 1,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 41,
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
         },
         {
-          "id": "hn-50789458",
-          "title": "Show HN: WhatUpSF – A web radio app that plays artists performing in SF tonight",
+          "id": "hn-50816693",
+          "title": "Show HN: Hemmingway Cloud – 1,500 tok/s Qwen4 35B API and open-source TTFT bench",
           "summary": "",
-          "url": "https://www.whatupsf.com/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50789458",
-          "publishedAt": "2026-12-07T00:32:19.000Z",
-          "points": 15,
-          "comments": 0,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 45,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -2
-        },
-        {
-          "id": "hn-50729419",
-          "title": "Show HN: Sovrain, single sign on where each company is one file",
-          "summary": "",
-          "url": "https://www.sovrain.app/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50729419",
-          "publishedAt": "2026-12-02T14:26:00.000Z",
+          "url": "https://cloud.hemmingway.io/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50816693",
+          "publishedAt": "2026-12-09T00:20:03.000Z",
           "points": 14,
           "comments": 1,
           "aiSignal": false,
@@ -931,11 +851,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 46,
-          "comparisonDate": "2026-12-08",
+          "rank": 42,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -2
+          "pointsChange": 4,
+          "rankChange": 16
+        },
+        {
+          "id": "hn-50812062",
+          "title": "Show HN: Open-source macOS app that blocks unknown programs from your SSH keys",
+          "summary": "",
+          "url": "https://yikes.sh/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50812062",
+          "publishedAt": "2026-12-08T18:13:02.000Z",
+          "points": 13,
+          "comments": 2,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 43,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 4,
+          "rankChange": 27
         },
         {
           "id": "hn-50781207",
@@ -951,11 +891,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 47,
-          "comparisonDate": "2026-12-08",
+          "rank": 44,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 3
         },
         {
           "id": "hn-50764740",
@@ -971,11 +911,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 48,
-          "comparisonDate": "2026-12-08",
+          "rank": 45,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 3
         },
         {
           "id": "hn-50762807",
@@ -991,11 +931,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 49,
-          "comparisonDate": "2026-12-08",
+          "rank": 46,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -2
+          "rankChange": 3
         },
         {
           "id": "hn-50792846",
@@ -1005,17 +945,17 @@
           "sourceUrl": "https://news.ycombinator.com/item?id=50792846",
           "publishedAt": "2026-12-07T08:46:54.000Z",
           "points": 12,
-          "comments": 5,
+          "comments": 6,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 50,
-          "comparisonDate": "2026-12-08",
+          "rank": 47,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 2,
-          "rankChange": 2
+          "pointsChange": 0,
+          "rankChange": 3
         },
         {
           "id": "hn-50761367",
@@ -1031,11 +971,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 51,
-          "comparisonDate": "2026-12-08",
+          "rank": 48,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 3
         },
         {
           "id": "hn-50791136",
@@ -1051,11 +991,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 52,
-          "comparisonDate": "2026-12-08",
+          "rank": 49,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 3
         },
         {
           "id": "hn-50788836",
@@ -1071,11 +1011,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 53,
-          "comparisonDate": "2026-12-08",
+          "rank": 50,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 3
         },
         {
           "id": "hn-50747123",
@@ -1091,28 +1031,28 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 54,
-          "comparisonDate": "2026-12-08",
+          "rank": 51,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 3
         },
         {
-          "id": "hn-50820622",
-          "title": "Show HN: Qwen4-35B running at 20tps a on phone NPU with a from-scratch C engine",
+          "id": "hn-50823127",
+          "title": "Show HN: Trunk Dynamic CI – Only run the jobs you need",
           "summary": "",
-          "url": "https://twitter.com/redp314/status/2130027338125721705",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50820622",
-          "publishedAt": "2026-12-09T09:55:27.000Z",
+          "url": "https://trunk.io/dynamic-ci",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50823127",
+          "publishedAt": "2026-12-09T14:39:19.000Z",
           "points": 11,
-          "comments": 0,
+          "comments": 2,
           "aiSignal": false,
-          "consumerSignal": true,
+          "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 55,
-          "comparisonDate": "2026-12-08",
+          "rank": 52,
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -1131,39 +1071,39 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 56,
-          "comparisonDate": "2026-12-08",
+          "rank": 53,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 2,
-          "rankChange": 12
+          "pointsChange": 0,
+          "rankChange": 3
         },
         {
-          "id": "hn-50732629",
-          "title": "Show HN: Try Windows Apps in the Browser",
+          "id": "hn-50807740",
+          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
           "summary": "",
-          "url": "https://developer.puter.com/labs/wine-web/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50732629",
-          "publishedAt": "2026-12-02T17:44:45.000Z",
+          "url": "https://github.com/arnaudsm/Relecture",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
+          "publishedAt": "2026-12-08T13:09:46.000Z",
           "points": 10,
           "comments": 2,
-          "aiSignal": false,
+          "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 57,
-          "comparisonDate": "2026-12-08",
+          "rank": 54,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -4
+          "pointsChange": 1,
+          "rankChange": 15
         },
         {
-          "id": "hn-50816693",
-          "title": "Show HN: Hemmingway Cloud – 1,500 tok/s Qwen4 35B API and open-source TTFT bench",
+          "id": "hn-50784377",
+          "title": "Show HN: WaveformQL, waveforms and spectrograms in macOS Quick Look",
           "summary": "",
-          "url": "https://cloud.hemmingway.io/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50816693",
-          "publishedAt": "2026-12-09T00:20:03.000Z",
+          "url": "https://thomask.github.io/WaveformQL/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50784377",
+          "publishedAt": "2026-12-06T15:07:30.000Z",
           "points": 10,
           "comments": 1,
           "aiSignal": false,
@@ -1171,19 +1111,39 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 58,
-          "comparisonDate": "2026-12-08",
+          "rank": 55,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 1,
+          "rankChange": 13
+        },
+        {
+          "id": "hn-50824736",
+          "title": "Show HN: Celesketch – Have your agent draw your app's architecture in 3D",
+          "summary": "",
+          "url": "https://www.celesketch.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50824736",
+          "publishedAt": "2026-12-09T16:30:30.000Z",
+          "points": 10,
+          "comments": 0,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 56,
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
         },
         {
-          "id": "hn-50731263",
-          "title": "Show HN: WriteRoom – Dec Terminal, Markdown, Fast (macOS)",
+          "id": "hn-50788315",
+          "title": "Show HN: Webcadr, a MIT CADR Lisp Machine emulator, runs in browser",
           "summary": "",
-          "url": "https://www.hogbaysoftware.com/writeroom/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50731263",
-          "publishedAt": "2026-12-02T16:22:52.000Z",
+          "url": "https://stass.github.io/webcadr/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50788315",
+          "publishedAt": "2026-12-06T22:04:38.000Z",
           "points": 9,
           "comments": 6,
           "aiSignal": false,
@@ -1191,31 +1151,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 59,
-          "comparisonDate": "2026-12-08",
+          "rank": 57,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -3
-        },
-        {
-          "id": "hn-50731291",
-          "title": "Show HN: Regentis – A self-learning process mining model",
-          "summary": "",
-          "url": "https://regentis.ai/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50731291",
-          "publishedAt": "2026-12-02T16:24:17.000Z",
-          "points": 9,
-          "comments": 5,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 60,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -3
+          "pointsChange": 1,
+          "rankChange": 16
         },
         {
           "id": "hn-50786926",
@@ -1231,11 +1171,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 61,
-          "comparisonDate": "2026-12-08",
+          "rank": 58,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 3
         },
         {
           "id": "hn-50771276",
@@ -1251,11 +1191,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 62,
-          "comparisonDate": "2026-12-08",
+          "rank": 59,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 5
+          "pointsChange": 0,
+          "rankChange": 3
         },
         {
           "id": "hn-50780266",
@@ -1271,11 +1211,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 63,
-          "comparisonDate": "2026-12-08",
+          "rank": 60,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 3
         },
         {
           "id": "hn-50770664",
@@ -1291,11 +1231,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 64,
-          "comparisonDate": "2026-12-08",
+          "rank": 61,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 3
         },
         {
           "id": "hn-50778562",
@@ -1311,31 +1251,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 65,
-          "comparisonDate": "2026-12-08",
+          "rank": 62,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
-        },
-        {
-          "id": "hn-50735725",
-          "title": "Show HN: Rowel – An on-device secrets manager with no account and no server",
-          "summary": "",
-          "url": "https://github.com/fwdai/rowel",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50735725",
-          "publishedAt": "2026-12-02T20:37:06.000Z",
-          "points": 9,
-          "comments": 2,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 66,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 3
         },
         {
           "id": "hn-50763478",
@@ -1351,71 +1271,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 67,
-          "comparisonDate": "2026-12-08",
+          "rank": 63,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
-        },
-        {
-          "id": "hn-50784377",
-          "title": "Show HN: WaveformQL, waveforms and spectrograms in macOS Quick Look",
-          "summary": "",
-          "url": "https://thomask.github.io/WaveformQL/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50784377",
-          "publishedAt": "2026-12-06T15:07:30.000Z",
-          "points": 9,
-          "comments": 1,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 68,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50807740",
-          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
-          "summary": "",
-          "url": "https://github.com/arnaudsm/Relecture",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
-          "publishedAt": "2026-12-08T13:09:46.000Z",
-          "points": 9,
-          "comments": 1,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 69,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "hn-50812062",
-          "title": "Show HN: Open-source macOS app that blocks unknown programs from your SSH keys",
-          "summary": "",
-          "url": "https://yikes.sh/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50812062",
-          "publishedAt": "2026-12-08T18:13:02.000Z",
-          "points": 9,
-          "comments": 1,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 70,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rankChange": 4
         },
         {
           "id": "hn-50750116",
@@ -1431,11 +1291,51 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 71,
-          "comparisonDate": "2026-12-08",
+          "rank": 64,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -7
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50826505",
+          "title": "Show HN: Shmem – open-source memory for coding agents, shareable with your team",
+          "summary": "",
+          "url": "https://github.com/second-moment-ai/shmem",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50826505",
+          "publishedAt": "2026-12-09T18:28:11.000Z",
+          "points": 9,
+          "comments": 0,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 65,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50813415",
+          "title": "Show HN: Hotline – Text or call local Claude Code and Codex from your phone",
+          "summary": "",
+          "url": "https://github.com/1broseidon/hotline",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50813415",
+          "publishedAt": "2026-12-08T19:39:22.000Z",
+          "points": 8,
+          "comments": 6,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 66,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 1,
+          "rankChange": 13
         },
         {
           "id": "hn-50770044",
@@ -1451,31 +1351,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 72,
-          "comparisonDate": "2026-12-08",
+          "rank": 67,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -6
-        },
-        {
-          "id": "hn-50788315",
-          "title": "Show HN: Webcadr, a MIT CADR Lisp Machine emulator, runs in browser",
-          "summary": "",
-          "url": "https://stass.github.io/webcadr/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50788315",
-          "publishedAt": "2026-12-06T22:04:38.000Z",
-          "points": 8,
-          "comments": 5,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 73,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 4
+          "rankChange": 5
         },
         {
           "id": "hn-50807727",
@@ -1491,11 +1371,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 74,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rank": 68,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 6
         },
         {
           "id": "hn-50748684",
@@ -1511,11 +1391,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 75,
-          "comparisonDate": "2026-12-08",
+          "rank": 69,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 6
         },
         {
           "id": "hn-50760090",
@@ -1531,11 +1411,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 76,
-          "comparisonDate": "2026-12-08",
+          "rank": 70,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 6
         },
         {
           "id": "hn-50789370",
@@ -1551,51 +1431,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 77,
-          "comparisonDate": "2026-12-08",
+          "rank": 71,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
-        },
-        {
-          "id": "hn-50730767",
-          "title": "Show HN: Interlock, an open shell command safety classifier",
-          "summary": "",
-          "url": "https://gauss.motor.dev/motor/interlock",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50730767",
-          "publishedAt": "2026-12-02T15:54:04.000Z",
-          "points": 7,
-          "comments": 5,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 78,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -4
-        },
-        {
-          "id": "hn-50813415",
-          "title": "Show HN: Hotline – Text or call local Claude Code and Codex from your phone",
-          "summary": "",
-          "url": "https://github.com/1broseidon/hotline",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50813415",
-          "publishedAt": "2026-12-08T19:39:22.000Z",
-          "points": 7,
-          "comments": 5,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 79,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rankChange": 6
         },
         {
           "id": "hn-50748159",
@@ -1611,11 +1451,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 80,
-          "comparisonDate": "2026-12-08",
+          "rank": 72,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 8
         },
         {
           "id": "hn-50770324",
@@ -1631,11 +1471,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 81,
-          "comparisonDate": "2026-12-08",
+          "rank": 73,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 8
         },
         {
           "id": "hn-50795969",
@@ -1651,11 +1491,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 82,
-          "comparisonDate": "2026-12-08",
+          "rank": 74,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 8
         },
         {
           "id": "hn-50809643",
@@ -1671,11 +1511,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 83,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rank": 75,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 8
         },
         {
           "id": "hn-50801595",
@@ -1691,11 +1531,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 84,
-          "comparisonDate": "2026-12-08",
+          "rank": 76,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 12
+          "pointsChange": 0,
+          "rankChange": 8
+        },
+        {
+          "id": "hn-50838363",
+          "title": "Show HN: I built a retro game console for my kids",
+          "summary": "",
+          "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50838363",
+          "publishedAt": "2026-12-10T14:04:33.000Z",
+          "points": 7,
+          "comments": 2,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 77,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50787218",
@@ -1711,11 +1571,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 85,
-          "comparisonDate": "2026-12-08",
+          "rank": 78,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 14
+          "pointsChange": 0,
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50819538",
+          "title": "Show HN: Git Graph Plus – A Replacement for the Unmaintained Git Graph",
+          "summary": "",
+          "url": "https://github.com/the0807/git-graph-plus",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50819538",
+          "publishedAt": "2026-12-09T07:21:08.000Z",
+          "points": 7,
+          "comments": 1,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 79,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50771191",
@@ -1731,11 +1611,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 86,
-          "comparisonDate": "2026-12-08",
+          "rank": 80,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -3
+          "rankChange": 6
         },
         {
           "id": "hn-50782562",
@@ -1751,11 +1631,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 87,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rank": 81,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 6
         },
         {
           "id": "hn-50807487",
@@ -1771,71 +1651,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 88,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "hn-50739577",
-          "title": "Show HN: I automated saying yes to Claude Code",
-          "summary": "",
-          "url": "https://yesman.drake.dev/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50739577",
-          "publishedAt": "2026-12-03T01:50:53.000Z",
-          "points": 6,
-          "comments": 13,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 89,
-          "comparisonDate": "2026-12-08",
+          "rank": 82,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -5
+          "rankChange": 6
         },
         {
-          "id": "hn-50740974",
-          "title": "Show HN: SolidWorks but Open Source",
+          "id": "hn-50752947",
+          "title": "Show HN: Marble3 – a 3D game engine for the web",
           "summary": "",
-          "url": "https://github.com/rdproberts/BrokenLiquid",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50740974",
-          "publishedAt": "2026-12-03T05:08:00.000Z",
+          "url": "https://marble3.dev/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50752947",
+          "publishedAt": "2026-12-03T21:48:51.000Z",
           "points": 6,
-          "comments": 5,
+          "comments": 4,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 90,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -4
-        },
-        {
-          "id": "hn-50730064",
-          "title": "Show HN: Kuriko – AI-built internal tools in your cloud with SSO, RBAC and RLS",
-          "summary": "",
-          "url": "https://github.com/UseKuriko/kuriko",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50730064",
-          "publishedAt": "2026-12-02T15:11:55.000Z",
-          "points": 6,
-          "comments": 4,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 91,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": -4
+          "rank": 83,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
         },
         {
           "id": "hn-50765872",
@@ -1851,11 +1691,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 92,
-          "comparisonDate": "2026-12-08",
+          "rank": 84,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 8
         },
         {
           "id": "hn-50782857",
@@ -1871,11 +1711,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 93,
-          "comparisonDate": "2026-12-08",
+          "rank": 85,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 8
         },
         {
           "id": "hn-50796763",
@@ -1891,11 +1731,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 94,
-          "comparisonDate": "2026-12-08",
+          "rank": 86,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 8
         },
         {
           "id": "hn-50796957",
@@ -1911,11 +1751,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 95,
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rank": 87,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 8
         },
         {
           "id": "hn-50798431",
@@ -1931,8 +1771,28 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 96,
-          "comparisonDate": "2026-12-08",
+          "rank": 88,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 8
+        },
+        {
+          "id": "hn-50834222",
+          "title": "Show HN: Engram – Agent-maintained Markdown knowledge graph in Git",
+          "summary": "",
+          "url": "https://github.com/kasimlohar/engram",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50834222",
+          "publishedAt": "2026-12-10T06:13:46.000Z",
+          "points": 6,
+          "comments": 3,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 89,
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -1951,11 +1811,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 97,
-          "comparisonDate": "2026-12-08",
+          "rank": 90,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 7
         },
         {
           "id": "hn-50797005",
@@ -1971,11 +1831,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 98,
-          "comparisonDate": "2026-12-08",
+          "rank": 91,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 7
         },
         {
           "id": "hn-50800511",
@@ -1991,11 +1851,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 99,
-          "comparisonDate": "2026-12-08",
+          "rank": 92,
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -4
+          "rankChange": 7
         },
         {
           "id": "hn-50809004",
@@ -2011,8 +1871,148 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
+          "rank": 93,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": 0,
+          "rankChange": 7
+        },
+        {
+          "id": "hn-50776334",
+          "title": "Show HN: I built Yapped, a WhatsApp Wrapped that runs in the browser",
+          "summary": "",
+          "url": "https://yapped.devwithcoffee.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50776334",
+          "publishedAt": "2026-12-05T18:29:08.000Z",
+          "points": 6,
+          "comments": 1,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 94,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50795151",
+          "title": "Show HN: Wsr – an agent edits model weights, and a judge decides if it ships",
+          "summary": "",
+          "url": "https://github.com/ayushh0110/Weight-Space-Repair",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50795151",
+          "publishedAt": "2026-12-07T13:44:20.000Z",
+          "points": 6,
+          "comments": 1,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 95,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50804490",
+          "title": "Show HN: Quantized.uk – LLM VRAM calculator calibrated on real runs",
+          "summary": "",
+          "url": "https://quantized.uk/tools/vram-calc/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50804490",
+          "publishedAt": "2026-12-08T05:05:37.000Z",
+          "points": 6,
+          "comments": 1,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 96,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50812787",
+          "title": "Show HN: Claude and I rewired a 20 year old amp, to make the best AirPlay amp",
+          "summary": "",
+          "url": "https://github.com/scosman/resistance-is-futile",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50812787",
+          "publishedAt": "2026-12-08T18:59:31.000Z",
+          "points": 6,
+          "comments": 1,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 97,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50818928",
+          "title": "Show HN: Explore your adopted pixel from NASA's new Nancy Grace Roman Telescope",
+          "summary": "",
+          "url": "https://myromanpixel.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50818928",
+          "publishedAt": "2026-12-09T05:53:19.000Z",
+          "points": 6,
+          "comments": 1,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 98,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50811909",
+          "title": "Show HN: Agentic Santa – let your LLM buy you a gift",
+          "summary": "",
+          "url": "https://agentic-santa.com/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50811909",
+          "publishedAt": "2026-12-08T18:03:37.000Z",
+          "points": 6,
+          "comments": 0,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 99,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "hn-50821690",
+          "title": "Show HN: Swiftplot – canvas charts that stay fast at a million points",
+          "summary": "",
+          "url": "https://swiftplot.dev/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50821690",
+          "publishedAt": "2026-12-09T12:17:41.000Z",
+          "points": 6,
+          "comments": 0,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
           "rank": 100,
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -2024,16 +2024,436 @@
       "name": "Product Hunt · Atom",
       "sourceUrl": "https://www.producthunt.com/feed",
       "status": "ok",
-      "lastAttemptAt": "2026-12-09T11:58:34.114Z",
-      "observedAt": "2026-12-09T11:58:34.114Z",
-      "windowStart": "2026-12-02T11:58:34.114Z",
+      "lastAttemptAt": "2026-12-10T14:52:12.157Z",
+      "observedAt": "2026-12-10T14:52:12.157Z",
+      "windowStart": "2026-12-03T14:52:12.157Z",
       "order": "published-desc-no-votes",
       "available": null,
       "limited": true,
       "items": [
         {
+          "id": "ph-1353559",
+          "title": "TakTakBeam",
+          "summary": "Send files with light, iPhone to Android",
+          "url": "https://www.producthunt.com/products/taktakbeam",
+          "sourceUrl": "https://www.producthunt.com/products/taktakbeam",
+          "publishedAt": "2026-12-10T07:38:56.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1353406",
+          "title": "AI Search Console by Writesonic",
+          "summary": "Search Console for ChatGPT: from mention to conversion",
+          "url": "https://www.producthunt.com/products/writesonic-2",
+          "sourceUrl": "https://www.producthunt.com/products/writesonic-2",
+          "publishedAt": "2026-12-10T06:01:27.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1353201",
+          "title": "Programmable Tooltip for Mac",
+          "summary": "Select text and instantly run any custom action you created",
+          "url": "https://www.producthunt.com/products/programmable-tooltip-for-mac",
+          "sourceUrl": "https://www.producthunt.com/products/programmable-tooltip-for-mac",
+          "publishedAt": "2026-12-10T02:41:47.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1353028",
+          "title": "Dicta",
+          "summary": "Local dictation with voice triggers for custom actions",
+          "url": "https://www.producthunt.com/products/dicta-2",
+          "sourceUrl": "https://www.producthunt.com/products/dicta-2",
+          "publishedAt": "2026-12-09T22:36:49.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352983",
+          "title": "camelRun by camelAI",
+          "summary": "Spin up reliable AI agents fast. Any model. $0 when idle.",
+          "url": "https://www.producthunt.com/products/camelai",
+          "sourceUrl": "https://www.producthunt.com/products/camelai",
+          "publishedAt": "2026-12-09T21:47:37.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352678",
+          "title": "Tavus PAL Portal",
+          "summary": "In-person AI kiosk that talks, listens and takes orders",
+          "url": "https://www.producthunt.com/products/tavus",
+          "sourceUrl": "https://www.producthunt.com/products/tavus",
+          "publishedAt": "2026-12-09T17:58:32.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352652",
+          "title": "Gemini Minis",
+          "summary": "An agent model built for privacy and teamwork",
+          "url": "https://www.producthunt.com/products/g-suite-2",
+          "sourceUrl": "https://www.producthunt.com/products/g-suite-2",
+          "publishedAt": "2026-12-09T17:41:08.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352607",
+          "title": "Paranormal Activity Monitor",
+          "summary": "Kill what your agent left running on your Mac.",
+          "url": "https://www.producthunt.com/products/paranormal-activity-monitor",
+          "sourceUrl": "https://www.producthunt.com/products/paranormal-activity-monitor",
+          "publishedAt": "2026-12-09T17:08:37.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": true,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352597",
+          "title": "Ideogram 4.6 Dev",
+          "summary": "Open-weights image editing model you can run on 24 GB",
+          "url": "https://www.producthunt.com/products/ideogram",
+          "sourceUrl": "https://www.producthunt.com/products/ideogram",
+          "publishedAt": "2026-12-09T17:01:27.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352551",
+          "title": "Encore",
+          "summary": "Let your agent ship to production in your own cloud",
+          "url": "https://www.producthunt.com/products/encore-3",
+          "sourceUrl": "https://www.producthunt.com/products/encore-3",
+          "publishedAt": "2026-12-09T16:35:46.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352505",
+          "title": "SendMQ",
+          "summary": "One API for background jobs and webhooks",
+          "url": "https://www.producthunt.com/products/sendmq",
+          "sourceUrl": "https://www.producthunt.com/products/sendmq",
+          "publishedAt": "2026-12-09T16:10:05.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352336",
+          "title": "baton",
+          "summary": "Keep coding when one Claude subscription runs out",
+          "url": "https://www.producthunt.com/products/baton-10",
+          "sourceUrl": "https://www.producthunt.com/products/baton-10",
+          "publishedAt": "2026-12-09T14:33:37.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352288",
+          "title": "Recap",
+          "summary": "Open-source session replay that runs in your own Supabase",
+          "url": "https://www.producthunt.com/products/recap-10",
+          "sourceUrl": "https://www.producthunt.com/products/recap-10",
+          "publishedAt": "2026-12-09T14:12:01.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1352275",
+          "title": "Laminary",
+          "summary": "Each team's AI sees pending, in progress, and complete code",
+          "url": "https://www.producthunt.com/products/laminary",
+          "sourceUrl": "https://www.producthunt.com/products/laminary",
+          "publishedAt": "2026-12-09T14:08:48.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351922",
+          "title": "Dotmail by OpenAI",
+          "summary": "Give your ChatGPT agent its own email address",
+          "url": "https://www.producthunt.com/products/openai",
+          "sourceUrl": "https://www.producthunt.com/products/openai",
+          "publishedAt": "2026-12-09T10:31:35.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351803",
+          "title": "MiniMax Code",
+          "summary": "Coding harness and desktop agent built for token efficiency",
+          "url": "https://www.producthunt.com/products/minimax",
+          "sourceUrl": "https://www.producthunt.com/products/minimax",
+          "publishedAt": "2026-12-09T09:31:03.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351563",
+          "title": "Crew Chief",
+          "summary": "Claude Code as a manager that picks the best model per task",
+          "url": "https://www.producthunt.com/products/crew-chief-2",
+          "sourceUrl": "https://www.producthunt.com/products/crew-chief-2",
+          "publishedAt": "2026-12-09T07:11:37.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351541",
+          "title": "Nothing Ear (note)",
+          "summary": "Earbuds with a charging case that records meetings",
+          "url": "https://www.producthunt.com/products/nothing-phone-3",
+          "sourceUrl": "https://www.producthunt.com/products/nothing-phone-3",
+          "publishedAt": "2026-12-09T07:00:11.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351273",
+          "title": "Global Weather Data",
+          "summary": "precise weather data anytime via API or download buttons",
+          "url": "https://www.producthunt.com/products/global-weather-data",
+          "sourceUrl": "https://www.producthunt.com/products/global-weather-data",
+          "publishedAt": "2026-12-09T03:25:00.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351243",
+          "title": "Bond",
+          "summary": "The AI manager for your work",
+          "url": "https://www.producthunt.com/products/bond-12",
+          "sourceUrl": "https://www.producthunt.com/products/bond-12",
+          "publishedAt": "2026-12-09T03:00:50.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351054",
+          "title": "PocketRoll 35",
+          "summary": "A 35mm-inspired camera for your phone browser",
+          "url": "https://www.producthunt.com/products/pocketroll-35",
+          "sourceUrl": "https://www.producthunt.com/products/pocketroll-35",
+          "publishedAt": "2026-12-08T23:13:30.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
           "id": "ph-1350952",
-          "title": "Canva Cora",
+          "title": "Cora by Canva",
           "summary": "Canva's AI agent that builds whole projects, fully editable",
           "url": "https://www.producthunt.com/products/canva",
           "sourceUrl": "https://www.producthunt.com/products/canva",
@@ -2046,8 +2466,8 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
           "pointsChange": null,
           "rankChange": null
         },
@@ -2066,8 +2486,8 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
           "pointsChange": null,
           "rankChange": null
         },
@@ -2086,27 +2506,27 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
           "pointsChange": null,
           "rankChange": null
         },
         {
-          "id": "ph-1350768",
-          "title": "E-ROE Website Check-up",
-          "summary": "Seven HTML checks before you publish a webpage",
-          "url": "https://www.producthunt.com/products/e-roe-website-check-up",
-          "sourceUrl": "https://www.producthunt.com/products/e-roe-website-check-up",
-          "publishedAt": "2026-12-08T18:56:11.000Z",
+          "id": "ph-1350730",
+          "title": "AI Race 2026",
+          "summary": "Relive AI evolving in 2026 & call the winner for 2027",
+          "url": "https://www.producthunt.com/products/arena-5",
+          "sourceUrl": "https://www.producthunt.com/products/arena-5",
+          "publishedAt": "2026-12-08T18:31:52.000Z",
           "points": null,
           "comments": null,
           "rank": null,
-          "aiSignal": false,
+          "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -2126,7 +2546,27 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1350657",
+          "title": "Ink",
+          "summary": "Remove AI slop from text while keeping facts and meaning.",
+          "url": "https://www.producthunt.com/products/ink-9",
+          "sourceUrl": "https://www.producthunt.com/products/ink-9",
+          "publishedAt": "2026-12-08T17:50:40.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-09",
           "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
@@ -2146,128 +2586,8 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1350461",
-          "title": "Gramec",
-          "summary": "Listen to whole albums again, the old-fashioned way",
-          "url": "https://www.producthunt.com/products/gramec",
-          "sourceUrl": "https://www.producthunt.com/products/gramec",
-          "publishedAt": "2026-12-08T16:14:38.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1350368",
-          "title": "Career Visibility Report by Trove",
-          "summary": "See what AI tells people about you for free",
-          "url": "https://www.producthunt.com/products/career-visibility-report-by-trove",
-          "sourceUrl": "https://www.producthunt.com/products/career-visibility-report-by-trove",
-          "publishedAt": "2026-12-08T15:24:01.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1350258",
-          "title": "Invenio",
-          "summary": "Offline AI search for videos, photos & faces on Mac",
-          "url": "https://www.producthunt.com/products/invenio",
-          "sourceUrl": "https://www.producthunt.com/products/invenio",
-          "publishedAt": "2026-12-08T14:18:20.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": true,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1350088",
-          "title": "Doan",
-          "summary": "Design screens with your coding agent before it writes code",
-          "url": "https://www.producthunt.com/products/doan",
-          "sourceUrl": "https://www.producthunt.com/products/doan",
-          "publishedAt": "2026-12-08T12:46:42.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1349955",
-          "title": "powerlifter.tech",
-          "summary": "Link in bio for powerlifters: meet results, PRs, links",
-          "url": "https://www.producthunt.com/products/powerlifter-tech",
-          "sourceUrl": "https://www.producthunt.com/products/powerlifter-tech",
-          "publishedAt": "2026-12-08T11:52:21.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1349766",
-          "title": "AirAss",
-          "summary": "An AI in your AirPods that whispers the answer mid-call",
-          "url": "https://www.producthunt.com/products/airass",
-          "sourceUrl": "https://www.producthunt.com/products/airass",
-          "publishedAt": "2026-12-08T10:21:43.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
           "pointsChange": null,
           "rankChange": null
         },
@@ -2286,8 +2606,8 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
+          "comparisonDate": "2026-12-09",
+          "seenBefore": true,
           "pointsChange": null,
           "rankChange": null
         },
@@ -2306,328 +2626,8 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348977",
-          "title": "Kindle Author Notes",
-          "summary": "Discover the story behind the story as you read",
-          "url": "https://www.producthunt.com/products/kindle-2026",
-          "sourceUrl": "https://www.producthunt.com/products/kindle-2026",
-          "publishedAt": "2026-12-08T02:09:56.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348879",
-          "title": "Fencer Intel",
-          "summary": "Find exploited vulnerabilities in your dependencies, free",
-          "url": "https://www.producthunt.com/products/fencer-intel",
-          "sourceUrl": "https://www.producthunt.com/products/fencer-intel",
-          "publishedAt": "2026-12-08T00:24:10.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348858",
-          "title": "Little Snitch 7",
-          "summary": "The #1 network monitor and application firewall for Mac",
-          "url": "https://www.producthunt.com/products/launchbar-6",
-          "sourceUrl": "https://www.producthunt.com/products/launchbar-6",
-          "publishedAt": "2026-12-08T00:03:41.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348603",
-          "title": "Callhome by Casco",
-          "summary": "Test webhooks without leaving your coding agent",
-          "url": "https://www.producthunt.com/products/callhome-by-casco",
-          "sourceUrl": "https://www.producthunt.com/products/callhome-by-casco",
-          "publishedAt": "2026-12-07T20:25:43.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
+          "comparisonDate": "2026-12-09",
           "seenBefore": true,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348550",
-          "title": "Rowel",
-          "summary": "Local-first secrets manager. No account, no server.",
-          "url": "https://www.producthunt.com/products/rowel",
-          "sourceUrl": "https://www.producthunt.com/products/rowel",
-          "publishedAt": "2026-12-07T19:47:08.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348485",
-          "title": "GrowDesk",
-          "summary": "See what ChatGPT says about your business, then fix it",
-          "url": "https://www.producthunt.com/products/growdesk",
-          "sourceUrl": "https://www.producthunt.com/products/growdesk",
-          "publishedAt": "2026-12-07T19:11:36.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348404",
-          "title": "HappyWan",
-          "summary": "Alibaba's next-generation video model",
-          "url": "https://www.producthunt.com/products/happywan-4",
-          "sourceUrl": "https://www.producthunt.com/products/happywan-4",
-          "publishedAt": "2026-12-07T18:36:03.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348348",
-          "title": "hivemon",
-          "summary": "An agentic process monitor for your terminal",
-          "url": "https://www.producthunt.com/products/hivemon",
-          "sourceUrl": "https://www.producthunt.com/products/hivemon",
-          "publishedAt": "2026-12-07T18:13:31.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1348246",
-          "title": "agent-bridge",
-          "summary": "Let your AI coding agent use all your computers",
-          "url": "https://www.producthunt.com/products/agent-bridge-3",
-          "sourceUrl": "https://www.producthunt.com/products/agent-bridge-3",
-          "publishedAt": "2026-12-07T17:20:39.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1347895",
-          "title": "Lockwave",
-          "summary": "Spin a 3D globe, tap a dot, hear live radio",
-          "url": "https://www.producthunt.com/products/lockwave",
-          "sourceUrl": "https://www.producthunt.com/products/lockwave",
-          "publishedAt": "2026-12-07T14:31:38.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1347751",
-          "title": "MailManager",
-          "summary": "AI files old and new mail in Gmail or Outlook",
-          "url": "https://www.producthunt.com/products/mailmanager",
-          "sourceUrl": "https://www.producthunt.com/products/mailmanager",
-          "publishedAt": "2026-12-07T13:16:26.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1347589",
-          "title": "StatsRaven",
-          "summary": "Self-hosted analytics you can talk to",
-          "url": "https://www.producthunt.com/products/statsraven",
-          "sourceUrl": "https://www.producthunt.com/products/statsraven",
-          "publishedAt": "2026-12-07T12:08:41.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1346665",
-          "title": "Player Roots",
-          "summary": "Footballers' birthplaces and family roots on a 3D globe",
-          "url": "https://www.producthunt.com/products/player-roots",
-          "sourceUrl": "https://www.producthunt.com/products/player-roots",
-          "publishedAt": "2026-12-06T23:20:25.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": true,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1346538",
-          "title": "Makelead",
-          "summary": "The AI sales rep that books meetings for you",
-          "url": "https://www.producthunt.com/products/makelead",
-          "sourceUrl": "https://www.producthunt.com/products/makelead",
-          "publishedAt": "2026-12-06T20:45:52.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": true,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1346031",
-          "title": "Motionmallow",
-          "summary": "The video editor that does the editing for you",
-          "url": "https://www.producthunt.com/products/motionmallow",
-          "sourceUrl": "https://www.producthunt.com/products/motionmallow",
-          "publishedAt": "2026-12-06T13:13:00.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1345843",
-          "title": "Amnify",
-          "summary": "AI agents that find security issues and fix them via PRs",
-          "url": "https://www.producthunt.com/products/amnify",
-          "sourceUrl": "https://www.producthunt.com/products/amnify",
-          "publishedAt": "2026-12-06T10:09:33.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-08",
-          "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
         }
@@ -2635,800 +2635,6 @@
     }
   ],
   "history": [
-    {
-      "day": "2026-11-26",
-      "source": "hn",
-      "observedAt": "2026-11-26T08:54:13.620Z",
-      "items": [
-        {
-          "id": "hn-50599762",
-          "points": 360,
-          "comments": 90,
-          "rank": 1
-        },
-        {
-          "id": "hn-50638503",
-          "points": 346,
-          "comments": 80,
-          "rank": 2
-        },
-        {
-          "id": "hn-50561515",
-          "points": 238,
-          "comments": 122,
-          "rank": 3
-        },
-        {
-          "id": "hn-50590279",
-          "points": 181,
-          "comments": 137,
-          "rank": 4
-        },
-        {
-          "id": "hn-50561199",
-          "points": 142,
-          "comments": 52,
-          "rank": 5
-        },
-        {
-          "id": "hn-50559749",
-          "points": 133,
-          "comments": 96,
-          "rank": 6
-        },
-        {
-          "id": "hn-50574412",
-          "points": 132,
-          "comments": 97,
-          "rank": 7
-        },
-        {
-          "id": "hn-50581403",
-          "points": 131,
-          "comments": 36,
-          "rank": 8
-        },
-        {
-          "id": "hn-50611593",
-          "points": 112,
-          "comments": 10,
-          "rank": 9
-        },
-        {
-          "id": "hn-50630294",
-          "points": 104,
-          "comments": 21,
-          "rank": 10
-        },
-        {
-          "id": "hn-50596664",
-          "points": 89,
-          "comments": 60,
-          "rank": 11
-        },
-        {
-          "id": "hn-50589184",
-          "points": 51,
-          "comments": 38,
-          "rank": 12
-        },
-        {
-          "id": "hn-50602561",
-          "points": 51,
-          "comments": 22,
-          "rank": 13
-        },
-        {
-          "id": "hn-50609708",
-          "points": 49,
-          "comments": 14,
-          "rank": 14
-        },
-        {
-          "id": "hn-50591024",
-          "points": 47,
-          "comments": 25,
-          "rank": 15
-        },
-        {
-          "id": "hn-50624684",
-          "points": 47,
-          "comments": 25,
-          "rank": 16
-        },
-        {
-          "id": "hn-50642300",
-          "points": 46,
-          "comments": 3,
-          "rank": 17
-        },
-        {
-          "id": "hn-50561436",
-          "points": 40,
-          "comments": 6,
-          "rank": 18
-        },
-        {
-          "id": "hn-50637936",
-          "points": 37,
-          "comments": 8,
-          "rank": 19
-        },
-        {
-          "id": "hn-50629936",
-          "points": 32,
-          "comments": 9,
-          "rank": 20
-        },
-        {
-          "id": "hn-50623232",
-          "points": 30,
-          "comments": 7,
-          "rank": 21
-        },
-        {
-          "id": "hn-50564684",
-          "points": 29,
-          "comments": 21,
-          "rank": 22
-        },
-        {
-          "id": "hn-50637995",
-          "points": 27,
-          "comments": 19,
-          "rank": 23
-        },
-        {
-          "id": "hn-50638523",
-          "points": 26,
-          "comments": 8,
-          "rank": 24
-        },
-        {
-          "id": "hn-50627625",
-          "points": 23,
-          "comments": 1,
-          "rank": 25
-        },
-        {
-          "id": "hn-50562508",
-          "points": 21,
-          "comments": 11,
-          "rank": 26
-        },
-        {
-          "id": "hn-50611026",
-          "points": 21,
-          "comments": 11,
-          "rank": 27
-        },
-        {
-          "id": "hn-50631791",
-          "points": 20,
-          "comments": 22,
-          "rank": 28
-        },
-        {
-          "id": "hn-50608604",
-          "points": 16,
-          "comments": 6,
-          "rank": 29
-        },
-        {
-          "id": "hn-50624596",
-          "points": 16,
-          "comments": 5,
-          "rank": 30
-        },
-        {
-          "id": "hn-50589235",
-          "points": 16,
-          "comments": 2,
-          "rank": 31
-        },
-        {
-          "id": "hn-50560789",
-          "points": 16,
-          "comments": 1,
-          "rank": 32
-        },
-        {
-          "id": "hn-50637887",
-          "points": 16,
-          "comments": 1,
-          "rank": 33
-        },
-        {
-          "id": "hn-50647219",
-          "points": 15,
-          "comments": 5,
-          "rank": 34
-        },
-        {
-          "id": "hn-50623038",
-          "points": 15,
-          "comments": 3,
-          "rank": 35
-        },
-        {
-          "id": "hn-50572389",
-          "points": 14,
-          "comments": 4,
-          "rank": 36
-        },
-        {
-          "id": "hn-50623965",
-          "points": 14,
-          "comments": 1,
-          "rank": 37
-        },
-        {
-          "id": "hn-50565099",
-          "points": 13,
-          "comments": 2,
-          "rank": 38
-        },
-        {
-          "id": "hn-50606513",
-          "points": 12,
-          "comments": 9,
-          "rank": 39
-        },
-        {
-          "id": "hn-50633531",
-          "points": 12,
-          "comments": 9,
-          "rank": 40
-        },
-        {
-          "id": "hn-50646482",
-          "points": 12,
-          "comments": 0,
-          "rank": 41
-        },
-        {
-          "id": "hn-50606209",
-          "points": 11,
-          "comments": 8,
-          "rank": 42
-        },
-        {
-          "id": "hn-50568169",
-          "points": 11,
-          "comments": 3,
-          "rank": 43
-        },
-        {
-          "id": "hn-50562541",
-          "points": 11,
-          "comments": 1,
-          "rank": 44
-        },
-        {
-          "id": "hn-50628121",
-          "points": 11,
-          "comments": 1,
-          "rank": 45
-        },
-        {
-          "id": "hn-50628421",
-          "points": 10,
-          "comments": 2,
-          "rank": 46
-        },
-        {
-          "id": "hn-50620519",
-          "points": 10,
-          "comments": 0,
-          "rank": 47
-        },
-        {
-          "id": "hn-50651099",
-          "points": 9,
-          "comments": 5,
-          "rank": 48
-        },
-        {
-          "id": "hn-50582329",
-          "points": 9,
-          "comments": 4,
-          "rank": 49
-        },
-        {
-          "id": "hn-50615375",
-          "points": 9,
-          "comments": 3,
-          "rank": 50
-        },
-        {
-          "id": "hn-50635055",
-          "points": 9,
-          "comments": 2,
-          "rank": 51
-        },
-        {
-          "id": "hn-50618858",
-          "points": 9,
-          "comments": 0,
-          "rank": 52
-        },
-        {
-          "id": "hn-50622623",
-          "points": 9,
-          "comments": 0,
-          "rank": 53
-        },
-        {
-          "id": "hn-50623175",
-          "points": 9,
-          "comments": 0,
-          "rank": 54
-        },
-        {
-          "id": "hn-50627008",
-          "points": 9,
-          "comments": 0,
-          "rank": 55
-        },
-        {
-          "id": "hn-50639212",
-          "points": 8,
-          "comments": 14,
-          "rank": 56
-        },
-        {
-          "id": "hn-50582578",
-          "points": 8,
-          "comments": 10,
-          "rank": 57
-        },
-        {
-          "id": "hn-50641746",
-          "points": 8,
-          "comments": 7,
-          "rank": 58
-        },
-        {
-          "id": "hn-50572351",
-          "points": 8,
-          "comments": 5,
-          "rank": 59
-        },
-        {
-          "id": "hn-50605218",
-          "points": 8,
-          "comments": 3,
-          "rank": 60
-        },
-        {
-          "id": "hn-50559545",
-          "points": 8,
-          "comments": 1,
-          "rank": 61
-        },
-        {
-          "id": "hn-50587571",
-          "points": 8,
-          "comments": 1,
-          "rank": 62
-        },
-        {
-          "id": "hn-50650402",
-          "points": 8,
-          "comments": 0,
-          "rank": 63
-        },
-        {
-          "id": "hn-50567436",
-          "points": 7,
-          "comments": 7,
-          "rank": 64
-        },
-        {
-          "id": "hn-50598402",
-          "points": 7,
-          "comments": 4,
-          "rank": 65
-        },
-        {
-          "id": "hn-50595828",
-          "points": 7,
-          "comments": 3,
-          "rank": 66
-        },
-        {
-          "id": "hn-50603421",
-          "points": 7,
-          "comments": 3,
-          "rank": 67
-        },
-        {
-          "id": "hn-50593862",
-          "points": 7,
-          "comments": 2,
-          "rank": 68
-        },
-        {
-          "id": "hn-50603815",
-          "points": 7,
-          "comments": 2,
-          "rank": 69
-        },
-        {
-          "id": "hn-50604195",
-          "points": 7,
-          "comments": 2,
-          "rank": 70
-        },
-        {
-          "id": "hn-50590838",
-          "points": 7,
-          "comments": 1,
-          "rank": 71
-        },
-        {
-          "id": "hn-50593848",
-          "points": 7,
-          "comments": 1,
-          "rank": 72
-        },
-        {
-          "id": "hn-50611274",
-          "points": 7,
-          "comments": 1,
-          "rank": 73
-        },
-        {
-          "id": "hn-50639615",
-          "points": 7,
-          "comments": 1,
-          "rank": 74
-        },
-        {
-          "id": "hn-50611914",
-          "points": 7,
-          "comments": 0,
-          "rank": 75
-        },
-        {
-          "id": "hn-50618581",
-          "points": 7,
-          "comments": 0,
-          "rank": 76
-        },
-        {
-          "id": "hn-50618770",
-          "points": 7,
-          "comments": 0,
-          "rank": 77
-        },
-        {
-          "id": "hn-50626606",
-          "points": 6,
-          "comments": 4,
-          "rank": 78
-        },
-        {
-          "id": "hn-50560882",
-          "points": 6,
-          "comments": 3,
-          "rank": 79
-        },
-        {
-          "id": "hn-50642773",
-          "points": 6,
-          "comments": 3,
-          "rank": 80
-        },
-        {
-          "id": "hn-50560051",
-          "points": 6,
-          "comments": 2,
-          "rank": 81
-        },
-        {
-          "id": "hn-50627889",
-          "points": 6,
-          "comments": 2,
-          "rank": 82
-        },
-        {
-          "id": "hn-50632752",
-          "points": 6,
-          "comments": 2,
-          "rank": 83
-        },
-        {
-          "id": "hn-50581030",
-          "points": 6,
-          "comments": 1,
-          "rank": 84
-        },
-        {
-          "id": "hn-50581862",
-          "points": 6,
-          "comments": 1,
-          "rank": 85
-        },
-        {
-          "id": "hn-50601881",
-          "points": 6,
-          "comments": 1,
-          "rank": 86
-        },
-        {
-          "id": "hn-50604007",
-          "points": 6,
-          "comments": 1,
-          "rank": 87
-        },
-        {
-          "id": "hn-50585222",
-          "points": 6,
-          "comments": 0,
-          "rank": 88
-        },
-        {
-          "id": "hn-50585601",
-          "points": 6,
-          "comments": 0,
-          "rank": 89
-        },
-        {
-          "id": "hn-50599552",
-          "points": 6,
-          "comments": 0,
-          "rank": 90
-        },
-        {
-          "id": "hn-50615312",
-          "points": 6,
-          "comments": 0,
-          "rank": 91
-        },
-        {
-          "id": "hn-50623636",
-          "points": 6,
-          "comments": 0,
-          "rank": 92
-        },
-        {
-          "id": "hn-50633015",
-          "points": 6,
-          "comments": 0,
-          "rank": 93
-        },
-        {
-          "id": "hn-50614327",
-          "points": 5,
-          "comments": 8,
-          "rank": 94
-        },
-        {
-          "id": "hn-50560170",
-          "points": 5,
-          "comments": 4,
-          "rank": 95
-        },
-        {
-          "id": "hn-50602111",
-          "points": 5,
-          "comments": 4,
-          "rank": 96
-        },
-        {
-          "id": "hn-50582844",
-          "points": 5,
-          "comments": 3,
-          "rank": 97
-        },
-        {
-          "id": "hn-50587783",
-          "points": 5,
-          "comments": 3,
-          "rank": 98
-        },
-        {
-          "id": "hn-50599108",
-          "points": 5,
-          "comments": 3,
-          "rank": 99
-        },
-        {
-          "id": "hn-50634489",
-          "points": 5,
-          "comments": 2,
-          "rank": 100
-        }
-      ]
-    },
-    {
-      "day": "2026-11-26",
-      "source": "ph",
-      "observedAt": "2026-11-26T08:54:13.620Z",
-      "items": [
-        {
-          "id": "ph-1331478",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331434",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331389",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331270",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331268",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331174",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331155",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331149",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1331053",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330977",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330938",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330907",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330892",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330885",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330867",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330866",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330765",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330643",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330572",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330566",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330518",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330423",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330416",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330273",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330263",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330192",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330187",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1330145",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1329988",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1329956",
-          "points": null,
-          "comments": null,
-          "rank": null
-        }
-      ]
-    },
     {
       "day": "2026-11-27",
       "source": "hn",
@@ -12915,6 +12121,800 @@
         },
         {
           "id": "ph-1345843",
+          "points": null,
+          "comments": null,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "day": "2026-12-10",
+      "source": "hn",
+      "observedAt": "2026-12-10T14:52:12.157Z",
+      "items": [
+        {
+          "id": "hn-50799160",
+          "points": 542,
+          "comments": 110,
+          "rank": 1
+        },
+        {
+          "id": "hn-50762625",
+          "points": 351,
+          "comments": 174,
+          "rank": 2
+        },
+        {
+          "id": "hn-50807506",
+          "points": 195,
+          "comments": 33,
+          "rank": 3
+        },
+        {
+          "id": "hn-50788058",
+          "points": 175,
+          "comments": 20,
+          "rank": 4
+        },
+        {
+          "id": "hn-50792969",
+          "points": 154,
+          "comments": 49,
+          "rank": 5
+        },
+        {
+          "id": "hn-50798894",
+          "points": 127,
+          "comments": 101,
+          "rank": 6
+        },
+        {
+          "id": "hn-50782864",
+          "points": 99,
+          "comments": 33,
+          "rank": 7
+        },
+        {
+          "id": "hn-50772972",
+          "points": 98,
+          "comments": 31,
+          "rank": 8
+        },
+        {
+          "id": "hn-50803342",
+          "points": 82,
+          "comments": 22,
+          "rank": 9
+        },
+        {
+          "id": "hn-50774390",
+          "points": 76,
+          "comments": 16,
+          "rank": 10
+        },
+        {
+          "id": "hn-50777569",
+          "points": 59,
+          "comments": 28,
+          "rank": 11
+        },
+        {
+          "id": "hn-50765469",
+          "points": 58,
+          "comments": 21,
+          "rank": 12
+        },
+        {
+          "id": "hn-50802246",
+          "points": 56,
+          "comments": 39,
+          "rank": 13
+        },
+        {
+          "id": "hn-50807502",
+          "points": 53,
+          "comments": 34,
+          "rank": 14
+        },
+        {
+          "id": "hn-50749041",
+          "points": 52,
+          "comments": 15,
+          "rank": 15
+        },
+        {
+          "id": "hn-50833907",
+          "points": 51,
+          "comments": 16,
+          "rank": 16
+        },
+        {
+          "id": "hn-50766754",
+          "points": 40,
+          "comments": 18,
+          "rank": 17
+        },
+        {
+          "id": "hn-50829555",
+          "points": 37,
+          "comments": 47,
+          "rank": 18
+        },
+        {
+          "id": "hn-50746660",
+          "points": 37,
+          "comments": 21,
+          "rank": 19
+        },
+        {
+          "id": "hn-50746858",
+          "points": 36,
+          "comments": 12,
+          "rank": 20
+        },
+        {
+          "id": "hn-50784033",
+          "points": 33,
+          "comments": 28,
+          "rank": 21
+        },
+        {
+          "id": "hn-50785564",
+          "points": 33,
+          "comments": 22,
+          "rank": 22
+        },
+        {
+          "id": "hn-50831784",
+          "points": 33,
+          "comments": 10,
+          "rank": 23
+        },
+        {
+          "id": "hn-50778122",
+          "points": 33,
+          "comments": 2,
+          "rank": 24
+        },
+        {
+          "id": "hn-50783719",
+          "points": 32,
+          "comments": 26,
+          "rank": 25
+        },
+        {
+          "id": "hn-50795469",
+          "points": 32,
+          "comments": 18,
+          "rank": 26
+        },
+        {
+          "id": "hn-50763534",
+          "points": 29,
+          "comments": 12,
+          "rank": 27
+        },
+        {
+          "id": "hn-50776426",
+          "points": 28,
+          "comments": 8,
+          "rank": 28
+        },
+        {
+          "id": "hn-50747906",
+          "points": 27,
+          "comments": 6,
+          "rank": 29
+        },
+        {
+          "id": "hn-50779728",
+          "points": 26,
+          "comments": 9,
+          "rank": 30
+        },
+        {
+          "id": "hn-50771404",
+          "points": 22,
+          "comments": 2,
+          "rank": 31
+        },
+        {
+          "id": "hn-50820622",
+          "points": 22,
+          "comments": 2,
+          "rank": 32
+        },
+        {
+          "id": "hn-50795896",
+          "points": 21,
+          "comments": 9,
+          "rank": 33
+        },
+        {
+          "id": "hn-50788153",
+          "points": 19,
+          "comments": 3,
+          "rank": 34
+        },
+        {
+          "id": "hn-50823019",
+          "points": 17,
+          "comments": 20,
+          "rank": 35
+        },
+        {
+          "id": "hn-50760200",
+          "points": 17,
+          "comments": 3,
+          "rank": 36
+        },
+        {
+          "id": "hn-50767278",
+          "points": 16,
+          "comments": 12,
+          "rank": 37
+        },
+        {
+          "id": "hn-50789458",
+          "points": 16,
+          "comments": 1,
+          "rank": 38
+        },
+        {
+          "id": "hn-50822260",
+          "points": 15,
+          "comments": 4,
+          "rank": 39
+        },
+        {
+          "id": "hn-50807427",
+          "points": 15,
+          "comments": 3,
+          "rank": 40
+        },
+        {
+          "id": "hn-50822726",
+          "points": 15,
+          "comments": 1,
+          "rank": 41
+        },
+        {
+          "id": "hn-50816693",
+          "points": 14,
+          "comments": 1,
+          "rank": 42
+        },
+        {
+          "id": "hn-50812062",
+          "points": 13,
+          "comments": 2,
+          "rank": 43
+        },
+        {
+          "id": "hn-50781207",
+          "points": 13,
+          "comments": 1,
+          "rank": 44
+        },
+        {
+          "id": "hn-50764740",
+          "points": 13,
+          "comments": 0,
+          "rank": 45
+        },
+        {
+          "id": "hn-50762807",
+          "points": 12,
+          "comments": 14,
+          "rank": 46
+        },
+        {
+          "id": "hn-50792846",
+          "points": 12,
+          "comments": 6,
+          "rank": 47
+        },
+        {
+          "id": "hn-50761367",
+          "points": 12,
+          "comments": 2,
+          "rank": 48
+        },
+        {
+          "id": "hn-50791136",
+          "points": 12,
+          "comments": 2,
+          "rank": 49
+        },
+        {
+          "id": "hn-50788836",
+          "points": 11,
+          "comments": 5,
+          "rank": 50
+        },
+        {
+          "id": "hn-50747123",
+          "points": 11,
+          "comments": 3,
+          "rank": 51
+        },
+        {
+          "id": "hn-50823127",
+          "points": 11,
+          "comments": 2,
+          "rank": 52
+        },
+        {
+          "id": "hn-50800174",
+          "points": 10,
+          "comments": 3,
+          "rank": 53
+        },
+        {
+          "id": "hn-50807740",
+          "points": 10,
+          "comments": 2,
+          "rank": 54
+        },
+        {
+          "id": "hn-50784377",
+          "points": 10,
+          "comments": 1,
+          "rank": 55
+        },
+        {
+          "id": "hn-50824736",
+          "points": 10,
+          "comments": 0,
+          "rank": 56
+        },
+        {
+          "id": "hn-50788315",
+          "points": 9,
+          "comments": 6,
+          "rank": 57
+        },
+        {
+          "id": "hn-50786926",
+          "points": 9,
+          "comments": 5,
+          "rank": 58
+        },
+        {
+          "id": "hn-50771276",
+          "points": 9,
+          "comments": 4,
+          "rank": 59
+        },
+        {
+          "id": "hn-50780266",
+          "points": 9,
+          "comments": 4,
+          "rank": 60
+        },
+        {
+          "id": "hn-50770664",
+          "points": 9,
+          "comments": 3,
+          "rank": 61
+        },
+        {
+          "id": "hn-50778562",
+          "points": 9,
+          "comments": 3,
+          "rank": 62
+        },
+        {
+          "id": "hn-50763478",
+          "points": 9,
+          "comments": 1,
+          "rank": 63
+        },
+        {
+          "id": "hn-50750116",
+          "points": 9,
+          "comments": 0,
+          "rank": 64
+        },
+        {
+          "id": "hn-50826505",
+          "points": 9,
+          "comments": 0,
+          "rank": 65
+        },
+        {
+          "id": "hn-50813415",
+          "points": 8,
+          "comments": 6,
+          "rank": 66
+        },
+        {
+          "id": "hn-50770044",
+          "points": 8,
+          "comments": 5,
+          "rank": 67
+        },
+        {
+          "id": "hn-50807727",
+          "points": 8,
+          "comments": 2,
+          "rank": 68
+        },
+        {
+          "id": "hn-50748684",
+          "points": 8,
+          "comments": 0,
+          "rank": 69
+        },
+        {
+          "id": "hn-50760090",
+          "points": 8,
+          "comments": 0,
+          "rank": 70
+        },
+        {
+          "id": "hn-50789370",
+          "points": 8,
+          "comments": 0,
+          "rank": 71
+        },
+        {
+          "id": "hn-50748159",
+          "points": 7,
+          "comments": 4,
+          "rank": 72
+        },
+        {
+          "id": "hn-50770324",
+          "points": 7,
+          "comments": 4,
+          "rank": 73
+        },
+        {
+          "id": "hn-50795969",
+          "points": 7,
+          "comments": 4,
+          "rank": 74
+        },
+        {
+          "id": "hn-50809643",
+          "points": 7,
+          "comments": 4,
+          "rank": 75
+        },
+        {
+          "id": "hn-50801595",
+          "points": 7,
+          "comments": 3,
+          "rank": 76
+        },
+        {
+          "id": "hn-50838363",
+          "points": 7,
+          "comments": 2,
+          "rank": 77
+        },
+        {
+          "id": "hn-50787218",
+          "points": 7,
+          "comments": 1,
+          "rank": 78
+        },
+        {
+          "id": "hn-50819538",
+          "points": 7,
+          "comments": 1,
+          "rank": 79
+        },
+        {
+          "id": "hn-50771191",
+          "points": 7,
+          "comments": 0,
+          "rank": 80
+        },
+        {
+          "id": "hn-50782562",
+          "points": 7,
+          "comments": 0,
+          "rank": 81
+        },
+        {
+          "id": "hn-50807487",
+          "points": 7,
+          "comments": 0,
+          "rank": 82
+        },
+        {
+          "id": "hn-50752947",
+          "points": 6,
+          "comments": 4,
+          "rank": 83
+        },
+        {
+          "id": "hn-50765872",
+          "points": 6,
+          "comments": 3,
+          "rank": 84
+        },
+        {
+          "id": "hn-50782857",
+          "points": 6,
+          "comments": 3,
+          "rank": 85
+        },
+        {
+          "id": "hn-50796763",
+          "points": 6,
+          "comments": 3,
+          "rank": 86
+        },
+        {
+          "id": "hn-50796957",
+          "points": 6,
+          "comments": 3,
+          "rank": 87
+        },
+        {
+          "id": "hn-50798431",
+          "points": 6,
+          "comments": 3,
+          "rank": 88
+        },
+        {
+          "id": "hn-50834222",
+          "points": 6,
+          "comments": 3,
+          "rank": 89
+        },
+        {
+          "id": "hn-50792301",
+          "points": 6,
+          "comments": 2,
+          "rank": 90
+        },
+        {
+          "id": "hn-50797005",
+          "points": 6,
+          "comments": 2,
+          "rank": 91
+        },
+        {
+          "id": "hn-50800511",
+          "points": 6,
+          "comments": 2,
+          "rank": 92
+        },
+        {
+          "id": "hn-50809004",
+          "points": 6,
+          "comments": 2,
+          "rank": 93
+        },
+        {
+          "id": "hn-50776334",
+          "points": 6,
+          "comments": 1,
+          "rank": 94
+        },
+        {
+          "id": "hn-50795151",
+          "points": 6,
+          "comments": 1,
+          "rank": 95
+        },
+        {
+          "id": "hn-50804490",
+          "points": 6,
+          "comments": 1,
+          "rank": 96
+        },
+        {
+          "id": "hn-50812787",
+          "points": 6,
+          "comments": 1,
+          "rank": 97
+        },
+        {
+          "id": "hn-50818928",
+          "points": 6,
+          "comments": 1,
+          "rank": 98
+        },
+        {
+          "id": "hn-50811909",
+          "points": 6,
+          "comments": 0,
+          "rank": 99
+        },
+        {
+          "id": "hn-50821690",
+          "points": 6,
+          "comments": 0,
+          "rank": 100
+        }
+      ]
+    },
+    {
+      "day": "2026-12-10",
+      "source": "ph",
+      "observedAt": "2026-12-10T14:52:12.157Z",
+      "items": [
+        {
+          "id": "ph-1353559",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1353406",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1353201",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1353028",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352983",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352678",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352652",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352607",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352597",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352551",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352505",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352336",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352288",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1352275",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351922",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351803",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351563",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351541",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351273",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351243",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351054",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350952",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350926",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350899",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350730",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350659",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350657",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1350573",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1349594",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1349108",
           "points": null,
           "comments": null,
           "rank": null
