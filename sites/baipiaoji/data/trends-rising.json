@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-09",
+ "fetched": "2026-12-10",
  "geo": "US",
  "seeds": {
   "deepseek": {
@@ -151,56 +151,28 @@
   "sora": {
    "auto": [
     "sora",
+    "sora dermatology",
+    "sora reading",
     "sora kingdom hearts",
     "sora 2",
-    "sora fortnite",
+    "sorayama",
+    "sora ai app",
     "sorana cirstea",
     "soraya",
-    "sorayama",
-    "sora sushi",
-    "sora reading",
     "soranik natu"
    ],
    "rising": [
     {
-     "q": "sora kingdom hearts",
+     "q": "sora dermatology",
      "v": "new"
     },
     {
-     "q": "sora 2",
-     "v": "new"
-    },
-    {
-     "q": "sora fortnite",
-     "v": "new"
-    },
-    {
-     "q": "sorana cirstea",
-     "v": "new"
-    },
-    {
-     "q": "soraya",
-     "v": "new"
-    },
-    {
-     "q": "sorayama",
-     "v": "new"
-    },
-    {
-     "q": "sora sushi",
-     "v": "new"
-    },
-    {
-     "q": "sora reading",
-     "v": "new"
-    },
-    {
-     "q": "soranik natu",
+     "q": "sora ai app",
      "v": "new"
     }
    ],
    "source": "autocomplete-diff",
-   "fetched": "2026-11-29"
+   "fetched": "2026-12-10"
   },
   "gemini": {
    "auto": [
@@ -327,56 +299,28 @@
   "claude code": {
    "auto": [
     "claude code",
-    "claude code download",
     "claude code pricing",
     "claude code install",
-    "claude code cli",
+    "claude code download",
+    "claude code usage limits",
+    "claude code mods",
     "claude code ai",
-    "claude code desktop",
-    "claude code vs codex",
-    "claude code docs",
-    "claude code mods"
+    "claude code cli",
+    "claude code mode",
+    "claude code vs codex"
    ],
    "rising": [
     {
-     "q": "claude code download",
+     "q": "claude code usage limits",
      "v": "new"
     },
     {
-     "q": "claude code pricing",
-     "v": "new"
-    },
-    {
-     "q": "claude code install",
-     "v": "new"
-    },
-    {
-     "q": "claude code cli",
-     "v": "new"
-    },
-    {
-     "q": "claude code ai",
-     "v": "new"
-    },
-    {
-     "q": "claude code desktop",
-     "v": "new"
-    },
-    {
-     "q": "claude code vs codex",
-     "v": "new"
-    },
-    {
-     "q": "claude code docs",
-     "v": "new"
-    },
-    {
-     "q": "claude code mods",
+     "q": "claude code mode",
      "v": "new"
     }
    ],
    "source": "autocomplete-diff",
-   "fetched": "2026-11-29"
+   "fetched": "2026-12-10"
   }
  }
 }
