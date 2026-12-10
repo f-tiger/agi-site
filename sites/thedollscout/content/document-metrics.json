@@ -2,16 +2,21 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-09T20:16:55.335Z",
-  "cache_seconds": 300,
-  "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 5 minutes.",
+  "generated": "2026-12-10T22:11:46.329Z",
+  "cache_seconds": 1800,
+  "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 111
+    "doc_view": 99
   },
   "excluded": {
-    "doc_ci": 50
+    "doc_ci": 51
   },
   "daily": [
+    {
+      "d": "2026-12-10",
+      "ev": "doc_view",
+      "n": 1
+    },
     {
       "d": "2026-12-06",
       "ev": "doc_view",
@@ -66,65 +71,64 @@
       "d": "2026-11-13",
       "ev": "doc_view",
       "n": 13
-    },
-    {
-      "d": "2026-11-12",
-      "ev": "doc_view",
-      "n": 13
     }
   ],
   "pages": [
     {
       "path": "/de/document-tools",
-      "n": 9
+      "n": 8
     },
     {
       "path": "/document-privacy",
-      "n": 9
+      "n": 8
     },
     {
       "path": "/open-source/whisper",
-      "n": 9
+      "n": 8
     },
     {
       "path": "/collectors",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/document-tools",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/methodology",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/open-source",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/open-source/ollama",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/open-source/upscayl",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/videos",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/videos/shotcut",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/videos/upscayl",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/zh/document-tools",
-      "n": 7
+      "n": 6
+    },
+    {
+      "path": "/time-zone-planner",
+      "n": 2
     },
     {
       "path": "/de/ai-text-summarizer",
@@ -143,10 +147,6 @@
       "n": 1
     },
     {
-      "path": "/time-zone-planner",
-      "n": 1
-    },
-    {
       "path": "/zh/open-source/obs",
       "n": 1
     }
@@ -154,7 +154,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 105
+      "n": 93
     },
     {
       "ref": "m.baidu.com",
@@ -168,14 +168,14 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 60
-    },
-    {
-      "path": "/llms-full.txt",
-      "n": 11
+      "n": 58
     },
     {
       "path": "/de/delivery-evidence",
+      "n": 10
+    },
+    {
+      "path": "/llms-full.txt",
       "n": 10
     },
     {
@@ -538,11 +538,11 @@
   "crawler_agents": [
     {
       "claimed_agent": "ClaudeBot",
-      "n": 127
+      "n": 126
     },
     {
       "claimed_agent": "GPTBot",
-      "n": 121
+      "n": 120
     },
     {
       "claimed_agent": "Amazonbot",
@@ -550,7 +550,7 @@
     },
     {
       "claimed_agent": "YandexBot",
-      "n": 15
+      "n": 14
     },
     {
       "claimed_agent": "Googlebot",
@@ -577,7 +577,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 105
+        "doc_view": 93
       }
     },
     {
@@ -587,8 +587,8 @@
       }
     }
   ],
-  "homepage_views": 24,
-  "dedicated_tool_views": 4,
+  "homepage_views": 21,
+  "dedicated_tool_views": 5,
   "homepage_selections": {
     "portrait": 0,
     "speech": 0,
@@ -603,7 +603,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 57,
+  "resource_views": 50,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -642,6 +642,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 28,
-  "query_rows_read": 10576
+  "tool_views": 26,
+  "query_rows_read": 10413
 }
