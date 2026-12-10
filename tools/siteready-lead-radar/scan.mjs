@@ -599,6 +599,11 @@ export async function runLeadRadar({
 async function main() {
   const { values } = parseArgs({
     options: {
+      mode: { type: 'string', default: 'reddit' },
+      domain: { type: 'string', default: '' },
+      'fixture-smb': { type: 'boolean', default: false },
+      csv: { type: 'string', default: '' },
+      'dry-run': { type: 'boolean', default: false },
       subreddits: { type: 'string', default: DEFAULT_SUBREDDITS.join(',') },
       hours: { type: 'string', default: '24' },
       limit: { type: 'string', default: '25' },
@@ -609,12 +614,37 @@ async function main() {
     },
   });
 
+  if (values.mode === 'eu-energy') {
+    const runnerUrl = new URL(
+      '../../../siteready-ai/tools/siteready-lead-radar/eu-energy-runner.mjs',
+      import.meta.url
+    );
+    const { runEuEnergyRadar } = await import(runnerUrl.href);
+    const report = await runEuEnergyRadar({
+      mode: 'eu-energy',
+      domain: values.domain || undefined,
+      fixtureSmb: Boolean(values['fixture-smb']),
+      csvPath: values.csv || undefined,
+      dryRun: Boolean(values['dry-run']),
+    });
+    const serialized = `${JSON.stringify(report, null, 2)}\n`;
+    if (values.out) {
+      const target = path.resolve(values.out);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, serialized, 'utf8');
+    } else {
+      process.stdout.write(serialized);
+    }
+    return report;
+  }
+
   if (values.help) {
     process.stdout.write(
       [
         'Usage: node tools/siteready-lead-radar/scan.mjs [options]',
         '',
         'Options:',
+        '  --mode <mode>        Radar mode: reddit (default) | eu-energy',
         '  --subreddits <csv>   Subreddits to read (default: shopify,webflow,wordpress,ecommerce,accessibility,webdev)',
         '  --hours <n>          Lookback window in hours (default: 24)',
         '  --limit <n>          Posts fetched per subreddit (default: 25)',

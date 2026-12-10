@@ -24,11 +24,18 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 from ecoback_shorts.hybrid_renderer import VOICE_POOL, render_hybrid_short
+from ecoback_shorts.partner_spotlight import (
+    record_partner_spotlight,
+    select_partner_short_payload,
+)
 from ecoback_shorts.video_qa import verify_video_ready_for_publish
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
 HISTORY_PATH = BASE_DIR / "published_history.json"
+VERIFIED_DPP_BRANDS_PATH = (
+    REPO_ROOT / "sites" / "getecoback" / "data" / "verified-dpp-brands.json"
+)
 BASE_URL = "https://getecoback.com"
 BIO_GO_URL = "https://getecoback.com/go"
 PIPELINE_VERSION = "hybrid-cinema-26s-v3"
@@ -1141,6 +1148,12 @@ def main() -> None:
     creds = None if dry_run else build_youtube_credentials()
 
     for idx in range(batch_count):
+        partner_payload = select_partner_short_payload(
+            VERIFIED_DPP_BRANDS_PATH,
+            slot_index=idx,
+            max_partner_slots_per_day=1,
+            history_path=HISTORY_PATH,
+        )
         item_qa_dir = args.qa_dir / f"short_{idx + 1}"
         final_mp4, meta, plan, qa_report = produce_and_verify_one_short(
             history=history,
@@ -1149,6 +1162,10 @@ def main() -> None:
             dry_run=dry_run,
             offline_demo_meta=offline_meta,
         )
+        if partner_payload is not None:
+            meta["video_overlay_label"] = partner_payload["video_overlay_label"]
+            meta["pinned_comment"] = partner_payload["pinned_comment"]
+            meta["partner_spotlight"] = partner_payload
 
         if dry_run:
             print(
@@ -1170,27 +1187,31 @@ def main() -> None:
 
         published_at = datetime.now(timezone.utc).isoformat()
         history.setdefault("published_urls", []).append(plan["target_url"])
-        history.setdefault("records", []).append(
-            {
-                "video_id": video_id,
-                "youtube_url": youtube_url,
-                "guide_url": plan["target_url"],
-                "topic_domain": plan["topic_domain"],
-                "title": meta["title"],
-                "opening_hook": meta["beats"][0],
-                "angle_index": plan["angle_index"],
-                "format_name": meta.get("format_name"),
-                "voice": meta.get("voice"),
-                "visual_archetype": plan["visual_archetype_id"],
-                "duration_sec": qa_report["duration_sec"],
-                "qa_score": qa_report["overall_qa_score"],
-                "thumb_dhash": qa_report.get("thumb_dhash"),
-                "thumb_rgb": qa_report.get("thumb_rgb"),
-                "pipeline_version": PIPELINE_VERSION,
-                "comment_id": comment_id,
-                "published_at": published_at,
-            }
-        )
+        record_entry = {
+            "video_id": video_id,
+            "youtube_url": youtube_url,
+            "guide_url": plan["target_url"],
+            "topic_domain": plan["topic_domain"],
+            "title": meta["title"],
+            "opening_hook": meta["beats"][0],
+            "angle_index": plan["angle_index"],
+            "format_name": meta.get("format_name"),
+            "voice": meta.get("voice"),
+            "visual_archetype": plan["visual_archetype_id"],
+            "duration_sec": qa_report["duration_sec"],
+            "qa_score": qa_report["overall_qa_score"],
+            "thumb_dhash": qa_report.get("thumb_dhash"),
+            "thumb_rgb": qa_report.get("thumb_rgb"),
+            "pipeline_version": PIPELINE_VERSION,
+            "comment_id": comment_id,
+            "published_at": published_at,
+        }
+        if partner_payload is not None:
+            record_entry["is_partner_spotlight"] = True
+            record_entry["partner_gtin14"] = partner_payload["gtin14"]
+            record_entry["video_overlay_label"] = partner_payload["video_overlay_label"]
+            record_partner_spotlight(HISTORY_PATH, partner_payload, published_at=published_at)
+        history.setdefault("records", []).append(record_entry)
         save_history(history)
         print(
             f"PUBLISHED VERIFIED CINEMA SHORT: {youtube_url} "
