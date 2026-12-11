@@ -2,16 +2,27 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-10T22:11:46.329Z",
+  "generated": "2026-12-11T23:03:49.425Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 99
+    "doc_view": 88,
+    "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 51
+    "doc_ci": 52
   },
   "daily": [
+    {
+      "d": "2026-12-11",
+      "ev": "doc_video_load_upscayl",
+      "n": 1
+    },
+    {
+      "d": "2026-12-11",
+      "ev": "doc_view",
+      "n": 2
+    },
     {
       "d": "2026-12-10",
       "ev": "doc_view",
@@ -66,65 +77,60 @@
       "d": "2026-11-14",
       "ev": "doc_view",
       "n": 13
-    },
-    {
-      "d": "2026-11-13",
-      "ev": "doc_view",
-      "n": 13
     }
   ],
   "pages": [
     {
       "path": "/de/document-tools",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/document-privacy",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/open-source/whisper",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/collectors",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/document-tools",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/methodology",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/open-source",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/open-source/ollama",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/open-source/upscayl",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/videos",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/videos/shotcut",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/videos/upscayl",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/zh/document-tools",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/time-zone-planner",
@@ -147,14 +153,22 @@
       "n": 1
     },
     {
+      "path": "/pdf-to-text",
+      "n": 1
+    },
+    {
       "path": "/zh/open-source/obs",
+      "n": 1
+    },
+    {
+      "path": "/zh/videos/upscayl",
       "n": 1
     }
   ],
   "referrers": [
     {
       "ref": "",
-      "n": 93
+      "n": 81
     },
     {
       "ref": "m.baidu.com",
@@ -162,13 +176,13 @@
     },
     {
       "ref": "www.google.com",
-      "n": 2
+      "n": 3
     }
   ],
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 58
+      "n": 57
     },
     {
       "path": "/de/delivery-evidence",
@@ -542,7 +556,7 @@
     },
     {
       "claimed_agent": "GPTBot",
-      "n": 120
+      "n": 119
     },
     {
       "claimed_agent": "Amazonbot",
@@ -577,18 +591,19 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 93
+        "doc_view": 81
       }
     },
     {
       "source": "search_referral",
       "events": {
-        "doc_view": 6
+        "doc_view": 7,
+        "doc_video_load_upscayl": 1
       }
     }
   ],
-  "homepage_views": 21,
-  "dedicated_tool_views": 5,
+  "homepage_views": 18,
+  "dedicated_tool_views": 6,
   "homepage_selections": {
     "portrait": 0,
     "speech": 0,
@@ -603,7 +618,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 50,
+  "resource_views": 44,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -626,7 +641,7 @@
     "doc_project_download_shotcut": 0,
     "doc_project_tool_shotcut": 0,
     "doc_checklist_shotcut": 0,
-    "doc_video_load_upscayl": 0,
+    "doc_video_load_upscayl": 1,
     "doc_video_watch_upscayl": 0,
     "doc_video_tool_upscayl": 0,
     "doc_video_load_audacity": 0,
@@ -642,6 +657,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 26,
-  "query_rows_read": 10413
+  "tool_views": 24,
+  "query_rows_read": 10245
 }
