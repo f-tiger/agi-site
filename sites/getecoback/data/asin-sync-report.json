@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-11",
   "providerTierA_paapi": false,
   "providerTierB_browser": true,
   "refreshMode": true,
@@ -58,7 +58,7 @@
       "outcome": "no_organic_candidates_discovered",
       "evidence": {
         "concise_query": "Stadler Form Lukas",
-        "amazon_blocked": false,
+        "amazon_blocked": true,
         "serp_blocked": false
       }
     },
@@ -75,11 +75,11 @@
         "asin": "B07KJX6RDK",
         "status": 503,
         "title": "",
-        "byline": "",
         "details": "",
         "is_bot": true,
         "unavailable": false,
-        "sponsored": false
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
       }
     },
     {
@@ -1629,11 +1629,11 @@
         "asin": "B07KJX6RDK",
         "status": 503,
         "title": "",
-        "byline": "",
         "details": "",
         "is_bot": true,
         "unavailable": false,
-        "sponsored": false
+        "sponsored": false,
+        "source": "chromium_circuit_breaker_503"
       }
     },
     {

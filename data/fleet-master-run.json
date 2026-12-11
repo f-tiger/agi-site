@@ -48,6 +48,14 @@
    "via": "antigravity-automation",
    "blocks": "OPC-Day2,Gate1-ZeroUI-ASIN-Sync,IndexNow-19URLs,Heartbeat-CMO-Recovery",
    "note": "严守 ic-2026-12-10-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零前端改码：1) 恢复滞后调度 cmo-revenue-monitor (23:07Z, Creem=$0.00/排除$0测试单1笔, pilot_990_v2_fasttrack 已发10/30且≤15/日, 并自愈BPJ Web3监听) 与 fleet-heartbeat (23:08Z), 拿到 ea59ee5 跨日新快照证实今日 D1 读配速自88.0%骤降至48.4%(dollscout 507k→148k, agiscorecard 1.32M→300k)；2) 唯一零UI数据与水道单刀：5门禁 sync_asins.py --browser --refresh --apply 核验60款已验证ASIN全绿，8款德站冬季缺ASIN型号遇Amazon 503保持诚实/s?k=兜底；3) 推送DE 9页(含12-13赌注/guide/schimmel-am-fenster.html)+US 5个无.html规范页+SiteReady 5页(/benchmarks,/eu-battery等)共19 URL至IndexNow均获HTTP 200；4) 核查发现 siteready-ai ci.yml test:e2e 未设ci_probe导致 webFunnel 8/16/8 虚胖，已剥离并留待下次无冻结治理。"
+  },
+  {
+   "at": "2026-12-11T23:10:35Z",
+   "repo_ok": true,
+   "pushed": true,
+   "via": "antigravity-automation",
+   "blocks": "OPC-Day3,Gate1-ZeroUI-E2E-Telemetry-Isolation,ASIN-Sync-IndexNow-12URLs,Heartbeat-CMO-Recovery",
+   "note": "严守 ic-2026-12-11-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零生产UI改码：1) 完成Step 0 D1配速与共用DB审计：触发 fleet-heartbeat ba997f3 (23:08:59Z, 今日23.15h全天D1读配速骤降至32.2%<55%警戒线, 不触发Gate0盲动改码; 定位 baipiaoji-hits D1扫描来自(d,ev)8路28d重扫且ecoback-events今查激增969→5066疑似siteready-ai GTM_LIVE_DISPATCH_ENABLED=true巡检共用DB_EU所致)；2) 完成Step 1零UI隔离单刀：在 siteready-ai/tests/e2e/global-setup.ts (commit 71cc05c, CI 48895192341全绿)注入 SITEReady_MCP_TELEMETRY_URL=disabled，实网复验 webFunnel 维持17/34/17零新增；3) 德站5门禁 Chromium ASIN 核验60款全绿(Amazon.de遇503保留诚实/s?k=兜底, 0幻觉)，并推DE(2)+US无.html(5)+SiteReady(5)共12个高意图规范URL至IndexNow全部HTTP 200；4) 触发 cmo-revenue-monitor ef519cc (Creem=$0.00/排除$0测试单1, pilot_990_v2_fasttrack 今发10≤15/日且20/30未转化, 真实MCP审计20/1369) 并预审12-13/12-14到期赌注(均未扩张)，verify_fleet_live 77 PASS/1 WARN(skip-checkout)/0 FAIL。"
   }
  ]
 }
