@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:07:26.910Z",
+  "generatedAt": "2026-12-11T09:10:44.015Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -16,23 +16,23 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-03",
+    "windowStart7d": "2026-12-04",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 706,
+      "totalReal": 713,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 150,
+      "submitPostViews": 146,
       "statusLookupViews": 0,
-      "vendorCardViews": 150,
+      "vendorCardViews": 146,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 14,
+      "vendorWaitDismissals": 12,
       "adPageViews": 15,
       "postSubmitActionCtrPct": 0
     },
@@ -43,31 +43,31 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1073,
-      "handshakeAndListCalls": 968,
+      "externalUnverifiedCalls": 1200,
+      "handshakeAndListCalls": 1086,
       "actualAuditToolCalls": 15,
-      "unsupportedMethodCalls": 90,
-      "ciProbeCallsExcluded": 1963,
+      "unsupportedMethodCalls": 99,
+      "ciProbeCallsExcluded": 2159,
       "byTool": {
-        "initialize": 453,
-        "tools/list": 515,
-        "unsupported_method": 90,
+        "initialize": 521,
+        "tools/list": 565,
+        "unsupported_method": 99,
         "get_fix_pack_options": 6,
         "audit_site_readiness": 8,
         "preview_llms_txt": 1
       },
       "byClientSignal": {
-        "unknown": 1032,
-        "user_agent:python_runtime": 15,
+        "unknown": 1157,
+        "user_agent:python_runtime": 17,
         "user_agent:node_runtime": 24,
         "user_agent:browser_runtime": 2
       }
     },
     "siteReadyWeb7d": {
-      "externalScansOk": 8,
-      "externalCheckoutStartsOk": 16,
+      "externalScansOk": 9,
+      "externalCheckoutStartsOk": 18,
       "externalCheckoutErrors": 0,
-      "externalUnlocksOk": 8,
+      "externalUnlocksOk": 9,
       "emailS30Events": 0
     }
   },
@@ -81,9 +81,7 @@
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
+    "actionsTaken": [],
     "alerts": []
   },
   "indexNow": {
@@ -98,22 +96,21 @@
     "attempted": 5,
     "sent": 5,
     "failed": 0,
-    "sentTodayUtc": 10,
-    "campaignSent": 10,
+    "sentTodayUtc": 5,
+    "campaignSent": 15,
     "emailS30Conversions": 0,
-    "alreadySentTotal": 85,
-    "remainingSTier": 182,
+    "alreadySentTotal": 90,
+    "remainingSTier": 178,
     "domainsDispatched": [
-      "mundial.best",
-      "undosocial.io",
-      "propr.dev",
-      "usenanobanana3.com",
-      "happywangen.com"
+      "keeprouter.com",
+      "aiedittextinimage.com",
+      "photo2video.org",
+      "lyricfast.com",
+      "aijewelrymodel.app"
     ]
   },
   "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat",
     "dispatched_s_tier_receipts_5"
   ],
-  "cmoDiagnosis": "CHECKOUT DROPOFF DETECTED (16 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing."
+  "cmoDiagnosis": "CHECKOUT DROPOFF DETECTED (18 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing."
 }
