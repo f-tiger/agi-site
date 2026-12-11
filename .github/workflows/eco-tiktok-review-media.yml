@@ -32,7 +32,7 @@ jobs:
             sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
           fi
           python -m pip install --upgrade pip
-          pip install requests pillow playwright==1.58.0
+          pip install -r ecoback_shorts/requirements.txt playwright==1.58.0
           python -m playwright install --with-deps chromium --only-shell
 
       - name: Record 1080p TikTok App Review UX Demo Video
