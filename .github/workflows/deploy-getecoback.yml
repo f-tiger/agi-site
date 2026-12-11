@@ -754,7 +754,7 @@ jobs:
           check "https://getecoback.com/impressum.html" "Impressum"
           check "https://getecoback.com/datenschutz.html" "DSGVO"
           check "https://getecoback.com/rechner.html?__probe=1" 'id="eu-battery-compliance-directory"'
-          check "https://getecoback.com/api/verified-ecoback-brands" '"brands":['
+          check "https://getecoback.com/api/verified-ecoback-brands" '"brands":\['
           check "https://getecoback.com/en/" "tag=getecoback-21"
           if [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then
             # /api/pulse (2026-09-13): token-free AI-referral aggregate read by the fleet heartbeat
