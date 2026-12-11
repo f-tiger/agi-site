@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-10",
+ "fetched": "2026-12-11",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -98,35 +98,53 @@
    "fetched": "2026-12-07"
   },
   "luftentfeuchter": {
-   "auto": [
-    "luftentfeuchter",
-    "luftentfeuchter auto",
-    "luftentfeuchter test",
-    "luftentfeuchter keller",
-    "luftentfeuchter wohnung",
-    "luftentfeuchter elektrisch",
-    "luftentfeuchter granulat",
-    "luftentfeuchter ohne strom",
-    "luftentfeuchter badezimmer",
-    "luftentfeuchter schlafzimmer"
+   "rising": [
+    {
+     "q": "avreno",
+     "v": 53550
+    },
+    {
+     "q": "ukraine krim brücke",
+     "v": 52200
+    },
+    {
+     "q": "luftentfeuchter kissen auto",
+     "v": 46600
+    },
+    {
+     "q": "rentennachzahlung",
+     "v": 41850
+    },
+    {
+     "q": "mogelpackung",
+     "v": 41650
+    },
+    {
+     "q": "christian lell privatinsolvenz",
+     "v": 38150
+    },
+    {
+     "q": "biermösl blosn gestorben",
+     "v": 37050
+    },
+    {
+     "q": "luftentfeuchter black friday",
+     "v": 31950
+    },
+    {
+     "q": "kinocharts",
+     "v": 26150
+    },
+    {
+     "q": "meaco dd8l",
+     "v": 20000
+    }
    ],
-   "new_vocabulary": [
-    "luftentfeuchter auto",
-    "luftentfeuchter test",
-    "luftentfeuchter keller",
-    "luftentfeuchter wohnung",
-    "luftentfeuchter elektrisch",
-    "luftentfeuchter granulat",
-    "luftentfeuchter ohne strom",
-    "luftentfeuchter badezimmer",
-    "luftentfeuchter schlafzimmer"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-03T04:09:10.349266+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-03"
+   "source": "related-queries",
+   "fetched": "2026-12-11",
+   "polluted": true,
+   "last_attempt_at": "2026-12-11T21:14:12.334882+00:00",
+   "last_attempt_status": "ok"
   },
   "heizlüfter": {
    "auto": [
@@ -249,46 +267,50 @@
   "saugwischer": {
    "rising": [
     {
-     "q": "nasswischer",
-     "v": 63300
+     "q": "kobold sp600 saugwischer",
+     "v": 99150
     },
     {
-     "q": "tineco floor one s7 stretch",
-     "v": 28700
+     "q": "vorwerk saugroboter",
+     "v": 65000
+    },
+    {
+     "q": "saugwischer lidl",
+     "v": 56550
     },
     {
      "q": "roborock f25 ace pro",
-     "v": 8550
+     "v": 47650
+    },
+    {
+     "q": "roborock f25 ultra",
+     "v": 42350
     },
     {
      "q": "kobold vk7",
      "v": 120
     },
     {
-     "q": "vorwerk akku saugwischer",
+     "q": "bosch saugwischer",
      "v": 90
+    },
+    {
+     "q": "roborock saugwischer",
+     "v": 70
     },
     {
      "q": "vorwerk kobold",
      "v": 70
     },
     {
-     "q": "saugroboter",
-     "v": 70
-    },
-    {
-     "q": "kobold vorwerk saugwischer",
-     "v": 50
-    },
-    {
-     "q": "roborock",
-     "v": 50
+     "q": "vorwerk vk7",
+     "v": 60
     }
    ],
    "source": "related-queries",
-   "fetched": "2026-12-10",
-   "polluted": true,
-   "last_attempt_at": "2026-12-10T20:01:05.679625+00:00",
+   "fetched": "2026-12-11",
+   "polluted": false,
+   "last_attempt_at": "2026-12-11T21:13:11.470560+00:00",
    "last_attempt_status": "ok"
   }
  }
