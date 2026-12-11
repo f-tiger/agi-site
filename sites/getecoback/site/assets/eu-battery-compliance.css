@@ -1,0 +1,271 @@
+.eb-eubat {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #c7dce6;
+  border-left: 5px solid #047857;
+  border-radius: 14px;
+  background: #f8fbf9;
+  color: #1a2733;
+  box-sizing: border-box;
+}
+
+.eb-eubat * {
+  box-sizing: border-box;
+}
+
+.eb-eubat-head {
+  margin-bottom: 14px;
+}
+
+.eb-eubat-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 6px;
+}
+
+.eb-eubat h2 {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.3;
+  color: #0a2a40;
+  text-align: left;
+}
+
+.eb-eubat-coldstart {
+  background: #ffffff;
+  border: 1px solid #dbe7e2;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.eb-eubat-countdown-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.eb-eubat-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #047857;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.eb-eubat-countdown-pill strong {
+  font-weight: 800;
+}
+
+.eb-eubat-mandate {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1a2733;
+}
+
+.eb-eubat-benchmark {
+  margin: 6px 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0a4d7a;
+  line-height: 1.45;
+}
+
+.eb-eubat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.eb-eubat-card {
+  background: #ffffff;
+  border: 1px solid #dbe7e2;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eb-eubat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.eb-eubat-brand {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #1a2733;
+}
+
+.eb-eubat-domain {
+  display: block;
+  font-size: 13px;
+  color: #4a5a67;
+  word-break: break-word;
+}
+
+.eb-eubat-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0a4d7a;
+  background: #eaf6ff;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.eb-eubat-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.eb-eubat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #047857;
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.eb-eubat-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f6ba8;
+  text-decoration: none;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.eb-eubat-link:hover {
+  text-decoration: underline;
+}
+
+.eb-eubat-uwg {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #4a5a67;
+  line-height: 1.45;
+}
+
+.eb-eubat-b2b {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #d5e4dd;
+}
+
+.eb-eubat-form {
+  margin: 0;
+}
+
+.eb-eubat-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1a2733;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.eb-eubat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.eb-eubat-controls input[type="text"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #b8cbd6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a2733;
+  font-size: 15px;
+}
+
+.eb-eubat-controls input[type="text"]:focus-visible,
+.eb-eubat-controls button:focus-visible,
+.eb-eubat-link:focus-visible {
+  outline: 2px solid #065f46;
+  outline-offset: 2px;
+}
+
+.eb-eubat-controls button {
+  flex: 0 1 auto;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #065f46;
+  border-radius: 8px;
+  background: #065f46;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eb-eubat-controls button:hover {
+  background: #047857;
+}
+
+.eb-eubat-status {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+@media (max-width: 520px) {
+  .eb-eubat {
+    margin: 18px 12px;
+    padding: 15px;
+  }
+
+  .eb-eubat-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .eb-eubat-controls button {
+    width: 100%;
+    white-space: normal;
+  }
+}

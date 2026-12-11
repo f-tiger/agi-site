@@ -27,6 +27,7 @@ on:
       - "sites/getecoback/tools/**"
       - "sites/getecoback/data/**"
       - "sites/getecoback/src/**"
+      - "sites/getecoback/components/**"
       - "sites/getecoback/wrangler.jsonc"
       - ".github/workflows/deploy-getecoback.yml"
       - ".github/scripts/deploy-main-guard*"
@@ -267,6 +268,8 @@ jobs:
           node tools/test_product_decisions.mjs
           python3 tools/build_home_fit.py
           node --test tools/test_home_fit.mjs
+          node tools/build_eu_battery_compliance.mjs
+          node --test tools/test_eu_battery_compliance.mjs
           python3 tools/build_upkeep_decisions.py
           python3 tools/build_upkeep_discovery.py
           python3 tools/build_auto_content.py
@@ -750,6 +753,8 @@ jobs:
           check "https://getecoback.com/guide/midea-portasplit-kaufen.html?__probe=1" 'https://www.amazon.de/dp/B0D3PP64JS?tag=getecoback-21'
           check "https://getecoback.com/impressum.html" "Impressum"
           check "https://getecoback.com/datenschutz.html" "DSGVO"
+          check "https://getecoback.com/rechner.html?__probe=1" 'id="eu-battery-compliance-directory"'
+          check "https://getecoback.com/api/verified-ecoback-brands" '"brands":['
           check "https://getecoback.com/en/" "tag=getecoback-21"
           if [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then
             # /api/pulse (2026-09-13): token-free AI-referral aggregate read by the fleet heartbeat

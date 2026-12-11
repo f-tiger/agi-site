@@ -35,6 +35,7 @@ import {mcpClientSignal} from './mcp-client-signal.mjs';
 // The browser module guards DOM setup with typeof document; its pure decision
 // function is also the MCP contract, so the two surfaces cannot route differently.
 import {decide as decideMoisture} from '../site/assets/moisture-decision.mjs';
+import {fetchVerifiedEcobackBrands, CACHE_REVALIDATE_SECONDS} from '../site/assets/eu-battery-compliance.mjs';
 // getecoback.com — Cloudflare Worker in front of the static assets.
 //
 // Two jobs:
@@ -432,7 +433,7 @@ const EV_NAMES = new Set([
   "crawl",
   "tool_complete", // Local category tools; path and empty-metadata gate below.
   "eco_window_width_check",
-  "page_view", "bio_card_click", "affiliate_click", "b2b_intent", "lead_intent", "outbound_choice", "cold_now", "strom_now",
+  "page_view", "bio_card_click", "affiliate_click", "b2b_intent", "ecoback_b2b_audit_handoff", "lead_intent", "outbound_choice", "cold_now", "strom_now",
   "feuchte_now",
   "embed_copy", "share", "video_play", "btu_calc", "hitze_check", "heat_check",
   "strom_check", "bkw_calc", "heizkosten_calc", "taupunkt_check",
@@ -2039,6 +2040,15 @@ export default {
     }
     if (url.pathname === "/api/strom") {
       return handleStrom();
+    }
+    if (url.pathname === "/api/verified-ecoback-brands" && request.method === "GET") {
+      return cachedJson(request, env, ctx, CACHE_REVALIDATE_SECONDS, async () => {
+        const data = await fetchVerifiedEcobackBrands();
+        return json(data, 200, {
+          "access-control-allow-origin": "*",
+          ...(data.fallback ? { "cache-control": "no-store" } : {}),
+        });
+      });
     }
     if (url.pathname === "/api/ev") {
       return handleEvent(request, env, ctx);
