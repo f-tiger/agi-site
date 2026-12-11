@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-10T17:19:28Z",
+  "checkedAt": "2026-12-11T18:42:37Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-10T17:19:28Z",
-      "lastSuccessAt": "2026-12-10T17:19:28Z",
+      "checkedAt": "2026-12-11T18:42:37Z",
+      "lastSuccessAt": "2026-12-11T18:42:37Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-10T17:19:28Z",
-      "lastSuccessAt": "2026-12-10T17:19:28Z",
+      "checkedAt": "2026-12-11T18:42:37Z",
+      "lastSuccessAt": "2026-12-11T18:42:37Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-10T17:19:28Z",
-      "lastSuccessAt": "2026-12-10T17:19:28Z",
+      "checkedAt": "2026-12-11T18:42:37Z",
+      "lastSuccessAt": "2026-12-11T18:42:37Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-10T17:19:28Z",
+      "checkedAt": "2026-12-11T18:42:37Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,23 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-10T17:19:28Z",
-      "lastSuccessAt": "2026-12-10T17:19:28Z",
+      "checkedAt": "2026-12-11T18:42:37Z",
+      "lastSuccessAt": "2026-12-11T18:42:37Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "7ca95df875c0ffa18ab1a448",
+      "company": "Google DeepMind",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion",
+      "publishedAt": "2026-12-11T14:59:34Z",
+      "discoveredAt": "2026-12-11T18:42:37Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "a66c1182f9780ed0e404e200",
       "company": "Google DeepMind",
@@ -105,6 +115,26 @@
       "url": "https://about.fb.com/news/2026/12/instagram-launches-a-real-time-microdrama-celebrating-the-connections-behind-creative-collaboration",
       "publishedAt": "2026-12-10T13:03:47Z",
       "discoveredAt": "2026-12-10T17:19:28Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "4009cd96dd72937025034d39",
+      "company": "OpenAI",
+      "title": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "publishedAt": "2026-12-10T08:00:00Z",
+      "discoveredAt": "2026-12-11T18:42:37Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "1b61f1688c13977eba523b37",
+      "company": "Anthropic",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "url": "https://anthropic.com/news/risk-report-updates",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "discoveredAt": "2026-12-11T18:42:37Z",
       "signal": "neutral",
       "reviewStatus": "automatic"
     },
