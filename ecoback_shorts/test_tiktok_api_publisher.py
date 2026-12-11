@@ -292,6 +292,36 @@ class TestTikTokApiPublisher(unittest.TestCase):
             self.assertEqual(res["publish_id"], "v_inbox_draft_002")
             self.assertEqual(res["fallback_reason"], "unaudited_client_can_only_post_to_private_accounts")
 
+    def test_switch_tiktok_to_production_rejects_sandbox_and_syncs_secrets(self) -> None:
+        from ecoback_shorts.switch_tiktok_to_production import switch_to_production
+
+        with tempfile.TemporaryDirectory() as tmp:
+            env_file = Path(tmp) / ".env.tiktok.local"
+            fake_session = _FakeTikTokSession()
+
+            with self.assertRaises(ValueError):
+                switch_to_production(
+                    prod_client_key="sbaw_sandbox_mistake",
+                    prod_client_secret="prod_secret_demo",
+                    callback_url_or_code="https://getecoback.com/?code=demo",
+                    sync_github=False,
+                    local_env_path=env_file,
+                    session=fake_session,
+                )
+
+            with patch("ecoback_shorts.switch_tiktok_to_production._set_gh_secret") as mock_gh:
+                report = switch_to_production(
+                    prod_client_key="aw_prod_live_key",
+                    prod_client_secret="prod_secret_demo",
+                    callback_url_or_code="https://getecoback.com/?code=AwB_prod_code%2A1%21u1",
+                    sync_github=True,
+                    local_env_path=env_file,
+                    session=fake_session,
+                )
+            self.assertTrue(report["public_direct_post_ready"])
+            self.assertEqual(report["creator_username"], "ecobackde")
+            self.assertEqual(mock_gh.call_count, 3)
+
 
 if __name__ == "__main__":
     unittest.main()
