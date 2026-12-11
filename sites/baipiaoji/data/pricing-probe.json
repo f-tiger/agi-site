@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "phind",
-  "pika",
-  "pixlr",
-  "poe",
-  "processon",
-  "qingying",
-  "quillbot",
-  "ragflow"
+  "recraft",
+  "removebg",
+  "scispace",
+  "suno",
+  "tongyi-lingma",
+  "trae",
+  "ttsmaker",
+  "udio"
  ],
- "cursor": "ragflow",
+ "cursor": "udio",
  "summary": {
   "ready": 46,
-  "empty": 33,
-  "blocked": 29,
+  "empty": 32,
+  "blocked": 30,
   "probed_total": 108
  },
  "tools": {
@@ -513,7 +513,7 @@
    "name": "TTSMaker",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -741,14 +741,14 @@
    "name": "通义灵码",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://lingma.aliyun.com/pricing",
      "status": 200,
-     "bytes": 85629,
+     "bytes": 85623,
      "tokens": 3
     }
    ],
@@ -2494,20 +2494,20 @@
    "name": "Recraft",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://recraft.ai/pricing",
      "status": 200,
-     "bytes": 91606,
+     "bytes": 96541,
      "tokens": 1
     },
     {
      "url": "https://www.recraft.ai/pricing",
      "status": 200,
-     "bytes": 91606,
+     "bytes": 96541,
      "tokens": 1
     },
     {
@@ -2528,48 +2528,44 @@
    "name": "remove.bg",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
-   "state": "empty",
+   "state": "blocked",
    "tried": [
     {
      "url": "https://remove.bg/pricing",
-     "status": 200,
-     "bytes": 63625,
+     "status": 403,
+     "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://www.remove.bg/pricing",
-     "status": 200,
-     "bytes": 63625,
+     "status": 403,
+     "bytes": 0,
      "tokens": 0
     },
     {
      "url": "https://www.remove.bg/price",
-     "status": 404,
+     "status": 403,
      "bytes": 0,
      "tokens": 0
     }
    ],
-   "best": {
-    "url": "https://remove.bg/pricing",
-    "tokens": 0,
-    "excerpt": ""
-   }
+   "best": null
   },
   "scispace": {
    "slug": "scispace",
    "name": "SciSpace",
    "cat": "study",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://typeset.io/pricing",
      "status": 200,
-     "bytes": 126533,
+     "bytes": 126535,
      "tokens": 0
     },
     {
@@ -2596,14 +2592,14 @@
    "name": "Suno",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://suno.com/pricing",
      "status": 200,
-     "bytes": 427575,
+     "bytes": 436347,
      "tokens": 20
     }
    ],
@@ -2618,21 +2614,21 @@
    "name": "Trae（字节跳动）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.trae.cn/pricing",
      "status": 200,
-     "bytes": 130926,
+     "bytes": 131253,
      "tokens": 11
     }
    ],
    "best": {
     "url": "https://www.trae.cn/pricing",
     "tokens": 11,
-    "excerpt": "定价 | TRAE - The Real AI Engineer 产品 企业版 定价 文档 更新日志 社区 高校大赛 Hot 登录 下载中心 个人方案与定价 企业版选型与咨询， 前往火山引擎 ↗ 免费 Free ¥ 0 每月 500 积分 所有功能均可免费使用 支持 2 个云端任务同时执行 免费使用 会员 Lite 首月优惠 低至 ¥ 39 /月 ¥49 包含免费版功能与积分，以及 2,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 2个云端任务同时执行 立即升级 会员 Pro 首月优惠 低至 ¥ 69 /月 ¥99 包含免费版功能与积分，以及 4,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Pro+ 低至 ¥ 219 /月 ¥239 包含免费版功能与积分，以及 12,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Ultra 低至 ¥ 629 /月 ¥699 包含免费版功能与积分，以及 40,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 新模型优先使用 20个云端任务同时执行 立即升级 权益"
+    "excerpt": "定价 | TRAE - The Real AI Engineer 产品 企业版 定价 文档 更新日志 社区 New 高校大赛 Hot 登录 下载中心 个人方案与定价 企业版选型与咨询， 前往火山引擎 ↗ 免费 Free ¥ 0 每月 500 积分 所有功能均可免费使用 支持 2 个云端任务同时执行 免费使用 会员 Lite 首月优惠 低至 ¥ 39 /月 ¥49 包含免费版功能与积分，以及 2,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 2个云端任务同时执行 立即升级 会员 Pro 首月优惠 低至 ¥ 69 /月 ¥99 包含免费版功能与积分，以及 4,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Pro+ 低至 ¥ 219 /月 ¥239 包含免费版功能与积分，以及 12,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 10个云端任务同时执行 立即升级 会员 Ultra 低至 ¥ 629 /月 ¥699 包含免费版功能与积分，以及 40,000 积分/月 会员签到多得 3000 积分 模型折扣：Seed 2.1 模型 2.5 折、Deepseek-V4.1模型闲时5折 高峰期优先响应 新模型优先使用 20个云端任务同时执行 立即升"
    }
   },
   "tusiart": {
@@ -2670,26 +2666,26 @@
    "name": "Udio",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-11",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.udio.com/pricing",
      "status": 200,
-     "bytes": 168525,
+     "bytes": 71789,
      "tokens": 0
     },
     {
      "url": "https://www.udio.com/price",
      "status": 200,
-     "bytes": 162600,
+     "bytes": 69592,
      "tokens": 0
     },
     {
      "url": "https://www.udio.com/plans",
      "status": 200,
-     "bytes": 162600,
+     "bytes": 69592,
      "tokens": 0
     }
    ],

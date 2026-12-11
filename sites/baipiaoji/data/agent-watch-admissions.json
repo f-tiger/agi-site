@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5598,327 +5598,72 @@
    "source_http": null,
    "repo_http": null,
    "reason": "network-or-response-error"
+  },
+  "mycloudclaw-cloudclaw": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "myncellium-paid-paid-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "namubase-searchlink-searchlink-lite": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "nautaai-holster-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 403,
+   "repo_http": 200,
+   "reason": "source HTTP 403"
+  },
+  "neurobird-search": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 410,
+   "repo_http": 200,
+   "reason": "source HTTP 410"
+  },
+  "neuroflash-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "newsiteradar-new-site-radar": {
+   "attempts": 1,
+   "first_attempt": "2026-12-11",
+   "last_attempt": "2026-12-11",
+   "attemptedAt": "2026-12-11T15:42:23.847Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "docbin-docbin",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "donelane-donelane",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dreamfare-mcp",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dreamhall-dreamhall",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "edgelock-journal",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "epubtranslator-epub-translator",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "era-context",
-   "date": "2026-10-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eurolytics-eurolytics",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "everjust-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "everpop-everpop",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "factscanai-factscan",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fairstash-roblox-trade-values",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fakto-fakturownia",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fakto-wfirma",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "favorize-assistant",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fawtar-fawtar",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fftcompanion-fft-companion",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "filmee-anime-video",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "finfam-calculators",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "flamap-flamap",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "flowral-mcp-planner",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "formedge-formedge",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "formmy-formmy",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fotify-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fotohub-fotohub",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "framezone-framezone",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fryd-mcp-server",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "g-guest-g-guest",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "gardeners-almanac-gardeners-almanac",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "genlook-virtual-try-on",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getcallme-call-me",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getdomus-domus",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getquieta-quieta-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "goaichat-tools",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "hadl-portfolio",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "health-os-health-os",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "higgsfield-mizan-bazar-mizan",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "hinducalendar-hinducalendar",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "hologallery-pocket-pokemon-tcg-pocket-catalog",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "hoodex-hoodex",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "htmldrop-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "hvacbuilder-hvac-builder",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "immoapi-immoapi",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "insightsocial-insightsocial",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "interbang-interbang",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "iomarkets-topup",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ip-ipinfo",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "jadehosting-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "jetopolis-game",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "jobwyre-jobwyre",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "john11-john11",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "joinways-joinways",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "justemails-mcp",
-   "date": "2026-10-16",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "kanbai-discovery",
    "date": "2026-10-16",
@@ -23598,6 +23343,324 @@
   {
    "slug": "mycardfolio-cards",
    "date": "2026-12-10",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myclawn-desktop",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mydriverparis-booking",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myhairmailtools-agent-tools",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myhuiban-conference-partner",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "myinfluenceai-agents",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myinsurancecity-mcp",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myinsurebank-mib",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "mylinedchart-chart-context",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "myoamigo-myoamigo",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myoddly-oddly-corpus",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mypinpal-notes",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mypinpal-projects",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mypinpal-todo",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "myrmigo-myrmigo",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mysherah-sherah",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mystoq-storefront",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "mytinycrew-crew",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "n0brains-mcp",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "n9t2-xrpl-agent-gateway",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nabarfinder-nabarfinder",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nadveo-service-booking",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nahook-nahook",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "naifgravity-diagnostic",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "namebrewery-domain-checker",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nameshift-marketplace",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "namingsignal-naming-signal",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "namubase-searchlink-searchlink",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nannykeeper-mcp-server",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "narrowhighway-concordance",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "natalcompass-connector",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "natgaslens-natgaslens",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "naxytra-xytara-mcp-executor",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nckeys-listings",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nearius-nearius",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nearshorefinder-site",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nearwick-nearwick",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neblla-neblla",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "negativeev-bet-checker",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "neilpatelapi-ubersuggest",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neonloops-neonloops",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neptunecigar-catalog",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nesimplicity-real-estate",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nestingcalc-calculators",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "netentropyscore-coherence-signal",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "netfiscus-mcp",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "netgenium-instance",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "netsheetly-site",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neuhausre-austin-mls",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neurarelay-relay-mcp",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "neurocompare-assessment-compare",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nevadaautoquotes-quote-exchange",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "newruntime-archive",
+   "date": "2026-12-11",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "newsmcp-newsmcp",
+   "date": "2026-12-11",
    "source_http": 200,
    "repo_http": null
   }

@@ -1,10 +1,145 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 107,
-  "fetched_fail": 20,
-  "pending": 18,
+  "fetched_ok": 106,
+  "fetched_fail": 21,
+  "pending": 15,
   "items": [
+    {
+      "slug": "exa",
+      "url": "https://exa.ai/pricing",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "$500"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-13"
+    },
+    {
+      "slug": "elicit",
+      "url": "https://elicit.com",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "0%",
+        "0.282m",
+        "0.849m",
+        "05b",
+        "08b",
+        "10.32m",
+        "11.946m",
+        "121s",
+        "13.569m",
+        "15m",
+        "1633b",
+        "178b"
+      ],
+      "removed": [
+        "0k",
+        "12b",
+        "132%",
+        "135%",
+        "188s",
+        "18k",
+        "45%",
+        "48b",
+        "61%",
+        "63%",
+        "67b",
+        "67k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "continue",
+      "url": "https://github.com/continuedev/continue",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "36.7k"
+      ],
+      "removed": [
+        "36.6k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "grok",
+      "url": "https://docs.x.ai/grok/faq",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "$8",
+        "10%",
+        "2%",
+        "3%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-08"
+    },
+    {
+      "slug": "notion-ai",
+      "url": "https://notion.com",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [],
+      "removed": [
+        "23,802messages"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "pixverse",
+      "url": "https://pixverse.ai",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "02积分",
+        "10%",
+        "100%",
+        "20%",
+        "30%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "removed": [
+        "12个",
+        "12月",
+        "59%"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "cloudflare-workers-ai",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [],
+      "removed": [
+        "58%"
+      ],
+      "checked_then": "2026-09-16"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-11",
+      "first_seen": "2026-12-10",
+      "added": [
+        "$3",
+        "$33",
+        "$46",
+        "42%"
+      ],
+      "removed": [
+        "$42",
+        "$49",
+        "$99"
+      ],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "bolt",
       "url": "https://support.bolt.new",
@@ -244,24 +379,6 @@
       "checked_then": "2026-08-01"
     },
     {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-12-05",
-      "first_seen": "2026-12-04",
-      "added": [
-        "$42",
-        "$49",
-        "$99",
-        "0b"
-      ],
-      "removed": [
-        "$41",
-        "$48",
-        "$97"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "gptzero",
       "url": "https://gptzero.me",
       "confirmed": "2026-12-04",
@@ -272,20 +389,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-17"
-    },
-    {
-      "slug": "exa",
-      "url": "https://exa.ai/pricing",
-      "confirmed": "2026-12-04",
-      "first_seen": "2026-12-02",
-      "added": [
-        "$1,000",
-        "$100"
-      ],
-      "removed": [
-        "$1000"
-      ],
-      "checked_then": "2026-08-13"
     },
     {
       "slug": "fish-audio",
@@ -427,20 +530,6 @@
       "checked_then": "2026-08-03"
     },
     {
-      "slug": "pixverse",
-      "url": "https://pixverse.ai",
-      "confirmed": "2026-11-29",
-      "first_seen": "2026-11-28",
-      "added": [
-        "12个",
-        "12月",
-        "50%",
-        "59%"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-02"
-    },
-    {
       "slug": "immersive-translate",
       "url": "https://immersivetranslate.com",
       "confirmed": "2026-11-27",
@@ -474,36 +563,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "continue",
-      "url": "https://github.com/continuedev/continue",
-      "confirmed": "2026-11-26",
-      "first_seen": "2026-11-25",
-      "added": [
-        "36.6k"
-      ],
-      "removed": [
-        "36.5k"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "notion-ai",
-      "url": "https://notion.com",
-      "confirmed": "2026-11-26",
-      "first_seen": "2026-11-25",
-      "added": [
-        "23,802messages",
-        "91%"
-      ],
-      "removed": [
-        "1.4m",
-        "100m",
-        "50%",
-        "62%"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "ragflow",
@@ -572,17 +631,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "cloudflare-workers-ai",
-      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
-      "confirmed": "2026-11-20",
-      "first_seen": "2026-11-19",
-      "added": [
-        "58%"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-16"
-    },
-    {
       "slug": "hailuo",
       "url": "https://hailuoai.com/doc/zh/user-agreement.html",
       "confirmed": "2026-11-19",
@@ -609,30 +657,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-13"
-    },
-    {
-      "slug": "elicit",
-      "url": "https://elicit.com",
-      "confirmed": "2026-11-13",
-      "first_seen": "2026-11-12",
-      "added": [
-        "135%",
-        "18k"
-      ],
-      "removed": [
-        "10.32m",
-        "11.946m",
-        "13.569m",
-        "19.921m",
-        "21.669m",
-        "24.803m",
-        "26.77m",
-        "32.448m",
-        "32.664m",
-        "7.874m",
-        "8.325m"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "cline",
