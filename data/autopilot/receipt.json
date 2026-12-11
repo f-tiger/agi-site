@@ -19,11 +19,11 @@
     "34 URL(s) left untouched for want of a defensible date",
     "sites/agiscorecard/trends-rising.json: 2 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (agi timeline, artificial general intelligence). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
     "sites/agiscorecard/trends-rising.json: 2 fresh seed(s) used; 2 stale and 0 undated dropped",
-    "heat: measured 2026-12-10 (4 pages); no notes"
+    "heat: measured 2026-12-11 (4 pages); no notes"
    ],
    "outcome": "ok",
    "site": "agiscorecard",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "data/autopilot/agiscorecard.json",
     "data/autopilot/agiscorecard-demand.json"
@@ -46,22 +46,24 @@
    },
    "notes": [
     "sites/buysomething/site/rising.json: 1 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (leg compression boots). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
-    "sites/buysomething/site/rising.json: 7 fresh seed(s) used; 24 stale and 0 undated dropped",
-    "heat: measured 2026-12-10 (0 pages); no notes"
+    "sites/buysomething/site/rising.json: 5 fresh seed(s) used; 26 stale and 0 undated dropped",
+    "heat: measured 2026-12-11 (0 pages); no notes"
    ],
    "outcome": "ok",
    "site": "buysomething",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "data/autopilot/buysomething.json",
     "data/autopilot/buysomething-demand.json"
    ]
   },
   {
-   "changed_urls": [],
+   "changed_urls": [
+    "https://getecoback.com/rechner.html"
+   ],
    "counts": {
     "bootstrapped": 0,
-    "changed": 0,
+    "changed": 1,
     "covered": 5,
     "demand_terms": 19,
     "gaps": 8,
@@ -73,11 +75,11 @@
    },
    "notes": [
     "sitemap owned by this site's own generator — not touched",
-    "heat: measured 2026-12-10 (25 pages); no notes"
+    "heat: measured 2026-12-11 (25 pages); no notes"
    ],
    "outcome": "ok",
    "site": "getecoback",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "data/autopilot/getecoback.json",
     "data/autopilot/getecoback-demand.json"
@@ -103,7 +105,7 @@
    ],
    "outcome": "ok",
    "site": "goldrush",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "data/autopilot/goldrush.json",
     "data/autopilot/goldrush-demand.json"
@@ -129,7 +131,7 @@
    ],
    "outcome": "ok",
    "site": "gridlings",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "data/autopilot/gridlings.json",
     "data/autopilot/gridlings-demand.json"
@@ -137,18 +139,72 @@
   },
   {
    "changed_urls": [
+    "https://thedollscout.com/collecting/event-kit.html",
+    "https://thedollscout.com/de/collecting/event-kit.html",
+    "https://thedollscout.com/de/for-agents.html",
     "https://thedollscout.com/de/series.html",
+    "https://thedollscout.com/de/series/smiski-bed-series.html",
+    "https://thedollscout.com/de/series/smiski-cheer.html",
+    "https://thedollscout.com/de/series/smiski-dressing.html",
+    "https://thedollscout.com/de/series/smiski-museum.html",
+    "https://thedollscout.com/de/series/smiski-work.html",
+    "https://thedollscout.com/de/series/smiski-yoga-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/de/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/de/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/de/series/sonny-angel-vegetable-series.html",
+    "https://thedollscout.com/for-agents.html",
     "https://thedollscout.com/series.html",
-    "https://thedollscout.com/zh/series.html"
+    "https://thedollscout.com/series/smiski-bed-series.html",
+    "https://thedollscout.com/series/smiski-cheer.html",
+    "https://thedollscout.com/series/smiski-dressing.html",
+    "https://thedollscout.com/series/smiski-museum.html",
+    "https://thedollscout.com/series/smiski-work.html",
+    "https://thedollscout.com/series/smiski-yoga-series.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/series/sonny-angel-vegetable-series.html",
+    "https://thedollscout.com/zh/collecting/event-kit.html",
+    "https://thedollscout.com/zh/for-agents.html",
+    "https://thedollscout.com/zh/series.html",
+    "https://thedollscout.com/zh/series/smiski-bed-series.html",
+    "https://thedollscout.com/zh/series/smiski-cheer.html",
+    "https://thedollscout.com/zh/series/smiski-dressing.html",
+    "https://thedollscout.com/zh/series/smiski-museum.html",
+    "https://thedollscout.com/zh/series/smiski-work.html",
+    "https://thedollscout.com/zh/series/smiski-yoga-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-1.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-2.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-3.html",
+    "https://thedollscout.com/zh/series/sonny-angel-animal-series-4.html",
+    "https://thedollscout.com/zh/series/sonny-angel-flower-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-fruit-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-marine-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-snack-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-sweets-series.html",
+    "https://thedollscout.com/zh/series/sonny-angel-vegetable-series.html"
    ],
    "counts": {
     "bootstrapped": 0,
-    "changed": 3,
+    "changed": 57,
     "covered": 9,
     "demand_terms": 20,
     "gaps": 11,
     "hot_pages": 0,
-    "lastmod_updated": 3,
+    "lastmod_updated": 57,
     "offtopic": 0,
     "pages": 248,
     "undatable": 0,
@@ -161,7 +217,7 @@
    ],
    "outcome": "ok",
    "site": "thedollscout",
-   "today": "2026-12-10",
+   "today": "2026-12-11",
    "wrote": [
     "sites/thedollscout/sitemap.xml",
     "data/autopilot/thedollscout.json",
@@ -169,5 +225,5 @@
    ]
   }
  ],
- "today": "2026-12-10"
+ "today": "2026-12-11"
 }

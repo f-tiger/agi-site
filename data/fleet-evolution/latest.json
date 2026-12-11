@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
@@ -8,27 +8,27 @@
     "membership_ready": 0,
     "paid_members": 0,
     "active_members": 0,
-    "opportunities": 7,
+    "opportunities": 8,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-10T17:14:28.103Z",
-    "health": "2026-12-09T22:58:17Z",
-    "ai_referrals": "2026-12-09T22:58:36Z",
-    "opportunities": "2026-12-09",
-    "autopilot_receipt": "2026-12-10"
+    "membership": "2026-12-11T18:38:37.227Z",
+    "health": "2026-12-11T00:55:22Z",
+    "ai_referrals": "2026-12-11T00:55:47Z",
+    "opportunities": "2026-12-10",
+    "autopilot_receipt": "2026-12-11"
   },
   "input_ages_days": {
     "membership": 0,
-    "health": 1,
-    "ai_referrals": 1,
+    "health": 0,
+    "ai_referrals": 0,
     "opportunities": 1,
     "autopilot_receipt": 0
   },
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-10T17:14:28.103Z",
+    "generated": "2026-12-11T18:38:37.227Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": false,
@@ -131,7 +131,7 @@
       "theme": "is there a real need for agentic transactions",
       "site": null,
       "state": "scout",
-      "score": 3.73,
+      "score": 3.75,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -140,7 +140,7 @@
       "theme": "how would you verify a developer s skills in the age of ai",
       "site": null,
       "state": "scout",
-      "score": 2.42,
+      "score": 2.9,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -150,6 +150,15 @@
       "site": null,
       "state": "scout",
       "score": 2.28,
+      "days_seen": 1,
+      "demand": 0,
+      "supply": 0
+    },
+    {
+      "theme": "why do i see so many secure connection warnings",
+      "site": null,
+      "state": "scout",
+      "score": 2.11,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -394,8 +403,8 @@
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
         "page": "/will-agi-arrive-2027",
-        "n7": 1446,
-        "p7": 313
+        "n7": 1289,
+        "p7": 440
       },
       "mode": "queue"
     },
@@ -407,7 +416,7 @@
       "evidence": {
         "page": "/",
         "n7": 14,
-        "p7": 15
+        "p7": 17
       },
       "mode": "queue"
     },
@@ -417,7 +426,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 846,
+        "legacy_page_view_events": 824,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -428,7 +437,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 375,
+        "legacy_page_view_events": 360,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -439,7 +448,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 2655,
+        "legacy_page_view_events": 2529,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -582,8 +591,8 @@
   "bpj_trade_quote_growth": {
     "source": "https://baipiaoji.com/api/reach?days=28",
     "window": {
-      "start": "2026-11-12",
-      "end_exclusive": "2026-12-10",
+      "start": "2026-11-13",
+      "end_exclusive": "2026-12-11",
       "complete_days": 28,
       "date_basis": "UTC"
     },
@@ -609,7 +618,7 @@
   },
   "tradetwin_growth": {
     "source": "data/fleet-money.json (buysomething /api/pulse)",
-    "snapshot_generated": "2026-12-09T22:58:39+00:00",
+    "snapshot_generated": "2026-12-11T00:55:50+00:00",
     "checkout_ready": null,
     "funnel_28d": {
       "scan_own": 0,
