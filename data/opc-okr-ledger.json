@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-10T23:09:59Z",
+ "last_reconciled_at": "2026-12-11T13:07:51Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -59,15 +59,15 @@
     "milestone_1_first_dollar_met": false,
     "gap_to_30d_target_usd": 500.0,
     "leading": {
-     "externalCheckoutStartsOk": 16,
-     "externalUnlocksOk": 8,
-     "externalScansOk": 8,
+     "externalCheckoutStartsOk": 18,
+     "externalUnlocksOk": 9,
+     "externalScansOk": 9,
      "bpjCardDraftsCreated": 0,
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
      "actualAuditToolCalls7d": 15,
-     "handshakeAndListCalls7d": 968
+     "handshakeAndListCalls7d": 1086
     },
     "status": "checkout_dropoff_alert"
    }
@@ -134,9 +134,9 @@
     "direct_orders_cumulative": 0,
     "direct_orders_broken_zero": false,
     "leading": {
-     "affiliate_click_28d": 23,
+     "affiliate_click_28d": 22,
      "product_dp_clicks_28d": 4,
-     "search_fallback_clicks_28d": 19,
+     "search_fallback_clicks_28d": 18,
      "core_dp_coverage_pct": 69.7,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
@@ -173,9 +173,9 @@
     "live_verify_warn": 0,
     "live_verify_fail": 0,
     "live_verify_80_80_ok": true,
-    "d1_yesterday_pct": 88.0,
-    "d1_today_pace_pct": 48.4,
-    "d1_verdict": "error",
+    "d1_yesterday_pct": 56.0,
+    "d1_today_pace_pct": 35.2,
+    "d1_verdict": "warning",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
@@ -224,6 +224,26 @@
    "g4_d1_yesterday_pct": 88.0,
    "g4_d1_today_pace_pct": 48.4,
    "g4_gates_ok": true
+  },
+  {
+   "date": "2026-12-11",
+   "at": "2026-12-11T13:07:51Z",
+   "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+   "g1_net_usd": 0.0,
+   "g1_checkout_starts_7d": 18,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 82.8,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 22,
+   "g3_de_dp_pct": 69.7,
+   "g4_verify_pass": 80,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 56.0,
+   "g4_d1_today_pace_pct": 35.2,
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
@@ -237,8 +257,8 @@
  },
  "active_rainmaker_playbook": {
   "schema_version": 23,
-  "playbook_id": "rainmaker-v23-2026-12-10",
-  "generated_at": "2026-12-10T13:06:10Z",
+  "playbook_id": "rainmaker-v23-2026-12-11",
+  "generated_at": "2026-12-11T13:06:30Z",
   "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
   "ui_code_mutation_blocked": true,
   "closing_surgery_exemption_request": null,

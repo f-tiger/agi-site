@@ -1,78 +1,85 @@
-# OPC V23 逆向商业飞轮作战备忘录（21:00 Rainmaker Council · 2026-12-10）
+# OPC V23 逆向商业飞轮作战备忘录（21:00 Rainmaker Council · 2026-12-11）
 
-- **剧本版本与编号**：`schema_version: 23` · `rainmaker-v23-2026-12-10`（生成于 `2026-12-10T13:06Z` = 北京时间 `21:06`）
+- **剧本版本与编号**：`schema_version: 23` · `rainmaker-v23-2026-12-11`（生成于 `2026-12-11T13:06Z` = 北京时间 `21:06`）
 - **三院协同节律**：`21:00` 开拓院（S1–S6 逆向商业侦察与弹药预装）→ `22:00` 监察院（Blue-Team IC 反作弊终审与司法锁签发）→ `07:00` 执行院（Morning CRO 领命单刀履约）
-- **当前绑定蓝军军令**：`ic-2026-12-09-2200-v12`（`directive_mode: CODE_FREEZE_DISTRIBUTION_ONLY`）
+- **当前绑定蓝军军令**：`ic-2026-12-10-2200-v23`（`directive_mode: CODE_FREEZE_DISTRIBUTION_ONLY`）
 - **本轮强制执行航道（`execution_lane`）**：**`ZERO_UI_DATA_AND_DISTRIBUTION_ONLY`**（双仓前端 HTML / CSS / TSX / 网页文案 / 价格 **100% 冻结**，`ui_code_mutation_blocked = true`）
+- **闭门抢修豁免申请（`closing_surgery_exemption_request`）**：**`null`**（实盘 `externalCheckoutErrors = 0`、支付与联盟七轨全绿，驳回一切生产 UI 改码）
 - **取证账本绑定**：[`data/opc-founder-scout.json`](file:///home/antigravity/f-tiger/agi-site/data/opc-founder-scout.json)、[`data/opc-founder-playbook.json`](file:///home/antigravity/f-tiger/agi-site/data/opc-founder-playbook.json)（零外部依赖、零真实客户 PII）
 
 ---
 
-## 一、 今晚实盘真话与数据源时效审计（Truth-First Scorecard）
+## 一、 今晚实盘真话与作弊泡沫剥离（Truth-First Scorecard）
 
 1. **现金收银台真话（`amount_paid > 0` 硬口径）**：
-   - **Creem 实付净额仍为 `\$0.00`**（`verifiedPaidOrders = 0`，已剥离 `1` 单 `\$0` 促销测试单 `zeroDollarTestOrPromoOrders = 1`）。
-   - **SiteReady 7d Web 漏斗**：外部结账拉起 **`2` 次**（`starter` `\$9.90` + `pro` `\$29`，`externalCheckoutErrors = 0`），扣除测试单后仍有 **`1` 次真实未完付弃单**；但外部手动扫描停留在 **`1` 次**、`email_s30 = 0`。
-   - **BaiPiaoJi**：真实工具提交量在官方只读端点数上已从 **`691 → 700`（`+9`）**，但 `badgeVerifiedCount = 0`、`ad_web3_orders = 0`、`bpjCardDraftsCreated = 0`。
-   - **Amazon DE / US**：`getecoback` 累计已赚 **`€30.83`**（20 件连带成交，Direct 仍为 `0`，且因收款/税务表未核对锁定后台）；`thedollscout` 美区 **`0/3` 单**且 28d 联盟点击 **`0`**。
-2. **数据快照滞后与 `2026-12-10T13:02Z` 实网只读对照**：
-   - 仓内 [`data/cmo-monitor/latest.json`](file:///home/antigravity/f-tiger/agi-site/data/cmo-monitor/latest.json) 停在 `2026-12-09T20:45:24Z`、[`data/fleet-d1-budget.json`](file:///home/antigravity/f-tiger/agi-site/data/fleet-d1-budget.json) 停在 `2026-12-09T22:58:28Z`（**早于今日早间 CRO 提交 `ea59ee5` 的 `thedollscout` 1800s 缓存修复 9 分钟**），今日 UTC 尚未有新的 GitHub Actions 自动推送。
-   - **实网只读公共端点（`2026-12-10T13:02Z`）**显示：SiteReady MCP 外部总调用 **`681 → 942`**，其中 **`851` 次（`90.34%`）为注册表爬虫空握手（`initialize: 395` + `tools/list: 456`）**，真实业务审计调用 **`12 → 15` 次（`1.59%`：`audit_site_readiness: 8`, `get_fix_pack_options: 6`, `preview_llms_txt: 1`）**；`getecoback` 28d `human_pv = 847`（`search: 255`）、`affiliate_click_28d = 23`（`product: 4` vs `search: 19`，**`82.6%` 出站点击仍被迫走 `/s?k=` 搜索兜底**）；`thedollscout` 28d `human_pv = 2,664`、`affiliate_click_28d = 0`。
-3. **递交 `22:00` 蓝军监察院的冻结边界告警**：
-   - 今早 `ea59ee5`（`2026-12-09T23:07:35Z`）严守零 UI 修改完成了 `thedollscout` D1 1800s 缓存急救；但 `11:48Z` 的 Shorts v3 升级提交 `a32c6ef` 同步修改了 `sites/getecoback/site/go.html` 与 `build_go_hub.py`（叠加 `c198caa` 更新 `thedollscout/series.html`），导致 `agi_site_72h.ui_copy_distinct_utc_dates` 跨满 **`2026-12-08 / 09 / 10`** 三日。
-   - **本委员会强烈建议 `22:00` 蓝军明日继续锁定 `CODE_FREEZE_DISTRIBUTION_ONLY`**，严禁 `07:00` CRO 触碰任何站点前端 HTML / CSS / TSX / 文案 / 定价！
+   - **Creem 实付净额仍为 `\$0.00`**（`verifiedPaidOrders = 0`，已剔除 `1` 单 `\$0` 促销测试单 `zeroDollarTestOrPromoOrders = 1`）。
+   - **【重大取证发现】`siteReadyWeb7d`（`9 / 18 / 9`）遭 `siteready-ai` CI `test:e2e` 模拟结账严重污染（`88.9%` 虚胖）**：
+     - 今早 [`data/cmo-monitor/latest.json`](file:///home/antigravity/f-tiger/agi-site/data/cmo-monitor/latest.json)（`2026-12-11T09:10:44Z`）报告 `externalScansOk = 9`、`externalCheckoutStartsOk = 18`、`externalUnlocksOk = 9`、`externalCheckoutErrors = 0`，直接触发 `CHECKOUT DROPOFF DETECTED (18 order/checkout draft(s) created, $0 paid)` 假警报，甚至导致 `opc_ic_audit_pack.py` 的 72h 路灯检测器误判 `external_signal_delta_72h = +13.0`（`triggered = false`）。
+     - 穿透核对 [`../siteready-ai/tests/e2e/global-setup.ts`](file:///home/antigravity/f-tiger/siteready-ai/tests/e2e/global-setup.ts) 与 [`../siteready-ai/apps/web/src/lib/mcp-observability.ts`](file:///home/antigravity/f-tiger/siteready-ai/apps/web/src/lib/mcp-observability.ts#L217-L223) 确认：CI 的 `pnpm test:e2e` 启动 `next dev` 时固定设置 `NODE_ENV=development`（绕过 `NODE_ENV === "test"` 静默开关），且未注入 `SITEReady_MCP_TELEMETRY_URL=disabled` 或 `x-probe`，导致每次 CI 跑 [`checkout-flow.e2e.test.ts`](file:///home/antigravity/f-tiger/siteready-ai/tests/e2e/checkout-flow.e2e.test.ts) 都会向生产 `baipiaoji.com/api/sr-mcp-telemetry` 写入精确 **`1 : 2 : 1`（`1` 扫描 / `2` 结账 / `1` Mock 解锁）**的 `external_unverified` 假计数（继 `f03b373` 记录 `8/16/8` 后，今日 `e33c528` 再次触发 CI 将其推至 `9/18/9`）。
+     - 剥离无法对账的 **`8` 次 CI Mock 解锁（`9 - 1` 张 `\$0` 促销单 `= 8`）** 后，真实外部 Web 漏斗仅约 **`1` 次外部扫描 / `2` 次结账拉起 / `1` 次 `\$0` 促销解锁（真实弃单 `1` 次）**！
+   - **BaiPiaoJi**：真实工具提交总量 **`691 → 713`（`+22`）**，`sTierUnsentReady = 191`；`pilot_990_v2_fasttrack` 经昨夜调度恢复已真实发出 **`15 / 30` 封**（今日 UTC `5` 封，累计全活动 `90` 封，剩余 `178` 位，`emailS30Conversions = 0`）；`submitPostViews = 146`、`siteReadyClicks = 0`、`badgeVerifiedCount = 0`、`bpjCardDraftsCreated = 0`、`bpjWeb3PaidOrders = 0`。
+   - **Amazon DE / US**：`getecoback` DE PartnerNet 累计 **`€30.83`**（`20` 件连带成交、`0` Direct，收款仍锁定）；站内 `affiliate_click_28d` 由 **`24 → 23 → 22`** 继续小幅滑落（`product: 4` vs `search: 18`，**`81.8%` 仍走 `/s?k=` 搜索兜底**，近 7d 仅 `2` 次 vs 前 7d `6` 次）；`thedollscout` 美区 **`0/3` 单**、`affiliate_click_28d = 0`。
+2. **D1 配额真话（`ea59ee5` 已见效，主耗大户转移）**：
+   - [`data/fleet-d1-budget.json`](file:///home/antigravity/f-tiger/agi-site/data/fleet-d1-budget.json)（`2026-12-11T00:55:37Z`，已晚于 `ea59ee5`）证实：昨日（`12-10`）总读取由 `71.0% / 88.0%` 降至 **`56.0%`（`2,800,658` 行）**，今日（`12-11` `0.93h`）节奏 **`35.2%`（`1,757,853` 行预测）**，预警降级为 `warning`；`dollscout-events` 昨日读量骤降至 **`163,977` 行（已达标 `<= 220,000` 赌注线）**。
+   - **新风险警示**：`baipiaoji-hits` 昨日读取达 **`1,785,710` 行（占全账号 `63.8%`，`8,998` 次查询）**，而 `siteready-ai` `625a4db` / `e33c528` 将 `DB_EU` 与 `autonomous-coo` 共用挂载于 `ecoback-events`（昨日 `350,276` 行），须严防越界写码拉爆免费额度。
+3. **递交 `22:00` 蓝军监察院的跨仓冻结告警**：
+   - 过去 72 小时双仓 `ui_copy_distinct_utc_dates_72h` 已连占 **`4` 个 UTC 日（`2026-12-08 / 09 / 10 / 11`，`16` 次 UI 提交）**——包含今晨 `05:54Z` `siteready-ai` 推入的 `e33c528`（Round-5 Autonomous COO 23 文件）与昨日下午 `c66104c` / `2be9502` / `a874aa9`。
+   - 剥离 CI `test:e2e` 假信号后，72h 外部真实商业增量 **实际为负（`-2` 德站点击、`\$0.00` 实付、`0` 徽章）**。本委员会建议 `22:00` 蓝军继续维持 **`CODE_FREEZE_DISTRIBUTION_ONLY`**，同时特批一项**零生产 UI 改动**的测试夹具隔离（允许为 `tests/e2e/global-setup.ts` 补 `SITEReady_MCP_TELEMETRY_URL=disabled`）。
 
 ---
 
-## 二、 十位亿万富翁六步逆向商业飞轮（`S1 → S6`）穿透与在 `S2` 枪毙的伪需求
+## 二、 十位亿万富翁六步逆向商业飞轮（`S1 → S6`）与 `S2` 枪毙清单
 
 ### `S1` 流血痛点捕捉（PULL · Blakely / Graham）
-1. **欧盟 `EN 301 549 V4.1.1` 预期援引日倒计时 `T-6` 天（`2026-12-16` · `CRITICAL_7D_COUNTDOWN`）**：
-   - 外部实证核验：欧盟委员会 [AccessibleEU Centre](https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en) 与 [ETSI 官方标准文本](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf) 确认，`EN 301 549 V4.1.1 (2026-09)` 已将第 9/10/11 章对齐 **WCAG 2.2 AA** 并新增直接映射 **欧盟无障碍法案（EAA, Directive (EU) 2019/882）** 的 `Annex ZB`；爱尔兰国家残障局（NDA）等行业资料（[accessibility.build](https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa)）预期欧委会官方公报（OJ）援引窗落在 **2026 年 12 月 16 日**。*诚实边界*：在 OJ 正式援引前，`V3.2.1` 仍是现行法律推定合规基线；德国网站另受 `BFSG § 14` 与反馈机制约束（[Bundesfachstelle Barrierefreiheit](https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node)）。
-2. **白嫖计现成同域创始人池**：`total_real_submissions = 691`（边端 `700`），严格同域 S-Tier 待发存量 **`187–191` 家**，`pilot_990_v2_fasttrack` 等待跨日 UTC 窗口首轮验证与 30 封熔断监控。
-3. **德国深冬高电价与 `8` 款缺 `/dp/` 刚需型号**：
-   - 外部实证核验：德国 2026 年标准居民电价高达 **`37.00 ct/kWh`（基础供电均价 `37.28 ct/kWh`）**，而新户对比价可低至 **`24–32.71 ct/kWh`**（[maxstrom.de](https://www.maxstrom.de/stromvergleich/)、[checkalle.de](https://checkalle.de/stromvergleich/)），在 `EnWG § 20a` 工作日 24 小时换电规则下具备强换电刚需。
-   - [`sites/getecoback/data/winter-products-de.json`](file:///home/antigravity/f-tiger/agi-site/sites/getecoback/data/winter-products-de.json) 中 `21/29` 款已稳定 `/dp/` 直链，其余 **`8` 款因 Amazon.de 对数据中心返回 `503` 卡在 Gate 2**：`asin-sync-report.json` 实际上已用 SERP 找出了全套候选 ASIN（头号飙升 `+19250%` 的 **`Bosch Dry 4000` [`B0HNBRS2LM`]**、`Stadler Form Lukas` [`B0HMRMFB72`]、`MeacoDry Arete One 20L` [`B0HTPHTF4V`]、`TP-Link Kasa KE100` [`B0HMFZR6NS`]、`Trotec TTK 127 E` [`B0DG5YQM6P`]、`Trotec TTK 52 E` [`B0HTDQNZZY`]、`Trotec TTK 66 E` [`B0HKNLBM15`]、`ThermoPro TP50` [`B0FQ62QLJC`]），全部卡在 Amazon `503` 无法过活体 `/dp/` 200 门禁。
+1. **欧盟 `EN 301 549 V4.1.1` 预期援引窗 `T-5` 天（`2026-12-16` · 严守法定诚实边界）**：
+   - 外部实证核查：欧盟委员会 [AccessibleEU Centre](https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en)、[ETSI 官方 PDF](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf) 及 [sitebrunch 法律状态跟踪](https://www.sitebrunch.com/en/facts/en-301-549) 确认：ETSI 于 `2026-09-02` 发布对齐 **WCAG 2.2 AA** 与 **EAA `Annex ZB`** 的 `V4.1.1`，但 **截至目前尚未在欧盟官方公报（OJEU）正式援引**——在此之前 **`V3.2.1` 仍为现行推定合规基线**，`2026-12-16` 仅属行业预期窗口（非 EC 法定死线）；而德国 **`BFSG § 14`** 自 `2025-06-28` 已具强制执法效力（[Bundesfachstelle Barrierefreiheit](https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node)）。
+2. **白嫖计现成 S-Tier 同域创始人池**：`713` 份真实提交，严格同域待发池 `191` 家（已发出 `15/30` 封，剩余 `178` 家）。
+3. **德国深冬电价与 `8` 款缺 `/dp/` 刚需型号**：
+   - 今日（`2026-12-11`）外部实证核查：[Strom-Report `2026-12-11` 实盘](https://strom-report.com/strompreise/)显示德国老客户均价 **`36.4 ct/kWh`**、基础供电（*Grundversorgung*）高达 **`42.83 ct/kWh`**，而新签 12 个月固定价低至 **`27 ct/kWh`（均价 `34.1 ct/kWh`）**，换电可省 **`8%–26%`（`~€284–€850+/年`，[StromAuskunft `12-10`](https://www.stromauskunft.de/strompreise/) / [Verivox](https://www.verivox.de/strom/strompreise/) / [BDEW](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/)）**；12 月 EEX 批发电价飙至 `322 €/MWh`，强化 `EnWG § 20a` 24 小时换电刚需。
+   - [`winter-products-de.json`](file:///home/antigravity/f-tiger/agi-site/sites/getecoback/data/winter-products-de.json) `21/29` 款已锁 `/dp/`，剩余 `8` 款（含 `+19,250%` 的 `Bosch Dry 4000`）在 `12-10` 自动巡检（`f03b373`）中 `7` 款因数据中心 IP 返回 `no_organic_candidates_discovered`、`ThermoPro TP50`（`B01H1R0K68`）因 Amazon.de `503` 卡在 Gate 2。
+4. **欧盟电池法规 `(EU) 2023/1542` Art. 77（`2027-02-18` · `T-69` 天）**：
+   - [EUR-Lex 原文 `CELEX:32023R1542`](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542) 与 `12-09` 行业指南（[Ledger Consortium](https://www.ledgerconsortium.com/news/battery-passport-2027/) / [BASE](https://base-batterypassport.com/blog/regulations-4/battery-passport-regulations-standards-specifications-162)）确认 `2027-02-18` 为硬性法定生效日且无顺延条款；`/eu-battery` 与 5 档 Creem SKU 已部署，**但因实付 `$0.00` 必须完全冻结后续编码**。
 
-### `S2` 验钞生死门与今晚被直接枪毙的伪需求（Working Backwards / Bezos / Cuban）
-- **被 `S2` 枪毙的 5 类伪需求（禁止进入 `S4` 造码）**：
-  1. **枪毙 `KILL_STANDALONE_LLMSTXT_TOOL`**：单卖独立 `llms.txt` 生成器没有护城河（Coding Agent 原生一句生成，且无痛感），只保留作为 **欧盟 `BFSG § 14` + 真实 DOM 无障碍预检包** 的附带交付物。
-  2. **枪毙 `KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD`**：在 SiteReady `externalScansOk = 1 < 50`、白嫖计 v2 发信 `0/30` 样本未满前，禁止任何首页/定价页/回执卡 UI 改版。
-  3. **枪毙 `KILL_NEW_NICHES_OR_DEAD_SUBSITES`**：`probes-rising.json` 中的 `mattress fiberglass (+118200%)`、`counterfeit makeup`、`leg compression boots` 与 `probes-de-rising.json` 的 `matratze mit fiberglas` 均无验钞信号且违反 30 天零扩张铁律，一律“只看不动”。
-  4. **枪毙 `KILL_VANITY_MCP_HANDSHAKE_AND_ZERO_PROMO_SIGNAL`**：严禁把 `851` 次 MCP 注册表空握手或 `1` 单 `\$0` 促销解锁当成转化；严禁为美区 `thedollscout` 开发任何新功能（仅限 `82.8% /dp/` 自然搜索凑满 3 单保号）。
-  5. **枪毙 `KILL_PRE_FIX_D1_PANIC_REFACTOR`**：`fleet-d1-budget.json`（`2026-12-09T22:58:28Z`）早于 `ea59ee5`（`23:07:35Z`），未见跨日后新快照前，严禁重复折腾已缓存的 D1 接口。
+### `S2` 验钞生死门与今晚被枪毙的 6 项伪需求（Bezos / Cuban）
+- **在 `S2` 直接枪毙，严禁流入 `S4` 造码**：
+  1. **枪毙 `KILL_STANDALONE_LLMSTXT_TOOL`**：孤立 `llms.txt` 生成器零壁垒，只附着于 `BFSG § 14` + 实抓 DOM 预检交付。
+  2. **枪毙 `KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD`**：剥离 CI 污染后真实外部扫描仅 `~1 < 50`、v2 发信 `15/30` 且处于 `CODE_FREEZE_DISTRIBUTION_ONLY`，禁改任何文案/定价/首页。
+  3. **枪毙 `KILL_NEW_NICHES_OR_DEAD_SUBSITES`**：`mattress fiberglass`、`counterfeit makeup`、`leg compression boots` 与 `matratze mit fiberglas` 均 `$0` 验钞且违背 30 天零扩张铁律。
+  4. **枪毙 `KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION`**：彻底剥离 **`90.50%（1,086/1,200）`** MCP 空握手泡沫（真实审计仍卡在 **`15` 次 = `1.25%`**，零增长）、`1` 单 `\$0` 促销单、以及 **`8/16/8` `siteready-ai` CI `test:e2e` Mock 污染**；`thedollscout` 严禁新建任何功能。
+  5. **枪毙 `KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN`**：冻结 `siteready-ai` 过去 24h 新增的 Round-2..5 EU Battery DPP 与 Autonomous COO 一切后续 UI/前端迭代，直到实付 `verifiedNetUsd > \$0.00`。
+  6. **枪毙 `KILL_REDUNDANT_TDS_D1_CHURN`**：`12-11T00:55Z` 快照已证 `thedollscout` 缓存生效（`163,977 <= 220k`、今日节奏 `35.2%`），严禁反复折腾 `thedollscout` 缓存，焦点转盯 `baipiaoji-hits`（`63.8%`）与共用 `ecoback-events`。
 
 ### `S3` 既有水道截流与零阻尼入口（Thiel / Musk / Huang）
-- 所有外发触达强制使用免手输 **`?url=https%3A%2F%2F{{founder_domain}}`** 深链（2 步直达缺口预览 → 含税一口价结账），消除 `scans = 1` 的手输损耗。
-- **修正既有水道 URL 死链隐患**：清理了此前剧本中不存在的 `https://thedollscout.com/guides/` 路径，改用实盘验收过 `/dp/` 的 5 个真实页面（`/`、`/shop.html`、`/brands/labubu.html`、`/brands/sonny-angel.html`、`/fake-check.html`）；德站同步纳入 **`https://getecoback.com/guide/schimmel-am-fenster.html`**（对应 **3 天后即 `2026-12-13` 到期的赌注 `eco-schimmel-fenster-1213`**）。
+- 外发继续强制使用 `?url={{founder_domain}}` 免手输 2 步直达深链；
+- **修正 `thedollscout` IndexNow 规范 URL**：对齐 [`sites/thedollscout/sitemap.xml`](file:///home/antigravity/f-tiger/agi-site/sites/thedollscout/sitemap.xml) 的无 `.html` 规范路径（`/`、`/shop`、`/brands/labubu`、`/brands/sonny-angel`、`/fake-check`），并把 `siteready` `/eu-battery` 保留在规范索引列表。
 
 ### `S4` 最小成品履约门禁与明日 `07:00` CRO 唯一最高赔率单刀（Lütke）
-- `closing_surgery_exemption_request = null`（收银台零报错、双轨健康，无需申请破冰改码豁免）。
-- **明日 `07:00` CRO 唯一最高赔率单刀（`P1_ZERO_UI_DE_WINTER_ASIN_AND_HIGH_DP_INDEXNOW`）**：
-  1. **Step 0（防误判门禁）**：先核对 [`data/fleet-d1-budget.json`](file:///home/antigravity/f-tiger/agi-site/data/fleet-d1-budget.json) 的 `generated` 时间戳是否晚于 `2026-12-09T23:07:35Z`（`ea59ee5`）；若仍为旧快照或已回落 `<= 55%`，严禁重改 D1 缓存。
-  2. **Step 1（纯数据单刀，零 UI 改动）**：运行 `python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply` 尝试突破上述 8 款冬季除湿/温控 SKU 的 Gate 2（遇 Amazon `503` 绝不硬写伪 ASIN，维持诚实 `/s?k=` 兜底，严守 `storage_veto.txt`）；**并将德站（含 `/guide/schimmel-am-fenster.html`）、美站真实高 `/dp/` 页与 SiteReady `/benchmarks`、`/pricing` 批量推送 IndexNow**；核验 `pilot_990_v2_fasttrack` 跨日自动发信与 `eco-schimmel-fenster-1213`（`2026-12-13` 到期）前置监测。
+- `closing_surgery_exemption_request = null`（收银台零硬报错）；严禁动任何前端 UI。
+- **明日 `07:00` CRO 唯一合规单刀（`P1_ZERO_UI_DE_WINTER_ASIN_INDEXNOW_AND_BETS_PRECHECK`）**：
+  1. **零 UI 冬季 SKU 与水道**：运行 `python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply` 复核 8 款缺 ASIN 德站冬季型号（遇 `503` 维持 `/s?k=`，严守 `storage_veto.txt`）；仅对数据/lastmod 有实质变更的 DE/US（无 `.html`）/SiteReady URL 推 IndexNow。
+  2. **到期赌注前置核查与防越界**：**`eco-schimmel-fenster-1213`** 距到期仅 **`2` 天（`2026-12-13`）**（当前 [`data/autopilot/measure/getecoback.json`](file:///home/antigravity/f-tiger/agi-site/data/autopilot/measure/getecoback.json) 近 14 天前 25 活跃页未见该页，做好 12-13 如实结算准备）；**`after35-reveal-1214`** 距到期 **`3` 天（`2026-12-14`）**（仅限冻结子站到期如实结算，严禁顺手扩张）。
+  3. **队列与读预算盯防**：核查 `pilot_990_v2_fasttrack`（`15/30` 向 `30` 封零转化熔断线推进）、排查 `baipiaoji-hits` 昨日 `1,785,710`（`63.8%`）D1 读量来源，并在获 `22:00` 蓝军授权后仅修 `../siteready-ai/tests/e2e/global-setup.ts` 测试遥测屏蔽（零 UI 改动）。
 
-### `S5` 复购阶梯与 Bloomberg 一手实测武器（Benioff / Bloomberg / 7 Powers）
-- 价格阶梯维持 `\$9.90`（单站 48h 含税钩子）→ `\$29`（5 域 Indie Pro）→ `\$99`（25 域 Agency，单域 `\$3.96`），配合白嫖计 `\$0` 反向徽章推高 DR。
-- **今日（`2026-12-10T04:15:44Z`）最新自动实测红黑榜**（来自 `../siteready-ai/apps/web/src/data/benchmark-snapshot.json`）：`12` 个旗舰标准与前端框架官网中仍有 **`8/12（66.7%）` 未通过自动化 WCAG 2.2 AA DOM 基础检测**（`nodejs.org` 7 错、`react.dev` 6 错、`vite.dev` 4 错、`example.com` 2 错、`iana.org` 2 错、`w3.org` / `developer.mozilla.org` / `hono.dev` 各 1 错），`6/12（50%）` 仍缺原生 `/llms.txt`。
+### `S5` 复购阶梯与今日 Bloomberg 一手实测弹药（Benioff / Bloomberg / 7 Powers）
+- 维持 `\$9.90`（48h 含税钩子）→ `\$29`（5 域 Pro）→ `\$99`（25 域 Agency，单域 `\$3.96`）与白嫖计 `\$0` SSRF 反向徽章 DR 复利（EU Battery DPP `\$79–\$1,499` 代码冻结待首单）。
+- **今日（`2026-12-11T06:39:17Z`）最新自动实测红黑榜**（来自 [`benchmark-snapshot.json`](file:///home/antigravity/f-tiger/siteready-ai/apps/web/src/data/benchmark-snapshot.json)）：`www.w3.org` 今日修复至 `0` 错，但 `12` 个旗舰标准与框架官网仍有 **`7/12（58.3%）` 未通过基础自动化 WCAG 2.2 AA DOM 检测**（共 `23` 错 `9` 警：`nodejs.org` 7 错、`react.dev` 6 错、`vite.dev` 4 错、`example.com` 2 错、`www.iana.org` 2 错、`developer.mozilla.org` 1 错、`hono.dev` 1 错且含已废弃 `## Optional`），**`6/12（50%）` 仍缺原生 `/llms.txt`**。必须附带 `~35%` 自动化覆盖率与非法律建议声明。
 
 ### `S6` 单位经济与冷血资本重配（Munger / Buffett）
-- `DOUBLE_DOWN`：**`getecoback`**（唯一已验证商家实销 `€30.83`，28d 外部访问 `257`，冬季除湿峰值 + `€20–€55+` 换电 CPA）
-- `HOLD_FOR_SAMPLE`：**`siteready-ai + baipiaoji`**（UI 锁死，仅推无代码 `?url=` 触达与实测红黑榜引流至 `N >= 50`）
-- `MAINTENANCE_ONLY`：**`thedollscout`**（1800s 缓存已部署，零新功能，靠既有 `82.8% /dp/` 凑满 3 单保号）、**`agiscorecard`**（控 D1 配额 `<=50%`，向 `siteready` 导流）
+- `DOUBLE_DOWN`：**`getecoback`**（`244` 外部访问、唯一已验证商销 `€30.83`、冬季峰值 + `EnWG § 20a` 高佣，同时紧盯共用的 `ecoback-events` D1 读预算）
+- `HOLD_FOR_SAMPLE`：**`siteready-ai + baipiaoji`**（`504` 外部访问、UI 锁死，紧盯 `baipiaoji-hits` `63.8%` D1 读量与 `pilot_990_v2_fasttrack` 30 封熔断）
+- `MAINTENANCE_ONLY`：**`thedollscout`**（`163,977` 读量已达标、零新功能、靠规范无 `.html` URL 冲 3 单保号）、**`agiscorecard`**（`417k` 读量、守住 D1 `<=50%` 向 `siteready` 导流）
 
 ---
 
 ## 三、 给人类 CEO 的 3 张 `<= 10` 分钟确定性拿钱行动卡（`CRITICAL_HUMAN_CASH_BLOCKER`）
 
-1. **【卡 1 · 5 分钟 · 立即提现 `€30.83`】Amazon.de PartnerNet 收款解除**
-   - 登录 **Amazon.de PartnerNet**（追踪码 `getecoback-21`），完成 SEPA/Payoneer 收款账户与税务核对清单（`Complete your onboarding checklist`），直接释放已发货 `20` 件商品的 `€30.83` 净佣金。
-2. **【卡 2 · 5 分钟 · 解除税务冻结与保号防线】Amazon.com Associates W-8BEN**
-   - 登录 **Amazon.com Associates**（追踪码 `ecoback0d-20`），在线提交非美税务表 `W-8BEN`（消除 `Steuerdaten unvollständig`），并记录 `180` 天内凑满 `3` 个合格订单解锁 PA-API 的精确截止日（当前 `0/3`）。
-3. **【卡 3 · 5 分钟 · 一键开闸每单 `€20–€55+` 德国换电高佣水龙头】Verivox 联盟直链**
-   - 打开 [**Verivox 官方合作计划页**](https://www.verivox.de/partnerprogramm/)（页面明示 **2 分钟免费注册、个人或企业网站主均可加入、支持 Textlinks/Click-outs、无最低门槛满 `€1` 即月结**；第三方联盟平台 [100partnerprogramme.de](https://www.100partnerprogramme.de/p/verivox-de-4739/) 显示电/气/热泵电价 CPS 最高可达 `€55.00`）。
-   - 审核通过后，把 Strom Click-out 推广链接直接粘贴进 [`sites/getecoback/data/energy-partner.json`](file:///home/antigravity/f-tiger/agi-site/sites/getecoback/data/energy-partner.json) 的 `"partnerUrl"` 字段（零前端改动即刻生效）。
-- *顺手加分项（若人类 CEO 在德国住宅网络下顺便核对）*：用本地浏览器打开 Amazon.de 核对上方 8 个候选 ASIN（首推 **`Bosch Dry 4000` [`B0HNBRS2LM`]**）是否为现货自营/高评分直链，可立即消除德站 `82.6%` 搜索兜底流失。
+1. **【卡 1 · 5 分钟 · 立即解锁 `€30.83` 提现】Amazon.de PartnerNet 收款清单**
+   - 登录 **Amazon.de PartnerNet**（追踪码 `getecoback-21`），完成 SEPA 收款与税务核对清单（`Complete your onboarding checklist`），直接释放已发货 `20` 件商品的 **`€30.83`** 净佣金。
+2. **【卡 2 · 5 分钟 · 解除美区税务冻结与保号防线】Amazon.com Associates W-8BEN**
+   - 登录 **Amazon.com Associates**（追踪码 `ecoback0d-20`），在线提交非美税务表 `W-8BEN`（消除 `Steuerdaten unvollständig`），核对 `180` 天内凑满 `3` 个合格订单解锁 PA-API 的剩余天数（当前 `0/3`）。
+3. **【卡 3 · 5 分钟 · 开闸德国每单 `€20–€55+` 换电佣金】Verivox 联盟直链**
+   - 今日（`12-11`）德国基础供电 `42.83 ct/kWh` vs 新户低至 `27 ct/kWh` 价差巨大。注册 [**Verivox 合作计划**](https://www.verivox.de/partnerprogramm/)（2 分钟免费注册、个人/企业均可、满 `€1` 月结，[100partnerprogramme](https://www.100partnerprogramme.de/p/verivox-de-4739/) 披露电/气 CPS 最高 `€55`），把 Strom Click-out 推广 URL 填入 [`sites/getecoback/data/energy-partner.json`](file:///home/antigravity/f-tiger/agi-site/sites/getecoback/data/energy-partner.json) 的 `"partnerUrl"` 字段（零前端改动立即激活）。
+- *顺手加分项（德国本地住宅浏览器 5 分钟）*：因云端 IP 遭 Amazon.de `503` 拦截，在德国住宅网络打开 Amazon.de 核验 `Bosch Dry 4000`、`Stadler Form Lukas`、`MeacoDry Arete One 20L`、`TP-Link Kasa KE100`、`Trotec TTK 127/52/66 E`、`ThermoPro TP50`（候选 `B01H1R0K68`）真实自营 ASIN，即可一举消除德站 `81.8%` 搜索兜底流失。
 
 ---
 
@@ -83,7 +90,7 @@
 - **Body**：
   > Hi {{tool_name}} team,
   >
-  > 1) **Value delivered first**: Your free-tier entry is queued on BaiPiaoJi, and our lightweight stateless preflight spotted **{{issue_count}}** machine-testable DOM/metadata gap(s) on `https://{{founder_domain}}` (ahead of the expected 2026-12-16 EU OJ citation of EN 301 549 v4.1.1 / German BFSG § 14).
+  > 1) **Value delivered first**: Your free-tier entry is queued on BaiPiaoJi, and our lightweight stateless preflight spotted **{{issue_count}}** machine-testable DOM/metadata gap(s) on `https://{{founder_domain}}` (supporting German BFSG § 14 compliance and EN 301 549 v4.1.1 / WCAG 2.2 AA readiness; V3.2.1 stays formal EU OJ baseline until V4.1.1 citation).
   >
   > 2) **Zero-typing live preview (prefilled for your domain)**:
   > `https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack`
@@ -93,10 +100,10 @@
   > - **\$9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card** (100% full refund if free tier fails verification): `https://baipiaoji.com/advertise?source=email_s30&fasttrack=1&domain={{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#adForm`
 
 ### B. Bloomberg 式实测数据社区帖草稿（HN / Reddit `r/webdev` & `r/de_EDV` / IndieHackers）
-- **Title**：`6 days before expected EU OJ citation of EN 301 549 v4.1.1 (Dec 16): 66.7% (8/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks`
+- **Title**：`58.3% (7/12) of flagship web standards & framework homepages fail basic automated WCAG 2.2 AA DOM checks ahead of anticipated EN 301 549 v4.1.1 EU OJ citation`
 - **Body**：
-  > Ahead of the European Accessibility Act's shift toward EN 301 549 v4.1.1 (WCAG 2.2 AA alignment; V3.2.1 remains the formal Official Journal baseline until citation, expected around Dec 16, 2026 per EU/NDA notices) and ongoing German BFSG § 14 *Barrierefreiheitserklärung* scrutiny, we re-ran a stateless live DOM + `/llms.txt` benchmark on `2026-12-10T04:15Z` across 12 flagship web standards & framework homepages (`w3.org`, `developer.mozilla.org`, `nodejs.org`, `react.dev`, `vite.dev`, `astro.build`, `svelte.dev`, `hono.dev`, `python.org`, `iana.org`, `example.com`, `siteready.agiscorecard.com`):
-  > - **8 of 12 (`66.7%`) failed machine-testable WCAG 2.2 AA DOM checks** (`nodejs.org`: 7 errors, `react.dev`: 6 errors, `vite.dev`: 4 errors, `iana.org`: 2, `example.com`: 2; even `w3.org`, `developer.mozilla.org`, and `hono.dev` each flagged 1 automated DOM error).
-  > - **6 of 12 (`50%`) still lack a native `/llms.txt`**, and 1 (`hono.dev`) still uses the deprecated `## Optional` heading under the Nov 2026 v2.1 spec.
-  > - Full live reproducible benchmark table (no login, no tracking): `https://siteready.agiscorecard.com/benchmarks`
+  > Ahead of the anticipated EU Official Journal citation of EN 301 549 v4.1.1 (industry window around Dec 16, 2026; V3.2.1 remains the formal baseline until cited, while German BFSG § 14 is already enforceable), we ran our daily stateless DOM + `/llms.txt` benchmark on `2026-12-11T06:39Z` across 12 flagship web standards & framework homepages (`w3.org`, `developer.mozilla.org`, `nodejs.org`, `react.dev`, `vite.dev`, `astro.build`, `svelte.dev`, `hono.dev`, `python.org`, `iana.org`, `example.com`, `siteready.agiscorecard.com`):
+  > - **7 of 12 (`58.3%`) failed machine-testable WCAG 2.2 AA DOM checks** (23 total errors, 9 warnings: `nodejs.org`: 7 errors, `react.dev`: 6, `vite.dev`: 4, `iana.org`: 2, `example.com`: 2, `developer.mozilla.org`: 1, `hono.dev`: 1; `w3.org` improved to 0 errors today).
+  > - **6 of 12 (`50%`) still lack a native `/llms.txt`**, and 1 (`hono.dev`) still emits the deprecated `## Optional` heading under the Nov 2026 v2.1 spec.
+  > - Full live reproducible benchmark table (zero DB, zero login): `https://siteready.agiscorecard.com/benchmarks`
   > - *Scope & Legal Disclaimer*: Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual keyboard and assistive-technology testing is required for full conformance.
