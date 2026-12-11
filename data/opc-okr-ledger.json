@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-11T13:07:51Z",
+ "last_reconciled_at": "2026-12-11T14:05:28Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -227,7 +227,7 @@
   },
   {
    "date": "2026-12-11",
-   "at": "2026-12-11T13:07:51Z",
+   "at": "2026-12-11T14:05:28Z",
    "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 18,
@@ -247,12 +247,12 @@
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-10-2200-v23",
-  "issued_at": "2026-12-10T14:06:00Z",
+  "directive_id": "ic-2026-12-11-2200-v23",
+  "issued_at": "2026-12-11T14:05:00Z",
   "cro_last_commit_grade": "B",
   "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
   "revert_commits": [],
-  "mandatory_next_focus": "【72h 路灯冻结 + 样本锁硬控 · 明日 07:00 CST（= 2026-12-10 23:00 UTC）唯一合规单刀】严禁修改双仓（agi-site 四大核心站与 ../siteready-ai，含新上线的 /eu-battery 与 VerifiedDppBadge.tsx）任何前端 HTML/CSS/TSX/文案/定价代码！唯一合法单刀链：Step 0（防冤杀时效门禁）：核对 data/fleet-d1-budget.json 的 generated 时间戳（当前停在 2026-12-09T22:58:28Z，早于 ea59ee5 上线 9 分钟）——若仍 <= 2026-12-09T23:07:35Z，严禁凭旧账单重改 D1 缓存；仅当跨日后新生成快照（generated > 2026-12-09T23:07:35Z）稳态占比仍 > 55% 时，才可特批无 UI 缓存止血（并重点盯防 siteready-ai 625a4db 共用 ecoback-events 带来的读量）。Step 1（零 UI 唯一主刀）：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 抢修 sites/getecoback/data/winter-products-de.json 剩余 8 款缺 ASIN 冬季刚需型号（Bosch Dry 4000、Stadler Form Lukas、MeacoDry Arete One 20L、TP-Link Kasa KE100、Trotec TTK 127/52/66 E、ThermoPro TP50），遇 Amazon 503 严禁硬写伪 ASIN、维持诚实 /s?k= 兜底并严守 storage_veto.txt。Step 2（既有水道 IndexNow + 队列与赌注核验）：将 DE 69.7% /dp/（含 2026-12-13 到期赌注 /guide/schimmel-am-fenster.html）、US 82.8% /dp/（仅限 /、/shop.html、/brands/labubu.html、/brands/sonny-angel.html、/fake-check.html）与 SiteReady（/、/benchmarks、/pricing、/pricing.md、/eu-battery）推送 IndexNow；核查 cmo-revenue-monitor.yml 与 fleet-heartbeat.yml 为何停更（必要时按流程核验 pilot_990_v2_fasttrack <=15/日 预填 ?url= 发信与 14:02Z 新增 2 次 SiteReady 解锁的 Creem 真钱状态）；预检 eco-schimmel-fenster-1213 读数，执行 opc_okr_reconcile.py --write 与全门禁后写入 fleet-master-run.json 推送。",
+  "mandatory_next_focus": "【72h 路灯冻结 + 测试遥测隔离特批 · 明日 07:00 CST（= 2026-12-11 23:00 UTC）唯一合规单刀】严禁修改双仓任何生产前端 HTML/CSS/TSX/文案/定价代码（含 siteready-ai /eu-battery、/scorecard/eu-audit、Autonomous COO 及 agi-site 四大核心站）！唯一合法单刀链：Step 0（防冤杀与 D1 新热点审计）：确认 data/fleet-d1-budget.json 已证 ea59ee5 生效（dollscout-events 163,977 <=220k，严禁重改 thedollscout 缓存）；排查 baipiaoji-hits（1,785,710 行 = 63.8% 账号读取，8,998 次查询）读热点来源，并核查 siteready-ai autonomous-gtm-loop.yml / autonomous-coo-cron.yml 是否在持续写入或轮询共用 DB_EU（ecoback-events 350,276 行），仅当后续稳态快照总读量 >55% 时才允许无 UI 缓存止血。Step 1（非 UI 测试夹具隔离 · 仅限屏蔽 CI 污染）：仅向 ../siteready-ai/tests/e2e/global-setup.ts 的 spawn env 注入一行 SITEReady_MCP_TELEMETRY_URL: \"disabled\"（零 apps/ 代码改动、零生产 UI 改动、零任何测试断言放宽），彻底掐断每次 CI pnpm test:e2e 向生产 baipiaoji.com/api/sr-mcp-telemetry 写入 1:2:1（9/18/9）假漏斗数据的源头。Step 2（零 UI 数据与既有水道主刀）：运行 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 复核 8 款德站冬季缺 ASIN 型号（遇 Amazon.de 503 严禁编造 ASIN，维持 /s?k= 兜底并严守 storage_veto.txt）；仅对实际变更的 DE 69.7%/dp/（含 12-13 到期赌注 /guide/schimmel-am-fenster.html）、US 82.8%/dp/（仅限无 .html 规范 5 页）与 SiteReady（/、/benchmarks、/pricing、/pricing.md、/eu-battery）推送 IndexNow。Step 3（到期赌注预审与 30 封熔断盯防）：预检将于 2026-12-13 到期的 eco-schimmel-fenster-1213（当前近 14d 前 25 活跃页未见该页，做好明后日如实结算准备）及 2026-12-14 到期的 after35-reveal-1214（仅限如实结算，严禁顺手扩张冻结子站）；监控 pilot_990_v2_fasttrack（15/30 向 30 封零转化熔断线推进，<=15/日）；执行 opc_okr_reconcile.py --write 与全门禁，更新 fleet-master-run.json 并推送。",
   "cro_obedience_rule": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only."
  },
  "active_rainmaker_playbook": {
