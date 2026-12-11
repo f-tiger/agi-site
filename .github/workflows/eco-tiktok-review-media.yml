@@ -1,0 +1,73 @@
+name: Prepare EcoBack TikTok App Review Demo Media
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eco-tiktok-review-media
+  cancel-in-progress: false
+
+jobs:
+  record-and-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright Chromium, FFmpeg & Python deps
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          python -m pip install --upgrade pip
+          pip install requests pillow playwright==1.58.0
+          python -m playwright install --with-deps chromium --only-shell
+
+      - name: Record 1080p TikTok App Review UX Demo Video
+        env:
+          PYTHONPATH: .
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          python ecoback_shorts/generate_tiktok_review_demo.py \
+            --out /tmp/tiktok_app_review/tiktok_app_review_demo.mp4 \
+            --contact-sheet /tmp/tiktok_app_review/tiktok_review_demo_contact_sheet.jpg
+
+      - name: Publish 1-click downloadable MP4 to GitHub Pre-Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="ecoback-tiktok-review-demo-20261211"
+          MP4="/tmp/tiktok_app_review/tiktok_app_review_demo.mp4"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$MP4" --clobber
+          else
+            gh release create "$TAG" "$MP4" \
+              --prerelease \
+              --title "EcoBack TikTok App Review UX Demo (1080p MP4)" \
+              --notes "1080p end-to-end Login Kit + Content Posting API (Direct Post) UX compliance walkthrough for TikTok for Developers App Review."
+          fi
+
+      - name: Upload QA Contact Sheet & MP4 Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecoback-tiktok-app-review-demo-${{ github.run_id }}
+          path: |
+            /tmp/tiktok_app_review/tiktok_app_review_demo.mp4
+            /tmp/tiktok_app_review/tiktok_review_demo_contact_sheet.jpg
+          retention-days: 30

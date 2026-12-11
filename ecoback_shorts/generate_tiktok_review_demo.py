@@ -108,11 +108,46 @@ def _prepare_watermark_free_preview_clip(source_mp4: Path | None, out_mp4: Path)
         )
         return
 
+    # Render clean watermark-free German household energy visual frame + smooth zoompan motion
+    from PIL import Image, ImageDraw, ImageFont
+
+    poster = out_mp4.parent / "energy_poster.png"
+    im = Image.new("RGB", (600, 1066), (22, 34, 46))
+    d = ImageDraw.Draw(im)
+    for y in range(1066):
+        r = int(24 + (y / 1066) * 28)
+        g = int(46 + (y / 1066) * 38)
+        b = int(58 + (y / 1066) * 32)
+        d.line([(0, y), (600, y)], fill=(r, g, b))
+
+    try:
+        fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+        fm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+        fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 19)
+    except Exception:
+        fb = fm = fs = ImageFont.load_default()
+
+    d.rounded_rectangle((42, 160, 558, 450), radius=24, fill=(255, 255, 255), outline=(20, 184, 166), width=4)
+    d.text((68, 192), "PRAXIS-CHECK · HEIZUNG", font=fm, fill=(15, 118, 110))
+    d.text((68, 236), "60 W/m² bis 100 W/m²", font=fb, fill=(15, 23, 42))
+    d.text((68, 294), "Altbau vs. Neubau Wärmebedarf", font=fs, fill=(71, 85, 105))
+    d.rounded_rectangle((68, 344, 532, 418), radius=14, fill=(240, 253, 250))
+    d.text((88, 368), "600 W Panel ≈ 0,18 € / Stunde", font=fm, fill=(15, 118, 110))
+
+    d.rounded_rectangle((42, 490, 558, 790), radius=24, fill=(15, 23, 42), outline=(56, 189, 248), width=3)
+    d.text((68, 524), "Wann lohnt Infrarotheizung?", font=fm, fill=(56, 189, 248))
+    d.text((68, 574), "✓ Bad & Homeoffice (1–2 Std.)", font=fs, fill=(241, 245, 249))
+    d.text((68, 618), "✓ Punktuelle Zusatzwärme", font=fs, fill=(241, 245, 249))
+    d.text((68, 662), "! Dauerbetrieb > 5 Std. teuer", font=fs, fill=(253, 224, 71))
+    d.text((68, 718), "30-Sekunden Strom-Vergleich", font=fm, fill=(45, 212, 191))
+    im.save(poster)
+
     subprocess.run(
         [
             "ffmpeg", "-v", "error", "-y",
-            "-f", "lavfi", "-i", "testsrc2=size=540x960:rate=30:duration=12",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-loop", "1", "-t", "12", "-i", str(poster),
+            "-vf", "zoompan=z='min(zoom+0.0005,1.08)':d=360:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=540x960:fps=30",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
             str(out_mp4),
         ],
         check=True,
