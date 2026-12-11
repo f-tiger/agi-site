@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-10",
+ "fetched": "2026-12-11",
  "geo": "US",
  "seeds": {
   "deepseek": {
@@ -175,72 +175,96 @@
    "fetched": "2026-12-10"
   },
   "gemini": {
-   "auto": [
-    "gemini",
-    "gemini ai",
-    "gemini neon",
-    "gemini google",
-    "gemini 4 neon",
-    "gemini 4",
-    "gemini notebook",
-    "gemini cli",
-    "gemini spark",
-    "gemini api"
-   ],
    "rising": [
     {
-     "q": "gemini 4",
-     "v": "new"
+     "q": "gemini argon 4",
+     "v": 29850
     },
     {
-     "q": "gemini cli",
-     "v": "new"
+     "q": "gemini argon",
+     "v": 16000
     },
     {
-     "q": "gemini spark",
-     "v": "new"
+     "q": "gemini 4 neon",
+     "v": 6550
     },
     {
-     "q": "gemini api",
-     "v": "new"
+     "q": "gemini 4 hydrogen",
+     "v": 3150
+    },
+    {
+     "q": "google gemini interface changes november",
+     "v": 1900
+    },
+    {
+     "q": "gemini neon",
+     "v": 1550
+    },
+    {
+     "q": "gemini 4 carbon",
+     "v": 1150
+    },
+    {
+     "q": "gemini hydrogen",
+     "v": 400
+    },
+    {
+     "q": "gemini 学生 认证",
+     "v": 400
+    },
+    {
+     "q": "gemini 订阅",
+     "v": 250
     }
    ],
-   "source": "autocomplete-diff",
-   "fetched": "2026-11-30"
+   "source": "related-queries",
+   "fetched": "2026-12-11"
   },
   "perplexity": {
-   "auto": [
-    "perplexity",
-    "perplexity ai",
-    "perplexity careers",
-    "perplexity valuation",
-    "perplexity computer",
-    "perplexity ceo",
-    "perplexity jobs",
-    "perplexity pro",
-    "perplexity finance",
-    "perplexity ai careers"
-   ],
    "rising": [
     {
-     "q": "perplexity ceo",
-     "v": "new"
+     "q": "how to bake a cake",
+     "v": 102000
     },
     {
-     "q": "perplexity jobs",
-     "v": "new"
+     "q": "how to make sushi",
+     "v": 92700
     },
     {
-     "q": "perplexity finance",
-     "v": "new"
+     "q": "cheapest flights to tokyo",
+     "v": 87550
     },
     {
-     "q": "perplexity ai careers",
-     "v": "new"
+     "q": "best time to visit maldives",
+     "v": 16900
+    },
+    {
+     "q": "top tourist attractions in paris",
+     "v": 13200
+    },
+    {
+     "q": "best pizza near me",
+     "v": 13050
+    },
+    {
+     "q": "headway careers",
+     "v": 13000
+    },
+    {
+     "q": "datadog careers",
+     "v": 7950
+    },
+    {
+     "q": "posthog",
+     "v": 7600
+    },
+    {
+     "q": "vane open source perplexity alternative",
+     "v": 7150
     }
    ],
-   "source": "autocomplete-diff",
-   "fetched": "2026-11-30"
+   "source": "related-queries",
+   "fetched": "2026-12-11"
   },
   "cursor": {
    "auto": [
