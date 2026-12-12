@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-26-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 26 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-31 · Inhaltlich aktualisiert: 2026-12-06
 Die Herstellerangabe von 200 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 1,60 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,56 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

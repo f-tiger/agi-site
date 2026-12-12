@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-127-e-be
 Herstellerdaten → eigene Entscheidung
 
 # TTK 127 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-30 · Inhaltlich aktualisiert: 2026-12-01
 Die Herstellerangabe von 1060 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 8,48 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 2,97 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

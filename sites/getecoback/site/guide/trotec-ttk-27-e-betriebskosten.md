@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-27-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 27 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-25 · Inhaltlich aktualisiert: 2026-10-25
 Die Herstellerangabe von 330 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,64 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,92 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

@@ -122,7 +122,7 @@ def validate():
             raise ValueError('Secondary offer requires HTTPS')
 
 
-CTA = 'Preis & Verfügbarkeit auf Amazon.de prüfen *'
+CTA = 'Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *'
 
 
 def _slot_for(placement):
