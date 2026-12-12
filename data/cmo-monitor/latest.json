@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:48:03.722Z",
+  "generatedAt": "2026-12-12T21:59:47.488Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -20,19 +20,19 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 728,
+      "totalReal": 740,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 145,
+      "submitPostViews": 157,
       "statusLookupViews": 0,
-      "vendorCardViews": 145,
+      "vendorCardViews": 157,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 13,
+      "vendorWaitDismissals": 14,
       "adPageViews": 11,
       "postSubmitActionCtrPct": 0
     },
@@ -43,23 +43,23 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1509,
-      "handshakeAndListCalls": 1365,
-      "actualAuditToolCalls": 22,
-      "unsupportedMethodCalls": 122,
-      "ciProbeCallsExcluded": 2509,
+      "externalUnverifiedCalls": 1708,
+      "handshakeAndListCalls": 1548,
+      "actualAuditToolCalls": 28,
+      "unsupportedMethodCalls": 132,
+      "ciProbeCallsExcluded": 2842,
       "byTool": {
-        "initialize": 670,
-        "tools/list": 695,
-        "unsupported_method": 122,
-        "audit_site_readiness": 12,
-        "get_fix_pack_options": 8,
-        "preview_llms_txt": 2
+        "tools/list": 805,
+        "initialize": 743,
+        "unsupported_method": 132,
+        "get_fix_pack_options": 11,
+        "preview_llms_txt": 4,
+        "audit_site_readiness": 13
       },
       "byClientSignal": {
-        "unknown": 1433,
-        "user_agent:node_runtime": 41,
-        "user_agent:python_runtime": 33,
+        "unknown": 1626,
+        "user_agent:node_runtime": 43,
+        "user_agent:python_runtime": 37,
         "user_agent:browser_runtime": 2
       }
     },
@@ -100,17 +100,17 @@
     "attempted": 5,
     "sent": 5,
     "failed": 0,
-    "sentTodayUtc": 5,
-    "campaignSent": 25,
+    "sentTodayUtc": 10,
+    "campaignSent": 30,
     "emailS30Conversions": 0,
-    "alreadySentTotal": 100,
-    "remainingSTier": 173,
+    "alreadySentTotal": 105,
+    "remainingSTier": 172,
     "domainsDispatched": [
-      "temp-mail.app",
-      "layersplit.com",
-      "seeingwords.love",
-      "grokbotsmarket.com",
-      "playersorter.com"
+      "exporttok.com",
+      "tonestave.com",
+      "pdf-translation.com",
+      "markdownonline.app",
+      "opusvideogen.com"
     ]
   },
   "actionsExecuted": [
