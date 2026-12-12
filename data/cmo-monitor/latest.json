@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:08:11.802Z",
+  "generatedAt": "2026-12-12T05:48:03.722Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -16,24 +16,24 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-04",
+    "windowStart7d": "2026-12-05",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 720,
+      "totalReal": 728,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 152,
+      "submitPostViews": 145,
       "statusLookupViews": 0,
-      "vendorCardViews": 152,
+      "vendorCardViews": 145,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 15,
-      "adPageViews": 16,
+      "vendorWaitDismissals": 13,
+      "adPageViews": 11,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -43,23 +43,23 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1368,
-      "handshakeAndListCalls": 1241,
-      "actualAuditToolCalls": 20,
-      "unsupportedMethodCalls": 107,
-      "ciProbeCallsExcluded": 2384,
+      "externalUnverifiedCalls": 1509,
+      "handshakeAndListCalls": 1365,
+      "actualAuditToolCalls": 22,
+      "unsupportedMethodCalls": 122,
+      "ciProbeCallsExcluded": 2509,
       "byTool": {
-        "initialize": 602,
-        "tools/list": 639,
-        "unsupported_method": 107,
+        "initialize": 670,
+        "tools/list": 695,
+        "unsupported_method": 122,
+        "audit_site_readiness": 12,
         "get_fix_pack_options": 8,
-        "preview_llms_txt": 2,
-        "audit_site_readiness": 10
+        "preview_llms_txt": 2
       },
       "byClientSignal": {
-        "unknown": 1318,
-        "user_agent:python_runtime": 22,
-        "user_agent:node_runtime": 26,
+        "unknown": 1433,
+        "user_agent:node_runtime": 41,
+        "user_agent:python_runtime": 33,
         "user_agent:browser_runtime": 2
       }
     },
@@ -76,7 +76,7 @@
       "bpjDualRail990": true,
       "bpjWeb3WatchHealthy": true,
       "siteReadyPricingMd": true,
-      "siteReadyRemoteMcp": true,
+      "siteReadyRemoteMcp": false,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
@@ -84,7 +84,9 @@
     "actionsTaken": [
       "auto_healed_bpj_web3_watch_heartbeat"
     ],
-    "alerts": []
+    "alerts": [
+      "siteready_remote_mcp_unavailable"
+    ]
   },
   "indexNow": {
     "pushed": false,
@@ -98,22 +100,22 @@
     "attempted": 5,
     "sent": 5,
     "failed": 0,
-    "sentTodayUtc": 10,
-    "campaignSent": 20,
+    "sentTodayUtc": 5,
+    "campaignSent": 25,
     "emailS30Conversions": 0,
-    "alreadySentTotal": 95,
-    "remainingSTier": 176,
+    "alreadySentTotal": 100,
+    "remainingSTier": 173,
     "domainsDispatched": [
-      "killbg.com",
-      "stitchpes.com",
-      "caesarcipher.io",
-      "thejevai.com",
-      "hints4today.com"
+      "temp-mail.app",
+      "layersplit.com",
+      "seeingwords.love",
+      "grokbotsmarket.com",
+      "playersorter.com"
     ]
   },
   "actionsExecuted": [
     "auto_healed_bpj_web3_watch_heartbeat",
     "dispatched_s_tier_receipts_5"
   ],
-  "cmoDiagnosis": "CHECKOUT DROPOFF DETECTED (34 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing."
+  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> siteready_remote_mcp_unavailable"
 }

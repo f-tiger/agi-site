@@ -1,7 +1,7 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-- **Last 6h Check (UTC)**: `2026-12-11T23:08:11.802Z`
-- **CMO Diagnosis**: **CHECKOUT DROPOFF DETECTED (34 order/checkout draft(s) created, $0 paid): Inspect Creem/BSC checkout completion friction on /advertise and /pricing.**
+- **Last 6h Check (UTC)**: `2026-12-12T05:48:03.722Z`
+- **CMO Diagnosis**: **URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> siteready_remote_mcp_unavailable**
 - **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat, dispatched_s_tier_receipts_5`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
@@ -18,19 +18,19 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 720 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 152 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 728 | Organic Feishu/Tencent-doc founder inflow |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 145 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
 | Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
 | Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
 | Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
 | SiteReady Direct Web Scans (Total / Email S-30) | **17** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
-| SiteReady Remote MCP Total External Calls | **1368** (CI excluded: 2384) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1241 | Registry indexers, crawler handshakes & session startups |
-| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **20** | Real audit / llms.txt / Fix-Pack tool invocations |
-| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1318, `user_agent:node_runtime`: 26, `user_agent:python_runtime`: 22, `user_agent:browser_runtime`: 2 | Self-declared `client_info:*` & `user_agent:*` heuristics |
-| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **95** / V2 Sent: **20** / Remaining: **176** (Mode: `active_resend_edge`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
+| SiteReady Remote MCP Total External Calls | **1509** (CI excluded: 2509) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1365 | Registry indexers, crawler handshakes & session startups |
+| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **22** | Real audit / llms.txt / Fix-Pack tool invocations |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1433, `user_agent:node_runtime`: 41, `user_agent:python_runtime`: 33, `user_agent:browser_runtime`: 2 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **100** / V2 Sent: **25** / Remaining: **173** (Mode: `active_resend_edge`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
@@ -38,7 +38,7 @@
 | --- | --- |
 | `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **PASS** (Web3 watch: `healthy`) |
 | `siteready.agiscorecard.com/pricing.md` ($9.90 / $29 / $99) | **PASS** |
-| `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **PASS** |
+| `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **ALERT** |
 | `agentready.agiscorecard.com` 301 Consolidation (`?url=` passthrough) | **PASS** |
 | `getecoback.com` Amazon DE Affiliate (`getecoback-21`) | **PASS** |
 | `thedollscout.com` Amazon US Affiliate (`ecoback0d-20`) | **PASS** |
