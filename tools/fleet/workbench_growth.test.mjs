@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {audit,inventory,inspectPage} from './workbench_growth.mjs';
+import {audit,inventory,inspectPage,hreflangTag} from './workbench_growth.mjs';
 import {sites} from '../revenue-studio/catalog.mjs';
 import {languages,siteLanguages,route} from '../revenue-studio/i18n.mjs';
 import {collectorHomeLinks} from '../revenue-studio/collector-discovery.mjs';
 const rows=inventory();
-function html(r){return `<html lang="${languages[r.lang].tag}"><link rel="canonical" href="${r.url}">${siteLanguages[r.site].map(l=>`<link rel="alternate" hreflang="${languages[l].tag}" href="${sites[r.site].origin+route(r.site,l,r.id==='hub'?'':r.id)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${r.url}"><script type="application/ld+json">{"@type":"WebApplication"}</script><body data-product="${r.id==='hub'?'':r.id}"><section id="method"></section><section id="sharing"></section><button id="create-widget"></button></body></html>`;}
-async function fixture(url){let text;const row=rows.find(r=>r.url===url);if(row)text=html(row);else if(url===sites.tds.origin+'/'||url===sites.tds.origin+'/de/')text=collectorHomeLinks(url.endsWith('/de/')?'de':'en').map(h=>`<a href="${h}">Task</a>`).join('');else if(url.endsWith('/manifest.json'))text=JSON.stringify({site:Object.keys(sites).find(s=>url.startsWith(sites[s].origin)),wired:[]});else if(url.endsWith('.mjs')||url.includes('/locales/'))text='x'.repeat(150);else if(url.endsWith('/sitemap.xml'))text=rows.map(r=>'<loc>'+r.url+'</loc>').join('');else if(url.includes('?doctor='))text=JSON.stringify({ok:true,selling:true,mode:'live',rails:{wallet:true},web3:{watch_healthy:true},private_field:'NEVER_STORE_THIS'});else if(url.endsWith('.md'))text='Canonical: '+rows.find(r=>r.url.replace(/\.html$/,'')+'.md'===url).url;else if(url.endsWith('.txt'))text='<!doctype html>'+url;else throw Error('unexpected fixture');return {status:200,url,text,headers:{}};}
+function html(r){return `<html lang="${languages[r.lang].tag}"><link rel="canonical" href="${r.url}">${r.archived?'<meta name="robots" content="noindex, nofollow">':''}${siteLanguages[r.site].map(l=>`<link rel="alternate" hreflang="${hreflangTag(r.site,l)}" href="${sites[r.site].origin+route(r.site,l,r.id==='hub'?'':r.id)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${r.url}"><script type="application/ld+json">{"@type":"WebApplication"}</script><body data-product="${r.id==='hub'?'':r.id}"><section id="method"></section><section id="sharing"></section><button id="create-widget"></button></body></html>`;}
+async function fixture(url){let text;const row=rows.find(r=>r.url===url);if(row)text=html(row);else if(url===sites.tds.origin+'/'||url===sites.tds.origin+'/de/')text=collectorHomeLinks(url.endsWith('/de/')?'de':'en').map(h=>`<a href="${h}">Task</a>`).join('');else if(url.endsWith('/manifest.json'))text=JSON.stringify({site:Object.keys(sites).find(s=>url.startsWith(sites[s].origin)),wired:[]});else if(url.endsWith('.mjs')||url.includes('/locales/'))text='x'.repeat(150);else if(url.endsWith('/sitemap.xml'))text=rows.filter(r=>!r.archived).map(r=>'<loc>'+r.url+'</loc>').join('');else if(url.includes('?doctor='))text=JSON.stringify({ok:true,selling:true,mode:'live',rails:{wallet:true},web3:{watch_healthy:true},private_field:'NEVER_STORE_THIS'});else if(url.endsWith('.md'))text='Canonical: '+rows.find(r=>r.url.replace(/\.html$/,'')+'.md'===url).url;else if(url.endsWith('.txt'))text='<!doctype html>'+url;else throw Error('unexpected fixture');return {status:200,url,text,headers:{}};}
 test('all supported routes pass; no raw payment response or invented metrics',async()=>{const r=await audit({get:fixture});assert.equal(r.ok,true);assert.equal(r.counts.pages,rows.length);assert.equal(r.checkout.ready,true);assert.equal(r.outcomes.paid_buyers,null);assert.ok(!JSON.stringify(r).includes('NEVER_STORE_THIS'));assert.equal(r.marketing.draft_ready,null);});
 test('canonical, header noindex, malformed schema and redirects turn report red',async()=>{const row=rows[0];assert.ok(inspectPage(row,html(row),{'x-robots-tag':'noindex'}).includes('indexable'));assert.ok(inspectPage(row,html(row).replace(row.url,'https://example.com')).includes('canonical'));assert.ok(inspectPage(row,html(row).replace('{"@type":"WebApplication"}','not json')).includes('structured_data'));const r=await audit({get:async url=>({...await fixture(url),url:url===row.url?url+'/':url})});assert.equal(r.ok,false);assert.ok(r.pages[0].errors.includes('redirected_canonical'));});
 test('network failure is recorded and does not erase other domain results',async()=>{const r=await audit({get:async url=>{if(url.startsWith(sites.bpj.origin))throw Error('private diagnostic');return fixture(url);}});assert.equal(r.ok,false);assert.equal(r.counts.failed,rows.filter(r=>r.site==='bpj').length);assert.equal(r.checkout.ready,null);assert.ok(!JSON.stringify(r).includes('private diagnostic'));});
@@ -19,4 +19,27 @@ test('missing collector homepage task makes site red without hiding healthy tool
   assert.equal(r.ok,false);assert.equal(r.counts.passed,60);
   assert.ok(r.site_checks.find(s=>s.site==='tds').errors.includes('collector_entry:'+href));
  }
+});
+
+test('archived winter locales must be noindex and out of the sitemap; published pages need only published hreflang',async()=>{
+ const archived=rows.filter(r=>r.archived);
+ assert.ok(archived.length>0&&archived.every(r=>r.site==='eco'&&r.lang!=='de'),'eco en/it follow the winter policy file');
+ const page=archived[0];
+ assert.deepEqual(inspectPage(page,html(page)),[]);
+ assert.ok(inspectPage(page,html(page).replace(/<meta name="robots"[^>]*>/,'')).includes('archived_indexable'));
+ const de=rows.find(r=>r.site==='eco'&&r.lang==='de'&&r.id===page.id);
+ const stripped=html(de).replace(/<link rel="alternate" hreflang="(en|it)"[^>]*>/g,'');
+ assert.deepEqual(inspectPage(de,stripped),[]);
+ assert.ok(inspectPage(de,html(de).replace(/<link rel="alternate" hreflang="de"[^>]*>/,'')).includes('hreflang:de'));
+ const listed=await audit({get:async url=>url.endsWith('/sitemap.xml')?{...await fixture(url),text:rows.map(r=>'<loc>'+r.url+'</loc>').join('')}:fixture(url)});
+ assert.equal(listed.ok,false);assert.ok(listed.pages.find(r=>r.url===page.url).errors.includes('archived_in_sitemap'));
+ const strict=await audit({get:fixture,archived:{}});
+ assert.equal(strict.ok,false);assert.ok(strict.pages.find(r=>r.url===page.url).errors.includes('indexable'));
+});
+
+test('BPJ zh alternates follow the site-wide zh-CN convention',()=>{
+ const row=rows.find(r=>r.site==='bpj'&&r.lang==='en');
+ assert.ok(html(row).includes('hreflang="zh-CN"'));assert.deepEqual(inspectPage(row,html(row)),[]);
+ assert.ok(inspectPage(row,html(row).replace('hreflang="zh-CN"','hreflang="zh-Hans"')).includes('hreflang:zh'));
+ const agi=rows.find(r=>r.site==='agi'&&r.lang==='en');assert.ok(html(agi).includes('hreflang="zh-Hans"'));
 });

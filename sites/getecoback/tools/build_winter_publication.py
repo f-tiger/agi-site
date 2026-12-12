@@ -16,7 +16,7 @@ VIDEOS = {
     'luftentfeuchter-keller': ('qVAcWi2qRB8', 'Über 65 % Luftfeuchte im Keller: Was solltest du prüfen?'),
     'smarte-heizkoerperthermostate-lohnen-sich': ('92AZZn06oSQ', 'Passt der neue Thermostatkopf? Erst das Ventil prüfen!'),
 }
-FOREIGN = {'au','nl','en','it','fr','es','zh','uk'}
+FOREIGN = set(json.loads((ROOT/'winter-publication.json').read_text())['foreign'])
 ARCHIVED = re.compile(r'cbam|eudr|/agents/(?:trade|compliance)|poolrein|poolrobot|maehrob|mährob|rasenrobot|3d[-_ ]?(?:druck|print)|familienwerkstatt|fuer-betriebe',re.I)
 CTA = 'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *'
 AMOUNT = r'\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?\s*(?:€|&euro;)'
@@ -202,6 +202,15 @@ def build(site):
     sitemap=site/'sitemap.xml'
     xml=sitemap.read_text()
     sitemap.write_text(re.sub(r'<url>.*?</url>',lambda m:'' if archived(re.search(r'<loc>(.*?)</loc>',m[0])[1]) else m[0],xml,flags=re.S))
+    # The winter home is rebuilt from a template and drops the revenue-studio
+    # tools band; keep the manifest's discovery list matching what is published.
+    manifest=site/'workbench-assets'/'manifest.json'
+    if manifest.exists():
+        data=json.loads(manifest.read_text())
+        wired=[rel for rel in data.get('wired',[]) if (site/rel).exists() and 'workbench-discovery' in (site/rel).read_text()]
+        if wired!=data.get('wired'):
+            data['wired']=wired
+            manifest.write_text(json.dumps(data,indent=2))
 
 
 if __name__=='__main__':
