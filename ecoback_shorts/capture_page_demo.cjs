@@ -114,11 +114,38 @@ function parseArgs(argv) {
     const frameLog = [];
     let recording = false;
     let recorderDone = Promise.resolve();
+    // Scrolling is applied by the recorder loop itself (scroll -> 2x rAF -> screenshot), strictly
+    // sequentially. Concurrent scrolling while CDP captured a frame produced blank/half-blank
+    // frames (stale layer offsets / un-rasterized tiles) that the Gate-5 critic rejected.
+    let glide = null; // { from, to, t0, ms, done }
+    const easeInOut = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+    const settleFrame = (y) =>
+      page.evaluate(
+        (yy) =>
+          new Promise((r) => {
+            if (yy !== null) window.scrollTo({ top: yy, behavior: 'instant' });
+            requestAnimationFrame(() => requestAnimationFrame(() => r()));
+          }),
+        y
+      );
     const startFrameRecorder = () => {
       recording = true;
       const t0 = Date.now();
       recorderDone = (async () => {
         while (recording) {
+          let y = null;
+          if (glide) {
+            const k = Math.min(1, (Date.now() - glide.t0) / glide.ms);
+            y = glide.from + (glide.to - glide.from) * easeInOut(k);
+            if (k >= 1) {
+              const g = glide;
+              glide = null;
+              await settleFrame(y).catch(() => {});
+              g.done();
+              y = null;
+            }
+          }
+          await settleFrame(y).catch(() => {});
           const tShot = (Date.now() - t0) / 1000;
           const file = path.join(framesDir, `f${String(frameLog.length).padStart(5, '0')}.jpg`);
           try {
@@ -128,8 +155,27 @@ function parseArgs(argv) {
             await new Promise((r) => setTimeout(r, 30));
           }
         }
+        if (glide) glide.done();
         frameLog.push({ file: null, t: (Date.now() - t0) / 1000 });
       })();
+    };
+    const glideTo = async (targetY, ms = 560) => {
+      const { from, maxY } = await page.evaluate(() => ({
+        from: window.scrollY,
+        maxY: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+      }));
+      const to = Math.max(0, Math.min(maxY, targetY));
+      if (!recording) {
+        await page.evaluate((yy) => window.scrollTo({ top: yy, behavior: 'instant' }), to);
+        return;
+      }
+      await new Promise((resolve) => {
+        glide = { from, to, t0: Date.now(), ms, done: resolve };
+      });
+    };
+    const glideBy = async (dy, ms = 420) => {
+      const from = await page.evaluate(() => window.scrollY);
+      await glideTo(from + dy, ms);
     };
 
     await page.route('**/*', (route) => {
@@ -145,6 +191,7 @@ function parseArgs(argv) {
 
     await page.addStyleTag({
       content: `
+        html, body { scroll-behavior: auto !important; }
         ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
         .demo-cursor {
           position: fixed;
@@ -204,8 +251,13 @@ function parseArgs(argv) {
       for (const sel of selectors) {
         const loc = page.locator(sel).first();
         if ((await loc.count()) > 0 && (await loc.isVisible().catch(() => false))) {
-          await loc.evaluate((el, b) => el.scrollIntoView({ behavior: 'smooth', block: b }), block);
-          await page.waitForTimeout(650);
+          const target = await loc.evaluate((el, b) => {
+            const r = el.getBoundingClientRect();
+            const y = window.scrollY + r.top;
+            return b === 'center' ? y - (window.innerHeight - Math.min(r.height, window.innerHeight)) / 2 : y - 12;
+          }, block);
+          await glideTo(target, 600);
+          await page.waitForTimeout(80);
           return loc;
         }
       }
@@ -277,7 +329,7 @@ function parseArgs(argv) {
         interactedCalculator = true;
       }
     } else {
-      await page.evaluate(() => window.scrollBy({ top: 340, behavior: 'smooth' }));
+      await glideBy(340, 420);
       await page.waitForTimeout(420);
       await page.mouse.move(width * 0.58, height * 0.46, { steps: 10 });
     }
@@ -294,14 +346,14 @@ function parseArgs(argv) {
       await moveCursorToLocator(cardLoc);
       await page.waitForTimeout(450);
     } else {
-      await page.evaluate(() => window.scrollBy({ top: 360, behavior: 'smooth' }));
+      await glideBy(360, 420);
       await page.waitForTimeout(420);
       await page.mouse.move(width * 0.44, height * 0.54, { steps: 10 });
     }
     await waitUntilSec(t3);
 
     // Phase D (t3 -> dur + 0.5s): Highlight verified Amazon.de / Schnell-Check action cleanly
-    await page.evaluate(() => window.scrollBy({ top: 180, behavior: 'smooth' }));
+    await glideBy(180, 420);
     await page.mouse.move(width * 0.5, height * 0.5, { steps: 10 });
     await waitUntilSec(dur + 0.5);
 
@@ -309,14 +361,62 @@ function parseArgs(argv) {
     await recorderDone;
     await context.close();
 
-    const shots = frameLog.filter((f) => f.file);
-    if (shots.length < 8) throw new Error(`frame recorder captured only ${shots.length} frames`);
+    const allShots = frameLog.filter((f) => f.file);
+    // Pixel guard: a frame with a uniform band covering >= 35% of its height is a blank or
+    // half-blank raster flash (Gate-5 critic rejects these). Decode each JPEG in a canvas,
+    // measure the longest run of flat rows, drop offenders and let the previous good frame hold.
+    const BLANK_JPEG_MAX_BYTES = 12000;
+    const FLAT_BAND_MAX_FRACTION = 0.35;
+    const qaPage = await browser.newPage();
+    const flatFractions = [];
+    for (const f of allShots) {
+      let frac = 1;
+      try {
+        if (fs.statSync(f.file).size > BLANK_JPEG_MAX_BYTES) {
+          const dataUrl = 'data:image/jpeg;base64,' + fs.readFileSync(f.file).toString('base64');
+          frac = await qaPage.evaluate(async (src) => {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+            const w = 208, h = 254;
+            const cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            const ctx = cv.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const px = ctx.getImageData(0, 0, w, h).data;
+            let run = 0, best = 0;
+            for (let y = 0; y < h; y++) {
+              let s = 0, s2 = 0;
+              for (let x = 0; x < w; x++) {
+                const i = (y * w + x) * 4;
+                const l = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+                s += l; s2 += l * l;
+              }
+              const m = s / w;
+              const sd = Math.sqrt(Math.max(0, s2 / w - m * m));
+              run = sd < 1.5 ? run + 1 : 0;
+              if (run > best) best = run;
+            }
+            return best / h;
+          }, dataUrl);
+        }
+      } catch {
+        frac = 1;
+      }
+      flatFractions.push(frac);
+    }
+    await qaPage.close();
+    let shots = allShots.filter((_, i) => flatFractions[i] < FLAT_BAND_MAX_FRACTION);
+    if (shots.length < 8) shots = allShots; // never starve the encoder; Gate 5 still reviews the result
+    const droppedBlankFrames = allShots.length - shots.length;
+    if (shots.length < 8) throw new Error(`frame recorder captured only ${shots.length} usable frames`);
     const endT = frameLog[frameLog.length - 1].t;
     const concatLines = ['ffconcat version 1.0'];
     shots.forEach((f, i) => {
+      const start = i === 0 ? 0 : f.t;
       const next = i + 1 < shots.length ? shots[i + 1].t : endT;
       concatLines.push(`file '${f.file.replace(/'/g, "'\\''")}'`);
-      concatLines.push(`duration ${Math.max(0.01, next - f.t).toFixed(4)}`);
+      concatLines.push(`duration ${Math.max(0.01, next - start).toFixed(4)}`);
     });
     concatLines.push(`file '${shots[shots.length - 1].file.replace(/'/g, "'\\''")}'`);
     const concatPath = path.join(args.outDir, 'frames.ffconcat');
@@ -347,6 +447,7 @@ function parseArgs(argv) {
       foundSchnellCheck,
       captureFps,
       frameCount: shots.length,
+      droppedBlankFrames,
       fillsSlot: true,
     };
     fs.writeFileSync(path.join(args.outDir, 'ui_capture.json'), JSON.stringify(metaOut, null, 2));
