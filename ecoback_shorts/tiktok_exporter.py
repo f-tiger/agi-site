@@ -181,40 +181,53 @@ def build_short_cover_hook(meta: dict, topic_domain: str = "") -> str:
 
 def _compact_numeric_hook_for_caption(meta: dict, max_chars: int) -> str:
     """Extract a punchy 1-clause counter-intuitive numeric German hook fitting strictly within `max_chars`."""
+    hero_raw = str(meta.get("midpoint_badge_hero", "") or "").strip()
     candidates = [
         str(meta.get("tiktok_hook") or "").strip(),
-        f"{meta.get('midpoint_badge_hero', '').strip()} im Praxis-Check!".strip(),
+        f"{hero_raw} im Praxis-Check!".strip() if hero_raw else "",
+        f"{hero_raw}!" if hero_raw else "",
         str(meta.get("hook_headline") or "").strip(),
         str((meta.get("beats") or [""])[0]).strip(),
     ]
+    cleaned: list[str] = []
     for cand in candidates:
         clean = re.sub(r"#shorts\b|#\S+|https?://\S+|\bgetecoback\S*", "", cand, flags=re.I)
         clean = re.sub(r"\s+", " ", clean).strip(" -–—|:")
-        if not clean:
-            continue
+        if clean:
+            cleaned.append(clean)
+
+    # Pass 1: a complete candidate (or its first clause) that fits — no mid-sentence cuts.
+    for clean in cleaned:
         if len(clean) <= max_chars:
             if clean[-1] not in ".!?":
                 if len(clean) + 1 <= max_chars:
                     clean += "?"
             return clean
-        # Trim cleanly on clause or word boundary
         for sep in (" — ", " – ", ": ", ", "):
             if sep in clean:
                 head = clean.split(sep, 1)[0].strip()
                 if 10 <= len(head) <= max_chars - 1:
                     return head + ("?" if head[-1] not in ".!?" else "")
-        words = clean.split()
-        acc = ""
-        for w in words:
-            trial = f"{acc} {w}".strip()
-            if len(trial) <= max_chars - 1:
-                acc = trial
+
+    # Pass 2: word-boundary trim that never ends on a dangling function word.
+    dangling = {
+        "im", "in", "mit", "für", "der", "die", "das", "den", "dem", "des", "und", "oder", "am", "an",
+        "auf", "bei", "von", "vom", "zu", "zum", "zur", "ein", "eine", "einen", "statt", "vs.", "als", "pro", "je",
+    }
+    for clean in cleaned:
+        acc_words: list[str] = []
+        for w in clean.split():
+            if len(" ".join(acc_words + [w])) <= max_chars - 1:
+                acc_words.append(w)
             else:
                 break
+        while acc_words and acc_words[-1].lower().strip(".,;:-–—") in dangling:
+            acc_words.pop()
+        acc = " ".join(acc_words).rstrip(".,;:-–—")
         if len(acc) >= 10:
-            return acc.rstrip(".,;:-–—") + "?"
+            return acc + "?"
 
-    hero = re.sub(r"\s+", " ", str(meta.get("midpoint_badge_hero") or "Stromkosten real geprüft")).strip()
+    hero = re.sub(r"\s+", " ", hero_raw or "Stromkosten real geprüft").strip()
     return hero[: max(8, max_chars - 1)].rstrip() + "?"
 
 

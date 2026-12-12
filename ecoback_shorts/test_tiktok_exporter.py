@@ -220,6 +220,18 @@ class TestTikTokGermanyExporter(unittest.TestCase):
             self.assertEqual(TIKTOK_SAFE_MAX_X, 940)
             self.assertEqual(TIKTOK_SAFE_MAX_Y, 1640)
 
+    def test_caption_never_ends_on_dangling_preposition(self):
+        cap = build_tiktok_caption(
+            {
+                "midpoint_badge_hero": "Nur 0,09 € mit Hygrostat",
+                "hook_headline": "Lohnt sich ein Luftentfeuchter für 10 m²?",
+            },
+            topic_domain="laundry_dehumidifier",
+        )
+        self.assertLessEqual(len(cap), 150)
+        self.assertNotIn(" im?", cap)
+        self.assertIn("Nur 0,09 € mit Hygrostat!", cap)
+
 
 if __name__ == "__main__":
     unittest.main()
