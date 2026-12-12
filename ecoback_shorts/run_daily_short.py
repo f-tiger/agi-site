@@ -23,6 +23,12 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+from ecoback_shorts.b2b_dealer_hook_rotator import (
+    DEFAULT_B2B_SHORTS_CADENCE,
+    build_b2b_dealer_short_payload,
+    clamp_b2b_shorts_cadence,
+    should_run_b2b_dealer_short,
+)
 from ecoback_shorts.geo_citation_footer import append_geo_citation_to_description
 from ecoback_shorts.creative_packs import CREATIVE_PACKS, pick_creative_index
 from ecoback_shorts.hybrid_renderer import VOICE_POOL, render_hybrid_short
@@ -1176,12 +1182,22 @@ def main() -> None:
 
     creds = None if dry_run else build_youtube_credentials()
 
+    b2b_cadence = clamp_b2b_shorts_cadence(
+        os.environ.get("B2B_SHORTS_CADENCE", DEFAULT_B2B_SHORTS_CADENCE)
+    )
+
     for idx in range(batch_count):
         partner_payload = select_partner_short_payload(
             VERIFIED_DPP_BRANDS_PATH,
             slot_index=idx,
             max_partner_slots_per_day=1,
             history_path=HISTORY_PATH,
+        )
+        run_index = len(history.get("records") or []) + idx + 1
+        use_b2b_dealer_hook = should_run_b2b_dealer_short(
+            run_index,
+            cadence=b2b_cadence,
+            is_partner_slot=(partner_payload is not None),
         )
         item_qa_dir = args.qa_dir / f"short_{idx + 1}"
         final_mp4, meta, plan, qa_report = produce_and_verify_one_short(
@@ -1199,6 +1215,16 @@ def main() -> None:
             geo_payload.setdefault("is_partner_spotlight", True)
             geo_payload.setdefault("calculator_url", plan.get("target_url", BASE_URL))
         else:
+            if use_b2b_dealer_hook:
+                b2b_payload = build_b2b_dealer_short_payload(run_index)
+                meta["b2b_dealer_hook"] = b2b_payload
+                meta["pinned_comment"] = b2b_payload["pinned_comment"]
+                existing_desc = str(meta.get("description") or "").rstrip()
+                meta["description"] = (
+                    f"{existing_desc}\n\n{b2b_payload['description_block_de']}"
+                    if existing_desc
+                    else b2b_payload["description_block_de"]
+                )
             geo_payload = {
                 "is_partner_spotlight": False,
                 "calculator_url": plan.get("target_url", BASE_URL),
