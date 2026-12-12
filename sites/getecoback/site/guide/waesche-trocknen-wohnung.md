@@ -6,17 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/waesche-trocknen-wo
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
-## 3-Sekunden-Entscheidungshilfe
-
-### Wohnung um 20 °C
-**MeacoDry Arete Two 12L**Bei 20 °C und 60 % relativer Feuchte: 5,4 L/Tag bei 136 W. Die Laufzeit für eine Ladung hängt von deiner Wäsche ab.
-
-### Noch keine Messwerte?
-**ThermoPro TP50**Vor jedem Kauf Temperatur und Feuchte protokollieren. Ein vorhandenes Hygrometer reicht.
-
-[Kühler Waschkeller? Werte bei 10 °C vergleichen →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html#schnell-entscheidung)
-Methodik, Datenquellen & HinweiseModellunterlagen und Angebotsvarianten: [MeacoDry Arete Two 12L](https://www.meaco.de/produkt/luftentfeuchter-meaco-arete-two-12-l/) · ThermoPro TP50
-
 Im Winter oder ohne Balkon bleibt oft nur eines: Die nasse Wäsche kommt auf den Ständer im Wohnzimmer oder Flur. Das Problem daran unterschätzen die meisten — eine Ladung kann je nach Wäschemenge und Schleudern etwa **ein bis zwei Liter Wasser** an die Raumluft abgeben. Wie viel Feuchte im Raum bleibt, hängt unter anderem von Wäschemenge, Schleudern und Lüftung ab. Kalte Oberflächen können problematisch bleiben, auch wenn ein Entfeuchter läuft. Diese Anleitung hilft dir, Bedingungen und Kosten zu prüfen.
 
 **Kurz gesagt:** Wäsche gibt beim Trocknen Feuchtigkeit ab. Beobachte **Temperatur und relative Feuchte** sowie kalte Oberflächen. Ein **Luftentfeuchter** kann die Raumluft entfeuchten; er garantiert weder trockene Wände noch eine feste Trockenzeit. Vergleiche Kosten erst für **gleich trockene Wäsche**.

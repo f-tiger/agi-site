@@ -1,0 +1,203 @@
+{
+  "total_skus": 25,
+  "accessories_count": 7,
+  "commission_count": 18,
+  "verified_dp_count": 9,
+  "exact_model_search_count": 16,
+  "dp_coverage_pct": 36.0,
+  "pending_residential_verify_ids": [
+    "tp50",
+    "tp357",
+    "govee-h5075",
+    "switchbot-meter",
+    "pm-231-e",
+    "danfoss-adapter-set",
+    "tesamoll-p-profil",
+    "meaco-one-10",
+    "meaco-one-12",
+    "meaco-one-20",
+    "comfee-mddf16",
+    "ttk-66-e",
+    "ttr-57-e",
+    "beurer-ub60",
+    "desk-ir-panel",
+    "homematic-ip-evo"
+  ],
+  "results": [
+    {
+      "id": "tp50",
+      "name": "ThermoPro TP50 Digitales Thermo-Hygrometer",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "bot_challenged_fallback_exact_search"
+    },
+    {
+      "id": "tp357",
+      "name": "ThermoPro TP357 Bluetooth Hygrometer",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "bot_challenged_fallback_exact_search"
+    },
+    {
+      "id": "govee-h5075",
+      "name": "Govee H5075 Bluetooth Thermo-Hygrometer",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "bot_challenged_fallback_exact_search"
+    },
+    {
+      "id": "switchbot-meter",
+      "name": "SwitchBot Meter Plus Digitales Hygrometer",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "pm-231-e",
+      "name": "Brennenstuhl Primera-Line PM 231 E",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "danfoss-adapter-set",
+      "name": "Danfoss RA / RAV / RAVL Metall-Adapter-Set auf M30 × 1,5",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "tesamoll-p-profil",
+      "name": "tesamoll P-Profil Gummidichtung für Fenster & Türen",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "meaco-one-10",
+      "name": "MeacoDry Arete One 10L",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "meaco-one-12",
+      "name": "MeacoDry Arete One 12L",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "meaco-two-12",
+      "name": "MeacoDry Arete Two 12L",
+      "asin": "B0D2Q8DF1M",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "meaco-one-20",
+      "name": "MeacoDry Arete One 20L",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "comfee-mddf16",
+      "name": "Comfee MDDF-16DEN7-WF",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "comfee-mddf20",
+      "name": "Comfee MDDF-20DEN7",
+      "asin": "B07KJX6RDK",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "ttk-32-e",
+      "name": "Trotec TTK 32 E",
+      "asin": "B087CSSVP9",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "ttk-66-e",
+      "name": "Trotec TTK 66 E",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "ttr-57-e",
+      "name": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "dd8l-junior",
+      "name": "Meaco DD8L Junior Adsorptionsentfeuchter",
+      "asin": "B085D9N28F",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "hd75",
+      "name": "Beurer HD 75 Nordic Wärmezudecke",
+      "asin": "B08KB3FHGH",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "beurer-ub60",
+      "name": "Beurer UB 60 Wärmeunterbett (60 W)",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "desk-ir-panel",
+      "name": "Miody Faltbares Untertisch-Infrarot-Heizpaneel (180 W)",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "ir600",
+      "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
+      "asin": "B0BWFPKH28",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "fritz-302",
+      "name": "FRITZ!Smart Thermo 302 · Artikel 20003120",
+      "asin": "B0G2T5J493",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "homematic-ip-evo",
+      "name": "Homematic IP Heizkörperthermostat – Evo (HmIP-eTRV-E)",
+      "asin": null,
+      "asin_verified": false,
+      "outcome": "offline_narrow_search"
+    },
+    {
+      "id": "tado-x-starter",
+      "name": "tado° Smartes Heizkörper-Thermostat X – Starter Kit",
+      "asin": "B0CWPHPNFG",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    },
+    {
+      "id": "bosch-ii-m",
+      "name": "Bosch Heizkörper-Thermostat II [+M]",
+      "asin": "B0DHGSL6FC",
+      "asin_verified": true,
+      "outcome": "offline_kept"
+    }
+  ]
+}

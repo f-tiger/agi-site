@@ -58,7 +58,7 @@ class UpkeepPages(unittest.TestCase):
   self.assertNotIn('tineco+ersatzfilter',tineco);self.assertNotIn('tineco+b%C3%BCrstenrolle',tineco)
   self.assertNotIn('Die häufigste Ursache',tineco);self.assertNotIn('mit etwas Essig abwischen',tineco)
   curtain=(ROOT/'site/guide/thermovorhang-ratgeber.html').read_text()
-  self.assertIn('data-shop hidden',curtain);self.assertIn('rel="sponsored noopener"',curtain)
+  self.assertIn('data-shop hidden',curtain);self.assertIn('rel="sponsored nofollow noopener"',curtain)
   self.assertIn('Suchergebnisse sind keine Passformempfehlung',curtain)
 
 if __name__=='__main__':unittest.main()

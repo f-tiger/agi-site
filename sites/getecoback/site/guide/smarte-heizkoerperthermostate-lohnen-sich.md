@@ -20,6 +20,8 @@ Ventil noch unbekannt? Erst die Kennzeichnung prüfen. Reicht dein alter Kopf, b
 
 ## Lohnt sich ein smartes Heizkörperthermostat für mich?
 **Ein smarter Kopf lohnt sich eher, wenn ein Zeitplan deine bisherige Heizroutine verbessert.** Wer schon passend herunterregelt, hat möglicherweise wenig zusätzlichen Nutzen. Vor dem Kauf müssen Ventil, vorhandene Zentrale und vollständiges Paket zusammenpassen. Eine feste Ersparnis ist nicht garantiert.
+**Danfoss-Altventil im Altbau? — Danfoss RA / RAV / RAVL Metall-Adapter-Set auf M30 × 1,5**Massives Metall-Adapter-Set (RA / RAV / RAVL auf M30 × 1,5) verhindert durchrutschende Kunststoffringe.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 - [Ich kenne mein vorhandenes System tado° X, Bosch II [+M], FRITZ! 302 oder Kasa KE100 samt benötigter Zentrale vergleichen.](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#eb-thermostat-products)
 - [Ich bin beim Ventil unsicher Modell und Anschluss klären. Prüfe tado° V3+, Bosch II [+M] und FRITZ! 302 anhand der jeweiligen Herstellerunterlagen.](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#ventilcheck)

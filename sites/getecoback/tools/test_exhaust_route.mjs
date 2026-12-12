@@ -70,7 +70,7 @@ test('German guide serves the exact sourced answer and form, with clean voluntar
 
   const reddit = article.match(/<a\b([^>]*\bhref="https:\/\/www\.reddit\.com\/submit\?[^"]+"[^>]*)>/i)?.[1];
   assert.ok(reddit, 'Expected a native voluntary Reddit link');
-  assert.match(reddit, /\brel="[^"]*\bnoreferrer\b/);
+  assert.match(reddit, /\brel="[^"]*\bnoopener\b/);
   const href = reddit.match(/\bhref="([^"]+)"/)[1].replace(/&amp;/g, '&');
   const share = new URL(href);
   assert.equal(share.origin + share.pathname, 'https://www.reddit.com/submit');

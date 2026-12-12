@@ -562,7 +562,7 @@ def sticky_bar(label, cta, en=False):
         "<!--EB_STICKY--><div class=\"eb-sticky\" id=\"eb-sticky\">"
         f"<strong>🔥 {label}</strong>"
         f"<span style=\"font-size:10.5px;color:#8a99a6;letter-spacing:.3px;\">{AD_SHORT[en]}</span>"
-        "<a class=\"eb-sticky-cta\" id=\"eb-sticky-cta\" href=\"#\" target=\"_blank\" rel=\"sponsored noopener\">"
+        "<a class=\"eb-sticky-cta\" id=\"eb-sticky-cta\" href=\"#\" target=\"_blank\" rel=\"sponsored nofollow noopener\">"
         f"{cta}</a>"
         "<button type=\"button\" id=\"eb-sticky-x\" aria-label=\"schließen\">×</button></div>"
         "<script>(function(){var b=document.getElementById('eb-sticky');if(!b)return;"
@@ -840,7 +840,7 @@ def shop_card(entry):
     url = amazon_url(q, title)
     return (f'<div class="eb-shop-card"><div class="bd"><span class="cro-spec">{role}</span>'
             f'<h3>{title}</h3><p class="ds">{desc}</p>'
-            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="{url}" target="_blank" rel="sponsored noopener">'
+            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="{url}" target="_blank" rel="sponsored nofollow noopener">'
             'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></div></div>')
 
 
@@ -1694,7 +1694,7 @@ def model_card(entry, en=False, url=None):
             # The card takes `en` for its pro/con text but the button was hard-coded
             # German, so every English guide page shipped a German call to action —
             # on the pages that produce 36% of this site's affiliate clicks.
-            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="{store_tag}" data-slot="product_card" href="{url}" target="_blank" rel="sponsored noopener">'
+            f'<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="{store_tag}" data-slot="product_card" href="{url}" target="_blank" rel="sponsored nofollow noopener">'
             f'{"Check the price on Amazon →" if en else "Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *"}</a>'
             '</div></div>')
 
@@ -1910,7 +1910,7 @@ def us_toppick_block(device):
     pills = ""
     for name, role, _note in picks:
         url = "https://www.amazon.com/s?k=" + urllib.parse.quote_plus(name) + "&tag=" + US_TAG
-        pills += ('<a href="' + url + '" target="_blank" rel="sponsored noopener" data-eb-tp="1" '
+        pills += ('<a href="' + url + '" target="_blank" rel="sponsored nofollow noopener" data-eb-tp="1" '
                   'data-affiliate-event="affiliate_outbound_click" data-store-tag="' + US_TAG + '" data-slot="hero_quickpick" '
                   'style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfe0ea;'
                   'border-radius:22px;padding:6px 13px;margin:0 7px 7px 0;text-decoration:none;font-size:13.5px;">'
@@ -2163,7 +2163,7 @@ def toppick_block(device, en=False, slug=None, entries=None, more_href="#eb-mode
     pills = ""
     for name, role, _why, _price, q, _svg in entries:
         url = amazon_url(q, name)
-        pills += ('<a href="' + url + '" target="_blank" rel="sponsored noopener" data-eb-tp="1" '
+        pills += ('<a href="' + url + '" target="_blank" rel="sponsored nofollow noopener" data-eb-tp="1" '
                   'data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero_quickpick" '
                   'style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfe0ea;'
                   'border-radius:22px;padding:6px 13px;margin:0 7px 7px 0;text-decoration:none;font-size:13.5px;">'
@@ -2293,7 +2293,7 @@ def popup_rows(entries, us=False):
     for name, role, _why, price, q, _svg in entries:
         url = (f"https://www.amazon.com/s?k={urllib.parse.quote_plus(name)}&tag={US_TAG}"
                if us else amazon_url(q, name))
-        rows += ('<a href="' + url + '" target="_blank" rel="sponsored noopener" data-eb-pu="pick" '
+        rows += ('<a href="' + url + '" target="_blank" rel="sponsored nofollow noopener" data-eb-pu="pick" '
                  'style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:9px 11px;border:1px solid #e4ebf0;'
                  'border-radius:10px;margin-bottom:7px;text-decoration:none;background:#fff;">'
                  '<span style="background:#0f6ba8;color:#fff;font-size:10.5px;font-weight:800;border-radius:12px;'
@@ -2735,7 +2735,7 @@ def heatenergy_box(compare_offers):
         f'<p style="margin:10px 0 0;font-size:11px;color:#8a99a6;">{AD_LABEL[False]}</p>'
         '<p style="margin:4px 0 0;font-size:12.5px;color:#5a5340;">Vorkühlen automatisieren: eine '
         '<a href="https://www.amazon.de/s?k=wlan+steckdose+zeitschaltuhr&amp;tag=getecoback-21" target="_blank" '
-        f'rel="sponsored noopener" style="color:#0f6ba8;font-weight:700;">WLAN-Steckdose mit Timer</a>{price_note} '
+        f'rel="sponsored nofollow noopener" style="color:#0f6ba8;font-weight:700;">WLAN-Steckdose mit Timer</a>{price_note} '
         'schaltet das Gerät mittags ein — <strong>funktioniert nur, wenn dein Gerät nach Stromzufuhr von selbst '
         'wieder anläuft</strong> (Auto-Restart, steht im Handbuch).</p>'
         '</div></div></section><!--/EB_HEATENERGY-->\n')
@@ -2862,7 +2862,7 @@ function calc(){
     (model?'<div style="margin:8px 0 0;font-size:14.5px;">Passende Geräteklasse ('+label+'): <strong>'+model+'</strong> — kein Bohren: Schlauch ans Fenster, Abdichtung drum.</div>':'<div style="margin:8px 0 0;font-size:14.5px;">Klasse: <strong>'+label+'</strong> — hier ist ein tragbarer Monoblock am Limit. Ehrlich empfehlen können wir dafür keines unserer Geräte; realistisch sind ein <a href="/guide/split-klimaanlage-ohne-kernbohrung.html">Splitgerät ohne Kernbohrung</a> oder zwei kleinere Geräte.</div>')+
     (model?'<p data-home-tool-ad-label style="margin:10px 0 0;font-size:13px;color:#4a5a67;">Anzeige · Affiliate-Link: Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</p>':'')+
     '<div style="margin:12px 0 0;display:flex;gap:9px;flex-wrap:wrap;">'+
-    (model?'<a href="'+url+'" target="_blank" rel="sponsored noopener" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px;">Preis auf Amazon prüfen →</a>':'')+
+    (model?'<a href="'+url+'" target="_blank" rel="sponsored nofollow noopener" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px;">Preis auf Amazon prüfen →</a>':'')+
     '<a href="/guide/klimaanlage-'+qp+'-qm.html" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px;">Alle Empfehlungen für '+qp+' m² →</a>'+
     '<a href="/guide/btu-rechner.html" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px;">Decke, Personen, Küche einrechnen →</a>'+
     '<button type="button" id="eb-ht-save" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;padding:10px 16px;border-radius:8px;font-size:14px;cursor:pointer;">📌 Diesen Raum merken</button>'+
@@ -2985,7 +2985,7 @@ PROFILE = ('<!--EB_PROFILE--><div id="eb-profile"></div>\n<script>(function(){'
            # every page it appears on and carried no label for its whole life — it
            # was simply missing from check_adlabel's BLOCKS list, so nothing looked.
            '\'<span style="font-size:11px;font-weight:800;color:#7a8b98;letter-spacing:.3px;">\'+(EN?"Ad":"Anzeige")+\'</span>\'+'
-           '\'<a href="\'+amazon+\'" target="_blank" rel="sponsored noopener" data-eb-p="shop" '
+           '\'<a href="\'+amazon+\'" target="_blank" rel="sponsored nofollow noopener" data-eb-p="shop" '
            'style="color:#0f6ba8;font-weight:700;text-decoration:none;">\'+shop+\'</a>\'+'
            '\'<button type="button" id="eb-p-x" style="margin-left:auto;background:none;border:none;'
            'color:#7a8b98;font-size:12.5px;cursor:pointer;text-decoration:underline;">\'+forget+\'</button></div>\';'
@@ -3421,7 +3421,7 @@ def usmarket_html(slug, en=True, html=""):
         return ""
     rows = "".join(
         '<li><a href="https://www.amazon.com/s?k=' + urllib.parse.quote_plus(name)
-        + '&amp;tag=' + US_TAG + '" target="_blank" rel="sponsored noopener">'
+        + '&amp;tag=' + US_TAG + '" target="_blank" rel="sponsored nofollow noopener">'
         + htmllib.escape(name) + '</a></li>' for name, _role, _note in picks)
     label = "Shopping market for recommendations" if en else "Einkaufsmarkt für Empfehlungen"
     de_label = "Amazon.de (Germany)" if en else "Amazon.de (Deutschland)"
@@ -3616,7 +3616,7 @@ def home_storage_block():
                 '<p class="ds"><strong>Vor dem Kauf:</strong> ' + check + '</p>'
                 '<p><a href="' + guide + '">Passt das zu meinem Raum? →</a></p>'
                 '<div class="pr">Preis, Variante und Lieferumfang beim Händler prüfen</div>'
-                '<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="' + amazon_url(term, title) + '" target="_blank" rel="sponsored noopener">Preis auf Amazon prüfen →</a></div></div>')
+                '<a class="go" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="product_card" href="' + amazon_url(term, title) + '" target="_blank" rel="sponsored nofollow noopener">Preis auf Amazon prüfen →</a></div></div>')
     cards = (
         card('Keller &amp; Waschküche', 'linear-gradient(135deg,#eaf6ff,#cfe6f7)', drip, 'Comfee MDDF-20DEN7',
              'Kompressor-Modell mit 3-Liter-Tank, Hygrostat und Dauerablauf. Die Nennleistung ist kein Versprechen für kalte Keller.',
@@ -3935,7 +3935,7 @@ def hosefit_block(en=False):
             '\'<div style="margin:8px 0 0;font-size:14px;color:\'+col+\';background:\'+bg+\';border:1px solid \'+bd+\';border-radius:8px;padding:9px 11px;">\'+verdict+\'</div>\'+'
             '\'<div style="margin:8px 0 0;font-size:13.5px;color:#4a5a67;">\'+dnote+\'</div>\'+'
             '\'<div style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;">\'+'
-            '((total>350||gap<=0)?"":\'<a href="https://www.amazon.de/s?k=\'+q+\'&tag=getecoback-21" target="_blank" rel="sponsored noopener" '
+            '((total>350||gap<=0)?"":\'<a href="https://www.amazon.de/s?k=\'+q+\'&tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" '
             'style="background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:13.5px;">\'+cta+\'</a>\')+'
             '\'<a href="\'+second[0]+\'" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:13.5px;">\'+second[1]+\'</a></div>\';'
             'r.style.display="block";'
@@ -4578,7 +4578,7 @@ def sizer_block(en=False, prefill=20):
             '+(test?\' · <a href="\'+test+\'" style="font-size:13px;color:#0f6ba8;">Was sagen die Tests?</a>\':"")+\'</div>\'))'
             '+\'<div style="margin:11px 0 0;display:flex;gap:8px;flex-wrap:wrap;">\''
             '+(big?' + repr(BIGCTA_HTML) + ':\'<a href="\'+url+\'" target="_blank" '
-            'rel="sponsored noopener" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 15px;'
+            'rel="sponsored nofollow noopener" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 15px;'
             'border-radius:8px;text-decoration:none;font-size:13.5px;">\'+' + repr(t["amz"]) + '+\'</a>\')'
             '+second'
             f'+\'<a href="{full}" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;'

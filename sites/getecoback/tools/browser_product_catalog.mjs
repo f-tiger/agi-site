@@ -384,7 +384,7 @@ async function checkMieleC2Share(page,javaScriptEnabled,width){
  const compose=new URL(await reddit.getAttribute('href'));
  assert.equal(compose.origin+compose.pathname,'https://www.reddit.com/submit');
  assert.deepEqual([...compose.searchParams].sort(),[['title',title],['url',canonical]]);
- assert.equal(await reddit.getAttribute('rel'),'noreferrer');
+ assert.equal(await reddit.getAttribute('rel'),'noopener');
  await assertTargetFits(answer);
  await assertTargetFits(reddit);
  await page.keyboard.press('Tab');

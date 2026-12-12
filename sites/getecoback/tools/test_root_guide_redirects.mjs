@@ -114,6 +114,10 @@ test('quarantined /zh/agents/ and /en/agents/ directory roots return 410 on firs
     assert.equal(res.status, 410, retiredDir);
     assert.equal(res.headers.get('x-robots-tag'), 'noindex', retiredDir);
   }
-  const keptArchive = await worker.fetch(new Request('https://getecoback.com/en/agents/cbam-supplier-data.html'), env, ctx);
-  assert.equal(keptArchive.status, 200);
+  for (const retiredDoc of ['/en/agents/cbam-supplier-data.html', '/zh/agents/eudr-geolocation-evidence.html', '/agents/compliance.html']) {
+    const goneDoc = await worker.fetch(new Request(`https://getecoback.com${retiredDoc}`), env, ctx);
+    assert.equal(goneDoc.status, 410, retiredDoc);
+    assert.equal(goneDoc.headers.get('x-robots-tag'), 'noindex', retiredDoc);
+    assert.equal(goneDoc.headers.get('set-cookie'), null, retiredDoc);
+  }
 });

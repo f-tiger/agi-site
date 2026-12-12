@@ -30,7 +30,7 @@ def washer_dryer_label():
 <p><strong>Frei gewähltes Beispiel:</strong> Links stehen <strong>300 kWh je 100 kombinierte Zyklen</strong> und <strong>5 kg Nennkapazität</strong>, rechts <strong>50 kWh je 100 Waschzyklen</strong> und <strong>8 kg Nennkapazität</strong>. Geteilt durch 100 sind das <strong>3,0 kWh je kombiniertem Normzyklus</strong> und <strong>0,50 kWh je Wasch-Normzyklus</strong>. Beim Abziehen der beiden Zahlen verrechnest du unterschiedlich gewichtete Normzyklen und Beladungen. Ermittle den Trocknungsstrom mit einer eigenen Messung des vollständigen Trocknungsgangs.</p>
 <p>Hast du im Beispiel die vollen <strong>8 kg</strong> gewaschen, prüfe in der Anleitung die zulässige Menge für das gewählte Trocknungsprogramm. Bei einer Grenze von <strong>5 kg</strong> teile die Wäsche vor dem Trocknen auf oder hänge einen Teil auf.</p>
 <p>Quellen geprüft am <time datetime="2026-11-22">22.11.2026</time>. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A02019R2014-20210501">EU-Verordnung 2019/2014 zum Energielabel, Anhang III B und Anhang IV</a> · <a href="https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/waschtrockner-kombigeraete-sind-platzsparende-stromfresser-37060">Verbraucherzentrale zum Waschtrockner-Label</a>.</p>
-<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>
+<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>
 </section>'''
 
 def bosch_eco_load():
@@ -47,7 +47,7 @@ def bosch_eco_load():
 <p>Bei einem beispielhaften Arbeitspreis von 0,35 €/kWh sind das rund 0,68 € für die volle und 0,38 € für die halbe Ladung. Zwei gleich trockene halbe Ladungen mit zusammen 9 kg ergeben im Beispiel 2,16 kWh und rund 0,76 €.</p>
 <p>Das Energielabel nennt 128 kWh je 100 Trocknungen. Die daraus berechneten 1,28 kWh pro Normzyklus dienen dem standardisierten Vergleich. Für deine Rechnung zählen die eigene Beladung, das Programm und die <a href="#lc-measurement">gemessenen kWh bis zur gleichen Endtrockenheit</a>. Beim Kauf die vollständige E-Nr. und die zugehörige Anleitung prüfen.</p>
 <p>Geprüft am <time datetime="2026-11-23">23.11.2026</time>. <a href="https://media3.bsh-group.com/Documents/9001984619_B.pdf">Bosch-Anleitung WQG241031, Abschnitt 19, S. 38–39</a> · <a href="https://media3.bosch-home.com/Documents/energylabel/de-DE/WQG241031.pdf">Bosch EU-Energielabel für Deutschland</a>.</p>
-<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>
+<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>
 </section>'''
 
 def dehumidifier_laundry_cost():
@@ -94,7 +94,7 @@ def dehumidifier_laundry_cost():
  </fieldset>
 </form>
 <p>Zur Messung kannst du ein geeignetes Strommessgerät zwischen Steckdose und Gerät stecken. <a href="https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/strom-sparen-im-haushalt-einfache-tipps-10734">Hinweise der Verbraucherzentrale zum Strommessen</a>.</p>
-<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>
+<nav aria-label="Hinweis teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>
 </section><script type="module" src="/assets/laundry-single.mjs?v={version}"></script>'''
 
 def dryness_check():
@@ -110,7 +110,7 @@ def dryness_check():
 </ol>
 <p>Das Wiegen zu Hause ist eine grobe Kontrolle. Es liefert keine normgerechte Restfeuchte in Prozent. Auch die Raumluftfeuchte, die Wassermenge im Tank oder ein fester Timer zeigen nicht, ob die Wäsche gleich trocken ist.</p>
 <p>Zur Methode: <a href="https://www.testfakta.com/de/test/testfaktas-test-of-tumble-dryers">Testfakta ermittelt die Restfeuchte durch Wiegen</a>. <a href="https://entfeuchter-test.de/luftentfeuchter-waesche-trocknen/">Entfeuchter Test misst Feuchteverlust nach drei Stunden</a> und leitet daraus keine Schranktrockenheit ab. Geprüft am <time datetime="2026-11-23">23.11.2026</time>.</p>
-<nav aria-label="Messmethode teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>
+<nav aria-label="Messmethode teilen"><a href="{url}">Direktlink zu diesem Abschnitt</a> · <a href="{reddit}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>
 </section>'''
 
 def decision_paths():

@@ -27,7 +27,7 @@ def render_rows(cases, sources, page_source=None):
 def share_nav(fragment, title):
     target = f'{GUIDE}#{fragment}'
     reddit = 'https://www.reddit.com/submit?' + urlencode({'url':target, 'title':title}, quote_via=quote)
-    return f'<nav aria-label="Hinweis teilen"><a href="{e(target)}">Direktlink zu dieser Zuordnung</a> · <a href="{e(reddit)}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>'
+    return f'<nav aria-label="Hinweis teilen"><a href="{e(target)}">Direktlink zu dieser Zuordnung</a> · <a href="{e(reddit)}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>'
 
 
 def render_bosch(data):

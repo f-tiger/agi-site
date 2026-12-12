@@ -289,6 +289,8 @@ jobs:
           node --test tools/test_filter_care.mjs
           python3 tools/link_filter_finder.py
           python3 tools/build_dach_discovery.py
+          python3 tools/build_v_hub.py
+          python3 tools/apply_winter_cro_v3.py
           # Discovery adds authored links; recompute related links after it to avoid duplicates.
           python3 tools/build_related.py
           python3 tools/build_onpage.py
@@ -337,6 +339,7 @@ jobs:
           python3 tools/build_schnellcheck.py
           python3 tools/test_energy_partner.py
           python3 tools/build_energy_partner.py
+          python3 tools/apply_winter_cro_v3.py
           python3 tools/build_search.py
           python3 tools/check_country_categories.py
           python3 tools/check_winter_locales.py
@@ -512,6 +515,8 @@ jobs:
           python3 tools/build_german_entry.py
           python3 tools/build_schnellcheck.py
           python3 tools/build_energy_partner.py
+          python3 tools/apply_winter_cro_v3.py
+          python3 tools/build_related.py
           python3 tools/build_agent_md.py
           python3 tools/build_feed.py
           python3 tools/test_feed.py
@@ -600,10 +605,13 @@ jobs:
       - name: Compose and audit the German winter publication
         run: |
           python3 tools/build_winter_publication.py
+          python3 tools/apply_winter_cro_v3.py
+          python3 ../../tools/fleet-analytics/coverage.py --site eco --out site --write
           python3 tools/build_llmstxt.py
           python3 tools/verify_winter_publication.py
           python3 tools/check_dehum_catalog_live.py --site-dir site
           python3 ../../tools/fleet-analytics/coverage.py --site eco --out site
+          python3 ../../tools/verify_getecoback.py
 
       - name: Validate public asset routing and preserve response headers
         working-directory: ${{ github.workspace }}
@@ -892,9 +900,8 @@ jobs:
           PY
           then fail=1; fi
           check "https://getecoback.com/guide/heizluefter-schaltet-sich-aus.html" 'erst messen, dann die kleine Stufe'
-          # 2026-09-24 season calendar: Heizstrahler was expanded onto this ranked
-          # page instead of a new one (new pages are not being crawled by Bing yet).
-          check "https://getecoback.com/guide/heizluefter-stromverbrauch.html" 'heizstrahler+innen+stufen'
+          # 2026-09-24 season calendar (upgraded in v3 to narrow Brand+ExactSKU):
+          check "https://getecoback.com/guide/heizluefter-stromverbrauch.html" 'Rowenta+Instant+Comfort+Compact+SO2320'
           # The BTU page used to contradict the site's own calculator (350–400 BTU/m²,
           # a monoblock for 35 m²+). Assert the reconciled ceiling is there AND the
           # old rule is gone — the second half is what an old build would fail.
@@ -1043,25 +1050,38 @@ jobs:
           esac
           check "https://getecoback.com/sizing-data.csv" "section,key,m2,value,unit,room,guide"
           check "https://getecoback.com/for-agents.html" "MCP"
-          # Evidence checks must ship on the ECO origin with their shared UI and script.
-          for lang in en zh; do
-            for tool in cbam-supplier-data eudr-geolocation-evidence; do
-              check "https://getecoback.com/$lang/agents/$tool.html" 'id="evidence-check"'
-              check "https://getecoback.com/$lang/agents/$tool.md" "getecoback.com/$lang/agents/$tool.html"
-            done
+          # Retired self-hosted CBAM/EUDR industrial compliance pages must answer HTTP 410 Gone with X-Robots-Tag: noindex.
+          for retired_path in \
+            "/en/agents/cbam-supplier-data.html" \
+            "/zh/agents/cbam-supplier-data.html" \
+            "/en/agents/eudr-geolocation-evidence.html" \
+            "/zh/agents/eudr-geolocation-evidence.html" \
+            "/downloads/cbam-supplier-request-en.txt"; do
+            rc=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null -w '%{http_code}' --max-time 20 "https://getecoback.com$retired_path" || echo "000")
+            if [ "$rc" != "410" ]; then
+              sleep 5
+              rc=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null -w '%{http_code}' --max-time 20 "https://getecoback.com$retired_path" || echo "000")
+            fi
+            if [ "$rc" != "410" ]; then
+              echo "::error::$retired_path returned HTTP $rc, expected 410 Gone"
+              fail=1
+            else
+              echo "OK 410 $retired_path"
+            fi
           done
-          check "https://getecoback.com/js/eu-evidence.js" "deadlineAdded"
-          # 2026-09-25: the four checkers were live for a day without counting a
-          # single use. The accident to catch is the script shipping without its
-          # beacon again, which would make eco-eu-evidence-1023 read 0 for the
-          # wrong reason.
-          check "https://getecoback.com/js/eu-evidence.js" "ping('evidence_check')"
-          check "https://getecoback.com/css/eu-evidence.css" "evidence-grid"
-          for lang in en zh; do
-            check "https://getecoback.com/$lang/agents/cbam-supplier-data.html" 'id="supplier-request"'
-            check "https://getecoback.com/downloads/cbam-supplier-request-$lang.txt" "CBAM"
-          done
-          check "https://getecoback.com/en/agents/cbam-supplier-data.html" "noindex"
+          cbam_hdr=$(curl -A "FleetAnalyticsProbe/1.0" -sI --max-time 20 "https://getecoback.com/en/agents/cbam-supplier-data.html" | tr -d '\r' | grep -i '^x-robots-tag:' || true)
+          case "$cbam_hdr" in
+            *noindex*) echo "OK 410 X-Robots-Tag: noindex confirmed" ;;
+            *) echo "::error::retired CBAM route missing X-Robots-Tag: noindex, got: ${cbam_hdr:-<none>}"; fail=1 ;;
+          esac
+          # Dual-funnel Shorts Bio jump page (/v/) and stateless edge beacon (/_t):
+          check "https://getecoback.com/v/" "b2c_winter"
+          check "https://getecoback.com/v/" "PLAN_C_IMPORTER"
+          t_code=$(curl -A "FleetAnalyticsProbe/1.0" -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST "https://getecoback.com/_t" \
+                   -H "Content-Type: application/json" \
+                   -d '{"slug":"tp50","slot":"hero","path":"/__ci_healthcheck","lt":"dp","src":"ci_probe"}' || echo "000")
+          if [ "$t_code" = "204" ]; then echo "OK 204 POST /_t beacon"
+          else echo "::error::POST /_t returned HTTP $t_code, expected 204"; fail=1; fi
           check "https://getecoback.com/go.html" "eco-youtube-bio-01"
           # Crawler/agent entry points that are rebuilt every deploy.
           check "https://getecoback.com/robots.txt" "Sitemap:"

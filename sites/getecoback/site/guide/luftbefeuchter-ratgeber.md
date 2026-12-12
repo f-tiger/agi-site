@@ -7,7 +7,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftbefeuchter-ratg
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 Redaktionell aktualisiert am 25. November 2026 · Redaktionelle Kauf- und Nutzungshilfe, kein eigener Gerätetest.
-**Die kurze Entscheidung**Ohne nachvollziehbaren Bedarf brauchst du kein neues Gerät. Bei wiederholt trockener Raumluft zuerst Messung und Nutzung prüfen. Wenn Befeuchtung sinnvoll bleibt, sind passende Regelung, Wasserart und eine Pflege, die du zuverlässig erledigst, wichtiger als ein pauschaler Testsieger.
+**Die kurze Entscheidung**Ohne nachvollziehbaren Bedarf brauchst du kein neues Gerät. Bei wiederholt trockener Raumluft zuerst Messung und Nutzung prüfen. Wenn Befeuchtung sinnvoll bleibt, sind passende Regelung, Wasserart und eine Pflege, die du zuverlässig erledigst, wichtiger als ein pauschaler Prüffeld-Vergleich.
 
 ## Erst messen: Vielleicht ist kein Kauf nötig
 

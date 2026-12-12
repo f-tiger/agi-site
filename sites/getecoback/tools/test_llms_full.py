@@ -85,7 +85,7 @@ class LlmsFull(unittest.TestCase):
                 self.assertIn(evidence, document)
             self.assertNotRegex(document, r'ohne Schimmelrisiko|über 65 %|10–25 Liter pro Tag')
         self.assertEqual(page.count(f'id="{decision}"'), 1)
-        search = 'https://www.amazon.de/s?k=luftentfeuchter+granulat&amp;tag=getecoback-21'
+        search = 'https://www.amazon.de/s?k=Wenko+Feuchtigkeitskiller+1000g+50270100&amp;tag=getecoback-21'
         self.assertEqual(page.count('href="' + search + '"'), 1)
         self.assertLess(page.index(f'id="{decision}"'), page.index('href="' + search + '"'))
         self.assertLess(page.index('href="' + model + '"'), page.index('href="' + search + '"'))
@@ -242,7 +242,7 @@ class LlmsFull(unittest.TestCase):
         first_cta = raw.index('href="https://www.amazon.de/')
         self.assertLess(raw.index('id="mietwohnung-und-weg-was-erlaubt-ist"'), first_cta)
         self.assertEqual(re.findall(r'href="(https://www.amazon.de/[^"]+)"', raw), [
-            'https://www.amazon.de/s?k=split+klimaanlage+ohne+installation&amp;tag=getecoback-21',
+            'https://www.amazon.de/s?k=Midea+PortaSplit+Split-Klimaanlage&amp;tag=getecoback-21',
             'https://www.amazon.de/s?k=midea+portasplit&amp;tag=getecoback-21',
         ])
         self.assertNotRegex(mirror, r'amazon\.de/|getecoback-21')
@@ -576,7 +576,7 @@ class LlmsFull(unittest.TestCase):
                        'Sonepar Österreich', 'ohne Angabe eines Messabstands', 'Fiche-1917520-de.pdf'):
             self.assertIn(phrase, section[1])
             self.assertIn(phrase, md)
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         self.assertEqual(parse_qs(urlsplit(html.unescape(share[1])).query), {
             'url': [f'https://getecoback.com{route}#lautstaerke'],
@@ -597,7 +597,7 @@ class LlmsFull(unittest.TestCase):
             self.assertIn(phrase, md)
         self.assertIn('href="#n90-angebot"', section[1])
         self.assertIn('<div class="cta-box" id="n90-angebot">', page)
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^\"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^\"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         query = parse_qs(urlsplit(html.unescape(share[1])).query)
         self.assertEqual(query, {
@@ -679,7 +679,7 @@ class LlmsFull(unittest.TestCase):
                        'Seite 15', '/portasplit/PortaSplit-Gebrauchsanweisung-DE.pdf'):
             self.assertIn(phrase, section[1])
             self.assertIn(phrase, md)
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         self.assertEqual(parse_qs(urlsplit(html.unescape(share[1])).query), {
             'url': [f'https://getecoback.com{route}#fensterfalz'],
@@ -705,7 +705,7 @@ class LlmsFull(unittest.TestCase):
             self.assertIn(phrase, md)
         for artifact in (page, md):
             self.assertNotRegex(artifact, r'440\s*W|Arbeitstier|Vergleichssieger|165–190|nur halb so hoch')
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         self.assertEqual(parse_qs(urlsplit(html.unescape(share[1])).query), {
             'url': [f'https://getecoback.com{route}#ttk75-pruefpunkt'],
@@ -731,7 +731,7 @@ class LlmsFull(unittest.TestCase):
                      'luftfilter-fuer-ttk-70-hepa-plus-ab-bj-12-23.html'):
             self.assertIn(fact, section[1])
             self.assertIn(fact, mirror[0])
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         self.assertEqual(parse_qs(urlsplit(html.unescape(share[1])).query), {
             'url': [f'https://getecoback.com{route}#ttk70-hepa-filter'],
@@ -752,7 +752,7 @@ class LlmsFull(unittest.TestCase):
                        '/fensterdichtung-erneuern.html', '/11555752%2C4%2Ctesa-consumerkatalog-2024-online.pdf'):
             self.assertIn(phrase, section[1])
             self.assertIn(phrase, md)
-        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noreferrer"', section[1])
+        share = re.search(r'href="(https://www\.reddit\.com/submit\?[^"]+)" rel="noopener"', section[1])
         self.assertIsNotNone(share)
         self.assertEqual(parse_qs(urlsplit(html.unescape(share[1])).query), {
             'url': [f'https://getecoback.com{route}#dichtungsprofil'],
@@ -890,8 +890,8 @@ class LlmsFull(unittest.TestCase):
             with self.subTest(relative=relative):
                 path = SITE / relative
                 self.assertEqual(FULL.body_text(path), path.with_suffix('.md').read_text())
-        for quarantined in ['en/agents/cbam-supplier-data.html', 'zh/agents/eudr-geolocation-evidence.html']:
-            self.assertEqual(FULL.body_text(SITE / quarantined), '')
+        for retired in ['en/agents/cbam-supplier-data.html', 'zh/agents/eudr-geolocation-evidence.html']:
+            self.assertFalse((SITE / retired).exists())
 
     def test_current_winter_articles_keep_every_cited_evidence_url(self):
         for slug in ['klimaanlage-mit-heizfunktion', 'mobile-klimaanlage-ueberwintern',

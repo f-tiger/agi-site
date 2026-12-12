@@ -433,7 +433,7 @@ const EV_NAMES = new Set([
   "crawl",
   "tool_complete", // Local category tools; path and empty-metadata gate below.
   "eco_window_width_check",
-  "page_view", "bio_card_click", "affiliate_click", "b2b_intent", "ecoback_b2b_audit_handoff", "lead_intent", "outbound_choice", "cold_now", "strom_now",
+  "page_view", "bio_card_click", "affiliate_click", "affiliate_outbound_click", "b2b_intent", "ecoback_b2b_audit_handoff", "lead_intent", "outbound_choice", "cold_now", "strom_now",
   "feuchte_now",
   "embed_copy", "share", "video_play", "btu_calc", "hitze_check", "heat_check",
   "strom_check", "bkw_calc", "heizkosten_calc", "taupunkt_check",
@@ -1972,16 +1972,136 @@ function goneResponse(pathname) {
 // (/x/ -> /x.html). Until 09-28 only / and /en/ were special-cased here, so /it/,
 // the Italian hub's canonical and sitemap URL, answered 301 -> /it.html -> 404.
 // tools/test_dir_index.mjs asserts this set equals the index.html files in site/.
-const DIR_INDEXES = new Set(["/", "/en/", "/it/", "/agents/trade/"]);
+const DIR_INDEXES = new Set(["/", "/en/", "/it/", "/agents/trade/", "/v/"]);
 // --- /DIR INDEXES --------------------------------------------------------------
+
+const BEACON_SLOTS = new Set(["hero", "calc", "card", "inline"]);
+const BEACON_SANDBOX_UA_RE =
+  /safelinks|atp|proofpoint|mimecast|barracuda|defender|urlscan|virustotal|headless|phantom|playwright|puppeteer|selenium|webdriver|prerender|whatsapp|telegrambot|slackbot|discordbot|twitterbot|linkedinbot/i;
+
+async function handleAffiliateBeacon(request, env, ctx) {
+  const noStoreHeaders = { "cache-control": "no-store" };
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        ...noStoreHeaders,
+        "access-control-allow-methods": "POST, OPTIONS",
+        "access-control-allow-headers": "content-type",
+      },
+    });
+  }
+  if (request.method !== "POST") {
+    return new Response(null, {
+      status: 405,
+      headers: { ...noStoreHeaders, allow: "POST, OPTIONS" },
+    });
+  }
+  const ua = request.headers.get("user-agent") || "";
+  if (
+    request.headers.get("dnt") === "1" ||
+    request.headers.get("sec-gpc") === "1" ||
+    request.headers.get("x-probe") === "1" ||
+    evUaClass(ua) !== "human" ||
+    BEACON_SANDBOX_UA_RE.test(ua)
+  ) {
+    return new Response(null, { status: 204, headers: noStoreHeaders });
+  }
+
+  let payload;
+  try {
+    const rawText = await request.text();
+    if (!rawText || rawText.length > 2048) {
+      return new Response(null, { status: 204, headers: noStoreHeaders });
+    }
+    payload = JSON.parse(rawText);
+  } catch {
+    return new Response(null, { status: 204, headers: noStoreHeaders });
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return new Response(null, { status: 204, headers: noStoreHeaders });
+  }
+
+  const rawSlot = String(payload.slot || "").trim().toLowerCase();
+  const slot = BEACON_SLOTS.has(rawSlot) ? rawSlot : "card";
+  const rawSlug = String(payload.slug || "").trim().toLowerCase();
+  const slug = /^[a-z0-9][a-z0-9_-]{0,48}$/.test(rawSlug) ? rawSlug : "unknown";
+  const rawPath = String(payload.path || "").trim();
+  if (/^\/__ci/i.test(rawPath) || /[?&](?:__ci|__probe|qa|__qa)=/i.test(rawPath)) {
+    return new Response(null, { status: 204, headers: noStoreHeaders });
+  }
+  const safePath = /^\/[a-z0-9/_.-]{0,180}$/i.test(rawPath) ? rawPath : "/";
+  const lt = payload.lt === "dp" ? "dp" : "s";
+  const rawSrc = String(payload.src || "direct").trim().toLowerCase();
+  const src = /^[a-z0-9._-]{1,48}$/.test(rawSrc) ? rawSrc : "direct";
+
+  // Encode amz_click:<slot>:<slug> into existing ev.name (<= 40 chars); pure write-only D1 insert (0 rows_read).
+  const evName = `amz_click:${slot}:${slug}`.slice(0, 40);
+  const metaJson = JSON.stringify({ slot, slug, lt, src }).slice(0, 200);
+  console.log(JSON.stringify({ type: "amz_click", slot, slug, path: safePath, lt, src }));
+
+  if (env && env.EVENTS) {
+    const writePromise = env.EVENTS.prepare(
+      "INSERT INTO ev (day, name, page, ref, meta, country, ua_class) VALUES (date('now'), ?, ?, '', ?, '', 'human')"
+    )
+      .bind(evName, safePath, metaJson)
+      .run()
+      .catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(writePromise);
+    }
+  }
+  return new Response(null, { status: 204, headers: noStoreHeaders });
+}
+
+function goneIndustrialComplianceResponse(pathname) {
+  if (
+    /^\/zh(?:\/|$|\.html$)/i.test(pathname) ||
+    /^\/en\/agents(?:\/|$|\.html$)/i.test(pathname) ||
+    pathname === "/agents" ||
+    pathname === "/agents/" ||
+    pathname === "/agents.html" ||
+    /^\/agents\/compliance(?:\.(?:html|md)|\/)?$/i.test(pathname) ||
+    /(?:^|\/)(?:cbam-supplier-data|eudr-geolocation-evidence)(?:\.(?:html|md)|\/)?$/i.test(pathname) ||
+    /^\/downloads\/cbam-supplier-request-[a-z-]+\.txt$/i.test(pathname) ||
+    /^\/(?:css|js)\/eu-evidence\.(?:css|js)$/i.test(pathname)
+  ) {
+    return new Response("Gone", {
+      status: 410,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+        "x-robots-tag": "noindex",
+      },
+    });
+  }
+  return null;
+}
+
+const LEGACY_WINTER_SHORTLINKS = new Map([
+  ["/winter", "/winter-energiesparen.html"],
+  ["/winter/", "/winter-energiesparen.html"],
+  ["/entfeuchter", "/guide/luftentfeuchter-ratgeber.html"],
+  ["/entfeuchter/", "/guide/luftentfeuchter-ratgeber.html"],
+  ["/luftentfeuchter", "/guide/luftentfeuchter-ratgeber.html"],
+  ["/luftentfeuchter/", "/guide/luftentfeuchter-ratgeber.html"],
+  ["/keller-feucht", "/guide/luftentfeuchter-keller.html"],
+  ["/keller-feucht/", "/guide/luftentfeuchter-keller.html"],
+  ["/thermostat-check", "/guide/smarte-heizkoerperthermostate-lohnen-sich.html"],
+  ["/thermostat-check/", "/guide/smarte-heizkoerperthermostate-lohnen-sich.html"],
+  ["/waesche-kosten", "/waeschetrockner-oder-luftentfeuchter.html"],
+  ["/waesche-kosten/", "/waeschetrockner-oder-luftentfeuchter.html"],
+]);
 
 export default {
   async fetch(request, env, ctx) {
-    if (isAnalyticsPath(new URL(request.url).pathname)) return analyticsResponse(request, env);
+    const reqPath = new URL(request.url).pathname;
+    if (reqPath === "/_t") return handleAffiliateBeacon(request, env, ctx);
+    if (isAnalyticsPath(reqPath)) return analyticsResponse(request, env);
     const scanned = scannerResponse(request);
     if (scanned) return scanned;
     const memberResponse=await memberRoute(request,env,'eco');if(memberResponse)return memberResponse;
-    if(memberPage(new URL(request.url).pathname))return secureMemberPage(await env.ASSETS.fetch(request));
+    if(memberPage(reqPath))return secureMemberPage(await env.ASSETS.fetch(request));
     const url = new URL(request.url);
 
     // API routes run before the canonical-URL rewriting (which would otherwise
@@ -2056,6 +2176,16 @@ export default {
       return handleEvent(request, env, ctx);
     }
 
+    const industrialGone = goneIndustrialComplianceResponse(url.pathname);
+    if (industrialGone) return industrialGone;
+
+    const legacyTarget = LEGACY_WINTER_SHORTLINKS.get(url.pathname.toLowerCase());
+    if (legacyTarget) {
+      const dest = new URL(legacyTarget, "https://getecoback.com");
+      dest.search = url.search;
+      return Response.redirect(dest.toString(), 301);
+    }
+
     let changed = false;
 
     if (url.protocol === "http:") {
@@ -2066,26 +2196,6 @@ export default {
     if (url.hostname === "www.getecoback.com") {
       url.hostname = "getecoback.com";
       changed = true;
-    }
-
-    if (
-      url.pathname === "/zh/agents" ||
-      url.pathname === "/zh/agents/" ||
-      url.pathname === "/en/agents" ||
-      url.pathname === "/en/agents/" ||
-      url.pathname === "/agents" ||
-      url.pathname === "/agents/" ||
-      url.pathname === "/zh/agents.html" ||
-      url.pathname === "/en/agents.html" ||
-      url.pathname === "/agents.html"
-    ) {
-      return new Response("Gone", {
-        status: 410,
-        headers: {
-          "content-type": "text/plain; charset=utf-8",
-          "x-robots-tag": "noindex",
-        },
-      });
     }
 
     const path = url.pathname;

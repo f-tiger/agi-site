@@ -68,7 +68,7 @@ def cellar_drain_route():
         '<p>Reicht der vorhandene Tankbetrieb, kannst du ihn weiter nutzen. Bei nassen Wänden, möglichem Wassereintritt oder '
         'sichtbarem Schimmel zuerst <a href="/guide/luftentfeuchter-gegen-schimmel.html">die Feuchteursache klären</a>.</p>'
         f'<nav aria-label="Hinweis teilen"><a href="{e(target)}">Direktlink zum Ablauf-Check</a> · '
-        f'<a href="{e(reddit)}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>'
+        f'<a href="{e(reddit)}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>'
     )
 
 

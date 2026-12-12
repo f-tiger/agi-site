@@ -7,6 +7,8 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/fenster-zugluft-mie
 ## Welche tesamoll-Dichtung passt bei 4 mm Spalt?
 
 **Bei 4 mm liegen P und D im angegebenen Bereich.** Für diese selbstklebenden tesamoll-Gummidichtungen nennt tesa beim E-Profil **1–3,5 mm**, beim P-Profil **2–5 mm** und beim D-Profil **3–7 mm**. Ein 4-mm-Spalt liegt über der Herstellerangabe für das E-Profil. Die Werte gelten für diese tesa-Produkte.
+**Für gemessene 2–5 mm Fensterfugen — tesamoll P-Profil Gummidichtung für Fenster & Türen**Selbstklebende EPDM-Gummidichtung (P-Profil) für undichte Rahmenfugen; Entwässerungsschlitze freilassen.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 Bestimme das Spaltmaß an der vorgesehenen Dichtlinie bei geschlossenem Flügel an mehreren Stellen. Der Papier-Klemmtest zeigt den Anpressdruck grob an. Für die Größenwahl brauchst du das gemessene Spaltmaß. Wenn der Flügel schon schwer schließt, lass den Beschlag prüfen.
 

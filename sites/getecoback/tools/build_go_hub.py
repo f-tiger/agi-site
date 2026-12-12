@@ -196,7 +196,7 @@ def render() -> str:
         pick_items.append(
             f'<div class="go-pick">'
             f'<div class="go-pick-txt"><strong>{escape(model_name)}</strong><span>{escape(use_case)}</span></div>'
-            f'<a class="go-pick-cta" href="{escape(amz_url, quote=True)}" target="_blank" rel="sponsored noopener" '
+            f'<a class="go-pick-cta" href="{escape(amz_url, quote=True)}" target="_blank" rel="sponsored nofollow noopener" '
             f'data-go-pick="{escape(pick_id, quote=True)}" data-affiliate-event="affiliate_outbound_click" '
             f'data-store-tag="{TAG}" data-slot="hero_quickpick">'
             f'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a>'

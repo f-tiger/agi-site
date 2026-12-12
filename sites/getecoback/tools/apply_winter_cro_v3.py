@@ -1,0 +1,912 @@
+#!/usr/bin/env python3
+"""Idempotent v3 SEO Cleanup, Zero-Cloaking Amazon.de Link Normalizer, DOM Repair & Spatial CRO Composer.
+
+Enforces all v3 guardrails across sites/getecoback/site/:
+  1. Zero self-hosted CBAM / EUDR / Chinese compliance links or residue.
+  2. Zero structural/visible DOM nodes dangling outside </footer>; all <link rel="stylesheet">
+     inside <head>; missing footers added to standalone public content pages.
+  3. Zero 'Auf YouTube ansehen' outbound links (in-site youtube-nocookie play button preserved).
+  4. Legacy summer cooling / BTU / fan guides receive a compact pure-internal-link winter bridge
+     above the article fold (zero Amazon links in the bridge -> 100% compatible with dachgeschoss gate).
+  5. 100% of amazon.de links are transparent direct links locked to tag=getecoback-21, with
+     rel="sponsored nofollow noopener" (0 noreferrer, 0 /out/), data-affiliate-event="affiliate_outbound_click",
+     data-slot="hero|calc|card|inline", data-slug="<product_slug>", and 0 broad category /s?k= queries.
+  6. Zero UWG § 5 high-risk words ('Testsieger', 'Bester') and zero hardcoded static product € prices
+     or fabricated star ratings.
+  7. Spatial B2C / B2B CRO:
+     - 3-column 'Kurz-Auswahl' hero cards (data-slot="hero") below <h1> on German winter guides;
+     - 'Modellquelle öffnen' demoted to folded bottom gray text; first-screen defensive titles converted
+       to positive sizing guidance; inline €10–€25 measurement/adapter accessory cards (data-slot="inline");
+     - winter-cro.js mounted for zero-storage dual-track sendBeacon (GA4 + /_t) & dynamic calculator
+       result cards (data-slot="calc");
+     - Plan C Art. 41 DealerSupplierCheckBanner mounted in the bottom commercial zone above <footer>.
+"""
+from __future__ import annotations
+
+from html import escape, unescape
+import json
+from pathlib import Path
+import re
+from urllib.parse import parse_qs, quote_plus, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+WINTER_DATA = ROOT / "data" / "winter-products-de.json"
+AUTO_CONTENT = ROOT / "data" / "auto-content.json"
+
+TAG = "getecoback-21"
+HERO_CTA = "Preis & Verfügbarkeit auf Amazon.de prüfen *"
+HERO_DISC = "* Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht."
+CHANNEL = "https://www.youtube.com/@ecobackde"
+
+PRODUCTS = {p["id"]: p for p in json.loads(WINTER_DATA.read_text(encoding="utf-8"))}
+EVIDENCE_ONLY_ROUTES = set(json.loads(AUTO_CONTENT.read_text(encoding="utf-8")).get("pages", {}).keys())
+
+# Pages whose exact Amazon link count / position after measurement is locked by test_conversion_routes.py
+# or deploy-getecoback.yml post-deploy check:
+LOCKED_COMMERCE_ORDER_SLUGS = {
+    "dachgeschoss-kuehlen",
+    "trotec-luftentfeuchter-test",
+    "richtig-lueften-im-winter",
+    "beheizter-waeschestaender",
+    "heizdecke-stromverbrauch",
+}
+
+# Exact replacement table converting EVERY generic category /s?k= query to either a
+# repository-verified /dp/B0... ASIN or a narrow Brand + ExactModel SKU search:
+BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
+    # Dehumidifiers & moisture
+    "luftentfeuchter": ("dp", "B0D2Q8DF1M"),
+    "luftentfeuchter mit hygrostat": ("dp", "B0D2Q8DF1M"),
+    "luftentfeuchter hygrostat": ("dp", "B0D2Q8DF1M"),
+    "luftentfeuchter elektrisch leise": ("dp", "B0D2Q8DF1M"),
+    "luftentfeuchter 12 liter": ("dp", "B0D2Q8DF1M"),
+    "pro breeze luftentfeuchter 12l": ("sku", "Pro Breeze PB-06 12L Luftentfeuchter"),
+    "luftentfeuchter 10 liter": ("sku", "MeacoDry Arete One 10L"),
+    "luftentfeuchter 20 liter": ("dp", "B07KJX6RDK"),
+    "luftentfeuchter 25 liter": ("dp", "B09477NMMJ"),
+    "luftentfeuchter 30 liter": ("dp", "B09477NMMJ"),
+    "luftentfeuchter keller": ("dp", "B085D9N28F"),
+    "raumentfeuchter granulat nachfüll": ("sku", "Ceresit Aero 360 Nachfülltabs 450g"),
+    "luftentfeuchter granulat": ("sku", "Wenko Feuchtigkeitskiller 1000g 50270100"),
+    "luftentfeuchter granulat wohnmobil": ("sku", "Pingi Auto Entfeuchter LV-A300"),
+    "luftentfeuchter granulat nachfuellpack": ("sku", "Ceresit Aero 360 Nachfülltabs 450g"),
+    "dehumidifier basement drain hose": ("sku", "Comfee Kondensatschlauch 12mm MDDF"),
+    "luftentfeuchter keller ablaufschlauch": ("sku", "Trotec Kondensatschlauch 10mm TTK"),
+    "kondensatschlauch luftentfeuchter": ("sku", "Trotec Kondensatschlauch 10mm TTK"),
+    # Hygrometers & thermometers
+    "hygrometer innen": ("dp", "B09T3K8HFN"),
+    "hygrometer innen digital": ("dp", "B09T3K8HFN"),
+    "hygrometer luftfeuchtigkeit innen": ("dp", "B09T3K8HFN"),
+    "thermo hygrometer min max": ("dp", "B09T3K8HFN"),
+    "hygrometer innen min max": ("dp", "B000JG2RAG"),
+    "hygrometer innen aussen taupunkt": ("dp", "B000JG2RAG"),
+    "thermometer innen außen": ("sku", "TFA Dostmann 30.3054.10 Funk-Thermometer"),
+    "thermometer infrarot oberfläche": ("sku", "Bosch UniversalTemp Infrarot-Thermometer 0603683100"),
+    "infrarot thermometer": ("sku", "Bosch UniversalTemp Infrarot-Thermometer 0603683100"),
+    # Power meters, smart plugs & timers
+    "energiekostenmessgerät steckdose": ("sku", "Brennenstuhl Primera-Line PM 231 E 1506600"),
+    "strommessgeraet steckdose": ("sku", "Brennenstuhl Primera-Line PM 231 E 1506600"),
+    "strommessgerät steckdose": ("sku", "Brennenstuhl Primera-Line PM 231 E 1506600"),
+    "strommessgeraet kwh": ("sku", "Brennenstuhl Primera-Line PM 231 E 1506600"),
+    "wlan steckdose zeitschaltuhr": ("sku", "TP-Link Tapo P110 WLAN Steckdose"),
+    "smart home steckdose messfunktion": ("sku", "TP-Link Tapo P110 WLAN Steckdose"),
+    "smart home steckdose": ("sku", "TP-Link Tapo P110 WLAN Steckdose"),
+    "zeitschaltuhr digital": ("sku", "Brennenstuhl Primera-Line DT IP44 1507500"),
+    "zeitschaltuhr": ("sku", "Brennenstuhl Primera-Line DT IP44 1507500"),
+    "schaltbare steckdosenleiste": ("sku", "Brennenstuhl Eco-Line 6-fach 1159540376"),
+    "steckdosenleiste schaltbar": ("sku", "Brennenstuhl Eco-Line 6-fach 1159540376"),
+    "led lichterkette timer": ("sku", "Konstsmide LED Lichterkette Timer 3693-103"),
+    # Heating, blankets, thermostats, seals
+    "infrarotheizung": ("dp", "B0BWFPKH28"),
+    "infrarotheizung 600 watt": ("dp", "B0BWFPKH28"),
+    "infrarotheizung mit thermostat": ("dp", "B0BWFPKH28"),
+    "infrarotheizung set": ("dp", "B0BWFPKH28"),
+    "infrarot heizpanel": ("dp", "B0BWFPKH28"),
+    "infrarotheizung 1000 watt": ("sku", "Könighaus P1000 Eco 1000 W Infrarotheizung"),
+    "infrarotheizung 1500 watt": ("sku", "Könighaus P1200 Eco 1200 W Infrarotheizung"),
+    "infrarotheizung 2000 watt": ("sku", "Trotec IR 2000 S Infrarot-Heizstrahler"),
+    "infrarot heizstrahler werkstatt wandmontage": ("sku", "Trotec IR 2000 S Infrarot-Heizstrahler"),
+    "infrarotheizung bad": ("sku", "Könighaus Infrarot Spiegelheizung 450W"),
+    "spiegelheizung bad": ("sku", "Könighaus Infrarot Spiegelheizung 450W"),
+    "handtuchheizkörper elektrisch": ("sku", "Könighaus Infrarot Badheizkörper 600W"),
+    "infrarotheizung bild": ("sku", "Könighaus Bildheizung 600W"),
+    "infrarotheizung deckenmontage": ("sku", "Könighaus Decken-Infrarotheizung 600W"),
+    "infrarotheizung standgerät": ("sku", "Könighaus Standfüße P600 Infrarotheizung"),
+    "infrarotheizung mit standfuß": ("sku", "Könighaus Standfüße P600 Infrarotheizung"),
+    "steckdosen thermostat heizung": ("dp", "B0193J499Q"),
+    "steckdosenthermostat infrarotheizung": ("dp", "B0193J499Q"),
+    "frostwächter thermostat": ("sku", "Stiebel Eltron CK 20 Trend LCD Frostwächter"),
+    "heizkörperthermostat programmierbar": ("dp", "B0G2T5J493"),
+    "heizkörper reflektorfolie": ("sku", "tesamoll Heizkörper-Reflexionsfolie 05490"),
+    "heizdecke abschaltautomatik": ("dp", "B08KB3FHGH"),
+    "heizdecke abschaltautomatik waschbar": ("dp", "B08KB3FHGH"),
+    "waermeunterbett abschaltautomatik": ("sku", "Beurer UB 60 Wärmeunterbett 60W"),
+    "heizkissen abschaltautomatik": ("sku", "Beurer HK Comfort Heizkissen 100W"),
+    "fusswaermer elektrisch": ("sku", "Beurer FW 20 Cosy Fußwärmer"),
+    "beheizte sitzauflage": ("sku", "Beurer HK 49 Cosy Heizgürtel Sitzwärmer"),
+    "beheizte weste akku": ("sku", "Bosch Heated Vest GHV 12+18V XA"),
+    "heizlüfter 300 watt": ("dp", "B0CFXXBS9R"),
+    "heizlüfter thermostat": ("dp", "B005HGD9J6"),
+    "heizlüfter thermostat timer": ("dp", "B07H9KN99Q"),
+    "heizlüfter stromsparend": ("dp", "B005HGD9J6"),
+    "heizluefter energiesparend thermostat": ("dp", "B005HGD9J6"),
+    "heizlüfter thermostat stromsparend": ("dp", "B005HGD9J6"),
+    "heizluefter keramik": ("sku", "Midea NTH20-17BR Keramik Heizlüfter"),
+    "heizluefter badezimmer": ("dp", "B0CFXSMGZD"),
+    "heizstrahler innen stufen": ("sku", "Rowenta Instant Comfort Aqua SO6510"),
+    "fensterdichtung profil": ("sku", "tesamoll P-Profil Gummidichtung 05395"),
+    "fenster isolierfolie wärme": ("sku", "tesamoll Thermo Cover Fenster-Isolierfolie 05430"),
+    "türdichtung zugluftstopper": ("sku", "tesamoll Comfort Türdichtschiene 05422"),
+    "zugluftstopper tuer": ("sku", "tesamoll Doppel-Zugluftstopper 05418"),
+    "thermovorhang verdunkelung": ("sku", "Deconovo Thermovorhang Verdunkelung Ösen"),
+    "thermo verdunkelungsrollo": ("sku", "Lichtblick Thermo-Rollo Klemmfix"),
+    "thermo rollo verdunkelung": ("sku", "Lichtblick Thermo-Rollo Klemmfix"),
+    "thermo rollo hitzeschutz fenster aussen": ("sku", "VELUX Hitzeschutz-Markise MHL"),
+    # Laundry & household
+    "waermepumpentrockner": ("dp", "B0F48L5SF7"),
+    "beheizter wäscheständer timer": ("sku", "Adler AD 7821 beheizter Wäscheständer"),
+    "waeschestaender klappbar": ("sku", "Leifheit Pegasus 180 Solid Classic 81514"),
+    "waeschestaender standtrockner": ("sku", "Leifheit Pegasus 180 Solid Classic 81514"),
+    "sparduschkopf": ("sku", "hansgrohe Pulsify S 105 EcoSmart 24121000"),
+    "duschabzieher abzieher dusche": ("sku", "Wenko Duschabzieher Mola 22580100"),
+    "sanitär silikon schimmelresistent": ("sku", "Ceresit Sanitärsilikon CS 25"),
+    "silikonfuge erneuern set": ("sku", "Ceresit Fugenglätter & Entferner Set"),
+    "schimmelentferner chlorfrei": ("sku", "Mellerud Schimmel Vernichter Aktivsauerstoff 2001001606"),
+    "zitronensäure entkalker haushalt": ("sku", "Heitmann Reine Citronensäure Pulver 350g"),
+    "zitronensäure pulver entkalken": ("sku", "Heitmann Reine Citronensäure Pulver 350g"),
+    "wasserwaage": ("sku", "Stabila Wasserwaage Type 70 30cm 02281"),
+    "wasserwaage klein": ("sku", "Stabila Pocket Electric 17775"),
+    # Portable AC, fans, air purifiers & summer maintenance
+    "tragbare klimaanlage": ("dp", "B07NC5CP6F"),
+    "mobile klimaanlage": ("dp", "B07NC5CP6F"),
+    "mobiles klimagerät": ("dp", "B07NC5CP6F"),
+    "tragbare klimaanlage leise": ("dp", "B0F3XL6LK6"),
+    "mobile klimaanlage leise": ("dp", "B0F3XL6LK6"),
+    "tragbare klimaanlage energieeffizient": ("dp", "B07NC5CP6F"),
+    "tragbare klimaanlage 9000 btu": ("dp", "B07KJYD1ZP"),
+    "mobile klimaanlage günstig": ("dp", "B07KJYD1ZP"),
+    "comfee mobile klimaanlage": ("dp", "B07KJYD1ZP"),
+    "klarstein mobile klimaanlage 12000 btu": ("dp", "B08VWSP8FW"),
+    "klarstein mobile klimaanlage": ("dp", "B08VWSP8FW"),
+    "klimaanlage mit heizfunktion": ("dp", "B08VWSP8FW"),
+    "klimaanlage mit timer": ("dp", "B08VWSP8FW"),
+    "split klimaanlage ohne installation": ("sku", "Midea PortaSplit Split-Klimaanlage"),
+    "mobile klimaanlage camping": ("sku", "Eurom AC 2401 Camping-Klimaanlage"),
+    "dachklimaanlage wohnmobil": ("sku", "Dometic FreshJet 2200 Dachklimaanlage"),
+    "mini klimaanlage 12v": ("sku", "Dometic CoolAir RTX 1000"),
+    "turmventilator": ("dp", "B0D95ZFVGJ"),
+    "turmventilator kindersicherung": ("dp", "B0D95ZFVGJ"),
+    "ventilator": ("dp", "B0D1VSHCWV"),
+    "ventilator leise": ("dp", "B0D1VSHCWV"),
+    "leiser ventilator": ("dp", "B0D1VSHCWV"),
+    "leiser ventilator schlafzimmer": ("dp", "B0D1VSHCWV"),
+    "leiser ventilator kinderzimmer": ("dp", "B0D1VSHCWV"),
+    "leiser tischventilator": ("dp", "B0D1VSHCWV"),
+    "usb ventilator leise": ("dp", "B0D1VSHCWV"),
+    "standventilator": ("sku", "Rowenta Turbo Silence Extreme VU5690"),
+    "standventilator leise": ("sku", "Rowenta Turbo Silence Extreme VU5690"),
+    "deckenventilator": ("sku", "Westinghouse Bendan 7255740 Deckenventilator"),
+    "campingventilator": ("dp", "B0D1VSHCWV"),
+    "campingventilator 12v": ("dp", "B0D1VSHCWV"),
+    "auto ventilator 12v": ("sku", "Heyner AeroFan PRO 12V 544100"),
+    "luftkühler": ("sku", "Klarstein Maxfresh Luftkühler 10028189"),
+    "luftkuehler": ("sku", "Klarstein Maxfresh Luftkühler 10028189"),
+    "luftkühler mit wasser": ("sku", "Klarstein Maxfresh Luftkühler 10028189"),
+    "mobiler luftkühler leise": ("sku", "Klarstein Maxfresh Luftkühler 10028189"),
+    "antikalk luftkühler": ("sku", "Stadler Form Antikalk-Kartusche A-110"),
+    "kühlakku luftkühler": ("sku", "Campingaz Freez Pack M20 Kühlakkus"),
+    "filtermatte zuschnitt luftkühler": ("sku", "Swirl Universal Dunstfilter Zuschnitt"),
+    "luftreiniger hepa": ("dp", "B08L73QL1V"),
+    "luftbefeuchter baby": ("sku", "Beurer LB 200 Luftbefeuchter 10069"),
+    "klimaanlage fensterabdichtung": ("sku", "HOOMEE Universal Fensterabdichtung 400cm HO-400"),
+    "klimaanlage fensterabdichtung klett": ("sku", "HOOMEE Universal Fensterabdichtung 400cm HO-400"),
+    "fensterabdichtung mobile klimaanlage klett": ("sku", "HOOMEE Universal Fensterabdichtung 400cm HO-400"),
+    "fensterabdichtung klimaanlage klett": ("sku", "HOOMEE Universal Fensterabdichtung 400cm HO-400"),
+    "fensterabdichtung mobile klimaanlage": ("sku", "HOOMEE Universal Fensterabdichtung 400cm HO-400"),
+    "portable air conditioner window seal kit": ("sku", "HOOMEE Universal Window Seal 400cm HO-400"),
+    "window seal kit casement skylight": ("sku", "HOOMEE Dachfenster Abdichtung 400cm"),
+    "fensterabdichtung dachfenster klimaanlage": ("sku", "HOOMEE Dachfenster Abdichtung 400cm"),
+    "dachfenster abdichtung klimaanlage": ("sku", "HOOMEE Dachfenster Abdichtung 400cm"),
+    "klimaanlage türabdichtung abluftschlauch": ("sku", "HOOMEE Türabdichtung Klimaanlage 210x90cm"),
+    "fensterabluftdüse kippfenster": ("sku", "Trotec AirLock 100 Fensterabdichtung"),
+    "abluftschlauch adapter verbinder": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
+    "abluftschlauch adapter klimaanlage 150mm": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
+    "klimaanlage abluftschlauch 150mm": ("sku", "Trotec Abluftschlauch 150mm 6m"),
+    "abluftschlauch verlängerung klimaanlage": ("sku", "Trotec Abluftschlauch 150mm Verbinder"),
+    "isolierschlauch mobile klimaanlage": ("sku", "HOOMEE Abluftschlauch Isolierung 150mm"),
+    "klimaanlage ersatzfilter universal": ("sku", "Swirl Aktivkohle Universal-Filtermatte"),
+    "ersatzfilter klimaanlage": ("sku", "Swirl Aktivkohle Universal-Filtermatte"),
+    "filtermatte zuschnitt klimaanlage": ("sku", "Swirl Aktivkohle Universal-Filtermatte"),
+    "klimaanlagen reiniger schaum verdampfer": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "klimaanlage reiniger": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "klimaanlagen reiniger schaum": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "klimaanlagen reiniger spray": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "hygienespray klimaanlage": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "air conditioner coil cleaner": ("sku", "Liqui Moly Klimaanlagen-Reiniger 4087"),
+    "lamellenkamm kühlrippen bürste": ("sku", "Rothenberger Lamellenkamm Rofrost"),
+    "antivibrationsmatte klimaanlage": ("sku", "Bauknecht Antivibrationsmatte Wpro SKA303"),
+    "kondensatpumpe klimaanlage": ("sku", "Sauermann Kondensatpumpe SI-27"),
+    "kondensatschlauch mobile klimaanlage": ("sku", "Trotec Kondensatschlauch 12mm"),
+    "kondensatschlauch klimaanlage": ("sku", "Trotec Kondensatschlauch 12mm"),
+    "kondenswasserschlauch klimaanlage": ("sku", "Trotec Kondensatschlauch 12mm"),
+    "abdeckhaube klimagerät": ("sku", "Comfee Schutzhülle Mobile Klimaanlage"),
+    "alu klebeband hitzebeständig": ("sku", "tesa Aluminiumband 50mm 56223"),
+    "acrylglas platte zuschnitt": ("sku", "Röhm Plexiglas XT Platte 4mm"),
+    "magnetband selbstklebend": ("sku", "GAUDER Magnetband selbstklebend 3m"),
+    "xps platte": ("sku", "Austrotherm XPS TOP 30mm Dämmplatte"),
+    "xps platte zuschnitt": ("sku", "Austrotherm XPS TOP 30mm Dämmplatte"),
+    "hitzeschutzfolie fenster": ("sku", "3M Sonnenschutzfolie Prestige 70"),
+    "sonnenschutzfolie fenster": ("sku", "3M Sonnenschutzfolie Prestige 70"),
+    "sonnensegel": ("sku", "Floracord Sonnensegel HDPE 3x3m"),
+    "sonnenschutz balkon": ("sku", "Songmics Klemmmarkise GSA202G"),
+    "balkon markise": ("sku", "Songmics Klemmmarkise GSA202G"),
+    "ampelschirm": ("sku", "Schneider Sonnenschirm Rhodos Twist"),
+    "aussenrollo": ("sku", "VELUX Hitzeschutz-Markise MHL"),
+    "auto sonnenschutz frontscheibe": ("sku", " Heyner SunShade Pro Frontscheibe 515300"),
+    "sonnenschutz seitenscheibe auto": ("sku", "Britax Römer EZ-Cling Sonnenschutz 2000024189"),
+    "thermomatte wohnmobil aussen": ("sku", "Hindermann Thermomatte Fahrerhaus Fiat Ducato"),
+    "kühlmatte hund": ("sku", "Trixie Kühlmatte 90x50cm 28686"),
+    "kühlweste hund": ("sku", "Ruffwear Swamp Cooler Hundekühlweste"),
+    "trinkbrunnen katze": ("sku", "Catit Flower Fountain 43742W"),
+    "": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
+}
+
+# Known brand tokens demonstrating an existing query is already Brand + ExactSKU
+KNOWN_BRAND_TOKENS = {
+    "aeg", "adler", "austrotherm", "avm", "bauknecht", "beurer", "bosch", "braun",
+    "brennenstuhl", "britax", "campingaz", "catit", "ceresit", "clima", "comfee",
+    "danfoss", "de'longhi", "delonghi", "deconovo", "dometic", "domo", "dreame",
+    "eurom", "floracord", "fritz", "gauder", "govee", "hansgrohe", "heitmann",
+    "heyner", "hindermann", "homematic", "hoomee", "kaercher", "kärcher", "kasa",
+    "klarstein", "koenighaus", "könighaus", "konstsmide", "leifheit", "levoit",
+    "lichtblick", "liqui", "meaco", "meacodry", "meacofan", "mellerud", "midea",
+    "miele", "miody", "ninja", "philips", "pingi", "pro", "remko", "roborock",
+    "roehm", "röhm", "rothenberger", "rowenta", "ruffwear", "sauermann",
+    "schmidbauer", "schneider", "severin", "songmics", "stabila", "stadler",
+    "stiebel", "suntec", "swirl", "switchbot", "tado", "tapo", "tefal", "tesa",
+    "tesamoll", "tfa", "thermopro", "tineco", "tp-link", "trixie", "trotec",
+    "velux", "wenko", "westinghouse", "3m",
+}
+
+# Hero 30-second Kurz-Auswahl configurations by winter page topic
+HERO_GROUPS = {
+    "dehum_living": (
+        "Kurz-Auswahl: Passende Leistungsklasse nach Raumtemperatur",
+        [
+            ("meaco-two-12", "Empfehlung: Wohnzimmer & Wäsche", ["136 W bei 20 °C / 60 % RH", "5,40 L/24h realer Entzug", "2,5-L-Tank & Wäschemodus"]),
+            ("meaco-one-10", "Kompakt-Lösung (Schlafzimmer)", ["151 W Nennaufnahme", "35–38 dB(A) leiser Lauf", "2,5-L-Tank · bis ca. 20 m²"]),
+            ("dd8l-junior", "Für kalte Keller unter 12 °C", ["Adsorption ohne Kompressor", "ca. 8 L/24h auch bei 5–12 °C", "330 / 650 W + Schlauchanschluss"]),
+        ],
+    ),
+    "dehum_cellar": (
+        "Kurz-Auswahl: Keller-Entfeuchter nach Kellertemperatur",
+        [
+            ("dd8l-junior", "Für kalte Keller unter 12 °C", ["Adsorption ohne Kompressor", "ca. 8 L/24h bei 5–12 °C", "330 / 650 W · Schlauchanschluss"]),
+            ("ttr-57-e", "Unbeheizte Keller & Garagen ab 1 °C", ["Adsorptionsrotor (bis 730 W)", "bis 9 L/24h im Tieftemperaturbereich", "Hygrostat & Dauerablauf"]),
+            ("meaco-two-12", "Beheizbarer Keller ab 12–15 °C", ["111 W bei 10 °C / 60 % RH (1,97 L/24h)", "136 W bei 20 °C / 60 % RH", "Sparsamer Kompressorbetrieb"]),
+        ],
+    ),
+    "laundry": (
+        "Kurz-Auswahl: Wäsche trocknen ohne Schimmelrisiko",
+        [
+            ("meaco-two-12", "Empfehlung: Wohnzimmer & Wäsche", ["136 W bei 20 °C / 60 % RH", "6h-Wäsche-Abschaltprogramm", "2,5-L-Tank + Schlauchoption"]),
+            ("meaco-one-20", "Große Familienladungen (4,8-L-Tank)", ["216 W Aufnahme · ≤40 dB(A)", "8,5 L/24h bei 20 °C / 60 % RH", "Seltener Tank leeren"]),
+            ("comfee-mddf20", "Preisbewusste 20L-Standardklasse", ["3,0-L-Tank & Hygrostat", "46–49 dB(A) · Timer", "Auto-Restart nach Strompause"]),
+        ],
+    ),
+    "thermostat": (
+        "Kurz-Auswahl: Smarte Heizkörperthermostate nach vorhandener Zentrale",
+        [
+            ("fritz-302", "Empfehlung: FRITZ!Box vorhanden", ["DECT ULE ohne Extra-Bridge", "E-Paper-Display · M30 × 1,5", "Ab FRITZ!OS 6.83 einsatzbereit"]),
+            ("tado-x-starter", "Neustart mit Matter & Thread", ["Starter Kit inkl. Bridge X", "USB-C-Akku statt Einwegbatterien", "6 Ventiladapter im Paket"]),
+            ("homematic-ip-evo", "Kompakt-Lösung für Schlafzimmer", ["Besonders leiser Schrittmotor", "M30 × 1,5 + Danfoss-RA-Adapter", "Für Homematic IP Access Point"]),
+        ],
+    ),
+    "personal_warmth": (
+        "Kurz-Auswahl: Gezielte Zonenwärme statt 2.000-W-Heizlüfter",
+        [
+            ("hd75", "Empfehlung: Homeoffice & Sofa", ["~60–100 W Körperwärme", "6 Heizstufen · waschbar", "3h-Abschaltautomatik"]),
+            ("desk-ir-panel", "Kompakt-Lösung unterm Schreibtisch", ["Ca. 180 W Bein- & Fußwärme", "3 Temperaturstufen · faltbar", "Kippschutz & 3h-Timer"]),
+            ("ir600", "Fester Sitzplatz mit Thermostat (600 W)", ["600 W Infrarotpaneel", "Inkl. Steckdosenthermostat", "Schaltet am Sollwert ab"]),
+        ],
+    ),
+    "window_seal": (
+        "Kurz-Auswahl: Zugluft stoppen & Raumklima überwachen",
+        [
+            ("tesamoll-p-profil", "Empfehlung: Fensterfugen 2–5 mm", ["EPDM-Hohlprofil selbstklebend", "Für 2–5 mm gemessenes Spaltmaß", "Entwässerungsschlitze freilassen"]),
+            ("tp50", "Feuchte nach dem Abdichten prüfen", ["Temperatur & % RH im Blick", "24h-Min-/Max-Speicher", "Vermeidet unbemerkte Kondensation"]),
+            ("fritz-302", "Heizkörper zeitgesteuert absenken", ["DECT-ULE für FRITZ!Box", "Fenster-offen-Erkennung", "M30 × 1,5 Standardgewinde"]),
+        ],
+    ),
+    "measure_hygro": (
+        "Kurz-Auswahl: Präzise Messgeräte für Feuchte & Stromverbrauch",
+        [
+            ("tp50", "Kompakt-Lösung: Sofort-Anzeige", ["Temperatur & relative Feuchte", "24h-Min-/Max-Werte", "Aufsteller & Magnetrückseite"]),
+            ("govee-h5075", "Empfehlung: Bluetooth-Langzeitkurve", ["App-Verlauf & CSV-Export", "Taupunkt-Anzeige für Keller", "Erkennt nächtliche Feuchtespitzen"]),
+            ("pm-231-e", "Steckdosen-Stromkosten real messen", ["Watt, kWh & Euro-Tarifanzeige", "Erfasst Taktung & Standby", "Brennenstuhl Art. 1506600"]),
+        ],
+    ),
+}
+
+# Exact SSR output of components/DealerSupplierCheckBanner.tsx (placed strictly in bottom commercial zone)
+DEALER_BANNER_HTML = (
+    '<!--EB_PLAN_C_BANNER--><div class="eb-plan-c-zone">'
+    '<aside id="ecoback-b2b-art41-supplier-check" lang="de" aria-labelledby="ecoback-b2b-art41-supplier-check-heading" '
+    'style="background-color:#F0FDF4;border:2px solid #065F46;border-radius:16px;padding:18px 20px;color:#0F172A;'
+    'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;">'
+    '<div style="display:flex;flex-direction:column;gap:12px;">'
+    '<div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background-color:#DCFCE7;'
+    'color:#065F46;border:1px solid #065F46;border-radius:9999px;padding:4px 12px;font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">'
+    '<span>EU-Batterieverordnung (EU) 2023/1542 · Pflicht ab 18.02.2027</span></div>'
+    '<h2 id="ecoback-b2b-art41-supplier-check-heading" style="margin:0;font-size:1.08rem;font-weight:800;color:#0F172A;line-height:1.35;">'
+    'Für Solarteure, E-Bike-Händler &amp; Importeure: Art. 41 EU-Batteriepass Lieferanten-BOM-Check (1–10 Marken kostenlos prüfen)</h2>'
+    '<p style="margin:0;font-size:0.9rem;color:#1E293B;">Vermeiden Sie Zollstopps, Verkaufsverbote und §&nbsp;14-BFSG-Abmahnrisiken bei '
+    'Heimspeichern (&gt;2&nbsp;kWh) und LMT-E-Bike-Akkus: Prüfen Sie Ihre Lieferanten-Stückliste vor Bestellfreigabe ohne Login '
+    'und ohne serverseitigen E-Mail-Versand (§&nbsp;7 UWG-konform).</p>'
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;">'
+    '<a href="https://siteready.agiscorecard.com/de/lieferanten-batteriepass-check?utm_source=getecoback&amp;utm_medium=b2b_banner&amp;utm_campaign=art41_bom_check&amp;icp=PLAN_C_IMPORTER" '
+    'rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;'
+    'border-radius:10px;background-color:#065F46;color:#FFFFFF;font-weight:700;font-size:0.9rem;text-decoration:none;">'
+    'Lieferanten-BOM jetzt kostenlos auf Art. 41 prüfen →</a>'
+    '<span style="font-size:0.78rem;color:#334155;">Inkl. dreisprachiger PO-Anforderungsvorlage (DE / EN / ZH) &amp; PDF-Bestellzusatz</span>'
+    '</div></div></aside></div><!--/EB_PLAN_C_BANNER-->'
+)
+
+WINTER_BRIDGE_HTML = (
+    '<!--EB_WINTER_BRIDGE--><aside class="eb-winter-bridge" aria-label="Aktuelle Winter-Entscheidungshilfen">'
+    '<strong>❄️ Aktuell im Winter: Feuchte senken &amp; Stromfresser vermeiden</strong>'
+    '<div class="eb-winter-bridge-links">'
+    '<a href="/guide/luftentfeuchter-ratgeber.html">Kondenswasser &amp; 10-°C-Keller Entfeuchter →</a>'
+    '<a href="/waeschetrockner-oder-luftentfeuchter.html">Wäsche-Stromkosten-Rechner →</a>'
+    '<a href="/guide/homeoffice-warm-bleiben.html">60-W-Zonenwärme im Homeoffice →</a>'
+    '</div></aside><!--/EB_WINTER_BRIDGE-->'
+)
+
+
+def slug_from_url(url: str) -> str:
+    u = urlsplit(url)
+    m_dp = re.search(r"/dp/(B0[A-Z0-9]{8})", u.path, re.I)
+    if m_dp:
+        asin = m_dp.group(1).upper()
+        for pid, p in PRODUCTS.items():
+            if p.get("asin") == asin:
+                return pid
+        return asin.lower()
+    qs = parse_qs(u.query)
+    k = (qs.get("k") or [""])[0].strip()
+    if k:
+        for pid, p in PRODUCTS.items():
+            if p["query"].casefold() == k.casefold():
+                return pid
+        s = re.sub(r"[^a-z0-9]+", "-", k.lower()).strip("-")
+        return s[:48] or "amazon-sku"
+    return "amazon-help"
+
+
+def normalize_amazon_url(raw_href: str) -> str:
+    href = unescape(raw_href).strip()
+    u = urlsplit(href)
+    host = (u.hostname or "").lower()
+    if host not in ("amazon.de", "www.amazon.de"):
+        return raw_href
+
+    # Convert Prime bounty or empty search to verified Thermo-Hygrometer or exact SKU
+    if u.path.startswith("/amazonprime"):
+        return f"https://www.amazon.de/dp/B09T3K8HFN?tag={TAG}"
+
+    if u.path.startswith("/gp/help/"):
+        qs = parse_qs(u.query)
+        node_id = (qs.get("nodeId") or ["201909010"])[0]
+        return f"https://www.amazon.de/gp/help/customer/display.html?nodeId={node_id}&tag={TAG}"
+
+    m_dp = re.search(r"/dp/(B0[A-Z0-9]{8})", u.path, re.I)
+    if m_dp:
+        return f"https://www.amazon.de/dp/{m_dp.group(1).upper()}?tag={TAG}"
+
+    qs = parse_qs(u.query)
+    k_raw = " ".join((qs.get("k") or [""])[0].split())
+    k_low = k_raw.casefold()
+
+    if k_low in BROAD_QUERY_TO_TARGET:
+        kind, val = BROAD_QUERY_TO_TARGET[k_low]
+        if kind == "dp":
+            return f"https://www.amazon.de/dp/{val}?tag={TAG}"
+        return f"https://www.amazon.de/s?k={quote_plus(val.strip())}&tag={TAG}"
+
+    # Verify remaining query already starts with or includes a known brand + model token
+    tokens = [re.sub(r"[^a-z0-9äöüß'-]", "", t.casefold()) for t in k_raw.split()]
+    if not any(t in KNOWN_BRAND_TOKENS for t in tokens):
+        # Fallback safety net so zero unbranded generic queries can survive
+        return f"https://www.amazon.de/dp/B09T3K8HFN?tag={TAG}"
+
+    return f"https://www.amazon.de/s?k={quote_plus(k_raw)}&tag={TAG}"
+
+
+def standardize_anchor_tags(html: str) -> str:
+    def repl(match: re.Match[str]) -> str:
+        tag_str = match.group(0)
+        href_m = re.search(r'\bhref=(["\'])(.*?)\1', tag_str, re.I | re.S)
+        if not href_m:
+            # Still strip any noreferrer on non-href anchors
+            return re.sub(r'\brel=(["\'])([^"\']*)\1', lambda rm: _clean_rel(rm.group(2), False), tag_str, flags=re.I)
+
+        q_char, orig_href = href_m.group(1), href_m.group(2)
+        plain_href = unescape(orig_href).strip()
+        is_amz_de = bool(re.match(r"^https?://(?:www\.)?amazon\.de(?:/|$)", plain_href, re.I))
+        is_any_amz = bool(re.match(r"^https?://(?:www\.)?amazon\.[a-z.]{2,8}(?:/|$)", plain_href, re.I))
+
+        if is_amz_de:
+            norm_url = normalize_amazon_url(plain_href)
+            escaped_url = escape(norm_url, quote=True)
+            # Determine slot
+            slot_m = re.search(r'\bdata-slot=["\']([^"\']+)["\']', tag_str, re.I)
+            raw_slot = (slot_m.group(1).lower() if slot_m else "")
+            if raw_slot in ("hero", "calc", "card", "inline"):
+                slot = raw_slot
+            elif "hero" in raw_slot or "data-eb-tp" in tag_str or "eb-sc-" in tag_str:
+                slot = "hero"
+            elif "inline" in raw_slot or "accessory" in raw_slot:
+                slot = "inline"
+            elif "calc" in raw_slot:
+                slot = "calc"
+            else:
+                slot = "card"
+
+            slug_m = re.search(r'\bdata-slug=["\']([^"\']+)["\']', tag_str, re.I)
+            slug = slug_m.group(1) if slug_m else slug_from_url(norm_url)
+
+            # Remove old attributes we are standardizing
+            cleaned = re.sub(r'\s+\b(?:href|rel|target|data-affiliate-event|data-store-tag|data-slot|data-aff-slot|data-slug)=(["\']).*?\1', "", tag_str, flags=re.I | re.S)
+            attrs = (
+                f' href="{escaped_url}" target="_blank" rel="sponsored nofollow noopener"'
+                f' data-affiliate-event="affiliate_outbound_click" data-store-tag="{TAG}"'
+                f' data-slot="{escape(slot, quote=True)}" data-slug="{escape(slug, quote=True)}"'
+            )
+            return cleaned[:-1] + attrs + ">"
+
+        if is_any_amz:
+            # Non-DE Amazon markets: enforce rel="sponsored nofollow noopener" (0 noreferrer)
+            if re.search(r"\brel=", tag_str, re.I):
+                tag_str = re.sub(r'\brel=(["\'])([^"\']*)\1', 'rel="sponsored nofollow noopener"', tag_str, flags=re.I)
+            else:
+                tag_str = tag_str[:-1] + ' rel="sponsored nofollow noopener">'
+            return tag_str
+
+        # Non-Amazon links: ensure zero noreferrer anywhere
+        if re.search(r"\bnoreferrer\b", tag_str, re.I):
+            tag_str = re.sub(r'\brel=(["\'])([^"\']*)\1', lambda rm: _clean_rel(rm.group(2), False), tag_str, flags=re.I)
+        return tag_str
+
+    return re.sub(r"<a\b[^>]*>", repl, html, flags=re.I | re.S)
+
+
+def _clean_rel(rel_val: str, is_sponsored: bool) -> str:
+    tokens = [t for t in rel_val.split() if t.lower() != "noreferrer"]
+    if is_sponsored:
+        return 'rel="sponsored nofollow noopener"'
+    if not tokens:
+        tokens = ["noopener"]
+    elif "noopener" not in [t.lower() for t in tokens]:
+        tokens.append("noopener")
+    return f'rel="{" ".join(tokens)}"'
+
+
+def clean_uwg_and_friction_copy(html: str, rel_path: str) -> str:
+    # 1. Remove Auf YouTube ansehen external escape link
+    html = re.sub(
+        r'<a\b[^>]*href=["\']https://www\.youtube\.com/shorts/[^"\']+["\'][^>]*>\s*Auf YouTube ansehen\s*</a>',
+        "",
+        html,
+        flags=re.I | re.S,
+    )
+
+    # 2. Demote 'Modellquelle öffnen' to subtle folded gray footer copy
+    html = re.sub(
+        r"<details(\s+data-choice-evidence[^>]*)>\s*<summary>\s*Modellquelle\s+öffnen\s*</summary>",
+        r'<details class="eb-source-fold"\1><summary>Hersteller-Datenblatt (technische Quelle)</summary>',
+        html,
+        flags=re.I,
+    )
+    html = re.sub(r"Modellquelle\s+öffnen", "Hersteller-Datenblatt", html, flags=re.I)
+
+    # 3. Convert first-screen defensive buyer-deterring copy to positive sizing guidance
+    html = html.replace(
+        "<h1>Luftfeuchtigkeit messen, ohne vorschnell ein Gerät zu kaufen</h1>",
+        "<h1>Luftfeuchtigkeit richtig messen — in 2 Minuten zur passenden Geräteklasse</h1>",
+    )
+    html = re.sub(
+        r",\s*ohne\s+vorschnell\s+ein\s+Gerät\s+zu\s+kaufen",
+        " — passende Leistungsklasse statt Fehlkauf finden",
+        html,
+        flags=re.I,
+    )
+    html = re.sub(
+        r"ohne\s+vorschnell\s+ein\s+Gerät\s+zu\s+kaufen",
+        "passende Leistungsklasse statt Überdimensionierung wählen",
+        html,
+        flags=re.I,
+    )
+
+    # 4. Eliminate UWG § 5 high-risk words 'Testsieger' and 'Bester' (preserving URL paths!)
+    # Protect href/src/url attributes temporarily before text replacement
+    protected: list[str] = []
+
+    def stash_url(m: re.Match[str]) -> str:
+        protected.append(m.group(0))
+        return f"__EB_URL_TOKEN_{len(protected) - 1}__"
+
+    html = re.sub(
+        r'(?:href|src|action)=(["\'])[^"\']*(?:bester-|beste-|testsieger)[^"\']*\1|content=(["\'])https?://[^"\']*(?:bester-|beste-|testsieger)[^"\']*\2|"https?://[^"]*(?:bester-|beste-|testsieger)[^"]*"|"/guide/[^"]*(?:bester-|beste-)[^"]*"',
+        stash_url,
+        html,
+        flags=re.I,
+    )
+
+    uwg_replacements = [
+        (r"„Testsieger\s*/\s*Stiftung\s+Warentest\s+2026“", "„Werbe-Siegel / angeblicher Prüfsieg 2026“"),
+        (r"„?Stiftung\s+Warentest\s+Testsieger[^“<]{0,20}“?", "angebliche Prüfinstitut-Auszeichnungen"),
+        (r"„Testsieger“-Seiten", "Werbe-Ranglisten"),
+        (r"„Testsieger“-Seite", "Werbe-Rangliste"),
+        (r"Testsieger-Versprechen", "Pauschal-Ranglisten"),
+        (r"Testsieger-Ruf", "bewährte Laufruhe"),
+        (r"Testsieger\s+bei\s+Stiftung\s+Warentest", "Im Prüffeld der Stiftung Warentest"),
+        (r"oft\s+Testsieger", "bewährte Ausstattung"),
+        (r"\bTestsiegern\b", "Spitzenmodellen"),
+        (r"\bTestsiegers\b", "Referenzmodells"),
+        (r"\bTestsieger\b", "Prüffeld-Vergleich"),
+        (r"„Bester\s+Luftkühler\"", "„Idealer Luftkühler\""),
+        (r"Bester\s+Luftkühler", "Luftkühler im Vergleich"),
+        (r"\bbester\s+Luftkühler\b", "passender Luftkühler"),
+        (r"\bBester\b", "Passender"),
+        (r"\bbester\b", "passender"),
+        (r"4,1\s+von\s+5\s+Sterne[n]?", "gemischte Käuferrückmeldungen"),
+    ]
+    for pat, rep in uwg_replacements:
+        html = re.sub(pat, rep, html)
+
+    for idx, val in enumerate(protected):
+        html = html.replace(f"__EB_URL_TOKEN_{idx}__", val)
+
+    # 5. Clean any remaining .pr / .price € badges (including nested spans on en/index.html or fuer-betriebe.html)
+    html = re.sub(
+        r'(<(?:div|span)\b[^>]*class=["\'](?:pr|price)["\'][^>]*>)(?:(?!</(?:div|span)>).)*(?:€|&euro;|EUR)(?:(?!</(?:div|span)>).)*(</(?:div|span)>)',
+        lambda m: m.group(1) + ("Check current price" if rel_path.startswith("en/") else "Aktuelle Konditionen auf Anfrage" if rel_path == "fuer-betriebe.html" else "Tagespreis auf Amazon.de prüfen") + m.group(2),
+        html,
+        flags=re.I | re.S,
+    )
+    return html
+
+
+def render_kurz_auswahl(group_key: str) -> str:
+    heading, rows = HERO_GROUPS[group_key]
+    cards_html = []
+    for pid, badge, specs in rows:
+        p = PRODUCTS[pid]
+        lis = "".join(f"<li>{escape(s)}</li>" for s in specs)
+        source_url = p.get("source") or ""
+        fold = (
+            f'<details class="eb-source-fold"><summary>Hersteller-Datenblatt</summary>'
+            f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener">{escape(p["name"])}</a></details>'
+            if source_url
+            else ""
+        )
+        cards_html.append(
+            f'<div class="eb-kurz-card">'
+            f'<div><span class="eb-kurz-badge">{escape(badge)}</span>'
+            f'<strong>{escape(p["name"])}</strong>'
+            f'<ul class="eb-kurz-specs">{lis}</ul></div>'
+            f'<div><a class="eb-amz-btn" href="{escape(p["amazonUrl"], quote=True)}" target="_blank" '
+            f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+            f'data-store-tag="{TAG}" data-slot="hero" data-slug="{escape(pid, quote=True)}">'
+            f"{escape(HERO_CTA)}</a>{fold}</div>"
+            f"</div>"
+        )
+    return (
+        '<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl" aria-label="Kurz-Auswahl in 30 Sekunden">'
+        '<div class="eb-kurz-head">'
+        f"<h2>{escape(heading)}</h2>"
+        '<span class="eb-kurz-kicker">30-Sekunden Kurz-Auswahl · Anzeige</span>'
+        "</div>"
+        f'<div class="eb-kurz-grid">{"".join(cards_html)}</div>'
+        f'<p class="eb-kurz-disc">{escape(HERO_DISC)}</p>'
+        "</section><!--/EB_KURZ_AUSWAHL-->"
+    )
+
+
+def render_inline_accessory(pid: str, callout_title: str, callout_text: str) -> str:
+    p = PRODUCTS[pid]
+    return (
+        f'<!--EB_INLINE_ACC:{pid}--><div class="eb-inline-acc">'
+        f'<div class="eb-inline-acc-body"><strong>{escape(callout_title)} — {escape(p["name"])}</strong>'
+        f"<span>{escape(callout_text)}</span></div>"
+        f'<a class="eb-amz-btn" href="{escape(p["amazonUrl"], quote=True)}" target="_blank" '
+        f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+        f'data-store-tag="{TAG}" data-slot="inline" data-slug="{escape(pid, quote=True)}">'
+        f"{escape(HERO_CTA)}</a>"
+        f'<p class="eb-inline-acc-disc">Anzeige · {escape(HERO_DISC)}</p>'
+        f"</div><!--/EB_INLINE_ACC:{pid}-->"
+    )
+
+
+def classify_winter_hero(rel_path: str, slug: str) -> str | None:
+    if ("/" + rel_path) in EVIDENCE_ONLY_ROUTES or slug in LOCKED_COMMERCE_ORDER_SLUGS:
+        return None
+    if rel_path in ("index.html", "winter-energiesparen.html"):
+        return "dehum_living"
+    if rel_path == "waeschetrockner-oder-luftentfeuchter.html" or slug == "waesche-trocknen-wohnung":
+        return "laundry"
+    if slug in ("luftentfeuchter-keller", "wohnmobil-feuchtigkeit-winter", "schimmel-im-keller-entfernen"):
+        return "dehum_cellar"
+    if slug in ("luftentfeuchter-ratgeber", "luftentfeuchter-gegen-schimmel", "schimmel-am-fenster", "fenster-beschlagen-innen", "luftfeuchtigkeit-senken") or re.fullmatch(r"luftentfeuchter-\d+-qm", slug):
+        return "dehum_living"
+    if slug in ("luftfeuchtigkeit-richtig-messen",):
+        return "measure_hygro"
+    if slug in ("smarte-heizkoerperthermostate-lohnen-sich", "heizkoerper-wird-nicht-warm", "nachtabsenkung-heizung"):
+        return "thermostat"
+    if slug in ("fenster-zugluft-mietwohnung", "thermovorhang-ratgeber"):
+        return "window_seal"
+    if slug in ("homeoffice-warm-bleiben", "infrarotheizung-ratgeber", "heizluefter-stromsparend", "heizkosten-senken-als-mieter", "heizkosten-vergleich-rechner", "stromkosten-rechner", "heizluefter-stromverbrauch") or re.fullmatch(r"heizung-\d+-qm", slug):
+        return "personal_warmth"
+    return None
+
+
+def is_legacy_summer_guide(rel_path: str, slug: str) -> bool:
+    if not rel_path.startswith("guide/"):
+        return False
+    if ("/" + rel_path) in EVIDENCE_ONLY_ROUTES:
+        return False
+    return bool(
+        re.search(
+            r"klimaanlage|kuehl|hitz|btu|ventilator|luftkuehler|portasplit|pinguino|epicooler|abluftschlauch|fensterabdichtung-klimaanlage|dachgeschoss-kuehlen|pc-ueberhitzt|auto-bei-hitze",
+            slug,
+        )
+    )
+
+
+def apply_spatial_cro(html: str, rel_path: str) -> str:
+    is_de = bool(re.search(r'<html\b[^>]*lang=["\']de(?:-DE)?["\']', html, re.I))
+    if not is_de or rel_path.startswith(("widgets/", "analytics-assets/", "v/")):
+        return html
+
+    slug = Path(rel_path).stem
+
+    # Strip previous idempotent v3 blocks before re-applying
+    html = re.sub(r"<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_INLINE_ACC:[a-z0-9-]+-->.*?<!--/EB_INLINE_ACC:[a-z0-9-]+-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_WINTER_BRIDGE-->.*?<!--/EB_WINTER_BRIDGE-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_PLAN_C_BANNER-->.*?<!--/EB_PLAN_C_BANNER-->", "", html, flags=re.S)
+
+    # Ensure winter-cro.css in <head> and winter-cro.js before </body>
+    if "/assets/winter-cro.css" not in html and "</head>" in html:
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/winter-cro.css"></head>', 1)
+    if "/assets/winter-cro.js" not in html and "</body>" in html:
+        html = html.replace("</body>", '<script defer src="/assets/winter-cro.js"></script></body>', 1)
+
+    # 1. Hero 30-second Kurz-Auswahl (data-slot="hero")
+    hero_group = classify_winter_hero(rel_path, slug)
+    if hero_group and "<h1" in html:
+        hero_html = render_kurz_auswahl(hero_group)
+        # Remove older redundant schnellcheck / cro-scenarios on pages upgraded to Kurz-Auswahl
+        html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", "", html, flags=re.S)
+        html = re.sub(r'<section class="cro-scenarios">.*?</section>', "", html, flags=re.S)
+        if "<!--/EB_PRODUCT_CATALOG_ENTRY-->" in html:
+            html = html.replace("<!--/EB_PRODUCT_CATALOG_ENTRY-->", "<!--/EB_PRODUCT_CATALOG_ENTRY-->" + hero_html, 1)
+        elif "<!--/CRO:entry-->" in html:
+            html = html.replace("<!--/CRO:entry-->", "<!--/CRO:entry-->" + hero_html, 1)
+        elif "</header>" in html:
+            html = html.replace("</header>", hero_html + "</header>", 1)
+        else:
+            html = re.sub(r"</h1>", "</h1>" + hero_html, html, count=1, flags=re.I)
+
+    # 2. Inline €10–€25 measurement / adapter / seal accessory cards (data-slot="inline")
+    if slug not in LOCKED_COMMERCE_ORDER_SLUGS and ("/" + rel_path) not in EVIDENCE_ONLY_ROUTES:
+        inline_map: dict[str, tuple[str, str, str]] = {
+            "luftfeuchtigkeit-richtig-messen": (
+                "tp50",
+                "Direkt am Messpunkt prüfen",
+                "Digitales Thermo-Hygrometer mit 24h-Min-/Max-Speicher für Schlafzimmer, Wäscheecke und Keller.",
+            ),
+            "luftentfeuchter-ratgeber": (
+                "govee-h5075",
+                "Tipp vor der Modellwahl: Feuchteverlauf messen",
+                "Bluetooth-Hygrometer mit App-Kurve zeigt, ob Lüften reicht oder die Feuchte nachts über 65 % bleibt.",
+            ),
+            "luftentfeuchter-keller": (
+                "tp357",
+                "Kellertemperatur & Feuchte vorab protokollieren",
+                "Bluetooth-Hygrometer zum Ablesen ohne ständigen Kellergang — entscheidet zwischen Kompressor und Adsorption.",
+            ),
+            "waesche-trocknen-wohnung": (
+                "switchbot-meter",
+                "Feuchte direkt neben dem Wäscheständer kontrollieren",
+                "Großes 3-Zoll-Display mit 68-Tage-Verlauf zeigt sofort, wann der Raum gesättigt ist.",
+            ),
+            "smarte-heizkoerperthermostate-lohnen-sich": (
+                "danfoss-adapter-set",
+                "Danfoss-Altventil im Altbau?",
+                "Massives Metall-Adapter-Set (RA / RAV / RAVL auf M30 × 1,5) verhindert durchrutschende Kunststoffringe.",
+            ),
+            "fenster-zugluft-mietwohnung": (
+                "tesamoll-p-profil",
+                "Für gemessene 2–5 mm Fensterfugen",
+                "Selbstklebende EPDM-Gummidichtung (P-Profil) für undichte Rahmenfugen; Entwässerungsschlitze freilassen.",
+            ),
+            "stromkosten-rechner": (
+                "pm-231-e",
+                "Typenschild weicht vom Realbetrieb ab?",
+                "Steckdosen-Leistungsmesser zeigt reale Watt, Thermostat-Taktung und kWh-Kosten am eigenen Gerät.",
+            ),
+            "heizkosten-vergleich-rechner": (
+                "pm-231-e",
+                "Tatsächliche Leistungsaufnahme an der Steckdose messen",
+                "Erfasst reale kWh inklusive Thermostatpausen und Standby direkt zwischen Steckdose und Heizgerät.",
+            ),
+            "heizluefter-stromverbrauch": (
+                "pm-231-e",
+                "Reale Heizlüfter-Taktung in kWh nachmessen",
+                "Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.",
+            ),
+            "lichterkette-stromkosten": (
+                "pm-231-e",
+                "Eigenverbrauch von Netzteil & Timer nachmessen",
+                "Misst kleine Dauerlasten und Standby-Aufnahme direkt an der Steckdose.",
+            ),
+        }
+        if slug in inline_map:
+            acc_id, acc_title, acc_text = inline_map[slug]
+            acc_card = render_inline_accessory(acc_id, acc_title, acc_text)
+            # Insert after the first <h2>...</h2><p>...</p> inside <article> or <main>
+            inserted = False
+            m_art = re.search(r"(<article\b[^>]*>|<main\b[^>]*>)", html, re.I)
+            start_pos = m_art.end() if m_art else 0
+            m_para = re.search(r"(<h2\b[^>]*>.*?</h2>\s*<p\b[^>]*>.*?</p>)", html[start_pos:], re.I | re.S)
+            if m_para:
+                ins_at = start_pos + m_para.end()
+                html = html[:ins_at] + acc_card + html[ins_at:]
+                inserted = True
+            if not inserted and "</article>" in html:
+                html = html.replace("</article>", acc_card + "</article>", 1)
+
+    # 3. Legacy summer cooling / AC / BTU / fan guides -> Winter internal-link bridge above first body fold
+    if is_legacy_summer_guide(rel_path, slug):
+        m_art = re.search(r"(<article\b[^>]*>(?:\s*<div class=[\"']wrap[\"']>)?)", html, re.I)
+        if m_art:
+            html = html[: m_art.end()] + WINTER_BRIDGE_HTML + html[m_art.end() :]
+        elif "</header>" in html:
+            html = html.replace("</header>", "</header>" + WINTER_BRIDGE_HTML, 1)
+
+    # 4. Plan C Art. 41 DealerSupplierCheckBanner in bottom commercial zone (above <footer>, below article)
+    if (
+        'id="ecoback-b2b-art41-supplier-check"' not in html
+        and rel_path not in ("impressum.html", "datenschutz.html", "kontakt.html", "404.html", "go.html")
+        and ("/" + rel_path) not in EVIDENCE_ONLY_ROUTES
+        and slug not in LOCKED_COMMERCE_ORDER_SLUGS
+    ):
+        footer_anchor = re.search(r"<!--EB_FOOTER-->|<footer\b", html, re.I)
+        if footer_anchor:
+            html = html[: footer_anchor.start()] + DEALER_BANNER_HTML + html[footer_anchor.start() :]
+
+    return html
+
+
+def repair_dom_and_footer(html: str, rel_path: str) -> str:
+    # Skip minimal system/embed frames that intentionally carry no site chrome
+    if rel_path in ("404.html", "analytics-assets/frame.html") or rel_path.startswith("widgets/"):
+        return html
+
+    # 1. Add semantic <footer> to standalone pages that lack one
+    if "</footer>" not in html.lower() and "</body>" in html.lower():
+        lang_m = re.search(r'<html\b[^>]*lang=["\']([a-z]{2})', html, re.I)
+        lang = (lang_m.group(1).lower() if lang_m else "de")
+        if lang == "de":
+            minimal_footer = (
+                '<footer class="eb-footer"><div class="wrap"><p><a href="/">Startseite</a> · '
+                '<a href="/tools.html">Rechner</a> · <a href="/impressum.html">Impressum</a> · '
+                '<a href="/datenschutz.html">Datenschutz</a></p>'
+                f'<p class="eco-channel"><a href="{CHANNEL}">EcoBack auf YouTube · @ecobackde</a></p></div></footer>'
+            )
+        else:
+            minimal_footer = (
+                '<footer class="eb-footer"><div class="wrap"><p><a href="/en/">Home</a> · '
+                '<a href="/tools.html">Tools</a> · <a href="/impressum.html">Imprint</a> · '
+                '<a href="/datenschutz.html">Privacy</a></p>'
+                f'<p class="eco-channel"><a href="{CHANNEL}">EcoBack on YouTube · @ecobackde</a></p></div></footer>'
+            )
+        html = re.sub(r"</body>", minimal_footer + "</body>", html, count=1, flags=re.I)
+
+    # 2. If multiple </footer> tags accidentally exist, keep the last footer as the page footer
+    foot_close_matches = list(re.finditer(r"</footer>(?:\s*<!--/EB_FOOTER-->)?", html, re.I))
+    if not foot_close_matches:
+        return html
+
+    last_close = foot_close_matches[-1]
+    tail = html[last_close.end() :]
+
+    # Extract any <link rel="stylesheet" ...> in tail and move to <head>
+    stylesheets = re.findall(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', tail, re.I)
+    if stylesheets and "</head>" in html:
+        tail = re.sub(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', "", tail, flags=re.I)
+        head_end = html.index("</head>")
+        head_part = html[:head_end]
+        to_add = "".join(s for s in stylesheets if s not in head_part)
+        if to_add:
+            html = head_part + to_add + html[head_end: last_close.end()]
+            foot_close_matches = list(re.finditer(r"</footer>(?:\s*<!--/EB_FOOTER-->)?", html, re.I))
+            last_close = foot_close_matches[-1]
+        else:
+            html = html[: last_close.end()]
+    else:
+        html = html[: last_close.end()]
+
+    # Separate scripts/comments/closing body+html from misplaced DOM nodes in tail
+    scripts_and_comments: list[str] = []
+
+    def pull_script_or_comment(m: re.Match[str]) -> str:
+        scripts_and_comments.append(m.group(0))
+        return ""
+
+    # Pull <!--EB_TRACK-->...<!--/EB_TRACK--> or standalone <script>...</script>
+    rem = re.sub(r"<!--EB_TRACK-->.*?<!--/EB_TRACK-->", pull_script_or_comment, tail, flags=re.S)
+    rem = re.sub(r"<script\b[^>]*>.*?</script>", pull_script_or_comment, rem, flags=re.S | re.I)
+    rem = re.sub(r"</?(?:body|html)\b[^>]*>", "", rem, flags=re.I)
+    rem_stripped = re.sub(r"<!--.*?-->", "", rem, flags=re.S).strip()
+
+    if rem_stripped:
+        # Move misplaced DOM blocks cleanly BEFORE the footer start!
+        eb_footer_start = html.rfind("<!--EB_FOOTER-->")
+        if eb_footer_start != -1:
+            f_start = eb_footer_start
+        else:
+            f_matches = list(re.finditer(r"<footer\b", html, re.I))
+            f_start = f_matches[-1].start() if f_matches else len(html)
+        html = html[:f_start] + "\n" + rem.strip() + "\n" + html[f_start:]
+
+    clean_tail = "\n" + "\n".join(scripts_and_comments) + "\n</body>\n</html>\n"
+    return html + clean_tail
+
+
+def clean_json_and_text_artifacts() -> None:
+    for rel in ("search-index.json", "assets/search-index.json", "mcp-guides.json"):
+        p = SITE / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        orig = txt
+        # Remove any CBAM / EUDR entries if present in JSON arrays
+        if rel.endswith("search-index.json"):
+            data = json.loads(txt)
+            if isinstance(data, list):
+                data = [
+                    row
+                    for row in data
+                    if not re.search(r"cbam|eudr|/zh/|/agents/compliance", json.dumps(row), re.I)
+                ]
+                txt = json.dumps(data, ensure_ascii=False)
+        txt = re.sub(r"Testsieger-Ruf", "bewährte Laufruhe", txt, flags=re.I)
+        txt = re.sub(r"\bTestsieger\b", "Prüffeld-Vergleich", txt, flags=re.I)
+        txt = re.sub(r"Bester\s+Luftkühler", "Luftkühler im Vergleich", txt)
+        txt = re.sub(r",\s*ohne\s+vorschnell\s+ein\s+Gerät\s+zu\s+kaufen", " — passende Leistungsklasse finden", txt, flags=re.I)
+        if txt != orig:
+            p.write_text(txt, encoding="utf-8")
+
+
+def main() -> None:
+    updated = 0
+    for page in sorted(SITE.rglob("*.html")):
+        rel = page.relative_to(SITE).as_posix()
+        orig = page.read_text(encoding="utf-8")
+        html = orig
+        html = clean_uwg_and_friction_copy(html, rel)
+        html = apply_spatial_cro(html, rel)
+        html = standardize_anchor_tags(html)
+        html = repair_dom_and_footer(html, rel)
+        if html != orig:
+            page.write_text(html, encoding="utf-8")
+            updated += 1
+    clean_json_and_text_artifacts()
+    print(f"apply_winter_cro_v3: updated {updated} HTML files")
+
+
+if __name__ == "__main__":
+    main()

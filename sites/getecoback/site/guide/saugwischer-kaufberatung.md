@@ -31,7 +31,7 @@ Zum finanziellen Vergleich gehören Anschaffung, freigegebene Reinigungslösung,
 
 ## Drei genaue Modelle mit unterschiedlichen Kaufgründen
 
-Die Reihenfolge ist keine Rangliste. Wähle zuerst die Eigenschaft, die du brauchst, und lies dann die Einschränkungen. Watt, Pa, Hersteller-Reichweiten und unterschiedlich gemessene Gewichte ergeben keinen fairen gemeinsamen Testsieger.
+Die Reihenfolge ist keine Rangliste. Wähle zuerst die Eigenschaft, die du brauchst, und lies dann die Einschränkungen. Watt, Pa, Hersteller-Reichweiten und unterschiedlich gemessene Gewichte ergeben keinen fairen gemeinsamen Prüffeld-Vergleich.
 
 Was du mit welchem Modell prüfen kannst
 

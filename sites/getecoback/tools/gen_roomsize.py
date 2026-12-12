@@ -174,7 +174,7 @@ def page(e):
     <span class="badge">{e['rolle']} · {e['btu']} BTU</span>
     <p style="margin:8px 0 4px;"><strong>{e['modell']}</strong> — passend dimensioniert für ein {e['raumtyp']}. Wird in unabhängigen deutschen Tests und Amazon-Bestsellern regelmäßig genannt. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">✓ Richtig dimensioniert für {qm}&nbsp;m² &nbsp; ✓ Ohne Installation</span> &nbsp; <span style="color:#9a3412;">✕ Abluftschlauch/Fensterabdichtung nötig</span></p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">Preis auf Amazon.de ansehen →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Preis auf Amazon.de ansehen →</a>
   </div>
 
   <h2>Was kostet die Kühlung von {qm} m²?</h2>
@@ -195,14 +195,14 @@ def page(e):
   <p>Ein Monoblock braucht weder Bohrung noch Außeneinheit — aufstellen, Schlauch ins Fenster, fertig. Damit ist er in der Mietwohnung in aller Regel <a href="/guide/klimaanlage-mietwohnung.html">ohne Zustimmung des Vermieters</a> nutzbar; erst ein Split-Gerät mit Wandmontage braucht eine Erlaubnis.</p>
 
   <h2>Nicht vergessen: Fensterabdichtung</h2>
-  <p>Jede tragbare Klimaanlage muss die warme Luft über einen Schlauch nach draußen leiten. Bei deutschen Dreh-Kipp-Fenstern brauchst du eine passende <a href="{amazon('klimaanlage+fensterabdichtung')}" target="_blank" rel="sponsored noopener">Fensterabdichtung</a> — sonst strömt warme Luft zurück und das Gerät läuft doppelt so lange. Details: <a href="/guide/klimaanlage-kippfenster.html">Klimaanlage am Kippfenster abdichten</a>.</p>
+  <p>Jede tragbare Klimaanlage muss die warme Luft über einen Schlauch nach draußen leiten. Bei deutschen Dreh-Kipp-Fenstern brauchst du eine passende <a href="{amazon('klimaanlage+fensterabdichtung')}" target="_blank" rel="sponsored nofollow noopener">Fensterabdichtung</a> — sonst strömt warme Luft zurück und das Gerät läuft doppelt so lange. Details: <a href="/guide/klimaanlage-kippfenster.html">Klimaanlage am Kippfenster abdichten</a>.</p>
 
   <h2>Häufige Fragen</h2>
   {faq_html}
 
   <div class="cta-box">
     <p style="margin-bottom:12px;"><strong>Passende Klimaanlagen für {qm} m² auf Amazon.de ansehen</strong> — nach BTU und Preis filterbar:</p>
-    <a class="btn" href="{amazon('tragbare+klimaanlage')}" target="_blank" rel="sponsored noopener">Klimaanlagen vergleichen →</a>
+    <a class="btn" href="{amazon('tragbare+klimaanlage')}" target="_blank" rel="sponsored nofollow noopener">Klimaanlagen vergleichen →</a>
   </div>
 
   <div class="related">

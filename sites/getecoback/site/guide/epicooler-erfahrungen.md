@@ -1,6 +1,6 @@
 # EpiCooler Erfahrungen & Test 2026: Was überprüfbar ist
 
-> EpiCooler im Faktencheck: Kühlen ohne Abluftschlauch widerspricht der Physik, die „Testsieger“-Seiten gehören dem Verkäufer — plus ehrliche Alternativen.
+> EpiCooler im Faktencheck: Kühlen ohne Abluftschlauch widerspricht der Physik, die Werbe-Ranglisten gehören dem Verkäufer — plus ehrliche Alternativen.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/epicooler-erfahrungen.html
 
@@ -20,7 +20,7 @@ Für echte Kühlung: Monoblock mit Schlauch oder Split — Empfehlungen unten.
 | --- | --- |
 | „Klimaanlage & Heizung, ohne Abluftschlauch, ohne Außeneinheit“ | Physikalisch kann so ein Gerät den Raum **netto nicht kühlen** — Wärme muss abgeführt werden. Heizen (PTC-Element) funktioniert dagegen problemlos: Heizen erzeugt Wärme im Raum, genau das kann jedes Gerät. |
 | „Kondensat verdunstet intern, kein Tank nötig“ | Verdunstung im selben Raum führt die Wärme **nicht ab** und erhöht die Luftfeuchte — der gefühlte Kühleffekt sinkt damit sogar. |
-| „Testsieger / Stiftung Warentest 2026“ | Ein Stiftung-Warentest-Eintrag war für uns **nicht auffindbar**; die Behauptung erscheint nur auf Seiten, die das Gerät selbst verkaufen. |
+| „Werbe-Siegel / angeblicher Prüfsieg 2026“ | Ein Stiftung-Warentest-Eintrag war für uns **nicht auffindbar**; die Behauptung erscheint nur auf Seiten, die das Gerät selbst verkaufen. |
 | Positive „Erfahrungsberichte“ auf Test-Portalen | Die Top-Treffer gehören zu Verkaufsdomains (z. B. my-epicooler.com, go-epicooler.site). Auch Portale, die stattdessen Warnberichte veröffentlichen, folgen teils demselben Muster — dieselbe Seitenvorlage taucht bei jedem neuen viralen Kühlgerät wieder auf. Prüfe die Domain, bevor du einem „Test“ glaubst, egal in welche Richtung er ausschlägt. |
 
 ## Die Physik in drei Sätzen
@@ -50,7 +50,7 @@ Die Herstellerbeschreibung — Kühlung ohne Abluftschlauch und ohne Außeneinhe
 
 ### Gibt es einen Stiftung-Warentest zum EpiCooler?
 
-Wir konnten keinen Test der Stiftung Warentest zum EpiCooler finden. Behauptungen wie „Stiftung Warentest Testsieger 2026“ erscheinen in den Suchergebnissen ausschließlich auf Domains, die das Gerät selbst verkaufen — das ist ein bekanntes Warnsignal.
+Wir konnten keinen Test der Stiftung Warentest zum EpiCooler finden. Behauptungen wie angebliche Prüfinstitut-Auszeichnungen erscheinen in den Suchergebnissen ausschließlich auf Domains, die das Gerät selbst verkaufen — das ist ein bekanntes Warnsignal.
 
 ### Was berichten Dritte?
 

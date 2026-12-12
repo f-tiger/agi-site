@@ -58,7 +58,7 @@ TOOL = f'''<section id="waerme-rechner" class="warmth-tool" aria-labelledby="war
 <small>Du teilst selbst. Der Text enthält deine Rechenannahmen und Grenzen, keine Anmeldung oder automatisch veröffentlichten Beiträge. Eingaben bleiben in diesem Browser.</small>
 <nav class="warmth-share" aria-label="Rechenbeispiel teilen">
 <a href="{html.escape(SHARE_TARGET)}">Direktlink zum Rechenbeispiel</a>
-<a href="{html.escape(REDDIT_COMPOSER)}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a>
+<a href="{html.escape(REDDIT_COMPOSER)}" target="_blank" rel="noopener">Auf Reddit teilen</a>
 </nav>
 <p data-warmth-status role="status"></p><textarea data-warmth-fallback readonly hidden aria-label="Ergebnis zum manuellen Kopieren"></textarea>
 <noscript><p>Die Tabelle und Auswahlhilfe bleiben ohne JavaScript nutzbar. Für eigene Berechnung und Kopierhilfe JavaScript aktivieren.</p></noscript>
@@ -96,9 +96,9 @@ def article():
 <p><small>Deutsche Herstellerseiten und Preishinweise geprüft am <time datetime="2026-11-27">27. November 2026</time>.</small></p>
 </section>
 <div class="warmth-buy"><strong>Optional weitervergleichen · Werbung / Affiliate-Links</strong><p>Die folgenden bestehenden Kategorie-Suchen führen zu Amazon.de (Deutschland). EcoBack kann an qualifizierten Käufen verdienen. Keine eigene Produktprüfung, keine bestätigte Passform oder Lieferzusage nach Österreich oder in die Schweiz. Die Suche kann andere Varianten als das Herstellerbeispiel enthalten.</p>
-<a href="https://www.amazon.de/s?k=heizdecke+abschaltautomatik+waschbar&amp;tag=getecoback-21" target="_blank" rel="sponsored noopener">Wärmezudecken: Anleitung und Abschaltzeit vergleichen →</a>
-<a href="https://www.amazon.de/s?k=heizkissen+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored noopener">Heizkissen: Bauart und Anwendung prüfen →</a>
-<a href="https://www.amazon.de/s?k=waermeunterbett+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored noopener">Andere Wärmeunterbetten mit Abschaltautomatik vergleichen →</a></div>
+<a href="https://www.amazon.de/s?k=heizdecke+abschaltautomatik+waschbar&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Wärmezudecken: Anleitung und Abschaltzeit vergleichen →</a>
+<a href="https://www.amazon.de/s?k=heizkissen+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Heizkissen: Bauart und Anwendung prüfen →</a>
+<a href="https://www.amazon.de/s?k=waermeunterbett+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Andere Wärmeunterbetten mit Abschaltautomatik vergleichen →</a></div>
 <h2 id="haeufige-fragen">Häufige Fragen</h2>''' + faq + '''
 <p><a href="/guide/heizluefter-stromverbrauch.html">Kosten kurzzeitiger Raumwärme berechnen</a> · <a href="/winter-energiesparen.html">Winter-Aufgaben im Überblick</a></p>
 </div></article>'''

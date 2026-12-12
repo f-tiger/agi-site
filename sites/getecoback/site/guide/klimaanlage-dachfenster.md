@@ -32,7 +32,7 @@ XPS-Platten auf Amazon.de →
 
 ## Dachgeschoss: eine BTU-Stufe größer planen
 
-Unterm Dach strahlt die aufgeheizte Dachfläche zusätzlich Wärme in den Raum — dieselbe Quadratmeterzahl braucht hier spürbar mehr Kühlleistung als ein normales Geschoss. Faustregel: **eine BTU-Stufe über der Flächenempfehlung** wählen (Details im [BTU-Ratgeber](https://getecoback.com/guide/wie-viel-btu-brauche-ich.html)). Welche Geräte fürs Dachgeschoss taugen und wie du die Hitze zusätzlich draußen hältst, steht im großen Ratgeber [Dachgeschoss kühlen](https://getecoback.com/guide/dachgeschoss-kuehlen.html); konkrete Gerätempfehlungen mit Testsieger und Preistipp findest du im [Kaufratgeber tragbare Klimaanlage](https://getecoback.com/guide/beste-tragbare-klimaanlage-hitzewelle.html).
+Unterm Dach strahlt die aufgeheizte Dachfläche zusätzlich Wärme in den Raum — dieselbe Quadratmeterzahl braucht hier spürbar mehr Kühlleistung als ein normales Geschoss. Faustregel: **eine BTU-Stufe über der Flächenempfehlung** wählen (Details im [BTU-Ratgeber](https://getecoback.com/guide/wie-viel-btu-brauche-ich.html)). Welche Geräte fürs Dachgeschoss taugen und wie du die Hitze zusätzlich draußen hältst, steht im großen Ratgeber [Dachgeschoss kühlen](https://getecoback.com/guide/dachgeschoss-kuehlen.html); konkrete Gerätempfehlungen mit Prüffeld-Vergleich und Preistipp findest du im [Kaufratgeber tragbare Klimaanlage](https://getecoback.com/guide/beste-tragbare-klimaanlage-hitzewelle.html).
 
 ## Häufige Fragen
 

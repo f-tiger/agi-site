@@ -173,7 +173,7 @@ class CatalogTest(unittest.TestCase):
             self.assertIn(phrase, mirror)
         share = next(link for link in Document(answer).links
                      if link.get('href', '').startswith('https://www.reddit.com/submit?'))
-        self.assertEqual(share['rel'], 'noreferrer')
+        self.assertEqual(share['rel'], 'noopener')
         self.assertEqual(parse_qs(urlsplit(share['href']).query), {
             'url': [f'{C.CANONICAL}#{anchor}'],
             'title': ['Miele C2: Compact braucht FJM, Complete GN'],
@@ -219,7 +219,7 @@ class CatalogTest(unittest.TestCase):
             self.assertIn(phrase, mirror)
         share = next(link for link in Document(answer).links
                      if link.get('href', '').startswith('https://www.reddit.com/submit?'))
-        self.assertEqual(share['rel'], 'noreferrer')
+        self.assertEqual(share['rel'], 'noopener')
         self.assertEqual(parse_qs(urlsplit(share['href']).query), {
             'url': [f'{C.CANONICAL}#{anchor}'],
             'title': [title],
@@ -244,7 +244,7 @@ class CatalogTest(unittest.TestCase):
             self.assertIn(value, md)
         share = next(link for link in Document(answer).links
                      if link.get('href', '').startswith('https://www.reddit.com/submit?'))
-        self.assertEqual(share['rel'], 'noreferrer')
+        self.assertEqual(share['rel'], 'noopener')
         self.assertEqual(parse_qs(urlsplit(share['href']).query), {
             'url': ['https://getecoback.com/produkte.html#kaffee-wasserfilter'],
             'title': ['Welcher Wasserfilter passt zu meinem Kaffeevollautomaten?'],
@@ -439,7 +439,7 @@ class CatalogTest(unittest.TestCase):
         merchants=[a for a in doc.links if a.get('href','').startswith('https://www.amazon.')]
         self.assertEqual(len(merchants),1)
         self.assertEqual(merchants[0]['href'],'https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21')
-        self.assertEqual(merchants[0]['rel'],'sponsored noopener')
+        self.assertEqual(merchants[0]['rel'],'sponsored nofollow noopener')
         self.assertEqual(merchants[0]['data-affiliate-event'],'affiliate_outbound_click')
         self.assertIn('Anzeige · Geprüfte Produktseite.',html)
         md=C.to_markdown(html,C.ROUTE,'de')

@@ -29,7 +29,7 @@ class ConversionRoutes(unittest.TestCase):
         self.assertIn('href="#kaufpruefung"',section)
         self.assertNotIn('amazon.de',section)
         self.assertIn('Andere Wärmeunterbetten mit Abschaltautomatik vergleichen',html)
-        self.assertEqual(html.count('https://www.amazon.de/s?k=waermeunterbett+abschaltautomatik&amp;tag=getecoback-21'),1)
+        self.assertEqual(html.count('https://www.amazon.de/s?k=Beurer+UB+60+W%C3%A4rmeunterbett+60W&amp;tag=getecoback-21'),1)
         self.assertNotRegex(md,r'https?://www\.amazon\.de/|getecoback-21')
 
     def test_heated_rack_article_separates_assumed_power_real_load_and_timer_choices(self):
@@ -50,8 +50,8 @@ class ConversionRoutes(unittest.TestCase):
             self.assertIn(phrase,md)
         links=re.findall(r'<a\b[^>]*href="(https://www\.amazon\.de/[^"]+)"[^>]*>',raw)
         self.assertEqual(links,[
-            'https://www.amazon.de/s?k=hygrometer+innen&amp;tag=getecoback-21',
-            'https://www.amazon.de/s?k=beheizter+w%C3%A4schest%C3%A4nder+timer&amp;tag=getecoback-21',
+            'https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21',
+            'https://www.amazon.de/s?k=Adler+AD+7821+beheizter+W%C3%A4schest%C3%A4nder&amp;tag=getecoback-21',
         ])
         self.assertLess(raw.index('id="dein-naechster-schritt"'),raw.index(links[0]))
         self.assertNotRegex(md,r'https?://www\.amazon\.de/|getecoback-21')
@@ -118,14 +118,14 @@ class ConversionRoutes(unittest.TestCase):
         measurement = re.search(r'<section id="lueften-vorher-nachher".*?</section>', html, re.S)
         self.assertIsNotNone(measurement)
         self.assertIn('href="#hygrometer-nachtwert"', measurement[0])
-        self.assertLess(section.index('vorhandenes Hygrometer'), section.index('rel="sponsored noopener"'))
+        self.assertLess(section.index('vorhandenes Hygrometer'), section.index('rel="sponsored nofollow noopener"'))
         self.assertIn('die Ursache klären', section)
         self.assertNotIn('hygrometer+innen+min+max', html)
 
         product = SITE / 'produkte.html'
         self.assertIn('href="/produkte.html#modelle-hygrometer"', section)
         self.assertIn('id="modelle-hygrometer"', product.read_text())
-        links = re.findall(r'<a href="(https://www\.amazon\.de/[^"]+)"[^>]*rel="sponsored noopener"', section)
+        links = re.findall(r'<a\b[^>]*href="(https://www\.amazon\.de/[^"]+)"[^>]*rel="sponsored nofollow noopener"', section)
         searches = ['TFA 30.5055.01 Thermo Hygrometer', 'TFA EXACTO 30.5047.54 Thermo Hygrometer']
         self.assertEqual(len(links), len(searches))
         from urllib.parse import quote_plus
@@ -158,7 +158,7 @@ class ConversionRoutes(unittest.TestCase):
         self.assertLess(html.index('id="lueften-vorher-nachher"'), html.index(target))
         self.assertLess(block.index('warte mit dem Gerätekauf'), block.index(target))
         self.assertIn('href="#lueften-vorher-nachher"', block)
-        self.assertIn('rel="sponsored noopener"', block)
+        self.assertIn('rel="sponsored nofollow noopener"', block)
         self.assertNotRegex(html, r'<!--EB_(?:MODELS|POPUP|STICKY|PROFILE|TOPPICK)-->')
         for doc in (html, mirror):
             for phrase in ('4048164103010', '10000651', '30 °C und 80 %', '10 °C und 60 %',

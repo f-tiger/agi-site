@@ -28,7 +28,7 @@ class EnergyPartnerTest(unittest.TestCase):
         self.assertEqual(once.count(START), 1)
         self.assertEqual(once.count(END), 1)
         self.assertIn('href="/stromtarif-werkstatt.html"', once)
-        self.assertNotIn('rel="sponsored noopener"', once)
+        self.assertNotIn('rel="sponsored nofollow noopener"', once)
         # No third-party scripts or nested form controls that could alter tool-experience.mjs
         block = once.split(START, 1)[1].split(END, 1)[0]
         self.assertNotRegex(block, r"<(?:input|select|form|iframe)\b", re.I)
@@ -58,7 +58,7 @@ class EnergyPartnerTest(unittest.TestCase):
             block = out.split(START, 1)[1].split(END, 1)[0]
             self.assertIn("Anzeige · Tarifvergleich (Tarifcheck) *", block)
             self.assertIn('href="https://www.tarifcheck.de/strom/"', block)
-            self.assertIn('rel="sponsored noopener"', block)
+            self.assertIn('rel="sponsored nofollow noopener"', block)
             self.assertIn("strom_partner_click", block)
             self.assertIn("EnWG § 20a", block)
             self.assertIn("37,0 ct/kWh", block)

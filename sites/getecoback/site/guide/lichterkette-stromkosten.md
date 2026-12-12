@@ -7,6 +7,8 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/lichterkette-stromk
 ## Ab wann spart eine Zeitschaltuhr bei Weihnachtslichtern Strom?
 
 **Bei einer 5-W-Lichterkette und einer zusätzlichen Zeitschaltuhr mit durchschnittlich 0,5 W musst du mehr als 2 Stunden 24 Minuten pro Tag einsparen.** Genau bei 2,4 Stunden gleichen sich beide Verbräuche aus. Im Rechenbeispiel mit 28 Tagen und 0,35 €/kWh kosten acht Stunden Licht ohne Timer rund 0,39 €. Sechs Stunden Licht mit Timer kosten rund 0,41 €: Die Kette spart täglich 10 Wh, der Timer braucht in 24 Stunden 12 Wh.
+**Eigenverbrauch von Netzteil & Timer nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst kleine Dauerlasten und Standby-Aufnahme direkt an der Steckdose.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 **So findest du deine Schwelle:** 24 × zusätzliche Timerleistung insgesamt (W) ÷ gesamte eingeschaltete Lampenleistung (W) = täglich einzusparende Leuchtstunden. Das gilt für eine positive Lampenleistung und denselben Zeitplan für alle angeschlossenen Ketten. Nutze die mittlere zusätzliche Leistungsaufnahme der Timer über einen ganzen Tag einschließlich der Schaltphasen. Einen bereits im Set gemessenen Timer nur einmal zählen.
 

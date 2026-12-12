@@ -48,7 +48,7 @@ Am leisesten
 Auf Amazon.de ansehen →
 
 Allrounder mit Nachtmodus
-**De'Longhi Pinguino PAC EX105** — starke Kühlung, Sleep-Modus, oft Testsieger. Gute Balance aus Leistung und Ruhe.
+**De'Longhi Pinguino PAC EX105** — starke Kühlung, Sleep-Modus, bewährte Ausstattung. Gute Balance aus Leistung und Ruhe.
 
 Auf Amazon.de ansehen →
 

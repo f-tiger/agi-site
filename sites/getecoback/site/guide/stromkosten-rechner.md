@@ -40,6 +40,8 @@ Stromkosten berechnen
 ## Was kostet welches Gerät pro Stunde und pro Monat?
 
 Alle Werte gerechnet mit **0,30 €/kWh** und der Formel unten. Die Auslastung ist der Anteil der Zeit, in dem das Gerät tatsächlich Strom zieht: Ventilator und Luftkühler laufen durch, Klimaanlage und Infrarotheizung takten.
+**Typenschild weicht vom Realbetrieb ab? — Brennenstuhl Primera-Line PM 231 E**Steckdosen-Leistungsmesser zeigt reale Watt, Thermostat-Taktung und kWh-Kosten am eigenen Gerät.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 | Gerät | Leistung | Auslastung | pro Stunde | 8 Std. | 30 × 8 Std. |
 | --- | --- | --- | --- | --- | --- |

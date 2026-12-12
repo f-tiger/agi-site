@@ -169,7 +169,7 @@ def page(e):
     <span class="badge">Infrarotheizung · {e['watt']} W</span>
     <p style="margin:8px 0 4px;">Eine <strong>Infrarotheizung mit rund {e['wref']} W</strong> (ggf. auf zwei Panels verteilt) passt für ein {e['raumtyp']}. Achte auf ein integriertes oder separates Thermostat — das spart im Betrieb am meisten. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">✓ Schnell warm &nbsp; ✓ Keine Installation</span> &nbsp; <span style="color:#9a3412;">✕ Strom teurer als Wärmepumpe</span></p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">Preis auf Amazon.de ansehen →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Preis auf Amazon.de ansehen →</a>
   </div>
 
   <h2>Was kostet das Heizen von {qm} m²?</h2>
@@ -182,7 +182,7 @@ def page(e):
 
   <div class="cta-box">
     <p style="margin-bottom:12px;"><strong>Passende Infrarotheizungen für {qm} m² auf Amazon.de</strong> — auf Watt und Thermostat achten:</p>
-    <a class="btn" href="{amazon('infrarotheizung+mit+thermostat')}" target="_blank" rel="sponsored noopener">Infrarotheizungen ansehen →</a>
+    <a class="btn" href="{amazon('infrarotheizung+mit+thermostat')}" target="_blank" rel="sponsored nofollow noopener">Infrarotheizungen ansehen →</a>
   </div>
 
   <div class="related">

@@ -55,7 +55,7 @@ Häufig empfohlen in unabhängigen deutschen Tests (u. a. testit.de, home&smart
 Auf Amazon.de ansehen →
 
 ~10.500 BTU · mittlere Räume
-**De'Longhi Pinguino PAC EX105** — kräftiger Allrounder für 15–25 m², oft Testsieger.
+**De'Longhi Pinguino PAC EX105** — kräftiger Allrounder für 15–25 m², bewährte Ausstattung.
 
 Auf Amazon.de ansehen →
 

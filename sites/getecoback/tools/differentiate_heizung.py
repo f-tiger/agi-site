@@ -700,7 +700,7 @@ def render_body(e, a):
     <p style="margin:6px 0 0;font-size:11px;color:#8a99a6;">Anzeige · Affiliate-Link — für dich derselbe Preis</p>
     <p style="margin:8px 0 4px;">{a['p_rec']} Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">{a['pro']}</span> &nbsp; <span style="color:#9a3412;">{a['con']}</span></p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">Preis auf Amazon.de ansehen →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Preis auf Amazon.de ansehen →</a>
   </div>
   <p>{a['p_rec_note']}</p>
 
@@ -718,7 +718,7 @@ def render_body(e, a):
   <div class="cta-box">
     <p style="margin:0 0 6px;font-size:11px;color:#8a99a6;">Anzeige · Affiliate-Link — für dich derselbe Preis</p>
     <p style="margin-bottom:12px;">{a['cta']}</p>
-    <a class="btn" href="{amazon('infrarotheizung+mit+thermostat')}" target="_blank" rel="sponsored noopener">Infrarotheizungen ansehen →</a>
+    <a class="btn" href="{amazon('infrarotheizung+mit+thermostat')}" target="_blank" rel="sponsored nofollow noopener">Infrarotheizungen ansehen →</a>
   </div>
 
   <div class="related">

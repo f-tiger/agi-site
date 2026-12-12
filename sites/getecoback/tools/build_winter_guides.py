@@ -67,7 +67,7 @@ TESAMOLL_PROFILE = '''
 <p>Bestimme das Spaltmaß an der vorgesehenen Dichtlinie bei geschlossenem Flügel an mehreren Stellen. Der Papier-Klemmtest zeigt den Anpressdruck grob an. Für die Größenwahl brauchst du das gemessene Spaltmaß. Wenn der Flügel schon schwer schließt, lass den Beschlag prüfen.</p>
 <p><strong>Originale Nutdichtung, geplante zusätzliche Dichtung oder unklarer Aufbau?</strong> Kläre zuerst Fensterprofil und vorgesehene Dichtung mit dem Hersteller oder Fachbetrieb. In der Mietwohnung Zuständigkeit und nötige Erlaubnis klären. Warte bis dahin mit dem Kauf. Entwässerungsöffnungen und vorgesehene Lüftungsöffnungen bleiben frei.</p>
 <p>Herstellerangaben für Deutschland, geprüft am 22. November 2026. <a href="https://www.tesa.com/de-de/buero-und-zuhause/do-it-yourself-magazin/fensterdichtung-erneuern.html">tesa: Spaltmaße für E- und P-Profil</a> · <a href="https://www.tesa.com/de-de/files/download/11555752%2C4%2Ctesa-consumerkatalog-2024-online.pdf">tesa Verbraucherkatalog 2024: E-, P- und D-Profil (PDF, Seite 28)</a>.</p>
-<!--EB_WINDOW_SEAL_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fguide%2Ffenster-zugluft-mietwohnung.html%23dichtungsprofil&amp;title=Welche%20tesamoll-Dichtung%20passt%20bei%204%20mm%20Spalt%3F" rel="noreferrer" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_WINDOW_SEAL_SHARE-->
+<!--EB_WINDOW_SEAL_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fguide%2Ffenster-zugluft-mietwohnung.html%23dichtungsprofil&amp;title=Welche%20tesamoll-Dichtung%20passt%20bei%204%20mm%20Spalt%3F" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_WINDOW_SEAL_SHARE-->
 </section>
 '''
 
@@ -156,7 +156,7 @@ def page(slug,p,hub=False):
  shops=''
  if p.get('terms') and not quick_pick:
   from urllib.parse import quote_plus
-  shops='<aside class="winter-shop"><h2>Erst Eignung prüfen, dann vergleichen</h2><p><strong>Anzeige · Affiliate-Links</strong> — Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Keine eigenen Produkttests; Kategorie-Suchen sind keine geprüften Modellangebote. Amazon.de ist der deutsche Shop. Lieferung, Anschluss, Anleitung und Rückgabe selbst prüfen.</p>'+''.join(f'<p><a data-winter-shop href="https://www.amazon.de/s?k={quote_plus(term)}&amp;tag=getecoback-21" rel="sponsored noopener" target="_blank">{label} bei Amazon.de suchen →</a></p>' for term,label in p['terms'])+'</aside>'
+  shops='<aside class="winter-shop"><h2>Erst Eignung prüfen, dann vergleichen</h2><p><strong>Anzeige · Affiliate-Links</strong> — Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Keine eigenen Produkttests; Kategorie-Suchen sind keine geprüften Modellangebote. Amazon.de ist der deutsche Shop. Lieferung, Anschluss, Anleitung und Rückgabe selbst prüfen.</p>'+''.join(f'<p><a data-winter-shop href="https://www.amazon.de/s?k={quote_plus(term)}&amp;tag=getecoback-21" rel="sponsored nofollow noopener" target="_blank">{label} bei Amazon.de suchen →</a></p>' for term,label in p['terms'])+'</aside>'
  product_entry='<p><a href="#eb-thermostat-products">System und konkrete Modelle vergleichen ↓</a> · <a href="#tado-x-raumtemperatur">tado° X misst zu warm? Raumtemperatur prüfen</a></p>' if slug=='smarte-heizkoerperthermostate-lohnen-sich' else ''
  if slug=='duschen-kosten-rechner':
   product_entry='<p><a href="#durchlauferhitzer-mindestdurchfluss">Mindestdurchfluss vor dem Kauf prüfen</a></p>'

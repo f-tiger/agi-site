@@ -134,7 +134,7 @@ def philips_filter_guide():
             f'das Befeuchtungselement <strong>{part}</strong> zu. '
             f'<a href="{source}">Philips Datenblatt</a>{part_link}.</p>'
             f'<nav aria-label="Philips {device} teilen"><a href="{esc(target)}">Direktlink</a> · '
-            f'<a href="{esc(reddit)}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav>'
+            f'<a href="{esc(reddit)}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav>'
         )
 
     source = esc(data['manufacturer_source'])

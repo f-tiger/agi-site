@@ -1,283 +1,259 @@
 [
   {
-    "id": "bosch-d4000-eu",
-    "name": "Bosch Dry 4000",
-    "query": "Bosch Dry 4000 D4000-EU Luftentfeuchter",
+    "id": "tp50",
+    "tier": "accessory",
+    "category": "hygrometer",
+    "name": "ThermoPro TP50 Digitales Thermo-Hygrometer",
+    "query": "ThermoPro TP50 Thermo Hygrometer",
     "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21",
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=ThermoPro+TP50+Thermo+Hygrometer&tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "Auto-, Nacht- und Wäschemodus; 2,5-Liter-Tank und kontinuierlicher Ablauf laut Bosch."
+      "Temperatur & relative Luftfeuchte (% RH), 24h-Min-/Max-Speicher, Tischständer & Magnetrückseite."
     ],
-    "bestForBadge": "Drei Betriebsmodi statt vieler Einstellungen",
-    "source": "https://www.bosch-homecomfort.com/de/de/ocs/wohngebaeude/dry-4000-20990506-p/",
+    "bestForBadge": "Mess-Einstieg für Wohnraum & Schlafzimmer",
+    "source": "https://buythermopro.com/product/thermopro-tp50-digital-hygrometer-indoor-thermometer/",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "tp357",
+    "tier": "accessory",
+    "category": "hygrometer",
+    "name": "ThermoPro TP357 Bluetooth Hygrometer",
+    "query": "ThermoPro TP357 Bluetooth Hygrometer",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=ThermoPro+TP357+Bluetooth+Hygrometer&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Bluetooth-Verlauf in der App (bis 80 m Freifeld), ±0,5 °C / ±2–3 % RH laut Hersteller."
+    ],
+    "bestForBadge": "App-Langzeitverlauf für Keller & Wäscheecke",
+    "source": "https://buythermopro.com/product/tp357/",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "govee-h5075",
+    "tier": "accessory",
+    "category": "hygrometer",
+    "name": "Govee H5075 Bluetooth Thermo-Hygrometer",
+    "query": "Govee H5075 Bluetooth Thermo Hygrometer",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Govee+H5075+Bluetooth+Thermo+Hygrometer&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "LCD-Anzeige mit Bluetooth-Datenexport (CSV) und Taupunkt-/VPD-Ansicht in der App."
+    ],
+    "bestForBadge": "CSV-Messprotokoll vor dem Entfeuchter-Kauf",
+    "source": "https://eu.govee.com/products/govee-bluetooth-hygrometer-thermometer-h5075",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "switchbot-meter",
+    "tier": "accessory",
+    "category": "hygrometer",
+    "name": "SwitchBot Meter Plus Digitales Hygrometer",
+    "query": "SwitchBot Meter Plus Thermometer Hygrometer",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=SwitchBot+Meter+Plus+Thermometer+Hygrometer&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "3-Zoll-Display, 4-Sekunden-Messintervall, 68 Tage lokaler Gerätespeicher via Bluetooth."
+    ],
+    "bestForBadge": "Großes Display für schnelle Lüftungskontrolle",
+    "source": "https://eu.switch-bot.com/products/switchbot-meter-plus",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "pm-231-e",
+    "tier": "accessory",
+    "category": "meter",
+    "name": "Brennenstuhl Primera-Line PM 231 E",
+    "query": "Brennenstuhl Primera-Line PM 231 E 1506600",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Brennenstuhl+Primera-Line+PM+231+E+1506600&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Steckdosen-Energiekostenmessgerät (Art. 1506600), misst Watt, kWh, Leistungsfaktor & 2 Stromtarife."
+    ],
+    "bestForBadge": "Reale Taktung & Standby an der Steckdose messen",
+    "source": "https://www.brennenstuhl.com/de-DE/produkte/stecker-kupplungen-adapter/energiemessgeraet-primera-line-pm-231-e",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "danfoss-adapter-set",
+    "tier": "accessory",
+    "category": "valve-adapter",
+    "name": "Danfoss RA / RAV / RAVL Metall-Adapter-Set auf M30 × 1,5",
+    "query": "Danfoss RA RAV RAVL Metall Adapter M30x1.5",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Danfoss+RA+RAV+RAVL+Metall+Adapter+M30x1.5&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Messing-/Metall-Klemmadapter auf M30 × 1,5 mm statt nachgebender Kunststoffringe bei Altbau-Ventilen."
+    ],
+    "bestForBadge": "Fester Sitz für smarte Thermostate an Danfoss-Ventilen",
+    "source": "https://www.danfoss.com/de-de/service-and-support/downloads/dhs/heating-valves-identification-guide/",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "tesamoll-p-profil",
+    "tier": "accessory",
+    "category": "window-seal",
+    "name": "tesamoll P-Profil Gummidichtung für Fenster & Türen",
+    "query": "tesamoll P-Profil Gummidichtung 05395",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=tesamoll+P-Profil+Gummidichtung+05395&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Selbstklebendes EPDM-Hohlprofil für 2–5 mm Spaltmaß laut tesa; Entwässerungsöffnungen freihalten."
+    ],
+    "bestForBadge": "Zugluft an 2–5 mm Fensterfugen abdichten",
+    "source": "https://www.tesa.com/de-de/buero-und-zuhause/tesamoll-p-profil-gummidichtung.html",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "meaco-one-10",
+    "tier": "commission",
+    "category": "dehum",
+    "name": "MeacoDry Arete One 10L",
+    "query": "MeacoDry Arete One 10L",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+10L&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "151 W Nennaufnahme (20 °C / 60 % RH), 35–38 dB(A), 2,5-L-Tank & Wäschemodus für kleine Wohnungen."
+    ],
+    "bestForBadge": "Kompakt-Lösung für Schlafzimmer & kleine Räume",
+    "source": "https://www.meaco.de/produkt/meacodry-arete-one-10l-luftentfeuchter-und-luftreiniger/",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "meaco-one-12",
+    "tier": "commission",
+    "category": "dehum",
+    "name": "MeacoDry Arete One 12L",
+    "query": "MeacoDry Arete One 12L",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+12L&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "151–165 W Aufnahme, 35–38 dB(A), 2,5-L-Tank, 6h-Wäscheprogramm & wandnahe Aufstellung."
+    ],
+    "bestForBadge": "Leiser 12L-Klassiker ohne App-Zwang",
+    "source": "https://www.meaco.de/produkt/meacodry-arete-one-12l-luftentfeuchter-und-luftreiniger/",
     "linkStatus": "model-search"
   },
   {
     "id": "meaco-two-12",
+    "tier": "commission",
+    "category": "dehum",
     "name": "MeacoDry Arete Two 12L",
     "query": "MeacoDry Arete Two 12L Luftentfeuchter",
     "asin": "B0D2Q8DF1M",
+    "asin_verified": true,
     "amazonUrl": "https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "App, 2,5-Liter-Tank und kontinuierlicher Ablauf. Die deutsche Anbietertabelle (geprüft am 22.11.2026) nennt 1,97 L/Tag bei 111 W (10 °C / 60 % RH) und 5,40 L/Tag bei 136 W (20 °C / 60 % RH)."
+      "136 W bei 20 °C / 60 % RH (5,40 L/24h) bzw. 111 W bei 10 °C / 60 % RH (1,97 L/24h), 2,5-L-Tank & App."
     ],
-    "bestForBadge": "App-Steuerung und kleinerer Tank",
+    "bestForBadge": "Empfehlung: Wohnzimmer & Wäsche (136 W)",
     "source": "https://www.meaco.de/produkt/luftentfeuchter-meaco-arete-two-12-l/",
     "linkStatus": "verified-de-offer",
     "review": {
       "checked": "2026-11-28",
       "source": "https://www.homeandsmart.de/meacodry-arete-two-test-705888",
       "offerSource": "https://bestellfux.de/wohnen/raumklima/luftentfeuchter/mit-waeschemodus",
-      "finding": "Modell und ASIN abgeglichen; datiertes Amazon.de-Angebot und ausgewählte Variante am 28.11.2026 im deutschen Preisvergleich geprüft."
+      "finding": "Modell und ASIN abgeglichen; datiertes Amazon.de-Angebot geprüft."
     }
   },
   {
-    "id": "stadler-lukas",
-    "name": "Stadler Form Lukas",
-    "query": "Stadler Form Lukas L-031E Luftentfeuchter",
-    "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=Stadler+Form+Lukas+L-031E+Luftentfeuchter&tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "4,2-Liter-Tank, vier Stufen, App und 100-cm-Drainageschlauch laut Hersteller. HEPA-Filter ist optional."
-    ],
-    "bestForBadge": "Schwenkfunktion und Wäschemodus",
-    "source": "https://www.stadlerform.com/de-de/luftentfeuchter/lukas-weiss-l-031e",
-    "linkStatus": "model-search"
-  },
-  {
-    "id": "comfee-mddf20",
-    "name": "Comfee MDDF-20DEN7",
-    "query": "Comfee MDDF-20DEN7",
-    "asin": "B07KJX6RDK",
-    "amazonUrl": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "3-Liter-Tank, Feuchtigkeitskontrolle, Timer und Auto-Restart laut deutscher Produktseite."
-    ],
-    "bestForBadge": "Feuchteregelung mit Timer",
-    "source": "https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7",
-    "linkStatus": "existing-reviewed"
-  },
-  {
     "id": "meaco-one-20",
+    "tier": "commission",
+    "category": "dehum",
     "name": "MeacoDry Arete One 20L",
     "query": "MeacoDry Arete One 20L",
     "asin": null,
+    "asin_verified": false,
     "amazonUrl": "https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "Die UK-Herstellerdaten nennen 8,5 L/Tag bei 20 °C / 60 % und 3,4 L/Tag bei 10 °C / 60 % RH."
+      "216 W Aufnahme, 8,5 L/24h bei 20 °C / 60 % RH und 3,4 L/24h bei 10 °C / 60 % RH, 4,8-L-Tank, ≤40 dB(A)."
     ],
-    "bestForBadge": "Leistungsdaten unter konkreten Raumbedingungen",
+    "bestForBadge": "Empfehlung: Große Wäscheladungen & 4,8-L-Tank",
     "source": "https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier",
-    "linkStatus": "model-search",
-    "review": {
-      "candidate": "B093TK2M7F",
-      "finding": "Konflikt mit MeacoDry ABC.",
-      "source": "https://basement-dehumidifiers.com/de/produkte/meaco-meacodry-abc-20l-b093tk2m7f/",
-      "checked": "2026-11-28"
-    }
-  },
-  {
-    "id": "meaco-one-25",
-    "name": "MeacoDry Arete One 25L",
-    "query": "MeacoDry Arete One 25L",
-    "asin": "B09477NMMJ",
-    "amazonUrl": "https://www.amazon.de/dp/B09477NMMJ?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "UK-Herstellerseite mit 4,8-Liter-Tank und Modellunterlagen zur 25L-Variante."
-    ],
-    "bestForBadge": "Weitere Kapazitätsvariante derselben Baureihe",
-    "source": "https://www.meaco.com/products/meacodry-arete-one-25l-dehumidifier-and-air-purifier",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "checked": "2026-11-28",
-      "source": "https://www.bestcheck.de/1135584/Meaco-MeacoDry-Arete-One-25L-Luftentfeuchter-Luftreiniger.html",
-      "offerSource": "https://bestellfux.de/wohnen/raumklima/luftentfeuchter/mit-waeschemodus",
-      "finding": "Modell und ASIN abgeglichen; datiertes Amazon.de-Angebot und ausgewählte Variante am 28.11.2026 im deutschen Preisvergleich geprüft."
-    }
-  },
-  {
-    "id": "tado-x-starter",
-    "name": "tado° Smartes Heizkörper-Thermostat X – Starter Kit",
-    "query": "tado Smartes Heizkörper Thermostat X Starter Kit Bridge X",
-    "asin": "B0CWPHPNFG",
-    "amazonUrl": "https://www.amazon.de/dp/B0CWPHPNFG?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "Bridge X liegt diesem Starter Kit bei. Ein bereits vorhandener, kompatibler Thread Border Router kann eine andere Paketwahl ermöglichen; die genaue Freigabe prüfen."
-    ],
-    "bestForBadge": "Neues tado° X-System mit enthaltener Bridge",
-    "source": "https://shop.tado.com/products/smart-radiator-thermostat-x-starter-kit-1",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B0CWPGN3YG",
-      "finding": "Einzelkopf statt Starter Kit mit Bridge X.",
-      "source": "https://www.amazon.de/dp/B0CWPGN3YG",
-      "checked": "2026-11-28"
-    }
-  },
-  {
-    "id": "bosch-ii-m",
-    "name": "Bosch Heizkörper-Thermostat II [+M]",
-    "query": "Bosch Heizkörper Thermostat II +M",
-    "asin": "B0DHGSL6FC",
-    "amazonUrl": "https://www.amazon.de/dp/B0DHGSL6FC?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "Im Bosch-System ist ein Bosch Smart Home Controller nötig. Für ein fremdes Matter-System verlangt die Anleitung einen eingerichteten Matter Controller mit Thread-Unterstützung und dessen App. Fehlt dem Matter Controller die integrierte Thread-Kommunikation, ist zusätzlich ein Thread Border Router nötig."
-    ],
-    "bestForBadge": "Vorhandenes Bosch-System oder geprüftes Matter-System nutzen",
-    "source": "https://www.bosch-smarthome.com/de/de/produkte/heizung/heizkoerper-thermostat/",
-    "linkStatus": "verified-de-offer"
-  },
-  {
-    "id": "fritz-302",
-    "name": "FRITZ!Smart Thermo 302 · Artikel 20003120",
-    "query": "FRITZ Smart Thermo 302 20003120",
-    "asin": "B0G2T5J493",
-    "amazonUrl": "https://www.amazon.de/dp/B0G2T5J493?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "DECT ULE · keine zusätzliche Bridge an kompatibler FRITZ!Box; FRITZ!OS ab 6.83, ausgenommen 7312 und 7412."
-    ],
-    "bestForBadge": "Passende FRITZ!Box mit DECT bereits vorhanden",
-    "source": "https://fritz.com/products/fritz-smart-thermo-302-20003120",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B0G2T5J493",
-      "finding": "Artikel 20003120, Einzelgerät. FRITZ! via Amazon Marketplace DE, gelistetes Angebot am 28.11.2026 um 11:49:54.",
-      "source": "https://vergleich-helden.de/heizungsthermostate/fritz-smart-thermo-302",
-      "checked": "2026-11-28",
-      "offerSource": "https://preisvergleich.heise.de/fritz-fritz-smart-thermo-302-funk-heizkoerperthermostat-20003120-a3712218.html?hloc=at&hloc=de"
-    }
-  },
-  {
-    "id": "kasa-ke100",
-    "name": "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
-    "query": "TP-Link Kasa KE100 Einzelkopf ohne Hub",
-    "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=TP-Link+Kasa+KE100+Einzelkopf+ohne+Hub&tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "Für die Steuerung in der Kasa-App braucht der KE100 den Kasa Hub KH100. Der Kopf funkt zum Hub; der Hub verbindet sich per 2,4-GHz-WLAN mit dem Router. Ein Tapo-Hub mit ähnlichem Namen ist kein belegter Ersatz. Für Matter nennt der Hersteller den Kasa-Hub und aktuelle Firmware."
-    ],
-    "bestForBadge": "Vorhandenen KH100 erweitern oder erstmals ein Kasa-System einrichten",
-    "source": "https://www.tp-link.com/de/home-networking/smart-thermostat/ke100-kit/",
     "linkStatus": "model-search"
   },
   {
-    "id": "ttk-127-e",
-    "name": "Trotec TTK 127 E",
-    "query": "Trotec TTK 127 E",
+    "id": "comfee-mddf16",
+    "tier": "commission",
+    "category": "dehum",
+    "name": "Comfee MDDF-16DEN7-WF",
+    "query": "Comfee MDDF-16DEN7 Luftentfeuchter",
     "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=Trotec+TTK+127+E&tag=getecoback-21",
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Comfee+MDDF-16DEN7+Luftentfeuchter&tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "1060.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
+      "16 L/24h Nennklasse (30 °C / 80 % RH), ca. 270 W, 3,0-L-Tank, Hygrostat & Auto-Restart."
     ],
-    "bestForBadge": "Bis 150 m² / 375 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-127-e.html",
-    "linkStatus": "model-search",
-    "roomRating": {
-      "areaM2": 150,
-      "volumeM3": 375,
-      "checked": "2026-11-29"
-    }
+    "bestForBadge": "Kompakt-Lösung für mittelgroße Wohnräume",
+    "source": "https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/luftentfeuchter",
+    "linkStatus": "model-search"
   },
   {
-    "id": "ttk-26-e",
-    "name": "Trotec TTK 26 E",
-    "query": "Trotec TTK 26 E",
-    "asin": "B07BQTMKXG",
-    "amazonUrl": "https://www.amazon.de/dp/B07BQTMKXG?tag=getecoback-21",
+    "id": "comfee-mddf20",
+    "tier": "commission",
+    "category": "dehum",
+    "name": "Comfee MDDF-20DEN7",
+    "query": "Comfee MDDF-20DEN7",
+    "asin": "B07KJX6RDK",
+    "asin_verified": true,
+    "amazonUrl": "https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "200.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
+      "20 L/24h Nennklasse, 3,0-L-Tank, 46–49 dB(A), Hygrostat, Timer und Auto-Restart."
     ],
-    "bestForBadge": "Bis 15 m² / 37 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-26-e.html",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B07BQTMKXG",
-      "finding": "Modell belegt, aktuelles deutsches Amazon-Angebot offen.",
-      "source": "https://www.preisgenau.de/1731080918-product",
-      "checked": "2026-11-28"
-    },
-    "roomRating": {
-      "areaM2": 15,
-      "volumeM3": 37,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-27-e",
-    "name": "Trotec TTK 27 E",
-    "query": "Trotec TTK 27 E",
-    "asin": "B0DQQ8GQFS",
-    "amazonUrl": "https://www.amazon.de/dp/B0DQQ8GQFS?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "330.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 15 m² / 37 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-27-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 15,
-      "volumeM3": 37,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-30-e",
-    "name": "Trotec TTK 30 E",
-    "query": "Trotec TTK 30 E",
-    "asin": "B08P4YM7KP",
-    "amazonUrl": "https://www.amazon.de/dp/B08P4YM7KP?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "245.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 15 m² / 37 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-30-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 15,
-      "volumeM3": 37,
-      "checked": "2026-11-29"
-    }
+    "bestForBadge": "Bewährte 20L-Standardklasse mit Hygrostat",
+    "source": "https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7",
+    "linkStatus": "existing-reviewed"
   },
   {
     "id": "ttk-32-e",
+    "tier": "commission",
+    "category": "dehum",
     "name": "Trotec TTK 32 E",
     "query": "Trotec TTK 32 E",
     "asin": "B087CSSVP9",
+    "asin_verified": true,
     "amazonUrl": "https://www.amazon.de/dp/B087CSSVP9?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "350.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
+      "250 W Nennaufnahme, bis 14 L/24h Nennklasse, 2,1-L-Tank + Schlauchanschluss, ca. 45 dB(A), bis 15 m²."
     ],
-    "bestForBadge": "Bis 15 m² / 37 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
+    "bestForBadge": "Kompakt-Lösung bis 15 m² mit Schlauchanschluss",
     "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-32-e.html",
     "linkStatus": "verified-de-offer",
     "roomRating": {
@@ -287,83 +263,20 @@
     }
   },
   {
-    "id": "ttk-52-e",
-    "name": "Trotec TTK 52 E",
-    "query": "Trotec TTK 52 E",
-    "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=Trotec+TTK+52+E&tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "300.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 31 m² / 78 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-52-e.html",
-    "linkStatus": "model-search",
-    "roomRating": {
-      "areaM2": 31,
-      "volumeM3": 78,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-53-e",
-    "name": "Trotec TTK 53 E",
-    "query": "Trotec TTK 53 E",
-    "asin": "B08T9HDMCZ",
-    "amazonUrl": "https://www.amazon.de/dp/B08T9HDMCZ?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "240.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 31 m² / 78 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-53-e.html",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "checked": "2026-11-28",
-      "source": "https://basement-dehumidifiers.com/de/produkte/trotec-ttk-53-e-b08t9hdmcz/",
-      "offerSource": "https://bestellfux.de/wohnen/raumklima/luftentfeuchter/mit-waeschemodus",
-      "finding": "Modell und ASIN abgeglichen; datiertes Amazon.de-Angebot und ausgewählte Variante am 28.11.2026 im deutschen Preisvergleich geprüft."
-    },
-    "roomRating": {
-      "areaM2": 31,
-      "volumeM3": 78,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-54-e",
-    "name": "Trotec TTK 54 E",
-    "query": "Trotec TTK 54 E",
-    "asin": "B06Y5H2G9L",
-    "amazonUrl": "https://www.amazon.de/dp/B06Y5H2G9L?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "430.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 40 m² / 100 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-54-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 40,
-      "volumeM3": 100,
-      "checked": "2026-11-29"
-    }
-  },
-  {
     "id": "ttk-66-e",
+    "tier": "commission",
+    "category": "dehum",
     "name": "Trotec TTK 66 E",
     "query": "Trotec TTK 66 E",
     "asin": null,
+    "asin_verified": false,
     "amazonUrl": "https://www.amazon.de/s?k=Trotec+TTK+66+E&tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "440.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
+      "440 W Nennaufnahme, bis 24 L/24h Nennklasse, 3,0-L-Tank & Wäschetrocknungs-Modus, bis 50 m²."
     ],
-    "bestForBadge": "Bis 50 m² / 125 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
+    "bestForBadge": "Leistungsreserve für Räume bis 50 m² (ab 15 °C)",
     "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-66-e.html",
     "linkStatus": "model-search",
     "roomRating": {
@@ -373,208 +286,183 @@
     }
   },
   {
-    "id": "ttk-72-e",
-    "name": "Trotec TTK 72 E",
-    "query": "Trotec TTK 72 E",
-    "asin": "B01HMPAJS8",
-    "amazonUrl": "https://www.amazon.de/dp/B01HMPAJS8?tag=getecoback-21",
+    "id": "ttr-57-e",
+    "tier": "commission",
+    "category": "desiccant",
+    "name": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
+    "query": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Trotec+TTR+57+E+Adsorptionsluftentfeuchter&tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "320.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
+      "Adsorptionsrotor ohne Kompressor (bis 730 W), bis 9 L/24h auch bei unbeheizten Temperaturen ab 1 °C."
     ],
-    "bestForBadge": "Bis 50 m² / 125 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-72-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 50,
-      "volumeM3": 125,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-75-e",
-    "name": "Trotec TTK 75 E",
-    "query": "Trotec TTK 75 E",
-    "asin": "B00FJ6DJLM",
-    "amazonUrl": "https://www.amazon.de/dp/B00FJ6DJLM?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "420.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 45 m² / 110 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-75-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 45,
-      "volumeM3": 110,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-90-e",
-    "name": "Trotec TTK 90 E",
-    "query": "Trotec TTK 90 E",
-    "asin": "B00EJJGSMC",
-    "amazonUrl": "https://www.amazon.de/dp/B00EJJGSMC?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "500.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 90 m² / 230 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-90-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 90,
-      "volumeM3": 230,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-95-e",
-    "name": "Trotec TTK 95 E",
-    "query": "Trotec TTK 95 E",
-    "asin": "B088SZCVZJ",
-    "amazonUrl": "https://www.amazon.de/dp/B088SZCVZJ?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "500.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 90 m² / 230 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-95-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 90,
-      "volumeM3": 230,
-      "checked": "2026-11-29"
-    }
-  },
-  {
-    "id": "ttk-96-e",
-    "name": "Trotec TTK 96 E",
-    "query": "Trotec TTK 96 E",
-    "asin": "B01ABVH0R8",
-    "amazonUrl": "https://www.amazon.de/dp/B01ABVH0R8?tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "720.0 W laut Gerätedaten; die Aufnahme im Betrieb kann abweichen."
-    ],
-    "bestForBadge": "Bis 90 m² / 230 m³ zur Trockenhaltung · bei kaltem Keller Entzug am Betriebspunkt prüfen.",
-    "source": "https://de.trotec.com/shop/luftentfeuchter-ttk-96-e.html",
-    "linkStatus": "verified-de-offer",
-    "roomRating": {
-      "areaM2": 90,
-      "volumeM3": 230,
-      "checked": "2026-11-29"
-    }
+    "bestForBadge": "Für kalte Keller & Garagen unter 12 °C",
+    "source": "https://de.trotec.com/shop/adsorptionsluftentfeuchter-ttr-57-e.html",
+    "linkStatus": "model-search"
   },
   {
     "id": "dd8l-junior",
-    "name": "Meaco DD8L Junior",
-    "query": "Meaco DD8L Junior Adsorptionsentfeuchter EU",
+    "tier": "commission",
+    "category": "desiccant",
+    "name": "Meaco DD8L Junior Adsorptionsentfeuchter",
+    "query": "Meaco DD8L Junior Adsorptionsentfeuchter",
     "asin": "B085D9N28F",
+    "asin_verified": true,
     "amazonUrl": "https://www.amazon.de/dp/B085D9N28F?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "Adsorption ohne Kompressor"
+      "Adsorption ohne Kompressor (330 / 650 W), konstante ca. 8 L/24h auch bei 5–12 °C, 2,0-L-Tank + Schlauch."
     ],
-    "bestForBadge": "Kühlen Aufstellraum prüfen",
-    "source": "https://eu.meaco.com/products/meaco-dd8l-junior-luftentfeuchter",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B085D9N28F",
-      "finding": "Angebot und Steckerausführung nicht bestätigt.",
-      "source": "https://www.bestcheck.de/1135576/Meaco-DD8L-Junior-Luftentfeuchter.html",
-      "checked": "2026-11-28"
-    }
-  },
-  {
-    "id": "tp50",
-    "name": "ThermoPro TP50",
-    "query": "ThermoPro TP50 digitales Thermo Hygrometer Einzelgerät",
-    "asin": null,
-    "amazonUrl": "https://www.amazon.de/s?k=ThermoPro+TP50+digitales+Thermo+Hygrometer+Einzelger%C3%A4t&tag=getecoback-21",
-    "secondaryShopUrl": null,
-    "secondaryShopName": null,
-    "keySpecs": [
-      "Temperatur und relative Feuchte am selben Ort ablesen"
-    ],
-    "bestForBadge": "Erst messen",
-    "source": "https://buythermopro.com/product/tp50/",
-    "linkStatus": "model-search",
-    "review": {
-      "candidate": "B01H1R0K68",
-      "finding": "Angebot und Packungsgröße nicht bestätigt.",
-      "source": "https://de.which.one/p/B01H1R0K68",
-      "checked": "2026-11-28"
-    }
+    "bestForBadge": "Für kalte Keller unter 12 °C & Winter-Camper",
+    "source": "https://www.meaco.de/produkt/luftentfeuchter-meaco-dd8l-junior/",
+    "linkStatus": "verified-de-offer"
   },
   {
     "id": "hd75",
-    "name": "Beurer HD 75 Nordic",
-    "query": "Beurer HD 75 Nordic 421.03 Wärmezudecke",
+    "tier": "commission",
+    "category": "personal-warmth",
+    "name": "Beurer HD 75 Nordic Wärmezudecke",
+    "query": "Beurer HD 75 Nordic Wärmezudecke",
     "asin": "B08KB3FHGH",
+    "asin_verified": true,
     "amazonUrl": "https://www.amazon.de/dp/B08KB3FHGH?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "Wärmezudecke für eine Person · Artikel 421.03"
+      "100 W Nennleistung (Teilstufen ~60 W Mittel), 6 Temperaturstufen, Abschaltautomatik nach ca. 3 Stunden."
     ],
-    "bestForBadge": "Am Schreibtisch warm bleiben",
+    "bestForBadge": "Direkte Körperwärme im Homeoffice statt 2.000-W-Heizlüfter",
     "source": "https://www.beurer.com/de/p/42103/",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B08KB3FHGH",
-      "finding": "Art. 421.03; datiertes Amazon-Angebot, Live-Abruf nicht möglich.",
-      "source": "https://www.preisgenau.de/2263913997-product",
-      "checked": "2026-11-28"
-    }
+    "linkStatus": "verified-de-offer"
+  },
+  {
+    "id": "beurer-ub60",
+    "tier": "commission",
+    "category": "personal-warmth",
+    "name": "Beurer UB 60 Wärmeunterbett (60 W)",
+    "query": "Beurer UB 60 Wärmeunterbett 60W",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Beurer+UB+60+W%C3%A4rmeunterbett+60W&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "60 W Nennaufnahme, 4 beleuchtete Temperaturstufen, Rückschalt-/Abschaltautomatik nach 12 h."
+    ],
+    "bestForBadge": "60-W-Vorwärmung im Schlafzimmer bei Nachtabsenkung",
+    "source": "https://www.beurer.com/de/c/wohlbefinden/waerme/waermeunterbetten/",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "desk-ir-panel",
+    "tier": "commission",
+    "category": "personal-warmth",
+    "name": "Miody Faltbares Untertisch-Infrarot-Heizpaneel (180 W)",
+    "query": "Miody Faltbarer Fußwärmer Untertisch Infrarot Heizpaneel",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Miody+Faltbarer+Fu%C3%9Fw%C3%A4rmer+Untertisch+Infrarot+Heizpaneel&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Ca. 165–195 W Aufnahme, 3 Temperaturstufen, Kipp- & 3h-Timer-Abschaltung für Beine unterm Schreibtisch."
+    ],
+    "bestForBadge": "Gezielte Beinwärme unterm Schreibtisch (<200 W)",
+    "source": "https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser",
+    "linkStatus": "model-search"
   },
   {
     "id": "ir600",
+    "tier": "commission",
+    "category": "personal-warmth",
     "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
-    "query": "Könighaus Infrarotheizung Eco 600 W weiß",
+    "query": "Könighaus P600 Eco 600 W Infrarotheizung",
     "asin": "B0BWFPKH28",
+    "asin_verified": true,
     "amazonUrl": "https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "600 W Nennleistung · 4 Stunden Dauerbetrieb entsprechen 2,4 kWh"
+      "600 W Infrarotpaneel inkl. Steckdosenthermostat für zeitbegrenzte Zonenwärme am festen Sitzplatz."
     ],
-    "bestForBadge": "Lokale Wärme mit externem Thermostat",
-    "source": "https://vergleichsfuchs.com/produkte/koenighaus-infrarot-600-eco/",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "checked": "2026-11-29",
-      "source": "https://datalo.de/infrarotheizung-vergleich/",
-      "offerSource": "https://vergleichsfuchs.com/produkte/koenighaus-infrarot-600-eco/",
-      "finding": "600 W, weiß, einfacher Thermostat; Händlerangebot im November dokumentiert. Kein aktueller Lagerbestand bestätigt."
-    }
+    "bestForBadge": "Feste Zonenwärme (600 W) mit Thermostat-Abschaltung",
+    "source": "https://www.koenighaus-heizsysteme.de/",
+    "linkStatus": "verified-de-offer"
   },
   {
-    "id": "bn30",
-    "name": "Trotec BN30",
-    "query": "Trotec BN30 Steckdosen Thermostat",
-    "asin": "B0193J499Q",
-    "amazonUrl": "https://www.amazon.de/dp/B0193J499Q?tag=getecoback-21",
+    "id": "fritz-302",
+    "tier": "commission",
+    "category": "thermostat",
+    "name": "FRITZ!Smart Thermo 302 · Artikel 20003120",
+    "query": "FRITZ Smart Thermo 302 20003120",
+    "asin": "B0G2T5J493",
+    "asin_verified": true,
+    "amazonUrl": "https://www.amazon.de/dp/B0G2T5J493?tag=getecoback-21",
     "secondaryShopUrl": null,
     "secondaryShopName": null,
     "keySpecs": [
-      "Steckdosenthermostat · Heizgerät muss externes Schalten erlauben"
+      "DECT ULE direkt an kompatibler FRITZ!Box (ab FRITZ!OS 6.83) ohne Extra-Bridge, E-Paper-Display, M30 × 1,5."
     ],
-    "bestForBadge": "Raumtemperatur regeln",
-    "source": "https://de.trotec.com/shop/steckdosen-thermostat-bn30.html",
-    "linkStatus": "verified-de-offer",
-    "review": {
-      "candidate": "B0193J499Q",
-      "finding": "Kein bestätigtes deutsches Angebot.",
-      "source": "https://fr.which.one/p/B0193J499Q/",
-      "checked": "2026-11-28"
-    }
+    "bestForBadge": "Empfehlung: FRITZ!Box vorhanden (keine Bridge nötig)",
+    "source": "https://fritz.com/products/fritz-smart-thermo-302-20003120",
+    "linkStatus": "verified-de-offer"
+  },
+  {
+    "id": "homematic-ip-evo",
+    "tier": "commission",
+    "category": "thermostat",
+    "name": "Homematic IP Heizkörperthermostat – Evo (HmIP-eTRV-E)",
+    "query": "Homematic IP Heizkörperthermostat Evo HmIP-eTRV-E",
+    "asin": null,
+    "asin_verified": false,
+    "amazonUrl": "https://www.amazon.de/s?k=Homematic+IP+Heizk%C3%B6rperthermostat+Evo+HmIP-eTRV-E&tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Leiser Schrittmotor für Schlafzimmer, M30 × 1,5 + Danfoss-RA-Adapter; benötigt Homematic IP Access Point / CCU."
+    ],
+    "bestForBadge": "Besonders leiser Antrieb für Schlafzimmer",
+    "source": "https://de.elv.com/homematic-ip-heizkoerperthermostat-evo",
+    "linkStatus": "model-search"
+  },
+  {
+    "id": "tado-x-starter",
+    "tier": "commission",
+    "category": "thermostat",
+    "name": "tado° Smartes Heizkörper-Thermostat X – Starter Kit",
+    "query": "tado Smartes Heizkörper Thermostat X Starter Kit Bridge X",
+    "asin": "B0CWPHPNFG",
+    "asin_verified": true,
+    "amazonUrl": "https://www.amazon.de/dp/B0CWPHPNFG?tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Matter-over-Thread inkl. Bridge X, USB-C-Akku statt Einwegbatterien, 6 Ventiladapter im Lieferumfang."
+    ],
+    "bestForBadge": "Neustart ohne FRITZ!Box (Matter/Thread inkl. Bridge X)",
+    "source": "https://shop.tado.com/products/smart-radiator-thermostat-x-starter-kit-1",
+    "linkStatus": "verified-de-offer"
+  },
+  {
+    "id": "bosch-ii-m",
+    "tier": "commission",
+    "category": "thermostat",
+    "name": "Bosch Heizkörper-Thermostat II [+M]",
+    "query": "Bosch Heizkörper Thermostat II +M",
+    "asin": "B0DHGSL6FC",
+    "asin_verified": true,
+    "amazonUrl": "https://www.amazon.de/dp/B0DHGSL6FC?tag=getecoback-21",
+    "secondaryShopUrl": null,
+    "secondaryShopName": null,
+    "keySpecs": [
+      "Für Bosch Smart Home Controller oder Thread-fähigen Matter-Controller; M30 × 1,5 + Danfoss RA/RAV/RAVL."
+    ],
+    "bestForBadge": "Für Bosch Smart Home oder bestehendes Matter-Thread-Netz",
+    "source": "https://www.bosch-smarthome.com/de/de/produkte/heizung/heizkoerper-thermostat/",
+    "linkStatus": "verified-de-offer"
   }
 ]

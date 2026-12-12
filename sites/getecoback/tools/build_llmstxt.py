@@ -238,13 +238,6 @@ def main():
     fr = pages("fr")
     es = pages("es")
     kat = pages("kategorie")
-    checks = [(url, t, d) for subdir in ("en/agents", "zh/agents")
-              for url, t, d in pages(subdir)
-              if 'cbam-supplier-data' in url or 'eudr-geolocation-evidence' in url]
-    if checks:
-        lines += ["## EU product evidence checks / 欧盟产品证据检查", ""]
-        lines += [f"- [{t}]({url}): {d}" for url, t, d in checks]
-        lines += ["", "These checks prepare local supplier questions. They do not verify evidence or submit official declarations. Paid evidence-service checkout is not available.", ""]
     lines.append("## Ratgeber (Deutsch)")
     lines.append("")
     for url, t, d in de:
@@ -328,10 +321,8 @@ def main():
             "> zitierfähige URL steht über jedem Abschnitt. Stand: siehe sitemap.xml.",
             ""]
     n = 0
-    for subdir in ("guide", "en/guide", "fr", "es", "it/guide", "nl", "au", "en/agents", "zh/agents"):
+    for subdir in ("guide", "en/guide", "fr", "es", "it/guide", "nl", "au"):
         for url, t, d in pages(subdir):
-            if subdir.endswith("agents") and not any(slug in url for slug in ("cbam-supplier-data", "eudr-geolocation-evidence")):
-                continue
             fn = os.path.join(ROOT, subdir, url.rsplit("/", 1)[1])
             txt = body_text(fn)
             if not txt:

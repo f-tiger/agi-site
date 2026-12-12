@@ -13,6 +13,8 @@ Du kannst dieselbe Wärmemenge mit Heizlüfter, Infrarotheizung oder einer rever
 ## Stromkosten bei gleicher Wärmemenge
 
 Die voreingestellten Werte sind ein Rechenbeispiel. Gib den COP für vergleichbare Betriebsbedingungen ein, wenn er dir vorliegt. Ohne JavaScript kannst du die [Beispieltabelle](https://getecoback.com/guide/heizkosten-vergleich-rechner.html#kosten-pro-winter-richtwerte) nutzen.
+**Tatsächliche Leistungsaufnahme an der Steckdose messen — Brennenstuhl Primera-Line PM 231 E**Erfasst reale kWh inklusive Thermostatpausen und Standby direkt zwischen Steckdose und Heizgerät.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 Angenommene Wärmeleistung
 

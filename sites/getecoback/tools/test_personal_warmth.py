@@ -52,7 +52,7 @@ class WarmthSurfaceTest(unittest.TestCase):
         markup = (SITE / 'guide/heizdecke-stromverbrauch.html').read_text()
         tool = markup.split('id="waerme-rechner"', 1)[1].split('</section>', 1)[0]
         self.assertLess(tool.index('220 Wh = 0,22 kWh'), tool.index('<form hidden>'))
-        self.assertIn('rel="noopener noreferrer">Auf Reddit teilen</a>', tool)
+        self.assertIn('rel="noopener">Auf Reddit teilen</a>', tool)
         share = re.search(r'href="(https://www.reddit.com/submit\?[^"]+)"', tool)[1]
         url = urlsplit(html.unescape(share))
         self.assertEqual((url.scheme, url.netloc, url.path), ('https', 'www.reddit.com', '/submit'))

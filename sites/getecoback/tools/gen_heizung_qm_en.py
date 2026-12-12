@@ -177,7 +177,7 @@ def page(e, entries):
     <p style="margin:8px 0 4px;">An <strong>infrared panel (or set of panels) totalling {watt_en} W</strong> with a thermostat fits a {e['raumtyp_en']}. The thermostat is where the saving is — it cycles the panel instead of heating continuously. We do not test units ourselves; picks summarise public tests.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">✓ No installation, plugs into a socket &nbsp; ✓ Silent, no moving parts</span> &nbsp; <span style="color:#9a3412;">✕ Electricity is an expensive way to make heat</span></p>
     <p style="margin:0 0 6px;font-size:11.5px;color:#8a99a6;">Ad · affiliate link — same price for you. Amazon.de ships to most EU countries, with site and checkout available in English.</p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">Check the price on Amazon.de →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Check the price on Amazon.de →</a>
   </div>
 
   <h2>What does heating {qm} m² cost?</h2>
@@ -189,7 +189,7 @@ def page(e, entries):
   <div class="cta-box">
     <p style="margin-bottom:6px;"><strong>Matching heating panels for {qm} m² on Amazon.de</strong> — check total wattage and the thermostat:</p>
     <p style="margin:0 0 12px;font-size:11.5px;color:#8a99a6;">Ad · affiliate links — same price for you</p>
-    <a class="btn" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">See heating panels →</a>
+    <a class="btn" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">See heating panels →</a>
   </div>
 
   <div class="related">

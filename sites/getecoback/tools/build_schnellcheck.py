@@ -219,7 +219,7 @@ def link(url, label, slot, cls='eb-sc-cta', aria=''):
     aria_attr = f' aria-label="{escape(aria, quote=True)}"' if aria else ''
     return (f'<a class="{cls}" data-affiliate-event="affiliate_outbound_click"'
             f' data-store-tag="{TAG}" data-slot="{slot}" data-aff-slot="{slot}"'
-            f' target="_blank" rel="sponsored noopener"'
+            f' target="_blank" rel="sponsored nofollow noopener"'
             f'{aria_attr} href="{escape(url, quote=True)}">{label}</a>')
 
 

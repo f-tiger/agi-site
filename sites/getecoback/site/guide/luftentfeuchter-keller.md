@@ -102,7 +102,7 @@ Rechne deinen Tarif im [Stromkosten-Rechner](https://getecoback.com/guide/stromk
 - **Österreich:** Lieferadresse, Gesamtkosten, Rückgabe und angebotene Variante beim Händler prüfen. Die [Energieberatung Niederösterreich erklärt richtiges Lüften](https://www.energie-noe.at/richtig-lueften); diese lokale Orientierung ersetzt keine Gebäudeprüfung.
 - **Schweiz:** Die [Topten-Liste für Luftentfeuchter auf dem Schweizer Markt](https://www.topten.ch/de/products/dehumidifiers) hilft bei der Datenrecherche. Angebot in CHF, lokale Ausführung, Anschluss und Lieferbedingungen separat prüfen.
 
-Die deutschen Kauflinks sind keine Zusage für Lieferung nach Österreich oder in die Schweiz. Die beiden lokalen Quellenlinks sind keine EcoBack-Affiliate-Links. Wir vergeben keinen eigenen Testsieger.
+Die deutschen Kauflinks sind keine Zusage für Lieferung nach Österreich oder in die Schweiz. Die beiden lokalen Quellenlinks sind keine EcoBack-Affiliate-Links. Wir vergeben keinen eigenen Prüffeld-Vergleich.
 
 ### Vom Messwert zum passenden Modell
 
@@ -150,9 +150,9 @@ Redaktionell geprüft am 30. Oktober 2026. Technische Einordnung anhand öffentl
 **Der nächste Schritt**[Luftentfeuchter auswählen: Einsatzort und Gerätetyp →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)[Vorhandenes Gerät zieht kein Wasser: erst prüfen →](https://getecoback.com/guide/luftentfeuchter-zieht-kein-wasser.html)[Wäsche trocknen: Feuchte und Kosten vergleichen →](https://getecoback.com/guide/waesche-trocknen-wohnung.html)[Wohnen im Herbst und Winter: alle Einstiege →](https://getecoback.com/wohnen.html)
 
 ## Kälter als der dokumentierte Prüfpunkt?
-**Meaco DD8L Junior**Beim DD8L Junior übernimmt ein Adsorptionsrotor den Feuchteentzug. Vergleiche Einsatztemperatur, Stromaufnahme und Ablauf für deinen Keller. Bei nassen Wänden zuerst die Ursache klären.
+**Meaco DD8L Junior Adsorptionsentfeuchter**Beim DD8L Junior übernimmt ein Adsorptionsrotor den Feuchteentzug. Vergleiche Einsatztemperatur, Stromaufnahme und Ablauf für deinen Keller. Bei nassen Wänden zuerst die Ursache klären.
 Modellunterlagen prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ## Herstellerdaten vor dem Kauf prüfen
 **So vergleichst du die Herstellerdaten**

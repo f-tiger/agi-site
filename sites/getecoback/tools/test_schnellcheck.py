@@ -33,7 +33,7 @@ class SchnellCheck(unittest.TestCase):
                 url = urlsplit(href)
                 self.assertEqual(url.netloc, 'www.amazon.de', rel)
                 self.assertEqual(parse_qs(url.query)['tag'], ['getecoback-21'], rel)
-                self.assertIn('rel="sponsored noopener"', a)
+                self.assertIn('rel="sponsored nofollow noopener"', a)
                 self.assertIn('data-affiliate-event="affiliate_outbound_click"', a)
                 self.assertIn('data-store-tag="getecoback-21"', a)
                 self.assertRegex(a, r'data-slot="(hero_quickpick|bounty)"')

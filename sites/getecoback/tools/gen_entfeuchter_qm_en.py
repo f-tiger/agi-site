@@ -169,7 +169,7 @@ def page(e, entries):
     <p style="margin:8px 0 4px;">A <strong>{e['liter']}-litre compressor dehumidifier</strong> with a humidistat fits a {e['raumtyp_en']}. The humidistat switches off automatically at the target humidity — that is where the real electricity saving is. We do not test units ourselves; picks summarise public tests.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">✓ Against mould &amp; damp &nbsp; ✓ Frugal with a humidistat</span> &nbsp; <span style="color:#9a3412;">✕ Some operating noise</span></p>
     <p style="margin:0 0 6px;font-size:11.5px;color:#8a99a6;">Ad · affiliate link — same price for you. Amazon.de ships to most EU countries, with site and checkout available in English.</p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">Check the price on Amazon.de →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Check the price on Amazon.de →</a>
   </div>
 
   <h2>What does running it cost at {qm} m²?</h2>
@@ -181,7 +181,7 @@ def page(e, entries):
   <div class="cta-box">
     <p style="margin-bottom:6px;"><strong>Matching dehumidifiers for {qm} m² on Amazon.de</strong> — check litres/day and the humidistat:</p>
     <p style="margin:0 0 12px;font-size:11.5px;color:#8a99a6;">Ad · affiliate links — same price for you</p>
-    <a class="btn" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored noopener">See dehumidifiers →</a>
+    <a class="btn" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">See dehumidifiers →</a>
   </div>
 
   <div class="related">

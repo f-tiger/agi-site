@@ -37,7 +37,7 @@ def merchant(c, query, label):
     if c['market'] == 'DE':
         params['tag'] = 'getecoback-21'
     url = 'https://www.' + c['merchant'] + '/s?' + urlencode(params)
-    relation = 'sponsored noopener' if c['market'] == 'DE' else 'noopener'
+    relation = 'sponsored nofollow noopener' if c['market'] == 'DE' else 'noopener'
     return f'<a class="shop-link" href="{esc(url)}" target="_blank" rel="{relation}" data-country-shop="{c["market"]}">{esc(label)} <span aria-hidden="true">↗</span></a>'
 
 
@@ -197,7 +197,7 @@ def hygrometer_comparison(guide):
 <ol>{steps}</ol>
 <p>{esc(comparison['decision'])}</p>
 <p class="source-note"><a href="{esc(source_url)}">{esc(source_label)}</a> · Abgerufen am <time datetime="{esc(checked)}">{esc(checked)}</time></p>
-<!--EB_HYGROMETER_SHARE--><p><a href="{esc(reddit)}" rel="noreferrer">Auf Reddit teilen</a></p><!--/EB_HYGROMETER_SHARE-->
+<!--EB_HYGROMETER_SHARE--><p><a href="{esc(reddit)}" rel="noopener">Auf Reddit teilen</a></p><!--/EB_HYGROMETER_SHARE-->
 </section>'''
 
 

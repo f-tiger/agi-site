@@ -6,6 +6,9 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizluefter-stromve
 
 ## Was kosten 20 Minuten, zwei Stunden oder ein Abend?
 Vergleiche zuerst drei kurze Rechenbeispiele ohne Eingabe. Alle rechnen mit 2.000 W bei voller Heizleistung und einem frei gewählten Arbeitspreis von 0,40 €/kWh. Das ist kein aktueller Durchschnittstarif und keine Messung deines Geräts.
+**Reale Heizlüfter-Taktung in kWh nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
 20 Minuten · 0,27 €2 Stunden · 1,60 €4 Stunden · 3,20 €
 Die Auswahl lädt jeweils das vollständige Beispiel. Für deinen Tarif oder eine andere Leistung öffne die Einstellungen.
 
@@ -142,6 +145,9 @@ Heizlüfter mit Thermostat auf Amazon.de ansehen →
 
 ## Was kosten 20 Minuten, zwei Stunden oder ein Abend?
 Vergleiche zuerst drei kurze Rechenbeispiele ohne Eingabe. Alle rechnen mit 2.000 W bei voller Heizleistung und einem frei gewählten Arbeitspreis von 0,40 €/kWh. Das ist kein aktueller Durchschnittstarif und keine Messung deines Geräts.
+**Reale Heizlüfter-Taktung in kWh nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
 20 Minuten · 0,27 €
 2 Stunden · 1,60 €
 4 Stunden · 3,20 €

@@ -39,7 +39,7 @@ def exact_label_panel(items):
             f'<h3 id="label-{escape(identity)}">{escape(heading)}</h3>{answer}'
             f'<p><a href="#quelle-{escape(identity)}">Herstellerzuordnung und Prüfdatum</a></p>'
             f'<nav aria-label="{escape(model)} teilen"><a href="{escape(target)}">Direktlink</a> · '
-            f'<a href="{escape(reddit)}" target="_blank" rel="noopener noreferrer">Auf Reddit teilen</a></nav></section>'
+            f'<a href="{escape(reddit)}" target="_blank" rel="noopener">Auf Reddit teilen</a></nav></section>'
         )
     return ('<div id="typenschild-abgleichen" class="section-intro">'
             + ''.join(answers)
@@ -57,7 +57,7 @@ def build():
     for item in items:
         current = state(item, date.today()) == 'Manufacturer listing checked'
         label = 'Herstellerzuordnung geprüft' if current else 'Zuordnung erneut prüfen – Händlersuche pausiert'
-        rows.append(f'''<tr id="quelle-{e(item['id'])}"><th scope="row">{e(item['brand'])} {e(item['models'][0])}</th><td>{e(item['name'])}<span class="part-number">Variante: {e(item['variant'])}</span>{'<span class="part-number">Artikelnummer: '+e(item['part_number'])+'</span>' if item['part_number'] else ''}</td><td><a href="{e(item['source_url'])}" rel="noopener noreferrer" target="_blank">Deutsche Herstellerquelle</a><span class="table-note">{e(item['note'])}</span></td><td><time datetime="{e(item['checked_at'])}">{e(item['checked_at'])}</time><span class="table-note" data-record-id="{e(item['id'])}">{label}</span></td></tr>''')
+        rows.append(f'''<tr id="quelle-{e(item['id'])}"><th scope="row">{e(item['brand'])} {e(item['models'][0])}</th><td>{e(item['name'])}<span class="part-number">Variante: {e(item['variant'])}</span>{'<span class="part-number">Artikelnummer: '+e(item['part_number'])+'</span>' if item['part_number'] else ''}</td><td><a href="{e(item['source_url'])}" rel="noopener" target="_blank">Deutsche Herstellerquelle</a><span class="table-note">{e(item['note'])}</span></td><td><time datetime="{e(item['checked_at'])}">{e(item['checked_at'])}</time><span class="table-note" data-record-id="{e(item['id'])}">{label}</span></td></tr>''')
     public = [{k:item[k] for k in ('id','market','brand','models','name','variant','part_number','note','source_url','checked_at','status')} for item in items]
     payload=json.dumps({'market':'DE','items':public},ensure_ascii=False).replace('<','\\u003c')
     schema=json.dumps({'@context':'https://schema.org','@type':'WebPage','name':TITLE,'url':'https://getecoback.com'+ROUTE,'inLanguage':'de-DE','datePublished':data['updated'],'dateModified':data['updated'],'description':DESCRIPTION},ensure_ascii=False).replace('<','\\u003c')

@@ -39,7 +39,7 @@ def shorts(keys):
     cards = []
     for key in keys:
         vid, title = VIDEOS[key]
-        cards.append(f'<article><h3>{escape(title)}</h3><div class="short-player"><button type="button" data-short="{vid}">▶ Kurzvideo abspielen</button></div><small>Mit Klick wird das Video über youtube-nocookie.com geladen. Dabei erhält YouTube deine IP-Adresse.</small><a href="https://www.youtube.com/shorts/{vid}" rel="external">Auf YouTube ansehen</a></article>')
+        cards.append(f'<article><h3>{escape(title)}</h3><div class="short-player"><button type="button" data-short="{vid}">▶ Kurzvideo abspielen</button></div><small>Mit Klick wird das Video über youtube-nocookie.com geladen. Dabei erhält YouTube deine IP-Adresse.</small></article>')
     return '<section class="eco-shorts"><h2>Kurz erklärt von EcoBack</h2><div class="short-grid">'+''.join(cards)+'</div></section>'
 
 

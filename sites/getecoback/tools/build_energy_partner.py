@@ -6,7 +6,7 @@ Rules enforced:
 - Benchmarks read from data/energy-partner.json (BDEW 37.0 ct/kWh, new-customer reference 29.4 ct/kWh, EnWG § 20a).
 - When partnerUrl is empty, routes to internal tariff checklist (/stromtarif-werkstatt.html) without false ad claims.
 - When partnerUrl (e.g. Tarifcheck / CHECK24 / Verivox) is configured, renders Werbekennzeichnung ("Anzeige · ")
-  with rel="sponsored noopener" and fires zero-PII `strom_partner_click` on outbound click.
+  with rel="sponsored nofollow noopener" and fires zero-PII `strom_partner_click` on outbound click.
 - No <input>/<select>/<form> inside .calc so tool-experience.mjs scenario serialization stays untouched.
 - Idempotent bounded block: <!--EB_ENERGY_PARTNER-->...<!--/EB_ENERGY_PARTNER-->.
 """
@@ -80,7 +80,7 @@ def render_block(calc_key: str, cfg: dict) -> str:
         else '<span class="eb-ep-badge">Tarif-Gegenprobe · ohne Drittanbieter-Skripte</span>'
     )
     cta_attrs = (
-        'target="_blank" rel="sponsored noopener" data-ep-partner="1"'
+        'target="_blank" rel="sponsored nofollow noopener" data-ep-partner="1"'
         if has_partner
         else 'data-ep-internal="1"'
     )

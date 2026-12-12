@@ -50,7 +50,7 @@ Du hast schon eine passende Bauart gefunden? [Kaufzeitpunkt, Zubehörkosten und 
 Häufig empfohlen in unabhängigen deutschen Tests (u. a. testit.de, home&smart, Testberichte.de) und Amazon-Bestsellern. **Wir testen nicht selbst**; die Auswahl fasst öffentliche Tests zusammen. Preise/Verfügbarkeit ändern sich täglich.
 
 Allrounder
-**De'Longhi Pinguino PAC EX105** — starke Kühlung, gute Effizienz, oft Testsieger.
+**De'Longhi Pinguino PAC EX105** — starke Kühlung, gute Effizienz, bewährte Ausstattung.
 
 Auf Amazon.de ansehen →
 

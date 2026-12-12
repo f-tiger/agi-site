@@ -24,7 +24,7 @@ Alle Angaben stammen aus den Produktdaten des Lidl-Onlineshops — eine unabhän
 | Lieferumfang | Fensterabdichtung für Kippfenster, Schlauchanschluss, 1,5-m-Ablaufschlauch, Fernbedienung |
 | Maße / Mobilität | 35 × 71 × 35,3 cm, Transportrollen |
 | Preis | 199 € (wiederkehrendes Aktionsangebot) |
-| Kundenbewertung | ca. 4,1 von 5 Sternen im Lidl-Onlineshop (Kundenrezensionen, kein unabhängiger Test) |
+| Kundenbewertung | ca. gemischte Käuferrückmeldungen im Lidl-Onlineshop (Kundenrezensionen, kein unabhängiger Test) |
 | Lautstärke | Keine dB-Angabe im Angebot gefunden, keine unabhängige Messung — Einordnung unten |
 
 Zwei Punkte fallen positiv auf: Die **Fensterabdichtung für Kippfenster liegt bei** — bei vielen Markengeräten (auch dem Pinguino PAC EX105) muss sie separat gekauft werden, dabei steht und fällt die Kühlleistung mit ihr ([welche Abdichtung zu welchem Fenster passt](https://getecoback.com/guide/fensterabdichtung-klimaanlage.html)). Und die Bedienung per Fernbedienung plus 24-h-Timer ist für ein 199-€-Gerät vollständig. Zur Namensverwirrung: Lidl hat 9.000-BTU-Monoblöcke auch unter der Eigenmarke **Silvercrest** verkauft — testberichte.de führt das Modell „9000 BTU WIFI A1" (max. ca. 24 m², 65 dB). Die Tronic ist das aktuelle Pendant ohne WLAN-Anbindung in den Angebotsdaten.

@@ -244,7 +244,7 @@ APPLIANCE_EVIDENCE = f'''
   <p>Vergleiche Typenschild und Artikelnummer auf der Packung. Bei unbekannter Modellendung, einer anderen Filterkennung oder einer widersprüchlichen Händlerangabe warte mit dem Kauf und prüfe die Angaben beim Hersteller. Diese Modellzuordnungen gelten für den deutschen Markt.</p>
   <p>Die Modellzuordnung klärt den passenden Artikel. Ob der Filter eingesetzt und aktiviert ist, prüfst du separat am Gerät. Passe die Wasserhärte und gegebenenfalls den Filtermodus nach der Anleitung an. Wenn du ohne optionalen Filter arbeiten möchtest, richte die Maschine dafür nach Anleitung ein und halte die Pflegehinweise ein. Dafür brauchst du keinen Ersatzfilter.</p>
   <p>Herstellerangaben für Deutschland geprüft am <time datetime="2026-11-22">22.11.2026</time>.</p>
-  <!--EB_COFFEE_FILTER_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fprodukte.html%23kaffee-wasserfilter&amp;title=Welcher%20Wasserfilter%20passt%20zu%20meinem%20Kaffeevollautomaten%3F" rel="noreferrer" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_COFFEE_FILTER_SHARE-->
+  <!--EB_COFFEE_FILTER_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fprodukte.html%23kaffee-wasserfilter&amp;title=Welcher%20Wasserfilter%20passt%20zu%20meinem%20Kaffeevollautomaten%3F" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_COFFEE_FILTER_SHARE-->
   <section aria-labelledby="{SIEMENS_FILTER_ID}">
     <h3 id="{SIEMENS_FILTER_ID}" style="scroll-margin-top:210px">{SIEMENS_FILTER_TITLE}</h3>
     <p>Lies die vollständige E-Nr. vom Typenschild ab. Für die beiden hier genannten deutschen Varianten führt Siemens dieselben BRITA-Intenza-Filter.</p>
@@ -294,7 +294,7 @@ APPLIANCE_EVIDENCE = f'''
     <textarea id="miele-c2-share-text" rows="6" readonly>{escape(MIELE_C2_SHARE_TEXT)}</textarea>
     <div class="pc-answer-share-actions">
       <button type="button" data-product-share-copy hidden>Antwort kopieren</button>
-      <a href="{escape(MIELE_C2_REDDIT)}" rel="noreferrer">Auf Reddit teilen</a>
+      <a href="{escape(MIELE_C2_REDDIT)}" rel="noopener">Auf Reddit teilen</a>
     </div>
     <p role="status"></p>
   </details><!--/EB_MIELE_BAG_SHARE-->
@@ -473,7 +473,7 @@ APPLIANCE_EVIDENCE = f'''
   <p>Steht im Angebot nur „WV 6“ oder ist das Set anders benannt, lies die genaue Kennung am Gerät ab. Prüfe die Teilenummer am Angebot und lass den Lieferumfang separat bestätigen. Die Kompatibilitätsliste sagt, welche ganze Düse zugeordnet ist. Ob eine schmale Düse oder lose Ersatzlippen in einem konkreten Set beiliegen, hängt vom Lieferumfang ab.</p>
   <p>Wenn nur die Lippe abgenutzt ist, prüfe zuerst <a href="#fenstersauger-abziehlippen">die Abziehlippe für die vorhandene Originaldüse</a>. Warte mit dem Kauf, solange Geräteausführung, Düse oder Teilenummer offen sind. Reicht die vorhandene Düse, ein Abzieher oder ein Tuch, kannst du es weiterverwenden.</p>
   <p>Deutsche Kärcher-Listen geprüft am <time datetime="2026-11-22">22. November 2026</time>. <a href="https://www.karcher.com/de/de/home-and-garden/produkte/absaugduese-schmal-fuer-wv-2-wv-5-p26331120">Saugdüse 2.633-112.0</a> · <a href="https://www.karcher.com/de/de/home-and-garden/produkte/schmale-absaugduese-170-mm-wv-1-go-wv-1-compact-wv-2-universal-wv-3-comfort-p26336050">Saugdüse 2.633-605.0</a> · <a href="https://www.karcher.com/de/de/home-and-garden/produkte/absaugduese-schmal-170-mm-gelb-fuer-wv-6-p26335120">Saugdüse 2.633-512.0</a> · <a href="https://www.karcher.com/de/de/home-and-garden/produkte/absaugduese-schmal-170-mm-weiss-fuer-wv-4-4-wv-5-ultra-wv-6-wv-7-wv-8-p26335320">Saugdüse 2.633-532.0</a>.</p>
-  <!--EB_NOZZLE_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fprodukte.html%23kaercher-170mm-saugduese&amp;title=Welche%20170-mm-Saugd%C3%BCse%20passt%20zu%20meinem%20K%C3%A4rcher%20Fenstersauger%3F" rel="noreferrer" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_NOZZLE_SHARE-->
+  <!--EB_NOZZLE_SHARE--><p><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgetecoback.com%2Fprodukte.html%23kaercher-170mm-saugduese&amp;title=Welche%20170-mm-Saugd%C3%BCse%20passt%20zu%20meinem%20K%C3%A4rcher%20Fenstersauger%3F" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">Auf Reddit teilen</a></p><!--/EB_NOZZLE_SHARE-->
   <h3 id="fenstersauger-abziehlippen">170-mm-Abziehlippen am genauen Gerät zuordnen</h3>
   <p>Die gleiche Breite reicht für die Ersatzteilwahl nicht aus. Prüfe die vollständige Modellkennung am Gerät, die verwendete schmale Originaldüse und die Teilenummer im Angebot.</p>
   <ul>
@@ -677,7 +677,7 @@ def render(data, today=None):
                     url = f'https://www.amazon.de/dp/{asin}?tag=getecoback-21'
                     merchant = (
                         f'<p class="pc-commerce"><a href="{esc(url)}" target="_blank" '
-                        f'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" '
+                        f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
                         f'data-store-tag="getecoback-21" data-slot="product_card">'
                         f'Produktseite bei Amazon.de →</a>'
                         f'<small>Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.</small></p>'

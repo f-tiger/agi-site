@@ -1,74 +1,74 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-12",
  "pages": 238,
  "control_by_lang": {
-  "de": 0.0059,
-  "en": 0.0077,
+  "de": 0.005,
+  "en": 0.0076,
   "it": 0.0018
  },
  "note": "剔除全站样板后的兄弟页 8-gram Jaccard 相似度。对照组是随机的不同主题两页；兄弟页远高于对照组 = Google 眼中的门页形态。本文件只报数，不改内容。",
  "shingle_n": 8,
- "boilerplate_shingles": 1508,
- "control_similarity": 0.0059,
+ "boilerplate_shingles": 1330,
+ "control_similarity": 0.005,
  "threshold_pct": 40.0,
  "families": {
   "heizung-N-qm": {
    "pages": 7,
-   "avg_similarity": 0.2073,
-   "worst_similarity": 0.2692,
+   "avg_similarity": 0.2318,
+   "worst_similarity": 0.2706,
    "worst_pair": [
-    "heizung-40-qm",
-    "heizung-50-qm"
+    "heizung-15-qm",
+    "heizung-20-qm"
    ],
-   "median_unique_shingles": 1593,
+   "median_unique_shingles": 1604,
    "lang": "de",
    "pages_in_corpus": 165
   },
   "klimaanlage-N-qm": {
    "pages": 7,
-   "avg_similarity": 0.2084,
-   "worst_similarity": 0.4695,
+   "avg_similarity": 0.2098,
+   "worst_similarity": 0.4768,
    "worst_pair": [
     "klimaanlage-20-qm",
     "klimaanlage-25-qm"
    ],
-   "median_unique_shingles": 1029,
+   "median_unique_shingles": 1032,
    "lang": "de",
    "pages_in_corpus": 165
   },
   "luftentfeuchter-N-qm": {
    "pages": 6,
-   "avg_similarity": 0.3154,
-   "worst_similarity": 0.5513,
+   "avg_similarity": 0.362,
+   "worst_similarity": 0.5928,
    "worst_pair": [
     "luftentfeuchter-10-qm",
     "luftentfeuchter-15-qm"
    ],
-   "median_unique_shingles": 922,
+   "median_unique_shingles": 1040,
    "lang": "de",
    "pages_in_corpus": 165
   },
   "en:dehumidifier-N-sqm": {
    "pages": 6,
-   "avg_similarity": 0.4498,
-   "worst_similarity": 0.6766,
+   "avg_similarity": 0.4517,
+   "worst_similarity": 0.6764,
    "worst_pair": [
     "dehumidifier-15-sqm",
     "dehumidifier-25-sqm"
    ],
-   "median_unique_shingles": 1073,
+   "median_unique_shingles": 1072,
    "lang": "en",
    "pages_in_corpus": 56
   },
   "en:electric-heater-N-sqm": {
    "pages": 7,
-   "avg_similarity": 0.5868,
-   "worst_similarity": 0.6131,
+   "avg_similarity": 0.5865,
+   "worst_similarity": 0.6128,
    "worst_pair": [
     "electric-heater-10-sqm",
     "electric-heater-30-sqm"
    ],
-   "median_unique_shingles": 1152,
+   "median_unique_shingles": 1151,
    "lang": "en",
    "pages_in_corpus": 56
   },

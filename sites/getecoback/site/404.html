@@ -17,7 +17,7 @@
   .btn { display:inline-block; background:#f59e0b; color:#1a2733; font-weight:800; padding:12px 22px; border-radius:8px; text-decoration:none; margin:6px; }
   .links a { color:#0f6ba8; display:inline-block; margin:6px 12px; }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/winter-cro.css"></head>
 <body>
 <div class="wrap">
   <h1>❄️ 404</h1>
@@ -33,5 +33,5 @@
 <!-- First-party beacon so 404 waves are measurable (2026-09-04). The page path is the
      missing URL; meta.status=404 keeps these rows out of ordinary page_view counts. -->
 <script>(function(){try{var b=JSON.stringify({n:"page_view",p:location.pathname,r:document.referrer,m:{status:404}});if(navigator.sendBeacon){navigator.sendBeacon("/api/ev",new Blob([b],{type:"text/plain"}));}else{fetch("/api/ev",{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:b});}}catch(e){}})();</script>
-</body>
+<script defer src="/assets/winter-cro.js"></script></body>
 </html>

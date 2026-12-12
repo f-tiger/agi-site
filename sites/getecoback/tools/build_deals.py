@@ -122,7 +122,7 @@ def render(ev, cal, family, rel=None):
     if ev.get("prime_only"):
         b = cal["bounty"]["prime_trial"]
         lines.append(
-            f'<p style="margin:0;"><a href="{e(b["url"])}" target="_blank" rel="sponsored noopener" '
+            f'<p style="margin:0;"><a href="{e(b["url"])}" target="_blank" rel="sponsored nofollow noopener" '
             'data-eb-bounty="prime" style="display:inline-block;background:#0f6ba8;color:#fff;font-weight:700;'
             'text-decoration:none;border-radius:8px;padding:6px 12px;margin:0 8px 3px 0;">'
             'Kein Prime? Prime gratis testen →</a>'

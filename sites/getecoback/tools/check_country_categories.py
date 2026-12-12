@@ -19,7 +19,7 @@ def check_hygrometer_comparison():
     assert 'href="#hygrometer-vergleichen"' in body
     for phrase in (comparison['example'], *comparison['steps'], comparison['decision'], comparison['source'][1]):
         assert phrase in html.unescape(section.group(1)) and phrase in mirror, phrase
-    share = re.search(r'<a href="(https://www\.reddit\.com/submit\?[^\"]+)" rel="noreferrer">', section.group(1))
+    share = re.search(r'<a href="(https://www\.reddit\.com/submit\?[^\"]+)" rel="noopener">', section.group(1))
     assert share and 'reddit.com/submit' not in mirror
     assert parse_qs(urlsplit(html.unescape(share[1])).query) == {
         'url': [BASE + guide['path'] + '#hygrometer-vergleichen'],
