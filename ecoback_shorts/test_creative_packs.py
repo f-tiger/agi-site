@@ -36,7 +36,6 @@ META = {
     "midpoint_badge_kicker": "KOSTEN PRO STUNDE",
     "midpoint_badge_hero": "0,22 € pro Stunde",
     "card_heading": "Heizkosten-Rechner pro Raum",
-    "episode_no": 38,
 }
 
 
@@ -93,6 +92,26 @@ class CreativePackTests(unittest.TestCase):
                 self.assertLess(y1, 1300, pack["id"])
                 if pack["hook_style"] != "warning_tape":  # tape is a deliberate full-bleed band
                     self.assertLess(x1, 940, pack["id"])
+
+    def test_every_hook_shows_site_badge_not_episode_counter(self):
+        from ecoback_shorts.creative_packs import SITE_BRAND_TILE_RGB
+        from ecoback_shorts.hybrid_renderer import render_hook_top_overlay
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, pack in enumerate(CREATIVE_PACKS):
+                out = Path(tmp) / f"brand_{i}.png"
+                if pack["hook_style"] == "stroked_top":
+                    render_hook_top_overlay(dict(META, episode_no=38), i, out)
+                else:
+                    render_hook_variant(dict(META, episode_no=38), FORMAT_SKINS[i % 4], pack, out)
+                px = np.asarray(Image.open(out).convert("RGBA"))[130:182, 560:905]
+                tile = (
+                    (np.abs(px[:, :, 0].astype(int) - SITE_BRAND_TILE_RGB[0]) < 6)
+                    & (np.abs(px[:, :, 1].astype(int) - SITE_BRAND_TILE_RGB[1]) < 6)
+                    & (np.abs(px[:, :, 2].astype(int) - SITE_BRAND_TILE_RGB[2]) < 6)
+                    & (px[:, :, 3] > 240)
+                )
+                self.assertGreater(int(tile.sum()), 600, f"site badge missing in {pack['id']}")
 
     def test_phone_frame_and_cta_endcard_pass_tiktok_safe_zone(self):
         with tempfile.TemporaryDirectory() as tmp:

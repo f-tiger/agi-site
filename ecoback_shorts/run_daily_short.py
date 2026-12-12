@@ -361,7 +361,7 @@ def classify_topic_domain(url: str, title: str = "") -> str:
         return "electric_spot_heating"
     if re.search(r"thermostat|heizkoerper|heizkörper|nachtabsenkung|heizung|heizkosten|entlueften|thermovorhang|zugluft", hay):
         return "radiator_thermostat"
-    if re.search(r"klima|btu|hitze|ventilator|portasplit|monoblock|kuehl|kühl", hay):
+    if re.search(r"klima|btu|hitze|ventilator|portasplit|monoblock|kuehl|kühl|pinguino|chillflex|coolizi|epicooler|air-zuma|kraftwerk-smart", hay):
         return "cooling_summer"
     return "power_tariff_water"
 
@@ -570,6 +570,75 @@ def discover_landing_urls() -> list[str]:
     return unique or [f"{BASE_URL}/waeschetrockner-oder-luftentfeuchter.html"]
 
 
+# Topic families: two Shorts in a row never come from the same family, and the last 3
+# physical domains are cooled down, so viewers see e.g. heating -> humidity -> costs.
+TOPIC_FAMILIES: dict[str, str] = {
+    "radiator_thermostat": "heating",
+    "electric_spot_heating": "heating",
+    "laundry_dehumidifier": "humidity",
+    "ventilation_mold": "humidity",
+    "power_tariff_water": "costs",
+    "cooling_summer": "cooling",
+}
+DOMAIN_COOLDOWN = 3
+SERIES_STEM_LOOKBACK = 12
+
+# Rotating title / cold-open formulas so consecutive titles never share one sentence pattern.
+TITLE_FORMULAS: list[dict] = [
+    {"id": "viewer_question", "instruction": "Open the title AND hook_headline with a direct question to the viewer (\"Lohnt sich …?\", \"Wie viel kostet …?\"). No colon-label opening."},
+    {"id": "number_first", "instruction": "Start the title AND hook_headline with the single most surprising verified number + unit from the dossier (e.g. \"0,63 € pro Stunde: …\")."},
+    {"id": "duel", "instruction": "Frame the title AND hook_headline as a decision duel \"A oder B?\" / \"A vs. B\" between two concrete options from the dossier."},
+    {"id": "myth_check", "instruction": "Frame the title AND hook_headline as a myth check (\"Mythos …?\" / \"Stimmt das wirklich?\") about one common belief the dossier corrects."},
+    {"id": "how_to_check", "instruction": "Frame the title AND hook_headline as a practical self-check (\"So prüfst du … in 30 Sekunden\" / \"Erst messen, dann kaufen\")."},
+    {"id": "situation_scene", "instruction": "Start the title AND hook_headline with a concrete everyday situation (room, time, appliance — e.g. \"Altbau, 30 m², Januar: …\"), then the twist."},
+]
+
+
+def series_stem(url: str) -> str:
+    """URL slug without numbers: heizung-20-qm and heizung-30-qm share the stem 'heizung-qm'."""
+    slug = Path(urlparse(str(url or "")).path).stem.lower()
+    stem = re.sub(r"\d+", "", slug)
+    return re.sub(r"-{2,}", "-", stem).strip("-")
+
+
+def title_skeleton(title: str) -> str:
+    """Normalised title pattern for near-duplicate detection (numbers, brand tail, hashtags removed)."""
+    t = str(title or "").lower()
+    t = re.sub(r"#\w+|\|\s*ecoback", " ", t)
+    t = re.sub(r"\d+(?:[.,]\d+)?", "#", t)
+    t = re.sub(r"[^\w#äöüß ]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def find_title_near_duplicate(title: str, recent_titles: list[str], threshold: float = 0.6) -> str:
+    """Return the recent title that the new title too closely repeats, or ''."""
+    import difflib
+
+    new_sk = title_skeleton(title)
+    new_head = " ".join(new_sk.split()[:3])
+    new_label = title_skeleton(str(title).split(":", 1)[0]) if ":" in str(title) else ""
+    for old in recent_titles:
+        old_sk = title_skeleton(old)
+        if not old_sk:
+            continue
+        if difflib.SequenceMatcher(None, new_sk, old_sk).ratio() >= threshold:
+            return old
+        if new_head and new_head == " ".join(old_sk.split()[:3]):
+            return old
+        if new_label and ":" in str(old) and new_label == title_skeleton(str(old).split(":", 1)[0]):
+            return old
+    return ""
+
+
+def pick_title_formula_index(seq: int, recent_formula_ids: list[str]) -> int:
+    n = len(TITLE_FORMULAS)
+    for offset in range(n):
+        idx = (seq + offset) % n
+        if TITLE_FORMULAS[idx]["id"] not in recent_formula_ids[-3:]:
+            return idx
+    return seq % n
+
+
 def pick_next_production_plan(history: dict, candidates: list[str] | None = None) -> dict:
     """Select next high-intent URL with cross-domain cooldown, topic-semantic Dual-Veo shots & rotating Show Skin."""
     all_candidates = candidates if candidates is not None else discover_landing_urls()
@@ -589,12 +658,53 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     if not eligible:
         eligible = list(all_candidates)
 
-    last_domain = ""
-    if records:
-        last_rec = records[-1]
-        last_domain = str(last_rec.get("topic_domain") or "") or classify_topic_domain(
-            str(last_rec.get("guide_url") or ""), str(last_rec.get("title") or "")
+    def _rec_domain(rec: dict) -> str:
+        return str(rec.get("topic_domain") or "") or classify_topic_domain(
+            str(rec.get("guide_url") or ""), str(rec.get("title") or "")
         )
+
+    recent_domains = [_rec_domain(r) for r in records[-DOMAIN_COOLDOWN:]]
+    last_domain = recent_domains[-1] if recent_domains else ""
+    last_family = TOPIC_FAMILIES.get(last_domain, "") if last_domain else ""
+    recent_stems = {series_stem(u) for u in pub_urls[-SERIES_STEM_LOOKBACK:]}
+    last_head = series_stem(pub_urls[-1]).split("-")[0] if pub_urls else ""
+    is_winter = datetime.now(timezone.utc).month in {10, 11, 12, 1, 2, 3}
+
+    cooling_cache: dict[str, bool] = {}
+
+    def _is_cooling_page(u: str, dom: str) -> bool:
+        if dom == "cooling_summer":
+            return True
+        if u not in cooling_cache:
+            verdict = False
+            local = _find_local_html_for_url(u)
+            if local is not None:
+                text = local.read_text(encoding="utf-8", errors="ignore").lower()
+                cool = len(re.findall(r"klimaanlage|klimager[aä]t|mobile klima|btu", text))
+                warm = len(re.findall(r"heizung|heizl[uü]fter|heizk[oö]rper|luftentfeucht|trockn|schimmel|infrarot", text))
+                verdict = cool > max(6, warm)
+            cooling_cache[u] = verdict
+        return cooling_cache[u]
+
+    def _diverse_enough(u: str, level: int) -> bool:
+        dom = classify_topic_domain(u)
+        if level <= 3 and is_winter and _is_cooling_page(u, dom):
+            return False  # no air-conditioning Shorts in the heating season
+        if level <= 2 and series_stem(u) in recent_stems:
+            return False  # no "same page, different m²" sequels (heizung-20-qm -> heizung-30-qm)
+        if level <= 1 and last_family and TOPIC_FAMILIES.get(dom, dom) == last_family:
+            return False  # never two Shorts in a row from one topic family
+        if level == 0 and dom in recent_domains:
+            return False  # cool down the last 3 physical domains
+        if level == 0 and last_head and series_stem(u).split("-")[0] == last_head:
+            return False  # e.g. no infrarotheizung-* right after another infrarotheizung-* page
+        return True
+
+    for level in range(5):
+        diverse = [u for u in eligible if level == 4 or _diverse_enough(u, level)]
+        if diverse:
+            eligible = diverse
+            break
 
     cand_rank = {u: idx for idx, u in enumerate(all_candidates)}
     eligible.sort(
@@ -632,7 +742,9 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
             chosen_pair = cand_pair
             break
 
-    recent_titles = [str(r.get("title") or "").strip() for r in records[-8:] if r.get("title")]
+    recent_titles = [str(r.get("title") or "").strip() for r in records[-12:] if r.get("title")]
+    recent_formulas = [str(r.get("title_formula") or "") for r in records if r.get("title_formula")]
+    title_formula_index = pick_title_formula_index(seq, recent_formulas)
 
     return {
         "target_url": chosen_url,
@@ -640,7 +752,7 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
         "pub_count": pub_counts.get(chosen_url, 0),
         "angle_index": angle_index,
         "creative_index": creative_index,
-        "episode_no": seq + 1,
+        "title_formula_index": title_formula_index,
         "voice_index": voice_index,
         "score_index": seq % 4,
         "visual_archetype_id": chosen_pair[0],
@@ -767,11 +879,16 @@ def generate_script_and_metadata(
     if dossier.get("faqs"):
         evidence_lines.append("PAGE FAQs:\n  - " + "\n  - ".join(dossier["faqs"]))
 
-    anti_dup_block = ""
+    formula = TITLE_FORMULAS[int(plan.get("title_formula_index") or 0) % len(TITLE_FORMULAS)]
+    anti_dup_block = f"TITLE & COLD-OPEN FORMULA FOR THIS EPISODE (mandatory): {formula['instruction']}\n"
     if recent_titles:
-        anti_dup_block = (
+        banned_openings = sorted({" ".join(str(t).replace("#Shorts", "").split(":")[0].split()[:4]) for t in recent_titles})
+        anti_dup_block += (
             "RECENTLY PUBLISHED TITLES ON THIS CHANNEL (YOUR NEW TITLE, HOOK & NUMBERS ANGLE MUST BE COMPLETELY DISTINCT):\n"
             + "\n".join(f"  - {t}" for t in recent_titles)
+            + "\nNEVER reuse these title openings or their sentence pattern (also not with other numbers/rooms): "
+            + " | ".join(f'"{b}"' for b in banned_openings if b)
+            + "\nAvoid the stock pattern \"<Thema>: Die teure …-Falle\"."
         )
 
     retry_block = f"\nPREVIOUS QA CRITIC REJECTION TO FIX IMMEDIATELY:\n{qa_retry_feedback}\n" if qa_retry_feedback else ""
@@ -828,7 +945,8 @@ Return ONLY valid JSON with these exact keys:
 """
 
     last_err = None
-    for loc, model_name in TEXT_MODELS:
+    dup_fallback = None
+    for loc, model_name in TEXT_MODELS * 2:
         try:
             client = genai.Client(vertexai=True, project=PROJECT_ID, location=loc)
             resp = client.models.generate_content(
@@ -872,6 +990,18 @@ Return ONLY valid JSON with these exact keys:
             if "#shorts" not in title.lower():
                 title = f"{title[:84].rstrip()} #Shorts"
             data["title"] = title[:95]
+            dup_of = find_title_near_duplicate(data["title"], recent_titles) or find_title_near_duplicate(
+                str(data.get("hook_headline") or ""), recent_titles, threshold=0.7
+            )
+            if dup_of:
+                if dup_fallback is None:
+                    dup_fallback = data
+                prompt += (
+                    f"\nREJECTED DRAFT: your title/hook '{data['title']}' repeats the recent title '{dup_of}'. "
+                    f"Write a completely different title and hook_headline following the episode formula.\n"
+                )
+                raise ValueError(f"Title near-duplicate of recent Short: {dup_of!r}")
+            data["title_formula"] = formula["id"]
 
             desc = normalize_german_typography(str(data.get("description") or ""))
             if BIO_GO_URL not in desc or target_url not in desc:
@@ -897,6 +1027,11 @@ Return ONLY valid JSON with these exact keys:
         except Exception as exc:
             print(f"Script generation attempt failed ({model_name} @ {loc}): {exc}")
             last_err = exc
+    if dup_fallback is not None:
+        # Every draft resembled a recent title; publishing beats skipping the day, but log it loudly.
+        print(f"WARNING: title diversity not reached after all attempts; using best draft: {dup_fallback.get('title')}")
+        dup_fallback["title_formula"] = formula["id"]
+        return dup_fallback
     raise RuntimeError(f"All text models failed: {last_err}")
 
 
@@ -1053,7 +1188,6 @@ def produce_and_verify_one_short(
             meta = generate_script_and_metadata(plan, dossier, qa_retry_feedback=feedback)
 
         meta["angle_index"] = plan["angle_index"]
-        meta.setdefault("episode_no", plan.get("episode_no"))
         meta["voice"] = VOICE_POOL[plan["voice_index"]]
         meta["visual_archetype"] = plan["visual_archetype_id"]
         meta["topic_domain"] = plan["topic_domain"]
@@ -1280,6 +1414,7 @@ def main() -> None:
             "angle_index": plan["angle_index"],
             "creative_index": plan.get("creative_index"),
             "creative_pack": CREATIVE_PACKS[int(plan.get("creative_index") or 0) % len(CREATIVE_PACKS)]["id"],
+            "title_formula": meta.get("title_formula"),
             "format_name": meta.get("format_name"),
             "voice": meta.get("voice"),
             "visual_archetype": plan["visual_archetype_id"],

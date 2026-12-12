@@ -170,17 +170,43 @@ def _hook_text(meta: dict) -> str:
     return str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
 
 
-def draw_episode_sticker(d: ImageDraw.ImageDraw, meta: dict, skin: dict, *, y: int = 132, right: int = 900) -> None:
-    ep = meta.get("episode_no")
-    if not ep:
-        return
+SITE_BRAND_DOMAIN = "getecoback.com"
+SITE_BRAND_TILE_RGB = (10, 77, 122)  # #0a4d7a — same tile colour as getecoback.com/favicon.svg
+
+
+def _draw_snowflake(d: ImageDraw.ImageDraw, cx: float, cy: float, r: float, fill, width: int = 3) -> None:
+    """Vector re-draw of the favicon's ❄ glyph (no font dependency)."""
+    import math
+
+    for k in range(3):
+        a = math.radians(90 + 60 * k)
+        dx, dy = r * math.cos(a), r * math.sin(a)
+        d.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], fill=fill, width=width)
+    for k in range(6):
+        a = math.radians(90 + 60 * k)
+        bx, by = cx + 0.62 * r * math.cos(a), cy + 0.62 * r * math.sin(a)
+        for s in (-1, 1):
+            b = a + s * math.radians(40)
+            d.line([(bx, by), (bx + 0.36 * r * math.cos(b), by + 0.36 * r * math.sin(b))], fill=fill, width=max(2, width - 1))
+
+
+def site_brand_badge_width(d: ImageDraw.ImageDraw) -> int:
     hr = _hr()
-    label = f"FOLGE {int(ep)}"
-    f = hr._font(hr.BOLD_FONT, 21)
-    w = int(d.textlength(label, font=f)) + 36
-    x0 = right - w
-    d.rounded_rectangle((x0, y, right, y + 44), radius=22, fill=(255, 255, 255, 236), outline=skin["pill_bg"], width=3)
-    d.text((x0 + 18, y + 9), label, font=f, fill=(15, 23, 42, 255))
+    f = hr._font(hr.BOLD_FONT, 22)
+    return 8 + 34 + 12 + int(d.textlength(SITE_BRAND_DOMAIN, font=f)) + 18
+
+
+def draw_site_brand_badge(d: ImageDraw.ImageDraw, *, y: int = 132, right: int = 900) -> int:
+    """Constant site-authority badge (favicon tile + getecoback.com). Returns its left x."""
+    hr = _hr()
+    f = hr._font(hr.BOLD_FONT, 22)
+    x0 = right - site_brand_badge_width(d)
+    d.rounded_rectangle((x0, y, right, y + 46), radius=23, fill=(255, 255, 255, 242), outline=(*SITE_BRAND_TILE_RGB, 255), width=2)
+    tx0, ty0 = x0 + 6, y + 6
+    d.rounded_rectangle((tx0, ty0, tx0 + 34, ty0 + 34), radius=8, fill=(*SITE_BRAND_TILE_RGB, 255))
+    _draw_snowflake(d, tx0 + 17, ty0 + 17, 12, (255, 255, 255, 255), width=3)
+    d.text((tx0 + 34 + 12, y + 10), SITE_BRAND_DOMAIN, font=f, fill=(*SITE_BRAND_TILE_RGB, 255))
+    return x0
 
 
 def render_hook_variant(meta: dict, skin: dict, pack: dict, out_png: Path) -> None:
@@ -199,11 +225,11 @@ def render_hook_variant(meta: dict, skin: dict, pack: dict, out_png: Path) -> No
         alpha = int(max(0.0, 120.0 * (1.0 - (y / 560.0) ** 1.4)))
         d.line([(0, y), (1080, y)], fill=(10, 16, 28, alpha))
 
+    brand_x0 = draw_site_brand_badge(d)
     hr._draw_pill_badge(
-        d, 58, 132, f"ECOBACK · {skin['badge']}", hr._font(hr.BOLD_FONT, 22),
-        skin["pill_bg"], skin["pill_fg"], max_right=760, height=46, radius=23,
+        d, 58, 132, str(skin["badge"]), hr._font(hr.BOLD_FONT, 22),
+        skin["pill_bg"], skin["pill_fg"], max_right=brand_x0 - 14, height=46, radius=23,
     )
-    draw_episode_sticker(d, meta, skin)
 
     if style == "giant_number":
         f_num = hr._font(hr.BOLD_FONT, 150)

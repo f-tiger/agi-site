@@ -24,7 +24,7 @@ import soundfile as sf
 
 from ecoback_shorts.creative_packs import (
     cta_line_for,
-    draw_episode_sticker,
+    draw_site_brand_badge,
     draw_phone_frame,
     entrance_overlay,
     get_creative_pack,
@@ -411,19 +411,19 @@ def render_hook_top_overlay(meta: dict, angle_index: int, out_png: Path) -> None
         d.line([(0, y), (1080, y)], fill=(10, 16, 28, alpha))
 
     f_badge = _font(BOLD_FONT, 22)
+    brand_x0 = draw_site_brand_badge(d)
     _draw_pill_badge(
         d,
         58,
         132,
-        f"ECOBACK · {skin['badge']}",
+        str(skin["badge"]),
         f_badge,
         skin["pill_bg"],
         skin["pill_fg"],
-        max_right=760 if meta.get("episode_no") else 900,
+        max_right=brand_x0 - 14,
         height=46,
         radius=23,
     )
-    draw_episode_sticker(d, meta, skin)
 
     f_hook = _font(BOLD_FONT, 42)
     hook_headline = str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
