@@ -17,7 +17,7 @@ async function checkExactDelonghiPurchase(page,base){
   ['delonghi-pac-n90-test','n90-angebot','https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21'],
   ['pinguino-pac-ex105-test','ex105-angebot','https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&tag=getecoback-21'],
   ['comfee-mpph-09crn7-test','comfee-angebot','https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21'],
-  ['pro-breeze-luftentfeuchter-test','pro-breeze-12l-modellwahl','https://www.amazon.de/s?k=Pro+Breeze+Luftentfeuchter+12L&tag=getecoback-21'],
+  ['pro-breeze-luftentfeuchter-test','pro-breeze-12l-modellwahl','https://www.amazon.de/s?k=Pro+Breeze+PB-06+12L+Luftentfeuchter&tag=getecoback-21'],
  ];
  for(const [slug,anchor,href] of outcomes){
   await page.goto(base+'/guide/'+slug+'.html?__ci=1#'+anchor);

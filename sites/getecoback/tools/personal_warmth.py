@@ -134,7 +134,7 @@ def inject(source):
         digest = hashlib.sha256((SITE/'assets'/name).read_bytes()).hexdigest()[:12]
         path = '/assets/' + name + '?v=' + digest
         assets.append('<link rel="stylesheet" href="'+path+'">' if name.endswith('.css') else '<script type="module" src="'+path+'"></script>')
-    return source.replace('</body>', '<!--EB_PERSONAL_WARMTH_ASSETS-->'+''.join(assets)+'<!--/EB_PERSONAL_WARMTH_ASSETS--></body>')
+    return source.replace('</head>', '<!--EB_PERSONAL_WARMTH_ASSETS-->'+''.join(assets)+'<!--/EB_PERSONAL_WARMTH_ASSETS--></head>', 1)
 
 if __name__ == '__main__':
     target = SITE/'guide'/(SLUG+'.html')
