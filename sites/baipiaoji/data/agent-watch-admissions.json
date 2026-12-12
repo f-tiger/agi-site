@@ -5688,339 +5688,54 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "obentoapp-obento": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T14:03:23.229Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "obsmetrics-paygent-agents": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T14:03:23.229Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "octo-dock-octodock": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T14:03:23.229Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "olane-copass-local": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T14:03:23.229Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "olane-copass-remote": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T14:03:23.229Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "percher-percher",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "pinsuite-pinsuite",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "pivotbank-pivotbank",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "pixly-pixly",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "podstow-podstow",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "portamora-mcp",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "postdaily-postdaily",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "postpone-api",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "potto-japan",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "priorify-priorify",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "promvia-promvia",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "pumpx-pumpx",
-   "date": "2026-10-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "racecalendar-f1",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "railway-up-agentworkmark-production-agentworkmark",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "railway-up-airy-enthusiasm-production-ai-commerce",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "raster-raster",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "recordo-api-calories-club",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "recordo-api-recordo",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "repopilot-repopilot",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "resumequick-resumequick",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "reviewder-reviewder",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rezee-rezee",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "roamward-mcp",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "robisie-board",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "robohub-robohub",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rombik-rombik",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "roomline-roomline",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "roughsketch-roughsketch",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rovyn-rovyn",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-ai-visibility-audit",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-auth-posture-audit",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-catchlog-logbook",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-dubai-log-uae-costs",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-hive-ledger-rotation",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-hourproof-hours",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-ladder-board",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-mcp-health-probe",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-mcp-scan-weekly",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-oganvil-og-image-api",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-pool-log-water-log",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-prices-index",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-registry-lag-reflection",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-sg-parking-live-carpark-availability",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rowb-stampcard-cards",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "rumors-lines",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "safeship-mcp",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "samplecut-samplecut",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "sanovia-sanovia",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "sayw-sayw",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "scalesystema-directorio",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "schedulin-mcp",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "screenies-screenies",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "seatcanvas-seatcanvas",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "sellerassistant-seller-assistant",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "sendhey-sendhey",
-   "date": "2026-10-18",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "sentn-opportunity-intelligence",
    "date": "2026-10-18",
@@ -23690,6 +23405,336 @@
    "date": "2026-12-12",
    "source_http": 200,
    "repo_http": 200
+  },
+  {
+   "slug": "numezis-numezis",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nursinghomedatabase-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "nusii-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nuverlabs-image-gen",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "nvidia-ngc-nsight-copilot-api-cuda-docs",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "nyx-intelligence-val",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "nyxory-nyxory",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "o11r-daleel",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "oakferry-agents",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "obeliskgate-trust-tools",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "obligationsign-mcp-agts-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "obriym-crm-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oceanbuilders-inventory",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "octolens-octolens",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "octoparse-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "octurasolutions-site-tools",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oddiwire-esports-odds",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oddsradarwire-betradar-odds",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "odooconsole-odoo",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ofacscreen-screening",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "offdayly-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "offensive360-o360-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "offlinecreatorstudio-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "offlineprotocol-cli",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ogenhq-ogen",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oheyinc-ringmaster",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ohfax-ohfax",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ohgiftplease-gift-discovery",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ohioroofreplacementcost-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ohmydots-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "okdocai-okdoc",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "okfindex-okfindex",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "oklahomaautoquotes-quote-exchange",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oklahomafoundationrepaircost-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oksigenia-checker-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "olachill-travel",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oldcarsdata-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "oleadesk-mail",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olympus-bets-analytics",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "olyport-bea",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-bls",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cdc-mmwr",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cdc-places",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cdc-svi",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cdc-wonder",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-census",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-census-cbp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cms-medicare",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-cochrane",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-college-scorecard",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-drought",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-earthquake",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-eia",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-ejscreen",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "olyport-epa",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

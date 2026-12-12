@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-12T13:56:28.467Z",
+  "lastRun": "2026-12-12T14:04:20.864Z",
   "status": "degraded",
   "checkedSources": 5,
   "queue": [
@@ -103,19 +103,19 @@
       "caseId": "elevenlabs",
       "reason": "source-unreachable",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastChecked": "2026-11-29T09:08:02.946Z"
+      "lastChecked": "2026-12-12T14:04:20.864Z"
     },
     {
       "caseId": "synthesia",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastChecked": "2026-11-30T08:58:51.801Z"
+      "lastChecked": "2026-12-12T14:04:20.864Z"
     },
     {
       "caseId": "heygen",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
-      "lastChecked": "2026-11-30T08:58:51.801Z"
+      "lastChecked": "2026-12-12T14:04:20.864Z"
     },
     {
       "caseId": "glean",
@@ -594,7 +594,7 @@
     "elevenlabs|https://elevenlabs.io/blog/500m-arr-and-new-investors": {
       "caseId": "elevenlabs",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastAttempt": "2026-11-29T09:08:02.946Z",
+      "lastAttempt": "2026-12-12T14:04:20.864Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -602,20 +602,20 @@
     "midjourney|https://www.cbinsights.com/research/midjourney-revenue-valuation/": {
       "caseId": "midjourney",
       "sourceUrl": "https://www.cbinsights.com/research/midjourney-revenue-valuation/",
-      "lastAttempt": "2026-11-29T09:08:02.946Z",
-      "status": "change-pending",
+      "lastAttempt": "2026-12-12T14:04:20.864Z",
+      "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-29T09:08:02.946Z",
-      "lastHash": "bacb4c3b8fa6ffba3bdc01f281bbef641134abefbb1d6ffa0f0c8c934e47b2ab",
+      "lastSuccess": "2026-12-12T14:04:20.864Z",
+      "lastHash": "9cdc74e04fb60033c17a87c01423547da37f0a44d8b08c7eb380f9f1571037d7",
       "hash": "a3a469a1a583d0748bd575b1a16e6b0cdba7fad50caf1056adb53efeaca8e70e",
       "simhash": "a6082704b4c1a81e",
       "words": 387,
-      "consecutiveChange": 1
+      "consecutiveChange": 0
     },
     "synthesia|https://www.synthesia.io/post/100-million-revenue-adobe-investment": {
       "caseId": "synthesia",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastAttempt": "2026-11-30T08:58:51.801Z",
+      "lastAttempt": "2026-12-12T14:04:20.864Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -623,7 +623,7 @@
     "heygen|https://www.heygen.com/blog/heygen-surpasses-200m-arr": {
       "caseId": "heygen",
       "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
-      "lastAttempt": "2026-11-30T08:58:51.801Z",
+      "lastAttempt": "2026-12-12T14:04:20.864Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -631,10 +631,10 @@
     "photoroom|https://help.photoroom.com/en/articles/9626719-what-is-photoroom": {
       "caseId": "photoroom",
       "sourceUrl": "https://help.photoroom.com/en/articles/9626719-what-is-photoroom",
-      "lastAttempt": "2026-11-30T08:58:51.801Z",
+      "lastAttempt": "2026-12-12T14:04:20.864Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-11-30T08:58:51.801Z",
+      "lastSuccess": "2026-12-12T14:04:20.864Z",
       "lastHash": "66e98277f2a2fe7ff23bbfb09f2d37283f3fdba2da8a5c3daa015ed39770a823",
       "hash": "66e98277f2a2fe7ff23bbfb09f2d37283f3fdba2da8a5c3daa015ed39770a823",
       "simhash": "2ad22595e494c99c",
@@ -1167,16 +1167,21 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 20,
+  "cursor": 25,
   "errors": [
     {
-      "caseId": "bolt",
-      "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
+      "caseId": "elevenlabs",
+      "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
       "reason": "body-limit"
     },
     {
-      "caseId": "lovable",
-      "sourceUrl": "https://lovable.dev/blog/agent",
+      "caseId": "synthesia",
+      "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "heygen",
+      "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
       "reason": "body-limit"
     }
   ]

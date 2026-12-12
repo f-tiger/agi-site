@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "upscayl",
-  "v0",
-  "wenxin",
-  "wps-ai",
-  "wujie",
-  "xinghuo",
-  "youdao",
-  "zhihu-zhida"
+  "zhipu-glm",
+  "kimi",
+  "tongyi",
+  "exa",
+  "haiper",
+  "caiyun",
+  "consensus",
+  "quark-ai"
  ],
- "cursor": "zhihu-zhida",
+ "cursor": "quark-ai",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -25,27 +25,27 @@
    "slug": "kimi",
    "name": "Kimi（月之暗面）",
    "cat": "chat",
-   "reach": 54,
-   "probed": "2026-11-30",
+   "reach": 22,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://kimi.moonshot.cn/pricing",
      "status": 200,
-     "bytes": 76310,
+     "bytes": 77608,
      "tokens": 0
     },
     {
      "url": "https://kimi.moonshot.cn/price",
      "status": 200,
-     "bytes": 76310,
+     "bytes": 77608,
      "tokens": 0
     },
     {
      "url": "https://kimi.moonshot.cn/plans",
      "status": 200,
-     "bytes": 76310,
+     "bytes": 77608,
      "tokens": 0
     }
    ],
@@ -93,8 +93,8 @@
    "slug": "haiper",
    "name": "Haiper",
    "cat": "video",
-   "reach": 10,
-   "probed": "2026-11-30",
+   "reach": 8,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -235,14 +235,14 @@
    "name": "Consensus",
    "cat": "search",
    "reach": 6,
-   "probed": "2026-12-01",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://consensus.app/pricing",
      "status": 200,
-     "bytes": 51559,
+     "bytes": 51582,
      "tokens": 0
     },
     {
@@ -447,7 +447,7 @@
    "name": "通义千问",
    "cat": "chat",
    "reach": 10,
-   "probed": "2026-12-01",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -925,7 +925,7 @@
    "name": "彩云小译",
    "cat": "writing",
    "reach": 6,
-   "probed": "2026-12-01",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1389,22 +1389,22 @@
    "slug": "exa",
    "name": "Exa",
    "cat": "search",
-   "reach": 22,
-   "probed": "2026-11-30",
+   "reach": 9,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://exa.ai/pricing",
      "status": 200,
-     "bytes": 206608,
-     "tokens": 52
+     "bytes": 458658,
+     "tokens": 70
     }
    ],
    "best": {
     "url": "https://exa.ai/pricing",
-    "tokens": 52,
-    "excerpt": "ip changes Bring live company data into research workflows Market Maps Competitive Intel Sales Research Exa Search From $4 /1k requests Try Search for Free Customer Stories Hubspot searches over Exa&#x27;s index of 70M+ companies Firmographics, funding rounds, tech stacks, and relevant news articles Endpoint pricing Endpoint Lite Search Auto Search Deep Search Contents Monitors Answer Base price, with up to 10 results (per 1k requests) $4 $7 $12 $1 (per 1k pages) $2 $5 Cost per additional result above 10 (per 1k requests) $1 $1 $1 - $1 - AI page summaries (per 1k pages) - $1 $1 $1 $1 - Agent pricing By default, Agent uses effort: auto. Compute and tool usage scale to the task. Choose a fixed"
+    "tokens": 70,
+    "excerpt": "relevant news articles Read the story Endpoint pricing Lite Search Base price, with up to 10 results (per 1k requests) $4 Cost per additional result above 10 (per 1k results) $1 Auto Search Base price, with up to 10 results (per 1k requests) $7 Cost per additional result above 10 (per 1k results) $1 AI page summaries (per 1k pages) $1 Deep Search Base price, with up to 10 results (per 1k requests) $12 Cost per additional result above 10 (per 1k results) $1 AI page summaries (per 1k pages) $1 Contents Base price, with up to 10 results /1k pages $1 AI page summaries (per 1k pages) $1 Monitors Base price, with up to 10 results (per 1k requests) $2 Cost per additional result above 10 (per 1k res"
    }
   },
   "felo": {
@@ -2433,8 +2433,8 @@
    "slug": "quark-ai",
    "name": "夸克 AI",
    "cat": "search",
-   "reach": 10,
-   "probed": "2026-11-30",
+   "reach": 5,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -3038,26 +3038,26 @@
    "name": "智谱开放平台",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-11-30",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://open.bigmodel.cn/pricing",
      "status": 200,
-     "bytes": 4850,
+     "bytes": 5352,
      "tokens": 0
     },
     {
      "url": "https://open.bigmodel.cn/price",
      "status": 200,
-     "bytes": 4850,
+     "bytes": 5352,
      "tokens": 0
     },
     {
      "url": "https://open.bigmodel.cn/plans",
      "status": 200,
-     "bytes": 4850,
+     "bytes": 5352,
      "tokens": 0
     }
    ],

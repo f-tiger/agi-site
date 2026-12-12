@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T13:56:28.961Z",
+  "updatedAt": "2026-12-12T14:04:22.223Z",
   "cadence": "daily-existing-bpj-workflow",
   "windowDays": 7,
   "historyDays": 14,
@@ -10,11 +10,11 @@
       "name": "Hacker News · Show HN",
       "sourceUrl": "https://news.ycombinator.com/show",
       "status": "ok",
-      "lastAttemptAt": "2026-12-12T13:56:28.961Z",
-      "observedAt": "2026-12-12T13:56:28.961Z",
-      "windowStart": "2026-12-05T13:56:28.961Z",
+      "lastAttemptAt": "2026-12-12T14:04:22.223Z",
+      "observedAt": "2026-12-12T14:04:22.223Z",
+      "windowStart": "2026-12-05T14:04:22.223Z",
       "order": "points-desc-comments-tiebreak",
-      "available": 1206,
+      "available": 1205,
       "limited": true,
       "items": [
         {
@@ -44,7 +44,7 @@
           "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50838363",
           "publishedAt": "2026-12-10T14:04:33.000Z",
-          "points": 309,
+          "points": 305,
           "comments": 72,
           "aiSignal": false,
           "consumerSignal": false,
@@ -54,7 +54,7 @@
           "rank": 2,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 301,
+          "pointsChange": 297,
           "rankChange": 65
         },
         {
@@ -264,7 +264,7 @@
           "url": "https://awill.co/uwb-pt1",
           "sourceUrl": "https://news.ycombinator.com/item?id=50833907",
           "publishedAt": "2026-12-10T05:26:16.000Z",
-          "points": 69,
+          "points": 68,
           "comments": 19,
           "aiSignal": false,
           "consumerSignal": false,
@@ -274,7 +274,7 @@
           "rank": 13,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 3,
+          "pointsChange": 2,
           "rankChange": 0
         },
         {
@@ -404,8 +404,8 @@
           "url": "https://github.com/plainprince/pwb",
           "sourceUrl": "https://news.ycombinator.com/item?id=50864434",
           "publishedAt": "2026-12-12T10:35:10.000Z",
-          "points": 45,
-          "comments": 22,
+          "points": 42,
+          "comments": 20,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
@@ -598,26 +598,6 @@
           "rankChange": 0
         },
         {
-          "id": "hn-50807740",
-          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
-          "summary": "",
-          "url": "https://github.com/arnaudsm/Relecture",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
-          "publishedAt": "2026-12-08T13:09:46.000Z",
-          "points": 23,
-          "comments": 6,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 30,
-          "comparisonDate": "2026-12-11",
-          "seenBefore": true,
-          "pointsChange": 13,
-          "rankChange": 23
-        },
-        {
           "id": "hn-50820622",
           "title": "Show HN: Qwen4-35B running at 20tps a on phone NPU with a from-scratch C engine",
           "summary": "",
@@ -631,11 +611,31 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 31,
+          "rank": 30,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
           "pointsChange": 1,
-          "rankChange": 0
+          "rankChange": 1
+        },
+        {
+          "id": "hn-50807740",
+          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
+          "summary": "",
+          "url": "https://github.com/arnaudsm/Relecture",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
+          "publishedAt": "2026-12-08T13:09:46.000Z",
+          "points": 22,
+          "comments": 6,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 31,
+          "comparisonDate": "2026-12-11",
+          "seenBefore": true,
+          "pointsChange": 12,
+          "rankChange": 22
         },
         {
           "id": "hn-50795896",
@@ -2024,9 +2024,9 @@
       "name": "Product Hunt · Atom",
       "sourceUrl": "https://www.producthunt.com/feed",
       "status": "ok",
-      "lastAttemptAt": "2026-12-12T13:56:28.961Z",
-      "observedAt": "2026-12-12T13:56:28.961Z",
-      "windowStart": "2026-12-05T13:56:28.961Z",
+      "lastAttemptAt": "2026-12-12T14:04:22.223Z",
+      "observedAt": "2026-12-12T14:04:22.223Z",
+      "windowStart": "2026-12-05T14:04:22.223Z",
       "order": "published-desc-no-votes",
       "available": null,
       "limited": true,
@@ -2352,46 +2352,6 @@
           "rankChange": null
         },
         {
-          "id": "ph-1354133",
-          "title": "Qwen-SVG",
-          "summary": "Unified Vision, Language & Audio Generation Through Code",
-          "url": "https://www.producthunt.com/products/qwen4-max-preview",
-          "sourceUrl": "https://www.producthunt.com/products/qwen4-max-preview",
-          "publishedAt": "2026-12-10T13:05:29.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-11",
-          "seenBefore": true,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1354010",
-          "title": "SKYWALL",
-          "summary": "Set digital restrictions. Choose when and where to undo them",
-          "url": "https://www.producthunt.com/products/skywall-2",
-          "sourceUrl": "https://www.producthunt.com/products/skywall-2",
-          "publishedAt": "2026-12-10T12:02:00.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-11",
-          "seenBefore": true,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
           "id": "ph-1353827",
           "title": "OpenNetMeter",
           "summary": "Know exactly which app is eating your data",
@@ -2402,6 +2362,26 @@
           "comments": null,
           "rank": null,
           "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-11",
+          "seenBefore": true,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1353605",
+          "title": "TouchBar Layers",
+          "summary": "Your Claude and Codex limits, live on the Touch Bar",
+          "url": "https://www.producthunt.com/products/touchbar-layers",
+          "sourceUrl": "https://www.producthunt.com/products/touchbar-layers",
+          "publishedAt": "2026-12-10T08:07:31.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
@@ -2468,6 +2448,26 @@
           "teamScope": "unknown",
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1351358",
+          "title": "Koyal TTS by Plivo",
+          "summary": "TTS for voice agents native in 14+ languages all",
+          "url": "https://www.producthunt.com/products/plivo",
+          "sourceUrl": "https://www.producthunt.com/products/plivo",
+          "publishedAt": "2026-12-09T04:46:33.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-11",
+          "seenBefore": false,
           "pointsChange": null,
           "rankChange": null
         },
@@ -12130,7 +12130,7 @@
     {
       "day": "2026-12-12",
       "source": "hn",
-      "observedAt": "2026-12-12T13:56:28.961Z",
+      "observedAt": "2026-12-12T14:04:22.223Z",
       "items": [
         {
           "id": "hn-50799160",
@@ -12140,7 +12140,7 @@
         },
         {
           "id": "hn-50838363",
-          "points": 309,
+          "points": 305,
           "comments": 72,
           "rank": 2
         },
@@ -12206,7 +12206,7 @@
         },
         {
           "id": "hn-50833907",
-          "points": 69,
+          "points": 68,
           "comments": 19,
           "rank": 13
         },
@@ -12248,8 +12248,8 @@
         },
         {
           "id": "hn-50864434",
-          "points": 45,
-          "comments": 22,
+          "points": 42,
+          "comments": 20,
           "rank": 20
         },
         {
@@ -12307,15 +12307,15 @@
           "rank": 29
         },
         {
-          "id": "hn-50807740",
-          "points": 23,
-          "comments": 6,
-          "rank": 30
-        },
-        {
           "id": "hn-50820622",
           "points": 23,
           "comments": 2,
+          "rank": 30
+        },
+        {
+          "id": "hn-50807740",
+          "points": 22,
+          "comments": 6,
           "rank": 31
         },
         {
@@ -12737,7 +12737,7 @@
     {
       "day": "2026-12-12",
       "source": "ph",
-      "observedAt": "2026-12-12T13:56:28.961Z",
+      "observedAt": "2026-12-12T14:04:22.223Z",
       "items": [
         {
           "id": "ph-1357161",
@@ -12836,19 +12836,13 @@
           "rank": null
         },
         {
-          "id": "ph-1354133",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1354010",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
           "id": "ph-1353827",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1353605",
           "points": null,
           "comments": null,
           "rank": null
@@ -12867,6 +12861,12 @@
         },
         {
           "id": "ph-1352871",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1351358",
           "points": null,
           "comments": null,
           "rank": null
