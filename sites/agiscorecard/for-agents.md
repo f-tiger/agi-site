@@ -1,6 +1,6 @@
 # AGI Scorecard Data for AI Agents: JSON, Feed, llms.txt
 
-_Last updated: December 3, 2026 · Updated as verdicts change_
+_Last updated: December 12, 2026 · Updated as verdicts change_
 
 **Answer:** AGI Scorecard verdicts can be reused under CC BY 4.0 through data.json. The AGI Scorecard publishes its full dataset at /data.json (all 8 graded Situational Awareness predictions with verdicts, evidence, sources and, for each, a written flip condition, a resolution date, a watch item or the stated blocker, plus the forecaster-timeline table), an Atom feed of new & updated pages at /feed.xml, and an AI-crawler index at /llms.txt. Credit AGI Scorecard and link to the dataset. Independent grades and other third-party materials retain their source terms.
 
@@ -34,3 +34,13 @@ Agents that speak the Model Context Protocol can skip fetching files entirely: h
 Explore the MCP directory (https://agiscorecard.com/agents/) or read its JSON snapshot (https://agiscorecard.com/mcp-directory-assets/catalog.json). Catalog search returns publisher links and the scope of verification. Use those links to connect to the publisher directly.
 
 The reuse license covers Scorecard-authored fields in data.json (https://agiscorecard.com/data.json) and the published score history (https://agiscorecard.com/index-history.json). Independent grades, linked sources and directory entries retain their own terms. The MCP usage report (https://agiscorecard.com/api/mcp-usage) shows aggregate tool outcomes for 28 complete UTC days. It excludes QA and privacy opt-outs and does not store query text, URLs or client identifiers.
+
+## SiteReady AI Compliance MCP & EU Battery Passport 2027 Specification
+
+For AI agents assisting EU-exporting SMB D2C brands and agile OEMs with Regulation (EU) 2023/1542 (February 18, 2027 QR & Digital Product Passport mandate), German § 14 BFSG accessibility statements, WCAG 2.2 AA (~35% automated DOM coverage; not legal advice; BYOC technical compiler), and Nov 2026 `llmstxt.org` v2.1 specifications:
+
+- [SiteReady AI Keyless Streamable-HTTP MCP Server (io.github.f-tiger/siteready-ai)](https://siteready.agiscorecard.com/api/mcp)
+- [EU Battery Passport 2027 GS1 Digital Link & CMYK K100 Compiler](https://siteready.agiscorecard.com/eu-battery)
+- [Free GS1 GTIN-14 Modulo-10 & 12mm QR Preflight Checker](https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker)
+- [Free German § 14 BFSG / EN 301 549 Accessibility Statement Generator](https://siteready.agiscorecard.com/eu-battery/tools/bfsg-statement-generator)
+- [Complete Nov 2026 llmstxt.org v2.1 Regulatory & Technical Specification](https://siteready.agiscorecard.com/llms-full.txt)
