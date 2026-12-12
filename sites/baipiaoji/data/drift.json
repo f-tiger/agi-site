@@ -1,10 +1,72 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 106,
-  "fetched_fail": 21,
-  "pending": 15,
+  "fetched_ok": 102,
+  "fetched_fail": 25,
+  "pending": 11,
   "items": [
+    {
+      "slug": "anythingllm",
+      "url": "https://anythingllm.com",
+      "confirmed": "2026-12-12",
+      "first_seen": "2026-12-11",
+      "added": [
+        "19months",
+        "39months",
+        "69k"
+      ],
+      "removed": [
+        "18months",
+        "38months",
+        "67k"
+      ],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "n8n",
+      "url": "https://docs.n8n.io",
+      "confirmed": "2026-12-12",
+      "first_seen": "2026-12-11",
+      "added": [
+        "4days"
+      ],
+      "removed": [
+        "6days"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-12",
+      "first_seen": "2026-12-11",
+      "added": [
+        "23.4k",
+        "50%",
+        "7days"
+      ],
+      "removed": [
+        "157images",
+        "257images",
+        "27.9k",
+        "314images",
+        "39images",
+        "514images",
+        "64images"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "recraft",
+      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
+      "confirmed": "2026-12-12",
+      "first_seen": "2026-12-11",
+      "added": [
+        "45seconds"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-06"
+    },
     {
       "slug": "exa",
       "url": "https://exa.ai/pricing",
@@ -259,17 +321,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "recraft",
-      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
-      "confirmed": "2026-12-06",
-      "first_seen": "2026-12-05",
-      "added": [
-        "3.1image"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-06"
-    },
-    {
       "slug": "codex",
       "url": "https://developers.openai.com/codex/pricing",
       "confirmed": "2026-12-05",
@@ -328,41 +379,6 @@
         "$3"
       ],
       "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-12-05",
-      "first_seen": "2026-12-04",
-      "added": [
-        "$1.77",
-        "$1.80",
-        "$1.87",
-        "$12.00",
-        "$124.75",
-        "$168",
-        "$176.99",
-        "$19.99",
-        "$2.00",
-        "$2.40",
-        "$2.50",
-        "$24.95"
-      ],
-      "removed": [
-        "1,080images",
-        "1,285images",
-        "1,317images",
-        "1,350images",
-        "1,500images",
-        "10,000images",
-        "10,285images",
-        "102images",
-        "112images",
-        "12,000images",
-        "164images",
-        "168images"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "zhipu-glm",
@@ -731,21 +747,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "anythingllm",
-      "url": "https://anythingllm.com",
-      "confirmed": "2026-11-05",
-      "first_seen": "2026-11-04",
-      "added": [
-        "29months",
-        "38months"
-      ],
-      "removed": [
-        "28months",
-        "37months"
-      ],
-      "checked_then": "2026-09-21"
-    },
-    {
       "slug": "tongyi",
       "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "confirmed": "2026-10-31",
@@ -766,19 +767,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-13"
-    },
-    {
-      "slug": "n8n",
-      "url": "https://docs.n8n.io",
-      "confirmed": "2026-10-20",
-      "first_seen": "2026-10-19",
-      "added": [
-        "6days"
-      ],
-      "removed": [
-        "15days"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "huggingface",

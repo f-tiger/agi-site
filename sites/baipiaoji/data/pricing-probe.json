@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "recraft",
-  "removebg",
-  "scispace",
-  "suno",
-  "tongyi-lingma",
-  "trae",
-  "ttsmaker",
-  "udio"
+  "upscayl",
+  "v0",
+  "wenxin",
+  "wps-ai",
+  "wujie",
+  "xinghuo",
+  "youdao",
+  "zhihu-zhida"
  ],
- "cursor": "udio",
+ "cursor": "zhihu-zhida",
  "summary": {
-  "ready": 46,
+  "ready": 45,
   "empty": 32,
-  "blocked": 30,
+  "blocked": 31,
   "probed_total": 108
  },
  "tools": {
@@ -2700,7 +2700,7 @@
    "name": "Upscayl",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2722,29 +2722,37 @@
    "name": "v0（Vercel）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-12",
    "env": "runner",
-   "state": "ready",
+   "state": "blocked",
    "tried": [
     {
      "url": "https://v0.app/pricing",
-     "status": 200,
-     "bytes": 274886,
-     "tokens": 49
+     "status": 403,
+     "bytes": 0,
+     "tokens": 0
+    },
+    {
+     "url": "https://v0.app/price",
+     "status": 403,
+     "bytes": 0,
+     "tokens": 0
+    },
+    {
+     "url": "https://v0.app/plans",
+     "status": 403,
+     "bytes": 0,
+     "tokens": 0
     }
    ],
-   "best": {
-    "url": "https://v0.app/pricing",
-    "tokens": 49,
-    "excerpt": "ared across your team Centralized billing on vercel.com Share chats and collaborate with your team Select Plan Business $100 /user/month Everything from Plus Access to all models $30 of included monthly credits per user $2 of free daily credits on login per user Training opt-out by default Purchase additional credits outside of your monthly usage shared across your team Centralized billing on vercel.com Share chats and collaborate with your team Select Plan Enterprise Custom Everything from Business Access to all models Your data is never used for training SAML SSO Role-based access control Priority access for better performance and no queues Guaranteed customer support SLAs Contact Us All p"
-   }
+   "best": null
   },
   "wps-ai": {
    "slug": "wps-ai",
    "name": "WPS AI",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2774,7 +2782,7 @@
    "name": "无界 AI",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2804,7 +2812,7 @@
    "name": "讯飞星火",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-11-30",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2868,7 +2876,7 @@
    "name": "有道翻译",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-11-30",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2902,7 +2910,7 @@
    "name": "知乎直答",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-11-30",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2962,26 +2970,26 @@
    "name": "文心一言（百度）",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-11-29",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://yiyan.baidu.com/pricing",
      "status": 200,
-     "bytes": 11029,
+     "bytes": 11063,
      "tokens": 0
     },
     {
      "url": "https://yiyan.baidu.com/price",
      "status": 200,
-     "bytes": 11005,
+     "bytes": 11081,
      "tokens": 0
     },
     {
      "url": "https://yiyan.baidu.com/plans",
      "status": 200,
-     "bytes": 10987,
+     "bytes": 11093,
      "tokens": 0
     }
    ],

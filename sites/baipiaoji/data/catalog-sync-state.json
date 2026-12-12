@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 18,
-  "page": 3,
+  "queryIndex": 0,
+  "page": 1,
   "pending": [
-   {
-    "repo": "Canner/WrenAI",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "calmrocks/ai-engineer-notebooks",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "MODSetter/SurfSense",
     "topic": "agents",
@@ -152,16 +142,6 @@
    {
     "repo": "DSH-EAC/EAC-Desktop",
     "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "Spielewoy/autoprompt-skill",
-    "topic": "coding",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "Cranot/roam-code",
-    "topic": "coding",
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
@@ -725,16 +705,6 @@
     "foundAt": "2026-10-25T05:12:22.736Z"
    },
    {
-    "repo": "microsoft/vidur",
-    "topic": "local",
-    "foundAt": "2026-10-25T05:12:22.736Z"
-   },
-   {
-    "repo": "TrenTorch/TrenTorch",
-    "topic": "local",
-    "foundAt": "2026-10-25T05:12:22.736Z"
-   },
-   {
     "repo": "xboot/libonnx",
     "topic": "local",
     "foundAt": "2026-10-25T05:12:22.736Z"
@@ -1057,11 +1027,6 @@
    {
     "repo": "feder-cr/jev",
     "topic": "local",
-    "foundAt": "2026-11-01T06:46:25.416Z"
-   },
-   {
-    "repo": "Bytedesk/bytedesk",
-    "topic": "knowledge",
     "foundAt": "2026-11-01T06:46:25.416Z"
    },
    {
@@ -1692,11 +1657,6 @@
    {
     "repo": "sysprog21/zhtw-mcp",
     "topic": "coding",
-    "foundAt": "2026-11-15T07:06:00.331Z"
-   },
-   {
-    "repo": "EvolvingLMMs-Lab/NEO",
-    "topic": "ai",
     "foundAt": "2026-11-15T07:06:00.331Z"
    },
    {
@@ -2720,11 +2680,6 @@
     "foundAt": "2026-12-06T08:05:26.458Z"
    },
    {
-    "repo": "elevenlabs/elevenlabs-python",
-    "topic": "audio",
-    "foundAt": "2026-12-06T08:05:26.458Z"
-   },
-   {
     "repo": "heardlabs/heard",
     "topic": "coding",
     "foundAt": "2026-12-06T08:05:26.458Z"
@@ -2935,11 +2890,6 @@
     "foundAt": "2026-12-10T14:51:03.289Z"
    },
    {
-    "repo": "sayanarijit/xplr",
-    "topic": "everyday",
-    "foundAt": "2026-12-10T14:51:03.289Z"
-   },
-   {
     "repo": "code-charity/youtube",
     "topic": "everyday",
     "foundAt": "2026-12-10T14:51:03.289Z"
@@ -2990,19 +2940,69 @@
     "foundAt": "2026-12-11T15:42:23.847Z"
    },
    {
-    "repo": "BaYue-SYJ/shuixian-prompts",
-    "topic": "image",
-    "foundAt": "2026-12-11T15:42:23.847Z"
-   },
-   {
-    "repo": "omnichar/OmniChar",
-    "topic": "video",
-    "foundAt": "2026-12-11T15:42:23.847Z"
-   },
-   {
     "repo": "dacnay816y62-hub/photo-revival",
     "topic": "image",
     "foundAt": "2026-12-11T15:42:23.847Z"
+   },
+   {
+    "repo": "github/github-mcp-server",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "alesha-pro/tools",
+    "topic": "video",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "Swayingleaves/novanova-studio",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "Anil-matcha/Seedance-2.6-API",
+    "topic": "video",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "GML-MMGroup/AdCraft",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "Robbyant/lingbot-video",
+    "topic": "video",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "op7418/guizang-product-video-skill",
+    "topic": "coding",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "DuskBotAI/duskbot",
+    "topic": "coding",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "sarvarbekabdupattoyev/dictator-win",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "ctoldigital/axuse",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "suitedaces/computer-agent",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
+   },
+   {
+    "repo": "milind-soni/tiptour-macos",
+    "topic": "agents",
+    "foundAt": "2026-12-12T13:55:29.789Z"
    }
   ],
   "checked": {
@@ -3039,9 +3039,9 @@
    "gh-maziyarpanahi-openmed-8ac2aa": "2026-12-11T15:42:23.847Z",
    "gh-python-telegram-bot-python-telegram-bot-8478bc": "2026-12-11T15:42:23.847Z",
    "gh-tencent-hunyuan-hunyuanvideo-1-5-41519e": "2026-12-11T15:42:23.847Z",
-   "gh-paperless-ngx-paperless-ngx-93f757": "2026-10-27T05:31:45.486Z",
-   "gh-ayghri-i-have-adhd-32d438": "2026-10-27T05:31:45.486Z",
-   "gh-headroomlabs-ai-headroom-822d9b": "2026-10-27T05:31:45.486Z",
+   "gh-paperless-ngx-paperless-ngx-93f757": "2026-12-12T13:55:29.789Z",
+   "gh-ayghri-i-have-adhd-32d438": "2026-12-12T13:55:29.789Z",
+   "gh-headroomlabs-ai-headroom-822d9b": "2026-12-12T13:55:29.789Z",
    "gh-asgeirtj-system-prompts-leaks-a7e33a": "2026-11-01T06:46:25.416Z",
    "gh-run-llama-llama-index-48562c": "2026-11-02T06:44:24.564Z",
    "gh-career-ops-hq-career-ops-f53f43": "2026-11-02T06:44:24.564Z",
@@ -3284,11 +3284,14 @@
    "gh-louislam-uptime-kuma-e7006b": "2026-12-10T14:51:03.289Z",
    "gh-helicone-helicone-135392": "2026-12-11T15:42:23.847Z",
    "gh-wppconnect-team-wppconnect-c2c345": "2026-12-11T15:42:23.847Z",
-   "gh-nvidia-nemo-curator-9ef1d1": "2026-12-11T15:42:23.847Z"
+   "gh-nvidia-nemo-curator-9ef1d1": "2026-12-11T15:42:23.847Z",
+   "gh-activepieces-activepieces-2b67d6": "2026-12-12T13:55:29.789Z",
+   "gh-vercel-labs-opensrc-8d3e67": "2026-12-12T13:55:29.789Z",
+   "gh-koljab-realtimetts-d40d9e": "2026-12-12T13:55:29.789Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.nirholas/vision-mcp:0.1.2",
+  "cursor": "io.github.pipeworx-io/az-medicaid-rates:0.1.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -4008,36 +4011,36 @@
    "promptflow": "2026-12-11T15:42:23.847Z",
    "promptfoo": "2026-12-11T15:42:23.847Z",
    "promptfrenzy-promptfrenzy": "2026-12-11T15:42:23.847Z",
-   "proxycove-mcp-server": "2026-10-20T05:13:44.274Z",
-   "pubfi-mcp": "2026-10-20T05:13:44.274Z",
-   "pulsemcp": "2026-10-20T05:13:44.274Z",
-   "pydantic-ai": "2026-10-20T05:13:44.274Z",
-   "quantcalc-retirement-engine": "2026-10-20T05:13:44.274Z",
-   "qwen-agent": "2026-10-21T05:15:35.227Z",
-   "qwen-code": "2026-10-21T05:15:35.227Z",
-   "ragas": "2026-10-21T05:15:35.227Z",
-   "ragflow": "2026-10-21T05:15:35.227Z",
-   "rapidly-rapidly": "2026-10-21T05:15:35.227Z",
-   "rasa": "2026-10-21T05:15:35.227Z",
-   "ratchetgate-ratchet": "2026-10-21T05:15:35.227Z",
-   "ratevert-mcp": "2026-10-21T05:15:35.227Z",
-   "rationalbloks-mcp": "2026-10-21T05:15:35.227Z",
-   "realworldapis-realworldapis": "2026-10-21T05:15:35.227Z",
-   "rechtssysteem-mcp": "2026-10-21T05:15:35.227Z",
-   "redis-mcp": "2026-10-21T05:15:35.227Z",
-   "refact": "2026-10-21T05:15:35.227Z",
-   "regulations-ai": "2026-10-21T05:15:35.227Z",
-   "relay-app": "2026-10-21T05:15:35.227Z",
-   "relevance-ai": "2026-10-21T05:15:35.227Z",
-   "remoshift-jobs": "2026-10-21T05:15:35.227Z",
-   "renderball-renderball": "2026-10-21T05:15:35.227Z",
-   "rendobar-mcp": "2026-10-21T05:15:35.227Z",
-   "replit-agent": "2026-10-21T05:15:35.227Z",
-   "replynodes-mcp": "2026-10-21T05:15:35.227Z",
-   "reps-log-repslog": "2026-10-21T05:15:35.227Z",
-   "reqbeat-hiring-signals": "2026-10-21T05:15:35.227Z",
-   "resustackapp-resustack": "2026-10-21T05:15:35.227Z",
-   "retailreason-intelligence": "2026-10-21T05:15:35.227Z",
+   "proxycove-mcp-server": "2026-12-12T13:55:29.789Z",
+   "pubfi-mcp": "2026-12-12T13:55:29.789Z",
+   "pulsemcp": "2026-12-12T13:55:29.789Z",
+   "pydantic-ai": "2026-12-12T13:55:29.789Z",
+   "quantcalc-retirement-engine": "2026-12-12T13:55:29.789Z",
+   "qwen-agent": "2026-12-12T13:55:29.789Z",
+   "qwen-code": "2026-12-12T13:55:29.789Z",
+   "ragas": "2026-12-12T13:55:29.789Z",
+   "ragflow": "2026-12-12T13:55:29.789Z",
+   "rapidly-rapidly": "2026-12-12T13:55:29.789Z",
+   "rasa": "2026-12-12T13:55:29.789Z",
+   "ratchetgate-ratchet": "2026-12-12T13:55:29.789Z",
+   "ratevert-mcp": "2026-12-12T13:55:29.789Z",
+   "rationalbloks-mcp": "2026-12-12T13:55:29.789Z",
+   "realworldapis-realworldapis": "2026-12-12T13:55:29.789Z",
+   "rechtssysteem-mcp": "2026-12-12T13:55:29.789Z",
+   "redis-mcp": "2026-12-12T13:55:29.789Z",
+   "refact": "2026-12-12T13:55:29.789Z",
+   "regulations-ai": "2026-12-12T13:55:29.789Z",
+   "relay-app": "2026-12-12T13:55:29.789Z",
+   "relevance-ai": "2026-12-12T13:55:29.789Z",
+   "remoshift-jobs": "2026-12-12T13:55:29.789Z",
+   "renderball-renderball": "2026-12-12T13:55:29.789Z",
+   "rendobar-mcp": "2026-12-12T13:55:29.789Z",
+   "replit-agent": "2026-12-12T13:55:29.789Z",
+   "replynodes-mcp": "2026-12-12T13:55:29.789Z",
+   "reps-log-repslog": "2026-12-12T13:55:29.789Z",
+   "reqbeat-hiring-signals": "2026-12-12T13:55:29.789Z",
+   "resustackapp-resustack": "2026-12-12T13:55:29.789Z",
+   "retailreason-intelligence": "2026-12-12T13:55:29.789Z",
    "retell": "2026-10-21T05:15:35.227Z",
    "revelara-mcp": "2026-10-21T05:15:35.227Z",
    "rhylthyme-rhylthyme": "2026-10-21T05:15:35.227Z",
@@ -5421,7 +5424,17 @@
    "wasync-whatsapp": "2026-12-10T14:51:03.289Z",
    "wemoveat-moveat": "2026-12-10T14:51:03.289Z",
    "wenbu-mcp": "2026-12-10T14:51:03.289Z",
-   "wisepenny-wise-penny": "2026-12-10T14:51:03.289Z"
+   "wisepenny-wise-penny": "2026-12-10T14:51:03.289Z",
+   "witwiki-witwiki": "2026-12-12T13:55:29.789Z",
+   "work-handler-work-handler": "2026-12-12T13:55:29.789Z",
+   "worthbase-worthbase": "2026-12-12T13:55:29.789Z",
+   "xtiles-mcp": "2026-12-12T13:55:29.789Z",
+   "yapl-yapl": "2026-12-12T13:55:29.789Z",
+   "youb-coach": "2026-12-12T13:55:29.789Z",
+   "ytbulktranscript-transcripts": "2026-12-12T13:55:29.789Z",
+   "zooza-mcp-server": "2026-12-12T13:55:29.789Z",
+   "zurc-kleos": "2026-12-12T13:55:29.789Z",
+   "zwier-mcp": "2026-12-12T13:55:29.789Z"
   }
  }
 }
