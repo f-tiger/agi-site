@@ -277,8 +277,8 @@ jobs:
       - name: Verify composed winter edition and consent-to-play on mobile
         run: |
           python3 tools/build_winter_publication.py
-          python3 tools/apply_winter_cro_v3.py
           python3 ../../tools/fleet-analytics/coverage.py --site eco --out site --write
+          python3 tools/apply_winter_cro_v3.py
           python3 tools/build_llmstxt.py
           python3 tools/verify_winter_publication.py
           python3 tools/check_dehum_catalog_live.py --site-dir site

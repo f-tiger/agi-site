@@ -605,7 +605,7 @@ def render_kurz_auswahl(group_key: str) -> str:
     return (
         '<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl" aria-label="Kurz-Auswahl in 30 Sekunden">'
         '<div class="eb-kurz-head">'
-        f"<h2>{escape(heading)}</h2>"
+        f'<div class="eb-kurz-h2" role="heading" aria-level="2">{escape(heading)}</div>'
         '<span class="eb-kurz-kicker">30-Sekunden Kurz-Auswahl · Anzeige</span>'
         "</div>"
         f'<div class="eb-kurz-grid">{"".join(cards_html)}</div>'
@@ -671,8 +671,12 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
 
     slug = Path(rel_path).stem
 
-    # Strip previous idempotent v3 blocks before re-applying
-    html = re.sub(r"<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->", "", html, flags=re.S)
+    # Strip previous idempotent v3 blocks before re-applying (preserving any nested EB_HOUSEHOLD_LINK)
+    def _strip_preserving_hh(m: re.Match) -> str:
+        m_hh = re.search(r"<!--EB_HOUSEHOLD_LINK-->.*?<!--/EB_HOUSEHOLD_LINK-->\n?", m.group(0), re.S)
+        return m_hh.group(0) if m_hh else ""
+
+    html = re.sub(r"<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->", _strip_preserving_hh, html, flags=re.S)
     html = re.sub(r"<!--EB_INLINE_ACC:[a-z0-9-]+-->.*?<!--/EB_INLINE_ACC:[a-z0-9-]+-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_WINTER_BRIDGE-->.*?<!--/EB_WINTER_BRIDGE-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_PLAN_C_BANNER-->.*?<!--/EB_PLAN_C_BANNER-->", "", html, flags=re.S)
@@ -688,7 +692,7 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     if hero_group and "<h1" in html:
         hero_html = render_kurz_auswahl(hero_group)
         # Remove older redundant schnellcheck / cro-scenarios on pages upgraded to Kurz-Auswahl
-        html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", "", html, flags=re.S)
+        html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", _strip_preserving_hh, html, flags=re.S)
         html = re.sub(r'<section class="cro-scenarios">.*?</section>', "", html, flags=re.S)
         if "<!--/EB_PRODUCT_CATALOG_ENTRY-->" in html:
             html = html.replace("<!--/EB_PRODUCT_CATALOG_ENTRY-->", "<!--/EB_PRODUCT_CATALOG_ENTRY-->" + hero_html, 1)

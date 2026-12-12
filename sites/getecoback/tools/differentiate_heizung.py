@@ -756,7 +756,7 @@ def apply_page(s, e, a, path="<memory>"):
                  f'<meta property="og:title" content="{a["og_title"]}">', "og:title", path)
     s = sub_once(s, r'<meta property="og:description" content=".*?">',
                  f'<meta property="og:description" content="{a["og_desc"]}">', "og:description", path)
-    extra_pattern = r"(?:<!--CRO:entry-->.*?<!--/CRO:entry-->)?(?:\s*<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->)?"
+    extra_pattern = r"(?:<!--CRO:entry-->.*?<!--/CRO:entry-->)?(?:\s*<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->)?(?:\s*<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->)?"
     entry = re.search(rf"</h1>({extra_pattern})", s, re.S)
     decision = entry[1] if entry else ""
     s = sub_once(s, rf"<h1>[^<]*</h1>{extra_pattern}\s*<p>.*?</p>",
