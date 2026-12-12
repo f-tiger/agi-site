@@ -2,15 +2,15 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-11T23:03:49.425Z",
+  "generated": "2026-12-12T21:49:41.515Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 88,
+    "doc_view": 75,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 52
+    "doc_ci": 53
   },
   "daily": [
     {
@@ -72,65 +72,60 @@
       "d": "2026-11-15",
       "ev": "doc_view",
       "n": 13
-    },
-    {
-      "d": "2026-11-14",
-      "ev": "doc_view",
-      "n": 13
     }
   ],
   "pages": [
     {
       "path": "/de/document-tools",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/document-privacy",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/open-source/whisper",
-      "n": 7
+      "n": 6
     },
     {
       "path": "/collectors",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/document-tools",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/methodology",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/open-source",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/open-source/ollama",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/open-source/upscayl",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/videos",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/videos/shotcut",
-      "n": 6
+      "n": 5
     },
     {
       "path": "/videos/upscayl",
-      "n": 5
+      "n": 4
     },
     {
       "path": "/zh/document-tools",
-      "n": 5
+      "n": 4
     },
     {
       "path": "/time-zone-planner",
@@ -168,7 +163,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 81
+      "n": 68
     },
     {
       "ref": "m.baidu.com",
@@ -182,27 +177,27 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 57
-    },
-    {
-      "path": "/de/delivery-evidence",
-      "n": 10
+      "n": 56
     },
     {
       "path": "/llms-full.txt",
       "n": 10
     },
     {
-      "path": "/llms.txt",
-      "n": 10
+      "path": "/de/delivery-evidence",
+      "n": 9
     },
     {
       "path": "/delivery-evidence",
       "n": 9
     },
     {
+      "path": "/llms.txt",
+      "n": 9
+    },
+    {
       "path": "/zh/delivery-evidence",
-      "n": 8
+      "n": 7
     },
     {
       "path": "/de/compare-pdf-text",
@@ -556,7 +551,7 @@
     },
     {
       "claimed_agent": "GPTBot",
-      "n": 119
+      "n": 116
     },
     {
       "claimed_agent": "Amazonbot",
@@ -564,7 +559,7 @@
     },
     {
       "claimed_agent": "YandexBot",
-      "n": 14
+      "n": 13
     },
     {
       "claimed_agent": "Googlebot",
@@ -591,7 +586,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 81
+        "doc_view": 68
       }
     },
     {
@@ -602,7 +597,7 @@
       }
     }
   ],
-  "homepage_views": 18,
+  "homepage_views": 15,
   "dedicated_tool_views": 6,
   "homepage_selections": {
     "portrait": 0,
@@ -618,7 +613,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 44,
+  "resource_views": 37,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -657,6 +652,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 24,
-  "query_rows_read": 10245
+  "tool_views": 21,
+  "query_rows_read": 10040
 }
