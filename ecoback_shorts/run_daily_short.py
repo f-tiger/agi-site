@@ -51,6 +51,7 @@ VERIFIED_DPP_BRANDS_PATH = (
 )
 BASE_URL = "https://getecoback.com"
 BIO_GO_URL = "https://getecoback.com/go"
+BIO_GO_YOUTUBE_URL = "https://getecoback.com/go-youtube"
 PIPELINE_VERSION = "hybrid-cinema-26s-v3"
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "bpj-website-510603").strip() or "bpj-website-510603"
 
@@ -434,6 +435,23 @@ def default_pinned_comment(target_url: str, has_calculator: bool = True) -> str:
         f"👉 {BIO_GO_URL}\n\n"
         f"Direkt zum Fachratgeber: {target_url}"
     )
+
+
+def ensure_above_fold_description(desc: str, target_url: str, *, has_calculator: bool = True) -> str:
+    """Place the UTM-attributed /go-youtube hub & canonical guide above the fold on line 1."""
+    clean = str(desc or "").strip()
+    first_lines = "\n".join(clean.splitlines()[:3])
+    if BIO_GO_YOUTUBE_URL in first_lines and target_url in clean:
+        return clean
+    lead = (
+        f"📲 Kostenloser Rechner & Check aus diesem Short (ohne Anmeldung): {BIO_GO_YOUTUBE_URL}"
+        if has_calculator
+        else f"📲 Alle Checks & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
+    )
+    header = f"{lead}\n📐 Direkter Fachratgeber: {target_url}"
+    if not clean:
+        return header
+    return f"{header}\n\n{clean}"
 
 
 def load_history() -> dict:
@@ -917,8 +935,8 @@ Write EXACTLY 5 punchy spoken High German sentences ("beats"), each 9–13 words
 - Beat 1 (0–4.5s Cold Open over Shot A): Pattern-interrupt contrast question or concrete Euro/°C/Watt number in the first 3 words — matching Shot A directly.
 - Beat 2 (4.5–9.8s Punch-In Trap): State the #1 costly misconception or manufacturer lab trap German tenants fall for.
 - Beat 3 (9.8–16.5s Midpoint 50% Hero Proof over Shot B): Give the verified physical comparison or Euro math with German decimal commas.
-- Beat 4 (16.5–22.0s Live Calculator Proof): Describe what viewers see right now in the live EcoBack calculator & verified Schnell-Check on screen.
-- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Seamless Loop): Direct mobile viewers to tap `@ecobackde` -> clickable profile link `getecoback punkt com schrägstrich go` to test their own values, ending with a sharp clause that loops naturally back to Beat 1's opening question.
+- Beat 4 (16.5–22.0s Live Calculator Proof & Personal Variable Gap): Describe what viewers see right now in the live EcoBack calculator & verified Schnell-Check on screen, and explicitly name 1–2 personal variables (e.g. Altbau vs. Neubau, eigene m² oder eigener Stromtarif in ct/kWh) that can change the viewer's own Euro bill noticeably.
+- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Seamless Loop): Direct mobile viewers to tap `@ecobackde` -> clickable profile link `getecoback punkt com schrägstrich go` to plug in their own values kostenlos & ohne Anmeldung in 10 Sekunden, ending with a sharp clause that loops naturally back to Beat 1's opening question.
 
 Return ONLY valid JSON with these exact keys:
 - "title": Search-optimized German YouTube Short title (front-load main keyword in first 42 chars, German comma decimals, end with "#Shorts", max 88 chars).
@@ -939,7 +957,7 @@ Return ONLY valid JSON with these exact keys:
 - "beats": Array of EXACTLY 5 spoken German sentences (9–13 words each, max 95 chars per sentence, digits + units, zero clickbait ALL-CAPS).
 - "veo_prompt": Photorealistic silent 9:16 Shot A cinematography prompt tightly matching this episode's topic based on: "{shot_a_seed}" (no human faces, no text).
 - "veo_prompt_b": Photorealistic silent 9:16 Shot B macro cinematography prompt (DIFFERENT focal length & framing from Shot A, bright high-contrast subject for YouTube's 50% thumbnail) based on: "{shot_b_seed}" (no human faces, no text).
-- "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + 1-tap hub {BIO_GO_URL} + canonical guide {target_url}.
+- "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + 1-tap hub {BIO_GO_YOUTUBE_URL} + canonical guide {target_url}.
 - "tags": Array of 10 precise German DACH search tags including "Shorts".
 - "pinned_comment": Helpful 2-sentence German note pointing mobile viewers to @ecobackde profile link {BIO_GO_URL} and desktop viewers to {target_url}.
 """
@@ -1004,13 +1022,11 @@ Return ONLY valid JSON with these exact keys:
             data["title_formula"] = formula["id"]
 
             desc = normalize_german_typography(str(data.get("description") or ""))
-            if BIO_GO_URL not in desc or target_url not in desc:
-                desc = (
-                    f"{desc}\n\n"
-                    f"📲 Alle Rechner & geprüften Geräte aus den Shorts (1-Klick-Übersicht):\n{BIO_GO_URL}\n\n"
-                    f"📐 Direkter Fachratgeber & Online-Rechner:\n{target_url}"
-                ).strip()
-            data["description"] = desc
+            data["description"] = ensure_above_fold_description(
+                desc,
+                target_url,
+                has_calculator=bool(dossier.get("has_calculator")),
+            )
 
             pinned = normalize_german_typography(str(data.get("pinned_comment") or ""))
             if not pinned or (BIO_GO_URL not in pinned and target_url not in pinned):

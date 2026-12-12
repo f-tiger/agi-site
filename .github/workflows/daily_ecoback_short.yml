@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: write
 
 concurrency:
   group: ecoback-daily-short
@@ -126,6 +127,7 @@ jobs:
           git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & thumbnail dHash [skip ci]"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
+              gh workflow run deploy-getecoback.yml --ref main || echo "Non-fatal: deploy-getecoback dispatch skipped"
               exit 0
             fi
             sleep 5

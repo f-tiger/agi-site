@@ -100,6 +100,14 @@ class TitleDedupeTest(unittest.TestCase):
         idx = m.pick_title_formula_index(0, ids[:3])
         self.assertNotIn(m.TITLE_FORMULAS[idx]["id"], ids[:3])
 
+    def test_above_fold_description_prepends_go_youtube_and_is_idempotent(self):
+        url = "https://getecoback.com/guide/heizung-30-qm.html"
+        out = m.ensure_above_fold_description("Kurze Zusammenfassung der Stromkosten.", url, has_calculator=True)
+        lines = out.splitlines()
+        self.assertIn(m.BIO_GO_YOUTUBE_URL, lines[0])
+        self.assertIn(url, lines[1])
+        self.assertEqual(m.ensure_above_fold_description(out, url, has_calculator=True), out)
+
 
 if __name__ == "__main__":
     unittest.main()
