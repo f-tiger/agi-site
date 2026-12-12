@@ -1,0 +1,358 @@
+{
+  "schema_version": "mcp-contracts-lock.v1",
+  "repository": "f-tiger/agi-site",
+  "endpoint_count": 22,
+  "endpoints": [
+    {
+      "name": "com.agiscorecard/agi-scorecard",
+      "endpoint": "https://agiscorecard.com/mcp",
+      "manifestPath": "sites/agiscorecard/tools/analytics-worker/index.js",
+      "version": "1.0.0",
+      "toolsSha256": "ae55febb3ac2c6ba426fd02dbd4f850b08b27a3fdc766e7fe2654ea034e50ef7",
+      "contractSources": [
+        "sites/agiscorecard/tools/analytics-worker/index.js"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agent-skill-audit",
+      "endpoint": "https://agiscorecard.com/api/skillshield/mcp",
+      "manifestPath": "sites/agiscorecard/skillshield-server.json",
+      "version": "1.0.0",
+      "toolsSha256": "ea656bb92aa86d0c3bf8330a0aba561ae9defd5036c792bb76daa3b044b2bef0",
+      "contractSources": [
+        "sites/agiscorecard/skillshield-server.json",
+        "sites/agiscorecard/tools/skillshield/server.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/hvac-btu-heat-klimaanlage",
+      "endpoint": "https://getecoback.com/mcp/v1",
+      "manifestPath": "sites/getecoback/mcp/server.json",
+      "version": "1.24.31",
+      "toolsSha256": "08eff21e9ca163cfd5130844eb9307042d08e5c4a471bf0f5e2dfc49492fe353",
+      "contractSources": [
+        "sites/getecoback/src/mcp-adoption.mjs",
+        "sites/getecoback/src/mcp-airfryer-behaelter.mjs",
+        "sites/getecoback/src/mcp-alltag-zugang.mjs",
+        "sites/getecoback/src/mcp-altgeraete-rueckgabe.mjs",
+        "sites/getecoback/src/mcp-arbeitsplatz-messpraxis.mjs",
+        "sites/getecoback/src/mcp-assistant.mjs",
+        "sites/getecoback/src/mcp-backofenzubehoer.mjs",
+        "sites/getecoback/src/mcp-belege-abgleichen.mjs",
+        "sites/getecoback/src/mcp-betriebszustand-belege.mjs",
+        "sites/getecoback/src/mcp-bodenstaubsauger-belege.mjs",
+        "sites/getecoback/src/mcp-brausen-zubehoer.mjs",
+        "sites/getecoback/src/mcp-care-next.mjs",
+        "sites/getecoback/src/mcp-cellar-resource.mjs",
+        "sites/getecoback/src/mcp-client-signal.mjs",
+        "sites/getecoback/src/mcp-climate-next.mjs",
+        "sites/getecoback/src/mcp-cooling-suite.mjs",
+        "sites/getecoback/src/mcp-dampfbuegel-belege.mjs",
+        "sites/getecoback/src/mcp-drain.mjs",
+        "sites/getecoback/src/mcp-dunstabzug-belege.mjs",
+        "sites/getecoback/src/mcp-efficiency-suite.mjs",
+        "sites/getecoback/src/mcp-energy-next.mjs",
+        "sites/getecoback/src/mcp-envelope.mjs",
+        "sites/getecoback/src/mcp-ersatzteilnachweis.mjs",
+        "sites/getecoback/src/mcp-evidence-guides.mjs",
+        "sites/getecoback/src/mcp-evidence-next.mjs",
+        "sites/getecoback/src/mcp-expanded.mjs",
+        "sites/getecoback/src/mcp-fensterbetrieb.mjs",
+        "sites/getecoback/src/mcp-fenstersauger-kauf.mjs",
+        "sites/getecoback/src/mcp-filterkannen.mjs",
+        "sites/getecoback/src/mcp-fit-suite.mjs",
+        "sites/getecoback/src/mcp-gartenalltag.mjs",
+        "sites/getecoback/src/mcp-gebrauchtgeraete.mjs",
+        "sites/getecoback/src/mcp-gefrierpraxis.mjs",
+        "sites/getecoback/src/mcp-geraeteablauf.mjs",
+        "sites/getecoback/src/mcp-geraeterollen-belege.mjs",
+        "sites/getecoback/src/mcp-glassvac-belege.mjs",
+        "sites/getecoback/src/mcp-guides.mjs",
+        "sites/getecoback/src/mcp-haushaltsbuch.mjs",
+        "sites/getecoback/src/mcp-haushaltskoordination.mjs",
+        "sites/getecoback/src/mcp-household.mjs",
+        "sites/getecoback/src/mcp-induktionsgeschirr-belege.mjs",
+        "sites/getecoback/src/mcp-kaercher-fenstersauger.mjs",
+        "sites/getecoback/src/mcp-kaercher-fensterteile.mjs",
+        "sites/getecoback/src/mcp-kaffee-pflegebelege.mjs",
+        "sites/getecoback/src/mcp-kaufpraxis.mjs",
+        "sites/getecoback/src/mcp-klimaverlauf.mjs",
+        "sites/getecoback/src/mcp-kompaktspuel-belege.mjs",
+        "sites/getecoback/src/mcp-kuechenpraxis.mjs",
+        "sites/getecoback/src/mcp-kuechenressourcen.mjs",
+        "sites/getecoback/src/mcp-kuechenwaagen-belege.mjs",
+        "sites/getecoback/src/mcp-kuehlkauf.mjs",
+        "sites/getecoback/src/mcp-ledkauf.mjs",
+        "sites/getecoback/src/mcp-legacy-examples.mjs",
+        "sites/getecoback/src/mcp-lueftungs-kaufpraxis.mjs",
+        "sites/getecoback/src/mcp-luftkuehlerpraxis.mjs",
+        "sites/getecoback/src/mcp-luftpfade.mjs",
+        "sites/getecoback/src/mcp-measurement-lab.mjs",
+        "sites/getecoback/src/mcp-mehrgeraetebetrieb.mjs",
+        "sites/getecoback/src/mcp-messunsicherheit.mjs",
+        "sites/getecoback/src/mcp-mikrowellen-belege.mjs",
+        "sites/getecoback/src/mcp-mobile-raeume.mjs",
+        "sites/getecoback/src/mcp-modellunterlagen.mjs",
+        "sites/getecoback/src/mcp-moisture-suite.mjs",
+        "sites/getecoback/src/mcp-nachweispruefung.mjs",
+        "sites/getecoback/src/mcp-pagination.mjs",
+        "sites/getecoback/src/mcp-pflegeablaeufe.mjs",
+        "sites/getecoback/src/mcp-praxistest.mjs",
+        "sites/getecoback/src/mcp-protocol.mjs",
+        "sites/getecoback/src/mcp-punktwaerme.mjs",
+        "sites/getecoback/src/mcp-raumakustik.mjs",
+        "sites/getecoback/src/mcp-raumplanung.mjs",
+        "sites/getecoback/src/mcp-raumuebergabe.mjs",
+        "sites/getecoback/src/mcp-ressourcenplan.mjs",
+        "sites/getecoback/src/mcp-roboterpflege.mjs",
+        "sites/getecoback/src/mcp-saison-wechsel.mjs",
+        "sites/getecoback/src/mcp-servicepraxis.mjs",
+        "sites/getecoback/src/mcp-spueler-einbau.mjs",
+        "sites/getecoback/src/mcp-spuelmittel-belege.mjs",
+        "sites/getecoback/src/mcp-spuelstatus-belege.mjs",
+        "sites/getecoback/src/mcp-stabmixer-belege.mjs",
+        "sites/getecoback/src/mcp-textilpraxis.mjs",
+        "sites/getecoback/src/mcp-textilzeichen.mjs",
+        "sites/getecoback/src/mcp-toaster-belege.mjs",
+        "sites/getecoback/src/mcp-trocknungswaerme.mjs",
+        "sites/getecoback/src/mcp-tuerspalt.mjs",
+        "sites/getecoback/src/mcp-use-workflows.mjs",
+        "sites/getecoback/src/mcp-verbrauchsverlauf.mjs",
+        "sites/getecoback/src/mcp-wasch-trocken-saeule.mjs",
+        "sites/getecoback/src/mcp-waschdosierung-belege.mjs",
+        "sites/getecoback/src/mcp-wasserkocher-belege.mjs",
+        "sites/getecoback/src/mcp-wasserwege.mjs",
+        "sites/getecoback/src/mcp-water-household.mjs",
+        "sites/getecoback/src/mcp-weiterverwendung.mjs",
+        "sites/getecoback/src/mcp-wetterpraxis.mjs",
+        "sites/getecoback/src/mcp-winter-suite.mjs",
+        "sites/getecoback/src/mcp-wohnszenarien.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/verified-ai-free-tiers",
+      "endpoint": "https://baipiaoji.com/api/mcp",
+      "manifestPath": "sites/baipiaoji/server.json",
+      "version": "1.13.0",
+      "toolsSha256": "d5ff0c7463400a8f99b1fdd537461c44383f09bb8a36ea16e90f49332958edc1",
+      "contractSources": [
+        "sites/baipiaoji/lib/mcp-protocol.mjs",
+        "sites/baipiaoji/data/mcp-discovery.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/bpj-ai-tools",
+      "endpoint": "https://baipiaoji.com/api/ai-mcp",
+      "manifestPath": "tools/mcp-registry/manifests/bpj-ai-tools.json",
+      "version": "0.5.2",
+      "toolsSha256": "f51136d4df6c73f0b70fe552128c373d57f671b63657ca89c2a2300d1d2023fa",
+      "contractSources": [
+        "sites/baipiaoji/lib/ai-mcp.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/bpj-startup-research",
+      "endpoint": "https://baipiaoji.com/api/startup-mcp",
+      "manifestPath": "sites/baipiaoji/startup-mcp/server.json",
+      "version": "1.0.0",
+      "toolsSha256": "f99fbe1946520cfe2bc58b0dcb178b2e49a2f8524dbcac83c4acb0321b697b58",
+      "contractSources": [
+        "sites/baipiaoji/lib/startup-mcp-tools.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/bpj-trade-tools",
+      "endpoint": "https://baipiaoji.com/api/trade-mcp",
+      "manifestPath": "sites/baipiaoji/trade-mcp/server.json",
+      "version": "1.0.0",
+      "toolsSha256": "ae712c3f63d65830921ef30ff2de95a4f3b92fe62a6718ee5b354496497170dd",
+      "contractSources": [
+        "sites/baipiaoji/lib/trade-mcp-tools.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/bpj-video-tools",
+      "endpoint": "https://baipiaoji.com/api/video-mcp",
+      "manifestPath": "sites/baipiaoji/video-mcp/server.json",
+      "version": "1.0.0",
+      "toolsSha256": "a62574417eb20204c699be799b2eebd7172e88f5c4c2bf28349d3b1f0b3b95cb",
+      "contractSources": [
+        "sites/baipiaoji/lib/video-mcp.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/dollscout-collecting",
+      "endpoint": "https://thedollscout.com/mcp",
+      "manifestPath": "sites/thedollscout/mcp/server.json",
+      "version": "2.8.0",
+      "toolsSha256": "7dd4af9dcf52b730ece19b2f4986d90dd4f9223d198cd62fa901a0bba38b6c53",
+      "contractSources": [
+        "sites/thedollscout/functions/mcp.js",
+        "sites/thedollscout/collector-assets/mcp-contract.mjs",
+        "sites/thedollscout/lib/mcp-input-schema.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/us-import-duty-facts",
+      "endpoint": "https://source.agiscorecard.com/api/mcp",
+      "manifestPath": "sites/buysomething/server.json",
+      "version": "1.4.0",
+      "toolsSha256": "bab1384669f1f15c4b67d4b4d6d2c30ec63e0a73cdd555e1efdbbed9a0e6a7f7",
+      "contractSources": [
+        "sites/buysomething/mcp.js"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-workbench",
+      "endpoint": "https://web3.agiscorecard.com/mcp",
+      "manifestPath": "sites/web3-studio/server.json",
+      "version": "1.7.0",
+      "toolsSha256": "2d10baf8d336806fbcf15637cdde1120bf9aa53c947475b6157a56dd182ff384",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-calls",
+      "endpoint": "https://calls.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-calls.json",
+      "version": "1.7.0",
+      "toolsSha256": "0ac9560a1893c43b50921c16d987b236dbc52e39da0f0837c920cffd69ebe0f6",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-calls.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-compute",
+      "endpoint": "https://compute.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-compute.json",
+      "version": "1.7.0",
+      "toolsSha256": "5a49f5d40725b2c321085a666ecfe3aabdcf73555d33fe92d329a633fbf7ef51",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-compute.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-disclosures",
+      "endpoint": "https://disclosures.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-disclosures.json",
+      "version": "1.7.0",
+      "toolsSha256": "bb975b972ddac02ae1f934805f416c24347dd852e0aa7990e38890ffa6818d77",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-disclosures.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-evidence",
+      "endpoint": "https://evidence.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-evidence.json",
+      "version": "1.7.0",
+      "toolsSha256": "e013d6d4d68b7979c60a6c3e8a9d39b437fb1dd36bb8e848ac2375a6dfeab562",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-evidence.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-incentives",
+      "endpoint": "https://incentives.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-incentives.json",
+      "version": "1.7.0",
+      "toolsSha256": "90c440c0f575f3725daac453cbd7ec97ac3c7e5db15a43ea57c2a2f1af0f92b5",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-incentives.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-permit",
+      "endpoint": "https://permit.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-permit.json",
+      "version": "1.7.0",
+      "toolsSha256": "8d6cc27005bfe7980ef0358bd31e8dc06fe1663d2fc5d82821f6c71519b4d304",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-permit.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-proof",
+      "endpoint": "https://proof.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-proof.json",
+      "version": "1.7.0",
+      "toolsSha256": "365d4806f385f66f5b5286ec4f7f705285e2ddbc4b95ebb7d7fce46dcbadbc6c",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-proof.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-protocol",
+      "endpoint": "https://protocol.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-protocol.json",
+      "version": "1.7.0",
+      "toolsSha256": "a6e2f2f95aefe3e1990b104f40292eb67a96f62222ca4215557861af60fa4b10",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-protocol.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-reconcile",
+      "endpoint": "https://reconcile.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-reconcile.json",
+      "version": "1.7.0",
+      "toolsSha256": "dc8e0379116b800ed6c43791e1a1098f479849f1f194757f06f68a8097f04459",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-reconcile.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/agiscorecard-web3-route",
+      "endpoint": "https://route.agiscorecard.com/mcp",
+      "manifestPath": "tools/mcp-registry/manifests/web3-route.json",
+      "version": "1.7.0",
+      "toolsSha256": "dc410522047fee7dbe24d5f91858bde41c08d1999595ad5342c0b8f96a59b7f1",
+      "contractSources": [
+        "sites/web3-studio/mcp.mjs",
+        "sites/web3-studio/market.mjs",
+        "sites/web3-studio/research.mjs",
+        "tools/mcp-registry/manifests/web3-route.json"
+      ]
+    },
+    {
+      "name": "io.github.f-tiger/siteready-ai",
+      "endpoint": "https://siteready.agiscorecard.com/api/mcp",
+      "manifestPath": "tools/siteready-sync/server.json",
+      "version": "1.1.0",
+      "toolsSha256": "bb02bca22acfcd0cb25b574cb813863edf11520611d5eaaf7c087bea977887c9",
+      "contractSources": [
+        "tools/siteready-sync/server.json"
+      ]
+    }
+  ]
+}

@@ -1344,11 +1344,6 @@ def main() -> None:
             history_path=HISTORY_PATH,
         )
         run_index = len(history.get("records") or []) + idx + 1
-        use_b2b_dealer_hook = should_run_b2b_dealer_short(
-            run_index,
-            cadence=b2b_cadence,
-            is_partner_slot=(partner_payload is not None),
-        )
         item_qa_dir = args.qa_dir / f"short_{idx + 1}"
         final_mp4, meta, plan, qa_report = produce_and_verify_one_short(
             history=history,
@@ -1357,16 +1352,36 @@ def main() -> None:
             dry_run=dry_run,
             offline_demo_meta=offline_meta,
         )
-        if partner_payload is not None:
+        plan_category = str(plan.get("topic_domain") or "")
+        plan_target_url = str(plan.get("target_url") or BASE_URL)
+        use_b2b_dealer_hook = should_run_b2b_dealer_short(
+            run_index,
+            cadence=b2b_cadence,
+            is_partner_slot=(partner_payload is not None),
+            category=plan_category,
+            slug_or_url=plan_target_url,
+        )
+        if partner_payload is not None and should_run_b2b_dealer_short(
+            b2b_cadence,
+            cadence=b2b_cadence,
+            is_partner_slot=False,
+            category=plan_category,
+            slug_or_url=plan_target_url,
+        ):
             meta["video_overlay_label"] = partner_payload["video_overlay_label"]
             meta["pinned_comment"] = partner_payload["pinned_comment"]
             meta["partner_spotlight"] = partner_payload
             geo_payload = dict(partner_payload)
             geo_payload.setdefault("is_partner_spotlight", True)
-            geo_payload.setdefault("calculator_url", plan.get("target_url", BASE_URL))
+            geo_payload.setdefault("calculator_url", plan_target_url)
+            geo_payload.setdefault("topic_domain", plan_category)
         else:
             if use_b2b_dealer_hook:
-                b2b_payload = build_b2b_dealer_short_payload(run_index)
+                b2b_payload = build_b2b_dealer_short_payload(
+                    run_index,
+                    category=plan_category,
+                    slug_or_url=plan_target_url,
+                )
                 meta["b2b_dealer_hook"] = b2b_payload
                 meta["pinned_comment"] = b2b_payload["pinned_comment"]
                 existing_desc = str(meta.get("description") or "").rstrip()
@@ -1377,7 +1392,10 @@ def main() -> None:
                 )
             geo_payload = {
                 "is_partner_spotlight": False,
-                "calculator_url": plan.get("target_url", BASE_URL),
+                "calculator_url": plan_target_url,
+                "topic_domain": plan_category,
+                "slug": plan_target_url,
+                "title": str(meta.get("title") or ""),
             }
 
         meta["description"] = append_geo_citation_to_description(

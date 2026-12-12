@@ -1,0 +1,72 @@
+name: MCP Contract & SemVer Drift Guard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/mcp-registry/**"
+      - "tools/siteready-sync/server.json"
+      - "tools/verify-mcp-semver.mjs"
+      - "tools/mcp-contracts-lock.json"
+      - "sites/agiscorecard/tools/analytics-worker/index.js"
+      - "sites/agiscorecard/skillshield-server.json"
+      - "sites/agiscorecard/tools/skillshield/server.mjs"
+      - "sites/getecoback/mcp/server.json"
+      - "sites/getecoback/src/mcp-*.mjs"
+      - "sites/buysomething/server.json"
+      - "sites/buysomething/mcp.js"
+      - "sites/web3-studio/server.json"
+      - "sites/web3-studio/mcp.mjs"
+      - "sites/web3-studio/market.mjs"
+      - "sites/web3-studio/research.mjs"
+      - "sites/baipiaoji/**/server.json"
+      - "sites/baipiaoji/lib/*mcp*.mjs"
+      - "sites/thedollscout/mcp/server.json"
+      - "sites/thedollscout/functions/mcp.js"
+      - "sites/thedollscout/collector-assets/mcp-contract.mjs"
+      - "sites/thedollscout/lib/mcp-input-schema.mjs"
+      - ".github/workflows/mcp-contract-guard.yml"
+  pull_request:
+    paths:
+      - "tools/mcp-registry/**"
+      - "tools/siteready-sync/server.json"
+      - "tools/verify-mcp-semver.mjs"
+      - "tools/mcp-contracts-lock.json"
+      - "sites/agiscorecard/tools/analytics-worker/index.js"
+      - "sites/agiscorecard/skillshield-server.json"
+      - "sites/agiscorecard/tools/skillshield/server.mjs"
+      - "sites/getecoback/mcp/server.json"
+      - "sites/getecoback/src/mcp-*.mjs"
+      - "sites/buysomething/server.json"
+      - "sites/buysomething/mcp.js"
+      - "sites/web3-studio/server.json"
+      - "sites/web3-studio/mcp.mjs"
+      - "sites/web3-studio/market.mjs"
+      - "sites/web3-studio/research.mjs"
+      - "sites/baipiaoji/**/server.json"
+      - "sites/baipiaoji/lib/*mcp*.mjs"
+      - "sites/thedollscout/mcp/server.json"
+      - "sites/thedollscout/functions/mcp.js"
+      - "sites/thedollscout/collector-assets/mcp-contract.mjs"
+      - "sites/thedollscout/lib/mcp-input-schema.mjs"
+      - ".github/workflows/mcp-contract-guard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-mcp-semver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enforce Fleet MCP tools/list SemVer contract lock
+        run: node tools/verify-mcp-semver.mjs
