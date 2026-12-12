@@ -2,11 +2,11 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 2,
+    "n7": 3,
     "p7": 6
    },
    "btu_calc": {
-    "n7": 0,
+    "n7": 1,
     "p7": 2
    },
    "buyer_result": {
@@ -18,48 +18,56 @@
     "p7": 3
    },
    "cold_now": {
-    "n7": 25,
-    "p7": 56
+    "n7": 29,
+    "p7": 54
    },
    "feuchte_now": {
     "n7": 18,
-    "p7": 9
+    "p7": 8
    },
    "laundry_view": {
     "n7": 1,
     "p7": 0
    },
    "page_view": {
-    "n7": 123,
-    "p7": 148
+    "n7": 144,
+    "p7": 128
    },
-   "popup_close": {
-    "n7": 3,
-    "p7": 7
-   },
-   "popup_view": {
-    "n7": 11,
-    "p7": 12
-   },
-   "seal_fit": {
+   "popup_click": {
     "n7": 1,
     "p7": 0
    },
+   "popup_close": {
+    "n7": 5,
+    "p7": 6
+   },
+   "popup_view": {
+    "n7": 12,
+    "p7": 12
+   },
+   "seal_fit": {
+    "n7": 0,
+    "p7": 1
+   },
    "strom_now": {
     "n7": 1,
-    "p7": 9
+    "p7": 4
+   },
+   "video_play": {
+    "n7": 1,
+    "p7": 0
    }
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-11",
+ "fetched": "2026-12-12",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 14,
-   "p7": 17
+   "n7": 16,
+   "p7": 16
   },
   "/en/guide/portable-ac-not-cooling.html": {
    "n7": 3,
@@ -70,30 +78,26 @@
    "p7": 0
   },
   "/go.html": {
-   "n7": 4,
+   "n7": 8,
    "p7": 0
   },
   "/guide/akku-heizluefter.html": {
-   "n7": 4,
+   "n7": 3,
    "p7": 1
   },
   "/guide/beheizter-waeschestaender.html": {
    "n7": 3,
    "p7": 0
   },
-  "/guide/fenster-beschlagen-aussen.html": {
-   "n7": 2,
-   "p7": 2
-  },
-  "/guide/fensterabdichtung-klimaanlage.html": {
-   "n7": 2,
-   "p7": 0
-  },
-  "/guide/heizluefter-stromsparend.html": {
-   "n7": 2,
-   "p7": 0
-  },
   "/guide/heizung-20-qm.html": {
+   "n7": 2,
+   "p7": 0
+  },
+  "/guide/heizung-30-qm.html": {
+   "n7": 2,
+   "p7": 1
+  },
+  "/guide/klimaanlage-kippfenster.html": {
    "n7": 2,
    "p7": 0
   },
@@ -110,7 +114,11 @@
    "p7": 0
   },
   "/guide/luftentfeuchter-stinkt.html": {
-   "n7": 3,
+   "n7": 4,
+   "p7": 0
+  },
+  "/guide/midea-geraete-test.html": {
+   "n7": 2,
    "p7": 0
   },
   "/guide/pro-breeze-luftentfeuchter-test.html": {
@@ -138,16 +146,16 @@
    "p7": 2
   },
   "/kategorie/heizen.html": {
-   "n7": 4,
-   "p7": 2
+   "n7": 3,
+   "p7": 3
   },
   "/kategorie/klimaanlagen.html": {
-   "n7": 4,
+   "n7": 5,
    "p7": 2
   },
   "/kategorie/luftqualitaet.html": {
-   "n7": 3,
-   "p7": 2
+   "n7": 2,
+   "p7": 3
   },
   "/mcp.html": {
    "n7": 5,
@@ -155,7 +163,7 @@
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
    "n7": 2,
-   "p7": 16
+   "p7": 2
   }
  },
  "site": "getecoback",

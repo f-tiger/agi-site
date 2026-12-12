@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-11T18:39:06.444Z",
+  "as_of": "2026-12-12T17:17:54.298Z",
   "kind": "owned_page_health_not_market_validation",
-  "ok": false,
+  "ok": true,
   "site_checks": [
     {
       "site": "bpj",
@@ -15,10 +15,8 @@
     },
     {
       "site": "eco",
-      "errors": [
-        "discovery:index.html"
-      ],
-      "discovery_pages": 6
+      "errors": [],
+      "discovery_pages": 5
     },
     {
       "site": "tds",
@@ -29,8 +27,9 @@
   "counts": {
     "products": 24,
     "pages": 60,
-    "passed": 40,
-    "failed": 20,
+    "passed": 60,
+    "failed": 0,
+    "archived": 8,
     "widget_versions": 43
   },
   "pages": [
@@ -39,102 +38,131 @@
       "lang": "zh",
       "id": "hub",
       "form": false,
-      "url": "https://baipiaoji.com/workbench",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/workbench",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "zh",
       "id": "launchdesk",
       "form": true,
-      "url": "https://baipiaoji.com/workbench/launchdesk",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/workbench/launchdesk",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "zh",
       "id": "quotawatch-pro",
       "form": true,
-      "url": "https://baipiaoji.com/workbench/quotawatch-pro",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/workbench/quotawatch-pro",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "zh",
       "id": "creatorops",
       "form": true,
-      "url": "https://baipiaoji.com/workbench/creatorops",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/workbench/creatorops",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "en",
       "id": "hub",
       "form": false,
-      "url": "https://baipiaoji.com/en/workbench",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/en/workbench",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "en",
       "id": "launchdesk",
       "form": true,
-      "url": "https://baipiaoji.com/en/workbench/launchdesk",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/en/workbench/launchdesk",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "en",
       "id": "quotawatch-pro",
       "form": true,
-      "url": "https://baipiaoji.com/en/workbench/quotawatch-pro",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/en/workbench/quotawatch-pro",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "bpj",
       "lang": "en",
       "id": "creatorops",
       "form": true,
-      "url": "https://baipiaoji.com/en/workbench/creatorops",
-      "errors": [
-        "hreflang:zh"
+      "archived": false,
+      "published": [
+        "zh",
+        "en"
       ],
+      "url": "https://baipiaoji.com/en/workbench/creatorops",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "agi",
       "lang": "en",
       "id": "hub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench",
       "errors": [],
       "status": 200,
@@ -145,6 +173,11 @@
       "lang": "en",
       "id": "evidencewatch",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/evidencewatch",
       "errors": [],
       "status": 200,
@@ -155,6 +188,11 @@
       "lang": "en",
       "id": "agentfit",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/agentfit",
       "errors": [],
       "status": 200,
@@ -165,6 +203,11 @@
       "lang": "en",
       "id": "filinglens-workspace",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/filinglens-workspace",
       "errors": [],
       "status": 200,
@@ -175,6 +218,11 @@
       "lang": "en",
       "id": "tradecheck-team",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/tradecheck-team",
       "errors": [],
       "status": 200,
@@ -185,6 +233,11 @@
       "lang": "en",
       "id": "localebatch-qa",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/localebatch-qa",
       "errors": [],
       "status": 200,
@@ -195,6 +248,11 @@
       "lang": "en",
       "id": "rfq-roundbook",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/rfq-roundbook",
       "errors": [],
       "status": 200,
@@ -205,6 +263,11 @@
       "lang": "en",
       "id": "evidencebrief",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/evidencebrief",
       "errors": [],
       "status": 200,
@@ -215,6 +278,11 @@
       "lang": "en",
       "id": "modelmeter-reconcile",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/modelmeter-reconcile",
       "errors": [],
       "status": 200,
@@ -225,6 +293,11 @@
       "lang": "en",
       "id": "workflowcost",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/workflowcost",
       "errors": [],
       "status": 200,
@@ -235,6 +308,11 @@
       "lang": "en",
       "id": "querysprint-projects",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/querysprint-projects",
       "errors": [],
       "status": 200,
@@ -245,6 +323,11 @@
       "lang": "en",
       "id": "job-evidence",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/job-evidence",
       "errors": [],
       "status": 200,
@@ -255,6 +338,11 @@
       "lang": "en",
       "id": "scamchecklist",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/scamchecklist",
       "errors": [],
       "status": 200,
@@ -265,6 +353,11 @@
       "lang": "en",
       "id": "puzzleclub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/puzzleclub",
       "errors": [],
       "status": 200,
@@ -275,6 +368,11 @@
       "lang": "en",
       "id": "classroompuzzles",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/classroompuzzles",
       "errors": [],
       "status": 200,
@@ -285,6 +383,11 @@
       "lang": "en",
       "id": "embedpuzzles",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/workbench/embedpuzzles",
       "errors": [],
       "status": 200,
@@ -295,6 +398,11 @@
       "lang": "zh",
       "id": "hub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench",
       "errors": [],
       "status": 200,
@@ -305,6 +413,11 @@
       "lang": "zh",
       "id": "evidencewatch",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/evidencewatch",
       "errors": [],
       "status": 200,
@@ -315,6 +428,11 @@
       "lang": "zh",
       "id": "agentfit",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/agentfit",
       "errors": [],
       "status": 200,
@@ -325,6 +443,11 @@
       "lang": "zh",
       "id": "filinglens-workspace",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/filinglens-workspace",
       "errors": [],
       "status": 200,
@@ -335,6 +458,11 @@
       "lang": "zh",
       "id": "tradecheck-team",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/tradecheck-team",
       "errors": [],
       "status": 200,
@@ -345,6 +473,11 @@
       "lang": "zh",
       "id": "localebatch-qa",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/localebatch-qa",
       "errors": [],
       "status": 200,
@@ -355,6 +488,11 @@
       "lang": "zh",
       "id": "rfq-roundbook",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/rfq-roundbook",
       "errors": [],
       "status": 200,
@@ -365,6 +503,11 @@
       "lang": "zh",
       "id": "evidencebrief",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/evidencebrief",
       "errors": [],
       "status": 200,
@@ -375,6 +518,11 @@
       "lang": "zh",
       "id": "modelmeter-reconcile",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/modelmeter-reconcile",
       "errors": [],
       "status": 200,
@@ -385,6 +533,11 @@
       "lang": "zh",
       "id": "workflowcost",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/workflowcost",
       "errors": [],
       "status": 200,
@@ -395,6 +548,11 @@
       "lang": "zh",
       "id": "querysprint-projects",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/querysprint-projects",
       "errors": [],
       "status": 200,
@@ -405,6 +563,11 @@
       "lang": "zh",
       "id": "job-evidence",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/job-evidence",
       "errors": [],
       "status": 200,
@@ -415,6 +578,11 @@
       "lang": "zh",
       "id": "scamchecklist",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/scamchecklist",
       "errors": [],
       "status": 200,
@@ -425,6 +593,11 @@
       "lang": "zh",
       "id": "puzzleclub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/puzzleclub",
       "errors": [],
       "status": 200,
@@ -435,6 +608,11 @@
       "lang": "zh",
       "id": "classroompuzzles",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/classroompuzzles",
       "errors": [],
       "status": 200,
@@ -445,6 +623,11 @@
       "lang": "zh",
       "id": "embedpuzzles",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "zh"
+      ],
       "url": "https://agiscorecard.com/zh/workbench/embedpuzzles",
       "errors": [],
       "status": 200,
@@ -455,194 +638,179 @@
       "lang": "de",
       "id": "hub",
       "form": false,
+      "archived": false,
+      "published": [
+        "de"
+      ],
       "url": "https://getecoback.com/workbench.html",
-      "errors": [
-        "hreflang:en",
-        "hreflang:it"
-      ],
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "de",
       "id": "billlens",
       "form": true,
+      "archived": false,
+      "published": [
+        "de"
+      ],
       "url": "https://getecoback.com/workbench/billlens.html",
-      "errors": [
-        "hreflang:en",
-        "hreflang:it"
-      ],
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "de",
       "id": "appliancepayback",
       "form": true,
+      "archived": false,
+      "published": [
+        "de"
+      ],
       "url": "https://getecoback.com/workbench/appliancepayback.html",
-      "errors": [
-        "hreflang:en",
-        "hreflang:it"
-      ],
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "de",
       "id": "homeenergy-log",
       "form": true,
+      "archived": false,
+      "published": [
+        "de"
+      ],
       "url": "https://getecoback.com/workbench/homeenergy-log.html",
-      "errors": [
-        "hreflang:en",
-        "hreflang:it"
-      ],
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "en",
       "id": "hub",
       "form": false,
+      "archived": true,
+      "published": [
+        "de"
+      ],
       "url": "https://getecoback.com/en/workbench.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
-      ],
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "en",
       "id": "billlens",
       "form": true,
-      "url": "https://getecoback.com/en/workbench/billlens.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/en/workbench/billlens.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "en",
       "id": "appliancepayback",
       "form": true,
-      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "en",
       "id": "homeenergy-log",
       "form": true,
-      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "it",
       "id": "hub",
       "form": false,
-      "url": "https://getecoback.com/it/workbench.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/it/workbench.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "it",
       "id": "billlens",
       "form": true,
-      "url": "https://getecoback.com/it/workbench/billlens.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/it/workbench/billlens.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "it",
       "id": "appliancepayback",
       "form": true,
-      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "eco",
       "lang": "it",
       "id": "homeenergy-log",
       "form": true,
-      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
-      "errors": [
-        "indexable",
-        "hreflang:de",
-        "hreflang:en",
-        "hreflang:it",
-        "x-default",
-        "sitemap"
+      "archived": true,
+      "published": [
+        "de"
       ],
+      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
+      "errors": [],
       "status": 200,
-      "ok": false
+      "ok": true
     },
     {
       "site": "tds",
       "lang": "en",
       "id": "hub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/workbench",
       "errors": [],
       "status": 200,
@@ -653,6 +821,11 @@
       "lang": "en",
       "id": "collectorledger",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/workbench/collectorledger",
       "errors": [],
       "status": 200,
@@ -663,6 +836,11 @@
       "lang": "en",
       "id": "dropcalendar",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/workbench/dropcalendar",
       "errors": [],
       "status": 200,
@@ -673,6 +851,11 @@
       "lang": "en",
       "id": "displayfit",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/workbench/displayfit",
       "errors": [],
       "status": 200,
@@ -683,6 +866,11 @@
       "lang": "de",
       "id": "hub",
       "form": false,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/de/workbench",
       "errors": [],
       "status": 200,
@@ -693,6 +881,11 @@
       "lang": "de",
       "id": "collectorledger",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/de/workbench/collectorledger",
       "errors": [],
       "status": 200,
@@ -703,6 +896,11 @@
       "lang": "de",
       "id": "dropcalendar",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/de/workbench/dropcalendar",
       "errors": [],
       "status": 200,
@@ -713,6 +911,11 @@
       "lang": "de",
       "id": "displayfit",
       "form": true,
+      "archived": false,
+      "published": [
+        "en",
+        "de"
+      ],
       "url": "https://thedollscout.com/de/workbench/displayfit",
       "errors": [],
       "status": 200,
@@ -720,7 +923,7 @@
     }
   ],
   "checkout": {
-    "ready": false,
+    "ready": true,
     "status": "observed",
     "real_payment_verified": null
   },
@@ -1101,115 +1304,6 @@
     "net_revenue": null
   },
   "next_actions": [
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com",
-      "reason": "discovery:index.html"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/workbench",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/workbench/launchdesk",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/workbench/quotawatch-pro",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/workbench/creatorops",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/en/workbench",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/en/workbench/launchdesk",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/en/workbench/quotawatch-pro",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://baipiaoji.com/en/workbench/creatorops",
-      "reason": "hreflang:zh"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/workbench.html",
-      "reason": "hreflang:en, hreflang:it"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/workbench/billlens.html",
-      "reason": "hreflang:en, hreflang:it"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/workbench/appliancepayback.html",
-      "reason": "hreflang:en, hreflang:it"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/workbench/homeenergy-log.html",
-      "reason": "hreflang:en, hreflang:it"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/en/workbench.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/en/workbench/billlens.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/it/workbench.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/it/workbench/billlens.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "repair",
-      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
-      "reason": "indexable, hreflang:de, hreflang:en, hreflang:it, x-default, sitemap"
-    },
-    {
-      "priority": "checkout",
-      "reason": "Verify BPJ live Web3 readiness before promoting paid placements."
-    },
     {
       "priority": "evidence",
       "reason": "Import dated Search Console/Bing, referral and settled-payment evidence before claiming acquisition or revenue."

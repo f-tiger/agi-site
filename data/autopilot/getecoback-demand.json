@@ -54,12 +54,33 @@
    "source": "related-queries",
    "stand": "2026-12-06",
    "v": 19600
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.775,
+   "page": "produkte.html",
+   "q": "bosch saugwischer",
+   "seed": "saugwischer",
+   "source": "related-queries",
+   "stand": "2026-12-11",
+   "v": 90
   }
  ],
  "first_party_demand": {
   "zero_hit_records": 0
  },
  "gaps": [
+  {
+   "kind": "value",
+   "match": 0.333,
+   "page": "guide/saugwischer-kaufberatung.html",
+   "q": "kobold sp600 saugwischer",
+   "seed": "saugwischer",
+   "source": "related-queries",
+   "stand": "2026-12-11",
+   "v": 99150
+  },
   {
    "kind": "value",
    "match": 0.5,
@@ -103,7 +124,7 @@
   {
    "kind": "value",
    "match": 0.333,
-   "page": "index.html",
+   "page": "geraete-austausch-rechner.html",
    "q": "betten 180x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
@@ -112,7 +133,17 @@
   },
   {
    "kind": "value",
-   "match": 0.475,
+   "match": 0.5,
+   "page": "guide/saugwischer-kaufberatung.html",
+   "q": "roborock saugwischer",
+   "seed": "saugwischer",
+   "source": "related-queries",
+   "stand": "2026-12-11",
+   "v": 70
+  },
+  {
+   "kind": "value",
+   "match": 0.458,
    "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
@@ -141,14 +172,24 @@
    "v": 50
   }
  ],
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "geo": "DE",
- "heat_source": "measured 2026-12-11 (25 pages); no notes",
+ "heat_source": "measured 2026-12-12 (25 pages); no notes",
  "hot_pages": [
   {
-   "n7": 14,
-   "p7": 17,
+   "n7": 16,
+   "p7": 16,
    "page": "/"
+  },
+  {
+   "n7": 8,
+   "p7": 0,
+   "page": "/go.html"
+  },
+  {
+   "n7": 5,
+   "p7": 2,
+   "page": "/kategorie/klimaanlagen.html"
   },
   {
    "n7": 5,
@@ -158,22 +199,7 @@
   {
    "n7": 4,
    "p7": 0,
-   "page": "/go.html"
-  },
-  {
-   "n7": 4,
-   "p7": 1,
-   "page": "/guide/akku-heizluefter.html"
-  },
-  {
-   "n7": 4,
-   "p7": 2,
-   "page": "/kategorie/heizen.html"
-  },
-  {
-   "n7": 4,
-   "p7": 2,
-   "page": "/kategorie/klimaanlagen.html"
+   "page": "/guide/luftentfeuchter-stinkt.html"
   },
   {
    "n7": 3,
@@ -187,6 +213,11 @@
   },
   {
    "n7": 3,
+   "p7": 1,
+   "page": "/guide/akku-heizluefter.html"
+  },
+  {
+   "n7": 3,
    "p7": 0,
    "page": "/guide/beheizter-waeschestaender.html"
   },
@@ -194,11 +225,6 @@
    "n7": 3,
    "p7": 0,
    "page": "/guide/lidl-tronic-klimaanlage-test.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/guide/luftentfeuchter-stinkt.html"
   },
   {
    "n7": 3,
@@ -217,18 +243,29 @@
   },
   {
    "n7": 3,
-   "p7": 2,
-   "page": "/kategorie/luftqualitaet.html"
+   "p7": 3,
+   "page": "/kategorie/heizen.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/heizung-20-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [
+  "vorwerk saugroboter",
   "isopropylalkohol",
+  "roborock f25 ace pro",
+  "roborock f25 ultra",
   "fahrrad kette wechseln anleitung",
   "rezept kartoffelsuppe einfach",
   "isopropanol dm",
   "beco maxima plus",
+  "kobold vk7",
+  "vorwerk kobold",
+  "vorwerk vk7",
   "lattenrost 120x200"
  ],
  "site": "getecoback",
