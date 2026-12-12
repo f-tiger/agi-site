@@ -1,12 +1,13 @@
 {
-  "version": 14,
+  "version": 15,
   "site": "tds",
   "start_date": "2026-10-12",
   "days": 30,
   "timezone": "Asia/Shanghai",
-  "mode": "german_first_home_and_existing_household_guides",
+  "mode": "maintenance_us_collectibles_root_since_2026-12-07",
   "native_schedule_unchanged": "07:20 UTC / 15:20 Asia/Shanghai",
   "rules": [
+    "2026-12-11 owner-approved review (docs/tds-review-2026-12-11.json): the 2026-11-13 investment gate is not met; end the current growth experiment, archive expansion backlog and keep only necessary service, security, factual and measurement maintenance. A single scope-capped SMISKI/rarity title and first-screen change is permitted only after read-only Search Console data shows meaningful impressions with low CTR. No new pages, locales, markets, categories, tools, MCP capabilities, spending, schedules, credentials or outbound posts.",
     "The 2026-11-15 owner instruction makes German the default homepage and Germany the priority shopping context; implement bounded routing/owned-entry improvement without adding languages, markets, spending, external posts or a new observation window.",
     "The 2026-11-14 explicit category-depth/competitor/SEO/GEO/IndexNow request authorizes this bounded nine-category implementation and release; it does not restart earlier experiments or authorize further template-volume expansion.",
     "The 2026-11-13 explicit Amazon affiliate pivot supersedes the earlier development freeze for this bounded implementation and release; no new expense, account, recurring task or outbound-post authority.",
@@ -1173,6 +1174,11 @@
       "status": "missing_credentials",
       "result": "unknown",
       "checked_on": "2026-11-13"
+    },
+    "latest_private_read": {
+      "checked_on": "2026-12-11",
+      "status": "private_read_succeeded_goal_not_met",
+      "note": "Private read-only query succeeded outside CI; counts are not published. The CI job still lacks its repository secrets."
     }
   },
   "growth_iteration": {
@@ -1251,7 +1257,7 @@
   "investment_gate": {
     "updated": "2026-11-13",
     "reason": "Owner challenges whether TDS warrants continued investment; product delivery has not established a repeatable acquisition and useful-task loop.",
-    "status": "superseded_for_owner_authorized_category_depth",
+    "status": "review_recorded_gate_not_met_maintenance",
     "takes_precedence_over": [
       "days_plan",
       "acquisition_priority",
@@ -1321,9 +1327,20 @@
         "参考竞品",
         "深化这些类目，对比同类型网站，让它们可以被ai geo或者seo，indexnow喜欢检索"
       ]
+    },
+    "review_result": {
+      "recorded_on": "2026-12-11",
+      "recorded_late": "original review date 2026-11-22; window not reset or extended",
+      "ledger": "docs/tds-review-2026-12-11.json",
+      "repeatable_acquisition": "not_met",
+      "useful_external_task": "not_met",
+      "outcome_applied": "either_gate_unsupported_or_unknown",
+      "decision": "A_maintenance_with_gsc_gated_B",
+      "gsc_gated_option_status": "not_triggered_search_console_unavailable",
+      "superseded_status_note": "Status superseded_for_owner_authorized_category_depth and later bounded owner releases (2026-11-13..2026-12-07) are historical; this review governs current work."
     }
   },
-  "active_experiment_id": "tds-home-amazon-100-20261113",
+  "active_experiment_id": "none_maintenance_20261211",
   "amazon_pivot": {
     "id": "tds-amazon-affiliate-20261113",
     "status": "base_pivot_released_catalog_expansion_authorized",
@@ -1376,7 +1393,8 @@
       "run": 43459845146,
       "status": "success",
       "first_complete_utc_day": "2026-11-14"
-    }
+    },
+    "backlog_status": "archived_by_2026-12-11_review; live pages kept with necessary maintenance only, no further expansion"
   },
   "home_catalog": {
     "owner_requests": [
@@ -1476,7 +1494,8 @@
         "TDS-attributable commissions"
       ]
     },
-    "next_action": "Review actual complete dates starting 2026-11-14 within existing reporting cadence. Preserve 2026-11-22 review and separate old observations; merchant statements determine revenue."
+    "next_action": "Review actual complete dates starting 2026-11-14 within existing reporting cadence. Preserve 2026-11-22 review and separate old observations; merchant statements determine revenue.",
+    "backlog_status": "archived_by_2026-12-11_review; live pages kept with necessary maintenance only, no further expansion"
   },
   "category_depth": {
     "authorized_on": "2026-11-14",
@@ -1534,7 +1553,8 @@
         "Local Amazon availability/eligibility",
         "TDS-attributable commissions or USD100 monthly goal"
       ]
-    }
+    },
+    "backlog_status": "archived_by_2026-12-11_review; live pages kept with necessary maintenance only, no further expansion"
   },
   "german_default": {
     "owner_request": "首页默认是德语，小语种切入，避免无流量",
@@ -1617,7 +1637,9 @@
         "Current local Amazon stock or commission eligibility",
         "TDS-attributable revenue or USD100 monthly goal"
       ]
-    }
+    },
+    "backlog_status": "archived_by_2026-12-11_review; live pages kept with necessary maintenance only, no further expansion",
+    "root_status": "historical_root_reverted_to_us_english_2026-12-07"
   },
   "country_depth_uk_nl": {
     "status": "released_and_live_verified",
@@ -1731,7 +1753,8 @@
         }
       }
     },
-    "next_action": "At the existing November22 review, inspect genuine country-specific arrivals and fixed ordinary merchant/source clicks for these8pages; keep search visibility, affiliate eligibility and attributable revenue separate. Do not reset the original experiment or assume missing data means no demand."
+    "next_action": "At the existing November22 review, inspect genuine country-specific arrivals and fixed ordinary merchant/source clicks for these8pages; keep search visibility, affiliate eligibility and attributable revenue separate. Do not reset the original experiment or assume missing data means no demand.",
+    "backlog_status": "archived_by_2026-12-11_review; live pages kept with necessary maintenance only, no further expansion"
   },
   "german_metering_guide": {
     "date": "2026-11-18",
@@ -1750,5 +1773,17 @@
     "review_utc": "2026-11-22",
     "decision": "Compare complete-day guide views, ECO-referred views and recorded Amazon.de clicks with the 15–17 November baseline. If referrals stay at zero check source-page reach and link visibility. If visits accumulate without exits, review intent and the model search experience before expanding.",
     "attribution": "The referrer count requires the ECO hostname. The click count covers the whole guide. Neither measure identifies a reader, order or commission."
+  },
+  "undocumented_release_recorded": {
+    "commit": "b6e06db1",
+    "date": "2026-12-07",
+    "summary": "US English collectibles root restored at /, verified US Amazon ASINs, off-topic quarantine and MCP slimming; German default home is historical.",
+    "recorded_on": "2026-12-11"
+  },
+  "next_passive_review": {
+    "first": "2027-01-08",
+    "cadence": "every 28 days within existing reporting",
+    "metric": "GA4 engaged non-Direct sessions by landing page; Search Console once access exists",
+    "missing_data": "unknown_not_zero"
   }
 }

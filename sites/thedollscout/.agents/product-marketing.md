@@ -1,9 +1,17 @@
-# TDS product and commercial context — version 13.0 (2026-11-15)
+# TDS product and commercial context — version 14.0 (2026-12-11)
 
-**Document version:** v13
-**Last updated:** 2026-11-15
+**Document version:** v14
+**Last updated:** 2026-12-11
 
-## German-first household entry — latest owner direction 2026-11-15
+## Maintenance decision after the overdue review — current state 2026-12-11
+
+The 2026-11-13 investment gate was reviewed on 2026-12-11 (originally due 2026-11-22; ledger: root docs/tds-review-2026-12-11.json). Neither continuation gate was met: no channel produced attributable arrivals on two dated placements, and no voluntary external collector task was run. The owner approved the outcome: end the current growth experiment, archive expansion backlog, and keep the working public site with necessary service, security, factual and measurement maintenance. Existing daily series automation stays.
+
+Current root: since commit b6e06db1 (2026-12-07) `/` serves the US English collectibles hub with verified US Amazon.com ASINs; the German-default root below is historical. Buyer: US/English collectors organizing SMISKI or Sonny Angel series who print or save a checklist and may check a relevant item. Free value: series checklists, print/PDF and browser-local tracking. Paid path: disclosed eligible US Amazon transactions only; membership checkout remains NOT READY. Engaged organic arrivals concentrate on the SMISKI brand and series checklists; this is a small relative signal, not validated demand. Most Direct traffic shows automation patterns and is not evidence of people.
+
+The only permitted optimization is one scope-capped pull request on `/brands/smiski`, SMISKI series pages and `/rarity` titles and first screens, and only after read-only Search Console data shows meaningful impressions with low click-through. No new pages, locales, markets, categories, tools, MCP capabilities, spending, schedules, credentials or outbound posts. Under optimistic affiliate assumptions the USD100/month goal is several hundred times above current human traffic; whether it still applies to TDS is an open owner question. Missing data remains unknown, not zero.
+
+## German-first household entry — historical owner direction 2026-11-15 (root reverted 2026-12-07)
 
 The owner chooses German as the default homepage and Germany as the existing-market acquisition priority. The root now serves a German household buying entry; explicit English and Chinese homes remain at /en/ and /zh/. Existing deep guide/catalog paths remain. Prioritize usable storage dimensions, Smart-Home compatibility/cloud and recurring costs, and cleaning versus indoor-climate measurement through the existing German guides. Keep the100-model catalog and all nine categories. This does not prove lower competition, demand, search visibility, conversion or revenue.
 
