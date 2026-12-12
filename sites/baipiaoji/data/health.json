@@ -90,7 +90,8 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-12"
     },
     {
@@ -441,7 +442,8 @@
       "slug": "tme-studio",
       "url": "https://y.qq.com/opens/tme-studio",
       "ok": false,
-      "status": 404,
+      "status": 0,
+      "error": "ECONNRESET",
       "checked_at": "2026-12-12"
     },
     {

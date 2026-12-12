@@ -1383,9 +1383,10 @@
    },
    "pending": {
     "seen": "2026-12-12",
-    "hash": "9bd9a809340bd511",
+    "hash": "220edc79cc7a57b0",
     "added": [
-     "$21"
+     "$25",
+     "9b"
     ],
     "removed": [
      "100minutes",
@@ -1694,7 +1695,7 @@
   "replit": {
    "url": "https://docs.replit.com",
    "fetched": "2026-12-12",
-   "status": 200,
+   "status": 0,
    "hash": "29b20d57d881a802",
    "facts": [
     "0026s",
@@ -1743,7 +1744,8 @@
      "21b"
     ],
     "removed": []
-   }
+   },
+   "note": "AbortError"
   },
   "bing-image": {
    "url": "https://bing.com/new/termsofuseimagecreator",
@@ -1944,12 +1946,12 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-12",
-    "hash": "14b9bac21a2337ab",
+    "hash": "afe709b5f7913d80",
     "added": [
-     "1.4k",
+     "1.0天",
      "1.6k",
-     "47k",
-     "8.3k"
+     "119k",
+     "5.2k"
     ],
     "removed": [
      "1.1k",

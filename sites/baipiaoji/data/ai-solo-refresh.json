@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-12T14:22:58.810Z",
+  "lastRun": "2026-12-12T15:06:06.373Z",
   "status": "degraded",
-  "checkedSources": 5,
+  "checkedSources": 7,
   "queue": [
     {
       "caseId": "typingmind",
@@ -145,43 +145,43 @@
       "caseId": "kite",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.devclass.com/development/2022/11/21/kite-ai-coding-pulled-down-to-earth-because-our-500k-developers-would-not-pay-to-use-it-now-open-source/1631387",
-      "lastChecked": "2026-12-01T16:37:38.409Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "coqui",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve",
-      "lastChecked": "2026-12-01T16:37:38.409Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "tome-slides",
       "reason": "source-unreachable",
       "sourceUrl": "https://tome.app/help/en/articles/10744234-tome-slides-is-sunsetting-on-april-30th-2025",
-      "lastChecked": "2026-12-02T22:01:11.672Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "humane-ai-pin",
       "reason": "source-unreachable",
       "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
-      "lastChecked": "2026-12-02T22:01:11.672Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "humane-ai-pin",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
-      "lastChecked": "2026-12-02T22:01:11.672Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "neeva-consumer-search",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
-      "lastChecked": "2026-12-02T22:01:11.672Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "neeva-consumer-search",
       "reason": "source-unreachable",
       "sourceUrl": "https://searchengineland.com/neeva-shutting-down-427384",
-      "lastChecked": "2026-12-02T22:01:11.672Z"
+      "lastChecked": "2026-12-12T15:06:06.373Z"
     },
     {
       "caseId": "artifact",
@@ -689,7 +689,7 @@
     "kite|https://www.devclass.com/development/2022/11/21/kite-ai-coding-pulled-down-to-earth-because-our-500k-developers-would-not-pay-to-use-it-now-open-source/1631387": {
       "caseId": "kite",
       "sourceUrl": "https://www.devclass.com/development/2022/11/21/kite-ai-coding-pulled-down-to-earth-because-our-500k-developers-would-not-pay-to-use-it-now-open-source/1631387",
-      "lastAttempt": "2026-12-01T16:37:38.409Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -697,7 +697,7 @@
     "coqui|https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve": {
       "caseId": "coqui",
       "sourceUrl": "https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve",
-      "lastAttempt": "2026-12-01T16:37:38.409Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -705,7 +705,7 @@
     "tome-slides|https://tome.app/help/en/articles/10744234-tome-slides-is-sunsetting-on-april-30th-2025": {
       "caseId": "tome-slides",
       "sourceUrl": "https://tome.app/help/en/articles/10744234-tome-slides-is-sunsetting-on-april-30th-2025",
-      "lastAttempt": "2026-12-02T22:01:11.672Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": 404,
       "consecutiveChange": 0
@@ -713,7 +713,7 @@
     "humane-ai-pin|https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ": {
       "caseId": "humane-ai-pin",
       "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
-      "lastAttempt": "2026-12-02T22:01:11.672Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -721,7 +721,7 @@
     "humane-ai-pin|https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown": {
       "caseId": "humane-ai-pin",
       "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
-      "lastAttempt": "2026-12-02T22:01:11.672Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -729,7 +729,7 @@
     "neeva-consumer-search|https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/": {
       "caseId": "neeva-consumer-search",
       "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
-      "lastAttempt": "2026-12-02T22:01:11.672Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -737,7 +737,7 @@
     "neeva-consumer-search|https://searchengineland.com/neeva-shutting-down-427384": {
       "caseId": "neeva-consumer-search",
       "sourceUrl": "https://searchengineland.com/neeva-shutting-down-427384",
-      "lastAttempt": "2026-12-02T22:01:11.672Z",
+      "lastAttempt": "2026-12-12T15:06:06.373Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -1167,27 +1167,32 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 30,
+  "cursor": 35,
   "errors": [
     {
-      "caseId": "glean",
-      "sourceUrl": "https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months",
+      "caseId": "kite",
+      "sourceUrl": "https://www.devclass.com/development/2022/11/21/kite-ai-coding-pulled-down-to-earth-because-our-500k-developers-would-not-pay-to-use-it-now-open-source/1631387",
       "reason": "body-limit"
     },
     {
-      "caseId": "harvey",
-      "sourceUrl": "https://www.harvey.ai/blog/harveys-three-year-anniversary",
+      "caseId": "coqui",
+      "sourceUrl": "https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve",
       "reason": "body-limit"
     },
     {
-      "caseId": "fireflies",
-      "sourceUrl": "https://fireflies.ai/blog/fireflies-1-billion-valuation",
+      "caseId": "humane-ai-pin",
+      "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
+      "reason": "network-error"
+    },
+    {
+      "caseId": "humane-ai-pin",
+      "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
       "reason": "body-limit"
     },
     {
-      "caseId": "cydoc",
-      "sourceUrl": "https://glassboxmedicine.com/2026/02/21/why-i-shut-down-my-bootstrapped-health-ai-startup-after-7-years-a-founders-postmortem/",
-      "reason": "unsafe-source"
+      "caseId": "neeva-consumer-search",
+      "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
+      "reason": "body-limit"
     }
   ]
 }

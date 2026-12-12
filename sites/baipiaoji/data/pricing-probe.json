@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "ima",
-  "tongyi-wanxiang",
-  "immersive-translate",
-  "marscode",
-  "opusclip",
-  "tusiart",
-  "doubao-aixue",
-  "elicit"
+  "google-ai-studio",
+  "liblib",
+  "playground-ai",
+  "yige",
+  "ideogram",
+  "qoder",
+  "scispace",
+  "ai360"
  ],
- "cursor": "elicit",
+ "cursor": "ai360",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -313,21 +313,21 @@
    "name": "Google AI Studio",
    "cat": "api",
    "reach": 2,
-   "probed": "2026-12-04",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ai.google.dev/gemini-api/docs/pricing",
      "status": 200,
-     "bytes": 151618,
-     "tokens": 701
+     "bytes": 159282,
+     "tokens": 746
     }
    ],
    "best": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
-    "tokens": 701,
-    "excerpt": "ugh December 31, 2026. $0.75 starting January 1, 2027. --- * Output price (including thinking tokens) * Not available * $1.875 through December 31, 2026. $3.75 starting January 1, 2027. --- * Context caching price * Not available * $0.0375 through December 31, 2026. $0.075 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027. --- * Used to improve our products * [Yes](/docs/terms) * [No](/docs/terms) {% /table %} {% /tab %} {% tab title=&quot;Flex&quot; %} {% table %} * Feature * Free Tier * Paid Tier, per 1M tokens in USD --- * Input price * Not available * $0.375 thr"
+    "tokens": 746,
+    "excerpt": "/%}. --- * Grounding with Google Web and Image Search{% sup %}**{% /sup %} * Not available * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day). --- * Used to improve our products * [Yes](/docs/terms) * [No](/docs/terms) {% /table %} {% /tab %} {% tab title=&quot;Batch&quot; %} {% table %} * Feature * Free Tier * Paid Tier, per 1M tokens in USD --- * Input price * Not available * $0.75 (text/image/video) --- * Output price * Not available * $3.75 (text and thinking) $15.00 (images) Equivalent to $0.0168 per 1K im"
    }
   },
   "immersive-translate": {
@@ -763,7 +763,7 @@
    "name": "360 AI 搜索",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-12-04",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1723,22 +1723,22 @@
    "slug": "ideogram",
    "name": "Ideogram",
    "cat": "image",
-   "reach": 0,
-   "probed": "2026-12-07",
+   "reach": 1,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ideogram.ai/pricing",
      "status": 200,
-     "bytes": 350922,
-     "tokens": 5
+     "bytes": 384350,
+     "tokens": 13
     }
    ],
    "best": {
     "url": "https://ideogram.ai/pricing",
-    "tokens": 5,
-    "excerpt": "amp; pricing Credits Subscription API Monthly Yearly Up to 33% off Plus Best for everyday creative projects Recommended $20 We value your privacy We use cookies to keep the site working, understand how it’s used, and support our marketing. Optional cookies are on by default. You can change your preferences at any time. Privacy Policy . Essential cookies Keep the site secure and remember your preferences. These are always on. Always on Analytics cookies Help us understand how people use Ideogram and improve the website. Marketing cookies Help us understand interest in Ideogram and support our marketing efforts. Your browser’s privacy signal keeps marketing cookies off. Your browser couldn’t s"
+    "tokens": 13,
+    "excerpt": "Expand Z-Image Credits &amp; Subscription Teams &amp; Enterprise API Monthly Yearly 20% off Up to 20% off Pay as you go $10 in credits Easy start — Seedance 2.5 5-second videos at 480p, without reference video. Estimates are alternatives, not combined allowances. — GPT Image 2.6 Flare, low quality, 1024 × 1024, short text prompt, no input images. Actual token usage varies. Estimates are alternatives, not combined allowances. — Ideogram 4.6 Low quality, 2K, text to image. Estimates are alternatives, not combined allowances. — Nano Banana 2.1 1K, text to image. Estimates are alternatives, not combined allowances. $10 $25 $50 $100 $ $10 to $1,000 Buy credits Buy credits Buy credits No subscript"
    }
   },
   "ima": {
@@ -2326,7 +2326,7 @@
    "name": "Playground AI",
    "cat": "image",
    "reach": 2,
-   "probed": "2026-12-04",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2399,8 +2399,8 @@
    "slug": "qoder",
    "name": "Qoder（阿里）",
    "cat": "coding",
-   "reach": 0,
-   "probed": "2026-11-29",
+   "reach": 1,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2557,15 +2557,15 @@
    "slug": "scispace",
    "name": "SciSpace",
    "cat": "study",
-   "reach": 0,
-   "probed": "2026-12-11",
+   "reach": 1,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://typeset.io/pricing",
      "status": 200,
-     "bytes": 126535,
+     "bytes": 126214,
      "tokens": 0
     },
     {
@@ -2845,8 +2845,8 @@
    "slug": "yige",
    "name": "文心一格（百度）",
    "cat": "image",
-   "reach": 4,
-   "probed": "2026-12-02",
+   "reach": 2,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2939,8 +2939,8 @@
    "slug": "liblib",
    "name": "LiblibAI 哩布哩布",
    "cat": "image",
-   "reach": 0,
-   "probed": "2026-12-08",
+   "reach": 2,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [

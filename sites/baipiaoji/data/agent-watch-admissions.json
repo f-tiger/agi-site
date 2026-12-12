@@ -5751,339 +5751,54 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "orchyn-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T15:04:40.140Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "orisha-data-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T15:04:40.140Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "timeout"
+  },
+  "overlap-ai-overlap": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T15:04:40.140Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "paid2call-paid2call": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T15:04:40.140Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "paladinfi-trust-check-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-12",
+   "last_attempt": "2026-12-12",
+   "attemptedAt": "2026-12-12T15:04:40.140Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "youb-coach",
-   "date": "2026-10-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ytbulktranscript-transcripts",
-   "date": "2026-10-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zooza-mcp-server",
-   "date": "2026-10-21",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "zurc-kleos",
-   "date": "2026-10-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "zwier-mcp",
-   "date": "2026-10-21",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "ar-almanac-almanac",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "ar-consignatarias-cattle-market",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ar-muovi-mcp-server",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ar-sofiaferro-portfolio",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ar-eltablero-argentina-economic-data",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ar-energetica-data",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ar-indicadores-empresas",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ar-mueblito-mueblito",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "art-aiwashere-wall",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-allover-agentee",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-chain",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-pump",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-risk",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-util",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-web",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-maddegen-agent-synapse-world",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-sprite-ai-sprite-ai",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "art-thisisstill-still-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "asia-aifu-agent-market",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "at-aamio-aamio",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "at-blckalpaca-knowledge-base",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "at-designare-knowledge",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "at-gridbert-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "at-memebo-memeboat-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "at-sporthotelideal-booking",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "at-vorausgedacht-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-bricktrack-portfolio",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-aiframework-australian-ai-governance-framework",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "au-appgenie-compliance-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-arthr-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-cameronwilson-camfeed-camfeed",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-casaintelligence-casa-property",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "au-digitaldarts-seo-expert",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-dwelldelta-dwelldelta",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-feasibly-planning",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-insuro-insuro",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-locio-addresses",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-manageyourloans-mortgage-tools",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "au-microburbs-property-data",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-ministryofgems-gemmology",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-motorloop-motorloop",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-nempulse-nempulse",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "au-nexwin-nexwin",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-totalparks-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-travellersgroup-agent",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-trip-planner-camping-australia",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-truo-truo",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-vividads-vivid-ads-commerce",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "au-wattscope-wattscope",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "au-publicdata-mcp",
    "date": "2026-10-22",
@@ -23753,6 +23468,336 @@
    "date": "2026-12-12",
    "source_http": 200,
    "repo_http": null
+  },
+  {
+   "slug": "opentaskrelay-open-task-relay",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "opentransporthub-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "openwakeword-wake-word-training",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oper-stack-operstack",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "operatornest-tools",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "opergo-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "opexvo-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "opointo-opointo",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "opslevel-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "opsmill-infrahub-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "optionsanalysissuite-options-analysis-suite-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "optionsbell-options-flow",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "opuslumiere-booking",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orbismo-orbismo",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orbylon-readiness",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orderpadledger-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "organikpi-organikpi",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orgbix-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orgplanly-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "origineparis-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orioralabs-router",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "orshot-mcp-server",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ortexo-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oryksa-ai-employees",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oshyn-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oti-labs-domain-intelligence",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ottotheagent-otto-travel",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ou-reports-just-signal",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "outagedeck-status",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "outliyr-agent-tools",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "outreach2day-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "outsourceditsupportquotes-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "overskill-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "oviond-oviond",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ovrsea-mcp-customer-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "owlcad-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "owlchart-owlchart",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "owlsinsight-odds",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ownvscharter-site",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "oxvo-insights",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pacelabintervals-workouts",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "packagento-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 403
+  },
+  {
+   "slug": "pactlio-contracts",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "padlet-padlet",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pagegoat-pagegoat",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pageproofer-pageproofer",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "paidhandshake-exchange",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pairoa-pairoa",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pakistancaselaw-caselaw",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "palaner-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "palatemcp-palate",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "pally-pally",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pandadoc-mcp-mcp",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pandagreetings-cards",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pandanpc-mcp-server",
+   "date": "2026-12-12",
+   "source_http": 200,
+   "repo_http": 200
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."
