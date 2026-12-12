@@ -9,11 +9,57 @@ export function searchResults(rows, query, limit = 8) {
     const url = new URL(value, 'https://baipiaoji.com');
     return url.origin + (url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/') + projectHash(url);
   };
+  const tokens = kw.split(/[\s,，、/+]+/).filter(Boolean);
+  const SYN = {
+    pricing: ['upgrade', 'paid', 'price', '价格', '付费', '档位', '会员'],
+    price: ['upgrade', 'pricing', 'paid', '价格', '付费', '档位'],
+    paid: ['upgrade', 'pricing', '付费', '档位', '会员'],
+    cost: ['upgrade', 'pricing', 'calculator', 'quota', '价格', '成本', '单价'],
+    tier: ['upgrade', 'pricing', '档位', '付费'],
+    upgrade: ['pricing', 'paid', '该买哪档', '付费', '档位'],
+    free: ['免费', '0元', '额度', 'quota', 'allowance'],
+    quota: ['limit', 'credits', 'allowance', '额度', '对照'],
+    limits: ['quota', 'limit', 'allowance', '额度', '对照'],
+    limit: ['quota', 'allowance', '额度', '限制'],
+    watermark: ['commercial', 'publish-check', '商用', '水印', '能不能发'],
+    relay: ['coding-access', 'api', '中转', '订阅'],
+    '价格': ['付费', '档位', '会员', '该买哪档', 'upgrade', 'pricing'],
+    '多少钱': ['价格', '付费', '档位', '该买哪档', 'upgrade'],
+    '付费': ['价格', '档位', '会员', '该买哪档', 'upgrade'],
+    '会员': ['付费', '档位', '价格', '该买哪档', 'upgrade', 'members'],
+    '买哪档': ['该买哪档', '付费', '档位', 'upgrade'],
+    '免费': ['0元', '额度', 'free', 'quota'],
+    '额度': ['免费', '对照', 'quota', 'allowance', 'limits'],
+    '去水印': ['水印', '商用', '能不能发', 'watermark'],
+    '商用': ['版权', '能不能发', 'watermark', 'publish-check'],
+    '中转': ['代充', 'api', 'coding-access', '编程'],
+    qwen: ['tongyi', '通义'],
+    wan: ['tongyi-wanxiang', '万相'],
+    veo: ['google-flow', 'video'],
+  };
   const ranked = rows.map((row, order) => {
     const name = row.n.toLowerCase();
-    const slug = new URL(row.u, 'https://baipiaoji.com').pathname.match(/\/tools\/([^/]+?)(?:\.html)?$/)?.[1];
-    let score = name === kw ? 120 : slug === kw ? 110 : name.includes(kw) ? 60 : String(row.q).toLowerCase().includes(kw) ? 10 : 0;
-    if(new URL(row.u,'https://baipiaoji.com').pathname.startsWith('/manju/')&&globalThis.ManjuSearch){score=globalThis.ManjuSearch.score({title:row.n,genre:row.genre||'',tags:row.tags||[],search:row.q},query);}
+    const rowUrl = new URL(row.u, 'https://baipiaoji.com');
+    const pathname = rowUrl.pathname.toLowerCase();
+    const slug = pathname.match(/\/tools\/([^/]+?)(?:\.html)?$/)?.[1];
+    const qLower = String(row.q || '').toLowerCase();
+    let score = name === kw ? 120 : slug === kw ? 110 : name.includes(kw) ? 60 : qLower.includes(kw) ? 10 : 0;
+    if (!score && tokens.length >= 1) {
+      const hay = `${name} ${slug || ''} ${qLower} ${String(row.k || '').toLowerCase()}`;
+      const allHit = tokens.every(tok => {
+        const alts = SYN[tok] ? [tok, ...SYN[tok]] : [tok];
+        return alts.some(a => hay.includes(a));
+      });
+      if (allHit && (tokens.length > 1 || SYN[tokens[0]])) {
+        const titleHits = tokens.filter(tok => {
+          const alts = SYN[tok] ? [tok, ...SYN[tok]] : [tok];
+          return alts.some(a => name.includes(a) || (slug && slug.includes(a)));
+        }).length;
+        const isDecisionHub = /\/upgrade(?:\/|$)|quota-planner|quota-board|limits-board|llm-api-calculator|\/coding-access(?:\/|$)/.test(pathname);
+        score = 8 + Math.min(titleHits * 14, 28) + (isDecisionHub ? 4 : 0);
+      }
+    }
+    if(rowUrl.pathname.startsWith('/manju/')&&globalThis.ManjuSearch){score=globalThis.ManjuSearch.score({title:row.n,genre:row.genre||'',tags:row.tags||[],search:row.q},query);}
     return {row, score, order};
   }).filter(x => x.score).sort((a,b) => b.score-a.score || a.order-b.order);
   const seen = new Set(), hits = [];

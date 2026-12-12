@@ -65,4 +65,13 @@ const videoPage='<main><h1>视频发布准备</h1><p>先确认素材权利</p></
 for(const next of [videoPage.replace('先确认素材权利','先补齐字幕'),videoPage.replace('本机检查','上传检查'),videoPage.replace('/video-fit.js','/manju.js')]){
  assert.notEqual(lmHashOf(videoPage),lmHashOf(next),'Real body/schema/resource-path changes must remain detectable');n++;
 }
+for(const asset of ['analytics-assets/consent.js','analytics-assets/consent.css','auth/fleet-account.mjs','auth/fleet-account.css'])for(const base of ['/','https://baipiaoji.com/'])for(const quote of ['"',"'"]){
+ const tag=asset.endsWith('.css')?`<link rel="stylesheet" href=${quote}${base}${asset}?v=old123${quote}>`:`<script type="module" src=${quote}${base}${asset}?v=old123${quote}></script>`;
+ assert.equal(lmHashOf(page+tag),lmHashOf(page+tag.replace('?v=old123','?v=new456')),asset+' shared fleet cache version is not page content');n++;
+}
+for(const tag of [
+ '<a href="/analytics-assets/consent.js?v=old">A body link</a>',
+ '<script src="https://other.example/analytics-assets/consent.js?v=old"></script>',
+ '<script src="/auth/fleet-account.mjs?v=old&mode=content"></script>',
+]){assert.notEqual(lmHashOf(page+tag),lmHashOf(page+tag.replace('v=old','v=new')),'Non-allowlisted shared-asset context must retain its value: '+tag);n++;}
 console.log(`✅ test-lastmod-hash: ${n} checks — rail counts, footer size, the latest-entry line and dates leave the hash alone; content edits change it${useDist ? ' (real dist page)' : ' (fixture)'}`);

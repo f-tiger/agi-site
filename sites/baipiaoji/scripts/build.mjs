@@ -547,7 +547,20 @@ function badgeOf(tool) {
   return i === -1 ? '' : (tool.tags[i] || '');
 }
 
-const toolRel = (t) => (t && t.dofollow ? 'noopener' : 'noopener nofollow');
+const toolRel = (t) => (t && t.affiliate ? 'sponsored nofollow noopener' : t && t.dofollow ? 'noopener' : 'noopener nofollow');
+const boardToolActions = (t) => `${upgradeOk(t) ? `<a class="up-cell" href="${BASE}/upgrade/${esc(t.slug)}.html">${LOCALE.code === 'zh' ? '该买哪档 →' : 'Paid tiers →'}</a>` : ''}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="quota_board"' : ''} data-place="quota_board">${LOCALE.code === 'zh' ? '官网 ↗' : 'Official site ↗'}</a>`;
+const QUOTA_BOARD_OF = {
+  api: ['/llm-api-calculator.html', '免费 LLM API 额度计算器', 'Free LLM API quota calculator'],
+  video: ['/video-quota-planner.html', '视频生成免费额度与商用对照板', 'Free AI video quota & licence board'],
+  coding: ['/coding-quota-board.html', '编程助手免费额度对照板', 'AI coding assistant free-tier board'],
+  chat: ['/chat-limits-board.html', '对话助手免费额度与墙形态对照板', 'AI chat free-tier walls board'],
+  image: ['/image-quota-board.html', 'AI 出图免费额度与折算对照板', 'Free AI image quota board'],
+  audio: ['/audio-quota-board.html', '音频免费额度与商用权对照板', 'Free AI audio quota & licence board'],
+  design: ['/design-quota-board.html', '设计工具归属与退出对照板', 'Free design tool ownership & exit board'],
+  office: ['/office-quota-board.html', '办公 AI 导出与免费档对照板', 'Free AI office export & quota board'],
+  writing: ['/writing-quota-board.html', '写作翻译单次限长与额度对照板', 'Free AI writing & translation quota board'],
+  search: ['/search-quota-board.html', 'AI 搜索免费额度公开度对照板', 'Free AI search quota transparency board'],
+};
 
 function toolCard(tool, rank) {
   const { char, hue } = markOf(tool);
@@ -1105,11 +1118,11 @@ function toolPage(tool) {
     </header>
     <p class="answer">${esc(answer)}</p>
     <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
-       data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
+       data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="tool_top"' : ''} data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
     ${taskLink ? '' : saveToolEntry(tool)}
-    <p class="coverage">${tool.limits ? `<a href="#free-tier-limits">${LOCALE.code === 'zh' ? '查看完整额度与限制' : 'Read the full allowance and conditions'}</a> · ` : ''}<a href="${BASE}/c/${esc(tool.category)}">${LOCALE.code === 'zh' ? '对比同类工具的额度与限制' : 'Compare limits across this category'} →</a> · <a href="#sources">${LOCALE.code === 'zh' ? '查看来源与内容日期' : 'Check sources and content dates'}</a></p>
+    <p class="coverage">${tool.limits ? `<a href="#free-tier-limits">${LOCALE.code === 'zh' ? '查看完整额度与限制' : 'Read the full allowance and conditions'}</a> · ` : ''}<a href="${BASE}/c/${esc(tool.category)}">${LOCALE.code === 'zh' ? '对比同类工具的额度与限制' : 'Compare limits across this category'} →</a>${QUOTA_BOARD_OF[tool.category] ? ` · <a href="${BASE}${QUOTA_BOARD_OF[tool.category][0]}">${esc(QUOTA_BOARD_OF[tool.category][LOCALE.code === 'zh' ? 1 : 2])} →</a>` : ''} · <a href="#sources">${LOCALE.code === 'zh' ? '查看来源与内容日期' : 'Check sources and content dates'}</a></p>
     <div class="tags">${(tool.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${tool.category==='video'?'\n    '+videoEntry(BASE,LOCALE.code==='zh','tool-'+tool.slug):''}
     <section class="panel evidence-panel" id="sources">
       <h2>${LOCALE.code === 'zh' ? '来源与核实日期' : 'Sources and check dates'}</h2>
@@ -1995,6 +2008,10 @@ function upgradePage(tool) {
     <h2>${zh ? '档位与按用量算账' : 'Tiers and the math'}</h2>
     <p>${strong(p.tiers)}</p>
     ${p.unit_cost ? `<p><b>${zh ? '单位成本：' : 'Unit cost: '}</b>${strong(p.unit_cost)}</p>` : ''}
+    <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
+       data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_page"' : ''}
+       data-place="upgrade_page">${zh ? `去 ${esc(tool.name)} 官网核对实时档位与价格 →` : `Check live pricing & tiers on ${esc(tool.name)} →`}</a>${watchBtnOf(tool.slug)}</p>
+    ${['coding', 'api'].includes(tool.category) ? `<p class="coverage"><a href="${BASE}/coding-access/">${zh ? '对比编程订阅、直连 API 与聚合渠道 →' : 'Compare coding subscriptions, official APIs & aggregators →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算 →' : 'Check against your workload →'}</a></p>` : tool.category === 'video' ? `<p class="coverage"><a href="${BASE}/upgrade/video-cost.html">${zh ? '横向对比 AI 视频每秒有效成本 →' : 'Compare AI video cost per second →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算 →' : 'Check against your workload →'}</a></p>` : `<p class="coverage"><a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算免费档够不够用 →' : 'Check whether free tiers cover your workload →'}</a></p>`}
   </section>
 
   <section class="panel">
@@ -2027,7 +2044,7 @@ function upgradePage(tool) {
     <h2>${zh ? '同类的档位与价格' : 'Peer tiers and pricing'}</h2>
     <div class="also-list">${peers.map((t) => `<a href="${BASE}/upgrade/${esc(t.slug)}.html"><b>${esc(t.name)}</b><span>${esc(plain(t.limits.paid.tiers).slice(0, 90))}</span></a>`).join('')}</div>
   </section>` : ''}
-  <p class="coverage"><a href="${BASE}/tools/${esc(tool.slug)}.html">${zh ? `← ${esc(tool.name)} 的免费额度详情` : `← ${esc(tool.name)} free-tier details`}</a></p>
+  <p class="coverage"><a href="${BASE}/tools/${esc(tool.slug)}.html">${zh ? `← ${esc(tool.name)} 的免费额度详情` : `← ${esc(tool.name)} free-tier details`}</a>${QUOTA_BOARD_OF[tool.category] ? ` · <a href="${BASE}${QUOTA_BOARD_OF[tool.category][0]}">${esc(QUOTA_BOARD_OF[tool.category][zh ? 1 : 2])} →</a>` : ''}</p>
   <p class="money-lede">${zh
     ? '免费账户可保存关注工具，并在个人中心查看公开日志里已记录的额度或规则变更。当前没有邮件提醒。'
     : 'A free account saves followed tools and shows their recorded allowance or rule changes in your account. Email alerts are not available.'}</p>
@@ -2065,12 +2082,15 @@ function upgradeGroupPage(g, list) {
     <p class="coverage">${zh
       ? `每格数字都有官方出处与核实日期（点进单页可见）；任何一家改价，这页随数据自动更新并记入<a href="${BASE}/changes.html">变更日志</a>——别处的横评是快照，这页是活页。`
       : `Every figure carries its official source and check date (see each tool's page); when any vendor moves, this page updates with the data and the move lands in the <a href="${BASE}/changes.html">change log</a> — other roundups are snapshots, this one is live.`}</p>
+    <p class="coverage">${g.key === 'coding-bill'
+      ? `<a href="${BASE}/coding-access/">${zh ? '编程订阅、直连 API 与聚合渠道购买导航 →' : 'Compare coding subscriptions, official APIs & aggregators →'}</a> · <a href="${BASE}/coding-quota-board.html">${zh ? '编程免费额度对照板 →' : 'AI coding free-tier board →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按岗位工作量测算 →' : 'Check against your workload →'}</a>`
+      : `<a href="${BASE}/video-quota-planner.html">${zh ? '视频免费额度与商用对照板 →' : 'Free AI video quota & licence board →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按岗位工作量测算 →' : 'Check against your workload →'}</a>`}</p>
   </div></header>
   <section class="limits-table">
     <div class="lt-scroll"><table>
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '免费墙' : 'Free wall'}</th><th>${zh ? '付费档位' : 'Paid tiers'}</th><th>${zh ? '单位成本' : 'Unit cost'}</th><th>${zh ? '会员含额度?' : 'Usage included?'}</th><th>${zh ? '核实' : 'Checked'}</th></tr></thead>
       <tbody>${list.map((t) => `<tr>
-        <td><a href="${BASE}/upgrade/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a></td>
+        <td><a href="${BASE}/upgrade/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a>${watchBtnOf(t.slug)}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_ledger"' : ''} data-place="upgrade_ledger">${zh ? '官方价格页 ↗' : 'Official pricing ↗'}</a></td>
         <td>${cell(t.limits.quota, 70)}</td>
         <td>${cell(t.limits.paid.tiers)}</td>
         <td>${cell(t.limits.paid.unit_cost, 90)}</td>
@@ -4263,7 +4283,7 @@ if (APIQ) {
   <header class="hero"><div class="hero-inner">
     <h1>${esc(h1)}</h1>
     <p class="answer">${esc(desc)}</p>
-    <p class="coverage"><a href="${BASE}/c/api.html#limits">${zh ? '这批数字的完整出处与核实日期 →' : 'Full sources and check dates for these figures →'}</a></p>
+    <p class="coverage"><a href="${BASE}/c/api.html#limits">${zh ? '这批数字的完整出处与核实日期 →' : 'Full sources and check dates for these figures →'}</a> · <a href="${BASE}/coding-access/">${zh ? '直连 API 与聚合渠道购买对照 →' : 'Compare direct APIs & aggregators →'}</a> · <a href="${BASE}/upgrade/coding-bill.html">${zh ? '编程与 API 月账单对比 →' : 'Coding & API monthly bill ledger →'}</a></p>
   </div></header>
 
   <section class="limits-table">
@@ -4290,7 +4310,7 @@ if (APIQ) {
     <div class="lt-scroll"><table>
       <thead><tr><th>${zh ? '平台' : 'Provider'}</th><th>${zh ? '形态' : 'Kind'}</th><th>${zh ? '官方免费额度' : 'Official free allowance'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr>
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${r.kind === 'unstated' ? 'v-un' : r.kind === 'one_time' ? 'v-dep' : 'v-yes'}">${esc(K[r.kind])}</span></td>
         <td>${esc(fmtCap(r))}</td>
         <td>${esc(zh ? r.caveat_zh : r.caveat_en)}</td>
@@ -4388,13 +4408,28 @@ if (APIQ) {
 })();
 </script>`;
 
+  const apiFaq = zh ? [
+    { q: '哪些 LLM API 提供周期性刷新的免费额度？', a: `本表核实的 ${rows.length} 个平台里，${rows.filter((r) => r.kind === 'recurring').length} 家按日或按月提供周期限额，${rows.filter((r) => r.kind === 'one_time').length} 家发放一次性体验额度，${rows.filter((r) => r.kind === 'unstated').length} 家官方未公布具体数字。每家的官方出处与核实日期见对应工具页。` },
+    { q: '为什么部分一次性美元额度没有换算成可支撑天数？', a: '本站只使用厂商官方页面明确给出的 token 额度或折算规则；凡是官方只写美元赠金、未给单一模型固定 token 折算的，一律不代算，以防虚构估算误导选型。' },
+    { q: '免费 API 超限后该选直连还是聚合渠道？', a: '先确认是否命中官方提示词缓存（直连往往可省一半以上，部分逆向中转不支持缓存），再在站内编程与 API 月账单总账页核对各平台付费档单价与预付费硬限额机制。' },
+  ] : [
+    { q: 'Which LLM APIs offer recurring free tiers rather than one-time credits?', a: `Across ${rows.length} verified providers on this board, ${rows.filter((r) => r.kind === 'recurring').length} publish recurring daily or monthly rate caps, ${rows.filter((r) => r.kind === 'one_time').length} grant one-time trial credits, and ${rows.filter((r) => r.kind === 'unstated').length} publish no figure on their official pages.` },
+    { q: 'Why are some dollar trial credits not converted into days of usage?', a: 'This calculator uses official token figures and vendor-published conversions only. Where a provider states a dollar credit without a single token conversion rate, we leave the conversion blank rather than invent an estimate.' },
+    { q: 'What should I check before upgrading from a free API tier to paid usage?', a: 'Verify whether your workload benefits from official prompt caching, set a hard prepaid spend cap before adding a card, and compare direct APIs against aggregators on the coding & API monthly bill ledger.' },
+  ];
+
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'llm-api-calculator.html'), layout({
     title: zh ? `免费 LLM API 额度计算器：${rows.length} 家官方免费档，够不够一算便知 - ${NAME}` : `Free LLM API calculator: check your usage against ${rows.length} verified free tiers - ${NAME}`,
     description: desc,
     path: '/llm-api-calculator.html',
     wide: true,
     body,
-    schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.api || 'API', url: `${BASE}/c/api.html` }, { name: h1, url: `${BASE}/llm-api-calculator.html` }])],
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
+        itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
+      faqLd(apiFaq),
+      crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.api || 'API', url: `${BASE}/c/api.html` }, { name: h1, url: `${BASE}/llm-api-calculator.html` }]),
+    ],
   }));
   allPages.push({ u: `${BASE}/llm-api-calculator.html`, pr: '0.9' });
 }
@@ -4806,7 +4841,7 @@ if (DSNQ) {
     <div class="lt-scroll"><table>
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '归属判定' : 'Ownership verdict'}</th><th>${zh ? '免费档形态' : 'Free-tier shape'}</th><th>${zh ? '官方给的量' : 'Official allowance'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr>
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${C[r.commercial].cls}">${esc(C[r.commercial][zh ? 'zh' : 'en'])}</span></td>
         <td><span class="pc-scope">${esc(K[r.kind][zh ? 'zh' : 'en'])}</span></td>
         <td>${esc(grant(r))}</td>
@@ -5094,7 +5129,7 @@ if (SRCQ) {
     <div class="lt-scroll"><table id="seTable">
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '官方说没说' : 'Published or not'}</th><th>${zh ? '说了什么' : 'What is published'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr data-un="${r.gate === 'undisclosed' ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${G[r.gate].cls}">${esc(G[r.gate][zh ? 'zh' : 'en'])}</span></td>
         <td>${esc(grant(r))}</td>
         <td>${strong(zh ? r.caveat_zh : r.caveat_en)}</td>
@@ -5435,7 +5470,7 @@ if (WRIQ) {
     <div class="lt-scroll"><table id="wrTable">
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '墙的形态' : 'Shape of the wall'}</th><th>${zh ? '官方给的量' : 'Official allowance'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr data-per="${r.gate === 'per_input' ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${G[r.gate].cls}">${esc(G[r.gate][zh ? 'zh' : 'en'])}</span></td>
         <td>${esc(grant(r))}</td>
         <td>${strong(zh ? r.caveat_zh : r.caveat_en)}</td>
@@ -5549,7 +5584,7 @@ if (OFFQ) {
       <tbody>${rows.map((r) => {
         const hard = ['export', 'one_time', 'edit_lock', 'watermark'].includes(r.gate);
         return `<tr data-hard="${hard ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${G[r.gate].cls}">${esc(G[r.gate][zh ? 'zh' : 'en'])}</span></td>
         <td><span class="pc-scope">${esc(K[r.kind][zh ? 'zh' : 'en'])}</span></td>
         <td>${esc(grant(r))}</td>
@@ -5816,7 +5851,7 @@ if (VIDQ) {
   <header class="hero"><div class="hero-inner">
     <h1>${esc(h1)}</h1>
     <p class="answer">${esc(answer)}</p>
-    <p class="coverage"><a href="${BASE}/publish-check.html">${zh ? '只关心「能不能发」？授权判定专页在这 →' : 'Only care whether you may publish? The licence page is here →'}</a></p>
+    <p class="coverage"><a href="${BASE}/publish-check.html">${zh ? '只关心「能不能发」？授权判定专页在这 →' : 'Only care whether you may publish? The licence page is here →'}</a> · <a href="${BASE}/upgrade/video-cost.html">${zh ? '免费额度不够用？AI 视频每秒有效成本与付费档对比 →' : 'Outgrowing free tiers? Compare AI video paid tiers & cost per second →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际任务量测算（支持云端工作区保存）→' : 'Check against your workload (cloud workspace save) →'}</a></p>
   </div></header>
 
   <section class="limits-table">
@@ -5832,7 +5867,7 @@ if (VIDQ) {
       <tbody>${rows.map((r) => {
         const lv = lvOf(r.slug);
         return `<tr data-kind="${esc(r.kind)}" data-lv="${esc(lv.v)}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${r.kind === 'unstated' ? 'v-un' : r.kind === 'one_time' ? 'v-dep' : 'v-yes'}">${esc(K[r.kind])}</span></td>
         <td>${esc(fmtCap(r))}</td>
         <td>${esc(fmtConv(r))}</td>
@@ -5878,13 +5913,27 @@ if (VIDQ) {
   });
 })();
 </script>`;
+  const videoFaq = zh ? [
+    { q: '哪些 AI 视频生成工具按日刷新免费额度？', a: `本表核实的 ${rows.length} 家工具里，${rows.filter((r) => r.per_day || r.per_day_range).length} 家提供每日刷新额度，${rows.filter((r) => r.per_month || r.per_month_contradiction || r.kind === 'monthly').length} 家按月发放，${rows.filter((r) => r.kind === 'one_time').length} 家为一次性体验额度，${rows.filter((r) => r.kind === 'unstated').length} 家官方未公布具体数字。` },
+    { q: '免费档生成的 AI 视频可以去水印或直接商用吗？', a: `多数视频平台的免费产出带角标或全屏水印，且商用条款差异显著：本表 ${rows.filter((r) => ['yes', 'conditional'].includes(lvOf(r.slug).v)).length} 家在官方条款中允许或有条件允许商用，其余禁止商用或未核实。发片前请核对商用判定列与官方当期条款。` },
+    { q: '视频免费积分不够用时，怎么算哪家付费档更划算？', a: '不能只看会员月费标价，必须确认会员费是否包含生成积分、月底是否清零，以及抽卡重试倍率对有效每秒成本的影响。可点每行「该买哪档」或视频成本总账页逐家核对。' },
+  ] : [
+    { q: 'Which AI video generators refresh free credits daily?', a: `Across ${rows.length} verified AI video tools on this board, ${rows.filter((r) => r.per_day || r.per_day_range).length} refresh allowances daily, ${rows.filter((r) => r.kind === 'monthly').length} grant monthly pools, ${rows.filter((r) => r.kind === 'one_time').length} offer one-time trial grants, and ${rows.filter((r) => r.kind === 'unstated').length} publish no official figure.` },
+    { q: 'Can free-tier AI video output be published commercially without watermarks?', a: `Most free tiers apply corner or full-frame watermarks and restrict commercial rights: ${rows.filter((r) => ['yes', 'conditional'].includes(lvOf(r.slug).v)).length} tools on this board allow or conditionally allow commercial use under their verified terms. Check the commercial-use column and official terms before publishing.` },
+    { q: 'How should I compare paid AI video plans once the free tier runs out?', a: 'Check whether the subscription fee actually includes generation credits, whether unused credits expire monthly, and how retry rates affect effective cost per second — see each row\'s "Paid tiers" link or the AI video cost ledger.' },
+  ];
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'video-quota-planner.html'), layout({
     title: zh ? `视频生成免费额度对照板：13 家官方数字、折算与商用判定一页看全 - ${NAME}` : `Free AI video quota board: 13 vendors' official figures, conversions and licence verdicts on one page - ${NAME}`,
     description: desc,
     path: '/video-quota-planner.html',
     wide: true,
     body,
-    schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.video || 'video', url: `${BASE}/c/video.html` }, { name: h1, url: `${BASE}/video-quota-planner.html` }])],
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
+        itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
+      faqLd(videoFaq),
+      crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.video || 'video', url: `${BASE}/c/video.html` }, { name: h1, url: `${BASE}/video-quota-planner.html` }]),
+    ],
   }));
   allPages.push({ u: `${BASE}/video-quota-planner.html`, pr: '0.9' });
 }
@@ -5948,6 +5997,7 @@ if (CODQ) {
     <h1>${esc(h1)}</h1>
     <p class="answer">${esc(answer)}</p>
     <p class="coverage"><a href="${BASE}/llm-api-calculator.html">${zh ? '自带模型的那几家，成本取决于你接哪个 API——免费 API 额度计算器在这 →' : 'For the bring-your-own-model ones, cost depends on the API behind them — the free API calculator is here →'}</a></p>
+    <p class="coverage"><a href="${BASE}/coding-access/">${zh ? '该订哪家？编程订阅与 API 购买渠道导航 →' : 'Ready to buy? Compare coding subscriptions & API access →'}</a> · <a href="${BASE}/upgrade/coding-bill.html">${zh ? '编程 AI 月账单对比 →' : 'Coding AI monthly bill compared →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按岗位工作量测算 →' : 'Check against your workload →'}</a></p>
   </div></header>
 
   <section class="limits-table">
@@ -5961,7 +6011,7 @@ if (CODQ) {
     <div class="lt-scroll"><table id="cqTable">
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '形态' : 'Kind'}</th><th>${zh ? '扣的是什么' : 'What it meters'}</th><th>${zh ? '官方免费额度' : 'Official allowance'}</th><th>${zh ? '不计费的部分' : 'Never metered'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr data-kind="${esc(r.kind)}" data-num="${r.kind === 'unstated' || r.kind === 'byo_model' || r.kind === 'merged' ? '0' : '1'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${r.kind === 'unstated' || r.kind === 'merged' ? 'v-un' : r.kind === 'byo_model' ? 'v-yes' : r.kind === 'trial' ? 'v-dep' : 'v-yes'}">${esc(K[r.kind])}</span></td>
         <td>${esc(r.meter ? METER[r.meter] : (zh ? '不扣' : 'Nothing'))}</td>
         <td>${esc(fmtCap(r))}</td>
@@ -6006,13 +6056,27 @@ if (CODQ) {
   });
 })();
 </script>`;
+  const codingFaq = zh ? [
+    { q: '哪些 AI 编程助手完全免费且不限次数？', a: `本表核实的 ${rows.length} 款工具里，${rows.filter((r) => r.kind === 'byo_model').length} 款开源客户端本身无额度概念，所有算力开销在所接入的 API 侧（搭配站内已核实的免费 LLM API 可实现零费用）；另有 ${rows.filter((r) => r.kind === 'unstated').length} 款官方明示存在限流却未公布数字。` },
+    { q: '为什么编程助手按 Credits 计费后很难预估月开销？', a: '多家厂商把固定对话次数改为动态 Credits 或模型请求池，单次 Agent 操作可能触发多次底层模型调用，因此必须区分补全次数、对话轮次与模型请求数。' },
+    { q: '免费档不够用时，该买编程月度订阅还是按量直连 API？', a: '先对比原厂订阅（通常含高速补全与包月请求池）与官方直连 API（支持提示词缓存可省过半成本），切勿轻信不支持缓存且有封号风险的非官方代充；详见编程订阅与 API 购买渠道导航页。' },
+  ] : [
+    { q: 'Which AI coding assistants have no built-in usage quota?', a: `Of the ${rows.length} verified coding assistants on this board, ${rows.filter((r) => r.kind === 'byo_model').length} are open-source bring-your-own-model clients with no tool-side quota (cost sits entirely on the model API), while ${rows.filter((r) => r.kind === 'unstated').length} enforce limits without publishing an official figure.` },
+    { q: 'Why do credit-metered coding plans run out faster than expected?', a: 'Several vendors replaced fixed prompt counts with dynamic credits or underlying model-request pools; a single agent turn can trigger multiple model requests, so completions, turns, and model requests cannot be compared 1:1.' },
+    { q: 'Should I pay for a coding assistant subscription or use a direct API key?', a: 'Compare fixed subscriptions (bundling fast autocomplete and monthly request pools) against official direct APIs (where prompt caching cuts effective token spend significantly) on the coding subscriptions & API access guide before paying.' },
+  ];
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'coding-quota-board.html'), layout({
     title: zh ? `编程助手免费额度对照板：${rows.length} 家扣补全、扣请求还是不扣，一页看全 - ${NAME}` : `AI coding assistant free tiers: what ${rows.length} tools meter and where the wall is - ${NAME}`,
     description: answer,
     path: '/coding-quota-board.html',
     wide: true,
     body,
-    schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.coding || 'coding', url: `${BASE}/c/coding.html` }, { name: h1, url: `${BASE}/coding-quota-board.html` }])],
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
+        itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
+      faqLd(codingFaq),
+      crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.coding || 'coding', url: `${BASE}/c/coding.html` }, { name: h1, url: `${BASE}/coding-quota-board.html` }]),
+    ],
   }));
   allPages.push({ u: `${BASE}/coding-quota-board.html`, pr: '0.9' });
 }
@@ -6067,7 +6131,7 @@ if (CHATQ) {
     <div class="lt-scroll"><table id="chTable">
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '撞的是哪种墙' : 'Kind of wall'}</th><th>${zh ? '官方给数字了吗' : 'Publishes a figure?'}</th><th>${zh ? '什么时候恢复' : 'When it resets'}</th><th>${zh ? '一句话结论' : 'The short version'}</th><th>${zh ? '注意' : 'Caveat'}</th><th>${zh ? '核实于' : 'Checked'}</th></tr></thead>
       <tbody>${rows.map((r) => `<tr data-wall="${esc(r.wall_type)}" data-pub="${r.publishes_count ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${WALL[r.wall_type].cls}">${esc(WALL[r.wall_type][zh ? 'zh' : 'en'])}</span></td>
         <td><span class="verdict ${r.publishes_count ? 'v-yes' : 'v-un'}">${esc(r.publishes_count ? (zh ? '给了' : 'Yes') : (zh ? '没给' : 'No'))}</span>${r.boosts_per_day ? ` <i class="pc-scope">${zh ? `每天 ${r.boosts_per_day} 个` : `${r.boosts_per_day}/day`}</i>` : ''}</td>
         <td>${esc(RESET[r.reset] ? RESET[r.reset][zh ? 'zh' : 'en'] : r.reset)}</td>
@@ -6179,7 +6243,7 @@ if (IMGQ) {
   <header class="hero"><div class="hero-inner">
     <h1>${esc(h1)}</h1>
     <p class="answer">${esc(answer)}</p>
-    <p class="coverage"><a href="${BASE}/publish-check.html">${zh ? '出的图能不能商用？授权判定专页 →' : 'May you publish what you generate? The licence page →'}</a></p>
+    <p class="coverage"><a href="${BASE}/publish-check.html">${zh ? '出的图能不能商用？授权判定专页 →' : 'May you publish what you generate? The licence page →'}</a> · <a href="${BASE}/upgrade/">${zh ? '免费额度不够用？付费档位与单价对照 →' : 'Outgrowing free tiers? Compare paid plans & unit costs →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际任务量测算 →' : 'Check against your workload →'}</a></p>
   </div></header>
 
   <section class="limits-table">
@@ -6195,7 +6259,7 @@ if (IMGQ) {
         const p = perDay(r);
         const unl = r.kind === 'unlimited_local' || r.kind === 'unlimited_slow';
         return `<tr data-kind="${esc(r.kind)}" data-countable="${p.official ? '1' : '0'}" data-unlimited="${unl ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${K[r.kind].cls}">${esc(K[r.kind][zh ? 'zh' : 'en'])}</span></td>
         <td>${esc(grant(r))}</td>
         <td><span class="verdict ${p.official ? 'v-yes' : 'v-un'}">${esc(p.txt)}</span></td>
@@ -6241,13 +6305,27 @@ if (IMGQ) {
   });
 })();
 </script>`;
+  const imageFaq = zh ? [
+    { q: '哪些 AI 出图工具能直接按官方规则算出每天可生成张数？', a: `本表核实的 ${rows.length} 款出图工具里，${nOfficial} 款在官方页面明确给出了张数或每张积分折算；其余 ${rows.length - nOfficial} 款只给积分未给统一折算，本站如实留空不代算。` },
+    { q: '有没有不限生成张数的免费 AI 出图工具？', a: '有两类不限张数路径：一类是快速额度耗尽后降为标准速度仍可免费继续生成（如 Bing 图像创建器），另一类是在本机显卡本地运行的开源工具（如 Upscayl），但需注意硬件门槛与导出分辨率限制。' },
+    { q: '免费生成的 AI 图片可以直接用于商业发布吗？', a: '出图额度不代表商用授权：部分平台限制免费档仅个人非商用，或限制每日可无水印导出的下载张数。发布前请在授权判定专页或各工具详情页核对官方当期条款。' },
+  ] : [
+    { q: 'How many AI image generators publish an official daily image count or conversion?', a: `Across ${rows.length} verified AI image tools on this board, ${nOfficial} publish an explicit image count or credits-per-image conversion on their official pages; for the other ${rows.length - nOfficial}, no single conversion is stated so we leave the count blank.` },
+    { q: 'Are there truly unlimited free AI image tools?', a: 'Two verified shapes exist: cloud tools that continue generating at standard speed or lower resolution once fast boosts run out (such as Bing Image Creator), and open-source tools running locally on your own GPU (such as Upscayl).' },
+    { q: 'Can free-tier AI images be used commercially?', a: 'Allowance size does not imply commercial rights: some vendors restrict free tiers to non-commercial personal use or cap daily high-res downloads rather than generations. Check the publish-check licence page and official vendor terms before commercial use.' },
+  ];
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'image-quota-board.html'), layout({
     title: zh ? `AI 出图免费额度对照板：17 家每天能出几张，官方折算逐条核实 - ${NAME}` : `Free AI image quotas: how many images a day across 17 tools, conversions verified - ${NAME}`,
     description: answer,
     path: '/image-quota-board.html',
     wide: true,
     body,
-    schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.image || 'image', url: `${BASE}/c/image.html` }, { name: h1, url: `${BASE}/image-quota-board.html` }])],
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
+        itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
+      faqLd(imageFaq),
+      crumbLd([{ name: NAME, url: `${BASE}/` }, { name: CATS.image || 'image', url: `${BASE}/c/image.html` }, { name: h1, url: `${BASE}/image-quota-board.html` }]),
+    ],
   }));
   allPages.push({ u: `${BASE}/image-quota-board.html`, pr: '0.9' });
 }
@@ -6314,7 +6392,7 @@ if (AUDQ) {
         const m = makes(r);
         const blocked = r.commercial === 'no' || r.commercial === 'personal_only';
         return `<tr data-blocked="${blocked ? '1' : '0'}">
-        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(r.slug)}.html"><b>${esc(r.t.name)}</b></a>${watchBtnOf(r.slug)}${boardToolActions(r.t)}</td>
         <td><span class="verdict ${C[r.commercial].cls}">${esc(C[r.commercial][zh ? 'zh' : 'en'])}</span></td>
         <td><span class="pc-scope">${esc(K[r.kind][zh ? 'zh' : 'en'])}</span> ${esc(grant(r))}</td>
         <td><span class="verdict ${m.official ? 'v-yes' : 'v-un'}">${esc(m.txt)}</span></td>
@@ -7750,6 +7828,36 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       ? '这一条是本站的生存方式：读者信这里的数字，是因为没有任何一个数字能被买走。广告位卖的是版面，不是判断。'
       : 'This is how the site survives: readers trust these figures because none of them can be bought. A slot sells space, never a verdict.'}</p>
   </section>
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '投放与 48h 极速核验包' : 'Book a slot & 48h Express SLA'}<span>1</span></h2>
+    <div id="adFastTrackNotice" hidden style="padding:12px 14px;border-radius:10px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);margin:0 0 12px;font-size:13.2px;line-height:1.6">
+      <b>${zh ? '⚡ 已选择 $9.90（或 9.90 USDT）48 小时极速核验 SLA + 14 天类目置顶新品包：' : '⚡ $9.90 (or 9.90 USDT) 48-Hour Express Verification SLA + 14-Day Category Top Card:'}</b><br>
+      ${zh
+        ? '• 48 小时内完成人工核验并出具结果（若核实免费额度虚假或不达标，拒绝收录并 100% 原路全额退款）；<br>• 核验通过即享目录永久 dofollow 权重外链 + 14 天所选类目及工具页置顶新品展示卡。'
+        : '• Manual verification verdict within 48 hours (100% full refund to original payment method if free tier fails editorial criteria);<br>• Permanent dofollow editorial backlink upon passing + 14-day labeled top showcase card across your chosen category and tool pages.'}
+    </div>
+    <p class="sub-note" id="adPrice">${zh ? '正在读取价格与开售状态…' : 'Loading price and availability…'}</p>
+    <p class="sub-note">${zh
+      ? '1 个类目赞助位同时展示在该板块主页及该板块下全部工具详情页（下方附过去 28 天公开历史页面浏览记录，不构成未来曝光或点击承诺）。'
+      : 'One section slot appears on both that section page and every tool page inside it (dated historical page-view logs appear below; not a guarantee of future impressions or clicks).'}</p>
+    <form class="submit-form" id="adForm">
+      <label><span>${zh ? '工具名' : 'Tool name'}</span>
+        <input type="text" name="name" required maxlength="60" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
+      <label><span>${zh ? '官网（https）' : 'Official URL (https)'}</span>
+        <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
+      <label><span>${zh ? '一句话说明（最多 140 字，不能放链接）' : 'One line (140 chars max, no links)'}</span>
+        <input type="text" name="pitch" required maxlength="140"></label>
+      <label><span>${zh ? '投放板块' : 'Section'}</span>
+        <select name="cat" required>${CATS_UI.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}${REACH && reachOfCat(k) ? (zh ? ` · 近${REACH.window_days}天 ${reachOfCat(k)} 次带来源浏览` : ` · ${reachOfCat(k)} referred views/${REACH.window_days}d`) : ''}</option>`).join('')}</select></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <label><input type="checkbox" name="accept_queue" required> ${zh ? '我接受每分类 3 个赞助位，满位自动排期；不保证流量或销量。一次性付款，不自动续费。' : 'I accept 3 sponsored slots per category and automatic scheduling when full. No traffic or sales guarantee. One-time payment; no automatic renewal.'}</label>
+      <button type="submit" disabled>${zh ? '去付款' : 'Continue to payment'}</button>
+      <p class="sub-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="sub-note">${zh
+      ? '审核与商业边界说明：免费投稿无需付费；本订单购买的是 48 小时人工核验队列 SLA 与明确标注「广告」的 14 天分类展示空间，不出售收录结论、目录排序或额度数字（若极速核验发现免费额度不达标，拒绝收录并 100% 全额退款；不承诺曝光、点击或销量）。保存公开投放资料、订单编号与投放状态；链上交易公开可查，链上退款请联系站方核对原路退回。'
+      : 'Editorial & ad boundary disclosure: free queue verification requires no payment. This checkout buys a 48-hour review SLA and 14-day labeled ad space — never inclusion verdicts, ranking, or published figures (submissions failing free-tier verification are declined with a 100% full refund; impressions, clicks, and sales are not guaranteed). We store public ad details, order references, and delivery state; chain refunds require contacting the site for verification.'}</p>
+  </section>
   <section class="limits-table" id="adDecision">
     <h2 class="group-title">${zh ? '这次投放适合你吗？' : 'Is this placement right for you?'}</h2>
     <p>${zh ? '适合希望在相关工具类目中展示产品、并接受小规模试投的厂商。若你需要保证获客量、购买目录收录或完整的成效归因，本服务不适合。先看下面有日期的历史触达；浏览次数不等于独立用户，也不是未来广告曝光或点击承诺。' : 'For vendors who want a placement in a relevant tool category and can accept a small test. This is not a fit if you need guaranteed acquisition, paid directory inclusion or complete outcome attribution. Read the dated historical reach below: page views are not unique people or a promise of future ad impressions or clicks.'}</p>
@@ -7788,33 +7896,6 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     <tbody>${rows.map((r) => `<tr><td><a href="${BASE}/tools/${esc(r.slug)}.html">${esc(r.name)}</a></td><td>${esc((site.categories && site.categories[r.cat]) ? (LOCALE.code === 'zh' ? site.categories[r.cat] : ((i18n.en?.categories || {})[r.cat] || r.cat)) : r.cat)}</td><td>${r.n}</td></tr>`).join('')}</tbody></table>
   </section>`;
   })()}
-  <section class="limits-table">
-    <h2 class="group-title">${zh ? '投放与 48h 极速核验包' : 'Book a slot & 48h Express SLA'}<span>1</span></h2>
-    <div id="adFastTrackNotice" hidden style="padding:12px 14px;border-radius:10px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);margin:0 0 12px;font-size:13.2px;line-height:1.6">
-      <b>${zh ? '⚡ 已选择 $9.90（或 9.90 USDT）48 小时极速核验 SLA + 14 天类目置顶新品包：' : '⚡ $9.90 (or 9.90 USDT) 48-Hour Express Verification SLA + 14-Day Category Top Card:'}</b><br>
-      ${zh
-        ? '• 48 小时内完成人工核验并出具结果（若核实免费额度虚假或不达标，拒绝收录并 100% 原路全额退款）；<br>• 核验通过即享目录永久 dofollow 权重外链 + 14 天所选类目及工具页置顶新品展示卡。'
-        : '• Manual verification verdict within 48 hours (100% full refund to original payment method if free tier fails editorial criteria);<br>• Permanent dofollow editorial backlink upon passing + 14-day labeled top showcase card across your chosen category and tool pages.'}
-    </div>
-    <p class="sub-note" id="adPrice">${zh ? '正在读取价格与开售状态…' : 'Loading price and availability…'}</p>
-    <form class="submit-form" id="adForm">
-      <label><span>${zh ? '工具名' : 'Tool name'}</span>
-        <input type="text" name="name" required maxlength="60" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
-      <label><span>${zh ? '官网（https）' : 'Official URL (https)'}</span>
-        <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
-      <label><span>${zh ? '一句话说明（最多 140 字，不能放链接）' : 'One line (140 chars max, no links)'}</span>
-        <input type="text" name="pitch" required maxlength="140"></label>
-      <label><span>${zh ? '投放板块' : 'Section'}</span>
-        <select name="cat" required>${CATS_UI.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <label><input type="checkbox" name="accept_queue" required> ${zh ? '我接受每分类 3 个赞助位，满位自动排期；不保证流量或销量。一次性付款，不自动续费。' : 'I accept 3 sponsored slots per category and automatic scheduling when full. No traffic or sales guarantee. One-time payment; no automatic renewal.'}</label>
-      <button type="submit" disabled>${zh ? '去付款' : 'Continue to payment'}</button>
-      <p class="sub-msg" role="status" aria-live="polite"></p>
-    </form>
-    <p class="sub-note">${zh
-      ? '审核与商业边界说明：免费投稿无需付费；本订单购买的是 48 小时人工核验队列 SLA 与明确标注「广告」的 14 天分类展示空间，不出售收录结论、目录排序或额度数字（若极速核验发现免费额度不达标，拒绝收录并 100% 全额退款；不承诺曝光、点击或销量）。保存公开投放资料、订单编号与投放状态；链上交易公开可查，链上退款请联系站方核对原路退回。'
-      : 'Editorial & ad boundary disclosure: free queue verification requires no payment. This checkout buys a 48-hour review SLA and 14-day labeled ad space — never inclusion verdicts, ranking, or published figures (submissions failing free-tier verification are declined with a 100% full refund; impressions, clicks, and sales are not guaranteed). We store public ad details, order references, and delivery state; chain refunds require contacting the site for verification.'}</p>
-  </section>
 </main>
 <script src="/ad-checkout.js?v=20261209-1" defer></script>
 <script src="/commercial-trigger.js?v=20261209-1" defer></script>`;

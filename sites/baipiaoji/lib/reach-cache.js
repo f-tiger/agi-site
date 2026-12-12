@@ -11,7 +11,7 @@
 //   · 同一 isolate 里同时到的未命中只算一次；
 //   · 只缓存 ok:true 且不带 partial:true 的 200；失败、部分失败、缓存本身出错都照原样现算或返回，不缓存错误；
 //   · 命中时返回剩余的新鲜时间，不把一小时重新算起。
-export const REACH_CACHE_VERSION = 'v17';  // v17: separate direct workbench signup and use cohorts
+export const REACH_CACHE_VERSION = 'v18';  // v18: expand ai_referrals with Meta AI, Doubao, Yuanbao, Kimi, DeepSeek
 export const REACH_TTL = 3600;
 
 export function createReachCache({
