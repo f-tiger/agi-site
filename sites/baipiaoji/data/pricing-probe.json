@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "zhipu-glm",
-  "kimi",
-  "tongyi",
-  "exa",
-  "haiper",
-  "caiyun",
-  "consensus",
-  "quark-ai"
+  "ima",
+  "tongyi-wanxiang",
+  "immersive-translate",
+  "marscode",
+  "opusclip",
+  "tusiart",
+  "doubao-aixue",
+  "elicit"
  ],
- "cursor": "quark-ai",
+ "cursor": "elicit",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -334,8 +334,8 @@
    "slug": "immersive-translate",
    "name": "沉浸式翻译",
    "cat": "writing",
-   "reach": 4,
-   "probed": "2026-12-02",
+   "reach": 3,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -479,8 +479,8 @@
    "slug": "tongyi-wanxiang",
    "name": "通义万相",
    "cat": "image",
-   "reach": 6,
-   "probed": "2026-12-01",
+   "reach": 4,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1278,26 +1278,26 @@
    "name": "豆包爱学",
    "cat": "study",
    "reach": 2,
-   "probed": "2026-12-04",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.doubao.com/pricing",
      "status": 200,
-     "bytes": 201955,
+     "bytes": 201845,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/price",
      "status": 200,
-     "bytes": 201955,
+     "bytes": 201845,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/plans",
      "status": 200,
-     "bytes": 201955,
+     "bytes": 201845,
      "tokens": 0
     }
    ],
@@ -1368,14 +1368,14 @@
    "name": "Elicit",
    "cat": "study",
    "reach": 2,
-   "probed": "2026-12-04",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://elicit.com/pricing",
      "status": 200,
-     "bytes": 526618,
+     "bytes": 545725,
      "tokens": 27
     }
    ],
@@ -1746,7 +1746,7 @@
    "name": "腾讯 ima",
    "cat": "office",
    "reach": 4,
-   "probed": "2026-12-01",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1928,7 +1928,7 @@
    "name": "MarsCode（字节）",
    "cat": "coding",
    "reach": 3,
-   "probed": "2026-12-02",
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1941,7 +1941,7 @@
     {
      "url": "https://www.marscode.cn/price",
      "status": 200,
-     "bytes": 97940,
+     "bytes": 98485,
      "tokens": 0
     },
     {
@@ -2199,22 +2199,22 @@
    "slug": "opusclip",
    "name": "OpusClip",
    "cat": "video",
-   "reach": 0,
-   "probed": "2026-11-28",
+   "reach": 3,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://help.opus.pro/docs/article/plans-and-credits",
      "status": 200,
-     "bytes": 216045,
+     "bytes": 221668,
      "tokens": 8
     }
    ],
    "best": {
     "url": "https://help.opus.pro/docs/article/plans-and-credits",
     "tokens": 8,
-    "excerpt": "is free forever! You can take advantage of the following benefits without needing to pay such as: 60 processing minutes per month AI Captions with emojis and keyword highlighter Importing video sources from YouTube and local files 1 Brand Template Starter Our Starter Plan is our mid level plan just above the Free Forever Plan but below the Pro Plan. With the Starter Plan you can enjoy benefits such as: 150 processing minutes per month Faster processing time compared to Free and Trial users Additional importing video sources from Google Drive, Vimeo, Zoom, Rumble, StreamYard Editing capability Social media posting to YouTube, TikTok, and Instagram And much more! Pro Our Pro Plan is our top ti"
+    "excerpt": "c plan but is free forever! You can take advantage of the following benefits without needing to pay such as: 60 credits per month AI Captions with emojis and keyword highlighter Importing video sources from YouTube and local files 1 Brand Template Your Free credits reset at the start of each monthly cycle. Unused credits do not roll over to the next month. Starter Our Starter Plan is our mid level plan just above the Free Forever Plan but below the Pro Plan. With the Starter Plan you can enjoy benefits such as: 150 processing minutes per month Faster processing time compared to Free and Trial users Additional importing video sources from Google Drive, Vimeo, Zoom, Rumble, StreamYard Editing "
    }
   },
   "perplexity": {
@@ -2635,8 +2635,8 @@
    "slug": "tusiart",
    "name": "吐司 AI",
    "cat": "image",
-   "reach": 0,
-   "probed": "2026-11-29",
+   "reach": 3,
+   "probed": "2026-12-12",
    "env": "runner",
    "state": "blocked",
    "tried": [

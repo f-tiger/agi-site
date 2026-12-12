@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 6,
+  "queryIndex": 12,
   "page": 1,
   "pending": [
-   {
-    "repo": "Azure/agent-landing-zone",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "dappros/ethora",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "Deodat-Lawson/LaunchStack",
     "topic": "agents",
@@ -140,11 +130,6 @@
     "foundAt": "2026-10-06T06:50:25.349Z"
    },
    {
-    "repo": "ARahim3/mlx-dspark",
-    "topic": "coding",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
     "repo": "kossakovsky/selfhost-ai",
     "topic": "agents",
     "foundAt": "2026-10-09T06:38:33.001Z"
@@ -192,11 +177,6 @@
    {
     "repo": "1186258278/OpenClawChineseTranslation",
     "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
-    "repo": "duckbugio/flock",
-    "topic": "coding",
     "foundAt": "2026-10-09T06:38:33.001Z"
    },
    {
@@ -685,16 +665,6 @@
     "foundAt": "2026-10-25T05:12:22.736Z"
    },
    {
-    "repo": "WaveSpeedAI/waverless",
-    "topic": "local",
-    "foundAt": "2026-10-25T05:12:22.736Z"
-   },
-   {
-    "repo": "zhongkaifu/TensorSharp",
-    "topic": "local",
-    "foundAt": "2026-10-25T05:12:22.736Z"
-   },
-   {
     "repo": "agentic-in/inferoa",
     "topic": "agents",
     "foundAt": "2026-10-25T05:12:22.736Z"
@@ -1022,16 +992,6 @@
    {
     "repo": "Bessouat40/RAGLight",
     "topic": "agents",
-    "foundAt": "2026-11-02T06:44:24.564Z"
-   },
-   {
-    "repo": "philippgille/chromem-go",
-    "topic": "knowledge",
-    "foundAt": "2026-11-02T06:44:24.564Z"
-   },
-   {
-    "repo": "onyx-dot-app/EnterpriseRAG-Bench",
-    "topic": "knowledge",
     "foundAt": "2026-11-02T06:44:24.564Z"
    },
    {
@@ -1768,11 +1728,6 @@
     "repo": "neondatabase/electric",
     "topic": "agents",
     "foundAt": "2026-11-18T07:56:05.716Z"
-   },
-   {
-    "repo": "prooflinedev/yek",
-    "topic": "ai",
-    "foundAt": "2026-11-19T07:52:30.561Z"
    },
    {
     "repo": "alibaba/nacos",
@@ -2850,11 +2805,6 @@
     "foundAt": "2026-12-10T14:51:03.289Z"
    },
    {
-    "repo": "jeffreytse/zsh-vi-mode",
-    "topic": "everyday",
-    "foundAt": "2026-12-10T14:51:03.289Z"
-   },
-   {
     "repo": "LeDat98/NexusRAG",
     "topic": "knowledge",
     "foundAt": "2026-12-11T15:42:23.847Z"
@@ -2897,11 +2847,6 @@
    {
     "repo": "Swayingleaves/novanova-studio",
     "topic": "agents",
-    "foundAt": "2026-12-12T13:55:29.789Z"
-   },
-   {
-    "repo": "Anil-matcha/Seedance-2.6-API",
-    "topic": "video",
     "foundAt": "2026-12-12T13:55:29.789Z"
    },
    {
@@ -2958,6 +2903,11 @@
     "repo": "dacnay816y62-hub/cinema-dna-21x9x3",
     "topic": "coding",
     "foundAt": "2026-12-12T14:03:23.229Z"
+   },
+   {
+    "repo": "51bodila/all-uncensored-ai",
+    "topic": "local",
+    "foundAt": "2026-12-12T14:22:04.819Z"
    }
   ],
   "checked": {
@@ -3057,9 +3007,9 @@
    "gh-ludwig-ai-ludwig-b5fee9": "2026-12-09T11:57:37.817Z",
    "gh-wox-launcher-wox-7de0bd": "2026-12-09T11:57:37.817Z",
    "gh-stefan-jansen-machine-learning-for-trading-a251dc": "2026-12-09T11:57:37.817Z",
-   "gh-hkuds-lightrag-233bb4": "2026-10-28T06:14:13.487Z",
-   "gh-siyuan-note-siyuan-e1e946": "2026-10-28T06:14:13.487Z",
-   "gh-cobusgreyling-loop-engineering-c58f11": "2026-10-28T06:14:13.487Z",
+   "gh-hkuds-lightrag-233bb4": "2026-12-12T14:22:04.819Z",
+   "gh-siyuan-note-siyuan-e1e946": "2026-12-12T14:22:04.819Z",
+   "gh-cobusgreyling-loop-engineering-c58f11": "2026-12-12T14:22:04.819Z",
    "gh-llmsresearch-paperbanana-cab4bb": "2026-10-28T06:14:13.487Z",
    "gh-abus-aikorea-voice-pro-faa4da": "2026-10-28T06:14:13.487Z",
    "gh-nobodywho-ooo-nobodywho-58d52c": "2026-10-28T06:14:13.487Z",
@@ -3248,11 +3198,14 @@
    "gh-startrail-org-leann-4bf0f6": "2026-12-12T14:03:23.229Z",
    "gh-gvclab-personalive-f99c7e": "2026-12-12T14:03:23.229Z",
    "gh-landing-ai-ade-cli-fc509b": "2026-12-12T14:03:23.229Z",
-   "gh-usememos-memos-8fe60b": "2026-12-12T14:03:23.229Z"
+   "gh-usememos-memos-8fe60b": "2026-12-12T14:03:23.229Z",
+   "gh-intel-neural-compressor-02c47a": "2026-12-12T14:22:04.819Z",
+   "gh-errbotio-errbot-2cf634": "2026-12-12T14:22:04.819Z",
+   "gh-nocobase-nocobase-b87463": "2026-12-12T14:22:04.819Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.pipeworx-io/noaa-enso:0.1.0",
+  "cursor": "io.github.quickdraw84/cloudflare-dns-mcp:0.1.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -4017,18 +3970,18 @@
    "roo-code": "2026-12-12T14:03:23.229Z",
    "runx-runx": "2026-12-12T14:03:23.229Z",
    "sallim-contract-compass": "2026-12-12T14:03:23.229Z",
-   "sallim-korea-realty": "2026-10-22T05:18:29.886Z",
-   "saltapp-salt": "2026-10-22T05:18:29.886Z",
-   "sapiensinteticos-sapiens": "2026-10-22T05:18:29.886Z",
-   "satohub-onchain-agents": "2026-10-22T05:18:29.886Z",
-   "savingslast-calculators": "2026-10-22T05:18:29.886Z",
-   "savvly-savvly": "2026-10-22T05:18:29.886Z",
-   "saymaker-mcp": "2026-10-22T05:18:29.886Z",
-   "scfcontrolsplatform-mcp-server-scf": "2026-10-22T05:18:29.886Z",
-   "schedulenchill-mcp": "2026-10-22T05:18:29.886Z",
-   "scopeblind-protect-mcp": "2026-10-22T05:18:29.886Z",
-   "scrapegraph-ai": "2026-10-22T05:18:29.886Z",
-   "scriptmasterlabs-x402-gateway": "2026-10-22T05:18:29.886Z",
+   "sallim-korea-realty": "2026-12-12T14:22:04.819Z",
+   "saltapp-salt": "2026-12-12T14:22:04.819Z",
+   "sapiensinteticos-sapiens": "2026-12-12T14:22:04.819Z",
+   "satohub-onchain-agents": "2026-12-12T14:22:04.819Z",
+   "savingslast-calculators": "2026-12-12T14:22:04.819Z",
+   "savvly-savvly": "2026-12-12T14:22:04.819Z",
+   "saymaker-mcp": "2026-12-12T14:22:04.819Z",
+   "scfcontrolsplatform-mcp-server-scf": "2026-12-12T14:22:04.819Z",
+   "schedulenchill-mcp": "2026-12-12T14:22:04.819Z",
+   "scopeblind-protect-mcp": "2026-12-12T14:22:04.819Z",
+   "scrapegraph-ai": "2026-12-12T14:22:04.819Z",
+   "scriptmasterlabs-x402-gateway": "2026-12-12T14:22:04.819Z",
    "sednasystem-genesis": "2026-10-22T05:18:29.886Z",
    "see-geo-seegeo": "2026-10-22T05:18:29.886Z",
    "seenpaid-seenpaid": "2026-10-22T05:18:29.886Z",
@@ -5420,7 +5373,35 @@
    "au-appgenie-compliance-mcp": "2026-12-12T14:03:23.229Z",
    "au-arthr-mcp": "2026-12-12T14:03:23.229Z",
    "au-bricktrack-portfolio": "2026-12-12T14:03:23.229Z",
-   "au-cameronwilson-camfeed-camfeed": "2026-12-12T14:03:23.229Z"
+   "au-cameronwilson-camfeed-camfeed": "2026-12-12T14:03:23.229Z",
+   "au-casaintelligence-casa-property": "2026-12-12T14:22:04.819Z",
+   "au-digitaldarts-seo-expert": "2026-12-12T14:22:04.819Z",
+   "au-dwelldelta-dwelldelta": "2026-12-12T14:22:04.819Z",
+   "au-feasibly-planning": "2026-12-12T14:22:04.819Z",
+   "au-insuro-insuro": "2026-12-12T14:22:04.819Z",
+   "au-locio-addresses": "2026-12-12T14:22:04.819Z",
+   "au-manageyourloans-mortgage-tools": "2026-12-12T14:22:04.819Z",
+   "au-microburbs-property-data": "2026-12-12T14:22:04.819Z",
+   "au-ministryofgems-gemmology": "2026-12-12T14:22:04.819Z",
+   "au-motorloop-motorloop": "2026-12-12T14:22:04.819Z",
+   "au-nempulse-nempulse": "2026-12-12T14:22:04.819Z",
+   "au-nexwin-nexwin": "2026-12-12T14:22:04.819Z",
+   "au-publicdata-mcp": "2026-12-12T14:22:04.819Z",
+   "au-totalparks-mcp": "2026-12-12T14:22:04.819Z",
+   "au-travellersgroup-agent": "2026-12-12T14:22:04.819Z",
+   "au-trip-planner-camping-australia": "2026-12-12T14:22:04.819Z",
+   "au-truo-truo": "2026-12-12T14:22:04.819Z",
+   "au-vividads-vivid-ads-commerce": "2026-12-12T14:22:04.819Z",
+   "au-wattscope-wattscope": "2026-12-12T14:22:04.819Z",
+   "aws-api-us-east-1-ecs-mcp-server": "2026-12-12T14:22:04.819Z",
+   "aws-api-us-east-1-eks-mcp-server": "2026-12-12T14:22:04.819Z",
+   "az-trend-news": "2026-12-12T14:22:04.819Z",
+   "baby-namesake-discovery": "2026-12-12T14:22:04.819Z",
+   "bar-alerts-alertsbar": "2026-12-12T14:22:04.819Z",
+   "be-errand-errand": "2026-12-12T14:22:04.819Z",
+   "be-realbam-catalog": "2026-12-12T14:22:04.819Z",
+   "be-tripnet-mnemosyne-mnemosyne": "2026-12-12T14:22:04.819Z",
+   "be-vibedeploy-vibedeploy": "2026-12-12T14:22:04.819Z"
   }
  }
 }

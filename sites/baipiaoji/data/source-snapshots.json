@@ -926,6 +926,38 @@
      "64images"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-12",
+    "hash": "88b3fbd7ab245970",
+    "added": [
+     "10k",
+     "157images",
+     "2.1images",
+     "24k",
+     "257images",
+     "2k",
+     "314images",
+     "39images",
+     "50k",
+     "514images",
+     "5k",
+     "64images"
+    ],
+    "removed": [
+     "$1.77",
+     "$1.80",
+     "$1.87",
+     "$12.00",
+     "$124.75",
+     "$176.99",
+     "$2.00",
+     "$2.40",
+     "$2.50",
+     "$249.50",
+     "$4.99",
+     "$44.99"
+    ]
    }
   },
   "tongyi-wanxiang": {
@@ -1426,11 +1458,10 @@
   "perplexity": {
    "url": "https://perplexity.ai",
    "fetched": "2026-12-12",
-   "status": 403,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13",
-   "note": "HTTP 403"
+   "baseline": "2026-10-13"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
@@ -1913,11 +1944,12 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-12",
-    "hash": "8c4c3e2d9932b6f4",
+    "hash": "14b9bac21a2337ab",
     "added": [
-     "1.0天",
      "1.4k",
-     "6.2k"
+     "1.6k",
+     "47k",
+     "8.3k"
     ],
     "removed": [
      "1.1k",
@@ -2347,20 +2379,20 @@
    },
    "pending": {
     "seen": "2026-12-12",
-    "hash": "4b1e8488934ffb46",
+    "hash": "8cc1d35cd224df1c",
     "added": [
      "$2.77",
      "0b",
      "137b",
+     "13b",
      "19b",
      "1k",
      "235479b",
      "25b",
-     "26b",
+     "284b",
      "29469b",
      "300,b",
-     "35b",
-     "3893b"
+     "35b"
     ],
     "removed": [
      "$1.98",

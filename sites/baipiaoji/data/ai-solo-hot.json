@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T14:04:22.223Z",
+  "updatedAt": "2026-12-12T14:23:00.612Z",
   "cadence": "daily-existing-bpj-workflow",
   "windowDays": 7,
   "historyDays": 14,
@@ -10,11 +10,11 @@
       "name": "Hacker News · Show HN",
       "sourceUrl": "https://news.ycombinator.com/show",
       "status": "ok",
-      "lastAttemptAt": "2026-12-12T14:04:22.223Z",
-      "observedAt": "2026-12-12T14:04:22.223Z",
-      "windowStart": "2026-12-05T14:04:22.223Z",
+      "lastAttemptAt": "2026-12-12T14:23:00.612Z",
+      "observedAt": "2026-12-12T14:23:00.612Z",
+      "windowStart": "2026-12-05T14:23:00.612Z",
       "order": "points-desc-comments-tiebreak",
-      "available": 1205,
+      "available": 1208,
       "limited": true,
       "items": [
         {
@@ -44,8 +44,8 @@
           "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50838363",
           "publishedAt": "2026-12-10T14:04:33.000Z",
-          "points": 305,
-          "comments": 72,
+          "points": 314,
+          "comments": 74,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
@@ -54,7 +54,7 @@
           "rank": 2,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 297,
+          "pointsChange": 306,
           "rankChange": 65
         },
         {
@@ -144,7 +144,7 @@
           "url": "https://seg6.space/underlay/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50848651",
           "publishedAt": "2026-12-11T04:39:47.000Z",
-          "points": 103,
+          "points": 104,
           "comments": 54,
           "aiSignal": false,
           "consumerSignal": false,
@@ -154,7 +154,7 @@
           "rank": 7,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 14,
+          "pointsChange": 15,
           "rankChange": 2
         },
         {
@@ -178,6 +178,26 @@
           "rankChange": -1
         },
         {
+          "id": "hn-50861666",
+          "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+          "summary": "",
+          "url": "https://eraofai.org/",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50861666",
+          "publishedAt": "2026-12-12T01:34:36.000Z",
+          "points": 84,
+          "comments": 26,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 9,
+          "comparisonDate": "2026-12-11",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
           "id": "hn-50803342",
           "title": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
           "summary": "",
@@ -191,11 +211,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 9,
+          "rank": 10,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": 1
+          "rankChange": 0
         },
         {
           "id": "hn-50840628",
@@ -211,31 +231,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 10,
+          "rank": 11,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
           "pointsChange": 3,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50861666",
-          "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
-          "summary": "",
-          "url": "https://eraofai.org/",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50861666",
-          "publishedAt": "2026-12-12T01:34:36.000Z",
-          "points": 79,
-          "comments": 25,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 11,
-          "comparisonDate": "2026-12-11",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rankChange": 0
         },
         {
           "id": "hn-50774390",
@@ -264,7 +264,7 @@
           "url": "https://awill.co/uwb-pt1",
           "sourceUrl": "https://news.ycombinator.com/item?id=50833907",
           "publishedAt": "2026-12-10T05:26:16.000Z",
-          "points": 68,
+          "points": 69,
           "comments": 19,
           "aiSignal": false,
           "consumerSignal": false,
@@ -274,7 +274,7 @@
           "rank": 13,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 2,
+          "pointsChange": 3,
           "rankChange": 0
         },
         {
@@ -284,7 +284,7 @@
           "url": "https://www.isochrone.dk/",
           "sourceUrl": "https://news.ycombinator.com/item?id=50839235",
           "publishedAt": "2026-12-10T15:10:29.000Z",
-          "points": 60,
+          "points": 61,
           "comments": 9,
           "aiSignal": false,
           "consumerSignal": false,
@@ -294,7 +294,7 @@
           "rank": 14,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 43,
+          "pointsChange": 44,
           "rankChange": 21
         },
         {
@@ -404,8 +404,8 @@
           "url": "https://github.com/plainprince/pwb",
           "sourceUrl": "https://news.ycombinator.com/item?id=50864434",
           "publishedAt": "2026-12-12T10:35:10.000Z",
-          "points": 42,
-          "comments": 20,
+          "points": 53,
+          "comments": 22,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
@@ -598,6 +598,26 @@
           "rankChange": 0
         },
         {
+          "id": "hn-50807740",
+          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
+          "summary": "",
+          "url": "https://github.com/arnaudsm/Relecture",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
+          "publishedAt": "2026-12-08T13:09:46.000Z",
+          "points": 23,
+          "comments": 6,
+          "aiSignal": true,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 30,
+          "comparisonDate": "2026-12-11",
+          "seenBefore": true,
+          "pointsChange": 13,
+          "rankChange": 23
+        },
+        {
           "id": "hn-50820622",
           "title": "Show HN: Qwen4-35B running at 20tps a on phone NPU with a from-scratch C engine",
           "summary": "",
@@ -611,31 +631,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 30,
-          "comparisonDate": "2026-12-11",
-          "seenBefore": true,
-          "pointsChange": 1,
-          "rankChange": 1
-        },
-        {
-          "id": "hn-50807740",
-          "title": "Show HN: Trained a 2B LLM for multilingual grammar checking",
-          "summary": "",
-          "url": "https://github.com/arnaudsm/Relecture",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50807740",
-          "publishedAt": "2026-12-08T13:09:46.000Z",
-          "points": 22,
-          "comments": 6,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
           "rank": 31,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
-          "pointsChange": 12,
-          "rankChange": 22
+          "pointsChange": 1,
+          "rankChange": 0
         },
         {
           "id": "hn-50795896",
@@ -698,6 +698,26 @@
           "rankChange": -1
         },
         {
+          "id": "hn-50863119",
+          "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
+          "summary": "",
+          "url": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50863119",
+          "publishedAt": "2026-12-12T06:23:05.000Z",
+          "points": 18,
+          "comments": 9,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 35,
+          "comparisonDate": "2026-12-11",
+          "seenBefore": false,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
           "id": "hn-50823019",
           "title": "Show HN: The Sticker Kitchen – Turn one photo into fun, physical, vinyl stickers",
           "summary": "",
@@ -711,31 +731,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 35,
+          "rank": 36,
           "comparisonDate": "2026-12-11",
           "seenBefore": true,
           "pointsChange": 0,
-          "rankChange": -1
-        },
-        {
-          "id": "hn-50863119",
-          "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
-          "summary": "",
-          "url": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50863119",
-          "publishedAt": "2026-12-12T06:23:05.000Z",
-          "points": 17,
-          "comments": 9,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "rank": 36,
-          "comparisonDate": "2026-12-11",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
+          "rankChange": -2
         },
         {
           "id": "hn-50852850",
@@ -2024,9 +2024,9 @@
       "name": "Product Hunt · Atom",
       "sourceUrl": "https://www.producthunt.com/feed",
       "status": "ok",
-      "lastAttemptAt": "2026-12-12T14:04:22.223Z",
-      "observedAt": "2026-12-12T14:04:22.223Z",
-      "windowStart": "2026-12-05T14:04:22.223Z",
+      "lastAttemptAt": "2026-12-12T14:23:00.612Z",
+      "observedAt": "2026-12-12T14:23:00.612Z",
+      "windowStart": "2026-12-05T14:23:00.612Z",
       "order": "published-desc-no-votes",
       "available": null,
       "limited": true,
@@ -2352,6 +2352,46 @@
           "rankChange": null
         },
         {
+          "id": "ph-1354133",
+          "title": "Qwen-SVG",
+          "summary": "Unified Vision, Language & Audio Generation Through Code",
+          "url": "https://www.producthunt.com/products/qwen4-max-preview",
+          "sourceUrl": "https://www.producthunt.com/products/qwen4-max-preview",
+          "publishedAt": "2026-12-10T13:05:29.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-11",
+          "seenBefore": true,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
+          "id": "ph-1354010",
+          "title": "SKYWALL",
+          "summary": "Set digital restrictions. Choose when and where to undo them",
+          "url": "https://www.producthunt.com/products/skywall-2",
+          "sourceUrl": "https://www.producthunt.com/products/skywall-2",
+          "publishedAt": "2026-12-10T12:02:00.000Z",
+          "points": null,
+          "comments": null,
+          "rank": null,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "comparisonDate": "2026-12-11",
+          "seenBefore": true,
+          "pointsChange": null,
+          "rankChange": null
+        },
+        {
           "id": "ph-1353827",
           "title": "OpenNetMeter",
           "summary": "Know exactly which app is eating your data",
@@ -2578,46 +2618,6 @@
           "url": "https://www.producthunt.com/products/zetdva",
           "sourceUrl": "https://www.producthunt.com/products/zetdva",
           "publishedAt": "2026-12-07T15:08:51.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-11",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1347295",
-          "title": "Hronika",
-          "summary": "Version control for AI agents",
-          "url": "https://www.producthunt.com/products/hronika",
-          "sourceUrl": "https://www.producthunt.com/products/hronika",
-          "publishedAt": "2026-12-07T10:00:43.000Z",
-          "points": null,
-          "comments": null,
-          "rank": null,
-          "aiSignal": true,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
-          "comparisonDate": "2026-12-11",
-          "seenBefore": false,
-          "pointsChange": null,
-          "rankChange": null
-        },
-        {
-          "id": "ph-1346968",
-          "title": "Hipshot",
-          "summary": "A waist-level camera for iPhone Duo",
-          "url": "https://www.producthunt.com/products/hipshot",
-          "sourceUrl": "https://www.producthunt.com/products/hipshot",
-          "publishedAt": "2026-12-07T05:59:50.000Z",
           "points": null,
           "comments": null,
           "rank": null,
@@ -12130,7 +12130,7 @@
     {
       "day": "2026-12-12",
       "source": "hn",
-      "observedAt": "2026-12-12T14:04:22.223Z",
+      "observedAt": "2026-12-12T14:23:00.612Z",
       "items": [
         {
           "id": "hn-50799160",
@@ -12140,8 +12140,8 @@
         },
         {
           "id": "hn-50838363",
-          "points": 305,
-          "comments": 72,
+          "points": 314,
+          "comments": 74,
           "rank": 2
         },
         {
@@ -12170,7 +12170,7 @@
         },
         {
           "id": "hn-50848651",
-          "points": 103,
+          "points": 104,
           "comments": 54,
           "rank": 7
         },
@@ -12181,21 +12181,21 @@
           "rank": 8
         },
         {
+          "id": "hn-50861666",
+          "points": 84,
+          "comments": 26,
+          "rank": 9
+        },
+        {
           "id": "hn-50803342",
           "points": 82,
           "comments": 22,
-          "rank": 9
+          "rank": 10
         },
         {
           "id": "hn-50840628",
           "points": 81,
           "comments": 46,
-          "rank": 10
-        },
-        {
-          "id": "hn-50861666",
-          "points": 79,
-          "comments": 25,
           "rank": 11
         },
         {
@@ -12206,13 +12206,13 @@
         },
         {
           "id": "hn-50833907",
-          "points": 68,
+          "points": 69,
           "comments": 19,
           "rank": 13
         },
         {
           "id": "hn-50839235",
-          "points": 60,
+          "points": 61,
           "comments": 9,
           "rank": 14
         },
@@ -12248,8 +12248,8 @@
         },
         {
           "id": "hn-50864434",
-          "points": 42,
-          "comments": 20,
+          "points": 53,
+          "comments": 22,
           "rank": 20
         },
         {
@@ -12307,15 +12307,15 @@
           "rank": 29
         },
         {
-          "id": "hn-50820622",
+          "id": "hn-50807740",
           "points": 23,
-          "comments": 2,
+          "comments": 6,
           "rank": 30
         },
         {
-          "id": "hn-50807740",
-          "points": 22,
-          "comments": 6,
+          "id": "hn-50820622",
+          "points": 23,
+          "comments": 2,
           "rank": 31
         },
         {
@@ -12337,15 +12337,15 @@
           "rank": 34
         },
         {
-          "id": "hn-50823019",
-          "points": 17,
-          "comments": 22,
+          "id": "hn-50863119",
+          "points": 18,
+          "comments": 9,
           "rank": 35
         },
         {
-          "id": "hn-50863119",
+          "id": "hn-50823019",
           "points": 17,
-          "comments": 9,
+          "comments": 22,
           "rank": 36
         },
         {
@@ -12737,7 +12737,7 @@
     {
       "day": "2026-12-12",
       "source": "ph",
-      "observedAt": "2026-12-12T14:04:22.223Z",
+      "observedAt": "2026-12-12T14:23:00.612Z",
       "items": [
         {
           "id": "ph-1357161",
@@ -12836,6 +12836,18 @@
           "rank": null
         },
         {
+          "id": "ph-1354133",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
+          "id": "ph-1354010",
+          "points": null,
+          "comments": null,
+          "rank": null
+        },
+        {
           "id": "ph-1353827",
           "points": null,
           "comments": null,
@@ -12903,18 +12915,6 @@
         },
         {
           "id": "ph-1347981",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1347295",
-          "points": null,
-          "comments": null,
-          "rank": null
-        },
-        {
-          "id": "ph-1346968",
           "points": null,
           "comments": null,
           "rank": null
