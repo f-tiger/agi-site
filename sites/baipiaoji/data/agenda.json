@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-12",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
     "candidate": 21,
@@ -26,90 +26,89 @@
   },
   "items": [
     {
-      "id": "drift:google-flow",
-      "type": "source_drift",
-      "title": "来源页变动：Google Flow（2026-12-10 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 2videos。本站条目仍是 2026-08-06 的版本",
-      "action": "打开 https://support.google.com/flow/answer/16526234 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "google-flow",
-        "https://support.google.com/flow/answer/16526234"
-      ],
-      "score": 75
-    },
-    {
-      "id": "drift:deepl",
-      "type": "source_drift",
-      "title": "来源页变动：DeepL（2026-12-09 确认）",
-      "why": "官方来源页的数字令牌变了——新增 2k / 3mb / 5m；消失 无。本站条目仍是 2026-09-21 的版本",
-      "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "deepl",
-        "https://www.deepl.com/pricing"
-      ],
-      "score": 75
-    },
-    {
-      "id": "drift:bailian",
-      "type": "source_drift",
-      "title": "来源页变动：阿里云百炼（2026-12-09 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $3 / 45秒 / 70个；消失 30秒 / 3美元。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://aliyun.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "bailian",
-        "https://aliyun.com"
-      ],
-      "score": 75
-    },
-    {
-      "id": "drift:google-ai-studio",
-      "type": "source_drift",
-      "title": "来源页变动：Google AI Studio（2026-12-09 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $5；消失 无。本站条目仍是 2026-09-29 的版本",
-      "action": "打开 https://ai.google.dev/gemini-api/docs/rate-limits 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "google-ai-studio",
-        "https://ai.google.dev/gemini-api/docs/rate-limits"
-      ],
-      "score": 75
-    },
-    {
       "id": "aiflow:first",
       "type": "ai_referral",
-      "title": "AI 助手引流出现：chatgpt.com×3、www.perplexity.ai×4、kagi.com×1",
+      "title": "AI 助手引流出现：chatgpt.com×4、www.perplexity.ai×4",
       "why": "这是 AI 引用第一次转化为点击——哪些页面被引用、答的是什么问题，决定下一批内容怎么写",
       "action": "查快照中这些 ref 的落地页；把被引用页的模式（问题形、数据形、日期形）复制到同类页面",
       "refs": [
         "/coding-access/",
         "/en/c/chat",
         "/wall/google-flow",
-        "/en/tools/ante",
         "/en/c/api",
         "/en/tools/qwen-chat"
       ],
       "score": 70
     },
     {
-      "id": "drift:bolt",
+      "id": "drift:anythingllm",
       "type": "source_drift",
-      "title": "来源页变动：Bolt.new（2026-12-10 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 81b。本站条目仍是 2026-09-21 的版本",
-      "action": "打开 https://support.bolt.new 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：AnythingLLM（2026-12-12 确认）",
+      "why": "官方来源页的数字令牌变了——新增 19months / 39months / 69k；消失 18months / 38months / 67k。本站条目仍是 2026-09-21 的版本",
+      "action": "打开 https://anythingllm.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "bolt",
-        "https://support.bolt.new"
+        "anythingllm",
+        "https://anythingllm.com"
       ],
       "score": 65
     },
     {
-      "id": "drift:vidu",
+      "id": "drift:n8n",
       "type": "source_drift",
-      "title": "来源页变动：Vidu（生数科技）（2026-12-10 确认）",
-      "why": "官方来源页的数字令牌变了——新增 3image；消失 无。本站条目仍是 2026-08-06 的版本",
-      "action": "打开 https://platform.vidu.com/docs/terms-of-use 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：n8n（2026-12-12 确认）",
+      "why": "官方来源页的数字令牌变了——新增 4days；消失 6days。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://docs.n8n.io 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "vidu",
-        "https://platform.vidu.com/docs/terms-of-use"
+        "n8n",
+        "https://docs.n8n.io"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:krea",
+      "type": "source_drift",
+      "title": "来源页变动：Krea AI（2026-12-12 确认）",
+      "why": "官方来源页的数字令牌变了——新增 23.4k / 50% / 7days；消失 157images / 257images / 27.9k / 314images。本站条目仍是 2026-08-06 的版本",
+      "action": "打开 https://krea.ai/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "krea",
+        "https://krea.ai/pricing"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:recraft",
+      "type": "source_drift",
+      "title": "来源页变动：Recraft（2026-12-12 确认）",
+      "why": "官方来源页的数字令牌变了——新增 45seconds；消失 无。本站条目仍是 2026-08-06 的版本",
+      "action": "打开 https://recraft.ai/blog/ownership-and-commercial-use-faq 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "recraft",
+        "https://recraft.ai/blog/ownership-and-commercial-use-faq"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:exa",
+      "type": "source_drift",
+      "title": "来源页变动：Exa（2026-12-11 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $500；消失 无。本站条目仍是 2026-08-13 的版本",
+      "action": "打开 https://exa.ai/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "exa",
+        "https://exa.ai/pricing"
+      ],
+      "score": 65
+    },
+    {
+      "id": "drift:elicit",
+      "type": "source_drift",
+      "title": "来源页变动：Elicit（2026-12-11 确认）",
+      "why": "官方来源页的数字令牌变了——新增 0% / 0.282m / 0.849m / 05b；消失 0k / 12b / 132% / 135%。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://elicit.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "elicit",
+        "https://elicit.com"
       ],
       "score": 65
     },
@@ -150,24 +149,24 @@
       "score": 60
     },
     {
-      "id": "paidgap:kimi",
-      "type": "paid_gap",
-      "title": "补付费档：Kimi（月之暗面）（工具页 28 天带来源真人 26 次，无付费档）",
-      "why": "有需求、无判定页：is-kimi-still-free 因缺 limits.paid.tiers 未生成；grok 先例 09-11",
-      "action": "核实官方定价页写入 limits.paid（形状照 claude/grok），两步写入后判定页自动生成并进 sitemap",
-      "refs": [
-        "kimi"
-      ],
-      "score": 56
-    },
-    {
       "id": "stale:zhipu-glm",
       "type": "refresh",
-      "title": "复核过期：智谱开放平台（131 天未核实）",
+      "title": "复核过期：智谱开放平台（133 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
         "zhipu-glm"
+      ],
+      "score": 50
+    },
+    {
+      "id": "stale:nvidia-nim",
+      "type": "refresh",
+      "title": "复核过期：NVIDIA NIM（133 天未核实）",
+      "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
+      "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
+      "refs": [
+        "nvidia-nim"
       ],
       "score": 50
     }
