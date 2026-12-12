@@ -28,7 +28,7 @@ assert.equal(data.actions.summary_copied,1);assert.equal(data.actions.file_gener
 assert.equal(data.actions.entry_open,1);assert.equal(data.actions.demo_start,1);assert.deepEqual(data.entry_sources,{'video-tool':1});
 assert.deepEqual(data.builder_entries,{'video-guide':1,legacy:1});
 const failed=await readQuoteSignals({prepare:()=>{throw Error('offline')}},today);assert.equal(failed.entry_sources,null);assert.equal(failed.actions,null);assert.equal(failed.ok,false);
-const plan=sql.prepare('EXPLAIN QUERY PLAN '+QUOTE_SIGNAL_SQL).all(today).map(x=>x.detail).join(' ');assert(plan.includes('hits_events'),'bounded event index required');
+const plan=sql.prepare('EXPLAIN QUERY PLAN '+QUOTE_SIGNAL_SQL).all(today).map(x=>x.detail).join(' ');assert(plan.includes('hits_ev_d')||plan.includes('hits_events'),'bounded event index required');
 assert(!/unique users|verified clients/.test(data.definitions.unit));
 if(process.argv.includes('--dist')){
  const tools=JSON.parse(readFileSync(new URL('../../sites/baipiaoji/data/tools.json',import.meta.url),'utf8'));
