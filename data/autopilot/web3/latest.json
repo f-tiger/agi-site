@@ -1,62 +1,76 @@
 {
-  "asOf": "2026-12-11T18:38:09.006Z",
-  "ok": true,
+  "asOf": "2026-12-12T17:17:14.380Z",
+  "ok": false,
   "checks": [
     {
       "name": "source snapshots",
-      "ok": true
+      "ok": false,
+      "reason": "Source endpoint unavailable"
     },
     {
       "name": "research board",
-      "ok": true
+      "ok": false,
+      "reason": "Research endpoint unavailable"
     },
     {
       "name": "usage and feedback",
-      "ok": true
-    },
-    {
-      "name": "evidence.agiscorecard.com",
-      "ok": true
+      "ok": false,
+      "reason": "Measurement unavailable"
     },
     {
       "name": "compute.agiscorecard.com",
-      "ok": true
+      "ok": false,
+      "reason": "HTTP 403 /"
     },
     {
       "name": "web3.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "calls.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "reconcile.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "permit.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "protocol.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "proof.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "route.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "incentives.agiscorecard.com",
-      "ok": true
+      "ok": false,
+      "reason": "HTTP 403 /"
     },
     {
       "name": "disclosures.agiscorecard.com",
-      "ok": true
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "calls.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "protocol.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "reconcile.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "incentives.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "proof.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "evidence.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "route.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
+    },
+    {
+      "name": "permit.agiscorecard.com",
+      "ok": false,
+      "reason": "HTTP 403 /"
     },
     {
       "name": "public AI access OAI-SearchBot",
@@ -67,327 +81,10 @@
       "ok": true
     }
   ],
-  "sources": {
-    "market": {
-      "status": "fresh",
-      "retrievedAt": "2026-12-11T18:38:09.495Z",
-      "ageSeconds": 0,
-      "quotes": [
-        {
-          "symbol": "BTC",
-          "quote": "USD",
-          "price": 46763.837978749994,
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "deviationBps": null
-        },
-        {
-          "symbol": "ETH",
-          "quote": "USD",
-          "price": 1444.8869839999998,
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "deviationBps": null
-        },
-        {
-          "symbol": "USDC",
-          "quote": "USD",
-          "price": 0.9998744224999998,
-          "sourceUpdatedAt": "2026-12-11T18:37:55.000Z",
-          "deviationBps": -1.2557750000019574
-        },
-        {
-          "symbol": "USDT",
-          "quote": "USD",
-          "price": 0.999150105,
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "deviationBps": -8.498949999999894
-        }
-      ],
-      "source": {
-        "name": "DefiLlama current prices",
-        "url": "https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum,coingecko:usd-coin,coingecko:tether",
-        "method": "https://api-docs.defillama.com/"
-      }
-    },
-    "briefs": {
-      "status": "fresh",
-      "retrievedAt": "2026-12-11T18:38:09.832Z",
-      "sources": [
-        {
-          "id": "ethereum",
-          "status": "ok",
-          "checkedAt": "2026-12-11T18:38:09.418Z"
-        },
-        {
-          "id": "x402",
-          "status": "ok",
-          "checkedAt": "2026-12-11T18:38:09.418Z"
-        },
-        {
-          "id": "ezkl",
-          "status": "unavailable",
-          "checkedAt": "2026-12-11T18:38:09.673Z"
-        }
-      ],
-      "items": [
-        {
-          "title": "chore: version python package (#4675)",
-          "url": "https://github.com/x402-foundation/x402/commit/6db240ae6b70fd8b5bc9eb02b9224c53a9d664da",
-          "publishedAt": "2026-12-10T20:47:33.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "chore: version typescript packages (#4674)",
-          "url": "https://github.com/x402-foundation/x402/commit/712c3cadd0107974bdba7eecf8f601f940d68dcd",
-          "publishedAt": "2026-12-10T20:01:33.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "chore(go): release (#4676)",
-          "url": "https://github.com/x402-foundation/x402/commit/b5588d2971c9a3d7c14e0dfa610e738802518f9d",
-          "publishedAt": "2026-12-10T20:01:19.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "fix(e2e): stop svm splits route requiring ATA sponsorship and fail Go clients on request errors (#4673)",
-          "url": "https://github.com/x402-foundation/x402/commit/12a2e4c3e5fc5b94c066896086e7f4ee761b3b25",
-          "publishedAt": "2026-12-10T19:42:03.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "chore(ts): drop dead sweep state and share the compute-unit price check (#4671)",
-          "url": "https://github.com/x402-foundation/x402/commit/d2c7782aca9ff2db7df4d036950781665633020e",
-          "publishedAt": "2026-12-10T14:19:38.000Z",
-          "source": "x402 Foundation repository",
-          "sourceId": "x402",
-          "kind": "commits",
-          "task": "stablecoin"
-        },
-        {
-          "title": "Introducing the Ethereum Kernel",
-          "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
-          "publishedAt": "2026-12-09T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
-        },
-        {
-          "title": "PQAI #2: Cryptographic War Mode",
-          "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
-          "publishedAt": "2026-12-08T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
-        },
-        {
-          "title": "A security warning about the BN254 curve",
-          "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
-          "publishedAt": "2026-12-06T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
-        },
-        {
-          "title": "Glamsterdam Hoodi Testnet Reschedule",
-          "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-          "publishedAt": "2026-12-01T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
-        },
-        {
-          "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
-          "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
-          "publishedAt": "2026-11-25T00:00:00.000Z",
-          "source": "Ethereum Foundation",
-          "sourceId": "ethereum",
-          "kind": "rss",
-          "task": "protocol-change"
-        }
-      ]
-    },
-    "research": {
-      "status": "fresh",
-      "retrievedAt": "2026-12-11T18:38:10.098Z",
-      "historyStatus": "fresh",
-      "quotes": [
-        {
-          "symbol": "BTC",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -1.531295977655478,
-            "from": "2026-12-10T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": -6.734164676364429,
-            "from": "2026-12-04T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "ETH",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -1.6367156017556006,
-            "from": "2026-12-10T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": -6.8716693382601,
-            "from": "2026-12-04T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "USDC",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:55.000Z",
-          "day": {
-            "percent": 0.013625692952534685,
-            "from": "2026-12-10T18:00:00.000Z",
-            "to": "2026-12-11T18:37:55.000Z"
-          },
-          "week": {
-            "percent": 0.07204945545893349,
-            "from": "2026-12-04T18:00:00.000Z",
-            "to": "2026-12-11T18:37:55.000Z"
-          }
-        },
-        {
-          "symbol": "USDT",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -0.04267775305063504,
-            "from": "2026-12-10T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": 0.04494355451685195,
-            "from": "2026-12-04T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "TAO",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -0.14294559801225626,
-            "from": "2026-12-10T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": -9.825492758909494,
-            "from": "2026-12-04T18:00:00.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "RENDER",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -2.852111364939802,
-            "from": "2026-12-10T18:00:07.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": -8.172159160455317,
-            "from": "2026-12-04T17:59:32.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "FET",
-          "status": "fresh",
-          "sourceUpdatedAt": "2026-12-11T18:37:57.000Z",
-          "day": {
-            "percent": -0.5223382973994162,
-            "from": "2026-12-10T18:00:08.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          },
-          "week": {
-            "percent": -19.890775444271803,
-            "from": "2026-12-04T17:59:32.000Z",
-            "to": "2026-12-11T18:37:57.000Z"
-          }
-        },
-        {
-          "symbol": "AKT",
-          "status": "stale",
-          "sourceUpdatedAt": "2026-12-11T18:23:08.000Z",
-          "day": null,
-          "week": null
-        }
-      ]
-    }
-  },
-  "events": {
-    "asOf": "2026-12-11T18:38:10.000Z",
-    "windowDays": 28,
-    "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
-    "groups": []
-  },
-  "feedback": {
-    "groups": [],
-    "measurement": "Self-reported submissions, not independent buyers."
-  },
-  "changes": [
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/6db240ae6b70fd8b5bc9eb02b9224c53a9d664da",
-      "title": "chore: version python package (#4675)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/712c3cadd0107974bdba7eecf8f601f940d68dcd",
-      "title": "chore: version typescript packages (#4674)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/b5588d2971c9a3d7c14e0dfa610e738802518f9d",
-      "title": "chore(go): release (#4676)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/12a2e4c3e5fc5b94c066896086e7f4ee761b3b25",
-      "title": "fix(e2e): stop svm splits route requiring ATA sponsorship and fail Go clients on request errors (#4673)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://github.com/x402-foundation/x402/commit/d2c7782aca9ff2db7df4d036950781665633020e",
-      "title": "chore(ts): drop dead sweep state and share the compute-unit price check (#4671)",
-      "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    }
-  ],
+  "sources": null,
+  "events": null,
+  "feedback": null,
+  "changes": [],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
@@ -401,18 +98,18 @@
     "External referral counts are not verified backlinks. Price movements are not customer demand."
   ],
   "summary": {
-    "optInPageEvents": 0,
-    "ownTaskEvents": 0,
-    "reportExportEvents": 0,
-    "toolOpenEvents": 0,
-    "watchSaveEvents": 0,
-    "watchCompareEvents": 0,
-    "reviewSaveEvents": 0,
-    "reviewExportEvents": 0,
-    "proofMineEvents": 0,
-    "proofShareEvents": 0,
-    "proofVerifyEvents": 0,
-    "aiReferredEvents": 0
+    "optInPageEvents": null,
+    "ownTaskEvents": null,
+    "reportExportEvents": null,
+    "toolOpenEvents": null,
+    "watchSaveEvents": null,
+    "watchCompareEvents": null,
+    "reviewSaveEvents": null,
+    "reviewExportEvents": null,
+    "proofMineEvents": null,
+    "proofShareEvents": null,
+    "proofVerifyEvents": null,
+    "aiReferredEvents": null
   },
-  "nextAction": "No opted-in page events observed. Check exposure and consent bias; do not conclude no demand."
+  "nextAction": "Repair failed checks before acquisition work."
 }
