@@ -29,6 +29,8 @@ on:
       - "sites/getecoback/src/**"
       - "sites/getecoback/components/**"
       - "sites/getecoback/wrangler.jsonc"
+      - "tools/verify_getecoback.py"
+      - "tools/verify_asins_de.py"
       - ".github/workflows/deploy-getecoback.yml"
       - ".github/scripts/deploy-main-guard*"
   workflow_dispatch:

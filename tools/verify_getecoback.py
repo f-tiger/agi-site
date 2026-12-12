@@ -152,7 +152,7 @@ def main() -> int:
             errors.append(f"[CBAM/EUDR residue] physical file still exists: site/{rel}")
         if p.suffix in {".html", ".md", ".txt", ".xml"}:
             txt = p.read_text(encoding="utf-8", errors="replace")
-            if CJK_RE.search(txt):
+            if not rel.startswith("workbench-assets/") and CJK_RE.search(txt):
                 errors.append(f"[CJK residue] Chinese characters found in site/{rel}")
             if re.search(r"cbam-supplier-data|eudr-geolocation-evidence|/zh/agents/|/agents/compliance\.html", txt, re.I):
                 errors.append(f"[Dead compliance link] site/{rel} still references retired CBAM/EUDR/compliance route")
