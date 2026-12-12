@@ -24,6 +24,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 from ecoback_shorts.geo_citation_footer import append_geo_citation_to_description
+from ecoback_shorts.creative_packs import CREATIVE_PACKS, pick_creative_index
 from ecoback_shorts.hybrid_renderer import VOICE_POOL, render_hybrid_short
 from ecoback_shorts.partner_spotlight import (
     record_partner_spotlight,
@@ -607,6 +608,9 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     if last_angle is not None and angle_index == int(last_angle):
         angle_index = (angle_index + 1) % len(ANGLES)
 
+    last_creative = records[-1].get("creative_index") if records else None
+    creative_index = pick_creative_index(seq, last_creative)
+
     last_voice = records[-1].get("voice") if records else None
     voice_index = seq % len(VOICE_POOL)
     if last_voice and VOICE_POOL[voice_index] == last_voice:
@@ -629,6 +633,8 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
         "topic_domain": topic_domain,
         "pub_count": pub_counts.get(chosen_url, 0),
         "angle_index": angle_index,
+        "creative_index": creative_index,
+        "episode_no": seq + 1,
         "voice_index": voice_index,
         "score_index": seq % 4,
         "visual_archetype_id": chosen_pair[0],
@@ -1041,6 +1047,7 @@ def produce_and_verify_one_short(
             meta = generate_script_and_metadata(plan, dossier, qa_retry_feedback=feedback)
 
         meta["angle_index"] = plan["angle_index"]
+        meta.setdefault("episode_no", plan.get("episode_no"))
         meta["voice"] = VOICE_POOL[plan["voice_index"]]
         meta["visual_archetype"] = plan["visual_archetype_id"]
         meta["topic_domain"] = plan["topic_domain"]
@@ -1060,6 +1067,7 @@ def produce_and_verify_one_short(
                 meta=meta,
                 target_url=plan["target_url"],
                 angle_index=plan["angle_index"],
+                creative_index=plan.get("creative_index"),
                 voice_index=plan["voice_index"],
                 score_index=plan["score_index"],
                 work_dir=work_dir,
@@ -1244,6 +1252,8 @@ def main() -> None:
             "title": meta["title"],
             "opening_hook": meta["beats"][0],
             "angle_index": plan["angle_index"],
+            "creative_index": plan.get("creative_index"),
+            "creative_pack": CREATIVE_PACKS[int(plan.get("creative_index") or 0) % len(CREATIVE_PACKS)]["id"],
             "format_name": meta.get("format_name"),
             "voice": meta.get("voice"),
             "visual_archetype": plan["visual_archetype_id"],

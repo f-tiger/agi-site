@@ -27,6 +27,14 @@ import numpy as np
 from PIL import Image, ImageDraw
 import requests
 
+from ecoback_shorts.creative_packs import (
+    TIKTOK_SAFE_ENTRANCES,
+    cta_line_for,
+    draw_phone_frame,
+    get_creative_pack,
+    transition_prefilter,
+    ui_push_in_filter,
+)
 from ecoback_shorts.hybrid_renderer import (
     BOLD_FONT,
     FORMAT_SKINS,
@@ -402,7 +410,7 @@ def _render_tk_s2_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
     im.save(out_png)
 
 
-def _render_tk_s3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+def _render_tk_s3_browser_overlay(meta: dict, angle_index: int, out_png: Path, ui_frame: str = "browser") -> None:
     """TikTok Safe-Zone Scene 3 Browser Shell (pill at y=138 >= 130, outer right edge x=916 <= 940)."""
     im = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -416,6 +424,12 @@ def _render_tk_s3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -
     for ln in _wrap_lines(d, ui_heading, _font(BOLD_FONT, 31), max_width=830, max_lines=1):
         _draw_stroked_text(d, (60, 190), ln, _font(BOLD_FONT, 31), fill=(255, 255, 255, 255), stroke_width=4)
 
+    if ui_frame == "phone":
+        # Smartphone bezel x=46..928 (+side keys to 934 < 940), y=234..1338 around the 834x1014 UI slot
+        draw_phone_frame(d, skin, (70, 296, 834, 1014))
+        im.save(out_png)
+        return
+
     # Outer browser card x=58..916, y=242..1324 -> inner UI viewport 834x1014 at x=70, y=296
     d.rounded_rectangle((TK_LEFT_X, 242, TK_RIGHT_X, 1324), radius=24, fill=(255, 255, 255, 248), outline=skin["card_border"], width=4)
     d.rounded_rectangle((74, 254, 900, 288), radius=10, fill=(241, 245, 249, 255))
@@ -426,7 +440,7 @@ def _render_tk_s3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -
     im.save(out_png)
 
 
-def _render_tk_s4_endcard_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+def _render_tk_s4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, cta_text: str = "") -> None:
     """TikTok Safe-Zone Scene 4 Bio-Funnel Card with mandatory `Werbung · Eigenes Portal` badge."""
     im = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -471,7 +485,13 @@ def _render_tk_s4_endcard_overlay(meta: dict, angle_index: int, out_png: Path) -
     tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
     for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 24), max_width=730, max_lines=2)):
         d.text((112, 1056 + idx_t * 33), ln, font=_font(BOLD_FONT, 24), fill=(167, 243, 208, 255))
-    d.text((112, 1192), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 22), fill=(209, 250, 229, 255))
+    if cta_text:
+        _draw_pill_badge(
+            d, 112, 1140, cta_text, _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=864, height=50, radius=25
+        )
+        d.text((112, 1210), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 20), fill=(209, 250, 229, 255))
+    else:
+        d.text((112, 1192), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 22), fill=(209, 250, 229, 255))
     im.save(out_png)
 
 
@@ -602,6 +622,12 @@ def export_tiktok_bundle(
     mix_wav = Path(render_info["mix_wav"])
     ui_meta = render_info["ui_capture"]
     beats = [str(b).strip() for b in (meta.get("beats") or []) if str(b).strip()][:6]
+    pack = render_info.get("creative_pack") or get_creative_pack(angle_index)
+    transition = str(pack.get("transition") or "cut")
+    # Vertical slide entrances could briefly cross the TikTok safe-zone bounds -> horizontal/fade only
+    entrance = str(pack.get("entrance") or "none")
+    if entrance not in TIKTOK_SAFE_ENTRANCES:
+        entrance = "fade"
 
     bg_s1a = work_dir / "bg_s1a.mp4"
     bg_s1b = work_dir / "bg_s1b.mp4"
@@ -621,8 +647,8 @@ def export_tiktok_bundle(
     _render_tk_s1a_overlay(meta, angle_index, ov_s1a)
     _render_tk_s1b_overlay(meta, angle_index, ov_s1b)
     _render_tk_s2_overlay(meta, angle_index, ov_s2)
-    _render_tk_s3_browser_overlay(meta, angle_index, ov_s3)
-    _render_tk_s4_endcard_overlay(meta, angle_index, ov_s4)
+    _render_tk_s3_browser_overlay(meta, angle_index, ov_s3, ui_frame=str(pack.get("ui_frame") or "browser"))
+    _render_tk_s4_endcard_overlay(meta, angle_index, ov_s4, cta_text=cta_line_for(pack))
 
     safe_checks = {
         "opening_03s_hook": verify_tiktok_safe_zone_png(ov_03s),
@@ -646,8 +672,10 @@ def export_tiktok_bundle(
     tk_seg_s4 = tk_work / "tk_seg_s4.mp4"
 
     _overlay_png_on_video(bg_s1a, ov_s1a, d_s1a, tk_seg_s1a)
-    _overlay_png_on_video(bg_s1b, ov_s1b, d_s1b, tk_seg_s1b)
-    _overlay_png_on_video(bg_s2, ov_s2, d_s2, tk_seg_s2)
+    _overlay_png_on_video(bg_s1b, ov_s1b, d_s1b, tk_seg_s1b, transition=transition, entrance=entrance)
+    _overlay_png_on_video(bg_s2, ov_s2, d_s2, tk_seg_s2, transition=transition, entrance=entrance)
+    ui_motion = ui_push_in_filter(834, 1014, FPS) if pack.get("ui_push_in") else ""
+    s3_bg_pre = transition_prefilter(transition, FPS)
 
     ui_offset = float(ui_meta.get("offsetSec") or 0.0)
     subprocess.run(
@@ -657,9 +685,9 @@ def export_tiktok_bundle(
             "-loop", "1", "-framerate", str(FPS), "-t", f"{d_s3:.3f}", "-i", str(ov_s3),
             "-ss", f"{ui_offset:.3f}", "-i", str(ui_meta["videoPath"]),
             "-filter_complex",
-            f"[0:v]fps={FPS},setsar=1[bg];"
+            f"[0:v]fps={FPS},{s3_bg_pre}setsar=1[bg];"
             "[bg][1:v]overlay=0:0:shortest=1[chrome];"
-            f"[2:v]scale=834:1014:force_original_aspect_ratio=decrease,pad=834:1014:(ow-iw)/2:(oh-ih)/2:color=white,fps={FPS},setsar=1[ui];"
+            f"[2:v]scale=834:1014:force_original_aspect_ratio=increase:flags=lanczos,crop=834:1014:(iw-ow)/2:0,fps={FPS},{ui_motion}setsar=1[ui];"
             "[chrome][ui]overlay=70:296:shortest=1,format=yuv420p[v]",
             "-map", "[v]", "-t", f"{d_s3:.3f}", "-r", str(FPS), "-an",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
@@ -667,7 +695,7 @@ def export_tiktok_bundle(
         ],
         check=True,
     )
-    _overlay_png_on_video(bg_s4, ov_s4, d_s4, tk_seg_s4)
+    _overlay_png_on_video(bg_s4, ov_s4, d_s4, tk_seg_s4, transition=transition, entrance=entrance)
 
     concat_list = tk_work / "tk_concat.txt"
     concat_list.write_text(
@@ -747,6 +775,7 @@ def export_tiktok_bundle(
         "bio_redirect_entry": "https://getecoback.com/go-tiktok",
         "duration_sec": total_dur,
         "cover_hook": cover_hook,
+        "creative_pack": pack.get("id"),
         "cover_hook_word_count": len(cover_hook.split()),
         "caption": caption_text,
         "caption_char_count": len(caption_text),

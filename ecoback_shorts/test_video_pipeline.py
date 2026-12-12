@@ -328,8 +328,14 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
         html = mod.render()
         self.assertIn("Neu aus unseren aktuellen Shorts", html)
         self.assertIn("utm_source=youtube", html)
-        self.assertIn("richtig-lueften-im-winter.html", html)
-        self.assertIn("waeschetrockner-oder-luftentfeuchter.html", html)
+        # Data-driven: the pinned cards rotate with published_history.json, so assert
+        # that every one of the newest valid Shorts guides is pinned (no hardcoded slugs,
+        # which went stale on 2026-12-12 when waeschetrockner rolled out of the top 3).
+        latest = mod._load_latest_shorts_cards(limit=3)
+        self.assertGreaterEqual(len(latest), 1)
+        for card in latest:
+            path = card[4]
+            self.assertIn(Path(path).name, html, f"latest Shorts card not pinned: {path}")
 
 
 if __name__ == "__main__":

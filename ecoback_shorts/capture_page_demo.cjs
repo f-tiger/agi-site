@@ -10,6 +10,7 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 function resolvePlaywright() {
   const candidates = [
@@ -93,17 +94,43 @@ function parseArgs(argv) {
   });
 
   try {
-    const width = 420;
-    const height = 680;
-    const videoWidth = 840;
-    const videoHeight = 1360;
+    // Viewport matches the Shorts browser-card slot aspect (834x1014 ≈ 417x507 CSS @2x).
+    // NOTE: Playwright `recordVideo` ignores deviceScaleFactor — it paints the CSS-pixel
+    // screencast into the top-left corner of a larger frame and fills the rest with grey,
+    // which left every Short with a half-empty browser card. We therefore record crisp
+    // 2x retina screenshots on a timed loop and encode them with ffmpeg instead.
+    const width = 417;
+    const height = 507;
+    const videoWidth = width * 2;
+    const videoHeight = height * 2;
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: 2,
-      recordVideo: { dir: args.outDir, size: { width: videoWidth, height: videoHeight } },
     });
     const page = await context.newPage();
-    const recordingStartedMs = Date.now();
+    const framesDir = path.join(args.outDir, 'frames');
+    fs.rmSync(framesDir, { recursive: true, force: true });
+    fs.mkdirSync(framesDir, { recursive: true });
+    const frameLog = [];
+    let recording = false;
+    let recorderDone = Promise.resolve();
+    const startFrameRecorder = () => {
+      recording = true;
+      const t0 = Date.now();
+      recorderDone = (async () => {
+        while (recording) {
+          const tShot = (Date.now() - t0) / 1000;
+          const file = path.join(framesDir, `f${String(frameLog.length).padStart(5, '0')}.jpg`);
+          try {
+            await page.screenshot({ path: file, type: 'jpeg', quality: 90, animations: 'allow', caret: 'initial' });
+            frameLog.push({ file, t: tShot });
+          } catch {
+            await new Promise((r) => setTimeout(r, 30));
+          }
+        }
+        frameLog.push({ file: null, t: (Date.now() - t0) / 1000 });
+      })();
+    };
 
     await page.route('**/*', (route) => {
       const u = route.request().url();
@@ -152,8 +179,12 @@ function parseArgs(argv) {
       });
     });
 
+    await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});
+    await page.evaluate(() => (document.fonts ? document.fonts.ready : null)).catch(() => {});
+
+    startFrameRecorder();
     const zeroMs = Date.now();
-    const offsetSec = Math.max(0, (zeroMs - recordingStartedMs) / 1000);
+    const offsetSec = 0;
     const waitUntilSec = async (sec) => {
       const remain = zeroMs + sec * 1000 - Date.now();
       if (remain > 0) await page.waitForTimeout(remain);
@@ -197,7 +228,7 @@ function parseArgs(argv) {
     const t3 = dur * 0.84;
 
     // Phase A (0 -> t1): Brief headline anchor then immediate jump to interactive calculator
-    const h1Text = (await page.locator('h1').first().textContent().catch(() => '')) || '';
+    const h1Text = (await page.locator('h1').first().textContent({ timeout: 1500 }).catch(() => '')) || '';
     await page.mouse.move(width * 0.52, 160, { steps: 8 });
     await waitUntilSec(t1);
 
@@ -274,12 +305,38 @@ function parseArgs(argv) {
     await page.mouse.move(width * 0.5, height * 0.5, { steps: 10 });
     await waitUntilSec(dur + 0.5);
 
-    const video = page.video();
+    recording = false;
+    await recorderDone;
     await context.close();
-    const rawWebmPath = await video.path();
+
+    const shots = frameLog.filter((f) => f.file);
+    if (shots.length < 8) throw new Error(`frame recorder captured only ${shots.length} frames`);
+    const endT = frameLog[frameLog.length - 1].t;
+    const concatLines = ['ffconcat version 1.0'];
+    shots.forEach((f, i) => {
+      const next = i + 1 < shots.length ? shots[i + 1].t : endT;
+      concatLines.push(`file '${f.file.replace(/'/g, "'\\''")}'`);
+      concatLines.push(`duration ${Math.max(0.01, next - f.t).toFixed(4)}`);
+    });
+    concatLines.push(`file '${shots[shots.length - 1].file.replace(/'/g, "'\\''")}'`);
+    const concatPath = path.join(args.outDir, 'frames.ffconcat');
+    fs.writeFileSync(concatPath, concatLines.join('\n') + '\n');
+    const uiVideoPath = path.join(args.outDir, 'ui_demo_2x.mp4');
+    const enc = spawnSync(
+      'ffmpeg',
+      [
+        '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', concatPath,
+        '-vf', `scale=${videoWidth}:${videoHeight}:flags=lanczos,fps=30,format=yuv420p`,
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-movflags', '+faststart',
+        uiVideoPath,
+      ],
+      { stdio: 'inherit' }
+    );
+    if (enc.status !== 0) throw new Error(`ffmpeg frame encode failed (status ${enc.status})`);
+    const captureFps = Number((shots.length / Math.max(0.1, endT)).toFixed(2));
 
     const metaOut = {
-      videoPath: rawWebmPath,
+      videoPath: uiVideoPath,
       offsetSec: Number(offsetSec.toFixed(3)),
       durationSec: dur,
       width: videoWidth,
@@ -288,6 +345,9 @@ function parseArgs(argv) {
       h1: h1Text.trim().slice(0, 140),
       interactedCalculator,
       foundSchnellCheck,
+      captureFps,
+      frameCount: shots.length,
+      fillsSlot: true,
     };
     fs.writeFileSync(path.join(args.outDir, 'ui_capture.json'), JSON.stringify(metaOut, null, 2));
     console.log(JSON.stringify({ ok: true, ...metaOut }));

@@ -22,6 +22,18 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import soundfile as sf
 
+from ecoback_shorts.creative_packs import (
+    cta_line_for,
+    draw_episode_sticker,
+    draw_phone_frame,
+    entrance_overlay,
+    get_creative_pack,
+    render_caption_variant,
+    render_hook_variant,
+    transition_prefilter,
+    ui_push_in_filter,
+)
+
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REGULAR_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -407,10 +419,11 @@ def render_hook_top_overlay(meta: dict, angle_index: int, out_png: Path) -> None
         f_badge,
         skin["pill_bg"],
         skin["pill_fg"],
-        max_right=900,
+        max_right=760 if meta.get("episode_no") else 900,
         height=46,
         radius=23,
     )
+    draw_episode_sticker(d, meta, skin)
 
     f_hook = _font(BOLD_FONT, 42)
     hook_headline = str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
@@ -569,8 +582,8 @@ def render_midpoint_hero_overlay(meta: dict, angle_index: int, out_png: Path) ->
     im.save(out_png)
 
 
-def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
-    """Transparent RGBA daylight browser shell overlaid on frosted live moving background for Scene 3."""
+def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path, ui_frame: str = "browser") -> None:
+    """Transparent RGBA daylight browser shell (or smartphone bezel) overlaid on frosted live moving background for Scene 3."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
@@ -591,6 +604,11 @@ def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -
     for idx_h, ln in enumerate(_wrap_lines(d, ui_heading, _font(BOLD_FONT, 33), max_width=846, max_lines=1)):
         _draw_stroked_text(d, (64, 178 + idx_h * 40), ln, _font(BOLD_FONT, 33), fill=(255, 255, 255, 255), stroke_width=4)
 
+    if ui_frame == "phone":
+        draw_phone_frame(d, skin, (72, 288, 836, 1036))
+        im.save(out_png)
+        return
+
     # Crisp white daylight browser frame (x=60..920, y=232..1338 -> inner UI viewport 836x1036 at x=72, y=288)
     d.rounded_rectangle((60, 232, 920, 1338), radius=26, fill=(255, 255, 255, 248), outline=skin["card_border"], width=4)
     d.rounded_rectangle((76, 244, 904, 280), radius=12, fill=(241, 245, 249, 255))
@@ -602,7 +620,7 @@ def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path) -
     im.save(out_png)
 
 
-def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, cta_text: str = "") -> None:
     """Transparent RGBA High-Converting Bio-Funnel Action Card (`@ecobackde -> getecoback.com/go`) over moving footage."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -646,7 +664,13 @@ def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path) -
     tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
     for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 25), max_width=740, max_lines=2)):
         d.text((116, 1068 + idx_t * 34), ln, font=_font(BOLD_FONT, 25), fill=(167, 243, 208, 255))
-    d.text((116, 1196), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
+    if cta_text:
+        _draw_pill_badge(
+            d, 116, 1150, cta_text, _font(BOLD_FONT, 23), skin["pill_bg"], skin["pill_fg"], max_right=868, height=52, radius=26
+        )
+        d.text((116, 1222), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 21), fill=(209, 250, 229, 255))
+    else:
+        d.text((116, 1196), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
 
     im.save(out_png)
 
@@ -657,8 +681,12 @@ def render_subtitle_overlay(
     total_steps: int,
     angle_index: int,
     out_png: Path,
+    style: str = "dark_box",
 ) -> None:
     """Brisk 2-line max RGBA floating phrase caption at y=1370 (clear of right icons & bottom bar)."""
+    if style in {"pop_chip", "accent_bar"}:
+        render_caption_variant(text, step_idx, total_steps, FORMAT_SKINS[angle_index % len(FORMAT_SKINS)], style, out_png)
+        return
     im = Image.new("RGBA", (1080, 196), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
@@ -773,7 +801,17 @@ def _prepare_broll_video_source(
     )
 
 
-def _overlay_png_on_video(bg_mp4: Path, ov_png: Path, dur_sec: float, out_mp4: Path) -> None:
+def _overlay_png_on_video(
+    bg_mp4: Path,
+    ov_png: Path,
+    dur_sec: float,
+    out_mp4: Path,
+    *,
+    transition: str = "cut",
+    entrance: str = "none",
+) -> None:
+    bg_pre = transition_prefilter(transition, FPS)
+    ov_pre, ov_x, ov_y = entrance_overlay(entrance)
     subprocess.run(
         [
             "ffmpeg",
@@ -791,7 +829,8 @@ def _overlay_png_on_video(bg_mp4: Path, ov_png: Path, dur_sec: float, out_mp4: P
             "-i",
             str(ov_png),
             "-filter_complex",
-            f"[0:v]fps={FPS},setsar=1[bg];[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
+            f"[0:v]fps={FPS},{bg_pre}setsar=1[bg];[1:v]{ov_pre}format=rgba[ov];"
+            f"[bg][ov]overlay=x={ov_x}:y={ov_y}:shortest=1,format=yuv420p[v]",
             "-map",
             "[v]",
             "-t",
@@ -823,9 +862,14 @@ def render_hybrid_short(
     raw_veo_mp4: Path | None = None,
     raw_veo_b_mp4: Path | None = None,
     capture_script_path: Path | None = None,
+    creative_index: int | None = None,
 ) -> dict:
-    """Assemble the 24-29s Cinema-First Dual-Veo Hybrid MP4 with 4 editorial skins & 2-line dynamic captions."""
+    """Assemble the 24-29s Cinema-First Dual-Veo Hybrid MP4 with 4 editorial skins x 5 creative packs & dynamic captions."""
     work_dir.mkdir(parents=True, exist_ok=True)
+    pack = get_creative_pack(creative_index if creative_index is not None else angle_index)
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    transition = str(pack["transition"])
+    entrance = str(pack["entrance"])
     voice = VOICE_POOL[voice_index % len(VOICE_POOL)]
     beats = [str(b).strip() for b in (meta.get("beats") or []) if str(b).strip()][:6]
     route = urlparse(target_url).path or "/"
@@ -884,8 +928,12 @@ def render_hybrid_short(
     bg_s1a = work_dir / "bg_s1a.mp4"
     _prepare_broll_video_source(clip_a_src, fb_a, d_s1a, bg_s1a, crop_mode="full")
     ov_s1a = work_dir / "ov_s1a.png"
-    render_hook_top_overlay(meta, angle_index, ov_s1a)
+    if pack["hook_style"] == "stroked_top":
+        render_hook_top_overlay(meta, angle_index, ov_s1a)
+    else:
+        render_hook_variant(meta, skin, pack, ov_s1a)
     seg_s1a = work_dir / "seg_s1a.mp4"
+    # Frame 0 must already show the full hook (scroll-stopper / first-frame preview): no entrance, no flash.
     _overlay_png_on_video(bg_s1a, ov_s1a, d_s1a, seg_s1a)
 
     # 4. Segment 1B: 1.18x Optical Punch-In on Clip A + compact floating Trap HUD
@@ -894,7 +942,7 @@ def render_hybrid_short(
     ov_s1b = work_dir / "ov_s1b.png"
     render_beat2_trap_overlay(meta, angle_index, ov_s1b)
     seg_s1b = work_dir / "seg_s1b.mp4"
-    _overlay_png_on_video(bg_s1b, ov_s1b, d_s1b, seg_s1b)
+    _overlay_png_on_video(bg_s1b, ov_s1b, d_s1b, seg_s1b, transition=transition, entrance=entrance)
 
     # 5. Segment 2 (Covers 50% Midpoint Thumbnail!): Full-bleed Clip B Macro + Distinct Skin Hero Badge
     bg_s2 = work_dir / "bg_s2.mp4"
@@ -907,14 +955,16 @@ def render_hybrid_short(
     ov_s2 = work_dir / "ov_s2_midpoint.png"
     render_midpoint_hero_overlay(meta, angle_index, ov_s2)
     seg_s2 = work_dir / "seg_s2.mp4"
-    _overlay_png_on_video(bg_s2, ov_s2, d_s2, seg_s2)
+    _overlay_png_on_video(bg_s2, ov_s2, d_s2, seg_s2, transition=transition, entrance=entrance)
 
     # 6. Segment 3: Frosted moving footage backdrop + 2x retina Playwright live calculator card
     bg_s3 = work_dir / "bg_s3.mp4"
     _prepare_broll_video_source(clip_b_src or clip_a_src, fb_a, d_s3, bg_s3, crop_mode="frosted_glass")
     ov_s3 = work_dir / "ov_s3_browser.png"
-    render_scene3_browser_overlay(meta, angle_index, ov_s3)
+    render_scene3_browser_overlay(meta, angle_index, ov_s3, ui_frame=str(pack["ui_frame"]))
     seg_s3 = work_dir / "seg_s3.mp4"
+    ui_motion = ui_push_in_filter(836, 1036, FPS) if pack["ui_push_in"] else ""
+    s3_bg_pre = transition_prefilter(transition, FPS)
     ui_offset = float(ui_meta.get("offsetSec") or 0.0)
     subprocess.run(
         [
@@ -937,9 +987,9 @@ def render_hybrid_short(
             "-i",
             str(ui_meta["videoPath"]),
             "-filter_complex",
-            f"[0:v]fps={FPS},setsar=1[bg];"
+            f"[0:v]fps={FPS},{s3_bg_pre}setsar=1[bg];"
             "[bg][1:v]overlay=0:0:shortest=1[chrome];"
-            f"[2:v]scale=836:1036:force_original_aspect_ratio=decrease,pad=836:1036:(ow-iw)/2:(oh-ih)/2:color=white,fps={FPS},setsar=1[ui];"
+            f"[2:v]scale=836:1036:force_original_aspect_ratio=increase:flags=lanczos,crop=836:1036:(iw-ow)/2:0,fps={FPS},{ui_motion}setsar=1[ui];"
             "[chrome][ui]overlay=72:288:shortest=1,format=yuv420p[v]",
             "-map",
             "[v]",
@@ -963,9 +1013,9 @@ def render_hybrid_short(
     bg_s4 = work_dir / "bg_s4.mp4"
     _prepare_broll_video_source(clip_a_src or clip_b_src, fb_b, d_s4, bg_s4, crop_mode="frosted_glass")
     ov_s4 = work_dir / "ov_s4_endcard.png"
-    render_scene4_endcard_overlay(meta, angle_index, ov_s4)
+    render_scene4_endcard_overlay(meta, angle_index, ov_s4, cta_text=cta_line_for(pack))
     seg_s4 = work_dir / "seg_s4.mp4"
-    _overlay_png_on_video(bg_s4, ov_s4, d_s4, seg_s4)
+    _overlay_png_on_video(bg_s4, ov_s4, d_s4, seg_s4, transition=transition, entrance=entrance)
 
     # 8. Concatenate all 5 seamless 1080x1920 video segments
     concat_list = work_dir / "concat_list.txt"
@@ -1004,7 +1054,7 @@ def render_hybrid_short(
 
     for idx, (st, en, sub_txt) in enumerate(sub_events):
         sub_png = work_dir / f"sub_card_{idx}.png"
-        render_subtitle_overlay(sub_txt, idx, len(sub_events), angle_index, sub_png)
+        render_subtitle_overlay(sub_txt, idx, len(sub_events), angle_index, sub_png, style=str(pack["caption_style"]))
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total_dur:.2f}", "-i", str(sub_png)]
         nxt = f"vsub{idx}"
         end_vis = min(total_dur, en + (0.08 if idx == len(sub_events) - 1 else 0.0))
@@ -1076,4 +1126,5 @@ def render_hybrid_short(
         "segment_durations": [d_s1a, d_s1b, d_s2, d_s3, d_s4],
         "mix_wav": str(mix_wav),
         "ui_capture": ui_meta,
+        "creative_pack": pack,
     }
