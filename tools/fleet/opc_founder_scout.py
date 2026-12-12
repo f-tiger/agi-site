@@ -233,6 +233,8 @@ def build_six_stage_flywheel(
                 "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
                 "https://www.sitebrunch.com/en/facts/en-301-549",
                 "https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa",
+                "https://www.complyloft.com/blog/en-301-549-v4-1-1-what-changes-for-documents",
+                "https://www.sitecockpit.com/en/lexicon/en-301-549",
                 "https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node",
             ],
         },
@@ -244,8 +246,10 @@ def build_six_stage_flywheel(
             "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
             "verified_external_references": [
                 "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813",
                 "https://www.ledgerconsortium.com/news/battery-passport-2027/",
                 "https://base-batterypassport.com/blog/regulations-4/battery-passport-regulations-standards-specifications-162",
+                "https://greencalculus.com/standards/eu-digital-product-passport/",
             ],
         },
         "baipiaoji_founder_pool": {
@@ -266,7 +270,11 @@ def build_six_stage_flywheel(
             "verified_dp_models": verified_winter_count,
             "uncaptured_null_asin_count": len(uncaptured_winter_models),
             "uncaptured_high_intent_models": uncaptured_winter_models,
-            "de_electricity_rate_context": "Dec 2026 DE existing customer avg 36.4 ct/kWh & Grundversorgung 41.47-42.83 ct/kWh vs 27-34.1 ct/kWh new 12m tariffs (8%-26% / ~€284-€850+/yr switching upside under EnWG § 20a 24h switching; EEX Day Ahead Dec 2026 hit 322 €/MWh).",
+            "de_electricity_rate_context": (
+                "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg vs 29.4 ct/kWh new-customer ref; "
+                "Grundversorgung runs ~40.37-42 ct/kWh vs ~25-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€386/yr savings at 3,500 kWh under EnWG § 20a 24h switching), "
+                "while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk."
+            ),
             "de_rising_probes": de_probe_signals[:5],
             "b2b_agent_eval_radar_hits": niche_hits[:5],
             "storage_veto_enforced": True,
@@ -288,8 +296,8 @@ def build_six_stage_flywheel(
     ext_unlocks_ok = int(sr_web.get("externalUnlocksOk") or 0)
 
     # Forensic CI E2E mock-Creem pollution strip:
-    # siteready-ai/tests/e2e/global-setup.ts boots `next dev` with NODE_ENV=development and
-    # omits SITEReady_MCP_TELEMETRY_URL=disabled / x-probe, emitting 1 scan + 2 checkouts + 1 mock unlock per CI run.
+    # Before commit 71cc05c (2026-12-11T23:10Z), siteready-ai/tests/e2e/global-setup.ts booted `next dev`
+    # with NODE_ENV=development and omitted SITEReady_MCP_TELEMETRY_URL=disabled, emitting 1 scan + 2 checkouts + 1 mock unlock per CI run.
     unreconciled_mock_or_ci_unlocks = max(0, ext_unlocks_ok - (verified_paid_orders + zero_dollar_promo_orders))
     suspected_ci_e2e_polluted_scans = min(ext_scans_ok, unreconciled_mock_or_ci_unlocks)
     suspected_ci_e2e_polluted_checkouts = min(ext_checkout_starts, 2 * unreconciled_mock_or_ci_unlocks)
@@ -307,7 +315,9 @@ def build_six_stage_flywheel(
     sr_unpaid_checkout_gap = max(0, estimated_real_checkout_starts_7d - effective_paid_or_promo_completions)
     bpj_unpaid_checkout_gap = max(0, (bpj_card_drafts - bpj_card_paid) + (bpj_web3_intents - bpj_web3_paid))
 
-    rails = ((cmo.get("railHealth") or {}).get("rails")) or {}
+    rail_health_obj = cmo.get("railHealth") or {}
+    rails = rail_health_obj.get("rails") or {}
+    rail_alerts = rail_health_obj.get("alerts") or []
     fatal_payment_rail_down = any(
         rails.get(k) is False for k in ("bpjDualRail990", "bpjWeb3WatchHealthy", "siteReadyPricingMd")
     )
@@ -351,14 +361,16 @@ def build_six_stage_flywheel(
                 "id": "CEO_CASH_3_DE_ENWG20A_TARIFF_CPA_URL",
                 "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
                 "est_minutes": 5,
-                "locked_cash_value": "€20–€55+ CPA per German household electricity switch (EnWG § 20a 24h switching; Verivox pays out monthly from €1 balance; Dec 2026 Grundversorgung 41.47–42.83 vs 27–34.1 ct/kWh new tariffs)",
+                "locked_cash_value": "€20–€55+ CPA per German household electricity switch (EnWG § 20a 24h switching; Verivox pays out monthly from €1 balance; verified DE avg 37.0 vs 29.4 ct/kWh & Grundversorgung ~40.37–42 vs ~25–30 ct/kWh)",
                 "blocker_detail": "sites/getecoback/data/energy-partner.json partnerUrl is empty",
                 "action": "Register free in 2 min at https://www.verivox.de/partnerprogramm/ (or Tarifcheck / CHECK24) and paste electricity click-out affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`.",
                 "verified_sources": [
                     "https://www.verivox.de/partnerprogramm/",
-                    "https://www.verivox.de/strom/strompreise/",
-                    "https://strom-report.com/strompreise/",
-                    "https://www.stromauskunft.de/strompreise/",
+                    "https://checkalle.de/electricity-deals-germany/",
+                    "https://checkalle.de/electricity-price-forecast-2026/",
+                    "https://pvprosolar.de/en/energy-cost-trends/",
+                    "https://finber.de/en/electricity-prices-germany/",
+                    "https://www.roic.ai/news/german-households-brace-for-sharpest-energy-tariff-hike-since-2022-crisis-12-04-2026",
                     "https://www.100partnerprogramme.de/p/verivox-de-4739/",
                 ],
             }
@@ -391,6 +403,9 @@ def build_six_stage_flywheel(
 
     d1_gen_str = str(d1_budget.get("generated") or "")
     d1_is_pre_fix = bool(d1_gen_str and d1_gen_str < LATEST_D1_CACHE_MITIGATION_UTC)
+    d1_yday_pct_p = float(((d1_budget.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
+    d1_today_pace_p = float(((d1_budget.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
+    d1_tds_yday_p = int((((d1_budget.get("yesterday") or {}).get("by_db")) or {}).get("dollscout-events", {}).get("rows_read") or 0)
     v2_sent_count = int(outreach.get("campaignSent") or 0)
     sr_mcp_preview = d1_cmo.get("siteReadyMcp7d") or {}
     mcp_ext_preview = int(sr_mcp_preview.get("externalUnverifiedCalls") or 0)
@@ -405,7 +420,7 @@ def build_six_stage_flywheel(
         },
         {
             "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
-            "reason": f"Estimated real SiteReady externalScansOk={estimated_real_scans_7d} (raw={ext_scans_ok} minus {suspected_ci_e2e_polluted_scans} CI test:e2e runs, < 50 sample lock), v2 outreach sent={v2_sent_count}/30, and active {directive_mode_str} forbids frontend edits.",
+            "reason": f"Estimated real SiteReady externalScansOk={estimated_real_scans_7d} (raw={ext_scans_ok} minus {suspected_ci_e2e_polluted_scans} historical CI test:e2e runs, < 50 sample lock), v2 outreach sent={v2_sent_count}/30, and active {directive_mode_str} forbids frontend edits.",
         },
         {
             "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
@@ -413,21 +428,30 @@ def build_six_stage_flywheel(
         },
         {
             "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-            "reason": f"Strip {mcp_foam_pct_preview}% MCP registry crawler initialize+tools/list foam ({mcp_hs_preview}/{mcp_ext_preview}), {zero_dollar_promo_orders} $0 promo unlock, and {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} siteready-ai CI test:e2e mock-Creem telemetry pollution; freeze thedollscout features strictly at 3-order keepalive.",
+            "reason": f"Strip {mcp_foam_pct_preview}% MCP registry crawler initialize+tools/list foam ({mcp_hs_preview}/{mcp_ext_preview}), {zero_dollar_promo_orders} $0 promo unlock, and {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive.",
         },
         {
             "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
-            "reason": f"siteready-ai shipped Round-2..5 EU Battery DPP & Autonomous COO UI/schema commits while verifiedNetUsd=${verified_net_usd:.2f} and DB_EU shares ecoback-events; freeze all further EU Battery / COO UI edits until first verified paid order > $0.",
+            "reason": f"siteready-ai shipped Round-2..10 EU Battery DPP / COO / SEO-GEO commits and agi-site shipped unapproved UI/component commits while verifiedNetUsd=${verified_net_usd:.2f} and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0.",
         },
         {
             "id": "KILL_PRE_FIX_D1_PANIC_REFACTOR" if d1_is_pre_fix else "KILL_REDUNDANT_TDS_D1_CHURN",
             "reason": (
                 f"Committed fleet-d1-budget.json ({d1_gen_str or 'unknown'}) predates ea59ee5 ({LATEST_D1_CACHE_MITIGATION_UTC}); refuse redundant cache churn until post-rollover reading."
                 if d1_is_pre_fix
-                else f"Post-ea59ee5 snapshot ({d1_gen_str}) verified dollscout-events dropped to {int((((d1_budget.get('yesterday') or {}).get('by_db') or {}).get('dollscout-events') or {}).get('rows_read') or 0)} rows/day (<=220k target) & pace is {float(((d1_budget.get('today') or {}).get('pct_of_limit_at_pace')) or 0.0)}%; do NOT churn tds cache again (watch baipiaoji-hits & shared ecoback-events instead)."
+                else (
+                    f"Post-ea59ee5 snapshot ({d1_gen_str}) verified full-day yesterday={d1_yday_pct_p}% (<=50% target) & dollscout-events={d1_tds_yday_p:,} rows/day (<=220k target); "
+                    f"even with today_pace={d1_today_pace_p}% at snapshot, do NOT re-churn thedollscout cache — isolate baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+                )
             ),
         },
     ]
+
+    remote_mcp_drift_note = (
+        "cmo-monitor flagged siteready_remote_mcp_unavailable because tools/cmo-monitor/run_cmo_loop.mjs:541 checks serverInfo.version === '1.0.0', whereas Round-8 (9a52533) bumped /api/mcp MCP_SERVER_VERSION to '1.1.0' (endpoint returns HTTP 200 JSON-RPC live)."
+        if rails.get("siteReadyRemoteMcp") is False
+        else "All monitored rails green."
+    )
 
     s2 = {
         "has_critical_human_cash_blocker": len(ceo_blockers) > 0,
@@ -454,7 +478,7 @@ def build_six_stage_flywheel(
                 "suspected_ci_e2e_polluted_checkout_starts": suspected_ci_e2e_polluted_checkouts,
                 "estimated_real_external_scans_7d": estimated_real_scans_7d,
                 "estimated_real_external_checkout_starts_7d": estimated_real_checkout_starts_7d,
-                "root_cause": "siteready-ai/tests/e2e/global-setup.ts starts next dev with NODE_ENV=development without SITEReady_MCP_TELEMETRY_URL=disabled or x-probe, emitting 1 scan + 2 mock checkouts + 1 mock unlock per CI run.",
+                "root_cause": "Historical 7d rolling window retains mock counts emitted before commit 71cc05c (2026-12-11T23:10Z) injected SITEReady_MCP_TELEMETRY_URL=disabled into siteready-ai/tests/e2e/global-setup.ts; webFunnel held flat at 17/34/17 post-patch.",
             },
             "siteready_external_checkout_starts_7d": ext_checkout_starts,
             "siteready_external_checkout_errors_7d": ext_checkout_errors,
@@ -464,6 +488,12 @@ def build_six_stage_flywheel(
             "bpj_web3_intents_7d": bpj_web3_intents,
             "bpj_web3_paid_orders": bpj_web3_paid,
             "bpj_unpaid_checkout_dropoff_gap": bpj_unpaid_checkout_gap,
+            "rail_health_snapshot": {
+                "rails": rails,
+                "alerts": rail_alerts,
+                "fatal_payment_rail_down": fatal_payment_rail_down,
+                "remote_mcp_drift_diagnosis": remote_mcp_drift_note,
+            },
             "mor_friction_mitigation_live": {
                 "tax_mode": "inclusive (eliminates +19% EU VAT last-step price jump on $9.90/$29/$99)",
                 "abandoned_cart_recovery_enabled": True,
@@ -480,11 +510,14 @@ def build_six_stage_flywheel(
     sub_funnel = d1_cmo.get("submitFunnel7d") or {}
     post_submit_views = int(sub_funnel.get("submitPostViews") or 0)
     sr_clicks_from_bpj = int(sub_funnel.get("siteReadyClicks") or 0)
+    bpj_ad_page_views = int(sub_funnel.get("adPageViews") or 0)
+    bpj_vendor_dismissals = int(sub_funnel.get("vendorWaitDismissals") or 0)
 
     sr_mcp = d1_cmo.get("siteReadyMcp7d") or {}
     mcp_ext_total = int(sr_mcp.get("externalUnverifiedCalls") or 0)
     mcp_handshakes = int(sr_mcp.get("handshakeAndListCalls") or 0)
     mcp_actual_tools = int(sr_mcp.get("actualAuditToolCalls") or 0)
+    mcp_unsupported = int(sr_mcp.get("unsupportedMethodCalls") or 0)
     mcp_by_tool = sr_mcp.get("byTool") or {}
     mcp_crawler_foam_pct = round((mcp_handshakes / mcp_ext_total) * 100.0, 2) if mcp_ext_total > 0 else 0.0
     mcp_actual_work_pct = round((mcp_actual_tools / mcp_ext_total) * 100.0, 2) if mcp_ext_total > 0 else 0.0
@@ -499,12 +532,14 @@ def build_six_stage_flywheel(
             "siteready_external_checkout_starts_7d": ext_checkout_starts,
             "siteready_estimated_real_checkout_starts_7d": estimated_real_checkout_starts_7d,
             "bpj_post_submit_views_7d": post_submit_views,
+            "bpj_ad_page_views_7d": bpj_ad_page_views,
+            "bpj_vendor_wait_dismissals_7d": bpj_vendor_dismissals,
             "bpj_to_siteready_clicks_7d": sr_clicks_from_bpj,
             "bottleneck_verdict": (
                 f"After stripping {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} "
                 f"CI test:e2e mock runs from raw ({ext_scans_ok}/{ext_checkout_starts}/{ext_unlocks_ok}), "
                 f"real top-of-funnel stands at ~{estimated_real_scans_7d} scan / {estimated_real_checkout_starts_7d} starts "
-                f"(bpj->siteready clicks={sr_clicks_from_bpj} across {post_submit_views} views); "
+                f"(bpj->siteready clicks={sr_clicks_from_bpj} across {post_submit_views} views; adPageViews={bpj_ad_page_views}, drafts={bpj_card_drafts}); "
                 "every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links."
             ),
             "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack",
@@ -512,6 +547,7 @@ def build_six_stage_flywheel(
         "mcp_foam_stripping": {
             "external_total_calls_7d": mcp_ext_total,
             "handshake_and_list_crawler_calls_7d": mcp_handshakes,
+            "unsupported_method_calls_7d": mcp_unsupported,
             "crawler_foam_share_pct": mcp_crawler_foam_pct,
             "actual_audit_tool_calls_7d": mcp_actual_tools,
             "actual_business_signal_pct": mcp_actual_work_pct,
@@ -564,6 +600,52 @@ def build_six_stage_flywheel(
     # ------------------------------------------------------------------
     # S4: Lean Fulfillment Gate & IC Code-Freeze Enforcement
     # ------------------------------------------------------------------
+    d1_gen = str(d1_budget.get("generated") or "")
+    d1_predates_cache_fix = bool(d1_gen and d1_gen < LATEST_D1_CACHE_MITIGATION_UTC)
+    d1_yesterday_pct = float(((d1_budget.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
+    d1_yesterday_rows = int(((d1_budget.get("yesterday") or {}).get("rows_read")) or 0)
+    d1_today_pace_pct = float(((d1_budget.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
+    d1_today_hours = float(((d1_budget.get("today") or {}).get("hours_elapsed")) or 0.0)
+    d1_verdict_str = str(d1_budget.get("verdict") or "unknown")
+    d1_by_db = ((d1_budget.get("yesterday") or {}).get("by_db")) or {}
+    d1_today_by_db = ((d1_budget.get("today") or {}).get("by_db")) or {}
+
+    bpj_reads_yday = int((d1_by_db.get("baipiaoji-hits") or {}).get("rows_read") or 0)
+    tds_reads_yday = int((d1_by_db.get("dollscout-events") or {}).get("rows_read") or 0)
+    eco_reads_yday = int((d1_by_db.get("ecoback-events") or {}).get("rows_read") or 0)
+    agi_reads_yday = int((d1_by_db.get("agiscorecard-events") or {}).get("rows_read") or 0)
+    bpj_reads_today = int((d1_today_by_db.get("baipiaoji-hits") or {}).get("rows_read") or 0)
+    eco_reads_today = int((d1_today_by_db.get("ecoback-events") or {}).get("rows_read") or 0)
+    bpj_share_pct = round((bpj_reads_yday / d1_yesterday_rows) * 100.0, 1) if d1_yesterday_rows > 0 else 0.0
+
+    due_soon_bets: list[dict[str, Any]] = []
+    for b in ((bets_doc or {}).get("bets") or []):
+        if not isinstance(b, dict) or b.get("status") != "open":
+            continue
+        due_str = str(b.get("due") or "")
+        try:
+            due_d = dt.date.fromisoformat(due_str)
+        except ValueError:
+            continue
+        days_left = (due_d - today_utc).days
+        if days_left <= 3:
+            due_soon_bets.append(
+                {
+                    "id": b.get("id"),
+                    "site": b.get("site"),
+                    "due": due_str,
+                    "days_remaining": days_left,
+                    "metric": b.get("metric"),
+                    "threshold": b.get("threshold"),
+                }
+            )
+    due_soon_bets.sort(key=lambda x: (x.get("days_remaining", 99), str(x.get("id") or "")))
+    due_bets_summary = (
+        ", ".join(f"{b['id']} ({b['due']}, T-{b['days_remaining']}d)" for b in due_soon_bets)
+        if due_soon_bets
+        else "none"
+    )
+
     directive_mode = str(ic_directive.get("directive_mode") or "CODE_FREEZE_DISTRIBUTION_ONLY")
     is_ui_frozen = directive_mode in (
         "CODE_FREEZE_DISTRIBUTION_ONLY",
@@ -601,14 +683,19 @@ def build_six_stage_flywheel(
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": f"Monitor <=15/day S-Tier v2 founder outreach (sent={v2_sent_count}/30) with prefilled ?url= audit deep-links & 30-email 0-conversion circuit breaker.",
+            "summary": f"Monitor <=15/day S-Tier v2 founder outreach (sent={v2_sent_count}/30; enforce 30-email 0-conversion circuit breaker) with prefilled ?url= audit deep-links.",
         },
         {
-            "id": "INIT_DUE_BETS_PRECHECK_AND_CI_POLLUTION_FLAG",
+            "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": "Pre-audit due-soon bets (eco-schimmel-fenster-1213 on 12-13 & after35-reveal-1214 on 12-14 without expanding frozen subsites), inspect baipiaoji-hits 1.79M D1 reads, and flag siteready-ai/tests/e2e/global-setup.ts CI telemetry leak for 22:00 IC authorization.",
+            "summary": (
+                f"Verify fresh D1 rollover after today_pace={d1_today_pace_pct}% ({d1_verdict_str} at {d1_today_hours}h; "
+                f"baipiaoji-hits={bpj_reads_yday:,} yday/{bpj_reads_today:,} today & shared DB_EU ecoback-events={eco_reads_today:,} today; do NOT churn tds cache), "
+                f"fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), "
+                f"and settle/precheck due bets without expanding frozen subsites: {due_bets_summary}."
+            ),
         },
         {
             "id": "INIT_SPECULATIVE_LANDING_UI_REWRITE",
@@ -622,7 +709,7 @@ def build_six_stage_flywheel(
             "requires_ui_code": True,
             "s2_cash_cleared": False,
             "s3_wedge_cleared": False,
-            "summary": "Additional EU Battery DPP / Autonomous COO frontend UI/copy iterations before verifiedNetUsd > $0.",
+            "summary": "Additional EU Battery DPP / Autonomous COO / Round-6..10 frontend UI/copy iterations before verifiedNetUsd > $0.",
         },
         {
             "id": "INIT_NEW_SUBSITE_FROM_RISING_PROBES",
@@ -658,28 +745,6 @@ def build_six_stage_flywheel(
                     "id": cand["id"],
                     "blocked_from_s4_engineering": False,
                     "summary": cand["summary"],
-                }
-            )
-
-    due_soon_bets: list[dict[str, Any]] = []
-    for b in ((bets_doc or {}).get("bets") or []):
-        if not isinstance(b, dict) or b.get("status") != "open":
-            continue
-        due_str = str(b.get("due") or "")
-        try:
-            due_d = dt.date.fromisoformat(due_str)
-        except ValueError:
-            continue
-        days_left = (due_d - today_utc).days
-        if days_left <= 3:
-            due_soon_bets.append(
-                {
-                    "id": b.get("id"),
-                    "site": b.get("site"),
-                    "due": due_str,
-                    "days_remaining": days_left,
-                    "metric": b.get("metric"),
-                    "threshold": b.get("threshold"),
                 }
             )
 
@@ -763,19 +828,6 @@ def build_six_stage_flywheel(
     # ------------------------------------------------------------------
     # S6: Cold-Blooded Unit Economics & Capital Reallocation
     # ------------------------------------------------------------------
-    d1_gen = str(d1_budget.get("generated") or "")
-    d1_predates_cache_fix = bool(d1_gen and d1_gen < LATEST_D1_CACHE_MITIGATION_UTC)
-    d1_yesterday_pct = float(((d1_budget.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
-    d1_yesterday_rows = int(((d1_budget.get("yesterday") or {}).get("rows_read")) or 0)
-    d1_today_pace_pct = float(((d1_budget.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
-    d1_by_db = ((d1_budget.get("yesterday") or {}).get("by_db")) or {}
-
-    bpj_reads_yday = int((d1_by_db.get("baipiaoji-hits") or {}).get("rows_read") or 0)
-    tds_reads_yday = int((d1_by_db.get("dollscout-events") or {}).get("rows_read") or 0)
-    eco_reads_yday = int((d1_by_db.get("ecoback-events") or {}).get("rows_read") or 0)
-    agi_reads_yday = int((d1_by_db.get("agiscorecard-events") or {}).get("rows_read") or 0)
-    bpj_share_pct = round((bpj_reads_yday / d1_yesterday_rows) * 100.0, 1) if d1_yesterday_rows > 0 else 0.0
-
     ts_by_site = {
         s.get("site"): (s.get("by_source") or {})
         for s in (traffic_sources.get("sites") or [])
@@ -792,7 +844,7 @@ def build_six_stage_flywheel(
             "tier": "DOUBLE_DOWN",
             "external_visits_28d": _ext_organic("getecoback"),
             "d1_rows_read_yesterday": eco_reads_yday,
-            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads.",
+            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today).",
         },
         {
             "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
@@ -813,36 +865,47 @@ def build_six_stage_flywheel(
             "tier": "MAINTENANCE_ONLY",
             "external_visits_28d": _ext_organic("agiscorecard"),
             "d1_rows_read_yesterday": agi_reads_yday,
-            "rationale": "Owner-alerts 1800s aggregateCache deployed (417k/d); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com.",
+            "rationale": f"Owner-alerts 1800s aggregateCache deployed ({agi_reads_yday:,}/d); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com.",
         },
     ]
 
-    anti_thrash_rule = (
-        f"Do NOT panic-refactor cached endpoints using a snapshot generated before {LATEST_D1_CACHE_MITIGATION_UTC} "
-        "(ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after "
-        f"{LATEST_D1_CACHE_MITIGATION_UTC} first."
-        if d1_predates_cache_fix
-        else (
-            f"Post-ea59ee5 snapshot ({d1_gen}) confirms dollscout-events fell to {tds_reads_yday:,} rows/d (<=220k) & today pace={d1_today_pace_pct}% (<=50% target). "
+    if d1_predates_cache_fix:
+        anti_thrash_rule = (
+            f"Do NOT panic-refactor cached endpoints using a snapshot generated before {LATEST_D1_CACHE_MITIGATION_UTC} "
+            "(ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after "
+            f"{LATEST_D1_CACHE_MITIGATION_UTC} first."
+        )
+    elif d1_today_pace_pct > 55.0 or d1_verdict_str == "error":
+        anti_thrash_rule = (
+            f"Post-ea59ee5 full-day yesterday ({d1_yesterday_pct}% = {d1_yesterday_rows:,} rows <= 50% target; dollscout-events={tds_reads_yday:,} <= 220k) proved tds cache works, "
+            f"BUT today ({d1_gen}, {d1_today_hours}h elapsed) pace spiked to {d1_today_pace_pct}% ({d1_verdict_str}): baipiaoji-hits={bpj_reads_today:,} & shared DB_EU ecoback-events={eco_reads_today:,}. "
+            "Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%."
+        )
+    else:
+        anti_thrash_rule = (
+            f"Post-ea59ee5 snapshot ({d1_gen}) confirms dollscout-events fell to {tds_reads_yday:,} rows/d (<=220k), yesterday={d1_yesterday_pct}% (<=50%) & today pace={d1_today_pace_pct}% (<=50% target). "
             f"Do NOT re-churn thedollscout cache; monitor baipiaoji-hits ({bpj_reads_yday:,}, {bpj_share_pct}%) & DB_EU shared ecoback-events ({eco_reads_yday:,})."
         )
-    )
 
     s6 = {
         "d1_quota_freshness_audit": {
             "snapshot_generated_at": d1_gen,
             "latest_cache_mitigation_deployed_at": LATEST_D1_CACHE_MITIGATION_UTC,
             "snapshot_predates_latest_cache_fix": d1_predates_cache_fix,
+            "d1_verdict": d1_verdict_str,
+            "d1_hours_elapsed_today": d1_today_hours,
             "yesterday_pct_of_free_limit": d1_yesterday_pct,
             "today_pace_pct_at_snapshot": d1_today_pace_pct,
             "baipiaoji_hits_rows_read_yesterday": bpj_reads_yday,
+            "baipiaoji_hits_rows_read_today_partial": bpj_reads_today,
             "baipiaoji_hits_share_pct": bpj_share_pct,
             "ecoback_events_rows_read_yesterday": eco_reads_yday,
+            "ecoback_events_rows_read_today_partial": eco_reads_today,
             "dollscout_events_rows_read_yesterday": tds_reads_yday,
             "anti_thrash_rule": anti_thrash_rule,
         },
         "portfolio_capital_allocation": allocations,
-        "feedback_into_next_s1": "Concentrate 80% of distribution energy on DE winter high-intent models + EnWG § 20a CPA + DACH BFSG § 14 / 15-30 outreach cohort; starve zero-cash UI & autonomous-COO tinkering.",
+        "feedback_into_next_s1": f"Concentrate 80% of distribution energy on DE winter high-intent models + EnWG § 20a CPA + DACH BFSG § 14 / {v2_sent_count}-30 outreach cohort; starve zero-cash UI & Round-6..10 autonomous-COO tinkering.",
     }
 
     return {
@@ -870,6 +933,15 @@ def build_v23_playbook(
 
     bm = s5["bloomberg_empirical_benchmark_hook"]
     null_models = s1["de_winter_bleeding_neck_models"]["uncaptured_high_intent_models"]
+    v2_sent = int(s1["baipiaoji_founder_pool"]["v2_campaign_sent"] or 0)
+    due_list = s4["due_soon_bets_within_3d"]
+    due_text = (
+        ", ".join(f"{b['id']} due {b['due']}" for b in due_list)
+        if due_list
+        else "none within 3d"
+    )
+    rail_snap = s2["cash_register_forensics"]["rail_health_snapshot"]
+    mcp_drift = rail_snap["rails"].get("siteReadyRemoteMcp") is False
 
     return {
         "schema_version": 23,
@@ -897,10 +969,11 @@ def build_v23_playbook(
             "eu_battery_dpp_2023_1542": s1["eu_battery_dpp_catalyst"]["verified_external_references"],
             "de_electricity_tariff_cpa": [
                 "https://www.verivox.de/partnerprogramm/",
-                "https://www.verivox.de/strom/strompreise/",
-                "https://strom-report.com/strompreise/",
-                "https://www.stromauskunft.de/strompreise/",
-                "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/",
+                "https://checkalle.de/electricity-deals-germany/",
+                "https://checkalle.de/electricity-price-forecast-2026/",
+                "https://pvprosolar.de/en/energy-cost-trends/",
+                "https://finber.de/en/electricity-prices-germany/",
+                "https://www.roic.ai/news/german-households-brace-for-sharpest-energy-tariff-hike-since-2022-crisis-12-04-2026",
                 "https://www.100partnerprogramme.de/p/verivox-de-4739/",
             ],
         },
@@ -913,14 +986,20 @@ def build_v23_playbook(
         # --- S4: Lean JTBD Fulfillment Gate & Tomorrow 07:00 CRO Single Shot ---
         "s4_lean_fulfillment_gate": s4,
         "tomorrow_0700_cro_single_highest_odds_shot": {
-            "priority": "P1_ZERO_UI_DE_WINTER_ASIN_INDEXNOW_AND_BETS_PRECHECK",
+            "priority": "P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS",
             "precondition": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
             "action": (
-                "1) Run 5-gate sync_asins.py (--browser --refresh --apply) for the 8 null-ASIN DE winter models "
-                "(keep honest /s?k= fallback on 503; obey storage_veto.txt); "
-                "2) Push canonical DE/US (extensionless) / SiteReady (/benchmarks, /eu-battery) pages with actual updates to IndexNow; "
-                "3) Precheck due-soon bets (eco-schimmel-fenster-1213 due 12-13, after35-reveal-1214 due 12-14 without expanding frozen subsites), "
-                "monitor pilot_990_v2_fasttrack (15/30 toward 30-email breaker) & baipiaoji-hits D1 reads, and escalate siteready-ai/tests/e2e/global-setup.ts CI telemetry pollution to 22:00 IC."
+                "1) Step 0 D1 Audit (zero UI / no tds re-churn): fetch fresh fleet-d1-budget snapshot to confirm whether today_pace="
+                f"{s6['d1_quota_freshness_audit']['today_pace_pct_at_snapshot']}% is 01:00Z heartbeat extrapolation vs sustained DB_EU/baipiaoji-hits polling; "
+                "2) Zero-UI Monitor Fix: "
+                + (
+                    "update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); "
+                    if mcp_drift
+                    else "confirm all 7 cmo-monitor rails stay green; "
+                )
+                + "3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the "
+                f"{len(null_models)} null-ASIN DE winter models (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+                f"4) Settle/precheck due bets without expanding frozen subsites ({due_text}) and enforce the 30-email 0-conversion circuit breaker on pilot_990_v2_fasttrack ({v2_sent}/30 sent)."
             ),
             "due_soon_bets_within_3d": s4["due_soon_bets_within_3d"],
             "ui_edits_allowed": False,
@@ -954,9 +1033,14 @@ def build_v23_playbook(
                 ],
             },
             "step_2_indexnow_high_dp_push": s3["affiliate_direct_dp_watercourses"],
-            "step_3_stier_v2_cohort_and_ci_flag": (
-                f"Monitor pilot_990_v2_fasttrack ({s1['baipiaoji_founder_pool']['v2_campaign_sent']}/30 sent, <=15/day, 30-email 0-conversion circuit breaker); "
-                "flag siteready-ai/tests/e2e/global-setup.ts (NODE_ENV=development without SITEReady_MCP_TELEMETRY_URL=disabled) for 22:00 IC test-harness remediation."
+            "step_3_stier_v2_cohort_and_monitor_hygiene": (
+                f"Monitor pilot_990_v2_fasttrack ({v2_sent}/30 sent, <=15/day, 30-email 0-conversion circuit breaker); "
+                + (
+                    "fix tools/cmo-monitor/run_cmo_loop.mjs:541 hardcoded serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0; "
+                    if mcp_drift
+                    else ""
+                )
+                + f"settle/precheck due bets ({due_text})."
             ),
         },
         # --- S5: Land-and-Expand & Proprietary Benchmark Moat ---
@@ -1180,6 +1264,44 @@ def selftest() -> int:
     assert pb["schema_version"] == 23
     assert pb["execution_lane"] == "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY"
     assert pb["tomorrow_0700_cro_single_highest_odds_shot"]["ui_edits_allowed"] is False
+
+    # 6. Verify 2026-12-12 D1 early-hour 167.7% error pace alert, MCP 1.1.0 version-drift note, and 25/30 outreach reflection
+    fly_d12 = build_six_stage_flywheel(
+        today_utc=dt.date(2026, 12, 12),
+        now_iso="2026-12-12T13:00:00Z",
+        cmo={
+            "creem": {"summary": {"verifiedNetUsd": 0, "verifiedPaidOrders": 0, "zeroDollarTestOrPromoOrders": 1}},
+            "d1": {"siteReadyWeb7d": {"externalScansOk": 17, "externalCheckoutStartsOk": 34, "externalCheckoutErrors": 0, "externalUnlocksOk": 17}},
+            "outreach": {"campaign": "pilot_990_v2_fasttrack", "campaignSent": 25, "sentTodayUtc": 5, "alreadySentTotal": 100, "remainingSTier": 173},
+            "railHealth": {"rails": {"bpjDualRail990": True, "bpjWeb3WatchHealthy": True, "siteReadyPricingMd": True, "siteReadyRemoteMcp": False}, "alerts": ["siteready_remote_mcp_unavailable"]},
+        },
+        owner_money={},
+        energy_cfg={"partnerUrl": ""},
+        winter_products=[],
+        probes_de={},
+        startup_radar={},
+        demand_digest_md="",
+        ic_directive={"directive_id": "ic-2026-12-11-2200-v23", "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY"},
+        d1_budget={
+            "generated": "2026-12-12T01:01:04Z",
+            "verdict": "error",
+            "yesterday": {"rows_read": 2076591, "pct_of_limit": 41.5, "by_db": {"baipiaoji-hits": {"rows_read": 1155465}, "ecoback-events": {"rows_read": 311644}, "dollscout-events": {"rows_read": 179164}}},
+            "today": {"hours_elapsed": 1.02, "pct_of_limit_at_pace": 167.7, "by_db": {"baipiaoji-hits": {"rows_read": 147363}, "ecoback-events": {"rows_read": 122138}}},
+        },
+        traffic_sources={},
+        live_verify={},
+        sr_benchmark={},
+        veto_banned=[],
+        veto_exceptions=[],
+        bets_doc={"bets": [{"id": "eco-schimmel-fenster-1213", "site": "getecoback", "due": "2026-12-13", "status": "open", "metric": "pv", "threshold": ">=40"}]},
+    )
+    assert fly_d12["S4_lean_fulfillment_gate"]["closing_surgery_exemption_request"] is None
+    assert "run_cmo_loop.mjs:541" in fly_d12["S2_offer_and_cash_gate"]["cash_register_forensics"]["rail_health_snapshot"]["remote_mcp_drift_diagnosis"]
+    d12_rule = fly_d12["S6_unit_economics_allocation"]["d1_quota_freshness_audit"]["anti_thrash_rule"]
+    assert "167.7%" in d12_rule and "<=50% target" not in d12_rule.split("BUT today")[1], d12_rule
+    pb12 = build_v23_playbook(now_iso="2026-12-12T13:00:00Z", today_utc=dt.date(2026, 12, 12), flywheel=fly_d12)
+    assert "25/30" in pb12["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    assert "run_cmo_loop.mjs:541" in pb12["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
 
     print("ok: opc_founder_scout selftest passed")
     return 0
