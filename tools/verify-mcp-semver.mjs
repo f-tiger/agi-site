@@ -150,7 +150,7 @@ export function collectFleetMcpEndpoints(repoRoot = DEFAULT_REPO_ROOT) {
   const bpjSpecs = [
     {
       manifestPath: "sites/baipiaoji/server.json",
-      sources: ["sites/baipiaoji/lib/mcp-protocol.mjs", "sites/baipiaoji/data/mcp-discovery.json"],
+      sources: ["sites/baipiaoji/lib/mcp-protocol.mjs"],
     },
     {
       manifestPath: "tools/mcp-registry/manifests/bpj-ai-tools.json",

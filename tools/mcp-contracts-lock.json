@@ -134,10 +134,9 @@
       "endpoint": "https://baipiaoji.com/api/mcp",
       "manifestPath": "sites/baipiaoji/server.json",
       "version": "1.13.0",
-      "toolsSha256": "d5ff0c7463400a8f99b1fdd537461c44383f09bb8a36ea16e90f49332958edc1",
+      "toolsSha256": "670629ab89c2cd1da5d6144daf810c14a7c9e016431365ef660fea31158bf7fe",
       "contractSources": [
-        "sites/baipiaoji/lib/mcp-protocol.mjs",
-        "sites/baipiaoji/data/mcp-discovery.json"
+        "sites/baipiaoji/lib/mcp-protocol.mjs"
       ]
     },
     {
@@ -348,8 +347,8 @@
       "name": "io.github.f-tiger/siteready-ai",
       "endpoint": "https://siteready.agiscorecard.com/api/mcp",
       "manifestPath": "tools/siteready-sync/server.json",
-      "version": "1.1.0",
-      "toolsSha256": "bb02bca22acfcd0cb25b574cb813863edf11520611d5eaaf7c087bea977887c9",
+      "version": "1.0.0",
+      "toolsSha256": "dd4f8620c7324274485108ef39c0b3f31c905af64ca62bb580dfd923d1bb1377",
       "contractSources": [
         "tools/siteready-sync/server.json"
       ]
