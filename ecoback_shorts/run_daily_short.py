@@ -23,6 +23,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+from ecoback_shorts.geo_citation_footer import append_geo_citation_to_description
 from ecoback_shorts.hybrid_renderer import VOICE_POOL, render_hybrid_short
 from ecoback_shorts.partner_spotlight import (
     record_partner_spotlight,
@@ -1186,6 +1187,20 @@ def main() -> None:
             meta["video_overlay_label"] = partner_payload["video_overlay_label"]
             meta["pinned_comment"] = partner_payload["pinned_comment"]
             meta["partner_spotlight"] = partner_payload
+            geo_payload = dict(partner_payload)
+            geo_payload.setdefault("is_partner_spotlight", True)
+            geo_payload.setdefault("calculator_url", plan.get("target_url", BASE_URL))
+        else:
+            geo_payload = {
+                "is_partner_spotlight": False,
+                "calculator_url": plan.get("target_url", BASE_URL),
+            }
+
+        meta["description"] = append_geo_citation_to_description(
+            meta.get("description", ""),
+            geo_payload,
+            fallback_on_negative_icp=True,
+        )
 
         if dry_run:
             print(
