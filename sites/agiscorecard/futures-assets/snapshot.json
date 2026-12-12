@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-11T18:42:37Z",
+  "checkedAt": "2026-12-12T17:23:07Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-11T18:42:37Z",
-      "lastSuccessAt": "2026-12-11T18:42:37Z",
+      "checkedAt": "2026-12-12T17:23:07Z",
+      "lastSuccessAt": "2026-12-12T17:23:07Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-11T18:42:37Z",
-      "lastSuccessAt": "2026-12-11T18:42:37Z",
+      "checkedAt": "2026-12-12T17:23:07Z",
+      "lastSuccessAt": "2026-12-12T17:23:07Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-11T18:42:37Z",
-      "lastSuccessAt": "2026-12-11T18:42:37Z",
+      "checkedAt": "2026-12-12T17:23:07Z",
+      "lastSuccessAt": "2026-12-12T17:23:07Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-11T18:42:37Z",
+      "checkedAt": "2026-12-12T17:23:07Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,23 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-11T18:42:37Z",
-      "lastSuccessAt": "2026-12-11T18:42:37Z",
+      "checkedAt": "2026-12-12T17:23:07Z",
+      "lastSuccessAt": "2026-12-12T17:23:07Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "c530ccf1893932c2fbedac9b",
+      "company": "OpenAI",
+      "title": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publishedAt": "2026-12-11T19:00:00Z",
+      "discoveredAt": "2026-12-12T17:23:07Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "7ca95df875c0ffa18ab1a448",
       "company": "Google DeepMind",
@@ -711,7 +721,7 @@
     {
       "id": "184d931227f2504de1a33beb",
       "company": "OpenAI",
-      "title": "The Silent Consensus",
+      "title": "The silent consensus",
       "url": "https://openai.com/index/the-silent-consensus",
       "publishedAt": "2026-11-18T10:00:00Z",
       "discoveredAt": "2026-11-19T10:46:40Z",
