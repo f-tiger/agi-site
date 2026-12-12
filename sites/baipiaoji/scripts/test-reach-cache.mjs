@@ -114,7 +114,7 @@ const settle = () => Promise.all(pendingWrites.splice(0));
   const {WORKBENCH_ORDER_COHORTS_SQL}=await import('../lib/conversion-stages.js');
   const sql = new DatabaseSync(':memory:');
   sql.exec('CREATE TABLE hits (d TEXT, path TEXT, lang TEXT, country TEXT, ref TEXT, ev TEXT)');
-  sql.exec("CREATE INDEX hits_events ON hits(d,ev) WHERE ev != ''; CREATE TABLE manju_inquiries (kind TEXT, created TEXT)");
+  sql.exec("CREATE INDEX hits_events ON hits(d,ev) WHERE ev != ''; CREATE INDEX hits_ev_d ON hits(ev,d) WHERE ev != ''; CREATE TABLE manju_inquiries (kind TEXT, created TEXT)");
   sql.exec('CREATE TABLE free_accounts (id TEXT PRIMARY KEY,created INTEGER,qa INTEGER); CREATE TABLE free_account_identities (account_id TEXT PRIMARY KEY,email_verified INTEGER)');
   sql.exec('CREATE TABLE wb_orders (id TEXT PRIMARY KEY,state TEXT,created INTEGER,expires INTEGER,paid_at INTEGER); CREATE TABLE wb_order_sources (order_id TEXT PRIMARY KEY,product TEXT NOT NULL)');
   sql.prepare('INSERT INTO hits VALUES (?,?,?,?,?,?)').run(new Date().toISOString().slice(0, 10), '/tools/grok', 'en', 'US', 'www.google.com', '');

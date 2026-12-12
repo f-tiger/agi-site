@@ -263,7 +263,7 @@ db.prepare('INSERT INTO free_accounts VALUES(?,?,?)').run('legacy',sec('2026-01-
 const legacy=await readConversionStages(binding,28,Date.parse('2026-09-27T15:01:00Z'));
 assert.equal(legacy.accounts.total_non_test,5);assert.equal(legacy.accounts.created,2);assert.equal(legacy.accounts.total_currently_email_verified,3);
 const queryPlan=db.prepare('EXPLAIN QUERY PLAN '+STAGE_EVENTS_SQL).all('2026-08-30','2026-09-27');
-assert.ok(queryPlan.some(r=>r.detail.includes('hits_events')),JSON.stringify(queryPlan));
+assert.ok(queryPlan.some(r=>r.detail.includes('hits_ev_d')||r.detail.includes('hits_events')),JSON.stringify(queryPlan));
 // Order attribution and browser actions are separate. Test exact UTC boundaries,
 // a payment recorded during the next partial day, and another product's order.
 const readOrders=()=>readWorkbenchOrderCohorts(binding,'2026-08-30','2026-09-27');

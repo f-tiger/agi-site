@@ -33,7 +33,7 @@ assert.deepEqual(parseHomepageClick('/home/siteready/ext/agiscorecard.com'),{blo
 assert.deepEqual(parseHomepageClick('/home/task-lanes/ext/agiscorecard.com'),{block:'task-lanes',destination:'agiscorecard'});
 assert.equal(parseHomepageClick('/home/siteready/ext/siteready.agiscorecard.com?url=https%3A%2F%2Fsecret.internal'),null);
 const plan=db.prepare('EXPLAIN QUERY PLAN '+HOMEPAGE_SQL).all('2026-09-22','2026-10-01').map(x=>x.detail).join(' ');
-assert.match(plan,/SEARCH hits USING INDEX hits_events/);assert(!plan.includes('SCAN hits'));
+assert.match(plan,/SEARCH hits USING INDEX (hits_ev_d|hits_events)/);assert(!plan.includes('SCAN hits'));
 assert.equal((await readHomepageSignals({prepare(){throw Error('unavailable')}},'2026-09-24','2026-10-01')).clicks,null);
 assert.equal((await readHomepageSignals({prepare(){return{bind(){return this},all:async()=>({results:Array(5001).fill({})})}}},'2026-09-24','2026-10-01')).reason,'row_limit');
 const empty=await readHomepageSignals(binding,'2026-10-03','2026-10-04');assert.equal(empty.clicks,0);assert.equal(empty.daily.length,2);
