@@ -1018,7 +1018,9 @@ async function trendCompute(env, auditOnly) {
       // that overstates its own adoption is the one lie this site cannot afford.
       "FROM ev WHERE page NOT LIKE '/__ci%' AND (ua_class IS NULL OR ua_class='human') " +
       "AND day >= date('now','-14 day') " +
-      "GROUP BY name ORDER BY n7 DESC LIMIT 30"
+      // Unary +name keeps SQLite from doing a full-table SCAN via idx_ev_name to
+      // avoid a temp B-tree; forces SEARCH ev USING INDEX idx_ev_day (day>?).
+      "GROUP BY +name ORDER BY n7 DESC LIMIT 30"
     ).all();
     const pg = await env.EVENTS.prepare(
       "SELECT page, " +

@@ -33,3 +33,4 @@ DELETE FROM hits WHERE ev = 'bot';
 
 CREATE INDEX IF NOT EXISTS hits_referred ON hits(d) WHERE ev = '' AND ref IS NOT NULL AND ref != '';
 CREATE INDEX IF NOT EXISTS hits_events ON hits(d, ev) WHERE ev != '';
+CREATE INDEX IF NOT EXISTS hits_ev_d ON hits(ev, d) WHERE ev != '';

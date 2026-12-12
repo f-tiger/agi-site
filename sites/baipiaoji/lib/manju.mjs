@@ -7,7 +7,7 @@ export function parseManjuEvent(path, ids) {
 }
 export async function readManjuSignals(db,since) {
   try {
-    const {results=[]}=await db.prepare("SELECT path, COUNT(*) n FROM hits INDEXED BY hits_events WHERE d >= ? AND ev != '' AND ev = 'manju' GROUP BY path").bind(since).all();
+    const {results=[]}=await db.prepare("SELECT path, COUNT(*) n FROM hits INDEXED BY hits_ev_d WHERE d >= ? AND ev != '' AND ev = 'manju' GROUP BY path").bind(since).all();
     const actions=Object.fromEntries(MANJU_ACTIONS.map(x=>[x,0]));
     for(const r of results){const action=r.path.split('/')[2];if(Object.hasOwn(actions,action))actions[action]+=r.n;}
     let inquiries=null;

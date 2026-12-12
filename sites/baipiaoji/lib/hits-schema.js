@@ -30,6 +30,8 @@ export const HITS_INDEXES = [
   `CREATE INDEX IF NOT EXISTS hits_referred ON hits(d) WHERE ${HUMAN_REFERRED}`,
   // 事件与 API 调用：按日期排，事件查询只读窗口内的这部分行，查询含义不变。
   `CREATE INDEX IF NOT EXISTS hits_events ON hits(d, ev) WHERE ${EVENT_ROWS}`,
+  // 单事件切片（quote/manju/depth/ai_solo/home 等）：ev 在前，避免扫描窗口内所有其他事件行。
+  `CREATE INDEX IF NOT EXISTS hits_ev_d ON hits(ev, d) WHERE ${EVENT_ROWS}`,
 ];
 
 export const BOT_DAILY_TABLE = `CREATE TABLE IF NOT EXISTS bot_daily (

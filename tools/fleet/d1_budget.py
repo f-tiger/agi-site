@@ -82,13 +82,25 @@ def pace(rows_so_far, hours_elapsed):
     return int(round(rows_so_far / max(float(hours_elapsed), 0.25) * 24))
 
 
-def verdict(yesterday_rows, pace_rows, limit=LIMIT):
-    """Pure: → ("ok"|"warning"|"error", pct_yesterday, pct_pace)。>40% 警告,>60% 红。"""
+PACE_MIN_HOURS = 4.0
+
+
+def verdict(yesterday_rows, pace_rows, limit=LIMIT, hours_elapsed=None, today_rows=0):
+    """Pure: → ("ok"|"warning"|"error", pct_yesterday, pct_pace)。>40% 警告,>60% 红。
+    UTC 零点后前 4 小时定时任务集中，线性外推（pace）最多触发 warning；但昨天或今天实测超过 60% 仍立即判红。"""
     fy = 100.0 * yesterday_rows / limit
+    ft = 100.0 * today_rows / limit
     fp = 100.0 * pace_rows / limit
     # 比较用未取整的比例:3,000,001 行取整后是 60.0%,本该是红,取整会把它判成警告。
-    worst = max(fy, fp)
-    return ("error" if worst > RED_PCT else "warning" if worst > WARN_PCT else "ok"), round(fy, 1), round(fp, 1)
+    actual_worst = max(fy, ft)
+    pace_can_red = hours_elapsed is None or float(hours_elapsed) >= PACE_MIN_HOURS
+    if actual_worst > RED_PCT or (pace_can_red and fp > RED_PCT):
+        level = "error"
+    elif max(actual_worst, fp) > WARN_PCT:
+        level = "warning"
+    else:
+        level = "ok"
+    return level, round(fy, 1), round(fp, 1)
 
 
 _AUTH_RE = re.compile(r"auth|permission|not allowed|denied|forbidden|token", re.I)
@@ -158,7 +170,7 @@ def build(days, unknown, yday, today, now, token_env):
     hours = now.hour + now.minute / 60.0 + now.second / 3600.0
     y, t = days[yday], days[today]
     p = pace(t["rows_read"], hours)
-    v, py, pp = verdict(y["rows_read"], p)
+    v, py, pp = verdict(y["rows_read"], p, hours_elapsed=hours, today_rows=t["rows_read"])
     return {
         "generated": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "status": "ok", "plan": PLAN, "limit": LIMIT,
@@ -201,6 +213,9 @@ def selftest():
         ("verdict: >60% is error", verdict(3_000_001, 0)[0] == "error"),
         ("verdict: exactly 60% is warning, not error", verdict(3_000_000, 0)[0] == "warning"),
         ("verdict: >40% via pace is warning", verdict(0, 2_000_001)[0] == "warning"),
+        ("verdict: early-UTC (<4h) pace-only spike caps at warning", verdict(1_500_000, 8_000_000, hours_elapsed=1.0, today_rows=350_000)[0] == "warning"),
+        ("verdict: early-UTC actual today_rows >60% is still error", verdict(0, 8_000_000, hours_elapsed=1.0, today_rows=3_000_001)[0] == "error"),
+        ("verdict: >=4h pace >60% is error", verdict(0, 3_000_001, hours_elapsed=4.0, today_rows=500_000)[0] == "error"),
         ("verdict: exactly 40% is ok", verdict(2_000_000, 0)[0] == "ok"),
         ("sample doc is error (yesterday 104%)", doc["verdict"] == "error" and doc["yesterday"]["pct_of_limit"] == 104.0),
         ("top3 ordered by yesterday then today", [r["db"] for r in doc["top3"]] == ["baipiaoji-hits", "agiscorecard-events", "ecoback-events"]),

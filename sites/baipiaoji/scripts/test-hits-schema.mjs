@@ -114,7 +114,7 @@ ok(after.prepare("SELECT COUNT(*) c FROM hits WHERE ev='bot_spoofed'").get().c >
 after.exec(MIGRATION);
 ok(after.prepare('SELECT SUM(n) s FROM bot_daily').get().s === botBefore + 3, '迁移文件重跑一次不会重复累加');
 const idx = after.prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='hits'").all().map((r) => r.name).sort();
-ok(JSON.stringify(idx) === JSON.stringify(['hits_events', 'hits_referred', 'idx_hits_d', 'idx_hits_path']), `hits 上的索引：${idx}`);
+ok(JSON.stringify(idx) === JSON.stringify(['hits_ev_d', 'hits_events', 'hits_referred', 'idx_hits_d', 'idx_hits_path']), `hits 上的索引：${idx}`);
 
 const log = [];
 const r7b = pick(await reachOf(after, 7, log)), r28b = pick(await reachOf(after, 28, log)), r90b = pick(await reachOf(after, 90, log));
@@ -150,7 +150,7 @@ ok(hitsQueries.length >= 7 * 3, `截到 ${hitsQueries.length} 条 hits 查询`);
 for (const [q, args] of hitsQueries) {
   const plan = after.prepare('EXPLAIN QUERY PLAN ' + q).all(...args).map((r) => r.detail).join(' | ');
   const want = q.includes(HUMAN_REFERRED) ? /SEARCH hits USING (COVERING )?INDEX hits_referred\b/
-    : /SEARCH hits USING (COVERING )?INDEX (hits_events\b|idx_hits_path \(path=\?\))/;
+    : /SEARCH hits USING (COVERING )?INDEX (hits_events\b|hits_ev_d\b|idx_hits_path \(path=\?\))/;
   ok(!/\bSCAN hits\b/.test(plan) && !/\bidx_hits_d\b/.test(plan) && want.test(plan), `没走该走的索引：${q.slice(0, 90)}… → ${plan}`);
 }
 
@@ -169,7 +169,7 @@ for (const [q, args] of hitsQueries) {
   ];
   for (const [q, args] of bizQueries) {
     const plan = after.prepare('EXPLAIN QUERY PLAN ' + q).all(...args).map((r) => r.detail).join(' | ');
-    const want = /SEARCH hits USING (COVERING )?INDEX (hits_events\b|idx_hits_path \(path=\?\))/;
+    const want = /SEARCH hits USING (COVERING )?INDEX (hits_events\b|hits_ev_d\b|idx_hits_path \(path=\?\))/;
     ok(!/\bSCAN hits\b/.test(plan) && !/\bidx_hits_d\b/.test(plan) && want.test(plan), `ev='biz' 查询未走索引：${plan}`);
   }
 }
