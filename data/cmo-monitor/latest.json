@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T21:59:47.488Z",
+  "generatedAt": "2026-12-13T13:17:07.221Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -16,24 +16,24 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-05",
+    "windowStart7d": "2026-12-06",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 740,
+      "totalReal": 746,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 157,
+      "submitPostViews": 146,
       "statusLookupViews": 0,
-      "vendorCardViews": 157,
+      "vendorCardViews": 146,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
       "vendorWaitDismissals": 14,
-      "adPageViews": 11,
+      "adPageViews": 10,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -43,24 +43,25 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1708,
-      "handshakeAndListCalls": 1548,
-      "actualAuditToolCalls": 28,
-      "unsupportedMethodCalls": 132,
-      "ciProbeCallsExcluded": 2842,
+      "externalUnverifiedCalls": 1911,
+      "handshakeAndListCalls": 1732,
+      "actualAuditToolCalls": 33,
+      "unsupportedMethodCalls": 146,
+      "ciProbeCallsExcluded": 3184,
       "byTool": {
-        "tools/list": 805,
-        "initialize": 743,
-        "unsupported_method": 132,
-        "get_fix_pack_options": 11,
-        "preview_llms_txt": 4,
-        "audit_site_readiness": 13
+        "tools/list": 907,
+        "initialize": 825,
+        "unsupported_method": 146,
+        "get_fix_pack_options": 14,
+        "preview_llms_txt": 5,
+        "audit_site_readiness": 14
       },
       "byClientSignal": {
-        "unknown": 1626,
-        "user_agent:node_runtime": 43,
-        "user_agent:python_runtime": 37,
-        "user_agent:browser_runtime": 2
+        "unknown": 1809,
+        "user_agent:python_runtime": 47,
+        "user_agent:node_runtime": 51,
+        "user_agent:browser_runtime": 3,
+        "client_info:mcp_sdk": 1
       }
     },
     "siteReadyWeb7d": {
@@ -95,27 +96,17 @@
   },
   "outreach": {
     "ok": true,
-    "mode": "active_resend_edge",
+    "mode": "circuit_breaker_tripped_v2_30_zero_conversion",
+    "circuitBreakerTripped": true,
     "campaign": "pilot_990_v2_fasttrack",
-    "attempted": 5,
-    "sent": 5,
-    "failed": 0,
-    "sentTodayUtc": 10,
+    "sent": 0,
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 172,
-    "domainsDispatched": [
-      "exporttok.com",
-      "tonestave.com",
-      "pdf-translation.com",
-      "markdownonline.app",
-      "opusvideogen.com"
-    ]
+    "remainingSTier": 176
   },
   "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat",
-    "dispatched_s_tier_receipts_5"
+    "auto_healed_bpj_web3_watch_heartbeat"
   ],
   "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> siteready_remote_mcp_unavailable"
 }
