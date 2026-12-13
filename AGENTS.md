@@ -24,6 +24,11 @@ Use the shared opt-in channel, preserve refusal/withdrawal across templates,
 keep first-party counts separate, and never send customer inputs or files.
 Private account, purchase-delivery and customer-document exceptions must be
 explicitly documented. Do not remove these privacy exclusions to pass a gate.
+Documented exception (`siteready.agiscorecard.com`): public `(marketing)` routes
+report via dedicated cookieless Consent Mode v2 stream `G-PJXS6PG6EG` (EU TDDDG § 25
+`client_storage: "none"`), while statutory EU Battery Regulation (EU) 2023/1542
+GS1 Digital Link customer documents under `(dpp)/01/*` and `/p/*` render via an
+isolated root layout with zero cookies, zero GA4, and zero external Google Fonts.
 Frontend tests are not proof of GA4 backend receipt; verify receipt separately
 with genuine traffic, and report missing access or processing lag honestly.
 

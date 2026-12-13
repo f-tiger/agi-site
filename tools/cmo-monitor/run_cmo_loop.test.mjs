@@ -5,10 +5,20 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   diagnoseNextBestAction,
+  isMcpVersionAtLeastOne,
   renderScoreboardMarkdown,
   runCmoLoop,
   summarizeCreemTransactions,
 } from './run_cmo_loop.mjs';
+
+test('isMcpVersionAtLeastOne accepts SemVer major >= 1 (including live 1.1.0) and rejects < 1.0.0 or invalid values', () => {
+  for (const valid of ['1.0.0', '1.1.0', '1.2.3', '2.0.0', '1.1.0-rc.1']) {
+    assert.equal(isMcpVersionAtLeastOne(valid), true, `Expected ${valid} to pass`);
+  }
+  for (const invalid of ['0.9.0', '0.0.1', '', '   ', '1.0', 'v1.1.0', null, undefined, 1]) {
+    assert.equal(isMcpVersionAtLeastOne(invalid), false, `Expected ${String(invalid)} to fail`);
+  }
+});
 
 test('summarizeCreemTransactions strictly excludes $0 test rows and strips customer PII', () => {
   const summary = summarizeCreemTransactions([
@@ -174,7 +184,7 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
     }
     if (u.startsWith('https://siteready.agiscorecard.com/api/mcp')) {
       return new Response(
-        JSON.stringify({ result: { serverInfo: { version: '1.0.0' } } }),
+        JSON.stringify({ result: { serverInfo: { version: mcpServerVersion } } }),
         { status: 200 }
       );
     }
@@ -201,6 +211,7 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
     throw new Error(`Unexpected URL in mockFetch: ${u}`);
   };
 
+  let mcpServerVersion = '1.1.0';
   const env = {
     CREEM_API_KEY: 'creem_mock_key',
     CLOUDFLARE_API_TOKEN: 'cf_mock_token',
@@ -227,6 +238,11 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.equal(indexNowPushes, 1);
   assert.equal(second.report.indexNow.reason, 'unchanged_fingerprint');
   assert.ok(diagnoseNextBestAction(second.report).includes('FUNNEL ARMED'));
+
+  // Sub-1.0.0 MCP serverInfo.version must be flagged as degraded
+  mcpServerVersion = '0.9.0';
+  const degradedMcp = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });
+  assert.ok(degradedMcp.report.railHealth.alerts.includes('siteready_remote_mcp_unavailable'));
 
   // Verify top-of-scoreboard circuit breaker banner when 30 v2 emails reach 0 conversions
   const trippedReport = {

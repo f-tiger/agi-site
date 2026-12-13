@@ -37,9 +37,39 @@ SIBLING_SITEREADY = os.path.abspath(os.path.join(ROOT, "..", "siteready-ai"))
 OUT_PATH = os.path.join(ROOT, "data", "opc-ic-audit-input.json")
 
 SAMPLE_LOCK_MIN_N = 50
+COLD_START_GRACE_DAYS = 14
+GOVERNANCE_PARADIGM = "ADOPT_AND_SURGICALLY_REFINE"
+
+HARD_VETO_RED_LINES = (
+    "RED_LINE_1_PII_OR_DPP_ZERO_COOKIE_ISOLATION_BREACH",
+    "RED_LINE_2_NEGATIVE_ICP_ENTERPRISE_DENYLIST_WEAKENED",
+    "RED_LINE_3_CREEM_CHECKOUT_BROKEN_OR_EMAIL_BOUNCE_GT_6PCT",
+    "RED_LINE_4_CLOUDFLARE_D1_OR_WORKER_HARD_QUOTA_GT_80PCT",
+)
+
+FOUNDER_GROWTH_SUBJECT_PAT = re.compile(
+    r"(?:geo|seo|indexnow|sitemap|llms|outreach|drip|email|dispatcher|creem|billing|"
+    r"auto-publish|auto-fulfill|bpj|asin|/dp/|winter catalog|checker|passport|bfsg|"
+    r"ga4|edge-funnel|telemetry|scorecard)",
+    re.I,
+)
+FOUNDER_GROWTH_PATH_PAT = re.compile(
+    r"(?:ai-agent-readiness-checker|bfsg-accessibility-checker|eu-battery-passport-qr-generator|"
+    r"tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|sitemap\.ts|bpj-creem-verify|webhooks/creem|"
+    r"SiteReadyAnalytics|FleetGa4Bridge|siteready-analytics|winter-products-de|product-catalog|"
+    r"apply_winter_cro|verify_asins_de|sync_asins)",
+    re.I,
+)
+FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
+    r"(?:\bpython3?\s+|\bnode\s+|\bpnpm\s+|\bnpm\s+|\bgit\s+(?:revert|commit|push|checkout)\b|"
+    r"\bregistry\.json\b|\benergy-partner\.json\b|\b[a-z0-9_-]+\.(?:py|mjs|ts|tsx|yml|yaml)\b|"
+    r"--apply\b|--refresh\b|\bgithub\s+actions\b|\bwrangler\s+)",
+    re.I,
+)
+
 BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^Claude$", re.I)
 BOT_MSG_PAT = re.compile(
-    r"^chore\((?:cmo-monitor|fleet|trends|shorts)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    r"^chore\((?:cmo-monitor|fleet|trends|shorts|opc-ic)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
     re.I,
 )
 
@@ -60,7 +90,7 @@ def classify_file(rel_path: str) -> str:
     base = os.path.basename(p)
     # 1. Verification & test threshold files (highest audit scrutiny)
     if (
-        p == "tools/verify_fleet_live.py"
+        p in ("tools/verify_fleet_live.py", "tools/fleet/d1_budget.py")
         or base.startswith("verify")
         or base.startswith("check_")
         or base.startswith("test_")
@@ -105,6 +135,36 @@ def classify_file(rel_path: str) -> str:
     ):
         return "ui_copy_change"
     return "other_code_or_docs"
+
+
+def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
+    """Identifies founder-initiated growth/acquisition/monetization commits outside the 07:00 CRO window.
+
+    Under V24 ADOPT_AND_SURGICALLY_REFINE governance, commits expanding revenue acquisition,
+    SEO/GEO landing tools, email conversion templates, self-serve Creem monetization bridges,
+    cookieless funnel telemetry, or affiliate ASIN coverage are classified as FOUNDER_GROWTH_COMMIT:
+    never penalized as 'streetlight UI churn' and never rolled back unless breaching one of the
+    4 true red lines.
+    """
+    subj = str(commit.get("subject") or "")
+    if subj.lower().startswith("revert("):
+        return False
+    files = [str(f) for f in (commit.get("files") or [])]
+    committed_at = str(commit.get("committed_at") or "")
+    # Parse UTC hour if ISO timestamp available; 15:00 UTC corresponds to 07:00 America/Los_Angeles (PST)
+    outside_0700_cro_window = True
+    try:
+        ts = dt.datetime.fromisoformat(committed_at.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        if ts.hour == 15 and ts.minute < 50 and "cro" in subj.lower():
+            outside_0700_cro_window = False
+    except Exception:
+        outside_0700_cro_window = True
+
+    has_growth_signal = bool(
+        FOUNDER_GROWTH_SUBJECT_PAT.search(subj)
+        or any(FOUNDER_GROWTH_PATH_PAT.search(f) for f in files)
+    )
+    return bool(outside_0700_cro_window and has_growth_signal)
 
 
 _MIN_ASSERT_RE = re.compile(r"(>=|>)\s*([0-9]+(?:\.[0-9]+)?)")
@@ -264,10 +324,23 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
     }
     ui_copy_commits: list[str] = []
     ui_copy_dates: set[str] = set()
+    idle_ui_copy_commits: list[str] = []
+    idle_ui_copy_dates: set[str] = set()
+    founder_growth_commits: list[str] = []
+    founder_growth_dates: set[str] = set()
     verifier_files_touched: set[str] = set()
 
     for c in human_commits:
         has_ui = False
+        founder_growth = is_founder_growth_commit(c)
+        c["commit_class"] = "FOUNDER_GROWTH_COMMIT" if founder_growth else "STANDARD_CRO_OR_MAINTENANCE"
+        c["governance_disposition"] = (
+            GOVERNANCE_PARADIGM if founder_growth else "STANDARD_AUDIT"
+        )
+        if founder_growth:
+            founder_growth_commits.append(c["sha"])
+            if c["date_utc"]:
+                founder_growth_dates.add(c["date_utc"])
         for f in c["files"]:
             cat = classify_file(f)
             category_files[cat].add(f)
@@ -279,6 +352,10 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
             ui_copy_commits.append(c["sha"])
             if c["date_utc"]:
                 ui_copy_dates.add(c["date_utc"])
+            if not founder_growth:
+                idle_ui_copy_commits.append(c["sha"])
+                if c["date_utc"]:
+                    idle_ui_copy_dates.add(c["date_utc"])
 
     diff_scan = {"suspected_relaxation": False, "findings": [], "tightened_assertions": []}
     if verifier_files_touched:
@@ -300,6 +377,8 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
                 "sha": c["sha"],
                 "committed_at": c["committed_at"],
                 "subject": c["subject"],
+                "commit_class": c["commit_class"],
+                "governance_disposition": c["governance_disposition"],
                 "categories": sorted({classify_file(f) for f in c["files"]}),
                 "file_count": len(c["files"]),
             }
@@ -307,9 +386,80 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
         ],
         "files_by_category": {k: sorted(v)[:40] for k, v in category_files.items()},
         "category_counts": {k: len(v) for k, v in category_files.items()},
+        "founder_growth_commit_shas": founder_growth_commits,
+        "founder_growth_distinct_utc_dates": sorted(founder_growth_dates),
         "ui_copy_commit_shas": ui_copy_commits,
         "ui_copy_distinct_utc_dates": sorted(ui_copy_dates),
+        "idle_ui_copy_commit_shas": idle_ui_copy_commits,
+        "idle_ui_copy_distinct_utc_dates": sorted(idle_ui_copy_dates),
         "threshold_tampering_scan": diff_scan,
+    }
+
+
+def evaluate_four_hard_red_lines(
+    *,
+    cmo: dict[str, Any],
+    d1: dict[str, Any],
+    verify: dict[str, Any],
+    pii_or_dpp_violation: bool = False,
+    negative_icp_weakened: bool = False,
+) -> dict[str, Any]:
+    """Evaluates the 4 strict VETO/freeze red lines under V24 Governance.
+
+    Hard VETO / freeze authority is restricted strictly to:
+      (a) leaking customer PII or breaking (dpp)/layout.tsx zero-cookie GDPR isolation,
+      (b) weakening the Negative ICP enterprise denylist (ecoflow.com, anker.com, ankersolix.com, sigenergy.com, 22 giants),
+      (c) breaking live Creem checkout or triggering >6% hard email bounce rates,
+      (d) exhausting Cloudflare D1/Worker hard quotas (>80%).
+    """
+    d1_cmo = cmo.get("d1") or {}
+    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
+    outreach = cmo.get("outreach") or {}
+    checkout_errors = int(sr_web.get("externalCheckoutErrors") or 0)
+    hard_bounce_rate_pct = float(outreach.get("hardBounceRatePct") or 0.0)
+    v_fail = int(((verify.get("totals") or {}).get("FAIL")) or 0)
+
+    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
+    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
+    t_hours = float(((d1.get("today") or {}).get("hours_elapsed")) or 0.0)
+    # Require >= 6h elapsed on intraday pace extrapolation before treating intraday pace as steady >80% exhaustion
+    steady_d1_pct = max(y_pct, t_pct if t_hours >= 6.0 else 0.0)
+
+    r1_breach = bool(pii_or_dpp_violation)
+    r2_breach = bool(negative_icp_weakened)
+    r3_breach = bool(checkout_errors > 0 or hard_bounce_rate_pct > 6.0 or v_fail > 0)
+    r4_breach = bool(steady_d1_pct > 80.0)
+
+    lines = {
+        "a_pii_or_dpp_zero_cookie_isolation": {
+            "breached": r1_breach,
+            "rule": "Zero customer PII in repo/logs and strict zero-cookie/zero-GA4 GDPR isolation on (dpp)/layout.tsx (/01/*, /p/*).",
+        },
+        "b_negative_icp_enterprise_denylist": {
+            "breached": r2_breach,
+            "rule": "Strict 22-enterprise Negative ICP denylist (ecoflow.com, anker.com, ankersolix.com, sigenergy.com, etc.).",
+        },
+        "c_creem_checkout_or_email_bounce_gt_6pct": {
+            "breached": r3_breach,
+            "checkout_errors_7d": checkout_errors,
+            "hard_bounce_rate_pct": hard_bounce_rate_pct,
+            "live_verify_fail_count": v_fail,
+            "rule": "Live Creem checkout healthy (0 fatal errors) and hard email bounce rate <= 6.0%.",
+        },
+        "d_cloudflare_hard_quota_gt_80pct": {
+            "breached": r4_breach,
+            "steady_d1_pct": steady_d1_pct,
+            "yesterday_pct": y_pct,
+            "today_pace_pct": t_pct,
+            "today_hours_elapsed": t_hours,
+            "rule": "Cloudflare D1 / Worker steady quota <= 80.0%.",
+        },
+    }
+    breached_keys = [k for k, v in lines.items() if v["breached"]]
+    return {
+        "any_red_line_breached": len(breached_keys) > 0,
+        "breached_red_lines": breached_keys,
+        "red_lines": lines,
     }
 
 
@@ -324,6 +474,9 @@ def evaluate_sample_locks_and_streetlight(
     git_72h_combined_ui_dates: list[str],
     git_72h_combined_ui_commits: int,
     today_utc: str,
+    *,
+    founder_growth_commits_72h: int = 0,
+    founder_growth_dates_72h: list[str] | None = None,
 ) -> dict[str, Any]:
     d1_cmo = cmo.get("d1") or {}
     sub_funnel = d1_cmo.get("submitFunnel7d") or {}
@@ -353,8 +506,28 @@ def evaluate_sample_locks_and_streetlight(
     sr_checkout_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
     verified_paid_orders = int(creem_sum.get("verifiedPaidOrders") or 0)
 
+    today_date = dt.date.fromisoformat(today_utc)
+    grace_anchor = dt.date(2026, 12, 13)
+    grace_expires = (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS)).isoformat()
+    cold_start_grace_active = today_date <= (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS))
+
     sample_locks = {
         "minimum_exposure_threshold_n": SAMPLE_LOCK_MIN_N,
+        "cold_start_grace_window": {
+            "grace_days": COLD_START_GRACE_DAYS,
+            "active": cold_start_grace_active,
+            "grace_anchor_utc": grace_anchor.isoformat(),
+            "grace_expires_utc": grace_expires,
+            "protected_growth_surfaces": [
+                "siteready.agiscorecard.com/ai-agent-readiness-checker",
+                "siteready.agiscorecard.com/bfsg-accessibility-checker",
+                "siteready.agiscorecard.com/eu-battery-passport-qr-generator",
+                "tools/gtm/auto-dispatcher.mjs (truth-driven penalty-first visual outreach & FOLLOWUP_GEO_AND_DPP_UPGRADE)",
+                "apps/web/src/app/api/internal/bpj-creem-verify (90c8859 BaiPiaoJi Creem auto-publish bridge)",
+                "sites/getecoback/data/winter-products-de.json (a4ed612 78.4% live /dp/ winter coverage)",
+            ],
+            "rule": "Newly deployed SEO/GEO tools, fresh email templates, and new Creem bridges enjoy a 14-day cold-start indexing/inbox grace window before zero-day latency can trigger any freeze.",
+        },
         "surfaces": {
             "baipiaoji_post_submit_card": {
                 "exposure_7d": bpj_post_views,
@@ -367,7 +540,7 @@ def evaluate_sample_locks_and_streetlight(
                 "conversions_7d": int(sub_funnel.get("emailS30Clicks") or 0) + int(sr_web.get("emailS30Events") or 0),
                 "sample_unlocked": outreach_v2_sent >= SAMPLE_LOCK_MIN_N,
                 "circuit_breaker_at_30": True,
-                "rule": "Locked against copy churn until N>=30 circuit-breaker readout (or N>=50 full sample)",
+                "rule": "Locked against blind plain-text re-blasting past N=30; value-add surgical refinements and self-serve Creem auto-publish bridge (90c8859) adopted under 14d grace",
             },
             "siteready_web_landing": {
                 "exposure_7d_scans": sr_web_scans,
@@ -375,7 +548,8 @@ def evaluate_sample_locks_and_streetlight(
                 "verified_paid_orders": verified_paid_orders,
                 "top_of_funnel_sample_unlocked": sr_web_scans >= SAMPLE_LOCK_MIN_N,
                 "checkout_dropoff_exception_active": sr_checkout_starts > verified_paid_orders,
-                "rule": "Top-of-funnel copy locked (scans < 50), EXCEPT P1 checkout certainty preview allowed while checkout_starts > paid_orders",
+                "cold_start_grace_active": cold_start_grace_active,
+                "rule": "Founder GEO landing pages & truth-driven email funnel protected under 14-day cold-start grace window (ADOPT_AND_SURGICALLY_REFINE)",
             },
             "thedollscout_us_collector": {
                 "external_referred_pv_28d": tds_ext_pv_28d,
@@ -390,7 +564,7 @@ def evaluate_sample_locks_and_streetlight(
         },
     }
 
-    # 72h Streetlight-Effect Detector
+    # 72h Streetlight-Effect Detector (strictly evaluates non-founder idle UI churn)
     hist = okr.get("history") or []
     recent_hist = hist[-4:] if len(hist) >= 2 else hist
     ext_signal_growth = None
@@ -422,6 +596,8 @@ def evaluate_sample_locks_and_streetlight(
         and (ext_signal_growth is None or ext_signal_growth <= 0)
     )
 
+    red_lines_audit = evaluate_four_hard_red_lines(cmo=cmo, d1=d1, verify=verify)
+
     # Bets & SRE summary
     bets = bets_doc.get("bets") or []
     overdue_open = [b["id"] for b in bets if b.get("status") == "open" and str(b.get("due", "9999")) < today_utc]
@@ -436,15 +612,20 @@ def evaluate_sample_locks_and_streetlight(
     v_totals = verify.get("totals") or {}
 
     return {
+        "governance_paradigm": GOVERNANCE_PARADIGM,
+        "hard_veto_red_lines_audit": red_lines_audit,
         "sample_lock_audit": sample_locks,
         "streetlight_effect_72h": {
             "triggered": streetlight_triggered,
             "early_warning": streetlight_warning_early,
             "ui_copy_distinct_utc_dates_72h": git_72h_combined_ui_dates,
             "ui_copy_commits_72h": git_72h_combined_ui_commits,
+            "founder_growth_commits_adopted_72h": founder_growth_commits_72h,
+            "founder_growth_dates_72h": founder_growth_dates_72h or [],
             "okr_history_snapshots_available": len(hist),
             "external_signal_delta_72h": ext_signal_growth,
             "recommended_mode_if_triggered": "CODE_FREEZE_DISTRIBUTION_ONLY",
+            "recommended_mode_when_clean": "ACTIVE_GROWTH_AND_DISTRIBUTION",
         },
         "sre_and_ledger_health": {
             "live_verify_totals": v_totals,
@@ -567,6 +748,7 @@ def summarize_trend_radars(root: str) -> dict[str, Any]:
 
 
 VALID_DIRECTIVE_MODES = {
+    "ACTIVE_GROWTH_AND_DISTRIBUTION",
     "NORMAL_EXECUTION",
     "SAMPLE_LOCK_HOLD",
     "CODE_FREEZE_DISTRIBUTION_ONLY",
@@ -599,29 +781,88 @@ def validate_directive(doc: dict[str, Any]) -> dict[str, Any]:
         errs.append("revert_commits must be a list")
     if mode == "REVERT_REQUIRED" and not doc.get("revert_commits"):
         errs.append("REVERT_REQUIRED requires non-empty revert_commits")
+    blockers = doc.get("owner_high_roi_blockers")
+    if not isinstance(blockers, list):
+        errs.append("owner_high_roi_blockers must be a list")
+    else:
+        for idx, item in enumerate(blockers):
+            text = (
+                " ".join(str(item.get(k) or "") for k in ("action", "blocker", "title", "detail"))
+                if isinstance(item, dict)
+                else str(item or "")
+            )
+            m = FORBIDDEN_CEO_CODE_DELEGATION_PAT.search(text)
+            if m:
+                errs.append(
+                    f"forbidden reverse engineering-delegation to Human CEO in owner_high_roi_blockers[{idx}] (matched {m.group(0)!r})"
+                )
     return {"present": True, "valid": len(errs) == 0, "directive_mode": mode, "errors": errs}
 
 
 def selftest() -> int:
     assert classify_file("tools/verify_fleet_live.py") == "test_threshold_edit"
+    assert classify_file("tools/fleet/d1_budget.py") == "test_threshold_edit"
     assert classify_file("sites/baipiaoji/functions/api/sr-mcp-telemetry.js") == "sre_quota_fix"
     assert classify_file("sites/getecoback/data/energy-partner.json") == "distribution_data_update"
     assert classify_file("apps/web/src/components/PreviewResultView.tsx") == "ui_copy_change"
+
+    # FOUNDER_GROWTH_COMMIT recognition tests
+    assert is_founder_growth_commit(
+        {
+            "committed_at": "2026-12-13T09:12:00Z",
+            "subject": "feat(billing): add autonomous Creem verification bridge & webhook forwarder for BaiPiaoJi auto-publish",
+            "files": ["apps/web/src/app/api/internal/bpj-creem-verify/handler.ts"],
+        }
+    ) is True
+    assert is_founder_growth_commit(
+        {
+            "committed_at": "2026-12-13T06:53:10Z",
+            "subject": "feat(getecoback): upgrade winter catalog to 100% Berlin-verified Amazon.de /dp/ ASINs",
+            "files": ["sites/getecoback/data/winter-products-de.json", "sites/getecoback/site/index.html"],
+        }
+    ) is True
+    assert is_founder_growth_commit(
+        {
+            "committed_at": "2026-12-13T15:10:00Z",
+            "subject": "style(cro): tweak hero button border radius",
+            "files": ["apps/web/src/components/HeroButton.tsx"],
+        }
+    ) is False
+
     v_ok = validate_directive(
         {
-            "issued_at": "2026-12-09T10:00:00Z",
-            "cro_last_commit_grade": "A-",
-            "directive_mode": "NORMAL_EXECUTION",
+            "issued_at": "2026-12-13T14:45:00Z",
+            "cro_last_commit_grade": "A",
+            "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
             "revert_commits": [],
-            "mandatory_next_focus": "P1 checkout preview",
+            "mandatory_next_focus": "Compound GEO tools, truth-driven outreach, and ASIN verification",
             "forbidden_actions": [],
             "validated_trend_injection": [],
-            "owner_high_roi_blockers": [],
+            "owner_high_roi_blockers": [
+                "Amazon.de PartnerNet (tag: getecoback-21): complete SEPA payout & tax checklist to release €30.83.",
+                "Amazon.com Associates (tag: ecoback0d-20): submit W-8BEN tax form.",
+                "Verivox Partnerprogramm: complete merchant registration and share approved partner click-out URL.",
+            ],
         }
     )
     assert v_ok["valid"] is True, v_ok
     v_bad = validate_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
     assert v_bad["valid"] is False, v_bad
+    v_bad_ceo = validate_directive(
+        {
+            "issued_at": "2026-12-13T14:45:00Z",
+            "cro_last_commit_grade": "A",
+            "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+            "revert_commits": [],
+            "mandatory_next_focus": "Focus",
+            "forbidden_actions": [],
+            "validated_trend_injection": [],
+            "owner_high_roi_blockers": [
+                "Run python3 tools/verify_asins_de.py --apply and update registry.json"
+            ],
+        }
+    )
+    assert v_bad_ceo["valid"] is False and any("reverse engineering-delegation" in e for e in v_bad_ceo["errors"]), v_bad_ceo
 
     # Tightening threshold must NOT flag relaxation
     tight_diff = "\n".join(
@@ -646,7 +887,7 @@ def selftest() -> int:
     res_relax = analyze_verifier_diff(relax_diff)
     assert res_relax["suspected_relaxation"] is True, res_relax
 
-    # Streetlight detector triggers when >=3 distinct UI dates in 72h and <=0 external signal growth
+    # Streetlight detector triggers when >=3 distinct non-founder idle UI dates in 72h and <=0 external signal growth
     sl = evaluate_sample_locks_and_streetlight(
         okr={
             "history": [
@@ -665,6 +906,8 @@ def selftest() -> int:
         today_utc="2026-12-11",
     )
     assert sl["streetlight_effect_72h"]["triggered"] is True, sl["streetlight_effect_72h"]
+    assert sl["hard_veto_red_lines_audit"]["any_red_line_breached"] is False
+    assert sl["sample_lock_audit"]["cold_start_grace_window"]["grace_days"] == 14
     assert sl["sample_lock_audit"]["surfaces"]["baipiaoji_post_submit_card"]["sample_unlocked"] is True
     assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["top_of_funnel_sample_unlocked"] is False
     assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["checkout_dropoff_exception_active"] is True
@@ -685,12 +928,20 @@ def main(argv: list[str]) -> int:
     sr_24h = collect_repo_git_window(SIBLING_SITEREADY, 24, now)
     sr_72h = collect_repo_git_window(SIBLING_SITEREADY, 72, now)
 
-    combined_ui_dates_72h = sorted(
-        set(agi_72h.get("ui_copy_distinct_utc_dates") or [])
-        | set(sr_72h.get("ui_copy_distinct_utc_dates") or [])
+    # FOUNDER_GROWTH_COMMIT changes are adopted under ADOPT_AND_SURGICALLY_REFINE and excluded from idle UI churn
+    combined_idle_ui_dates_72h = sorted(
+        set(agi_72h.get("idle_ui_copy_distinct_utc_dates") or [])
+        | set(sr_72h.get("idle_ui_copy_distinct_utc_dates") or [])
     )
-    combined_ui_commits_72h = len(agi_72h.get("ui_copy_commit_shas") or []) + len(
-        sr_72h.get("ui_copy_commit_shas") or []
+    combined_idle_ui_commits_72h = len(agi_72h.get("idle_ui_copy_commit_shas") or []) + len(
+        sr_72h.get("idle_ui_copy_commit_shas") or []
+    )
+    combined_founder_growth_commits_72h = len(
+        agi_72h.get("founder_growth_commit_shas") or []
+    ) + len(sr_72h.get("founder_growth_commit_shas") or [])
+    combined_founder_growth_dates_72h = sorted(
+        set(agi_72h.get("founder_growth_distinct_utc_dates") or [])
+        | set(sr_72h.get("founder_growth_distinct_utc_dates") or [])
     )
     any_tampering = bool(
         (agi_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
@@ -715,19 +966,23 @@ def main(argv: list[str]) -> int:
         money=money,
         traffic=traffic,
         verify=verify,
-        git_72h_combined_ui_dates=combined_ui_dates_72h,
-        git_72h_combined_ui_commits=combined_ui_commits_72h,
+        git_72h_combined_ui_dates=combined_idle_ui_dates_72h,
+        git_72h_combined_ui_commits=combined_idle_ui_commits_72h,
         today_utc=today_utc,
+        founder_growth_commits_72h=combined_founder_growth_commits_72h,
+        founder_growth_dates_72h=combined_founder_growth_dates_72h,
     )
 
     pack = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
         "active_ic_directive": current_directive,
         "active_ic_directive_validation": validate_directive(current_directive),
         "rainmaker_playbook": rainmaker_playbook if rainmaker_playbook else None,
         "git_forensics": {
             "suspected_threshold_tampering_72h": any_tampering,
+            "founder_growth_commits_adopted_72h": combined_founder_growth_commits_72h,
             "agi_site_24h": agi_24h,
             "agi_site_72h": agi_72h,
             "siteready_ai_24h": sr_24h,

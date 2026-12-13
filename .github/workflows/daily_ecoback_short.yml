@@ -8,11 +8,19 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: '本次手动运行生成的精品视频条数（默认 1，最大 2）'
+        description: '本次手动运行生成的精品视频条数（0 跳过生成，默认 1，最大 2）'
         required: false
         default: '1'
       dry_run:
         description: '仅渲染与执行 6 道质检门并导出 8 宫格抽帧预览（不上传 YouTube）'
+        required: false
+        default: 'false'
+      scrub_video_id:
+        description: 'Optional YouTube video ID to scrub Art. 41 footer via videos.update (e.g. HSUZAluYFpQ)'
+        required: false
+        default: ''
+      scrub_only:
+        description: 'Skip daily video generation and run only scrub_video_id metadata cleanup'
         required: false
         default: 'false'
 
@@ -33,28 +41,44 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Scrub Art. 41 footer from live YouTube Short description (1-click videos.update)
+        if: ${{ inputs.scrub_video_id != '' }}
+        env:
+          PYTHONPATH: .
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python3 -m unittest ecoback_shorts/test_topic_footer_gating.py
+          python3 ecoback_shorts/scrub_youtube_short_description.py --selftest
+          python3 ecoback_shorts/scrub_youtube_short_description.py --video-id "${{ inputs.scrub_video_id }}"
+
       - name: Authenticate to Google Cloud
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
           service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
 
       - name: Set up Node.js 22 & Playwright Chromium (for Scene 3 live UI demo)
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install Playwright runtime for Scene 3 real UI recording
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         run: |
           npm ci --prefix tools/revenue-studio --ignore-scripts
           DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
       - name: Ensure ffmpeg & DejaVu fonts (fast-skip if preinstalled on ubuntu-24.04)
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         run: |
           if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
             sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update
@@ -62,13 +86,16 @@ jobs:
           fi
           ffmpeg -version | head -n 1
 
-      - name: Install Python dependencies & run 6-Gate QA + TikTok Safe-Zone + Official API unit tests
+      - name: Install Python dependencies & run 6-Gate QA + Topic Footer + TikTok Safe-Zone unit tests
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         run: |
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
-          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
+          PYTHONPATH=. python ecoback_shorts/scrub_youtube_short_description.py --selftest
 
       - name: Generate, run 6-Gate Anti-Clone QA, upload YouTube Short & publish/export TikTok DE
+        if: ${{ inputs.count != '0' && inputs.scrub_only != 'true' }}
         env:
           PYTHONPATH: .
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
@@ -89,7 +116,7 @@ jobs:
         run: python ecoback_shorts/run_daily_short.py
 
       - name: Upload 8-Frame QA Contact Sheet, 50% Midpoint Thumbnail & QA Report Artifacts
-        if: always()
+        if: ${{ always() && inputs.count != '0' && inputs.scrub_only != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: ecoback-short-qa-evidence-${{ github.run_id }}
@@ -101,7 +128,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload TikTok Germany (@ecobackde) Ready-to-Post Pack (No Datacenter Auto-Post)
-        if: always()
+        if: ${{ always() && inputs.count != '0' && inputs.scrub_only != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: ecoback-tiktok-de-ready-pack-${{ github.run_id }}
@@ -114,7 +141,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit updated published_history.json (skip if BPJ deploy active)
-        if: github.event.inputs.dry_run != 'true'
+        if: ${{ github.event.inputs.dry_run != 'true' && inputs.count != '0' && inputs.scrub_only != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

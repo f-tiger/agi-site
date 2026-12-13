@@ -208,6 +208,17 @@ def build_narrow_search_url(query: str) -> str:
     return f"https://www.amazon.de/s?k={urllib.parse.quote_plus(query)}&tag={TAG}"
 
 
+def _current_verify_state(item: dict[str, object]) -> tuple[bool, str]:
+    asin = item.get("asin")
+    if not asin:
+        return False, "fallback_exact_search"
+    explicit_state = str(item.get("verify_state") or "").strip()
+    is_verified = bool(item.get("asin_verified", False))
+    if is_verified and explicit_state != "pending_residential_probe":
+        return True, explicit_state or "repo_verified"
+    return False, "pending_residential_probe"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify 25 winter Amazon.de SKUs (stdlib only)")
     parser.add_argument("--apply", action="store_true", help="Write verified live ASIN updates back to winter-products-de.json")
@@ -234,9 +245,32 @@ def main() -> int:
             print(f"ERROR: query for {pid} is too broad ({query!r})", file=sys.stderr)
             return 1
 
+        cur_verified, cur_state = _current_verify_state(item)
+
         if args.offline or circuit_broken:
-            outcome = "offline_kept" if asin else "offline_narrow_search"
-            res_record = {"id": pid, "name": item["name"], "asin": asin, "asin_verified": bool(asin), "outcome": outcome}
+            if asin:
+                outcome = "offline_kept" if cur_verified else "pending_residential_probe"
+                item["asin_verified"] = cur_verified
+                item["verify_state"] = cur_state
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": asin,
+                    "asin_verified": cur_verified,
+                    "verify_state": cur_state,
+                    "outcome": outcome,
+                }
+            else:
+                item["asin_verified"] = False
+                item["verify_state"] = "fallback_exact_search"
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": None,
+                    "asin_verified": False,
+                    "verify_state": "fallback_exact_search",
+                    "outcome": "offline_narrow_search",
+                }
         elif asin:
             chk = verify_dp(asin, tokens, timeout=args.timeout)
             outcome = str(chk["outcome"])
@@ -244,22 +278,35 @@ def main() -> int:
                 bot_hits += 1
                 if bot_hits >= 3:
                     circuit_broken = True
-                # Keep pre-existing repository-verified ASIN; never invent new ones
+                # Keep active /dp/ link; preserve honest verified vs pending_residential_probe truth state
+                item["asin_verified"] = cur_verified
+                item["verify_state"] = cur_state
                 res_record = {
                     "id": pid,
                     "name": item["name"],
                     "asin": asin,
-                    "asin_verified": bool(item.get("asin_verified", True)),
-                    "outcome": "bot_challenged_kept_repo_verified",
+                    "asin_verified": cur_verified,
+                    "verify_state": cur_state,
+                    "outcome": "bot_challenged_kept_repo_verified" if cur_verified else "pending_residential_probe",
                 }
             elif outcome == "verified_live_200":
                 item["asin_verified"] = True
+                item["verify_state"] = "verified_live_200"
                 item["amazonUrl"] = f"https://www.amazon.de/dp/{asin}?tag={TAG}"
                 item["linkStatus"] = "verified-de-offer"
-                res_record = {"id": pid, "name": item["name"], "asin": asin, "asin_verified": True, "outcome": outcome, "title": chk.get("title", "")}
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": asin,
+                    "asin_verified": True,
+                    "verify_state": "verified_live_200",
+                    "outcome": outcome,
+                    "title": chk.get("title", ""),
+                }
             elif outcome in ("not_found_404", "unavailable", "title_mismatch"):
                 backup_asin = item.get("backupAsin")
                 promoted_backup = False
+                backup_bot_blocked = False
                 if backup_asin and backup_asin != asin:
                     time.sleep(0.25)
                     bchk = verify_dp(backup_asin, tokens, timeout=args.timeout)
@@ -268,6 +315,7 @@ def main() -> int:
                         if args.apply:
                             item["asin"] = backup_asin
                             item["asin_verified"] = True
+                            item["verify_state"] = "verified_live_200"
                             item["amazonUrl"] = f"https://www.amazon.de/dp/{backup_asin}?tag={TAG}"
                             item["linkStatus"] = "verified-de-offer"
                         res_record = {
@@ -275,19 +323,55 @@ def main() -> int:
                             "name": item["name"],
                             "asin": backup_asin if args.apply else asin,
                             "asin_verified": True,
+                            "verify_state": "verified_live_200",
                             "outcome": "verified_backup_live_200",
                             "title": bchk.get("title", ""),
                         }
-                if not promoted_backup:
-                    # Live residential proof that primary (and backup) ASIN is dead/OOS -> fallback to narrow SKU search
+                    elif bchk["outcome"] == "bot_challenged":
+                        backup_bot_blocked = True
+                if not promoted_backup and backup_bot_blocked and backup_asin:
+                    # Primary was 404/OOS, backup could not be disproven due to bot-wall -> promote backup as pending_residential_probe
+                    if args.apply:
+                        item["asin"] = backup_asin
+                        item["asin_verified"] = False
+                        item["verify_state"] = "pending_residential_probe"
+                        item["amazonUrl"] = f"https://www.amazon.de/dp/{backup_asin}?tag={TAG}"
+                    res_record = {
+                        "id": pid,
+                        "name": item["name"],
+                        "asin": backup_asin if args.apply else asin,
+                        "asin_verified": False,
+                        "verify_state": "pending_residential_probe",
+                        "outcome": "backup_pending_residential_probe",
+                    }
+                elif not promoted_backup:
+                    # Confirmed live proof that primary (and backup) ASIN is dead/OOS -> fallback to narrow SKU search
                     if args.apply:
                         item["asin"] = None
                         item["asin_verified"] = False
+                        item["verify_state"] = "fallback_exact_search"
                         item["amazonUrl"] = build_narrow_search_url(query)
                         item["linkStatus"] = "model-search"
-                    res_record = {"id": pid, "name": item["name"], "asin": None if args.apply else asin, "asin_verified": False, "outcome": outcome, "title": chk.get("title", "")}
+                    res_record = {
+                        "id": pid,
+                        "name": item["name"],
+                        "asin": None if args.apply else asin,
+                        "asin_verified": False,
+                        "verify_state": "fallback_exact_search",
+                        "outcome": outcome,
+                        "title": chk.get("title", ""),
+                    }
             else:
-                res_record = {"id": pid, "name": item["name"], "asin": asin, "asin_verified": bool(item.get("asin_verified", True)), "outcome": outcome}
+                item["asin_verified"] = cur_verified
+                item["verify_state"] = cur_state
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": asin,
+                    "asin_verified": cur_verified,
+                    "verify_state": cur_state,
+                    "outcome": outcome,
+                }
             time.sleep(0.25)
         else:
             disc = discover_from_search(query, tokens, timeout=args.timeout)
@@ -297,20 +381,46 @@ def main() -> int:
                 if bot_hits >= 3:
                     circuit_broken = True
                 item["asin_verified"] = False
+                item["verify_state"] = "fallback_exact_search"
                 item["amazonUrl"] = build_narrow_search_url(query)
-                res_record = {"id": pid, "name": item["name"], "asin": None, "asin_verified": False, "outcome": "bot_challenged_fallback_exact_search"}
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": None,
+                    "asin_verified": False,
+                    "verify_state": "fallback_exact_search",
+                    "outcome": "bot_challenged_fallback_exact_search",
+                }
             elif outcome == "verified_from_search" and disc.get("candidate"):
                 cand = str(disc["candidate"])
                 if args.apply:
                     item["asin"] = cand
                     item["asin_verified"] = True
+                    item["verify_state"] = "verified_live_200"
                     item["amazonUrl"] = f"https://www.amazon.de/dp/{cand}?tag={TAG}"
                     item["linkStatus"] = "verified-de-offer"
-                res_record = {"id": pid, "name": item["name"], "asin": cand if args.apply else None, "asin_verified": bool(args.apply), "outcome": outcome, "candidate": cand, "title": disc.get("title", "")}
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": cand if args.apply else None,
+                    "asin_verified": bool(args.apply),
+                    "verify_state": "verified_live_200" if args.apply else "pending_apply",
+                    "outcome": outcome,
+                    "candidate": cand,
+                    "title": disc.get("title", ""),
+                }
             else:
                 item["asin_verified"] = False
+                item["verify_state"] = "fallback_exact_search"
                 item["amazonUrl"] = build_narrow_search_url(query)
-                res_record = {"id": pid, "name": item["name"], "asin": None, "asin_verified": False, "outcome": outcome}
+                res_record = {
+                    "id": pid,
+                    "name": item["name"],
+                    "asin": None,
+                    "asin_verified": False,
+                    "verify_state": "fallback_exact_search",
+                    "outcome": outcome,
+                }
             time.sleep(0.25)
 
         results.append(res_record)
@@ -318,26 +428,32 @@ def main() -> int:
     if args.apply:
         WINTER_JSON.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    dp_count = sum(1 for it in items if it.get("asin") and it.get("asin_verified"))
-    search_count = len(items) - dp_count
-    pending_ids = [it["id"] for it in items if not it.get("asin")]
+    active_dp_count = sum(1 for it in items if it.get("asin"))
+    verified_dp_count = sum(1 for it in items if it.get("asin") and it.get("asin_verified"))
+    pending_dp_count = sum(1 for it in items if it.get("asin") and not it.get("asin_verified"))
+    search_count = sum(1 for it in items if not it.get("asin"))
+    pending_ids = [it["id"] for it in items if not it.get("asin") or not it.get("asin_verified")]
 
     report = {
         "total_skus": len(items),
         "accessories_count": sum(1 for it in items if it.get("tier") == "accessory"),
         "commission_count": sum(1 for it in items if it.get("tier") == "commission"),
-        "verified_dp_count": dp_count,
+        "active_dp_count": active_dp_count,
+        "verified_dp_count": verified_dp_count,
+        "pending_residential_dp_count": pending_dp_count,
         "exact_model_search_count": search_count,
-        "dp_coverage_pct": round(100.0 * dp_count / len(items), 1),
+        "dp_coverage_pct": round(100.0 * active_dp_count / len(items), 1),
+        "verified_dp_coverage_pct": round(100.0 * verified_dp_count / len(items), 1),
         "pending_residential_verify_ids": pending_ids,
         "results": results,
     }
     REPORT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"=== winter-products-de.json ASIN Audit ({len(items)} SKUs) ===")
-    print(f"  Verified /dp/ ASINs : {dp_count}/{len(items)} ({report['dp_coverage_pct']}%)")
+    print(f"  Active /dp/ ASINs   : {active_dp_count}/{len(items)} ({report['dp_coverage_pct']}%)")
+    print(f"  Verified /dp/ ASINs : {verified_dp_count}/{len(items)} ({report['verified_dp_coverage_pct']}%)")
+    print(f"  Pending residential : {pending_dp_count}/{len(items)} ({', '.join(pending_ids)})")
     print(f"  Exact-SKU /s?k=     : {search_count}/{len(items)} (0 broad category searches)")
-    print(f"  Pending residential : {', '.join(pending_ids)}")
     print("\n[macOS zsh residential network one-click re-verify & rebuild command]:")
     print("  python3 tools/verify_asins_de.py --apply --timeout 15 && python3 tools/verify_getecoback.py")
     return 0

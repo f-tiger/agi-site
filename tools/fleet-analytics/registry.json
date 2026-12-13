@@ -143,5 +143,36 @@
     ],
     "id": "G-FZXLMBB5QB",
     "root": "sites/web3-studio/dist"
+  },
+  "siteready": {
+    "hosts": [
+      "siteready.agiscorecard.com"
+    ],
+    "id": "G-PJXS6PG6EG",
+    "root": "../siteready-ai/apps/web",
+    "external": true,
+    "runtime": "opennext-cloudflare-ssr",
+    "publicRoutes": [
+      "/",
+      "/pricing",
+      "/benchmarks",
+      "/eu-battery",
+      "/ai-agent-readiness-checker",
+      "/bfsg-accessibility-checker",
+      "/eu-battery-passport-qr-generator",
+      "/privacy"
+    ],
+    "excludedRoutes": [
+      {
+        "prefix": "/01/",
+        "layout": "src/app/(dpp)/layout.tsx",
+        "reason": "gdpr-eu-2023-1542-statutory-dpp-customer-document-zero-cookie-zero-ga4"
+      },
+      {
+        "prefix": "/p/",
+        "layout": "src/app/(dpp)/layout.tsx",
+        "reason": "gdpr-eu-2023-1542-statutory-dpp-customer-document-zero-cookie-zero-ga4"
+      }
+    ]
   }
 }

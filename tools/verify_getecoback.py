@@ -437,9 +437,10 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
 
     commercial_total = amz_de_dp + amz_de_exact_s
     site_dp_pct = round(100.0 * amz_de_dp / commercial_total, 1) if commercial_total else 0.0
+    active_json_dp = sum(1 for x in winter_items if x.get("asin"))
     json_dp = sum(1 for x in winter_items if x.get("asin") and x.get("asin_verified"))
     json_dp_pct = round(100.0 * json_dp / len(winter_items), 1)
-    pending_skus = [x["id"] for x in winter_items if not x.get("asin")]
+    pending_skus = [x["id"] for x in winter_items if not x.get("asin") or not x.get("asin_verified")]
 
     print("=== verify_getecoback.py v3 Audit Summary ===")
     print(f"  HTML pages scanned              : {total_html}")
@@ -450,7 +451,7 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
     print(f"    -> Direct /dp/B0... links     : {amz_de_dp} ({site_dp_pct}%)")
     print(f"    -> Narrow Brand+SKU /s?k=     : {amz_de_exact_s} ({round(100.0 - site_dp_pct, 1)}%)")
     print(f"    -> Broad category /s?k=       : 0")
-    print(f"  25-SKU winter-products-de.json  : {json_dp}/25 verified /dp/ ({json_dp_pct}%), {25 - json_dp}/25 exact SKU search")
+    print(f"  25-SKU winter-products-de.json  : {active_json_dp}/25 active /dp/ ({json_dp}/25 verified [{json_dp_pct}%], {len(pending_skus)} pending_residential_probe)")
     print(f"  Pending residential IP check    : {', '.join(pending_skus)}")
 
     if errors:

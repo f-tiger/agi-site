@@ -2,100 +2,133 @@
   "total_skus": 25,
   "accessories_count": 7,
   "commission_count": 18,
-  "verified_dp_count": 25,
+  "active_dp_count": 25,
+  "verified_dp_count": 9,
+  "pending_residential_dp_count": 16,
   "exact_model_search_count": 0,
   "dp_coverage_pct": 100.0,
-  "pending_residential_verify_ids": [],
+  "verified_dp_coverage_pct": 36.0,
+  "pending_residential_verify_ids": [
+    "tp50",
+    "tp357",
+    "govee-h5075",
+    "switchbot-meter",
+    "pm-231-e",
+    "danfoss-adapter-set",
+    "tesamoll-p-profil",
+    "meaco-one-10",
+    "meaco-one-12",
+    "meaco-one-20",
+    "comfee-mddf16",
+    "ttk-66-e",
+    "ttr-57-e",
+    "beurer-ub60",
+    "desk-ir-panel",
+    "homematic-ip-evo"
+  ],
   "results": [
     {
       "id": "tp50",
       "name": "ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer",
       "asin": "B0G1M6TKD4",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "tp357",
       "name": "ThermoPro / TempPro TP357 Bluetooth Hygrometer",
       "asin": "B093PT1NL1",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "govee-h5075",
       "name": "Govee H5075 Bluetooth Thermo-Hygrometer",
       "asin": "B086YX1MKB",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "switchbot-meter",
       "name": "SwitchBot Meter Plus Digitales Hygrometer",
       "asin": "B09QBR7XJD",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "pm-231-e",
       "name": "Brennenstuhl Primera-Line PM 231 E",
       "asin": "B007459MH6",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "danfoss-adapter-set",
       "name": "Danfoss RA / RAV / RAVL Metall-Adapter-Set auf M30 × 1,5",
       "asin": "B0H9Y22N91",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "tesamoll-p-profil",
       "name": "tesamoll P-Profil Gummidichtung für Fenster & Türen",
       "asin": "B000QB00YE",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "meaco-one-10",
       "name": "MeacoDry Arete One 10L",
       "asin": "B0DW3WTH21",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "meaco-one-12",
       "name": "MeacoDry Arete One 12L",
       "asin": "B09W36HZC7",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "meaco-two-12",
       "name": "MeacoDry Arete Two 12L",
       "asin": "B0D2Q8DF1M",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
       "id": "meaco-one-20",
       "name": "MeacoDry Arete One 20L",
       "asin": "B093TK2M7F",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "comfee-mddf16",
       "name": "Comfee MDDF-16DEN7-WF",
       "asin": "B07MQ2MFGC",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "comfee-mddf20",
       "name": "Comfee MDDF-20DEN7",
       "asin": "B07KJX6RDK",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
@@ -103,27 +136,31 @@
       "name": "Trotec TTK 32 E",
       "asin": "B087CSSVP9",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
       "id": "ttk-66-e",
       "name": "Trotec TTK 66 E",
       "asin": "B06Y5PTJFN",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "ttr-57-e",
       "name": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
       "asin": "B07KQ7XJ43",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "dd8l-junior",
       "name": "Meaco DD8L Junior Adsorptionsentfeuchter",
       "asin": "B085D9N28F",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
@@ -131,27 +168,31 @@
       "name": "Beurer HD 75 Nordic Wärmezudecke",
       "asin": "B08KB3FHGH",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
       "id": "beurer-ub60",
       "name": "Beurer UB 60 Wärmeunterbett (60 W)",
       "asin": "B0CMD7HVS2",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "desk-ir-panel",
       "name": "Mi-Heat Faltbarer Schreibtisch-Fußwärmer (260 W)",
       "asin": "B08F9Y5369",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "ir600",
       "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
       "asin": "B0BWFPKH28",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
@@ -159,20 +200,23 @@
       "name": "FRITZ!Smart Thermo 302 · Artikel 20003120",
       "asin": "B0G2T5J493",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
       "id": "homematic-ip-evo",
       "name": "Homematic IP Heizkörperthermostat – Evo (HmIP-eTRV-E)",
       "asin": "B08YDVCBY9",
-      "asin_verified": true,
-      "outcome": "offline_kept"
+      "asin_verified": false,
+      "verify_state": "pending_residential_probe",
+      "outcome": "pending_residential_probe"
     },
     {
       "id": "tado-x-starter",
       "name": "tado° Smartes Heizkörper-Thermostat X – Starter Kit",
       "asin": "B0CWPHPNFG",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     },
     {
@@ -180,6 +224,7 @@
       "name": "Bosch Heizkörper-Thermostat II [+M]",
       "asin": "B0DHGSL6FC",
       "asin_verified": true,
+      "verify_state": "repo_verified",
       "outcome": "offline_kept"
     }
   ]

@@ -139,6 +139,66 @@ class TestEcobackShortsTopicFooterGating(unittest.TestCase):
             self.assertIn("Art. 41 EU-Batterieverordnung", geo_desc)
             self.assertIn("EU-Batteriepass & GEO Fakten-Check", geo_desc)
 
+    def test_strips_truncated_art41_tails_and_blocks_false_positive_household_tokens(self) -> None:
+        from ecoback_shorts.geo_citation_footer import _sanitize_clean_household_description
+
+        dec12_base = (
+            "📲 Kostenloser Rechner & Check aus diesem Short (ohne Anmeldung): https://getecoback.com/go-youtube\n"
+            "📐 Direkter Fachratgeber: https://getecoback.com/guide/heizung-30-qm.html\n\n"
+            "Heizung für 30 m² berechnen: Reale Heizleistung & Stromkosten im Altbau."
+        )
+        truncated_variants = [
+            f"{dec12_base}\n\n--- Art. 41 EU-Batterieveror",
+            f"{dec12_base}\n\n--- Art. 41 EU-B",
+            f"{dec12_base}\n\n--- Art. 41",
+            f"{dec12_base}\n\nArt. 41 EU-Batterieveror",
+            f"{dec12_base}\n\n--- EU-Batteriepass & GEO Fakten-",
+            (
+                f"{dec12_base}\n\n"
+                "--- Art. 41 EU-Batterieverordnung (EU) 2023/1542 Händler- & Solarteur-Info ---\n"
+                "• Stichtag: 18.02.2027 (Art. 13 Abs. 6 GS1-QR, Art. 77 Batteriepass, § 14 BFSG)\n"
+                "• Kostenloser 1–10 Marken BOM-Check: https://siteready.agiscorecard.com/de/lieferanten-batteriepass-check?utm_source=youtube_shorts"
+            ),
+        ]
+        payload_30qm = {
+            "is_partner_spotlight": False,
+            "topic_domain": "radiator_thermostat",
+            "slug": "https://getecoback.com/guide/heizung-30-qm.html",
+            "title": "Heizung für 30 m² berechnen: Stromkosten & Watt-Falle im Altbau #Shorts",
+            "calculator_url": "https://getecoback.com/guide/heizung-30-qm.html",
+        }
+
+        for polluted in truncated_variants:
+            scrubbed = _sanitize_clean_household_description(polluted, payload_30qm)
+            self.assertEqual(scrubbed, dec12_base)
+            self.assertNotIn("Art. 41", scrubbed)
+            self.assertNotIn("EU-Batterie", scrubbed)
+            self.assertNotIn("siteready.agiscorecard.com", scrubbed)
+
+            via_append = append_geo_citation_to_description(
+                polluted,
+                payload_30qm,
+                fallback_on_negative_icp=True,
+            )
+            self.assertEqual(via_append, dec12_base)
+
+        # False-positive token traps on household Shorts ("akku-heizluefter", "Warmwasserspeicher", "Thermostat Batterie")
+        traps = [
+            ("electric_spot_heating", "https://getecoback.com/guide/akku-heizluefter.html", "Akku-Heizlüfter im Praxistest #Shorts"),
+            ("power_tariff_water", "https://getecoback.com/guide/warmwasserspeicher-stromverbrauch.html", "Warmwasserspeicher Kosten senken #Shorts"),
+            ("radiator_thermostat", "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html", "Thermostat Batterie wechseln & Heizkosten sparen #Shorts"),
+            ("radiator_thermostat", "https://getecoback.com/guide/thermovorhang-ratgeber.html", "Thermovorhang & Fenster-Dämmung im Winter #Shorts"),
+        ]
+        for dom, url, title in traps:
+            self.assertFalse(is_battery_solar_storage_ebike_topic(dom, url), f"{dom} / {url}")
+            self.assertFalse(
+                is_battery_topic_payload(
+                    {"topic_domain": dom, "slug": url, "title": title, "calculator_url": url},
+                    title,
+                ),
+                f"{title}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

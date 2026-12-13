@@ -829,6 +829,7 @@ def sync_all(
     apply_changes: bool = False,
     today: dt.date | None = None,
     use_circuit_breaker: bool = True,
+    only_catalog: bool = False,
     paapi_client: PaapiClient | None = None,
     browser_resolver=None,
 ) -> dict:
@@ -863,6 +864,7 @@ def sync_all(
     stats = {
         "resolved_new": 0,
         "already_verified": 0,
+        "pending_residential_probe": 0,
         "reverted_dead": 0,
         "kept_search_fallback": 0,
         "skipped_deliberate_family": 0,
@@ -870,7 +872,13 @@ def sync_all(
     structure_updates: dict[str, str] = {}
 
     try:
-        def resolve_one(source_name: str, spec: dict, current_asin: str | None, candidate_hint: str | None = None):
+        def resolve_one(
+            source_name: str,
+            spec: dict,
+            current_asin: str | None,
+            candidate_hint: str | None = None,
+            currently_verified: bool = True,
+        ):
             nonlocal stats
             # Storage veto check first
             if storage_veto.is_storage(f"{spec.get('name', '')} {spec.get('query', '')}", veto):
@@ -879,6 +887,9 @@ def sync_all(
             # Existing ASIN handling
             if current_asin:
                 if not refresh:
+                    if not currently_verified:
+                        stats["pending_residential_probe"] += 1
+                        return current_asin, "pending_residential_probe", {}
                     stats["already_verified"] += 1
                     return current_asin, "already_verified", {}
                 # --refresh mode: verify existing ASIN is still live (only revert on confirmed 404/unavailable/gate mismatch, NOT on 503 bot-wall)
@@ -888,6 +899,9 @@ def sync_all(
                 elif browser_resolver:
                     info = browser_resolver.fetch_dp(current_asin)
                 if info is None or info.get("is_bot") or info.get("status") in (0, 429, 503):
+                    if not currently_verified:
+                        stats["pending_residential_probe"] += 1
+                        return current_asin, "pending_residential_probe", info or {}
                     stats["already_verified"] += 1
                     return current_asin, "refresh_inconclusive_bot_block_kept", info or {}
                 if info.get("status") == 404 or info.get("unavailable"):
@@ -970,26 +984,58 @@ def sync_all(
                 "variant": "",
                 "query": item["query"],
             }
-            hint = (item.get("review") or {}).get("candidate") if not item.get("asin") else None
-            # Do not retry candidates already proven to conflict with another model in review findings
-            finding = ((item.get("review") or {}).get("finding") or "").casefold()
-            if "konflikt" in finding or "einzelkopf statt" in finding:
-                hint = None
-            new_asin, outcome, meta = resolve_one("winter-products-de.json", spec, item.get("asin"), candidate_hint=hint)
-            if new_asin != item.get("asin"):
-                item["asin"] = new_asin
-                if new_asin:
-                    item["amazonUrl"] = amazon_dp_url(new_asin)
-                    item["linkStatus"] = "verified-de-offer"
+            cur_ver = bool(item.get("asin_verified", True)) if item.get("asin") else False
+            if only_catalog:
+                cur_asin = item.get("asin")
+                if cur_asin:
+                    if cur_ver:
+                        stats["already_verified"] += 1
+                        outcome = "already_verified"
+                    else:
+                        stats["pending_residential_probe"] += 1
+                        outcome = "pending_residential_probe"
                 else:
-                    item["amazonUrl"] = amazon_search_url(item["query"])
-                    item["linkStatus"] = "model-search"
+                    stats["kept_search_fallback"] += 1
+                    outcome = "skipped_only_catalog"
+                meta = {}
+                new_asin = cur_asin
+            else:
+                hint = (item.get("review") or {}).get("candidate") if not item.get("asin") else None
+                finding = ((item.get("review") or {}).get("finding") or "").casefold()
+                if "konflikt" in finding or "einzelkopf statt" in finding:
+                    hint = None
+                new_asin, outcome, meta = resolve_one(
+                    "winter-products-de.json",
+                    spec,
+                    item.get("asin"),
+                    candidate_hint=hint,
+                    currently_verified=cur_ver,
+                )
+                if outcome in ("resolved_paapi5", "resolved_browser_5gate", "refresh_verified_ok"):
+                    item["asin_verified"] = True
+                    item["verify_state"] = "verified_live_200"
+                elif new_asin is None:
+                    item["asin_verified"] = False
+                    item["verify_state"] = "fallback_exact_search"
+                elif not cur_ver:
+                    item["asin_verified"] = False
+                    item["verify_state"] = "pending_residential_probe"
+                if new_asin != item.get("asin"):
+                    item["asin"] = new_asin
+                    if new_asin:
+                        item["amazonUrl"] = amazon_dp_url(new_asin)
+                        item["linkStatus"] = "verified-de-offer"
+                    else:
+                        item["amazonUrl"] = amazon_search_url(item["query"])
+                        item["linkStatus"] = "model-search"
             records.append({
                 "source": "winter-products-de.json",
                 "id": item["id"],
                 "name": item["name"],
                 "query": item["query"],
                 "asin": item["asin"],
+                "asin_verified": bool(item.get("asin_verified", False)),
+                "verify_state": item.get("verify_state"),
                 "url": item["amazonUrl"],
                 "searchFallbackUrl": amazon_search_url(item["query"]),
                 "outcome": outcome,
@@ -1036,10 +1082,19 @@ def sync_all(
                 })
                 continue
             cur_asin = cur_val if cur_val else None
-            spec = {"id": model_name, "name": model_name, "brand": model_name.split()[0], "variant": "", "query": model_name}
-            new_asin, outcome, meta = resolve_one("build_structure.py:MODEL_ASIN", spec, cur_asin)
-            if (new_asin or "") != cur_val:
-                structure_updates[model_name] = new_asin or ""
+            if only_catalog:
+                if cur_asin:
+                    stats["already_verified"] += 1
+                    outcome = "already_verified"
+                else:
+                    stats["kept_search_fallback"] += 1
+                    outcome = "skipped_only_catalog"
+                new_asin, meta = cur_asin, {}
+            else:
+                spec = {"id": model_name, "name": model_name, "brand": model_name.split()[0], "variant": "", "query": model_name}
+                new_asin, outcome, meta = resolve_one("build_structure.py:MODEL_ASIN", spec, cur_asin)
+                if (new_asin or "") != cur_val:
+                    structure_updates[model_name] = new_asin or ""
             records.append({
                 "source": "build_structure.py:MODEL_ASIN",
                 "id": model_name,
@@ -1075,27 +1130,29 @@ def sync_all(
         "providerTierA_paapi": bool(paapi_client),
         "providerTierB_browser": bool(browser_resolver),
         "refreshMode": bool(refresh),
+        "onlyCatalog": bool(only_catalog),
         "applied": bool(apply_changes),
         "stats": stats,
         "records": records,
     }
 
     if apply_changes:
-        # Validate winter-products contract before writing
-        for p in winter_items:
-            u = urllib.parse.urlsplit(p["amazonUrl"])
-            qs = urllib.parse.parse_qs(u.query)
-            if u.scheme != "https" or u.netloc != "www.amazon.de" or qs.get("tag") != [TAG]:
-                raise ValueError(f"Invalid amazonUrl for {p['id']}")
-            if p["asin"]:
-                if not ASIN_RE.fullmatch(p["asin"]) or u.path != "/dp/" + p["asin"]:
-                    raise ValueError(f"Mismatched ASIN URL for {p['id']}")
-            elif u.path != "/s" or qs.get("k") != [p["query"]]:
-                raise ValueError(f"Mismatched search fallback URL for {p['id']}")
+        if not only_catalog:
+            # Validate winter-products contract before writing
+            for p in winter_items:
+                u = urllib.parse.urlsplit(p["amazonUrl"])
+                qs = urllib.parse.parse_qs(u.query)
+                if u.scheme != "https" or u.netloc != "www.amazon.de" or qs.get("tag") != [TAG]:
+                    raise ValueError(f"Invalid amazonUrl for {p['id']}")
+                if p["asin"]:
+                    if not ASIN_RE.fullmatch(p["asin"]) or u.path != "/dp/" + p["asin"]:
+                        raise ValueError(f"Mismatched ASIN URL for {p['id']}")
+                elif u.path != "/s" or qs.get("k") != [p["query"]]:
+                    raise ValueError(f"Mismatched search fallback URL for {p['id']}")
+            _atomic_write(winter_path, json.dumps(winter_items, ensure_ascii=False, indent=2) + "\n")
 
-        _atomic_write(winter_path, json.dumps(winter_items, ensure_ascii=False, indent=2) + "\n")
         _atomic_write(catalog_path, json.dumps(catalog_data, ensure_ascii=False, indent=2) + "\n")
-        if structure_updates and structure_path.exists():
+        if not only_catalog and structure_updates and structure_path.exists():
             new_structure = update_model_asin_in_structure(structure_text, structure_updates)
             if new_structure != structure_text:
                 _atomic_write(structure_path, new_structure)
@@ -1110,6 +1167,7 @@ def main() -> int:
     parser.add_argument("--browser", action="store_true", help="Enable Tier B Playwright Chromium + SERP resolution")
     parser.add_argument("--no-browser", action="store_true", help="Disable Tier B Playwright even when --apply or --refresh is passed")
     parser.add_argument("--refresh", action="store_true", help="Re-verify existing ASINs and revert 404/dead ones to null")
+    parser.add_argument("--only-catalog", action="store_true", help="Resolve only missing/refreshed SKUs in data/product-catalog.json")
     parser.add_argument("--apply", action="store_true", help="Atomically write updates and audit report to disk")
     parser.add_argument("--no-circuit-breaker", action="store_true", help="Probe every target even under datacenter 503 blocks")
     parser.add_argument("--list-missing", action="store_true", help="Print prioritized missing-ASIN lookup table")
@@ -1122,6 +1180,7 @@ def main() -> int:
         refresh=args.refresh,
         apply_changes=args.apply,
         use_circuit_breaker=not args.no_circuit_breaker,
+        only_catalog=args.only_catalog,
     )
     print(json.dumps({
         "checkedAt": report["checkedAt"],

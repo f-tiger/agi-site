@@ -68,4 +68,10 @@ class CoverageTest(unittest.TestCase):
         self.assertIn("navigator.sendBeacon('/api/hit','ok')",content)
         self.assertNotIn('googletagmanager.com',content)
 
+    def test_static_version_hash_preserved_with_external_ssr_registration(self):
+        from coverage import version, REGISTRY
+        self.assertEqual(version(), 'baa85eb672f2')
+        self.assertTrue(REGISTRY['siteready']['external'])
+        self.assertEqual(REGISTRY['siteready']['id'], 'G-PJXS6PG6EG')
+
 if __name__=='__main__': unittest.main()

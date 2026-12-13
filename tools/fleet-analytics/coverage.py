@@ -14,7 +14,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 REGISTRY = json.loads((HERE / 'registry.json').read_text())
+STATIC_REGISTRY = {k: v for k, v in REGISTRY.items() if not v.get('external')}
 FILES = ['consent.mjs', 'collector.mjs', 'consent.css', 'frame.html', 'frame-loader.mjs', 'business.mjs', 'legacy.mjs', 'campaign.mjs', 'engagement.mjs']
 SITES = {
     'agi': ('agiscorecard.com', 'G-FZXLMBB5QB'),
@@ -139,11 +141,12 @@ def migrate(html, measurement):
     return re.sub(r'<script\b[^>]*>[\s\S]*?</script\s*>', script, html, flags=re.I)
 
 def version():
-    return hashlib.sha256(b''.join((HERE / n).read_bytes() for n in FILES + ['registry.json'])).hexdigest()[:12]
+    static_bytes = (json.dumps(STATIC_REGISTRY, indent=2) + '\n').encode()
+    return hashlib.sha256(b''.join((HERE / n).read_bytes() for n in FILES) + static_bytes).hexdigest()[:12]
 
 def install_assets(root, site):
     cfg = REGISTRY[site]
-    allowed = {host: c['id'] for c in REGISTRY.values() for host in c['hosts']}
+    allowed = {host: c['id'] for c in STATIC_REGISTRY.values() for host in c['hosts']}
     for prefix in cfg.get('assetPrefixes', ['']):
         target = root / prefix / 'analytics-assets'
         target.mkdir(parents=True, exist_ok=True)
@@ -157,7 +160,125 @@ def install_assets(root, site):
         text += '\n# FLEET-GA4-HEADERS\n/analytics-assets/frame.html\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  X-Robots-Tag: noindex, nofollow\n/analytics-assets/frame\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  X-Robots-Tag: noindex, nofollow\n# /FLEET-GA4-HEADERS\n'
         headers.write_text(text)
 
+def _strip_js_comments(source):
+    return re.sub(r'/\*[\s\S]*?\*/|(?<!:)//[^\n]*', '', source)
+
+def build_external_ssr(root, site, write=False):
+    raw_root = Path(root)
+    if not raw_root.is_absolute() and not raw_root.exists() and (REPO_ROOT / raw_root).exists():
+        resolved = (REPO_ROOT / raw_root).resolve()
+    else:
+        resolved = raw_root.resolve()
+    cfg = REGISTRY[site]
+    measurement = cfg['id']
+    release = version()
+    host = cfg['hosts'][0]
+    allowed_ids = {measurement, 'G-FZXLMBB5QB'}
+
+    wrangler_file = resolved / 'wrangler.jsonc'
+    marketing_layout = resolved / 'src/app/(marketing)/layout.tsx'
+    analytics_engine = resolved / 'src/lib/telemetry/siteready-analytics.ts'
+    analytics_comp = resolved / 'src/components/SiteReadyAnalytics.tsx'
+    dpp_dir = resolved / 'src/app/(dpp)'
+    dpp_layout = dpp_dir / 'layout.tsx'
+
+    for req_file in (wrangler_file, marketing_layout, analytics_engine, analytics_comp, dpp_layout):
+        assert req_file.is_file(), f'Missing required SSR analytics file: {req_file}'
+
+    wrangler_text = wrangler_file.read_text()
+    assert re.search(rf'"NEXT_PUBLIC_SITEREADY_GA_ID"\s*:\s*"{re.escape(measurement)}"', wrangler_text), (
+        f'wrangler.jsonc missing NEXT_PUBLIC_SITEREADY_GA_ID={measurement}'
+    )
+
+    m_layout_code = _strip_js_comments(marketing_layout.read_text())
+    assert '<SiteReadyAnalytics' in m_layout_code, '(marketing)/layout.tsx missing <SiteReadyAnalytics />'
+    engine_text = analytics_engine.read_text()
+    comp_text = analytics_comp.read_text()
+    assert 'analytics_storage: "denied"' in engine_text and 'client_storage: "none"' in engine_text, (
+        'siteready-analytics.ts missing cookieless Consent Mode v2 invariants'
+    )
+    assert 'googletagmanager.com/gtag/js' in comp_text, 'SiteReadyAnalytics.tsx missing gtag.js loader'
+
+    # Scan non-test SSR source + wrangler.jsonc for any foreign G-* measurement ID leak
+    found_ids = set(re.findall(r'\bG-[A-Z0-9]{8,}\b', wrangler_text))
+    for src_file in sorted((resolved / 'src').rglob('*')):
+        if not src_file.is_file() or src_file.suffix not in {'.ts', '.tsx', '.js', '.mjs'}:
+            continue
+        rel_parts = src_file.relative_to(resolved).parts
+        if 'tests' in rel_parts or '__tests__' in rel_parts or src_file.name.endswith(('.test.ts', '.test.tsx')):
+            continue
+        found_ids.update(re.findall(r'\bG-[A-Z0-9]{8,}\b', src_file.read_text()))
+    assert measurement in found_ids, f'Configured measurement ID {measurement} not found in SSR source'
+    foreign_ids = found_ids - allowed_ids
+    assert not foreign_ids, f'Unexpected foreign GA4 measurement ID(s) in {site}: {sorted(foreign_ids)}'
+
+    records = []
+    for route in cfg.get('publicRoutes', []):
+        clean = route.strip('/')
+        page_file = (
+            resolved / 'src/app/(marketing)/page.tsx'
+            if not clean
+            else resolved / 'src/app/(marketing)' / clean / 'page.tsx'
+        )
+        assert page_file.is_file(), f'Missing (marketing) route page for {route}: {page_file}'
+        records.append({
+            'file': page_file.relative_to(resolved).as_posix(),
+            'url': f'https://{host}{route}',
+            'mode': 'consent',
+        })
+
+    # Verify statutory (dpp) customer-document isolation: zero GA4, zero cookies, zero external Google Fonts
+    dpp_01_files = list((dpp_dir / '01').rglob('*')) if (dpp_dir / '01').is_dir() else []
+    dpp_p_files = list((dpp_dir / 'p').rglob('*')) if (dpp_dir / 'p').is_dir() else []
+    assert any(f.is_file() for f in dpp_01_files), 'Missing (dpp)/01/** statutory route handlers'
+    assert any(f.is_file() for f in dpp_p_files), 'Missing (dpp)/p/** statutory route handlers'
+
+    for dpp_file in sorted(dpp_dir.rglob('*')):
+        if not dpp_file.is_file() or dpp_file.suffix not in {'.ts', '.tsx', '.js', '.mjs', '.css'}:
+            continue
+        rel_dpp = dpp_file.relative_to(resolved).as_posix()
+        code = _strip_js_comments(dpp_file.read_text())
+        assert 'SiteReadyAnalytics' not in code and 'FleetGa4Bridge' not in code, f'Analytics mounted in DPP file: {rel_dpp}'
+        assert 'googletagmanager.com' not in code, f'Google Tag Manager leak in DPP file: {rel_dpp}'
+        dpp_ids = re.findall(r'\bG-[A-Z0-9]{8,}\b', code)
+        assert not dpp_ids, f'GA4 ID leak in DPP file {rel_dpp}: {dpp_ids}'
+        assert not re.search(r'document\.cookie|cookies\(\)\.set|headers\.(?:set|append)\(\s*[\'"]set-cookie[\'"]|[\'"]Set-Cookie[\'"]\s*:', code, re.I), (
+            f'Cookie mutation in DPP file: {rel_dpp}'
+        )
+        assert 'fonts.googleapis.com' not in code and 'fonts.gstatic.com' not in code and 'next/font/google' not in code, (
+            f'External Google Fonts leak in DPP file: {rel_dpp}'
+        )
+
+    for ex in cfg.get('excludedRoutes', []):
+        records.append({
+            'file': ex['layout'],
+            'prefix': ex['prefix'],
+            'mode': 'excluded',
+            'reason': ex['reason'],
+        })
+
+    report = {
+        'site': site,
+        'hosts': cfg['hosts'],
+        'measurementId': measurement,
+        'runtime': cfg.get('runtime', 'ssr'),
+        'version': release,
+        'records': records,
+    }
+    print(json.dumps({
+        'site': site,
+        'runtime': cfg.get('runtime', 'ssr'),
+        'pages': len(records),
+        'repaired': 0,
+        'consent': sum(r['mode'] == 'consent' for r in records),
+        'existing': 0,
+        'excluded': [r for r in records if r['mode'] == 'excluded'],
+    }))
+    return report
+
 def build(root, site, write=False):
+    if REGISTRY[site].get('external'):
+        return build_external_ssr(root, site, write=write)
     root = Path(root).resolve()
     cfg = REGISTRY[site]
     measurement = cfg['id']

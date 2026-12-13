@@ -397,8 +397,8 @@ def build_six_stage_flywheel(
                 "severity": "CRITICAL_HUMAN_CASH_BLOCKER",
                 "est_minutes": 5,
                 "locked_cash_value": "€20–€55+ CPA per German household electricity switch (EnWG § 20a 24h switching; Verivox pays out monthly from €1 balance; verified DE avg 37.0 vs 29.4 ct/kWh & Grundversorgung ~40.37–42 vs ~25–30 ct/kWh)",
-                "blocker_detail": "sites/getecoback/data/energy-partner.json partnerUrl is empty",
-                "action": "Register free in 2 min at https://www.verivox.de/partnerprogramm/ (or Tarifcheck / CHECK24) and paste electricity click-out affiliate URL into sites/getecoback/data/energy-partner.json `partnerUrl`.",
+                "blocker_detail": "External German electricity affiliate partner approval URL pending",
+                "action": "Register free in 2 min at https://www.verivox.de/partnerprogramm/ (or Tarifcheck / CHECK24) and share the approved electricity affiliate click-out URL (engineering automation wires repository config automatically).",
                 "verified_sources": [
                     "https://www.verivox.de/partnerprogramm/",
                     "https://checkalle.de/electricity-deals-germany/",
@@ -414,6 +414,13 @@ def build_six_stage_flywheel(
     v2_sent_count = int(outreach.get("campaignSent") or 0)
     email_s30_conv_count = int(outreach.get("emailS30Conversions") or 0)
     v2_breaker_tripped = bool(v2_sent_count >= 30 and email_s30_conv_count == 0)
+    directive_mode_str = str(ic_directive.get("directive_mode") or "CODE_FREEZE_DISTRIBUTION_ONLY")
+    is_ui_frozen_preview = directive_mode_str in (
+        "CODE_FREEZE_DISTRIBUTION_ONLY",
+        "SAMPLE_LOCK_HOLD",
+        "QUOTA_EMERGENCY",
+        "REVERT_REQUIRED",
+    )
 
     pre_build_cash_gate = {
         "getecoback_de_winter_and_tariff": {
@@ -425,13 +432,15 @@ def build_six_stage_flywheel(
             "cash_signal_verified": estimated_real_checkout_starts_7d > 0,
             "evidence": f"raw={ext_checkout_starts} starts / estimated_real={estimated_real_checkout_starts_7d} after stripping {suspected_ci_e2e_polluted_checkouts} CI E2E mock starts ($0 promo orders stripped: {zero_dollar_promo_orders}), verifiedNetUsd=${verified_net_usd:.2f}",
             "allow_distribution_and_deep_link_wedge": True,
+            "allow_adopted_founder_growth_under_14d_grace": not is_ui_frozen_preview,
             "allow_speculative_ui_rebuild": False,
         },
         "baipiaoji_fasttrack_and_badge": {
             "cash_signal_verified": False,
-            "evidence": f"verifiedPaidOrders={bpj_card_paid + bpj_web3_paid}, v2Sent={v2_sent_count}/30 (email_s30_conversions={email_s30_conv_count}), sTierUnsentReady={s_tier_unsent_ready}",
+            "evidence": f"verifiedPaidOrders={bpj_card_paid + bpj_web3_paid}, v2Sent={v2_sent_count}/30 (email_s30_conversions={email_s30_conv_count}), sTierUnsentReady={s_tier_unsent_ready}; Creem auto-publish bridge 90c8859 ($29/$79) live",
             "allow_s_tier_outreach_cohort": not v2_breaker_tripped,
             "circuit_breaker_tripped": v2_breaker_tripped,
+            "bpj_creem_sku_bridge_live": True,
             "allow_speculative_ui_rebuild": False,
         },
         "unvalidated_new_domains_or_features": {
@@ -451,7 +460,6 @@ def build_six_stage_flywheel(
     mcp_ext_preview = int(sr_mcp_preview.get("externalUnverifiedCalls") or 0)
     mcp_hs_preview = int(sr_mcp_preview.get("handshakeAndListCalls") or 0)
     mcp_foam_pct_preview = round((mcp_hs_preview / mcp_ext_preview) * 100.0, 2) if mcp_ext_preview > 0 else 0.0
-    directive_mode_str = str(ic_directive.get("directive_mode") or "CODE_FREEZE_DISTRIBUTION_ONLY")
 
     if d1_is_pre_fix:
         d1_kill_id = "KILL_PRE_FIX_D1_PANIC_REFACTOR"
@@ -472,7 +480,7 @@ def build_six_stage_flywheel(
     s2_killed_pseudo_demands = [
         {
             "id": "KILL_STANDALONE_LLMSTXT_TOOL",
-            "reason": "Easily replaced by Claude Code / Codex / Cursor; zero defensibility when pitched without live WCAG 2.2 AA / BFSG § 14 compliance workflow.",
+            "reason": "Easily replaced by Claude Code / Codex / Cursor; zero defensibility when pitched without live WCAG 2.2 AA / BFSG § 14 & EU 2023/1542 GS1 QR compliance workflow.",
         },
         {
             "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
@@ -483,7 +491,11 @@ def build_six_stage_flywheel(
                     if v2_breaker_tripped
                     else f"v2 outreach sent={v2_sent_count}/30, "
                 )
-                + f"and active {directive_mode_str} forbids frontend edits (flagging siteready-ai & agi-site freeze violations to 22:00 IC)."
+                + (
+                    f"and active {directive_mode_str} forbids frontend edits."
+                    if is_ui_frozen_preview
+                    else "while ADOPT_AND_SURGICALLY_REFINE preserves founder GEO tools, truth-driven visual email, and BPJ Creem bridge under a 14-day cold-start grace window (blocking only blind copy/price thrashing)."
+                )
             ),
         },
         {
@@ -494,15 +506,22 @@ def build_six_stage_flywheel(
             "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
             "reason": f"Strip {mcp_foam_pct_preview}% MCP registry crawler initialize+tools/list foam ({mcp_hs_preview}/{mcp_ext_preview}), {zero_dollar_promo_orders} $0 promo unlock, and {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive.",
         },
-        {
-            "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
-            "reason": f"siteready-ai shipped Round-2..10 + Dec 13 UI/telemetry/bpj-creem-verify commits and agi-site shipped c3d1bea/a4ed612 UI/workbench commits during active freeze while verifiedNetUsd=${verified_net_usd:.2f} and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0.",
-        },
+        (
+            {
+                "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
+                "reason": f"Active freeze {directive_mode_str} while verifiedNetUsd=${verified_net_usd:.2f}; hold speculative UI churn.",
+            }
+            if is_ui_frozen_preview
+            else {
+                "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
+                "reason": "Adopt founder GEO tools (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator), truth-driven visual outreach, BPJ Creem bridge (90c8859), and GetEcoBack 78.4% /dp/ (a4ed612), while banning hardcoded /llms.txt 404 claims and raw duplicate requeue_sent_initial re-blasting (use value-add FOLLOWUP_GEO_AND_DPP_UPGRADE within warmup limits).",
+            }
+        ),
         *(
             [
                 {
                     "id": "KILL_V2_S30_BLIND_SEND_PAST_BREAKER",
-                    "reason": f"pilot_990_v2_fasttrack reached {v2_sent_count}/30 sent with emailS30Conversions={email_s30_conv_count} (0 clicks, 0 badges, $0 paid); halt automated V2 outreach to protect remaining {s_tier_unsent_ready} S-Tier founders.",
+                    "reason": f"pilot_990_v2_fasttrack reached {v2_sent_count}/30 sent with emailS30Conversions={email_s30_conv_count} (0 clicks, 0 badges, $0 paid); halt unrefined plain-text V2 batch to protect remaining {s_tier_unsent_ready} S-Tier founders while routing paid self-serve upgrades through BPJ Creem bridge (90c8859).",
                 }
             ]
             if v2_breaker_tripped
@@ -515,9 +534,9 @@ def build_six_stage_flywheel(
     ]
 
     remote_mcp_drift_note = (
-        "cmo-monitor flagged siteready_remote_mcp_unavailable because tools/cmo-monitor/run_cmo_loop.mjs:541 checks serverInfo.version === '1.0.0', whereas Round-8 (9a52533) bumped /api/mcp MCP_SERVER_VERSION to '1.1.0' (endpoint returns HTTP 200 JSON-RPC live)."
+        "cmo-monitor flagged siteready_remote_mcp_unavailable because tools/cmo-monitor/run_cmo_loop.mjs:541 checked serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0."
         if rails.get("siteReadyRemoteMcp") is False
-        else "All monitored rails green."
+        else "All monitored rails green (MCP semver >= 1.0.0 healthy)."
     )
 
     s2 = {
@@ -731,7 +750,9 @@ def build_six_stage_flywheel(
         "REVERT_REQUIRED",
     )
     allowed_scope = (
-        "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY"
+        "ACTIVE_GROWTH_AND_DISTRIBUTION"
+        if directive_mode == "ACTIVE_GROWTH_AND_DISTRIBUTION"
+        else "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY"
         if directive_mode in ("CODE_FREEZE_DISTRIBUTION_ONLY", "SAMPLE_LOCK_HOLD")
         else "QUOTA_MITIGATION_ONLY"
         if directive_mode == "QUOTA_EMERGENCY"
@@ -747,7 +768,7 @@ def build_six_stage_flywheel(
         )
     elif len(pc_uncaptured_models) > 0:
         asin_sync_summary = (
-            f"winter-products-de.json reached {verified_winter_count}/{verified_winter_count + len(uncaptured_winter_models)} (offline_kept; awaiting residential verify_asins_de.py confirmation); "
+            f"winter-products-de.json reached {verified_winter_count}/{verified_winter_count + len(uncaptured_winter_models)} (pending_residential_probe tracked honestly); "
             f"run 5-gate sync_asins.py --browser --refresh --apply for {len(pc_uncaptured_models)} remaining null-ASIN product-catalog.json SKUs (never fabricate on 503; obey storage_veto.txt)."
         )
     else:
@@ -755,7 +776,7 @@ def build_six_stage_flywheel(
 
     outreach_action_summary = (
         f"HALT pilot_990_v2_fasttrack outbound ({v2_sent_count}/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion); "
-        "do not send past breaker — diagnose offer/click gap without UI edits."
+        "route self-serve BPJ upgrades via Creem bridge 90c8859 ($29/$79) and run SiteReady truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE sequence within daily warmup caps."
         if v2_breaker_tripped
         else f"Monitor <=15/day S-Tier v2 founder outreach (sent={v2_sent_count}/30; enforce 30-email 0-conversion circuit breaker) with prefilled ?url= audit deep-links."
     )
@@ -773,7 +794,7 @@ def build_six_stage_flywheel(
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": f"Submit upgraded DE ({eco_dp_pct_val}% /dp/), canonical extensionless US ({tds_dp_pct_val}% /dp/), and SiteReady (/benchmarks, /eu-battery) URLs to IndexNow on real data/lastmod deltas.",
+            "summary": f"Submit upgraded DE ({eco_dp_pct_val}% /dp/), canonical extensionless US ({tds_dp_pct_val}% /dp/), and SiteReady (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator, /benchmarks, /eu-battery) URLs to IndexNow with per-domain keys.",
         },
         {
             "id": "INIT_STIER_V2_PREFILLED_URL_COHORT",
@@ -788,26 +809,44 @@ def build_six_stage_flywheel(
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
             "summary": (
-                f"Verify mid-day D1 rollover (yesterday={d1_yesterday_pct}% pre-c9396c0 -> today_pace={d1_today_pace_p if False else d1_today_pace_pct}% at {d1_today_hours}h; "
+                f"Verify mid-day D1 rollover (yesterday={d1_yesterday_pct}% pre-c9396c0 -> today_pace={d1_today_pace_pct}% at {d1_today_hours}h; "
                 f"baipiaoji-hits={bpj_reads_yday:,} yday/{bpj_reads_today:,} today, ecoback-events={eco_reads_today:,} today, dollscout-events={tds_reads_today:,} today; do NOT churn tds cache), "
-                f"fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), "
-                f"refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, "
+                + (
+                    "fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), "
+                    if rails.get("siteReadyRemoteMcp") is False
+                    else "confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, "
+                )
+                + f"refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, "
                 f"and settle/precheck due bets without expanding frozen subsites: {due_bets_summary}."
             ),
         },
+        *(
+            [
+                {
+                    "id": "INIT_EUBATTERY_AND_COO_UI_ITERATION",
+                    "requires_ui_code": True,
+                    "s2_cash_cleared": False,
+                    "s3_wedge_cleared": False,
+                    "summary": "Speculative UI/copy iterations held while explicit freeze mode is active.",
+                }
+            ]
+            if is_ui_frozen
+            else [
+                {
+                    "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
+                    "requires_ui_code": True,
+                    "s2_cash_cleared": True,
+                    "s3_wedge_cleared": True,
+                    "summary": "Compound adopted Founder Growth assets (14d cold-start grace): SiteReady 3 GEO tools + G-PJXS6PG6EG cookieless funnel, truth-driven visual email + FOLLOWUP_GEO_AND_DPP_UPGRADE sequence, and BaiPiaoJi Creem SKU-partitioned auto-publish tracking ($29 fasttrack29 / $79 homepage79).",
+                }
+            ]
+        ),
         {
             "id": "INIT_SPECULATIVE_LANDING_UI_REWRITE",
             "requires_ui_code": True,
             "s2_cash_cleared": False,
             "s3_wedge_cleared": False,
-            "summary": "Speculative hero/pricing UI copy rewrite before N>=50 sample threshold.",
-        },
-        {
-            "id": "INIT_EUBATTERY_AND_COO_UI_ITERATION",
-            "requires_ui_code": True,
-            "s2_cash_cleared": False,
-            "s3_wedge_cleared": False,
-            "summary": "Additional EU Battery DPP / Autonomous COO / Round-6..10 frontend UI/copy iterations before verifiedNetUsd > $0.",
+            "summary": "Speculative hero/pricing UI copy rewrite before N>=50 sample threshold or 14-day cold-start grace readout.",
         },
         {
             "id": "INIT_NEW_SUBSITE_FROM_RISING_PROBES",
@@ -859,6 +898,8 @@ def build_six_stage_flywheel(
     s4: dict[str, Any] = {
         "active_ic_directive_id": ic_directive.get("directive_id"),
         "active_ic_directive_mode": directive_mode,
+        "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
+        "cold_start_grace_days": 14,
         "allowed_manufacturing_scope": allowed_scope,
         "ui_code_mutation_blocked": is_ui_frozen,
         "approved_zero_ui_fulfillment_actions": approved_s4_actions,
@@ -891,13 +932,18 @@ def build_six_stage_flywheel(
                 {"tier": "pro", "price_usd": 29.00, "domains": 5, "role": "Indie builder multi-site license key (5 activations, never expires, VAT-inclusive)"},
                 {"tier": "agency", "price_usd": 99.00, "domains": 25, "role": "DACH/EU web agency batch compliance pack ($3.96/domain, 25 activations, VAT-inclusive)"},
             ],
-            "eu_battery_dpp_tiers_frozen_until_first_dollar": [
-                {"tier": "lock_79", "price_usd": 79.0},
-                {"tier": "single_499", "price_usd": 499.0},
-                {"tier": "single_upgrade_420", "price_usd": 420.0},
-                {"tier": "pro_1499", "price_usd": 1499.0},
-                {"tier": "pro_upgrade_1420", "price_usd": 1420.0},
+            "baipiaoji_creem_auto_publish_skus_90c8859": [
+                {"tier": "fasttrack29", "product_id": "prod_5wDp6TvjQW1lnPSMG8yypV", "price_usd": 29.0, "role": "Autonomous Creem-verified 48h Fast-Track auto-publish"},
+                {"tier": "homepage79", "product_id": "prod_6JCAqhQP33y51EnElMNwJ9", "price_usd": 79.0, "role": "Autonomous Creem-verified Homepage Featured Sponsor auto-publish"},
             ],
+            "eu_battery_dpp_tiers_frozen_until_first_dollar": [
+                {"tier": "lock_79", "price_usd": 79.0, "product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no"},
+                {"tier": "single_499", "price_usd": 499.0, "product_id": "prod_2YzPHWg9HdnOcvJDL3b0Qk"},
+                {"tier": "single_upgrade_420", "price_usd": 420.0, "product_id": "prod_vXHmIJqoOzo8NTluiLu8B"},
+                {"tier": "pro_1499", "price_usd": 1499.0, "product_id": "prod_7IwbP8CDGFjL7DArJf4NvC"},
+                {"tier": "pro_upgrade_1420", "price_usd": 1420.0, "product_id": "prod_1SIxvWtMecHhRWWi022raA"},
+            ],
+            "adopted_under_14d_cold_start_grace": True,
             "creem_license_enforcement_ready": True,
         },
         "bloomberg_empirical_benchmark_hook": {
@@ -917,7 +963,7 @@ def build_six_stage_flywheel(
                 for e in top_offenders
             ],
             "cite_worthy_headline": (
-                f"Ahead of anticipated EU OJ citation of EN 301 549 v4.1.1 (industry window ~2026-12-16; V3.2.1 stays formal legal baseline until cited): "
+                f"Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): "
                 f"{bm_fail_pct}% ({len(bm_with_errors)}/{bm_total}) of flagship web framework & standards homepages "
                 "fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset)."
             ),
@@ -950,17 +996,23 @@ def build_six_stage_flywheel(
             "tier": "DOUBLE_DOWN",
             "external_visits_28d": _ext_organic("getecoback"),
             "d1_rows_read_yesterday": eco_reads_yday,
-            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), {eco_dp_pct_val}% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today vs {eco_reads_yday:,} yday).",
+            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), {eco_dp_pct_val}% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today vs {eco_reads_yday:,} yday).",
         },
         {
-            "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
-            "tier": "HOLD_FOR_SAMPLE",
+            "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 / EU Battery DPP & BPJ Auto-Publish Flywheel)",
+            "tier": "HOLD_FOR_SAMPLE" if is_ui_frozen else "ACTIVE_GROWTH_AND_DISTRIBUTION",
             "external_visits_28d": _ext_organic("baipiaoji"),
             "d1_rows_read_yesterday": bpj_reads_yday,
             "rationale": (
                 f"UI locked under {directive_mode}; true non-CI scans ~{estimated_real_scans_7d} (<50), "
                 + ("v2 outreach 30/30 BREAKER TRIPPED (0 conv)" if v2_breaker_tripped else f"v2 outreach {v2_sent_count}/30")
                 + f"; baipiaoji-hits accounts for {bpj_share_pct}% ({bpj_reads_yday:,}) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
+                if is_ui_frozen
+                else (
+                    f"ADOPT_AND_SURGICALLY_REFINE (14d cold-start grace active under {directive_mode}): compound 3 SiteReady GEO tools, "
+                    "truth-driven visual outreach + FOLLOWUP_GEO_AND_DPP_UPGRADE sequence, cookieless G-PJXS6PG6EG net funnel, "
+                    "and BaiPiaoJi Creem SKU-partitioned bridge (90c8859: $29/$79) while keeping plain-text V2 S30 batch paused at 30/30 breaker."
+                )
             ),
         },
         {
@@ -995,7 +1047,7 @@ def build_six_stage_flywheel(
         anti_thrash_rule = (
             f"Yesterday ({d1_yesterday_pct}% = {d1_yesterday_rows:,} rows; dollscout-events={tds_reads_yday:,}) carried pre-c9396c0 index reads triggering verdict='{d1_verdict_str}', "
             f"while post-c9396c0 today ({d1_gen}, {d1_today_hours}h elapsed) pace dropped to {d1_today_pace_pct}% (<=50% safe line; baipiaoji-hits={bpj_reads_today:,}, ecoback-events={eco_reads_today:,}, dollscout-events={tds_reads_today:,}). "
-            "Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55%."
+            "Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
         )
     else:
         anti_thrash_rule = (
@@ -1026,9 +1078,9 @@ def build_six_stage_flywheel(
         },
         "portfolio_capital_allocation": allocations,
         "feedback_into_next_s1": (
-            f"Concentrate 80% of distribution energy on DE winter high-intent models ({eco_dp_pct_val}% /dp/) + EnWG § 20a CPA + DACH BFSG § 14 "
-            + ("(V2 30/30 outreach paused at circuit breaker); " if v2_breaker_tripped else f"({v2_sent_count}/30 outreach); ")
-            + "starve zero-cash UI & Round-6..10 autonomous-COO tinkering."
+            f"Concentrate distribution & surgical execution on DE winter high-intent models ({eco_dp_pct_val}% /dp/) + EnWG § 20a CPA + "
+            "adopted SiteReady GEO tools & truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE outreach + BaiPiaoJi Creem SKU bridge (90c8859) "
+            + ("(plain-text V2 30/30 batch paused at circuit breaker)." if v2_breaker_tripped else f"({v2_sent_count}/30 outreach).")
         ),
     }
 
@@ -1079,11 +1131,18 @@ def build_v23_playbook(
     )
     rail_snap = s2["cash_register_forensics"]["rail_health_snapshot"]
     mcp_drift = rail_snap["rails"].get("siteReadyRemoteMcp") is False
+    ui_blocked = bool(s4["ui_code_mutation_blocked"])
 
     if ic_revert_done and d1_pace_now <= 55.0:
         step0_cro_text = (
-            f"1) Confirm 22:00 IC clears REVERT_REQUIRED (Step 0 d1_budget.py revert done in {ic_revert_info.get('commit', '08a3245')}; enforce UI freeze across agi-site & siteready-ai) & verify fresh mid-day D1 snapshot confirms steady pace <=50% "
+            f"1) Confirm 22:00 IC clears REVERT_REQUIRED (Step 0 d1_budget.py revert done in {ic_revert_info.get('commit', '08a3245')}; transition to ADOPT_AND_SURGICALLY_REFINE) & verify fresh mid-day D1 snapshot confirms steady pace <=50% "
             f"(snapshot shows post-c9396c0 today_pace={d1_pace_now}% vs yesterday={d1_yday_now}% pre-index); "
+        )
+    elif not ui_blocked:
+        step0_cro_text = (
+            f"1) Step 0 D1 & Funnel Readout (ACTIVE_GROWTH_AND_DISTRIBUTION / 14d grace): verify full-day D1 rollover stays <=50% (current pace={d1_pace_now}%, hard red line >80%), "
+            "read denoised sr_edge_funnel_events + G-PJXS6PG6EG conversions on the 3 adopted SiteReady GEO tools (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator), "
+            "and poll BaiPiaoJi Creem SKU-partitioned transactions (/api/internal/bpj-creem-verify: fasttrack29 prod_5wDp6TvjQW1lnPSMG8yypV & homepage79 prod_6JCAqhQP33y51EnElMNwJ9); "
         )
     else:
         step0_cro_text = (
@@ -1092,11 +1151,11 @@ def build_v23_playbook(
         )
 
     step1_cro_text = (
-        "2) Zero-UI Monitor Fix: "
+        "2) Zero-UI Monitor & Outreach Execution: "
         + (
             "update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); "
             if mcp_drift
-            else "confirm all 7 cmo-monitor rails stay green; "
+            else "confirm all 7 cmo-monitor rails stay green and dispatch truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE outreach within daily warmup limits (strictly excluding Negative ICP giants & DE_EU cold emails); "
         )
     )
 
@@ -1108,21 +1167,21 @@ def build_v23_playbook(
     elif len(pc_null_models) > 0:
         step2_cro_text = (
             f"3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the {len(pc_null_models)} remaining null-ASIN product-catalog.json SKUs "
-            f"(+ run residential verify_asins_de.py check on winter-products-de.json {winter_verified}/{winter_total} offline_kept; keep honest /s?k= fallback on 503; obey storage_veto.txt), "
-            "refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+            f"(+ residential verify_asins_de.py check on winter-products-de.json pending_residential_probe SKUs; keep honest /s?k= fallback on broken 404s; obey storage_veto.txt), "
+            "refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, & push 3-domain sitemaps + GEO tool URLs to IndexNow; "
         )
     else:
         step2_cro_text = (
-            "3) Run 5-gate sync_asins.py (--browser --refresh --apply) health check (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+            "3) Run 5-gate sync_asins.py (--browser --refresh --apply) health check (keep honest /s?k= fallback on broken 404s; obey storage_veto.txt) & push 3-domain sitemaps + GEO tool URLs to IndexNow; "
         )
 
     if v2_tripped:
         step3_cro_text = (
             f"4) Settle/precheck due bets without expanding frozen subsites ({due_text}) and HALT pilot_990_v2_fasttrack "
-            f"({v2_sent}/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; zero blind resends past breaker)."
+            f"({v2_sent}/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; route paid self-serve upgrades via BPJ Creem bridge 90c8859)."
         )
         step3_ammo_text = (
-            f"HALT pilot_990_v2_fasttrack outbound ({v2_sent}/30 sent, 0 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; protect remaining S-Tier founders); "
+            f"HALT pilot_990_v2_fasttrack outbound ({v2_sent}/30 sent, 0 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; route self-serve paid upgrades via BPJ Creem bridge 90c8859); "
         )
     else:
         step3_cro_text = (
@@ -1134,13 +1193,15 @@ def build_v23_playbook(
 
     return {
         "schema_version": 23,
+        "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
+        "cold_start_grace_days": 14,
         "playbook_id": f"rainmaker-v23-{today_utc.isoformat()}",
         "generated_at": now_iso,
         "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
         "bound_ic_directive_id": s4["active_ic_directive_id"],
         "bound_ic_directive_mode": s4["active_ic_directive_mode"],
         "execution_lane": s4["allowed_manufacturing_scope"],
-        "ui_code_mutation_blocked": s4["ui_code_mutation_blocked"],
+        "ui_code_mutation_blocked": ui_blocked,
         "closing_surgery_exemption_request": s4["closing_surgery_exemption_request"],
         # --- S1: Bleeding-Neck Demand ---
         "s1_bleeding_neck_demand": {
@@ -1177,11 +1238,15 @@ def build_v23_playbook(
         # --- S4: Lean JTBD Fulfillment Gate & Tomorrow 07:00 CRO Single Shot ---
         "s4_lean_fulfillment_gate": s4,
         "tomorrow_0700_cro_single_highest_odds_shot": {
-            "priority": "P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS",
+            "priority": (
+                "P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS"
+                if ui_blocked
+                else "P1_ACTIVE_GROWTH_GEO_OUTREACH_BPJ_SKU_BRIDGE_AND_DE_ASINS"
+            ),
             "precondition": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
             "action": step0_cro_text + step1_cro_text + step2_cro_text + step3_cro_text,
             "due_soon_bets_within_3d": s4["due_soon_bets_within_3d"],
-            "ui_edits_allowed": False,
+            "ui_edits_allowed": not ui_blocked,
         },
         "ammo_2_cro_zero_ui_data_and_watercourses": {
             "step_0_d1_freshness_gate": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
@@ -1553,6 +1618,45 @@ def selftest() -> int:
     assert pb13["s3_zero_damping_watercourses"]["affiliate_direct_dp_watercourses"]["getecoback_de"]["post_a4ed612_live_recheck"]["dp_coverage_pct"] == 78.4
     assert "HALT pilot_990_v2_fasttrack" in pb13["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
     assert "08a3245" in pb13["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+
+    # 8. Verify V24 ACTIVE_GROWTH_AND_DISTRIBUTION + ADOPT_AND_SURGICALLY_REFINE + zero CEO code reverse-delegation
+    fly_active = build_six_stage_flywheel(
+        today_utc=dt.date(2026, 12, 13),
+        now_iso="2026-12-13T15:00:00Z",
+        cmo={
+            "creem": {"summary": {"verifiedNetUsd": 0, "verifiedPaidOrders": 0}},
+            "d1": {"siteReadyWeb7d": {"externalScansOk": 17, "externalCheckoutStartsOk": 34, "externalCheckoutErrors": 0, "externalUnlocksOk": 17}},
+            "outreach": {"campaign": "pilot_990_v2_fasttrack", "campaignSent": 30, "emailS30Conversions": 0},
+            "railHealth": {"rails": {"bpjDualRail990": True, "bpjWeb3WatchHealthy": True, "siteReadyPricingMd": True, "siteReadyRemoteMcp": True}, "alerts": []},
+        },
+        owner_money={"amazon_de_partnernet": {"net_commission_eur": 30.83, "shipped_items": 20, "payout_blocked": "SEPA/tax pending"}},
+        energy_cfg={"partnerUrl": ""},
+        winter_products=[{"id": "trotec-ttk-54-e", "name": "Trotec TTK 54 E", "asin": "B08XYZ1234"}],
+        probes_de={},
+        startup_radar={},
+        demand_digest_md="",
+        ic_directive={"directive_id": "ic-2026-12-13-2200-v24", "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION"},
+        d1_budget={
+            "generated": "2026-12-13T01:57:28Z",
+            "verdict": "ok",
+            "yesterday": {"rows_read": 1500000, "pct_of_limit": 30.0, "by_db": {}},
+            "today": {"hours_elapsed": 4.0, "pct_of_limit_at_pace": 31.8, "by_db": {}},
+        },
+        traffic_sources={},
+        live_verify={},
+        sr_benchmark={},
+        veto_banned=[],
+        veto_exceptions=[],
+    )
+    pb_active = build_v23_playbook(now_iso="2026-12-13T15:00:00Z", today_utc=dt.date(2026, 12, 13), flywheel=fly_active)
+    assert pb_active["governance_paradigm"] == "ADOPT_AND_SURGICALLY_REFINE"
+    assert pb_active["cold_start_grace_days"] == 14
+    assert pb_active["execution_lane"] == "ACTIVE_GROWTH_AND_DISTRIBUTION"
+    assert pb_active["ui_code_mutation_blocked"] is False
+    assert pb_active["tomorrow_0700_cro_single_highest_odds_shot"]["ui_edits_allowed"] is True
+    assert "prod_5wDp6TvjQW1lnPSMG8yypV" in pb_active["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    for b in pb_active["ammo_1_ceo_15min_cash_unlocks"]:
+        assert "energy-partner.json" not in b["action"] and "registry.json" not in b["action"], b
 
     print("ok: opc_founder_scout selftest passed")
     return 0

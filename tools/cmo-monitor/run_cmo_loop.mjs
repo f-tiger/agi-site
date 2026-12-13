@@ -54,6 +54,19 @@ function sha256Short(input) {
 }
 
 /**
+ * Validates that an MCP `serverInfo.version` value is valid SemVer with `major >= 1`
+ * (e.g. `1.0.0`, `1.1.0`, `1.2.3`, `2.0.0` pass; `0.9.0`, `""`, `null` fail).
+ */
+export function isMcpVersionAtLeastOne(version) {
+  if (typeof version !== 'string') return false;
+  const m = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.exec(
+    version.trim()
+  );
+  if (!m) return false;
+  return Number(m[1]) >= 1;
+}
+
+/**
  * Summarizes Creem transactions while strictly separating verified paid orders
  * (amount_paid > 0) from $0 promo/test transactions and stripping all customer PII.
  */
@@ -538,7 +551,7 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
 
     if (mcpInit.ok) {
       const j = await mcpInit.json().catch(() => null);
-      siteReadyMcpLive = j?.result?.serverInfo?.version === '1.0.0';
+      siteReadyMcpLive = isMcpVersionAtLeastOne(j?.result?.serverInfo?.version);
     }
 
     const loc = ar301.headers.get('location') || '';

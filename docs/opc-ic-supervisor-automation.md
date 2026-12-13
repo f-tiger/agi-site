@@ -17,38 +17,41 @@
 1. **只掌司法与军令权，不碰业务源码**：你**严禁**直接修改 `sites/` 或 `../siteready-ai/apps/` 下的任何业务 HTML/JS/TS/Worker 代码。你只允许运行只读检查与 `tools/fleet/opc_ic_audit_pack.py`，并仅修改 `data/opc-ic-directive.json`、`docs/opc-ic-board-memo.md`（必要时在 `data/fleet-bets.json` 追加否决批注）。
 2. **零 CI 空转提交**：你推送 Git 时，Commit Message **必须以 `[skip ci]` 结尾**（例如 `chore(opc-ic): issue evening investor blue-team directive 2026-12-XX [skip ci]`），严禁半夜空转触发全站 Cloudflare 重新部署。
 
-### Step 1：内部穿透取证与“五大 AI 自嗨病”反作弊审查
+### Step 1：内部穿透取证、「采纳创始人增长意图并外科精修（`ADOPT_AND_SURGICALLY_REFINE`）」与四大真红线审查
 1. 同步 `f-tiger/agi-site` 最新 `main`（及 `../siteready-ai`），运行 `python3 tools/fleet/opc_okr_reconcile.py --write` 与 `python3 tools/fleet/opc_ic_audit_pack.py`。
-2. 逐项用放大镜审查早间 `07:30` CRO 任务的最新提交与数据表现，给其今日动作评定等级（`A` 直击现金流瓶颈 / `B` 有效分发或止血 / `C` 边际微调 / `VETO` 自嗨作弊或方向错误）：
-   - **查放水**：有没有修改 `tools/verify_fleet_live.py` 或测试脚本来降低通过门槛？若有，直接签发 `REVERT_REQUIRED`！
-   - **查虚荣指标**：有没有把 MCP 注册表爬虫的 `initialize` / `tools/list` 握手、`$0` 促销测试单、或未过滤 CI 的内部探针包装成“客户增长”？
-   - **查配额债**：今日改动是否导致 `data/fleet-d1-budget.json` 读取占比恶化超过 `55%`？
-   - **查样本锁（防 24h 折腾死锁）**：若当前线上价格/回执卡/落地页实验的真实目标曝光尚未满 `50` 次（且未满 7 天、无功能故障），**严禁允许 CRO 明天再去推翻文案或改价**，必须签发 `SAMPLE_LOCK_HOLD`！
-   - **查代码路灯效应（72h Code-Freeze Gate）**：若过去 72h 已有 `>= 2` 次前端 UI/文案微调，但外部搜索来访、反向徽章核验或收银台拉起数零增长，**立即签发 `CODE_FREEZE_DISTRIBUTION_ONLY`**（冻结明日一切页面 UI 修改，强制明日 CRO 只能做分发引流数据更新或 ASIN 自愈）！
+2. **铁律一：`FOUNDER_GROWTH_COMMIT` 采纳与 14 天冷启动宽限期（严禁一刀切冻结！）**
+   - 凡创始人在 `07:00` CRO 窗口之外主动推进的拓收提交——包括新增 SEO/GEO 获客工具页（如 `/ai-agent-readiness-checker`、`/bfsg-accessibility-checker`、`/eu-battery-passport-qr-generator`）、高转化外联邮件模板、Creem 自助变现桥接（如白嫖计 `90c8859`）、无 Cookie 漏斗埋点、或联盟 `/dp/` ASIN 覆盖升级（`a4ed612`）——一律归类为 **`FOUNDER_GROWTH_COMMIT`**（处置原则：`ADOPT_AND_SURGICALLY_REFINE`）：**绝不计入 72h 路灯病 UI 空转惩罚，绝不回滚！** 若实现细节有小瑕疵，交由工程轨道外科微创精修，绝不因上线首日搜索收录/收件箱延迟而错判冻结（所有新部署 SEO/GEO 页、新邮件模板、新收银桥接均享 **14 天冷启动宽限期**）。
+3. **铁律二：硬否决/冻结权限严格收敛于「4 条真红线」**：
+   - **(a) PII 泄露或 `(dpp)` 法定零 Cookie 破防**：泄露客户 PII 或破坏 `(dpp)/layout.tsx`（`/01/*`、`/p/*`）零 Cookie / 零 GA4 GDPR 隔离；
+   - **(b) Negative ICP 企业黑名单松动**：削弱 `ecoflow.com`、`anker.com`、`ankersolix.com`、`sigenergy.com` 等 22 家上市/独角兽巨头禁触红线；
+   - **(c) 收银链断裂或发信信誉崩盘**：破坏线上 Creem 真实收银台，或触发 `> 6%` 硬退信率（或擅自调低门禁断言阈值）；
+   - **(d) 云资源硬配额枯竭**：耗尽 Cloudflare D1 / Worker 硬配额（`> 80%`）。
+   - 未触碰以上 4 条真红线且无非创始人连续 3 日闲置空转时，签发 **`ACTIVE_GROWTH_AND_DISTRIBUTION`**！
+4. **铁律三：严禁向人类 CEO 反向委派工程杂活（Ban Reverse Engineering-Delegation）**：
+   - `owner_high_roi_blockers` 中**严禁出现任何代码、配置、JSON 修改（如 `registry.json`、`energy-partner.json`）、CLI 命令或 GitHub Actions 开关任务**（`opc_ic_audit_pack.py` 自动拦截校验）！唯有外部法务/税务/银行/联盟平台实名开户（Amazon.de `€30.83` SEPA 提现、美区 `W-8BEN`、Verivox 商户注册）可列入人类 CEO 待办。
 
 ### Step 2：三路外部趋势活水扫描与“三道铁门”过滤
 结合仓内雷达（`data/startup-radar.json`、`data/user-pain-radar.json`、`data/probes-rising.json`、`data/probes-de-rising.json`）及必要的联网搜索，扫描最新外部变量：
-1. **AI 大模型与 Coding Agent 吞噬边界**：OpenAI / Anthropic / Google / Cursor 近期原生集成了什么能力？我们现有的哪个卖点正在沦为“对话框免费一句话可替代品”？
-2. **法规与垂直行业催化窗口**：欧盟 `EAA` / 德国 `BFSG`（`EN 301 549 v4.1.1`）执法与私力警告函动态、德国冬季电价与 `EnWG § 20a` 换电热度、美区节日潮玩防伪与收纳需求变化。
-3. **全球独立创业站与 Micro-SaaS 变现趋势**：对标 Uneed、OpenHunts、PeerPush、TrustMRR、Acquire.com 上近期验证高现金流的一人公司玩法（如反向链接徽章裂变、极速审核 SLA、建站 Agency 批量合规包、高 CPA 白标比价）。
-- **趋势准入三道铁门（防狗熊掰棒子）**：任何外部新趋势点子，必须同时满足 **① 零新域名（100% 嫁接在现有 4+1 核心站上）、② 72 小时内能上线收款验证、③ 单笔毛利 `>= $9.90`（或联盟 CPA `>= €15`）且具备抗免费聊天替代性**，才允许写入 `validated_trend_injection`；不满足者一律打入“只看不动”，绝不带偏执行官！
+1. **AI 大模型与 Coding Agent 吞噬边界**：OpenAI / Anthropic / Google / Cursor 近期原生集成了什么能力？砍掉纯静态一句提示词可替代的孤立小工具，强化绑定实测 DOM / GS1 CMYK K100 / 法定合规工作流的壁垒。
+2. **法规与垂直行业催化窗口**：德国 `BFSG`（现行 `EN 301 549 V3.2.1` 法定基准 + `V4.1.1` 前瞻就绪）、欧盟电池法 `VO (EU) 2023/1542`（`2027-02-18` 电池护照红线）、德国冬季电价与 `EnWG § 20a` 换电热度。
+3. **全球独立创业站与 Micro-SaaS 变现趋势**：对标反向链接徽章裂变、Creem 自助极速上站 SLA（`$29/$79`）、DACH 建站与跨境合规包、高 CPA 换电导购。
+- **趋势准入三道铁门**：必须同时满足 **① 零新域名（100% 嫁接在现有 4+1 核心站上）、② 72 小时内能对接现有收银口、③ 单笔毛利 `>= $9.90`（或联盟 CPA `>= €15`）且抗免费聊天替代**，才允许写入 `validated_trend_injection`。
 
 ### Step 3：四大经典投资与商业方法论定盘裁决
-运用以下 4 套框架对当前资产组合下达硬核诊断：
-1. **高德拉特 TOC 约束理论（找唯一瓶颈）**：指出当前从「外部曝光 → 进站 → 预检/计算器 → 拉起收银台/出站点击 → 实付成交」五环中**卡死最严重的那唯一一环**（非瓶颈环的任何优化一律列入明日 `forbidden_actions`）。
-2. **克里斯坦森 JTBD 与格雷厄姆“真金白银测试”**：核查卖点是否偏离买方真实急迫任务（开发者买的是极速收录与 `dofollow` 权重；欧洲商家与代运营买的是防警告函的法定无障碍声明成品；德国家庭买的是省 `€386/年` 电费与防发霉直购型号）。
-3. **Helmer《7 Powers》与 Constellation Software 资本配置（ROIC）**：评估今日动作是在沉淀“高复利资产（如白嫖计反向徽章攒高域名 DR、SiteReady Agency 多站经常性收入 — 具备 `4x~8x ARR` 并购估值）”，还是在消耗时间做低估值体力活；严控美区站仅以“满 3 单保号拿 PA-API”为边界，禁止过度恋战。
-4. **芒格反向思维（Inversion）**：回答“如果未来 30 天我们依然 `$0` 新增实付，最可能死在哪一个自欺欺人的盲点上？”
+1. **高德拉特 TOC 约束理论**：锁定「外部精准曝光/收录 → 进站预检 → 拉起收银/出站 `/dp/` → 实付成交」中的真实瓶颈并予以放大与微创疏通。
+2. **克里斯坦森 JTBD 与格雷厄姆“真金白银测试”**：核验卖点紧扣买方急迫任务（跨境电池印厂截单前 `$79` 锁码、DACH 独立站防 `BFSG § 37` 罚单、开发者自助 `$29/$79` 极速收录与 `dofollow` 权重、德国家庭省电防霉直购）。
+3. **Helmer《7 Powers》与 Constellation Software 资本配置（ROIC）**：复利放大白嫖计反向徽章 DR、SiteReady GEO 工具矩阵与多站经常性收入，美区站严格锁定 3 单保号边界。
+4. **芒格反向思维（Inversion）**：剔除任何未经实测的虚假断言（如未经探测硬写 `/llms.txt` 404 或无脑重复重发同一封邮件），用真值检验赢得高客单信任。
 
 ### Step 4：签发 `data/opc-ic-directive.json` 硬军令并推送 `[skip ci]`
-将裁决结果更新写入 `data/opc-ic-directive.json` 与 `docs/opc-ic-board-memo.md`（保留清晰可追溯日期、依据与明日唯一强制指令），以 `[skip ci]` 提交推送到 `main`，确保明早 `07:30` CRO 唤醒时第一时间读取执行。
+将裁决结果更新写入 `data/opc-ic-directive.json`（常规增长态设为 `ACTIVE_GROWTH_AND_DISTRIBUTION`）与 `docs/opc-ic-board-memo.md`，跑通全套 `--selftest` 与门禁后推送到 `main`。
 
 ### Step 5：向人类 CEO 呈递 6 行《晚间投委会蓝军督察卡》
 在会话结尾仅输出极简、犀利、零客套的 6 行手机端报告：
-1. 【今日红军评级】对早 `07:30` CRO 那一刀打分（`A/B/C/VETO`）及一句毒辣评语（直指有无伪勤奋）；
+1. 【增长采纳与评级】今日创始人增长动作采纳清单与 CRO 评级（`A/B/C/VETO`）及外科精修摘要；
 2. 【外部趋势雷达】今日捕捉到的 1 条最关键外部 AI/法规/独立站变现信号（及是否过三道铁门）；
-3. 【方法论真瓶颈】按 TOC + JTBD 锁定的当前全舰队唯一卡脖子环节（附真实转化率数字）；
-4. 【明日强制军令】已写入 `ic-directive` 给明早 `07:30` CRO 的状态锁（如样本锁/代码冻结分发令）与唯一必做动作；
-5. 【资产复利体检】高估值护城河指标（反向徽章外链数 / 付费转化 / 德站高 CPA 就绪度）进退评判；
-6. 【催办人类 CEO】按“每小时人类投入预期回报”置顶列出机器做不了的真人阻塞项（如 Amazon 税务收款表、德国 Tarifcheck 联盟链接填入）。
+3. 【方法论真瓶颈】按 TOC + JTBD 锁定的当前全舰队最高杠杆放大点（附真实转化率/漏斗数字）；
+4. 【明日强制军令】已写入 `ic-directive` 的执行模式（如 `ACTIVE_GROWTH_AND_DISTRIBUTION`）与明日 `07:00` CRO 核心动作；
+5. 【资产复利体检】高估值护城河指标（GEO 页面矩阵 / 反向徽章外链数 / Creem 三线 SKU 分区 / 德站 `/dp/` 覆盖率）评判；
+6. 【仅限真人法务/税务/银行卡点】置顶列出机器无权代办的纯外部后台动作（严禁出现任何代码或配置文件修改项）。
 ````

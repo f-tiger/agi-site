@@ -95,9 +95,9 @@ async function detectCaptcha(page, status) {
     if (/Tut uns Leid|Robot Check|Captcha/i.test(title)) return true;
   }
   return page.evaluate(() => Boolean(
-    document.querySelector('form[action*="/errors/validateCaptcha"], #captchacharacters') ||
-    /Robot Check|Geben Sie die Zeichen unten ein|Enter the characters you see below|automated access to Amazon data/i.test(
-      (document.title || '') + ' ' + (document.body?.innerText?.slice(0, 800) || '')
+    document.querySelector('form[action*="/errors/validateCaptcha"], form[action*="opfcaptcha"], #captchacharacters') ||
+    /Robot Check|Geben Sie die Zeichen unten ein|Enter the characters you see below|automated access to Amazon data|Automatische Zugriffe|api-services-support@amazon\.com|mit dem Einkaufen fortzufahren|Continue shopping/i.test(
+      (document.title || '') + ' ' + (document.body?.innerText?.slice(0, 1200) || '')
     )
   )).catch(() => false);
 }
@@ -220,12 +220,15 @@ async function fetchAmazonDeDp(page, asin) {
       );
       const unavailableMatch = /derzeit nicht verfügbar|aktuell nicht verfügbar|nicht auf lager|nicht mehr verfügbar|currently unavailable/i.test(availText);
       const productTitle = dogPage ? '' : clean(titleEl?.textContent || '');
+      const emptyNonDogInterstitial = !dogPage && !productTitle;
       return {
         title: productTitle,
         byline: clean(bylineEl?.textContent || ''),
         details,
         availabilityText: availText,
-        unavailable: dogPage || !productTitle || (unavailableMatch && !hasBuyOption),
+        dogPage,
+        isBotInterstitial: emptyNonDogInterstitial,
+        unavailable: dogPage || (Boolean(productTitle) && unavailableMatch && !hasBuyOption),
       };
     });
     return {
@@ -235,7 +238,7 @@ async function fetchAmazonDeDp(page, asin) {
       byline: info.byline,
       details: `${info.byline} ${info.details}`.trim(),
       availabilityText: info.availabilityText,
-      is_bot: false,
+      is_bot: Boolean(info.isBotInterstitial),
       unavailable: info.unavailable,
       sponsored: false,
       source: 'playwright-google-chrome-de',

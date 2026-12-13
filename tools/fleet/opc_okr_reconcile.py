@@ -34,12 +34,19 @@ ENERGY_PARTNER_PATH = os.path.join(ROOT, "sites", "getecoback", "data", "energy-
 
 BPJ_WEB3_UNIT_USD = 9.90
 VALID_DIRECTIVE_MODES = {
+    "ACTIVE_GROWTH_AND_DISTRIBUTION",
     "NORMAL_EXECUTION",
     "SAMPLE_LOCK_HOLD",
     "CODE_FREEZE_DISTRIBUTION_ONLY",
     "REVERT_REQUIRED",
     "QUOTA_EMERGENCY",
 }
+FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
+    r"(?:\bpython3?\s+|\bnode\s+|\bpnpm\s+|\bnpm\s+|\bgit\s+(?:revert|commit|push|checkout)\b|"
+    r"\bregistry\.json\b|\benergy-partner\.json\b|\b[a-z0-9_-]+\.(?:py|mjs|ts|tsx|yml|yaml)\b|"
+    r"--apply\b|--refresh\b|\bgithub\s+actions\b|\bwrangler\s+)",
+    re.I,
+)
 
 
 def _read_json(path: str) -> dict[str, Any]:
@@ -50,7 +57,7 @@ def _read_json(path: str) -> dict[str, Any]:
 
 
 def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
-    """Step 1.0 mandatory gate for Morning 07:30 CRO: parse & enforce Blue-Team IC directive."""
+    """Step 1.0 mandatory gate for Morning 07:00 CRO: parse & enforce Blue-Team IC directive."""
     if not doc:
         return {
             "present": False,
@@ -60,13 +67,29 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
         }
     mode = str(doc.get("directive_mode") or "")
     reverts = doc.get("revert_commits") if isinstance(doc.get("revert_commits"), list) else []
-    valid = mode in VALID_DIRECTIVE_MODES and (mode != "REVERT_REQUIRED" or len(reverts) > 0)
+    blockers = doc.get("owner_high_roi_blockers") if isinstance(doc.get("owner_high_roi_blockers"), list) else []
+    has_reverse_delegation = any(
+        bool(
+            FORBIDDEN_CEO_CODE_DELEGATION_PAT.search(
+                " ".join(str(b.get(k) or "") for k in ("action", "blocker", "title", "detail"))
+                if isinstance(b, dict)
+                else str(b or "")
+            )
+        )
+        for b in blockers
+    )
+    valid = (
+        mode in VALID_DIRECTIVE_MODES
+        and (mode != "REVERT_REQUIRED" or len(reverts) > 0)
+        and not has_reverse_delegation
+    )
     rule_map = {
         "REVERT_REQUIRED": f"MANDATORY IMMEDIATE REVERT: git revert {reverts} and re-verify all gates BEFORE any other work.",
         "QUOTA_EMERGENCY": "MANDATORY QUOTA FREEZE: Today's single mutation MUST strictly reduce D1/Workers quota below 50%; all UI/feature edits forbidden.",
         "SAMPLE_LOCK_HOLD": "MANDATORY SAMPLE LOCK (N < 50): Zero UI/copy changes allowed; restrict actions to P0 SRE fix, due bet settlement, or broken ASIN heal.",
         "CODE_FREEZE_DISTRIBUTION_ONLY": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only.",
         "NORMAL_EXECUTION": "Proceed with Step 2 (P0->P1->P2->P3) aligned with mandatory_next_focus while strictly obeying forbidden_actions.",
+        "ACTIVE_GROWTH_AND_DISTRIBUTION": "ADOPT_AND_SURGICALLY_REFINE: Preserve & compound adopted founder growth assets (14d cold-start grace active); execute mandatory_next_focus across distribution, truth-driven outreach, ASIN coverage, and SKU-partitioned revenue tracking while strictly obeying the 4 hard red lines.",
     }
     return {
         "present": True,
@@ -75,10 +98,11 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
         "issued_at": doc.get("issued_at"),
         "cro_last_commit_grade": doc.get("cro_last_commit_grade"),
         "directive_mode": mode,
+        "governance_paradigm": doc.get("governance_paradigm", "ADOPT_AND_SURGICALLY_REFINE"),
         "revert_commits": reverts,
         "mandatory_next_focus": doc.get("mandatory_next_focus"),
         "forbidden_actions": doc.get("forbidden_actions") or [],
-        "owner_high_roi_blockers": doc.get("owner_high_roi_blockers") or [],
+        "owner_high_roi_blockers": blockers,
         "cro_obedience_rule": rule_map.get(mode, f"INVALID DIRECTIVE MODE: {mode!r}"),
     }
 
@@ -178,6 +202,32 @@ def compute_readings(
         "bpj_web3_paid_orders": web3_paid_orders,
         "milestone_1_first_dollar_met": total_b2b_net_usd > 0.0,
         "gap_to_30d_target_usd": round(max(0.0, 500.0 - total_b2b_net_usd), 2),
+        "creem_sku_partitions": {
+            "baipiaoji_auto_publish_bridge_90c8859": {
+                "verify_endpoint": "POST https://siteready.agiscorecard.com/api/internal/bpj-creem-verify",
+                "skus": {
+                    "fasttrack29": {"product_id": "prod_5wDp6TvjQW1lnPSMG8yypV", "price_usd": 29.0},
+                    "homepage79": {"product_id": "prod_6JCAqhQP33y51EnElMNwJ9", "price_usd": 79.0},
+                },
+                "isolated_from_sr_edge_funnel": True,
+            },
+            "siteready_core_audit": {
+                "skus": {
+                    "starter": {"product_id": "prod_3dXQfjWEMWa7gpydvXAO0y", "price_usd": 9.90},
+                    "pro": {"product_id": "prod_4i7fUimuVh5lmovhEzztFy", "price_usd": 29.0},
+                    "agency": {"product_id": "prod_2urk07gOoC53JLM10gQ4jL", "price_usd": 99.0},
+                }
+            },
+            "siteready_eu_battery_dpp": {
+                "skus": {
+                    "lock_79": {"product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no", "price_usd": 79.0},
+                    "single_499": {"product_id": "prod_2YzPHWg9HdnOcvJDL3b0Qk", "price_usd": 499.0},
+                    "single_upgrade_420": {"product_id": "prod_vXHmIJqoOzo8NTluiLu8B", "price_usd": 420.0},
+                    "pro_1499": {"product_id": "prod_7IwbP8CDGFjL7DArJf4NvC", "price_usd": 1499.0},
+                    "pro_upgrade_1420": {"product_id": "prod_1SIxvWtMecHhRWWi022raA", "price_usd": 1420.0},
+                }
+            },
+        },
         "leading": {
             "externalCheckoutStartsOk": ext_checkout_starts,
             "externalUnlocksOk": ext_unlocks,
@@ -356,6 +406,10 @@ def selftest() -> int:
     )
     assert res["G1_b2b_net_usd"]["verified_net_usd"] == 19.8, res["G1_b2b_net_usd"]
     assert res["G1_b2b_net_usd"]["milestone_1_first_dollar_met"] is True
+    assert (
+        res["G1_b2b_net_usd"]["creem_sku_partitions"]["baipiaoji_auto_publish_bridge_90c8859"]["skus"]["fasttrack29"]["product_id"]
+        == "prod_5wDp6TvjQW1lnPSMG8yypV"
+    )
     assert res["G2_us_associates_keepalive"]["gap_orders_to_keepalive"] == 2
     assert res["G2_us_associates_keepalive"]["leading"]["us_dp_coverage_pct"] == 82.8
     assert res["G3_de_winter_cashflow"]["direct_orders_cumulative"] == 3
@@ -373,9 +427,30 @@ def selftest() -> int:
         }
     )
     assert d_norm["valid"] is True and "CODE FREEZE" in d_norm["cro_obedience_rule"], d_norm
+    d_active = summarize_ic_directive(
+        {
+            "directive_id": "ic-v24-active",
+            "issued_at": "2026-12-13T14:45:00Z",
+            "cro_last_commit_grade": "A",
+            "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+            "revert_commits": [],
+            "mandatory_next_focus": "Compound GEO + truth-driven outreach + BPJ Creem SKU bridge",
+            "owner_high_roi_blockers": ["Complete Amazon.de PartnerNet €30.83 SEPA payout."],
+        }
+    )
+    assert d_active["valid"] is True and "ADOPT_AND_SURGICALLY_REFINE" in d_active["cro_obedience_rule"], d_active
+    d_bad_ceo = summarize_ic_directive(
+        {
+            "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+            "revert_commits": [],
+            "owner_high_roi_blockers": ["Update registry.json and run python3 tools/verify_asins_de.py"],
+        }
+    )
+    assert d_bad_ceo["valid"] is False, d_bad_ceo
     d_bad_rev = summarize_ic_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
     assert d_bad_rev["valid"] is False, d_bad_rev
     assert VALID_DIRECTIVE_MODES == {
+        "ACTIVE_GROWTH_AND_DISTRIBUTION",
         "NORMAL_EXECUTION",
         "SAMPLE_LOCK_HOLD",
         "CODE_FREEZE_DISTRIBUTION_ONLY",

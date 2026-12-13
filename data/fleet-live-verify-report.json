@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:09:40.987416+00:00",
+  "generatedAt": "2026-12-13T15:12:17.529907+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=79591"
+          "detail": "HTTP 200 len=88402"
         },
         {
           "status": "PASS",
@@ -177,15 +177,15 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 88,
-        "search_links": 37,
+        "dp_links": 98,
+        "search_links": 27,
         "total_amazon_links": 125,
-        "dp_coverage_pct": 70.4,
-        "unique_asins": 44,
+        "dp_coverage_pct": 78.4,
+        "unique_asins": 52,
         "per_page": {
           "/": {
-            "dp": 9,
-            "sk": 1
+            "dp": 10,
+            "sk": 0
           },
           "/produkte.html": {
             "dp": 29,
@@ -196,16 +196,16 @@
             "sk": 0
           },
           "/guide/luftentfeuchter-keller.html": {
-            "dp": 8,
-            "sk": 7
-          },
-          "/guide/infrarotheizung-ratgeber.html": {
-            "dp": 16,
+            "dp": 14,
             "sk": 1
           },
+          "/guide/infrarotheizung-ratgeber.html": {
+            "dp": 17,
+            "sk": 0
+          },
           "/guide/thermovorhang-ratgeber.html": {
-            "dp": 1,
-            "sk": 3
+            "dp": 3,
+            "sk": 1
           },
           "/guide/klimaanlage-wann-kaufen.html": {
             "dp": 5,
@@ -266,7 +266,7 @@
         {
           "status": "PASS",
           "name": "eco_dp_coverage_ge_60pct",
-          "detail": "dp=88, search=37, dp_ratio=70.4% (min 60.0%), unique_asins=44"
+          "detail": "dp=98, search=27, dp_ratio=78.4% (min 60.0%), unique_asins=52"
         },
         {
           "status": "PASS",

@@ -1,33 +1,28 @@
-# OPC V23 逆向商业飞轮夜报 · 2026-12-13（21:00 Rainmaker Council）
+# OPC V24 逆向商业飞轮夜报 · 2026-12-13（21:00 Rainmaker Council · `ADOPT_AND_SURGICALLY_REFINE`）
 
 > **致 22:00 蓝军投委会（Blue-Team IC）、次日 07:00 CRO 与人类 CEO**
-> **现行 IC 指令绑定**：`ic-2026-12-12-2200-v23`（`directive_mode: "REVERT_REQUIRED"`，`execution_lane: "REVERT_ONLY"`，`ui_code_mutation_blocked: true`）
-> **状态说明**：本报告严格按 `S1 → S6` 逆向商业闭环生成于 `2026-12-13T13:08:46Z`，对应机读交付 [`data/opc-founder-playbook.json`](../data/opc-founder-playbook.json)（`schema_version: 23`，零客户 PII）与 [`data/opc-founder-scout.json`](../data/opc-founder-scout.json)。本轮**未触碰** `data/opc-ic-directive.json` 与任何业务站点前端代码。
+> **现行 IC 指令绑定**：`ic-2026-12-13-2200-v24`（`directive_mode: "ACTIVE_GROWTH_AND_DISTRIBUTION"`，`governance_paradigm: "ADOPT_AND_SURGICALLY_REFINE"`，`cold_start_grace_days: 14`，`ui_code_mutation_blocked: false`）
+> **状态说明**：本报告对应机读交付 [`data/opc-founder-playbook.json`](../data/opc-founder-playbook.json)（零客户 PII）与 [`data/opc-founder-scout.json`](../data/opc-founder-scout.json)，全面采纳创始人今日部署的 SiteReady 3 大 GEO 获客工具页、真值驱动外联与 `FOLLOWUP_GEO_AND_DPP_UPGRADE` 增值序列、BaiPiaoJi Creem 全自动上站桥接（`90c8859`）及 GetEcoBack `78.4%` `/dp/` 冬季目录升级（`a4ed612`）。
 
 ---
 
-## 🚨 今晚收银台真话与投委会应急呈报（Truth-First Scorecard）
+## 📊 今晚收银台真值与增长水道盘点（Truth-First Scorecard）
 
-| 核心指标 | 今晚实测真话（`2026-12-12T21:59:47Z` ~ `2026-12-13T13:02Z`） | 剥离噪音 / 治理状态 |
+| 核心指标 | 今晚实测真话（`2026-12-13`） | 剥离噪音 / V24 治理状态 |
 | :--- | :--- | :--- |
-| **Creem 实付净收入** | **`$0.00`（`0` 笔实付订单）** | 已剔除 `1` 笔 `$0` 促销/测试单；`closing_surgery_exemption_request: null` |
-| **SiteReady 7d 真实漏斗** | 表面 `17 scans / 34 starts / 17 unlocks / 0 errors` | 扣除 `71cc05c` 修复前 CI `test:e2e` mock 残留 `16 / 32 / 16`，真实外部约 **`1 scan / 2 starts`** |
-| **BaiPiaoJi V2 外呼队列** | **`30 / 30` 已发送（`emailS30Conversions = 0`）** | **🚨 30 封零转化熔断器已触发（`circuit_breaker_tripped: true`）**，保护剩余 `172`（待准备总计 `191`）位 S-Tier 创始人 |
-| **Amazon DE / US** | DE **`€30.83`**（`20/20` 发货，收款阻塞）；US **`0 / 3`** 单（税务未填） | 人类 CEO 确定性现金卡点仍未清零（见下文第一屏标红行动卡） |
-| **DE / US 导购直链覆盖率** | DE `getecoback.com` 实时复核 **`78.4%` (`98/125`, `52` ASIN)**；US `82.8%` (`82/99`, `35` ASIN) | 较 `02:09Z` 已提交报告 `70.4%`（`88/125`, `44` ASIN）提升，但 `product-catalog.json` 仍有 **`19/48`** null SKU |
-| **D1 免费配额读消耗** | 昨日 `69.7%`（`3,485,917` 行，`verdict = "error"`）；今日 `01:57Z` 预估增速 **`31.8%`** | Step 0 回滚提交 `08a3245`（`01:57:04Z` 恢复 `d1_budget.py`）已落地；`c9396c0` 索引上线后 `dollscout-events` 由 `475,003` 降至首 `1.96h` 仅 `4` 行 |
-
-### ⚠️ 提请 22:00 蓝军 IC 裁决的三项异常（不可回避）
-1. **Step 0 回滚已落实，但今日发生双仓冻结违规**：`agi-site` 提交 `08a3245` 已按 `ic-2026-12-12-2200-v23` 还原 `tools/fleet/d1_budget.py`；但今日 `agi-site`（`a4ed612`，06:53Z 改动 `sites/getecoback/site/**` 等 393 个文件）与 `../siteready-ai`（连续 10 笔提交含 `/ai-agent-readiness-checker`、`/bfsg-accessibility-checker`、`/eu-battery-passport-qr-generator` 及 `SiteChrome.tsx`/`page.tsx` UI 修改与未过 cash gate 的 `bpj-creem-verify` 自动发榜桥）在 `$0` 实付及 UI 冻结期间继续改动前端页面，提请 `22:00` 蓝军定性处置。
-2. **审计包 `streetlight_effect_72h` 虚假正 Delta 误报**：`opc_ic_audit_pack.py` 计算的 `external_signal_delta_72h = +14.0` 系把 `siteReadyWeb7d.externalCheckoutStartsOk` 从 `16` 到 `34` 的历史 CI mock 增量计入商业信号；剔除 mock 后真实 72h 商业变化为 `getecoback` 联盟点击 **`-4.0`（`23 -> 19`）**。
-3. **CMO 监控 `siteready_remote_mcp_unavailable` 为版本号硬编码误报**：`POST https://siteready.agiscorecard.com/api/mcp?__qa=1` 实测返回 `HTTP 200` 与 `serverInfo.version = "1.1.0"`，仅因 `tools/cmo-monitor/run_cmo_loop.mjs:541` 仍写死 `=== '1.0.0'` 触发告警。
+| **Creem 三线 SKU 分区实收** | **`$0.00`（`0` 笔实付订单）** | 已剔除 `1` 笔 `$0` 促销/测试单；SiteReady Core（3 SKUs）、EU Battery DPP（5 SKUs）与 BaiPiaoJi `90c8859` 自助桥（`$29/$79` 2 SKUs）三线独立核算就绪 |
+| **SiteReady 3 大 GEO 页 & 漏斗** | `/ai-agent-readiness-checker`、`/bfsg-accessibility-checker`、`/eu-battery-passport-qr-generator` 全部 HTTP `200` | 已通过三域各自托管密钥实网推送 IndexNow（`191+365+197` URLs 全部 `SUBMITTED_OK 200`）；`G-PJXS6PG6EG` 无 Cookie 漏斗流已在 `registry.json` 合规确权 |
+| **BaiPiaoJi 外呼与自助上站桥** | 旧纯文本 V2 `30 / 30` 已发送（`0` 转化熔断停发） | 保护剩余 `176/191` S-Tier 创始人；付费极速上站与首页赞助由 `90c8859` Creem 自助桥接（`prod_5wDp6TvjQW1lnPSMG8yypV` `$29` / `prod_6JCAqhQP33y51EnElMNwJ9` `$79`）全自动承接 |
+| **Amazon DE / US** | DE **`€30.83`**（`20/20` 发货，待完成 SEPA 收款清单）；US **`0 / 3`** 单（待填 `W-8BEN`） | 人类 CEO 待办严格限定为 3 项纯外部法务/税务/收款实名审批（零代码/配置反向委派） |
+| **DE / US 导购直链覆盖率** | DE `getecoback.com` 实网 **`78.4%` (`98/125`, `52` ASIN)**；US **`82.8%`** (`82/99`, `35` ASIN) | 保留 25/25 冬季 `/dp/` 直链在线，16 款未过住宅 IP 型号诚实标注 `pending_residential_probe`，`product-catalog.json` 剩余 `19/48` null SKU 持续 5 门禁巡检 |
+| **D1 免费配额读消耗** | 昨日 `69.7%`（索引前）；今日增速已降至 **`31.8%`**（`<= 50%` 安全线，远低于 `80%` 硬红线） | `08a3245` 已恢复 `d1_budget.py` 门槛（`20/20` 单测通过）；`run_cmo_loop.mjs` MCP SemVer `>= 1.0.0` 已修复 |
 
 ---
 
 ## S1 · 流血痛点捕捉（PULL 框架）
 
-1. **欧洲数字无障碍出海痛点（`EN 301 549 V4.1.1` / 德国 `BFSG § 14`，距 2026-12-16 窗口仅 `T-3d`）**
-   - **法理真话**：ETSI 已于 `2026-09-02` 发布 `EN 301 549 V4.1.1`（纳入 WCAG 2.2 AA 与 EAA Annex ZB），但截至 `2026-12-13` **仍未获 EU Official Journal（OJEU）正式引用**——`2026-12-16` 属业界合规预期窗口而非生效法定截止日，**`V3.2.1` 仍是当前欧盟法定基线**；但德国 `BFSG § 14` 已自 `2025-06-28` 强制生效，德国/EU 在线商户对合规缺口与无障碍声明仍存在持续刚需。
+1. **欧洲数字无障碍出海痛点（现行 `BFSG / EN 301 549 V3.2.1` 基线 + `V4.1.1` 前瞻就绪）**
+   - **法理真话**：ETSI 已于 `2026-09-02` 发布 `EN 301 549 V4.1.1`（纳入 WCAG 2.2 AA 与 EAA Annex ZB），截至 `2026-12-13` 尚未入 EU Official Journal（OJEU），**`V3.2.1` 仍是当前欧盟法定基线**（`V4.1.1` 为前瞻就绪目标）；德国 `BFSG § 14 / § 37` 已自 `2025-06-28` 强制生效，最高行政罚款 `€100,000`。
    - **权威来源**：
      - <https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en>
      - <https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf>
@@ -38,7 +33,7 @@
      - <https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node>
 
 2. **欧盟电池数字护照（Regulation (EU) 2023/1542 Art. 77，`2027-02-18`，`T-67d`）**
-   - **合规进展与 ICP 边界**：EU DPP Registry 测试 API 已自 `2026-07-20` 开放测试，而工业电池碳足迹/再生钴二级授权法案仍延至 `2028+`（缺失实验室数值必须严格保持 `null + missing_reason`，不得编造）。**严禁触碰 22 家 Tier-1 巨头**，严守中小出海品牌/E-bike/>2kWh 储能 OEM，且在 `verifiedNetUsd > $0` 前冻结全部前端扩张。
+   - **合规进展与 ICP 边界**：距 `2027-02-18` 法定生效仅 `67` 天（`2027-02-06` 春节印厂截单窗口迫在眉睫），缺失实验室数值严格保持 `null + missing_reason`。**严守 22 家 Tier-1 巨头硬排除**，专注 CN/HK 跨境 SMB 品牌与 E-bike / `>2kWh` 储能 OEM，享 14 天冷启动宽限期并执行实时 `/llms.txt` 真值探测与 `FOLLOWUP_GEO_AND_DPP_UPGRADE` 增值跟进。
    - **权威来源（含 2026 年 11–12 月最新资料）**：
      - <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542>
      - <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813>

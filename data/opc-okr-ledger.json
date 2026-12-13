@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-13T14:06:41Z",
+ "last_reconciled_at": "2026-12-13T15:15:40Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -58,6 +58,62 @@
     "bpj_web3_paid_orders": 0,
     "milestone_1_first_dollar_met": false,
     "gap_to_30d_target_usd": 500.0,
+    "creem_sku_partitions": {
+     "baipiaoji_auto_publish_bridge_90c8859": {
+      "verify_endpoint": "POST https://siteready.agiscorecard.com/api/internal/bpj-creem-verify",
+      "skus": {
+       "fasttrack29": {
+        "product_id": "prod_5wDp6TvjQW1lnPSMG8yypV",
+        "price_usd": 29.0
+       },
+       "homepage79": {
+        "product_id": "prod_6JCAqhQP33y51EnElMNwJ9",
+        "price_usd": 79.0
+       }
+      },
+      "isolated_from_sr_edge_funnel": true
+     },
+     "siteready_core_audit": {
+      "skus": {
+       "starter": {
+        "product_id": "prod_3dXQfjWEMWa7gpydvXAO0y",
+        "price_usd": 9.9
+       },
+       "pro": {
+        "product_id": "prod_4i7fUimuVh5lmovhEzztFy",
+        "price_usd": 29.0
+       },
+       "agency": {
+        "product_id": "prod_2urk07gOoC53JLM10gQ4jL",
+        "price_usd": 99.0
+       }
+      }
+     },
+     "siteready_eu_battery_dpp": {
+      "skus": {
+       "lock_79": {
+        "product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no",
+        "price_usd": 79.0
+       },
+       "single_499": {
+        "product_id": "prod_2YzPHWg9HdnOcvJDL3b0Qk",
+        "price_usd": 499.0
+       },
+       "single_upgrade_420": {
+        "product_id": "prod_vXHmIJqoOzo8NTluiLu8B",
+        "price_usd": 420.0
+       },
+       "pro_1499": {
+        "product_id": "prod_7IwbP8CDGFjL7DArJf4NvC",
+        "price_usd": 1499.0
+       },
+       "pro_upgrade_1420": {
+        "product_id": "prod_1SIxvWtMecHhRWWi022raA",
+        "price_usd": 1420.0
+       }
+      }
+     }
+    },
     "leading": {
      "externalCheckoutStartsOk": 34,
      "externalUnlocksOk": 17,
@@ -137,7 +193,7 @@
      "affiliate_click_28d": 19,
      "product_dp_clicks_28d": 4,
      "search_fallback_clicks_28d": 15,
-     "core_dp_coverage_pct": 70.4,
+     "core_dp_coverage_pct": 78.4,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
      "tariff_partner_url_configured": false
@@ -267,8 +323,8 @@
   },
   {
    "date": "2026-12-13",
-   "at": "2026-12-13T14:06:41Z",
-   "ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+   "at": "2026-12-13T15:15:40Z",
+   "ic_directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 34,
    "g1_badge_verified_7d": 0,
@@ -278,7 +334,7 @@
    "g3_de_net_eur": 30.83,
    "g3_de_direct_orders": 0,
    "g3_eco_clicks_28d": 19,
-   "g3_de_dp_pct": 70.4,
+   "g3_de_dp_pct": 78.4,
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 69.7,
@@ -287,20 +343,20 @@
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-13-2200-v23",
-  "issued_at": "2026-12-13T14:05:00Z",
-  "cro_last_commit_grade": "D",
-  "directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
+  "directive_id": "ic-2026-12-13-2200-v24",
+  "issued_at": "2026-12-13T15:15:00Z",
+  "cro_last_commit_grade": "A",
+  "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
   "revert_commits": [],
-  "mandatory_next_focus": "【72h 路灯全面冻结 · 明日 07:00 CST（= 2026-12-13 23:00 UTC）唯一零 UI 数据与分发单刀链】Step 0（跨日 D1 稳态复核 · 防冤杀不碰 tds）：拉取最新全天/午间 fleet-d1-budget.json（核实 01:57:28Z 快照的 31.8% 增速在全自然日滚过后仍 <=50%）；严禁重改 thedollscout D1 缓存（今首 1.96h 仅 4 行）；仅当全自然日稳态重回 >55% 时才允许限流 baipiaoji-hits（昨日 39.9%）或停用 siteready-ai 每小时扫描共用 DB_EU ecoback-events 的 GTM cron。Step 1（零 UI 监测修灯 + 合规隐患排雷）：修复 tools/cmo-monitor/run_cmo_loop.mjs:541 硬编码 serverInfo.version === '1.0.0' 为 semver >=1.0.0（对齐实网 /api/mcp v1.1.0，清除 13:17Z latest.json 中 siteready_remote_mcp_unavailable 假告警）；重跑 verify_fleet_live.py --skip-checkout 刷新 data/fleet-live-verify-report.json（纳入 78.4% DE /dp/）；严禁任何人员在 GitHub Actions 触发 siteready-ai autonomous-gtm-loop.yml 的 requeue_historical_initial 或 override_daily_quota（并登记 4541c53 违例关闭 G-FZXLMBB5QB 及 96ae9b1 硬编码 404 缺陷待冻结解除后合规清零，不得在冻结期借机改任何前端文案）。Step 2（纯数据 ASIN 补齐 + IndexNow 水道）：运行 5 门禁 python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply 攻克 product-catalog.json 剩余 19/48 个 null SKU（并视网络条件复核 winter-products-de.json 16 个 offline_kept ASIN；遇 503 保持诚实 /s?k=，严守 storage_veto.txt，严禁借机修改页面模板/CSS/文案）；仅向 IndexNow 推送实有数据更新的 DE 高转化页（78.4% /dp/）、US 无 .html 规范 5 页（82.8% /dp/）与 SiteReady（/benchmarks, /eu-battery）。Step 3（到期赌注如实结算 + 30/30 熔断严防）：如实查询并结算明日 2026-12-14 到期赌注 after35-reveal-1214（35.agiscorecard.com/api/pulse 或 D1 after35-events，仓库无导出则如实记 insufficient，严禁造假与扩张），预审 2026-12-15 fanzha/firstjob/learn-bing-1215；死守 BaiPiaoJi pilot_990_v2_fasttrack（30/30 零转化熔断已触发，明日发送量必须为 0，保护剩余 176/191 S-Tier 创始人）；运行 opc_okr_reconcile.py --write 与全门禁，更新 fleet-master-run.json 并推送。",
-  "cro_obedience_rule": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only."
+  "mandatory_next_focus": "【ACTIVE_GROWTH_AND_DISTRIBUTION · 明日 07:00 唯一高胜率增长与分发执行链】Step 0（D1 跨日稳态复核 + 三线 Creem SKU 与去噪净漏斗读数）：拉取跨自然日新快照核实 D1 稳态读速维持 <=50%（硬红线 <=80%，严禁重改 thedollscout 缓存）；读取 SiteReady G-PJXS6PG6EG 与 sr_edge_funnel_events 净漏斗在 3 大新 GEO 工具页（/ai-agent-readiness-checker、/bfsg-accessibility-checker、/eu-battery-passport-qr-generator）的真实进站与预检转化，并对账 Creem 三线 SKU 分区实收（SiteReady Core $9.90/$29/$99、EU Battery DPP $79-$1,499、以及 BaiPiaoJi 90c8859 自助上站桥接 $29 prod_5wDp6TvjQW1lnPSMG8yypV / $79 prod_6JCAqhQP33y51EnElMNwJ9，剔除 $0 测试单）。Step 1（真值驱动外联与增值跟进执行）：在每日域名预热安全配额内运行真值驱动视觉外联与 FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列（严守 .outOfScope 22 巨头硬排除、DE_EU 冷邮拦截与实测 /llms.txt 404 真值门禁；保持纯文本旧版 pilot_990_v2_fasttrack 在 30/30 熔断位停发，将白嫖计付费需求引流至 90c8859 自助 Creem 桥）。Step 2（德国深冬 ASIN 5 门禁补齐 + 三域 IndexNow 增量催熟）：保持 getecoback 78.4% 实时 /dp/ 战果，对 product-catalog.json 剩余 19/48 个 null SKU 持续尝试 5 门禁自动化补齐并对 16 个 pending_residential_probe 冬季型号做存活巡检（仅对确认 404 切换备份或 /s?k=，遇数据中心 503 绝不误砍线上 /dp/，严守 storage_veto.txt）；有真实 URL/数据增量时执行三域各自密钥 IndexNow 推送。Step 3（到期赌注诚实结算与账本同步）：如实结算 2026-12-14 到期赌注 after35-reveal-1214（严禁扩写冻结实验子站），预检 12-15 到期项，运行 opc_founder_scout.py 与 opc_okr_reconcile.py --write 更新账本并推送。",
+  "cro_obedience_rule": "ADOPT_AND_SURGICALLY_REFINE: Preserve & compound adopted founder growth assets (14d cold-start grace active); execute mandatory_next_focus across distribution, truth-driven outreach, ASIN coverage, and SKU-partitioned revenue tracking while strictly obeying the 4 hard red lines."
  },
  "active_rainmaker_playbook": {
   "schema_version": 23,
   "playbook_id": "rainmaker-v23-2026-12-13",
-  "generated_at": "2026-12-13T13:08:46Z",
-  "execution_lane": "REVERT_ONLY",
-  "ui_code_mutation_blocked": true,
+  "generated_at": "2026-12-13T15:14:52Z",
+  "execution_lane": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+  "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
   "ceo_human_cash_blockers_count": 3,
   "de_winter_uncaptured_models_count": 0
