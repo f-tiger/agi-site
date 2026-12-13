@@ -1,7 +1,6 @@
 {
  "covered": [
   {
-   "heat": null,
    "kind": "value",
    "match": 0.75,
    "page": "guide/schimmel-am-fenster.html",
@@ -12,7 +11,6 @@
    "v": 108850
   },
   {
-   "heat": null,
    "kind": "value",
    "match": 1.0,
    "page": "guide/schimmel-am-fenster.html",
@@ -23,7 +21,6 @@
    "v": 107400
   },
   {
-   "heat": null,
    "kind": "value",
    "match": 1.0,
    "page": "guide/schimmel-am-fenster.html",
@@ -34,7 +31,36 @@
    "v": 71150
   },
   {
-   "heat": null,
+   "kind": "value",
+   "match": 0.667,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter mit zeitschaltuhr",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 67500
+  },
+  {
+   "kind": "value",
+   "match": 0.875,
+   "page": "guide/infrarotheizung-garage.html",
+   "q": "heizlüfter garage",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 49150
+  },
+  {
+   "kind": "value",
+   "match": 1.0,
+   "page": "guide/heizluefter-stromsparend.html",
+   "q": "heizlüfter stromsparend",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 40500
+  },
+  {
    "kind": "value",
    "match": 0.6,
    "page": "widgets.html",
@@ -45,7 +71,16 @@
    "v": 33200
   },
   {
-   "heat": null,
+   "kind": "value",
+   "match": 0.65,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter fürs auto",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 32400
+  },
+  {
    "kind": "value",
    "match": 1.0,
    "page": "guide/luftentfeuchter-10-qm.html",
@@ -56,7 +91,6 @@
    "v": 19600
   },
   {
-   "heat": null,
    "kind": "value",
    "match": 0.775,
    "page": "produkte.html",
@@ -65,11 +99,19 @@
    "source": "related-queries",
    "stand": "2026-12-11",
    "v": 90
+  },
+  {
+   "kind": "value",
+   "match": 0.75,
+   "page": "guide/saugroboter-kaufberatung.html",
+   "q": "roborock saugwischer",
+   "seed": "saugwischer",
+   "source": "related-queries",
+   "stand": "2026-12-11",
+   "v": 70
   }
  ],
- "first_party_demand": {
-  "zero_hit_records": 0
- },
+ "first_party_demand": {},
  "gaps": [
   {
    "kind": "value",
@@ -84,12 +126,62 @@
   {
    "kind": "value",
    "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "9kw heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 53900
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "kaufland heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 46100
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "parkside heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 44900
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
    "page": "guide/infrarotheizung-decke-oder-wand.html",
    "q": "schimmelentferner wand",
    "seed": "schimmel entfernen",
    "source": "related-queries",
    "stand": "2026-12-06",
    "v": 40700
+  },
+  {
+   "kind": "value",
+   "match": 0.0,
+   "page": null,
+   "q": "keramikheizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 35700
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter baustelle",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-12",
+   "v": 32100
   },
   {
    "kind": "value",
@@ -133,18 +225,8 @@
   },
   {
    "kind": "value",
-   "match": 0.5,
-   "page": "guide/saugwischer-kaufberatung.html",
-   "q": "roborock saugwischer",
-   "seed": "saugwischer",
-   "source": "related-queries",
-   "stand": "2026-12-11",
-   "v": 70
-  },
-  {
-   "kind": "value",
-   "match": 0.458,
-   "page": "guide/delonghi-pac-n90-test.html",
+   "match": 0.467,
+   "page": "guide/heizdecke-stromverbrauch.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
@@ -172,86 +254,10 @@
    "v": 50
   }
  ],
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "geo": "DE",
- "heat_source": "measured 2026-12-12 (25 pages); no notes",
- "hot_pages": [
-  {
-   "n7": 16,
-   "p7": 16,
-   "page": "/"
-  },
-  {
-   "n7": 8,
-   "p7": 0,
-   "page": "/go.html"
-  },
-  {
-   "n7": 5,
-   "p7": 2,
-   "page": "/kategorie/klimaanlagen.html"
-  },
-  {
-   "n7": 5,
-   "p7": 4,
-   "page": "/mcp.html"
-  },
-  {
-   "n7": 4,
-   "p7": 0,
-   "page": "/guide/luftentfeuchter-stinkt.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/en/guide/portable-ac-not-cooling.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/geraete-austausch-rechner.html"
-  },
-  {
-   "n7": 3,
-   "p7": 1,
-   "page": "/guide/akku-heizluefter.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/guide/beheizter-waeschestaender.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/guide/lidl-tronic-klimaanlage-test.html"
-  },
-  {
-   "n7": 3,
-   "p7": 1,
-   "page": "/guide/richtig-lueften-im-winter.html"
-  },
-  {
-   "n7": 3,
-   "p7": 1,
-   "page": "/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
-   "page": "/guide/waesche-trocknen-wohnung.html"
-  },
-  {
-   "n7": 3,
-   "p7": 3,
-   "page": "/kategorie/heizen.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/heizung-20-qm.html"
-  }
- ],
+ "heat_source": "measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden",
+ "hot_pages": [],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [
@@ -260,6 +266,7 @@
   "roborock f25 ace pro",
   "roborock f25 ultra",
   "fahrrad kette wechseln anleitung",
+  "heizgebläse",
   "rezept kartoffelsuppe einfach",
   "isopropanol dm",
   "beco maxima plus",

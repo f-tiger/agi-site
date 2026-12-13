@@ -1,14 +1,5 @@
 [
   {
-    "as_of": "2026-11-12T10:14:20.027Z",
-    "products": 24,
-    "pages": 60,
-    "passed": 60,
-    "failed": 0,
-    "widget_versions": 43,
-    "checkout_ready": false
-  },
-  {
     "as_of": "2026-11-13T09:56:45.821Z",
     "products": 24,
     "pages": 60,
@@ -266,6 +257,16 @@
     "pages": 60,
     "passed": 60,
     "failed": 0,
+    "archived": 8,
+    "widget_versions": 43,
+    "checkout_ready": true
+  },
+  {
+    "as_of": "2026-12-13T16:37:51.956Z",
+    "products": 24,
+    "pages": 60,
+    "passed": 16,
+    "failed": 44,
     "archived": 8,
     "widget_versions": 43,
     "checkout_ready": true

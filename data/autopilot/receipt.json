@@ -1,34 +1,29 @@
 {
  "runs": [
   {
-   "changed_urls": [
-    "https://agiscorecard.com/ai-tools.html",
-    "https://agiscorecard.com/for-agents.html",
-    "https://agiscorecard.com/zh/ai-tools.html"
-   ],
+   "changed_urls": [],
    "counts": {
     "bootstrapped": 0,
-    "changed": 3,
-    "covered": 0,
-    "demand_terms": 0,
+    "changed": 0,
+    "covered": 3,
+    "demand_terms": 4,
     "gaps": 0,
     "hot_pages": 0,
-    "lastmod_updated": 3,
-    "offtopic": 0,
+    "lastmod_updated": 0,
+    "offtopic": 1,
     "pages": 365,
     "undatable": 28,
     "underserved": 0
    },
    "notes": [
     "34 URL(s) left untouched for want of a defensible date",
-    "sites/agiscorecard/trends-rising.json: every seed is older than 10 days (4 stale, 0 undated) — nothing used, nothing reused as if fresh",
-    "heat: measured 2026-12-12 (0 pages); no notes"
+    "sites/agiscorecard/trends-rising.json: 2 fresh seed(s) used; 2 stale and 0 undated dropped",
+    "heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden"
    ],
    "outcome": "ok",
    "site": "agiscorecard",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
-    "sites/agiscorecard/sitemap.xml",
     "data/autopilot/agiscorecard.json",
     "data/autopilot/agiscorecard-demand.json"
    ]
@@ -39,23 +34,22 @@
     "bootstrapped": 0,
     "changed": 0,
     "covered": 0,
-    "demand_terms": 14,
-    "gaps": 1,
+    "demand_terms": 6,
+    "gaps": 0,
     "hot_pages": 0,
     "lastmod_updated": 0,
-    "offtopic": 13,
+    "offtopic": 6,
     "pages": 35,
     "undatable": 0,
     "underserved": 0
    },
    "notes": [
-    "sites/buysomething/site/rising.json: 1 seed(s) are on the AUTOCOMPLETE FALLBACK, not Google Trends rising (leg compression boots). Those rows are scored 1, not ranked against real volume — the demand face for them is degraded, not working.",
-    "sites/buysomething/site/rising.json: 5 fresh seed(s) used; 26 stale and 0 undated dropped",
-    "heat: measured 2026-12-12 (0 pages); no notes"
+    "sites/buysomething/site/rising.json: 4 fresh seed(s) used; 27 stale and 0 undated dropped",
+    "heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden"
    ],
    "outcome": "ok",
    "site": "buysomething",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
     "data/autopilot/buysomething.json",
     "data/autopilot/buysomething-demand.json"
@@ -141,6 +135,7 @@
     "https://getecoback.com/es/calculadora.html",
     "https://getecoback.com/es/comparar-tarifas-luz.html",
     "https://getecoback.com/es/creator-kit.html",
+    "https://getecoback.com/eu-batteriepass-geprueft.html",
     "https://getecoback.com/familienwerkstatt.html",
     "https://getecoback.com/for-agents.html",
     "https://getecoback.com/fr/calculateur.html",
@@ -359,24 +354,24 @@
     "https://getecoback.com/wohnkosten-werkstatt.html"
    ],
    "counts": {
-    "bootstrapped": 1,
-    "changed": 294,
-    "covered": 6,
-    "demand_terms": 28,
-    "gaps": 10,
-    "hot_pages": 15,
-    "offtopic": 12,
-    "pages": 295,
-    "undatable": 0,
+    "bootstrapped": 15,
+    "changed": 295,
+    "covered": 11,
+    "demand_terms": 38,
+    "gaps": 14,
+    "hot_pages": 0,
+    "offtopic": 13,
+    "pages": 310,
+    "undatable": 15,
     "underserved": 0
    },
    "notes": [
     "sitemap owned by this site's own generator — not touched",
-    "heat: measured 2026-12-12 (25 pages); no notes"
+    "heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403: Forbidden"
    ],
    "outcome": "ok",
    "site": "getecoback",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
     "data/autopilot/getecoback.json",
     "data/autopilot/getecoback-demand.json"
@@ -402,7 +397,7 @@
    ],
    "outcome": "ok",
    "site": "goldrush",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
     "data/autopilot/goldrush.json",
     "data/autopilot/goldrush-demand.json"
@@ -428,77 +423,22 @@
    ],
    "outcome": "ok",
    "site": "gridlings",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
     "data/autopilot/gridlings.json",
     "data/autopilot/gridlings-demand.json"
    ]
   },
   {
-   "changed_urls": [
-    "https://thedollscout.com/collecting/event-kit.html",
-    "https://thedollscout.com/de/collecting/event-kit.html",
-    "https://thedollscout.com/de/series.html",
-    "https://thedollscout.com/de/series/smiski-bath-series.html",
-    "https://thedollscout.com/de/series/smiski-living-series.html",
-    "https://thedollscout.com/de/series/smiski-series2.html",
-    "https://thedollscout.com/de/series/smiski-series3.html",
-    "https://thedollscout.com/de/series/smiski-series4.html",
-    "https://thedollscout.com/de/series/smiski-toilet-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-animal-series-1.html",
-    "https://thedollscout.com/de/series/sonny-angel-animal-series-2.html",
-    "https://thedollscout.com/de/series/sonny-angel-animal-series-3.html",
-    "https://thedollscout.com/de/series/sonny-angel-animal-series-4.html",
-    "https://thedollscout.com/de/series/sonny-angel-flower-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-fruit-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-marine-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-snack-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-sweets-series.html",
-    "https://thedollscout.com/de/series/sonny-angel-vegetable-series.html",
-    "https://thedollscout.com/series.html",
-    "https://thedollscout.com/series/smiski-bath-series.html",
-    "https://thedollscout.com/series/smiski-living-series.html",
-    "https://thedollscout.com/series/smiski-series2.html",
-    "https://thedollscout.com/series/smiski-series3.html",
-    "https://thedollscout.com/series/smiski-series4.html",
-    "https://thedollscout.com/series/smiski-toilet-series.html",
-    "https://thedollscout.com/series/sonny-angel-animal-series-1.html",
-    "https://thedollscout.com/series/sonny-angel-animal-series-2.html",
-    "https://thedollscout.com/series/sonny-angel-animal-series-3.html",
-    "https://thedollscout.com/series/sonny-angel-animal-series-4.html",
-    "https://thedollscout.com/series/sonny-angel-flower-series.html",
-    "https://thedollscout.com/series/sonny-angel-fruit-series.html",
-    "https://thedollscout.com/series/sonny-angel-marine-series.html",
-    "https://thedollscout.com/series/sonny-angel-snack-series.html",
-    "https://thedollscout.com/series/sonny-angel-sweets-series.html",
-    "https://thedollscout.com/series/sonny-angel-vegetable-series.html",
-    "https://thedollscout.com/zh/collecting/event-kit.html",
-    "https://thedollscout.com/zh/series.html",
-    "https://thedollscout.com/zh/series/smiski-bath-series.html",
-    "https://thedollscout.com/zh/series/smiski-living-series.html",
-    "https://thedollscout.com/zh/series/smiski-series2.html",
-    "https://thedollscout.com/zh/series/smiski-series3.html",
-    "https://thedollscout.com/zh/series/smiski-series4.html",
-    "https://thedollscout.com/zh/series/smiski-toilet-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-animal-series-1.html",
-    "https://thedollscout.com/zh/series/sonny-angel-animal-series-2.html",
-    "https://thedollscout.com/zh/series/sonny-angel-animal-series-3.html",
-    "https://thedollscout.com/zh/series/sonny-angel-animal-series-4.html",
-    "https://thedollscout.com/zh/series/sonny-angel-flower-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-fruit-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-marine-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-snack-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-sweets-series.html",
-    "https://thedollscout.com/zh/series/sonny-angel-vegetable-series.html"
-   ],
+   "changed_urls": [],
    "counts": {
     "bootstrapped": 0,
-    "changed": 54,
+    "changed": 0,
     "covered": 9,
     "demand_terms": 20,
     "gaps": 11,
     "hot_pages": 0,
-    "lastmod_updated": 54,
+    "lastmod_updated": 0,
     "offtopic": 0,
     "pages": 248,
     "undatable": 0,
@@ -511,13 +451,12 @@
    ],
    "outcome": "ok",
    "site": "thedollscout",
-   "today": "2026-12-12",
+   "today": "2026-12-13",
    "wrote": [
-    "sites/thedollscout/sitemap.xml",
     "data/autopilot/thedollscout.json",
     "data/autopilot/thedollscout-demand.json"
    ]
   }
  ],
- "today": "2026-12-12"
+ "today": "2026-12-13"
 }

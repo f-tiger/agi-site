@@ -1,6 +1,6 @@
 # 自动营销准备清单
 
-2026-12-12；只生成草稿，未外发。
+2026-12-13；只生成草稿，未外发。
 
 ## 当前唯一获客实验
 
@@ -12,7 +12,7 @@ Verify one relevant social account, its audience and allowed publishing scope.
 
 ## bpj-sponsored-placement
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 在工具相关分类投放明确标注的赞助位；先看真实触达，再决定是否购买。
 
 https://baipiaoji.com/advertise.html?utm_source=owned_tool_pages&utm_medium=owned&utm_campaign=bpj-sponsored-placement&utm_content=v1
@@ -102,14 +102,14 @@ https://localebatch.agiscorecard.com/?utm_source=owned_task_tutorial&utm_medium=
 
 ## studio-launchdesk-zh
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 整理赞助投放资料，查看 BPJ 实时库存并进入现有付款流程。
 
 https://baipiaoji.com/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-zh&utm_content=v1
 
 ## studio-launchdesk-en
 
-blocked / review_stale
+blocked / review_stale, live_checkout_not_ready
 Prepare a sponsored tool placement, then check live inventory and pay through BPJ.
 
 https://baipiaoji.com/en/workbench/launchdesk?utm_source=owned_task_tutorial&utm_medium=owned&utm_campaign=studio-launchdesk-en&utm_content=v1
@@ -473,7 +473,7 @@ https://source.agiscorecard.com/tradetwin?utm_source=owned&utm_medium=owned&utm_
 
 ## tradetwin-batch50-pass
 
-draft_ready / 
+blocked / live_checkout_not_ready
 外贸工厂整站多SKU升级：先用整站Sitemap免费3页体检或12工具MCP (v1.4.0)免费编译1-3款主打品验证效果，再按需使用39 USDT (BEP-20) 一次性买断通行证（约45秒链上终局发码，内置纯浏览器内存可打印商业收据/技术服务凭证，零月租，服务端零留存底价与抬头）单次一键转换最多50款产品为/llms.txt与ItemList JSON-LD。
 
 https://source.agiscorecard.com/zh/tradetwin?utm_source=owned&utm_medium=owned&utm_campaign=tradetwin-batch50-pass&utm_content=v1
@@ -494,7 +494,7 @@ https://agiscorecard.com/zh/skillshield?utm_source=owned&utm_medium=owned&utm_ca
 
 ## skillshield-bom-pass
 
-draft_ready / 
+blocked / live_checkout_not_ready
 Agency and engineering repo handover upgrade: test 1-3 local config/SKILL.md files or public GitHub repos free first, then unlock the 29.00 USDT (BEP-20) one-time pass (no recurring fee, zero file upload) to compile up to 50 workspace files in browser memory into an OWASP LLM Top 10 AI-BOM report, drop-in Node 20+ CI gate, and printable Commercial Receipt / Technical Service Voucher.
 
 https://agiscorecard.com/skillshield?utm_source=owned&utm_medium=owned&utm_campaign=skillshield-bom-pass&utm_content=v1
