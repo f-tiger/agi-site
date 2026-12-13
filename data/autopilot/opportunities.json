@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12",
- "radar_fetched": "2026-12-12",
+ "generated": "2026-12-13",
+ "radar_fetched": "2026-12-13",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -20,6 +20,21 @@
   "supplied": 0
  },
  "opportunities": [
+  {
+   "theme": "how unsafe are old devices",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-12"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 5.08,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
   {
    "theme": "is there a real need for agentic transactions",
    "site": "",
@@ -87,21 +102,6 @@
    "subreddit": "ask_hn",
    "days_seen": [
     "2026-12-07"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.04,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
-   "theme": "lightweight alternatives to tailwind css for static sites",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "softwarerecs",
-   "days_seen": [
-    "2026-12-05"
    ],
    "state": "scout",
    "supplied": false,
