@@ -20,7 +20,7 @@ test('isMcpVersionAtLeastOne accepts SemVer major >= 1 (including live 1.1.0) an
   }
 });
 
-test('summarizeCreemTransactions strictly excludes $0 test rows and strips customer PII', () => {
+test('summarizeCreemTransactions strictly excludes $0 test rows, partitions 3 SKU lines, and strips customer PII', () => {
   const summary = summarizeCreemTransactions([
     {
       id: 'tran_4XDApLIzW4IrNt81PbBdxn',
@@ -44,15 +44,36 @@ test('summarizeCreemTransactions strictly excludes $0 test rows and strips custo
       refunded_amount: 900,
       product: { id: 'prod_4i7fUimuVh5lmovhEzztFy' },
     },
+    {
+      id: 'tran_live_dpp_499',
+      status: 'paid',
+      amount_paid: 49900,
+      refunded_amount: 0,
+      product: 'prod_2YzPHWg9HdnOcvJDL3b0Qk',
+      customer: { email: 'compliance@ebike-oem.de' },
+    },
+    {
+      id: 'tran_live_bpj_29',
+      status: 'completed',
+      amount_paid: 2900,
+      refunded_amount: 0,
+      product: 'prod_5wDp6TvjQW1lnPSMG8yypV',
+      customer: { email: 'maker@indieapp.dev' },
+    },
   ]);
 
   assert.equal(summary.zeroDollarTestOrPromoOrders, 1);
-  assert.equal(summary.verifiedPaidOrders, 2);
-  assert.equal(summary.verifiedGrossUsd, 38.9);
+  assert.equal(summary.verifiedPaidOrders, 4);
+  assert.equal(summary.verifiedGrossUsd, 566.9);
   assert.equal(summary.refundedUsd, 9);
-  assert.equal(summary.verifiedNetUsd, 29.9);
+  assert.equal(summary.verifiedNetUsd, 557.9);
+  assert.deepEqual(summary.byPartition.siteready_core, { paidOrders: 2, netUsd: 29.9 });
+  assert.deepEqual(summary.byPartition.siteready_eu_battery_dpp, { paidOrders: 1, netUsd: 499 });
+  assert.deepEqual(summary.byPartition.baipiaoji, { paidOrders: 1, netUsd: 29 });
   assert.equal(JSON.stringify(summary).includes('private.com'), false);
   assert.equal(JSON.stringify(summary).includes('startup.ai'), false);
+  assert.equal(JSON.stringify(summary).includes('ebike-oem.de'), false);
+  assert.equal(JSON.stringify(summary).includes('indieapp.dev'), false);
 });
 
 test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and scoreboard generation', async () => {
@@ -232,6 +253,9 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.match(first.scoreboardMd, /20\.00%/);
   assert.match(first.scoreboardMd, /MCP Handshake & Discovery/);
   assert.match(first.scoreboardMd, /MCP Actual Audit Tool Calls/);
+  assert.match(first.scoreboardMd, /Creem Partition: Core Audit/);
+  assert.match(first.scoreboardMd, /Creem Partition: EU Battery DPP/);
+  assert.match(first.scoreboardMd, /Creem Partition: BaiPiaoJi/);
 
   // Second run must NOT re-push unchanged IndexNow fingerprint
   const second = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });

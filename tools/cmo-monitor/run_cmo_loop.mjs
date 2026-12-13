@@ -28,13 +28,20 @@ export const DEFAULT_BPJ_D1_ID = '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05';
 export const SITEREADY_INDEXNOW_KEY = 'e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f';
 
 export const KNOWN_CREEM_PRODUCTS = {
-  prod_59Q9WyDkWlvvUyZstynSOy: { site: 'baipiaoji', label: 'BPJ 14d Category Sponsor ($9.90)' },
-  prod_3dXQfjWEMWa7gpydvXAO0y: { site: 'siteready', label: 'SiteReady Starter Snapshot ($9.90)' },
-  prod_4i7fUimuVh5lmovhEzztFy: { site: 'siteready', label: 'SiteReady Indie Pro ($29)' },
-  prod_2urk07gOoC53JLM10gQ4jL: { site: 'siteready', label: 'SiteReady Agency ($99)' },
-  prod_4jrI4Tyb0mp9bn5KJDV7ve: { site: 'siteready', label: 'SiteReady Legacy Starter' },
-  prod_1FtJuHnYj2bvv0hqKiw0Au: { site: 'siteready', label: 'SiteReady Legacy Pro' },
-  prod_1iWTbTRtzAjGdtehBymJK6: { site: 'siteready', label: 'SiteReady Legacy Agency' },
+  prod_59Q9WyDkWlvvUyZstynSOy: { site: 'baipiaoji', partition: 'baipiaoji', label: 'BPJ 14d Category Sponsor ($9.90)' },
+  prod_5wDp6TvjQW1lnPSMG8yypV: { site: 'baipiaoji', partition: 'baipiaoji', label: 'BPJ Fast-Track Review ($29)' },
+  prod_6JCAqhQP33y51EnElMNwJ9: { site: 'baipiaoji', partition: 'baipiaoji', label: 'BPJ Homepage Feature ($79)' },
+  prod_3dXQfjWEMWa7gpydvXAO0y: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Starter Snapshot ($9.90)' },
+  prod_4i7fUimuVh5lmovhEzztFy: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Indie Pro ($29)' },
+  prod_2urk07gOoC53JLM10gQ4jL: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Agency ($99)' },
+  prod_4jrI4Tyb0mp9bn5KJDV7ve: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Legacy Starter' },
+  prod_1FtJuHnYj2bvv0hqKiw0Au: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Legacy Pro' },
+  prod_1iWTbTRtzAjGdtehBymJK6: { site: 'siteready', partition: 'siteready_core', label: 'SiteReady Legacy Agency' },
+  prod_3DHTXoD7DBd6Iy9sTgl6no: { site: 'siteready', partition: 'siteready_eu_battery_dpp', label: 'SiteReady EU Battery DPP Lock ($79)' },
+  prod_2YzPHWg9HdnOcvJDL3b0Qk: { site: 'siteready', partition: 'siteready_eu_battery_dpp', label: 'SiteReady EU Battery DPP Single ($499)' },
+  prod_vXHmIJqoOzo8NTluiLu8B: { site: 'siteready', partition: 'siteready_eu_battery_dpp', label: 'SiteReady EU Battery DPP Single Upgrade ($420)' },
+  prod_7IwbP8CDGFjL7DArJf4NvC: { site: 'siteready', partition: 'siteready_eu_battery_dpp', label: 'SiteReady EU Battery DPP Pro ($1499)' },
+  prod_1SIxvWtMecHhRWWi022raA: { site: 'siteready', partition: 'siteready_eu_battery_dpp', label: 'SiteReady EU Battery DPP Pro Upgrade ($1420)' },
 };
 
 const SITEREADY_MONEY_URLS = [
@@ -76,6 +83,12 @@ export function summarizeCreemTransactions(items = []) {
   let refundedCents = 0;
   let zeroDollarTestOrPromoOrders = 0;
   const byProduct = {};
+  const partCents = {
+    siteready_core: { paidOrders: 0, netCents: 0 },
+    siteready_eu_battery_dpp: { paidOrders: 0, netCents: 0 },
+    baipiaoji: { paidOrders: 0, netCents: 0 },
+    other: { paidOrders: 0, netCents: 0 },
+  };
 
   for (const tx of items) {
     if (!tx || typeof tx !== 'object') continue;
@@ -100,28 +113,46 @@ export function summarizeCreemTransactions(items = []) {
       verifiedPaidOrders += 1;
       verifiedGrossCents += amountPaid;
       refundedCents += refunded;
-      const meta = KNOWN_CREEM_PRODUCTS[prodId] || { site: 'other', label: prodId };
+      const meta = KNOWN_CREEM_PRODUCTS[prodId] || {
+        site: 'other',
+        partition: 'other',
+        label: prodId,
+      };
+      const partition = meta.partition || 'other';
+      const netDeltaCents = Math.max(0, amountPaid - refunded);
       if (!byProduct[prodId]) {
         byProduct[prodId] = {
           productId: prodId,
           site: meta.site,
+          partition,
           label: meta.label,
           paidOrders: 0,
           netCents: 0,
         };
       }
       byProduct[prodId].paidOrders += 1;
-      byProduct[prodId].netCents += Math.max(0, amountPaid - refunded);
+      byProduct[prodId].netCents += netDeltaCents;
+      const pBucket = partCents[partition] || partCents.other;
+      pBucket.paidOrders += 1;
+      pBucket.netCents += netDeltaCents;
     }
   }
 
   const verifiedNetCents = Math.max(0, verifiedGrossCents - refundedCents);
+  const byPartition = {};
+  for (const [k, v] of Object.entries(partCents)) {
+    byPartition[k] = {
+      paidOrders: v.paidOrders,
+      netUsd: Number((v.netCents / 100).toFixed(2)),
+    };
+  }
   return {
     verifiedPaidOrders,
     verifiedGrossUsd: Number((verifiedGrossCents / 100).toFixed(2)),
     refundedUsd: Number((refundedCents / 100).toFixed(2)),
     verifiedNetUsd: Number((verifiedNetCents / 100).toFixed(2)),
     zeroDollarTestOrPromoOrders,
+    byPartition,
     byProduct: Object.values(byProduct),
   };
 }
@@ -967,6 +998,11 @@ export function renderScoreboardMarkdown(report) {
         ]
       : [];
 
+  const bp = c.byPartition || {};
+  const srCore = bp.siteready_core || { paidOrders: 0, netUsd: 0 };
+  const srDpp = bp.siteready_eu_battery_dpp || { paidOrders: 0, netUsd: 0 };
+  const bpjPart = bp.baipiaoji || { paidOrders: 0, netUsd: 0 };
+
   return [
     '# Autonomous CMO Revenue & Funnel Scoreboard',
     '',
@@ -980,6 +1016,9 @@ export function renderScoreboardMarkdown(report) {
     '| Metric | Reading | Evidence Class |',
     '| --- | --- | --- |',
     `| **Creem Verified Net Revenue (USD)** | **$${Number(c.verifiedNetUsd || 0).toFixed(2)}** (${c.verifiedPaidOrders || 0} paid orders) | Verified Paid Revenue (\`amount_paid > 0\`) |`,
+    `| ├─ SiteReady Core (\`$9.90 / $29 / $99\`) | $${Number(srCore.netUsd || 0).toFixed(2)} (${srCore.paidOrders || 0} paid) | Creem Partition: Core Audit |`,
+    `| ├─ SiteReady EU Battery DPP (\`$79 / $420 / $499 / $1420 / $1499\`) | $${Number(srDpp.netUsd || 0).toFixed(2)} (${srDpp.paidOrders || 0} paid) | Creem Partition: EU Battery DPP |`,
+    `| └─ BaiPiaoJi Sponsor / Fast-Track (\`$9.90 / $29 / $79\`) | $${Number(bpjPart.netUsd || 0).toFixed(2)} (${bpjPart.paidOrders || 0} paid) | Creem Partition: BaiPiaoJi (\`90c8859\`) |`,
     `| Creem $0 Test / Promo Rows Excluded | ${c.zeroDollarTestOrPromoOrders || 0} | Test / Non-Revenue (Excluded) |`,
     `| SiteReady Web Checkout Starts / Unlocks | ${srw.externalCheckoutStartsOk || 0} starts (Errors: ${srw.externalCheckoutErrors || 0} / Unlocked: ${srw.externalUnlocksOk || 0}) | Checkout Intent -> Verified Unlock |`,
     `| BaiPiaoJi Card Checkout Drafts Created | ${co.bpjCardDraftsCreated || 0} (Paid: ${co.bpjCardPaidOrders || 0}) | Checkout Intent -> Verified Paid |`,

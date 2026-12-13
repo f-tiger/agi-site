@@ -163,6 +163,48 @@ def _run_checker(rel_script: str) -> tuple[int, str]:
     return proc.returncode, out.splitlines()[-1] if out else ""
 
 
+def _extract_creem_partitions(creem_summary: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    partitions: dict[str, dict[str, Any]] = {
+        "siteready_core": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
+        "siteready_eu_battery_dpp": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
+        "baipiaoji": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
+    }
+    raw_part = creem_summary.get("byPartition")
+    if isinstance(raw_part, dict):
+        for pk in partitions:
+            entry = raw_part.get(pk) or {}
+            partitions[pk]["verified_paid_orders"] = int(entry.get("paidOrders") or 0)
+            partitions[pk]["verified_net_usd"] = round(float(entry.get("netUsd") or 0.0), 2)
+        return partitions
+    pid_to_part = {
+        "prod_59Q9WyDkWlvvUyZstynSOy": "baipiaoji",
+        "prod_5wDp6TvjQW1lnPSMG8yypV": "baipiaoji",
+        "prod_6JCAqhQP33y51EnElMNwJ9": "baipiaoji",
+        "prod_3dXQfjWEMWa7gpydvXAO0y": "siteready_core",
+        "prod_4i7fUimuVh5lmovhEzztFy": "siteready_core",
+        "prod_2urk07gOoC53JLM10gQ4jL": "siteready_core",
+        "prod_4jrI4Tyb0mp9bn5KJDV7ve": "siteready_core",
+        "prod_1FtJuHnYj2bvv0hqKiw0Au": "siteready_core",
+        "prod_1iWTbTRtzAjGdtehBymJK6": "siteready_core",
+        "prod_3DHTXoD7DBd6Iy9sTgl6no": "siteready_eu_battery_dpp",
+        "prod_2YzPHWg9HdnOcvJDL3b0Qk": "siteready_eu_battery_dpp",
+        "prod_vXHmIJqoOzo8NTluiLu8B": "siteready_eu_battery_dpp",
+        "prod_7IwbP8CDGFjL7DArJf4NvC": "siteready_eu_battery_dpp",
+        "prod_1SIxvWtMecHhRWWi022raA": "siteready_eu_battery_dpp",
+    }
+    for row in creem_summary.get("byProduct") or []:
+        if not isinstance(row, dict):
+            continue
+        pk = pid_to_part.get(str(row.get("productId") or ""))
+        if pk:
+            partitions[pk]["verified_paid_orders"] += int(row.get("paidOrders") or 0)
+            partitions[pk]["verified_net_usd"] = round(
+                partitions[pk]["verified_net_usd"] + (float(row.get("netCents") or 0.0) / 100.0),
+                2,
+            )
+    return partitions
+
+
 def compute_readings(
     cmo: dict[str, Any],
     money: dict[str, Any],
@@ -177,6 +219,7 @@ def compute_readings(
     creem_summary = ((cmo.get("creem") or {}).get("summary")) or {}
     creem_net_usd = float(creem_summary.get("verifiedNetUsd") or 0.0)
     creem_paid_orders = int(creem_summary.get("verifiedPaidOrders") or 0)
+    creem_part_totals = _extract_creem_partitions(creem_summary)
     d1_cmo = cmo.get("d1") or {}
     checkout_orders = d1_cmo.get("checkoutIntentAndOrders") or {}
     web3_paid_orders = int(checkout_orders.get("bpjWeb3PaidOrders") or 0)
@@ -205,6 +248,8 @@ def compute_readings(
         "creem_sku_partitions": {
             "baipiaoji_auto_publish_bridge_90c8859": {
                 "verify_endpoint": "POST https://siteready.agiscorecard.com/api/internal/bpj-creem-verify",
+                "verified_paid_orders": creem_part_totals["baipiaoji"]["verified_paid_orders"],
+                "verified_net_usd": creem_part_totals["baipiaoji"]["verified_net_usd"],
                 "skus": {
                     "fasttrack29": {"product_id": "prod_5wDp6TvjQW1lnPSMG8yypV", "price_usd": 29.0},
                     "homepage79": {"product_id": "prod_6JCAqhQP33y51EnElMNwJ9", "price_usd": 79.0},
@@ -212,6 +257,8 @@ def compute_readings(
                 "isolated_from_sr_edge_funnel": True,
             },
             "siteready_core_audit": {
+                "verified_paid_orders": creem_part_totals["siteready_core"]["verified_paid_orders"],
+                "verified_net_usd": creem_part_totals["siteready_core"]["verified_net_usd"],
                 "skus": {
                     "starter": {"product_id": "prod_3dXQfjWEMWa7gpydvXAO0y", "price_usd": 9.90},
                     "pro": {"product_id": "prod_4i7fUimuVh5lmovhEzztFy", "price_usd": 29.0},
@@ -219,6 +266,8 @@ def compute_readings(
                 }
             },
             "siteready_eu_battery_dpp": {
+                "verified_paid_orders": creem_part_totals["siteready_eu_battery_dpp"]["verified_paid_orders"],
+                "verified_net_usd": creem_part_totals["siteready_eu_battery_dpp"]["verified_net_usd"],
                 "skus": {
                     "lock_79": {"product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no", "price_usd": 79.0},
                     "single_499": {"product_id": "prod_2YzPHWg9HdnOcvJDL3b0Qk", "price_usd": 499.0},
@@ -360,7 +409,17 @@ def compute_readings(
 
 def selftest() -> int:
     sample_cmo = {
-        "creem": {"summary": {"verifiedNetUsd": 9.9, "verifiedPaidOrders": 1}},
+        "creem": {
+            "summary": {
+                "verifiedNetUsd": 117.9,
+                "verifiedPaidOrders": 3,
+                "byPartition": {
+                    "siteready_core": {"paidOrders": 1, "netUsd": 9.9},
+                    "siteready_eu_battery_dpp": {"paidOrders": 1, "netUsd": 79.0},
+                    "baipiaoji": {"paidOrders": 1, "netUsd": 29.0},
+                },
+            }
+        },
         "d1": {
             "checkoutIntentAndOrders": {"bpjWeb3PaidOrders": 1, "bpjCardDraftsCreated": 0, "bpjWeb3OrdersIntent": 1},
             "siteReadyWeb7d": {"externalCheckoutStartsOk": 3, "externalUnlocksOk": 2, "externalScansOk": 10},
@@ -404,12 +463,15 @@ def selftest() -> int:
         master_rc=0,
         now_iso="2026-12-09T08:00:00Z",
     )
-    assert res["G1_b2b_net_usd"]["verified_net_usd"] == 19.8, res["G1_b2b_net_usd"]
+    assert res["G1_b2b_net_usd"]["verified_net_usd"] == 127.8, res["G1_b2b_net_usd"]
     assert res["G1_b2b_net_usd"]["milestone_1_first_dollar_met"] is True
     assert (
         res["G1_b2b_net_usd"]["creem_sku_partitions"]["baipiaoji_auto_publish_bridge_90c8859"]["skus"]["fasttrack29"]["product_id"]
         == "prod_5wDp6TvjQW1lnPSMG8yypV"
     )
+    assert res["G1_b2b_net_usd"]["creem_sku_partitions"]["baipiaoji_auto_publish_bridge_90c8859"]["verified_net_usd"] == 29.0
+    assert res["G1_b2b_net_usd"]["creem_sku_partitions"]["siteready_core_audit"]["verified_net_usd"] == 9.9
+    assert res["G1_b2b_net_usd"]["creem_sku_partitions"]["siteready_eu_battery_dpp"]["verified_net_usd"] == 79.0
     assert res["G2_us_associates_keepalive"]["gap_orders_to_keepalive"] == 2
     assert res["G2_us_associates_keepalive"]["leading"]["us_dp_coverage_pct"] == 82.8
     assert res["G3_de_winter_cashflow"]["direct_orders_cumulative"] == 3
