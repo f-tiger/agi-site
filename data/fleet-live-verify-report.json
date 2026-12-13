@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:11:55.287736+00:00",
+  "generatedAt": "2026-12-13T02:09:40.987416+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -11,8 +11,8 @@
     "kv_guard"
   ],
   "totals": {
-    "PASS": 80,
-    "WARN": 0,
+    "PASS": 77,
+    "WARN": 1,
     "FAIL": 0
   },
   "modules": {
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=78079"
+          "detail": "HTTP 200 len=79591"
         },
         {
           "status": "PASS",
@@ -177,15 +177,15 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 83,
-        "search_links": 36,
-        "total_amazon_links": 119,
-        "dp_coverage_pct": 69.75,
-        "unique_asins": 43,
+        "dp_links": 88,
+        "search_links": 37,
+        "total_amazon_links": 125,
+        "dp_coverage_pct": 70.4,
+        "unique_asins": 44,
         "per_page": {
           "/": {
-            "dp": 7,
-            "sk": 0
+            "dp": 9,
+            "sk": 1
           },
           "/produkte.html": {
             "dp": 29,
@@ -196,23 +196,23 @@
             "sk": 0
           },
           "/guide/luftentfeuchter-keller.html": {
-            "dp": 9,
-            "sk": 5
+            "dp": 8,
+            "sk": 7
           },
           "/guide/infrarotheizung-ratgeber.html": {
-            "dp": 13,
-            "sk": 4
+            "dp": 16,
+            "sk": 1
           },
           "/guide/thermovorhang-ratgeber.html": {
-            "dp": 3,
-            "sk": 1
+            "dp": 1,
+            "sk": 3
           },
           "/guide/klimaanlage-wann-kaufen.html": {
-            "dp": 3,
-            "sk": 1
+            "dp": 5,
+            "sk": 0
           },
           "/guide/midea-portasplit-ausverkauft-alternativen.html": {
-            "dp": 13,
+            "dp": 14,
             "sk": 3
           }
         }
@@ -266,7 +266,7 @@
         {
           "status": "PASS",
           "name": "eco_dp_coverage_ge_60pct",
-          "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%), unique_asins=43"
+          "detail": "dp=88, search=37, dp_ratio=70.4% (min 60.0%), unique_asins=44"
         },
         {
           "status": "PASS",
@@ -527,26 +527,12 @@
     },
     "creem": {
       "counts": {
-        "PASS": 4,
-        "WARN": 0,
+        "PASS": 1,
+        "WARN": 1,
         "FAIL": 0
       },
       "metrics": {
-        "starter": {
-          "status": 200,
-          "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_6zT"
-        },
-        "pro": {
-          "status": 200,
-          "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_4GH"
-        },
-        "agency": {
-          "status": 200,
-          "mode": "live",
-          "checkoutUrlPrefix": "https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_7e6"
-        }
+        "skipped": true
       },
       "checks": [
         {
@@ -555,19 +541,9 @@
           "detail": "HTTP 401"
         },
         {
-          "status": "PASS",
-          "name": "creem_live_checkout:starter",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_3dXQfjWEMWa7gpydvXAO0y/ch_6zTgNxExxyI"
-        },
-        {
-          "status": "PASS",
-          "name": "creem_live_checkout:pro",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_4i7fUimuVh5lmovhEzztFy/ch_4GHfYwAYKqD"
-        },
-        {
-          "status": "PASS",
-          "name": "creem_live_checkout:agency",
-          "detail": "HTTP 200 mode=live url=https://www.creem.io/checkout/prod_2urk07gOoC53JLM10gQ4jL/ch_7e6P5TbTLoC"
+          "status": "WARN",
+          "name": "creem_checkout_skipped",
+          "detail": "Skipped via --skip-checkout"
         }
       ]
     },

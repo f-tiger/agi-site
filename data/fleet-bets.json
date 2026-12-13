@@ -722,7 +722,9 @@
    "win": "「按 5 年季节性峰值选题」成立 → 按同法补 schwarzer schimmel(峰值 16)/ schimmel schlafzimmer(13)/ schimmel tapete(13)",
    "lose": "28d pv <15 → 词选对了但本站拿不到这块需求(实体档次,08-31 已判),不再按季节性峰值加页,改投已有页的发现面",
    "source": "sites/getecoback/data/seasonality-de.json(单一锚 heizlüfter:schimmel fenster 峰值 4,8 / 12 月 / 冬季 3,74×;与站内已有的 fenster beschlagen 峰值 5,6 同量级;站内零标题覆盖)",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-13",
+   "reading": "data/autopilot/measure/getecoback.json (fetched 2026-12-12, 近14天仅导出前25活跃页, 门槛 n7>=2) 未见 /guide/schimmel-am-fenster.html (即 n7<=1; 全站 14d page_view n7=144/p7=128, affiliate_click n7=3/p7=6); data/fleet-money.json (2026-12-13T01:57:37Z) getecoback 全站 complete_28d affiliate_click=19 (recent_7d=3, previous_7d=4)。因仓库快照未导出单页 28d pv (<15 判负线 vs 15..39) 与单页 affiliate_click 明细, 按同前例记 insufficient, 且 CODE_FREEZE 下不扩写同类季节性新页。"
   },
   {
    "id": "eco-luftbefeuchter-1220",

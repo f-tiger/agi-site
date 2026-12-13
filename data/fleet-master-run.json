@@ -56,6 +56,14 @@
    "via": "antigravity-automation",
    "blocks": "OPC-Day3,Gate1-ZeroUI-E2E-Telemetry-Isolation,ASIN-Sync-IndexNow-12URLs,Heartbeat-CMO-Recovery",
    "note": "严守 ic-2026-12-11-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零生产UI改码：1) 完成Step 0 D1配速与共用DB审计：触发 fleet-heartbeat ba997f3 (23:08:59Z, 今日23.15h全天D1读配速骤降至32.2%<55%警戒线, 不触发Gate0盲动改码; 定位 baipiaoji-hits D1扫描来自(d,ev)8路28d重扫且ecoback-events今查激增969→5066疑似siteready-ai GTM_LIVE_DISPATCH_ENABLED=true巡检共用DB_EU所致)；2) 完成Step 1零UI隔离单刀：在 siteready-ai/tests/e2e/global-setup.ts (commit 71cc05c, CI 48895192341全绿)注入 SITEReady_MCP_TELEMETRY_URL=disabled，实网复验 webFunnel 维持17/34/17零新增；3) 德站5门禁 Chromium ASIN 核验60款全绿(Amazon.de遇503保留诚实/s?k=兜底, 0幻觉)，并推DE(2)+US无.html(5)+SiteReady(5)共12个高意图规范URL至IndexNow全部HTTP 200；4) 触发 cmo-revenue-monitor ef519cc (Creem=$0.00/排除$0测试单1, pilot_990_v2_fasttrack 今发10≤15/日且20/30未转化, 真实MCP审计20/1369) 并预审12-13/12-14到期赌注(均未扩张)，verify_fleet_live 77 PASS/1 WARN(skip-checkout)/0 FAIL。"
+  },
+  {
+   "at": "2026-12-13T02:10:29Z",
+   "repo_ok": true,
+   "pushed": true,
+   "via": "antigravity-automation",
+   "blocks": "OPC-Day4,Gate0-REVERT_REQUIRED-d1_budget,ECO-Isolation-Fix-Live,Bets-Settled",
+   "note": "命中 Gate 0 (REVERT_REQUIRED + getecoback 线上隔离 FAIL)：1) 手术回滚 tools/fleet/d1_budget.py 至 c9396c0~1 (08a3245，保留 worker.js GROUP BY +name 与 baipiaoji hits_ev_d 索引)，--selftest 20项全过；派发 heartbeat (eff7487) 验证 2026-12-13 (1.96h) 全量索引后 D1 推算日读占比仅 31.8% (<=55%)，昨日 69.7% 系索引前历史旧账单，未盲动额外 D1 缓存；2) 定位 c3d1bea 通过 apply_winter_cro_v3.py 向 getecoback 首页注入跨站 siteready 横幅触发 consumer_site_isolation FAIL，排除 index.html/en/index.html 跨站横幅并清除残留桥接块 (5b45746)，覆盖率/budget-routing/verify_getecoback 全绿且 deploy-getecoback (49054166841) 上线后 verify_fleet_live.py --skip-checkout 复验 PASS=77/WARN=1/FAIL=0；3) 诚实结算到期赌注 eco-schimmel-fenster-1213 为 insufficient (不扩页)，更新 OKR 账本并同步观测 pilot_990_v2_fasttrack 已触达 30/30 零转化熔断线；严格遵守命中即止未混入 ASIN 同步或 CMO 脚本修改。"
   }
  ]
 }
