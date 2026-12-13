@@ -2836,6 +2836,18 @@
    "source": "sites/thedollscout/lib/aggregate-cache.js:1-60; sites/thedollscout/functions/api/paid-laundry-operating.js:88-120",
    "status": "open",
    "t0_2026-12-09": "2026-12-08 dollscout-events rows_read=519,716 (486 queries); 2026-12-09 22:58Z rows_read=391,307 (416 queries), account pace 74.0% (error)"
+  },
+  {
+   "id": "cmo-3line-creem-partition-1227",
+   "site": "agiscorecard",
+   "due": "2026-12-27",
+   "metric": "data/opc-okr-ledger.json 中 G1_b2b_net_usd.creem_sku_partitions（siteready_core_audit / siteready_eu_battery_dpp / baipiaoji_auto_publish_bridge_90c8859）实付净额与 verifiedNetUsd 无 unknown 漏账差额",
+   "threshold": "3条Creem分账总额 == creem.summary.verifiedNetUsd（0 unknown_product 漏账），且 14 天内至少 1 条收费线实现 verifiedPaidOrders >= 1",
+   "win": "CMO 3线分账覆盖全系14款SKU且任一收费线实现首个真实付费订单（>= $9.90 / $29 / $79 / $499）",
+   "lose": "若收银台累计拉起 >= 40 且仍 0 verifiedPaidOrders 则判失利，立即按分区拆解对应落地页转化阻尼",
+   "source": "tools/cmo-monitor/run_cmo_loop.mjs; tools/fleet/opc_okr_reconcile.py",
+   "status": "open",
+   "t0_2026-12-13": "verifiedPaidOrders=0 ($0.00 net, 1 $0 test excluded); externalCheckoutStartsOk=34, externalUnlocksOk=17, actualAuditToolCalls=36"
   }
  ]
 }

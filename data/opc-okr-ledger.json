@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-13T15:15:40Z",
+ "last_reconciled_at": "2026-12-13T23:10:20Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -61,6 +61,8 @@
     "creem_sku_partitions": {
      "baipiaoji_auto_publish_bridge_90c8859": {
       "verify_endpoint": "POST https://siteready.agiscorecard.com/api/internal/bpj-creem-verify",
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
       "skus": {
        "fasttrack29": {
         "product_id": "prod_5wDp6TvjQW1lnPSMG8yypV",
@@ -74,6 +76,8 @@
       "isolated_from_sr_edge_funnel": true
      },
      "siteready_core_audit": {
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
       "skus": {
        "starter": {
         "product_id": "prod_3dXQfjWEMWa7gpydvXAO0y",
@@ -90,6 +94,8 @@
       }
      },
      "siteready_eu_battery_dpp": {
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
       "skus": {
        "lock_79": {
         "product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no",
@@ -122,8 +128,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 33,
-     "handshakeAndListCalls7d": 1732
+     "actualAuditToolCalls7d": 36,
+     "handshakeAndListCalls7d": 1856
     },
     "status": "checkout_dropoff_alert"
    }
@@ -230,7 +236,7 @@
     "live_verify_fail": 0,
     "live_verify_80_80_ok": false,
     "d1_yesterday_pct": 69.7,
-    "d1_today_pace_pct": 31.8,
+    "d1_today_pace_pct": 24.4,
     "d1_verdict": "error",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
@@ -323,7 +329,7 @@
   },
   {
    "date": "2026-12-13",
-   "at": "2026-12-13T15:15:40Z",
+   "at": "2026-12-13T23:10:20Z",
    "ic_directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 34,
@@ -338,7 +344,7 @@
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 69.7,
-   "g4_d1_today_pace_pct": 31.8,
+   "g4_d1_today_pace_pct": 24.4,
    "g4_gates_ok": true
   }
  ],
