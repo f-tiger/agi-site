@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T23:04:44Z",
+ "generated": "2026-12-13T23:22:30Z",
  "window_days": 28,
  "rule": "demand caller = >=10 argument-bearing calls, >=5 distinct days, argument variety >= 1/4 of those calls; ci/operator/indexer never count. Pre-registered 2026-09-24, before anything qualified.",
  "sites": [
@@ -25,7 +25,7 @@
     "days": 15,
     "shapes": 2
    },
-   "stale_days": 1
+   "stale_days": 2
   },
   {
    "site": "getecoback",
@@ -51,7 +51,7 @@
    "ci": 0,
    "ci_note": "the worker already refuses to log its own smoke UA, so these are non-CI calls",
    "demand_callers": null,
-   "stale_days": 1
+   "stale_days": 2
   },
   {
    "site": "baipiaoji",

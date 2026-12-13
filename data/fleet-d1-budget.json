@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T23:04:39Z",
+ "generated": "2026-12-13T23:22:25Z",
  "status": "ok",
  "plan": "workers-free",
  "limit": 5000000,
@@ -65,21 +65,21 @@
  },
  "today": {
   "date": "2026-12-13",
-  "hours_elapsed": 23.08,
-  "rows_read_so_far": 1172628,
-  "rows_written_so_far": 33150,
-  "read_queries_so_far": 12004,
-  "pace_rows_read": 1219503,
-  "pct_of_limit_at_pace": 24.4,
+  "hours_elapsed": 23.37,
+  "rows_read_so_far": 1209714,
+  "rows_written_so_far": 33409,
+  "read_queries_so_far": 12128,
+  "pace_rows_read": 1242133,
+  "pct_of_limit_at_pace": 24.8,
   "by_db": {
    "baipiaoji-hits": {
-    "rows_read": 283498,
-    "rows_written": 6569,
-    "read_queries": 4323
+    "rows_read": 320352,
+    "rows_written": 6619,
+    "read_queries": 4436
    },
    "agiscorecard-events": {
-    "rows_read": 259506,
-    "rows_written": 15317,
+    "rows_read": 259528,
+    "rows_written": 15364,
     "read_queries": 2433
    },
    "dollscout-events": {
@@ -88,9 +88,9 @@
     "read_queries": 306
    },
    "ecoback-events": {
-    "rows_read": 204821,
-    "rows_written": 6015,
-    "read_queries": 3662
+    "rows_read": 204993,
+    "rows_written": 6073,
+    "read_queries": 3673
    },
    "after35-events": {
     "rows_read": 100903,
@@ -103,8 +103,8 @@
     "read_queries": 10
    },
    "gridlings-events": {
-    "rows_read": 20055,
-    "rows_written": 2719,
+    "rows_read": 20075,
+    "rows_written": 2769,
     "read_queries": 2
    },
    "sourceradar-events": {
@@ -113,8 +113,8 @@
     "read_queries": 21
    },
    "gamesledger-events": {
-    "rows_read": 8867,
-    "rows_written": 476,
+    "rows_read": 8885,
+    "rows_written": 530,
     "read_queries": 2
    }
   }
@@ -123,17 +123,17 @@
   {
    "db": "baipiaoji-hits",
    "rows_read_yesterday": 1389394,
-   "rows_read_today": 283498
+   "rows_read_today": 320352
   },
   {
    "db": "ecoback-events",
    "rows_read_yesterday": 800044,
-   "rows_read_today": 204821
+   "rows_read_today": 204993
   },
   {
    "db": "agiscorecard-events",
    "rows_read_yesterday": 694905,
-   "rows_read_today": 259506
+   "rows_read_today": 259528
   }
  ],
  "unknown_database_ids": [],
