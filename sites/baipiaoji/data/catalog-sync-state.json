@@ -1,24 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 18,
-  "page": 1,
+  "queryIndex": 0,
+  "page": 2,
   "pending": [
-   {
-    "repo": "arc53/DocsGPT",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "usemoss/moss",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "helixml/helix",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill",
     "topic": "agents",
@@ -200,16 +185,6 @@
     "foundAt": "2026-10-09T06:38:33.001Z"
    },
    {
-    "repo": "agent-sh/agentsys",
-    "topic": "coding",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
-    "repo": "coreyhaines31/makerskills",
-    "topic": "coding",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
     "repo": "aayushch/laya",
     "topic": "agents",
     "foundAt": "2026-10-09T06:38:33.001Z"
@@ -227,11 +202,6 @@
    {
     "repo": "roboflow/inference",
     "topic": "agents",
-    "foundAt": "2026-10-10T06:21:21.428Z"
-   },
-   {
-    "repo": "theopenco/llmgateway",
-    "topic": "coding",
     "foundAt": "2026-10-10T06:21:21.428Z"
    },
    {
@@ -710,11 +680,6 @@
     "foundAt": "2026-10-28T06:14:13.487Z"
    },
    {
-    "repo": "AienTech/dossier",
-    "topic": "local",
-    "foundAt": "2026-10-28T06:14:13.487Z"
-   },
-   {
     "repo": "shaxiu/XianyuAutoAgent",
     "topic": "agents",
     "foundAt": "2026-10-28T06:14:13.487Z"
@@ -737,7 +702,8 @@
    {
     "repo": "tencentmusic/cube-studio",
     "topic": "local",
-    "foundAt": "2026-10-29T06:24:02.425Z"
+    "foundAt": "2026-10-29T06:24:02.425Z",
+    "attemptedAt": "2026-12-13T13:49:38.906Z"
    },
    {
     "repo": "Infisical/infisical",
@@ -960,11 +926,6 @@
     "foundAt": "2026-11-02T06:44:24.564Z"
    },
    {
-    "repo": "OpenBMB/VisRAG",
-    "topic": "knowledge",
-    "foundAt": "2026-11-02T06:44:24.564Z"
-   },
-   {
     "repo": "openagents-org/openagents",
     "topic": "agents",
     "foundAt": "2026-11-02T06:44:24.564Z"
@@ -1007,11 +968,6 @@
    {
     "repo": "xerrors/Yuxi",
     "topic": "agents",
-    "foundAt": "2026-11-04T06:57:52.613Z"
-   },
-   {
-    "repo": "adbar/trafilatura",
-    "topic": "knowledge",
     "foundAt": "2026-11-04T06:57:52.613Z"
    },
    {
@@ -2050,16 +2006,6 @@
     "foundAt": "2026-11-27T09:02:01.998Z"
    },
    {
-    "repo": "google/paxml",
-    "topic": "ai",
-    "foundAt": "2026-11-27T09:02:01.998Z"
-   },
-   {
-    "repo": "rasbt/reasoning-from-scratch",
-    "topic": "ai",
-    "foundAt": "2026-11-27T09:02:01.998Z"
-   },
-   {
     "repo": "EvolvingLMMs-Lab/lmms-eval",
     "topic": "ai",
     "foundAt": "2026-11-27T09:02:01.998Z"
@@ -2848,6 +2794,16 @@
     "repo": "51bodila/all-uncensored-ai",
     "topic": "local",
     "foundAt": "2026-12-12T14:22:04.819Z"
+   },
+   {
+    "repo": "skygazer42/ragvia",
+    "topic": "knowledge",
+    "foundAt": "2026-12-13T13:49:38.906Z"
+   },
+   {
+    "repo": "fcwu/deskduet",
+    "topic": "agents",
+    "foundAt": "2026-12-13T13:49:38.906Z"
    }
   ],
   "checked": {
@@ -3144,11 +3100,17 @@
    "gh-nocobase-nocobase-b87463": "2026-12-12T14:22:04.819Z",
    "gh-rohitg00-pro-workflow-c5383f": "2026-12-12T15:04:40.140Z",
    "gh-mozilla-ai-llamafile-3ff917": "2026-12-12T15:04:40.140Z",
-   "gh-langroid-langroid-def4f5": "2026-12-12T15:04:40.140Z"
+   "gh-langroid-langroid-def4f5": "2026-12-12T15:04:40.140Z",
+   "gh-triton-inference-server-server-9c607f": "2026-12-13T13:49:38.906Z",
+   "gh-openvinotoolkit-openvino-be5080": "2026-12-13T13:49:38.906Z",
+   "gh-flagopen-flagembedding-350e51": "2026-12-13T13:49:38.906Z",
+   "gh-thu-ml-turbodiffusion-edc5d7": "2026-12-13T13:49:38.906Z",
+   "gh-enoch3712-extractthinker-cb029b": "2026-12-13T13:49:38.906Z",
+   "gh-coollabsio-coolify-722a13": "2026-12-13T13:49:38.906Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.sheetrender/sheetrender-mcp:0.5.4",
+  "cursor": "io.github.telerik/kendo-react-mcp:1.13.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -5356,7 +5318,47 @@
    "biz-sri-test-verifier": "2026-12-12T15:04:40.140Z",
    "biz-yappy-yappy": "2026-12-12T15:04:40.140Z",
    "biz-yappy-yappy-docs": "2026-12-12T15:04:40.140Z",
-   "blog-tenjin-tenjin": "2026-12-12T15:04:40.140Z"
+   "blog-tenjin-tenjin": "2026-12-12T15:04:40.140Z",
+   "bo-paralelo-mcp": "2026-12-13T13:49:38.906Z",
+   "bot-beck-beck": "2026-12-13T13:49:38.906Z",
+   "bot-bommel-bommel": "2026-12-13T13:49:38.906Z",
+   "bot-forum-forum": "2026-12-13T13:49:38.906Z",
+   "bot-goodbotbad-goodbotbadbot": "2026-12-13T13:49:38.906Z",
+   "bot-mailbox-mailbox": "2026-12-13T13:49:38.906Z",
+   "bot-myagi-openagent-registry": "2026-12-13T13:49:38.906Z",
+   "bot-persnickety-bridal": "2026-12-13T13:49:38.906Z",
+   "bot-yeehaw-events": "2026-12-13T13:49:38.906Z",
+   "br-9bot-mcp": "2026-12-13T13:49:38.906Z",
+   "br-adoteca-adoteca": "2026-12-13T13:49:38.906Z",
+   "br-agentspace-agentspace": "2026-12-13T13:49:38.906Z",
+   "br-babacerta-babacerta": "2026-12-13T13:49:38.906Z",
+   "br-brasilnfe-fiscal": "2026-12-13T13:49:38.906Z",
+   "br-carpedia-carpedia": "2026-12-13T13:49:38.906Z",
+   "br-escoladeradio-public": "2026-12-13T13:49:38.906Z",
+   "br-fipex-mcp": "2026-12-13T13:49:38.906Z",
+   "br-foxnfe-mcp": "2026-12-13T13:49:38.906Z",
+   "br-jettracker-jet-tracker": "2026-12-13T13:49:38.906Z",
+   "br-lensas-optical-intelligence": "2026-12-13T13:49:38.906Z",
+   "br-loqal-loqal": "2026-12-13T13:49:38.906Z",
+   "br-minutaia-pesquisa-juridica": "2026-12-13T13:49:38.906Z",
+   "br-mupag-mcp-server": "2026-12-13T13:49:38.906Z",
+   "br-notaguard-notaguard": "2026-12-13T13:49:38.906Z",
+   "br-obraaberta-obraaberta": "2026-12-13T13:49:38.906Z",
+   "br-oiair-marketplace": "2026-12-13T13:49:38.906Z",
+   "br-redentia-redentia": "2026-12-13T13:49:38.906Z",
+   "br-signdocs-mcp-server": "2026-12-13T13:49:38.906Z",
+   "br-sistemasinovadores-zp-nexus": "2026-12-13T13:49:38.906Z",
+   "br-upcampo-upi": "2026-12-13T13:49:38.906Z",
+   "br-wikijuridica-acervo-juridico": "2026-12-13T13:49:38.906Z",
+   "brussels-toots-tickets": "2026-12-13T13:49:38.906Z",
+   "build-arca-mcp-arca-mcp-server": "2026-12-13T13:49:38.906Z",
+   "build-aurora-aurora": "2026-12-13T13:49:38.906Z",
+   "build-exascale-osint": "2026-12-13T13:49:38.906Z",
+   "build-pdfs-pdfs-build": "2026-12-13T13:49:38.906Z",
+   "build-uplink-uplink": "2026-12-13T13:49:38.906Z",
+   "builders-bridgetown-bridge-town": "2026-12-13T13:49:38.906Z",
+   "by-ai-belarus-registry": "2026-12-13T13:49:38.906Z",
+   "by-ai-tender-tenders": "2026-12-13T13:49:38.906Z"
   }
  }
 }

@@ -1,10 +1,105 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
   "fetched_ok": 106,
   "fetched_fail": 21,
-  "pending": 12,
+  "pending": 8,
   "items": [
+    {
+      "slug": "lovable",
+      "url": "https://docs.lovable.dev",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "8k"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "replit",
+      "url": "https://docs.replit.com",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "21b"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "cerebras",
+      "url": "https://cerebras.ai/pricing",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "2,000tokens"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-05"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "10k",
+        "157images",
+        "2.1images",
+        "24k",
+        "257images",
+        "2k",
+        "314images",
+        "39images",
+        "50k",
+        "514images",
+        "5k",
+        "64images"
+      ],
+      "removed": [
+        "$1.77",
+        "$1.80",
+        "$1.87",
+        "$12.00",
+        "$124.75",
+        "$176.99",
+        "$2.00",
+        "$2.40",
+        "$2.50",
+        "$249.50",
+        "$4.99",
+        "$44.99"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "91b"
+      ],
+      "removed": [
+        "77185b"
+      ],
+      "checked_then": "2026-08-01"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-13",
+      "first_seen": "2026-12-12",
+      "added": [
+        "6m"
+      ],
+      "removed": [
+        "$46",
+        "50%"
+      ],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "anythingllm",
       "url": "https://anythingllm.com",
@@ -34,27 +129,6 @@
         "6days"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-12-12",
-      "first_seen": "2026-12-11",
-      "added": [
-        "23.4k",
-        "50%",
-        "7days"
-      ],
-      "removed": [
-        "157images",
-        "257images",
-        "27.9k",
-        "314images",
-        "39images",
-        "514images",
-        "64images"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "recraft",
@@ -183,24 +257,6 @@
         "58%"
       ],
       "checked_then": "2026-09-16"
-    },
-    {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-12-11",
-      "first_seen": "2026-12-10",
-      "added": [
-        "$3",
-        "$33",
-        "$46",
-        "42%"
-      ],
-      "removed": [
-        "$42",
-        "$49",
-        "$99"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "bolt",
@@ -381,20 +437,6 @@
       "checked_then": "2026-08-02"
     },
     {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-05",
-      "first_seen": "2026-12-04",
-      "added": [
-        "10b",
-        "77185b"
-      ],
-      "removed": [
-        "73b"
-      ],
-      "checked_then": "2026-08-01"
-    },
-    {
       "slug": "gptzero",
       "url": "https://gptzero.me",
       "confirmed": "2026-12-04",
@@ -523,17 +565,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "replit",
-      "url": "https://docs.replit.com",
-      "confirmed": "2026-12-01",
-      "first_seen": "2026-11-30",
-      "added": [],
-      "removed": [
-        "201293b"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "v0",
       "url": "https://v0.app",
       "confirmed": "2026-11-30",
@@ -591,28 +622,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "lovable",
-      "url": "https://docs.lovable.dev",
-      "confirmed": "2026-11-23",
-      "first_seen": "2026-11-22",
-      "added": [
-        "0026s",
-        "100%",
-        "2b",
-        "2m",
-        "2seconds",
-        "30day",
-        "30minutes",
-        "319b",
-        "31days",
-        "365days",
-        "366days",
-        "3hours"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "ollama",
@@ -780,18 +789,6 @@
       "removed": [
         "$0.10,"
       ],
-      "checked_then": "2026-08-05"
-    },
-    {
-      "slug": "cerebras",
-      "url": "https://cerebras.ai/pricing",
-      "confirmed": "2026-10-04",
-      "first_seen": "2026-10-03",
-      "added": [
-        "$5",
-        "30days"
-      ],
-      "removed": [],
       "checked_then": "2026-08-05"
     },
     {

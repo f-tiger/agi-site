@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "google-ai-studio",
-  "liblib",
-  "playground-ai",
-  "yige",
-  "ideogram",
-  "qoder",
-  "scispace",
-  "ai360"
+  "aider",
+  "aippt",
+  "ante",
+  "bing-image",
+  "canva",
+  "cerebras",
+  "character-ai",
+  "chatgpt"
  ],
- "cursor": "ai360",
+ "cursor": "chatgpt",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -204,28 +204,29 @@
    "name": "Canva 可画",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-05",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "blocked",
    "tried": [
     {
      "url": "https://www.canva.cn/pricing",
-     "status": 403,
-     "bytes": 0,
-     "tokens": 0
-    },
-    {
-     "url": "https://www.canva.cn/price",
      "status": 0,
      "bytes": 0,
      "tokens": 0,
      "error": "ETIMEDOUT"
     },
     {
-     "url": "https://www.canva.cn/plans",
+     "url": "https://www.canva.cn/price",
      "status": 403,
      "bytes": 0,
      "tokens": 0
+    },
+    {
+     "url": "https://www.canva.cn/plans",
+     "status": 0,
+     "bytes": 0,
+     "tokens": 0,
+     "error": "ETIMEDOUT"
     }
    ],
    "best": null
@@ -587,14 +588,14 @@
    "name": "Cerebras",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-05",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://cerebras.ai/pricing",
      "status": 200,
-     "bytes": 215118,
+     "bytes": 215414,
      "tokens": 1
     },
     {
@@ -613,7 +614,7 @@
    "best": {
     "url": "https://cerebras.ai/pricing",
     "tokens": 1,
-    "excerpt": "ation; not intended for production use. ** Available by agreement. *** Add a valid payment method to receive a one-time $5 promotional credit. The credit expires 30 days after activation. You will not be charged or automatically enrolled in paid usage. API and Playground access will pause when the credit expires or is exhausted unless you separately purchase PayGo credits. Promotional credits are non-transferable, have no cash value, and may be withheld or revoked in cases of fraud, abuse, or duplicate accounts. Developer Tier Pricing Full list of supported models can be found here . Partners Get access to Cerebras Inference through our partner APIs AWS Marketplace Get started in minutes, te"
+    "excerpt": "ation; not intended for production use. ** Available by agreement. *** Add a valid payment method to receive a one-time $5 promotional credit. The credit expires 30 days after activation. You will not be charged or automatically enrolled in paid usage. API and Playground access will pause when the credit expires or is exhausted unless you separately purchase PayGo credits. Promotional credits are non-transferable, have no cash value, and may be withheld or revoked in cases of fraud, abuse, or duplicate accounts. ****Inkling 2 Small - Available for evaluation on Cerebras until January 13, 2027 Developer Tier Pricing Full list of supported models can be found here . Partners Get access to Cere"
    }
   },
   "github-models": {
@@ -797,7 +798,7 @@
    "name": "Aider",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-04",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -827,7 +828,7 @@
    "name": "AiPPT",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-04",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -840,7 +841,7 @@
     {
      "url": "https://www.aippt.cn/price",
      "status": 200,
-     "bytes": 58736,
+     "bytes": 59269,
      "tokens": 0
     },
     {
@@ -860,8 +861,8 @@
    "slug": "ante",
    "name": "Ante",
    "cat": "coding",
-   "reach": 2,
-   "probed": "2026-12-02",
+   "reach": 0,
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -895,7 +896,7 @@
    "name": "Bing 图像创作",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-04",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -959,7 +960,7 @@
    "name": "Character.AI",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-05",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -989,7 +990,7 @@
    "name": "ChatGPT",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-05",
+   "probed": "2026-12-13",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -997,13 +998,13 @@
      "url": "https://chatgpt.com/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 7
+     "tokens": 8
     }
    ],
    "best": {
     "url": "https://chatgpt.com/pricing",
-    "tokens": 7,
-    "excerpt": "扩展版 扩展版 套餐：Pro，功能：含过去对话的记忆、扩展版 记忆来源 有限 套餐：免费版，功能：记忆来源、有限 套餐：Go，功能：记忆来源、是 扩展版 套餐：Plus，功能：记忆来源、扩展版 扩展版 套餐：Pro，功能：记忆来源、扩展版 每月 API 额度 套餐：免费版，功能：每月 API 额度、否 套餐：Go，功能：每月 API 额度、否 套餐：Plus，功能：每月 API 额度、否 Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 套餐：Pro，功能：每月 API 额度、Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 隐私 内容会否用于训练我们的模型 可以选择退出 了解更多 套餐：免费版，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Go，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Plus，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Pro，功能：内容会否用于训练我们的模型、可以选择退出 免费版 Go Plus Pro 获取免费版 *使用须合理，并遵守我们的 政策 ⁠ 。此处的“使用”指聊天额度的使用。 **Enterprise 和 Business 客户可购买额度以提升使用量 ***ChatGPT 管理一个共享的上下文窗口，用于理解你的请求、跟进对话、检索相关信息并生成回复。可供用户输入使用的空间小于上下文窗口的总容量，因为系统指令（包括工具和个性）、记忆（如已启用）以及内部处理（审阅信息、推理和生成回复"
+    "tokens": 8,
+    "excerpt": "lus，功能：含过去对话的记忆、扩展版 扩展版 套餐：Pro，功能：含过去对话的记忆、扩展版 记忆来源 套餐：免费版，功能：记忆来源、是 套餐：Go，功能：记忆来源、是 套餐：Plus，功能：记忆来源、是 套餐：Pro，功能：记忆来源、是 每月 API 额度 套餐：免费版，功能：每月 API 额度、否 套餐：Go，功能：每月 API 额度、否 套餐：Plus，功能：每月 API 额度、否 Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 套餐：Pro，功能：每月 API 额度、Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 隐私 内容会否用于训练我们的模型 可以选择退出 了解更多 套餐：免费版，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Go，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Plus，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Pro，功能：内容会否用于训练我们的模型、可以选择退出 免费版 Go Plus Pro 获取免费版 *使用须合理，并遵守我们的 政策 ⁠ 。此处用量指聊天模式的用量限制。 **Enterprise 和 Business 可购买额度以获得更多使用量 ***ChatGPT 通过管理共享上下文窗口来理解你的请求、跟进对话、检索相关信息并生成回复。可供用户输入的空间小于窗口总容量，因为系统指令（包括工具和个性设置）、记忆（如已启用）及内部处理（审阅信息、推理和生成回复）也会占用空间。所"
    }
   },
   "codebuddy": {

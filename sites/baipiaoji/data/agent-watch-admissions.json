@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5796,333 +5796,63 @@
    "source_http": null,
    "repo_http": null,
    "reason": "network-or-response-error"
+  },
+  "parlayx-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": 401,
+   "repo_http": null,
+   "reason": "source HTTP 401"
+  },
+  "parsely-dash-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "unsafe-url"
+  },
+  "pastepile-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "pcrzero-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "peopleanalyticstoolbox-toolbox": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
+  },
+  "permitreporter-us-building-permits": {
+   "attempts": 1,
+   "first_attempt": "2026-12-13",
+   "last_attempt": "2026-12-13",
+   "attemptedAt": "2026-12-13T13:49:38.906Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
   }
  },
  "admitted": [
-  {
-   "slug": "au-publicdata-mcp",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aws-api-us-east-1-ecs-mcp-server",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aws-api-us-east-1-eks-mcp-server",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "az-trend-news",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "baby-namesake-discovery",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bar-alerts-alertsbar",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "be-errand-errand",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "be-realbam-catalog",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "be-tripnet-mnemosyne-mnemosyne",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "be-vibedeploy-vibedeploy",
-   "date": "2026-10-22",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "best-creditcards-mcp",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "best-uneed-directory",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bible-vineverse-vineverse",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bible-void-reader",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bid-scope-aec",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bio-atlarium-habitat-database",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bio-untangle-untangle",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "biz-nibiashara-shelves",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "biz-sri-test-verifier",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "biz-yappy-yappy",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "biz-yappy-yappy-docs",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "blog-tenjin-tenjin",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bo-paralelo-mcp",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-beck-beck",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-bommel-bommel",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-forum-forum",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-goodbotbad-goodbotbadbot",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-mailbox-mailbox",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-myagi-openagent-registry",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bot-persnickety-bridal",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bot-yeehaw-events",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "br-9bot-mcp",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-adoteca-adoteca",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "br-agentspace-agentspace",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-babacerta-babacerta",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-brasilnfe-fiscal",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "br-carpedia-carpedia",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-escoladeradio-public",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-fipex-mcp",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "br-foxnfe-mcp",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-jettracker-jet-tracker",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-lensas-optical-intelligence",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-loqal-loqal",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-minutaia-pesquisa-juridica",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-mupag-mcp-server",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-notaguard-notaguard",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-obraaberta-obraaberta",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-oiair-marketplace",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-redentia-redentia",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-signdocs-mcp-server",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "br-sistemasinovadores-zp-nexus",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-upcampo-upi",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "br-wikijuridica-acervo-juridico",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brussels-toots-tickets",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "build-arca-mcp-arca-mcp-server",
    "date": "2026-10-23",
@@ -23798,6 +23528,330 @@
    "date": "2026-12-12",
    "source_http": 200,
    "repo_http": 200
+  },
+  {
+   "slug": "pandavideo-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pangolinfo-amazon-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pantryaide-pantry-aide",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pantrypersona-pantry-persona",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "pantts-pantts",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "papayapay-consumer-production-mcp-agent-bill-payment",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "paperporter-paperporter",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "paperswithbacktest-papers-with-backtest",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "parameterfit-parameter",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "paramountls-loan-application",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "parcelgps-catastro-gps",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "parcellaunch-parcellaunch",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pariflow-agent",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "parkinzi-parkinzi",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "parseium-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "partglyph-mcp-gateway",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "partnro-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "partstable-partstable",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "passportcraft-dpp-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pasteapply-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pastefield-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pastesheet-google-sheets",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "patientvo-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "patrickjv-profile",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "patternsradar-sift",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pavecfi-pave",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "payperfax-fax",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "payram-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "payrollservicesquotes-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "paytm-travel-discovery",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "paywallcompass-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pcblt-pcblt",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pdf-redaction-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pdfia-pdf-tools",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pdfintact-pdfintact",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pdoccalculator-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pedagrade-pedagrade",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "peeptrend-youtube-gaming-trend-finder",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "peerlookup-board",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "peerpush-peerpush",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "penguindriver-aitools",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pennyocr-ocr",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pentest-tools-mcp-server",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pentonym-clearance",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "peoplecanbuild-mcp",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pepevolution-peptide-sources",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "peppolstatus-api",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "peppyneuron-confession",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "peptul-peptul",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "perdiemdesk-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "perdiemo-site",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "perkusai-search",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "perpfinder-perpfinder",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "persimmonhq-persimmon",
+   "date": "2026-12-13",
+   "source_http": 200,
+   "repo_http": 404
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."
