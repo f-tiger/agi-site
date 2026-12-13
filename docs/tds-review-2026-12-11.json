@@ -1,0 +1,84 @@
+{
+  "site": "tds",
+  "hostname": "thedollscout.com",
+  "recorded_on": "2026-12-11",
+  "review_of": {
+    "investment_gate_set": "2026-11-13",
+    "original_review_date": "2026-11-22",
+    "recorded_late_by_days": 19,
+    "observation_window": "2026-11-08 through 2026-11-21 UTC, not reset or extended"
+  },
+  "public_record_policy": "Verdicts and fixed status codes only. Raw Google reports, counts, property identifiers, account readings and credentials stay in private reporting outside this repository.",
+  "evidence_sources": {
+    "ga4": "read_only_private_query_succeeded",
+    "search_console": "unavailable_permission_denied",
+    "cloudflare_edge_snapshot": "available_bot_dominated_not_people",
+    "first_party_aggregates": "available_anonymous_events_not_people",
+    "merchant_statements": "not_read_shared_tags_prevent_tds_attribution"
+  },
+  "gate_results": {
+    "repeatable_acquisition": "not_met_no_channel_with_two_dated_attributable_placements",
+    "useful_external_task": "not_met_no_voluntary_participants_recruited",
+    "affiliate_clicks_recorded_28d": "zero_ga4_all_pages_and_first_party_except_series_pages",
+    "verified_revenue": "none",
+    "daily_users_goal_1000": "not_met_far_below",
+    "monthly_revenue_goal_usd_100": "not_met_unverified_owner_scope_question_open"
+  },
+  "findings": {
+    "traffic_quality": "Most GA4 Direct sessions show automation patterns (flat 24-hour distribution, one dominant desktop configuration with near-zero engagement, data-centre cities). Organic search is the only consistent human acquisition signal.",
+    "ga4_reliability": "GA4 organic pageviews and first-party search-referrer pageviews agree closely, so GA4 is not materially under-counting humans; the larger first-party direct total is automation already filtered by GA4.",
+    "organic_history": "The domain never established organic search traffic under any positioning since GA4 began on 2026-07-26; a small upward trend appears from October and is not statistically established.",
+    "positive_signal_cluster": "/brands/smiski and the SMISKI series checklists are the only pages with consistent engaged organic arrivals. This is a relative signal on a very small sample, not validated demand.",
+    "intent_mismatch": "/rarity receives organic arrivals with near-zero engagement.",
+    "november_expansion": "German default home, 100-product household catalogue, nine category guides, UK/NL guides and regional tools produced negligible organic arrivals and no recorded merchant clicks.",
+    "mcp": "Anonymous successful tool calls exist; caller identity is unknown. They are neither counted as people nor treated as zero value.",
+    "revenue_ceiling": "Under optimistic affiliate assumptions the USD100/month goal needs roughly 700-2,200 human sessions per day, several hundred times the current level."
+  },
+  "measurement_gaps": [
+    "search_console_permission_denied",
+    "ga4_missing_days_week_of_2026-09-28_and_partial_weeks",
+    "ci_traffic_goal_job_missing_ga4_repository_secrets",
+    "series_pages_affiliate_clicks_not_admitted_first_party_ga4_covers_them",
+    "ga4_affiliate_backend_receipt_not_tested_with_genuine_click"
+  ],
+  "undocumented_change_recorded": {
+    "commit": "b6e06db1",
+    "date": "2026-12-07",
+    "summary": "Restored US English collectibles root, verified US Amazon ASINs, off-topic quarantine and MCP slimming. Not previously reflected in the site handbook, daily plan or marketing context; now recorded."
+  },
+  "decision": {
+    "id": "A_maintenance_with_gsc_gated_B",
+    "approved_by": "owner approval of the 2026-12-11 deep-dive plan and adversarial review",
+    "outcome_applied": "either_gate_unsupported_or_unknown",
+    "effect": "End the current growth experiment and archive expansion backlog. Keep the working public site, existing daily series automation and necessary service, security, factual and measurement maintenance.",
+    "gsc_gated_option_B": {
+      "trigger": "Only if read-only Search Console access is granted and shows SMISKI queries with meaningful impressions but low click-through.",
+      "scope_cap": "One pull request touching only /brands/smiski, SMISKI series pages and /rarity titles and first screens; no new pages, locales, markets, categories, tools or MCP capabilities.",
+      "evaluation": "Search Console impressions and CTR plus GA4 engaged organic sessions; holiday seasonality must be noted.",
+      "status": "not_triggered_search_console_unavailable"
+    },
+    "alternative_hypothesis_to_test_with_gsc": "Legacy adult-site history may cause site-level SafeSearch or adult classification suppressing impressions; untested.",
+    "not_authorized": [
+      "new spending, accounts, schedules or credentials",
+      "new outbound posts or messages",
+      "deleting, dehosting or redirecting the site",
+      "new categories, markets, locales, tools or template expansion"
+    ]
+  },
+  "owner_open_questions": [
+    "Grant Search Console read-only access for the existing GA4 read-only service account and enable the Search Console API in its project.",
+    "Confirm whether the USD100/month revenue goal still applies to TDS or TDS only validates organic traffic."
+  ],
+  "next_passive_review": {
+    "cadence": "every 28 days within existing reporting; first 2027-01-08",
+    "metric": "GA4 engaged organic, referral and AI-assistant sessions excluding Direct, by landing page; plus Search Console once available",
+    "missing_data": "unknown, not zero"
+  },
+  "measurement_audit": {
+    "checked_on": "2026-12-11",
+    "method": "static code trace plus local payload simulation; no production events sent",
+    "ga4": "The shared fleet capture listener maps every tagged amazon.com/amazon.de link on any public TDS page to affiliate and outbound business events; the same delivery path demonstrably carries other custom TDS events, so zero affiliate events in GA4 is credible but not a tested genuine-click receipt.",
+    "first_party": "Home, shop, category and brand pages admit affiliate clicks (/api/pulse counts all paths). Series pages are outside the first-party shopping path set; shopping-growth reports only its historical scope.",
+    "decision": "No code change in maintenance mode: GA4 is the authoritative cross-page click source; widening first-party scope would only duplicate GA4 coverage."
+  }
+}
