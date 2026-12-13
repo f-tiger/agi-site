@@ -27,6 +27,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 from typing import Any
 
@@ -39,6 +40,7 @@ PLAYBOOK_OUT_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
 EU_EN301549_EFFECTIVE_DATE = dt.date(2026, 12, 16)
 EU_BATTERY_DPP_EFFECTIVE_DATE = dt.date(2027, 2, 18)
 LATEST_D1_CACHE_MITIGATION_UTC = "2026-12-09T23:07:35Z"
+LATEST_D1_INDEX_MITIGATION_UTC = "2026-12-12T13:40:34Z"
 
 EXPECTED_STAGE_ORDER = (
     "S1_bleeding_neck_demand",
@@ -132,6 +134,8 @@ def build_six_stage_flywheel(
     veto_exceptions: list[str],
     asin_sync_report: dict[str, Any] | None = None,
     bets_doc: dict[str, Any] | None = None,
+    product_catalog: dict[str, Any] | None = None,
+    repo_context: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # S1: Bleeding-Neck Demand & Hungry Buyer Capture
@@ -198,6 +202,26 @@ def build_six_stage_flywheel(
                 model_row["last_sync_gate_outcome"] = sync_rec.get("outcome")
             uncaptured_winter_models.append(model_row)
 
+    pc_verified_count = 0
+    pc_uncaptured_models: list[dict[str, Any]] = []
+    for item in ((product_catalog or {}).get("products") or []):
+        if not isinstance(item, dict):
+            continue
+        label = f"{item.get('name', '')} {item.get('query', '')}".strip()
+        if is_storage_vetoed(label, veto_banned, veto_exceptions):
+            continue
+        if item.get("asin"):
+            pc_verified_count += 1
+        else:
+            pc_uncaptured_models.append(
+                {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "category": item.get("category"),
+                    "query": item.get("query"),
+                }
+            )
+
     de_probe_signals: list[dict[str, Any]] = []
     for seed, obj in (probes_de.get("seeds") or {}).items():
         if not isinstance(obj, dict):
@@ -218,6 +242,8 @@ def build_six_stage_flywheel(
     niche_hits = (startup_radar.get("niche_hits") or {}).get("agiscorecard") or []
 
     days_to_battery_dpp = (EU_BATTERY_DPP_EFFECTIVE_DATE - today_utc).days
+    v2_sent_s1 = int(outreach.get("campaignSent") or 0)
+    email_s30_conv_s1 = int(outreach.get("emailS30Conversions") or 0)
 
     s1 = {
         "eu_regulatory_catalyst": {
@@ -226,7 +252,7 @@ def build_six_stage_flywheel(
             "today_utc": today_utc.isoformat(),
             "days_remaining": days_to_en301549,
             "urgency_index": bfsg_urgency,
-            "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), not yet cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
+            "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
             "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
             "verified_external_references": [
                 "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en",
@@ -242,11 +268,14 @@ def build_six_stage_flywheel(
             "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
             "effective_date": EU_BATTERY_DPP_EFFECTIVE_DATE.isoformat(),
             "days_remaining": days_to_battery_dpp,
-            "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded)",
+            "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
             "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
             "verified_external_references": [
                 "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
                 "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813",
+                "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf",
+                "https://www.sustainista.net/en/produkte/batteriepass",
+                "https://www.goodstag.com/news/european-product-act-battery-passport-all-battery-categories",
                 "https://www.ledgerconsortium.com/news/battery-passport-2027/",
                 "https://base-batterypassport.com/blog/regulations-4/battery-passport-regulations-standards-specifications-162",
                 "https://greencalculus.com/standards/eu-digital-product-passport/",
@@ -260,8 +289,10 @@ def build_six_stage_flywheel(
             "outreach_mode": outreach.get("mode") or "unknown",
             "sent_today_utc": int(outreach.get("sentTodayUtc") or 0),
             "already_sent_total_all_campaigns": int(outreach.get("alreadySentTotal") or 0),
-            "v2_campaign_sent": int(outreach.get("campaignSent") or 0),
+            "v2_campaign_sent": v2_sent_s1,
+            "email_s30_conversions": email_s30_conv_s1,
             "circuit_breaker_limit": 30,
+            "circuit_breaker_tripped": bool(v2_sent_s1 >= 30 and email_s30_conv_s1 == 0),
             "cmo_snapshot_generated_at": cmo.get("generatedAt"),
             "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown",
         },
@@ -270,9 +301,13 @@ def build_six_stage_flywheel(
             "verified_dp_models": verified_winter_count,
             "uncaptured_null_asin_count": len(uncaptured_winter_models),
             "uncaptured_high_intent_models": uncaptured_winter_models,
+            "product_catalog_total_models": pc_verified_count + len(pc_uncaptured_models),
+            "product_catalog_verified_dp_models": pc_verified_count,
+            "product_catalog_null_asin_count": len(pc_uncaptured_models),
+            "product_catalog_uncaptured_models": pc_uncaptured_models,
             "de_electricity_rate_context": (
-                "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg vs 29.4 ct/kWh new-customer ref; "
-                "Grundversorgung runs ~40.37-42 ct/kWh vs ~25-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€386/yr savings at 3,500 kWh under EnWG § 20a 24h switching), "
+                "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg (38.9 ct/kWh Oct 1 rebound per PVPro Dec 4) vs 29.4 ct/kWh new-customer ref; "
+                "Grundversorgung runs ~40.37-43 ct/kWh vs ~23-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€360-€540/yr savings at 3,000-3,500 kWh under EnWG § 20a 24h switching), "
                 "while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk."
             ),
             "de_rising_probes": de_probe_signals[:5],
@@ -376,6 +411,10 @@ def build_six_stage_flywheel(
             }
         )
 
+    v2_sent_count = int(outreach.get("campaignSent") or 0)
+    email_s30_conv_count = int(outreach.get("emailS30Conversions") or 0)
+    v2_breaker_tripped = bool(v2_sent_count >= 30 and email_s30_conv_count == 0)
+
     pre_build_cash_gate = {
         "getecoback_de_winter_and_tariff": {
             "cash_signal_verified": de_net_eur > 0,
@@ -390,8 +429,9 @@ def build_six_stage_flywheel(
         },
         "baipiaoji_fasttrack_and_badge": {
             "cash_signal_verified": False,
-            "evidence": f"verifiedPaidOrders={bpj_card_paid + bpj_web3_paid}, v2Sent={int(outreach.get('campaignSent') or 0)}/30, sTierUnsentReady={s_tier_unsent_ready}",
-            "allow_s_tier_outreach_cohort": True,
+            "evidence": f"verifiedPaidOrders={bpj_card_paid + bpj_web3_paid}, v2Sent={v2_sent_count}/30 (email_s30_conversions={email_s30_conv_count}), sTierUnsentReady={s_tier_unsent_ready}",
+            "allow_s_tier_outreach_cohort": not v2_breaker_tripped,
+            "circuit_breaker_tripped": v2_breaker_tripped,
             "allow_speculative_ui_rebuild": False,
         },
         "unvalidated_new_domains_or_features": {
@@ -406,12 +446,28 @@ def build_six_stage_flywheel(
     d1_yday_pct_p = float(((d1_budget.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
     d1_today_pace_p = float(((d1_budget.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
     d1_tds_yday_p = int((((d1_budget.get("yesterday") or {}).get("by_db")) or {}).get("dollscout-events", {}).get("rows_read") or 0)
-    v2_sent_count = int(outreach.get("campaignSent") or 0)
+    d1_tds_today_p = int((((d1_budget.get("today") or {}).get("by_db")) or {}).get("dollscout-events", {}).get("rows_read") or 0)
     sr_mcp_preview = d1_cmo.get("siteReadyMcp7d") or {}
     mcp_ext_preview = int(sr_mcp_preview.get("externalUnverifiedCalls") or 0)
     mcp_hs_preview = int(sr_mcp_preview.get("handshakeAndListCalls") or 0)
     mcp_foam_pct_preview = round((mcp_hs_preview / mcp_ext_preview) * 100.0, 2) if mcp_ext_preview > 0 else 0.0
     directive_mode_str = str(ic_directive.get("directive_mode") or "CODE_FREEZE_DISTRIBUTION_ONLY")
+
+    if d1_is_pre_fix:
+        d1_kill_id = "KILL_PRE_FIX_D1_PANIC_REFACTOR"
+        d1_kill_reason = f"Committed fleet-d1-budget.json ({d1_gen_str or 'unknown'}) predates ea59ee5 ({LATEST_D1_CACHE_MITIGATION_UTC}); refuse redundant cache churn until post-rollover reading."
+    elif d1_yday_pct_p <= 50.0 and d1_tds_yday_p <= 220_000:
+        d1_kill_id = "KILL_REDUNDANT_TDS_D1_CHURN"
+        d1_kill_reason = (
+            f"Post-ea59ee5 snapshot ({d1_gen_str}) verified full-day yesterday={d1_yday_pct_p}% (<=50% target) & dollscout-events={d1_tds_yday_p:,} rows/day (<=220k target); "
+            f"even with today_pace={d1_today_pace_p}% at snapshot, do NOT re-churn thedollscout cache — isolate baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+        )
+    else:
+        d1_kill_id = "KILL_REDUNDANT_TDS_D1_CHURN"
+        d1_kill_reason = (
+            f"Snapshot ({d1_gen_str}) recorded pre-stabilization yesterday={d1_yday_pct_p}% (dollscout-events={d1_tds_yday_p:,}), while post-c9396c0 today_pace dropped to {d1_today_pace_p}% "
+            f"(dollscout-events={d1_tds_today_p:,}); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+        )
 
     s2_killed_pseudo_demands = [
         {
@@ -420,7 +476,15 @@ def build_six_stage_flywheel(
         },
         {
             "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
-            "reason": f"Estimated real SiteReady externalScansOk={estimated_real_scans_7d} (raw={ext_scans_ok} minus {suspected_ci_e2e_polluted_scans} historical CI test:e2e runs, < 50 sample lock), v2 outreach sent={v2_sent_count}/30, and active {directive_mode_str} forbids frontend edits.",
+            "reason": (
+                f"Estimated real SiteReady externalScansOk={estimated_real_scans_7d} (raw={ext_scans_ok} minus {suspected_ci_e2e_polluted_scans} historical CI test:e2e runs, < 50 sample lock), "
+                + (
+                    f"v2 outreach TRIPPED 30/30 0-conversion circuit breaker (sent={v2_sent_count}/30), "
+                    if v2_breaker_tripped
+                    else f"v2 outreach sent={v2_sent_count}/30, "
+                )
+                + f"and active {directive_mode_str} forbids frontend edits (flagging siteready-ai & agi-site freeze violations to 22:00 IC)."
+            ),
         },
         {
             "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
@@ -432,18 +496,21 @@ def build_six_stage_flywheel(
         },
         {
             "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
-            "reason": f"siteready-ai shipped Round-2..10 EU Battery DPP / COO / SEO-GEO commits and agi-site shipped unapproved UI/component commits while verifiedNetUsd=${verified_net_usd:.2f} and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0.",
+            "reason": f"siteready-ai shipped Round-2..10 + Dec 13 UI/telemetry/bpj-creem-verify commits and agi-site shipped c3d1bea/a4ed612 UI/workbench commits during active freeze while verifiedNetUsd=${verified_net_usd:.2f} and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0.",
         },
+        *(
+            [
+                {
+                    "id": "KILL_V2_S30_BLIND_SEND_PAST_BREAKER",
+                    "reason": f"pilot_990_v2_fasttrack reached {v2_sent_count}/30 sent with emailS30Conversions={email_s30_conv_count} (0 clicks, 0 badges, $0 paid); halt automated V2 outreach to protect remaining {s_tier_unsent_ready} S-Tier founders.",
+                }
+            ]
+            if v2_breaker_tripped
+            else []
+        ),
         {
-            "id": "KILL_PRE_FIX_D1_PANIC_REFACTOR" if d1_is_pre_fix else "KILL_REDUNDANT_TDS_D1_CHURN",
-            "reason": (
-                f"Committed fleet-d1-budget.json ({d1_gen_str or 'unknown'}) predates ea59ee5 ({LATEST_D1_CACHE_MITIGATION_UTC}); refuse redundant cache churn until post-rollover reading."
-                if d1_is_pre_fix
-                else (
-                    f"Post-ea59ee5 snapshot ({d1_gen_str}) verified full-day yesterday={d1_yday_pct_p}% (<=50% target) & dollscout-events={d1_tds_yday_p:,} rows/day (<=220k target); "
-                    f"even with today_pace={d1_today_pace_p}% at snapshot, do NOT re-churn thedollscout cache — isolate baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
-                )
-            ),
+            "id": d1_kill_id,
+            "reason": d1_kill_reason,
         },
     ]
 
@@ -524,6 +591,13 @@ def build_six_stage_flywheel(
 
     eco_dp = _extract_dp_metric(live_verify, "eco", "eco_dp_coverage")
     tds_dp = _extract_dp_metric(live_verify, "tds", "tds_us_dp_coverage")
+    post_a4ed612_recheck = (repo_context or {}).get("post_a4ed612_live_recheck")
+    eco_dp_pct_val = (
+        (post_a4ed612_recheck or {}).get("dp_coverage_pct")
+        or eco_dp.get("dp_coverage_pct")
+        or 0.0
+    )
+    tds_dp_pct_val = tds_dp.get("dp_coverage_pct") or 82.8
 
     s3 = {
         "action_friction_diagnosis": {
@@ -558,8 +632,9 @@ def build_six_stage_flywheel(
         "affiliate_direct_dp_watercourses": {
             "getecoback_de": {
                 **eco_dp,
+                **({"post_a4ed612_live_recheck": post_a4ed612_recheck} if post_a4ed612_recheck else {}),
                 "target_min_pct": 68.0,
-                "healthy": (eco_dp.get("dp_coverage_pct") or 0.0) >= 68.0,
+                "healthy": float(eco_dp_pct_val) >= 68.0,
                 "indexnow_priority_urls": [
                     "https://getecoback.com/",
                     "https://getecoback.com/produkte.html",
@@ -616,6 +691,8 @@ def build_six_stage_flywheel(
     agi_reads_yday = int((d1_by_db.get("agiscorecard-events") or {}).get("rows_read") or 0)
     bpj_reads_today = int((d1_today_by_db.get("baipiaoji-hits") or {}).get("rows_read") or 0)
     eco_reads_today = int((d1_today_by_db.get("ecoback-events") or {}).get("rows_read") or 0)
+    tds_reads_today = int((d1_today_by_db.get("dollscout-events") or {}).get("rows_read") or 0)
+    agi_reads_today = int((d1_today_by_db.get("agiscorecard-events") or {}).get("rows_read") or 0)
     bpj_share_pct = round((bpj_reads_yday / d1_yesterday_rows) * 100.0, 1) if d1_yesterday_rows > 0 else 0.0
 
     due_soon_bets: list[dict[str, Any]] = []
@@ -663,27 +740,47 @@ def build_six_stage_flywheel(
         else "BOUNDED_SINGLE_MUTATION"
     )
 
+    if len(uncaptured_winter_models) > 0:
+        asin_sync_summary = (
+            f"Refresh {len(uncaptured_winter_models)} null-ASIN high-demand German winter models via 5-gate sync_asins.py "
+            "(never fabricate on 503; obey storage_veto.txt)."
+        )
+    elif len(pc_uncaptured_models) > 0:
+        asin_sync_summary = (
+            f"winter-products-de.json reached {verified_winter_count}/{verified_winter_count + len(uncaptured_winter_models)} (offline_kept; awaiting residential verify_asins_de.py confirmation); "
+            f"run 5-gate sync_asins.py --browser --refresh --apply for {len(pc_uncaptured_models)} remaining null-ASIN product-catalog.json SKUs (never fabricate on 503; obey storage_veto.txt)."
+        )
+    else:
+        asin_sync_summary = "Run 5-gate sync_asins.py --browser --refresh --apply health check (obey storage_veto.txt)."
+
+    outreach_action_summary = (
+        f"HALT pilot_990_v2_fasttrack outbound ({v2_sent_count}/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion); "
+        "do not send past breaker — diagnose offer/click gap without UI edits."
+        if v2_breaker_tripped
+        else f"Monitor <=15/day S-Tier v2 founder outreach (sent={v2_sent_count}/30; enforce 30-email 0-conversion circuit breaker) with prefilled ?url= audit deep-links."
+    )
+
     candidate_initiatives = [
         {
             "id": "INIT_DE_WINTER_8_ASIN_SYNC",
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": "Refresh 8 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt).",
+            "summary": asin_sync_summary,
         },
         {
             "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": "Submit upgraded DE (69.7% /dp/), canonical extensionless US (82.8% /dp/), and SiteReady (/benchmarks, /eu-battery) URLs to IndexNow on real data/lastmod deltas.",
+            "summary": f"Submit upgraded DE ({eco_dp_pct_val}% /dp/), canonical extensionless US ({tds_dp_pct_val}% /dp/), and SiteReady (/benchmarks, /eu-battery) URLs to IndexNow on real data/lastmod deltas.",
         },
         {
             "id": "INIT_STIER_V2_PREFILLED_URL_COHORT",
             "requires_ui_code": False,
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
-            "summary": f"Monitor <=15/day S-Tier v2 founder outreach (sent={v2_sent_count}/30; enforce 30-email 0-conversion circuit breaker) with prefilled ?url= audit deep-links.",
+            "summary": outreach_action_summary,
         },
         {
             "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
@@ -691,9 +788,10 @@ def build_six_stage_flywheel(
             "s2_cash_cleared": True,
             "s3_wedge_cleared": True,
             "summary": (
-                f"Verify fresh D1 rollover after today_pace={d1_today_pace_pct}% ({d1_verdict_str} at {d1_today_hours}h; "
-                f"baipiaoji-hits={bpj_reads_yday:,} yday/{bpj_reads_today:,} today & shared DB_EU ecoback-events={eco_reads_today:,} today; do NOT churn tds cache), "
+                f"Verify mid-day D1 rollover (yesterday={d1_yesterday_pct}% pre-c9396c0 -> today_pace={d1_today_pace_p if False else d1_today_pace_pct}% at {d1_today_hours}h; "
+                f"baipiaoji-hits={bpj_reads_yday:,} yday/{bpj_reads_today:,} today, ecoback-events={eco_reads_today:,} today, dollscout-events={tds_reads_today:,} today; do NOT churn tds cache), "
                 f"fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), "
+                f"refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, "
                 f"and settle/precheck due bets without expanding frozen subsites: {due_bets_summary}."
             ),
         },
@@ -758,7 +856,7 @@ def build_six_stage_flywheel(
             "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval",
         }
 
-    s4 = {
+    s4: dict[str, Any] = {
         "active_ic_directive_id": ic_directive.get("directive_id"),
         "active_ic_directive_mode": directive_mode,
         "allowed_manufacturing_scope": allowed_scope,
@@ -768,6 +866,8 @@ def build_six_stage_flywheel(
         "due_soon_bets_within_3d": due_soon_bets,
         "closing_surgery_exemption_request": closing_surgery_exemption,
     }
+    if (repo_context or {}).get("ic_revert_status"):
+        s4["ic_revert_status"] = repo_context["ic_revert_status"]
 
     # ------------------------------------------------------------------
     # S5: Land-and-Expand & Proprietary Benchmark Data Moat
@@ -838,34 +938,44 @@ def build_six_stage_flywheel(
         src = ts_by_site.get(site) or {}
         return int(src.get("search") or 0) + int(src.get("ai") or 0) + int(src.get("social") or 0) + int(src.get("other") or 0)
 
+    tds_rationale = (
+        f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); zero feature engineering allowed—canonical IndexNow + D1 cache watch only."
+        if tds_reads_yday <= 220_000
+        else f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; yesterday dollscout-events={tds_reads_yday:,} (pre-index rollover) dropped to {tds_reads_today:,} in {d1_today_hours}h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
+    )
+
     allocations = [
         {
             "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
             "tier": "DOUBLE_DOWN",
             "external_visits_28d": _ext_organic("getecoback"),
             "d1_rows_read_yesterday": eco_reads_yday,
-            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today).",
+            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), {eco_dp_pct_val}% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today vs {eco_reads_yday:,} yday).",
         },
         {
             "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
             "tier": "HOLD_FOR_SAMPLE",
             "external_visits_28d": _ext_organic("baipiaoji"),
             "d1_rows_read_yesterday": bpj_reads_yday,
-            "rationale": f"UI locked under {directive_mode}; true non-CI scans ~{estimated_real_scans_7d} (<50), v2 outreach {v2_sent_count}/30; baipiaoji-hits accounts for {bpj_share_pct}% ({bpj_reads_yday:,}) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0.",
+            "rationale": (
+                f"UI locked under {directive_mode}; true non-CI scans ~{estimated_real_scans_7d} (<50), "
+                + ("v2 outreach 30/30 BREAKER TRIPPED (0 conv)" if v2_breaker_tripped else f"v2 outreach {v2_sent_count}/30")
+                + f"; baipiaoji-hits accounts for {bpj_share_pct}% ({bpj_reads_yday:,}) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
+            ),
         },
         {
             "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
             "tier": "MAINTENANCE_ONLY",
             "external_visits_28d": _ext_organic("thedollscout"),
             "d1_rows_read_yesterday": tds_reads_yday,
-            "rationale": f"82.8% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); zero feature engineering allowed—canonical IndexNow + D1 cache watch only.",
+            "rationale": tds_rationale,
         },
         {
             "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
             "tier": "MAINTENANCE_ONLY",
             "external_visits_28d": _ext_organic("agiscorecard"),
             "d1_rows_read_yesterday": agi_reads_yday,
-            "rationale": f"Owner-alerts 1800s aggregateCache deployed ({agi_reads_yday:,}/d); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com.",
+            "rationale": f"Owner-alerts 1800s aggregateCache deployed ({agi_reads_yday:,}/d yday, {agi_reads_today:,} today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com.",
         },
     ]
 
@@ -875,11 +985,17 @@ def build_six_stage_flywheel(
             "(ea59ee5 deployed thedollscout 1800s cache); verify post-rollover reading generated after "
             f"{LATEST_D1_CACHE_MITIGATION_UTC} first."
         )
-    elif d1_today_pace_pct > 55.0 or d1_verdict_str == "error":
+    elif d1_today_pace_pct > 55.0:
         anti_thrash_rule = (
             f"Post-ea59ee5 full-day yesterday ({d1_yesterday_pct}% = {d1_yesterday_rows:,} rows <= 50% target; dollscout-events={tds_reads_yday:,} <= 220k) proved tds cache works, "
             f"BUT today ({d1_gen}, {d1_today_hours}h elapsed) pace spiked to {d1_today_pace_pct}% ({d1_verdict_str}): baipiaoji-hits={bpj_reads_today:,} & shared DB_EU ecoback-events={eco_reads_today:,}. "
             "Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%."
+        )
+    elif d1_verdict_str == "error" or d1_yesterday_pct > 50.0:
+        anti_thrash_rule = (
+            f"Yesterday ({d1_yesterday_pct}% = {d1_yesterday_rows:,} rows; dollscout-events={tds_reads_yday:,}) carried pre-c9396c0 index reads triggering verdict='{d1_verdict_str}', "
+            f"while post-c9396c0 today ({d1_gen}, {d1_today_hours}h elapsed) pace dropped to {d1_today_pace_pct}% (<=50% safe line; baipiaoji-hits={bpj_reads_today:,}, ecoback-events={eco_reads_today:,}, dollscout-events={tds_reads_today:,}). "
+            "Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55%."
         )
     else:
         anti_thrash_rule = (
@@ -891,6 +1007,7 @@ def build_six_stage_flywheel(
         "d1_quota_freshness_audit": {
             "snapshot_generated_at": d1_gen,
             "latest_cache_mitigation_deployed_at": LATEST_D1_CACHE_MITIGATION_UTC,
+            "latest_index_mitigation_deployed_at": LATEST_D1_INDEX_MITIGATION_UTC,
             "snapshot_predates_latest_cache_fix": d1_predates_cache_fix,
             "d1_verdict": d1_verdict_str,
             "d1_hours_elapsed_today": d1_today_hours,
@@ -902,10 +1019,17 @@ def build_six_stage_flywheel(
             "ecoback_events_rows_read_yesterday": eco_reads_yday,
             "ecoback_events_rows_read_today_partial": eco_reads_today,
             "dollscout_events_rows_read_yesterday": tds_reads_yday,
+            "dollscout_events_rows_read_today_partial": tds_reads_today,
+            "agiscorecard_events_rows_read_yesterday": agi_reads_yday,
+            "agiscorecard_events_rows_read_today_partial": agi_reads_today,
             "anti_thrash_rule": anti_thrash_rule,
         },
         "portfolio_capital_allocation": allocations,
-        "feedback_into_next_s1": f"Concentrate 80% of distribution energy on DE winter high-intent models + EnWG § 20a CPA + DACH BFSG § 14 / {v2_sent_count}-30 outreach cohort; starve zero-cash UI & Round-6..10 autonomous-COO tinkering.",
+        "feedback_into_next_s1": (
+            f"Concentrate 80% of distribution energy on DE winter high-intent models ({eco_dp_pct_val}% /dp/) + EnWG § 20a CPA + DACH BFSG § 14 "
+            + ("(V2 30/30 outreach paused at circuit breaker); " if v2_breaker_tripped else f"({v2_sent_count}/30 outreach); ")
+            + "starve zero-cash UI & Round-6..10 autonomous-COO tinkering."
+        ),
     }
 
     return {
@@ -932,8 +1056,21 @@ def build_v23_playbook(
     s6 = flywheel["S6_unit_economics_allocation"]
 
     bm = s5["bloomberg_empirical_benchmark_hook"]
-    null_models = s1["de_winter_bleeding_neck_models"]["uncaptured_high_intent_models"]
-    v2_sent = int(s1["baipiaoji_founder_pool"]["v2_campaign_sent"] or 0)
+    de_models = s1["de_winter_bleeding_neck_models"]
+    null_models = de_models["uncaptured_high_intent_models"]
+    pc_null_models = de_models.get("product_catalog_uncaptured_models") or []
+    winter_verified = int(de_models.get("verified_dp_models") or 0)
+    winter_total = int(de_models.get("total_winter_catalog_models") or 0)
+    pc_verified = int(de_models.get("product_catalog_verified_dp_models") or 0)
+    pc_null_count = int(de_models.get("product_catalog_null_asin_count") or 0)
+    bpj_pool = s1["baipiaoji_founder_pool"]
+    v2_sent = int(bpj_pool["v2_campaign_sent"] or 0)
+    v2_tripped = bool(bpj_pool.get("circuit_breaker_tripped"))
+    ic_revert_info = s4.get("ic_revert_status") or {}
+    ic_revert_done = bool(ic_revert_info.get("completed"))
+    d1_audit = s6["d1_quota_freshness_audit"]
+    d1_pace_now = float(d1_audit.get("today_pace_pct_at_snapshot") or 0.0)
+    d1_yday_now = float(d1_audit.get("yesterday_pct_of_free_limit") or 0.0)
     due_list = s4["due_soon_bets_within_3d"]
     due_text = (
         ", ".join(f"{b['id']} due {b['due']}" for b in due_list)
@@ -942,6 +1079,58 @@ def build_v23_playbook(
     )
     rail_snap = s2["cash_register_forensics"]["rail_health_snapshot"]
     mcp_drift = rail_snap["rails"].get("siteReadyRemoteMcp") is False
+
+    if ic_revert_done and d1_pace_now <= 55.0:
+        step0_cro_text = (
+            f"1) Confirm 22:00 IC clears REVERT_REQUIRED (Step 0 d1_budget.py revert done in {ic_revert_info.get('commit', '08a3245')}; enforce UI freeze across agi-site & siteready-ai) & verify fresh mid-day D1 snapshot confirms steady pace <=50% "
+            f"(snapshot shows post-c9396c0 today_pace={d1_pace_now}% vs yesterday={d1_yday_now}% pre-index); "
+        )
+    else:
+        step0_cro_text = (
+            f"1) Step 0 D1 Audit (zero UI / no tds re-churn): fetch fresh fleet-d1-budget snapshot to confirm whether today_pace="
+            f"{d1_pace_now}% is 01:00Z heartbeat extrapolation vs sustained DB_EU/baipiaoji-hits polling; "
+        )
+
+    step1_cro_text = (
+        "2) Zero-UI Monitor Fix: "
+        + (
+            "update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); "
+            if mcp_drift
+            else "confirm all 7 cmo-monitor rails stay green; "
+        )
+    )
+
+    if len(null_models) > 0:
+        step2_cro_text = (
+            "3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the "
+            f"{len(null_models)} null-ASIN DE winter models (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+        )
+    elif len(pc_null_models) > 0:
+        step2_cro_text = (
+            f"3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the {len(pc_null_models)} remaining null-ASIN product-catalog.json SKUs "
+            f"(+ run residential verify_asins_de.py check on winter-products-de.json {winter_verified}/{winter_total} offline_kept; keep honest /s?k= fallback on 503; obey storage_veto.txt), "
+            "refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+        )
+    else:
+        step2_cro_text = (
+            "3) Run 5-gate sync_asins.py (--browser --refresh --apply) health check (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
+        )
+
+    if v2_tripped:
+        step3_cro_text = (
+            f"4) Settle/precheck due bets without expanding frozen subsites ({due_text}) and HALT pilot_990_v2_fasttrack "
+            f"({v2_sent}/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; zero blind resends past breaker)."
+        )
+        step3_ammo_text = (
+            f"HALT pilot_990_v2_fasttrack outbound ({v2_sent}/30 sent, 0 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; protect remaining S-Tier founders); "
+        )
+    else:
+        step3_cro_text = (
+            f"4) Settle/precheck due bets without expanding frozen subsites ({due_text}) and enforce the 30-email 0-conversion circuit breaker on pilot_990_v2_fasttrack ({v2_sent}/30 sent)."
+        )
+        step3_ammo_text = (
+            f"Monitor pilot_990_v2_fasttrack ({v2_sent}/30 sent, <=15/day, 30-email 0-conversion circuit breaker); "
+        )
 
     return {
         "schema_version": 23,
@@ -959,9 +1148,11 @@ def build_v23_playbook(
             "eu_battery_dpp_2023_1542": s1["eu_battery_dpp_catalyst"],
             "baipiaoji_founder_pool": s1["baipiaoji_founder_pool"],
             "de_winter_and_electricity": {
-                "verified_dp_models": s1["de_winter_bleeding_neck_models"]["verified_dp_models"],
-                "uncaptured_null_asin_count": s1["de_winter_bleeding_neck_models"]["uncaptured_null_asin_count"],
-                "de_electricity_rate_context": s1["de_winter_bleeding_neck_models"]["de_electricity_rate_context"],
+                "verified_dp_models": winter_verified,
+                "uncaptured_null_asin_count": de_models["uncaptured_null_asin_count"],
+                "product_catalog_verified_dp_models": pc_verified,
+                "product_catalog_null_asin_count": pc_null_count,
+                "de_electricity_rate_context": de_models["de_electricity_rate_context"],
             },
         },
         "external_trend_sources": {
@@ -988,19 +1179,7 @@ def build_v23_playbook(
         "tomorrow_0700_cro_single_highest_odds_shot": {
             "priority": "P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS",
             "precondition": s6["d1_quota_freshness_audit"]["anti_thrash_rule"],
-            "action": (
-                "1) Step 0 D1 Audit (zero UI / no tds re-churn): fetch fresh fleet-d1-budget snapshot to confirm whether today_pace="
-                f"{s6['d1_quota_freshness_audit']['today_pace_pct_at_snapshot']}% is 01:00Z heartbeat extrapolation vs sustained DB_EU/baipiaoji-hits polling; "
-                "2) Zero-UI Monitor Fix: "
-                + (
-                    "update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); "
-                    if mcp_drift
-                    else "confirm all 7 cmo-monitor rails stay green; "
-                )
-                + "3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the "
-                f"{len(null_models)} null-ASIN DE winter models (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; "
-                f"4) Settle/precheck due bets without expanding frozen subsites ({due_text}) and enforce the 30-email 0-conversion circuit breaker on pilot_990_v2_fasttrack ({v2_sent}/30 sent)."
-            ),
+            "action": step0_cro_text + step1_cro_text + step2_cro_text + step3_cro_text,
             "due_soon_bets_within_3d": s4["due_soon_bets_within_3d"],
             "ui_edits_allowed": False,
         },
@@ -1009,6 +1188,18 @@ def build_v23_playbook(
             "step_1_de_winter_asin_refresh": {
                 "command": "python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply",
                 "target_uncaptured_models": [m["name"] for m in null_models],
+                "winter_products_de_status": (
+                    f"{winter_verified}/{winter_total} verified (0 null ASINs in winter-products-de.json; "
+                    f"{'verify_asins_de.py recorded offline_kept pending residential check' if winter_total > 0 else 'empty fixture'})"
+                    if len(null_models) == 0
+                    else f"{winter_verified}/{winter_total} verified ({len(null_models)} null ASINs remaining)"
+                ),
+                "product_catalog_verified_count": pc_verified,
+                "product_catalog_null_count": pc_null_count,
+                "product_catalog_null_models": [
+                    {"id": m.get("id"), "name": m.get("name"), "category": m.get("category")}
+                    for m in pc_null_models
+                ],
                 "model_gate_statuses": [
                     {
                         "id": m["id"],
@@ -1034,7 +1225,7 @@ def build_v23_playbook(
             },
             "step_2_indexnow_high_dp_push": s3["affiliate_direct_dp_watercourses"],
             "step_3_stier_v2_cohort_and_monitor_hygiene": (
-                f"Monitor pilot_990_v2_fasttrack ({v2_sent}/30 sent, <=15/day, 30-email 0-conversion circuit breaker); "
+                step3_ammo_text
                 + (
                     "fix tools/cmo-monitor/run_cmo_loop.mjs:541 hardcoded serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0; "
                     if mcp_drift
@@ -1052,6 +1243,15 @@ def build_v23_playbook(
         "ammo_3_high_trust_templates_zero_pii": {
             "s_tier_founder_working_backwards_email": {
                 "placeholders_only_zero_pii": True,
+                **(
+                    {
+                        "circuit_breaker_note": (
+                            f"PAUSED at {v2_sent}/30 sent with 0 conversions — retained as zero-PII reference pending IC review; automated S30 batch sending halted."
+                        )
+                    }
+                    if v2_tripped
+                    else {}
+                ),
                 "subject_template": "[BaiPiaoJi Fast-Track] {{tool_name}} ({{founder_domain}}): 7d/48h review upgrade + {{issue_count}} preflight finding(s)",
                 "body_template": (
                     "Hi {{tool_name}} team,\n\n"
@@ -1303,6 +1503,57 @@ def selftest() -> int:
     assert "25/30" in pb12["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
     assert "run_cmo_loop.mjs:541" in pb12["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
 
+    # 7. Verify 2026-12-13 state: V2 30/30 circuit breaker tripped, pre-index 69.7% -> post-c9396c0 31.8% pace without anti-thrash contradiction,
+    # 0 null ASINs in winter-products-de.json + remaining null SKUs in product-catalog.json, and 08a3245 d1_budget revert clearance context.
+    fly_d13 = build_six_stage_flywheel(
+        today_utc=dt.date(2026, 12, 13),
+        now_iso="2026-12-13T13:05:00Z",
+        cmo={
+            "creem": {"summary": {"verifiedNetUsd": 0, "verifiedPaidOrders": 0, "zeroDollarTestOrPromoOrders": 1}},
+            "d1": {"siteReadyWeb7d": {"externalScansOk": 17, "externalCheckoutStartsOk": 34, "externalCheckoutErrors": 0, "externalUnlocksOk": 17}},
+            "outreach": {"campaign": "pilot_990_v2_fasttrack", "campaignSent": 30, "sentTodayUtc": 10, "emailS30Conversions": 0, "alreadySentTotal": 105, "remainingSTier": 172},
+            "railHealth": {"rails": {"bpjDualRail990": True, "bpjWeb3WatchHealthy": True, "siteReadyPricingMd": True, "siteReadyRemoteMcp": False}, "alerts": ["siteready_remote_mcp_unavailable"]},
+        },
+        owner_money={},
+        energy_cfg={"partnerUrl": ""},
+        winter_products=[{"id": "trotec-ttk-54-e", "name": "Trotec TTK 54 E", "asin": "B08XYZ1234"}],
+        probes_de={},
+        startup_radar={},
+        demand_digest_md="",
+        ic_directive={"directive_id": "ic-2026-12-12-2200-v23", "directive_mode": "REVERT_REQUIRED"},
+        d1_budget={
+            "generated": "2026-12-13T01:57:28Z",
+            "verdict": "error",
+            "yesterday": {"rows_read": 3485917, "pct_of_limit": 69.7, "by_db": {"baipiaoji-hits": {"rows_read": 1389394}, "ecoback-events": {"rows_read": 800044}, "dollscout-events": {"rows_read": 475003}}},
+            "today": {"hours_elapsed": 1.96, "pct_of_limit_at_pace": 31.8, "by_db": {"baipiaoji-hits": {"rows_read": 112977}, "ecoback-events": {"rows_read": 16403}, "dollscout-events": {"rows_read": 4}}},
+        },
+        traffic_sources={},
+        live_verify={},
+        sr_benchmark={},
+        veto_banned=[],
+        veto_exceptions=[],
+        product_catalog={
+            "products": [
+                {"id": "sku-ok", "name": "Ok SKU", "category": "dehumidifier", "asin": "B08OK12345"},
+                {"id": "sku-null", "name": "Null SKU", "category": "heater", "asin": None},
+            ]
+        },
+        repo_context={
+            "ic_revert_status": {"completed": True, "commit": "08a3245", "committed_at": "2026-12-13T01:57:04Z", "pending_ic_clearance": True},
+            "post_a4ed612_live_recheck": {"checked_at": "2026-12-13T13:02:03Z", "dp_coverage_pct": 78.4, "unique_asins": 52, "detail": "dp=98, search=27, dp_ratio=78.4%, unique_asins=52"},
+        },
+    )
+    assert fly_d13["S1_bleeding_neck_demand"]["baipiaoji_founder_pool"]["circuit_breaker_tripped"] is True
+    assert any(k["id"] == "KILL_V2_S30_BLIND_SEND_PAST_BREAKER" for k in fly_d13["S2_offer_and_cash_gate"]["s2_killed_pseudo_demands"])
+    d13_rule = fly_d13["S6_unit_economics_allocation"]["d1_quota_freshness_audit"]["anti_thrash_rule"]
+    assert "31.8%" in d13_rule and "<=50% target" not in d13_rule and "pace spiked" not in d13_rule, d13_rule
+    pb13 = build_v23_playbook(now_iso="2026-12-13T13:05:00Z", today_utc=dt.date(2026, 12, 13), flywheel=fly_d13)
+    assert pb13["s1_bleeding_neck_demand"]["de_winter_and_electricity"]["uncaptured_null_asin_count"] == 0
+    assert pb13["s1_bleeding_neck_demand"]["de_winter_and_electricity"]["product_catalog_null_asin_count"] == 1
+    assert pb13["s3_zero_damping_watercourses"]["affiliate_direct_dp_watercourses"]["getecoback_de"]["post_a4ed612_live_recheck"]["dp_coverage_pct"] == 78.4
+    assert "HALT pilot_990_v2_fasttrack" in pb13["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    assert "08a3245" in pb13["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+
     print("ok: opc_founder_scout selftest passed")
     return 0
 
@@ -1322,6 +1573,50 @@ def main(argv: list[str]) -> int:
         os.path.join(ROOT, "sites", "getecoback", "data", "winter-products-de.json"), default=[]
     )
     winter_list = winter_raw if isinstance(winter_raw, list) else []
+    product_catalog_doc = _read_json(
+        os.path.join(ROOT, "sites", "getecoback", "data", "product-catalog.json"), default={}
+    )
+    ic_directive_doc = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
+    live_verify_doc = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
+
+    repo_context: dict[str, Any] = {}
+    if ic_directive_doc.get("directive_mode") == "REVERT_REQUIRED":
+        try:
+            proc = subprocess.run(
+                ["git", "log", "-n", "1", "--format=%h|%cI|%s", "--", "tools/fleet/d1_budget.py"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            if proc.returncode == 0 and "|" in proc.stdout:
+                c_hash, c_iso, c_subj = [p.strip() for p in proc.stdout.strip().split("|", 2)]
+                ic_gen = str(ic_directive_doc.get("generated_at") or "")
+                if c_subj.startswith("revert(d1_budget)") and (not ic_gen or c_iso >= ic_gen):
+                    repo_context["ic_revert_status"] = {
+                        "completed": True,
+                        "commit": c_hash,
+                        "committed_at": c_iso,
+                        "subject": c_subj,
+                        "pending_ic_clearance": True,
+                        "note": "Step 0 d1_budget.py revert landed; awaiting 22:00 Blue-Team IC clearance and audit of 2026-12-13 agi-site (a4ed612) & siteready-ai freeze violations.",
+                    }
+        except Exception:
+            pass
+
+    live_recheck_path = "/tmp/live_verify_now.json"
+    if os.path.isfile(live_recheck_path):
+        recheck_doc = _read_json(live_recheck_path, default={})
+        recheck_eco = _extract_dp_metric(recheck_doc, "eco", "eco_dp_coverage")
+        recheck_at = str(recheck_doc.get("generatedAt") or "")
+        if recheck_eco.get("dp_coverage_pct") and recheck_at > str(live_verify_doc.get("generatedAt") or ""):
+            repo_context["post_a4ed612_live_recheck"] = {
+                "checked_at": recheck_at,
+                "dp_coverage_pct": recheck_eco.get("dp_coverage_pct"),
+                "unique_asins": recheck_eco.get("unique_asins"),
+                "detail": recheck_eco.get("detail"),
+                "note": "Live verification post-a4ed612; committed data/fleet-live-verify-report.json stays from 02:09Z until CRO refresh.",
+            }
 
     sr_bench_path = os.path.join(
         SIBLING_SITEREADY, "apps", "web", "src", "data", "benchmark-snapshot.json"
@@ -1337,15 +1632,17 @@ def main(argv: list[str]) -> int:
         probes_de=_read_json(os.path.join(ROOT, "data", "probes-de-rising.json")),
         startup_radar=_read_json(os.path.join(ROOT, "data", "startup-radar.json")),
         demand_digest_md=_read_text(os.path.join(ROOT, "data", "autopilot", "demand-digest.md")),
-        ic_directive=_read_json(os.path.join(ROOT, "data", "opc-ic-directive.json")),
+        ic_directive=ic_directive_doc,
         d1_budget=_read_json(os.path.join(ROOT, "data", "fleet-d1-budget.json")),
         traffic_sources=_read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json")),
-        live_verify=_read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json")),
+        live_verify=live_verify_doc,
         sr_benchmark=_read_json(sr_bench_path),
         veto_banned=veto_banned,
         veto_exceptions=veto_exceptions,
         asin_sync_report=_read_json(os.path.join(ROOT, "sites", "getecoback", "data", "asin-sync-report.json")),
         bets_doc=_read_json(os.path.join(ROOT, "data", "fleet-bets.json")),
+        product_catalog=product_catalog_doc if isinstance(product_catalog_doc, dict) else {},
+        repo_context=repo_context,
     )
 
     playbook = build_v23_playbook(now_iso=now_iso, today_utc=today_utc, flywheel=flywheel)

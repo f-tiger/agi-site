@@ -1,21 +1,21 @@
 {
  "schema_version": 23,
- "playbook_id": "rainmaker-v23-2026-12-12",
- "generated_at": "2026-12-12T13:05:31Z",
+ "playbook_id": "rainmaker-v23-2026-12-13",
+ "generated_at": "2026-12-13T13:08:46Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
- "bound_ic_directive_id": "ic-2026-12-11-2200-v23",
- "bound_ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
- "execution_lane": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+ "bound_ic_directive_id": "ic-2026-12-12-2200-v23",
+ "bound_ic_directive_mode": "REVERT_REQUIRED",
+ "execution_lane": "REVERT_ONLY",
  "ui_code_mutation_blocked": true,
  "closing_surgery_exemption_request": null,
  "s1_bleeding_neck_demand": {
   "eu_en301549_and_bfsg": {
    "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
    "effective_date": "2026-12-16",
-   "today_utc": "2026-12-12",
-   "days_remaining": 4,
+   "today_utc": "2026-12-13",
+   "days_remaining": 3,
    "urgency_index": "CRITICAL_7D_COUNTDOWN",
-   "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), not yet cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
+   "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
    "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
    "verified_external_references": [
     "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en",
@@ -30,34 +30,41 @@
   "eu_battery_dpp_2023_1542": {
    "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
    "effective_date": "2027-02-18",
-   "days_remaining": 68,
-   "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded)",
+   "days_remaining": 67,
+   "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
    "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
    "verified_external_references": [
     "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
     "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813",
+    "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf",
+    "https://www.sustainista.net/en/produkte/batteriepass",
+    "https://www.goodstag.com/news/european-product-act-battery-passport-all-battery-categories",
     "https://www.ledgerconsortium.com/news/battery-passport-2027/",
     "https://base-batterypassport.com/blog/regulations-4/battery-passport-regulations-standards-specifications-162",
     "https://greencalculus.com/standards/eu-digital-product-passport/"
    ]
   },
   "baipiaoji_founder_pool": {
-   "total_real_submissions": 728,
+   "total_real_submissions": 740,
    "s_tier_same_domain_unsent_ready": 191,
-   "remaining_s_tier_outreach": 173,
+   "remaining_s_tier_outreach": 172,
    "active_campaign": "pilot_990_v2_fasttrack",
    "outreach_mode": "active_resend_edge",
-   "sent_today_utc": 5,
-   "already_sent_total_all_campaigns": 100,
-   "v2_campaign_sent": 25,
+   "sent_today_utc": 10,
+   "already_sent_total_all_campaigns": 105,
+   "v2_campaign_sent": 30,
+   "email_s30_conversions": 0,
    "circuit_breaker_limit": 30,
-   "cmo_snapshot_generated_at": "2026-12-12T05:48:03.722Z",
+   "circuit_breaker_tripped": true,
+   "cmo_snapshot_generated_at": "2026-12-12T21:59:47.488Z",
    "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
   },
   "de_winter_and_electricity": {
-   "verified_dp_models": 21,
-   "uncaptured_null_asin_count": 8,
-   "de_electricity_rate_context": "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg vs 29.4 ct/kWh new-customer ref; Grundversorgung runs ~40.37-42 ct/kWh vs ~25-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€386/yr savings at 3,500 kWh under EnWG § 20a 24h switching), while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk."
+   "verified_dp_models": 25,
+   "uncaptured_null_asin_count": 0,
+   "product_catalog_verified_dp_models": 29,
+   "product_catalog_null_asin_count": 19,
+   "de_electricity_rate_context": "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg (38.9 ct/kWh Oct 1 rebound per PVPro Dec 4) vs 29.4 ct/kWh new-customer ref; Grundversorgung runs ~40.37-43 ct/kWh vs ~23-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€360-€540/yr savings at 3,000-3,500 kWh under EnWG § 20a 24h switching), while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk."
   }
  },
  "external_trend_sources": {
@@ -73,6 +80,9 @@
   "eu_battery_dpp_2023_1542": [
    "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
    "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813",
+   "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf",
+   "https://www.sustainista.net/en/produkte/batteriepass",
+   "https://www.goodstag.com/news/european-product-act-battery-passport-all-battery-categories",
    "https://www.ledgerconsortium.com/news/battery-passport-2027/",
    "https://base-batterypassport.com/blog/regulations-4/battery-passport-regulations-standards-specifications-162",
    "https://greencalculus.com/standards/eu-digital-product-passport/"
@@ -141,7 +151,7 @@
   },
   {
    "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
-   "reason": "Estimated real SiteReady externalScansOk=1 (raw=17 minus 16 historical CI test:e2e runs, < 50 sample lock), v2 outreach sent=25/30, and active CODE_FREEZE_DISTRIBUTION_ONLY forbids frontend edits."
+   "reason": "Estimated real SiteReady externalScansOk=1 (raw=17 minus 16 historical CI test:e2e runs, < 50 sample lock), v2 outreach TRIPPED 30/30 0-conversion circuit breaker (sent=30/30), and active REVERT_REQUIRED forbids frontend edits (flagging siteready-ai & agi-site freeze violations to 22:00 IC)."
   },
   {
    "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
@@ -149,15 +159,19 @@
   },
   {
    "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-   "reason": "Strip 90.46% MCP registry crawler initialize+tools/list foam (1365/1509), 1 $0 promo unlock, and 16/32/16 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+   "reason": "Strip 90.63% MCP registry crawler initialize+tools/list foam (1548/1708), 1 $0 promo unlock, and 16/32/16 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
   },
   {
    "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
-   "reason": "siteready-ai shipped Round-2..10 EU Battery DPP / COO / SEO-GEO commits and agi-site shipped unapproved UI/component commits while verifiedNetUsd=$0.00 and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0."
+   "reason": "siteready-ai shipped Round-2..10 + Dec 13 UI/telemetry/bpj-creem-verify commits and agi-site shipped c3d1bea/a4ed612 UI/workbench commits during active freeze while verifiedNetUsd=$0.00 and DB_EU shares ecoback-events; freeze all further UI / COO / EU-DPP feature expansion until first verified paid order > $0."
+  },
+  {
+   "id": "KILL_V2_S30_BLIND_SEND_PAST_BREAKER",
+   "reason": "pilot_990_v2_fasttrack reached 30/30 sent with emailS30Conversions=0 (0 clicks, 0 badges, $0 paid); halt automated V2 outreach to protect remaining 191 S-Tier founders."
   },
   {
    "id": "KILL_REDUNDANT_TDS_D1_CHURN",
-   "reason": "Post-ea59ee5 snapshot (2026-12-12T01:01:04Z) verified full-day yesterday=41.5% (<=50% target) & dollscout-events=179,164 rows/day (<=220k target); even with today_pace=167.7% at snapshot, do NOT re-churn thedollscout cache — isolate baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+   "reason": "Snapshot (2026-12-13T01:57:28Z) recorded pre-stabilization yesterday=69.7% (dollscout-events=475,003), while post-c9396c0 today_pace dropped to 31.8% (dollscout-events=4); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
   }
  ],
  "ammo_1_ceo_15min_cash_unlocks": [
@@ -201,30 +215,37 @@
    "siteready_estimated_real_scans_7d": 1,
    "siteready_external_checkout_starts_7d": 34,
    "siteready_estimated_real_checkout_starts_7d": 2,
-   "bpj_post_submit_views_7d": 145,
+   "bpj_post_submit_views_7d": 157,
    "bpj_ad_page_views_7d": 11,
-   "bpj_vendor_wait_dismissals_7d": 13,
+   "bpj_vendor_wait_dismissals_7d": 14,
    "bpj_to_siteready_clicks_7d": 0,
-   "bottleneck_verdict": "After stripping 16/32/16 CI test:e2e mock runs from raw (17/34/17), real top-of-funnel stands at ~1 scan / 2 starts (bpj->siteready clicks=0 across 145 views; adPageViews=11, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+   "bottleneck_verdict": "After stripping 16/32/16 CI test:e2e mock runs from raw (17/34/17), real top-of-funnel stands at ~1 scan / 2 starts (bpj->siteready clicks=0 across 157 views; adPageViews=11, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
    "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
   },
   "mcp_foam_stripping": {
-   "external_total_calls_7d": 1509,
-   "handshake_and_list_crawler_calls_7d": 1365,
-   "unsupported_method_calls_7d": 122,
-   "crawler_foam_share_pct": 90.46,
-   "actual_audit_tool_calls_7d": 22,
-   "actual_business_signal_pct": 1.46,
-   "fix_pack_pricing_queries_7d": 8,
-   "ci_probes_excluded_7d": 2509,
+   "external_total_calls_7d": 1708,
+   "handshake_and_list_crawler_calls_7d": 1548,
+   "unsupported_method_calls_7d": 132,
+   "crawler_foam_share_pct": 90.63,
+   "actual_audit_tool_calls_7d": 28,
+   "actual_business_signal_pct": 1.64,
+   "fix_pack_pricing_queries_7d": 11,
+   "ci_probes_excluded_7d": 2842,
    "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
   },
   "affiliate_direct_dp_watercourses": {
    "getecoback_de": {
     "status": "PASS",
-    "dp_coverage_pct": 69.7,
-    "unique_asins": 43,
-    "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%), unique_asins=43",
+    "dp_coverage_pct": 70.4,
+    "unique_asins": 44,
+    "detail": "dp=88, search=37, dp_ratio=70.4% (min 60.0%), unique_asins=44",
+    "post_a4ed612_live_recheck": {
+     "checked_at": "2026-12-13T13:02:03.372902+00:00",
+     "dp_coverage_pct": 78.4,
+     "unique_asins": 52,
+     "detail": "dp=98, search=27, dp_ratio=78.4% (min 60.0%), unique_asins=52",
+     "note": "Live verification post-a4ed612; committed data/fleet-live-verify-report.json stays from 02:09Z until CRO refresh."
+    },
     "target_min_pct": 68.0,
     "healthy": true,
     "indexnow_priority_urls": [
@@ -267,30 +288,30 @@
   }
  },
  "s4_lean_fulfillment_gate": {
-  "active_ic_directive_id": "ic-2026-12-11-2200-v23",
-  "active_ic_directive_mode": "CODE_FREEZE_DISTRIBUTION_ONLY",
-  "allowed_manufacturing_scope": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+  "active_ic_directive_id": "ic-2026-12-12-2200-v23",
+  "active_ic_directive_mode": "REVERT_REQUIRED",
+  "allowed_manufacturing_scope": "REVERT_ONLY",
   "ui_code_mutation_blocked": true,
   "approved_zero_ui_fulfillment_actions": [
    {
     "id": "INIT_DE_WINTER_8_ASIN_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Refresh 8 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
+    "summary": "winter-products-de.json reached 25/25 (offline_kept; awaiting residential verify_asins_de.py confirmation); run 5-gate sync_asins.py --browser --refresh --apply for 19 remaining null-ASIN product-catalog.json SKUs (never fabricate on 503; obey storage_veto.txt)."
    },
    {
     "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
     "blocked_from_s4_engineering": false,
-    "summary": "Submit upgraded DE (69.7% /dp/), canonical extensionless US (82.8% /dp/), and SiteReady (/benchmarks, /eu-battery) URLs to IndexNow on real data/lastmod deltas."
+    "summary": "Submit upgraded DE (78.4% /dp/), canonical extensionless US (82.8% /dp/), and SiteReady (/benchmarks, /eu-battery) URLs to IndexNow on real data/lastmod deltas."
    },
    {
     "id": "INIT_STIER_V2_PREFILLED_URL_COHORT",
     "blocked_from_s4_engineering": false,
-    "summary": "Monitor <=15/day S-Tier v2 founder outreach (sent=25/30; enforce 30-email 0-conversion circuit breaker) with prefilled ?url= audit deep-links."
+    "summary": "HALT pilot_990_v2_fasttrack outbound (30/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion); do not send past breaker — diagnose offer/click gap without UI edits."
    },
    {
     "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Verify fresh D1 rollover after today_pace=167.7% (error at 1.02h; baipiaoji-hits=1,155,465 yday/147,363 today & shared DB_EU ecoback-events=122,138 today; do NOT churn tds cache), fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), and settle/precheck due bets without expanding frozen subsites: eco-schimmel-fenster-1213 (2026-12-13, T-1d), after35-reveal-1214 (2026-12-14, T-2d), fanzha-bing-1215 (2026-12-15, T-3d), firstjob-bing-1215 (2026-12-15, T-3d), learn-bing-1215 (2026-12-15, T-3d)."
+    "summary": "Verify mid-day D1 rollover (yesterday=69.7% pre-c9396c0 -> today_pace=31.8% at 1.96h; baipiaoji-hits=1,389,394 yday/112,977 today, ecoback-events=16,403 today, dollscout-events=4 today; do NOT churn tds cache), fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: after35-reveal-1214 (2026-12-14, T-1d), fanzha-bing-1215 (2026-12-15, T-2d), firstjob-bing-1215 (2026-12-15, T-2d), learn-bing-1215 (2026-12-15, T-2d)."
    }
   ],
   "blocked_from_s4_engineering": [
@@ -300,7 +321,7 @@
     "block_reasons": [
      "failed_S2_pre_build_cash_gate",
      "failed_S3_distribution_wedge_gate",
-     "blocked_by_ic_directive_CODE_FREEZE_DISTRIBUTION_ONLY"
+     "blocked_by_ic_directive_REVERT_REQUIRED"
     ],
     "summary": "Speculative hero/pricing UI copy rewrite before N>=50 sample threshold."
    },
@@ -310,7 +331,7 @@
     "block_reasons": [
      "failed_S2_pre_build_cash_gate",
      "failed_S3_distribution_wedge_gate",
-     "blocked_by_ic_directive_CODE_FREEZE_DISTRIBUTION_ONLY"
+     "blocked_by_ic_directive_REVERT_REQUIRED"
     ],
     "summary": "Additional EU Battery DPP / Autonomous COO / Round-6..10 frontend UI/copy iterations before verifiedNetUsd > $0."
    },
@@ -320,25 +341,17 @@
     "block_reasons": [
      "failed_S2_pre_build_cash_gate",
      "failed_S3_distribution_wedge_gate",
-     "blocked_by_ic_directive_CODE_FREEZE_DISTRIBUTION_ONLY"
+     "blocked_by_ic_directive_REVERT_REQUIRED"
     ],
     "summary": "Spawning new niche site from mattress fiberglass / counterfeit makeup probes."
    }
   ],
   "due_soon_bets_within_3d": [
    {
-    "id": "eco-schimmel-fenster-1213",
-    "site": "getecoback",
-    "due": "2026-12-13",
-    "days_remaining": 1,
-    "metric": "/guide/schimmel-am-fenster.html 28d 真人 pv + affiliate_click(读数日落在该词的 12 月峰值内)",
-    "threshold": "真人 pv ≥40 或 affiliate_click ≥4"
-   },
-   {
     "id": "after35-reveal-1214",
     "site": "after35",
     "due": "2026-12-14",
-    "days_remaining": 2,
+    "days_remaining": 1,
     "metric": "累计 contact_reveal 或单卡 reveals;另看 /after-35-restart 的 Bing AI 引用",
     "threshold": "contact_reveal ≥30 或任一卡 reveals ≥5"
    },
@@ -346,7 +359,7 @@
     "id": "fanzha-bing-1215",
     "site": "fanzha",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    },
@@ -354,7 +367,7 @@
     "id": "firstjob-bing-1215",
     "site": "firstjob",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    },
@@ -362,31 +375,31 @@
     "id": "learn-bing-1215",
     "site": "learn",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    }
   ],
-  "closing_surgery_exemption_request": null
+  "closing_surgery_exemption_request": null,
+  "ic_revert_status": {
+   "completed": true,
+   "commit": "08a3245",
+   "committed_at": "2026-12-13T01:57:04Z",
+   "subject": "revert(d1_budget): restore strict early-UTC pace error threshold per IC REVERT_REQUIRED [skip ci]",
+   "pending_ic_clearance": true,
+   "note": "Step 0 d1_budget.py revert landed; awaiting 22:00 Blue-Team IC clearance and audit of 2026-12-13 agi-site (a4ed612) & siteready-ai freeze violations."
+  }
  },
  "tomorrow_0700_cro_single_highest_odds_shot": {
   "priority": "P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS",
-  "precondition": "Post-ea59ee5 full-day yesterday (41.5% = 2,076,591 rows <= 50% target; dollscout-events=179,164 <= 220k) proved tds cache works, BUT today (2026-12-12T01:01:04Z, 1.02h elapsed) pace spiked to 167.7% (error): baipiaoji-hits=147,363 & shared DB_EU ecoback-events=122,138. Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%.",
-  "action": "1) Step 0 D1 Audit (zero UI / no tds re-churn): fetch fresh fleet-d1-budget snapshot to confirm whether today_pace=167.7% is 01:00Z heartbeat extrapolation vs sustained DB_EU/baipiaoji-hits polling; 2) Zero-UI Monitor Fix: update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); 3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the 8 null-ASIN DE winter models (keep honest /s?k= fallback on 503; obey storage_veto.txt) & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; 4) Settle/precheck due bets without expanding frozen subsites (eco-schimmel-fenster-1213 due 2026-12-13, after35-reveal-1214 due 2026-12-14, fanzha-bing-1215 due 2026-12-15, firstjob-bing-1215 due 2026-12-15, learn-bing-1215 due 2026-12-15) and enforce the 30-email 0-conversion circuit breaker on pilot_990_v2_fasttrack (25/30 sent).",
+  "precondition": "Yesterday (69.7% = 3,485,917 rows; dollscout-events=475,003) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-13T01:57:28Z, 1.96h elapsed) pace dropped to 31.8% (<=50% safe line; baipiaoji-hits=112,977, ecoback-events=16,403, dollscout-events=4). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55%.",
+  "action": "1) Confirm 22:00 IC clears REVERT_REQUIRED (Step 0 d1_budget.py revert done in 08a3245; enforce UI freeze across agi-site & siteready-ai) & verify fresh mid-day D1 snapshot confirms steady pace <=50% (snapshot shows post-c9396c0 today_pace=31.8% vs yesterday=69.7% pre-index); 2) Zero-UI Monitor Fix: update tools/cmo-monitor/run_cmo_loop.mjs:541 to accept MCP serverInfo.version >= 1.0.0 (live /api/mcp returns 1.1.0, clearing false siteready_remote_mcp_unavailable alert); 3) Run 5-gate sync_asins.py (--browser --refresh --apply) for the 19 remaining null-ASIN product-catalog.json SKUs (+ run residential verify_asins_de.py check on winter-products-de.json 25/25 offline_kept; keep honest /s?k= fallback on 503; obey storage_veto.txt), refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, & push changed canonical DE/US (extensionless)/SiteReady URLs to IndexNow; 4) Settle/precheck due bets without expanding frozen subsites (after35-reveal-1214 due 2026-12-14, fanzha-bing-1215 due 2026-12-15, firstjob-bing-1215 due 2026-12-15, learn-bing-1215 due 2026-12-15) and HALT pilot_990_v2_fasttrack (30/30 sent, 0 email_s30 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; zero blind resends past breaker).",
   "due_soon_bets_within_3d": [
-   {
-    "id": "eco-schimmel-fenster-1213",
-    "site": "getecoback",
-    "due": "2026-12-13",
-    "days_remaining": 1,
-    "metric": "/guide/schimmel-am-fenster.html 28d 真人 pv + affiliate_click(读数日落在该词的 12 月峰值内)",
-    "threshold": "真人 pv ≥40 或 affiliate_click ≥4"
-   },
    {
     "id": "after35-reveal-1214",
     "site": "after35",
     "due": "2026-12-14",
-    "days_remaining": 2,
+    "days_remaining": 1,
     "metric": "累计 contact_reveal 或单卡 reveals;另看 /after-35-restart 的 Bing AI 引用",
     "threshold": "contact_reveal ≥30 或任一卡 reveals ≥5"
    },
@@ -394,7 +407,7 @@
     "id": "fanzha-bing-1215",
     "site": "fanzha",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    },
@@ -402,7 +415,7 @@
     "id": "firstjob-bing-1215",
     "site": "firstjob",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    },
@@ -410,7 +423,7 @@
     "id": "learn-bing-1215",
     "site": "learn",
     "due": "2026-12-15",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
     "threshold": "≥1"
    }
@@ -418,69 +431,112 @@
   "ui_edits_allowed": false
  },
  "ammo_2_cro_zero_ui_data_and_watercourses": {
-  "step_0_d1_freshness_gate": "Post-ea59ee5 full-day yesterday (41.5% = 2,076,591 rows <= 50% target; dollscout-events=179,164 <= 220k) proved tds cache works, BUT today (2026-12-12T01:01:04Z, 1.02h elapsed) pace spiked to 167.7% (error): baipiaoji-hits=147,363 & shared DB_EU ecoback-events=122,138. Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%.",
+  "step_0_d1_freshness_gate": "Yesterday (69.7% = 3,485,917 rows; dollscout-events=475,003) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-13T01:57:28Z, 1.96h elapsed) pace dropped to 31.8% (<=50% safe line; baipiaoji-hits=112,977, ecoback-events=16,403, dollscout-events=4). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55%.",
   "step_1_de_winter_asin_refresh": {
    "command": "python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply",
-   "target_uncaptured_models": [
-    "Bosch Dry 4000",
-    "Stadler Form Lukas",
-    "MeacoDry Arete One 20L",
-    "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
-    "Trotec TTK 127 E",
-    "Trotec TTK 52 E",
-    "Trotec TTK 66 E",
-    "ThermoPro TP50"
-   ],
-   "model_gate_statuses": [
+   "target_uncaptured_models": [],
+   "winter_products_de_status": "25/25 verified (0 null ASINs in winter-products-de.json; verify_asins_de.py recorded offline_kept pending residential check)",
+   "product_catalog_verified_count": 29,
+   "product_catalog_null_count": 19,
+   "product_catalog_null_models": [
     {
-     "id": "bosch-d4000-eu",
-     "name": "Bosch Dry 4000",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "stadler-peter-little-p015",
+     "name": "Stadler Form Peter little",
+     "category": "ventilatoren"
     },
     {
-     "id": "stadler-lukas",
-     "name": "Stadler Form Lukas",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "stadler-leo-l035",
+     "name": "Stadler Form Leo",
+     "category": "ventilatoren"
     },
     {
-     "id": "meaco-one-20",
-     "name": "MeacoDry Arete One 20L",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "kaercher-sc1-multi",
+     "name": "Kärcher SC 1 Multi",
+     "category": "dampfreiniger"
     },
     {
-     "id": "kasa-ke100",
-     "name": "TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "kaercher-sc2-easyfix",
+     "name": "Kärcher SC 2 EasyFix",
+     "category": "dampfreiniger"
     },
     {
-     "id": "ttk-127-e",
-     "name": "Trotec TTK 127 E",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "kaercher-sc3-easyfix",
+     "name": "Kärcher SC 3 EasyFix",
+     "category": "dampfreiniger"
     },
     {
-     "id": "ttk-52-e",
-     "name": "Trotec TTK 52 E",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "kaercher-wv2-multi",
+     "name": "Kärcher WV 2 Plus Multi Edition",
+     "category": "fenstersauger"
     },
     {
-     "id": "ttk-66-e",
-     "name": "Trotec TTK 66 E",
-     "last_sync_gate_outcome": "no_organic_candidates_discovered"
+     "id": "kaercher-wd5-control-s",
+     "name": "Kärcher WD 5 Control S 25/5/22",
+     "category": "nass-trockensauger"
     },
     {
-     "id": "tp50",
-     "name": "ThermoPro TP50",
-     "last_sync_gate_outcome": "B01H1R0K68:gate2_failed(status=503,bot=True,unavail=False,title=False)",
-     "candidate_asin": "B01H1R0K68"
+     "id": "kaercher-wd4-18-dual",
+     "name": "Kärcher WD 4-18 Dual Battery Set",
+     "category": "nass-trockensauger"
+    },
+    {
+     "id": "miele-guard-s1",
+     "name": "Miele Guard S1",
+     "category": "bodenstaubsauger"
+    },
+    {
+     "id": "miele-guard-m1-parquet-flex",
+     "name": "Miele Guard M1 Parquet Flex",
+     "category": "bodenstaubsauger"
+    },
+    {
+     "id": "miele-guard-l1",
+     "name": "Miele Guard L1",
+     "category": "bodenstaubsauger"
+    },
+    {
+     "id": "bosch-bgbs2ba1p",
+     "name": "Bosch BGBS2BA1P",
+     "category": "bodenstaubsauger"
+    },
+    {
+     "id": "bosch-wqg233d01",
+     "name": "Bosch WQG233D01",
+     "category": "waeschetrockner"
+    },
+    {
+     "id": "severin-wk3473",
+     "name": "SEVERIN WK 3473 Deluxe Mini",
+     "category": "wasserkocher"
+    },
+    {
+     "id": "ninja-af550eu",
+     "name": "Ninja FlexDrawer AF550EU",
+     "category": "heissluftfritteusen"
+    },
+    {
+     "id": "tefal-ey9018",
+     "name": "Tefal Dual Easy Fry EY9018",
+     "category": "heissluftfritteusen"
+    },
+    {
+     "id": "tefal-ey5058",
+     "name": "Tefal Easy Fry & Grill Precision EY5058",
+     "category": "heissluftfritteusen"
+    },
+    {
+     "id": "tefal-gc750d",
+     "name": "Tefal OptiGrill Elite GC750D",
+     "category": "kontaktgrills"
+    },
+    {
+     "id": "severin-kg2394",
+     "name": "SEVERIN KG 2394 Kompakt-Multigrill",
+     "category": "kontaktgrills"
     }
    ],
-   "serp_candidates_blocked_at_gate2_503": [
-    {
-     "name": "ThermoPro TP50",
-     "candidate_asin": "B01H1R0K68",
-     "outcome": "B01H1R0K68:gate2_failed(status=503,bot=True,unavail=False,title=False)"
-    }
-   ],
+   "model_gate_statuses": [],
+   "serp_candidates_blocked_at_gate2_503": [],
    "guardrails": [
     "Must pass all 5 verification gates in sync_asins.py; keep null / honest /s?k= search fallback if Amazon returns 503.",
     "Strictly enforce sites/getecoback/tools/storage_veto.txt (0 energy storage / portable power / Balkonkraftwerk)."
@@ -489,9 +545,16 @@
   "step_2_indexnow_high_dp_push": {
    "getecoback_de": {
     "status": "PASS",
-    "dp_coverage_pct": 69.7,
-    "unique_asins": 43,
-    "detail": "dp=83, search=36, dp_ratio=69.7% (min 60.0%), unique_asins=43",
+    "dp_coverage_pct": 70.4,
+    "unique_asins": 44,
+    "detail": "dp=88, search=37, dp_ratio=70.4% (min 60.0%), unique_asins=44",
+    "post_a4ed612_live_recheck": {
+     "checked_at": "2026-12-13T13:02:03.372902+00:00",
+     "dp_coverage_pct": 78.4,
+     "unique_asins": 52,
+     "detail": "dp=98, search=27, dp_ratio=78.4% (min 60.0%), unique_asins=52",
+     "note": "Live verification post-a4ed612; committed data/fleet-live-verify-report.json stays from 02:09Z until CRO refresh."
+    },
     "target_min_pct": 68.0,
     "healthy": true,
     "indexnow_priority_urls": [
@@ -532,7 +595,7 @@
     ]
    }
   },
-  "step_3_stier_v2_cohort_and_monitor_hygiene": "Monitor pilot_990_v2_fasttrack (25/30 sent, <=15/day, 30-email 0-conversion circuit breaker); fix tools/cmo-monitor/run_cmo_loop.mjs:541 hardcoded serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0; settle/precheck due bets (eco-schimmel-fenster-1213 due 2026-12-13, after35-reveal-1214 due 2026-12-14, fanzha-bing-1215 due 2026-12-15, firstjob-bing-1215 due 2026-12-15, learn-bing-1215 due 2026-12-15)."
+  "step_3_stier_v2_cohort_and_monitor_hygiene": "HALT pilot_990_v2_fasttrack outbound (30/30 sent, 0 conversions -> circuit_breaker_tripped_v2_30_zero_conversion; protect remaining S-Tier founders); fix tools/cmo-monitor/run_cmo_loop.mjs:541 hardcoded serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0; settle/precheck due bets (after35-reveal-1214 due 2026-12-14, fanzha-bing-1215 due 2026-12-15, firstjob-bing-1215 due 2026-12-15, learn-bing-1215 due 2026-12-15)."
  },
  "s5_expansion_and_moat": {
   "reverse_badge_dr_flywheel": {
@@ -586,7 +649,7 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-12T06:36:24.345Z",
+   "audited_at": "2026-12-13T05:16:07.012Z",
    "sample_size": 12,
    "sites_with_automated_wcag_dom_errors": 7,
    "failure_rate_pct": 58.3,
@@ -624,6 +687,7 @@
  "ammo_3_high_trust_templates_zero_pii": {
   "s_tier_founder_working_backwards_email": {
    "placeholders_only_zero_pii": true,
+   "circuit_breaker_note": "PAUSED at 30/30 sent with 0 conversions — retained as zero-PII reference pending IC review; automated S30 batch sending halted.",
    "subject_template": "[BaiPiaoJi Fast-Track] {{tool_name}} ({{founder_domain}}): 7d/48h review upgrade + {{issue_count}} preflight finding(s)",
    "body_template": "Hi {{tool_name}} team,\n\n1) Value delivered first: Your free-tier entry is queued on BaiPiaoJi, and our lightweight stateless preflight spotted {{issue_count}} machine-testable DOM/metadata gap(s) on https://{{founder_domain}} (supporting German BFSG § 14 compliance and EN 301 549 v4.1.1 / WCAG 2.2 AA readiness; V3.2.1 stays formal EU OJ baseline until V4.1.1 citation).\n\n2) Zero-typing live preview (prefilled for your domain):\nhttps://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack\n\n3) Pick your BaiPiaoJi review track (optional — free queue stays open):\n- $0 Reverse-Badge Fast-Track (7-day priority review + permanent dofollow link): paste the Verified snippet and click instant verify at https://baipiaoji.com/submit?check=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#vendorBadgeTrack\n- $9.90 (VAT-inclusive) 48h Express Human Audit SLA + 14-Day Category Top Card (100% full refund if free tier fails verification): https://baipiaoji.com/advertise?source=email_s30&fasttrack=1&domain={{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack#adForm\n"
   },
@@ -665,49 +729,53 @@
   }
  },
  "s6_unit_economics_and_d1_verdict": {
-  "snapshot_generated_at": "2026-12-12T01:01:04Z",
+  "snapshot_generated_at": "2026-12-13T01:57:28Z",
   "latest_cache_mitigation_deployed_at": "2026-12-09T23:07:35Z",
+  "latest_index_mitigation_deployed_at": "2026-12-12T13:40:34Z",
   "snapshot_predates_latest_cache_fix": false,
   "d1_verdict": "error",
-  "d1_hours_elapsed_today": 1.02,
-  "yesterday_pct_of_free_limit": 41.5,
-  "today_pace_pct_at_snapshot": 167.7,
-  "baipiaoji_hits_rows_read_yesterday": 1155465,
-  "baipiaoji_hits_rows_read_today_partial": 147363,
-  "baipiaoji_hits_share_pct": 55.6,
-  "ecoback_events_rows_read_yesterday": 311644,
-  "ecoback_events_rows_read_today_partial": 122138,
-  "dollscout_events_rows_read_yesterday": 179164,
-  "anti_thrash_rule": "Post-ea59ee5 full-day yesterday (41.5% = 2,076,591 rows <= 50% target; dollscout-events=179,164 <= 220k) proved tds cache works, BUT today (2026-12-12T01:01:04Z, 1.02h elapsed) pace spiked to 167.7% (error): baipiaoji-hits=147,363 & shared DB_EU ecoback-events=122,138. Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%."
+  "d1_hours_elapsed_today": 1.96,
+  "yesterday_pct_of_free_limit": 69.7,
+  "today_pace_pct_at_snapshot": 31.8,
+  "baipiaoji_hits_rows_read_yesterday": 1389394,
+  "baipiaoji_hits_rows_read_today_partial": 112977,
+  "baipiaoji_hits_share_pct": 39.9,
+  "ecoback_events_rows_read_yesterday": 800044,
+  "ecoback_events_rows_read_today_partial": 16403,
+  "dollscout_events_rows_read_yesterday": 475003,
+  "dollscout_events_rows_read_today_partial": 4,
+  "agiscorecard_events_rows_read_yesterday": 694905,
+  "agiscorecard_events_rows_read_today_partial": 138,
+  "anti_thrash_rule": "Yesterday (69.7% = 3,485,917 rows; dollscout-events=475,003) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-13T01:57:28Z, 1.96h elapsed) pace dropped to 31.8% (<=50% safe line; baipiaoji-hits=112,977, ecoback-events=16,403, dollscout-events=4). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55%."
  },
  "capital_allocation_summary": [
   {
    "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
    "tier": "DOUBLE_DOWN",
-   "external_visits_28d": 243,
-   "d1_rows_read_yesterday": 311644,
-   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 69.7% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (122,138 in first 1.02h today)."
+   "external_visits_28d": 241,
+   "d1_rows_read_yesterday": 800044,
+   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 78.4% /dp/ live, peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (16,403 in first 1.96h today vs 800,044 yday)."
   },
   {
    "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 & Fast-Track Flywheel)",
    "tier": "HOLD_FOR_SAMPLE",
-   "external_visits_28d": 502,
-   "d1_rows_read_yesterday": 1155465,
-   "rationale": "UI locked under CODE_FREEZE_DISTRIBUTION_ONLY; true non-CI scans ~1 (<50), v2 outreach 25/30; baipiaoji-hits accounts for 55.6% (1,155,465) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
+   "external_visits_28d": 498,
+   "d1_rows_read_yesterday": 1389394,
+   "rationale": "UI locked under REVERT_REQUIRED; true non-CI scans ~1 (<50), v2 outreach 30/30 BREAKER TRIPPED (0 conv); baipiaoji-hits accounts for 39.9% (1,389,394) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
   },
   {
    "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
    "tier": "MAINTENANCE_ONLY",
-   "external_visits_28d": 69,
-   "d1_rows_read_yesterday": 179164,
-   "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to 179,164/d (<=220k target); zero feature engineering allowed—canonical IndexNow + D1 cache watch only."
+   "external_visits_28d": 64,
+   "d1_rows_read_yesterday": 475003,
+   "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=475,003 (pre-index rollover) dropped to 4 in 1.96h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
   },
   {
    "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
    "tier": "MAINTENANCE_ONLY",
-   "external_visits_28d": 348,
-   "d1_rows_read_yesterday": 259228,
-   "rationale": "Owner-alerts 1800s aggregateCache deployed (259,228/d); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
+   "external_visits_28d": 350,
+   "d1_rows_read_yesterday": 694905,
+   "rationale": "Owner-alerts 1800s aggregateCache deployed (694,905/d yday, 138 today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
   }
  ]
 }
