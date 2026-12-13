@@ -1,31 +1,55 @@
 {
- "fetched": "2026-12-12",
+ "fetched": "2026-12-13",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
-   "auto": [
-    "klimaanlage",
-    "klimaanlage mobil",
-    "klimaanlage splitgerät",
-    "klimaanlage wohnwagen",
-    "klimaanlagen",
-    "klimaanlage mit abluftschlauch",
-    "klimaanlage mitsubishi",
-    "klimaanlage ohne außengerät",
-    "klimaanlage kaufen",
-    "klimaanlage zum heizen"
+   "rising": [
+    {
+     "q": "aeg roomovi",
+     "v": 6450
+    },
+    {
+     "q": "best time to visit maldives",
+     "v": 4750
+    },
+    {
+     "q": "klimaanlage black friday",
+     "v": 2800
+    },
+    {
+     "q": "infrarotheizung",
+     "v": 850
+    },
+    {
+     "q": "klimaanlage zum heizen",
+     "v": 700
+    },
+    {
+     "q": "klimaanlage heizen",
+     "v": 650
+    },
+    {
+     "q": "heizen mit klimaanlage",
+     "v": 650
+    },
+    {
+     "q": "split-klimaanlage zum heizen",
+     "v": 500
+    },
+    {
+     "q": "daikin klimaanlage bedienungsanleitung deutsch",
+     "v": 400
+    },
+    {
+     "q": "vrf klimaanlage",
+     "v": 400
+    }
    ],
-   "new_vocabulary": [
-    "klimaanlage wohnwagen",
-    "klimaanlage ohne außengerät",
-    "klimaanlage zum heizen"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-05T13:39:38.546535+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-05"
+   "source": "related-queries",
+   "fetched": "2026-12-13",
+   "polluted": false,
+   "last_attempt_at": "2026-12-13T19:23:18.010089+00:00",
+   "last_attempt_status": "ok"
   },
   "schimmel entfernen": {
    "rising": [
@@ -149,50 +173,50 @@
   "heizlüfter": {
    "rising": [
     {
-     "q": "heizlüfter mit zeitschaltuhr",
-     "v": 67500
+     "q": "heizlüfter auto 12v",
+     "v": 59550
     },
     {
-     "q": "9kw heizlüfter",
-     "v": 53900
+     "q": "akku heizlüfter makita",
+     "v": 59450
     },
     {
-     "q": "heizlüfter garage",
-     "v": 49150
+     "q": "makita akku heizlüfter",
+     "v": 57800
     },
     {
-     "q": "kaufland heizlüfter",
-     "v": 46100
+     "q": "9 kw heizlüfter",
+     "v": 52850
+    },
+    {
+     "q": "ecomat 2000",
+     "v": 47100
     },
     {
      "q": "parkside heizlüfter",
-     "v": 44900
+     "v": 44050
     },
     {
-     "q": "heizlüfter stromsparend",
-     "v": 40500
-    },
-    {
-     "q": "keramikheizlüfter",
-     "v": 35700
-    },
-    {
-     "q": "heizgebläse",
-     "v": 33850
-    },
-    {
-     "q": "heizlüfter fürs auto",
-     "v": 32400
+     "q": "heizlüfter für badezimmer",
+     "v": 42200
     },
     {
      "q": "heizlüfter baustelle",
-     "v": 32100
+     "v": 41500
+    },
+    {
+     "q": "heizlüfter werkstatt",
+     "v": 40500
+    },
+    {
+     "q": "heizlüfter fürs auto",
+     "v": 39900
     }
    ],
    "source": "related-queries",
-   "fetched": "2026-12-12",
+   "fetched": "2026-12-13",
    "polluted": false,
-   "last_attempt_at": "2026-12-12T19:58:04.331750+00:00",
+   "last_attempt_at": "2026-12-13T19:22:16.578535+00:00",
    "last_attempt_status": "ok"
   },
   "kaffeevollautomat": {
