@@ -33,7 +33,7 @@ class CatalogTest(unittest.TestCase):
         site = C.DATA.parent.parent / 'site'
         data = C.load()
         product, = [item for item in data['products'] if item['id'] == 'bosch-d4000-eu']
-        self.assertNotIn('asin', product)
+        self.assertEqual(product.get('asin'), 'B0DLL2P9ZQ')
         for slug in data['pages']:
             with self.subTest(slug=slug):
                 html = (site / 'guide' / (slug + '.html')).read_text()
@@ -68,8 +68,8 @@ class CatalogTest(unittest.TestCase):
                     self.assertEqual(len(merchant), 1)
                 if merchant:
                     self.assertEqual(len(merchant), 1)
-                    self.assertEqual(merchant[0].path, '/s')
-                    self.assertEqual(parse_qs(merchant[0].query), {'k': [product['query']], 'tag': ['getecoback-21']})
+                    self.assertEqual(merchant[0].path, '/dp/B0DLL2P9ZQ')
+                    self.assertEqual(parse_qs(merchant[0].query), {'tag': ['getecoback-21']})
                 self.assertNotIn('getecoback-21', mirror)
 
     def test_comfee_base_and_wifi_identifiers_on_final_pages(self):
@@ -262,6 +262,7 @@ class CatalogTest(unittest.TestCase):
         d=copy.deepcopy(C.load());d['products'][0]['status']='conflict'
         s=C.block('luftentfeuchter-ratgeber',dt.date(2026,11,12),d)
         self.assertNotIn('k=Bosch',s)
+        self.assertNotIn('B0DLL2P9ZQ',s)
         self.assertEqual(s.count('rel="sponsored nofollow noopener"'),5)
 
     def test_mirror_preserves_all_evidence_without_shopping_and_does_not_invent_sources(self):

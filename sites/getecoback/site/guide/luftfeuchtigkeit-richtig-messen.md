@@ -18,7 +18,7 @@ Kostenlose Ratgeber · EUR · Redaktion geprüft · 2026-11-26
 ## Zwei Hygrometer zeigen 55 % und 60 % – passt das zur Toleranz?
 
 Ja, sofern für beide Messungen jeweils ±3 Prozentpunkte laut Anleitung gelten. Bei 55 % Anzeige reicht der rechnerische Bereich von 52–58 % relativer Feuchte, bei 60 % von 57–63 %. Die Bereiche überlappen bei 57–58 % relativer Feuchte.
-**Direkt am Messpunkt prüfen — ThermoPro TP50 Digitales Thermo-Hygrometer**Digitales Thermo-Hygrometer mit 24h-Min-/Max-Speicher für Schlafzimmer, Wäscheecke und Keller.
+**Direkt am Messpunkt prüfen — ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer**Digitales Thermo-Hygrometer mit 24h-Min-/Max-Speicher für Schlafzimmer, Wäscheecke und Keller.
 Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 - Stelle beide Geräte am selben Ort auf gleicher Höhe nebeneinander. Für einen Vergleich der Raumluft wähle einen repräsentativen Platz abseits von Fenster, Heizung und kalter Außenwand. Lass beide Geräte sich bei gleicher Temperatur ausreichend akklimatisieren und lies sie bei stabilen Anzeigen gleichzeitig ab.

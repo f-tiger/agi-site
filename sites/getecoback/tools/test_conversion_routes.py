@@ -29,7 +29,7 @@ class ConversionRoutes(unittest.TestCase):
         self.assertIn('href="#kaufpruefung"',section)
         self.assertNotIn('amazon.de',section)
         self.assertIn('Andere Wärmeunterbetten mit Abschaltautomatik vergleichen',html)
-        self.assertEqual(html.count('https://www.amazon.de/s?k=Beurer+UB+60+W%C3%A4rmeunterbett+60W&amp;tag=getecoback-21'),1)
+        self.assertEqual(html.count('https://www.amazon.de/dp/B0CMD7HVS2?tag=getecoback-21'),1)
         self.assertNotRegex(md,r'https?://www\.amazon\.de/|getecoback-21')
 
     def test_heated_rack_article_separates_assumed_power_real_load_and_timer_choices(self):
@@ -329,7 +329,7 @@ class ModelIntent(unittest.TestCase):
             block = re.search(r'<!--' + marker + r'-->(.*?)<!--/' + marker + r'-->', rendered, re.S)[1]
             self.assertIn('MeacoDry Arete One 20L', block)
             self.assertIn('amazon.de/dp/B07KJX6RDK?tag=getecoback-21', block)
-            self.assertIn('MeacoDry+Arete+One+20L', block)
+            self.assertIn('amazon.de/dp/B093TK2M7F?tag=getecoback-21', block)
             self.assertNotRegex(block, r'PAC N90|MPPH-09CRN7|ChillFlex|data-eb-pu="calc"')
         self.assertNotIn('<!--EB_SIZER-->', rendered)
         self.assertNotIn('<!--EB_CLIMATE-->', rendered)

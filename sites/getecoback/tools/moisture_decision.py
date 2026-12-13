@@ -112,10 +112,10 @@ def block(en=False, slug=None):
         t('die UK-Daten gelten für One 20L. Deutsches Angebot, Stecker und Schlauch separat prüfen; Herstellerwerte belegen keine Laufzeit deiner Wäsche.',
           'the UK figures apply to One 20L. Check the German offer, plug and hose separately; manufacturer figures do not establish your laundry drying time.'),
         source(MEACO, t('Offizielle One-20L-Daten mit Messbedingungen', 'Official One 20L figures and test conditions')),
-        t('Amazon.de-Modellsuche. Treffer können andere Generationen oder Größen enthalten.',
-          'An Amazon.de model search. Results may include other generations or sizes.'),
-        'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21',
-        t('Exaktes Modell bei Amazon.de suchen*', 'Find exact model at Amazon.de*'))
+        t('Feste Amazon.de-Produktseite. Modell und aktuelle Angebotsdetails dort nochmals prüfen.',
+          'A fixed Amazon.de product page. Recheck the model and current offer details there.'),
+        'https://www.amazon.de/dp/B093TK2M7F?tag=getecoback-21',
+        t('Modell bei Amazon.de prüfen*', 'Check model at Amazon.de*'))
     winter = not en and slug == 'luftentfeuchter-ratgeber'
     if winter:
         from dehum_catalog import load
@@ -128,7 +128,7 @@ def block(en=False, slug=None):
             return (f'<div class="choice-candidate"><h4>{escape(p["name"])}</h4><p>{escape(p["reason"])}</p>'
                     f'<dl class="choice-facts">{facts}</dl><details data-choice-evidence><summary>Modellquelle öffnen</summary>'
                     f'<p><a href="{escape(p["source"])}">Messwerte bei Meaco Deutschland</a> · {p["checked"]}</p>'
-                    f'</details><small>Werbung · Modellsuche</small>{offer(p, choice=True)}</div>')
+                    f'</details><small>Werbung · Amazon.de-Produktseite</small>{offer(p, choice=True)}</div>')
         winter_products = ('<div data-market-de hidden><div class="choice-products">' +
                            ''.join(winter_candidate(p) for p in picks) + '</div></div>'
                            '<p data-market-other hidden>Die Messwerte stehen im Direktvergleich. Prüfe Angebote in deinem Land.</p>')

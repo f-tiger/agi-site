@@ -1,0 +1,112 @@
+{
+  "edition": "2026-09-19.3",
+  "site": "eco",
+  "urls": [
+    "https://getecoback.com/workbench/billlens.html",
+    "https://getecoback.com/workbench/appliancepayback.html",
+    "https://getecoback.com/workbench/homeenergy-log.html",
+    "https://getecoback.com/workbench.html",
+    "https://getecoback.com/en/workbench/billlens.html",
+    "https://getecoback.com/en/workbench/appliancepayback.html",
+    "https://getecoback.com/en/workbench/homeenergy-log.html",
+    "https://getecoback.com/en/workbench.html",
+    "https://getecoback.com/it/workbench/billlens.html",
+    "https://getecoback.com/it/workbench/appliancepayback.html",
+    "https://getecoback.com/it/workbench/homeenergy-log.html",
+    "https://getecoback.com/it/workbench.html"
+  ],
+  "records": [
+    {
+      "id": "billlens",
+      "lang": "de",
+      "url": "https://getecoback.com/workbench/billlens.html",
+      "title": "Stromtarife vergleichen",
+      "description": "Vergleichen Sie Stromkosten im ersten Jahr und danach anhand Ihrer eigenen Tarifdaten."
+    },
+    {
+      "id": "appliancepayback",
+      "lang": "de",
+      "url": "https://getecoback.com/workbench/appliancepayback.html",
+      "title": "Amortisation neuer Geräte berechnen",
+      "description": "Berechnen Sie, wann sich ein Gerätetausch bei drei Strompreisannahmen amortisiert."
+    },
+    {
+      "id": "homeenergy-log",
+      "lang": "de",
+      "url": "https://getecoback.com/workbench/homeenergy-log.html",
+      "title": "Stromzähler-Verbrauch berechnen",
+      "description": "Berechnen Sie aus kumulierten Zählerständen den Intervallverbrauch und Tagesdurchschnitt."
+    },
+    {
+      "id": "hub",
+      "lang": "de",
+      "url": "https://getecoback.com/workbench.html",
+      "title": "Praktische Aufgaben. Prüfbare Ergebnisse.",
+      "description": "Browser-Werkzeuge für Recherche, Betrieb, Energie, Sammlungen und Lernen."
+    },
+    {
+      "id": "billlens",
+      "lang": "en",
+      "url": "https://getecoback.com/en/workbench/billlens.html",
+      "title": "Compare annual electricity tariffs",
+      "description": "Compare first-year and recurring electricity costs using your actual tariff inputs."
+    },
+    {
+      "id": "appliancepayback",
+      "lang": "en",
+      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
+      "title": "Appliance replacement payback calculator",
+      "description": "Estimate replacement payback under three energy-price assumptions."
+    },
+    {
+      "id": "homeenergy-log",
+      "lang": "en",
+      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
+      "title": "Electricity meter usage log",
+      "description": "Turn cumulative meter readings into interval use and daily averages."
+    },
+    {
+      "id": "hub",
+      "lang": "en",
+      "url": "https://getecoback.com/en/workbench.html",
+      "title": "Useful work. Inspectable results.",
+      "description": "Practical browser tools for research, operations, energy, collecting and learning."
+    },
+    {
+      "id": "billlens",
+      "lang": "it",
+      "url": "https://getecoback.com/it/workbench/billlens.html",
+      "title": "Confronta le tariffe elettriche",
+      "description": "Confronta il costo elettrico del primo anno e degli anni successivi usando le tue tariffe."
+    },
+    {
+      "id": "appliancepayback",
+      "lang": "it",
+      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
+      "title": "Calcola il rientro del nuovo apparecchio",
+      "description": "Stima il tempo di rientro di una sostituzione con tre ipotesi sul prezzo elettrico."
+    },
+    {
+      "id": "homeenergy-log",
+      "lang": "it",
+      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
+      "title": "Calcola il consumo dal contatore",
+      "description": "Trasforma letture cumulative in consumi per intervallo e medie giornaliere."
+    },
+    {
+      "id": "hub",
+      "lang": "it",
+      "url": "https://getecoback.com/it/workbench.html",
+      "title": "Attività concrete. Risultati verificabili.",
+      "description": "Strumenti nel browser per ricerca, attività, energia, collezioni e apprendimento."
+    }
+  ],
+  "wired": [
+    "index.html",
+    "en/index.html",
+    "it/index.html",
+    "guide/stromkosten-rechner.html",
+    "guide/heizluefter-stromsparend.html",
+    "en/guide/portable-ac-running-cost.html"
+  ]
+}

@@ -2919,6 +2919,19 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizluefter-stromverbrauch.html
 
+## Was kosten 20 Minuten, zwei Stunden oder ein Abend?
+Vergleiche zuerst drei kurze Rechenbeispiele ohne Eingabe. Alle rechnen mit 2.000 W bei voller Heizleistung und einem frei gewählten Arbeitspreis von 0,40 €/kWh. Das ist kein aktueller Durchschnittstarif und keine Messung deines Geräts.
+**Reale Heizlüfter-Taktung in kWh nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
+20 Minuten · 0,27 €2 Stunden · 1,60 €4 Stunden · 3,20 €
+Die Auswahl lädt jeweils das vollständige Beispiel. Für deinen Tarif oder eine andere Leistung öffne die Einstellungen.
+
+100 % bedeutet ununterbrochen mit der eingestellten Leistung. Eine kleinere Prozentzahl ist eine Annahme, keine garantierte Thermostat-Ersparnis. Für tatsächliche Kosten den gesamten kWh-Verbrauch messen; Standby und Lüfternachlauf fehlen in der Leistungsrechnung.
+**Erst den Zweck prüfen:** Kurzzeitige Zusatzwärme ist eine andere Aufgabe als Raumheizung über viele Stunden. Eine niedrigere Wattzahl beweist weder gleiche Wärme noch niedrigere Gesamtkosten. Feuchte Wäsche gehört nicht auf das Heizgerät; dafür gibt es den [Vergleich für eine gleich trockene Ladung](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html).
+[Tatsächlichen Verbrauch messen](https://getecoback.com/strommess-protokoll.html) · [Vor einem Neukauf: Heizarten vergleichen](https://getecoback.com/guide/heizkosten-vergleich-rechner.html) · [Verbraucherzentrale: Vorsicht bei Sparversprechen für Steckdosen-Heizgeräte](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/stromsparboxen-und-heizluefter-fuer-steckdosen-ohne-spareffekt-78391)
+Die drei Beispielkosten oben funktionieren ohne JavaScript. Formel: W ÷ 1.000 × Stunden × Heizanteil ÷ 100 × €/kWh × Tage. 20 Minuten sind ein Drittel einer Stunde: 2 kW × ⅓ h × 0,40 €/kWh = rund 0,27 €. Eigene Werte lassen sich mit JavaScript berechnen.
+
 Der Heizlüfter ist das klassische „schnell warm"-Gerät: 25 Euro im Baumarkt, einstecken, und nach Sekunden kommt Wärme. Was auf dem Preisschild nicht steht: Er ist eines der stromhungrigsten Geräte im Haushalt. Bevor du ihn im Herbst wieder täglich laufen lässt, lohnt der Blick auf die Zahlen — sie sind einfach zu rechnen und ziemlich eindeutig. Hier bekommst du die Kosten pro Stunde, pro Abend und pro Monat für alle gängigen Wattzahlen, die Formel zum Nachrechnen mit deinem eigenen Tarif und eine ehrliche Antwort auf die Frage, wann sich das Gerät trotzdem lohnt.
 
 **Kurz gesagt:** Ein Heizlüfter auf voller Stufe zieht meist **2000 Watt = 2 kWh pro Stunde**. Bei einem Strompreis von ~40 ct/kWh sind das rund **0,80 € pro Stunde**. Läuft er 4 Stunden am Tag, kostet das etwa **3,20 € pro Tag** — hochgerechnet **~96 € pro Monat**. Als Dauerheizung ist er damit viel zu teuer; als kurzzeitige Zusatzheizung (Bad am Morgen, Übergangszeit) ist er völlig okay.
@@ -4236,7 +4249,7 @@ Es kann den Stromverbrauch senken, wenn es die Einschaltzeit verkürzt. Wie viel
 ## Eine vorhandene Platte nach Raumtemperatur schalten
 **Trotec BN30 Steckdosenthermostat**Prüfe zuerst, ob die Platte nach einer Stromunterbrechung wieder heizt und der Hersteller eine externe Schaltung erlaubt. Danach die zulässige Schaltlast des BN30 mit dem Typenschild abgleichen.
 Modellunterlagen prüfen
-Preis & Verfügbarkeit auf Amazon.de prüfen *
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -7432,7 +7445,7 @@ Luftentfeuchter ansehen →
 ## Für den Waschkeller den Strombedarf durchrechnen
 **Trotec TTK 53 E**Vergleiche die Laufzeit mit deinem eigenen Tarif. Aus der Raumfläche allein ergibt sich keine tägliche Entzugsmenge.
 Modellunterlagen prüfen
-Preis & Verfügbarkeit auf Amazon.de prüfen *
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -7995,7 +8008,7 @@ Redaktionell geprüft am 30. Oktober 2026. Technische Einordnung anhand öffentl
 ## Kälter als der dokumentierte Prüfpunkt?
 **Meaco DD8L Junior Adsorptionsentfeuchter**Beim DD8L Junior übernimmt ein Adsorptionsrotor den Feuchteentzug. Vergleiche Einsatztemperatur, Stromaufnahme und Ablauf für deinen Keller. Bei nassen Wänden zuerst die Ursache klären.
 Modellunterlagen prüfen
-Preis & Verfügbarkeit auf Amazon.de prüfen *
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ## Herstellerdaten vor dem Kauf prüfen
 **So vergleichst du die Herstellerdaten**
@@ -8625,7 +8638,7 @@ Kostenlose Ratgeber · EUR · Redaktion geprüft · 2026-11-26
 ## Zwei Hygrometer zeigen 55 % und 60 % – passt das zur Toleranz?
 
 Ja, sofern für beide Messungen jeweils ±3 Prozentpunkte laut Anleitung gelten. Bei 55 % Anzeige reicht der rechnerische Bereich von 52–58 % relativer Feuchte, bei 60 % von 57–63 %. Die Bereiche überlappen bei 57–58 % relativer Feuchte.
-**Direkt am Messpunkt prüfen — ThermoPro TP50 Digitales Thermo-Hygrometer**Digitales Thermo-Hygrometer mit 24h-Min-/Max-Speicher für Schlafzimmer, Wäscheecke und Keller.
+**Direkt am Messpunkt prüfen — ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer**Digitales Thermo-Hygrometer mit 24h-Min-/Max-Speicher für Schlafzimmer, Wäscheecke und Keller.
 Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 - Stelle beide Geräte am selben Ort auf gleicher Höhe nebeneinander. Für einen Vergleich der Raumluft wähle einen repräsentativen Platz abseits von Fenster, Heizung und kalter Außenwand. Lass beide Geräte sich bei gleicher Temperatur ausreichend akklimatisieren und lies sie bei stabilen Anzeigen gleichzeitig ab.
@@ -11773,7 +11786,7 @@ Neues tado° X-System mit enthaltener Bridge
 **Betrieb und Funktionen:** Abnehmbarer, per USB-C ladbarer Akku. Die kostenlose App enthält Zeitpläne; zusätzliche Automatisierungen können das optionale AI-Assist-Abo benötigen. Gewünschte Funktion vor dem Kauf prüfen.
 **Vor der Bestellung:** tado° X und die V3+-Geräte/Internet Bridge sind nicht miteinander kompatibel. Die V3+-Ventiltabelle auf dieser Seite bestätigt keine Passung für X. In diesem Starter Kit ist kein Heizkreis-Regler für die Therme enthalten. Die Bridge X verbindet die Geräte mit dem Netzwerk. Wer Wärme für einen anderen Raum anfordern will, prüft die Anlagenregelung vor Bestellung.
 [tado°: X Starter Kit, Packung und Kompatibilität](https://shop.tado.com/products/smart-radiator-thermostat-x-starter-kit-1) · geprüft am 2026-11-12
-Werbung · tado° Smartes Heizkörper-Thermostat X – Starter KitPreis & Verfügbarkeit auf Amazon.de prüfen *
+Werbung · tado° Smartes Heizkörper-Thermostat X – Starter KitAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### Bosch Heizkörper-Thermostat II [+M]
 Vorhandenes Bosch-System oder geprüftes Matter-System nutzen
@@ -11784,7 +11797,7 @@ Vorhandenes Bosch-System oder geprüftes Matter-System nutzen
 [Für Bosch II [+M]: Danfoss RA, RAV und RAVL abgleichen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#bosch-ii-m-danfoss-adapter)
 [Bosch II [+M] zeigt E03? Kalibrierung prüfen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#bosch-ii-m-e03)
 [Bosch: Modellvarianten und Systemfunktionen](https://www.bosch-smarthome.com/de/de/produkte/heizung/heizkoerper-thermostat/) · [Bosch: Anleitung II [+M], Matter-/Thread-Anforderungen](https://www.bosch-smarthome.com/res/web/produkt/heizkoerper-thermostat2/pdf/8-750-002-924_BTH-RAD_OM_11L.pdf) · geprüft am 2026-11-12
-Werbung · Bosch Heizkörper-Thermostat II [+M]Preis & Verfügbarkeit auf Amazon.de prüfen *
+Werbung · Bosch Heizkörper-Thermostat II [+M]Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### FRITZ!Smart Thermo 302 · Artikel 20003120
 Passende FRITZ!Box mit DECT bereits vorhanden
@@ -11794,7 +11807,7 @@ Passende FRITZ!Box mit DECT bereits vorhanden
 **Vor der Bestellung:** Artikelnummer 20003120 und Paketinhalt abgleichen. Nicht allein aus dem Namen FRITZ! oder einem M30-Anschluss auf System- oder Ventilkompatibilität schließen.
 [Für FRITZ! 302: Danfoss-Adapter und Lieferumfang prüfen](https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html#fritz-302-danfoss-adapter)
 [FRITZ!: Thermo 302, Voraussetzungen und Lieferumfang](https://fritz.com/products/fritz-smart-thermo-302-20003120) · geprüft am 2026-11-12
-Werbung · FRITZ!Smart Thermo 302 · Artikel 20003120Preis & Verfügbarkeit auf Amazon.de prüfen *
+Werbung · FRITZ!Smart Thermo 302 · Artikel 20003120Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### TP-Link Kasa KE100: Einzelkopf oder KE100 KIT?
 Vorhandenen KH100 erweitern oder erstmals ein Kasa-System einrichten
@@ -11803,7 +11816,7 @@ Vorhandenen KH100 erweitern oder erstmals ein Kasa-System einrichten
 **Betrieb und Funktionen:** Der KE100 verwendet zwei AA/LR6-Batterien. Für die in der Hersteller-FAQ beschriebene Fenstererkennung wird ein separater Tapo T110 am selben Kasa-Hub benötigt.
 **Vor der Bestellung:** TP-Link nennt M30 × 1,5 als Anschluss und dokumentiert Adapter für weitere Ventile. Gleiche Ventil und Inhalt des konkreten EU-Angebots ab. Erst bei bestätigtem Ventil und passendem Paket bestellen.
 [TP-Link: KE100 KIT mit KH100, Lieferumfang und Matter](https://www.tp-link.com/de/home-networking/smart-thermostat/ke100-kit/) · [TP-Link: Kasa-App, Hub, Funk und Fensterkontakt](https://www.tp-link.com/de/support/faq/3602/) · geprüft am 2026-11-27
-Werbung · KE100 Einzelkopf ohne HubPreis & Verfügbarkeit auf Amazon.de prüfen *
+Werbung · KE100 Einzelkopf ohne HubAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 Werbung · KE100 KIT mit KH100 HubAktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
 
 ### Deutschland, Österreich oder Schweiz?
@@ -22963,16 +22976,16 @@ Levoit US purifier models, original filter names, official sources and last chec
 
 | Exact purifier model | Manufacturer filter name | Source and limits | Last source check |
 | --- | --- | --- | --- |
-| Levoit Core 200S-P | Levoit Core 200S®-P 3-Stage Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit Core 400S-P | Levoit Core® 400S-P 3-Stage Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit LV-H132 | Levoit LV-H132 Air Purifier Replacement FilterPart number: LV-H132-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit LV-H133 | Levoit LV-H133 Tower Air Purifier Replacement FilterPart number: LV-H133-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit LV-PUR131 | Levoit LV-PUR131 Air Purifier Replacement FilterPart number: LV-PUR131-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit LV-PUR131S | Levoit LV-PUR131 Air Purifier Replacement FilterPart number: LV-PUR131-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit Vista 200 | Levoit Vista 200 Air Purifier Replacement FilterPart number: Vista 200-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit Vital 100 | Levoit Vital 100 Air Purifier Replacement FilterPart number: Vital 100-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit Vital 100S-P | Vital 100S Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
-| Levoit Vital 200S-P | Vital 200S Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-12Manufacturer listing checked |
+| Levoit Core 200S-P | Levoit Core 200S®-P 3-Stage Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit Core 400S-P | Levoit Core® 400S-P 3-Stage Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit LV-H132 | Levoit LV-H132 Air Purifier Replacement FilterPart number: LV-H132-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit LV-H133 | Levoit LV-H133 Tower Air Purifier Replacement FilterPart number: LV-H133-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit LV-PUR131 | Levoit LV-PUR131 Air Purifier Replacement FilterPart number: LV-PUR131-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit LV-PUR131S | Levoit LV-PUR131 Air Purifier Replacement FilterPart number: LV-PUR131-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit Vista 200 | Levoit Vista 200 Air Purifier Replacement FilterPart number: Vista 200-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit Vital 100 | Levoit Vital 100 Air Purifier Replacement FilterPart number: Vital 100-RF | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit Vital 100S-P | Vital 100S Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
+| Levoit Vital 200S-P | Vital 200S Replacement FilterConsumer part number not established in this record | Official manufacturer listingUS official source. Exact listed model only; confirm the full device label and seller listing. Manufacturer interval, where shown, varies with usage. | 2026-12-13Manufacturer listing checked |
 
 ## What this lookup can tell you
 It connects an exact model name with a replacement filter named by its manufacturer. It does not measure filtration performance, authenticate a seller or confirm that a marketplace result is the right item.
@@ -22995,3 +23008,16 @@ MCP-Server für Assistenten: https://getecoback.com/mcp
 Source: manufacturer documentation, not a physical fit or performance test. The HTML finder contains disclosed affiliate searches; this text view contains none.
 
 ---
+
+<!-- workbench:start -->
+## Practical browser tools — localized methods and examples
+- [Stromtarife vergleichen](https://getecoback.com/workbench/billlens.html) [de]: Vergleichen Sie Stromkosten im ersten Jahr und danach anhand Ihrer eigenen Tarifdaten. Text: https://getecoback.com/workbench/billlens.md
+- [Amortisation neuer Geräte berechnen](https://getecoback.com/workbench/appliancepayback.html) [de]: Berechnen Sie, wann sich ein Gerätetausch bei drei Strompreisannahmen amortisiert. Text: https://getecoback.com/workbench/appliancepayback.md
+- [Stromzähler-Verbrauch berechnen](https://getecoback.com/workbench/homeenergy-log.html) [de]: Berechnen Sie aus kumulierten Zählerständen den Intervallverbrauch und Tagesdurchschnitt. Text: https://getecoback.com/workbench/homeenergy-log.md
+- [Compare annual electricity tariffs](https://getecoback.com/en/workbench/billlens.html) [en]: Compare first-year and recurring electricity costs using your actual tariff inputs. Text: https://getecoback.com/en/workbench/billlens.md
+- [Appliance replacement payback calculator](https://getecoback.com/en/workbench/appliancepayback.html) [en]: Estimate replacement payback under three energy-price assumptions. Text: https://getecoback.com/en/workbench/appliancepayback.md
+- [Electricity meter usage log](https://getecoback.com/en/workbench/homeenergy-log.html) [en]: Turn cumulative meter readings into interval use and daily averages. Text: https://getecoback.com/en/workbench/homeenergy-log.md
+- [Confronta le tariffe elettriche](https://getecoback.com/it/workbench/billlens.html) [it]: Confronta il costo elettrico del primo anno e degli anni successivi usando le tue tariffe. Text: https://getecoback.com/it/workbench/billlens.md
+- [Calcola il rientro del nuovo apparecchio](https://getecoback.com/it/workbench/appliancepayback.html) [it]: Stima il tempo di rientro di una sostituzione con tre ipotesi sul prezzo elettrico. Text: https://getecoback.com/it/workbench/appliancepayback.md
+- [Calcola il consumo dal contatore](https://getecoback.com/it/workbench/homeenergy-log.html) [it]: Trasforma letture cumulative in consumi per intervallo e medie giornaliere. Text: https://getecoback.com/it/workbench/homeenergy-log.md
+<!-- workbench:end -->

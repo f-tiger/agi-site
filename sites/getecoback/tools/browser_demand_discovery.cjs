@@ -17,7 +17,7 @@ async function checkExactDelonghiPurchase(page,base){
   ['delonghi-pac-n90-test','n90-angebot','https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21'],
   ['pinguino-pac-ex105-test','ex105-angebot','https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&tag=getecoback-21'],
   ['comfee-mpph-09crn7-test','comfee-angebot','https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21'],
-  ['pro-breeze-luftentfeuchter-test','pro-breeze-12l-modellwahl','https://www.amazon.de/s?k=Pro+Breeze+PB-06+12L+Luftentfeuchter&tag=getecoback-21'],
+  ['pro-breeze-luftentfeuchter-test','pro-breeze-12l-modellwahl','https://www.amazon.de/dp/B073XPF4JD?tag=getecoback-21'],
  ];
  for(const [slug,anchor,href] of outcomes){
   await page.goto(base+'/guide/'+slug+'.html?__ci=1#'+anchor);
@@ -30,7 +30,7 @@ async function checkExactDelonghiPurchase(page,base){
   assert(await offer.locator('a[href="#raumgroesse"]').isVisible(),'The fit check precedes the shop decision');
   if(anchor==='pro-breeze-12l-modellwahl'){
    assert(await page.getByText('PB-D-06W-W-EU',{exact:true}).first().isVisible(),'The app-specific type is visible without scripting');
-   assert.equal(await page.locator('a[href^="https://www.amazon.de/"]').count(),1,'Single approved Pro Breeze search');
+   assert.equal(await page.locator('a[href^="https://www.amazon.de/"]').count(),1,'Single approved Pro Breeze offer');
   }
   if(anchor==='comfee-angebot'){
    const offer=page.locator('#'+anchor);
@@ -74,7 +74,8 @@ async function checkExactDelonghiPurchase(page,base){
  const boschFacts=await boschFilter.innerText();
  for(const phrase of ['Staubfilter im Lufteintrittsgitter integriert','7733703602','2er-Pack','verschiebe den Kauf']) assert(boschFacts.includes(phrase),phrase);
  const winterData=JSON.parse(require('node:fs').readFileSync(path.join(__dirname,'../data/winter-products-de.json'),'utf8'));
- const boschItem=winterData.find(x=>x.id==='bosch-d4000-eu');
+ const dehumData=JSON.parse(require('node:fs').readFileSync(path.join(__dirname,'../data/dehum-catalog.json'),'utf8'));
+ const boschItem=winterData.find(x=>x.id==='bosch-d4000-eu')||dehumData.products.find(x=>x.id==='bosch-d4000-eu');
  const expectedBoschHref=boschItem&&boschItem.asin?`https://www.amazon.de/dp/${boschItem.asin}?tag=getecoback-21`:'https://www.amazon.de/s?k=Bosch+Dry+4000+D4000-EU+Luftentfeuchter&tag=getecoback-21';
  const boschMerchant=boschCard.locator('[data-catalog-commerce] a[rel~="sponsored"]');
  assert.equal(await boschMerchant.getAttribute('href'),expectedBoschHref);

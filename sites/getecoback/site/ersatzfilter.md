@@ -42,8 +42,8 @@ Gerätemodell, genauer Filter, Herstellerquelle und letzter Quellencheck
 
 | Genaues Gerät | Ersatzfilter | Quelle und Grenzen | Quellencheck |
 | --- | --- | --- | --- |
-| Levoit Core 300S | Levoit Standard Ersatzfilter für Core 300(S) LuftreinigerVariante: Standardfilter | [Deutsche Herstellerquelle](https://levoit.de/products/levoit-core-300-und-core-300s-ersatzfilter-hepa-filter)Hier nur Core 300S ohne Pro-Zusatz und die Option Standardfilter. Spezialfilter und andere Modellzusätze separat prüfen. | 2026-12-12Herstellerzuordnung geprüft |
-| Beurer LR 401 | LR 400/401/405 FilterVariante: Ersatzfilter 69309Artikelnummer: 69309 | [Deutsche Herstellerquelle](https://www.beurer.com/de/p/69309/)Hier nur LR 401. Die Ersatzfilterseite nennt LR 400 und LR 401 ausdrücklich; der Titel allein wird nicht als Nachweis für LR 405 verwendet. Nicht mit dem LR-500-Filter gleichsetzen. | 2026-12-12Herstellerzuordnung geprüft |
+| Levoit Core 300S | Levoit Standard Ersatzfilter für Core 300(S) LuftreinigerVariante: Standardfilter | [Deutsche Herstellerquelle](https://levoit.de/products/levoit-core-300-und-core-300s-ersatzfilter-hepa-filter)Hier nur Core 300S ohne Pro-Zusatz und die Option Standardfilter. Spezialfilter und andere Modellzusätze separat prüfen. | 2026-12-13Herstellerzuordnung geprüft |
+| Beurer LR 401 | LR 400/401/405 FilterVariante: Ersatzfilter 69309Artikelnummer: 69309 | [Deutsche Herstellerquelle](https://www.beurer.com/de/p/69309/)Hier nur LR 401. Die Ersatzfilterseite nennt LR 400 und LR 401 ausdrücklich; der Titel allein wird nicht als Nachweis für LR 405 verwendet. Nicht mit dem LR-500-Filter gleichsetzen. | 2026-12-13Herstellerzuordnung geprüft |
 
 ## Vor dem nächsten Filterkauf
 Ein Datum allein ist kein Wechselgrund. Prüfe zuerst Geräteanzeige, Anleitung und Zustand. Reinigung und Austausch sind unterschiedliche Tätigkeiten.

@@ -21,7 +21,7 @@ const candidates=[
   'https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7',
   'https://www.feelcomfee.com/content/dam/comfee-aem/de/produkte/klimatisieren-heizen/mddf-20den7/comfee-MDDF-20DEN7-Datenblatt.pdf#page=2',
   'https://www.feelcomfee.com/content/dam/comfee-aem/global/products/heating-cooling/dehumidifier-mddf-20den7/DF-Owners-Manual.pdf']},
- {name:'MeacoDry Arete One 20L',href:'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21',sources:[
+ {name:'MeacoDry Arete One 20L',href:'https://www.amazon.de/dp/B093TK2M7F?tag=getecoback-21',sources:[
   'https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier']}
 ];
 let checks=0;
@@ -66,7 +66,7 @@ async function cards(root,lang,label){
  const visible=root.locator('.choice-candidate:visible');assert.equal(await visible.count(),2,label+' exactly two visible candidates');checks++;
  const winter=label.startsWith('/guide/luftentfeuchter-ratgeber.html');
  const winterModels=[
-  ['MeacoDry Arete One 20L','https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21','one-20l','3,4 L/Tag · 180 W','8,5 L/Tag · 216 W'],
+  ['MeacoDry Arete One 20L','https://www.amazon.de/dp/B093TK2M7F?tag=getecoback-21','one-20l','3,4 L/Tag · 180 W','8,5 L/Tag · 216 W'],
   ['MeacoDry Arete Two 12L','https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21','two-12l','1,97 L/Tag · 111 W','5,4 L/Tag · 136 W']
  ];
  const headings=[];
@@ -186,7 +186,7 @@ async function cards(root,lang,label){
    await page.setViewportSize({width:320,height:844});
    const laundry='/guide/waesche-trocknen-wohnung.html';
    const lesson='/waeschetrockner-oder-luftentfeuchter.html';
-   for(const [model,name] of [['bosch-d4000-eu','D4000-EU'],['stadler-lukas','L-031E']]){
+   for(const [model,name,expectedPath] of [['bosch-d4000-eu','D4000-EU','/dp/B0DLL2P9ZQ'],['stadler-lukas','L-031E','/s']]){
     const anchor='#modell-'+model;
     await page.goto(origin+laundry+'?__probe=1');
     await page.locator('[data-laundry-model-routes] a[href="'+anchor+'"]').click();
@@ -197,9 +197,9 @@ async function cards(root,lang,label){
     check(bounds&&bounds.y>=0&&bounds.y+bounds.height<=844,anchor+' heading in mobile viewport');
     check(await card.isVisible()&&(await card.innerText()).includes(name),anchor+' exact model on arrival');
     const merchant=new URL(await card.locator('a[rel~=sponsored]').getAttribute('href'));
-    check(merchant.hostname==='www.amazon.de'&&merchant.pathname==='/s'&&
-      merchant.searchParams.get('k').includes(name)&&merchant.searchParams.get('tag')==='getecoback-21',
-      anchor+' original exact-model merchant search');
+    check(merchant.hostname==='www.amazon.de'&&merchant.pathname===expectedPath&&
+      (expectedPath!=='/s'||merchant.searchParams.get('k').includes(name))&&merchant.searchParams.get('tag')==='getecoback-21',
+      anchor+' verified merchant destination');
     await layout(page,anchor+' 320px');
    }
    await page.locator('[data-laundry-model-routes] a[href$="#lc-measurement"]').click();

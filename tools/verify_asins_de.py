@@ -62,10 +62,12 @@ UNAVAILABLE_RE = re.compile(
     re.I,
 )
 
-# Model token rules for exact matching when residential HTTP 200 succeeds
+# Model token rules for exact matching when residential HTTP 200 succeeds.
+# Pipe-delimited groups ("a|b") match if ANY alias appears (supporting brand renames such as
+# TempPro <- ThermoPro and FRITZ!Smart Thermo 302 <- FRITZ!DECT 302).
 REQUIRED_TOKENS: dict[str, tuple[str, ...]] = {
-    "tp50": ("thermopro", "tp50"),
-    "tp357": ("thermopro", "tp357"),
+    "tp50": ("thermopro|temppro", "tp50"),
+    "tp357": ("thermopro|temppro", "tp357"),
     "govee-h5075": ("govee", "h5075"),
     "switchbot-meter": ("switchbot", "meter"),
     "pm-231-e": ("brennenstuhl", "231"),
@@ -83,9 +85,9 @@ REQUIRED_TOKENS: dict[str, tuple[str, ...]] = {
     "dd8l-junior": ("meaco", "dd8l"),
     "hd75": ("beurer", "hd", "75"),
     "beurer-ub60": ("beurer", "ub", "60"),
-    "desk-ir-panel": ("fußwärmer",),
-    "ir600": ("könighaus", "600"),
-    "fritz-302": ("fritz", "302"),
+    "desk-ir-panel": ("mi-heat|fußwärmer|fusswaermer|schreibtisch",),
+    "ir600": ("könighaus|koenighaus", "600"),
+    "fritz-302": ("fritz", "smart thermo 302|dect 302|302"),
     "homematic-ip-evo": ("homematic", "evo"),
     "tado-x-starter": ("tado", "thermostat", "x"),
     "bosch-ii-m": ("bosch", "thermostat", "ii"),
@@ -143,6 +145,17 @@ def extract_title(doc: str) -> str:
     return ""
 
 
+def _token_matches(token_rule: str, title_cf: str, norm_title: str) -> bool:
+    for alt in token_rule.split("|"):
+        a_cf = alt.strip().casefold()
+        if not a_cf:
+            continue
+        a_norm = a_cf.replace("ö", "oe").replace("ä", "ae").replace("ü", "ue")
+        if a_cf in title_cf or a_norm in norm_title:
+            return True
+    return False
+
+
 def verify_dp(asin: str, tokens: tuple[str, ...], timeout: int = 12) -> dict[str, object]:
     url = f"https://www.amazon.de/dp/{asin}"
     status, doc = fetch_amazon_url(url, timeout=timeout)
@@ -159,13 +172,9 @@ def verify_dp(asin: str, tokens: tuple[str, ...], timeout: int = 12) -> dict[str
         availability_zone = avail_m.group(1)
     if UNAVAILABLE_RE.search(availability_zone):
         return {"status": 200, "outcome": "unavailable", "title": title}
-    norm_title = title.casefold().replace("ö", "oe").replace("ä", "ae").replace("ü", "ue")
-    missing = [
-        tok
-        for tok in tokens
-        if tok.casefold() not in title.casefold()
-        and tok.casefold().replace("ö", "oe").replace("ä", "ae").replace("ü", "ue") not in norm_title
-    ]
+    title_cf = title.casefold()
+    norm_title = title_cf.replace("ö", "oe").replace("ä", "ae").replace("ü", "ue")
+    missing = [tok for tok in tokens if not _token_matches(tok, title_cf, norm_title)]
     if missing:
         return {"status": 200, "outcome": "title_mismatch", "title": title, "missing": missing}
     return {"status": 200, "outcome": "verified_live_200", "title": title}
@@ -249,13 +258,34 @@ def main() -> int:
                 item["linkStatus"] = "verified-de-offer"
                 res_record = {"id": pid, "name": item["name"], "asin": asin, "asin_verified": True, "outcome": outcome, "title": chk.get("title", "")}
             elif outcome in ("not_found_404", "unavailable", "title_mismatch"):
-                # Live residential proof that ASIN is dead/OOS/mismatched -> fallback to narrow SKU search
-                if args.apply:
-                    item["asin"] = None
-                    item["asin_verified"] = False
-                    item["amazonUrl"] = build_narrow_search_url(query)
-                    item["linkStatus"] = "model-search"
-                res_record = {"id": pid, "name": item["name"], "asin": None if args.apply else asin, "asin_verified": False, "outcome": outcome, "title": chk.get("title", "")}
+                backup_asin = item.get("backupAsin")
+                promoted_backup = False
+                if backup_asin and backup_asin != asin:
+                    time.sleep(0.25)
+                    bchk = verify_dp(backup_asin, tokens, timeout=args.timeout)
+                    if bchk["outcome"] == "verified_live_200":
+                        promoted_backup = True
+                        if args.apply:
+                            item["asin"] = backup_asin
+                            item["asin_verified"] = True
+                            item["amazonUrl"] = f"https://www.amazon.de/dp/{backup_asin}?tag={TAG}"
+                            item["linkStatus"] = "verified-de-offer"
+                        res_record = {
+                            "id": pid,
+                            "name": item["name"],
+                            "asin": backup_asin if args.apply else asin,
+                            "asin_verified": True,
+                            "outcome": "verified_backup_live_200",
+                            "title": bchk.get("title", ""),
+                        }
+                if not promoted_backup:
+                    # Live residential proof that primary (and backup) ASIN is dead/OOS -> fallback to narrow SKU search
+                    if args.apply:
+                        item["asin"] = None
+                        item["asin_verified"] = False
+                        item["amazonUrl"] = build_narrow_search_url(query)
+                        item["linkStatus"] = "model-search"
+                    res_record = {"id": pid, "name": item["name"], "asin": None if args.apply else asin, "asin_verified": False, "outcome": outcome, "title": chk.get("title", "")}
             else:
                 res_record = {"id": pid, "name": item["name"], "asin": asin, "asin_verified": bool(item.get("asin_verified", True)), "outcome": outcome}
             time.sleep(0.25)

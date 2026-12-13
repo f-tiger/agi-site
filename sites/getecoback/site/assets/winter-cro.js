@@ -102,7 +102,7 @@
         badge: "Reale kWh je Trocknungsladung messen",
         name: "Brennenstuhl Primera-Line PM 231 E",
         desc: "Steckdosen-Leistungsmesser (Art. 1506600): Taktung, kWh und Euro-Tarif direkt am eigenen Gerät ablesen.",
-        url: "https://www.amazon.de/s?k=Brennenstuhl+Primera-Line+PM+231+E+1506600&tag=" + TAG,
+        url: "https://www.amazon.de/dp/B007459MH6?tag=" + TAG,
       },
     ],
     thermostat: [
@@ -118,7 +118,7 @@
         badge: "Altbau-Ventil vor Montage sichern",
         name: "Danfoss RA / RAV / RAVL Metall-Adapter-Set",
         desc: "Massiver Metall-Klemmadapter auf M30 × 1,5 mm statt rutschender Kunststoffringe.",
-        url: "https://www.amazon.de/s?k=Danfoss+RA+RAV+RAVL+Metall+Adapter+M30x1.5&tag=" + TAG,
+        url: "https://www.amazon.de/dp/B0H9Y22N91?tag=" + TAG,
       },
     ],
     dehum: [
@@ -132,9 +132,9 @@
       {
         slug: "tp50",
         badge: "Feuchteziel vorab kontrollieren",
-        name: "ThermoPro TP50 Digitales Thermo-Hygrometer",
+        name: "ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer",
         desc: "24h-Min-/Max-Speicher für relative Feuchte (% RH) und Raumtemperatur am Stellplatz.",
-        url: "https://www.amazon.de/s?k=ThermoPro+TP50+Thermo+Hygrometer&tag=" + TAG,
+        url: "https://www.amazon.de/dp/B0G1M6TKD4?tag=" + TAG,
       },
     ],
     heating: [
@@ -150,7 +150,7 @@
         badge: "Tatsächliche Watt & Taktung nachmessen",
         name: "Brennenstuhl Primera-Line PM 231 E",
         desc: "Misst reale Leistungsaufnahme, Standby und kWh-Kosten direkt zwischen Steckdose und Gerät.",
-        url: "https://www.amazon.de/s?k=Brennenstuhl+Primera-Line+PM+231+E+1506600&tag=" + TAG,
+        url: "https://www.amazon.de/dp/B007459MH6?tag=" + TAG,
       },
     ],
   };

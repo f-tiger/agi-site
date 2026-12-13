@@ -404,6 +404,11 @@
       "mode": "consent"
     },
     {
+      "file": "en/members.html",
+      "mode": "excluded",
+      "reason": "private-account-portal"
+    },
+    {
       "file": "en/solution-calculator.html",
       "url": "https://getecoback.com/en/solution-calculator.html",
       "mode": "consent"
@@ -411,6 +416,26 @@
     {
       "file": "en/winter-energy-saving.html",
       "url": "https://getecoback.com/en/winter-energy-saving.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/workbench/appliancepayback.html",
+      "url": "https://getecoback.com/en/workbench/appliancepayback.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/workbench/billlens.html",
+      "url": "https://getecoback.com/en/workbench/billlens.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/workbench/homeenergy-log.html",
+      "url": "https://getecoback.com/en/workbench/homeenergy-log.html",
+      "mode": "consent"
+    },
+    {
+      "file": "en/workbench.html",
+      "url": "https://getecoback.com/en/workbench.html",
       "mode": "consent"
     },
     {
@@ -1424,8 +1449,33 @@
       "mode": "consent"
     },
     {
+      "file": "it/members.html",
+      "mode": "excluded",
+      "reason": "private-account-portal"
+    },
+    {
       "file": "it/risparmio-energia-inverno.html",
       "url": "https://getecoback.com/it/risparmio-energia-inverno.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/workbench/appliancepayback.html",
+      "url": "https://getecoback.com/it/workbench/appliancepayback.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/workbench/billlens.html",
+      "url": "https://getecoback.com/it/workbench/billlens.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/workbench/homeenergy-log.html",
+      "url": "https://getecoback.com/it/workbench/homeenergy-log.html",
+      "mode": "consent"
+    },
+    {
+      "file": "it/workbench.html",
+      "url": "https://getecoback.com/it/workbench.html",
       "mode": "consent"
     },
     {
@@ -1457,6 +1507,11 @@
       "file": "mcp.html",
       "url": "https://getecoback.com/mcp.html",
       "mode": "consent"
+    },
+    {
+      "file": "members.html",
+      "mode": "excluded",
+      "reason": "private-account-portal"
     },
     {
       "file": "nl/ventilatie-of-luchtontvochtiger.html",
@@ -1556,6 +1611,26 @@
     {
       "file": "wohnkosten-werkstatt.html",
       "url": "https://getecoback.com/wohnkosten-werkstatt.html",
+      "mode": "consent"
+    },
+    {
+      "file": "workbench/appliancepayback.html",
+      "url": "https://getecoback.com/workbench/appliancepayback.html",
+      "mode": "consent"
+    },
+    {
+      "file": "workbench/billlens.html",
+      "url": "https://getecoback.com/workbench/billlens.html",
+      "mode": "consent"
+    },
+    {
+      "file": "workbench/homeenergy-log.html",
+      "url": "https://getecoback.com/workbench/homeenergy-log.html",
+      "mode": "consent"
+    },
+    {
+      "file": "workbench.html",
+      "url": "https://getecoback.com/workbench.html",
       "mode": "consent"
     }
   ]

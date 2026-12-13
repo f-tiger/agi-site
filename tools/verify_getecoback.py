@@ -45,10 +45,10 @@ KNOWN_BRAND_TOKENS = {
     "heyner", "hindermann", "homematic", "hoomee", "kaercher", "kärcher", "kasa",
     "klarstein", "koenighaus", "könighaus", "konstsmide", "leifheit", "levoit",
     "lichtblick", "liqui", "meaco", "meacodry", "meacofan", "mellerud", "midea",
-    "miele", "miody", "ninja", "philips", "pingi", "pro", "remko", "roborock",
+    "miele", "mi-heat", "miody", "ninja", "philips", "pingi", "pro", "remko", "roborock",
     "roehm", "röhm", "rothenberger", "rowenta", "ruffwear", "sauermann",
     "schmidbauer", "schneider", "severin", "songmics", "stabila", "stadler",
-    "stiebel", "suntec", "swirl", "switchbot", "tado", "tapo", "tefal", "tesa",
+    "stiebel", "suntec", "swirl", "switchbot", "tado", "tapo", "tefal", "temppro", "tesa",
     "tesamoll", "tfa", "thermopro", "tineco", "tp-link", "trixie", "trotec",
     "velux", "wenko", "westinghouse", "3m",
 }

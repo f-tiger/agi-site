@@ -213,8 +213,66 @@
   });
 })();
 </script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var refHost = "";
+  try { if (document.referrer) refHost = new URL(document.referrer).hostname || ""; } catch (e) {}
+  var rawSrc = (q.get("utm_source") || "").toLowerCase();
+  var channel = rawSrc === "tiktok" ? "tiktok" : (rawSrc === "youtube" ? "youtube" : (/(^|\.)tiktok\.com$/i.test(refHost) ? "tiktok" : (/(^|\.)(youtube\.com|youtu\.be)$/i.test(refHost) ? "youtube" : "bio_direct")));
+  var camp = channel === "tiktok" ? "eco-tiktok-bio-01" : "eco-youtube-bio-01";
+  var pickSrc = channel === "tiktok" ? "go_tiktok_pick" : "go_shorts_pick";
+  if (channel === "tiktok") {
+    document.querySelectorAll("a.go-card[href]").forEach(function(a){
+      try {
+        var u = new URL(a.getAttribute("href"), location.origin);
+        u.searchParams.set("utm_source", "tiktok");
+        u.searchParams.set("utm_medium", "social");
+        u.searchParams.set("utm_campaign", "eco-dach-catalog-01");
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+  }
+  function excluded() {
+    if (window.__probe || navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
+    if (["__probe","__ci","ci","qa","__qa"].some(function(k){ return q.has(k); }) || q.get("utm_source") === "verify") return true;
+    try { if (localStorage.getItem("fleet_ga4_choice_v1") === "denied") return true; } catch (e) { return true; }
+    return false;
+  }
+  function send(name, meta) {
+    if (excluded() || !navigator.sendBeacon) return;
+    try {
+      navigator.sendBeacon("/api/ev", new Blob([JSON.stringify({
+        n: name,
+        p: "/go.html",
+        r: refHost,
+        m: meta
+      })], {type: "application/json"}));
+    } catch (e) {}
+  }
+  send("page_view", {c: camp, s: channel});
+  document.querySelectorAll("[data-go-card]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var card = el.getAttribute("data-go-card") || "";
+      send("bio_card_click", {c: camp, s: channel, card: card});
+      if (!excluded() && typeof window.gtag === "function") {
+        window.gtag("event", "bio_card_click", {card: card, source: channel});
+      }
+    });
+  });
+  document.querySelectorAll("[data-go-pick]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var pick = el.getAttribute("data-go-pick") || "";
+      send("affiliate_click", {source: pickSrc, pick: pick, link_url: el.href});
+      if (!excluded() && typeof window.gtag === "function") {
+        window.gtag("event", "affiliate_click", {source: pickSrc, link_url: el.href});
+      }
+    });
+  });
+})();
+</script>
 <script type="module" src="/analytics-assets/consent.mjs?v=baa85eb672f2" data-ga4-id="G-E2V0Q9SJ9V" data-ga4-host="getecoback.com" data-ga4-page="https://getecoback.com/go.html" data-ga4-title="Alle Tools &amp; Checks aus unseren Shorts | EcoBack"></script>
 <script defer src="/assets/winter-cro.js"></script>
-<script type="module" src="/eco-engagement.mjs?v=84b041e5b7d9"></script>
-</body>
+
+<script type="module" src="/eco-engagement.mjs?v=84b041e5b7d9"></script></body>
 </html>

@@ -902,8 +902,8 @@ jobs:
           PY
           then fail=1; fi
           check "https://getecoback.com/guide/heizluefter-schaltet-sich-aus.html" 'erst messen, dann die kleine Stufe'
-          # 2026-09-24 season calendar (upgraded in v3 to narrow Brand+ExactSKU):
-          check "https://getecoback.com/guide/heizluefter-stromverbrauch.html" 'Rowenta+Instant+Comfort+Aqua+SO6510'
+          # 2026-09-24 season calendar (upgraded to verified Rowenta SO6510 /dp/ ASIN):
+          check "https://getecoback.com/guide/heizluefter-stromverbrauch.html" 'amazon.de/dp/B00MFEHQJ2?tag=getecoback-21'
           # The BTU page used to contradict the site's own calculator (350–400 BTU/m²,
           # a monoblock for 35 m²+). Assert the reconciled ceiling is there AND the
           # old rule is gone — the second half is what an old build would fail.

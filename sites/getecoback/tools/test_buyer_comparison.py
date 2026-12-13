@@ -53,7 +53,7 @@ class BuyerComparison(unittest.TestCase):
     def test_only_qualified_results_contain_the_existing_two_merchant_destinations(self):
         expected = {
             'https://www.amazon.de/dp/B07KJX6RDK?tag=getecoback-21',
-            'https://www.amazon.de/s?k=MeacoDry+Arete+One+20L&tag=getecoback-21',
+            'https://www.amazon.de/dp/B093TK2M7F?tag=getecoback-21',
         }
         for en, doc in self.documents():
             answers = doc.find(attr='data-answer')
@@ -81,7 +81,7 @@ class BuyerComparison(unittest.TestCase):
             self.assertIn('Arete Two', cards[1].text())
             self.assertIn('25L', cards[1].text())
             self.assertIn('fixed Amazon.de product page' if en else 'Feste Amazon.de-Produktseite', cards[0].text())
-            self.assertIn('Amazon.de model search' if en else 'Amazon.de-Modellsuche', cards[1].text())
+            self.assertIn('fixed Amazon.de product page' if en else 'Feste Amazon.de-Produktseite', cards[1].text())
             for card in cards:
                 check = card.find('details', 'data-choice-evidence')[0]
                 self.assertEqual(len(check.find('li')), 3)

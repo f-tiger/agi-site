@@ -96,9 +96,9 @@ def article():
 <p><small>Deutsche Herstellerseiten und Preishinweise geprüft am <time datetime="2026-11-27">27. November 2026</time>.</small></p>
 </section>
 <div class="warmth-buy"><strong>Optional weitervergleichen · Werbung / Affiliate-Links</strong><p>Die folgenden bestehenden Kategorie-Suchen führen zu Amazon.de (Deutschland). EcoBack kann an qualifizierten Käufen verdienen. Keine eigene Produktprüfung, keine bestätigte Passform oder Lieferzusage nach Österreich oder in die Schweiz. Die Suche kann andere Varianten als das Herstellerbeispiel enthalten.</p>
-<a href="https://www.amazon.de/s?k=heizdecke+abschaltautomatik+waschbar&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Wärmezudecken: Anleitung und Abschaltzeit vergleichen →</a>
-<a href="https://www.amazon.de/s?k=heizkissen+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Heizkissen: Bauart und Anwendung prüfen →</a>
-<a href="https://www.amazon.de/s?k=waermeunterbett+abschaltautomatik&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Andere Wärmeunterbetten mit Abschaltautomatik vergleichen →</a></div>
+<a href="https://www.amazon.de/dp/B08KB3FHGH?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Wärmezudecken: Anleitung und Abschaltzeit vergleichen →</a>
+<a href="https://www.amazon.de/s?k=Beurer+HK+Comfort+Heizkissen+100W&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Heizkissen: Bauart und Anwendung prüfen →</a>
+<a href="https://www.amazon.de/dp/B0CMD7HVS2?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener">Andere Wärmeunterbetten mit Abschaltautomatik vergleichen →</a></div>
 <h2 id="haeufige-fragen">Häufige Fragen</h2>''' + faq + '''
 <p><a href="/guide/heizluefter-stromverbrauch.html">Kosten kurzzeitiger Raumwärme berechnen</a> · <a href="/winter-energiesparen.html">Winter-Aufgaben im Überblick</a></p>
 </div></article>'''

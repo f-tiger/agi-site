@@ -62,7 +62,7 @@ const routePath = '/guide/smarte-heizkoerperthermostate-lohnen-sich.html';
       assert.match(await catalog.innerText(), /Vorhandene Köpfe weiter nutzen/);
       for (const a of await catalog.locator('a[rel~="sponsored"]').all()) {
         const u = new URL(await a.getAttribute('href'));
-        assert.equal(u.hostname,'www.amazon.de'); assert(['/s','/dp/B0G2T5J493'].includes(u.pathname));
+        assert.equal(u.hostname,'www.amazon.de'); assert(u.pathname === '/s' || /^\/dp\/B0[A-Z0-9]{8}$/.test(u.pathname));
         assert.equal(u.searchParams.get('tag'),'getecoback-21');
         assert.match(await a.innerText(),/Aktuellen Preis (& Verfügbarkeit auf Amazon\.de|bei Amazon) prüfen/);
       }
