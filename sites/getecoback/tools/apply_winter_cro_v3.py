@@ -783,7 +783,7 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     # 4. Plan C Art. 41 DealerSupplierCheckBanner in bottom commercial zone (above <footer>, below article)
     if (
         'id="ecoback-b2b-art41-supplier-check"' not in html
-        and rel_path not in ("impressum.html", "datenschutz.html", "kontakt.html", "404.html", "go.html")
+        and rel_path not in ("index.html", "en/index.html", "impressum.html", "datenschutz.html", "kontakt.html", "404.html", "go.html")
         and ("/" + rel_path) not in EVIDENCE_ONLY_ROUTES
         and slug not in LOCKED_COMMERCE_ORDER_SLUGS
     ):
