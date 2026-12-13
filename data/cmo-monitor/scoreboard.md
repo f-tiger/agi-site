@@ -1,10 +1,10 @@
 # Autonomous CMO Revenue & Funnel Scoreboard
 
-> ⚠️ **[CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW]** Campaign `pilot_990_v2_fasttrack` reached **30** sent emails with **0** `email_s30` conversions (status lookups + badge verifications + checkout/SiteReady clicks = 0). Outbound sending is automatically halted to protect the remaining **176** S-Tier founders. Review offer/copy positioning before resuming.
+> ⚠️ **[CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW]** Campaign `pilot_990_v2_fasttrack` reached **30** sent emails with **0** `email_s30` conversions (status lookups + badge verifications + checkout/SiteReady clicks = 0). Outbound sending is automatically halted to protect the remaining **182** S-Tier founders. Review offer/copy positioning before resuming.
 
-- **Last 6h Check (UTC)**: `2026-12-13T13:17:07.221Z`
-- **CMO Diagnosis**: **URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> siteready_remote_mcp_unavailable**
-- **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat`
+- **Last 6h Check (UTC)**: `2026-12-13T23:09:20.500Z`
+- **CMO Diagnosis**: **OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming.**
+- **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -20,19 +20,19 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 746 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 146 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 755 | Organic Feishu/Tencent-doc founder inflow |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 154 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
 | Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
 | Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
 | Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
 | SiteReady Direct Web Scans (Total / Email S-30) | **17** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
-| SiteReady Remote MCP Total External Calls | **1911** (CI excluded: 3184) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1732 | Registry indexers, crawler handshakes & session startups |
-| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **33** | Real audit / llms.txt / Fix-Pack tool invocations |
-| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1809, `user_agent:node_runtime`: 51, `user_agent:python_runtime`: 47, `user_agent:browser_runtime`: 3, `client_info:mcp_sdk`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
-| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **105** / V2 Sent: **30** / Remaining: **176** (Mode: `circuit_breaker_tripped_v2_30_zero_conversion`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
+| SiteReady Remote MCP Total External Calls | **2047** (CI excluded: 3349) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1856 | Registry indexers, crawler handshakes & session startups |
+| ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **36** | Real audit / llms.txt / Fix-Pack tool invocations |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1935, `user_agent:python_runtime`: 54, `user_agent:node_runtime`: 54, `user_agent:browser_runtime`: 3, `client_info:mcp_sdk`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **105** / V2 Sent: **30** / Remaining: **182** (Mode: `circuit_breaker_tripped_v2_30_zero_conversion`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
 ## 3. 4-Site Payment & Affiliate Rail Health
 
@@ -40,7 +40,7 @@
 | --- | --- |
 | `baipiaoji.com` $9.90 Creem Card + 9.90 USDT Dual-Rail | **PASS** (Web3 watch: `healthy`) |
 | `siteready.agiscorecard.com/pricing.md` ($9.90 / $29 / $99) | **PASS** |
-| `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **ALERT** |
+| `siteready.agiscorecard.com/api/mcp` (v1.0.0 Streamable-HTTP) | **PASS** |
 | `agentready.agiscorecard.com` 301 Consolidation (`?url=` passthrough) | **PASS** |
 | `getecoback.com` Amazon DE Affiliate (`getecoback-21`) | **PASS** |
 | `thedollscout.com` Amazon US Affiliate (`ecoback0d-20`) | **PASS** |
