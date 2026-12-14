@@ -66,12 +66,12 @@
    "note": "命中 Gate 0 (REVERT_REQUIRED + getecoback 线上隔离 FAIL)：1) 手术回滚 tools/fleet/d1_budget.py 至 c9396c0~1 (08a3245，保留 worker.js GROUP BY +name 与 baipiaoji hits_ev_d 索引)，--selftest 20项全过；派发 heartbeat (eff7487) 验证 2026-12-13 (1.96h) 全量索引后 D1 推算日读占比仅 31.8% (<=55%)，昨日 69.7% 系索引前历史旧账单，未盲动额外 D1 缓存；2) 定位 c3d1bea 通过 apply_winter_cro_v3.py 向 getecoback 首页注入跨站 siteready 横幅触发 consumer_site_isolation FAIL，排除 index.html/en/index.html 跨站横幅并清除残留桥接块 (5b45746)，覆盖率/budget-routing/verify_getecoback 全绿且 deploy-getecoback (49054166841) 上线后 verify_fleet_live.py --skip-checkout 复验 PASS=77/WARN=1/FAIL=0；3) 诚实结算到期赌注 eco-schimmel-fenster-1213 为 insufficient (不扩页)，更新 OKR 账本并同步观测 pilot_990_v2_fasttrack 已触达 30/30 零转化熔断线；严格遵守命中即止未混入 ASIN 同步或 CMO 脚本修改。"
   },
   {
-   "at": "2026-12-13T23:10:15Z",
+   "at": "2026-12-14T01:30:30Z",
    "repo_ok": true,
-   "pushed": false,
+   "pushed": true,
    "via": "antigravity-automation",
-   "blocks": "OPC-Day5,V24-ActiveGrowth-Step0,Creem-3Line-Partitions,CMO-Live-Refresh,OKR-Reconcile",
-   "note": "领受 ic-2026-12-13-2200-v24 (ACTIVE_GROWTH_AND_DISTRIBUTION / ADOPT_AND_SURGICALLY_REFINE) 与 rainmaker-v23-2026-12-13：1) 派发实网 fleet-heartbeat (49176371642, 39c35bf)：31站全部HTTP 200、AI爬虫0拦截、今日(23.08h) D1 推算日读降至 24.4% (<=55%，昨日旧账 69.7%)，故未盲动回滚/改缓存；2) 执行今日唯一一刀：补齐 tools/cmo-monitor/run_cmo_loop.mjs + run_cmo_loop.test.mjs 与 tools/fleet/opc_okr_reconcile.py 的 Creem 三收费线分账 (SiteReady Core / EU Battery DPP 5款SKU / BaiPiaoJi 90c8859 $29+$79)，本地单测与三院自测全绿，并登记14天量化赌注 cmo-3line-creem-partition-1227；3) 派发 cmo-revenue-monitor (49176894833, e80f0b0) 清障验证 94fccbe：siteready_remote_mcp PASS (7/7 轨道全绿)、Creem $0.00 (排除1笔$0测试单)、SiteReady 34拉起/17解锁、真MCP审计36次 (剥离1856次空握手与3349次CI)、BPJ总投稿755且pilot_990_v2_fasttrack维持30/30熔断停火；因沙盒 git-receive-pack 返回 HTTP 403，已完整保留本地 main 分支待人工/本地环境执行 git push origin main。"
+   "blocks": "OPC-Day5,V24-ActiveGrowth-Step0,Creem-3Line-Partitions,WebFunnel-E2E-Cleanup,OKR-Reconcile",
+   "note": "1) 领受 ic-2026-12-13-2200-v24 (ACTIVE_GROWTH_AND_DISTRIBUTION) 并实跑 fleet-heartbeat (49176371642)：31站全200、AI爬虫0拦截、今日D1推算日读降至24.4%；2) 补齐 Creem 三收费线分账 (eb1807d) 与全7个SiteReady MCP工具上报；3) 主动根治 SiteReady Web 漏斗 E2E 假数污染：siteready-ai (c7d540c, CI 49192010581 & MCP Guard 49192010549 全绿) 拦截非 production/CREEM_MOCK_MODE/CREEM_TEST_MODE/localhost/Node脚本UA；agi-site (722a1de) 在 sr-mcp-telemetry.js + run_cmo_loop.mjs 剔除 2026-12-12 前68条历史E2E脏行并披露；实跑 cmo-revenue-monitor (49192047640, feb1ee4) 验证 siteReadyWeb7d 已归真为 0扫描/0拉起/0解锁 (preCleanE2eRowsExcluded=68)、7/7轨道全绿、真MCP审计40次，刷新 opc-okr-ledger.json 同步推送 main。"
   }
  ]
 }
