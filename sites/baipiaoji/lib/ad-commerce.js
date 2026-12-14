@@ -16,6 +16,11 @@ export const SCHEMA = [
 export async function ensure(db) { await db.batch(SCHEMA.map(s=>db.prepare(s))); }
 export const seconds = ()=>Math.floor(Date.now()/1000);
 export async function digest(value) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+export const BPJ_AD_SKUS = {
+ default990:{tier:'default990',price_cents:990,days:14,default_product_id:'prod_59Q9WyDkWlvvUyZstynSOy',homepage:false},
+ fasttrack29:{tier:'fasttrack29',price_cents:2900,days:14,default_product_id:'prod_5wDp6TvjQW1lnPSMG8yypV',homepage:false},
+ homepage79:{tier:'homepage79',price_cents:7900,days:30,default_product_id:'prod_6JCAqhQP33y51EnElMNwJ9',homepage:true}
+};
 export function settings(env) {
  const price=Number(env.ADS_PRICE_CENTS||990), days=Number(env.ADS_DAYS||14), currency=String(env.ADS_CURRENCY||'USD').toLowerCase();
  const valid=Number.isSafeInteger(price)&&price>0&&price<=1000000&&Number.isSafeInteger(days)&&days>0&&days<=366&&['eur','usd','gbp'].includes(currency);
@@ -36,13 +41,36 @@ export function settings(env) {
  const keyOK=['live','test'].includes(mode)&&(mode==='test'?/^(sk|rk)_test_/:/^(sk|rk)_live_/).test(key);
  return {provider:'stripe',price,days,currency,mode,origin,valid,ready:valid&&originOK&&!!env.HITS&&keyOK&&!!env.STRIPE_WEBHOOK_SECRET};
 }
-export function validate(b) {
+export function resolveAdSku(env, tierInput='', productIdInput='') {
+ const cfg=settings(env||{});
+ const defaultProd=cfg.product_id||String(env?.CREEM_AD_PRODUCT_ID||env?.CREEM_PRODUCT_ID||BPJ_AD_SKUS.default990.default_product_id).trim();
+ const fastProd=String(env?.CREEM_BPJ_FASTTRACK_PRODUCT_ID||BPJ_AD_SKUS.fasttrack29.default_product_id).trim();
+ const homeProd=String(env?.CREEM_BPJ_HOMEPAGE_PRODUCT_ID||BPJ_AD_SKUS.homepage79.default_product_id).trim();
+ const rawTier=String(tierInput||'').trim();
+ const t=rawTier==='category990'?'default990':rawTier;
+ const p=String(productIdInput||'').trim();
+ let byProd='';
+ if(p){
+  if(p===fastProd)byProd='fasttrack29';
+  else if(p===homeProd)byProd='homepage79';
+  else if(p===defaultProd)byProd='default990';
+  else return null;
+ }
+ if(t&&byProd&&t!==byProd)return null;
+ const tier=t||byProd||'default990';
+ if(tier==='fasttrack29')return {tier:'fasttrack29',price_cents:2900,days:14,product_id:fastProd,homepage:false};
+ if(tier==='homepage79')return {tier:'homepage79',price_cents:7900,days:30,product_id:homeProd,homepage:true};
+ if(tier==='default990')return {tier:'default990',price_cents:cfg.price,days:cfg.days,product_id:defaultProd,homepage:false};
+ return null;
+}
+export function validate(b, opts={}) {
  const name=String(b.name||'').trim(), pitch=String(b.pitch||'').trim();
- if(!name||name.length>60||!pitch||pitch.length>140||!CATS.includes(b.cat))return {error:'missing'};
+ const catOk=CATS.includes(b.cat)||(Boolean(opts?.allowHomepage)&&b.cat==='homepage');
+ if(!name||name.length>60||!pitch||pitch.length>140||!catOk)return {error:'missing'};
  let u;try{u=new URL(String(b.url||''));}catch{return {error:'badurl'};}
  if(u.protocol!=='https:')return {error:'nothttps'};
  const host=u.hostname.toLowerCase();
- if(u.username||u.password||u.port||host.includes(':')||!host.includes('.')||/^[\d.]+$/.test(host)||/\.(localhost|local|internal|test|invalid|example)$/.test(host)||host==='localhost'||u.href.length>300)return {error:'badhost'};
+ if(u.username||u.password||u.port||host.includes(':')||!host.includes('.')||/^[\d.]+$/.test(host)||/\.(localhost|local|localdomain|internal|test|invalid|example|arpa|onion)$/.test(host)||host==='localhost'||u.href.length>300)return {error:'badhost'};
  if(/https?:\/\/|www\.|[<>\x00-\x1f]/i.test(pitch)||/[<>\x00-\x1f]/.test(name))return {error:'nolinks'};
  const banned=['casino','gambling','betting','porn','escort','nsfw','crack','keygen','nulled','phishing','airdrop','forex signal','博彩','赌博','色情','成人','破解','私服','刷单','代开'];
  if(banned.some(w=>(name+' '+pitch+' '+host).toLowerCase().includes(w)))return {error:'refused'};

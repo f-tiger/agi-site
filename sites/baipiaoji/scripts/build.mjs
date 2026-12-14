@@ -3251,6 +3251,11 @@ for (const L of LOCALES) {
 
   const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf, AGENT_N);
   const evidenceDates = RAW_TOOLS.map(tool => tool.limits?.checked).filter(Boolean).sort();
+  const homeFeaturedSlot = `<section class="home-section" id="home-featured-sponsors" hidden aria-label="${LOCALE.code === 'zh' ? '精选赞助推荐' : 'Featured Sponsors'}"><div class="ad-slot" data-ad-cat="homepage" hidden></div></section><script>(function(){var sec=document.getElementById('home-featured-sponsors');var el=sec&&sec.querySelector('.ad-slot');if(!sec||!el)return;var qa=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});fetch('/api/ads?lang=${LOCALE.code}&cat=homepage').then(function(r){return r.json()}).then(function(d){if(!d||!d.ads||!d.ads.length)return;var H='<p class="ad-slot-h">${LOCALE.code === 'zh' ? '精选赞助推荐' : 'Featured Sponsors'}</p>';d.ads.forEach(function(a){var n=document.createElement('div');n.textContent=a.name;var p=document.createElement('div');p.textContent=a.pitch;H+='<a class="ad-item" rel="sponsored nofollow noopener" target="_blank" href="'+String(a.url).replace(/"/g,'%22')+'" data-ad="'+String(a.id).replace(/[^a-z0-9]/gi,'')+'"><b>'+n.innerHTML+'</b><span>'+p.innerHTML+'</span></a>';});el.innerHTML=H;el.hidden=false;sec.hidden=false;if(!qa&&window.bpjEv)bpjEv('ad','/ad/show/homepage');el.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('[data-ad]'):null;if(a&&!qa&&window.bpjEv)bpjEv('ad','/ad/click/'+a.getAttribute('data-ad'));});}).catch(function(){});})();</script>`;
+  const homeBody = renderHomepage({
+    model: home, featured: tools.filter(t => t.limits?.source && t.limits?.checked), esc, search: gsOf(),
+    limitCheck: limitCheckEntry(LOCALE.code, BASE), account: subscribeOf('/'),
+  }).replace(/<\/main>$/, () => homeFeaturedSlot + '</main>');
   writeFileSync(join(outDir, 'index.md'), homepageMarkdown(home));
   writeFileSync(join(outDir, 'index.html'), layout({
     title: home.title,
@@ -3258,10 +3263,7 @@ for (const L of LOCALES) {
     path: '/',
     homepage: true,
     mediaAlternates: [{type: 'text/markdown', href: home.canonical + 'index.md'}],
-    body: renderHomepage({
-      model: home, featured: tools.filter(t => t.limits?.source && t.limits?.checked), esc, search: gsOf(),
-      limitCheck: limitCheckEntry(LOCALE.code, BASE), account: subscribeOf('/'),
-    }),
+    body: homeBody,
     schema: [
       {
         '@context': 'https://schema.org',
@@ -7841,6 +7843,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       ? '1 个类目赞助位同时展示在该板块主页及该板块下全部工具详情页（下方附过去 28 天公开历史页面浏览记录，不构成未来曝光或点击承诺）。'
       : 'One section slot appears on both that section page and every tool page inside it (dated historical page-view logs appear below; not a guarantee of future impressions or clicks).'}</p>
     <form class="submit-form" id="adForm">
+      <label><span>${zh ? '自助投放方案' : 'Placement tier'}</span>
+        <select name="tier">
+          <option value="default990">${zh ? '$9.90 · 14天类目赞助位（Creem / BSC USDT）' : '$9.90 · 14-day category slot (Creem / BSC USDT)'}</option>
+          <option value="fasttrack29">${zh ? '$29 · 零人工审核极速自动上架 + 14天分类置顶（Creem）' : '$29 · Instant Auto-Publish + 14-day category slot (Creem)'}</option>
+          <option value="homepage79">${zh ? '$79 · 30天中英首页精选推荐位（Creem 自动上架）' : '$79 · 30-day bilingual homepage featured slot (Creem)'}</option>
+        </select></label>
+      <p class="sub-note" id="adTierHint" hidden></p>
       <label><span>${zh ? '工具名' : 'Tool name'}</span>
         <input type="text" name="name" required maxlength="60" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
       <label><span>${zh ? '官网（https）' : 'Official URL (https)'}</span>
@@ -7897,6 +7906,49 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>`;
   })()}
 </main>
+<script>(function(){
+  var f=document.getElementById('adForm');if(!f)return;
+  var tierEl=f.querySelector('select[name=tier]'),catEl=f.querySelector('select[name=cat]'),hintEl=document.getElementById('adTierHint');
+  if(!tierEl)return;
+  var qp=new URLSearchParams(location.search);
+  var initTier=qp.get('tier')||qp.get('sku');
+  if(initTier==='fasttrack29'||initTier==='homepage79'||initTier==='default990')tierEl.value=initTier;
+  var HINTS={
+    fasttrack29:${JSON.stringify(zh ? '⚡ 已选 $29 极速自动上架（零人工审核）：通过 Creem 付款与自动化 HTTPS 安全校验后，无需人工审核即刻自动上架所选类目（14 天展示，无流量或销量承诺）。' : '⚡ $29 Instant Auto-Publish (zero human review): goes live immediately in your chosen category after Creem payment and automated HTTPS & safety checks (14 days, no traffic guarantee).')},
+    homepage79:${JSON.stringify(zh ? '🌟 已选 $79 首页精选推荐位（零人工审核）：通过 Creem 付款与自动化 HTTPS 安全校验后，无需人工审核即刻自动上线至 baipiaoji.com 与 /en/ 首页精选区（30 天展示，无流量或销量承诺）。' : '🌟 $79 Homepage Featured Slot (zero human review): goes live immediately on baipiaoji.com & /en/ after Creem payment and automated HTTPS & safety checks (30 days, no traffic guarantee).')}
+  };
+  function syncTier(){
+    var t=tierEl.value||'default990';
+    if(hintEl){var txt=HINTS[t]||'';if(hintEl.textContent!==txt)hintEl.textContent=txt;if(hintEl.hidden!==!txt)hintEl.hidden=!txt;}
+    var catWrap=catEl&&catEl.closest&&catEl.closest('label');
+    if(catWrap){var op=t==='homepage79'?'.65':'1';if(catWrap.style.opacity!==op)catWrap.style.opacity=op;}
+    var w=f.querySelector('input[name="bpj_rail"][value="web3"]'),c=f.querySelector('input[name="bpj_rail"][value="card"]');
+    if(t!=='default990'){if(c&&!c.checked)c.click();if(w&&!w.disabled)w.disabled=true;}
+    else{if(w&&w.disabled)w.disabled=false;}
+  }
+  f.addEventListener('change',syncTier);
+  if(typeof MutationObserver==='function'){
+    var mo=new MutationObserver(function(){if(f.querySelector('input[name="bpj_rail"]')){mo.disconnect();syncTier();}});
+    mo.observe(f,{childList:true});
+  }
+  syncTier();
+  var origFetch=window.fetch;
+  if(typeof origFetch==='function'){
+    window.fetch=function(input,init){
+      try{
+        var url=typeof input==='string'?input:(input&&input.url)||'';
+        if((url==='/api/ad-draft'||url.endsWith('/api/ad-draft'))&&init&&typeof init.body==='string'){
+          var payload=JSON.parse(init.body);
+          if(payload&&typeof payload==='object'&&!payload.tier){
+            payload.tier=tierEl.value||'default990';
+            init=Object.assign({},init,{body:JSON.stringify(payload)});
+          }
+        }
+      }catch(_){}
+      return origFetch.call(this,input,init);
+    };
+  }
+})();</script>
 <script src="/ad-checkout.js?v=20261209-1" defer></script>
 <script src="/commercial-trigger.js?v=20261209-1" defer></script>`;
 

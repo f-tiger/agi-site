@@ -784,7 +784,9 @@
    "win": "立项第二期(城市分频道 / 行业标签 / 提醒)",
    "lose": "不立项;Bing 引用 0 → 记反面发现,不再投中文判定页",
    "source": "sites/after35/CLAUDE.md:114",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-14",
+   "reading": "data/fleet-ai-referrals.json 与 data/fleet-traffic-sources.json (2026-12-14T23:02:49Z, 28d): after35 human_pv=1112(by_source={search:6, fleet:5, self:352, direct:749}, by_search={'google.com':6}, Bing搜索引荐=0, ai_ref=0);但 D1 contact_reveal/单卡 reveals 计数及 Bing Webmaster Tools AI Performance(/after-35-restart)明细未导出至仓库快照(且沙盒无出网直连核验条件),按预登记缺快照规则记 insufficient,不立项二期亦不增投中文判定页。"
   },
   {
    "id": "learn-pv-tools-1015",
@@ -2848,6 +2850,18 @@
    "source": "tools/cmo-monitor/run_cmo_loop.mjs; tools/fleet/opc_okr_reconcile.py",
    "status": "open",
    "t0_2026-12-13": "verifiedPaidOrders=0 ($0.00 net, 1 $0 test excluded); siteReadyWeb7d clean post-2026-12-12 = 0 scans / 0 checkouts / 0 unlocks (pre-71cc05c E2E 17/34/17 excluded); actualAuditToolCalls=36"
+  },
+  {
+   "id": "bpj-creem-29-79-auto-fulfill-1228",
+   "site": "baipiaoji",
+   "due": "2026-12-28",
+   "metric": "data/cmo-monitor/latest.json 中 creem.summary.byPartition.baipiaoji.paidOrders ($9.90/$29 fasttrack29/$79 homepage79) 与 bpjCardDraftsCreated（剔除 $0 测试单）",
+   "threshold": "bpjCardDraftsCreated >= 5 且 baipiaoji verifiedPaidOrders >= 1 (netUsd > $0)",
+   "win": "Creem $29 fasttrack29 / $79 homepage79 零人工审核自动上架与 /api/vendor-auto-fulfill 闭环产生首笔真实付费（保留 $9.90 兼容）",
+   "lose": "若 bpjCardDraftsCreated < 5 记 insufficient（S-Tier 收录页分发量不足）；若 >= 5 仍 0 完付则复盘 /advertise tier 选择与 Creem 结账摩擦",
+   "source": "sites/baipiaoji/functions/api/vendor-auto-fulfill.js:1",
+   "status": "open",
+   "t0_2026-12-14": "verifiedPaidOrders=0 ($0.00 net, 1 $0 test excluded), bpjCardDraftsCreated=0, adPageViews=10 (7d)"
   }
  ]
 }

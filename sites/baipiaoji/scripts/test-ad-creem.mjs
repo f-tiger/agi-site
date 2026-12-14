@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {settings,creemSignature,ensure} from '../lib/ad-commerce.js';
 import {onRequestPost as draftEndpoint} from '../functions/api/ad-draft.js';
 import {onRequestPost as webhookEndpoint} from '../functions/api/ad-webhook.js';
+import {onRequestPost as autoFulfillEndpoint} from '../functions/api/vendor-auto-fulfill.js';
 import {onRequestGet as adsEndpoint} from '../functions/api/ads.js';
 
 function db(){
@@ -219,7 +220,282 @@ try{
  assert.equal(incWh.status,200);
  assert.equal(incBody.ok,true);
  assert.equal(incBody.state,'live');
- console.log('PASS test-ad-creem (settings, checkout, HMAC-SHA256 webhook, tax-exclusive + tax-inclusive VAT fulfillment, $0 spoof rejection, refund revocation)');
+
+ // Verify /api/ads?doctor=1 still advertises 990 cents for CMO monitor compatibility
+ const doctorPriceCheck=await (await adsEndpoint({request:new Request('https://baipiaoji.com/api/ads?doctor=1',{headers:{'x-probe':'1'}}),env})).json();
+ assert.equal(doctorPriceCheck.price_cents,990);
+
+ // 3-SKU checkout drafting ($29 fasttrack29 & $79 homepage79 + tier validation + order_changed guard)
+ const badTier=await draftEndpoint({
+  request:new Request('https://baipiaoji.com/api/ad-draft',{
+   method:'POST',
+   headers:{Origin:'https://baipiaoji.com','Content-Type':'application/json'},
+   body:JSON.stringify({name:'Bad',url:'https://badtier.example.org',pitch:'Should fail',cat:'agent',lang:'en',accept_queue:true,order_token:'c'.repeat(64),tier:'enterprise999'})
+  }),
+  env
+ });
+ assert.equal(badTier.status,400);
+ assert.equal((await badTier.json()).code,'bad_tier');
+
+ const draftFast29=await (await draftEndpoint({
+  request:new Request('https://baipiaoji.com/api/ad-draft',{
+   method:'POST',
+   headers:{Origin:'https://baipiaoji.com','Content-Type':'application/json'},
+   body:JSON.stringify({name:'FastAgent Pro',url:'https://fastagent.example.org',pitch:'Autonomous coding sandbox with verified free tier.',cat:'agent',lang:'en',accept_queue:true,order_token:'d'.repeat(64),tier:'fasttrack29'})
+  }),
+  env
+ })).json();
+ assert.equal(draftFast29.ok,true);
+ assert.equal(draftFast29.tier,'fasttrack29');
+ assert.equal(draftFast29.price_cents,2900);
+ assert.equal(draftFast29.days,14);
+ assert.equal(creemCalls.at(-1).body.product_id,'prod_5wDp6TvjQW1lnPSMG8yypV');
+ const fast29Session=`ch_creem_live_00${creemCalls.length}`;
+
+ // Retrying same order_token with a different tier must reject as order_changed
+ const changedTier=await draftEndpoint({
+  request:new Request('https://baipiaoji.com/api/ad-draft',{
+   method:'POST',
+   headers:{Origin:'https://baipiaoji.com','Content-Type':'application/json'},
+   body:JSON.stringify({name:'FastAgent Pro',url:'https://fastagent.example.org',pitch:'Autonomous coding sandbox with verified free tier.',cat:'agent',lang:'en',accept_queue:true,order_token:'d'.repeat(64),tier:'homepage79'})
+  }),
+  env
+ });
+ assert.equal(changedTier.status,409);
+ assert.equal((await changedTier.json()).code,'order_changed');
+
+ const draftHome79=await (await draftEndpoint({
+  request:new Request('https://baipiaoji.com/api/ad-draft',{
+   method:'POST',
+   headers:{Origin:'https://baipiaoji.com','Content-Type':'application/json'},
+   body:JSON.stringify({name:'HomeSponsor AI',url:'https://homesponsor.example.org',pitch:'Homepage featured AI tool placement test.',cat:'coding',lang:'zh',accept_queue:true,order_token:'e'.repeat(64),tier:'homepage79'})
+  }),
+  env
+ })).json();
+ assert.equal(draftHome79.ok,true);
+ assert.equal(draftHome79.tier,'homepage79');
+ assert.equal(draftHome79.price_cents,7900);
+ assert.equal(draftHome79.days,30);
+ assert.equal(creemCalls.at(-1).body.product_id,'prod_6JCAqhQP33y51EnElMNwJ9');
+ assert.equal(creemCalls.at(-1).body.metadata.cat,'homepage');
+
+ // /api/vendor-auto-fulfill fail-closed auth & config checks
+ const unconf=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{method:'POST',body:JSON.stringify({action:'fulfill',event_id:'e0',object:{}})}),
+  env:{...env,BPJ_NOTIFY_URL:''}
+ });
+ assert.equal(unconf.status,503);
+
+ const bridgeSecret='unit_test_bpj_secret_1234567890'; // 31-char match with siteready-ai tests
+ const bridgeEnv={...env,BPJ_AUTO_FULFILL_SECRET:bridgeSecret,ADS_WATCH_SECRET:'w'.repeat(40),BPJ_NOTIFY_URL:''};
+
+ const noAuth=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{method:'POST',body:JSON.stringify({action:'fulfill',event_id:'e0',object:{}})}),
+  env:bridgeEnv
+ });
+ assert.equal(noAuth.status,401);
+
+ // When BPJ_AUTO_FULFILL_SECRET is configured, ADS_WATCH_SECRET must NOT bypass it
+ const wrongSecret=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+'w'.repeat(40),'Content-Type':'application/json'},
+   body:JSON.stringify({action:'fulfill',event_id:'e0',object:{}})
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(wrongSecret.status,401);
+
+ // Bridge fulfillment of draft fasttrack29 order (even with omitted mode in siteready forwarder payload)
+ const fastFulfill=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    action:'fulfill',
+    event_id:'evt_bridge_fast29_001',
+    event_type:'checkout.completed',
+    product_id:'prod_5wDp6TvjQW1lnPSMG8yypV',
+    tier:'fasttrack29',
+    object:{
+     id:fast29Session,
+     status:'completed',
+     request_id:draftFast29.id,
+     metadata:{bpj_order:draftFast29.id},
+     order:{id:'ord_fast29_001',transaction:'tran_fast29_001',amount_paid:2900,currency:'USD',status:'paid'},
+     customer:{email:'private-founder@fastagent.example.org'}
+    }
+   })
+  }),
+  env:bridgeEnv
+ });
+ const fastFulfillBody=await fastFulfill.json();
+ assert.equal(fastFulfill.status,200);
+ assert.equal(fastFulfillBody.ok,true);
+ assert.equal(fastFulfillBody.state,'live');
+ assert.equal(fastFulfillBody.tier,'fasttrack29');
+ assert.equal(fastFulfillBody.cat,'agent');
+ assert.equal(JSON.stringify(fastFulfillBody).includes('private-founder'),false);
+
+ const liveAgentAds=await (await adsEndpoint({request:new Request('https://baipiaoji.com/api/ads?cat=agent',{headers:{'x-probe':'1'}}),env})).json();
+ assert.equal(liveAgentAds.ads.some(a=>a.name==='FastAgent Pro'&&a.url==='https://fastagent.example.org/'),true);
+
+ // Standalone $79 homepage79 Creem checkout (mirroring siteready-ai bpj-auto-fulfill-bridge.test.ts) + async notify hook
+ const pendingPromises=[];
+ const notifyCalls=[];
+ const prevFetch=globalThis.fetch;
+ globalThis.fetch=async(url,opt={})=>{
+  notifyCalls.push({url:String(url),auth:opt.headers?.Authorization||'',body:JSON.parse(opt.body)});
+  return Response.json({ok:true});
+ };
+ const standaloneEnv={...bridgeEnv,BPJ_NOTIFY_URL:'https://notify.example.invalid/bpj'};
+ const standalonePayload={
+  action:'fulfill',
+  event_id:'evt_bpj_home79_standalone',
+  event_type:'checkout.completed',
+  product_id:'prod_6JCAqhQP33y51EnElMNwJ9',
+  tier:'homepage79',
+  object:{
+   id:'ch_home79_standalone_001',
+   status:'completed',
+   product:{id:'prod_6JCAqhQP33y51EnElMNwJ9'},
+   order:{id:'ord_home79_standalone',transaction:'tran_home79_standalone',amount_paid:7900,currency:'USD',status:'paid'},
+   customer:{email:'maker@aivideo.app'},
+   custom_fields:[
+    {key:'toolName',text:{value:'AIVideo Studio'}},
+    {key:'toolUrl',text:{value:'https://aivideo.app'}}
+   ]
+  }
+ };
+ const homeFulfill=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify(standalonePayload)
+  }),
+  env:standaloneEnv,
+  waitUntil(p){pendingPromises.push(p);}
+ });
+ await Promise.all(pendingPromises);
+ globalThis.fetch=prevFetch;
+ const homeFulfillBody=await homeFulfill.json();
+ assert.equal(homeFulfill.status,200);
+ assert.equal(homeFulfillBody.ok,true);
+ assert.equal(homeFulfillBody.state,'live');
+ assert.equal(homeFulfillBody.tier,'homepage79');
+ assert.equal(homeFulfillBody.cat,'homepage');
+ assert.equal(homeFulfillBody.days,30);
+ assert.equal(homeFulfillBody.live_url,'https://baipiaoji.com/en/');
+ assert.equal(JSON.stringify(homeFulfillBody).includes('maker@aivideo.app'),false);
+ assert.equal(notifyCalls.length,1);
+ assert.equal(notifyCalls[0].body.action,'notify');
+ assert.equal(notifyCalls[0].body.status,'live');
+ assert.equal(notifyCalls[0].body.customer_email,'maker@aivideo.app');
+
+ const homeAds=await (await adsEndpoint({request:new Request('https://baipiaoji.com/api/ads?cat=homepage',{headers:{'x-probe':'1'}}),env})).json();
+ assert.equal(homeAds.ads.some(a=>a.name==='AIVideo Studio'&&a.url==='https://aivideo.app/'),true);
+ assert.equal(JSON.stringify(homeAds).includes('maker@aivideo.app'),false);
+
+ // Replay idempotency on event_id must return already without duplicate slots
+ const replayRes=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify(standalonePayload)
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(replayRes.status,200);
+ assert.equal((await replayRes.json()).code,'already');
+
+ // SSRF / unsafe URL and underpayment / sandbox-mode rejection checks
+ const ssrfRes=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    action:'fulfill',
+    event_id:'evt_bpj_ssrf_001',
+    event_type:'checkout.completed',
+    product_id:'prod_5wDp6TvjQW1lnPSMG8yypV',
+    tier:'fasttrack29',
+    object:{
+     id:'ch_ssrf_001',
+     order:{id:'ord_ssrf',amount_paid:2900,currency:'USD',status:'paid'},
+     custom_fields:[{key:'toolName',text:{value:'Local Admin'}},{key:'toolUrl',text:{value:'http://127.0.0.1:8080/internal'}}]
+    }
+   })
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(ssrfRes.status,422);
+ assert.equal((await ssrfRes.json()).code,'rejected_safety');
+
+ const underpayRes=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    action:'fulfill',
+    event_id:'evt_bpj_underpay_001',
+    event_type:'checkout.completed',
+    product_id:'prod_6JCAqhQP33y51EnElMNwJ9',
+    tier:'homepage79',
+    object:{
+     id:'ch_underpay_001',
+     order:{id:'ord_under',amount_paid:990,currency:'USD',status:'paid'},
+     custom_fields:[{key:'toolName',text:{value:'Cheap Spoof'}},{key:'toolUrl',text:{value:'https://cheap.example.org'}}]
+    }
+   })
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(underpayRes.status,409);
+ assert.equal((await underpayRes.json()).code,'payment_mismatch');
+
+ const sandboxRes=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    action:'fulfill',
+    event_id:'evt_bpj_sandbox_001',
+    event_type:'checkout.completed',
+    product_id:'prod_5wDp6TvjQW1lnPSMG8yypV',
+    tier:'fasttrack29',
+    object:{
+     id:'ch_sandbox_001',
+     mode:'test',
+     order:{id:'ord_sandbox',amount_paid:2900,currency:'USD',status:'paid'},
+     custom_fields:[{key:'toolName',text:{value:'Sandbox Tool'}},{key:'toolUrl',text:{value:'https://sandbox.example.org'}}]
+    }
+   })
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(sandboxRes.status,409);
+ assert.equal((await sandboxRes.json()).code,'payment_mismatch');
+
+ // Revocation via forwarded refund.created / dispute.created (even without top-level product_id) immediately hides placement
+ const revokeRes=await autoFulfillEndpoint({
+  request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+   method:'POST',
+   headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    action:'revoke',
+    event_id:'evt_bpj_revoke_001',
+    event_type:'refund.created',
+    object:{order:{id:'ord_home79_standalone',transaction:'tran_home79_standalone'}}
+   })
+  }),
+  env:bridgeEnv
+ });
+ assert.equal(revokeRes.status,200);
+ assert.equal((await revokeRes.json()).code,'refunded');
+ const homeAfterRevoke=await (await adsEndpoint({request:new Request('https://baipiaoji.com/api/ads?cat=homepage',{headers:{'x-probe':'1'}}),env})).json();
+ assert.equal(homeAfterRevoke.ads.some(a=>a.name==='AIVideo Studio'),false);
+
+ console.log('PASS test-ad-creem (settings, $9.90/$29/$79 checkout & auto-fulfill bridge, HMAC-SHA256 webhook, VAT inclusive/exclusive, SSRF/underpay/sandbox rejection, idempotency, refund revocation)');
 }finally{
  globalThis.fetch=oldFetch;
 }
