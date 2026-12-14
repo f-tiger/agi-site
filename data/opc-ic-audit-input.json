@@ -1,126 +1,130 @@
 {
  "schema_version": 2,
  "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
- "generated_at": "2026-12-13T15:15:39Z",
+ "generated_at": "2026-12-14T14:07:20Z",
  "active_ic_directive": {
   "schema_version": 2,
+  "directive_id": "ic-2026-12-14-2200-v23",
+  "issued_at": "2026-12-14T14:07:00Z",
   "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
   "cold_start_grace_days": 14,
-  "directive_id": "ic-2026-12-13-2200-v24",
-  "issued_at": "2026-12-13T15:15:00Z",
-  "allowed_directive_modes": [
-   "ACTIVE_GROWTH_AND_DISTRIBUTION",
-   "NORMAL_EXECUTION",
-   "SAMPLE_LOCK_HOLD",
-   "CODE_FREEZE_DISTRIBUTION_ONLY",
-   "REVERT_REQUIRED",
-   "QUOTA_EMERGENCY"
-  ],
-  "cro_last_commit_sha": "08a3245",
-  "cro_last_commit_grade": "A",
-  "cro_last_commit_summary": "评级 A（废除机械一刀切冻结，升级为 V24 ADOPT_AND_SURGICALLY_REFINE 治理协议：100% 采纳创始人今日双仓增长资产并完成 5 项外科微创精修）：1）早间 07:00 CRO 合规止血（08a3245 / eff7487 / 5b45746 / 39dd0ec）：精确恢复 d1_budget.py 断言门槛（20/20 单测通过），核实今日 D1 读速降至 31.8%（未冤杀 thedollscout 缓存），修复 getecoback 首页隔离恢复实网 77 PASS / 1 WARN / 0 FAIL，诚实结算 eco-schimmel-fenster-1213。2）100% 采纳创始人今日 FOUNDER_GROWTH_COMMIT 拓收资产（享 14 天冷启动宽限期 2026-12-13..2026-12-27，绝不误判为路灯空转）：① SiteReady 上线 3 个高意图 GEO 工具页（/ai-agent-readiness-checker、/bfsg-accessibility-checker、/eu-battery-passport-qr-generator）与无 Cookie Consent Mode v2 漏斗流 G-PJXS6PG6EG（已在 registry.json 合规登记，保住静态站哈希 baa85eb672f2 零抖动，且 /(dpp)/01/* 与 /p/* 保持 100% 零 Cookie/零 GA4 法定隔离）；② 保留高转化视觉外联邮件版式，外科升级为实时 probeDomainLlmsTxtStatus 真值校验（仅实测 404 时声明 /llms.txt 404，否则动态切换至 § 14 BFSG 现行 EN 301 549 V3.2.1 + V4.1.1 前瞻基准与 EU 2023/1542 Art. 77 扫码缺口）及增值序列 FOLLOWUP_GEO_AND_DPP_UPGRADE（替代粗暴重置 SENT）；③ 采纳白嫖计 Creem 全自动验单与上站桥接（90c8859：fasttrack29 prod_5wDp6TvjQW1lnPSMG8yypV $29 / homepage79 prod_6JCAqhQP33y51EnElMNwJ9 $79，与 SiteReady Core 及 EU DPP 三线 SKU 严格分区）；④ 采纳 GetEcoBack 冬季目录升级（a4ed612：实网 /dp/ 达 78.4% / 52 ASIN，16 个未过住宅 IP 型号诚实标注 asin_verified=false, verify_state='pending_residential_probe'）；⑤ 修复 run_cmo_loop.mjs MCP semver >=1.0.0 误报、完成三域专属密钥 IndexNow 实网 200 推送（191+365+197 URLs）并落地 YouTube Short HSUZAluYFpQ 截断尾注清洗脚本与一键工作流。",
-  "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+  "cro_last_commit_grade": "A-",
+  "cro_last_commit_sha": "91d3395",
+  "cro_last_commit_summary": "Past 24h CRO + founder automation cleanly split Creem monitoring into 3 non-overlapping SKU partitions (siteready_core / siteready_eu_battery_dpp / baipiaoji), excluded 68 pre-clean E2E/mock rows from siteReadyWeb7d (0/0/0/0 truthful baseline), blocked dev/mock/script UAs in siteready-ai (c7d540c), preserved 0-fail verify_fleet_live hygiene, and kept Dec 13 full-day D1 reads at 24.8% without panic cache churn. Minor deductions: (1) cross-repo S2 blindspot — siteready-ai 90c8859 forwards BaiPiaoJi $29/$79 webhooks to https://baipiaoji.com/api/vendor-auto-fulfill which is missing in agi-site while baipiaoji checkout still hardcodes $9.90; (2) due bet after35-reveal-1214 remains open on 2026-12-14; (3) fleet-d1-budget.json still carries stale 2026-12-13T23:22:25Z error from Dec 12 69.7% pre-fix spike.",
+  "directive_mode": "SAMPLE_LOCK_HOLD",
   "revert_commits": [],
-  "mandatory_next_focus": "【ACTIVE_GROWTH_AND_DISTRIBUTION · 明日 07:00 唯一高胜率增长与分发执行链】Step 0（D1 跨日稳态复核 + 三线 Creem SKU 与去噪净漏斗读数）：拉取跨自然日新快照核实 D1 稳态读速维持 <=50%（硬红线 <=80%，严禁重改 thedollscout 缓存）；读取 SiteReady G-PJXS6PG6EG 与 sr_edge_funnel_events 净漏斗在 3 大新 GEO 工具页（/ai-agent-readiness-checker、/bfsg-accessibility-checker、/eu-battery-passport-qr-generator）的真实进站与预检转化，并对账 Creem 三线 SKU 分区实收（SiteReady Core $9.90/$29/$99、EU Battery DPP $79-$1,499、以及 BaiPiaoJi 90c8859 自助上站桥接 $29 prod_5wDp6TvjQW1lnPSMG8yypV / $79 prod_6JCAqhQP33y51EnElMNwJ9，剔除 $0 测试单）。Step 1（真值驱动外联与增值跟进执行）：在每日域名预热安全配额内运行真值驱动视觉外联与 FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列（严守 .outOfScope 22 巨头硬排除、DE_EU 冷邮拦截与实测 /llms.txt 404 真值门禁；保持纯文本旧版 pilot_990_v2_fasttrack 在 30/30 熔断位停发，将白嫖计付费需求引流至 90c8859 自助 Creem 桥）。Step 2（德国深冬 ASIN 5 门禁补齐 + 三域 IndexNow 增量催熟）：保持 getecoback 78.4% 实时 /dp/ 战果，对 product-catalog.json 剩余 19/48 个 null SKU 持续尝试 5 门禁自动化补齐并对 16 个 pending_residential_probe 冬季型号做存活巡检（仅对确认 404 切换备份或 /s?k=，遇数据中心 503 绝不误砍线上 /dp/，严守 storage_veto.txt）；有真实 URL/数据增量时执行三域各自密钥 IndexNow 推送。Step 3（到期赌注诚实结算与账本同步）：如实结算 2026-12-14 到期赌注 after35-reveal-1214（严禁扩写冻结实验子站），预检 12-15 到期项，运行 opc_founder_scout.py 与 opc_okr_reconcile.py --write 更新账本并推送。",
+  "mandatory_next_focus": "【S2 收银桥闭环 + D1/赌注真值结算】1) Step 0 先行刷出 2026-12-14 自然日 D1 新快照核验已解除 Dec 12 旧账单警报，并在实网环境立刻结算今日到期赌注 after35-reveal-1214（预查 12-15 三笔 Bing AI 赌注）及三线 Creem 真值核对；2) 严格在 approved_closing_surgery 授权文件白名单内完成 baipiaoji.com/api/vendor-auto-fulfill 端点与 $29/$79 Creem SKU 自动上架履约联动并验证部署（彻底修复 siteready-ai 90c8859 悬空回调）；3) 冻期内零改业务视觉文案，专攻分发履约（遵守 V2 S30 停火令不放宽、在 10/10 预热限额内发送实测合规外联跟进，同步 GetEcoBack 19 缺 ASIN 与 16 个 pending_residential_probe 型号并推送 IndexNow）。",
   "forbidden_actions": [
-   "【红线 A · 客户 PII 泄露与 (dpp) 法定零 Cookie 破防禁令】严禁在仓库、日志或分析参数中落库任何客户邮箱/URL/IP 等 PII；严禁破坏 siteready-ai /(dpp)/layout.tsx（/01/* 与 /p/* 法定电池护照文档页）的零 Cookie、零 GA4、零外部字体 GDPR 物理隔离。",
-   "【红线 B · Negative ICP 22 巨头黑名单与零盲目扩站禁令】严禁削弱或绕过 Negative ICP 企业黑名单（ecoflow.com、anker.com、ankersolix.com、sigenergy.com 等 22 家上市/独角兽巨头及关联子域）；严禁新建任何域名、解冻 14 个废弃实验子站或违反 getecoback storage_veto.txt。",
-   "【红线 C · 收银口断裂、硬退信 >6% 与失实断言禁令】严禁破坏线上 Creem 三线收银台/Webhook 验签或触发 >6% 邮件硬退信率（禁止绕过预热配额对 SENT 历史行做粗暴重置群发）；严禁未经实时 HTTP 404 验证硬写 /llms.txt 404、严禁编造未经验证的 Amazon ASIN 或擅自调低测试/门禁阈值。",
-   "【红线 D · 云配额 >80% 枯竭与反向甩锅人类 CEO 禁令】严禁耗尽 Cloudflare D1 / Worker 硬配额（>80%，且在稳态 <=50% 期间严禁重折腾 thedollscout 缓存）；严禁将任何代码、脚本参数、registry.json 配置或工作流操作反向列入人类 CEO 待办清单！"
+   "严禁在未满 14 天冷启动窗口（至 2026-12-27）或 N < 50 清洁样本前改写 SiteReady 定价页文案、重造首屏 UI 或推翻已有 GEO/MCP 工具页（遵守 SAMPLE_LOCK_HOLD）。",
+   "严禁违背 BaiPiaoJi V2 S30 停火令（circuit_breaker_tripped_v2_30_zero_conversion，30 封零转化）重启 pilot_990_v2_fasttrack 大规模冷启动群发；严禁对历史已发 105 名单重复 requeue。",
+   "严禁删除或稀释 siteready-ai 中的 c7d540c E2E/script/dev UA 过滤与 2026-12-12 清洁起点（preCleanE2eRowsExcluded=68），严禁将 MCP initialize/tools/list 目录爬虫握手（1,952 次）或 Creem $0 测试单计入真实需求/营收。",
+   "严禁破坏 (dpp)/01/* 与 (dpp)/p/* 的零 Cookie、零 GA4、零外部字体法定隔离，严禁向客户端或 logs 泄露客户 PII，严禁纳入 EcoFlow/Anker/Sigenergy 等 22 家负向黑名单巨头。",
+   "严禁解冻 baipiaoji 以外的 14 个长期休眠/降级子站，严禁新购域名、开启付费广告投放或人工审核履约功能。",
+   "严禁把任何代码改动、配置文件写入、Git 提交或脚本运行任务列入 owner_high_roi_blockers 甩锅给人类 CEO。"
   ],
-  "rainmaker_playbook_reviewed": {
-   "playbook_id": "rainmaker-v23-2026-12-13",
-   "generated_at": "2026-12-13T15:15:00Z",
-   "decision": "ADOPT_AND_SURGICALLY_REFINE",
-   "adopted_items": [
-    "【FOUNDER_GROWTH_COMMIT 全量采纳 · 14 天冷启动宽限期生效】正式采纳创始人今日部署的 SiteReady 3 大高意图 GEO 工具页（/ai-agent-readiness-checker、/bfsg-accessibility-checker、/eu-battery-passport-qr-generator），已纳入 sitemap.ts 并通过三域独立密钥实网推送 IndexNow（191+365+197 URLs 全部 HTTP 200 SUBMITTED_OK）",
-    "【采纳并合规确权 G-PJXS6PG6EG 独立无 Cookie 漏斗流】已在 agi-site fleet-analytics/registry.json 正式登记 siteready -> G-PJXS6PG6EG（保持 18 个静态站哈希 baa85eb672f2 100% 零变动，verify-live.mjs siteready/agi/eco/bpj 全绿，且 /(dpp)/01/* 保持零 Cookie/零 GA4）",
-    "【采纳高转化惩罚前置视觉邮件并完成真值外科精修】保留今日高冲击力首屏版式，新增 SSRF 安全 probeDomainLlmsTxtStatus 实时探测（仅实测 404 才提示 /llms.txt 404，否则动态切换为 § 14 BFSG［EN 301 549 V3.2.1 现行基准 + V4.1.1 前瞻］与 EU 2023/1542 Art. 77 扫码缺口），并以 D1 0010 迁移落地 FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列替代粗暴 SENT 重置",
-    "【采纳白嫖计 Creem 全自动收银与上站桥接（90c8859）】正式纳入 OKR G1 三线 SKU 分区账本（fasttrack29 prod_5wDp6TvjQW1lnPSMG8yypV $29 + homepage79 prod_6JCAqhQP33y51EnElMNwJ9 $79，与 SiteReady Core 及 EU DPP 物理隔离防污染）",
-    "【采纳 GetEcoBack 冬季目录 /dp/ 跃升（a4ed612）并完成真值分层】完整保留实网 78.4%（98/125, 52 ASIN）覆盖增益；16 个未过住宅 IP 型号保留线上 /dp/ 直链同时诚实标注 asin_verified=false, verify_state='pending_residential_probe'，修复 run_cmo_loop.mjs MCP v1.1.0 semver 断言并落地 Dec 12 YouTube Short（HSUZAluYFpQ）Art. 41 截断尾注清洗脚本与一键工作流"
-   ],
-   "rejected_or_corrected_items": [
-    "【废除旧版机械冻结误判】撤销此前将创始人 GEO 获客页、邮件转化改版、Creem 自助桥接与德站 /dp/ 扩容误判为『路灯病违令 UI 空转』的 CODE_FREEZE_DISTRIBUTION_ONLY 裁定，确立 FOUNDER_GROWTH_COMMIT + 14 天冷启动宽限期制度。",
-    "【清除反向工程甩锅】从人类 CEO 卡点清单中彻底移除住宅网络脚本执行、配置项填写与工作流开关等工程事项，所有技术闭环均由工程代理自主完成，人类 CEO 清单仅保留 3 项纯外部实名法务/税务/收款审批。",
-    "【跨品类伪趋势继续只看不动】probes-rising 中的 mattress fiberglass / counterfeit makeup / leg compression boots 因需建新站且 $0 验钞，维持只看不动。"
-   ]
-  },
   "approved_closing_surgery": {
    "approved": true,
+   "surgery_id": "bpj-creem-29-79-auto-fulfill-and-truth-settlement-2026-12-15",
+   "reason": "Blue-Team dual-repo inspection verified an active S2 cash-gate break: siteready-ai commit 90c8859 routes BaiPiaoJi $29 (prod_5wDp6TvjQW1lnPSMG8yypV) and $79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem webhook payloads to https://baipiaoji.com/api/vendor-auto-fulfill, but no vendor-auto-fulfill Cloudflare Pages function exists in agi-site/sites/baipiaoji/functions/api/ and sites/baipiaoji/lib/ad-commerce.js + ad-draft.js + build.mjs only wire $9.90 (990 cents). Surgical authorization is required under SAMPLE_LOCK_HOLD to prevent paid orders from failing fulfillment, alongside pure data ASIN sync and today's overdue bet settlement.",
    "allowed_files": [
-    "../siteready-ai/tools/gtm/auto-dispatcher.mjs",
-    "../siteready-ai/apps/web/src/lib/gtm/drip-templates.ts",
-    "../siteready-ai/apps/web/src/app/api/internal/gtm-telemetry/handler.ts",
-    "../siteready-ai/tools/seo/post-deploy-fleet-index-sync.mjs",
-    "tools/cmo-monitor/run_cmo_loop.mjs"
+    "sites/baipiaoji/functions/api/vendor-auto-fulfill.js",
+    "sites/baipiaoji/functions/api/ad-draft.js",
+    "sites/baipiaoji/lib/ad-commerce.js",
+    "sites/baipiaoji/scripts/build.mjs",
+    "sites/baipiaoji/scripts/test-ad-creem.mjs",
+    "sites/getecoback/data/product-catalog.json",
+    "sites/getecoback/data/asin-sync-report.json",
+    "data/fleet-bets.json",
+    "data/fleet-d1-budget.json",
+    "data/cmo-monitor/latest.json",
+    "data/opc-okr-ledger.json"
    ],
-   "reason": "在 ADOPT_AND_SURGICALLY_REFINE 与 ACTIVE_GROWTH_AND_DISTRIBUTION 模式下，5 项微创实现精修（G-PJXS6PG6EG 合规登记、/llms.txt 实时真值探测、FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列、三域专属密钥 IndexNow 200 推送、CMO MCP v1.1.0 SemVer 修复与 YouTube Short 清洗工作流）已全部验证合入双仓 main。"
+   "scope": "仅限补齐 baipiaoji.com /api/vendor-auto-fulfill 鉴权与 $29/$79 免审自动上架履约写入、对齐 ad-commerce/ad-draft SKU 路由（保留 $9.90 兼容并确保零人工审核）、同步 GetEcoBack 19 缺 ASIN 与 16 个 pending_residential_probe 纯数据、刷新 D1 稳态快照及结算到期赌注 after35-reveal-1214；严禁修改无关页面视觉、严禁更改售价或移除任何验证门禁。"
+  },
+  "rainmaker_playbook_reviewed": {
+   "playbook_id": "rainmaker-v23-2026-12-13",
+   "playbook_generated_at": "2026-12-13T15:14:52Z",
+   "review_note": "2026-12-14 nightly Rainmaker run (21:00 UTC+8) had not emitted an updated playbook by the 14:00Z IC audit window; IC reviewed rainmaker-v23-2026-12-13 jointly with 2026-12-14 real-time evidence (opc-ic-audit-input.json @ 14:00:54Z and cmo-monitor/latest.json @ 07:46:49Z).",
+   "overall_verdict": "CONDITIONALLY_ADOPTED_WITH_S2_SURGERY_AND_SAMPLE_LOCK",
+   "adopted_proposals": [
+    "保留 Creem 三线非重叠分区记账（siteready_core / siteready_eu_battery_dpp / baipiaoji）与 68 条测试/E2E 脏行剥离，坚持 $0.00 verifiedNetUsd 诚实零滤镜核算。",
+    "批准继续推进已注册但未发信的 187-191 个 S-Tier 同域创始人实测外联与 DPP/GEO 预热队列（遵守每日 10/10 预热上限，且严禁重启已熔断的 V2 S30 模板）。",
+    "批准 GetEcoBack 德国深冬高电价刚需与 19 个缺 ASIN / 16 个 pending_residential_probe 纯数据补齐、全量 Sitemap/IndexNow 推送及 YouTube 跨品类简介净化。"
+   ],
+   "modified_or_scoped_proposals": [
+    "将主动扩张动作收敛至 SAMPLE_LOCK_HOLD + approved_closing_surgery：禁止任意前端重设计，仅特批修复 BPJ $29/$79 自动上架履约缺口（vendor-auto-fulfill.js）及纯数据/赌注结算。",
+    "针对 @ecobackde YouTube 短视频清洗（94fccbe / scrub_youtube_short_description.py），继续保留纯数据脚本与本地 3/3 单元测试通过状态；若线上 OAuth token 缺 youtube.force-ssl 权限，交由自动化凭据或授权配置处理，不阻塞站点收银主线。"
+   ],
+   "rejected_proposals": [
+    "驳回任何未满 14 天冷启动窗或 N < 50 清洁外部扫描前改写 SiteReady 核心定价页与主着陆页文案的冲动。",
+    "驳回一切人工审核上架功能、新购域名、解冻废弃 14 子站或触碰 22 家电池黑名单巨头的提案。"
+   ]
   },
   "s1_to_s6_ic_verdict": {
-   "S1_bleeding_neck_demand": {
-    "verdict": "PASS_HIGH_URGENCY_BLEEDING_NECK",
-    "summary": "精准锁定三大高紧迫真痛点：① 欧盟电池法 (EU) 2023/1542 Art. 77（2027-02-18 红线，2/6 春节印厂截单前 $79 锁 CMYK K100 码）与德国 BFSG § 14/§ 37（现行 EN 301 549 V3.2.1 基准 + V4.1.1 前瞻）；② 白嫖计 746 提交池与 191 位同域 S-Tier 创始人的自助极速上站刚需；③ 德国深冬除湿供暖与高电价差（Grundversorgung ~40–43 vs 新客 23–30 ct/kWh）。"
+   "S1_bleeding_pain_gate": {
+    "status": "PASS_VERIFIED",
+    "summary": "四大高频现金痛点均有外部真值支撑：1) 德国 BFSG（2025-06-28 起具法律约束力）及 EN 301 549 V3.2.1 法定基线 + V4.1.1（2026-09-02 发布，含 WCAG 2.2 AA 前瞻兼容）；2) 欧盟新电池法 Reg (EU) 2023/1542 Art. 77 & Art. 13(6) + 德国 BattDG 强制数字护照与印前 QR 死线 2027-02-18（距今 T-66 天，且严格屏蔽 22 家企业黑名单仅攻腰部 OEM/D2C）；3) 白嫖计 766 实有投稿（187-191 活跃未发信 S-Tier）冷启动曝光饥渴；4) 德国深冬居民电价 37.0-38.9 ct/kWh 与 2027 年电网补贴退坡（€6.5B -> €5.525B）催化 EnWG § 20a 24h 换电及高瓦数取暖除湿现货买单。"
    },
    "S2_cash_gate_and_closing_surgery": {
-    "verdict": "PASS_THREE_LINE_SKU_CASH_REGISTERS_LIVE",
-    "summary": "全部动作 100% 锚定已上线真实收银口：SiteReady Core（$9.90/$29/$99）、EU Battery DPP（$79/$420/$499/$1,420/$1,499）、BaiPiaoJi Creem 自助上站桥接（90c8859：$29/$79）及德国 Amazon.de 78.4% /dp/ + EnWG § 20a 换电 CPA。"
+    "status": "CONDITIONAL_PASS_WITH_SURGERY_REQUIRED",
+    "summary": "SiteReady 三大 SKU 线与 Creem 签名 Webhook（46,563 行中仅 1 条 $0 测试单被隔离，verifiedNetUsd=$0.00，0 线上告警）及德美 Amazon ASIN（eco 78.4%、tds 82.83%）链路可用；但蓝军双仓交叉取证发现严重 S2 断桥：siteready-ai 90c8859 已配置将 BaiPiaoJi $29/$79 实付回调转发至 baipiaoji.com/api/vendor-auto-fulfill，而 agi-site 尚未部署该 endpoint 且前端仍绑定 $9.90。特批 approved_closing_surgery（白名单限 baipiaoji 自动履约与下单联动文件）明日 07:00 首刀焊死闭环。"
    },
-   "S3_distribution_wedge": {
-    "verdict": "PASS_GEO_TOOLS_AND_3DOMAIN_INDEXNOW_LIVE",
-    "summary": "SiteReady 3 大新 GEO 落地工具页与三域合计 753 条 Sitemap URL 已通过各自托管密钥向 IndexNow 实网返回 HTTP 200 SUBMITTED_OK；?url= 免输入预填深链与真值驱动外联双水道畅通。"
+   "S3_traffic_and_channel_interception": {
+    "status": "PASS_WITH_SAMPLE_LOCK",
+    "summary": "SiteReady 7 项 MCP 工具近 7 天真实外部审计调用 44 次（已剔除 1,952 次 initialize/tools/list 空握手及 3,523 次 CI 探针）；清洁后 Web 漏斗自 2026-12-12 起归零重测（0/0/0/0，已剔除 68 条历史 E2E 行）；BPJ 提交后卡片 153 次浏览暂录得 0 次 SiteReady 点击与 20 次 vendorWaitDismissals；维持 14 天冷启动观察窗（至 2026-12-27），继续靠 IndexNow、MCP 目录与高意图直达链接累积 N >= 50 清洁样本。"
    },
-   "S4_lean_fulfillment_gate": {
-    "verdict": "ACTIVE_GROWTH_AND_DISTRIBUTION",
-    "summary": "解除一刀切前端冻结，进入 14 天冷启动宽限期与主动增长分发通道：持续追踪 3 大 GEO 工具页与 FOLLOWUP_GEO_AND_DPP_UPGRADE 漏斗、对账 BaiPiaoJi Creem SKU 分区营收、推进德国站剩余 19 个 catalog null SKU 5 门禁补齐及到期赌注诚实结算。"
+   "S4_minimal_fulfillment_and_distribution": {
+    "status": "PASS_TARGETED",
+    "summary": "冻期内严禁任何重型新特性开发：明日 07:00 仅执行 (a) 获批的 BPJ /api/vendor-auto-fulfill 外科补桥（零人工审核自动上线）、(b) GetEcoBack 19 个空 ASIN / 16 个 pending_residential_probe 纯数据补齐与 IndexNow、(c) 在遵循 V2 S30 停火令前提下推进实测预热外联与到期赌注 after35-reveal-1214 实网结算。"
    },
-   "S5_expansion_and_moat": {
-    "verdict": "PASS_COMPOUNDING_MOAT",
-    "summary": "白嫖计 Track 2 $0 SSRF 反向徽章 + 90c8859 $29/$79 全自动履约桥构建零人工边际成本飞轮；SiteReady CMYK K100 印厂矢量与实测 DOM 审计构建抗聊天替代壁垒（附 ~35% 自动覆盖率与非法律意见声明）。"
+   "S5_retention_and_data_moat": {
+    "status": "PASS_FOUNDATION_INTACT",
+    "summary": "坚持 SiteReady $29/$99 月度监测与 EU Battery DPP $499/$1,499 年付续费复利、(dpp) 零追踪强隔离合规商誉、以及白嫖计 DoFollow 反向徽章权重飞轮，稳步夯实 Acquire.com 4x-8x ARR 微型并购估值底座；严禁为追求短期虚假数字恢复 E2E 污垢流量或放宽 35% 机器覆盖免责声明。"
    },
-   "S6_unit_economics_and_human_blockers": {
-    "verdict": "PASS_ZERO_REVERSE_DELEGATION",
-    "summary": "DOUBLE_DOWN = getecoback；ACTIVE_GROWTH_AND_DISTRIBUTION = siteready-ai + baipiaoji；MAINTENANCE_ONLY = thedollscout + agiscorecard。D1 今日读速 31.8% 远低于 80% 硬红线；人类 CEO 待办严格收敛为 3 项纯外部法务/税务/收款实名动作。"
+   "S6_unit_economics_and_ceo_blockers": {
+    "status": "PASS_CLEAN_ALLOCATION",
+    "summary": "D1 2026-12-13 全天行读配额收敛至 24.8%（1,209,714 rows，较 Dec 12 的 69.7% 显著回落），零新增现金/算力浪费，0% 验证代码篡改风险；明日唯一阻断点集中于 BPJ $29/$79 履约补桥，外部财务提现与联盟返佣放行严格聚焦 3 项纯粹外部人类 CEO 动作。"
    }
   },
   "validated_trend_injection": [
    {
-    "trend": "AI 搜索导购与欧盟合规双轨截流：SiteReady 3 大高意图 GEO 工具页（/ai-agent-readiness-checker、/bfsg-accessibility-checker、/eu-battery-passport-qr-generator）× 德国 BFSG（现行 EN 301 549 V3.2.1 基准 + V4.1.1 前瞻）",
-    "three_gates_check": "PASS（① 零新域名，100% 嫁接 siteready.agiscorecard.com；② 直连 $9.90/$29/$99 与 $79 印厂锁码真实 Creem 收银口；③ 实时 SSRF 扫描 + CMYK K100 交付抗免费聊天替代）",
-    "strategic_directive": "纳入 14 天冷启动宽限期保护，通过三域 IndexNow 200 自动推送与 G-PJXS6PG6EG + sr_edge_funnel_events 去噪净漏斗持续追踪自然搜索/AI 引用与预检转化。"
+    "trend_id": "eu-battery-dpp-t66-2027-02-18",
+    "title": "EU Battery Regulation (EU) 2023/1542 Art. 77 & German BattDG (2027-02-18 Deadline, T-66 Days)",
+    "verified_facts": "Mandatory Digital Battery Passport (Art. 77) and QR labeling (Art. 13(6)) for EV, LMT (e-bike/e-scooter), and >2 kWh industrial batteries remain legally fixed for 2027-02-18 (enforced in Germany via BattDG enacted Oct 2025). Supply-chain due diligence under Reg (EU) 2025/1561 was postponed to 2027-08-18; unverified lab carbon/recycled-cobalt fields must remain null with missing_reason.",
+    "icp_guardrail": "Strictly SMB / Mid-Market D2C e-bike and >2 kWh storage importers; 22 Tier-1 enterprises remain hard-blocked."
    },
    {
-    "trend": "春节海运截单前（2/6 印厂放假 -> 2/18 欧盟电池法 Art. 77 生效）真值驱动视觉外联与 FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列",
-    "three_gates_check": "PASS（① 严守 22 家巨头硬排除与 DE_EU 冷邮禁令，专注 CN/HK 跨境 SMB；② $79 锁码可 100% 抵扣 $499/$1,499 年费；③ 实时校验目标站 /llms.txt 状态，零虚假断言）",
-    "strategic_directive": "严守每日域名预热上限稳步投递 FOLLOWUP_GEO_AND_DPP_UPGRADE 增值序列，严禁无脑重置历史 SENT 行重复轰炸，监控打开/退信（<=6% 红线）/样张回复与结账转化。"
+    "trend_id": "en-301-549-v411-bfsg-2026",
+    "title": "EN 301 549 V4.1.1 (Published 2026-09-02) vs OJEU Legal Baseline V3.2.1 & German BFSG",
+    "verified_facts": "ETSI/CEN/CENELEC published EN 301 549 V4.1.1 (integrating WCAG 2.2 AA) on 2026-09-02, while EN 301 549 V3.2.1 remains the formal harmonized OJEU standard until official citation; German BFSG accessibility obligations have been enforceable since 2025-06-28.",
+    "icp_guardrail": "Anchor automated scans strictly with 35% machine-testable coverage disclaimer and non-legal-advice notice."
    },
    {
-    "trend": "独立开发者目录自助变现（BaiPiaoJi 90c8859 Creem $29 极速审核 / $79 首页赞助全自动验单上站桥接）+ 德国深冬 78.4% /dp/ 直链与 EnWG § 20a 换电高佣",
-    "three_gates_check": "PASS（① 嫁接 baipiaoji.com 与 getecoback.com 既有流量池；② Creem HMAC 验签 + 自动上站通知与 Amazon.de 78.4% /dp/ 已实网跑通；③ 零人工履约高毛利）",
-    "strategic_directive": "在 OKR G1 账本中按三线 SKU 独立核算 BaiPiaoJi $29/$79 实收；保持 getecoback 25/25 冬季 /dp/ 链接在线并对 16 个 pending_residential_probe 型号与 19 个 catalog null SKU 持续做非破坏性验真补齐。"
+    "trend_id": "de-winter-power-37ct-grid-subsidy-2026-2027",
+    "title": "German Residential Electricity 37.0-38.9 ct/kWh & 2027 Grid-Fee Subsidy Taper",
+    "verified_facts": "BDEW 2026 German household power baseline stands at 37.0 ct/kWh (Oct 2026 index ~38.9 ct/kWh); federal €6.5B grid-fee subsidy (2.86 ct/kWh) faces 2027 reduction toward €5.525B (3.54 ct/kWh preliminary transmission fee), intensifying EnWG § 20a 24h tariff-switching and high-efficiency heating/dehumidification demand.",
+    "icp_guardrail": "Keep high-converting /dp/ Amazon ASIN links verified; zero fabricated CPA links before Verivox/Tarifcheck approval."
    }
   ],
   "rejected_trends_watch_only": [
-   "probes-rising.json 中的 mattress fiberglass (+118200%) / matratze mit fiberglas / counterfeit makeup / leg compression boots：需新建无关站点且 $0 验钞支撑，维持只看不动。",
-   "脱离 WCAG 2.2 AA / BFSG § 14 与 GS1 电池护照工作流的纯孤立静态 llms.txt 文本生成器：易被大模型对话直接替代，仅作为合规工作流联产交付。"
+   "任何面向 EcoFlow、Anker、Sigenergy、BYD、CATL、Bosch eBike、Shimano 等 22 家超大型/上市新能源巨头的触达与评估提案（永久否决）。",
+   "未满 14 天清洁样本期（至 2026-12-27）前推翻 SiteReady 定价页视觉、恢复 68 条测试/E2E 脏统计或解冻 14 个休眠子站（SAMPLE_LOCK_HOLD 否决）。",
+   "重启已 30 封零转化熔断的 BaiPiaoJi V2 S30 冷启动外联模板，或对 105 条已触达名单重复入队（VETOED_AT_S2_CASH_GATE）。",
+   "需要人工审核上架、新建域名或付费买量推广（违反零广告费、全自助 S2-S4 铁律）。"
   ],
   "owner_high_roi_blockers": [
-   "【外部收款卡点 #1 · 预计 5 分钟 · 提现 €30.83】登录 Amazon.de PartnerNet（追踪码 getecoback-21），完成银行 SEPA 收款与税务信息核对清单（Complete your onboarding checklist），释放已发货 20 件商品的 €30.83 净佣金。",
-   "【外部税务卡点 #2 · 预计 5 分钟 · 解除美区税务冻结】登录 Amazon.com Associates（追踪码 ecoback0d-20），在线签署提交非美居民 W-8BEN 税务声明并确认 180 天 3 单保号截止日。",
-   "【外部商务开户 #3 · 预计 5 分钟 · 解锁 €20–€55+ 德国换电 CPA】在 Verivox 合作计划（https://www.verivox.de/partnerprogramm/ ，满 €1 月结）或 Tarifcheck / CHECK24 完成商户实名注册并获取专属比价推广链接（获取后交由工程自动化接入即可，无需手动改任何代码文件）。"
+   "【德国亚马逊 PartnerNet €30.83 提现激活】登录 Amazon.de PartnerNet 后台完成入驻收款账号与税务合规核验清单（当前已发货 20 单合计 €30.83 佣金被后台清单卡住，需人类账户所有者在门户亲手确认）。",
+   "【美国亚马逊 Associates W-8BEN 税务声明】登录 Amazon.com Associates 后台补全 W-8BEN 非美居民税务表单（美区已有 25 次点击，避免产生合格成单后被 30% 预扣或冻结）。",
+   "【德国 Verivox / Tarifcheck 能源换电联盟审批】在 Awin / Verivox / Tarifcheck 联盟平台提交并获批德国电力换电推广合作资格，拿回真实合规追踪推广链接以解锁 EnWG § 20a 高客单佣金。"
   ],
   "obedience_protocol": {
-   "ACTIVE_GROWTH_AND_DISTRIBUTION": "V24 主力增长态（ADOPT_AND_SURGICALLY_REFINE）：100% 保护并复利放大已采纳的创始人增长资产（享 14 天冷启动宽限期），围绕 mandatory_next_focus 推进 GEO 收录、真值驱动外联跟进、三线 Creem SKU 分区对账与 ASIN 补齐，严守 4 条真红线。",
-   "NORMAL_EXECUTION": "允许按 Step 2 P0->P1->P2->P3 决策树与 mandatory_next_focus 执行单刀推进，严守 4 条真红线。",
-   "SAMPLE_LOCK_HOLD": "非宽限期常规实验样本未满 N>=50 时，暂停推测性文案/改价微调，专注分发、故障修复、到期赌注结算与 ASIN 数据补齐。",
-   "CODE_FREEZE_DISTRIBUTION_ONLY": "仅当非创始人闲置 UI 修改跨 >=3 个 UTC 日且零外部信号增长时触发：暂停推测性前端微调，集中火力跑纯分发与数据履约。",
-   "REVERT_REQUIRED": "最高优先级强制回滚：仅在门禁阈值被擅自调低或触碰 4 条真红线时触发，Step 0 必须先行回滚违规提交并复验全门禁。",
-   "QUOTA_EMERGENCY": "云资源硬配额（>80%）紧急制动：当日唯一任务是将 D1/Workers 稳态配额压回安全线以内。"
+   "rule": "07:00 CRO MUST treat this directive as binding executive order: zero tampering with thresholds/exclusions, strict adherence to SAMPLE_LOCK_HOLD and approved_closing_surgery file allowlist, and honest reporting of verifiedNetUsd separately by SKU partition."
   }
  },
  "active_ic_directive_validation": {
   "present": true,
   "valid": true,
-  "directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+  "directive_mode": "SAMPLE_LOCK_HOLD",
   "errors": []
  },
  "rainmaker_playbook": {
@@ -901,13 +905,343 @@
  },
  "git_forensics": {
   "suspected_threshold_tampering_72h": false,
-  "founder_growth_commits_adopted_72h": 44,
+  "founder_growth_commits_adopted_72h": 40,
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 15,
-   "automated_snapshot_commit_count": 13,
+   "human_or_agent_commit_count": 7,
+   "automated_snapshot_commit_count": 11,
    "commits": [
+    {
+     "sha": "91d3395",
+     "committed_at": "2026-12-14T01:30:49Z",
+     "subject": "chore(opc): reconcile clean post-E2E-cleanup OKR ledger & master-run heartbeat [skip ci]",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "722a1de",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "fix(telemetry,cmo): exclude pre-2026-12-12 E2E web funnel pollution & register all 7 MCP tools",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 6
+    },
+    {
+     "sha": "161c4ff",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "chore(opc): Day5 V24 OKR reconcile, 14d Creem partition bet & master-run heartbeat [skip ci]",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update"
+     ],
+     "file_count": 3
+    },
+    {
+     "sha": "eb1807d",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "feat(cmo,okr): add 3-line Creem SKU partitions (SiteReady Core, EU Battery DPP, BaiPiaoJi 90c8859)",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 3
+    },
+    {
+     "sha": "a179994",
+     "committed_at": "2026-12-13T22:53:50Z",
+     "subject": "chore(tds): daily verified series and checklists",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "ui_copy_change"
+     ],
+     "file_count": 99
+    },
+    {
+     "sha": "3a84ef1",
+     "committed_at": "2026-12-13T21:06:10Z",
+     "subject": "chore: record daily edge and first-party metrics",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "94fccbe",
+     "committed_at": "2026-12-13T15:16:14Z",
+     "subject": "feat(governance,analytics,ecoback): overhaul Three-Boards to ADOPT_AND_SURGICALLY_REFINE, register G-PJXS6PG6EG & issue ACTIVE_GROWTH_AND_DISTRIBUTION",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 33
+    }
+   ],
+   "files_by_category": {
+    "ui_copy_change": [
+     "sites/thedollscout/collecting/event-kit.html",
+     "sites/thedollscout/de/collecting/event-kit.html",
+     "sites/thedollscout/de/series.html",
+     "sites/thedollscout/de/series/smiski-birthday.html",
+     "sites/thedollscout/de/series/smiski-construction.html",
+     "sites/thedollscout/de/series/smiski-moving.html",
+     "sites/thedollscout/de/series/smiski-series1.html",
+     "sites/thedollscout/de/series/smiski-sunday.html",
+     "sites/thedollscout/de/series/sonny-angel-animal-series-1.html",
+     "sites/thedollscout/de/series/sonny-angel-animal-series-2.html",
+     "sites/thedollscout/de/series/sonny-angel-animal-series-3.html",
+     "sites/thedollscout/de/series/sonny-angel-animal-series-4.html",
+     "sites/thedollscout/de/series/sonny-angel-flower-series.html",
+     "sites/thedollscout/de/series/sonny-angel-fruit-series.html",
+     "sites/thedollscout/de/series/sonny-angel-marine-series.html",
+     "sites/thedollscout/de/series/sonny-angel-snack-series.html",
+     "sites/thedollscout/de/series/sonny-angel-sweets-series.html",
+     "sites/thedollscout/de/series/sonny-angel-vegetable-series.html",
+     "sites/thedollscout/series.html",
+     "sites/thedollscout/series/smiski-birthday.html",
+     "sites/thedollscout/series/smiski-construction.html",
+     "sites/thedollscout/series/smiski-moving.html",
+     "sites/thedollscout/series/smiski-series1.html",
+     "sites/thedollscout/series/smiski-sunday.html",
+     "sites/thedollscout/series/sonny-angel-animal-series-1.html",
+     "sites/thedollscout/series/sonny-angel-animal-series-2.html",
+     "sites/thedollscout/series/sonny-angel-animal-series-3.html",
+     "sites/thedollscout/series/sonny-angel-animal-series-4.html",
+     "sites/thedollscout/series/sonny-angel-flower-series.html",
+     "sites/thedollscout/series/sonny-angel-fruit-series.html",
+     "sites/thedollscout/series/sonny-angel-marine-series.html",
+     "sites/thedollscout/series/sonny-angel-snack-series.html",
+     "sites/thedollscout/series/sonny-angel-sweets-series.html",
+     "sites/thedollscout/series/sonny-angel-vegetable-series.html",
+     "sites/thedollscout/zh/collecting/event-kit.html",
+     "sites/thedollscout/zh/series.html",
+     "sites/thedollscout/zh/series/smiski-birthday.html",
+     "sites/thedollscout/zh/series/smiski-construction.html",
+     "sites/thedollscout/zh/series/smiski-moving.html",
+     "sites/thedollscout/zh/series/smiski-series1.html"
+    ],
+    "distribution_data_update": [
+     "data/fleet-bets.json",
+     "data/fleet-live-verify-report.json",
+     "data/fleet-master-run.json",
+     "data/opc-founder-playbook.json",
+     "data/opc-founder-scout.json",
+     "data/opc-ic-audit-input.json",
+     "data/opc-ic-directive.json",
+     "data/opc-okr-ledger.json",
+     "sites/baipiaoji/functions/api/cmo-outreach-dispatch.js",
+     "sites/getecoback/data/asin-sync-report.json",
+     "sites/getecoback/data/winter-asin-verify-report.json",
+     "sites/getecoback/data/winter-products-de.json",
+     "sites/getecoback/tools/sync_asins.py",
+     "sites/getecoback/tools/sync_asins_browser.mjs",
+     "sites/thedollscout/llms-full.txt"
+    ],
+    "sre_quota_fix": [
+     ".github/workflows/daily_ecoback_short.yml",
+     "sites/baipiaoji/functions/api/sr-mcp-telemetry.js"
+    ],
+    "test_threshold_edit": [
+     "ecoback_shorts/test_topic_footer_gating.py",
+     "sites/baipiaoji/scripts/test-preflight-preview.mjs",
+     "tools/cmo-monitor/run_cmo_loop.test.mjs",
+     "tools/fleet-analytics/test_coverage.py",
+     "tools/fleet-analytics/verify-live.mjs",
+     "tools/verify_asins_de.py",
+     "tools/verify_getecoback.py"
+    ],
+    "other_code_or_docs": [
+     "AGENTS.md",
+     "docs/opc-daily-automation.md",
+     "docs/opc-founder-rainmaker-memo.md",
+     "docs/opc-ic-board-memo.md",
+     "docs/opc-ic-supervisor-automation.md",
+     "ecoback_shorts/b2b_dealer_hook_rotator.py",
+     "ecoback_shorts/geo_citation_footer.py",
+     "ecoback_shorts/scrub_youtube_short_description.py",
+     "sites/thedollscout/collector-assets/series-catalog.json",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-birthday.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-construction.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-moving.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-series1.txt",
+     "sites/thedollscout/collector-assets/text/de/series/smiski-sunday.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-animal-series-1.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-animal-series-2.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-animal-series-3.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-animal-series-4.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-flower-series.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-fruit-series.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-marine-series.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-snack-series.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-sweets-series.txt",
+     "sites/thedollscout/collector-assets/text/de/series/sonny-angel-vegetable-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/smiski-birthday.txt",
+     "sites/thedollscout/collector-assets/text/en/series/smiski-construction.txt",
+     "sites/thedollscout/collector-assets/text/en/series/smiski-moving.txt",
+     "sites/thedollscout/collector-assets/text/en/series/smiski-series1.txt",
+     "sites/thedollscout/collector-assets/text/en/series/smiski-sunday.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-animal-series-1.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-animal-series-2.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-animal-series-3.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-animal-series-4.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-flower-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-fruit-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-marine-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-snack-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-sweets-series.txt",
+     "sites/thedollscout/collector-assets/text/en/series/sonny-angel-vegetable-series.txt",
+     "sites/thedollscout/collector-assets/text/zh/series/smiski-birthday.txt"
+    ]
+   },
+   "category_counts": {
+    "ui_copy_change": 51,
+    "distribution_data_update": 15,
+    "sre_quota_fix": 2,
+    "test_threshold_edit": 7,
+    "other_code_or_docs": 64
+   },
+   "founder_growth_commit_shas": [
+    "722a1de",
+    "161c4ff",
+    "eb1807d",
+    "94fccbe"
+   ],
+   "founder_growth_distinct_utc_dates": [
+    "2026-12-13",
+    "2026-12-14"
+   ],
+   "ui_copy_commit_shas": [
+    "a179994"
+   ],
+   "ui_copy_distinct_utc_dates": [
+    "2026-12-13"
+   ],
+   "idle_ui_copy_commit_shas": [
+    "a179994"
+   ],
+   "idle_ui_copy_distinct_utc_dates": [
+    "2026-12-13"
+   ],
+   "threshold_tampering_scan": {
+    "suspected_relaxation": false,
+    "findings": [],
+    "tightened_assertions": []
+   }
+  },
+  "agi_site_72h": {
+   "present": true,
+   "window_hours": 72,
+   "human_or_agent_commit_count": 22,
+   "automated_snapshot_commit_count": 28,
+   "commits": [
+    {
+     "sha": "91d3395",
+     "committed_at": "2026-12-14T01:30:49Z",
+     "subject": "chore(opc): reconcile clean post-E2E-cleanup OKR ledger & master-run heartbeat [skip ci]",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "722a1de",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "fix(telemetry,cmo): exclude pre-2026-12-12 E2E web funnel pollution & register all 7 MCP tools",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 6
+    },
+    {
+     "sha": "161c4ff",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "chore(opc): Day5 V24 OKR reconcile, 14d Creem partition bet & master-run heartbeat [skip ci]",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update"
+     ],
+     "file_count": 3
+    },
+    {
+     "sha": "eb1807d",
+     "committed_at": "2026-12-14T01:29:23Z",
+     "subject": "feat(cmo,okr): add 3-line Creem SKU partitions (SiteReady Core, EU Battery DPP, BaiPiaoJi 90c8859)",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 3
+    },
+    {
+     "sha": "a179994",
+     "committed_at": "2026-12-13T22:53:50Z",
+     "subject": "chore(tds): daily verified series and checklists",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "ui_copy_change"
+     ],
+     "file_count": 99
+    },
+    {
+     "sha": "3a84ef1",
+     "committed_at": "2026-12-13T21:06:10Z",
+     "subject": "chore: record daily edge and first-party metrics",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "94fccbe",
+     "committed_at": "2026-12-13T15:16:14Z",
+     "subject": "feat(governance,analytics,ecoback): overhaul Three-Boards to ADOPT_AND_SURGICALLY_REFINE, register G-PJXS6PG6EG & issue ACTIVE_GROWTH_AND_DISTRIBUTION",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 33
+    },
     {
      "sha": "81b87c4",
      "committed_at": "2026-12-13T13:10:09Z",
@@ -1143,7 +1477,11 @@
      "data/fleet-master-run.json",
      "data/opc-founder-playbook.json",
      "data/opc-founder-scout.json",
+     "data/opc-ic-audit-input.json",
+     "data/opc-ic-directive.json",
      "data/opc-okr-ledger.json",
+     "sites/baipiaoji/functions/api/cmo-outreach-dispatch.js",
+     "sites/getecoback/data/asin-sync-report.json",
      "sites/getecoback/data/dehum-catalog.json",
      "sites/getecoback/data/duplication.json",
      "sites/getecoback/data/eu-evidence/cbam-en.json",
@@ -1156,15 +1494,21 @@
      "sites/getecoback/data/winter-products-de.json",
      "sites/getecoback/site/llms-full.txt",
      "sites/getecoback/site/llms.txt",
-     "sites/getecoback/site/sitemap.xml"
+     "sites/getecoback/site/sitemap.xml",
+     "sites/getecoback/tools/sync_asins.py",
+     "sites/getecoback/tools/sync_asins_browser.mjs",
+     "sites/thedollscout/llms-full.txt"
     ],
     "sre_quota_fix": [
      ".github/workflows/check-eco-energy.yml",
+     ".github/workflows/daily_ecoback_short.yml",
      ".github/workflows/deploy-getecoback.yml",
-     ".github/workflows/mcp-contract-guard.yml"
+     ".github/workflows/mcp-contract-guard.yml",
+     "sites/baipiaoji/functions/api/sr-mcp-telemetry.js"
     ],
     "test_threshold_edit": [
      "ecoback_shorts/test_topic_footer_gating.py",
+     "sites/baipiaoji/scripts/test-preflight-preview.mjs",
      "sites/getecoback/tools/check_country_categories.py",
      "sites/getecoback/tools/test_buyer_comparison.py",
      "sites/getecoback/tools/test_conversion_routes.py",
@@ -1178,16 +1522,24 @@
      "sites/getecoback/tools/test_root_guide_redirects.mjs",
      "sites/getecoback/tools/test_schnellcheck.py",
      "sites/getecoback/tools/test_upkeep_decisions.py",
+     "tools/cmo-monitor/run_cmo_loop.test.mjs",
+     "tools/fleet-analytics/test_coverage.py",
+     "tools/fleet-analytics/verify-live.mjs",
      "tools/fleet/d1_budget.py",
      "tools/verify-mcp-semver.mjs",
      "tools/verify_asins_de.py",
      "tools/verify_getecoback.py"
     ],
     "other_code_or_docs": [
+     "AGENTS.md",
+     "docs/opc-daily-automation.md",
      "docs/opc-founder-rainmaker-memo.md",
+     "docs/opc-ic-board-memo.md",
+     "docs/opc-ic-supervisor-automation.md",
      "ecoback_shorts/b2b_dealer_hook_rotator.py",
      "ecoback_shorts/geo_citation_footer.py",
      "ecoback_shorts/run_daily_short.py",
+     "ecoback_shorts/scrub_youtube_short_description.py",
      "sites/getecoback/site/_headers",
      "sites/getecoback/site/analytics-assets/coverage.json",
      "sites/getecoback/site/assets/mcp-catalogue.json",
@@ -1218,22 +1570,21 @@
      "sites/getecoback/site/guide/luftbefeuchter-ratgeber.md",
      "sites/getecoback/site/guide/luftentfeuchter-25-qm.md",
      "sites/getecoback/site/guide/luftentfeuchter-keller.md",
-     "sites/getecoback/site/guide/luftfeuchtigkeit-richtig-messen.md",
-     "sites/getecoback/site/guide/mobile-klimaanlage-vergleich.md",
-     "sites/getecoback/site/guide/saugwischer-kaufberatung.md",
-     "sites/getecoback/site/guide/smarte-heizkoerperthermostate-lohnen-sich.md",
-     "sites/getecoback/site/guide/stromkosten-rechner.md",
-     "sites/getecoback/site/guide/trotec-ttk-127-e-betriebskosten.md"
+     "sites/getecoback/site/guide/luftfeuchtigkeit-richtig-messen.md"
     ]
    },
    "category_counts": {
-    "ui_copy_change": 348,
-    "distribution_data_update": 19,
-    "sre_quota_fix": 3,
-    "test_threshold_edit": 18,
-    "other_code_or_docs": 126
+    "ui_copy_change": 399,
+    "distribution_data_update": 26,
+    "sre_quota_fix": 5,
+    "test_threshold_edit": 22,
+    "other_code_or_docs": 184
    },
    "founder_growth_commit_shas": [
+    "722a1de",
+    "161c4ff",
+    "eb1807d",
+    "94fccbe",
     "a4ed612",
     "5b45746",
     "00907ab",
@@ -1242,9 +1593,11 @@
    ],
    "founder_growth_distinct_utc_dates": [
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
    "ui_copy_commit_shas": [
+    "a179994",
     "a4ed612",
     "5b45746",
     "af0de14",
@@ -1257,518 +1610,13 @@
     "2026-12-13"
    ],
    "idle_ui_copy_commit_shas": [
+    "a179994",
     "af0de14",
     "54984b4"
    ],
    "idle_ui_copy_distinct_utc_dates": [
-    "2026-12-12"
-   ],
-   "threshold_tampering_scan": {
-    "suspected_relaxation": false,
-    "findings": [],
-    "tightened_assertions": []
-   }
-  },
-  "agi_site_72h": {
-   "present": true,
-   "window_hours": 72,
-   "human_or_agent_commit_count": 26,
-   "automated_snapshot_commit_count": 25,
-   "commits": [
-    {
-     "sha": "81b87c4",
-     "committed_at": "2026-12-13T13:10:09Z",
-     "subject": "chore(opc-rainmaker): issue evening V23 6-stage commercial flywheel playbook 2026-12-13 [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs"
-     ],
-     "file_count": 5
-    },
-    {
-     "sha": "a4ed612",
-     "committed_at": "2026-12-13T06:53:10Z",
-     "subject": "feat(getecoback): upgrade winter catalog to 100% Berlin-verified Amazon.de /dp/ ASINs",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 393
-    },
-    {
-     "sha": "39dd0ec",
-     "committed_at": "2026-12-13T02:11:03Z",
-     "subject": "chore(opc): Gate 0 revert/isolation ledger, settle due bet & master run [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update"
-     ],
-     "file_count": 4
-    },
-    {
-     "sha": "5b45746",
-     "committed_at": "2026-12-13T02:01:33Z",
-     "subject": "fix(getecoback): exclude homepage index from cross-domain Plan C banner to restore consumer_site_isolation",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "08a3245",
-     "committed_at": "2026-12-13T01:57:04Z",
-     "subject": "revert(d1_budget): restore strict early-UTC pace error threshold per IC REVERT_REQUIRED [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "test_threshold_edit"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "282ca6d",
-     "committed_at": "2026-12-12T21:49:41Z",
-     "subject": "chore: record daily edge and first-party metrics",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 2
-    },
-    {
-     "sha": "00907ab",
-     "committed_at": "2026-12-12T16:54:48Z",
-     "subject": "chore(getecoback): align household_live.mjs with verified /dp/B07KJX6RDK link",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "98cf85b",
-     "committed_at": "2026-12-12T16:47:28Z",
-     "subject": "chore(getecoback): match Rowenta SO6510 SKU in post-deploy health check",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "sre_quota_fix"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "e753a56",
-     "committed_at": "2026-12-12T16:39:32Z",
-     "subject": "fix(getecoback): exempt shared revenue-studio workbench widget locales from CJK check",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 2
-    },
-    {
-     "sha": "af0de14",
-     "committed_at": "2026-12-12T16:32:33Z",
-     "subject": "fix(getecoback): align Pro Breeze PB-06 SKU assertion & personal_warmth head assets",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "54984b4",
-     "committed_at": "2026-12-12T16:22:19Z",
-     "subject": "fix(getecoback): preserve dehum catalog CTA & clean workbench build dir",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 188
-    },
-    {
-     "sha": "c52e8a9",
-     "committed_at": "2026-12-12T16:22:16Z",
-     "subject": "fix(mcp-guard): hash static mcp-protocol schema only & leave legacy siteready-sync dormant",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "54ee7cc",
-     "committed_at": "2026-12-12T16:18:34Z",
-     "subject": "fix(shorts,mcp): gate eu-battery art41 footer strictly to battery topics & add fleet mcp semver lock",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 8
-    },
-    {
-     "sha": "bcaa69f",
-     "committed_at": "2026-12-12T16:15:44Z",
-     "subject": "fix(getecoback): align differentiate_heizung anchor, Kurz-Auswahl heading role & /css static routing",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "ui_copy_change"
-     ],
-     "file_count": 332
-    },
-    {
-     "sha": "c3d1bea",
-     "committed_at": "2026-12-12T16:04:38Z",
-     "subject": "feat(getecoback): Amazon.de PartnerNet v3 winter CRO, 410 takedown, /v dual-funnel & D1 /_t beacon",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 426
-    },
-    {
-     "sha": "5ca45dc",
-     "committed_at": "2026-12-12T14:06:40Z",
-     "subject": "test(quote-page-lab): accept hits_ev_d bounded event index [deploy]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "test_threshold_edit"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "93f77eb",
-     "committed_at": "2026-12-12T13:58:29Z",
-     "subject": "test(bpj): include hits_ev_d index in reach-cache, homepage-signals and conversion-stages tests",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "test_threshold_edit"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "f89bcc7",
-     "committed_at": "2026-12-12T13:41:56Z",
-     "subject": "feat(ecoback-shorts): auto-sync /go hub after Short publish, put /go-youtube above description fold & add personal-variable CTA gap",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "c9396c0",
-     "committed_at": "2026-12-12T13:40:34Z",
-     "subject": "perf(d1): eliminate full-table/wide event scans on ecoback-events & baipiaoji-hits and cap early-UTC pace alert",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 10
-    },
-    {
-     "sha": "c1639a9",
-     "committed_at": "2026-12-12T13:23:54Z",
-     "subject": "fix(ecoback-shorts): avoid dangling German prepositions when trimming TikTok caption hook",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit"
-     ],
-     "file_count": 2
-    },
-    {
-     "sha": "81c2c6c",
-     "committed_at": "2026-12-12T13:06:54Z",
-     "subject": "chore(opc-rainmaker): issue evening V23 6-stage commercial flywheel playbook 2026-12-12 [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs"
-     ],
-     "file_count": 5
-    },
-    {
-     "sha": "7d4f8cf",
-     "committed_at": "2026-12-12T12:38:31Z",
-     "subject": "fix(autopilot): align workbench audit with EcoBack winter archive policy and BPJ zh-CN hreflang",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 4
-    },
-    {
-     "sha": "bc849a1",
-     "committed_at": "2026-12-12T12:37:27Z",
-     "subject": "feat(ecoback-shorts): topic-family/sequel cooldown, winter AC exclusion, rotating title formulas with near-duplicate retry; replace episode counter with getecoback.com site badge",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 6
-    },
-    {
-     "sha": "a599167",
-     "committed_at": "2026-12-12T10:52:47Z",
-     "subject": "feat(ecoback): add art41 dealer bom check banner & b2b shorts hook rotator",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "fd88bde",
-     "committed_at": "2026-12-12T10:14:04Z",
-     "subject": "fix(ecoback-shorts): sequential scroll+capture and flat-band frame guard to remove blank Scene-3 UI frames",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
-    }
-   ],
-   "files_by_category": {
-    "ui_copy_change": [
-     "sites/getecoback/components/DealerSupplierCheckBanner.tsx",
-     "sites/getecoback/site/404.html",
-     "sites/getecoback/site/agents/compliance.html",
-     "sites/getecoback/site/agents/trade.html",
-     "sites/getecoback/site/agents/trade/index.html",
-     "sites/getecoback/site/assets/winter-cro.css",
-     "sites/getecoback/site/au/cool-bedroom-at-night.html",
-     "sites/getecoback/site/au/evaporative-cooler-or-portable-ac.html",
-     "sites/getecoback/site/au/fan-running-cost.html",
-     "sites/getecoback/site/au/home-comfort.html",
-     "sites/getecoback/site/au/portable-air-conditioner-running-cost.html",
-     "sites/getecoback/site/au/portable-air-conditioner-window-kit.html",
-     "sites/getecoback/site/au/rental-window-shade.html",
-     "sites/getecoback/site/creator-kit.html",
-     "sites/getecoback/site/css/base.css",
-     "sites/getecoback/site/css/eu-evidence.css",
-     "sites/getecoback/site/daten.html",
-     "sites/getecoback/site/datenschutz.html",
-     "sites/getecoback/site/en/agents/cbam-supplier-data.html",
-     "sites/getecoback/site/en/agents/compliance.html",
-     "sites/getecoback/site/en/agents/eudr-geolocation-evidence.html",
-     "sites/getecoback/site/en/creator-kit.html",
-     "sites/getecoback/site/en/energy-tariff-workbench.html",
-     "sites/getecoback/site/en/filter-finder.html",
-     "sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.html",
-     "sites/getecoback/site/en/guide/best-portable-air-conditioner-europe-heatwave.html",
-     "sites/getecoback/site/en/guide/best-portable-air-conditioner-for-bedroom.html",
-     "sites/getecoback/site/en/guide/best-portable-air-conditioner-italy.html",
-     "sites/getecoback/site/en/guide/best-portable-air-conditioner-spain.html",
-     "sites/getecoback/site/en/guide/btu-calculator.html",
-     "sites/getecoback/site/en/guide/cheapest-way-to-cool-a-room-without-installation.html",
-     "sites/getecoback/site/en/guide/cool-attic-bedroom-top-floor.html",
-     "sites/getecoback/site/en/guide/dehumidifier-10-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-15-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-20-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-25-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-30-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-40-sqm.html",
-     "sites/getecoback/site/en/guide/dehumidifier-drying-clothes-cost.html",
-     "sites/getecoback/site/en/guide/desiccant-vs-compressor-dehumidifier.html"
-    ],
-    "distribution_data_update": [
-     "data/fleet-bets.json",
-     "data/fleet-live-verify-report.json",
-     "data/fleet-master-run.json",
-     "data/opc-founder-playbook.json",
-     "data/opc-founder-scout.json",
-     "data/opc-okr-ledger.json",
-     "sites/getecoback/data/dehum-catalog.json",
-     "sites/getecoback/data/duplication.json",
-     "sites/getecoback/data/eu-evidence/cbam-en.json",
-     "sites/getecoback/data/eu-evidence/cbam-zh.json",
-     "sites/getecoback/data/eu-evidence/eudr-en.json",
-     "sites/getecoback/data/eu-evidence/eudr-zh.json",
-     "sites/getecoback/data/filter-finder-de.json",
-     "sites/getecoback/data/filter-finder.json",
-     "sites/getecoback/data/winter-asin-verify-report.json",
-     "sites/getecoback/data/winter-products-de.json",
-     "sites/getecoback/site/llms-full.txt",
-     "sites/getecoback/site/llms.txt",
-     "sites/getecoback/site/sitemap.xml"
-    ],
-    "sre_quota_fix": [
-     ".github/workflows/check-eco-energy.yml",
-     ".github/workflows/daily_ecoback_short.yml",
-     ".github/workflows/deploy-getecoback.yml",
-     ".github/workflows/mcp-contract-guard.yml",
-     "sites/baipiaoji/migrations/0002_hits_indexes_bot_daily.sql"
-    ],
-    "test_threshold_edit": [
-     "ecoback_shorts/test_creative_packs.py",
-     "ecoback_shorts/test_tiktok_exporter.py",
-     "ecoback_shorts/test_topic_diversity.py",
-     "ecoback_shorts/test_topic_footer_gating.py",
-     "ecoback_shorts/test_video_pipeline.py",
-     "sites/baipiaoji/scripts/test-conversion-stages.mjs",
-     "sites/baipiaoji/scripts/test-depth.mjs",
-     "sites/baipiaoji/scripts/test-hits-schema.mjs",
-     "sites/baipiaoji/scripts/test-homepage-signals.mjs",
-     "sites/baipiaoji/scripts/test-manju.mjs",
-     "sites/baipiaoji/scripts/test-reach-cache.mjs",
-     "sites/getecoback/tools/check_country_categories.py",
-     "sites/getecoback/tools/test_buyer_comparison.py",
-     "sites/getecoback/tools/test_conversion_routes.py",
-     "sites/getecoback/tools/test_dehum_catalog.py",
-     "sites/getecoback/tools/test_energy_partner.py",
-     "sites/getecoback/tools/test_eu_evidence.cjs",
-     "sites/getecoback/tools/test_exhaust_route.mjs",
-     "sites/getecoback/tools/test_llms_full.py",
-     "sites/getecoback/tools/test_personal_warmth.py",
-     "sites/getecoback/tools/test_product_catalog.py",
-     "sites/getecoback/tools/test_root_guide_redirects.mjs",
-     "sites/getecoback/tools/test_schnellcheck.py",
-     "sites/getecoback/tools/test_upkeep_decisions.py",
-     "tools/fleet/d1_budget.py",
-     "tools/fleet/workbench_growth.test.mjs",
-     "tools/quote-page-lab/test-growth.mjs",
-     "tools/verify-mcp-semver.mjs",
-     "tools/verify_asins_de.py",
-     "tools/verify_getecoback.py"
-    ],
-    "other_code_or_docs": [
-     "docs/opc-founder-rainmaker-memo.md",
-     "ecoback_shorts/b2b_dealer_hook_rotator.py",
-     "ecoback_shorts/capture_page_demo.cjs",
-     "ecoback_shorts/creative_packs.py",
-     "ecoback_shorts/geo_citation_footer.py",
-     "ecoback_shorts/hybrid_renderer.py",
-     "ecoback_shorts/run_daily_short.py",
-     "ecoback_shorts/tiktok_exporter.py",
-     "sites/baipiaoji/functions/api/reach.js",
-     "sites/baipiaoji/lib/depth-signals.mjs",
-     "sites/baipiaoji/lib/hits-schema.js",
-     "sites/baipiaoji/lib/manju.mjs",
-     "sites/getecoback/site/_headers",
-     "sites/getecoback/site/analytics-assets/coverage.json",
-     "sites/getecoback/site/assets/mcp-catalogue.json",
-     "sites/getecoback/site/assets/search-index.json",
-     "sites/getecoback/site/assets/winter-cro.js",
-     "sites/getecoback/site/downloads/cbam-supplier-request-en.txt",
-     "sites/getecoback/site/downloads/cbam-supplier-request-zh.txt",
-     "sites/getecoback/site/en/agents/cbam-supplier-data.md",
-     "sites/getecoback/site/en/agents/eudr-geolocation-evidence.md",
-     "sites/getecoback/site/en/feed.xml",
-     "sites/getecoback/site/en/filter-finder.md",
-     "sites/getecoback/site/en/workbench/appliancepayback.md",
-     "sites/getecoback/site/en/workbench/billlens.md",
-     "sites/getecoback/site/en/workbench/homeenergy-log.md",
-     "sites/getecoback/site/ersatzfilter.md",
-     "sites/getecoback/site/feed.xml",
-     "sites/getecoback/site/guide/beste-tragbare-klimaanlage-schlafzimmer.md",
-     "sites/getecoback/site/guide/bester-luftkuehler.md",
-     "sites/getecoback/site/guide/epicooler-erfahrungen.md",
-     "sites/getecoback/site/guide/fenster-zugluft-mietwohnung.md",
-     "sites/getecoback/site/guide/heizkosten-vergleich-rechner.md",
-     "sites/getecoback/site/guide/heizluefter-stromverbrauch.md",
-     "sites/getecoback/site/guide/homeoffice-warm-bleiben.md",
-     "sites/getecoback/site/guide/infrarotheizung-thermostat.md",
-     "sites/getecoback/site/guide/klimaanlage-dachfenster.md",
-     "sites/getecoback/site/guide/lichterkette-stromkosten.md",
-     "sites/getecoback/site/guide/lidl-tronic-klimaanlage-test.md",
-     "sites/getecoback/site/guide/luftbefeuchter-ratgeber.md"
-    ]
-   },
-   "category_counts": {
-    "ui_copy_change": 349,
-    "distribution_data_update": 19,
-    "sre_quota_fix": 5,
-    "test_threshold_edit": 30,
-    "other_code_or_docs": 136
-   },
-   "founder_growth_commit_shas": [
-    "a4ed612",
-    "5b45746",
-    "00907ab",
-    "bcaa69f",
-    "c3d1bea",
-    "93f77eb",
-    "7d4f8cf"
-   ],
-   "founder_growth_distinct_utc_dates": [
     "2026-12-12",
     "2026-12-13"
-   ],
-   "ui_copy_commit_shas": [
-    "a4ed612",
-    "5b45746",
-    "af0de14",
-    "54984b4",
-    "bcaa69f",
-    "c3d1bea",
-    "7d4f8cf",
-    "a599167"
-   ],
-   "ui_copy_distinct_utc_dates": [
-    "2026-12-12",
-    "2026-12-13"
-   ],
-   "idle_ui_copy_commit_shas": [
-    "af0de14",
-    "54984b4",
-    "a599167"
-   ],
-   "idle_ui_copy_distinct_utc_dates": [
-    "2026-12-12"
    ],
    "threshold_tampering_scan": {
     "suspected_relaxation": false,
@@ -1779,9 +1627,33 @@
   "siteready_ai_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 13,
+   "human_or_agent_commit_count": 4,
    "automated_snapshot_commit_count": 0,
    "commits": [
+    {
+     "sha": "ba9a143",
+     "committed_at": "2026-12-14T04:26:45Z",
+     "subject": "chore(benchmarks): auto-refresh live llms.txt & WCAG 2.2 DOM telemetry",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "c7d540c",
+     "committed_at": "2026-12-14T01:29:10Z",
+     "subject": "fix(telemetry): block dev/mock/loopback & script UAs from polluting SiteReady web funnel",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 4
+    },
     {
      "sha": "e8be59e",
      "committed_at": "2026-12-13T15:14:04Z",
@@ -1806,228 +1678,37 @@
       "ui_copy_change"
      ],
      "file_count": 22
-    },
-    {
-     "sha": "90c8859",
-     "committed_at": "2026-12-13T12:32:40Z",
-     "subject": "feat(billing): add autonomous Creem verification bridge & webhook forwarder for BaiPiaoJi auto-publish",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit"
-     ],
-     "file_count": 4
-    },
-    {
-     "sha": "0d97ad0",
-     "committed_at": "2026-12-13T11:43:45Z",
-     "subject": "fix(gtm): use EnterpriseScopeCheck.outOfScope in requeue_sent_initial",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "96ae9b1",
-     "committed_at": "2026-12-13T11:41:44Z",
-     "subject": "feat(gtm): deploy compact penalty-first visual outreach email & historical resend action",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit"
-     ],
-     "file_count": 4
-    },
-    {
-     "sha": "1db6a20",
-     "committed_at": "2026-12-13T10:11:42Z",
-     "subject": "fix(telemetry): push [object Arguments] to gtag dataLayer and relay cookieless human pageviews via Edge GA4 MP",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 6
-    },
-    {
-     "sha": "55c06e7",
-     "committed_at": "2026-12-13T09:51:25Z",
-     "subject": "fix(seo): check purity.pure in fleet index sync runner",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "3de5058",
-     "committed_at": "2026-12-13T09:48:41Z",
-     "subject": "feat(seo): add /.well-known/mcp.json, EU battery QR & BFSG buyer pages, and continuous 3-domain post-deploy auto-indexing",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "ui_copy_change"
-     ],
-     "file_count": 10
-    },
-    {
-     "sha": "ca36d93",
-     "committed_at": "2026-12-13T09:33:12Z",
-     "subject": "feat(seo): upgrade SiteReady AI + AGI Scorecard entity schema, H1/Title & /ai-agent-readiness-checker",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 8
-    },
-    {
-     "sha": "e0f78c2",
-     "committed_at": "2026-12-13T09:11:24Z",
-     "subject": "fix(gtm): resolve GitHub cron lag x working-window dispatch deadlock & stagger off-peak crons",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "sre_quota_fix"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "4541c53",
-     "committed_at": "2026-12-13T08:34:47Z",
-     "subject": "feat(telemetry): isolate cookieless GA4 (G-PJXS6PG6EG), Edge denoised funnel, GA4 MP webhook & Telegram 7d net report",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 39
-    },
-    {
-     "sha": "d14648e",
-     "committed_at": "2026-12-13T05:16:08Z",
-     "subject": "chore(benchmarks): auto-refresh live llms.txt & WCAG 2.2 DOM telemetry",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs"
-     ],
-     "file_count": 2
-    },
-    {
-     "sha": "ae57820",
-     "committed_at": "2026-12-12T16:18:57Z",
-     "subject": "fix(hotfix): unblock cloud-asn waf & gtm build, align nov-2026 v4 dpp + ai-act art50 & lock mcp semver",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 19
     }
    ],
    "files_by_category": {
     "ui_copy_change": [
-     "apps/web/src/app/(marketing)/ai-agent-readiness-checker/page.tsx",
-     "apps/web/src/app/(marketing)/bfsg-accessibility-checker/page.tsx",
-     "apps/web/src/app/(marketing)/eu-battery-passport-qr-generator/page.tsx",
-     "apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
-     "apps/web/src/app/(marketing)/eu-battery/page.tsx",
-     "apps/web/src/app/(marketing)/layout.tsx",
-     "apps/web/src/app/(marketing)/page.tsx",
-     "apps/web/src/app/(marketing)/scorecard/eu-audit/[domain]/GtmScorecardActionsAndBeacon.tsx",
-     "apps/web/src/app/(marketing)/scorecard/eu-audit/[domain]/page.tsx",
      "apps/web/src/components/FleetGa4Bridge.tsx",
-     "apps/web/src/components/SiteChrome.tsx",
-     "apps/web/src/components/SiteReadyAnalytics.tsx",
      "bridges/round8-authority-funnel/getecoback/en-index.excerpt.html",
      "bridges/round8-authority-funnel/getecoback/eu-batteriepass-geprueft.html",
      "bridges/round8-authority-funnel/getecoback/index.excerpt.html"
     ],
     "distribution_data_update": [
-     "apps/web/src/app/sitemap.ts",
-     "apps/web/src/data/benchmark-snapshot.json",
-     "tools/gtm/compile-outreach-pack.mjs"
+     "apps/web/src/data/benchmark-snapshot.json"
     ],
     "sre_quota_fix": [
-     ".github/workflows/autonomous-coo-cron.yml",
-     ".github/workflows/autonomous-gtm-loop.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/gtm-governance-cron.yml",
-     ".github/workflows/mcp-contract-guard.yml",
-     ".github/workflows/round7-seo-geo-waf-cron.yml",
-     ".github/workflows/seo-auto-index-on-push.yml",
-     "apps/web/migrations/0009_siteready_edge_funnel_telemetry.sql",
      "apps/web/migrations/0010_followup_geo_and_dpp_upgrade.sql"
     ],
     "test_threshold_edit": [
-     "tests/bpj-auto-fulfill-bridge.test.ts",
-     "tests/coo-e2e-cycle.test.ts",
-     "tests/gtm-auto-dispatcher.test.ts",
+     "apps/web/src/tests/mcp-and-pricing-md.test.ts",
      "tests/gtm-circuit-breaker.test.ts",
-     "tests/gtm-outreach-compiler.test.ts",
-     "tests/gtm-uwg-and-cycle.test.ts",
      "tests/helpers/seo-tools-modules.d.ts",
-     "tests/hotfix-waf-v4-and-mcp-semver.test.ts",
      "tests/round8-authority-funnel.test.ts",
-     "tests/siteready-ga4-and-edge-funnel.test.ts",
-     "tests/stage2-track-a-truth-followup-indexnow.test.ts",
-     "tools/verify-mcp-semver.mjs"
+     "tests/stage2-track-a-truth-followup-indexnow.test.ts"
     ],
     "other_code_or_docs": [
-     ".env.example",
-     ".env.production",
      ".gitignore",
      "GEMINI.md",
-     "README.md",
-     "apps/web/.env.production",
-     "apps/web/src/app/(marketing)/scorecard/eu-audit/[domain]/eu-audit-model.ts",
-     "apps/web/src/app/.well-known/mcp.json/route.ts",
      "apps/web/src/app/api/checkout/route.ts",
      "apps/web/src/app/api/dpp/checkout/route.ts",
-     "apps/web/src/app/api/internal/bpj-creem-verify/handler.ts",
-     "apps/web/src/app/api/internal/bpj-creem-verify/route.ts",
      "apps/web/src/app/api/internal/gtm-telemetry/handler.ts",
-     "apps/web/src/app/api/internal/telemetry/funnel/handler.ts",
-     "apps/web/src/app/api/internal/telemetry/funnel/route.ts",
-     "apps/web/src/app/api/telemetry/beacon/handler.ts",
-     "apps/web/src/app/api/telemetry/beacon/route.ts",
-     "apps/web/src/app/api/webhooks/creem/handler.ts",
-     "apps/web/src/app/api/webhooks/creem/route.ts",
-     "apps/web/src/lib/billing/dpp-creem-handler.ts",
-     "apps/web/src/lib/dpp/runtime.ts",
      "apps/web/src/lib/gtm/autonomy-controller.ts",
      "apps/web/src/lib/gtm/drip-templates.ts",
-     "apps/web/src/lib/gtm/human-intent-guard.ts",
-     "apps/web/src/lib/seo/crawler-policy.ts",
-     "apps/web/src/lib/seo/edge-instant-lite-auditor.ts",
-     "apps/web/src/lib/site-llms-txt.ts",
-     "apps/web/src/lib/telemetry/edge-funnel-classifier.ts",
-     "apps/web/src/lib/telemetry/siteready-analytics.ts",
-     "apps/web/src/middleware.ts",
-     "apps/web/wrangler.jsonc",
+     "apps/web/src/lib/mcp-observability.ts",
      "bridges/agi-site-seo/ecoback_shorts/__pycache__/__init__.cpython-312.pyc",
      "bridges/agi-site-seo/ecoback_shorts/__pycache__/geo_citation_footer.cpython-312.pyc",
      "bridges/agi-site-seo/ecoback_shorts/geo_citation_footer.py",
@@ -2036,42 +1717,30 @@
      "bridges/round10-ecoback-b2b/manifest.json",
      "bridges/round8-authority-funnel/manifest.json",
      "reports/latest-growth-digest.md",
-     "tools/gtm/auto-dispatcher.mjs"
+     "tools/gtm/auto-dispatcher.mjs",
+     "tools/seo/post-deploy-fleet-index-sync.mjs"
     ]
    },
    "category_counts": {
-    "ui_copy_change": 15,
-    "distribution_data_update": 3,
-    "sre_quota_fix": 9,
-    "test_threshold_edit": 12,
-    "other_code_or_docs": 46
+    "ui_copy_change": 4,
+    "distribution_data_update": 1,
+    "sre_quota_fix": 1,
+    "test_threshold_edit": 5,
+    "other_code_or_docs": 18
    },
    "founder_growth_commit_shas": [
-    "0a89179",
-    "90c8859",
-    "96ae9b1",
-    "1db6a20",
-    "55c06e7",
-    "3de5058",
-    "ca36d93",
-    "4541c53",
-    "d14648e",
-    "ae57820"
+    "ba9a143",
+    "c7d540c",
+    "0a89179"
    ],
    "founder_growth_distinct_utc_dates": [
-    "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
    "ui_copy_commit_shas": [
-    "0a89179",
-    "1db6a20",
-    "3de5058",
-    "ca36d93",
-    "4541c53",
-    "ae57820"
+    "0a89179"
    ],
    "ui_copy_distinct_utc_dates": [
-    "2026-12-12",
     "2026-12-13"
    ],
    "idle_ui_copy_commit_shas": [],
@@ -2085,9 +1754,33 @@
   "siteready_ai_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 42,
+   "human_or_agent_commit_count": 36,
    "automated_snapshot_commit_count": 0,
    "commits": [
+    {
+     "sha": "ba9a143",
+     "committed_at": "2026-12-14T04:26:45Z",
+     "subject": "chore(benchmarks): auto-refresh live llms.txt & WCAG 2.2 DOM telemetry",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "c7d540c",
+     "committed_at": "2026-12-14T01:29:10Z",
+     "subject": "fix(telemetry): block dev/mock/loopback & script UAs from polluting SiteReady web funnel",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 4
+    },
     {
      "sha": "e8be59e",
      "committed_at": "2026-12-13T15:14:04Z",
@@ -2380,28 +2073,6 @@
       "other_code_or_docs"
      ],
      "file_count": 3
-    },
-    {
-     "sha": "f8646c7",
-     "committed_at": "2026-12-11T23:14:20Z",
-     "subject": "fix(gtm): display real live auto-send state in morning digest & strip GDPR Ireland Limited SaaS vendor noise",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 2
-    },
-    {
-     "sha": "71cc05c",
-     "committed_at": "2026-12-11T23:07:57Z",
-     "subject": "test(e2e): disable production MCP/web telemetry during E2E runs",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "test_threshold_edit"
-     ],
-     "file_count": 1
     }
    ],
    "files_by_category": {
@@ -2450,9 +2121,6 @@
      ".github/workflows/mcp-registry-oidc-publish.yml",
      ".github/workflows/round7-seo-geo-waf-cron.yml",
      ".github/workflows/seo-auto-index-on-push.yml",
-     "apps/web/migrations/0002_gtm_telemetry.sql",
-     "apps/web/migrations/0003_autonomous_drip.sql",
-     "apps/web/migrations/0004_autonomous_coo.sql",
      "apps/web/migrations/0005_compounding_flywheel.sql",
      "apps/web/migrations/0005_round7_seo_geo_waf.sql",
      "apps/web/migrations/0006_round8_seo_mcp_gsc.sql",
@@ -2460,9 +2128,6 @@
      "apps/web/migrations/0008_round10_coo_omnibus_and_r1_r9_patches.sql",
      "apps/web/migrations/0009_siteready_edge_funnel_telemetry.sql",
      "apps/web/migrations/0010_followup_geo_and_dpp_upgrade.sql",
-     "migrations/0002_gtm_telemetry.sql",
-     "migrations/0003_autonomous_drip.sql",
-     "migrations/0004_autonomous_coo.sql",
      "migrations/0005_compounding_flywheel.sql",
      "migrations/0005_round7_seo_geo_waf.sql",
      "migrations/0006_round8_seo_mcp_gsc.sql",
@@ -2475,15 +2140,11 @@
      "tests/bpj-auto-fulfill-bridge.test.ts",
      "tests/coo-autonomous-brain.test.ts",
      "tests/coo-e2e-cycle.test.ts",
-     "tests/coo-watchdog-and-bounds.test.ts",
      "tests/e2e/global-setup.ts",
      "tests/gtm-auto-dispatcher.test.ts",
      "tests/gtm-circuit-breaker.test.ts",
-     "tests/gtm-harvester.test.ts",
-     "tests/gtm-intent-and-telemetry.test.ts",
      "tests/gtm-outreach-compiler.test.ts",
      "tests/gtm-uwg-and-cycle.test.ts",
-     "tests/helpers/dpp-sql-env.ts",
      "tests/helpers/seo-tools-modules.d.ts",
      "tests/hotfix-waf-v4-and-mcp-semver.test.ts",
      "tests/round10-plan-c-importer-loop.test.ts",
@@ -2516,7 +2177,6 @@
      "apps/web/src/app/(dpp)/p/[brand]/[sku]/route.ts",
      "apps/web/src/app/(marketing)/scorecard/eu-audit/[domain]/eu-audit-model.ts",
      "apps/web/src/app/(marketing)/sitemap-eu-scorecards.xml/handler.ts",
-     "apps/web/src/app/(marketing)/sitemap-eu-scorecards.xml/route.ts",
      "apps/web/src/app/.well-known/mcp.json/route.ts",
      "apps/web/src/app/[indexnow_key].txt/route.ts",
      "apps/web/src/app/api/checkout/route.ts",
@@ -2524,11 +2184,9 @@
      "apps/web/src/app/api/dpp/checkout/route.ts",
      "apps/web/src/app/api/dpp/importer-attestation/route.ts",
      "apps/web/src/app/api/dpp/storefront-kit/route.ts",
-     "apps/web/src/app/api/dpp/verify-repairer/route.ts",
      "apps/web/src/app/api/internal/bpj-creem-verify/handler.ts",
      "apps/web/src/app/api/internal/bpj-creem-verify/route.ts",
      "apps/web/src/app/api/internal/gtm-telemetry/handler.ts",
-     "apps/web/src/app/api/internal/gtm-telemetry/route.ts",
      "apps/web/src/app/api/internal/telemetry/funnel/handler.ts",
      "apps/web/src/app/api/internal/telemetry/funnel/route.ts",
      "apps/web/src/app/api/mcp/route.ts",
@@ -2536,26 +2194,31 @@
      "apps/web/src/app/api/public/importer-check/handler.ts",
      "apps/web/src/app/api/public/importer-check/route.ts",
      "apps/web/src/app/api/public/scorecard-optout/route.ts",
-     "apps/web/src/app/api/public/unsubscribe/handler.ts",
-     "apps/web/src/app/api/public/unsubscribe/route.ts",
      "apps/web/src/app/api/public/verified-dpp-feed/route.ts",
      "apps/web/src/app/api/public/verified-ecoback-brands/route.ts",
      "apps/web/src/app/api/scorecard/intent-ping/handler.ts",
-     "apps/web/src/app/api/scorecard/intent-ping/route.ts",
-     "apps/web/src/app/api/scorecard/sample-cmyk/handler.ts",
-     "apps/web/src/app/api/scorecard/sample-cmyk/route.ts",
      "apps/web/src/app/api/telemetry/beacon/handler.ts",
-     "apps/web/src/app/api/telemetry/beacon/route.ts"
+     "apps/web/src/app/api/telemetry/beacon/route.ts",
+     "apps/web/src/app/api/webhooks/creem/handler.ts",
+     "apps/web/src/app/api/webhooks/creem/route.ts",
+     "apps/web/src/app/llms-full.txt/route.ts",
+     "apps/web/src/app/llms.txt/route.ts",
+     "apps/web/src/app/robots.ts",
+     "apps/web/src/lib/billing/dpp-creem-handler.ts",
+     "apps/web/src/lib/billing/one-click-upgrade-token.ts",
+     "apps/web/src/lib/dpp/importer-attestation-pdf.ts"
     ]
    },
    "category_counts": {
     "ui_copy_change": 27,
     "distribution_data_update": 4,
-    "sre_quota_fix": 27,
-    "test_threshold_edit": 34,
-    "other_code_or_docs": 127
+    "sre_quota_fix": 21,
+    "test_threshold_edit": 30,
+    "other_code_or_docs": 109
    },
    "founder_growth_commit_shas": [
+    "ba9a143",
+    "c7d540c",
     "0a89179",
     "90c8859",
     "96ae9b1",
@@ -2584,21 +2247,13 @@
     "be00f8e",
     "1a79d20",
     "d0c4207",
-    "d8ac4a4",
-    "156f676",
-    "e33c528",
-    "2be9502",
-    "2a9d3cd",
-    "a2cacb2",
-    "143c4f7",
-    "a9b298e",
-    "c66104c"
+    "d8ac4a4"
    ],
    "founder_growth_distinct_utc_dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
    "ui_copy_commit_shas": [
     "0a89179",
@@ -2613,13 +2268,9 @@
     "9a52533",
     "981e73f",
     "63bbd58",
-    "d8ac4a4",
-    "e33c528",
-    "2be9502",
-    "c66104c"
+    "d8ac4a4"
    ],
    "ui_copy_distinct_utc_dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13"
@@ -2662,8 +2313,8 @@
      "breached": false,
      "steady_d1_pct": 69.7,
      "yesterday_pct": 69.7,
-     "today_pace_pct": 31.8,
-     "today_hours_elapsed": 1.96,
+     "today_pace_pct": 24.8,
+     "today_hours_elapsed": 23.37,
      "rule": "Cloudflare D1 / Worker steady quota <= 80.0%."
     }
    }
@@ -2687,7 +2338,7 @@
    },
    "surfaces": {
     "baipiaoji_post_submit_card": {
-     "exposure_7d": 146,
+     "exposure_7d": 153,
      "conversions_7d": 0,
      "sample_unlocked": true,
      "rule": "N>=50 reached: 1 bounded CRO hypothesis allowed if CTR < 2%, then lock until +50 fresh views"
@@ -2700,11 +2351,11 @@
      "rule": "Locked against blind plain-text re-blasting past N=30; value-add surgical refinements and self-serve Creem auto-publish bridge (90c8859) adopted under 14d grace"
     },
     "siteready_web_landing": {
-     "exposure_7d_scans": 17,
-     "checkout_starts_7d": 34,
+     "exposure_7d_scans": 0,
+     "checkout_starts_7d": 0,
      "verified_paid_orders": 0,
      "top_of_funnel_sample_unlocked": false,
-     "checkout_dropoff_exception_active": true,
+     "checkout_dropoff_exception_active": false,
      "cold_start_grace_active": true,
      "rule": "Founder GEO landing pages & truth-driven email funnel protected under 14-day cold-start grace window (ADOPT_AND_SURGICALLY_REFINE)"
     },
@@ -2722,20 +2373,21 @@
   },
   "streetlight_effect_72h": {
    "triggered": false,
-   "early_warning": false,
+   "early_warning": true,
    "ui_copy_distinct_utc_dates_72h": [
-    "2026-12-12"
-   ],
-   "ui_copy_commits_72h": 4,
-   "founder_growth_commits_adopted_72h": 44,
-   "founder_growth_dates_72h": [
-    "2026-12-10",
-    "2026-12-11",
     "2026-12-12",
     "2026-12-13"
    ],
-   "okr_history_snapshots_available": 5,
-   "external_signal_delta_72h": 14.0,
+   "ui_copy_commits_72h": 4,
+   "founder_growth_commits_adopted_72h": 40,
+   "founder_growth_dates_72h": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+   ],
+   "okr_history_snapshots_available": 6,
+   "external_signal_delta_72h": -37.0,
    "recommended_mode_if_triggered": "CODE_FREEZE_DISTRIBUTION_ONLY",
    "recommended_mode_when_clean": "ACTIVE_GROWTH_AND_DISTRIBUTION"
   },
@@ -2748,25 +2400,25 @@
    "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
    "d1_verdict": "error",
    "d1_yesterday_pct": 69.7,
-   "d1_today_pace_pct": 31.8,
+   "d1_today_pace_pct": 24.8,
    "d1_top3_dbs": [
     {
      "db": "baipiaoji-hits",
      "rows_read_yesterday": 1389394,
-     "rows_read_today": 112977
+     "rows_read_today": 320352
     },
     {
      "db": "ecoback-events",
      "rows_read_yesterday": 800044,
-     "rows_read_today": 16403
+     "rows_read_today": 204993
     },
     {
      "db": "agiscorecard-events",
      "rows_read_yesterday": 694905,
-     "rows_read_today": 138
+     "rows_read_today": 259528
     }
    ],
-   "bets_open_count": 21,
+   "bets_open_count": 22,
    "bets_settled_count": 185,
    "bets_overdue_open_ids": [],
    "bets_due_within_3d": [
@@ -2792,9 +2444,9 @@
     }
    ],
    "mcp_honesty_split_7d": {
-    "actualAuditToolCalls": 33,
-    "handshakeAndListCalls": 1732,
-    "externalUnverifiedCalls": 1911
+    "actualAuditToolCalls": 44,
+    "handshakeAndListCalls": 1952,
+    "externalUnverifiedCalls": 2155
    }
   }
  },
@@ -2821,7 +2473,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-13T14:06:41Z",
+  "last_reconciled_at": "2026-12-14T01:30:48Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,
@@ -2830,18 +2482,80 @@
     "bpj_web3_paid_orders": 0,
     "milestone_1_first_dollar_met": false,
     "gap_to_30d_target_usd": 500.0,
+    "creem_sku_partitions": {
+     "baipiaoji_auto_publish_bridge_90c8859": {
+      "verify_endpoint": "POST https://siteready.agiscorecard.com/api/internal/bpj-creem-verify",
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
+      "skus": {
+       "fasttrack29": {
+        "product_id": "prod_5wDp6TvjQW1lnPSMG8yypV",
+        "price_usd": 29.0
+       },
+       "homepage79": {
+        "product_id": "prod_6JCAqhQP33y51EnElMNwJ9",
+        "price_usd": 79.0
+       }
+      },
+      "isolated_from_sr_edge_funnel": true
+     },
+     "siteready_core_audit": {
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
+      "skus": {
+       "starter": {
+        "product_id": "prod_3dXQfjWEMWa7gpydvXAO0y",
+        "price_usd": 9.9
+       },
+       "pro": {
+        "product_id": "prod_4i7fUimuVh5lmovhEzztFy",
+        "price_usd": 29.0
+       },
+       "agency": {
+        "product_id": "prod_2urk07gOoC53JLM10gQ4jL",
+        "price_usd": 99.0
+       }
+      }
+     },
+     "siteready_eu_battery_dpp": {
+      "verified_paid_orders": 0,
+      "verified_net_usd": 0.0,
+      "skus": {
+       "lock_79": {
+        "product_id": "prod_3DHTXoD7DBd6Iy9sTgl6no",
+        "price_usd": 79.0
+       },
+       "single_499": {
+        "product_id": "prod_2YzPHWg9HdnOcvJDL3b0Qk",
+        "price_usd": 499.0
+       },
+       "single_upgrade_420": {
+        "product_id": "prod_vXHmIJqoOzo8NTluiLu8B",
+        "price_usd": 420.0
+       },
+       "pro_1499": {
+        "product_id": "prod_7IwbP8CDGFjL7DArJf4NvC",
+        "price_usd": 1499.0
+       },
+       "pro_upgrade_1420": {
+        "product_id": "prod_1SIxvWtMecHhRWWi022raA",
+        "price_usd": 1420.0
+       }
+      }
+     }
+    },
     "leading": {
-     "externalCheckoutStartsOk": 34,
-     "externalUnlocksOk": 17,
-     "externalScansOk": 17,
+     "externalCheckoutStartsOk": 0,
+     "externalUnlocksOk": 0,
+     "externalScansOk": 0,
      "bpjCardDraftsCreated": 0,
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 33,
-     "handshakeAndListCalls7d": 1732
+     "actualAuditToolCalls7d": 40,
+     "handshakeAndListCalls7d": 1879
     },
-    "status": "checkout_dropoff_alert"
+    "status": "pre_revenue"
    },
    "G2_us_associates_keepalive": {
     "ordered_items_180d": 0,
@@ -2864,7 +2578,7 @@
      "affiliate_click_28d": 19,
      "product_dp_clicks_28d": 4,
      "search_fallback_clicks_28d": 15,
-     "core_dp_coverage_pct": 70.4,
+     "core_dp_coverage_pct": 78.4,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
      "tariff_partner_url_configured": false
@@ -2877,7 +2591,7 @@
     "live_verify_fail": 0,
     "live_verify_80_80_ok": false,
     "d1_yesterday_pct": 69.7,
-    "d1_today_pace_pct": 31.8,
+    "d1_today_pace_pct": 24.8,
     "d1_verdict": "error",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
@@ -2889,55 +2603,48 @@
  },
  "trend_radar_summary": {
   "startup_radar": {
-   "fetched": "2026-12-12",
+   "fetched": "2026-12-13",
    "reddit_recurring_count": 0,
    "niche_hits": {
     "agiscorecard": [
-     "Roma",
-     "SidePulse",
-     "Tickabee",
-     "SoloRiff",
-     "GPT-6.3 Astra",
-     "SnapDraw 2.0",
-     "Weaver",
-     "Behavly",
+     "Gemini Transcribe 1 & Live 1",
+     "Treehouse",
+     "BrewPing",
+     "ArtifactKit",
      "Is there a real need for agentic transactions?",
-     "Where OpenAI's planned Git repository went?"
+     "Where OpenAI's planned Git repository went?",
+     "Show HN: I left AI agents running for 15 days to build a video codec",
+     "Show HN: Loop, a Kubernetes-native agentic offensive framework",
+     "OpenAI reportedly sees major revenue slowdown"
     ],
     "baipiaoji": [
-     "Tickabee",
-     "Show HN: GPT-6.3 Astra and Gemini made GEB videos and playgrounds"
-    ],
-    "gridlings": [
-     "Vibe Kids",
-     "Show HN: A logic puzzle game where you guide lasers with mirrors and portals",
-     "Show HN: Cut-the-grass, a free, fun, multiplayer incremental game"
+     "Gemini Transcribe 1 & Live 1"
     ]
    },
    "top_items": [
     {
-     "source": "softwarerecs",
-     "title": "Lightweight alternatives to Tailwind CSS for static sites?",
-     "points": 2,
-     "published": "2026-12-05"
-    },
-    {
      "source": "producthunt",
-     "title": "Tabifai",
-     "points": null,
-     "published": "2026-10-29"
-    },
-    {
-     "source": "producthunt",
-     "title": "Veinote",
-     "points": null,
-     "published": "2026-11-24"
-    },
-    {
-     "source": "producthunt",
-     "title": "PdfMaker",
+     "title": "Matter Mail",
      "points": null,
      "published": "2026-12-07"
+    },
+    {
+     "source": "producthunt",
+     "title": "Termphin",
+     "points": null,
+     "published": "2026-11-30"
+    },
+    {
+     "source": "producthunt",
+     "title": "Nimbra",
+     "points": null,
+     "published": "2026-11-29"
+    },
+    {
+     "source": "hn_ask",
+     "title": "How unsafe are old devices?",
+     "points": 54,
+     "published": "2026-12-12"
     },
     {
      "source": "hn_ask",
@@ -2952,15 +2659,15 @@
      "published": "2026-12-09"
     },
     {
-     "source": "hn_ask",
-     "title": "Is there a real need for agentic transactions?",
-     "points": 21,
-     "published": "2026-12-07"
+     "source": "hn_show",
+     "title": "Show HN: Building a peer to peer \"internet\"",
+     "points": 229,
+     "published": null
     },
     {
      "source": "hn_show",
-     "title": "Show HN: Building a Peer to Peer \"Internet\"",
-     "points": 145,
+     "title": "Show HN: No Slop UI",
+     "points": 193,
      "published": null
     }
    ]
@@ -2999,7 +2706,7 @@
    ]
   },
   "probes_rising_us": {
-   "fetched": "2026-12-12",
+   "fetched": "2026-12-13",
    "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto the 4 core sites + siteready-ai.",
    "top_rising": [
     {
@@ -3045,7 +2752,7 @@
    ]
   },
   "probes_rising_de": {
-   "fetched": "2026-12-12",
+   "fetched": "2026-12-13",
    "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto getecoback DE winter scope (respecting storage_veto.txt).",
    "top_rising": [
     {
@@ -3061,35 +2768,35 @@
    ]
   },
   "demand_digest": {
-   "header": "舰队需求摘要 · 2026-12-12",
+   "header": "舰队需求摘要 · 2026-12-13",
    "core_sites": {
     "agiscorecard": [
      "**Trends rising(逐 seed 时效)**",
-     "- [STALE] **artificial general intelligence** → artificial general intelligence companies (new)",
-     "- [STALE] **agi timeline** → agi timeline 2026 (new)",
+     "- [1d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (1",
+     "- [1d] **agi timeline** → (空)",
      "- [STALE] **13f filings** → when are 13f filings due (420250)",
      "- [STALE] **ai stocks** → top tourist attractions in paris (45100), how to bake a cake (37350), cheapest flights to tokyo (33850), how to make sushi (32800)",
      "**创业雷达词表命中(PH/HN/Reddit)**"
     ],
     "baipiaoji": [
      "**Trends rising(逐 seed 时效)**",
-     "- [3d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)",
+     "- [4d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)",
      "- [STALE] **midjourney** → midjourney v8.2 (30800), seedance 2.5 (4900), runway gen-2 (4750), software testing strategies (2150)",
      "- [STALE] **suno** → bmg suno (15100), jason isbell suno lawsuit (14150), suno artist incubator program (8050), treblo (6800)",
-     "- [2d] **sora** → sora dermatology (new), sora ai app (new)",
-     "- [1d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)"
+     "- [3d] **sora** → sora dermatology (new), sora ai app (new)",
+     "- [2d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)"
     ],
     "getecoback": [
      "**Trends rising(逐 seed 时效)**",
-     "- [8d] **portable air conditioner** → portable air conditioner and heater (new), portable air conditioner for camping (new)",
-     "- [7d] **dehumidifier** → dehumidifier for basement (new), dehumidifier for house (new), dehumidifier for bathroom (new), dehumidifier home depot (new)",
-     "- [7d] **condizionatore portatile** → condizionatore portatile senza tubo (new), condizionatore portatile caldo freddo (new), condizionatore portatile 12000 btu",
-     "- [6d] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (1925",
-     "- [7d] **klimaanlage** → (空)"
+     "- [8d] **condizionatore portatile** → condizionatore portatile senza tubo (new), condizionatore portatile caldo freddo (new), condizionatore portatile 12000 btu",
+     "- [7d] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (1925",
+     "- [9d] **portable air conditioner** → portable air conditioner and heater (new), portable air conditioner for camping (new)",
+     "- [8d] **dehumidifier** → dehumidifier for basement (new), dehumidifier for house (new), dehumidifier for bathroom (new), dehumidifier home depot (new)",
+     "- [8d] **klimaanlage** → (空)"
     ],
     "thedollscout": [
      "**Trends rising(逐 seed 时效)**",
-     "- [9d] **labubu** → labubu doll (new), labubu meaning (new), labubu cats (new), labubu costume (new)",
+     "- [10d] **labubu** → labubu doll (new), labubu meaning (new), labubu cats (new), labubu costume (new)",
      "- [STALE] **fake labubu** → fake labubu dolls (new), fake labubu name (new), fake labubu amazon (new), fake labubu feet (new)",
      "- [STALE] **pop mart** → hirono mist walker (9350), hirono after dark (7950), pop mart monster hunter (1200), nightmare before christmas pop mart (800)",
      "- [STALE] **pdf accessibility** → how to bake a cake (1300), best time to visit maldives (1250), cheapest flights to tokyo (900), best laptop for work (850)",
