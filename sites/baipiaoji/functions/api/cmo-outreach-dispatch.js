@@ -267,7 +267,7 @@ export async function countEmailS30ConversionsEdge(db) {
   try {
     const webRows = await db
       .prepare(
-        "SELECT COALESCE(SUM(calls), 0) AS n FROM sr_web_telemetry WHERE utm_bucket = 'email_s30' AND traffic_class != 'ci_probe'"
+        "SELECT COALESCE(SUM(calls), 0) AS n FROM sr_web_telemetry WHERE day >= '2026-12-12' AND utm_bucket = 'email_s30' AND traffic_class != 'ci_probe'"
       )
       .all()
       .then((r) => (r && r.results) || []);

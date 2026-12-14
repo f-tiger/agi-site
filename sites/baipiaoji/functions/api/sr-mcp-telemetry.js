@@ -5,7 +5,8 @@
 import { createReachCache } from '../../lib/reach-cache.js';
 
 export const MEASUREMENT_STARTED_ON = '2026-12-08';
-export const SR_MCP_CACHE_VERSION = 'v2';
+export const WEB_FUNNEL_CLEAN_SINCE = '2026-12-12';
+export const SR_MCP_CACHE_VERSION = 'v3';
 export const SR_MCP_CACHE_TTL = 1800;
 
 export const HANDSHAKE_AND_LIST_TOOLS = new Set(['initialize', 'tools/list']);
@@ -13,6 +14,10 @@ export const ACTUAL_AUDIT_TOOLS = new Set([
   'audit_site_readiness',
   'preview_llms_txt',
   'get_fix_pack_options',
+  'search_verified_eu_energy_skus',
+  'verify_eu_battery_gs1_dpp',
+  'generate_german_bfsg_accessibility_statement',
+  'query_agentic_hardware_catalog',
 ]);
 
 export const ALLOWED_TOOLS = new Set([
@@ -335,11 +340,13 @@ export async function onRequestGet(ctx) {
       }
 
       const webFunnel = {
+        cleanSinceDayUtc: WEB_FUNNEL_CLEAN_SINCE,
         externalScansOk: 0,
         externalCheckoutStartsOk: 0,
         externalCheckoutErrors: 0,
         externalUnlocksOk: 0,
         ciProbeExcluded: 0,
+        preCleanE2eRowsExcluded: 0,
         byTierCheckoutStart: {},
         byUtmBucket: {},
       };
@@ -348,6 +355,10 @@ export async function onRequestGet(ctx) {
         const n = Number(wr.calls) || 0;
         if (wr.traffic_class === 'ci_probe') {
           webFunnel.ciProbeExcluded += n;
+          continue;
+        }
+        if (String(wr.day || '') < WEB_FUNNEL_CLEAN_SINCE) {
+          webFunnel.preCleanE2eRowsExcluded += n;
           continue;
         }
         webFunnel.byUtmBucket[wr.utm_bucket] = (webFunnel.byUtmBucket[wr.utm_bucket] || 0) + n;
@@ -405,6 +416,8 @@ export async function onRequestGet(ctx) {
           ],
           historicalGap:
             'Server-side bounded counter collection started on 2026-12-08; earlier local stdio @siteready/mcp-server runs were unmeasured server-side.',
+          webFunnelHistoricalGap:
+            'Web funnel rows dated before 2026-12-12 were contaminated by local/CI mock-Creem E2E runs (17x 1:2:1 scan/checkout/unlock prior to siteready-ai commit 71cc05c) and are excluded from business funnel counts.',
         },
       });
     } catch {

@@ -26,6 +26,7 @@ const PROBE_UA =
 export const DEFAULT_ACCOUNT_ID = '7e9f369c0c394fc3d5f4f8cf45a3e292';
 export const DEFAULT_BPJ_D1_ID = '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05';
 export const SITEREADY_INDEXNOW_KEY = 'e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f';
+export const WEB_FUNNEL_CLEAN_SINCE = '2026-12-12';
 
 export const KNOWN_CREEM_PRODUCTS = {
   prod_59Q9WyDkWlvvUyZstynSOy: { site: 'baipiaoji', partition: 'baipiaoji', label: 'BPJ 14d Category Sponsor ($9.90)' },
@@ -397,6 +398,10 @@ export async function collectD1FunnelMetrics({
     'audit_site_readiness',
     'preview_llms_txt',
     'get_fix_pack_options',
+    'search_verified_eu_energy_skus',
+    'verify_eu_battery_gs1_dpp',
+    'generate_german_bfsg_accessibility_statement',
+    'query_agentic_hardware_catalog',
   ]);
 
   if (tables.has('sr_mcp_telemetry')) {
@@ -429,26 +434,32 @@ export async function collectD1FunnelMetrics({
   }
 
   const siteReadyWeb7d = {
+    cleanSinceDayUtc: WEB_FUNNEL_CLEAN_SINCE,
     externalScansOk: 0,
     externalCheckoutStartsOk: 0,
     externalCheckoutErrors: 0,
     externalUnlocksOk: 0,
     emailS30Events: 0,
+    preCleanE2eRowsExcluded: 0,
   };
   if (tables.has('sr_web_telemetry')) {
     const webRows = await d1Query({
       accountId,
       databaseId,
       cfApiToken,
-      sql: `SELECT stage, utm_bucket, outcome, SUM(calls) AS n
+      sql: `SELECT day, stage, utm_bucket, outcome, SUM(calls) AS n
             FROM sr_web_telemetry
             WHERE day >= ? AND traffic_class != 'ci_probe'
-            GROUP BY stage, utm_bucket, outcome`,
+            GROUP BY day, stage, utm_bucket, outcome`,
       params: [day7d],
       fetchImpl,
     });
     for (const wr of webRows) {
       const n = Number(wr.n) || 0;
+      if (wr.day && String(wr.day) < WEB_FUNNEL_CLEAN_SINCE) {
+        siteReadyWeb7d.preCleanE2eRowsExcluded += n;
+        continue;
+      }
       if (wr.utm_bucket === 'email_s30') siteReadyWeb7d.emailS30Events += n;
       if (wr.stage === 'audit_preview' && wr.outcome === 'ok') {
         siteReadyWeb7d.externalScansOk += n;
@@ -739,7 +750,7 @@ export async function maybeDispatchSTierOutreach({
       accountId,
       databaseId,
       cfApiToken,
-      sql: "SELECT COALESCE(SUM(calls), 0) AS n FROM sr_web_telemetry WHERE utm_bucket = 'email_s30' AND traffic_class != 'ci_probe'",
+      sql: `SELECT COALESCE(SUM(calls), 0) AS n FROM sr_web_telemetry WHERE day >= '${WEB_FUNNEL_CLEAN_SINCE}' AND utm_bucket = 'email_s30' AND traffic_class != 'ci_probe'`,
       fetchImpl,
     });
     emailS30Conversions += Number(webConv[0]?.n) || 0;
@@ -1056,7 +1067,11 @@ export function renderScoreboardMarkdown(report) {
   ].join('\n');
 }
 
-export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchImpl = fetch } = {}) {
+export async function collectEdgeRuntimeD1Fallback({
+  adsWatchSecret = '',
+  fetchImpl = fetch,
+  nowMs = Date.now(),
+} = {}) {
   const [reachRes, mcpRes, vendorRes] = await Promise.all([
     fetchImpl('https://baipiaoji.com/api/reach?days=7', {
       headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
@@ -1130,7 +1145,43 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     }
   }
 
-  const wf = mcp?.webFunnel || {};
+  let wf = mcp?.webFunnel || {};
+  let preCleanE2eRowsExcluded = Number(wf.preCleanE2eRowsExcluded || 0);
+  if (
+    !wf.cleanSinceDayUtc &&
+    mcp?.window?.startDayUtc &&
+    String(mcp.window.startDayUtc) < WEB_FUNNEL_CLEAN_SINCE
+  ) {
+    const todayUtc = new Date(nowMs).toISOString().slice(0, 10);
+    const cleanStartMs = Date.parse(`${WEB_FUNNEL_CLEAN_SINCE}T00:00:00Z`);
+    const todayStartMs = Date.parse(`${todayUtc}T00:00:00Z`);
+    const cleanWebDays = Math.max(
+      1,
+      Math.min(7, Math.floor((todayStartMs - cleanStartMs) / 86400_000) + 1)
+    );
+    const cleanRes = await fetchImpl(
+      `https://baipiaoji.com/api/sr-mcp-telemetry?days=${cleanWebDays}`,
+      {
+        headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
+        signal: AbortSignal.timeout(10000),
+      }
+    ).catch(() => null);
+    const cleanMcp = cleanRes?.ok ? await cleanRes.json().catch(() => null) : null;
+    if (cleanMcp?.webFunnel) {
+      const rawTotal =
+        Number(wf.externalScansOk || 0) +
+        Number(wf.externalCheckoutStartsOk || 0) +
+        Number(wf.externalCheckoutErrors || 0) +
+        Number(wf.externalUnlocksOk || 0);
+      const cleanTotal =
+        Number(cleanMcp.webFunnel.externalScansOk || 0) +
+        Number(cleanMcp.webFunnel.externalCheckoutStartsOk || 0) +
+        Number(cleanMcp.webFunnel.externalCheckoutErrors || 0) +
+        Number(cleanMcp.webFunnel.externalUnlocksOk || 0);
+      preCleanE2eRowsExcluded = Math.max(0, rawTotal - cleanTotal);
+      wf = cleanMcp.webFunnel;
+    }
+  }
   const byTool = mcp?.externalBreakdown?.byTool || {};
   const byClientSignal = mcp?.externalBreakdown?.byClientSignal || {};
   const handshakeFallback =
@@ -1140,7 +1191,11 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
     mcp?.totals?.actualAuditToolCalls ??
     Number(byTool.audit_site_readiness || 0) +
       Number(byTool.preview_llms_txt || 0) +
-      Number(byTool.get_fix_pack_options || 0);
+      Number(byTool.get_fix_pack_options || 0) +
+      Number(byTool.search_verified_eu_energy_skus || 0) +
+      Number(byTool.verify_eu_battery_gs1_dpp || 0) +
+      Number(byTool.generate_german_bfsg_accessibility_statement || 0) +
+      Number(byTool.query_agentic_hardware_catalog || 0);
 
   return {
     configured: true,
@@ -1182,11 +1237,13 @@ export async function collectEdgeRuntimeD1Fallback({ adsWatchSecret = '', fetchI
       byClientSignal,
     },
     siteReadyWeb7d: {
+      cleanSinceDayUtc: wf.cleanSinceDayUtc || WEB_FUNNEL_CLEAN_SINCE,
       externalScansOk: Number(wf.externalScansOk || 0),
       externalCheckoutStartsOk: Number(wf.externalCheckoutStartsOk || 0),
       externalCheckoutErrors: Number(wf.externalCheckoutErrors || 0),
       externalUnlocksOk: Number(wf.externalUnlocksOk || 0),
       emailS30Events: Number(wf.byUtmBucket?.email_s30 || 0),
+      preCleanE2eRowsExcluded,
     },
   };
 }
@@ -1224,7 +1281,7 @@ export async function runCmoLoop({
   const [creem, d1, railHealth, indexNow, outreach] = await Promise.all([
     fetchCreemRevenue({ creemApiKey, fetchImpl }),
     collectD1FunnelMetrics({ accountId, cfApiToken, nowMs, fetchImpl }).catch(() =>
-      collectEdgeRuntimeD1Fallback({ adsWatchSecret, fetchImpl }).catch((err) => ({
+      collectEdgeRuntimeD1Fallback({ adsWatchSecret, fetchImpl, nowMs }).catch((err) => ({
         configured: Boolean(cfApiToken),
         error: err?.message || 'd1_query_failed',
       }))

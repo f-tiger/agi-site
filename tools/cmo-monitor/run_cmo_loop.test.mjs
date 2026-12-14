@@ -4,6 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  WEB_FUNNEL_CLEAN_SINCE,
+  collectEdgeRuntimeD1Fallback,
   diagnoseNextBestAction,
   isMcpVersionAtLeastOne,
   renderScoreboardMarkdown,
@@ -284,4 +286,67 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   const md = renderScoreboardMarkdown(trippedReport);
   assert.ok(md.includes('CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW'));
   assert.ok(md.includes('Verified Paid Revenue'));
+});
+
+test('collectEdgeRuntimeD1Fallback excludes pre-2026-12-12 E2E web funnel rows even against pre-deploy edge endpoints', async () => {
+  const requestedUrls = [];
+  const mockFetch = async (url) => {
+    const u = String(url);
+    requestedUrls.push(u);
+    if (u.startsWith('https://baipiaoji.com/api/reach')) {
+      return new Response(
+        JSON.stringify({ ok: true, since: '2026-12-08', money: { submissions_total: 755 } }),
+        { status: 200 }
+      );
+    }
+    if (u === 'https://baipiaoji.com/api/sr-mcp-telemetry?days=7') {
+      // Simulates pre-deploy endpoint lacking cleanSinceDayUtc with 17/34/17 pre-71cc05c E2E rows
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          window: { days: 7, startDayUtc: '2026-12-08', endDayUtc: '2026-12-14' },
+          totals: { externalUnverifiedCalls: 2047, handshakeAndListCalls: 1856, actualAuditToolCalls: 36 },
+          externalBreakdown: { byTool: { audit_site_readiness: 15 }, byClientSignal: { unknown: 1935 } },
+          webFunnel: {
+            externalScansOk: 17,
+            externalCheckoutStartsOk: 34,
+            externalCheckoutErrors: 0,
+            externalUnlocksOk: 17,
+            byUtmBucket: { organic_other: 68 },
+          },
+        }),
+        { status: 200 }
+      );
+    }
+    if (u === 'https://baipiaoji.com/api/sr-mcp-telemetry?days=3') {
+      // Clean post-2026-12-12 window (2026-12-12..2026-12-14)
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          window: { days: 3, startDayUtc: '2026-12-12', endDayUtc: '2026-12-14' },
+          webFunnel: {
+            externalScansOk: 0,
+            externalCheckoutStartsOk: 0,
+            externalCheckoutErrors: 0,
+            externalUnlocksOk: 0,
+            byUtmBucket: {},
+          },
+        }),
+        { status: 200 }
+      );
+    }
+    throw new Error(`Unexpected URL: ${u}`);
+  };
+
+  const res = await collectEdgeRuntimeD1Fallback({
+    fetchImpl: mockFetch,
+    nowMs: Date.parse('2026-12-14T01:30:00Z'),
+  });
+  assert.ok(requestedUrls.includes('https://baipiaoji.com/api/sr-mcp-telemetry?days=3'));
+  assert.equal(res.siteReadyWeb7d.cleanSinceDayUtc, WEB_FUNNEL_CLEAN_SINCE);
+  assert.equal(res.siteReadyWeb7d.externalScansOk, 0);
+  assert.equal(res.siteReadyWeb7d.externalCheckoutStartsOk, 0);
+  assert.equal(res.siteReadyWeb7d.externalUnlocksOk, 0);
+  assert.equal(res.siteReadyWeb7d.preCleanE2eRowsExcluded, 68);
+  assert.equal(res.siteReadyMcp7d.actualAuditToolCalls, 36);
 });

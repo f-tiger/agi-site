@@ -244,6 +244,27 @@ import {
       env,
     });
 
+    // Seed legacy pre-2026-12-12 mock-Creem E2E rows (must be excluded from business webFunnel totals)
+    webRows.set('2026-12-11|audit_preview|none|organic_other|ok|external_unverified', 17);
+    webRows.set('2026-12-11|checkout_start|starter|organic_other|ok|external_unverified', 34);
+    webRows.set('2026-12-11|unlock_verify|starter|organic_other|ok|external_unverified', 17);
+
+    // Newer commercial MCP tool must be accepted (not rejected with 400 enum_violation)
+    const dppToolRes = await postMcpEvent({
+      request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tool: 'verify_eu_battery_gs1_dpp',
+          outcome: 'ok',
+          trafficClass: 'external_unverified',
+          clientSignal: 'client_info:claude',
+        }),
+      }),
+      env,
+    });
+    assert.equal(dppToolRes.status, 200);
+
     assert.equal(ddlCount, 2, 'ensureSrMcpTable must run DDL only once per isolate lifecycle');
 
     const repRes = await getMcpReport({
@@ -258,15 +279,22 @@ import {
     const rep = await repRes.json();
     assert.equal(rep.ok, true);
     assert.equal(rep.measurementStartedOn, MEASUREMENT_STARTED_ON);
-    assert.equal(rep.totals.externalUnverifiedCalls, 3);
+    assert.equal(rep.totals.externalUnverifiedCalls, 4);
     assert.equal(rep.totals.handshakeAndListCalls, 2);
-    assert.equal(rep.totals.actualAuditToolCalls, 1);
+    assert.equal(rep.totals.actualAuditToolCalls, 2);
     assert.equal(rep.totals.ciProbeCallsExcludedFromBusiness, 1);
     assert.equal(rep.externalBreakdown.byTool.audit_site_readiness, 1);
+    assert.equal(rep.externalBreakdown.byTool.verify_eu_battery_gs1_dpp, 1);
     assert.equal(rep.externalBreakdown.byClientSignal['client_info:cursor'], 1);
+    assert.equal(rep.externalBreakdown.byClientSignal['client_info:claude'], 1);
     assert.equal(rep.externalBreakdown.byClientSignal.unknown, 2);
+    assert.equal(rep.webFunnel.cleanSinceDayUtc, '2026-12-12');
+    assert.equal(rep.webFunnel.externalScansOk, 0);
     assert.equal(rep.webFunnel.externalCheckoutStartsOk, 1);
+    assert.equal(rep.webFunnel.externalUnlocksOk, 0);
+    assert.equal(rep.webFunnel.preCleanE2eRowsExcluded, 68);
     assert.equal(rep.webFunnel.byUtmBucket.email_s30, 1);
+    assert.ok(String(rep.disclosures.webFunnelHistoricalGap || '').includes('71cc05c'));
 
     // Second GET with extra noise query param must hit Edge Cache API with 0 extra D1 reads!
     const cachedRes = await getMcpReport({
