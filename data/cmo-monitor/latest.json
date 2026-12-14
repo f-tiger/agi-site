@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:09:20.500Z",
+  "generatedAt": "2026-12-14T01:29:51.920Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -9,6 +9,24 @@
       "refundedUsd": 0,
       "verifiedNetUsd": 0,
       "zeroDollarTestOrPromoOrders": 1,
+      "byPartition": {
+        "siteready_core": {
+          "paidOrders": 0,
+          "netUsd": 0
+        },
+        "siteready_eu_battery_dpp": {
+          "paidOrders": 0,
+          "netUsd": 0
+        },
+        "baipiaoji": {
+          "paidOrders": 0,
+          "netUsd": 0
+        },
+        "other": {
+          "paidOrders": 0,
+          "netUsd": 0
+        }
+      },
       "byProduct": []
     }
   },
@@ -16,24 +34,24 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-06",
+    "windowStart7d": "2026-12-07",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 755,
+      "totalReal": 758,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 154,
+      "submitPostViews": 149,
       "statusLookupViews": 0,
-      "vendorCardViews": 154,
+      "vendorCardViews": 149,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 20,
-      "adPageViews": 10,
+      "vendorWaitDismissals": 19,
+      "adPageViews": 9,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -43,33 +61,35 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2047,
-      "handshakeAndListCalls": 1856,
-      "actualAuditToolCalls": 36,
-      "unsupportedMethodCalls": 155,
-      "ciProbeCallsExcluded": 3349,
+      "externalUnverifiedCalls": 2075,
+      "handshakeAndListCalls": 1879,
+      "actualAuditToolCalls": 40,
+      "unsupportedMethodCalls": 156,
+      "ciProbeCallsExcluded": 3395,
       "byTool": {
-        "initialize": 902,
-        "tools/list": 954,
-        "unsupported_method": 155,
-        "get_fix_pack_options": 16,
-        "audit_site_readiness": 15,
-        "preview_llms_txt": 5
+        "initialize": 914,
+        "tools/list": 965,
+        "unsupported_method": 156,
+        "preview_llms_txt": 6,
+        "get_fix_pack_options": 17,
+        "audit_site_readiness": 17
       },
       "byClientSignal": {
-        "unknown": 1935,
-        "user_agent:python_runtime": 54,
+        "unknown": 1957,
+        "user_agent:python_runtime": 60,
         "user_agent:node_runtime": 54,
         "user_agent:browser_runtime": 3,
         "client_info:mcp_sdk": 1
       }
     },
     "siteReadyWeb7d": {
-      "externalScansOk": 17,
-      "externalCheckoutStartsOk": 34,
+      "cleanSinceDayUtc": "2026-12-12",
+      "externalScansOk": 0,
+      "externalCheckoutStartsOk": 0,
       "externalCheckoutErrors": 0,
-      "externalUnlocksOk": 17,
-      "emailS30Events": 0
+      "externalUnlocksOk": 0,
+      "emailS30Events": 0,
+      "preCleanE2eRowsExcluded": 68
     }
   },
   "railHealth": {
@@ -99,7 +119,7 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 182
+    "remainingSTier": 183
   },
   "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
