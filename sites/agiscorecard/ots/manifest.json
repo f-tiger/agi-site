@@ -51,6 +51,14 @@
     "size": 25825,
     "stamped_at": "2026-09-28T16:19:14+00:00",
     "confirmed": "2026-09-29"
+   },
+   {
+    "sha256": "14f79b30b365418405d37d1654876defde4896eebf45c165cd21e5063c17353b",
+    "proof": "agi-consensus.json.14f79b30b365.ots",
+    "stamped": "2026-12-14",
+    "status": "pending",
+    "size": 24393,
+    "stamped_at": "2026-12-14T23:02:59+00:00"
    }
   ],
   "market-board.json": [
@@ -76,6 +84,14 @@
     "size": 20935,
     "stamped_at": "2026-09-28T16:19:19+00:00",
     "confirmed": "2026-09-29"
+   },
+   {
+    "sha256": "9d0f590be8d3e11dada0d5a7a74853faeb342e4af77067ceac19890dd8ca1337",
+    "proof": "market-board.json.9d0f590be8d3.ots",
+    "stamped": "2026-12-14",
+    "status": "pending",
+    "size": 19567,
+    "stamped_at": "2026-12-14T23:03:01+00:00"
    }
   ],
   "odds-history.json": [
@@ -103,6 +119,14 @@
     "size": 1056,
     "stamped_at": "2026-12-07T21:14:58+00:00",
     "confirmed": "2026-12-08"
+   },
+   {
+    "sha256": "0cd7d946148bbab69eb9cc05e65eb7d53f60fcab1214717904eb0c166393d923",
+    "proof": "odds-history.json.0cd7d946148b.ots",
+    "stamped": "2026-12-14",
+    "status": "pending",
+    "size": 1236,
+    "stamped_at": "2026-12-14T23:03:04+00:00"
    }
   ],
   "independent-grades.json": [
@@ -124,5 +148,5 @@
    }
   ]
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-14"
 }
