@@ -11,7 +11,11 @@ from ecoback_shorts.hybrid_renderer import (
     render_synthetic_architectural_broll_png,
     split_beat_into_subcaptions,
 )
+from datetime import datetime, timezone
 from ecoback_shorts.run_daily_short import (
+    REPO_ROOT,
+    SUMMER_PRIORITY_RE,
+    WINTER_HIGH_INTENT_RE,
     _commercial_tier_score,
     classify_topic_domain,
     discover_landing_urls,
@@ -24,6 +28,18 @@ from ecoback_shorts.video_qa import (
 
 
 class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
+    def test_workflow_schedule_never_skips_due_to_inputs_null_coercion(self):
+        wf_text = (REPO_ROOT / ".github" / "workflows" / "daily_ecoback_short.yml").read_text(encoding="utf-8")
+        for line_no, raw in enumerate(wf_text.splitlines(), start=1):
+            stripped = raw.strip()
+            if stripped.startswith("if:") and "inputs.count" in stripped:
+                self.assertIn(
+                    "github.event_name == 'schedule'",
+                    stripped,
+                    f"Line {line_no} in daily_ecoback_short.yml must guard github.event_name == 'schedule' "
+                    "because GitHub Actions coerces null != '0' to 0 != 0 (false) on cron runs",
+                )
+
     def test_commercial_tiering_prioritizes_money_pages_over_trivia(self):
         money_html = (
             '<html lang="de"><body><h1>Wäschetrockner oder Luftentfeuchter</h1>'
@@ -43,9 +59,11 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
         urls = discover_landing_urls()
         self.assertGreater(len(urls), 10)
         self.assertNotIn("https://getecoback.com/go.html", urls)
-        self.assertTrue(
-            any(k in urls[0] for k in ("waeschetrockner-oder-luftentfeuchter", "smarte-heizkoerperthermostate", "heizung-")),
-            f"Expected Tier-S winter money page first, got {urls[0]}",
+        is_winter = datetime.now(timezone.utc).month in {10, 11, 12, 1, 2, 3}
+        expected_re = WINTER_HIGH_INTENT_RE if is_winter else SUMMER_PRIORITY_RE
+        self.assertIsNotNone(
+            expected_re.search(urls[0]),
+            f"Expected Tier-S seasonal money page first, got {urls[0]}",
         )
         self.assertNotIn("fenster-beschlagen-aussen", urls[:15])
 
