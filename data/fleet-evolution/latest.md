@@ -1,11 +1,11 @@
-# Fleet evolution report — 2026-12-13
+# Fleet evolution report — 2026-12-14
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: 1 · paid members: 0 · active members: 0
+- Membership ready: 0 · paid members: 0 · active members: 0
 - Opportunity candidates: 7 · stale inputs: 0
 
 ## Priority actions
@@ -14,10 +14,10 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 |---:|---|---|---|---|
 | 92 | agiscorecard | membership_health | alert | public_ok=True; ready=False |
 | 92 | baipiaoji | membership_health | alert | public_ok=True; ready=False |
+| 92 | getecoback | membership_health | alert | public_ok=True; ready=False |
 | 92 | thedollscout | membership_health | alert | public_ok=True; ready=False |
-| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-13T16:37:21.581Z |
-| 55 | getecoback | content_gap | queue | count=14; query=kobold sp600 saugwischer; value=99150 |
-| 55 | thedollscout | content_gap | queue | count=11; query=labubu meaning; value=1 |
+| 55 | agiscorecard | content_gap | queue | count=4; query=ant stock; value=32000 |
+| 55 | getecoback | content_gap | queue | count=12; query=kobold sp600 saugwischer; value=99150 |
 | 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=824; ai_referrer_events=0 |
 | 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=325; ai_referrer_events=0 |
 | 48 | thedollscout | ai_attribution_review | queue | legacy_page_view_events=2233; ai_referrer_events=0 |
@@ -47,11 +47,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-13T16:37:21.581Z | 0 |
-| health | 2026-12-13T01:57:19Z | 0 |
-| ai_referrals | 2026-12-13T01:57:36Z | 0 |
-| opportunities | 2026-12-12 | 1 |
-| autopilot_receipt | 2026-12-13 | 0 |
+| membership | 2026-12-14T17:57:58.533Z | 0 |
+| health | 2026-12-13T23:22:15Z | 1 |
+| ai_referrals | 2026-12-13T01:57:36Z | 1 |
+| opportunities | 2026-12-13 | 1 |
+| autopilot_receipt | 2026-12-14 | 0 |
 
 ## Growth directions
 

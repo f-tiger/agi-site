@@ -1,10 +1,10 @@
 # 工具增长运行报告
 
-检查时间：2026-12-13T16:37:51.956Z
+检查时间：2026-12-14T17:58:31.726Z
 整体结果：需处理；入口/运行文件异常站点 2。
 工具 24；语言页面 60；通过 16；异常 44。
 其中有意归档（noindex、不进 sitemap）的语言页面 8，按归档策略检查。
-独立嵌入版本 43；BPJ Web3 就绪：是。
+独立嵌入版本 43；BPJ Web3 就绪：否。
 营销草稿就绪：4；本流程外发：0。
 
 健康检查通过不等于收录、真实访客或付费。新增收录、第三方外链、AI 引用、工具完成与净营收均待真实数据确认。
@@ -64,4 +64,5 @@
 - repair: https://getecoback.com/it/workbench/billlens.html http_403
 - repair: https://getecoback.com/it/workbench/appliancepayback.html http_403
 - repair: https://getecoback.com/it/workbench/homeenergy-log.html http_403
+- checkout:  Verify BPJ live Web3 readiness before promoting paid placements.
 - evidence:  Import dated Search Console/Bing, referral and settled-payment evidence before claiming acquisition or revenue.

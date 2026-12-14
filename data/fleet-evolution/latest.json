@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
     "healthy": 31,
-    "membership_ready": 1,
+    "membership_ready": 0,
     "paid_members": 0,
     "active_members": 0,
     "opportunities": 7,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-13T16:37:21.581Z",
-    "health": "2026-12-13T01:57:19Z",
+    "membership": "2026-12-14T17:57:58.533Z",
+    "health": "2026-12-13T23:22:15Z",
     "ai_referrals": "2026-12-13T01:57:36Z",
-    "opportunities": "2026-12-12",
-    "autopilot_receipt": "2026-12-13"
+    "opportunities": "2026-12-13",
+    "autopilot_receipt": "2026-12-14"
   },
   "input_ages_days": {
     "membership": 0,
-    "health": 0,
-    "ai_referrals": 0,
+    "health": 1,
+    "ai_referrals": 1,
     "opportunities": 1,
     "autopilot_receipt": 0
   },
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-13T16:37:21.581Z",
+    "generated": "2026-12-14T17:57:58.533Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": false,
@@ -81,7 +81,7 @@
         "origin": "https://getecoback.com",
         "public": {
           "ok": true,
-          "ready": true,
+          "ready": false,
           "site": "eco",
           "auto_renew": false,
           "plan_price_units": 9000000,
@@ -128,6 +128,15 @@
   },
   "opportunities": [
     {
+      "theme": "how unsafe are old devices",
+      "site": null,
+      "state": "scout",
+      "score": 5.08,
+      "days_seen": 1,
+      "demand": 0,
+      "supply": 0
+    },
+    {
       "theme": "is there a real need for agentic transactions",
       "site": null,
       "state": "scout",
@@ -165,15 +174,6 @@
     },
     {
       "theme": "is there a model that can validate pptx edits",
-      "site": null,
-      "state": "scout",
-      "score": 2.04,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
-    {
-      "theme": "lightweight alternatives to tailwind css for static sites",
       "site": null,
       "state": "scout",
       "score": 2.04,
@@ -330,6 +330,17 @@
       "mode": "alert"
     },
     {
+      "site": "getecoback",
+      "kind": "membership_health",
+      "priority": 92,
+      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "evidence": {
+        "public_ok": true,
+        "ready": false
+      },
+      "mode": "alert"
+    },
+    {
       "site": "thedollscout",
       "kind": "membership_health",
       "priority": 92,
@@ -341,36 +352,26 @@
       "mode": "alert"
     },
     {
-      "site": "getecoback",
-      "kind": "membership_readiness_check",
-      "priority": 70,
-      "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
-      "evidence": {
-        "snapshot_date": "2026-12-13T16:37:21.581Z"
-      },
-      "mode": "observe"
-    },
-    {
-      "site": "getecoback",
+      "site": "agiscorecard",
       "kind": "content_gap",
       "priority": 55,
       "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
       "evidence": {
-        "count": 14,
-        "query": "kobold sp600 saugwischer",
-        "value": 99150
+        "count": 4,
+        "query": "ant stock",
+        "value": 32000
       },
       "mode": "queue"
     },
     {
-      "site": "thedollscout",
+      "site": "getecoback",
       "kind": "content_gap",
       "priority": 55,
       "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
       "evidence": {
-        "count": 11,
-        "query": "labubu meaning",
-        "value": 1
+        "count": 12,
+        "query": "kobold sp600 saugwischer",
+        "value": 99150
       },
       "mode": "queue"
     },
@@ -411,7 +412,7 @@
   "site_manifests": {
     "agiscorecard": {
       "path": "sites/agiscorecard/data/fleet-evolution.json",
-      "action_count": 1
+      "action_count": 2
     },
     "baipiaoji": {
       "path": "sites/baipiaoji/data/fleet-evolution.json",
@@ -423,7 +424,7 @@
     },
     "thedollscout": {
       "path": "sites/thedollscout/data/fleet-evolution.json",
-      "action_count": 3
+      "action_count": 2
     },
     "buysomething": {
       "path": "sites/buysomething/data/fleet-evolution.json",

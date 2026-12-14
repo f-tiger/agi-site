@@ -1,4 +1,4 @@
-# 舰队需求摘要 · 2026-12-13
+# 舰队需求摘要 · 2026-12-14
 
 零 AI 汇总;每条带日期;它是**选题输入不是选题依据**,任何由此引出的页面仍过三门(数据/需求/变现)。
 
@@ -25,40 +25,40 @@
   - 门槛/反证: status is rejected；Swydo、AgencyAnalytics 与 Whatagraph 已覆盖通用 AI 报告；存在满意用户反证。
 
 ## 源状态(抓不到就写出来,不复用旧数据)
-- softwarerecs: ok, 1 条
+- softwarerecs: ok, 0 条
 - bluesky_wish: **不可用** — "is there an app that" HTTP 403; "is there a tool that" HTTP 403; "i wish there was an app" HTTP 403
 - lemmy_wish: **不可用** — is there an app The operation was aborted due to timeout
 - producthunt: ok, 30 条
 - reddit_requests: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
 - reddit_vertical: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
 - reddit_wish: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
-- hn_ask: ok, 6 条
+- hn_ask: ok, 7 条
 - hn_show: ok, 30 条
-- hn_top_ai: ok, 4 条
-- 雷达快照日期:2026-12-12(1 天前)
+- hn_top_ai: ok, 1 条
+- 雷达快照日期:2026-12-13(1 天前)
 
 ## 候选 idea 源探针(只报状态,200 且有内容才值得写解析器)
 - betalist: HTTP 404 text/html; charset=UTF-8 3069B
-- indiehackers_rss: HTTP 403 text/html; charset=UTF-8 5466B
-- producthunt_topic_ai: HTTP 403 text/html; charset=UTF-8 5598B
+- indiehackers_rss: HTTP 403 text/html; charset=UTF-8 5459B
+- producthunt_topic_ai: HTTP 403 text/html; charset=UTF-8 5569B
 - yc_rfs: HTTP 200 text/html; charset=utf-8 84123B
 - reddit_rss_public: HTTP 404 application/atom+xml; charset=UTF-8 266B
 - reddit_json_public: HTTP 403 text/html 190238B
 - reddit_oauth_endpoint: HTTP 401 application/json; charset=UTF-8 41B
 - stackexchange_softwarerecs: HTTP 200 application/json; charset=utf-8 380B
 - bluesky_public_search: HTTP 403 text/html 2334B
-- bluesky_alt_host: HTTP 200 application/json; charset=utf-8 1997B
-- lemmy_world_search: HTTP 200 application/json 11858B
+- bluesky_alt_host: HTTP 200 application/json; charset=utf-8 2027B
+- lemmy_world_search: HTTP 200 application/json 32422B
 
 - Reddit 访问通道:public-json(oauth = owner 已注册官方 app;public-json = 未鉴权,runner 09-13 起逐板 403)
 ## 求做帖(Reddit request 板 + wish 句式 + Ask HN + Software Recommendations SE + Bluesky 求做搜索)
 只读,机器永不发帖。出现在这里 ≠ 有人在搜它。
+- ↑54 · ask_hn · How unsafe are old devices? — https://news.ycombinator.com/item?id=50869932
 - ↑21 · ask_hn · Is there a real need for agentic transactions? — https://news.ycombinator.com/item?id=50796130
 - ↑11 · ask_hn · How would you verify a developer's skills in the age of AI? — https://news.ycombinator.com/item?id=50821360
 - ↑4 · ask_hn · How do I delete an older HN comment? — https://news.ycombinator.com/item?id=50794427
 - ↑3 · ask_hn · Why do I see so many secure connection warnings? — https://news.ycombinator.com/item?id=50829644
 - ↑2 · ask_hn · Is there a model that can validate pptx edits? — https://news.ycombinator.com/item?id=50792845
-- ↑2 · softwarerecs · Lightweight alternatives to Tailwind CSS for static sites? — https://softwarerecs.stackexchange.com/questions/95881/lightweight-alternatives-to-tailwind-css-for-static-sites
 - ↑1 · ask_hn · Where OpenAI's planned Git repository went? — https://news.ycombinator.com/item?id=50800485
 
 ## Reddit 垂直板块 · 14 天内重现的问题(这才是需求信号)
@@ -67,57 +67,59 @@
 
 ## agiscorecard
 **Trends rising(逐 seed 时效)**
-- [1d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (110), what is agi (100)
-- [1d] **agi timeline** → (空)
-- [STALE] **13f filings** → when are 13f filings due (420250)
-- [STALE] **ai stocks** → top tourist attractions in paris (45100), how to bake a cake (37350), cheapest flights to tokyo (33850), how to make sushi (32800)
+- [2d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (110), what is agi (100)
+- [2d] **agi timeline** → (空)
+- [1d] **13f filings** → when are 13f filings due (545900)
+- [1d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to visit maldives (34650)
 **创业雷达词表命中(PH/HN/Reddit)**
-- Roma
-- SidePulse
-- Tickabee
-- SoloRiff
-- GPT-6.3 Astra
-- SnapDraw 2.0
-- Weaver
-- Behavly
-**autopilot 需求队列**:gaps **0** / covered 3 · heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403:
+- Gemini Transcribe 1 & Live 1
+- Treehouse
+- BrewPing
+- ArtifactKit
+- Is there a real need for agentic transactions?
+- Where OpenAI's planned Git repository went?
+- Show HN: I left AI agents running for 15 days to build a video codec
+- Show HN: Loop, a Kubernetes-native agentic offensive framework
+**autopilot 需求队列**:gaps **4** / covered 5 · heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403:(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+- kind=value · match=0.5 · page=ai-stock-exposure.html · q=ant stock
+- kind=value · match=0.47 · page=invest/cathie-wood.html · q=ai boom top stocks nvidia tsmc
+- kind=value · match=0.5 · page=ai-stock-exposure.html · q=rzai stock
 
 ## baipiaoji
 **Trends rising(逐 seed 时效)**
-- [4d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)
+- [5d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)
 - [STALE] **midjourney** → midjourney v8.2 (30800), seedance 2.5 (4900), runway gen-2 (4750), software testing strategies (2150)
 - [STALE] **suno** → bmg suno (15100), jason isbell suno lawsuit (14150), suno artist incubator program (8050), treblo (6800)
-- [3d] **sora** → sora dermatology (new), sora ai app (new)
-- [2d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)
-- [2d] **perplexity** → how to bake a cake (102000), how to make sushi (92700), cheapest flights to tokyo (87550), best time to visit maldives (16900)
-- [4d] **cursor** → cursor ai (new), cursory definition (new), cursory (new), cursor download (new)
-- [3d] **claude code** → claude code usage limits (new), claude code mode (new)
+- [4d] **sora** → sora dermatology (new), sora ai app (new)
+- [3d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)
+- [3d] **perplexity** → how to bake a cake (102000), how to make sushi (92700), cheapest flights to tokyo (87550), best time to visit maldives (16900)
+- [5d] **cursor** → cursor ai (new), cursory definition (new), cursory (new), cursor download (new)
+- [4d] **claude code** → claude code usage limits (new), claude code mode (new)
 **创业雷达词表命中(PH/HN/Reddit)**
-- Tickabee
-- Show HN: GPT-6.3 Astra and Gemini made GEB videos and playgrounds
+- Gemini Transcribe 1 & Live 1
 **autopilot 需求队列**:该站未纳入 autopilot
 
 ## getecoback
 **Trends rising(逐 seed 时效)**
-- [8d] **condizionatore portatile** → condizionatore portatile senza tubo (new), condizionatore portatile caldo freddo (new), condizionatore portatile 12000 btu (new), condizionatore portatile silenzioso (new)
-- [7d] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (19250)
-- [9d] **portable air conditioner** → portable air conditioner and heater (new), portable air conditioner for camping (new)
-- [8d] **dehumidifier** → dehumidifier for basement (new), dehumidifier for house (new), dehumidifier for bathroom (new), dehumidifier home depot (new)
-- [8d] **klimaanlage** → (空)
-- [7d] **schimmel entfernen** → schimmel an der wand dauerhaft entfernen (108850), schimmel am fenster entfernen (107400), schimmel am fenster (71150), isopropylalkohol (48000)
-- [6d] **infrarotheizung** → (空)
-- [1d] **luftentfeuchter** → avreno (54200), ukraine krim brücke (45750), rentennachzahlung (45350), amazon verliert 40 satelliten (45000)
-- [1d] **heizlüfter** → heizlüfter mit zeitschaltuhr (67500), 9kw heizlüfter (53900), heizlüfter garage (49150), kaufland heizlüfter (46100)
-- [5d] **kaffeevollautomat** → (空)
-- [4d] **akku staubsauger** → (空)
-- [3d] **matratze** → emma original flip matratze (500), beco maxima plus (300), beco matratzen (140), emma flip matratze (110)
+- [9d] **condizionatore portatile** → condizionatore portatile senza tubo (new), condizionatore portatile caldo freddo (new), condizionatore portatile 12000 btu (new), condizionatore portatile silenzioso (new)
+- [8d] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (19250)
+- [10d] **portable air conditioner** → portable air conditioner and heater (new), portable air conditioner for camping (new)
+- [9d] **dehumidifier** → dehumidifier for basement (new), dehumidifier for house (new), dehumidifier for bathroom (new), dehumidifier home depot (new)
+- [1d] **klimaanlage** → aeg roomovi (6450), best time to visit maldives (4750), klimaanlage black friday (2800), infrarotheizung (850)
+- [8d] **schimmel entfernen** → schimmel an der wand dauerhaft entfernen (108850), schimmel am fenster entfernen (107400), schimmel am fenster (71150), isopropylalkohol (48000)
+- [7d] **infrarotheizung** → (空)
+- [2d] **luftentfeuchter** → avreno (54200), ukraine krim brücke (45750), rentennachzahlung (45350), amazon verliert 40 satelliten (45000)
+- [1d] **heizlüfter** → heizlüfter auto 12v (59550), akku heizlüfter makita (59450), makita akku heizlüfter (57800), 9 kw heizlüfter (52850)
+- [6d] **kaffeevollautomat** → (空)
+- [5d] **akku staubsauger** → (空)
+- [4d] **matratze** → emma original flip matratze (500), beco maxima plus (300), beco matratzen (140), emma flip matratze (110)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **14** / covered 11 · heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403:(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+**autopilot 需求队列**:gaps **12** / covered 21 · heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403:(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
 - kind=value · match=0.333 · page=guide/saugwischer-kaufberatung.html · q=kobold sp600 saugwischer
-- kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=9kw heizlüfter
-- kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=kaufland heizlüfter
-**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,5 天前,锚 heizlüfter)
+- kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=parkside heizlüfter
+- kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=heizlüfter baustelle
+**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,6 天前,锚 heizlüfter)
 | 词 | 峰值 | 峰值月 | 距峰值月 | 冬÷九月 | 标题覆盖页 | 状态 |
 |---|---|---|---|---|---|---|
 | luftbefeuchter | 21.0 | 12 月 | 本月 | 2.76 | 3 | 已覆盖 3 页 |
@@ -125,8 +127,8 @@
 | schimmel fenster | 4.2 | 12 月 | 本月 | 4.63 | 1 | 已覆盖 1 页 |
 | schimmel schlafzimmer | 2.2 | 12 月 | 本月 | 4.01 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
 | schimmel tapete | 2.2 | 12 月 | 本月 | 2.22 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
-| schimmel | 115.9 | 1 月 | 19 天 | 1.43 | 8 | 已覆盖 8 页 |
-| schwarzer schimmel | 2.7 | 1 月 | 19 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
+| schimmel | 115.9 | 1 月 | 18 天 | 1.43 | 8 | 已覆盖 8 页 |
+| schwarzer schimmel | 2.7 | 1 月 | 18 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
 读法:数值只在本文件内可比(与 rising 不可比);「未覆盖 · 待过三门」才是候选,仍要过需求/变现门;过了门的写进扩展队列,每天最多建一页(2026-09-24 起不再等 eco-new-page-discovery-1020,新页的发现面由首页「Neu im Ratgeber」块承担,是否奏效看 eco-newest-block-1008)。
 **扩展队列**(更新 2026-11-06;blocked 1 · built 11 · gated 1 · queued 1 · rejected 9 · removed 1 · withdrawn 3;**可建 <3,当天先补货**)
 - `heizluefter-riecht-verbrannt` — Heizlüfter riecht verbrannt: Staub, Erstbetrieb oder Defekt? · 待办:Find a manufacturer manual or safety source for the first-use smell before stating it; otherwise leave that paragraph out. Safety wording as schaltet-sich-aus: 
@@ -142,7 +144,7 @@
 - [STALE] **high speed hair dryer** → (空)
 - [STALE] **mini massage gun** → (空)
 - [STALE] **leg compression boots** → leg compression boots benefits (new), leg compression boots costco (new), leg compression boots near me (new), leg compression boots sharper image (new)
-- [10d] **solar camping lights** → (空)
+- [STALE] **solar camping lights** → (空)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
 **autopilot 需求队列**:gaps **0** / covered 0 · heat: measurement not ok: fetch failed: HTTPError: HTTP Error 403:
@@ -154,27 +156,22 @@
 **Trends rising(逐 seed 时效)**
 - (无 rising 文件)
 **创业雷达词表命中(PH/HN/Reddit)**
-- Vibe Kids
-- Show HN: A logic puzzle game where you guide lasers with mirrors and portals
-- Show HN: Cut-the-grass, a free, fun, multiplayer incremental game
+- (无)
 **autopilot 需求队列**:gaps **0** / covered 0 · heat: no public aggregate endpoint on this site — heat needs eithe
 
 ## thedollscout
 **Trends rising(逐 seed 时效)**
-- [10d] **labubu** → labubu doll (new), labubu meaning (new), labubu cats (new), labubu costume (new)
+- [STALE] **labubu** → labubu doll (new), labubu meaning (new), labubu cats (new), labubu costume (new)
 - [STALE] **fake labubu** → fake labubu dolls (new), fake labubu name (new), fake labubu amazon (new), fake labubu feet (new)
 - [STALE] **pop mart** → hirono mist walker (9350), hirono after dark (7950), pop mart monster hunter (1200), nightmare before christmas pop mart (800)
 - [STALE] **pdf accessibility** → how to bake a cake (1300), best time to visit maldives (1250), cheapest flights to tokyo (900), best laptop for work (850)
 - [STALE] **pdf remediation** → (空)
 - [STALE] **compare pdf** → cheapest flights to tokyo (9100), compare and contrast essay examples pdf (1500), how to bake a cake (1450), how to make sushi (600)
-- [10d] **jellycat** → jellycat advent calendar (new), jellycat bunny (new), jellycat dragon (new), jellycat iowa (new)
-- [9d] **sonny angel** → sonny angel advent calendar 2026 (new), sonny angel costume (new)
+- [STALE] **jellycat** → jellycat advent calendar (new), jellycat bunny (new), jellycat dragon (new), jellycat iowa (new)
+- [10d] **sonny angel** → sonny angel advent calendar 2026 (new), sonny angel costume (new)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **11** / covered 9 · heat: no public aggregate endpoint on this site — heat needs eithe(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
-- kind=autocomplete-new · match=0.5 · page=rarity.html · q=labubu meaning
-- kind=autocomplete-new · match=0.5 · page=rarity.html · q=labubu cats
-- kind=autocomplete-new · match=0.5 · page=rarity.html · q=labubu costume
+**autopilot 需求队列**:gaps **0** / covered 2 · heat: no public aggregate endpoint on this site — heat needs eithe
 
 ## goldrush
 **Trends rising(逐 seed 时效)**
@@ -191,14 +188,14 @@
 **autopilot 需求队列**:该站未纳入 autopilot
 
 ## 机会撮合(reddit 请求 × Trends rising × PH/HN 供给;data/autopilot/opportunities.json)
-- 候选 7 · 趋势主题重合 0 · 重现 0 · 已有人做 0(生成 2026-12-12;Reddit 源 ok:{'reddit_requests': False, 'reddit_wish': False, 'reddit_vertical': False, 'hn_ask': True, 'softwarerecs': True, 'bluesky_wish': False, 'lemmy_wish': False, 'reddit_access': 'public-json'})
+- 候选 7 · 趋势主题重合 0 · 重现 0 · 已有人做 0(生成 2026-12-13;Reddit 源 ok:{'reddit_requests': False, 'reddit_wish': False, 'reddit_vertical': False, 'hn_ask': True, 'softwarerecs': True, 'bluesky_wish': False, 'lemmy_wish': False, 'reddit_access': 'public-json'})
 - 旧字段 demand-confirmed 仅指与 Google Trends 的主题重合，不代表客户确认、独立买家数或付费意愿；以下候选仍须读取原帖和核验客户行动。
+- [scout] how unsafe are old devices · 1 天 · 站 -
 - [scout] is there a real need for agentic transactions · 1 天 · 站 -
 - [scout] how would you verify a developer s skills in the age of ai · 1 天 · 站 -
 - [scout] how do i delete an older hn comment · 1 天 · 站 -
 - [scout] why do i see so many secure connection warnings · 1 天 · 站 -
 - [scout] is there a model that can validate pptx edits · 1 天 · 站 -
-- [scout] lightweight alternatives to tailwind css for static sites · 1 天 · 站 -
 - [scout] where openai s planned git repository went · 1 天 · 站 -
 
 ## AI 助手引荐(28 天窗,真人 pv 里 referrer 是 ChatGPT/Perplexity/Claude/Copilot 等)
