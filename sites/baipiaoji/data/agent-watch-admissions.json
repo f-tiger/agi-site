@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5850,339 +5850,54 @@
    "source_http": 403,
    "repo_http": null,
    "reason": "source HTTP 403"
+  },
+  "pestpin-pestpin": {
+   "attempts": 1,
+   "first_attempt": "2026-12-14",
+   "last_attempt": "2026-12-14",
+   "attemptedAt": "2026-12-14T14:51:47.985Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "pillargtm-gtm-os": {
+   "attempts": 1,
+   "first_attempt": "2026-12-14",
+   "last_attempt": "2026-12-14",
+   "attemptedAt": "2026-12-14T14:51:47.985Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "pitchcentric-mcp-server": {
+   "attempts": 1,
+   "first_attempt": "2026-12-14",
+   "last_attempt": "2026-12-14",
+   "attemptedAt": "2026-12-14T14:51:47.985Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "pixserp-search": {
+   "attempts": 1,
+   "first_attempt": "2026-12-14",
+   "last_attempt": "2026-12-14",
+   "attemptedAt": "2026-12-14T14:51:47.985Z",
+   "source_http": 404,
+   "repo_http": 200,
+   "reason": "source HTTP 404"
+  },
+  "playcallerapp-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-14",
+   "last_attempt": "2026-12-14",
+   "attemptedAt": "2026-12-14T14:51:47.985Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "build-arca-mcp-arca-mcp-server",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "build-aurora-aurora",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "build-exascale-osint",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "build-pdfs-pdfs-build",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "build-uplink-uplink",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "builders-bridgetown-bridge-town",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "by-ai-belarus-registry",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "by-ai-tender-tenders",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bz-manda-manda",
-   "date": "2026-10-23",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bzh-mana-mana",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-905trades-business-card",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-agenceelan-revoir",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-ai-arena-agent-tools",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-airiskmanagement-shadow-ai-list",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-artsdata-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ca-bakhour-profitcollector",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-bluecraneworks-forms",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ca-canada-payroll-canada-payroll",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-commercialgaragedoorman-business-card",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-creditgps-canadian-credit",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "ca-dinilu-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-entogo-knowledge",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-findmyfarmer-farms",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-freelancertax-freelancertax",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-garagedoorman-business-card",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-govradar-govradar",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-lovethenorth-public-videos",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-maplev-tesla-collision-parts",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-mattherbert-offers",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-myoutfitters-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-netgrant-canadian-grants",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ca-nlledger-nl-ledger",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-oathready-citizenship-test",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-omniaauto-listings-canada",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-omniapps-sairen",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-parksopen-parksopen",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-sreddy-sreddy",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-structureclerk-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-swiftsign-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ca-taparcelle-foncier",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ca-tradebasis-automotive-appraisal",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "camp-alert-alertcamp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "capital-hove-read-only-local-mysql-mcp-server",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "capital-hove-read-only-local-postgres-mcp-server",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cards-dearhuman-dearhuman",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "care-fysio-discovery",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "care-vitena-directory",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "casa-find-me-sub1-send-email-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cash-u-ucash-pay",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cat-2022-catalunya-2022",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cat-idescat-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cc-accrue-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-bestaffiliateprograms-directory",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-captcha-captchacc",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cc-contexta-contexta-mcp",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "cc-easydata-data",
    "date": "2026-10-24",
@@ -23852,6 +23567,336 @@
    "date": "2026-12-13",
    "source_http": 200,
    "repo_http": 404
+  },
+  {
+   "slug": "personyze-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "persuadioai-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "petforai-pet-data-station",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "petnecto-pets",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pexafy-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pga-golf",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "phasefolio-phasefolio",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "philstuff-korova-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "phone-bud-phone-bud",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "phone-mcp-phonemcp-mcp-server",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "photoaistudio-photo-ai-studio",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pickadive-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pickedbyagents-research-network",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pickpathly-site",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pickshade-pickshade",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pikasim-pikasim",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pilot-next-pilot-next",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pilot-meridian-qbo-connector",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pilot-meridian-xero-connector",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pilotgentic-mcp-server",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "pilotmyx-pilotmyx",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinappai-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinareldem-hukuk",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinch-app-grocery",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pineprompt-pineprompt",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pingfyr-pingfyr",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pingvalid-mcp-server",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pingvera-monitoring",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinkwallet-agentic-payments-sandbox",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pinnodds-odds",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinnwire-pinnacle-odds",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinoyshki-bakery",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pinsvit-api",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pipe0-pipe0",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pipiwaitrailmaui-trail-status",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "piratefly-flight-deals",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pirchjobs-pirch",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pitbridge-pitbridge",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pithflow-pithflow",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pixelesq-pixelesq",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pixelgust-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pixelixe-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pixfaro-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pixharvest-esp32-control",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pixharvest-gov-contract-radar",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pizzadeveloper-pizzadeveloper",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "planifyapps-planify",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "playbluffo-bluffo",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "playbook-playbook",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "playbykey-theory-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "playshowandtell-show-and-tell",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plcsense-mcp",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plendio-plendio",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plixana-crm",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plodovi-shop",
+   "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."
