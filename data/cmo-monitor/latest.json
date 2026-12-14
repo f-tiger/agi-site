@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:46:49.125Z",
+  "generatedAt": "2026-12-14T23:03:56.371Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -38,19 +38,19 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 766,
+      "totalReal": 782,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 153,
+      "submitPostViews": 169,
       "statusLookupViews": 0,
-      "vendorCardViews": 153,
+      "vendorCardViews": 169,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 20,
+      "vendorWaitDismissals": 25,
       "adPageViews": 10,
       "postSubmitActionCtrPct": 0
     },
@@ -61,25 +61,26 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2155,
-      "handshakeAndListCalls": 1952,
-      "actualAuditToolCalls": 44,
-      "unsupportedMethodCalls": 159,
-      "ciProbeCallsExcluded": 3523,
+      "externalUnverifiedCalls": 2335,
+      "handshakeAndListCalls": 2112,
+      "actualAuditToolCalls": 49,
+      "unsupportedMethodCalls": 174,
+      "ciProbeCallsExcluded": 3799,
       "byTool": {
-        "initialize": 960,
-        "tools/list": 992,
-        "unsupported_method": 159,
-        "get_fix_pack_options": 19,
-        "preview_llms_txt": 7,
-        "audit_site_readiness": 18
+        "initialize": 1048,
+        "tools/list": 1064,
+        "unsupported_method": 174,
+        "get_fix_pack_options": 21,
+        "preview_llms_txt": 8,
+        "audit_site_readiness": 19,
+        "query_agentic_hardware_catalog": 1
       },
       "byClientSignal": {
-        "unknown": 2029,
-        "user_agent:python_runtime": 66,
+        "unknown": 2203,
+        "user_agent:python_runtime": 69,
+        "user_agent:node_runtime": 57,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 2,
-        "user_agent:node_runtime": 54,
         "user_agent:browser_runtime": 3
       }
     },
@@ -95,18 +96,18 @@
   },
   "railHealth": {
     "rails": {
-      "bpjDualRail990": true,
-      "bpjWeb3WatchHealthy": true,
+      "bpjDualRail990": false,
+      "bpjWeb3WatchHealthy": false,
       "siteReadyPricingMd": true,
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
-    "alerts": []
+    "actionsTaken": [],
+    "alerts": [
+      "bpj_dual_rail_doctor_degraded"
+    ]
   },
   "indexNow": {
     "pushed": false,
@@ -122,10 +123,8 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 187
+    "remainingSTier": 197
   },
-  "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat"
-  ],
-  "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
+  "actionsExecuted": [],
+  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> bpj_dual_rail_doctor_degraded"
 }
