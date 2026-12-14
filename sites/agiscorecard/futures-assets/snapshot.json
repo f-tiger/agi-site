@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-13T16:42:41Z",
+  "checkedAt": "2026-12-14T18:00:15Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-13T16:42:41Z",
-      "lastSuccessAt": "2026-12-13T16:42:41Z",
+      "checkedAt": "2026-12-14T18:00:15Z",
+      "lastSuccessAt": "2026-12-14T18:00:15Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-13T16:42:41Z",
-      "lastSuccessAt": "2026-12-13T16:42:41Z",
+      "checkedAt": "2026-12-14T18:00:15Z",
+      "lastSuccessAt": "2026-12-14T18:00:15Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-13T16:42:41Z",
-      "lastSuccessAt": "2026-12-13T16:42:41Z",
+      "checkedAt": "2026-12-14T18:00:15Z",
+      "lastSuccessAt": "2026-12-14T18:00:15Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-13T16:42:41Z",
+      "checkedAt": "2026-12-14T18:00:15Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,8 +41,8 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-13T16:42:41Z",
-      "lastSuccessAt": "2026-12-13T16:42:41Z",
+      "checkedAt": "2026-12-14T18:00:15Z",
+      "lastSuccessAt": "2026-12-14T18:00:15Z",
       "ok": true,
       "error": null
     }
@@ -2485,7 +2485,7 @@
       "url": "https://deepmind.google/blog/introducing-gemini-3-8-live-and-3-8-live-extended-thinking",
       "publishedAt": "2026-09-15T17:05:57Z",
       "discoveredAt": "2026-10-31T15:47:37Z",
-      "signal": "capability",
+      "signal": "neutral",
       "reviewStatus": "automatic"
     },
     {
@@ -2495,7 +2495,7 @@
       "url": "https://anthropic.com/claude-fable-and-mythos-5-1",
       "publishedAt": "2026-09-15T00:00:00Z",
       "discoveredAt": "2026-11-06T09:55:02Z",
-      "signal": "capability",
+      "signal": "neutral",
       "reviewStatus": "automatic"
     },
     {
