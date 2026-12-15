@@ -1,6 +1,6 @@
 {
  "note": "Legacy EcoBack research backlog, with no automatic executor. Gate: tools/check_expansion_queue.py. Actual automatic content expansion is handled by tools/auto_content.py in the existing daily deployment, using dynamic official-source discovery and data/auto-content-ledger.json; it does not consume or restock this queue.",
- "updated": "2026-11-06",
+ "updated": "2026-12-15",
  "items": [
   {
    "slug": "beheizter-waeschestaender",
@@ -602,6 +602,233 @@
    "next_action": "Observe the published cohort before further expansion.",
    "built": "2026-10-04",
    "bet": "eco-winter-decisions-1101"
+  },
+  {
+   "slug": "luftentfeuchter-schlauch-anschliessen",
+   "working_title": "Luftentfeuchter-Schlauch anschließen: Durchmesser, Gefälle & häufige Lecks",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "First-party search & troubleshooting cohort: fault/setup queries convert above generic reviews (luftentfeuchter-stinkt / luftentfeuchter-zieht-kein-wasser).",
+    "MCP tool entfeuchter_ablaufcheck already models gravity drain vs pump, but has no dedicated standalone German setup guide."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "manufacturer manuals (Meaco, Trotec, Comfee) and short forum threads; no structured slope + diameter checklist."
+   },
+   "cannibalization": "luftentfeuchter-keller mentions continuous drain briefly; this guide focuses on hose diameter (10/12 mm), airlock kinks, and external condensate pumps.",
+   "monetisation": "Exact-SKU drain hose + external condensate pump + hygrometer (Amazon.de DE tag).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Verify exact hose inner diameters (10 mm / 12 mm) from Trotec TTK and Meaco Arete manuals before drafting."
+  },
+  {
+   "slug": "danfoss-ventil-adapter-erkennen",
+   "working_title": "Danfoss-Ventil erkennen: RA, RAV oder RAVL am Heizkörper messen",
+   "cluster": "heizen",
+   "evidence": [
+    "Thermostat fit is a core winter pain point; plastic adapters slip on older German Danfoss radiator valves.",
+    "Pairs directly with verified metal adapter set (ASIN B0H9Y22N91) and thermostat_ventilabgleich MCP tool."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "tado/AVM/Homematic support PDFs and scattered shop tables; few visual millimeter-measurement walkthroughs."
+   },
+   "cannibalization": "smarte-heizkoerperthermostate-lohnen-sich covers ROI & hub choice; this page is purely valve-flange identification.",
+   "monetisation": "Danfoss RA/RAV/RAVL metal adapter set (/dp/B0H9Y22N91) + smart thermostat heads (FRITZ! 302, tado X, Homematic IP Evo).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cross-check official Danfoss flange diameters (23 mm RA, 34 mm RAV, 26 mm RAVL) from manufacturer compatibility chart."
+  },
+  {
+   "slug": "luftentfeuchter-vereist-im-keller",
+   "working_title": "Luftentfeuchter vereist im Keller: Abtauautomatik, 12-°C-Grenze & Abhilfe",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Winter troubleshooting intent: compressor dehumidifiers ice up in unheated 8–12 °C German basements.",
+    "Complements luftentfeuchter-zieht-kein-wasser with coil-frost diagnosis and adsorption comparison."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "forum complaints and brief manufacturer FAQ snippets; weak diagnostic sequencing."
+   },
+   "cannibalization": "luftentfeuchter-zieht-kein-wasser covers empty tank causes broadly; this addresses ice formation and hot-gas vs circulation defrost.",
+   "monetisation": "Bluetooth cellar hygrometer (TP357/Govee H5075) + adsorption dehumidifier (Meaco DD8L Junior / Trotec TTR 57 E).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Document manufacturer low-temperature operating bands from Meaco and Trotec manuals before publication."
+  },
+  {
+   "slug": "heizoel-oder-strom-zuheizen-rechner",
+   "working_title": "Heizöl, Gas oder Strom: Wann sich elektrisches Zuheizen im Einzelraum rechnet",
+   "cluster": "heizen",
+   "evidence": [
+    "High German winter electricity prices make room-only vs whole-house heating arithmetic decisive.",
+    "Extends heizkosten-vergleich-rechner (electric vs electric/AC) to central gas/oil setback comparison."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "utility portals with generic averages; few interactive user-tariff single-room calculators."
+   },
+   "cannibalization": "heizkosten-vergleich-rechner compares fan heater, IR panel, and AC COP; this compares whole-flat boiler setback vs zone warming.",
+   "monetisation": "Plug-in power meter (PM 231 E), 60–100 W heated blanket (Beurer HD 75), 600 W IR panel (Könighaus P600).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Use strictly user-entered gas/oil/electricity tariff inputs with transparent kWh conversion factors."
+  },
+  {
+   "slug": "waermepumpentrockner-filter-reinigen-stromverbrauch",
+   "working_title": "Wärmepumpentrockner braucht immer länger: Sieb, Kondensator & Stromverbrauch prüfen",
+   "cluster": "energie-sparen",
+   "evidence": [
+    "Matches strong spare-parts and appliance-care vertical already validated in produkte.html (Bosch WQG/WTH).",
+    "Owner-oriented maintenance troubleshooting draws durable evergreen search visits."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "Bosch/Miele help pages and forum posts; opportunity for model-specific cleaning & kWh check."
+   },
+   "cannibalization": "waeschetrockner-oder-luftentfeuchter compares drying methods; this diagnoses slow/high-kWh cycles on existing heat-pump dryers.",
+   "monetisation": "Plug-in energy meter (PM 231 E) + verified replacement plinth filter / Bosch care accessories.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cite Bosch WQG235D00 / WTH83V03 official German care manuals already verified in data/product-catalog.json."
+  },
+  {
+   "slug": "kaffeevollautomat-entkalken-wasserhaerte",
+   "working_title": "Kaffeevollautomat: Wasserfilter oder Entkalken nach deutscher Wasserhärte",
+   "cluster": "energie-sparen",
+   "evidence": [
+    "Extends verified spare-parts water-filter matrix in produkte.html (Philips AquaClean CA6903/10, Siemens/Bosch Intenza, DeLonghi DLSC002).",
+    "High repeat consumable intent with transparent cost-per-year comparison."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "coffee blogs pushing affiliate lists without water-hardness break-even math."
+   },
+   "cannibalization": "produkte.html#kaffee-wasserfilter lists part numbers; this guide explains filter vs descaling break-even by °dH.",
+   "monetisation": "Exact manufacturer filter SKU searches + citric acid descaler where manuals permit.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Verify descaling intervals and manual warnings against citric acid from Philips, Bosch/Siemens, and De'Longhi German manuals."
+  },
+  {
+   "slug": "luftreiniger-pollen-fruehjahr-cadr",
+   "working_title": "Luftreiniger gegen Pollen: CADR nach Raumvolumen & echte Filterfolgekosten",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Proactive spring demand prep (February–May pollen peak in DACH); connects directly to /ersatzfilter.html#finder.",
+    "Avoids seasonal traffic cliff when winter heating queries taper in March."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "generic test portals; rare transparent CADR-to-air-changes-per-hour + annual filter cost breakdown."
+   },
+   "cannibalization": "luftreiniger-ratgeber gives general criteria; this targets spring pollen ACH sizing and ongoing filter upkeep.",
+   "monetisation": "Verified HEPA air purifiers (Levoit Core 300S / Beurer LR 401) + exact replacement filters.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cross-check CADR m³/h and original filter part numbers already audited in tools/filter_finder_de_sources.py."
+  },
+  {
+   "slug": "fritz-smart-thermo-302-batterie-leer",
+   "working_title": "FRITZ!Smart Thermo 302 Batterie schnell leer: 5 Ursachen am Ventil prüfen",
+   "cluster": "heizen",
+   "evidence": [
+    "Model-specific troubleshooting pages consistently outperform generic reviews on EcoBack.",
+    "Directly supports verified FRITZ!Smart Thermo 302 (ASIN B0G2T5J493) winter pillar."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "AVM knowledge base notes and forum posts; no structured step-by-step mechanical + DECT signal triage."
+   },
+   "cannibalization": "smarte-heizkoerperthermostate-lohnen-sich covers buying/ROI; this is post-install battery & valve-pin troubleshooting.",
+   "monetisation": "Metal Danfoss adapter set (B0H9Y22N91) + FRITZ!Smart Thermo 302 (B0G2T5J493) replacement slot.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cite official AVM FRITZ!Smart Thermo 302 / DECT 302 battery and DECT polling documentation."
+  },
+  {
+   "slug": "steckdosenthermostat-infrarotheizung-einstellen",
+   "working_title": "Steckdosenthermostat für Infrarotheizung einstellen: Hysterese, Platz & Schaltlast",
+   "cluster": "heizen",
+   "evidence": [
+    "Complements infrarotheizung-thermostat with practical setup rules (sensor placement out of direct IR beam, 16 A resistive load limits)."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "short shop FAQs; few practical guides explaining why IR radiation fools plug-in sensors."
+   },
+   "cannibalization": "infrarotheizung-thermostat covers buying choice & restart safety; this covers hysteresis and sensor placement.",
+   "monetisation": "Socket thermostat (B0193J499Q) + power meter (PM 231 E) + 600 W IR panel (B0BWFPKH28).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cite manufacturer restart/safety notes from Könighaus and Brennenstuhl/thermostat documentation."
+  },
+  {
+   "slug": "kondenswasser-rollladenkasten-daemmen",
+   "working_title": "Zugluft & Kondenswasser am Rollladenkasten: Wärmebrücke als Mieter prüfen",
+   "cluster": "energie-sparen",
+   "evidence": [
+    "Major hidden winter heat-loss and mold cold-bridge in German rental apartments.",
+    "Pairs naturally with fenster-zugluft-mietwohnung and schimmel-am-fenster."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "DIY hardware store pages aimed at homeowners; few tenant-safe reversible checks (surface temp + belt-slot brush seal)."
+   },
+   "cannibalization": "fenster-zugluft-mietwohnung covers frame rubber seals; this targets roller-shutter box lids and belt openings.",
+   "monetisation": "IR surface thermometer + hygrometer (TP50) + tenant-reversible brush/seal strips.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Verify Verbraucherzentrale / co2online guidance on tenant permissions before opening shutter boxes."
+  },
+  {
+   "slug": "trockene-heizungsluft-unter-30-prozent",
+   "working_title": "Trockene Heizungsluft unter 30 %: Erst richtig messen, dann Befeuchter-Typ wählen",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Cold winter frost drops outdoor absolute humidity sharply, driving German searches for dry indoor air alongside damp-basement queries.",
+    "Feeds existing luftbefeuchter-ratgeber and luftbefeuchter-weisser-staub cluster."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "health portals and humidifier shops; few physics-first guides explaining why cold outdoor air dries heated rooms."
+   },
+   "cannibalization": "luftbefeuchter-ratgeber compares models; this explains winter absolute-humidity physics and hygiene limits.",
+   "monetisation": "Hygrometer (TFA / TP50) + verified evaporative humidifiers & replacement wicks in produkte.html.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cite Umweltbundesamt / Verbraucherzentrale indoor relative-humidity guidance (40–60 % target band)."
+  },
+  {
+   "slug": "standby-stromfresser-messen-checkliste",
+   "working_title": "Standby-Stromfresser im Haushalt messen: 7-Tage-Protokoll mit Steckdosenmessgerät",
+   "cluster": "energie-sparen",
+   "evidence": [
+    "Year-round high-intent energy-saving entry point with direct plug-in power-meter utility.",
+    "Pairs with MCP tool strommessung_hochrechnen and /guide/stromkosten-rechner.html."
+   ],
+   "serp": {
+    "date": "2026-12-15",
+    "verdict": "writable",
+    "seen": "generic watt tables; few structured 24h-vs-7d measurement protocols accounting for refrigerator compressor cycling."
+   },
+   "cannibalization": "strom-sparen-haushalt is a broad overview; this is an actionable measurement protocol for cyclic vs constant loads.",
+   "monetisation": "Brennenstuhl PM 231 E (/dp/B007459MH6) + switchable power strips.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Align calculation examples with strommessung_hochrechnen MCP tool (watt-hour extrapolation to annual EUR)."
   }
  ]
 }

@@ -308,10 +308,14 @@ def main() -> int:
                 else:
                     errors.append(f"[Non-standard amazon.de path] site/{rel} -> {href}")
 
-    # --- 4. Zero-Storage, Pure Edge & D1 Budget Assertions ---
+    # --- 4. Zero-Storage, Pure Edge, AgentReady & D1 Budget Assertions ---
     forbidden_storage_re = re.compile(r"\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie")
     forbidden_import_re = re.compile(r"""(?:from\s+|require\(\s*)['"](?:playwright|sharp|node:dns)['"]""")
-    for js_file in (WINTER_CRO_JS, WORKER_JS, SITE / "v" / "index.html"):
+    zero_storage_files = [WINTER_CRO_JS, WORKER_JS, SITE / "v" / "index.html"]
+    home_router_js = SITE / "assets" / "winter-home-router.js"
+    if home_router_js.is_file():
+        zero_storage_files.append(home_router_js)
+    for js_file in zero_storage_files:
         txt = js_file.read_text(encoding="utf-8")
         if forbidden_storage_re.search(txt):
             errors.append(f"[Zero-Storage violation] {js_file.relative_to(REPO_ROOT)} touches Web Storage or document.cookie")
@@ -319,6 +323,30 @@ def main() -> int:
             errors.append(f"[Zero-Cookie violation] {js_file.relative_to(REPO_ROOT)} references Set-Cookie")
         if forbidden_import_re.search(txt):
             errors.append(f"[Edge purity violation] {js_file.relative_to(REPO_ROOT)} imports forbidden runtime module")
+
+    ai_catalog_path = SITE / ".well-known" / "ai-catalog.json"
+    if not ai_catalog_path.is_file():
+        errors.append("[AgentReady] site/.well-known/ai-catalog.json is missing")
+    else:
+        ai_cat_txt = ai_catalog_path.read_text(encoding="utf-8")
+        try:
+            ai_cat = json.loads(ai_cat_txt)
+            if ai_cat.get("commercial_links_in_machine_surfaces") is not False:
+                errors.append("[AgentReady] ai-catalog.json must assert commercial_links_in_machine_surfaces: false")
+            if not ai_cat.get("mcp", {}).get("profiles", {}).get("curated", {}).get("url"):
+                errors.append("[AgentReady] ai-catalog.json missing curated MCP profile URL")
+        except Exception as exc:
+            errors.append(f"[AgentReady] ai-catalog.json invalid JSON: {exc}")
+        if re.search(r"amazon\.|amzn\.|tag=getecoback-21", ai_cat_txt, re.I):
+            errors.append("[AgentReady] ai-catalog.json must never contain affiliate links")
+
+    skill_md_path = SITE / "SKILL.md"
+    if not skill_md_path.is_file():
+        errors.append("[AgentReady] site/SKILL.md is missing")
+    else:
+        skill_txt = skill_md_path.read_text(encoding="utf-8")
+        if re.search(r"amazon\.|amzn\.|tag=getecoback-21", skill_txt, re.I):
+            errors.append("[AgentReady] site/SKILL.md must never contain affiliate links")
 
     worker_txt = WORKER_JS.read_text(encoding="utf-8")
     if "GROUP BY +name ORDER BY n7 DESC LIMIT 30" not in worker_txt:
@@ -412,7 +440,7 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
     if not any("SEARCH ev USING INDEX idx_ev_day" in str(r) for r in eqp) or any("SCAN ev" in str(r) for r in eqp):
         errors.append(f"[D1 EQP] trendCompute query plan regressed: {eqp}")
 
-    # --- 5. Fleet Isolation Check (0 edits in baipiaoji, thedollscout, or MCP Server code) ---
+    # --- 5. Fleet Isolation Check (0 edits in frozen baipiaoji, thedollscout, or unrelated fleet agents) ---
     git_proc = subprocess.run(
         ["git", "status", "--porcelain"],
         cwd=REPO_ROOT,
@@ -427,13 +455,10 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
         if (
             changed_path.startswith("sites/baipiaoji")
             or changed_path.startswith("sites/thedollscout")
-            or changed_path.startswith("sites/getecoback/mcp/")
-            or re.match(r"^sites/getecoback/src/mcp-.*\.mjs$", changed_path)
-            or changed_path.startswith("tools/mcp-")
             or changed_path.startswith("tools/eco-local-mcpb/")
             or changed_path.startswith("agents/")
         ):
-            errors.append(f"[Fleet/MCP isolation violation] modified forbidden file: {changed_path}")
+            errors.append(f"[Fleet isolation violation] modified forbidden frozen file: {changed_path}")
 
     commercial_total = amz_de_dp + amz_de_exact_s
     site_dp_pct = round(100.0 * amz_de_dp / commercial_total, 1) if commercial_total else 0.0

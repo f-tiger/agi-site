@@ -764,6 +764,16 @@ def render(data, today=None):
 <h2 id="pc-part-guides-heading">Ersatzteile nach Modell prüfen</h2>
 <p>Halte die vollständige Modellnummer vom Typenschild oder die Teilenummer bereit.</p>
 <ul class="pc-part-links">{part_links}</ul></section>
+<nav id="schnellfilter-aufgaben" class="pc-quicktasks" aria-label="Schnellwahl nach Aufgabe">
+<strong>Direkt zur Aufgabe:</strong>
+<a href="/guide/luftentfeuchter-ratgeber.html#eb-models">Keller &amp; Feuchte (10 °C / 20 °C)</a>
+<a href="/guide/smarte-heizkoerperthermostate-lohnen-sich.html#thermostat-start">Thermostat &amp; Ventiladapter</a>
+<a href="/ersatzfilter.html#finder">Luftreiniger-Ersatzfilter</a>
+<a href="#miele-staubsaugerbeutel">Miele-Beutel (GN/FJM)</a>
+<a href="#kaffee-wasserfilter">Kaffee-Wasserfilter</a>
+<a href="#kaercher-sc3-entkalkungskartusche">Kärcher SC 3 Kartusche</a>
+<a href="#kaercher-wd3-wd4-filterbeutel">Kärcher WD 3/4 Beutel</a>
+</nav>
 <nav class="pc-categories" aria-label="Produktgruppen und Kaufhilfen">{nav}<a class="pc-guide-jump" href="#kaufhilfen">Zu den {len(guide_items)} Kaufhilfen ↓</a></nav>
 <form class="pc-filters" id="product-filters" role="search" hidden><label for="product-query">Modelle und Kaufhilfen durchsuchen<input id="product-query" type="search" maxlength="100" autocomplete="off" placeholder="Zum Beispiel: Luftbefeuchter, Bosch, Parkett"></label>
 <label for="product-category">Produktgruppe<select id="product-category"><option value="">Alle Produktgruppen</option>{options}</select></label><button type="reset">Filter zurücksetzen</button>

@@ -30,7 +30,16 @@ SEASONS = [(3, "Frühjahr"), (6, "Sommer"), (9, "Herbst"), (11, "Winter")]
 
 def fetch_json(url, timeout=15):
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as r:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "FleetAnalyticsProbe/1.0",
+                "Accept": "application/json",
+                "X-Agi-Probe": "1",
+                "DNT": "1",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception:
         return None

@@ -166,6 +166,11 @@ jobs:
           python3 tools/differentiate_heizung.py --selftest
           python3 tools/differentiate_heizung.py
 
+      - name: Differentiate the luftentfeuchter room-size family (idempotent injector)
+        run: |
+          python3 tools/differentiate_dehum_qm.py --selftest
+          python3 tools/differentiate_dehum_qm.py
+
       - name: Build country solution calculators and localized mirrors
         run: python3 tools/build_country_calculators.py
       - name: Build native CBAM and EUDR evidence checks
@@ -365,6 +370,7 @@ jobs:
           node --test tools/test_buyer_decision.mjs
           node --test tools/test_mcp_moisture.mjs tools/test_mcp_drain.mjs tools/test_mcp_drain_rpc.mjs tools/test_mcp_expanded.mjs tools/test_mcp_legacy.mjs tools/test_mcp_catalog_search.mjs
           node --test tools/test_mcp_compact.mjs
+          node --test tools/test_mcp_curated.mjs
           node --test tools/test_moisture_check.mjs
           node --test tools/test_demand_tools.mjs
           node --test tools/test_country_scenarios.mjs
@@ -1426,7 +1432,7 @@ jobs:
       # deploy. docs/ is outside this workflow's trigger paths, so the commit
       # cannot recurse.
       - name: Write the daily trend radar (scheduled + manual runs)
-        if: github.event_name != 'push' && env.OUTCOME_READ_ONLY_RELEASE != 'true'
+        if: github.event_name != 'push'
         run: |
           python3 tools/trend_radar.py
           if ! git diff --quiet docs/trend-radar.md 2>/dev/null; then

@@ -28,8 +28,8 @@
       "name": "io.github.f-tiger/hvac-btu-heat-klimaanlage",
       "endpoint": "https://getecoback.com/mcp/v1",
       "manifestPath": "sites/getecoback/mcp/server.json",
-      "version": "1.24.31",
-      "toolsSha256": "08eff21e9ca163cfd5130844eb9307042d08e5c4a471bf0f5e2dfc49492fe353",
+      "version": "1.25.0",
+      "toolsSha256": "88b2032239b3c0cc5333f4453c0cf34f6faeb12c06b7f872b1e3900ae1787df8",
       "contractSources": [
         "sites/getecoback/src/mcp-adoption.mjs",
         "sites/getecoback/src/mcp-airfryer-behaelter.mjs",
@@ -47,6 +47,7 @@
         "sites/getecoback/src/mcp-client-signal.mjs",
         "sites/getecoback/src/mcp-climate-next.mjs",
         "sites/getecoback/src/mcp-cooling-suite.mjs",
+        "sites/getecoback/src/mcp-curated.mjs",
         "sites/getecoback/src/mcp-dampfbuegel-belege.mjs",
         "sites/getecoback/src/mcp-drain.mjs",
         "sites/getecoback/src/mcp-dunstabzug-belege.mjs",

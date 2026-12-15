@@ -388,13 +388,74 @@ DEALER_BANNER_HTML = (
 
 WINTER_BRIDGE_HTML = (
     '<!--EB_WINTER_BRIDGE--><aside class="eb-winter-bridge" aria-label="Aktuelle Winter-Entscheidungshilfen">'
-    '<strong>❄️ Aktuell im Winter: Feuchte senken &amp; Stromfresser vermeiden</strong>'
+    '<strong>❄️ Winter-Check: Mit Klimagerät heizen, Feuchte senken &amp; Stromkosten prüfen</strong>'
     '<div class="eb-winter-bridge-links">'
+    '<a href="/guide/klimaanlage-mit-heizfunktion.html#heizkosten-klimaanlage-gas">Klima-Heizfunktion vs. Gas &amp; Strom (COP) →</a>'
     '<a href="/guide/luftentfeuchter-ratgeber.html">Kondenswasser &amp; 10-°C-Keller Entfeuchter →</a>'
     '<a href="/waeschetrockner-oder-luftentfeuchter.html">Wäsche-Stromkosten-Rechner →</a>'
     '<a href="/guide/homeoffice-warm-bleiben.html">60-W-Zonenwärme im Homeoffice →</a>'
     '</div></aside><!--/EB_WINTER_BRIDGE-->'
 )
+
+CATEGORY_MATRICES: dict[str, tuple[str, list[tuple[str, str, str, str]]]] = {
+    "kategorie/heizen.html": (
+        "Schnellvergleich Heizen: Welche Frage willst du zuerst klären?",
+        [
+            ("Schreibtisch & Homeoffice", "60–600 W gezielt statt 2.000-W-Raumheizung", "/guide/homeoffice-warm-bleiben.html", "Homeoffice-Plan öffnen →"),
+            ("Heizkörper-Thermostat", "Gewinde (M30 / Danfoss) & Zentrale prüfen", "/guide/smarte-heizkoerperthermostate-lohnen-sich.html#thermostat-start", "Ventil-Check starten →"),
+            ("Heizkosten vergleichen", "Heizlüfter, Infrarot, Klima-COP & Gas rechnen", "/guide/heizkosten-vergleich-rechner.html", "Vergleichsrechner öffnen →"),
+            ("Klima zum Zuheizen", "Wann sich Split-COP gegen Gas rechnet", "/guide/klimaanlage-mit-heizfunktion.html#heizkosten-klimaanlage-gas", "COP-Rechner prüfen →"),
+        ],
+    ),
+    "kategorie/luftqualitaet.html": (
+        "Schnellvergleich nach Feuchte-Situation (ohne Konto)",
+        [
+            ("Keller unter 12 °C", "Kompressor vs. Adsorption bei 10 °C prüfen", "/guide/luftentfeuchter-keller.html", "Keller-Check öffnen →"),
+            ("Wäsche im Winter", "Trockner gegen Entfeuchter je Ladung rechnen", "/waeschetrockner-oder-luftentfeuchter.html", "Wäsche-Rechner öffnen →"),
+            ("Fenster beschlagen", "Innen- & Außentaupunkt gegen kalte Wand prüfen", "/guide/fenster-beschlagen-innen.html", "Kondenswasser-Check →"),
+            ("Ersatzfilter & Beutel", "Typenschild mit Original-Teilenummer abgleichen", "/ersatzfilter.html#finder", "Ersatzfilter-Finder →"),
+        ],
+    ),
+    "kategorie/energie-sparen.html": (
+        "Direkt zu den Strom- & Energie-Rechnern",
+        [
+            ("Gerätestrom berechnen", "Watt, Laufzeit & deinen kWh-Tarif einsetzen", "/guide/stromkosten-rechner.html", "Stromkosten-Rechner →"),
+            ("Börsenstrom live prüfen", "Stündliche EPEX-Preise & Haushaltstarif vergleichen", "/guide/strompreis-radar.html", "Börsenstrom öffnen →"),
+            ("Zugluft an Fenstern", "Spaltmaß messen, bevor Dichtband gekauft wird", "/guide/fenster-zugluft-mietwohnung.html", "Zugluft-Check →"),
+            ("Duschen & Warmwasser", "Durchfluss & Sparbrause im eigenen Haushalt rechnen", "/guide/duschen-kosten-rechner.html", "Duschkosten-Rechner →"),
+        ],
+    ),
+    "kategorie/klimaanlagen.html": (
+        "Ganzjahres-Check: Sommer-BTU & Winter-Heizfunktion",
+        [
+            ("BTU nach Raumgröße", "Kühlleistung ehrlich für deinen Raum berechnen", "/rechner.html", "BTU-Rechner öffnen →"),
+            ("Im Winter mit Klima heizen", "Split-COP gegen Gas- & Direktstrom vergleichen", "/guide/klimaanlage-mit-heizfunktion.html#heizkosten-klimaanlage-gas", "Heizfunktion rechnen →"),
+            ("Dachgeschoss kühlen", "Hitzeschutz von außen vor Gerätekauf prüfen", "/guide/dachgeschoss-kuehlen.html", "Dachgeschoss-Check →"),
+            ("Winter-Alternative Feuchte", "Schwüle & Kondenswasser im Winter gezielt senken", "/guide/luftentfeuchter-ratgeber.html", "Entfeuchter-Ratgeber →"),
+        ],
+    ),
+}
+
+
+def render_category_matrix(rel_path: str) -> str:
+    spec = CATEGORY_MATRICES.get(rel_path)
+    if not spec:
+        return ""
+    heading, rows = spec
+    cards = "".join(
+        f'<div class="eb-cat-card">'
+        f'<strong>{escape(title)}</strong>'
+        f'<span>{escape(desc)}</span>'
+        f'<a href="{escape(href, quote=True)}">{escape(cta)}</a>'
+        f'</div>'
+        for title, desc, href, cta in rows
+    )
+    return (
+        '<!--EB_CAT_MATRIX--><section class="eb-cat-matrix" aria-label="Entscheidungsmatrix">'
+        f'<div class="eb-cat-matrix-h" role="heading" aria-level="2">{escape(heading)}</div>'
+        f'<div class="eb-cat-grid">{cards}</div>'
+        '</section><!--/EB_CAT_MATRIX-->'
+    )
 
 
 def slug_from_url(url: str) -> str:
@@ -750,6 +811,7 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     html = re.sub(r"<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->", _strip_preserving_hh, html, flags=re.S)
     html = re.sub(r"<!--EB_INLINE_ACC:[a-z0-9-]+-->.*?<!--/EB_INLINE_ACC:[a-z0-9-]+-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_WINTER_BRIDGE-->.*?<!--/EB_WINTER_BRIDGE-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_CAT_MATRIX-->.*?<!--/EB_CAT_MATRIX-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_PLAN_C_BANNER-->.*?<!--/EB_PLAN_C_BANNER-->", "", html, flags=re.S)
 
     # Ensure winter-cro.css in <head> and winter-cro.js before </body>
@@ -757,6 +819,16 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/winter-cro.css"></head>', 1)
     if "/assets/winter-cro.js" not in html and "</body>" in html:
         html = html.replace("</body>", '<script defer src="/assets/winter-cro.js"></script></body>', 1)
+
+    # 0. Scenario decision matrix on the 4 German category hubs (pure internal links, zero Amazon links)
+    cat_matrix = render_category_matrix(rel_path)
+    if cat_matrix:
+        if rel_path == "kategorie/luftqualitaet.html" and '<details id="weitere-luftqualitaet-ratgeber">' in html:
+            html = html.replace('<details id="weitere-luftqualitaet-ratgeber">', cat_matrix + '<details id="weitere-luftqualitaet-ratgeber">', 1)
+        elif '<div class="eb-cards">' in html:
+            html = html.replace('<div class="eb-cards">', cat_matrix + '<div class="eb-cards">', 1)
+        elif "<article>" in html:
+            html = html.replace("<article>", "<article>" + cat_matrix, 1)
 
     # 1. Hero 30-second Kurz-Auswahl (data-slot="hero") — skip if page already owns #schnell-entscheidung WINTER_PICKS
     hero_group = classify_winter_hero(rel_path, slug)
@@ -974,6 +1046,17 @@ def main() -> None:
         html = orig
         html = clean_uwg_and_friction_copy(html, rel)
         html = apply_spatial_cro(html, rel)
+        if (
+            rel not in ("404.html", "analytics-assets/frame.html")
+            and not rel.startswith("widgets/")
+            and 'rel="ai-catalog"' not in html
+            and "</head>" in html
+        ):
+            html = html.replace(
+                "</head>",
+                '<link rel="ai-catalog" href="/.well-known/ai-catalog.json"></head>',
+                1,
+            )
         html = standardize_anchor_tags(html)
         html = repair_dom_and_footer(html, rel)
         if html != orig:

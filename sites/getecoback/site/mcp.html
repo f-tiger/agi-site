@@ -83,7 +83,7 @@
 
 <div class="wrap">
 <article>
-  <p><a href="#einrichten">Online verbinden</a> · <a href="#offline-installation">EcoBack lokal installieren</a></p>
+  <p><a href="#kuratiert">Kuratiertes 14-Tool-Profil</a> · <a href="#einrichten">Online verbinden</a> · <a href="#offline-installation">EcoBack lokal installieren</a></p>
   <h2 id="tools">Werkzeuge nach Aufgabe finden</h2>
   <section id="mcp-catalog" data-catalogue="/assets/mcp-catalogue.json?v=caba4c584ca2" aria-label="Interaktiver Werkzeugkatalog" hidden>
     <div class="catalog-filters" hidden>
@@ -98,6 +98,16 @@
     <div id="mcp-results"></div>
     <button class="catalog-more" type="button" hidden>Weitere Werkzeuge anzeigen</button>
   </section>
+  <div class="answer" id="kuratiert" style="overflow-wrap:anywhere;">
+    <strong>Empfohlen für Claude, Cursor, VS Code &amp; Codex (v1.25.0):</strong> <code style="overflow-wrap:anywhere;word-break:break-word;">https://getecoback.com/mcp/v1?profile=curated</code> (Streamable HTTP, ohne API-Key).<br>
+    Enthält <strong>14 kuratierte DACH-Werkzeuge</strong> mit vollständigen MCP-Annotations (Feuchte, 10-°C-Keller, Taupunkt, Wäschekosten, Thermostat-Ventil, Heizleistung, Strommessung, Tarife, BTU, Luftreiniger-Filter plus Vollkatalog-Suche für alle 2.030+ Werkzeuge), <strong>4 Offline-Ressourcen</strong> (<code>resources/list</code>) und <strong>6 zweisprachige Prompts</strong> (<code>prompts/list</code>). Keine Affiliate-Links in MCP-Antworten.
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=getecoback-curated&amp;config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZ2V0ZWNvYmFjay5jb20vbWNwL3YxP3Byb2ZpbGU9Y3VyYXRlZCJ9" data-eb-mcp="cursor-curated" style="display:inline-block;background:#065f46;color:#fff;font-weight:800;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:14px;max-width:100%;">Kuratiertes Profil in Cursor installieren</a>
+      <a href="vscode:mcp/install?%7B%22name%22%3A%22getecoback-curated%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fgetecoback.com%2Fmcp%2Fv1%3Fprofile%3Dcurated%22%7D" data-eb-mcp="vscode-curated" style="display:inline-block;background:#065f46;color:#fff;font-weight:800;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:14px;max-width:100%;">Kuratiertes Profil in VS Code installieren</a>
+    </p>
+    <pre style="margin:8px 0 6px;"><code>claude mcp add --transport http ecoback 'https://getecoback.com/mcp/v1?profile=curated'</code></pre>
+    <p style="margin:6px 0 0;font-size:13.5px;">Discovery: <a href="/.well-known/ai-catalog.json">ai-catalog.json</a> · <a href="/.well-known/mcp.json">mcp.json</a> · <a href="/SKILL.md">SKILL.md</a></p>
+  </div>
   <div class="answer"><strong>Endpoint:</strong> <code>https://getecoback.com/mcp/v1</code> (Model Context Protocol, Streamable HTTP, keine Authentifizierung). Die Antworten dokumentieren Einheiten, Annahmen und passende Quellen. Viele Rechner verwenden dieselben Formeln wie die <a href="/tools.html">Website</a>. Die Website finanziert sich über gekennzeichnete Affiliate-Links.</div>
   <ul>
     <li><strong>Vom Messwert zum Geräteeinsatz.</strong> Prüfe zuerst den Standort des Hygrometers. Nutze die Messwerte für die <a href="#feuchte-beispiele">Entscheidung bei Feuchte</a> und prüfe bei Bedarf den <a href="#ablauf-beispiel">Ablauf des genauen Modells</a>.</li>

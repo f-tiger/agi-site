@@ -80,3 +80,37 @@ body{margin:0;background:#f8fafb;font-family:system-ui,-apple-system,BlinkMacSys
 @media (max-width: 680px) {
   #beutelstaubsauger-angebote { scroll-margin-top: 260px; }
 }
+.pc-quicktasks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: #f4fbf8;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+}
+.pc-quicktasks strong {
+  font-size: 13.5px;
+  color: #064e3b;
+  margin-right: 4px;
+}
+.pc-quicktasks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #065f46;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #065f46;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pc-quicktasks a:hover,
+.pc-quicktasks a:focus-visible {
+  background: #065f46;
+  color: #ffffff;
+}

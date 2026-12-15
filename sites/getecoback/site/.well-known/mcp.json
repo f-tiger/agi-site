@@ -1,9 +1,20 @@
 {
   "mcpServers": {
+    "getecoback-curated": {
+      "url": "https://getecoback.com/mcp/v1?profile=curated",
+      "transport": "streamable-http",
+      "recommended": true,
+      "description": "Recommended for IDE and assistant clients (Cursor, Claude, VS Code, Codex): 14 flagship DACH household tools with full MCP annotations (humidity, cold-cellar dehumidifiers, condensation dew point, laundry cost, smart radiator valve fit, electric heating wattage, electricity metering, tariffs, cooling BTU, air-purifier filters, plus full-catalogue search/run), 4 offline evidence resources, and 6 bilingual workflow prompts. Keyless, zero affiliate links. Docs: https://getecoback.com/mcp.html#kuratiert"
+    },
     "getecoback-raumklima": {
       "url": "https://getecoback.com/mcp/v1",
       "transport": "streamable-http",
       "description": "Werkzeuge für Raumklima, Haushaltsstrom, Wasser, Wäsche, Gerätepflege, Raumplanung, Wetter, Küche, Verbrauchsverlauf, Fensterbetrieb, Pflegeabläufe, Haushaltskoordination, Raumakustik, Mehrgerätebetrieb, Gebrauchtgeräte, Wohnmobil, Arbeitsplatz-Messpraxis, lokale Wärme, Luftkühler, Wäschetrocknung, Gartenalltag, Gefrierpraxis, Geschirrspüler-Einbau, Wäschesäule, Lüftungskauf, Ersatzteilnachweis, Dunstabzug, Backofenzubehör, Brausenzubehör, Rollenzubehör, Altgeräte-Rücknahme, Induktionsgeschirr, Betriebszustände, Spülstatus, Airfryer-Behälter, Kompaktspülen, Filterkannen, Textilzeichen, Türbodenspalt, Roboterpflege, Kühlgerätekauf, LED-Kaufprüfung, Kaffeemaschinenpflege, Waschmitteldosierung, Spülmittel und Wasserhärte, Bodenstaubsaugerpflege, Dampfbügelgeräte, Stabmixer und Zubehör, Mikrowellenbelege, Küchenwaagen, Wasserkocherbelege und Toasterbelege. German-market household decision and calculation tools. Kompakter Katalog: https://getecoback.com/api/mcp-tools?view=compact. Suchseiten: q, limit und nextOffset als offset. Einzelbeispiele: view=examples und tool=EXAKTER_NAME. Einrichtung: https://getecoback.com/mcp.html. Der offizielle Registry-Eintrag für den Online-Dienst ist https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fhvac-btu-heat-klimaanlage/versions/latest"
+    },
+    "getecoback-compact": {
+      "url": "https://getecoback.com/mcp/v1?profile=compact",
+      "transport": "streamable-http",
+      "description": "Ultra-low-token 2-tool profile (ecoback_werkzeug_finden + ecoback_werkzeug_ausfuehren) plus German cold-cellar dehumidifier resource for strict tool-slot budgets. Docs: https://getecoback.com/mcp.html#kompaktprofil"
     }
   }
 }

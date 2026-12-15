@@ -286,9 +286,80 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCalculatorMonetization);
-  } else {
+  // 3. Zero-storage #fragment share-receipt helper for #winter-stromkosten calculators
+  function initWinterCostShare() {
+    var calc = document.getElementById("winter-stromkosten");
+    if (!calc) return;
+    var watts = calc.querySelector("#winter-watt");
+    var rate = calc.querySelector("#winter-rate");
+    if (!watts || !rate) return;
+
+    // Restore hash parameters (#winter-watt=...&winter-rate=...) without any storage
+    try {
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (hash && /(?:^|&)winter-(?:watt|rate)=/.test(hash)) {
+        var params = new URLSearchParams(hash);
+        var w = params.get("winter-watt");
+        var r = params.get("winter-rate");
+        if (w !== null && /^\d+(?:[.,]\d+)?$/.test(w)) watts.value = w.replace(",", ".");
+        if (r !== null && /^\d+(?:[.,]\d+)?$/.test(r)) rate.value = r.replace(",", ".");
+        calc.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    } catch (_e) {}
+
+    if (calc.querySelector(".eb-share-calc-row")) return;
+    var row = document.createElement("div");
+    row.className = "eb-share-calc-row";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "eb-share-calc-btn";
+    btn.textContent = "Rechenergebnis als Link kopieren";
+    var status = document.createElement("span");
+    status.className = "eb-share-calc-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+
+    btn.addEventListener("click", function () {
+      var wVal = String(watts.value || "").trim();
+      var rVal = String(rate.value || "").trim();
+      if (!wVal || !rVal) {
+        status.textContent = "Bitte zuerst Watt und Strompreis eingeben.";
+        return;
+      }
+      var shareUrl =
+        location.origin +
+        location.pathname +
+        "#winter-watt=" +
+        encodeURIComponent(wVal) +
+        "&winter-rate=" +
+        encodeURIComponent(rVal);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard
+          .writeText(shareUrl)
+          .then(function () {
+            status.textContent = "Link kopiert — ohne Konto oder Cookies teilbar.";
+          })
+          .catch(function () {
+            status.textContent = shareUrl;
+          });
+      } else {
+        status.textContent = shareUrl;
+      }
+    });
+
+    row.appendChild(btn);
+    row.appendChild(status);
+    calc.appendChild(row);
+  }
+
+  function boot() {
     initCalculatorMonetization();
+    initWinterCostShare();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 })();

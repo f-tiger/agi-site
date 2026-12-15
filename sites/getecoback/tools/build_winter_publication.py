@@ -17,7 +17,8 @@ VIDEOS = {
     'smarte-heizkoerperthermostate-lohnen-sich': ('92AZZn06oSQ', 'Passt der neue Thermostatkopf? Erst das Ventil prüfen!'),
 }
 FOREIGN = set(json.loads((ROOT/'winter-publication.json').read_text())['foreign'])
-ARCHIVED = re.compile(r'cbam|eudr|/agents/(?:trade|compliance)|poolrein|poolrobot|maehrob|mährob|rasenrobot|3d[-_ ]?(?:druck|print)|familienwerkstatt|fuer-betriebe',re.I)
+NON_DE_LOCALES = {'au', 'nl', 'en', 'it', 'fr', 'es', 'zh', 'uk'}
+ARCHIVED = re.compile(r'cbam|eudr|/agents/(?:trade|compliance)|poolrein|poolrobot|maehrob|mährob|rasenrobot|3d[-_ ]?(?:druck|print)|familienwerkstatt|home-workshop|filter-finder|fuer-betriebe',re.I)
 CTA = 'Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *'
 AMOUNT = r'\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?\s*(?:€|&euro;)'
 PRICE_LABEL = re.compile(r'(<(?:span|div)\b[^>]*>)(?:€+\s*·\s*)?(?:(?:ab|ca\.)\s*){0,2}'+AMOUNT+r'(?:\s*\(normaler Preis\))?(</(?:span|div)>)',re.I)
@@ -116,20 +117,62 @@ def home(s):
     head=s[:s.index('</head>')]
     head=re.sub(r'<script type="application/ld\+json">.*?</script>', '', head,flags=re.S)
     head=re.sub(r'<meta name="keywords"[^>]*>', '',head)
-    graph={'@context':'https://schema.org','@type':'Organization','@id':'https://getecoback.com/#organization','name':'EcoBack','url':'https://getecoback.com/','sameAs':[CHANNEL]}
+    graph={
+        '@context':'https://schema.org',
+        '@graph':[
+            {
+                '@type':'Organization',
+                '@id':'https://getecoback.com/#organization',
+                'name':'EcoBack',
+                'url':'https://getecoback.com/',
+                'sameAs':[CHANNEL, 'https://github.com/f-tiger/getecoback-mcp'],
+            },
+            {
+                '@type':'WebSite',
+                '@id':'https://getecoback.com/#website',
+                'url':'https://getecoback.com/',
+                'name':'EcoBack — Raumklima, Energie & Haushalt',
+                'inLanguage':'de-DE',
+                'publisher':{'@id':'https://getecoback.com/#organization'},
+            },
+        ],
+    }
     def retained(name):
         m=re.search(fr'<!--{name}-->.*?<!--/{name}-->',s,re.S)
         return m[0] if m else ''
     runtime=''.join(m[0] for m in re.finditer(r'<(?:script\b[^>]*>.*?</script>|link\b[^>]*>)',s[s.index('</head>'):],re.S) if '/analytics-assets/' in m[0][:240] or '/eco-engagement.mjs' in m[0][:240])
     hygro_html, picks_html = home_verified_picks()
-    body=(ROOT/'templates/winter-home.html').read_text().replace('{{videos}}',shorts(VIDEOS)).replace('{{hygrometer}}',hygro_html).replace('{{verified_picks}}',picks_html)
-    return head+'<script type="application/ld+json">'+json.dumps(graph)+'</script></head><body>'+retained('EB_NAV')+body+retained('EB_FOOTER')+retained('EB_TRACK')+runtime+'</body></html>'
+    catalog_entry = retained('EB_PRODUCT_CATALOG_ENTRY')
+    newest_guides = clean_links(retained('EB_NEWEST'))
+    body=(
+        (ROOT/'templates/winter-home.html').read_text()
+        .replace('{{videos}}',shorts(VIDEOS))
+        .replace('{{hygrometer}}',hygro_html)
+        .replace('{{verified_picks}}',picks_html)
+        .replace('{{catalog_entry}}',catalog_entry)
+        .replace('{{newest_guides}}',newest_guides)
+    )
+    extra_head = ''
+    if '/assets/winter-home-router.js' not in head:
+        extra_head += '<script defer src="/assets/winter-home-router.js"></script>'
+    return (
+        head
+        + extra_head
+        + '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False) + '</script></head><body>'
+        + retained('EB_LANGUAGE_NAV')
+        + retained('EB_NAV')
+        + body
+        + retained('EB_FOOTER')
+        + retained('EB_TRACK')
+        + runtime
+        + '</body></html>'
+    )
 
 
 def render(path,s):
     if path.startswith(('/widgets/','/analytics-assets/')):
         return s
-    de=path.strip('/').split('/')[0] not in FOREIGN
+    de=path.strip('/').split('/')[0] not in NON_DE_LOCALES
     slug=Path(path).stem
     if path=='/index.html' and 'id="winter-start"' not in s:
         s=home(s)
@@ -137,8 +180,7 @@ def render(path,s):
         s=re.sub(r'<meta\s+name=["\']robots["\'][^>]*>','',s,flags=re.I)
         s=s.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>',1)
     s=re.sub(r'<link\b(?=[^>]*hreflang)[^>]*>',lambda m:'' if any('/'+l+'/' in m[0] for l in FOREIGN) or archived(path) else m[0],s)
-    for name in ('EB_RADAR','EB_LANGUAGE_NAV'):
-        s=block(s,name)
+    s=block(s,'EB_RADAR')
     if de:
         for name in ('EB_USMARKET','EB_USTOP','EB_USSWITCH','EB_UK_PATH','EB_AU_COOLING','EB_COUNTRIES'):
             s=block(s,name)

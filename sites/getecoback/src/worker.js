@@ -8,6 +8,7 @@ import {citationUrl} from './agent-sources.mjs';
 import {guideTarget, publishedGuides, readGuide} from './mcp-guides.mjs';
 import {drainTool, drainDecision} from './mcp-drain.mjs';
 import {finderName, runnerName, compactTools, compactInstructions, compactSearch, validCompactRun, cellarResourceContents, cellarResourceListing} from './mcp-assistant.mjs';
+import {CURATED_INSTRUCTIONS, CURATED_PROMPTS, CURATED_RESOURCES, buildCuratedTools, getCuratedPrompt, interactiveUrlFor, isCuratedDirectTool, readCuratedResource} from './mcp-curated.mjs';
 import {exactGermanGuide, normalize as normalizeSearch} from '../site/assets/demand-discovery.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../../tools/fleet-analytics/edge.mjs';
 import {scannerResponse, shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
@@ -390,8 +391,15 @@ async function serveAsset(request, env, pathname, ctx) {
   // Agent surfaces (2026-08-29): per-page .md mirrors are for reading and
   // citing by assistants, never for ranking — the HTML page stays canonical.
   if (pathname.endsWith(".md")) {
-    headers.set("x-robots-tag", "noindex");
+    if (pathname !== "/SKILL.md") headers.set("x-robots-tag", "noindex");
     headers.set("content-type", "text/markdown; charset=utf-8");
+  }
+  if ((headers.get("content-type") || "").includes("text/html")) {
+    const mdHref = pathname === "/" ? "/index.md" : pathname.endsWith(".html") ? pathname.slice(0, -5) + ".md" : "";
+    const links = ['</.well-known/ai-catalog.json>; rel="ai-catalog"', '</.well-known/mcp.json>; rel="mcp-server"'];
+    if (mdHref) links.unshift(`<https://getecoback.com${mdHref}>; rel="alternate"; type="text/markdown"`);
+    headers.set("link", links.join(", "));
+    headers.set("vary", "Accept");
   }
   const out = new Response(response.body, {
     status: response.status,
@@ -1077,7 +1085,7 @@ async function trendCompute(env, auditOnly) {
 // MCP server (Model Context Protocol, stateless Streamable HTTP).
 // Each tool returns a usable answer with sources. Publication, calls, website
 // visits and merchant activity are observed separately.
-const MCP_VERSION = "1.24.31";
+const MCP_VERSION = "1.25.0";
 const LEGACY_MCP_TOOLS = [
   drainTool,
   // AI-era round 2026-08-29: the decision LAYER above the per-device
@@ -1208,6 +1216,7 @@ const LEGACY_MCP_TOOLS = [
   },
 ];
 const MCP_TOOLS = [...LEGACY_MCP_TOOLS, ...expandedTools];
+const CURATED_TOOLS = buildCuratedTools(MCP_TOOLS);
 
 const LEGACY_TASK_EQUIVALENTS = new Map([
   ["luftbefeuchter_weisser_belag","befeuchter_weissen_belag_einordnen"],
@@ -1676,14 +1685,15 @@ async function handleMcp(request, env, url) {
     const {code, message, status, data} = protocol.error;
     return mcpError(id, code, message, status, data);
   }
-  const compact = url.pathname === "/mcp/v1" && url.searchParams.get("profile") === "compact" &&
-    url.searchParams.getAll("profile").length === 1;
+  const profileValues = url.searchParams.getAll("profile");
+  const compact = url.pathname === "/mcp/v1" && profileValues.length === 1 && profileValues[0] === "compact";
+  const curated = url.pathname === "/mcp/v1" && profileValues.length === 1 && profileValues[0] === "curated";
   const serverInfo = {name:"hvac-btu-heat-klimaanlage", version:MCP_VERSION};
   const reply = result => mcpJson(id, protocol.modern ? {
     ...result,
     resultType:"complete",
     _meta:{...result._meta, [SERVER_INFO_KEY]:serverInfo},
-    ...(["server/discover", "tools/list", "resources/list", "resources/templates/list", "resources/read"].includes(method)
+    ...(["server/discover", "tools/list", "resources/list", "resources/templates/list", "resources/read", "prompts/list", "prompts/get"].includes(method)
       ? {ttlMs:0, cacheScope:"private"} : {}),
   } : result);
   if (!protocol.modern && method.startsWith("notifications/") && id === undefined) {
@@ -1693,50 +1703,78 @@ async function handleMcp(request, env, url) {
     return mcpError(null, -32600, "Request ID required", 400);
   }
   if (method === "server/discover" || (!protocol.modern && method === "initialize")) {
-    const capabilities = compact ? {tools:{}, resources:{}} : {tools:{}};
-    const instructions = compact ? compactInstructions +
+    const capabilities = curated ? {tools:{}, resources:{}, prompts:{}} : compact ? {tools:{}, resources:{}} : {tools:{}};
+    const instructions = curated ? CURATED_INSTRUCTIONS : compact ? compactInstructions +
         " Einen ausgewiesenen Ratgeberabschnitt kannst du über ecoback_werkzeug_ausfuehren mit name ratgeber_lesen und eingaben.pfad gleich guide_url lesen." :
         "Entdecke Werkzeuge mit tools/list. Sende jedes zurückgegebene nextCursor als params.cursor im nächsten Aufruf. Suche nach Aufgaben in https://getecoback.com/api/mcp-tools?view=compact&limit=24 mit q oder category. Mit view=examples und tool=EXAKTER_NAME findest du geprüfte Eingaben, erwartete Ergebnisse und die Quelle. Verwende die angegebenen Einheiten, Annahmen und Grenzen. Bei Feuchte nutzt geraet_wahl dieselben Entscheidungsregeln wie die Website: fehlende Messungen bleiben unbekannt, Schäden zuerst klären, Fläche allein bestimmt keine Liter/Tag. Bei Fragen zum Kondensatablauf im Keller: entfeuchter_ablaufcheck unterscheidet Gefälle, Pumpe und Tank und nennt die Modellquelle. Antworten enthalten Quell-URLs, keine Affiliate-Kauflinks.";
     return reply(protocol.modern ? {supportedVersions:SUPPORTED_MCP_VERSIONS, capabilities, instructions}
       : {protocolVersion:legacyMcpVersion(params?.protocolVersion), capabilities, serverInfo, instructions});
   }
-  if (compact && (method === "resources/list" || method === "resources/templates/list" || method === "resources/read")) {
+  if ((compact || curated) && (method === "resources/list" || method === "resources/templates/list" || method === "resources/read")) {
     if (id === undefined || id === null) return new Response(null, {status:202});
     if (params !== undefined && (!params || typeof params !== "object" || Array.isArray(params))) {
       return mcpError(id, -32602, "Invalid resource parameters");
     }
     if (method === "resources/read") {
       if (typeof params?.uri !== "string" || !params.uri) return mcpError(id, -32602, "A resource URI is required");
-      if (params.uri !== cellarResourceContents.uri) {
+      const content = curated ? readCuratedResource(params.uri)
+        : params.uri === cellarResourceContents.uri ? cellarResourceContents : null;
+      if (!content) {
         return mcpError(id, protocol.modern ? -32602 : -32002, "Resource not found", protocol.modern ? 400 : 200);
       }
-      return reply({contents:[cellarResourceContents]});
+      return reply({contents:[content]});
     }
     if (params?.cursor !== undefined) return mcpError(id, -32602, "Invalid resource cursor");
-    return reply(method === "resources/list" ? cellarResourceListing : {resourceTemplates:[]});
+    return reply(method === "resources/list"
+      ? (curated ? {resources:CURATED_RESOURCES} : cellarResourceListing)
+      : {resourceTemplates:[]});
+  }
+  if (curated && (method === "prompts/list" || method === "prompts/get")) {
+    if (id === undefined || id === null) return new Response(null, {status:202});
+    if (params !== undefined && (!params || typeof params !== "object" || Array.isArray(params))) {
+      return mcpError(id, -32602, "Invalid prompt parameters", protocol.modern ? 400 : 200);
+    }
+    if (method === "prompts/list") {
+      if (params?.cursor !== undefined) return mcpError(id, -32602, "Invalid prompt cursor", protocol.modern ? 400 : 200);
+      return reply({prompts:CURATED_PROMPTS});
+    }
+    if (typeof params?.name !== "string" || !params.name) {
+      return mcpError(id, -32602, "A prompt name is required", protocol.modern ? 400 : 200);
+    }
+    const prompt = getCuratedPrompt(params.name, params.arguments);
+    if (!prompt) {
+      return mcpError(id, -32602, "Prompt not found or missing required argument", protocol.modern ? 400 : 200);
+    }
+    return reply(prompt);
   }
   if (method === "tools/list") {
-    const page = pageTools(compact ? compactTools : MCP_TOOLS, params?.cursor, MCP_VERSION);
+    const toolList = compact ? compactTools : curated ? CURATED_TOOLS : MCP_TOOLS;
+    const page = pageTools(toolList, params?.cursor, MCP_VERSION);
     if (!page) return mcpError(id, -32602, "invalid or expired tools cursor");
     return reply(page);
   }
   if (method === "tools/call") {
     let name = params && params.name;
     let args = params && params.arguments;
-    if (protocol.modern && !compact && !MCP_TOOLS.some(tool => tool.name === name)) {
+    if (protocol.modern && !compact && !curated && !MCP_TOOLS.some(tool => tool.name === name)) {
       return mcpError(id, -32602, "Unknown tool", 400);
     }
     try {
-      if (compact) {
+      if (compact || curated) {
         if (name === finderName) return reply(compactSearch(CATALOG_INDEX, args));
-        if (name !== runnerName) return mcpError(id, -32602, "Unknown compact tool", protocol.modern ? 400 : 200);
-        if (args?.name === "ratgeber_lesen" && Object.keys(args).length === 2 &&
-            guideTarget(args.eingaben?.pfad)?.anchor && Object.keys(args.eingaben).length === 1) {
-          return reply(await mcpCallTool("ratgeber_lesen", args.eingaben, env));
+        if (name === runnerName) {
+          if (args?.name === "ratgeber_lesen" && Object.keys(args).length === 2 &&
+              guideTarget(args.eingaben?.pfad)?.anchor && Object.keys(args.eingaben).length === 1) {
+            return reply(await mcpCallTool("ratgeber_lesen", args.eingaben, env));
+          }
+          if (!validCompactRun(args)) return reply(mcpInputError("Wähle einen passenden Treffer und gib seine Eingaben als Objekt an."));
+          name = args.name;
+          args = args.eingaben;
+        } else if (compact) {
+          return mcpError(id, -32602, "Unknown compact tool", protocol.modern ? 400 : 200);
+        } else if (!isCuratedDirectTool(name)) {
+          return mcpError(id, -32602, "Unknown curated tool", protocol.modern ? 400 : 200);
         }
-        if (!validCompactRun(args)) return reply(mcpInputError("Wähle einen passenden Treffer und gib seine Eingaben als Objekt an."));
-        name = args.name;
-        args = args.eingaben;
       }
       let result = await mcpCallTool(name, args, env);
       const cellarLinkOffered = compact && name === "kellerentfeuchter_pruefpunkt_abgleichen" &&
@@ -1750,6 +1788,20 @@ async function handleMcp(request, env, url) {
         const structuredContent = {...result.structuredContent, entry_url:entryUrl};
         result = {...result, structuredContent, content:[{type:"text", text:JSON.stringify(structuredContent,null,2)}]};
       }
+      if (curated && !result.isError) {
+        const interactiveUrl = interactiveUrlFor(name, result.structuredContent);
+        if (interactiveUrl) {
+          if (result.structuredContent && typeof result.structuredContent === "object") {
+            const structuredContent = {...result.structuredContent, interactive_url:interactiveUrl};
+            result = {...result, structuredContent, content:[{type:"text", text:JSON.stringify(structuredContent,null,2)}]};
+          } else if (Array.isArray(result.content) && result.content[0]?.type === "text") {
+            const structuredContent = {interactive_url:interactiveUrl};
+            const firstText = String(result.content[0].text || "");
+            const nextText = firstText.includes(interactiveUrl) ? firstText : `${firstText}\nInteraktiver Rechner: ${interactiveUrl}`;
+            result = {...result, structuredContent, content:[{type:"text", text:nextText}, ...result.content.slice(1)]};
+          }
+        }
+      }
       // Count real agent usage — same pipeline, same no-PII contract. Only
       // successful executions of a tool we actually publish count: the registry
       // validates listings by calling a randomly named tool
@@ -1758,7 +1810,7 @@ async function handleMcp(request, env, url) {
       // pre-registered "any real third-party call expands the tool set" would
       // have fired on health probes. Probes are recorded separately so the
       // listing's liveness stays visible without polluting the adoption metric.
-      const known = compact || MCP_TOOLS.some((t) => t.name === name);
+      const known = compact || curated || MCP_TOOLS.some((t) => t.name === name);
       try {
         // The daily eco-mcp-smoke workflow calls every tool with canned args;
         // it now identifies itself (getecoback-ci UA) and is not adoption.
@@ -1779,7 +1831,7 @@ async function handleMcp(request, env, url) {
                   : ["zu_heiss", "zu_kalt", "stickige_luft"].includes(args?.problem) ? args.problem : "unknown"
                 : name === drainTool.name ? result.structuredContent.outcome
                 : known ? "complete" : "unknown",
-              ...(compact && !result.isError ? {mcp_profile:"compact"} : {}),
+              ...(compact && !result.isError ? {mcp_profile:"compact"} : curated && !result.isError ? {mcp_profile:"curated"} : {}),
               ...(cellarLinkOffered ? {mcp_cellar_link:1} : {}),
               ...(n90LinkOffered ? {mcp_n90_link:1} : {}),
               ...(laundryLinkOffered ? {mcp_laundry_link:1} : {}),

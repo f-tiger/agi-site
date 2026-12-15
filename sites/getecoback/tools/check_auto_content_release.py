@@ -126,7 +126,9 @@ def check_document(html, route, entry, owned, winter_edition=False):
     require(d.lang == ('de' if country == 'DE' else 'en-GB'), route, 'HTML language does not match country')
     require(product.get('language') == ('de' if country == 'DE' else 'en-GB'), route, 'source language does not match country')
     require(product.get('market', {}).get('currency') == ('EUR' if country == 'DE' else 'GBP'), route, 'currency does not match country')
-    require(any('noindex' in value.lower() for value in d.robots) == (winter_edition and country == 'GB'), route, 'unexpected index policy for indexable or archived page')
+    foreign = set(json.loads((ROOT / 'winter-publication.json').read_text()).get('foreign', [])) if winter_edition else set()
+    expect_noindex = winter_edition and route.strip('/').split('/')[0] in foreign
+    require(any('noindex' in value.lower() for value in d.robots) == expect_noindex, route, 'unexpected index policy for indexable or archived page')
     require(d.ids.count('auto-product-tool') == 1 and d.tool is not None, route, 'tool anchor missing or duplicated')
     require(any(s.get('type') == 'module' and urlsplit(s.get('src', '')).path == '/assets/auto-product.mjs' for s in d.scripts), route, 'interactive module missing')
     require(d.tool.get('data-currency') == ('EUR' if country == 'DE' else 'GBP'), route, 'tool currency mismatch')

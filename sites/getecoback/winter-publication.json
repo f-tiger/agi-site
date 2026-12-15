@@ -1,4 +1,4 @@
 {
-  "_comment": "German winter edition: first URL path segments archived (noindex, no hreflang, out of sitemap) by tools/build_winter_publication.py. Read by tools/fleet/workbench_growth.mjs so the daily audit expects the same policy.",
-  "foreign": ["au", "nl", "en", "it", "fr", "es", "zh", "uk"]
+  "_comment": "Multi-locale consumer edition: only retired zh/uk path segments remain archived (noindex, no hreflang, out of sitemap) by tools/build_winter_publication.py. Read by tools/fleet/workbench_growth.mjs, tools/revenue-studio/verify.mjs and sites/getecoback/tools/check_auto_content_release.py so every audit expects the exact same policy.",
+  "foreign": ["zh", "uk"]
 }
