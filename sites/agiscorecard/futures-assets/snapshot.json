@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-14T18:00:15Z",
+  "checkedAt": "2026-12-15T22:12:08Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-14T18:00:15Z",
-      "lastSuccessAt": "2026-12-14T18:00:15Z",
+      "checkedAt": "2026-12-15T22:12:08Z",
+      "lastSuccessAt": "2026-12-15T22:12:08Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-14T18:00:15Z",
-      "lastSuccessAt": "2026-12-14T18:00:15Z",
+      "checkedAt": "2026-12-15T22:12:08Z",
+      "lastSuccessAt": "2026-12-15T22:12:08Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-14T18:00:15Z",
-      "lastSuccessAt": "2026-12-14T18:00:15Z",
+      "checkedAt": "2026-12-15T22:12:08Z",
+      "lastSuccessAt": "2026-12-15T22:12:08Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-14T18:00:15Z",
+      "checkedAt": "2026-12-15T22:12:08Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,143 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-14T18:00:15Z",
-      "lastSuccessAt": "2026-12-14T18:00:15Z",
+      "checkedAt": "2026-12-15T22:12:08Z",
+      "lastSuccessAt": "2026-12-15T22:12:08Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "f32437f6f03eec581593db01",
+      "company": "Google DeepMind",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+      "publishedAt": "2026-12-15T18:01:30Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "4e15380ee7ce05b52ce0f9e5",
+      "company": "OpenAI",
+      "title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "publishedAt": "2026-12-15T18:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "e86aae62215a24bc76a7862c",
+      "company": "OpenAI",
+      "title": "Dynamic Weird Machine Programming",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "publishedAt": "2026-12-15T18:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "c6f69cb6981c8bfd8f3562b8",
+      "company": "Google DeepMind",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+      "publishedAt": "2026-12-15T17:53:30Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "40aae9e346e017c6ceed60dc",
+      "company": "Meta",
+      "title": "Meta’s ‘Scam se Bacho’ Goes Musical as Adnan Sami Takes On Adnan Scammy",
+      "url": "https://about.fb.com/news/2026/12/metas-scam-se-bacho-goes-musical-as-adnan-sami-takes-on-adnan-scammy",
+      "publishedAt": "2026-12-15T11:50:31Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "33f75fa8623c51b024d4cc1c",
+      "company": "Google DeepMind",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "publishedAt": "2026-12-15T09:55:26Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "297804c941d40c1c012f72d7",
+      "company": "OpenAI",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "publishedAt": "2026-12-15T06:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "e4e10d2574f001156c667a59",
+      "company": "Anthropic",
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "url": "https://anthropic.com/news/policy-principles-embedded-evaluators",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "ac018cf6db885ace9c783d4a",
+      "company": "Anthropic",
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "974ad9b2839a5e5f6e747d1b",
+      "company": "OpenAI",
+      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "publishedAt": "2026-12-14T20:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "db0dc8bb8f48915592025c28",
+      "company": "OpenAI",
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive",
+      "publishedAt": "2026-12-14T18:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "07658956d3a447949aaa42a8",
+      "company": "OpenAI",
+      "title": "Is insurance the answer?",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "publishedAt": "2026-12-14T18:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "062ab09e0119b326dbd6b47a",
+      "company": "OpenAI",
+      "title": "Preserving human understanding in the age of superintelligence",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "publishedAt": "2026-12-14T12:00:00Z",
+      "discoveredAt": "2026-12-15T22:12:08Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "c530ccf1893932c2fbedac9b",
       "company": "OpenAI",
