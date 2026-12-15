@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5895,339 +5895,54 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "point-topic-mcp-public": {
+   "attempts": 1,
+   "first_attempt": "2026-12-15",
+   "last_attempt": "2026-12-15",
+   "attemptedAt": "2026-12-15T19:50:03.576Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "ponito-product-intelligence": {
+   "attempts": 1,
+   "first_attempt": "2026-12-15",
+   "last_attempt": "2026-12-15",
+   "attemptedAt": "2026-12-15T19:50:03.576Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "poolproflorida-pool-pro-florida": {
+   "attempts": 1,
+   "first_attempt": "2026-12-15",
+   "last_attempt": "2026-12-15",
+   "attemptedAt": "2026-12-15T19:50:03.576Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "postlia-postlia": {
+   "attempts": 1,
+   "first_attempt": "2026-12-15",
+   "last_attempt": "2026-12-15",
+   "attemptedAt": "2026-12-15T19:50:03.576Z",
+   "source_http": 402,
+   "repo_http": null,
+   "reason": "source HTTP 402"
+  },
+  "pricetik-mcp-server": {
+   "attempts": 1,
+   "first_attempt": "2026-12-15",
+   "last_attempt": "2026-12-15",
+   "attemptedAt": "2026-12-15T19:50:03.576Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "cc-easydata-data",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-joules-coach",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-operandi-operandi",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cc-orionlabsone-orion-agent-kit",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cc-pipic-pipic",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-placetobe-events",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-rockpool-ai-deals-ai-deals-sentinel",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-sendhq-sendhq",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-ssave-tiktok-instagram-downloader",
-   "date": "2026-10-24",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cc-ssearch-search",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-thecolony-mcp-server",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cc-ticktape-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cc-wealthos-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-1820-telefonbuch",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-antevo-executive",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-antevo-mandates",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-antevo-trademark",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-antevo-wealth",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-arvi-catalog",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-busik-fahrten",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-clino-household-employment",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-cowork24-booking",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-dinilu-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-entscheidsuche-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-fedlex-connector-fedlex-connector",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-firmenwatch-firmenwatch",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-getsharepa-sharepa",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-jassverband-jasswiki",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-kulalabs-agents-jobflow",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-latzerus-lernbereich",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-lumabill-lumabill",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-martinelli-jooq-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-neubau-radar-baupublikationen",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-opencaselaw-swiss-caselaw",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-pfx-mcp-server",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-servicekuhn-service-rechner",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-soljo-solar",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-spickme-swiss-public-transport",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-swisslivingindex-swiss-living-index",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-valetvoisin-valetvoisin",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-vetari-vetari",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-wejob-wejob",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ch-zenarion-booking",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ch-zuerstzuhause-neubauprojekte",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-1233-marketplace",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-avva-catalog",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-muro-support",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-prelim-prelim",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-smat-smat",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chat-trilo-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "chat-uproar-uproar",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ci-git-mymlh-mcp-server",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "city-close-close-api",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cl-alfabot-mcp-server",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cl-tuki-travel-mcp",
-   "date": "2026-10-25",
-   "source_http": 200,
-   "repo_http": 404
-  },
   {
    "slug": "click-ciromaciel-tools",
    "date": "2026-10-25",
@@ -23895,6 +23610,336 @@
   {
    "slug": "plodovi-shop",
    "date": "2026-12-14",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plutus-cloud-plutus-cost-data",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "plymove-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "po6-mailbox",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "podcaststotext-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "podlexicon-podlexicon",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "podmule-podmule",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pogobud-pogobud",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pointbagel-pointbagel",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pointerminerals-oil-gas-data",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pointifytravels-travel",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "poisar-public",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pokefocus-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pokerink-poker-tools",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "polaranalytics-polar",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "policylayer-policylayer",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "policylayer-registry",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "politereach-politereach",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "politicalcomms-api",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "politicalcomms-docs",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pollunit-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pontofato-pontofato",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "portmem-portmem",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "portravo-construction-takeoff",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "portscan-port-scanner",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "post-mesh-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "post-pulse-mcp-server",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "postalform-postalform",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "postassembly-post-assembly",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "postboxservices-postbox-tools",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "postedly-send",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "postgate-ai-microsoft-exchange",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "potomacledger-trades",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "potterysupplieshq-site",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "powerdmarc-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "powerexpertindia-tariff-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "powerpoint-sucks-decks",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "powerstationplatform-powerstation",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pplfree-ground-school",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ppmly-site",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ppn-hub-ppn-hub",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pptdepot-pptdepot",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pptogo-pptogo",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "predictasiax-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "predictionmarketspicks-fantasy-draft",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "prediohq-catastro",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "predixsport-sports-predictions",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "premierletters-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "prepportglobal-service-planner",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "presenterprep-presenterprep",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "preshiftiq-shiftiq-mcp",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "presscart-presscart",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pressureatlas-pressure-atlas",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "preteworks-api",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pricklymails-email-verification",
+   "date": "2026-12-15",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "primecutsnursery-public-data",
+   "date": "2026-12-15",
    "source_http": 200,
    "repo_http": null
   }

@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 6,
+  "queryIndex": 12,
   "page": 2,
   "pending": [
-   {
-    "repo": "jundizhou/easy-stock",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "codewhale-hq/Codewhale",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "shy3130/tick-stock-panel",
     "topic": "agents",
@@ -210,11 +200,6 @@
     "foundAt": "2026-10-11T06:21:02.155Z"
    },
    {
-    "repo": "decolua/9router",
-    "topic": "coding",
-    "foundAt": "2026-10-12T06:28:11.186Z"
-   },
-   {
     "repo": "ahujasid/mcp-for-blender",
     "topic": "agents",
     "foundAt": "2026-10-12T06:28:11.186Z"
@@ -263,11 +248,6 @@
     "repo": "langfengQ/verl-agent",
     "topic": "agents",
     "foundAt": "2026-10-14T08:05:15.418Z"
-   },
-   {
-    "repo": "morluto/rea",
-    "topic": "coding",
-    "foundAt": "2026-10-15T05:07:40.051Z"
    },
    {
     "repo": "paperclipai/paperclip",
@@ -851,11 +831,6 @@
     "foundAt": "2026-10-31T06:14:25.984Z"
    },
    {
-    "repo": "kennss/SiliconScope",
-    "topic": "local",
-    "foundAt": "2026-11-01T06:46:25.416Z"
-   },
-   {
     "repo": "DilawarShafiq/nietzschian-debugger",
     "topic": "local",
     "foundAt": "2026-11-01T06:46:25.416Z"
@@ -1278,11 +1253,6 @@
    {
     "repo": "NVIDIA/skills",
     "topic": "coding",
-    "foundAt": "2026-11-12T07:39:36.501Z"
-   },
-   {
-    "repo": "IncarnaMind/IncarnaMind",
-    "topic": "knowledge",
     "foundAt": "2026-11-12T07:39:36.501Z"
    },
    {
@@ -1963,11 +1933,6 @@
    {
     "repo": "xianshang33/llm-paper-daily",
     "topic": "agents",
-    "foundAt": "2026-11-27T09:02:01.998Z"
-   },
-   {
-    "repo": "monarch-initiative/ontogpt",
-    "topic": "ai",
     "foundAt": "2026-11-27T09:02:01.998Z"
    },
    {
@@ -2946,11 +2911,6 @@
     "foundAt": "2026-12-14T14:51:47.985Z"
    },
    {
-    "repo": "MartinDelophy/ai-video-editor",
-    "topic": "audio",
-    "foundAt": "2026-12-14T14:51:47.985Z"
-   },
-   {
     "repo": "richardr1126/openreader",
     "topic": "audio",
     "foundAt": "2026-12-14T14:51:47.985Z"
@@ -2994,6 +2954,56 @@
     "repo": "paulilaaso/lue",
     "topic": "audio",
     "foundAt": "2026-12-14T14:51:47.985Z"
+   },
+   {
+    "repo": "webbrain-one/webbrain",
+    "topic": "agents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "ggml-org/Llama-macOS",
+    "topic": "local",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "ANDRETRIPOL/OpenGhost",
+    "topic": "agents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "EricTechPro/jarvis",
+    "topic": "local",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "agents-flex/agents-flex",
+    "topic": "agents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "WoJiSama/skill-based-architecture",
+    "topic": "agents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "sitor-ai/frametell",
+    "topic": "agents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "hgmzhn/manga-translator-ui",
+    "topic": "documents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "TheJoeFin/Text-Grab",
+    "topic": "documents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "HuangZC0419/Label-fast",
+    "topic": "documents",
+    "foundAt": "2026-12-15T19:50:03.576Z"
    }
   ],
   "checked": {
@@ -3102,9 +3112,9 @@
    "gh-baptistearno-typebot-io-8e6740": "2026-12-14T14:51:47.985Z",
    "gh-thu-ml-causal-forcing-4badca": "2026-12-14T14:51:47.985Z",
    "gh-run-llama-liteparse-29b690": "2026-12-14T14:51:47.985Z",
-   "gh-h2oai-h2o-llmstudio-c9773f": "2026-10-29T06:24:02.425Z",
-   "gh-lissy93-dashy-b79661": "2026-10-29T06:24:02.425Z",
-   "gh-ymcui-chinese-llama-alpaca-00d7df": "2026-10-29T06:24:02.425Z",
+   "gh-h2oai-h2o-llmstudio-c9773f": "2026-12-15T19:50:03.576Z",
+   "gh-lissy93-dashy-b79661": "2026-12-15T19:50:03.576Z",
+   "gh-ymcui-chinese-llama-alpaca-00d7df": "2026-12-15T19:50:03.576Z",
    "gh-the-vibe-company-quivr-1020fc": "2026-10-31T06:14:25.984Z",
    "gh-codewhale-hq-codewhale-3d1577": "2026-10-31T06:14:25.984Z",
    "gh-getagentseal-codeburn-b51305": "2026-10-31T06:14:25.984Z",
@@ -3299,11 +3309,14 @@
    "gh-coollabsio-coolify-722a13": "2026-12-13T13:49:38.906Z",
    "gh-datajuicer-data-juicer-8f8061": "2026-12-14T14:51:47.985Z",
    "gh-irazasyed-telegram-bot-sdk-eea057": "2026-12-14T14:51:47.985Z",
-   "gh-qwenaudio-qwen-audio-agent-691688": "2026-12-14T14:51:47.985Z"
+   "gh-qwenaudio-qwen-audio-agent-691688": "2026-12-14T14:51:47.985Z",
+   "gh-open-multi-agent-open-multi-agent-72158a": "2026-12-15T19:50:03.576Z",
+   "gh-atomicbot-ai-atomic-agent-f18cca": "2026-12-15T19:50:03.576Z",
+   "gh-fikrikarim-parlor-107056": "2026-12-15T19:50:03.576Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.tomohiro-owada/devrag:1.2.0",
+  "cursor": "io.github.yangzichao/mcp-server-overleaf:0.6.4",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -4147,7 +4160,7 @@
    "superagnt-youtube-data": "2026-12-14T14:51:47.985Z",
    "supermemory": "2026-12-14T14:51:47.985Z",
    "svgrid-svgrid": "2026-12-14T14:51:47.985Z",
-   "swarm-board-board": "2026-10-23T05:17:52.922Z",
+   "swarm-board-board": "2026-12-15T19:50:03.576Z",
    "swarms": "2026-10-24T04:59:36.505Z",
    "swe-agent": "2026-10-24T04:59:36.505Z",
    "symvanta-code-graph": "2026-10-24T04:59:36.505Z",
@@ -5552,7 +5565,46 @@
    "builders-bridgetown-bridge-town": "2026-12-13T13:49:38.906Z",
    "by-ai-belarus-registry": "2026-12-13T13:49:38.906Z",
    "by-ai-tender-tenders": "2026-12-13T13:49:38.906Z",
-   "bz-manda-manda": "2026-12-14T14:51:47.985Z"
+   "bz-manda-manda": "2026-12-14T14:51:47.985Z",
+   "bzh-mana-mana": "2026-12-15T19:50:03.576Z",
+   "ca-905trades-business-card": "2026-12-15T19:50:03.576Z",
+   "ca-agenceelan-revoir": "2026-12-15T19:50:03.576Z",
+   "ca-ai-arena-agent-tools": "2026-12-15T19:50:03.576Z",
+   "ca-airiskmanagement-shadow-ai-list": "2026-12-15T19:50:03.576Z",
+   "ca-artsdata-mcp": "2026-12-15T19:50:03.576Z",
+   "ca-bakhour-profitcollector": "2026-12-15T19:50:03.576Z",
+   "ca-bluecraneworks-forms": "2026-12-15T19:50:03.576Z",
+   "ca-canada-payroll-canada-payroll": "2026-12-15T19:50:03.576Z",
+   "ca-commercialgaragedoorman-business-card": "2026-12-15T19:50:03.576Z",
+   "ca-creditgps-canadian-credit": "2026-12-15T19:50:03.576Z",
+   "ca-dinilu-mcp": "2026-12-15T19:50:03.576Z",
+   "ca-entogo-knowledge": "2026-12-15T19:50:03.576Z",
+   "ca-findmyfarmer-farms": "2026-12-15T19:50:03.576Z",
+   "ca-freelancertax-freelancertax": "2026-12-15T19:50:03.576Z",
+   "ca-garagedoorman-business-card": "2026-12-15T19:50:03.576Z",
+   "ca-govradar-govradar": "2026-12-15T19:50:03.576Z",
+   "ca-lovethenorth-public-videos": "2026-12-15T19:50:03.576Z",
+   "ca-maplev-tesla-collision-parts": "2026-12-15T19:50:03.576Z",
+   "ca-mattherbert-offers": "2026-12-15T19:50:03.576Z",
+   "ca-myoutfitters-mcp": "2026-12-15T19:50:03.576Z",
+   "ca-netgrant-canadian-grants": "2026-12-15T19:50:03.576Z",
+   "ca-nlledger-nl-ledger": "2026-12-15T19:50:03.576Z",
+   "ca-oathready-citizenship-test": "2026-12-15T19:50:03.576Z",
+   "ca-omniaauto-listings-canada": "2026-12-15T19:50:03.576Z",
+   "ca-omniapps-sairen": "2026-12-15T19:50:03.576Z",
+   "ca-parksopen-parksopen": "2026-12-15T19:50:03.576Z",
+   "ca-sreddy-sreddy": "2026-12-15T19:50:03.576Z",
+   "ca-structureclerk-mcp": "2026-12-15T19:50:03.576Z",
+   "ca-swiftsign-mcp": "2026-12-15T19:50:03.576Z",
+   "ca-taparcelle-foncier": "2026-12-15T19:50:03.576Z",
+   "ca-tradebasis-automotive-appraisal": "2026-12-15T19:50:03.576Z",
+   "camp-alert-alertcamp": "2026-12-15T19:50:03.576Z",
+   "capital-hove-read-only-local-mysql-mcp-server": "2026-12-15T19:50:03.576Z",
+   "capital-hove-read-only-local-postgres-mcp-server": "2026-12-15T19:50:03.576Z",
+   "cards-dearhuman-dearhuman": "2026-12-15T19:50:03.576Z",
+   "care-fysio-discovery": "2026-12-15T19:50:03.576Z",
+   "care-vitena-directory": "2026-12-15T19:50:03.576Z",
+   "casa-find-me-sub1-send-email-mcp": "2026-12-15T19:50:03.576Z"
   }
  }
 }

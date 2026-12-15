@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "codebuddy",
-  "cody",
-  "cohere",
-  "comate",
-  "continue",
-  "coze",
-  "d-id",
-  "devv"
+  "dify",
+  "duckduckgo-ai",
+  "elevenlabs",
+  "felo",
+  "figma",
+  "fish-audio",
+  "framer",
+  "gamma"
  ],
- "cursor": "devv",
+ "cursor": "gamma",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -292,21 +292,21 @@
    "name": "Fish Audio",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://fish.audio/pricing",
      "status": 200,
-     "bytes": 155127,
-     "tokens": 14
+     "bytes": 169489,
+     "tokens": 19
     }
    ],
    "best": {
     "url": "https://fish.audio/pricing",
-    "tokens": 14,
-    "excerpt": "h Audio 产品 解决方案 资源 开发者 企业 定价 联系销售 登录 免费注册 免费注册 选择方案 释放创造力，无限生成 个人 团队与企业 Agent 按年计费 立省3个月 USD $ USD $ 免费版 体验逼真的 AI 语音技术。 $ 0 月 无需信用卡 免费注册 8,000 每月积分 最多生成 7 分钟 单次最多 500 字符 3 个公开音色槽位 标准生成速度 增强音色克隆 商业使用 Plus 节省 $48 为创作者和专业人士打造。 $ 11 $ 15 月 年付 $132 升级到 Plus 250,000 每月积分 最多生成 200 分钟 单次最多 15,000 字符 无限公开 + 10 个私有音色槽位 最新模型优先生成 可使用 Voice Design 1 个专业音色槽位 增强音色克隆 可商用 最热门 Pro 节省 $300 面向重度用户和企业。 $ 75 $ 100 月 年付 $900 升级到 Pro 2,000,000 每月积分 最多生成 1,620 分钟 包含 3 个团队席位 单次最多 30,000 字符 无限音色槽位 5 个专业音色槽位 7 天无理由退款保障 以及 Plus 中的一切 查看 API 定价 常见问题 每分钟生成消耗多少积分？ 每分钟生成约消耗 600–625 积分。 免费方案和 Premium 方案有什么区别？ 免费方案每月提供基础生成额度；Premium 方案则提供积分，最高可生成 200 分钟顶级语音。 可以在月付和年付之间切换吗？ 可以随时切换。选择年付至少可节省 25%，变更在下一计费周期生效。 支持哪些付款方式？ 支持 Visa、Ma"
+    "tokens": 19,
+    "excerpt": "udio 产品 解决方案 资源 开发者 企业 定价 联系销售 登录 免费注册 免费注册 打开应用 选择方案 为创作者、团队和开发者提供的套餐。 创作 开发者 企业 按年计费可享 立省3个月 USD $ 免费版 体验逼真的 AI 语音技术。 $ 0 / 月 无需信用卡 免费注册 8,000 每月积分 最多可生成 7 分钟 单次最多 500 字符 3 个公开音色槽位 标准生成速度 增强音色克隆 商业使用 Plus 节省 $48 为创作者和专业人士打造。 $ 11 $ 15 / 月 年付 $132 升级到 Plus 250,000 每月积分 最多可生成 200 分钟 单次最多 15,000 字符 无限公开 + 10 个私有音色槽位 最新模型优先生成 可使用 Voice Design 1 个专业音色槽位 增强音色克隆 可商用 最热门 Pro 节省 $300 面向重度用户和企业。 $ 75 $ 100 / 月 年付 $900 升级到 Pro 2,000,000 每月积分 最多可生成 1,620 分钟 包含 3 个团队席位 单次最多 30,000 字符 无限音色槽位 5 个专业音色槽位 7 天退款保障 以及 Plus 中的一切 Max 节省 $3,000 面向大规模生产团队。 $ 749 $ 999 / 月 年付 $8,988 升级到 Max 25,000,000 每月积分 最多可生成 20,000 分钟 包含 10 个团队席位 15 个专业音色槽位 以及 Pro 中的一切 查看 API 定价 常见问题 每分钟生成消耗多少积分？ 每分钟生成大约消耗 1,250 积分：语音按文本每个 UTF"
    }
   },
   "google-ai-studio": {
@@ -1256,22 +1256,22 @@
    "slug": "dify",
    "name": "Dify",
    "cat": "agent",
-   "reach": 2,
-   "probed": "2026-12-02",
+   "reach": 0,
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://dify.ai/pricing",
      "status": 200,
-     "bytes": 147360,
+     "bytes": 147136,
      "tokens": 6
     }
    ],
    "best": {
     "url": "https://dify.ai/pricing",
     "tokens": 6,
-    "excerpt": "14. See what’s changing → Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building 5,000 message credits / month Message credits are provided to help you easily try out different models from OpenAI, Anthropic, Gemini, xAI, Tongyi in Dify. Credits are consumed based on the model type. Once they&#39;re used up, you can switch to your own API key. 1 Team Workspace 3 Team Members 50 Apps 500 Knowledge Documents Quota on the number of documents imported from the Knowledge Data Source. 5GB Knowledge Data Storage Documents with the High Quality indexing mode will consume Knowledge Data Storage resources. When Knowledge Dat"
+    "excerpt": "17. See what’s changing → Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building 5,000 message credits / month Message credits are provided to help you easily try out different models from OpenAI, Anthropic, Gemini, xAI, Tongyi in Dify. Credits are consumed based on the model type. Once they&#39;re used up, you can switch to your own API key. 1 Team Workspace 3 Team Members 50 Apps 500 Knowledge Documents Quota on the number of documents imported from the Knowledge Data Source. 5GB Knowledge Data Storage Documents with the High Quality indexing mode will consume Knowledge Data Storage resources. When Knowledge Dat"
    }
   },
   "doubao-aixue": {
@@ -1313,26 +1313,26 @@
    "name": "DuckDuckGo AI Chat",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://duck.ai/pricing",
      "status": 200,
-     "bytes": 27059,
+     "bytes": 27069,
      "tokens": 0
     },
     {
      "url": "https://duck.ai/price",
      "status": 200,
-     "bytes": 27059,
+     "bytes": 27069,
      "tokens": 0
     },
     {
      "url": "https://duck.ai/plans",
      "status": 200,
-     "bytes": 27059,
+     "bytes": 27069,
      "tokens": 0
     }
    ],
@@ -1347,7 +1347,7 @@
    "name": "ElevenLabs",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1355,12 +1355,12 @@
      "url": "https://elevenlabs.io/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 95
+     "tokens": 86
     }
    ],
    "best": {
     "url": "https://elevenlabs.io/pricing",
-    "tokens": 95,
+    "tokens": 86,
     "excerpt": "enAPI API ElevenCreative Creative ElevenAgents Agents ElevenAPI API Monthly billing Monthly billing Yearly billing Free $0 /mo Build for free Text to Speech Speech to Text Sound Effects Voice Design Music Productions Image 3 Projects in Studio 10k credits per month Starter Billed monthly $1 first month Then $6 per month Billed yearly, $60 a year regular price $6 , now $5 /mo 2 months free Choose Starter Everything in free, plus Commercial License Instant Voice Cloning 20 Projects in Studio Music commercial use Dubbing Studio Image &amp; Video 30k credits per month Creator Popular Billed monthly $11 first month Then $22 per month Billed yearly, $220 a year regular price $22 , now $18.33 /mo 2"
    }
   },
@@ -1413,14 +1413,14 @@
    "name": "Felo Search",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://felo.ai/pricing",
      "status": 200,
-     "bytes": 124659,
+     "bytes": 126675,
      "tokens": 0
     },
     {
@@ -1447,7 +1447,7 @@
    "name": "Figma",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1469,7 +1469,7 @@
    "name": "Framer",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1491,7 +1491,7 @@
    "name": "Gamma",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-06",
+   "probed": "2026-12-15",
    "env": "runner",
    "state": "blocked",
    "tried": [
