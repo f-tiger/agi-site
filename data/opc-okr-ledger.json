@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-14T23:28:28Z",
+ "last_reconciled_at": "2026-12-15T14:08:37Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -128,8 +128,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 49,
-     "handshakeAndListCalls7d": 2112
+     "actualAuditToolCalls7d": 46,
+     "handshakeAndListCalls7d": 1980
     },
     "status": "pre_revenue"
    }
@@ -235,8 +235,8 @@
     "live_verify_warn": 1,
     "live_verify_fail": 0,
     "live_verify_80_80_ok": false,
-    "d1_yesterday_pct": 24.2,
-    "d1_today_pace_pct": 8.4,
+    "d1_yesterday_pct": 15.9,
+    "d1_today_pace_pct": 22.5,
     "d1_verdict": "ok",
     "d1_steady_le_50pct_ok": true,
     "check_bets_exit_code": 0,
@@ -366,15 +366,35 @@
    "g4_d1_yesterday_pct": 24.2,
    "g4_d1_today_pace_pct": 8.4,
    "g4_gates_ok": true
+  },
+  {
+   "date": "2026-12-15",
+   "at": "2026-12-15T14:08:37Z",
+   "ic_directive_mode": "SAMPLE_LOCK_HOLD",
+   "g1_net_usd": 0.0,
+   "g1_checkout_starts_7d": 0,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 82.8,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 18,
+   "g3_de_dp_pct": 78.4,
+   "g4_verify_pass": 77,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 15.9,
+   "g4_d1_today_pace_pct": 22.5,
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-14-2200-v23",
-  "issued_at": "2026-12-14T14:07:00Z",
-  "cro_last_commit_grade": "A-",
+  "directive_id": "ic-2026-12-15-2200-v23",
+  "issued_at": "2026-12-15T14:07:00Z",
+  "cro_last_commit_grade": "B+",
   "directive_mode": "SAMPLE_LOCK_HOLD",
   "revert_commits": [],
-  "mandatory_next_focus": "【S2 收银桥闭环 + D1/赌注真值结算】1) Step 0 先行刷出 2026-12-14 自然日 D1 新快照核验已解除 Dec 12 旧账单警报，并在实网环境立刻结算今日到期赌注 after35-reveal-1214（预查 12-15 三笔 Bing AI 赌注）及三线 Creem 真值核对；2) 严格在 approved_closing_surgery 授权文件白名单内完成 baipiaoji.com/api/vendor-auto-fulfill 端点与 $29/$79 Creem SKU 自动上架履约联动并验证部署（彻底修复 siteready-ai 90c8859 悬空回调）；3) 冻期内零改业务视觉文案，专攻分发履约（遵守 V2 S30 停火令不放宽、在 10/10 预热限额内发送实测合规外联跟进，同步 GetEcoBack 19 缺 ASIN 与 16 个 pending_residential_probe 型号并推送 IndexNow）。",
+  "mandatory_next_focus": "Maintain 14-day SAMPLE_LOCK_HOLD (through 2026-12-27) on newly deployed GTM FOLLOWUP_GEO_AND_DPP_UPGRADE drip and BPJ benefit-matrix /advertise + $29/$79 surfaces (zero speculative UI/copy/pricing rewrites). Execute approved_closing_surgery only: (1) fix vendor-auto-fulfill.js:317 status -> 'rejected_pending_refund', align test-ad-creem.mjs & wire it into deploy-baipiaoji.yml; (2) fix deploy-baipiaoji.yml step 57 GA4/live verifier + diagnose/repair bpj-ad-watch (steps 9 & 16) and fleet-heartbeat alert gate without relaxing any assertion thresholds; (3) refresh data/fleet-live-verify-report.json to >=80/80 PASS (clear G4 action_required) and settle today's 3 due bets (learn-bing-1215, fanzha-bing-1215, firstjob-bing-1215); (4) run GetEcoBack pure-data ASIN sync for 19/48 null SKUs and 16/25 pending_residential_probe winter products while preserving strict zero-conversion V2 S30 halt.",
   "cro_obedience_rule": "MANDATORY SAMPLE LOCK (N < 50): Zero UI/copy changes allowed; restrict actions to P0 SRE fix, due bet settlement, or broken ASIN heal."
  },
  "active_rainmaker_playbook": {
