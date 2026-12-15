@@ -90,7 +90,8 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-15"
     },
     {
@@ -145,8 +146,9 @@
     {
       "slug": "wps-ai",
       "url": "https://ai.wps.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
       "checked_at": "2026-12-15"
     },
     {
@@ -349,8 +351,9 @@
     {
       "slug": "zhiwen",
       "url": "https://zhiwen.xfyun.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-15"
     },
     {
@@ -441,7 +444,8 @@
       "slug": "tme-studio",
       "url": "https://y.qq.com/opens/tme-studio",
       "ok": false,
-      "status": 404,
+      "status": 0,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
       "checked_at": "2026-12-15"
     },
     {
@@ -489,8 +493,8 @@
     {
       "slug": "perplexity",
       "url": "https://www.perplexity.ai",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-15"
     },
     {
@@ -538,8 +542,8 @@
     {
       "slug": "poe",
       "url": "https://poe.com",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-15"
     },
     {
@@ -547,15 +551,14 @@
       "url": "https://yuewen.cn",
       "ok": false,
       "status": 0,
-      "error": "CERT_HAS_EXPIRED",
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-15"
     },
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-15"
     },
     {
@@ -750,8 +753,9 @@
     {
       "slug": "moyin",
       "url": "https://www.moyin.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
       "checked_at": "2026-12-15"
     },
     {
@@ -4041,9 +4045,8 @@
     {
       "slug": "priceshape",
       "url": "https://priceshape.com/",
-      "ok": false,
-      "status": 0,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-15"
     },
     {

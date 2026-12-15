@@ -644,10 +644,11 @@
   "wps-ai": {
    "url": "https://wps.cn",
    "fetched": "2026-12-15",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "cursor": {
    "url": "https://cursor.com/pricing",
@@ -963,6 +964,14 @@
      "$44.99"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-15",
+    "hash": "47ff28347debd66e",
+    "added": [],
+    "removed": [
+     "7days"
+    ]
    }
   },
   "tongyi-wanxiang": {
@@ -1117,7 +1126,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-15",
-    "hash": "889941bc70bbae0d",
+    "hash": "016d4a41b4fd8d74",
     "added": [
      "$0",
      "$2,000",
@@ -1380,10 +1389,8 @@
    },
    "pending": {
     "seen": "2026-12-15",
-    "hash": "054583a74d146204",
-    "added": [
-     "$21"
-    ],
+    "hash": "29b5d1668e55bcb0",
+    "added": [],
     "removed": [
      "100minutes",
      "10minutes",
@@ -1455,11 +1462,10 @@
   "perplexity": {
    "url": "https://perplexity.ai",
    "fetched": "2026-12-15",
-   "status": 403,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13",
-   "note": "HTTP 403"
+   "baseline": "2026-10-13"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
@@ -1796,6 +1802,15 @@
     ],
     "removed": [],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-15",
+    "hash": "efe56682992ed3e3",
+    "added": [
+     "21b",
+     "5b"
+    ],
+    "removed": []
    }
   },
   "wujie": {
@@ -1942,20 +1957,17 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-15",
-    "hash": "0552d76cb553528d",
+    "hash": "17637a0c99b2bc46",
     "added": [
-     "1.4k",
-     "1.9k",
-     "3.1k",
-     "58k",
-     "6.4k",
-     "71k"
+     "1.0天",
+     "1.7k",
+     "257k",
+     "48k"
     ],
     "removed": [
      "1.1k",
      "1.3k",
      "1.8k",
-     "11k",
      "12k",
      "162video",
      "2.2k",
@@ -1963,7 +1975,8 @@
      "3.3k",
      "44video",
      "50k",
-     "5k"
+     "5k",
+     "7.9k"
     ]
    }
   },
@@ -2116,13 +2129,14 @@
   "processon": {
    "url": "https://processon.com",
    "fetched": "2026-12-15",
-   "status": 200,
+   "status": 0,
    "hash": "b71da31ecd1046f6",
    "facts": [
     "79b",
     "7个"
    ],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "devv": {
    "url": "https://devv.ai",
@@ -2390,7 +2404,7 @@
    },
    "pending": {
     "seen": "2026-12-15",
-    "hash": "40130033e6186d7f",
+    "hash": "5152e369a0c811bc",
     "added": [
      "$2.77",
      "0b",
@@ -2402,8 +2416,8 @@
      "25b",
      "29469b",
      "300,b",
-     "35b",
-     "3893b"
+     "3893b",
+     "50tokens"
     ],
     "removed": [
      "$1.98",
@@ -2584,9 +2598,9 @@
    },
    "pending": {
     "seen": "2026-12-15",
-    "hash": "bcc3225a067025c0",
+    "hash": "13159c837a780887",
     "added": [
-     "3hours"
+     "8hours"
     ],
     "removed": [
      "4days"
@@ -3167,7 +3181,7 @@
    },
    "pending": {
     "seen": "2026-12-15",
-    "hash": "1fdf778c2e42f2e9",
+    "hash": "609def88dca6463f",
     "added": [
      "$0",
      "$1",

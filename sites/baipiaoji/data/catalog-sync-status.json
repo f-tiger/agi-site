@@ -8,33 +8,65 @@
  },
  "github": {
   "status": "ok",
-  "discovered": 37,
-  "admitted": 11,
+  "discovered": 40,
+  "admitted": 12,
   "checked": 6,
-  "rejected": 1,
+  "rejected": 0,
   "errors": [],
   "pending": 600,
-  "total": 983,
-  "attemptedAt": "2026-12-15T19:50:03.576Z",
-  "lastSuccessAt": "2026-12-15T19:50:03.576Z",
-  "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49631451981"
+  "total": 995,
+  "attemptedAt": "2026-12-15T23:55:06.463Z",
+  "lastSuccessAt": "2026-12-15T23:55:06.463Z",
+  "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49677819938"
  },
  "mcp": {
   "status": "ok",
-  "admitted": 55,
+  "admitted": 56,
   "checked": 40,
-  "rejected": 5,
+  "rejected": 4,
   "errors": [],
   "pages": 12,
   "seen": 1200,
-  "discovered": 565,
-  "pending": 62960,
-  "total": 5356,
-  "attemptedAt": "2026-12-15T19:50:03.576Z",
-  "lastSuccessAt": "2026-12-15T19:50:03.576Z",
-  "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49631451981"
+  "discovered": 575,
+  "pending": 63451,
+  "total": 5412,
+  "attemptedAt": "2026-12-15T23:55:06.463Z",
+  "lastSuccessAt": "2026-12-15T23:55:06.463Z",
+  "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49677819938"
  },
  "history": [
+  {
+   "at": "2026-12-15T23:55:06.463Z",
+   "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49677819938",
+   "github": {
+    "status": "ok",
+    "discovered": 40,
+    "admitted": 12,
+    "checked": 6,
+    "rejected": 0,
+    "errors": [],
+    "pending": 600,
+    "total": 995,
+    "attemptedAt": "2026-12-15T23:55:06.463Z",
+    "lastSuccessAt": "2026-12-15T23:55:06.463Z",
+    "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49677819938"
+   },
+   "mcp": {
+    "status": "ok",
+    "admitted": 56,
+    "checked": 40,
+    "rejected": 4,
+    "errors": [],
+    "pages": 12,
+    "seen": 1200,
+    "discovered": 575,
+    "pending": 63451,
+    "total": 5412,
+    "attemptedAt": "2026-12-15T23:55:06.463Z",
+    "lastSuccessAt": "2026-12-15T23:55:06.463Z",
+    "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49677819938"
+   }
+  },
   {
    "at": "2026-12-15T19:50:03.576Z",
    "runURL": "https://github.com/f-tiger/agi-site/actions/runs/49631451981",
@@ -452,39 +484,7 @@
     "lastSuccessAt": "2026-12-06T14:24:23.082Z",
     "runURL": "https://github.com/f-tiger/agi-site/actions/runs/47660330200"
    }
-  },
-  {
-   "at": "2026-12-06T08:05:26.458Z",
-   "runURL": "https://github.com/f-tiger/agi-site/actions/runs/47625727228",
-   "github": {
-    "status": "ok",
-    "discovered": 45,
-    "admitted": 11,
-    "checked": 6,
-    "rejected": 1,
-    "errors": [],
-    "pending": 600,
-    "total": 832,
-    "attemptedAt": "2026-12-06T08:05:26.458Z",
-    "lastSuccessAt": "2026-12-06T08:05:26.458Z",
-    "runURL": "https://github.com/f-tiger/agi-site/actions/runs/47625727228"
-   },
-   "mcp": {
-    "status": "ok",
-    "admitted": 58,
-    "checked": 40,
-    "rejected": 2,
-    "errors": [],
-    "pages": 12,
-    "seen": 1200,
-    "discovered": 568,
-    "pending": 55843,
-    "total": 4650,
-    "attemptedAt": "2026-12-06T08:05:26.458Z",
-    "lastSuccessAt": "2026-12-06T08:05:26.458Z",
-    "runURL": "https://github.com/f-tiger/agi-site/actions/runs/47625727228"
-   }
   }
  ],
- "completedAt": "2026-12-15T19:50:31.799Z"
+ "completedAt": "2026-12-15T23:56:14.089Z"
 }

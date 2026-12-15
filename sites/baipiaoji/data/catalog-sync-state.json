@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 12,
+  "queryIndex": 18,
   "page": 2,
   "pending": [
-   {
-    "repo": "shy3130/tick-stock-panel",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "i365dev/free4chat",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "abhinavxd/libredesk",
     "topic": "agents",
@@ -248,16 +238,6 @@
     "repo": "langfengQ/verl-agent",
     "topic": "agents",
     "foundAt": "2026-10-14T08:05:15.418Z"
-   },
-   {
-    "repo": "paperclipai/paperclip",
-    "topic": "coding",
-    "foundAt": "2026-10-15T05:07:40.051Z"
-   },
-   {
-    "repo": "tt-a1i/archify",
-    "topic": "coding",
-    "foundAt": "2026-10-15T05:07:40.051Z"
    },
    {
     "repo": "feder-cr/invisible_dots",
@@ -831,18 +811,8 @@
     "foundAt": "2026-10-31T06:14:25.984Z"
    },
    {
-    "repo": "DilawarShafiq/nietzschian-debugger",
-    "topic": "local",
-    "foundAt": "2026-11-01T06:46:25.416Z"
-   },
-   {
     "repo": "carloslfu/slotstream",
     "topic": "coding",
-    "foundAt": "2026-11-01T06:46:25.416Z"
-   },
-   {
-    "repo": "feder-cr/jev",
-    "topic": "local",
     "foundAt": "2026-11-01T06:46:25.416Z"
    },
    {
@@ -1368,16 +1338,6 @@
    {
     "repo": "RunanywhereAI/trnrt",
     "topic": "local",
-    "foundAt": "2026-11-14T06:58:47.664Z"
-   },
-   {
-    "repo": "llm-lab-org/Multimodal-RAG-Survey",
-    "topic": "knowledge",
-    "foundAt": "2026-11-14T06:58:47.664Z"
-   },
-   {
-    "repo": "Azure-Samples/serverless-chat-langchainjs",
-    "topic": "knowledge",
     "foundAt": "2026-11-14T06:58:47.664Z"
    },
    {
@@ -1933,11 +1893,6 @@
    {
     "repo": "xianshang33/llm-paper-daily",
     "topic": "agents",
-    "foundAt": "2026-11-27T09:02:01.998Z"
-   },
-   {
-    "repo": "THU-BPM/MarkLLM",
-    "topic": "ai",
     "foundAt": "2026-11-27T09:02:01.998Z"
    },
    {
@@ -2911,11 +2866,6 @@
     "foundAt": "2026-12-14T14:51:47.985Z"
    },
    {
-    "repo": "richardr1126/openreader",
-    "topic": "audio",
-    "foundAt": "2026-12-14T14:51:47.985Z"
-   },
-   {
     "repo": "diodiogod/TTS-Audio-Suite",
     "topic": "audio",
     "foundAt": "2026-12-14T14:51:47.985Z"
@@ -2991,11 +2941,6 @@
     "foundAt": "2026-12-15T19:50:03.576Z"
    },
    {
-    "repo": "hgmzhn/manga-translator-ui",
-    "topic": "documents",
-    "foundAt": "2026-12-15T19:50:03.576Z"
-   },
-   {
     "repo": "TheJoeFin/Text-Grab",
     "topic": "documents",
     "foundAt": "2026-12-15T19:50:03.576Z"
@@ -3004,6 +2949,61 @@
     "repo": "HuangZC0419/Label-fast",
     "topic": "documents",
     "foundAt": "2026-12-15T19:50:03.576Z"
+   },
+   {
+    "repo": "modelsphere/modelsphere",
+    "topic": "local",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "Azure-Samples/aisearch-openai-rag-audio",
+    "topic": "knowledge",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "agentgateway/agentgateway",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "cisco-ai-defense/mcp-scanner",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "cloudflare/kitesurf",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "BuilderIO/agent-native",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "callstack/agent-device",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "strands-agents/box",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "aeonfun/diel-cloud",
+    "topic": "coding",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "entireio/cli",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "kody-hq/kody",
+    "topic": "agents",
+    "foundAt": "2026-12-15T23:55:06.463Z"
    }
   ],
   "checked": {
@@ -3312,11 +3312,17 @@
    "gh-qwenaudio-qwen-audio-agent-691688": "2026-12-14T14:51:47.985Z",
    "gh-open-multi-agent-open-multi-agent-72158a": "2026-12-15T19:50:03.576Z",
    "gh-atomicbot-ai-atomic-agent-f18cca": "2026-12-15T19:50:03.576Z",
-   "gh-fikrikarim-parlor-107056": "2026-12-15T19:50:03.576Z"
+   "gh-fikrikarim-parlor-107056": "2026-12-15T19:50:03.576Z",
+   "gh-aws-amazon-sagemaker-examples-af5cf5": "2026-12-15T23:55:06.463Z",
+   "gh-nvidia-generativeaiexamples-17acc6": "2026-12-15T23:55:06.463Z",
+   "gh-vercel-satori-3958d6": "2026-12-15T23:55:06.463Z",
+   "gh-sandai-org-magi-1-8f0769": "2026-12-15T23:55:06.463Z",
+   "gh-topdu-openocr-796917": "2026-12-15T23:55:06.463Z",
+   "gh-go-gitea-gitea-d3f113": "2026-12-15T23:55:06.463Z"
   }
  },
  "mcp": {
-  "cursor": "io.github.yangzichao/mcp-server-overleaf:0.6.4",
+  "cursor": "io.sslip.144.112.72.94.passing-beggar/base-swap-sim:1.0.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -4161,30 +4167,30 @@
    "supermemory": "2026-12-14T14:51:47.985Z",
    "svgrid-svgrid": "2026-12-14T14:51:47.985Z",
    "swarm-board-board": "2026-12-15T19:50:03.576Z",
-   "swarms": "2026-10-24T04:59:36.505Z",
-   "swe-agent": "2026-10-24T04:59:36.505Z",
-   "symvanta-code-graph": "2026-10-24T04:59:36.505Z",
-   "sytecheck-mcp": "2026-10-24T04:59:36.505Z",
-   "tabtree-tabtree": "2026-10-24T04:59:36.505Z",
-   "tapeperp-tape": "2026-10-24T04:59:36.505Z",
-   "taskweaver": "2026-10-24T04:59:36.505Z",
-   "tavily-mcp": "2026-10-24T04:59:36.505Z",
-   "teamwork-mcp": "2026-10-24T04:59:36.505Z",
-   "tectonicplates-tectonic-plates": "2026-10-24T04:59:36.505Z",
-   "tegas-video": "2026-10-24T04:59:36.505Z",
-   "term-forum": "2026-10-24T04:59:36.505Z",
-   "terraform-mcp-server": "2026-10-24T04:59:36.505Z",
-   "tetrees-ex-mcp": "2026-10-24T04:59:36.505Z",
-   "thedploy-deployer": "2026-10-24T04:59:36.505Z",
-   "theservicemarketingguys-audit": "2026-10-24T04:59:36.505Z",
-   "thrifle-mcp": "2026-10-24T04:59:36.505Z",
-   "tickerscout-ticker-scout": "2026-10-24T04:59:36.505Z",
-   "timeprooflabs-forge-arena-wilds": "2026-10-24T04:59:36.505Z",
-   "tokportal-mcp": "2026-10-24T04:59:36.505Z",
-   "tollwarden-tollwarden": "2026-10-24T04:59:36.505Z",
-   "toolhive": "2026-10-24T04:59:36.505Z",
-   "toolyour-mcp": "2026-10-24T04:59:36.505Z",
-   "tradecheck-mcp": "2026-10-24T04:59:36.505Z",
+   "swarms": "2026-12-15T23:55:06.463Z",
+   "swe-agent": "2026-12-15T23:55:06.463Z",
+   "symvanta-code-graph": "2026-12-15T23:55:06.463Z",
+   "sytecheck-mcp": "2026-12-15T23:55:06.463Z",
+   "tabtree-tabtree": "2026-12-15T23:55:06.463Z",
+   "tapeperp-tape": "2026-12-15T23:55:06.463Z",
+   "taskweaver": "2026-12-15T23:55:06.463Z",
+   "tavily-mcp": "2026-12-15T23:55:06.463Z",
+   "teamwork-mcp": "2026-12-15T23:55:06.463Z",
+   "tectonicplates-tectonic-plates": "2026-12-15T23:55:06.463Z",
+   "tegas-video": "2026-12-15T23:55:06.463Z",
+   "term-forum": "2026-12-15T23:55:06.463Z",
+   "terraform-mcp-server": "2026-12-15T23:55:06.463Z",
+   "tetrees-ex-mcp": "2026-12-15T23:55:06.463Z",
+   "thedploy-deployer": "2026-12-15T23:55:06.463Z",
+   "theservicemarketingguys-audit": "2026-12-15T23:55:06.463Z",
+   "thrifle-mcp": "2026-12-15T23:55:06.463Z",
+   "tickerscout-ticker-scout": "2026-12-15T23:55:06.463Z",
+   "timeprooflabs-forge-arena-wilds": "2026-12-15T23:55:06.463Z",
+   "tokportal-mcp": "2026-12-15T23:55:06.463Z",
+   "tollwarden-tollwarden": "2026-12-15T23:55:06.463Z",
+   "toolhive": "2026-12-15T23:55:06.463Z",
+   "toolyour-mcp": "2026-12-15T23:55:06.463Z",
+   "tradecheck-mcp": "2026-12-15T23:55:06.463Z",
    "traderspy-traderspy": "2026-10-24T04:59:36.505Z",
    "trae": "2026-10-24T04:59:36.505Z",
    "trailweights-mcp": "2026-10-24T04:59:36.505Z",
@@ -5604,7 +5610,23 @@
    "cards-dearhuman-dearhuman": "2026-12-15T19:50:03.576Z",
    "care-fysio-discovery": "2026-12-15T19:50:03.576Z",
    "care-vitena-directory": "2026-12-15T19:50:03.576Z",
-   "casa-find-me-sub1-send-email-mcp": "2026-12-15T19:50:03.576Z"
+   "casa-find-me-sub1-send-email-mcp": "2026-12-15T19:50:03.576Z",
+   "cash-u-ucash-pay": "2026-12-15T23:55:06.463Z",
+   "cat-2022-catalunya-2022": "2026-12-15T23:55:06.463Z",
+   "cat-idescat-mcp": "2026-12-15T23:55:06.463Z",
+   "cc-accrue-mcp": "2026-12-15T23:55:06.463Z",
+   "cc-bestaffiliateprograms-directory": "2026-12-15T23:55:06.463Z",
+   "cc-captcha-captchacc": "2026-12-15T23:55:06.463Z",
+   "cc-contexta-contexta-mcp": "2026-12-15T23:55:06.463Z",
+   "cc-easydata-data": "2026-12-15T23:55:06.463Z",
+   "cc-joules-coach": "2026-12-15T23:55:06.463Z",
+   "cc-operandi-operandi": "2026-12-15T23:55:06.463Z",
+   "cc-orionlabsone-orion-agent-kit": "2026-12-15T23:55:06.463Z",
+   "cc-pipic-pipic": "2026-12-15T23:55:06.463Z",
+   "cc-placetobe-events": "2026-12-15T23:55:06.463Z",
+   "cc-rockpool-ai-deals-ai-deals-sentinel": "2026-12-15T23:55:06.463Z",
+   "cc-sendhq-sendhq": "2026-12-15T23:55:06.463Z",
+   "cc-ssave-tiktok-instagram-downloader": "2026-12-15T23:55:06.463Z"
   }
  }
 }
