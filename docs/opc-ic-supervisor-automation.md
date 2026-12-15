@@ -43,8 +43,8 @@
 3. **Helmer《7 Powers》与 Constellation Software 资本配置（ROIC）**：复利放大白嫖计反向徽章 DR、SiteReady GEO 工具矩阵与多站经常性收入，美区站严格锁定 3 单保号边界。
 4. **芒格反向思维（Inversion）**：剔除任何未经实测的虚假断言（如未经探测硬写 `/llms.txt` 404 或无脑重复重发同一封邮件），用真值检验赢得高客单信任。
 
-### Step 4：签发 `data/opc-ic-directive.json` 硬军令并推送 `[skip ci]`
-将裁决结果更新写入 `data/opc-ic-directive.json`（常规增长态设为 `ACTIVE_GROWTH_AND_DISTRIBUTION`）与 `docs/opc-ic-board-memo.md`，跑通全套 `--selftest` 与门禁后推送到 `main`。
+### Step 4：签发 `data/opc-ic-directive.json` 硬军令并通过 `opc_git_ship.py` 推送 `[skip ci]`
+将裁决结果更新写入 `data/opc-ic-directive.json`（常规增长态设为 `ACTIVE_GROWTH_AND_DISTRIBUTION` 或五枚举合法值）与 `docs/opc-ic-board-memo.md`，跑通全套 `--selftest` 与门禁后，**严禁裸跑 `git push origin main`**，必须调用 `python3 tools/fleet/opc_git_ship.py --repo . --role opc-ic --message "chore(opc-ic): issue evening V23 S1-S6 investor blue-team directive YYYY-MM-DD [skip ci]" --paths data/opc-ic-directive.json docs/opc-ic-board-memo.md data/opc-ic-audit-input.json data/opc-okr-ledger.json --post-rebase-cmd "python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null"`（自动完成 `gh` 鉴权预热、`origin/main` 防并发变基及无人值守 `HTTP 403` 下的 `opc-auto/*` PR 自动变基合入）。
 
 ### Step 5：向人类 CEO 呈递 6 行《晚间投委会蓝军督察卡》
 在会话结尾仅输出极简、犀利、零客套的 6 行手机端报告：

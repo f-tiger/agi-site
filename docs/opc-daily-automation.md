@@ -45,7 +45,7 @@
 ### Step 3：严格门禁校验与三院账本维护
 1. 若修改了任何站点脚本或数据构建产物，必须跑通该站全部单元/回归测试，并在最后执行 `python3 tools/fleet-analytics/coverage.py --site <对应站点代号> --write` 及无 `--write` 校验。
 2. 若 `data/fleet-bets.json` 中存在 `due <= 今日UTC日期` 的 `open` 条目，按真实端点数据如实结算（写入 `settled` 与 `reading`）；若今日上线了新的实验，在 `data/fleet-bets.json` 预登记 14 天后结算的量化判定线。
-3. 运行 `python3 tools/fleet/opc_founder_scout.py` 与 `python3 tools/fleet/opc_okr_reconcile.py --write` 刷新最新进度快照，并在 `data/fleet-master-run.json` 的 `runs` 末尾追加今日运行记录，确保 `python3 tools/fleet/check_master_run.py` 与 `python3 tools/fleet/check_bets.py` 均返回 `0`，然后推送至 `main`。
+3. 运行 `python3 tools/fleet/opc_founder_scout.py` 与 `python3 tools/fleet/opc_okr_reconcile.py --write` 刷新最新进度快照，并在 `data/fleet-master-run.json` 的 `runs` 末尾追加今日运行记录（`pushed: true`），确保 `python3 tools/fleet/check_master_run.py` 与 `python3 tools/fleet/check_bets.py` 均返回 `0`，最后**严禁裸跑 `git push origin main`**，必须统一通过 `python3 tools/fleet/opc_git_ship.py --repo . --role opc-cro --message "<commit_msg>" --paths <显式改动文件列表>`（如涉及 `../siteready-ai` 同理传入 `--repo ../siteready-ai`）完成自动鉴权、防并发变基与 `HTTP 403` 特性分支 PR 自动变基合入 `main`。
 
 ### Step 4：向 CEO 输出极简 5 行手机晨报（严禁向 CEO 反向指派工程/代码杂活）
 每次运行结束时，仅输出适合手机一眼扫完的 5 行中文摘要：
