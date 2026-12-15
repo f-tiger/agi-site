@@ -45,3 +45,32 @@ test('both telemetry paths honour initial refusal, privacy flags, QA, storage fa
   r.state.choice='denied';r.click();r.details[0].open=true;r.details[0].toggle();
   assert.equal(r.beacons.length,1);assert.equal(r.business.length,0);
 });
+
+test('DE Kurz-Auswahl tagged Amazon.de links emit affiliate_click while NL ignores non-countryShop links', async () => {
+  const mk = (market) => {
+    const payloads = [], listeners = {};
+    const ctx = {
+      URLSearchParams, Blob,
+      location:{search:'', pathname: market === 'DE' ? '/guide/luftfeuchtigkeit-richtig-messen.html' : '/nl/wonen.html'},
+      localStorage:{getItem:()=>null},
+      navigator:{sendBeacon:(_u, blob)=>payloads.push(blob.text())},
+      document:{body:{dataset:{countryMarket:market}},referrer:'',querySelector:()=>null,
+        querySelectorAll:()=>[],addEventListener:(name, fn)=>listeners[name]=fn},
+      window:{dispatchEvent(){}},
+      CustomEvent:class {constructor(name, options) {this.type=name;this.detail=options?.detail;}},
+    };
+    vm.runInNewContext(source, ctx);
+    listeners.click({target:{closest:()=>({
+      dataset:{storeTag:'getecoback-21', slot:'hero'},
+      href:'https://www.amazon.de/dp/B0G1M6TKD4?tag=getecoback-21',
+    })}});
+    return payloads;
+  };
+  const deEvents = (await Promise.all(mk('DE'))).map(JSON.parse);
+  assert.equal(deEvents.length, 2);
+  assert.equal(deEvents[1].n, 'affiliate_click');
+  assert.equal(deEvents[1].m.source, 'hero');
+  const nlEvents = (await Promise.all(mk('NL'))).map(JSON.parse);
+  assert.equal(nlEvents.length, 1);
+  assert.equal(nlEvents[0].n, 'page_view');
+});

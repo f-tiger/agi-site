@@ -3,10 +3,11 @@
 // All dimensions share the same human/legacy + non-CI predicate and one event scan.
 export const AFFILIATE_SQL = `
 WITH clicks AS (
-  SELECT day, meta,
-    lower(CASE WHEN json_valid(meta) THEN coalesce(json_extract(meta,'$.link_url'),'') ELSE '' END) AS link
+  SELECT day, name, meta, (name='affiliate_click') AS is_aff, (name LIKE 'amz_click:%') AS is_bcn,
+    lower(CASE WHEN json_valid(meta) THEN coalesce(json_extract(meta,'$.link_url'),'') ELSE '' END) AS link,
+    lower(CASE WHEN json_valid(meta) THEN coalesce(json_extract(meta,'$.lt'),'') ELSE '' END) AS bcn_lt
   FROM ev
-  WHERE name='affiliate_click' AND (ua_class IS NULL OR ua_class='human')
+  WHERE (name='affiliate_click' OR name LIKE 'amz_click:%') AND (ua_class IS NULL OR ua_class='human')
     AND page NOT LIKE '/__ci%' AND day >= date('now','-28 days') AND day <= date('now')
 ), destinations AS (
   SELECT *, substr(link, 8 + instr(substr(link,9),'/')) AS target_path, CASE
@@ -15,22 +16,28 @@ WITH clicks AS (
     ELSE 'unknown' END AS market
   FROM clicks
 )
-SELECT COUNT(*) AS legacy_count,
-  coalesce(sum(meta LIKE '%us-market%'),0) AS us_market_count,
-  coalesce(sum(market='us'),0) AS amazon_com_count,
-  coalesce(sum(day < date('now')),0) AS complete_28d,
-  coalesce(sum(day >= date('now','-7 days') AND day < date('now')),0) AS recent_7d,
-  coalesce(sum(day >= date('now','-14 days') AND day < date('now','-7 days')),0) AS previous_7d,
-  coalesce(sum(day = date('now')),0) AS today_partial,
-  coalesce(sum(day < date('now') AND market='de'),0) AS de_28d,
-  coalesce(sum(day < date('now') AND market='us'),0) AS us_28d,
-  coalesce(sum(day < date('now') AND market='unknown'),0) AS unknown_28d,
-  coalesce(sum(day < date('now') AND market!='unknown' AND
+SELECT coalesce(sum(is_aff),0) AS legacy_count,
+  coalesce(sum(is_aff AND meta LIKE '%us-market%'),0) AS us_market_count,
+  coalesce(sum(is_aff AND market='us'),0) AS amazon_com_count,
+  coalesce(sum(is_aff AND day < date('now')),0) AS complete_28d,
+  coalesce(sum(is_aff AND day >= date('now','-7 days') AND day < date('now')),0) AS recent_7d,
+  coalesce(sum(is_aff AND day >= date('now','-14 days') AND day < date('now','-7 days')),0) AS previous_7d,
+  coalesce(sum(is_aff AND day = date('now')),0) AS today_partial,
+  coalesce(sum(is_aff AND day < date('now') AND market='de'),0) AS de_28d,
+  coalesce(sum(is_aff AND day < date('now') AND market='us'),0) AS us_28d,
+  coalesce(sum(is_aff AND day < date('now') AND market='unknown'),0) AS unknown_28d,
+  coalesce(sum(is_aff AND day < date('now') AND market!='unknown' AND
     (target_path LIKE '/dp/%' OR target_path LIKE '/gp/product/%')),0) AS product_28d,
-  coalesce(sum(day < date('now') AND market!='unknown' AND
+  coalesce(sum(is_aff AND day < date('now') AND market!='unknown' AND
     (target_path='/s' OR target_path LIKE '/s?%' OR target_path LIKE '/s/%')),0) AS search_28d,
-  coalesce(sum(day < date('now') AND market!='unknown' AND
+  coalesce(sum(is_aff AND day < date('now') AND market!='unknown' AND
     (target_path='/primegratistesten' OR target_path LIKE '/primegratistesten?%')),0) AS prime_trial_28d,
+  coalesce(sum(is_bcn AND day < date('now')),0) AS beacon_complete_28d,
+  coalesce(sum(is_bcn AND day >= date('now','-7 days') AND day < date('now')),0) AS beacon_recent_7d,
+  coalesce(sum(is_bcn AND day >= date('now','-14 days') AND day < date('now','-7 days')),0) AS beacon_previous_7d,
+  coalesce(sum(is_bcn AND day = date('now')),0) AS beacon_today_partial,
+  coalesce(sum(is_bcn AND day < date('now') AND bcn_lt='dp'),0) AS beacon_dp_28d,
+  coalesce(sum(is_bcn AND day < date('now') AND bcn_lt='s'),0) AS beacon_search_28d,
   date('now','-28 days') AS start_28d,
   date('now','-14 days') AS start_previous_7d,
   date('now','-7 days') AS start_recent_7d,
@@ -62,6 +69,14 @@ export async function affiliateMetrics(db) {
       today_partial: count('today_partial'),
       markets_28d: {de: count('de_28d'), us: count('us_28d'), unknown: count('unknown_28d')},
       destinations_28d: {product, search, prime_trial: prime, other_or_unknown: complete - product - search - prime},
+      winter_cro_beacon: {
+        complete_28d: count('beacon_complete_28d'),
+        recent_7d: count('beacon_recent_7d'),
+        previous_7d: count('beacon_previous_7d'),
+        today_partial: count('beacon_today_partial'),
+        dp_28d: count('beacon_dp_28d'),
+        search_28d: count('beacon_search_28d'),
+      },
       amazon_ordered_items: null,
       amazon_commission: null,
       attribution_note: 'Amazon reports required; site membership orders and affiliate clicks do not measure Amazon sales. Store tags may be shared across sites.'

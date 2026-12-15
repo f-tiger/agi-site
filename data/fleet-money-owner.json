@@ -17,7 +17,26 @@
   "order_mix": "20/20 Indirect(间接连带成交),0 Direct",
   "recent": "2026-11 黑五两单 €180.87 销售额;2026-12-01 单日结算 €9.04",
   "payout_blocked": "未复核(上次记录:Complete your onboarding checklist)",
-  "source": "owner 报告的 PartnerNet 报表,记录于 2026-12-04 会话;共享 tag(ECO+TDS 德语页),非 ECO 独占",
+  "source": "owner 报告的 PartnerNet 报表,累计记录于 2026-12-04 会话,近 7 日明细更新于 2026-12-15 会话;共享 tag(ECO+TDS 德语页),非 ECO 独占",
+  "latest_7d_window": {
+   "window_start": "2026-12-08",
+   "window_end": "2026-12-14",
+   "window_days": 7,
+   "last_updated_cet": "2026-12-15 02:26 CET",
+   "clicks": 4,
+   "daily_clicks": {
+    "2026-12-08": 1,
+    "2026-12-09": 0,
+    "2026-12-10": 1,
+    "2026-12-11": 1,
+    "2026-12-12": 1,
+    "2026-12-13": 0,
+    "2026-12-14": 0
+   },
+   "ordered_items": 0,
+   "dispatched_items": 0,
+   "earnings_eur": 0.0
+  },
   "previous": {
    "window_end": "2026-09-14",
    "window_days": 30,

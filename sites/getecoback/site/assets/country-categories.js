@@ -52,6 +52,11 @@
       send(market === 'DE' ? 'affiliate_click' : 'outbound_choice', {
         source:'country_categories',market,action:'merchant',link_url:link.href
       });
+    } else if (market === 'DE' && (link.dataset.storeTag === 'getecoback-21' ||
+      /^https:\/\/(?:www\.)?amazon\.de\/.*[?&]tag=getecoback-21(?:&|#|$)/i.test(link.href || ''))) {
+      send('affiliate_click', {
+        source:link.dataset.slot || 'country_categories',market,action:'merchant',link_url:link.href
+      });
     } else if (link.dataset.countryAction) {
       if (link.dataset.countryAction === 'scenario_open') action('scenario_open');
       send('outbound_choice', {source:'country_categories',market,

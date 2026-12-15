@@ -4315,7 +4315,10 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
          'if(!a){surf="";return;}'
          'surf=a.closest("#eb-usmarket")?"us-market":'
          'a.closest("#eb-herbst")?"home-herbst":'
-         'a.hasAttribute("data-eb-tp")?"toppick":'
+         '(a.dataset&&a.dataset.choiceAction==="shop")?"moisture-choice":'
+         '(a.hasAttribute("data-eb-tp")||a.closest(".eb-kurz-auswahl"))?"toppick":'
+         'a.closest(".eb-calc-cards")?"calc":'
+         'a.closest(".eb-inline-acc")?"inline":'
          'a.hasAttribute("data-winter-table")?"winter-table":'
          '(a.hasAttribute("data-winter-compare")||a.closest("#eb-models"))?"models":'
          'a.closest("#eb-ac-finder")?"ac-finder":'
@@ -4328,7 +4331,7 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
          'if(!m.source&&surf)m.source=surf;'
          'var u=m.link_url||"",pu=pend&&(pend.link_url||"");'
          'if(pend&&u&&pu&&u!==pu)flush();'
-         'if(pend){for(var k in m){if(m[k]!=null&&pend[k]==null)pend[k]=m[k];}}else{pend={};'
+         'if(pend){for(var k in m){if(m[k]!=null&&(pend[k]==null||(k==="source"&&(pend.source==="inline"||pend.source==="other"||pend.source==="body")&&m.source!=="inline"&&m.source!=="other")))pend[k]=m[k];}}else{pend={};'
          'for(var k2 in m){if(m[k2]!=null)pend[k2]=m[k2];}}'
          'if(pt)clearTimeout(pt);pt=setTimeout(flush,700);};'
          'window.addEventListener("pagehide",flush);'
@@ -4337,21 +4340,14 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
          'var g=window.gtag;window.gtag=function(){try{if(g)g.apply(null,arguments);}catch(e){}'
          'if(arguments[0]==="event"){if(arguments[1]==="affiliate_click")lastAff=+new Date();'
          'send(arguments[1],arguments[2]);}};'
-         # Delegated affiliate-click fallback for inline Amazon links that have no
-         # handler of their own. Most pages already carry a page-level tracker and
-         # the sticky bar has its own, so this defers one tick and stands down if
-         # an affiliate_click was just reported — one click is never counted twice.
+         # Populate pend synchronously on click (no setTimeout 0 race before mobile
+         # Universal Link -> Amazon App visibilitychange/pagehide). Subsequent bubble
+         # listeners on the same click coalesce into pend and upgrade generic source.
          'document.addEventListener("click",function(e){'
          'var a=e.target.closest&&e.target.closest(\'a[href*="amazon."]\');if(!a)return;'
-         # The capture-phase listener above has already worked out which component
-         # the link sits in; this fallback used to throw that away and stamp every
-         # click "inline", so any block without its own handler was invisible in
-         # the funnel — it reported the default even for links the tracker had just
-         # identified. Use the computed surface, keep "inline" only as the genuine
-         # fallback, and carry link_url so the 500 ms de-duplication can compare
-         # actual URLs instead of two blanks.
-         'setTimeout(function(){if(+new Date()-lastAff<500)return;'
-         'if(window.gtag)gtag("event","affiliate_click",{source:surf||"inline",page:location.pathname,link_url:a.href});},0);'
+         'try{if((typeof localStorage!=="undefined"&&localStorage.getItem("fleet_ga4_choice_v1")==="denied")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true)return;}catch(_e){}'
+         'if(+new Date()-lastAff<500)return;'
+         'if(window.gtag)gtag("event","affiliate_click",{source:surf||"inline",page:location.pathname,link_url:a.href});'
          '});})();</script><!--/EB_TRACK-->')
 
 

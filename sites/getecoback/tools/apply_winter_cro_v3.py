@@ -671,15 +671,60 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         return "laundry"
     if slug in ("luftentfeuchter-keller", "wohnmobil-feuchtigkeit-winter", "schimmel-im-keller-entfernen"):
         return "dehum_cellar"
-    if slug in ("luftentfeuchter-ratgeber", "luftentfeuchter-gegen-schimmel", "schimmel-am-fenster", "fenster-beschlagen-innen", "luftfeuchtigkeit-senken") or re.fullmatch(r"luftentfeuchter-\d+-qm", slug):
+    if (
+        slug
+        in (
+            "luftentfeuchter-ratgeber",
+            "luftentfeuchter-gegen-schimmel",
+            "schimmel-am-fenster",
+            "fenster-beschlagen-innen",
+            "luftfeuchtigkeit-senken",
+            "meacodry-arete-one-test",
+            "pro-breeze-luftentfeuchter-test",
+            "luftentfeuchter-stinkt",
+            "luftentfeuchter-zieht-kein-wasser",
+            "schimmel-bad-fugen",
+            "schimmel-kleiderschrank",
+            "schimmel-wand-kommt-wieder",
+        )
+        or re.fullmatch(r"luftentfeuchter-\d+-qm", slug)
+    ):
         return "dehum_living"
-    if slug in ("luftfeuchtigkeit-richtig-messen",):
+    if slug in (
+        "luftfeuchtigkeit-richtig-messen",
+        "lichterkette-stromkosten",
+        "strom-sparen-haushalt",
+        "duschen-kosten-rechner",
+        "luftentfeuchter-dauerbetrieb-stromkosten",
+    ):
         return "measure_hygro"
     if slug in ("smarte-heizkoerperthermostate-lohnen-sich", "heizkoerper-wird-nicht-warm", "nachtabsenkung-heizung"):
         return "thermostat"
-    if slug in ("fenster-zugluft-mietwohnung", "thermovorhang-ratgeber"):
+    if slug in ("fenster-zugluft-mietwohnung", "thermovorhang-ratgeber", "fensterabdichtung-selber-bauen"):
         return "window_seal"
-    if slug in ("homeoffice-warm-bleiben", "infrarotheizung-ratgeber", "heizluefter-stromsparend", "heizkosten-senken-als-mieter", "heizkosten-vergleich-rechner", "stromkosten-rechner", "heizluefter-stromverbrauch") or re.fullmatch(r"heizung-\d+-qm", slug):
+    if (
+        slug
+        in (
+            "homeoffice-warm-bleiben",
+            "infrarotheizung-ratgeber",
+            "infrarotheizung-gegen-schimmel",
+            "infrarotheizung-badezimmer",
+            "infrarotheizung-decke-oder-wand",
+            "infrarotheizung-garage",
+            "infrarotheizung-standgeraet",
+            "infrarotheizung-thermostat",
+            "infrarotheizung-watt-rechner",
+            "schmidbauer-infrarotheizung-test",
+            "heizluefter-stromsparend",
+            "heizluefter-schaltet-sich-aus",
+            "akku-heizluefter",
+            "heizkosten-senken-als-mieter",
+            "heizkosten-vergleich-rechner",
+            "stromkosten-rechner",
+            "heizluefter-stromverbrauch",
+        )
+        or re.fullmatch(r"heizung-\d+-qm", slug)
+    ):
         return "personal_warmth"
     return None
 
@@ -720,9 +765,9 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     if "/assets/winter-cro.js" not in html and "</body>" in html:
         html = html.replace("</body>", '<script defer src="/assets/winter-cro.js"></script></body>', 1)
 
-    # 1. Hero 30-second Kurz-Auswahl (data-slot="hero")
+    # 1. Hero 30-second Kurz-Auswahl (data-slot="hero") — skip if page already owns #schnell-entscheidung WINTER_PICKS
     hero_group = classify_winter_hero(rel_path, slug)
-    if hero_group and "<h1" in html:
+    if hero_group and "<h1" in html and 'id="schnell-entscheidung"' not in html:
         hero_html = render_kurz_auswahl(hero_group)
         # Remove older redundant schnellcheck / cro-scenarios on pages upgraded to Kurz-Auswahl
         html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", _strip_preserving_hh, html, flags=re.S)

@@ -31,6 +31,8 @@ add(-1,ua='bot');add(-1,ua='ci');add(-1,ua='other');add(-1,page='/__ci/affiliate
 add(-1,'https://amazon.com.evil.test/dp/B000000000')
 add(-1,'https://amazon.de/s?k=hygrometer',ua=None)
 add(-1,'https://www.amazon.de/help?next=/dp/B000000000')
+db.execute("INSERT INTO ev VALUES(date('now','-1 days'), 'amz_click:hero:tp50', '/guide/luftfeuchtigkeit-richtig-messen.html', 'human', ?)", (json.dumps(dict(slot='hero',slug='tp50',lt='dp',src='direct')),))
+db.execute("INSERT INTO ev VALUES(date('now','0 days'), 'amz_click:card:tapo', '/guide/lichterkette-stromkosten.html', 'human', ?)", (json.dumps(dict(slot='card',slug='tapo',lt='s',src='youtube')),))
 `);
   const m=await affiliateMetrics(dbFor(data)),d=m.affiliate_diagnostics;
   assert.equal(m.affiliate_click_28d,9);
@@ -40,6 +42,7 @@ add(-1,'https://www.amazon.de/help?next=/dp/B000000000')
   assert.equal(d.recent_7d.clicks,5);assert.equal(d.previous_7d.clicks,2);assert.equal(d.today_partial,1);
   assert.deepEqual(d.markets_28d,{de:5,us:1,unknown:2});
   assert.deepEqual(d.destinations_28d,{product:2,search:2,prime_trial:1,other_or_unknown:3});
+  assert.deepEqual(d.winter_cro_beacon,{complete_28d:1,recent_7d:1,previous_7d:0,today_partial:1,dp_28d:1,search_28d:0});
   assert.equal(d.recent_7d.start,d.previous_7d.end_exclusive);
   assert.equal(d.amazon_ordered_items,null);assert.equal(d.amazon_commission,null);
 });
