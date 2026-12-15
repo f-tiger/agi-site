@@ -4345,7 +4345,6 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
          # listeners on the same click coalesce into pend and upgrade generic source.
          'document.addEventListener("click",function(e){'
          'var a=e.target.closest&&e.target.closest(\'a[href*="amazon."]\');if(!a)return;'
-         'try{if((typeof localStorage!=="undefined"&&localStorage.getItem("fleet_ga4_choice_v1")==="denied")||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true)return;}catch(_e){}'
          'if(+new Date()-lastAff<500)return;'
          'if(window.gtag)gtag("event","affiliate_click",{source:surf||"inline",page:location.pathname,link_url:a.href});'
          '});})();</script><!--/EB_TRACK-->')
