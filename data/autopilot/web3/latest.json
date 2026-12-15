@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14T17:57:40.502Z",
+  "asOf": "2026-12-15T22:04:04.536Z",
   "ok": true,
   "checks": [
     {
@@ -15,6 +15,22 @@
       "ok": true
     },
     {
+      "name": "evidence.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "route.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "reconcile.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "web3.agiscorecard.com",
+      "ok": true
+    },
+    {
       "name": "protocol.agiscorecard.com",
       "ok": true
     },
@@ -23,31 +39,11 @@
       "ok": true
     },
     {
-      "name": "compute.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "calls.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "web3.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "route.agiscorecard.com",
-      "ok": true
-    },
-    {
       "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
-      "name": "reconcile.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "disclosures.agiscorecard.com",
+      "name": "compute.agiscorecard.com",
       "ok": true
     },
     {
@@ -55,7 +51,11 @@
       "ok": true
     },
     {
-      "name": "evidence.agiscorecard.com",
+      "name": "disclosures.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "calls.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-14T17:57:41.409Z",
+      "retrievedAt": "2026-12-15T22:04:05.356Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 46526.1,
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "price": 45143.158074000006,
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1438.1,
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "price": 1397.64,
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.9998845840500001,
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
-          "deviationBps": -1.1541594999986415
+          "price": 0.9998686702,
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
+          "deviationBps": -1.3132979999996852
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.9993,
-          "sourceUpdatedAt": "2026-12-14T17:57:32.000Z",
-          "deviationBps": -7.000000000000339
+          "price": 0.99876,
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
+          "deviationBps": -12.400000000000189
         }
       ],
       "source": {
@@ -110,65 +110,65 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-14T17:57:41.380Z",
+      "retrievedAt": "2026-12-15T22:04:05.048Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-14T17:57:40.993Z"
+          "checkedAt": "2026-12-15T22:04:04.811Z"
         },
         {
           "id": "x402",
           "status": "ok",
-          "checkedAt": "2026-12-14T17:57:40.993Z"
+          "checkedAt": "2026-12-15T22:04:04.811Z"
         },
         {
           "id": "ezkl",
           "status": "ok",
-          "checkedAt": "2026-12-14T17:57:40.993Z"
+          "checkedAt": "2026-12-15T22:04:04.811Z"
         }
       ],
       "items": [
         {
-          "title": "feat(ts/base): align clearing client/server DevX with canonical defaults, spendControls, and ledger helpers (#4725)",
-          "url": "https://github.com/x402-foundation/x402/commit/2581aaab6802bcf5c453579c9fbe94185fd334f1",
-          "publishedAt": "2026-12-14T16:59:12.000Z",
+          "title": "fix(ts/core,mcp,base): release clearing reservations on creation hook failures and track resource delivery (#4723)",
+          "url": "https://github.com/x402-foundation/x402/commit/0bab0907e0cd242e8d88ba26b82bea7e41b6785b",
+          "publishedAt": "2026-12-15T21:38:12.000Z",
           "source": "x402 Foundation repository",
           "sourceId": "x402",
           "kind": "commits",
           "task": "stablecoin"
         },
         {
-          "title": "fix(base): validate payer at init, clarify restart recovery, and add clearing integration tests (#4719)",
-          "url": "https://github.com/x402-foundation/x402/commit/605b11ec51942e475b5f5c2246263a032ffe276a",
-          "publishedAt": "2026-12-14T16:49:51.000Z",
+          "title": "docs(specs): add facilitator insufficient balance reason code (#4745)",
+          "url": "https://github.com/x402-foundation/x402/commit/77357554ef5beeb22cab221559591fa01dfe0eaf",
+          "publishedAt": "2026-12-15T18:17:20.000Z",
           "source": "x402 Foundation repository",
           "sourceId": "x402",
           "kind": "commits",
           "task": "stablecoin"
         },
         {
-          "title": "chore: remove unused operator access key from @x402/base (#4724)",
-          "url": "https://github.com/x402-foundation/x402/commit/5e3bdbb8746fee33554bf877346e48fcd3aee0d5",
-          "publishedAt": "2026-12-14T15:44:22.000Z",
+          "title": "fix(evm): stop reporting gas-starved settles as invalid signatures (#4705)",
+          "url": "https://github.com/x402-foundation/x402/commit/57fbc7c60354598a9609080e986dd6baa4a66c1e",
+          "publishedAt": "2026-12-15T17:19:12.000Z",
           "source": "x402 Foundation repository",
           "sourceId": "x402",
           "kind": "commits",
           "task": "stablecoin"
         },
         {
-          "title": "chore(ts): clean up base clearing checks (#4722)",
-          "url": "https://github.com/x402-foundation/x402/commit/7150f11b15fb606f4a39062418de25d17f897d21",
-          "publishedAt": "2026-12-14T14:26:46.000Z",
+          "title": "fix(evm): report facilitator gas shortfall as its own settle reason (#4605)",
+          "url": "https://github.com/x402-foundation/x402/commit/857f51d9b5718860f5bb4cd26f77063a0eec39f6",
+          "publishedAt": "2026-12-15T16:49:43.000Z",
           "source": "x402 Foundation repository",
           "sourceId": "x402",
           "kind": "commits",
           "task": "stablecoin"
         },
         {
-          "title": "docs: explain how to pair Bazaar discovery examples (#4584)",
-          "url": "https://github.com/x402-foundation/x402/commit/9c233c1ac67c57a2a53915af980580fba5c6a9d4",
-          "publishedAt": "2026-12-14T13:26:40.000Z",
+          "title": "fix(concordium): poll block item status until finalization (#4496)",
+          "url": "https://github.com/x402-foundation/x402/commit/94dbc0cdc757d52243fc9b127923601406258fe6",
+          "publishedAt": "2026-12-15T13:54:34.000Z",
           "source": "x402 Foundation repository",
           "sourceId": "x402",
           "kind": "commits",
@@ -223,134 +223,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-14T17:57:41.942Z",
+      "retrievedAt": "2026-12-15T22:04:05.887Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -2.308374962088411,
-            "from": "2026-12-13T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -2.640848858764533,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -1.9079377840622858,
-            "from": "2026-12-07T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -4.787280097566004,
+            "from": "2026-12-08T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -2.0546106391350127,
-            "from": "2026-12-13T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -1.8303570774912958,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -0.6350649795772823,
-            "from": "2026-12-07T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -2.4318262730993023,
+            "from": "2026-12-08T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": 0.018870036550167057,
-            "from": "2026-12-13T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": 0.01187469340240277,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -0.0005989664237149306,
-            "from": "2026-12-07T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": 0.01592140412831622,
+            "from": "2026-12-08T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:32.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -0.018024043958975167,
-            "from": "2026-12-13T17:00:00.000Z",
-            "to": "2026-12-14T17:57:32.000Z"
+            "percent": -0.0643637541862585,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -0.038455273534387935,
-            "from": "2026-12-07T17:00:00.000Z",
-            "to": "2026-12-14T17:57:32.000Z"
+            "percent": -0.07152490664664723,
+            "from": "2026-12-08T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": 2.0260393103183283,
-            "from": "2026-12-13T17:00:13.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -0.6868014333540229,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -1.1949109042478478,
-            "from": "2026-12-07T17:00:00.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -3.5356801486739475,
+            "from": "2026-12-08T22:00:05.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -2.4834302693240273,
-            "from": "2026-12-13T17:00:13.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -3.107000038690655,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -3.8817583442294246,
-            "from": "2026-12-07T16:59:53.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -9.425076923076926,
+            "from": "2026-12-08T22:00:06.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -1.7167543969326848,
-            "from": "2026-12-13T17:00:13.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -1.3482851005903407,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -8.7710480470787,
-            "from": "2026-12-07T16:59:53.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -9.657332550335573,
+            "from": "2026-12-08T22:00:06.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-14T17:57:33.000Z",
+          "sourceUpdatedAt": "2026-12-15T22:03:59.000Z",
           "day": {
-            "percent": -4.1363748185275995,
-            "from": "2026-12-13T17:00:13.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": 1.3959312715837502,
+            "from": "2026-12-14T22:00:00.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           },
           "week": {
-            "percent": -12.554135161108293,
-            "from": "2026-12-07T16:59:53.000Z",
-            "to": "2026-12-14T17:57:33.000Z"
+            "percent": -15.53438361193008,
+            "from": "2026-12-08T22:00:05.000Z",
+            "to": "2026-12-15T22:03:59.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-14T17:57:42.000Z",
+    "asOf": "2026-12-15T22:04:05.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -361,72 +361,37 @@
   },
   "changes": [
     {
-      "url": "https://github.com/x402-foundation/x402/commit/2581aaab6802bcf5c453579c9fbe94185fd334f1",
-      "title": "feat(ts/base): align clearing client/server DevX with canonical defaults, spendControls, and ledger helpers (#4725)",
+      "url": "https://github.com/x402-foundation/x402/commit/0bab0907e0cd242e8d88ba26b82bea7e41b6785b",
+      "title": "fix(ts/core,mcp,base): release clearing reservations on creation hook failures and track resource delivery (#4723)",
       "task": "stablecoin",
       "kind": "new_since_previous_check",
       "requiresReview": true
     },
     {
-      "url": "https://github.com/x402-foundation/x402/commit/605b11ec51942e475b5f5c2246263a032ffe276a",
-      "title": "fix(base): validate payer at init, clarify restart recovery, and add clearing integration tests (#4719)",
+      "url": "https://github.com/x402-foundation/x402/commit/77357554ef5beeb22cab221559591fa01dfe0eaf",
+      "title": "docs(specs): add facilitator insufficient balance reason code (#4745)",
       "task": "stablecoin",
       "kind": "new_since_previous_check",
       "requiresReview": true
     },
     {
-      "url": "https://github.com/x402-foundation/x402/commit/5e3bdbb8746fee33554bf877346e48fcd3aee0d5",
-      "title": "chore: remove unused operator access key from @x402/base (#4724)",
+      "url": "https://github.com/x402-foundation/x402/commit/57fbc7c60354598a9609080e986dd6baa4a66c1e",
+      "title": "fix(evm): stop reporting gas-starved settles as invalid signatures (#4705)",
       "task": "stablecoin",
       "kind": "new_since_previous_check",
       "requiresReview": true
     },
     {
-      "url": "https://github.com/x402-foundation/x402/commit/7150f11b15fb606f4a39062418de25d17f897d21",
-      "title": "chore(ts): clean up base clearing checks (#4722)",
+      "url": "https://github.com/x402-foundation/x402/commit/857f51d9b5718860f5bb4cd26f77063a0eec39f6",
+      "title": "fix(evm): report facilitator gas shortfall as its own settle reason (#4605)",
       "task": "stablecoin",
       "kind": "new_since_previous_check",
       "requiresReview": true
     },
     {
-      "url": "https://github.com/x402-foundation/x402/commit/9c233c1ac67c57a2a53915af980580fba5c6a9d4",
-      "title": "docs: explain how to pair Bazaar discovery examples (#4584)",
+      "url": "https://github.com/x402-foundation/x402/commit/94dbc0cdc757d52243fc9b127923601406258fe6",
+      "title": "fix(concordium): poll block item status until finalization (#4496)",
       "task": "stablecoin",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
-      "title": "Introducing the Ethereum Kernel",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
-      "title": "PQAI #2: Cryptographic War Mode",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
-      "title": "A security warning about the BN254 curve",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-      "title": "Glamsterdam Hoodi Testnet Reschedule",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
-      "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
-      "task": "protocol-change",
       "kind": "new_since_previous_check",
       "requiresReview": true
     }
