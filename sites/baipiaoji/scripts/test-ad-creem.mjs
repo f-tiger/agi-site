@@ -431,6 +431,51 @@ try{
  assert.equal(ssrfRes.status,422);
  assert.equal((await ssrfRes.json()).code,'rejected_safety');
 
+ // Verify SSRF rejection internal notify maps to SiteReady NotifySchema status ('rejected_pending_refund')
+ {
+  const ssrfNotifyCalls=[];
+  const prevNotifyFetch=globalThis.fetch;
+  globalThis.fetch=async(url,opts={})=>{
+   if(String(url).startsWith('https://siteready.example/')){
+    ssrfNotifyCalls.push({url:String(url),headers:opts.headers,body:JSON.parse(opts.body||'{}')});
+    return new Response(JSON.stringify({ok:true}),{status:200,headers:{'Content-Type':'application/json'}});
+   }
+   return prevNotifyFetch(url,opts);
+  };
+  try{
+   const notifyPending=[];
+   const ssrfNotifyRes=await autoFulfillEndpoint({
+    request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
+     method:'POST',
+     headers:{Authorization:'Bearer '+bridgeSecret,'Content-Type':'application/json'},
+     body:JSON.stringify({
+      action:'fulfill',
+      event_id:'evt_bpj_ssrf_notify_002',
+      event_type:'checkout.completed',
+      product_id:'prod_5wDp6TvjQW1lnPSMG8yypV',
+      tier:'fasttrack29',
+      object:{
+       id:'ch_ssrf_002',
+       order:{id:'ord_ssrf_notify',amount_paid:2900,currency:'USD',status:'paid'},
+       custom_fields:[{key:'toolName',text:{value:'Local Admin'}},{key:'toolUrl',text:{value:'http://127.0.0.1:8080/internal'}}]
+      }
+     })
+    }),
+    env:{...bridgeEnv,BPJ_NOTIFY_URL:'https://siteready.example/api/internal/bpj-creem-verify'},
+    waitUntil:p=>notifyPending.push(p)
+   });
+   assert.equal(ssrfNotifyRes.status,422);
+   await Promise.all(notifyPending);
+   assert.equal(ssrfNotifyCalls.length,1);
+   assert.equal(ssrfNotifyCalls[0].body.status,'rejected_pending_refund');
+   assert.ok(['live','rejected_pending_refund','revoked'].includes(ssrfNotifyCalls[0].body.status));
+   assert.equal(ssrfNotifyCalls[0].body.order_id,'ord_ssrf_notify');
+   assert.ok(ssrfNotifyCalls[0].body.reject_reason);
+  }finally{
+   globalThis.fetch=prevNotifyFetch;
+  }
+ }
+
  const underpayRes=await autoFulfillEndpoint({
   request:new Request('https://baipiaoji.com/api/vendor-auto-fulfill',{
    method:'POST',

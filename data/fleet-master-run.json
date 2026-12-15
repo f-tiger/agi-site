@@ -1,85 +1,93 @@
 {
- "note": "每日总任务运行记录,heartbeat 由 tools/fleet/check_master_run.py 检查",
- "runs": [
-  {
-   "at": "2026-09-27T14:09:07Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "git",
-   "blocks": "0-connectivity-check",
-   "note": "带仓库启动的会话;验证能否直接推 main"
-  },
-  {
-   "at": "2026-09-28T04:00:33Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "git",
-   "blocks": "A,B,C,D,E,G,H,周一:odds+分发+周报",
-   "note": "2 线结算、停 Reddit 未鉴权读取、odds #5、cursor 付费档;F SunWatch 未改代码、sellSomething 周循环未做"
-  },
-  {
-   "at": "2026-12-09T08:16:45Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "git",
-   "blocks": "OPC-OKR-baseline,G1-G4-reconcile,Phase1-6-live-80-80",
-   "note": "落盘 data/opc-okr-ledger.json 30天北极星账本与 opc_okr_reconcile.py；实网 80/80 PASS、151条逾期赌注清零、恢复每日主任务基准心跳"
-  },
-  {
-   "at": "2026-12-09T08:29:04Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day1,P0-agiscorecard-owner-alerts-cache",
-   "note": "P0一刀：为 agiscorecard /api/owner-alerts (1800s) 与 /api/experiment (300s) 加装 aggregateCache 并命中 pageviews_human 覆盖索引；归档 docs/opc-daily-automation.md 并登记 14 天验证线 agi-owner-alerts-d1-cache-1223"
-  },
-  {
-   "at": "2026-12-09T23:07:09Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day1-Evening,Gate0-P0-tds-d1-aggregate-cache",
-   "note": "遵蓝军 ic-2026-12-09-2200-v12 Gate0 P0 急救：因 22:58Z d1-budget 仍 74.0% 红灯且 dollscout-events 居高不下（391k/416q），零前端 UI 改动将 thedollscout aggregate-cache 默认 TTL 300s→1800s（并加并发去重，shopping/collector 分别保 300s/600s 满足 15m 报表契约），为 paid-laundry-operating 接入 1800s 私有缓存，登记 14 天验证线 tds-aggregate-cache-d1-1223"
-  },
-  {
-   "at": "2026-12-10T23:09:44Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day2,Gate1-ZeroUI-ASIN-Sync,IndexNow-19URLs,Heartbeat-CMO-Recovery",
-   "note": "严守 ic-2026-12-10-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零前端改码：1) 恢复滞后调度 cmo-revenue-monitor (23:07Z, Creem=$0.00/排除$0测试单1笔, pilot_990_v2_fasttrack 已发10/30且≤15/日, 并自愈BPJ Web3监听) 与 fleet-heartbeat (23:08Z), 拿到 ea59ee5 跨日新快照证实今日 D1 读配速自88.0%骤降至48.4%(dollscout 507k→148k, agiscorecard 1.32M→300k)；2) 唯一零UI数据与水道单刀：5门禁 sync_asins.py --browser --refresh --apply 核验60款已验证ASIN全绿，8款德站冬季缺ASIN型号遇Amazon 503保持诚实/s?k=兜底；3) 推送DE 9页(含12-13赌注/guide/schimmel-am-fenster.html)+US 5个无.html规范页+SiteReady 5页(/benchmarks,/eu-battery等)共19 URL至IndexNow均获HTTP 200；4) 核查发现 siteready-ai ci.yml test:e2e 未设ci_probe导致 webFunnel 8/16/8 虚胖，已剥离并留待下次无冻结治理。"
-  },
-  {
-   "at": "2026-12-11T23:10:35Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day3,Gate1-ZeroUI-E2E-Telemetry-Isolation,ASIN-Sync-IndexNow-12URLs,Heartbeat-CMO-Recovery",
-   "note": "严守 ic-2026-12-11-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零生产UI改码：1) 完成Step 0 D1配速与共用DB审计：触发 fleet-heartbeat ba997f3 (23:08:59Z, 今日23.15h全天D1读配速骤降至32.2%<55%警戒线, 不触发Gate0盲动改码; 定位 baipiaoji-hits D1扫描来自(d,ev)8路28d重扫且ecoback-events今查激增969→5066疑似siteready-ai GTM_LIVE_DISPATCH_ENABLED=true巡检共用DB_EU所致)；2) 完成Step 1零UI隔离单刀：在 siteready-ai/tests/e2e/global-setup.ts (commit 71cc05c, CI 48895192341全绿)注入 SITEReady_MCP_TELEMETRY_URL=disabled，实网复验 webFunnel 维持17/34/17零新增；3) 德站5门禁 Chromium ASIN 核验60款全绿(Amazon.de遇503保留诚实/s?k=兜底, 0幻觉)，并推DE(2)+US无.html(5)+SiteReady(5)共12个高意图规范URL至IndexNow全部HTTP 200；4) 触发 cmo-revenue-monitor ef519cc (Creem=$0.00/排除$0测试单1, pilot_990_v2_fasttrack 今发10≤15/日且20/30未转化, 真实MCP审计20/1369) 并预审12-13/12-14到期赌注(均未扩张)，verify_fleet_live 77 PASS/1 WARN(skip-checkout)/0 FAIL。"
-  },
-  {
-   "at": "2026-12-13T02:10:29Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day4,Gate0-REVERT_REQUIRED-d1_budget,ECO-Isolation-Fix-Live,Bets-Settled",
-   "note": "命中 Gate 0 (REVERT_REQUIRED + getecoback 线上隔离 FAIL)：1) 手术回滚 tools/fleet/d1_budget.py 至 c9396c0~1 (08a3245，保留 worker.js GROUP BY +name 与 baipiaoji hits_ev_d 索引)，--selftest 20项全过；派发 heartbeat (eff7487) 验证 2026-12-13 (1.96h) 全量索引后 D1 推算日读占比仅 31.8% (<=55%)，昨日 69.7% 系索引前历史旧账单，未盲动额外 D1 缓存；2) 定位 c3d1bea 通过 apply_winter_cro_v3.py 向 getecoback 首页注入跨站 siteready 横幅触发 consumer_site_isolation FAIL，排除 index.html/en/index.html 跨站横幅并清除残留桥接块 (5b45746)，覆盖率/budget-routing/verify_getecoback 全绿且 deploy-getecoback (49054166841) 上线后 verify_fleet_live.py --skip-checkout 复验 PASS=77/WARN=1/FAIL=0；3) 诚实结算到期赌注 eco-schimmel-fenster-1213 为 insufficient (不扩页)，更新 OKR 账本并同步观测 pilot_990_v2_fasttrack 已触达 30/30 零转化熔断线；严格遵守命中即止未混入 ASIN 同步或 CMO 脚本修改。"
-  },
-  {
-   "at": "2026-12-14T01:30:30Z",
-   "repo_ok": true,
-   "pushed": true,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day5,V24-ActiveGrowth-Step0,Creem-3Line-Partitions,WebFunnel-E2E-Cleanup,OKR-Reconcile",
-   "note": "1) 领受 ic-2026-12-13-2200-v24 (ACTIVE_GROWTH_AND_DISTRIBUTION) 并实跑 fleet-heartbeat (49176371642)：31站全200、AI爬虫0拦截、今日D1推算日读降至24.4%；2) 补齐 Creem 三收费线分账 (eb1807d) 与全7个SiteReady MCP工具上报；3) 主动根治 SiteReady Web 漏斗 E2E 假数污染：siteready-ai (c7d540c, CI 49192010581 & MCP Guard 49192010549 全绿) 拦截非 production/CREEM_MOCK_MODE/CREEM_TEST_MODE/localhost/Node脚本UA；agi-site (722a1de) 在 sr-mcp-telemetry.js + run_cmo_loop.mjs 剔除 2026-12-12 前68条历史E2E脏行并披露；实跑 cmo-revenue-monitor (49192047640, feb1ee4) 验证 siteReadyWeb7d 已归真为 0扫描/0拉起/0解锁 (preCleanE2eRowsExcluded=68)、7/7轨道全绿、真MCP审计40次，刷新 opc-okr-ledger.json 同步推送 main。"
-  },
-  {
-   "at": "2026-12-14T23:28:00Z",
-   "repo_ok": true,
-   "pushed": false,
-   "via": "antigravity-automation",
-   "blocks": "OPC-Day6,SAMPLE_LOCK_HOLD-ClosingSurgery,BPJ-AutoFulfill-29-79,Bets-Settled,D1-OKR-Reconcile",
-   "note": "严守 ic-2026-12-14-2200-v23 (SAMPLE_LOCK_HOLD)：1) Step 0 触发 fleet-heartbeat (49415075064/18b9b85) 与 cmo-revenue-monitor (49415319323/a87e00a) 证实昨日 12-13 全天 D1 读 24.2%、今日 23.04h 仅 8.4% (verdict=ok)，Creem 三线实付仍 $0.00 (剔 1 笔 $0 测试单)、真 MCP 审计 49 次；并补跑 bpj-ad-watch (49419498966) 与 tds-indexnow (49419503357)；2) 严格在 approved_closing_surgery 白名单内补建 baipiaoji /api/vendor-auto-fulfill (BPJ_AUTO_FULFILL_SECRET 定长鉴权、SSRF/安全校验、$29/$79 零人工审核自动上架与退款撤回) 并打通 ad-commerce/ad-draft/build.mjs 3档 SKU 选档与首页精选赞助区，单测 + Playwright 浏览器 E2E + GA4 coverage (6138/6150) 全过；3) 诚实结算到期赌注 after35-reveal-1214 为 insufficient（ai_ref=0/仅6次google搜索，缺 D1 contact_reveal 与 Bing AI 导出），登记 14 天线 bpj-creem-29-79-auto-fulfill-1228 并维持 EcoBack 19 缺 ASIN 诚实 /s?k= 兜底（49388473711 已核）；因容器环境 POST git-receive-pack 返回 HTTP 403，已将完整 [deploy] 提交备妥于本地 main 待操作者推送。"
-  }
- ]
+  "note": "每日总任务运行记录,heartbeat 由 tools/fleet/check_master_run.py 检查",
+  "runs": [
+    {
+      "at": "2026-09-27T14:09:07Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "git",
+      "blocks": "0-connectivity-check",
+      "note": "带仓库启动的会话;验证能否直接推 main"
+    },
+    {
+      "at": "2026-09-28T04:00:33Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "git",
+      "blocks": "A,B,C,D,E,G,H,周一:odds+分发+周报",
+      "note": "2 线结算、停 Reddit 未鉴权读取、odds #5、cursor 付费档;F SunWatch 未改代码、sellSomething 周循环未做"
+    },
+    {
+      "at": "2026-12-09T08:16:45Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "git",
+      "blocks": "OPC-OKR-baseline,G1-G4-reconcile,Phase1-6-live-80-80",
+      "note": "落盘 data/opc-okr-ledger.json 30天北极星账本与 opc_okr_reconcile.py；实网 80/80 PASS、151条逾期赌注清零、恢复每日主任务基准心跳"
+    },
+    {
+      "at": "2026-12-09T08:29:04Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day1,P0-agiscorecard-owner-alerts-cache",
+      "note": "P0一刀：为 agiscorecard /api/owner-alerts (1800s) 与 /api/experiment (300s) 加装 aggregateCache 并命中 pageviews_human 覆盖索引；归档 docs/opc-daily-automation.md 并登记 14 天验证线 agi-owner-alerts-d1-cache-1223"
+    },
+    {
+      "at": "2026-12-09T23:07:09Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day1-Evening,Gate0-P0-tds-d1-aggregate-cache",
+      "note": "遵蓝军 ic-2026-12-09-2200-v12 Gate0 P0 急救：因 22:58Z d1-budget 仍 74.0% 红灯且 dollscout-events 居高不下（391k/416q），零前端 UI 改动将 thedollscout aggregate-cache 默认 TTL 300s→1800s（并加并发去重，shopping/collector 分别保 300s/600s 满足 15m 报表契约），为 paid-laundry-operating 接入 1800s 私有缓存，登记 14 天验证线 tds-aggregate-cache-d1-1223"
+    },
+    {
+      "at": "2026-12-10T23:09:44Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day2,Gate1-ZeroUI-ASIN-Sync,IndexNow-19URLs,Heartbeat-CMO-Recovery",
+      "note": "严守 ic-2026-12-10-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零前端改码：1) 恢复滞后调度 cmo-revenue-monitor (23:07Z, Creem=$0.00/排除$0测试单1笔, pilot_990_v2_fasttrack 已发10/30且≤15/日, 并自愈BPJ Web3监听) 与 fleet-heartbeat (23:08Z), 拿到 ea59ee5 跨日新快照证实今日 D1 读配速自88.0%骤降至48.4%(dollscout 507k→148k, agiscorecard 1.32M→300k)；2) 唯一零UI数据与水道单刀：5门禁 sync_asins.py --browser --refresh --apply 核验60款已验证ASIN全绿，8款德站冬季缺ASIN型号遇Amazon 503保持诚实/s?k=兜底；3) 推送DE 9页(含12-13赌注/guide/schimmel-am-fenster.html)+US 5个无.html规范页+SiteReady 5页(/benchmarks,/eu-battery等)共19 URL至IndexNow均获HTTP 200；4) 核查发现 siteready-ai ci.yml test:e2e 未设ci_probe导致 webFunnel 8/16/8 虚胖，已剥离并留待下次无冻结治理。"
+    },
+    {
+      "at": "2026-12-11T23:10:35Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day3,Gate1-ZeroUI-E2E-Telemetry-Isolation,ASIN-Sync-IndexNow-12URLs,Heartbeat-CMO-Recovery",
+      "note": "严守 ic-2026-12-11-2200-v23 CODE_FREEZE_DISTRIBUTION_ONLY 零生产UI改码：1) 完成Step 0 D1配速与共用DB审计：触发 fleet-heartbeat ba997f3 (23:08:59Z, 今日23.15h全天D1读配速骤降至32.2%<55%警戒线, 不触发Gate0盲动改码; 定位 baipiaoji-hits D1扫描来自(d,ev)8路28d重扫且ecoback-events今查激增969→5066疑似siteready-ai GTM_LIVE_DISPATCH_ENABLED=true巡检共用DB_EU所致)；2) 完成Step 1零UI隔离单刀：在 siteready-ai/tests/e2e/global-setup.ts (commit 71cc05c, CI 48895192341全绿)注入 SITEReady_MCP_TELEMETRY_URL=disabled，实网复验 webFunnel 维持17/34/17零新增；3) 德站5门禁 Chromium ASIN 核验60款全绿(Amazon.de遇503保留诚实/s?k=兜底, 0幻觉)，并推DE(2)+US无.html(5)+SiteReady(5)共12个高意图规范URL至IndexNow全部HTTP 200；4) 触发 cmo-revenue-monitor ef519cc (Creem=$0.00/排除$0测试单1, pilot_990_v2_fasttrack 今发10≤15/日且20/30未转化, 真实MCP审计20/1369) 并预审12-13/12-14到期赌注(均未扩张)，verify_fleet_live 77 PASS/1 WARN(skip-checkout)/0 FAIL。"
+    },
+    {
+      "at": "2026-12-13T02:10:29Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day4,Gate0-REVERT_REQUIRED-d1_budget,ECO-Isolation-Fix-Live,Bets-Settled",
+      "note": "命中 Gate 0 (REVERT_REQUIRED + getecoback 线上隔离 FAIL)：1) 手术回滚 tools/fleet/d1_budget.py 至 c9396c0~1 (08a3245，保留 worker.js GROUP BY +name 与 baipiaoji hits_ev_d 索引)，--selftest 20项全过；派发 heartbeat (eff7487) 验证 2026-12-13 (1.96h) 全量索引后 D1 推算日读占比仅 31.8% (<=55%)，昨日 69.7% 系索引前历史旧账单，未盲动额外 D1 缓存；2) 定位 c3d1bea 通过 apply_winter_cro_v3.py 向 getecoback 首页注入跨站 siteready 横幅触发 consumer_site_isolation FAIL，排除 index.html/en/index.html 跨站横幅并清除残留桥接块 (5b45746)，覆盖率/budget-routing/verify_getecoback 全绿且 deploy-getecoback (49054166841) 上线后 verify_fleet_live.py --skip-checkout 复验 PASS=77/WARN=1/FAIL=0；3) 诚实结算到期赌注 eco-schimmel-fenster-1213 为 insufficient (不扩页)，更新 OKR 账本并同步观测 pilot_990_v2_fasttrack 已触达 30/30 零转化熔断线；严格遵守命中即止未混入 ASIN 同步或 CMO 脚本修改。"
+    },
+    {
+      "at": "2026-12-14T01:30:30Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day5,V24-ActiveGrowth-Step0,Creem-3Line-Partitions,WebFunnel-E2E-Cleanup,OKR-Reconcile",
+      "note": "1) 领受 ic-2026-12-13-2200-v24 (ACTIVE_GROWTH_AND_DISTRIBUTION) 并实跑 fleet-heartbeat (49176371642)：31站全200、AI爬虫0拦截、今日D1推算日读降至24.4%；2) 补齐 Creem 三收费线分账 (eb1807d) 与全7个SiteReady MCP工具上报；3) 主动根治 SiteReady Web 漏斗 E2E 假数污染：siteready-ai (c7d540c, CI 49192010581 & MCP Guard 49192010549 全绿) 拦截非 production/CREEM_MOCK_MODE/CREEM_TEST_MODE/localhost/Node脚本UA；agi-site (722a1de) 在 sr-mcp-telemetry.js + run_cmo_loop.mjs 剔除 2026-12-12 前68条历史E2E脏行并披露；实跑 cmo-revenue-monitor (49192047640, feb1ee4) 验证 siteReadyWeb7d 已归真为 0扫描/0拉起/0解锁 (preCleanE2eRowsExcluded=68)、7/7轨道全绿、真MCP审计40次，刷新 opc-okr-ledger.json 同步推送 main。"
+    },
+    {
+      "at": "2026-12-14T23:28:00Z",
+      "repo_ok": true,
+      "pushed": false,
+      "via": "antigravity-automation",
+      "blocks": "OPC-Day6,SAMPLE_LOCK_HOLD-ClosingSurgery,BPJ-AutoFulfill-29-79,Bets-Settled,D1-OKR-Reconcile",
+      "note": "严守 ic-2026-12-14-2200-v23 (SAMPLE_LOCK_HOLD)：1) Step 0 触发 fleet-heartbeat (49415075064/18b9b85) 与 cmo-revenue-monitor (49415319323/a87e00a) 证实昨日 12-13 全天 D1 读 24.2%、今日 23.04h 仅 8.4% (verdict=ok)，Creem 三线实付仍 $0.00 (剔 1 笔 $0 测试单)、真 MCP 审计 49 次；并补跑 bpj-ad-watch (49419498966) 与 tds-indexnow (49419503357)；2) 严格在 approved_closing_surgery 白名单内补建 baipiaoji /api/vendor-auto-fulfill (BPJ_AUTO_FULFILL_SECRET 定长鉴权、SSRF/安全校验、$29/$79 零人工审核自动上架与退款撤回) 并打通 ad-commerce/ad-draft/build.mjs 3档 SKU 选档与首页精选赞助区，单测 + Playwright 浏览器 E2E + GA4 coverage (6138/6150) 全过；3) 诚实结算到期赌注 after35-reveal-1214 为 insufficient（ai_ref=0/仅6次google搜索，缺 D1 contact_reveal 与 Bing AI 导出），登记 14 天线 bpj-creem-29-79-auto-fulfill-1228 并维持 EcoBack 19 缺 ASIN 诚实 /s?k= 兜底（49388473711 已核）；因容器环境 POST git-receive-pack 返回 HTTP 403，已将完整 [deploy] 提交备妥于本地 main 待操作者推送。"
+    },
+    {
+      "at": "2026-12-15T23:40:57Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "IC-Surgery+S2-Bridge+S3-CI+S6-Bets",
+      "note": "执行22:00蓝军SAMPLE_LOCK_HOLD外科收口：修复vendor-auto-fulfill拒付状态为rejected_pending_refund并补全test-ad-creem与CI门禁；为bpj-ad-watch及deploy-baipiaoji reach/claims导出注入FleetAnalyticsProbe并单测Step57/Step109(manju外源告警)与fleet-heartbeat诊断；按实盘算力结算3笔到期Bing赌注并刷新OKR账本"
+    }
+  ]
 }

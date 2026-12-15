@@ -154,7 +154,7 @@ jobs:
 
       - name: Export reach snapshot from /api/reach (scheduled runs only)
         if: (github.event_name != 'push') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
-        run: node scripts/reach-export.mjs
+        run: node --import ./scripts/probe-ua-preload.mjs scripts/reach-export.mjs
         continue-on-error: true
 
       # 厂商认领层导出（2026-09-26）：/api/claim?export=1 → data/claims.json（已验证认领 + 排队中的厂商更正，零 PII，
@@ -162,7 +162,7 @@ jobs:
       # ~0.05 分/次，挂已有 schedule；产出随 `git add data/` 那步提交。
       - name: Export vendor claims from /api/claim (scheduled runs only)
         if: (github.event_name != 'push') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
-        run: node scripts/claims-export.mjs
+        run: node --import ./scripts/probe-ua-preload.mjs scripts/claims-export.mjs
         continue-on-error: true
 
       # 付费档缺口探针（2026-09-16）：219 个工具里 109 个只差 limits.paid 一个字段，
@@ -279,6 +279,7 @@ jobs:
       - name: Checkout and delivery integration (SQLite, no network)
         run: |
           node scripts/test-ad-commerce.mjs
+          node scripts/test-ad-creem.mjs
           node scripts/test-ad-web3.mjs
           node scripts/test-membership.mjs
           node scripts/test-codex-efficiency.mjs
@@ -604,7 +605,7 @@ jobs:
           REAL_NODE=$(command -v node)
           REAL_CURL=$(command -v curl)
           mkdir -p /tmp/bpj-probe-bin
-          printf '#!/usr/bin/env bash\nexec "%s" --import "file://%s/sites/baipiaoji/scripts/probe-ua-preload.mjs" "$@"\n' "$REAL_NODE" "$GITHUB_WORKSPACE" > /tmp/bpj-probe-bin/node
+          printf '#!/usr/bin/env bash\nexec "%s" --import "file://%s/sites/baipiaoji/scripts/probe-ua-preload.mjs" --import "file://%s/sites/agiscorecard/tools/probe-ua-preload.mjs" "$@"\n' "$REAL_NODE" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" > /tmp/bpj-probe-bin/node
           printf '#!/usr/bin/env bash\nexport BPJ_REAL_CURL="%s"\nexec python3 "%s/sites/baipiaoji/scripts/probe-curl-wrapper.py" "$@"\n' "$REAL_CURL" "$GITHUB_WORKSPACE" > /tmp/bpj-probe-bin/curl
           chmod +x /tmp/bpj-probe-bin/node /tmp/bpj-probe-bin/curl
           echo "/tmp/bpj-probe-bin" >> "$GITHUB_PATH"
@@ -632,10 +633,22 @@ jobs:
       - name: Verify live GA4 coverage and analytics asset version
         working-directory: ${{ github.workspace }}
         run: |
-          node tools/fleet-analytics/verify-live.mjs bpj
-          node sites/baipiaoji/scripts/verify-public-engagement-live.mjs
-          node sites/baipiaoji/scripts/verify-video-search-live.mjs
-          node tools/fleet-account/verify-live.mjs bpj
+          run_v() {
+            local out status
+            set +e
+            out=$("$@" 2>&1)
+            status=$?
+            set -e
+            printf '%s\n' "$out"
+            if [ "$status" -ne 0 ]; then
+              echo "::error::Step 57 failed ($*): $(printf '%s' "$out" | tail -n 12 | tr '\n' ' ')"
+              exit "$status"
+            fi
+          }
+          run_v node tools/fleet-analytics/verify-live.mjs bpj
+          run_v node sites/baipiaoji/scripts/verify-public-engagement-live.mjs
+          run_v node sites/baipiaoji/scripts/verify-video-search-live.mjs
+          run_v node tools/fleet-account/verify-live.mjs bpj
 
       - name: Verify public asset bypass and private page protection
         working-directory: ${{ github.workspace }}
@@ -1388,7 +1401,15 @@ jobs:
           check "广告库存面" "${{ steps.st_ads.outcome }}"
           check "MCP 发现探针" "${{ steps.mcp_discovery.outcome }}"
           check "GitHub/MCP 每日目录扩展" "${{ steps.catalog_sync.outcome }}"
-          check "漫剧每日自动采集" "${{ steps.manju_sync.outcome }}"
+          if [ "${{ steps.manju_sync.outcome }}" = "failure" ]; then
+            if node -e "const s=JSON.parse(require('fs').readFileSync('sites/baipiaoji/data/manju-sync-status.json','utf8')); process.exit(s.status==='failed' && !s.diagnostic ? 0 : 1);" 2>/dev/null; then
+              echo "::warning::漫剧外部源（hongguoduanju.com）不可达；保留上次已核实目录，非本仓自测失败"
+            else
+              check "漫剧每日自动采集" "${{ steps.manju_sync.outcome }}"
+            fi
+          else
+            check "漫剧每日自动采集" "${{ steps.manju_sync.outcome }}"
+          fi
           check "每日目录数据持久化" "${{ steps.catalog_commit.outcome }}"
           check "变更清单回写" "${{ steps.manifest.outcome }}"
           if [ "$BPJ_RECEIPTS_RECOVERY" = "true" ] && [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then

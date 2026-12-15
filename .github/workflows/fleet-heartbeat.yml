@@ -449,7 +449,16 @@ jobs:
       - name: Assert every sitemap URL is a destination, not a redirect
         id: smguard
         continue-on-error: true
-        run: python3 tools/fleet/sitemap_guard.py
+        run: |
+          set +e
+          out=$(python3 tools/fleet/sitemap_guard.py 2>&1)
+          st=$?
+          set -e
+          printf '%s\n' "$out"
+          if [ "$st" -ne 0 ]; then
+            echo "::error::sitemap_guard failed: $(printf '%s\n' "$out" | grep -E 'ERR|FAIL|->|301|302|307|308|403|404|500|noindex|baipiaoji' | tail -n 10 | tr '\n' ' ')"
+            exit "$st"
+          fi
 
       # 舰队互学矩阵(每周一,脚本自己判星期,不新增 cron):同一套判据打在 14 个站上,
       # 谁在哪条已验证做法上最好、谁缺它,一张表看完。第一次跑就推翻了直觉——
