@@ -1146,19 +1146,25 @@ jobs:
           ' "$r"
           echo "✅ /api/reach 在位：ok、计数、paths、窗口参数、零行级数据、国家面过 k 匿名下限"
 
-      # 广告库存面（2026-09-16 上线当日补自检）。断言的是**事故的形状**：
-      # 这块唯一会静默坏掉的方式是「位子没渲染到工具页上」或「渲染了但触达数没接上」——
-      # 两者线上都看不出来（没有广告时本来就只有一行自售文案），而工具页承担全站 2/3 的真人触达。
-      # 第三条断言 rel="sponsored nofollow noopener"：它掉了不是少个属性，是整站可能被判链接方案。
+      # 广告库存面（2026-09-16 上线当日补自检；2026-12-15 切换为权益与覆盖矩阵，禁对外透出小样本原始点击数）。
+      # 断言的是**事故的形状**：
+      # ① 工具页仍有广告位与空位自售权益入口，且不对外透出小样本原始浏览数字；
+      # ② 广告链接必带 rel="sponsored nofollow noopener"（掉了整站可能被判链接方案）；
+      # ③ 投放页渲染 4 大核心权益与 14 板块覆盖工具页矩阵，且绝不回流小样本点击表。
       - name: Self-test ad inventory surface
         id: st_ads
         run: |
           p=$(curl -sL -m 25 'https://baipiaoji.com/tools/grok.html')
           echo "$p" | grep -q 'data-ad-tool="grok"' || { echo "::error::工具页没有广告位（全站 2/3 触达无库存）"; exit 1; }
-          echo "$p" | grep -Eq 'var R=[1-9][0-9]*, P=true' || { echo "::error::工具页广告位未接上该页真实触达数（应为 R=<正整数>, P=true）"; exit 1; }
+          echo "$p" | grep -q 'ad-house' || { echo "::error::工具页广告位缺少空位自售权益入口"; exit 1; }
+          if echo "$p" | grep -Eq '带来源页面浏览|referred page-view'; then
+            echo "::error::工具页广告位仍在对外透出小样本原始浏览数字"; exit 1; fi
           echo "$p" | grep -q 'rel="sponsored nofollow noopener"' || { echo "::error::广告链接缺 rel=sponsored nofollow noopener"; exit 1; }
           a=$(curl -sL -m 25 'https://baipiaoji.com/advertise.html')
-          echo "$a" | grep -q '触达最高的工具页' || { echo "::error::投放页缺单页库存表"; exit 1; }
+          echo "$a" | grep -q '为什么在白嫖计投放' || { echo "::error::投放页缺 4 大核心权益区块"; exit 1; }
+          echo "$a" | grep -q '全站投放板块与覆盖工具页矩阵' || { echo "::error::投放页缺全站投放板块与覆盖工具页矩阵"; exit 1; }
+          if echo "$a" | grep -Eq '数字小就是小|各板块历史页面浏览|触达最高的工具页'; then
+            echo "::error::投放页仍在对外透出小样本原始点击数"; exit 1; fi
           r=$(curl -s -m 20 'https://baipiaoji.com/api/ads?cat=chat&lang=zh')
           echo "$r" | head -c 200; echo
           echo "$r" | grep -Eq '"ok":[[:space:]]*true' || { echo "::error::/api/ads 未返回 ok"; exit 1; }
@@ -1176,7 +1182,7 @@ jobs:
           if echo "$doc" | grep -q '"wallet":true' && echo "$doc" | grep -q '"claim_secret":false'; then
             echo "::error::钱包轨半通电：ADS_WALLET 已设但 ADS_WATCH_SECRET 未设——链上轮询无法回写，付款后不会上架"; exit 1; fi
           echo "$doc" | grep -q '"selling":true' && echo "💰 收款已通电" || echo "ℹ️ 收款未开通（投放页显示未开售，属预期状态）"
-          echo "✅ 广告库存面在位：工具页有位、触达数已接、rel 合规、投放页有库存表、/api/ads 可读、收款体检已跑"
+          echo "✅ 广告库存面在位：工具页有位、无小样本原始点击泄露、rel 合规、投放页权益与覆盖矩阵在位、/api/ads 可读、收款体检已跑"
 
       # sitemap 的 URL 必须是终点(2026-09-15 修复):Cloudflare Pages 把 /x.html 308 到 /x,
       # 此前 1558 条 loc 与每页 canonical 全部声明 .html —— canonical 指向非 200,

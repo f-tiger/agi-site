@@ -2160,11 +2160,8 @@ function upgradeIndexPage(upTools, groups) {
 // 取数在客户端:付款后要立刻可见,而静态构建最快也要等下一次;没有广告时整块不渲染。
 const adSlotOf = (cat, toolSlug) => {
   const zh = LOCALE.code === 'zh';
-  // 这一页自己的触达优先于板块触达：卖的是这一页，就报这一页的数。为 0 或取不到才回落到
-  // 板块数，并且文案里明说报的是板块——两个数绝不混用同一句话。
-  const own = toolSlug ? reachOfTool(toolSlug) : null;
-  const page = own != null && own > 0;
-  const R = page ? own : reachOfCat(cat);
+  const catLabel = (cat && CATS && CATS[cat]) ? CATS[cat] : (zh ? '本板块' : 'this category');
+  const catToolN = cat ? countOf(cat) : tools.length;
   return `<div class="ad-slot" data-ad-cat="${esc(cat || '')}" data-ad-tool="${esc(toolSlug || '')}" hidden></div>
 <script>(function(){
   var el=document.currentScript.previousElementSibling; if(!el)return;
@@ -2173,24 +2170,20 @@ const adSlotOf = (cat, toolSlug) => {
   fetch('/api/ads?lang=${LOCALE.code}'+(c?'&cat='+encodeURIComponent(c):''))
    .then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ads||!d.ads.length){
-      // 空位自售:没有广告时这块位置就是库存,标出真实触达数与投放入口。数字来自 CI 每日落库的 reach.json;
-      // 没有数字就只放入口。这一行是站方自己的话,不是广告,所以标「广告位」而非「广告」。
-      var R=${JSON.stringify(R)}, P=${page ? 'true' : 'false'};
+      // 空位自售：强调真实产品权益与覆盖页面数，不暴露小样本原始点击数，也不虚构曝光承诺。
       var destination=new URL(${JSON.stringify(BASE + '/advertise')});
       if(c)destination.searchParams.set('cat',c);
       var qa=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});
       if(qa)destination.searchParams.set('__ci','1');
       destination.hash='adForm';
       el.innerHTML='<p class="ad-slot-h">${zh ? '广告位' : 'Ad slot'}</p><a class="ad-house" href="'+destination.href+'">'+
-        ${zh
-          ? `(P?'这一工具页过去 ${REACH ? REACH.window_days : 28} 天记录了 '+R+' 次带来源页面浏览事件'
-               :'此分类设有独立赞助位'+(R==null?'':'；分类页面过去 ${REACH ? REACH.window_days : 28} 天记录了 '+R+' 次带来源页面浏览事件'))+'。浏览事件不代表独立用户或未来曝光。查看本分类的价格与开售状态 →'`
-          : `(P?'This tool page recorded '+R+' referred page-view events in the past ${REACH ? REACH.window_days : 28} days'
-               :'This category has a separate sponsored placement'+(R==null?'':'; the category page recorded '+R+' referred page-view events in the past ${REACH ? REACH.window_days : 28} days'))+'. Events are not unique visitors or promised impressions. Review this category, price and availability →'`}+'</a>';
+        ${JSON.stringify(zh
+          ? `想让正在对比「${catLabel}」AI 工具的高意图用户看到你的产品？单次投放同步覆盖板块页与全部 ${catToolN} 个工具详情页，$9.90 / 14 天全自动上架 →`
+          : `Want users actively comparing ${catLabel} AI tools to discover your product? One placement spans this section and all ${catToolN} tool pages — $9.90 / 14 days, instant self-serve →`)}+'</a>';
       var note=document.createElement('p');note.className='sub-note';
       note.textContent=${JSON.stringify(zh
-        ? '分类赞助位展示在该分类及其工具页，与免费收录、目录排序和编辑判断分开。' + (REACH ? ' 历史数据截至 ' + String(REACH.until || REACH.generated) + '。来源字段不验证真人身份。' : ' 当前没有可引用的历史触达快照。')
-        : 'A category placement runs on its category and tool pages, separately from free inclusion, directory ranking and editorial judgments.' + (REACH ? ' Historical snapshot through ' + String(REACH.until || REACH.generated) + '. A referrer does not verify a human visitor.' : ' No historical reach snapshot is available.'))};
+        ? '分类赞助位同步展示在该分类主页及其旗下全部工具详情页，与免费收录、目录排序和编辑判断严格分开，付款后零等待自动上线。'
+        : 'A category placement runs across the section page and every tool page inside it, kept strictly separate from free inclusion, directory ranking, and editorial judgments.')};
       el.append(note);
       el.hidden=false;
       el.querySelector('.ad-house').addEventListener('click',function(){if(!qa&&window.bpjEv)bpjEv('ad','/ad/house/'+(tl?'tool/'+tl:(c||'all')))});
@@ -7591,8 +7584,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   const zh = LOCALE.code === 'zh';
   const h1 = zh ? '厂商自荐' : 'For vendors';
   const desc = zh
-    ? '把你的 AI 工具提交给白嫖计：免费收录走公开收录标准；独立赞助位可查看实际触达后自助购买，定制审核与首页合作另行询价。付费买不到收录资格，也改不了任何数字——达不到标准，付钱也不收录。'
-    : 'Get your AI tool listed on Baipiaoji: free listing follows public criteria; review actual reach and buy a separate sponsored placement through self-service, or inquire about custom review and homepage arrangements. Payment cannot buy inclusion or change a single figure — a tool below the bar stays out, paid or not.';
+    ? '把你的 AI 工具展示给正在挑选与对比免费额度的精准用户：免费收录走公开收录标准；独立赞助位支持自助下单、全自动覆盖所选板块与旗下全部工具页，定制审核与首页合作可随时询价。付费买不到收录资格，也改不了任何数字。'
+    : 'Showcase your AI tool to high-intent users comparing free tiers: free listing follows public criteria; self-serve sponsorships automatically run across your chosen category and every tool page inside it, with custom review and homepage slots available on inquiry. Payment never buys inclusion or alters a single figure.';
   const TIERS = zh ? [
     ['免费收录（永远免费）', `符合收录标准——官方网址、免费额度真实存在且能在官方页面核实——就可以自荐，走正常核实队列。目录共有 ${N_ALL} 个工具；目录发现条目不代表免费额度已经核实。`, 'free'],
     ['加急审核', '插到核实队列最前，尽快给出「收录」或「不收录」的明确结论。加急的是排队，不是结论：核实口径与免费队列完全相同。', 'expedite'],
@@ -7615,11 +7608,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   ];
   const faq = zh ? [
     ['付费能保证收录吗？', '不能。收录只看公开的收录标准：官方网址、免费额度真实存在、数字能在官方页面核实。加急审核买到的是更快的结论，结论本身可能是「不收录」。'],
-    ['赞助需要先询价吗？', '独立赞助位无需先询价：进入自助投放页查看实际触达、当前价格、可用付款方式和排期规则。加急审核与定制首页合作仍需单独询价，不属于自助投放权益。'],
+    ['赞助需要先询价吗？', '独立赞助位无需先询价：进入自助投放页即可选择目标板块与方案，通过机器校验并付款后全自动排期上线。加急审核与定制首页合作仍可通过下方表单询价。'],
     ['推荐位会标注吗？', '会。推荐位一律带明示「推广」标注，且仅限已通过收录标准的工具；条目里的额度、来源、核实日期与普通条目走同一道核实门。'],
   ] : [
     ['Does paying guarantee a listing?', 'No. Inclusion depends only on the public criteria: an official URL, a free tier that actually exists, and figures verifiable on an official page. Expedited review buys a faster verdict — and that verdict can be "not listed".'],
-    ['Do I need a quote before sponsoring?', 'Separate sponsored placements do not require an inquiry. The self-service page shows actual reach, current pricing, available payment methods and scheduling rules. Expedited review and custom homepage arrangements still require an individual inquiry and are not included in a self-service placement.'],
+    ['Do I need a quote before sponsoring?', 'Separate sponsored placements do not require an inquiry. Pick your section and tier on the self-service page for instant automated validation and scheduling. Expedited review and custom homepage arrangements remain available via the form below.'],
     ['Are feature slots labelled?', 'Yes. Feature slots always carry an explicit sponsored label, are available only to tools that passed the criteria, and their allowances, sources and check dates go through the same verification gate as every other entry.'],
   ];
   const KINDS = zh
@@ -7633,10 +7626,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     <p class="answer">${esc(desc)}</p>
   </div></header>
   <section class="limits-table" data-vendor-selfserve>
-    <h2>${zh ? '想让正在挑选 AI 工具的人看到你的产品？' : 'Want people choosing AI tools to discover your product?'}</h2>
-    <p>${zh ? '独立赞助位展示在所选分类及该分类的工具页。先查看本站实际触达，再决定是否适合；展示不保证点击、注册或成交。' : 'A separate sponsored placement appears in your selected category and its tool pages. Review actual site reach before deciding whether it fits; placement does not guarantee clicks, registrations or sales.'}</p>
-    <p><a class="btn" data-biz="selfserve" href="${BASE}/advertise.html?source=for-vendors#adDecision">${zh ? '查看触达、价格与自助投放 →' : 'Review reach, pricing and self-service placement →'}</a></p>
-    <p class="sub-note">${zh ? '无需先发邮件询价。通过投放校验并确认付款后自动排期，到期自动下架；这不是付费收录、加急审核或首页推荐。付款方式以投放页实时状态为准，不合适可继续免费投稿。' : 'No quote email is needed. After placement checks and confirmed payment, scheduling and expiry are automatic. This is not paid directory inclusion, expedited review or a homepage recommendation. Check live payment availability; free submission remains available.'}</p>
+    <h2>${zh ? '想让正在挑选 AI 工具的高意图用户看到你的产品？' : 'Want high-intent users choosing AI tools to discover your product?'}</h2>
+    <p>${zh ? '独立赞助位同步展示在所选板块主页及该板块下全部工具详情页——精准触达正在对比免费额度、寻找替代方案的用户，自助下单后零等待全自动上线。' : 'A separate sponsored placement runs across both your chosen category page and every tool page inside it — reaching users comparing free tiers and alternatives, with automated self-serve publishing.'}</p>
+    <p><a class="btn" data-biz="selfserve" href="${BASE}/advertise.html?source=for-vendors#adDecision">${zh ? '查看投放权益、价格与自助上架 →' : 'See placement benefits, pricing & self-serve →'}</a></p>
+    <p class="sub-note">${zh ? '无需邮件沟通排期。通过自动安全校验并确认付款后即刻上架，到期自动下架、不捆绑续费；与免费收录和目录排序严格分开。' : 'No email back-and-forth needed. Automated checks and confirmed payment trigger immediate scheduling and automatic expiry, with no recurring billing; strictly separate from free inclusion and directory ranking.'}</p>
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '三种上站方式' : 'Three ways in'}<span>${TIERS.length}</span></h2>
@@ -7792,17 +7785,26 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
 // 判不通过在付款之前就拒。付款由支付商托管(我们不碰卡号),webhook 验签后自动上架。
 {
   const zh = LOCALE.code === 'zh';
-  const h1 = zh ? '把你的工具投放到这里' : 'Advertise your tool here';
+  const h1 = zh ? '把你的 AI 工具直接展示给高意图用户' : 'Put your AI tool in front of high-intent buyers';
   const desc = zh
-    ? '自助投放:填三行、付款、自动排期上架，全程无需等人审核。广告位一律带「广告」标注，与本站已核实的免费额度目录物理分开——目录的收录与排序永不出售。'
-    : 'Self-serve: three fields, pay, and your sponsored placement is scheduled automatically. Every slot carries an "Ad" label and sits apart from the verified free-tier directory — inclusion and ranking in that directory are never for sale.';
+    ? '在用户对比同类 AI 免费额度、寻找替代方案的决策瞬间精准曝光。填三行、付款、全自动同步上架至所选板块主页及旗下全部工具详情页；透明标注赞助位，与免费核实目录严格分离。'
+    : 'Reach users at the exact moment they compare AI free tiers and look for alternatives. Three fields, checkout, and instant automated placement across your chosen section and every tool page inside it — clearly labeled and kept strictly separate from editorial rankings.';
+  const BENEFITS = zh
+    ? [['高意图场景精准截流', '访客来到白嫖计不是刷泛娱乐内容，而是主动找好用、有免费额度的 AI 工具或寻找限流替代品——你的产品直接出现在他们的决策页上。'],
+       ['一份预算，板块页 + 全工具页同步联展', `买 1 个类目赞助位，卡片自动同时展示在该板块主页与该板块下每一个工具详情页（覆盖全站 ${catEntries.length} 大垂类、${tools.length} 个工具页），一次投放触达整个细分赛道。`],
+       ['零等待全自动履约（支持刷卡 / Apple Pay / USDT）', '无需发邮件拉锯沟通、无需等待人工排期。提交工具名、官网与一句话卖点，机器实时完成安全校验，确认付款后即刻自动上架，到期自动下架。'],
+       ['轻门槛无捆绑，独立直达官网可自测归因', '最低 $9.90 / 14 天一次性买断，无隐藏自动续费；支持填写带 UTM 参数的官网链接，真实访客点击与转化可直接在你自己的后台独立核验。']]
+    : [['High-intent comparison context', 'Visitors come to Baipiaoji to compare AI free tiers, work around rate limits, and pick alternatives — putting your tool directly inside their evaluation workflow rather than a passive social feed.'],
+       ['One slot spans section + every tool page inside it', `A single category placement automatically runs on both the section overview and every individual tool detail page in that vertical (across ${catEntries.length} AI verticals and ${tools.length} tool pages).`],
+       ['Zero-wait automated publishing (Card / Apple Pay / USDT)', 'Skip email back-and-forth and manual scheduling. Enter your tool name, HTTPS URL, and one-line pitch — automated safety checks verify on the spot and publish immediately after checkout.'],
+       ['Low-risk one-time pricing with direct verifiable links', 'Starts at $9.90 for 14 days with zero recurring lock-in and automatic expiry. Link straight to your official landing page (with your own UTM tags) to measure real clicks and conversions directly in your analytics.']];
   const HOW = zh
-    ? [['填三行', '工具名、官网、一句话说明。机器当场校验：必须是公开官网 https、说明里不能塞链接。已收录工具也可购买独立赞助位。'],
-       ['付款', '按订单显示的网络、币种和精确金额付款。系统自动核验链上到账；开放银行卡时由支付商托管结账。'],
-       ['自动上架', '付款确认后按到账处理顺序自动分配赞助位 1–3；满位则排到最早空档，展示期从排定开始时刻计。到期自动下架。位子出现在该板块的板块页，以及该板块下的每一个工具页——2026-09-16 起，此前只有板块页。']]
-    : [['Three fields', 'Tool name, official URL, one line. Checked on the spot: Public https website only; no links inside the pitch. Listed tools may also buy a separate sponsored placement.'],
-       ['Pay', 'Pay on the network and in the token and exact amount shown on your order. Chain receipts are verified automatically; card checkout, when available, is hosted by the payment provider.'],
-       ['It goes live by itself', 'After confirmed payment, the next available sponsored slot (1–3) is assigned automatically in processing order. When full, your run starts at the next opening; the full term starts then. It retires automatically. The slot runs on that section page and on every tool page inside it — since 2026-09-16; before that, the section page only.']];
+    ? [['填三行信息', '工具名、官方 https 网址、一句话核心卖点（最多 140 字）。系统当场自动校验，已收录工具也可购买独立赞助位强化曝光。'],
+       ['一站式付款', '支持国际银行卡 / Apple Pay（Creem 托管收银）或 BSC 网络 USDT；另有 $29 极速自动上架与 $79 中英双语首页 30 天精选推荐位可选。'],
+       ['自动联展上线', '付款确认后自动分配所选板块的赞助位（每类目最多 3 席，满席自动顺延至最近空档，完整周期从实际展示起算），同时呈现在板块主页与旗下全部工具详情页，到期自动下架。']]
+    : [['Three quick fields', 'Tool name, official HTTPS URL, and one-line value pitch (up to 140 chars). Validated automatically on the spot; listed tools can also book a dedicated sponsored placement.'],
+       ['Fast self-serve checkout', 'Pay by Card / Apple Pay via Creem or USDT on BSC; upgrade options include $29 Instant Auto-Publish and $79 30-day bilingual homepage featured placement.'],
+       ['Automatic multi-page rollout', 'Confirmed payment automatically assigns an open slot (max 3 per category; queued cleanly if full, with full term starting at go-live) across both the section page and every tool page inside it, then retires automatically.']];
   const NOT = zh
     ? [['已核实数据', '广告买不到 limits 里的任何一个字：额度、官方出处、核实日期照旧只认官方页面。'],
        ['目录排序', '站内排序是编辑规则（完全免费 > 有已核实数字 > hot），广告不参与，也改不动它。'],
@@ -7811,6 +7813,9 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
        ['Directory ranking', 'Ordering is an editorial rule (fully free > verified figure > hot). Ads do not enter it and cannot move it.'],
        ['Looking like a recommendation', 'Every slot is labelled as an ad and every link carries rel="sponsored". Unlabelled paid exposure does not exist here.']];
   const CATS_UI = catEntries.map(([k, v]) => [k, v]);
+  const toolsByCat = (k) => tools
+    .filter((t) => t.category === k)
+    .sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || (b.limits ? 1 : 0) - (a.limits ? 1 : 0));
   const body = `${railOf()}
 <main class="stage">
   <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><span>${esc(h1)}</span></nav>
@@ -7820,15 +7825,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     <p class="answer">${esc(desc)}</p>
   </div></header>
   <section class="limits-table">
-    <h2 class="group-title">${zh ? '怎么走' : 'How it works'}<span>${HOW.length}</span></h2>
-    <ol class="pc-duties">${HOW.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
-  </section>
-  <section class="limits-table">
-    <h2 class="group-title">${zh ? '广告买不到的东西' : 'What an ad cannot buy'}<span>${NOT.length}</span></h2>
-    <ol class="pc-duties">${NOT.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
-    <p class="sub-note">${zh
-      ? '这一条是本站的生存方式：读者信这里的数字，是因为没有任何一个数字能被买走。广告位卖的是版面，不是判断。'
-      : 'This is how the site survives: readers trust these figures because none of them can be bought. A slot sells space, never a verdict.'}</p>
+    <h2 class="group-title">${zh ? '为什么在白嫖计投放（4 大核心权益）' : 'Why sponsor on Baipiaoji (4 core benefits)'}<span>${BENEFITS.length}</span></h2>
+    <ol class="pc-duties">${BENEFITS.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '投放与 48h 极速核验包' : 'Book a slot & 48h Express SLA'}<span>1</span></h2>
@@ -7840,12 +7838,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     </div>
     <p class="sub-note" id="adPrice">${zh ? '正在读取价格与开售状态…' : 'Loading price and availability…'}</p>
     <p class="sub-note">${zh
-      ? '1 个类目赞助位同时展示在该板块主页及该板块下全部工具详情页（下方附过去 28 天公开历史页面浏览记录，不构成未来曝光或点击承诺）。'
-      : 'One section slot appears on both that section page and every tool page inside it (dated historical page-view logs appear below; not a guarantee of future impressions or clicks).'}</p>
+      ? '1 个类目赞助位同时展示在「所选板块主页 + 该板块下全部工具详情页」，每板块限 3 席，付款后零等待全自动上线。'
+      : 'One category slot runs across both the section page and every tool detail page inside it (capped at 3 slots per section), going live automatically after payment.'}</p>
     <form class="submit-form" id="adForm">
       <label><span>${zh ? '自助投放方案' : 'Placement tier'}</span>
         <select name="tier">
-          <option value="default990">${zh ? '$9.90 · 14天类目赞助位（Creem / BSC USDT）' : '$9.90 · 14-day category slot (Creem / BSC USDT)'}</option>
+          <option value="default990">${zh ? '$9.90 · 14天类目赞助位（板块页+全工具页联展 · Creem / BSC USDT）' : '$9.90 · 14-day category slot (section + all tool pages · Creem / BSC USDT)'}</option>
           <option value="fasttrack29">${zh ? '$29 · 零人工审核极速自动上架 + 14天分类置顶（Creem）' : '$29 · Instant Auto-Publish + 14-day category slot (Creem)'}</option>
           <option value="homepage79">${zh ? '$79 · 30天中英首页精选推荐位（Creem 自动上架）' : '$79 · 30-day bilingual homepage featured slot (Creem)'}</option>
         </select></label>
@@ -7857,54 +7855,53 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       <label><span>${zh ? '一句话说明（最多 140 字，不能放链接）' : 'One line (140 chars max, no links)'}</span>
         <input type="text" name="pitch" required maxlength="140"></label>
       <label><span>${zh ? '投放板块' : 'Section'}</span>
-        <select name="cat" required>${CATS_UI.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}${REACH && reachOfCat(k) ? (zh ? ` · 近${REACH.window_days}天 ${reachOfCat(k)} 次带来源浏览` : ` · ${reachOfCat(k)} referred views/${REACH.window_days}d`) : ''}</option>`).join('')}</select></label>
+        <select name="cat" required>${CATS_UI.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}${zh ? ` · 板块页 + ${countOf(k)} 个工具页` : ` · Section + ${countOf(k)} tool pages`}</option>`).join('')}</select></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <label><input type="checkbox" name="accept_queue" required> ${zh ? '我接受每分类 3 个赞助位，满位自动排期；不保证流量或销量。一次性付款，不自动续费。' : 'I accept 3 sponsored slots per category and automatic scheduling when full. No traffic or sales guarantee. One-time payment; no automatic renewal.'}</label>
       <button type="submit" disabled>${zh ? '去付款' : 'Continue to payment'}</button>
       <p class="sub-msg" role="status" aria-live="polite"></p>
     </form>
     <p class="sub-note">${zh
-      ? '审核与商业边界说明：免费投稿无需付费；本订单购买的是 48 小时人工核验队列 SLA 与明确标注「广告」的 14 天分类展示空间，不出售收录结论、目录排序或额度数字（若极速核验发现免费额度不达标，拒绝收录并 100% 全额退款；不承诺曝光、点击或销量）。保存公开投放资料、订单编号与投放状态；链上交易公开可查，链上退款请联系站方核对原路退回。'
+      ? '审核与商业边界说明：免费投稿无需付费；本订单购买的是 48 小时人工核验队列 SLA 与明确标注「广告」的 14 天分类展示空间，不出售收录结论、目录排序或额度数字（若极速核验发现免费额度不达标，拒绝收录并 100% 全额退款；不承诺固定曝光、点击或销量）。保存公开投放资料、订单编号与投放状态；链上交易公开可查，链上退款请联系站方核对原路退回。'
       : 'Editorial & ad boundary disclosure: free queue verification requires no payment. This checkout buys a 48-hour review SLA and 14-day labeled ad space — never inclusion verdicts, ranking, or published figures (submissions failing free-tier verification are declined with a 100% full refund; impressions, clicks, and sales are not guaranteed). We store public ad details, order references, and delivery state; chain refunds require contacting the site for verification.'}</p>
   </section>
   <section class="limits-table" id="adDecision">
-    <h2 class="group-title">${zh ? '这次投放适合你吗？' : 'Is this placement right for you?'}</h2>
-    <p>${zh ? '适合希望在相关工具类目中展示产品、并接受小规模试投的厂商。若你需要保证获客量、购买目录收录或完整的成效归因，本服务不适合。先看下面有日期的历史触达；浏览次数不等于独立用户，也不是未来广告曝光或点击承诺。' : 'For vendors who want a placement in a relevant tool category and can accept a small test. This is not a fit if you need guaranteed acquisition, paid directory inclusion or complete outcome attribution. Read the dated historical reach below: page views are not unique people or a promise of future ad impressions or clicks.'}</p>
+    <h2 class="group-title">${zh ? '谁最适合在这里投放？' : 'Who gets the most value here?'}</h2>
+    <p>${zh ? '最适合拥有免费额度/试用版、希望在细分 AI 赛道低成本精准冷启动、并在竞品工具详情页旁边展示自家差异化卖点的 AI 产品与开发者团队。仅展示真实页面占位与产品权益，不做虚假曝光承诺；你可在官网链接带上 UTM 参数，直接在自有统计后台验证效果。' : 'Best suited for AI tools and developer products with a free tier or trial looking for a focused, low-risk launch directly alongside comparable tools in the same vertical. We sell transparent on-page placements with no inflated traffic promises — append your own UTM parameters to verify clicks and signups in your own analytics.'}</p>
     <p data-commercial-availability role="status">${zh ? '正在核对付款方式…' : 'Checking payment methods…'}</p>
-    <p><a data-commercial-action="ad-inquiry" href="${BASE}/for-vendors.html?intent=sponsor&amp;source=advertise#vendorForm">${zh ? '向运营询问类目赞助排期' : 'Ask about category sponsorship availability'}</a> · ${zh ? '可附上目标类目和预计投放日期，我们会通过邮箱回复。' : 'Include your target category and dates for a reply by email.'}</p>
+    <p><a data-commercial-action="ad-inquiry" href="${BASE}/for-vendors.html?intent=sponsor&amp;source=advertise#vendorForm">${zh ? '需要多板块包月或定制合作？联系运营询价' : 'Need multi-section or custom sponsorship? Ask our team'}</a> · ${zh ? '可附上目标类目和预计投放日期，我们会通过邮箱回复。' : 'Include your target category and dates for a reply by email.'}</p>
     <details><summary>${zh ? '暂不投放？可选一个原因（可跳过）' : 'Not booking? Optionally select a reason'}</summary>
       <p>${zh ? '仅记录所选类别，不要求联系方式。' : 'Only the selected category is recorded; no contact details are requested.'}</p>
       <button type="button" data-commercial-action="ad-wallet">${zh ? '付款方式不适合' : 'Payment method does not suit me'}</button>
-      <button type="button" data-commercial-action="ad-reach">${zh ? '当前触达不够' : 'Current reach is too small'}</button>
-      <button type="button" data-commercial-action="ad-later">${zh ? '暂时没有投放任务' : 'No campaign planned yet'}</button>
+      <button type="button" data-commercial-action="ad-reach">${zh ? '还在评估场景匹配度' : 'Still evaluating audience fit'}</button>
+      <button type="button" data-commercial-action="ad-later">${zh ? '暂时没有投放计划' : 'No campaign planned yet'}</button>
       <p id="adReasonStatus" role="status"></p>
     </details>
   </section>
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '三步极速上线' : 'How it works in 3 steps'}<span>${HOW.length}</span></h2>
+    <ol class="pc-duties">${HOW.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
+  </section>
   <div id="reach"></div>
-  ${REACH && (REACH.categories || []).length ? `<section class="limits-table">
-    <h2 class="group-title">${zh ? '各板块历史页面浏览' : 'Historical page views by section'}<span>${REACH.categories.length}</span></h2>
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '全站投放板块与覆盖工具页矩阵' : 'Sponsorship sections & tool-page coverage'}<span>${CATS_UI.length}</span></h2>
     <p class="sub-note">${zh
-      ? `过去 ${REACH.window_days} 天（至 ${esc(REACH.until || REACH.generated)}）每个板块页面带外部来源的浏览事件：不计直接访问和已标记的测试路径；来源字段不验证真人身份，可能包含机器人或未标记测试。全站合计 ${REACH.humans_referred} 次，约 ${REACH.per_day}/日。数字小就是小，这里不放估算——投不投，你按这个数自己算。`
-      : `Referred page-view events per section over the past ${REACH.window_days} days (to ${esc(REACH.until || REACH.generated)}): direct visits and marked test paths are excluded. A referrer does not verify a human visitor; bots or unmarked tests may be included. Site total ${REACH.humans_referred}, about ${REACH.per_day} a day. Small numbers are shown as small — no estimates here. Whether a slot is worth it is your arithmetic.`}</p>
-    <table><thead><tr><th>${zh ? '板块' : 'Section'}</th><th>${zh ? '带来源页面浏览' : 'Referred page views'}</th></tr></thead>
-    <tbody>${CATS_UI.map(([k, v]) => `<tr><td>${esc(v)}</td><td>${reachOfCat(k) == null ? '0' : reachOfCat(k)}</td></tr>`).join('')}</tbody></table>
-  </section>` : ''}
-  ${(() => {
-    // 单页库存表（2026-09-16）：板块数对买家来说太粗——真正决定值不值的是「位子会出现在哪几页、
-    // 那几页各有多少人」。这张表不是新数据，是 reach.json 里一直躺着没人用的那一列。
-    // 只列 >0 的页，0 的页不该拿出来卖；一个数都没有就整块不渲染。
-    const rows = ((REACH && REACH.tools) || []).filter((r) => r.n > 0).slice(0, 15)
-      .map((r) => ({ ...r, name: bySlug.get(r.slug)?.name || r.slug }));
-    if (!rows.length) return '';
-    return `<section class="limits-table">
-    <h2 class="group-title">${zh ? '触达最高的工具页（位子也出现在这些页上）' : 'Highest-reach tool pages (your slot runs here too)'}<span>${rows.length}</span></h2>
+      ? `选择一个板块，你的赞助卡片将同步展示在该板块主页以及其旗下全部工具详情页（中英双语目录对应覆盖），精准触达正在对比同类产品的用户：`
+      : `Choose a section and your sponsored card runs across both that section page and every tool detail page inside it, reaching users actively comparing tools in that vertical:`}</p>
+    <table><thead><tr><th>${zh ? '投放板块' : 'Section'}</th><th>${zh ? '同步占位覆盖' : 'Placement coverage'}</th><th>${zh ? '代表覆盖工具页（含竞品页）' : 'Representative tool pages'}</th></tr></thead>
+    <tbody>${CATS_UI.map(([k, v]) => {
+      const list = toolsByCat(k);
+      const samples = list.slice(0, 4).map((t) => `<a href="${BASE}/tools/${esc(t.slug)}.html">${esc(t.name)}</a>`).join(zh ? '、' : ', ');
+      return `<tr><td><a href="${BASE}/c/${esc(k)}.html">${esc(v)}</a></td><td>${zh ? `板块页 + ${list.length} 个工具页` : `Section + ${list.length} tool pages`}</td><td>${samples}</td></tr>`;
+    }).join('')}</tbody></table>
+  </section>
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '为什么读者信任白嫖计（编辑独立边界）' : 'Why readers trust Baipiaoji (editorial independence)'}<span>${NOT.length}</span></h2>
+    <ol class="pc-duties">${NOT.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
     <p class="sub-note">${zh
-      ? `买一个板块的位子，它会同时出现在该板块的板块页与其下每一个工具页。下面是过去 ${REACH.window_days} 天带来源页面浏览最高的工具页——口径与上表完全相同。全站 ${REACH.humans_referred} 次里有 ${((REACH.by_kind || {}).tool) || 0} 次落在工具页上，这就是位子搬到工具页的原因。`
-      : `A section slot runs on that section page and on every tool page inside it. These are the tool pages with the most referred page views over the past ${REACH.window_days} days, counted exactly as in the table above. Of the site's ${REACH.humans_referred} referred page views, ${((REACH.by_kind || {}).tool) || 0} landed on a tool page — which is why the slot now runs there.`}</p>
-    <table><thead><tr><th>${zh ? '工具页' : 'Tool page'}</th><th>${zh ? '板块' : 'Section'}</th><th>${zh ? '带来源页面浏览' : 'Referred page views'}</th></tr></thead>
-    <tbody>${rows.map((r) => `<tr><td><a href="${BASE}/tools/${esc(r.slug)}.html">${esc(r.name)}</a></td><td>${esc((site.categories && site.categories[r.cat]) ? (LOCALE.code === 'zh' ? site.categories[r.cat] : ((i18n.en?.categories || {})[r.cat] || r.cat)) : r.cat)}</td><td>${r.n}</td></tr>`).join('')}</tbody></table>
-  </section>`;
-  })()}
+      ? '高信任度目录才能带来高意图用户：读者信任这里的免费额度数据，是因为没有任何一个数字能被买走。赞助位卖的是高相关性场景展示，与客观目录严格分离。'
+      : 'High-trust directories attract high-intent buyers: readers trust these figures because none of them can be bought. Sponsorships sell relevant context, never an editorial verdict.'}</p>
+  </section>
 </main>
 <script>(function(){
   var f=document.getElementById('adForm');if(!f)return;
