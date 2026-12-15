@@ -814,7 +814,9 @@
    "win": "中文教育判定页可行,按引用量补页",
    "lose": "0 → 反面发现",
    "source": "sites/learn/CLAUDE.md:35",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-15",
+   "reading": "data/fleet-traffic-sources.json (2026-12-15T04:18:32Z) 与 data/fleet-ai-referrals.json: learn 28d human_pv=519、search=1(google.com)、ai_ref=0;但仓库内未导入 Bing AI Performance 明细导出快照,无法证实是否命中 ≥1 次引用(维持月度维护/不扩页),记 insufficient。"
   },
   {
    "id": "fanzha-pv-tools-1015",
@@ -842,7 +844,9 @@
    "win": "中文反诈判定页吃引用成立,按引用量补页",
    "lose": "0 → 反面发现,本方向不再扩面",
    "source": "sites/fanzha/CLAUDE.md:46",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-15",
+   "reading": "data/fleet-traffic-sources.json (2026-12-15T04:18:32Z) 与 data/fleet-ai-referrals.json: fanzha 28d human_pv=442、search=1(google.com)、ai_ref=0;但仓库内未导入 Bing AI Performance 明细导出快照,无法证实是否命中 ≥1 次引用(维持月度维护/不扩面),记 insufficient。"
   },
   {
    "id": "firstjob-pv-tools-1031",
@@ -870,7 +874,9 @@
    "win": "成立,按引用量补页",
    "lose": "0 → 反面发现",
    "source": "sites/firstjob/CLAUDE.md:51",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-15",
+   "reading": "data/fleet-traffic-sources.json (2026-12-15T04:18:32Z) 与 data/fleet-ai-referrals.json: firstjob 28d human_pv=505、search=1(baidu.com)、ai_ref=0;但仓库内未导入 Bing AI Performance 明细导出快照,无法证实是否命中 ≥1 次引用(维持月度维护/不扩页),记 insufficient。"
   },
   {
    "id": "codeword-pv-tools-1115",

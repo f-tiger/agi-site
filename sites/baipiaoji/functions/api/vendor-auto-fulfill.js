@@ -314,7 +314,7 @@ export async function onRequestPost(ctx) {
   if (input.error) {
    await p('INSERT OR IGNORE INTO bpj_ad_events(id,type,created) VALUES(?,?,?)', eventId, 'rejected_safety:' + input.error, now).run();
    queueNotify(ctx, env, auth.notifySecret, {
-    status: 'rejected_safety',
+    status: 'rejected_pending_refund',
     tier: sku.tier === 'homepage79' ? 'homepage79' : 'fasttrack29',
     tool_name: rawName.slice(0, 60) || 'Unnamed Tool',
     tool_url: rawUrl.slice(0, 300) || 'missing',
