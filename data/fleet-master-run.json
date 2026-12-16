@@ -88,6 +88,14 @@
       "via": "antigravity-automation",
       "blocks": "IC-Surgery+S2-Bridge+S3-CI+S6-Bets",
       "note": "执行22:00蓝军SAMPLE_LOCK_HOLD外科收口：修复vendor-auto-fulfill拒付状态为rejected_pending_refund并补全test-ad-creem与CI门禁；为bpj-ad-watch及deploy-baipiaoji reach/claims导出注入FleetAnalyticsProbe并单测Step57/Step109(manju外源告警)与fleet-heartbeat诊断；按实盘算力结算3笔到期Bing赌注并刷新OKR账本"
+    },
+    {
+      "at": "2026-12-16T00:11:00Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "IC-Surgery-Part2+BPJ-Retire-Guard+Sitemap-Route",
+      "note": "完成蓝军外科收口下半程：1) 定位baipiaoji.com/sitemap.xml未带尾星号导致?__probe=1绕过bpj-manju-retire-guard放行3398条未清洗URL，已通过CF API更新路由为baipiaoji.com/sitemap.xml*；2) 修复verify-video-search-live.mjs与deploy-baipiaoji Step59对已下架/manju*按410+noindex验活并保留/manju-live-search.js与/video/严格200核验；3) 修正Step109 manju-sync-status.json相对路径并完成OKR对账"
     }
   ]
 }
