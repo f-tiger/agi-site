@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14",
+ "fetched": "2026-12-16",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -101,25 +101,53 @@
    "last_attempt_status": "ok"
   },
   "infrarotheizung": {
-   "auto": [
-    "infrarotheizung",
-    "infrarotheizung wand",
-    "infrarotheizung decke",
-    "infrarotheizung badezimmer",
-    "infrarotheizung standgerät",
-    "infrarotheizung test",
-    "infrarotheizung bild",
-    "infrarotheizungen",
-    "infrarotheizung test stiftung warentest",
-    "infrarotheizung könighaus"
+   "rising": [
+    {
+     "q": "infrarotheizung wand mit bild",
+     "v": 41050
+    },
+    {
+     "q": "trotec infrarotheizung",
+     "v": 37200
+    },
+    {
+     "q": "königshaus infrarot",
+     "v": 31100
+    },
+    {
+     "q": "infrarotheizung wand mit thermostat",
+     "v": 28450
+    },
+    {
+     "q": "knebel infrarotheizung",
+     "v": 22150
+    },
+    {
+     "q": "infrarotheizung b ware",
+     "v": 19900
+    },
+    {
+     "q": "infrarotheizung stein",
+     "v": 19700
+    },
+    {
+     "q": "infrarot standheizung",
+     "v": 19250
+    },
+    {
+     "q": "infrarotheizung mit eigenem bild",
+     "v": 16600
+    },
+    {
+     "q": "infrarotheizung lüge",
+     "v": 16100
+    }
    ],
-   "new_vocabulary": [],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-07T15:59:37.034558+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-07"
+   "source": "related-queries",
+   "fetched": "2026-12-16",
+   "polluted": false,
+   "last_attempt_at": "2026-12-16T00:37:16.795552+00:00",
+   "last_attempt_status": "ok"
   },
   "luftentfeuchter": {
    "rising": [
@@ -220,27 +248,53 @@
    "last_attempt_status": "ok"
   },
   "kaffeevollautomat": {
-   "auto": [
-    "kaffeevollautomat",
-    "kaffeevollautomat test",
-    "kaffeevollautomat philips",
-    "kaffeevollautomat delonghi",
-    "kaffeevollautomat siemens",
-    "kaffeevollautomat günstig",
-    "kaffeevollautomat jura",
-    "kaffeevollautomat black friday",
-    "kaffeevollautomat testsieger 2026",
-    "kaffeevollautomaten"
+   "rising": [
+    {
+     "q": "philips kaffeevollautomat lattego 2300 schwarz",
+     "v": 10150
+    },
+    {
+     "q": "philips kaffeevollautomat lattego 3300 schwarz",
+     "v": 6350
+    },
+    {
+     "q": "kaffeevollautomat black friday",
+     "v": 1750
+    },
+    {
+     "q": "philips kaffeevollautomat 6000 serie",
+     "v": 700
+    },
+    {
+     "q": "philips kaffeevollautomat lattego 3300 serie",
+     "v": 350
+    },
+    {
+     "q": "siemens kaffeevollautomat eq6 plus s300",
+     "v": 350
+    },
+    {
+     "q": "philips kaffeevollautomat lattego 5500 serie",
+     "v": 190
+    },
+    {
+     "q": "kaffeeautomat mit mahlwerk",
+     "v": 170
+    },
+    {
+     "q": "philips kaffeevollautomat lattego 5400 serie",
+     "v": 170
+    },
+    {
+     "q": "sage barista express",
+     "v": 160
+    }
    ],
-   "new_vocabulary": [
-    "kaffeevollautomat black friday"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-08T15:49:14.656823+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-08"
+   "source": "related-queries",
+   "fetched": "2026-12-16",
+   "polluted": false,
+   "last_attempt_at": "2026-12-16T00:38:18.328479+00:00",
+   "last_attempt_status": "ok"
   },
   "akku staubsauger": {
    "auto": [
