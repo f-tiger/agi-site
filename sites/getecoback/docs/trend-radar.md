@@ -4,7 +4,7 @@
 > 每小时 Routine 以此为常设选题输入，任何候选仍须过 KGR/SERP 判定与蚕食检查。
 
 ## 1. 天气前瞻（需求的领先指标）
-- 未来 7 天最高温：**10 °C**（Berlin，2026-12-16）— 平静
+- 未来 7 天最高温：**12 °C**（München，2026-12-20）— 平静
 
 ## 2. 季节日历：距 **Frühjahr** 还有 **75 天**
 
@@ -26,7 +26,7 @@
 ## 5. 漏斗事件周环比
 | 事件 | 前7天 | 近7天 |
 |---|---|---|
-| page_view | 135 | 101 |
+| page_view | 135 | 105 |
 | cold_now | 37 | 22 |
 | feuchte_now | 14 | 8 |
 | popup_view | 13 | 7 |
@@ -47,7 +47,7 @@
 - 已剔除标记为机器人及 CI 路径；历史未知 UA 仍保留，不能认定全是真人。
 - 引荐不是引用覆盖率；无 Referrer 的 AI 到访可能无法识别，Google AI 搜索无法由此单独拆分。
 - 不以低基数的百分比触发 GEO 扩张；先核查落地页、任务完成及商家点击，再决定投入。
-- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×77、entfeuchter_ablaufcheck×64、klimaanlage_filterpflege_check×36、entfeuchter_leerer_tank_check×36、mobile_klima_einlagern_check×35、entfeuchter_kalt_modellbeleg×32、geraet_wahl×25、luftreiniger_ersatzfilter_zuordnung×22、abluftplatte_lochposition_pruefen×12、fensterabdichtung_laenge×9
+- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×77、entfeuchter_ablaufcheck×64、klimaanlage_filterpflege_check×36、entfeuchter_leerer_tank_check×36、mobile_klima_einlagern_check×35、entfeuchter_kalt_modellbeleg×32、geraet_wahl×25、luftreiniger_ersatzfilter_zuordnung×24、abluftplatte_lochposition_pruefen×12、ab_haushaltsversuch_stoerfaktoren×11
 - 请求数不等于真实客户、AI 引用或到站访问；探针/自动化/重复调用仍需独立核验，不能据此触发扩工具集。
 
 ---
