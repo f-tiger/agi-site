@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T04:18:35+00:00",
+ "generated": "2026-12-16T00:11:59+00:00",
  "note": "aggregate counts read from each site's public pulse/reach endpoint; owner_reported figures are hand-entered from PartnerNet screenshots with their data window and are never extrapolated",
  "sites": [
   {
@@ -7,7 +7,7 @@
    "via": "endpoint",
    "money": {
     "days": 28,
-    "affiliate_click_28d": 18,
+    "affiliate_click_28d": 20,
     "affiliate_click_us_market_28d": 0,
     "affiliate_click_amazon_com_28d": 0,
     "affiliate_diagnostics": {
@@ -15,31 +15,39 @@
      "legacy_window": "28d key includes today plus 28 previous UTC dates",
      "timezone": "UTC",
      "complete_28d": {
-      "start": "2026-11-17",
-      "end_exclusive": "2026-12-15",
-      "clicks": 18
+      "start": "2026-11-18",
+      "end_exclusive": "2026-12-16",
+      "clicks": 20
      },
      "recent_7d": {
-      "start": "2026-12-08",
-      "end_exclusive": "2026-12-15",
-      "clicks": 3
+      "start": "2026-12-09",
+      "end_exclusive": "2026-12-16",
+      "clicks": 4
      },
      "previous_7d": {
-      "start": "2026-12-01",
-      "end_exclusive": "2026-12-08",
-      "clicks": 2
+      "start": "2026-12-02",
+      "end_exclusive": "2026-12-09",
+      "clicks": 3
      },
      "today_partial": 0,
      "markets_28d": {
-      "de": 18,
+      "de": 20,
       "us": 0,
       "unknown": 0
      },
      "destinations_28d": {
       "product": 4,
-      "search": 14,
+      "search": 16,
       "prime_trial": 0,
       "other_or_unknown": 0
+     },
+     "winter_cro_beacon": {
+      "complete_28d": 2,
+      "recent_7d": 2,
+      "previous_7d": 0,
+      "today_partial": 0,
+      "dp_28d": 0,
+      "search_28d": 2
      },
      "amazon_ordered_items": null,
      "amazon_commission": null,
@@ -49,7 +57,7 @@
     "member_orders_by_state": {}
    },
    "summary": {
-    "affiliate_click_28d": 18,
+    "affiliate_click_28d": 20,
     "paid_orders": 0,
     "subscribers": 1
    }
@@ -60,13 +68,13 @@
    "money": {
     "days": 28,
     "subscribers": 5,
-    "ev_calc_use_28d": 4,
+    "ev_calc_use_28d": 5,
     "ev_invest_tool_click_28d": 1,
     "ev_subscribe_click_28d": 2,
     "ev_tool_click_28d": 5,
-    "pv_advertise_28d": 205,
-    "pv_audits_28d": 181,
-    "pv_workbench_28d": 570,
+    "pv_advertise_28d": 206,
+    "pv_audits_28d": 174,
+    "pv_workbench_28d": 528,
     "member_orders_by_state": {},
     "discuss_profiles": 0
    },
@@ -94,8 +102,8 @@
     "proofkit_order_definition": "BPJ membership orders first attributed to the customer quote studio; states are not export counts or profit. Other membership tools and older orders excluded; failed query is null.",
     "proofkit_orders_complete_utc": {
      "window": {
-      "start": "2026-11-17",
-      "end_exclusive": "2026-12-15",
+      "start": "2026-11-18",
+      "end_exclusive": "2026-12-16",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -114,16 +122,16 @@
      "paid": 0
     },
     "proposal_deck_order_window": {
-     "start": "2026-11-17",
-     "end_exclusive": "2026-12-15",
+     "start": "2026-11-18",
+     "end_exclusive": "2026-12-16",
      "complete_days": 28,
      "date_basis": "UTC"
     },
     "proposal_deck_order_definition": "Membership orders first attributed to ProposalDeck and created during this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Each order is counted once. Buyer, cloud delivery and profit metrics require separate records. A failed read is null.",
     "trade_workbench_orders_complete_utc": {
      "window": {
-      "start": "2026-11-17",
-      "end_exclusive": "2026-12-15",
+      "start": "2026-11-18",
+      "end_exclusive": "2026-12-16",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -135,9 +143,9 @@
      "definition": "Membership orders first attributed to the trade workbench and created in this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Orders count once. A failed read is null."
     },
     "scope_note": "Inventory/state counts are lifetime unless a metric explicitly says window; go_28d and biz_28d retain legacy names and use the requested window. Video-order states are windowed. These are not an attributed acquisition funnel.",
-    "submissions_total": 785,
-    "go_28d": 103,
-    "biz_28d": 1134,
+    "submissions_total": 825,
+    "go_28d": 106,
+    "biz_28d": 1197,
     "claims_verified": 0,
     "attestations_queued": 0
    },
@@ -171,9 +179,9 @@
      "web3_bsc_usdt": true,
      "card_checkout": false
     },
-    "calc_use_28d": 8,
-    "mcp_call_28d": 220,
-    "pick_open_28d": 21,
+    "calc_use_28d": 6,
+    "mcp_call_28d": 218,
+    "pick_open_28d": 15,
     "tradetwin_funnel_28d": {},
     "tradetwin_orders_by_state": {
      "paid": 0,
@@ -212,7 +220,26 @@
    "order_mix": "20/20 Indirect(间接连带成交),0 Direct",
    "recent": "2026-11 黑五两单 €180.87 销售额;2026-12-01 单日结算 €9.04",
    "payout_blocked": "未复核(上次记录:Complete your onboarding checklist)",
-   "source": "owner 报告的 PartnerNet 报表,记录于 2026-12-04 会话;共享 tag(ECO+TDS 德语页),非 ECO 独占",
+   "source": "owner 报告的 PartnerNet 报表,累计记录于 2026-12-04 会话,近 7 日明细更新于 2026-12-15 会话;共享 tag(ECO+TDS 德语页),非 ECO 独占",
+   "latest_7d_window": {
+    "window_start": "2026-12-08",
+    "window_end": "2026-12-14",
+    "window_days": 7,
+    "last_updated_cet": "2026-12-15 02:26 CET",
+    "clicks": 4,
+    "daily_clicks": {
+     "2026-12-08": 1,
+     "2026-12-09": 0,
+     "2026-12-10": 1,
+     "2026-12-11": 1,
+     "2026-12-12": 1,
+     "2026-12-13": 0,
+     "2026-12-14": 0
+    },
+    "ordered_items": 0,
+    "dispatched_items": 0,
+    "earnings_eur": 0.0
+   },
    "previous": {
     "window_end": "2026-09-14",
     "window_days": 30,
@@ -249,6 +276,6 @@
   "spend_usd_30d": 0,
   "net_usd_30d": null,
   "north_star_resolved_prelogged": 0,
-  "generated": "2026-12-15T04:18:34+00:00"
+  "generated": "2026-12-16T00:11:59+00:00"
  }
 }
