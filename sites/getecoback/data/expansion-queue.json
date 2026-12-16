@@ -725,9 +725,14 @@
    },
    "cannibalization": "produkte.html#kaffee-wasserfilter lists part numbers; this guide explains filter vs descaling break-even by °dH.",
    "monetisation": "Exact manufacturer filter SKU searches + citric acid descaler where manuals permit.",
-   "status": "queued",
+   "status": "withdrawn",
    "blocked_by": "",
-   "next_action": "Verify descaling intervals and manual warnings against citric acid from Philips, Bosch/Siemens, and De'Longhi German manuals."
+   "next_action": "Verify descaling intervals and manual warnings against citric acid from Philips, Bosch/Siemens, and De'Longhi German manuals.",
+   "withdrawn": {
+    "date": "2026-12-16",
+    "by": "owner",
+    "reason": "CEO single-vertical focus: concentrate 100% roadmap on DACH moisture, dew point, window condensation & cold-cellar dehumidification."
+   }
   },
   {
    "slug": "luftreiniger-pollen-fruehjahr-cadr",
@@ -744,9 +749,14 @@
    },
    "cannibalization": "luftreiniger-ratgeber gives general criteria; this targets spring pollen ACH sizing and ongoing filter upkeep.",
    "monetisation": "Verified HEPA air purifiers (Levoit Core 300S / Beurer LR 401) + exact replacement filters.",
-   "status": "queued",
+   "status": "withdrawn",
    "blocked_by": "",
-   "next_action": "Cross-check CADR m³/h and original filter part numbers already audited in tools/filter_finder_de_sources.py."
+   "next_action": "Cross-check CADR m³/h and original filter part numbers already audited in tools/filter_finder_de_sources.py.",
+   "withdrawn": {
+    "date": "2026-12-16",
+    "by": "owner",
+    "reason": "CEO single-vertical focus: concentrate 100% roadmap on DACH moisture, dew point, window condensation & cold-cellar dehumidification."
+   }
   },
   {
    "slug": "fritz-smart-thermo-302-batterie-leer",
@@ -804,9 +814,11 @@
    },
    "cannibalization": "fenster-zugluft-mietwohnung covers frame rubber seals; this targets roller-shutter box lids and belt openings.",
    "monetisation": "IR surface thermometer + hygrometer (TP50) + tenant-reversible brush/seal strips.",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Verify Verbraucherzentrale / co2online guidance on tenant permissions before opening shutter boxes."
+   "next_action": "Verify Verbraucherzentrale / co2online guidance on tenant permissions before opening shutter boxes.",
+   "built": "2026-12-16",
+   "bet": "eco-moisture-vertical-domination-1216"
   },
   {
    "slug": "trockene-heizungsluft-unter-30-prozent",
@@ -849,6 +861,78 @@
    "next_action": "Align calculation examples with strommessung_hochrechnen MCP tool (watt-hour extrapolation to annual EUR).",
    "built": "2026-12-16",
    "bet": "eco-dach-richness-1216"
+  },
+  {
+   "slug": "schimmel-hinter-kleiderschrank-aussenwand",
+   "working_title": "Schimmel hinter dem Kleiderschrank an der Außenwand: Mindestabstand & Taupunkt",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Classic German winter rental apartment mold dispute; stagnant air behind wardrobes drops wall surface below 12.6 °C DIN 4108-2 threshold."
+   ],
+   "serp": {
+    "date": "2026-12-16",
+    "verdict": "writable",
+    "seen": "general tenant blogs without wall-temperature + hygrometer placement math."
+   },
+   "cannibalization": "schimmel-am-fenster covers panes/reveals; this covers furniture-blocked exterior masonry corners.",
+   "monetisation": "Bluetooth remote hygrometer (ThermoPro TP357) + dehumidifier if room RH stays >60%.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Verify Umweltbundesamt furniture-clearance guidance (5–10 cm wall gap + plinth ventilation)."
+  },
+  {
+   "slug": "sommerkondensation-keller-lueften-taupunkt",
+   "working_title": "Sommerkondensation im Keller: Ab welchem Außentaupunkt Lüften den Keller nass macht",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Extends our winter cellar moisture moat into spring/summer so the single vertical converts 12 months/year."
+   ],
+   "serp": {
+    "date": "2026-12-16",
+    "verdict": "writable",
+    "seen": "static advice ('only air at night') without indoor-vs-outdoor dew-point table."
+   },
+   "cannibalization": "keller-lueften-sommer has the basic calculator; verify whether to deepen existing URL before creating standalone.",
+   "monetisation": "Dual indoor/outdoor dew-point hygrometer + compressor cellar dehumidifier (>=15 °C summer cellar).",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Check cannibalization against /guide/keller-lueften-sommer.html before drafting."
+  },
+  {
+   "slug": "luftentfeuchter-schlafzimmer-lautstaerke-nacht",
+   "working_title": "Luftentfeuchter im Schlafzimmer: 35 dB(A) vs. 46 dB(A) & Intervall-Betrieb vor dem Schlafen",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "High-intent bedroom condensation buyers reject noisy 46-49 dB(A) budget compressors."
+   ],
+   "serp": {
+    "date": "2026-12-16",
+    "verdict": "writable",
+    "seen": "generic 'leise Luftentfeuchter' lists without pre-sleep timer vs night-run hygiene protocol."
+   },
+   "cannibalization": "luftentfeuchter-ratgeber covers general overview; this targets bedroom acoustics and evening dry-down timing.",
+   "monetisation": "35 dB(A) DC-fan compressor (Arete Two 12L / One 10L) + Min/Max bedroom hygrometer.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Cross-check sound pressure measurement distance (1 m) in Meaco and Bosch datasheets."
+  },
+  {
+   "slug": "badezimmer-ohne-fenster-entfeuchten-stromkosten",
+   "working_title": "Innenliegendes Bad ohne Fenster entfeuchten: Abluftventilator-Nachlauf vs. Kompakt-Entfeuchter",
+   "cluster": "luftqualitaet",
+   "evidence": [
+    "Millions of German city apartments have windowless bathrooms (DIN 18017-3) where shower steam lingers for hours."
+   ],
+   "serp": {
+    "date": "2026-12-16",
+    "verdict": "writable",
+    "seen": "sanitary forum threads; few IP-protection zone (DIN VDE 0100-701) + kWh per shower checks."
+   },
+   "cannibalization": "Distinct from bedroom/cellar guides; requires explicit VDE bathroom protection-zone safety warning.",
+   "monetisation": "Compact 10-12L dehumidifier positioned outside Zone 1/2 + shower squeegee / GlassVAC + hygrometer.",
+   "status": "queued",
+   "blocked_by": "",
+   "next_action": "Verify DIN VDE 0100-701 Schutzbereich 60 cm clearance rules and manufacturer bathroom approvals."
   }
  ]
 }

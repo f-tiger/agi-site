@@ -11,7 +11,7 @@
     "markdown_content_negotiation": "Accept: text/markdown on any .html page, or replace .html with .md"
   },
   "mcp": {
-    "version": "1.26.0",
+    "version": "1.27.0",
     "manifest": "https://getecoback.com/.well-known/mcp.json",
     "registry": {
       "hosted": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fhvac-btu-heat-klimaanlage/versions/latest",
@@ -24,10 +24,10 @@
         "transport": "streamable-http",
         "auth": "none",
         "recommended": true,
-        "tools": 16,
+        "tools": 18,
         "resources": 4,
         "prompts": 6,
-        "notes": "14 flagship DACH calculators/matchers (incl. appliance spare-part nameplate matcher & 12-category product comparison) + 2 catalogue search/execute meta-tools + 4 offline evidence resources + 6 bilingual workflow prompts + stateful pre-filled interactive_url deep-links."
+        "notes": "16 flagship DACH calculators/matchers (incl. 3-year dehumidifier TCO & 10 °C/20 °C tech match, DIN 4108-2 window condensation & EPDM gasket mold check, appliance spare-part nameplate matcher & 12-category product comparison) + 2 catalogue search/execute meta-tools + 4 offline evidence resources + 6 bilingual workflow prompts + stateful pre-filled interactive_url deep-links."
       },
       "compact": {
         "url": "https://getecoback.com/mcp/v1?profile=compact",
@@ -41,7 +41,7 @@
         "url": "https://getecoback.com/mcp/v1",
         "transport": "streamable-http",
         "auth": "none",
-        "tools": "paginated (2,032+ distinct household tasks)"
+        "tools": "paginated (2,034+ distinct household tasks)"
       }
     }
   },

@@ -63,6 +63,71 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Adsorptionsentfeuchter vs. Kompressor im Keller | EcoBack
+
+> Ab welcher Kellertemperatur schlägt Adsorption den Kompressor? 10-°C-Entzugswerte (Meaco DD8L vs. Arete 20L), Strombedarf je Liter und Vereisungsgrenze.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/adsorptionsentfeuchter-vs-kompressor-keller.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## Kellertemperatur-Check: Kompressor oder Adsorption?
+
+Klare Wahl: Adsorptionsentfeuchter (Meaco DD8L Junior oder Trotec TTR 57 E). Kein Kompressor-Vereisen, konstanter Wasserentzug ab 1 °C; Hygrostat auf 55–60 % rF begrenzt die Laufzeit.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Warum „20 Liter/Tag“ im ungeheizten Keller täuscht: Hersteller-Nennwerte gelten meist bei 30 °C / 80 % rF. Unter 12 °C bricht der Kompressor-Entzug stark ein (Quellen: Meaco & Trotec Datenblätter DE).
+
+## Direktvergleich & Herstellerdaten
+
+Physik- & Stromvergleich bei 10 °C vs. 20 °C Raumtemperatur (60 % rF)
+
+| Kriterium | Adsorption (z. B. DD8L Junior) | Kompressor (z. B. Arete One 20L) |
+| --- | --- | --- |
+| Funktionsprinzip | Trockenmittel-Rotor + internes Heizelement | Kältemittel-Verdampfer (wie Kühlschrank) |
+| Entzug bei 10 °C / 60 % rF | Konstant hoch (~5–7,4 L/24h ohne Abtaupause) | Stark gedrosselt (3,4 L/24h; kleine 12L-Geräte < 2 L) |
+| Entzug bei 20 °C / 60 % rF | ~5,2–7,5 L/24h bei 330–650 W | 8,5 L/24h bei nur 216 W (deutlich effizienter) |
+| Strombedarf je Liter (10 °C) | ~1,1–1,5 kWh je Liter (dafür schneller fertig) | ~1,2–1,4 kWh je Liter wegen langer Laufzeit |
+| Strombedarf je Liter (20 °C) | ~1,2–1,6 kWh je Liter | ~0,60 kWh je Liter (halbierter Stromverbrauch) |
+
+## 1. Warum die 30-°C-Kartonangabe im deutschen Keller in die Irre führt
+Fast alle Hersteller drucken die maximale Entfeuchtungsleistung bei 30 °C und 80 % relativer Luftfeuchte groß auf den Karton. Bei 10 °C Kellerluft enthält ein Kubikmeter Luft bei 65 % Feuchte jedoch nur rund 6,1 Gramm Wasserdampf statt 24 Gramm im Tropenlabor.
+Sinkt die Verdampferlamelle eines Kompressorgeräts im 10-°C-Keller unter 0 °C, gefriert das Kondenswasser sofort zu Eis. Das Gerät muss den Kompressor abschalten und per Lüfter abtauen — in dieser Zeit verbraucht es Strom, entzieht aber null Milliliter Wasser.
+
+## 2. Der wirtschaftliche Kipppunkt zwischen 12 °C und 15 °C
+Unterhalb von 12 °C Dauertemperatur gewinnt der Adsorptionsentfeuchter trotz 330 bis 650 Watt Leistungsaufnahme, weil er die Zielfeuchte von 55 % rasch erreicht und per Hygrostat abschaltet. Außerdem erwärmt seine Ausblasluft die kalte Kellerecke leicht und senkt dort die relative Oberflächenfeuchte.
+Liegt dein Keller ganzjährig bei 15 °C oder höher (etwa durch Heizungsrohre oder im Sommer bei schwüler Außenluft), schlägt das Pendel klar zugunsten des Kompressors um: Ein sparsamer Kompressor benötigt bei 20 °C nur rund 0,6 kWh Strom pro Liter Wasser.
+
+## Häufige Fragen
+
+Verbraucht ein Adsorptionsentfeuchter im kalten Keller automatisch mehr Strom pro Woche?Pro Betriebsstunde nimmt er mit 330 bis 650 Watt mehr Leistung auf als ein kleiner Kompressor. Unter 10 bis 12 Grad erreicht er die Ziel-Luftfeuchtigkeit jedoch viel schneller und schaltet dann in die Pause, während ein vereisender Kompressor stundenlang fast ohne Wasserentzug durchläuft.
+Kann ich im Sommer denselben Keller einfach durch Fensteröffnen trocknen?Vorsicht vor Sommerkondensation: Wenn draußen 24 Grad und 70 Prozent Feuchte herrschen, liegt der Außentaupunkt bei über 18 Grad. Strömt diese Luft an eine 13 Grad kühle Kellerwand, schlägt sich sofort neues Wasser an den Wänden nieder.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- Meaco Deutschland — DD8L Junior Adsorptionsentfeuchter
+- Trotec Deutschland — Adsorptionsluftentfeuchter TTR 57 E
+- [EcoBack Keller-Ratgeber & DD8L-Pro-Prüftabelle](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # AEG ChillFlex Pro: Was sagen die Tests?
 
 > AEG ChillFlex Pro im Test-Überblick: 64 dB normal, ~52 dB im Schlafmodus, 9.000–12.000 BTU je Variante — was öffentliche Tests messen, plus Alternativen.
@@ -1204,6 +1269,71 @@ Comfee MDDF-20DEN7 auf Amazon →
 [Welcher Luftentfeuchter für 20 m²? →](https://getecoback.com/guide/luftentfeuchter-20-qm.html)
 [Welche Klimaanlage für 15 m²? →](https://getecoback.com/guide/klimaanlage-15-qm.html)
 [De'Longhi Pinguino PAC EX105: Was sagen die Tests? →](https://getecoback.com/guide/pinguino-pac-ex105-test.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
+# Comfee MDDF-16DEN7 vs. Meaco Arete im Vergleich | EcoBack
+
+> Comfee MDDF-16DEN7/20DEN7 gegen MeacoDry Arete One & Two: 30-°C-Nennwert vs. 20-°C-Realentzug, Lautstärke in dB(A), Wattaufnahme und 3-Jahres-Strom.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/comfee-mddf-16den7-vs-meaco-arete-vergleich.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## 3-Jahres-Nutzungsprofil: Comfee MDDF oder Meaco Arete?
+
+Empfehlung: MeacoDry Arete Two 12L oder One 20L. Mit 35–40 dB(A) spürbar wohnraumtauglicher als 46–49 dB(A), und rund 120 W geringere Leistungsaufnahme spart bei 0,37 €/kWh jedes Jahr spürbar Strom.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.
+
+## Direktvergleich & Herstellerdaten
+
+Datenblatt-Vergleich: Comfee MDDF-16DEN7 / 20DEN7 vs. MeacoDry Arete Two 12L
+
+| Prüfpunkt | Comfee MDDF-16DEN7 / 20DEN7 | MeacoDry Arete Two 12L |
+| --- | --- | --- |
+| Nennklasse (30 °C / 80 % rF) | 16 L bzw. 20 L / 24 h | 12 L / 24 h |
+| Belegter Wert 20 °C / 60 % rF | nicht im Datenblatt ausgewiesen | 5,40 L / 24 h bei 136 W |
+| Belegter Wert 10 °C / 60 % rF | nicht belegt | 1,97 L / 24 h bei 111 W |
+| Leistungsaufnahme & Schalldruck | ~270–360 W · ca. 46–49 dB(A) | 136 W (20 °C) · 35–38 dB(A) |
+| Luftreiniger-Option | Waschbares Staubsieb | Staubsieb + optionaler H13-HEPA-Filter |
+
+## 1. Lautstärke im Wohnraum: Warum 8 bis 10 dB(A) Welten bedeuten
+In der Akustik entspricht eine Zunahme um rund 10 dB(A) annähernd einer Verdopplung der empfundenen Lautstärke. Mit 46 bis 49 dB(A) klingen die Comfee-MDDF-Modelle ähnlich wie ein älterer Kühlschrank mit kräftigem Lüfter — im geschlossenen Bad oder Hauswirtschaftsraum völlig unproblematisch, im Schlafzimmer oder Homeoffice aber deutlich hörbar.
+Die Arete-Baureihe arbeitet auf kleiner Stufe mit 35 dB(A) und auf hoher Stufe mit 38 bis 40 dB(A) und lässt sich dank rückseitiger Luftführung direkt vor eine Wand stellen.
+
+## 2. Stromrechnung über 3 Jahre bei 37 ct/kWh
+Läuft ein Entfeuchter von Oktober bis März an 150 Tagen jeweils 6 Stunden (mit ~75 % Kompressor-Laufanteil = 675 Vollstunden pro Jahr), verbraucht ein 136-W-Gerät rund 92 kWh/Jahr, ein 270-W-Gerät hingegen rund 182 kWh/Jahr.
+Bei 0,37 €/kWh summiert sich diese Differenz über drei Jahre auf rund 270 kWh bzw. rund 100 Euro Stromkosten — wer häufig Wäsche in der Wohnung trocknet, holt einen höheren Kaufpreis oft allein über den Stromzähler wieder herein.
+
+## Häufige Fragen
+
+Worin unterscheiden sich Comfee MDDF-20DEN7 und MDDF-20DEN7-WF?Das Kürzel WF kennzeichnet laut deutschem Comfee-Katalog die WLAN-Variante mit App-Anbindung (EAN 4048164103485), während die Basisversion ohne WF (EAN 4048164103010) lokal über das Bedienfeld mit Timer und Hygrostat gesteuert wird.
+Kann ich den Meaco Arete auch ohne teure HEPA-Filter betreiben?Ja. Im Lieferumfang sitzt ein auswaschbares Staubgitter. Wenn es dir rein ums Entfeuchten und Wäschetrocknen geht, lässt du den H13-HEPA-Filter weg — das spart Folgekosten und erhöht sogar den Luftdurchsatz.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- [Comfee Deutschland — MDDF-20DEN7 Produktdaten](https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7)
+- [Meaco Deutschland — Arete Two 12L Datenblatt](https://www.meaco.de/produkt/luftentfeuchter-meaco-arete-two-12-l/)
+- [EcoBack 3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -4782,6 +4912,70 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Kärcher WV vs. Bosch GlassVAC bei Kondenswasser | EcoBack
+
+> Fenstersauger gegen Kondenswasser am Morgen: Kärcher WV 2/3/8 (170 & 280 mm) gegen Bosch GlassVAC (133 & 266 mm) für Sprossenfenster und Altbau prüfen.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaercher-wv-vs-bosch-glassvac-kondenswasser.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## Düsenbreiten-Check für deine Fensterscheiben
+
+Klare Wahl: Bosch GlassVAC Set (06008B7000) — enthält ab Werk die schmale 133-mm- UND die 266-mm-Saugdüse. Kärchers schmale Düse misst 170 mm und klemmt unter 175 mm.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Schimmel braucht kein sichtbares Tropfwasser: Schon bei 80 % relativer Feuchte direkt an der kalten Fensterfuge (12,6 °C bei 20 °C / 50 % Raumluft gemäß DIN 4108-2) keimen Sporen. Auf Silikon/EPDM 70–80 % Isopropylalkohol statt Speiseessig nutzen.
+
+## Direktvergleich & Herstellerdaten
+
+Deutsche Paket- & Düsenbreiten: Bosch GlassVAC vs. Kärcher WV-Serie
+
+| Modell & Teilenummer | Enthaltene Düsenbreiten | Schmutzwassertank | Besonderheit am Winterfenster |
+| --- | --- | --- | --- |
+| Bosch GlassVAC Set (06008B7000) | 133 mm + 266 mm | 100 ml | Kürzestes Gehäuse beim Aufsetzen auf tiefe Innenfensterbänke |
+| Kärcher WV 2 Plus Multi (1.633-662.0) | 280 mm (170 mm separat: 2.633-605.0) | 100 ml | Klassiker für breite Standardscheiben |
+| Kärcher WV 3 Comfort Precision+ (1.633-698.0) | 170 mm + 280 mm | 150 ml | Größerer 150-ml-Tank für viele beschlagene Fenster am Stück |
+| Kärcher WV 8 Signature Line (1.633-785.0) | 170 mm + 280 mm | 150 ml | Lange Akkulaufzeit mit Minutenanzeige |
+
+## 1. Warum flüssiges Abziehen hundertmal weniger Energie braucht als Wegheizen
+Um 100 Milliliter Kondenswasser auf der kalten Fensterscheibe wieder in die Raumluft zu verdampfen, werden rund 68 Wattstunden Verdampfungswärme aus Fenster und Raumluft entzogen — und der Wasserdampf schlägt sich in der nächsten Nacht sofort wieder am kalten Glasrand nieder.
+Ein Akku-Fenstersauger saugt dieselben 100 Milliliter in einer Minute flüssig in den Tank (unter 1 Wattstunde Akkustrom), sodass du das Wasser direkt im Ausguss entsorgst.
+
+## 2. Die typische Falle auf der unteren Fensterbank
+Beim Abziehen von oben nach unten stößt das untere Geräteende irgendwann auf das innere Fensterbrett, bevor die Gummilippe die untere Silikonfuge erreicht.
+Bei tiefen Altbau-Fensterbänken punktet der kürzere Korpus des Bosch GlassVAC — oder du ziehst die letzten fünf Zentimeter über der Dichtung waagerecht von links nach rechts ab und tupfst die Eckfuge kurz mit einem trockenen Mikrofasertuch nach.
+
+## Häufige Fragen
+
+Ersetzt ein Fenstersauger das Lüften oder einen Luftentfeuchter?Er entfernt das bereits ausgefallene Schwitzwasser schnell von der Scheibe, senkt aber nicht die Feuchte in Wänden und Möbeln. Zeigt das Hygrometer tagsüber dauerhaft über 60 Prozent an, musst du zusätzlich gezielt stoßlüften oder elektrisch entfeuchten.
+Darf ich den Fenstersauger unter 0 °C im ungeheizten Schuppen laden?Nein. Lithium-Ionen-Akkus dürfen laut Herstelleranleitungen von Bosch und Kärcher nicht bei Frost geladen werden; lagere und lade das Gerät im frostfreien Innenraum.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- [Bosch DIY Deutschland — GlassVAC Set 06008B7000](https://www.bosch-diy.com/de/de/p/glassvac-06008b7000)
+- [EcoBack Millimeter-Düsenbreiten-Prüfer](https://getecoback.com/produkte.html#fenstersauger-duesenbreite)
+- [Schimmel am Fenstergummi entfernen & vermeiden](https://getecoback.com/guide/schimmel-am-fenstergummi-entfernen.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # Kaffeevollautomat-Wasserfilter: AquaClean, Intenza & DLSC002
 
 > Welcher Wasserfilter passt in Philips (CA6903/10), Siemens EQ.6 (17008835), Bosch VeroCafe (TCZ7003) oder De’Longhi Magnifica S (DLSC002)? E-Nr.-Schnellcheck.
@@ -7253,6 +7447,70 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Kondenswasser & Zugluft am Rollladenkasten lösen | EcoBack
+
+> Wärmebrücke alter Rollladenkasten: Taupunkt und 80-%-Schimmelschwelle an der Revisionsklappe prüfen, mieterfreundlich abdichten und Raumfeuchte senken.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/kondenswasser-rollladenkasten-daemmen.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## Diagnose am Rollladenkasten (Eigentum vs. Mietwohnung)
+
+Schritt 1 (auch für Mieter rückbaubar): Gurtdurchführung mit Bürstendichtung versehen und umlaufende Deckelfuge zugluftdicht schließen — feuchtwarme Zimmerluft darf nicht IN den kalten Kasten strömen und dort auskondensieren!
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Schimmel braucht kein sichtbares Tropfwasser: Schon bei 80 % relativer Feuchte direkt an der kalten Fensterfuge (12,6 °C bei 20 °C / 50 % Raumluft gemäß DIN 4108-2) keimen Sporen. Auf Silikon/EPDM 70–80 % Isopropylalkohol statt Speiseessig nutzen.
+
+## Direktvergleich & Herstellerdaten
+
+Kritische Oberflächentemperatur am Rollladenkasten nach DIN 4108-2 (bei 20 °C Raumluft)
+
+| Raumluftfeuchte bei 20 °C | 80-%-Schimmelschwelle (DIN 4108-2) | 100-%-Taupunkt (Tropfwasser) | Praxisbedeutung am ungedämmten Kasten (ca. 11–13 °C) |
+| --- | --- | --- | --- |
+| 45 % rF (trockener Winterraum) | 11,1 °C | 7,8 °C | Meist schimmelfrei trotz kühlem Kastendeckel |
+| 50 % rF (Richtwert) | 12,6 °C | 9,3 °C | Grenzwertig an ungedämmten Altbaukästen |
+| 60 % rF (Schlafzimmer / Wäsche) | 15,5 °C | 12,0 °C | Akute Schimmel- und Kondenswassergefahr am Sturz! |
+| 65 % rF (ohne Stoßlüften) | 16,8 °C | 13,2 °C | Flüssiges Schwitzwasser an Kastendeckel und Gurtband |
+
+## 1. Der wichtigste Baufehler beim Nachdämmen: Platz für den aufgewickelten Rollladen
+Bevor ein Rollladenkasten innen mit flexiblen Dämmmatten (Neopor/EPS/PUR) ausgekleidet wird, muss der Rollladen komplett hochgezogen werden! Nur bei voll aufgewickeltem Panzer siehst du, wie viele Millimeter Restspalt im Kasten tatsächlich frei bleiben.
+Klemmt der Panzer an einer zu dicken Matte, blockiert die Welle oder der Motor überhitzt. Oft reichen bereits 13 bis 20 mm passgenaue Wärmedämmung plus eine luftdichte Anlage an der Raumseite, um die innere Oberflächentemperatur von 11 °C auf über 15 °C anzuheben.
+
+## 2. Was Mieter sofort ohne Öffnen des Kastens tun dürfen
+Als Mieter solltest du den verschraubten oder übertapezierten Rollladenkasten nicht eigenmächtig aufbrechen, da Beschädigungen am Gurtwickler oder Putz teuer werden können. Dokumentiere stattdessen Raumtemperatur, Luftfeuchte und Sturztemperatur über eine Woche.
+Zwei sofort wirksame Hebel liegen komplett in deiner Hand: Erstens Zugluft am Gurtauslass per aufsteckbarer Gurtdurchführungs-Bürste reduzieren, zweitens die Raumluftfeuchte im Winter von 60 % auf 48 bis 52 % senken — allein das verschiebt die Schimmelgrenze um über 3 Grad nach unten.
+
+## Häufige Fragen
+
+Warum bildet sich Schimmel genau oberhalb des Fensters am Rollladenkasten?Alte Aufsatz- und Einbaurollladenkästen unterbrechen das gedämmte Mauerwerk. Über den dünnen Revisionsdeckel kühlt die Innenwand dort im Winter oft auf 10 bis 13 Grad ab, sodass dort zuerst 80 Prozent Oberflächenfeuchte überschritten werden.
+Darf ich die äußeren Schlitzöffnungen des Rollladenkastens ausschäumen?Auf keinen Fall! Der nasse Rollladenpanzer muss nach außen abtrocknen und frei laufen können. Gedämmt und luftdicht angeschlossen wird ausschließlich die dem Wohnraum zugewandte Innenseite des Kastens.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- Verbraucherzentrale Energieberatung — Wärmebrücken und Rollladenkästen dämmen
+- [Umweltbundesamt — Schimmelleitfaden & DIN 4108-2 Grundlagen](https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel)
+- [EcoBack Taupunkt- & Oberflächenfeuchte-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # Lichterketten zu Weihnachten: Stromkosten mit Timer | EcoBack
 
 > Was kosten Weihnachtslichter mit Zeitschaltuhr? Berechne, wie viele Leuchtstunden du einsparen musst und was ein gemeinsamer Timer für mehrere Ketten ändert.
@@ -7697,9 +7955,9 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
-# Luftentfeuchter für 10 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 10 m²: Bad, WC & enge Kammern (2026)
 
-> Welcher Luftentfeuchter für 10 m²? Empfohlen: 10–12 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein Bad oder kleiner Raum (2026).
+> 10 m² (25 m³) brauchen meist 10–12 L/Tag Nennklasse. Warum im Innenbad erst Abluft, IPX4-Schutzbereich und reale 20-°C-Werte zählen.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-10-qm.html
 
@@ -7709,43 +7967,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 Nach dem Duschen erst die Abluft prüfen. Ein kompakter Entfeuchter braucht freie Ansaug- und Ausblaswege.
 In Spritzwasserzonen mindestens IPX4 beachten. Schutzart allein erlaubt keine Aufstellung: Schutzbereich, Herstellerfreigabe und Anschluss mit einer Elektrofachkraft klären.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 10 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 10 m².
+Zehn Quadratmeter gehören fast immer zu einem innenliegenden Bad, einem Gäste-WC oder einer schmalen Abstellkammer. Nach einer heißen Dusche steigt die Luftfeuchte dort binnen Minuten sprunghaft an. Bevor ein Gerät einzieht, klärt sich hier erst eine Vorfrage: Reicht der vorhandene Abluftventilator mit Nachlaufzeit — und darf am gewünschten Platz überhaupt ein elektrisches Gerät stehen?
 
-**Kurz gesagt:** Für 10 m² solltest du einen Luftentfeuchter mit **10–12 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 10 m²?
-
-Für 10 m² reicht meist ein 10–12-Liter-Gerät. Bei starker Feuchte (Bad, Keller) eher mehr. Als Orientierung gelten **10–12 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 10 m²
-
-Luftentfeuchter · 10–12 L/Tag
-Ein **10–12-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein Bad oder kleiner Raum. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 10 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 10 m²?**Als Orientierung 10–12 Liter/Tag. Für 10 m² reicht meist ein 10–12-Liter-Gerät. Bei starker Feuchte (Bad, Keller) eher mehr.
-
-**Was kostet ein Luftentfeuchter für 10 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 10 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Passende Luftentfeuchter für 10 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
+**Kurz gesagt:** Für geschlossene 10 m² genügt meist eine kompakte **10–12-Liter-Klasse** mit Hygrostat. Im Bad zählen zuerst Abluft, freie Ansaugwege und die Herstellerfreigabe für Feuchträume. Ein 151-W-Kompaktgerät liegt bei 0,30 €/kWh bei rund 0,05 € pro Stunde.
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -7754,9 +7978,9 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
-# Luftentfeuchter für 15 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 15 m²: Schlaf- & Arbeitszimmer (2026)
 
-> Welcher Luftentfeuchter für 15 m²? Empfohlen: 12–16 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein Schlaf- oder Arbeitszimmer (2026).
+> 15 m² (37,5 m³) brauchen leise 12-L-Technik statt Dauerlärm am Bett. Schallpegel unter 38 dB(A), Tageslauf-Strategie und 136-W-Stromkosten.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-15-qm.html
 
@@ -7766,43 +7990,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 Für die Nacht einen leisen Modus unter 38–40 dB(A) als persönlichen Zielwert setzen und auf abschaltbare Anzeigen achten. Schalldruck nur bei gleicher Messdistanz vergleichen.
 Am Bett und am Schreibtisch zuerst die tatsächlichen Betriebszeiten festlegen. Geräte und Kabel außerhalb der Reichweite kleiner Kinder aufstellen.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 15 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 15 m².
+Fünfzehn Quadratmeter sind im deutschen Bestand das klassische Schlafzimmer, Kinderzimmer oder Homeoffice. Typisches Muster im Winter: Morgens stehen Tropfen am unteren Fensterrand, weil über acht Schlafstunden Atemfeuchte bei geschlossener Tür zusammenkommt. Wer jetzt einfach ein kräftiges 20-Liter-Gerät kauft, merkt schnell das eigentliche Problem dieser Raumgröße — bei 46 bis 50 dB(A) schläft kaum jemand ruhig daneben.
 
-**Kurz gesagt:** Für 15 m² solltest du einen Luftentfeuchter mit **12–16 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 15 m²?
-
-15 m² brauchen ca. 12–16 Liter/Tag Entfeuchtungsleistung. Als Orientierung gelten **12–16 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 15 m²
-
-Luftentfeuchter · 12–16 L/Tag
-Ein **12–16-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein Schlaf- oder Arbeitszimmer. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 15 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 15 m²?**Als Orientierung 12–16 Liter/Tag. 15 m² brauchen ca. 12–16 Liter/Tag Entfeuchtungsleistung.
-
-**Was kostet ein Luftentfeuchter für 15 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 15 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Passende Luftentfeuchter für 15 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
+**Kurz gesagt:** Für 15 m² im Wohn- oder Schlafbereich passt eine **leise 12-Liter-Klasse** mit niedrigem Schalldruck (unter 38–40 dB(A)) und abschaltbarer LED-Anzeige. Bei 136 W (MeacoDry Arete Two 12L bei 20 °C / 60 % RH) kostet eine Stunde 0,04 €.
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -7876,9 +8066,9 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
-# Luftentfeuchter für 25 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 25 m²: Wohnzimmer & Wäscheständer (2026)
 
-> Welcher Luftentfeuchter für 25 m²? Empfohlen: 20 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein größeres Wohnzimmer (2026).
+> 25 m² (62,5 m³) mit Wäschetrocknen brauchen eher 4,8-L-Tank oder Schlauch als ein Mini-Gerät. 20-L-Klasse, 216-W-Stromkosten und Tank-Rechnung.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-25-qm.html
 
@@ -7888,43 +8078,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 Bei mehreren Wäscheladungen einen Tank ab etwa 4 Litern oder einen Schlauchanschluss mit sicherem Gefälle einplanen. Ein Wäschemodus ersetzt keinen Ablauf.
 Beim Wäschetrocknen Feuchte vor und nach dem Lüften messen. Heizen allein transportiert die Feuchtigkeit nicht nach draußen.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 25 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 25 m².
+Fünfundzwanzig Quadratmeter sind die typische Größe eines Wohnzimmers oder eines mittelgroßen Waschkellers. Hier kippt die Kaufentscheidung weg vom kompakten 10-Liter-Gehäuse: Nicht nur das größere Luftvolumen von 62,5 m³ zählt, sondern die zusätzliche Feuchtelast durch nasse Wäsche, Kochen oder mehrere Personen. Ein zu kleiner 2-Liter-Tank stoppt mitten im Trocknungsdurchgang, obwohl die Wäsche noch klamm ist.
 
-**Kurz gesagt:** Für 25 m² solltest du einen Luftentfeuchter mit **20 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 25 m²?
-
-25 m² sind mit einem 20-Liter-Gerät gut bedient. Als Orientierung gelten **20 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 25 m²
-
-Luftentfeuchter · 20 L/Tag
-Ein **20-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein größeres Wohnzimmer. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 25 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 25 m²?**Als Orientierung 20 Liter/Tag. 25 m² sind mit einem 20-Liter-Gerät gut bedient.
-
-**Was kostet ein Luftentfeuchter für 25 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 25 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Passende Luftentfeuchter für 25 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
+**Kurz gesagt:** Für 25 m² — besonders mit Wäscheständer — lohnt die **20-Liter-Nennklasse** mit großem Tank (3,0 bis 4,8 L) oder Schlauchablauf. Der MeacoDry Arete One 20L entzieht laut Hersteller 8,5 L/24h bei 20 °C / 60 % RH (216 W = 0,06 € pro Stunde).
 
 ## Für den Waschkeller den Strombedarf durchrechnen
 **Trotec TTK 53 E**Vergleiche die Laufzeit mit deinem eigenen Tarif. Aus der Raumfläche allein ergibt sich keine tägliche Entzugsmenge.
@@ -7938,9 +8094,9 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
-# Luftentfeuchter für 30 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 30 m²: Offener Wohnbereich & Flur (2026)
 
-> Welcher Luftentfeuchter für 30 m²? Empfohlen: 20–25 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein offener Wohnbereich (2026).
+> 30 m² (75 m³) liegen selten hinter vier geschlossenen Wänden. Warum offene Türen die Leistung verwässern, 20–25-L-Wahl und Luftzirkulation.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-30-qm.html
 
@@ -7950,43 +8106,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 Bei mehreren Wäscheladungen einen Tank ab etwa 4 Litern oder einen Schlauchanschluss mit sicherem Gefälle einplanen. Ein Wäschemodus ersetzt keinen Ablauf.
 Beim Wäschetrocknen Feuchte vor und nach dem Lüften messen. Heizen allein transportiert die Feuchtigkeit nicht nach draußen.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 30 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 30 m².
+Dreißig Quadratmeter gehören in modernen Wohnungen fast nie zu einem einzelnen, abgeschlossenen Zimmer, sondern zu einem offenen Wohn- und Essbereich mit Übergang zur Küche oder zum Flur. Das erklärt die häufigste Enttäuschung in dieser Größenklasse: Das Gerät läuft stundenlang, der Tank füllt sich — aber das Hygrometer sinkt kaum unter 60 %, weil über offene Durchgänge permanent feuchte Luft nachströmt.
 
-**Kurz gesagt:** Für 30 m² solltest du einen Luftentfeuchter mit **20–25 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 30 m²?
-
-Für 30 m² plane 20–25 Liter/Tag ein, bei sehr feuchten Räumen mehr. Als Orientierung gelten **20–25 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 30 m²
-
-Luftentfeuchter · 20–25 L/Tag
-Ein **20–25-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein offener Wohnbereich. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 30 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 30 m²?**Als Orientierung 20–25 Liter/Tag. Für 30 m² plane 20–25 Liter/Tag ein, bei sehr feuchten Räumen mehr.
-
-**Was kostet ein Luftentfeuchter für 30 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 30 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Passende Luftentfeuchter für 30 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
+**Kurz gesagt:** Für 30 m² passt eine **20–25-Liter-Nennklasse** mit starkem Luftdurchsatz und großem Tank (ab 4,8 L). Entscheidend im offenen Grundriss: Beim gezielten Entfeuchten Türen zu Bad und Schlafzimmer schließen und das Gerät mittig aufstellen.
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -7995,9 +8117,9 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
-# Luftentfeuchter für 40 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 40 m²: Altbau, Hobbyraum & 12-°C-Grenze (2026)
 
-> Welcher Luftentfeuchter für 40 m²? Empfohlen: 25–30 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein Keller oder sehr großer Raum (2026).
+> 40 m² (100–112 m³): Bei hohen Altbau-Decken oder unbeheizten Großräumen entscheidet die Temperatur zwischen 25-L-Kompressor und Adsorption. Kosten & Ablauf.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-40-qm.html
 
@@ -8007,46 +8129,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 40 m² bei 2,80 m Deckenhöhe ergeben 112 m³. Bei höheren Decken das tatsächliche Volumen einsetzen.
 230 V × 16 A ergeben rechnerisch 3.680 W für den ganzen Stromkreis. Weitere Verbraucher mitrechnen. Das ist keine Freigabe für Dauerlast an einer einzelnen Steckdose oder Mehrfachleiste.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 40 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 40 m².
+Vierzig Quadratmeter sind selten ein normales Schlafzimmer, sondern fast immer ein großer Altbau-Wohnraum mit 2,80 bis 3,20 m Deckenhöhe, ein ausgebauter Hobbyraum oder ein unbeheizter Nutzbereich. Genau hier versagt die einfache Quadratmeter-Tabelle: Zwischen einem 20 °C warmen Altbau-Zimmer und einem 9 °C kalten Natursteinraum liegen nicht nur andere Literwerte, sondern zwei völlig verschiedene Gerätetypen.
 
-**Kurz gesagt:** Für 40 m² solltest du einen Luftentfeuchter mit **25–30 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 40 m²?
-
-40 m² oder feuchte Keller brauchen 25–30 Liter/Tag — hier lohnt ein kräftiges Gerät. Als Orientierung gelten **25–30 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 40 m²
-
-Luftentfeuchter · 25–30 L/Tag
-Ein **25–30-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein Keller oder sehr großer Raum. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 40 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 40 m²?**Als Orientierung 25–30 Liter/Tag. 40 m² oder feuchte Keller brauchen 25–30 Liter/Tag — hier lohnt ein kräftiges Gerät.
-
-**Was kostet ein Luftentfeuchter für 40 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 40 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Hilft ein Luftentfeuchter bei Hitze?**Gegen die Temperatur nicht — er senkt nur die Luftfeuchte und gibt sogar etwas Abwärme ab. Gegen Schwüle schon: Nach dem NOAA-Hitzeindex fühlen sich 28 °C bei 70 % Luftfeuchte wie 30,7 °C an, bei 50 % wie 28,4 °C. Wer wirklich kühlen will, braucht eine Klimaanlage; wer vor allem feuchte, stickige Luft hat, ist hier richtig. Die Zahlen und die ehrliche Reihenfolge stehen im Luftentfeuchter-Ratgeber.
-
-**Passende Luftentfeuchter für 40 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
-[Diese Seite auf Italienisch →](https://getecoback.com/it/guide/deumidificatore-40-mq.html)
+**Kurz gesagt:** Für 40 m² ab 15 °C Raumtemperatur passt ein **25-Liter-Kompressor** mit Dauerablauf. Bleibt der Großraum im Winter dauerhaft unter 10–12 °C, entzieht ein **Adsorptionsentfeuchter** (z. B. Meaco DD8L Junior, 330/650 W) zuverlässiger als vereisende Verdichtergeräte.
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -9107,6 +9192,67 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Luftentfeuchter Stromkosten & 3-Jahres-Rechnung | EcoBack
+
+> Was kostet ein Luftentfeuchter über 3 Jahre bei 37 ct/kWh? 136 W vs. 270 W vs. 440 W im kWh-Rechner inklusive Hygrostat-Taktung und Filterfolgekosten.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-stromkosten-3-jahre-tco.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
+## Schnellrechnung (37 ct/kWh · 150 Tage × 6 Std./Jahr mit 75 % Hygrostat-Laufanteil)
+
+3-Jahres-Strombedarf: ~275 kWh ≈ rund 102 Euro über 3 Jahre (ca. 34 Euro/Jahr) bei ~5,4 L/Tag Kapazität im 20-°C-Wohnraum.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.
+
+## Direktvergleich & Herstellerdaten
+
+3-Jahres-Strombilanz bei 0,37 €/kWh (Referenz: 675 aktive Kompressorstunden pro Jahr)
+
+| Gerätebeispiel / Bauart | Aufnahme | kWh in 3 Jahren | Stromkosten (3 Jahre @ 0,37 €) | Spezifischer Aufwand (20 °C) |
+| --- | --- | --- | --- | --- |
+| MeacoDry Arete Two 12L (Kompressor) | 136 W | 275 kWh | rund 102 € | ~0,60 kWh pro Liter Wasser |
+| MeacoDry Arete One 20L (Kompressor) | 216 W | 437 kWh | rund 162 € | ~0,61 kWh pro Liter Wasser |
+| Standard-16L-Kompressor (270 W) | 270 W | 547 kWh | rund 202 € | 20-°C-Literwert meist unbelegt |
+| Trotec TTK 66 E (50-m²-Klasse) | 440 W | 891 kWh | rund 330 € | Kürzere Laufzeit dank hoher Leistung |
+| Mini-Peltier (25 W Dauerlauf 24/7!) | 25 W ohne Stopp | 328 kWh (bei 180 Tagen × 24h) | rund 121 € | > 3,0 kWh pro Liter Wasser! |
+
+## 1. Der größte Denkfehler: Dauer-Lüfterlauf nach Erreichen der Zielfeuchte
+Manche älteren oder sehr einfachen Luftentfeuchter schalten am Hygrostat zwar den Kompressor ab, lassen den 30-Watt-Lüfter aber 24 Stunden am Tag weiterlaufen. Allein 30 Watt Dauerlüfter fressen in sechs Wintermonaten 130 kWh (knapp 50 Euro) für reine Luftumwälzung!
+Achte beim Kauf auf eine echte Intervall-Automatik (wie Meacos Smart-Humidity-Modus: Gerät schläft nach Erreichen des Zielwerts komplett und prüft nur einmal pro Stunde für wenige Minuten die Raumluft).
+
+## 2. Versteckte Folgekosten: Wann der HEPA-Filter Strom kostet
+Kombigeräte mit optionalem H13-HEPA-Filter bieten echten Mehrwert für Allergiker. Ein dichter H13-Filter erhöht jedoch den Luftwiderstand: Beim reinen Wäschetrocknen verlängert ein zugesetzter HEPA-Filter die Laufzeit pro Waschladung.
+Praxis-Tipp zur TCO-Senkung: Im feuchten Wäschekeller ohne Allergiebedarf nur das auswaschbare Staubschutzsieb einsetzen — das spart drei HEPA-Filterpakete über drei Jahre und holt maximalen Luftstrom aus jedem Watt.
+
+## Häufige Fragen
+
+Auf welche Ziel-Luftfeuchtigkeit sollte ich den Hygrostat einstellen, um Strom zu sparen?Im Winter reichen in Wohnräumen 50 bis 55 Prozent relative Luftfeuchte völlig aus, im kühlen Keller oft 55 bis 60 Prozent. Wer 40 Prozent einstellt, zwingt den Kompressor in den Dauerlauf und verdoppelt schnell seine Stromrechnung.
+Wo kann ich meine exakten Betriebsstunden und meinen eigenen Stromtarif durchrechnen?Nutze unseren interaktiven 3-Jahres-TCO-Rechner unter /feuchte-entfeuchtung.html — dort stellst du Tarif, Stunden, Tage und Kellertemperatur für alle 12 Modelle live ein.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- BDEW — Strompreisanalyse Haushalte Deutschland
+- [EcoBack Interaktiver 3-Jahres-TCO-Rechner für 12 Modelle](https://getecoback.com/feuchte-entfeuchtung.html)
+- [Wäschetrockner oder Luftentfeuchter Kostenrechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # Luftentfeuchter vereist im Keller: 12-°C-Grenze & Abhilfe
 
 > Warum Kompressor-Luftentfeuchter im kalten Keller unter 12 °C vereisen und kaum Wasser ziehen: Abtauautomatik verstehen und Kompressor mit Adsorption vergleichen.
@@ -9274,6 +9420,8 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 > Ordne 55 % und 60 % bei zwei Hygrometern ein. Vergleiche durch Standorttausch Lufttemperatur und Feuchte am Fenster und in der Raummitte.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 [Deutschland](https://getecoback.com/wohnen.html) / Messleitfaden
 
@@ -9598,6 +9746,69 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Meaco Arete H13 HEPA-Filter: Größe, Wechsel & Wäsche | EcoBack
+
+> MeacoDry Arete One & Two H13-HEPA-Filter richtig zuordnen: 10L/12L vs. 20L/25L Baugröße, 4-Monats-Intervall und warum im Wäschemodus das Staubsieb spart.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/meaco-arete-hepa-filter-wechselintervall-kosten.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## Typenschild-Zuordnung für MeacoDry Arete Ersatzfilter
+
+Passende Filtergröße: Kleines Format „Arete 10L / 12L H13 HEPA“ (oder Aktivkohle-Einsatz 10L/12L). One und Two nutzen in derselben Literklasse denselben Filterrahmen.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.
+
+## Direktvergleich & Herstellerdaten
+
+Filter-Kompatibilität & Pflegeplan der MeacoDry-Arete-Baureihen
+
+| Gerätegruppe | H13-HEPA-Format | Vorfilter-Staubsieb | Wechsel- & Pflegehinweis |
+| --- | --- | --- | --- |
+| Arete One 10L & 12L / Arete Two 10L & 12L | Arete 10L/12L H13 HEPA | Fest im Schieberahmen (trocken absaugen) | HEPA ca. alle 4 Monate (wenn dunkelgrau); niemals nass abspülen! |
+| Arete One 20L & 25L / Arete Two 20L & 25L | Arete 20L/25L H13 HEPA | Fest im Schieberahmen (trocken absaugen) | Größere Filterfläche; nicht mit 10L/12L oder Platinum verwechseln |
+| Ältere Meaco 12L / 20L Low Energy Platinum | Eigenes trapezförmiges Platinum-Format | Separates Gitter | Arete-Filter passen hier mechanisch NICHT! |
+
+## 1. Warum ein verstaubtes Vorfiltersieb den Kompressor vereisen lässt
+Vor dem optionalen H13-HEPA-Filter sitzt bei jedem Arete ein feinmaschiges Staubschutzsieb im seitlichen Schieberahmen. Beim Wäschetrocknen setzen sich dort schnell Textilflusen ab.
+Sinkt dadurch der Luftstrom, kühlt der Verdampfer im Geräteinneren zu stark ab, vereist unnötig früh und der Stromverbrauch pro Liter steigt. Sauge das Staubsieb im Wäschebetrieb alle zwei Wochen vorsichtig mit der Polsterdüse des Staubsaugers ab.
+
+## 2. H13-HEPA oder Aktivkohle — wann welcher Einsatz Sinn ergibt
+Der weiße H13-HEPA-Filter hält Feinstaub, Pollen, Hausstaubmilben-Allergene und Schimmelsporen zurück (ideal im Schlafzimmer oder im reinen Luftreiniger-Modus im Frühling).
+Riecht das Gerät nach längerer Pause muffig, prüfe immer zuerst Tank, Schwimmer und ein trocken gelagertes Filtervlies — ein feucht gewordener, verschmutzter HEPA-Filter muss ersetzt statt gewaschen werden, da Wasser die feinen Fasern verklebt.
+
+## Häufige Fragen
+
+Darf ich den weißen H13-HEPA-Filter des Meaco Arete unter fließendem Wasser auswaschen?Nein, auf keinen Fall. Das H13-Filtermedium ist nicht waschbar — Wasser zerstört die Faserstruktur und begünstigt Geruchs- und Keimbildung. Nur das Kunststoff-Staubgitter des Schieberahmens darf gereinigt und vollständig getrocknet wieder eingesetzt werden.
+Wie erkenne ich ohne Stundenzähler, wann der H13-Filter gewechselt werden muss?Meaco gibt im regelmäßigen Kombi-Betrieb rund vier Monate als Richtwert an. Sichtkontrolle: Hat sich das ursprünglich reinweiße Vlies auf der Ansaugseite durchgehend dunkelgrau verfärbt, steht der Wechsel an.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- Meaco Deutschland — Arete Serie & Zubehörhinweise
+- [EcoBack Ersatzfilter- & Pflege-Übersicht](https://getecoback.com/ersatzfilter.html)
+- [MeacoDry Arete Two vs. Arete One Vergleich](https://getecoback.com/guide/meacodry-arete-two-vs-arete-one-vergleich.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # MeacoDry Arete One im Test-Überblick: One oder Two?
 
 > MeacoDry Arete One 20L und Two 20L bei gleicher Temperatur und Feuchte vergleichen. App, Geräusch je Gebläsestufe und deutsche GTIN prüfen.
@@ -9718,6 +9929,95 @@ Bei 20 °C und 60 % relativer Feuchte gibt Meaco für den One 20L 216 W an. Bei 
 - [Mit einheitlichen Prüfpunkten vergleichen](https://getecoback.com/guide/luftentfeuchter-ratgeber.html#eb-moisture-choice) Prüfe das genaue Modell und ausdrücklich fehlende Vergleichswerte.
 
 - [Betriebskosten zur eigenen Nutzung prüfen](https://getecoback.com/guide/luftentfeuchter-dauerbetrieb-stromkosten.html) Herstellerleistung ist keine Zusage für deinen gemessenen Verbrauch.
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
+# MeacoDry Arete Two vs. Arete One im Vergleich | EcoBack
+
+> MeacoDry Arete Two 12L und Arete One 12L/20L im Direktvergleich: 136 W vs. 151 W, 10-°C-Entzugswerte, DC-Wäscheklappe, App und H13-HEPA-Filter.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/meacodry-arete-two-vs-arete-one-vergleich.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
+Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Entscheidend sind Liter/Tag-Leistung und ein Hygrostat — er schaltet bei Zielfeuchte ab, das spart am meisten Strom.
+Bewährte 20L-Standardklasse mit Hygrostat
+
+### Comfee MDDF-20DEN7
+20 L/24h Nennklasse, 3,0-L-Tank, 46–49 dB(A), Hygrostat, Timer und Auto-Restart.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Empfehlung: Große Wäscheladungen & 4,8-L-Tank
+
+### MeacoDry Arete One 20L
+216 W Aufnahme, 8,5 L/24h bei 20 °C / 60 % RH und 3,4 L/24h bei 10 °C / 60 % RH, 4,8-L-Tank, ≤40 dB(A).
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Große 25L-Kapazitätsvariante der Arete-Reihe
+
+### MeacoDry Arete One 25L
+4,8-Liter-Tank und Modellunterlagen zur 25L-Variante.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Dauerbetrieb
+
+### Für den Keller
+Modelle mit Ablaufschlauch für Dauerbetrieb.
+je nach Raumgröße
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
+
+## 30-Sekunden-Auswahl: Arete One oder Arete Two?
+
+Empfehlung: MeacoDry Arete Two 12L (136 W bei 20 °C / 60 % rF, schwenkbare Wäscheklappe, zusätzliche hohe DC-Lüfterstufe und LCD-Feuchteanzeige).
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.
+
+## Direktvergleich & Herstellerdaten
+
+Herstellerdaten im Direktvergleich: MeacoDry Arete Two 12L vs. Arete One 12L vs. Arete One 20L
+
+| Merkmal | Arete Two 12L | Arete One 12L | Arete One 20L |
+| --- | --- | --- | --- |
+| Aufnahme (20 °C / 60 % rF) | 136 W (5,40 L/24h) | 151 W Nennwert | 216 W (8,50 L/24h) |
+| Prüfpunkt 10 °C / 60 % rF | 1,97 L/24h bei 111 W | nicht separat ausgewiesen | 3,40 L/24h bei 180 W |
+| Wassertank & Schlauchadapter | 2,5 L · Adapter im Deckel | 2,5 L · Adapter im Deckel | 4,8 L · Adapter + Pumpenoption |
+| Lüfter & Wäscheklappe | DC-Motor (3 Stufen + Klappe) | 2 Stufen, feste Lamelle | 2 Stufen, feste Lamelle |
+| H13-HEPA-Filtergröße | 10L/12L-Baugröße | 10L/12L-Baugröße (identisch) | 20L/25L-Baugröße (größer!) |
+
+## 1. Wo spart der Arete Two tatsächlich Strom?
+Auf dem Papier wirken beide 12-Liter-Modelle fast gleich groß. Der entscheidende technische Unterschied steckt im Gleichstrom-Lüftermotor (DC) und der verstellbaren Ausblasklappe des Arete Two: Bei 20 °C und 60 % relativer Feuchte weist die deutsche Meaco-Datentabelle für den Arete Two 12L 5,40 Liter pro Tag bei 136 Watt aus, während der Arete One 12L mit 151 Watt Nennaufnahme geführt wird.
+Über drei Winterperioden mit jeweils 900 Betriebsstunden macht allein die Differenz von 15 Watt rund 40 kWh aus — wichtiger im Alltag ist jedoch die dritte Lüfterstufe des Arete Two, die trockene Luft gezielt schräg unter den Wäscheständer bläst und die Trocknungszeit pro Waschladung verkürzt.
+
+## 2. Wann ist der Arete One 12L oder 20L die klügere Wahl?
+Wenn du kein WLAN-Modul im Gerät möchtest und lediglich ein Schlafzimmer oder Arbeitszimmer bei 55 % Zielfeuchte hältst, liefert der Arete One 12L dieselbe niedrige Geräuschkulisse (35 bis 38 dB(A)) und nutzt exakt dieselben H13-HEPA-Ersatzfilter wie der Arete Two 12L.
+Trocknest du regelmäßig zwei Maschinen Familienwäsche hintereinander oder steht das Gerät in einem kühleren Waschkeller um 12 bis 15 °C, stößt der 2,5-Liter-Tank beider 12L-Geräte schnell an seine Grenze. Hier spielt der Arete One 20L seinen 4,8-Liter-Tank und den dokumentierten 10-°C-Entzugswert von 3,4 Litern pro Tag aus.
+
+## Häufige Fragen
+
+Passen die H13-HEPA-Filter des MeacoDry Arete One auch in den Arete Two?Ja, solange die Literklasse übereinstimmt: Arete One 10L/12L und Arete Two 10L/12L nutzen dasselbe Filterformat. Die größeren 20L- und 25L-Modelle benötigen hingegen das größere 20L/25L-Filtermaß.
+Funktioniert der MeacoDry Arete Two komplett ohne App und WLAN?Ja. Alle Kernfunktionen wie Ziel-Luftfeuchtigkeit, Smart-Humidity-Automatik und der 6-Stunden-Wäschemodus lassen sich vollständig über die Tasten und das Display direkt am Gerät bedienen.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- [Meaco Deutschland — Arete Two 12L technische Daten](https://www.meaco.de/produkt/luftentfeuchter-meaco-arete-two-12-l/)
+- Meaco Deutschland — Arete One 12L Produktseite
+- [EcoBack 3-Jahres-TCO- & Taupunkt-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -10156,6 +10456,95 @@ Kann ich volle Miele-Einwegbeutel entleeren und wiederverwenden?Nein. Einweg-Vli
 - [Alle 12 Haushaltsgeräte-Kategorien & Ersatzteil-Zuordnungen](https://getecoback.com/produkte.html)
 
 - [Alle kostenlosen Raumklima- und Stromkosten-Rechner](https://getecoback.com/tools.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
+# Mini-Luftentfeuchter & Granulat im Physik-Check | EcoBack
+
+> Faktencheck zu 25-W-Mini-Peltier-Entfeuchtern und Calciumchlorid-Granulatboxen: Warum 0,2 Liter pro Tag gegen 2,5 Liter Wäschefeuchte physikalisch scheitern.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/mini-luftentfeuchter-peltier-granulat-faktencheck.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
+Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Entscheidend sind Liter/Tag-Leistung und ein Hygrostat — er schaltet bei Zielfeuchte ab, das spart am meisten Strom.
+Bewährte 20L-Standardklasse mit Hygrostat
+
+### Comfee MDDF-20DEN7
+20 L/24h Nennklasse, 3,0-L-Tank, 46–49 dB(A), Hygrostat, Timer und Auto-Restart.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Empfehlung: Große Wäscheladungen & 4,8-L-Tank
+
+### MeacoDry Arete One 20L
+216 W Aufnahme, 8,5 L/24h bei 20 °C / 60 % RH und 3,4 L/24h bei 10 °C / 60 % RH, 4,8-L-Tank, ≤40 dB(A).
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Große 25L-Kapazitätsvariante der Arete-Reihe
+
+### MeacoDry Arete One 25L
+4,8-Liter-Tank und Modellunterlagen zur 25L-Variante.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Dauerbetrieb
+
+### Für den Keller
+Modelle mit Ablaufschlauch für Dauerbetrieb.
+je nach Raumgröße
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
+
+## Wasserbilanz-Prüfer: Reicht Granulat / Mini-Peltier oder braucht es Kompressor / Adsorption?
+
+Physik-Befund: Mini-Peltier (~0,15–0,25 L/Tag) und Granulat (~0,05 L/Tag) sind um Faktor 10 bis 30 zu schwach. Du brauchst Stoßlüften oder ab 15 °C einen Kompressor-Entfeuchter mit Hygrostat (z. B. 12L-Klasse mit ~5,4 L/Tag bei 20 °C).
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.
+
+## Direktvergleich & Herstellerdaten
+
+Reale Wasserbilanz im deutschen Winterhaushalt: Feuchteeintrag vs. Geräteklassen
+
+| Geräteklasse / Quelle | Typische Wassermenge pro 24 h | Leistungsaufnahme | Ehrliches Einsatzurteil |
+| --- | --- | --- | --- |
+| Feuchteeintrag: 1 Waschladung (4–5 kg) | + 2,0 bis 2,5 Liter Wasser | — | Muss per Lüften oder Entfeuchter abgeführt werden |
+| Feuchteeintrag: 2 Personen über Nacht (8 h) | + 0,5 bis 0,8 Liter Atem-/Hautfeuchte | — | Sammelt sich ohne Lüften an kalten Fenstern |
+| Mini-Peltier-Gerät (Thermoelektrik) | 0,10 bis 0,25 Liter (bei 20 °C noch weniger!) | 23 – 40 W Dauerlauf | Für Zimmer & Wäsche physikalisch ungeeignet |
+| Calciumchlorid-Granulatbox (1 kg Tab) | ~0,8 bis 1,2 Liter über mehrere Wochen | 0 W (Nachfülltabs) | Nur für Schrank, Tresor, Bootspolsterbox oder Auto |
+| Kompressor-Entfeuchter (12L–20L Klasse) | 5,4 bis 8,5 Liter (real bei 20 °C / 60 % rF) | 136 – 216 W mit Stopp | Richtige Bauart für Wohnraum & Wäsche ab 15 °C |
+
+## 1. Drei Warnsignale bei viralen Mini-Entfeuchter-Anzeigen
+Immer wieder tauchen im Herbst stark beworbene Direktvertriebs-Mini-Entfeuchter unter wechselnden Kunstnamen auf. Erkennst du diese drei Muster im Kleingedruckten, spare dir die Retoure: Erstens steht auf dem Netzteil 9 V oder 12 V bei 22 bis 40 Watt (sicheres Zeichen für ein winziges Peltier-Element ohne Kältemittelkompressor).
+Zweitens wird die Tagesleistung in Millilitern angegeben („bis zu 250 ml/Tag“ — und selbst das gilt nur bei 30 °C und 80 % Tropenfeuchte). Drittens fehlt ein echter Hygrostat, sodass der kleine Lüfter 24 Stunden am Tag durchläuft und pro tatsächlich gesammeltem Liter Wasser ein Vielfaches an Strom verbraucht wie ein richtiger Kompressor-Entfeuchter.
+
+## 2. Wann stromloses Granulat sinnvoll ist — und wann eine Kostenfalle
+Calciumchlorid-Salz zieht Wasserdampf chemisch an und tropft als Salzlake in eine Auffangschale. Ein 450-g- oder 1-kg-Stein nimmt insgesamt rund einen halben bis ganzen Liter Wasser auf und ist danach verbraucht.
+Wolltest du damit pro Woche nur zwei Wäscheladungen (4 bis 5 Liter Wasser) auffangen, müsstest du jede Woche vier bis fünf Nachfüllsteine verbrauchen. In einem geschlossenen Kleiderschrank an einer kühlen Außenwand oder im abgemeldeten Saisonauto ist eine gut stehende Granulatbox dagegen ein nützlicher kleiner Helfer.
+
+## Häufige Fragen
+
+Warum sammelt mein kleiner 25-Watt-Entfeuchter im 17 °C kühlen Schlafzimmer fast kein Wasser?Peltier-Elemente erzeugen nur eine kleine Temperaturdifferenz auf einer winzigen Kühlfläche. Unter 18 Grad und unter 65 Prozent Luftfeuchtigkeit wird der Taupunkt an dieser Fläche kaum noch unterschritten — das Gerät bewegt dann fast nur Luft.
+Was mache ich zuerst, bevor ich überhaupt ein elektrisches Gerät kaufe?Stelle für drei Tage ein digitales Thermo-Hygrometer nahe der kältesten Außenwand auf und lüfte dreimal täglich 5 Minuten quer. Bleibt die Feuchte damit unter 55 bis 60 Prozent, brauchst du gar keinen Entfeuchter zu kaufen.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- [Umweltbundesamt — Leitfaden zur Vorbeugung und Sanierung von Schimmelbefall](https://www.umweltbundesamt.de/publikationen/leitfaden-zur-vorbeugung-erfassung-sanierung-von)
+- [Verbraucherzentrale — Luftentfeuchter und richtiges Lüften im Winter](https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizen-und-lueften-so-geht-es-richtig-10426)
+- [EcoBack 3-Jahres-TCO- & Bauarten-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -11787,6 +12176,94 @@ Wenn der Fleck nach dem Erneuern der Fuge wiederkommt, wenn er sich von der Laib
 - [Wiederkehrenden Beschlag einordnen](https://getecoback.com/guide/fenster-beschlagen-innen.html) Die Bedingungen am Fenster sind ein eigener Prüfschritt.
 
 - [Beobachtungen und Raumwerte festhalten](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html) Ein Protokoll hilft, den Verlauf nachvollziehbar zu beschreiben.
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
+# Schimmel am Fenstergummi entfernen & stoppen | EcoBack
+
+> Schwarze Punkte an Fensterdichtung und Silikonfuge: 70–80 % Isopropylalkohol statt Essig, DIN-4108-2-Taupunkt (12,6 °C) und Kondenswasser-Ursachen.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/schimmel-am-fenstergummi-entfernen.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
+Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Entscheidend sind Liter/Tag-Leistung und ein Hygrostat — er schaltet bei Zielfeuchte ab, das spart am meisten Strom.
+Bewährte 20L-Standardklasse mit Hygrostat
+
+### Comfee MDDF-20DEN7
+20 L/24h Nennklasse, 3,0-L-Tank, 46–49 dB(A), Hygrostat, Timer und Auto-Restart.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Empfehlung: Große Wäscheladungen & 4,8-L-Tank
+
+### MeacoDry Arete One 20L
+216 W Aufnahme, 8,5 L/24h bei 20 °C / 60 % RH und 3,4 L/24h bei 10 °C / 60 % RH, 4,8-L-Tank, ≤40 dB(A).
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Große 25L-Kapazitätsvariante der Arete-Reihe
+
+### MeacoDry Arete One 25L
+4,8-Liter-Tank und Modellunterlagen zur 25L-Variante.
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Dauerbetrieb
+
+### Für den Keller
+Modelle mit Ablaufschlauch für Dauerbetrieb.
+je nach Raumgröße
+Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
+
+Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
+
+## Befund-Check an deiner Fensterdichtung
+
+Sofortmaßnahme: Mit Handschuhen und 70–80 % Isopropylalkohol (oder Brennspiritus) bei weit geöffnetem Fenster feucht abnehmen, Tuch entsorgen. Kein Speiseessig! Danach morgens Kondenswasser abziehen und Raumfeuchte unter 55 % rF halten.
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Schimmel braucht kein sichtbares Tropfwasser: Schon bei 80 % relativer Feuchte direkt an der kalten Fensterfuge (12,6 °C bei 20 °C / 50 % Raumluft gemäß DIN 4108-2) keimen Sporen. Auf Silikon/EPDM 70–80 % Isopropylalkohol statt Speiseessig nutzen.
+
+## Direktvergleich & Herstellerdaten
+
+Reinigungsmittel & Maßnahmen am Fenstergummi im Faktencheck (UBA-Leitfaden)
+
+| Mittel / Methode | Wirkung auf Gummi & Laibung | Empfehlung |
+| --- | --- | --- |
+| 70–80 % Isopropylalkohol (Isopropanol) | Tötet oberflächliche Pilzzellen auf glattem Gummi/Kunststoff ohne Chlor-Geruch | Ja — Fenster öffnen, Handschuhe tragen, Zündquellen fernhalten! |
+| 70 % Ethylalkohol / Spiritus | Vergleichbare Oberflächendesinfektion auf glatten nicht-porösen Teilen | Ja — erst an unauffälliger Rahmenstelle Materialverträglichkeit testen |
+| Haushaltsessig / Essigessenz | Wird von kalkhaltigem Putz neutralisiert und hinterlässt organische Nährstoffe | Nein — laut Umweltbundesamt & Verbraucherzentrale bei Schimmel meiden |
+| Chlorbleiche im Schlafzimmer | Bleicht Silikon optisch hell, belastet aber Atemluft und Dichtgummi | Im Wohn-/Schlafraum vermeiden; tief befallene Silikonfuge besser erneuern |
+
+## 1. Warum 70–80 % Isopropylalkohol besser wirkt als 99,9 % Reinalkohol
+Ein häufiger Praxisfehler ist unverdünnter 99-%-Alkohol: Er verdunstet zu schnell und koaguliert die äußere Zellwand der Sporen, ohne tief genug in die Pilzzelle einzudringen. Die 70-bis-80-prozentige Lösung mit Wasseranteil wirkt zuverlässiger durch die Zellmembran.
+Achte zwingend auf Arbeitsschutz: Isopropanol ist leicht entzündlich. Nur auf kleinen Flächen bei geöffnetem Fenster ohne Kerzen, Gastherme oder Funken anwenden und Einwegtücher im verschlossenen Beutel entsorgen.
+
+## 2. Die Bauphysik dahinter: DIN 4108-2 (12,6 °C) und der Randverbund
+Selbst bei modernen Isolierglasfenstern ist der metallische oder Kunststoff-Abstandhalter am unteren Glasrand (Randverbund) der kälteste Punkt. Hat dein Schlafzimmer 20 °C und 55 % Luftfeuchte, liegt der Taupunkt bei 10,7 °C — und schon unter 13,9 °C Oberflächentemperatur überschreitet die Grenzschicht am Gummi 80 % relative Feuchte (Schimmelwachstumsgrenze nach DIN 4108-2).
+Wer den schwarzen Belag entfernt, aber nachts bei geschlossener Tür und zugezogenem Vorhang weiterhin 65 % Luftfeuchte aufstaut, sieht nach drei Wochen neue Punkte. Halte 5 bis 10 cm Luftspalt hinter dichten Vorhängen frei, ziehe morgendliches Tropfwasser sofort ab und halte die Raumfeuchte im Winter bei 45 bis 55 %.
+
+## Häufige Fragen
+
+Warum wird von Essig gegen Schimmel am Fenster abgeraten?Speiseessig enthält organische Bestandteile, die neuen Schimmelsporen als Nährboden dienen können, und wird an angrenzendem mineralischem Putz sofort neutralisiert. Fachstellen wie das Umweltbundesamt raten auf glatten Flächen zu 70- bis 80-prozentigem Alkohol.
+Muss ich Schimmel an der Silikonfuge als Mieter selbst erneuern?Oberflächliches Abwischen von Kondenswasser und normale Pflege gehören zum Mieteralltag. Das Herausschneiden und Neuverfugen poröser Glasfalz-Silikonfugen ist hingegen ein Eingriff ins Bauteil — kläre dies vorab mit dem Vermieter.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- [Umweltbundesamt — Schimmel im Haus: Antworten auf die wichtigsten Fragen](https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel)
+- [Verbraucherzentrale — Schimmel in der Wohnung entfernen und vorbeugen](https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wohnen/schimmel-in-der-wohnung-7027)
+- [EcoBack Live-Taupunkt- & DIN-4108-2-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
@@ -13693,7 +14170,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-127-e-be
 Herstellerdaten → eigene Entscheidung
 
 # TTK 127 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-30 · Inhaltlich aktualisiert: 2026-12-01
 Die Herstellerangabe von 1060 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 8,48 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 2,97 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -13768,7 +14244,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-26-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 26 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-31 · Inhaltlich aktualisiert: 2026-12-06
 Die Herstellerangabe von 200 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 1,60 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,56 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -13842,7 +14317,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-27-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 27 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-25 · Inhaltlich aktualisiert: 2026-10-25
 Die Herstellerangabe von 330 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,64 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,92 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -13917,7 +14391,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-30-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 30 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-23 · Inhaltlich aktualisiert: 2026-10-23
 Die Herstellerangabe von 245 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 1,96 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,69 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -13992,7 +14465,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-32-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 32 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-17 · Inhaltlich aktualisiert: 2026-11-09
 Die Herstellerangabe von 350 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,80 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,98 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14058,6 +14530,71 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 ---
 
+# Trotec TTK 32 E vs. TTK 53 E vs. TTK 66 E Check | EcoBack
+
+> Trotec TTK 32 E (15 m²), TTK 53 E (31 m²) und TTK 66 E (50 m²) vergleichen: Leistungsaufnahme in Watt, Tankgröße, Schlauchanschluss und Raumgrenzen.
+
+Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-32-e-vs-ttk-53-e-vs-ttk-66-e.html
+
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
+Raumgröße (m²)
+SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
+Berechnen
+
+## Trotec-Größenwahl nach Fläche & Tankbedarf
+
+Passende Stufe: Trotec TTK 32 E (250 W Nennaufnahme, 2,1-L-Tank + Schlauchanschluss, sehr kompaktes Gehäuse).
+
+Ergebnis-Link kopieren
+[→ Zum 12-Modelle-3-Jahres-TCO-Rechner](https://getecoback.com/feuchte-entfeuchtung.html)
+
+**Technische Übersicht:** Ein normaler Ablaufschlauch fördert Wasser nur bergab (Schwerkraft). Liegt das Waschbecken höher als der Gerätestutzen, stoppt der Ablauf oder füllt den Tank — dann braucht es ein Modell mit Pumpe oder Aufstellhöhe.
+
+## Direktvergleich & Herstellerdaten
+
+Herstellerangaben der drei Trotec-Kompressormodelle im Vergleich
+
+| Merkmal | TTK 32 E | TTK 53 E | TTK 66 E |
+| --- | --- | --- | --- |
+| Empfohlene Raumgröße (Trotec) | bis 15 m² / 37 m³ | bis 31 m² / 78 m³ | bis 50 m² / 125 m³ |
+| Nennklasse (30 °C / 80 % rF) | bis 14 L / 24 h | bis 16 L / 24 h | bis 24 L / 24 h |
+| Nennleistungsaufnahme | 250 W | 240 W | 440 W |
+| Wassertank-Volumen | 2,1 Liter | 5,5 Liter | 3,0 Liter |
+| Dauerablauf per Schlauch | Ja (Schwerkraft-Gefälle) | Ja (Schwerkraft-Gefälle) | Ja (Schwerkraft-Gefälle) |
+
+## 1. Überraschend im Datenblatt: Warum der TTK 53 E den größten Tank hat
+Viele Käufer erwarten beim stärksten Modell automatisch den größten Wassertank. Tatsächlich besitzt der mittlere TTK 53 E mit 5,5 Litern fast doppelt so viel Tankvolumen wie der stärkere TTK 66 E (3,0 Liter) und mehr als doppelt so viel wie der TTK 32 E (2,1 Liter).
+Hast du keinen Bodenabfluss im Raum und trocknest über Nacht Wäsche, verhindert der 5,5-Liter-Tank des TTK 53 E, dass die Schwimmerabschaltung das Gerät nach wenigen Stunden stoppt.
+
+## 2. Wichtige Einsatzgrenze: Alle drei TTK-E-Modelle sind Kompressorgeräte
+Alle drei Modelle arbeiten mit Kompressor und Kältemittel. Für beheizte Wohnräume, Bäder und mindestens 15 °C warme Keller passt dieses Prinzip optimal.
+Sinkt dein Keller im Januar dauerhaft auf 8 bis 11 °C, wechsle innerhalb der Marke lieber auf den Adsorptionsentfeuchter Trotec TTR 57 E — er verzichtet auf den vereisungsanfälligen Kältekreis.
+
+## Häufige Fragen
+
+Liegt der Ablaufschlauch bei Trotec TTK 32 E oder TTK 66 E immer im Karton?Der Schlauchanschlussstutzen ist am Gerät vorhanden, ein passender PVC-Drainageschlauch muss je nach Händlerpaket oft separat mitbestellt werden. Prüfe den Lieferumfang im Angebot und achte auf durchgehendes Gefälle.
+Was tun, wenn der Keller kälter als 12 °C ist?Unter 12 Grad verlieren Kompressorgeräte der TTK-Reihe durch Abtaupausen stark an Tagesleistung. Dort arbeitet ein Adsorptionsentfeuchter wie der Trotec TTR 57 E oder Meaco DD8L Junior zuverlässiger.
+
+## Quellen & weiterführende Feuchte-Werkzeuge
+
+- Trotec Deutschland — Luftentfeuchter TTK 32 E
+- Trotec Deutschland — Luftentfeuchter TTK 53 E
+- Trotec Deutschland — Luftentfeuchter TTK 66 E
+
+- [Interaktiver Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner (alle 12 Modelle)](https://getecoback.com/feuchte-entfeuchtung.html)
+
+- [Luftentfeuchter für kalte Keller (10 °C vs. 20 °C & Kondensatablauf)](https://getecoback.com/guide/luftentfeuchter-keller.html)
+
+- [Wäsche trocknen: Luftentfeuchter gegen Wärmepumpentrockner Rechner](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html)
+
+---
+Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json
+MCP-Server für Assistenten: https://getecoback.com/mcp
+Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen Gerätetests. Die Website finanziert sich über Amazon-Affiliate-Links auf den HTML-Seiten — diese Markdown-Ansicht enthält bewusst keine.
+
+---
+
 # TTK 52 E: Stromkosten und Tank
 
 > TTK 52 E: Stromkosten rechnen und Tank oder Ablauf planen. Herstellerwerte, Prüfbedingungen und Grenzen; kein eigener Produkttest.
@@ -14067,7 +14604,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-52-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 52 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-20 · Inhaltlich aktualisiert: 2026-11-05
 Die Herstellerangabe von 300 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,40 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,84 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14142,7 +14678,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-53-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 53 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-29 · Inhaltlich aktualisiert: 2026-10-29
 Die Herstellerangabe von 240 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 1,92 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,67 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14217,7 +14752,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-54-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 54 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-22 · Inhaltlich aktualisiert: 2026-12-03
 Die Herstellerangabe von 430 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,44 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,20 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14292,7 +14826,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-66-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 66 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-27 · Inhaltlich aktualisiert: 2026-10-27
 Die Herstellerangabe von 440 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,52 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,23 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14367,7 +14900,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-72-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 72 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-24 · Inhaltlich aktualisiert: 2026-12-04
 Die Herstellerangabe von 320 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,56 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,90 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14442,7 +14974,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-75-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 75 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-21 · Inhaltlich aktualisiert: 2026-10-21
 Die Herstellerangabe von 420 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,36 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,18 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14517,7 +15048,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-90-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 90 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-26 · Inhaltlich aktualisiert: 2026-10-26
 Die Herstellerangabe von 500 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 4,00 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,40 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14592,7 +15122,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-95-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 95 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-18 · Inhaltlich aktualisiert: 2026-10-18
 Die Herstellerangabe von 500 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 4,00 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,40 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -14667,7 +15196,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-96-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 96 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-28 · Inhaltlich aktualisiert: 2026-12-05
 Die Herstellerangabe von 720 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 5,76 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 2,02 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
@@ -17038,7 +17566,7 @@ Manufacturer extraction and power figures; checked on 6 November 2026
 
 The model documents associate 20 L/day with 30°C / 80% RH. That is not a promise for a basement or a laundry load. The linked Comfee documents do not verify figures at the two conditions in this table. Connection ratings or rated input must not be substituted for this missing data.
 Model boundaries: Comfee MDDF-20DEN7 here is the variant without WF. MeacoDry Arete One 20L is neither Arete Two nor One 25L. The UK model page does not verify a German retailer’s equipment, plug, availability or returns. Match voltage, rating plate and manual to the actual offer. Neither candidate replaces investigating moisture sources or suitable ventilation.
-Example calculation: 216 W × 6 h ÷ 1,000 × £0.35/kWh = £0.45. This is not a measured laundry load or a savings promise.
+Example calculation: 216 W × 6 h ÷ 1,000 × €0.35/kWh = €0.45. This is not a measured laundry load or a savings promise.
 Sources checked on 6 November 2026: [Meaco One 20L](https://www.meaco.com/products/meacodry-arete-one-20l-dehumidifier-and-air-purifier) · [Comfee MDDF-20DEN7](https://www.feelcomfee.com/de/produkte/klimatisieren-heizen/mddf-20den7) · [Comfee data sheet, page 2](https://www.feelcomfee.com/content/dam/comfee-aem/de/produkte/klimatisieren-heizen/mddf-20den7/comfee-MDDF-20DEN7-Datenblatt.pdf#page=2) · [Comfee operating instructions](https://www.feelcomfee.com/content/dam/comfee-aem/global/products/heating-cooling/dehumidifier-mddf-20den7/DF-Owners-Manual.pdf) · [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/heizen-und-lueften-so-gehts-richtig-10426). Manufacturer figures, not our own measurements. Guidance, not a remote diagnosis.Fictional example, not a product measurement: 250 W × 8 h ÷ 1,000 = 2 kWh; at GBP 0.35/kWh that costs GBP 0.70. A dryer using 1.5 kWh costs GBP 0.525. This assumes the same load and final dryness; room heating and ventilation heat are excluded.
 
 ## Reproducible laundry cost comparison
@@ -17153,6 +17681,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Find out whether cold air comes through a gap or off a cold pane. Check seals, ventilation and repair responsibilities before buying draught-proofing.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/draughty-windows-rented-home.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Find the source without a flame
 With the window shut, observe movement of a light tissue near the frame on a windy day. This is only a rough indication, not an airtightness test. Cold air moving down a cold pane can feel like a draught even with intact seals. Check visible damage and whether the sash closes correctly; do not force the hardware.
@@ -17884,6 +18414,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/fairy-lights-electricity-cost.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -18264,6 +18796,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/heating-night-setback.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Check how quickly the home responds
 A radiator system in a responsive room behaves differently from slow underfloor heating. A well-insulated home may lose little temperature overnight, so a deep setback can add little benefit. Heat pumps and weather-compensated systems can lose efficiency if recovery needs much hotter water. Follow the installer’s control guidance rather than imposing one schedule on every system.
 
@@ -18534,6 +19068,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Compare personal warmth and room heating for home working. Calculate electricity from actual use and keep ventilation, moisture and safety in view.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/keep-warm-working-from-home.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Start with the workspace
 Move away from a cold pane or a draught where possible. Add clothing and floor insulation under your feet without blocking vents or creating trip hazards. Check the existing heating schedule and whether furniture obstructs a radiator. These reversible changes can improve comfort before another appliance is needed.
@@ -19641,6 +20177,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/radiator-not-heating.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## One radiator or the whole home?
 Confirm that heating is scheduled on, that the room needs heat and that the room thermostat is requesting it. A radiator can correctly cool down once its target is reached. If several radiators stay cold, check the permitted user controls and report the pattern; a new radiator head will not repair a boiler or circulation fault.
 
@@ -19758,6 +20296,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/shower-cost-calculator.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -19827,6 +20367,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Check radiator valve compatibility, routines and total costs. Calculate simple payback using your own savings assumptions before buying smart controls.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/smart-radiator-valves-worth-it.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
@@ -24099,3 +24641,16 @@ MCP-Server für Assistenten: https://getecoback.com/mcp
 Source: manufacturer documentation, not a physical fit or performance test. The HTML finder contains disclosed affiliate searches; this text view contains none.
 
 ---
+
+<!-- workbench:start -->
+## Practical browser tools — localized methods and examples
+- [Stromtarife vergleichen](https://getecoback.com/workbench/billlens.html) [de]: Vergleichen Sie Stromkosten im ersten Jahr und danach anhand Ihrer eigenen Tarifdaten. Text: https://getecoback.com/workbench/billlens.md
+- [Amortisation neuer Geräte berechnen](https://getecoback.com/workbench/appliancepayback.html) [de]: Berechnen Sie, wann sich ein Gerätetausch bei drei Strompreisannahmen amortisiert. Text: https://getecoback.com/workbench/appliancepayback.md
+- [Stromzähler-Verbrauch berechnen](https://getecoback.com/workbench/homeenergy-log.html) [de]: Berechnen Sie aus kumulierten Zählerständen den Intervallverbrauch und Tagesdurchschnitt. Text: https://getecoback.com/workbench/homeenergy-log.md
+- [Compare annual electricity tariffs](https://getecoback.com/en/workbench/billlens.html) [en]: Compare first-year and recurring electricity costs using your actual tariff inputs. Text: https://getecoback.com/en/workbench/billlens.md
+- [Appliance replacement payback calculator](https://getecoback.com/en/workbench/appliancepayback.html) [en]: Estimate replacement payback under three energy-price assumptions. Text: https://getecoback.com/en/workbench/appliancepayback.md
+- [Electricity meter usage log](https://getecoback.com/en/workbench/homeenergy-log.html) [en]: Turn cumulative meter readings into interval use and daily averages. Text: https://getecoback.com/en/workbench/homeenergy-log.md
+- [Confronta le tariffe elettriche](https://getecoback.com/it/workbench/billlens.html) [it]: Confronta il costo elettrico del primo anno e degli anni successivi usando le tue tariffe. Text: https://getecoback.com/it/workbench/billlens.md
+- [Calcola il rientro del nuovo apparecchio](https://getecoback.com/it/workbench/appliancepayback.html) [it]: Stima il tempo di rientro di una sostituzione con tre ipotesi sul prezzo elettrico. Text: https://getecoback.com/it/workbench/appliancepayback.md
+- [Calcola il consumo dal contatore](https://getecoback.com/it/workbench/homeenergy-log.html) [it]: Trasforma letture cumulative in consumi per intervallo e medie giornaliere. Text: https://getecoback.com/it/workbench/homeenergy-log.md
+<!-- workbench:end -->

@@ -766,7 +766,7 @@ test('single appliances, loads and seasonal purchase questions keep their existi
   // The per-load comparison can occur organically lower in broad matches.
   // Preserve both the first result and its previous one-based rank (zero if absent).
   const cases = [
-    ['Luftentfeuchter', 'entfeuchter_ablaufcheck', 42],
+    ['Luftentfeuchter', 'entfeuchter_ablaufcheck', 43],
     ['Wäschetrockner', 'pflegeetikett_naturweg_bei_trocknerverbot', 2],
     ['Ladung', 'spuelmaschine_ladung_entnahme_stationen', 0],
     ['Was kostet mein Trockner pro Ladung?', undefined, 0],

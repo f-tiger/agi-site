@@ -88,12 +88,12 @@ def home_verified_picks():
         'secondaryShopUrl': None,
     }
     rows = [
-        ('meaco-two-12', 'Wohnraum & Keller (1,97 L/Tag bei 10 °C / 60 % RH)'),
-        ('dd8l-junior', 'Kalter Keller & Camper (Adsorption ohne Kompressor)'),
-        ('ttk-53-e', 'Keller ab ca. 15 °C bis 31 m² (240 W laut Gerätedaten)'),
-        ('ir600', 'Gezielte Zonenwärme am Schreibtisch (600 W)'),
-        ('fritz-302', 'Heizkörperthermostat für FRITZ!Box (DECT ULE)'),
-        ('tado-x-starter', 'tado° X Starter Kit inkl. Bridge X (Matter/Thread)'),
+        ('meaco-two-12', 'Wohnraum & Wäsche (136 W · 5,40 L/Tag bei 20 °C, 1,97 L/Tag bei 10 °C)'),
+        ('meaco-one-20', 'Große Wäscheladungen & 4,8-L-Tank (216 W · 8,5 L/Tag bei 20 °C, 3,4 L/Tag bei 10 °C)'),
+        ('comfee-mddf16', 'Kompressor-Einstieg ab 16 °C (16-L-Nennklasse · 3,0-L-Tank & Hygrostat)'),
+        ('dd8l-junior', 'Kalter Keller unter 12 °C & Camper (Adsorption ohne Kompressor-Vereisung)'),
+        ('ttk-53-e', 'Keller ab ca. 15 °C bis 31 m² (240 W · 10-mm-Schlauchanschluss)'),
+        ('pm-231-e', 'Steckdosen-Leistungsmesser für reale Entfeuchter-Taktung in kWh'),
     ]
     items = ''.join(
         f'<li><strong>{escape(PRODUCTS[pid]["name"])}</strong> — {escape(label)} '
@@ -104,8 +104,8 @@ def home_verified_picks():
     picks = (
         '<section id="winter-direktvergleich">'
         '<p><small>Anzeige · Affiliate-Links *</small></p>'
-        '<h2>Geprüfte Winter-Modelle im Direktvergleich</h2>'
-        '<p>Nur nach vorheriger Messung sinnvoll: Herstellerdaten vor dem Kauf mit Raumgröße, Temperatur und Anschluss abgleichen.</p>'
+        '<h2>Geprüfte Entfeuchter &amp; Messgeräte im Direktvergleich</h2>'
+        '<p>Nur nach vorheriger Messung sinnvoll: Dokumentierte 10-°C- und 20-°C-Werte vor dem Kauf mit Raumtemperatur und Ablauf abgleichen.</p>'
         f'<ul>{items}</ul>'
         '<p><small>* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen.</small></p>'
         '</section>'
@@ -198,7 +198,7 @@ def render(path,s):
     s=clean_price_copy(s,slug)
     s=PRICE_LABEL.sub(lambda m:m[1]+'Aktuellen Tagespreis prüfen'+m[2] if re.search(r'>\s*(?:€+ · )?(?:ab|ca\.)',m[0]) else m[0],s)
     s=re.sub(r'(<nav\b[^>]*>.*?</nav>|<footer\b[^>]*>.*?</footer>)',lambda m:clean_links(m[0]),s,flags=re.S)
-    nav='<div class="eb-links"><a href="/produkte.html">Produkte</a><a href="/winter-energiesparen.html">Winter-Check</a><a href="/guide/luftentfeuchter-ratgeber.html">Entfeuchten</a><a href="/guide/heizkosten-vergleich-rechner.html">Heizkosten</a><a href="/guide/smarte-heizkoerperthermostate-lohnen-sich.html">Ventil prüfen</a><a href="/tools.html">Rechner</a></div>'
+    nav='<div class="eb-links"><a href="/feuchte-entfeuchtung.html">Feuchte &amp; TCO-Rechner</a><a href="/guide/luftentfeuchter-keller.html">10-°C-Keller</a><a href="/guide/schimmel-am-fenstergummi-entfernen.html">Fenster &amp; Schimmel</a><a href="/waeschetrockner-oder-luftentfeuchter.html">Wäsche trocknen</a><a href="/guide/mini-luftentfeuchter-peltier-granulat-faktencheck.html">Faktencheck</a><a href="/tools.html">Alle Tools</a></div>'
     if de: s=re.sub(r'<div class="eb-links">.*?</div>',nav,s,flags=re.S)
     foot=f'<p class="eco-channel"><a href="{CHANNEL}">EcoBack auf YouTube · @ecobackde</a> · <a href="/#sommer-archiv">Sommer-Archiv</a></p>'
     if 'class="eco-channel"' not in s:

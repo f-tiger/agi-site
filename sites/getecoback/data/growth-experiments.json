@@ -156,6 +156,30 @@
         "/guide/trockene-heizungsluft-unter-30-prozent.html",
         "/guide/standby-stromfresser-messen-checkliste.html"
       ]
+    },
+    {
+      "id": "eco-moisture-vertical-domination-1216",
+      "site": "getecoback",
+      "due": "2027-01-16",
+      "metric": "DACH humidity/condensation/cellar cohort: human page_view, stateful dew-point & 3-year TCO interactions, and affiliate_outbound_click split by 3-stage slot (Stage 1 €12 hygrometer vs Stage 2 dehumidifier/window-vac vs Stage 3 hose/HEPA/meter). Exclude QA, CI, bots and DNT/GPC.",
+      "threshold": "28 complete UTC days: lift humidity cohort merchant CTR from 3.6% baseline toward >=8-12% across >=200 qualified arrivals, accelerating Amazon.de PartnerNet past >=10 shipped orders/30d Creators API unlock. Clicks remain intent events, not verified revenue.",
+      "win": "Scale exact model-vs-model PK & cold-cellar TCO coverage within the moisture vertical and unlock Creators API live price automation.",
+      "lose": "If >=200 qualified visits keep humidity CTR <4%, inspect Stage-1 hygrometer placement vs Stage-2 model table friction before adding more URLs.",
+      "source": "sites/getecoback/tools/build_vertical_moisture_authority.py",
+      "status": "open",
+      "built_pages": [
+        "/feuchte-entfeuchtung.html",
+        "/guide/meacodry-arete-two-vs-arete-one-vergleich.html",
+        "/guide/adsorptionsentfeuchter-vs-kompressor-keller.html",
+        "/guide/comfee-mddf-16den7-vs-meaco-arete-vergleich.html",
+        "/guide/trotec-ttk-32-e-vs-ttk-53-e-vs-ttk-66-e.html",
+        "/guide/kaercher-wv-vs-bosch-glassvac-kondenswasser.html",
+        "/guide/mini-luftentfeuchter-peltier-granulat-faktencheck.html",
+        "/guide/schimmel-am-fenstergummi-entfernen.html",
+        "/guide/kondenswasser-rollladenkasten-daemmen.html",
+        "/guide/luftentfeuchter-stromkosten-3-jahre-tco.html",
+        "/guide/meaco-arete-hepa-filter-wechselintervall-kosten.html"
+      ]
     }
   ]
 }

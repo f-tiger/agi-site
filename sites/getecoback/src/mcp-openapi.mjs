@@ -114,9 +114,9 @@ export function buildOpenApiSpec(curatedTools, version, catalogueTotal) {
       '/api/v1/tools': {
         get: {
           operationId: 'listCuratedHouseholdTools',
-          summary: 'List the 16 curated EcoBack flagship tools with JSON Schemas',
+          summary: `List the ${curatedTools.length} curated EcoBack flagship tools with JSON Schemas`,
           description:
-            'Returns the 14 direct DACH household calculators/matchers and 2 full-catalogue meta-tools (covering ' +
+            `Returns the ${directTools.length} direct DACH household calculators/matchers and 2 full-catalogue meta-tools (covering ` +
             catalogueTotal +
             ' total deterministic tasks), plus MCP Streamable HTTP endpoint links.',
           responses: {
@@ -144,7 +144,7 @@ export function buildOpenApiSpec(curatedTools, version, catalogueTotal) {
           operationId: 'executeHouseholdCalculation',
           summary: 'Execute a deterministic EcoBack household calculation or spare-part nameplate match',
           description:
-            'Executes any of the 14 flagship tools (or any tool name from the ' +
+            `Executes any of the ${directTools.length} flagship tools (or any tool name from the ` +
             catalogueTotal +
             '-tool catalogue) with validated inputs and returns structured non-commercial output, citation_url, and pre-filled stateful interactive_url.',
           requestBody: {

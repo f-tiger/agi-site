@@ -6,12 +6,12 @@ Canonical (HTML, zitierfähig): https://getecoback.com/for-agents.html
 
 EcoBack is a German-language home-climate guide (portable air conditioning, dehumidifiers, electric heating, energy costs — with English and Italian sections). We do not test devices ourselves; recommendations summarise public tests, and every formula we use is published. These are the surfaces built for you:
 
-**1 · MCP server & OpenAPI 3.1 Gateway (v1.26.0)**
-**Recommended for assistants & IDEs (16 flagship tools + 4 offline resources + 6 prompts, keyless):** https://getecoback.com/mcp/v1?profile=curated (alias: https://getecoback.com/mcp/curated)
+**1 · MCP server & OpenAPI 3.1 Gateway (v1.27.0)**
+**Recommended for assistants & IDEs (18 flagship tools + 4 offline resources + 6 prompts, keyless):** https://getecoback.com/mcp/v1?profile=curated (alias: https://getecoback.com/mcp/curated)
 
 **OpenAPI 3.1 REST Gateway (Custom GPT Actions & HTTP tool callers):** [/.well-known/openapi.json](https://getecoback.com/.well-known/openapi.json) · [GET /api/v1/tools](https://getecoback.com/api/v1/tools) · POST /api/v1/calculate
 
-Full paginated catalogue (2,032+ tools, Streamable HTTP, no auth): https://getecoback.com/mcp/v1 · Ultra-compact 2-tool profile: https://getecoback.com/mcp/v1?profile=compact · Browser-native WebMCP via navigator.modelContext
+Full paginated catalogue (2,034+ tools, Streamable HTTP, no auth): https://getecoback.com/mcp/v1 · Ultra-compact 2-tool profile: https://getecoback.com/mcp/v1?profile=compact · Browser-native WebMCP via navigator.modelContext
 
 EcoBack tools cover room climate, household energy and water, appliance spare-part nameplate matching, 12-category verified DACH appliance comparisons, room planning, weather, kitchen tasks, service preparation, textiles, air paths, model documentation, household accounts, practical comparisons, measurement uncertainty, appliance workflows, reuse, room handovers, consumption history, portable window setups, household coordination, evidence checks, water routines, room acoustics, concurrent appliance use, used appliances, kitchen resources, indoor climate trends, camper storage, workspace measurements, local heating, evaporative coolers, heated laundry drying and garden equipment. Filter the [JSON catalogue](https://getecoback.com/api/mcp-tools) by q or category. Use [view=compact](https://getecoback.com/api/mcp-tools?category=Messpraxis&view=compact) for names, descriptions, categories and available citation links. Omit the compact view and use [tool=EXACT_NAME](https://getecoback.com/api/mcp-tools?tool=duschdurchfluss_messen) to get a single input schema.
 

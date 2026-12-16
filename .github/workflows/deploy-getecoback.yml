@@ -209,6 +209,10 @@ jobs:
           python3 tools/build_visual_diagrams.py --selftest
           python3 tools/build_visual_diagrams.py
           python3 tools/build_mcp_dach_catalog_suite.py
+          python3 tools/build_mcp_moisture_tco_suite.py --selftest
+          python3 tools/build_mcp_moisture_tco_suite.py
+          python3 tools/build_vertical_moisture_authority.py --selftest
+          python3 tools/build_vertical_moisture_authority.py
           python3 tools/build_category_and_part_pages.py
           python3 tools/test_product_catalog.py
           node --test tools/test_product_category_tools.mjs

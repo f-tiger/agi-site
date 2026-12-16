@@ -361,6 +361,131 @@ DIAGRAMS: dict[str, dict[str, str]] = {
   </g>
 </svg>""",
     },
+    "entfeuchter-tco-bauarten": {
+        "filename": "diag-entfeuchter-tco-bauarten.svg",
+        "title": "4 Entfeuchtungs-Bauarten im Physik- & Stromverbrauch-Vergleich: Mini-Peltier vs. Granulat vs. Kompressor vs. Adsorption",
+        "alt": "Technisches Diagramm der vier Entfeuchtungsklassen: Mini-Peltier (25 W, unter 0,2 L/Tag bei 20 Grad), Calciumchlorid-Granulat (nur für geschlossene Schränke), Kompressor-Luftentfeuchter ab 15 Grad (5,4 bis 8,5 L/Tag bei 136 bis 216 W) und Adsorptionsentfeuchter für kalte Keller unter 12 Grad (5,2 bis 7,4 L/Tag bei 330 bis 443 W).",
+        "caption": "Eine einzige 4-kg-Wäscheladung gibt rund 2,0 bis 2,5 Liter Wasser ab. Mini-Peltier-Geräte (25 W) und Granulatboxen schaffen im kühlen Zimmer nur Bruchteile davon; ab 15 °C ist der Kompressor pro Liter am sparsamsten, unter 12 °C hält Adsorption den Entzug ohne Vereisung stabil.",
+        "width": "780",
+        "height": "330",
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-labelledby="t-tco d-tco" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-tco">Entfeuchtungs-Bauarten im Physik- und Effizienzvergleich</title>
+  <desc id="d-tco">Gegenüberstellung von Mini-Peltier, Granulat, Kompressor und Adsorption bei Wohnraum- und Kellertemperatur.</desc>
+  <rect width="780" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#0f172a">Physik-Check: Welche Bauart schafft real 2,5 Liter Wäsche- oder Kellerfeuchte?</text>
+  <text x="24" y="51" font-size="11.5" fill="#475569">Referenzlast: 1 Waschladung ≈ 2,0–2,5 L Wasser · 2 Personen über Nacht ≈ 0,6–0,8 L Wasser</text>
+
+  <!-- Col 1: Peltier -->
+  <g transform="translate(20,68)">
+    <rect width="174" height="208" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+    <text x="14" y="24" font-size="12.5" font-weight="700" fill="#9f1239">1. Mini-Peltier</text>
+    <text x="14" y="41" font-size="10.5" fill="#be123c">23–40 W Thermoelektrik</text>
+    <rect x="14" y="56" width="146" height="14" rx="4" fill="#ffe4e6"/>
+    <rect x="14" y="56" width="14" height="14" rx="4" fill="#e11d48"/>
+    <text x="14" y="86" font-size="11" font-weight="700" fill="#881337">~0,15–0,25 L / 24 h</text>
+    <text x="14" y="104" font-size="10.5" fill="#4c0519">• Unter 15 °C kaum Kondensat</text>
+    <text x="14" y="122" font-size="10.5" fill="#4c0519">• Für 2,5 L Wäsche zu schwach</text>
+    <text x="14" y="140" font-size="10.5" fill="#4c0519">• Hoher kWh-Aufwand je Liter</text>
+    <rect x="14" y="168" width="146" height="26" rx="5" fill="#ffe4e6"/>
+    <text x="87" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">Fehlkauf für Wohnräume</text>
+  </g>
+
+  <!-- Col 2: Granulat -->
+  <g transform="translate(208,68)">
+    <rect width="174" height="208" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="14" y="24" font-size="12.5" font-weight="700" fill="#92400e">2. Granulat-Box</text>
+    <text x="14" y="41" font-size="10.5" fill="#b45309">Calciumchlorid (0 W)</text>
+    <rect x="14" y="56" width="146" height="14" rx="4" fill="#fef3c7"/>
+    <rect x="14" y="56" width="8" height="14" rx="4" fill="#d97706"/>
+    <text x="14" y="86" font-size="11" font-weight="700" fill="#78350f">~0,8–1,2 L pro 1-kg-Tab</text>
+    <text x="14" y="104" font-size="10.5" fill="#451a03">• Über mehrere Wochen verteilt</text>
+    <text x="14" y="122" font-size="10.5" fill="#451a03">• Gut für Schrank / Auto / Box</text>
+    <text x="14" y="140" font-size="10.5" fill="#451a03">• Laufender Nachfüllbedarf</text>
+    <rect x="14" y="168" width="146" height="26" rx="5" fill="#fef3c7"/>
+    <text x="87" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Nur unter 2 m³ Volumen</text>
+  </g>
+
+  <!-- Col 3: Kompressor -->
+  <g transform="translate(396,68)">
+    <rect width="174" height="208" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="14" y="24" font-size="12.5" font-weight="700" fill="#166534">3. Kompressor</text>
+    <text x="14" y="41" font-size="10.5" fill="#15803d">136–260 W · Hygrostat</text>
+    <rect x="14" y="56" width="146" height="14" rx="4" fill="#dcfce7"/>
+    <rect x="14" y="56" width="132" height="14" rx="4" fill="#16a34a"/>
+    <text x="14" y="86" font-size="11" font-weight="700" fill="#14532d">5,4–8,5 L / 24 h (20 °C)</text>
+    <text x="14" y="104" font-size="10.5" fill="#14532d">• ~0,6–0,9 kWh je Liter (20 °C)</text>
+    <text x="14" y="122" font-size="10.5" fill="#14532d">• Bei 10 °C nur ~2,0–3,4 L/Tag</text>
+    <text x="14" y="140" font-size="10.5" fill="#14532d">• Optional mit H13-HEPA</text>
+    <rect x="14" y="168" width="146" height="26" rx="5" fill="#dcfce7"/>
+    <text x="87" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Ideal ab 15 °C &amp; Wäsche</text>
+  </g>
+
+  <!-- Col 4: Adsorption -->
+  <g transform="translate(584,68)">
+    <rect width="176" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="14" y="24" font-size="12.5" font-weight="700" fill="#1e40af">4. Adsorption</text>
+    <text x="14" y="41" font-size="10.5" fill="#1d4ed8">330–650 W · Rotor</text>
+    <rect x="14" y="56" width="148" height="14" rx="4" fill="#dbeafe"/>
+    <rect x="14" y="56" width="118" height="14" rx="4" fill="#2563eb"/>
+    <text x="14" y="86" font-size="11" font-weight="700" fill="#1e3a8a">5,2–7,4 L / 24 h (10 °C)</text>
+    <text x="14" y="104" font-size="10.5" fill="#1e3a8a">• Kein Vereisen bei 1–12 °C</text>
+    <text x="14" y="122" font-size="10.5" fill="#1e3a8a">• Erwärmt Ausblasluft leicht</text>
+    <text x="14" y="140" font-size="10.5" fill="#1e3a8a">• Höherer Wattbedarf ab 18 °C</text>
+    <rect x="14" y="168" width="148" height="26" rx="5" fill="#dbeafe"/>
+    <text x="88" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">Ideal für Keller &lt; 12 °C</text>
+  </g>
+
+  <rect x="20" y="288" width="740" height="28" rx="6" fill="#0f172a"/>
+  <text x="34" y="306" font-size="11" font-weight="600" fill="#f8fafc">3-Jahres-TCO-Regel: Nicht auf den 30-°C-Kartonwert schauen — Watt pro real entzogenem Liter bei deiner Raumtemperatur entscheidet.</text>
+</svg>""",
+    },
+    "fenstergummi-taupunkt": {
+        "filename": "diag-fenstergummi-taupunkt-schimmel.svg",
+        "title": "Schimmel am Fenstergummi & Glasrand: DIN 4108-2 Schwelle (12,6 °C / 80 % rF) und Taupunkt (9,3 °C)",
+        "alt": "Querschnitt durch Fensterflügel, Randverbund, Silikon-/EPDM-Dichtung und Rollladenkasten: Bei 20 Grad Raumluft und 50 Prozent Luftfeuchte beginnt Schimmelrisiko ab 12,6 Grad Oberflächentemperatur (80 Prozent Oberflächenfeuchte nach DIN 4108-2) und Tropfwasser ab 9,3 Grad Taupunkt.",
+        "caption": "Schimmel braucht kein sichtbares Tropfwasser: Schon bei 80 % relativer Feuchte direkt an der kalten Fensterfuge (12,6 °C bei 20 °C / 50 % Raumluft gemäß DIN 4108-2) keimen Sporen. Auf Silikon/EPDM 70–80 % Isopropylalkohol statt Speiseessig nutzen.",
+        "width": "780",
+        "height": "310",
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310" role="img" aria-labelledby="t-fg d-fg" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-fg">Wärmebrücke am Fenstergummi und Rollladenkasten nach DIN 4108-2</title>
+  <desc id="d-fg">Temperaturzonen am Glasrand und Dichtgummi im Vergleich zu Schimmelschwelle und Taupunkt.</desc>
+  <rect width="780" height="310" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#0f172a">Warum Fenstergummi &amp; Glasrand zuerst schimmeln (Beispiel: 20 °C / 50 % rF innen)</text>
+  <text x="24" y="51" font-size="11.5" fill="#475569">Außen −2 °C · Kritische 80-%-rF-Schimmelschwelle (DIN 4108-2): 12,6 °C · Kondenswasser-Taupunkt (100 % rF): 9,3 °C</text>
+
+  <!-- Left schematic cross-section -->
+  <g transform="translate(24,68)">
+    <rect width="340" height="220" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="18" y="18" width="90" height="184" rx="6" fill="#e0f2fe"/>
+    <text x="63" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Außen −2 °C</text>
+    <!-- Window frame & pane -->
+    <rect x="114" y="18" width="44" height="52" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <text x="136" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Rollladen</text>
+    <rect x="124" y="72" width="24" height="82" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="114" y="154" width="44" height="48" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <!-- EPDM / Silicone Gasket -->
+    <circle cx="156" cy="152" r="9" fill="#dc2626"/>
+    <text x="174" y="148" font-size="11" font-weight="700" fill="#991b1b">← Dichtgummi / Randverbund</text>
+    <text x="174" y="164" font-size="10.5" fill="#7f1d1d">8,5–11,5 °C = Tropfwasser + Biofilm</text>
+    <text x="174" y="96" font-size="11" font-weight="700" fill="#166534">Raummitte: 20,0 °C / 50 % rF</text>
+    <text x="174" y="114" font-size="10.5" fill="#334155">Scheibenmitte: ~15–17 °C (trocken)</text>
+    <text x="174" y="44" font-size="10.5" font-weight="600" fill="#b45309">← Ungedämmter Kasten: ~11–12 °C</text>
+  </g>
+
+  <!-- Right 3-step action card -->
+  <g transform="translate(384,68)">
+    <rect width="372" height="220" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="18" y="28" font-size="13" font-weight="700" fill="#115e59">3-Schritte-Protokoll für Mieter &amp; Eigentümer</text>
+    <text x="18" y="54" font-size="11.5" font-weight="700" fill="#0f172a">1. Richtig reinigen (kein Speiseessig!):</text>
+    <text x="18" y="72" font-size="10.5" fill="#334155">70–80 % Isopropylalkohol auf glattem Gummi/Glasrand (gut lüften, kein Feuer). Poröse tiefschwarze Silikonfuge erneuern.</text>
+    <text x="18" y="102" font-size="11.5" font-weight="700" fill="#0f172a">2. Morgens flüssig abziehen statt verdunsten:</text>
+    <text x="18" y="120" font-size="10.5" fill="#334155">Tuch oder Akku-Fenstersauger (133/170/280 mm) holt 50–150 ml Wasser sofort von der Scheibe, bevor es wieder in die Luft geht.</text>
+    <text x="18" y="150" font-size="11.5" font-weight="700" fill="#0f172a">3. Raumfeuchte unter 55 % rF halten:</text>
+    <text x="18" y="168" font-size="10.5" fill="#334155">Min/Max-Hygrometer aufstellen · Stoßlüften 3× 5 Min · Bei Wäsche im Zimmer Kompressor-Entfeuchter mit Hygrostat nutzen.</text>
+    <text x="18" y="200" font-size="10" fill="#0f766e">Quellen: Umweltbundesamt Schimmelleitfaden · DIN 4108-2</text>
+  </g>
+</svg>""",
+    },
 }
 
 # Mapping of existing flagship German guides -> diagram keys + insertion anchor regex

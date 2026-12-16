@@ -1,4 +1,4 @@
-/* EcoBack DE — Homepage 2-Step 30s Decision Configurator & Live Dew-Point / EPEX Pulse
+/* EcoBack DACH — Single-Vertical Moisture, Dew-Point & 3-Year TCO Homepage Configurator + WebMCP
  * Strictly Zero-Storage (no Web Storage, no cookies, 100% UWG & PartnerNet compliant).
  */
 (function () {
@@ -9,176 +9,142 @@
 
   var CASES = {
     keller: {
-      subLabel: "Kellertemperatur wählen:",
+      subLabel: "Kellertemperatur & Abfluss vor Ort:",
       subs: [
         {
           id: "kalt",
           label: "Ungeheizt unter 12 °C",
           title: "Kalter Keller (< 12 °C): Adsorptions-Entfeuchter statt vereisendem Kompressor",
-          text: "Unter 12 °C fällt ein 12-L-Kompressor auf ~1,97 L/Tag und taut ständig ab. Ein Adsorptionsgerät hält ~8 L/Tag ohne Kältekreislauf.",
-          mainPick: { slug: "dd8l-junior", badge: "Kalter Keller ab 5 °C (Adsorption)", name: "Meaco DD8L Junior", asin: "B085D9N28F" },
-          accPick: { slug: "tp357", badge: "Mitprüfen: Keller-Temperaturverlauf", name: "ThermoPro TP357 Bluetooth-Hygrometer", asin: "B093PT1NL1" },
-          primaryHref: "/guide/luftentfeuchter-vereist-im-keller.html?kellertemp=unter10",
-          primaryLabel: "Kälte-Kennlinie & Ablauf prüfen →",
-          secondaryHref: "/guide/luftentfeuchter-keller.html",
-          secondaryLabel: "Keller-Rechner öffnen",
+          text: "Unter 12 °C fällt ein 12-L-Kompressor auf rund 1,97 L/Tag und taut ständig ab. Ein Adsorptionsgerät hält konstanten Entzug ab 1 °C ohne Kältekreislauf.",
+          mainPick: { slug: "dd8l-junior", badge: "Stufe 2 · Keller < 12 °C (Adsorption)", name: "Meaco DD8L Junior (inkl. Schlauch)", asin: "B085D9N28F" },
+          accPick: { slug: "tp357", badge: "Stufe 1 · 7-Tage-Kellerminimum messen", name: "ThermoPro TP357 Bluetooth-Hygrometer", asin: "B093PT1NL1" },
+          primaryHref: "/feuchte-entfeuchtung.html?zweck=keller_kalt&temp_c=10&rh=72&wand_c=8.5",
+          primaryLabel: "Im 10-°C- & 3-Jahres-TCO-Rechner öffnen →",
+          secondaryHref: "/guide/adsorptionsentfeuchter-vs-kompressor-keller.html",
+          secondaryLabel: "Adsorption vs. Kompressor Duell",
         },
         {
           id: "warm",
-          label: "Beheizt / ab 15 °C",
-          title: "Keller oder Wohnraum ab 15 °C: Sparsamer Kompressor mit Hygrostat",
-          text: "Ab 15–20 °C arbeitet ein Kompressor pro Liter deutlich stromsparender (z. B. 5,40 L/Tag bei nur 136 W am MeacoDry Arete Two 12L).",
-          mainPick: { slug: "meaco-two-12", badge: "136 W · 5,40 L/Tag bei 20 °C / 60 % rF", name: "MeacoDry Arete Two 12L", asin: "B0D2Q8DF1M" },
-          accPick: { slug: "tfa-305055", badge: "Mitprüfen: 60-%-Schwelle kontrollieren", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
-          primaryHref: "/guide/luftentfeuchter-ratgeber.html#eb-moisture-choice",
-          primaryLabel: "10 °C / 20 °C Modelle vergleichen →",
-          secondaryHref: "/guide/luftentfeuchter-schlauch-anschliessen.html",
-          secondaryLabel: "Schlauch-Gefälle prüfen",
-        },
-      ],
-    },
-    thermostat: {
-      subLabel: "Vorhandenes Ventil / Router wählen:",
-      subs: [
-        {
-          id: "fritz-m30",
-          label: "FRITZ!Box vorhanden (M30 / RA)",
-          title: "FRITZ!Box im Haus: DECT-ULE Thermostat ohne zusätzliche Smart-Home-Bridge",
-          text: "Auf M30 × 1,5 mm Gewinde direkt aufschrauben. Sitzt ein glattes 23-mm-Danfoss-RA-Ventil am Heizkörper, sorgt ein Messing-Adapter für festen Sitz ohne Batteriefraß.",
-          mainPick: { slug: "fritz-302", badge: "DECT ULE direkt an FRITZ!Box · E-Paper", name: "FRITZ!Smart Thermo 302", asin: "B0G2T5J493" },
-          accPick: { slug: "danfoss-adapter-set", badge: "Fehlkauf-Schutz bei Danfoss-Ventil", name: "Massiver Messing-Adapter Danfoss RA → M30", asin: "B0H9Y22N91" },
-          primaryHref: "/guide/danfoss-ventil-adapter-erkennen.html",
-          primaryLabel: "Ventil in 60 Sek. per Maß bestimmen →",
-          secondaryHref: "/guide/smarte-heizkoerperthermostate-lohnen-sich.html#thermostat-start",
-          secondaryLabel: "Alle Systeme vergleichen",
+          label: "Keller / Souterrain ab 15 °C",
+          title: "Ab 15 °C Raumtemperatur: Kompressor mit Hygrostat halbiert die Stromkosten",
+          text: "Ab 15–20 °C entzieht ein effizienter Kompressor pro Kilowattstunde rund doppelt so viel Wasser wie Adsorption (z. B. 8,5 L/Tag bei 216 W am Arete One 20L).",
+          mainPick: { slug: "meaco-one-20", badge: "Stufe 2 · 4,8-L-Tank · 8,5 L/Tag @ 20 °C", name: "MeacoDry Arete One 20L", asin: "B093TK2M7F" },
+          accPick: { slug: "tfa-305055", badge: "Stufe 1 · 55-%-Zielfeuchte überwachen", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
+          primaryHref: "/feuchte-entfeuchtung.html?zweck=wohnraum&temp_c=17&rh=68&wand_c=13",
+          primaryLabel: "3-Jahres-Stromkosten live vergleichen →",
+          secondaryHref: "/guide/trotec-ttk-32-e-vs-ttk-53-e-vs-ttk-66-e.html",
+          secondaryLabel: "Trotec TTK 32 / 53 / 66 Vergleich",
         },
         {
-          id: "matter",
-          label: "Ohne FRITZ!Box (Matter / Thread)",
-          title: "Herstellerübergreifend (Apple Home / Google / Alexa): Matter-over-Thread Starter",
-          text: "Das tado° X Starter Kit bringt Bridge X und 6 Ventiladapter (Danfoss RA, RAV inkl. Stiftverlängerung, RAVL) im Karton mit — RTL-Fußbodenventile vorher ausschließen.",
-          mainPick: { slug: "tado-x-starter", badge: "Matter/Thread inkl. Bridge X & 6 Adaptern", name: "tado° Thermostat X Starter Kit", asin: "B0CWPHPNFG" },
-          accPick: { slug: "danfoss-adapter-set", badge: "Optional für straffen Metallsitz (RA)", name: "Messing-Ventiladapter Danfoss RA → M30", asin: "B0H9Y22N91" },
-          primaryHref: "/guide/smarte-heizkoerperthermostate-lohnen-sich.html#thermostat-start",
-          primaryLabel: "Ventil- & Bridge-Check öffnen →",
-          secondaryHref: "/guide/danfoss-ventil-adapter-erkennen.html?flansch=rav34",
-          secondaryLabel: "Danfoss RA / RAV / RAVL Maße",
-        },
-      ],
-    },
-    ersatzteil: {
-      subLabel: "Gerätefamilie wählen:",
-      subs: [
-        {
-          id: "miele",
-          label: "Miele Staubsauger (C1/C2/C3/Guard)",
-          title: "Miele-Typenschild prüfen: Complete C2 braucht GN, Compact C2 braucht FJM!",
-          text: "Dreh den Sauger vor der Bestellung um: Complete C2/C3 = GN (12421170), Compact C1/C2 = FJM (12421180), neue Guard S1/L1 = TU (12557060), Guard M1 = CO.",
-          mainPick: { slug: "bosch-bgbs2ba1p-alt", badge: "Geprüftes Luftreiniger-Originalteil", name: "Levoit Core 300S / Miele & Kärcher Katalog", skuQuery: "Miele HyClean Pure GN 12421170 Staubsaugerbeutel" },
-          accPick: { slug: "miele-fjm-12421180", badge: "Für Compact C1 / Compact C2 (Rot)", name: "Miele HyClean Pure FJM (12421180)", skuQuery: "Miele HyClean Pure FJM 12421180 Staubsaugerbeutel" },
-          primaryHref: "/guide/miele-staubsaugerbeutel-gn-oder-fjm.html",
-          primaryLabel: "Miele GN / FJM / TU Interaktiv-Check →",
-          secondaryHref: "/produkte/bodenstaubsauger.html",
-          secondaryLabel: "Bodenstaubsauger-Vergleich",
-        },
-        {
-          id: "kaercher-kaffee",
-          label: "Kärcher SC/WD & Kaffeevollautomat",
-          title: "Exakte 8-stellige Gerätenummer bzw. E-Nummer vor dem Teilekauf abgleichen",
-          text: "Kärcher SC 3 (2.863-018.0) vs. SC 1 (2.863-104.0), WD 3 (KFI 357) vs. WD 4 (KFI 487) sowie AquaClean CA6903/10 vs. Intenza 17008835 / DLSC002.",
-          mainPick: { slug: "kaercher-28630180", badge: "Für SC 3 EasyFix (1.513-650.0)", name: "Kärcher Entkalkungskartusche 2.863-018.0", skuQuery: "Kärcher Entkalkungskartusche 2.863-018.0" },
-          accPick: { slug: "philips-ca6903", badge: "Für Philips EP2220 / AquaClean-Tanks", name: "Philips AquaClean CA6903/10 Filter", skuQuery: "Philips AquaClean CA6903/10 Wasserfilter" },
-          primaryHref: "/guide/kaercher-sc3-sc1-entkalkungskartusche.html",
-          primaryLabel: "Kärcher Kartuschen-Check →",
-          secondaryHref: "/guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-          secondaryLabel: "Kaffee-Wasserfilter-Check",
-        },
-      ],
-    },
-    waesche: {
-      subLabel: "Stellplatz & Wohnsituation:",
-      subs: [
-        {
-          id: "wohnung",
-          label: "Wäscheständer in kleiner Wohnung",
-          title: "Wäsche im geschlossenen Zimmer trocknen: ~0,8–1,4 kWh im Wäschemodus",
-          text: "Eine Waschladung gibt ~2 Liter Wasser in die Raumluft ab. Ein leiser Kompressor-Entfeuchter hält den Raum unter der 60-%-Schimmelschwelle bei ~30–45 Cent Strom pro Ladung.",
-          mainPick: { slug: "meaco-two-12", badge: "Wäschemodus · 136 W bei 20 °C / 60 % rF", name: "MeacoDry Arete Two 12L", asin: "B0D2Q8DF1M" },
-          accPick: { slug: "pm-231-e", badge: "Mitprüfen: kWh pro Ladung nachmessen", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
-          primaryHref: "/waeschetrockner-oder-luftentfeuchter.html",
-          primaryLabel: "Wäsche-Stromkosten-Rechner öffnen →",
-          secondaryHref: "/produkte/waeschetrockner.html",
-          secondaryLabel: "Wärmepumpentrockner vergleichen",
-        },
-        {
-          id: "trockner",
-          label: "60-cm-Stellplatz / Wasch-Trocken-Säule",
-          title: "Wärmepumpentrockner oder Wasch-Trocken-Säule (WTZ27400 vs. WTZ27410)",
-          text: "Spart den Wäscheständer im Wohnraum (~1,3–1,9 kWh/Ladung). Bei Montage auf einer 60-cm-Bosch-Waschmaschine vorher Plattentiefe (> 55 cm) und Rahmen prüfen.",
-          mainPick: { slug: "bosch-wqg235d00", badge: "8 kg Serie 6 Wärmepumpentrockner", name: "Bosch WQG235D00 Wärmepumpentrockner", asin: "B0BK547HL7" },
-          accPick: { slug: "pm-231-e", badge: "Mitprüfen: Sieb-Mehrverbrauch erkennen", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
-          primaryHref: "/produkte/waeschetrockner.html",
-          primaryLabel: "4 Bosch-Trockner & Ablauf vergleichen →",
-          secondaryHref: "/guide/bosch-waeschesaeule-wtz27400-wtz27410.html",
-          secondaryLabel: "WTZ27400 / WTZ27410 Säulen-Check",
-        },
-      ],
-    },
-    homeoffice: {
-      subLabel: "Heizdauer & Arbeitsplatz:",
-      subs: [
-        {
-          id: "schreibtisch",
-          label: "1 Person am Schreibtisch (Zonenwärme)",
-          title: "Körpernah wärmen statt ganzen Raum mit 2.000 W Strom aufheizen",
-          text: "Vier Stunden mit 2.000-W-Heizlüfter kosten bis zu ~2,50 € pro Vormittag; eine 60–100-W-Wärmezudecke liegt unter 12 Cent, ein getaktetes 600-W-IR-Paneel dazwischen.",
-          mainPick: { slug: "hd75", badge: "~60–100 W Körperwärme · 3h Auto-Aus", name: "Beurer HD 75 Nordic Wärmezudecke", asin: "B08KB3FHGH" },
-          accPick: { slug: "pm-231-e", badge: "Mitprüfen: Echte Taktung in kWh messen", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
-          primaryHref: "/guide/heizoel-oder-strom-zuheizen-rechner.html",
-          primaryLabel: "Strom vs. Gas/Heizöl gegenrechnen →",
-          secondaryHref: "/guide/homeoffice-warm-bleiben.html",
-          secondaryLabel: "Homeoffice-Wärmeplan",
-        },
-        {
-          id: "ir-paneel",
-          label: "Infrarotpaneel mit Steckdosenthermostat",
-          title: "600-W-Strahlungswärme sauber regeln (max. 3.500 W am 16-A-Kreis)",
-          text: "Ein externes Steckdosenthermostat verhindert teuren Dauerlauf — Voraussetzung ist ein Paneel mit mechanischem Ein-Zustand und Fühler außerhalb der Stauwärme.",
-          mainPick: { slug: "ir600", badge: "600 W Direkt-Strahlungswärme", name: "Könighaus Infrarotheizung 600 W", asin: "B0BWFPKH28" },
-          accPick: { slug: "steckdosen-thermostat", badge: "Pflicht-Ergänzung gegen Dauerlauf", name: "Brennenstuhl Steckdosenthermostat", asin: "B0193J499Q" },
-          primaryHref: "/guide/steckdosenthermostat-infrarotheizung-einstellen.html",
-          primaryLabel: "Thermostat-Regelung & 16-A-Check →",
-          secondaryHref: "/produkte/heizluefter.html",
-          secondaryLabel: "Keramik-Heizlüfter vergleichen",
+          id: "ablauf",
+          label: "Abfluss liegt höher als Gerät",
+          title: "Kein Bodenablauf im Keller? Schwerkraft-Schlauch fördert niemals bergauf!",
+          text: "Liegt das Waschbecken oder Kellerfenster über dem Schlauchstutzen, läuft ein normaler Drainageschlauch nicht ab — entweder Gerät erhöht sicher aufstellen oder Modell mit Kondensatpumpe nutzen.",
+          mainPick: { slug: "meaco-one-20", badge: "Kompatibel mit optionaler Meaco-Pumpe", name: "MeacoDry Arete One 20L (4,8-L-Tank)", asin: "B093TK2M7F" },
+          accPick: { slug: "trotec-schlauch-10mm", badge: "Stufe 3 · Für Bodenablauf mit Gefälle", name: "PVC-Kondensatschlauch 10 mm", skuQuery: "Trotec Kondensatschlauch 10mm TTK" },
+          primaryHref: "/guide/luftentfeuchter-schlauch-anschliessen.html",
+          primaryLabel: "Schlauch-Durchmesser & Pumpen-Check →",
+          secondaryHref: "/guide/luftentfeuchter-keller.html",
+          secondaryLabel: "Keller-Ratgeber lesen",
         },
       ],
     },
     fenster: {
-      subLabel: "Beobachtung am Morgen:",
+      subLabel: "Beobachtung am Fenster wählen:",
       subs: [
         {
           id: "tauwasser",
-          label: "Innenscheibe morgens nass (> 55 % rF)",
-          title: "Taupunkt unterschritten: Erst Feuchte an kältester Wand messen & abziehen",
-          text: "Schlägt sich morgens Wasser am unteren Glasrand nieder, liegt die Scheibentemperatur unter dem Raum-Taupunkt. Wasser abnehmen, kurz querlüften und Ziel < 55 % rF prüfen.",
-          mainPick: { slug: "tfa-305055", badge: "Schritt 1: Min/Max-Feuchte kontrollieren", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
-          accPick: { slug: "bosch-glassvac-set", badge: "Inkl. schmaler 133-mm-Düse für Sprossen", name: "Bosch GlassVAC Set (06008B7000)", asin: "B079GW7H9V" },
-          primaryHref: "/guide/fenster-beschlagen-innen.html",
-          primaryLabel: "Fenster-Taupunkt-Rechner öffnen →",
-          secondaryHref: "/produkte/fenstersauger.html",
-          secondaryLabel: "Fenstersauger nach Düsenbreite",
+          label: "Innenscheibe morgens nass",
+          title: "Taupunkt unterschritten: 50–150 ml Schwitzwasser flüssig abziehen statt verdunsten",
+          text: "Verdunstet das Tropfwasser tagsüber wieder in die Zimmerluft, kondensiert es in der nächsten Nacht erneut. Morgens in 60 Sekunden flüssig absaugen + 5 Min. Stoßlüften unterbricht den Kreislauf.",
+          mainPick: { slug: "bosch-glassvac-set", badge: "Stufe 2 · Inkl. 133-mm- & 266-mm-Düse", name: "Bosch GlassVAC Set (06008B7000)", asin: "B079GW7H9V" },
+          accPick: { slug: "tfa-305055", badge: "Stufe 1 · Morgenspitze der Raumfeuchte", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
+          primaryHref: "/guide/kaercher-wv-vs-bosch-glassvac-kondenswasser.html",
+          primaryLabel: "Kärcher WV vs. Bosch GlassVAC Duell →",
+          secondaryHref: "/guide/fenster-beschlagen-innen.html",
+          secondaryLabel: "Scheiben-Taupunkt erklären",
         },
         {
-          id: "trocken",
-          label: "Luft zu trocken (< 30 % rF bei Frost)",
-          title: "Trockene Winterluft unter 30 %: Kippfenster schließen & Kaltverdunster prüfen",
-          text: "Dauergekippte Fenster bei Frost senken die Innenfeuchte radikal. Zielwert im Altbau auf 40–45 % rF begrenzen, damit kalte Wandecken trocken bleiben.",
-          mainPick: { slug: "tfa-305055", badge: "Messort fernab der Heizung prüfen", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
-          accPick: { slug: "stadler-oskar-little", badge: "Kaltverdunster ohne weißen Kalknebel", name: "Stadler Form Oskar little", skuQuery: "Stadler Form Oskar little Luftbefeuchter" },
-          primaryHref: "/guide/trockene-heizungsluft-unter-30-prozent.html",
-          primaryLabel: "30-%-Winterluft-Check öffnen →",
-          secondaryHref: "/guide/luftbefeuchter-ratgeber.html#modelle-vergleichen",
-          secondaryLabel: "Luftbefeuchter-Ratgeber",
+          id: "gummi",
+          label: "Schwarze Punkte am Fenstergummi",
+          title: "DIN 4108-2 (80 % rF ab 12,6 °C): Mit 70–80 % Isopropanol reinigen — kein Speiseessig!",
+          text: "Essig hinterlässt organische Nährstoffe und wird an Putz neutralisiert. Glattes Gummi mit 70–80 % Isopropylalkohol bei offenem Fenster abnehmen; Raumfeuchte dauerhaft unter 55 % rF halten.",
+          mainPick: { slug: "tfa-305055", badge: "Stufe 1 · Kritische 55-%-Grenze prüfen", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
+          accPick: { slug: "bosch-glassvac-set", badge: "Stufe 2 · Glasrand morgens trockenziehen", name: "Bosch GlassVAC Akku-Fenstersauger", asin: "B079GW7H9V" },
+          primaryHref: "/guide/schimmel-am-fenstergummi-entfernen.html",
+          primaryLabel: "3-Schritte-Protokoll fürs Fenstergummi →",
+          secondaryHref: "/feuchte-entfeuchtung.html?temp_c=20&rh=58&wand_c=11.5",
+          secondaryLabel: "Oberflächenfeuchte live berechnen",
+        },
+        {
+          id: "rollladen",
+          label: "Kalter Rollladenkasten / Sturz",
+          title: "Ungedämmter Rollladenkasten: Versteckte 11-°C-Wärmebrücke über dem Fenster",
+          text: "Strömt feuchtwarme Zimmerluft durch Gurtschlitz oder Deckelfuge bzw. kühlt der Kastendeckel unter 12,6 °C aus, entstehen Stockflecken am Fenstersturz. Erst Zugluftfuge schließen & Feuchte senken.",
+          mainPick: { slug: "tp357", badge: "Stufe 1 · 7-Tage-Kurve für Mietergespräch", name: "ThermoPro TP357 Bluetooth-Hygrometer", asin: "B093PT1NL1" },
+          accPick: { slug: "tesamoll-p-profil", badge: "Stufe 3 · Revisionsdeckel-Fuge abdichten", name: "tesamoll P-Profil EPDM-Dichtung", asin: "B000QB00YE" },
+          primaryHref: "/guide/kondenswasser-rollladenkasten-daemmen.html",
+          primaryLabel: "Rollladenkasten-Diagnose öffnen →",
+          secondaryHref: "/feuchte-entfeuchtung.html?temp_c=20&rh=55&wand_c=11",
+          secondaryLabel: "Sturz-Taupunkt nachrechnen",
+        },
+      ],
+    },
+    waesche: {
+      subLabel: "Wäschemenge & Trocknungsweg:",
+      subs: [
+        {
+          id: "wohnung",
+          label: "Wäscheständer im Zimmer (1–2 Pers.)",
+          title: "2,0–2,5 Liter Wasser je Waschladung im geschlossenen Raum gezielt entziehen",
+          text: "Ein 136-W-DC-Kompressor mit schwenkbarer Wäscheklappe trocknet eine Ladung im kleinen geschlossenen Zimmer meist mit 0,8–1,3 kWh Strom und hält die Wandfeuchte unter 55 %.",
+          mainPick: { slug: "meaco-two-12", badge: "Stufe 2 · 136 W · DC-Wäscheklappe · ≤38 dB", name: "MeacoDry Arete Two 12L", asin: "B0D2Q8DF1M" },
+          accPick: { slug: "pm-231-e", badge: "Stufe 3 · Echte kWh je Ladung messen", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
+          primaryHref: "/guide/meacodry-arete-two-vs-arete-one-vergleich.html?einsatz=waesche_wohnraum",
+          primaryLabel: "Arete Two vs. Arete One Vergleich →",
+          secondaryHref: "/waeschetrockner-oder-luftentfeuchter.html",
+          secondaryLabel: "Kosten je Ladung berechnen",
+        },
+        {
+          id: "vergleich",
+          label: "Familienwäsche / Trockner vs. Entfeuchter",
+          title: "Große Wäschemengen: 4,8-L-Tank (20L-Klasse) gegen Wärmepumpentrockner rechnen",
+          text: "Bei zwei Ladungen am Wochenende verhindert der 4,8-L-Tank des Arete One 20L nächtliche Voll-Stopps. Im Wäschemodus Staubsieb statt H13-HEPA nutzen für maximalen Luftdurchsatz!",
+          mainPick: { slug: "meaco-one-20", badge: "Stufe 2 · 4,8-L-Tank · 8,5 L/Tag @ 20 °C", name: "MeacoDry Arete One 20L", asin: "B093TK2M7F" },
+          accPick: { slug: "pm-231-e", badge: "Stufe 3 · Trockner vs. Entfeuchter messen", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
+          primaryHref: "/waeschetrockner-oder-luftentfeuchter.html",
+          primaryLabel: "Entfeuchter vs. Trockner Rechner →",
+          secondaryHref: "/guide/meaco-arete-hepa-filter-wechselintervall-kosten.html?modell=nur_waesche_keller",
+          secondaryLabel: "Staubsieb-Trick im Wäschemodus",
+        },
+      ],
+    },
+    faktencheck: {
+      subLabel: "Was möchtest du vor dem Kauf gegenprüfen?",
+      subs: [
+        {
+          id: "peltier",
+          label: "Mini-Entfeuchter (25 W) & Granulat",
+          title: "Physik-Faktencheck: Warum 25-Watt-Peltier-Boxen (~0,2 L/Tag) im Zimmer scheitern",
+          text: "Virale Mini-Entfeuchter ohne Kältemittelkompressor sammeln im kühlen Winterzimmer oft unter 200 ml pro Tag und laufen ohne Hygrostat 24/7 durch. Granulat taugt nur für geschlossene Schränke (< 2 m³).",
+          mainPick: { slug: "tfa-305055", badge: "Stufe 1 · Erst 3 Tage echte % rF messen", name: "TFA Thermo-Hygrometer 30.5055.01", asin: "B09T3K8HFN" },
+          accPick: { slug: "meaco-two-12", badge: "Zum Vergleich: Echter 136-W-Kompressor (5,4 L/Tag)", name: "MeacoDry Arete Two 12L", asin: "B0D2Q8DF1M" },
+          primaryHref: "/guide/mini-luftentfeuchter-peltier-granulat-faktencheck.html",
+          primaryLabel: "Vollständigen Physik-Faktencheck lesen →",
+          secondaryHref: "/feuchte-entfeuchtung.html",
+          secondaryLabel: "12 echte Modelle vergleichen",
+        },
+        {
+          id: "tco",
+          label: "3-Jahres-Stromkosten (136 W vs. 270 W)",
+          title: "3-Jahres-TCO bei 37 ct/kWh: Ein billiger 270-W-Kompressor kostet ~100 € mehr Strom",
+          text: "Bei 675 aktiven Stunden pro Wintersaison summiert sich der Unterschied zwischen 136 W und 270 W in drei Jahren auf rund 270 kWh. Rechne deinen Tarif und deine Stunden vor dem Kauf exakt durch.",
+          mainPick: { slug: "meaco-two-12", badge: "Niedrigste 20-°C-Last (136 W · ~275 kWh / 3 J.)", name: "MeacoDry Arete Two 12L", asin: "B0D2Q8DF1M" },
+          accPick: { slug: "pm-231-e", badge: "Stufe 3 · Hygrostat-Taktung kontrollieren", name: "Brennenstuhl Energiemessgerät PM 231 E", asin: "B007459MH6" },
+          primaryHref: "/feuchte-entfeuchtung.html?zweck=wohnraum&strom=0.37&stunden=6&tage=150",
+          primaryLabel: "3-Jahres-TCO-Rechner starten →",
+          secondaryHref: "/guide/comfee-mddf-16den7-vs-meaco-arete-vergleich.html",
+          secondaryLabel: "Comfee MDDF vs. Meaco Arete",
         },
       ],
     },
@@ -272,13 +238,13 @@
       picksWrap.className = "wh-picks-wrap";
       var adKicker = document.createElement("small");
       adKicker.className = "wh-picks-kicker";
-      adKicker.textContent = "Anzeige · Geprüfte Modell- & Zubehör-Kombination auf Amazon.de (*):";
+      adKicker.textContent = "Anzeige · Geprüfte 2-Stufen-Kombination (Messen + Lösung) auf Amazon.de (*):";
       picksWrap.appendChild(adKicker);
 
       var picksGrid = document.createElement("div");
       picksGrid.className = "wh-picks-grid";
-      if (chosen.mainPick) picksGrid.appendChild(buildOfferCard(chosen.mainPick, "hero"));
       if (chosen.accPick) picksGrid.appendChild(buildOfferCard(chosen.accPick, "inline"));
+      if (chosen.mainPick) picksGrid.appendChild(buildOfferCard(chosen.mainPick, "hero"));
       picksWrap.appendChild(picksGrid);
       out.appendChild(picksWrap);
 
@@ -339,10 +305,10 @@
           if (["Berlin", "Frankfurt", "München"].indexOf(d.region) < 0) return;
           dewSlot.textContent = "";
           var strong = document.createElement("strong");
-          strong.textContent = "Außentaupunkt (" + d.region + "): " + fmt.format(d.dew) + " °C · ";
+          strong.textContent = "Live-Außentaupunkt (" + d.region + "): " + fmt.format(d.dew) + " °C · ";
           var link = document.createElement("a");
-          link.href = "/guide/keller-lueften-sommer.html#taupunkt";
-          link.textContent = "Mit Innenwerten vergleichen →";
+          link.href = "/feuchte-entfeuchtung.html";
+          link.textContent = "Mit deiner Fenster-/Wandtemperatur abgleichen →";
           dewSlot.appendChild(strong);
           dewSlot.appendChild(link);
         })
@@ -357,7 +323,7 @@
           var nowH;
           try {
             nowH = Number(new Intl.DateTimeFormat("de-DE", { hour: "numeric", hour12: false, timeZone: "Europe/Berlin" }).format(new Date()));
-          } catch (e) {
+          } catch (_e) {
             nowH = new Date().getHours();
           }
           var cur = null, minCt = Infinity, maxCt = -Infinity;
@@ -375,10 +341,10 @@
           var spanText = Number.isFinite(minCt) && Number.isFinite(maxCt)
             ? " (" + fmt.format(minCt) + "–" + fmt.format(maxCt) + " ct)"
             : "";
-          strong.textContent = "Börsenstrom aktuell: " + fmt.format(cur) + " ct/kWh netto" + spanText + " · ";
+          strong.textContent = "EPEX-Börsenstrom: " + fmt.format(cur) + " ct/kWh netto" + spanText + " · ";
           var link = document.createElement("a");
-          link.href = "/guide/strompreis-radar.html";
-          link.textContent = "Verlauf & Haushaltstarif prüfen →";
+          link.href = "/feuchte-entfeuchtung.html#fw-tco-h";
+          link.textContent = "3-Jahres-Entfeuchter-TCO berechnen →";
           stromSlot.appendChild(strong);
           stromSlot.appendChild(link);
         })

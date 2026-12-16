@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-32-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 32 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-17 · Inhaltlich aktualisiert: 2026-11-09
 Die Herstellerangabe von 350 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,80 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,98 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

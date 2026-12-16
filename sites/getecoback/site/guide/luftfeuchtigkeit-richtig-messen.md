@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
 [Deutschland](https://getecoback.com/wohnen.html) / Messleitfaden
 
 # Luftfeuchtigkeit richtig messen — in 2 Minuten zur passenden Geräteklasse

@@ -147,6 +147,17 @@
       <button class="copy" data-t="c9" type="button">📋 Code kopieren</button>
     </div>
 
+    <div class="wcard">
+      <h3>🪟 Fenster-Kondenswasser &amp; DIN-4108-2-Schimmelcheck — „Schimmel trotz trockenem Glas?"</h3>
+      <p style="font-size:14px;color:#5b6b78;">Für Mietervereine, Hausverwaltungen, Energieberater und Bausachverständige: Berechnet aus Raumtemperatur, Luftfeuchte und Fensterrand-Temperatur sowohl den Taupunkt als auch die 80-%-Schimmelschwelle nach DIN 4108-2 (z.&nbsp;B. 12,6 °C bei 20 °C / 50 % rF).</p>
+      <div class="demo"><iframe src="/widgets/fenster-kondenswasser.html" title="Fenster-Kondenswasser &amp; DIN-4108-2-Schimmelcheck Widget Demo" loading="lazy" style="height:340px;"></iframe></div>
+      <div class="code" id="c10">&lt;iframe src="https://getecoback.com/widgets/fenster-kondenswasser.html"
+  width="100%" height="340" style="border:1px solid #e4ebf0;border-radius:10px;"
+  loading="lazy" title="Fenster-Kondenswasser &amp; DIN-4108-2-Schimmelcheck"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:12px;color:#5b6b78;margin-top:6px;"&gt;Rechner und Daten von &lt;a href="https://getecoback.com/daten.html"&gt;EcoBack&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;&lt;/p&gt;</div>
+      <button class="copy" data-t="c10" type="button">📋 Code kopieren</button>
+    </div>
+
     <div class="cfg">
       <h3>🎨 Widget selbst anpassen — Farbe &amp; eigener Button</h3>
       <p class="cfg-sub">Ohne Registrierung, ohne Rückfrage bei uns: Farbe wählen, deine Kontaktseite eintragen — der fertige Code steht sofort unten. Für Betriebe heißt das: <strong>Wer den Rechner ausfüllt, landet mit einem Klick bei euch</strong>, nicht bei uns.</p>
@@ -154,10 +165,11 @@
         <div>
           <label for="cfgTool">Rechner</label>
           <select id="cfgTool">
-            <option value="ventil">🔩 Ventil- &amp; Danfoss-Adapter Check (Winter)</option>
+            <option value="fenster">🪟 Fenster-Kondenswasser &amp; DIN-4108-2-Schimmelcheck (Neu)</option>
             <option value="keller">🧊 Keller-Entfeuchter 10 °C Check (Winter)</option>
             <option value="waesche">👕 Wäschetrocknung Kosten-Check (Winter)</option>
             <option value="taupunkt">💧 Taupunkt-Rechner (Lüften / Schimmel)</option>
+            <option value="ventil">🔩 Ventil- &amp; Danfoss-Adapter Check (Winter)</option>
             <option value="btu">🧮 BTU-Rechner (Kühlleistung)</option>
             <option value="stromkosten">⚡ Stromkosten-Rechner (Verbrauch)</option>
           </select>
@@ -177,11 +189,11 @@
           <input id="cfgLabel" type="text" value="Jetzt Beratung anfragen" maxlength="60">
         </div>
       </div>
-      <div class="prev"><iframe id="cfgFrame" src="/widgets/ventil-adapter.html" title="Vorschau des konfigurierten Widgets"></iframe></div>
+      <div class="prev"><iframe id="cfgFrame" src="/widgets/fenster-kondenswasser.html" title="Vorschau des konfigurierten Widgets"></iframe></div>
       <p class="hint" style="margin:8px 0 0;">↑ Live-Vorschau. Im Widget rechnen, dann erscheint dein Button.</p>
-      <div class="code" id="c3">&lt;iframe src="https://getecoback.com/widgets/ventil-adapter.html"
-  width="100%" height="300" style="border:1px solid #e4ebf0;border-radius:10px;"
-  loading="lazy" title="Heizkörper-Ventil &amp; Danfoss-Adapter Check"&gt;&lt;/iframe&gt;
+      <div class="code" id="c3">&lt;iframe src="https://getecoback.com/widgets/fenster-kondenswasser.html"
+  width="100%" height="340" style="border:1px solid #e4ebf0;border-radius:10px;"
+  loading="lazy" title="Fenster-Kondenswasser &amp; DIN-4108-2-Schimmelcheck"&gt;&lt;/iframe&gt;
 &lt;p style="font-size:12px;color:#5b6b78;margin-top:6px;"&gt;Rechner und Daten von &lt;a href="https://getecoback.com/daten.html"&gt;EcoBack&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;&lt;/p&gt;</div>
       <button class="copy" data-t="c3" type="button">📋 Code kopieren</button>
     </div>
@@ -230,7 +242,8 @@
 (function(){
   // Self-serve configurator: builds the embed URL from the form and keeps a live
   // preview in sync. Everything happens client-side — no account, no request to us.
-  var TOOLS={ventil:{file:"ventil-adapter.html",title:"Heizkörper-Ventil & Danfoss-Adapter Check",h:300},
+  var TOOLS={fenster:{file:"fenster-kondenswasser.html",title:"Fenster-Kondenswasser & DIN-4108-2-Schimmelcheck",h:340},
+             ventil:{file:"ventil-adapter.html",title:"Heizkörper-Ventil & Danfoss-Adapter Check",h:300},
              keller:{file:"keller-entfeuchter.html",title:"Keller-Entfeuchter Bauart-Check",h:360},
              waesche:{file:"waesche-kosten.html",title:"Winter-Wäschetrocknung Kosten-Rechner",h:350},
              taupunkt:{file:"taupunkt.html",title:"Taupunkt-Rechner",h:330},
@@ -274,6 +287,6 @@
 </script>
 <script type="module" src="/analytics-assets/consent.mjs?v=baa85eb672f2" data-ga4-id="G-E2V0Q9SJ9V" data-ga4-host="getecoback.com" data-ga4-page="https://getecoback.com/widgets.html" data-ga4-title="Kostenlose Rechner-Widgets für deine Website | EcoBack"></script>
 <script defer src="/assets/winter-cro.js"></script>
-<script type="module" src="/eco-engagement.mjs?v=84b041e5b7d9"></script>
-</body>
+
+<script type="module" src="/eco-engagement.mjs?v=84b041e5b7d9"></script></body>
 </html>

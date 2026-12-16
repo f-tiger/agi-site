@@ -107,15 +107,23 @@ ARCHIVED_PATH_RE = re.compile(
     re.I,
 )
 
+MOISTURE_VERTICAL_RE = re.compile(
+    r"feuchte-entfeuchtung|luftentfeuchter|adsorptionsentfeuchter|meaco|trotec-ttk|comfee-mddf|"
+    r"fenstergummi|rollladenkasten|peltier|granulat|taupunkt|kondenswasser|glassvac|kaercher-wv|"
+    r"schimmel|keller|waesche|luftfeucht",
+    re.I,
+)
+
 WINTER_HIGH_INTENT_RE = re.compile(
-    r"waeschetrockner-oder-luftentfeuchter|heizung-\d+-qm|luftentfeuchter|"
+    r"feuchte-entfeuchtung|waeschetrockner-oder-luftentfeuchter|heizung-\d+-qm|luftentfeuchter|"
+    r"adsorptionsentfeuchter|fenstergummi|rollladenkasten|peltier|glassvac|"
     r"heizluefter|smarte-heizkoerperthermostate|infrarotheizung|heizdecke|"
     r"waermedecke|heizkosten|waesche-trocknen|beheizter-waeschestaender",
     re.I,
 )
 
 WINTER_PRIORITY_RE = re.compile(
-    r"schimmel|luftentfeuchter|waesche|wäsche|heiz|thermostat|taupunkt|"
+    r"schimmel|luftentfeuchter|waesche|wäsche|heiz|thermostat|taupunkt|kondenswasser|"
     r"keller|luftfeucht|infrarot|waermedecke|wärmedecke|stromtarif|"
     r"stromverbrauch|strommess|rechner|winter|wohnkosten",
     re.I,
@@ -540,6 +548,8 @@ def _commercial_tier_score(url: str, html_text: str = "", month: int | None = No
         points += 5
     if has_calc:
         points += 4
+    if MOISTURE_VERTICAL_RE.search(url) and not summer_only:
+        points += 6
     if is_winter:
         if WINTER_HIGH_INTENT_RE.search(url) and not summer_only:
             points += 5

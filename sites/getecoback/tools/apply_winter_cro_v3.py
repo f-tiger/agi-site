@@ -709,6 +709,14 @@ def render_kurz_auswahl(group_key: str) -> str:
             f"{escape(HERO_CTA)}</a>{fold}</div>"
             f"</div>"
         )
+    tco_bridge = (
+        '<p class="eb-kurz-disc" style="margin-top:6px">'
+        '<a href="/feuchte-entfeuchtung.html" style="font-weight:700;color:#0f4c81">'
+        '→ 3-Jahres-Stromkosten (10 °C vs. 20 °C), HEPA-Filter &amp; DIN-4108-2-Taupunkt live gegenrechnen'
+        '</a></p>'
+        if group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro")
+        else ""
+    )
     return (
         '<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl" aria-label="Kurz-Auswahl in 30 Sekunden">'
         '<div class="eb-kurz-head">'
@@ -717,6 +725,7 @@ def render_kurz_auswahl(group_key: str) -> str:
         "</div>"
         f'<div class="eb-kurz-grid">{"".join(cards_html)}</div>'
         f'<p class="eb-kurz-disc">{escape(HERO_DISC)}</p>'
+        f"{tco_bridge}"
         "</section><!--/EB_KURZ_AUSWAHL-->"
     )
 

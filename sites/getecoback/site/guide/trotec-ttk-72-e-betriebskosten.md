@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-72-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 72 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-24 · Inhaltlich aktualisiert: 2026-12-04
 Die Herstellerangabe von 320 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,56 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,90 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

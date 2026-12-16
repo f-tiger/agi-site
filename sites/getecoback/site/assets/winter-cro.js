@@ -528,6 +528,49 @@
           return { kwh: kwh, cost_eur: Math.round(kwh * p * 100) / 100, days: d, eur_per_kwh: p, schuko_16a_headroom_w: Math.max(0, 3500 - w) };
         },
       });
+      mc.registerTool({
+        name: "ecoback_din4108_and_dehum_tco_check",
+        description: "Evaluate DIN 4108-2 80% surface-RH mold threshold (e.g. 12.6 °C at 20 °C / 50% RH), compressor vs. adsorption dehumidifier regime (<12 °C cold cellar vs. >=15 °C living room), and 3-year hygrostat electricity cost.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            room_c: { type: "number", description: "Room temperature in °C (e.g. 10 or 20)" },
+            room_rh_pct: { type: "number", description: "Relative humidity in % (10-99)" },
+            surface_c: { type: "number", description: "Optional window edge or wall temperature in °C" },
+            watts: { type: "number", description: "Optional dehumidifier input watts (e.g. 136 for 12L compressor, 330 for adsorption)" },
+            eur_per_kwh: { type: "number", description: "Electricity rate in EUR/kWh (default 0.37)" },
+          },
+          required: ["room_c", "room_rh_pct"],
+        },
+        annotations: { readOnlyHint: true },
+        execute: async function (args) {
+          var tc = Number(args && args.room_c);
+          var rh = Number(args && args.room_rh_pct);
+          if (!Number.isFinite(tc) || !Number.isFinite(rh) || rh < 10 || rh > 99) {
+            return { error: "Valid room_c and room_rh_pct (10..99) required." };
+          }
+          var eIn = 6.112 * Math.exp((17.62 * tc) / (243.12 + tc)) * (rh / 100);
+          var inv = function (e) { var l = Math.log(Math.max(e, 0.05) / 6.112); return Math.round(((243.12 * l) / (17.62 - l)) * 10) / 10; };
+          var dp = inv(eIn), t80 = inv(eIn / 0.8);
+          var tech = tc < 12 ? "adsorption_below_12c" : tc <= 15 ? "borderline_check_10c_datasheet" : "compressor_with_hygrostat";
+          var w = Number.isFinite(Number(args && args.watts)) ? Number(args.watts) : (tc < 12 ? 330 : 151);
+          var rate = Number.isFinite(Number(args && args.eur_per_kwh)) ? Number(args.eur_per_kwh) : 0.37;
+          var kwh3y = Math.round(((w * 0.72) / 1000) * 6 * 150 * 3 * 10) / 10;
+          var res = {
+            dew_point_c: dp,
+            din_4108_2_mold_threshold_80rh_c: t80,
+            recommended_tech: tech,
+            est_3yr_kwh_hygrostat: kwh3y,
+            est_3yr_electricity_eur: Math.round(kwh3y * rate * 100) / 100,
+            workbench_url: "https://getecoback.com/feuchte-entfeuchtung.html",
+          };
+          if (Number.isFinite(Number(args && args.surface_c))) {
+            var sc = Number(args.surface_c);
+            res.surface_status = sc <= dp ? "acute_condensation" : sc <= t80 ? "din4108_mold_risk_above_80rh" : "below_80rh_threshold";
+          }
+          return res;
+        },
+      });
     } catch (_e) {}
   }
 

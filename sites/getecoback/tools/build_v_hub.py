@@ -28,32 +28,32 @@ B2C_UTM = {
 
 B2C_CARDS = (
     (
-        "dehum-auswahl",
+        "feuchte-tco-diagnose",
         "💧",
-        "Luftentfeuchter-Auswahl (Wohnung & kalter Keller)",
-        "10-°C-Keller vs. 20-°C-Wohnraum: echte Entzugswerte in L/24h und Watt vergleichen.",
-        "/guide/luftentfeuchter-ratgeber.html",
+        "Feuchte-, Taupunkt- & 3-Jahres-TCO-Rechner",
+        "10-°C-Keller vs. 20-°C-Wohnraum: echte L/24h, Strom- & HEPA-Filterkosten für 12 Modelle.",
+        "/feuchte-entfeuchtung.html",
+    ),
+    (
+        "fenstergummi-schimmel",
+        "🪟",
+        "Fenstergummi-Schimmel & Kondenswasser-Check",
+        "70–80 % Isopropanol statt Essig auf EPDM + DIN-4108-2-Schimmelschwelle (12,6 °C).",
+        "/guide/schimmel-am-fenstergummi-entfernen.html",
     ),
     (
         "waesche-rechner",
         "👕",
         "Wäsche trocknen: Entfeuchter vs. Trockner Rechner",
-        "Kosten pro Ladung in kWh & Euro mit deinem eigenen Stromtarif sofort gegenrechnen.",
+        "Kosten pro ~2-Liter-Ladung in kWh & Euro mit deinem eigenen Stromtarif gegenrechnen.",
         "/waeschetrockner-oder-luftentfeuchter.html",
     ),
     (
-        "heizkosten-zonenwaerme",
-        "🔥",
-        "Heizkosten-Rechner & 60-W-Zonenwärme",
-        "2.000-W-Heizlüfter vs. 60-W-Wärmedecke & Infrarot am Schreibtisch durchrechnen.",
-        "/guide/heizkosten-vergleich-rechner.html",
-    ),
-    (
-        "ventil-adapter-check",
-        "🌡️",
-        "Thermostat-Ventil & Danfoss-Adapter Check",
-        "M30 × 1,5, Danfoss RA/RAV/RAVL oder FRITZ!Box / Thread-Bridge vor Bestellung prüfen.",
-        "/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+        "mini-entfeuchter-faktencheck",
+        "🔬",
+        "Faktencheck: 25-W-Mini-Peltier & 10-°C-Keller",
+        "Warum 25-W-Kleingeräte und Granulat an 2 Litern Wäschewasser physikalisch scheitern.",
+        "/guide/mini-luftentfeuchter-peltier-granulat-faktencheck.html",
     ),
 )
 
@@ -126,7 +126,7 @@ body{{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;ba
 <main class="v-wrap">
   <header class="v-head">
     <span class="v-pill">❄️ EcoBack Deutschland · @ecobackde</span>
-    <h1>Rechner &amp; passende Geräteklasse in 30 Sekunden</h1>
+    <h1>Feuchte, Taupunkt &amp; Entfeuchter-TCO in 30 Sekunden</h1>
     <p>Wähle das Thema aus dem aktuellen Kurzvideo — kostenlos und ohne Anmeldung im Browser.</p>
   </header>
 

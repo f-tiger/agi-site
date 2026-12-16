@@ -82,7 +82,7 @@ async function modernRpc(url, id, method, params = {}, extraHeaders = {}, env = 
   return rpc(url, body, headers, env);
 }
 
-test('curated initialize advertises tools, resources, prompts and v1.26.0 on ?profile=curated and /mcp/curated without breaking full profile', async () => {
+test('curated initialize advertises tools, resources, prompts and v1.27.0 on ?profile=curated and /mcp/curated without breaking full profile', async () => {
   for (const url of [CURATED_URL, 'https://getecoback.com/mcp/curated']) {
     const initCurated = await rpc(url, {
       jsonrpc: '2.0',
@@ -92,8 +92,8 @@ test('curated initialize advertises tools, resources, prompts and v1.26.0 on ?pr
     });
     assert.equal(initCurated.status, 200);
     assert.deepEqual(initCurated.json.result.capabilities, { tools: {}, resources: {}, prompts: {} });
-    assert.equal(initCurated.json.result.serverInfo.version, '1.26.0');
-    assert.match(initCurated.json.result.instructions, /16 flagship/i);
+    assert.equal(initCurated.json.result.serverInfo.version, '1.27.0');
+    assert.match(initCurated.json.result.instructions, /18 flagship/i);
   }
 
   const initFull = await rpc(FULL_URL, {
@@ -105,11 +105,11 @@ test('curated initialize advertises tools, resources, prompts and v1.26.0 on ?pr
   assert.deepEqual(initFull.json.result.capabilities, { tools: {} });
 });
 
-test('curated tools/list returns exactly 16 tools with full MCP 2026 read-only annotations', async () => {
+test('curated tools/list returns exactly 18 tools with full MCP 2026 read-only annotations', async () => {
   const { status, json } = await rpc(CURATED_URL, { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} });
   assert.equal(status, 200);
   const tools = json.result.tools;
-  assert.equal(tools.length, 16);
+  assert.equal(tools.length, 18);
   assert.equal(json.result.nextCursor, undefined);
   const names = tools.map(t => t.name);
   for (const expected of [...CURATED_TOOL_NAMES, 'ecoback_werkzeug_finden', 'ecoback_werkzeug_ausfuehren']) {
@@ -216,6 +216,39 @@ test('curated tools/call executes direct tools & runner fallback with stateful p
   );
   assert.doesNotMatch(JSON.stringify(catCmp.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
 
+  // New v1.27.0 3-year dehumidifier TCO & 10 °C cold-cellar tech matcher
+  const dehumTco = await modernRpc(
+    'https://getecoback.com/mcp/curated',
+    103,
+    'tools/call',
+    { name: 'entfeuchter_3jahre_tco_und_bauart', arguments: { raumtemperatur_c: 10, hepa_kombibetrieb: true } },
+    { dnt: '1' },
+    env
+  );
+  assert.equal(dehumTco.status, 200);
+  assert.equal(dehumTco.json.result.structuredContent.bauart_empfehlung, 'adsorption_unter_12c_bevorzugt');
+  assert.equal(dehumTco.json.result.structuredContent.alle_modelle_3_jahre_tco.length, 12);
+  assert.equal(dehumTco.json.result.structuredContent.citation_url, 'https://getecoback.com/feuchte-entfeuchtung.html');
+  assert.match(dehumTco.json.result.structuredContent.interactive_url, /\/feuchte-entfeuchtung\.html\?.*temp_c=10.*zweck=keller_kalt.*hepa=1/);
+  assert.doesNotMatch(JSON.stringify(dehumTco.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
+
+  // New v1.27.0 DIN 4108-2 80% surface-RH window condensation & EPDM gasket mold check
+  const din4108 = await modernRpc(
+    'https://getecoback.com/mcp/curated',
+    104,
+    'tools/call',
+    { name: 'fenster_kondenswasser_schimmelrisiko_check', arguments: { raum_c: 20, raum_rh_prozent: 50, oberflaeche_c: 12.0 } },
+    { dnt: '1' },
+    env
+  );
+  assert.equal(din4108.status, 200);
+  assert.equal(din4108.json.result.structuredContent.taupunkt_innen_c, 9.3);
+  assert.equal(din4108.json.result.structuredContent.schimmelgrenze_80rh_c, 12.6);
+  assert.equal(din4108.json.result.structuredContent.risiko_stufe, 'schimmelrisiko_ab_80_prozent_oberflaechenfeuchte');
+  assert.match(din4108.json.result.structuredContent.reinigungshinweis_epdm_gummi, /70–80 % Isopropanol/);
+  assert.match(din4108.json.result.structuredContent.interactive_url, /\/feuchte-entfeuchtung\.html\?.*temp_c=20.*rh=50.*wand_c=12/);
+  assert.doesNotMatch(JSON.stringify(din4108.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
+
   // Direct curated legacy tool call
   const legacyDirect = await rpc(
     CURATED_URL,
@@ -227,7 +260,7 @@ test('curated tools/call executes direct tools & runner fallback with stateful p
   assert.match(legacyDirect.json.result.structuredContent.interactive_url, /infrarotheizung-watt-rechner\.html\?.*qm=15/);
   assert.equal(inserts.length, 1, 'DNT: 1 must suppress telemetry writes');
 
-  // Runner delegation to any of the 2,032+ tools via ecoback_werkzeug_ausfuehren
+  // Runner delegation to any of the 2,034+ tools via ecoback_werkzeug_ausfuehren
   const viaRunner = await rpc(
     CURATED_URL,
     {
@@ -262,13 +295,13 @@ test('OpenAPI 3.1 gateway serves /.well-known/openapi.json, /api/v1/tools, and P
   assert.equal(specRes.status, 200);
   const spec = await specRes.json();
   assert.equal(spec.openapi, '3.1.0');
-  assert.equal(spec.info.version, '1.26.0');
+  assert.equal(spec.info.version, '1.27.0');
   assert.ok(spec.paths['/api/v1/calculate'] && spec.paths['/api/v1/tools']);
 
   const toolsRes = await worker.fetch(new Request('https://getecoback.com/api/v1/tools'), env, {});
   assert.equal(toolsRes.status, 200);
   const toolsJson = await toolsRes.json();
-  assert.equal(toolsJson.tools.length, 16);
+  assert.equal(toolsJson.tools.length, 18);
   assert.equal(toolsJson.commercial_links, false);
 
   const calcRes = await worker.fetch(

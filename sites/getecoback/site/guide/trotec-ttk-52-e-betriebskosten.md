@@ -7,7 +7,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-52-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 52 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-20 · Inhaltlich aktualisiert: 2026-11-05
 Die Herstellerangabe von 300 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 2,40 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,84 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
