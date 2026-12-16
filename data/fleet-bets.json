@@ -2868,6 +2868,18 @@
    "source": "sites/baipiaoji/functions/api/vendor-auto-fulfill.js:1",
    "status": "open",
    "t0_2026-12-14": "verifiedPaidOrders=0 ($0.00 net, 1 $0 test excluded), bpjCardDraftsCreated=0, adPageViews=10 (7d)"
+  },
+  {
+   "id": "ic-surgery-waf-ga4-workbench-1230",
+   "site": "fleet",
+   "due": "2026-12-30",
+   "metric": "data/autopilot/web3/latest.json ok + data/autopilot/workbench/latest.json ok + data/cmo-monitor/latest.json creem.summary.verifiedPaidOrders 与 siteReadyWeb7d/siteReadyMcp7d",
+   "threshold": "web3 与 workbench 巡检连续 14 天保持 HTTP 200 ok=true（零 Cloudflare WAF 403 回流），且 SiteReady 21 路由 GA4 对齐后 verifiedPaidOrders >= 1 或 siteReadyWeb7d_checkoutStarts >= 10",
+   "win": "WAF Rule 01 放行内部探针消除 11 个 *.agiscorecard.com 子域 403、SiteReady 21 公网路由 GA4 全覆盖、eco ASIN/GA4 同步及 workbench/about 收口后，巡检全绿且真实漏斗可归因突破",
+   "lose": "若 web3/workbench 再次因 Cloudflare 403 变红或 14 天内 siteReadyWeb7d 收银拉起 < 10 / 实付仍为 0，则按分区拆解引流与收银前阻尼",
+   "source": "scripts/sync-cloudflare-waf.mjs:40; tools/fleet-analytics/registry.json:155",
+   "status": "open",
+   "t0_2026-12-16": "push 47e87a2 + WAF sync 49928958104 后 web3/latest.json ok=true (11/11 子域 200), workbench/latest.json ok=true (60/60 页 200), siteready GA4 21/21 公网路由 (+2 /01/&/p/ 排除), verifiedPaidOrders=0, siteReadyMcp7d.actualAuditToolCalls=45"
   }
  ]
 }

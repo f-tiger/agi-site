@@ -96,6 +96,14 @@
       "via": "antigravity-automation",
       "blocks": "IC-Surgery-Verified+BPJ-Deploy-Green+Heartbeat+ASIN",
       "note": "完成22:00蓝军SAMPLE_LOCK_HOLD外科收口并实网全绿验收：1) CF API修复baipiaoji.com/sitemap.xml*尾星号路由令?__probe=1进入bpj-manju-retire-guard清洗/manju*，fleet-heartbeat(49681015395)全绿、昨日D1读31.7%/今日配速33.6%；2) 修复verify-video-search-live.mjs与deploy-baipiaoji Step59对已下架/manju*按410+noindex验活、修正Step109 manju-sync-status.json相对路径(e640a60)并修复test-account-submissions跨UTC零点2026-12-08过期种子(3e8b34d)，deploy-baipiaoji(49683144606)全109步success、eco-asin-sync(49681239647)与bpj-ad-watch(49676242135)均success；3) 诚实披露本容器屏蔽外网DNS致verify_fleet_live无法直连，保留库内77/78(FAIL=0)核验基准并刷新OKR账本"
+    },
+    {
+      "at": "2026-12-16T23:45:19Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-automation",
+      "blocks": "IC-Surgery+WAF-200+Eco-ASIN-GA4+IndexNow+Bet-1230",
+      "note": "执行ic-2026-12-16-2200-v23(SAMPLE_LOCK_HOLD)外科收口与分发(47e87a2/42b1acf)：1) registry.json补齐SiteReady 21公网路由+保留/(dpp)01&p零追踪，agiscorecard/about.html清legacy gtag，workbench_growth.test.mjs对齐winter策略(7/7)，sync-cloudflare-waf.mjs+release-checks UA对齐并live同步(49928958104)后autopilot(49929123939)全绿：web3 11/11子域200、workbench 60/60 200；2) D1 18.57h稳态配速49.2%<=55%，依规不动BPJ后端；3) eco-asin-sync(49928962065,91d8f9d)跑通5门(new 8/verified 49/reverted 15/fallback 13)+coverage --write(42b1acf)及getecoback部署(49931812122 Step76-91全过)；IndexNow(tds/bpj/siteready-ai)与Shorts清尾1_4xDzHVSXc(49928966697)均success；4) 诚实披露agi部署(49933453088)在Step49通过后于foresight/verify.mjs(未在白名单内自定义UA)受WAF阻断，容器无外网DNS致verify_fleet_live本地HTTP 0(保留12-13 77/78及12-16 heartbeat 31/31)；登记14天赌注ic-surgery-waf-ga4-workbench-1230并刷新OKR"
     }
   ]
 }

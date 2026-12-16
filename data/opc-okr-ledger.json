@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-16T14:10:38Z",
+ "last_reconciled_at": "2026-12-16T23:45:38Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -128,8 +128,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 44,
-     "handshakeAndListCalls7d": 1888
+     "actualAuditToolCalls7d": 45,
+     "handshakeAndListCalls7d": 2014
     },
     "status": "pre_revenue"
    }
@@ -236,9 +236,9 @@
     "live_verify_fail": 0,
     "live_verify_80_80_ok": false,
     "d1_yesterday_pct": 31.7,
-    "d1_today_pace_pct": 92.7,
-    "d1_verdict": "error",
-    "d1_steady_le_50pct_ok": false,
+    "d1_today_pace_pct": 49.2,
+    "d1_verdict": "warning",
+    "d1_steady_le_50pct_ok": true,
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
     "heartbeat_code_gates_ok": true,
@@ -389,7 +389,7 @@
   },
   {
    "date": "2026-12-16",
-   "at": "2026-12-16T14:10:38Z",
+   "at": "2026-12-16T23:45:38Z",
    "ic_directive_mode": "SAMPLE_LOCK_HOLD",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 0,
@@ -404,7 +404,7 @@
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 31.7,
-   "g4_d1_today_pace_pct": 92.7,
+   "g4_d1_today_pace_pct": 49.2,
    "g4_gates_ok": true
   }
  ],
