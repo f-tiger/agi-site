@@ -6165,351 +6165,36 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "ridotaxi-taxi-rido-public-knowledge": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T23:16:55.274Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "timeout"
+  },
+  "rigorloop-research-bounties": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T23:16:55.274Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "rocket-core-intel-marketplace": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T23:16:55.274Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "a2a2p-a2a2p",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "a2apark-a2apark",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "a2bflight-fares",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aave-mcp",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "abbyseo-mcp-server",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ablakunio-nyilaszaro-mcp",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "abundanceapis-abundance-apis",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "abutly-site",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "abyssale-mcp",
-   "date": "2026-10-29",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "abyssfallgame-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "accountancyvaluation-site",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "accountingfirmvalue-site",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "accountingqb-accountingqb",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "achivx-stablescan",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "achriom-achriom",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "acjlabs-catalog-normalizer",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "acjlabs-receipt-extraction",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "acjlabs-x402-listing-monitor",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "acprompt-acprompt",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "acquislaw-acquis",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "actablesite-ai-crawler-robots-monitor",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "actikidz-actikidz",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "actuallycare-actuallycare",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "actuato-actuator",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "acuiq-acuiq",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "acuris-geo-acuris-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "adadiamonds-ada-diamonds",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adbloop-meta-ads",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adbtd-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adbutler-mcp-server",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "adcritter-mcp-agent",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adcritter-mcp-dev",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aditus-developers-developer-portal",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "admakeai-admakeai",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adminlanding-french-rental-compliance",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "admit-coach-university-data",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adologyai-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adpeekly-linkedin-ads-library",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adpilotmcp-adpilot",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adrianhomelab-mall-directory",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adsbiq-adsbiq",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "adskub-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adspirer-ads",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "adsuploader-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aduanafacilandorra-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adviserry-adviserry",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "advisorfinder-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "advisorppc-advisorppc",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "adwhispr-adwhispr",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aegeanbot-direct-stays",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aex402-rpc",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "afeleos-af360",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "affiliaterail-affiliaterail",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agencygrowth-agencygrowth",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agenshive-agenshive",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "agent-manifest-amp-mcp",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "agent-observatory-agent-observatory",
-   "date": "2026-10-30",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "agent-preflight-agent-preflight",
    "date": "2026-10-30",
@@ -24167,6 +23852,348 @@
    "date": "2026-12-16",
    "source_http": 200,
    "repo_http": 404
+  },
+  {
+   "slug": "riddle-creator",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ridgerunner-outdoor-gear",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rightaichoice-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rightmoney-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rijwind-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ringahuman-ringahuman",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ripostiq-ripostiq",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "risetive-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ritzademo-acme-todo",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rivalsweeper-signals",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rivendeploy-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "riverscript-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "riverscript-mcp-v2",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "riverviewofficecleaning-booking",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rixfreight-group-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rmmcompare-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roam2go-esim-catalog",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roamflat-esim-catalog",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "robbiegeorgephotography-naturepedia",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "robinsaige-verifier",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roboflow-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "robozukan-robozukan",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rock8cloud-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rocsite-rocsite",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rohithmariyala-makemebetter-ai",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "roledawn-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roleora-roleora",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rollcallworks-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rollupvo-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roofingquotesuk-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rooquiz-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rootly-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rootpublish-ai-facts",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "roroquantum-roro-quantum",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rotazo-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roughindesk-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "routavo-routavo",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rowattest-rowattest",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-angel-numbers",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-astrology",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-ayurveda",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-biorhythm",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-chinese-astrology",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-crystals",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-docs",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-dreams",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-feng-shui",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-forecast",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-human-design",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-iching",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-kabbalah",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-location",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-mesoamerican-astrology",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-numerology",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-tarot",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-vastu",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "roxyapi-vedic-astrology",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

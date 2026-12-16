@@ -707,6 +707,18 @@
      "71k"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "e77a818a577212e5",
+    "added": [
+     "1month",
+     "30days",
+     "60day"
+    ],
+    "removed": [
+     "11m"
+    ]
    }
   },
   "doubao": {
@@ -901,6 +913,14 @@
      "7days"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "88b3fbd7ab245970",
+    "added": [
+     "7days"
+    ],
+    "removed": []
    }
   },
   "tongyi-wanxiang": {
@@ -1009,11 +1029,10 @@
   "feishu-miaoji": {
    "url": "https://feishu.cn",
    "fetched": "2026-12-16",
-   "status": 0,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12",
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   "baseline": "2026-09-12"
   },
   "aippt": {
    "url": "https://aippt.cn",
@@ -1056,7 +1075,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-16",
-    "hash": "179a276cb454c3f1",
+    "hash": "615b1d958368638e",
     "added": [
      "$0",
      "$2,000",
@@ -1282,6 +1301,16 @@
      "250seconds"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "21fc4ff370928757",
+    "added": [
+     "$21"
+    ],
+    "removed": [
+     "$990,"
+    ]
    }
   },
   "fish-audio": {
@@ -1325,11 +1354,10 @@
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
    "fetched": "2026-12-16",
-   "status": 0,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12",
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   "baseline": "2026-09-12"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1415,7 +1443,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-16",
-   "status": 200,
+   "status": 0,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1444,7 +1472,8 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   }
+   },
+   "note": "ETIMEDOUT"
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1571,6 +1600,14 @@
      "81b"
     ],
     "checked_then": "2026-09-21"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "7d65d5dc52a2a4c8",
+    "added": [
+     "044b"
+    ],
+    "removed": []
    }
   },
   "replit": {
@@ -1817,14 +1854,10 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-16",
-    "hash": "db701cf7deadab7d",
+    "hash": "db7c86706f50271c",
     "added": [
-     "1.2b",
-     "18k",
-     "1月",
-     "2k",
-     "3image",
-     "48k"
+     "1千",
+     "3image"
     ],
     "removed": [
      "1.1k",
@@ -1835,10 +1868,10 @@
      "162video",
      "2.2k",
      "2.7video",
-     "3.3k",
      "44video",
      "50k",
-     "5k"
+     "5k",
+     "7.9k"
     ]
    }
   },
@@ -2454,9 +2487,9 @@
    },
    "pending": {
     "seen": "2026-12-16",
-    "hash": "e4ad9e28510b19ed",
+    "hash": "9977277019a5ef56",
     "added": [
-     "21hours"
+     "1day"
     ],
     "removed": [
      "4days"
@@ -2657,6 +2690,14 @@
      "24.793m"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "8e0b58f71a486855",
+    "added": [],
+    "removed": [
+     "29.38m"
+    ]
    }
   },
   "scispace": {
@@ -2740,6 +2781,17 @@
      "2.7k"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "60879475156fd6ee",
+    "added": [
+     "19.7k",
+     "190.4k"
+    ],
+    "removed": [
+     "190.3k"
+    ]
    }
   },
   "doubao-aixue": {
@@ -3089,26 +3141,34 @@
    },
    "pending": {
     "seen": "2026-12-16",
-    "hash": "f2b6362a539d6df3",
+    "hash": "f1b61c7ab2c1afa5",
     "added": [
+     "$24",
+     "$29",
+     "$34",
+     "$36",
      "$42",
-     "$76",
+     "$43",
+     "$44",
      "$77",
-     "$87",
-     "$92",
-     "$95",
-     "$98",
-     "10k",
-     "2208b",
-     "3k",
+     "$79",
+     "$80",
+     "$86",
      "40m"
     ],
     "removed": [
      "$39",
-     "$45",
-     "$88",
+     "$70",
+     "$71",
+     "$73",
+     "$74",
+     "$81",
+     "$83",
+     "$85",
+     "$90",
      "$93",
-     "$96"
+     "$96",
+     "6k"
     ]
    }
   },

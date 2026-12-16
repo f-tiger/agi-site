@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 12,
+  "queryIndex": 18,
   "page": 3,
   "pending": [
-   {
-    "repo": "1jehuang/jcode",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "wangzhishou/OneBox",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "aidanpark/openclaw-android",
     "topic": "agents",
@@ -250,18 +240,8 @@
     "foundAt": "2026-10-19T05:13:57.229Z"
    },
    {
-    "repo": "jnMetaCode/agency-agents-zh",
-    "topic": "coding",
-    "foundAt": "2026-10-19T05:13:57.229Z"
-   },
-   {
     "repo": "kortix-ai/suna",
     "topic": "agents",
-    "foundAt": "2026-10-19T05:13:57.229Z"
-   },
-   {
-    "repo": "yetone/magpie",
-    "topic": "coding",
     "foundAt": "2026-10-19T05:13:57.229Z"
    },
    {
@@ -1241,16 +1221,6 @@
     "foundAt": "2026-11-13T07:10:31.167Z"
    },
    {
-    "repo": "OpenCSGs/csghub",
-    "topic": "local",
-    "foundAt": "2026-11-14T06:58:47.664Z"
-   },
-   {
-    "repo": "RunanywhereAI/trnrt",
-    "topic": "local",
-    "foundAt": "2026-11-14T06:58:47.664Z"
-   },
-   {
     "repo": "awslabs/generative-ai-cdk-constructs",
     "topic": "agents",
     "foundAt": "2026-11-14T06:58:47.664Z"
@@ -1716,11 +1686,6 @@
     "foundAt": "2026-11-25T09:04:29.018Z"
    },
    {
-    "repo": "aws-samples/generative-ai-use-cases",
-    "topic": "knowledge",
-    "foundAt": "2026-11-25T09:04:29.018Z"
-   },
-   {
     "repo": "AntigmaLabs/ante",
     "topic": "coding",
     "foundAt": "2026-11-26T08:52:46.100Z"
@@ -1733,11 +1698,6 @@
    {
     "repo": "dllm-labs/mojo-dllm",
     "topic": "local",
-    "foundAt": "2026-11-26T08:52:46.100Z"
-   },
-   {
-    "repo": "charent/Phi2-mini-Chinese",
-    "topic": "knowledge",
     "foundAt": "2026-11-26T08:52:46.100Z"
    },
    {
@@ -2063,11 +2023,6 @@
    {
     "repo": "Ikalus1988/MisakaNet",
     "topic": "agents",
-    "foundAt": "2026-12-06T08:05:26.458Z"
-   },
-   {
-    "repo": "Skyvern-AI/skyvern",
-    "topic": "ai",
     "foundAt": "2026-12-06T08:05:26.458Z"
    },
    {
@@ -2736,11 +2691,6 @@
     "foundAt": "2026-12-14T14:51:47.985Z"
    },
    {
-    "repo": "Aratako/Irodori-TTS",
-    "topic": "audio",
-    "foundAt": "2026-12-14T14:51:47.985Z"
-   },
-   {
     "repo": "vilassn/whisper_android",
     "topic": "audio",
     "foundAt": "2026-12-14T14:51:47.985Z"
@@ -2956,16 +2906,6 @@
     "foundAt": "2026-12-16T00:28:39.614Z"
    },
    {
-    "repo": "CM-idea/SnowAir",
-    "topic": "documents",
-    "foundAt": "2026-12-16T11:57:38.611Z"
-   },
-   {
-    "repo": "muety/wakapi",
-    "topic": "everyday",
-    "foundAt": "2026-12-16T11:57:38.611Z"
-   },
-   {
     "repo": "oinkvm/oink",
     "topic": "everyday",
     "foundAt": "2026-12-16T11:57:38.611Z"
@@ -3004,6 +2944,66 @@
     "repo": "gnekt/My-Brain-Is-Full-Crew",
     "topic": "coding",
     "foundAt": "2026-12-16T11:57:38.611Z"
+   },
+   {
+    "repo": "tairov/llama2.mojo",
+    "topic": "local",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "Generated-Computers/Locals",
+    "topic": "agents",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "lemomo-ai/lemo-animi",
+    "topic": "coding",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "kishanrajput23/Jarvis-Desktop-Voice-Assistant",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "salute-developers/GigaAM",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "octimot/StoryToolkitAI",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "VocaHQ/vocalinux",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "k2-fsa/sherpa",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "TensorSpeech/TensorFlowASR",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "SaarthurR/atticus-mac",
+    "topic": "coding",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "TheDeathDragon/LiveTranslate",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
+   },
+   {
+    "repo": "BinWang28/audio-ai-hub",
+    "topic": "audio",
+    "foundAt": "2026-12-16T23:16:55.274Z"
    }
   ],
   "checked": {
@@ -3115,9 +3115,9 @@
    "gh-h2oai-h2o-llmstudio-c9773f": "2026-12-15T19:50:03.576Z",
    "gh-lissy93-dashy-b79661": "2026-12-15T19:50:03.576Z",
    "gh-ymcui-chinese-llama-alpaca-00d7df": "2026-12-15T19:50:03.576Z",
-   "gh-the-vibe-company-quivr-1020fc": "2026-10-31T06:14:25.984Z",
-   "gh-codewhale-hq-codewhale-3d1577": "2026-10-31T06:14:25.984Z",
-   "gh-getagentseal-codeburn-b51305": "2026-10-31T06:14:25.984Z",
+   "gh-the-vibe-company-quivr-1020fc": "2026-12-16T23:16:55.274Z",
+   "gh-codewhale-hq-codewhale-3d1577": "2026-12-16T23:16:55.274Z",
+   "gh-getagentseal-codeburn-b51305": "2026-12-16T23:16:55.274Z",
    "gh-espnet-espnet-49a67d": "2026-10-31T06:14:25.984Z",
    "gh-noahgsolomon-brainrot-js-065efb": "2026-10-31T06:14:25.984Z",
    "gh-datalab-to-chandra-cab512": "2026-10-31T06:14:25.984Z",
@@ -3330,11 +3330,14 @@
    "gh-carson-katri-dream-textures-79ef8d": "2026-12-16T11:57:38.611Z",
    "gh-microsoft-researchstudio-e0ecf6": "2026-12-16T11:57:38.611Z",
    "gh-run-llama-parsebench-2fd987": "2026-12-16T11:57:38.611Z",
-   "gh-appwrite-appwrite-310577": "2026-12-16T11:57:38.611Z"
+   "gh-appwrite-appwrite-310577": "2026-12-16T11:57:38.611Z",
+   "gh-mlc-ai-xgrammar-f5e381": "2026-12-16T23:16:55.274Z",
+   "gh-evolution-foundation-evolution-api-c54e11": "2026-12-16T23:16:55.274Z",
+   "gh-itayinbarr-little-coder-d85371": "2026-12-16T23:16:55.274Z"
   }
  },
  "mcp": {
-  "cursor": "net.libertycity/mods:1.0.1",
+  "cursor": "org.ndevr/owl:0.8.0",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -5702,7 +5705,47 @@
    "asksteps-asksteps": "2026-12-16T11:57:38.611Z",
    "atendio-mcp": "2026-12-16T11:57:38.611Z",
    "besteor-eor-data": "2026-12-16T11:57:38.611Z",
-   "betterchess-betterchess": "2026-12-16T11:57:38.611Z"
+   "betterchess-betterchess": "2026-12-16T11:57:38.611Z",
+   "bitcoinyield-yields": "2026-12-16T23:16:55.274Z",
+   "bizverify-mcp": "2026-12-16T23:16:55.274Z",
+   "blackcarservice-ride-quotes": "2026-12-16T23:16:55.274Z",
+   "brightkey-education-data": "2026-12-16T23:16:55.274Z",
+   "bulktranscripts-youtube": "2026-12-16T23:16:55.274Z",
+   "canopyapi-mcp": "2026-12-16T23:16:55.274Z",
+   "chatbase-chatbase": "2026-12-16T23:16:55.274Z",
+   "civai-nova-blogger-agent": "2026-12-16T23:16:55.274Z",
+   "civai-nova-browsergpt-agent": "2026-12-16T23:16:55.274Z",
+   "cloud-coredls-vigia-vigia": "2026-12-16T23:16:55.274Z",
+   "cloud-fetcher-fetcher": "2026-12-16T23:16:55.274Z",
+   "cloud-findagent-marketplace": "2026-12-16T23:16:55.274Z",
+   "cloud-freebase-freebase": "2026-12-16T23:16:55.274Z",
+   "cloud-hoboworks-agent-market": "2026-12-16T23:16:55.274Z",
+   "cloud-hstgr-srv1024618-aval-trust": "2026-12-16T23:16:55.274Z",
+   "cloud-kodshop-catalog": "2026-12-16T23:16:55.274Z",
+   "cloud-korpus-korpus": "2026-12-16T23:16:55.274Z",
+   "cloud-mengi-mengi-cloud": "2026-12-16T23:16:55.274Z",
+   "cloud-metrifyr-mcp": "2026-12-16T23:16:55.274Z",
+   "cloud-mynextadventure-trip-planner": "2026-12-16T23:16:55.274Z",
+   "cloud-opendocs-opendocs": "2026-12-16T23:16:55.274Z",
+   "cloud-prince-prince": "2026-12-16T23:16:55.274Z",
+   "cloud-serpent-salesforce-devops": "2026-12-16T23:16:55.274Z",
+   "cloud-spider-mcp": "2026-12-16T23:16:55.274Z",
+   "cloud-swigs-swigs-cloud": "2026-12-16T23:16:55.274Z",
+   "cloud-tatnet-mcp": "2026-12-16T23:16:55.274Z",
+   "cloud-tocbien-tocbien": "2026-12-16T23:16:55.274Z",
+   "cloud-tri2b-projects": "2026-12-16T23:16:55.274Z",
+   "cloud-verifi-human-verification": "2026-12-16T23:16:55.274Z",
+   "cloud-wavehouse-mcp": "2026-12-16T23:16:55.274Z",
+   "club-boringstuff-the-scribble-thing": "2026-12-16T23:16:55.274Z",
+   "club-goodleads-new-business-owner-contacts": "2026-12-16T23:16:55.274Z",
+   "club-lity-lity": "2026-12-16T23:16:55.274Z",
+   "club-parser-parser-club": "2026-12-16T23:16:55.274Z",
+   "club-pilotex-kyc": "2026-12-16T23:16:55.274Z",
+   "cn-3ceng-kuailian": "2026-12-16T23:16:55.274Z",
+   "cn-550wai-550w-ai-media-cn": "2026-12-16T23:16:55.274Z",
+   "cn-550wai-550w-ai-media-global": "2026-12-16T23:16:55.274Z",
+   "cn-kindlemusic-kindlemusic": "2026-12-16T23:16:55.274Z",
+   "cn-mackorn-mackorn-cone-crusher": "2026-12-16T23:16:55.274Z"
   }
  }
 }

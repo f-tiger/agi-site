@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-16",
-  "source_generated_at": "2026-12-16T11:57:10.223Z",
-  "exported_at": "2026-12-16T11:57:10.300Z",
+  "source_generated_at": "2026-12-16T23:16:20.296Z",
+  "exported_at": "2026-12-16T23:16:20.375Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-18",
   "until": "2026-12-16",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 495,
+  "humans_referred": 497,
   "referred_pageviews_complete_utc": {
     "count": 488,
     "window": {
@@ -18,9 +18,9 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 17.7,
+  "per_day": 17.8,
   "by_kind": {
-    "page": 166,
+    "page": 168,
     "tool": 185,
     "category": 21,
     "plans": 22,
@@ -328,7 +328,7 @@
     },
     {
       "path": "/",
-      "n": 30
+      "n": 31
     },
     {
       "path": "jimeng",
@@ -439,6 +439,10 @@
       "n": 4
     },
     {
+      "path": "/agents/arcade",
+      "n": 3
+    },
+    {
       "path": "/vs/fish-audio-vs-suno",
       "n": 3
     },
@@ -497,10 +501,6 @@
     {
       "path": "/upgrade/grok",
       "n": 3
-    },
-    {
-      "path": "/agents/arcade",
-      "n": 2
     },
     {
       "path": "/alternatives/continue",
@@ -582,7 +582,7 @@
     },
     {
       "ref": "m.sogou.com",
-      "n": 25
+      "n": 26
     },
     {
       "ref": "www.doubao.com",
@@ -724,12 +724,12 @@
   ],
   "events": {
     "manju": 12095,
-    "ai_solo": 1452,
-    "biz": 1241,
-    "github_tools": 596,
-    "sub_view": 257,
-    "gs": 152,
-    "home": 140,
+    "ai_solo": 1453,
+    "biz": 1329,
+    "github_tools": 599,
+    "sub_view": 258,
+    "gs": 156,
+    "home": 141,
     "go": 108,
     "quote": 98,
     "calc": 64,
@@ -743,8 +743,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 841,
-    "total": 841
+    "new": 867,
+    "total": 867
   },
   "ads": {},
   "commercial_triggers": {
@@ -756,9 +756,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 342,
+      "vendor-view": 363,
       "vendor-sponsor": 0,
-      "vendor-wait": 62,
+      "vendor-wait": 65,
       "ad-view": 20,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -1162,7 +1162,7 @@
     "accounts": {
       "created": 9,
       "new_accounts_currently_email_verified": 5,
-      "total_non_test": 28,
+      "total_non_test": 29,
       "total_currently_email_verified": 15
     },
     "accounts_daily": [
@@ -1358,10 +1358,10 @@
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": 136,
+    "clicks": 137,
     "unclassified_records": 0,
     "by_language": {
-      "zh": 129,
+      "zh": 130,
       "en": 7,
       "other": 0
     },
@@ -1380,7 +1380,7 @@
       },
       {
         "id": "site-footer",
-        "n": 9
+        "n": 10
       },
       {
         "id": "github-tools",
@@ -1421,11 +1421,11 @@
         "n": 22
       },
       {
-        "id": "homepage",
-        "n": 11
+        "id": "other-destination",
+        "n": 12
       },
       {
-        "id": "other-destination",
+        "id": "homepage",
         "n": 11
       },
       {
@@ -1741,8 +1741,8 @@
       {
         "date": "2026-12-16",
         "complete": false,
-        "clicks": 0,
-        "zh": 0,
+        "clicks": 1,
+        "zh": 1,
         "en": 0,
         "other": 0
       }
@@ -1768,15 +1768,15 @@
       },
       {
         "language": "zh",
-        "block": "site-header",
-        "destination": "homepage",
+        "block": "site-footer",
+        "destination": "other-destination",
         "n": 7
       },
       {
         "language": "zh",
-        "block": "site-footer",
-        "destination": "other-destination",
-        "n": 6
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 7
       },
       {
         "language": "zh",
@@ -2811,6 +2811,14 @@
         "block": "site-header",
         "destination": "toolbox",
         "n": 1
+      },
+      {
+        "date": "2026-12-16",
+        "complete": false,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "other-destination",
+        "n": 1
       }
     ],
     "definitions": {
@@ -2866,7 +2874,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-16T11:57:10.223Z",
+    "source_generated_at": "2026-12-16T23:16:20.296Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-18",
@@ -2939,7 +2947,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-16T11:57:10.223Z",
+      "source_generated_at": "2026-12-16T23:16:20.296Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

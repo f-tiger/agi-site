@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "notebooklm",
-  "notion-ai",
-  "nvidia-nim",
-  "ollama",
-  "perplexity",
-  "phind",
-  "pika",
-  "pixlr"
+  "playground-ai",
+  "poe",
+  "processon",
+  "qingying",
+  "quillbot",
+  "ragflow",
+  "recraft",
+  "removebg"
  ],
- "cursor": "pixlr",
+ "cursor": "removebg",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -152,7 +152,7 @@
    "name": "QuillBot",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-12-10",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -370,7 +370,7 @@
    "name": "智谱清影",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-12-10",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2326,8 +2326,8 @@
    "slug": "playground-ai",
    "name": "Playground AI",
    "cat": "image",
-   "reach": 2,
-   "probed": "2026-12-12",
+   "reach": 0,
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2349,14 +2349,14 @@
    "name": "Poe",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-10",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://poe.com/subscription_plans",
      "status": 200,
-     "bytes": 117898,
+     "bytes": 117923,
      "tokens": 10
     }
    ],
@@ -2371,7 +2371,7 @@
    "name": "ProcessOn",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-10",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2465,7 +2465,7 @@
    "name": "RAGFlow",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-10",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2495,20 +2495,20 @@
    "name": "Recraft",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-11",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://recraft.ai/pricing",
      "status": 200,
-     "bytes": 96541,
+     "bytes": 96055,
      "tokens": 1
     },
     {
      "url": "https://www.recraft.ai/pricing",
      "status": 200,
-     "bytes": 96541,
+     "bytes": 96055,
      "tokens": 1
     },
     {
@@ -2529,7 +2529,7 @@
    "name": "remove.bg",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-11",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [

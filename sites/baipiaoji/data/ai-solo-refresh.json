@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-16T11:59:11.059Z",
+  "lastRun": "2026-12-16T23:18:20.503Z",
   "status": "degraded",
-  "checkedSources": 6,
+  "checkedSources": 7,
   "queue": [
     {
       "caseId": "typingmind",
@@ -19,31 +19,31 @@
       "caseId": "pdf-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
-      "lastChecked": "2026-12-09T11:58:32.942Z"
+      "lastChecked": "2026-12-16T23:18:20.503Z"
     },
     {
       "caseId": "sitegpt",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/pbteja1998_we-just-crossed-500k-in-lifetime-revenue-activity-7397602042841686016-1OWJ",
-      "lastChecked": "2026-12-10T14:52:10.428Z"
+      "lastChecked": "2026-12-16T23:18:20.503Z"
     },
     {
       "caseId": "audiopen",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.indiehackers.com/post/tech/building-an-ai-tool-in-a-half-day-hackathon-and-hitting-20k-mo-BCloDTDRfjuip0pDghap",
-      "lastChecked": "2026-12-10T14:52:10.428Z"
+      "lastChecked": "2026-12-16T23:18:20.503Z"
     },
     {
       "caseId": "audiopen",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.audiopen.ai/",
-      "lastChecked": "2026-12-10T14:52:10.428Z"
+      "lastChecked": "2026-12-16T23:18:20.503Z"
     },
     {
       "caseId": "my-askai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.indiehackers.com/post/tech/bootstrapping-to-40k-mrr-after-his-vc-backed-startup-failed-LF1CwRs1vL3oVLcuoIoE",
-      "lastChecked": "2026-12-10T14:52:10.428Z"
+      "lastChecked": "2026-12-16T23:18:20.503Z"
     },
     {
       "caseId": "castmagic",
@@ -410,10 +410,10 @@
     "headshotpro|https://www.rewardful.com/case-studies/headshotpro": {
       "caseId": "headshotpro",
       "sourceUrl": "https://www.rewardful.com/case-studies/headshotpro",
-      "lastAttempt": "2026-12-09T11:58:32.942Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-09T11:58:32.942Z",
+      "lastSuccess": "2026-12-16T23:18:20.503Z",
       "lastHash": "e4518a43ca185a8ae2aa74a9baaa1f2324568c73fe067990ebbc2c35f3a9a553",
       "hash": "e4518a43ca185a8ae2aa74a9baaa1f2324568c73fe067990ebbc2c35f3a9a553",
       "simhash": "ac082445adcec10d",
@@ -423,7 +423,7 @@
     "pdf-ai|https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW": {
       "caseId": "pdf-ai",
       "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
-      "lastAttempt": "2026-12-09T11:58:32.942Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -431,7 +431,7 @@
     "sitegpt|https://www.linkedin.com/posts/pbteja1998_we-just-crossed-500k-in-lifetime-revenue-activity-7397602042841686016-1OWJ": {
       "caseId": "sitegpt",
       "sourceUrl": "https://www.linkedin.com/posts/pbteja1998_we-just-crossed-500k-in-lifetime-revenue-activity-7397602042841686016-1OWJ",
-      "lastAttempt": "2026-12-10T14:52:10.428Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -439,7 +439,7 @@
     "audiopen|https://www.indiehackers.com/post/tech/building-an-ai-tool-in-a-half-day-hackathon-and-hitting-20k-mo-BCloDTDRfjuip0pDghap": {
       "caseId": "audiopen",
       "sourceUrl": "https://www.indiehackers.com/post/tech/building-an-ai-tool-in-a-half-day-hackathon-and-hitting-20k-mo-BCloDTDRfjuip0pDghap",
-      "lastAttempt": "2026-12-10T14:52:10.428Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -447,7 +447,7 @@
     "audiopen|https://www.audiopen.ai/": {
       "caseId": "audiopen",
       "sourceUrl": "https://www.audiopen.ai/",
-      "lastAttempt": "2026-12-10T14:52:10.428Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -455,7 +455,7 @@
     "my-askai|https://www.indiehackers.com/post/tech/bootstrapping-to-40k-mrr-after-his-vc-backed-startup-failed-LF1CwRs1vL3oVLcuoIoE": {
       "caseId": "my-askai",
       "sourceUrl": "https://www.indiehackers.com/post/tech/bootstrapping-to-40k-mrr-after-his-vc-backed-startup-failed-LF1CwRs1vL3oVLcuoIoE",
-      "lastAttempt": "2026-12-10T14:52:10.428Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -463,10 +463,10 @@
     "my-askai|https://kaeda.co/cases/my-askai": {
       "caseId": "my-askai",
       "sourceUrl": "https://kaeda.co/cases/my-askai",
-      "lastAttempt": "2026-12-10T14:52:10.428Z",
+      "lastAttempt": "2026-12-16T23:18:20.503Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-10T14:52:10.428Z",
+      "lastSuccess": "2026-12-16T23:18:20.503Z",
       "lastHash": "3866d55b782ddb4889bba79039ccf49d6369d261f325a6d3f7340704fe096e1e",
       "hash": "b2687d849406c4f5d4c02e3d55f51bdc516abdf3959734dc7173624df6b1208a",
       "simhash": "94b633233eec839d",
@@ -1173,16 +1173,31 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 3,
+  "cursor": 8,
   "errors": [
     {
-      "caseId": "typingmind",
-      "sourceUrl": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
+      "caseId": "pdf-ai",
+      "sourceUrl": "https://www.linkedin.com/posts/damengchen_pdfai-crossed-60k-in-revenue-in-november-activity-7136059894838820864-53OW",
       "reason": "body-limit"
     },
     {
-      "caseId": "typingmind",
-      "sourceUrl": "https://news.tonydinh.com/p/jun-2023-how-i-work-with-employees",
+      "caseId": "sitegpt",
+      "sourceUrl": "https://www.linkedin.com/posts/pbteja1998_we-just-crossed-500k-in-lifetime-revenue-activity-7397602042841686016-1OWJ",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "audiopen",
+      "sourceUrl": "https://www.indiehackers.com/post/tech/building-an-ai-tool-in-a-half-day-hackathon-and-hitting-20k-mo-BCloDTDRfjuip0pDghap",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "audiopen",
+      "sourceUrl": "https://www.audiopen.ai/",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "my-askai",
+      "sourceUrl": "https://www.indiehackers.com/post/tech/bootstrapping-to-40k-mrr-after-his-vc-backed-startup-failed-LF1CwRs1vL3oVLcuoIoE",
       "reason": "body-limit"
     }
   ]

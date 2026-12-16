@@ -90,7 +90,8 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-16"
     },
     {
@@ -229,8 +230,9 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-16"
     },
     {
@@ -482,8 +484,9 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-16"
     },
     {
@@ -553,8 +556,9 @@
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-16"
     },
     {
@@ -2727,8 +2731,8 @@
     {
       "slug": "logomakerr-ai",
       "url": "https://logomakerr.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 502,
       "checked_at": "2026-12-16"
     },
     {
@@ -4551,9 +4555,8 @@
     {
       "slug": "todoist-ai",
       "url": "https://www.todoist.com/",
-      "ok": false,
-      "status": 0,
-      "error": "AbortError",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-16"
     },
     {
