@@ -6,11 +6,12 @@ import {onRequestPost as submitRoute} from '../functions/api/submit.js';
 
 function setup() {
   const sql = new DatabaseSync(':memory:');
+  const todayUtc = new Date().toISOString().slice(0, 10);
   sql.exec(`
     PRAGMA foreign_keys=ON;
     CREATE TABLE hits (id INTEGER PRIMARY KEY AUTOINCREMENT, d TEXT NOT NULL, path TEXT NOT NULL, lang TEXT DEFAULT 'zh', country TEXT DEFAULT '', ref TEXT DEFAULT '', ev TEXT DEFAULT '');
-    INSERT INTO hits (d, path, ev) VALUES ('2026-12-08', '/tools/kimi', '');
-    INSERT INTO hits (d, path, ev) VALUES ('2026-12-08', '/go/kimi', 'go');
+    INSERT INTO hits (d, path, ev) VALUES ('${todayUtc}', '/tools/kimi', '');
+    INSERT INTO hits (d, path, ev) VALUES ('${todayUtc}', '/go/kimi', 'go');
     -- Start with legacy 8-column submissions table to verify seamless live ALTER TABLE migration
     CREATE TABLE submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, url TEXT NOT NULL, note TEXT DEFAULT '', email TEXT DEFAULT '', country TEXT DEFAULT '', created TEXT DEFAULT '', status TEXT DEFAULT 'new');
   `);
