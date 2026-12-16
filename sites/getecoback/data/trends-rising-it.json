@@ -1,60 +1,52 @@
 {
- "fetched": "2026-12-15",
+ "fetched": "2026-12-16",
  "geo": "IT",
  "seeds": {
   "condizionatore portatile": {
-   "auto": [
-    "condizionatore portatile",
-    "condizionatore portatile senza tubo",
-    "condizionatore portatile caldo freddo",
-    "condizionatore portatile 12000 btu",
-    "condizionatore portatile silenzioso",
-    "condizionatore portatile con tubo",
-    "condizionatore portatile split",
-    "condizionatore portatile senza tubo esterno",
-    "condizionatore portatile unieuro",
-    "condizionatore portatile 9000 btu"
-   ],
    "rising": [
     {
-     "q": "condizionatore portatile senza tubo",
-     "v": "new"
+     "q": "condizionatore caldo freddo portatile",
+     "v": 700
     },
     {
-     "q": "condizionatore portatile caldo freddo",
-     "v": "new"
+     "q": "pompa di calore",
+     "v": 400
     },
     {
-     "q": "condizionatore portatile 12000 btu",
-     "v": "new"
+     "q": "condizionatore portatile pompa di calore",
+     "v": 350
     },
     {
-     "q": "condizionatore portatile silenzioso",
-     "v": "new"
+     "q": "condizionatore portatile con pompa di calore",
+     "v": 300
     },
     {
-     "q": "condizionatore portatile con tubo",
-     "v": "new"
+     "q": "equation condizionatore portatile",
+     "v": 250
     },
     {
-     "q": "condizionatore portatile split",
-     "v": "new"
+     "q": "condizionatore portatile inverter",
+     "v": 200
     },
     {
-     "q": "condizionatore portatile senza tubo esterno",
-     "v": "new"
+     "q": "condizionatore aria portatile",
+     "v": 160
     },
     {
-     "q": "condizionatore portatile unieuro",
-     "v": "new"
+     "q": "dyson condizionatore portatile",
+     "v": 100
     },
     {
-     "q": "condizionatore portatile 9000 btu",
-     "v": "new"
+     "q": "condizionatore portatile zephir",
+     "v": 70
+    },
+    {
+     "q": "condizionatore portatile per camper",
+     "v": 70
     }
    ],
-   "source": "autocomplete-diff",
-   "fetched": "2026-12-05"
+   "source": "related-queries",
+   "fetched": "2026-12-16"
   },
   "deumidificatore": {
    "rising": [

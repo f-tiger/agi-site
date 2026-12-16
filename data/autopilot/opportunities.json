@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15",
- "radar_fetched": "2026-12-15",
+ "generated": "2026-12-16",
+ "radar_fetched": "2026-12-16",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -14,9 +14,9 @@
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
   "candidates": 3,
-  "demand_confirmed": 0,
+  "demand_confirmed": 1,
   "recurring": 0,
-  "scout": 3,
+  "scout": 2,
   "supplied": 0
  },
  "opportunities": [
@@ -30,23 +30,44 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 5.18,
+   "score": 5.2,
    "demand": [],
    "supply": [],
    "fleet_pages": []
   },
   {
-   "theme": "how would you verify a developer s skills in the age of ai",
+   "theme": "is there a way to resume codex review from claude code",
    "site": "",
    "kind": "request-board",
    "subreddit": "ask_hn",
    "days_seen": [
-    "2026-12-09"
+    "2026-12-16"
    ],
-   "state": "scout",
+   "state": "demand-confirmed",
    "supplied": false,
-   "score": 3.17,
-   "demand": [],
+   "score": 2.24,
+   "demand": [
+    {
+     "site": "baipiaoji",
+     "q": "claude code usage limits",
+     "v": "new",
+     "seed": "claude code",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    },
+    {
+     "site": "baipiaoji",
+     "q": "claude code mode",
+     "v": "new",
+     "seed": "claude code",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    }
+   ],
    "supply": [],
    "fleet_pages": []
   },
