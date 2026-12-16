@@ -41,7 +41,7 @@ from endpoint_cache import fetch_url  # noqa: E402  2026-09-26:同一 run 内每
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "fleet-mcp-usage.json")
-UA = {"User-Agent": "agi-site-fleet-mcp-usage/1.0 (+https://github.com/f-tiger/agi-site)", "Accept": "application/json"}
+UA = {"User-Agent": "FleetAnalyticsProbe/1.0 (+https://github.com/f-tiger/agi-site; fleet-mcp-usage)", "Accept": "application/json"}
 STALE_RED_DAYS = 3
 
 SITES = [
