@@ -22,18 +22,24 @@ test('missing collector homepage task makes site red without hiding healthy tool
 });
 
 test('archived winter locales must be noindex and out of the sitemap; published pages need only published hreflang',async()=>{
- const archived=rows.filter(r=>r.archived);
- assert.ok(archived.length>0&&archived.every(r=>r.site==='eco'&&r.lang!=='de'),'eco en/it follow the winter policy file');
+ const archivedPolicy={eco:['en','it']};
+ const archivedRows=inventory(archivedPolicy);
+ const archived=archivedRows.filter(r=>r.archived);
+ const archivedHtml=Object.fromEntries(archivedRows.map(r=>[r.url,html(r)]));
+ const archivedMap=archivedRows.filter(r=>!r.archived).map(r=>'<loc>'+r.url+'</loc>').join('');
+ const archivedFixture=async url=>url.endsWith('/sitemap.xml')?{ok:true,status:200,url,text:archivedMap}:archivedHtml[url]?{ok:true,status:200,url,text:archivedHtml[url]}:{ok:false,status:404,url,text:''};
+ assert.ok(archived.length>0&&archived.every(r=>r.site==='eco'&&r.lang!=='de'),'explicit archived policy targets eco non-de');
+ assert.ok(rows.filter(r=>r.archived).every(r=>r.site==='eco'&&r.lang!=='de'),'current winter policy archives only eco non-de if configured');
  const page=archived[0];
  assert.deepEqual(inspectPage(page,html(page)),[]);
  assert.ok(inspectPage(page,html(page).replace(/<meta name="robots"[^>]*>/,'')).includes('archived_indexable'));
- const de=rows.find(r=>r.site==='eco'&&r.lang==='de'&&r.id===page.id);
+ const de=archivedRows.find(r=>r.site==='eco'&&r.lang==='de'&&r.id===page.id);
  const stripped=html(de).replace(/<link rel="alternate" hreflang="(en|it)"[^>]*>/g,'');
  assert.deepEqual(inspectPage(de,stripped),[]);
  assert.ok(inspectPage(de,html(de).replace(/<link rel="alternate" hreflang="de"[^>]*>/,'')).includes('hreflang:de'));
- const listed=await audit({get:async url=>url.endsWith('/sitemap.xml')?{...await fixture(url),text:rows.map(r=>'<loc>'+r.url+'</loc>').join('')}:fixture(url)});
+ const listed=await audit({get:async url=>url.endsWith('/sitemap.xml')?{...await archivedFixture(url),text:archivedRows.map(r=>'<loc>'+r.url+'</loc>').join('')}:archivedFixture(url),archived:archivedPolicy});
  assert.equal(listed.ok,false);assert.ok(listed.pages.find(r=>r.url===page.url).errors.includes('archived_in_sitemap'));
- const strict=await audit({get:fixture,archived:{}});
+ const strict=await audit({get:archivedFixture,archived:{}});
  assert.equal(strict.ok,false);assert.ok(strict.pages.find(r=>r.url===page.url).errors.includes('indexable'));
 });
 

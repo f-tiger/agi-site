@@ -8,9 +8,9 @@ const assets = ['app.mjs','style.css','suite.mjs','releases.json','advisories.js
 async function read(path) {
   const response = await fetch(origin + path + '?__ci=1', {
     redirect: 'error', signal: AbortSignal.timeout(15000),
-    headers: {'User-Agent': 'agi-site-deploy-selfcheck/1.0', 'X-Agi-Probe':'1','X-Probe':'1','DNT':'1'},
+    headers: {'User-Agent': 'FleetAnalyticsProbe/1.0 (agi-site-deploy-selfcheck)', 'X-Agi-Probe':'1','X-Probe':'1','DNT':'1'},
   });
-  assert.equal(response.status, 200, path);
+  assert.equal(response.status, 200, `${path} returned HTTP ${response.status}`);
   return response;
 }
 

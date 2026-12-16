@@ -160,7 +160,20 @@
       "/ai-agent-readiness-checker",
       "/bfsg-accessibility-checker",
       "/eu-battery-passport-qr-generator",
-      "/privacy"
+      "/privacy",
+      "/de/lieferanten-batteriepass-check",
+      "/wcag-checker",
+      "/llms-txt-generator",
+      "/mcp",
+      "/workspace",
+      "/terms",
+      "/eu-battery/tools/bfsg-statement-generator",
+      "/eu-battery/tools/gs1-battery-qr-checker",
+      "/report",
+      "/unlock",
+      "/check/[domain]",
+      "/scorecard/eu-audit/[domain]",
+      "/eu-battery/guides/[locale]/[slug]"
     ],
     "excludedRoutes": [
       {
