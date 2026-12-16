@@ -1065,7 +1065,7 @@ async function trendCompute(env, auditOnly) {
       WHERE valid_meta IS NOT NULL GROUP BY tool ORDER BY n DESC LIMIT 10
     `).all();
     const recentMcp = await env.EVENTS.prepare(COMPLETE_MCP_WEEK_SQL).all();
-    const mcpObsRows = await env.EVENTS.prepare(MCP_OBSERVABILITY_SQL).all().catch(() => ({ results: [] }));
+    const mcpObsRows = await env.EVENTS.prepare(MCP_OBSERVABILITY_SQL).all();
     const {completeWeek, compactCompleteWeek, n90CompactCompleteWeek, clientCompleteWeek, laundryCompleteWeek} =
       completedMcpReports(recentMcp.results?.[0]);
     return new Response(JSON.stringify({

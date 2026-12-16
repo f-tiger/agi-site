@@ -40,12 +40,16 @@ export function mcpArgShape(toolName, schemaProps, rawArgs) {
 }
 
 export const MCP_OBSERVABILITY_SQL = `
-  SELECT substr(CASE WHEN json_valid(meta) THEN COALESCE(json_extract(meta,'$.ua'),'') ELSE '' END, 1, 60) AS ua,
+  WITH valid_mcp AS (
+    SELECT day, ref, CASE WHEN json_valid(meta) THEN meta END AS vm
+    FROM ev WHERE name='mcp_call' AND day >= date('now','-28 day')
+  )
+  SELECT substr(COALESCE(json_extract(vm,'$.ua'),''), 1, 60) AS ua,
     COUNT(*) AS n,
     COUNT(DISTINCT day) AS d,
-    COUNT(DISTINCT CASE WHEN ref != '' THEN ref ELSE CASE WHEN json_valid(meta) THEN COALESCE(json_extract(meta,'$.tool'),'') ELSE '' END END) AS shapes,
-    SUM(CASE WHEN ref LIKE 's:%' THEN 1 WHEN ref = '' AND json_valid(meta) AND json_extract(meta,'$.outcome') IS NOT NULL AND json_extract(meta,'$.outcome') != 'invalid' THEN 1 ELSE 0 END) AS args
-  FROM ev WHERE name='mcp_call' AND day >= date('now','-28 day')
+    COUNT(DISTINCT CASE WHEN ref != '' THEN ref ELSE COALESCE(json_extract(vm,'$.tool'),'') END) AS shapes,
+    SUM(CASE WHEN ref LIKE 's:%' THEN 1 WHEN ref = '' AND vm IS NOT NULL AND json_extract(vm,'$.outcome') IS NOT NULL AND json_extract(vm,'$.outcome') != 'invalid' THEN 1 ELSE 0 END) AS args
+  FROM valid_mcp
   GROUP BY ua
 `;
 
