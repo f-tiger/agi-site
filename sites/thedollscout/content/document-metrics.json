@@ -2,17 +2,22 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-16T02:03:28.180Z",
+  "generated": "2026-12-16T16:53:15.137Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 27,
+    "doc_view": 28,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 55
+    "doc_ci": 56
   },
   "daily": [
+    {
+      "d": "2026-12-16",
+      "ev": "doc_view",
+      "n": 1
+    },
     {
       "d": "2026-12-14",
       "ev": "doc_view",
@@ -154,6 +159,10 @@
       "n": 1
     },
     {
+      "path": "/zh/open-source/ollama",
+      "n": 1
+    },
+    {
       "path": "/zh/videos/upscayl",
       "n": 1
     }
@@ -161,7 +170,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 20
+      "n": 21
     },
     {
       "ref": "m.baidu.com",
@@ -182,16 +191,20 @@
       "n": 11
     },
     {
+      "path": "/llms.txt",
+      "n": 9
+    },
+    {
       "path": "/de/delivery-evidence",
       "n": 8
     },
     {
-      "path": "/llms.txt",
+      "path": "/delivery-evidence",
       "n": 8
     },
     {
-      "path": "/delivery-evidence",
-      "n": 7
+      "path": "/zh/delivery-evidence",
+      "n": 5
     },
     {
       "path": "/de/compare-pdf-text",
@@ -203,10 +216,6 @@
     },
     {
       "path": "/zh/compare-pdf-text",
-      "n": 4
-    },
-    {
-      "path": "/zh/delivery-evidence",
       "n": 4
     },
     {
@@ -553,7 +562,7 @@
     },
     {
       "claimed_agent": "Amazonbot",
-      "n": 14
+      "n": 16
     },
     {
       "claimed_agent": "YandexBot",
@@ -572,6 +581,10 @@
       "n": 1
     },
     {
+      "claimed_agent": "Bingbot",
+      "n": 1
+    },
+    {
       "claimed_agent": "ChatGPT-User",
       "n": 1
     }
@@ -580,7 +593,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 20
+        "doc_view": 21
       }
     },
     {
@@ -607,7 +620,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 10,
+  "resource_views": 11,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -647,5 +660,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 13,
-  "query_rows_read": 9261
+  "query_rows_read": 9288
 }
