@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "guojia-fanzha",
-  "heygen",
-  "huggingface",
-  "ideogram",
-  "jsdesign",
-  "krea",
-  "languagetool",
-  "leonardo"
+  "lovable",
+  "luma",
+  "metaso",
+  "mistral",
+  "motiff",
+  "ms-copilot",
+  "n8n",
+  "napkin"
  ],
- "cursor": "leonardo",
+ "cursor": "napkin",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -708,26 +708,26 @@
    "name": "微软 Copilot",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-09",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://copilot.microsoft.com/pricing",
      "status": 200,
-     "bytes": 360416,
+     "bytes": 366919,
      "tokens": 0
     },
     {
      "url": "https://copilot.microsoft.com/price",
      "status": 200,
-     "bytes": 360470,
+     "bytes": 367104,
      "tokens": 0
     },
     {
      "url": "https://copilot.microsoft.com/plans",
      "status": 200,
-     "bytes": 360408,
+     "bytes": 353364,
      "tokens": 0
     }
    ],
@@ -1885,21 +1885,21 @@
    "name": "Lovable",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://lovable.dev/pricing",
      "status": 200,
-     "bytes": 307631,
+     "bytes": 312433,
      "tokens": 6
     }
    ],
    "best": {
     "url": "https://lovable.dev/pricing",
     "tokens": 6,
-    "excerpt": "your team&#x27;s needs. Plans Billing frequency Monthly Yearly 2 months free Free Discover what Lovable can do for you $0 Get started No credit card needed Free grants Unlimited collaborators 5 lovable.app domains Invite-only publishing Publish websites that only people you invite can open. Invite up to 10 people per project. Cloud Community support Pro Designed for fast-moving teams building together in real time. $25 / month 100 monthly credits Get started Unlimited users Free grants Everything in Free, plus 100 Pro credits Credit rollovers Credits roll over for 1 month on monthly plans, or until one month after the end of your annual plan. On-demand credit top-ups Unlimited lovable.app do"
+    "excerpt": "at exactly matches your team&#x27;s needs. Plans Monthly Yearly 2 months free Free Discover what Lovable can do for you $0 Get started No credit card needed Free grants Unlimited collaborators 5 lovable.app domains Invite-only publishing Publish websites that only people you invite can open. Invite up to 10 people per project. Cloud Community support Pro Designed for fast-moving teams building together in real time. $25 / month 100 monthly credits Get started Unlimited users Free grants Everything in Free, plus 100 Pro credits Credit rollovers Credits roll over for 1 month on monthly plans, or until one month after the end of your annual plan. On-demand credit top-ups Unlimited lovable.app d"
    }
   },
   "luma": {
@@ -1907,7 +1907,7 @@
    "name": "Luma Dream Machine",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1962,8 +1962,8 @@
    "slug": "metaso",
    "name": "秘塔 AI 搜索",
    "cat": "search",
-   "reach": 7,
-   "probed": "2026-12-01",
+   "reach": 0,
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1992,8 +1992,8 @@
    "slug": "mistral",
    "name": "Mistral AI",
    "cat": "api",
-   "reach": 7,
-   "probed": "2026-12-01",
+   "reach": 0,
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2023,7 +2023,7 @@
    "name": "Motiff 妙多",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2045,7 +2045,7 @@
    "name": "n8n",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-09",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2067,14 +2067,14 @@
    "name": "Napkin AI",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-09",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.napkin.ai/pricing",
      "status": 200,
-     "bytes": 64387,
+     "bytes": 65843,
      "tokens": 7
     }
    ],

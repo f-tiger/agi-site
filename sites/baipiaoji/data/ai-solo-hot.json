@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T00:21:33.782Z",
+  "updatedAt": "2026-12-16T00:30:13.422Z",
   "cadence": "daily-existing-bpj-workflow",
   "windowDays": 7,
   "historyDays": 14,
@@ -10,11 +10,11 @@
       "name": "Hacker News · Show HN",
       "sourceUrl": "https://news.ycombinator.com/show",
       "status": "ok",
-      "lastAttemptAt": "2026-12-16T00:21:33.782Z",
-      "observedAt": "2026-12-16T00:21:33.782Z",
-      "windowStart": "2026-12-09T00:21:33.782Z",
+      "lastAttemptAt": "2026-12-16T00:30:13.422Z",
+      "observedAt": "2026-12-16T00:30:13.422Z",
+      "windowStart": "2026-12-09T00:30:13.422Z",
       "order": "points-desc-comments-tiebreak",
-      "available": 1234,
+      "available": 1235,
       "limited": true,
       "items": [
         {
@@ -245,7 +245,7 @@
           "sourceUrl": "https://news.ycombinator.com/item?id=50905886",
           "publishedAt": "2026-12-15T15:10:39.000Z",
           "points": 80,
-          "comments": 38,
+          "comments": 39,
           "aiSignal": false,
           "consumerSignal": false,
           "classification": "keyword-candidate",
@@ -256,6 +256,26 @@
           "seenBefore": true,
           "pointsChange": 5,
           "rankChange": 0
+        },
+        {
+          "id": "hn-50906026",
+          "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+          "summary": "",
+          "url": "https://github.com/cleett/amda",
+          "sourceUrl": "https://news.ycombinator.com/item?id=50906026",
+          "publishedAt": "2026-12-15T15:21:50.000Z",
+          "points": 73,
+          "comments": 16,
+          "aiSignal": false,
+          "consumerSignal": false,
+          "classification": "keyword-candidate",
+          "reviewStatus": "unreviewed",
+          "teamScope": "unknown",
+          "rank": 13,
+          "comparisonDate": "2026-12-15",
+          "seenBefore": true,
+          "pointsChange": 10,
+          "rankChange": 3
         },
         {
           "id": "hn-50833907",
@@ -271,31 +291,11 @@
           "classification": "keyword-candidate",
           "reviewStatus": "unreviewed",
           "teamScope": "unknown",
-          "rank": 13,
-          "comparisonDate": "2026-12-15",
-          "seenBefore": true,
-          "pointsChange": 0,
-          "rankChange": 0
-        },
-        {
-          "id": "hn-50906026",
-          "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
-          "summary": "",
-          "url": "https://github.com/cleett/amda",
-          "sourceUrl": "https://news.ycombinator.com/item?id=50906026",
-          "publishedAt": "2026-12-15T15:21:50.000Z",
-          "points": 71,
-          "comments": 15,
-          "aiSignal": false,
-          "consumerSignal": false,
-          "classification": "keyword-candidate",
-          "reviewStatus": "unreviewed",
-          "teamScope": "unknown",
           "rank": 14,
           "comparisonDate": "2026-12-15",
           "seenBefore": true,
-          "pointsChange": 8,
-          "rankChange": 2
+          "pointsChange": 0,
+          "rankChange": -1
         },
         {
           "id": "hn-50839235",
@@ -764,8 +764,8 @@
           "url": "https://github.com/lymvista/DeskDive",
           "sourceUrl": "https://news.ycombinator.com/item?id=50905062",
           "publishedAt": "2026-12-15T14:07:37.000Z",
-          "points": 20,
-          "comments": 3,
+          "points": 21,
+          "comments": 4,
           "aiSignal": true,
           "consumerSignal": false,
           "classification": "keyword-candidate",
@@ -774,7 +774,7 @@
           "rank": 38,
           "comparisonDate": "2026-12-15",
           "seenBefore": true,
-          "pointsChange": 1,
+          "pointsChange": 2,
           "rankChange": 2
         },
         {
@@ -2024,9 +2024,9 @@
       "name": "Product Hunt · Atom",
       "sourceUrl": "https://www.producthunt.com/feed",
       "status": "ok",
-      "lastAttemptAt": "2026-12-16T00:21:33.782Z",
-      "observedAt": "2026-12-16T00:21:33.782Z",
-      "windowStart": "2026-12-09T00:21:33.782Z",
+      "lastAttemptAt": "2026-12-16T00:30:13.422Z",
+      "observedAt": "2026-12-16T00:30:13.422Z",
+      "windowStart": "2026-12-09T00:30:13.422Z",
       "order": "published-desc-no-votes",
       "available": null,
       "limited": true,
@@ -12118,7 +12118,7 @@
     {
       "day": "2026-12-16",
       "source": "hn",
-      "observedAt": "2026-12-16T00:21:33.782Z",
+      "observedAt": "2026-12-16T00:30:13.422Z",
       "items": [
         {
           "id": "hn-50838363",
@@ -12189,19 +12189,19 @@
         {
           "id": "hn-50905886",
           "points": 80,
-          "comments": 38,
+          "comments": 39,
           "rank": 12
+        },
+        {
+          "id": "hn-50906026",
+          "points": 73,
+          "comments": 16,
+          "rank": 13
         },
         {
           "id": "hn-50833907",
           "points": 71,
           "comments": 19,
-          "rank": 13
-        },
-        {
-          "id": "hn-50906026",
-          "points": 71,
-          "comments": 15,
           "rank": 14
         },
         {
@@ -12344,8 +12344,8 @@
         },
         {
           "id": "hn-50905062",
-          "points": 20,
-          "comments": 3,
+          "points": 21,
+          "comments": 4,
           "rank": 38
         },
         {
@@ -12725,7 +12725,7 @@
     {
       "day": "2026-12-16",
       "source": "ph",
-      "observedAt": "2026-12-16T00:21:33.782Z",
+      "observedAt": "2026-12-16T00:30:13.422Z",
       "items": [
         {
           "id": "ph-1362597",
