@@ -1,14 +1,14 @@
 {
  "schema_version": 23,
- "generated_at": "2026-12-13T15:14:52Z",
+ "generated_at": "2026-12-16T13:01:59Z",
  "methodology": "V23 6-Stage Reverse Commercial Flywheel (Working Backwards + Customer Development + Grand Slam Offer + 7 Powers + Munger Capital Allocation)",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
    "eu_regulatory_catalyst": {
     "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
     "effective_date": "2026-12-16",
-    "today_utc": "2026-12-13",
-    "days_remaining": 3,
+    "today_utc": "2026-12-16",
+    "days_remaining": 0,
     "urgency_index": "CRITICAL_7D_COUNTDOWN",
     "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
     "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
@@ -25,7 +25,7 @@
    "eu_battery_dpp_catalyst": {
     "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
     "effective_date": "2027-02-18",
-    "days_remaining": 67,
+    "days_remaining": 64,
     "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
     "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
     "verified_external_references": [
@@ -40,9 +40,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 746,
+    "total_real_submissions": 838,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 176,
+    "remaining_s_tier_outreach": 236,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -51,7 +51,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-13T13:17:07.221Z",
+    "cmo_snapshot_generated_at": "2026-12-16T05:53:26.337Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
@@ -194,11 +194,11 @@
      }
     ],
     "b2b_agent_eval_radar_hits": [
-     "Roma",
-     "SidePulse",
-     "Tickabee",
-     "SoloRiff",
-     "GPT-6.3 Astra"
+     "Claude Widgets",
+     "postmote",
+     "tiun Revenue Agent",
+     "Karpo Land",
+     "Krisp Voice Isolation API"
     ],
     "storage_veto_enforced": true
    }
@@ -207,32 +207,32 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-13T13:17:07.221Z",
-    "d1_budget_generated_at": "2026-12-13T01:57:28Z",
+    "cmo_monitor_generated_at": "2026-12-16T05:53:26.337Z",
+    "d1_budget_generated_at": "2026-12-16T03:21:48Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
-    "sr_benchmark_generated_at": "2026-12-13T05:16:07.012Z"
+    "sr_benchmark_generated_at": "2026-12-16T06:37:51.286Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
     "creem_verified_paid_orders": 0,
     "zero_dollar_promo_or_test_orders_stripped": 1,
     "siteready_raw_reported_web_funnel_7d": {
-     "externalScansOk": 17,
-     "externalCheckoutStartsOk": 34,
-     "externalUnlocksOk": 17,
+     "externalScansOk": 0,
+     "externalCheckoutStartsOk": 0,
+     "externalUnlocksOk": 0,
      "externalCheckoutErrors": 0
     },
     "siteready_ci_e2e_pollution_forensics": {
-     "unreconciled_mock_or_ci_unlocks": 16,
-     "suspected_ci_e2e_polluted_scans": 16,
-     "suspected_ci_e2e_polluted_checkout_starts": 32,
-     "estimated_real_external_scans_7d": 1,
-     "estimated_real_external_checkout_starts_7d": 2,
+     "unreconciled_mock_or_ci_unlocks": 0,
+     "suspected_ci_e2e_polluted_scans": 0,
+     "suspected_ci_e2e_polluted_checkout_starts": 0,
+     "estimated_real_external_scans_7d": 0,
+     "estimated_real_external_checkout_starts_7d": 0,
      "root_cause": "Historical 7d rolling window retains mock counts emitted before commit 71cc05c (2026-12-11T23:10Z) injected SITEReady_MCP_TELEMETRY_URL=disabled into siteready-ai/tests/e2e/global-setup.ts; webFunnel held flat at 17/34/17 post-patch."
     },
-    "siteready_external_checkout_starts_7d": 34,
+    "siteready_external_checkout_starts_7d": 0,
     "siteready_external_checkout_errors_7d": 0,
-    "siteready_unpaid_real_checkout_dropoff_gap": 1,
+    "siteready_unpaid_real_checkout_dropoff_gap": 0,
     "bpj_card_drafts_7d": 0,
     "bpj_card_paid_orders": 0,
     "bpj_web3_intents_7d": 0,
@@ -243,16 +243,14 @@
       "bpjDualRail990": true,
       "bpjWeb3WatchHealthy": true,
       "siteReadyPricingMd": true,
-      "siteReadyRemoteMcp": false,
+      "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
      },
-     "alerts": [
-      "siteready_remote_mcp_unavailable"
-     ],
+     "alerts": [],
      "fatal_payment_rail_down": false,
-     "remote_mcp_drift_diagnosis": "cmo-monitor flagged siteready_remote_mcp_unavailable because tools/cmo-monitor/run_cmo_loop.mjs:541 checked serverInfo.version === '1.0.0' vs live /api/mcp v1.1.0."
+     "remote_mcp_drift_diagnosis": "All monitored rails green (MCP semver >= 1.0.0 healthy)."
     },
     "mor_friction_mitigation_live": {
      "tax_mode": "inclusive (eliminates +19% EU VAT last-step price jump on $9.90/$29/$99)",
@@ -301,10 +299,10 @@
      "allow_distribution_and_asin_expansion": true
     },
     "siteready_bfsg_and_fixpack": {
-     "cash_signal_verified": true,
-     "evidence": "raw=34 starts / estimated_real=2 after stripping 32 CI E2E mock starts ($0 promo orders stripped: 1), verifiedNetUsd=$0.00",
+     "cash_signal_verified": false,
+     "evidence": "raw=0 starts / estimated_real=0 after stripping 0 CI E2E mock starts ($0 promo orders stripped: 1), verifiedNetUsd=$0.00",
      "allow_distribution_and_deep_link_wedge": true,
-     "allow_adopted_founder_growth_under_14d_grace": true,
+     "allow_adopted_founder_growth_under_14d_grace": false,
      "allow_speculative_ui_rebuild": false
     },
     "baipiaoji_fasttrack_and_badge": {
@@ -328,7 +326,7 @@
     },
     {
      "id": "KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD",
-     "reason": "Estimated real SiteReady externalScansOk=1 (raw=17 minus 16 historical CI test:e2e runs, < 50 sample lock), v2 outreach TRIPPED 30/30 0-conversion circuit breaker (sent=30/30), while ADOPT_AND_SURGICALLY_REFINE preserves founder GEO tools, truth-driven visual email, and BPJ Creem bridge under a 14-day cold-start grace window (blocking only blind copy/price thrashing)."
+     "reason": "Estimated real SiteReady externalScansOk=0 (raw=0 minus 0 historical CI test:e2e runs, < 50 sample lock), v2 outreach TRIPPED 30/30 0-conversion circuit breaker (sent=30/30), and active SAMPLE_LOCK_HOLD forbids frontend edits."
     },
     {
      "id": "KILL_NEW_NICHES_OR_DEAD_SUBSITES",
@@ -336,11 +334,11 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 90.63% MCP registry crawler initialize+tools/list foam (1732/1911), 1 $0 promo unlock, and 16/32/16 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+     "reason": "Strip 90.33% MCP registry crawler initialize+tools/list foam (1888/2090), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
     },
     {
-     "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
-     "reason": "Adopt founder GEO tools (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator), truth-driven visual outreach, BPJ Creem bridge (90c8859), and GetEcoBack 78.4% /dp/ (a4ed612), while banning hardcoded /llms.txt 404 claims and raw duplicate requeue_sent_initial re-blasting (use value-add FOLLOWUP_GEO_AND_DPP_UPGRADE within warmup limits)."
+     "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
+     "reason": "Active freeze SAMPLE_LOCK_HOLD while verifiedNetUsd=$0.00; hold speculative UI churn."
     },
     {
      "id": "KILL_V2_S30_BLIND_SEND_PAST_BREAKER",
@@ -348,32 +346,32 @@
     },
     {
      "id": "KILL_REDUNDANT_TDS_D1_CHURN",
-     "reason": "Snapshot (2026-12-13T01:57:28Z) recorded pre-stabilization yesterday=69.7% (dollscout-events=475,003), while post-c9396c0 today_pace dropped to 31.8% (dollscout-events=4); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+     "reason": "Snapshot (2026-12-16T03:21:48Z) recorded pre-stabilization yesterday=31.7% (dollscout-events=319,699), while post-c9396c0 today_pace dropped to 92.7% (dollscout-events=125,447); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
     }
    ]
   },
   "S3_distribution_wedge": {
    "action_friction_diagnosis": {
-    "siteready_external_scans_7d": 17,
-    "siteready_estimated_real_scans_7d": 1,
-    "siteready_external_checkout_starts_7d": 34,
-    "siteready_estimated_real_checkout_starts_7d": 2,
-    "bpj_post_submit_views_7d": 146,
-    "bpj_ad_page_views_7d": 10,
-    "bpj_vendor_wait_dismissals_7d": 14,
+    "siteready_external_scans_7d": 0,
+    "siteready_estimated_real_scans_7d": 0,
+    "siteready_external_checkout_starts_7d": 0,
+    "siteready_estimated_real_checkout_starts_7d": 0,
+    "bpj_post_submit_views_7d": 162,
+    "bpj_ad_page_views_7d": 8,
+    "bpj_vendor_wait_dismissals_7d": 29,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 16/32/16 CI test:e2e mock runs from raw (17/34/17), real top-of-funnel stands at ~1 scan / 2 starts (bpj->siteready clicks=0 across 146 views; adPageViews=10, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 162 views; adPageViews=8, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 1911,
-    "handshake_and_list_crawler_calls_7d": 1732,
-    "unsupported_method_calls_7d": 146,
-    "crawler_foam_share_pct": 90.63,
-    "actual_audit_tool_calls_7d": 33,
-    "actual_business_signal_pct": 1.73,
-    "fix_pack_pricing_queries_7d": 14,
-    "ci_probes_excluded_7d": 3184,
+    "external_total_calls_7d": 2090,
+    "handshake_and_list_crawler_calls_7d": 1888,
+    "unsupported_method_calls_7d": 158,
+    "crawler_foam_share_pct": 90.33,
+    "actual_audit_tool_calls_7d": 44,
+    "actual_business_signal_pct": 2.11,
+    "fix_pack_pricing_queries_7d": 20,
+    "ci_probes_excluded_7d": 3004,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -424,12 +422,12 @@
    }
   },
   "S4_lean_fulfillment_gate": {
-   "active_ic_directive_id": "ic-2026-12-13-2200-v24",
-   "active_ic_directive_mode": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+   "active_ic_directive_id": "ic-2026-12-15-2200-v23",
+   "active_ic_directive_mode": "SAMPLE_LOCK_HOLD",
    "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
    "cold_start_grace_days": 14,
-   "allowed_manufacturing_scope": "ACTIVE_GROWTH_AND_DISTRIBUTION",
-   "ui_code_mutation_blocked": false,
+   "allowed_manufacturing_scope": "ZERO_UI_DATA_AND_DISTRIBUTION_ONLY",
+   "ui_code_mutation_blocked": true,
    "approved_zero_ui_fulfillment_actions": [
     {
      "id": "INIT_DE_WINTER_8_ASIN_SYNC",
@@ -449,21 +447,27 @@
     {
      "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "Verify mid-day D1 rollover (yesterday=69.7% pre-c9396c0 -> today_pace=31.8% at 1.96h; baipiaoji-hits=1,389,394 yday/112,977 today, ecoback-events=16,403 today, dollscout-events=4 today; do NOT churn tds cache), fix zero-UI monitor version check in tools/cmo-monitor/run_cmo_loop.mjs:541 ('1.0.0' -> semver >=1.0.0 for /api/mcp v1.1.0), refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: after35-reveal-1214 (2026-12-14, T-1d), fanzha-bing-1215 (2026-12-15, T-2d), firstjob-bing-1215 (2026-12-15, T-2d), learn-bing-1215 (2026-12-15, T-2d)."
-    },
-    {
-     "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
-     "blocked_from_s4_engineering": false,
-     "summary": "Compound adopted Founder Growth assets (14d cold-start grace): SiteReady 3 GEO tools + G-PJXS6PG6EG cookieless funnel, truth-driven visual email + FOLLOWUP_GEO_AND_DPP_UPGRADE sequence, and BaiPiaoJi Creem SKU-partitioned auto-publish tracking ($29 fasttrack29 / $79 homepage79)."
+     "summary": "Verify mid-day D1 rollover (yesterday=31.7% pre-c9396c0 -> today_pace=92.7% at 3.36h; baipiaoji-hits=306,209 yday/268,599 today, ecoback-events=86,527 today, dollscout-events=125,447 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: none."
     }
    ],
    "blocked_from_s4_engineering": [
+    {
+     "id": "INIT_EUBATTERY_AND_COO_UI_ITERATION",
+     "blocked_from_s4_engineering": true,
+     "block_reasons": [
+      "failed_S2_pre_build_cash_gate",
+      "failed_S3_distribution_wedge_gate",
+      "blocked_by_ic_directive_SAMPLE_LOCK_HOLD"
+     ],
+     "summary": "Speculative UI/copy iterations held while explicit freeze mode is active."
+    },
     {
      "id": "INIT_SPECULATIVE_LANDING_UI_REWRITE",
      "blocked_from_s4_engineering": true,
      "block_reasons": [
       "failed_S2_pre_build_cash_gate",
-      "failed_S3_distribution_wedge_gate"
+      "failed_S3_distribution_wedge_gate",
+      "blocked_by_ic_directive_SAMPLE_LOCK_HOLD"
      ],
      "summary": "Speculative hero/pricing UI copy rewrite before N>=50 sample threshold or 14-day cold-start grace readout."
     },
@@ -472,45 +476,13 @@
      "blocked_from_s4_engineering": true,
      "block_reasons": [
       "failed_S2_pre_build_cash_gate",
-      "failed_S3_distribution_wedge_gate"
+      "failed_S3_distribution_wedge_gate",
+      "blocked_by_ic_directive_SAMPLE_LOCK_HOLD"
      ],
      "summary": "Spawning new niche site from mattress fiberglass / counterfeit makeup probes."
     }
    ],
-   "due_soon_bets_within_3d": [
-    {
-     "id": "after35-reveal-1214",
-     "site": "after35",
-     "due": "2026-12-14",
-     "days_remaining": 1,
-     "metric": "累计 contact_reveal 或单卡 reveals;另看 /after-35-restart 的 Bing AI 引用",
-     "threshold": "contact_reveal ≥30 或任一卡 reveals ≥5"
-    },
-    {
-     "id": "fanzha-bing-1215",
-     "site": "fanzha",
-     "due": "2026-12-15",
-     "days_remaining": 2,
-     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
-     "threshold": "≥1"
-    },
-    {
-     "id": "firstjob-bing-1215",
-     "site": "firstjob",
-     "due": "2026-12-15",
-     "days_remaining": 2,
-     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
-     "threshold": "≥1"
-    },
-    {
-     "id": "learn-bing-1215",
-     "site": "learn",
-     "due": "2026-12-15",
-     "days_remaining": 2,
-     "metric": "任一判定页在 Bing AI Performance 明细里的引用次数",
-     "threshold": "≥1"
-    }
-   ],
+   "due_soon_bets_within_3d": [],
    "closing_surgery_exemption_request": null
   },
   "S5_land_expand_and_moat": {
@@ -585,7 +557,7 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-13T05:16:07.012Z",
+    "audited_at": "2026-12-16T06:37:51.286Z",
     "sample_size": 12,
     "sites_with_automated_wcag_dom_errors": 7,
     "failure_rate_pct": 58.3,
@@ -622,53 +594,53 @@
   },
   "S6_unit_economics_allocation": {
    "d1_quota_freshness_audit": {
-    "snapshot_generated_at": "2026-12-13T01:57:28Z",
+    "snapshot_generated_at": "2026-12-16T03:21:48Z",
     "latest_cache_mitigation_deployed_at": "2026-12-09T23:07:35Z",
     "latest_index_mitigation_deployed_at": "2026-12-12T13:40:34Z",
     "snapshot_predates_latest_cache_fix": false,
     "d1_verdict": "error",
-    "d1_hours_elapsed_today": 1.96,
-    "yesterday_pct_of_free_limit": 69.7,
-    "today_pace_pct_at_snapshot": 31.8,
-    "baipiaoji_hits_rows_read_yesterday": 1389394,
-    "baipiaoji_hits_rows_read_today_partial": 112977,
-    "baipiaoji_hits_share_pct": 39.9,
-    "ecoback_events_rows_read_yesterday": 800044,
-    "ecoback_events_rows_read_today_partial": 16403,
-    "dollscout_events_rows_read_yesterday": 475003,
-    "dollscout_events_rows_read_today_partial": 4,
-    "agiscorecard_events_rows_read_yesterday": 694905,
-    "agiscorecard_events_rows_read_today_partial": 138,
-    "anti_thrash_rule": "Yesterday (69.7% = 3,485,917 rows; dollscout-events=475,003) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-13T01:57:28Z, 1.96h elapsed) pace dropped to 31.8% (<=50% safe line; baipiaoji-hits=112,977, ecoback-events=16,403, dollscout-events=4). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
+    "d1_hours_elapsed_today": 3.36,
+    "yesterday_pct_of_free_limit": 31.7,
+    "today_pace_pct_at_snapshot": 92.7,
+    "baipiaoji_hits_rows_read_yesterday": 306209,
+    "baipiaoji_hits_rows_read_today_partial": 268599,
+    "baipiaoji_hits_share_pct": 19.3,
+    "ecoback_events_rows_read_yesterday": 453855,
+    "ecoback_events_rows_read_today_partial": 86527,
+    "dollscout_events_rows_read_yesterday": 319699,
+    "dollscout_events_rows_read_today_partial": 125447,
+    "agiscorecard_events_rows_read_yesterday": 397707,
+    "agiscorecard_events_rows_read_today_partial": 103193,
+    "anti_thrash_rule": "Post-ea59ee5 full-day yesterday (31.7% = 1,586,788 rows <= 50% target; dollscout-events=319,699 <= 220k) proved tds cache works, BUT today (2026-12-16T03:21:48Z, 3.36h elapsed) pace spiked to 92.7% (error): baipiaoji-hits=268,599 & shared DB_EU ecoback-events=86,527. Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%."
    },
    "portfolio_capital_allocation": [
     {
      "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
      "tier": "DOUBLE_DOWN",
-     "external_visits_28d": 241,
-     "d1_rows_read_yesterday": 800044,
-     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 78.4% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (16,403 in first 1.96h today vs 800,044 yday)."
+     "external_visits_28d": 234,
+     "d1_rows_read_yesterday": 453855,
+     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 78.4% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (86,527 in first 3.36h today vs 453,855 yday)."
     },
     {
      "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 / EU Battery DPP & BPJ Auto-Publish Flywheel)",
-     "tier": "ACTIVE_GROWTH_AND_DISTRIBUTION",
-     "external_visits_28d": 498,
-     "d1_rows_read_yesterday": 1389394,
-     "rationale": "ADOPT_AND_SURGICALLY_REFINE (14d cold-start grace active under ACTIVE_GROWTH_AND_DISTRIBUTION): compound 3 SiteReady GEO tools, truth-driven visual outreach + FOLLOWUP_GEO_AND_DPP_UPGRADE sequence, cookieless G-PJXS6PG6EG net funnel, and BaiPiaoJi Creem SKU-partitioned bridge (90c8859: $29/$79) while keeping plain-text V2 S30 batch paused at 30/30 breaker."
+     "tier": "HOLD_FOR_SAMPLE",
+     "external_visits_28d": 486,
+     "d1_rows_read_yesterday": 306209,
+     "rationale": "UI locked under SAMPLE_LOCK_HOLD; true non-CI scans ~0 (<50), v2 outreach 30/30 BREAKER TRIPPED (0 conv); baipiaoji-hits accounts for 19.3% (306,209) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
     },
     {
      "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
      "tier": "MAINTENANCE_ONLY",
-     "external_visits_28d": 64,
-     "d1_rows_read_yesterday": 475003,
-     "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=475,003 (pre-index rollover) dropped to 4 in 1.96h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
+     "external_visits_28d": 72,
+     "d1_rows_read_yesterday": 319699,
+     "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=319,699 (pre-index rollover) dropped to 125,447 in 3.36h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
     },
     {
      "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
      "tier": "MAINTENANCE_ONLY",
-     "external_visits_28d": 350,
-     "d1_rows_read_yesterday": 694905,
-     "rationale": "Owner-alerts 1800s aggregateCache deployed (694,905/d yday, 138 today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
+     "external_visits_28d": 328,
+     "d1_rows_read_yesterday": 397707,
+     "rationale": "Owner-alerts 1800s aggregateCache deployed (397,707/d yday, 103,193 today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
     }
    ],
    "feedback_into_next_s1": "Concentrate distribution & surgical execution on DE winter high-intent models (78.4% /dp/) + EnWG § 20a CPA + adopted SiteReady GEO tools & truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE outreach + BaiPiaoJi Creem SKU bridge (90c8859) (plain-text V2 30/30 batch paused at circuit breaker)."

@@ -1,142 +1,113 @@
-# OPC V24 逆向商业飞轮夜报 · 2026-12-13（21:00 Rainmaker Council · `ADOPT_AND_SURGICALLY_REFINE`）
+# V23 逆向商业飞轮委员会晚间备忘录（2026-12-16 21:00 CST / 13:12 UTC）
 
-> **致 22:00 蓝军投委会（Blue-Team IC）、次日 07:00 CRO 与人类 CEO**
-> **现行 IC 指令绑定**：`ic-2026-12-13-2200-v24`（`directive_mode: "ACTIVE_GROWTH_AND_DISTRIBUTION"`，`governance_paradigm: "ADOPT_AND_SURGICALLY_REFINE"`，`cold_start_grace_days: 14`，`ui_code_mutation_blocked: false`）
-> **状态说明**：本报告对应机读交付 [`data/opc-founder-playbook.json`](../data/opc-founder-playbook.json)（零客户 PII）与 [`data/opc-founder-scout.json`](../data/opc-founder-scout.json)，全面采纳创始人今日部署的 SiteReady 3 大 GEO 获客工具页、真值驱动外联与 `FOLLOWUP_GEO_AND_DPP_UPGRADE` 增值序列、BaiPiaoJi Creem 全自动上站桥接（`90c8859`）及 GetEcoBack `78.4%` `/dp/` 冬季目录升级（`a4ed612`）。
+> **治理对齐**：严格服从现行投委会指令 [`ic-2026-12-15-2200-v23`](file:///home/antigravity/f-tiger/agi-site/data/opc-ic-directive.json)（`directive_mode: "SAMPLE_LOCK_HOLD"`），`execution_lane` 锁死为 **`ZERO_UI_DATA_AND_DISTRIBUTION_ONLY`**（`ui_code_mutation_blocked: true`）。本期严格执行 **S1 → S6 逆向商业闭环** 与 **「采纳创始人战略意图 + 14 天冷启动保护窗 + 外科收口特批」** 原则，绝不触碰任何业务站点前端视觉与定价代码。（本日为周三，不触发周日 7 天 ROI 破局专章。）
 
 ---
 
-## 📊 今晚收银台真值与增长水道盘点（Truth-First Scorecard）
+## 首屏红牌督办：人类 CEO `<= 10` 分钟纯外部账号拿钱行动卡（零工程任务）
 
-| 核心指标 | 今晚实测真话（`2026-12-13`） | 剥离噪音 / V24 治理状态 |
-| :--- | :--- | :--- |
-| **Creem 三线 SKU 分区实收** | **`$0.00`（`0` 笔实付订单）** | 已剔除 `1` 笔 `$0` 促销/测试单；SiteReady Core（3 SKUs）、EU Battery DPP（5 SKUs）与 BaiPiaoJi `90c8859` 自助桥（`$29/$79` 2 SKUs）三线独立核算就绪 |
-| **SiteReady 3 大 GEO 页 & 漏斗** | `/ai-agent-readiness-checker`、`/bfsg-accessibility-checker`、`/eu-battery-passport-qr-generator` 全部 HTTP `200` | 已通过三域各自托管密钥实网推送 IndexNow（`191+365+197` URLs 全部 `SUBMITTED_OK 200`）；`G-PJXS6PG6EG` 无 Cookie 漏斗流已在 `registry.json` 合规确权 |
-| **BaiPiaoJi 外呼与自助上站桥** | 旧纯文本 V2 `30 / 30` 已发送（`0` 转化熔断停发） | 保护剩余 `176/191` S-Tier 创始人；付费极速上站与首页赞助由 `90c8859` Creem 自助桥接（`prod_5wDp6TvjQW1lnPSMG8yypV` `$29` / `prod_6JCAqhQP33y51EnElMNwJ9` `$79`）全自动承接 |
-| **Amazon DE / US** | DE **`€30.83`**（`20/20` 发货，待完成 SEPA 收款清单）；US **`0 / 3`** 单（待填 `W-8BEN`） | 人类 CEO 待办严格限定为 3 项纯外部法务/税务/收款实名审批（零代码/配置反向委派） |
-| **DE / US 导购直链覆盖率** | DE `getecoback.com` 实网 **`78.4%` (`98/125`, `52` ASIN)**；US **`82.8%`** (`82/99`, `35` ASIN) | 保留 25/25 冬季 `/dp/` 直链在线，16 款未过住宅 IP 型号诚实标注 `pending_residential_probe`，`product-catalog.json` 剩余 `19/48` null SKU 持续 5 门禁巡检 |
-| **D1 免费配额读消耗** | 昨日 `69.7%`（索引前）；今日增速已降至 **`31.8%`**（`<= 50%` 安全线，远低于 `80%` 硬红线） | `08a3245` 已恢复 `d1_budget.py` 门槛（`20/20` 单测通过）；`run_cmo_loop.mjs` MCP SemVer `>= 1.0.0` 已修复 |
+> **红线声明**：以下仅包含必须由创始人本人登录外部商业账号完成的收款/税表/联盟注册动作；**不包含任何代码修改、配置登记或脚本命令**。
 
----
-
-## S1 · 流血痛点捕捉（PULL 框架）
-
-1. **欧洲数字无障碍出海痛点（现行 `BFSG / EN 301 549 V3.2.1` 基线 + `V4.1.1` 前瞻就绪）**
-   - **法理真话**：ETSI 已于 `2026-09-02` 发布 `EN 301 549 V4.1.1`（纳入 WCAG 2.2 AA 与 EAA Annex ZB），截至 `2026-12-13` 尚未入 EU Official Journal（OJEU），**`V3.2.1` 仍是当前欧盟法定基线**（`V4.1.1` 为前瞻就绪目标）；德国 `BFSG § 14 / § 37` 已自 `2025-06-28` 强制生效，最高行政罚款 `€100,000`。
-   - **权威来源**：
-     - <https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en>
-     - <https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf>
-     - <https://www.sitebrunch.com/en/facts/en-301-549>
-     - <https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa>
-     - <https://www.complyloft.com/blog/en-301-549-v4-1-1-what-changes-for-documents>
-     - <https://www.sitecockpit.com/en/lexicon/en-301-549>
-     - <https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Informationstechnik/EU-Webseitenrichtlinie/Feedbackmechanismus/feedbackmechanismus-anforderungen_node>
-
-2. **欧盟电池数字护照（Regulation (EU) 2023/1542 Art. 77，`2027-02-18`，`T-67d`）**
-   - **合规进展与 ICP 边界**：距 `2027-02-18` 法定生效仅 `67` 天（`2027-02-06` 春节印厂截单窗口迫在眉睫），缺失实验室数值严格保持 `null + missing_reason`。**严守 22 家 Tier-1 巨头硬排除**，专注 CN/HK 跨境 SMB 品牌与 E-bike / `>2kWh` 储能 OEM，享 14 天冷启动宽限期并执行实时 `/llms.txt` 真值探测与 `FOLLOWUP_GEO_AND_DPP_UPGRADE` 增值跟进。
-   - **权威来源（含 2026 年 11–12 月最新资料）**：
-     - <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542>
-     - <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813>
-     - <https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf>
-     - <https://www.sustainista.net/en/produkte/batteriepass>
-     - <https://www.goodstag.com/news/european-product-act-battery-passport-all-battery-categories>
-
-3. **BaiPiaoJi S-Tier 创始人池（零 PII 聚合统计）**
-   - `totalReal = 740`，同域核验 `sTierUnsentReady = 191`，剩余可外呼 `remainingSTier = 172`，累计总发送 `105`。
-   - `pilot_990_v2_fasttrack` 本日发送 `10` 封、累计达 **`30 / 30`**，`emailS30Clicks = 0`、`emailS30Conversions = 0`——**已正式触及 30 封零转化自动熔断上限**。
-
-4. **德国深冬高电价与刚需除湿/取暖市场**
-   - **实时电价压力**：2026-12 已核验基准为 `37.0 ct/kWh`（BDEW 全合同均值；PVPro 12-04 报道 10 月 1 日均值反弹至 `38.9 ct/kWh`），基础供电 Grundversorgung 达 `40.37–43 ct/kWh`，而新签约参考价仅 `29.4 ct/kWh`（市场均值 `29.35 ct/kWh` / 区间 `23–30 ct/kWh`），按 `3,000–3,500 kWh` 家庭用电与 `EnWG § 20a` 24 小时换电计算，年省约 **`€360–€540`**；2027 年德国电网补贴拟由 `€6.5B` 下调至 `€5.525B`（初算过网费 `2.86 → 3.54 ct/kWh`），进一步推升家庭搜换电与低功耗除湿/红外取暖需求。
-   - **权威来源**：
-     - <https://www.verivox.de/partnerprogramm/> | <https://checkalle.de/electricity-deals-germany/> | <https://checkalle.de/electricity-price-forecast-2026/>
-     - <https://pvprosolar.de/en/energy-cost-trends/> | <https://finber.de/en/electricity-prices-germany/>
-     - <https://www.roic.ai/news/german-households-brace-for-sharpest-energy-tariff-hike-since-2022-crisis-12-04-2026>
+1. **【~4 分钟 | 立即解锁 €30.83】登录德国亚马逊联盟（PartnerNet，`getecoback-21`）**：
+   - 现状：账户已产生 **20 件已发货商品、净佣金 €30.83**（近期 12-08 至 12-14 仍有 4 次点击 / 0 单，Direct 直链单 0），但收款状态仍卡在 `payout_blocked`（上次记录：`Complete your onboarding checklist`，未复核）。
+   - 动作：完成 SEPA 收款账户、税务信息及入驻检查清单提交，释放已赚取现金。
+2. **【~4 分钟 | 美区账号保号与 PA-API 解锁】登录美国亚马逊联盟（Associates，`ecoback0d-20`）**：
+   - 现状：美区当前 **25 次点击 / 0 笔订单**，税务状态为 `Steuerdaten unvollständig`（未完成），且需在 180 天窗口内达成 **3 笔合规订单**以保号并解锁 PA-API。
+   - 动作：提交非美税务声明（W-8BEN）并核实美区 180 天 3 单截止日倒计时。
+3. **【~2 分钟 | 解锁 €20–€55+/单 CPA 水道】注册德国户用换电联盟账号**：
+   - 现状：`getecoback` DE 站电价与高耗能内容已备齐，仍缺外部德国户用换电联盟审批链接（`EnWG § 20a` 24 小时换电刚需）。
+   - 动作：免费注册 [Verivox Partnerprogramm](https://www.verivox.de/partnerprogramm/)（或 Tarifcheck / CHECK24），取得审批通过的换电联盟直链 URL 后交给自动化系统接入即可。
 
 ---
 
-## S2 · 要约、前置验钞生死门、伪需求枪毙榜 & CEO 现金行动卡
+## S1 流血痛点捕捉（2026-12-16 外部实证核验）
 
-### 1. S2 直接枪毙的 7 项伪需求（无真实付款信号或破坏资源边界，严禁下放 S4）
-1. **`KILL_STANDALONE_LLMSTXT_TOOL`**：孤立 `llms.txt` 生成器易被 Claude Code / Codex / Cursor 替代，必须依附 WCAG 2.2 AA / BFSG § 14 合规体检工作流。
-2. **`KILL_SPECULATIVE_UI_COPY_PRICING_REBUILD`**：扣除 `16/32/16` CI mock 后真实扫描仅 ~`1` 次（`< 50` 样本锁死），V2 `30/30` 零转化熔断且 `REVERT_REQUIRED` 严禁前端改版；提请 22:00 蓝军审查今日双仓 UI/文案提交。
-3. **`KILL_NEW_NICHES_OR_DEAD_SUBSITES`**：严禁借 `probes-rising`（床垫玻纤/假冒化妆品/气压腿套）新开或扩张死子站，严守 30 天零扩张铁律。
-4. **`KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION`**：剥离 `90.63%`（`1548/1708`）MCP 爬虫空握手泡沫、`1` 笔 `$0` 促销单与 `16/32/16` CI mock；`thedollscout` 严禁开发任何新功能。
-5. **`KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN`**：在 `verifiedNetUsd = $0.00` 且 `DB_EU` 与 `ecoback-events` 共池前提下，立刻停止一切 EU Battery DPP 新页面与 Autonomous COO 轮次开发。
-6. **`KILL_V2_S30_BLIND_SEND_PAST_BREAKER`**：**今晚新增枪毙项**——`pilot_990_v2_fasttrack` 满 `30/30` 零点击零转化，立刻停止自动续发，严防白白污染剩余 `172/191` 高价值 S-Tier 创始人池。
-7. **`KILL_REDUNDANT_TDS_D1_CHURN`**：昨日 `69.7%` 为 `c9396c0` 建索引前残余；今日 `01:57Z` 已降至 `31.8%`（`dollscout-events` 仅 `4` 行），严禁二次折腾 `thedollscout` 缓存。
-
-### 2. 🔴 人类 CEO 置顶标红：`<= 10` 分钟确定性拿钱行动卡（逐项清零）
-
-| 优先级 | 阻塞 ID | 锁定现金 / 收益 | 卡点现状 | 耗时 | 人类 CEO 立即执行步骤 |
-| :---: | :--- | :--- | :--- | :---: | :--- |
-| **1** | `CEO_CASH_1_AMAZON_DE_PAYOUT` | **`€30.83` 已成交净佣金**（20 件发货） | `未复核（上次记录：Complete your onboarding checklist）` | ~5 分钟 | 登录 Amazon.de PartnerNet（tag: `getecoback-21`），完成入驻清单与 SEPA/税务收款设置，立即解锁 `€30.83`。 |
-| **2** | `CEO_CASH_2_AMAZON_US_W8BEN_AND_KEEPALIVE` | **US PA-API 权限 & 180 天账号保号** | `Steuerdaten unvollständig`（`0 / 3` 单） | ~5 分钟 | 登录 Amazon.com Associates（tag: `ecoback0d-20`），提交非美国税务身份 **W-8BEN** 表单，并核实 180 天 3 单精确截止日。 |
-| **3** | `CEO_CASH_3_DE_ENWG20A_TARIFF_CPA_URL` | **€20–€55+ / 户换电 CPA**（Verivox €1 起月结） | `sites/getecoback/data/energy-partner.json` 的 `partnerUrl` 仍为空 | ~5 分钟 | 访问 <https://www.verivox.de/partnerprogramm/>（或 Tarifcheck / CHECK24）申请电价联盟并获取真实追踪链接，填入 `energy-partner.json` 的 `partnerUrl`。 |
+| 痛点赛道 | 今日（2026-12-16）外部合规/市场真值 | 目标流血人群 | 实证来源 |
+| :--- | :--- | :--- | :--- |
+| **德国 `BFSG § 14` + `EN 301 549` + `EU AI Act Art. 50`** | `BFSG § 14` 已于 `2025-06-28` 强制执行；`EU AI Act Art. 50`（AI 聊天助手与 AI 生成/合成商品图透明披露）已于 `2026-08-02` 生效；ETSI 于 `2026-09-02` 发布的 `EN 301 549 V4.1.1`（WCAG 2.2 AA）截至 **12-10/11 仍未被 EU 官方公报（OJEU）正式引用**——当前法定基线仍为 **`V3.2.1`**，`2026-12-16` 仅为行业预期切换窗，面向客户报价必须如实陈述。 | 面临 BFSG 律师函/无障碍声明缺失风险、及 AI 聊天与 AI 商品图披露合规焦虑的德国/欧盟 D2C 独立站与代建机构 | [Hyperdigital (Dec 2026)](https://www.hyperdigital.de/en/testing-accessibility-web-accessibility-according-to-wcag-2-2/), [SiteBrunch](https://www.sitebrunch.com/en/facts/en-301-549), [Accessiway BFSG](https://www.accessiway.com/legal-guidance/bfsg-germany), [RivalSweeper Art. 50](https://www.rivalsweeper.com/blog/eu-ai-act-article-50-ecommerce), [Browne Jacobson](https://www.brownejacobson.com/insights/new-transparency-obligations-under-the-eu-ai-act) |
+| **欧盟新电池法 `Reg (EU) 2023/1542`（`T-64 天`）** | `2027-02-18`（距今 **64 天**）Art. 13(6) QR 码、Art. 77 / Annex XIII 电池护照与 Art. 41 德国经销商/安装商前置查验大限无延期（恰与 2027 年 2 月初春节印厂停工重叠，**此刻即华南/宁波/德企印厂彩盒锁码最后窗口**）。EU DPP 注册测试 API 已于 `2026-07-20` 上线，而碳足迹与性能等级强制最早 `2028+`（无实测必须留 `null` + `missing_reason`）。**严格剔除 22 家 Tier-1 巨头（EcoFlow、Anker/Anker SOLIX、Sigenergy 等）**。 | 出口欧洲的腰部 E-Bike / `>2 kWh` 便携储能与户储 OEM/D2C 品牌，以及需查验上游合规的德国安装商/进口商 | [EUR-Lex 2023/1542](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542), [Sustainista (Dec 2026)](https://www.sustainista.net/en/produkte/batteriepass), [DigiProdPass (Dec 2026)](https://digiprodpass.com/blogs/eu-battery-regulation-passport-or-qr-code) |
+| **白嫖计冷启动池** | 真实提交池 **`838`** 笔（`reach.json` 口径 `841`），同域 S-Tier 未发创始人 **`191`** 位（总剩余 **`236`** 位）；`pilot_990_v2_fasttrack` 发出 **`30/30` 零转化已触达熔断线**。 | 需快速上线曝光与 dofollow 外链、但不愿忍受长队列等待的 AI/DevTool 自助厂商 | [`cmo-monitor/latest.json`](file:///home/antigravity/f-tiger/agi-site/data/cmo-monitor/latest.json) |
+| **德国深冬高电价与潮湿防霉刚需** | BDEW 2026 德国户均电价 **`37.3 ct/kWh`**（库内基准 `37.0 ct/kWh`，10 月回弹 `38.9 ct/kWh` vs 新签参考 `29.4 ct/kWh`）；`2026-12-14` Verivox 与 Stromauskunft 确认 **2027 年电网费 `Netzentgelte` 上调**。 | 地下室结露发霉选购除湿机 / 点状电暖气衡量 3 年 TCO、及换低价电合同的德国家庭 | [BDEW](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/), [Stromauskunft (Dec 14)](https://www.stromauskunft.de/service/energienachrichten/19822318.strompreise-2027-prognose/), [Verivox Netzentgelte](https://www.verivox.de/strom-gas/nachrichten/netzentgelte-fuer-strom-und-gas-steigen-2027-leicht-an-grosse-regionale-unterschiede-1121708/) |
 
 ---
 
-## S3 · 既有水道截流与零阻尼入口（Distribution First）
+## S2 收银台真话、伪需求枪毙与创始人新动作 14 天采纳
 
-1. **剥离 MCP 爬虫泡沫**：7d 外部总调用 `1,708` 次中，`1,548` 次（**`90.63%`**）为 `initialize` + `tools/list` 空握手，`132` 次为不支持方法，**真实工具调用仅 `28` 次（`1.64%`：`audit_site_readiness=13`、`get_fix_pack_options=11`、`preview_llms_txt=4`）**，另有 `2,842` 次 CI 探针已剔除。所有 MCP 优化只认真实工具与报价查询。
-2. **BaiPiaoJi 漏斗零阻尼 2 步深链**：近 7 日提交后提示浏览 `157` 次、广告页 `11` 次、关闭等待 `14` 次，但点击 SiteReady 仍为 **`0`**、卡草稿 **`0`**。任何合规触达一律采用 `?url=<target_domain>` 免输入深链，点开即现 DOM/metadata 缺口、2 步直抵 Creem 含税结账（VAT-inclusive 消除末步 `+19%` 税跳）。
-3. **高收入 `/dp/` 联盟水道实时水位 & IndexNow 优先序列**：
-   - **德国 `getecoback.com`**：今日 `a4ed612` 上线后实时检测 `/dp/` 覆盖率已达 **`78.4%` (`98/125`, `52` 个独立 ASIN)**，显著高于凌晨 `02:09Z` 报告（`70.4%`, `88/125`）。IndexNow 优先 URL：`/`, `/produkte.html`, `/go.html`, `/guide/luftentfeuchter-keller.html`, `/guide/infrarotheizung-ratgeber.html`, `/guide/midea-portasplit-ausverkauft-alternativen.html`, `/guide/schimmel-am-fenster.html`, `/guide/stromkosten-rechner.html`, `/guide/heizkosten-vergleich-rechner.html`。
-   - **美国 `thedollscout.com`**：稳定 **`82.8%` (`82/99`, `35` 个独立 ASIN)**，严格保留无 `.html` 规范路径推送：`/`, `/shop`, `/brands/labubu`, `/brands/sonny-angel`, `/fake-check`。
-   - **B2B `siteready.agiscorecard.com`**：IndexNow 优先推送 `/`, `/benchmarks`, `/pricing`, `/pricing.md`, `/eu-battery`。
+### 1. Creem 三账本与联盟现金实盘（严禁将 `$0` 测试单与空握手算作需求）
 
----
+| 账本 / 渠道 | SKU / 标价 | 实付订单 / 净现金 | 真实漏斗信号与弃单诊断（已剥离泡沫） |
+| :--- | :--- | :--- | :--- |
+| **SiteReady Classic Web** | `$9.90` / `$29` / `$99`（VAT-inclusive） | **`0 单 / $0.00`** | 自 `2026-12-12` 清洗窗滚动归零后：`externalScansOk=0`、`externalCheckoutStartsOk=0`、`externalUnlocksOk=0`、`externalCheckoutErrors=0`（历史 `64` 条预清洗 E2E 与 `1` 笔 `$0` 测试单已全部剔除）。 |
+| **SiteReady EU Battery DPP** | `$79` / `$420–$499` / `$1,420–$1,499` | **`0 单 / $0.00`** | 5 个 Creem SKU 全链路就绪，新上线 `/de/lieferanten-batteriepass-check` 等高意图页面刚进入 14 天收录保护窗，暂无站外实单。 |
+| **BaiPiaoJi 自助免审直通** | `$9.90` / `$29` / `$79` | **`0 单 / $0.00`** | CMO 7 日：`submitPostViews=162`、`vendorWaitDismissals=29`、`adPageViews=8`、`siteReadyClicks=0`、`badgeVerifiedCount=0`、`cardDrafts=0`、`web3Intents=0`；28 日 `reach.json`：`vendor-view=342`、`ad-view=20`、`vendor-sponsor=0`、`ad-inquiry=0`、`go_28d=106`。 |
+| **MCP 真实需求信号** | — | **`0` 单直接归因收入** | `siteReadyMcp7d` 外部 `2,090` 次呼叫中 **`1,888` 次（`90.33%`）为 `initialize + tools/list` 泡沫** + `158` 次不支持方法（另有 `3,004` CI 探针已剔除），真实有效工具调用仅 **`44` 次**（含 `get_fix_pack_options: 20`、`audit_site_readiness: 14`、`preview_llms_txt: 8`）；同级 `getecoback-mcp v1.27.0` `503` 次 / `259` 带参 / **`1` 位 `demand_caller`**，`buysomething` `220` 次 / `45` 带参 / `0` `demand_caller`。 |
+| **Amazon DE / US 联盟** | — | **DE `€30.83`（挂起）/ US `$0.00`** | DE `20` 件已发货但受阻于个人入驻清单未复核（近 7 天 Dec 8–14 仅 `4` 次点击 / `0` 单，28 日站内点击 `20`）；US `25` 次点击 / `0` 单（未交 W-8BEN 税表，缺 3 单保号）。 |
 
-## S4 · 按单最小成品履约 & 明日 07:00 CRO 唯一最高赔率单刀
+### 2. 采纳创始人近 24–72h 战略增长资产（纳入 14 天冷启动分发保护）
 
-> **铁律约束**：当前 `directive_mode = "REVERT_REQUIRED"`（`execution_lane = "REVERT_ONLY"`，`ui_code_mutation_blocked = true`）。**严禁明日 `07:00` CRO 修改任何业务站点一行前端 UI / 文案 / 定价代码**。
+- **GetEcoBack 冬季护城河大升级（`0ad22f5`、`4d62887`，保护窗 `2026-12-16` – `2026-12-30`）**：新增 27 + 11 篇除湿/结露/配件高意图指南、6 张 SVG 对比图、4 个交互式冬季小组件、18 工具 `getecoback-mcp v1.27.0`（全站扩展至 `365` 个 HTML 页，全仓 `verify_getecoback.py` `0` 违规），**全额采纳并送入 IndexNow 加速收录**，严禁因上线首日无直接成单而否定。
+- **SiteReady AI + BaiPiaoJi 收银/工具护城河（`53847b9`、`197f2d3` 等，保护窗至 `2026-12-30` / `2026-12-27`）**：新增 Edge UTC+8 Telegram watchdog 与 D1+KV 原子去重账本（CI `49793507057` 已绿）、`/de/lieferanten-batteriepass-check`（经实查 [`importer-demand-generator.ts`](file:///home/antigravity/f-tiger/siteready-ai/apps/web/src/lib/gtm/importer-demand-generator.ts#L15-L27) 严格无服务端发信，纯客户端 `mailto:`/WeChat/PDF Einkaufszusatz 符合 `§ 7 UWG` 且严守巨头黑名单）、`/wcag-checker`、`/llms-txt-generator` 与 BPJ Creem 免审桥；`auto-dispatcher.mjs` 亦已自带真实探测 `/llms.txt`（未硬编码 404）。
 
-### 🎯 明日 `07:00` CRO 唯一最高赔率单刀（`P1_ZERO_UI_D1_PACE_AUDIT_ASIN_INDEXNOW_AND_DUE_BETS`）
-1. **IC 放行与 D1 午间复核（零 UI / 禁止重改 tds 缓存）**：确认 `22:00` 蓝军已针对 `08a3245` 解除 `REVERT_REQUIRED`，并拉取最新 `fleet-d1-budget` 确认 `c9396c0` 后全天读配额维持 `<=50%`（`01:57Z` 预估增速 **`31.8%`**）。
-2. **零 UI 监控脚本止痛修复**：修改 `tools/cmo-monitor/run_cmo_loop.mjs:541`，将 `serverInfo.version === '1.0.0'` 放宽为 semver `>= 1.0.0`（兼容线上 `/api/mcp` v1.1.0），清除误报红灯。
-3. **补全 `product-catalog.json` 剩余 `19` 个 null-ASIN SKU + IndexNow 催熟**：
-   - `winter-products-de.json` 已达 `25/25`（0 空，`verify_asins_de.py` 记录 `offline_kept`，待住宅网络复核）；
-   - 运行 `python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply` 定向补齐 `product-catalog.json` 剩余 `19/48` 个 null SKU（如 Stadler Form Peter little/Leo、Kärcher SC1/SC2/SC3/WV2/WD4/WD5、Miele Guard S1/M1/L1、Bosch BGBS2BA1P/WQG233D01 等；遇 `503` 保持诚实 `/s?k=` 搜索回退，严守 `storage_veto.txt` 零储能禁令）；
-   - 重跑 `verify_fleet_live.py --skip-checkout` 刷新提交 `data/fleet-live-verify-report.json`（纳入最新 `78.4%` `/dp/`），随后向 IndexNow 推送有真实数据/日期变更的规范 URL。
-4. **严格执行 V2 `30/30` 熔断停火 + 3 日内到期 Bet 结算预检（不扩张冻结子站）**：
-   - **立即停火 `pilot_990_v2_fasttrack` 批量外呼**（已达 `30/30` 零转化熔断点，绝不再向剩余 `172/191` S-Tier 名单盲发）；
-   - 核销/预检 4 笔 3 日内到期 Bet：`after35-reveal-1214`（`2026-12-14`, `T-1d`）、`fanzha-bing-1215`、`firstjob-bing-1215`、`learn-bing-1215`（均 `2026-12-15`, `T-2d`）。
+### 3. S2 直接枪毙名单（零手软）
+
+1. **枪毙纯 `/llms.txt` 单点收费工具**：Claude Code / Codex 一句话即可生成，唯有捆绑 `BFSG § 14 / EN 301 549 WCAG 2.2 AA` 与 `EU 2023/1542 GS1 QR` 才有付费刚需。
+2. **枪毙 V2 熔断后继续盲发冷邮件**：`pilot_990_v2_fasttrack` 在 `30/30` 时 `0` 转化熔断，严禁放开群发，保住剩余 `191` 位同域 S-Tier 创始人声誉。
+3. **枪毙所有前端 UI/定价/按钮重构提议**：`verifiedNetUsd=$0.00` 且处于 `SAMPLE_LOCK_HOLD` 期，严禁改任何业务页面排版或价签。
+4. **枪毙由 `probes-rising`（床垫玻璃纤维、仿冒美妆等）衍生新站**，以及 **因早间 3.36h 线性推算误判而重复折腾 `thedollscout` D1 缓存**（昨日全天实测 `31.7%` 已证 `ea59ee5` 有效）。
 
 ---
 
-## S5 · 复购锁客、专有数据壁垒与零 PII 现成分发弹药
+## S3 既有水道截流与零阻尼入口
 
-1. **土地扩张与价格阶梯**：保留 Track 2 `$0` SSRF 互挂徽章换 7d 优先审核 + 永久 dofollow 提升 DR；`$9.90`（1 域/48h 含税）自然向上承接 `$29` Indie Pro（5 域，永不过期）与 `$99` Agency（25 域，`$3.96/域`）。EU Battery DPP 5 个 SKU（`$79 -> $420/$499 -> $1,420/$1,499`）继续锁定，直到首笔真实付费到账 `> $0`。
-2. **Bloomberg 级真实实测红黑榜弹药（来源：`../siteready-ai/apps/web/src/data/benchmark-snapshot.json` @ `2026-12-13T05:16:07.012Z`）**
-   - **核心发现**：实测 **12** 个标杆技术与标准站首页中，**7 家（`58.3%`）存在自动化 WCAG 2.2 AA DOM 错误**（累计 23 处错误、9 处警告），**6 家缺少原生 `/llms.txt`**：
-     - `nodejs.org`: **7 errors**, 0 warnings (`llms.txt`: yes)
-     - `react.dev`: **6 errors**, 1 warning (`llms.txt`: yes)
-     - `vite.dev`: **4 errors**, 0 warnings (`llms.txt`: yes)
-     - `example.com`: **2 errors**, 1 warning (`llms.txt`: no)
-     - `hono.dev`: 1 error（含已废弃 `## Optional` 段落）
-
-### 现成分发弹药 A · 外部技术社区高信任实测帖（HN / Reddit `r/webdev`, `r/de_EDV` / IndieHackers）
-> **标题**：Ahead of expected EU OJ citation of EN 301 549 v4.1.1 (V3.2.1 stays formal legal baseline): 58.3% (7/12) of flagship web framework homepages fail basic automated WCAG 2.2 AA DOM checks
->
-> **正文**：We audited 12 well-known web framework & standards homepages (`2026-12-13` snapshot) using stateless automated DOM checks (~35% machine-testable subset of WCAG 2.2 AA; not legal advice) alongside native `/llms.txt` presence. 7 of 12 (`58.3%`) flagged DOM errors — including `nodejs.org` (7), `react.dev` (6), `vite.dev` (4), and `example.com` (2) — while 6 of 12 lacked a native `/llms.txt`. Full reproducible dataset & 0-install domain preflight: https://siteready.agiscorecard.com/benchmarks
-
-### 现成分发弹药 B · BaiPiaoJi S-Tier 创始人零 PII 模板（🚨 当前已于 30/30 熔断暂停批发，仅作 IC 复审 / 人工 1 对 1 修订基线）
-- **状态提示**：**禁止自动批量续发**。若经 22:00 蓝军复盘后用于人工抽检复盘，仅限填入运行时变量 `{{tool_name}}`、`{{founder_domain}}`、`{{issue_count}}`（严禁落盘真实邮箱）。
-- **Subject**：`[BaiPiaoJi Fast-Track] {{tool_name}} ({{founder_domain}}): 7d/48h review upgrade + {{issue_count}} preflight finding(s)`
-- **Deep-Link Template**：`https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack`
+- **强制免输入直达预审深链**：所有生态外链与合规报告必须预填 `?url=https%3A%2F%2F{{target_domain}}` 直达 SiteReady 实时缺口页 -> 含税价 Creem 结账（`<3s` 全自动履约，零人工审核）；彻底解决 BPJ `162` 次提交后浏览、`0` 次点击 SiteReady 的断层。
+- **高意图直链水位（纯数据保护）**：
+  - `getecoback.com` DE：核心枢纽 `/dp/` **`78.4%`**（`52` 个唯一 ASIN），全站 `2,640` 条 Amazon.de 链接中 `1,446` 条为 `/dp/`（**`54.8%`**），`1,193` 条为精准品牌+型号 `/s?k=`，**`0` 条宽泛搜索**；冬季 25 款 `100%` 占位 `/dp/`（其中 `9` 已实证，`16` 诚实标为 `pending_residential_probe`）。
+  - `thedollscout.com` US：`/dp/` **`82.8%`**（`82/99`，`35` 唯一 ASIN），保持零特征开发仅做 IndexNow。
+  - **AI 引流实况（[`fleet-ai-referrals.json`](file:///home/antigravity/f-tiger/agi-site/data/fleet-ai-referrals.json)）**：`fleet_ai_ref=40`（`excl_claude_ai=39`），其中 `bpj: 24`、`agi: 9`、`buysomething: 4`、`tds: 1`、`gridlings: 1`、`gamesledger: 1`、`eco: 0`——AI 尚未开始批量推荐 `getecoback`，正说明今日必须第一时间将 `0ad22f5` + `4d62887` 新增页及 `siteready` 新工具页全量推入 IndexNow。
 
 ---
 
-## S6 · 单位经济冷血裁决与资本重配（→ 反馈下一轮 S1）
+## S4 按单最小履约与 `22:00` 蓝军外科收口特批申请
 
-1. **D1 500 万免费读/日防误杀审计（`2026-12-13T01:57:28Z` 快照）**：
-   - 昨日 `2026-12-12` 合计读取 `3,485,917` 行（`69.7%` -> `verdict = "error"`），主要包含 `c9396c0`（`2026-12-12T13:40:34Z`）建索引前的历史 reads：`baipiaoji-hits` `1,389,394`（`39.9%`）、`ecoback-events` `800,044`、`agiscorecard-events` `694,905`、`dollscout-events` `475,003`。
-   - **今日 `c9396c0` 后真话**：今日前 `1.96h` 累计仅读 `129,668` 行，日化预估增速降至 **`31.8%`**（`baipiaoji-hits 112,977`、`ecoback-events 16,403`、`agiscorecard-events 138`、`dollscout-events 4`）。仅当午间稳态增速重新高于 `55%` 时才限流 `baipiaoji-hits` 或共享 `DB_EU` `ecoback-events`，严禁再碰 `thedollscout` 缓存。
+在严格维持 **`ui_code_mutation_blocked: true`** 前提下，向 `22:00` 蓝军终审递交 **`closing_surgery_exemption_request`**（仅限以下 3 项非 UI 注册/运维/纯数据对齐修复）：
 
-2. **舰队四资产冷血资本重配**：
+1. **`SURGERY_1` — 补登 SiteReady 新页至 GA4 注册表并消除 `agi` 一致性报错**：
+   - 事实：[`registry.json`](file:///home/antigravity/f-tiger/agi-site/tools/fleet-analytics/registry.json) 中 `siteready.publicRoutes` 仅登记 8 个旧路由，遗漏创始人新推的 `/de/lieferanten-batteriepass-check`、`/wcag-checker`、`/llms-txt-generator`、`/mcp`、`/workspace`、`/terms`、`/eu-battery/tools/bfsg-statement-generator`、`/eu-battery/tools/gs1-battery-qr-checker`；同时 `coverage.py --site agi` 在 [`about.html`](file:///home/antigravity/f-tiger/agi-site/sites/agiscorecard/about.html#L7-L13) 报 `RC=1`（遗留裸 `gtag.js` 绕过 consent 壳）。
+   - 允许修改白名单：`tools/fleet-analytics/registry.json`、`sites/agiscorecard/about.html`（严守 `(dpp)/01/*` 与 `(dpp)/p/*` 零 Cookie 零 GA4 豁免）。
+2. **`SURGERY_2` — D1 晨间突发排查、BPJ CI Step 27 复跑与实网探针刷新**：
+   - 事实：昨日全天 D1 仅 `31.7%`，但今日 `03:21:48Z`（`3.36h`）突发推算 `92.7%` 导致 `fleet-heartbeat.yml` `49709279317` 退出 `1`，源头是 **`baipiaoji-hits` 3.36h 内暴涨至 `268,599` 行（达昨日全天 `306,209` 的 `87.7%`）**；另 `deploy-baipiaoji.yml` `49790423381` 在 Step 27 远程失败（跳过下游发布与 IndexNow），虽本地全部 18 个 Step-27 SQLite 测试均 `exit 0` 通过；此外 [`fleet-live-verify-report.json`](file:///home/antigravity/f-tiger/agi-site/data/fleet-live-verify-report.json) 滞留于 `2026-12-13`（`77 PASS / 1 WARN` -> `G4 action_required`）。
+   - 最小动作：遵循红线 D，**等满 `>=6.0h` UTC 窗口后再复读 D1（绝不重洗 `thedollscout` 缓存）**，仅当稳态 pace 仍 `>55%` 时检查 `baipiaoji-hits` 查询/缓存；复跑并确认 `deploy-baipiaoji.yml` 全绿；从公网可达 Runner 刷新 `data/fleet-live-verify-report.json` 至 `>=80/80 PASS`。
+3. **`SURGERY_3` — GetEcoBack 纯数据 5 门禁 ASIN 补全**：
+   - 事实：`product-catalog.json` 尚余 `19/48` 个 `null` ASIN，`winter-products-de.json` `16/25` 待家宽探针复核。仅更新 JSON 数据集与报告，遇到 Amazon 503 诚实退回窄幅 `/s?k=` 兜底，严禁伪造与触碰 `storage_veto.txt`。
 
-| 资产 | 裁决层级 | 28d 真实外部访问 | 昨日 D1 读 | 核心依据与明日资源倾斜（80/20 法则） |
-| :--- | :---: | :---: | :---: | :--- |
-| **`getecoback`（DE 深冬刚需 + EnWG § 20a 换电 CPA）** | **`DOUBLE_DOWN`** | `241` | `800,044` | 唯一已产生成交（`€30.83` / 20 件）、实时 `/dp/` 达 `78.4%`、正值德语除湿/高电价旺季 + `€20–€55+` 换电 CPA；**倾注 80% 零 UI 发行精力**（补齐 19 个 SKU ASIN + Verivox URL + IndexNow）。 |
-| **`siteready-ai` + `baipiaoji`（BFSG § 14 & 快速审核飞轮）** | **`HOLD_FOR_SAMPLE`** | `498` | `1,389,394` | UI 受 `REVERT_REQUIRED` 锁死；真实外部扫描 `~1`（`<50`）且 V2 `30/30` 已零转化熔断；**锁定前端直到 `N>=50` 或实付 `> $0`**，守住 `baipiaoji-hits` 配额。 |
-| **`thedollscout`（US 3 单保号维持）** | **`MAINTENANCE_ONLY`** | `64` | `475,003` | `82.8% /dp/` 就绪、`c9396c0` 后今日读降至 `4` 行；**零功能工程投入**，仅作规范无 `.html` 路径 IndexNow 与 US `0/3` 保号观察。 |
-| **`agiscorecard`（旗舰榜单与评测权威）** | **`MAINTENANCE_ONLY`** | `350` | `694,905` | 1800s 缓存稳定生效（今日仅 `138` 行）；守住 D1 配额 `<=50%` 并将建站/Agent 构建者导流至 `siteready.agiscorecard.com`。 |
+*(注：[`scrub_youtube_short_description.py`](file:///home/antigravity/f-tiger/agi-site/ecoback_shorts/scrub_youtube_short_description.py) 已就绪，今日 `08:02Z` 新发布的 Short `1_4xDzHVSXc` QA `10.0`；YouTube API 写权限清理属外部 OAuth 范畴，不阻断本轮发布。)*
+
+---
+
+## 明日 `07:00` CRO 唯一最高赔率单刀（Zero-UI）
+
+**`P1_ZERO_UI_D1_STEADY_AUDIT_ASIN_INDEXNOW_AND_CI_PARITY_HEAL`**（严格禁止改动任何业务前端代码）：
+1. **Step 0 D1 稳态裁决（`>=6.0h` UTC 后）**：复读最新 D1 预算；绝不重洗 `thedollscout`；仅在稳态仍 `>55%` 时外科优化 `baipiaoji-hits` 与共享 `DB_EU` 轮询。
+2. **Step 1 执行 `22:00` IC 签批后的非 UI 自愈包**：补齐 `registry.json` SiteReady 路由、跑通 `coverage.py --site agi --write`、确认 `deploy-baipiaoji.yml` Step 27 变绿并从可达环境刷新 `data/fleet-live-verify-report.json`。
+3. **Step 2 纯数据 ASIN 与高意图页面全量 IndexNow 催熟**：对 `19` 个空 `product-catalog.json` SKU 运行 5 门禁 `sync_asins.py --browser --refresh --apply` + `verify_asins_de.py` 诚实探测；向 IndexNow 提交 `getecoback`（含今日 `4d62887`/`0ad22f5` 新上线防潮对比页、TCO 页、`produkte/` 与 `widgets/`）、`thedollscout`（无后缀规范页）与 `siteready`（含 `/de/lieferanten-batteriepass-check`、`/wcag-checker`、`/llms-txt-generator`）。
+4. **Step 3 外联停火与合规流水线**：保持 `pilot_990_v2_fasttrack` 停火（引导自助通过 BPJ Creem 桥付费），保持 SiteReady `FOLLOWUP_GEO_AND_DPP_UPGRADE` 真值探测外联在预热上限与 `<6%` 退信红线内健康运行（绝不触碰 22 家巨头黑名单）；3 天内无到期对赌（最近到期日为 `2026-12-23`）。
+
+---
+
+## S5 复购壁垒与可对外一键分发弹药（零 PII）
+
+- **复购梯度**：Web 侧以 **`$9.90`（含税）** 破冰，借 `V4.1.1` EU OJ 正式引用预期与站点日常改版自然升级至 **`$29`（5 域）/ `$99`（25 域）**；电池合规侧以 **`$79` 印前锁码** 卡住春节前印厂发印，沿海运期与 `Art. 77` 数据补全自然推升 **`$420–$499` / `$1,420–$1,499` 年费**。
+- **今日高信任 Bloomberg 级实测红黑榜弹药（可直接发 HN / r/webdev / r/de_EDV / IndieHackers）**：
+  1. **【2026-12-16 实时实证】主流技术官网无障碍与 AI 可读性红黑榜**（来源：[`benchmark-snapshot.json`](file:///home/antigravity/f-tiger/siteready-ai/apps/web/src/data/benchmark-snapshot.json) `2026-12-16T06:37:51Z`）：在 `BFSG § 14` 与 `EN 301 549 V3.2.1` 现行强制基线下，实测 12 个标杆开发框架与标准网站中 **`58.3%`（7/12）未能全过 6 项确定性 WCAG 2.2 AA DOM 检查**（`nodejs.org` 7 错、`react.dev` 6 错、`vite.dev` 4 错、`example.com` 2 错、`www.iana.org` 2 错、`developer.mozilla.org` 1 错、`hono.dev` 1 错），且 **`50%`（6/12）原生缺失 `/llms.txt`**（`hono.dev` 仍含已废弃 `## Optional`）。透明声明：自动化 DOM 检查仅覆盖约 35% 可机测规则，不构成法律意见。附实测入口：`https://siteready.agiscorecard.com/benchmarks` 。
+  2. **【2026-12-16 实时漂移情报】AI 免费额度每日异动监控**（来源：[`drift.json`](file:///home/antigravity/f-tiger/agi-site/sites/baipiaoji/data/drift.json)）：昨日成功拉取 105 个 AI 产品官方定价页，今日确认 **53 项连续两日关键配额/价格字样漂移**（含 `ElevenLabs` 移除旧版 `10minutes`/`100minutes`/`1k`/`1m` 字样、`PixVerse` 套餐与积分档位调整至 `$12.00`/`$8.45`/`$22.45`/`$34.12`、`Devv` 与 `Fireworks` 更新挡位）。详情页：`https://baipiaoji.com/` 。
+
+---
+
+## S6 单位经济与 Cloudflare D1 资本重配裁决
+
+| 资产 | 昨日 D1 读行数（全天 `31.7%`） | 今日晨间 3.36h 读行数（推算 `92.7%`） | 28 日外部有效信号 | 资本裁决 | 理由与配额纪律 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`getecoback`（DE 冬季 + 换电 + MCP v1.27）** | `453,855`（共享 `DB_EU`） | `86,527` | 28d 外访 `234` / **`€30.83` 已出单** / MCP `503` 次 (`1 demand_caller`) | **`DOUBLE_DOWN`** | 全舰队唯一已跑通真实商户佣金资产，适逢 12 月除湿旺季与 2027 电价上调，全推 IndexNow 与 ASIN 自愈。 |
+| **`siteready-ai` + `baipiaoji`** | `306,209`（`bpj-hits` `19.3%`） | **`268,599`**（突发热点） | 28d 外访 `486` / Creem `$0.00` / BPJ `838` 实提交 | **`HOLD_FOR_SAMPLE`** | UI 绝对锁死至 `$0` 破冰或 14 天样本成熟；仅申请外科修 `registry.json` 与排查 `baipiaoji-hits` 突发读库。 |
+| **`thedollscout`（US 亚马逊保号）** | `319,699` | `125,447` | 28d 外访 `72` / 25 点击 0 单 | **`MAINTENANCE_ONLY`** | 昨日全天已证缓存生效，严禁重洗 D1 缓存；零功能开发，专守 3 单保号。 |
+| **`agiscorecard`（评测母站）** | `397,707` | `103,193` | 28d 外访 `328` / `fleet_ai_ref: 9` | **`MAINTENANCE_ONLY`** | 持续向 `siteready.agiscorecard.com` 输血，并在获批后对齐 `about.html` GA4 壳。 |
