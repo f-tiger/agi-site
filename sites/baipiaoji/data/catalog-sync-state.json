@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 18,
-  "page": 2,
+  "queryIndex": 0,
+  "page": 3,
   "pending": [
-   {
-    "repo": "abhinavxd/libredesk",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
-   {
-    "repo": "tianma-if/edgeever",
-    "topic": "agents",
-    "foundAt": "2026-10-06T06:50:25.349Z"
-   },
    {
     "repo": "mynaparrot/plugNmeet-server",
     "topic": "agents",
@@ -243,16 +233,6 @@
     "repo": "feder-cr/invisible_dots",
     "topic": "agents",
     "foundAt": "2026-10-15T05:07:40.051Z"
-   },
-   {
-    "repo": "superplanehq/superplane",
-    "topic": "coding",
-    "foundAt": "2026-10-15T05:07:40.051Z"
-   },
-   {
-    "repo": "Vincentwei1021/anything2explainer",
-    "topic": "coding",
-    "foundAt": "2026-10-16T04:57:03.412Z"
    },
    {
     "repo": "Th0rgal/orb",
@@ -821,16 +801,6 @@
     "foundAt": "2026-11-01T06:46:25.416Z"
    },
    {
-    "repo": "OpenNMT/CTranslate2",
-    "topic": "local",
-    "foundAt": "2026-11-02T06:44:24.564Z"
-   },
-   {
-    "repo": "uxlfoundation/oneDNN",
-    "topic": "local",
-    "foundAt": "2026-11-02T06:44:24.564Z"
-   },
-   {
     "repo": "intelligencedev/manifold",
     "topic": "agents",
     "foundAt": "2026-11-02T06:44:24.564Z"
@@ -1396,11 +1366,6 @@
     "foundAt": "2026-11-15T07:06:00.331Z"
    },
    {
-    "repo": "cactus-compute/engine",
-    "topic": "knowledge",
-    "foundAt": "2026-11-16T07:12:41.275Z"
-   },
-   {
     "repo": "Companion-Inc/feynman",
     "topic": "agents",
     "foundAt": "2026-11-16T07:12:41.275Z"
@@ -1893,11 +1858,6 @@
    {
     "repo": "xianshang33/llm-paper-daily",
     "topic": "agents",
-    "foundAt": "2026-11-27T09:02:01.998Z"
-   },
-   {
-    "repo": "frankroeder/parrot.nvim",
-    "topic": "ai",
     "foundAt": "2026-11-27T09:02:01.998Z"
    },
    {
@@ -2866,11 +2826,6 @@
     "foundAt": "2026-12-14T14:51:47.985Z"
    },
    {
-    "repo": "diodiogod/TTS-Audio-Suite",
-    "topic": "audio",
-    "foundAt": "2026-12-14T14:51:47.985Z"
-   },
-   {
     "repo": "sipeter/CloneTTS",
     "topic": "audio",
     "foundAt": "2026-12-14T14:51:47.985Z"
@@ -2941,11 +2896,6 @@
     "foundAt": "2026-12-15T19:50:03.576Z"
    },
    {
-    "repo": "TheJoeFin/Text-Grab",
-    "topic": "documents",
-    "foundAt": "2026-12-15T19:50:03.576Z"
-   },
-   {
     "repo": "HuangZC0419/Label-fast",
     "topic": "documents",
     "foundAt": "2026-12-15T19:50:03.576Z"
@@ -3004,12 +2954,62 @@
     "repo": "kody-hq/kody",
     "topic": "agents",
     "foundAt": "2026-12-15T23:55:06.463Z"
+   },
+   {
+    "repo": "ashishps1/learn-ai-engineering",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "rudrankriyam/Foundation-Models-Framework-Lab",
+    "topic": "knowledge",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "dembrandt/dembrandt",
+    "topic": "coding",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "paimonsoror/telltaledns",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "0xMassi/webclaw",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "mario-andreschak/FLUJO",
+    "topic": "coding",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "lexifina/global-law",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "elie222/rakazo",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "Zen-Labs-Corp/hatamoto",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
+   },
+   {
+    "repo": "MCPJam/inspector",
+    "topic": "agents",
+    "foundAt": "2026-12-16T00:20:27.161Z"
    }
   ],
   "checked": {
-   "gh-affaan-m-ecc-0658d7": "2026-10-30T06:22:11.133Z",
-   "gh-significant-gravitas-autogpt-dd500a": "2026-10-30T06:22:11.133Z",
-   "gh-f-prompts-chat-f63476": "2026-10-30T06:22:11.133Z",
+   "gh-affaan-m-ecc-0658d7": "2026-12-16T00:20:27.161Z",
+   "gh-significant-gravitas-autogpt-dd500a": "2026-12-16T00:20:27.161Z",
+   "gh-f-prompts-chat-f63476": "2026-12-16T00:20:27.161Z",
    "gh-dietrichgebert-ponytail-61b983": "2026-10-30T06:22:11.133Z",
    "gh-langchain-ai-langchain-5d4aa1": "2026-10-30T06:22:11.133Z",
    "gh-harry0703-moneyprinterturbo-72bea5": "2026-10-30T06:22:11.133Z",
@@ -3318,11 +3318,14 @@
    "gh-vercel-satori-3958d6": "2026-12-15T23:55:06.463Z",
    "gh-sandai-org-magi-1-8f0769": "2026-12-15T23:55:06.463Z",
    "gh-topdu-openocr-796917": "2026-12-15T23:55:06.463Z",
-   "gh-go-gitea-gitea-d3f113": "2026-12-15T23:55:06.463Z"
+   "gh-go-gitea-gitea-d3f113": "2026-12-15T23:55:06.463Z",
+   "gh-codelion-adaptive-classifier-0d4dc0": "2026-12-16T00:20:27.161Z",
+   "gh-aandrew-me-tgpt-1c7ab5": "2026-12-16T00:20:27.161Z",
+   "gh-raullenchai-rapid-mlx-892755": "2026-12-16T00:20:27.161Z"
   }
  },
  "mcp": {
-  "cursor": "io.sslip.144.112.72.94.passing-beggar/base-swap-sim:1.0.0",
+  "cursor": "io.usefulapi/laudus:1.17.1",
   "since": "2026-10-01T15:26:40.958Z",
   "watermark": "2026-10-02T15:26:40.958Z",
   "scanStarted": "2026-11-14T06:58:47.664Z",
@@ -4191,22 +4194,22 @@
    "toolhive": "2026-12-15T23:55:06.463Z",
    "toolyour-mcp": "2026-12-15T23:55:06.463Z",
    "tradecheck-mcp": "2026-12-15T23:55:06.463Z",
-   "traderspy-traderspy": "2026-10-24T04:59:36.505Z",
-   "trae": "2026-10-24T04:59:36.505Z",
-   "trailweights-mcp": "2026-10-24T04:59:36.505Z",
-   "transcodely-mcp": "2026-10-24T04:59:36.505Z",
-   "transcriptfetch-youtube-transcripts": "2026-10-24T04:59:36.505Z",
-   "travelanimator-mcp": "2026-10-24T04:59:36.505Z",
-   "trent-trent": "2026-10-24T04:59:36.505Z",
-   "tribeunal-mcp": "2026-10-24T04:59:36.505Z",
-   "triplebooks-mcp": "2026-10-24T04:59:36.505Z",
-   "tripyana-london-chauffeur": "2026-10-24T04:59:36.505Z",
-   "truevaluerankings-tvr-mcp": "2026-10-24T04:59:36.505Z",
-   "trustydata-trustydata": "2026-10-24T04:59:36.505Z",
-   "trustysquire-trusty-squire": "2026-10-24T04:59:36.505Z",
-   "truverif-panel-review": "2026-10-24T04:59:36.505Z",
-   "tryperspect-perspect": "2026-10-24T04:59:36.505Z",
-   "tugra-ai-tugra": "2026-10-24T04:59:36.505Z",
+   "traderspy-traderspy": "2026-12-16T00:20:27.161Z",
+   "trae": "2026-12-16T00:20:27.161Z",
+   "trailweights-mcp": "2026-12-16T00:20:27.161Z",
+   "transcodely-mcp": "2026-12-16T00:20:27.161Z",
+   "transcriptfetch-youtube-transcripts": "2026-12-16T00:20:27.161Z",
+   "travelanimator-mcp": "2026-12-16T00:20:27.161Z",
+   "trent-trent": "2026-12-16T00:20:27.161Z",
+   "tribeunal-mcp": "2026-12-16T00:20:27.161Z",
+   "triplebooks-mcp": "2026-12-16T00:20:27.161Z",
+   "tripyana-london-chauffeur": "2026-12-16T00:20:27.161Z",
+   "truevaluerankings-tvr-mcp": "2026-12-16T00:20:27.161Z",
+   "trustydata-trustydata": "2026-12-16T00:20:27.161Z",
+   "trustysquire-trusty-squire": "2026-12-16T00:20:27.161Z",
+   "truverif-panel-review": "2026-12-16T00:20:27.161Z",
+   "tryperspect-perspect": "2026-12-16T00:20:27.161Z",
+   "tugra-ai-tugra": "2026-12-16T00:20:27.161Z",
    "tulimoa-platform": "2026-10-25T05:12:22.736Z",
    "tuskcms-mcp": "2026-10-25T05:12:22.736Z",
    "txtai": "2026-10-25T05:12:22.736Z",
@@ -5626,7 +5629,31 @@
    "cc-placetobe-events": "2026-12-15T23:55:06.463Z",
    "cc-rockpool-ai-deals-ai-deals-sentinel": "2026-12-15T23:55:06.463Z",
    "cc-sendhq-sendhq": "2026-12-15T23:55:06.463Z",
-   "cc-ssave-tiktok-instagram-downloader": "2026-12-15T23:55:06.463Z"
+   "cc-ssave-tiktok-instagram-downloader": "2026-12-15T23:55:06.463Z",
+   "cc-ssearch-search": "2026-12-16T00:20:27.161Z",
+   "cc-thecolony-mcp-server": "2026-12-16T00:20:27.161Z",
+   "cc-ticktape-mcp": "2026-12-16T00:20:27.161Z",
+   "cc-wealthos-mcp": "2026-12-16T00:20:27.161Z",
+   "ch-1820-telefonbuch": "2026-12-16T00:20:27.161Z",
+   "ch-antevo-executive": "2026-12-16T00:20:27.161Z",
+   "ch-antevo-mandates": "2026-12-16T00:20:27.161Z",
+   "ch-antevo-trademark": "2026-12-16T00:20:27.161Z",
+   "ch-antevo-wealth": "2026-12-16T00:20:27.161Z",
+   "ch-arvi-catalog": "2026-12-16T00:20:27.161Z",
+   "ch-busik-fahrten": "2026-12-16T00:20:27.161Z",
+   "ch-clino-household-employment": "2026-12-16T00:20:27.161Z",
+   "ch-cowork24-booking": "2026-12-16T00:20:27.161Z",
+   "ch-dinilu-mcp": "2026-12-16T00:20:27.161Z",
+   "ch-entscheidsuche-mcp": "2026-12-16T00:20:27.161Z",
+   "ch-fedlex-connector-fedlex-connector": "2026-12-16T00:20:27.161Z",
+   "ch-firmenwatch-firmenwatch": "2026-12-16T00:20:27.161Z",
+   "ch-getsharepa-sharepa": "2026-12-16T00:20:27.161Z",
+   "ch-jassverband-jasswiki": "2026-12-16T00:20:27.161Z",
+   "ch-kulalabs-agents-jobflow": "2026-12-16T00:20:27.161Z",
+   "ch-latzerus-lernbereich": "2026-12-16T00:20:27.161Z",
+   "ch-lumabill-lumabill": "2026-12-16T00:20:27.161Z",
+   "ch-martinelli-jooq-mcp": "2026-12-16T00:20:27.161Z",
+   "ch-neubau-radar-baupublikationen": "2026-12-16T00:20:27.161Z"
   }
  }
 }

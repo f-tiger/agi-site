@@ -1,10 +1,220 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 105,
-  "fetched_fail": 22,
-  "pending": 17,
+  "fetched_ok": 106,
+  "fetched_fail": 21,
+  "pending": 5,
   "items": [
+    {
+      "slug": "deepl",
+      "url": "https://www.deepl.com/pricing",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "$0",
+        "$1",
+        "$2",
+        "$27",
+        "$3",
+        "$39",
+        "$4",
+        "$40",
+        "$41",
+        "$45",
+        "$46",
+        "$47"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "1.1k",
+        "19.6k",
+        "190.3k",
+        "190k",
+        "2.4k",
+        "2.8k"
+      ],
+      "removed": [
+        "1.0k",
+        "187.8k",
+        "188k",
+        "19.1k",
+        "2.1k",
+        "2.7k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "fireworks",
+      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "30b",
+        "457b",
+        "65b"
+      ],
+      "removed": [
+        "90b"
+      ],
+      "checked_then": "2026-09-12"
+    },
+    {
+      "slug": "devv",
+      "url": "https://devv.ai",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "$15",
+        "$30",
+        "14days",
+        "20%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "civitai",
+      "url": "https://education.civitai.com/guide-to-licensing-options-on-civitai",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "4min"
+      ],
+      "removed": [
+        "3min"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "lovable",
+      "url": "https://docs.lovable.dev",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "21b",
+        "5b"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "replit",
+      "url": "https://docs.replit.com",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "568b"
+      ],
+      "removed": [
+        "10b",
+        "1521b",
+        "21b",
+        "42b",
+        "7376b",
+        "900b"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "elevenlabs",
+      "url": "https://elevenlabs.io/pricing",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [],
+      "removed": [
+        "100minutes",
+        "10minutes",
+        "11,000minutes",
+        "11minutes",
+        "12,500seconds",
+        "152minutes",
+        "1k",
+        "1m",
+        "2,000minutes",
+        "2,400minutes",
+        "2,500seconds",
+        "250seconds"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [],
+      "removed": [
+        "7days"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "pixverse",
+      "url": "https://pixverse.ai",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "$12.00",
+        "$12.60",
+        "$22.45",
+        "$34.12",
+        "$8.45",
+        "12月"
+      ],
+      "removed": [
+        "$13.44",
+        "$18.00",
+        "$24.00",
+        "$4.20",
+        "$6.00",
+        "$9.00",
+        "9月"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "32b",
+        "5381b",
+        "869b"
+      ],
+      "removed": [
+        "91b"
+      ],
+      "checked_then": "2026-08-01"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-16",
+      "first_seen": "2026-12-15",
+      "added": [
+        "$12",
+        "$15",
+        "$23",
+        "$30",
+        "0m",
+        "8b"
+      ],
+      "removed": [
+        "$13",
+        "$14",
+        "$33",
+        "6m"
+      ],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "elicit",
       "url": "https://elicit.com",
@@ -62,28 +272,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "lovable",
-      "url": "https://docs.lovable.dev",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "8k"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "replit",
-      "url": "https://docs.replit.com",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "21b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "cerebras",
       "url": "https://cerebras.ai/pricing",
       "confirmed": "2026-12-13",
@@ -93,68 +281,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-05"
-    },
-    {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "10k",
-        "157images",
-        "2.1images",
-        "24k",
-        "257images",
-        "2k",
-        "314images",
-        "39images",
-        "50k",
-        "514images",
-        "5k",
-        "64images"
-      ],
-      "removed": [
-        "$1.77",
-        "$1.80",
-        "$1.87",
-        "$12.00",
-        "$124.75",
-        "$176.99",
-        "$2.00",
-        "$2.40",
-        "$2.50",
-        "$249.50",
-        "$4.99",
-        "$44.99"
-      ],
-      "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "91b"
-      ],
-      "removed": [
-        "77185b"
-      ],
-      "checked_then": "2026-08-01"
-    },
-    {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "6m"
-      ],
-      "removed": [
-        "$46",
-        "50%"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "anythingllm",
@@ -236,28 +362,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "pixverse",
-      "url": "https://pixverse.ai",
-      "confirmed": "2026-12-11",
-      "first_seen": "2026-12-10",
-      "added": [
-        "02积分",
-        "10%",
-        "100%",
-        "20%",
-        "30%",
-        "40%",
-        "60%",
-        "80%"
-      ],
-      "removed": [
-        "12个",
-        "12月",
-        "59%"
-      ],
-      "checked_then": "2026-08-02"
-    },
-    {
       "slug": "cloudflare-workers-ai",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "confirmed": "2026-12-11",
@@ -302,19 +406,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "deepl",
-      "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-09",
-      "first_seen": "2026-12-08",
-      "added": [
-        "2k",
-        "3mb",
-        "5m"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-21"
-    },
-    {
       "slug": "bailian",
       "url": "https://aliyun.com",
       "confirmed": "2026-12-09",
@@ -340,18 +431,6 @@
       ],
       "removed": [],
       "checked_then": "2026-09-29"
-    },
-    {
-      "slug": "fireworks",
-      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
-      "confirmed": "2026-12-06",
-      "first_seen": "2026-12-05",
-      "added": [
-        "41b",
-        "98b"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-12"
     },
     {
       "slug": "deepinfra",
@@ -410,41 +489,6 @@
         "50%"
       ],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "elevenlabs",
-      "url": "https://elevenlabs.io/pricing",
-      "confirmed": "2026-12-05",
-      "first_seen": "2026-12-04",
-      "added": [
-        "100minutes",
-        "10minutes",
-        "11,000minutes",
-        "11minutes",
-        "12,500seconds",
-        "152minutes",
-        "1k",
-        "1m",
-        "2,000minutes",
-        "2,400minutes",
-        "2,500seconds",
-        "25%"
-      ],
-      "removed": [
-        "$17",
-        "$18",
-        "$2",
-        "$21",
-        "$23",
-        "$24",
-        "$25",
-        "$26",
-        "$27",
-        "$28",
-        "$29",
-        "$3"
-      ],
-      "checked_then": "2026-08-02"
     },
     {
       "slug": "gptzero",
@@ -548,20 +592,6 @@
       "checked_then": "2026-08-13"
     },
     {
-      "slug": "devv",
-      "url": "https://devv.ai",
-      "confirmed": "2026-12-01",
-      "first_seen": "2026-11-30",
-      "added": [
-        "10k",
-        "2m",
-        "40m",
-        "4hours"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "v0",
       "url": "https://v0.app",
       "confirmed": "2026-11-30",
@@ -619,38 +649,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "ollama",
-      "url": "https://github.com/ollama/ollama",
-      "confirmed": "2026-11-22",
-      "first_seen": "2026-11-21",
-      "added": [
-        "187.8k",
-        "188k",
-        "19.1k",
-        "2.1k",
-        "2.7k"
-      ],
-      "removed": [
-        "1.6k",
-        "18.1k",
-        "182.1k",
-        "182k",
-        "2.5k"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "civitai",
-      "url": "https://education.civitai.com/guide-to-licensing-options-on-civitai",
-      "confirmed": "2026-11-22",
-      "first_seen": "2026-11-21",
-      "added": [
-        "32images"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "hailuo",

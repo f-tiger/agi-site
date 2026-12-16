@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "gaoding",
-  "gemini",
-  "gemini-cli",
-  "gezhe",
-  "github-models",
-  "gptzero",
-  "grammarly",
-  "groq"
+  "guojia-fanzha",
+  "heygen",
+  "huggingface",
+  "ideogram",
+  "jsdesign",
+  "krea",
+  "languagetool",
+  "leonardo"
  ],
- "cursor": "groq",
+ "cursor": "leonardo",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -678,7 +678,7 @@
    "name": "国家反诈中心",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-12-07",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1681,7 +1681,7 @@
    "name": "HeyGen",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-12-07",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1703,14 +1703,14 @@
    "name": "Hugging Face",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-07",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://huggingface.co/docs/inference-providers/pricing",
      "status": 200,
-     "bytes": 138329,
+     "bytes": 149075,
      "tokens": 4
     }
    ],
@@ -1724,22 +1724,22 @@
    "slug": "ideogram",
    "name": "Ideogram",
    "cat": "image",
-   "reach": 1,
-   "probed": "2026-12-12",
+   "reach": 0,
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ideogram.ai/pricing",
      "status": 200,
-     "bytes": 384350,
+     "bytes": 386873,
      "tokens": 13
     }
    ],
    "best": {
     "url": "https://ideogram.ai/pricing",
     "tokens": 13,
-    "excerpt": "Expand Z-Image Credits &amp; Subscription Teams &amp; Enterprise API Monthly Yearly 20% off Up to 20% off Pay as you go $10 in credits Easy start — Seedance 2.5 5-second videos at 480p, without reference video. Estimates are alternatives, not combined allowances. — GPT Image 2.6 Flare, low quality, 1024 × 1024, short text prompt, no input images. Actual token usage varies. Estimates are alternatives, not combined allowances. — Ideogram 4.6 Low quality, 2K, text to image. Estimates are alternatives, not combined allowances. — Nano Banana 2.1 1K, text to image. Estimates are alternatives, not combined allowances. $10 $25 $50 $100 $ $10 to $1,000 Buy credits Buy credits Buy credits No subscript"
+    "excerpt": "Expand Z-Image Credits &amp; Subscription Teams &amp; Enterprise API Monthly Yearly 20% off Up to 20% off Pay as you go $10 in credits Easy start ~19 Seedance 2.5 5-second videos at 480p, without reference video. Estimates are alternatives, not combined allowances. ~389 GPT Image 2.6 Flare, low quality, 1024 × 1024, short text prompt, no input images. Actual token usage varies. Estimates are alternatives, not combined allowances. ~333 Ideogram 4.6 Low quality, 2K, text to image. Estimates are alternatives, not combined allowances. — Nano Banana 2.1 1K, text to image. Estimates are alternatives, not combined allowances. $10 $25 $50 $100 $ $10 to $1,000 Buy credits Buy credits Buy credits No s"
    }
   },
   "ima": {
@@ -1777,7 +1777,7 @@
    "name": "即时设计",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1811,7 +1811,7 @@
    "name": "Krea AI",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1819,13 +1819,13 @@
      "url": "https://krea.ai/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 69
+     "tokens": 56
     }
    ],
    "best": {
     "url": "https://krea.ai/pricing",
-    "tokens": 69,
-    "excerpt": "eground/10 dark:[a&amp;]:hover:bg-foreground/15 tabular-nums\"> -20% ~32 Seedance 2.5 videos ~128 Nano Banana Pro images $24.95 $19.99 $2.00 / 1K units svg:not([data-icon])]:px-3 has-[>[data-icon=inline-start]]:ps-3 has-[>[data-icon=inline-end]]:pe-3 col-start-2 row-start-2 mt-6 self-end justify-self-end\" type=\"button\"> Sign in required 5,000 compute units ~16 Seedance 2.5 videos ~64 Nano Banana Pro images $12.00 $2.40 / 1K units svg:not([data-icon])]:px-3 has-[>[data-icon=inline-start]]:ps-3 has-[>[data-icon=inline-end]]:pe-3 col-start-2 row-start-2 mt-6 self-end justify-self-end\" type=\"button\"> Sign in required 2,000 compute units ~6 Seedance 2.5 videos ~25 Nano Banana Pro images $4.99 $2.5"
+    "tokens": 56,
+    "excerpt": "units are valid for 90 days Compute units + 10,000 2K 5K 10K 24K 50K 100K 150K 200K 250K 300K 350K 400K 450K 500K Price $19.99 $24.95 Full price $24.95 svg]:pointer-events-none h-4.5 gap-1 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&amp;>svg]:size-3 rounded-full badge-thermal font-medium text-white\"> 20% off ~32 Seedance 2.5 videos ~400 Nano Banana 2.1 images Valid for 90 days svg:not([data-icon])]:px-4 has-[>[data-icon=inline-start]]:ps-3.75 has-[>[data-icon=inline-end]]:pe-3.75 w-full @md/top-ups:w-auto @md/top-ups:min-w-56 mt-6 @3xl/top-ups:mt-2 "
    }
   },
   "languagetool": {
@@ -1833,7 +1833,7 @@
    "name": "LanguageTool",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1855,7 +1855,7 @@
    "name": "Leonardo AI",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-08",
+   "probed": "2026-12-16",
    "env": "runner",
    "state": "blocked",
    "tried": [

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -5976,315 +5976,90 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "purplegrain-api": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "pythonanywhere-baseusdcearn-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "pythonanywhere-cryptopulse-json-repair": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "pythonanywhere-cryptopulse-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "qsimhealth-public": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "qualequest-governance": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 410,
+   "repo_http": null,
+   "reason": "source HTTP 410"
+  },
+  "queryomega-omega": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "queuesim-public": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "quietstance-productive-opportunity-development": {
+   "attempts": 1,
+   "first_attempt": "2026-12-16",
+   "last_attempt": "2026-12-16",
+   "attemptedAt": "2026-12-16T00:20:27.161Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
   }
  },
  "admitted": [
-  {
-   "slug": "blackcarservice-ride-quotes",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brightkey-education-data",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bulktranscripts-youtube",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "canopyapi-mcp",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chatbase-chatbase",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-blogger-agent",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-browsergpt-agent",
-   "date": "2026-10-26",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-calendar-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-code-interpreter-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-content-calendar-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-gmail-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-google-docs-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-google-sheets-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-instagram-web-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-interviewer-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-leads-discovery-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-music-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-nova-inbox-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-openclaw-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-pdf-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-research-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-slidegen-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-support-agent-admin",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-telegram-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-terminal-command-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-twitter-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "civai-nova-whatsapp-web-agent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "meteor-meteor",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "connic-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "contraption-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cookie-compliance-cookie-consent",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "creativeclaw-creative-claw",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crevio-crevio",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "curie-commerce",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cuvo-website",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datummarket-datum-mcp-server",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dealwize-dealwize",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dijin-memory",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dockai-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "encorehq-encore",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "everypage-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fastaf-fastaf",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fastgpu-fastgpu",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "finalpeace-estate-planning",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "firecms-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "flow2-flow2",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "flowleap-flowleap",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "g3m-g3m",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getbasin-basin",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getclippy-clippy",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "getlasso-mcp",
-   "date": "2026-10-27",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "getrefine-refine",
    "date": "2026-10-27",
@@ -23978,6 +23753,312 @@
    "date": "2026-12-15",
    "source_http": 200,
    "repo_http": 200
+  },
+  {
+   "slug": "pulsemcp-appsignal",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pumpgtm-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "punchlistworks-site",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "puppetflow-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "puppetry-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "purchaseplus-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "puter-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "putroots-putroots",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pv-solaire-energie-devis-solaire",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pvpwire-pvpwire",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pyloapp-pylo",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "pyunto-diary",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "pyunto-time-management",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "qarera-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qencode-qencode",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "qevrulan-lockzone",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qomvia-qomvia",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qovery-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qr-top-qr-top",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qrcodekit-qrcodekit",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qretro-retro",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qronoplay-qronoplay",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qruuk-qruuk",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quailos-quailos",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qualisend-email-verification",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qualityclouds-mcp-server-qualityclouds",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "quallaa-quallaa",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qualyhq-qualy",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quantamentry-quantamentry",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quantape-markets",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quantlix-content",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "quantradin-quantradin",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quantral-sentiment",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quanttogo-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "quantum-expectations-quantum-expectations",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quayutec-quayutec",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "qubitsok-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quelvio-mcp-server",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "queryinbox-queryinbox",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "querylines-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "querysail-gsc",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "quicks3-quicks3",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quicksnip-mcp",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quietfailures-quiet-failures",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quranmajeed-time-prayer-times",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "quriovai-quriov",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "rackwarehouse-fitment",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "radar-cnpj-radar-cnpj",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "radikabunavi-japan-stock-edinet",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "radveo-radveo",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "rafeblandford-career",
+   "date": "2026-12-16",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."
