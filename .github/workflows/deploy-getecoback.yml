@@ -27,6 +27,8 @@ on:
       - "sites/getecoback/tools/**"
       - "sites/getecoback/data/**"
       - "sites/getecoback/src/**"
+      - "sites/getecoback/templates/**"
+      - "sites/getecoback/mcp/**"
       - "sites/getecoback/components/**"
       - "sites/getecoback/wrangler.jsonc"
       - "tools/verify_getecoback.py"
