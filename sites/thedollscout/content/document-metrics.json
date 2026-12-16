@@ -2,15 +2,15 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-15T01:01:43.885Z",
+  "generated": "2026-12-16T02:03:28.180Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 41,
+    "doc_view": 27,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 53
+    "doc_ci": 55
   },
   "daily": [
     {
@@ -62,36 +62,11 @@
       "d": "2026-11-19",
       "ev": "doc_view",
       "n": 12
-    },
-    {
-      "d": "2026-11-18",
-      "ev": "doc_view",
-      "n": 14
     }
   ],
   "pages": [
     {
       "path": "/de/document-tools",
-      "n": 3
-    },
-    {
-      "path": "/methodology",
-      "n": 3
-    },
-    {
-      "path": "/open-source/whisper",
-      "n": 3
-    },
-    {
-      "path": "/videos/shotcut",
-      "n": 3
-    },
-    {
-      "path": "/collectors",
-      "n": 2
-    },
-    {
-      "path": "/document-privacy",
       "n": 2
     },
     {
@@ -99,15 +74,7 @@
       "n": 2
     },
     {
-      "path": "/open-source",
-      "n": 2
-    },
-    {
-      "path": "/open-source/ollama",
-      "n": 2
-    },
-    {
-      "path": "/open-source/upscayl",
+      "path": "/open-source/whisper",
       "n": 2
     },
     {
@@ -115,16 +82,8 @@
       "n": 2
     },
     {
-      "path": "/videos",
-      "n": 2
-    },
-    {
-      "path": "/videos/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/zh/document-tools",
-      "n": 2
+      "path": "/collectors",
+      "n": 1
     },
     {
       "path": "/de/ai-text-summarizer",
@@ -143,6 +102,26 @@
       "n": 1
     },
     {
+      "path": "/document-privacy",
+      "n": 1
+    },
+    {
+      "path": "/methodology",
+      "n": 1
+    },
+    {
+      "path": "/open-source",
+      "n": 1
+    },
+    {
+      "path": "/open-source/ollama",
+      "n": 1
+    },
+    {
+      "path": "/open-source/upscayl",
+      "n": 1
+    },
+    {
       "path": "/pdf-to-text",
       "n": 1
     },
@@ -151,7 +130,23 @@
       "n": 1
     },
     {
+      "path": "/videos",
+      "n": 1
+    },
+    {
+      "path": "/videos/shotcut",
+      "n": 1
+    },
+    {
+      "path": "/videos/upscayl",
+      "n": 1
+    },
+    {
       "path": "/zh/ai-audio-to-text",
+      "n": 1
+    },
+    {
+      "path": "/zh/document-tools",
       "n": 1
     },
     {
@@ -166,7 +161,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 34
+      "n": 20
     },
     {
       "ref": "m.baidu.com",
@@ -180,27 +175,23 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 49
+      "n": 47
     },
     {
       "path": "/llms-full.txt",
       "n": 11
     },
     {
-      "path": "/llms.txt",
-      "n": 10
-    },
-    {
-      "path": "/delivery-evidence",
-      "n": 9
-    },
-    {
       "path": "/de/delivery-evidence",
       "n": 8
     },
     {
-      "path": "/zh/delivery-evidence",
-      "n": 5
+      "path": "/llms.txt",
+      "n": 8
+    },
+    {
+      "path": "/delivery-evidence",
+      "n": 7
     },
     {
       "path": "/de/compare-pdf-text",
@@ -212,6 +203,10 @@
     },
     {
       "path": "/zh/compare-pdf-text",
+      "n": 4
+    },
+    {
+      "path": "/zh/delivery-evidence",
       "n": 4
     },
     {
@@ -554,19 +549,19 @@
     },
     {
       "claimed_agent": "GPTBot",
-      "n": 115
+      "n": 114
     },
     {
       "claimed_agent": "Amazonbot",
-      "n": 16
-    },
-    {
-      "claimed_agent": "YandexBot",
       "n": 14
     },
     {
+      "claimed_agent": "YandexBot",
+      "n": 12
+    },
+    {
       "claimed_agent": "Googlebot",
-      "n": 4
+      "n": 3
     },
     {
       "claimed_agent": "PerplexityBot",
@@ -574,10 +569,6 @@
     },
     {
       "claimed_agent": "Applebot",
-      "n": 1
-    },
-    {
-      "claimed_agent": "Bingbot",
       "n": 1
     },
     {
@@ -589,7 +580,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 34
+        "doc_view": 20
       }
     },
     {
@@ -600,7 +591,7 @@
       }
     }
   ],
-  "homepage_views": 7,
+  "homepage_views": 5,
   "dedicated_tool_views": 8,
   "homepage_selections": {
     "portrait": 0,
@@ -616,7 +607,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 18,
+  "resource_views": 10,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -655,6 +646,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 15,
-  "query_rows_read": 9461
+  "tool_views": 13,
+  "query_rows_read": 9261
 }
