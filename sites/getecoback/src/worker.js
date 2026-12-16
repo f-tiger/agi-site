@@ -33,6 +33,7 @@ import {LAUNDRY_ENTRY_TOOL, LAUNDRY_ENTRY_URL} from './laundry-mcp-entry.mjs';
 import {COMPLETE_MCP_WEEK_SQL, completedMcpReports} from './mcp-adoption.mjs';
 import {legacyMcpVersion, mcpRequestProtocol, SERVER_INFO_KEY, SUPPORTED_MCP_VERSIONS} from './mcp-protocol.mjs';
 import {mcpClientSignal} from './mcp-client-signal.mjs';
+import {buildOpenApiSpec, MCP_OBSERVABILITY_SQL, mcpArgShape, summarizeMcpObservability} from './mcp-openapi.mjs';
 // The browser module guards DOM setup with typeof document; its pure decision
 // function is also the MCP contract, so the two surfaces cannot route differently.
 import {decide as decideMoisture} from '../site/assets/moisture-decision.mjs';
@@ -396,7 +397,7 @@ async function serveAsset(request, env, pathname, ctx) {
   }
   if ((headers.get("content-type") || "").includes("text/html")) {
     const mdHref = pathname === "/" ? "/index.md" : pathname.endsWith(".html") ? pathname.slice(0, -5) + ".md" : "";
-    const links = ['</.well-known/ai-catalog.json>; rel="ai-catalog"', '</.well-known/mcp.json>; rel="mcp-server"'];
+    const links = ['</.well-known/ai-catalog.json>; rel="ai-catalog"', '</.well-known/mcp.json>; rel="mcp-server"', '</.well-known/openapi.json>; rel="service-desc"; type="application/json"'];
     if (mdHref) links.unshift(`<https://getecoback.com${mdHref}>; rel="alternate"; type="text/markdown"`);
     headers.set("link", links.join(", "));
     headers.set("vary", "Accept");
@@ -1064,11 +1065,13 @@ async function trendCompute(env, auditOnly) {
       WHERE valid_meta IS NOT NULL GROUP BY tool ORDER BY n DESC LIMIT 10
     `).all();
     const recentMcp = await env.EVENTS.prepare(COMPLETE_MCP_WEEK_SQL).all();
+    const mcpObsRows = await env.EVENTS.prepare(MCP_OBSERVABILITY_SQL).all().catch(() => ({ results: [] }));
     const {completeWeek, compactCompleteWeek, n90CompactCompleteWeek, clientCompleteWeek, laundryCompleteWeek} =
       completedMcpReports(recentMcp.results?.[0]);
     return new Response(JSON.stringify({
       events: ev.results || [], pages: pg.results || [], zero_hits: zh.results || [],
       refs: refs.results || [], mcp: mcp.results || [],
+      mcp_observability: summarizeMcpObservability(mcpObsRows.results || []),
       mcp_complete_week: completeWeek,
       mcp_client_complete_week: clientCompleteWeek,
       mcp_compact_complete_week: compactCompleteWeek,
@@ -1085,7 +1088,7 @@ async function trendCompute(env, auditOnly) {
 // MCP server (Model Context Protocol, stateless Streamable HTTP).
 // Each tool returns a usable answer with sources. Publication, calls, website
 // visits and merchant activity are observed separately.
-const MCP_VERSION = "1.25.0";
+const MCP_VERSION = "1.26.0";
 const LEGACY_MCP_TOOLS = [
   drainTool,
   // AI-era round 2026-08-29: the decision LAYER above the per-device
@@ -1216,6 +1219,7 @@ const LEGACY_MCP_TOOLS = [
   },
 ];
 const MCP_TOOLS = [...LEGACY_MCP_TOOLS, ...expandedTools];
+const MCP_TOOL_BY_NAME = new Map(MCP_TOOLS.map(t => [t.name, t]));
 const CURATED_TOOLS = buildCuratedTools(MCP_TOOLS);
 
 const LEGACY_TASK_EQUIVALENTS = new Map([
@@ -1687,7 +1691,8 @@ async function handleMcp(request, env, url) {
   }
   const profileValues = url.searchParams.getAll("profile");
   const compact = url.pathname === "/mcp/v1" && profileValues.length === 1 && profileValues[0] === "compact";
-  const curated = url.pathname === "/mcp/v1" && profileValues.length === 1 && profileValues[0] === "curated";
+  const curated = (url.pathname === "/mcp/curated" && profileValues.length === 0) ||
+    (url.pathname === "/mcp/v1" && profileValues.length === 1 && profileValues[0] === "curated");
   const serverInfo = {name:"hvac-btu-heat-klimaanlage", version:MCP_VERSION};
   const reply = result => mcpJson(id, protocol.modern ? {
     ...result,
@@ -1789,7 +1794,7 @@ async function handleMcp(request, env, url) {
         result = {...result, structuredContent, content:[{type:"text", text:JSON.stringify(structuredContent,null,2)}]};
       }
       if (curated && !result.isError) {
-        const interactiveUrl = interactiveUrlFor(name, result.structuredContent);
+        const interactiveUrl = interactiveUrlFor(name, result.structuredContent, args);
         if (interactiveUrl) {
           if (result.structuredContent && typeof result.structuredContent === "object") {
             const structuredContent = {...result.structuredContent, interactive_url:interactiveUrl};
@@ -1810,7 +1815,7 @@ async function handleMcp(request, env, url) {
       // pre-registered "any real third-party call expands the tool set" would
       // have fired on health probes. Probes are recorded separately so the
       // listing's liveness stays visible without polluting the adoption metric.
-      const known = compact || curated || MCP_TOOLS.some((t) => t.name === name);
+      const known = compact || curated || MCP_TOOL_BY_NAME.has(name);
       try {
         // The daily eco-mcp-smoke workflow calls every tool with canned args;
         // it now identifies itself (getecoback-ci UA) and is not adoption.
@@ -1819,8 +1824,10 @@ async function handleMcp(request, env, url) {
           ["x-probe", "dnt", "sec-gpc"].some(header => request.headers.get(header) === "1");
         const successful = known && !result.isError;
         if (env.EVENTS && !quiet && evUaClass(mcpUa) !== "ci") {
+          const schemaProps = known ? MCP_TOOL_BY_NAME.get(name)?.inputSchema?.properties : null;
+          const shapeRef = successful ? mcpArgShape(name, schemaProps, args) : "";
           await env.EVENTS.prepare(
-            "INSERT INTO ev (day, name, page, ref, meta, country, ua_class) VALUES (date('now'), ?, '/mcp', '', ?, '', ?)"
+            "INSERT INTO ev (day, name, page, meta, ua_class, ref, country) VALUES (date('now'), ?, '/mcp', ?, ?, ?, '')"
           ).bind(
             successful ? "mcp_call" : "mcp_probe",
             JSON.stringify({
@@ -1838,7 +1845,8 @@ async function handleMcp(request, env, url) {
               ...(successful ? {mcp_client_signal:mcpClientSignal(protocol.clientInfo, mcpUa)} : {}),
               ua: mcpUa.slice(0, 80),
             }),
-            evUaClass(mcpUa)
+            evUaClass(mcpUa),
+            shapeRef
           ).run();
         }
       } catch (e) { /* telemetry must never break the tool */ }
@@ -1849,6 +1857,100 @@ async function handleMcp(request, env, url) {
   }
   if (!protocol.modern && method === "ping") return reply({});
   return mcpError(id, -32601, "Method not found", protocol.modern ? 404 : 200);
+}
+
+async function handleOpenApi(request, env, url) {
+  const cors = {
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, accept, dnt, sec-gpc, x-probe",
+  };
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: cors });
+  }
+  if ((url.pathname === "/.well-known/openapi.json" || url.pathname === "/api/v1/openapi.json") && request.method === "GET") {
+    return json(
+      buildOpenApiSpec(CURATED_TOOLS, MCP_VERSION, CATALOG_TOOLS.length),
+      200,
+      { ...cors, "cache-control": "public, max-age=3600" }
+    );
+  }
+  if (url.pathname === "/api/v1/tools" && request.method === "GET") {
+    return json(
+      {
+        version: MCP_VERSION,
+        mcp_curated_url: "https://getecoback.com/mcp/curated",
+        mcp_registry_url: "https://getecoback.com/mcp/v1?profile=curated",
+        openapi_url: "https://getecoback.com/.well-known/openapi.json",
+        catalogue_total: CATALOG_TOOLS.length,
+        distinct_total: DISTINCT_TASK_TOTAL,
+        commercial_links: false,
+        tools: CURATED_TOOLS,
+      },
+      200,
+      { ...cors, "cache-control": "public, max-age=300" }
+    );
+  }
+  if (url.pathname === "/api/v1/calculate") {
+    if (request.method !== "POST") {
+      return json({ ok: false, error: "method_not_allowed" }, 405, { ...cors, allow: "POST, OPTIONS", "cache-control": "no-store" });
+    }
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ ok: false, error: "bad_json" }, 400, { ...cors, "cache-control": "no-store" });
+    }
+    const toolName = typeof body?.tool === "string" ? body.tool.trim() : "";
+    const rawArgs = body?.arguments && typeof body.arguments === "object" && !Array.isArray(body.arguments) ? body.arguments : {};
+    if (!toolName || (!MCP_TOOL_BY_NAME.has(toolName) && toolName !== finderName)) {
+      return json({ ok: false, error: "unknown_tool", available_endpoint: "https://getecoback.com/api/v1/tools" }, 400, { ...cors, "cache-control": "no-store" });
+    }
+    const result = toolName === finderName
+      ? compactSearch(CATALOG_INDEX, rawArgs)
+      : await mcpCallTool(toolName, rawArgs, env);
+    if (result.isError) {
+      return json({ ok: false, error: "invalid_arguments", message: result.content?.[0]?.text || "Invalid arguments" }, 400, { ...cors, "cache-control": "no-store" });
+    }
+    const interactiveUrl = interactiveUrlFor(toolName, result.structuredContent, rawArgs);
+    const citationUrl = result.structuredContent?.citation_url || result.structuredContent?.guide_url || null;
+    try {
+      const apiUa = request.headers.get("user-agent") || "";
+      const quiet = url.searchParams.get("__probe") === "1" ||
+        ["x-probe", "dnt", "sec-gpc"].some(h => request.headers.get(h) === "1");
+      if (env && env.EVENTS && !quiet && evUaClass(apiUa) !== "ci") {
+        const schemaProps = MCP_TOOL_BY_NAME.get(toolName)?.inputSchema?.properties || null;
+        const shapeRef = mcpArgShape(toolName, schemaProps, rawArgs);
+        await env.EVENTS.prepare(
+          "INSERT INTO ev (day, name, page, meta, ua_class, ref, country) VALUES (date('now'), 'mcp_call', '/mcp', ?, ?, ?, '')"
+        ).bind(
+          JSON.stringify({
+            tool: toolName,
+            outcome: "complete",
+            mcp_profile: "openapi",
+            mcp_client_signal: mcpClientSignal(undefined, apiUa),
+            ua: apiUa.slice(0, 80),
+          }),
+          evUaClass(apiUa),
+          shapeRef
+        ).run();
+      }
+    } catch { /* telemetry never blocks calculation */ }
+    return json(
+      {
+        ok: true,
+        version: MCP_VERSION,
+        tool: toolName,
+        result: result.structuredContent || null,
+        text: result.content?.[0]?.text || "",
+        citation_url: citationUrl,
+        interactive_url: interactiveUrl,
+      },
+      200,
+      { ...cors, "cache-control": "no-store" }
+    );
+  }
+  return null;
 }
 
 // 引荐来源分类(2026-09-15「舰队相互学习」):tools/fleet/ref_sources.txt 是唯一权威,
@@ -2166,6 +2268,15 @@ export default {
     // listings from needing another worker change. /mcp.html stays a page.
     if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
       return handleMcp(request, env, url);
+    }
+    if (
+      url.pathname === "/.well-known/openapi.json" ||
+      url.pathname === "/api/v1/openapi.json" ||
+      url.pathname === "/api/v1/tools" ||
+      url.pathname === "/api/v1/calculate"
+    ) {
+      const openApiResp = await handleOpenApi(request, env, url);
+      if (openApiResp) return openApiResp;
     }
     if (["/api/subscribe", "/api/sub2"].includes(url.pathname) && request.method === "POST") {
       return Response.json({ error: "Anmeldungen zum Hitze-Radar sind pausiert." }, {status: 503, headers: {"Cache-Control": "no-store"}});

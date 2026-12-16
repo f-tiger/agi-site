@@ -141,9 +141,11 @@
    },
    "cannibalization": "heizluefter-stromsparend (dust on glowing wire, one sentence), heizluefter-schaltet-sich-aus (safety sentence) — link both",
    "monetisation": "diagnosis-first shelf per the won growatt pattern (eco-growatt-diagnosis-0925): cleaning aid first, a thermostat heater as the replacement slot",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Find a manufacturer manual or safety source for the first-use smell before stating it; otherwise leave that paragraph out. Safety wording as schaltet-sich-aus: unplug on smoke, no DIY repair."
+   "next_action": "Find a manufacturer manual or safety source for the first-use smell before stating it; otherwise leave that paragraph out. Safety wording as schaltet-sich-aus: unplug on smoke, no DIY repair.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "hygrometer-testen-salz",
@@ -618,9 +620,11 @@
    },
    "cannibalization": "luftentfeuchter-keller mentions continuous drain briefly; this guide focuses on hose diameter (10/12 mm), airlock kinks, and external condensate pumps.",
    "monetisation": "Exact-SKU drain hose + external condensate pump + hygrometer (Amazon.de DE tag).",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Verify exact hose inner diameters (10 mm / 12 mm) from Trotec TTK and Meaco Arete manuals before drafting."
+   "next_action": "Verify exact hose inner diameters (10 mm / 12 mm) from Trotec TTK and Meaco Arete manuals before drafting.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "danfoss-ventil-adapter-erkennen",
@@ -637,9 +641,11 @@
    },
    "cannibalization": "smarte-heizkoerperthermostate-lohnen-sich covers ROI & hub choice; this page is purely valve-flange identification.",
    "monetisation": "Danfoss RA/RAV/RAVL metal adapter set (/dp/B0H9Y22N91) + smart thermostat heads (FRITZ! 302, tado X, Homematic IP Evo).",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Cross-check official Danfoss flange diameters (23 mm RA, 34 mm RAV, 26 mm RAVL) from manufacturer compatibility chart."
+   "next_action": "Cross-check official Danfoss flange diameters (23 mm RA, 34 mm RAV, 26 mm RAVL) from manufacturer compatibility chart.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "luftentfeuchter-vereist-im-keller",
@@ -656,9 +662,11 @@
    },
    "cannibalization": "luftentfeuchter-zieht-kein-wasser covers empty tank causes broadly; this addresses ice formation and hot-gas vs circulation defrost.",
    "monetisation": "Bluetooth cellar hygrometer (TP357/Govee H5075) + adsorption dehumidifier (Meaco DD8L Junior / Trotec TTR 57 E).",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Document manufacturer low-temperature operating bands from Meaco and Trotec manuals before publication."
+   "next_action": "Document manufacturer low-temperature operating bands from Meaco and Trotec manuals before publication.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "heizoel-oder-strom-zuheizen-rechner",
@@ -675,9 +683,11 @@
    },
    "cannibalization": "heizkosten-vergleich-rechner compares fan heater, IR panel, and AC COP; this compares whole-flat boiler setback vs zone warming.",
    "monetisation": "Plug-in power meter (PM 231 E), 60–100 W heated blanket (Beurer HD 75), 600 W IR panel (Könighaus P600).",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Use strictly user-entered gas/oil/electricity tariff inputs with transparent kWh conversion factors."
+   "next_action": "Use strictly user-entered gas/oil/electricity tariff inputs with transparent kWh conversion factors.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "waermepumpentrockner-filter-reinigen-stromverbrauch",
@@ -694,9 +704,11 @@
    },
    "cannibalization": "waeschetrockner-oder-luftentfeuchter compares drying methods; this diagnoses slow/high-kWh cycles on existing heat-pump dryers.",
    "monetisation": "Plug-in energy meter (PM 231 E) + verified replacement plinth filter / Bosch care accessories.",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Cite Bosch WQG235D00 / WTH83V03 official German care manuals already verified in data/product-catalog.json."
+   "next_action": "Cite Bosch WQG235D00 / WTH83V03 official German care manuals already verified in data/product-catalog.json.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "kaffeevollautomat-entkalken-wasserhaerte",
@@ -751,9 +763,11 @@
    },
    "cannibalization": "smarte-heizkoerperthermostate-lohnen-sich covers buying/ROI; this is post-install battery & valve-pin troubleshooting.",
    "monetisation": "Metal Danfoss adapter set (B0H9Y22N91) + FRITZ!Smart Thermo 302 (B0G2T5J493) replacement slot.",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Cite official AVM FRITZ!Smart Thermo 302 / DECT 302 battery and DECT polling documentation."
+   "next_action": "Cite official AVM FRITZ!Smart Thermo 302 / DECT 302 battery and DECT polling documentation.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "steckdosenthermostat-infrarotheizung-einstellen",
@@ -769,9 +783,11 @@
    },
    "cannibalization": "infrarotheizung-thermostat covers buying choice & restart safety; this covers hysteresis and sensor placement.",
    "monetisation": "Socket thermostat (B0193J499Q) + power meter (PM 231 E) + 600 W IR panel (B0BWFPKH28).",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Cite manufacturer restart/safety notes from Könighaus and Brennenstuhl/thermostat documentation."
+   "next_action": "Cite manufacturer restart/safety notes from Könighaus and Brennenstuhl/thermostat documentation.",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "kondenswasser-rollladenkasten-daemmen",
@@ -807,9 +823,11 @@
    },
    "cannibalization": "luftbefeuchter-ratgeber compares models; this explains winter absolute-humidity physics and hygiene limits.",
    "monetisation": "Hygrometer (TFA / TP50) + verified evaporative humidifiers & replacement wicks in produkte.html.",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Cite Umweltbundesamt / Verbraucherzentrale indoor relative-humidity guidance (40–60 % target band)."
+   "next_action": "Cite Umweltbundesamt / Verbraucherzentrale indoor relative-humidity guidance (40–60 % target band).",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   },
   {
    "slug": "standby-stromfresser-messen-checkliste",
@@ -826,9 +844,11 @@
    },
    "cannibalization": "strom-sparen-haushalt is a broad overview; this is an actionable measurement protocol for cyclic vs constant loads.",
    "monetisation": "Brennenstuhl PM 231 E (/dp/B007459MH6) + switchable power strips.",
-   "status": "queued",
+   "status": "built",
    "blocked_by": "",
-   "next_action": "Align calculation examples with strommessung_hochrechnen MCP tool (watt-hour extrapolation to annual EUR)."
+   "next_action": "Align calculation examples with strommessung_hochrechnen MCP tool (watt-hour extrapolation to annual EUR).",
+   "built": "2026-12-16",
+   "bet": "eco-dach-richness-1216"
   }
  ]
 }

@@ -57,7 +57,8 @@ KNOWN_WORKER_ROUTES = {
     "/_t", "/api/ev", "/api/heat", "/api/feuchte", "/api/strom", "/api/top",
     "/api/trend", "/api/pulse", "/api/geo", "/api/mcp-tools", "/api/video-growth",
     "/api/meter-referral", "/api/distribution-growth", "/api/verified-ecoback-brands",
-    "/mcp", "/mcp/v1", "/auth/account", "/go", "/go-youtube", "/go-tiktok",
+    "/api/v1/openapi.json", "/api/v1/tools", "/api/v1/calculate", "/.well-known/openapi.json",
+    "/mcp", "/mcp/v1", "/mcp/curated", "/auth/account", "/go", "/go-youtube", "/go-tiktok",
     "/winter", "/entfeuchter", "/luftentfeuchter", "/keller-feucht",
     "/thermostat-check", "/waesche-kosten", "/fenster-tiktok", "/keller-tiktok",
 }

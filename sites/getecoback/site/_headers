@@ -19,6 +19,24 @@
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
 
+/members.html*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+
+/en/members.html*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+
+/it/members.html*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+
 # FLEET-GA4-HEADERS
 /analytics-assets/frame.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
@@ -77,6 +95,8 @@
 /assets/*.mjs
   Cache-Control: public, max-age=3600
 /assets/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.svg
   Cache-Control: public, max-age=31536000, immutable
 /css/*.css
   Cache-Control: public, max-age=86400

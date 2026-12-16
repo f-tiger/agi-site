@@ -93,4 +93,67 @@ if(root){
   });
   copy.hidden = false;
  }
+
+ const tray = root.querySelector('[data-compare-tray]');
+ const checks = [...root.querySelectorAll('[data-compare-check]')];
+ if (tray && checks.length) {
+  const cols = tray.querySelector('[data-compare-cols]');
+  const countNode = tray.querySelector('[data-compare-count]');
+  const clearBtn = tray.querySelector('[data-compare-clear]');
+  const selectedIds = [];
+  const syncTray = () => {
+   if (!selectedIds.length) {
+    tray.hidden = true;
+    cols.replaceChildren();
+    return;
+   }
+   tray.hidden = false;
+   countNode.textContent = `${selectedIds.length} ${selectedIds.length === 1 ? 'Modell' : 'Modelle'} im Direktvergleich (max. 3)`;
+   const items = selectedIds.map(id => {
+    const cb = checks.find(c => c.dataset.compareId === id);
+    const card = cb?.closest('[data-product-card]');
+    if (!card) return null;
+    const box = document.createElement('div');
+    box.className = 'pc-compare-col';
+    const title = document.createElement('strong');
+    title.textContent = cb.dataset.compareName || '';
+    const role = document.createElement('div');
+    role.textContent = cb.dataset.compareRole || '';
+    const lim = document.createElement('div');
+    lim.style.color = '#cbd5e1';
+    lim.style.marginTop = '4px';
+    lim.textContent = 'Grenze: ' + (cb.dataset.compareLimit || '');
+    const jump = document.createElement('a');
+    jump.href = '#' + card.id;
+    jump.textContent = 'Zur Modellkarte ↑';
+    box.append(title, role, lim, jump);
+    return box;
+   }).filter(Boolean);
+   cols.replaceChildren(...items);
+  };
+  for (const cb of checks) {
+   cb.closest('.pc-compare-toggle')?.removeAttribute('hidden');
+   cb.addEventListener('change', () => {
+    const id = cb.dataset.compareId;
+    if (cb.checked) {
+     if (selectedIds.length >= 3) {
+      const oldest = selectedIds.shift();
+      const oldCb = checks.find(c => c.dataset.compareId === oldest);
+      if (oldCb) oldCb.checked = false;
+     }
+     if (!selectedIds.includes(id)) selectedIds.push(id);
+    } else {
+     const idx = selectedIds.indexOf(id);
+     if (idx !== -1) selectedIds.splice(idx, 1);
+    }
+    syncTray();
+   });
+  }
+  clearBtn?.addEventListener('click', () => {
+   selectedIds.length = 0;
+   for (const cb of checks) cb.checked = false;
+   syncTray();
+  });
+ }
 }
+

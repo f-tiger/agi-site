@@ -39,3 +39,19 @@
 .short-player button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:1rem;padding:1rem;cursor:pointer}
 .short-player iframe{width:100%;height:100%;border:0}
 .eco-shorts small{display:block;margin:.6rem 0}
+.wh-subchip-row:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:-.35rem 0 .85rem;padding:.6rem .75rem;background:#eef6fb;border-radius:.55rem}
+.wh-subchip-label{font-size:.83rem;font-weight:700;color:#153245;margin-right:.25rem}
+.wh-subchip{min-height:38px;padding:.38rem .75rem;border:1px solid #0a4d7a;border-radius:999px;background:#fff;color:#0a4d7a;font:inherit;font-size:.83rem;font-weight:650;cursor:pointer}
+.wh-subchip[aria-pressed="true"],.wh-subchip:hover{background:#065f46;border-color:#065f46;color:#fff}
+.wh-picks-wrap{margin:.65rem 0 .85rem;padding:.75rem;background:#fff;border:1px solid #b7dfd0;border-radius:.55rem}
+.wh-picks-kicker{display:block;font-size:.78rem;color:#475569;margin-bottom:.5rem}
+.wh-picks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem}
+.wh-pick-card{padding:.7rem .8rem;border:1px solid #d1e3ec;border-radius:.5rem;background:#f8fbfd;display:flex;flex-direction:column;gap:.3rem}
+.wh-pick-badge{font-size:.75rem;font-weight:700;color:#065f46;background:#dcfce7;padding:.15rem .5rem;border-radius:999px;align-self:flex-start}
+.wh-pick-name{font-size:.92rem;color:#0f172a}
+.wh-pick-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:.25rem;padding:.35rem .7rem;border-radius:.45rem;background:#0a4d7a;color:#fff!important;font-size:.83rem;font-weight:700;text-decoration:none}
+.wh-diag-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.9rem;margin:1rem 0}
+.wh-diag-card{margin:0;padding:.75rem;border:1px solid #cfe0ea;border-radius:.65rem;background:#f8fafc}
+.wh-diag-card img{width:100%;height:auto;display:block;border-radius:.4rem}
+.wh-diag-card figcaption{margin-top:.5rem;font-size:.85rem;font-weight:700}
+

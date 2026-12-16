@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-labelledby="t-keller d-keller" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-keller">Luftentfeuchter-Leistungsabfall bei 10 °C Keller vs. 20 °C Wohnraum vs. 30 °C Nennwert</title>
+  <desc id="d-keller">Dokumentierte Herstellerwerte in Litern pro 24 Stunden für Kompressor- und Adsorptionsgeräte.</desc>
+  <rect width="780" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Realer Wasserentzug (L / 24 h): Warum die 30-°C-Kartonangabe im Keller nicht gilt</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Dokumentierte Hersteller-Messpunkte bei 60 % rF (Keller / Wohnraum) gegenüber Nennklasse (30 °C / 80 % rF)</text>
+
+  <!-- Grid -->
+  <line x1="180" y1="84" x2="730" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="180" y1="158" x2="730" y2="158" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="180" y1="232" x2="730" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Row 1: 10 C Keller -->
+  <text x="24" y="102" font-size="13" font-weight="700" fill="#0f172a">10 °C / 60 % rF</text>
+  <text x="24" y="118" font-size="11" fill="#0369a1">Ungeheizter Keller</text>
+  <rect x="180" y="88" width="88" height="20" rx="4" fill="#38bdf8"/>
+  <text x="276" y="103" font-size="11" font-weight="600" fill="#0f172a">1,97 L/Tag · Kompressor 12L (Arete Two 12L, 111 W)</text>
+  <rect x="180" y="113" width="153" height="18" rx="4" fill="#0284c7"/>
+  <text x="341" y="126" font-size="11" fill="#334155">3,40 L/Tag · Kompressor 20L (Arete One 20L, 180 W)</text>
+  <rect x="180" y="135" width="360" height="18" rx="4" fill="#d97706"/>
+  <text x="548" y="148" font-size="11" font-weight="700" fill="#92400e">~8,0 L/Tag · Adsorption (DD8L Junior, 330/650 W)</text>
+
+  <!-- Row 2: 20 C Wohnraum -->
+  <text x="24" y="180" font-size="13" font-weight="700" fill="#0f172a">20 °C / 60 % rF</text>
+  <text x="24" y="196" font-size="11" fill="#15803d">Wohnraum / Wäsche</text>
+  <rect x="180" y="168" width="243" height="20" rx="4" fill="#22c55e"/>
+  <text x="431" y="183" font-size="11" font-weight="600" fill="#0f172a">5,40 L/Tag · Kompressor 12L (136 W → effizienter pro Liter)</text>
+  <rect x="180" y="194" width="382" height="20" rx="4" fill="#15803d"/>
+  <text x="570" y="209" font-size="11" font-weight="600" fill="#0f172a">8,50 L/Tag · Kompressor 20L (216 W)</text>
+
+  <!-- Row 3: 30 C Prospektwert -->
+  <text x="24" y="254" font-size="13" font-weight="700" fill="#64748b">30 °C / 80 % rF</text>
+  <text x="24" y="270" font-size="11" fill="#64748b">Karton-Nennklasse</text>
+  <rect x="180" y="242" width="540" height="22" rx="4" fill="#cbd5e1"/>
+  <text x="192" y="257" font-size="11" font-weight="600" fill="#334155">12 L bis 20 L / Tag Nennklasse — kommt in deutschen Kellern im Winter praktisch nie vor</text>
+
+  <rect x="24" y="286" width="732" height="30" rx="6" fill="#eff6ff"/>
+  <text x="36" y="305" font-size="11.5" font-weight="600" fill="#1e3a8a">Faustregel nach Datenblatt: Unter 12 °C Dauertemperatur Adsorption prüfen · Ab 15 °C arbeitet der Kompressor deutlich stromsparender pro Liter.</text>
+</svg>

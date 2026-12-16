@@ -39,6 +39,8 @@ Wenn du die Feuchte noch nicht gemessen hast, [miss zuerst Temperatur und relati
 
 **Kurz gesagt:** **10 oder 20 Liter sind Nennwerte, keine Zusage für deinen Keller.** Beim MeacoDry Arete One 20L nennt der Hersteller 3,4 L/Tag bei 10 °C und 60 % r. F., aber 8,5 L/Tag bei 20 °C und derselben Feuchte. Das sind Herstellerwerte, kein EcoBack-Test. Vergleiche passende Leistungs- und Verbrauchsdaten statt pauschal größer zu kaufen. Unter 15 °C ist Adsorption nicht automatisch die richtige Wahl. Die vorhandene Entscheidungshilfe mit Quellentabelle und der [Vergleich für kalte Keller](https://getecoback.com/guide/luftentfeuchter-keller.html#kalter-keller) helfen weiter.
 
+**Technische Übersicht:** Warum „20 Liter/Tag“ im ungeheizten Keller täuscht: Hersteller-Nennwerte gelten meist bei 30 °C / 80 % rF. Unter 12 °C bricht der Kompressor-Entzug stark ein (Quellen: Meaco & Trotec Datenblätter DE).
+
 ## Luftentfeuchter auswählen: welcher Einsatzort?
 
 - [Kalter Keller: Leistung bei 10–15 °C und Ablauf vergleichen](https://getecoback.com/guide/luftentfeuchter-keller.html#kalter-keller).

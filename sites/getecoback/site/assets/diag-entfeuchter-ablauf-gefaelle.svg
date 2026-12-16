@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" role="img" aria-labelledby="t-ablauf d-ablauf" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-ablauf">Luftentfeuchter-Entwässerung: Tank, Schwerkraft-Gefälle und Kondensatpumpe</title>
+  <desc id="d-ablauf">Drei Einbausituationen im Keller mit Höhenlage des Ablaufs.</desc>
+  <rect width="780" height="290" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Dauerablauf vor dem Kauf klären: Wo liegt dein Abfluss im Keller?</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Ohne eingebaute Pumpe darf der Schlauch an keiner Stelle über die Höhe des Geräteauslasses steigen</text>
+
+  <!-- Panel 1: Tank -->
+  <g transform="translate(24,72)">
+    <rect width="232" height="194" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#0f172a">1. Interner Wassertank</text>
+    <rect x="80" y="46" width="72" height="92" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <rect x="88" y="96" width="56" height="34" rx="4" fill="#bae6fd"/>
+    <text x="116" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">2,5 – 4,8 L</text>
+    <text x="16" y="158" font-size="11" fill="#334155">✓ Kein Abfluss nötig · Auto-Stopp</text>
+    <text x="16" y="176" font-size="11" fill="#b45309">! Regelmäßig von Hand leeren</text>
+  </g>
+
+  <!-- Panel 2: Gravity Slope -->
+  <g transform="translate(274,72)">
+    <rect width="232" height="194" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#166534">2. Schlauch mit Gefälle</text>
+    <rect x="28" y="46" width="64" height="82" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <path d="M 92 98 L 188 132" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    <rect x="172" y="132" width="38" height="10" rx="2" fill="#475569"/>
+    <text x="148" y="106" font-size="10.5" font-weight="700" fill="#166534">stetig bergab ↓</text>
+    <text x="16" y="158" font-size="11" fill="#334155">✓ Bodenablauf tiefer als Stutzen</text>
+    <text x="16" y="176" font-size="11" fill="#334155">! Schlauch Ø (z. B. 10/12 mm) prüfen</text>
+  </g>
+
+  <!-- Panel 3: Pump uphill -->
+  <g transform="translate(524,72)">
+    <rect width="232" height="194" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#075985">3. Abfluss liegt höher (Waschbecken)</text>
+    <rect x="28" y="64" width="64" height="74" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <path d="M 92 114 C 130 114, 130 52, 178 52 L 194 64" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="6,3"/>
+    <rect x="176" y="64" width="38" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <text x="136" y="46" font-size="10.5" font-weight="700" fill="#0369a1">Pumpe nötig ↑</text>
+    <text x="16" y="158" font-size="11" fill="#334155">✓ Nur mit Kondensatpumpe förderbar</text>
+    <text x="16" y="176" font-size="11" fill="#9f1239">✕ Schwerkraftschlauch läuft nicht hoch</text>
+  </g>
+</svg>

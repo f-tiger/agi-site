@@ -204,6 +204,10 @@ jobs:
           python3 tools/build_floorcare_guide.py
           python3 tools/build_robot_guide.py
           python3 tools/build_humidifier_guide.py
+          python3 tools/build_visual_diagrams.py --selftest
+          python3 tools/build_visual_diagrams.py
+          python3 tools/build_mcp_dach_catalog_suite.py
+          python3 tools/build_category_and_part_pages.py
           python3 tools/test_product_catalog.py
           node --test tools/test_product_category_tools.mjs
           python3 tools/build_product_catalog.py

@@ -4,7 +4,7 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/mcp.html
 
-[Online verbinden](https://getecoback.com/mcp.html#einrichten) · [EcoBack lokal installieren](https://getecoback.com/mcp.html#offline-installation)
+[Kuratiertes 16-Tool-Profil](https://getecoback.com/mcp.html#kuratiert) · [Online verbinden](https://getecoback.com/mcp.html#einrichten) · [EcoBack lokal installieren](https://getecoback.com/mcp.html#offline-installation)
 
 ## Werkzeuge nach Aufgabe finden
 
@@ -14,6 +14,16 @@ Kategorie
 Kategorie wählen
 
 Weitere Werkzeuge anzeigen
+
+**Empfohlen für Claude, Cursor, VS Code, Codex & OpenAPI-Agenten (v1.26.0):** https://getecoback.com/mcp/v1?profile=curated (Kurzalias: https://getecoback.com/mcp/curated, Streamable HTTP, ohne API-Key).
+Enthält **16 kuratierte DACH-Werkzeuge** mit vollständigen MCP-Annotations (Feuchte, 10-°C-Keller, Taupunkt, Wäschekosten, Thermostat-Ventil, Heizleistung, Strommessung, Tarife, BTU, Luftreiniger-Filter, Typenschild-Ersatzteil-Zuordnung & 12-Kategorien-Modellvergleich plus Vollkatalog-Suche für alle 2.032+ Werkzeuge), **4 Offline-Ressourcen** (resources/list), **6 zweisprachige Prompts** (prompts/list) sowie vorausgefüllte Rechner-Links (interactive_url). Keine Affiliate-Links in MCP-Antworten.
+
+Kuratiertes Profil in Cursor installieren
+Kuratiertes Profil in VS Code installieren
+Claude-Befehl kopieren
+
+claude mcp add --transport http ecoback 'https://getecoback.com/mcp/curated'
+Discovery & OpenAPI 3.1: [ai-catalog.json](https://getecoback.com/.well-known/ai-catalog.json) · [mcp.json](https://getecoback.com/.well-known/mcp.json) · [openapi.json](https://getecoback.com/.well-known/openapi.json) · [SKILL.md](https://getecoback.com/SKILL.md)
 
 **Endpoint:** https://getecoback.com/mcp/v1 (Model Context Protocol, Streamable HTTP, keine Authentifizierung). Die Antworten dokumentieren Einheiten, Annahmen und passende Quellen. Viele Rechner verwenden dieselben Formeln wie die [Website](https://getecoback.com/tools.html). Die Website finanziert sich über gekennzeichnete Affiliate-Links.
 

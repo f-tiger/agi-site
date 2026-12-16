@@ -16,6 +16,8 @@ export const CURATED_TOOL_NAMES = [
   'stromtarife_bonus_vergleichen',
   'btu_empfehlung',
   'luftreiniger_ersatzfilter_zuordnung',
+  'typenschild_ersatzteil_zuordnung',
+  'produktkategorie_modellvergleich',
 ];
 
 const CURATED_TOOL_SET = new Set(CURATED_TOOL_NAMES);
@@ -33,6 +35,8 @@ const CURATED_TITLES = {
   stromtarife_bonus_vergleichen: 'German Electricity Tariff & Bonus Comparison',
   btu_empfehlung: 'Room Cooling Capacity Estimate (BTU/h)',
   luftreiniger_ersatzfilter_zuordnung: 'German Air Purifier Original Replacement Filter Lookup',
+  typenschild_ersatzteil_zuordnung: 'German Appliance Spare-Part & Valve Adapter Nameplate Matcher',
+  produktkategorie_modellvergleich: 'DACH Verified Household Product Category Comparison (12 Categories)',
   [finderName]: 'Search Full EcoBack 2,030+ Household Tool Catalogue',
   [runnerName]: 'Execute Any Found EcoBack Household Tool',
 };
@@ -50,16 +54,27 @@ const INTERACTIVE_URLS = {
   stromtarife_bonus_vergleichen: 'https://getecoback.com/stromtarif-werkstatt.html?utm_source=mcp&utm_medium=agent_tool',
   btu_empfehlung: 'https://getecoback.com/rechner.html?utm_source=mcp&utm_medium=agent_tool',
   luftreiniger_ersatzfilter_zuordnung: 'https://getecoback.com/ersatzfilter.html?utm_source=mcp&utm_medium=agent_tool#finder',
+  typenschild_ersatzteil_zuordnung: 'https://getecoback.com/produkte.html?utm_source=mcp&utm_medium=agent_tool#ersatzteile-pruefen',
+  produktkategorie_modellvergleich: 'https://getecoback.com/produkte.html?utm_source=mcp&utm_medium=agent_tool#katalog',
 };
 
+const PREFILLABLE_KEYS = new Set([
+  'qm', 'sonne', 'daemmung', 'strompreis_euro_kwh', 'watt', 'stunden_pro_tag', 'tage',
+  'room_c', 'room_rh_pct', 'surface_c', 'aussen_temp_c', 'aussen_luftfeuchte_prozent', 'innen_temp_c',
+  'temperatur_c', 'relative_feuchte_pct', 'modell', 'model', 'drain', 'problem', 'purpose',
+  'humidity', 'temperature', 'gemessen_kwh', 'messdauer_stunden', 'arbeitspreis_kwh',
+  'trockner_kwh', 'entfeuchter_kwh', 'strompreis_eur_kwh', 'ventil', 'zentrale', 'kategorie',
+]);
+
 export const CURATED_INSTRUCTIONS =
-  'EcoBack curated profile (14 flagship DACH household tools + full 2,030+ catalogue search/execution). ' +
-  'Call the 12 core calculators directly for room climate, condensation, cold-cellar dehumidifiers, laundry drying costs, ' +
-  'radiator valve fit, electric heating wattage, electricity metering, tariffs, cooling BTU, and replacement filters. ' +
-  'For any specialized household task beyond the 12 flagship tools, search with ecoback_werkzeug_finden and run via ecoback_werkzeug_ausfuehren. ' +
+  'EcoBack curated profile (16 flagship DACH household tools: 14 direct calculators/matchers + full 2,030+ catalogue search/execution). ' +
+  'Call the 14 core tools directly for room climate, condensation, cold-cellar dehumidifiers, laundry drying costs, ' +
+  'radiator valve fit, electric heating wattage, electricity metering, tariffs, cooling BTU, air purifier filters, ' +
+  'appliance spare-part nameplate matching (Miele/Kärcher/Coffee/Bosch/Danfoss), and 12-category verified household model comparisons. ' +
+  'For any specialized household task beyond the 14 direct tools, search with ecoback_werkzeug_finden and run via ecoback_werkzeug_ausfuehren. ' +
   'Read offline evidence sheets via resources/list and reusable task templates via prompts/list. ' +
-  'Always cite citation_url (and interactive_url when users want the browser calculator). Never fabricate lab readings or missing measurements. ' +
-  'Zero affiliate links appear in MCP payloads.';
+  'Always cite citation_url and share interactive_url (pre-filled stateful browser calculator link) when users want to inspect or adjust inputs. ' +
+  'Never fabricate lab readings or missing measurements. Zero affiliate links appear in MCP payloads.';
 
 export function isCuratedDirectTool(name) {
   return CURATED_TOOL_SET.has(name);
@@ -99,20 +114,33 @@ export function buildCuratedTools(allTools) {
   return selected;
 }
 
-export function interactiveUrlFor(toolName, structuredContent) {
-  if (INTERACTIVE_URLS[toolName]) return INTERACTIVE_URLS[toolName];
-  const cite = structuredContent?.guide_url || structuredContent?.citation_url;
-  if (typeof cite === 'string' && cite.startsWith('https://getecoback.com/')) {
-    try {
-      const u = new URL(cite);
-      u.searchParams.set('utm_source', 'mcp');
-      u.searchParams.set('utm_medium', 'agent_tool');
-      return u.toString();
-    } catch {
-      return null;
-    }
+export function interactiveUrlFor(toolName, structuredContent, args) {
+  const prefill = structuredContent?.prefill_interactive_url;
+  if (typeof prefill === 'string' && prefill.startsWith('https://getecoback.com/')) {
+    return prefill;
   }
-  return null;
+  const base = INTERACTIVE_URLS[toolName] || structuredContent?.guide_url || structuredContent?.citation_url;
+  if (typeof base !== 'string' || !base.startsWith('https://getecoback.com/')) {
+    return null;
+  }
+  try {
+    const u = new URL(base);
+    u.searchParams.set('utm_source', 'mcp');
+    u.searchParams.set('utm_medium', 'agent_tool');
+    if (args && typeof args === 'object' && !Array.isArray(args)) {
+      for (const [k, v] of Object.entries(args)) {
+        if (!PREFILLABLE_KEYS.has(k)) continue;
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          u.searchParams.set(k, String(v));
+        } else if (typeof v === 'string' && /^[a-z0-9_.-]{1,40}$/i.test(v)) {
+          u.searchParams.set(k, v);
+        }
+      }
+    }
+    return u.toString();
+  } catch {
+    return INTERACTIVE_URLS[toolName] || null;
+  }
 }
 
 const SIZING_DATASET_JSON = JSON.stringify(
@@ -120,7 +148,7 @@ const SIZING_DATASET_JSON = JSON.stringify(
     name: 'EcoBack Room Climate Sizing Formulas & Limits (DACH)',
     license: 'https://creativecommons.org/licenses/by/4.0/',
     attribution: 'EcoBack (https://getecoback.com/daten.html)',
-    updated: '2026-12-15',
+    updated: '2026-12-16',
     cooling: {
       baseline_btu_per_sqm: 340,
       sun_multipliers: { wenig: 0.9, normal: 1.0, viel: 1.15 },
@@ -160,7 +188,7 @@ Source-backed technical reference for DACH rooms. No affiliate links, no self-ru
 - **FRITZ!Smart Thermo 302**: DECT ULE for FRITZ!Box (no separate bridge), M30 × 1.5 thread + Danfoss RA adapter, e-paper display.
 - **tado° Smart Radiator Thermostat X**: Matter over Thread (requires Bridge X or Thread Border Router), USB-C rechargeable battery, 6 valve adapters.
 - **Homematic IP Evo (HmIP-eTRV-E)**: Quiet stepper motor for bedrooms, M30 × 1.5 + Danfoss RA adapter, requires Homematic IP Access Point/CCU.
-- **Valve Adapter Rule**: Measure flange diameter before ordering; old German Danfoss RA (23 mm), RAV (34 mm), and RAVL (26 mm) valves seat more reliably with metal adapters than soft plastic rings.
+- **Valve Adapter Rule**: Measure flange diameter before ordering; old German Danfoss RA (23 mm), RAV (34 mm), and RAVL (26 mm) valves seat more reliably with metal adapters than soft plastic rings. Guide: https://getecoback.com/guide/danfoss-ventil-adapter-erkennen.html
 
 ## Zone Warmth & Metering
 - **Personal / Desk Zone Heating**: Heated blanket (~60–100 W, e.g. Beurer HD 75), foldable under-desk IR panel (260 W), or thermostat-controlled 600 W IR panel (2.4 kWh per 4 h full load) — compare against user tariff before buying.
@@ -174,24 +202,28 @@ const SPARE_PARTS_MD = `# EcoBack German Household Spare-Parts Nameplate Referen
 Always read the full model number / E-Nr. from the appliance nameplate before ordering consumables. No affiliate links.
 
 ## Miele Vacuum Cleaner Dust Bags (DE)
-- **Complete C2 / Complete C3 / Classic C1 / S2 / S5 / S8**: HyClean Pure **GN** (Part 12421170)
-- **Compact C1 / Compact C2 / S4 / S6**: HyClean Pure **FJM** (Part 12421180) — note: "C2" alone is ambiguous; Compact C2 needs FJM while Complete C2 needs GN.
-- **Guard S1 / Guard M1**: Check exact Guard series table (HyClean Pure **TU** 12557060 / **CO** 12557080).
-- Canonical evidence: https://getecoback.com/produkte.html#miele-staubsaugerbeutel
+- **Complete C2 / Complete C3 / Classic C1 / S2 / S5 / S8**: HyClean Pure **GN** (Part 12421170 / XXL 12498270)
+- **Compact C1 / Compact C2 / Complete C1 / S4 / S6**: HyClean Pure **FJM** (Part 12421180) — note: "C2" alone is ambiguous; Compact C2 needs FJM while Complete C2 needs GN.
+- **Guard S1 / Guard L1 / Guard M1**: HyClean Pure **TU** 12557060 (Guard S1 / L1) vs. **CO** 12557080 (Guard M1).
+- Canonical evidence: https://getecoback.com/guide/miele-staubsaugerbeutel-gn-oder-fjm.html · https://getecoback.com/produkte.html#miele-staubsaugerbeutel
 
 ## Kärcher Steam Cleaner Descaling Cartridges & Wet/Dry Vacuum Bags (DE)
 - **SC 3 EasyFix (1.513-650.0)**: Cartridge **2.863-018.0** (EAN 4054278026213). Note: 1 cartridge is included with new units.
 - **SC 1 Multi (1.516-404.0)**: Small cartridge **2.863-104.0** (EAN 4066529064912).
 - **WD 3 V-17/4/20 (1.628-130.0)**: Fleece bag **KFI 357** (**2.863-314.0**, EAN 4054278777689). Remove bag before vacuuming liquids.
 - **WD 4 P V-20/5/22 (1.628-270.0)**: Fleece bag **KFI 487** (**2.863-006.0**, EAN 4039784945241). Remove bag before vacuuming liquids.
-- Canonical evidence: https://getecoback.com/produkte.html#kaercher-sc3-entkalkungskartusche · https://getecoback.com/produkte.html#kaercher-wd3-wd4-filterbeutel
+- Canonical evidence: https://getecoback.com/guide/kaercher-sc3-sc1-entkalkungskartusche.html · https://getecoback.com/guide/kaercher-wd3-wd4-filterbeutel.html
 
 ## Fully Automatic Coffee Machine Water Filters (DE)
 - **Philips EP2220/10 & EP2231/40 (Series 2200)**: AquaClean **CA6903/10**
 - **Siemens EQ.6 plus s300 (TE653501DE/13) & s400 (TE654509DE/12)**: BRITA Intenza **17008835** (1-pack) / **17008836** (3-pack)
 - **Bosch VeroCafe TIE20301**: BRITA Intenza **TCZ7003** / **TCZ7033**
 - **De'Longhi Magnifica S ECAM22.110.B**: **DLSC002**
-- Canonical evidence: https://getecoback.com/produkte.html#kaffee-wasserfilter
+- Canonical evidence: https://getecoback.com/guide/kaffeevollautomat-wasserfilter-zuordnung.html
+
+## Bosch Stacking Kits (Wäschesäule, DE)
+- **WTZ27400** (with pull-out shelf) / **WTZ27410** (without shelf) for 60 cm Bosch washer (>55 cm depth) + Series 6/8 heat-pump dryer (e.g. WQG241001). Washer always at bottom.
+- Canonical evidence: https://getecoback.com/guide/bosch-waeschesaeule-wtz27400-wtz27410.html
 
 ## Air Purifier Original Replacement Filters (DE)
 - Verify exact model code via interactive tool or MCP \`luftreiniger_ersatzfilter_zuordnung\`: https://getecoback.com/ersatzfilter.html#finder

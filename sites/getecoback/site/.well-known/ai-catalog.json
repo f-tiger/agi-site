@@ -11,7 +11,7 @@
     "markdown_content_negotiation": "Accept: text/markdown on any .html page, or replace .html with .md"
   },
   "mcp": {
-    "version": "1.25.0",
+    "version": "1.26.0",
     "manifest": "https://getecoback.com/.well-known/mcp.json",
     "registry": {
       "hosted": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fhvac-btu-heat-klimaanlage/versions/latest",
@@ -20,13 +20,14 @@
     "profiles": {
       "curated": {
         "url": "https://getecoback.com/mcp/v1?profile=curated",
+        "alias_url": "https://getecoback.com/mcp/curated",
         "transport": "streamable-http",
         "auth": "none",
         "recommended": true,
-        "tools": 14,
+        "tools": 16,
         "resources": 4,
         "prompts": 6,
-        "notes": "12 flagship DACH calculators with MCP annotations + 2 catalogue search/execute meta-tools + 4 offline evidence resources + 6 bilingual workflow prompts."
+        "notes": "14 flagship DACH calculators/matchers (incl. appliance spare-part nameplate matcher & 12-category product comparison) + 2 catalogue search/execute meta-tools + 4 offline evidence resources + 6 bilingual workflow prompts + stateful pre-filled interactive_url deep-links."
       },
       "compact": {
         "url": "https://getecoback.com/mcp/v1?profile=compact",
@@ -40,11 +41,24 @@
         "url": "https://getecoback.com/mcp/v1",
         "transport": "streamable-http",
         "auth": "none",
-        "tools": "paginated (2,030+ distinct household tasks)"
+        "tools": "paginated (2,032+ distinct household tasks)"
       }
     }
   },
+  "openapi": {
+    "spec_url": "https://getecoback.com/.well-known/openapi.json",
+    "tools_url": "https://getecoback.com/api/v1/tools",
+    "calculate_url": "https://getecoback.com/api/v1/calculate",
+    "version": "3.1.0",
+    "auth": "none"
+  },
+  "webmcp": {
+    "navigator_model_context": true,
+    "notes": "Browser agents visiting getecoback.com can invoke ecoback_triage_and_parts directly via navigator.modelContext."
+  },
   "apis": [
+    { "name": "openapi_3_1_spec", "url": "https://getecoback.com/.well-known/openapi.json", "auth": "none" },
+    { "name": "openapi_curated_calculate", "url": "https://getecoback.com/api/v1/calculate", "auth": "none" },
     { "name": "mcp_tools_catalogue", "url": "https://getecoback.com/api/mcp-tools?view=compact&limit=24", "auth": "none" },
     { "name": "sizing_dataset_cc_by", "url": "https://getecoback.com/sizing-data.json", "license": "CC-BY-4.0", "auth": "none" },
     { "name": "live_dew_point_de", "url": "https://getecoback.com/api/feuchte", "auth": "none" },

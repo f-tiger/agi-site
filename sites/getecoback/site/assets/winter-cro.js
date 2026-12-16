@@ -352,9 +352,191 @@
     calc.appendChild(row);
   }
 
+  // 4. Universal Stateful Query-Param Hydration for Agent/MCP & Shared Deep Links (Zero Storage)
+  function initQueryHydration() {
+    var search = location.search || "";
+    if (!search || search.length < 3) return;
+    var qs;
+    try {
+      qs = new URLSearchParams(search);
+    } catch (_e) {
+      return;
+    }
+    var hydrated = 0;
+    var forms = document.querySelectorAll("form");
+    for (var f = 0; f < forms.length; f++) {
+      var controls = forms[f].querySelectorAll("input[name], select[name], input[id], select[id]");
+      var touchedForm = false;
+      for (var c = 0; c < controls.length; c++) {
+        var el = controls[c];
+        var key = el.getAttribute("name") || el.getAttribute("id");
+        if (!key || !qs.has(key)) continue;
+        var rawVal = qs.get(key);
+        if (rawVal === null || rawVal.length > 40) continue;
+        if (el.tagName === "SELECT") {
+          for (var o = 0; o < el.options.length; o++) {
+            if (el.options[o].value === rawVal) {
+              el.value = rawVal;
+              touchedForm = true;
+              hydrated++;
+              break;
+            }
+          }
+        } else if (el.type === "number" || el.inputMode === "decimal") {
+          if (/^-?\d+(?:[.,]\d+)?$/.test(rawVal)) {
+            el.value = rawVal.replace(",", ".");
+            touchedForm = true;
+            hydrated++;
+          }
+        }
+      }
+      if (touchedForm) {
+        forms[f].dispatchEvent(new Event("input", { bubbles: true }));
+        forms[f].dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    if (hydrated > 0 && qs.get("utm_source") === "mcp") {
+      var host = document.querySelector("article, main");
+      if (host && !document.querySelector(".eb-prefill-notice")) {
+        var banner = document.createElement("p");
+        banner.className = "eb-prefill-notice";
+        banner.setAttribute("role", "status");
+        banner.textContent = "Werte aus deinem KI-Assistenten übernommen — du kannst alle Eingaben im Rechner direkt anpassen.";
+        host.insertBefore(banner, host.firstChild);
+      }
+    }
+  }
+
+  // 5. Dismissible Mobile Sticky Quick-Compare Bar (only when no #eb-sticky or [data-compare-tray] exists)
+  function initMobileQuickBar() {
+    var lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (lang && lang.indexOf("de") !== 0) return;
+    if (document.getElementById("eb-sticky") || document.querySelector("[data-compare-tray]")) return;
+    var hero = document.querySelector(".eb-kurz-auswahl");
+    if (!hero) return;
+    var firstOffer = hero.querySelector('a[href*="amazon.de/dp/"], a[href*="amazon.de/s?"]');
+    if (!firstOffer) return;
+    if (!hero.id) hero.id = "eb-kurz-top";
+
+    var bar = document.createElement("aside");
+    bar.className = "eb-msticky";
+    bar.setAttribute("aria-label", "Schnellzugriff Modellvergleich");
+
+    var jump = document.createElement("a");
+    jump.className = "eb-msticky-jump";
+    jump.href = "#" + hero.id;
+    jump.textContent = "↑ Kurz-Vergleich (Anzeige)";
+
+    var cta = document.createElement("a");
+    cta.className = "eb-msticky-cta";
+    cta.href = firstOffer.href;
+    cta.target = "_blank";
+    cta.rel = "sponsored nofollow noopener";
+    cta.setAttribute("data-affiliate-event", "affiliate_outbound_click");
+    cta.setAttribute("data-slot", "card");
+    cta.setAttribute("data-slug", inferSlug(firstOffer, firstOffer.href));
+    cta.textContent = "Top-Modell prüfen *";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "eb-msticky-close";
+    closeBtn.setAttribute("aria-label", "Schnellleiste schließen");
+    closeBtn.textContent = "×";
+
+    bar.appendChild(jump);
+    bar.appendChild(cta);
+    bar.appendChild(closeBtn);
+    var footer = document.querySelector("footer");
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(bar, footer);
+    } else {
+      return;
+    }
+
+    var dismissed = false;
+    closeBtn.addEventListener("click", function () {
+      dismissed = true;
+      bar.classList.remove("is-visible");
+    });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (dismissed) return;
+        if (window.scrollY > 560) bar.classList.add("is-visible");
+        else bar.classList.remove("is-visible");
+      },
+      { passive: true }
+    );
+  }
+
+  // 6. Browser-Native WebMCP (navigator.modelContext) for AI Browser Agents (Zero Affiliate Links)
+  function initWebMcp() {
+    var mc = typeof navigator !== "undefined" ? navigator.modelContext : null;
+    if (!mc || typeof mc.registerTool !== "function") return;
+    try {
+      mc.registerTool({
+        name: "ecoback_dew_point_calc",
+        description: "Calculate indoor dew point (°C) from room temperature (°C) and relative humidity (%) using the Magnus formula and evaluate condensation risk.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            temp_c: { type: "number", description: "Indoor air temperature in °C" },
+            rh_pct: { type: "number", description: "Relative humidity in % (1-100)" },
+            surface_c: { type: "number", description: "Optional cold wall or window glass surface temperature in °C" },
+          },
+          required: ["temp_c", "rh_pct"],
+        },
+        annotations: { readOnlyHint: true },
+        execute: async function (args) {
+          var t = Number(args && args.temp_c);
+          var rh = Number(args && args.rh_pct);
+          if (!Number.isFinite(t) || !Number.isFinite(rh) || rh <= 0 || rh > 100) {
+            return { error: "Valid temp_c and rh_pct (1..100) required." };
+          }
+          var a = 17.625, b = 243.04;
+          var gamma = Math.log(rh / 100) + (a * t) / (b + t);
+          var dew = Math.round(((b * gamma) / (a - gamma)) * 10) / 10;
+          var out = { dew_point_c: dew, rh_above_60_mould_signal: rh >= 60, canonical_url: location.origin + location.pathname };
+          if (Number.isFinite(Number(args.surface_c))) {
+            var sc = Number(args.surface_c);
+            out.margin_to_surface_k = Math.round((sc - dew) * 10) / 10;
+            out.condensation_risk = sc <= dew ? "acute_condensation" : sc - dew < 2 ? "narrow_margin" : "clear";
+          }
+          return out;
+        },
+      });
+      mc.registerTool({
+        name: "ecoback_electricity_cost_calc",
+        description: "Calculate German household appliance electricity consumption (kWh) and cost (EUR) from wattage, hours per day, days, and EUR/kWh rate.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            watts: { type: "number" },
+            hours_per_day: { type: "number" },
+            days: { type: "number" },
+            eur_per_kwh: { type: "number" },
+          },
+          required: ["watts", "hours_per_day"],
+        },
+        annotations: { readOnlyHint: true },
+        execute: async function (args) {
+          var w = Number(args && args.watts);
+          var h = Number(args && args.hours_per_day);
+          var d = Number.isFinite(Number(args && args.days)) ? Number(args.days) : 30;
+          var p = Number.isFinite(Number(args && args.eur_per_kwh)) ? Number(args.eur_per_kwh) : 0.32;
+          var kwh = Math.round(((w * h * d) / 1000) * 100) / 100;
+          return { kwh: kwh, cost_eur: Math.round(kwh * p * 100) / 100, days: d, eur_per_kwh: p, schuko_16a_headroom_w: Math.max(0, 3500 - w) };
+        },
+      });
+    } catch (_e) {}
+  }
+
   function boot() {
+    initQueryHydration();
     initCalculatorMonetization();
     initWinterCostShare();
+    initMobileQuickBar();
+    initWebMcp();
   }
 
   if (document.readyState === "loading") {
@@ -363,3 +545,4 @@
     boot();
   }
 })();
+

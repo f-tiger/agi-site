@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" role="img" aria-labelledby="t-kaercher d-kaercher" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-kaercher">Kärcher Typenschild-Zuordnung: SC-Entkalkungskartuschen und WD-Filterbeutel</title>
+  <desc id="d-kaercher">Vier häufig verwechselte Kärcher-Verbrauchsteile mit exakter Gerätenummer und EAN.</desc>
+  <rect width="780" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Kärcher-Teilenummer am Typenschild abgleichen (Dampfreiniger &amp; Nass-/Trockensauger)</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Achte auf die exakte 1.xxx-xxx.0 Gerätenummer — SC 3 und SC 1 bzw. WD 3 und WD 4 nutzen verschiedene Einsätze</text>
+
+  <g transform="translate(24,72)">
+    <rect width="356" height="174" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+    <rect x="14" y="12" width="328" height="24" rx="5" fill="#fef9c3"/>
+    <text x="24" y="28" font-size="12" font-weight="700" fill="#854d0e">Dampfreiniger: Entkalkungskartuschen</text>
+    <text x="20" y="60" font-size="12.5" font-weight="700" fill="#0f172a">SC 3 EasyFix (1.513-650.0)</text>
+    <text x="20" y="78" font-size="11.5" fill="#1e293b">→ Kartusche <tspan font-weight="700" fill="#0369a1">2.863-018.0</tspan> · EAN 4054278026213</text>
+    <line x1="20" y1="94" x2="336" y2="94" stroke="#e2e8f0"/>
+    <text x="20" y="116" font-size="12.5" font-weight="700" fill="#0f172a">SC 1 Multi (1.516-404.0)</text>
+    <text x="20" y="134" font-size="11.5" fill="#1e293b">→ Kartusche klein <tspan font-weight="700" fill="#b45309">2.863-104.0</tspan> · EAN 4066529064912</text>
+    <text x="20" y="158" font-size="10.5" fill="#64748b">Hinweis: SC 2 EasyFix nutzt Kessel ohne Steckkartusche.</text>
+  </g>
+
+  <g transform="translate(400,72)">
+    <rect width="356" height="174" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+    <rect x="14" y="12" width="328" height="24" rx="5" fill="#fef9c3"/>
+    <text x="24" y="28" font-size="12" font-weight="700" fill="#854d0e">Nass-/Trockensauger: Vliesfilterbeutel</text>
+    <text x="20" y="60" font-size="12.5" font-weight="700" fill="#0f172a">WD 3 V-17/4/20 (1.628-130.0)</text>
+    <text x="20" y="78" font-size="11.5" fill="#1e293b">→ <tspan font-weight="700" fill="#0369a1">KFI 357 (2.863-314.0)</tspan> · EAN 4054278777689</text>
+    <line x1="20" y1="94" x2="336" y2="94" stroke="#e2e8f0"/>
+    <text x="20" y="116" font-size="12.5" font-weight="700" fill="#0f172a">WD 4 P V-20/5/22 (1.628-270.0)</text>
+    <text x="20" y="134" font-size="11.5" fill="#1e293b">→ <tspan font-weight="700" fill="#b45309">KFI 487 (2.863-006.0)</tspan> · EAN 4039784945241</text>
+    <text x="20" y="158" font-size="10.5" fill="#64748b">Beim Nasssaugen freier Flüssigkeit Beutel laut Anleitung entnehmen.</text>
+  </g>
+</svg>

@@ -7,6 +7,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-54-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 54 E: Stromkosten und Tank richtig einschätzen
+
 Veröffentlicht: 2026-10-22 · Inhaltlich aktualisiert: 2026-12-03
 Die Herstellerangabe von 430 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,44 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,20 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

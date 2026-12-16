@@ -24,6 +24,7 @@ from product_category_comparison import (
     BOSCH_DRAIN_LINK, render_comparison,
 )
 from build_agent_md import to_markdown
+from build_visual_diagrams import diagram_figure_html, extract_spec_chips_and_bars
 import storage_veto
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -705,23 +706,49 @@ def render(data, today=None):
                               if sc3 is not None and product['id'] in {'kaercher-sc3-easyfix','kaercher-sc1-multi'} else '')
             bag_link = (f'<p class="pc-care"><a href="#{KARCHER_WD_BAG_ID}">Passenden Vliesfilterbeutel prüfen →</a></p>'
                         if wd_bag_guide and product['id'] in wd_bag_models else '')
+            spec_visual = extract_spec_chips_and_bars(product)
+            spec_block = f'<!--EB_SPEC_VISUAL-->{spec_visual}<!--/EB_SPEC_VISUAL-->' if spec_visual else ''
+            compare_toggle = (
+                f'<!--EB_COMPARE_UI--><label class="pc-compare-toggle" hidden>'
+                f'<input type="checkbox" data-compare-check data-compare-id="{esc(product["id"])}" '
+                f'data-compare-name="{esc(product["name"])}" data-compare-role="{esc(product["role"])}" '
+                f'data-compare-limit="{esc(product["limit"][:140])}"> Vergleichen</label><!--/EB_COMPARE_UI-->'
+            )
             cards.append(f'''<section class="pc-card" id="produkt-{esc(product['id'])}" data-product-card data-category="{esc(category['id'])}">
-<h3>{esc(product['name'])}</h3><p class="pc-brand">{esc(product['brand'])} · {esc(product['variant'])}</p>
-<p><strong>Aufgabe:</strong> {esc(product['role'])}</p><p>{esc(product['facts'])}</p>
+<div class="pc-card-top"><h3>{esc(product['name'])}</h3>{compare_toggle}</div><p class="pc-brand">{esc(product['brand'])} · {esc(product['variant'])}</p>
+{spec_block}<p><strong>Aufgabe:</strong> {esc(product['role'])}</p><p>{esc(product['facts'])}</p>
 <p class="pc-limit"><strong>Vor dem Kauf:</strong> {esc(product['limit'])}</p>
 <p class="pc-source">Quelle: <a href="{esc(product['source'])}" target="_blank" rel="noopener">{esc(product['source_label'])}</a> · geprüft am <time datetime="{esc(product['checked'])}">{date(product['checked']).strftime('%d.%m.%Y')}</time>.</p>
 {drain_link}{filter_link}{stacking_link}{cartridge_link}{bag_link}{merchant}{care_link}</section>''')
         comparison = render_comparison(category['id'], data['products'], category.get('buying_guide'))
         tool = render_tool(category['id'])
         accessory_guide = wd_bag_guide if category['id'] == 'nass-trockensauger' else ''
+        cat_diag = ''
+        if category['id'] == 'bodenstaubsauger':
+            cat_diag = f'<!--EB_CAT_DIAG-->{diagram_figure_html("miele-beutel")}<!--/EB_CAT_DIAG-->'
+        elif category['id'] == 'dampfreiniger':
+            cat_diag = f'<!--EB_CAT_DIAG-->{diagram_figure_html("kaercher-teile")}<!--/EB_CAT_DIAG-->'
+        standalone_link = (
+            f'<!--EB_CAT_HUB_LINK--><a href="/produkte/{esc(category["id"])}.html">Eigene {esc(category["name"])}-Vergleichsseite öffnen →</a><!--/EB_CAT_HUB_LINK-->'
+            if (ROOT / f'site/produkte/{category["id"]}.html').is_file() else ''
+        )
         if not isinstance(tool, str) or not tool.strip():
             raise ValueError('Missing category tool: ' + category['id'])
         groups.append(f'''<section class="pc-category" id="kategorie-{esc(category['id'])}" data-product-category="{esc(category['id'])}">
 <h2>{esc(category['name'])} <span class="pc-category-count">{len(cards)} Modelle</span></h2>
 <p>{esc(category['intro'])}</p><p class="pc-no-purchase"><strong>Vorhandenes weiter nutzen?</strong> {esc(category['no_purchase'])}</p>
-<p class="pc-buyer-routes"><a href="#modelle-{esc(category['id'])}">Direkt die {len(cards)} Modelle vergleichen ↓</a> <a href="#pc-tool-{esc(category['id'])}">Erst die passende Auswahlhilfe nutzen ↓</a></p>
-{comparison}{tool}<h3 class="pc-model-heading" id="modelle-{esc(category['id'])}">{esc(category['name'])}: Modelle und Kaufgrenzen</h3><div class="pc-grid">{''.join(cards)}</div>{accessory_guide}</section>''')
+<p class="pc-buyer-routes"><a href="#modelle-{esc(category['id'])}">Direkt die {len(cards)} Modelle vergleichen ↓</a> <a href="#pc-tool-{esc(category['id'])}">Erst die passende Auswahlhilfe nutzen ↓</a> {standalone_link}</p>
+{cat_diag}{comparison}{tool}<h3 class="pc-model-heading" id="modelle-{esc(category['id'])}">{esc(category['name'])}: Modelle und Kaufgrenzen</h3><div class="pc-grid">{''.join(cards)}</div>{accessory_guide}</section>''')
     nav = ''.join(f'<a href="#kategorie-{esc(c["id"])}" data-category-link="{esc(c["id"])}">{esc(c["name"])}</a>' for c in data['categories'])
+    standalone_tiles = ''.join(
+        f'<a class="pc-hub-tile" href="/produkte/{esc(c["id"])}.html"><strong>{esc(c["name"])}</strong><span>4 Modelle · Auswahlhilfe &amp; Direktvergleich →</span></a>'
+        for c in data['categories']
+        if (ROOT / f'site/produkte/{c["id"]}.html').is_file()
+    )
+    standalone_hub_nav = (
+        f'<!--EB_STANDALONE_HUBS--><nav class="pc-hub-grid" aria-label="Einzelne Produktgruppen-Seiten">{standalone_tiles}</nav><!--/EB_STANDALONE_HUBS-->'
+        if standalone_tiles else ''
+    )
     guide_items = []
     for guides, attribute in ((SPECIALIST_GUIDES, ''), (MODEL_GUIDES, ' data-exact-guide-terms')):
         for name, target, question, keywords in guides:
@@ -737,9 +764,12 @@ def render(data, today=None):
         and (wd_bag_guide or target != '#' + KARCHER_WD_BAG_ID)
     )
     options = ''.join(f'<option value="{esc(c["id"])}">{esc(c["name"])}</option>' for c in data['categories'])
-    css_version = hashlib.sha256((ROOT / 'site/assets/product-catalog.css').read_bytes()).hexdigest()[:12]
-    script_version = hashlib.sha256((ROOT / 'site/assets/product-catalog.mjs').read_bytes()).hexdigest()[:12]
-    tool_version = hashlib.sha256((ROOT / 'site/assets/product-category-tools.mjs').read_bytes()).hexdigest()[:12]
+    css_file = ROOT / 'site/assets/product-catalog.css'
+    mjs_file = ROOT / 'site/assets/product-catalog.mjs'
+    tool_file = ROOT / 'site/assets/product-category-tools.mjs'
+    css_version = hashlib.sha256(css_file.read_bytes()).hexdigest()[:12] if css_file.is_file() else '000000000000'
+    script_version = hashlib.sha256(mjs_file.read_bytes()).hexdigest()[:12] if mjs_file.is_file() else '000000000000'
+    tool_version = hashlib.sha256(tool_file.read_bytes()).hexdigest()[:12] if tool_file.is_file() else '000000000000'
     count = len(data['products'])
     published, modified = data['published'], data['modified']
     graph = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': TITLE,
@@ -749,6 +779,12 @@ def render(data, today=None):
              'mainEntity': {'@type': 'ItemList', 'numberOfItems': count,
                             'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': p['name'], 'url': CANONICAL + '#produkt-' + p['id']} for n, p in enumerate(data['products'], 1)]}}
     structured = json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    compare_tray = (
+        '<!--EB_COMPARE_UI--><aside class="pc-compare-tray" data-compare-tray aria-label="Modell-Direktvergleich" hidden>'
+        '<div class="pc-compare-tray-head"><strong data-compare-count>Direktvergleich</strong>'
+        '<button type="button" data-compare-clear>Auswahl leeren</button></div>'
+        '<div class="pc-compare-cols" data-compare-cols></div></aside><!--/EB_COMPARE_UI-->'
+    )
     return f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE}</title><meta name="description" content="{DESCRIPTION}"><link rel="canonical" href="{CANONICAL}">
@@ -774,6 +810,7 @@ def render(data, today=None):
 <a href="#kaercher-sc3-entkalkungskartusche">Kärcher SC 3 Kartusche</a>
 <a href="#kaercher-wd3-wd4-filterbeutel">Kärcher WD 3/4 Beutel</a>
 </nav>
+{standalone_hub_nav}
 <nav class="pc-categories" aria-label="Produktgruppen und Kaufhilfen">{nav}<a class="pc-guide-jump" href="#kaufhilfen">Zu den {len(guide_items)} Kaufhilfen ↓</a></nav>
 <form class="pc-filters" id="product-filters" role="search" hidden><label for="product-query">Modelle und Kaufhilfen durchsuchen<input id="product-query" type="search" maxlength="100" autocomplete="off" placeholder="Zum Beispiel: Luftbefeuchter, Bosch, Parkett"></label>
 <label for="product-category">Produktgruppe<select id="product-category"><option value="">Alle Produktgruppen</option>{options}</select></label><button type="reset">Filter zurücksetzen</button>
@@ -788,6 +825,7 @@ def render(data, today=None):
 {''.join(groups)}
 {APPLIANCE_EVIDENCE}
 <section class="pc-method" id="auswahlmethode"><h2>Was diese Auswahl leistet</h2><p>Die Gruppen zeigen unterschiedliche Aufgaben und konkrete Modelle, keine vollständige Marktübersicht. Herstellerdaten und genaue Varianten stehen bei jedem Gerät. Wir haben diese Geräte nicht selbst getestet. Eine Händlersuche bestätigt weder ein bestimmtes Angebot noch Verfügbarkeit oder einen Preis.</p><p>Quellen älter als 90 Tage, zukünftige Prüfdaten oder offene Widersprüche pausieren die Händlersuche. Die zuletzt dokumentierten Fakten bleiben nachvollziehbar. Zubehör, regionale Ausführung und die passende Anleitung am konkreten Angebot prüfen. Ein funktionierendes vorhandenes Gerät muss nicht ersetzt werden.</p></section>
+{compare_tray}
 </article></main><footer class="pc-footer"><a href="/wie-wir-empfehlen.html">Unsere Methode</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></footer></body></html>\n'''
 
 

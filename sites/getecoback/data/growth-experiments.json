@@ -133,6 +133,29 @@
       "due_note": "Reminder only; calculate day14/day28 from actual verified deployment rather than this JSON date.",
       "threshold": "First observe14 complete days; fewer than100 relevant landing sessions per market over28d is insufficient reach, not a failed offer. At sufficient reach, at least10 deliberate tool interactions and5 official/merchant hand-offs supports further investigation, not statistical or revenue proof. Keep actions separate and never add them as unique buyers. Two full14d windows with repeated useful paths precede further model/country expansion.",
       "source": "sites/getecoback/site/assets/thermostat-fit-data.json; sites/getecoback/tools/personal_warmth.py; existing sourced cold-room/laundry guides"
+    },
+    {
+      "id": "eco-dach-richness-1216",
+      "site": "getecoback",
+      "due": "2027-01-16",
+      "metric": "Per standalone DACH category/part/troubleshooting page: human page_view events, stateful calculator interactions, and affiliate_outbound_click by data-slot (hero/card/inline). Exclude QA, CI, bots and DNT/GPC.",
+      "threshold": "28 complete UTC days: at least 150 qualified cohort arrivals; >=12 merchant outbound clicks across the 27 new DACH pages is a continuation signal toward the 10-orders/30d Creators API threshold, not verified revenue.",
+      "win": "Deepen top-converting category & nameplate clusters and activate official Creators API once PartnerNet confirms >=10 qualified orders/30d.",
+      "lose": "If >=150 qualified visits with <5 merchant clicks, audit hero configurator friction; if <50 organic arrivals after 28d, inspect Search Console/Bing WMT indexing before adding further pages.",
+      "source": "sites/getecoback/tools/build_category_and_part_pages.py",
+      "status": "open",
+      "built_pages": [
+        "/guide/danfoss-ventil-adapter-erkennen.html",
+        "/guide/luftentfeuchter-schlauch-anschliessen.html",
+        "/guide/luftentfeuchter-vereist-im-keller.html",
+        "/guide/heizoel-oder-strom-zuheizen-rechner.html",
+        "/guide/heizluefter-riecht-verbrannt.html",
+        "/guide/waermepumpentrockner-filter-reinigen-stromverbrauch.html",
+        "/guide/fritz-smart-thermo-302-batterie-leer.html",
+        "/guide/steckdosenthermostat-infrarotheizung-einstellen.html",
+        "/guide/trockene-heizungsluft-unter-30-prozent.html",
+        "/guide/standby-stromfresser-messen-checkliste.html"
+      ]
     }
   ]
 }

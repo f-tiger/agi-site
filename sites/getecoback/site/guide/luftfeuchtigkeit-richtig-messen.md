@@ -7,6 +7,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftfeuchtigkeit-ri
 [Deutschland](https://getecoback.com/wohnen.html) / Messleitfaden
 
 # Luftfeuchtigkeit richtig messen — in 2 Minuten zur passenden Geräteklasse
+
 Ein Hygrometer ist ein guter Anfang. Aussagekräftig wird es mit einem festen Messort und etwas Kontext: Wie warm war der Raum, wurde gerade geduscht, gelüftet oder Wäsche aufgehängt?
 [Direkt zum Vergleich: 55 % und 60 %](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-vergleichen)
 [Hygrometer an zwei Messorten vergleichen](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html#hygrometer-standorte-tauschen)

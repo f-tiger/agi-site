@@ -82,17 +82,19 @@ async function modernRpc(url, id, method, params = {}, extraHeaders = {}, env = 
   return rpc(url, body, headers, env);
 }
 
-test('curated initialize advertises tools, resources, prompts and v1.25.0 without breaking full profile', async () => {
-  const initCurated = await rpc(CURATED_URL, {
-    jsonrpc: '2.0',
-    id: 1,
-    method: 'initialize',
-    params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'claude-code', version: '1.0' } },
-  });
-  assert.equal(initCurated.status, 200);
-  assert.deepEqual(initCurated.json.result.capabilities, { tools: {}, resources: {}, prompts: {} });
-  assert.equal(initCurated.json.result.serverInfo.version, '1.25.0');
-  assert.match(initCurated.json.result.instructions, /14 flagship/i);
+test('curated initialize advertises tools, resources, prompts and v1.26.0 on ?profile=curated and /mcp/curated without breaking full profile', async () => {
+  for (const url of [CURATED_URL, 'https://getecoback.com/mcp/curated']) {
+    const initCurated = await rpc(url, {
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'claude-code', version: '1.0' } },
+    });
+    assert.equal(initCurated.status, 200);
+    assert.deepEqual(initCurated.json.result.capabilities, { tools: {}, resources: {}, prompts: {} });
+    assert.equal(initCurated.json.result.serverInfo.version, '1.26.0');
+    assert.match(initCurated.json.result.instructions, /16 flagship/i);
+  }
 
   const initFull = await rpc(FULL_URL, {
     jsonrpc: '2.0',
@@ -103,11 +105,11 @@ test('curated initialize advertises tools, resources, prompts and v1.25.0 withou
   assert.deepEqual(initFull.json.result.capabilities, { tools: {} });
 });
 
-test('curated tools/list returns exactly 14 tools with full MCP 2026 read-only annotations', async () => {
+test('curated tools/list returns exactly 16 tools with full MCP 2026 read-only annotations', async () => {
   const { status, json } = await rpc(CURATED_URL, { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} });
   assert.equal(status, 200);
   const tools = json.result.tools;
-  assert.equal(tools.length, 14);
+  assert.equal(tools.length, 16);
   assert.equal(json.result.nextCursor, undefined);
   const names = tools.map(t => t.name);
   for (const expected of [...CURATED_TOOL_NAMES, 'ecoback_werkzeug_finden', 'ecoback_werkzeug_ausfuehren']) {
@@ -154,10 +156,10 @@ test('curated prompts/list & prompts/get serve 6 bilingual workflow prompts unde
   assert.equal(missingArg.json.error.code, -32602);
 });
 
-test('curated tools/call executes direct tools & runner fallback with non-commercial interactive_url and telemetry isolation', async () => {
+test('curated tools/call executes direct tools & runner fallback with stateful pre-filled interactive_url and telemetry isolation', async () => {
   const { env, inserts } = mockEnv();
 
-  // Direct curated expanded tool call
+  // Direct curated expanded tool call with stateful query hydration
   const direct = await modernRpc(
     CURATED_URL,
     10,
@@ -170,11 +172,49 @@ test('curated tools/call executes direct tools & runner fallback with non-commer
   assert.equal(direct.json.result.isError, false);
   const iUrl = direct.json.result.structuredContent.interactive_url;
   assert.ok(iUrl && iUrl.startsWith('https://getecoback.com/'), 'interactive_url must point to getecoback.com');
+  assert.match(iUrl, /room_c=20/);
+  assert.match(iUrl, /utm_source=mcp/);
   assert.doesNotMatch(JSON.stringify(direct.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
   assert.equal(inserts.length, 1);
   const meta = JSON.parse(inserts[0].args[1]);
   assert.equal(meta.mcp_profile, 'curated');
   assert.equal(meta.tool, 'fenster_oberflaeche_taucheck');
+  assert.match(inserts[0].args[3], /^s:[bcdfghjklmnpqrst]{8}$/);
+
+  // New v1.26.0 nameplate spare-part matcher returns standalone guide prefill URL
+  const sparePart = await modernRpc(
+    'https://getecoback.com/mcp/curated',
+    101,
+    'tools/call',
+    { name: 'typenschild_ersatzteil_zuordnung', arguments: { suchanfrage: 'Miele Compact C2' } },
+    { dnt: '1' },
+    env
+  );
+  assert.equal(sparePart.status, 200);
+  assert.equal(sparePart.json.result.structuredContent.teilenummer, '12421180');
+  assert.match(
+    sparePart.json.result.structuredContent.interactive_url,
+    /\/guide\/miele-staubsaugerbeutel-gn-oder-fjm\.html\?serie=compact-c1-c2&utm_source=mcp/
+  );
+  assert.doesNotMatch(JSON.stringify(sparePart.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
+
+  // New v1.26.0 12-category product comparison returns standalone category page URL
+  const catCmp = await modernRpc(
+    'https://getecoback.com/mcp/curated',
+    102,
+    'tools/call',
+    { name: 'produktkategorie_modellvergleich', arguments: { kategorie: 'air_fryer' } },
+    { dnt: '1' },
+    env
+  );
+  assert.equal(catCmp.status, 200);
+  assert.equal(catCmp.json.result.structuredContent.kategorie_id, 'heissluftfritteusen');
+  assert.equal(catCmp.json.result.structuredContent.modelle_anzahl, 4);
+  assert.match(
+    catCmp.json.result.structuredContent.interactive_url,
+    /\/produkte\/heissluftfritteusen\.html\?utm_source=mcp/
+  );
+  assert.doesNotMatch(JSON.stringify(catCmp.json.result), /amazon\.|amzn\.|tag=getecoback-21/i);
 
   // Direct curated legacy tool call
   const legacyDirect = await rpc(
@@ -184,10 +224,10 @@ test('curated tools/call executes direct tools & runner fallback with non-commer
     env
   );
   assert.equal(legacyDirect.status, 200);
-  assert.match(legacyDirect.json.result.structuredContent.interactive_url, /infrarotheizung-watt-rechner\.html/);
+  assert.match(legacyDirect.json.result.structuredContent.interactive_url, /infrarotheizung-watt-rechner\.html\?.*qm=15/);
   assert.equal(inserts.length, 1, 'DNT: 1 must suppress telemetry writes');
 
-  // Runner delegation to any of the 2,030+ tools via ecoback_werkzeug_ausfuehren
+  // Runner delegation to any of the 2,032+ tools via ecoback_werkzeug_ausfuehren
   const viaRunner = await rpc(
     CURATED_URL,
     {
@@ -216,6 +256,59 @@ test('curated tools/call executes direct tools & runner fallback with non-commer
   assert.equal(directUnknown.json.error.code, -32602);
 });
 
+test('OpenAPI 3.1 gateway serves /.well-known/openapi.json, /api/v1/tools, and POST /api/v1/calculate without affiliate links', async () => {
+  const { env, inserts } = mockEnv();
+  const specRes = await worker.fetch(new Request('https://getecoback.com/.well-known/openapi.json'), env, {});
+  assert.equal(specRes.status, 200);
+  const spec = await specRes.json();
+  assert.equal(spec.openapi, '3.1.0');
+  assert.equal(spec.info.version, '1.26.0');
+  assert.ok(spec.paths['/api/v1/calculate'] && spec.paths['/api/v1/tools']);
+
+  const toolsRes = await worker.fetch(new Request('https://getecoback.com/api/v1/tools'), env, {});
+  assert.equal(toolsRes.status, 200);
+  const toolsJson = await toolsRes.json();
+  assert.equal(toolsJson.tools.length, 16);
+  assert.equal(toolsJson.commercial_links, false);
+
+  const calcRes = await worker.fetch(
+    new Request('https://getecoback.com/api/v1/calculate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'user-agent': 'ChatGPT-Action/1.0' },
+      body: JSON.stringify({ tool: 'typenschild_ersatzteil_zuordnung', arguments: { suchanfrage: 'Danfoss RAV 34 mm' } }),
+    }),
+    env,
+    {}
+  );
+  assert.equal(calcRes.status, 200);
+  const calcJson = await calcRes.json();
+  assert.equal(calcJson.ok, true);
+  assert.equal(calcJson.result.rule_id, 'danfoss-rav-34');
+  assert.match(calcJson.interactive_url, /\/guide\/danfoss-ventil-adapter-erkennen\.html\?flansch=rav34/);
+  assert.doesNotMatch(JSON.stringify(calcJson), /amazon\.|amzn\.|tag=getecoback-21/i);
+  assert.equal(inserts.length, 1);
+  assert.equal(JSON.parse(inserts[0].args[0]).mcp_profile, 'openapi');
+});
+
+test('MCP 28-day observability separates ci/operator/indexer from real demand_callers', async () => {
+  const { summarizeMcpObservability } = await import('../src/mcp-openapi.mjs');
+  const obs = summarizeMcpObservability([
+    { ua: 'getecoback-ci/smoke', n: 50, d: 28, shapes: 40, args: 50 },
+    { ua: 'node', n: 180, d: 20, shapes: 9, args: 180 },
+    { ua: 'rokmcp-collector/1.0', n: 54, d: 18, shapes: 1, args: 54 },
+    { ua: 'ReplayerClient/1.0', n: 40, d: 12, shapes: 3, args: 40 },
+    { ua: 'Claude-Desktop/1.2', n: 12, d: 6, shapes: 5, args: 12 },
+  ]);
+  assert.equal(obs.ci, 50);
+  assert.equal(obs.operator, 180);
+  assert.equal(obs.indexer, 54);
+  assert.equal(obs.other, 52);
+  assert.equal(obs.callers, 2);
+  assert.equal(obs.with_args, 52);
+  assert.equal(obs.demand_callers, 1, 'only Claude-Desktop meets >=10 args, >=5 days, shapes >= args/4');
+  assert.doesNotMatch(JSON.stringify(obs), /Claude-Desktop|rokmcp|ReplayerClient/i);
+});
+
 test('serveAsset attaches RFC 8288 Link headers on HTML guides and serves /SKILL.md cleanly', async () => {
   const { env } = mockEnv();
   const htmlRes = await worker.fetch(new Request('https://getecoback.com/guide/btu-rechner.html'), env, { waitUntil() {} });
@@ -223,6 +316,7 @@ test('serveAsset attaches RFC 8288 Link headers on HTML guides and serves /SKILL
   const link = htmlRes.headers.get('link') || '';
   assert.match(link, /<https:\/\/getecoback\.com\/guide\/btu-rechner\.md>; rel="alternate"; type="text\/markdown"/);
   assert.match(link, /<\/\.well-known\/ai-catalog\.json>; rel="ai-catalog"/);
+  assert.match(link, /<\/\.well-known\/openapi\.json>; rel="service-desc"/);
   assert.equal(htmlRes.headers.get('vary'), 'Accept');
 
   const skillRes = await worker.fetch(new Request('https://getecoback.com/SKILL.md'), env, { waitUntil() {} });

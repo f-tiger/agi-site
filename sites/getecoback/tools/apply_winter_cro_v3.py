@@ -282,6 +282,19 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "kühlmatte hund": ("sku", "Trixie Kühlmatte 90x50cm 28686"),
     "kühlweste hund": ("sku", "Ruffwear Swamp Cooler Hundekühlweste"),
     "trinkbrunnen katze": ("sku", "Catit Flower Fountain 43742W"),
+    # Exact repository-verified product-catalog & PortaSplit / N90 direct /dp/ mappings
+    "stadler form anna keramik heizlüfter": ("dp", "B005HGD9J6"),
+    "stadler form anna": ("dp", "B005HGD9J6"),
+    "stadler form anna big": ("dp", "B07H9KN99Q"),
+    "stadler form sam little": ("dp", "B0CFXXBS9R"),
+    "stadler form sam": ("dp", "B0CFXSMGZD"),
+    "bosch wqg235d00 waermepumpentrockner": ("dp", "B0BK547HL7"),
+    "bosch wqg235d00": ("dp", "B0BK547HL7"),
+    "bosch wth83v03": ("dp", "B0BK557YJG"),
+    "bosch wqg241001": ("dp", "B0F48L5SF7"),
+    "bosch air 4000": ("dp", "B0B5D7H7VP"),
+    "beurer lr 401": ("dp", "B0BPRX68XV"),
+    "stadler form roger little": ("dp", "B08XKMR87X"),
     "": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
 }
 
@@ -830,9 +843,9 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
         elif "<article>" in html:
             html = html.replace("<article>", "<article>" + cat_matrix, 1)
 
-    # 1. Hero 30-second Kurz-Auswahl (data-slot="hero") — skip if page already owns #schnell-entscheidung WINTER_PICKS
+    # 1. Hero 30-second Kurz-Auswahl (data-slot="hero") — skip if page already owns #schnell-entscheidung or EB_GUIDE_HERO
     hero_group = classify_winter_hero(rel_path, slug)
-    if hero_group and "<h1" in html and 'id="schnell-entscheidung"' not in html:
+    if hero_group and "<h1" in html and 'id="schnell-entscheidung"' not in html and "<!--EB_GUIDE_HERO-->" not in html:
         hero_html = render_kurz_auswahl(hero_group)
         # Remove older redundant schnellcheck / cro-scenarios on pages upgraded to Kurz-Auswahl
         html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", _strip_preserving_hh, html, flags=re.S)

@@ -1,52 +1,52 @@
 {
- "checked": "2026-12-13",
- "pages": 238,
+ "checked": "2026-12-16",
+ "pages": 253,
  "control_by_lang": {
-  "de": 0.0063,
+  "de": 0.0038,
   "en": 0.008,
   "it": 0.0017
  },
  "note": "剔除全站样板后的兄弟页 8-gram Jaccard 相似度。对照组是随机的不同主题两页；兄弟页远高于对照组 = Google 眼中的门页形态。本文件只报数，不改内容。",
  "shingle_n": 8,
- "boilerplate_shingles": 1607,
- "control_similarity": 0.0063,
+ "boilerplate_shingles": 1644,
+ "control_similarity": 0.0038,
  "threshold_pct": 40.0,
  "families": {
   "heizung-N-qm": {
    "pages": 7,
-   "avg_similarity": 0.2339,
-   "worst_similarity": 0.2725,
+   "avg_similarity": 0.2275,
+   "worst_similarity": 0.2545,
    "worst_pair": [
     "heizung-15-qm",
     "heizung-20-qm"
    ],
-   "median_unique_shingles": 1611,
+   "median_unique_shingles": 1531,
    "lang": "de",
-   "pages_in_corpus": 165
+   "pages_in_corpus": 180
   },
   "klimaanlage-N-qm": {
    "pages": 7,
-   "avg_similarity": 0.2091,
-   "worst_similarity": 0.4707,
+   "avg_similarity": 0.2066,
+   "worst_similarity": 0.4665,
    "worst_pair": [
     "klimaanlage-20-qm",
     "klimaanlage-25-qm"
    ],
-   "median_unique_shingles": 1032,
+   "median_unique_shingles": 1021,
    "lang": "de",
-   "pages_in_corpus": 165
+   "pages_in_corpus": 180
   },
   "luftentfeuchter-N-qm": {
    "pages": 6,
-   "avg_similarity": 0.364,
-   "worst_similarity": 0.5989,
+   "avg_similarity": 0.1623,
+   "worst_similarity": 0.2519,
    "worst_pair": [
     "luftentfeuchter-10-qm",
     "luftentfeuchter-15-qm"
    ],
-   "median_unique_shingles": 1060,
+   "median_unique_shingles": 1382,
    "lang": "de",
-   "pages_in_corpus": 165
+   "pages_in_corpus": 180
   },
   "en:dehumidifier-N-sqm": {
    "pages": 6,

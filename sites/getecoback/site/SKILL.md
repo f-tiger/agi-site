@@ -1,44 +1,46 @@
 ---
 name: ecoback-home-climate-dach
-description: Deterministic German/European home-climate, humidity, condensation, electric heating, laundry energy, smart radiator valve, and spare-parts calculations via keyless EcoBack MCP v1.25.0.
+description: Deterministic German/European home-climate, humidity, condensation, electric heating, laundry energy, smart radiator valve, spare-parts nameplate, and 12-category product comparison calculations via keyless EcoBack MCP v1.26.0 & OpenAPI 3.1.
 homepage: https://getecoback.com/mcp.html
 ---
 
 # EcoBack Home-Climate & Household Evidence Skill (DACH)
 
-Use this skill when answering questions about European (especially Germany, Austria, Switzerland) indoor humidity, cold-basement dehumidifiers, window condensation, laundry drying costs, smart radiator thermostats, electric/infrared heating loads, plug-in electricity metering, German electricity tariffs, portable AC BTU sizing, or exact household spare-part numbers (Miele, Kärcher, Philips, Siemens, Bosch, De'Longhi, Levoit, Beurer).
+Use this skill when answering questions about European (especially Germany, Austria, Switzerland) indoor humidity, cold-basement dehumidifiers, window condensation, laundry drying costs, smart radiator thermostats, electric/infrared heating loads, plug-in electricity metering, German electricity tariffs, portable AC BTU sizing, 12-category verified appliance comparisons, or exact household spare-part numbers (Miele, Kärcher, Philips, Siemens, Bosch, De'Longhi, Danfoss, Levoit, Beurer).
 
-## 1. Keyless MCP Endpoint (Recommended Curated Profile)
+## 1. Keyless MCP & OpenAPI 3.1 Endpoints
 
-Connect via Streamable HTTP without any API key or login:
+Connect via Streamable HTTP or OpenAPI 3.1 REST without any API key or login:
 
-- **Recommended (14 flagship tools + 4 offline resources + 6 bilingual prompts):**
-  `https://getecoback.com/mcp/v1?profile=curated`
+- **Recommended MCP (16 flagship tools + 4 offline resources + 6 bilingual prompts):**
+  `https://getecoback.com/mcp/v1?profile=curated` (or clean alias `https://getecoback.com/mcp/curated`)
+- **OpenAPI 3.1 REST Gateway (for Custom GPT Actions & HTTP tool agents):**
+  `https://getecoback.com/.well-known/openapi.json` (`GET /api/v1/tools`, `POST /api/v1/calculate`)
 - **Minimal 2-tool budget profile:**
   `https://getecoback.com/mcp/v1?profile=compact`
-- **Full paginated catalogue (2,030+ tools):**
+- **Full paginated catalogue (2,032+ tools):**
   `https://getecoback.com/mcp/v1`
-- **Local offline stdio / MCPB (`v1.25.0`, Node.js 22+):**
+- **Local offline stdio / MCPB (`v1.26.0`, Node.js 22+):**
   `https://github.com/f-tiger/getecoback-mcp#connect`
 
 ### Client Quickstart
 
 ```bash
 # Claude Code
-claude mcp add --transport http ecoback 'https://getecoback.com/mcp/v1?profile=curated'
+claude mcp add --transport http ecoback 'https://getecoback.com/mcp/curated'
 ```
 
 ```json
 {
   "mcpServers": {
     "ecoback": {
-      "url": "https://getecoback.com/mcp/v1?profile=curated"
+      "url": "https://getecoback.com/mcp/curated"
     }
   }
 }
 ```
 
-## 2. Core Tool Routing (`?profile=curated`)
+## 2. Core Tool Routing (`?profile=curated` / `/mcp/curated`)
 
 | User Question | Call Tool | Optional Offline Resource |
 | --- | --- | --- |
@@ -54,7 +56,9 @@ claude mcp add --transport http ecoback 'https://getecoback.com/mcp/v1?profile=c
 | Compare German electricity tariffs incl. bonus | `stromtarife_bonus_vergleichen` | — |
 | Portable AC cooling BTU estimate by room area & sun | `btu_empfehlung` | `ecoback://dataset/sizing-cc-by` |
 | German air purifier original replacement filter | `luftreiniger_ersatzfilter_zuordnung` | `ecoback://catalog/spare-parts-de` |
-| Any other household appliance / spare-part / care task | `ecoback_werkzeug_finden` → `ecoback_werkzeug_ausfuehren` | `ecoback://catalog/spare-parts-de` |
+| Appliance spare-part nameplate & Danfoss adapter match (Miele GN/FJM/TU/CO, Kärcher SC/WD, Coffee, Bosch WTZ) | `typenschild_ersatzteil_zuordnung` | `ecoback://catalog/spare-parts-de` |
+| Compare verified household models across 12 product categories | `produktkategorie_modellvergleich` | — |
+| Any other specialized household appliance / care task | `ecoback_werkzeug_finden` → `ecoback_werkzeug_ausfuehren` | `ecoback://catalog/spare-parts-de` |
 
 ## 3. Grounding, Citation & Honesty Rules
 

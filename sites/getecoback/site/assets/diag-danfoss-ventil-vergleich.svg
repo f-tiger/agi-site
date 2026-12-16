@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" aria-labelledby="t-danfoss d-danfoss" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-danfoss">Heizkörperventil-Maßvergleich: M30 × 1,5, Danfoss RA, RAV, RAVL und RTL</title>
+  <desc id="d-danfoss">Fünf Ventilprofile im Direktvergleich mit Flanschdurchmesser in Millimetern und Adapterhinweis.</desc>
+  <rect width="780" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Heizkörperventil-Typenschild &amp; Flanschmaß vor dem Thermostatkauf prüfen</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Alten Thermostatkopf abnehmen → Flanschdurchmesser mit Messschieber / Lineal messen → Kerben &amp; Gewinde vergleichen</text>
+
+  <!-- 1: M30 x 1.5 -->
+  <g transform="translate(20,76)">
+    <rect width="140" height="236" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="10" y="10" width="120" height="22" rx="5" fill="#dcfce7"/>
+    <text x="70" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">M30 × 1,5 Standard</text>
+    <circle cx="70" cy="92" r="34" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="70" cy="92" r="28" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="70" cy="92" r="6" fill="#334155"/>
+    <line x1="36" y1="138" x2="104" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="36" y1="133" x2="36" y2="143" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="104" y1="133" x2="104" y2="143" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ø 30 mm Gewinde</text>
+    <text x="70" y="174" text-anchor="middle" font-size="11" fill="#334155">Feingewinde außen</text>
+    <text x="70" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Kein Adapter nötig</text>
+    <text x="70" y="212" text-anchor="middle" font-size="10" fill="#64748b">Heimeier · Oventrop*</text>
+  </g>
+
+  <!-- 2: Danfoss RA 23mm -->
+  <g transform="translate(170,76)">
+    <rect width="140" height="236" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="10" y="10" width="120" height="22" rx="5" fill="#e0f2fe"/>
+    <text x="70" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Danfoss RA</text>
+    <circle cx="70" cy="92" r="25" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+    <rect x="67" y="63" width="6" height="6" fill="#0284c7"/>
+    <rect x="67" y="115" width="6" height="6" fill="#0284c7"/>
+    <rect x="41" y="89" width="6" height="6" fill="#0284c7"/>
+    <rect x="93" y="89" width="6" height="6" fill="#0284c7"/>
+    <circle cx="70" cy="92" r="5" fill="#334155"/>
+    <line x1="45" y1="138" x2="95" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ø ~23 mm Klick</text>
+    <text x="70" y="174" text-anchor="middle" font-size="11" fill="#334155">4 Kerben + Ringnut</text>
+    <text x="70" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">RA-Adapter (Metall)</text>
+    <text x="70" y="212" text-anchor="middle" font-size="10" fill="#64748b">Oft im Set · Messing fester</text>
+  </g>
+
+  <!-- 3: Danfoss RAV 34mm -->
+  <g transform="translate(320,76)">
+    <rect width="140" height="236" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="10" y="10" width="120" height="22" rx="5" fill="#e0f2fe"/>
+    <text x="70" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Danfoss RAV</text>
+    <circle cx="70" cy="92" r="37" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+    <rect x="67" y="51" width="6" height="6" fill="#0284c7"/>
+    <rect x="67" y="127" width="6" height="6" fill="#0284c7"/>
+    <rect x="29" y="89" width="6" height="6" fill="#0284c7"/>
+    <rect x="105" y="89" width="6" height="6" fill="#0284c7"/>
+    <circle cx="70" cy="92" r="7" fill="#0284c7"/>
+    <line x1="33" y1="138" x2="107" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ø ~34 mm Altbau</text>
+    <text x="70" y="174" text-anchor="middle" font-size="11" fill="#334155">Großer Hals + 4 Kerben</text>
+    <text x="70" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">RAV + Stiftverlängerung</text>
+    <text x="70" y="212" text-anchor="middle" font-size="10" fill="#64748b">Lieferumfang je Marke prüfen</text>
+  </g>
+
+  <!-- 4: Danfoss RAVL 26mm -->
+  <g transform="translate(470,76)">
+    <rect width="140" height="236" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="10" y="10" width="120" height="22" rx="5" fill="#e0f2fe"/>
+    <text x="70" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Danfoss RAVL</text>
+    <circle cx="70" cy="92" r="29" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+    <rect x="67" y="59" width="6" height="6" fill="#0284c7"/>
+    <rect x="67" y="119" width="6" height="6" fill="#0284c7"/>
+    <rect x="37" y="89" width="6" height="6" fill="#0284c7"/>
+    <rect x="97" y="89" width="6" height="6" fill="#0284c7"/>
+    <circle cx="70" cy="92" r="5.5" fill="#334155"/>
+    <line x1="41" y1="138" x2="99" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ø ~26 mm glatt</text>
+    <text x="70" y="174" text-anchor="middle" font-size="11" fill="#334155">4 Kerben · Mittelmaß</text>
+    <text x="70" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">RAVL-Klemmadapter</text>
+    <text x="70" y="212" text-anchor="middle" font-size="10" fill="#64748b">Nicht mit RA 23 mm verwechseln</text>
+  </g>
+
+  <!-- 5: RTL / Handrad -->
+  <g transform="translate(620,76)">
+    <rect width="140" height="236" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+    <rect x="10" y="10" width="120" height="22" rx="5" fill="#ffe4e6"/>
+    <text x="70" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">RTL / Handrad</text>
+    <circle cx="70" cy="92" r="30" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+    <line x1="48" y1="70" x2="92" y2="114" stroke="#e11d48" stroke-width="3"/>
+    <line x1="92" y1="70" x2="48" y2="114" stroke="#e11d48" stroke-width="3"/>
+    <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Nicht umrüsten</text>
+    <text x="70" y="174" text-anchor="middle" font-size="11" fill="#881337">Rücklaufbegrenzer</text>
+    <text x="70" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Kein Funk-Thermostat</text>
+    <text x="70" y="212" text-anchor="middle" font-size="10" fill="#881337">Fußbodenheizung / Fachbetrieb</text>
+  </g>
+</svg>

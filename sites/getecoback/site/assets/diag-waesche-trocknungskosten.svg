@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img" aria-labelledby="t-waesche d-waesche" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="t-waesche">Wäschetrocknung im Winter: Stromverbrauch und Raumfeuchte im Vergleich</title>
+  <desc id="d-waesche">Drei Trocknungswege im Winter nach Energieeinsatz und Feuchtebelastung für den Wohnraum.</desc>
+  <rect width="780" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Wäsche trocknen im Winter: Strombedarf pro Ladung &amp; Feuchte-Schutz</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Beispielrechnung bei 0,32 €/kWh — exakte Werte hängen von Schleuderdrehzahl, Beladung und Raumtemperatur ab</text>
+
+  <g transform="translate(24,72)">
+    <rect width="232" height="184" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#166534">Luftentfeuchter (Wäschemodus)</text>
+    <text x="16" y="58" font-size="22" font-weight="800" fill="#0f172a">~0,8 – 1,4 kWh</text>
+    <text x="16" y="78" font-size="11.5" fill="#15803d">≈ 0,26 – 0,45 € je Ladung (bei 32 ct)</text>
+    <text x="16" y="108" font-size="11" fill="#334155">• Kleiner geschlossener Raum (≥18 °C)</text>
+    <text x="16" y="126" font-size="11" fill="#334155">• Schont empfindliche Textilien</text>
+    <text x="16" y="144" font-size="11" fill="#334155">• Hält Raumluft aktiv &lt; 60 % rF</text>
+    <text x="16" y="168" font-size="10.5" fill="#64748b">Dauer: ca. 4 – 6 Stunden</text>
+  </g>
+
+  <g transform="translate(274,72)">
+    <rect width="232" height="184" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#075985">Wärmepumpentrockner</text>
+    <text x="16" y="58" font-size="22" font-weight="800" fill="#0f172a">~1,3 – 1,9 kWh</text>
+    <text x="16" y="78" font-size="11.5" fill="#0369a1">≈ 0,42 – 0,61 € je Vollbeladung</text>
+    <text x="16" y="108" font-size="11" fill="#334155">• Kein Wäscheständer im Wohnraum</text>
+    <text x="16" y="126" font-size="11" fill="#334155">• 60 cm Stellplatz / Säule nötig</text>
+    <text x="16" y="144" font-size="11" fill="#334155">• Kondensator/Flusensieb sauber halten</text>
+    <text x="16" y="168" font-size="10.5" fill="#64748b">Dauer: ca. 2 – 3 Stunden</text>
+  </g>
+
+  <g transform="translate(524,72)">
+    <rect width="232" height="184" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#92400e">Ohne Gerät in der Wohnung</text>
+    <text x="16" y="58" font-size="22" font-weight="800" fill="#92400e">+1,5 bis 2,5 L H₂O</text>
+    <text x="16" y="78" font-size="11.5" fill="#b45309">Versteckte Heizverluste durch Dauerlüften</text>
+    <text x="16" y="108" font-size="11" fill="#334155">• Feuchte schlägt an kalter Wand nieder</text>
+    <text x="16" y="126" font-size="11" fill="#334155">• Ab &gt;60 % rF an Wärmebrücken kritisch</text>
+    <text x="16" y="144" font-size="11" fill="#334155">• Hygrometer an kältester Außenwand!</text>
+    <text x="16" y="168" font-size="10.5" fill="#92400e">Immer mit Hygrometer kontrollieren</text>
+  </g>
+</svg>

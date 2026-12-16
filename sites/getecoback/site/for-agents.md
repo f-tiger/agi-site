@@ -6,10 +6,14 @@ Canonical (HTML, zitierfähig): https://getecoback.com/for-agents.html
 
 EcoBack is a German-language home-climate guide (portable air conditioning, dehumidifiers, electric heating, energy costs — with English and Italian sections). We do not test devices ourselves; recommendations summarise public tests, and every formula we use is published. These are the surfaces built for you:
 
-**1 · MCP server**
-Model Context Protocol, Streamable HTTP, no auth: https://getecoback.com/mcp/v1
+**1 · MCP server & OpenAPI 3.1 Gateway (v1.26.0)**
+**Recommended for assistants & IDEs (16 flagship tools + 4 offline resources + 6 prompts, keyless):** https://getecoback.com/mcp/v1?profile=curated (alias: https://getecoback.com/mcp/curated)
 
-EcoBack tools cover room climate, household energy and water, room planning, weather, kitchen tasks, service preparation, textiles, air paths, model documentation, household accounts, practical comparisons, measurement uncertainty, appliance workflows, reuse, room handovers, consumption history, portable window setups, household coordination, evidence checks, water routines, room acoustics, concurrent appliance use, used appliances, kitchen resources, indoor climate trends, camper storage, workspace measurements, local heating, evaporative coolers, heated laundry drying and garden equipment. Filter the [JSON catalogue](https://getecoback.com/api/mcp-tools) by q or category. Use [view=compact](https://getecoback.com/api/mcp-tools?category=Messpraxis&view=compact) for names, descriptions, categories and available citation links. Omit the compact view and use [tool=EXACT_NAME](https://getecoback.com/api/mcp-tools?tool=duschdurchfluss_messen) to get a single input schema.
+**OpenAPI 3.1 REST Gateway (Custom GPT Actions & HTTP tool callers):** [/.well-known/openapi.json](https://getecoback.com/.well-known/openapi.json) · [GET /api/v1/tools](https://getecoback.com/api/v1/tools) · POST /api/v1/calculate
+
+Full paginated catalogue (2,032+ tools, Streamable HTTP, no auth): https://getecoback.com/mcp/v1 · Ultra-compact 2-tool profile: https://getecoback.com/mcp/v1?profile=compact · Browser-native WebMCP via navigator.modelContext
+
+EcoBack tools cover room climate, household energy and water, appliance spare-part nameplate matching, 12-category verified DACH appliance comparisons, room planning, weather, kitchen tasks, service preparation, textiles, air paths, model documentation, household accounts, practical comparisons, measurement uncertainty, appliance workflows, reuse, room handovers, consumption history, portable window setups, household coordination, evidence checks, water routines, room acoustics, concurrent appliance use, used appliances, kitchen resources, indoor climate trends, camper storage, workspace measurements, local heating, evaporative coolers, heated laundry drying and garden equipment. Filter the [JSON catalogue](https://getecoback.com/api/mcp-tools) by q or category. Use [view=compact](https://getecoback.com/api/mcp-tools?category=Messpraxis&view=compact) for names, descriptions, categories and available citation links. Omit the compact view and use [tool=EXACT_NAME](https://getecoback.com/api/mcp-tools?tool=duschdurchfluss_messen) to get a single input schema.
 
 Add limit=24 for a ranked page. Use an integer from 1 to 100. When the response includes nextOffset, send that value as offset with the same filters and page size. If version changes between requests, start from the first page. An offset requires a limit and accepts a non-negative integer. total counts all matches, returned counts entries on this page and catalogueTotal counts all callable names. [Second page of an electricity search](https://getecoback.com/api/mcp-tools?view=compact&q=Strom&limit=24&offset=24).
 
@@ -17,9 +21,9 @@ Combine view=examples with one exact tool name to inspect its schema, available 
 
 In the complete catalogue, total counts callable names and distinctTotal counts distinct tasks. equivalent_task identifies another supported name for the same task.
 
-For MCP discovery, call tools/list and send each returned nextCursor as params.cursor in the next request. For structured results, cite citation_url and report the units, assumptions and limits from the tool. Use ratgeber_lesen to check the published guide and linked original sources when the answer depends on a model specification.
+For MCP discovery, call tools/list and send each returned nextCursor as params.cursor in the next request. For structured results, cite citation_url and share interactive_url (stateful pre-filled browser calculator deep-link) and report the units, assumptions and limits from the tool. Use ratgeber_lesen to check the published guide and linked original sources when the answer depends on a model specification.
 
-Discovery: [/.well-known/mcp.json](https://getecoback.com/.well-known/mcp.json) · Docs: [/mcp.html](https://getecoback.com/mcp.html) · Registry: [io.github.f-tiger/hvac-btu-heat-klimaanlage](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fhvac-btu-heat-klimaanlage/versions/latest)
+Discovery: [/.well-known/ai-catalog.json](https://getecoback.com/.well-known/ai-catalog.json) · [/.well-known/mcp.json](https://getecoback.com/.well-known/mcp.json) · [/.well-known/openapi.json](https://getecoback.com/.well-known/openapi.json) · [/SKILL.md](https://getecoback.com/SKILL.md) · Docs: [/mcp.html](https://getecoback.com/mcp.html) · Registry: [io.github.f-tiger/hvac-btu-heat-klimaanlage](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.f-tiger%2Fhvac-btu-heat-klimaanlage/versions/latest)
 
 ## Local MCPB package (stdio)
 

@@ -1,6 +1,6 @@
-# Luftentfeuchter für 10 m²: Wie viel Liter/Tag? (Ratgeber 2026)
+# Luftentfeuchter für 10 m²: Bad, WC & enge Kammern (2026)
 
-> Welcher Luftentfeuchter für 10 m²? Empfohlen: 10–12 Liter/Tag. Kapazität, Stromkosten & Geräte-Tipp für dein Bad oder kleiner Raum (2026).
+> 10 m² (25 m³) brauchen meist 10–12 L/Tag Nennklasse. Warum im Innenbad erst Abluft, IPX4-Schutzbereich und reale 20-°C-Werte zählen.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-10-qm.html
 
@@ -10,43 +10,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 Nach dem Duschen erst die Abluft prüfen. Ein kompakter Entfeuchter braucht freie Ansaug- und Ausblaswege.
 In Spritzwasserzonen mindestens IPX4 beachten. Schutzart allein erlaubt keine Aufstellung: Schutzbereich, Herstellerfreigabe und Anschluss mit einer Elektrofachkraft klären.
 
-Feuchte Luft, beschlagene Fenster oder muffiger Geruch in einem Raum mit rund 10 m²? Ein Luftentfeuchter hilft — aber nur mit der richtigen Kapazität. Zu klein, und er kommt nie hinterher. Hier die konkrete Empfehlung für 10 m².
+Zehn Quadratmeter gehören fast immer zu einem innenliegenden Bad, einem Gäste-WC oder einer schmalen Abstellkammer. Nach einer heißen Dusche steigt die Luftfeuchte dort binnen Minuten sprunghaft an. Bevor ein Gerät einzieht, klärt sich hier erst eine Vorfrage: Reicht der vorhandene Abluftventilator mit Nachlaufzeit — und darf am gewünschten Platz überhaupt ein elektrisches Gerät stehen?
 
-**Kurz gesagt:** Für 10 m² solltest du einen Luftentfeuchter mit **10–12 Liter/Tag** Entfeuchtungsleistung wählen. Betrieb kostet ca. 0,09 € pro Stunde — mit Hygrostat deutlich weniger, weil er bei Zielfeuchte abschaltet.
-
-## Wie viel Liter/Tag für 10 m²?
-
-Für 10 m² reicht meist ein 10–12-Liter-Gerät. Bei starker Feuchte (Bad, Keller) eher mehr. Als Orientierung gelten **10–12 Liter/Tag**. Aufschlagen solltest du bei Kellern, Erdgeschoss, viel Wäschetrocknen oder nach einem Wasserschaden. Grundlagen: [Luftentfeuchter-Ratgeber](https://getecoback.com/guide/luftentfeuchter-ratgeber.html).
-
-## Empfohlenes Gerät für 10 m²
-
-Luftentfeuchter · 10–12 L/Tag
-Ein **10–12-Liter-Kompressor-Luftentfeuchter** mit Hygrostat passt für ein Bad oder kleiner Raum. Der Hygrostat schaltet bei Zielfeuchte automatisch ab — das spart am meisten Strom. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
-
-✓ Gegen Schimmel & Feuchte   ✓ Mit Hygrostat sparsam   ✕ Erzeugt etwas Betriebsgeräusch
-
-Preis auf Amazon.de ansehen →
-
-## Was kostet der Betrieb bei 10 m²?
-
-Ein Kompressor-Luftentfeuchter zieht ca. 300 W, also rund **0,09 € pro Stunde** (0,30 €/kWh Rechenbasis). Mit Hygrostat läuft er nur, bis die Zielfeuchte erreicht ist — real also deutlich günstiger als Dauerbetrieb. Mehr: [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
-
-## Häufige Fragen
-
-**Wie viel Liter Entfeuchtungsleistung brauche ich für 10 m²?**Als Orientierung 10–12 Liter/Tag. Für 10 m² reicht meist ein 10–12-Liter-Gerät. Bei starker Feuchte (Bad, Keller) eher mehr.
-
-**Was kostet ein Luftentfeuchter für 10 m² an Strom?**Ein typisches Kompressor-Gerät zieht ca. 300 W, also rund 0,09 € pro Stunde (0,30 €/kWh). Mit Hygrostat läuft es nur bis zur Zielfeuchte und dann kaum noch.
-
-**Hilft ein Luftentfeuchter gegen Schimmel in 10 m²?**Ja — indem er die Luftfeuchtigkeit unter ~60 % hält, entzieht er Schimmel die Grundlage. Ein Hygrostat, der bei Zielfeuchte automatisch abschaltet, ist dafür ideal.
-
-**Passende Luftentfeuchter für 10 m² auf Amazon.de** — auf Liter/Tag und Hygrostat achten:
-
-Luftentfeuchter ansehen →
-
-**Weitere Ratgeber**
-[Luftentfeuchter gegen Schimmel & feuchte Luft →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)
-[Klimaanlage vs. Luftkühler →](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html)
-[Was kostet der Betrieb an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)
+**Kurz gesagt:** Für geschlossene 10 m² genügt meist eine kompakte **10–12-Liter-Klasse** mit Hygrostat. Im Bad zählen zuerst Abluft, freie Ansaugwege und die Herstellerfreigabe für Feuchträume. Ein 151-W-Kompaktgerät liegt bei 0,30 €/kWh bei rund 0,05 € pro Stunde.
 
 ---
 Maschinenlesbare Übersicht: https://getecoback.com/for-agents.html · Sizing-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json

@@ -2,9 +2,10 @@
   "mcpServers": {
     "getecoback-curated": {
       "url": "https://getecoback.com/mcp/v1?profile=curated",
+      "aliasUrl": "https://getecoback.com/mcp/curated",
       "transport": "streamable-http",
       "recommended": true,
-      "description": "Recommended for IDE and assistant clients (Cursor, Claude, VS Code, Codex): 14 flagship DACH household tools with full MCP annotations (humidity, cold-cellar dehumidifiers, condensation dew point, laundry cost, smart radiator valve fit, electric heating wattage, electricity metering, tariffs, cooling BTU, air-purifier filters, plus full-catalogue search/run), 4 offline evidence resources, and 6 bilingual workflow prompts. Keyless, zero affiliate links. Docs: https://getecoback.com/mcp.html#kuratiert"
+      "description": "Recommended for IDE and assistant clients (Cursor, Claude, VS Code, Codex): 16 flagship DACH household tools with full MCP annotations (humidity, cold-cellar dehumidifiers, condensation dew point, laundry cost, smart radiator valve fit, electric heating wattage, electricity metering, tariffs, cooling BTU, air-purifier filters, German appliance spare-part nameplate matching, 12-category product comparisons, plus full-catalogue search/run), 4 offline evidence resources, and 6 bilingual workflow prompts. Keyless, zero affiliate links. Docs: https://getecoback.com/mcp.html#kuratiert"
     },
     "getecoback-raumklima": {
       "url": "https://getecoback.com/mcp/v1",

@@ -7,6 +7,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-66-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 66 E: Stromkosten und Tank richtig einschätzen
+
 Veröffentlicht: 2026-10-27 · Inhaltlich aktualisiert: 2026-10-27
 Die Herstellerangabe von 440 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,52 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,23 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

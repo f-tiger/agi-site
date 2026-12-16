@@ -79,8 +79,26 @@ def normalise(cfg, payload):
         tools = (payload or {}).get("mcp")
         if not isinstance(tools, list):
             return {**row, "exposed": False, "missing": ["mcp block absent from /api/trend"]}
+        by_tool = {str(t.get("tool")): int(t.get("n") or 0) for t in tools}
+        obs = (payload or {}).get("mcp_observability")
+        if isinstance(obs, dict) and isinstance(obs.get("demand_callers"), int):
+            row.update({
+                "days": obs.get("days", 28),
+                "calls": int(obs.get("calls", sum(by_tool.values()))),
+                "by_tool": by_tool,
+                "ci": int(obs.get("ci", 0)),
+                "operator": int(obs.get("operator", 0)),
+                "indexer": int(obs.get("indexer", 0)),
+                "other": int(obs.get("other", 0)),
+                "with_args": int(obs.get("with_args", 0)),
+                "callers": int(obs.get("callers", 0)),
+                "demand_callers": int(obs.get("demand_callers", 0)),
+                "variety": obs.get("variety", "shape_only"),
+                "best_caller": obs.get("best"),
+            })
+            return row
         calls = sum(int(t.get("n") or 0) for t in tools)
-        return {**row, "days": 28, "calls": calls, "by_tool": {str(t.get("tool")): int(t.get("n") or 0) for t in tools},
+        return {**row, "days": 28, "calls": calls, "by_tool": by_tool,
                 "ci": 0, "ci_note": "the worker already refuses to log its own smoke UA, so these are non-CI calls",
                 "missing": ["caller classes", "argument variety", "demand_callers"],
                 "demand_callers": None}
@@ -112,11 +130,20 @@ def selftest():
     assert normalise(SITES[0], {})["exposed"] is False
     eco = normalise(SITES[1], {"mcp": [{"tool": "btu_empfehlung", "n": 100}, {"tool": "geraet_wahl", "n": 80}]})
     assert eco["calls"] == 180 and eco["demand_callers"] is None and "argument variety" in eco["missing"], eco
+    eco_obs = normalise(SITES[1], {
+        "mcp": [{"tool": "btu_empfehlung", "n": 40}],
+        "mcp_observability": {"days": 28, "variety": "shape_only", "calls": 40, "ci": 0, "operator": 25,
+                              "indexer": 5, "other": 10, "with_args": 10, "callers": 1, "demand_callers": 1,
+                              "best": {"calls": 10, "days": 5, "shapes": 4}},
+    })
+    assert eco_obs["demand_callers"] == 1 and eco_obs["missing"] == [] and eco_obs["with_args"] == 10, eco_obs
     bpj = normalise(SITES[2], {"ok": True})
     assert bpj["exposed"] is False and bpj["missing"], bpj
     s = summarise([sr, eco, bpj])
     assert s["calls_28d"] == 263 and s["demand_callers"] == 1, s
     assert s["demand_unmeasurable_on"] == ["getecoback", "baipiaoji"], s
+    s_meas = summarise([sr, eco_obs, bpj])
+    assert s_meas["demand_measurable_on"] == ["buysomething", "getecoback"] and s_meas["demand_callers"] == 2, s_meas
     s0 = summarise([normalise(SITES[0], {"mcp": {"calls": 5, "ci": 5, "operator": 0, "indexer": 0, "other": 0,
                                                  "with_args": 0, "callers": 0, "demand_callers": 0}})])
     assert s0["demand_callers"] == 0 and "no demand caller" in s0["verdict"], s0

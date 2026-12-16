@@ -97,6 +97,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Luftreiniger: Modelle und Kaufgrenzen
 
 ### Levoit Core 300S
+
 Levoit · Core 300S; nicht Core 300 oder Core 300S Pro
 
 **Aufgabe:** App-Steuerung und Automatik bei einem kompakten Gerät
@@ -110,6 +111,7 @@ Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante
 [Ersatzfilter zuordnen & Pflege notieren →](https://getecoback.com/ersatzfilter.html#levoit-core-300s)
 
 ### Bosch Air 4000
+
 Bosch · Air 4000, Artikel 7733701943; nicht Air 4000i
 
 **Aufgabe:** Automatik und Luftqualitätsanzeige ohne Variantenwechsel
@@ -122,6 +124,7 @@ Quelle: [Bosch: Bosch Air 4000 – deutsche Herstellerseite](https://www.bosch-h
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Beurer LR 401
+
 Beurer · LR 401, Artikel 68013; nicht LR 500
 
 **Aufgabe:** Eigene Zeitpläne und Raumluftanzeige per FreshHome-App
@@ -135,6 +138,7 @@ Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante
 [Ersatzfilter zuordnen & Pflege notieren →](https://getecoback.com/ersatzfilter.html#beurer-lr401)
 
 ### Stadler Form Roger little
+
 Stadler Form · Roger little weiß R-015; nicht Roger oder Roger big
 
 **Aufgabe:** Kleineres Roger-Modell mit automatischer Leistungsregelung
@@ -179,6 +183,7 @@ Die Rechnung senkt keine Raumtemperatur und sagt nichts über Luftstrom oder Lau
 ### Ventilatoren: Modelle und Kaufgrenzen
 
 ### Stadler Form Peter
+
 Stadler Form · Peter schwarz P-018; aktuelle deutsche Produktseite mit sechs Stufen
 
 **Aufgabe:** Schlanker Turmventilator mit Timer
@@ -191,6 +196,7 @@ Quelle: [Stadler Form: Stadler Form Peter – deutsche Herstellerseite](https://
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Peter little
+
 Stadler Form · Peter little weiß P-015; Tischventilator
 
 **Aufgabe:** Tischplatz mit schmalem Stellbedarf
@@ -203,6 +209,7 @@ Quelle: [Stadler Form: Stadler Form Peter little – deutsche Herstellerseite](h
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Finn mobile
+
 Stadler Form · Finn mobile weiß F-023; Akku-Ausführung
 
 **Aufgabe:** Luftbewegung ohne dauernden Netzanschluss
@@ -215,6 +222,7 @@ Quelle: [Stadler Form: Stadler Form Finn mobile – deutsche Herstellerseite](ht
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Leo
+
 Stadler Form · Leo weiß L-035; 3D-Luftzirkulator
 
 **Aufgabe:** Luftstrom vertikal und horizontal verteilen
@@ -261,6 +269,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Thermo-Hygrometer: Modelle und Kaufgrenzen
 
 ### TFA COMFORT CONTROL 30.5011
+
 TFA Dostmann · COMFORT CONTROL 30.5011; digitales Thermo-Hygrometer
 
 **Aufgabe:** Taupunkt und Höchst-/Tiefstwerte mitlesen
@@ -273,6 +282,7 @@ Quelle: [TFA Dostmann: TFA COMFORT CONTROL 30.5011 – deutsche Herstellerseite]
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA Thermo-Hygrometer 30.5055.01
+
 TFA Dostmann · 30.5055.01; nicht das Set 95.2020
 
 **Aufgabe:** Kompaktes Messgerät mit Magnethalterung
@@ -285,6 +295,7 @@ Quelle: [TFA Dostmann: TFA Thermo-Hygrometer 30.5055.01 – deutsche Herstellers
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA EXACTO 30.5047.54
+
 TFA Dostmann · EXACTO 30.5047.54; Edelstahlrahmen
 
 **Aufgabe:** Tägliche und manuell gespeicherte Extremwerte vergleichen
@@ -297,6 +308,7 @@ Quelle: [TFA Dostmann: TFA EXACTO 30.5047.54 – deutsche Herstellerseite](https
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### TFA Thermo-Hygrometer 45.2045.02
+
 TFA Dostmann · 45.2045.02; analoge Anzeige
 
 **Aufgabe:** Temperatur und Feuchte ohne Batterien ablesen
@@ -343,6 +355,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Dampfreiniger: Modelle und Kaufgrenzen
 
 ### Kärcher SC 1 Multi
+
 Kärcher · SC 1 Multi · 1.516-404.0
 
 **Aufgabe:** Kompakter Handdampfer für kleine Reinigungsstellen
@@ -356,6 +369,7 @@ Quelle: [Kärcher Deutschland: Kärcher SC 1 Multi](https://www.karcher.com/de/d
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher SC 2 EasyFix
+
 Kärcher · SC 2 EasyFix · 1.512-600.0
 
 **Aufgabe:** Kesselgerät mit zweistufiger Dampfmenge
@@ -368,6 +382,7 @@ Quelle: [Kärcher Deutschland: Kärcher SC 2 EasyFix](https://www.karcher.com/de
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher SC 3 EasyFix
+
 Kärcher · SC 3 EasyFix · 1.513-650.0
 
 **Aufgabe:** Wiederbefüllbarer Tank bei kurzer Aufheizzeit
@@ -381,6 +396,7 @@ Quelle: [Kärcher Deutschland: Kärcher SC 3 EasyFix](https://www.karcher.com/de
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher SC 4 EasyFix
+
 Kärcher · SC 4 EasyFix · 1.512-630.0
 
 **Aufgabe:** Entnehmbarer Nachfülltank neben separatem Kessel
@@ -427,6 +443,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Fenstersauger: Modelle und Kaufgrenzen
 
 ### Kärcher WV 2 Plus Multi Edition
+
 Kärcher · WV 2 Plus Multi Edition · 1.633-662.0
 
 **Aufgabe:** Glatte Flächen mit separater Sprühflasche vorreinigen
@@ -439,6 +456,7 @@ Quelle: [Kärcher Deutschland: Kärcher WV 2 Plus Multi Edition](https://www.kar
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WV 3 Comfort Precision+ Black
+
 Kärcher · WV 3 Comfort Precision+ Black · 1.633-698.0
 
 **Aufgabe:** Schmale Absaugdüse und größerer Schmutzwassertank
@@ -451,6 +469,7 @@ Quelle: [Kärcher Deutschland: Kärcher WV 3 Comfort Precision+ Black](https://w
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WV 8 Signature Line
+
 Kärcher · WV 8 Signature Line · 1.633-785.0
 
 **Aufgabe:** Flexible Abziehlippe und schmale Flächen bearbeiten
@@ -463,6 +482,7 @@ Quelle: [Kärcher Deutschland: Kärcher WV 8 Signature Line](https://www.karcher
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch GlassVAC – Set
+
 Bosch · GlassVAC Set · 06008B7000
 
 **Aufgabe:** Großen und kleinen Saugkopf im selben Set nutzen
@@ -509,6 +529,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Nass-/Trockensauger: Modelle und Kaufgrenzen
 
 ### Kärcher WD 3 V-17/4/20
+
 Kärcher · WD 3 V-17/4/20 · 1.628-130.0
 
 **Aufgabe:** Kompaktes Netzgerät für nassen oder trockenen Schmutz
@@ -522,6 +543,7 @@ Quelle: [Kärcher Deutschland: Kärcher WD 3 V-17/4/20](https://www.karcher.com/
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 4 P V-20/5/22
+
 Kärcher · WD 4 P V-20/5/22 · 1.628-270.0
 
 **Aufgabe:** Elektrowerkzeuganschluss mit Gerätesteckdose
@@ -535,6 +557,7 @@ Quelle: [Kärcher Deutschland: Kärcher WD 4 P V-20/5/22](https://www.karcher.co
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 5 Control S 25/5/22
+
 Kärcher · WD 5 Control S 25/5/22 · 1.628-384.0
 
 **Aufgabe:** Größerer Behälter mit Ablassschraube
@@ -547,6 +570,7 @@ Quelle: [Kärcher Deutschland: Kärcher WD 5 Control S 25/5/22](https://www.karc
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 4-18 Dual Battery Set
+
 Kärcher · WD 4-18 Dual Battery Set · 1.628-601.0
 
 **Aufgabe:** Ohne Netzkabel mit zwei Wechselakkus arbeiten
@@ -630,6 +654,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Bodenstaubsauger: Modelle und Kaufgrenzen
 
 ### Miele Guard S1
+
 Miele · Guard S1 12558410
 
 **Aufgabe:** Beutelsauger mit kürzerem Aktionsradius
@@ -642,6 +667,7 @@ Quelle: [Miele Deutschland: Miele Guard S1](https://www.miele.de/product/1255841
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Miele Guard M1 Parquet Flex
+
 Miele · Guard M1 Parquet Flex 12560320
 
 **Aufgabe:** Parkettbürste und flexible Fugendüse im Paket
@@ -654,6 +680,7 @@ Quelle: [Miele Deutschland: Miele Guard M1 Parquet Flex](https://www.miele.de/pr
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Miele Guard L1
+
 Miele · Guard L1 12558870
 
 **Aufgabe:** Mehr Reichweite mit Beutelsystem
@@ -666,6 +693,7 @@ Quelle: [Miele Deutschland: Miele Guard L1](https://www.miele.de/product/1255887
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch BGBS2BA1P
+
 Bosch · BGBS2BA1P Serie 2
 
 **Aufgabe:** Kompakter kabelgebundener Beutelsauger
@@ -710,6 +738,7 @@ Der Heizanteil ist eine Annahme; ein Thermostat garantiert keine bestimmte Erspa
 ### Keramik-Heizlüfter: Modelle und Kaufgrenzen
 
 ### Stadler Form Anna
+
 Stadler Form · Anna A-021E
 
 **Aufgabe:** Zwei feste Leistungsstufen und Thermostat
@@ -722,6 +751,7 @@ Quelle: [Stadler Form Deutschland: Stadler Form Anna](https://www.stadlerform.co
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Anna big
+
 Stadler Form · Anna big A-061E
 
 **Aufgabe:** Digitaler Thermostat mit mehr Leistungsstufen
@@ -734,6 +764,7 @@ Quelle: [Stadler Form Deutschland: Stadler Form Anna big](https://www.stadlerfor
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Sam little
+
 Stadler Form · Sam little S-009E
 
 **Aufgabe:** Kompakter Heizer mit Drehregler
@@ -746,6 +777,7 @@ Quelle: [Stadler Form Deutschland: Stadler Form Sam little](https://www.stadlerf
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Stadler Form Sam
+
 Stadler Form · Sam S-007E
 
 **Aufgabe:** WiFi-Steuerung und digitaler Thermostat
@@ -814,6 +846,7 @@ Nur gleiche Wäschemenge und gleicher Trocknungsgrad sind vergleichbar. Nennleis
 ### Wärmepumpen-Wäschetrockner: Modelle und Kaufgrenzen
 
 ### Bosch WTH83V03
+
 Bosch · WTH83V03 Serie 4
 
 **Aufgabe:** Wärmepumpentrockner für kleinere Beladungen
@@ -827,6 +860,7 @@ Quelle: [Bosch Deutschland: Bosch WTH83V03](https://www.bosch-home.com/de/de/pro
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG235D00
+
 Bosch · WQG235D00 Serie 6
 
 **Aufgabe:** Acht-Kilo-Ausführung mit selbstreinigendem Kondensator
@@ -840,6 +874,7 @@ Quelle: [Bosch Deutschland: Bosch WQG235D00](https://www.bosch-home.com/de/de/pr
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG241001
+
 Bosch · WQG241001 Serie 6
 
 **Aufgabe:** Neun-Kilo-Ausführung mit Auto Dry
@@ -853,6 +888,7 @@ Quelle: [Bosch Deutschland: Bosch WQG241001](https://www.bosch-home.com/de/de/pr
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Bosch WQG233D01
+
 Bosch · WQG233D01 Serie 6
 
 **Aufgabe:** Weitere Neun-Kilo-Variante mit dokumentiertem Geräuschwert
@@ -899,6 +935,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Wasserkocher: Modelle und Kaufgrenzen
 
 ### Braun PurEase WK 3000
+
 Braun · WK 3000 BK; Herstellerkennung WK304AI-WK3000BK
 
 **Aufgabe:** Einfach befüllen und eine Tasse abmessen
@@ -911,6 +948,7 @@ Quelle: [Braun Deutschland: PurEase WK 3000 BK](https://www.braunhousehold.com/d
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3418
+
 SEVERIN · WK 3418; Artikel 10003418000
 
 **Aufgabe:** Temperatur gezielt auswählen
@@ -923,6 +961,7 @@ Quelle: [SEVERIN Deutschland: digitaler Wasserkocher WK 3418](https://severin.co
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3420
+
 SEVERIN · WK 3420; Artikel 10003420000
 
 **Aufgabe:** Glasbehälter ohne Temperaturprogramme
@@ -935,6 +974,7 @@ Quelle: [SEVERIN Deutschland: Glas-Wasserkocher WK 3420](https://severin.com/de-
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN WK 3473 Deluxe Mini
+
 SEVERIN · WK 3473; Artikel 10003473000
 
 **Aufgabe:** Teeprogramme bei kleinerem Volumen
@@ -983,6 +1023,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Heißluftfritteusen: Modelle und Kaufgrenzen
 
 ### Ninja MAX PRO AF180EU
+
 Ninja · AF180EU; nicht als AF160 oder Dual-Zone-Modell auswählen
 
 **Aufgabe:** Eine größere einzelne Schublade
@@ -995,6 +1036,7 @@ Quelle: [SharkNinja Deutschland: MAX PRO AF180EU](https://www.sharkninja.de/ninj
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Ninja FlexDrawer AF550EU
+
 Ninja · AF550EU; 6,6-Liter-FlexDrawer
 
 **Aufgabe:** Zwischen geteilter Zone und großem Garraum wechseln
@@ -1007,6 +1049,7 @@ Quelle: [SharkNinja Deutschland: FlexDrawer AF550EU](https://www.sharkninja.de/n
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal Dual Easy Fry EY9018
+
 Tefal · EY9018; Referenz EY901810
 
 **Aufgabe:** Zwei unterschiedlich große Schubladen separat nutzen
@@ -1019,6 +1062,7 @@ Quelle: [Tefal Deutschland: Dual Easy Fry EY9018](https://www.tefal.de/p/dual-ea
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal Easy Fry & Grill Precision EY5058
+
 Tefal · EY5058; Referenz EY505815
 
 **Aufgabe:** Heißluft und Grillrost in einem Gerät
@@ -1065,6 +1109,7 @@ Die Formel und das fiktive Beispiel sind ohne JavaScript lesbar. Eigene Werte ka
 ### Kontaktgrills: Modelle und Kaufgrenzen
 
 ### Tefal OptiGrill Elite GC750D
+
 Tefal · GC750D; Referenz GC750D12
 
 **Aufgabe:** Programmgesteuertes Kontaktgrillen mit Display
@@ -1077,6 +1122,7 @@ Quelle: [Tefal Deutschland: OptiGrill Elite GC750D12](https://www.tefal.de/p/opt
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal OptiGrill 2in1 GC772D
+
 Tefal · GC772D; Referenz GC772D10
 
 **Aufgabe:** Kontaktgrill und Barbecue-Funktion kombinieren
@@ -1089,6 +1135,7 @@ Quelle: [Tefal Deutschland: OptiGrill 2in1 GC772D10](https://www.tefal.de/bedien
 Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN KG 2394 Kompakt-Multigrill
+
 SEVERIN · KG 2394; Artikel 10002394000
 
 **Aufgabe:** Einfacher kompakter Kontaktgrill
@@ -1101,6 +1148,7 @@ Quelle: [SEVERIN Deutschland: KG 2394 Kompakt-Multigrill](https://severin.com/de
 Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### SEVERIN KG 2395 SEVINI Pro
+
 SEVERIN · KG 2395; Artikel 10002395000
 
 **Aufgabe:** Programme oder aufklappbare Tischgrillfläche

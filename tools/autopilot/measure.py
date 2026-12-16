@@ -25,7 +25,7 @@ import urllib.request
 from config import REPO
 
 MEASURE_DIR = os.path.join(REPO, "data", "autopilot", "measure")
-UA = "agi-site-autopilot-measure (+https://github.com/f-tiger/agi-site)"
+UA = "FleetAnalyticsProbe/1.0 (+https://github.com/f-tiger/agi-site; autopilot-measure)"
 TIMEOUT = 20
 
 

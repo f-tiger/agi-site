@@ -83,6 +83,7 @@ import {kaercherFensterduese, kaercherFensterlippe} from './mcp-kaercher-fenster
 import {kaercherFenstersaugerTools} from './mcp-kaercher-fenstersauger.mjs';
 import {glassvacBelege} from './mcp-glassvac-belege.mjs';
 import {fenstersaugerSprossenKauf} from './mcp-fenstersauger-kauf.mjs';
+import {dachCatalogSuite} from './mcp-dach-catalog-suite.mjs';
 import {evidenceGuideUrl} from './mcp-evidence-guides.mjs';
 
 export const expandedDefinitions = [
@@ -168,6 +169,7 @@ export const expandedDefinitions = [
   ["Wasserkocherbelege", wasserkocherBelege],
   ["Toasterbelege", toasterBelege],
   ['Fenstersauger', [kaercherFensterlippe, kaercherFensterduese, ...kaercherFenstersaugerTools, ...glassvacBelege, fenstersaugerSprossenKauf]],
+  ['Ersatzteile & Katalog', dachCatalogSuite],
 ].flatMap(([category, definitions]) => definitions.map(tool => {
   const guide_url = evidenceGuideUrl(category, tool.page, tool.name);
   return {...tool, category, ...(guide_url ? {guide_url} : {})};
