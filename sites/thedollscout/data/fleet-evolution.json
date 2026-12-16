@@ -9,13 +9,13 @@
     },
     "traffic": {
       "human_pv_band": "100+",
-      "ai_ref_band": "0",
+      "ai_ref_band": "1-9",
       "reach_humans_referred_band": null,
       "measurement": "Legacy field names contain page-view/referrer events, not verified people, qualified buyers or paid demand."
     },
     "demand": {
       "has_underserved": false,
-      "has_gaps": false,
+      "has_gaps": true,
       "has_hot_pages": false,
       "top_underserved_page": null,
       "top_hot_page": null
@@ -34,12 +34,13 @@
       "mode": "alert"
     },
     {
-      "kind": "ai_attribution_review",
-      "priority": 48,
-      "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
+      "kind": "content_gap",
+      "priority": 55,
+      "reason": "topic-signal overlap has no matching page; apply the buyer, source, country and distribution gates before expansion",
       "evidence": {
-        "legacy_page_view_events_band": "100+",
-        "ai_referrer_events_band": "0"
+        "count_band": "10-99",
+        "query": "cat mode labubu",
+        "value_band": "100+"
       },
       "mode": "queue"
     }
