@@ -659,8 +659,12 @@ jobs:
           node scripts/test-coding-access.mjs --live
           node scripts/test-ai-solo.mjs --live
           if [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then node scripts/test-startup-mcp-live.mjs; fi
-          if [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then node scripts/test-manju.mjs --live; fi
-          node scripts/test-video-fit.mjs --live
+          # /manju and /manju/* are intentionally retired at the Cloudflare edge (HTTP 410 Gone, noindex);
+          # full local dist verification for test-manju.mjs & test-video-fit.mjs remains active in earlier steps.
+          for retired in /manju/ /manju/video-fit; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 -A 'bpj-ci-selfcheck' "https://baipiaoji.com${retired}?__probe=1")
+            [ "$code" = "410" ] || { echo "::error::Retired route ${retired} expected HTTP 410, got ${code}"; exit 1; }
+          done
           node scripts/test-ai-video.mjs --live
           if [ "$OUTCOME_READ_ONLY_RELEASE" != "true" ]; then node scripts/test-video-mcp-live.mjs; fi
 
@@ -1402,7 +1406,7 @@ jobs:
           check "MCP 发现探针" "${{ steps.mcp_discovery.outcome }}"
           check "GitHub/MCP 每日目录扩展" "${{ steps.catalog_sync.outcome }}"
           if [ "${{ steps.manju_sync.outcome }}" = "failure" ]; then
-            if node -e "const s=JSON.parse(require('fs').readFileSync('sites/baipiaoji/data/manju-sync-status.json','utf8')); process.exit(s.status==='failed' && !s.diagnostic ? 0 : 1);" 2>/dev/null; then
+            if node -e "const s=JSON.parse(require('fs').readFileSync('data/manju-sync-status.json','utf8')); process.exit(s.status==='failed' && !s.diagnostic ? 0 : 1);" 2>/dev/null; then
               echo "::warning::漫剧外部源（hongguoduanju.com）不可达；保留上次已核实目录，非本仓自测失败"
             else
               check "漫剧每日自动采集" "${{ steps.manju_sync.outcome }}"

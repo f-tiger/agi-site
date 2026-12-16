@@ -14,9 +14,14 @@ for(const name of ['video-events.mjs','video-business.mjs','video-case-player.mj
 }
 const search=fs.readFileSync(new URL('../assets/manju-live-search.js',import.meta.url),'utf8');
 const hash=createHash('sha256').update(search).digest('hex').slice(0,10);
-// Read the exact versioned script URL emitted by the page; verify its bytes as well.
-const html=await read('/manju/'),src=html.match(/src="(\/manju-live-search\.js\?v=[a-f0-9]+)"/)?.[1];
-assert(src,'versioned Manju search');assert.equal(await read(src),search);
+// /manju/ is intentionally retired at the Cloudflare edge (HTTP 410 Gone, noindex);
+// verify that retirement status and continue validating the published /manju-live-search.js bundle directly.
+const retiredUrl=new URL('/manju/','https://baipiaoji.com');retiredUrl.searchParams.set('__ci','1');
+const retiredRes=await fetch(retiredUrl,{headers:{'User-Agent':'bpj-ci-selfcheck'},signal:AbortSignal.timeout(25000)});
+assert.equal(retiredRes.status,410,'/manju/ retired status');
+const retiredRobots=(retiredRes.headers.get('x-robots-tag')||'')+'\n'+await retiredRes.text();
+assert.match(retiredRobots,/noindex/i,'/manju/ retired noindex');
+assert.equal(await read('/manju-live-search.js?v='+hash),search,'/manju-live-search.js');
 for(const prefix of ['','/en']){
  for(const route of ['/video/','/studio/video-variants']){
   const page=await read(prefix+route);assert(page.includes('v='+EDITION),prefix+route);
