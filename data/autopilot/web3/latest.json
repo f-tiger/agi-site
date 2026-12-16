@@ -1,76 +1,62 @@
 {
-  "asOf": "2026-12-16T13:43:03.065Z",
-  "ok": false,
+  "asOf": "2026-12-16T23:13:17.784Z",
+  "ok": true,
   "checks": [
     {
       "name": "source snapshots",
-      "ok": false,
-      "reason": "Source endpoint unavailable"
+      "ok": true
     },
     {
       "name": "research board",
-      "ok": false,
-      "reason": "Research endpoint unavailable"
+      "ok": true
     },
     {
       "name": "usage and feedback",
-      "ok": false,
-      "reason": "Measurement unavailable"
-    },
-    {
-      "name": "protocol.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
-    },
-    {
-      "name": "route.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
     },
     {
       "name": "evidence.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
     },
     {
-      "name": "permit.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
-    },
-    {
-      "name": "web3.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
-    },
-    {
-      "name": "compute.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "name": "route.agiscorecard.com",
+      "ok": true
     },
     {
       "name": "reconcile.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
     },
     {
-      "name": "incentives.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "name": "protocol.agiscorecard.com",
+      "ok": true
     },
     {
       "name": "proof.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
     },
     {
       "name": "disclosures.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
     },
     {
       "name": "calls.agiscorecard.com",
-      "ok": false,
-      "reason": "HTTP 403 /"
+      "ok": true
+    },
+    {
+      "name": "compute.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "incentives.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "permit.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "web3.agiscorecard.com",
+      "ok": true
     },
     {
       "name": "public AI access OAI-SearchBot",
@@ -81,10 +67,290 @@
       "ok": true
     }
   ],
-  "sources": null,
-  "events": null,
-  "feedback": null,
-  "changes": [],
+  "sources": {
+    "market": {
+      "status": "fresh",
+      "retrievedAt": "2026-12-16T23:13:18.726Z",
+      "ageSeconds": 0,
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "quote": "USD",
+          "price": 43899.5362455,
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "deviationBps": null
+        },
+        {
+          "symbol": "ETH",
+          "quote": "USD",
+          "price": 1353.9507854,
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "deviationBps": null
+        },
+        {
+          "symbol": "USDC",
+          "quote": "USD",
+          "price": 0.9998883773999999,
+          "sourceUpdatedAt": "2026-12-16T23:13:01.000Z",
+          "deviationBps": -1.1162260000008306
+        },
+        {
+          "symbol": "USDT",
+          "quote": "USD",
+          "price": 0.99869,
+          "sourceUpdatedAt": "2026-12-16T23:13:01.000Z",
+          "deviationBps": -13.100000000000334
+        }
+      ],
+      "source": {
+        "name": "DefiLlama current prices",
+        "url": "https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum,coingecko:usd-coin,coingecko:tether",
+        "method": "https://api-docs.defillama.com/"
+      }
+    },
+    "briefs": {
+      "status": "fresh",
+      "retrievedAt": "2026-12-16T23:13:18.116Z",
+      "sources": [
+        {
+          "id": "ethereum",
+          "status": "ok",
+          "checkedAt": "2026-12-16T23:13:18.011Z"
+        },
+        {
+          "id": "x402",
+          "status": "unavailable",
+          "checkedAt": "2026-12-16T23:13:18.047Z"
+        },
+        {
+          "id": "ezkl",
+          "status": "unavailable",
+          "checkedAt": "2026-12-16T23:13:18.053Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Introducing the Ethereum Kernel",
+          "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
+          "publishedAt": "2026-12-09T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        },
+        {
+          "title": "PQAI #2: Cryptographic War Mode",
+          "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        },
+        {
+          "title": "A security warning about the BN254 curve",
+          "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+          "publishedAt": "2026-12-06T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        },
+        {
+          "title": "Glamsterdam Hoodi Testnet Reschedule",
+          "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+          "publishedAt": "2026-12-01T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        },
+        {
+          "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
+          "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
+          "publishedAt": "2026-11-25T00:00:00.000Z",
+          "source": "Ethereum Foundation",
+          "sourceId": "ethereum",
+          "kind": "rss",
+          "task": "protocol-change"
+        }
+      ]
+    },
+    "research": {
+      "status": "fresh",
+      "retrievedAt": "2026-12-16T23:13:18.949Z",
+      "historyStatus": "fresh",
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": -2.5107746674300824,
+            "from": "2026-12-15T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -12.838604460153524,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "ETH",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": -3.4134327248321106,
+            "from": "2026-12-15T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -10.337788974851126,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "USDC",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": 0.03762134380886906,
+            "from": "2026-12-15T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -0.0063888705727599415,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "USDT",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": -0.028879705424178503,
+            "from": "2026-12-15T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -0.12582163844886418,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "TAO",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:16.000Z",
+          "day": {
+            "percent": 3.0062481549883113,
+            "from": "2026-12-15T23:00:00.000Z",
+            "to": "2026-12-16T23:13:16.000Z"
+          },
+          "week": {
+            "percent": 0.9117503292612739,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:16.000Z"
+          }
+        },
+        {
+          "symbol": "RENDER",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": 0.6627971598763827,
+            "from": "2026-12-15T22:59:55.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -12.14168062709966,
+            "from": "2026-12-09T22:59:38.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "FET",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "day": {
+            "percent": -0.47326175450636,
+            "from": "2026-12-15T22:59:55.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          },
+          "week": {
+            "percent": -7.400216400551784,
+            "from": "2026-12-09T23:00:00.000Z",
+            "to": "2026-12-16T23:13:17.000Z"
+          }
+        },
+        {
+          "symbol": "AKT",
+          "status": "fresh",
+          "sourceUpdatedAt": "2026-12-16T23:13:16.000Z",
+          "day": {
+            "percent": 3.8778272087289123,
+            "from": "2026-12-15T22:59:55.000Z",
+            "to": "2026-12-16T23:13:16.000Z"
+          },
+          "week": {
+            "percent": -9.62973046867277,
+            "from": "2026-12-09T22:59:37.000Z",
+            "to": "2026-12-16T23:13:16.000Z"
+          }
+        }
+      ]
+    }
+  },
+  "events": {
+    "asOf": "2026-12-16T23:13:19.000Z",
+    "windowDays": 28,
+    "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
+    "groups": []
+  },
+  "feedback": {
+    "groups": [],
+    "measurement": "Self-reported submissions, not independent buyers."
+  },
+  "changes": [
+    {
+      "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
+      "title": "Introducing the Ethereum Kernel",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+      "title": "PQAI #2: Cryptographic War Mode",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+      "title": "A security warning about the BN254 curve",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+      "title": "Glamsterdam Hoodi Testnet Reschedule",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    },
+    {
+      "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
+      "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
+      "task": "protocol-change",
+      "kind": "new_since_previous_check",
+      "requiresReview": true
+    }
+  ],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
@@ -98,18 +364,18 @@
     "External referral counts are not verified backlinks. Price movements are not customer demand."
   ],
   "summary": {
-    "optInPageEvents": null,
-    "ownTaskEvents": null,
-    "reportExportEvents": null,
-    "toolOpenEvents": null,
-    "watchSaveEvents": null,
-    "watchCompareEvents": null,
-    "reviewSaveEvents": null,
-    "reviewExportEvents": null,
-    "proofMineEvents": null,
-    "proofShareEvents": null,
-    "proofVerifyEvents": null,
-    "aiReferredEvents": null
+    "optInPageEvents": 0,
+    "ownTaskEvents": 0,
+    "reportExportEvents": 0,
+    "toolOpenEvents": 0,
+    "watchSaveEvents": 0,
+    "watchCompareEvents": 0,
+    "reviewSaveEvents": 0,
+    "reviewExportEvents": 0,
+    "proofMineEvents": 0,
+    "proofShareEvents": 0,
+    "proofVerifyEvents": 0,
+    "aiReferredEvents": 0
   },
-  "nextAction": "Repair failed checks before acquisition work."
+  "nextAction": "No opted-in page events observed. Check exposure and consent bias; do not conclude no demand."
 }
