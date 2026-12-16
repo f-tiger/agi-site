@@ -742,9 +742,9 @@ MODEL_ASIN = {
     # this site requires. The same screenshot shows a dispatch warning and two
     # sibling styles "currently unavailable", which a screenshot cannot resolve
     # (it may reflect the owner's own delivery address, not German stock).
-    "De'Longhi Pinguino GentleJet PAC AP98": "B0F3XL6LK6",
+    "De'Longhi Pinguino GentleJet PAC AP98": "",
     # amazon.de direct listing + .nl/.es/.be/.co.uk + two affiliate sites
-    "De'Longhi PAC N90 ECO Silent": "B07NC5CP6F",
+    "De'Longhi PAC N90 ECO Silent": "",
     # de.camelcamelcamel mirrors the amazon.de German title verbatim
     # ("Comfee Mobiles Klimagerät MPPH-09CRN7, 3-in-1 …") + amazon.de promo
     # redirectAsin + es.CCC + ubuy + webprice.eu
@@ -762,7 +762,7 @@ MODEL_ASIN = {
     "MeacoDry Arete Two 12L": "B0D2Q8DF1M",
     "MeacoDry Arete One 25L": "B09477NMMJ",
     "Trotec TTK 53 E": "B08T9HDMCZ",
-    "Könighaus P600 Eco (600 W)": "B0BWFPKH28",
+    "Könighaus P600 Eco (600 W)": "",
     "FRITZ!Smart Thermo 302": "B0G2T5J493",
     # Storage rows removed 2026-09-27 (storage shelf taken down).
 }

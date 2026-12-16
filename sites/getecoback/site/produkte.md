@@ -366,7 +366,7 @@ Der Hersteller nennt einen entnehmbaren 200-ml-Tank und 30 Sekunden Aufheizzeit.
 Quelle: [Kärcher Deutschland: Kärcher SC 1 Multi](https://www.karcher.com/de/de/home-and-garden/produkte/sc-1-multi-p15164040) · geprüft am 13.11.2026.
 
 [Passende Entkalkungskartusche prüfen →](https://getecoback.com/produkte.html#kaercher-sc3-entkalkungskartusche)
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher SC 2 EasyFix
 
@@ -379,7 +379,7 @@ Der Hersteller nennt 3,2 bar maximalen Dampfdruck, einen 1-Liter-Kessel und eine
 
 Quelle: [Kärcher Deutschland: Kärcher SC 2 EasyFix](https://www.karcher.com/de/de/home-and-garden/produkte/sc-2-easyfix-p15126000) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher SC 3 EasyFix
 
@@ -567,7 +567,7 @@ Der Hersteller nennt einen 25-Liter-Edelstahlbehälter, Filterreinigung und eine
 
 Quelle: [Kärcher Deutschland: Kärcher WD 5 Control S 25/5/22](https://www.karcher.com/de/de/home-and-garden/produkte/wd-5-control-s-25-5-22-p16283840) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Kärcher WD 4-18 Dual Battery Set
 
@@ -984,7 +984,7 @@ Der Hersteller nennt einen Liter und fünf voreingestellte Teeprogramme, die Tem
 
 Quelle: [SEVERIN Deutschland: Tee-/Wasserkocher Deluxe Mini WK 3473](https://severin.com/de-de/ernaehrung-und-zubereitung/kaffee-fruehstueck/wasserkocher-teekocher/wk-3473-tee-wasserkocher-deluxe-mini/) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Heißluftfritteusen 4 Modelle
 
@@ -1046,7 +1046,7 @@ Der Hersteller beschreibt zwei unabhängig nutzbare Kochzonen und eine herausneh
 
 Quelle: [SharkNinja Deutschland: FlexDrawer AF550EU](https://www.sharkninja.de/ninja-flexdrawer-heissluftfritteuse-66-l/AF550EU.html) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal Dual Easy Fry EY9018
 
@@ -1059,7 +1059,7 @@ Die deutsche Produktseite nennt zwei unabhängig regelbare Schubladen mit 5,2 un
 
 Quelle: [Tefal Deutschland: Dual Easy Fry EY9018](https://www.tefal.de/p/dual-easy-fry-doppelkammer-hei%C3%9Fluftfritteuse-83-l-ey9018/1510002453) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal Easy Fry & Grill Precision EY5058
 
@@ -1072,7 +1072,7 @@ Die offizielle Anleitung-/FAQ-Seite nennt acht automatische Programme, eine inte
 
 Quelle: [Tefal Deutschland: EY5058 Anleitung und Lieferumfang](https://www.tefal.de/bedienungsanleitungen/elektrisches-kochen/heissluftfritteusen/easy-fry-grill-precision-ey5058/csp/1510002075) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ## Kontaktgrills 4 Modelle
 
@@ -1119,7 +1119,7 @@ Die deutsche Produktseite nennt zwölf voreingestellte Programme, ein Countdown-
 
 Quelle: [Tefal Deutschland: OptiGrill Elite GC750D12](https://www.tefal.de/p/optigrill-elite-gc750d/7211003688) · geprüft am 13.11.2026.
 
-Modellsuche bei Amazon.de →Anzeige · Suche, keine feste Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
+Produktseite bei Amazon.de →Anzeige · Geprüfte Produktseite. Genaue Variante, Gesamtpreis und Lieferung beim Händler prüfen.
 
 ### Tefal OptiGrill 2in1 GC772D
 
