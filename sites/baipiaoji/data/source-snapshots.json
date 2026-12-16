@@ -1009,10 +1009,11 @@
   "feishu-miaoji": {
    "url": "https://feishu.cn",
    "fetched": "2026-12-16",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "aippt": {
    "url": "https://aippt.cn",
@@ -1055,7 +1056,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-16",
-    "hash": "eae5ec61a692baad",
+    "hash": "179a276cb454c3f1",
     "added": [
      "$0",
      "$2,000",
@@ -1324,10 +1325,11 @@
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
    "fetched": "2026-12-16",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1668,6 +1670,15 @@
     ],
     "removed": [],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "b54a18ebb1595f39",
+    "added": [],
+    "removed": [
+     "21b",
+     "5b"
+    ]
    }
   },
   "wujie": {
@@ -1806,12 +1817,14 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-16",
-    "hash": "c0bdf21286aece12",
+    "hash": "db701cf7deadab7d",
     "added": [
-     "1.0天",
-     "1.4k",
-     "1.9k",
-     "71k"
+     "1.2b",
+     "18k",
+     "1月",
+     "2k",
+     "3image",
+     "48k"
     ],
     "removed": [
      "1.1k",
@@ -2245,25 +2258,34 @@
    },
    "pending": {
     "seen": "2026-12-16",
-    "hash": "f05ef19d2c5cb57f",
+    "hash": "e76b12402fafcc46",
     "added": [
+     "$0.015",
+     "$0.05",
+     "$0.09",
+     "$0.105",
+     "$0.34",
+     "$0.36",
      "$2.77",
-     "0b",
-     "100%",
-     "137b",
-     "19b",
-     "1k",
-     "235479b",
-     "25b",
-     "26b",
-     "29469b",
-     "300,b",
-     "31b"
+     "$20.00",
+     "1.7b",
+     "31b",
+     "35b",
+     "3b"
     ],
     "removed": [
-     "$1.98",
-     "$107",
-     "70%"
+     "$0.00",
+     "$0.0005",
+     "$0.004",
+     "$0.03",
+     "$0.10",
+     "$0.18",
+     "$0.28",
+     "$0.285",
+     "$0.7",
+     "$0.8",
+     "$0.9",
+     "$1,000"
     ]
    }
   },
@@ -2432,9 +2454,9 @@
    },
    "pending": {
     "seen": "2026-12-16",
-    "hash": "8b737deb5a73cbe5",
+    "hash": "e4ad9e28510b19ed",
     "added": [
-     "11hours"
+     "21hours"
     ],
     "removed": [
      "4days"
@@ -3064,6 +3086,30 @@
     ],
     "removed": [],
     "checked_then": "2026-09-21"
+   },
+   "pending": {
+    "seen": "2026-12-16",
+    "hash": "f2b6362a539d6df3",
+    "added": [
+     "$42",
+     "$76",
+     "$77",
+     "$87",
+     "$92",
+     "$95",
+     "$98",
+     "10k",
+     "2208b",
+     "3k",
+     "40m"
+    ],
+    "removed": [
+     "$39",
+     "$45",
+     "$88",
+     "$93",
+     "$96"
+    ]
    }
   },
   "kiro": {

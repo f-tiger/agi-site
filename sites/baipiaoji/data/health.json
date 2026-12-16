@@ -1457,9 +1457,8 @@
     {
       "slug": "flowise",
       "url": "https://flowiseai.com",
-      "ok": false,
-      "status": 0,
-      "error": "ENOTFOUND",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-16"
     },
     {
@@ -4552,8 +4551,9 @@
     {
       "slug": "todoist-ai",
       "url": "https://www.todoist.com/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-16"
     },
     {

@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-16",
-  "source_generated_at": "2026-12-16T00:19:57.234Z",
-  "exported_at": "2026-12-16T00:28:08.950Z",
+  "source_generated_at": "2026-12-16T11:57:10.223Z",
+  "exported_at": "2026-12-16T11:57:10.300Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-18",
   "until": "2026-12-16",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 492,
+  "humans_referred": 495,
   "referred_pageviews_complete_utc": {
     "count": 488,
     "window": {
@@ -18,10 +18,10 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 17.6,
+  "per_day": 17.7,
   "by_kind": {
-    "page": 164,
-    "tool": 184,
+    "page": 166,
+    "tool": 185,
     "category": 21,
     "plans": 22,
     "judgement": 28,
@@ -42,7 +42,7 @@
     },
     {
       "cat": "video",
-      "n": 34
+      "n": 35
     },
     {
       "cat": "api",
@@ -399,11 +399,11 @@
       "n": 6
     },
     {
-      "path": "/alternatives/youdao",
-      "n": 4
+      "path": "/what-happens-when-your-free-image-tool-runs-out",
+      "n": 5
     },
     {
-      "path": "/what-happens-when-your-free-image-tool-runs-out",
+      "path": "/alternatives/youdao",
       "n": 4
     },
     {
@@ -566,7 +566,7 @@
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 219
+      "n": 221
     },
     {
       "ref": "cn.bing.com",
@@ -574,7 +574,7 @@
     },
     {
       "ref": "www.bing.com",
-      "n": 61
+      "n": 62
     },
     {
       "ref": "m.baidu.com",
@@ -724,13 +724,13 @@
   ],
   "events": {
     "manju": 12095,
-    "ai_solo": 1450,
-    "biz": 1197,
-    "github_tools": 592,
-    "sub_view": 256,
+    "ai_solo": 1452,
+    "biz": 1241,
+    "github_tools": 596,
+    "sub_view": 257,
     "gs": 152,
     "home": 140,
-    "go": 106,
+    "go": 108,
     "quote": 98,
     "calc": 64,
     "star": 25,
@@ -743,8 +743,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 825,
-    "total": 825
+    "new": 841,
+    "total": 841
   },
   "ads": {},
   "commercial_triggers": {
@@ -756,9 +756,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 332,
+      "vendor-view": 342,
       "vendor-sponsor": 0,
-      "vendor-wait": 60,
+      "vendor-wait": 62,
       "ad-view": 20,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -2866,7 +2866,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-16T00:19:57.234Z",
+    "source_generated_at": "2026-12-16T11:57:10.223Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-18",
@@ -2939,7 +2939,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-16T00:19:57.234Z",
+      "source_generated_at": "2026-12-16T11:57:10.223Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {
