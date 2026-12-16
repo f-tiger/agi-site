@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-15T22:12:08Z",
+  "checkedAt": "2026-12-16T13:45:48Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-15T22:12:08Z",
-      "lastSuccessAt": "2026-12-15T22:12:08Z",
+      "checkedAt": "2026-12-16T13:45:48Z",
+      "lastSuccessAt": "2026-12-16T13:45:48Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-15T22:12:08Z",
-      "lastSuccessAt": "2026-12-15T22:12:08Z",
+      "checkedAt": "2026-12-16T13:45:48Z",
+      "lastSuccessAt": "2026-12-16T13:45:48Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-15T22:12:08Z",
-      "lastSuccessAt": "2026-12-15T22:12:08Z",
+      "checkedAt": "2026-12-16T13:45:48Z",
+      "lastSuccessAt": "2026-12-16T13:45:48Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-15T22:12:08Z",
+      "checkedAt": "2026-12-16T13:45:48Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,53 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-15T22:12:08Z",
-      "lastSuccessAt": "2026-12-15T22:12:08Z",
+      "checkedAt": "2026-12-16T13:45:48Z",
+      "lastSuccessAt": "2026-12-16T13:45:48Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "e80e403b5a3c3e4ddbf8f470",
+      "company": "Meta",
+      "title": "Introducing the Strongest Standard for Teens on Instagram and Facebook — And Asking Our Peers to Join Us",
+      "url": "https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook",
+      "publishedAt": "2026-12-16T13:30:06Z",
+      "discoveredAt": "2026-12-16T13:45:48Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "1c3b3e17bc7fd19b08765af0",
+      "company": "Meta",
+      "title": "Disrupting the Connectivity Behind Myanmar-Based Scam Centers",
+      "url": "https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center",
+      "publishedAt": "2026-12-16T11:00:12Z",
+      "discoveredAt": "2026-12-16T13:45:48Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "6db613a8095373b46905a04a",
+      "company": "Meta",
+      "title": "Muse is Now in India and Connects People with the Brands they Love and Use Daily",
+      "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily",
+      "publishedAt": "2026-12-16T05:24:13Z",
+      "discoveredAt": "2026-12-16T13:45:48Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "f8eb429dc83e84e8c8a8cf61",
+      "company": "Meta",
+      "title": "Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone",
+      "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone",
+      "publishedAt": "2026-12-16T05:16:27Z",
+      "discoveredAt": "2026-12-16T13:45:48Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "f32437f6f03eec581593db01",
       "company": "Google DeepMind",
