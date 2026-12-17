@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T23:13:17.784Z",
+  "asOf": "2026-12-17T08:48:58.375Z",
   "ok": true,
   "checks": [
     {
@@ -15,39 +15,7 @@
       "ok": true
     },
     {
-      "name": "evidence.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "route.agiscorecard.com",
-      "ok": true
-    },
-    {
       "name": "reconcile.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "protocol.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "proof.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "disclosures.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "calls.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "compute.agiscorecard.com",
-      "ok": true
-    },
-    {
-      "name": "incentives.agiscorecard.com",
       "ok": true
     },
     {
@@ -55,7 +23,39 @@
       "ok": true
     },
     {
+      "name": "evidence.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "disclosures.agiscorecard.com",
+      "ok": true
+    },
+    {
       "name": "web3.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "protocol.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "route.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "compute.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "calls.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "incentives.agiscorecard.com",
+      "ok": true
+    },
+    {
+      "name": "proof.agiscorecard.com",
       "ok": true
     },
     {
@@ -70,36 +70,36 @@
   "sources": {
     "market": {
       "status": "fresh",
-      "retrievedAt": "2026-12-16T23:13:18.726Z",
+      "retrievedAt": "2026-12-17T08:48:58.916Z",
       "ageSeconds": 0,
       "quotes": [
         {
           "symbol": "BTC",
           "quote": "USD",
-          "price": 43899.5362455,
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "price": 45161.7408,
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "deviationBps": null
         },
         {
           "symbol": "ETH",
           "quote": "USD",
-          "price": 1353.9507854,
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "price": 1407.8,
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "deviationBps": null
         },
         {
           "symbol": "USDC",
           "quote": "USD",
-          "price": 0.9998883773999999,
-          "sourceUpdatedAt": "2026-12-16T23:13:01.000Z",
-          "deviationBps": -1.1162260000008306
+          "price": 0.9997987999999999,
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
+          "deviationBps": -2.012000000001235
         },
         {
           "symbol": "USDT",
           "quote": "USD",
-          "price": 0.99869,
-          "sourceUpdatedAt": "2026-12-16T23:13:01.000Z",
-          "deviationBps": -13.100000000000334
+          "price": 0.9988,
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
+          "deviationBps": -11.999999999999789
         }
       ],
       "source": {
@@ -110,22 +110,22 @@
     },
     "briefs": {
       "status": "fresh",
-      "retrievedAt": "2026-12-16T23:13:18.116Z",
+      "retrievedAt": "2026-12-17T08:48:58.873Z",
       "sources": [
         {
           "id": "ethereum",
           "status": "ok",
-          "checkedAt": "2026-12-16T23:13:18.011Z"
+          "checkedAt": "2026-12-17T08:48:58.697Z"
         },
         {
           "id": "x402",
           "status": "unavailable",
-          "checkedAt": "2026-12-16T23:13:18.047Z"
+          "checkedAt": "2026-12-17T08:48:58.734Z"
         },
         {
           "id": "ezkl",
           "status": "unavailable",
-          "checkedAt": "2026-12-16T23:13:18.053Z"
+          "checkedAt": "2026-12-17T08:48:58.733Z"
         }
       ],
       "items": [
@@ -178,134 +178,134 @@
     },
     "research": {
       "status": "fresh",
-      "retrievedAt": "2026-12-16T23:13:18.949Z",
+      "retrievedAt": "2026-12-17T08:48:59.138Z",
       "historyStatus": "fresh",
       "quotes": [
         {
           "symbol": "BTC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": -2.5107746674300824,
-            "from": "2026-12-15T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": 1.4401746478762467,
+            "from": "2026-12-16T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -12.838604460153524,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -6.808356019568295,
+            "from": "2026-12-10T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "ETH",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": -3.4134327248321106,
-            "from": "2026-12-15T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": 0.9990891342057884,
+            "from": "2026-12-16T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -10.337788974851126,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -4.965932008716489,
+            "from": "2026-12-10T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "USDC",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": 0.03762134380886906,
-            "from": "2026-12-15T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": 0.026757633034857342,
+            "from": "2026-12-16T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -0.0063888705727599415,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -0.001330582178304951,
+            "from": "2026-12-10T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "USDT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": -0.028879705424178503,
-            "from": "2026-12-15T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -0.016801884946016088,
+            "from": "2026-12-16T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -0.12582163844886418,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -0.08919405422079807,
+            "from": "2026-12-10T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "TAO",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:16.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": 3.0062481549883113,
-            "from": "2026-12-15T23:00:00.000Z",
-            "to": "2026-12-16T23:13:16.000Z"
+            "percent": 4.460683189795911,
+            "from": "2026-12-16T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": 0.9117503292612739,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:16.000Z"
+            "percent": 2.9564186564016826,
+            "from": "2026-12-10T08:00:00.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "RENDER",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": 0.6627971598763827,
-            "from": "2026-12-15T22:59:55.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": 3.7302029936436387,
+            "from": "2026-12-16T07:59:50.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -12.14168062709966,
-            "from": "2026-12-09T22:59:38.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -11.025102710892442,
+            "from": "2026-12-10T08:00:20.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "FET",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:17.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": -0.47326175450636,
-            "from": "2026-12-15T22:59:55.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": 2.485638201735285,
+            "from": "2026-12-16T07:59:50.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -7.400216400551784,
-            "from": "2026-12-09T23:00:00.000Z",
-            "to": "2026-12-16T23:13:17.000Z"
+            "percent": -7.550562798262462,
+            "from": "2026-12-10T07:59:51.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         },
         {
           "symbol": "AKT",
           "status": "fresh",
-          "sourceUpdatedAt": "2026-12-16T23:13:16.000Z",
+          "sourceUpdatedAt": "2026-12-17T08:48:45.000Z",
           "day": {
-            "percent": 3.8778272087289123,
-            "from": "2026-12-15T22:59:55.000Z",
-            "to": "2026-12-16T23:13:16.000Z"
+            "percent": 9.317714993734839,
+            "from": "2026-12-16T07:59:49.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           },
           "week": {
-            "percent": -9.62973046867277,
-            "from": "2026-12-09T22:59:37.000Z",
-            "to": "2026-12-16T23:13:16.000Z"
+            "percent": -6.233317159582075,
+            "from": "2026-12-10T08:00:20.000Z",
+            "to": "2026-12-17T08:48:45.000Z"
           }
         }
       ]
     }
   },
   "events": {
-    "asOf": "2026-12-16T23:13:19.000Z",
+    "asOf": "2026-12-17T08:48:59.000Z",
     "windowDays": 28,
     "measurement": "Opt-in event counts, deduplicated by event ID. Not unique people or a cross-domain session funnel. Incoming attribution is unverified; stripped referrers appear direct. Default examples, probes and MCP requests do not generate events.",
     "groups": []
@@ -314,43 +314,7 @@
     "groups": [],
     "measurement": "Self-reported submissions, not independent buyers."
   },
-  "changes": [
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
-      "title": "Introducing the Ethereum Kernel",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
-      "title": "PQAI #2: Cryptographic War Mode",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
-      "title": "A security warning about the BN254 curve",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-      "title": "Glamsterdam Hoodi Testnet Reschedule",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    },
-    {
-      "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
-      "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
-      "task": "protocol-change",
-      "kind": "new_since_previous_check",
-      "requiresReview": true
-    }
-  ],
+  "changes": [],
   "outcomes": {
     "indexedPages": null,
     "verifiedThirdPartyBacklinks": null,
