@@ -39,7 +39,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 KNOWN_BRAND_TOKENS = {
     "aeg", "adler", "austrotherm", "avm", "bauknecht", "beurer", "bosch", "braun",
-    "brennenstuhl", "britax", "campingaz", "catit", "ceresit", "clima", "comfee",
+    "brennenstuhl", "brita", "britax", "campingaz", "catit", "ceresit", "clima", "comfee",
     "danfoss", "de'longhi", "delonghi", "deconovo", "dometic", "domo", "dreame",
     "eurom", "floracord", "fritz", "gauder", "govee", "hansgrohe", "heitmann",
     "heyner", "hindermann", "homematic", "hoomee", "kaercher", "kärcher", "kasa",
@@ -47,7 +47,7 @@ KNOWN_BRAND_TOKENS = {
     "lichtblick", "liqui", "meaco", "meacodry", "meacofan", "mellerud", "midea",
     "miele", "mi-heat", "miody", "ninja", "philips", "pingi", "pro", "remko", "roborock",
     "roehm", "röhm", "rothenberger", "rowenta", "ruffwear", "sauermann",
-    "schmidbauer", "schneider", "severin", "songmics", "stabila", "stadler",
+    "schmidbauer", "schneider", "severin", "siemens", "songmics", "stabila", "stadler",
     "stiebel", "suntec", "swirl", "switchbot", "tado", "tapo", "tefal", "temppro", "tesa",
     "tesamoll", "tfa", "thermopro", "tineco", "tp-link", "trixie", "trotec",
     "velux", "wenko", "westinghouse", "3m",
