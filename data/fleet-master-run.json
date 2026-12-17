@@ -112,6 +112,14 @@
       "via": "antigravity-v26-cashline-expansion",
       "blocks": "V26-SRE-15pct+CL1-Eco-Verified-ASINs-Tariff+CL2-SR-D1-Unpause-GSC10+CL3-BPJ-OAuth-Creem-Gate+3-Bets-1231",
       "note": "全面执行 V26 Cash-Line Expansion (REVENUE_FIRST_CONVERSION_UNLOCK, SRE<=15%)：1) 清零 PROBE_UA 漏标、agiscorecard GA4 覆盖率、deploy-getecoback Step92 SHA 校验与 storage_veto 数据记录仪白名单；2) 现金线1 GetEcoBack DE：将 D1 真人已点击指南(heizung-30/40/50-qm、schmidbauer-infrarotheizung-test、midea-portasplit-ausverkauft-alternativen 等) toppick/货架升级为 5 门禁已验证 ASIN 直链(全站 /dp/ 达 2,156 条)并植入 2027 电税净减负 vs EnWG § 20a 换电双杠杆；3) 现金线2 SiteReady B2B：补齐 mx_valid=1 与历史硬退信/noreply 发前门禁及熔断告警横幅，实库清洗 DB_EU 退信源与 mx_valid=0 队列行后安全解封 system_paused:1->0(42条 CN_HK SMB 待发，0 DE_EU，0 Negative ICP)，并将 GSC 优先送检升级为 10/10 HTML 买家工具页 + 跨站内链提权；4) 现金线3 白嫖计：永久封禁未登录 /submit 冷邮件外联，/api/submit 免费队列强制要求 Google OAuth 登录并提供零 URL PII 的 $29/$79 Creem 即时 dofollow 自助上架双通道；登记 3 条 12-31 到期现金线赌注并刷新 OKR 账本。"
+    },
+    {
+      "at": "2026-12-17T23:32:00Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-opc-cro-v26",
+      "blocks": "CI-Unblock-Eco+AGI+CL1-ModelTest-Fix-Hijack+CL2-CN_HK-AutoEnqueue+InstantQR-GSC10",
+      "note": "执行早间07:00 V26 opc-cro任务(REVENUE_FIRST_CONVERSION_UNLOCK)：1) 修复f902b3c导致GitHub Actions阻断的两大CI缺口：build_structure.py按heizung-{10..50}-qm差异化heater_tariff_box()令8-gram相似度回落至avg 22.1%/worst 25.4%(过25%/30%门禁)、gen_grader_consensus.py --check剥离GA4封装并重跑agiscorecard全量镜像(352页GA4 coverage repaired=0)；2) 现金线1 GetEcoBack DE：移除apply_winter_cro_v3.py未匹配词静默劫持至B09T3K8HFN湿度计并映射Auslass-Panels/Dichtungsband/Hohlkammerplatte至准确品牌搜词，升级ir600(B0BWFPKH28)及differentiate_heizung.py，新建2篇已验ASIN [Model] Test页(koenighaus-p600-eco-infrarotheizung-test.html与meaco-dd8l-junior-test.html)并打通schmidbauer/keller/wohnmobil/lueften互链，verify_getecoback 0违规(1908 /dp/ = 65.6%，0泛词搜)+49/49单元测试+27/27 affiliate audit全绿；3) 修复sync_asins.py Gate 3 MeacoDry/tesamoll/Homematic双向品牌别名与复合词匹配并增补单测；4) 现金线2 SiteReady AI：SiteChrome/首页新增EU Battery DPP & BFSG工具导航区(打通9大买家页内链解锁GSC 1/44瓶颈)、gs1-battery-qr-checker免提交即出即时QR预览+qr-generator一键提交表单、gtm-telemetry新增enqueue_ready_cn_hk自动入队并用Step E串联、seo-auto-index-on-push补GTM_ADMIN_TOKEN且auto-gsc-verify-and-submit启用getecoback Top10送检(--dry-run 10/10通过)；5) 登记14天量化赌注v26-cro-eco-modeltest-and-sr-gsc-0101并刷新OKR账本。"
     }
   ]
 }

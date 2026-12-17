@@ -63,6 +63,7 @@ CAT_OF = {
     # three dehumidifier/laundry pages carried an air-conditioning breadcrumb.
     "heizdecke-stromverbrauch": "heizen",
     "schmidbauer-infrarotheizung-test": "heizen",
+    "koenighaus-p600-eco-infrarotheizung-test": "heizen",
     "pro-breeze-luftentfeuchter-test": "luftqualitaet",
     "trotec-luftentfeuchter-test": "luftqualitaet",
     "waesche-trocknen-wohnung": "luftqualitaet",
@@ -70,6 +71,7 @@ CAT_OF = {
     "infrarotheizung-ratgeber": "heizen",
     "luftentfeuchter-ratgeber": "luftqualitaet",
     "meacodry-arete-one-test": "luftqualitaet",
+    "meaco-dd8l-junior-test": "luftqualitaet",
     "wohnmobil-feuchtigkeit-winter": "luftqualitaet",
     "fenster-beschlagen-innen": "luftqualitaet",
     "fenster-beschlagen-aussen": "luftqualitaet",
@@ -2754,25 +2756,92 @@ def heatenergy_box(compare_offers):
         '</div></div></section><!--/EB_HEATENERGY-->\n')
 
 
-def heater_tariff_box():
+def heater_tariff_box(slug=""):
     """Zero-third-party tariff & TCO counter-check for German electric-heating guides."""
+    variants = {
+        "heizung-10-qm": (
+            "10-m²-Rechencheck: Arbeitspreis entscheidet vor Gerätekauf",
+            "Im kleinen Bad oder Arbeitszimmer zieht ein 600-W-Panel je nach Nutzung rund 450–650&nbsp;kWh im Winterhalbjahr. "
+            "Rechnet man zum regulären Wohnungsbedarf noch einmal 2.500&nbsp;kWh hinzu, trennen 37,0&nbsp;ct Bestandstarif und 29,4&nbsp;ct Wechselangebot bereits gut 230&nbsp;€ pro Jahr — "
+            "deutlich mehr als steuerliche Stromrabatte (~38–53&nbsp;€). Werktags greift der technische Anbieterwechsel gemäß EnWG §&nbsp;20a binnen 24&nbsp;Stunden; Bindungsfristen vorab prüfen.",
+            "10-m²-Stromkosten prüfen →",
+            "Heizkosten-Vergleich ansehen →",
+        ),
+        "heizung-15-qm": (
+            "15-m²-Sparcheck: Kilowattstunden-Preis schlägt Geräterabatt",
+            "Für Schlafräume oder Home-Office-Flächen um 15&nbsp;m² fallen bei 800–1.000&nbsp;W Leistung schnell 750&nbsp;kWh zusätzliche Heizlast an. "
+            "Auf einer Jahresabrechnung über 3.200&nbsp;kWh senkt ein Umstieg von BDEW-Durchschnittssätzen (~37&nbsp;ct) auf günstigere Konditionen (~29,4&nbsp;ct) die Rechnung um knapp 243&nbsp;€. "
+            "Damit übertrifft die Tarifwahl reine Stromsteuer-Effekte um ein Vielfaches; der gesetzliche 24h-Wechselprozess (EnWG §&nbsp;20a) gilt an Werktagen unter Beachtung deiner Kündigungsfrist.",
+            "15-m²-Tarif checken →",
+            "Verbrauchsrechner starten →",
+        ),
+        "heizung-20-qm": (
+            "20-m²-Kalkulation: Direktstrom ohne Tarifwechsel wird teuer",
+            "Sobald im Standardzimmer von zwanzig Quadratmetern regelmäßig 1.200 bis 1.500&nbsp;W mitlaufen, wandern pro Kälteperiode etwa 1.100&nbsp;kWh extra durch die Leitung. "
+            "Bei zusammen 3.700&nbsp;kWh Gesamtabnahme ergeben acht Cent weniger pro Kilowattstunde annähernd 280&nbsp;€ Entlastung, wogegen Abgabenkorrekturen oft unter 55&nbsp;€ bleiben. "
+            "Nach Vertragslaufzeitende erledigen Versorger die Umschaltung werktäglich in 24&nbsp;Stunden nach EnWG §&nbsp;20a.",
+            "20-m²-Ersparnis berechnen →",
+            "Heizgerät-Kosten vergleichen →",
+        ),
+        "heizung-25-qm": (
+            "25-m²-Budgethebel: Jede gesparte Cent-Stelle zählt doppelt",
+            "Größere Ess- oder Studiozonen bis 25&nbsp;m² fordern Heizpaneelen oft 1.500–1.800&nbsp;W ab, wodurch rund 1.400&nbsp;kWh Winterstrom entstehen. "
+            "In Kombination mit üblichem Grundverbrauch (~4.000&nbsp;kWh) bringt ein Wechsel vom teuren Grundversorgungsniveau (~37&nbsp;ct/kWh) auf Neukundenniveau (~29,4&nbsp;ct/kWh) exakt 304&nbsp;€ Spielraum. "
+            "Staatliche Entlastungsschritte decken davon kaum ein Sechstel; sobald deine Mindestlaufzeit ausläuft, läuft der Lieferantenwechsel nach EnWG §&nbsp;20a binnen eines Werktags.",
+            "Eigenen 25-m²-Tarif testen →",
+            "Alternativen durchrechnen →",
+        ),
+        "heizung-30-qm": (
+            "30-m²-Realitätscheck: Wohnzimmer-Last trifft Arbeitspreis",
+            "Dreißig Quadratmeter Wohnfläche benötigen bei Vollbetrieb eher zwei Kilowatt Heizleistung, was im Winter leicht 1.750&nbsp;kWh Zusatzstrom verursacht. "
+            "Zusammen mit 2.750&nbsp;kWh Basishaushalt (~4.500&nbsp;kWh) spart eine Marge von 7,6&nbsp;ct/kWh stolze 342&nbsp;€ jährlich gegenüber dem Bundesmittel ein — "
+            "während steuerliche Abschläge nur um 38–53&nbsp;€ entlasten. Nach Ablauf bestehender Fristen wird ein Neuvertrag an Werktagen laut EnWG §&nbsp;20a in 24&nbsp;Stunden geschaltet.",
+            "30-m²-Arbeitspreis prüfen →",
+            "Betriebskosten-Tabelle öffnen →",
+        ),
+        "heizung-40-qm": (
+            "40-m²-Kostenbremse: Bei Hobbyraum & Loft entscheidet die kWh",
+            "Ab vierzig Quadratmetern laufen elektrische Zusatzgeräte über längere Zeitspannen und verursachen oft 2.100&nbsp;kWh Heizverbrauch pro Saison. "
+            "Wer insgesamt 5.000&nbsp;kWh bezieht, verliert mit einem 37-Cent-Alttarif im Vergleich zu 29,4&nbsp;Cent rund 380&nbsp;€ jährlich, ohne dass ein besseres Thermostat das auffängt. "
+            "Die schnelle EnWG-§-20a-Umstellung innerhalb von 24&nbsp;Stunden (werktags, vorbehaltlich Vertragslaufzeit) schlägt jede Kleinersparnis bei den Abgaben.",
+            "40-m²-Wechselhebel prüfen →",
+            "Heizkosten-Rechner aufrufen →",
+        ),
+        "heizung-50-qm": (
+            "50-m²-Vollkostenrechnung: Zwei Heizzonen brauchen einen schlanken Tarif",
+            "Offene Grundrisse um fünfzig Quadratmeter verteilen meist zwei getrennte Heizkreise und verbuchen so leicht 2.600&nbsp;kWh oder mehr im Winter. "
+            "Summa summarum stehen etwa 5.600&nbsp;kWh auf dem Zähler — dort bedeutet der Abstand zwischen 37,0&nbsp;ct und 29,4&nbsp;ct rund 425&nbsp;€ Budgetdifferenz pro Jahr. "
+            "Prüfe zuerst deinen aktuellen Kündigungstermin; danach greift der technische Versorgerwechsel an Werktagen binnen 24&nbsp;Stunden gemäß EnWG §&nbsp;20a.",
+            "50-m²-Tarifgegenprüfung →",
+            "Saisonkosten vergleichen →",
+        ),
+    }
+    title, body, primary_cta, secondary_cta = variants.get(
+        slug,
+        (
+            "Heizstrom-Hebel: Tarif prüfen bringt mehr als auf die Stromsteuer zu warten",
+            "Jede direkt elektrisch geheizte Kilowattstunde zählt 1:1 auf deinem Zähler. "
+            "Während gesetzliche Stromsteuer-/Umlageeffekte einen Haushalt netto oft nur um <strong>ca. 38–53&nbsp;€/Jahr</strong> entlasten, "
+            "macht die Spanne zwischen BDEW-Haushaltsmittel (~37,0&nbsp;ct/kWh) und aktuellen Neukunden-Referenztarifen (~29,4&nbsp;ct/kWh) "
+            "bei 2.500–5.000&nbsp;kWh inkl. Zusatzheizung rechnerisch <strong>rund 190–380+&nbsp;€/Jahr</strong> aus "
+            "(technischer Lieferantenwechsel an Werktagen binnen 24&nbsp;Std. nach <strong>EnWG §&nbsp;20a</strong>; bestehende Vertragslaufzeiten beachten).",
+            "Mit eigenem Tarif gegenrechnen →",
+            "Heizkosten-Vergleich öffnen →",
+        ),
+    )
     return (
         '<!--EB_HEATENERGY--><section style="max-width:1000px;margin:18px auto 0;padding:0 20px;">'
         '<div style="background:#f3faf6;border:1px solid #bddac9;border-radius:12px;padding:16px 18px;'
         'display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">'
         '<div style="font-size:24px;line-height:1;">⚡</div>'
         '<div style="flex:1 1 300px;"><strong style="font-size:15px;color:#0d4a2d;display:block;margin-bottom:4px;">'
-        'Heizstrom-Hebel: Tarif prüfen bringt mehr als auf die Stromsteuer zu warten</strong>'
-        '<span style="font-size:13.5px;color:#223c2f;">Jede direkt elektrisch geheizte Kilowattstunde zählt 1:1 auf deinem Zähler. '
-        'Während gesetzliche Stromsteuer-/Umlageeffekte einen Haushalt netto oft nur um <strong>ca. 38–53&nbsp;€/Jahr</strong> entlasten, '
-        'macht die Spanne zwischen BDEW-Haushaltsmittel (~37,0&nbsp;ct/kWh) und aktuellen Neukunden-Referenztarifen (~29,4&nbsp;ct/kWh) '
-        'bei 2.500–5.000&nbsp;kWh inkl. Zusatzheizung rechnerisch <strong>rund 190–380+&nbsp;€/Jahr</strong> aus '
-        '(technischer Lieferantenwechsel an Werktagen binnen 24&nbsp;Std. nach <strong>EnWG §&nbsp;20a</strong>; bestehende Vertragslaufzeiten beachten).</span>'
+        f'{title}</strong>'
+        f'<span style="font-size:13.5px;color:#223c2f;">{body}</span>'
         '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">'
         '<a href="/stromtarif-werkstatt.html" style="background:#0d5c38;color:#fff;font-weight:800;'
-        'padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">Mit eigenem Tarif gegenrechnen →</a>'
+        f'padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">{primary_cta}</a>'
         '<a href="/guide/heizkosten-vergleich-rechner.html" style="background:#fff;color:#0d4a2d;border:1px solid #9dc5ae;'
-        'font-weight:700;padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">Heizkosten-Vergleich öffnen →</a>'
+        f'font-weight:700;padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">{secondary_cta}</a>'
         '</div></div></div></section><!--/EB_HEATENERGY-->\n'
     )
 
@@ -4048,7 +4117,7 @@ def inject_heatenergy(html, slug):
     dev = device_of(slug)
     if dev not in ("ac", "heater") or slug in HEATENERGY_SKIP or slug in SKIP_MODELS or slug in TOOL_PAGES:
         return re.sub(r'<!--EB_HEATENERGY-->.*?<!--/EB_HEATENERGY-->\n?', '', html, flags=re.S)
-    box = heater_tariff_box() if dev == "heater" else heatenergy_box(slug == "portasplit-vs-monoblock")
+    box = heater_tariff_box(slug) if dev == "heater" else heatenergy_box(slug == "portasplit-vs-monoblock")
     if "<!--EB_HEATENERGY-->" in html:
         return re.sub(r'<!--EB_HEATENERGY-->.*?<!--/EB_HEATENERGY-->\n?',
                       lambda m: box, html, flags=re.S)

@@ -147,7 +147,7 @@ Redaktionell geprüft am 30. Oktober 2026. Technische Einordnung anhand öffentl
 - [Topten Schweiz: Luftentfeuchter](https://www.topten.ch/de/products/dehumidifiers) — Datenfelder für Temperatur, Entzug und Leistungsaufnahme.
 - [Energieberatung NÖ: Richtig lüften](https://www.energie-noe.at/richtig-lueften) — lokale Orientierung für Österreich.
 
-**Der nächste Schritt**[Luftentfeuchter auswählen: Einsatzort und Gerätetyp →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)[Vorhandenes Gerät zieht kein Wasser: erst prüfen →](https://getecoback.com/guide/luftentfeuchter-zieht-kein-wasser.html)[Wäsche trocknen: Feuchte und Kosten vergleichen →](https://getecoback.com/guide/waesche-trocknen-wohnung.html)[Wohnen im Herbst und Winter: alle Einstiege →](https://getecoback.com/wohnen.html)
+**Der nächste Schritt**[Meaco DD8L Junior Test-Überblick: Adsorption für kalte Keller ab 1 °C →](https://getecoback.com/guide/meaco-dd8l-junior-test.html)[Luftentfeuchter auswählen: Einsatzort und Gerätetyp →](https://getecoback.com/guide/luftentfeuchter-ratgeber.html)[Vorhandenes Gerät zieht kein Wasser: erst prüfen →](https://getecoback.com/guide/luftentfeuchter-zieht-kein-wasser.html)[Wäsche trocknen: Feuchte und Kosten vergleichen →](https://getecoback.com/guide/waesche-trocknen-wohnung.html)[Wohnen im Herbst und Winter: alle Einstiege →](https://getecoback.com/wohnen.html)
 
 ## Kälter als der dokumentierte Prüfpunkt?
 **Meaco DD8L Junior Adsorptionsentfeuchter**Beim DD8L Junior übernimmt ein Adsorptionsrotor den Feuchteentzug. Vergleiche Einsatztemperatur, Stromaufnahme und Ablauf für deinen Keller. Bei nassen Wänden zuerst die Ursache klären.

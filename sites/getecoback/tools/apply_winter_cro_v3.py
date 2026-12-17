@@ -123,6 +123,11 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "infrarotheizung mit thermostat": ("dp", "B0BWFPKH28"),
     "infrarotheizung set": ("dp", "B0BWFPKH28"),
     "infrarot heizpanel": ("dp", "B0BWFPKH28"),
+    "könighaus p600 eco 600 w infrarotheizung": ("dp", "B0BWFPKH28"),
+    "könighaus p600 eco 600 w": ("dp", "B0BWFPKH28"),
+    "könighaus p600 eco": ("dp", "B0BWFPKH28"),
+    "koenighaus p600 eco 600 w": ("dp", "B0BWFPKH28"),
+    "koenighaus p600 eco": ("dp", "B0BWFPKH28"),
     "infrarotheizung 1000 watt": ("sku", "Könighaus P1000 Eco 1000 W Infrarotheizung"),
     "infrarotheizung 1500 watt": ("sku", "Könighaus P1200 Eco 1200 W Infrarotheizung"),
     "infrarotheizung 2000 watt": ("sku", "Trotec IR 2000 S Infrarot-Heizstrahler"),
@@ -243,6 +248,9 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "dachfenster abdichtung klimaanlage": ("sku", "HOOMEE Dachfenster Abdichtung 400cm"),
     "klimaanlage türabdichtung abluftschlauch": ("sku", "HOOMEE Türabdichtung Klimaanlage 210x90cm"),
     "fensterabluftdüse kippfenster": ("sku", "Trotec AirLock 100 Fensterabdichtung"),
+    "kippfenster abluft panel klimaanlage": ("sku", "Eurom Window Way Out Fensterabdichtung"),
+    "fensterdichtung schaumstoffband": ("sku", "tesamoll Schaumstoff Dichtungsband Fenster"),
+    "hohlkammerplatte zuschnitt": ("sku", "Röhm Hohlkammerplatte Zuschnitt"),
     "abluftschlauch adapter verbinder": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
     "abluftschlauch adapter klimaanlage 150mm": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
     "klimaanlage abluftschlauch 150mm": ("sku", "Trotec Abluftschlauch 150mm 6m"),
@@ -521,12 +529,7 @@ def normalize_amazon_url(raw_href: str) -> str:
             return f"https://www.amazon.de/dp/{val}?tag={TAG}"
         return f"https://www.amazon.de/s?k={quote_plus(val.strip())}&tag={TAG}"
 
-    # Verify remaining query already starts with or includes a known brand + model token
-    tokens = [re.sub(r"[^a-z0-9äöüß'-]", "", t.casefold()) for t in k_raw.split()]
-    if not any(t in KNOWN_BRAND_TOKENS for t in tokens):
-        # Fallback safety net so zero unbranded generic queries can survive
-        return f"https://www.amazon.de/dp/B09T3K8HFN?tag={TAG}"
-
+    # Never silently hijack unrelated queries (e.g. window seal panels) to a hygrometer ASIN.
     return f"https://www.amazon.de/s?k={quote_plus(k_raw)}&tag={TAG}"
 
 
@@ -752,7 +755,7 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         return "dehum_living"
     if rel_path == "waeschetrockner-oder-luftentfeuchter.html" or slug == "waesche-trocknen-wohnung":
         return "laundry"
-    if slug in ("luftentfeuchter-keller", "wohnmobil-feuchtigkeit-winter", "schimmel-im-keller-entfernen"):
+    if slug in ("luftentfeuchter-keller", "wohnmobil-feuchtigkeit-winter", "schimmel-im-keller-entfernen", "meaco-dd8l-junior-test"):
         return "dehum_cellar"
     if (
         slug
@@ -793,6 +796,8 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
             "infrarotheizung-standgeraet",
             "infrarotheizung-thermostat",
             "infrarotheizung-watt-rechner",
+            "schmidbauer-infrarotheizung-test",
+            "koenighaus-p600-eco-infrarotheizung-test",
             "heizluefter-stromsparend",
             "heizkosten-senken-als-mieter",
             "heizkosten-vergleich-rechner",
@@ -819,6 +824,17 @@ def is_legacy_summer_guide(rel_path: str, slug: str) -> bool:
 
 
 def apply_spatial_cro(html: str, rel_path: str) -> str:
+    if "</head>" in html:
+        head_end = html.find("</head>")
+        consent_links = re.findall(r'<link\s+rel=["\']stylesheet["\']\s+href=["\']/analytics-assets/consent\.css[^"\']*["\']\s*/?>', html[head_end:], flags=re.I)
+        if consent_links:
+            html_tail = re.sub(r'<link\s+rel=["\']stylesheet["\']\s+href=["\']/analytics-assets/consent\.css[^"\']*["\']\s*/?>', "", html[head_end:], flags=re.I)
+            html_head = html[:head_end]
+            for cl in consent_links:
+                if cl not in html_head:
+                    html_head += cl
+            html = html_head + html_tail
+
     is_de = bool(re.search(r'<html\b[^>]*lang=["\']de(?:-DE)?["\']', html, re.I))
     if not is_de or rel_path.startswith(("widgets/", "analytics-assets/", "v/")):
         return html

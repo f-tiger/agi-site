@@ -5,19 +5,13 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v25-2026-12-17",
- "generated_at": "2026-12-17T16:51:44Z",
+ "generated_at": "2026-12-17T23:32:13Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-17-v26-cashline-expansion",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "ui_code_mutation_blocked": false,
- "closing_surgery_exemption_request": {
-  "requested_at": "2026-12-17T16:51:44Z",
-  "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
-  "siteready_checkout_errors_7d": 0,
-  "fatal_payment_rail_down": true,
-  "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval"
- },
+ "closing_surgery_exemption_request": null,
  "s1_bleeding_neck_demand": {
   "eu_en301549_and_bfsg": {
    "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
@@ -55,9 +49,9 @@
    ]
   },
   "baipiaoji_founder_pool": {
-   "total_real_submissions": 917,
+   "total_real_submissions": 923,
    "s_tier_same_domain_unsent_ready": 191,
-   "remaining_s_tier_outreach": 251,
+   "remaining_s_tier_outreach": 0,
    "active_campaign": "pilot_990_v2_fasttrack",
    "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
    "sent_today_utc": 0,
@@ -66,12 +60,12 @@
    "email_s30_conversions": 0,
    "circuit_breaker_limit": 30,
    "circuit_breaker_tripped": true,
-   "cmo_snapshot_generated_at": "2026-12-17T12:53:54.787Z",
+   "cmo_snapshot_generated_at": "2026-12-17T21:59:35.690Z",
    "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
   },
   "de_winter_and_electricity": {
-   "verified_dp_models": 13,
-   "uncaptured_null_asin_count": 12,
+   "verified_dp_models": 14,
+   "uncaptured_null_asin_count": 11,
    "product_catalog_verified_dp_models": 37,
    "product_catalog_null_asin_count": 11,
    "de_electricity_rate_context": "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg (38.9 ct/kWh Oct 1 rebound per PVPro Dec 4) vs 29.4 ct/kWh new-customer ref; Grundversorgung runs ~40.37-43 ct/kWh vs ~23-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€360-€540/yr savings at 3,000-3,500 kWh under EnWG § 20a 24h switching), while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk."
@@ -135,18 +129,16 @@
   "bpj_unpaid_checkout_dropoff_gap": 0,
   "rail_health_snapshot": {
    "rails": {
-    "bpjDualRail990": false,
-    "bpjWeb3WatchHealthy": false,
+    "bpjDualRail990": true,
+    "bpjWeb3WatchHealthy": true,
     "siteReadyPricingMd": true,
     "siteReadyRemoteMcp": true,
     "agentReady301Consolidation": true,
     "ecoBackAmazonDe": true,
     "theDollScoutAmazonUs": true
    },
-   "alerts": [
-    "bpj_dual_rail_doctor_degraded"
-   ],
-   "fatal_payment_rail_down": true,
+   "alerts": [],
+   "fatal_payment_rail_down": false,
    "remote_mcp_drift_diagnosis": "All monitored rails green (MCP semver >= 1.0.0 healthy)."
   },
   "mor_friction_mitigation_live": {
@@ -169,7 +161,7 @@
   },
   {
    "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-   "reason": "Strip 90.98% MCP registry crawler initialize+tools/list foam (1976/2172), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+   "reason": "Strip 91.11% MCP registry crawler initialize+tools/list foam (2070/2272), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
   },
   {
    "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -225,22 +217,22 @@
    "siteready_estimated_real_scans_7d": 0,
    "siteready_external_checkout_starts_7d": 0,
    "siteready_estimated_real_checkout_starts_7d": 0,
-   "bpj_post_submit_views_7d": 151,
+   "bpj_post_submit_views_7d": 161,
    "bpj_ad_page_views_7d": 4,
    "bpj_vendor_wait_dismissals_7d": 38,
    "bpj_to_siteready_clicks_7d": 0,
-   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 151 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 161 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
    "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
   },
   "mcp_foam_stripping": {
-   "external_total_calls_7d": 2172,
-   "handshake_and_list_crawler_calls_7d": 1976,
-   "unsupported_method_calls_7d": 146,
-   "crawler_foam_share_pct": 90.98,
-   "actual_audit_tool_calls_7d": 50,
-   "actual_business_signal_pct": 2.3,
-   "fix_pack_pricing_queries_7d": 22,
-   "ci_probes_excluded_7d": 3152,
+   "external_total_calls_7d": 2272,
+   "handshake_and_list_crawler_calls_7d": 2070,
+   "unsupported_method_calls_7d": 151,
+   "crawler_foam_share_pct": 91.11,
+   "actual_audit_tool_calls_7d": 51,
+   "actual_business_signal_pct": 2.24,
+   "fix_pack_pricing_queries_7d": 23,
+   "ci_probes_excluded_7d": 3317,
    "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
   },
   "affiliate_direct_dp_watercourses": {
@@ -308,17 +300,17 @@
    {
     "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/50 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/51 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
    },
    {
     "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 3 (Turn 151/7d directory-bot free-riders into $29 payers or zero-cost blocks): gate free /submit behind Google OAuth (nofollow) and route unauthenticated/automated directory submitters directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish; permanently ban cold emails to /submit rows."
+    "summary": "Cash Line 3 (Turn 161/7d directory-bot free-riders into $29 payers or zero-cost blocks): gate free /submit behind Google OAuth (nofollow) and route unauthenticated/automated directory submitters directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish; permanently ban cold emails to /submit rows."
    },
    {
     "id": "INIT_DE_WINTER_8_ASIN_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Refresh 12 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
+    "summary": "Refresh 11 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
    },
    {
     "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
@@ -371,20 +363,14 @@
     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
    }
   ],
-  "closing_surgery_exemption_request": {
-   "requested_at": "2026-12-17T16:51:44Z",
-   "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
-   "siteready_checkout_errors_7d": 0,
-   "fatal_payment_rail_down": true,
-   "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval"
-  }
+  "closing_surgery_exemption_request": null
  },
  "tomorrow_0700_cro_single_highest_odds_shot": {
   "priority": "P1_REVENUE_FIRST_3TRACK_DEAL_CLOSING_WITH_20PCT_SRE_CAP",
   "sre_budget_cap_pct": 20,
   "require_daily_revenue_bearing_ship": true,
   "precondition": "Yesterday (56.1% = 2,805,327 rows; dollscout-events=384,965) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-17T14:46:58Z, 14.78h elapsed) pace dropped to 24.4% (<=50% safe line; baipiaoji-hits=335,257, ecoback-events=129,148, dollscout-events=116,390). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%).",
-  "action": "1) [<=20% SRE Hygiene Cap] Fast-clear non-revenue CI/WAF friction (D1 pace=24.4%, hard red line >80%; PROBE_UA headers, agi about.html coverage.py --write, storage_veto.txt !datenspeicherung allowlist) — NEVER let SRE replace today's Cash-Line Ship; 2) [>=80% Cash-Line Expansion Shot] Ship >=1 mandatory Revenue-Bearing Action across: (a) Cash Line 1 (GetEcoBack DE €30.83 proven engine): query D1 ev clicked guides & replace the 14/18 /s?k= toppick leaks (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) with verified /dp/ cards + expand winning [Model] Test / Alternativen / [X] qm clusters + verify Google.de GSC indexation; (b) Cash Line 2 (SiteReady B2B): inspect DB_EU.gtm_autonomy_state (unpause 6.0% bounce breaker ONLY after purging dead support@ aliases), compound SKU-specific SMB battery/BFSG outreach (strictly blocking 22 Negative ICP giants), and expand Google GSC indexed buyer URLs beyond 1/44; (c) Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall): gate free /submit behind Google OAuth (nofollow) and route directory-submission bots/SaaS to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) Creem instant dofollow publish; 3) Run 5-gate sync_asins.py (12 winter + 11 catalog null ASINs; honest /s?k= on 503) & push GSC/IndexNow for newly upgraded money pages; 4) Permanently HALT all cold email to unauthenticated BPJ /submit bot pool (30/30 closed), strip non-IDE MCP registry crawler foam, register 7/14d revenue bet, and settle due bets (eco-luftbefeuchter-1220 due 2026-12-20).",
+  "action": "1) [<=20% SRE Hygiene Cap] Fast-clear non-revenue CI/WAF friction (D1 pace=24.4%, hard red line >80%; PROBE_UA headers, agi about.html coverage.py --write, storage_veto.txt !datenspeicherung allowlist) — NEVER let SRE replace today's Cash-Line Ship; 2) [>=80% Cash-Line Expansion Shot] Ship >=1 mandatory Revenue-Bearing Action across: (a) Cash Line 1 (GetEcoBack DE €30.83 proven engine): query D1 ev clicked guides & replace the 14/18 /s?k= toppick leaks (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) with verified /dp/ cards + expand winning [Model] Test / Alternativen / [X] qm clusters + verify Google.de GSC indexation; (b) Cash Line 2 (SiteReady B2B): inspect DB_EU.gtm_autonomy_state (unpause 6.0% bounce breaker ONLY after purging dead support@ aliases), compound SKU-specific SMB battery/BFSG outreach (strictly blocking 22 Negative ICP giants), and expand Google GSC indexed buyer URLs beyond 1/44; (c) Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall): gate free /submit behind Google OAuth (nofollow) and route directory-submission bots/SaaS to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) Creem instant dofollow publish; 3) Run 5-gate sync_asins.py (11 winter + 11 catalog null ASINs; honest /s?k= on 503) & push GSC/IndexNow for newly upgraded money pages; 4) Permanently HALT all cold email to unauthenticated BPJ /submit bot pool (30/30 closed), strip non-IDE MCP registry crawler foam, register 7/14d revenue bet, and settle due bets (eco-luftbefeuchter-1220 due 2026-12-20).",
   "due_soon_bets_within_3d": [
    {
     "id": "eco-luftbefeuchter-1220",
@@ -412,10 +398,9 @@
     "Trotec TTR 57 E Adsorptionsluftentfeuchter",
     "Beurer UB 60 Wärmeunterbett (60 W)",
     "Mi-Heat Faltbarer Schreibtisch-Fußwärmer (260 W)",
-    "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
     "Homematic IP Heizkörperthermostat – Evo (HmIP-eTRV-E)"
    ],
-   "winter_products_de_status": "13/25 verified (12 null ASINs remaining)",
+   "winter_products_de_status": "14/25 verified (11 null ASINs remaining)",
    "product_catalog_verified_count": 37,
    "product_catalog_null_count": 11,
    "product_catalog_null_models": [
@@ -525,11 +510,6 @@
      "id": "desk-ir-panel",
      "name": "Mi-Heat Faltbarer Schreibtisch-Fußwärmer (260 W)",
      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(Faltbarer))"
-    },
-    {
-     "id": "ir600",
-     "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
-     "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(P600))"
     },
     {
      "id": "homematic-ip-evo",
@@ -663,7 +643,7 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-17T07:21:49.274Z",
+   "audited_at": "2026-12-17T18:29:12.430Z",
    "sample_size": 12,
    "sites_with_automated_wcag_dom_errors": 7,
    "failure_rate_pct": 58.3,

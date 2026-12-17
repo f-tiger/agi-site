@@ -7,29 +7,92 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="hub" href="https://pubsubhubbub.superfeedr.com/"/>
   <id>https://agiscorecard.com/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <author><name>The AGI Scorecard</name></author>
   <rights>CC BY 4.0 — reuse with attribution and a link to https://agiscorecard.com</rights>
+  <entry>
+    <title>AGI Consensus Board: What Forecasters Put on AGI by 2027–2040</title>
+    <link href="https://agiscorecard.com/agi-prediction-markets"/>
+    <id>https://agiscorecard.com/agi-prediction-markets</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Snapshot 2026-12-14: median across 2 forecasting series on &#x27;AGI before 2027/2028/2030/2035/2040&#x27; — before 2027: 2% (spread 3%); before 2028: 38% (spread 26%); before 2030: 68% (spread 23%) — with spread, each series&#x27; resolution basis and a published recompute formula. No bets, no affiliate links.</summary>
+  </entry>
+  <entry>
+    <title>AGI Timeline: Prediction Markets vs Evidence</title>
+    <link href="https://agiscorecard.com/agi-odds-vs-evidence"/>
+    <id>https://agiscorecard.com/agi-odds-vs-evidence</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Polymarket&#x27;s AGI-by-2027 contract vs the evidence: the market prices an announcement, the scorecard grades capability (62.5/100). Issue #7 of a running comparison.</summary>
+  </entry>
+  <entry>
+    <title>Calibration: We Score Our Own Predictions in Public</title>
+    <link href="https://agiscorecard.com/calibration"/>
+    <id>https://agiscorecard.com/calibration</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>How we score our own calls: 8 graded verdicts, 8 scored market calls (5 hits), Brier-eligible n=0, timestamp proofs you can check here.</summary>
+  </entry>
   <entry>
     <title>AGI Scorecard Data for AI Agents: JSON, Feed, llms.txt</title>
     <link href="https://agiscorecard.com/for-agents"/>
     <id>https://agiscorecard.com/for-agents</id>
-    <updated>2026-12-03T00:00:00Z</updated>
+    <updated>2026-12-12T00:00:00Z</updated>
     <summary>Free, machine-readable AGI verdict data: /data.json (CC BY 4.0), an Atom feed and llms.txt. Copy-paste prompt to add verdict-change alerts to any AI agent.</summary>
-  </entry>
-  <entry>
-    <title>Which AI Agent Protocols Are Actually Used? (2026)</title>
-    <link href="https://agiscorecard.com/which-agent-protocols-are-actually-used"/>
-    <id>https://agiscorecard.com/which-agent-protocols-are-actually-used</id>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>MCP has verifiable production adoption. A2A is backed but thin. The agent-payments layer — x402, ACP, AP2 — is a standards war ahead of its market.</summary>
   </entry>
   <entry>
     <title>Free AI &amp; AGI Tools and Workplace Practice</title>
     <link href="https://agiscorecard.com/ai-tools"/>
     <id>https://agiscorecard.com/ai-tools</id>
-    <updated>2026-12-03T00:00:00Z</updated>
+    <updated>2026-12-12T00:00:00Z</updated>
     <summary>Free AI tools for research and work. Check Codex CLI and Claude Code releases, browse MCP servers by task, and explore evidence behind AGI forecasts.</summary>
+  </entry>
+  <entry>
+    <title>When Will AGI Arrive? Every Major Forecast Compared (2026)</title>
+    <link href="https://agiscorecard.com/when-will-agi-arrive"/>
+    <id>https://agiscorecard.com/when-will-agi-arrive</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Public AGI forecasts now cluster between 2026 and 2047: Musk 2026, Aschenbrenner 2027, Hassabis ~2030, Metaculus 2033, academic surveys 2047.</summary>
+  </entry>
+  <entry>
+    <title>AI future guide: videos, podcasts &amp; key perspectives | AGI</title>
+    <link href="https://agiscorecard.com/future-guide"/>
+    <id>https://agiscorecard.com/future-guide</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Watch AI interviews on the page, read podcast takeaways, and explore views on work, learning, business and the future.</summary>
+  </entry>
+  <entry>
+    <title>AGI-2027 Thesis Tracker: One Score for the 2027 Bet</title>
+    <link href="https://agiscorecard.com/progress-index"/>
+    <id>https://agiscorecard.com/progress-index</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>A single auditable 0-100 score of how much of Aschenbrenner&#x27;s Situational Awareness thesis is holding up. Currently 62.5/100, from 8 graded verdicts. CC BY 4.0.</summary>
+  </entry>
+  <entry>
+    <title>Should You Worry About AI Taking Your Job? (Sep 2026)</title>
+    <link href="https://agiscorecard.com/ai-and-your-job"/>
+    <id>https://agiscorecard.com/ai-and-your-job</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>A dated verdict: fear (79%) vs the economy-wide record (4.2% unemployment, no discernible disruption) vs one real early signal: ages 22–25 in exposed jobs.</summary>
+  </entry>
+  <entry>
+    <title>AI 视频、观点与 AGI 倒计时 | AGI 记分牌</title>
+    <link href="https://agiscorecard.com/cn"/>
+    <id>https://agiscorecard.com/cn</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。</summary>
+  </entry>
+  <entry>
+    <title>Which AI Agent Protocols Are Actually Used? (2026)</title>
+    <link href="https://agiscorecard.com/which-agent-protocols-are-actually-used"/>
+    <id>https://agiscorecard.com/which-agent-protocols-are-actually-used</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>MCP has verifiable production adoption. A2A is backed but thin. The agent-payments layer — x402, ACP, AP2 — is a standards war ahead of its market.</summary>
+  </entry>
+  <entry>
+    <title>Changelog — What Changed on the AGI Scorecard</title>
+    <link href="https://agiscorecard.com/changelog"/>
+    <id>https://agiscorecard.com/changelog</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Dated record of every real change on the evidence layer: verdict moves, Thesis Tracker score history, new tools and datasets. No backfilling.</summary>
   </entry>
   <entry>
     <title>AGI Questions, Answered — The Full Scorecard Index</title>
@@ -51,13 +114,6 @@
     <id>https://agiscorecard.com/aschenbrenner-fund-collapse</id>
     <updated>2026-12-01T00:00:00Z</updated>
     <summary>Situational Awareness lost ~67% in July 2026 and sold most stocks to Citadel. What that changes about AGI-2027 — and what doesn&#x27;t. Sourced, with receipts.</summary>
-  </entry>
-  <entry>
-    <title>AI 视频、观点与 AGI 倒计时 | AGI 记分牌</title>
-    <link href="https://agiscorecard.com/cn"/>
-    <id>https://agiscorecard.com/cn</id>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <summary>按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。</summary>
   </entry>
   <entry>
     <title>AI Stock Exposure Check — Score Your AI Basket</title>
@@ -93,61 +149,5 @@
     <id>https://agiscorecard.com/invest</id>
     <updated>2026-11-26T00:00:00Z</updated>
     <summary>Five AI industry routes from reviewed interviews to US-listed watch candidates. Check business evidence, failure conditions, model returns and SunWatch updates in one investment hub.</summary>
-  </entry>
-  <entry>
-    <title>AI infrastructure research | AGI Scorecard</title>
-    <link href="https://agiscorecard.com/ai-infrastructure"/>
-    <id>https://agiscorecard.com/ai-infrastructure</id>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <summary>Set financial review conditions for twenty AI infrastructure companies. Check annual SEC revenue and cash-flow facts, inspect sources and keep a review history.</summary>
-  </entry>
-  <entry>
-    <title>Jarvis — turn an AI goal into a useful next step</title>
-    <link href="https://agiscorecard.com/jarvis"/>
-    <id>https://agiscorecard.com/jarvis</id>
-    <updated>2026-11-02T00:00:00Z</updated>
-    <summary>Give Jarvis a research goal. Get source-linked findings, practical next steps and a private task history. Try one task free, then register a free AGI account to continue. Shared usage limits apply.</summary>
-  </entry>
-  <entry>
-    <title>硅谷 AI 融资与创业监控｜资本雷达 · AGI 记分牌</title>
-    <link href="https://agiscorecard.com/capital-radar-about"/>
-    <id>https://agiscorecard.com/capital-radar-about</id>
-    <updated>2026-11-02T00:00:00Z</updated>
-    <summary>注册 AGI 账号后查看 AI 融资与创业线索、时序趋势和回测。经现有 SunWatch 发送 Telegram 核心信号：初始化状态、新湾区融资候选、首次可用预测或显著变化；不逐条广播，送达以实际回执为准。</summary>
-  </entry>
-  <entry>
-    <title>AI future guide: videos, podcasts &amp; key perspectives | AGI</title>
-    <link href="https://agiscorecard.com/future-guide"/>
-    <id>https://agiscorecard.com/future-guide</id>
-    <updated>2026-11-01T00:00:00Z</updated>
-    <summary>Watch AI interviews on the page, read podcast takeaways, and explore views on work, learning, business and the future.</summary>
-  </entry>
-  <entry>
-    <title>Tianya Echo: validate a business or investment idea | AGI</title>
-    <link href="https://agiscorecard.com/tianya"/>
-    <id>https://agiscorecard.com/tianya</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <summary>Turn an idea into a checkable next step. Compare delivery costs, pricing and paper-position risk, save a free local record, and revisit the evidence with AGI.</summary>
-  </entry>
-  <entry>
-    <title>AI futures: from AI to RSI to superintelligence | AGI</title>
-    <link href="https://agiscorecard.com/ai-futures"/>
-    <id>https://agiscorecard.com/ai-futures</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <summary>Explore conditional AI futures, societal changes and business opportunities. Change assumptions, inspect evidence, and keep a reproducible research record.</summary>
-  </entry>
-  <entry>
-    <title>Matrix Odds Calculator — your own probability, not ours</title>
-    <link href="https://agiscorecard.com/matrix-odds"/>
-    <id>https://agiscorecard.com/matrix-odds</id>
-    <updated>2026-10-29T00:00:00Z</updated>
-    <summary>Break the Matrix scenario into five preconditions that must all hold, set your own probability for each, and see the joint number. Four links carry real graded evidence; one carries none.</summary>
-  </entry>
-  <entry>
-    <title>AGI-2027 Thesis Tracker: One Score for the 2027 Bet</title>
-    <link href="https://agiscorecard.com/progress-index"/>
-    <id>https://agiscorecard.com/progress-index</id>
-    <updated>2026-10-09T00:00:00Z</updated>
-    <summary>A single auditable 0-100 score of how much of Aschenbrenner&#x27;s Situational Awareness thesis is holding up. Currently 62.5/100, from 8 graded verdicts. CC BY 4.0.</summary>
   </entry>
 </feed>

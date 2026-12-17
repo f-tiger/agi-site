@@ -2916,6 +2916,18 @@
    "source": "sites/baipiaoji/functions/api/submit.js:44; tools/cmo-monitor/run_cmo_loop.mjs:752",
    "status": "open",
    "t0_2026-12-17": "submissions 累计 920 行（914 未登录机器人 / 6 authenticated_founder），bpjCardDraftsCreated=0，baipiaoji verifiedPaidOrders=0"
+  },
+  {
+   "id": "v26-cro-eco-modeltest-and-sr-gsc-0101",
+   "site": "fleet",
+   "due": "2027-01-01",
+   "metric": "Cash Line 1 (getecoback DE `ev` human /dp/ share + 2 new [Model] Test guides clicks + sc-domain:getecoback.com GSC inspected/indexed) + Cash Line 2 (siteready `DB_EU` GSC indexed_urls_pass_count, CN_HK READY queue dispatch rolling-50 bounce <3%, & `human_icp_buyer` checkouts/orders)",
+   "threshold": "getecoback human /dp/ click share >= 60% & Model Test guides combined human clicks >= 3; siteready GSC indexed >= 4/10, rolling-50 bounce < 3.0% with system_paused=0, and human_icp_buyer checkout intents >= 3 or verifiedPaidOrders >= 1",
+   "win": "Eliminating B09T3K8HFN product-hijack + adding verified-ASIN [Model] Test guides (Könighaus P600 Eco + Meaco DD8L Junior) lifts /dp/ conversion while siteready homepage hub + instant GS1 QR preview + CN_HK READY auto-enqueue unlocks GSC indexation and B2B checkouts",
+   "lose": "If getecoback Model Test human clicks < 3 by 2027-01-01 or siteready GSC stays < 3/10, pivot internal linking from homepage calculator cards and audit Search Console crawl logs; if bounce reaches >= 3.0%, tighten CN_HK domain role filter immediately",
+   "source": "sites/getecoback/tools/apply_winter_cro_v3.py:521; sites/getecoback/site/guide/koenighaus-p600-eco-infrarotheizung-test.html:1; siteready-ai/apps/web/src/app/api/internal/gtm-telemetry/handler.ts:2324",
+   "status": "open",
+   "t0_2026-12-17": "getecoback: deploy unblocked (heizung-N-qm 22.1% avg / 25.4% worst, 1908 /dp/ = 65.6%, 0 broad /s?k=, 49/49 tests); siteready: GSC baseline 1/10 indexed, DB_EU CN_HK READY not-in-queue=7 eligible, rolling-50 bounce 0/20 (0%)"
   }
  ]
 }

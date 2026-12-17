@@ -319,6 +319,12 @@ def build_html(c, ig, data):
     return html
 
 
+def _strip_analytics_wrapper(html_text):
+    out = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js[^"]*"></script>', '', html_text)
+    out = re.sub(r'<link[^>]+/analytics-assets/consent\.css[^>]*>\s*<script[^>]+/analytics-assets/consent\.mjs[^>]*></script>', '', out)
+    return out
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
@@ -337,7 +343,7 @@ def main(argv):
         if patched_llms(c, lt) != lt:
             sys.exit("llms.txt shows other grader counts than grader-consensus.json — rerun tools/gen_grader_consensus.py")
         have_html = open(OUT_HTML, encoding="utf-8").read() if os.path.exists(OUT_HTML) else ""
-        if have_html != build_html(c, ig, data):
+        if _strip_analytics_wrapper(have_html) != _strip_analytics_wrapper(build_html(c, ig, data)):
             sys.exit("grader-consensus.html differs from what the data generates — rerun tools/gen_grader_consensus.py")
         print("grader-consensus.json + .html recompute match (and the live counts on /situational-awareness-predictions, llms.txt)")
         return 0
