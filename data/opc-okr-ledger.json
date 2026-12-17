@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-17T13:07:49Z",
+ "last_reconciled_at": "2026-12-17T14:05:37Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -409,7 +409,7 @@
   },
   {
    "date": "2026-12-17",
-   "at": "2026-12-17T13:07:49Z",
+   "at": "2026-12-17T14:05:37Z",
    "ic_directive_mode": "SAMPLE_LOCK_HOLD",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 0,
@@ -429,12 +429,12 @@
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-16-2200-v23",
-  "issued_at": "2026-12-16T14:15:00Z",
-  "cro_last_commit_grade": "B",
+  "directive_id": "ic-2026-12-17-2200-v23",
+  "issued_at": "2026-12-17T14:05:00Z",
+  "cro_last_commit_grade": "B-",
   "directive_mode": "SAMPLE_LOCK_HOLD",
   "revert_commits": [],
-  "mandatory_next_focus": "Maintain SAMPLE_LOCK_HOLD across the 14-day cold-start window (2026-12-13..2026-12-27) AND execute approved_closing_surgery strictly within allowlisted files: (1) repair red CI/GA4/WAF gates (register all public (marketing) siteready routes in tools/fleet-analytics/registry.json + fix legacy gtag.js in sites/agiscorecard/about.html, align tools/fleet/workbench_growth.test.mjs with winter-publication.json policy, exempt Web3Workbench-growth-healthbot / verified crawlers in scripts/sync-cloudflare-waf.mjs to clear web3-audit 403s, and resolve deploy-agiscorecard Step 49 & deploy-baipiaoji Step 27 runner failures), (2) verify a fresh >=6.0h UTC fleet-d1-budget.json steady-state snapshot BEFORE any baipiaoji account-submissions.js N+1 read tweak (no premature quota surgery on the 03:21Z 3.36h linear burst alarm), (3) run pure-data sync_asins.py --refresh + refresh data/fleet-live-verify-report.json (target 80/80) to unblock G4, plus dry-run verify @ecobackde heating Short descriptions via scrub_youtube_short_description.py.",
+  "mandatory_next_focus": "Maintain SAMPLE_LOCK_HOLD across the 14-day cold-start window (2026-12-13..2026-12-27) AND execute approved_closing_surgery strictly within allowlisted files: (1) SURGERY_1: add 'User-Agent': PROBE_UA to tools/cmo-monitor/run_cmo_loop.mjs:532,540 + log !healRes.ok failures, add FleetAnalyticsProbe/1.0 UA to tools/fleet/membership_snapshot.mjs (clearing 4x HTTP 403 in fleet-autopilot), diagnose/fix deploy-baipiaoji Step 67 (verify-free-account-live.mjs), then dispatch cmo-revenue-monitor.yml & fleet-autopilot.yml to confirm bpjDualRail990=true, bpjWeb3WatchHealthy=true, and membership.json green; (2) SURGERY_2: run python3 tools/fleet-analytics/coverage.py --site agi --write on sites/agiscorecard/about.html (verify RC=0), fix sites/agiscorecard/tools/probe-ua-preload.mjs to append FleetAnalyticsProbe/1.0 even when custom UA headers exist (eliminating foresight/verify.mjs & earn/verify.mjs WAF 403 flakiness), fix deploy-getecoback.yml Step 92 so Step 88's docs/trend-radar.md commit no longer fails HEAD == DEPLOY_SHA, and dispatch fleet-heartbeat.yml + network-reachable live-verify to refresh fleet-d1-budget.json (>=6.0h steady-state gate before any BPJ account-submissions.js tweak) and fleet-live-verify-report.json (>=80/80 PASS); (3) SURGERY_3: add !datenspeicherung / !min/max-speicher / !messwertspeicher to sites/getecoback/tools/storage_veto.txt (+ check_storage_veto.py selftests, keeping all energy storage 100% blocked and Gate 3 strict), re-run pure-data sync_asins.py --browser --refresh --apply, and push IndexNow incl. /guide/luftbefeuchter-ratgeber.html ahead of due bet eco-luftbefeuchter-1220 (2026-12-20).",
   "cro_obedience_rule": "MANDATORY SAMPLE LOCK (N < 50): Zero UI/copy changes allowed; restrict actions to P0 SRE fix, due bet settlement, or broken ASIN heal."
  },
  "active_rainmaker_playbook": {
