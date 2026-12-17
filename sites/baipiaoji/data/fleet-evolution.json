@@ -3,9 +3,9 @@
   "site": "baipiaoji",
   "signals": {
     "membership": {
-      "ready": false,
-      "has_paid_members": false,
-      "has_active_members": false
+      "ready": null,
+      "has_paid_members": null,
+      "has_active_members": null
     },
     "traffic": {
       "human_pv_band": "100+",
@@ -27,11 +27,11 @@
   },
   "actions": [
     {
-      "kind": "membership_health",
-      "priority": 92,
-      "reason": "recent snapshot reported unavailable checkout; check the live API before recovery",
+      "kind": "membership_observability",
+      "priority": 68,
+      "reason": "public readiness read is unavailable or malformed; do not infer closed checkout or absent demand",
       "evidence": {},
-      "mode": "alert"
+      "mode": "observe"
     }
   ],
   "autonomous_changes": [

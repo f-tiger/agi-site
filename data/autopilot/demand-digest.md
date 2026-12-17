@@ -1,4 +1,4 @@
-# 舰队需求摘要 · 2026-12-16
+# 舰队需求摘要 · 2026-12-17
 
 零 AI 汇总;每条带日期;它是**选题输入不是选题依据**,任何由此引出的页面仍过三门(数据/需求/变现)。
 
@@ -35,7 +35,7 @@
 - hn_ask: ok, 3 条
 - hn_show: ok, 30 条
 - hn_top_ai: ok, 3 条
-- 雷达快照日期:2026-12-16(0 天前)
+- 雷达快照日期:2026-12-16(1 天前)
 
 ## 候选 idea 源探针(只报状态,200 且有内容才值得写解析器)
 - betalist: HTTP 404 text/html; charset=UTF-8 3069B
@@ -63,10 +63,10 @@
 
 ## agiscorecard
 **Trends rising(逐 seed 时效)**
-- [4d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (110), what is agi (100)
-- [4d] **agi timeline** → (空)
-- [3d] **13f filings** → when are 13f filings due (545900)
-- [3d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to visit maldives (34650)
+- [5d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (110), what is agi (100)
+- [5d] **agi timeline** → (空)
+- [4d] **13f filings** → when are 13f filings due (545900)
+- [4d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to visit maldives (34650)
 **创业雷达词表命中(PH/HN/Reddit)**
 - Paradev Cloud
 - viewtower.ai
@@ -76,7 +76,7 @@
 - Zots
 - AIDesigner Desktop
 - is there a way to resume codex review from Claude code?
-**autopilot 需求队列**:gaps **4** / covered 5 · heat: measured 2026-12-16 (0 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+**autopilot 需求队列**:gaps **4** / covered 5 · heat: measured 2026-12-17 (2 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
 - kind=value · match=0.5 · page=ai-stock-exposure.html · q=ant stock
 - kind=value · match=0.47 · page=invest/cathie-wood.html · q=ai boom top stocks nvidia tsmc
 - kind=value · match=0.5 · page=ai-stock-exposure.html · q=rzai stock
@@ -84,14 +84,14 @@
 
 ## baipiaoji
 **Trends rising(逐 seed 时效)**
-- [7d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)
+- [8d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)
 - [STALE] **midjourney** → midjourney v8.2 (30800), seedance 2.5 (4900), runway gen-2 (4750), software testing strategies (2150)
 - [STALE] **suno** → bmg suno (15100), jason isbell suno lawsuit (14150), suno artist incubator program (8050), treblo (6800)
-- [6d] **sora** → sora dermatology (new), sora ai app (new)
-- [5d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)
-- [5d] **perplexity** → how to bake a cake (102000), how to make sushi (92700), cheapest flights to tokyo (87550), best time to visit maldives (16900)
-- [7d] **cursor** → cursor ai (new), cursory definition (new), cursory (new), cursor download (new)
-- [6d] **claude code** → claude code usage limits (new), claude code mode (new)
+- [7d] **sora** → sora dermatology (new), sora ai app (new)
+- [6d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)
+- [6d] **perplexity** → how to bake a cake (102000), how to make sushi (92700), cheapest flights to tokyo (87550), best time to visit maldives (16900)
+- [8d] **cursor** → cursor ai (new), cursory definition (new), cursory (new), cursor download (new)
+- [7d] **claude code** → claude code usage limits (new), claude code mode (new)
 **创业雷达词表命中(PH/HN/Reddit)**
 - Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server
 - Show HN: Open AI video pricing index – 3,974 live rates across 100 platforms
@@ -100,26 +100,26 @@
 
 ## getecoback
 **Trends rising(逐 seed 时效)**
-- [1d] **portable air conditioner** → portable air conditioner pick up today (new)
-- [0d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)
-- [0d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condizionatore portatile con pompa di calore (300)
-- [10d] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (19250)
-- [2d] **klimaanlage** → aeg roomovi (7500), black friday klimaanlage (3550), infrarotheizung (1200), daikin klimaanlage bedienungsanleitung deutsch (750)
-- [2d] **schimmel entfernen** → isopropylalkohol (66350), schimmel am fenstergummi entfernen (64900), hausmittel gegen schimmel (47000), schimmel im schlafzimmer entfernen (43950)
-- [0d] **infrarotheizung** → könighaus infrarotheizung standgerät (61850), infrarotheizung schreibtisch (47050), infrarotheizung wohnmobil (37550), könighaus infrarotheizung 1000 watt (37350)
-- [4d] **luftentfeuchter** → avreno (54200), ukraine krim brücke (45750), rentennachzahlung (45350), amazon verliert 40 satelliten (45000)
-- [3d] **heizlüfter** → heizlüfter auto 12v (59550), akku heizlüfter makita (59450), makita akku heizlüfter (57800), 9 kw heizlüfter (52850)
-- [0d] **kaffeevollautomat** → philips kaffeevollautomat 6000 serie (9850), ninja airfryer (8300), philips kaffeevollautomat lattego 3300 schwarz (7850), siemens tp551e09 eq500 iaroma kaffeevollautomat klavierlack schwarz (7650)
-- [7d] **akku staubsauger** → (空)
-- [6d] **matratze** → emma original flip matratze (500), beco maxima plus (300), beco matratzen (140), emma flip matratze (110)
+- [2d] **portable air conditioner** → portable air conditioner pick up today (new)
+- [1d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)
+- [1d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condizionatore portatile con pompa di calore (300)
+- [STALE] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (19250)
+- [3d] **klimaanlage** → aeg roomovi (7500), black friday klimaanlage (3550), infrarotheizung (1200), daikin klimaanlage bedienungsanleitung deutsch (750)
+- [3d] **schimmel entfernen** → isopropylalkohol (66350), schimmel am fenstergummi entfernen (64900), hausmittel gegen schimmel (47000), schimmel im schlafzimmer entfernen (43950)
+- [1d] **infrarotheizung** → könighaus infrarotheizung standgerät (61850), infrarotheizung schreibtisch (47050), infrarotheizung wohnmobil (37550), könighaus infrarotheizung 1000 watt (37350)
+- [5d] **luftentfeuchter** → avreno (54200), ukraine krim brücke (45750), rentennachzahlung (45350), amazon verliert 40 satelliten (45000)
+- [4d] **heizlüfter** → heizlüfter auto 12v (59550), akku heizlüfter makita (59450), makita akku heizlüfter (57800), 9 kw heizlüfter (52850)
+- [1d] **kaffeevollautomat** → philips kaffeevollautomat 6000 serie (9850), ninja airfryer (8300), philips kaffeevollautomat lattego 3300 schwarz (7850), siemens tp551e09 eq500 iaroma kaffeevollautomat klavierlack schwarz (7650)
+- [8d] **akku staubsauger** → (空)
+- [7d] **matratze** → emma original flip matratze (500), beco maxima plus (300), beco matratzen (140), emma flip matratze (110)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **25** / covered 29 · heat: measured 2026-12-16 (24 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+**autopilot 需求队列**:gaps **24** / covered 30 · heat: measured 2026-12-17 (23 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
 - kind=value · match=0.333 · page=guide/saugwischer-kaufberatung.html · q=kobold sp600 saugwischer
 - kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=parkside heizlüfter
 - kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=heizlüfter baustelle
 **第一方需求**:`{"zero_hit_records": 0}`
-**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,8 天前,锚 heizlüfter)
+**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,9 天前,锚 heizlüfter)
 | 词 | 峰值 | 峰值月 | 距峰值月 | 冬÷九月 | 标题覆盖页 | 状态 |
 |---|---|---|---|---|---|---|
 | luftbefeuchter | 21.0 | 12 月 | 本月 | 2.76 | 3 | 已覆盖 3 页 |
@@ -127,8 +127,8 @@
 | schimmel fenster | 4.2 | 12 月 | 本月 | 4.63 | 3 | 已覆盖 3 页 |
 | schimmel schlafzimmer | 2.2 | 12 月 | 本月 | 4.01 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
 | schimmel tapete | 2.2 | 12 月 | 本月 | 2.22 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
-| schimmel | 115.9 | 1 月 | 16 天 | 1.43 | 11 | 已覆盖 11 页 |
-| schwarzer schimmel | 2.7 | 1 月 | 16 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
+| schimmel | 115.9 | 1 月 | 15 天 | 1.43 | 11 | 已覆盖 11 页 |
+| schwarzer schimmel | 2.7 | 1 月 | 15 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
 读法:数值只在本文件内可比(与 rising 不可比);「未覆盖 · 待过三门」才是候选,仍要过需求/变现门;过了门的写进扩展队列,每天最多建一页(2026-09-24 起不再等 eco-new-page-discovery-1020,新页的发现面由首页「Neu im Ratgeber」块承担,是否奏效看 eco-newest-block-1008)。
 **扩展队列**(更新 2026-12-15;blocked 1 · built 22 · gated 1 · queued 4 · rejected 9 · removed 1 · withdrawn 5)
 - `schimmel-hinter-kleiderschrank-aussenwand` — Schimmel hinter dem Kleiderschrank an der Außenwand: Mindestabstand & Taupunkt · 待办:Verify Umweltbundesamt furniture-clearance guidance (5–10 cm wall gap + plinth ventilation).
@@ -149,7 +149,7 @@
 - [STALE] **solar camping lights** → (空)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-16 (0 pages); no notes
+**autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-17 (0 pages); no notes
 **第一方需求**:`{"picks": {"bottle-warmer": {"open": 1, "out": 0}, "carpet-cleaner": {"open": 1, "out": 0}, "led-mask": {"open": 4, "out": 0}, "massage-gun": {"open": 1, "out": 0}, "pruning-set": {"open": 1, "out": 0`
 **扩展队列**(更新 2026-12-05;built 13 · queued 2 · rejected 3 · verified_ready 7;**可建 <3,当天先补货**)
 - `tradetwin/precision-spring-probes-test-sockets` — Kelvin BGA/QFN Semiconductor Burn-In Test Sockets & Gold-Plated Pogo Spring Probes: Pitch/Contact Resistance Schema & §301 Guide · 待办:Wave-4 CMI industrial reserve (semiconductor ATE/burn-in sockets & spring probes, 0% §232, zero AD/CVD): author bilingual playbook + register route in business.
@@ -164,14 +164,14 @@
 
 ## thedollscout
 **Trends rising(逐 seed 时效)**
-- [2d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)
+- [3d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)
 - [STALE] **fake labubu** → fake labubu dolls (new), fake labubu name (new), fake labubu amazon (new), fake labubu feet (new)
 - [STALE] **pop mart** → hirono mist walker (9350), hirono after dark (7950), pop mart monster hunter (1200), nightmare before christmas pop mart (800)
 - [STALE] **pdf accessibility** → how to bake a cake (1300), best time to visit maldives (1250), cheapest flights to tokyo (900), best laptop for work (850)
 - [STALE] **pdf remediation** → (空)
 - [STALE] **compare pdf** → cheapest flights to tokyo (9100), compare and contrast essay examples pdf (1500), how to bake a cake (1450), how to make sushi (600)
-- [2d] **jellycat** → costco jellycat advent calendar (17900), does jellycat have a black friday sale (4650), advent calendar (3650), jellycat advent calendar (3650)
-- [1d] **sonny angel** → sonny angel christmas cat (359800), sonny angel shu uemura (38700), shu uemura (37600), sonny angel christmas cats (22800)
+- [3d] **jellycat** → costco jellycat advent calendar (17900), does jellycat have a black friday sale (4650), advent calendar (3650), jellycat advent calendar (3650)
+- [2d] **sonny angel** → sonny angel christmas cat (359800), sonny angel shu uemura (38700), shu uemura (37600), sonny angel christmas cats (22800)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
 **autopilot 需求队列**:gaps **19** / covered 6 · heat: no public aggregate endpoint on this site — heat needs eithe(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)

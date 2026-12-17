@@ -3,11 +3,20 @@
   "search_no_result": [],
   "site_search": []
  },
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "kind": "agi-trends",
  "notes": [],
  "ok": true,
- "pages": {},
+ "pages": {
+  "/agi-prediction-markets": {
+   "n7": 45,
+   "p7": 22
+  },
+  "/zh/when-will-agi-arrive": {
+   "n7": 41,
+   "p7": 12
+  }
+ },
  "site": "agiscorecard",
  "source": "https://agiscorecard.com/api/trends"
 }

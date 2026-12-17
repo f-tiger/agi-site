@@ -3,7 +3,7 @@
   "events": {
    "affiliate_click": {
     "n7": 4,
-    "p7": 3
+    "p7": 2
    },
    "affiliate_outbound_click": {
     "n7": 2,
@@ -22,20 +22,20 @@
     "p7": 1
    },
    "cold_now": {
-    "n7": 23,
-    "p7": 37
+    "n7": 22,
+    "p7": 26
    },
    "feuchte_now": {
-    "n7": 8,
-    "p7": 14
+    "n7": 9,
+    "p7": 15
    },
    "laundry_view": {
-    "n7": 1,
-    "p7": 0
+    "n7": 0,
+    "p7": 1
    },
    "page_view": {
-    "n7": 108,
-    "p7": 135
+    "n7": 106,
+    "p7": 110
    },
    "popup_click": {
     "n7": 3,
@@ -43,11 +43,11 @@
    },
    "popup_close": {
     "n7": 4,
-    "p7": 5
+    "p7": 4
    },
    "popup_view": {
-    "n7": 7,
-    "p7": 13
+    "n7": 6,
+    "p7": 11
    },
    "seal_fit": {
     "n7": 0,
@@ -64,18 +64,18 @@
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
    "n7": 13,
-   "p7": 17
+   "p7": 14
   },
   "/en/guide/dehumidifier-20-sqm.html": {
    "n7": 2,
-   "p7": 1
+   "p7": 0
   },
   "/en/guide/electric-heater-40-sqm.html": {
    "n7": 2,
@@ -83,10 +83,10 @@
   },
   "/en/how-we-recommend.html": {
    "n7": 2,
-   "p7": 1
+   "p7": 0
   },
   "/eu-batteriepass-geprueft.html": {
-   "n7": 2,
+   "n7": 3,
    "p7": 0
   },
   "/go.html": {
@@ -123,9 +123,13 @@
   },
   "/guide/klimaanlage-wann-kaufen.html": {
    "n7": 2,
-   "p7": 10
+   "p7": 2
   },
   "/guide/lichterkette-stromkosten.html": {
+   "n7": 2,
+   "p7": 0
+  },
+  "/guide/luftentfeuchter-10-qm.html": {
    "n7": 2,
    "p7": 0
   },
@@ -141,13 +145,9 @@
    "n7": 2,
    "p7": 1
   },
-  "/kategorie/energie-sparen.html": {
-   "n7": 2,
-   "p7": 3
-  },
   "/kategorie/heizen.html": {
    "n7": 3,
-   "p7": 4
+   "p7": 3
   },
   "/kategorie/klimaanlagen.html": {
    "n7": 2,
@@ -155,15 +155,11 @@
   },
   "/kategorie/luftqualitaet.html": {
    "n7": 3,
-   "p7": 3
+   "p7": 2
   },
   "/mcp.html": {
    "n7": 2,
-   "p7": 6
-  },
-  "/waeschetrockner-oder-luftentfeuchter.html": {
-   "n7": 2,
-   "p7": 2
+   "p7": 5
   }
  },
  "site": "getecoback",

@@ -69,7 +69,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.975,
+   "match": 0.95,
    "page": "guide/infrarotheizung-watt-rechner.html",
    "q": "infrarotheizung schreibtisch",
    "seed": "infrarotheizung",
@@ -215,7 +215,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.933,
+   "match": 0.917,
    "page": "guide/schimmel-am-fenstergummi-entfernen.html",
    "q": "essig gegen schimmel",
    "seed": "schimmel entfernen",
@@ -237,7 +237,7 @@
   {
    "heat": {
     "n7": 2,
-    "p7": 10
+    "p7": 2
    },
    "kind": "value",
    "match": 1.0,
@@ -251,7 +251,7 @@
   {
    "heat": {
     "n7": 2,
-    "p7": 10
+    "p7": 2
    },
    "kind": "value",
    "match": 0.667,
@@ -327,6 +327,17 @@
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 450
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.775,
+   "page": "guide/saugroboter-kaufberatung.html",
+   "q": "roborock saugwischer",
+   "seed": "saugwischer",
+   "source": "related-queries",
+   "stand": "2026-12-11",
+   "v": 70
   }
  ],
  "first_party_demand": {
@@ -446,7 +457,7 @@
   {
    "kind": "value",
    "match": 0.25,
-   "page": "en/filter-finder.html",
+   "page": "guide/klimaanlage-40-qm.html",
    "q": "emma original flip matratze",
    "seed": "matratze",
    "source": "related-queries",
@@ -475,7 +486,7 @@
   },
   {
    "kind": "value",
-   "match": 0.487,
+   "match": 0.5,
    "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
    "q": "kleiner kaffeevollautomat mit mahlwerk",
    "seed": "kaffeevollautomat",
@@ -545,18 +556,8 @@
   },
   {
    "kind": "value",
-   "match": 0.5,
-   "page": "guide/saugwischer-kaufberatung.html",
-   "q": "roborock saugwischer",
-   "seed": "saugwischer",
-   "source": "related-queries",
-   "stand": "2026-12-11",
-   "v": 70
-  },
-  {
-   "kind": "value",
    "match": 0.467,
-   "page": "guide/heizdecke-stromverbrauch.html",
+   "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
@@ -584,13 +585,13 @@
    "v": 50
   }
  ],
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "geo": "DE",
- "heat_source": "measured 2026-12-16 (24 pages); no notes",
+ "heat_source": "measured 2026-12-17 (23 pages); no notes",
  "hot_pages": [
   {
    "n7": 13,
-   "p7": 17,
+   "p7": 14,
    "page": "/"
   },
   {
@@ -600,17 +601,22 @@
   },
   {
    "n7": 3,
-   "p7": 4,
-   "page": "/kategorie/heizen.html"
+   "p7": 0,
+   "page": "/eu-batteriepass-geprueft.html"
   },
   {
    "n7": 3,
    "p7": 3,
+   "page": "/kategorie/heizen.html"
+  },
+  {
+   "n7": 3,
+   "p7": 2,
    "page": "/kategorie/luftqualitaet.html"
   },
   {
    "n7": 2,
-   "p7": 1,
+   "p7": 0,
    "page": "/en/guide/dehumidifier-20-sqm.html"
   },
   {
@@ -620,13 +626,8 @@
   },
   {
    "n7": 2,
-   "p7": 1,
-   "page": "/en/how-we-recommend.html"
-  },
-  {
-   "n7": 2,
    "p7": 0,
-   "page": "/eu-batteriepass-geprueft.html"
+   "page": "/en/how-we-recommend.html"
   },
   {
    "n7": 2,
