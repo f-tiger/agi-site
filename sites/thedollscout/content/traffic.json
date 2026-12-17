@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Raw requests/page views include bots and unclassified traffic. byBrowser contains reported user-agent families, not verified browsers or people; byIpType is IP reputation. These counts cannot measure qualified visitors or substitute for GA4 events, first-party actions or the collector's qualified-visit gate. Missing breakdowns are unavailable, not zero people.",
   "zone": "thedollscout.com",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-12-15"
+    "until": "2026-12-16"
   },
   "days": {
     "2026-07-26": {
@@ -8617,6 +8617,74 @@
         "DE": 282,
         "GB": 267,
         "BR": 244
+      }
+    },
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "requests": 16568,
+      "pageViews": 7782,
+      "uniques": 3166,
+      "byIpType": {
+        "noRecord": 11880,
+        "unknown": 4207,
+        "searchEngine": 385,
+        "allowlist": 96
+      },
+      "byBrowser": {
+        "Chrome": 4828,
+        "Unknown": 2670,
+        "BingBot": 64,
+        "Firefox": 54,
+        "Safari": 51,
+        "YandexBot": 32,
+        "MobileSafari": 31,
+        "Edge": 20,
+        "ChromeMobile": 14,
+        "GoogleBot": 11,
+        "ChromeDerivative": 4,
+        "AppleBot": 2,
+        "ChromeMobileWebview": 1
+      },
+      "byContentType": {
+        "html": 10853,
+        "txt": 1883,
+        "json": 1698,
+        "js": 1017,
+        "empty": 747,
+        "css": 251,
+        "unknown": 33,
+        "xml": 28,
+        "pdf": 21,
+        "svg": 18,
+        "png": 11,
+        "jpeg": 5,
+        "zip": 3
+      },
+      "byStatus": {
+        "200": 12117,
+        "202": 260,
+        "204": 51,
+        "301": 84,
+        "303": 299,
+        "304": 28,
+        "308": 80,
+        "400": 51,
+        "401": 9,
+        "403": 2772,
+        "404": 270,
+        "405": 24,
+        "410": 517,
+        "499": 6
+      },
+      "topCountries": {
+        "US": 10897,
+        "SG": 1172,
+        "BE": 1110,
+        "CN": 463,
+        "FI": 322,
+        "DE": 321,
+        "BR": 300,
+        "FR": 263
       }
     }
   }

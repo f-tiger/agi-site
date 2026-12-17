@@ -2,15 +2,15 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-16T16:53:15.137Z",
+  "generated": "2026-12-17T12:39:51.469Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 28,
+    "doc_view": 16,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 56
+    "doc_ci": 57
   },
   "daily": [
     {
@@ -62,36 +62,19 @@
       "d": "2026-11-20",
       "ev": "doc_view",
       "n": 4
-    },
-    {
-      "d": "2026-11-19",
-      "ev": "doc_view",
-      "n": 12
     }
   ],
   "pages": [
-    {
-      "path": "/de/document-tools",
-      "n": 2
-    },
-    {
-      "path": "/document-tools",
-      "n": 2
-    },
-    {
-      "path": "/open-source/whisper",
-      "n": 2
-    },
     {
       "path": "/time-zone-planner",
       "n": 2
     },
     {
-      "path": "/collectors",
+      "path": "/de/ai-text-summarizer",
       "n": 1
     },
     {
-      "path": "/de/ai-text-summarizer",
+      "path": "/de/document-tools",
       "n": 1
     },
     {
@@ -107,7 +90,7 @@
       "n": 1
     },
     {
-      "path": "/document-privacy",
+      "path": "/document-tools",
       "n": 1
     },
     {
@@ -115,15 +98,7 @@
       "n": 1
     },
     {
-      "path": "/open-source",
-      "n": 1
-    },
-    {
-      "path": "/open-source/ollama",
-      "n": 1
-    },
-    {
-      "path": "/open-source/upscayl",
+      "path": "/open-source/whisper",
       "n": 1
     },
     {
@@ -135,23 +110,7 @@
       "n": 1
     },
     {
-      "path": "/videos",
-      "n": 1
-    },
-    {
-      "path": "/videos/shotcut",
-      "n": 1
-    },
-    {
-      "path": "/videos/upscayl",
-      "n": 1
-    },
-    {
       "path": "/zh/ai-audio-to-text",
-      "n": 1
-    },
-    {
-      "path": "/zh/document-tools",
       "n": 1
     },
     {
@@ -170,7 +129,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 21
+      "n": 9
     },
     {
       "ref": "m.baidu.com",
@@ -184,11 +143,11 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 47
+      "n": 46
     },
     {
       "path": "/llms-full.txt",
-      "n": 11
+      "n": 10
     },
     {
       "path": "/llms.txt",
@@ -558,7 +517,7 @@
     },
     {
       "claimed_agent": "GPTBot",
-      "n": 114
+      "n": 113
     },
     {
       "claimed_agent": "Amazonbot",
@@ -566,7 +525,7 @@
     },
     {
       "claimed_agent": "YandexBot",
-      "n": 12
+      "n": 11
     },
     {
       "claimed_agent": "Googlebot",
@@ -593,7 +552,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 21
+        "doc_view": 9
       }
     },
     {
@@ -604,7 +563,7 @@
       }
     }
   ],
-  "homepage_views": 5,
+  "homepage_views": 2,
   "dedicated_tool_views": 8,
   "homepage_selections": {
     "portrait": 0,
@@ -620,7 +579,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 11,
+  "resource_views": 4,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -659,6 +618,6 @@
   "revenue_scope": "Equipment outbound clicks are purchase intent, not orders or revenue. Actual earned commission must be reconciled with Amazon reports; no sales attribution is inferred from these anonymous actions. Video loads are not plays or completed watches.",
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
-  "tool_views": 13,
-  "query_rows_read": 9288
+  "tool_views": 10,
+  "query_rows_read": 9100
 }
