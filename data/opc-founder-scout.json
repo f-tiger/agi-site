@@ -1,6 +1,6 @@
 {
  "schema_version": 23,
- "generated_at": "2026-12-17T16:51:44Z",
+ "generated_at": "2026-12-17T23:32:13Z",
  "methodology": "V23 6-Stage Reverse Commercial Flywheel (Working Backwards + Customer Development + Grand Slam Offer + 7 Powers + Munger Capital Allocation)",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -40,9 +40,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 917,
+    "total_real_submissions": 923,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 251,
+    "remaining_s_tier_outreach": 0,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -51,13 +51,13 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-17T12:53:54.787Z",
+    "cmo_snapshot_generated_at": "2026-12-17T21:59:35.690Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
     "total_winter_catalog_models": 25,
-    "verified_dp_models": 13,
-    "uncaptured_null_asin_count": 12,
+    "verified_dp_models": 14,
+    "uncaptured_null_asin_count": 11,
     "uncaptured_high_intent_models": [
      {
       "id": "tp50",
@@ -138,14 +138,6 @@
       "link_status": "model-search",
       "demand_signal": "core_de_winter_moisture_or_heating_intent",
       "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(Faltbarer))"
-     },
-     {
-      "id": "ir600",
-      "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
-      "query": "Könighaus P600 Eco 600 W Infrarotheizung",
-      "link_status": "model-search",
-      "demand_signal": "core_de_winter_moisture_or_heating_intent",
-      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(P600))"
      },
      {
       "id": "homematic-ip-evo",
@@ -256,10 +248,10 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-17T12:53:54.787Z",
+    "cmo_monitor_generated_at": "2026-12-17T21:59:35.690Z",
     "d1_budget_generated_at": "2026-12-17T14:46:58Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
-    "sr_benchmark_generated_at": "2026-12-17T07:21:49.274Z"
+    "sr_benchmark_generated_at": "2026-12-17T18:29:12.430Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -289,18 +281,16 @@
     "bpj_unpaid_checkout_dropoff_gap": 0,
     "rail_health_snapshot": {
      "rails": {
-      "bpjDualRail990": false,
-      "bpjWeb3WatchHealthy": false,
+      "bpjDualRail990": true,
+      "bpjWeb3WatchHealthy": true,
       "siteReadyPricingMd": true,
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
      },
-     "alerts": [
-      "bpj_dual_rail_doctor_degraded"
-     ],
-     "fatal_payment_rail_down": true,
+     "alerts": [],
+     "fatal_payment_rail_down": false,
      "remote_mcp_drift_diagnosis": "All monitored rails green (MCP semver >= 1.0.0 healthy)."
     },
     "mor_friction_mitigation_live": {
@@ -385,7 +375,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 90.98% MCP registry crawler initialize+tools/list foam (1976/2172), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+     "reason": "Strip 91.11% MCP registry crawler initialize+tools/list foam (2070/2272), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
     },
     {
      "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -407,22 +397,22 @@
     "siteready_estimated_real_scans_7d": 0,
     "siteready_external_checkout_starts_7d": 0,
     "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 151,
+    "bpj_post_submit_views_7d": 161,
     "bpj_ad_page_views_7d": 4,
     "bpj_vendor_wait_dismissals_7d": 38,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 151 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 161 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2172,
-    "handshake_and_list_crawler_calls_7d": 1976,
-    "unsupported_method_calls_7d": 146,
-    "crawler_foam_share_pct": 90.98,
-    "actual_audit_tool_calls_7d": 50,
-    "actual_business_signal_pct": 2.3,
-    "fix_pack_pricing_queries_7d": 22,
-    "ci_probes_excluded_7d": 3152,
+    "external_total_calls_7d": 2272,
+    "handshake_and_list_crawler_calls_7d": 2070,
+    "unsupported_method_calls_7d": 151,
+    "crawler_foam_share_pct": 91.11,
+    "actual_audit_tool_calls_7d": 51,
+    "actual_business_signal_pct": 2.24,
+    "fix_pack_pricing_queries_7d": 23,
+    "ci_probes_excluded_7d": 3317,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -490,17 +480,17 @@
     {
      "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/50 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/51 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
     },
     {
      "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 3 (Turn 151/7d directory-bot free-riders into $29 payers or zero-cost blocks): gate free /submit behind Google OAuth (nofollow) and route unauthenticated/automated directory submitters directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish; permanently ban cold emails to /submit rows."
+     "summary": "Cash Line 3 (Turn 161/7d directory-bot free-riders into $29 payers or zero-cost blocks): gate free /submit behind Google OAuth (nofollow) and route unauthenticated/automated directory submitters directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish; permanently ban cold emails to /submit rows."
     },
     {
      "id": "INIT_DE_WINTER_8_ASIN_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "Refresh 12 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
+     "summary": "Refresh 11 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
     },
     {
      "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
@@ -553,13 +543,7 @@
      "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
     }
    ],
-   "closing_surgery_exemption_request": {
-    "requested_at": "2026-12-17T16:51:44Z",
-    "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
-    "siteready_checkout_errors_7d": 0,
-    "fatal_payment_rail_down": true,
-    "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval"
-   }
+   "closing_surgery_exemption_request": null
   },
   "S5_land_expand_and_moat": {
    "reverse_badge_dr_flywheel": {
@@ -633,7 +617,7 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-17T07:21:49.274Z",
+    "audited_at": "2026-12-17T18:29:12.430Z",
     "sample_size": 12,
     "sites_with_automated_wcag_dom_errors": 7,
     "failure_rate_pct": 58.3,

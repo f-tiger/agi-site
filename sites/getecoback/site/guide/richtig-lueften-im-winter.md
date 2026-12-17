@@ -173,6 +173,7 @@ Ein Hygrometer in der Raummitte misst keine Wandfeuchte. Bei 20 Grad und 50 Proz
 Fünf bis zehn Minuten sind ein möglicher Ausgangspunkt bei weit geöffnetem Fenster im Winter. Die nötige Dauer hängt von Wind, Öffnung und Feuchtenachschub ab. Bei wieder vergleichbarer Raumtemperatur nachmessen. Bleibt die Feuchte hoch, zuerst die Ursache und die vorgesehene Lüftung prüfen.
 
 **Passende Ratgeber**
+[Luftbefeuchter-Ratgeber: Verdunster, Hygrometer & Wann Befeuchten lohnt →](https://getecoback.com/guide/luftbefeuchter-ratgeber.html)
 [Klimaanlage am Kippfenster abdichten (der Sommerjob)](https://getecoback.com/guide/klimaanlage-kippfenster.html)
 [Fenster beschlagen von innen: 3 Ursachen, 1 Diagnose](https://getecoback.com/guide/fenster-beschlagen-innen.html)
 [Schimmel an der Wand kommt wieder](https://getecoback.com/guide/schimmel-wand-kommt-wieder.html)

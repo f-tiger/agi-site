@@ -64,6 +64,7 @@ Als Zielbereich nennen Campingfachmedien und Zubehörhändler übereinstimmend e
 Alles, was Feuchte speichert und schlecht abtrocknet: Matratzen, Polster und lose Teppiche gehören nach Möglichkeit heraus oder zumindest hochkant aufgestellt, damit Luft an alle Seiten kommt. Zwischentüren, Schranktüren und Staukästen bleiben offen, damit die Luft zirkulieren kann. Und der Stellplatz selbst zählt: Ein trockener, möglichst überdachter Platz ohne Staunässe unter dem Fahrzeug ist die halbe Miete.
 
 **Passend weiterlesen**
+[Meaco DD8L Junior Test-Überblick: Adsorption bei 5–12 °C im Camper & Keller →](https://getecoback.com/guide/meaco-dd8l-junior-test.html)
 [Wohnmobil kühlen: die vier Optionen im Vergleich →](https://getecoback.com/guide/klimaanlage-wohnmobil.html)
 [Luftentfeuchter: Granulat oder elektrisch? →](https://getecoback.com/guide/luftentfeuchter-granulat-oder-elektrisch.html)
 [Taupunkt-Check: wann Lüften hilft — und wann es schadet →](https://getecoback.com/guide/keller-lueften-sommer.html)

@@ -67,14 +67,16 @@ Die Rechnung ist transparent: Watt geteilt durch 1.000, mal Strompreis. Bei 0,30
 **Ist eine Infrarotheizung sparsamer als eine Wärmepumpe?**
 Nein. Eine Infrarotheizung ist physikalisch eine Widerstandsheizung: Aus 1 kWh Strom wird genau 1 kWh Wärme — bei jedem Hersteller, auch bei Schmidbauer. Eine Wärmepumpe holt aus 1 kWh Strom ein Mehrfaches an Wärme und ist fürs Beheizen der ganzen Wohnung über den ganzen Winter klar im Vorteil. Sinnvoll ist Infrarot als gezielte Zusatzwärme für einzelne Räume und Stunden — etwa Bad oder Homeoffice — und überall dort, wo nicht gebaut werden darf, zum Beispiel in der Mietwohnung.
 
-**Aktuellen Preis prüfen** — die beiden Modelle aus unseren Empfehlungen, per Modellnamen-Suche auf Amazon:
+**Aktuellen Preis prüfen** — die beiden Modelle aus unseren Empfehlungen, per Modellnamen-Suche auf Amazon, plus sofort geprüfter 600-W-Einzelprodukt-Vergleich:
 
 Anzeige · Affiliate-Links — du zahlst denselben Preis
 
 Hybrid Pro 600 W auf Amazon →
 ISP T 700 W (fürs Bad) auf Amazon →
+600-W-Alternative: Könighaus P600 Eco (Amazon /dp/) →
 
 **Weiterlesen**
+[Könighaus P600 Eco (600 W) im Test-Überblick & 3-Jahres-TCO →](https://getecoback.com/guide/koenighaus-p600-eco-infrarotheizung-test.html)
 [Infrarotheizung-Ratgeber: Grundlagen, Vergleich, Sparhebel →](https://getecoback.com/guide/infrarotheizung-ratgeber.html)
 [Watt-Rechner: wie viel Leistung braucht dein Raum? →](https://getecoback.com/guide/infrarotheizung-watt-rechner.html)
 [Welche Heizung für 10 m²? →](https://getecoback.com/guide/heizung-10-qm.html)

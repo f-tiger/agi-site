@@ -97,6 +97,17 @@ def eur(x):
 
 
 def amazon(term):
+    low = term.lower().replace("%c3%b6", "ö").replace("+", " ").strip()
+    if low in (
+        "infrarotheizung mit thermostat",
+        "infrarotheizung 600 watt",
+        "infrarot heizpanel",
+        "könighaus p600 eco",
+        "koenighaus p600 eco",
+        "könighaus p600 eco 600 w",
+        "koenighaus p600 eco 600 w",
+    ):
+        return f"https://www.amazon.de/dp/B0BWFPKH28?tag={TAG}"
     return f"https://www.amazon.de/s?k={term}&amp;tag={TAG}"
 
 

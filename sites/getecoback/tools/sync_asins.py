@@ -87,6 +87,14 @@ BRAND_ALIASES = {
     "fritz": ("fritz", "avm"),
     "tfa dostmann": ("tfa", "dostmann"),
     "tp-link": ("tp-link", "tplink", "kasa"),
+    "meaco": ("meaco", "meacodry"),
+    "meacodry": ("meacodry", "meaco"),
+    "tesa": ("tesa", "tesamoll"),
+    "tesamoll": ("tesamoll", "tesa"),
+    "eq-3": ("homematic", "homematic ip", "eq-3", "eq3"),
+    "eq3": ("homematic", "homematic ip", "eq-3", "eq3"),
+    "homematic": ("homematic", "homematic ip", "eq-3", "eq3"),
+    "homematic ip": ("homematic", "homematic ip", "eq-3", "eq3"),
 }
 
 BOT_MARKERS = (
@@ -400,6 +408,12 @@ def _extract_required_discriminators(spec: dict) -> tuple[list[str], list[str]]:
     clean_name = _clean_model_head(spec.get("name", ""))
     brand_words = set()
     brand = (spec.get("brand") or "").casefold().strip()
+    if not brand and clean_name:
+        clean_words = _norm(clean_name).split()
+        if len(clean_words) >= 2 and f"{clean_words[0]} {clean_words[1]}" in BRAND_ALIASES:
+            brand = f"{clean_words[0]} {clean_words[1]}"
+        elif clean_words:
+            brand = clean_words[0]
     if brand:
         brand_words.update(_norm(brand).split())
         for alias in BRAND_ALIASES.get(brand, ()):
@@ -425,7 +439,7 @@ def _extract_required_discriminators(spec: dict) -> tuple[list[str], list[str]]:
 
     # 2. Alphanumeric model codes & distinctive family tokens from canonical clean_name
     name_without_brackets = re.sub(r"\[[^\]]*\]", " ", clean_name)
-    raw_tokens = re.findall(r"[A-Za-z0-9ÄÖÜäöüß]+(?:[-./][A-Za-z0-9]+)*", name_without_brackets)
+    raw_tokens = re.findall(r"[A-Za-z0-9ÄÖÜäöüß]+(?:[-./][A-Za-z0-9ÄÖÜäöüß]+)*", name_without_brackets)
     for tok in raw_tokens:
         low = tok.casefold()
         norm_tok = _norm(tok)
@@ -613,6 +627,15 @@ def verify_candidate(spec: dict, page_info: dict, veto_patterns=None) -> tuple[b
                 continue
             is_pure_long_article_num = rc.isdigit() and len(rc) >= 7
             matched = (f" {rn} " in combined_norm) or (len(rc) >= 4 and rc in combined_compact)
+            if not matched and ("-" in req or "/" in req):
+                subparts = [_norm(p) for p in re.split(r"[-./]+", req) if len(_norm(p)) >= 3]
+                if subparts and all((f" {p} " in combined_norm) or (len(p) >= 4 and p in combined_compact) for p in subparts):
+                    matched = True
+            if not matched and rc in ("adsorptionsluftentfeuchter", "adsorptionsentfeuchter"):
+                if ("adsorptionsluftentfeuchter" in combined_compact) or ("adsorptionsentfeuchter" in combined_compact) or (
+                    "adsorptions" in combined_compact and "entfeuchter" in combined_compact
+                ):
+                    matched = True
             if not matched and not is_pure_long_article_num:
                 return False, f"gate3_missing_token({req})", gates
 

@@ -129,6 +129,51 @@ class SyncAsinsTest(unittest.TestCase):
         self.assertFalse(S.verify_candidate(tado, {"status": 200, "title": "tado° Smartes Heizkörper-Thermostat X Einzelgerät (ohne Bridge X)"})[0])
         self.assertTrue(S.verify_candidate(tado, {"status": 200, "title": "tado° Smartes Heizkörper-Thermostat X – Starter Kit inkl. Bridge X"})[0])
 
+        # Brand aliases: MeacoDry <-> Meaco, tesamoll <-> tesa, Homematic IP <-> eQ-3
+        meaco_alias = {
+            "id": "meaco-two-12",
+            "name": "MeacoDry Arete Two 12L",
+            "query": "MeacoDry Arete Two 12L Luftentfeuchter",
+        }
+        self.assertTrue(S.verify_candidate(meaco_alias, {"status": 200, "title": "Meaco Arete Two 12L Luftentfeuchter"})[0])
+
+        tesa_alias = {
+            "id": "tesamoll-p",
+            "name": "tesamoll P-Profil 05395",
+            "brand": "tesamoll",
+            "query": "tesamoll P-Profil 05395",
+            "is_accessory": True,
+        }
+        self.assertTrue(S.verify_candidate(tesa_alias, {"status": 200, "title": "tesa P-Profil 05395 Dichtungsband"})[0])
+
+        hm_alias = {
+            "id": "hmip-evo",
+            "name": "Homematic IP Heizkörperthermostat Evo",
+            "brand": "Homematic",
+            "query": "Homematic IP Heizkörperthermostat Evo",
+        }
+        self.assertTrue(S.verify_candidate(hm_alias, {"status": 200, "title": "eQ-3 HmIP Heizkörperthermostat Evo Smart"})[0])
+
+        # Hyphenated and German compound tokens (positive and negative discrimination)
+        adapter_spec = {
+            "id": "metall-adapter",
+            "name": "Comfee Metall-Adapter",
+            "brand": "Comfee",
+            "query": "Comfee Metall-Adapter",
+            "is_accessory": True,
+        }
+        self.assertTrue(S.verify_candidate(adapter_spec, {"status": 200, "title": "Comfee Metall Adapter 150 mm"})[0])
+        self.assertFalse(S.verify_candidate(adapter_spec, {"status": 200, "title": "Comfee Plastik Adapter 150 mm"})[0])
+
+        adsorp_spec = {
+            "id": "dd8l-junior",
+            "name": "Meaco DD8L Junior Adsorptionsluftentfeuchter",
+            "brand": "Meaco",
+            "query": "Meaco DD8L Junior Adsorptionsluftentfeuchter",
+        }
+        self.assertTrue(S.verify_candidate(adsorp_spec, {"status": 200, "title": "MeacoDry DD8L Junior Adsorptions Luftentfeuchter"})[0])
+        self.assertFalse(S.verify_candidate(adsorp_spec, {"status": 200, "title": "MeacoDry DD8L Junior Kompressor Luftentfeuchter"})[0])
+
     def test_gate4_rejects_accessories_for_appliance_models(self):
         levoit = {
             "id": "levoit-core-300s",
