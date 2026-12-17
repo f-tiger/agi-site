@@ -1,6 +1,6 @@
 {
  "version": "2.0.0",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "policy": {
   "scope": "Publicly discoverable AI agents, MCP servers and agent platforms",
   "verification": "A listing is published only when an official homepage, repository or protocol page is attached; discovery signals are never treated as product claims.",
@@ -110,8 +110,8 @@
    "zh_pricing_note": "免费使用",
    "zh_evidence_level": "第一方网站与仓库",
    "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
-   "source_http": 200,
+   "repo_checked": "2026-12-17",
+   "source_http": 403,
    "repo_http": 200,
    "keys": {
     "transport": "web-ui",
@@ -2722,7 +2722,7 @@
    "source_url": "https://github.com/OpenBMB/XAgent",
    "repo_url": "https://github.com/OpenBMB/XAgent",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Python SDK",
    "zh_transport": "Python SDK",
@@ -2755,8 +2755,8 @@
     "description": "An Autonomous LLM Agent for Complex Task Solving. Contribute to OpenBMB/XAgent development by creating an account on GitHub.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -4670,7 +4670,7 @@
    "source_url": "https://windsurf.com/",
    "repo_url": null,
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "AI code editor / IDE",
    "zh_transport": "AI 代码编辑器 / IDE",
@@ -4704,7 +4704,7 @@
     "description": "Manage fleets of local and cloud agents from one surface. Plan, delegate, review, and ship without leaving your editor.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -5228,7 +5228,7 @@
    "source_url": "https://www.warp.dev/",
    "repo_url": null,
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Desktop app",
    "zh_transport": "桌面应用",
@@ -5261,7 +5261,7 @@
     "description": "Infrastructure to build, measure, and interact with agents across your SDLC — so you ship more and spend less.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -8474,7 +8474,7 @@
    "source_url": "https://www.windmill.dev/",
    "repo_url": "https://github.com/windmill-labs/windmill",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Self-hosted or hosted cloud",
    "zh_transport": "自托管或托管云版",
@@ -8510,8 +8510,8 @@
     "description": "",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -10465,7 +10465,7 @@
    "source_url": "https://www.ibm.com/products/watsonx-orchestrate",
    "repo_url": null,
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Cloud service with console and API",
    "zh_transport": "云服务（控制台与 API）",
@@ -10498,7 +10498,7 @@
     "description": "IBM watsonx Orchestrate brings AI agents together to automate work across apps and workflows, with centralized governance that scales across the enterprise.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -10742,7 +10742,7 @@
    "source_url": "https://www.wordware.ai/",
    "repo_url": null,
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Hosted product (web app)",
    "zh_transport": "托管产品（网页应用）",
@@ -10775,7 +10775,7 @@
     "description": "Building the future of work, with Sauna",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -12623,7 +12623,7 @@
    "source_url": "https://wandb.ai/site/weave/",
    "repo_url": "https://github.com/wandb/weave",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Python and TypeScript SDKs",
    "zh_transport": "Python 与 TypeScript SDK",
@@ -12656,8 +12656,8 @@
     "description": "W&B Weave helps production agents learn and improve from real-world experience, so they can reach and maintain reliability.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -13948,7 +13948,7 @@
    "source_url": "https://getwren.ai/",
    "repo_url": "https://github.com/Canner/WrenAI",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Self-hosted or hosted cloud",
    "zh_transport": "自托管或托管云版",
@@ -13981,8 +13981,8 @@
     "description": "Ask questions, build dashboards, and give AI agents trusted business context. Wren AI connects to your data in place, with an open context engine and cloud or on-prem deployment.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -23767,7 +23767,7 @@
     "description": "Free JSON and CSV APIs for 31 market datasets from primary sources: short interest, insider trades, 13F holdings, company financials, COT positioning, funding rates, Fed liquidity and more. Start without a key.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": "2026-09-22",
    "source_http": 200,
    "repo_http": 404
@@ -23780,7 +23780,7 @@
    "source_url": "https://www.worldmonitor.app",
    "repo_url": "https://github.com/koala73/worldmonitor",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -23817,8 +23817,8 @@
     "description": "By the time it's news, you already knew. Conflicts, shipping chokepoints, military flights, markets and cyber on one free live world map, with AI analysis. No signup.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -26675,7 +26675,7 @@
    "source_url": "https://ask.xverum.com/docs/mcp-server",
    "repo_url": "https://github.com/Xverum-LLC/xverum-mcp",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "MCP server, local or remote",
    "zh_transport": "MCP 服务器（本地或远程）",
@@ -26714,8 +26714,8 @@
     "description": "Connect the Ask Xverum API to Claude, or any MCP-compatible client, as agent tools — search people, fetch profiles and predict job changes without writing HTTP calls.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -27947,7 +27947,7 @@
    "source_url": "https://github.com/yanlingLabs/video-extract-mcp",
    "repo_url": "https://github.com/yanlingLabs/video-extract-mcp",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
@@ -27986,8 +27986,8 @@
     "description": "Local-first MCP server for video: download any video from almost any URL, or get a transcript plus scene-aware deduplicated keyframes. YouTube, TikTok, Instagram, X, WeChat Channels, MP4/HLS. No cloud, no API keys. - yanlingLabs/video-extract-mcp",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -28593,7 +28593,7 @@
     "description": "Answer 30 questions about how your business actually runs and get an AI-Native Index score out of 100, a six-dimension breakdown, and a PDF report by email.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -30535,7 +30535,7 @@
    "repo_url": "https://github.com/briandgoldberg/WaitingForPower",
    "first_seen": "2026-09-22",
    "last_verified": "2026-09-22",
-   "status": "new",
+   "status": "stale",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -30572,8 +30572,8 @@
     "checked": "2026-09-22"
    },
    "source_checked": "2026-09-22",
-   "repo_checked": "2026-10-26",
-   "source_http": 503,
+   "repo_checked": "2026-12-17",
+   "source_http": 404,
    "repo_http": 200
   },
   {
@@ -30725,7 +30725,7 @@
     "description": "AI-curated daily briefs, live intelligence agents, and real-time news channels — built for knowledge workers, developers, and AI agents. Start free.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -33529,7 +33529,7 @@
     "description": "Buy shipping containers at wholesale prices from Western Container Sales. Compare sizes, conditions, pricing, delivery requirements and purchasing options.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -34590,7 +34590,7 @@
     "description": "Of 20 yacht charter companies read, 18 publish a price before you enquire. Every figure quoted from the company's own page, and dated.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -34959,7 +34959,7 @@
    "source_url": "https://wingmanprotocol.com",
    "repo_url": "https://github.com/RIPRODUCTIONS/wingman-agent-gateway",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -34996,8 +34996,8 @@
     "description": "284 live MCP tools your agent can call right now — every tool actually runs. Plus a full directory of MCP servers, skills, agents and workflows and executing templates, at wingmanprotocol.com/mcp.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -35209,7 +35209,7 @@
    "source_url": "https://windsock.ai/mcp",
    "repo_url": "https://github.com/team-windsock/windsock-mcp",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "MCP server, local or remote",
    "zh_transport": "MCP 服务器（本地或远程）",
@@ -35249,8 +35249,8 @@
     "description": "Windsock's Model Context Protocol server: 38 aircraft-intelligence tools (valuations, registry lookups, cost of ownership, market metrics, reports, diligence, logbooks) for ChatGPT, Claude, and any agent runtime. OAuth or API key.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -37430,7 +37430,7 @@
    "source_url": "https://withtallied.com",
    "repo_url": "https://github.com/connerj70/time-tracking",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -37467,8 +37467,8 @@
     "description": "",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -38081,7 +38081,7 @@
     "description": "Yenta publishes hospitality venues' own approved information to AI assistants over the Model Context Protocol. Anonymous, read-only, no account required.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -39557,7 +39557,7 @@
    "source_url": "https://github.com/MortalPastry/wyrd-mcp",
    "repo_url": "https://github.com/MortalPastry/wyrd-mcp",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
@@ -39596,8 +39596,8 @@
     "description": "Contribute to MortalPastry/wyrd-mcp development by creating an account on GitHub.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -40565,7 +40565,7 @@
    "source_url": "https://whimsical.com/mcp",
    "repo_url": "https://github.com/WhimsicalCode/mcp-server-guide",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -40602,8 +40602,8 @@
     "description": "Whimsical is the all-in-one workspace for fast-moving teams—combine flowcharts, wireframes, and docs to plan and build visually, together.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -42237,7 +42237,7 @@
    "source_url": "https://wellnessproject.ai",
    "repo_url": "https://github.com/turnnoblindeye/wellness-project-mcp",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -42274,8 +42274,8 @@
     "description": "The AI health tracker with eight named specialist coaches. They read your wearable data and tell you what to do next. Syncs Apple Health, Fitbit, Oura, WHOOP, and Health Connect. Free Basic. Founder Pro is $4.99/month through October 15.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -43085,7 +43085,7 @@
     "description": "Route every ticket, case and job to the right person, and build rosters that cover themselves. Your rules, your record. Start free.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -44957,7 +44957,7 @@
     "description": "The MCP server for video editing. Let Claude and other AI agents transcribe, summarize, and clip your videos in minutes. $0.50–$2.00 per job. No subscription, no API keys, no infrastructure to run.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": 404
@@ -45476,7 +45476,7 @@
    "source_url": "https://youspot.com/",
    "repo_url": "https://github.com/OnStartups/youspot-agent-tools",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -45513,8 +45513,8 @@
     "description": "A personal CRM for AI-native, connected professionals. It remembers everyone you know, and answers in plain English.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -47043,7 +47043,7 @@
    "source_url": "https://workos.com/docs/mcp",
    "repo_url": "https://github.com/workos/skills",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -47080,8 +47080,8 @@
     "description": "Manage your WorkOS workspace with AI agents. The WorkOS MCP server lets any Model Context Protocol client manage organizations, users, SSO connections, and more.",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -48201,7 +48201,7 @@
    "source_url": "https://github.com/vaisala-xweather/xweather-mcp-registry",
    "repo_url": "https://github.com/vaisala-xweather/xweather-mcp-registry",
    "first_seen": "2026-09-22",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -48238,8 +48238,8 @@
     "description": "server.json listing for the Xweather MCP server on the official MCP Registry - vaisala-xweather/xweather-mcp-registry",
     "checked": "2026-09-22"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -48796,7 +48796,7 @@
    "source_url": "https://github.com/massdriver-cloud/mcp-server",
    "repo_url": "https://github.com/massdriver-cloud/mcp-server",
    "first_seen": "2026-09-23",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
@@ -48835,8 +48835,8 @@
     "description": "Massdriver Model Context Protocol (MCP) server. Contribute to massdriver-cloud/mcp-server development by creating an account on GitHub.",
     "checked": "2026-09-23"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -49558,7 +49558,7 @@
    "source_url": "https://algovesta.com/features-mcp.html",
    "repo_url": "https://github.com/AlgoVesta/mcp",
    "first_seen": "2026-09-23",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -49595,8 +49595,8 @@
     "description": "One MCP connection reaches 16 crypto exchanges and MetaTrader 5. Claude, ChatGPT or Cursor trade behind a server-side risk wall no prompt can break.",
     "checked": "2026-09-23"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -49608,7 +49608,7 @@
    "source_url": "https://docs.elfa.ai",
    "repo_url": "https://github.com/elfa-ai/mcp",
    "first_seen": "2026-09-23",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Local MCP server (stdio)",
    "zh_transport": "本地 MCP 服务器（stdio）",
@@ -49647,8 +49647,8 @@
     "description": "Get your Elfa API key, authenticate your requests, and make your first call to the REST API.",
     "checked": "2026-09-23"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -49860,7 +49860,7 @@
    "source_url": "https://aidoo.ai",
    "repo_url": "https://github.com/eantoniomota/aidoo-mcp",
    "first_seen": "2026-09-23",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
@@ -49897,8 +49897,8 @@
     "description": "Aidoo est l'agence Odoo française qui expose vos outils ERP à Claude et ChatGPT via le protocole MCP. L'IA comprend vos demandes, appelle les bons outils Odoo, et vous gardez le contrôle.",
     "checked": "2026-09-23"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -49910,7 +49910,7 @@
    "source_url": "https://www.cherry-ai.com/",
    "repo_url": "https://github.com/CherryHQ/cherry-studio",
    "first_seen": "2026-09-23",
-   "last_verified": "2026-10-26",
+   "last_verified": "2026-12-17",
    "status": "verified",
    "transport": "Desktop app",
    "zh_transport": "桌面应用",
@@ -49947,8 +49947,8 @@
     "description": "Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选",
     "checked": "2026-09-23"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -120071,8 +120071,8 @@
    "source_url": "https://one1.cn",
    "repo_url": "https://github.com/Yusanfeng134/One1-mcp",
    "first_seen": "2026-10-26",
-   "last_verified": "2026-10-26",
-   "status": "new",
+   "last_verified": "2026-12-17",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -120108,8 +120108,8 @@
     "description": "",
     "checked": "2026-10-26"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -120122,8 +120122,8 @@
    "source_url": "https://tutulife.cn/llms.txt",
    "repo_url": null,
    "first_seen": "2026-10-26",
-   "last_verified": "2026-10-26",
-   "status": "new",
+   "last_verified": "2026-12-17",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -120159,7 +120159,7 @@
     "description": "",
     "checked": "2026-10-26"
    },
-   "source_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null
@@ -120173,8 +120173,8 @@
    "source_url": "https://github.com/lpb123/whylingxi-insurance-mcp",
    "repo_url": "https://github.com/lpb123/whylingxi-insurance-mcp",
    "first_seen": "2026-10-26",
-   "last_verified": "2026-10-26",
-   "status": "new",
+   "last_verified": "2026-12-17",
+   "status": "verified",
    "transport": "Remote MCP server (HTTP)",
    "zh_transport": "远程 MCP 服务器（HTTP）",
    "capabilities": [
@@ -120210,8 +120210,8 @@
     "description": "",
     "checked": "2026-10-26"
    },
-   "source_checked": "2026-10-26",
-   "repo_checked": "2026-10-26",
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
    "source_http": 200,
    "repo_http": 200
   },
@@ -282274,6 +282274,2364 @@
     "checked": "2026-12-16"
    },
    "source_checked": "2026-12-16",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "royalplugins-royal-mcp",
+   "name": "royal-mcp",
+   "category": "mcp",
+   "description": "Security-first WordPress MCP server. 129 tools for Claude, ChatGPT, Gemini. Free on wp.org.",
+   "source_url": "https://royalplugins.com/royal-mcp/",
+   "repo_url": "https://github.com/royalplugins/royal-mcp",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.royalplugins/royal-mcp",
+    "version": "1.4.34",
+    "updated": "2026-07-10",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "royashbrook-hush",
+   "name": "hush",
+   "category": "mcp",
+   "description": "A secret store for AI agents: the agent never sees the plaintext.",
+   "source_url": "https://github.com/royashbrook/hush",
+   "repo_url": "https://github.com/royashbrook/hush",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "public repository is the official page",
+   "zh_evidence_level": "公开仓库即官方页面",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "repo-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.royashbrook/hush",
+    "version": "1.3.0",
+    "updated": "2026-06-29",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rqmtechnologies-jobs",
+   "name": "RQM Jobs MCP",
+   "category": "mcp",
+   "description": "Delegate 60 specialist work products: 20 WaveEngine, 20 RQM Studio, and 20 RQM Robotics jobs.",
+   "source_url": "https://www.rqmtechnologies.com/docs",
+   "repo_url": "https://github.com/RQM-Technologies-dev/RQM-Jobs-MCP",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.rqmtechnologies/jobs",
+    "version": "1.6.0",
+    "updated": "2026-08-20",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "rubrkit-rubrkit",
+   "name": "rubrkit",
+   "category": "mcp",
+   "description": "MCP-native AI evaluation: rubric audits, eval suites, and proof reports for AI/LLM output.",
+   "source_url": "https://www.rubrkit.com",
+   "repo_url": "https://github.com/liberat0r/react-rubrkit",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.rubrkit/rubrkit",
+    "version": "1.0.0",
+    "updated": "2026-06-29",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "ruddia-being-mcp-server",
+   "name": "being-mcp-server",
+   "category": "mcp",
+   "description": "Personality Runtime for AI agents — persistent memory, personality, and relationships via MCP",
+   "source_url": "https://github.com/wnbhr/being",
+   "repo_url": "https://github.com/wnbhr/being",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Local MCP server (stdio)",
+   "zh_transport": "本地 MCP 服务器（stdio）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "public repository is the official page",
+   "zh_evidence_level": "公开仓库即官方页面",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "repo-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ruddia/being-mcp-server",
+    "version": "1.0.0",
+    "updated": "2026-04-17",
+    "packages": [
+     "npm"
+    ],
+    "remotes": false
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rulemesh-compliance",
+   "name": "compliance",
+   "category": "mcp",
+   "description": "Engineered GDPR compliance for engineers and AI agents: pull rules, implement, submit evidence.",
+   "source_url": "https://rulemesh.com",
+   "repo_url": "https://github.com/RuleMesh/rulemesh-mcp",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.rulemesh/compliance",
+    "version": "1.0.0",
+    "updated": "2026-06-05",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "rumboar-rumbo",
+   "name": "Rumbo",
+   "category": "mcp",
+   "description": "Securely query and analyze business data, dashboards, projections, alerts, and knowledge.",
+   "source_url": "https://rumboar.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.rumboar/rumbo",
+    "version": "0.2.0",
+    "updated": "2026-09-14",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "run402-chiefofstaff-solana-token-safety",
+   "name": "chiefofstaff Hyperliquid perp data + token safety",
+   "category": "mcp",
+   "description": "Hyperliquid perp data (funding, whale liq levels, positioning, brief) + token safety, x402 per call.",
+   "source_url": "https://chiefofstaff-solana.run402.com/mcp/",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.run402.chiefofstaff-solana/token-safety",
+    "version": "0.2.0",
+    "updated": "2026-10-08",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "run402-llm-router-mcp",
+   "name": "Zhiji LLM Router — Signal Gateway",
+   "category": "mcp",
+   "description": "LLM routing and A-share market phase signals via LG framework.",
+   "source_url": "https://llm-router.run402.com/api/services",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.run402.llm-router/mcp",
+    "version": "5.3.3",
+    "updated": "2026-06-23",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "run402-zhiji-daily-report-zhiji-signal",
+   "name": "Zhiji Daily Report — Market Brief",
+   "category": "mcp",
+   "description": "Daily A-share market brief with LG phase signals. No auth required.",
+   "source_url": "https://zhiji-daily-report.run402.com/api/services",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.run402.zhiji-daily-report/zhiji-signal",
+    "version": "5.3.3",
+    "updated": "2026-06-23",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "run402-zhiji-signal-mcp",
+   "name": "Zhiji Signal — Market Phase Detection",
+   "category": "mcp",
+   "description": "A-share HS300 phase signals via Landau-Ginzburg framework. No auth required.",
+   "source_url": "https://zhiji-signal.run402.com/api/services",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.run402.zhiji-signal/mcp",
+    "version": "5.3.4",
+    "updated": "2026-06-23",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runable-mcp",
+   "name": "Runable",
+   "category": "mcp",
+   "description": "Run agent tasks, track progress, retrieve files, and search meeting notes with Runable.",
+   "source_url": "https://runable.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runable/mcp",
+    "version": "1.0.0",
+    "updated": "2026-09-19",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runadiva-runadiva",
+   "name": "RUNaDIVA",
+   "category": "mcp",
+   "description": "Autonomous Decision Intelligence for evaluating economic decisions before value is committed.",
+   "source_url": "https://runadiva.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runadiva/runadiva",
+    "version": "0.1.0",
+    "updated": "2026-09-27",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runbookdesk-site",
+   "name": "site",
+   "category": "mcp",
+   "description": "RunbookDesk: the site's own MCP server — dataset; every answer cites the site.",
+   "source_url": "https://runbookdesk.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runbookdesk/site",
+    "version": "1.0.1",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runcabin-cabin",
+   "name": "RunCabin",
+   "category": "mcp",
+   "description": "Publish and update websites from your AI app: free HTTPS address, your own domain, forms, photos.",
+   "source_url": "https://runcabin.com/agents",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runcabin/cabin",
+    "version": "1.2.0",
+    "updated": "2026-10-29",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runekist-runekist",
+   "name": "Runekist",
+   "category": "mcp",
+   "description": "Total Battle clan insights, chest rewards, and stacking calculations through Runekist.",
+   "source_url": "https://runekist.com/mcp/setup",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runekist/runekist",
+    "version": "0.1.0",
+    "updated": "2026-09-23",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runmemento-memento",
+   "name": "memento",
+   "category": "mcp",
+   "description": "Local-first, LLM-agnostic memory layer for AI assistants.",
+   "source_url": "https://runmemento.com",
+   "repo_url": "https://github.com/veerps57/memento",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Local MCP server (stdio)",
+   "zh_transport": "本地 MCP 服务器（stdio）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runmemento/memento",
+    "version": "0.9.2",
+    "updated": "2026-05-17",
+    "packages": [
+     "npm"
+    ],
+    "remotes": false
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "runriva-quizbase-mcp",
+   "name": "QuizBase",
+   "category": "mcp",
+   "description": "MCP server for trivia: 1.4M+ questions (EN+PL), 24 categories, 12 tools + 4 prompts, OAuth 2.1.",
+   "source_url": "https://quizbase.runriva.com/docs/sdks/mcp-server",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runriva.quizbase/mcp",
+    "version": "0.1.1",
+    "updated": "2026-05-24",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runsheetly-site",
+   "name": "site",
+   "category": "mcp",
+   "description": "Runsheetly: the site's own MCP server — dataset; every answer cites the site.",
+   "source_url": "https://runsheetly.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runsheetly/site",
+    "version": "1.0.1",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "runvouch-runvouch",
+   "name": "runvouch",
+   "category": "mcp",
+   "description": "Watchdog for unattended AI agents: alerts, evidence checks and a verifiable proof per run.",
+   "source_url": "https://runvouch.com/docs/mcp",
+   "repo_url": "https://github.com/runvouch/runvouch",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runvouch/runvouch",
+    "version": "0.3.4",
+    "updated": "2026-08-26",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "runwayze-site",
+   "name": "site",
+   "category": "mcp",
+   "description": "Runwayze: the site's own MCP server — dataset; every answer cites the site.",
+   "source_url": "https://runwayze.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.runwayze/site",
+    "version": "1.0.1",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ruralhomepros-well-and-septic-contractors",
+   "name": "Rural Home Pros",
+   "category": "mcp",
+   "description": "US well drillers and septic contractors: services, emergency service, estimates, with sources.",
+   "source_url": "https://ruralhomepros.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ruralhomepros/well-and-septic-contractors",
+    "version": "1.0.0",
+    "updated": "2026-09-30",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ruscrape-russia-access",
+   "name": "x402 Market Intelligence + Russian Web Access",
+   "category": "mcp",
+   "description": "Check x402 endpoints before paying: liveness, price history, farm detection. Plus RU web access.",
+   "source_url": "https://ruscrape.com/pricing",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ruscrape/russia-access",
+    "version": "1.1.0",
+    "updated": "2026-09-07",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ruzora-ruzora",
+   "name": "ruzora",
+   "category": "mcp",
+   "description": "Pre-vetted senior LATAM engineers for US startups: hiring leads, open roles, applications.",
+   "source_url": "https://www.ruzora.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ruzora/ruzora",
+    "version": "1.0.0",
+    "updated": "2026-08-18",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ryufin-stocks",
+   "name": "Ryufin",
+   "category": "mcp",
+   "description": "Free US stock research from SEC filings: five plain answers on 3,000+ stocks. No API key.",
+   "source_url": "https://ryufin.com/developers",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ryufin/stocks",
+    "version": "1.0.1",
+    "updated": "2026-10-21",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ryxell-mcp",
+   "name": "Ryxell",
+   "category": "mcp",
+   "description": "Agent search: query-tailored web/news/paper/podcast segments, not full pages or links.",
+   "source_url": "https://ryxell.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.ryxell/mcp",
+    "version": "1.0.0",
+    "updated": "2026-06-09",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "s2reason-medicare-fee-schedule",
+   "name": "Medicare Fee Schedule Rates",
+   "category": "mcp",
+   "description": "Medicare Physician Fee Schedule amounts by code, date and locality, traced to archived CMS files.",
+   "source_url": "https://s2reason.com/medicare-rate-connector",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.s2reason/medicare-fee-schedule",
+    "version": "1.0.0",
+    "updated": "2026-10-06",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saasbrowser-saas-browser",
+   "name": "SaaS Browser",
+   "category": "mcp",
+   "description": "Search 400k+ SaaS and software companies by category, technology, country, pricing, and more.",
+   "source_url": "https://saasbrowser.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saasbrowser/saas-browser",
+    "version": "1.0.1",
+    "updated": "2026-02-17",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saasdossier-evidence-ledger",
+   "name": "evidence-ledger",
+   "category": "mcp",
+   "description": "Read-only MCP: free OpenAI security evidence ledger (55 fields) + SaaSDossier release register.",
+   "source_url": "https://saasdossier.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saasdossier/evidence-ledger",
+    "version": "1.1.0",
+    "updated": "2026-07-16",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saaskr-korean-saas-directory",
+   "name": "saaskr — Korean SaaS Directory (한국 SaaS 디렉토리)",
+   "category": "mcp",
+   "description": "Korean SaaS directory: search 3,700+ services, find Korean API/MCP tools and AI API providers.",
+   "source_url": "https://saaskr.com/mcp",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saaskr/korean-saas-directory",
+    "version": "1.1.0",
+    "updated": "2026-09-26",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saasrfp-saas-rfp",
+   "name": "SaaS RFP",
+   "category": "mcp",
+   "description": "Post software RFPs, read vendor feature lists, and bid on public SaaS replacement requests.",
+   "source_url": "https://saasrfp.com/agents",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saasrfp/saas-rfp",
+    "version": "1.0.0",
+    "updated": "2026-10-05",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sacristo-site",
+   "name": "site",
+   "category": "mcp",
+   "description": "Sacristo: the site's own MCP server — dataset; every answer cites the site.",
+   "source_url": "https://sacristo.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.sacristo/site",
+    "version": "1.0.1",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "safe-mcp-google-analytics-unofficial",
+   "name": "Google Analytics (unofficial)",
+   "category": "mcp",
+   "description": "Connect Google Analytics to ChatGPT. Query GA4 data in plain English and get instant insights.",
+   "source_url": "https://safe-mcp.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.safe-mcp/google-analytics-unofficial",
+    "version": "1.0.0",
+    "updated": "2026-02-07",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saferesize-saferesize",
+   "name": "SafeResize",
+   "category": "mcp",
+   "description": "Passport and visa photo rules for 110 documents in 60 countries, and upload limits as exact numbers.",
+   "source_url": "https://saferesize.com/ai",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saferesize/saferesize",
+    "version": "0.1.17",
+    "updated": "2026-10-25",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sailtix-sailtix",
+   "name": "Sailtix",
+   "category": "mcp",
+   "description": "Ferry and fast-boat schedules, seats and fares, boat and fishing charters across Indonesia.",
+   "source_url": "https://sailtix.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.sailtix/sailtix",
+    "version": "1.0.0",
+    "updated": "2026-08-01",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "salesql-salesql",
+   "name": "SalesQL",
+   "category": "mcp",
+   "description": "Find verified B2B emails and phone numbers; search and enrich people and companies for prospecting.",
+   "source_url": "https://salesql.com/docs/mcp",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.salesql/salesql",
+    "version": "0.11.8",
+    "updated": "2026-11-16",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "salsavida-mcp",
+   "name": "Salsa Vida",
+   "category": "mcp",
+   "description": "Find Salsa and Bachata events and destination guides worldwide.",
+   "source_url": "https://www.salsavida.com/developers/mcp/",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.salsavida/mcp",
+    "version": "0.1.0",
+    "updated": "2026-09-04",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "salvagesignal-salvage-signal",
+   "name": "Chicago Demolition Leads | Salvage Signal",
+   "category": "mcp",
+   "description": "Chicago demolition and reclaimed-brick leads, pricing, and a human-confirmed Daily Drop handoff.",
+   "source_url": "https://salvagesignal.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.salvagesignal/salvage-signal",
+    "version": "1.3.0",
+    "updated": "2026-07-21",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sanbernardorefugio-refugio-san-bernardo",
+   "name": "Refugio San Bernardo",
+   "category": "mcp",
+   "description": "Refugio de montaña en Vallecitos, Cordón del Plata: disponibilidad, precios, clima y reservas.",
+   "source_url": "https://sanbernardorefugio.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.sanbernardorefugio/refugio-san-bernardo",
+    "version": "0.1.0",
+    "updated": "2026-07-10",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sandbox-as-a-service-mcp",
+   "name": "Sandbox as a Service",
+   "category": "mcp",
+   "description": "Give an agent a real Linux VM: run commands, move files, expose a preview URL, destroy it.",
+   "source_url": "https://sandbox-as-a-service.com",
+   "repo_url": "https://github.com/fstandhartinger/sandbox-as-a-service-mcp",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Local MCP server (stdio)",
+   "zh_transport": "本地 MCP 服务器（stdio）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.sandbox-as-a-service/mcp",
+    "version": "1.1.0",
+    "updated": "2026-08-22",
+    "packages": [
+     "mcpb"
+    ],
+    "remotes": false
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "santismm-knowledge",
+   "name": "Santismm Knowledge — Harness Engineering, Agentic AI & Governance",
+   "category": "mcp",
+   "description": "Query AI knowledge, essays, Labs, benchmarks, Physical AI robotics, Homeric data and claims.",
+   "source_url": "https://santismm.com/en/mcp",
+   "repo_url": "https://github.com/santismm/santismm-knowledge-mcp",
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage and public repository",
+   "zh_evidence_level": "官方主页与公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-and-repo"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.santismm/knowledge",
+    "version": "0.6.1",
+    "updated": "2026-11-07",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": "2026-12-17",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "santosautomation-site-audit",
+   "name": "site-audit",
+   "category": "mcp",
+   "description": "Website intelligence audits for AI agents: free preview plus x402-paid Agent Readiness scoring",
+   "source_url": "https://www.santosautomation.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.santosautomation/site-audit",
+    "version": "2.18.0",
+    "updated": "2026-10-09",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "santyvv-tienda",
+   "name": "santyvv-data — market & on-chain data",
+   "category": "mcp",
+   "description": "Market and on-chain crypto data for AI agents. Pay per call in USDC on Base (x402).",
+   "source_url": "https://mcp.santyvv.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "MCP server, local or remote",
+   "zh_transport": "MCP 服务器（本地或远程）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-stdio-or-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.santyvv/tienda",
+    "version": "1.0.1",
+    "updated": "2026-09-21",
+    "packages": [
+     "npm"
+    ],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "satellitequotes-satellitequotes",
+   "name": "SatelliteQuotes",
+   "category": "mcp",
+   "description": "Measure property from satellite imagery, price 24 trades, and install contractor quote widgets.",
+   "source_url": "https://www.satellitequotes.com/mcp",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.satellitequotes/satellitequotes",
+    "version": "1.0.0",
+    "updated": "2026-09-25",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "satoshimacro-market-data",
+   "name": "SatoshiMacro Market Data",
+   "category": "mcp",
+   "description": "Live crypto cycle data: 48-signal Bitcoin cycle model, Bitcoin ETF flows, ASX ETFs, altseason",
+   "source_url": "https://satoshimacro.com/tools/",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.satoshimacro/market-data",
+    "version": "1.0.0",
+    "updated": "2026-10-04",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saturnsql-saturnsql",
+   "name": "SaturnSQL",
+   "category": "mcp",
+   "description": "Query Postgres, MySQL, SQL Server, Oracle, BigQuery, ClickHouse and Redshift from your AI client.",
+   "source_url": "https://saturnsql.com/use-cases/mcp-server",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saturnsql/saturnsql",
+    "version": "1.1.0",
+    "updated": "2026-11-02",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
+   "repo_checked": null,
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saudicompanysetupcost-site",
+   "name": "site",
+   "category": "mcp",
+   "description": "Saudi Company Setup Cost: the site's own MCP server — enquiry (enquiry = a human handoff, not a...",
+   "source_url": "https://saudicompanysetupcost.com",
+   "repo_url": null,
+   "first_seen": "2026-12-17",
+   "last_verified": "2026-12-17",
+   "status": "new",
+   "transport": "Remote MCP server (HTTP)",
+   "zh_transport": "远程 MCP 服务器（HTTP）",
+   "capabilities": [
+    "MCP server"
+   ],
+   "zh_capabilities": [
+    "MCP 服务器"
+   ],
+   "pricing_note": "Pricing not stated on the checked page",
+   "zh_pricing_note": "核验页面未标明价格",
+   "evidence_level": "official homepage; no public repository",
+   "zh_evidence_level": "官方主页；无公开仓库",
+   "zh_description": "官方 MCP 注册表收录的 MCP 服务器；描述以发布者的英文原文为准。",
+   "zh_category": "MCP 服务器、客户端与注册表",
+   "keys": {
+    "transport": "mcp-remote",
+    "capabilities": [
+     "mcp-server"
+    ],
+    "pricing": "unstated",
+    "evidence": "official-only"
+   },
+   "origin": "mcp-registry",
+   "registry": {
+    "name": "com.saudicompanysetupcost/site",
+    "version": "1.0.1",
+    "updated": "2026-10-03",
+    "packages": [],
+    "remotes": true
+   },
+   "official": {
+    "title": "",
+    "description": "",
+    "checked": "2026-12-17"
+   },
+   "source_checked": "2026-12-17",
    "repo_checked": null,
    "source_http": 200,
    "repo_http": null

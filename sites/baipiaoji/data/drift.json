@@ -1,10 +1,107 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 106,
-  "fetched_fail": 21,
-  "pending": 13,
+  "fetched_ok": 105,
+  "fetched_fail": 22,
+  "pending": 7,
   "items": [
+    {
+      "slug": "n8n",
+      "url": "https://docs.n8n.io",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [
+        "1day"
+      ],
+      "removed": [
+        "4days"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "deepinfra",
+      "url": "https://deepinfra.com",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [
+        "$0.015",
+        "$0.05",
+        "$0.09",
+        "$0.105",
+        "$0.34",
+        "$0.36",
+        "$2.77",
+        "$20.00",
+        "1.7b",
+        "31b",
+        "35b",
+        "3b"
+      ],
+      "removed": [
+        "$0.00",
+        "$0.0005",
+        "$0.004",
+        "$0.03",
+        "$0.10",
+        "$0.18",
+        "$0.28",
+        "$0.285",
+        "$0.7",
+        "$0.8",
+        "$0.9",
+        "$1,000"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "lovable",
+      "url": "https://docs.lovable.dev",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [],
+      "removed": [
+        "21b",
+        "5b"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "bolt",
+      "url": "https://support.bolt.new",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [
+        "044b"
+      ],
+      "removed": [],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [
+        "7days"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "cline",
+      "url": "https://cline.bot",
+      "confirmed": "2026-12-17",
+      "first_seen": "2026-12-16",
+      "added": [
+        "1month",
+        "30days",
+        "60day"
+      ],
+      "removed": [
+        "11m"
+      ],
+      "checked_then": "2026-08-04"
+    },
     {
       "slug": "deepl",
       "url": "https://www.deepl.com/pricing",
@@ -93,18 +190,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "lovable",
-      "url": "https://docs.lovable.dev",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "21b",
-        "5b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "replit",
       "url": "https://docs.replit.com",
       "confirmed": "2026-12-16",
@@ -143,17 +228,6 @@
         "250seconds"
       ],
       "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [],
-      "removed": [
-        "7days"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "pixverse",
@@ -300,19 +374,6 @@
       "checked_then": "2026-09-21"
     },
     {
-      "slug": "n8n",
-      "url": "https://docs.n8n.io",
-      "confirmed": "2026-12-12",
-      "first_seen": "2026-12-11",
-      "added": [
-        "4days"
-      ],
-      "removed": [
-        "6days"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "exa",
       "url": "https://exa.ai/pricing",
       "confirmed": "2026-12-11",
@@ -373,17 +434,6 @@
       "checked_then": "2026-09-16"
     },
     {
-      "slug": "bolt",
-      "url": "https://support.bolt.new",
-      "confirmed": "2026-12-10",
-      "first_seen": "2026-12-09",
-      "added": [],
-      "removed": [
-        "81b"
-      ],
-      "checked_then": "2026-09-21"
-    },
-    {
       "slug": "google-flow",
       "url": "https://support.google.com/flow/answer/16526234",
       "confirmed": "2026-12-10",
@@ -431,39 +481,6 @@
       ],
       "removed": [],
       "checked_then": "2026-09-29"
-    },
-    {
-      "slug": "deepinfra",
-      "url": "https://deepinfra.com",
-      "confirmed": "2026-12-06",
-      "first_seen": "2026-12-05",
-      "added": [
-        "$0",
-        "$0.00",
-        "$0.0005",
-        "$0.03",
-        "$0.042",
-        "$0.054",
-        "$0.7",
-        "$0.8",
-        "$0.834",
-        "$0.9",
-        "$1,000",
-        "$2.501"
-      ],
-      "removed": [
-        "$0.036",
-        "$0.09",
-        "$0.30",
-        "$0.709",
-        "$2.126",
-        "15%",
-        "27b",
-        "35b",
-        "3b",
-        "40%"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "codex",
@@ -677,19 +694,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-13"
-    },
-    {
-      "slug": "cline",
-      "url": "https://cline.bot",
-      "confirmed": "2026-11-12",
-      "first_seen": "2026-11-11",
-      "added": [
-        "72k"
-      ],
-      "removed": [
-        "71k"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "siliconflow",
