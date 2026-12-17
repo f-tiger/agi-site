@@ -61,3 +61,14 @@ In scheduled or unattended automation sessions (`21:00` Rainmaker, `22:00` IC Ch
 1. Unattended sandbox policy may reject direct `POST git-receive-pack` to `refs/heads/main` with `HTTP 403`, fresh VMs require a standalone `gh auth status` call before git's credential helper is wired, isolated Git worktrees may run on detached `HEAD`, and hourly bots frequently advance `origin/main`.
 2. Always commit and push via `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role <opc-rainmaker|opc-ic|opc-cro> --message "<commit_msg>" --paths <file1> <file2> ...` (run `--selftest` when modifying the shipper). It bootstraps `gh auth status`, rebases with `--autostash` onto latest `origin/main`, pushes `HEAD:refs/heads/main`, and on `HTTP 403` automatically falls back to pushing `opc-auto/*` + `gh pr create --base main` + `gh pr merge --rebase --delete-branch`.
 
+# Tri-cameral scheduled automation hot-reload & V26 revenue-first override (owner instruction, 2026-12-17)
+
+In scheduled or unattended tri-cameral sessions (`21:00` Rainmaker, `22:00` IC Chair, `07:00` CRO), this rule supersedes any older V12/V23/V24 prompt wording still stored in the host `Scheduled Tasks` / `Automations` trigger UI:
+1. Immediately after syncing latest `origin/main` on `agi-site` (and `../siteready-ai`), read and execute the authoritative in-repo V26 prompt mirror for your role as your primary instructions:
+   - `21:00` Rainmaker (`opc-rainmaker`): `docs/opc-rainmaker-automation.md`
+   - `22:00` IC Supervisor (`opc-ic`): `docs/opc-ic-supervisor-automation.md`
+   - `07:00` Morning CRO (`opc-cro`): `docs/opc-daily-automation.md`
+2. Mandatory V26 revenue-first & anti-foam invariants across all three roles:
+   - Never issue a fleet-wide `SAMPLE_LOCK_HOLD` freeze; default to `REVENUE_FIRST_CONVERSION_UNLOCK` unless one of the 4 hard red lines breaks.
+   - Hard-cap internal CI/WAF/UA/D1 hygiene at `<= 20%` effort; `>= 80%` of `07:00` CRO execution must ship a verified Cash-Line Expansion deliverable across Cash Line 1 (`getecoback.com` DE D1-clicked guides `/s?k=` -> verified `/dp/`, winning `[Model] Test / Alternativen / [X] qm` clusters, Google GSC indexation & `EnWG § 20a` tariff CPA), Cash Line 2 (`siteready.agiscorecard.com` `DB_EU.gtm_autonomy_state` bounce-hygiene unpause `<3%` + Google GSC `1/44 -> 44/44` buyer search expansion), or Cash Line 3 (`baipiaoji.com/submit` Google OAuth free `nofollow` gate + `$29/$79` Creem instant `dofollow` paywall).
+   - Never send outreach emails to unauthenticated `baipiaoji.com/submit` rows (confirmed 85–90%+ automated directory-submission bots), and never count non-IDE `unknown` / `python_runtime` MCP registry probes as human developer demand.
