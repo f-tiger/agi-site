@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-16T13:45:48Z",
+  "checkedAt": "2026-12-17T08:54:47Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-16T13:45:48Z",
-      "lastSuccessAt": "2026-12-16T13:45:48Z",
+      "checkedAt": "2026-12-17T08:54:47Z",
+      "lastSuccessAt": "2026-12-17T08:54:47Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-16T13:45:48Z",
-      "lastSuccessAt": "2026-12-16T13:45:48Z",
+      "checkedAt": "2026-12-17T08:54:47Z",
+      "lastSuccessAt": "2026-12-17T08:54:47Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-16T13:45:48Z",
-      "lastSuccessAt": "2026-12-16T13:45:48Z",
+      "checkedAt": "2026-12-17T08:54:47Z",
+      "lastSuccessAt": "2026-12-17T08:54:47Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-16T13:45:48Z",
+      "checkedAt": "2026-12-17T08:54:47Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,33 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-16T13:45:48Z",
-      "lastSuccessAt": "2026-12-16T13:45:48Z",
+      "checkedAt": "2026-12-17T08:54:47Z",
+      "lastSuccessAt": "2026-12-17T08:54:47Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "426d0015ac9915237d670771",
+      "company": "Google DeepMind",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+      "publishedAt": "2026-12-16T20:03:38Z",
+      "discoveredAt": "2026-12-17T08:54:47Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "4cebee8e00bfdb0d777c3d23",
+      "company": "Google DeepMind",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+      "publishedAt": "2026-12-16T16:00:35Z",
+      "discoveredAt": "2026-12-17T08:54:47Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "e80e403b5a3c3e4ddbf8f470",
       "company": "Meta",
@@ -69,6 +89,16 @@
       "reviewStatus": "automatic"
     },
     {
+      "id": "2d3789acac50136e2c3efe2a",
+      "company": "Meta",
+      "title": "Tell Your Story With New Muse Image and Video Features",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features",
+      "publishedAt": "2026-12-16T10:00:38Z",
+      "discoveredAt": "2026-12-17T08:54:47Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
       "id": "6db613a8095373b46905a04a",
       "company": "Meta",
       "title": "Muse is Now in India and Connects People with the Brands they Love and Use Daily",
@@ -85,6 +115,16 @@
       "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone",
       "publishedAt": "2026-12-16T05:16:27Z",
       "discoveredAt": "2026-12-16T13:45:48Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "3c56acb3e5a0074273c0a406",
+      "company": "Anthropic",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://anthropic.com/news/model-hardware-standard-arm",
+      "publishedAt": "2026-12-16T00:00:00Z",
+      "discoveredAt": "2026-12-17T08:54:47Z",
       "signal": "neutral",
       "reviewStatus": "automatic"
     },
