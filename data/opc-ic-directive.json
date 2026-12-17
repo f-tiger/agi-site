@@ -1,123 +1,55 @@
 {
-  "schema_version": "opc-ic-directive-v23-2026-12-17",
-  "directive_id": "ic-2026-12-17-2200-v23",
-  "issued_at": "2026-12-17T14:05:00Z",
-  "governance_paradigm": "V23_BLUE_TEAM_S1_TO_S6_COMMERCIAL_FLYWHEEL",
-  "directive_mode": "SAMPLE_LOCK_HOLD",
+  "schema_version": "opc-ic-directive-v26-2026-12-17",
+  "directive_id": "ic-2026-12-17-v26-cashline-expansion",
+  "issued_at": "2026-12-17T15:52:00Z",
+  "governance_paradigm": "V26_TRUTH_FIRST_CASH_LINE_EXPANSION",
+  "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+  "sre_budget_cap_pct": 20,
+  "require_daily_revenue_bearing_ship": true,
+  "strip_bot_and_registry_foam": true,
   "cold_start_grace_days": 14,
   "cro_last_commit_sha": "d99440f7c65470381ceb77abb569e5cafb33de2a",
-  "cro_last_commit_summary": "07:00 CRO commits 47e87a2/91d8f9d/42b1acf/d99440f cleanly preserved all thresholds (suspected_threshold_tampering_72h=false), registered all 21 siteready public (marketing) routes in registry.json while keeping (dpp) zero-cookie/zero-GA4 isolated, aligned getecoback GA4 (353 consent) & workbench_growth.test.mjs (7/7), cleared web3-audit 11/11 HTTP 200, and raised verified DE ASINs (winter 9->13/25, catalog 29->37/48) with honest fallbacks. However, CRO edited sites/agiscorecard/about.html manually without running coverage.py --site agi --write (leaving coverage.py --site agi broken RC=1), left sites/agiscorecard/tools/probe-ua-preload.mjs failing on custom UA scripts (foresight/verify.mjs Step 56 in 49933453088/49961827055), left membership_snapshot.mjs (4x HTTP 403 in 50013795894) & run_cmo_loop.mjs:532,540 without PROBE_UA, missed deploy-getecoback Step 92 & deploy-baipiaoji Step 67, and left fleet-live-verify-report.json stale from 2026-12-13.",
-  "cro_last_commit_grade": "B-",
+  "cro_last_commit_summary": "Founder & live D1 adversarial audit uncovered why 8 days of V23 tri-cameral execution produced $0.00 B2B revenue: (1) BaiPiaoJi's 920 /submit rows & 151 post-submit views are 85-90%+ unauthenticated SEO directory-submission SaaS & wrapper-farm Playwright bots (@mail.grokbot.com 93, @thereisnomoat.fyi 33, @546899.xyz 28, @agent.qq.com 17; only 6 authenticated_founder rows); (2) SiteReady's 50 MCP actualAuditToolCalls have 0 verified IDE clients (0 cursor/claude/chatgpt/vscode) and come from unknown/python_runtime MCP registry crawlers probing zero-arg tools & invalid_input; (3) SiteReady's DB_EU.gtm_autonomy_state has been auto-paused since 2026-12-16T07:04Z (system_paused=1, rolling-50 bounce 6.0% = 3/50 on generic CN_HK support@ aliases) while Google GSC only indexed 1/44 pages (/eu-battery, which alone drove 1 real organic buyer sr_pricing_cta_clicked); (4) GetEcoBack DE (the ONLY verified cash engine: €30.83 / 20 shipped items) leaks 14/18 (77.8%) real human buyer clicks to amazon.de/s?k= search pages because active D1-clicked guides (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) still have /s?k= on toppick buttons, while global SAMPLE_LOCK_HOLD + 100% CI/WAF SRE busywork blocked all cash-line improvements.",
+  "cro_last_commit_grade": "C+",
   "revert_commits": [],
-  "mandatory_next_focus": "Maintain SAMPLE_LOCK_HOLD across the 14-day cold-start window (2026-12-13..2026-12-27) AND execute approved_closing_surgery strictly within allowlisted files: (1) SURGERY_1: add 'User-Agent': PROBE_UA to tools/cmo-monitor/run_cmo_loop.mjs:532,540 + log !healRes.ok failures, add FleetAnalyticsProbe/1.0 UA to tools/fleet/membership_snapshot.mjs (clearing 4x HTTP 403 in fleet-autopilot), diagnose/fix deploy-baipiaoji Step 67 (verify-free-account-live.mjs), then dispatch cmo-revenue-monitor.yml & fleet-autopilot.yml to confirm bpjDualRail990=true, bpjWeb3WatchHealthy=true, and membership.json green; (2) SURGERY_2: run python3 tools/fleet-analytics/coverage.py --site agi --write on sites/agiscorecard/about.html (verify RC=0), fix sites/agiscorecard/tools/probe-ua-preload.mjs to append FleetAnalyticsProbe/1.0 even when custom UA headers exist (eliminating foresight/verify.mjs & earn/verify.mjs WAF 403 flakiness), fix deploy-getecoback.yml Step 92 so Step 88's docs/trend-radar.md commit no longer fails HEAD == DEPLOY_SHA, and dispatch fleet-heartbeat.yml + network-reachable live-verify to refresh fleet-d1-budget.json (>=6.0h steady-state gate before any BPJ account-submissions.js tweak) and fleet-live-verify-report.json (>=80/80 PASS); (3) SURGERY_3: add !datenspeicherung / !min/max-speicher / !messwertspeicher to sites/getecoback/tools/storage_veto.txt (+ check_storage_veto.py selftests, keeping all energy storage 100% blocked and Gate 3 strict), re-run pure-data sync_asins.py --browser --refresh --apply, and push IndexNow incl. /guide/luftbefeuchter-ratgeber.html ahead of due bet eco-luftbefeuchter-1220 (2026-12-20).",
-  "approved_closing_surgery": {
-    "approved": true,
-    "exemption_reason": "Closing surgery exempted under V23 §二(2)(a)-(b): independent Blue-Team forensics confirmed active non-UI defects — (1) run_cmo_loop.mjs:532,540 & membership_snapshot.mjs missing PROBE_UA causing silent auto-heal failure and 4x HTTP 403 in fleet-autopilot 50013795894, plus deploy-baipiaoji 49992071229 Step 67 failure; (2) coverage.py --site agi RC=1 on about.html, sites/agiscorecard/tools/probe-ua-preload.mjs skipping custom-UA verifiers (Step 56 foresight/verify.mjs 403), deploy-getecoback 50025774400 Step 92 broken by Step 88 trend-radar commit, and stale 2026-12-13 fleet-live-verify-report.json; (3) storage_veto.txt false-positive 'speicher' match on non-battery thermo-hygrometer Datenspeicherung/MIN/MAX-Speicher listings (confirmed unblocking switchbot-meter while preserving strict Gate 3 on tp50/govee-h5075). Zero marketing UI/copy/pricing changes permitted.",
-    "allowed_files": [
-      "tools/cmo-monitor/run_cmo_loop.mjs",
-      "tools/cmo-monitor/run_cmo_loop.test.mjs",
-      "tools/fleet/membership_snapshot.mjs",
-      "tools/fleet/membership_snapshot.test.mjs",
-      "sites/baipiaoji/scripts/verify-free-account-live.mjs",
-      "sites/baipiaoji/scripts/probe-ua-preload.mjs",
-      "data/cmo-monitor/latest.json",
-      "data/fleet-evolution/membership.json",
-      "sites/agiscorecard/about.html",
-      "sites/agiscorecard/tools/probe-ua-preload.mjs",
-      "sites/agiscorecard/tools/foresight/verify.mjs",
-      "sites/agiscorecard/tools/earn/verify.mjs",
-      ".github/workflows/deploy-getecoback.yml",
-      "sites/baipiaoji/functions/api/account-submissions.js",
-      "data/fleet-live-verify-report.json",
-      "data/fleet-d1-budget.json",
-      "data/fleet-master-run.json",
-      "data/fleet-bets.json",
-      "data/opc-okr-ledger.json",
-      "sites/getecoback/tools/storage_veto.txt",
-      "sites/getecoback/tools/check_storage_veto.py",
-      "sites/getecoback/tools/build_structure.py",
-      "sites/getecoback/data/winter-products-de.json",
-      "sites/getecoback/data/product-catalog.json",
-      "sites/getecoback/data/asin-sync-report.json",
-      "sites/getecoback/data/winter-asin-verify-report.json",
-      "ecoback_shorts/published_history.json"
-    ],
-    "conditional_gates": {
-      "baipiaoji_d1_read_fix": "ONLY modify sites/baipiaoji/functions/api/account-submissions.js if a newly generated 2026-12-17/18 >=6.0h UTC steady-state data/fleet-d1-budget.json shows estimated_daily_pct > 55% driven by baipiaoji-hits; do NOT re-churn thedollscout cache (31.7% yesterday / 49.2% steady pace at 18.57h).",
-      "getecoback_gate3_integrity": "When adding !datenspeicherung, !min/max-speicher, and !messwertspeicher to sites/getecoback/tools/storage_veto.txt, NEVER weaken Gate 3 model/brand token matching in sync_asins.py or relax any battery/balcony-PV token in storage_veto.txt.",
-      "siteready_ai_cross_repo": "Zero siteready-ai edits authorized: coverage.py --site siteready passes 21/21 public (G-PJXS6PG6EG) + 2/2 (dpp) zero-cookie/zero-GA4 routes, and all 4 siteready-ai CI workflows are green on 2026-12-17."
-    },
-    "scope": "Strictly surgical fixes for verified PROBE_UA/WAF 403 CI failures, agiscorecard/about.html GA4 loader, deploy-getecoback Step 92 receipt guard, storage_veto.txt data-logging allowlist + pure-data ASIN sync, live-verify/D1 budget refresh, and conditional >=6h steady-state D1 throttling. Zero unrelated marketing UI/copy/pricing modifications."
-  },
+  "mandatory_next_focus": "LIFT global SAMPLE_LOCK_HOLD -> enforce V26 REVENUE_FIRST_CONVERSION_UNLOCK (<=20% SRE Hygiene Cap + >=80% Verified Cash-Line Expansion): (1) [<=20% SRE Hygiene Pre-Step] Fast-clear PROBE_UA headers (run_cmo_loop.mjs, membership_snapshot.mjs, agiscorecard/tools/probe-ua-preload.mjs), agiscorecard/about.html coverage.py --site agi --write, deploy-getecoback.yml Step 92 SHA check, and storage_veto.txt !datenspeicherung / !min/max-speicher / !messwertspeicher allowlist — NEVER let SRE count as today's primary ship; (2) [>=80% Cash Line 1 — GetEcoBack DE €30.83 -> 10x Expansion] Query D1 ecoback-events `ev` real human clicked guides, replace /s?k= toppick & card leaks on active buyer pages (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter, fensterabdichtung-klimaanlage) with verified /dp/ Top-3 cards, expand winning DE `[Model] Test / Ausverkauft Alternativen / [X] qm` high-intent clusters, and verify Google.de GSC URL indexation (not just Bing IndexNow); (3) [Cash Line 2 — SiteReady B2B First-Dollar Unlock] Surface DB_EU.gtm_autonomy_state & sr_edge_funnel_events directly in daily telemetry, purge dead generic support@/info@ bounce sources from gtm_send_queue before safely unpausing SKU-specific SMB battery/BFSG outreach (<3% bounce target; 22 Negative ICP giants strictly blocked), and expand Google GSC indexed buyer pages from 1/44 (/eu-battery) across high-intent DE/EN/ZH QR & BFSG tools; (4) [Cash Line 3 — BaiPiaoJi /submit Anti-Bot Paywall] Permanently ban all cold email to unauthenticated /submit rows, gate free /submit behind Fleet Google OAuth (nofollow queue), and route automated directory submitters/SaaS directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish.",
   "forbidden_actions": [
-    "ZERO edits to business-site marketing/landing UI, copy, hero layouts, button colors, or Creem pricing tiers outside approved_closing_surgery.allowed_files while SAMPLE_LOCK_HOLD (2026-12-13..2026-12-27) is active.",
-    "ZERO relaxation or removal of assertions in tools/verify_fleet_live.py, tools/fleet/d1_budget.py, tools/fleet/check_bets.py, sites/getecoback/tools/sync_asins.py Gate 1-5, or sites/baipiaoji billing/account security suites.",
-    "ZERO tracking cookies, GA4 tags, or external Google Fonts on statutory GS1 Digital Link customer routes /(dpp)/01/* and /(dpp)/p/*.",
+    "ZERO global SAMPLE_LOCK_HOLD freeze across the fleet and ZERO runs where internal CI/WAF/D1 scripts consume >20% effort or substitute for a real Cash-Line Expansion ship.",
+    "ZERO email outreach (V2, V3, or follow-up) to unauthenticated BaiPiaoJi /submit rows (confirmed 85-90%+ SEO directory bots & wrapper farms) and ZERO treating unknown/python_runtime MCP registry crawlers as human IDE demand.",
+    "ZERO blind unpausing of SiteReady DB_EU.gtm_autonomy_state without first purging dead/unverified generic bounce aliases from gtm_send_queue to keep rolling bounce rate strictly <6% (target <3%).",
+    "ZERO tracking cookies, GA4 tags, or external Google Fonts on statutory GS1 Digital Link customer routes /(dpp)/01/* and /(dpp)/p/*, and ZERO persistence of raw customer PII.",
     "ZERO outreach to any of the 22 excluded Negative ICP giant brands (ecoflow, anker, ankersolix, sigenergy, jackery, bluetti, zendure, byd, huawei, sungrow, growatt, goodwe, deye, catl, sonnen, senec, tesla, bosch-ebike, shimano, giant-bicycles, specialized) or >15-hreflang/tickered public issuers.",
-    "ZERO restart of the 30-email 0-conversion cold email campaign (pilot_990_v2_fasttrack) while the 30/30 breaker remains open.",
-    "ZERO thawing or feature work on frozen baipiaoji sub-sites or pre-W8BEN thedollscout, ZERO re-churning thedollscout D1 cache, and ZERO fabrication of unverified ASINs or lab battery carbon/recycled metrics."
+    "ZERO relaxation of test/verifier assertions (verify_fleet_live.py, sync_asins.py Gate 1-5, check_storage_veto.py), ZERO fabrication of unverified ASINs or lab battery metrics, and ZERO spawning of new domains or thawing 14 frozen experimental subsites."
   ],
   "validated_trend_injection": [
     {
-      "trend_id": "trend-eu-battery-qr-2027-02-18",
-      "domain": "siteready.agiscorecard.com",
-      "claim": "Confirmed 2026-12-17: Regulation (EU) 2023/1542 enforcement remains fixed on 2027-02-18 (T-63d, zero delay): Art. 13(6) requires QR codes on all EU batteries, while Art. 77 / Annex XIII mandate full Digital Battery Passports for EV, LMT (e-bikes/e-scooters regardless of capacity), and industrial batteries >2 kWh; due diligence and phased carbon/recycled disclosures advance from August 2027, and unverified lab metrics must stay null with missing_reason.",
-      "ic_usage_rule": "Compound pre-Lunar-New-Year print-plate GS1 QR lock-in ($79) and SMB/mid-market OEM distribution without modifying UI; 22 Tier-1 giants remain strictly blocked."
-    },
-    {
-      "trend_id": "trend-bfsg-en301549-and-ai-act-art50",
-      "domain": "siteready.agiscorecard.com",
-      "claim": "Confirmed 2026-12-17: ETSI published EN 301 549 V4.1.1 on 2026-09-02 (moving to WCAG 2.2 AA, removing 4.1.1 Parsing, updating Clause 10/12), yet as of late Dec 2026 OJEU citation remains pending (provisional Nov 30 target passed without OJEU listing) — EN 301 549 V3.2.1 remains the legally cited presumption-of-conformity baseline under BFSG / EAA, while Germany BFSG § 14 (since 2025-06-28) and EU AI Act Art. 50 transparency rules (since 2026-08-02) are actively enforceable.",
-      "ic_usage_rule": "Position SiteReady strictly as EN 301 549 V3.2.1 compliant with V4.1.1 / WCAG 2.2 AA forward-compatibility + EU AI Act Art. 50 / llms.txt v2.1 tooling, plus transparent ~35% automated DOM coverage disclaimer."
-    },
-    {
-      "trend_id": "trend-de-winter-electricity-2026-2027",
+      "trend_id": "trend-de-clicked-guides-dp-and-model-clusters",
       "domain": "getecoback.com",
-      "claim": "Confirmed 2026-12-17 (Rabot Energy Dec 16 & Stromauskunft Dec 14): Bundestag passed the 2027 Stromsteuer cut (2.05 -> 0.10 ct/kWh net; ~2.32 ct/kWh incl. VAT) on 2026-11-27 with the Bundesrat voting tomorrow 2026-12-18; however, 2027 grid levies (Umlagen) climb simultaneously (2.946 -> 3.621 ct/kWh) alongside higher preliminary transmission fees, shrinking net tax relief to ~€38–€53/yr (2,500–3,500 kWh) vs €360–€540/yr EnWG § 20a switching savings and dehumidifier/heating 3yr TCO.",
-      "ic_usage_rule": "Prioritize DE winter ASIN completion + IndexNow on /guide/luftbefeuchter-ratgeber.html (bet eco-luftbefeuchter-1220 due 2026-12-20) and keep EnWG § 20a switching module ready for external partnerUrl."
+      "claim": "Live D1 ecoback-events forensics (2026-11-19..2026-12-17): real DE/AT/CH human clicks concentrate on `[Brand/Model] Test` (schmidbauer-infrarotheizung-test, comfee-geraete-test), `[Sold-Out Model] Alternativen` (midea-portasplit-ausverkauft-alternativen), and `[Appliance] [30/40/50] qm` pages — yet 14/18 clicks (incl. toppick buttons!) still dump buyers onto amazon.de/s?k= search pages, producing 0 Direct orders despite 20 indirect shipped items (€30.83). Tomorrow's 2026-12-18 Bundesrat Stromsteuer vote leaves only ~€38-53/yr net tax relief after higher 2027 Umlagen vs €360-540/yr EnWG § 20a switching savings.",
+      "ic_usage_rule": "Fix /s?k= -> verified /dp/ on all D1-clicked buyer guides first, scale high-intent DE `[Model] Test / Alternativen / [X] qm` comparison pages, verify Google GSC indexation, and mount EnWG § 20a tariff comparison tightly under appliance electricity TCO blocks."
+    },
+    {
+      "trend_id": "trend-siteready-organic-buyer-intent-vs-cold-bounce",
+      "domain": "siteready.agiscorecard.com",
+      "claim": "Live D1 DB_EU forensics (2026-12-17): gtm_autonomy_state auto-paused at 6.0% rolling bounce (3/50) on generic CN_HK support@ aliases (62 initial sends -> 497 email-scanner prefetches, only 1 WARM_VISITED human, 0 checkouts), whereas Google GSC shows only 1/44 pages indexed (/eu-battery) yet that single organic search entry already generated a real human ICP buyer clicking sr_pricing_cta_clicked ahead of the T-63d (2027-02-18) EU Battery Regulation (EU) 2023/1542 QR/DPP cliff and active BFSG § 14 (EN 301 549 V3.2.1 baseline).",
+      "ic_usage_rule": "Cleanse gtm_send_queue bounce risk before unpausing SKU-specific decision-maker outreach, and aggressively unlock Google GSC indexation + internal authority links from agiscorecard.com onto all DE/EN/ZH EU Battery QR & BFSG buyer generators."
+    },
+    {
+      "trend_id": "trend-bpj-directory-bot-monetization-gate",
+      "domain": "baipiaoji.com",
+      "claim": "Live D1 baipiaoji-hits forensics (2026-12-17): 85-90%+ of the 35-51 daily /submit entries come from automated directory-submission SaaS (@mail.grokbot.com, @thereisnomoat.fyi, @546899.xyz, @agent.qq.com) and Playwright wrapper-site link farms exploiting unauthenticated free submission.",
+      "ic_usage_rule": "Stop emailing /submit bots immediately. Require Google OAuth login for the free nofollow queue and channel automated/commercial submitters to the $29/$79 Creem instant dofollow auto-publish API."
     }
   ],
   "owner_high_roi_blockers": [
-    "Amazon.de PartnerNet 后台（getecoback-21）：完成 SEPA 银行收款与税务身份入驻核验，解锁当前挂起的 €30.83 已发货净佣金提现（20 笔成单）。",
-    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税务表以解除收款冻结，并核实 180 天内完成 3 笔合规订单的保号截止期限（当前 25 点击 / 0 单）。",
-    "德国 Verivox / Tarifcheck（Awin / FinanceAds）联盟后台：借明日 2026-12-18 联邦参议院 2027 电税表决窗口，免费注册并取得获批的 EnWG § 20a 换电合作推广链接（>= €20–€55 CPA）。",
-    "Resend 与 Creem 生产商户后台：核查发信域名的 SPF/DKIM/DMARC 声誉与退信面板健康（30/30 熔断解除前暂勿重开冷信），并复核 5 档位 EU Battery DPP、3 档位 SiteReady Core 与 3 档位 BaiPiaoJi 生产环境 Webhook 签收。"
-  ],
-  "rainmaker_playbook_reviewed": {
-    "playbook_id": "rainmaker-v23-2026-12-17",
-    "generated_at": "2026-12-17T13:05:00Z",
-    "ic_disposition": "ADOPTED_WITH_BLUE_TEAM_CORRECTIONS_AND_EXPANSION",
-    "summary": "Confirmed Rainmaker's core findings (SAMPLE_LOCK_HOLD continuity, zero siteready-ai edits needed, SURGERY_1 run_cmo_loop.mjs:532,540 & membership_snapshot.mjs missing PROBE_UA + BPJ Step 67, SURGERY_2 about.html GA4 + deploy-getecoback Step 92 + stale live-verify, SURGERY_3 storage_veto.txt Datenspeicherung/MIN/MAX-Speicher). Added two Blue-Team forensic corrections/expansions: (1) noted scheduled bpj-ad-watch.yml (50066897575) succeeded at 13:43:30Z after Rainmaker ran at 13:05Z, while keeping SURGERY_1 approved so CMO auto-heal never breaks silently again; (2) uncovered and added sites/agiscorecard/tools/probe-ua-preload.mjs (plus foresight/verify.mjs & earn/verify.mjs) to SURGERY_2 after confirming it failed deploy-agiscorecard Step 56 in runs 49933453088 & 49961827055 due to skipping FleetAnalyticsProbe/1.0 when a custom user-agent header exists; (3) verified via simulation that adding !datenspeicherung / !min/max-speicher / !messwertspeicher passes switchbot-meter across all 5 gates while Gate 3 strictly still rejects mismatched tp50/govee-h5075 listings.",
-    "accepted_exemptions": [
-      "SURGERY_1_BPJ_DUAL_RAIL_AND_WAF_403_HEAL (run_cmo_loop.mjs:532,540 + membership_snapshot.mjs + verify-free-account-live.mjs Step 67 + cmo/autopilot re-dispatch)",
-      "SURGERY_2_AGI_GA4_PROBE_PRELOAD_AND_ECO_STEP92_GUARD (about.html coverage.py --write + Blue-Team expansion sites/agiscorecard/tools/probe-ua-preload.mjs + deploy-getecoback.yml Step 92 + fleet-heartbeat/live-verify refresh + conditional >=6h D1 check)",
-      "SURGERY_3_GETECOBACK_STORAGE_VETO_ALLOWLIST_AND_ASIN_SYNC (!datenspeicherung, !min/max-speicher, !messwertspeicher + check_storage_veto.py selftests + pure-data sync_asins.py --browser --refresh --apply)"
-    ],
-    "verified_clean_items_confirmed_no_edit_needed": [
-      "siteready-ai entire repository (21/21 public routes on G-PJXS6PG6EG, 2/2 (dpp) routes strictly zero-cookie/zero-GA4, all 4 CI workflows green 2026-12-17)",
-      "agi-site tools/fleet/workbench_growth.test.mjs (7/7 pass) & data/autopilot/web3/latest.json (11/11 subdomains HTTP 200)",
-      "agi-site data/fleet-d1-budget.json post-cache steady state (31.7% yesterday, 49.2% at 18.57h on 2026-12-16; zero tds re-churn needed)"
-    ]
-  },
-  "s1_to_s6_ic_verdict": {
-    "S1_bleeding_pain": "PASS — EN 301 549 V3.2.1 active baseline (V4.1.1 still pending OJEU citation as of 2026-12-17) + BFSG § 14 + EU AI Act Art. 50, Reg (EU) 2023/1542 2027-02-18 QR/DPP cliff (T-63d), BPJ 917 submissions / 191 unsent S-Tier pool, and DE 2026-12-18 Bundesrat vote (€38-53/yr net tax relief vs €360-540/yr EnWG § 20a switching gap) independently confirmed.",
-    "S2_cash_gate_and_surgery": "PASS_WITH_SURGICAL_EXEMPTIONS — Zero new manual-service lines or speculative UI edits approved. Approved narrow non-UI surgical allowlist for PROBE_UA auto-heal/WAF 403 CI fixes, agi about.html GA4 & probe-ua-preload custom-UA bug, deploy-getecoback Step 92, and non-battery thermo-hygrometer storage_veto.txt false positives.",
-    "S3_channel_intercept": "PASS — Keeps ?url= prefilled direct checkout paths, repairs 4-site membership & BPJ self-heal monitoring, preserves 100% GA4 coverage (with (dpp) privacy exclusion), and prioritizes IndexNow for eco-luftbefeuchter-1220 (due 2026-12-20).",
-    "S4_minimal_fulfillment": "PASS — Restricts 07:00 CRO strictly to approved_closing_surgery.allowed_files + pure-data ASIN refresh + CI workflow verification while keeping pilot_990_v2_fasttrack frozen at 30/30 breaker.",
-    "S5_compounding_moat": "PASS — Protects founder DACH moisture & German Batteriepass assets through 2026-12-27 cold-start window while arming 2026-12-17 live Bloomberg benchmark (58.3% WCAG DOM failure / 50% missing llms.txt) & BPJ 53-diff drift hooks.",
-    "S6_unit_economics_and_ceo": "PASS — Prevents premature D1 churn (requires fresh 2026-12-17/18 >=6h heartbeat snapshot before touching account-submissions.js) and isolates 4 external-only CEO portal cash blockers with zero code delegation."
-  },
-  "rejected_trends_watch_only": [
-    "Claiming EN 301 549 V4.1.1 is already cited in the EU Official Journal (overruled: still un-cited as of 2026-12-17; V3.2.1 remains legal presumption baseline).",
-    "Targeting any of the 22 excluded Tier-1 giant brands (ecoflow, anker, sigenergy, etc.) or tickered / >15-hreflang issuers.",
-    "Standalone /llms.txt SaaS or manual-delivery EU AI Act consulting without automated BFSG/DPP compliance & prefilled ?url= Creem checkout (VETOED_AT_S2_CASH_GATE).",
-    "Reopening baipiaoji's 14 frozen sub-sites, spawning new domains from rising probes (matratze mit fiberglas, etc.), or monetizing thedollscout pre-W8BEN.",
-    "Re-churning thedollscout D1 cache or prematurely editing account-submissions.js before obtaining a fresh >=6.0h UTC steady-state fleet-d1-budget.json snapshot."
+    "Amazon.de PartnerNet 后台（getecoback-21）：完成 SEPA 银行收款与税务入驻核验，释放已累计的 €30.83（20 件已发货）净佣金提现。",
+    "德国 Verivox / Tarifcheck（Awin / FinanceAds）联盟后台：借 2026-12-18 德国参议院电税表决窗口免费注册并取得获批的 EnWG § 20a 换电推广直链（单笔 €20–€55+ CPA，1 单抵 15 台除湿机佣金）。",
+    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税务表并确认 180 天 3 单保号截止期。"
   ],
   "obedience_protocol": {
     "target_executor": "07:00_CRO_SESSION",
-    "cold_start_hold_until_utc": "2026-12-27T23:59:59Z",
-    "founder_exemption_rule": "Adopt founder growth commits intact; never roll back or pause legitimate growth pages/bridges unless one of the 4 hard red lines breaks.",
-    "surgery_rule": "CRO may edit ONLY files explicitly listed in approved_closing_surgery.allowed_files, strictly scoped to documented repairs, and must leave all unrelated marketing UI/copy/pricing untouched."
+    "sre_cap_rule": "Internal CI/WAF/GA4/D1 maintenance MUST consume <=20% of session budget and MUST NOT substitute for a live Cash-Line Expansion deliverable.",
+    "anti_foam_rule": "Never report unauthenticated BPJ /submit bot counts or non-IDE MCP crawler probes as customer traction.",
+    "founder_exemption_rule": "Adopt founder growth commits intact; never roll back legitimate growth pages/bridges unless one of the 4 hard red lines breaks."
   }
 }

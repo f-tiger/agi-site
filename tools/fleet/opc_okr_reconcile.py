@@ -34,6 +34,7 @@ ENERGY_PARTNER_PATH = os.path.join(ROOT, "sites", "getecoback", "data", "energy-
 
 BPJ_WEB3_UNIT_USD = 9.90
 VALID_DIRECTIVE_MODES = {
+    "REVENUE_FIRST_CONVERSION_UNLOCK",
     "ACTIVE_GROWTH_AND_DISTRIBUTION",
     "NORMAL_EXECUTION",
     "SAMPLE_LOCK_HOLD",
@@ -90,6 +91,7 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
         "CODE_FREEZE_DISTRIBUTION_ONLY": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only.",
         "NORMAL_EXECUTION": "Proceed with Step 2 (P0->P1->P2->P3) aligned with mandatory_next_focus while strictly obeying forbidden_actions.",
         "ACTIVE_GROWTH_AND_DISTRIBUTION": "ADOPT_AND_SURGICALLY_REFINE: Preserve & compound adopted founder growth assets (14d cold-start grace active); execute mandatory_next_focus across distribution, truth-driven outreach, ASIN coverage, and SKU-partitioned revenue tracking while strictly obeying the 4 hard red lines.",
+        "REVENUE_FIRST_CONVERSION_UNLOCK": "V26 TRUTH-FIRST CASH-LINE EXPANSION (SRE <=20% CAP): Strip BPJ /submit directory-bot spam & non-IDE MCP crawler foam! Cap internal CI/WAF hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across Cash Line 1 (GetEcoBack DE: fix 14/18 /s?k= toppick leaks on D1-clicked guides -> verified /dp/ + scale winning [Model] Test / Alternativen / [X] qm clusters + Google GSC indexation), Cash Line 2 (SiteReady B2B: audit DB_EU.gtm_autonomy_state bounce pause, purge dead generic aliases, target SMB battery/BFSG decision-makers + expand 1/44 Google GSC indexed buyer pages), or Cash Line 3 (BaiPiaoJi /submit: gate free queue behind Google OAuth nofollow & force automated directory submitters onto $29 Creem instant dofollow paywall; ZERO cold emails to /submit rows).",
     }
     return {
         "present": True,
@@ -511,7 +513,16 @@ def selftest() -> int:
     assert d_bad_ceo["valid"] is False, d_bad_ceo
     d_bad_rev = summarize_ic_directive({"directive_mode": "REVERT_REQUIRED", "revert_commits": []})
     assert d_bad_rev["valid"] is False, d_bad_rev
+    d_v26 = summarize_ic_directive(
+        {
+            "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+            "revert_commits": [],
+            "owner_high_roi_blockers": [],
+        }
+    )
+    assert d_v26["valid"] is True and "V26 TRUTH-FIRST CASH-LINE EXPANSION" in d_v26["cro_obedience_rule"], d_v26
     assert VALID_DIRECTIVE_MODES == {
+        "REVENUE_FIRST_CONVERSION_UNLOCK",
         "ACTIVE_GROWTH_AND_DISTRIBUTION",
         "NORMAL_EXECUTION",
         "SAMPLE_LOCK_HOLD",

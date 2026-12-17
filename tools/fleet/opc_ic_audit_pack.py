@@ -493,15 +493,35 @@ def evaluate_sample_locks_and_streetlight(
 
     money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
     tds_clicks_28d = int((money_by_site.get("thedollscout") or {}).get("affiliate_click_28d") or 0)
-    eco_clicks_28d = int((money_by_site.get("getecoback") or {}).get("affiliate_click_28d") or 0)
+    eco_money = money_by_site.get("getecoback") or {}
+    eco_clicks_28d = int(eco_money.get("affiliate_click_28d") or 0)
+    eco_dest_28d = ((eco_money.get("affiliate_diagnostics") or {}).get("destinations_28d")) or {}
+    eco_dp_clicks_28d = int(eco_dest_28d.get("product_dp") or eco_dest_28d.get("product") or 0)
+    eco_search_clicks_28d = int(eco_dest_28d.get("search_fallback") or eco_dest_28d.get("search") or 0)
+
+    sr_mcp = ((cmo.get("d1") or {}).get("siteReadyMcp7d")) or {}
+    sr_mcp_real_calls = int(sr_mcp.get("actualAuditToolCalls") or 0)
+    sr_mcp_fix_pack_calls = int(((sr_mcp.get("byTool") or {}).get("get_fix_pack_options")) or 0)
+    sr_mcp_by_sig = sr_mcp.get("byClientSignal") or {}
+    ide_families = ("cursor", "claude", "chatgpt", "vscode", "copilot", "windsurf", "cline", "codex", "gemini")
+    sr_mcp_verified_ide_calls = sum(
+        int(v or 0)
+        for k, v in sr_mcp_by_sig.items()
+        if any(fam in str(k).lower() for fam in ide_families)
+    )
+    bpj_checkout = ((cmo.get("d1") or {}).get("checkoutIntentAndOrders")) or {}
+    bpj_drafts_created = int(bpj_checkout.get("bpjCardDraftsCreated") or 0)
 
     bpj_post_views = int(sub_funnel.get("submitPostViews") or 0)
     bpj_actions = (
         int(sub_funnel.get("badgeVerifiedCount") or 0)
         + int(sub_funnel.get("sponsorCtaClicks") or 0)
         + int(sub_funnel.get("siteReadyClicks") or 0)
+        + bpj_drafts_created
     )
+    bpj_ctr_pct = round((bpj_actions / bpj_post_views) * 100.0, 2) if bpj_post_views > 0 else 0.0
     outreach_v2_sent = int(outreach.get("campaignSent") or 0)
+    s_tier_unsent_ready = int((((cmo.get("d1") or {}).get("submissions") or {}).get("sTierUnsentReady")) or 0)
     sr_web_scans = int(sr_web.get("externalScansOk") or 0)
     sr_checkout_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
     verified_paid_orders = int(creem_sum.get("verifiedPaidOrders") or 0)
@@ -511,8 +531,31 @@ def evaluate_sample_locks_and_streetlight(
     grace_expires = (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS)).isoformat()
     cold_start_grace_active = today_date <= (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS))
 
+    bpj_dead_offer_unlocked = bpj_post_views >= SAMPLE_LOCK_MIN_N and bpj_ctr_pct < 2.0
+    eco_above_fold_dp_unlocked = eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N or eco_search_clicks_28d > eco_dp_clicks_28d
+    unlocked_revenue_tracks: list[str] = [
+        f"CASH_LINE_1_GETECOBACK_DE_CLICKED_PAGES_DP_AND_CLUSTER_EXPANSION ({eco_dp_clicks_28d} /dp/ vs {eco_search_clicks_28d} /s?k= leaks on active DE buyer pages + winning [Model] Test / Alternativen / [X] qm expansion + Google GSC indexation)",
+        f"CASH_LINE_2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO (check DB_EU.gtm_autonomy_state bounce pause, purge generic dead aliases, target verified SMB battery/BFSG decision-makers + expand 1/44 Google GSC indexed buyer pages)",
+    ]
+    if bpj_dead_offer_unlocked:
+        unlocked_revenue_tracks.append(
+            f"CASH_LINE_3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL ({bpj_post_views} unauthenticated directory-bot submit views, 0% CTR -> gate free /submit behind Google OAuth nofollow queue and force automated directory submitters onto $29 Creem instant dofollow API; ZERO email outreach to /submit rows)"
+        )
+
     sample_locks = {
         "minimum_exposure_threshold_n": SAMPLE_LOCK_MIN_N,
+        "v25_revenue_first_policy": {
+            "sre_hygiene_cap_pct": 20,
+            "require_daily_revenue_bearing_ship": True,
+            "strip_bot_and_registry_foam": True,
+            "global_sample_lock_prohibited": len(unlocked_revenue_tracks) > 0,
+            "recommended_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+            "unlocked_nearest_cash_tracks": unlocked_revenue_tracks,
+            "rule": (
+                "NEVER treat unauthenticated BaiPiaoJi /submit directory-bot traffic or unknown/python_runtime MCP registry crawlers as human B2B demand, "
+                "and NEVER issue a global SAMPLE_LOCK_HOLD across the fleet. Cap internal CI/WAF/D1 scripts at <=20% effort and mandate >=80% effort on the 3 verified Cash-Line Expansion tracks."
+            ),
+        },
         "cold_start_grace_window": {
             "grace_days": COLD_START_GRACE_DAYS,
             "active": cold_start_grace_active,
@@ -532,15 +575,32 @@ def evaluate_sample_locks_and_streetlight(
             "baipiaoji_post_submit_card": {
                 "exposure_7d": bpj_post_views,
                 "conversions_7d": bpj_actions,
+                "ctr_pct_7d": bpj_ctr_pct,
                 "sample_unlocked": bpj_post_views >= SAMPLE_LOCK_MIN_N,
-                "rule": "N>=50 reached: 1 bounded CRO hypothesis allowed if CTR < 2%, then lock until +50 fresh views",
+                "dead_offer_unlocked": bpj_dead_offer_unlocked,
+                "bot_contamination_verdict": "85-90%+ unauthenticated SEO directory-submission SaaS & wrapper-farm Playwright bots (@mail.grokbot.com, @thereisnomoat.fyi, @546899.xyz, @agent.qq.com)",
+                "rule": "Gate free /submit behind Google OAuth (nofollow) and route automated directory submitters to $29/$79 Creem instant auto-publish paywall",
             },
             "baipiaoji_s_tier_outreach_v2": {
                 "exposure_campaign_sent": outreach_v2_sent,
                 "conversions_7d": int(sub_funnel.get("emailS30Clicks") or 0) + int(sr_web.get("emailS30Events") or 0),
+                "s_tier_unsent_ready": s_tier_unsent_ready,
                 "sample_unlocked": outreach_v2_sent >= SAMPLE_LOCK_MIN_N,
                 "circuit_breaker_at_30": True,
-                "rule": "Locked against blind plain-text re-blasting past N=30; value-add surgical refinements and self-serve Creem auto-publish bridge (90c8859) adopted under 14d grace",
+                "permanently_killed_bot_pool": True,
+                "rule": "PERMANENTLY HALTED: email_domain == url_host in unauthenticated /submit is polluted by wrapper-farm forwarding aliases; never spend Resend reputation emailing /submit rows",
+            },
+            "siteready_mcp_checkout_bridge": {
+                "actual_audit_tool_calls_7d": sr_mcp_real_calls,
+                "verified_human_ide_client_calls_7d": sr_mcp_verified_ide_calls,
+                "get_fix_pack_options_calls_7d": sr_mcp_fix_pack_calls,
+                "checkout_starts_7d": sr_checkout_starts,
+                "bot_contamination_verdict": (
+                    "REGISTRY_SCHEMA_CRAWLER_FOAM (0 verified IDE clients; unknown/python_runtime bots probing zero-arg tools & invalid_input)"
+                    if sr_mcp_verified_ide_calls == 0
+                    else "VERIFIED_IDE_TRAFFIC_PRESENT"
+                ),
+                "rule": "Only count verified IDE client families (cursor/claude/chatgpt/vscode/windsurf/cline/codex/gemini) as human developer demand; never prioritize MCP over B2B Web/Search & DE Cash Line while IDE calls == 0",
             },
             "siteready_web_landing": {
                 "exposure_7d_scans": sr_web_scans,
@@ -549,7 +609,7 @@ def evaluate_sample_locks_and_streetlight(
                 "top_of_funnel_sample_unlocked": sr_web_scans >= SAMPLE_LOCK_MIN_N,
                 "checkout_dropoff_exception_active": sr_checkout_starts > verified_paid_orders,
                 "cold_start_grace_active": cold_start_grace_active,
-                "rule": "Founder GEO landing pages & truth-driven email funnel protected under 14-day cold-start grace window (ADOPT_AND_SURGICALLY_REFINE)",
+                "rule": "Monitor DB_EU.gtm_autonomy_state (unpause 6% bounce breaker only after MX/alias hygiene) + expand Google GSC indexed buyer pages beyond 1/44",
             },
             "thedollscout_us_collector": {
                 "external_referred_pv_28d": tds_ext_pv_28d,
@@ -559,7 +619,11 @@ def evaluate_sample_locks_and_streetlight(
             "getecoback_de_winter": {
                 "external_referred_pv_28d": eco_ext_pv_28d,
                 "affiliate_clicks_28d": eco_clicks_28d,
+                "product_dp_clicks_28d": eco_dp_clicks_28d,
+                "search_fallback_clicks_28d": eco_search_clicks_28d,
                 "sample_unlocked": eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
+                "dead_offer_unlocked": eco_above_fold_dp_unlocked,
+                "rule": "Audit D1 ev clicked pages directly: replace /s?k= toppick leaks (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) with verified /dp/ cards and scale winning [Model] Test / Alternativen / [X] qm clusters",
             },
         },
     }
@@ -748,6 +812,7 @@ def summarize_trend_radars(root: str) -> dict[str, Any]:
 
 
 VALID_DIRECTIVE_MODES = {
+    "REVENUE_FIRST_CONVERSION_UNLOCK",
     "ACTIVE_GROWTH_AND_DISTRIBUTION",
     "NORMAL_EXECUTION",
     "SAMPLE_LOCK_HOLD",
@@ -909,8 +974,25 @@ def selftest() -> int:
     assert sl["hard_veto_red_lines_audit"]["any_red_line_breached"] is False
     assert sl["sample_lock_audit"]["cold_start_grace_window"]["grace_days"] == 14
     assert sl["sample_lock_audit"]["surfaces"]["baipiaoji_post_submit_card"]["sample_unlocked"] is True
+    assert sl["sample_lock_audit"]["surfaces"]["baipiaoji_post_submit_card"]["dead_offer_unlocked"] is True
+    assert sl["sample_lock_audit"]["v25_revenue_first_policy"]["global_sample_lock_prohibited"] is True
+    assert sl["sample_lock_audit"]["v25_revenue_first_policy"]["recommended_directive_mode"] == "REVENUE_FIRST_CONVERSION_UNLOCK"
+    assert sl["sample_lock_audit"]["v25_revenue_first_policy"]["sre_hygiene_cap_pct"] == 20
     assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["top_of_funnel_sample_unlocked"] is False
     assert sl["sample_lock_audit"]["surfaces"]["siteready_web_landing"]["checkout_dropoff_exception_active"] is True
+    v_rev = validate_directive(
+        {
+            "issued_at": "2026-12-17T15:30:00Z",
+            "cro_last_commit_grade": "B",
+            "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+            "revert_commits": [],
+            "mandatory_next_focus": "Cap SRE <=20% and ship BPJ post-submit inline live card + 1-click Creem checkout",
+            "forbidden_actions": [],
+            "validated_trend_injection": [],
+            "owner_high_roi_blockers": [],
+        }
+    )
+    assert v_rev["valid"] is True, v_rev
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
