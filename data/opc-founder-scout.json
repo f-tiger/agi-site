@@ -1,15 +1,15 @@
 {
  "schema_version": 23,
- "generated_at": "2026-12-16T13:01:59Z",
+ "generated_at": "2026-12-17T13:01:42Z",
  "methodology": "V23 6-Stage Reverse Commercial Flywheel (Working Backwards + Customer Development + Grand Slam Offer + 7 Powers + Munger Capital Allocation)",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
    "eu_regulatory_catalyst": {
     "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
     "effective_date": "2026-12-16",
-    "today_utc": "2026-12-16",
-    "days_remaining": 0,
-    "urgency_index": "CRITICAL_7D_COUNTDOWN",
+    "today_utc": "2026-12-17",
+    "days_remaining": -1,
+    "urgency_index": "ENFORCED_POST_DEADLINE",
     "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
     "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
     "verified_external_references": [
@@ -25,7 +25,7 @@
    "eu_battery_dpp_catalyst": {
     "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
     "effective_date": "2027-02-18",
-    "days_remaining": 64,
+    "days_remaining": 63,
     "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
     "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
     "verified_external_references": [
@@ -40,9 +40,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 838,
+    "total_real_submissions": 917,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 236,
+    "remaining_s_tier_outreach": 251,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -51,17 +51,114 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-16T05:53:26.337Z",
+    "cmo_snapshot_generated_at": "2026-12-17T12:53:54.787Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
     "total_winter_catalog_models": 25,
-    "verified_dp_models": 25,
-    "uncaptured_null_asin_count": 0,
-    "uncaptured_high_intent_models": [],
+    "verified_dp_models": 13,
+    "uncaptured_null_asin_count": 12,
+    "uncaptured_high_intent_models": [
+     {
+      "id": "tp50",
+      "name": "ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer",
+      "query": "ThermoPro TP50 Thermo Hygrometer",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate5_storage_veto_on_listing)"
+     },
+     {
+      "id": "tp357",
+      "name": "ThermoPro / TempPro TP357 Bluetooth Hygrometer",
+      "query": "ThermoPro TP357 Bluetooth Hygrometer",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(TP357))"
+     },
+     {
+      "id": "govee-h5075",
+      "name": "Govee H5075 Bluetooth Thermo-Hygrometer",
+      "query": "Govee H5075 Bluetooth Thermo Hygrometer",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate5_storage_veto_on_listing)"
+     },
+     {
+      "id": "switchbot-meter",
+      "name": "SwitchBot Meter Plus Digitales Hygrometer",
+      "query": "SwitchBot Meter Plus Thermometer Hygrometer",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate5_storage_veto_on_listing)"
+     },
+     {
+      "id": "danfoss-adapter-set",
+      "name": "Danfoss RA / RAV / RAVL Metall-Adapter-Set auf M30 × 1,5",
+      "query": "Danfoss RA RAV RAVL Metall Adapter M30x1.5",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(Metall-Adapter))"
+     },
+     {
+      "id": "tesamoll-p-profil",
+      "name": "tesamoll P-Profil Gummidichtung für Fenster & Türen",
+      "query": "tesamoll P-Profil Gummidichtung 05395",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_brand_mismatch(tesamoll))"
+     },
+     {
+      "id": "meaco-one-10",
+      "name": "MeacoDry Arete One 10L",
+      "query": "MeacoDry Arete One 10L",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_brand_mismatch(MeacoDry))"
+     },
+     {
+      "id": "ttr-57-e",
+      "name": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
+      "query": "Trotec TTR 57 E Adsorptionsluftentfeuchter",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(Adsorptionsluftentfeuchter))"
+     },
+     {
+      "id": "beurer-ub60",
+      "name": "Beurer UB 60 Wärmeunterbett (60 W)",
+      "query": "Beurer UB 60 Wärmeunterbett 60W",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing wattage 60W)"
+     },
+     {
+      "id": "desk-ir-panel",
+      "name": "Mi-Heat Faltbarer Schreibtisch-Fußwärmer (260 W)",
+      "query": "Mi-Heat Schreibtisch Fußwärmer faltbar 260W",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(Faltbarer))"
+     },
+     {
+      "id": "ir600",
+      "name": "Könighaus P600 Eco · 600 W mit Steckdosenthermostat",
+      "query": "Könighaus P600 Eco 600 W Infrarotheizung",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(P600))"
+     },
+     {
+      "id": "homematic-ip-evo",
+      "name": "Homematic IP Heizkörperthermostat – Evo (HmIP-eTRV-E)",
+      "query": "Homematic IP Heizkörperthermostat Evo HmIP-eTRV-E",
+      "link_status": "model-search",
+      "demand_signal": "core_de_winter_moisture_or_heating_intent",
+      "last_sync_gate_outcome": "reverted_failed_verification(gate3_missing_token(HmIP-eTRV-E))"
+     }
+    ],
     "product_catalog_total_models": 48,
-    "product_catalog_verified_dp_models": 29,
-    "product_catalog_null_asin_count": 19,
+    "product_catalog_verified_dp_models": 37,
+    "product_catalog_null_asin_count": 11,
     "product_catalog_uncaptured_models": [
      {
       "id": "stadler-peter-little-p015",
@@ -76,18 +173,6 @@
       "query": "Stadler Form Leo L-035 Ventilator"
      },
      {
-      "id": "kaercher-sc1-multi",
-      "name": "Kärcher SC 1 Multi",
-      "category": "dampfreiniger",
-      "query": "Kärcher SC 1 Multi 1.516-404.0"
-     },
-     {
-      "id": "kaercher-sc2-easyfix",
-      "name": "Kärcher SC 2 EasyFix",
-      "category": "dampfreiniger",
-      "query": "Kärcher SC 2 EasyFix 1.512-600.0"
-     },
-     {
       "id": "kaercher-sc3-easyfix",
       "name": "Kärcher SC 3 EasyFix",
       "category": "dampfreiniger",
@@ -98,12 +183,6 @@
       "name": "Kärcher WV 2 Plus Multi Edition",
       "category": "fenstersauger",
       "query": "Kärcher WV 2 Plus Multi Edition 1.633-662.0"
-     },
-     {
-      "id": "kaercher-wd5-control-s",
-      "name": "Kärcher WD 5 Control S 25/5/22",
-      "category": "nass-trockensauger",
-      "query": "Kärcher WD 5 Control S 25/5/22 1.628-384.0"
      },
      {
       "id": "kaercher-wd4-18-dual",
@@ -142,36 +221,6 @@
       "query": "Bosch WQG233D01 Serie 6"
      },
      {
-      "id": "severin-wk3473",
-      "name": "SEVERIN WK 3473 Deluxe Mini",
-      "category": "wasserkocher",
-      "query": "SEVERIN WK 3473 Deluxe Mini Tee Wasserkocher"
-     },
-     {
-      "id": "ninja-af550eu",
-      "name": "Ninja FlexDrawer AF550EU",
-      "category": "heissluftfritteusen",
-      "query": "Ninja FlexDrawer AF550EU 6.6 L Heissluftfritteuse"
-     },
-     {
-      "id": "tefal-ey9018",
-      "name": "Tefal Dual Easy Fry EY9018",
-      "category": "heissluftfritteusen",
-      "query": "Tefal Dual Easy Fry EY901810 8.3 L"
-     },
-     {
-      "id": "tefal-ey5058",
-      "name": "Tefal Easy Fry & Grill Precision EY5058",
-      "category": "heissluftfritteusen",
-      "query": "Tefal Easy Fry Grill Precision EY505815"
-     },
-     {
-      "id": "tefal-gc750d",
-      "name": "Tefal OptiGrill Elite GC750D",
-      "category": "kontaktgrills",
-      "query": "Tefal OptiGrill Elite GC750D12"
-     },
-     {
       "id": "severin-kg2394",
       "name": "SEVERIN KG 2394 Kompakt-Multigrill",
       "category": "kontaktgrills",
@@ -194,11 +243,11 @@
      }
     ],
     "b2b_agent_eval_radar_hits": [
-     "Claude Widgets",
-     "postmote",
-     "tiun Revenue Agent",
-     "Karpo Land",
-     "Krisp Voice Isolation API"
+     "Vocci",
+     "Aina Ring",
+     "Gemini Decision 2",
+     "EvalRouter by Kimpton",
+     "Bug Scouts"
     ],
     "storage_veto_enforced": true
    }
@@ -207,10 +256,10 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-16T05:53:26.337Z",
-    "d1_budget_generated_at": "2026-12-16T03:21:48Z",
+    "cmo_monitor_generated_at": "2026-12-17T12:53:54.787Z",
+    "d1_budget_generated_at": "2026-12-16T18:34:20Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
-    "sr_benchmark_generated_at": "2026-12-16T06:37:51.286Z"
+    "sr_benchmark_generated_at": "2026-12-17T07:21:49.274Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -240,16 +289,18 @@
     "bpj_unpaid_checkout_dropoff_gap": 0,
     "rail_health_snapshot": {
      "rails": {
-      "bpjDualRail990": true,
-      "bpjWeb3WatchHealthy": true,
+      "bpjDualRail990": false,
+      "bpjWeb3WatchHealthy": false,
       "siteReadyPricingMd": true,
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true
      },
-     "alerts": [],
-     "fatal_payment_rail_down": false,
+     "alerts": [
+      "bpj_dual_rail_doctor_degraded"
+     ],
+     "fatal_payment_rail_down": true,
      "remote_mcp_drift_diagnosis": "All monitored rails green (MCP semver >= 1.0.0 healthy)."
     },
     "mor_friction_mitigation_live": {
@@ -334,7 +385,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 90.33% MCP registry crawler initialize+tools/list foam (1888/2090), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+     "reason": "Strip 90.98% MCP registry crawler initialize+tools/list foam (1976/2172), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
     },
     {
      "id": "KILL_UNVALIDATED_EUBATTERY_AND_AUTONOMOUS_COO_UI_CHURN",
@@ -346,7 +397,7 @@
     },
     {
      "id": "KILL_REDUNDANT_TDS_D1_CHURN",
-     "reason": "Snapshot (2026-12-16T03:21:48Z) recorded pre-stabilization yesterday=31.7% (dollscout-events=319,699), while post-c9396c0 today_pace dropped to 92.7% (dollscout-events=125,447); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+     "reason": "Snapshot (2026-12-16T18:34:20Z) recorded pre-stabilization yesterday=31.7% (dollscout-events=319,699), while post-c9396c0 today_pace dropped to 49.2% (dollscout-events=296,817); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
     }
    ]
   },
@@ -356,22 +407,22 @@
     "siteready_estimated_real_scans_7d": 0,
     "siteready_external_checkout_starts_7d": 0,
     "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 162,
-    "bpj_ad_page_views_7d": 8,
-    "bpj_vendor_wait_dismissals_7d": 29,
+    "bpj_post_submit_views_7d": 151,
+    "bpj_ad_page_views_7d": 4,
+    "bpj_vendor_wait_dismissals_7d": 38,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 162 views; adPageViews=8, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 151 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2090,
-    "handshake_and_list_crawler_calls_7d": 1888,
-    "unsupported_method_calls_7d": 158,
-    "crawler_foam_share_pct": 90.33,
-    "actual_audit_tool_calls_7d": 44,
-    "actual_business_signal_pct": 2.11,
-    "fix_pack_pricing_queries_7d": 20,
-    "ci_probes_excluded_7d": 3004,
+    "external_total_calls_7d": 2172,
+    "handshake_and_list_crawler_calls_7d": 1976,
+    "unsupported_method_calls_7d": 146,
+    "crawler_foam_share_pct": 90.98,
+    "actual_audit_tool_calls_7d": 50,
+    "actual_business_signal_pct": 2.3,
+    "fix_pack_pricing_queries_7d": 22,
+    "ci_probes_excluded_7d": 3152,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -422,7 +473,7 @@
    }
   },
   "S4_lean_fulfillment_gate": {
-   "active_ic_directive_id": "ic-2026-12-15-2200-v23",
+   "active_ic_directive_id": "ic-2026-12-16-2200-v23",
    "active_ic_directive_mode": "SAMPLE_LOCK_HOLD",
    "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
    "cold_start_grace_days": 14,
@@ -432,7 +483,7 @@
     {
      "id": "INIT_DE_WINTER_8_ASIN_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "winter-products-de.json reached 25/25 (pending_residential_probe tracked honestly); run 5-gate sync_asins.py --browser --refresh --apply for 19 remaining null-ASIN product-catalog.json SKUs (never fabricate on 503; obey storage_veto.txt)."
+     "summary": "Refresh 12 null-ASIN high-demand German winter models via 5-gate sync_asins.py (never fabricate on 503; obey storage_veto.txt)."
     },
     {
      "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
@@ -447,7 +498,7 @@
     {
      "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "Verify mid-day D1 rollover (yesterday=31.7% pre-c9396c0 -> today_pace=92.7% at 3.36h; baipiaoji-hits=306,209 yday/268,599 today, ecoback-events=86,527 today, dollscout-events=125,447 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: none."
+     "summary": "Verify mid-day D1 rollover (yesterday=31.7% pre-c9396c0 -> today_pace=49.2% at 18.57h; baipiaoji-hits=306,209 yday/570,786 today, ecoback-events=517,709 today, dollscout-events=296,817 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-luftbefeuchter-1220 (2026-12-20, T-3d)."
     }
    ],
    "blocked_from_s4_engineering": [
@@ -482,8 +533,23 @@
      "summary": "Spawning new niche site from mattress fiberglass / counterfeit makeup probes."
     }
    ],
-   "due_soon_bets_within_3d": [],
-   "closing_surgery_exemption_request": null
+   "due_soon_bets_within_3d": [
+    {
+     "id": "eco-luftbefeuchter-1220",
+     "site": "getecoback",
+     "due": "2026-12-20",
+     "days_remaining": 3,
+     "metric": "/guide/luftbefeuchter-ratgeber.html 28d 真人 pv + affiliate_click(窗口覆盖该词 12 月峰值)",
+     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
+    }
+   ],
+   "closing_surgery_exemption_request": {
+    "requested_at": "2026-12-17T13:01:42Z",
+    "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
+    "siteready_checkout_errors_7d": 0,
+    "fatal_payment_rail_down": true,
+    "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval"
+   }
   },
   "S5_land_expand_and_moat": {
    "reverse_badge_dr_flywheel": {
@@ -557,7 +623,7 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-16T06:37:51.286Z",
+    "audited_at": "2026-12-17T07:21:49.274Z",
     "sample_size": 12,
     "sites_with_automated_wcag_dom_errors": 7,
     "failure_rate_pct": 58.3,
@@ -594,53 +660,53 @@
   },
   "S6_unit_economics_allocation": {
    "d1_quota_freshness_audit": {
-    "snapshot_generated_at": "2026-12-16T03:21:48Z",
+    "snapshot_generated_at": "2026-12-16T18:34:20Z",
     "latest_cache_mitigation_deployed_at": "2026-12-09T23:07:35Z",
     "latest_index_mitigation_deployed_at": "2026-12-12T13:40:34Z",
     "snapshot_predates_latest_cache_fix": false,
-    "d1_verdict": "error",
-    "d1_hours_elapsed_today": 3.36,
+    "d1_verdict": "warning",
+    "d1_hours_elapsed_today": 18.57,
     "yesterday_pct_of_free_limit": 31.7,
-    "today_pace_pct_at_snapshot": 92.7,
+    "today_pace_pct_at_snapshot": 49.2,
     "baipiaoji_hits_rows_read_yesterday": 306209,
-    "baipiaoji_hits_rows_read_today_partial": 268599,
+    "baipiaoji_hits_rows_read_today_partial": 570786,
     "baipiaoji_hits_share_pct": 19.3,
     "ecoback_events_rows_read_yesterday": 453855,
-    "ecoback_events_rows_read_today_partial": 86527,
+    "ecoback_events_rows_read_today_partial": 517709,
     "dollscout_events_rows_read_yesterday": 319699,
-    "dollscout_events_rows_read_today_partial": 125447,
+    "dollscout_events_rows_read_today_partial": 296817,
     "agiscorecard_events_rows_read_yesterday": 397707,
-    "agiscorecard_events_rows_read_today_partial": 103193,
-    "anti_thrash_rule": "Post-ea59ee5 full-day yesterday (31.7% = 1,586,788 rows <= 50% target; dollscout-events=319,699 <= 220k) proved tds cache works, BUT today (2026-12-16T03:21:48Z, 3.36h elapsed) pace spiked to 92.7% (error): baipiaoji-hits=268,599 & shared DB_EU ecoback-events=86,527. Do NOT re-churn thedollscout cache; verify fresh mid-day D1 snapshot first and throttle/audit baipiaoji-hits & siteready-ai DB_EU cron polling if steady pace stays >55%."
+    "agiscorecard_events_rows_read_today_partial": 375480,
+    "anti_thrash_rule": "Post-ea59ee5 snapshot (2026-12-16T18:34:20Z) confirms dollscout-events fell to 319,699 rows/d (<=220k), yesterday=31.7% (<=50%) & today pace=49.2% (<=50% target). Do NOT re-churn thedollscout cache; monitor baipiaoji-hits (306,209, 19.3%) & DB_EU shared ecoback-events (453,855)."
    },
    "portfolio_capital_allocation": [
     {
      "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
      "tier": "DOUBLE_DOWN",
-     "external_visits_28d": 234,
+     "external_visits_28d": 237,
      "d1_rows_read_yesterday": 453855,
-     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 78.4% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (86,527 in first 3.36h today vs 453,855 yday)."
+     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 78.4% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (517,709 in first 18.57h today vs 453,855 yday)."
     },
     {
      "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 / EU Battery DPP & BPJ Auto-Publish Flywheel)",
      "tier": "HOLD_FOR_SAMPLE",
-     "external_visits_28d": 486,
+     "external_visits_28d": 489,
      "d1_rows_read_yesterday": 306209,
      "rationale": "UI locked under SAMPLE_LOCK_HOLD; true non-CI scans ~0 (<50), v2 outreach 30/30 BREAKER TRIPPED (0 conv); baipiaoji-hits accounts for 19.3% (306,209) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
     },
     {
      "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
      "tier": "MAINTENANCE_ONLY",
-     "external_visits_28d": 72,
+     "external_visits_28d": 73,
      "d1_rows_read_yesterday": 319699,
-     "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=319,699 (pre-index rollover) dropped to 125,447 in 3.36h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
+     "rationale": "82.8% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=319,699 (pre-index rollover) dropped to 296,817 in 18.57h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
     },
     {
      "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
      "tier": "MAINTENANCE_ONLY",
-     "external_visits_28d": 328,
+     "external_visits_28d": 336,
      "d1_rows_read_yesterday": 397707,
-     "rationale": "Owner-alerts 1800s aggregateCache deployed (397,707/d yday, 103,193 today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
+     "rationale": "Owner-alerts 1800s aggregateCache deployed (397,707/d yday, 375,480 today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com."
     }
    ],
    "feedback_into_next_s1": "Concentrate distribution & surgical execution on DE winter high-intent models (78.4% /dp/) + EnWG § 20a CPA + adopted SiteReady GEO tools & truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE outreach + BaiPiaoJi Creem SKU bridge (90c8859) (plain-text V2 30/30 batch paused at circuit breaker)."
