@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -248,76 +248,58 @@
    "last_attempt_status": "ok"
   },
   "kaffeevollautomat": {
-   "rising": [
-    {
-     "q": "philips kaffeevollautomat 6000 serie",
-     "v": 9850
-    },
-    {
-     "q": "ninja airfryer",
-     "v": 8300
-    },
-    {
-     "q": "philips kaffeevollautomat lattego 3300 schwarz",
-     "v": 7850
-    },
-    {
-     "q": "siemens tp551e09 eq500 iaroma kaffeevollautomat klavierlack schwarz",
-     "v": 7650
-    },
-    {
-     "q": "philips kaffeevollautomat lattego 2300 schwarz",
-     "v": 5900
-    },
-    {
-     "q": "philips ep3324/40 kaffeevollautomat",
-     "v": 5150
-    },
-    {
-     "q": "kaffeevollautomat black friday",
-     "v": 1650
-    },
-    {
-     "q": "kleiner kaffeevollautomat mit mahlwerk",
-     "v": 250
-    },
-    {
-     "q": "philips kaffeevollautomat lattego 3300 serie",
-     "v": 180
-    },
-    {
-     "q": "philips kaffeevollautomat lattego 5400 serie",
-     "v": 170
-    }
+   "auto": [
+    "kaffeevollautomat",
+    "kaffeevollautomat test",
+    "kaffeevollautomat delonghi",
+    "kaffeevollautomat philips",
+    "kaffeevollautomat testsieger",
+    "kaffeevollautomat siemens",
+    "kaffeevollautomat angebot",
+    "kaffeevollautomat günstig",
+    "kaffeevollautomat jura",
+    "kaffeevollautomat entkalken"
    ],
-   "source": "related-queries",
-   "fetched": "2026-12-16",
-   "polluted": false,
-   "last_attempt_at": "2026-12-16T15:33:58.782432+00:00",
-   "last_attempt_status": "ok"
+   "new_vocabulary": [
+    "kaffeevollautomat test",
+    "kaffeevollautomat delonghi",
+    "kaffeevollautomat philips",
+    "kaffeevollautomat testsieger",
+    "kaffeevollautomat siemens",
+    "kaffeevollautomat angebot",
+    "kaffeevollautomat günstig",
+    "kaffeevollautomat jura",
+    "kaffeevollautomat entkalken"
+   ],
+   "rising": [],
+   "source": "autocomplete-vocabulary",
+   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
+   "last_attempt_at": "2026-12-17T11:12:26.023043+00:00",
+   "last_attempt_status": "failed",
+   "fetched": "2026-12-17"
   },
   "akku staubsauger": {
    "auto": [
     "akku staubsauger",
-    "akku staubsauger test 2026",
+    "akku staubsauger test",
     "akku staubsauger testsieger",
+    "akku staubsauger test 2026",
     "akku staubsauger bosch",
     "akku staubsauger mit wischfunktion",
     "akku staubsauger stiftung warentest",
     "akku staubsauger dyson",
     "akku staubsauger shark",
-    "akku staubsauger black friday",
     "akku staubsauger makita"
    ],
    "new_vocabulary": [
-    "akku staubsauger makita"
+    "akku staubsauger test"
    ],
    "rising": [],
    "source": "autocomplete-vocabulary",
    "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-09T18:16:55.537856+00:00",
+   "last_attempt_at": "2026-12-17T11:15:26.192992+00:00",
    "last_attempt_status": "failed",
-   "fetched": "2026-12-09"
+   "fetched": "2026-12-17"
   },
   "matratze": {
    "rising": [
