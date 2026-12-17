@@ -108,6 +108,10 @@ def selftest():
         ("klimaanlage+ohne+balkon", False),
         ("wlan+steckdose+strommessung", False),
         ("akku+heizl%C3%BCfter+makita", False),
+        ("Thermo-Hygrometer mit Datenspeicherung", False),
+        ("Raumthermometer MIN/MAX-Speicher Luftfeuchtigkeit", False),
+        ("Feuchtigkeitsmesser Messwertspeicher", False),
+        ("Balkonkraftwerk Speicher mit Datenspeicherung", True),
     ]
     for text, want in cases:
         got = bool(storage_veto.is_storage(text, veto))

@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/bosch-waeschesaeule
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Schnellcheck: Passt der Bosch-Verbindungssatz?
 
 Bosch WTZ27400 (mit ausziehbarer Arbeitsplatte, Traglast laut Anleitung beachten). Vor Bestellung E-Nr. beider Geräte in der Bosch-Zubehörliste gegenprüfen.

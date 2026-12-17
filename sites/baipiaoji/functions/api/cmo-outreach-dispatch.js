@@ -153,6 +153,12 @@ export async function selectStrictSTierEdge(
 
   const selected = [];
   for (const r of rows) {
+    if (
+      ('account_id' in r || 'submitter_class' in r) &&
+      !(String(r.account_id || '').trim() || r.submitter_class === 'authenticated_founder')
+    ) {
+      continue;
+    }
     const em = String(r.email || '').trim().toLowerCase();
     if (!em || !em.includes('@') || unsubscribed.has(em)) continue;
     if (byEmail.get(em) !== 1) continue;
@@ -355,7 +361,7 @@ export async function handleOutreachDispatch({ request, env, fetchImpl = fetch }
 
   const rawSubs = await env.HITS
     .prepare(
-      "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800"
+      "SELECT id, name, url, email, note, created, account_id, submitter_class FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' AND ((account_id IS NOT NULL AND account_id != '') OR submitter_class = 'authenticated_founder') ORDER BY id DESC LIMIT 800"
     )
     .all()
     .then((r) => (r && r.results) || []);

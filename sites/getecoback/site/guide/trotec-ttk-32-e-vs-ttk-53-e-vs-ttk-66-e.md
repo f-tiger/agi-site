@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-32-e-vs-
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Trotec-Größenwahl nach Fläche & Tankbedarf
 
 Passende Stufe: Trotec TTK 32 E (250 W Nennaufnahme, 2,1-L-Tank + Schlauchanschluss, sehr kompaktes Gehäuse).

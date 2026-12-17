@@ -744,7 +744,7 @@ MODEL_ASIN = {
     # (it may reflect the owner's own delivery address, not German stock).
     "De'Longhi Pinguino GentleJet PAC AP98": "",
     # amazon.de direct listing + .nl/.es/.be/.co.uk + two affiliate sites
-    "De'Longhi PAC N90 ECO Silent": "",
+    "De'Longhi PAC N90 ECO Silent": "B07NC5CP6F",
     # de.camelcamelcamel mirrors the amazon.de German title verbatim
     # ("Comfee Mobiles Klimagerät MPPH-09CRN7, 3-in-1 …") + amazon.de promo
     # redirectAsin + es.CCC + ubuy + webprice.eu
@@ -762,11 +762,38 @@ MODEL_ASIN = {
     "MeacoDry Arete Two 12L": "B0D2Q8DF1M",
     "MeacoDry Arete One 25L": "B09477NMMJ",
     "Trotec TTK 53 E": "B08T9HDMCZ",
-    "Könighaus P600 Eco (600 W)": "",
+    "Könighaus P600 Eco (600 W)": "B0BWFPKH28",
+    "Stadler Form Anna": "B005HGD9J6",
+    "Stadler Form Anna big": "B07H9KN99Q",
+    "Stadler Form Sam": "B0CFXSMGZD",
+    "Stadler Form Sam little": "B0CFXXBS9R",
+    "Levoit Core 300S": "B08L73QL1V",
+    "Bosch Air 4000": "B0B5D7H7VP",
+    "Beurer LR 401": "B0BPRX68XV",
+    "Trotec BN30 Steckdosenthermostat": "B0193J499Q",
+    "Brennenstuhl Primera-Line PM 231 E": "B007459MH6",
+    "TFA Thermo-Hygrometer 30.5055.01": "B09T3K8HFN",
+    "Meaco DD8L Junior (Adsorption)": "B085D9N28F",
+    "Bosch GlassVAC – Set": "B079GW7H9V",
     "FRITZ!Smart Thermo 302": "B0G2T5J493",
     # Storage rows removed 2026-09-27 (storage shelf taken down).
 }
 ASIN_RE = re.compile(r"^B[0-9A-Z]{9}$")
+
+CATALOG_BY_QUERY = {}
+try:
+    _cat_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "product-catalog.json")
+    if os.path.exists(_cat_path):
+        with open(_cat_path, encoding="utf-8") as _cfh:
+            for _cp in (json.load(_cfh).get("products") or []):
+                if _cp.get("status") == "verified" and ASIN_RE.match((_cp.get("asin") or "").upper()):
+                    _casin = _cp["asin"].upper()
+                    for _raw in (_cp.get("query") or "", _cp.get("name") or ""):
+                        _ckey = re.sub(r"[\W_]+", " ", _raw.casefold()).strip()
+                        if _ckey:
+                            CATALOG_BY_QUERY.setdefault(_ckey, _casin)
+except Exception:
+    CATALOG_BY_QUERY = {}
 
 
 # Live product data from Amazon's own API (tools/product_intel/, 2026-09-11).
@@ -817,16 +844,21 @@ from winter_products import BY_QUERY, buttons
 def amazon_url(q, name=None):
     """Product page when we know the ASIN, search by model name otherwise.
 
-    Order: a fresh, title-verified ASIN from Amazon's API beats the hand-kept
-    MODEL_ASIN, which beats the search link. The live one wins because it is
-    re-verified every run against the listing title — the static list is what
-    let the EX105 point at a different product for weeks."""
+    Order: a fresh, title-verified ASIN from Amazon's API beats verified
+    winter/catalog maps and MODEL_ASIN, which beat the search link."""
     live = live_product(q)
     if live and ASIN_RE.match((live.get("asin") or "").upper()):
         return f"https://www.amazon.de/dp/{live['asin'].upper()}?tag=getecoback-21"
-    product = BY_QUERY.get(urllib.parse.unquote_plus(q or "").casefold())
+    decoded = urllib.parse.unquote_plus(q or "").casefold()
+    product = BY_QUERY.get(decoded)
     if product:
         return product["amazonUrl"]
+    norm_q = re.sub(r"[\W_]+", " ", decoded).strip()
+    cat_asin = CATALOG_BY_QUERY.get(norm_q) or CATALOG_BY_QUERY.get(
+        re.sub(r"[\W_]+", " ", (name or "").casefold()).strip()
+    )
+    if cat_asin and ASIN_RE.match(cat_asin):
+        return f"https://www.amazon.de/dp/{cat_asin}?tag=getecoback-21"
     asin = (MODEL_ASIN.get(name or "") or "").strip().upper()
     if ASIN_RE.match(asin):
         return f"https://www.amazon.de/dp/{asin}?tag=getecoback-21"
@@ -912,8 +944,8 @@ DEVICE_MODELS = {
    # and the sticky bar, i.e. the page's first buy button.
    ("De'Longhi PAC N90 ECO Silent", "Mit Silent-Modus", "Monoblock mit Silent-Modus und Kältemittel R290; Geräuschdaten samt Messgröße und Betriebsstufe prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+PAC+N90+ECO+Silent", "ac"),
    ("Comfee MPPH-09CRN7", "Preis-Leistung", "Günstig für kleine Schlaf- & Arbeitszimmer — dafür deutlich hörbar.", "€€ · ca. 250–320 €", "Comfee+MPPH-09CRN7", "ac"),
-   ("AEG ChillFlex Pro", "Modellvariante prüfen", "Modellnummer, Leistung und Geräuschangaben der konkreten Variante vergleichen.", "€€€ · ca. 350–500 €", "AEG+ChillFlex+Pro", "ac"),
    ("Klarstein Kraftwerk Smart 12K", "12K-Variante prüfen", "Kühlleistung mit Raumgröße, Dachlage und Sonneneinstrahlung abgleichen.", "Aktuellen Preis bei Amazon prüfen * →", "Klarstein+Kraftwerk+Smart+12K", "ac"),
+   ("AEG ChillFlex Pro", "Modellvariante prüfen", "Modellnummer, Leistung und Geräuschangaben der konkreten Variante vergleichen.", "€€€ · ca. 350–500 €", "AEG+ChillFlex+Pro", "ac"),
    ("De'Longhi Pinguino PAC EX105", "Pinguino-Modell prüfen", "Pinguino-Monoblock: genaue Modellvariante, Leistung und Abluftführung prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+Pinguino+PAC+EX105", "ac"),
    ("Bosch Cool 5000", "Einfach aufgestellt", "Plug-and-Play — schnell startklar, unkomplizierte Bedienung.", "Aktuellen Preis bei Amazon prüfen * →", "Bosch+Cool+5000+Klimager%C3%A4t", "ac"),
    ("Suntec Impuls 2.0+", "Leicht & mobil", "Leichtgewicht — lässt sich gut zwischen Räumen umstellen.", "Aktuellen Preis bei Amazon prüfen * →", "Suntec+Impuls+2.0%2B", "ac"),
@@ -947,21 +979,16 @@ DEVICE_MODELS = {
    ("Für den Keller", "Dauerbetrieb", "Modelle mit Ablaufschlauch für Dauerbetrieb.", "je nach Raumgröße", "luftentfeuchter+keller+ablaufschlauch", "dehum"),
  ],
  "purifier": [
-   ("Levoit (HEPA)", "Gegen Pollen", "HEPA-Filter gegen Pollen, Staub & Gerüche.", "€€ · ca. 90–160 €", "Levoit+Luftreiniger+HEPA", "purifier"),
-   ("Für große Räume", "Hohe Leistung", "Höhere Filterleistung (CADR) fürs Wohnzimmer.", "€€€", "luftreiniger+gro%C3%9Fe+r%C3%A4ume+HEPA", "purifier"),
+   ("Levoit Core 300S", "Kompakt & HEPA", "Kompakter HEPA-Luftreiniger mit Partikelsensor für Schlaf- und Arbeitszimmer; Folgekosten der Ersatzfilter prüfen. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Levoit+Core+300S+Luftreiniger", "purifier"),
+   ("Bosch Air 4000", "Mittlere Räume", "3-in-1-Filtereinheit mit Automatikmodus für Wohnräume; CADR-Angabe und Raumgröße vor dem Kauf abgleichen. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Bosch+Air+4000+7733701943+Luftreiniger", "purifier"),
+   ("Beurer LR 401", "Mit Stoffbezug & Timer", "Dreischichtiges Filtersystem mit Nachtmodus; Geräuschpegel auf hoher Stufe beachten. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Beurer+LR+401+68013+Luftreiniger", "purifier"),
  ],
  "heater": [
+   ("Könighaus P600 Eco (600 W)", "Zonenwärme (600 W)", "600-W-Infrarotpaneel mit Steckdosenthermostat — gezielte Strahlungswärme am Sitzplatz statt Vollheizung ungedämmter Räume. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
+   ("Stadler Form Anna", "Keramik-Heizlüfter (1,2/2 kW)", "PTC-Keramikheizelement mit zwei Leistungsstufen (1.200 / 2.000 W), Thermostat und Kippschutz für kurzes Zuheizen. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Stadler+Form+Anna+A-021E", "heater"),
+   ("Stadler Form Anna big", "Digital-Thermostat (2 kW)", "PTC-Turmheizlüfter mit adaptivem Digital-Thermostat und Abschaltautomatik; Stromkosten hängen von Laufzeit und Tarif ab. Nicht selbst getestet.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Stadler+Form+Anna+big+A-061E", "heater"),
    ("Schmidbauer Hybrid Pro 600 W", "Kleine Räume", "Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
-   ("Schmidbauer ISP T 700 W", "Auch fürs Bad", "700 W, laut Hersteller für Feuchträume geeignet — die Antwort auf „Heizung fürs Bad“, ohne Heizlüfter-Dauerlauf.", "€€ · Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+ISP+T+700+Infrarotheizung", "heater"),
-   # 2026-09-11 Nachfrage-Abgleich (data/trends-rising.json, geo=DE, 09-11,
-   # Seed nicht polluted): "heizlüfter 300 watt" ist mit 50.650 die größte
-   # produktförmige Anfrage beider Herbst-Seeds, und dieses Regal hatte nichts
-   # unter 600 W. Der ehrliche Eintrag ist nicht "hier ist ein billiger Heizer",
-   # sondern was 300 W leisten und was nicht — das kann diese Seite mit ihrer
-   # eigenen veröffentlichten Rechnung beantworten.
-   ("Heizlüfter 300 Watt", "Für die Person davor", "300 W sind für lokale Wärme gedacht, nicht zum Heizen eines ganzen Raums. Nicht selbst getestet; Leistung, Thermostat und Sicherheitshinweise am konkreten Modell prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+300+watt", "heater"),
    ("Midea NTH20-17BR", "Elektrische Direktwärme", "Keramik-Heizlüfter, keine Wärmepumpe. Leistungsstufen und Abschaltung am konkreten Modell prüfen; Kosten ergeben sich aus Leistungsaufnahme, Laufzeit und Stromtarif. Nicht selbst getestet.", "€ · Aktuellen Preis bei Amazon prüfen * →", "Midea+NTH20-17BR+Heizl%C3%BCfter", "heater"),
-   ("Klima mit Heizfunktion", "2-in-1", "Kühlt im Sommer, heizt im Winter.", "Aktuellen Tagespreis prüfen", "klimaanlage+mit+heizfunktion", "ac"),
  ],
  # Storage shelf taken down 2026-09-27 — owner: 「eco站点下架所有储能产品」.
  # The family key stays so device_of() keeps filing balcony pages together
@@ -982,10 +1009,10 @@ DEVICE_MODELS_EN = {
  "ac": [
    ("De'Longhi PAC N90 ECO Silent", "Silent mode", "Monoblock with Silent mode and R290 refrigerant. Check the acoustic quantity and operating mode when comparing figures.", "check price locally", "De%27Longhi+PAC+N90+ECO+Silent", "ac"),
    ("Comfee MPPH-09CRN7", "Best value", "Affordable for small bedrooms & offices — but clearly audible.", "€€ · approx. €250–320", "Comfee+MPPH-09CRN7", "ac"),
+   ("Klarstein Kraftwerk Smart 12K", "For large rooms", "Strongest cooling of its group in public comparisons.", "check price locally", "Klarstein+Kraftwerk+Smart+12K", "ac"),
    # This card used to be labelled "MeacoFan / quiet pick" while linking an AEG
    # search — a fan brand standing in for an air conditioner. Named properly now.
    ("AEG ChillFlex Pro", "Quiet pick", "Comfortable in the bedroom, well equipped.", "€€€ · approx. €350–500", "AEG+ChillFlex+Pro", "ac"),
-   ("Klarstein Kraftwerk Smart 12K", "For large rooms", "Strongest cooling of its group in public comparisons.", "check price locally", "Klarstein+Kraftwerk+Smart+12K", "ac"),
    ("De'Longhi Pinguino PAC EX105", "All-rounder", "Strong cooling, often in the test-winner line.", "check price locally", "De%27Longhi+Pinguino+PAC+EX105", "ac"),
  ],
  "fan": [
@@ -995,14 +1022,16 @@ DEVICE_MODELS_EN = {
  "dehum": [
    ("Comfee MDDF-20DEN7", "Best value", "Proven dehumidifier for living spaces.", "€€ · approx. €150–200", "Comfee+MDDF-20DEN7", "dehum"),
    ("MeacoDry Arete One 20L", "Quiet & for laundry", "Manufacturer rating 20 l/day, HEPA filter and laundry mode; public tests praise it mainly for quiet running.", "€€€ · check price locally", "MeacoDry+Arete+One+20L", "dehum"),
+   ("MeacoDry Arete One 25L", "25L capacity variant", "Larger-capacity variant in the same range; compare extraction at matching room temperature and humidity. Not tested by us.", "check price locally", "MeacoDry+Arete+One+25L", "dehum"),
    ("For the basement", "Continuous", "Models with a drain hose for continuous use.", "by room size", "dehumidifier+basement+drain+hose", "dehum"),
  ],
  # EN heater ladder (2026-08-28, with the EN qm series): same verified models as
  # the German set — names, search terms and manufacturer claims identical, only
  # the card copy is English.
  "heater": [
-   ("Schmidbauer Hybrid Pro 600 W", "Small rooms", "Infrared plus convection with a stepless thermostat; the manufacturer names 6–12 m² as its range.", "€€ · check price locally", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
-   ("Schmidbauer ISP T 700 W", "Bathroom-capable", "700 W and rated by the manufacturer for damp rooms — the answer to bathroom heating without running a fan heater for hours.", "€€ · check price locally", "Schmidbauer+ISP+T+700+Infrarotheizung", "heater"),
+   ("Könighaus P600 Eco (600 W)", "Zone infrared (600 W)", "600 W infrared panel with plug-in thermostat — targeted radiant warmth at a desk or sofa rather than whole-room heating. Not tested by us.", "€€ · check price locally", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
+   ("Stadler Form Anna", "PTC ceramic (1.2/2 kW)", "PTC ceramic heater with two stages (1,200 / 2,000 W), thermostat and tip-over cut-off for short boost heating. Not tested by us.", "€€ · check price locally", "Stadler+Form+Anna+A-021E", "heater"),
+   ("Stadler Form Anna big", "Digital thermostat (2 kW)", "2,000 W PTC ceramic tower heater with adaptive digital thermostat; running cost depends on runtime and tariff. Not tested by us.", "€€ · check price locally", "Stadler+Form+Anna+big+A-061E", "heater"),
    ("Midea NTH20-17BR", "Electric resistance heat", "Ceramic fan heater, not a heat pump. Check the exact model's power settings and shut-off controls; running costs depend on input power, runtime and your electricity tariff. Not tested by us.", "€ · check price locally", "Midea+NTH20-17BR+Heizl%C3%BCfter", "heater"),
  ],
 }
@@ -1201,8 +1230,8 @@ CONTEXT_MODELS = {
  # the in-article Clima Butler and Remko sections untouched while surfacing
  # verified immediately checkable units in the quick-compare shelf.
  "midea-portasplit-ausverkauft-alternativen": [
-   ("De'Longhi Pinguino GentleJet PAC AP98", "Leiser Premium-Monoblock", "Geprüfte Monoblock-Alternative mit GentleJet-Luftverteilung, wenn die PortaSplit vergriffen ist oder kein Außengerät passt.", "Aktuellen Preis bei Amazon prüfen * →", "De'Longhi+Pinguino+GentleJet+PAC+AP98", "ac"),
-   ("De'Longhi PAC N90 ECO Silent", "Monoblock mit Silent-Modus", "9.800 BTU/h Monoblock als sofort verfügbare Alternative, wenn am Fenster kein Außengerät gestellt werden darf.", "Aktuellen Preis bei Amazon prüfen * →", "De'Longhi+PAC+N90+ECO+Silent", "ac"),
+   ("De'Longhi Pinguino GentleJet PAC AP98", "Leiser Premium-Monoblock", "Geprüfte Monoblock-Alternative mit GentleJet-Luftverteilung, wenn die PortaSplit vergriffen ist oder kein Außengerät passt.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+Pinguino+GentleJet+PAC+AP98", "ac"),
+   ("De'Longhi PAC N90 ECO Silent", "Monoblock mit Silent-Modus", "9.800 BTU/h Monoblock als sofort verfügbare Alternative, wenn am Fenster kein Außengerät gestellt werden darf.", "Aktuellen Preis bei Amazon prüfen * →", "De%27Longhi+PAC+N90+ECO+Silent", "ac"),
    ("Klarstein Kraftwerk Smart 12K", "Stärkere 12.000-BTU-Klasse", "12.000 BTU/h Monoblock mit App-Steuerung; Abluftschlauch und passende Fensterabdichtung separat prüfen.", "Aktuellen Preis bei Amazon prüfen * →", "Klarstein+Kraftwerk+Smart+12K", "ac"),
  ],
  # ---- Autumn/first-sale iteration (2026-08-17) -------------------------------
@@ -1280,61 +1309,61 @@ CONTEXT_MODELS = {
  "infrarotheizung-garage": [
    ("Infrarot-Heizstrahler (Wand/Decke)", "Punktwärme am Arbeitsplatz", "Wärmt dich und die Werkbank direkt statt der Garagenluft — der Einsatzfall, für den Infrarot in der ungedämmten Garage gebaut ist.", "Aktuellen Preis bei Amazon prüfen * →", "infrarot+heizstrahler+werkstatt+wandmontage", "heater"),
    ("Frostwächter mit Thermostat", "Nur frostfrei halten", "Springt erst unterhalb der eingestellten Temperatur an — für reinen Frostschutz die sparsamere Lösung als ein Panel im Dauerbetrieb.", "Aktuellen Preis bei Amazon prüfen * →", "frostw%C3%A4chter+thermostat", "heater"),
-   ("Steckdosen-Thermostat", "Abschaltung nachrüsten", "Schaltet einen vorhandenen Strahler temperaturgesteuert — Dauerbetrieb ist laut der Rechnung auf dieser Seite der teuerste Fehler.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
+   ("Trotec BN30 Steckdosenthermostat", "Abschaltung nachrüsten", "Schaltet einen vorhandenen Strahler temperaturgesteuert — Dauerbetrieb ist laut der Rechnung auf dieser Seite der teuerste Fehler.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
  ],
  "schimmel-wand-kommt-wieder": [
-   ("Hygrometer (innen)", "Die Zahl vor jedem Kauf", "Erst messen, dann kaufen: entscheidend ist der Wert an der kalten Stelle, nicht in der Raummitte. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Die Zahl vor jedem Kauf", "Erst messen, dann kaufen: entscheidend ist der Wert an der kalten Stelle, nicht in der Raummitte.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
    ("Infrarot-Thermometer", "Wie kalt ist die Ecke wirklich", "Misst die Oberflächentemperatur der Wand — genau die Größe, um die es auf dieser Seite geht.", "Aktuellen Preis bei Amazon prüfen * →", "thermometer+infrarot+oberfl%C3%A4che", "purifier"),
-   ("Luftentfeuchter", "Vorbeugen, nicht heilen", "Hält die Raumfeuchte unten, damit an der kalten Stelle gar nichts kondensiert. Vorhandenen Bewuchs entfernt er nicht.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter", "dehum"),
+   ("Comfee MDDF-20DEN7", "Vorbeugen, nicht heilen", "Hält die Raumfeuchte unten, damit an der kalten Stelle gar nichts kondensiert. Vorhandenen Bewuchs entfernt er nicht.", "Aktuellen Preis bei Amazon prüfen * →", "Comfee+MDDF-20DEN7", "dehum"),
  ],
  "schimmel-bad-fugen": [
    ("Duschabzieher", "Die wirksamste Minute", "Das Wasser von Fliesen und Fuge zu ziehen ist laut dieser Seite der wirksamste Einzelschritt — und der billigste.", "Aktuellen Preis bei Amazon prüfen * →", "duschabzieher+abzieher+dusche", "purifier"),
    ("Sanitärsilikon", "Wenn die Fuge erneuert wird", "Sobald der Belag im Silikon sitzt, hilft kein Reiniger mehr — dann wird die Fuge gezogen und neu gesetzt.", "Aktuellen Preis bei Amazon prüfen * →", "sanit%C3%A4r+silikon+schimmelresistent", "purifier"),
-   ("Hygrometer (innen)", "Der Spitzenwert nach dem Duschen", "Zeigt, ob die Feuchte in der halben Stunde danach wirklich runtergeht. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Der Spitzenwert nach dem Duschen", "Zeigt, ob die Feuchte in der halben Stunde danach wirklich runtergeht.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
  ],
  "schimmel-kleiderschrank": [
-   ("Hygrometer (innen)", "Messen, wo es zählt", "Der Wert hinter und im Schrank entscheidet, nicht der in der Raummitte. Rund 10 €.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Messen, wo es zählt", "Der Wert hinter und im Schrank entscheidet, nicht der in der Raummitte.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
    ("Luftentfeuchter-Granulat", "Für den Schrank selbst", "Passiv, klein, für ein geschlossenes Möbel — der elektrische Entfeuchter ist für den Raum, nicht für den Schrank.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+granulat", "dehum"),
    ("Granulat-Nachfüllpack", "Der laufende Posten", "Granulat ist ein Verbrauchsmaterial — das gehört in die Rechnung, bevor du dich dafür entscheidest.", "Aktuellen Preis bei Amazon prüfen * →", "raumentfeuchter+granulat+nachf%C3%BCll", "dehum"),
  ],
  "infrarotheizung-badezimmer": [
    ("Infrarotheizung fürs Bad", "Der Normalfall", "Panel auf die freie Wandfläche. Die Watt-Tabelle oben nennt für ein 6-m²-Bad je nach Dämmung 360 bis 600 W — nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+bad", "heater"),
    ("Spiegelheizung", "Wenn keine Wand frei ist", "Löst das eigentliche Bad-Problem, den Platz. Schutzart und Montage stehen in der Produktangabe und gehören dort geprüft.", "Aktuellen Preis bei Amazon prüfen * →", "spiegelheizung+bad", "heater"),
-   ("Steckdosen-Thermostat mit Timer", "Damit es nur morgens läuft", "Die Gegenrechnung auf dieser Seite betrifft das vergessene Panel — die Abschaltung ist der billigste Schutz davor.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
+   ("Trotec BN30 Steckdosenthermostat", "Abschaltung nachrüsten", "Die Gegenrechnung auf dieser Seite betrifft das vergessene Panel — die Abschaltung am Sollwert ist der billigste Schutz davor.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
  ],
  "infrarotheizung-standgeraet": [
    ("Infrarotheizung als Standgerät", "Ohne Bohren, ohne Erlaubnis", "Aufstellen, einstecken, beim Auszug rückstandslos mitnehmen — der eine echte Vorteil dieser Bauform.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+standger%C3%A4t", "heater"),
-   ("Steckdosen-Thermostat mit Timer", "Damit es nicht den Abend durchläuft", "Die Rechnung auf dieser Seite zeigt: teuer wird der Dauerbetrieb, nicht die Wattzahl.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosen+thermostat+heizung", "heater"),
-   ("Energiekostenmessgerät", "Erst messen, dann glauben", "Zeigt, was das Gerät wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Trotec BN30 Steckdosenthermostat", "Damit es nicht durchläuft", "Die Rechnung auf dieser Seite zeigt: teuer wird der Dauerbetrieb, nicht die Wattzahl.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Erst messen, dann glauben", "Zeigt, was das Gerät wirklich zieht — glaub keiner Rechnung, auch unserer nicht.", "Aktuellen Preis bei Amazon prüfen * →", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "purifier"),
  ],
  "infrarotheizung-decke-oder-wand": [
    ("Infrarotheizung zur Deckenmontage", "Wenn keine Wand mehr frei ist", "Strahlt nach unten auf die Zone darunter. Befestigungsmaterial und zulässiger Untergrund stehen in der Montageanleitung.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+deckenmontage", "heater"),
    ("Bildheizung", "Dasselbe Gerät mit Motiv", "Reine Optikfrage — die Wattzahl entscheidet, nicht das Bild. Die Auswahl an Größen ist kleiner als bei schlichten Panels.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+bild", "heater"),
-   ("Infrarotheizung mit Thermostat", "Die sinnvolle Grundausstattung", "Ohne Thermostat läuft das Panel durch — egal, ob es an der Wand oder an der Decke hängt.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
+   ("Könighaus P600 Eco (600 W)", "Geprüftes 600-W-Paneel", "Ohne Thermostat läuft das Panel durch — egal, ob es an der Wand oder an der Decke hängt.", "Aktuellen Preis bei Amazon prüfen * →", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
  ],
  "infrarotheizung-ratgeber": [
-   ("Könighaus P600 Eco (600 W)", "Geprüftes 600-W-Paneel", "600 W Nennleistung mit einfachem Steckdosenthermostat (4 Std. Volllast = 2,4 kWh). Nicht selbst getestet; für gezielte Zonenwärme statt ungedämmter Vollheizung.", "Aktuellen Preis bei Amazon prüfen * →", "Könighaus+P600+Eco+600+W", "heater"),
+   ("Könighaus P600 Eco (600 W)", "Geprüftes 600-W-Paneel", "600 W Nennleistung mit einfachem Steckdosenthermostat (4 Std. Volllast = 2,4 kWh). Nicht selbst getestet; für gezielte Zonenwärme statt ungedämmter Vollheizung.", "Aktuellen Preis bei Amazon prüfen * →", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
    ("Trotec BN30 Steckdosenthermostat", "Abschaltung nachrüsten", "Schaltet ein vorhandenes Paneel temperaturgesteuert am Sollwert ab (Heizgerät muss externes Schalten erlauben) — verhindert teuren Dauerbetrieb.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
    ("TFA Thermo-Hygrometer 30.5055.01", "Raumklima vor dem Kauf prüfen", "Zeigt Temperatur und relative Luftfeuchte am Aufstellort — kalte, feuchte Außenwände vor dem Heizen mit Direktstrom erkennen.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
  ],
  "heizluefter-stromsparend": [
-   ("Heizlüfter mit Thermostat & Timer", "Das Sparmerkmal", "Der Stromspar-Hebel ist nicht das Gerät, sondern die Abschaltung — Thermostat und Timer machen den Unterschied.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+thermostat+timer", "heater"),
-   ("Energiekostenmessgerät", "Erst messen", "Zeigt, was der Heizlüfter wirklich kostet — die Rechnung dazu steht auf dieser Seite.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
-   ("Infrarotheizung", "Die Alternative für längere Laufzeiten", "Wer täglich stundenlang heizt, fährt mit Strahlungswärme oft besser — der Vergleich steht im Ratgeber.", "Aktuellen Preis bei Amazon prüfen * →", "infrarotheizung+mit+thermostat", "heater"),
+   ("Stadler Form Anna", "Mit Thermostat (1,2/2 kW)", "Der Stromspar-Hebel ist nicht das Werbeversprechen, sondern Leistungsstufe und Abschaltung am Sollwert. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Stadler+Form+Anna+A-021E", "heater"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Erst messen", "Zeigt an der Steckdose, was der Heizlüfter wirklich zieht — die Rechnung dazu steht auf dieser Seite.", "Aktuellen Preis bei Amazon prüfen * →", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "purifier"),
+   ("Könighaus P600 Eco (600 W)", "Zonenwärme statt Luftheizer", "Wer am festen Sitzplatz zuheizt, braucht oft 600 W Strahlungswärme statt 2.000 W Warmluft — der Vergleich steht im Ratgeber.", "Aktuellen Preis bei Amazon prüfen * →", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
  ],
  "luftentfeuchter-ratgeber": [
-   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "pro+breeze+luftentfeuchter+20l", "dehum"),
    ("Comfee MDDF-20DEN7", "Modelldaten vergleichen", "Entzugsleistung bei passender Temperatur und Feuchte, Strombedarf sowie Tank- oder Schlauchablauf vor dem Kauf prüfen. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Comfee+MDDF-20DEN7+Luftentfeuchter", "dehum"),
-   ("Hygrometer", "Erst messen", "Temperatur und relative Feuchte wiederholt messen. Der Verlauf und die Feuchteursache entscheiden, ob ein Gerät nötig ist.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("MeacoDry Arete One 20L", "Leise & Wäschemodus", "Herstellerangabe 20 l/Tag und Wäschetrocknungs-Modus; Nennleistung ist kein Versprechen für einen kalten Keller. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Erst messen", "Temperatur und relative Feuchte wiederholt messen. Der Verlauf und die Feuchteursache entscheiden, ob ein Gerät nötig ist.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
  ],
  "luftentfeuchter-gegen-schimmel": [
-   ("Luftentfeuchter mit Hygrostat", "Das eigentliche Werkzeug", "Hält die Luftfeuchte automatisch unter der Schimmelschwelle — genau das, was dieser Ratgeber erklärt.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+hygrostat", "dehum"),
-   ("Pro Breeze Luftentfeuchter 20 L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; die Nennleistung ist kein Versprechen für einen kalten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "pro+breeze+luftentfeuchter+20l", "dehum"),
-   ("Hygrometer", "Kontrolle statt Hoffnung", "Nach der Entfernung zeigt nur der Messwert, ob die Ursache wirklich weg ist.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+luftfeuchtigkeit+innen", "purifier"),
+   ("Comfee MDDF-20DEN7", "Mit Hygrostat", "Hält die Luftfeuchte im beheizten Wohnraum automatisch unter der Zielmarke — genau das, was dieser Ratgeber erklärt. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Comfee+MDDF-20DEN7", "dehum"),
+   ("MeacoDry Arete One 20L", "20-Liter-Klasse vergleichen", "Liter/Tag, Leistungsaufnahme und Einsatztemperatur am konkreten Modell prüfen. Nicht selbst getestet; Nennleistung gilt nicht für kalte Keller.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Kontrolle statt Hoffnung", "Nach der Entfernung zeigt nur der Messwert, ob die Ursache wirklich weg ist.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
  ],
  "waesche-trocknen-wohnung": [
-   ("Luftentfeuchter fürs Wäschetrocknen", "Das eigentliche Werkzeug", "Zieht die Feuchte aus der Luft, die sonst an den Außenwänden landet.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+w%C3%A4schetrocknen", "dehum"),
-   ("Hygrometer", "Die Warnschwelle", "Über 60 % relativer Feuchte beginnt das Schimmelrisiko — ohne Messgerät merkst du es zu spät.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
+   ("MeacoDry Arete One 20L", "Mit Wäschemodus", "Zieht die Feuchte aus der Luft, die sonst an den Außenwänden landet. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Die Warnschwelle", "Über 60 % relativer Feuchte beginnt das Schimmelrisiko — ohne Messgerät merkst du es zu spät.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
    ("Standtrockner", "Mehr Fläche, schneller trocken", "Je mehr Wäsche frei hängt, desto schneller ist sie trocken und desto kürzer die feuchte Phase.", "Aktuellen Preis bei Amazon prüfen * →", "w%C3%A4schest%C3%A4nder+standtrockner", "shade"),
  ],
  "luftentfeuchter-keller": [
@@ -1348,13 +1377,13 @@ CONTEXT_MODELS = {
  # to mold), funneling into the keller money cluster.
  "schimmel-im-keller-entfernen": [
    ("Schimmelentferner (chlorfrei)", "Für den Keller erste Wahl", "Wasserstoffperoxid-Basis — wirkt gegen den Belag, ohne Chlordämpfe im schlecht belüfteten Keller.", "Aktuellen Preis bei Amazon prüfen * →", "schimmelentferner+chlorfrei", "purifier"),
-   ("Hygrometer", "Erst messen, dann schrubben", "Ob der Keller überhaupt im kritischen Feuchtebereich liegt, entscheidet der Messwert — nicht die Nase.", "Aktuellen Preis bei Amazon prüfen * →", "hygrometer+innen", "purifier"),
-   ("Luftentfeuchter mit Schlauchanschluss", "Damit er nicht wiederkommt", "Entfernen ohne Entfeuchten ist ein Abo auf Schimmel — Dauerablauf in den Bodenablauf, fertig.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+mit+schlauch", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Erst messen, dann schrubben", "Ob der Keller überhaupt im kritischen Feuchtebereich liegt, entscheidet der Messwert — nicht die Nase.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "purifier"),
+   ("Trotec TTK 53 E", "Mit Schlauchanschluss (ab 15 °C)", "Entfernen ohne Entfeuchten ist ein Abo auf Schimmel — Dauerablauf prüfen (unter 15 °C stattdessen Adsorptionsgerät wählen).", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+TTK+53+E", "dehum"),
  ],
  "mobile-klimaanlage-stinkt-schimmel": [
    ("Klimaanlagen-Reiniger (Schaum)", "An die Quelle", "Der Geruch sitzt im Biofilm auf dem Verdampfer — Sprühschaum kommt dorthin, wo Wischen nicht hinreicht.", "Aktuellen Tagespreis prüfen", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
    ("Ersatz-Filter", "Wenn der Geruch bleibt", "Ein Filter, der nach dem Waschen und Trocknen weiter riecht, ist durch — dann hilft nur Tauschen.", "Aktuellen Tagespreis prüfen", "klimaanlage+ersatzfilter+universal", "purifier"),
-   ("Hygrometer", "Vorbeugen statt nachputzen", "Der Geruch kommt aus Restfeuchte. Wer die Luftfeuchte im Blick hat, merkt früher, wann Nachtrocknen nötig ist.", "Aktuellen Tagespreis prüfen", "hygrometer+luftfeuchtigkeit+innen", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Vorbeugen statt nachputzen", "Der Geruch kommt aus Restfeuchte. Wer die Luftfeuchte im Blick hat, merkt früher, wann Nachtrocknen nötig ist.", "Aktuellen Tagespreis prüfen", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
  ],
  "klimaanlage-reinigen": [
    ("Klimaanlagen-Reiniger (Schaum)", "Gegen muffigen Geruch", "Sprühschaum für Verdampfer und Lamellen — löst den Biofilm, der den Geruch verursacht.", "Aktuellen Tagespreis prüfen", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
@@ -1378,12 +1407,12 @@ CONTEXT_MODELS = {
  # reading "Strom sparen im Haushalt" is not shopping for a Klimagerät. The
  # queries below are the ones each page's own body copy already links.
  "strom-sparen-haushalt": [
-   ("Strommessgerät für die Steckdose", "Erst messen", "Zeigt, welches Gerät wirklich zieht — ohne Messung ist jede Sparmaßnahme geraten.", "Aktuellen Tagespreis prüfen", "strommessgeraet+steckdose", "battery"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Erst messen", "Zeigt an der Steckdose, welches Gerät wirklich zieht — ohne Messung ist jede Sparmaßnahme geraten.", "Aktuellen Tagespreis prüfen", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "battery"),
    ("Schaltbare Steckdosenleiste", "Standby killen", "Ein Schalter trennt Fernseher, Konsole und Netzteile komplett vom Netz.", "Aktuellen Tagespreis prüfen", "schaltbare+steckdosenleiste", "battery"),
    ("Zeitschaltuhr / Smart-Steckdose", "Automatisch sparen", "Läuft nur dann, wenn es nötig ist — und mit dynamischem Tarif dann, wenn Strom billig ist.", "Aktuellen Tagespreis prüfen", "zeitschaltuhr+digital", "battery"),
  ],
  "stromvergleich-check": [
-   ("Strommessgerät für die Steckdose", "Ursache finden", "Wenn der Verbrauch über dem Stromspiegel liegt, zeigt die Messung, welches Gerät schuld ist.", "Aktuellen Tagespreis prüfen", "strommessgeraet+steckdose", "battery"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Ursache finden", "Wenn der Verbrauch über dem Stromspiegel liegt, zeigt die Steckdosen-Messung, welches Gerät schuld ist.", "Aktuellen Tagespreis prüfen", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "battery"),
    ("Schaltbare Steckdosenleiste", "Standby killen", "Dauerverbraucher am Schreibtisch und an der Medienwand komplett trennen.", "Aktuellen Tagespreis prüfen", "steckdosenleiste+schaltbar", "battery"),
  ],
  "strompreis-radar": [
@@ -1394,45 +1423,21 @@ CONTEXT_MODELS = {
  # already; the dehumidifier is the site's endorsed pick; the window vacuum is
  # the category Germans actually use against morning condensation.
  # The electric-blanket cost page: category cards matching its own buying
- # criteria. No named models — no public-test consensus verified, so honest
- # category searches, like the dehumidifier and shade families.
+ # criteria.
  "heizdecke-stromverbrauch": [
-   ("Heizdecke mit Abschaltautomatik", "Fürs Bett & Sofa", "Das wichtigste Merkmal zuerst: schaltet nach 1–3 h selbst ab — zum Einschlafen gemacht.", "Aktuellen Tagespreis prüfen", "heizdecke+abschaltautomatik+waschbar", "heater"),
+   ("Beurer HD 75 Nordic Wärmezudecke", "Fürs Bett & Sofa", "6 Temperaturstufen und Abschaltautomatik nach ca. 3 Stunden — Wärme direkt am Körper statt ganzen Raum heizen. Nicht selbst getestet.", "Aktuellen Tagespreis prüfen", "Beurer+HD+75+Nordic+W%C3%A4rmezudecke", "heater"),
    ("Heizkissen", "Nacken & Rücken", "40–60 W reichen für die Zone, die wirklich friert — die kleinste Wärmequelle im Haus.", "Aktuellen Tagespreis prüfen", "heizkissen+abschaltautomatik", "heater"),
    ("Wärmeunterbett", "Vorheizen", "Wärmt das Bett vor dem Schlafen vor — ausschalten, einschlafen, Heizung bleibt unten.", "Aktuellen Tagespreis prüfen", "waermeunterbett+abschaltautomatik", "heater"),
  ],
- # The humidifier cost page: measurement gate first (its own body insists on
- # the hygrometer before any purchase), then the two build types the article
- # itself recommends. No named models — no public-test consensus verified, so
- # honest category searches. Prices only where the page states them.
- # The humidifier buyer's guide (2026-09-15). Same three-card shape as the cost
- # page, but ordered by that page's own argument: measure, then the build type
- # that cannot over-humidify, then the two that can. The device family is
- # "dehum" only because that is the humidity table's key — inject_quickpick
- # blocks the dehumidifier router on luftbefeuchter slugs by keyword, so a
- # reader whose air is too DRY is never routed to an entfeuchter picker.
- # The white-dust page (2026-09-18): a humidifier page, so the default "dehum"
- # grid would recommend dehumidifiers — the opposite appliance. Its three
- # remedies ARE the page's three sections, in the page's own order.
  # Diagnosis-first shelves for the three troubleshooting pages of 2026-09-17/18
- # (affiliate-click audit 2026-09-23). Until today these pages inherited the
- # dehumidifier/heater default and offered a reader whose unit misbehaves two
- # new units — the exact pattern growatt-noah-2000-probleme replaced on
- # 2026-08-28. That page's pre-registered line (28 d ≥2 clicks) read 3 clicks on
- # 31 views by 09-23, one of them the meter via the sticky bar, which follows
- # the page's FIRST Amazon link — so the order here is the mobile CTA too.
- # Every sentence below restates the page's own text; nothing is added.
  "luftentfeuchter-zieht-kein-wasser": [
-   ("Hygrometer (innen, Min/Max)", "Erst messen", "Ein echter Defekt setzt über 65 % gemessene Luftfeuchte voraus — im 40-m³-Raum bei 18 °C stecken zwischen 60 % und 50 % nur 61 Gramm Wasser.", "Aktuellen Tagespreis prüfen", "hygrometer+innen+min+max", "dehum"),
-   ("Adsorptions-Luftentfeuchter", "Für den kalten Raum", "Ursache 1 auf dieser Seite: Der Raum ist für ein Kompressorgerät zu kalt — für kalte Räume ist die andere Bauart gemacht.", "Aktuellen Preis bei Amazon prüfen * →", "adsorptions+luftentfeuchter", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Erst messen", "Ein echter Defekt setzt über 65 % gemessene Luftfeuchte voraus — im 40-m³-Raum bei 18 °C stecken zwischen 60 % und 50 % nur 61 Gramm Wasser.", "Aktuellen Tagespreis prüfen", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
+   ("Meaco DD8L Junior (Adsorption)", "Für den kalten Raum", "Ursache 1 auf dieser Seite: Der Raum ist für ein Kompressorgerät zu kalt — für kalte Räume unter 15 °C arbeitet die Adsorptionsbauart ohne Kompressor.", "Aktuellen Preis bei Amazon prüfen * →", "Meaco+DD8L+Junior", "dehum"),
    ("Ablaufschlauch (Luftentfeuchter)", "Ursache 5 ausschließen", "Liegt der Schlauch zu hoch oder hat einen Knick, greift die Schwimmerabschaltung — ein kurzer Schlauch mit Gefälle, nicht ein neues Gerät.", "Aktuellen Preis bei Amazon prüfen * →", "luftentfeuchter+ablaufschlauch", "dehum"),
  ],
  "heizluefter-schaltet-sich-aus": [
-   ("Energiemessgerät (Steckdose)", "Erst messen", "Zeigt die echte Aufnahme: 2.000 W sind 8,7 A — mit Wasserkocher oder zweitem Heizlüfter ist der 16-A-Kreis voll. Die Rechnung von oben, am eigenen Gerät.", "€ · ca. 10–20 €", "energiekostenmessger%C3%A4t+steckdose", "battery"),
-   # Only ONE replacement card. The reader's heater almost always has a small
-   # stage already (the page's table: 1.000–1.200 W = 4,3–5,2 A), so a second
-   # "buy a 1,000 W heater" card would sell them what they own.
-   ("Schmidbauer Hybrid Pro 600 W", "Wenn tauschen statt reparieren", "600 W sind 2,6 A — bleibt auch neben Wasserkocher oder Staubsauger unter 16 A. Nicht selbst getestet, Aktuellen Preis bei Amazon prüfen * →.", "Aktuellen Preis bei Amazon prüfen * →", "Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung", "heater"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Erst messen", "Zeigt die echte Aufnahme: 2.000 W sind 8,7 A — mit Wasserkocher oder zweitem Heizlüfter ist der 16-A-Kreis voll. Die Rechnung von oben, am eigenen Gerät.", "€ · ca. 10–20 €", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "battery"),
+   ("Könighaus P600 Eco (600 W)", "Wenn tauschen statt reparieren", "600 W sind 2,6 A — bleibt auch neben Wasserkocher oder Staubsauger unter 16 A. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "K%C3%B6nighaus+P600+Eco+600+W", "heater"),
  ],
  "luftentfeuchter-stinkt": [
    ("Weiche Lamellenbürste", "Für das Register", "Losen Staub in Lamellenrichtung abnehmen, ohne die dünnen Bleche zu verbiegen — die Quelle, wenn es beim Einschalten riecht.", "Aktuellen Preis bei Amazon prüfen * →", "lamellenb%C3%BCrste+weich", "dehum"),
@@ -1447,21 +1452,21 @@ CONTEXT_MODELS = {
  # Expansion 2026-09-27 (Trends: "akku heizlüfter" peak 1,7 in November, winter
  # 2,3x September). The page's answer is that a battery heats a body, not a
  # room, so the shelf is body-heat first and a mains heater only as the
- # "if there is a socket" card, in the page's own order. No named models.
+ # "if there is a socket" card, in the page's own order.
  "akku-heizluefter": [
    ("Beheizte Weste (Akku)", "Wärme am Körper", "Heizt dich statt der Luft — die Wattzahl der Stufe steht im Datenblatt, der Rechner oben macht daraus Stunden.", "Aktuellen Preis bei Amazon prüfen * →", "beheizte+weste+akku", "heater"),
    ("Beheizte Sitzauflage", "Für den Sitzplatz", "Wärme dort, wo du sitzt: kleine Wattzahl, und damit reicht auch ein kleiner Akku lange.", "Aktuellen Preis bei Amazon prüfen * →", "beheizte+sitzauflage", "heater"),
-   ("Heizlüfter mit Thermostat (Netz)", "Wenn eine Steckdose da ist", "Eine Stunde mit 1.000 W kostet bei 0,30 €/kWh 30 Cent und läuft, solange du willst — der Akku ist dann keine Ersparnis.", "Aktuellen Preis bei Amazon prüfen * →", "heizl%C3%BCfter+thermostat", "heater"),
+   ("Stadler Form Anna", "Wenn eine Steckdose da ist", "Eine Stunde mit 1.200 W kostet bei 0,30 €/kWh 36 Cent und läuft mit Thermostat, solange du willst — der Akku ist dann keine Ersparnis. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Stadler+Form+Anna+A-021E", "heater"),
  ],
  "infrarotheizung-thermostat": [
-   ("Steckdosenthermostat", "Ohne Installation", "Zwischen Steckdose und Panel — Belastbarkeit auf dem Typenschild mit der Leistung des Panels vergleichen.", "Aktuellen Preis bei Amazon prüfen * →", "steckdosenthermostat+infrarotheizung", "heater"),
+   ("Trotec BN30 Steckdosenthermostat", "Ohne Installation", "Zwischen Steckdose und Panel — Belastbarkeit auf dem Typenschild mit der Leistung des Panels vergleichen.", "Aktuellen Preis bei Amazon prüfen * →", "Trotec+BN30+Steckdosen+Thermostat", "heater"),
    ("Funk-Thermostat mit Empfänger", "Fühler frei platzieren", "Misst dort, wo du sitzt, statt auf Fußleistenhöhe — bei manchen Systemen für mehrere Panels.", "Aktuellen Preis bei Amazon prüfen * →", "funkthermostat+infrarotheizung", "heater"),
-   ("Energiekostenmessgerät", "Erst messen", "Zeigt die kWh eines Abends — die einzige Zahl, die dir sagt, was das Thermostat wirklich spart.", "Aktuellen Preis bei Amazon prüfen * →", "energiekostenmessger%C3%A4t+steckdose", "purifier"),
+   ("Brennenstuhl Primera-Line PM 231 E", "Erst messen", "Zeigt die kWh eines Abends — die einzige Zahl, die dir sagt, was das Thermostat wirklich spart.", "Aktuellen Preis bei Amazon prüfen * →", "Brennenstuhl+Primera-Line+PM+231+E+1506600", "purifier"),
  ],
  "fenster-beschlagen-innen": [
-   ("Hygrometer (innen, Min/Max)", "Erst messen", "Zeigt, ob die Luftfeuchte wirklich über 60 % liegt — ohne Messung ist jede Maßnahme geraten.", "Aktuellen Tagespreis prüfen", "hygrometer+innen+min+max", "dehum"),
+   ("TFA Thermo-Hygrometer 30.5055.01", "Erst messen", "Zeigt, ob die Luftfeuchte wirklich über 60 % liegt — ohne Messung ist jede Maßnahme geraten.", "Aktuellen Tagespreis prüfen", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
    ("Comfee MDDF-20DEN7", "Dauerhaft trocknen", "Bewährter Entfeuchter für Wohnräume — senkt die Luftfeuchte unter die Kondensationsgrenze.", "€€ · ca. 150–200 €", "Comfee+MDDF-20DEN7", "dehum"),
-   ("Fenstersauger", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam.", "Aktuellen Tagespreis prüfen", "fenstersauger", "dehum"),
+   ("Bosch GlassVAC – Set", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam. Nicht selbst getestet.", "Aktuellen Tagespreis prüfen", "Bosch+GlassVAC+Set+06008B7000", "dehum"),
  ],
  "haustier-hitze-kuehlen": [
    ("Kühlmatte für Hund & Katze", "Ohne Strom", "Gel- oder Druckaktivierung — das Tier legt sich drauf, wenn es will.", "Aktuellen Tagespreis prüfen", "k%C3%BChlmatte+hund", "cooler"),
@@ -1635,6 +1640,11 @@ MODEL_PROCON = {
     "MeacoFan 1056": ("Sehr leise — fürs Schlafzimmer", "Kein Kühleffekt, bewegt nur Luft"),
     "Comfee MDDF-20DEN7": ("Bewährt, gutes Preis-Leistungs-Verhältnis", "Im Betrieb hörbar"),
     "Levoit (HEPA)": ("HEPA-Filter, leiser Nachtmodus", "Filter sind Folgekosten"),
+    "Levoit Core 300S": ("Kompakter HEPA-Filter, leiser Nachtmodus", "Ersatzfilter als Folgekosten"),
+    "Bosch Air 4000": ("3-in-1-Filtereinheit mit Automatik", "Ersatzfilter als Folgekosten"),
+    "Könighaus P600 Eco (600 W)": ("Lautlose Strahlungswärme am Sitzplatz", "1:1 Direktstrom, keine Vollheizung"),
+    "Stadler Form Anna": ("Zwei Stufen (1,2/2 kW) & Thermostat", "Gebläse hörbar, Direktstrom"),
+    "Stadler Form Anna big": ("Digital-Thermostat & Abschaltautomatik", "Bei Dauerlauf hohe Stromkosten"),
     "Lichtblick Thermo-Rollo": ("Sperrt Hitze vor der Scheibe aus", "Verdunkelt den Raum"),
 }
 MODEL_PROCON_EN = {
@@ -1646,6 +1656,9 @@ MODEL_PROCON_EN = {
     "MeacoFan 1056": ("Very quiet — for the bedroom", "Moves air, doesn't cool it"),
     "Rowenta VU5690": ("Lots of airflow", "Audible on high"),
     "Comfee MDDF-20DEN7": ("Proven, good value", "Audible in operation"),
+    "Könighaus P600 Eco (600 W)": ("Silent radiant zone warmth", "1:1 resistance electricity cost"),
+    "Stadler Form Anna": ("Two stages (1.2/2 kW) & thermostat", "Audible fan, resistance heat"),
+    "Stadler Form Anna big": ("Digital thermostat & auto shut-off", "High bill if run continuously"),
 }
 
 
@@ -2739,6 +2752,29 @@ def heatenergy_box(compare_offers):
         'schaltet das Gerät mittags ein — <strong>funktioniert nur, wenn dein Gerät nach Stromzufuhr von selbst '
         'wieder anläuft</strong> (Auto-Restart, steht im Handbuch).</p>'
         '</div></div></section><!--/EB_HEATENERGY-->\n')
+
+
+def heater_tariff_box():
+    """Zero-third-party tariff & TCO counter-check for German electric-heating guides."""
+    return (
+        '<!--EB_HEATENERGY--><section style="max-width:1000px;margin:18px auto 0;padding:0 20px;">'
+        '<div style="background:#f3faf6;border:1px solid #bddac9;border-radius:12px;padding:16px 18px;'
+        'display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">'
+        '<div style="font-size:24px;line-height:1;">⚡</div>'
+        '<div style="flex:1 1 300px;"><strong style="font-size:15px;color:#0d4a2d;display:block;margin-bottom:4px;">'
+        'Heizstrom-Hebel: Tarif prüfen bringt mehr als auf die Stromsteuer zu warten</strong>'
+        '<span style="font-size:13.5px;color:#223c2f;">Jede direkt elektrisch geheizte Kilowattstunde zählt 1:1 auf deinem Zähler. '
+        'Während gesetzliche Stromsteuer-/Umlageeffekte einen Haushalt netto oft nur um <strong>ca. 38–53&nbsp;€/Jahr</strong> entlasten, '
+        'macht die Spanne zwischen BDEW-Haushaltsmittel (~37,0&nbsp;ct/kWh) und aktuellen Neukunden-Referenztarifen (~29,4&nbsp;ct/kWh) '
+        'bei 2.500–5.000&nbsp;kWh inkl. Zusatzheizung rechnerisch <strong>rund 190–380+&nbsp;€/Jahr</strong> aus '
+        '(technischer Lieferantenwechsel an Werktagen binnen 24&nbsp;Std. nach <strong>EnWG §&nbsp;20a</strong>; bestehende Vertragslaufzeiten beachten).</span>'
+        '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">'
+        '<a href="/stromtarif-werkstatt.html" style="background:#0d5c38;color:#fff;font-weight:800;'
+        'padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">Mit eigenem Tarif gegenrechnen →</a>'
+        '<a href="/guide/heizkosten-vergleich-rechner.html" style="background:#fff;color:#0d4a2d;border:1px solid #9dc5ae;'
+        'font-weight:700;padding:8px 13px;border-radius:8px;text-decoration:none;font-size:13px;">Heizkosten-Vergleich öffnen →</a>'
+        '</div></div></div></section><!--/EB_HEATENERGY-->\n'
+    )
 
 
 # A shop answers "which one do I need?" with faceted navigation. This site cannot
@@ -4008,10 +4044,11 @@ def inject_quickpick(html, slug, en=False):
 
 
 def inject_heatenergy(html, slug):
-    """Idempotently connect the cooling cluster to the energy cluster."""
-    if device_of(slug) != "ac" or slug in HEATENERGY_SKIP:
+    """Idempotently connect the cooling and electric-heating clusters to the energy cluster."""
+    dev = device_of(slug)
+    if dev not in ("ac", "heater") or slug in HEATENERGY_SKIP or slug in SKIP_MODELS or slug in TOOL_PAGES:
         return re.sub(r'<!--EB_HEATENERGY-->.*?<!--/EB_HEATENERGY-->\n?', '', html, flags=re.S)
-    box = heatenergy_box(slug == "portasplit-vs-monoblock")
+    box = heater_tariff_box() if dev == "heater" else heatenergy_box(slug == "portasplit-vs-monoblock")
     if "<!--EB_HEATENERGY-->" in html:
         return re.sub(r'<!--EB_HEATENERGY-->.*?<!--/EB_HEATENERGY-->\n?',
                       lambda m: box, html, flags=re.S)

@@ -6,34 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/mini-luftentfeuchte
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
-Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Entscheidend sind Liter/Tag-Leistung und ein Hygrostat — er schaltet bei Zielfeuchte ab, das spart am meisten Strom.
-Bewährte 20L-Standardklasse mit Hygrostat
-
-### Comfee MDDF-20DEN7
-20 L/24h Nennklasse, 3,0-L-Tank, 46–49 dB(A), Hygrostat, Timer und Auto-Restart.
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Empfehlung: Große Wäscheladungen & 4,8-L-Tank
-
-### MeacoDry Arete One 20L
-216 W Aufnahme, 8,5 L/24h bei 20 °C / 60 % RH und 3,4 L/24h bei 10 °C / 60 % RH, 4,8-L-Tank, ≤40 dB(A).
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Große 25L-Kapazitätsvariante der Arete-Reihe
-
-### MeacoDry Arete One 25L
-4,8-Liter-Tank und Modellunterlagen zur 25L-Variante.
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Dauerbetrieb
-
-### Für den Keller
-Modelle mit Ablaufschlauch für Dauerbetrieb.
-je nach Raumgröße
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
-
 ## Wasserbilanz-Prüfer: Reicht Granulat / Mini-Peltier oder braucht es Kompressor / Adsorption?
 
 Physik-Befund: Mini-Peltier (~0,15–0,25 L/Tag) und Granulat (~0,05 L/Tag) sind um Faktor 10 bis 30 zu schwach. Du brauchst Stoßlüften oder ab 15 °C einen Kompressor-Entfeuchter mit Hygrostat (z. B. 12L-Klasse mit ~5,4 L/Tag bei 20 °C).

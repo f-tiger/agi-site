@@ -4,11 +4,35 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-30-e-betriebskosten.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
 Herstellerdaten → eigene Entscheidung
 
 # TTK 30 E: Stromkosten und Tank richtig einschätzen
+
 Veröffentlicht: 2026-10-23 · Inhaltlich aktualisiert: 2026-10-23
 Die Herstellerangabe von 245 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 1,96 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 0,69 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
+
+## Stromkosten für dein Nutzungsszenario
+Zwei Auswahlen genügen. Die Beispielrechnung verwendet keine automatisch ermittelten Tarif- oder Nutzungsdaten.
+Beispiel: 8 h · 0,35 €/kWh
+
+###
+
+Ergebnis freiwillig kopieren
+
+### Beispielwerte ohne JavaScript
+Nur Beispiel: konstant Herstellerleistung und 0,35 €/kWh; 30 Tage mit gleicher Laufzeit. Kein aktueller Tarif und keine Prognose.
+
+| pro Tag | Energie/Tag | Kosten/Tag | 30 Tage |
+| --- | --- | --- | --- |
+| 4 h | 0,98 kWh | 0,34 € | 10,29 € |
+| 8 h | 1,96 kWh | 0,69 € | 20,58 € |
+| 12 h | 2,94 kWh | 1,03 € | 30,87 € |
+
+Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.
+Deine Auswahl bleibt im Browser. Es werden keine Laufzeit-, Tarif- oder Modellantworten übertragen. Kein Konto nötig. Teilen kopiert Text; es veröffentlicht nichts automatisch.
+Auch ohne JavaScript stehen Rechenbeispiele, Auswahlkriterien, Herstellerquellen und Grenzen vollständig auf dieser Seite.
 
 ## Was der Leistungswert bedeutet
 Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.

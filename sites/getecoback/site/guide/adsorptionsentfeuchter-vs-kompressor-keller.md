@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/adsorptionsentfeuch
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Kellertemperatur-Check: Kompressor oder Adsorption?
 
 Klare Wahl: Adsorptionsentfeuchter (Meaco DD8L Junior oder Trotec TTR 57 E). Kein Kompressor-Vereisen, konstanter Wasserentzug ab 1 °C; Hygrostat auf 55–60 % rF begrenzt die Laufzeit.

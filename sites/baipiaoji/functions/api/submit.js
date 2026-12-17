@@ -65,7 +65,20 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: true, code: 'already', bound_account: boundAccount });
     }
 
-    // 拦截无账号批量刷榜号（≥5 条同邮箱未登录批量投递需先注册验证厂商账户，不伤单站创始人与 1对1 AI 代投 Agent）
+    // 反垃圾机器刷榜与商业闭环门禁（2026-12-17）：85-90%+ 未登录 /submit 均系目录群发机器人。
+    // 免费普通队列（nofollow）须先登录 Fleet Google OAuth / 厂商账户验证真人；未登录或自动化代投可直接走 $29/$79 Creem 零人工极速自动上架（dofollow）。
+    if (!user && String(env?.BPJ_ALLOW_ANON_FREE_SUBMIT || '') !== '1') {
+      return json(
+        {
+          ok: false,
+          code: 'auth_required_for_free_queue',
+          tiers: ['fasttrack29', 'homepage79'],
+        },
+        401
+      );
+    }
+
+    // 兼容历史匿名测试模式下的同邮箱批量限流（≥5 条需绑账号）
     if (!user && email) {
       const prior = await env.HITS.prepare('SELECT COUNT(*) AS n FROM submissions WHERE LOWER(email) = ?').bind(email).first();
       if (Number(prior?.n || 0) >= BATCH_UNAUTHENTICATED_LIMIT) {

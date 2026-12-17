@@ -4,44 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizluefter-riecht-verbrannt.html
 
-Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Watt nach Raumgröße wählen (60–100 W pro m² je nach Dämmung) und per Thermostat takten lassen — Dauerlauf ist der teure Fehler.
-Kleine Räume
-
-### Schmidbauer Hybrid Pro 600 W
-Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Auch fürs Bad
-
-### Schmidbauer ISP T 700 W
-700 W, laut Hersteller für Feuchträume geeignet — die Antwort auf „Heizung fürs Bad“, ohne Heizlüfter-Dauerlauf.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Für die Person davor
-
-### Heizlüfter 300 Watt
-300 W sind für lokale Wärme gedacht, nicht zum Heizen eines ganzen Raums. Nicht selbst getestet; Leistung, Thermostat und Sicherheitshinweise am konkreten Modell prüfen.
-Aktuellen Preis bei Amazon prüfen * →
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Elektrische Direktwärme
-
-### Midea NTH20-17BR
-Keramik-Heizlüfter, keine Wärmepumpe. Leistungsstufen und Abschaltung am konkreten Modell prüfen; Kosten ergeben sich aus Leistungsaufnahme, Laufzeit und Stromtarif. Nicht selbst getestet.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-2-in-1
-
-### Klima mit Heizfunktion
-Kühlt im Sommer, heizt im Winter.
-Aktuellen Tagespreis prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
-
 ## Sicherheits-Diagnose nach Geruch & Beobachtung
 
 SOFORT AUSSCHALTEN & Netzstecker ziehen! Gerät nicht öffnen und nicht weiterbetreiben — Brandgefahr durch Lagerschaden, Kontaktwiderstand oder schmelzendes Gehäuse.

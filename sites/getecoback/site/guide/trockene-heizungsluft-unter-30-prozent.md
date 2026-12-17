@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trockene-heizungslu
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Raumfeuchte-Einordnung im deutschen Winter (20–21 °C Wohnraum)
 
 Sehr trockene Raumluft (Schleimhäute, Holzparkett & Musikinstrumente beachten). Zuerst prüfen, ob Fenster dauergekippt sind (Dauerlüften trocknet im Frost extrem aus!); danach ggf. Kaltverdunster mit Hygrostat auf 40–45 % begrenzen.

@@ -4,44 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/steckdosenthermostat-infrarotheizung-einstellen.html
 
-Preise schwanken, aktuellen Preis auf Amazon prüfen. Vorab das Wichtigste: Watt nach Raumgröße wählen (60–100 W pro m² je nach Dämmung) und per Thermostat takten lassen — Dauerlauf ist der teure Fehler.
-Kleine Räume
-
-### Schmidbauer Hybrid Pro 600 W
-Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Auch fürs Bad
-
-### Schmidbauer ISP T 700 W
-700 W, laut Hersteller für Feuchträume geeignet — die Antwort auf „Heizung fürs Bad“, ohne Heizlüfter-Dauerlauf.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Für die Person davor
-
-### Heizlüfter 300 Watt
-300 W sind für lokale Wärme gedacht, nicht zum Heizen eines ganzen Raums. Nicht selbst getestet; Leistung, Thermostat und Sicherheitshinweise am konkreten Modell prüfen.
-Aktuellen Preis bei Amazon prüfen * →
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Elektrische Direktwärme
-
-### Midea NTH20-17BR
-Keramik-Heizlüfter, keine Wärmepumpe. Leistungsstufen und Abschaltung am konkreten Modell prüfen; Kosten ergeben sich aus Leistungsaufnahme, Laufzeit und Stromtarif. Nicht selbst getestet.
-Tagespreis auf Amazon.de prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-2-in-1
-
-### Klima mit Heizfunktion
-Kühlt im Sommer, heizt im Winter.
-Aktuellen Tagespreis prüfen
-Aktuellen Preis & Verfügbarkeit auf Amazon.de prüfen *
-
-Methodik, Datenquellen & HinweiseAus öffentlichen Tests & Kundenbewertungen zusammengestellt — nicht selbst getestet.
-
 ## Schaltlast- & Stromkreis-Check (16 A / 230 V Haushaltskreis)
 
 ca. 1,3 – 2,6 A Stromaufnahme: Hohe Reserve an einer regulären 16-A-Wandsteckdose (3.500 W Orientierungsgrenze). Ideal für ein einzelnes Steckdosenthermostat.

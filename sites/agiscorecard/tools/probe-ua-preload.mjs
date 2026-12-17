@@ -12,8 +12,11 @@ if (typeof origFetch === 'function') {
         if (init?.headers) {
           for (const [k, v] of new Headers(init.headers).entries()) headers.set(k, v);
         }
-        if (!headers.has('user-agent')) {
+        const existingUa = headers.get('user-agent') || '';
+        if (!existingUa) {
           headers.set('user-agent', 'FleetAnalyticsProbe/1.0 (agi-deploy-verify)');
+        } else if (!existingUa.includes('FleetAnalyticsProbe/1.0')) {
+          headers.set('user-agent', `${existingUa} FleetAnalyticsProbe/1.0`);
         }
         return origFetch.call(this, input, { ...init, headers });
       }

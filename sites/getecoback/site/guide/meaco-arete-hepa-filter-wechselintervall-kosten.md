@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/meaco-arete-hepa-fi
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Typenschild-Zuordnung für MeacoDry Arete Ersatzfilter
 
 Passende Filtergröße: Kleines Format „Arete 10L / 12L H13 HEPA“ (oder Aktivkohle-Einsatz 10L/12L). One und Two nutzen in derselben Literklasse denselben Filterrahmen.

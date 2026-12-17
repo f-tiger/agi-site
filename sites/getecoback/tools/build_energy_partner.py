@@ -126,7 +126,8 @@ def render_block(calc_key: str, cfg: dict) -> str:
         f'<p class="eb-ep-main" data-ep-line></p>'
         f'<a class="eb-ep-cta" href="{escape(cta_href, quote=True)}" {cta_attrs}>{escape(cta_label)}</a>'
         f'<p class="eb-ep-meta">{escape(cfg["law_ref"])}: {escape(cfg["law_summary"])} '
-        f"Unverbindliche Orientierung anhand Arbeitspreis-Differenz (BDEW-Haushaltsmittel {bdew_str} ct/kWh vs. Neukunden-Referenz {new_ref_str} ct/kWh; Grundpreis, Boni und Preisgarantie separat prüfen).{escape(partner_disc)}</p>"
+        f"Unverbindliche Orientierung anhand Arbeitspreis-Differenz (BDEW-Haushaltsmittel {bdew_str} ct/kWh vs. Neukunden-Referenz {new_ref_str} ct/kWh; Grundpreis, Boni und Preisgarantie separat prüfen) — "
+        f"während gesetzliche Stromsteuer-/Umlageanpassungen im Haushalt netto oft nur ~38–53 €/Jahr ausmachen, liegt der Tarifhebel bei Haushalts- plus Heizstrom häufig beim Vielfachen.{escape(partner_disc)}</p>"
         f"</div>"
         f"<script>(function(){{"
         f"var C={js_cfg},box=document.getElementById('eb-energy-partner');"

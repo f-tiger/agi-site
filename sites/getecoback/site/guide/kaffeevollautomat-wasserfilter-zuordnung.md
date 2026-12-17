@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaffeevollautomat-w
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Wasserfilter-Zuordnung nach Marke & E-Nummer
 
 AquaClean CA6903/10 (Einzelfilter) oder CA6903/22 (Doppelpack). Vor dem Einsetzen Filter 5 Sekunden schütteln, 30 Sekunden kopfüber wässern und im Menü aktivieren.

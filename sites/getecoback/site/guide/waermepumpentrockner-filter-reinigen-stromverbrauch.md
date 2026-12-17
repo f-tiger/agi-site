@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/waermepumpentrockne
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Mehrverbrauch-Rechner bei verlängerten Trockengängen
 
 Jahresverbrauch bei 150 Ladungen: ca. 225 kWh (≈ 72 €/Jahr bei 32 ct/kWh). Flusensieb nach jedem Durchgang reinigen.

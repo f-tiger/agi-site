@@ -79,9 +79,38 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
 {
   const { sql, env } = setup();
 
-  // 1. Anonymous human founder submits 1 tool -> tagged 'human_browser'
+  // 0. Default production gate: unauthenticated human/bot POST /api/submit is blocked (401 auth_required_for_free_queue) with 0 D1 writes
+  for (const botPayload of [
+    {
+      name: 'Random SaaS Bot',
+      url: 'https://bot-wrapper-1.example.org',
+      note: 'Automated directory blast',
+      email: 'bot99@thereisnomoat.fyi',
+    },
+    {
+      name: 'Grokbot Delegate',
+      url: 'https://bot-wrapper-2.example.org',
+      note: 'AI directory blast',
+      email: 'founder77@mail.grokbot.com',
+    },
+  ]) {
+    const blocked = await submitRoute({
+      env,
+      request: mkReq('/api/submit', botPayload),
+    });
+    assert.equal(blocked.status, 401);
+    const blockedJson = await blocked.json();
+    assert.equal(blockedJson.ok, false);
+    assert.equal(blockedJson.code, 'auth_required_for_free_queue');
+    assert.deepEqual(blockedJson.tiers, ['fasttrack29', 'homepage79']);
+  }
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM submissions').get().n, 0);
+
+  const legacyAnonEnv = { ...env, BPJ_ALLOW_ANON_FREE_SUBMIT: '1' };
+
+  // 1. Historical pre-gate anonymous founder row -> tagged 'human_browser'
   const s1 = await submitRoute({
-    env,
+    env: legacyAnonEnv,
     request: mkReq('/api/submit', {
       name: 'Clean Audio AI',
       url: 'https://clean-audio.app',
@@ -95,9 +124,9 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   assert.equal(s1Json.bound_account, false);
   assert.equal(s1Json.submitter_class, 'human_browser');
 
-  // 2. Grokbot AI delegate agent submits 1 tool -> tagged 'ai_agent_delegate'
+  // 2. Grokbot AI delegate agent in legacy mode -> tagged 'ai_agent_delegate'
   const s2 = await submitRoute({
-    env,
+    env: legacyAnonEnv,
     request: mkReq('/api/submit', {
       name: 'Video2Text',
       url: 'https://video2text.co',
@@ -109,10 +138,10 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   assert.equal(s2Json.ok, true);
   assert.equal(s2Json.submitter_class, 'ai_agent_delegate');
 
-  // 3. Unauthenticated batch submitter hits 429 batch_requires_account on 6th tool
+  // 3. Unauthenticated batch submitter in legacy mode hits 429 batch_requires_account on 6th tool
   for (let i = 1; i <= 5; i++) {
     const r = await submitRoute({
-      env,
+      env: legacyAnonEnv,
       request: mkReq('/api/submit', {
         name: `Batch Tool ${i}`,
         url: `https://batch-${i}.example.org`,
@@ -123,7 +152,7 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
     assert.equal(r.status, 200);
   }
   const r6 = await submitRoute({
-    env,
+    env: legacyAnonEnv,
     request: mkReq('/api/submit', {
       name: 'Batch Tool 6',
       url: 'https://batch-6.example.org',

@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/comfee-mddf-16den7-
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## 3-Jahres-Nutzungsprofil: Comfee MDDF oder Meaco Arete?
 
 Empfehlung: MeacoDry Arete Two 12L oder One 20L. Mit 35–40 dB(A) spürbar wohnraumtauglicher als 46–49 dB(A), und rund 120 W geringere Leistungsaufnahme spart bei 0,37 €/kWh jedes Jahr spürbar Strom.

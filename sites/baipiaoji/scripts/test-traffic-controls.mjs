@@ -31,9 +31,12 @@ test('cached denial skips further database work',async()=>{
  let calls=0;const db={prepare(){calls++;throw Error('should not query');}};
  const r=await guardTraffic({request:req(),env:{HITS:db},next:()=>assert.fail()},{cache:{match:async()=>new Response('limited')}});assert.equal(r.status,429);assert.equal(calls,0);
 });
-test('concurrent duplicate submissions produce one queued row',async()=>{
+test('concurrent duplicate submissions produce one queued row while default unauthenticated submit is gated',async()=>{
  const HITS=db(),request=()=>req('/api/submit',JSON.stringify({name:'Fixture',url:'https://example.com/'}));
- const results=await Promise.all(Array.from({length:4},()=>submit({request:request(),env:{HITS}})));
+ const gated=await submit({request:request(),env:{HITS}});
+ assert.equal(gated.status,401);assert.equal((await gated.json()).code,'auth_required_for_free_queue');
+ assert.equal(HITS.sqlite.prepare('SELECT count(*) n FROM submissions').get().n,0);
+ const results=await Promise.all(Array.from({length:4},()=>submit({request:request(),env:{HITS,BPJ_ALLOW_ANON_FREE_SUBMIT:'1'}})));
  assert.ok(results.every(r=>r.status===200));assert.equal(HITS.sqlite.prepare('SELECT count(*) n FROM submissions').get().n,1);
 });
 test('quality classes stay observations; aggregate endpoint excludes partial today and missing data is unknown',async()=>{

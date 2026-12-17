@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaercher-sc3-sc1-en
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Kärcher-Dampfreiniger Kartuschen-Check
 
 Passende Kartusche: 2.863-018.0 (EAN 4054278026213). Hinweis: Beim Neugerät liegt bereits eine Kartusche im Karton — erst bei Wechselanzeige nachkaufen.

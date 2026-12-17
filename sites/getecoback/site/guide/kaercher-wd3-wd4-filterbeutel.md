@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaercher-wd3-wd4-fi
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Kärcher WD-Typenschild & Einsatz-Prüfer
 
 Passender Vliesfilterbeutel: KFI 357 (Teilenr. 2.863-314.0, EAN 4054278777689, 4er-Pack).

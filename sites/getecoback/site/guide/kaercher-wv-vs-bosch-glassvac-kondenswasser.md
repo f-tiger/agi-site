@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaercher-wv-vs-bosc
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Düsenbreiten-Check für deine Fensterscheiben
 
 Klare Wahl: Bosch GlassVAC Set (06008B7000) — enthält ab Werk die schmale 133-mm- UND die 266-mm-Saugdüse. Kärchers schmale Düse misst 170 mm und klemmt unter 175 mm.

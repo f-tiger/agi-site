@@ -531,16 +531,21 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
     try {
       const healRes = await fetchImpl('https://baipiaoji.com/api/ad-web3-watch', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${adsWatchSecret}` },
+        headers: {
+          Authorization: `Bearer ${adsWatchSecret}`,
+          'User-Agent': PROBE_UA,
+        },
         signal: AbortSignal.timeout(30000),
       });
       if (healRes.ok) {
         actionsTaken.push('auto_healed_bpj_web3_watch_heartbeat');
         const r2 = await fetchImpl('https://baipiaoji.com/api/ads?doctor=1', {
-          headers: { Accept: 'application/json' },
+          headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
           signal: AbortSignal.timeout(12000),
         });
         if (r2.ok) bpjDoctor = await r2.json();
+      } else {
+        alerts.push(`bpj_web3_auto_heal_http_${healRes.status}`);
       }
     } catch {
       alerts.push('bpj_web3_auto_heal_failed');
@@ -863,7 +868,7 @@ export async function maybeDispatchSTierOutreach({
     accountId,
     databaseId,
     cfApiToken,
-    sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800",
+    sql: "SELECT id, name, url, email, note, created, account_id, submitter_class FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' AND ((account_id IS NOT NULL AND account_id != '') OR submitter_class = 'authenticated_founder') ORDER BY id DESC LIMIT 800",
     fetchImpl,
   });
 

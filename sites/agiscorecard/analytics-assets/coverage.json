@@ -1,0 +1,1782 @@
+{
+  "site": "agi",
+  "hosts": [
+    "agiscorecard.com"
+  ],
+  "measurementId": "G-FZXLMBB5QB",
+  "version": "baa85eb672f2",
+  "assets": [
+    "consent.mjs",
+    "collector.mjs",
+    "consent.css",
+    "frame.html",
+    "frame-loader.mjs",
+    "business.mjs",
+    "legacy.mjs",
+    "campaign.mjs",
+    "engagement.mjs",
+    "registry.mjs"
+  ],
+  "records": [
+    {
+      "file": "404.html",
+      "mode": "excluded",
+      "reason": "probe-or-error"
+    },
+    {
+      "file": "about.html",
+      "url": "https://agiscorecard.com/about",
+      "mode": "consent"
+    },
+    {
+      "file": "advertise.html",
+      "url": "https://agiscorecard.com/advertise",
+      "mode": "consent"
+    },
+    {
+      "file": "agents/index.html",
+      "url": "https://agiscorecard.com/agents/",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-2027-resolution.html",
+      "url": "https://agiscorecard.com/agi-2027-resolution",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-odds-vs-evidence.html",
+      "url": "https://agiscorecard.com/agi-odds-vs-evidence",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-prediction-markets.html",
+      "url": "https://agiscorecard.com/agi-prediction-markets",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-questions.html",
+      "url": "https://agiscorecard.com/agi-questions",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-test.html",
+      "url": "https://agiscorecard.com/agi-test",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-type/accelerationist.html",
+      "url": "https://agiscorecard.com/agi-type/accelerationist",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-type/contrarian.html",
+      "url": "https://agiscorecard.com/agi-type/contrarian",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-type/realist.html",
+      "url": "https://agiscorecard.com/agi-type/realist",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-type/skeptic.html",
+      "url": "https://agiscorecard.com/agi-type/skeptic",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-type/true-believer.html",
+      "url": "https://agiscorecard.com/agi-type/true-believer",
+      "mode": "consent"
+    },
+    {
+      "file": "agi-vs-superintelligence.html",
+      "url": "https://agiscorecard.com/agi-vs-superintelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-2027-scenario-explained.html",
+      "url": "https://agiscorecard.com/ai-2027-scenario-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-and-your-job.html",
+      "url": "https://agiscorecard.com/ai-and-your-job",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-capex-trillion-dollar.html",
+      "url": "https://agiscorecard.com/ai-capex-trillion-dollar",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-futures.html",
+      "url": "https://agiscorecard.com/ai-futures",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-infrastructure.html",
+      "url": "https://agiscorecard.com/ai-infrastructure",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-job-risk-check.html",
+      "url": "https://agiscorecard.com/ai-job-risk-check",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-progress-2026-so-far.html",
+      "url": "https://agiscorecard.com/ai-progress-2026-so-far",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-stock-exposure.html",
+      "url": "https://agiscorecard.com/ai-stock-exposure",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-tools.html",
+      "url": "https://agiscorecard.com/ai-tools",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-trading-ledger.html",
+      "url": "https://agiscorecard.com/ai-trading-ledger",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-vs-human-intelligence.html",
+      "url": "https://agiscorecard.com/ai-vs-human-intelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "ai-weekly-report.html",
+      "url": "https://agiscorecard.com/ai-weekly-report",
+      "mode": "consent"
+    },
+    {
+      "file": "altman-vs-amodei-agi.html",
+      "url": "https://agiscorecard.com/altman-vs-amodei-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "altman-vs-musk-agi.html",
+      "url": "https://agiscorecard.com/altman-vs-musk-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "amodei-white-collar-bloodbath-prediction.html",
+      "url": "https://agiscorecard.com/amodei-white-collar-bloodbath-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "analytics-assets/frame.html",
+      "mode": "excluded",
+      "reason": "internal-analytics-frame"
+    },
+    {
+      "file": "are-ai-scaling-laws-dead.html",
+      "url": "https://agiscorecard.com/are-ai-scaling-laws-dead",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-fund-collapse.html",
+      "url": "https://agiscorecard.com/aschenbrenner-fund-collapse",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-q3-2026-letter.html",
+      "url": "https://agiscorecard.com/aschenbrenner-q3-2026-letter",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-timeline.html",
+      "url": "https://agiscorecard.com/aschenbrenner-timeline",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-vs-hassabis.html",
+      "url": "https://agiscorecard.com/aschenbrenner-vs-hassabis",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-vs-metaculus.html",
+      "url": "https://agiscorecard.com/aschenbrenner-vs-metaculus",
+      "mode": "consent"
+    },
+    {
+      "file": "aschenbrenner-vs-musk.html",
+      "url": "https://agiscorecard.com/aschenbrenner-vs-musk",
+      "mode": "consent"
+    },
+    {
+      "file": "audits.html",
+      "url": "https://agiscorecard.com/audits",
+      "mode": "consent"
+    },
+    {
+      "file": "badge.html",
+      "url": "https://agiscorecard.com/badge",
+      "mode": "consent"
+    },
+    {
+      "file": "calibration.html",
+      "url": "https://agiscorecard.com/calibration",
+      "mode": "consent"
+    },
+    {
+      "file": "can-ai-replace-knowledge-workers.html",
+      "url": "https://agiscorecard.com/can-ai-replace-knowledge-workers",
+      "mode": "consent"
+    },
+    {
+      "file": "capital-radar/account.html",
+      "mode": "excluded",
+      "reason": "private-account-portal"
+    },
+    {
+      "file": "capital-radar-about.html",
+      "url": "https://agiscorecard.com/capital-radar-about",
+      "mode": "consent"
+    },
+    {
+      "file": "changelog.html",
+      "url": "https://agiscorecard.com/changelog",
+      "mode": "consent"
+    },
+    {
+      "file": "cn.html",
+      "url": "https://agiscorecard.com/cn",
+      "mode": "consent"
+    },
+    {
+      "file": "create.html",
+      "url": "https://agiscorecard.com/create",
+      "mode": "consent"
+    },
+    {
+      "file": "dario-amodei-agi-prediction.html",
+      "url": "https://agiscorecard.com/dario-amodei-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "de/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/de/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "de/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/de/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "de/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/de/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "de/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/de/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "de/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/de/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "de/what-is-agi.html",
+      "url": "https://agiscorecard.com/de/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "de/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/de/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "de/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/de/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "de/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/de/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "de/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/de/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "deepseek-vs-openai-gap.html",
+      "url": "https://agiscorecard.com/deepseek-vs-openai-gap",
+      "mode": "consent"
+    },
+    {
+      "file": "delivery/skillshield-pack.html",
+      "mode": "excluded",
+      "reason": "private-purchase-delivery"
+    },
+    {
+      "file": "demis-hassabis-agi-prediction.html",
+      "url": "https://agiscorecard.com/demis-hassabis-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "do-ai-trading-agents-work.html",
+      "url": "https://agiscorecard.com/do-ai-trading-agents-work",
+      "mode": "consent"
+    },
+    {
+      "file": "does-ai-slowdown-change-agi-2027.html",
+      "url": "https://agiscorecard.com/does-ai-slowdown-change-agi-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "does-copying-13f-work.html",
+      "url": "https://agiscorecard.com/does-copying-13f-work",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/clip-service.html",
+      "url": "https://agiscorecard.com/earn/cases/clip-service",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/faq-automation.html",
+      "url": "https://agiscorecard.com/earn/cases/faq-automation",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/launch-acceptance.html",
+      "url": "https://agiscorecard.com/earn/cases/launch-acceptance",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/product-visuals.html",
+      "url": "https://agiscorecard.com/earn/cases/product-visuals",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/subtitle-localization.html",
+      "url": "https://agiscorecard.com/earn/cases/subtitle-localization",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/tiktok-ad-brief.html",
+      "url": "https://agiscorecard.com/earn/cases/tiktok-ad-brief",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/tiktok-effect-prototype.html",
+      "url": "https://agiscorecard.com/earn/cases/tiktok-effect-prototype",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/tutorial-production.html",
+      "url": "https://agiscorecard.com/earn/cases/tutorial-production",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/cases/workflow-maintenance.html",
+      "url": "https://agiscorecard.com/earn/cases/workflow-maintenance",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/delivery-lab.html",
+      "url": "https://agiscorecard.com/earn/delivery-lab",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/method.html",
+      "url": "https://agiscorecard.com/earn/method",
+      "mode": "consent"
+    },
+    {
+      "file": "earn/open-source.html",
+      "url": "https://agiscorecard.com/earn/open-source",
+      "mode": "consent"
+    },
+    {
+      "file": "earn.html",
+      "url": "https://agiscorecard.com/earn",
+      "mode": "consent"
+    },
+    {
+      "file": "elon-musk-agi-prediction.html",
+      "url": "https://agiscorecard.com/elon-musk-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "es/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/es/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "es/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/es/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "es/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/es/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "es/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/es/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "es/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/es/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "es/what-is-agi.html",
+      "url": "https://agiscorecard.com/es/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "es/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/es/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "es/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/es/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "es/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/es/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "es/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/es/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "eu-ai-act-what-applies-now.html",
+      "url": "https://agiscorecard.com/eu-ai-act-what-applies-now",
+      "mode": "consent"
+    },
+    {
+      "file": "experiments.html",
+      "url": "https://agiscorecard.com/experiments",
+      "mode": "consent"
+    },
+    {
+      "file": "for-agents.html",
+      "url": "https://agiscorecard.com/for-agents",
+      "mode": "consent"
+    },
+    {
+      "file": "forecaster-leaderboard.html",
+      "url": "https://agiscorecard.com/forecaster-leaderboard",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/fr/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/fr/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/fr/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/fr/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/fr/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/what-is-agi.html",
+      "url": "https://agiscorecard.com/fr/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/fr/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/fr/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/fr/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "fr/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/fr/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet/aschenbrenner.html",
+      "url": "https://agiscorecard.com/future-bet/aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet/hassabis.html",
+      "url": "https://agiscorecard.com/future-bet/hassabis",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet/metaculus.html",
+      "url": "https://agiscorecard.com/future-bet/metaculus",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet/musk.html",
+      "url": "https://agiscorecard.com/future-bet/musk",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet/survey.html",
+      "url": "https://agiscorecard.com/future-bet/survey",
+      "mode": "consent"
+    },
+    {
+      "file": "future-bet.html",
+      "url": "https://agiscorecard.com/future-bet",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/agent-coordination.html",
+      "url": "https://agiscorecard.com/future-guide/agent-coordination",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/agent-permissions.html",
+      "url": "https://agiscorecard.com/future-guide/agent-permissions",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/agents-recover.html",
+      "url": "https://agiscorecard.com/future-guide/agents-recover",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/agents-take-time.html",
+      "url": "https://agiscorecard.com/future-guide/agents-take-time",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/ai-work-organization.html",
+      "url": "https://agiscorecard.com/future-guide/ai-work-organization",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/career-change-together.html",
+      "url": "https://agiscorecard.com/future-guide/career-change-together",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/creative-control.html",
+      "url": "https://agiscorecard.com/future-guide/creative-control",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/delegate-keep-judgment.html",
+      "url": "https://agiscorecard.com/future-guide/delegate-keep-judgment",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/deployable-trust.html",
+      "url": "https://agiscorecard.com/future-guide/deployable-trust",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/distribution-opportunity.html",
+      "url": "https://agiscorecard.com/future-guide/distribution-opportunity",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/domain-knowledge.html",
+      "url": "https://agiscorecard.com/future-guide/domain-knowledge",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/durable-skills.html",
+      "url": "https://agiscorecard.com/future-guide/durable-skills",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/evaluate-your-task.html",
+      "url": "https://agiscorecard.com/future-guide/evaluate-your-task",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/fast-ai-progress.html",
+      "url": "https://agiscorecard.com/future-guide/fast-ai-progress",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/feedback-before-answers.html",
+      "url": "https://agiscorecard.com/future-guide/feedback-before-answers",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/improvement-bottlenecks.html",
+      "url": "https://agiscorecard.com/future-guide/improvement-bottlenecks",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/interactive-worlds.html",
+      "url": "https://agiscorecard.com/future-guide/interactive-worlds",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/learn-by-making.html",
+      "url": "https://agiscorecard.com/future-guide/learn-by-making",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/learning-needs-people.html",
+      "url": "https://agiscorecard.com/future-guide/learning-needs-people",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/learning-with-ai.html",
+      "url": "https://agiscorecard.com/future-guide/learning-with-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/many-models.html",
+      "url": "https://agiscorecard.com/future-guide/many-models",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/method.html",
+      "url": "https://agiscorecard.com/future-guide/method",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/metrics-versus-progress.html",
+      "url": "https://agiscorecard.com/future-guide/metrics-versus-progress",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/mutable-software.html",
+      "url": "https://agiscorecard.com/future-guide/mutable-software",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/prototype-together.html",
+      "url": "https://agiscorecard.com/future-guide/prototype-together",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/requirements-still-matter.html",
+      "url": "https://agiscorecard.com/future-guide/requirements-still-matter",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/safety-is-engineering.html",
+      "url": "https://agiscorecard.com/future-guide/safety-is-engineering",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/simulation-gap.html",
+      "url": "https://agiscorecard.com/future-guide/simulation-gap",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/small-decisions.html",
+      "url": "https://agiscorecard.com/future-guide/small-decisions",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/software-judgment.html",
+      "url": "https://agiscorecard.com/future-guide/software-judgment",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide/test-failure-cases.html",
+      "url": "https://agiscorecard.com/future-guide/test-failure-cases",
+      "mode": "consent"
+    },
+    {
+      "file": "future-guide.html",
+      "url": "https://agiscorecard.com/future-guide",
+      "mode": "consent"
+    },
+    {
+      "file": "gdpval-explained.html",
+      "url": "https://agiscorecard.com/gdpval-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "grader-consensus.html",
+      "url": "https://agiscorecard.com/grader-consensus",
+      "mode": "consent"
+    },
+    {
+      "file": "how-close-is-agi.html",
+      "url": "https://agiscorecard.com/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "how-fast-is-ai-improving.html",
+      "url": "https://agiscorecard.com/how-fast-is-ai-improving",
+      "mode": "consent"
+    },
+    {
+      "file": "how-will-we-know-agi-arrived.html",
+      "url": "https://agiscorecard.com/how-will-we-know-agi-arrived",
+      "mode": "consent"
+    },
+    {
+      "file": "index.html",
+      "url": "https://agiscorecard.com/",
+      "mode": "consent"
+    },
+    {
+      "file": "intelligence-explosion-2027.html",
+      "url": "https://agiscorecard.com/intelligence-explosion-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "invest/cathie-wood.html",
+      "url": "https://agiscorecard.com/invest/cathie-wood",
+      "mode": "consent"
+    },
+    {
+      "file": "invest/warren-buffett.html",
+      "url": "https://agiscorecard.com/invest/warren-buffett",
+      "mode": "consent"
+    },
+    {
+      "file": "invest.html",
+      "url": "https://agiscorecard.com/invest",
+      "mode": "consent"
+    },
+    {
+      "file": "is-agi-inevitable.html",
+      "url": "https://agiscorecard.com/is-agi-inevitable",
+      "mode": "consent"
+    },
+    {
+      "file": "is-agi-just-hype.html",
+      "url": "https://agiscorecard.com/is-agi-just-hype",
+      "mode": "consent"
+    },
+    {
+      "file": "is-ai-compute-still-scaling.html",
+      "url": "https://agiscorecard.com/is-ai-compute-still-scaling",
+      "mode": "consent"
+    },
+    {
+      "file": "is-ai-music-good-enough.html",
+      "url": "https://agiscorecard.com/is-ai-music-good-enough",
+      "mode": "consent"
+    },
+    {
+      "file": "is-chatgpt-agi.html",
+      "url": "https://agiscorecard.com/is-chatgpt-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "is-claude-getting-dumber.html",
+      "url": "https://agiscorecard.com/is-claude-getting-dumber",
+      "mode": "consent"
+    },
+    {
+      "file": "is-nvidia-overvalued.html",
+      "url": "https://agiscorecard.com/is-nvidia-overvalued",
+      "mode": "consent"
+    },
+    {
+      "file": "is-the-ai-capex-a-bubble.html",
+      "url": "https://agiscorecard.com/is-the-ai-capex-a-bubble",
+      "mode": "consent"
+    },
+    {
+      "file": "it/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/it/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "it/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/it/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "it/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/it/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "it/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/it/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "it/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/it/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "it/what-is-agi.html",
+      "url": "https://agiscorecard.com/it/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "it/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/it/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "it/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/it/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "it/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/it/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "it/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/it/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/ja/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/ja/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/ja/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/ja/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/ja/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/what-is-agi.html",
+      "url": "https://agiscorecard.com/ja/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/ja/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/ja/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/ja/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "ja/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/ja/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "jarvis.html",
+      "url": "https://agiscorecard.com/jarvis",
+      "mode": "consent"
+    },
+    {
+      "file": "justin-sun-2013-bitcoin-story.html",
+      "url": "https://agiscorecard.com/justin-sun-2013-bitcoin-story",
+      "mode": "consent"
+    },
+    {
+      "file": "karpathy-agi-prediction.html",
+      "url": "https://agiscorecard.com/karpathy-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "karpathy-vs-altman-agi.html",
+      "url": "https://agiscorecard.com/karpathy-vs-altman-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/ko/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/ko/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/ko/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/ko/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/ko/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/what-is-agi.html",
+      "url": "https://agiscorecard.com/ko/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/ko/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/ko/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/ko/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "ko/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/ko/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "matrix-odds.html",
+      "url": "https://agiscorecard.com/matrix-odds",
+      "mode": "consent"
+    },
+    {
+      "file": "mentor.html",
+      "url": "https://agiscorecard.com/mentor",
+      "mode": "consent"
+    },
+    {
+      "file": "musk-vs-hassabis-agi.html",
+      "url": "https://agiscorecard.com/musk-vs-hassabis-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "narrow-vs-general-ai.html",
+      "url": "https://agiscorecard.com/narrow-vs-general-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "paradigm-experiment.html",
+      "url": "https://agiscorecard.com/paradigm-experiment",
+      "mode": "consent"
+    },
+    {
+      "file": "portfolio-tracker.html",
+      "url": "https://agiscorecard.com/portfolio-tracker",
+      "mode": "consent"
+    },
+    {
+      "file": "prediction-receipts.html",
+      "url": "https://agiscorecard.com/prediction-receipts",
+      "mode": "consent"
+    },
+    {
+      "file": "privacy.html",
+      "url": "https://agiscorecard.com/privacy",
+      "mode": "consent"
+    },
+    {
+      "file": "progress-index.html",
+      "url": "https://agiscorecard.com/progress-index",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/pt/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/pt/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/pt/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/pt/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/pt/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/what-is-agi.html",
+      "url": "https://agiscorecard.com/pt/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/pt/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/pt/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/pt/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "pt/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/pt/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "relay-demo.html",
+      "url": "https://agiscorecard.com/relay-demo",
+      "mode": "consent"
+    },
+    {
+      "file": "sam-altman-agi-prediction.html",
+      "url": "https://agiscorecard.com/sam-altman-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "search.html",
+      "url": "https://agiscorecard.com/search",
+      "mode": "consent"
+    },
+    {
+      "file": "situational-awareness-predictions.html",
+      "url": "https://agiscorecard.com/situational-awareness-predictions",
+      "mode": "consent"
+    },
+    {
+      "file": "situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "situational-awareness-vs-ai-2027.html",
+      "url": "https://agiscorecard.com/situational-awareness-vs-ai-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "skill.html",
+      "url": "https://agiscorecard.com/skill",
+      "mode": "consent"
+    },
+    {
+      "file": "skillshield.html",
+      "url": "https://agiscorecard.com/skillshield",
+      "mode": "consent"
+    },
+    {
+      "file": "swe-bench-explained.html",
+      "url": "https://agiscorecard.com/swe-bench-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "tianya.html",
+      "url": "https://agiscorecard.com/tianya",
+      "mode": "consent"
+    },
+    {
+      "file": "two-year-scorecard.html",
+      "url": "https://agiscorecard.com/two-year-scorecard.html",
+      "mode": "consent"
+    },
+    {
+      "file": "us-china-ai-arms-race.html",
+      "url": "https://agiscorecard.com/us-china-ai-arms-race",
+      "mode": "consent"
+    },
+    {
+      "file": "was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "what-is-agi.html",
+      "url": "https://agiscorecard.com/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "what-is-b-ai.html",
+      "url": "https://agiscorecard.com/what-is-b-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "what-is-superintelligence.html",
+      "url": "https://agiscorecard.com/what-is-superintelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "what-is-the-singularity.html",
+      "url": "https://agiscorecard.com/what-is-the-singularity",
+      "mode": "consent"
+    },
+    {
+      "file": "what-is-unhobbling-ai.html",
+      "url": "https://agiscorecard.com/what-is-unhobbling-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "what-jobs-are-safe-from-ai.html",
+      "url": "https://agiscorecard.com/what-jobs-are-safe-from-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "which-agent-protocols-are-actually-used.html",
+      "url": "https://agiscorecard.com/which-agent-protocols-are-actually-used",
+      "mode": "consent"
+    },
+    {
+      "file": "who-is-building-agi.html",
+      "url": "https://agiscorecard.com/who-is-building-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "widget.html",
+      "mode": "excluded",
+      "reason": "embedded-widget"
+    },
+    {
+      "file": "will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "will-ai-cause-mass-unemployment.html",
+      "url": "https://agiscorecard.com/will-ai-cause-mass-unemployment",
+      "mode": "consent"
+    },
+    {
+      "file": "will-ai-replace-programmers.html",
+      "url": "https://agiscorecard.com/will-ai-replace-programmers",
+      "mode": "consent"
+    },
+    {
+      "file": "will-ai-take-over.html",
+      "url": "https://agiscorecard.com/will-ai-take-over",
+      "mode": "consent"
+    },
+    {
+      "file": "will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/will-china-beat-us-to-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "will-the-us-government-build-agi.html",
+      "url": "https://agiscorecard.com/will-the-us-government-build-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "will-there-be-superintelligence.html",
+      "url": "https://agiscorecard.com/will-there-be-superintelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "your-agi-timeline.html",
+      "url": "https://agiscorecard.com/your-agi-timeline",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agents/index.html",
+      "url": "https://agiscorecard.com/zh/agents/",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-test.html",
+      "url": "https://agiscorecard.com/zh/agi-test",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-type/accelerationist.html",
+      "url": "https://agiscorecard.com/zh/agi-type/accelerationist",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-type/contrarian.html",
+      "url": "https://agiscorecard.com/zh/agi-type/contrarian",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-type/realist.html",
+      "url": "https://agiscorecard.com/zh/agi-type/realist",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-type/skeptic.html",
+      "url": "https://agiscorecard.com/zh/agi-type/skeptic",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-type/true-believer.html",
+      "url": "https://agiscorecard.com/zh/agi-type/true-believer",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/agi-vs-superintelligence.html",
+      "url": "https://agiscorecard.com/zh/agi-vs-superintelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-and-your-job.html",
+      "url": "https://agiscorecard.com/zh/ai-and-your-job",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-futures.html",
+      "url": "https://agiscorecard.com/zh/ai-futures",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-infrastructure.html",
+      "url": "https://agiscorecard.com/zh/ai-infrastructure",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-job-risk-check.html",
+      "url": "https://agiscorecard.com/zh/ai-job-risk-check",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-orders-of-magnitude-explained.html",
+      "url": "https://agiscorecard.com/zh/ai-orders-of-magnitude-explained",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-stock-exposure.html",
+      "url": "https://agiscorecard.com/zh/ai-stock-exposure",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-tools.html",
+      "url": "https://agiscorecard.com/zh/ai-tools",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-vs-human-intelligence.html",
+      "url": "https://agiscorecard.com/zh/ai-vs-human-intelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/ai-weekly-report.html",
+      "url": "https://agiscorecard.com/zh/ai-weekly-report",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/aschenbrenner-q3-2026-letter.html",
+      "url": "https://agiscorecard.com/zh/aschenbrenner-q3-2026-letter",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/audits.html",
+      "url": "https://agiscorecard.com/zh/audits",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/create.html",
+      "url": "https://agiscorecard.com/zh/create",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/deepseek-vs-openai-gap.html",
+      "url": "https://agiscorecard.com/zh/deepseek-vs-openai-gap",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/did-open-source-ai-fade.html",
+      "url": "https://agiscorecard.com/zh/did-open-source-ai-fade",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/does-copying-13f-work.html",
+      "url": "https://agiscorecard.com/zh/does-copying-13f-work",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/clip-service.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/clip-service",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/faq-automation.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/faq-automation",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/launch-acceptance.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/launch-acceptance",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/product-visuals.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/product-visuals",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/subtitle-localization.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/subtitle-localization",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/tiktok-ad-brief.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/tiktok-ad-brief",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/tiktok-effect-prototype.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/tiktok-effect-prototype",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/tutorial-production.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/tutorial-production",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/cases/workflow-maintenance.html",
+      "url": "https://agiscorecard.com/zh/earn/cases/workflow-maintenance",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/delivery-lab.html",
+      "url": "https://agiscorecard.com/zh/earn/delivery-lab",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/method.html",
+      "url": "https://agiscorecard.com/zh/earn/method",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn/open-source.html",
+      "url": "https://agiscorecard.com/zh/earn/open-source",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/earn.html",
+      "url": "https://agiscorecard.com/zh/earn",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/elon-musk-agi-prediction.html",
+      "url": "https://agiscorecard.com/zh/elon-musk-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-bet.html",
+      "url": "https://agiscorecard.com/zh/future-bet",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/agent-coordination.html",
+      "url": "https://agiscorecard.com/zh/future-guide/agent-coordination",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/agent-permissions.html",
+      "url": "https://agiscorecard.com/zh/future-guide/agent-permissions",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/agents-recover.html",
+      "url": "https://agiscorecard.com/zh/future-guide/agents-recover",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/agents-take-time.html",
+      "url": "https://agiscorecard.com/zh/future-guide/agents-take-time",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/ai-work-organization.html",
+      "url": "https://agiscorecard.com/zh/future-guide/ai-work-organization",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/career-change-together.html",
+      "url": "https://agiscorecard.com/zh/future-guide/career-change-together",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/creative-control.html",
+      "url": "https://agiscorecard.com/zh/future-guide/creative-control",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/delegate-keep-judgment.html",
+      "url": "https://agiscorecard.com/zh/future-guide/delegate-keep-judgment",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/deployable-trust.html",
+      "url": "https://agiscorecard.com/zh/future-guide/deployable-trust",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/distribution-opportunity.html",
+      "url": "https://agiscorecard.com/zh/future-guide/distribution-opportunity",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/domain-knowledge.html",
+      "url": "https://agiscorecard.com/zh/future-guide/domain-knowledge",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/durable-skills.html",
+      "url": "https://agiscorecard.com/zh/future-guide/durable-skills",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/evaluate-your-task.html",
+      "url": "https://agiscorecard.com/zh/future-guide/evaluate-your-task",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/fast-ai-progress.html",
+      "url": "https://agiscorecard.com/zh/future-guide/fast-ai-progress",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/feedback-before-answers.html",
+      "url": "https://agiscorecard.com/zh/future-guide/feedback-before-answers",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/improvement-bottlenecks.html",
+      "url": "https://agiscorecard.com/zh/future-guide/improvement-bottlenecks",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/interactive-worlds.html",
+      "url": "https://agiscorecard.com/zh/future-guide/interactive-worlds",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/learn-by-making.html",
+      "url": "https://agiscorecard.com/zh/future-guide/learn-by-making",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/learning-needs-people.html",
+      "url": "https://agiscorecard.com/zh/future-guide/learning-needs-people",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/learning-with-ai.html",
+      "url": "https://agiscorecard.com/zh/future-guide/learning-with-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/many-models.html",
+      "url": "https://agiscorecard.com/zh/future-guide/many-models",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/method.html",
+      "url": "https://agiscorecard.com/zh/future-guide/method",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/metrics-versus-progress.html",
+      "url": "https://agiscorecard.com/zh/future-guide/metrics-versus-progress",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/mutable-software.html",
+      "url": "https://agiscorecard.com/zh/future-guide/mutable-software",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/prototype-together.html",
+      "url": "https://agiscorecard.com/zh/future-guide/prototype-together",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/requirements-still-matter.html",
+      "url": "https://agiscorecard.com/zh/future-guide/requirements-still-matter",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/safety-is-engineering.html",
+      "url": "https://agiscorecard.com/zh/future-guide/safety-is-engineering",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/simulation-gap.html",
+      "url": "https://agiscorecard.com/zh/future-guide/simulation-gap",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/small-decisions.html",
+      "url": "https://agiscorecard.com/zh/future-guide/small-decisions",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/software-judgment.html",
+      "url": "https://agiscorecard.com/zh/future-guide/software-judgment",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide/test-failure-cases.html",
+      "url": "https://agiscorecard.com/zh/future-guide/test-failure-cases",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/future-guide.html",
+      "url": "https://agiscorecard.com/zh/future-guide",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/how-close-is-agi.html",
+      "url": "https://agiscorecard.com/zh/how-close-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/how-fast-is-ai-improving.html",
+      "url": "https://agiscorecard.com/zh/how-fast-is-ai-improving",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/how-will-we-know-agi-arrived.html",
+      "url": "https://agiscorecard.com/zh/how-will-we-know-agi-arrived",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/invest.html",
+      "url": "https://agiscorecard.com/zh/invest",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/is-agi-inevitable.html",
+      "url": "https://agiscorecard.com/zh/is-agi-inevitable",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/is-agi-just-hype.html",
+      "url": "https://agiscorecard.com/zh/is-agi-just-hype",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/is-chatgpt-agi.html",
+      "url": "https://agiscorecard.com/zh/is-chatgpt-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/jarvis.html",
+      "url": "https://agiscorecard.com/zh/jarvis",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/justin-sun-2013.html",
+      "url": "https://agiscorecard.com/zh/justin-sun-2013",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/matrix-odds.html",
+      "url": "https://agiscorecard.com/zh/matrix-odds",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/mentor.html",
+      "url": "https://agiscorecard.com/zh/mentor",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/narrow-vs-general-ai.html",
+      "url": "https://agiscorecard.com/zh/narrow-vs-general-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/paradigm-experiment.html",
+      "url": "https://agiscorecard.com/zh/paradigm-experiment",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/portfolio-tracker.html",
+      "url": "https://agiscorecard.com/zh/portfolio-tracker",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/progress-index.html",
+      "url": "https://agiscorecard.com/zh/progress-index",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/relay-demo.html",
+      "url": "https://agiscorecard.com/zh/relay-demo",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/sam-altman-agi-prediction.html",
+      "url": "https://agiscorecard.com/zh/sam-altman-agi-prediction",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/situational-awareness-summary.html",
+      "url": "https://agiscorecard.com/zh/situational-awareness-summary",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/skillshield.html",
+      "url": "https://agiscorecard.com/zh/skillshield",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/tianya-research.html",
+      "url": "https://agiscorecard.com/zh/tianya-research",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/tianya.html",
+      "url": "https://agiscorecard.com/zh/tianya",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/us-china-ai-arms-race.html",
+      "url": "https://agiscorecard.com/zh/us-china-ai-arms-race",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/was-aschenbrenner-right.html",
+      "url": "https://agiscorecard.com/zh/was-aschenbrenner-right",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-is-agi.html",
+      "url": "https://agiscorecard.com/zh/what-is-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-is-b-ai.html",
+      "url": "https://agiscorecard.com/zh/what-is-b-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-is-pandaai.html",
+      "url": "https://agiscorecard.com/zh/what-is-pandaai",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-is-superintelligence.html",
+      "url": "https://agiscorecard.com/zh/what-is-superintelligence",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-is-the-singularity.html",
+      "url": "https://agiscorecard.com/zh/what-is-the-singularity",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/what-jobs-are-safe-from-ai.html",
+      "url": "https://agiscorecard.com/zh/what-jobs-are-safe-from-ai",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/when-will-agi-arrive.html",
+      "url": "https://agiscorecard.com/zh/when-will-agi-arrive",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/who-is-building-agi.html",
+      "url": "https://agiscorecard.com/zh/who-is-building-agi",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/who-is-leopold-aschenbrenner.html",
+      "url": "https://agiscorecard.com/zh/who-is-leopold-aschenbrenner",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/will-agi-arrive-2027.html",
+      "url": "https://agiscorecard.com/zh/will-agi-arrive-2027",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/will-ai-cause-mass-unemployment.html",
+      "url": "https://agiscorecard.com/zh/will-ai-cause-mass-unemployment",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/will-ai-replace-programmers.html",
+      "url": "https://agiscorecard.com/zh/will-ai-replace-programmers",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/will-ai-take-over.html",
+      "url": "https://agiscorecard.com/zh/will-ai-take-over",
+      "mode": "consent"
+    },
+    {
+      "file": "zh/will-china-beat-us-to-agi.html",
+      "url": "https://agiscorecard.com/zh/will-china-beat-us-to-agi",
+      "mode": "consent"
+    }
+  ]
+}

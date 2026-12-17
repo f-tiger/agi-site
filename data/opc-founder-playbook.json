@@ -5,14 +5,14 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v25-2026-12-17",
- "generated_at": "2026-12-17T15:57:16Z",
+ "generated_at": "2026-12-17T16:51:44Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-17-v26-cashline-expansion",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "ui_code_mutation_blocked": false,
  "closing_surgery_exemption_request": {
-  "requested_at": "2026-12-17T15:57:16Z",
+  "requested_at": "2026-12-17T16:51:44Z",
   "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
   "siteready_checkout_errors_7d": 0,
   "fatal_payment_rail_down": true,
@@ -372,7 +372,7 @@
    }
   ],
   "closing_surgery_exemption_request": {
-   "requested_at": "2026-12-17T15:57:16Z",
+   "requested_at": "2026-12-17T16:51:44Z",
    "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
    "siteready_checkout_errors_7d": 0,
    "fatal_payment_rail_down": true,

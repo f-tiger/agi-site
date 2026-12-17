@@ -6,10 +6,6 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/kondenswasser-rolll
 
 Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
 
-Raumgröße (m²)
-SonneneinstrahlungWenig (Nord, schattig)NormalStark (Süd/West, Dachlage)
-Berechnen
-
 ## Diagnose am Rollladenkasten (Eigentum vs. Mietwohnung)
 
 Schritt 1 (auch für Mieter rückbaubar): Gurtdurchführung mit Bürstendichtung versehen und umlaufende Deckelfuge zugluftdicht schließen — feuchtwarme Zimmerluft darf nicht IN den kalten Kasten strömen und dort auskondensieren!

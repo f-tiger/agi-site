@@ -4,11 +4,35 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-66-e-betriebskosten.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
 Herstellerdaten → eigene Entscheidung
 
 # TTK 66 E: Stromkosten und Tank richtig einschätzen
+
 Veröffentlicht: 2026-10-27 · Inhaltlich aktualisiert: 2026-10-27
 Die Herstellerangabe von 440 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 3,52 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,23 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
+
+## Stromkosten für dein Nutzungsszenario
+Zwei Auswahlen genügen. Die Beispielrechnung verwendet keine automatisch ermittelten Tarif- oder Nutzungsdaten.
+Beispiel: 8 h · 0,35 €/kWh
+
+###
+
+Ergebnis freiwillig kopieren
+
+### Beispielwerte ohne JavaScript
+Nur Beispiel: konstant Herstellerleistung und 0,35 €/kWh; 30 Tage mit gleicher Laufzeit. Kein aktueller Tarif und keine Prognose.
+
+| pro Tag | Energie/Tag | Kosten/Tag | 30 Tage |
+| --- | --- | --- | --- |
+| 4 h | 1,76 kWh | 0,62 € | 18,48 € |
+| 8 h | 3,52 kWh | 1,23 € | 36,96 € |
+| 12 h | 5,28 kWh | 1,85 € | 55,44 € |
+
+Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.
+Deine Auswahl bleibt im Browser. Es werden keine Laufzeit-, Tarif- oder Modellantworten übertragen. Kein Konto nötig. Teilen kopiert Text; es veröffentlicht nichts automatisch.
+Auch ohne JavaScript stehen Rechenbeispiele, Auswahlkriterien, Herstellerquellen und Grenzen vollständig auf dieser Seite.
 
 ## Was der Leistungswert bedeutet
 Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.

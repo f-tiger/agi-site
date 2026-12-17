@@ -36,8 +36,11 @@ function countOrNull(value) {
   return Number.isSafeInteger(count) && count >= 0 ? count : null;
 }
 
+const PROBE_UA = 'FleetAnalyticsProbe/1.0 (membership-snapshot)';
+
 async function jsonFetch(url, options = {}) {
-  const response = await fetch(url, {...options, signal: AbortSignal.timeout(20000)});
+  const headers = {'User-Agent': PROBE_UA, ...(options.headers || {})};
+  const response = await fetch(url, {...options, headers, signal: AbortSignal.timeout(20000)});
   let body = null;
   try { body = await response.json(); } catch { body = null; }
   if (!response.ok || !body || body.ok === false) {

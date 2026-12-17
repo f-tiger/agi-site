@@ -1,6 +1,6 @@
 {
  "note": "舰队赌注台账:每条预登记判定线一行;status open→won/lost/insufficient/withdrawn 时必须写 settled(日期)与 reading(读数)。tools/fleet/check_bets.py 在 heartbeat 里断言:到期 3 天内提醒,过期 >7 天未结算即红。新增判定线不进这里 = heartbeat 看不见 = 等于没预登记。",
- "updated": "2026-11-05",
+ "updated": "2026-12-17",
  "bets": [
   {
    "id": "fleet-ai-access-0916",
@@ -2880,6 +2880,42 @@
    "source": "scripts/sync-cloudflare-waf.mjs:40; tools/fleet-analytics/registry.json:155",
    "status": "open",
    "t0_2026-12-16": "push 47e87a2 + WAF sync 49928958104 后 web3/latest.json ok=true (11/11 子域 200), workbench/latest.json ok=true (60/60 页 200), siteready GA4 21/21 公网路由 (+2 /01/&/p/ 排除), verifiedPaidOrders=0, siteReadyMcp7d.actualAuditToolCalls=45"
+  },
+  {
+   "id": "v26-eco-clicked-guides-dp-share-1231",
+   "site": "getecoback",
+   "due": "2026-12-31",
+   "metric": "D1 ecoback-events `ev` (2026-12-18..2026-12-31, 真人口径剔 CI/probe): affiliate_click 中 amazon.de/dp/ 直链占比（基线 2026-11-19..12-17: 4/18 = 22.2%，14/18 落 /s?k=）及 Amazon DE PartnerNet Direct 订单破零",
+   "threshold": "affiliate_click >= 15 且 /dp/ 直链点击占比 >= 60%（或 PartnerNet Direct 订单 >= 1）",
+   "win": "D1 已点击指南（heizung-30/40/50-qm、schmidbauer-infrarotheizung-test、midea-portasplit-ausverkauft-alternativen 等）toppick/货架升级 5 门禁已验证 ASIN 后有效消除 /s?k= 流失并抬高 Direct 佣金率，继续向其余高 PV 德语簇复制",
+   "lose": "若 affiliate_click < 15 记 insufficient（样本不足）；若 >= 15 且 /dp/ 点击占比仍 < 40%，排查具体非 /dp/ 点击来源卡位",
+   "source": "sites/getecoback/tools/build_structure.py:60-255",
+   "status": "open",
+   "t0_2026-12-17": "D1 28d human affiliate_click=18 (dp=4 [22.2%], search /s?k= 14 [77.8%]); PartnerNet DE €30.83 / 20 shipped items (0 Direct, 20 Indirect); 全站 /dp/ 链接升至 2,156 条"
+  },
+  {
+   "id": "v26-sr-bounce-unpause-and-gsc-buyers-1231",
+   "site": "siteready",
+   "due": "2026-12-31",
+   "metric": "Cloudflare D1 DB_EU `gtm_autonomy_state` rolling-50 退信率 + Google GSC 10 个 HTML 买家工具落地页收录数（基线 1/44）+ `sr_edge_funnel_events` (`traffic_segment='human_icp_buyer'`) 收银台拉起/实付",
+   "threshold": "解封后 rolling-50 退信率严格 < 3.0%（system_paused 保持 0），GSC 已收录 HTML 买家页 >= 5（目标 10），且 human_icp_buyer 收银拉起 >= 3 或 verifiedPaidOrders >= 1",
+   "win": "发前 mx_valid=1 + 历史硬退信/noreply 拦截守住发信信誉，同时 HTML 买家工具页 GSC 收录扩增带来高意图自然搜索付费转化",
+   "lose": "若 system_paused 再次触发（>=6%）立即收缩至个人决策者邮箱；若 GSC 收录 >= 5 且 human_icp_buyer 曝光 >= 100 仍 0 收银拉起，复盘 €79/€499 定价锚点与首屏 CTA",
+   "source": "siteready-ai/apps/web/src/lib/gtm/autonomy-controller.ts:210; siteready-ai/tools/seo/auto-gsc-verify-and-submit.mjs:46",
+   "status": "open",
+   "t0_2026-12-17": "DB_EU 清洗 4 个历史硬退信域名 + 取消 1 条 mx_valid=0 队列行后解封 system_paused: 1->0（42 条 mx_valid=1 CN_HK SMB 待发，0 DE_EU，0 Negative ICP）；GSC 已收录 1/44 (/eu-battery -> 1 human_icp_buyer sr_pricing_cta_clicked)，PRIORITY_INSPECTION_PATHS 升至 10/10 HTML 买家页"
+  },
+  {
+   "id": "v26-bpj-submit-oauth-creem-paywall-1231",
+   "site": "baipiaoji",
+   "due": "2026-12-31",
+   "metric": "D1 baipiaoji-hits `submissions` 每日未鉴权机器人写入量降幅（基线 35-51 条/日，914/920 未登录目录灌水机器人）及 `/submit` -> `/advertise` Creem $29 fasttrack29 / $79 homepage79 自助草稿与实付单数",
+   "threshold": "未鉴权 `submissions` 垃圾行降幅 >= 95%（=0 未登录直写）、0 封对未登录 `/submit` 行的冷邮件外联，且 `bpjCardDraftsCreated` >= 3 或 baipiaoji `verifiedPaidOrders` >= 1",
+   "win": "Google OAuth 免费 nofollow 门禁彻底截断目录提交 SaaS 灌水与 Resend 配额浪费，并将自动化商业提交分流至 $29/$79 Creem 即时 dofollow 变现漏斗",
+   "lose": "若未登录垃圾写入为 0 但 14 天内 `bpjCardDraftsCreated` < 3 且 OAuth 真实登录提交 < 5，复盘 `/submit` 双通道文案与 Google 登录引导摩擦",
+   "source": "sites/baipiaoji/functions/api/submit.js:44; tools/cmo-monitor/run_cmo_loop.mjs:752",
+   "status": "open",
+   "t0_2026-12-17": "submissions 累计 920 行（914 未登录机器人 / 6 authenticated_founder），bpjCardDraftsCreated=0，baipiaoji verifiedPaidOrders=0"
   }
  ]
 }

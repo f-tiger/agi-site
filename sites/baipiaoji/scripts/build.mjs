@@ -6537,7 +6537,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({name:'[api-inquiry] '+u.replace(/^https?:\/\//,'').slice(0,60),url:u,note:'[api-inquiry] '+n,email:m})})
         .then(function(r){return r.json()})
-        .then(function(j){out.textContent=j.ok?(ZH?'✅ 已收到。我们会按留下的邮箱回复。':'✅ Received. We reply to the email you left.'):(ZH?'提交失败：':'Failed: ')+(j.code||'');})
+        .then(function(j){if(j.ok){out.textContent=ZH?'✅ 已收到。我们会按留下的邮箱回复。':'✅ Received. We reply to the email you left.';}else if(j.code==='auth_required_for_free_queue'){var nx=encodeURIComponent(location.pathname);out.innerHTML=ZH?'🔒 为防垃圾机器人灌水，免费提交询价请先 <a href="/account?from=developers&next='+nx+'"><b>10 秒 Google / 账号登录 →</b></a>（商业合作亦可直达 <a href="/advertise.html">赞助与收录页</a>）。':'🔒 To block spam bots, please <a href="/account?from=developers&next='+nx+'"><b>sign in with Google / account (10s) →</b></a> to send an inquiry (or see <a href="/en/advertise.html">Sponsor &amp; Fast-Track</a>).';}else{out.textContent=(ZH?'提交失败：':'Failed: ')+(j.code||'');}})
         .catch(function(){out.textContent=ZH?'网络错误，稍后再试。':'Network error, try again.';});
     });
   })();
@@ -7147,6 +7147,44 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       btn.disabled=false;
       if(!d.ok){
         msg.className='sub-msg is-err';
+        if(d.code==='auth_required_for_free_queue'){
+          saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
+          storeSponsorHandoff(submittedTool.name,submittedTool.url);
+          msg.textContent='';
+          var leadDiv=document.createElement('div');
+          leadDiv.style.marginBottom='8px';
+          leadDiv.textContent=ZH
+            ?'🛡️ 为拦截自动化目录群发机器人，免费普通队列（nofollow）需先 10 秒登录验证真人；或免登录一键走 Creem 零人工极速自动上架（dofollow）：'
+            :'🛡️ To block automated directory-submission bots, the free standard queue (nofollow) requires a 10s human sign-in — or skip login & queue with Creem Instant Auto-Publish (dofollow):';
+          msg.appendChild(leadDiv);
+          var rowDiv=document.createElement('div');
+          rowDiv.style.display='flex';
+          rowDiv.style.flexWrap='wrap';
+          rowDiv.style.gap='8px';
+          var fast29A=document.createElement('a');
+          fast29A.href=BASE_PATH+'/advertise.html?source=submit&fasttrack=1&tier=fasttrack29'+(qaVisit?'&__ci=1':'')+'#adForm';
+          fast29A.textContent=ZH?'⚡ $29 免排队即刻自动上架 (dofollow) →':'⚡ $29 Instant Auto-Publish (dofollow) →';
+          fast29A.className='receipt-btn-primary';
+          fast29A.style.padding='8px 12px';
+          fast29A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/submit-paywall-29');});
+          var home79A=document.createElement('a');
+          home79A.href=BASE_PATH+'/advertise.html?source=submit&fasttrack=1&tier=homepage79'+(qaVisit?'&__ci=1':'')+'#adForm';
+          home79A.textContent=ZH?'🌟 $79 首页 30 天双语精选 (dofollow) →':'🌟 $79 30-Day Homepage Featured →';
+          home79A.className='receipt-btn-secondary';
+          home79A.style.padding='8px 12px';
+          home79A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/submit-paywall-79');});
+          var oauthA=document.createElement('a');
+          oauthA.href=BASE_PATH+'/account?from=submit&next='+encodeURIComponent((BASE_PATH||'')+'/submit');
+          oauthA.textContent=ZH?'🔐 Google / 厂商账户登录（免费 nofollow 队列）→':'🔐 Sign in with Google / Founder Account (Free nofollow queue) →';
+          oauthA.className='receipt-btn-secondary';
+          oauthA.style.padding='8px 12px';
+          oauthA.addEventListener('click',function(){if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/from-submit/account-claim');});
+          rowDiv.appendChild(fast29A);
+          rowDiv.appendChild(home79A);
+          rowDiv.appendChild(oauthA);
+          msg.appendChild(rowDiv);
+          return;
+        }
         if(d.code==='batch_requires_account'){
           saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
           msg.textContent=ZH?'同一邮箱累计提交已达 5 个工具——请先激活免费厂商账户后再批量管理提交： ':'5+ tools submitted with this email — please sign in to your free Founder Console to submit in batch: ';
