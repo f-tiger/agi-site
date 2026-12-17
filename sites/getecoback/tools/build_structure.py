@@ -4837,6 +4837,8 @@ def main():
                + glob.glob(os.path.join(KAT, "*.html")))
     for path in targets:
         html = open(path, encoding="utf-8").read()
+        if "<!--EB_AUTO_CONTENT-->" in html:
+            continue
         new = inject_laundry(html, os.path.basename(path)[:-5])
         new = inject_chrome(new)
         new = inject_search(new)
@@ -4941,6 +4943,8 @@ def main():
     en_targets = glob.glob(os.path.join(SITE, "en", "*.html")) + glob.glob(os.path.join(SITE, "en", "guide", "*.html"))
     for path in en_targets:
         html = open(path, encoding="utf-8").read()
+        if "<!--EB_AUTO_CONTENT-->" in html:
+            continue
         new = inject_chrome(html, nav=EN_NAV, footer=EN_FOOTER)
         new = inject_search(new)
         new = inject_track(new)

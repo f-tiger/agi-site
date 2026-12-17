@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-17T23:33:30Z",
+ "last_reconciled_at": "2026-12-17T23:59:42Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -409,7 +409,7 @@
   },
   {
    "date": "2026-12-17",
-   "at": "2026-12-17T23:33:30Z",
+   "at": "2026-12-17T23:59:42Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_checkout_starts_7d": 0,
