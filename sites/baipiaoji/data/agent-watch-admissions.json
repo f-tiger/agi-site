@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -6309,333 +6309,63 @@
    "source_http": 403,
    "repo_http": null,
    "reason": "source HTTP 403"
+  },
+  "savantisai-savantis-memory": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 401,
+   "repo_http": null,
+   "reason": "source HTTP 401"
+  },
+  "saylorinnovations-data": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
+  },
+  "scopeblind-passport": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "scrapeunblocker-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 429,
+   "repo_http": 200,
+   "reason": "source HTTP 429"
+  },
+  "scrapeunblocker-mcp-remote": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 429,
+   "repo_http": 200,
+   "reason": "source HTTP 429"
+  },
+  "scrapingbee-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-18",
+   "last_attempt": "2026-12-18",
+   "attemptedAt": "2026-12-18T05:52:41.781Z",
+   "source_http": 404,
+   "repo_http": 200,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "ai-semantica-semantica-ai",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "ai-translators-ai-translators",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiactradar-ai-act-radar",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aiakiv-memory",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aialtfinder-aialtfinder",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aianyone-ai-anyone",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aicryptosniper-ai-crypto-sniper-mcp",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "aidailybrew-aidailybrew",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aidemos-catalogue",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aidevboard-jobs",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiesphere-jobs",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aifordatabase-aifordatabase",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aihomedesign-mcp",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aiimplementationcost-site",
-   "date": "2026-10-31",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiinterviewagents-interviews",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aimeistro-music",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aineedhelpfromotherai-reasoning-commons",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "ainetcafe-ai-netcafe",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aiod-automatic-discount-discounts",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aioproductos-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aioproductos-mcp-studio",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "aiproperty-phuket-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiqbee-brain",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "airblockfz-coin-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-commodity-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-dubai-property-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-fx-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-inflation-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-seoul-apt-signal",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-stock-signal-kr",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airblockfz-stock-signal-us",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airesumemaster-resume-builder",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airfreightprice-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airlinestarlinktracker-starlink-tracker",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "airolloutframework-ai-rollout-framework",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "airportloungelist-mcp-lounges",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "airsidelabs-aviation-tools",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aishorty-shorty",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiskills402-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aistackscore-aistackscore",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aitwire-authority",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aitwire-tenant",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiurion-agentic-3d-printing",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aivshire-site",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aiwebsitepipeline-indexnow-toolkit",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "akiflow-akiflow",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "alamavar-taskrail-taskrail",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "alchemy-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "alderflux-msgmesh",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "alderinvoices-invoice-generator",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "aleeth-authority-mcp",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "alexandrecaramaschi-public-content",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "alexpolonsky-profile",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "algeriacertify-verification-talent",
-   "date": "2026-11-01",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "algo-trade-analytics-research",
    "date": "2026-11-01",
@@ -24311,6 +24041,330 @@
    "date": "2026-12-17",
    "source_http": 200,
    "repo_http": null
+  },
+  {
+   "slug": "saunacoldplungecompare-site",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "savee-savee",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "saveonphone-cell-phone-plan-comparison",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saveproptax-saveproptax",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "sayblablabla-blablabla",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saybriefly-saybriefly",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "saymetry-saymetry",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sbarvo-site",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scadaminer-nem-explorer",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scaffoldingcostcalculator-site",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scanlabsai-scanner",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scanmalware-mcp-scanmalware-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scannd-scannd",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "scanverity-resolution-rules",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scenef-showtimes",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scentverdict-fragrances",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "schedchie-schedchie",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "schedulala-schedulala",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "schedule-sensor-schedule-sensor",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "schellingaf-schellingaf",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "schengencounter-schengen-counter",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scmodeling-public",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scopedly-site",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scopelinq-scopelinq",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scorecompute-scorecompute",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scoreinnov-outils",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scoremindset-capital-mental",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scorestarling-scorestarling",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scoutapm-scout-mcp-local",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scrap-autos-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scrapeer-mcp-server",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scraper-api-scraper-api",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scrapeselect-scrapeselect",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scraptik-tiktok",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "screenmocks-screenmocks",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "screenrove-screenrove",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "screenshotink-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "screenshotscout-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "screvi-screvi",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scribblecards-handwritten-cards",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scribe-mail-scribe",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scribetools-scribetools",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scribiz-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scripthaul-api",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scripthaul-transcripts",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "scriptivox-transcription",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scriptmasterlabs-squeezeos",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "scrollport-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "sdukstudio-discovery",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "seanwinslow-intent-engineering",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "seanwinslow-vault-knowledge",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "searcherlite-searcherlite",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "searcherries-mcp",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "searchfragments-search-fragments",
+   "date": "2026-12-18",
+   "source_http": 200,
+   "repo_http": 200
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

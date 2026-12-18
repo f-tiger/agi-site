@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-17",
-  "source_generated_at": "2026-12-17T06:29:59.896Z",
-  "exported_at": "2026-12-17T06:29:59.957Z",
+  "generated": "2026-12-18",
+  "source_generated_at": "2026-12-18T05:51:45.861Z",
+  "exported_at": "2026-12-18T05:51:45.932Z",
   "source": "/api/reach",
   "window_days": 28,
-  "since": "2026-11-19",
-  "until": "2026-12-17",
+  "since": "2026-11-20",
+  "until": "2026-12-18",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 478,
+  "humans_referred": 480,
   "referred_pageviews_complete_utc": {
-    "count": 470,
+    "count": 471,
     "window": {
-      "start": "2026-11-19",
-      "end_exclusive": "2026-12-17",
+      "start": "2026-11-20",
+      "end_exclusive": "2026-12-18",
       "complete_days": 28,
       "date_basis": "UTC"
     },
@@ -20,45 +20,45 @@
   },
   "per_day": 17.1,
   "by_kind": {
-    "page": 163,
+    "page": 166,
     "tool": 177,
-    "category": 19,
-    "judgement": 27,
-    "plans": 21,
-    "upgrade": 25,
-    "alternatives": 12,
-    "wall": 10,
-    "vs": 22,
-    "money": 2
+    "judgement": 28,
+    "plans": 19,
+    "upgrade": 26,
+    "category": 16,
+    "alternatives": 15,
+    "wall": 9,
+    "vs": 23,
+    "money": 1
   },
   "categories": [
     {
       "cat": "chat",
-      "n": 69
+      "n": 70
     },
     {
       "cat": "image",
-      "n": 66
+      "n": 67
     },
     {
       "cat": "video",
-      "n": 33
+      "n": 39
     },
     {
       "cat": "api",
-      "n": 28
-    },
-    {
-      "cat": "coding",
-      "n": 20
+      "n": 27
     },
     {
       "cat": "writing",
       "n": 20
     },
     {
+      "cat": "coding",
+      "n": 18
+    },
+    {
       "cat": "search",
-      "n": 15
+      "n": 14
     },
     {
       "cat": "local",
@@ -66,7 +66,7 @@
     },
     {
       "cat": "office",
-      "n": 10
+      "n": 9
     },
     {
       "cat": "audio",
@@ -74,7 +74,7 @@
     },
     {
       "cat": "study",
-      "n": 7
+      "n": 6
     },
     {
       "cat": "agent",
@@ -94,12 +94,12 @@
     {
       "slug": "grok",
       "cat": "chat",
-      "n": 15
+      "n": 17
     },
     {
       "slug": "kimi",
       "cat": "chat",
-      "n": 11
+      "n": 9
     },
     {
       "slug": "haiper",
@@ -144,7 +144,7 @@
     {
       "slug": "ima",
       "cat": "office",
-      "n": 4
+      "n": 3
     },
     {
       "slug": "immersive-translate",
@@ -187,11 +187,6 @@
       "n": 2
     },
     {
-      "slug": "doubao-aixue",
-      "cat": "study",
-      "n": 2
-    },
-    {
       "slug": "feishu-miaoji",
       "cat": "office",
       "n": 2
@@ -202,8 +197,8 @@
       "n": 2
     },
     {
-      "slug": "quark-ai",
-      "cat": "search",
+      "slug": "google-flow",
+      "cat": "video",
       "n": 2
     },
     {
@@ -219,11 +214,6 @@
     {
       "slug": "civitai",
       "cat": "image",
-      "n": 2
-    },
-    {
-      "slug": "deepseek",
-      "cat": "chat",
       "n": 2
     },
     {
@@ -277,31 +267,41 @@
       "n": 1
     },
     {
-      "slug": "bolt",
-      "cat": "coding",
+      "slug": "chatbox",
+      "cat": "local",
       "n": 1
     },
     {
-      "slug": "chatbox",
-      "cat": "local",
+      "slug": "chatgpt",
+      "cat": "chat",
+      "n": 1
+    },
+    {
+      "slug": "chatwoot",
+      "cat": "office",
+      "n": 1
+    },
+    {
+      "slug": "colorize",
+      "cat": "image",
       "n": 1
     }
   ],
   "judgement": [
     {
       "path": "/is-grok-still-free",
-      "n": 11
+      "n": 13
     },
     {
       "path": "/is-civitai-still-free",
       "n": 7
     },
     {
-      "path": "/is-siliconflow-still-free",
-      "n": 3
+      "path": "/is-doubao-still-free",
+      "n": 2
     },
     {
-      "path": "/is-doubao-still-free",
+      "path": "/is-siliconflow-still-free",
       "n": 2
     },
     {
@@ -328,7 +328,7 @@
     },
     {
       "path": "/",
-      "n": 25
+      "n": 26
     },
     {
       "path": "jimeng",
@@ -336,34 +336,30 @@
     },
     {
       "path": "grok",
-      "n": 15
+      "n": 17
     },
     {
       "path": "/which-ai-tools-are-completely-free",
       "n": 15
     },
     {
-      "path": "kimi",
-      "n": 11
+      "path": "/is-grok-still-free",
+      "n": 13
     },
     {
-      "path": "/is-grok-still-free",
-      "n": 11
+      "path": "kimi",
+      "n": 9
     },
     {
       "path": "/which-free-chat-tool-gives-the-most",
       "n": 9
     },
     {
-      "path": "coding",
-      "n": 8
-    },
-    {
       "path": "haiper",
       "n": 8
     },
     {
-      "path": "/plans/free-video-gen",
+      "path": "/plans/free-build-website",
       "n": 8
     },
     {
@@ -375,7 +371,7 @@
       "n": 7
     },
     {
-      "path": "/plans/free-build-website",
+      "path": "/plans/free-video-gen",
       "n": 7
     },
     {
@@ -391,6 +387,10 @@
       "n": 6
     },
     {
+      "path": "/what-happens-when-your-free-image-tool-runs-out",
+      "n": 6
+    },
+    {
       "path": "consensus",
       "n": 6
     },
@@ -399,7 +399,7 @@
       "n": 6
     },
     {
-      "path": "/what-happens-when-your-free-image-tool-runs-out",
+      "path": "coding",
       "n": 5
     },
     {
@@ -412,10 +412,6 @@
     },
     {
       "path": "deepl",
-      "n": 4
-    },
-    {
-      "path": "ima",
       "n": 4
     },
     {
@@ -448,6 +444,10 @@
     },
     {
       "path": "/free-for-you",
+      "n": 3
+    },
+    {
+      "path": "ima",
       "n": 3
     },
     {
@@ -487,15 +487,15 @@
       "n": 3
     },
     {
-      "path": "/is-siliconflow-still-free",
-      "n": 3
-    },
-    {
       "path": "/alternatives/continue",
       "n": 2
     },
     {
       "path": "audio",
+      "n": 2
+    },
+    {
+      "path": "/alternatives/kling",
       "n": 2
     },
     {
@@ -519,15 +519,11 @@
       "n": 2
     },
     {
+      "path": "/watch",
+      "n": 2
+    },
+    {
       "path": "/is-doubao-still-free",
-      "n": 2
-    },
-    {
-      "path": "/money/",
-      "n": 2
-    },
-    {
-      "path": "/plans/free-ask-ai",
       "n": 2
     },
     {
@@ -539,10 +535,6 @@
       "n": 2
     },
     {
-      "path": "doubao-aixue",
-      "n": 2
-    },
-    {
       "path": "feishu-miaoji",
       "n": 2
     },
@@ -551,7 +543,7 @@
       "n": 2
     },
     {
-      "path": "quark-ai",
+      "path": "google-flow",
       "n": 2
     },
     {
@@ -561,28 +553,36 @@
     {
       "path": "wordvice",
       "n": 2
+    },
+    {
+      "path": "/vs/bailian-vs-siliconflow",
+      "n": 2
+    },
+    {
+      "path": "/wall/siliconflow",
+      "n": 2
     }
   ],
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 214
+      "n": 210
     },
     {
       "ref": "cn.bing.com",
-      "n": 87
+      "n": 86
     },
     {
       "ref": "www.bing.com",
       "n": 58
     },
     {
-      "ref": "m.sogou.com",
-      "n": 26
+      "ref": "m.baidu.com",
+      "n": 33
     },
     {
-      "ref": "m.baidu.com",
-      "n": 24
+      "ref": "m.sogou.com",
+      "n": 26
     },
     {
       "ref": "www.doubao.com",
@@ -605,10 +605,6 @@
       "n": 4
     },
     {
-      "ref": "127.0.0.1",
-      "n": 3
-    },
-    {
       "ref": "www.sogou.com",
       "n": 3
     },
@@ -623,6 +619,10 @@
     {
       "ref": "yuanbao.tencent.com",
       "n": 3
+    },
+    {
+      "ref": "127.0.0.1",
+      "n": 2
     },
     {
       "ref": "m.facebook.com",
@@ -723,28 +723,28 @@
     }
   ],
   "events": {
-    "manju": 12052,
+    "manju": 11870,
+    "biz": 1499,
     "ai_solo": 1453,
-    "biz": 1435,
-    "github_tools": 605,
-    "sub_view": 240,
-    "gs": 161,
-    "home": 138,
-    "go": 99,
-    "quote": 96,
-    "calc": 62,
+    "github_tools": 612,
+    "sub_view": 236,
+    "gs": 152,
+    "home": 131,
+    "quote": 98,
+    "go": 91,
+    "calc": 59,
+    "star": 20,
     "earn": 17,
-    "star": 17,
-    "coding_access": 11,
     "gs_go": 9,
+    "coding_access": 7,
     "depth": 4,
     "distribution": 3,
     "video": 3,
     "ad": 1
   },
   "submissions": {
-    "new": 905,
-    "total": 905
+    "new": 926,
+    "total": 926
   },
   "ads": {},
   "commercial_triggers": {
@@ -756,9 +756,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 384,
+      "vendor-view": 405,
       "vendor-sponsor": 0,
-      "vendor-wait": 71,
+      "vendor-wait": 73,
       "ad-view": 21,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -779,8 +779,8 @@
   "conversion_stages": {
     "ok": true,
     "window": {
-      "start": "2026-11-19",
-      "end_exclusive": "2026-12-17",
+      "start": "2026-11-20",
+      "end_exclusive": "2026-12-18",
       "complete_days": 28,
       "date_basis": "UTC"
     },
@@ -880,17 +880,17 @@
       "tool_results_demo": 0,
       "tool_download_actions_own": 0,
       "tool_download_actions_demo": 0,
-      "other_calc_events": 58,
-      "directory_outbound_clicks": 97,
+      "other_calc_events": 54,
+      "directory_outbound_clicks": 91,
       "homepage_limit_navigation": 0,
       "video_exports_own": 0,
       "video_exports_demo": 0,
-      "account_tool_entries": 4,
-      "coding_access_filters": 8,
+      "account_tool_entries": 5,
+      "coding_access_filters": 5,
       "coding_access_empty_results": 0,
       "coding_access_provider_opens": 2,
       "coding_access_source_opens": 0,
-      "coding_access_selection_copies": 1,
+      "coding_access_selection_copies": 0,
       "coding_access_checklist_copies": 0,
       "coding_access_vendor_entries": 0
     },
@@ -898,23 +898,19 @@
       "by_tool": [
         {
           "slug": "jimeng",
-          "clicks": 7
+          "clicks": 6
         },
         {
           "slug": "kimi",
-          "clicks": 7
+          "clicks": 6
+        },
+        {
+          "slug": "deepseek",
+          "clicks": 5
         },
         {
           "slug": "kling",
           "clicks": 5
-        },
-        {
-          "slug": "bolt",
-          "clicks": 3
-        },
-        {
-          "slug": "deepseek",
-          "clicks": 3
         },
         {
           "slug": "fish-audio",
@@ -925,7 +921,7 @@
           "clicks": 3
         },
         {
-          "slug": "aider",
+          "slug": "bolt",
           "clicks": 2
         },
         {
@@ -949,12 +945,12 @@
           "clicks": 2
         },
         {
-          "slug": "tongyi-lingma",
+          "slug": "yige",
           "clicks": 2
         },
         {
-          "slug": "yige",
-          "clicks": 2
+          "slug": "aider",
+          "clicks": 1
         },
         {
           "slug": "bailian",
@@ -974,10 +970,6 @@
         },
         {
           "slug": "codex",
-          "clicks": 1
-        },
-        {
-          "slug": "cursor",
           "clicks": 1
         },
         {
@@ -1006,10 +998,6 @@
         },
         {
           "slug": "github-copilot",
-          "clicks": 1
-        },
-        {
-          "slug": "google-flow",
           "clicks": 1
         },
         {
@@ -1113,6 +1101,10 @@
           "clicks": 1
         },
         {
+          "slug": "tongyi-lingma",
+          "clicks": 1
+        },
+        {
           "slug": "tongyi-wanxiang",
           "clicks": 1
         },
@@ -1122,10 +1114,6 @@
         },
         {
           "slug": "upscayl",
-          "clicks": 1
-        },
-        {
-          "slug": "vidu",
           "clicks": 1
         },
         {
@@ -1156,17 +1144,12 @@
       "unattributed_clicks": 1
     },
     "accounts": {
-      "created": 9,
-      "new_accounts_currently_email_verified": 4,
-      "total_non_test": 30,
-      "total_currently_email_verified": 15
+      "created": 11,
+      "new_accounts_currently_email_verified": 5,
+      "total_non_test": 31,
+      "total_currently_email_verified": 16
     },
     "accounts_daily": [
-      {
-        "date": "2026-11-19",
-        "created": 0,
-        "new_accounts_currently_email_verified": 0
-      },
       {
         "date": "2026-11-20",
         "created": 0,
@@ -1301,6 +1284,11 @@
         "date": "2026-12-16",
         "created": 1,
         "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-17",
+        "created": 2,
+        "new_accounts_currently_email_verified": 1
       }
     ],
     "account_scope": "fleet_shared_account_pool",
@@ -1348,31 +1336,31 @@
   "homepage_signals": {
     "ok": true,
     "window": {
-      "requested_start": "2026-11-19",
-      "start": "2026-11-19",
-      "until": "2026-12-17",
+      "requested_start": "2026-11-20",
+      "start": "2026-11-20",
+      "until": "2026-12-18",
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": 133,
+    "clicks": 125,
     "unclassified_records": 0,
     "by_language": {
-      "zh": 127,
-      "en": 6,
+      "zh": 120,
+      "en": 5,
       "other": 0
     },
     "by_block": [
       {
-        "id": "directory",
-        "n": 38
+        "id": "hero",
+        "n": 35
       },
       {
-        "id": "hero",
-        "n": 38
+        "id": "directory",
+        "n": 32
       },
       {
         "id": "site-header",
-        "n": 27
+        "n": 29
       },
       {
         "id": "site-footer",
@@ -1383,24 +1371,28 @@
         "n": 5
       },
       {
-        "id": "agents",
-        "n": 3
-      },
-      {
         "id": "featured-tools",
-        "n": 3
+        "n": 4
       },
       {
         "id": "github-tools",
         "n": 3
       },
       {
-        "id": "task-lanes",
-        "n": 3
-      },
-      {
         "id": "ai-tools",
         "n": 2
+      },
+      {
+        "id": "task-lanes",
+        "n": 2
+      },
+      {
+        "id": "agents",
+        "n": 1
+      },
+      {
+        "id": "legacy-other",
+        "n": 1
       },
       {
         "id": "siteready",
@@ -1410,11 +1402,11 @@
     "by_destination": [
       {
         "id": "tool-category",
-        "n": 31
+        "n": 25
       },
       {
         "id": "manju",
-        "n": 22
+        "n": 21
       },
       {
         "id": "tool-directory",
@@ -1430,34 +1422,30 @@
       },
       {
         "id": "toolbox",
-        "n": 9
+        "n": 8
       },
       {
         "id": "allowance-changes",
-        "n": 6
+        "n": 7
       },
       {
         "id": "github-tools",
         "n": 5
       },
       {
-        "id": "tool-profile",
+        "id": "comparisons",
         "n": 4
       },
       {
-        "id": "agents",
-        "n": 3
-      },
-      {
-        "id": "comparisons",
-        "n": 3
+        "id": "tool-profile",
+        "n": 4
       },
       {
         "id": "feature-map",
         "n": 3
       },
       {
-        "id": "agent-directory",
+        "id": "agents",
         "n": 2
       },
       {
@@ -1467,6 +1455,10 @@
       {
         "id": "trade-leads",
         "n": 2
+      },
+      {
+        "id": "agent-directory",
+        "n": 1
       },
       {
         "id": "agiscorecard",
@@ -1510,14 +1502,6 @@
       }
     ],
     "daily": [
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "clicks": 12,
-        "zh": 11,
-        "en": 1,
-        "other": 0
-      },
       {
         "date": "2026-11-20",
         "complete": true,
@@ -1736,9 +1720,17 @@
       },
       {
         "date": "2026-12-17",
+        "complete": true,
+        "clicks": 5,
+        "zh": 5,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-18",
         "complete": false,
-        "clicks": 2,
-        "zh": 2,
+        "clicks": 1,
+        "zh": 1,
         "en": 0,
         "other": 0
       }
@@ -1748,19 +1740,19 @@
         "language": "zh",
         "block": "directory",
         "destination": "tool-category",
-        "n": 28
+        "n": 22
       },
       {
         "language": "zh",
         "block": "hero",
         "destination": "manju",
-        "n": 16
+        "n": 15
       },
       {
         "language": "zh",
         "block": "hero",
         "destination": "tool-directory",
-        "n": 9
+        "n": 8
       },
       {
         "language": "zh",
@@ -1788,15 +1780,21 @@
       },
       {
         "language": "zh",
-        "block": "hero",
-        "destination": "toolbox",
+        "block": "other",
+        "destination": "manju",
         "n": 4
       },
       {
         "language": "zh",
-        "block": "other",
-        "destination": "manju",
+        "block": "site-header",
+        "destination": "comparisons",
         "n": 4
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "toolbox",
+        "n": 3
       },
       {
         "language": "zh",
@@ -1819,14 +1817,8 @@
       {
         "language": "zh",
         "block": "site-header",
-        "destination": "comparisons",
+        "destination": "tool-directory",
         "n": 3
-      },
-      {
-        "language": "zh",
-        "block": "agents",
-        "destination": "agent-directory",
-        "n": 2
       },
       {
         "language": "zh",
@@ -1854,12 +1846,6 @@
       },
       {
         "language": "zh",
-        "block": "site-header",
-        "destination": "tool-directory",
-        "n": 2
-      },
-      {
-        "language": "zh",
         "block": "task-lanes",
         "destination": "manju",
         "n": 2
@@ -1869,18 +1855,6 @@
         "block": "site-header",
         "destination": "homepage",
         "n": 2
-      },
-      {
-        "language": "en",
-        "block": "agents",
-        "destination": "agents",
-        "n": 1
-      },
-      {
-        "language": "zh",
-        "block": "task-lanes",
-        "destination": "coding-access",
-        "n": 1
       },
       {
         "language": "zh",
@@ -1898,6 +1872,12 @@
         "language": "zh",
         "block": "site-footer",
         "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "agents",
+        "destination": "agent-directory",
         "n": 1
       },
       {
@@ -1989,65 +1969,21 @@
         "block": "hero",
         "destination": "other-destination",
         "n": 1
-      }
-    ],
-    "daily_entries": [
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "en",
-        "block": "agents",
-        "destination": "agents",
-        "n": 1
       },
       {
-        "date": "2026-11-19",
-        "complete": true,
         "language": "zh",
-        "block": "agents",
-        "destination": "agent-directory",
-        "n": 1
-      },
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "zh",
-        "block": "directory",
-        "destination": "tool-category",
-        "n": 6
-      },
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "zh",
-        "block": "hero",
-        "destination": "tool-directory",
-        "n": 1
-      },
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "zh",
-        "block": "hero",
-        "destination": "manju",
-        "n": 1
-      },
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "zh",
-        "block": "hero",
-        "destination": "toolbox",
-        "n": 1
-      },
-      {
-        "date": "2026-11-19",
-        "complete": true,
-        "language": "zh",
-        "block": "task-lanes",
+        "block": "featured-tools",
         "destination": "coding-access",
         "n": 1
       },
+      {
+        "language": "zh",
+        "block": "legacy-other",
+        "destination": "allowance-changes",
+        "n": 1
+      }
+    ],
+    "daily_entries": [
       {
         "date": "2026-11-20",
         "complete": true,
@@ -2778,7 +2714,15 @@
       },
       {
         "date": "2026-12-17",
-        "complete": false,
+        "complete": true,
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "coding-access",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
         "language": "zh",
         "block": "hero",
         "destination": "toolbox",
@@ -2786,10 +2730,26 @@
       },
       {
         "date": "2026-12-17",
-        "complete": false,
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
         "language": "zh",
         "block": "site-header",
         "destination": "comparisons",
+        "n": 2
+      },
+      {
+        "date": "2026-12-18",
+        "complete": false,
+        "language": "zh",
+        "block": "legacy-other",
+        "destination": "allowance-changes",
         "n": 1
       }
     ],
@@ -2803,13 +2763,13 @@
   },
   "quote_signals": {
     "ok": true,
-    "since": "2026-11-19",
+    "since": "2026-11-20",
     "includes_current_partial_utc_day": true,
     "actions": {
-      "entry_open": 47,
-      "builder_open": 32,
+      "entry_open": 48,
+      "builder_open": 34,
       "client_open": 0,
-      "demo_preview": 15,
+      "demo_preview": 14,
       "demo_start": 0,
       "own_edit": 0,
       "own_ready": 1,
@@ -2824,13 +2784,13 @@
       "proposal_open": 0
     },
     "builder_entries": {
-      "direct": 26,
+      "direct": 28,
       "home": 2,
       "video-guide": 4
     },
     "entry_sources": {
-      "direct": 26,
-      "home": 7,
+      "direct": 28,
+      "home": 6,
       "video-category": 3,
       "video-guide": 6,
       "video-tool": 5
@@ -2846,11 +2806,11 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-17T06:29:59.896Z",
+    "source_generated_at": "2026-12-18T05:51:45.861Z",
     "window": {
       "requested_days": 28,
-      "since": "2026-11-19",
-      "until": "2026-12-17",
+      "since": "2026-11-20",
+      "until": "2026-12-18",
       "timezone": "UTC",
       "includes_current_partial_utc_day": true
     },
@@ -2858,10 +2818,10 @@
     "partial": false,
     "reason": null,
     "actions": {
-      "view": 11332,
-      "filter": 108,
+      "view": 11176,
+      "filter": 100,
       "empty": 43,
-      "open": 10,
+      "open": 9,
       "source": 8,
       "save": 0,
       "unsave": 0,
@@ -2873,18 +2833,18 @@
       "inquiry_error": 0,
       "return": 0,
       "preview_open": 0,
-      "rank_sort": 18,
+      "rank_sort": 17,
       "topic_complete": 0,
       "topic_empty": 0,
       "topic_export": 0,
-      "search_start": 49,
-      "search_submit": 65,
-      "search_results": 42,
-      "search_empty": 78,
-      "suggest_view": 127,
-      "suggest_select": 5,
+      "search_start": 48,
+      "search_submit": 63,
+      "search_results": 39,
+      "search_empty": 77,
+      "suggest_view": 123,
+      "suggest_select": 4,
       "recommend_select": 0,
-      "discover_start": 71,
+      "discover_start": 70,
       "discover_found": 8,
       "discover_empty": 20,
       "discover_error": 8,
@@ -2896,7 +2856,7 @@
       "video_example": 0,
       "video_export": 0,
       "video_compare": 0,
-      "official_open": 34,
+      "official_open": 32,
       "platform_search": 2,
       "intro_open": 0,
       "share_native": 0,
@@ -2905,7 +2865,7 @@
       "cloud_save": 0,
       "cloud_restore": 0,
       "cloud_delete": 0,
-      "video_view": 20,
+      "video_view": 19,
       "video_start": 0,
       "video_report_needs_info": 0,
       "video_report_revise": 0,
@@ -2919,17 +2879,17 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-17T06:29:59.896Z",
+      "source_generated_at": "2026-12-18T05:51:45.861Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {
-        "start": "2026-11-19",
-        "end_exclusive": "2026-12-17",
+        "start": "2026-11-20",
+        "end_exclusive": "2026-12-18",
         "timezone": "UTC"
       },
       "complete_window": {
-        "start": "2026-11-19",
-        "end_exclusive": "2026-12-17",
+        "start": "2026-11-20",
+        "end_exclusive": "2026-12-18",
         "timezone": "UTC"
       },
       "ok": true,

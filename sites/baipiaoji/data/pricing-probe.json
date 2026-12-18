@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "suno",
-  "tongyi-lingma",
-  "trae",
-  "ttsmaker",
-  "udio",
-  "upscayl",
-  "v0",
-  "wenxin"
+  "wps-ai",
+  "wujie",
+  "xinghuo",
+  "yige",
+  "youdao",
+  "zhihu-zhida",
+  "zhipu-glm",
+  "kimi"
  ],
- "cursor": "wenxin",
+ "cursor": "kimi",
  "summary": {
   "ready": 45,
   "empty": 32,
@@ -25,27 +25,27 @@
    "slug": "kimi",
    "name": "Kimi（月之暗面）",
    "cat": "chat",
-   "reach": 22,
-   "probed": "2026-12-12",
+   "reach": 9,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://kimi.moonshot.cn/pricing",
      "status": 200,
-     "bytes": 77608,
+     "bytes": 78832,
      "tokens": 0
     },
     {
      "url": "https://kimi.moonshot.cn/price",
      "status": 200,
-     "bytes": 77608,
+     "bytes": 78832,
      "tokens": 0
     },
     {
      "url": "https://kimi.moonshot.cn/plans",
      "status": 200,
-     "bytes": 77608,
+     "bytes": 78832,
      "tokens": 0
     }
    ],
@@ -2753,7 +2753,7 @@
    "name": "WPS AI",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2783,7 +2783,7 @@
    "name": "无界 AI",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2813,7 +2813,7 @@
    "name": "讯飞星火",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2846,8 +2846,8 @@
    "slug": "yige",
    "name": "文心一格（百度）",
    "cat": "image",
-   "reach": 2,
-   "probed": "2026-12-12",
+   "reach": 0,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2877,7 +2877,7 @@
    "name": "有道翻译",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2911,7 +2911,7 @@
    "name": "知乎直答",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -3039,26 +3039,26 @@
    "name": "智谱开放平台",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://open.bigmodel.cn/pricing",
      "status": 200,
-     "bytes": 5352,
+     "bytes": 5465,
      "tokens": 0
     },
     {
      "url": "https://open.bigmodel.cn/price",
      "status": 200,
-     "bytes": 5352,
+     "bytes": 5465,
      "tokens": 0
     },
     {
      "url": "https://open.bigmodel.cn/plans",
      "status": 200,
-     "bytes": 5352,
+     "bytes": 5465,
      "tokens": 0
     }
    ],
