@@ -626,7 +626,7 @@
   "siliconflow": {
    "url": "https://siliconflow.cn",
    "fetched": "2026-12-18",
-   "status": 0,
+   "status": 200,
    "hash": "2a4f0c3bb7ca6b60",
    "facts": [
     "20251201s",
@@ -642,8 +642,7 @@
      "4k"
     ],
     "checked_then": "2026-08-03"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "wps-ai": {
    "url": "https://wps.cn",
@@ -833,6 +832,14 @@
      "9月"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "fe065f997e995db7",
+    "added": [],
+    "removed": [
+     "10月"
+    ]
    }
   },
   "krea": {
@@ -1334,8 +1341,9 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "304941479ccddb4d",
+    "hash": "1b4755532453ad7e",
     "added": [
+     "$21",
      "10minutes",
      "250seconds",
      "5minutes"
@@ -1475,7 +1483,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-18",
-   "status": 0,
+   "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1504,8 +1512,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1740,14 +1747,6 @@
      "5b"
     ],
     "checked_then": "2026-08-03"
-   },
-   "pending": {
-    "seen": "2026-12-18",
-    "hash": "f7027a5fd58245de",
-    "added": [
-     "4b"
-    ],
-    "removed": []
    }
   },
   "wujie": {
@@ -1886,15 +1885,17 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-18",
-    "hash": "4ac65eed7fce5dff",
+    "hash": "36fad51172774ea8",
     "added": [
-     "1.0天",
-     "125k",
-     "1千",
-     "5.3k"
+     "126k",
+     "5.4k",
+     "58k",
+     "71k"
     ],
     "removed": [
      "1.1k",
+     "1.3k",
+     "1.8k",
      "11k",
      "12k",
      "162video",
@@ -1903,8 +1904,7 @@
      "3.3k",
      "44video",
      "50k",
-     "5k",
-     "7.9k"
+     "5k"
     ]
    }
   },
@@ -2409,6 +2409,16 @@
     ],
     "removed": [],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "fc9f42e5451bf563",
+    "added": [
+     "120s",
+     "2m",
+     "60seconds"
+    ],
+    "removed": []
    }
   },
   "n8n": {
@@ -2433,9 +2443,9 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "0a9361cc2b183f49",
+    "hash": "e6e9c7cbffa4ed0f",
     "added": [
-     "2days"
+     "3days"
     ],
     "removed": [
      "1day"
@@ -3082,7 +3092,7 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "917ab0e920b86222",
+    "hash": "b4946c14638562ec",
     "added": [
      "$24",
      "$29",

@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-18T05:53:36.929Z",
+  "lastRun": "2026-12-18T15:46:38.308Z",
   "status": "degraded",
   "checkedSources": 5,
   "queue": [
@@ -97,19 +97,19 @@
       "caseId": "gamma",
       "reason": "source-unreachable",
       "sourceUrl": "https://gamma.app/insights/how-we-built-a-usd100m-business-differently",
-      "lastChecked": "2026-12-12T13:56:28.467Z"
+      "lastChecked": "2026-12-18T15:46:38.308Z"
     },
     {
       "caseId": "elevenlabs",
       "reason": "source-unreachable",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastChecked": "2026-12-12T14:04:20.864Z"
+      "lastChecked": "2026-12-18T15:46:38.308Z"
     },
     {
       "caseId": "synthesia",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastChecked": "2026-12-12T14:04:20.864Z"
+      "lastChecked": "2026-12-18T15:46:38.308Z"
     },
     {
       "caseId": "heygen",
@@ -579,10 +579,10 @@
     "replit|https://replit.com/news/funding-announcement-series-c": {
       "caseId": "replit",
       "sourceUrl": "https://replit.com/news/funding-announcement-series-c",
-      "lastAttempt": "2026-12-12T13:56:28.467Z",
+      "lastAttempt": "2026-12-18T15:46:38.308Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-12T13:56:28.467Z",
+      "lastSuccess": "2026-12-18T15:46:38.308Z",
       "lastHash": "ac4e4fbbdd6c3407925a72dcb3ad64d4757c84b2c294a0bfaddb3a252171baf0",
       "hash": "ac4e4fbbdd6c3407925a72dcb3ad64d4757c84b2c294a0bfaddb3a252171baf0",
       "simhash": "9252241e9f62870b",
@@ -592,7 +592,7 @@
     "gamma|https://gamma.app/insights/how-we-built-a-usd100m-business-differently": {
       "caseId": "gamma",
       "sourceUrl": "https://gamma.app/insights/how-we-built-a-usd100m-business-differently",
-      "lastAttempt": "2026-12-12T13:56:28.467Z",
+      "lastAttempt": "2026-12-18T15:46:38.308Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -600,7 +600,7 @@
     "elevenlabs|https://elevenlabs.io/blog/500m-arr-and-new-investors": {
       "caseId": "elevenlabs",
       "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
-      "lastAttempt": "2026-12-12T14:04:20.864Z",
+      "lastAttempt": "2026-12-18T15:46:38.308Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -608,11 +608,11 @@
     "midjourney|https://www.cbinsights.com/research/midjourney-revenue-valuation/": {
       "caseId": "midjourney",
       "sourceUrl": "https://www.cbinsights.com/research/midjourney-revenue-valuation/",
-      "lastAttempt": "2026-12-12T14:04:20.864Z",
+      "lastAttempt": "2026-12-18T15:46:38.308Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-12T14:04:20.864Z",
-      "lastHash": "9cdc74e04fb60033c17a87c01423547da37f0a44d8b08c7eb380f9f1571037d7",
+      "lastSuccess": "2026-12-18T15:46:38.308Z",
+      "lastHash": "5124cd37acd60d4fd9bbd839fd1b42b7213fa60fdead11e44e52fc185dca51b0",
       "hash": "a3a469a1a583d0748bd575b1a16e6b0cdba7fad50caf1056adb53efeaca8e70e",
       "simhash": "a6082704b4c1a81e",
       "words": 387,
@@ -621,7 +621,7 @@
     "synthesia|https://www.synthesia.io/post/100-million-revenue-adobe-investment": {
       "caseId": "synthesia",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastAttempt": "2026-12-12T14:04:20.864Z",
+      "lastAttempt": "2026-12-18T15:46:38.308Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1173,26 +1173,16 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 18,
+  "cursor": 23,
   "errors": [
     {
-      "caseId": "julius-ai",
-      "sourceUrl": "https://julius.ai/home/ai-powered-business-intelligence",
+      "caseId": "elevenlabs",
+      "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
       "reason": "body-limit"
     },
     {
-      "caseId": "chatbase",
-      "sourceUrl": "https://supabase.com/customers/chatbase",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "bolt",
-      "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "lovable",
-      "sourceUrl": "https://lovable.dev/blog/agent",
+      "caseId": "synthesia",
+      "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
       "reason": "body-limit"
     }
   ]

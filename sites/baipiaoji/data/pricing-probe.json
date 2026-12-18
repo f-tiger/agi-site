@@ -4,19 +4,19 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "wps-ai",
-  "wujie",
-  "xinghuo",
-  "yige",
-  "youdao",
-  "zhihu-zhida",
-  "zhipu-glm",
-  "kimi"
+  "tongyi",
+  "haiper",
+  "caiyun",
+  "consensus",
+  "exa",
+  "ima",
+  "immersive-translate",
+  "opusclip"
  ],
- "cursor": "kimi",
+ "cursor": "opusclip",
  "summary": {
-  "ready": 45,
-  "empty": 32,
+  "ready": 46,
+  "empty": 31,
   "blocked": 31,
   "probed_total": 108
  },
@@ -94,7 +94,7 @@
    "name": "Haiper",
    "cat": "video",
    "reach": 8,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -236,7 +236,7 @@
    "name": "Consensus",
    "cat": "search",
    "reach": 6,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -336,33 +336,21 @@
    "name": "沉浸式翻译",
    "cat": "writing",
    "reach": 3,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
-   "state": "empty",
+   "state": "ready",
    "tried": [
     {
      "url": "https://immersivetranslate.com/pricing",
      "status": 200,
-     "bytes": 600000,
-     "tokens": 1
-    },
-    {
-     "url": "https://immersivetranslate.com/price",
-     "status": 404,
-     "bytes": 0,
-     "tokens": 0
-    },
-    {
-     "url": "https://immersivetranslate.com/plans",
-     "status": 404,
-     "bytes": 0,
-     "tokens": 0
+     "bytes": 466108,
+     "tokens": 17
     }
    ],
    "best": {
     "url": "https://immersivetranslate.com/pricing",
-    "tokens": 1,
-    "excerpt": "。 为了确保服务的高可用性并防止恶意滥用，我们近期设置了防滥用和公平使用原则： 免费用户： 依然可以享受优质翻译，但单日翻译请求设有合理上限（注册后额度更高）。针对需要 DeepL、OpenAI、Claude 等顶级翻译服务的用户，我们提供每月最高 5000 万 Token 的超大额度，打造低成本、开箱即用的专业体验。 付费会员： 您的权益不受此策略影响，且拥有更高的频率权限。 我们会持续优化调度算法，在保障系统稳定的同时，尽可能让每一位用户都能顺畅翻译。 安装沉浸式翻译扩展后，我该如何使用？ 快速开始使用的话，看下面的内容就够了（我们也在这里准备了一份 更详细的使用指南 ）： 安装后，浏览器默认会把沉浸式翻译的扩展图标折叠起来，所以第一步，你需要在 浏览器右上角的折叠菜单里 将沉浸式翻译放出来，如下： 接下来就可以翻译网页了，以 USA Today 为例，打开 USA Today 的英文网页 ，在任何区域点击右键，在菜单里选择【翻译网页/还原原文】按钮，网页就会以双语的形式显示。如果你喜欢快捷键的话，可以直接按下【Alt+A】(MacOS 是【Option+A】) 来触发网页翻译。还有一种办法，就是点击浏览器工具栏里的沉浸式翻译图标，然后点击【翻译】，如下： 如果你想翻译文档，比如 PDF，Epub，字幕文件等，你可以在浏览器工具栏里点击【沉浸式翻译】图标，点击【更多】，即可看到。 我很喜欢沉浸式翻译，想推荐给朋友，你们有联盟计划吗？ 是的，我们有一个易于加入的联盟计划，任何人都可以 点击这里自助申请 。用户首次通过你的推广链接访问后，在 365 天内首次购买 Pro 或 M"
+    "tokens": 17,
+    "excerpt": "ons 🎉 向普通机器翻译说再见！ 会员支持 DeepSeek DeepL OpenAI Claude Gemini 功能更多 | 价格更省 | 体验更好 | 响应更快 | 效率更高 个人套餐 企业套餐 Max Pro 免费版 🔥立省 ¥789 ¥133.25 /月 ¥1599 /年 ¥2388 /年 Max 年度订阅（立省 33%） 免费试用 3 天 立即订阅 我想用数字货币支付 试用结束后按 ¥1599/年 自动续费 试用期间随时取消 试用期间取消订阅不扣款 使用全球最顶级 AI 翻译模型，获得最顶级的外语阅读体验 🔥 顶级翻译模型 200 万 Token /月 GPT-6.2 Sol Gemini 4 Neon Kimi K2.6 Claude Sonnet 5.5 GLM-5.4 Qwen4-Max 高级翻译模型 5000 万 Token /月 DeepSeek V4.1 Flash 1214 Qwen3.8-Flash Gemini 3 Flash GPT-6 Luna GLM-4.7 DeepL Pro Pro 专属高级功能 PDF Pro BabelDOC 保留排版 PDF 翻译 漫画翻译 图片翻译 Youtube 双语字幕下载 多设备同步配置 优先的电子邮件支持 无需试用？直接订阅 Popular 🔥立省 ¥240 ¥49 /月 ¥588 /年 ¥828 /年 Pro 年度订阅（立省 28%） 免费试用 3 天 立即订阅 我想用数字货币支付 试用结束后按 ¥588/年 自动续费 试用期间随时取消 试用期间取消订阅不扣款 无障碍地阅读一切专业外语内容，如学"
    }
   },
   "qingying": {
@@ -447,8 +435,8 @@
    "slug": "tongyi",
    "name": "通义千问",
    "cat": "chat",
-   "reach": 10,
-   "probed": "2026-12-12",
+   "reach": 9,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -926,7 +914,7 @@
    "name": "彩云小译",
    "cat": "writing",
    "reach": 6,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1390,15 +1378,15 @@
    "slug": "exa",
    "name": "Exa",
    "cat": "search",
-   "reach": 9,
-   "probed": "2026-12-12",
+   "reach": 6,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://exa.ai/pricing",
      "status": 200,
-     "bytes": 458658,
+     "bytes": 458236,
      "tokens": 70
     }
    ],
@@ -1746,8 +1734,8 @@
    "slug": "ima",
    "name": "腾讯 ima",
    "cat": "office",
-   "reach": 4,
-   "probed": "2026-12-12",
+   "reach": 3,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2201,14 +2189,14 @@
    "name": "OpusClip",
    "cat": "video",
    "reach": 3,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://help.opus.pro/docs/article/plans-and-credits",
      "status": 200,
-     "bytes": 221668,
+     "bytes": 221732,
      "tokens": 8
     }
    ],

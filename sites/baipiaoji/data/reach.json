@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-18",
-  "source_generated_at": "2026-12-18T05:51:45.861Z",
-  "exported_at": "2026-12-18T05:51:45.932Z",
+  "source_generated_at": "2026-12-18T15:44:19.422Z",
+  "exported_at": "2026-12-18T15:44:19.506Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-20",
   "until": "2026-12-18",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 480,
+  "humans_referred": 491,
   "referred_pageviews_complete_utc": {
     "count": 471,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 17.1,
+  "per_day": 17.5,
   "by_kind": {
-    "page": 166,
-    "tool": 177,
-    "judgement": 28,
+    "page": 167,
+    "tool": 179,
+    "judgement": 36,
     "plans": 19,
     "upgrade": 26,
     "category": 16,
@@ -34,7 +34,7 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 70
+      "n": 79
     },
     {
       "cat": "image",
@@ -42,7 +42,7 @@
     },
     {
       "cat": "video",
-      "n": 39
+      "n": 40
     },
     {
       "cat": "api",
@@ -94,7 +94,7 @@
     {
       "slug": "grok",
       "cat": "chat",
-      "n": 17
+      "n": 18
     },
     {
       "slug": "kimi",
@@ -102,13 +102,13 @@
       "n": 9
     },
     {
-      "slug": "haiper",
-      "cat": "video",
-      "n": 8
-    },
-    {
       "slug": "tongyi",
       "cat": "chat",
+      "n": 9
+    },
+    {
+      "slug": "haiper",
+      "cat": "video",
       "n": 8
     },
     {
@@ -290,7 +290,7 @@
   "judgement": [
     {
       "path": "/is-grok-still-free",
-      "n": 13
+      "n": 17
     },
     {
       "path": "/is-civitai-still-free",
@@ -298,7 +298,7 @@
     },
     {
       "path": "/is-doubao-still-free",
-      "n": 2
+      "n": 5
     },
     {
       "path": "/is-siliconflow-still-free",
@@ -314,6 +314,10 @@
     },
     {
       "path": "/is-jimeng-still-free",
+      "n": 1
+    },
+    {
+      "path": "/is-kling-still-free",
       "n": 1
     },
     {
@@ -336,15 +340,15 @@
     },
     {
       "path": "grok",
+      "n": 18
+    },
+    {
+      "path": "/is-grok-still-free",
       "n": 17
     },
     {
       "path": "/which-ai-tools-are-completely-free",
-      "n": 15
-    },
-    {
-      "path": "/is-grok-still-free",
-      "n": 13
+      "n": 16
     },
     {
       "path": "kimi",
@@ -355,15 +359,15 @@
       "n": 9
     },
     {
+      "path": "tongyi",
+      "n": 9
+    },
+    {
       "path": "haiper",
       "n": 8
     },
     {
       "path": "/plans/free-build-website",
-      "n": 8
-    },
-    {
-      "path": "tongyi",
       "n": 8
     },
     {
@@ -400,6 +404,10 @@
     },
     {
       "path": "coding",
+      "n": 5
+    },
+    {
+      "path": "/is-doubao-still-free",
       "n": 5
     },
     {
@@ -523,10 +531,6 @@
       "n": 2
     },
     {
-      "path": "/is-doubao-still-free",
-      "n": 2
-    },
-    {
       "path": "/plans/free-copywriting",
       "n": 2
     },
@@ -566,7 +570,7 @@
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 210
+      "n": 220
     },
     {
       "ref": "cn.bing.com",
@@ -594,7 +598,7 @@
     },
     {
       "ref": "chatgpt.com",
-      "n": 5
+      "n": 6
     },
     {
       "ref": "aigate.icic.us.ci",
@@ -668,6 +672,11 @@
     },
     {
       "ref": "chatgpt.com",
+      "path": "/en/which-ai-tools-are-completely-free",
+      "n": 1
+    },
+    {
+      "ref": "chatgpt.com",
       "path": "/wall/google-flow",
       "n": 1
     },
@@ -724,16 +733,16 @@
   ],
   "events": {
     "manju": 11870,
-    "biz": 1499,
+    "biz": 1541,
     "ai_solo": 1453,
-    "github_tools": 612,
+    "github_tools": 615,
     "sub_view": 236,
     "gs": 152,
     "home": 131,
     "quote": 98,
-    "go": 91,
-    "calc": 59,
-    "star": 20,
+    "go": 92,
+    "calc": 60,
+    "star": 22,
     "earn": 17,
     "gs_go": 9,
     "coding_access": 7,
@@ -743,8 +752,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 926,
-    "total": 926
+    "new": 932,
+    "total": 932
   },
   "ads": {},
   "commercial_triggers": {
@@ -756,9 +765,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 405,
+      "vendor-view": 418,
       "vendor-sponsor": 0,
-      "vendor-wait": 73,
+      "vendor-wait": 76,
       "ad-view": 21,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -1146,8 +1155,8 @@
     "accounts": {
       "created": 11,
       "new_accounts_currently_email_verified": 5,
-      "total_non_test": 31,
-      "total_currently_email_verified": 16
+      "total_non_test": 37,
+      "total_currently_email_verified": 20
     },
     "accounts_daily": [
       {
@@ -2806,7 +2815,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-18T05:51:45.861Z",
+    "source_generated_at": "2026-12-18T15:44:19.422Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-20",
@@ -2879,7 +2888,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-18T05:51:45.861Z",
+      "source_generated_at": "2026-12-18T15:44:19.422Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

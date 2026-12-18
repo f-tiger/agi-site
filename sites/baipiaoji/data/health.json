@@ -90,8 +90,7 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "status": 403,
       "checked_at": "2026-12-18"
     },
     {
@@ -230,9 +229,8 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-18"
     },
     {
@@ -351,9 +349,8 @@
     {
       "slug": "zhiwen",
       "url": "https://zhiwen.xfyun.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-18"
     },
     {
@@ -485,9 +482,8 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-18"
     },
     {
@@ -551,15 +547,14 @@
       "url": "https://yuewen.cn",
       "ok": false,
       "status": 0,
-      "error": "ETIMEDOUT",
+      "error": "CERT_HAS_EXPIRED",
       "checked_at": "2026-12-18"
     },
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-18"
     },
     {
@@ -2565,8 +2560,9 @@
     {
       "slug": "ai-image-enlarger",
       "url": "https://imglarger.com/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-18"
     },
     {
