@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T03:35:07.925Z",
+  "generatedAt": "2026-12-18T03:36:27.694Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -46,10 +46,10 @@
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 212,
-      "statusLookupViews": 44,
+      "submitPostViews": 151,
+      "statusLookupViews": 0,
       "vendorCardViews": 151,
-      "livePreflightScans": 225,
+      "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
@@ -107,12 +107,10 @@
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
       "theDollScoutAmazonUs": true,
-      "buySomethingCardCheckout": false
+      "buySomethingCardCheckout": true
     },
     "actionsTaken": [],
-    "alerts": [
-      "buysomething_creem_card_checkout_down"
-    ]
+    "alerts": []
   },
   "indexNow": {
     "pushed": false,
@@ -131,5 +129,5 @@
     "remainingSTier": 0
   },
   "actionsExecuted": [],
-  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> buysomething_creem_card_checkout_down"
+  "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
 }
