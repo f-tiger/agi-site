@@ -6767,13 +6767,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <div class="jtbd-track-stack">
             <div class="jtbd-track jtbd-track-sla">
               <div class="jtbd-track-head">
-                <span>${zh ? '⚡ 轨道 3：48 小时极速核验 SLA + 14 天新品置顶包' : '⚡ Track 3: 48-Hour Express Verification SLA + 14-Day Top Card'}</span>
-                <span class="jtbd-pill jtbd-pill-sla">$9.90 / 9.90 USDT</span>
+                <span>${zh ? '⚡ 轨道 4：Creem 零人工极速自动上架 + 14 天类目置顶' : '⚡ Track 4: Instant Auto-Publish + 14-Day Top Card (Zero Queue)'}</span>
+                <span class="jtbd-pill jtbd-pill-sla">$29 / $79</span>
               </div>
               <p>${zh
-                ? '承诺 48 小时内完成人工核验并出具结果（若核实免费额度虚假不达标，拒绝收录并 100% 原路全额退款）；核验通过享永久 dofollow 权重外链 + 14 天类目置顶新品展示卡。'
-                : 'Guaranteed manual verification verdict within 48 hours (100% full refund to original payment method if free tier fails our editorial criteria) + permanent dofollow backlink upon passing + 14-day category top launch showcase card.'}</p>
-              <a class="receipt-btn-primary" style="width:100%" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor">${zh ? '🚀 $9.90 开启 48h 极速核验 + 14 天置顶 →' : '🚀 $9.90 Book 48h Express SLA + 14-Day Top Card →'}</a>
+                ? '跳过 30 天排队与人工等待：通过 Creem 付款与自动化 HTTPS 安全校验后即刻自动上线，附带 dofollow 链接（若未通过安全校验 100% 原路退款）。'
+                : 'Skip the 30+ day queue and manual wait: goes live immediately across baipiaoji.com &amp; /en/ after Creem payment and automated HTTPS &amp; safety check, with a dofollow link (full refund if eligibility fails).'}</p>
+              <div class="receipt-cta-row" style="margin:6px 0 0">
+                <a class="receipt-btn-primary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-commercial-action="vendor-sponsor">${zh ? '⚡ $29 即刻自动上架 (14 天置顶) →' : '⚡ $29 Instant Auto-Publish (14d) →'}</a>
+                <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=homepage79#adForm" data-commercial-action="vendor-sponsor-home79">${zh ? '🌟 $79 首页精选 (30 天双语) →' : '🌟 $79 Homepage Featured (30d) →'}</a>
+              </div>
+              <p style="margin:8px 0 0;font-size:12px">${zh
+                ? `只需人工快审？<a href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990"><b>$9.90 / 9.90 USDT · 48 小时极速核验 SLA →</b></a>`
+                : `Prefer manual fast-track review only? <a href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990"><b>$9.90 / 9.90 USDT · 48h Express SLA →</b></a>`}</p>
             </div>
             <div class="jtbd-track jtbd-track-badge" id="vendorBadgeTrack">
               <div class="jtbd-track-head">
@@ -7119,10 +7125,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/vendor-sponsor');
       return;
     }
-    var a=e.target.closest?e.target.closest('[data-biz="from-submit"], [data-commercial-action="vendor-sponsor"]'):null;
+    var a=e.target.closest?e.target.closest('[data-biz="from-submit"], [data-commercial-action="vendor-sponsor"], [data-commercial-action="vendor-sponsor-home79"], [data-commercial-action="vendor-sponsor-sla990"]'):null;
     if(!a)return;
-    if(a.dataset.commercialAction==='vendor-sponsor'){
+    if(a.dataset.commercialAction&&a.dataset.commercialAction.indexOf('vendor-sponsor')===0){
       if(acceptedTool)storeSponsorHandoff(acceptedTool.name, acceptedTool.url);
+      if(!qaVisit&&a.dataset.commercialAction!=='vendor-sponsor'&&window.bpjEv)bpjEv('biz','/biz/trigger/vendor-sponsor');
       return;
     }
     if(qaVisit){var target=new URL(a.href);target.searchParams.set('__ci','1');a.href=target.href;}
@@ -7351,25 +7358,46 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         var sh=document.createElement('div');
         sh.className='jtbd-track-head';
         sh.textContent=d.state==='listed'
-          ?(ZH?'⚡ $9.90 / 14 天类目置顶展示卡':'⚡ $9.90 / 14-Day Category Top Showcase')
-          :(ZH?'⚡ 轨道 3：$9.90 48h 极速核验 SLA + 14 天置顶':'⚡ Track 3: $9.90 48h Express SLA + 14d Top Card');
+          ?(ZH?'⚡ $29 / $79 置顶与首页推荐位（Creem）':'⚡ $29 / $79 Category Top & Homepage Slots')
+          :(ZH?'⚡ 轨道 4：$29 零人工即刻自动上架 (dofollow)':'⚡ Track 4: $29 Instant Auto-Publish (Zero Queue)');
         var sp=document.createElement('p');
         sp.textContent=d.state==='listed'
-          ?(ZH?'支持 Creem 国际卡 / Apple Pay 或 9.90 USDT，付款后即刻在所选分类及工具页置顶展示 14 天。':'Card / Apple Pay via Creem or 9.90 USDT — live for 14 days across your chosen category and tool pages.')
-          :(ZH?'48 小时内人工核验出结果（若免费额度虚假不达标，拒绝收录并 100% 原路全额退款）+ 通过享永久 dofollow 外链 + 14 天类目置顶新品卡。':'48h manual review verdict (100% full refund if free tier fails editorial bar) + permanent dofollow link upon passing + 14-day category top card.');
+          ?(ZH?'支持 Creem 国际卡 / Apple Pay，付款与自动安全校验通过后即刻在分类置顶（14 天）或双语首页（30 天）生效。':'Card / Apple Pay via Creem — live immediately after automated safety check across category top (14d) or bilingual homepage (30d).')
+          :(ZH?'跳过 30+ 天排队与人工等待：通过 Creem 付款与自动化 HTTPS 安全校验后即刻自动上线 + dofollow 链接（未通过 100% 原路退款）。':'Skip the 30+ day queue: goes live immediately after Creem payment & automated HTTPS safety check + dofollow link (full refund if eligibility fails).');
         var adLink=document.createElement('a');
-        adLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'&fasttrack=1'+(qaVisit?'&__ci=1':'')+'#adForm';
+        adLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'&fasttrack=1&tier=fasttrack29'+(qaVisit?'&__ci=1':'')+'#adForm';
         adLink.className='receipt-btn-primary';
         adLink.style.width='100%';
         adLink.dataset.statusFasttrack='1';
         adLink.dataset.toolName=inferredName;
         adLink.dataset.toolOrigin=targetOrig;
         adLink.textContent=d.state==='listed'
-          ?(ZH?'🚀 $9.90 预订 14 天分类置顶 →':'🚀 $9.90 Book 14-day category slot →')
-          :(ZH?'🚀 $9.90 开启 48h 极速核验 + 14 天置顶 →':'🚀 $9.90 Book 48h Express SLA + 14-Day Top Card →');
+          ?(ZH?'⚡ $29 预订 14 天分类置顶 →':'⚡ $29 Book 14-day category top →')
+          :(ZH?'⚡ $29 即刻自动上架 (14 天置顶) →':'⚡ $29 Instant Auto-Publish (14d) →');
+        var homeLink=document.createElement('a');
+        homeLink.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'&fasttrack=1&tier=homepage79'+(qaVisit?'&__ci=1':'')+'#adForm';
+        homeLink.className='receipt-btn-secondary';
+        homeLink.style.width='100%';
+        homeLink.style.marginTop='7px';
+        homeLink.dataset.statusFasttrack='1';
+        homeLink.dataset.toolName=inferredName;
+        homeLink.dataset.toolOrigin=targetOrig;
+        homeLink.textContent=ZH?'🌟 $79 双语首页精选 (30 天) →':'🌟 $79 Bilingual Homepage Featured (30d) →';
+        var sla990Note=document.createElement('p');
+        sla990Note.style.margin='7px 0 0';
+        sla990Note.style.fontSize='12px';
+        var sla990A=document.createElement('a');
+        sla990A.href=BASE_PATH+'/advertise.html?source='+(d.state==='listed'?'status_listed':'status_lookup')+'&fasttrack=1'+(qaVisit?'&__ci=1':'')+'#adForm';
+        sla990A.dataset.statusFasttrack='1';
+        sla990A.dataset.toolName=inferredName;
+        sla990A.dataset.toolOrigin=targetOrig;
+        sla990A.textContent=ZH?'只需人工快审？$9.90 / 9.90 USDT · 48h SLA →':'Manual review only? $9.90 / 9.90 USDT · 48h SLA →';
+        sla990Note.appendChild(sla990A);
         slaCard.appendChild(sh);
         slaCard.appendChild(sp);
         slaCard.appendChild(adLink);
+        slaCard.appendChild(homeLink);
+        slaCard.appendChild(sla990Note);
         scOut.appendChild(slaCard);
       })
       .catch(function(){
