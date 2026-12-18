@@ -247,10 +247,16 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
       });
     }
     if (u === 'https://source.agiscorecard.com/api/tradetwin/status') {
-      return new Response(JSON.stringify({ configured: true, card_checkout: true }), { status: 200 });
+      return new Response(
+        JSON.stringify({ ok: true, configured: true, rails: { web3_bsc_usdt: true, card_checkout: true } }),
+        { status: 200 }
+      );
     }
     if (u === 'https://source.agiscorecard.com/api/pack/status') {
-      return new Response(JSON.stringify({ configured: true, card_checkout: true }), { status: 200 });
+      return new Response(
+        JSON.stringify({ ok: true, configured: true, rails: { card_checkout: true } }),
+        { status: 200 }
+      );
     }
     if (u === 'https://api.indexnow.org/indexnow') {
       indexNowPushes += 1;

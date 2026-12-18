@@ -655,8 +655,10 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
     ]);
     const ttJson = ttRes.ok ? await ttRes.json().catch(() => null) : null;
     const packJson = packRes.ok ? await packRes.json().catch(() => null) : null;
+    const ttCardOk = Boolean(ttJson?.rails?.card_checkout ?? ttJson?.card_checkout);
+    const packCardOk = Boolean(packJson?.rails?.card_checkout ?? packJson?.card_checkout);
     buySomethingCardHealthy = Boolean(
-      ttJson?.configured && ttJson?.card_checkout && packJson?.configured && packJson?.card_checkout
+      ttJson?.configured && ttCardOk && packJson?.configured && packCardOk
     );
   } catch {
     buySomethingCardHealthy = false;
