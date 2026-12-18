@@ -79,7 +79,7 @@
   },
   {
    "heat": {
-    "n7": 2,
+    "n7": 3,
     "p7": 0
    },
    "kind": "value",
@@ -114,10 +114,13 @@
    "v": 42200
   },
   {
-   "heat": null,
+   "heat": {
+    "n7": 2,
+    "p7": 0
+   },
    "kind": "value",
-   "match": 0.775,
-   "page": "guide/stromkosten-rechner.html",
+   "match": 0.875,
+   "page": "guide/heizkosten-vergleich-rechner.html",
    "q": "heizlüfter werkstatt",
    "seed": "heizlüfter",
    "source": "related-queries",
@@ -160,6 +163,17 @@
   {
    "heat": null,
    "kind": "value",
+   "match": 0.6,
+   "page": "guide/infrarotheizung-watt-rechner.html",
+   "q": "heizung entlüften wie",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-14",
+   "v": 32800
+  },
+  {
+   "heat": null,
+   "kind": "value",
    "match": 0.75,
    "page": "guide/luftentfeuchter-gegen-schimmel.html",
    "q": "schimmelentferner dm",
@@ -172,7 +186,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.712,
-   "page": "guide/infrarotheizung-ratgeber.html",
+   "page": "guide/infrarotheizung-decke-oder-wand.html",
    "q": "könighaus infrarotheizung 1200 watt",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -183,7 +197,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.667,
-   "page": "guide/infrarotheizung-watt-rechner.html",
+   "page": "guide/infrarotheizung-badezimmer.html",
    "q": "infrarotheizung auf rollen",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -191,7 +205,10 @@
    "v": 31700
   },
   {
-   "heat": null,
+   "heat": {
+    "n7": 2,
+    "p7": 0
+   },
    "kind": "value",
    "match": 0.667,
    "page": "guide/heizkosten-vergleich-rechner.html",
@@ -204,8 +221,8 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.7,
-   "page": "guide/schimmel-am-fenster.html",
+   "match": 0.712,
+   "page": "guide/schimmel-am-fenstergummi-entfernen.html",
    "q": "schimmel aus textilien entfernen",
    "seed": "schimmel entfernen",
    "source": "related-queries",
@@ -224,20 +241,9 @@
    "v": 15400
   },
   {
-   "heat": null,
-   "kind": "value",
-   "match": 0.617,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips ep3324/40 kaffeevollautomat",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 5150
-  },
-  {
    "heat": {
     "n7": 2,
-    "p7": 2
+    "p7": 0
    },
    "kind": "value",
    "match": 1.0,
@@ -251,19 +257,8 @@
   {
    "heat": {
     "n7": 2,
-    "p7": 2
+    "p7": 0
    },
-   "kind": "value",
-   "match": 0.667,
-   "page": "guide/klimaanlage-wann-kaufen.html",
-   "q": "kaffeevollautomat black friday",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 1650
-  },
-  {
-   "heat": null,
    "kind": "value",
    "match": 1.0,
    "page": "guide/heizkosten-vergleich-rechner.html",
@@ -272,17 +267,6 @@
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 1200
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.625,
-   "page": "guide/mobile-klimaanlage-ueberwintern.html",
-   "q": "daikin klimaanlage bedienungsanleitung deutsch",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 750
   },
   {
    "heat": null,
@@ -320,7 +304,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.887,
+   "match": 0.9,
    "page": "guide/split-klimaanlage-ohne-kernbohrung.html",
    "q": "split-klimaanlage zum heizen",
    "seed": "klimaanlage",
@@ -396,16 +380,6 @@
   },
   {
    "kind": "value",
-   "match": 0.583,
-   "page": "guide/infrarotheizung-watt-rechner.html",
-   "q": "heizung entlüften wie",
-   "seed": "schimmel entfernen",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 32800
-  },
-  {
-   "kind": "value",
    "match": 0.5,
    "page": "guide/heizkosten-vergleich-rechner.html",
    "q": "infrarotheizung naturstein",
@@ -416,43 +390,13 @@
   },
   {
    "kind": "value",
-   "match": 0.462,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips kaffeevollautomat 6000 serie",
-   "seed": "kaffeevollautomat",
+   "match": 0.438,
+   "page": "guide/klimaanlage-50-qm.html",
+   "q": "daikin klimaanlage bedienungsanleitung deutsch",
+   "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 9850
-  },
-  {
-   "kind": "value",
-   "match": 0.37,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips kaffeevollautomat lattego 3300 schwarz",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 7850
-  },
-  {
-   "kind": "value",
-   "match": 0.264,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "siemens tp551e09 eq500 iaroma kaffeevollautomat klavierlack schwarz",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 7650
-  },
-  {
-   "kind": "value",
-   "match": 0.37,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips kaffeevollautomat lattego 2300 schwarz",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 5900
+   "stand": "2026-12-14",
+   "v": 750
   },
   {
    "kind": "value",
@@ -483,36 +427,6 @@
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 300
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "kleiner kaffeevollautomat mit mahlwerk",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 250
-  },
-  {
-   "kind": "value",
-   "match": 0.37,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips kaffeevollautomat lattego 3300 serie",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 180
-  },
-  {
-   "kind": "value",
-   "match": 0.37,
-   "page": "guide/kaffeevollautomat-wasserfilter-zuordnung.html",
-   "q": "philips kaffeevollautomat lattego 5400 serie",
-   "seed": "kaffeevollautomat",
-   "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 170
   },
   {
    "kind": "value",
@@ -556,7 +470,7 @@
   },
   {
    "kind": "value",
-   "match": 0.467,
+   "match": 0.475,
    "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
@@ -585,19 +499,29 @@
    "v": 50
   }
  ],
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "geo": "DE",
- "heat_source": "measured 2026-12-17 (23 pages); no notes",
+ "heat_source": "measured 2026-12-18 (21 pages); no notes",
  "hot_pages": [
   {
-   "n7": 13,
-   "p7": 14,
+   "n7": 17,
+   "p7": 12,
    "page": "/"
   },
   {
-   "n7": 8,
-   "p7": 0,
+   "n7": 4,
+   "p7": 4,
    "page": "/go.html"
+  },
+  {
+   "n7": 4,
+   "p7": 3,
+   "page": "/kategorie/heizen.html"
+  },
+  {
+   "n7": 3,
+   "p7": 1,
+   "page": "/en/guide/electric-heater-40-sqm.html"
   },
   {
    "n7": 3,
@@ -606,23 +530,13 @@
   },
   {
    "n7": 3,
-   "p7": 3,
-   "page": "/kategorie/heizen.html"
+   "p7": 0,
+   "page": "/guide/infrarotheizung-gegen-schimmel.html"
   },
   {
    "n7": 3,
    "p7": 2,
    "page": "/kategorie/luftqualitaet.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/en/guide/dehumidifier-20-sqm.html"
-  },
-  {
-   "n7": 2,
-   "p7": 1,
-   "page": "/en/guide/electric-heater-40-sqm.html"
   },
   {
    "n7": 2,
@@ -642,17 +556,12 @@
   {
    "n7": 2,
    "p7": 0,
-   "page": "/guide/heizung-20-qm.html"
+   "page": "/guide/heizkosten-vergleich-rechner.html"
   },
   {
    "n7": 2,
    "p7": 0,
    "page": "/guide/heizung-30-qm.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/infrarotheizung-gegen-schimmel.html"
   },
   {
    "n7": 2,
@@ -663,6 +572,11 @@
    "n7": 2,
    "p7": 0,
    "page": "/guide/klimaanlage-vs-luftkuehler.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/klimaanlage-wann-kaufen.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
@@ -674,7 +588,6 @@
   "ecomat 2000",
   "roborock f25 ultra",
   "kfz versicherung vergleich",
-  "ninja airfryer",
   "aeg roomovi",
   "beco maxima plus",
   "kobold vk7",

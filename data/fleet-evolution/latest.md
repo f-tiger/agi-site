@@ -1,43 +1,44 @@
-# Fleet evolution report — 2026-12-17
+# Fleet evolution report — 2026-12-18
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
 ## Fleet counters
 
 - Sites: 14 (healthy probes: 31)
-- Membership ready: unknown · paid members: unknown · active members: unknown
-- Opportunity candidates: 3 · stale inputs: 0
+- Membership ready: 4 · paid members: 0 · active members: 0
+- Opportunity candidates: 4 · stale inputs: 0
 
 ## Priority actions
 
 | Priority | Site | Action | Mode | Evidence |
 |---:|---|---|---|---|
 | 80 | agiscorecard | optimize_existing_page | queue | count=3; query=when are 13f filings due; page=ai-stock-exposure.html; value=545900 |
-| 68 | agiscorecard | membership_observability | observe | public_ok=False |
-| 68 | baipiaoji | membership_observability | observe | public_ok=False |
-| 68 | getecoback | membership_observability | observe | public_ok=False |
-| 68 | thedollscout | membership_observability | observe | public_ok=False |
+| 70 | agiscorecard | membership_readiness_check | observe | snapshot_date=2026-12-18T08:43:23.162Z |
+| 70 | baipiaoji | membership_readiness_check | observe | snapshot_date=2026-12-18T08:43:23.162Z |
+| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-18T08:43:23.162Z |
+| 70 | thedollscout | membership_readiness_check | observe | snapshot_date=2026-12-18T08:43:23.162Z |
+| 64 | baipiaoji | membership_demand_review | queue | external_referrer_page_view_events=480; paid_members=0 |
 | 55 | agiscorecard | content_gap | queue | count=4; query=ant stock; value=32000 |
-| 55 | getecoback | content_gap | queue | count=24; query=kobold sp600 saugwischer; value=99150 |
+| 55 | getecoback | content_gap | queue | count=17; query=kobold sp600 saugwischer; value=99150 |
 | 55 | thedollscout | content_gap | queue | count=19; query=cat mode labubu; value=120300 |
-| 52 | agiscorecard | improve_hot_page | queue | page=/agi-prediction-markets; n7=45; p7=22 |
-| 52 | getecoback | improve_hot_page | queue | page=/; n7=13; p7=14 |
-| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=816; ai_referrer_events=0 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=380; ai_referrer_events=0 |
+| 52 | agiscorecard | improve_hot_page | queue | page=/agi-prediction-markets; n7=58; p7=22 |
+| 52 | getecoback | improve_hot_page | queue | page=/; n7=17; p7=12 |
+| 48 | getecoback | ai_attribution_review | queue | legacy_page_view_events=743; ai_referrer_events=0 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=377; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-19 through 2026-12-17 (exclusive).
+- Complete UTC window: unknown.
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
-- Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
+- Quote actions in the window: signup opened unknown, ready own unknown, needs information own unknown, ready demo unknown, needs information demo unknown.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
 - Workbench milestones in the window: first use unknown, repeat use unknown.
 - Direct Workbench source. Surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Direct Workbench source usage through the last complete UTC day: first use unknown, repeat use unknown. Window milestones: first use unknown, repeat use unknown.
 - Registration scope: known, non-test accounts with a verified first source. Usage counts each account's first and second distinct UTC days with a successful own-input web Workbench task. Browser actions can repeat. Email verification is a separate account status.
-- Next action: Verify the first-source registration readout before evaluating the signup funnel.
+- Next action: Check whether the current 28 complete UTC days are available before evaluating acquisition.
 - [First-party conversion report](https://baipiaoji.com/api/reach?days=28)
 
 ## TradeTwin B2B growth (SourceRadar)
@@ -50,11 +51,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-17T08:49:19.710Z | 0 |
-| health | 2026-12-16T18:33:51Z | 1 |
-| ai_referrals | 2026-12-16T18:34:32Z | 1 |
-| opportunities | 2026-12-16 | 1 |
-| autopilot_receipt | 2026-12-17 | 0 |
+| membership | 2026-12-18T08:43:23.162Z | 0 |
+| health | 2026-12-17T14:46:40Z | 1 |
+| ai_referrals | 2026-12-17T14:47:08Z | 1 |
+| opportunities | 2026-12-17 | 1 |
+| autopilot_receipt | 2026-12-18 | 0 |
 
 ## Growth directions
 
