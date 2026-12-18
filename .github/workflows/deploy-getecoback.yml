@@ -1029,7 +1029,7 @@ jobs:
           # humidity page. The misfile this site has shipped four times is a page
           # falling through to "ac" and carrying a portable-AC sizer, so assert the
           # right shelf is present and the wrong component absent, on the live HTML.
-          for pair in "electric-heater-spain-apartment|Schmidbauer" "mould-italian-apartment-winter|MeacoDry"; do
+          for pair in "electric-heater-spain-apartment|Könighaus" "mould-italian-apartment-winter|MeacoDry"; do
             u="${pair%%|*}"; must="${pair##*|}"
             body=$(curl -A "FleetAnalyticsProbe/1.0" -sL --max-time 20 "https://getecoback.com/en/guide/$u.html" || true)
             if ! echo "$body" | grep -q "$must"; then echo "::error::/en/guide/$u.html lacks its $must shelf"; fail=1; fi
