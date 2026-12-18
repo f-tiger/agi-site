@@ -27,6 +27,14 @@ CAMPAIGN_PARAMS = {
 
 CARDS = (
     (
+        "heizkosten-vergleich",
+        "🔥",
+        "Heizlüfter, Infrarot oder Klima? (444 € vs. 148 €)",
+        "Stromkosten bei gleicher Wärmemenge mit eigenem Strompreis & COP direkt nachrechnen.",
+        "/guide/heizkosten-vergleich-rechner.html",
+        "eb-hk-calc",
+    ),
+    (
         "keller-10c",
         "💧",
         "10 °C Keller-Entfeuchter Check",
@@ -158,10 +166,12 @@ def _load_latest_shorts_cards(limit: int = 3) -> list[tuple[str, str, str, str, 
 
 TAG = "getecoback-21"
 VERIFIED_SHORTS_PICKS = (
+    ("ir600", "B0BWFPKH28", "Könighaus P600 Eco (600 W)", "Infrarot-Zonenwärme am Sitzplatz inkl. Steckdosenthermostat"),
+    ("stadler-anna", "B005HGD9J6", "Stadler Form Anna (A-021E)", "Keramik-Heizlüfter (1.200 / 2.000 W) mit Thermostat für kurze Einsätze"),
+    ("pm-231-e", "B007459MH6", "Brennenstuhl Primera-Line PM 231 E", "Reale Watt, Taktung & kWh-Kosten direkt an der Steckdose messen"),
     ("meaco-two-12", "B0D2Q8DF1M", "MeacoDry Arete Two 12L", "Wohnraum & Keller · 1,97 L/Tag bei 10 °C / 60 % RH"),
     ("dd8l-junior", "B085D9N28F", "Meaco DD8L Junior", "Adsorption ohne Kompressor · kalter Keller & Camper"),
     ("ttk-53-e", "B08T9HDMCZ", "Trotec TTK 53 E", "Kompressorgerät (240 W) · Räume bis 31 m²"),
-    ("ir600", "B0BWFPKH28", "Könighaus P600 Eco (600 W)", "Zonenwärme am Schreibtisch mit Steckdosenthermostat"),
     ("fritz-302", "B0G2T5J493", "FRITZ!Smart Thermo 302", "DECT-ULE Heizkörperthermostat für FRITZ!Box"),
     ("tfa-30505501", "B09T3K8HFN", "TFA Thermo-Hygrometer 30.5055.01", "Erst Temperatur & relative Feuchte am Messort prüfen"),
 )

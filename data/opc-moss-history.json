@@ -53,6 +53,33 @@
       },
       "eval_due_utc": "2027-01-01",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-18-eco-shorts-winner-cro",
+      "at": "2026-12-18T15:05:00Z",
+      "charter_id": "moss-2026-12-18-v31-full-autonomy",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Autonomous CRO & Shorts engine ship triggered by channel #1 Short yGdM8JrY268 (645 views / 17h, Heizlüfter oder Klimaanlage 444 € vs 148 €): (1) fixed silent German ß casefold() bug in apply_winter_cro_v3.py upgrading 22 winter heating guides from /s?k= to verified /dp/B08F9Y5369, (2) wired dedicated heating_compare verified /dp/ hero + calculator picks (B0BWFPKH28, B005HGD9J6, B08KB3FHGH, B007459MH6) + Klimaanlage COP bridge onto heizkosten-vergleich-rechner.html, (3) permanently pinned heizkosten-vergleich and added PM 231 E + Stadler Form Anna /dp/ picks on /go.html, and (4) encoded 645-view high-Euro winter duel scoring & seasonal Euro contrast thumbnail benchmark into ecoback_shorts/run_daily_short.py ahead of 17:00 UTC German prime-time cron.",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "baseline_metrics": {
+        "g1_b2b_net_usd": 0.0,
+        "g1_checkout_starts_7d": 0,
+        "g2_us_orders": 0,
+        "g2_tds_clicks_28d": 0,
+        "g3_de_net_eur": 30.83,
+        "g3_de_direct_orders": 0,
+        "g3_eco_clicks_28d": 18,
+        "g3_eco_dp_clicks_28d": 4,
+        "eco_shorts_winner_17h_views": 645
+      },
+      "eval_due_utc": "2027-01-01",
+      "status": "active"
     }
   ]
 }

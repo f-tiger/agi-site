@@ -40,6 +40,20 @@ HERO_DISC = "* Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis ni
 CHANNEL = "https://www.youtube.com/@ecobackde"
 
 PRODUCTS = {p["id"]: p for p in json.loads(WINTER_DATA.read_text(encoding="utf-8"))}
+CATALOG_DATA = ROOT / "data" / "product-catalog.json"
+if CATALOG_DATA.is_file():
+    for _item in json.loads(CATALOG_DATA.read_text(encoding="utf-8")).get("products", []):
+        _pid = _item.get("id")
+        _asin = _item.get("asin")
+        if _pid and _asin and _pid not in PRODUCTS:
+            PRODUCTS[_pid] = {
+                "id": _pid,
+                "name": _item.get("name", _pid),
+                "query": _item.get("query", _item.get("name", _pid)),
+                "asin": _asin,
+                "amazonUrl": f"https://www.amazon.de/dp/{_asin}?tag={TAG}",
+                "source": _item.get("source") or "",
+            }
 EVIDENCE_ONLY_ROUTES = set(json.loads(AUTO_CONTENT.read_text(encoding="utf-8")).get("pages", {}).keys())
 
 # Pages whose exact Amazon link count / position after measurement is locked by test_conversion_routes.py
@@ -305,6 +319,9 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "stadler form roger little": ("dp", "B08XKMR87X"),
     "": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
 }
+BROAD_QUERY_TO_TARGET_CF: dict[str, tuple[str, str]] = {
+    k.casefold(): v for k, v in BROAD_QUERY_TO_TARGET.items()
+}
 
 # Known brand tokens demonstrating an existing query is already Brand + ExactSKU
 KNOWN_BRAND_TOKENS = {
@@ -325,6 +342,14 @@ KNOWN_BRAND_TOKENS = {
 
 # Hero 30-second Kurz-Auswahl configurations by winter page topic
 HERO_GROUPS = {
+    "heating_compare": (
+        "Kurz-Auswahl: Heizlüfter, Infrarot & Zonenwärme direkt vergleichen",
+        [
+            ("ir600", "Infrarot mit Thermostat (600 W)", ["600 W Infrarotpaneel", "Inkl. Steckdosenthermostat", "Schaltet am Sollwert ab"]),
+            ("stadler-anna", "Kurzzeit-Heizlüfter mit Thermostat", ["1.200 / 2.000 W PTC-Keramik", "Integriertes Raumthermostat", "Nur für kurze Einsätze (nicht Bad)"]),
+            ("hd75", "~60–100 W statt 2.000-W-Dauerlauf", ["~60–100 W Körperwärme", "6 Heizstufen · waschbar", "3h-Abschaltautomatik"]),
+        ],
+    ),
     "dehum_living": (
         "Kurz-Auswahl: Passende Leistungsklasse nach Raumtemperatur",
         [
@@ -523,8 +548,8 @@ def normalize_amazon_url(raw_href: str) -> str:
     k_raw = " ".join((qs.get("k") or [""])[0].split())
     k_low = k_raw.casefold()
 
-    if k_low in BROAD_QUERY_TO_TARGET:
-        kind, val = BROAD_QUERY_TO_TARGET[k_low]
+    if k_low in BROAD_QUERY_TO_TARGET_CF:
+        kind, val = BROAD_QUERY_TO_TARGET_CF[k_low]
         if kind == "dp":
             return f"https://www.amazon.de/dp/{val}?tag={TAG}"
         return f"https://www.amazon.de/s?k={quote_plus(val.strip())}&tag={TAG}"
@@ -712,14 +737,22 @@ def render_kurz_auswahl(group_key: str) -> str:
             f"{escape(HERO_CTA)}</a>{fold}</div>"
             f"</div>"
         )
-    tco_bridge = (
-        '<p class="eb-kurz-disc" style="margin-top:6px">'
-        '<a href="/feuchte-entfeuchtung.html" style="font-weight:700;color:#0f4c81">'
-        '→ 3-Jahres-Stromkosten (10 °C vs. 20 °C), HEPA-Filter &amp; DIN-4108-2-Taupunkt live gegenrechnen'
-        '</a></p>'
-        if group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro")
-        else ""
-    )
+    if group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro"):
+        tco_bridge = (
+            '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="/feuchte-entfeuchtung.html" style="font-weight:700;color:#0f4c81">'
+            '→ 3-Jahres-Stromkosten (10 °C vs. 20 °C), HEPA-Filter &amp; DIN-4108-2-Taupunkt live gegenrechnen'
+            '</a></p>'
+        )
+    elif group_key == "heating_compare":
+        tco_bridge = (
+            '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="/guide/klimaanlage-mit-heizfunktion.html#worauf-beim-kauf-achten" style="font-weight:700;color:#0f4c81">'
+            '→ Reversible Klimaanlage (COP 2–3 · 148 € Szenario) &amp; Aufstellung vor dem Kauf prüfen'
+            '</a></p>'
+        )
+    else:
+        tco_bridge = ""
     return (
         '<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl" aria-label="Kurz-Auswahl in 30 Sekunden">'
         '<div class="eb-kurz-head">'
@@ -751,6 +784,8 @@ def render_inline_accessory(pid: str, callout_title: str, callout_text: str) -> 
 def classify_winter_hero(rel_path: str, slug: str) -> str | None:
     if ("/" + rel_path) in EVIDENCE_ONLY_ROUTES or slug in LOCKED_COMMERCE_ORDER_SLUGS:
         return None
+    if slug == "heizkosten-vergleich-rechner":
+        return "heating_compare"
     if rel_path in ("index.html", "winter-energiesparen.html"):
         return "dehum_living"
     if rel_path == "waeschetrockner-oder-luftentfeuchter.html" or slug == "waesche-trocknen-wohnung":
@@ -800,7 +835,6 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
             "koenighaus-p600-eco-infrarotheizung-test",
             "heizluefter-stromsparend",
             "heizkosten-senken-als-mieter",
-            "heizkosten-vergleich-rechner",
             "stromkosten-rechner",
             "heizluefter-stromverbrauch",
         )

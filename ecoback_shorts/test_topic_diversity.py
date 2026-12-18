@@ -108,6 +108,20 @@ class TitleDedupeTest(unittest.TestCase):
         self.assertIn(url, lines[1])
         self.assertEqual(m.ensure_above_fold_description(out, url, has_calculator=True), out)
 
+    def test_high_euro_winter_duels_outrank_low_pain_micro_topics(self):
+        sample_html = '<input type="number"><a href="https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21">Check</a>'
+        duel_score = m._commercial_tier_score(
+            "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+            sample_html,
+            month=12,
+        )
+        micro_score = m._commercial_tier_score(
+            "https://getecoback.com/guide/lichterkette-stromkosten.html",
+            sample_html,
+            month=12,
+        )
+        self.assertLess(duel_score, micro_score, "High-Euro winter comparison must rank ahead of fairy-light trivia")
+
 
 if __name__ == "__main__":
     unittest.main()

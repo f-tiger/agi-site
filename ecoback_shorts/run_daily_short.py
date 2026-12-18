@@ -134,6 +134,20 @@ SUMMER_PRIORITY_RE = re.compile(
     re.I,
 )
 
+# Empirical channel winner benchmark (yGdM8JrY268, 645 views / 17h #1 Short):
+# High-Euro winter comparison/calculator pages dramatically beat penny-stakes trivia.
+HIGH_EURO_DUEL_RE = re.compile(
+    r"vergleich|oder-|vs-|heizkosten|waeschetrockner|stromvergleich|stromkosten-rechner|"
+    r"koenighaus|meaco-dd8l|meacodry|trotec-ttk|smarte-heizkoerperthermostate|"
+    r"infrarotheizung-ratgeber|luftentfeuchter-keller|heizluefter-stromverbrauch",
+    re.I,
+)
+
+LOW_PAIN_MICRO_RE = re.compile(
+    r"lichterkette|kuehlschrank-abtauen|backofen|wasserkocher|toaster|standby",
+    re.I,
+)
+
 ANGLES = [
     {
         "index": 0,
@@ -557,6 +571,10 @@ def _commercial_tier_score(url: str, html_text: str = "", month: int | None = No
             points += 2
         elif summer_only:
             points -= 6
+        if HIGH_EURO_DUEL_RE.search(url) and not summer_only:
+            points += 4
+        if LOW_PAIN_MICRO_RE.search(url):
+            points -= 6
     else:
         if SUMMER_PRIORITY_RE.search(url):
             points += 4
@@ -936,6 +954,10 @@ SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
 
 MANDATORY SHOW FORMAT FOR THIS EPISODE:
 {angle['instruction']}
+
+PROVEN CHANNEL WINNER BENCHMARK (@ecobackde #1 Short: 444 € vs. 148 € Winter-Vergleich):
+- Whenever the source dossier supports BOTH a tiny hourly cent figure AND a concrete winter / monthly / annual Euro total (e.g. 444 € vs. 148 € pro Winter, 180 € pro Jahr), ALWAYS anchor the hook and midpoint card on the concrete larger Euro contrast (never fabricate — use only dossier-backed math).
+- Make `midpoint_badge_hero` (YouTube's t=50% auto-thumbnail focal text!) an unmistakable two-number Euro or physical threshold contrast (e.g. "148 € statt 444 €", "185 € pro Winter", "Ab 12,6 °C Schimmel") that stops mobile thumbs in <1 second.
 
 {anti_dup_block}
 {retry_block}

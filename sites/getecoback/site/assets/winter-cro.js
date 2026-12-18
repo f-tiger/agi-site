@@ -137,6 +137,29 @@
         url: "https://www.amazon.de/dp/B0G1M6TKD4?tag=" + TAG,
       },
     ],
+    heating_compare: [
+      {
+        slug: "ir600",
+        badge: "Infrarot mit Thermostat (600 W)",
+        name: "Könighaus P600 Eco · 600 W",
+        desc: "Gezielte Zonenwärme am festen Sitzplatz inkl. Steckdosenthermostat — schaltet am Sollwert automatisch ab.",
+        url: "https://www.amazon.de/dp/B0BWFPKH28?tag=" + TAG,
+      },
+      {
+        slug: "stadler-anna",
+        badge: "Kurzzeit-Heizlüfter mit Thermostat",
+        name: "Stadler Form Anna (A-021E)",
+        desc: "PTC-Keramik-Heizlüfter (1.200 / 2.000 W) mit integriertem Raumthermostat für kurze Einsätze im Wohnraum.",
+        url: "https://www.amazon.de/dp/B005HGD9J6?tag=" + TAG,
+      },
+      {
+        slug: "pm-231-e",
+        badge: "Tatsächliche Watt & kWh nachmessen",
+        name: "Brennenstuhl Primera-Line PM 231 E",
+        desc: "Misst reale Leistungsaufnahme, Thermostatpausen und Euro-Kosten direkt zwischen Steckdose und Heizgerät.",
+        url: "https://www.amazon.de/dp/B007459MH6?tag=" + TAG,
+      },
+    ],
     heating: [
       {
         slug: "hd75",
@@ -160,6 +183,7 @@
     if (/waesche|trockner/.test(p)) return CALC_PROFILES.laundry;
     if (/thermostat|ventil|nachtabsenkung/.test(p)) return CALC_PROFILES.thermostat;
     if (/entfeuchter|feucht|schimmel|keller|lueften/.test(p)) return CALC_PROFILES.dehum;
+    if (/heizkosten-vergleich/.test(p)) return CALC_PROFILES.heating_compare;
     return CALC_PROFILES.heating;
   }
 

@@ -30,9 +30,21 @@
 
 ---
 
-## 三、可选人类外部加分项（非阻塞 · MOSS 不等待）
+## 三、最新自主商业执行记录（2026-12-18 · 17:00 UTC 黄金档前直推上线）
+
+- **触发信号**：德国主力频道 `@ecobackde` 昨日自动化 Short `yGdM8JrY268`（*Heizlüfter oder Klimaanlage? 444 € vs. 148 €*）发布 17 小时达 **645 观看（全频道 #1）**。
+- **MOSS 自主诊断与直接修补**：
+  1. **修复落地页意图错配**：为 `heizkosten-vergleich-rechner.html` 上线专属 `heating_compare` 实测 `/dp/` 首屏卡与计算器结果后 3 卡（`Könighaus P600 Eco` `B0BWFPKH28`、`Stadler Form Anna` `B005HGD9J6`、`Beurer HD 75` `B08KB3FHGH`、`Brennenstuhl PM 231 E` `B007459MH6`），并加挂可逆空调 `COP 2–3` 内链桥；
+  2. **修复 `apply_winter_cro_v3.py` 德语 `ß` `casefold()` 静默失效 Bug**：全站 **22 篇冬季供暖页** 的 `Mi-Heat` 搜索链接一次性升级为直达 `/dp/B08F9Y5369`（全站直达 `/dp/` 增至 `1,930` 条 / `66.3%`）；
+  3. **封堵 `/go.html` 移动端承接漏斗**：永久置顶 `Heizlüfter, Infrarot oder Klima? (444 € vs. 148 €)`（避免 3 天后被滚动顶掉），并前置 `Könighaus P600 Eco` + `Stadler Form Anna` + `PM 231 E` 实测直达按钮；
+  4. **爆款公式写回日更引擎**：在 `ecoback_shorts/run_daily_short.py` 引入 `HIGH_EURO_DUEL_RE`（`+4`）与 `LOW_PAIN_MICRO_RE`（`-6`，压降 `lichterkette` 等微额选题）及 `50%` 封面双项大额季节欧元对比基准，已通过 `test_topic_diversity.py`（9/9）与全站 EcoBack 门禁，将在今日 `17:00 UTC` 自动生效（严格不偏峰手动触发）。
+
+---
+
+## 四、可选人类外部加分项（非阻塞 · MOSS 不等待）
 
 1. **Amazon.de PartnerNet（`getecoback-21`）**：SEPA 提现已累计 `€30.83`。
 2. **德国 Verivox / Tarifcheck 换电联盟**：获取 `EnWG § 20a` 高 CPA 直链。
 3. **Amazon Associates US（`ecoback0d-20`）**：提交 W-8BEN 非美税表。
 4. **AI SaaS Affiliate**：获批后自动写入 BaiPiaoJi `/go/*`。
+5. **YouTube / TikTok 可选 Token 刷新**：当前 `YOUTUBE_REFRESH_TOKEN` 仅含 `youtube.upload`（补 `youtube.force-ssl` 可解锁自动置顶评论与 Data API 播放数据回读）；`TIKTOK_REFRESH_TOKEN` 已报 `invalid_grant`（Ready-Pack 仍正常产出，刷新后可恢复 API 自动发稿）。

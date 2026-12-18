@@ -2976,6 +2976,18 @@
    "source": "tools/fleet/community_combat_desk.py; sites/getecoback/tools/build_winter_guides.py; sites/buysomething/site/packs.html; siteready-ai/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
    "status": "open",
    "t0_2026-12-18": "GSC 基线 SiteReady 1/10、GetEcoBack 2/10；SiteReady 近 14d 真人 13 访问 / 5 深度互动 / 1 点 $420 / 0 结账；已上线 $79/$499 结账救援按钮、SiteFooter 6 页输血、EcoBack heizung-20-qm/winter/go 强内链、SourceRadar 10-SKU CSV + Dataset JSON-LD、verified-ai-free-tiers 徽章及 4 篇实测数据原帖作战包"
+  },
+  {
+   "id": "moss-eco-shorts-winner-0101",
+   "site": "getecoback",
+   "due": "2027-01-01",
+   "metric": "getecoback.com /guide/heizkosten-vergleich-rechner.html 与 /go.html 及 22 篇冬季供暖页（含修复 casefold ß Bug 后的 /dp/B08F9Y5369）在 14 天闭窗内的 Amazon.de 直达 /dp/ 出站点击（`affiliate_outbound_click` / `affiliate_click`）与后续 7 条 17:00 UTC 黄金档 Shorts 播放表现",
+   "threshold": "14 天内 getecoback.com 直达 /dp/ 联盟点击较基线（28d=4 次，即 14d~2 次）提升至 >= 8 次（或 Amazon.de Direct 订单 >= 1），且后续 7 条大额季节对比 Shorts 中至少 2 条突破 500 观看",
+   "win": "以 645 观看爆款 yGdM8JrY268 为实证蓝本，用真实大额季节欧元对比 + 落地页意图对齐 /dp/ 货架 + /go.html 永久置顶打通 Shorts 到 Amazon.de Direct 变现闭环",
+   "lose": "若 14 天内 /go.html 与 heizkosten-vergleich-rechner.html 真人访问 >= 30 但 /dp/ 点击 < 4，复盘移动端首屏可见性并排查 @ecobackde 主页链接引导流失",
+   "source": "sites/getecoback/tools/apply_winter_cro_v3.py; sites/getecoback/tools/build_go_hub.py; sites/getecoback/site/assets/winter-cro.js; ecoback_shorts/run_daily_short.py",
+   "status": "open",
+   "t0_2026-12-18": "yGdM8JrY268 发布 17h 达 645 观看（频道 #1）；基线 getecoback 28d 点击 18 次 / dp 点击 4 次 / Direct 订单 0；已上线 heating_compare 首屏+计算器后 3 卡 /dp/、修复 apply_winter_cro_v3.py 德语 ß casefold Bug 升级 22 篇页至 /dp/B08F9Y5369、/go.html 永久置顶与 PM 231 E + Stadler Form Anna、及 Shorts 爆款选品加权"
   }
  ]
 }
