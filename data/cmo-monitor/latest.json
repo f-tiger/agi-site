@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:59:35.690Z",
+  "generatedAt": "2026-12-18T03:05:22.487Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -22,6 +22,10 @@
           "paidOrders": 0,
           "netUsd": 0
         },
+        "buysomething": {
+          "paidOrders": 0,
+          "netUsd": 0
+        },
         "other": {
           "paidOrders": 0,
           "netUsd": 0
@@ -34,23 +38,23 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-10",
+    "windowStart7d": "2026-12-11",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 923,
+      "totalReal": 924,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 161,
+      "submitPostViews": 151,
       "statusLookupViews": 0,
-      "vendorCardViews": 161,
+      "vendorCardViews": 151,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 38,
+      "vendorWaitDismissals": 37,
       "adPageViews": 4,
       "postSubmitActionCtrPct": 0
     },
@@ -61,24 +65,24 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2272,
-      "handshakeAndListCalls": 2070,
-      "actualAuditToolCalls": 51,
-      "unsupportedMethodCalls": 151,
-      "ciProbeCallsExcluded": 3317,
+      "externalUnverifiedCalls": 2037,
+      "handshakeAndListCalls": 1854,
+      "actualAuditToolCalls": 46,
+      "unsupportedMethodCalls": 137,
+      "ciProbeCallsExcluded": 2999,
       "byTool": {
-        "tools/list": 1044,
-        "initialize": 1026,
-        "unsupported_method": 151,
-        "get_fix_pack_options": 23,
-        "audit_site_readiness": 16,
+        "initialize": 909,
+        "tools/list": 945,
+        "unsupported_method": 137,
+        "audit_site_readiness": 14,
+        "get_fix_pack_options": 21,
         "query_agentic_hardware_catalog": 3,
-        "preview_llms_txt": 9
+        "preview_llms_txt": 8
       },
       "byClientSignal": {
-        "unknown": 2100,
-        "user_agent:python_runtime": 118,
-        "user_agent:node_runtime": 50,
+        "unknown": 1876,
+        "user_agent:python_runtime": 109,
+        "user_agent:node_runtime": 48,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 2,
         "user_agent:browser_runtime": 1
@@ -91,7 +95,7 @@
       "externalCheckoutErrors": 0,
       "externalUnlocksOk": 0,
       "emailS30Events": 0,
-      "preCleanE2eRowsExcluded": 36
+      "preCleanE2eRowsExcluded": 0
     }
   },
   "railHealth": {
