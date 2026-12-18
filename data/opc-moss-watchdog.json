@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T05:23:56Z",
+  "generated_at": "2026-12-18T05:25:00Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -19,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-18T05:23:54Z",
-        "age_hours": 0.0,
+        "last_seen_utc": "2026-12-18T05:24:01Z",
+        "age_hours": 0.02,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
-        "last_seen_utc": "2026-12-18T03:34:15Z",
-        "age_hours": 1.83,
+        "last_seen_utc": "2026-12-18T05:24:01Z",
+        "age_hours": 0.02,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T02:38:18Z",
-        "age_hours": 2.76,
+        "age_hours": 2.78,
         "status": "HEALTHY"
       }
     },
@@ -94,7 +94,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 1.84,
+    "combat_desk_age_hours": 1.86,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
@@ -110,7 +110,17 @@
     "d1_steady_pct": 56.1,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": false,
+      "checked": true,
+      "agi_site": {
+        "checked": true,
+        "workflows_checked": 4,
+        "failed_workflows": []
+      },
+      "siteready_ai": {
+        "checked": true,
+        "workflows_checked": 4,
+        "failed_workflows": []
+      },
       "failed_workflows": []
     }
   }
