@@ -153,11 +153,20 @@
     "sha256": "87c61095e614b0bf307974d5953bbe1d4c008f360240e38562ea56142b78c2ff",
     "proof": "fleet-bets.json.87c61095e614.ots",
     "stamped": "2026-12-17",
-    "status": "pending",
+    "status": "bitcoin",
     "size": 286724,
-    "stamped_at": "2026-12-17T14:47:38+00:00"
+    "stamped_at": "2026-12-17T14:47:38+00:00",
+    "confirmed": "2026-12-18"
+   },
+   {
+    "sha256": "574bfffb56f9017c11f9bbf4a52eba6d7d65afe08329666ed260c29ac38652fb",
+    "proof": "fleet-bets.json.574bfffb56f9.ots",
+    "stamped": "2026-12-18",
+    "status": "pending",
+    "size": 297565,
+    "stamped_at": "2026-12-18T14:33:40+00:00"
    }
   ]
  },
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }

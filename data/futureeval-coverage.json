@@ -1,18 +1,51 @@
 {
- "generated": "2026-12-17T14:47:15+00:00",
+ "generated": "2026-12-18T14:33:28+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
  ],
- "sampled": 2,
- "covered": 0,
- "coverage_share": 0.0,
+ "sampled": 5,
+ "covered": 2,
+ "coverage_share": 0.4,
  "stale": false,
  "sample": [
   {
-   "post_id": 47041,
-   "title": "What federal sentence will Luigi Mangione receive before January 7, 2027?",
-   "hosts": [],
+   "post_id": 47178,
+   "title": "What will be the ending value of the UST 10Y Yield for these biweekly periods of Q4 2026? (Dec 21 - Jan 1)",
+   "hosts": [
+    "fred.stlouisfed.org",
+    "www.metaculus.com"
+   ],
+   "covered_by": null,
+   "tournament": "33121"
+  },
+  {
+   "post_id": 47177,
+   "title": "How much will Crude Oil Futures total price returns exceed S&P 500 Futures in these biweekly periods of Q4 2026? (Dec 21 - Jan 1)",
+   "hosts": [
+    "finance.yahoo.com",
+    "www.metaculus.com"
+   ],
+   "covered_by": "finance.yahoo.com",
+   "tournament": "33121"
+  },
+  {
+   "post_id": 47176,
+   "title": "How much will Nvidia's stock price returns exceed Apple's in these biweekly periods of Q4 2026? (Dec 21 - Jan 1)",
+   "hosts": [
+    "finance.yahoo.com",
+    "www.metaculus.com"
+   ],
+   "covered_by": "finance.yahoo.com",
+   "tournament": "33121"
+  },
+  {
+   "post_id": 47175,
+   "title": "What will be the maximum intraday value of the VIX over these biweekly periods in Q4 2026? (Dec 21 - Jan 1)",
+   "hosts": [
+    "www.cboe.com",
+    "www.metaculus.com"
+   ],
    "covered_by": null,
    "tournament": "33121"
   },
@@ -24,10 +57,62 @@
    "tournament": "33121"
   }
  ],
- "rules": [],
+ "rules": [
+  {
+   "url": "https://www.metaculus.com/futureeval/participate/",
+   "sha256": "3d8b4990f58c4edd574f104a63181386388d1a1d6edd393324b4864948941963",
+   "retrieved": "2026-12-18",
+   "iso_dates_on_page": [
+    "2023-11-08",
+    "2024-05-13",
+    "2024-06-20",
+    "2024-07-18",
+    "2024-09-12",
+    "2024-10-22",
+    "2024-12-05",
+    "2025-01-05",
+    "2025-01-20",
+    "2025-01-28",
+    "2025-01-31",
+    "2025-02-05",
+    "2025-02-17",
+    "2025-02-19",
+    "2025-02-24",
+    "2025-03-22",
+    "2025-04-05",
+    "2025-04-08",
+    "2025-04-14",
+    "2025-04-16"
+   ]
+  },
+  {
+   "url": "https://www.metaculus.com/futureeval/",
+   "sha256": "15a140f63e0669d63124f5fe7a27092226599eafa5fa5f2b194b5d192100dd32",
+   "retrieved": "2026-12-18",
+   "iso_dates_on_page": [
+    "2023-11-08",
+    "2024-05-13",
+    "2024-06-20",
+    "2024-07-18",
+    "2024-09-12",
+    "2024-10-22",
+    "2024-12-05",
+    "2025-01-05",
+    "2025-01-20",
+    "2025-01-28",
+    "2025-01-31",
+    "2025-02-05",
+    "2025-02-17",
+    "2025-02-19",
+    "2025-02-24",
+    "2025-03-22",
+    "2025-04-05",
+    "2025-04-08",
+    "2025-04-14",
+    "2025-04-16"
+   ]
+  }
+ ],
  "rules_changed": [],
- "errors": [
-  "rules https://www.metaculus.com/futureeval/participate/: HTTPError",
-  "rules https://www.metaculus.com/futureeval/: HTTPError"
- ]
+ "errors": []
 }
