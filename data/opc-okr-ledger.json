@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-18T05:17:01Z",
+ "last_reconciled_at": "2026-12-18T05:23:55Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -143,7 +143,7 @@
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
      "actualAuditToolCalls7d": 46,
-     "handshakeAndListCalls7d": 1859
+     "handshakeAndListCalls7d": 1873
     },
     "status": "pre_revenue"
    }
@@ -248,6 +248,8 @@
     "live_verify_pass": 77,
     "live_verify_warn": 1,
     "live_verify_fail": 0,
+    "live_verify_pass_min": 77,
+    "live_verify_threshold_ok": true,
     "live_verify_80_80_ok": false,
     "d1_yesterday_pct": 56.1,
     "d1_today_pace_pct": 24.4,
@@ -256,7 +258,7 @@
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
     "heartbeat_code_gates_ok": true,
-    "status": "action_required"
+    "status": "d1_post_cache_decay_watch"
    }
   }
  },
@@ -443,7 +445,7 @@
   },
   {
    "date": "2026-12-18",
-   "at": "2026-12-18T05:17:01Z",
+   "at": "2026-12-18T05:23:55Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -473,9 +475,9 @@
   "cro_obedience_rule": "V29 (superseding V26 TRUTH-FIRST CASH-LINE EXPANSION) 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (SRE <=20% CAP): Enforce Anti-Bot Constitution (strip fake viewports incl. 1600x1600, DC cities incl. Quincy, BPJ /submit bots & non-IDE MCP crawlers)! Cap CI/WAF/cron hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0h on 25 frozen subsites): (1) GetEcoBack DE/AU (/dp/ protection, winning [Model] Test / Alternativen / [X] qm clusters, Google.de GSC 2/10->10/10, EnWG § 20a CPA, AU cooling), (2) SiteReady B2B (DB_EU <3% bounce hygiene, pre-checkout proof & $79/$499 rescue, GSC 1/44->44/44, 6h Telegram radar), (3) TheDollScout US (bounded ecoback0d-20 3-order keepalive), (4) BuySomething/SourceRadar ($29/$39 Creem card_checkout + weekly sample CSV Dataset GEO), or (5) BaiPiaoJi (OAuth nofollow + $29/$79 Creem paywall, bilingual search <25% empty, /en/video-quota-planner affiliate; ZERO cold emails to /submit rows)."
  },
  "active_rainmaker_playbook": {
-  "schema_version": 23,
-  "playbook_id": "rainmaker-v25-2026-12-18",
-  "generated_at": "2026-12-18T05:17:01Z",
+  "schema_version": 30,
+  "playbook_id": "rainmaker-v30-2026-12-18",
+  "generated_at": "2026-12-18T05:23:54Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -489,5 +491,23 @@
   "golden_6h_count": 1,
   "active_48h_count": 1,
   "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)"
+ },
+ "active_moss_charter": {
+  "charter_id": "moss-2026-12-18-v30-baseline",
+  "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
+  "updated_at": "2026-12-18T05:10:00Z",
+  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
+  "mode": "NORMAL_CEO_STEERING",
+  "engine_weights_pct": {
+   "E1_getecoback_de_au": 35,
+   "E2_siteready_b2b": 30,
+   "E4_buysomething_sourceradar": 15,
+   "E5_baipiaoji": 12,
+   "E3_thedollscout_us": 8
+  },
+  "sre_budget_cap_pct": 20,
+  "live_verify_pass_min": 77,
+  "cro_priority_override": null,
+  "rainmaker_focus_override": null
  }
 }

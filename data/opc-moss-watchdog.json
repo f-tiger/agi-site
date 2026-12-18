@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T05:23:56Z",
+  "severity": "GREEN",
+  "moss_wakeup_recommended": false,
+  "emergency_takeover_authorized": false,
+  "summary_reasons": [],
+  "constitution_check": {
+    "valid": true,
+    "constitution_version": "V30_MOSS_IMMUTABLE_CONSTITUTION_1",
+    "charter_id": "moss-2026-12-18-v30-baseline",
+    "mode": "NORMAL_CEO_STEERING",
+    "weight_sum": 100,
+    "errors": [],
+    "warnings": []
+  },
+  "tri_cameral_sla": {
+    "sla_warn_hours": 28.0,
+    "sla_stall_hours": 48.0,
+    "chambers": {
+      "rainmaker_2100": {
+        "last_seen_utc": "2026-12-18T05:23:54Z",
+        "age_hours": 0.0,
+        "status": "HEALTHY"
+      },
+      "ic_supervisor_2200": {
+        "last_seen_utc": "2026-12-18T03:34:15Z",
+        "age_hours": 1.83,
+        "status": "HEALTHY"
+      },
+      "morning_cro_0700": {
+        "last_seen_utc": "2026-12-18T02:38:18Z",
+        "age_hours": 2.76,
+        "status": "HEALTHY"
+      }
+    },
+    "stale_chambers_28h": [],
+    "stalled_chambers_48h": [],
+    "any_stalled_48h": false
+  },
+  "schema_and_prompt_drift": {
+    "drift_count": 0,
+    "drift_issues": []
+  },
+  "goodhart_and_collusion": {
+    "flag_count": 0,
+    "flags": [],
+    "ic_over_freeze": false,
+    "ic_rubber_stamp": false,
+    "cro_sre_creep": false,
+    "engines_due_for_pivot_review": []
+  },
+  "portfolio_and_regression": {
+    "sprint_day": 10,
+    "sprint_window_days": 30,
+    "current_metrics": {
+      "g1_b2b_net_usd": 0.0,
+      "g1_checkout_starts_7d": 0,
+      "g2_us_orders": 0,
+      "g2_tds_clicks_28d": 0,
+      "g3_de_net_eur": 30.83,
+      "g3_de_direct_orders": 0,
+      "g3_eco_clicks_28d": 18,
+      "g3_eco_dp_clicks_28d": 4
+    },
+    "engines_summary": {
+      "E1_getecoback_de_au": {
+        "weight_pct": 35,
+        "de_net_eur_cumulative": 30.83,
+        "de_direct_orders": 0,
+        "clicks_28d": 18,
+        "dp_clicks_28d": 4
+      },
+      "E2_siteready_b2b": {
+        "weight_pct": 30,
+        "creem_core_usd": 0.0,
+        "creem_dpp_usd": 0.0,
+        "checkout_starts_7d": 0
+      },
+      "E3_thedollscout_us": {
+        "weight_pct": 8,
+        "us_orders_180d": 0,
+        "clicks_28d": 0
+      },
+      "E4_buysomething_sourceradar": {
+        "weight_pct": 15,
+        "creem_usd": 0.0,
+        "card_checkout_rail_ok": true
+      },
+      "E5_baipiaoji": {
+        "weight_pct": 12,
+        "creem_usd": 0.0,
+        "web3_paid_orders": 0
+      }
+    },
+    "overdue_open_bets": [],
+    "combat_desk_age_hours": 1.84,
+    "combat_desk_stale": false,
+    "charter_regression_rollback_recommended": false,
+    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
+  },
+  "infra_and_workflows": {
+    "rails_total": 8,
+    "degraded_rails": [],
+    "fatal_payment_rail_down": false,
+    "live_verify_pass": 77,
+    "live_verify_fail": 0,
+    "live_verify_min_required": 77,
+    "live_verify_ok": true,
+    "d1_steady_pct": 56.1,
+    "d1_hard_quota_p0": false,
+    "workflows": {
+      "checked": false,
+      "failed_workflows": []
+    }
+  }
+}

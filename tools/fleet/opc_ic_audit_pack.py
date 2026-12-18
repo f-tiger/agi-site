@@ -564,6 +564,7 @@ def evaluate_sample_locks_and_streetlight(
     *,
     founder_growth_commits_72h: int = 0,
     founder_growth_dates_72h: list[str] | None = None,
+    moss_charter: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     d1_cmo = cmo.get("d1") or {}
     sub_funnel = d1_cmo.get("submitFunnel7d") or {}
@@ -613,10 +614,14 @@ def evaluate_sample_locks_and_streetlight(
     sr_checkout_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
     verified_paid_orders = int(creem_sum.get("verifiedPaidOrders") or 0)
 
+    moss_ov = (moss_charter or {}).get("chamber_overrides") or {}
+    eff_grace_days = max(7, min(21, int(moss_ov.get("cold_start_grace_days") or COLD_START_GRACE_DAYS)))
+    eff_sre_cap = max(10, min(25, int(moss_ov.get("sre_budget_cap_pct") or 20)))
+
     today_date = dt.date.fromisoformat(today_utc)
     grace_anchor = dt.date(2026, 12, 13)
-    grace_expires = (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS)).isoformat()
-    cold_start_grace_active = today_date <= (grace_anchor + dt.timedelta(days=COLD_START_GRACE_DAYS))
+    grace_expires = (grace_anchor + dt.timedelta(days=eff_grace_days)).isoformat()
+    cold_start_grace_active = today_date <= (grace_anchor + dt.timedelta(days=eff_grace_days))
 
     bpj_dead_offer_unlocked = bpj_post_views >= SAMPLE_LOCK_MIN_N and bpj_ctr_pct < 2.0
     eco_above_fold_dp_unlocked = eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N or eco_search_clicks_28d > eco_dp_clicks_28d
@@ -634,20 +639,20 @@ def evaluate_sample_locks_and_streetlight(
     sample_locks = {
         "minimum_exposure_threshold_n": SAMPLE_LOCK_MIN_N,
         "v25_revenue_first_policy": {
-            "sre_hygiene_cap_pct": 20,
+            "sre_hygiene_cap_pct": eff_sre_cap,
             "require_daily_revenue_bearing_ship": True,
             "strip_bot_and_registry_foam": True,
             "global_sample_lock_prohibited": len(unlocked_revenue_tracks) > 0,
             "recommended_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
             "unlocked_nearest_cash_tracks": unlocked_revenue_tracks,
             "rule": (
-                "V29 5-Engine Anti-Bot Constitution: NEVER treat fake viewports (incl. 1600x1600), datacenter cities (incl. Quincy), "
+                "V30 MOSS-Governed 5-Engine Anti-Bot Constitution: NEVER treat fake viewports (incl. 1600x1600), datacenter cities (incl. Quincy), "
                 "unauthenticated BaiPiaoJi /submit bots, or unknown/python_runtime MCP registry crawlers as human demand; NEVER auto-post to Reddit/HN; "
                 "NEVER issue a global SAMPLE_LOCK_HOLD. Cap internal CI/WAF/D1 scripts at <=20% effort and mandate >=80% effort across the 5 Active Engines (0h on 25 frozen subsites)."
             ),
         },
         "cold_start_grace_window": {
-            "grace_days": COLD_START_GRACE_DAYS,
+            "grace_days": eff_grace_days,
             "active": cold_start_grace_active,
             "grace_anchor_utc": grace_anchor.isoformat(),
             "grace_expires_utc": grace_expires,
@@ -1111,6 +1116,23 @@ def selftest() -> int:
     cb_mem = build_casebook_eval_memory(ROOT)
     assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("industry_pull_reminders") or []) == 2, cb_mem
     assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("internal_guardrail_reminders") or []) == 2, cb_mem
+
+    # V30 MOSS charter bounded override integration test
+    sl_moss = evaluate_sample_locks_and_streetlight(
+        okr={"history": []},
+        cmo={"d1": {"submitFunnel7d": {"submitPostViews": 90}, "siteReadyWeb7d": {"externalScansOk": 2, "externalCheckoutStartsOk": 2}}},
+        d1={"verdict": "ok", "yesterday": {"pct_of_limit": 30.0}, "today": {"pct_of_limit_at_pace": 28.0}},
+        bets_doc={"bets": []},
+        money={"sites": []},
+        traffic={"sites": []},
+        verify={"totals": {"PASS": 77, "WARN": 1, "FAIL": 0}},
+        git_72h_combined_ui_dates=[],
+        git_72h_combined_ui_commits=0,
+        today_utc="2026-12-18",
+        moss_charter={"chamber_overrides": {"sre_budget_cap_pct": 15, "cold_start_grace_days": 10}},
+    )
+    assert sl_moss["sample_lock_audit"]["v25_revenue_first_policy"]["sre_hygiene_cap_pct"] == 15
+    assert sl_moss["sample_lock_audit"]["cold_start_grace_window"]["grace_days"] == 10
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
@@ -1159,6 +1181,8 @@ def main(argv: list[str]) -> int:
     current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
     rainmaker_playbook = _read_json(os.path.join(ROOT, "data", "opc-founder-playbook.json"))
     combat_digest = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
+    moss_charter = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
+    moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
 
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
@@ -1173,12 +1197,35 @@ def main(argv: list[str]) -> int:
         today_utc=today_utc,
         founder_growth_commits_72h=combined_founder_growth_commits_72h,
         founder_growth_dates_72h=combined_founder_growth_dates_72h,
+        moss_charter=moss_charter,
     )
 
     pack = {
-        "schema_version": 3,
+        "schema_version": 4,
         "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
+        "moss_ceo_charter": (
+            {
+                "charter_id": moss_charter.get("charter_id"),
+                "constitution_version": moss_charter.get("constitution_version"),
+                "ceo_stance": moss_charter.get("ceo_stance"),
+                "mode": moss_charter.get("mode"),
+                "engine_allocation": moss_charter.get("engine_allocation"),
+                "chamber_overrides": moss_charter.get("chamber_overrides"),
+            }
+            if moss_charter
+            else None
+        ),
+        "moss_watchdog_summary": (
+            {
+                "generated_at": moss_watchdog.get("generated_at"),
+                "severity": moss_watchdog.get("severity"),
+                "moss_wakeup_recommended": moss_watchdog.get("moss_wakeup_recommended"),
+                "summary_reasons": moss_watchdog.get("summary_reasons") or [],
+            }
+            if moss_watchdog
+            else None
+        ),
         "active_ic_directive": current_directive,
         "active_ic_directive_validation": validate_directive(current_directive),
         "rainmaker_playbook": rainmaker_playbook if rainmaker_playbook else None,

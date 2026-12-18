@@ -1,0 +1,62 @@
+name: MOSS Immutable Constitution & Tri-Cameral Gate
+
+on:
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'docs/opc-*.md'
+      - 'data/opc-moss-*.json'
+      - 'tools/fleet/opc_*.py'
+      - '.github/workflows/opc-moss-watchdog.yml'
+      - '.github/workflows/check-moss-constitution.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'AGENTS.md'
+      - 'docs/opc-*.md'
+      - 'data/opc-moss-*.json'
+      - 'tools/fleet/opc_*.py'
+      - '.github/workflows/opc-moss-watchdog.yml'
+      - '.github/workflows/check-moss-constitution.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  constitution-and-tricameral-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify MOSS Constitution & Tier-1 Charter Bounds
+        run: |
+          python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
+
+      - name: Verify PR Diff against Immutable Founder Constitution
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          python3 tools/fleet/opc_moss_constitution.py \
+            --verify-diff "origin/${{ github.base_ref }}" \
+            --branch "${{ github.head_ref }}"
+
+      - name: Run full MOSS + Tri-Cameral self-test regression suite
+        run: |
+          python3 tools/fleet/opc_moss_watchdog.py --selftest
+          python3 tools/fleet/opc_moss_notify.py --selftest
+          python3 tools/fleet/opc_git_ship.py --selftest
+          python3 tools/fleet/opc_okr_reconcile.py --selftest
+          python3 tools/fleet/opc_ic_audit_pack.py --selftest
+          python3 tools/fleet/opc_founder_scout.py --selftest
+          python3 tools/fleet/community_combat_desk.py --selftest

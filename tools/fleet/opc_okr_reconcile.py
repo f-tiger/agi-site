@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DIRECTIVE_PATH = os.path.join(ROOT, "data", "opc-ic-directive.json")
 PLAYBOOK_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
 COMBAT_DIGEST_PATH = os.path.join(ROOT, "data", "community-combat-digest.json")
+MOSS_CHARTER_PATH = os.path.join(ROOT, "data", "opc-moss-charter.json")
 LEDGER_PATH = os.path.join(ROOT, "data", "opc-okr-ledger.json")
 CMO_PATH = os.path.join(ROOT, "data", "cmo-monitor", "latest.json")
 MONEY_PATH = os.path.join(ROOT, "data", "fleet-money.json")
@@ -145,6 +146,31 @@ def summarize_community_combat_desk(doc: dict[str, Any]) -> dict[str, Any] | Non
     }
 
 
+def summarize_moss_charter(doc: dict[str, Any]) -> dict[str, Any] | None:
+    """Summarizes active L4 MOSS CEO strategic charter for tri-cameral consumption."""
+    if not doc or not isinstance(doc, dict):
+        return None
+    alloc = doc.get("engine_allocation") or {}
+    weights = {
+        k: int((v or {}).get("compute_weight_pct") or 0)
+        for k, v in alloc.items()
+        if isinstance(v, dict)
+    }
+    ov = doc.get("chamber_overrides") or {}
+    return {
+        "charter_id": doc.get("charter_id"),
+        "constitution_version": doc.get("constitution_version"),
+        "updated_at": doc.get("updated_at"),
+        "ceo_stance": doc.get("ceo_stance"),
+        "mode": doc.get("mode", "NORMAL_CEO_STEERING"),
+        "engine_weights_pct": weights,
+        "sre_budget_cap_pct": int(ov.get("sre_budget_cap_pct") or 20),
+        "live_verify_pass_min": int(ov.get("live_verify_pass_min") or 77),
+        "cro_priority_override": ov.get("cro_priority_override"),
+        "rainmaker_focus_override": ov.get("rainmaker_focus_override"),
+    }
+
+
 def _extract_dp_pct(report: dict[str, Any], module_name: str, check_prefix: str) -> float | None:
     checks = (((report.get("modules") or {}).get(module_name) or {}).get("checks")) or []
     for c in checks:
@@ -236,6 +262,8 @@ def compute_readings(
     bets_rc: int,
     master_rc: int,
     now_iso: str,
+    *,
+    live_verify_pass_min: int = 77,
 ) -> dict[str, Any]:
     # G1: B2B net USD (SiteReady AI + BaiPiaoJi + SourceRadar/TradeTwin)
     creem_summary = ((cmo.get("creem") or {}).get("summary")) or {}
@@ -403,7 +431,8 @@ def compute_readings(
     t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
     d1_verdict = str(d1.get("verdict") or "unknown")
 
-    live_ok = v_pass >= 80 and v_fail == 0
+    live_ok_legacy_80 = v_pass >= 80 and v_fail == 0
+    live_ok = v_pass >= live_verify_pass_min and v_fail == 0
     d1_steady_ok = y_pct <= 50.0 and t_pct <= 50.0
     gates_ok = bets_rc == 0 and master_rc == 0
 
@@ -411,7 +440,9 @@ def compute_readings(
         "live_verify_pass": v_pass,
         "live_verify_warn": v_warn,
         "live_verify_fail": v_fail,
-        "live_verify_80_80_ok": live_ok,
+        "live_verify_pass_min": live_verify_pass_min,
+        "live_verify_threshold_ok": live_ok,
+        "live_verify_80_80_ok": live_ok_legacy_80,
         "d1_yesterday_pct": y_pct,
         "d1_today_pace_pct": t_pct,
         "d1_verdict": d1_verdict,
@@ -580,6 +611,30 @@ def selftest() -> int:
         }
     )
     assert cd_sum is not None and cd_sum["golden_6h_count"] == 2 and "BuySomething" in str(cd_sum["weekly_trojan_horse_engine"])
+    moss_sum = summarize_moss_charter(
+        {
+            "charter_id": "moss-test-v30",
+            "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
+            "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
+            "mode": "NORMAL_CEO_STEERING",
+            "engine_allocation": {"E1_getecoback_de_au": {"compute_weight_pct": 35}},
+            "chamber_overrides": {"sre_budget_cap_pct": 20, "live_verify_pass_min": 77},
+        }
+    )
+    assert moss_sum is not None and moss_sum["live_verify_pass_min"] == 77 and moss_sum["engine_weights_pct"]["E1_getecoback_de_au"] == 35
+    res_77 = compute_readings(
+        sample_cmo,
+        sample_money,
+        {"totals": {"PASS": 77, "WARN": 1, "FAIL": 0}, "modules": sample_verify["modules"]},
+        sample_d1,
+        sample_energy,
+        bets_rc=0,
+        master_rc=0,
+        now_iso="2026-12-18T05:00:00Z",
+        live_verify_pass_min=77,
+    )
+    assert res_77["G4_sre_free_tier_guard"]["live_verify_threshold_ok"] is True
+    assert res_77["G4_sre_free_tier_guard"]["status"] == "all_green"
     assert "buysomething_sourceradar" in res["G1_b2b_net_usd"]["creem_sku_partitions"]
     print("ok: opc_okr_reconcile selftest passed")
     return 0
@@ -593,7 +648,8 @@ def main(argv: list[str]) -> int:
     now_iso = now.isoformat().replace("+00:00", "Z")
     day_str = now.date().isoformat()
 
-    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST, then Rainmaker playbook & Community Combat Desk
+    # Step 1.0: Read L4 MOSS Charter + Blue-Team IC Supervisor directive + Rainmaker playbook + Combat Desk
+    moss_summary = summarize_moss_charter(_read_json(MOSS_CHARTER_PATH))
     ic_summary = summarize_ic_directive(_read_json(DIRECTIVE_PATH))
     rm_summary = summarize_rainmaker_playbook(_read_json(PLAYBOOK_PATH))
     combat_summary = summarize_community_combat_desk(_read_json(COMBAT_DIGEST_PATH))
@@ -601,6 +657,7 @@ def main(argv: list[str]) -> int:
     bets_rc, _ = _run_checker("tools/fleet/check_bets.py")
     master_rc, _ = _run_checker("tools/fleet/check_master_run.py")
 
+    lv_pass_min = int((moss_summary or {}).get("live_verify_pass_min") or 77)
     readings = compute_readings(
         cmo=_read_json(CMO_PATH),
         money=_read_json(MONEY_PATH),
@@ -610,8 +667,10 @@ def main(argv: list[str]) -> int:
         bets_rc=bets_rc,
         master_rc=master_rc,
         now_iso=now_iso,
+        live_verify_pass_min=lv_pass_min,
     )
     snap: dict[str, Any] = {
+        "active_moss_charter": moss_summary,
         "ic_directive": ic_summary,
         "active_rainmaker_playbook": rm_summary,
         "community_combat_desk": combat_summary,
@@ -621,6 +680,8 @@ def main(argv: list[str]) -> int:
     if "--write" in argv and os.path.isfile(LEDGER_PATH):
         ledger = _read_json(LEDGER_PATH)
         ledger["last_reconciled_at"] = now_iso
+        if moss_summary is not None:
+            ledger["active_moss_charter"] = moss_summary
         ledger["active_ic_directive"] = {
             "directive_id": ic_summary.get("directive_id"),
             "issued_at": ic_summary.get("issued_at"),

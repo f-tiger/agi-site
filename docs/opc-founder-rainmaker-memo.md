@@ -1,36 +1,37 @@
-# V26 真值验钞与三条现金线扩张备忘录（2026-12-17 D1 穿透修订版）
+# V30 MOSS 协同 · 五引擎脱水验钞与零注册分发备忘录（2026-12-18）
 
-> **治理升级对齐**：已废除全局连坐式 `SAMPLE_LOCK_HOLD`，切换至现行投委会军令 [`ic-2026-12-17-v26-cashline-expansion`](file:///home/antigravity/f-tiger/agi-site/data/opc-ic-directive.json)（`directive_mode: "REVENUE_FIRST_CONVERSION_UNLOCK"`，`sre_budget_cap_pct: 20`，`require_daily_revenue_bearing_ship: true`）。
-
----
-
-## 一、线上 Cloudflare D1 穿透验钞：挤干两大假需求泡沫 + 揭开两大漏钱断头台
-
-1. **泡沫剥离 A — 白嫖计 `/submit`（920 条提交 / 151 次提交后曝光）确认 85–90%+ 为代投机器人**：
-   - 线上 `baipiaoji-hits.submissions` 实测：`authenticated_founder` 仅 **`6` 条**；其余被 `@mail.grokbot.com`（93）、`@thereisnomoat.fyi`（33，仅 12-17 单日随机前缀灌入 23 条）、`@546899.xyz`（28）、`@agent.qq.com`（17）、15 个重复刷榜邮箱（121）、无邮箱裸刷（82）及出海 AI 套壳站群 Playwright 填表机占据。
-   - **裁决**：永久关停对未登录 `/submit` 池的一切邮件群发；将 `/submit` 改造为「免费 `nofollow` 队列强制 Google OAuth 登录 + 未登录/代投脚本直推 `$29`（`prod_5wDp6TvjQW1lnPSMG8yypV`）/ `$79`（`prod_6JCAqhQP33y51EnElMNwJ9`）Creem 即刻 `dofollow` 自动上架」。
-2. **泡沫剥离 B — SiteReady `50` 次 MCP 工具调用确认 0 个真人 IDE 客户端**：
-   - `sr_mcp_telemetry` 实测：`cursor / claude / chatgpt / vscode / windsurf / cline / codex / gemini` 全部为 **`0`**；50 次调用来自 `user_agent:python_runtime`（10 次空参探测 `invalid_input`）与 `unknown`（40 次免参目录巡检爬虫）。禁止再为 MCP 爬虫空耗 UI 排期。
-3. **漏钱断头台 A — `getecoback.com` DE（唯一已出单 `€30.83 / 20 件`）真实被点击页面 `14/18`（`77.8%`）仍在跳 `/s?k=`**：
-   - `ecoback-events.ev` 实测：真实发生德奥瑞人类点击的 `heizung-30/40/50-qm.html`、`schmidbauer-infrarotheizung-test.html`、`midea-portasplit-ausverkauft-alternativen.html`、`wohnmobil-feuchtigkeit-winter.html`、`fensterabdichtung-klimaanlage.html` 首屏 `toppick` 与卡片仍在跳 `amazon.de/s?tag=getecoback-21` 搜索页，导致 `0` 笔 Direct 单！
-4. **漏钱断头台 B — `siteready.agiscorecard.com` B2B 外联已于 `12-16T07:04Z` 静默退信熔断（`system_paused=1`）且 Google GSC 仅收录 `1/44` 页**：
-   - `DB_EU.gtm_autonomy_state` 因发往泛客服 `support@` 触发 `3/50 = 6.0%` 退信自动暂停；同时仅凭唯一被 Google 收录的 `/eu-battery` 1 页，已带来 `1` 位 `ORGANIC_SEARCH` 真人 `human_icp_buyer` 点击价格 CTA（`sr_pricing_cta_clicked = 1`），证明自然搜索买方意图比泛客服冷邮件高 50 倍！
+> **治理对齐**：已全面接入 L4 MOSS 战略宪章 [`data/opc-moss-charter.json`](file:///home/antigravity/f-tiger/agi-site/data/opc-moss-charter.json)（`moss-2026-12-18-v30-baseline` · 5 引擎配权 `E1 35% / E2 30% / E4 15% / E5 12% / E3 8%`）与现行投委会军令 [`data/opc-ic-directive.json`](file:///home/antigravity/f-tiger/agi-site/data/opc-ic-directive.json)（`REVENUE_FIRST_CONVERSION_UNLOCK`）。
 
 ---
 
-## 二、次日 `07:00` CRO 作战计划（`<=20%` 顺手清障 + `>=80%` 真现金线扩张主刀）
+## 一、永久反机器人脱水基线与 8 轨验钞（Closed UTC Window）
 
-1. **前置顺手清障包（严格限 `<=20%` 预算，绝不可顶替主刀）**：
-   - 为 `tools/cmo-monitor/run_cmo_loop.mjs:532,540`、`tools/fleet/membership_snapshot.mjs`、`sites/agiscorecard/tools/probe-ua-preload.mjs` 补齐 `FleetAnalyticsProbe/1.0` UA；对 `sites/agiscorecard/about.html` 跑 `coverage.py --site agi --write`；修顺 `deploy-getecoback.yml` Step 92 `$DEPLOY_SHA` 断言与 `storage_veto.txt` `!datenspeicherung` / `!min/max-speicher` / `!messwertspeicher` 温湿度计误杀。
-2. **`>=80%` 真现金线扩张主刀（三选一或组合，当日必上线真买方触点）**：
-   - **现金线 1（德国站 `€30.83 -> 10x` 扩张）**：把 `ecoback-events.ev` 过去 28 天真实出点击的 14 个 `/s?k=` 漏损页（`heizung-30/40/50-qm`、`schmidbauer-infrarotheizung-test`、`midea-portasplit-ausverkauft-alternativen`、`wohnmobil-feuchtigkeit-winter` 等）首屏 `toppick` 与前三推荐卡全部替换为 5 门禁已验证 `/dp/` 直链；并按三大赢家母题（`[品牌型号] Test`、`[断货爆款] Alternativen`、`[电器] [20-50] qm`）横向扩页 + GSC 提交。
-   - **现金线 2（SiteReady B2B 首单破零）**：清洗 `DB_EU.gtm_send_queue` 死信泛客服别名（压低退信 `<3%`）后恢复非巨头储能/E-Bike SKU 级实测缺口外联，同时打通 `agiscorecard.com` 母站内链与 GSC 巡检，把 Google 收录从 `1/44` 扩向全量德/英/中电池二维码与 `BFSG` 买方工具页。
-   - **现金线 3（白嫖计 `/submit` 反机器人变现门）**：免费 `nofollow` 提交强制 Google OAuth 登录，未登录/代投脚本直推 `$29/$79` Creem 即刻 `dofollow` 自动上架。
+1. **泡沫剥离已固化**：
+   - 永久剥离 9 类 GA4 假视口（含 `1600x1600`）、11 个云机房城市（含 `Quincy`）、白嫖计未登录 `/submit` 代投机器人池（`0` 封外联冷邮）、非 IDE MCP 爬虫（`unknown`/`python_runtime`/`node_runtime`）与 `email_scanner_prefetch`；
+   - `siteready.agiscorecard.com` 采用无 Cookie Consent Mode v2，统一以 `DB_EU.sr_edge_funnel_events`（`human_icp_buyer`）+ Google GSC + Creem `verifiedNetUsd` 为唯一真相源；
+   - 25 个低真值冻结子站严格锁死 `0%` 算力。
+2. **8/8 支付与联盟轨道全绿**：
+   - Creem 4 分区（`siteready_core` / `siteready_eu_battery_dpp` / `baipiaoji` / `buysomething`）实付净额当前 `$0.00`（已剔 1 笔 `$0` 测试单）；第 8 轨 `buySomethingCardCheckout` 已在 `cmo-monitor/latest.json` 与 `opc_founder_scout.py` 双向纳管并验活为 `true`；
+   - `getecoback.com` 累计实收 `€30.83`（20 件已发货 Indirect / `0` Direct），28d 真实点击 `18`（V27/V28 `/dp/` 与 Google.de 抓权修复已上线，进入 14 天观察窗）；`thedollscout.com` 美区 `ecoback0d-20` 累计 `0/3` 单。
 
 ---
 
-## 三、人类 CEO 纯外部后台拿钱卡（零代码任务）
+## 二、次日 `07:00` CRO 作战弹药包（按 MOSS 5 引擎配权排序）
 
-1. **Amazon.de PartnerNet（`getecoback-21`）**：完成 SEPA 银行收款与税务清单，提现已出单的 **`€30.83`**（20 件已发货）。
-2. **德国 Verivox / Tarifcheck 换电联盟**：借 `2026-12-18` 德国参议院电税表决窗口完成免费注册，拿回 `EnWG § 20a` 换电推广直链（`€20–€55+/单` CPA）。
+1. **前置 `<=20%` 巡检与工作流自愈**：核对 8 轨探针、Cloudflare D1 稳态配速（昨日 `56.1%` 历史账单 → 今日稳态 `24.4% <= 50%` 安全线）与双仓核心定时工作流（严禁非 `17:00 UTC` 手工触发 `daily_ecoback_short.yml`）。
+2. **`>=80%` 5 引擎主刀（MOSS 配权序）**：
+   - **E1 `getecoback.com`（35%）**：严守 `fenster-beschlagen-aussen` 零卖货红线；盯 Google.de `2/10 -> 10/10` 收录与赢家 `[Model] Test / Alternativen / [X] qm` 集群，维持 `/go.html` Shorts 承接页与 `EnWG § 20a` CPA 位；
+   - **E2 `siteready.agiscorecard.com`（30%）**：守护 `DB_EU` `<3%` 退信健康与 `human_icp_buyer` 收银前样本条 → `$79/$499` 转化漏斗，推动 GSC 从 `1/44` 向全量 EU 工具扩张，确保 6h Telegram 只读社区雷达持续送达；
+   - **E4 `source.agiscorecard.com`（15%）**：维持 `$29` Pack & `$39` TradeTwin 信用卡全绿，按周刷新 `sample-2026-W*.csv` + Dataset JSON-LD 放大 ChatGPT `230.6s` 外贸买家引用；
+   - **E5 `baipiaoji.com`（12%）**：守护 Google OAuth 免费 `nofollow` + `$29/$79` Creem 付费墙，跟踪双语搜空率 `<25%`，随时承接董事长获批的 AI SaaS Affiliate 链接；
+   - **E3 `thedollscout.com`（8%）**：严格 `KEEPALIVE_ONLY`，仅优化已有 Google US 入口页 `/dp/` 转化直至达成 `>= 3` 单。
+3. **只读社区黄金窗口（零自动发帖）**：每日刷新 `docs/opc-community-combat-card.md`，保留 20 秒真人手动回复卡（本周木马长帖槽位：`TheDollScout US`）。
+
+---
+
+## 三、董事长纯真人外部拿钱卡（零代码任务）
+
+1. **Amazon.de PartnerNet（`getecoback-21`）**：完成 SEPA 收款与税务清单，提现 **`€30.83`**。
+2. **德国 Verivox / Tarifcheck 换电联盟**：免费注册取得 `EnWG § 20a` 换电推广直链（`€20–€55+/单` CPA）。
 3. **Amazon Associates US（`ecoback0d-20`）**：提交 W-8BEN 非美税表。
+4. **AI SaaS Affiliate 审批**：申请 Runway / HeyGen / Bolt.new / Kling / Fish Audio 联盟链接。

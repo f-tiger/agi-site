@@ -47,6 +47,8 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/opc-ic-audit-input.json",
         "data/opc-founder-scout.json",
         "data/cmo-monitor/latest.json",
+        "data/opc-moss-watchdog.json",
+        "data/opc-moss-history.json",
     }
 )
 
@@ -221,10 +223,14 @@ def _ship_via_feature_branch_pr(
     role: str,
     commit_message: str,
     gh_bin: str | None = None,
+    branch_prefix: str = "opc-auto",
+    pr_only: bool = False,
+    pr_title: str | None = None,
+    pr_body: str | None = None,
 ) -> dict[str, object]:
     gh_exe = gh_bin or shutil.which("gh")
     if not gh_exe:
-        raise RuntimeError("Direct push hit HTTP 403 and `gh` CLI is not available for PR fallback.")
+        raise RuntimeError("PR delivery requested or HTTP 403 encountered, and `gh` CLI is not available.")
 
     rem_res = _run(["git", "remote", "get-url", remote], cwd=repo)
     owner_repo = parse_github_owner_repo(rem_res.stdout.strip())
@@ -232,18 +238,21 @@ def _ship_via_feature_branch_pr(
     head_sha = _run(["git", "rev-parse", "--short", "HEAD"], cwd=repo).stdout.strip()
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
     safe_role = re.sub(r"[^a-zA-Z0-9_-]+", "-", role).strip("-") or "opc-auto"
-    pr_branch = f"opc-auto/{safe_role}-{stamp}-{head_sha}"
+    safe_prefix = re.sub(r"[^a-zA-Z0-9_-]+", "-", branch_prefix).strip("-") or "opc-auto"
+    pr_branch = f"{safe_prefix}/{safe_role}-{stamp}-{head_sha}"
 
     push_br = _run(["git", "push", remote, f"HEAD:refs/heads/{pr_branch}"], cwd=repo)
     if push_br.returncode != 0:
         raise RuntimeError(
-            f"Feature-branch push ({pr_branch}) also failed: "
+            f"Feature-branch push ({pr_branch}) failed: "
             f"{(push_br.stderr or push_br.stdout).strip()}"
         )
 
-    subject = (commit_message.strip().splitlines() or [f"chore({safe_role}): automated sync"])[0]
-    body = (
-        f"Automated OPC unattended delivery (`{safe_role}`) routed via feature branch `{pr_branch}` "
+    subject = (pr_title or "").strip() or (commit_message.strip().splitlines() or [f"chore({safe_role}): automated sync"])[0]
+    body = (pr_body or "").strip() or (
+        f"Tier-2 governed evolution PR (`{safe_role}`) opened on branch `{pr_branch}` for Chairman review."
+        if pr_only
+        else f"Automated OPC unattended delivery (`{safe_role}`) routed via feature branch `{pr_branch}` "
         f"because direct `POST git-receive-pack` to `{branch}` returned HTTP 403 under unattended sandbox policy."
     )
     pr_cmd = [gh_exe, "pr", "create", "--base", branch, "--head", pr_branch, "--title", subject, "--body", body]
@@ -257,6 +266,16 @@ def _ship_via_feature_branch_pr(
         )
 
     pr_url = (pr_res.stdout.strip().splitlines() or [""])[-1].strip()
+    if pr_only:
+        return {
+            "ok": True,
+            "pushed": True,
+            "mode": "pr_created_awaiting_review",
+            "branch": pr_branch,
+            "pr_url": pr_url,
+            "head_sha": _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout.strip(),
+        }
+
     pr_ref = pr_url or pr_branch
 
     last_merge_err = ""
@@ -311,6 +330,10 @@ def ship_repo(
     role: str = "opc-auto",
     post_rebase_cmd: str | None = None,
     allow_pr_fallback: bool = True,
+    pr_only: bool = False,
+    branch_prefix: str = "opc-auto",
+    pr_title: str | None = None,
+    pr_body: str | None = None,
     max_retries: int = 3,
     gh_bin: str | None = None,
 ) -> dict[str, object]:
@@ -334,6 +357,28 @@ def ship_repo(
             "head_sha": commit_info["head_sha"],
             "auth": auth_info,
         }
+
+    if pr_only:
+        _rebase_onto_remote(
+            repo_abs,
+            remote=remote,
+            branch=branch,
+            post_rebase_cmd=post_rebase_cmd,
+        )
+        pr_res = _ship_via_feature_branch_pr(
+            repo_abs,
+            remote=remote,
+            branch=branch,
+            role=role,
+            commit_message=message,
+            gh_bin=gh_bin,
+            branch_prefix=branch_prefix,
+            pr_only=True,
+            pr_title=pr_title,
+            pr_body=pr_body,
+        )
+        pr_res["auth"] = auth_info
+        return pr_res
 
     last_err = ""
     hit_policy_403 = False
@@ -373,6 +418,10 @@ def ship_repo(
             role=role,
             commit_message=message,
             gh_bin=gh_bin,
+            branch_prefix=branch_prefix,
+            pr_only=False,
+            pr_title=pr_title,
+            pr_body=pr_body,
         )
         pr_result["auth"] = auth_info
         return pr_result
@@ -511,7 +560,27 @@ def selftest() -> int:
             secret_blocked = True
         assert secret_blocked, "Expected .env.production to be blocked"
 
-    print("ok: opc_git_ship selftest passed (4/4 scenarios)")
+        # Case 5: MOSS Tier-2 --pr-only opens PR on opc-moss/* branch WITHOUT merging into main
+        main_before = _run(["git", "--git-dir", bare, "rev-parse", "refs/heads/main"], cwd=tmp).stdout.strip()
+        with open(os.path.join(work1, "rfc.md"), "w", encoding="utf-8") as f:
+            f.write("MOSS Tier-2 RFC\n")
+        r5 = ship_repo(
+            work1,
+            message="feat(opc-moss): Tier-2 RFC prompt evolution",
+            paths=["rfc.md"],
+            role="rfc-v31",
+            pr_only=True,
+            branch_prefix="opc-moss",
+            pr_title="[MOSS RFC] Upgrade tri-cameral prompt",
+            pr_body="Constitutional check passed.",
+            gh_bin=mock_gh,
+        )
+        main_after = _run(["git", "--git-dir", bare, "rev-parse", "refs/heads/main"], cwd=tmp).stdout.strip()
+        assert r5["ok"] is True and r5["mode"] == "pr_created_awaiting_review", r5
+        assert str(r5["branch"]).startswith("opc-moss/rfc-v31-"), r5
+        assert main_before == main_after, "Tier-2 --pr-only must never mutate refs/heads/main directly"
+
+    print("ok: opc_git_ship selftest passed (5/5 scenarios)")
     return 0
 
 
@@ -519,7 +588,7 @@ def main(argv: Sequence[str]) -> int:
     parser = argparse.ArgumentParser(description="Deterministic Git commit & push shipper for OPC automations.")
     parser.add_argument("--selftest", action="store_true", help="Run offline unit/integration selftests.")
     parser.add_argument("--repo", default=".", help="Path to target Git repository (default: current dir).")
-    parser.add_argument("--role", default="opc-auto", help="Automation role tag for fallback branch naming.")
+    parser.add_argument("--role", default="opc-auto", help="Automation role tag for fallback/PR branch naming.")
     parser.add_argument("--branch", default="main", help="Target remote branch (default: main).")
     parser.add_argument("--remote", default="origin", help="Target remote name (default: origin).")
     parser.add_argument("--message", "-m", default="", help="Commit message if uncommitted changes exist.")
@@ -527,6 +596,10 @@ def main(argv: Sequence[str]) -> int:
     parser.add_argument("--all-tracked", action="store_true", help="Stage all modified tracked files (`git add -u`).")
     parser.add_argument("--post-rebase-cmd", default=None, help="Command to regenerate ledger files on rebase conflict.")
     parser.add_argument("--no-pr-fallback", action="store_true", help="Disable feature-branch + gh pr fallback on 403.")
+    parser.add_argument("--pr-only", action="store_true", help="Always push feature branch and open PR without auto-merging (MOSS Tier-2 RFC).")
+    parser.add_argument("--branch-prefix", default="opc-auto", help="Feature branch prefix (e.g. opc-moss for Tier-2 RFCs).")
+    parser.add_argument("--pr-title", default=None, help="Optional PR title when opening a PR.")
+    parser.add_argument("--pr-body-file", default=None, help="Optional file containing PR body markdown.")
     args = parser.parse_args(list(argv))
 
     if args.selftest:
@@ -535,6 +608,11 @@ def main(argv: Sequence[str]) -> int:
     if not args.message and (args.paths or args.all_tracked):
         print("error: --message is required when staging --paths or --all-tracked", file=sys.stderr)
         return 1
+
+    pr_body_text = None
+    if args.pr_body_file and os.path.isfile(args.pr_body_file):
+        with open(args.pr_body_file, encoding="utf-8") as f:
+            pr_body_text = f.read()
 
     res = ship_repo(
         args.repo,
@@ -546,6 +624,10 @@ def main(argv: Sequence[str]) -> int:
         role=args.role,
         post_rebase_cmd=args.post_rebase_cmd,
         allow_pr_fallback=not args.no_pr_fallback,
+        pr_only=args.pr_only,
+        branch_prefix=args.branch_prefix,
+        pr_title=args.pr_title,
+        pr_body=pr_body_text,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     if res.get("ok"):

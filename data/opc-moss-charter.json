@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "charter_id": "moss-2026-12-18-v30-baseline",
+  "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
+  "updated_at": "2026-12-18T05:10:00Z",
+  "updated_by": "opc-moss",
+  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
+  "mode": "NORMAL_CEO_STEERING",
+  "emergency_takeover_authorized": false,
+  "north_star_sprint": {
+    "start_date": "2026-12-09",
+    "end_date": "2027-01-08",
+    "b2b_first_dollar_target_usd": 1.0,
+    "b2b_30d_target_usd": 500.0,
+    "us_keepalive_orders_target": 3,
+    "de_direct_orders_target": 1
+  },
+  "engine_allocation": {
+    "E1_getecoback_de_au": {
+      "compute_weight_pct": 35,
+      "status": "SCALE",
+      "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + EnWG § 20a CPA",
+      "kill_or_pivot_review_date": "2027-01-01"
+    },
+    "E2_siteready_b2b": {
+      "compute_weight_pct": 30,
+      "status": "SCALE",
+      "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GSC 1/44->44/44 + bounce <3%",
+      "kill_or_pivot_review_date": "2027-01-01"
+    },
+    "E4_buysomething_sourceradar": {
+      "compute_weight_pct": 15,
+      "status": "SCALE",
+      "primary_kpi": "Creem buysomething partition > $0 + weekly sample-2026-W*.csv ChatGPT GEO citations",
+      "kill_or_pivot_review_date": "2027-01-01"
+    },
+    "E5_baipiaoji": {
+      "compute_weight_pct": 12,
+      "status": "DEFEND_AND_MONETIZE",
+      "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + bilingual search_empty <25% + /go/* AI SaaS affiliate",
+      "kill_or_pivot_review_date": "2027-01-01"
+    },
+    "E3_thedollscout_us": {
+      "compute_weight_pct": 8,
+      "status": "KEEPALIVE_ONLY",
+      "primary_kpi": "Amazon US ecoback0d-20 >= 3 qualified orders (strict zero feature bloat)",
+      "kill_or_pivot_review_date": "2027-01-01"
+    }
+  },
+  "chamber_overrides": {
+    "sre_budget_cap_pct": 20,
+    "cold_start_grace_days": 14,
+    "live_verify_pass_min": 77,
+    "live_verify_fail_max": 0,
+    "require_daily_revenue_bearing_ship": true,
+    "forbid_global_sample_lock_hold": true,
+    "rainmaker_focus_override": null,
+    "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines.",
+    "cro_priority_override": null
+  },
+  "tri_cameral_scorecards": {
+    "rainmaker_2100": {
+      "grade": "B+",
+      "sla_ok": true,
+      "note": "Active combat desk & 5-engine scout running; aligned to V30 charter and 8-rail monitoring."
+    },
+    "ic_supervisor_2200": {
+      "grade": "A-",
+      "sla_ok": true,
+      "note": "Programmatic <=20% SRE cap enforced; keep board memo synchronized with active directive version."
+    },
+    "morning_cro_0700": {
+      "grade": "A",
+      "sla_ok": true,
+      "note": "V27/V28 shipped cleanly across all 5 engines; evaluate 14-day human conversion & revenue lift by 2027-01-01."
+    }
+  },
+  "chairman_escalation_queue": [
+    "Amazon.de PartnerNet（getecoback-21）：完成 SEPA 银行收款与税务核验清单，释放已累计的 €30.83（20 件已发货）净佣金。",
+    "德国 Verivox / Tarifcheck 联盟后台：免费注册取得 EnWG § 20a 换电推广直链（单笔 €20–€55+ CPA）。",
+    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税表并确认 180 天 3 单保号截止期。",
+    "AI SaaS Affiliate 审批（针对 BaiPiaoJi /en/video-quota-planner 与 /go/*）：申请 Runway、HeyGen、Bolt.new、Kling 或 Fish Audio 联盟链接。"
+  ],
+  "rollback_snapshot": null
+}

@@ -1,0 +1,114 @@
+name: MOSS (L4 CEO) Deterministic Tri-Cameral Watchdog
+
+on:
+  schedule:
+    # Twice daily off-peak UTC: 00:30 UTC (post-CRO window) & 16:30 UTC (post-Rainmaker/IC window)
+    - cron: '30 0,16 * * *'
+  workflow_dispatch:
+    inputs:
+      force_telegram:
+        description: "Force a Telegram CEO alert even when severity is GREEN"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Run watchdog without Telegram send or repo commit"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: opc-moss-watchdog
+  cancel-in-progress: false
+
+jobs:
+  moss-watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout agi-site (with recent git history for SLA checks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 120
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run MOSS constitution, watchdog & notifier self-tests
+        run: |
+          python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 tools/fleet/opc_moss_watchdog.py --selftest
+          python3 tools/fleet/opc_moss_notify.py --selftest
+
+      - name: Validate active Tier-1 MOSS Charter
+        run: python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
+
+      - name: Run deterministic MOSS tri-cameral audit
+        id: wd
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs > /tmp/moss_watchdog.json
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('/tmp/moss_watchdog.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f"severity={d.get('severity', 'UNKNOWN')}\n")
+              out.write(f"wakeup={'true' if d.get('moss_wakeup_recommended') else 'false'}\n")
+              out.write(f"takeover={'true' if d.get('emergency_takeover_authorized') else 'false'}\n")
+              out.write(f"reasons={'; '.join(str(x) for x in (d.get('summary_reasons') or [])[:6])}\n")
+          print(f"MOSS Watchdog Verdict: severity={d.get('severity')} wakeup={d.get('moss_wakeup_recommended')} takeover={d.get('emergency_takeover_authorized')}")
+          PY
+
+      - name: Open, update, or close deduplicated MOSS CEO Watchdog Issue
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEV: ${{ steps.wd.outputs.severity }}
+          WAKEUP: ${{ steps.wd.outputs.wakeup }}
+          TAKEOVER: ${{ steps.wd.outputs.takeover }}
+          REASONS: ${{ steps.wd.outputs.reasons }}
+        run: |
+          TITLE="[MOSS CEO] Tri-Cameral Watchdog & SLA Alert"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
+          if [ "$SEV" = "RED" ] || [ "$WAKEUP" = "true" ]; then
+            BODY=$(printf "MOSS L4 deterministic watchdog flagged **%s** (wakeup_recommended=%s, emergency_takeover_authorized=%s).\n\n- Reasons: \`%s\`\n- Snapshot: \`data/opc-moss-watchdog.json\`\n- Run: %s/%s/actions/runs/%s\n" "$SEV" "$WAKEUP" "$TAKEOVER" "$REASONS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$BODY" || true
+            else
+              gh issue create --title "$TITLE" --body "$BODY" || true
+            fi
+          elif [ -n "$EXISTING" ] && [ "$SEV" = "GREEN" ]; then
+            gh issue close "$EXISTING" --comment "MOSS L4 watchdog verified Tri-Cameral system back to GREEN." || true
+          fi
+
+      - name: Send Telegram CEO alert on RED / wakeup / force_telegram (graceful skip if unconfigured)
+        if: ${{ inputs.dry_run != true && (steps.wd.outputs.severity == 'RED' || steps.wd.outputs.wakeup == 'true' || inputs.force_telegram == true) }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CRO_CHAT_ID: ${{ secrets.TELEGRAM_CRO_CHAT_ID }}
+          GTM_ADMIN_TOKEN: ${{ secrets.GTM_ADMIN_TOKEN }}
+          PROD_BASE_URL: ${{ vars.PROD_BASE_URL || 'https://siteready.agiscorecard.com' }}
+        run: python3 tools/fleet/opc_moss_notify.py --watchdog data/opc-moss-watchdog.json
+
+      - name: Commit refreshed MOSS watchdog snapshot [skip ci]
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -z "$(git status --porcelain -- data/opc-moss-watchdog.json)" ]; then
+            echo "No MOSS watchdog diff to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/opc-moss-watchdog.json
+          git commit -m "chore(opc-moss): refresh L4 tri-cameral watchdog snapshot [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main

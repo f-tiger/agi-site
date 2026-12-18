@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "note": "MOSS (L4 CEO) strategic decision, reallocation, and 14-day regression audit ledger.",
+  "decisions": [
+    {
+      "decision_id": "moss-2026-12-18-v30-init",
+      "at": "2026-12-18T05:10:00Z",
+      "charter_id": "moss-2026-12-18-v30-baseline",
+      "tier": "TIER_1_AND_TIER_2_BOOTSTRAP",
+      "summary": "Initialized L4 MOSS CEO meta-governance layer above the Tri-Cameral A2A2A system (21:00 Rainmaker / 22:00 IC / 07:00 CRO) with immutable constitution CI gate, 5-engine capital weights (35/30/15/12/8), and drift alignment (V25->V30 playbook, 8-rail fatal guard, live_verify_pass_min=77).",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "baseline_metrics": {
+        "g1_b2b_net_usd": 0.0,
+        "g1_checkout_starts_7d": 0,
+        "g2_us_orders": 0,
+        "g2_tds_clicks_28d": 0,
+        "g3_de_net_eur": 30.83,
+        "g3_de_direct_orders": 0,
+        "g3_eco_clicks_28d": 18,
+        "g3_eco_dp_clicks_28d": 4
+      },
+      "eval_due_utc": "2027-01-01",
+      "status": "active"
+    }
+  ]
+}

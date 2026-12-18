@@ -26,14 +26,14 @@
 3. **红线 C — 8 条收银/联盟轨健康与 `<6%`（目标 `<3%`）退信红线**：严禁未清洗退信源盲开 `DB_EU.gtm_autonomy_state`；严禁编造未经 5 门禁验证的 Amazon ASIN 或虚假电池指标；严禁放水单测/校验断言。
 4. **红线 D — 云硬配额 `<=80%` 与零工程甩锅人类 CEO**：严守 Cloudflare D1 硬配额安全线，严禁把代码/配置/JSON/CLI/Actions 杂活甩给人类 CEO。
 
-### Step 1（耗时 `<=20%`）：拉取军令、8 轨对账与双仓自动化健康巡检
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，读取 `data/opc-ic-directive.json`、`data/opc-founder-playbook.json`（含 `relevant_casebook_reminders` 与 `industry_gap_pull_signals`）、`docs/opc-eval-scorecard.md`（Gap-to-Industry 排名与 `pass^7`）、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行 `python3 tools/fleet/opc_okr_reconcile.py`。
+### Step 1（耗时 `<=20%`）：拉取 MOSS 宪章、军令与双锚点计分卡、8 轨对账与双仓自动化健康巡检
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，依次读取 **`data/opc-moss-charter.json`**（L4 MOSS 5 引擎算力权重与 `cro_priority_override`）、**`data/opc-moss-watchdog.json`**、`data/opc-ic-directive.json`、`data/opc-founder-playbook.json`（含 `relevant_casebook_reminders` 与 `industry_gap_pull_signals`）、`docs/opc-eval-scorecard.md`（Gap-to-Industry 排名与 `pass^7`）、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行 `python3 tools/fleet/opc_okr_reconcile.py`。
    - 若 `directive_mode == "REVERT_REQUIRED"` 或 `"QUOTA_EMERGENCY"`：立即优先执行回滚或配额止血；
-   - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产，快速扫清遗留小刺后立即进入 Step 2！
+   - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产，按 MOSS 宪章权重最高且赔率最大的引擎推进，快速扫清遗留小刺后立即进入 Step 2！
 2. **双仓自动化管道自愈巡检（免除人类手工催跑）**：
    - 检查最近 24h 核心工作流状态（`gh run list`）：
      - `f-tiger/siteready-ai`：`autonomous-gtm-loop.yml`、`gtm-governance-cron.yml`、`community-radar-telegram.yml`、`round7-seo-geo-waf-cron.yml`、`autonomous-growth.yml`；
-     - `f-tiger/agi-site`：`cmo-revenue-monitor.yml`、`fleet-trends.yml`、`tds-indexnow.yml`、`sr-mcp-publish.yml`；
+     - `f-tiger/agi-site`：`cmo-revenue-monitor.yml`、`opc-moss-watchdog.yml`、`fleet-trends.yml`、`tds-indexnow.yml`、`sr-mcp-publish.yml`；
    - 仅当某工作流超过调度周期停摆或因临时网络失败时才按安全频率补发 1 次（**严禁**重复触发每日发信配额，**严禁**在非 `17:00 UTC` 手工触发 `daily_ecoback_short.yml`）。
 
 ### Step 2（耗时 `>=80%`）：执行今日必交的「5 引擎变现扩张 + 零注册分发主刀」

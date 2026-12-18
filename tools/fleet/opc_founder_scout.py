@@ -225,6 +225,7 @@ def build_six_stage_flywheel(
     repo_context: dict[str, Any] | None = None,
     community_digest: dict[str, Any] | None = None,
     buysomething_pack: dict[str, Any] | None = None,
+    moss_charter: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # S1: Bleeding-Neck Demand & Hungry Buyer Capture
@@ -358,7 +359,11 @@ def build_six_stage_flywheel(
             "effective_date": EU_BATTERY_DPP_EFFECTIVE_DATE.isoformat(),
             "days_remaining": days_to_battery_dpp,
             "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
-            "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
+            "engineering_status": (
+                "CONVERSION_UNLOCKED under V30 MOSS 5-Engine governance: 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499), pre-checkout GS1 QR proof bar + $79/$499 upgrade rescue, SiteFooter EU crawl hub, and 6h Telegram radar deployed; measure human_icp_buyer -> paid conversion honestly."
+                if str(ic_directive.get("directive_mode") or "") == "REVENUE_FIRST_CONVERSION_UNLOCK"
+                else "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0."
+            ),
             "verified_external_references": [
                 "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
                 "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1542-20260813",
@@ -443,7 +448,8 @@ def build_six_stage_flywheel(
     rails = rail_health_obj.get("rails") or {}
     rail_alerts = rail_health_obj.get("alerts") or []
     fatal_payment_rail_down = any(
-        rails.get(k) is False for k in ("bpjDualRail990", "bpjWeb3WatchHealthy", "siteReadyPricingMd")
+        rails.get(k) is False
+        for k in ("bpjDualRail990", "bpjWeb3WatchHealthy", "siteReadyPricingMd", "buySomethingCardCheckout")
     )
 
     # Scan CEO 15-minute deterministic human cash blockers
@@ -1109,15 +1115,36 @@ def build_six_stage_flywheel(
             "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval",
         }
 
+    moss_ov = (moss_charter or {}).get("chamber_overrides") or {}
+    eff_sre_cap = max(10, min(25, int(moss_ov.get("sre_budget_cap_pct") or 20)))
+    eff_grace_days = max(7, min(21, int(moss_ov.get("cold_start_grace_days") or 14)))
+    moss_engine_weights = {
+        k: int((v or {}).get("compute_weight_pct") or 0)
+        for k, v in ((moss_charter or {}).get("engine_allocation") or {}).items()
+        if isinstance(v, dict)
+    }
+
     s4: dict[str, Any] = {
         "active_ic_directive_id": ic_directive.get("directive_id"),
         "active_ic_directive_mode": directive_mode,
         "governance_paradigm": (
-            "V25_REVENUE_FIRST_DEAL_CLOSING" if is_revenue_unlock else "ADOPT_AND_SURGICALLY_REFINE"
+            "V30_MOSS_GOVERNED_5ENGINE" if is_revenue_unlock else "ADOPT_AND_SURGICALLY_REFINE"
         ),
-        "sre_budget_cap_pct": 20,
+        "sre_budget_cap_pct": eff_sre_cap,
         "require_daily_revenue_bearing_ship": True,
-        "cold_start_grace_days": 14,
+        "cold_start_grace_days": eff_grace_days,
+        "moss_ceo_charter": (
+            {
+                "charter_id": moss_charter.get("charter_id"),
+                "ceo_stance": moss_charter.get("ceo_stance"),
+                "mode": moss_charter.get("mode"),
+                "engine_weights_pct": moss_engine_weights,
+                "rainmaker_focus_override": moss_ov.get("rainmaker_focus_override"),
+                "cro_priority_override": moss_ov.get("cro_priority_override"),
+            }
+            if moss_charter
+            else None
+        ),
         "allowed_manufacturing_scope": allowed_scope,
         "ui_code_mutation_blocked": is_ui_frozen,
         "approved_zero_ui_fulfillment_actions": approved_s4_actions,
@@ -1446,16 +1473,17 @@ def build_v23_playbook(
             )
 
     return {
-        "schema_version": 23,
+        "schema_version": 30 if is_rev_unlock_pb else 23,
         "governance_paradigm": (
-            "V25_REVENUE_FIRST_DEAL_CLOSING" if is_rev_unlock_pb else "ADOPT_AND_SURGICALLY_REFINE"
+            "V30_MOSS_GOVERNED_5ENGINE" if is_rev_unlock_pb else "ADOPT_AND_SURGICALLY_REFINE"
         ),
-        "sre_budget_cap_pct": 20,
+        "sre_budget_cap_pct": int(s4.get("sre_budget_cap_pct") or 20),
         "require_daily_revenue_bearing_ship": True,
-        "cold_start_grace_days": 14,
-        "playbook_id": f"rainmaker-v25-{today_utc.isoformat()}" if is_rev_unlock_pb else f"rainmaker-v23-{today_utc.isoformat()}",
+        "cold_start_grace_days": int(s4.get("cold_start_grace_days") or 14),
+        "playbook_id": f"rainmaker-v30-{today_utc.isoformat()}" if is_rev_unlock_pb else f"rainmaker-v23-{today_utc.isoformat()}",
         "generated_at": now_iso,
         "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
+        "moss_ceo_charter": s4.get("moss_ceo_charter"),
         "bound_ic_directive_id": s4["active_ic_directive_id"],
         "bound_ic_directive_mode": s4["active_ic_directive_mode"],
         "execution_lane": s4["allowed_manufacturing_scope"],
@@ -1973,6 +2001,10 @@ def selftest() -> int:
     assert len(pb_v26["relevant_casebook_reminders"]["industry_pull_reminders"]) == 2
     assert len(pb_v26["relevant_casebook_reminders"]["internal_guardrail_reminders"]) == 2
     assert pb_v26["industry_gap_pull_signals"]["scorecard_ref"] == "docs/opc-eval-scorecard.md"
+    assert pb_v26["schema_version"] == 30
+    assert pb_v26["governance_paradigm"] == "V30_MOSS_GOVERNED_5ENGINE"
+    assert pb_v26["playbook_id"] == "rainmaker-v30-2026-12-17"
+    assert "CONVERSION_UNLOCKED" in pb_v26["s1_bleeding_neck_demand"]["eu_battery_dpp_2023_1542"]["engineering_status"]
 
     print("ok: opc_founder_scout selftest passed")
     return 0
@@ -1997,6 +2029,7 @@ def main(argv: list[str]) -> int:
         os.path.join(ROOT, "sites", "getecoback", "data", "product-catalog.json"), default={}
     )
     ic_directive_doc = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
+    moss_charter_doc = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
     live_verify_doc = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
     community_digest_doc = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
     pack_candidates = sorted(
@@ -2070,14 +2103,15 @@ def main(argv: list[str]) -> int:
         repo_context=repo_context,
         community_digest=community_digest_doc,
         buysomething_pack=buysomething_pack_doc,
+        moss_charter=moss_charter_doc,
     )
 
     playbook = build_v23_playbook(now_iso=now_iso, today_utc=today_utc, flywheel=flywheel)
 
     scout_doc = {
-        "schema_version": 29,
+        "schema_version": 30,
         "generated_at": now_iso,
-        "methodology": "V29 5-Engine Anti-Bot & Zero-Registration Active Distribution Flywheel (Working Backwards + Denoised Truth + Trojan-Horse Distribution + Munger Capital Allocation)",
+        "methodology": "V30 MOSS-Governed 5-Engine Anti-Bot & Zero-Registration Active Distribution Flywheel (Working Backwards + Denoised Truth + Trojan-Horse Distribution + MOSS Capital Allocation)",
         "commercial_flywheel_6stage": flywheel,
         "playbook_ref": "data/opc-founder-playbook.json",
     }

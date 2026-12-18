@@ -26,11 +26,11 @@
    - 你仅运行 `tools/fleet/community_combat_desk.py`、`tools/fleet/opc_founder_scout.py`（及可选只读 `tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28`，绝不把私有 GA4 输出写入仓库！），更新 `data/community-combat-digest.json`、`docs/opc-community-combat-card.md`、`data/opc-founder-scout.json`、`data/opc-founder-playbook.json`、`docs/opc-founder-rainmaker-memo.md`（提交必带 `[skip ci]`）；
    - **绝不自动向 Reddit/HN 发帖、绝不建假号、绝不花广告费**；`ammo_1_ceo_15min_cash_unlocks` 仅列外部实名后台拿钱动作（Amazon.de `€30.83` SEPA、Verivox/Tarifcheck 换电 URL、Amazon US `W-8BEN`、Runway/HeyGen/Bolt 等 SaaS Affiliate 审批）。
 
-### Step 1：双仓同步 + 刷新 5 引擎社区实战台与飞轮侦察
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，优先阅读 `docs/opc-eval-scorecard.md`（锁定 Gap-to-Industry 排名最高的商业化断层与 Top-2 业界打法 / Top-2 内部避坑记忆；每季度末按 `next_review_due` 核校 `data/opc-eval/benchmarks/industry-targets.json`）；
+### Step 1：双仓同步 + 读取 L4 MOSS 战略宪章与双锚点计分卡 + 刷新 5 引擎社区实战台与飞轮侦察
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，**优先读取 `data/opc-moss-charter.json`、`data/opc-moss-watchdog.json` 与 `docs/opc-eval-scorecard.md`**，严格按照 MOSS 设定的 5 大引擎算力配权（`engine_allocation`）、`chamber_overrides.rainmaker_focus_override` 及 Gap-to-Industry 排名最高的商业化断层分配调研优先级（含 Top-2 业界打法 / Top-2 内部避坑记忆；每季度末按 `next_review_due` 核校 `data/opc-eval/benchmarks/industry-targets.json`），并及时消除看门狗报出的任何漂移项；
 2. 运行只读 5 引擎社区雷达（自动过滤 22 家巨头、抓取 HN/Radar 黄金 6h/48h 窗口并水合本周真实数据木马长帖）：
    `python3 tools/fleet/community_combat_desk.py --selftest && python3 tools/fleet/community_combat_desk.py --fetch-live --write-digest data/community-combat-digest.json --write-markdown docs/opc-community-combat-card.md >/dev/null`
-3. 运行 V29 飞轮侦察器（自动向 `data/opc-founder-playbook.json` 注入 `relevant_casebook_reminders` 与 `industry_gap_pull_signals`）：
+3. 运行 V30 MOSS 协同飞轮侦察器（自动向 `data/opc-founder-playbook.json` 注入 `moss_ceo_charter`、`relevant_casebook_reminders` 与 `industry_gap_pull_signals`）：
    `python3 tools/fleet/opc_founder_scout.py --selftest && python3 tools/fleet/opc_founder_scout.py >/dev/null`
 4. 若环境变量存在 `$GA4_SERVICE_ACCOUNT_JSON`，可只读跑 `python3 tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28` 交叉校验 5 个核心 Hostname（`agi` / `source` / `eco` / `bpj` / `tds`）的脱水真人停留与来源（严禁打印或提交任何密钥/私有文件）。
 

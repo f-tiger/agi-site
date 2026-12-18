@@ -24,11 +24,12 @@
    - **(c) 真实收银崩坏（含 Creem 4 分区与 BuySomething 信用卡）或发信硬退信 `>= 6%` / 违反防封红线**：线上真实收银报错、未经清洗盲开退信停机、`DE_EU` 违背 UWG § 7 发冷邮、向白嫖计未登录 `/submit` 发邮件，或任何脚本尝试自动向 Reddit/HN 发帖/建假号；
    - **(d) 云资源硬配额枯竭（`> 80%`）或篡改放水单测门禁（`suspected_threshold_tampering_72h == true`）**。
 
-### Step 1：程序化反泡沫取证与昨日 `07:00` CRO 评级
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，运行：
+### Step 1：读取 L4 MOSS 战略宪章 + 程序化反泡沫取证与昨日 `07:00` CRO 评级
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，先读取 **`data/opc-moss-charter.json`**（核对 MOSS 5 引擎权重、`sre_budget_cap_pct`、`ic_calibration_note`）与 **`data/opc-moss-watchdog.json`**，再运行：
    `python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null`
    同时读取 `docs/opc-eval-scorecard.md` 与 `data/opc-ic-audit-input.json` 中的 `casebook_and_eval_memory`（查看 Top-1 Gap-to-Industry 商业化牵引引擎、`pass^7` 连续达标率与 Top-2 业界/内部记忆提醒）。
-2. **四大程序化硬核查**：
+2. **五大程序化硬核查**：
+   - **MOSS 反橡皮图章与防滥冻结核查**：严格执行 `data/opc-moss-charter.json` 的 `ic_calibration_note`——冷启动宽限期结束后，若 5 引擎连续 5 日零先行增长且无真金白银突破，严禁顺手给昨日 CRO 打 `A`；未触碰 4 条真死线严禁签发全局 `SAMPLE_LOCK_HOLD`；
    - **程序化 `<=20%` SRE 红线裁决**：直接核对 `data/opc-ic-audit-input.json` 中 **`git_forensics.cro_sre_cap_24h`**：若 `sre_cap_violated_24h == true`（且无收银/配额 P0 故障），**昨日 CRO 最高评级强制锁死 `C`**！严禁放水。
    - **永久反机器人宪法核查**：核查 `21:00` 剧本与 `07:00` 交付是否混入了假视口（含 `1600x1600`）、云机房城市（含 `Quincy`）、白嫖计未登录 `/submit` 代投机器人、非 IDE MCP 目录爬虫（`unknown`/`python_runtime`）或把无 Cookie SiteReady GA4 误当真相源；如有，立即在军令中驳回纠偏。
    - **单测放水与 8 轨收银核查**：核查 `suspected_threshold_tampering_72h`、Creem 4 分区（含 `buysomething`）与 8 条支付/联盟探针（含 `buySomethingCardCheckout`）、`DB_EU.gtm_autonomy_state` 退信率（目标 `<2%` 业界金线 / `<3%` 警戒 / `<6%` 死线）及双仓核心定时工作流是否静默停摆。
