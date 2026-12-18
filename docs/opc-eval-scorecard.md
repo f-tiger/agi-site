@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-18T05:17:05Z` | **Latest Episode**: `ep-2026-12-18` (10 episodes, 3 T+7d resolved)
+- **Generated (UTC)**: `2026-12-18T14:06:58Z` | **Latest Episode**: `ep-2026-12-18` (10 episodes, 3 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-18`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
