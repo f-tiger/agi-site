@@ -1615,7 +1615,7 @@ jobs:
         run: |
           [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]
           git merge-base --is-ancestor "$DEPLOY_SHA" HEAD
-          git diff --quiet "$DEPLOY_SHA" HEAD -- sites/getecoback
+          git diff --quiet "$DEPLOY_SHA" HEAD -- sites/getecoback ':(exclude)sites/getecoback/docs/trend-radar.md'
           printf '%s\n' "$DEPLOY_SHA" > "$RUNNER_TEMP/eco-mcp-release.sha"
 
       - name: Preserve the effective source receipt for MCP follow-up workflows

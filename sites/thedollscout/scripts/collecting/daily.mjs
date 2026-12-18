@@ -51,10 +51,11 @@ export function validateSeries(x){
  if(!SOURCES.some(s=>s.id===x.brand&&x.source.startsWith(s.index))||!allowedURL(x.source)||!safeName(x.title)||!x.id.startsWith(x.brand+'-')||!/^[a-z0-9-]{5,90}$/.test(x.id)||!Array.isArray(x.names)||x.names.length<6||x.names.length>24||new Set(x.names.map(n=>n.toLowerCase())).size!==x.names.length||!x.names.every(safeName))throw Error('Invalid official checklist');return x;
 }
 const fingerprint=x=>createHash('sha256').update(JSON.stringify([x.title,x.names,x.source])).digest('hex');
+const sameCaseOnly=(a,b)=>a.source===b.source&&a.title.toLowerCase()===b.title.toLowerCase()&&a.names.length===b.names.length&&a.names.every((n,i)=>n.toLowerCase()===b.names[i].toLowerCase());
 export function reconcile(previous,candidates,date){
  const state=structuredClone(previous),added=[],changed=[],seen=new Set();let remaining=Math.max(0,POLICY.maxNewPerDay-state.series.filter(s=>s.published===date).length);
  for(const raw of candidates){validateSeries(raw);if(seen.has(raw.id))continue;seen.add(raw.id);const old=state.series.find(s=>s.id===raw.id),hash=fingerprint(raw);
-  if(old){if(old.hash!==hash&&changed.length<POLICY.maxUpdates){Object.assign(old,raw,{hash,modified:date,checked:date});changed.push(old.id);}else if(old.hash===hash)old.checked=date;}
+  if(old){if(old.hash===hash||sameCaseOnly(old,raw))old.checked=date;else if(changed.length<POLICY.maxUpdates){Object.assign(old,raw,{hash,modified:date,checked:date});changed.push(old.id);}}
   else if(remaining&&state.series.length<POLICY.maxSeries){state.series.push({...raw,hash,published:date,modified:date,checked:date});added.push(raw.id);remaining--;}
  }
  return {state,added,changed,eligible:candidates.length};

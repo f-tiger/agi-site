@@ -45,6 +45,12 @@
     3. **`07:00` 执行院**（`docs/opc-daily-automation.md`）：开工前自检、固化「承接置顶 → 落地页实测 `/dp/` 对齐 → 赢家写回生成器 → 发布后复测清零」四步法；
     4. **L4 MOSS 定时看门狗**（`opc_moss_watchdog.py` + `.github/workflows/opc-moss-watchdog.yml` 每日 `00:30` & `16:30 UTC` 自动巡检 `deploy-getecoback.yml` + `P0` CRO 漏损并自动唤醒/告警）。
 
+- **MOSS-CEO 零注册武器 & 5-Pipeline 解堵增补（`2026-12-18T15:30Z`）**：
+  - **Weapon 1 上线（E2 SiteReady `30%`）**：自主构建并发布可复用合规 GitHub Action [`f-tiger/siteready-ai@v1`](https://github.com/f-tiger/siteready-ai/releases/tag/v1.4.0)（`action.yml` + SSRF 防护 CLI `run-siteready-action.mjs`，校验 Nov 2026 `llms.txt` v2.1 + WCAG 2.2 AA DOM ~35% 声明 + EU 电池 DPP GS1 GTIN-14 模 10），`siteready-ai` CI `50325709290` 全绿，文档已嵌入 `/ai-agent-readiness-checker` 与 `README.md`；同步修复 `community-radar-telegram.yml` `TELEMETRY_HTTP_403`（`50326087421` / `50326288109` 绿）。
+  - **E4 SourceRadar 漏斗修补（`15%`）**：针对 `chatgpt.com` 平均停留 `269.0s`、`pick_open=15 -> out_click=0` 断点，在 `sites/buysomething/site/app.js` `openModal()` 底部注入直达 CTA（`/packs?pick=...#buyBtn` `$29`、`/packs/sample-2026-W51.csv` 免费 10-SKU CSV、`/tradetwin#pricing` `$39` + `checkout_quote_click` 埋点）。（已确认 `f-tiger/buySomething` 上游仓为归档只读 `403`，E4 全资产集中于 `source.agiscorecard.com`。）
+  - **4 条 `agi-site` 故障链路清零**：`deploy-getecoback.yml` step 92 排除 `docs/trend-radar.md`；`agiscorecard` `two-year-scorecard` canonical/sitemap 与 live HTTP 200 无后缀路由对齐解决 IndexNow 307；`thedollscout` `daily.mjs` `sameCaseOnly()` 保护 `Smiski Dali` 等既有标题大小写防 CI 误炸；`scripts/sync-cloudflare-waf.mjs` + `tools/fleet-account/edge.mjs` 放行 `/api/account-fleet` 解决跨站账号 `403/503`。
+  - 新增 2 条 14 天可证伪赌注（`v31-moss-sr-gh-action-0101`、`v31-moss-buysomething-modal-0101`，到期 `2027-01-01`）。
+
 ---
 
 ## 四、可选人类外部加分项（非阻塞 · MOSS 不等待）

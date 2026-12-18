@@ -44,11 +44,8 @@ for f in PAGES:
         url = url.removesuffix("index")
     if url in ("/404", "/search"):
         continue
-    # two-year-scorecard is the one page whose canonical, sitemap entry and internal
-    # links all use the .html form (validate.py KNOWN_EXTENSIONLESS); keep the index
-    # consistent with them instead of emitting a second URL shape for the same page.
-    if url == "/two-year-scorecard":
-        url = "/two-year-scorecard.html"
+    # two-year-scorecard now aligns canonical, sitemap entry and live HTTP 200 route
+    # on /two-year-scorecard (matching validate.py KNOWN_EXTENSIONLESS).
     title = field(r"<title>(.*?)</title>", html)
     if not title:
         continue

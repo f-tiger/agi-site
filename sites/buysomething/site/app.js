@@ -271,7 +271,22 @@
       <div class="modal-section">
         <h4>💡 Buyer tip</h4>
         <p>${p.buyerTip}</p>
+      </div>
+      <div class="modal-section modal-cta-box" style="margin-top:14px;padding:14px;border:1px solid rgba(255,90,60,0.45);border-radius:12px;background:rgba(255,90,60,0.08);">
+        <h4 style="margin-bottom:6px;">🚀 Export &amp; verify this SKU</h4>
+        <p style="font-size:0.86rem;color:var(--text-dim);margin-bottom:10px;">Download the free 10-SKU 1688/US landed-cost CSV sample, unlock this week's full validated spreadsheet ($29), or run a custom Section 301 &amp; CBP compliance audit ($39).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 13px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.84rem;text-decoration:none;">Unlock Full Weekly Pack ($29) →</a>
+          <a href="/packs/sample-2026-W51.csv" data-sr-modal-cta="sample" style="display:inline-block;padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.84rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
+          <a href="/tradetwin#pricing" data-sr-modal-cta="tradetwin" style="display:inline-block;padding:8px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.45);background:transparent;color:var(--gold);font-weight:600;font-size:0.84rem;text-decoration:none;">Audit Supplier &amp; Tariffs ($39)</a>
+        </div>
       </div>`;
+
+    modalBody.querySelectorAll("[data-sr-modal-cta]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (typeof sr === "function") sr("checkout_quote_click", "modal:" + p.id + ":" + el.dataset.srModalCta);
+      });
+    });
 
     const recalc = () => {
       const qty = Math.max(1, +document.getElementById("cQty").value || 1);

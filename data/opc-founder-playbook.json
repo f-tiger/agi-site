@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-18",
- "generated_at": "2026-12-18T15:21:15Z",
+ "generated_at": "2026-12-18T15:28:12Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-18-v31-full-autonomy",
@@ -765,10 +765,10 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-18T03:05:18.061Z",
-   "sample_size": 12,
+   "audited_at": "2026-12-18T06:41:55.931Z",
+   "sample_size": 11,
    "sites_with_automated_wcag_dom_errors": 7,
-   "failure_rate_pct": 58.3,
+   "failure_rate_pct": 63.6,
    "sites_missing_native_llms_txt": 6,
    "notable_findings": [
     {
@@ -796,7 +796,7 @@
      "has_llms_txt": false
     }
    ],
-   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
   }
  },
@@ -813,7 +813,7 @@
     "Reddit r/webdev & r/de_EDV",
     "IndieHackers"
    ],
-   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
    "key_data_points": [
     {
@@ -974,13 +974,13 @@
   "pending_casebook_candidates": 3
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-18T15:21:12Z",
+  "generated_at": "2026-12-18T15:28:11Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,
    "p1_high": 3,
    "p2_medium": 0,
-   "info_optional_human_token": 2,
+   "info_optional_human_token": 0,
    "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -1038,32 +1038,6 @@
      "sites/baipiaoji/functions/api/submit.js"
     ],
     "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
-   },
-   {
-    "id": "TOKEN_OPT_TIKTOK_REFRESH",
-    "severity": "INFO",
-    "engine": "E1_getecoback_de_au",
-    "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
-    "auto_owner": "optional_human_token",
-    "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
-    "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
-    "target_files": [
-     ".github/workflows/daily_ecoback_short.yml"
-    ],
-    "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
-   },
-   {
-    "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-    "severity": "INFO",
-    "engine": "E1_getecoback_de_au",
-    "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-    "auto_owner": "optional_human_token",
-    "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null).",
-    "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to unlock auto-pinned comments & automated view-count feedback.",
-    "target_files": [
-     "ecoback_shorts/run_daily_short.py"
-    ],
-    "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
    }
   ],
   "review_doc_ref": "docs/opc-cro-ops-review.md"

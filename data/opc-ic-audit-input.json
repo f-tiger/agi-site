@@ -1,7 +1,7 @@
 {
  "schema_version": 5,
  "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
- "generated_at": "2026-12-18T15:21:16Z",
+ "generated_at": "2026-12-18T15:28:13Z",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-18-v31-full-autonomy",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
@@ -52,19 +52,21 @@
   }
  },
  "moss_watchdog_summary": {
-  "generated_at": "2026-12-18T12:38:42Z",
-  "severity": "GREEN",
+  "generated_at": "2026-12-18T15:21:17Z",
+  "severity": "YELLOW",
   "moss_wakeup_recommended": false,
-  "summary_reasons": []
+  "summary_reasons": [
+   "FAILED_WORKFLOWS:1"
+  ]
  },
  "cro_ops_forensics": {
-  "generated_at": "2026-12-18T15:21:12Z",
+  "generated_at": "2026-12-18T15:28:11Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,
    "p1_high": 3,
    "p2_medium": 0,
-   "info_optional_human_token": 2,
+   "info_optional_human_token": 0,
    "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -216,7 +218,7 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "playbook_id": "rainmaker-v30-2026-12-18",
-  "generated_at": "2026-12-18T15:21:15Z",
+  "generated_at": "2026-12-18T15:28:12Z",
   "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
   "moss_ceo_charter": {
    "charter_id": "moss-2026-12-18-v31-full-autonomy",
@@ -976,10 +978,10 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-18T03:05:18.061Z",
-    "sample_size": 12,
+    "audited_at": "2026-12-18T06:41:55.931Z",
+    "sample_size": 11,
     "sites_with_automated_wcag_dom_errors": 7,
-    "failure_rate_pct": 58.3,
+    "failure_rate_pct": 63.6,
     "sites_missing_native_llms_txt": 6,
     "notable_findings": [
      {
@@ -1007,7 +1009,7 @@
       "has_llms_txt": false
      }
     ],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },
@@ -1024,7 +1026,7 @@
      "Reddit r/webdev & r/de_EDV",
      "IndieHackers"
     ],
-    "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
     "key_data_points": [
      {
@@ -1185,13 +1187,13 @@
    "pending_casebook_candidates": 3
   },
   "cro_ops_review": {
-   "generated_at": "2026-12-18T15:21:12Z",
+   "generated_at": "2026-12-18T15:28:11Z",
    "overall_status": "ACTION_NEEDED",
    "counts": {
     "p0_critical": 0,
     "p1_high": 3,
     "p2_medium": 0,
-    "info_optional_human_token": 2,
+    "info_optional_human_token": 0,
     "autonomous_actionable_total": 3
    },
    "top_autonomous_action": {
@@ -1249,32 +1251,6 @@
       "sites/baipiaoji/functions/api/submit.js"
      ],
      "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
-    },
-    {
-     "id": "TOKEN_OPT_TIKTOK_REFRESH",
-     "severity": "INFO",
-     "engine": "E1_getecoback_de_au",
-     "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
-     "auto_owner": "optional_human_token",
-     "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
-     "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
-     "target_files": [
-      ".github/workflows/daily_ecoback_short.yml"
-     ],
-     "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
-    },
-    {
-     "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-     "severity": "INFO",
-     "engine": "E1_getecoback_de_au",
-     "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-     "auto_owner": "optional_human_token",
-     "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null).",
-     "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to unlock auto-pinned comments & automated view-count feedback.",
-     "target_files": [
-      "ecoback_shorts/run_daily_short.py"
-     ],
-     "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
    ],
    "review_doc_ref": "docs/opc-cro-ops-review.md"
@@ -1282,10 +1258,11 @@
  },
  "git_forensics": {
   "suspected_threshold_tampering_72h": false,
-  "founder_growth_commits_adopted_72h": 17,
+  "founder_growth_commits_adopted_72h": 15,
   "cro_sre_cap_24h": {
-   "total_non_bot_commits_24h": 21,
+   "total_non_bot_commits_24h": 23,
    "revenue_bearing_commit_shas_24h": [
+    "663ff0e",
     "47983c2",
     "735250a",
     "0c3568f",
@@ -1300,6 +1277,7 @@
     "5505740",
     "f902b3c",
     "62e5419",
+    "4d3e123",
     "4c1dad4",
     "2955613",
     "38994b3",
@@ -1320,9 +1298,22 @@
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 16,
+   "human_or_agent_commit_count": 17,
    "automated_snapshot_commit_count": 20,
    "commits": [
+    {
+     "sha": "663ff0e",
+     "committed_at": "2026-12-18T15:21:56Z",
+     "subject": "feat(opc-moss-v32): institutionalize automated 5-engine CRO ops review & leak-closing loop across all 3 houses and MOSS watchdog",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix"
+     ],
+     "file_count": 20
+    },
     {
      "sha": "47983c2",
      "committed_at": "2026-12-18T15:05:42Z",
@@ -1577,6 +1568,7 @@
      "data/community-combat-digest.json",
      "data/fleet-bets.json",
      "data/fleet-master-run.json",
+     "data/opc-cro-ops-audit.json",
      "data/opc-eval/benchmarks/industry-targets.json",
      "data/opc-eval/cases/candidates.json",
      "data/opc-eval/cases/index.json",
@@ -1651,6 +1643,7 @@
      "docs/opc-casebook/internal/CASE-GOV-001.md",
      "docs/opc-casebook/internal/CASE-GUARD-001.md",
      "docs/opc-community-combat-card.md",
+     "docs/opc-cro-ops-review.md",
      "docs/opc-daily-automation.md",
      "docs/opc-eval-scorecard.md",
      "docs/opc-founder-rainmaker-memo.md",
@@ -1663,16 +1656,15 @@
      "sites/agiscorecard/_headers",
      "sites/agiscorecard/agi-odds-vs-evidence.md",
      "sites/agiscorecard/agi-prediction-markets.md",
-     "sites/agiscorecard/ai-tools.md",
-     "sites/agiscorecard/analytics-assets/business.mjs"
+     "sites/agiscorecard/ai-tools.md"
     ]
    },
    "category_counts": {
     "ui_copy_change": 796,
-    "distribution_data_update": 25,
+    "distribution_data_update": 26,
     "sre_quota_fix": 7,
     "test_threshold_edit": 13,
-    "other_code_or_docs": 143
+    "other_code_or_docs": 145
    },
    "founder_growth_commit_shas": [
     "deb6bdc",
@@ -1718,9 +1710,22 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 23,
-   "automated_snapshot_commit_count": 46,
+   "human_or_agent_commit_count": 19,
+   "automated_snapshot_commit_count": 33,
    "commits": [
+    {
+     "sha": "663ff0e",
+     "committed_at": "2026-12-18T15:21:56Z",
+     "subject": "feat(opc-moss-v32): institutionalize automated 5-engine CRO ops review & leak-closing loop across all 3 houses and MOSS watchdog",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix"
+     ],
+     "file_count": 20
+    },
     {
      "sha": "47983c2",
      "committed_at": "2026-12-18T15:05:42Z",
@@ -1950,66 +1955,6 @@
       "other_code_or_docs"
      ],
      "file_count": 2
-    },
-    {
-     "sha": "d99440f",
-     "committed_at": "2026-12-16T18:46:17-05:00",
-     "subject": "chore(opc-cro): record 2026-12-16 closing-surgery bet, OKR & master-run heartbeat [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update"
-     ],
-     "file_count": 3
-    },
-    {
-     "sha": "42b1acf",
-     "committed_at": "2026-12-16T18:24:50-05:00",
-     "subject": "fix(eco): align getecoback GA4 coverage after 91d8f9d ASIN sync",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 6
-    },
-    {
-     "sha": "91d8f9d",
-     "committed_at": "2026-12-16T23:21:38Z",
-     "subject": "chore(eco): automated 5-gate ASIN sync and self-healing refresh",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 352
-    },
-    {
-     "sha": "47e87a2",
-     "committed_at": "2026-12-16T18:11:30-05:00",
-     "subject": "fix(ic-surgery): align siteready GA4 registry, agi about/release-checks, workbench test & WAF probe allowlist",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "other_code_or_docs",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 5
-    },
-    {
-     "sha": "d80529c",
-     "committed_at": "2026-12-16T16:53:15Z",
-     "subject": "chore: record daily edge and first-party metrics",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
     }
    ],
    "files_by_category": {
@@ -2059,6 +2004,7 @@
      "data/community-combat-digest.json",
      "data/fleet-bets.json",
      "data/fleet-master-run.json",
+     "data/opc-cro-ops-audit.json",
      "data/opc-eval/benchmarks/industry-targets.json",
      "data/opc-eval/cases/candidates.json",
      "data/opc-eval/cases/index.json",
@@ -2074,9 +2020,7 @@
      "sites/agiscorecard/llms-full.txt",
      "sites/baipiaoji/data/page-lastmod.json",
      "sites/baipiaoji/functions/api/cmo-outreach-dispatch.js",
-     "sites/getecoback/data/asin-sync-report.json",
      "sites/getecoback/data/duplication.json",
-     "sites/getecoback/data/product-catalog.json",
      "sites/getecoback/data/winter-products-de.json",
      "sites/getecoback/site/llms-full.txt",
      "sites/getecoback/site/llms.txt",
@@ -2098,7 +2042,6 @@
     "test_threshold_edit": [
      "ecoback_shorts/test_topic_diversity.py",
      "sites/agiscorecard/future-guide/test-failure-cases.html",
-     "sites/agiscorecard/tools/release-checks/verify-live.mjs",
      "sites/agiscorecard/zh/future-guide/test-failure-cases.html",
      "sites/baipiaoji/scripts/test-account-submissions.mjs",
      "sites/baipiaoji/scripts/test-preflight-preview.mjs",
@@ -2109,7 +2052,6 @@
      "sites/getecoback/tools/test_sync_asins.py",
      "tools/cmo-monitor/run_cmo_loop.test.mjs",
      "tools/fleet-reporting/test_denoised_ga4.py",
-     "tools/fleet/workbench_growth.test.mjs",
      "tools/verify_getecoback.py"
     ],
     "other_code_or_docs": [
@@ -2139,6 +2081,7 @@
      "docs/opc-casebook/internal/CASE-GOV-001.md",
      "docs/opc-casebook/internal/CASE-GUARD-001.md",
      "docs/opc-community-combat-card.md",
+     "docs/opc-cro-ops-review.md",
      "docs/opc-daily-automation.md",
      "docs/opc-eval-scorecard.md",
      "docs/opc-founder-rainmaker-memo.md",
@@ -2148,7 +2091,6 @@
      "docs/opc-moss-ceo-brief.md",
      "docs/opc-rainmaker-automation.md",
      "ecoback_shorts/run_daily_short.py",
-     "scripts/sync-cloudflare-waf.mjs",
      "sites/agiscorecard/_headers",
      "sites/agiscorecard/agi-odds-vs-evidence.md",
      "sites/agiscorecard/agi-prediction-markets.md",
@@ -2157,10 +2099,10 @@
    },
    "category_counts": {
     "ui_copy_change": 822,
-    "distribution_data_update": 29,
+    "distribution_data_update": 28,
     "sre_quota_fix": 7,
-    "test_threshold_edit": 15,
-    "other_code_or_docs": 201
+    "test_threshold_edit": 13,
+    "other_code_or_docs": 199
    },
    "founder_growth_commit_shas": [
     "deb6bdc",
@@ -2170,13 +2112,9 @@
     "01ca7a8",
     "5505740",
     "f902b3c",
-    "bd65a28",
-    "42b1acf",
-    "91d8f9d",
-    "47e87a2"
+    "bd65a28"
    ],
    "founder_growth_distinct_utc_dates": [
-    "2026-12-16",
     "2026-12-17",
     "2026-12-18"
    ],
@@ -2188,13 +2126,9 @@
     "c2f5edc",
     "5505740",
     "f902b3c",
-    "bd65a28",
-    "42b1acf",
-    "91d8f9d",
-    "47e87a2"
+    "bd65a28"
    ],
    "ui_copy_distinct_utc_dates": [
-    "2026-12-16",
     "2026-12-17",
     "2026-12-18"
    ],
@@ -2216,9 +2150,23 @@
   "siteready_ai_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 5,
-   "automated_snapshot_commit_count": 2,
+   "human_or_agent_commit_count": 6,
+   "automated_snapshot_commit_count": 3,
    "commits": [
+    {
+     "sha": "4d3e123",
+     "committed_at": "2026-12-18T15:22:27Z",
+     "subject": "feat(ci-action): add reusable SiteReady AI compliance GitHub Action (@v1) and fix Telegram radar probe UA",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 9
+    },
     {
      "sha": "4c1dad4",
      "committed_at": "2026-12-18T03:06:06Z",
@@ -2284,27 +2232,34 @@
    ],
    "files_by_category": {
     "ui_copy_change": [
+     "apps/web/src/app/(marketing)/ai-agent-readiness-checker/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery-passport-qr-generator/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
      "apps/web/src/app/(marketing)/eu-battery/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery/tools/gs1-battery-qr-checker/page.tsx",
      "apps/web/src/app/(marketing)/page.tsx",
-     "apps/web/src/components/SiteChrome.tsx"
+     "apps/web/src/components/SiteChrome.tsx",
+     "tools/ci-action/smoke-fixture.html"
     ],
     "distribution_data_update": [],
     "sre_quota_fix": [
+     ".github/workflows/ci.yml",
      ".github/workflows/community-radar-telegram.yml",
      ".github/workflows/seo-auto-index-on-push.yml"
     ],
     "test_threshold_edit": [
+     "tests/ci-action.test.ts",
      "tests/gtm-auto-replenish.test.ts",
      "tests/round7-ssr-and-geo-tools.test.ts",
      "tests/round8-gsc-and-forensics.test.ts"
     ],
     "other_code_or_docs": [
      "README.md",
+     "action.yml",
      "apps/web/src/app/api/internal/gtm-telemetry/handler.ts",
      "apps/web/src/lib/gtm/autonomy-controller.ts",
+     "tools/ci-action/run-siteready-action.d.mts",
+     "tools/ci-action/run-siteready-action.mjs",
      "tools/gtm/auto-dispatcher.mjs",
      "tools/gtm/daily-funnel-digest.mjs",
      "tools/gtm/push-community-radar-telegram.mjs",
@@ -2315,13 +2270,14 @@
     ]
    },
    "category_counts": {
-    "ui_copy_change": 6,
+    "ui_copy_change": 8,
     "distribution_data_update": 0,
-    "sre_quota_fix": 2,
-    "test_threshold_edit": 3,
-    "other_code_or_docs": 10
+    "sre_quota_fix": 3,
+    "test_threshold_edit": 4,
+    "other_code_or_docs": 13
    },
    "founder_growth_commit_shas": [
+    "4d3e123",
     "4c1dad4",
     "2955613",
     "38994b3",
@@ -2333,6 +2289,7 @@
     "2026-12-18"
    ],
    "ui_copy_commit_shas": [
+    "4d3e123",
     "2955613",
     "69c9586",
     "d5cf7d2"
@@ -2352,9 +2309,23 @@
   "siteready_ai_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 7,
-   "automated_snapshot_commit_count": 5,
+   "human_or_agent_commit_count": 8,
+   "automated_snapshot_commit_count": 6,
    "commits": [
+    {
+     "sha": "4d3e123",
+     "committed_at": "2026-12-18T15:22:27Z",
+     "subject": "feat(ci-action): add reusable SiteReady AI compliance GitHub Action (@v1) and fix Telegram radar probe UA",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 9
+    },
     {
      "sha": "4c1dad4",
      "committed_at": "2026-12-18T03:06:06Z",
@@ -2444,17 +2415,20 @@
    ],
    "files_by_category": {
     "ui_copy_change": [
+     "apps/web/src/app/(marketing)/ai-agent-readiness-checker/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery-passport-qr-generator/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
      "apps/web/src/app/(marketing)/eu-battery/page.tsx",
      "apps/web/src/app/(marketing)/eu-battery/tools/gs1-battery-qr-checker/page.tsx",
      "apps/web/src/app/(marketing)/page.tsx",
-     "apps/web/src/components/SiteChrome.tsx"
+     "apps/web/src/components/SiteChrome.tsx",
+     "tools/ci-action/smoke-fixture.html"
     ],
     "distribution_data_update": [],
     "sre_quota_fix": [
      ".github/workflows/autonomous-coo-cron.yml",
      ".github/workflows/autonomous-gtm-loop.yml",
+     ".github/workflows/ci.yml",
      ".github/workflows/community-radar-telegram.yml",
      ".github/workflows/gtm-governance-cron.yml",
      ".github/workflows/seo-auto-index-on-push.yml",
@@ -2462,6 +2436,7 @@
      "migrations/0011_telegram_delivery_ledger.sql"
     ],
     "test_threshold_edit": [
+     "tests/ci-action.test.ts",
      "tests/gtm-auto-replenish.test.ts",
      "tests/round7-ssr-and-geo-tools.test.ts",
      "tests/round8-gsc-and-forensics.test.ts",
@@ -2470,6 +2445,7 @@
     "other_code_or_docs": [
      ".agents/environment.json",
      "README.md",
+     "action.yml",
      "apps/web/src/app/api/internal/gtm-telemetry/handler.ts",
      "apps/web/src/app/api/internal/telegram-digest/handler.ts",
      "apps/web/src/app/api/internal/telegram-digest/route.ts",
@@ -2477,6 +2453,8 @@
      "apps/web/src/lib/gtm/autonomy-controller.ts",
      "apps/web/src/lib/gtm/telegram-delivery-ledger.ts",
      "apps/web/src/middleware.ts",
+     "tools/ci-action/run-siteready-action.d.mts",
+     "tools/ci-action/run-siteready-action.mjs",
      "tools/gtm/auto-dispatcher.mjs",
      "tools/gtm/daily-funnel-digest.mjs",
      "tools/gtm/push-community-radar-telegram.mjs",
@@ -2489,13 +2467,14 @@
     ]
    },
    "category_counts": {
-    "ui_copy_change": 6,
+    "ui_copy_change": 8,
     "distribution_data_update": 0,
-    "sre_quota_fix": 7,
-    "test_threshold_edit": 4,
-    "other_code_or_docs": 18
+    "sre_quota_fix": 8,
+    "test_threshold_edit": 5,
+    "other_code_or_docs": 21
    },
    "founder_growth_commit_shas": [
+    "4d3e123",
     "4c1dad4",
     "2955613",
     "38994b3",
@@ -2509,6 +2488,7 @@
     "2026-12-18"
    ],
    "ui_copy_commit_shas": [
+    "4d3e123",
     "2955613",
     "69c9586",
     "d5cf7d2"
@@ -2658,7 +2638,7 @@
     "2026-12-18"
    ],
    "ui_copy_commits_72h": 3,
-   "founder_growth_commits_adopted_72h": 17,
+   "founder_growth_commits_adopted_72h": 15,
    "founder_growth_dates_72h": [
     "2026-12-16",
     "2026-12-17",
@@ -2696,7 +2676,7 @@
      "rows_read_today": 739621
     }
    ],
-   "bets_open_count": 29,
+   "bets_open_count": 31,
    "bets_settled_count": 189,
    "bets_overdue_open_ids": [],
    "bets_due_within_3d": [
@@ -2815,7 +2795,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-18T15:21:15Z",
+  "last_reconciled_at": "2026-12-18T15:28:12Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,

@@ -42,6 +42,7 @@ export const RULE_SPECS = [
     pathPrefixes: ['/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/'],
     paths: [
       '/api/mcp', '/mcp', '/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml',
+      '/api/account-fleet',
       '/api/webhook', '/api/pack/webhook', '/api/tradetwin/webhook',
       '/api/skillshield/mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'
     ]

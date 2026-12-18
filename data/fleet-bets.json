@@ -2988,6 +2988,30 @@
    "source": "sites/getecoback/tools/apply_winter_cro_v3.py; sites/getecoback/tools/build_go_hub.py; sites/getecoback/site/assets/winter-cro.js; ecoback_shorts/run_daily_short.py",
    "status": "open",
    "t0_2026-12-18": "yGdM8JrY268 发布 17h 达 645 观看（频道 #1）；基线 getecoback 28d 点击 18 次 / dp 点击 4 次 / Direct 订单 0；已上线 heating_compare 首屏+计算器后 3 卡 /dp/、修复 apply_winter_cro_v3.py 德语 ß casefold Bug 升级 22 篇页至 /dp/B08F9Y5369、/go.html 永久置顶与 PM 231 E + Stadler Form Anna、及 Shorts 爆款选品加权"
+  },
+  {
+   "id": "v31-moss-sr-gh-action-0101",
+   "site": "siteready",
+   "due": "2027-01-01",
+   "metric": "f-tiger/siteready-ai@v1 (v1.4.0) CI GitHub Action adoption + DB_EU.sr_edge_funnel_events (`human_icp_buyer`) deep-link scans (`utm_source=github_action`) and $79/$499/$1,499 checkouts",
+   "threshold": "Within 14 days, >= 5 external GitHub Action / badge deep-link human scans or >= 1 SiteReady paid checkout/order ($79/$499/$1,499)",
+   "win": "Zero-registration composite GitHub Action (llms.txt v2.1 + WCAG 2.2 AA DOM ~35% + EU Battery DPP GS1 Mod-10) acquires developers natively inside CI/CD without waiting on outreach",
+   "lose": "If Action CI/badge impressions yield < 5 human deep-link scans after 14 days, add SARIF PR annotations and publish starter workflow templates to OSS EU Shopify/ebike topics",
+   "source": "siteready-ai/action.yml:1; siteready-ai/tools/ci-action/run-siteready-action.mjs:1",
+   "status": "open",
+   "t0_2026-12-18": "Launched f-tiger/siteready-ai@v1 (GitHub Release v1.4.0) with SSRF-guarded run-siteready-action.mjs, 5/5 ci-action Vitest assertions, live CI smoke test green (run 50325709290), and /ai-agent-readiness-checker + README.md quickstarts"
+  },
+  {
+   "id": "v31-moss-buysomething-modal-0101",
+   "site": "buysomething",
+   "due": "2027-01-01",
+   "metric": "SourceRadar `openModal()` conversion telemetry (`ev='checkout_quote_click'` with `label LIKE 'modal:%'`) and `/packs` / `/tradetwin` Creem $29/$39 checkouts vs `pick_open` (baseline 15 -> 0 out_click)",
+   "threshold": "Within 14 days, modal `checkout_quote_click` >= 3 and modal CTA click-through >= 15% of `pick_open` OR >= 1 Creem $29/$39 order",
+   "win": "Placing direct $29 Pack (#buyBtn), free sample-2026-W51.csv, and $39 TradeTwin CTAs inside the product modal converts 269.0s ChatGPT-referred visitors without leaving the card modal dead-end",
+   "lose": "If modal CTR remains < 10% across >= 20 modal opens, embed an inline 1-click Creem card preview & HTS rate snippet directly inside the modal CTA block",
+   "source": "sites/buysomething/site/app.js:271; sites/buysomething/worker.js:21",
+   "status": "open",
+   "t0_2026-12-18": "De-noised 28d GA4: source.agiscorecard.com 10 users avg 166.4s (60% from chatgpt.com avg 269.0s); D1 baseline pick_open=15 -> out_click=0; shipped 3-button modal CTA in app.js with checkout_quote_click telemetry"
   }
  ]
 }

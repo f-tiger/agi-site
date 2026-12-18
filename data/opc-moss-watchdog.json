@@ -1,12 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T15:21:17Z",
-  "severity": "YELLOW",
+  "generated_at": "2026-12-18T15:28:14Z",
+  "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
-  "summary_reasons": [
-    "FAILED_WORKFLOWS:1"
-  ],
+  "summary_reasons": [],
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
@@ -21,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-18T15:21:15Z",
+        "last_seen_utc": "2026-12-18T15:28:12Z",
         "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-18T14:07:24Z",
-        "age_hours": 1.23,
+        "age_hours": 1.35,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-18T02:38:18Z",
-        "age_hours": 12.72,
+        "last_seen_utc": "2026-12-18T15:30:00Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       }
     },
@@ -96,10 +94,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 2.28,
+    "combat_desk_age_hours": 2.39,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (-0.0d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 8,
@@ -112,36 +110,12 @@
     "d1_steady_pct": 54.0,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": []
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 5,
-        "failed_workflows": [
-          {
-            "repo": "f-tiger/siteready-ai",
-            "workflow": "community-radar-telegram.yml",
-            "created_at": "2026-12-18T15:01:21Z",
-            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50321632021"
-          }
-        ]
-      },
-      "failed_workflows": [
-        {
-          "repo": "f-tiger/siteready-ai",
-          "workflow": "community-radar-telegram.yml",
-          "created_at": "2026-12-18T15:01:21Z",
-          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50321632021"
-        }
-      ]
+      "checked": false,
+      "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-18T15:21:12Z",
+    "generated_at": "2026-12-18T15:28:11Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,

@@ -108,6 +108,20 @@
       },
       "eval_due_utc": "2027-01-01",
       "status": "active"
+    },
+    {
+      "at": "2026-12-18T15:30:00Z",
+      "charter_id": "moss-2026-12-18-v31-full-autonomy",
+      "mode": "FULL_AUTONOMOUS_EXECUTION",
+      "ships": [
+        "siteready-ai: f-tiger/siteready-ai@v1 (v1.4.0) GitHub Action + community-radar-telegram probe UA fix",
+        "agi-site: E4 SourceRadar openModal() $29/#buyBtn + CSV + $39 CTAs",
+        "agi-site: deploy-getecoback step 92, agi-indexnow /two-year-scorecard, thedollscout sameCaseOnly(), baipiaoji /api/account-fleet WAF unblocks"
+      ],
+      "bets_added": [
+        "v31-moss-sr-gh-action-0101",
+        "v31-moss-buysomething-modal-0101"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-18T15:21:15Z",
+ "generated_at": "2026-12-18T15:28:12Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -251,7 +251,7 @@
     "cmo_monitor_generated_at": "2026-12-18T12:33:44.271Z",
     "d1_budget_generated_at": "2026-12-18T14:33:18Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
-    "sr_benchmark_generated_at": "2026-12-18T03:05:18.061Z"
+    "sr_benchmark_generated_at": "2026-12-18T06:41:55.931Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -721,10 +721,10 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-18T03:05:18.061Z",
-    "sample_size": 12,
+    "audited_at": "2026-12-18T06:41:55.931Z",
+    "sample_size": 11,
     "sites_with_automated_wcag_dom_errors": 7,
-    "failure_rate_pct": 58.3,
+    "failure_rate_pct": 63.6,
     "sites_missing_native_llms_txt": 6,
     "notable_findings": [
      {
@@ -752,7 +752,7 @@
       "has_llms_txt": false
      }
     ],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },
