@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17",
+ "fetched": "2026-12-18",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -279,75 +279,101 @@
    "fetched": "2026-12-17"
   },
   "akku staubsauger": {
-   "auto": [
-    "akku staubsauger",
-    "akku staubsauger test",
-    "akku staubsauger testsieger",
-    "akku staubsauger test 2026",
-    "akku staubsauger bosch",
-    "akku staubsauger mit wischfunktion",
-    "akku staubsauger stiftung warentest",
-    "akku staubsauger dyson",
-    "akku staubsauger shark",
-    "akku staubsauger makita"
+   "rising": [
+    {
+     "q": "vekto v18 akkusauger",
+     "v": 15650
+    },
+    {
+     "q": "cleanmaxx akku zyklon staubsauger 30427",
+     "v": 15550
+    },
+    {
+     "q": "akkustaubsauger vergleich",
+     "v": 13850
+    },
+    {
+     "q": "dyson v8 origin akku staubsauger kabellos, handstaubsauger, beutellos",
+     "v": 9850
+    },
+    {
+     "q": "dripl ultravac akku-staubsauger",
+     "v": 5850
+    },
+    {
+     "q": "black friday akku staubsauger",
+     "v": 850
+    },
+    {
+     "q": "dripl akku staubsauger",
+     "v": 600
+    },
+    {
+     "q": "shark power detect clean & empty",
+     "v": 300
+    },
+    {
+     "q": "lautux clenza pro",
+     "v": 300
+    },
+    {
+     "q": "shark powerdetect clean & empty",
+     "v": 200
+    }
    ],
-   "new_vocabulary": [
-    "akku staubsauger test"
-   ],
-   "rising": [],
-   "source": "autocomplete-vocabulary",
-   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
-   "last_attempt_at": "2026-12-17T11:15:26.192992+00:00",
-   "last_attempt_status": "failed",
-   "fetched": "2026-12-17"
+   "source": "related-queries",
+   "fetched": "2026-12-18",
+   "polluted": false,
+   "last_attempt_at": "2026-12-18T10:42:56.638046+00:00",
+   "last_attempt_status": "ok"
   },
   "matratze": {
    "rising": [
     {
      "q": "emma original flip matratze",
-     "v": 500
+     "v": 700
     },
     {
      "q": "beco maxima plus",
-     "v": 300
-    },
-    {
-     "q": "beco matratzen",
-     "v": 140
-    },
-    {
-     "q": "emma flip matratze",
-     "v": 110
+     "v": 400
     },
     {
      "q": "betten 180x200 mit matratze und lattenrost",
+     "v": 120
+    },
+    {
+     "q": "emma flip matratze",
      "v": 100
+    },
+    {
+     "q": "lidl emma matratze",
+     "v": 70
+    },
+    {
+     "q": "betten 180x200",
+     "v": 70
+    },
+    {
+     "q": "lattenrost 120x200",
+     "v": 70
     },
     {
      "q": "bett 120x200 mit matratze und lattenrost",
      "v": 60
     },
     {
-     "q": "emma matratze black friday",
-     "v": 50
+     "q": "mlily matratze",
+     "v": 60
     },
     {
-     "q": "lidl emma matratze",
-     "v": 50
-    },
-    {
-     "q": "lattenrost 120x200",
-     "v": 50
-    },
-    {
-     "q": "anti kartell matratze",
-     "v": 50
+     "q": "bett 160x200 mit matratze und lattenrost",
+     "v": 60
     }
    ],
    "source": "related-queries",
-   "fetched": "2026-12-10",
+   "fetched": "2026-12-18",
    "polluted": false,
-   "last_attempt_at": "2026-12-10T20:00:04.769064+00:00",
+   "last_attempt_at": "2026-12-18T10:43:58.025281+00:00",
    "last_attempt_status": "ok"
   },
   "saugwischer": {

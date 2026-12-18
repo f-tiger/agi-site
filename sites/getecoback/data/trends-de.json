@@ -1,55 +1,56 @@
 {
  "ok": true,
- "fetched": "2026-12-17",
+ "fetched": "2026-12-18",
  "source": "https://trends.google.com/trending/rss?geo=DE",
- "matched": [],
+ "matched": [
+  {
+   "title": "hitzewelle",
+   "traffic": "100+"
+  }
+ ],
  "top": [
   {
-   "title": "sangerhausen",
-   "traffic": "100+"
-  },
-  {
-   "title": "obernzell",
-   "traffic": "2000+"
-  },
-  {
-   "title": "neubrandenburg",
+   "title": "block-prozess",
    "traffic": "200+"
   },
   {
-   "title": "gröden abfahrt 2026",
-   "traffic": "1000+"
+   "title": "zinnowitz",
+   "traffic": "200+"
   },
   {
-   "title": "kadir inanır",
-   "traffic": "100+"
+   "title": "nicole",
+   "traffic": "200+"
   },
   {
-   "title": "ard",
-   "traffic": "10000+"
-  },
-  {
-   "title": "besoldung",
-   "traffic": "1000+"
-  },
-  {
-   "title": "gta 6 updates",
-   "traffic": "1000+"
-  },
-  {
-   "title": "christian eichner",
-   "traffic": "100+"
-  },
-  {
-   "title": "scheuer pkw maut",
+   "title": "biathlon-weltcup",
    "traffic": "5000+"
+  },
+  {
+   "title": "hitzewelle",
+   "traffic": "100+"
+  },
+  {
+   "title": "parookaville 2027",
+   "traffic": "100+"
+  },
+  {
+   "title": "igor matanovic",
+   "traffic": "200+"
+  },
+  {
+   "title": "antonia aus tirol",
+   "traffic": "200+"
+  },
+  {
+   "title": "stefan kretzschmar",
+   "traffic": "500+"
+  },
+  {
+   "title": "herrenknecht",
+   "traffic": "200+"
   }
  ],
  "history": [
-  {
-   "d": "2026-12-03",
-   "matched": []
-  },
   {
    "d": "2026-12-04",
    "matched": []
@@ -105,6 +106,12 @@
   {
    "d": "2026-12-17",
    "matched": []
+  },
+  {
+   "d": "2026-12-18",
+   "matched": [
+    "hitzewelle"
+   ]
   }
  ]
 }
