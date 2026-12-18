@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-18T02:36:58.257693Z",
+  "mode": "read_only_human_review",
+  "total_scanned": 10,
+  "qualified_cards": 7,
+  "top_cards": [
+    {
+      "thread_id": "serp_hn_50940584",
+      "source": "hn/wcag-overlay",
+      "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
+      "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 73,
+      "window": "ACTIVE_48H",
+      "age_hours": 7.8,
+      "reply_hint": "Peer engineering pointer on BFSG / EAA compliance: Runtime JS overlay widgets (UserWay, accessiBe, EqualWeb) mutate the DOM post-hydration without fixing underlying SSR markup or cookie-modal keyboard focus traps, while adding ~300KB third-party script weight. Patch theme templates directly: add explicit <label for> bindings, aria-label on icon buttons, WCAG 2.2 AA focus management in modals, and a statutory accessibility statement.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_45549246",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "The European Accessibility Act Will Make the Web Better for Everyone",
+      "url": "https://denodell.com/blog/a-better-web-for-everyone-everywhere",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 10380.6,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_44406463",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "The European Accessibility Act enters into force",
+      "url": "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-act-enters-force-2025-06-27_en",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 12897.2,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_44119516",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "Show HN: European Accessibility Act – Simple CLI Checker",
+      "url": "https://github.com/be-lenka/be-a11y",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 13639.5,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_43891426",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "The European Accessibility Act: what businesses and app developers need to know",
+      "url": "https://abra.ai/blog/the-european-accessibility-act-what-businesses-and-app-developers-need-to-know",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 14208.2,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_42950439",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "The European Accessibility Act for websites and apps",
+      "url": "https://martijnhols.nl/blog/the-european-accessibility-act-for-websites-and-apps",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 16330.6,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "serp_hn_41853254",
+      "source": "hn/eaa-bfsg-wcag",
+      "title": "The European Accessibility Act 2025: It May Apply to Your Website",
+      "url": "https://kinsta.com/blog/european-accessibility-act/",
+      "rule_id": "siteready_overlay_breach",
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "score": 53,
+      "window": "ARCHIVE",
+      "age_hours": 19037.2,
+      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    }
+  ],
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 7.8h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Link: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/\n   Peer Hint: Peer engineering pointer on BFSG / EAA compliance: Runtime JS overlay widgets (UserWay, accessiBe, EqualWeb) mutate the DOM post-hydration without fixing underlying SSR markup or cookie-modal keyboard focus traps, while adding ~300KB third-party script weight.\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [ARCHIVE | 53pt | SiteReady AI ($29/$99 BFSG)] (hn/eaa-bfsg-wcag, 10380.6h ago)\n   Title: The European Accessibility Act Will Make the Web Better for Everyone\n   Link: https://denodell.com/blog/a-better-web-for-everyone-everywhere\n   Peer Hint: Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Them\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [ARCHIVE | 53pt | SiteReady AI ($29/$99 BFSG)] (hn/eaa-bfsg-wcag, 12897.2h ago)\n   Title: The European Accessibility Act enters into force\n   Link: https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-act-enters-force-2025-06-27_en\n   Peer Hint: Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Them\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+}

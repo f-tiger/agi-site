@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v25-2026-12-18",
- "generated_at": "2026-12-18T00:47:28Z",
+ "generated_at": "2026-12-18T02:38:14Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-17-v26-cashline-expansion",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
@@ -643,7 +643,7 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-17T07:21:49.274Z",
+   "audited_at": "2026-12-17T18:29:12.430Z",
    "sample_size": 12,
    "sites_with_automated_wcag_dom_errors": 7,
    "failure_rate_pct": 58.3,

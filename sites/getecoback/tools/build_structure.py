@@ -2779,7 +2779,11 @@ def heater_tariff_box(slug=""):
             "20-m²-Kalkulation: Direktstrom ohne Tarifwechsel wird teuer",
             "Sobald im Standardzimmer von zwanzig Quadratmetern regelmäßig 1.200 bis 1.500&nbsp;W mitlaufen, wandern pro Kälteperiode etwa 1.100&nbsp;kWh extra durch die Leitung. "
             "Bei zusammen 3.700&nbsp;kWh Gesamtabnahme ergeben acht Cent weniger pro Kilowattstunde annähernd 280&nbsp;€ Entlastung, wogegen Abgabenkorrekturen oft unter 55&nbsp;€ bleiben. "
-            "Nach Vertragslaufzeitende erledigen Versorger die Umschaltung werktäglich in 24&nbsp;Stunden nach EnWG §&nbsp;20a.",
+            "Nach Vertragslaufzeitende erledigen Versorger die Umschaltung werktäglich in 24&nbsp;Stunden nach EnWG §&nbsp;20a. "
+            "Einzelmodell-Checks für 20&nbsp;m² &amp; Arbeitsplatz: "
+            '<a href="/guide/koenighaus-p600-eco-infrarotheizung-test.html" style="color:#0d5c38;font-weight:700;">Könighaus P600 Eco</a>, '
+            '<a href="/guide/schmidbauer-infrarotheizung-test.html" style="color:#0d5c38;font-weight:700;">Schmidbauer Infrarotheizung</a> &amp; '
+            '<a href="/guide/smarte-heizkoerperthermostate-lohnen-sich.html" style="color:#0d5c38;font-weight:700;">Smarte Thermostate</a>.',
             "20-m²-Ersparnis berechnen →",
             "Heizgerät-Kosten vergleichen →",
         ),
@@ -2866,8 +2870,10 @@ QUICKPICK = {
         ("Nach Einsatzort", [("Keller", "/guide/luftentfeuchter-keller.html"),
                              ("Wäsche trocknen", "/guide/waesche-trocknen-wohnung.html"),
                              ("Gegen Schimmel", "/guide/luftentfeuchter-gegen-schimmel.html")]),
-        ("Nach Bauart", [("Granulat oder elektrisch", "/guide/luftentfeuchter-granulat-oder-elektrisch.html"),
-                         ("Dauerbetrieb-Kosten", "/guide/luftentfeuchter-dauerbetrieb-stromkosten.html")]),
+        ("Einzelmodell-Checks", [("MeacoDry Arete One", "/guide/meacodry-arete-one-test.html"),
+                                 ("Meaco DD8L Junior (10 °C)", "/guide/meaco-dd8l-junior-test.html"),
+                                 ("Granulat oder elektrisch", "/guide/luftentfeuchter-granulat-oder-elektrisch.html"),
+                                 ("Dauerbetrieb-Kosten", "/guide/luftentfeuchter-dauerbetrieb-stromkosten.html")]),
     ],
     "heater": [
         ("Nach Raumgröße", [(f"{n} m²", f"/guide/heizung-{n}-qm.html") for n in (10, 15, 20, 25, 30, 40, 50)]),

@@ -67,6 +67,22 @@ CARDS = (
         "",
     ),
     (
+        "koenighaus-p600",
+        "🔥",
+        "Könighaus P600 Eco (600 W) Check",
+        "Echte Stromkosten pro Abend am Schreibtisch mit Steckdosenthermostat bei 29,4–37 ct/kWh.",
+        "/guide/koenighaus-p600-eco-infrarotheizung-test.html",
+        "",
+    ),
+    (
+        "meaco-dd8l-junior",
+        "❄️",
+        "Meaco DD8L Junior (10 °C Keller)",
+        "Warum Adsorptionsentfeuchter im 8-°C-Keller und Camper Kompressoren schlagen.",
+        "/guide/meaco-dd8l-junior-test.html",
+        "",
+    ),
+    (
         "wohnmobil-winter",
         "🚐",
         "Wohnmobil Winter-Feuchtigkeit",

@@ -2964,6 +2964,18 @@
    "source": "sites/baipiaoji/lib/search-results.mjs; sites/baipiaoji/lib/search-ui.mjs",
    "status": "open",
    "t0_2026-12-18": "GA4 28d (2026-11-19..12-16) search_empty=85 vs search_results=14 (85.9% empty)；v27 补齐 80+ 中英别名、连续中文拆词、自然语言过滤及 Top-6 兜底面板，单测全绿"
+  },
+  {
+   "id": "v28-active-distribution-and-index-0101",
+   "site": "fleet",
+   "due": "2027-01-01",
+   "metric": "主动分发与索引破局四项读数：1) SiteReady `human_icp_buyer` 结账拉起 (`sr_checkout_started`) 与 Google 收录数（基线 1/10）；2) GetEcoBack Top10 冬季页 Google 收录数（基线 2/10）与 `/go.html` Shorts 回流；3) SourceRadar `/packs/sample-2026-W51.csv` 样本下载与 Creem `$29/$39` 结账拉起；4) Reddit/HN 人工发布后真实外域引流",
+   "threshold": "SiteReady GSC >= 4/10 且 `sr_checkout_started >= 2`（或 Creem 实付 >= 1）；GetEcoBack GSC >= 5/10；BuySomething 样本下载/结账拉起 >= 3",
+   "win": "修补 `$420` 结账前摩擦 + SiteReady/EcoBack 已收录强页集中输血 + SourceRadar 10-SKU CSV 样本 + Reddit/HN 黄金窗口作战台与开源 README 外链有效打破被动 SEO 僵局",
+   "lose": "若 14 天内 Google 收录仍 <= 2/10 且 0 结账拉起，核查 GSC 抓取状态码并聚焦单一高转化垂直场景缩减分散战线",
+   "source": "tools/fleet/community_combat_desk.py; sites/getecoback/tools/build_winter_guides.py; sites/buysomething/site/packs.html; siteready-ai/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
+   "status": "open",
+   "t0_2026-12-18": "GSC 基线 SiteReady 1/10、GetEcoBack 2/10；SiteReady 近 14d 真人 13 访问 / 5 深度互动 / 1 点 $420 / 0 结账；已上线 $79/$499 结账救援按钮、SiteFooter 6 页输血、EcoBack heizung-20-qm/winter/go 强内链、SourceRadar 10-SKU CSV + Dataset JSON-LD、verified-ai-free-tiers 徽章及 4 篇实测数据原帖作战包"
   }
  ]
 }

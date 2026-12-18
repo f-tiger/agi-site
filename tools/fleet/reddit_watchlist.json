@@ -114,6 +114,8 @@
   },
   "thedollscout": {
    "subs": [
+    "smiski",
+    "SonnyAngel",
     "labubu",
     "PopMart",
     "Designertoys"
@@ -122,9 +124,10 @@
     "fake OR real \"how to tell\"",
     "\"is this real\"",
     "authentic check",
-    "\"where to buy\""
+    "\"where to buy\"",
+    "secret odds OR pull rate"
    ],
-   "why": "authenticity and buying-intent questions"
+   "why": "authenticity, pull-odds math, and US buying-intent questions (Amazon US 3-order keepalive)"
   },
   "buysomething": {
    "subs": [
@@ -136,26 +139,48 @@
    ],
    "q": [
     "\"landed cost\"",
+    "\"section 301\" OR \"tariff\"",
     "\"is there a\" sourcing",
     "alibaba \"how do i\"",
     "\"product research\" tool"
    ],
-   "why": "sourcing and product-research tool gaps"
+   "why": "US tariff landed-cost and 1688 sourcing margin questions ($29/$39 Creem conversion)"
   },
   "getecoback": {
    "subs": [
     "de",
     "Finanzen",
     "wohnen",
-    "heimwerken"
+    "heimwerken",
+    "Energiewende",
+    "Balkonkraftwerk"
    ],
    "q": [
     "Klimaanlage Mietwohnung",
     "Luftentfeuchter Empfehlung",
+    "Infrarotheizung Stromkosten",
     "Heizlüfter Stromkosten",
     "Schimmel Wohnung was tun"
    ],
-   "why": "German household energy/climate questions = the affiliate catalogue"
+   "why": "German household winter/energy/humidity questions = verified DE /dp/ affiliate catalogue"
+  },
+  "siteready": {
+   "subs": [
+    "ebikes",
+    "Balkonkraftwerk",
+    "shopify",
+    "ecommerce",
+    "accessibility",
+    "webdev",
+    "LegaladviceGerman"
+   ],
+   "q": [
+    "\"battery passport\" OR \"Batteriepass\"",
+    "\"BFSG\" OR \"European Accessibility Act\"",
+    "\"UserWay\" OR \"accessiBe\"",
+    "\"llms.txt\" OR \"OAI-SearchBot\""
+   ],
+   "why": "EU Battery DPP (2027-02-18), German BFSG/overlay breach, and AI shopping GEO B2B demand ($79-$1,499 Creem)"
   }
  },
  "feed_probes": {
