@@ -4,15 +4,15 @@
 > 每小时 Routine 以此为常设选题输入，任何候选仍须过 KGR/SERP 判定与蚕食检查。
 
 ## 1. 天气前瞻（需求的领先指标）
-- 未来 7 天最高温：**12 °C**（Frankfurt，2026-12-20）— 平静
+- 未来 7 天最高温：**10 °C**（Frankfurt，2026-12-19）— 平静
 
 ## 2. 季节日历：距 **Frühjahr** 还有 **73 天**
 
 ## 3. 自有漏斗：周环比加速中的页面（n7 vs 前 7 天）
 - `/` — 12 → 17
 - `/go.html` — 4 → 12
+- `/kategorie/heizen.html` — 3 → 5
 - `/kategorie/luftqualitaet.html` — 2 → 4
-- `/kategorie/heizen.html` — 3 → 4
 - `/guide/klimaanlage-wann-kaufen.html` — 0 → 3
 - `/guide/infrarotheizung-gegen-schimmel.html` — 0 → 3
 - `/eu-batteriepass-geprueft.html` — 0 → 3
@@ -26,10 +26,10 @@
 ## 5. 漏斗事件周环比
 | 事件 | 前7天 | 近7天 |
 |---|---|---|
-| page_view | 114 | 124 |
-| cold_now | 22 | 28 |
-| popup_view | 10 | 9 |
-| popup_close | 3 | 6 |
+| page_view | 114 | 129 |
+| cold_now | 22 | 30 |
+| popup_view | 10 | 10 |
+| popup_close | 3 | 7 |
 | feuchte_now | 18 | 6 |
 | affiliate_click | 2 | 4 |
 | popup_click | 0 | 3 |
@@ -47,7 +47,7 @@
 - 已剔除标记为机器人及 CI 路径；历史未知 UA 仍保留，不能认定全是真人。
 - 引荐不是引用覆盖率；无 Referrer 的 AI 到访可能无法识别，Google AI 搜索无法由此单独拆分。
 - 不以低基数的百分比触发 GEO 扩张；先核查落地页、任务完成及商家点击，再决定投入。
-- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×78、entfeuchter_ablaufcheck×75、klimaanlage_filterpflege_check×34、entfeuchter_leerer_tank_check×34、mobile_klima_einlagern_check×33、entfeuchter_kalt_modellbeleg×32、luftreiniger_ersatzfilter_zuordnung×30、abluftplatte_lochposition_pruefen×14、ab_haushaltsversuch_stoerfaktoren×12、fenster_beschlag_einordnen×10
+- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×80、entfeuchter_ablaufcheck×76、klimaanlage_filterpflege_check×34、entfeuchter_leerer_tank_check×34、mobile_klima_einlagern_check×33、entfeuchter_kalt_modellbeleg×33、luftreiniger_ersatzfilter_zuordnung×30、abluftplatte_lochposition_pruefen×14、ab_haushaltsversuch_stoerfaktoren×12、fenster_beschlag_einordnen×11
 - 请求数不等于真实客户、AI 引用或到站访问；探针/自动化/重复调用仍需独立核验，不能据此触发扩工具集。
 
 ---
