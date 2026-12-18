@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T15:28:11Z",
+  "generated_at": "2026-12-18T16:23:22Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
     "p0_critical": 0,
     "p1_high": 3,
     "p2_medium": 0,
-    "info_optional_human_token": 0,
+    "info_optional_human_token": 2,
     "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -65,7 +65,28 @@
       "dp_clicks_28d": 3,
       "dp_share_pct_28d": 18.8,
       "post_short_deploy_failed": false,
-      "channel_token_notes": []
+      "shorts_public_metrics": {
+        "generated_at": "2026-12-18T16:13:56Z",
+        "live_video_count": 10,
+        "unavailable_video_count": 7,
+        "total_views_tracked": 1793,
+        "median_views": 111.5,
+        "top_winner_video_id": "yGdM8JrY268",
+        "top_winner_views": 645,
+        "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
+      },
+      "channel_token_notes": [
+        {
+          "channel": "tiktok_api",
+          "status": "EXPIRED_INVALID_GRANT",
+          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
+        },
+        {
+          "channel": "youtube_oauth",
+          "status": "UPLOAD_ONLY_SCOPE",
+          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
+        }
+      ]
     },
     "E2_siteready_b2b": {
       "scans_7d": 0,
@@ -78,7 +99,7 @@
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
       "newest_sample_csv": "sample-2026-W51.csv",
-      "newest_sample_csv_age_days": 0.0
+      "newest_sample_csv_age_days": 0.1
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
@@ -133,7 +154,33 @@
         "sites/baipiaoji/functions/api/submit.js"
       ],
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
+    },
+    {
+      "id": "TOKEN_OPT_TIKTOK_REFRESH",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
+      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
+      "target_files": [
+        ".github/workflows/daily_ecoback_short.yml"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+    },
+    {
+      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
+      "target_files": [
+        "ecoback_shorts/run_daily_short.py"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
-  "gh_probe_checked": false
+  "gh_probe_checked": true
 }

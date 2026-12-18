@@ -122,6 +122,23 @@ class TitleDedupeTest(unittest.TestCase):
         )
         self.assertLess(duel_score, micro_score, "High-Euro winter comparison must rank ahead of fairy-light trivia")
 
+    def test_empirical_public_view_deltas_boost_winners_within_bounds(self):
+        sample_html = '<input type="number"><a href="https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21">Check</a>'
+        url = "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
+        base = m._commercial_tier_score(url, sample_html, month=12, empirical_domain_deltas={})
+        boosted = m._commercial_tier_score(
+            url, sample_html, month=12, empirical_domain_deltas={"radiator_thermostat": 3}
+        )
+        penalized = m._commercial_tier_score(
+            url, sample_html, month=12, empirical_domain_deltas={"radiator_thermostat": -2}
+        )
+        clamped = m._commercial_tier_score(
+            url, sample_html, month=12, empirical_domain_deltas={"radiator_thermostat": 99}
+        )
+        self.assertLess(boosted[0], base[0])
+        self.assertGreater(penalized[0], base[0])
+        self.assertEqual(clamped[0], base[0] - 4, "Empirical boost must clamp at +4")
+
 
 if __name__ == "__main__":
     unittest.main()

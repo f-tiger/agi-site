@@ -41,9 +41,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run MOSS constitution, CRO ops auditor, watchdog & notifier self-tests
+      - name: Run MOSS constitution, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 ecoback_shorts/youtube_public_metrics.py --selftest
           python3 tools/fleet/opc_cro_ops_audit.py --selftest
           python3 tools/fleet/opc_moss_watchdog.py --selftest
           python3 tools/fleet/opc_moss_notify.py --selftest
@@ -51,11 +52,12 @@ jobs:
       - name: Validate active Tier-1 MOSS Charter
         run: python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
 
-      - name: Run automated 5-engine CRO ops & funnel leak audit + MOSS watchdog
+      - name: Refresh zero-token public YouTube Shorts metrics, 5-engine CRO ops audit & MOSS watchdog
         id: wd
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python3 ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
           python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs > /tmp/cro_ops_audit.json
           python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs > /tmp/moss_watchdog.json
           python3 - <<'PY'
@@ -101,16 +103,16 @@ jobs:
           PROD_BASE_URL: ${{ vars.PROD_BASE_URL || 'https://siteready.agiscorecard.com' }}
         run: python3 tools/fleet/opc_moss_notify.py --watchdog data/opc-moss-watchdog.json
 
-      - name: Commit refreshed MOSS watchdog & CRO ops review snapshots [skip ci]
+      - name: Commit refreshed MOSS watchdog, Shorts metrics & CRO ops review snapshots [skip ci]
         if: ${{ inputs.dry_run != true }}
         run: |
-          if [ -z "$(git status --porcelain -- data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md)" ]; then
+          if [ -z "$(git status --porcelain -- data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json)" ]; then
             echo "No MOSS watchdog or CRO ops diff to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md
-          git commit -m "chore(opc-moss): refresh L4 watchdog & 5-engine CRO ops audit [skip ci]" || exit 0
+          git add data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json
+          git commit -m "chore(opc-moss): refresh L4 watchdog, public Shorts metrics & 5-engine CRO ops audit [skip ci]" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

@@ -164,6 +164,52 @@ def _load_latest_shorts_cards(limit: int = 3) -> list[tuple[str, str, str, str, 
     return latest
 
 
+SHORTS_METRICS = REPO_ROOT / "data" / "ecoback-shorts-metrics.json"
+
+
+def _load_top_winner_cards(
+    exclude_paths: set[str], limit: int = 1
+) -> tuple[dict[str, int], list[tuple[str, str, str, str, str, int]]]:
+    """Return ({guide_path: views}, extra top-winner cards not already in `exclude_paths`)."""
+    if not SHORTS_METRICS.is_file():
+        return {}, []
+    gone_slugs: set[str] = set()
+    if GONE_FILE.is_file():
+        for ln in GONE_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            s = ln.split("#", 1)[0].strip()
+            if s:
+                gone_slugs.add(s)
+
+    try:
+        doc = json.loads(SHORTS_METRICS.read_text(encoding="utf-8"))
+        winners = [w for w in (doc.get("top_winners") or []) if isinstance(w, dict)]
+    except Exception:
+        return {}, []
+
+    views_by_path: dict[str, int] = {}
+    extra_cards: list[tuple[str, str, str, str, str, int]] = []
+    for w in winners:
+        path = str(w.get("guide_path") or "").strip()
+        views = w.get("views")
+        if not path or not isinstance(views, int) or views <= 0:
+            continue
+        views_by_path[path] = max(views_by_path.get(path, 0), views)
+        if path in exclude_paths or len(extra_cards) >= limit:
+            continue
+        slug = Path(path).stem
+        if slug in gone_slugs or re.search(r"cbam|eudr", path, re.I):
+            continue
+        local_html = ROOT / "site" / path.lstrip("/")
+        if not local_html.is_file():
+            continue
+        raw_title = str(w.get("title") or "").strip()
+        clean_title = re.sub(r"#shorts\b", "", raw_title, flags=re.I)
+        clean_title = re.sub(r"\s*\|\s*EcoBack.*$", "", clean_title, flags=re.I).strip(" -–·:") or slug
+        desc = f"Meistgesehener Praxis-Check aus unseren @ecobackde Shorts ({views} Aufrufe auf YouTube)."
+        extra_cards.append((f"top-{slug[:28]}", "🔥", clean_title, desc, path, views))
+    return views_by_path, extra_cards
+
+
 TAG = "getecoback-21"
 VERIFIED_SHORTS_PICKS = (
     ("ir600", "B0BWFPKH28", "Könighaus P600 Eco (600 W)", "Infrarot-Zonenwärme am Sitzplatz inkl. Steckdosenthermostat"),
@@ -180,15 +226,36 @@ VERIFIED_SHORTS_PICKS = (
 def render() -> str:
     latest_shorts = _load_latest_shorts_cards(limit=3)
     latest_paths = {p for _, _, _, _, p in latest_shorts}
+    views_by_path, pinned_winners = _load_top_winner_cards(exclude_paths=latest_paths, limit=1)
+    for _, _, _, _, p, _ in pinned_winners:
+        latest_paths.add(p)
 
+    top_views = max(views_by_path.values(), default=0)
     latest_items = []
     for idx, (card_id, icon, title, desc, path) in enumerate(latest_shorts):
         href = escape(_tracked_href(path, "", card_id), quote=True)
-        badge_tag = '<span class="go-new-pill">NEU</span> ' if idx == 0 else ""
+        v_cnt = views_by_path.get(path, 0)
+        if idx == 0 and v_cnt >= 200 and v_cnt == top_views:
+            badge_tag = '<span class="go-new-pill">NEU · TOP-SHORT</span> '
+        elif idx == 0:
+            badge_tag = '<span class="go-new-pill">NEU</span> '
+        elif v_cnt >= 200 and v_cnt == top_views:
+            badge_tag = '<span class="go-new-pill">TOP-SHORT</span> '
+        else:
+            badge_tag = ""
         latest_items.append(
             f'<a class="go-card go-card-latest" href="{href}" data-go-card="{escape(card_id, quote=True)}">'
             f'<span class="go-icon" aria-hidden="true">{icon}</span>'
             f'<span class="go-body"><strong>{badge_tag}{escape(title)}</strong><span>{escape(desc)}</span></span>'
+            f'<span class="go-arrow" aria-hidden="true">→</span></a>'
+        )
+
+    for card_id, icon, title, desc, path, _views in pinned_winners:
+        href = escape(_tracked_href(path, "", card_id), quote=True)
+        latest_items.append(
+            f'<a class="go-card go-card-latest" href="{href}" data-go-card="{escape(card_id, quote=True)}">'
+            f'<span class="go-icon" aria-hidden="true">{icon}</span>'
+            f'<span class="go-body"><strong><span class="go-new-pill">BELIEBT</span> {escape(title)}</strong><span>{escape(desc)}</span></span>'
             f'<span class="go-arrow" aria-hidden="true">→</span></a>'
         )
 

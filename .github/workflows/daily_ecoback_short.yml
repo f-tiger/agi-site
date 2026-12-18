@@ -93,6 +93,8 @@ jobs:
           pip install -r ecoback_shorts/requirements.txt
           PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
           PYTHONPATH=. python ecoback_shorts/scrub_youtube_short_description.py --selftest
+          PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --selftest
+          PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
 
       - name: Generate, run 6-Gate Anti-Clone QA, upload YouTube Short & publish/export TikTok DE
         if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
@@ -145,7 +147,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add ecoback_shorts/published_history.json
+          git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json
           if git diff --cached --quiet; then
             exit 0
           fi

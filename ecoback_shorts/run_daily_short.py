@@ -545,7 +545,22 @@ def is_valid_landing_url(url: str, html_content: str | None = None) -> bool:
     return True
 
 
-def _commercial_tier_score(url: str, html_text: str = "", month: int | None = None) -> tuple[int, int, str]:
+def _load_empirical_shorts_domain_deltas() -> dict[str, int]:
+    """Read bounded [-3, +4] domain deltas from data/ecoback-shorts-metrics.json (zero-token RSS metrics)."""
+    try:
+        from ecoback_shorts.youtube_public_metrics import load_domain_score_deltas
+
+        return load_domain_score_deltas()
+    except Exception:
+        return {}
+
+
+def _commercial_tier_score(
+    url: str,
+    html_text: str = "",
+    month: int | None = None,
+    empirical_domain_deltas: dict[str, int] | None = None,
+) -> tuple[int, int, str]:
     """Rank high-converting money pages (Amazon.de /dp/ASIN Schnell-Checks + live calculators) FIRST."""
     now_month = month if month is not None else datetime.now(timezone.utc).month
     is_winter = now_month in {10, 11, 12, 1, 2, 3}
@@ -579,12 +594,19 @@ def _commercial_tier_score(url: str, html_text: str = "", month: int | None = No
         if SUMMER_PRIORITY_RE.search(url):
             points += 4
 
+    if empirical_domain_deltas and not (is_winter and summer_only):
+        dom = classify_topic_domain(url)
+        raw_delta = empirical_domain_deltas.get(dom, 0)
+        if isinstance(raw_delta, int):
+            points += max(-3, min(4, raw_delta))
+
     return (-points, 0 if has_dp else 1, url)
 
 
 def discover_landing_urls() -> list[str]:
     scored: list[tuple[tuple[int, int, str], str]] = []
     site_root = _resolve_local_site_root()
+    empirical_deltas = _load_empirical_shorts_domain_deltas()
 
     if site_root is not None:
         sitemap_urls: set[str] = set()
@@ -609,7 +631,7 @@ def discover_landing_urls() -> list[str]:
                 continue
             if sitemap_urls and url not in sitemap_urls:
                 continue
-            scored.append((_commercial_tier_score(url, html_text), url))
+            scored.append((_commercial_tier_score(url, html_text, empirical_domain_deltas=empirical_deltas), url))
 
     scored.sort(key=lambda item: item[0])
     unique = list(dict.fromkeys(u for _, u in scored))

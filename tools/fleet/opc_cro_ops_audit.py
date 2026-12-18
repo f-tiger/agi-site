@@ -172,6 +172,7 @@ def audit_ecoback_shorts_and_cro(
     cro_v3_src: str,
     money: dict[str, Any],
     gh_probe: dict[str, Any] | None = None,
+    shorts_metrics: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     actions: list[dict[str, Any]] = []
     records = [r for r in (shorts_history.get("records") or []) if isinstance(r, dict)]
@@ -370,7 +371,7 @@ def audit_ecoback_shorts_and_cro(
                 {
                     "channel": "youtube_oauth",
                     "status": "UPLOAD_ONLY_SCOPE",
-                    "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks auto-pinned comment & YouTube Data API view-count readback).",
+                    "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS).",
                 }
             )
             actions.append(
@@ -380,12 +381,33 @@ def audit_ecoback_shorts_and_cro(
                     engine="E1_getecoback_de_au",
                     leak_type="OPTIONAL_EXTERNAL_SCOPE_LIMITED",
                     auto_owner="optional_human_token",
-                    evidence="Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null).",
-                    concrete_fix="Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to unlock auto-pinned comments & automated view-count feedback.",
+                    evidence="Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+                    concrete_fix="Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
                     target_files=["ecoback_shorts/run_daily_short.py"],
                     verification_cmd="gh run list --workflow daily_ecoback_short.yml -L 1",
                 )
             )
+
+    # 1G. Zero-token public YouTube Shorts winner metrics & /go.html viral pinning guard
+    m_sum = (shorts_metrics or {}).get("summary") or {}
+    top_vid = str(m_sum.get("top_winner_video_id") or "")
+    top_views = int(m_sum.get("top_winner_views") or 0)
+    top_path = str(m_sum.get("top_winner_guide_path") or "")
+    top_slug = os.path.splitext(os.path.basename(top_path))[0].lower() if top_path else ""
+    if top_views >= 200 and top_path and top_slug not in ECO_EDITORIAL_ZERO_AMAZON_SLUGS and top_path not in go_html:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_TOP_WINNER_NOT_PINNED_ON_GO",
+                severity="P1",
+                engine="E1_getecoback_de_au",
+                leak_type="VIRAL_WINNER_NOT_PINNED",
+                auto_owner="morning_cro_0700",
+                evidence=f"Top live Short {top_vid} ({top_views} public views) guide {top_path} is not pinned on sites/getecoback/site/go.html.",
+                concrete_fix="Run build_go_hub.py with refreshed data/ecoback-shorts-metrics.json so top viral Short stays permanently pinned above the fold.",
+                target_files=["sites/getecoback/tools/build_go_hub.py", "sites/getecoback/site/go.html"],
+                verification_cmd="python3 sites/getecoback/tools/build_go_hub.py",
+            )
+        )
 
     summary = {
         "latest_short_video_id": str(recent_5[0].get("video_id") or "") if recent_5 else "",
@@ -398,6 +420,16 @@ def audit_ecoback_shorts_and_cro(
         "dp_clicks_28d": dp_clicks_28d,
         "dp_share_pct_28d": dp_share_pct,
         "post_short_deploy_failed": post_short_deploy_failed,
+        "shorts_public_metrics": {
+            "generated_at": str((shorts_metrics or {}).get("generated_at") or ""),
+            "live_video_count": int(m_sum.get("live_video_count") or 0),
+            "unavailable_video_count": int(m_sum.get("unavailable_video_count") or 0),
+            "total_views_tracked": int(m_sum.get("total_views_tracked") or 0),
+            "median_views": float(m_sum.get("median_views") or 0.0),
+            "top_winner_video_id": top_vid,
+            "top_winner_views": top_views,
+            "top_winner_guide_path": top_path,
+        },
         "channel_token_notes": token_notes,
     }
     return summary, actions
@@ -691,6 +723,7 @@ def build_cro_ops_audit(
     okr: dict[str, Any],
     buysomething_csv_paths: list[str],
     gh_probe: dict[str, Any] | None = None,
+    shorts_metrics: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
@@ -700,6 +733,7 @@ def build_cro_ops_audit(
         cro_v3_src=cro_v3_src,
         money=money,
         gh_probe=gh_probe,
+        shorts_metrics=shorts_metrics,
     )
     other_engines, other_actions = audit_other_four_engines(
         cmo=cmo,
@@ -771,10 +805,17 @@ def render_markdown(audit: dict[str, Any]) -> str:
             lines.append(f"| `{a['severity']}` | `{a['engine']}` | `{a['auto_owner']}` | `{a['id']}` | {ev} **Fix:** {fix} |")
 
     e1 = (audit.get("engines") or {}).get("E1_getecoback_de_au") or {}
+    e1_pub = e1.get("shorts_public_metrics") or {}
     e2 = (audit.get("engines") or {}).get("E2_siteready_b2b") or {}
     e4 = (audit.get("engines") or {}).get("E4_buysomething_sourceradar") or {}
     e5 = (audit.get("engines") or {}).get("E5_baipiaoji") or {}
     e3 = (audit.get("engines") or {}).get("E3_thedollscout_us") or {}
+    pub_str = (
+        f"; public Shorts=`{e1_pub.get('live_video_count')}` live / `{e1_pub.get('total_views_tracked')}` views "
+        f"(top=`{e1_pub.get('top_winner_video_id')}` `{e1_pub.get('top_winner_views')}` views)"
+        if e1_pub.get("live_video_count")
+        else ""
+    )
     lines.extend(
         [
             "",
@@ -782,7 +823,7 @@ def render_markdown(audit: dict[str, Any]) -> str:
             "",
             f"- **E1 GetEcoBack**: latest Short=`{e1.get('latest_short_video_id')}` -> `{e1.get('latest_short_guide_url')}`; "
             f"`/go.html` missing=`{e1.get('go_hub_missing_paths')}`; `casefold_ok={e1.get('casefold_integrity_ok')}`; "
-            f"28d `/dp/` clicks=`{e1.get('dp_clicks_28d')}/{e1.get('clicks_28d')}` (`{e1.get('dp_share_pct_28d')}%`).",
+            f"28d `/dp/` clicks=`{e1.get('dp_clicks_28d')}/{e1.get('clicks_28d')}` (`{e1.get('dp_share_pct_28d')}%`){pub_str}.",
             f"- **E2 SiteReady B2B**: 7d scans=`{e2.get('scans_7d')}`, checkout_starts=`{e2.get('checkout_starts_7d')}`, "
             f"errors=`{e2.get('checkout_errors_7d')}`, bounce=`{e2.get('hard_bounce_rate_pct')}%`, paid=`{e2.get('paid_orders_creem')}`.",
             f"- **E4 BuySomething**: `card_checkout_ok={e4.get('card_checkout_ok')}`, newest CSV=`{e4.get('newest_sample_csv')}` "
@@ -842,6 +883,18 @@ def selftest() -> int:
                 "tiktok_invalid_grant": True,
                 "youtube_upload_only_scope": True,
             },
+            shorts_metrics={
+                "generated_at": "2026-12-18T16:00:00Z",
+                "summary": {
+                    "live_video_count": 10,
+                    "unavailable_video_count": 7,
+                    "total_views_tracked": 1793,
+                    "median_views": 111.5,
+                    "top_winner_video_id": "yGdM8JrY268",
+                    "top_winner_views": 645,
+                    "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
+                },
+            },
         )
         ids = {a["id"] for a in audit_bad["auto_cro_actions"]}
         assert audit_bad["overall_status"] == "CRITICAL_LEAK", audit_bad
@@ -852,6 +905,7 @@ def selftest() -> int:
             "CRO_ECO_SHORTS_MICRO_TOPIC_DRIFT",
             "CRO_ECO_LOW_DP_CLICK_SHARE",
             "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+            "CRO_ECO_TOP_WINNER_NOT_PINNED_ON_GO",
             "TOKEN_OPT_TIKTOK_REFRESH",
             "TOKEN_OPT_YOUTUBE_FORCE_SSL",
             "CRO_SR_OUTREACH_BOUNCE_WARN",
@@ -887,18 +941,32 @@ def selftest() -> int:
             okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}}}},
             buysomething_csv_paths=[csv_fresh],
             gh_probe={"checked": True, "post_short_deploy_failed": False},
+            shorts_metrics={
+                "generated_at": "2026-12-18T16:00:00Z",
+                "summary": {
+                    "live_video_count": 10,
+                    "unavailable_video_count": 7,
+                    "total_views_tracked": 1793,
+                    "median_views": 111.5,
+                    "top_winner_video_id": "yGdM8JrY268",
+                    "top_winner_views": 645,
+                    "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
+                },
+            },
         )
         assert audit_ok["overall_status"] == "HEALTHY", audit_ok
         assert audit_ok["counts"]["autonomous_actionable_total"] == 0, audit_ok
         assert "OPC 5-Engine Automated CRO Operations" in render_markdown(audit_ok)
+        assert "yGdM8JrY268" in render_markdown(audit_ok)
 
-    print("ok: opc_cro_ops_audit selftest passed (13 leak detectors + editorial guard + healthy path)")
+    print("ok: opc_cro_ops_audit selftest passed (14 leak detectors + editorial guard + healthy path)")
     return 0
 
 
 def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     shorts_history = _read_json(os.path.join(ROOT, "ecoback_shorts", "published_history.json"))
+    shorts_metrics = _read_json(os.path.join(ROOT, "data", "ecoback-shorts-metrics.json"))
     go_html = _read_text(os.path.join(ROOT, "sites", "getecoback", "site", "go.html"))
     site_dir = os.path.join(ROOT, "sites", "getecoback", "site")
     cro_v3_src = _read_text(os.path.join(ROOT, "sites", "getecoback", "tools", "apply_winter_cro_v3.py"))
@@ -919,6 +987,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
         okr=okr,
         buysomething_csv_paths=csv_paths,
         gh_probe=gh_probe,
+        shorts_metrics=shorts_metrics,
     )
 
 
