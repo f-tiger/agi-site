@@ -1768,48 +1768,26 @@
           if (st.configured && (hasWeb3 || hasCard)) {
             var priceUsd = ((Number(st.price_cents) || 3900) / 100).toFixed(0);
             if (statusText) {
-              statusText.textContent = hasWeb3
-                ? I18N.checkoutWeb3LiveLabel
-                : I18N.checkoutLiveLabel.replace("$39", "$" + priceUsd);
+              statusText.textContent = hasCard
+                ? I18N.checkoutLiveLabel.replace("$39", "$" + priceUsd)
+                : I18N.checkoutWeb3LiveLabel;
             }
             if (passFlag) {
-              passFlag.textContent = hasWeb3
-                ? (isZh ? "链上即买即用 · 39 USDT 自动发码" : "Live Instant Pass · 39 USDT (BEP-20)")
-                : (isZh ? "即买即用 · 自动发码" : "Instant Self-Serve Pass");
+              passFlag.textContent = hasCard
+                ? (isZh ? "即买即用 · 支持信用卡 / Apple Pay" : "Instant Self-Serve Pass · Card / Apple Pay")
+                : (isZh ? "链上即买即用 · 39 USDT 自动发码" : "Live Instant Pass · 39 USDT (BEP-20)");
             }
             if (passNote) {
-              passNote.textContent = hasWeb3 ? I18N.passNoteWeb3Live : passNote.textContent;
+              passNote.textContent = hasCard
+                ? (isZh
+                    ? "实时收款状态：支持信用卡 / Apple Pay 一次性买断 ($" + priceUsd + "，Creem 安全收款，无自动续费)，付款后即时自动签发 50-SKU 通行证；同时保留 BEP-20 39 USDT 链上核验备选。"
+                    : "Live self-serve checkout: Card / Apple Pay via Creem ($" + priceUsd + " one-time, zero subscription) with instant 50-SKU token unlock; BNB Smart Chain BEP-20 USDT remains available as an alternative rail.")
+                : (hasWeb3 ? I18N.passNoteWeb3Live : passNote.textContent);
             }
             if (passWrap) passWrap.innerHTML = "";
 
-            if (hasWeb3) {
-              var drawer = $("ttWeb3Drawer");
-              if (drawer) drawer.hidden = false;
-              if (statusCta) {
-                statusCta.href = "#ttPricePassCard";
-                statusCta.removeAttribute("target");
-                statusCta.textContent = I18N.unlockWeb3BtnLabel;
-                statusCta.hidden = false;
-                statusCta.onclick = openWeb3Drawer;
-              }
-              if (unlockCheckoutBtn) {
-                unlockCheckoutBtn.href = "#ttPricePassCard";
-                unlockCheckoutBtn.removeAttribute("target");
-                unlockCheckoutBtn.textContent = I18N.unlockWeb3BtnLabel;
-                unlockCheckoutBtn.onclick = openWeb3Drawer;
-              }
-              if (passWrap) {
-                var w3Btn = document.createElement("button");
-                w3Btn.type = "button";
-                w3Btn.className = "tt-btn tt-btn-primary tt-btn-sm";
-                w3Btn.textContent = I18N.unlockWeb3BtnLabel;
-                w3Btn.addEventListener("click", openWeb3Drawer);
-                passWrap.appendChild(w3Btn);
-              }
-            }
-
             if (hasCard && st.payment_link) {
-              if (!hasWeb3 && statusCta) {
+              if (statusCta) {
                 statusCta.href = st.payment_link;
                 statusCta.target = "_blank";
                 statusCta.rel = "noopener";
@@ -1817,7 +1795,7 @@
                 statusCta.hidden = false;
                 statusCta.onclick = function () { emitBusiness("tradetwin_checkout_open"); };
               }
-              if (!hasWeb3 && unlockCheckoutBtn) {
+              if (unlockCheckoutBtn) {
                 unlockCheckoutBtn.href = st.payment_link;
                 unlockCheckoutBtn.target = "_blank";
                 unlockCheckoutBtn.rel = "noopener";
@@ -1826,13 +1804,41 @@
               }
               if (passWrap) {
                 var linkEl = document.createElement("a");
-                linkEl.className = hasWeb3 ? "tt-btn tt-btn-secondary tt-btn-sm" : "tt-btn tt-btn-primary tt-btn-sm";
+                linkEl.className = "tt-btn tt-btn-primary tt-btn-sm";
                 linkEl.href = st.payment_link;
                 linkEl.target = "_blank";
                 linkEl.rel = "noopener";
                 linkEl.textContent = I18N.unlockBtnLabel.replace("$39", "$" + priceUsd);
                 linkEl.addEventListener("click", function () { emitBusiness("tradetwin_checkout_open"); });
                 passWrap.appendChild(linkEl);
+              }
+            }
+
+            if (hasWeb3) {
+              var drawer = $("ttWeb3Drawer");
+              if (drawer) drawer.hidden = hasCard;
+              if (!hasCard && statusCta) {
+                statusCta.href = "#ttPricePassCard";
+                statusCta.removeAttribute("target");
+                statusCta.textContent = I18N.unlockWeb3BtnLabel;
+                statusCta.hidden = false;
+                statusCta.onclick = openWeb3Drawer;
+              }
+              if (!hasCard && unlockCheckoutBtn) {
+                unlockCheckoutBtn.href = "#ttPricePassCard";
+                unlockCheckoutBtn.removeAttribute("target");
+                unlockCheckoutBtn.textContent = I18N.unlockWeb3BtnLabel;
+                unlockCheckoutBtn.onclick = openWeb3Drawer;
+              }
+              if (passWrap) {
+                var w3Btn = document.createElement("button");
+                w3Btn.type = "button";
+                w3Btn.className = hasCard ? "tt-btn tt-btn-secondary tt-btn-sm" : "tt-btn tt-btn-primary tt-btn-sm";
+                w3Btn.textContent = hasCard
+                  ? (isZh ? "或使用 39 USDT (BEP-20)" : "Or Pay with 39 USDT (BEP-20)")
+                  : I18N.unlockWeb3BtnLabel;
+                w3Btn.addEventListener("click", openWeb3Drawer);
+                passWrap.appendChild(w3Btn);
               }
             }
             if (!hasCard) {

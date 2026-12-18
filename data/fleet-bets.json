@@ -1,6 +1,6 @@
 {
  "note": "舰队赌注台账:每条预登记判定线一行;status open→won/lost/insufficient/withdrawn 时必须写 settled(日期)与 reading(读数)。tools/fleet/check_bets.py 在 heartbeat 里断言:到期 3 天内提醒,过期 >7 天未结算即红。新增判定线不进这里 = heartbeat 看不见 = 等于没预登记。",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "bets": [
   {
    "id": "fleet-ai-access-0916",
@@ -2928,6 +2928,42 @@
    "source": "sites/getecoback/tools/apply_winter_cro_v3.py:521; sites/getecoback/site/guide/koenighaus-p600-eco-infrarotheizung-test.html:1; siteready-ai/apps/web/src/app/api/internal/gtm-telemetry/handler.ts:2324",
    "status": "open",
    "t0_2026-12-17": "getecoback: deploy unblocked (heizung-N-qm 22.1% avg / 25.4% worst, 1908 /dp/ = 65.6%, 0 broad /s?k=, 49/49 tests); siteready: GSC baseline 1/10 indexed, DB_EU CN_HK READY not-in-queue=7 eligible, rolling-50 bounce 0/20 (0%)"
+  },
+  {
+   "id": "v27-tds-us-keepalive-1231",
+   "site": "thedollscout",
+   "due": "2026-12-31",
+   "metric": "D1 dollscout-events US affiliate_click (tag=ecoback0d-20, 剔 bot/CI/probe) 与 Amazon US Associates 180 天累计保号订单数（基线 0/3，需 >=3 笔保号）",
+   "threshold": "14 天内 US affiliate_click >= 10 且 Amazon US Associates 新增有效订单 >= 1（目标累计 >= 3 保号）",
+   "win": "Bucket B 官方品牌旗舰店盲盒（SMISKI B07JJHNPH8 / B0CGJHMV8G 等）置顶至 /brands/* 列表上方并植入 /rarity /collection-tracker /how-blind-boxes-work 有效拉动 US 直链点击与保号下单",
+   "lose": "若 14 天内 US affiliate_click < 10 且订单仍为 0，评估是否扩展英文长尾品牌选购页或停止追加 TheDollScout 投入",
+   "source": "sites/thedollscout/scripts/collecting/us-asin-cards.mjs; sites/thedollscout/scripts/collecting/build.mjs",
+   "status": "open",
+   "t0_2026-12-18": "GA4 28d 干净真人浏览集中在 /brands/smiski、/rarity、/collection-tracker；brands/smiski 首屏首位已切至 Bucket B 官方盲盒 B07JJHNPH8 (31.2%) 与 B0CGJHMV8G (35.3%)，3 个高互动工具页各挂载 4 个验证 /dp/ 卡片；Amazon US 180d 订单基线 0/3"
+  },
+  {
+   "id": "v27-buysomething-creem-card-1231",
+   "site": "buysomething",
+   "due": "2026-12-31",
+   "metric": "source.agiscorecard.com `/api/tradetwin/status` 与 `/api/pack/status` 在线 card_checkout=true 状态 + Creem Live 4号分区 `buysomething` ($29 Opportunity Pack prod_3B8Y0pHvBSRI0Thk0Kmcm8 & $39 TradeTwin Pass prod_4ZO9peMeuljWapzBTvjLpa) 结账拉起与实付单数",
+   "threshold": "线上双 SKU card_checkout=true 稳定运行，14 天内 Creem 结账拉起 >= 3 或 buysomething verifiedPaidOrders >= 1 ($29/$39 破零)",
+   "win": "用 Creem 信用卡/Apple Pay 替代纯 BSC USDT 结账壁垒并补齐 31-SKU 即时下载 JSON+CSV 情报包，把 ChatGPT/Bing 商业意图访客转化为真实美元收入",
+   "lose": "若 14 天内 /packs 与 /tradetwin 真人曝光 >= 50 但 0 结账拉起，复盘首屏样例预览深度与 $29/$39 价值主张",
+   "source": "sites/buysomething/worker.js; sites/buysomething/tools/gen_idea_packs.py; tools/cmo-monitor/run_cmo_loop.mjs",
+   "status": "open",
+   "t0_2026-12-18": "Creem Live 双商品已建并生效（prod_4ZO9peMeuljWapzBTvjLpa $39 TradeTwin + prod_3B8Y0pHvBSRI0Thk0Kmcm8 $29 Pack），31-SKU 2026-W51 情报包已生成，deploy-buysomething 自动同步 Creem Worker 密钥；基线 buysomething paidOrders=0"
+  },
+  {
+   "id": "v27-bpj-search-recovery-1231",
+   "site": "baipiaoji",
+   "due": "2026-12-31",
+   "metric": "D1 baipiaoji-hits 站内搜索 `/search-ui/site/empty` 占 (`/search-ui/site/empty` + `/search-ui/site/results`) 的无结果率（基线 85/(85+14) = 85.9%）及 `/en/video-quota-planner` 自然流量/联盟出站点击",
+   "threshold": "14 天窗站内搜索有效样本 >= 20 且 search_empty 占比从 85.9% 降至 < 35.0%",
+   "win": "中英双语同义词扩展 + 连续中文无空格复合词拆解 + 自然语言停用词过滤 + Top-6 零命中兜底显著消除站内搜索死胡同并抬升工具页与对照板到达率",
+   "lose": "若有效搜索 >= 20 但 empty 占比仍 >= 50%，检查 search-index.json 高频缺失实体词并补充索引别名（仍严格零原始查询 PII 采集）",
+   "source": "sites/baipiaoji/lib/search-results.mjs; sites/baipiaoji/lib/search-ui.mjs",
+   "status": "open",
+   "t0_2026-12-18": "GA4 28d (2026-11-19..12-16) search_empty=85 vs search_results=14 (85.9% empty)；v27 补齐 80+ 中英别名、连续中文拆词、自然语言过滤及 Top-6 兜底面板，单测全绿"
   }
  ]
 }

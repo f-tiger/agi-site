@@ -53,11 +53,28 @@ export function renderVerifiedAsinSection({
   withShoppingItemAttrs = false,
   maxItems = 12,
   includeFallbacks = false,
+  officialFirst,
 }) {
   if (lang === 'de') return '';
   const c = COPY[lang] || COPY.en;
-  const items = verifiedAsinsForTarget(target).slice(0, maxItems);
-  const fallbacks = includeFallbacks ? fallbacksForTarget(target).slice(0, 3) : [];
+  const targets = Array.isArray(target) ? target : [target];
+  const primaryTarget = targets[0] || '';
+  const seen = new Set();
+  const collected = [];
+  for (const t of targets) {
+    for (const item of verifiedAsinsForTarget(t)) {
+      if (!seen.has(item.asin)) {
+        seen.add(item.asin);
+        collected.push(item);
+      }
+    }
+  }
+  const prioritizeOfficial = officialFirst ?? primaryTarget.startsWith('brands/');
+  if (prioritizeOfficial) {
+    collected.sort((a, b) => (a.bucket === 'B' ? 0 : 1) - (b.bucket === 'B' ? 0 : 1));
+  }
+  const items = collected.slice(0, maxItems);
+  const fallbacks = includeFallbacks ? fallbacksForTarget(primaryTarget).slice(0, 3) : [];
   if (!items.length && !fallbacks.length) return '';
 
   const cardsHtml = items.map(item => {

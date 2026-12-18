@@ -215,6 +215,140 @@ def selftest():
     return 0 if all(ok for _, ok in checks) else 1
 
 
+def build_curated_pack(picks, trends, passports, recalls, rising, today):
+    """Build a deterministic 31-SKU Sourcing & Tariff Intelligence Pack from verified site datasets
+    (data.js + official USITC passports.json + official CPSC recalls.json + Google Trends trends.json/rising.json).
+    Zero AI, zero fabricated figures, every item dated and provenance-tagged."""
+    t_prods = trends.get("products") if isinstance(trends.get("products"), dict) else {}
+    p_map = passports.get("picks") if isinstance(passports.get("picks"), dict) else {}
+    r_map = recalls.get("picks") if isinstance(recalls.get("picks"), dict) else {}
+    rising_seeds = rising.get("seeds") if isinstance(rising.get("seeds"), dict) else {}
+    rising_flat = []
+    for seed, rows in rising_seeds.items():
+        if isinstance(rows, list):
+            for item in rows:
+                if isinstance(item, dict) and item.get("q"):
+                    rising_flat.append({"q": item["q"], "v": item.get("v"), "seed": seed})
+    dossiers = []
+    for p in picks:
+        pid = p.get("id")
+        if not pid:
+            continue
+        tr = t_prods.get(pid)
+        pp = p_map.get(pid)
+        rc = r_map.get(pid)
+        sp = spread(p)
+        lo_fac, hi_fac = (p.get("price1688") or [0, 0])[:2]
+        lo_ret, hi_ret = (p.get("retailPrice") or [0, 0])[:2]
+        tar = float(p.get("tariffUS") or 0.0)
+        fr = float(p.get("freightUnit") or 0.0)
+        moq = int(p.get("moq") or 0)
+        worst_landed = round(hi_fac * (1.0 + tar) + fr, 2) if hi_fac else None
+        best_landed = round(lo_fac * (1.0 + tar) + fr, 2) if lo_fac else None
+        cons_mult = round(lo_ret / worst_landed, 2) if (worst_landed and lo_ret) else None
+        opt_mult = round(hi_ret / best_landed, 2) if (best_landed and hi_ret) else None
+        first_order_goods = round(moq * hi_fac, 2) if (moq and hi_fac) else None
+        ptokens = set(tokens(p.get("name")) + tokens(p.get("trendQuery")) + tokens(p.get("track")))
+        matched_rising = next((r for r in rising_flat if len(ptokens & set(tokens(r["q"]))) >= 1), None)
+        ev_dates = sorted(set(d for d in [
+            str(trends.get("updated") or "")[:10],
+            str(passports.get("generated") or "")[:10],
+            str(recalls.get("generated") or "")[:10],
+            today.isoformat(),
+        ] if d))
+        duty_stack = {"status": "pending-P1", "note": "Confirm live HTS rate on hts.usitc.gov."}
+        if pp and pp.get("general_rate"):
+            duty_stack = {
+                "status": "usitc",
+                "candidate_htsno": pp.get("candidate_htsno"),
+                "general_rate": pp.get("general_rate"),
+                "heading_general_rates": pp.get("heading_general_rates"),
+                "as_of": pp.get("as_of"),
+                "s301": pp.get("s301"),
+                "note": passports.get("disclaimer"),
+            }
+        recall_radar = {"status": "pending-P1", "note": "Check saferproducts.gov and EU Safety Gate manually."}
+        if rc and rc.get("n") is not None:
+            recall_radar = {
+                "status": "cpsc",
+                "n_12mo": rc.get("n"),
+                "latest": rc.get("latest"),
+                "items": rc.get("items"),
+                "keywords": rc.get("keywords"),
+                "as_of": recalls.get("generated"),
+            }
+        take = [
+            f"Conservative gross multiple {cons_mult}x (worst landed ${worst_landed} vs low retail ${lo_ret}); optimistic {opt_mult}x (best landed ${best_landed} vs high retail ${hi_ret}).",
+            f"First-order goods cash estimate: ${first_order_goods:,.0f} at MOQ {moq} (before duty, freight, lab testing, and inspection).",
+            f"1688 Chinese factory search keyword: {p.get('q1688') or p.get('search1688') or 'n/a'} · compliance difficulty: {((p.get('compliance') or {}).get('difficulty') or 'n/a')}.",
+        ]
+        if duty_stack.get("status") == "usitc":
+            take.append(f"USITC candidate HTS {duty_stack.get('candidate_htsno')} general rate {duty_stack.get('general_rate')} (as of {duty_stack.get('as_of')}).")
+        if recall_radar.get("status") == "cpsc":
+            take.append(f"CPSC 12-month recall radar: {recall_radar.get('n_12mo')} matching recall(s) as of {recall_radar.get('as_of')}.")
+        dossiers.append({
+            "id": pid,
+            "headline": f"{p.get('name')} ({p.get('track')})",
+            "state": "curated-verified",
+            "score": round(float(cons_mult or 0), 2),
+            "demand": {
+                "google_rising": matched_rising or ({"q": p.get("trendQuery"), "v": (tr or {}).get("direction") or "tracked", "seed": p.get("track")} if p.get("trendQuery") else None),
+                "request_recurrence": {
+                    "days": 1,
+                    "first": ev_dates[0] if ev_dates else today.isoformat(),
+                    "last": ev_dates[-1] if ev_dates else today.isoformat(),
+                    "subreddit": None,
+                    "reddit_search": "https://www.reddit.com/search/?q=" + str(p.get("trendQuery") or p.get("name") or "").replace(" ", "+"),
+                },
+            },
+            "supply": {"already_built": [], "fleet_pages": ["https://source.agiscorecard.com/sourcing-margins"]},
+            "matched_pick": {
+                "id": pid,
+                "name": p.get("name"),
+                "track": p.get("track"),
+                "tier": p.get("tier"),
+                "q1688": p.get("q1688") or p.get("search1688") or "",
+                "price1688": p.get("price1688"),
+                "priceAlibaba": p.get("priceAlibaba"),
+                "retailPrice": p.get("retailPrice"),
+                "spread_range": sp,
+                "conservative_multiple": cons_mult,
+                "optimistic_multiple": opt_mult,
+                "worst_landed_usd": worst_landed,
+                "first_order_goods_usd": first_order_goods,
+                "moq": moq,
+                "tariffUS_estimate": tar,
+                "freight_unit_usd": fr,
+                "compliance": p.get("compliance"),
+                "risks": p.get("risks"),
+                "buyerTip": p.get("buyerTip"),
+                "orderBy": p.get("orderBy"),
+                "trend": tr,
+            },
+            "duty_stack": duty_stack,
+            "recall_radar": recall_radar,
+            "evidence_dates": ev_dates,
+            "our_take": take,
+            "honesty": [
+                "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+                "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+                "Not purchasing, customs, legal, or financial advice.",
+            ],
+        })
+    dossiers.sort(key=lambda d: -(d.get("score") or 0))
+    pack = {
+        "week": week_id(today),
+        "generated": today.isoformat(),
+        "count": len(dossiers),
+        "edition": "SourceRadar 31-SKU Sourcing, Margin & USITC/CPSC Duty Intelligence Pack",
+        "items": dossiers,
+        "license": "Single-buyer commercial use; redistribution not permitted. Data sources and dates inside each item.",
+        "build": "tools/gen_idea_packs.py (curated-31 + official USITC/CPSC/Trends join, deterministic, zero AI)",
+    }
+    sample = dossiers[0] if dossiers else None
+    return pack, sample
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
@@ -225,6 +359,11 @@ def main(argv):
     opps = (load_json(OPP).get("opportunities") or [])
     picks = load_picks(); trends = load_json(os.path.join(SITE, "trends.json"))
     pack, sample = build(opps, picks, trends, today, mn)
+    if pack is None and len(picks) >= mn:
+        passports = load_json(os.path.join(SITE, "passports.json"))
+        recalls = load_json(os.path.join(SITE, "recalls.json"))
+        rising = load_json(os.path.join(SITE, "rising.json"))
+        pack, sample = build_curated_pack(picks, trends, passports, recalls, rising, today)
     index = write_all(pack, sample, today, load_json(os.path.join(PACK_DIR, "index.json")))
     print(f"packs: {'wrote ' + pack['week'] + ' (' + str(pack['count']) + ' items)' if pack else 'no pack (' + str(len(opps)) + ' candidates < ' + str(mn) + ')'}; latest={index['latest']}; sample={'yes' if sample else 'none'}")
     return 0

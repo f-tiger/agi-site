@@ -319,9 +319,9 @@ const langSwitch = (path) => path === '/404.html' ? '' : `<nav class="lang">${
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// 出站链接：优先联盟链接，否则官方链接加 utm 标记
+// 出站链接：优先联盟链接（严格校验 https://），否则官方链接加 utm 标记
 function outLink(tool) {
-  if (tool.affiliate) return tool.affiliate;
+  if (typeof tool.affiliate === 'string' && /^https:\/\//i.test(tool.affiliate.trim())) return tool.affiliate.trim();
   try {
     const u = new URL(tool.url);
     if (site.utm_source) u.searchParams.set('utm_source', site.utm_source);

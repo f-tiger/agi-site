@@ -32,29 +32,68 @@
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
-    var q = new URLSearchParams(location.search); var session = q.get("session_id") || "";
+    function csvCell(v) {
+      var s = String(v == null ? "" : v).replace(/\r?\n/g, " ");
+      return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+    function buildPackCsv(pack) {
+      var hdr = ["id","name","track","tier","q1688","price_1688_low","price_1688_high","retail_low","retail_high","conservative_multiple","optimistic_multiple","worst_landed_usd","moq","first_order_goods_usd","usitc_candidate_hts","usitc_general_rate","cpsc_recalls_12mo","compliance_difficulty","buyer_tip"];
+      var lines = [hdr.join(",")];
+      (pack.items || []).forEach(function (d) {
+        var mp = d.matched_pick || {};
+        var ds = d.duty_stack || {};
+        var rr = d.recall_radar || {};
+        var p1688 = mp.price1688 || [];
+        var ret = mp.retailPrice || [];
+        lines.push([
+          d.id, mp.name || d.headline, mp.track || "", mp.tier || "", mp.q1688 || "",
+          p1688[0] != null ? p1688[0] : "", p1688[1] != null ? p1688[1] : "",
+          ret[0] != null ? ret[0] : "", ret[1] != null ? ret[1] : "",
+          mp.conservative_multiple != null ? mp.conservative_multiple : "",
+          mp.optimistic_multiple != null ? mp.optimistic_multiple : "",
+          mp.worst_landed_usd != null ? mp.worst_landed_usd : "",
+          mp.moq != null ? mp.moq : "",
+          mp.first_order_goods_usd != null ? mp.first_order_goods_usd : "",
+          ds.candidate_htsno || "", ds.general_rate || "",
+          rr.n_12mo != null ? rr.n_12mo : "",
+          (mp.compliance && mp.compliance.difficulty) || "",
+          mp.buyerTip || ""
+        ].map(csvCell).join(","));
+      });
+      return "\uFEFF" + lines.join("\n") + "\n";
+    }
+    var q = new URLSearchParams(location.search);
+    var session = (q.get("checkout_id") || q.get("session_id") || q.get("session") || "").replace(/[^A-Za-z0-9_-]/g, "");
+    if (location.search) {
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }
     var token = null, week = null;
     try { token = localStorage.getItem("sr_pack_token"); week = localStorage.getItem("sr_pack_week"); } catch (e) {}
     function render(pack) {
       $("msg").textContent = "Pack " + pack.week + " · " + pack.count + " dossiers · generated " + pack.generated;
-      var blob = new Blob([JSON.stringify(pack, null, 1)], { type: "application/json" });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sourceradar-pack-" + pack.week + ".json"; a.textContent = "Download JSON"; $("dl").appendChild(a);
+      $("dl").innerHTML = "";
+      var blobJson = new Blob([JSON.stringify(pack, null, 1)], { type: "application/json" });
+      var aJson = document.createElement("a"); aJson.className = "btn"; aJson.href = URL.createObjectURL(blobJson); aJson.download = "sourceradar-pack-" + pack.week + ".json"; aJson.textContent = "Download JSON Pack";
+      var blobCsv = new Blob([buildPackCsv(pack)], { type: "text/csv;charset=utf-8" });
+      var aCsv = document.createElement("a"); aCsv.className = "btn"; aCsv.style.marginLeft = "10px"; aCsv.href = URL.createObjectURL(blobCsv); aCsv.download = "sourceradar-pack-" + pack.week + ".csv"; aCsv.textContent = "Download Excel/Sheets CSV";
+      $("dl").appendChild(aJson);
+      $("dl").appendChild(aCsv);
       $("items").innerHTML = (pack.items || []).map(function (d) {
         var g = (d.demand || {}).google_rising || {}; var rr = (d.demand || {}).request_recurrence || {}; var mp = d.matched_pick;
-        return "<div class=\"dossier\"><h3>" + esc(d.headline) + "</h3><p>" + (g.q ? "Rising: " + esc(g.q) + " (v " + esc(g.v) + ")" : "") + " · recurred " + esc(rr.days) + " day(s)" + (rr.subreddit ? " in r/" + esc(rr.subreddit) : "") + " · <a rel=\"nofollow noopener\" target=\"_blank\" href=\"" + esc(rr.reddit_search) + "\">Reddit search</a></p>" +
-          (mp ? "<p>Pick: " + esc(mp.name) + " — spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + "</p>" : "") +
+        return "<div class=\"dossier\"><h3>" + esc(d.headline) + "</h3><p>" + (g.q ? "Query: " + esc(g.q) + " (" + esc(g.v) + ")" : "") + (rr.reddit_search ? " · <a rel=\"nofollow noopener\" target=\"_blank\" href=\"" + esc(rr.reddit_search) + "\">Reddit search</a>" : "") + "</p>" +
+          (mp ? "<p>Pick: " + esc(mp.name) + " — spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + (mp.q1688 ? " · 1688: <code>" + esc(mp.q1688) + "</code>" : "") + "</p>" : "") +
           "<ul>" + (d.our_take || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
       }).join("");
     }
     function fetchPack() {
-      if (!token || !week) { $("msg").textContent = "No pack token in this browser. Open the link from your Stripe receipt again."; return; }
+      if (!token || !week) { $("msg").textContent = "No pack token in this browser. Open the delivery link from your Creem payment receipt again."; return; }
       fetch("/packs/" + week + ".json", { headers: { Authorization: "Bearer " + token } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(render)
-        .catch(function (st) { $("msg").textContent = st === 404 ? "Your pack week is not published yet — it appears here automatically once ten dossiers clear the bar." : "Could not load the pack (" + st + ")."; });
+        .catch(function (st) { $("msg").textContent = st === 404 ? "Your pack week is not published yet — contact support with your Creem receipt." : "Could not load the pack (" + st + ")."; });
     }
     function claim(tries) {
-      fetch("/api/pack/claim?session=" + encodeURIComponent(session)).then(function (r) { return r.json(); }).then(function (j) {
+      fetch("/api/pack/claim?session=" + encodeURIComponent(session), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
         if (j.ok) { token = j.token; week = j.week; try { localStorage.setItem("sr_pack_token", token); localStorage.setItem("sr_pack_week", week || ""); } catch (e) {} fetchPack(); }
-        else if (j.code === "pending" && tries < 12) { $("msg").textContent = "Waiting for Stripe to confirm (" + (tries + 1) + "/12)…"; setTimeout(function () { claim(tries + 1); }, 5000); }
+        else if (j.code === "pending" && tries < 12) { $("msg").textContent = "Confirming Creem payment (" + (tries + 1) + "/12)…"; setTimeout(function () { claim(tries + 1); }, 3500); }
         else { $("msg").textContent = "Payment not confirmed yet (" + j.code + "). Keep this page open or reopen it in a minute."; }
       }).catch(function () { $("msg").textContent = "Claim failed; try again."; });
     }

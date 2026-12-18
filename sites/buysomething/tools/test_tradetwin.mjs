@@ -1867,4 +1867,84 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
   );
 }
 
+// 14. Wave 2A (V27): /api/creem/checkout redirector + Creem Live API fallback claim for TradeTwin ($39) & Pack ($29) + cross-SKU guard
+{
+  const creemDb = new DatabaseSync(":memory:");
+  creemDb.exec(`
+    CREATE TABLE ev (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, ts TEXT, name TEXT, label TEXT, value INTEGER, path TEXT, ref TEXT, ua_class TEXT, country TEXT);
+  `);
+  const creemEnv = {
+    CREEM_API_KEY: "creem_live_unit_test_key_placeholder",
+    TRADETWIN_PAYMENT_LINK: "https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin",
+    TRADETWIN_TOKEN_SECRET: "toksec_creem_tt_unit_test_secret_32chars_min",
+    TRADETWIN_PRICE_CENTS: "3900",
+    PACK_PAYMENT_LINK: "https://source.agiscorecard.com/api/creem/checkout?sku=pack",
+    PACK_TOKEN_SECRET: "toksec_creem_pack_unit_test_secret_32chars_min",
+    PACK_PRICE_CENTS: "2900",
+    EV: wrapSqliteAsD1(creemDb),
+    ASSETS: {
+      async fetch(req) {
+        const p = new URL(req.url).pathname;
+        if (p === "/packs/index.json") {
+          return new Response(JSON.stringify({ latest: "2026-W51", weeks: [{ week: "2026-W51", count: 31 }] }), { status: 200, headers: { "content-type": "application/json" } });
+        }
+        return new Response("not found", { status: 404 });
+      },
+    },
+  };
+  const origFetch2 = globalThis.fetch;
+  globalThis.fetch = async (u, init = {}) => {
+    const s = String(u);
+    if (s === "https://api.creem.io/v1/checkouts" && init.method === "POST") {
+      const b = JSON.parse(init.body || "{}");
+      return new Response(JSON.stringify({ id: "ch_new_123", checkout_url: `https://www.creem.io/checkout/${b.product_id}/ch_new_123` }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (s.includes("/v1/checkouts?checkout_id=ch_tt_live_1")) {
+      return new Response(JSON.stringify({ id: "ch_tt_live_1", status: "completed", product: { id: "prod_4ZO9peMeuljWapzBTvjLpa" }, order: { id: "ord_tt_1", status: "paid", amount: 3900, currency: "USD" } }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (s.includes("/v1/checkouts?checkout_id=ch_pack_live_1")) {
+      return new Response(JSON.stringify({ id: "ch_pack_live_1", status: "completed", product: { id: "prod_3B8Y0pHvBSRI0Thk0Kmcm8" }, order: { id: "ord_pk_1", status: "paid", amount: 2900, currency: "USD" } }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    return new Response("{}", { status: 404 });
+  };
+  try {
+    const ttSt = await (await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/status"), creemEnv, mockCtx)).json();
+    const pkSt = await (await worker.fetch(new Request("https://source.agiscorecard.com/api/pack/status"), creemEnv, mockCtx)).json();
+    ok(
+      "Both /api/tradetwin/status and /api/pack/status enable card_checkout when CREEM_API_KEY + PAYMENT_LINK + TOKEN_SECRET are set",
+      ttSt.configured === true && ttSt.rails.card_checkout === true && pkSt.configured === true && pkSt.rails.card_checkout === true && pkSt.latest === "2026-W51"
+    );
+
+    const redirTt = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin"), creemEnv, mockCtx);
+    const redirPk = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack"), creemEnv, mockCtx);
+    const badSku = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=invalid"), creemEnv, mockCtx);
+    ok(
+      "GET /api/creem/checkout redirects 302 to Creem checkout_url for tradetwin & pack and rejects unknown sku with 400",
+      redirTt.status === 302 &&
+        redirTt.headers.get("location").includes("prod_4ZO9peMeuljWapzBTvjLpa") &&
+        redirPk.status === 302 &&
+        redirPk.headers.get("location").includes("prod_3B8Y0pHvBSRI0Thk0Kmcm8") &&
+        badSku.status === 400
+    );
+
+    const claimTt = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/claim?checkout_id=ch_tt_live_1"), creemEnv, mockCtx);
+    const claimTtJson = await claimTt.json();
+    const crossClaim = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/claim?checkout_id=ch_pack_live_1"), creemEnv, mockCtx);
+    const claimPk = await worker.fetch(new Request("https://source.agiscorecard.com/api/pack/claim?checkout_id=ch_pack_live_1"), creemEnv, mockCtx);
+    const claimPkJson = await claimPk.json();
+    ok(
+      "Creem API fallback verifies matching SKU on /api/tradetwin/claim & /api/pack/claim and blocks cross-SKU redemption (404)",
+      claimTt.status === 200 &&
+        claimTtJson.token.startsWith("tt_ch_tt_live_1.") &&
+        crossClaim.status === 404 &&
+        claimPk.status === 200 &&
+        claimPkJson.token.startsWith("ch_pack_live_1.") &&
+        claimPkJson.week === "2026-W51"
+    );
+  } finally {
+    globalThis.fetch = origFetch2;
+    creemDb.close();
+  }
+}
+
 console.log(`\nall ${passed} TradeTwin assertions pass`);

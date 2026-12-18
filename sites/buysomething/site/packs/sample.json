@@ -1,0 +1,153 @@
+{
+ "sample": true,
+ "generated": "2026-12-18",
+ "item": {
+  "id": "veg-chopper",
+  "headline": "14-in-1 Vegetable Chopper (Kitchen)",
+  "state": "curated-verified",
+  "score": 4.22,
+  "demand": {
+   "google_rising": {
+    "q": "vegetable chopper",
+    "v": "tracked",
+    "seed": "Kitchen"
+   },
+   "request_recurrence": {
+    "days": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-18",
+    "subreddit": null,
+    "reddit_search": "https://www.reddit.com/search/?q=vegetable+chopper"
+   }
+  },
+  "supply": {
+   "already_built": [],
+   "fleet_pages": [
+    "https://source.agiscorecard.com/sourcing-margins"
+   ]
+  },
+  "matched_pick": {
+   "id": "veg-chopper",
+   "name": "14-in-1 Vegetable Chopper",
+   "track": "Kitchen",
+   "tier": "traffic",
+   "q1688": "",
+   "price1688": [
+    1.8,
+    4
+   ],
+   "priceAlibaba": [
+    2.8,
+    5.5
+   ],
+   "retailPrice": [
+    25,
+    35
+   ],
+   "spread_range": [
+    6.2,
+    19.4
+   ],
+   "conservative_multiple": 4.22,
+   "optimistic_multiple": 11.71,
+   "worst_landed_usd": 5.92,
+   "first_order_goods_usd": 4000,
+   "moq": 1000,
+   "tariffUS_estimate": 0.33,
+   "freight_unit_usd": 0.6,
+   "compliance": {
+    "us": [
+     "FDA food contact"
+    ],
+    "eu": [
+     "LFGB (unlocks Germany)",
+     "GPSR responsible person"
+    ],
+    "difficulty": "low",
+    "note": "LFGB test (~$500) filters out most lazy competitors in the German market."
+   },
+   "risks": "Race-to-bottom pricing on Amazon US — the margin lives in EU marketplaces and bundles.",
+   "buyerTip": "420 blade steel vs 301 decides your review score; include finger guard.",
+   "orderBy": "September",
+   "trend": {
+    "query": "vegetable chopper",
+    "geo": "US",
+    "points": [
+     61.0,
+     51.0,
+     37.0,
+     48.0,
+     35.0,
+     0.0,
+     0.0,
+     51.0,
+     0.0,
+     38.0,
+     32.0,
+     47.0,
+     55.0,
+     42.0,
+     58.0,
+     40.0,
+     41.0,
+     41.0,
+     0.0,
+     37.0,
+     0.0,
+     48.0,
+     44.0,
+     47.0,
+     41.0,
+     0.0,
+     68.0,
+     100.0,
+     73.0,
+     49.0
+    ],
+    "momentum": 0.846,
+    "label": "rising"
+   }
+  },
+  "duty_stack": {
+   "status": "usitc",
+   "candidate_htsno": "8210.00.00.00",
+   "general_rate": "3.7%",
+   "heading_general_rates": [
+    "3.7%"
+   ],
+   "as_of": "2026-12-05",
+   "s301": {
+    "status": "verify-on-ustr",
+    "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+   },
+   "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+  },
+  "recall_radar": {
+   "status": "cpsc",
+   "n_12mo": 0,
+   "latest": null,
+   "items": [],
+   "keywords": [
+    "vegetable chopper",
+    "slicer"
+   ],
+   "as_of": "2026-12-05"
+  },
+  "evidence_dates": [
+   "2026-12-05",
+   "2026-12-18"
+  ],
+  "our_take": [
+   "Conservative gross multiple 4.22x (worst landed $5.92 vs low retail $25); optimistic 11.71x (best landed $2.99 vs high retail $35).",
+   "First-order goods cash estimate: $4,000 at MOQ 1000 (before duty, freight, lab testing, and inspection).",
+   "1688 Chinese factory search keyword: n/a · compliance difficulty: low.",
+   "USITC candidate HTS 8210.00.00.00 general rate 3.7% (as of 2026-12-05).",
+   "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-05."
+  ],
+  "honesty": [
+   "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+   "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+   "Not purchasing, customs, legal, or financial advice."
+  ]
+ }
+}

@@ -343,6 +343,61 @@ async function creemVerify(secret, header, raw) {
   if (!/^[a-f0-9]{64}$/.test(sig)) return false;
   return tEqual(await hmacHex(secret, raw), sig);
 }
+const CREEM_SKU_PRODUCTS = {
+  tradetwin: {
+    productId: "prod_4ZO9peMeuljWapzBTvjLpa",
+    productUrl: "https://www.creem.io/product/prod_4ZO9peMeuljWapzBTvjLpa",
+    successPath: "/delivery/tradetwin-pack",
+    expectedCents: 3900,
+  },
+  pack: {
+    productId: "prod_3B8Y0pHvBSRI0Thk0Kmcm8",
+    productUrl: "https://www.creem.io/product/prod_3B8Y0pHvBSRI0Thk0Kmcm8",
+    successPath: "/packs-thanks",
+    expectedCents: 2900,
+  },
+};
+function creemApiBase(env) {
+  return String(env.CREEM_TEST_MODE || "").toLowerCase() === "true"
+    ? "https://test-api.creem.io"
+    : "https://api.creem.io";
+}
+async function verifyCreemCheckoutViaApi(env, checkoutId, expectedProductId, expectedCents) {
+  const apiKey = String(env.CREEM_API_KEY || "").trim();
+  const cleanId = String(checkoutId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+  if (!apiKey || !cleanId || !cleanId.startsWith("ch_")) return null;
+  try {
+    const res = await fetch(`${creemApiBase(env)}/v1/checkouts?checkout_id=${encodeURIComponent(cleanId)}`, {
+      method: "GET",
+      headers: { "x-api-key": apiKey, accept: "application/json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const j = await res.json();
+    const order = (j && j.order) || {};
+    const status = String((j && j.status) || order.status || "").toLowerCase();
+    if (!["completed", "paid", "succeeded"].includes(status)) return null;
+    const prodId = String(
+      (j && j.product && typeof j.product === "object" ? j.product.id : j && j.product) ||
+      (j && j.product_id) ||
+      (order && order.product) ||
+      ""
+    );
+    if (expectedProductId && prodId !== expectedProductId) return null;
+    const amountCents = Number(order.amount || (j && j.amount) || 0);
+    const subTotal = Number(order.sub_total || 0);
+    if (!Number.isFinite(amountCents) || amountCents <= 0) return null;
+    if (expectedCents > 0 && amountCents !== expectedCents && subTotal !== expectedCents) return null;
+    const currency = String(order.currency || (j && j.currency) || "USD").toUpperCase();
+    return {
+      session: cleanId,
+      eventId: String(order.id || cleanId).slice(0, 80),
+      amountStr: `${amountCents} ${currency}`,
+    };
+  } catch {
+    return null;
+  }
+}
 const jsonNoStore = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 async function ensurePackTable(env) {
   await env.EV.prepare("CREATE TABLE IF NOT EXISTS pack_orders (session TEXT PRIMARY KEY, event_id TEXT, paid_at TEXT, amount TEXT, week TEXT, refunded INTEGER DEFAULT 0)").run();
@@ -391,7 +446,7 @@ function formatMicroUsdt(units) {
 
 function tradetwinCheckoutState(env) {
   const tokenSecretOk = typeof env.TRADETWIN_TOKEN_SECRET === "string" && env.TRADETWIN_TOKEN_SECRET.trim().length >= 32;
-  const cardConfigured = !!(env.TRADETWIN_PAYMENT_LINK && env.TRADETWIN_WEBHOOK_SECRET && tokenSecretOk);
+  const cardConfigured = !!(env.TRADETWIN_PAYMENT_LINK && (env.TRADETWIN_WEBHOOK_SECRET || env.CREEM_API_KEY) && tokenSecretOk);
   const wallet = String(env.TRADETWIN_WALLET || "").trim();
   const walletOk = /^0x[0-9a-fA-F]{40}$/.test(wallet) && !/^0x0{40}$/i.test(wallet);
   const web3Configured = !!(env.EV && tokenSecretOk && walletOk);
@@ -628,47 +683,138 @@ const fleetWrappedWorker = {
       } catch (e) { return jsonNoStore({ ok: false, error: "query_failed" }, 500); }
     }
 
+    // Server-side Creem Live checkout creator (redirects 302 to checkout_url with exact success_url; falls back to hosted product page).
+    if (url.pathname === "/api/creem/checkout" && request.method === "GET") {
+      const sku = String(url.searchParams.get("sku") || "tradetwin").toLowerCase();
+      const cfg = CREEM_SKU_PRODUCTS[sku];
+      if (!cfg) return jsonNoStore({ ok: false, code: "unknown_sku" }, 400);
+      if (!env.CREEM_API_KEY) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
+      let targetUrl = cfg.productUrl;
+      try {
+        const res = await fetch(`${creemApiBase(env)}/v1/checkouts`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-api-key": String(env.CREEM_API_KEY).trim(),
+            accept: "application/json",
+          },
+          body: JSON.stringify({
+            product_id: cfg.productId,
+            success_url: url.origin + cfg.successPath,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && typeof j.checkout_url === "string" && /^https:\/\/[a-z0-9.-]*creem\.io\//i.test(j.checkout_url)) {
+            targetUrl = j.checkout_url;
+          }
+        }
+      } catch {}
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: targetUrl,
+          "cache-control": "private, no-store",
+          "x-robots-tag": "noindex, nofollow",
+          "referrer-policy": "no-referrer",
+        },
+      });
+    }
+
     // Public status for the sales page: is checkout configured, what does it cost, which week is current.
     if (url.pathname === "/api/pack/status" && request.method === "GET") {
       let latest = null;
       try { const r = await env.ASSETS.fetch(new Request(url.origin + "/packs/index.json")); if (r.ok) latest = (await r.json()).latest || null; } catch (e) {}
-      return jsonNoStore({ ok: true, configured: !!(env.PACK_PAYMENT_LINK && env.STRIPE_WEBHOOK_SECRET && env.PACK_TOKEN_SECRET),
-        payment_link: env.PACK_PAYMENT_LINK || null, price_cents: Number(env.PACK_PRICE_CENTS || 0) || null, currency: env.PACK_CURRENCY || "USD", latest });
+      const packAuthOk = !!(env.PACK_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || env.TRADETWIN_WEBHOOK_SECRET || env.CREEM_API_KEY);
+      const configured = !!(env.PACK_PAYMENT_LINK && packAuthOk && env.PACK_TOKEN_SECRET);
+      return jsonNoStore({
+        ok: true,
+        configured,
+        rails: { card_checkout: configured },
+        payment_link: configured ? env.PACK_PAYMENT_LINK : null,
+        price_cents: Number(env.PACK_PRICE_CENTS || 2900) || null,
+        currency: env.PACK_CURRENCY || "USD",
+        latest,
+      });
     }
 
-    // Stripe → paid. Verified on the raw body; idempotent on session id; amount must match PACK_PRICE_CENTS.
+    // Dual-provider Stripe / Creem HMAC webhook → paid. Idempotent on session id; amount & SKU validated.
     if (url.pathname === "/api/pack/webhook" && request.method === "POST") {
-      if (!env.STRIPE_WEBHOOK_SECRET || !env.PACK_TOKEN_SECRET || !env.EV) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
-      const raw = await request.text();
-      if (!(await stripeVerify(env.STRIPE_WEBHOOK_SECRET, request.headers.get("Stripe-Signature"), raw).catch(() => false))) return jsonNoStore({ ok: false, code: "badsig" }, 400);
+      const whSecret = env.PACK_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || env.TRADETWIN_WEBHOOK_SECRET;
+      if (!whSecret || !env.PACK_TOKEN_SECRET || !env.EV) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
+      const raw = await readBoundedText(request, 200000);
+      const stripeSig = request.headers.get("Stripe-Signature");
+      const creemSig = request.headers.get("creem-signature") || request.headers.get("x-creem-signature");
+      let provider = "";
+      if (stripeSig && (await stripeVerify(whSecret, stripeSig, raw).catch(() => false))) {
+        provider = "stripe";
+      } else if (creemSig && (await creemVerify(whSecret, creemSig, raw).catch(() => false))) {
+        provider = "creem";
+      } else {
+        return jsonNoStore({ ok: false, code: "badsig" }, 400);
+      }
       let ev; try { ev = JSON.parse(raw); } catch (e) { return jsonNoStore({ ok: false, code: "badjson" }, 400); }
-      if (ev.type !== "checkout.session.completed") return jsonNoStore({ ok: true, code: "ignored" });
-      const so = (ev.data && ev.data.object) || {};
-      const session = String(so.id || "").slice(0, 80);
+      let session = "";
+      let eventId = String(ev.id || ev.event_id || "").slice(0, 80);
+      let amountCents = 0;
+      let subTotal = 0;
+      let currency = "USD";
+      if (provider === "stripe") {
+        if (ev.type !== "checkout.session.completed") return jsonNoStore({ ok: true, code: "ignored" });
+        const so = (ev.data && ev.data.object) || {};
+        session = String(so.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+        if (so.payment_status && so.payment_status !== "paid") return jsonNoStore({ ok: true, code: "unpaid" });
+        amountCents = Number(so.amount_total || 0);
+        currency = String(so.currency || "USD").toUpperCase();
+      } else {
+        const evType = String(ev.eventType || ev.type || "");
+        if (evType !== "checkout.completed" && evType !== "order.paid") return jsonNoStore({ ok: true, code: "ignored" });
+        const obj = ev.object || (ev.data && ev.data.object) || {};
+        const order = obj.order || obj;
+        const prodId = String((obj.product && typeof obj.product === "object" ? obj.product.id : obj.product) || order.product || "");
+        if (prodId && prodId === CREEM_SKU_PRODUCTS.tradetwin.productId) return jsonNoStore({ ok: true, code: "ignored_other_sku" });
+        const status = String(obj.status || order.status || "").toLowerCase();
+        if (status && !["completed", "paid", "succeeded"].includes(status)) return jsonNoStore({ ok: true, code: "unpaid" });
+        session = String(obj.id || order.id || obj.checkout_id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+        amountCents = Number(order.amount || obj.amount || 0);
+        subTotal = Number(order.sub_total || 0);
+        currency = String(order.currency || obj.currency || "USD").toUpperCase();
+      }
       if (!session) return jsonNoStore({ ok: true, code: "nosession" });
-      if (so.payment_status && so.payment_status !== "paid") return jsonNoStore({ ok: true, code: "unpaid" });
       const want = Number(env.PACK_PRICE_CENTS || 0);
-      if (want && Number(so.amount_total) !== want) return jsonNoStore({ ok: true, code: "amount_mismatch" });
+      if (want && amountCents > 0 && amountCents !== want && subTotal !== want) return jsonNoStore({ ok: true, code: "amount_mismatch" });
       try {
         await ensurePackTable(env);
         let week = null;
         try { const r = await env.ASSETS.fetch(new Request(url.origin + "/packs/index.json")); if (r.ok) week = (await r.json()).latest || null; } catch (e) {}
-        const amount = so.amount_total != null ? `${so.amount_total} ${String(so.currency || "").toUpperCase()}` : "";
+        const amount = amountCents > 0 ? `${amountCents} ${currency}` : currency;
         await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
-          .bind(session, String(ev.id || "").slice(0, 80), new Date().toISOString(), amount, week).run();
-        logRow(env, ctx, { name: "pack_paid", label: week || "", value: 0, path: "/api/pack/webhook", ref: "", ua_class: "human", country: "" });
-        return jsonNoStore({ ok: true, code: "recorded" });
+          .bind(session, eventId, new Date().toISOString(), amount, week).run();
+        logRow(env, ctx, { name: "pack_paid", label: week || provider, value: 0, path: "/api/pack/webhook", ref: "", ua_class: "human", country: "" });
+        return jsonNoStore({ ok: true, code: "recorded", provider });
       } catch (e) { return jsonNoStore({ ok: false, code: "db_failed" }, 500); }
     }
 
-    // Success page exchanges the Stripe session id for the token. Only works once the webhook has landed.
+    // Success page exchanges the Stripe/Creem session or checkout_id for the token. Falls back to live Creem API verification.
     if (url.pathname === "/api/pack/claim" && request.method === "GET") {
       if (!env.PACK_TOKEN_SECRET || !env.EV) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
-      const session = (url.searchParams.get("session") || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 80);
+      const session = (url.searchParams.get("session") || url.searchParams.get("checkout_id") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
       if (!session) return jsonNoStore({ ok: false, code: "nosession" }, 400);
       try {
         await ensurePackTable(env);
-        const row = await env.EV.prepare("SELECT week, refunded FROM pack_orders WHERE session = ?").bind(session).first();
+        let row = await env.EV.prepare("SELECT week, refunded FROM pack_orders WHERE session = ?").bind(session).first();
+        if (!row && env.CREEM_API_KEY && session.startsWith("ch_")) {
+          const verified = await verifyCreemCheckoutViaApi(env, session, CREEM_SKU_PRODUCTS.pack.productId, Number(env.PACK_PRICE_CENTS || 2900));
+          if (verified) {
+            let week = null;
+            try { const r = await env.ASSETS.fetch(new Request(url.origin + "/packs/index.json")); if (r.ok) week = (await r.json()).latest || null; } catch (e) {}
+            await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
+              .bind(verified.session, verified.eventId, new Date().toISOString(), verified.amountStr, week).run();
+            await logRow(env, ctx, { name: "pack_paid", label: week || "creem", value: 0, path: "/api/pack/claim", ref: "", ua_class: "human", country: "" });
+            row = { week, refunded: 0 };
+          }
+        }
         if (!row) return jsonNoStore({ ok: false, code: "pending" }, 404);
         if (row.refunded) return jsonNoStore({ ok: false, code: "refunded" }, 403);
         return jsonNoStore({ ok: true, token: await packToken(env, session), week: row.week });
@@ -1087,6 +1233,8 @@ const fleetWrappedWorker = {
         if (evType !== "checkout.completed" && evType !== "order.paid") return jsonNoStore({ ok: true, code: "ignored" });
         const obj = ev.object || (ev.data && ev.data.object) || {};
         const order = obj.order || obj;
+        const prodId = String((obj.product && typeof obj.product === "object" ? obj.product.id : obj.product) || order.product || "");
+        if (prodId && prodId === CREEM_SKU_PRODUCTS.pack.productId) return jsonNoStore({ ok: true, code: "ignored_other_sku" });
         const status = String(obj.status || order.status || "").toLowerCase();
         if (status && !["completed", "paid", "succeeded"].includes(status)) return jsonNoStore({ ok: true, code: "unpaid" });
         session = String(obj.id || order.id || obj.checkout_id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
@@ -1111,14 +1259,23 @@ const fleetWrappedWorker = {
       }
     }
 
-    // Delivery receipt page exchanges checkout/session ID for a stateless 50-SKU Batch Token.
+    // Delivery receipt page exchanges checkout/session ID for a stateless 50-SKU Batch Token. Falls back to live Creem API verification.
     if (url.pathname === "/api/tradetwin/claim" && request.method === "GET") {
       if (!env.TRADETWIN_TOKEN_SECRET || !env.EV) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
       const session = (url.searchParams.get("session") || url.searchParams.get("checkout_id") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
       if (!session) return jsonNoStore({ ok: false, code: "nosession" }, 400);
       try {
         await ensureTradeTwinTable(env);
-        const row = await env.EV.prepare("SELECT provider, refunded FROM tradetwin_orders WHERE session = ?").bind(session).first();
+        let row = await env.EV.prepare("SELECT provider, refunded FROM tradetwin_orders WHERE session = ?").bind(session).first();
+        if (!row && env.CREEM_API_KEY && session.startsWith("ch_")) {
+          const verified = await verifyCreemCheckoutViaApi(env, session, CREEM_SKU_PRODUCTS.tradetwin.productId, Number(env.TRADETWIN_PRICE_CENTS || 3900));
+          if (verified) {
+            await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
+              .bind(verified.session, "creem", verified.eventId, new Date().toISOString(), verified.amountStr).run();
+            await logRow(env, ctx, { name: "tradetwin_paid", label: "creem", value: 0, path: "/api/tradetwin/claim", ref: "", ua_class: "human", country: "" });
+            row = { provider: "creem", refunded: 0 };
+          }
+        }
         if (!row) return jsonNoStore({ ok: false, code: "pending" }, 404);
         if (row.refunded) return jsonNoStore({ ok: false, code: "refunded" }, 403);
         return jsonNoStore({ ok: true, token: await tradetwinToken(env, session), paid_sku_limit: 50 });

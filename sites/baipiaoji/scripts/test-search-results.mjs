@@ -25,4 +25,16 @@ assert.ok(searchResults(enIx,'free video').some(r=>r.u.includes('video-quota-pla
 assert.ok(searchResults(enIx,'coding quota').some(r=>r.u.includes('coding-quota-board')),'Multi-token EN coding quota query hits coding-quota-board');
 assert.ok(searchResults(ix,'视频 额度').some(r=>r.u.includes('video-quota-planner')),'Multi-token ZH query hits video-quota-planner');
 assert.ok(searchResults(ix,'多少钱').some(r=>r.u.includes('/upgrade')),'Commercial ZH synonym query hits /upgrade decision pages');
+assert.ok(searchResults(ix,'免费视频').some(r=>r.u.includes('video-quota-planner')||r.u.includes('/tools/')),'Continuous ZH compound 免费视频 returns video hits');
+assert.ok(searchResults(ix,'免费生图').some(r=>r.u.includes('image-quota-board')||r.u.includes('/tools/')),'Continuous ZH compound 免费生图 returns image hits');
+assert.ok(searchResults(ix,'免费api').some(r=>r.u.includes('llm-api-calculator')||r.u.includes('/tools/')),'Mixed ZH+EN compound 免费api returns API hits');
+assert.ok(searchResults(ix,'可灵').length>0,'ZH vendor alias 可灵 returns hits');
+assert.ok(searchResults(ix,'豆包').length>0,'ZH vendor alias 豆包 returns hits');
+assert.ok(searchResults(ix,'即梦').length>0,'ZH vendor alias 即梦 returns hits');
+assert.ok(searchResults(enIx,'best free ai video generator').some(r=>r.u.includes('video-quota-planner')||r.u.includes('free-video-gen')),'Natural-language EN query hits video quota board');
+assert.ok(searchResults(enIx,'midjourney alternative').some(r=>r.u.includes('image-quota-board')||r.u.includes('/tools/')),'EN midjourney alternative hits image tools');
+assert.ok(searchResults(enIx,'text to speech').some(r=>r.u.includes('audio-quota-board')||r.u.includes('/tools/')),'EN text to speech hits audio board');
+assert.equal(searchResults(ix,'not-a-real-tool-43867').length,0,'Gibberish still returns 0 hits in ZH');
+assert.equal(searchResults(enIx,'not-a-real-tool-43867').length,0,'Gibberish still returns 0 hits in EN');
+console.log('PASS search v27: bilingual CN-EN aliases, continuous CJK compounds, NL stopword filtering, and 0-hit gibberish guard.');
 

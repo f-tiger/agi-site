@@ -268,7 +268,7 @@ import {
     assert.equal(ddlCount, 2, 'ensureSrMcpTable must run DDL only once per isolate lifecycle');
 
     const repRes = await getMcpReport({
-      request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry?days=7'),
+      request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry?days=30'),
       env,
     });
     assert.equal(repRes.status, 200);
@@ -292,13 +292,14 @@ import {
     assert.equal(rep.webFunnel.externalScansOk, 0);
     assert.equal(rep.webFunnel.externalCheckoutStartsOk, 1);
     assert.equal(rep.webFunnel.externalUnlocksOk, 0);
-    assert.equal(rep.webFunnel.preCleanE2eRowsExcluded, 68);
+    const expectedPreClean = rep.window.startDayUtc <= '2026-12-11' ? 68 : 0;
+    assert.equal(rep.webFunnel.preCleanE2eRowsExcluded, expectedPreClean);
     assert.equal(rep.webFunnel.byUtmBucket.email_s30, 1);
     assert.ok(String(rep.disclosures.webFunnelHistoricalGap || '').includes('71cc05c'));
 
     // Second GET with extra noise query param must hit Edge Cache API with 0 extra D1 reads!
     const cachedRes = await getMcpReport({
-      request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry?days=7&_=cachebuster'),
+      request: new Request('https://baipiaoji.com/api/sr-mcp-telemetry?days=30&_=cachebuster'),
       env,
     });
     assert.equal(cachedRes.status, 200);

@@ -120,6 +120,14 @@
       "via": "antigravity-opc-cro-v26",
       "blocks": "CI-Unblock-Eco+AGI+CL1-ModelTest-Fix-Hijack+CL2-CN_HK-AutoEnqueue+InstantQR-GSC10",
       "note": "执行早间07:00 V26 opc-cro任务(REVENUE_FIRST_CONVERSION_UNLOCK)：1) 修复f902b3c导致GitHub Actions阻断的两大CI缺口：build_structure.py按heizung-{10..50}-qm差异化heater_tariff_box()令8-gram相似度回落至avg 22.1%/worst 25.4%(过25%/30%门禁)、gen_grader_consensus.py --check剥离GA4封装并重跑agiscorecard全量镜像(352页GA4 coverage repaired=0)；2) 现金线1 GetEcoBack DE：移除apply_winter_cro_v3.py未匹配词静默劫持至B09T3K8HFN湿度计并映射Auslass-Panels/Dichtungsband/Hohlkammerplatte至准确品牌搜词，升级ir600(B0BWFPKH28)及differentiate_heizung.py，新建2篇已验ASIN [Model] Test页(koenighaus-p600-eco-infrarotheizung-test.html与meaco-dd8l-junior-test.html)并打通schmidbauer/keller/wohnmobil/lueften互链，verify_getecoback 0违规(1908 /dp/ = 65.6%，0泛词搜)+49/49单元测试+27/27 affiliate audit全绿；3) 修复sync_asins.py Gate 3 MeacoDry/tesamoll/Homematic双向品牌别名与复合词匹配并增补单测；4) 现金线2 SiteReady AI：SiteChrome/首页新增EU Battery DPP & BFSG工具导航区(打通9大买家页内链解锁GSC 1/44瓶颈)、gs1-battery-qr-checker免提交即出即时QR预览+qr-generator一键提交表单、gtm-telemetry新增enqueue_ready_cn_hk自动入队并用Step E串联、seo-auto-index-on-push补GTM_ADMIN_TOKEN且auto-gsc-verify-and-submit启用getecoback Top10送检(--dry-run 10/10通过)；5) 登记14天量化赌注v26-cro-eco-modeltest-and-sr-gsc-0101并刷新OKR账本。"
+    },
+    {
+      "at": "2026-12-18T00:35:00Z",
+      "repo_ok": true,
+      "pushed": true,
+      "via": "antigravity-v27-commercial-plan",
+      "blocks": "V27-Wave1A-EcoBack+Wave1B-DollScout-US+Wave2A-BuySomething-Creem+Wave2B-BPJ-Search+Wave2C-AGI-Bridge+3-Bets-1231",
+      "note": "基于 7 个 GA4 属性 + 9 个 D1 库全站防机器人流量审计，执行已批准的 V27 商业计划 Wave 1-2 全量上线：1) Wave 1A GetEcoBack：fenster-beschlagen-aussen 补齐 3 款 5 门禁验证 /dp/ 直链(B09T3K8HFN/B079GW7H9V/B093TK2M7F)、infrarotheizung-watt-rechner 接入 EnWG § 20a 换电杠杆、portable-ac-smells-musty 升级验证温湿度计直链、au/* 制冷页打通 EN 比较指南桥接，全量单测与 coverage(365/0) 绿灯；2) Wave 1B TheDollScout US 保号外科升级：Bucket B 官方盲盒置顶至 /brands/* 列表上方(smiski B07JJHNPH8/B0CGJHMV8G 首位)，向 rarity/collection-tracker(仅EN)/how-blind-boxes-work 注入 4 卡已验证 US /dp/ 模块(DE 保持零 US tag)，17 套测试与 coverage(348/0) 全过；3) Wave 2A BuySomething/SourceRadar 解锁 Creem 信用卡/Apple Pay：创建 2 款 Live 商品($39 TradeTwin prod_4ZO9peMeuljWapzBTvjLpa + $29 Pack prod_3B8Y0pHvBSRI0Thk0Kmcm8)，worker 补齐 /api/creem/checkout + Creem Live API 核验兜底 + 双 SKU 隔离，gen_idea_packs.py 产出可即时下载 JSON+CSV 的 31-SKU 2026-W51 情报包，deploy-buysomething 自动同步 Creem 密钥，CMO 与 OKR 账本接入第 4 号 Creem 分区 buysomething，208 条 TradeTwin 单测与 coverage(38/0) 全绿；4) Wave 2B 白嫖计：修复 85.9% search_empty 死胡同（中英 80+ 别名、连续中文无空格复合词拆解、自然语言停用词过滤、Top-6 兜底）并加固 HTTPS 联盟链接校验；5) Wave 2C AGIScorecard：为 6 篇自然搜索头部门文章植入指向 SiteReady AI 与 BaiPiaoJi 的克制工具桥接卡片；登记 3 条 12-31 到期 V27 赌注并刷新 OKR 账本。"
     }
   ]
 }

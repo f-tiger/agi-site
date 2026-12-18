@@ -1470,6 +1470,11 @@ CONTEXT_MODELS = {
    ("Comfee MDDF-20DEN7", "Dauerhaft trocknen", "Bewährter Entfeuchter für Wohnräume — senkt die Luftfeuchte unter die Kondensationsgrenze.", "€€ · ca. 150–200 €", "Comfee+MDDF-20DEN7", "dehum"),
    ("Bosch GlassVAC – Set", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam. Nicht selbst getestet.", "Aktuellen Tagespreis prüfen", "Bosch+GlassVAC+Set+06008B7000", "dehum"),
  ],
+ "fenster-beschlagen-aussen": [
+   ("TFA Thermo-Hygrometer 30.5055.01", "Innenfeuchte gegenchecken", "Außenbeschlag zeigt gute Dämmung — nur wenn zusätzlich innen über 60 % RH herrschen, besteht Handlungsbedarf. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
+   ("Bosch GlassVAC – Set", "Wenn die Sicht morgens stört", "Zieht Kondenswasser an zugänglichen Außen- oder Innenscheiben streifenfrei ab. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Bosch+GlassVAC+Set+06008B7000", "dehum"),
+   ("MeacoDry Arete One 20L", "Nur bei Kondenswasser innen", "Gegen Außenbeschlag hilft kein Entfeuchter — erst relevant, wenn die Scheibe zusätzlich von innen anläuft. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
+ ],
  "haustier-hitze-kuehlen": [
    ("Kühlmatte für Hund & Katze", "Ohne Strom", "Gel- oder Druckaktivierung — das Tier legt sich drauf, wenn es will.", "Aktuellen Tagespreis prüfen", "k%C3%BChlmatte+hund", "cooler"),
    ("Trinkbrunnen", "Mehr trinken", "Fließendes Wasser wird von Katzen deutlich besser angenommen als der Napf.", "Aktuellen Tagespreis prüfen", "trinkbrunnen+katze", "dehum"),
@@ -1549,6 +1554,8 @@ CONTEXT_SUB = {
                                 "sie sparen. Nicht selbst getestet. Symbolbilder."),
  "fenster-beschlagen-innen": ("Erst die Luftfeuchte messen, dann senken — beschlagene Scheiben sind ein "
                               "Feuchte-Symptom, kein Fensterproblem. Nicht selbst getestet. Symbolbilder."),
+ "fenster-beschlagen-aussen": ("Außenbeschlag bei 3-fach-Verglasung ist normal — erst messen, ob innen überhaupt "
+                               "erhöhte Feuchte vorliegt. Nicht selbst getestet. Symbolbilder."),
  "strom-sparen-haushalt": ("Erst messen, dann kaufen — diese drei kosten zusammen weniger als eine Monatsrechnung "
                            "und zeigen bzw. beenden die größten Dauerverbraucher. Nicht selbst getestet. Symbolbilder."),
  "stromvergleich-check": ("Liegt dein Verbrauch über dem Stromspiegel, hilft kein neues Gerät, sondern erst die "
@@ -1596,9 +1603,9 @@ CONTEXT_MODELS_EN = {
    ("Hose adapter", "Against leaks at the hose", "Loose joints blow warm air straight back into the room.", "check price locally", "abluftschlauch+adapter+verbinder", "ac"),
  ],
  "portable-ac-smells-musty": [
+   ("TFA Thermo-Hygrometer 30.5055.01", "Prevention instead of scrubbing", "The smell comes from residual moisture; watching indoor humidity tells you when to dry it out. Not lab-tested.", "check price locally", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
    ("Evaporator foam cleaner", "At the source", "The smell sits in the biofilm on the evaporator — foam reaches where wiping cannot.", "check price locally", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
    ("Replacement filter", "When the smell stays", "A filter that still smells after washing and drying is finished.", "check price locally", "klimaanlage+ersatzfilter+universal", "purifier"),
-   ("Hygrometer", "Prevention instead of scrubbing", "The smell comes from residual moisture; watching humidity tells you when to dry it out.", "check price locally", "hygrometer+innen", "dehum"),
  ],
  "how-to-clean-portable-air-conditioner": [
    ("Evaporator foam cleaner", "Against musty smell", "Spray foam for evaporator and fins — dissolves the biofilm that causes the smell.", "check price locally", "klimaanlagen+reiniger+schaum+verdampfer", "ac"),
@@ -4115,7 +4122,8 @@ def inject_quickpick(html, slug, en=False):
 def inject_heatenergy(html, slug):
     """Idempotently connect the cooling and electric-heating clusters to the energy cluster."""
     dev = device_of(slug)
-    if dev not in ("ac", "heater") or slug in HEATENERGY_SKIP or slug in SKIP_MODELS or slug in TOOL_PAGES:
+    allow_calc_tariff = slug == "infrarotheizung-watt-rechner"
+    if dev not in ("ac", "heater") or slug in HEATENERGY_SKIP or (not allow_calc_tariff and (slug in SKIP_MODELS or slug in TOOL_PAGES)):
         return re.sub(r'<!--EB_HEATENERGY-->.*?<!--/EB_HEATENERGY-->\n?', '', html, flags=re.S)
     box = heater_tariff_box(slug) if dev == "heater" else heatenergy_box(slug == "portasplit-vs-monoblock")
     if "<!--EB_HEATENERGY-->" in html:

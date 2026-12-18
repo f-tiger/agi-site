@@ -28,33 +28,37 @@
   </header>
   <section class="hero">
     <div class="container">
-      <h1>Opportunity packs:<br><span class="accent">ten dated dossiers a week, derived from public demand and supply signals</span></h1>
-      <p class="hero-sub">Each dossier pairs one <strong>rising Google query</strong> with how many separate days the same request came back on
-      Reddit, whether a matching launch already exists on Product Hunt or Hacker News, and the closest curated pick from this site with its
-      three-tier price spread, MOQ, compliance difficulty and known risks. Counts and query strings only — <strong>no Reddit posts are stored or resold</strong>.</p>
+      <h1>Opportunity packs:<br><span class="accent">31 dated China-sourcing dossiers with USITC HTS, CPSC recall radar &amp; 1688 spreads</span></h1>
+      <p class="hero-sub">Built for US/EU importers who want every number in one <strong>downloadable JSON + Excel/Sheets CSV pack</strong>:
+      three-tier pricing (1688 vs Alibaba vs retail), copy-paste Chinese 1688 search keywords, conservative vs. optimistic landed-cost
+      multiples under 2026 tariffs, official <strong>USITC HTS candidate duty rates + Section 301 lookup</strong>, <strong>CPSC 12-month recall
+      counts</strong>, MOQ cash requirements, and compliance checklists. Derived data only — every dossier dated.</p>
       <p class="hero-sub muted" id="packStatus">Checking availability…</p>
-      <p><a class="buy" id="buyBtn" href="#" aria-disabled="true">Buy the current pack</a> <span class="muted" id="priceNote"></span></p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a class="buy" id="buyBtn" href="#" aria-disabled="true">Buy the Current Pack ($29 · Card / Apple Pay)</a>
+        <span class="muted" id="priceNote"></span>
+        <a href="/tradetwin#pricing" style="font-size:.92rem;font-weight:600">Are you an OEM exporter? See the $39 TradeTwin 50-SKU Pass &rarr;</a>
+      </p>
     </div>
   </section>
 
   <section class="container" style="padding:1.5rem 0">
-    <h2>What is inside (free sample below is a real item from the live pipeline)</h2>
+    <h2>What is inside (free sample below is a real item from the live pack)</h2>
     <ul>
-      <li><strong>Demand</strong>: the Google Trends rising query and growth value, plus the recurrence count of the same request across distinct days and which subreddits — with a link to Reddit's own search so you can read the threads yourself.</li>
-      <li><strong>Supply</strong>: matching Product Hunt / Show HN launches in the radar window, and any page on this site that already answers the need.</li>
-      <li><strong>Matched pick</strong>: when the theme overlaps a curated pick — 1688 / Alibaba / retail ranges, spread, MOQ, US tariff estimate, compliance difficulty, risks and the buyer tip. Figures are labelled editorial estimates until a sourced observation replaces them.</li>
-      <li><strong>Duty stack and recall radar</strong>: filled from USITC HTS and CPSC / EU Safety Gate once those official feeds pass our probe (PRD P1). Until then each dossier says <em>pending</em> rather than guessing.</li>
-      <li><strong>Our take</strong>: template sentences over the numbers above — no generated prose, no invented facts.</li>
+      <li><strong>31 structured sourcing dossiers (JSON + UTF-8 CSV)</strong>: open straight in Excel or Google Sheets with Chinese 1688 factory search terms, 3-tier price bands, MOQ, and first-order goods cash.</li>
+      <li><strong>Official USITC HTS &amp; Section 301 duty passport</strong>: candidate HTS headings, general duty rates, and Section 301 flags joined directly from official USITC exports (always confirm final 10-digit code with a licensed customs broker).</li>
+      <li><strong>Official CPSC 12-month recall radar</strong>: matching safety-recall counts and dates per product category so you avoid compliance traps before wiring a deposit.</li>
+      <li><strong>Google Trends momentum &amp; margin spread math</strong>: conservative (worst landed vs. low retail) and optimistic multiples computed deterministically from the published dataset — zero AI prose, zero invented facts.</li>
     </ul>
     <h2>What is not inside</h2>
-    <p>No supplier contacts, no Reddit text, no sales estimates for Amazon, no guarantees. A dossier is evidence, not a verdict; the importing decision and its compliance stay with you.</p>
+    <p>No pay-to-play supplier listings, no Reddit post text, no fake Amazon sales estimates, no guarantees. A dossier is evidence, not a verdict; the importing decision and its compliance stay with you.</p>
     <h2>Sample dossier</h2>
     <div id="sample" class="dossier"><p class="muted">Loading sample…</p></div>
     <h2>How buying works</h2>
     <ol>
-      <li>Stripe checkout (card). You are redirected back here with your session id.</li>
-      <li>The page exchanges it for an access token stored only in your browser; the pack JSON downloads instantly.</li>
-      <li>Digital goods, delivered immediately. If the download fails, reply to the Stripe receipt and it is refunded.</li>
+      <li><strong>Card / Apple Pay checkout via Creem</strong> (Merchant of Record — tax-inclusive one-time payment, zero subscription). You are redirected back to your private delivery page with your verified checkout ID.</li>
+      <li>The page exchanges it for an access token stored only in your browser; both the structured <strong>JSON pack</strong> and an <strong>Excel/Sheets CSV export</strong> unlock instantly.</li>
+      <li>Digital goods, delivered immediately. If the download fails or anything looks wrong, reply to your Creem receipt for a prompt refund.</li>
     </ol>
   </section>
   <script>
@@ -64,8 +68,9 @@
     fetch("/api/pack/status").then(function (r) { return r.json(); }).then(function (s) {
       if (s.configured && s.payment_link) {
         $("buyBtn").href = s.payment_link; $("buyBtn").removeAttribute("aria-disabled");
-        $("priceNote").textContent = s.price_cents ? (s.currency || "USD") + " " + (s.price_cents / 100).toFixed(2) + " · latest pack " + (s.latest || "pending") : "";
-        $("packStatus").textContent = s.latest ? "Current pack: " + s.latest + ". New pack whenever ten or more dossiers clear the bar." : "Checkout is open; the first pack publishes when ten dossiers clear the bar.";
+        var priceText = s.price_cents ? (s.currency || "USD") + " " + (s.price_cents / 100).toFixed(2) : "USD 29.00";
+        $("priceNote").textContent = priceText + " one-time · latest pack " + (s.latest || "ready");
+        $("packStatus").textContent = s.latest ? "Live instant delivery: pack " + s.latest + " (31 dated dossiers, JSON + CSV)." : "Checkout is open; pack publishes when dossiers clear the bar.";
       } else {
         $("packStatus").textContent = "Checkout is not open yet" + (s.latest ? " (latest pack built: " + s.latest + ")" : "") + ". The free sample below is live.";
       }
@@ -73,9 +78,8 @@
     fetch("/packs/sample.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var d = j.item || {}; var dm = d.demand || {}; var g = dm.google_rising || {}; var rr = dm.request_recurrence || {}; var mp = d.matched_pick;
       var h = "<h3>" + esc(d.headline) + "</h3>";
-      h += "<p><strong>Demand</strong>: " + (g.q ? "rising query “" + esc(g.q) + "” (v " + esc(g.v) + ", seed " + esc(g.seed) + ")" : "no rising query yet") + "; recurred on " + esc(rr.days) + " day(s)" + (rr.subreddit ? " in r/" + esc(rr.subreddit) : "") + ". <a rel=\"nofollow noopener\" target=\"_blank\" href=\"" + esc(rr.reddit_search) + "\">Reddit search →</a></p>";
-      h += "<p><strong>Supply</strong>: " + ((d.supply || {}).already_built || []).length + " matching launch(es).</p>";
-      if (mp) h += "<p><strong>Matched pick</strong>: " + esc(mp.name) + " — 1688 $" + esc((mp.price1688 || []).join("–")) + ", retail $" + esc((mp.retailPrice || []).join("–")) + ", spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + ".</p>";
+      h += "<p><strong>Demand</strong>: " + (g.q ? "tracked query “" + esc(g.q) + "” (" + esc(g.v) + ", track: " + esc(g.seed) + ")" : "curated pick") + ". <a rel=\"nofollow noopener\" target=\"_blank\" href=\"" + esc(rr.reddit_search) + "\">Reddit search →</a></p>";
+      if (mp) h += "<p><strong>Matched pick</strong>: " + esc(mp.name) + " — 1688 $" + esc((mp.price1688 || []).join("–")) + ", retail $" + esc((mp.retailPrice || []).join("–")) + ", spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + (mp.q1688 ? " · 1688 term: <code>" + esc(mp.q1688) + "</code>" : "") + ".</p>";
       h += "<ul>" + (d.our_take || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
       h += "<p class=\"muted\">Evidence dates: " + esc((d.evidence_dates || []).join(", ")) + " · duty stack: " + esc((d.duty_stack || {}).status) + " · recall radar: " + esc((d.recall_radar || {}).status) + "</p>";
       $("sample").innerHTML = h;

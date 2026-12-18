@@ -170,6 +170,7 @@ def _extract_creem_partitions(creem_summary: dict[str, Any]) -> dict[str, dict[s
         "siteready_core": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
         "siteready_eu_battery_dpp": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
         "baipiaoji": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
+        "buysomething": {"verified_paid_orders": 0, "verified_net_usd": 0.0},
     }
     raw_part = creem_summary.get("byPartition")
     if isinstance(raw_part, dict):
@@ -193,6 +194,8 @@ def _extract_creem_partitions(creem_summary: dict[str, Any]) -> dict[str, dict[s
         "prod_vXHmIJqoOzo8NTluiLu8B": "siteready_eu_battery_dpp",
         "prod_7IwbP8CDGFjL7DArJf4NvC": "siteready_eu_battery_dpp",
         "prod_1SIxvWtMecHhRWWi022raA": "siteready_eu_battery_dpp",
+        "prod_4ZO9peMeuljWapzBTvjLpa": "buysomething",
+        "prod_3B8Y0pHvBSRI0Thk0Kmcm8": "buysomething",
     }
     for row in creem_summary.get("byProduct") or []:
         if not isinstance(row, dict):
@@ -217,7 +220,7 @@ def compute_readings(
     master_rc: int,
     now_iso: str,
 ) -> dict[str, Any]:
-    # G1: B2B net USD (SiteReady AI + BaiPiaoJi)
+    # G1: B2B net USD (SiteReady AI + BaiPiaoJi + SourceRadar/TradeTwin)
     creem_summary = ((cmo.get("creem") or {}).get("summary")) or {}
     creem_net_usd = float(creem_summary.get("verifiedNetUsd") or 0.0)
     creem_paid_orders = int(creem_summary.get("verifiedPaidOrders") or 0)
@@ -276,6 +279,14 @@ def compute_readings(
                     "single_upgrade_420": {"product_id": "prod_vXHmIJqoOzo8NTluiLu8B", "price_usd": 420.0},
                     "pro_1499": {"product_id": "prod_7IwbP8CDGFjL7DArJf4NvC", "price_usd": 1499.0},
                     "pro_upgrade_1420": {"product_id": "prod_1SIxvWtMecHhRWWi022raA", "price_usd": 1420.0},
+                }
+            },
+            "buysomething_sourceradar": {
+                "verified_paid_orders": creem_part_totals["buysomething"]["verified_paid_orders"],
+                "verified_net_usd": creem_part_totals["buysomething"]["verified_net_usd"],
+                "skus": {
+                    "pack_29": {"product_id": "prod_3B8Y0pHvBSRI0Thk0Kmcm8", "price_usd": 29.0},
+                    "tradetwin_39": {"product_id": "prod_4ZO9peMeuljWapzBTvjLpa", "price_usd": 39.0},
                 }
             },
         },

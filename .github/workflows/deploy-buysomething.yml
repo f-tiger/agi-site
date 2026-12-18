@@ -197,7 +197,7 @@ jobs:
           workingDirectory: sites/buysomething
           command: deploy
 
-      - name: Configure TradeTwin BSC USDT live checkout secrets
+      - name: Configure TradeTwin & Pack live checkout secrets (Creem Card + BSC USDT)
         if: github.ref == 'refs/heads/main' && env.OUTCOME_READONLY_RELEASE != 'true'
         working-directory: ${{ github.workspace }}
         env:
@@ -205,6 +205,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ADS_WALLET: ${{ secrets.ADS_WALLET }}
           ADS_WATCH_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
+          CREEM_API_KEY: ${{ secrets.CREEM_API_KEY }}
+          CREEM_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
         run: node sites/buysomething/tools/sync_tradetwin_web3.mjs configure
 
       # Post-deploy self-check (2026-09-04): asserts the shape of a working deploy —

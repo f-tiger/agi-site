@@ -115,6 +115,7 @@ def main():
         <a href="/landed-cost">Landed Cost</a>
         <a href="/is-alibaba-legit">Alibaba Risk</a>
         <a href="/sourcing-margins">Margins</a>
+        <a href="/packs">Packs</a>
       </nav>
     </div>
   </header>
@@ -183,7 +184,7 @@ def main():
     <p class="muted">Note the pattern in the bottom table: the thin conservative multiples cluster on the
     <em>expensive</em> units. A ${maxcap} first order that has to clear a 1.1&times; worst case is a different
     risk from a ${mincap} order at 3&times; &mdash; which is why first-order cash is in the table above and not a footnote.</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/#picks" onclick="ev('out_click','margins_to_picks')">See all {n} picks with their own numbers &rarr;</a> <a class="btn" href="/tradetwin" onclick="ev('out_click','margins_to_tradetwin')">B2B Exporters: Embed 2026 Landed-Cost Widget &amp; AI Schema &rarr;</a></p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/packs" onclick="ev('out_click','margins_to_packs')">Importers: Download 31-SKU Margin &amp; USITC Duty Pack ($29) &rarr;</a> <a class="btn" href="/#picks" onclick="ev('out_click','margins_to_picks')">See all {n} picks with their own numbers &rarr;</a> <a class="btn" href="/tradetwin" onclick="ev('out_click','margins_to_tradetwin')">B2B Exporters: Embed 2026 Landed-Cost Widget &amp; AI Schema ($39 Pass) &rarr;</a></p>
   </section>
 
   <section class="container" style="padding:0 0 2rem">

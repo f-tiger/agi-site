@@ -46,13 +46,33 @@ export function deriveTradetwinTokenSecret(env) {
   return createHmac("sha256", rootKey).update("independent-tradetwin:buysomething:v1").digest("hex");
 }
 
+export function derivePackTokenSecret(env) {
+  const explicit = String(env.ADS_WATCH_SECRET || "").trim();
+  let rootKey = "";
+  if (explicit) {
+    if (explicit.length < 32) {
+      throw new Error("ADS_WATCH_SECRET must contain at least 32 characters");
+    }
+    rootKey = explicit;
+  } else {
+    const cfToken = String(env.CLOUDFLARE_API_TOKEN || "").trim();
+    if (!cfToken) {
+      throw new Error("Missing CLOUDFLARE_API_TOKEN for deterministic pack token-secret derivation");
+    }
+    rootKey = createHmac("sha256", cfToken).update("f-tiger/agi-site:bpj-web3-watch:v1").digest("hex");
+  }
+  return createHmac("sha256", rootKey).update("independent-pack:buysomething:v1").digest("hex");
+}
+
 export async function configureBuysomethingWeb3(env, requestImpl = fetch, expectedHash = OWNER_WALLET_HASH) {
   const wallet = String(env.ADS_WALLET || "").trim();
-  if (!wallet) {
-    console.log("sync_tradetwin_web3: ADS_WALLET not set in environment — skipping Web3 secret sync");
+  const creemApiKey = String(env.CREEM_API_KEY || "").trim();
+  const creemWebhookSecret = String(env.CREEM_WEBHOOK_SECRET || "").trim();
+  if (!wallet && !creemApiKey) {
+    console.log("sync_tradetwin_web3: neither ADS_WALLET nor CREEM_API_KEY set in environment — skipping secret sync");
     return { configured: false, skipped: true };
   }
-  if (!walletMatchesHash(wallet, expectedHash)) {
+  if (wallet && !walletMatchesHash(wallet, expectedHash)) {
     throw new Error("ADS_WALLET does not match the owner-approved BSC recipient hash");
   }
   const accountId = String(env.CLOUDFLARE_ACCOUNT_ID || "").trim();
@@ -61,6 +81,7 @@ export async function configureBuysomethingWeb3(env, requestImpl = fetch, expect
     throw new Error("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN");
   }
   const tokenSecret = deriveTradetwinTokenSecret(env);
+  const packTokenSecret = derivePackTokenSecret(env);
   const secretsRoute = `/accounts/${encodeURIComponent(accountId)}/workers/scripts/${WORKER_SCRIPT_NAME}/secrets`;
 
   async function cf(route, method = "GET", body) {
@@ -87,31 +108,49 @@ export async function configureBuysomethingWeb3(env, requestImpl = fetch, expect
 
   const before = await cf(secretsRoute, "GET");
   const beforeNames = Array.isArray(before) ? before.map((x) => x.name) : [];
+  const requiredNames = [...beforeNames];
 
-  await cf(secretsRoute, "PUT", {
-    name: "TRADETWIN_WALLET",
-    text: wallet.toLowerCase(),
-    type: "secret_text",
-  });
+  const putSecret = async (name, text) => {
+    await cf(secretsRoute, "PUT", { name, text, type: "secret_text" });
+    if (!requiredNames.includes(name)) requiredNames.push(name);
+  };
+
+  if (wallet) {
+    await putSecret("TRADETWIN_WALLET", wallet.toLowerCase());
+  }
   // Preserve explicit owner-set TRADETWIN_TOKEN_SECRET if already present; otherwise bind deterministic subkey.
   if (!beforeNames.includes("TRADETWIN_TOKEN_SECRET")) {
-    await cf(secretsRoute, "PUT", {
-      name: "TRADETWIN_TOKEN_SECRET",
-      text: tokenSecret,
-      type: "secret_text",
-    });
+    await putSecret("TRADETWIN_TOKEN_SECRET", tokenSecret);
+  }
+
+  // Sync Creem Live Card Checkout rail for both TradeTwin ($39) and Opportunity Pack ($29)
+  if (creemApiKey) {
+    await putSecret("CREEM_API_KEY", creemApiKey);
+    await putSecret("TRADETWIN_PAYMENT_LINK", "https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin");
+    await putSecret("TRADETWIN_PRICE_CENTS", "3900");
+    await putSecret("PACK_PAYMENT_LINK", "https://source.agiscorecard.com/api/creem/checkout?sku=pack");
+    await putSecret("PACK_PRICE_CENTS", "2900");
+    if (!beforeNames.includes("PACK_TOKEN_SECRET")) {
+      await putSecret("PACK_TOKEN_SECRET", packTokenSecret);
+    }
+    if (creemWebhookSecret) {
+      await putSecret("TRADETWIN_WEBHOOK_SECRET", creemWebhookSecret);
+      await putSecret("PACK_WEBHOOK_SECRET", creemWebhookSecret);
+    }
   }
 
   const after = await cf(secretsRoute, "GET");
   const afterNames = Array.isArray(after) ? after.map((x) => x.name) : [];
-  for (const name of [...beforeNames, "TRADETWIN_WALLET", "TRADETWIN_TOKEN_SECRET"]) {
+  for (const name of requiredNames) {
     if (!afterNames.includes(name)) {
       throw new Error(`Worker secret '${name}' missing after synchronization`);
     }
   }
 
-  console.log("buysomething: TradeTwin BSC USDT live checkout secrets verified; existing Worker secrets preserved");
-  return { configured: true, skipped: false };
+  console.log(
+    `buysomething: live checkout secrets verified (web3=${Boolean(wallet)}, creem_card=${Boolean(creemApiKey)}); existing Worker secrets preserved`
+  );
+  return { configured: true, skipped: false, web3: Boolean(wallet), creemCard: Boolean(creemApiKey) };
 }
 
 async function runSelftest() {
@@ -124,17 +163,20 @@ async function runSelftest() {
 
   const s1 = deriveTradetwinTokenSecret({ ADS_WATCH_SECRET: "a".repeat(64) });
   const s2 = deriveTradetwinTokenSecret({ ADS_WATCH_SECRET: "a".repeat(64) });
+  const p1 = derivePackTokenSecret({ ADS_WATCH_SECRET: "a".repeat(64) });
   assert.equal(s1, s2);
   assert.match(s1, /^[0-9a-f]{64}$/);
+  assert.match(p1, /^[0-9a-f]{64}$/);
   assert.notEqual(s1, "a".repeat(64));
+  assert.notEqual(s1, p1);
 
-  // Verify skip when ADS_WALLET absent
+  // Verify skip when ADS_WALLET & CREEM_API_KEY absent
   const skipped = await configureBuysomethingWeb3({});
   assert.equal(skipped.configured, false);
   assert.equal(skipped.skipped, true);
 
-  // Verify Cloudflare PUT sequence preserves existing secrets and never leaks values
-  const secretSet = new Map([["PACK_TOKEN_SECRET", "secret_text"]]);
+  // Verify Cloudflare PUT sequence preserves existing secrets, binds Creem Card + Pack secrets, and never leaks values
+  const secretSet = new Map([["EXISTING_CUSTOM_SECRET", "secret_text"]]);
   const mockFetch = async (url, init = {}) => {
     assert.ok(url.endsWith("/accounts/acc123/workers/scripts/buysomething/secrets"));
     const method = init.method || "GET";
@@ -159,6 +201,8 @@ async function runSelftest() {
     {
       ADS_WALLET: sampleWallet,
       ADS_WATCH_SECRET: "b".repeat(64),
+      CREEM_API_KEY: "creem_live_mock_key_only",
+      CREEM_WEBHOOK_SECRET: "whsec_mock_only",
       CLOUDFLARE_ACCOUNT_ID: "acc123",
       CLOUDFLARE_API_TOKEN: "tok123",
     },
@@ -166,11 +210,24 @@ async function runSelftest() {
     sampleHash
   );
   assert.equal(configured.configured, true);
-  assert.equal(secretSet.has("PACK_TOKEN_SECRET"), true);
-  assert.equal(secretSet.has("TRADETWIN_WALLET"), true);
-  assert.equal(secretSet.has("TRADETWIN_TOKEN_SECRET"), true);
+  assert.equal(configured.creemCard, true);
+  for (const k of [
+    "EXISTING_CUSTOM_SECRET",
+    "TRADETWIN_WALLET",
+    "TRADETWIN_TOKEN_SECRET",
+    "CREEM_API_KEY",
+    "TRADETWIN_PAYMENT_LINK",
+    "TRADETWIN_WEBHOOK_SECRET",
+    "TRADETWIN_PRICE_CENTS",
+    "PACK_PAYMENT_LINK",
+    "PACK_WEBHOOK_SECRET",
+    "PACK_TOKEN_SECRET",
+    "PACK_PRICE_CENTS",
+  ]) {
+    assert.equal(secretSet.has(k), true, `Missing synced secret: ${k}`);
+  }
 
-  console.log("sync_tradetwin_web3 --selftest: PASS (owner hash lock, deterministic subkey, secret preservation)");
+  console.log("sync_tradetwin_web3 --selftest: PASS (owner hash lock, deterministic subkeys, Creem Card + Web3 secret sync)");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

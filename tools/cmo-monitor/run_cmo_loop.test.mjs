@@ -62,20 +62,39 @@ test('summarizeCreemTransactions strictly excludes $0 test rows, partitions 3 SK
       product: 'prod_5wDp6TvjQW1lnPSMG8yypV',
       customer: { email: 'maker@indieapp.dev' },
     },
+    {
+      id: 'tran_live_tt_39',
+      status: 'paid',
+      amount_paid: 3900,
+      refunded_amount: 0,
+      product: 'prod_4ZO9peMeuljWapzBTvjLpa',
+      customer: { email: 'ops@cnc-exporter.cn' },
+    },
+    {
+      id: 'tran_live_pack_29',
+      status: 'paid',
+      amount_paid: 2900,
+      refunded_amount: 0,
+      product: 'prod_3B8Y0pHvBSRI0Thk0Kmcm8',
+      customer: { email: 'buyer@importer.us' },
+    },
   ]);
 
   assert.equal(summary.zeroDollarTestOrPromoOrders, 1);
-  assert.equal(summary.verifiedPaidOrders, 4);
-  assert.equal(summary.verifiedGrossUsd, 566.9);
+  assert.equal(summary.verifiedPaidOrders, 6);
+  assert.equal(summary.verifiedGrossUsd, 634.9);
   assert.equal(summary.refundedUsd, 9);
-  assert.equal(summary.verifiedNetUsd, 557.9);
+  assert.equal(summary.verifiedNetUsd, 625.9);
   assert.deepEqual(summary.byPartition.siteready_core, { paidOrders: 2, netUsd: 29.9 });
   assert.deepEqual(summary.byPartition.siteready_eu_battery_dpp, { paidOrders: 1, netUsd: 499 });
   assert.deepEqual(summary.byPartition.baipiaoji, { paidOrders: 1, netUsd: 29 });
+  assert.deepEqual(summary.byPartition.buysomething, { paidOrders: 2, netUsd: 68 });
   assert.equal(JSON.stringify(summary).includes('private.com'), false);
   assert.equal(JSON.stringify(summary).includes('startup.ai'), false);
   assert.equal(JSON.stringify(summary).includes('ebike-oem.de'), false);
   assert.equal(JSON.stringify(summary).includes('indieapp.dev'), false);
+  assert.equal(JSON.stringify(summary).includes('cnc-exporter.cn'), false);
+  assert.equal(JSON.stringify(summary).includes('importer.us'), false);
 });
 
 test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and scoreboard generation', async () => {
