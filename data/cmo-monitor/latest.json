@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T05:10:50.298Z",
+  "generatedAt": "2026-12-18T12:33:44.271Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,19 +42,19 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 926,
+      "totalReal": 931,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 153,
+      "submitPostViews": 164,
       "statusLookupViews": 0,
-      "vendorCardViews": 153,
+      "vendorCardViews": 164,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 38,
+      "vendorWaitDismissals": 41,
       "adPageViews": 4,
       "postSubmitActionCtrPct": 0
     },
@@ -65,24 +65,24 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2056,
-      "handshakeAndListCalls": 1873,
-      "actualAuditToolCalls": 46,
-      "unsupportedMethodCalls": 137,
-      "ciProbeCallsExcluded": 3038,
+      "externalUnverifiedCalls": 2171,
+      "handshakeAndListCalls": 1976,
+      "actualAuditToolCalls": 51,
+      "unsupportedMethodCalls": 144,
+      "ciProbeCallsExcluded": 3224,
       "byTool": {
-        "initialize": 918,
-        "tools/list": 955,
-        "unsupported_method": 137,
-        "audit_site_readiness": 14,
-        "get_fix_pack_options": 21,
-        "query_agentic_hardware_catalog": 3,
-        "preview_llms_txt": 8
+        "initialize": 970,
+        "tools/list": 1006,
+        "unsupported_method": 144,
+        "audit_site_readiness": 16,
+        "query_agentic_hardware_catalog": 4,
+        "preview_llms_txt": 9,
+        "get_fix_pack_options": 22
       },
       "byClientSignal": {
-        "unknown": 1895,
-        "user_agent:python_runtime": 109,
-        "user_agent:node_runtime": 48,
+        "unknown": 2004,
+        "user_agent:python_runtime": 113,
+        "user_agent:node_runtime": 50,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 2,
         "user_agent:browser_runtime": 1
@@ -128,7 +128,7 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 0
+    "remainingSTier": 1
   },
   "actionsExecuted": [
     "auto_healed_bpj_web3_watch_heartbeat"
