@@ -21,7 +21,8 @@ from collect import private_path, utc  # noqa: E402
 from google_ga4 import DATA, GoogleReader, ReadFailure  # noqa: E402
 
 FLAGSHIP_SITES = (
-    {"id": "agi", "property_id": "541489054", "hosts": ("agiscorecard.com", "source.agiscorecard.com")},
+    {"id": "agi", "property_id": "541489054", "hosts": ("agiscorecard.com",)},
+    {"id": "source", "property_id": "541489054", "hosts": ("source.agiscorecard.com",)},
     {"id": "eco", "property_id": "544688614", "hosts": ("getecoback.com", "www.getecoback.com")},
     {"id": "bpj", "property_id": "547077892", "hosts": ("baipiaoji.com", "www.baipiaoji.com")},
     {"id": "tds", "property_id": "547130808", "hosts": ("thedollscout.com", "www.thedollscout.com")},
@@ -34,6 +35,7 @@ BOT_RESOLUTIONS = (
     "1024x1024",
     "1280x1280",
     "1600x1200",
+    "1600x1600",
 )
 
 DATACENTER_CITIES = (
@@ -47,6 +49,7 @@ DATACENTER_CITIES = (
     "Prineville",
     "Des Moines",
     "Boydton",
+    "Quincy",
 )
 
 BASE_METRICS = (

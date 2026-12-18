@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-18T02:38:14Z",
+ "last_reconciled_at": "2026-12-18T03:33:32Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 51,
-     "handshakeAndListCalls7d": 2070
+     "actualAuditToolCalls7d": 46,
+     "handshakeAndListCalls7d": 1854
     },
     "status": "pre_revenue"
    }
@@ -443,9 +443,10 @@
   },
   {
    "date": "2026-12-18",
-   "at": "2026-12-18T02:38:14Z",
+   "at": "2026-12-18T03:33:32Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
+   "g1_buysomething_usd": 0.0,
    "g1_checkout_starts_7d": 0,
    "g1_badge_verified_7d": 0,
    "g2_us_orders": 0,
@@ -463,22 +464,30 @@
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-17-v26-cashline-expansion",
-  "issued_at": "2026-12-17T15:52:00Z",
-  "cro_last_commit_grade": "C+",
+  "directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
+  "issued_at": "2026-12-18T03:30:00Z",
+  "cro_last_commit_grade": "A",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "revert_commits": [],
-  "mandatory_next_focus": "LIFT global SAMPLE_LOCK_HOLD -> enforce V26 REVENUE_FIRST_CONVERSION_UNLOCK (<=20% SRE Hygiene Cap + >=80% Verified Cash-Line Expansion): (1) [<=20% SRE Hygiene Pre-Step] Fast-clear PROBE_UA headers (run_cmo_loop.mjs, membership_snapshot.mjs, agiscorecard/tools/probe-ua-preload.mjs), agiscorecard/about.html coverage.py --site agi --write, deploy-getecoback.yml Step 92 SHA check, and storage_veto.txt !datenspeicherung / !min/max-speicher / !messwertspeicher allowlist — NEVER let SRE count as today's primary ship; (2) [>=80% Cash Line 1 — GetEcoBack DE €30.83 -> 10x Expansion] Query D1 ecoback-events `ev` real human clicked guides, replace /s?k= toppick & card leaks on active buyer pages (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter, fensterabdichtung-klimaanlage) with verified /dp/ Top-3 cards, expand winning DE `[Model] Test / Ausverkauft Alternativen / [X] qm` high-intent clusters, and verify Google.de GSC URL indexation (not just Bing IndexNow); (3) [Cash Line 2 — SiteReady B2B First-Dollar Unlock] Surface DB_EU.gtm_autonomy_state & sr_edge_funnel_events directly in daily telemetry, purge dead generic support@/info@ bounce sources from gtm_send_queue before safely unpausing SKU-specific SMB battery/BFSG outreach (<3% bounce target; 22 Negative ICP giants strictly blocked), and expand Google GSC indexed buyer pages from 1/44 (/eu-battery) across high-intent DE/EN/ZH QR & BFSG tools; (4) [Cash Line 3 — BaiPiaoJi /submit Anti-Bot Paywall] Permanently ban all cold email to unauthenticated /submit rows, gate free /submit behind Fleet Google OAuth (nofollow queue), and route automated directory submitters/SaaS directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish.",
-  "cro_obedience_rule": "V26 TRUTH-FIRST CASH-LINE EXPANSION (SRE <=20% CAP): Strip BPJ /submit directory-bot spam & non-IDE MCP crawler foam! Cap internal CI/WAF hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across Cash Line 1 (GetEcoBack DE: fix 14/18 /s?k= toppick leaks on D1-clicked guides -> verified /dp/ + scale winning [Model] Test / Alternativen / [X] qm clusters + Google GSC indexation), Cash Line 2 (SiteReady B2B: audit DB_EU.gtm_autonomy_state bounce pause, purge dead generic aliases, target SMB battery/BFSG decision-makers + expand 1/44 Google GSC indexed buyer pages), or Cash Line 3 (BaiPiaoJi /submit: gate free queue behind Google OAuth nofollow & force automated directory submitters onto $29 Creem instant dofollow paywall; ZERO cold emails to /submit rows)."
+  "mandatory_next_focus": "ENFORCE V29 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (<=20% SRE/Workflow Cap + >=80% Verified Revenue/Distribution Ship): (1) [<=20% SRE & Workflow Hygiene] Verify all 8 live rails (incl. buySomethingCardCheckout) and 24h cron health across agi-site & siteready-ai (retrigger ONLY stalled/failed workflows; NEVER double-send daily outreach caps or trigger daily_ecoback_short.yml off-peak 17:00 UTC); (2) [>=80% 5-Engine Expansion & Conversion] Prioritize highest-leverage ship across: Engine 1 GetEcoBack DE/AU (protect /dp/ & fenster-beschlagen-aussen zero-sell guard, push Google.de 2/10->10/10, scale [Model] Test / Alternativen / [X] qm, EnWG § 20a CPA & AU cooling), Engine 2 SiteReady B2B (DB_EU <3% bounce hygiene, monitor human_icp_buyer pre-checkout -> Creem conversion, push GSC 1/44->44/44 & 6h Telegram radar), Engine 3 TheDollScout US (bounded ecoback0d-20 3-order keepalive on existing Google US entry pages only), Engine 4 BuySomething/SourceRadar (keep $29/$39 Creem card green, refresh weekly sample-2026-W*.csv Dataset GEO & convert 230.6s ChatGPT importers), Engine 5 BaiPiaoJi (keep OAuth+$29/$79 paywall, monitor search_empty <25%, wire owner-approved AI SaaS affiliate links on /en/video-quota-planner & /go/*); (3) [Zero-Registration Active Distribution] Keep community_combat_desk.py & 6h Telegram radar read-only for 20s human posting (ZERO auto-posting or fake accounts) and measure 2026-12-31 / 2027-01-01 bets honestly.",
+  "cro_obedience_rule": "V29 (superseding V26 TRUTH-FIRST CASH-LINE EXPANSION) 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (SRE <=20% CAP): Enforce Anti-Bot Constitution (strip fake viewports incl. 1600x1600, DC cities incl. Quincy, BPJ /submit bots & non-IDE MCP crawlers)! Cap CI/WAF/cron hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0h on 25 frozen subsites): (1) GetEcoBack DE/AU (/dp/ protection, winning [Model] Test / Alternativen / [X] qm clusters, Google.de GSC 2/10->10/10, EnWG § 20a CPA, AU cooling), (2) SiteReady B2B (DB_EU <3% bounce hygiene, pre-checkout proof & $79/$499 rescue, GSC 1/44->44/44, 6h Telegram radar), (3) TheDollScout US (bounded ecoback0d-20 3-order keepalive), (4) BuySomething/SourceRadar ($29/$39 Creem card_checkout + weekly sample CSV Dataset GEO), or (5) BaiPiaoJi (OAuth nofollow + $29/$79 Creem paywall, bilingual search <25% empty, /en/video-quota-planner affiliate; ZERO cold emails to /submit rows)."
  },
  "active_rainmaker_playbook": {
   "schema_version": 23,
   "playbook_id": "rainmaker-v25-2026-12-18",
-  "generated_at": "2026-12-18T02:38:14Z",
+  "generated_at": "2026-12-18T03:33:31Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
   "ceo_human_cash_blockers_count": 3,
   "de_winter_uncaptured_models_count": 11
+ },
+ "community_combat_desk": {
+  "generated_at": "2026-12-18T03:33:31Z",
+  "mode": "read_only_human_review",
+  "qualified_cards": 6,
+  "golden_6h_count": 1,
+  "active_48h_count": 1,
+  "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)"
  }
 }

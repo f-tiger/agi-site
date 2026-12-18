@@ -25,6 +25,7 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DIRECTIVE_PATH = os.path.join(ROOT, "data", "opc-ic-directive.json")
 PLAYBOOK_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
+COMBAT_DIGEST_PATH = os.path.join(ROOT, "data", "community-combat-digest.json")
 LEDGER_PATH = os.path.join(ROOT, "data", "opc-okr-ledger.json")
 CMO_PATH = os.path.join(ROOT, "data", "cmo-monitor", "latest.json")
 MONEY_PATH = os.path.join(ROOT, "data", "fleet-money.json")
@@ -91,7 +92,7 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
         "CODE_FREEZE_DISTRIBUTION_ONLY": "MANDATORY 72H STREETLIGHT CODE FREEZE: Zero frontend/template code edits allowed; distribution/ASIN data maintenance only.",
         "NORMAL_EXECUTION": "Proceed with Step 2 (P0->P1->P2->P3) aligned with mandatory_next_focus while strictly obeying forbidden_actions.",
         "ACTIVE_GROWTH_AND_DISTRIBUTION": "ADOPT_AND_SURGICALLY_REFINE: Preserve & compound adopted founder growth assets (14d cold-start grace active); execute mandatory_next_focus across distribution, truth-driven outreach, ASIN coverage, and SKU-partitioned revenue tracking while strictly obeying the 4 hard red lines.",
-        "REVENUE_FIRST_CONVERSION_UNLOCK": "V26 TRUTH-FIRST CASH-LINE EXPANSION (SRE <=20% CAP): Strip BPJ /submit directory-bot spam & non-IDE MCP crawler foam! Cap internal CI/WAF hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across Cash Line 1 (GetEcoBack DE: fix 14/18 /s?k= toppick leaks on D1-clicked guides -> verified /dp/ + scale winning [Model] Test / Alternativen / [X] qm clusters + Google GSC indexation), Cash Line 2 (SiteReady B2B: audit DB_EU.gtm_autonomy_state bounce pause, purge dead generic aliases, target SMB battery/BFSG decision-makers + expand 1/44 Google GSC indexed buyer pages), or Cash Line 3 (BaiPiaoJi /submit: gate free queue behind Google OAuth nofollow & force automated directory submitters onto $29 Creem instant dofollow paywall; ZERO cold emails to /submit rows).",
+        "REVENUE_FIRST_CONVERSION_UNLOCK": "V29 (superseding V26 TRUTH-FIRST CASH-LINE EXPANSION) 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (SRE <=20% CAP): Enforce Anti-Bot Constitution (strip fake viewports incl. 1600x1600, DC cities incl. Quincy, BPJ /submit bots & non-IDE MCP crawlers)! Cap CI/WAF/cron hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0h on 25 frozen subsites): (1) GetEcoBack DE/AU (/dp/ protection, winning [Model] Test / Alternativen / [X] qm clusters, Google.de GSC 2/10->10/10, EnWG § 20a CPA, AU cooling), (2) SiteReady B2B (DB_EU <3% bounce hygiene, pre-checkout proof & $79/$499 rescue, GSC 1/44->44/44, 6h Telegram radar), (3) TheDollScout US (bounded ecoback0d-20 3-order keepalive), (4) BuySomething/SourceRadar ($29/$39 Creem card_checkout + weekly sample CSV Dataset GEO), or (5) BaiPiaoJi (OAuth nofollow + $29/$79 Creem paywall, bilingual search <25% empty, /en/video-quota-planner affiliate; ZERO cold emails to /submit rows).",
     }
     return {
         "present": True,
@@ -110,7 +111,7 @@ def summarize_ic_directive(doc: dict[str, Any]) -> dict[str, Any]:
 
 
 def summarize_rainmaker_playbook(doc: dict[str, Any]) -> dict[str, Any] | None:
-    """Optional bridge for 21:00 V23 Rainmaker playbook into 07:00 Morning CRO ledger."""
+    """Optional bridge for 21:00 Rainmaker playbook into 07:00 Morning CRO ledger."""
     if not doc or not isinstance(doc, dict):
         return None
     ammo1 = doc.get("ammo_1_ceo_15min_cash_unlocks")
@@ -125,6 +126,22 @@ def summarize_rainmaker_playbook(doc: dict[str, Any]) -> dict[str, Any] | None:
         "closing_surgery_exemption_request": doc.get("closing_surgery_exemption_request"),
         "ceo_human_cash_blockers_count": len(ammo1) if isinstance(ammo1, list) else 0,
         "de_winter_uncaptured_models_count": len(step1.get("target_uncaptured_models") or []),
+    }
+
+
+def summarize_community_combat_desk(doc: dict[str, Any]) -> dict[str, Any] | None:
+    """Summarizes read-only Reddit/HN golden-window desk status for all 3 chambers."""
+    if not doc or not isinstance(doc, dict):
+        return None
+    rot = doc.get("weekly_trojan_horse") or {}
+    rec = rot.get("recommended_slot_this_week") or {}
+    return {
+        "generated_at": doc.get("generated_at"),
+        "mode": doc.get("mode", "read_only_human_review"),
+        "qualified_cards": int(doc.get("qualified_cards") or 0),
+        "golden_6h_count": int(doc.get("golden_6h_count") or 0),
+        "active_48h_count": int(doc.get("active_48h_count") or 0),
+        "weekly_trojan_horse_engine": rec.get("engine"),
     }
 
 
@@ -553,6 +570,17 @@ def selftest() -> int:
         }
     )
     assert rm_sum is not None and rm_sum["schema_version"] == 23 and rm_sum["ceo_human_cash_blockers_count"] == 1
+    cd_sum = summarize_community_combat_desk(
+        {
+            "generated_at": "2026-12-18T03:30:00Z",
+            "qualified_cards": 5,
+            "golden_6h_count": 2,
+            "active_48h_count": 3,
+            "weekly_trojan_horse": {"recommended_slot_this_week": {"engine": "BuySomething / SourceRadar"}},
+        }
+    )
+    assert cd_sum is not None and cd_sum["golden_6h_count"] == 2 and "BuySomething" in str(cd_sum["weekly_trojan_horse_engine"])
+    assert "buysomething_sourceradar" in res["G1_b2b_net_usd"]["creem_sku_partitions"]
     print("ok: opc_okr_reconcile selftest passed")
     return 0
 
@@ -565,9 +593,10 @@ def main(argv: list[str]) -> int:
     now_iso = now.isoformat().replace("+00:00", "Z")
     day_str = now.date().isoformat()
 
-    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST, then V23 Rainmaker playbook
+    # Step 1.0: Read Blue-Team IC Supervisor directive FIRST, then Rainmaker playbook & Community Combat Desk
     ic_summary = summarize_ic_directive(_read_json(DIRECTIVE_PATH))
     rm_summary = summarize_rainmaker_playbook(_read_json(PLAYBOOK_PATH))
+    combat_summary = summarize_community_combat_desk(_read_json(COMBAT_DIGEST_PATH))
 
     bets_rc, _ = _run_checker("tools/fleet/check_bets.py")
     master_rc, _ = _run_checker("tools/fleet/check_master_run.py")
@@ -585,6 +614,7 @@ def main(argv: list[str]) -> int:
     snap: dict[str, Any] = {
         "ic_directive": ic_summary,
         "active_rainmaker_playbook": rm_summary,
+        "community_combat_desk": combat_summary,
         **readings,
     }
 
@@ -602,10 +632,13 @@ def main(argv: list[str]) -> int:
         }
         if rm_summary is not None:
             ledger["active_rainmaker_playbook"] = rm_summary
+        if combat_summary is not None:
+            ledger["community_combat_desk"] = combat_summary
         goals = ledger.get("goals") or {}
         for gk in ("G1_b2b_net_usd", "G2_us_associates_keepalive", "G3_de_winter_cashflow", "G4_sre_free_tier_guard"):
             if gk in goals:
                 goals[gk]["current"] = snap[gk]
+        bs_part = ((snap["G1_b2b_net_usd"].get("creem_sku_partitions") or {}).get("buysomething_sourceradar")) or {}
         hist = [h for h in (ledger.get("history") or []) if h.get("date") != day_str]
         hist.append(
             {
@@ -613,6 +646,7 @@ def main(argv: list[str]) -> int:
                 "at": now_iso,
                 "ic_directive_mode": ic_summary.get("directive_mode"),
                 "g1_net_usd": snap["G1_b2b_net_usd"]["verified_net_usd"],
+                "g1_buysomething_usd": bs_part.get("verified_net_usd", 0.0),
                 "g1_checkout_starts_7d": snap["G1_b2b_net_usd"]["leading"]["externalCheckoutStartsOk"],
                 "g1_badge_verified_7d": snap["G1_b2b_net_usd"]["leading"]["badgeVerifiedCount"],
                 "g2_us_orders": snap["G2_us_associates_keepalive"]["ordered_items_180d"],

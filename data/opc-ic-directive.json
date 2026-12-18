@@ -1,55 +1,56 @@
 {
-  "schema_version": "opc-ic-directive-v26-2026-12-17",
-  "directive_id": "ic-2026-12-17-v26-cashline-expansion",
-  "issued_at": "2026-12-17T15:52:00Z",
-  "governance_paradigm": "V26_TRUTH_FIRST_CASH_LINE_EXPANSION",
+  "schema_version": "opc-ic-directive-v29-2026-12-18",
+  "directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
+  "issued_at": "2026-12-18T03:30:00Z",
+  "governance_paradigm": "V29_5ENGINE_ANTIBOT_AND_ACTIVE_DISTRIBUTION",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "sre_budget_cap_pct": 20,
   "require_daily_revenue_bearing_ship": true,
   "strip_bot_and_registry_foam": true,
   "cold_start_grace_days": 14,
-  "cro_last_commit_sha": "d99440f7c65470381ceb77abb569e5cafb33de2a",
-  "cro_last_commit_summary": "Founder & live D1 adversarial audit uncovered why 8 days of V23 tri-cameral execution produced $0.00 B2B revenue: (1) BaiPiaoJi's 920 /submit rows & 151 post-submit views are 85-90%+ unauthenticated SEO directory-submission SaaS & wrapper-farm Playwright bots (@mail.grokbot.com 93, @thereisnomoat.fyi 33, @546899.xyz 28, @agent.qq.com 17; only 6 authenticated_founder rows); (2) SiteReady's 50 MCP actualAuditToolCalls have 0 verified IDE clients (0 cursor/claude/chatgpt/vscode) and come from unknown/python_runtime MCP registry crawlers probing zero-arg tools & invalid_input; (3) SiteReady's DB_EU.gtm_autonomy_state has been auto-paused since 2026-12-16T07:04Z (system_paused=1, rolling-50 bounce 6.0% = 3/50 on generic CN_HK support@ aliases) while Google GSC only indexed 1/44 pages (/eu-battery, which alone drove 1 real organic buyer sr_pricing_cta_clicked); (4) GetEcoBack DE (the ONLY verified cash engine: €30.83 / 20 shipped items) leaks 14/18 (77.8%) real human buyer clicks to amazon.de/s?k= search pages because active D1-clicked guides (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) still have /s?k= on toppick buttons, while global SAMPLE_LOCK_HOLD + 100% CI/WAF SRE busywork blocked all cash-line improvements.",
-  "cro_last_commit_grade": "C+",
+  "cro_last_commit_sha": "bcd1d49064d08fea4bdb941686123c6367992825",
+  "cro_last_commit_summary": "V27+V28 shipped and live-verified across all 5 active engines: (1) GetEcoBack DE/AU fixed decision-page links, Google.de 2/10->10/10 crawl hub, /go.html Shorts bridge, and preserved fenster-beschlagen-aussen zero-Amazon editorial guard; (2) SiteReady AI shipped pre-checkout GS1 QR proof bar + $79/$499 upgrade rescue, SiteFooter EU crawl hub, 6h read-only Reddit/HN -> Telegram push (verified live), and v1.2.0 GitHub Release; (3) TheDollScout US elevated Smiski /dp/ & wired rarity/tracker keepalive; (4) BuySomething/SourceRadar activated live Creem $29/$39 card checkout (card_checkout: true), published sample-2026-W51.csv + Dataset JSON-LD, and joined CMO 4th Creem partition + 8th rail check; (5) BaiPiaoJi gated /submit via OAuth+$29/$79 Creem & fixed bilingual search, while verified-ai-free-tiers cut v2026.12.18 Release.",
+  "cro_last_commit_grade": "A",
   "revert_commits": [],
-  "mandatory_next_focus": "LIFT global SAMPLE_LOCK_HOLD -> enforce V26 REVENUE_FIRST_CONVERSION_UNLOCK (<=20% SRE Hygiene Cap + >=80% Verified Cash-Line Expansion): (1) [<=20% SRE Hygiene Pre-Step] Fast-clear PROBE_UA headers (run_cmo_loop.mjs, membership_snapshot.mjs, agiscorecard/tools/probe-ua-preload.mjs), agiscorecard/about.html coverage.py --site agi --write, deploy-getecoback.yml Step 92 SHA check, and storage_veto.txt !datenspeicherung / !min/max-speicher / !messwertspeicher allowlist — NEVER let SRE count as today's primary ship; (2) [>=80% Cash Line 1 — GetEcoBack DE €30.83 -> 10x Expansion] Query D1 ecoback-events `ev` real human clicked guides, replace /s?k= toppick & card leaks on active buyer pages (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter, fensterabdichtung-klimaanlage) with verified /dp/ Top-3 cards, expand winning DE `[Model] Test / Ausverkauft Alternativen / [X] qm` high-intent clusters, and verify Google.de GSC URL indexation (not just Bing IndexNow); (3) [Cash Line 2 — SiteReady B2B First-Dollar Unlock] Surface DB_EU.gtm_autonomy_state & sr_edge_funnel_events directly in daily telemetry, purge dead generic support@/info@ bounce sources from gtm_send_queue before safely unpausing SKU-specific SMB battery/BFSG outreach (<3% bounce target; 22 Negative ICP giants strictly blocked), and expand Google GSC indexed buyer pages from 1/44 (/eu-battery) across high-intent DE/EN/ZH QR & BFSG tools; (4) [Cash Line 3 — BaiPiaoJi /submit Anti-Bot Paywall] Permanently ban all cold email to unauthenticated /submit rows, gate free /submit behind Fleet Google OAuth (nofollow queue), and route automated directory submitters/SaaS directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish.",
+  "mandatory_next_focus": "ENFORCE V29 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (<=20% SRE/Workflow Cap + >=80% Verified Revenue/Distribution Ship): (1) [<=20% SRE & Workflow Hygiene] Verify all 8 live rails (incl. buySomethingCardCheckout) and 24h cron health across agi-site & siteready-ai (retrigger ONLY stalled/failed workflows; NEVER double-send daily outreach caps or trigger daily_ecoback_short.yml off-peak 17:00 UTC); (2) [>=80% 5-Engine Expansion & Conversion] Prioritize highest-leverage ship across: Engine 1 GetEcoBack DE/AU (protect /dp/ & fenster-beschlagen-aussen zero-sell guard, push Google.de 2/10->10/10, scale [Model] Test / Alternativen / [X] qm, EnWG § 20a CPA & AU cooling), Engine 2 SiteReady B2B (DB_EU <3% bounce hygiene, monitor human_icp_buyer pre-checkout -> Creem conversion, push GSC 1/44->44/44 & 6h Telegram radar), Engine 3 TheDollScout US (bounded ecoback0d-20 3-order keepalive on existing Google US entry pages only), Engine 4 BuySomething/SourceRadar (keep $29/$39 Creem card green, refresh weekly sample-2026-W*.csv Dataset GEO & convert 230.6s ChatGPT importers), Engine 5 BaiPiaoJi (keep OAuth+$29/$79 paywall, monitor search_empty <25%, wire owner-approved AI SaaS affiliate links on /en/video-quota-planner & /go/*); (3) [Zero-Registration Active Distribution] Keep community_combat_desk.py & 6h Telegram radar read-only for 20s human posting (ZERO auto-posting or fake accounts) and measure 2026-12-31 / 2027-01-01 bets honestly.",
   "forbidden_actions": [
-    "ZERO global SAMPLE_LOCK_HOLD freeze across the fleet and ZERO runs where internal CI/WAF/D1 scripts consume >20% effort or substitute for a real Cash-Line Expansion ship.",
-    "ZERO email outreach (V2, V3, or follow-up) to unauthenticated BaiPiaoJi /submit rows (confirmed 85-90%+ SEO directory bots & wrapper farms) and ZERO treating unknown/python_runtime MCP registry crawlers as human IDE demand.",
-    "ZERO blind unpausing of SiteReady DB_EU.gtm_autonomy_state without first purging dead/unverified generic bounce aliases from gtm_send_queue to keep rolling bounce rate strictly <6% (target <3%).",
+    "ZERO global SAMPLE_LOCK_HOLD freeze across the fleet and ZERO runs where internal CI/WAF/D1 scripts consume >20% effort or substitute for a real Cash-Line/Distribution ship (programmatically enforced by cro_sre_cap_24h).",
+    "ZERO automated posting to Reddit/HN, ZERO fake accounts, ZERO new ad spend, ZERO off-peak manual triggers of daily_ecoback_short.yml (17:00 UTC only), and ZERO hours spent on the 25 frozen experimental subsites.",
+    "ZERO email outreach to unauthenticated BaiPiaoJi /submit rows, ZERO cold email to DE_EU jurisdictions (UWG § 7), and ZERO counting fake viewports (incl. 1600x1600), datacenter cities (incl. Quincy), or non-IDE MCP registry crawlers as human demand.",
+    "ZERO blind unpausing of SiteReady DB_EU.gtm_autonomy_state without keeping rolling bounce rate strictly <6% (target <3%).",
     "ZERO tracking cookies, GA4 tags, or external Google Fonts on statutory GS1 Digital Link customer routes /(dpp)/01/* and /(dpp)/p/*, and ZERO persistence of raw customer PII.",
-    "ZERO outreach to any of the 22 excluded Negative ICP giant brands (ecoflow, anker, ankersolix, sigenergy, jackery, bluetti, zendure, byd, huawei, sungrow, growatt, goodwe, deye, catl, sonnen, senec, tesla, bosch-ebike, shimano, giant-bicycles, specialized) or >15-hreflang/tickered public issuers.",
-    "ZERO relaxation of test/verifier assertions (verify_fleet_live.py, sync_asins.py Gate 1-5, check_storage_veto.py), ZERO fabrication of unverified ASINs or lab battery metrics, and ZERO spawning of new domains or thawing 14 frozen experimental subsites."
+    "ZERO outreach to any of the 22 excluded Negative ICP giant brands, ZERO Amazon links on fenster-beschlagen-aussen, ZERO relaxation of test/verifier assertions, and ZERO fabrication of unverified ASINs or metrics."
   ],
   "validated_trend_injection": [
     {
-      "trend_id": "trend-de-clicked-guides-dp-and-model-clusters",
-      "domain": "getecoback.com",
-      "claim": "Live D1 ecoback-events forensics (2026-11-19..2026-12-17): real DE/AT/CH human clicks concentrate on `[Brand/Model] Test` (schmidbauer-infrarotheizung-test, comfee-geraete-test), `[Sold-Out Model] Alternativen` (midea-portasplit-ausverkauft-alternativen), and `[Appliance] [30/40/50] qm` pages — yet 14/18 clicks (incl. toppick buttons!) still dump buyers onto amazon.de/s?k= search pages, producing 0 Direct orders despite 20 indirect shipped items (€30.83). Tomorrow's 2026-12-18 Bundesrat Stromsteuer vote leaves only ~€38-53/yr net tax relief after higher 2027 Umlagen vs €360-540/yr EnWG § 20a switching savings.",
-      "ic_usage_rule": "Fix /s?k= -> verified /dp/ on all D1-clicked buyer guides first, scale high-intent DE `[Model] Test / Alternativen / [X] qm` comparison pages, verify Google GSC indexation, and mount EnWG § 20a tariff comparison tightly under appliance electricity TCO blocks."
+      "trend_id": "trend-v29-5engine-antibot-baseline",
+      "domain": "fleet-wide",
+      "claim": "28-day GA4 + D1 cross-denoising (stripping 90-99% fake viewports incl. 1600x1600, DC cities incl. Quincy, /submit bots, and non-IDE MCP crawlers) confirmed 5 active revenue engines + 1 authority feeder (agiscorecard.com) vs 25 frozen subsites (96-100% bot noise).",
+      "ic_usage_rule": "Allocate 100% growth effort across the 5 active engines + 1 feeder; report raw vs denoised metrics side-by-side over closed UTC windows and use DB_EU human_icp_buyer + GSC + Creem as SiteReady source of truth."
     },
     {
-      "trend_id": "trend-siteready-organic-buyer-intent-vs-cold-bounce",
+      "trend_id": "trend-buysomething-chatgpt-geo-card-unlock",
+      "domain": "source.agiscorecard.com",
+      "claim": "ChatGPT referrals on source.agiscorecard.com average 230.6s engagement (7/9 sessions); Creem Live card checkout ($29 Pack + $39 TradeTwin) and free sample-2026-W51.csv Dataset JSON-LD are now live and monitored on the 4th Creem partition & 8th CMO rail.",
+      "ic_usage_rule": "Compound ChatGPT/Perplexity citations via fresh weekly tariff landed-cost CSV/Dataset drops and track Creem buysomething partition conversions."
+    },
+    {
+      "trend_id": "trend-zero-reg-community-radar-telegram",
       "domain": "siteready.agiscorecard.com",
-      "claim": "Live D1 DB_EU forensics (2026-12-17): gtm_autonomy_state auto-paused at 6.0% rolling bounce (3/50) on generic CN_HK support@ aliases (62 initial sends -> 497 email-scanner prefetches, only 1 WARM_VISITED human, 0 checkouts), whereas Google GSC shows only 1/44 pages indexed (/eu-battery) yet that single organic search entry already generated a real human ICP buyer clicking sr_pricing_cta_clicked ahead of the T-63d (2027-02-18) EU Battery Regulation (EU) 2023/1542 QR/DPP cliff and active BFSG § 14 (EN 301 549 V3.2.1 baseline).",
-      "ic_usage_rule": "Cleanse gtm_send_queue bounce risk before unpausing SKU-specific decision-maker outreach, and aggressively unlock Google GSC indexation + internal authority links from agiscorecard.com onto all DE/EN/ZH EU Battery QR & BFSG buyer generators."
-    },
-    {
-      "trend_id": "trend-bpj-directory-bot-monetization-gate",
-      "domain": "baipiaoji.com",
-      "claim": "Live D1 baipiaoji-hits forensics (2026-12-17): 85-90%+ of the 35-51 daily /submit entries come from automated directory-submission SaaS (@mail.grokbot.com, @thereisnomoat.fyi, @546899.xyz, @agent.qq.com) and Playwright wrapper-site link farms exploiting unauthenticated free submission.",
-      "ic_usage_rule": "Stop emailing /submit bots immediately. Require Google OAuth login for the free nofollow queue and channel automated/commercial submitters to the $29/$79 Creem instant dofollow auto-publish API."
+      "claim": "Read-only HN/Reddit community radar (6h Telegram push + daily community_combat_desk.py) surfaced live high-intent threads (96pt /llms.txt WAF audit & UserWay Magecart breach) within 30 minutes of posting without any auto-posting ban risk.",
+      "ic_usage_rule": "Keep both radar pipelines strictly read-only for 20-30s human manual replies and rotate 1 verified live-data Trojan-Horse original post per week."
     }
   ],
   "owner_high_roi_blockers": [
     "Amazon.de PartnerNet 后台（getecoback-21）：完成 SEPA 银行收款与税务入驻核验，释放已累计的 €30.83（20 件已发货）净佣金提现。",
-    "德国 Verivox / Tarifcheck（Awin / FinanceAds）联盟后台：借 2026-12-18 德国参议院电税表决窗口免费注册并取得获批的 EnWG § 20a 换电推广直链（单笔 €20–€55+ CPA，1 单抵 15 台除湿机佣金）。",
-    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税务表并确认 180 天 3 单保号截止期。"
+    "德国 Verivox / Tarifcheck（Awin / FinanceAds）联盟后台：免费注册取得获批的 EnWG § 20a 换电推广直链（单笔 €20–€55+ CPA）。",
+    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税务表并确认 180 天 3 单保号截止期。",
+    "AI SaaS Affiliate 审批（针对 BaiPiaoJi /en/video-quota-planner 与 /go/*）：在 PartnerStack / FirstPromoter / 官网申请 Runway、HeyGen、Bolt.new、Kling 或 Fish Audio 联盟链接。"
   ],
   "obedience_protocol": {
     "target_executor": "07:00_CRO_SESSION",
-    "sre_cap_rule": "Internal CI/WAF/GA4/D1 maintenance MUST consume <=20% of session budget and MUST NOT substitute for a live Cash-Line Expansion deliverable.",
-    "anti_foam_rule": "Never report unauthenticated BPJ /submit bot counts or non-IDE MCP crawler probes as customer traction.",
-    "founder_exemption_rule": "Adopt founder growth commits intact; never roll back legitimate growth pages/bridges unless one of the 4 hard red lines breaks."
+    "sre_cap_rule": "Internal CI/WAF/GA4/D1 maintenance MUST consume <=20% of session budget and MUST NOT substitute for a live 5-Engine Cash-Line or Active Distribution deliverable (programmatically enforced by cro_sre_cap_24h).",
+    "anti_foam_rule": "Enforce V29 Anti-Bot Constitution: never report fake viewports, DC cities, unauthenticated BPJ /submit bots, or non-IDE MCP crawler probes as customer traction.",
+    "founder_exemption_rule": "Adopt founder and V27/V28/V29 growth commits intact; never roll back legitimate growth assets unless one of the 4 hard red lines breaks."
   }
 }

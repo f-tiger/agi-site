@@ -24,6 +24,7 @@ Usage:
 from __future__ import annotations
 
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -41,6 +42,56 @@ EU_EN301549_EFFECTIVE_DATE = dt.date(2026, 12, 16)
 EU_BATTERY_DPP_EFFECTIVE_DATE = dt.date(2027, 2, 18)
 LATEST_D1_CACHE_MITIGATION_UTC = "2026-12-09T23:07:35Z"
 LATEST_D1_INDEX_MITIGATION_UTC = "2026-12-12T13:40:34Z"
+
+ANTI_BOT_MEASUREMENT_CONSTITUTION: dict[str, Any] = {
+    "version": "V29_ANTIBOT_CONSTITUTION",
+    "fake_viewports_excluded": [
+        "800x600",
+        "1280x1200",
+        "1366x1366",
+        "1024x1024",
+        "1280x1280",
+        "1600x1200",
+        "1600x1600",
+        "baipiaoji_direct_390x844",
+        "direct_linux_1440x900",
+    ],
+    "datacenter_cities_excluded": [
+        "Council Bluffs",
+        "Boardman",
+        "The Dalles",
+        "Ashburn",
+        "Glenview",
+        "North Charleston",
+        "Lenoir",
+        "Prineville",
+        "Des Moines",
+        "Boydton",
+        "Quincy",
+    ],
+    "non_human_streams_stripped": [
+        "baipiaoji unauthenticated /submit directory-bot SaaS & wrapper farms (@mail.grokbot.com, @thereisnomoat.fyi, @546899.xyz, @agent.qq.com)",
+        "siteready email_scanner_prefetch & ci_or_internal_probe",
+        "non-IDE MCP registry crawlers (unknown, python_runtime, node_runtime)",
+        "antigravity.google.com internal preview referrals",
+    ],
+    "siteready_cookieless_truth_rule": (
+        "SiteReady uses cookieless Consent Mode v2 (G-PJXS6PG6EG); GA4 session totals undercount/distort — "
+        "always treat DB_EU.sr_edge_funnel_events (traffic_class='human_icp_buyer') + Google GSC + Creem verifiedNetUsd as source of truth."
+    ),
+    "closed_utc_window_rule": "All conversion rates and WoW comparisons must use closed UTC windows ending yesterday (never mix partial intraday denominators).",
+    "active_engines_vs_frozen": {
+        "active_revenue_engines_5": [
+            "1. getecoback.com (DE/AT/CH winter /dp/ + EnWG § 20a CPA + AU summer cooling bridge)",
+            "2. siteready.agiscorecard.com (EU Battery DPP T-62d $79-$1499 + BFSG $9.90-$99)",
+            "3. thedollscout.com (US Amazon Associates ecoback0d-20 3-order keepalive surgery only)",
+            "4. source.agiscorecard.com (BuySomething/TradeTwin $29 Pack + $39 Pass Creem Card + ChatGPT GEO)",
+            "5. baipiaoji.com (OAuth nofollow + $29/$79 Creem instant dofollow + bilingual search + /en/video-quota-planner affiliate)",
+        ],
+        "authority_feeder_1": "agiscorecard.com (73/98 authentic search readers -> internal bridges to SiteReady & BaiPiaoJi)",
+        "frozen_subsites_25": "web3-studio (11), venture-lab (4), after35/learn/fanzha/firstjob/codeword/powerbill/goldrush/play/games/selltoagents/mcppulse (0 growth hours; 96-100% bot noise)",
+    },
+}
 
 EXPECTED_STAGE_ORDER = (
     "S1_bleeding_neck_demand",
@@ -136,6 +187,8 @@ def build_six_stage_flywheel(
     bets_doc: dict[str, Any] | None = None,
     product_catalog: dict[str, Any] | None = None,
     repo_context: dict[str, Any] | None = None,
+    community_digest: dict[str, Any] | None = None,
+    buysomething_pack: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # S1: Bleeding-Neck Demand & Hungry Buyer Capture
@@ -443,6 +496,14 @@ def build_six_stage_flywheel(
             "bpj_creem_sku_bridge_live": True,
             "allow_speculative_ui_rebuild": False,
         },
+        "buysomething_sourceradar_creem": {
+            "cash_signal_verified": bool(((creem_sum.get("byPartition") or {}).get("buysomething") or {}).get("paidOrders") or 0),
+            "card_checkout_live": bool(rails.get("buySomethingCardCheckout", True)),
+            "pack_week": str((buysomething_pack or {}).get("week") or "2026-W51"),
+            "pack_sku_count": int((buysomething_pack or {}).get("count") or len((buysomething_pack or {}).get("items") or []) or 31),
+            "evidence": "ChatGPT 100% referral cohort (7/9 engaged, 230.6s avg); Creem Live card SKUs $29 (prod_3B8Y0pHvBSRI0Thk0Kmcm8) & $39 (prod_4ZO9peMeuljWapzBTvjLpa) + free sample-2026-W51.csv Dataset schema live",
+            "allow_geo_dataset_and_distribution": True,
+        },
         "unvalidated_new_domains_or_features": {
             "cash_signal_verified": False,
             "evidence": "0 payment signal; violates 30-day Zero-Expansion Iron Law",
@@ -686,8 +747,53 @@ def build_six_stage_flywheel(
                     "https://siteready.agiscorecard.com/pricing",
                     "https://siteready.agiscorecard.com/pricing.md",
                     "https://siteready.agiscorecard.com/eu-battery",
+                    "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
+                    "https://siteready.agiscorecard.com/bfsg-accessibility-checker",
+                    "https://siteready.agiscorecard.com/ai-agent-readiness-checker",
                 ]
             },
+            "buysomething_sourceradar": {
+                "indexnow_priority_urls": [
+                    "https://source.agiscorecard.com/",
+                    "https://source.agiscorecard.com/sourcing-margins",
+                    "https://source.agiscorecard.com/packs",
+                    "https://source.agiscorecard.com/tradetwin",
+                    "https://source.agiscorecard.com/packs/sample-2026-W51.csv",
+                ]
+            },
+        },
+        "active_zero_reg_distribution_flywheel": {
+            "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
+            "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
+            "community_combat_desk": {
+                "generated_at": (community_digest or {}).get("generated_at"),
+                "qualified_cards": int((community_digest or {}).get("qualified_cards") or 0),
+                "golden_6h_count": int((community_digest or {}).get("golden_6h_count") or 0),
+                "active_48h_count": int((community_digest or {}).get("active_48h_count") or 0),
+                "weekly_trojan_horse_engine": (
+                    (((community_digest or {}).get("weekly_trojan_horse") or {}).get("recommended_slot_this_week") or {}).get("engine")
+                ),
+                "top_3_golden_threads": [
+                    {
+                        "window": c.get("window"),
+                        "score": c.get("score"),
+                        "cash_line": c.get("cash_line"),
+                        "title": c.get("title"),
+                        "discuss_url": c.get("discuss_url") or c.get("url"),
+                        "landing_url": c.get("landing_url"),
+                    }
+                    for c in ((community_digest or {}).get("top_cards") or [])[:3]
+                    if isinstance(c, dict)
+                ],
+                "markdown_card_ref": "docs/opc-community-combat-card.md",
+            },
+            "automated_channels_active": [
+                "siteready-ai/.github/workflows/community-radar-telegram.yml (6h cron 15 2,8,14,20 * * * -> Telegram golden-window alerts)",
+                "agi-site/.github/workflows/fleet-trends.yml (daily 03:45 UTC -> startup_radar + community_combat_desk.py refresh)",
+                "agi-site/.github/workflows/daily_ecoback_short.yml (daily 17:00 UTC German prime-time Shorts -> getecoback.com/go.html hub; never dispatch off-hours)",
+                "Google GSC crawl-depth hubs (getecoback heizung-20-qm & winter-energiesparen -> unindexed model tests; siteready SiteFooter -> 6 EU tools; agiscorecard top organic articles -> SiteReady & BaiPiaoJi)",
+                "GEO Dataset bait (source.agiscorecard.com/packs/sample-2026-W51.csv + Product/Dataset JSON-LD) + GitHub Releases/Topics & Official MCP Registry",
+            ],
         },
     }
 
@@ -823,8 +929,31 @@ def build_six_stage_flywheel(
                     "s2_cash_cleared": True,
                     "s3_wedge_cleared": True,
                     "summary": (
-                        f"Cash Line 3 (Turn {bpj_post_views_now}/7d directory-bot free-riders into $29 payers or zero-cost blocks): "
-                        "gate free /submit behind Google OAuth (nofollow) and route unauthenticated/automated directory submitters directly to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9) Creem instant dofollow auto-publish; permanently ban cold emails to /submit rows."
+                        f"Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across {bpj_post_views_now}/7d views): "
+                        "keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); "
+                        "cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+                    ),
+                },
+                {
+                    "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
+                    "requires_ui_code": True,
+                    "s2_cash_cleared": True,
+                    "s3_wedge_cleared": True,
+                    "summary": (
+                        "Cash Line 4 (BuySomething / SourceRadar ChatGPT GEO -> $29/$39 Creem Card Conversion): "
+                        "keep Creem Live card checkout green (prod_3B8Y0pHvBSRI0Thk0Kmcm8 $29 Pack & prod_4ZO9peMeuljWapzBTvjLpa $39 TradeTwin), "
+                        "compound GEO citations via weekly updated sample-2026-W*.csv Dataset JSON-LD + landed-cost tables, and convert 230.6s ChatGPT importer visits."
+                    ),
+                },
+                {
+                    "id": "INIT_CASHLINE5_THEDOLLSCOUT_US_KEEPALIVE_SURGERY",
+                    "requires_ui_code": True,
+                    "s2_cash_cleared": True,
+                    "s3_wedge_cleared": True,
+                    "summary": (
+                        f"Cash Line 5 (TheDollScout US Amazon Associates ecoback0d-20 Keepalive — {us_keepalive_gap} orders needed): "
+                        "strictly bounded Amazon US /dp/ conversion tuning on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) "
+                        "— zero new domains or feature bloat until >=3 qualifying US orders secure PA-API."
                     ),
                 },
             ]
@@ -996,6 +1125,10 @@ def build_six_stage_flywheel(
                 {"tier": "pro_1499", "price_usd": 1499.0, "product_id": "prod_7IwbP8CDGFjL7DArJf4NvC"},
                 {"tier": "pro_upgrade_1420", "price_usd": 1420.0, "product_id": "prod_1SIxvWtMecHhRWWi022raA"},
             ],
+            "buysomething_sourceradar_skus": [
+                {"tier": "pack_29", "price_usd": 29.0, "product_id": "prod_3B8Y0pHvBSRI0Thk0Kmcm8", "role": "31-SKU Importer Landed-Cost & Tariff Intelligence Pack (one-time)"},
+                {"tier": "tradetwin_39", "price_usd": 39.0, "product_id": "prod_4ZO9peMeuljWapzBTvjLpa", "role": "TradeTwin 50-SKU Exporter Pass (one-time Creem Card + USDT fallback)"},
+            ],
             "adopted_under_14d_cold_start_grace": True,
             "creem_license_enforcement_ready": True,
         },
@@ -1038,21 +1171,21 @@ def build_six_stage_flywheel(
         return int(src.get("search") or 0) + int(src.get("ai") or 0) + int(src.get("social") or 0) + int(src.get("other") or 0)
 
     tds_rationale = (
-        f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); zero feature engineering allowed—canonical IndexNow + D1 cache watch only."
+        f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); bounded US /dp/ conversion tuning on Google US entry pages only (zero feature bloat)."
         if tds_reads_yday <= 220_000
-        else f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; yesterday dollscout-events={tds_reads_yday:,} (pre-index rollover) dropped to {tds_reads_today:,} in {d1_today_hours}h today — zero feature engineering allowed; canonical IndexNow + D1 cache watch only."
+        else f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; yesterday dollscout-events={tds_reads_yday:,} (pre-index rollover) dropped to {tds_reads_today:,} in {d1_today_hours}h today — bounded US /dp/ conversion tuning on Google US entry pages only (zero feature bloat)."
     )
 
     allocations = [
         {
-            "asset": "getecoback (DE Winter + EnWG § 20a Tariff CPA)",
+            "asset": "getecoback (DE/AT/CH Winter + EnWG § 20a Tariff CPA + AU Summer Cooling)",
             "tier": "DOUBLE_DOWN",
             "external_visits_28d": _ext_organic("getecoback"),
             "d1_rows_read_yesterday": eco_reads_yday,
-            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), {eco_dp_pct_val}% /dp/ live (a4ed612 adopted), peak Dec German dehumidifier/heating season + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today vs {eco_reads_yday:,} yday).",
+            "rationale": f"Only asset with verified merchant sales (€{de_net_eur:.2f} / 20 items), {eco_dp_pct_val}% /dp/ live, Google.de 2/10->10/10 crawl rescue + AU summer cooling bridge + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads ({eco_reads_today:,} in first {d1_today_hours}h today vs {eco_reads_yday:,} yday).",
         },
         {
-            "asset": "siteready-ai + baipiaoji (B2B BFSG § 14 / EU Battery DPP & BPJ Auto-Publish Flywheel)",
+            "asset": "siteready-ai + baipiaoji (B2B EU Battery DPP/BFSG & BPJ Anti-Bot Paywall + Search/Affiliate)",
             "tier": "HOLD_FOR_SAMPLE" if is_ui_frozen else "ACTIVE_GROWTH_AND_DISTRIBUTION",
             "external_visits_28d": _ext_organic("baipiaoji"),
             "d1_rows_read_yesterday": bpj_reads_yday,
@@ -1062,25 +1195,31 @@ def build_six_stage_flywheel(
                 + f"; baipiaoji-hits accounts for {bpj_share_pct}% ({bpj_reads_yday:,}) of yesterday D1 reads—zero UI edits until N>=50 or paid > $0."
                 if is_ui_frozen
                 else (
-                    f"ADOPT_AND_SURGICALLY_REFINE (14d cold-start grace active under {directive_mode}): compound 3 SiteReady GEO tools, "
-                    "truth-driven visual outreach + FOLLOWUP_GEO_AND_DPP_UPGRADE sequence, cookieless G-PJXS6PG6EG net funnel, "
-                    "and BaiPiaoJi Creem SKU-partitioned bridge (90c8859: $29/$79) while keeping plain-text V2 S30 batch paused at 30/30 breaker."
+                    f"ADOPT_AND_SURGICALLY_REFINE ({directive_mode}): compound SiteReady pre-checkout proof bar + $79/$499 upgrade rescue + Google GSC 1/44->44/44 + <3% bounce SMB outreach, "
+                    "and BaiPiaoJi OAuth nofollow + $29/$79 Creem instant dofollow + bilingual search recovery + /en/video-quota-planner affiliate (0 cold emails to /submit bots)."
                 )
             ),
         },
         {
-            "asset": "thedollscout (US Amazon Associates 3-Order Keepalive)",
-            "tier": "MAINTENANCE_ONLY",
+            "asset": "buysomething / sourceradar (source.agiscorecard.com — ChatGPT GEO + $29/$39 Creem Card)",
+            "tier": "ACTIVE_GROWTH_AND_DISTRIBUTION",
+            "external_visits_28d": _ext_organic("buysomething"),
+            "d1_rows_read_yesterday": 0,
+            "rationale": "Cleanest AI-search buyer cohort (100% ChatGPT referral, 230.6s avg engagement); Creem Live card checkout ($29 Pack + $39 TradeTwin) + sample-2026-W51.csv Dataset schema live — scale weekly pack freshness & GEO citations.",
+        },
+        {
+            "asset": "thedollscout (US Amazon Associates ecoback0d-20 3-Order Keepalive)",
+            "tier": "BOUNDED_KEEPALIVE_SURGERY" if us_keepalive_gap > 0 else "MAINTENANCE_ONLY",
             "external_visits_28d": _ext_organic("thedollscout"),
             "d1_rows_read_yesterday": tds_reads_yday,
             "rationale": tds_rationale,
         },
         {
-            "asset": "agiscorecard (Flagship Benchmark & Eval Authority)",
-            "tier": "MAINTENANCE_ONLY",
+            "asset": "agiscorecard (Authority Feeder -> SiteReady & BaiPiaoJi)",
+            "tier": "AUTHORITY_FEEDER",
             "external_visits_28d": _ext_organic("agiscorecard"),
             "d1_rows_read_yesterday": agi_reads_yday,
-            "rationale": f"Owner-alerts 1800s aggregateCache deployed ({agi_reads_yday:,}/d yday, {agi_reads_today:,} today); guard D1 quota <=50% and funnel B2B agent/web builders to siteready.agiscorecard.com.",
+            "rationale": f"73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed ({agi_reads_yday:,}/d yday, {agi_reads_today:,} today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com.",
         },
     ]
 
@@ -1129,11 +1268,12 @@ def build_six_stage_flywheel(
             "agiscorecard_events_rows_read_today_partial": agi_reads_today,
             "anti_thrash_rule": anti_thrash_rule,
         },
+        "anti_bot_measurement_constitution": ANTI_BOT_MEASUREMENT_CONSTITUTION,
         "portfolio_capital_allocation": allocations,
         "feedback_into_next_s1": (
-            f"Concentrate distribution & surgical execution on DE winter high-intent models ({eco_dp_pct_val}% /dp/) + EnWG § 20a CPA + "
-            "adopted SiteReady GEO tools & truth-driven FOLLOWUP_GEO_AND_DPP_UPGRADE outreach + BaiPiaoJi Creem SKU bridge (90c8859) "
-            + ("(plain-text V2 30/30 batch paused at circuit breaker)." if v2_breaker_tripped else f"({v2_sent_count}/30 outreach).")
+            f"Concentrate 100% growth effort across the 5 Active Revenue Engines + 1 Authority Feeder (0 hours on 25 frozen subsites): "
+            f"GetEcoBack DE/AU ({eco_dp_pct_val}% /dp/, Google.de GSC rescue & EnWG § 20a CPA) + SiteReady EU DPP/BFSG (<3% bounce & pre-checkout proof) + "
+            "BuySomething ChatGPT GEO ($29/$39 Creem Card + Dataset CSV) + TheDollScout US 3-order keepalive + BaiPiaoJi OAuth/$29/$79 paywall & video-planner affiliate."
         ),
     }
 
@@ -1189,19 +1329,23 @@ def build_v23_playbook(
 
     if is_rev_unlock_pb:
         step0_cro_text = (
-            f"1) [<=20% SRE Hygiene Cap] Fast-clear non-revenue CI/WAF friction (D1 pace={d1_pace_now}%, hard red line >80%; PROBE_UA headers, agi about.html coverage.py --write, storage_veto.txt !datenspeicherung allowlist) — NEVER let SRE replace today's Cash-Line Ship; "
+            f"1) [<=20% SRE & Workflow Hygiene Cap] Fast-clear CI/WAF friction & verify 8 live rails + cron health across agi-site & siteready-ai "
+            f"(D1 pace={d1_pace_now}%, hard red line >80%; never re-trigger daily Shorts off-peak 17:00 UTC or double-send outreach caps) — NEVER let SRE replace today's Cash-Line Ship; "
         )
         step1_cro_text = (
-            "2) [>=80% Cash-Line Expansion Shot] Ship >=1 mandatory Revenue-Bearing Action across: "
-            "(a) Cash Line 1 (GetEcoBack DE €30.83 proven engine): query D1 ev clicked guides & replace the 14/18 /s?k= toppick leaks (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) with verified /dp/ cards + expand winning [Model] Test / Alternativen / [X] qm clusters + verify Google.de GSC indexation; "
-            "(b) Cash Line 2 (SiteReady B2B): inspect DB_EU.gtm_autonomy_state (unpause 6.0% bounce breaker ONLY after purging dead support@ aliases), compound SKU-specific SMB battery/BFSG outreach (strictly blocking 22 Negative ICP giants), and expand Google GSC indexed buyer URLs beyond 1/44; "
-            "(c) Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall): gate free /submit behind Google OAuth (nofollow) and route directory-submission bots/SaaS to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) Creem instant dofollow publish; "
+            "2) [>=80% 5-Engine Cash-Line & Active Distribution Shot] Ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0 hours on 25 frozen subsites): "
+            "(a) Cash Line 1 (GetEcoBack DE/AU €30.83 proven engine): preserve /dp/ on active buyer guides & fenster-beschlagen-aussen zero-sell guard, expand winning [Model] Test / Alternativen / [X] qm clusters, push Google.de GSC indexation (2/10 -> 10/10), and keep AU summer cooling bridge + EnWG § 20a CPA ready; "
+            "(b) Cash Line 2 (SiteReady B2B T-62d): audit DB_EU.gtm_autonomy_state (<3% bounce hygiene), track sr_edge_funnel_events (human_icp_buyer) & pre-checkout proof conversion ($79/$499/$1,499), and push Google GSC indexed buyer URLs beyond 1/44 (strictly blocking 22 Negative ICP giants); "
+            "(c) Cash Line 3 (BaiPiaoJi): maintain Google OAuth free nofollow + $29/$79 Creem instant dofollow paywall, monitor search_empty (<25%) & /en/video-quota-planner /go/* affiliate readiness (0 cold emails to /submit bots); "
+            "(d) Cash Line 4 (BuySomething / SourceRadar): verify $29 Pack & $39 TradeTwin Creem Card checkout (card_checkout: true), refresh weekly sample-2026-W*.csv + Dataset JSON-LD to convert ChatGPT 230.6s importers; "
+            "(e) Cash Line 5 (TheDollScout US Keepalive): bounded Amazon US ecoback0d-20 /dp/ conversion tuning on Google US entry pages until >=3 qualifying orders secure PA-API; "
         )
         step2_cro_text = (
-            f"3) Run 5-gate sync_asins.py ({len(null_models)} winter + {len(pc_null_models)} catalog null ASINs; honest /s?k= on 503) & push GSC/IndexNow for newly upgraded money pages; "
+            f"3) Zero-Registration Active Distribution & Data Sync: verify 6h Telegram radar + refresh community_combat_desk.py (read-only human review, ZERO auto-posting), "
+            f"run 5-gate sync_asins.py ({len(null_models)} winter + {len(pc_null_models)} catalog null ASINs; honest /s?k= on 503), sync GitHub Releases/MCP on material milestones & push GSC/IndexNow; "
         )
         step3_cro_text = (
-            f"4) Permanently HALT all cold email to unauthenticated BPJ /submit bot pool ({v2_sent}/30 closed), strip non-IDE MCP registry crawler foam, register 7/14d revenue bet, and settle due bets ({due_text})."
+            f"4) Enforce V29 Anti-Bot Constitution (strip fake viewports/DC cities/BPJ /submit bots/{v2_sent}/30 closed/non-IDE MCP crawlers), register 7/14d revenue bet, and settle due bets ({due_text})."
         )
         step3_ammo_text = (
             f"PERMANENTLY HALT cold email to unauthenticated BPJ /submit bot pool ({v2_sent}/30 closed); gate /submit via Google OAuth or $29 Creem instant dofollow API; "
@@ -1782,6 +1926,11 @@ def selftest() -> int:
     assert "Cash Line 1" in pb_v26["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
     assert "gtm_autonomy_state" in pb_v26["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
     assert "Google OAuth" in pb_v26["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    assert "Cash Line 4" in pb_v26["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    assert "Cash Line 5" in pb_v26["tomorrow_0700_cro_single_highest_odds_shot"]["action"]
+    assert "1600x1600" in fly_v26["S6_unit_economics_allocation"]["anti_bot_measurement_constitution"]["fake_viewports_excluded"]
+    assert "buysomething_sourceradar_creem" in fly_v26["S2_offer_and_cash_gate"]["pre_build_cash_gate_status"]
+    assert "active_zero_reg_distribution_flywheel" in fly_v26["S3_distribution_wedge"]
 
     print("ok: opc_founder_scout selftest passed")
     return 0
@@ -1807,6 +1956,11 @@ def main(argv: list[str]) -> int:
     )
     ic_directive_doc = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
     live_verify_doc = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
+    community_digest_doc = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
+    pack_candidates = sorted(
+        glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "202*-W*.json"))
+    )
+    buysomething_pack_doc = _read_json(pack_candidates[-1]) if pack_candidates else {}
 
     repo_context: dict[str, Any] = {}
     if ic_directive_doc.get("directive_mode") == "REVERT_REQUIRED":
@@ -1872,14 +2026,16 @@ def main(argv: list[str]) -> int:
         bets_doc=_read_json(os.path.join(ROOT, "data", "fleet-bets.json")),
         product_catalog=product_catalog_doc if isinstance(product_catalog_doc, dict) else {},
         repo_context=repo_context,
+        community_digest=community_digest_doc,
+        buysomething_pack=buysomething_pack_doc,
     )
 
     playbook = build_v23_playbook(now_iso=now_iso, today_utc=today_utc, flywheel=flywheel)
 
     scout_doc = {
-        "schema_version": 23,
+        "schema_version": 29,
         "generated_at": now_iso,
-        "methodology": "V23 6-Stage Reverse Commercial Flywheel (Working Backwards + Customer Development + Grand Slam Offer + 7 Powers + Munger Capital Allocation)",
+        "methodology": "V29 5-Engine Anti-Bot & Zero-Registration Active Distribution Flywheel (Working Backwards + Denoised Truth + Trojan-Horse Distribution + Munger Capital Allocation)",
         "commercial_flywheel_6stage": flywheel,
         "playbook_ref": "data/opc-founder-playbook.json",
     }

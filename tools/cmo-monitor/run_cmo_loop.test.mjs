@@ -246,6 +246,12 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
         status: 200,
       });
     }
+    if (u === 'https://source.agiscorecard.com/api/tradetwin/status') {
+      return new Response(JSON.stringify({ configured: true, card_checkout: true }), { status: 200 });
+    }
+    if (u === 'https://source.agiscorecard.com/api/pack/status') {
+      return new Response(JSON.stringify({ configured: true, card_checkout: true }), { status: 200 });
+    }
     if (u === 'https://api.indexnow.org/indexnow') {
       indexNowPushes += 1;
       return new Response('', { status: 202 });
@@ -265,6 +271,7 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.equal(web3WatchHealed, true);
   assert.equal(indexNowPushes, 1);
   assert.deepEqual(first.report.railHealth.alerts, []);
+  assert.equal(first.report.railHealth.rails.buySomethingCardCheckout, true);
   assert.equal(first.report.d1.submitFunnel7d.postSubmitActionCtrPct, 20);
   assert.equal(first.report.d1.siteReadyMcp7d.externalUnverifiedCalls, 9);
   assert.equal(first.report.d1.siteReadyMcp7d.handshakeAndListCalls, 7);
@@ -277,6 +284,7 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
   assert.match(first.scoreboardMd, /Creem Partition: Core Audit/);
   assert.match(first.scoreboardMd, /Creem Partition: EU Battery DPP/);
   assert.match(first.scoreboardMd, /Creem Partition: BaiPiaoJi/);
+  assert.match(first.scoreboardMd, /Creem Partition: SourceRadar/);
 
   // Second run must NOT re-push unchanged IndexNow fingerprint
   const second = await runCmoLoop({ env, outDir: tmpDir, fetchImpl: mockFetch });

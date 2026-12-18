@@ -640,6 +640,29 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
   if (!ecoHealthy) alerts.push('getecoback_affiliate_tag_missing_or_down');
   if (!tdsHealthy) alerts.push('thedollscout_affiliate_tag_missing_or_down');
 
+  // 4. BuySomething / SourceRadar ($29 Importer Pack & $39 TradeTwin Creem Card Checkout)
+  let buySomethingCardHealthy = false;
+  try {
+    const [ttRes, packRes] = await Promise.all([
+      fetchImpl('https://source.agiscorecard.com/api/tradetwin/status', {
+        headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetchImpl('https://source.agiscorecard.com/api/pack/status', {
+        headers: { Accept: 'application/json', 'User-Agent': PROBE_UA },
+        signal: AbortSignal.timeout(10000),
+      }),
+    ]);
+    const ttJson = ttRes.ok ? await ttRes.json().catch(() => null) : null;
+    const packJson = packRes.ok ? await packRes.json().catch(() => null) : null;
+    buySomethingCardHealthy = Boolean(
+      ttJson?.configured && ttJson?.card_checkout && packJson?.configured && packJson?.card_checkout
+    );
+  } catch {
+    buySomethingCardHealthy = false;
+  }
+  if (!buySomethingCardHealthy) alerts.push('buysomething_creem_card_checkout_down');
+
   return {
     rails: {
       bpjDualRail990: bpjHealthy,
@@ -649,6 +672,7 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
       agentReady301Consolidation: agentReady301Ok,
       ecoBackAmazonDe: ecoHealthy,
       theDollScoutAmazonUs: tdsHealthy,
+      buySomethingCardCheckout: buySomethingCardHealthy,
     },
     actionsTaken,
     alerts,
@@ -1063,7 +1087,7 @@ export function renderScoreboardMarkdown(report) {
     `| └─ MCP Caller Signals (\`byClientSignal\`) | ${clientSignalSummary} | Self-declared \`client_info:*\` & \`user_agent:*\` heuristics |`,
     `| S-Tier 1-to-1 Founder Outreach (\`${CAMPAIGN_ID}\`) | Total Sent (All): **${report.outreach?.alreadySentTotal ?? 0}** / V2 Sent: **${report.outreach?.campaignSent ?? 0}** / Remaining: **${report.outreach?.remainingSTier ?? sub.sTierUnsentReady ?? 0}** (Mode: \`${report.outreach?.mode || 'standby'}\`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |`,
     '',
-    '## 3. 4-Site Payment & Affiliate Rail Health',
+    '## 3. 5-Engine Payment & Affiliate Rail Health',
     '',
     '| Property / Rail | Status |',
     '| --- | --- |',
@@ -1073,6 +1097,7 @@ export function renderScoreboardMarkdown(report) {
     `| \`agentready.agiscorecard.com\` 301 Consolidation (\`?url=\` passthrough) | **${badge(r.agentReady301Consolidation)}** |`,
     `| \`getecoback.com\` Amazon DE Affiliate (\`getecoback-21\`) | **${badge(r.ecoBackAmazonDe)}** |`,
     `| \`thedollscout.com\` Amazon US Affiliate (\`ecoback0d-20\`) | **${badge(r.theDollScoutAmazonUs)}** |`,
+    `| \`source.agiscorecard.com\` Creem Card Checkout ($29 Pack + $39 TradeTwin) | **${badge(r.buySomethingCardCheckout)}** |`,
     '',
   ].join('\n');
 }

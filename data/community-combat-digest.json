@@ -1,100 +1,249 @@
 {
-  "generated_at": "2026-12-18T02:36:58.257693Z",
+  "generated_at": "2026-12-18T03:33:31Z",
   "mode": "read_only_human_review",
-  "total_scanned": 10,
-  "qualified_cards": 7,
+  "live_fetch_enabled": true,
+  "live_fetch_errors": [],
+  "total_scanned": 83,
+  "qualified_cards": 6,
+  "golden_6h_count": 1,
+  "active_48h_count": 1,
   "top_cards": [
     {
-      "thread_id": "serp_hn_50940584",
+      "thread_id": "hn_50946037",
+      "source": "hn/ai-shopping-llms",
+      "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
+      "url": "https://geoseotest.com/en/guides/ai-crawler-llms-txt-benchmark-2026",
+      "discuss_url": "https://news.ycombinator.com/item?id=50946037",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 78,
+      "window": "GOLDEN_6H",
+      "age_hours": 1.3,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
+    },
+    {
+      "thread_id": "hn_50940584",
       "source": "hn/wcag-overlay",
       "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
       "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+      "discuss_url": "https://news.ycombinator.com/item?id=50940584",
       "rule_id": "siteready_overlay_breach",
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 73,
       "window": "ACTIVE_48H",
-      "age_hours": 7.8,
-      "reply_hint": "Peer engineering pointer on BFSG / EAA compliance: Runtime JS overlay widgets (UserWay, accessiBe, EqualWeb) mutate the DOM post-hydration without fixing underlying SSR markup or cookie-modal keyboard focus traps, while adding ~300KB third-party script weight. Patch theme templates directly: add explicit <label for> bindings, aria-label on icon buttons, WCAG 2.2 AA focus management in modals, and a statutory accessibility statement.",
+      "age_hours": 8.7,
+      "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
     {
-      "thread_id": "serp_hn_45549246",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "The European Accessibility Act Will Make the Web Better for Everyone",
-      "url": "https://denodell.com/blog/a-better-web-for-everyone-everywhere",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
-      "window": "ARCHIVE",
-      "age_hours": 10380.6,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      "thread_id": "hn_50859029",
+      "source": "hn/ai-shopping-llms",
+      "title": "Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)",
+      "url": "https://www.nitroserp.com/blog/ai-crawler-robots-txt-llms-txt-adoption-study-2026",
+      "discuss_url": "https://news.ycombinator.com/item?id=50859029",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 54,
+      "window": "WEEKLY",
+      "age_hours": 150.7,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
-      "thread_id": "serp_hn_44406463",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "The European Accessibility Act enters into force",
-      "url": "https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-act-enters-force-2025-06-27_en",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
-      "window": "ARCHIVE",
-      "age_hours": 12897.2,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      "thread_id": "hn_50855794",
+      "source": "hn/ai-shopping-llms",
+      "title": "Things I Find Dumb About llms.txt",
+      "url": "https://toast.al/posts/techlore/2026-12-09_llms-txt-wtf/",
+      "discuss_url": "https://news.ycombinator.com/item?id=50855794",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 54,
+      "window": "WEEKLY",
+      "age_hours": 154.5,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
-      "thread_id": "serp_hn_44119516",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "Show HN: European Accessibility Act – Simple CLI Checker",
-      "url": "https://github.com/be-lenka/be-a11y",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
+      "thread_id": "hn_50807826",
+      "source": "hn/ai-shopping-llms",
+      "title": "Do AI bots read llms.txt, Markdown alternates, SKILL.md, or MCP?",
+      "url": "https://tornikeo.com/do-ai-bots-read-llms-txt-markdown-mcp/",
+      "discuss_url": "https://news.ycombinator.com/item?id=50807826",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 13639.5,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      "age_hours": 230.3,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
-      "thread_id": "serp_hn_43891426",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "The European Accessibility Act: what businesses and app developers need to know",
-      "url": "https://abra.ai/blog/the-european-accessibility-act-what-businesses-and-app-developers-need-to-know",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
+      "thread_id": "hn_50766634",
+      "source": "hn/ai-shopping-llms",
+      "title": "Audit of 100 Show HN apps: 36% have /llms.txt, only 23% enforce DMARC",
+      "url": "https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/",
+      "discuss_url": "https://news.ycombinator.com/item?id=50766634",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 14208.2,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
-    },
-    {
-      "thread_id": "serp_hn_42950439",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "The European Accessibility Act for websites and apps",
-      "url": "https://martijnhols.nl/blog/the-european-accessibility-act-for-websites-and-apps",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
-      "window": "ARCHIVE",
-      "age_hours": 16330.6,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
-    },
-    {
-      "thread_id": "serp_hn_41853254",
-      "source": "hn/eaa-bfsg-wcag",
-      "title": "The European Accessibility Act 2025: It May Apply to Your Website",
-      "url": "https://kinsta.com/blog/european-accessibility-act/",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 53,
-      "window": "ARCHIVE",
-      "age_hours": 19037.2,
-      "reply_hint": "Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Theme korrigieren: aria-label an Icon-Buttons, explizite <label for>-Verknüpfungen an Formularen, ESC/Tab-Fokusführung im Consent-Modal sowie eine maschinenlesbare Barrierefreiheitserklärung.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      "age_hours": 318.8,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     }
   ],
-  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 7.8h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Link: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/\n   Peer Hint: Peer engineering pointer on BFSG / EAA compliance: Runtime JS overlay widgets (UserWay, accessiBe, EqualWeb) mutate the DOM post-hydration without fixing underlying SSR markup or cookie-modal keyboard focus traps, while adding ~300KB third-party script weight.\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [ARCHIVE | 53pt | SiteReady AI ($29/$99 BFSG)] (hn/eaa-bfsg-wcag, 10380.6h ago)\n   Title: The European Accessibility Act Will Make the Web Better for Everyone\n   Link: https://denodell.com/blog/a-better-web-for-everyone-everywhere\n   Peer Hint: Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Them\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [ARCHIVE | 53pt | SiteReady AI ($29/$99 BFSG)] (hn/eaa-bfsg-wcag, 12897.2h ago)\n   Title: The European Accessibility Act enters into force\n   Link: https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-act-enters-force-2025-06-27_en\n   Peer Hint: Technischer Hinweis zum BFSG / EN 301 549: Laufzeit-JS-Overlays (UserWay, accessiBe, EqualWeb) beheben keine fehlenden nativen DOM-Labels im initialen HTML und scheitern oft an Tastaturfokus-Fallen im Cookie-Banner (~300 KB Zusatzskript). Besser direkt im Them\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+  "weekly_trojan_horse": {
+    "rotation_week": "2026-W51",
+    "recommended_slot_this_week": {
+      "engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
+      "target_boards": [
+        "r/smiski",
+        "r/PopMart",
+        "r/Designertoys"
+      ],
+      "headline": "Blind-box secret pull math (1:72 & 1:144): how many loose boxes it takes to hit 50% odds + quick authenticity checklist",
+      "evidence_url": "https://thedollscout.com/rarity",
+      "live_facts": [
+        "Independent loose pulls follow 1 - (1 - 1/N)^k: on 1:72 odds, 12 boxes = 15.4%, 50 boxes = 50.3%, 72 boxes = 63.5%.",
+        "On 1:144 extended sets, 12 boxes = 8.0% and 100 boxes = 50.2%.",
+        "Check soft-matte PVC finish, crisp foot stamps, and authorized brand storefronts."
+      ]
+    },
+    "all_slots": [
+      {
+        "engine": "SiteReady AI ($79-$499 EU Battery DPP)",
+        "target_boards": [
+          "r/shopify",
+          "r/ecommerce",
+          "r/ebikes"
+        ],
+        "headline": "62 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
+        "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
+        "live_facts": [
+          "T-62 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
+          "Live automated WCAG 2.2 AA benchmark snapshot: 7/12 flagship sites fail machine-testable DOM checks; 6/12 lack native /llms.txt.",
+          "Zero-cookie statutory GS1 Digital Link sample live at /01/04260000000011/21/RV2027001; CMYK K100 pure-black EPS prevents 4-plate blur."
+        ]
+      },
+      {
+        "engine": "BuySomething / SourceRadar ($29/$39 Creem)",
+        "target_boards": [
+          "r/FulfillmentByAmazon",
+          "r/AmazonSeller"
+        ],
+        "headline": "Worst-case 2026 US tariff landed cost across 31 common 1688 SKUs (2026-W51) — top >3x survivors vs wiped-out bulky items",
+        "evidence_url": "https://source.agiscorecard.com/sourcing-margins",
+        "free_sample_csv": "https://source.agiscorecard.com/packs/sample-2026-W51.csv",
+        "top_spreads": [
+          {
+            "name": "14-in-1 Vegetable Chopper",
+            "fob": "$1.80-$4.00",
+            "tariff_pct": 33,
+            "worst_landed_usd": 5.92,
+            "retail": "$25-$35",
+            "multiple": 4.22
+          },
+          {
+            "name": "Heatless Curling Set",
+            "fob": "$0.80-$2.00",
+            "tariff_pct": 38,
+            "worst_landed_usd": 3.01,
+            "retail": "$12-$25",
+            "multiple": 3.99
+          },
+          {
+            "name": "Flip-Straw Dual-Lid Water Bottle",
+            "fob": "$2.50-$4.50",
+            "tariff_pct": 33,
+            "worst_landed_usd": 6.99,
+            "retail": "$22-$40",
+            "multiple": 3.15
+          },
+          {
+            "name": "Robot-Vacuum Compatible Consumables Kit",
+            "fob": "$0.70-$3.50",
+            "tariff_pct": 33,
+            "worst_landed_usd": 4.96,
+            "retail": "$15-$35",
+            "multiple": 3.02
+          },
+          {
+            "name": "Mini Massage Gun (Type-C)",
+            "fob": "$4.90-$6.90",
+            "tariff_pct": 33,
+            "worst_landed_usd": 9.98,
+            "retail": "$30-$100",
+            "multiple": 3.01
+          }
+        ],
+        "worst_spreads": [
+          {
+            "name": "Smart Aroma Diffuser + Car Vent Clip",
+            "fob": "$3.00-$17.00",
+            "tariff_pct": 33,
+            "worst_landed_usd": 23.31,
+            "retail": "$25-$129",
+            "multiple": 1.07
+          },
+          {
+            "name": "Compressor Car Fridge (Dual-Zone)",
+            "fob": "$62.00-$125.00",
+            "tariff_pct": 33,
+            "worst_landed_usd": 178.25,
+            "retail": "$199-$399",
+            "multiple": 1.12
+          },
+          {
+            "name": "Modern Mamian (Horse-Face) Skirt",
+            "fob": "$6.00-$12.00",
+            "tariff_pct": 40,
+            "worst_landed_usd": 17.4,
+            "retail": "$20-$60",
+            "multiple": 1.15
+          },
+          {
+            "name": "Foldable Walking Pad",
+            "fob": "$76.00-$111.00",
+            "tariff_pct": 33,
+            "worst_landed_usd": 162.63,
+            "retail": "$199-$299",
+            "multiple": 1.22
+          }
+        ]
+      },
+      {
+        "engine": "GetEcoBack DE (Amazon.de /dp/ + EnWG § 20a)",
+        "target_boards": [
+          "r/wohnen",
+          "r/Energiewende",
+          "r/heimwerken"
+        ],
+        "headline": "Stromkosten-Realitätscheck für Luftentfeuchter & Zusatzheizung (29,4 ct vs. 37 ct/kWh): Warum Wattaufnahme den Kaufpreis schlägt",
+        "evidence_url": "https://getecoback.com/guide/luftentfeuchter-ratgeber.html",
+        "live_facts": [
+          "900 h Winter-Kompressorlaufzeit: 136 W (~122 kWh = 36-45 €) vs 440 W (~396 kWh = 116-147 €).",
+          "Kalter Keller (5-12 °C): Adsorptionsentfeuchter (z.B. Meaco DD8L Junior) arbeiten stabil, wenn Kompressoren vereisen.",
+          "EnWG § 20a 24h-Wechsel: Alttarif ~37-42 ct vs Neukunde ~29,4 ct spart bei 3.000-3.500 kWh oft 360-540 €/Jahr."
+        ]
+      },
+      {
+        "engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
+        "target_boards": [
+          "r/smiski",
+          "r/PopMart",
+          "r/Designertoys"
+        ],
+        "headline": "Blind-box secret pull math (1:72 & 1:144): how many loose boxes it takes to hit 50% odds + quick authenticity checklist",
+        "evidence_url": "https://thedollscout.com/rarity",
+        "live_facts": [
+          "Independent loose pulls follow 1 - (1 - 1/N)^k: on 1:72 odds, 12 boxes = 15.4%, 50 boxes = 50.3%, 72 boxes = 63.5%.",
+          "On 1:144 extended sets, 12 boxes = 8.0% and 100 boxes = 50.2%.",
+          "Check soft-matte PVC finish, crisp foot stamps, and authorized brand storefronts."
+        ]
+      }
+    ],
+    "anti_ban_cadence": "Max 1 original Trojan-Horse post per subreddit per 14 days; stagger cross-posts by >=48h; human manual publish only (ZERO bots/fake accounts)."
+  },
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [GOLDEN_6H | 78pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 1.3h ago)\n   Title: We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks\n   Discuss: https://news.ycombinator.com/item?id=50946037\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n2. [ACTIVE_48H | 73pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 8.7h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50940584\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [WEEKLY | 54pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 150.7h ago)\n   Title: Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)\n   Discuss: https://news.ycombinator.com/item?id=50859029\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
 }

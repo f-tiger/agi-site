@@ -73,6 +73,8 @@ class DenoisedGA4Tests(unittest.TestCase):
     def test_clean_filter_excludes_bots_and_scopes_hosts(self):
         flt = build_clean_filter(("getecoback.com",))
         exprs = flt["andGroup"]["expressions"]
+        self.assertIn("1600x1600", BOT_RESOLUTIONS)
+        self.assertIn("Quincy", DATACENTER_CITIES)
         self.assertEqual(exprs[0]["notExpression"]["filter"]["inListFilter"]["values"], list(BOT_RESOLUTIONS))
         self.assertEqual(exprs[1]["notExpression"]["filter"]["inListFilter"]["values"], list(DATACENTER_CITIES))
         self.assertEqual(exprs[-1]["filter"]["inListFilter"]["values"], ["getecoback.com"])
@@ -81,6 +83,8 @@ class DenoisedGA4Tests(unittest.TestCase):
         reader = FakeReader()
         rep = collect_denoised_4sites(reader=reader, days=28)
         self.assertEqual(rep["status"], "success")
+        self.assertIn("source", rep["sites"])
+        self.assertEqual(rep["sites"]["source"]["hosts"], ["source.agiscorecard.com"])
         eco = rep["sites"]["eco"]
         self.assertEqual(eco["clean_summary"]["activeUsers"], 200)
         self.assertEqual(eco["clean_summary"]["avgEngagementSeconds"], 43.0)

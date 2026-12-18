@@ -50,14 +50,18 @@ HARD_VETO_RED_LINES = (
 FOUNDER_GROWTH_SUBJECT_PAT = re.compile(
     r"(?:geo|seo|indexnow|sitemap|llms|outreach|drip|email|dispatcher|creem|billing|"
     r"auto-publish|auto-fulfill|bpj|asin|/dp/|winter catalog|checker|passport|bfsg|"
-    r"ga4|edge-funnel|telemetry|scorecard)",
+    r"ga4|edge-funnel|telemetry|scorecard|buysomething|sourceradar|tradetwin|dataset|"
+    r"combat desk|community.?radar|telegram|keepalive|smiski|v27|v28|v29)",
     re.I,
 )
 FOUNDER_GROWTH_PATH_PAT = re.compile(
     r"(?:ai-agent-readiness-checker|bfsg-accessibility-checker|eu-battery-passport-qr-generator|"
     r"tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|sitemap\.ts|bpj-creem-verify|webhooks/creem|"
     r"SiteReadyAnalytics|FleetGa4Bridge|siteready-analytics|winter-products-de|product-catalog|"
-    r"apply_winter_cro|verify_asins_de|sync_asins)",
+    r"apply_winter_cro|verify_asins_de|sync_asins|sites/buysomething/|community_combat_desk|"
+    r"reddit_watchlist|community-radar-telegram|EuBatteryCheckoutForm|SiteChrome|"
+    r"sites/thedollscout/(?:brands/smiski|rarity|collection-tracker|how-blind-boxes-work)|"
+    r"sites/baipiaoji/(?:scripts/build\.mjs|data/tools\.json))",
     re.I,
 )
 FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
@@ -69,7 +73,7 @@ FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
 
 BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^Claude$", re.I)
 BOT_MSG_PAT = re.compile(
-    r"^chore\((?:cmo-monitor|fleet|trends|shorts|opc-ic)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    r"^chore\((?:cmo-monitor|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
     re.I,
 )
 
@@ -463,6 +467,56 @@ def evaluate_four_hard_red_lines(
     }
 
 
+def evaluate_cro_sre_cap_24h(agi_24h: dict[str, Any], sr_24h: dict[str, Any]) -> dict[str, Any]:
+    """Programmatically enforces the V29 <=20% SRE Hygiene Cap across both repositories in the last 24h.
+
+    Counts non-bot commits that delivered real revenue-bearing / distribution / cash-line work vs
+    commits that touched ONLY internal SRE/CI/verifier scripts. If human/agent commits exist in 24h
+    with zero revenue-bearing ships, flags `sre_cap_violated = True` and caps grade at `C`.
+    """
+    commits = list(agi_24h.get("commits") or []) + list(sr_24h.get("commits") or [])
+    revenue_bearing_shas: list[str] = []
+    sre_only_shas: list[str] = []
+    other_shas: list[str] = []
+
+    for c in commits:
+        if not isinstance(c, dict):
+            continue
+        sha = str(c.get("sha") or "")
+        cats = set(c.get("categories") or [])
+        cls = str(c.get("commit_class") or "")
+        subj = str(c.get("subject") or "")
+        is_rev = (
+            cls == "FOUNDER_GROWTH_COMMIT"
+            or "distribution_data_update" in cats
+            or "ui_copy_change" in cats
+            or bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
+        )
+        is_sre_only = bool(cats) and cats.issubset({"sre_quota_fix", "test_threshold_edit"})
+        if is_rev:
+            revenue_bearing_shas.append(sha)
+        elif is_sre_only:
+            sre_only_shas.append(sha)
+        else:
+            other_shas.append(sha)
+
+    total = len(commits)
+    sre_ratio_pct = round((len(sre_only_shas) / total) * 100.0, 1) if total > 0 else 0.0
+    rev_verified = len(revenue_bearing_shas) > 0
+    cap_violated = bool(total > 0 and len(sre_only_shas) > 0 and not rev_verified)
+    return {
+        "total_non_bot_commits_24h": total,
+        "revenue_bearing_commit_shas_24h": revenue_bearing_shas,
+        "sre_or_test_only_commit_shas_24h": sre_only_shas,
+        "other_commit_shas_24h": other_shas,
+        "sre_only_commit_share_pct_24h": sre_ratio_pct,
+        "daily_revenue_bearing_ship_verified_24h": rev_verified,
+        "sre_cap_violated_24h": cap_violated,
+        "recommended_grade_ceiling": "C" if cap_violated else "A",
+        "rule": "Internal CI/WAF/D1 hygiene must consume <=20% budget and NEVER substitute for >=1 Cash-Line Expansion or Active Distribution ship.",
+    }
+
+
 def evaluate_sample_locks_and_streetlight(
     okr: dict[str, Any],
     cmo: dict[str, Any],
@@ -534,12 +588,14 @@ def evaluate_sample_locks_and_streetlight(
     bpj_dead_offer_unlocked = bpj_post_views >= SAMPLE_LOCK_MIN_N and bpj_ctr_pct < 2.0
     eco_above_fold_dp_unlocked = eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N or eco_search_clicks_28d > eco_dp_clicks_28d
     unlocked_revenue_tracks: list[str] = [
-        f"CASH_LINE_1_GETECOBACK_DE_CLICKED_PAGES_DP_AND_CLUSTER_EXPANSION ({eco_dp_clicks_28d} /dp/ vs {eco_search_clicks_28d} /s?k= leaks on active DE buyer pages + winning [Model] Test / Alternativen / [X] qm expansion + Google GSC indexation)",
-        f"CASH_LINE_2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO (check DB_EU.gtm_autonomy_state bounce pause, purge generic dead aliases, target verified SMB battery/BFSG decision-makers + expand 1/44 Google GSC indexed buyer pages)",
+        f"CASH_LINE_1_GETECOBACK_DE_AU_DP_GSC_AND_CLUSTER_EXPANSION ({eco_dp_clicks_28d} /dp/ vs {eco_search_clicks_28d} /s?k= on active DE buyer pages + Google.de GSC 2/10->10/10 rescue + winning [Model] Test / Alternativen / [X] qm + AU summer cooling + EnWG § 20a CPA)",
+        "CASH_LINE_2_SITEREADY_B2B_BOUNCE_HYGIENE_PRECHECKOUT_AND_GSC (DB_EU.gtm_autonomy_state <3% bounce hygiene, pre-checkout GS1 QR proof & $79/$499 upgrade rescue, Google GSC 1/44->44/44 crawl hub, 6h Community Radar Telegram)",
+        "CASH_LINE_4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD (source.agiscorecard.com $29 Pack + $39 TradeTwin Creem card_checkout: true + weekly sample-2026-W*.csv Dataset JSON-LD for 230.6s ChatGPT importers)",
+        "CASH_LINE_5_THEDOLLSCOUT_US_KEEPALIVE_SURGERY (bounded Amazon US ecoback0d-20 /dp/ tuning on existing Google US entry pages until >=3 qualifying orders secure PA-API; zero feature bloat)",
     ]
     if bpj_dead_offer_unlocked:
         unlocked_revenue_tracks.append(
-            f"CASH_LINE_3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL ({bpj_post_views} unauthenticated directory-bot submit views, 0% CTR -> gate free /submit behind Google OAuth nofollow queue and force automated directory submitters onto $29 Creem instant dofollow API; ZERO email outreach to /submit rows)"
+            f"CASH_LINE_3_BPJ_ANTIBOT_OAUTH_PAYWALL_SEARCH_AND_AFFILIATE ({bpj_post_views} unauthenticated directory-bot submit views, 0% CTR -> keep Google OAuth nofollow + $29/$79 Creem instant dofollow, bilingual search <25% empty, /en/video-quota-planner & /go/* affiliate; ZERO email outreach to /submit rows)"
         )
 
     sample_locks = {
@@ -552,8 +608,9 @@ def evaluate_sample_locks_and_streetlight(
             "recommended_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
             "unlocked_nearest_cash_tracks": unlocked_revenue_tracks,
             "rule": (
-                "NEVER treat unauthenticated BaiPiaoJi /submit directory-bot traffic or unknown/python_runtime MCP registry crawlers as human B2B demand, "
-                "and NEVER issue a global SAMPLE_LOCK_HOLD across the fleet. Cap internal CI/WAF/D1 scripts at <=20% effort and mandate >=80% effort on the 3 verified Cash-Line Expansion tracks."
+                "V29 5-Engine Anti-Bot Constitution: NEVER treat fake viewports (incl. 1600x1600), datacenter cities (incl. Quincy), "
+                "unauthenticated BaiPiaoJi /submit bots, or unknown/python_runtime MCP registry crawlers as human demand; NEVER auto-post to Reddit/HN; "
+                "NEVER issue a global SAMPLE_LOCK_HOLD. Cap internal CI/WAF/D1 scripts at <=20% effort and mandate >=80% effort across the 5 Active Engines (0h on 25 frozen subsites)."
             ),
         },
         "cold_start_grace_window": {
@@ -565,9 +622,11 @@ def evaluate_sample_locks_and_streetlight(
                 "siteready.agiscorecard.com/ai-agent-readiness-checker",
                 "siteready.agiscorecard.com/bfsg-accessibility-checker",
                 "siteready.agiscorecard.com/eu-battery-passport-qr-generator",
-                "tools/gtm/auto-dispatcher.mjs (truth-driven penalty-first visual outreach & FOLLOWUP_GEO_AND_DPP_UPGRADE)",
+                "siteready.agiscorecard.com/eu-battery (pre-checkout proof bar + $79/$499 upgrade rescue)",
+                "tools/gtm/auto-dispatcher.mjs & push-community-radar-telegram.mjs (6h read-only Telegram radar)",
                 "apps/web/src/app/api/internal/bpj-creem-verify (90c8859 BaiPiaoJi Creem auto-publish bridge)",
-                "sites/getecoback/data/winter-products-de.json (a4ed612 78.4% live /dp/ winter coverage)",
+                "source.agiscorecard.com ($29 Pack + $39 TradeTwin Creem Live card checkout + sample-2026-W51.csv Dataset)",
+                "sites/getecoback/data/winter-products-de.json (verified /dp/ winter coverage + Google.de GSC rescue)",
             ],
             "rule": "Newly deployed SEO/GEO tools, fresh email templates, and new Creem bridges enjoy a 14-day cold-start indexing/inbox grace window before zero-day latency can trigger any freeze.",
         },
@@ -579,7 +638,7 @@ def evaluate_sample_locks_and_streetlight(
                 "sample_unlocked": bpj_post_views >= SAMPLE_LOCK_MIN_N,
                 "dead_offer_unlocked": bpj_dead_offer_unlocked,
                 "bot_contamination_verdict": "85-90%+ unauthenticated SEO directory-submission SaaS & wrapper-farm Playwright bots (@mail.grokbot.com, @thereisnomoat.fyi, @546899.xyz, @agent.qq.com)",
-                "rule": "Gate free /submit behind Google OAuth (nofollow) and route automated directory submitters to $29/$79 Creem instant auto-publish paywall",
+                "rule": "Keep free /submit gated behind Google OAuth (nofollow) and route automated directory submitters to $29/$79 Creem instant auto-publish paywall; track bilingual search recovery & /en/video-quota-planner affiliate",
             },
             "baipiaoji_s_tier_outreach_v2": {
                 "exposure_campaign_sent": outreach_v2_sent,
@@ -609,12 +668,19 @@ def evaluate_sample_locks_and_streetlight(
                 "top_of_funnel_sample_unlocked": sr_web_scans >= SAMPLE_LOCK_MIN_N,
                 "checkout_dropoff_exception_active": sr_checkout_starts > verified_paid_orders,
                 "cold_start_grace_active": cold_start_grace_active,
-                "rule": "Monitor DB_EU.gtm_autonomy_state (unpause 6% bounce breaker only after MX/alias hygiene) + expand Google GSC indexed buyer pages beyond 1/44",
+                "rule": "Monitor DB_EU.gtm_autonomy_state (<3% bounce hygiene) + DB_EU.sr_edge_funnel_events (human_icp_buyer; never trust cookieless GA4 sessions) + expand Google GSC indexed buyer pages beyond 1/44",
+            },
+            "buysomething_sourceradar": {
+                "creem_paid_orders": int((((creem_sum.get("byPartition") or {}).get("buysomething")) or {}).get("paidOrders") or 0),
+                "creem_net_usd": float((((creem_sum.get("byPartition") or {}).get("buysomething")) or {}).get("netUsd") or 0.0),
+                "card_checkout_rail_healthy": bool((((cmo.get("railHealth") or {}).get("rails")) or {}).get("buySomethingCardCheckout", True)),
+                "rule": "Keep $29 Pack & $39 TradeTwin Creem Live card checkout green, refresh weekly sample CSV + Dataset JSON-LD, and convert 230.6s ChatGPT importer visits",
             },
             "thedollscout_us_collector": {
                 "external_referred_pv_28d": tds_ext_pv_28d,
                 "affiliate_clicks_28d": tds_clicks_28d,
                 "sample_unlocked": tds_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
+                "rule": "Strictly bounded Amazon US ecoback0d-20 3-order keepalive optimization on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work); zero feature bloat",
             },
             "getecoback_de_winter": {
                 "external_referred_pv_28d": eco_ext_pv_28d,
@@ -623,7 +689,7 @@ def evaluate_sample_locks_and_streetlight(
                 "search_fallback_clicks_28d": eco_search_clicks_28d,
                 "sample_unlocked": eco_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
                 "dead_offer_unlocked": eco_above_fold_dp_unlocked,
-                "rule": "Audit D1 ev clicked pages directly: replace /s?k= toppick leaks (heizung-30/40/50-qm, schmidbauer-infrarotheizung-test, midea-portasplit-ausverkauft-alternativen, wohnmobil-feuchtigkeit-winter) with verified /dp/ cards and scale winning [Model] Test / Alternativen / [X] qm clusters",
+                "rule": "Protect /dp/ on active buyer guides & fenster-beschlagen-aussen zero-sell integrity, push Google.de GSC 2/10->10/10, scale winning [Model] Test / Alternativen / [X] qm clusters, keep AU cooling & EnWG § 20a CPA ready",
             },
         },
     }
@@ -993,6 +1059,22 @@ def selftest() -> int:
         }
     )
     assert v_rev["valid"] is True, v_rev
+    assert "buysomething_sourceradar" in sl["sample_lock_audit"]["surfaces"]
+
+    # V29 Programmatic <=20% SRE Hygiene Cap enforcement test
+    sre_bad = evaluate_cro_sre_cap_24h(
+        {"commits": [{"sha": "abc1111", "subject": "chore: tweak probe ua header", "commit_class": "STANDARD_CRO_OR_MAINTENANCE", "categories": ["sre_quota_fix"]}]},
+        {"commits": []},
+    )
+    assert sre_bad["sre_cap_violated_24h"] is True and sre_bad["recommended_grade_ceiling"] == "C", sre_bad
+    sre_good = evaluate_cro_sre_cap_24h(
+        {"commits": [
+            {"sha": "abc1111", "subject": "chore: tweak probe ua header", "commit_class": "STANDARD_CRO_OR_MAINTENANCE", "categories": ["sre_quota_fix"]},
+            {"sha": "def2222", "subject": "feat(v28-cro): ship BuySomething sample CSV + EcoBack Google index rescue", "commit_class": "FOUNDER_GROWTH_COMMIT", "categories": ["distribution_data_update", "ui_copy_change"]},
+        ]},
+        {"commits": []},
+    )
+    assert sre_good["sre_cap_violated_24h"] is False and sre_good["recommended_grade_ceiling"] == "A", sre_good
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
@@ -1009,6 +1091,7 @@ def main(argv: list[str]) -> int:
     agi_72h = collect_repo_git_window(ROOT, 72, now)
     sr_24h = collect_repo_git_window(SIBLING_SITEREADY, 24, now)
     sr_72h = collect_repo_git_window(SIBLING_SITEREADY, 72, now)
+    cro_sre_cap_24h = evaluate_cro_sre_cap_24h(agi_24h, sr_24h)
 
     # FOUNDER_GROWTH_COMMIT changes are adopted under ADOPT_AND_SURGICALLY_REFINE and excluded from idle UI churn
     combined_idle_ui_dates_72h = sorted(
@@ -1039,6 +1122,7 @@ def main(argv: list[str]) -> int:
     verify = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
     current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
     rainmaker_playbook = _read_json(os.path.join(ROOT, "data", "opc-founder-playbook.json"))
+    combat_digest = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
 
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
@@ -1056,7 +1140,7 @@ def main(argv: list[str]) -> int:
     )
 
     pack = {
-        "schema_version": 2,
+        "schema_version": 3,
         "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
         "active_ic_directive": current_directive,
@@ -1065,12 +1149,23 @@ def main(argv: list[str]) -> int:
         "git_forensics": {
             "suspected_threshold_tampering_72h": any_tampering,
             "founder_growth_commits_adopted_72h": combined_founder_growth_commits_72h,
+            "cro_sre_cap_24h": cro_sre_cap_24h,
             "agi_site_24h": agi_24h,
             "agi_site_72h": agi_72h,
             "siteready_ai_24h": sr_24h,
             "siteready_ai_72h": sr_72h,
         },
         "governance_and_funnels": gov,
+        "active_distribution_desk": {
+            "generated_at": combat_digest.get("generated_at"),
+            "qualified_cards": int(combat_digest.get("qualified_cards") or 0),
+            "golden_6h_count": int(combat_digest.get("golden_6h_count") or 0),
+            "active_48h_count": int(combat_digest.get("active_48h_count") or 0),
+            "weekly_trojan_horse_engine": (
+                (((combat_digest.get("weekly_trojan_horse") or {}).get("recommended_slot_this_week")) or {}).get("engine")
+            ),
+            "mode": combat_digest.get("mode", "read_only_human_review"),
+        },
         "okr_snapshot": {
             "sprint": okr.get("sprint"),
             "last_reconciled_at": okr.get("last_reconciled_at"),
