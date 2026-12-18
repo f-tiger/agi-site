@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-18T15:28:12Z",
+ "last_reconciled_at": "2026-12-18T23:11:12Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 51,
-     "handshakeAndListCalls7d": 1976
+     "actualAuditToolCalls7d": 52,
+     "handshakeAndListCalls7d": 2082
     },
     "status": "pre_revenue"
    }
@@ -445,7 +445,7 @@
   },
   {
    "date": "2026-12-18",
-   "at": "2026-12-18T15:28:12Z",
+   "at": "2026-12-18T23:11:12Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -477,7 +477,7 @@
  "active_rainmaker_playbook": {
   "schema_version": 30,
   "playbook_id": "rainmaker-v30-2026-12-18",
-  "generated_at": "2026-12-18T15:28:12Z",
+  "generated_at": "2026-12-18T23:06:07Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
