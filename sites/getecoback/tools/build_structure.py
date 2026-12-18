@@ -1470,11 +1470,6 @@ CONTEXT_MODELS = {
    ("Comfee MDDF-20DEN7", "Dauerhaft trocknen", "Bewährter Entfeuchter für Wohnräume — senkt die Luftfeuchte unter die Kondensationsgrenze.", "€€ · ca. 150–200 €", "Comfee+MDDF-20DEN7", "dehum"),
    ("Bosch GlassVAC – Set", "Morgens abziehen", "Zieht das Kondenswasser ab, bevor es in die Dichtung läuft — Symptombekämpfung, aber wirksam. Nicht selbst getestet.", "Aktuellen Tagespreis prüfen", "Bosch+GlassVAC+Set+06008B7000", "dehum"),
  ],
- "fenster-beschlagen-aussen": [
-   ("TFA Thermo-Hygrometer 30.5055.01", "Innenfeuchte gegenchecken", "Außenbeschlag zeigt gute Dämmung — nur wenn zusätzlich innen über 60 % RH herrschen, besteht Handlungsbedarf. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "TFA+30.5055.01+Thermo+Hygrometer", "dehum"),
-   ("Bosch GlassVAC – Set", "Wenn die Sicht morgens stört", "Zieht Kondenswasser an zugänglichen Außen- oder Innenscheiben streifenfrei ab. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "Bosch+GlassVAC+Set+06008B7000", "dehum"),
-   ("MeacoDry Arete One 20L", "Nur bei Kondenswasser innen", "Gegen Außenbeschlag hilft kein Entfeuchter — erst relevant, wenn die Scheibe zusätzlich von innen anläuft. Nicht selbst getestet.", "Aktuellen Preis bei Amazon prüfen * →", "MeacoDry+Arete+One+20L", "dehum"),
- ],
  "haustier-hitze-kuehlen": [
    ("Kühlmatte für Hund & Katze", "Ohne Strom", "Gel- oder Druckaktivierung — das Tier legt sich drauf, wenn es will.", "Aktuellen Tagespreis prüfen", "k%C3%BChlmatte+hund", "cooler"),
    ("Trinkbrunnen", "Mehr trinken", "Fließendes Wasser wird von Katzen deutlich besser angenommen als der Napf.", "Aktuellen Tagespreis prüfen", "trinkbrunnen+katze", "dehum"),
@@ -1554,8 +1549,6 @@ CONTEXT_SUB = {
                                 "sie sparen. Nicht selbst getestet. Symbolbilder."),
  "fenster-beschlagen-innen": ("Erst die Luftfeuchte messen, dann senken — beschlagene Scheiben sind ein "
                               "Feuchte-Symptom, kein Fensterproblem. Nicht selbst getestet. Symbolbilder."),
- "fenster-beschlagen-aussen": ("Außenbeschlag bei 3-fach-Verglasung ist normal — erst messen, ob innen überhaupt "
-                               "erhöhte Feuchte vorliegt. Nicht selbst getestet. Symbolbilder."),
  "strom-sparen-haushalt": ("Erst messen, dann kaufen — diese drei kosten zusammen weniger als eine Monatsrechnung "
                            "und zeigen bzw. beenden die größten Dauerverbraucher. Nicht selbst getestet. Symbolbilder."),
  "stromvergleich-check": ("Liegt dein Verbrauch über dem Stromspiegel, hilft kein neues Gerät, sondern erst die "
