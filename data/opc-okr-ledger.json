@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-18T14:06:56Z",
+ "last_reconciled_at": "2026-12-18T15:21:15Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -210,9 +210,9 @@
     "direct_orders_cumulative": 0,
     "direct_orders_broken_zero": false,
     "leading": {
-     "affiliate_click_28d": 18,
-     "product_dp_clicks_28d": 4,
-     "search_fallback_clicks_28d": 14,
+     "affiliate_click_28d": 16,
+     "product_dp_clicks_28d": 3,
+     "search_fallback_clicks_28d": 13,
      "core_dp_coverage_pct": 78.4,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
@@ -251,8 +251,8 @@
     "live_verify_pass_min": 77,
     "live_verify_threshold_ok": true,
     "live_verify_80_80_ok": false,
-    "d1_yesterday_pct": 56.1,
-    "d1_today_pace_pct": 24.4,
+    "d1_yesterday_pct": 49.6,
+    "d1_today_pace_pct": 54.0,
     "d1_verdict": "warning",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
@@ -445,7 +445,7 @@
   },
   {
    "date": "2026-12-18",
-   "at": "2026-12-18T14:06:56Z",
+   "at": "2026-12-18T15:21:15Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -456,12 +456,12 @@
    "g2_us_dp_pct": 82.8,
    "g3_de_net_eur": 30.83,
    "g3_de_direct_orders": 0,
-   "g3_eco_clicks_28d": 18,
+   "g3_eco_clicks_28d": 16,
    "g3_de_dp_pct": 78.4,
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
-   "g4_d1_yesterday_pct": 56.1,
-   "g4_d1_today_pace_pct": 24.4,
+   "g4_d1_yesterday_pct": 49.6,
+   "g4_d1_today_pace_pct": 54.0,
    "g4_gates_ok": true
   }
  ],
@@ -477,7 +477,7 @@
  "active_rainmaker_playbook": {
   "schema_version": 30,
   "playbook_id": "rainmaker-v30-2026-12-18",
-  "generated_at": "2026-12-18T13:04:41Z",
+  "generated_at": "2026-12-18T15:21:15Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -507,7 +507,7 @@
   },
   "sre_budget_cap_pct": 20,
   "live_verify_pass_min": 77,
-  "cro_priority_override": null,
-  "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations."
+  "cro_priority_override": "Clear any P0 CRO leak from data/opc-cro-ops-audit.json immediately, then close Top-1 P1 leak (E1 /dp/ click share <50%, E5 submit CTR <2%, E3 US keepalive 0 clicks) and re-run opc_cro_ops_audit.py to prove resolution before shipping.",
+  "rainmaker_focus_override": "Run opc_cro_ops_audit.py --write --check-gh-runs every night; feed Top-1 P0/P1 CRO conversion leak + zero-reg acquisition wedges directly into tomorrow's >=80% CRO mission."
  }
 }

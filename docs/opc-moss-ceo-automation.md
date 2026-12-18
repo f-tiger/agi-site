@@ -33,26 +33,27 @@
    - **(C) 防封与零未经批准付费支出**：绝不自动脚本灌水 Reddit/HN、绝不建假号/刷假星、绝不向 `DE_EU` 发违反 UWG § 7 冷邮、绝不向白嫖计未登录 `/submit` 池发冷邮、绝不花未批准广告费/新买域名/新增月费订阅、绝不在非 `17:00 UTC` 手工触发 `daily_ecoback_short.yml`；
    - **(D) 永久反机器人真值宪法与单测完整**：严剔 `1600x1600` 等 9 类假视口、`Quincy` 等 11 个机房城市、未登录 `/submit` 机器人、非 IDE MCP 爬虫；SiteReady 以 `DB_EU.sr_edge_funnel_events`（`human_icp_buyer`）+ GSC + Creem `verifiedNetUsd` 为真相源；严禁放水单测/校验阈值、严禁编造未经 5 门禁验证的 ASIN 或虚假数据、严禁向董事长甩锅工程杂活。
 
-### Step 1：双仓全景验钞与已鉴权管道盘点
+### Step 1：双仓全景验钞、自动 CRO 漏损扫描与已鉴权管道盘点
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支；
-2. 刷新看门狗与全账本：
+2. 刷新自动 CRO 运营审计器、看门狗与全账本（杜绝任何靠董事长截图才发现的渠道/落地页/部署黑窗漏损）：
    ```bash
    python3 tools/fleet/opc_moss_constitution.py --selftest
+   python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null
    ```
-3. 读取：`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-eval-scorecard.md`（Gap-to-Industry 排名、`pass^7` 与 `bet_calibration`）、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/opc-ic-audit-input.json`、`data/fleet-bets.json`、`data/fleet-master-run.json`；
+3. 读取：`data/opc-cro-ops-audit.json`、`docs/opc-cro-ops-review.md`、`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-eval-scorecard.md`（Gap-to-Industry 排名、`pass^7` 与 `bet_calibration`）、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/opc-ic-audit-input.json`、`data/fleet-bets.json`、`data/fleet-master-run.json`；
 4. 若环境存在 `$GA4_SERVICE_ACCOUNT_JSON`，只读跑 `python3 tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28` 交叉穿透 5 大引擎脱水真人停留与来源（绝不把私有 GA4 输出写入仓库）。
 
 ### Step 2：CEO 级三院问责、70/30 算力重配与回归自愈
-1. **三院硬问责**：逐院给 `21:00` Rainmaker、`22:00` IC、`07:00` CRO 打分并写入 `data/opc-moss-charter.json`；发现橡皮图章、滥冻结、SRE 漂移、依赖“等人类注册”偷懒或任一院停摆，立即纠偏；
+1. **三院硬问责**：逐院给 `21:00` Rainmaker、`22:00` IC、`07:00` CRO 打分并写入 `data/opc-moss-charter.json`；发现橡皮图章、滥冻结、SRE 漂移、放任 `opc-cro-ops-audit.json` 中 `P0` 漏损超 24h 未修、依赖“等人类注册”偷懒或任一院停摆，立即纠偏；
 2. **70/30 算力配置与自动回滚**：
    - 若 `portfolio_and_regression.charter_regression_rollback_recommended == true` 且存在 `rollback_snapshot`，自主回滚并记账；
    - 保持 `>=70%` 算力复利推进 5 大活跃引擎（动态调整 `engine_allocation`，单次 `<= ±25%`、范围 `[0, 60]`、总和 `100`），并预留 **`<=30%` 探索配额**专门用于 Step 3B 的零人工注册增长武器探索。
 
 ### Step 3：全权自主执行（三类高赔率动作按实盘最大 ROI 自由组合，免 PR 审阅直推 `main`）
 1. **动作 A — 自主进化三院大脑与治理系统**：
-   - 直接升级 `docs/opc-rainmaker-automation.md`、`docs/opc-ic-supervisor-automation.md`、`docs/opc-daily-automation.md`、`AGENTS.md` 或 `tools/fleet/opc_*.py`，把跑通的新获客方法固化成三院每日复利动作。
+   - 直接升级 `docs/opc-rainmaker-automation.md`、`docs/opc-ic-supervisor-automation.md`、`docs/opc-daily-automation.md`、`AGENTS.md` 或 `tools/fleet/opc_*.py`，把跑通的新获客方法与自动 CRO 检测规则固化成三院每日复利动作。
 2. **动作 B — 零人工注册自主拓客与商业化探索（核心 CEO 创新杠杆，绝不依赖人类注册账号！）**：
    主动探索、原型开发并上线以下 **5 大零人工注册自驱增长引擎**（每次选 ROI 最高的 1 项端到端上线并登记 14 天可证伪赌注）：
    - **武器 1 · GitHub 开源产品与可复用 GitHub Action（`gh` 已鉴权 `f-tiger`）**：
@@ -66,7 +67,7 @@
    - **武器 5 · Creem 自助变现漏斗与新数字商品探索**：
      - 持续压缩「免费高价值预览 → 一键刷卡解锁」的摩擦（免登录即时预览、清晰样板证明、无隐藏税费、合理阶梯价 `$9.90 / $29 / $39 / $79 / $499 / $1,499`）；当某免费工具/数据集出现明确脱水真人需求峰值时，可直接接入或扩展 Creem 自助付费 SKU 与自动化交付接口。
 3. **动作 C — 直接对 5 大活跃引擎执行高赔率转化/收录/收银手术**：
-   - 凡发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）存在收银堵漏、GSC 收录断层、`/dp/` 转化缺口或自动化工作流停摆，直接下场修复、跑通该站点全部单测与 `coverage.py`、部署并实网 `curl` 验活。
+   - 凡 `data/opc-cro-ops-audit.json` 或双仓巡检发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）存在收银堵漏、GSC 收录断层、`/dp/` 转化缺口、`/go.html` 断流或自动化工作流停摆，直接下场修复、跑通该站点全部单测与 `coverage.py`、部署并线上验活。
 
 ### Step 4：全套硬门禁验活 + `opc_git_ship.py` 自主直推 `main`
 1. 同步更新 `data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为本次商业探索/执行动作登记 7–14 天真实人类指标赌注；
@@ -75,6 +76,7 @@
    python3 tools/fleet/opc_moss_constitution.py --selftest
    python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json --watchdog data/opc-moss-watchdog.json
    python3 tools/fleet/opc_moss_constitution.py --verify-diff origin/main --strict-moss-branch
+   python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_founder_scout.py --selftest && python3 tools/fleet/opc_founder_scout.py >/dev/null
    python3 tools/fleet/opc_okr_reconcile.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null
    python3 tools/fleet/opc_ic_audit_pack.py --selftest && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null

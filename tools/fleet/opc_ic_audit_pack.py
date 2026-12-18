@@ -1183,6 +1183,7 @@ def main(argv: list[str]) -> int:
     combat_digest = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
     moss_charter = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
     moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
+    cro_ops_audit = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
 
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
@@ -1200,8 +1201,29 @@ def main(argv: list[str]) -> int:
         moss_charter=moss_charter,
     )
 
+    cro_counts = (cro_ops_audit.get("counts") or {}) if cro_ops_audit else {}
+    p0_open = int(cro_counts.get("p0_critical") or 0)
+    cro_ops_forensics = (
+        {
+            "generated_at": cro_ops_audit.get("generated_at"),
+            "overall_status": cro_ops_audit.get("overall_status"),
+            "counts": cro_counts,
+            "top_autonomous_action": cro_ops_audit.get("top_autonomous_action"),
+            "open_p0_and_p1_actions": [
+                a for a in (cro_ops_audit.get("auto_cro_actions") or []) if a.get("severity") in ("P0", "P1")
+            ],
+            "cro_blind_spot_guard": {
+                "p0_critical_open": p0_open > 0,
+                "forbid_rubber_stamp_grade_a": p0_open > 0,
+                "rule": "If P0 CRO leaks (stale /go.html, 0 /dp/ on commercial Short landing, failed post-Short deploy, broken checkout rail) are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
+            },
+        }
+        if cro_ops_audit
+        else None
+    )
+
     pack = {
-        "schema_version": 4,
+        "schema_version": 5,
         "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
         "moss_ceo_charter": (
@@ -1226,6 +1248,7 @@ def main(argv: list[str]) -> int:
             if moss_watchdog
             else None
         ),
+        "cro_ops_forensics": cro_ops_forensics,
         "active_ic_directive": current_directive,
         "active_ic_directive_validation": validate_directive(current_directive),
         "rainmaker_playbook": rainmaker_playbook if rainmaker_playbook else None,

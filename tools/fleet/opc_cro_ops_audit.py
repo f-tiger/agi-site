@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+"""MOSS & Tri-Cameral Automated CRO Operations & Funnel Leak Auditor (V32).
+
+Pure Python 3 standard library. Zero external paid APIs, zero mutation of business site code.
+Automatically detects revenue-bearing CRO conversion leaks, channel-to-landing-page mismatches,
+post-publish deploy blackouts, stale GEO datasets, and expired social OAuth tokens across all
+5 active revenue engines so the Tri-Cameral system (21:00 Rainmaker / 22:00 IC / 07:00 CRO)
+and L4 MOSS catch and fix problems automatically without waiting for manual Chairman screenshots.
+
+Outputs (when invoked with --write):
+  - data/opc-cro-ops-audit.json  (machine-readable 5-engine CRO review + ranked auto_cro_actions)
+  - docs/opc-cro-ops-review.md   (human-readable daily CRO ops review digest)
+
+Usage:
+  python3 tools/fleet/opc_cro_ops_audit.py --selftest
+  python3 tools/fleet/opc_cro_ops_audit.py --write [--check-gh-runs]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.parse
+from typing import Any
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(THIS_DIR))
+OUT_JSON = os.path.join(ROOT, "data", "opc-cro-ops-audit.json")
+OUT_MD = os.path.join(ROOT, "docs", "opc-cro-ops-review.md")
+
+# Editorial zero-Amazon pages on getecoback.com that must NEVER be flagged for missing /dp/ links
+ECO_EDITORIAL_ZERO_AMAZON_SLUGS = {
+    "fenster-beschlagen-aussen",
+    "klimaanlage-mit-heizfunktion",
+    "mobile-klimaanlage-ueberwintern",
+}
+
+LOW_PAIN_MICRO_RE = re.compile(
+    r"lichterkette|kuehlschrank-abtauen|backofen|wasserkocher|toaster|standby",
+    re.I,
+)
+
+SEVERITY_RANK = {"P0": 0, "P1": 1, "P2": 2, "INFO": 3}
+
+
+def _read_json(path: str) -> dict[str, Any]:
+    if not path or not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _read_text(path: str) -> str:
+    if not path or not os.path.isfile(path):
+        return ""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+
+def _parse_iso(ts: str | None) -> dt.datetime | None:
+    raw = str(ts or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
+    except Exception:
+        return None
+
+
+def _run_gh_json(args: list[str], timeout: int = 20) -> Any:
+    gh_bin = shutil.which("gh") or ("/opt/antigravity/bin/gh" if os.path.isfile("/opt/antigravity/bin/gh") else None)
+    if not gh_bin:
+        return None
+    try:
+        res = subprocess.run(
+            [gh_bin] + args,
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            timeout=timeout,
+            check=False,
+        )
+        if res.returncode != 0 or not res.stdout.strip():
+            return None
+        return json.loads(res.stdout)
+    except Exception:
+        return None
+
+
+def _run_gh_text(args: list[str], timeout: int = 25) -> str:
+    gh_bin = shutil.which("gh") or ("/opt/antigravity/bin/gh" if os.path.isfile("/opt/antigravity/bin/gh") else None)
+    if not gh_bin:
+        return ""
+    try:
+        res = subprocess.run(
+            [gh_bin] + args,
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            timeout=timeout,
+            check=False,
+        )
+        return res.stdout if res.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
+def _action(
+    *,
+    action_id: str,
+    severity: str,
+    engine: str,
+    leak_type: str,
+    auto_owner: str,
+    evidence: str,
+    concrete_fix: str,
+    target_files: list[str],
+    verification_cmd: str,
+) -> dict[str, Any]:
+    return {
+        "id": action_id,
+        "severity": severity,
+        "engine": engine,
+        "leak_type": leak_type,
+        "auto_owner": auto_owner,
+        "evidence": evidence,
+        "concrete_fix": concrete_fix,
+        "target_files": target_files,
+        "verification_cmd": verification_cmd,
+    }
+
+
+def inspect_ecoback_casefold_integrity(cro_v3_src: str) -> dict[str, Any]:
+    """Verify apply_winter_cro_v3.py does not silently miss German ß keys via .casefold()."""
+    if not cro_v3_src:
+        return {"checked": False, "broken_keys": [], "uses_casefold_map": False}
+    uses_cf_map = "BROAD_QUERY_TO_TARGET_CF" in cro_v3_src
+    if uses_cf_map:
+        return {"checked": True, "broken_keys": [], "uses_casefold_map": True}
+
+    broken: list[str] = []
+    m = re.search(r"BROAD_QUERY_TO_TARGET\b[^=]*=\s*\{(.*?)\n\}", cro_v3_src, re.S)
+    if m:
+        for km in re.finditer(r'^\s*"([^"]+)"\s*:', m.group(1), re.M):
+            key = km.group(1)
+            if key != key.casefold():
+                broken.append(key)
+    return {"checked": True, "broken_keys": broken, "uses_casefold_map": False}
+
+
+def audit_ecoback_shorts_and_cro(
+    *,
+    shorts_history: dict[str, Any],
+    go_html: str,
+    site_dir: str,
+    cro_v3_src: str,
+    money: dict[str, Any],
+    gh_probe: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    actions: list[dict[str, Any]] = []
+    records = [r for r in (shorts_history.get("records") or []) if isinstance(r, dict)]
+    recent_5 = list(reversed(records[-5:]))
+
+    # 1A. Latest 3 Shorts synced into /go.html
+    missing_on_go: list[str] = []
+    checked_go_paths: list[str] = []
+    for rec in recent_5[:3]:
+        gurl = str(rec.get("guide_url") or "").strip()
+        if not gurl.startswith("https://getecoback.com/"):
+            continue
+        path = urllib.parse.urlsplit(gurl).path or ""
+        if not path or path in ("/", "/index.html", "/go.html"):
+            continue
+        if re.search(r"cbam|eudr", path, re.I):
+            continue
+        checked_go_paths.append(path)
+        if path not in go_html:
+            missing_on_go.append(path)
+
+    if missing_on_go:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_GO_HUB_STALE",
+                severity="P0",
+                engine="E1_getecoback_de_au",
+                leak_type="CHANNEL_HUB_SYNC_BLACKOUT",
+                auto_owner="morning_cro_0700",
+                evidence=f"Latest Short guide path(s) missing from sites/getecoback/site/go.html: {missing_on_go}",
+                concrete_fix="Run build_go_hub.py + apply_winter_cro_v3.py + coverage.py --site eco and deploy getecoback.com immediately.",
+                target_files=["sites/getecoback/tools/build_go_hub.py", "sites/getecoback/site/go.html"],
+                verification_cmd="python3 sites/getecoback/tools/build_go_hub.py && python3 tools/verify_getecoback.py",
+            )
+        )
+
+    # 1B. Landing-page /dp/ vs /s?k= coverage for latest 5 Shorts
+    landing_checks: list[dict[str, Any]] = []
+    zero_dp_pages: list[str] = []
+    search_heavy_pages: list[str] = []
+    for rec in recent_5:
+        gurl = str(rec.get("guide_url") or "").strip()
+        path = urllib.parse.urlsplit(gurl).path or ""
+        if not path or not path.startswith("/"):
+            continue
+        slug = os.path.splitext(os.path.basename(path))[0].lower()
+        if slug in ECO_EDITORIAL_ZERO_AMAZON_SLUGS:
+            landing_checks.append({"path": path, "editorial_zero_amazon": True})
+            continue
+        local_path = os.path.join(site_dir, path.lstrip("/")) if site_dir else ""
+        html = _read_text(local_path)
+        if not html:
+            continue
+        dp_cnt = len(re.findall(r"https?://(?:www\.)?amazon\.de/dp/B0[A-Z0-9]{8}", html, re.I))
+        sk_cnt = len(re.findall(r"https?://(?:www\.)?amazon\.de/s\?k=", html, re.I))
+        landing_checks.append({"path": path, "dp_links": dp_cnt, "search_links": sk_cnt})
+        if dp_cnt == 0:
+            zero_dp_pages.append(path)
+        elif sk_cnt > dp_cnt:
+            search_heavy_pages.append(f"{path} (dp={dp_cnt}, s?k={sk_cnt})")
+
+    if zero_dp_pages:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_SHORT_LANDING_ZERO_DP",
+                severity="P0",
+                engine="E1_getecoback_de_au",
+                leak_type="LANDING_PAGE_MONETIZATION_DEAD_END",
+                auto_owner="morning_cro_0700",
+                evidence=f"Recent Short commercial landing page(s) have 0 direct Amazon.de /dp/ links: {zero_dp_pages}",
+                concrete_fix="Wire verified 5-gate /dp/ hero Kurz-Auswahl and calculator result cards via apply_winter_cro_v3.py & winter-cro.js.",
+                target_files=[
+                    "sites/getecoback/tools/apply_winter_cro_v3.py",
+                    "sites/getecoback/site/assets/winter-cro.js",
+                ],
+                verification_cmd="python3 sites/getecoback/tools/apply_winter_cro_v3.py && python3 tools/verify_getecoback.py",
+            )
+        )
+    elif search_heavy_pages:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_SHORT_LANDING_SEARCH_HEAVY",
+                severity="P1",
+                engine="E1_getecoback_de_au",
+                leak_type="HIGH_FRICTION_SEARCH_FALLBACK",
+                auto_owner="morning_cro_0700",
+                evidence=f"Recent Short landing page(s) have more /s?k= than direct /dp/ links: {search_heavy_pages}",
+                concrete_fix="Upgrade verified product queries in BROAD_QUERY_TO_TARGET / winter-products-de.json to direct /dp/ ASINs.",
+                target_files=["sites/getecoback/tools/apply_winter_cro_v3.py"],
+                verification_cmd="python3 tools/verify_getecoback.py",
+            )
+        )
+
+    # 1C. Casefold ß lookup integrity
+    cf_check = inspect_ecoback_casefold_integrity(cro_v3_src)
+    if cf_check["broken_keys"]:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_CASEFOLD_SS_BUG",
+                severity="P1",
+                engine="E1_getecoback_de_au",
+                leak_type="SILENT_LINK_NORMALIZER_BUG",
+                auto_owner="morning_cro_0700",
+                evidence=f"apply_winter_cro_v3.py BROAD_QUERY_TO_TARGET has non-casefolded ß keys: {cf_check['broken_keys']}",
+                concrete_fix="Normalize BROAD_QUERY_TO_TARGET with {k.casefold(): v} and re-run apply_winter_cro_v3.py.",
+                target_files=["sites/getecoback/tools/apply_winter_cro_v3.py"],
+                verification_cmd="python3 sites/getecoback/tools/apply_winter_cro_v3.py && python3 tools/verify_getecoback.py",
+            )
+        )
+
+    # 1D. Micro-topic waste in last 3 Shorts
+    micro_recent = [
+        str(r.get("guide_url") or "")
+        for r in recent_5[:3]
+        if LOW_PAIN_MICRO_RE.search(str(r.get("guide_url") or ""))
+    ]
+    if micro_recent:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_SHORTS_MICRO_TOPIC_DRIFT",
+                severity="P2",
+                engine="E1_getecoback_de_au",
+                leak_type="CHANNEL_TOPIC_SELECTION_DRIFT",
+                auto_owner="morning_cro_0700",
+                evidence=f"Recent top-3 Shorts included penny-stakes micro-topic(s): {micro_recent}",
+                concrete_fix="Verify HIGH_EURO_DUEL_RE (+4) & LOW_PAIN_MICRO_RE (-6) scoring in ecoback_shorts/run_daily_short.py.",
+                target_files=["ecoback_shorts/run_daily_short.py", "ecoback_shorts/test_topic_diversity.py"],
+                verification_cmd="python3 -m unittest ecoback_shorts/test_topic_diversity.py",
+            )
+        )
+
+    # 1E. 28d D1 /dp/ click share check
+    money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
+    eco_money = money_by_site.get("getecoback") or {}
+    clicks_28d = int(eco_money.get("affiliate_click_28d") or 0)
+    dest_28d = ((eco_money.get("affiliate_diagnostics") or {}).get("destinations_28d")) or {}
+    dp_clicks_28d = int(dest_28d.get("product_dp") or dest_28d.get("product") or 0)
+    dp_share_pct = round((dp_clicks_28d / clicks_28d) * 100.0, 1) if clicks_28d > 0 else 0.0
+    if clicks_28d >= 10 and dp_share_pct < 50.0:
+        actions.append(
+            _action(
+                action_id="CRO_ECO_LOW_DP_CLICK_SHARE",
+                severity="P1",
+                engine="E1_getecoback_de_au",
+                leak_type="AFFILIATE_SEARCH_LEAKAGE",
+                auto_owner="morning_cro_0700",
+                evidence=f"getecoback 28d direct /dp/ click share is {dp_share_pct}% ({dp_clicks_28d}/{clicks_28d} clicks < 50% target).",
+                concrete_fix="Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+                target_files=["sites/getecoback/tools/apply_winter_cro_v3.py", "sites/getecoback/data/winter-products-de.json"],
+                verification_cmd="python3 tools/verify_getecoback.py",
+            )
+        )
+
+    # 1F. Optional live GitHub Actions probe (post-Short deploy blackout + OAuth token health)
+    token_notes: list[dict[str, str]] = []
+    post_short_deploy_failed = False
+    if gh_probe:
+        if gh_probe.get("post_short_deploy_failed"):
+            post_short_deploy_failed = True
+            actions.append(
+                _action(
+                    action_id="CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+                    severity="P0",
+                    engine="E1_getecoback_de_au",
+                    leak_type="POST_PUBLISH_DEPLOY_BLACKOUT",
+                    auto_owner="morning_cro_0700",
+                    evidence=str(gh_probe.get("post_short_deploy_detail") or "deploy-getecoback.yml failed after latest Short publish"),
+                    concrete_fix="Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
+                    target_files=[".github/workflows/deploy-getecoback.yml", "sites/getecoback/site/go.html"],
+                    verification_cmd="gh run list --workflow deploy-getecoback.yml -L 3",
+                )
+            )
+        if gh_probe.get("tiktok_invalid_grant"):
+            token_notes.append(
+                {
+                    "channel": "tiktok_api",
+                    "status": "EXPIRED_INVALID_GRANT",
+                    "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish).",
+                }
+            )
+            actions.append(
+                _action(
+                    action_id="TOKEN_OPT_TIKTOK_REFRESH",
+                    severity="INFO",
+                    engine="E1_getecoback_de_au",
+                    leak_type="OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
+                    auto_owner="optional_human_token",
+                    evidence="Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
+                    concrete_fix="Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
+                    target_files=[".github/workflows/daily_ecoback_short.yml"],
+                    verification_cmd="gh run list --workflow daily_ecoback_short.yml -L 1",
+                )
+            )
+        if gh_probe.get("youtube_upload_only_scope"):
+            token_notes.append(
+                {
+                    "channel": "youtube_oauth",
+                    "status": "UPLOAD_ONLY_SCOPE",
+                    "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks auto-pinned comment & YouTube Data API view-count readback).",
+                }
+            )
+            actions.append(
+                _action(
+                    action_id="TOKEN_OPT_YOUTUBE_FORCE_SSL",
+                    severity="INFO",
+                    engine="E1_getecoback_de_au",
+                    leak_type="OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+                    auto_owner="optional_human_token",
+                    evidence="Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null).",
+                    concrete_fix="Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to unlock auto-pinned comments & automated view-count feedback.",
+                    target_files=["ecoback_shorts/run_daily_short.py"],
+                    verification_cmd="gh run list --workflow daily_ecoback_short.yml -L 1",
+                )
+            )
+
+    summary = {
+        "latest_short_video_id": str(recent_5[0].get("video_id") or "") if recent_5 else "",
+        "latest_short_guide_url": str(recent_5[0].get("guide_url") or "") if recent_5 else "",
+        "go_hub_checked_paths": checked_go_paths,
+        "go_hub_missing_paths": missing_on_go,
+        "recent_landing_dp_checks": landing_checks,
+        "casefold_integrity_ok": len(cf_check["broken_keys"]) == 0,
+        "clicks_28d": clicks_28d,
+        "dp_clicks_28d": dp_clicks_28d,
+        "dp_share_pct_28d": dp_share_pct,
+        "post_short_deploy_failed": post_short_deploy_failed,
+        "channel_token_notes": token_notes,
+    }
+    return summary, actions
+
+
+def audit_other_four_engines(
+    *,
+    cmo: dict[str, Any],
+    money: dict[str, Any],
+    okr: dict[str, Any],
+    now: dt.datetime,
+    buysomething_csv_paths: list[str],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    actions: list[dict[str, Any]] = []
+    d1_cmo = cmo.get("d1") or {}
+    rails = ((cmo.get("railHealth") or {}).get("rails")) or {}
+    creem_parts = (((cmo.get("creem") or {}).get("summary")) or {}).get("byPartition") or {}
+
+    # Engine 2: SiteReady B2B
+    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
+    outreach = cmo.get("outreach") or {}
+    sr_scans = int(sr_web.get("externalScansOk") or 0)
+    sr_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
+    sr_errors = int(sr_web.get("externalCheckoutErrors") or 0)
+    sr_bounce = float(outreach.get("hardBounceRatePct") or 0.0)
+    sr_paid = int((creem_parts.get("siteready_core") or {}).get("paidOrders") or 0) + int(
+        (creem_parts.get("siteready_eu_battery_dpp") or {}).get("paidOrders") or 0
+    )
+
+    if sr_errors > 0:
+        actions.append(
+            _action(
+                action_id="CRO_SR_CHECKOUT_ERRORS",
+                severity="P0",
+                engine="E2_siteready_b2b",
+                leak_type="PAYMENT_CHECKOUT_FAILURE",
+                auto_owner="morning_cro_0700",
+                evidence=f"SiteReady reported externalCheckoutErrors={sr_errors} in 7d.",
+                concrete_fix="Inspect SiteReady Creem checkout route & server logs immediately; fix and live-verify HTTP 200.",
+                target_files=["../siteready-ai/apps/web/src/app/api/checkout/route.ts"],
+                verification_cmd="curl -sS https://siteready.agiscorecard.com/pricing.md | head -n 5",
+            )
+        )
+    if sr_bounce > 2.0:
+        actions.append(
+            _action(
+                action_id="CRO_SR_OUTREACH_BOUNCE_WARN",
+                severity="P0" if sr_bounce >= 6.0 else "P1",
+                engine="E2_siteready_b2b",
+                leak_type="OUTREACH_DELIVERABILITY_RISK",
+                auto_owner="morning_cro_0700",
+                evidence=f"Hard email bounce rate is {sr_bounce}% (gold standard <2.0%, hard red line 6.0%).",
+                concrete_fix="Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch.",
+                target_files=["../siteready-ai/tools/siteready-lead-radar/"],
+                verification_cmd="gh run list -R f-tiger/siteready-ai --workflow gtm-governance-cron.yml -L 2",
+            )
+        )
+    if sr_starts >= 2 and sr_paid == 0:
+        actions.append(
+            _action(
+                action_id="CRO_SR_CHECKOUT_START_NO_PAID",
+                severity="P1",
+                engine="E2_siteready_b2b",
+                leak_type="CHECKOUT_PRE_PAY_FRICTION",
+                auto_owner="morning_cro_0700",
+                evidence=f"SiteReady 7d externalCheckoutStartsOk={sr_starts} with 0 verified paid orders.",
+                concrete_fix="Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready.agiscorecard.com.",
+                target_files=["../siteready-ai/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"],
+                verification_cmd="pnpm --dir ../siteready-ai test",
+            )
+        )
+
+    # Engine 4: BuySomething / SourceRadar
+    bs_card_ok = rails.get("buySomethingCardCheckout", True) is not False
+    bs_paid = int((creem_parts.get("buysomething") or {}).get("paidOrders") or 0)
+    newest_csv_age_days: float | None = None
+    newest_csv_name = ""
+    if buysomething_csv_paths:
+        best_mtime = 0.0
+        for p in buysomething_csv_paths:
+            if os.path.isfile(p):
+                mt = os.path.getmtime(p)
+                if mt > best_mtime:
+                    best_mtime = mt
+                    newest_csv_name = os.path.basename(p)
+        if best_mtime > 0:
+            newest_csv_age_days = round(max(0.0, (now.timestamp() - best_mtime) / 86400.0), 1)
+    if not bs_card_ok:
+        actions.append(
+            _action(
+                action_id="CRO_BS_CARD_CHECKOUT_DOWN",
+                severity="P0",
+                engine="E4_buysomething_sourceradar",
+                leak_type="PAYMENT_CHECKOUT_FAILURE",
+                auto_owner="morning_cro_0700",
+                evidence="CMO rail buySomethingCardCheckout is false.",
+                concrete_fix="Verify Creem Live secrets & /api/pack/status + /api/tradetwin/status card_checkout=true.",
+                target_files=["sites/buysomething/worker.js"],
+                verification_cmd="curl -sS https://source.agiscorecard.com/api/pack/status",
+            )
+        )
+    if newest_csv_age_days is None or newest_csv_age_days > 9.0:
+        actions.append(
+            _action(
+                action_id="CRO_BS_WEEKLY_CSV_STALE",
+                severity="P1",
+                engine="E4_buysomething_sourceradar",
+                leak_type="GEO_DATASET_STALE",
+                auto_owner="morning_cro_0700",
+                evidence=f"BuySomething sample CSV newest={newest_csv_name or 'MISSING'} age_days={newest_csv_age_days}.",
+                concrete_fix="Regenerate weekly sample-2026-W*.csv + Dataset JSON-LD via gen_idea_packs.py and deploy BuySomething.",
+                target_files=["sites/buysomething/tools/gen_idea_packs.py", "sites/buysomething/site/packs.html"],
+                verification_cmd="python3 sites/buysomething/tools/gen_idea_packs.py --help",
+            )
+        )
+
+    # Engine 5: BaiPiaoJi
+    sub_funnel = d1_cmo.get("submitFunnel7d") or {}
+    bpj_views = int(sub_funnel.get("submitPostViews") or 0)
+    bpj_drafts = int(((d1_cmo.get("checkoutIntentAndOrders") or {}).get("bpjCardDraftsCreated")) or 0)
+    bpj_actions = (
+        int(sub_funnel.get("badgeVerifiedCount") or 0)
+        + int(sub_funnel.get("sponsorCtaClicks") or 0)
+        + int(sub_funnel.get("siteReadyClicks") or 0)
+        + bpj_drafts
+    )
+    bpj_ctr = round((bpj_actions / bpj_views) * 100.0, 2) if bpj_views > 0 else 0.0
+    bpj_rail_ok = rails.get("bpjDualRail990", True) is not False and rails.get("bpjWeb3WatchHealthy", True) is not False
+    if not bpj_rail_ok:
+        actions.append(
+            _action(
+                action_id="CRO_BPJ_CHECKOUT_RAIL_DOWN",
+                severity="P0",
+                engine="E5_baipiaoji",
+                leak_type="PAYMENT_CHECKOUT_FAILURE",
+                auto_owner="morning_cro_0700",
+                evidence="CMO rail bpjDualRail990 or bpjWeb3WatchHealthy is false.",
+                concrete_fix="Repair BaiPiaoJi $29/$79 Creem or Web3 payment rail and verify live.",
+                target_files=["sites/baipiaoji/functions/api/"],
+                verification_cmd="node tools/cmo-monitor/run_cmo_loop.mjs --dry-run",
+            )
+        )
+    if bpj_views >= 50 and bpj_ctr < 2.0:
+        actions.append(
+            _action(
+                action_id="CRO_BPJ_POST_SUBMIT_LOW_CTR",
+                severity="P1",
+                engine="E5_baipiaoji",
+                leak_type="CONVERSION_FUNNEL_DROPOFF",
+                auto_owner="morning_cro_0700",
+                evidence=f"BaiPiaoJi post-submit CTR is {bpj_ctr}% ({bpj_actions}/{bpj_views} views < 2.0%).",
+                concrete_fix="Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
+                target_files=["sites/baipiaoji/lib/search-results.mjs", "sites/baipiaoji/functions/api/submit.js"],
+                verification_cmd="node --test sites/baipiaoji/tests/*.test.mjs",
+            )
+        )
+
+    # Engine 3: TheDollScout US Keepalive
+    g2_cur = ((okr.get("goals") or {}).get("G2_us_associates_keepalive") or {}).get("current") or {}
+    us_orders = int(g2_cur.get("ordered_items_180d") or 0)
+    money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
+    tds_clicks_28d = int((money_by_site.get("thedollscout") or {}).get("affiliate_click_28d") or 0)
+    if us_orders < 3 and tds_clicks_28d == 0:
+        actions.append(
+            _action(
+                action_id="CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
+                severity="P1",
+                engine="E3_thedollscout_us",
+                leak_type="KEEPALIVE_CLICK_DROUGHT",
+                auto_owner="morning_cro_0700",
+                evidence=f"TheDollScout Amazon US keepalive is {us_orders}/3 orders with 0 affiliate clicks in 28d.",
+                concrete_fix="Tighten above-the-fold verified US /dp/ links strictly on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker); zero feature bloat.",
+                target_files=["sites/thedollscout/"],
+                verification_cmd="gh run list --workflow tds-indexnow.yml -L 2",
+            )
+        )
+
+    return (
+        {
+            "E2_siteready_b2b": {
+                "scans_7d": sr_scans,
+                "checkout_starts_7d": sr_starts,
+                "checkout_errors_7d": sr_errors,
+                "hard_bounce_rate_pct": sr_bounce,
+                "paid_orders_creem": sr_paid,
+            },
+            "E4_buysomething_sourceradar": {
+                "card_checkout_ok": bs_card_ok,
+                "paid_orders_creem": bs_paid,
+                "newest_sample_csv": newest_csv_name,
+                "newest_sample_csv_age_days": newest_csv_age_days,
+            },
+            "E5_baipiaoji": {
+                "payment_rails_ok": bpj_rail_ok,
+                "submit_post_views_7d": bpj_views,
+                "submit_actions_7d": bpj_actions,
+                "submit_ctr_pct": bpj_ctr,
+            },
+            "E3_thedollscout_us": {
+                "us_orders_180d": us_orders,
+                "us_keepalive_gap": max(0, 3 - us_orders),
+                "affiliate_clicks_28d": tds_clicks_28d,
+            },
+        },
+        actions,
+    )
+
+
+def probe_gh_shorts_and_deploy() -> dict[str, Any]:
+    """Read-only GitHub Actions inspection for post-Short deploy blackouts & OAuth token expiry."""
+    result: dict[str, Any] = {
+        "checked": False,
+        "post_short_deploy_failed": False,
+        "post_short_deploy_detail": "",
+        "tiktok_invalid_grant": False,
+        "youtube_upload_only_scope": False,
+    }
+    short_runs = _run_gh_json(
+        [
+            "run",
+            "list",
+            "-R",
+            "f-tiger/agi-site",
+            "--workflow",
+            "daily_ecoback_short.yml",
+            "-L",
+            "2",
+            "--json",
+            "databaseId,status,conclusion,createdAt",
+        ]
+    )
+    deploy_runs = _run_gh_json(
+        [
+            "run",
+            "list",
+            "-R",
+            "f-tiger/agi-site",
+            "--workflow",
+            "deploy-getecoback.yml",
+            "-L",
+            "6",
+            "--json",
+            "databaseId,status,conclusion,createdAt,event",
+        ]
+    )
+    if not isinstance(short_runs, list) or not short_runs:
+        return result
+    result["checked"] = True
+    latest_short = short_runs[0]
+    short_id = latest_short.get("databaseId")
+    short_ts = _parse_iso(latest_short.get("createdAt"))
+
+    if isinstance(deploy_runs, list) and short_ts is not None:
+        # Check if the most recent completed deploy-getecoback run after latest Short failed without a later success
+        after_runs = [
+            r
+            for r in deploy_runs
+            if isinstance(r, dict)
+            and r.get("status") == "completed"
+            and (_parse_iso(r.get("createdAt")) or dt.datetime.min.replace(tzinfo=dt.timezone.utc)) >= short_ts
+        ]
+        if after_runs:
+            latest_after = after_runs[0]
+            if latest_after.get("conclusion") not in ("success", "neutral", "skipped"):
+                result["post_short_deploy_failed"] = True
+                result["post_short_deploy_detail"] = (
+                    f"Latest deploy-getecoback.yml run {latest_after.get('databaseId')} "
+                    f"({latest_after.get('event')}) concluded {latest_after.get('conclusion')} "
+                    f"after Short run {short_id}"
+                )
+
+    if short_id:
+        log_txt = _run_gh_text(["run", "view", str(short_id), "-R", "f-tiger/agi-site", "--log"], timeout=25)
+        if log_txt:
+            if "invalid_grant" in log_txt and "TikTok" in log_txt:
+                result["tiktok_invalid_grant"] = True
+            if "upload-only scope" in log_txt or "youtube.upload" in log_txt:
+                result["youtube_upload_only_scope"] = True
+    return result
+
+
+def build_cro_ops_audit(
+    *,
+    now: dt.datetime,
+    shorts_history: dict[str, Any],
+    go_html: str,
+    site_dir: str,
+    cro_v3_src: str,
+    cmo: dict[str, Any],
+    money: dict[str, Any],
+    okr: dict[str, Any],
+    buysomething_csv_paths: list[str],
+    gh_probe: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
+        shorts_history=shorts_history,
+        go_html=go_html,
+        site_dir=site_dir,
+        cro_v3_src=cro_v3_src,
+        money=money,
+        gh_probe=gh_probe,
+    )
+    other_engines, other_actions = audit_other_four_engines(
+        cmo=cmo,
+        money=money,
+        okr=okr,
+        now=now,
+        buysomething_csv_paths=buysomething_csv_paths,
+    )
+    all_actions = eco_actions + other_actions
+    all_actions.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9), a["engine"], a["id"]))
+
+    p0 = [a for a in all_actions if a["severity"] == "P0"]
+    p1 = [a for a in all_actions if a["severity"] == "P1"]
+    p2 = [a for a in all_actions if a["severity"] == "P2"]
+    info = [a for a in all_actions if a["severity"] == "INFO"]
+    autonomous_open = [a for a in all_actions if a["auto_owner"] != "optional_human_token"]
+
+    if p0:
+        overall = "CRITICAL_LEAK"
+    elif p1 or p2:
+        overall = "ACTION_NEEDED"
+    else:
+        overall = "HEALTHY"
+
+    engines = {"E1_getecoback_de_au": eco_summary}
+    engines.update(other_engines)
+
+    return {
+        "schema_version": 1,
+        "generated_at": now_iso,
+        "overall_status": overall,
+        "counts": {
+            "p0_critical": len(p0),
+            "p1_high": len(p1),
+            "p2_medium": len(p2),
+            "info_optional_human_token": len(info),
+            "autonomous_actionable_total": len(autonomous_open),
+        },
+        "top_autonomous_action": autonomous_open[0] if autonomous_open else None,
+        "engines": engines,
+        "auto_cro_actions": all_actions,
+        "gh_probe_checked": bool((gh_probe or {}).get("checked")),
+    }
+
+
+def render_markdown(audit: dict[str, Any]) -> str:
+    c = audit.get("counts") or {}
+    lines = [
+        "# OPC 5-Engine Automated CRO Operations & Funnel Review",
+        "",
+        f"- **Generated (UTC)**: `{audit.get('generated_at')}`",
+        f"- **Overall Status**: `{audit.get('overall_status')}` "
+        f"(P0=`{c.get('p0_critical', 0)}`, P1=`{c.get('p1_high', 0)}`, "
+        f"P2=`{c.get('p2_medium', 0)}`, Optional Token Info=`{c.get('info_optional_human_token', 0)}`)",
+        f"- **GitHub Actions Deep Probe**: `{audit.get('gh_probe_checked')}`",
+        "",
+        "## Ranked Auto-Remediation Queue (Consumed by 21:00 Rainmaker / 22:00 IC / 07:00 CRO / MOSS)",
+        "",
+    ]
+    actions = audit.get("auto_cro_actions") or []
+    if not actions:
+        lines.append("- No open CRO conversion leaks detected across the 5 active engines.")
+    else:
+        lines.append("| Sev | Engine | Owner | Leak ID | Evidence & Auto-Fix |")
+        lines.append("| :-: | :--- | :--- | :--- | :--- |")
+        for a in actions:
+            ev = str(a.get("evidence") or "").replace("|", "/")
+            fix = str(a.get("concrete_fix") or "").replace("|", "/")
+            lines.append(f"| `{a['severity']}` | `{a['engine']}` | `{a['auto_owner']}` | `{a['id']}` | {ev} **Fix:** {fix} |")
+
+    e1 = (audit.get("engines") or {}).get("E1_getecoback_de_au") or {}
+    e2 = (audit.get("engines") or {}).get("E2_siteready_b2b") or {}
+    e4 = (audit.get("engines") or {}).get("E4_buysomething_sourceradar") or {}
+    e5 = (audit.get("engines") or {}).get("E5_baipiaoji") or {}
+    e3 = (audit.get("engines") or {}).get("E3_thedollscout_us") or {}
+    lines.extend(
+        [
+            "",
+            "## 5-Engine Funnel Snapshot",
+            "",
+            f"- **E1 GetEcoBack**: latest Short=`{e1.get('latest_short_video_id')}` -> `{e1.get('latest_short_guide_url')}`; "
+            f"`/go.html` missing=`{e1.get('go_hub_missing_paths')}`; `casefold_ok={e1.get('casefold_integrity_ok')}`; "
+            f"28d `/dp/` clicks=`{e1.get('dp_clicks_28d')}/{e1.get('clicks_28d')}` (`{e1.get('dp_share_pct_28d')}%`).",
+            f"- **E2 SiteReady B2B**: 7d scans=`{e2.get('scans_7d')}`, checkout_starts=`{e2.get('checkout_starts_7d')}`, "
+            f"errors=`{e2.get('checkout_errors_7d')}`, bounce=`{e2.get('hard_bounce_rate_pct')}%`, paid=`{e2.get('paid_orders_creem')}`.",
+            f"- **E4 BuySomething**: `card_checkout_ok={e4.get('card_checkout_ok')}`, newest CSV=`{e4.get('newest_sample_csv')}` "
+            f"(`{e4.get('newest_sample_csv_age_days')}d`), paid=`{e4.get('paid_orders_creem')}`.",
+            f"- **E5 BaiPiaoJi**: `rails_ok={e5.get('payment_rails_ok')}`, post-submit CTR=`{e5.get('submit_ctr_pct')}%` "
+            f"(`{e5.get('submit_actions_7d')}/{e5.get('submit_post_views_7d')}`).",
+            f"- **E3 TheDollScout US**: `{e3.get('us_orders_180d')}/3` keepalive orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def selftest() -> int:
+    import tempfile
+
+    now = dt.datetime(2026, 12, 18, 15, 0, 0, tzinfo=dt.timezone.utc)
+    with tempfile.TemporaryDirectory() as tmp:
+        site_dir = os.path.join(tmp, "site")
+        os.makedirs(os.path.join(site_dir, "guide"), exist_ok=True)
+        # Page with 0 /dp/ links (should trigger P0)
+        with open(os.path.join(site_dir, "guide", "heizkosten-vergleich-rechner.html"), "w", encoding="utf-8") as f:
+            f.write('<a href="https://www.amazon.de/s?k=Heizluefter&tag=getecoback-21">Check</a>')
+        # Editorial zero-Amazon page (must NOT trigger P0)
+        with open(os.path.join(site_dir, "guide", "fenster-beschlagen-aussen.html"), "w", encoding="utf-8") as f:
+            f.write("<p>Editorial only, zero affiliate links.</p>")
+
+        bad_cro_src = 'BROAD_QUERY_TO_TARGET = {\n    "mi-heat schreibtisch fußwärmer faltbar 260w": ("dp", "B08F9Y5369"),\n}\n'
+        audit_bad = build_cro_ops_audit(
+            now=now,
+            shorts_history={
+                "records": [
+                    {"video_id": "v1", "guide_url": "https://getecoback.com/guide/fenster-beschlagen-aussen.html"},
+                    {"video_id": "v2", "guide_url": "https://getecoback.com/guide/lichterkette-stromkosten.html"},
+                    {"video_id": "v3", "guide_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html"},
+                ]
+            },
+            go_html="<html><body>stale hub without latest short</body></html>",
+            site_dir=site_dir,
+            cro_v3_src=bad_cro_src,
+            cmo={
+                "d1": {
+                    "siteReadyWeb7d": {"externalScansOk": 10, "externalCheckoutStartsOk": 3, "externalCheckoutErrors": 0},
+                    "submitFunnel7d": {"submitPostViews": 80, "badgeVerifiedCount": 0, "sponsorCtaClicks": 0, "siteReadyClicks": 0},
+                },
+                "outreach": {"hardBounceRatePct": 3.4},
+                "railHealth": {"rails": {"buySomethingCardCheckout": True, "bpjDualRail990": True, "bpjWeb3WatchHealthy": True}},
+                "creem": {"summary": {"byPartition": {"siteready_core": {"paidOrders": 0}, "siteready_eu_battery_dpp": {"paidOrders": 0}, "buysomething": {"paidOrders": 0}}}},
+            },
+            money={"sites": [{"site": "getecoback", "money": {"affiliate_click_28d": 18, "affiliate_diagnostics": {"destinations_28d": {"product_dp": 4}}}}, {"site": "thedollscout", "money": {"affiliate_click_28d": 0}}]},
+            okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 0}}}},
+            buysomething_csv_paths=[],
+            gh_probe={
+                "checked": True,
+                "post_short_deploy_failed": True,
+                "post_short_deploy_detail": "Run 50158328039 failed after yGdM8JrY268",
+                "tiktok_invalid_grant": True,
+                "youtube_upload_only_scope": True,
+            },
+        )
+        ids = {a["id"] for a in audit_bad["auto_cro_actions"]}
+        assert audit_bad["overall_status"] == "CRITICAL_LEAK", audit_bad
+        for expected in (
+            "CRO_ECO_GO_HUB_STALE",
+            "CRO_ECO_SHORT_LANDING_ZERO_DP",
+            "CRO_ECO_CASEFOLD_SS_BUG",
+            "CRO_ECO_SHORTS_MICRO_TOPIC_DRIFT",
+            "CRO_ECO_LOW_DP_CLICK_SHARE",
+            "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+            "TOKEN_OPT_TIKTOK_REFRESH",
+            "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+            "CRO_SR_OUTREACH_BOUNCE_WARN",
+            "CRO_SR_CHECKOUT_START_NO_PAID",
+            "CRO_BS_WEEKLY_CSV_STALE",
+            "CRO_BPJ_POST_SUBMIT_LOW_CTR",
+            "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
+        ):
+            assert expected in ids, f"Missing expected leak {expected}; got {sorted(ids)}"
+
+        # Clean healthy fixture
+        csv_fresh = os.path.join(tmp, "sample-2026-W51.csv")
+        with open(csv_fresh, "w", encoding="utf-8") as f:
+            f.write("sku,margin\nA,42\n")
+        with open(os.path.join(site_dir, "guide", "heizkosten-vergleich-rechner.html"), "w", encoding="utf-8") as f:
+            f.write('<a href="https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21">Check</a>')
+        audit_ok = build_cro_ops_audit(
+            now=now,
+            shorts_history={"records": [{"video_id": "v3", "guide_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html"}]},
+            go_html='<a href="/guide/heizkosten-vergleich-rechner.html">ok</a>',
+            site_dir=site_dir,
+            cro_v3_src="BROAD_QUERY_TO_TARGET_CF = {}\n",
+            cmo={
+                "d1": {
+                    "siteReadyWeb7d": {"externalScansOk": 10, "externalCheckoutStartsOk": 1, "externalCheckoutErrors": 0},
+                    "submitFunnel7d": {"submitPostViews": 40, "badgeVerifiedCount": 2},
+                },
+                "outreach": {"hardBounceRatePct": 1.2},
+                "railHealth": {"rails": {"buySomethingCardCheckout": True, "bpjDualRail990": True, "bpjWeb3WatchHealthy": True}},
+                "creem": {"summary": {"byPartition": {"siteready_core": {"paidOrders": 1}, "buysomething": {"paidOrders": 1}}}},
+            },
+            money={"sites": [{"site": "getecoback", "money": {"affiliate_click_28d": 20, "affiliate_diagnostics": {"destinations_28d": {"product_dp": 15}}}}, {"site": "thedollscout", "money": {"affiliate_click_28d": 5}}]},
+            okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}}}},
+            buysomething_csv_paths=[csv_fresh],
+            gh_probe={"checked": True, "post_short_deploy_failed": False},
+        )
+        assert audit_ok["overall_status"] == "HEALTHY", audit_ok
+        assert audit_ok["counts"]["autonomous_actionable_total"] == 0, audit_ok
+        assert "OPC 5-Engine Automated CRO Operations" in render_markdown(audit_ok)
+
+    print("ok: opc_cro_ops_audit selftest passed (13 leak detectors + editorial guard + healthy path)")
+    return 0
+
+
+def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    shorts_history = _read_json(os.path.join(ROOT, "ecoback_shorts", "published_history.json"))
+    go_html = _read_text(os.path.join(ROOT, "sites", "getecoback", "site", "go.html"))
+    site_dir = os.path.join(ROOT, "sites", "getecoback", "site")
+    cro_v3_src = _read_text(os.path.join(ROOT, "sites", "getecoback", "tools", "apply_winter_cro_v3.py"))
+    cmo = _read_json(os.path.join(ROOT, "data", "cmo-monitor", "latest.json"))
+    money = _read_json(os.path.join(ROOT, "data", "fleet-money.json"))
+    okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
+    csv_paths = sorted(glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "sample-*.csv")))
+    gh_probe = probe_gh_shorts_and_deploy() if check_gh_runs else None
+
+    return build_cro_ops_audit(
+        now=now,
+        shorts_history=shorts_history,
+        go_html=go_html,
+        site_dir=site_dir,
+        cro_v3_src=cro_v3_src,
+        cmo=cmo,
+        money=money,
+        okr=okr,
+        buysomething_csv_paths=csv_paths,
+        gh_probe=gh_probe,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Automated 5-Engine CRO Operations & Funnel Leak Auditor")
+    ap.add_argument("--selftest", action="store_true", help="Run self-tests and exit")
+    ap.add_argument("--write", action="store_true", help="Write data/opc-cro-ops-audit.json and docs/opc-cro-ops-review.md")
+    ap.add_argument("--check-gh-runs", action="store_true", help="Probe GitHub Actions for post-Short deploy blackouts & token expiry")
+    args = ap.parse_args(argv)
+
+    if args.selftest:
+        return selftest()
+
+    audit = run_live_audit(check_gh_runs=args.check_gh_runs)
+    if args.write:
+        os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
+        with open(OUT_JSON, "w", encoding="utf-8") as f:
+            json.dump(audit, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.makedirs(os.path.dirname(OUT_MD), exist_ok=True)
+        with open(OUT_MD, "w", encoding="utf-8") as f:
+            f.write(render_markdown(audit))
+            f.write("\n")
+
+    print(json.dumps(audit, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -24,42 +24,43 @@
    - **(c) 真实收银崩坏（含 Creem 4 分区与 BuySomething 信用卡）或发信硬退信 `>= 6%` / 违反防封红线**：线上真实收银报错、未经清洗盲开退信停机、`DE_EU` 违背 UWG § 7 发冷邮、向白嫖计未登录 `/submit` 发邮件，或任何脚本尝试自动向 Reddit/HN 发帖/建假号；
    - **(d) 云资源硬配额枯竭（`> 80%`）或篡改放水单测门禁（`suspected_threshold_tampering_72h == true`）**。
 
-### Step 1：读取 L4 MOSS 战略宪章 + 程序化反泡沫取证与昨日 `07:00` CRO 评级
+### Step 1：读取 L4 MOSS 战略宪章 + 程序化反泡沫与自动 CRO 漏损取证 + 昨日 `07:00` CRO 评级
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，先读取 **`data/opc-moss-charter.json`**（核对 MOSS 5 引擎权重、`sre_budget_cap_pct`、`ic_calibration_note`）与 **`data/opc-moss-watchdog.json`**，再运行：
-   `python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null`
-   同时读取 `docs/opc-eval-scorecard.md` 与 `data/opc-ic-audit-input.json` 中的 `casebook_and_eval_memory`（查看 Top-1 Gap-to-Industry 商业化牵引引擎、`pass^7` 连续达标率与 Top-2 业界/内部记忆提醒）。
-2. **五大程序化硬核查**：
+   `python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null`
+   同时读取 `docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md` 与 `data/opc-ic-audit-input.json` 中的 `cro_ops_forensics` 及 `casebook_and_eval_memory`（查看 Top-1 Gap-to-Industry 商业化牵引引擎、`pass^7` 连续达标率与 Top-2 业界/内部记忆提醒）。
+2. **六大程序化硬核查（彻底杜绝“靠董事长人工截图才发现运营漏损”）**：
+   - **自动 CRO 盲区硬拦截（`cro_ops_forensics.cro_blind_spot_guard`）**：凡 `p0_critical > 0`（如最新 Short 未同步至 `/go.html`、商业 Short 落地页 `0` 条 `/dp/`、发稿后 `deploy-getecoback.yml` 失败断流、或收银轨故障）未修补，**严禁给昨日 CRO 打 `A` 级**，并必须在 `mandatory_next_focus` 首条强令次日 `07:00` CRO 清零该 `P0` 漏损（同时核查 `P1` 项如德站 `/dp/` 点击占比 `<50%`、BuySomething 周 CSV 过期、BPJ 提交后 CTR `<2%`、SiteReady 结账前流失与美站 0 点击）；
    - **MOSS 反橡皮图章与防滥冻结核查**：严格执行 `data/opc-moss-charter.json` 的 `ic_calibration_note`——冷启动宽限期结束后，若 5 引擎连续 5 日零先行增长且无真金白银突破，严禁顺手给昨日 CRO 打 `A`；未触碰 4 条真死线严禁签发全局 `SAMPLE_LOCK_HOLD`；
    - **程序化 `<=20%` SRE 红线裁决**：直接核对 `data/opc-ic-audit-input.json` 中 **`git_forensics.cro_sre_cap_24h`**：若 `sre_cap_violated_24h == true`（且无收银/配额 P0 故障），**昨日 CRO 最高评级强制锁死 `C`**！严禁放水。
    - **永久反机器人宪法核查**：核查 `21:00` 剧本与 `07:00` 交付是否混入了假视口（含 `1600x1600`）、云机房城市（含 `Quincy`）、白嫖计未登录 `/submit` 代投机器人、非 IDE MCP 目录爬虫（`unknown`/`python_runtime`）或把无 Cookie SiteReady GA4 误当真相源；如有，立即在军令中驳回纠偏。
-   - **单测放水与 8 轨收银核查**：核查 `suspected_threshold_tampering_72h`、Creem 4 分区（含 `buysomething`）与 8 条支付/联盟探针（含 `buySomethingCardCheckout`）、`DB_EU.gtm_autonomy_state` 退信率（目标 `<2%` 业界金线 / `<3%` 警戒 / `<6%` 死线）及双仓核心定时工作流是否静默停摆。
+   - **单测放水与 8 轨收银核查**：核查 `suspected_threshold_tampering_72h`、Creem 4 分区（含 `buysomething`）与 8 条支付/联盟探针（含 `buySomethingCardCheckout`）、`DB_EU.gtm_autonomy_state` 退信率（目标 `<2%` 业界金线 / `<3%` 警戒 / `<6%` 死线）及双仓核心定时工作流（含 `deploy-getecoback.yml` 与 `daily_ecoback_short.yml`）是否静默停摆。
    - **只读主动分发台健康核查**：核查 `active_distribution_desk`（`data/community-combat-digest.json` 时效、`golden_6h_count`、本周木马轮换槽位）与 6 小时 Telegram 雷达是否持续产出新鲜高意图讨论。
 
-### Step 2：对「5 大活跃引擎 + 零注册分发」执行红蓝军对抗四连拷问
-对 `21:00` 剧本逐一拷问，不达标则由你在 `mandatory_next_focus` 中直接改写升级：
+### Step 2：对「5 大活跃引擎 + 自动 CRO 漏损队列 + 零注册分发」执行红蓝军对抗四连拷问
+对 `21:00` 剧本与 `docs/opc-cro-ops-review.md` 逐一拷问，不达标则由你在 `mandatory_next_focus` 中直接改写升级：
 1. **拷问 1（流量真伪与 25 站隔离）**：这一刀是否 100% 落在 **5 大活跃引擎 + 1 权威导流枢纽** 上？是否严守 `0` 工时投入 25 个冻结子站？面对的是否是真实人类买家（Google.de/Google US/ChatGPT 外贸采购/SMB 储能与 E-Bike 决策人）？
-2. **拷问 2（5 引擎变现赔率与核心卡点）**：
-   - **引擎 1（`getecoback.com` DE/AU）**：真实点击页 `/dp/` 是否稳固且不误伤 `fenster-beschlagen-aussen` 零卖货门禁？Google.de 收录是否从 `2/10` 推进至 `10/10`？三大赢家母题、澳洲盛夏冷却与 `EnWG § 20a` 换电钩子是否持续强化？
+2. **拷问 2（5 引擎 CRO 漏损闭环与变现赔率）**：
+   - **引擎 1（`getecoback.com` DE/AU）**：最近 Shorts → `/go.html` 永久置顶 → 落地页首屏与计算器后 `/dp/` 是否意图一致？德语 `ß` `casefold` 与 28d `/dp/` 点击占比是否持续向 `>=50%` 推进？是否严守 `fenster-beschlagen-aussen` 零卖货门禁？Google.de 收录是否从 `2/10` 推进至 `10/10`？爆款公式是否已反哺进 `ecoback_shorts/run_daily_short.py`？
    - **引擎 2（`siteready.agiscorecard.com` B2B）**：外联退信是否稳压 `<2%`（红线 `<6%`）？收银前样板证据条 + `$79/$499` 用量门禁与挽救路径是否把 `human_icp_buyer` 互动推向真实结账？Google GSC 是否从 `1/44` 持续扩录？
    - **引擎 3（`thedollscout.com` US 保号）**：是否克制在已有 Google US 入口页的 `/dp/` 保号优化，直至达成 `>= 3` 单（零功能膨胀）？
-   - **引擎 4（`source.agiscorecard.com` BuySomething / TradeTwin）**：`$29` Pack 与 `$39` TradeTwin 信用卡收银台是否全程 `card_checkout: true`？每周 31-SKU `sample-2026-W*.csv` 与 Dataset JSON-LD 是否持续更新以撬动 ChatGPT 外贸采购引用？
-   - **引擎 5（`baipiaoji.com` + `verified-ai-free-tiers`）**：`/submit` OAuth 免费 `nofollow` + `$29/$79` 曝光脉冲付费墙是否严密（0 冷邮发 `/submit`）？站内搜空率是否压低至 `<25%`？`/en/video-quota-planner` 与 `/go/*` 高佣 AI SaaS 联盟位是否随 Owner 审批即时接通？
+   - **引擎 4（`source.agiscorecard.com` BuySomething / TradeTwin）**：`$29` Pack 与 `$39` TradeTwin 信用卡收银台是否全程 `card_checkout: true`？每周 31-SKU `sample-2026-W*.csv` 是否保持 `<=9d` 新鲜度并配齐 Dataset JSON-LD？
+   - **引擎 5（`baipiaoji.com` + `verified-ai-free-tiers`）**：`/submit` OAuth 免费 `nofollow` + `$29/$79` 付费墙提交后 CTR 是否突破 `<2%` 僵局（0 冷邮发 `/submit`）？站内搜空率是否压低至 `<25%`？
 3. **拷问 3（零注册分发与防封红线）**：是否充分利用了已接通的零注册杠杆（6h Telegram 雷达、每日 `community_combat_desk.py`、Google GSC 抓取枢纽、GEO Dataset CSV、里程碑 GitHub Release/Topics、MCP Registry 同步、`17:00 UTC` 德区 Shorts），同时严格做到 **0 自动发帖、0 假号、0 非黄金时段乱触 Shorts、0 违规冷邮**？
 4. **拷问 4（零工程甩锅 CEO）**：`owner_high_roi_blockers` 中严禁出现任何代码、JSON、CLI 或 GitHub Actions 任务（由 `opc_ic_audit_pack.py --selftest` 正则强拦截）。
 
-### Step 3：签发 V29 军令、归档每日结果集与刷新双锚点计分卡并推送 `[skip ci]`
-1. 签发 `directive_mode = "REVENUE_FIRST_CONVERSION_UNLOCK"`（除非触碰 4 条真死线），写清次日 `07:00` CRO 的 **`<=20%` 清障/工作流巡检项 + `>=80%` 必交 5 引擎变现/分发主刀**。
+### Step 3：签发 V32 军令、归档每日结果集与刷新双锚点计分卡并推送 `[skip ci]`
+1. 签发 `directive_mode = "REVENUE_FIRST_CONVERSION_UNLOCK"`（除非触碰 4 条真死线），写清次日 `07:00` CRO 的 **`<=20%` 清障/工作流巡检项 + `>=80%` 必交 5 引擎 CRO 堵漏/爆款放大主刀**（直接绑定 `opc-cro-ops-audit.json` 中的 `P0/P1` ID）。
 2. 跑通自测、追加当日结果集（自动回填 `T+7d/T+14d` 滞后结果与案例候选）、并执行 40 题 CI 回归门禁 + 刷新 Gap-to-Industry 计分卡：
-   `python3 tools/fleet/opc_ic_audit_pack.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --selftest && python3 tools/fleet/opc_eval_record.py --record-daily && python3 tools/fleet/opc_eval_runner.py --mode ci --mode online`
-   （每周日顺手复核 `data/opc-eval/cases/candidates.json`，将新发生的胜负破零/回归事故晋升入 `data/opc-eval/cases/index.json` 并运行 `opc_casebook.py --render-markdown`。）
+   `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_ic_audit_pack.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --selftest && python3 tools/fleet/opc_eval_record.py --record-daily && python3 tools/fleet/opc_eval_runner.py --mode ci --mode online`
+   （每周日顺手复核 `data/opc-eval/cases/candidates.json`，将新发生的胜负破零/爆款模式/回归事故晋升入 `data/opc-eval/cases/index.json` 并运行 `opc_casebook.py --render-markdown`。）
 3. 推送 `main`：
-   `python3 tools/fleet/opc_git_ship.py --repo . --role opc-ic --message "chore(opc-ic): issue V29 5-engine revenue-first directive & eval scorecard YYYY-MM-DD [skip ci]" --paths data/opc-ic-directive.json docs/opc-ic-board-memo.md data/opc-ic-audit-input.json data/opc-okr-ledger.json data/opc-eval/results/episodes.jsonl data/opc-eval/results/bet-outcomes.jsonl data/opc-eval/cases/candidates.json data/opc-eval/scorecard-latest.json docs/opc-eval-scorecard.md --post-rebase-cmd "python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null"`
+   `python3 tools/fleet/opc_git_ship.py --repo . --role opc-ic --message "chore(opc-ic): issue V32 CRO-ops audited directive & eval scorecard YYYY-MM-DD [skip ci]" --paths data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/opc-ic-directive.json docs/opc-ic-board-memo.md data/opc-ic-audit-input.json data/opc-okr-ledger.json data/opc-eval/results/episodes.jsonl data/opc-eval/results/bet-outcomes.jsonl data/opc-eval/cases/candidates.json data/opc-eval/scorecard-latest.json docs/opc-eval-scorecard.md --post-rebase-cmd "python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null"`
 
-### Step 4：呈递 6 行《晚间红蓝军 5 引擎变现督战卡》
-1. 【昨日 CRO 赚钱评级】评级（`A/B/C/VETO`）+ `cro_sre_cap_24h` 判定 + `pass^7` 连续达标率 & 40 题门禁状态；
-2. 【红军刺破盲区】今晚穿透 5 引擎 D1/GSC/8 轨探针与 Gap-to-Industry 排名抓出的 Top-1 漏钱卡点；
-3. 【引擎 1 & 3（GetEcoBack DE/AU + TheDollScout US 保号）】`/dp/` 保护、Google.de 收录进展与美区 3 单缺口；
-4. 【引擎 2, 4 & 5（SiteReady + BuySomething + BaiPiaoJi）】Creem 4 分区实付、SiteReady 退信/GSC、BuySomething 信用卡/Dataset、BPJ 付费墙与搜空率；
-5. 【明日强制军令】`REVENUE_FIRST_CONVERSION_UNLOCK` 下明日 `07:00` CRO 必交的 `>=80%` 主刀与只读分发台状态；
-6. 【纯真人外部后台拿钱卡】仅列 Amazon.de SEPA / Verivox 换电 URL / Amazon US W-8BEN / AI SaaS Affiliate 审批（零工程杂活）。
+### Step 4：呈递 6 行《晚间红蓝军 5 引擎变现与 CRO 漏损督战卡》
+1. 【昨日 CRO 赚钱评级】评级（`A/B/C/VETO`）+ `cro_sre_cap_24h` 判定 + `cro_blind_spot_guard`（`P0/P1` 漏损数）+ `pass^7` & 40 题门禁状态；
+2. 【红军刺破盲区】今晚通过 `opc_cro_ops_audit.py` + 5 引擎 D1/GSC/8 轨探针抓出的 Top-1 漏钱卡点；
+3. 【引擎 1 & 3（GetEcoBack DE/AU + TheDollScout US 保号）】Shorts→`/go.html`→`/dp/` 闭环、Google.de 收录进展与美区 3 单缺口；
+4. 【引擎 2, 4 & 5（SiteReady + BuySomething + BaiPiaoJi）】Creem 4 分区实付、SiteReady 退信/GSC、BuySomething 信用卡/Dataset 新鲜度、BPJ 付费墙 CTR 与搜空率；
+5. 【明日强制军令】`REVENUE_FIRST_CONVERSION_UNLOCK` 下明日 `07:00` CRO 必交的 `P0/P1` 堵漏主刀与只读分发台状态；
+6. 【纯真人外部后台加分卡（非阻塞）】仅列外部实名收款/联盟与可选 OAuth Token 刷新提示（零工程杂活）。
 ````

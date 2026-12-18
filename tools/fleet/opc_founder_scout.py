@@ -2108,12 +2108,24 @@ def main(argv: list[str]) -> int:
 
     playbook = build_v23_playbook(now_iso=now_iso, today_utc=today_utc, flywheel=flywheel)
 
+    cro_ops_doc = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
+    if cro_ops_doc:
+        playbook["cro_ops_review"] = {
+            "generated_at": cro_ops_doc.get("generated_at"),
+            "overall_status": cro_ops_doc.get("overall_status"),
+            "counts": cro_ops_doc.get("counts"),
+            "top_autonomous_action": cro_ops_doc.get("top_autonomous_action"),
+            "auto_cro_actions_top5": (cro_ops_doc.get("auto_cro_actions") or [])[:5],
+            "review_doc_ref": "docs/opc-cro-ops-review.md",
+        }
+
     scout_doc = {
-        "schema_version": 30,
+        "schema_version": 32,
         "generated_at": now_iso,
-        "methodology": "V30 MOSS-Governed 5-Engine Anti-Bot & Zero-Registration Active Distribution Flywheel (Working Backwards + Denoised Truth + Trojan-Horse Distribution + MOSS Capital Allocation)",
+        "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
         "commercial_flywheel_6stage": flywheel,
         "playbook_ref": "data/opc-founder-playbook.json",
+        "cro_ops_audit_ref": "data/opc-cro-ops-audit.json",
     }
 
     if "--no-write" not in argv:

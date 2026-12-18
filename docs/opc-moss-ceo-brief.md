@@ -38,6 +38,12 @@
   2. **修复 `apply_winter_cro_v3.py` 德语 `ß` `casefold()` 静默失效 Bug**：全站 **22 篇冬季供暖页** 的 `Mi-Heat` 搜索链接一次性升级为直达 `/dp/B08F9Y5369`（全站直达 `/dp/` 增至 `1,930` 条 / `66.3%`）；
   3. **封堵 `/go.html` 移动端承接漏斗**：永久置顶 `Heizlüfter, Infrarot oder Klima? (444 € vs. 148 €)`（避免 3 天后被滚动顶掉），并前置 `Könighaus P600 Eco` + `Stadler Form Anna` + `PM 231 E` 实测直达按钮；
   4. **爆款公式写回日更引擎**：在 `ecoback_shorts/run_daily_short.py` 引入 `HIGH_EURO_DUEL_RE`（`+4`）与 `LOW_PAIN_MICRO_RE`（`-6`，压降 `lichterkette` 等微额选题）及 `50%` 封面双项大额季节欧元对比基准，已通过 `test_topic_diversity.py`（9/9）与全站 EcoBack 门禁，将在今日 `17:00 UTC` 自动生效（严格不偏峰手动触发）。
+- **V32 制度化防盲区升级（彻底免除董事长手动盯后台截图）**：
+  - 新增纯标准库自动化引擎 `tools/fleet/opc_cro_ops_audit.py`（`--selftest` + `--write --check-gh-runs` → `data/opc-cro-ops-audit.json` + `docs/opc-cro-ops-review.md`），每日自动扫描 5 大引擎的 13 类转化/渠道/部署漏损，并硬接线嵌入：
+    1. **`21:00` 开拓院**（`opc_founder_scout.py` + `docs/opc-rainmaker-automation.md`）：自动注入 `cro_ops_review` 并把排名第 1 的 `P0/P1` 漏损或爆款放大动作装填为次日主刀；
+    2. **`22:00` 监察院**（`opc_ic_audit_pack.py` `cro_blind_spot_guard` + `docs/opc-ic-supervisor-automation.md`）：凡存在未清零 `P0` 转化漏损严禁打 `A` 级并强制写入 `mandatory_next_focus`；
+    3. **`07:00` 执行院**（`docs/opc-daily-automation.md`）：开工前自检、固化「承接置顶 → 落地页实测 `/dp/` 对齐 → 赢家写回生成器 → 发布后复测清零」四步法；
+    4. **L4 MOSS 定时看门狗**（`opc_moss_watchdog.py` + `.github/workflows/opc-moss-watchdog.yml` 每日 `00:30` & `16:30 UTC` 自动巡检 `deploy-getecoback.yml` + `P0` CRO 漏损并自动唤醒/告警）。
 
 ---
 

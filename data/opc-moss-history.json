@@ -80,6 +80,34 @@
       },
       "eval_due_utc": "2027-01-01",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-18-v32-cro-ops-loop",
+      "at": "2026-12-18T15:20:00Z",
+      "charter_id": "moss-2026-12-18-v31-full-autonomy",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Institutionalized Automated 5-Engine CRO Operations & Funnel Self-Audit Loop (tools/fleet/opc_cro_ops_audit.py -> data/opc-cro-ops-audit.json + docs/opc-cro-ops-review.md) directly into all 3 houses (opc_founder_scout.py + docs/opc-rainmaker-automation.md, opc_ic_audit_pack.py cro_blind_spot_guard + docs/opc-ic-supervisor-automation.md, docs/opc-daily-automation.md empirical winner & leak-closing loop), L4 MOSS Watchdog (opc_moss_watchdog.py + .github/workflows/opc-moss-watchdog.yml 00:30 & 16:30 UTC cron monitoring deploy-getecoback.yml + P0 CRO leaks), data/opc-moss-charter.json, and AGENTS.md so the system catches and fixes channel-to-landing conversion leaks without Chairman manual monitoring.",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "baseline_metrics": {
+        "g1_b2b_net_usd": 0.0,
+        "g1_checkout_starts_7d": 0,
+        "g2_us_orders": 0,
+        "g2_tds_clicks_28d": 0,
+        "g3_de_net_eur": 30.83,
+        "g3_de_direct_orders": 0,
+        "g3_eco_clicks_28d": 16,
+        "g3_eco_dp_clicks_28d": 3,
+        "cro_ops_p0_open": 0,
+        "cro_ops_p1_open": 3
+      },
+      "eval_due_utc": "2027-01-01",
+      "status": "active"
     }
   ]
 }

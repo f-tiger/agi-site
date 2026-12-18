@@ -41,20 +41,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run MOSS constitution, watchdog & notifier self-tests
+      - name: Run MOSS constitution, CRO ops auditor, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 tools/fleet/opc_cro_ops_audit.py --selftest
           python3 tools/fleet/opc_moss_watchdog.py --selftest
           python3 tools/fleet/opc_moss_notify.py --selftest
 
       - name: Validate active Tier-1 MOSS Charter
         run: python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
 
-      - name: Run deterministic MOSS tri-cameral audit
+      - name: Run automated 5-engine CRO ops & funnel leak audit + MOSS watchdog
         id: wd
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs > /tmp/cro_ops_audit.json
           python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs > /tmp/moss_watchdog.json
           python3 - <<'PY'
           import json, os
@@ -79,7 +81,7 @@ jobs:
           TITLE="[MOSS CEO] Tri-Cameral Watchdog & SLA Alert"
           EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
           if [ "$SEV" = "RED" ] || [ "$WAKEUP" = "true" ]; then
-            BODY=$(printf "MOSS L4 deterministic watchdog flagged **%s** (wakeup_recommended=%s, emergency_takeover_authorized=%s).\n\n- Reasons: \`%s\`\n- Snapshot: \`data/opc-moss-watchdog.json\`\n- Run: %s/%s/actions/runs/%s\n" "$SEV" "$WAKEUP" "$TAKEOVER" "$REASONS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            BODY=$(printf "MOSS L4 deterministic watchdog flagged **%s** (wakeup_recommended=%s, emergency_takeover_authorized=%s).\n\n- Reasons: \`%s\`\n- Snapshot: \`data/opc-moss-watchdog.json\` & \`docs/opc-cro-ops-review.md\`\n- Run: %s/%s/actions/runs/%s\n" "$SEV" "$WAKEUP" "$TAKEOVER" "$REASONS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
             if [ -n "$EXISTING" ]; then
               gh issue comment "$EXISTING" --body "$BODY" || true
             else
@@ -99,16 +101,16 @@ jobs:
           PROD_BASE_URL: ${{ vars.PROD_BASE_URL || 'https://siteready.agiscorecard.com' }}
         run: python3 tools/fleet/opc_moss_notify.py --watchdog data/opc-moss-watchdog.json
 
-      - name: Commit refreshed MOSS watchdog snapshot [skip ci]
+      - name: Commit refreshed MOSS watchdog & CRO ops review snapshots [skip ci]
         if: ${{ inputs.dry_run != true }}
         run: |
-          if [ -z "$(git status --porcelain -- data/opc-moss-watchdog.json)" ]; then
-            echo "No MOSS watchdog diff to commit."
+          if [ -z "$(git status --porcelain -- data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md)" ]; then
+            echo "No MOSS watchdog or CRO ops diff to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/opc-moss-watchdog.json
-          git commit -m "chore(opc-moss): refresh L4 tri-cameral watchdog snapshot [skip ci]" || exit 0
+          git add data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md
+          git commit -m "chore(opc-moss): refresh L4 watchdog & 5-engine CRO ops audit [skip ci]" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

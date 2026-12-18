@@ -25,7 +25,15 @@
       "creem_self_serve_monetization (direct checkout SKUs, license keys, digital intelligence packs, automated conversion experiments & 14d auto-rollback)"
     ],
     "auto_rollback_on_regression_or_ci_failure": true,
-    "chairman_reporting_mode": "FYI_ONLY_ZERO_APPROVAL_BOTTLENECK"
+    "chairman_reporting_mode": "FYI_ONLY_ZERO_APPROVAL_BOTTLENECK",
+    "cro_ops_autonomy_loop": {
+      "enabled": true,
+      "audit_script": "tools/fleet/opc_cro_ops_audit.py",
+      "output_json": "data/opc-cro-ops-audit.json",
+      "output_markdown": "docs/opc-cro-ops-review.md",
+      "watchdog_schedule_utc": "30 0,16 * * *",
+      "zero_chairman_manual_monitoring_rule": "All 3 houses (21:00 Rainmaker, 22:00 IC, 07:00 CRO) and L4 MOSS must run opc_cro_ops_audit.py --write --check-gh-runs automatically to catch channel-to-landing conversion leaks, post-publish deploy blackouts, /dp/ shrinkage, stale GEO datasets, and empirical winner replication opportunities without waiting for Chairman manual screenshots."
+    }
   },
   "north_star_sprint": {
     "start_date": "2026-12-09",
@@ -74,9 +82,9 @@
     "live_verify_fail_max": 0,
     "require_daily_revenue_bearing_ship": true,
     "forbid_global_sample_lock_hold": true,
-    "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
-    "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines; reward verifiable zero-reg distribution ships.",
-    "cro_priority_override": null
+    "rainmaker_focus_override": "Run opc_cro_ops_audit.py --write --check-gh-runs every night; feed Top-1 P0/P1 CRO conversion leak + zero-reg acquisition wedges directly into tomorrow's >=80% CRO mission.",
+    "ic_calibration_note": "Enforce cro_blind_spot_guard (forbid rubber-stamp A if P0 CRO leaks or 7d flat leading signals persist); mandate P0/P1 leak remediation in mandatory_next_focus.",
+    "cro_priority_override": "Clear any P0 CRO leak from data/opc-cro-ops-audit.json immediately, then close Top-1 P1 leak (E1 /dp/ click share <50%, E5 submit CTR <2%, E3 US keepalive 0 clicks) and re-run opc_cro_ops_audit.py to prove resolution before shipping."
   },
   "tri_cameral_scorecards": {
     "rainmaker_2100": {

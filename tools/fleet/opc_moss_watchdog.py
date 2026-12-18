@@ -50,6 +50,7 @@ CORE_WORKFLOWS_AGI = (
     "x-poster-cron.yml",
     "sr-mcp-publish.yml",
     "daily_ecoback_short.yml",
+    "deploy-getecoback.yml",
 )
 CORE_WORKFLOWS_SR = (
     "autonomous-gtm-loop.yml",
@@ -602,6 +603,7 @@ def evaluate_watchdog(
     rm_memo_text: str = "",
     git_timestamps: dict[str, str | None] | None = None,
     check_gh_runs: bool = False,
+    cro_ops_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     today_utc = now.astimezone(dt.timezone.utc).date().isoformat()
@@ -646,6 +648,20 @@ def evaluate_watchdog(
         charter=charter,
         check_gh_runs=check_gh_runs,
     )
+
+    cro_ops_doc = cro_ops_audit or {}
+    cro_ops_counts = cro_ops_doc.get("counts") if isinstance(cro_ops_doc.get("counts"), dict) else {}
+    cro_p0_count = int(cro_ops_counts.get("p0_critical") or 0)
+    cro_p1_count = int(cro_ops_counts.get("p1_high") or 0)
+    cro_ops_summary = {
+        "generated_at": cro_ops_doc.get("generated_at"),
+        "overall_status": cro_ops_doc.get("overall_status") or "UNAVAILABLE",
+        "p0_critical": cro_p0_count,
+        "p1_high": cro_p1_count,
+        "top_autonomous_action_id": (cro_ops_doc.get("top_autonomous_action") or {}).get("id")
+        if isinstance(cro_ops_doc.get("top_autonomous_action"), dict)
+        else None,
+    }
 
     p0_infra = bool(infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"])
     emergency_takeover_authorized = bool(sla["any_stalled_48h"] or p0_infra)
@@ -695,12 +711,15 @@ def evaluate_watchdog(
             yellow_hits.append(f"DEGRADED_RAILS:{infra['degraded_rails']}")
         if (infra.get("workflows") or {}).get("failed_workflows"):
             yellow_hits.append(f"FAILED_WORKFLOWS:{len(infra['workflows']['failed_workflows'])}")
+        if cro_p0_count > 0:
+            yellow_hits.append(f"CRO_OPS_P0_LEAK:{cro_p0_count}")
         if yellow_hits:
             severity = "YELLOW"
             reasons.extend(yellow_hits)
 
     moss_wakeup_recommended = bool(
         severity == "RED"
+        or cro_p0_count > 0
         or drift["drift_count"] >= 2
         or goodhart["ic_rubber_stamp"]
         or goodhart["cro_sre_creep"]
@@ -709,7 +728,7 @@ def evaluate_watchdog(
     )
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": now_iso,
         "severity": severity,
         "moss_wakeup_recommended": moss_wakeup_recommended,
@@ -721,6 +740,7 @@ def evaluate_watchdog(
         "goodhart_and_collusion": goodhart,
         "portfolio_and_regression": portfolio,
         "infra_and_workflows": infra,
+        "cro_ops_audit": cro_ops_summary,
     }
 
 
@@ -899,7 +919,33 @@ def selftest() -> int:
     )
     assert r6["portfolio_and_regression"]["charter_regression_rollback_recommended"] is True, r6
 
-    print("ok: opc_moss_watchdog selftest passed (6/6 scenarios)")
+    # Case 7: P0 CRO conversion leak triggers YELLOW + MOSS wakeup automatically
+    r7 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        cro_ops_audit={
+            "generated_at": "2026-12-18T15:00:00Z",
+            "overall_status": "CRITICAL_LEAK",
+            "counts": {"p0_critical": 1, "p1_high": 0},
+            "top_autonomous_action": {"id": "CRO_ECO_GO_HUB_STALE"},
+        },
+    )
+    assert r7["severity"] == "YELLOW" and r7["moss_wakeup_recommended"] is True, r7
+    assert any("CRO_OPS_P0_LEAK" in x for x in r7["summary_reasons"]), r7
+
+    print("ok: opc_moss_watchdog selftest passed (7/7 scenarios)")
     return 0
 
 
@@ -939,6 +985,7 @@ def main(argv: Sequence[str]) -> int:
         rm_memo_text=_read_text(os.path.join(ROOT, "docs", "opc-founder-rainmaker-memo.md")),
         git_timestamps=git_ts,
         check_gh_runs=args.check_gh_runs,
+        cro_ops_audit=_read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json")),
     )
 
     if args.write:

@@ -1,10 +1,12 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-18T12:38:42Z",
-  "severity": "GREEN",
+  "schema_version": 2,
+  "generated_at": "2026-12-18T15:21:17Z",
+  "severity": "YELLOW",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
-  "summary_reasons": [],
+  "summary_reasons": [
+    "FAILED_WORKFLOWS:1"
+  ],
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
@@ -19,18 +21,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-18T12:38:40Z",
+        "last_seen_utc": "2026-12-18T15:21:15Z",
         "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
-        "last_seen_utc": "2026-12-18T05:24:01Z",
-        "age_hours": 7.24,
+        "last_seen_utc": "2026-12-18T14:07:24Z",
+        "age_hours": 1.23,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T02:38:18Z",
-        "age_hours": 10.01,
+        "age_hours": 12.72,
         "status": "HEALTHY"
       }
     },
@@ -60,16 +62,16 @@
       "g2_tds_clicks_28d": 0,
       "g3_de_net_eur": 30.83,
       "g3_de_direct_orders": 0,
-      "g3_eco_clicks_28d": 18,
-      "g3_eco_dp_clicks_28d": 4
+      "g3_eco_clicks_28d": 16,
+      "g3_eco_dp_clicks_28d": 3
     },
     "engines_summary": {
       "E1_getecoback_de_au": {
         "weight_pct": 35,
         "de_net_eur_cumulative": 30.83,
         "de_direct_orders": 0,
-        "clicks_28d": 18,
-        "dp_clicks_28d": 4
+        "clicks_28d": 16,
+        "dp_clicks_28d": 3
       },
       "E2_siteready_b2b": {
         "weight_pct": 30,
@@ -94,7 +96,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 2.59,
+    "combat_desk_age_hours": 2.28,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
@@ -107,21 +109,42 @@
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
     "live_verify_ok": true,
-    "d1_steady_pct": 56.1,
+    "d1_steady_pct": 54.0,
     "d1_hard_quota_p0": false,
     "workflows": {
       "checked": true,
       "agi_site": {
         "checked": true,
-        "workflows_checked": 7,
+        "workflows_checked": 8,
         "failed_workflows": []
       },
       "siteready_ai": {
         "checked": true,
         "workflows_checked": 5,
-        "failed_workflows": []
+        "failed_workflows": [
+          {
+            "repo": "f-tiger/siteready-ai",
+            "workflow": "community-radar-telegram.yml",
+            "created_at": "2026-12-18T15:01:21Z",
+            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50321632021"
+          }
+        ]
       },
-      "failed_workflows": []
+      "failed_workflows": [
+        {
+          "repo": "f-tiger/siteready-ai",
+          "workflow": "community-radar-telegram.yml",
+          "created_at": "2026-12-18T15:01:21Z",
+          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50321632021"
+        }
+      ]
     }
+  },
+  "cro_ops_audit": {
+    "generated_at": "2026-12-18T15:21:12Z",
+    "overall_status": "ACTION_NEEDED",
+    "p0_critical": 0,
+    "p1_high": 3,
+    "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
   }
 }

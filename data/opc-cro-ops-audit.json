@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T15:21:12Z",
+  "overall_status": "ACTION_NEEDED",
+  "counts": {
+    "p0_critical": 0,
+    "p1_high": 3,
+    "p2_medium": 0,
+    "info_optional_human_token": 2,
+    "autonomous_actionable_total": 3
+  },
+  "top_autonomous_action": {
+    "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
+    "severity": "P1",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
+    "auto_owner": "morning_cro_0700",
+    "evidence": "getecoback 28d direct /dp/ click share is 18.8% (3/16 clicks < 50% target).",
+    "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+    "target_files": [
+      "sites/getecoback/tools/apply_winter_cro_v3.py",
+      "sites/getecoback/data/winter-products-de.json"
+    ],
+    "verification_cmd": "python3 tools/verify_getecoback.py"
+  },
+  "engines": {
+    "E1_getecoback_de_au": {
+      "latest_short_video_id": "yGdM8JrY268",
+      "latest_short_guide_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+      "go_hub_checked_paths": [
+        "/guide/heizkosten-vergleich-rechner.html",
+        "/guide/luftentfeuchter-10-qm.html",
+        "/guide/heizdecke-stromverbrauch.html"
+      ],
+      "go_hub_missing_paths": [],
+      "recent_landing_dp_checks": [
+        {
+          "path": "/guide/heizkosten-vergleich-rechner.html",
+          "dp_links": 4,
+          "search_links": 0
+        },
+        {
+          "path": "/guide/luftentfeuchter-10-qm.html",
+          "dp_links": 14,
+          "search_links": 2
+        },
+        {
+          "path": "/guide/heizdecke-stromverbrauch.html",
+          "dp_links": 2,
+          "search_links": 2
+        },
+        {
+          "path": "/guide/lichterkette-stromkosten.html",
+          "dp_links": 4,
+          "search_links": 2
+        },
+        {
+          "path": "/guide/infrarotheizung-gegen-schimmel.html",
+          "dp_links": 12,
+          "search_links": 3
+        }
+      ],
+      "casefold_integrity_ok": true,
+      "clicks_28d": 16,
+      "dp_clicks_28d": 3,
+      "dp_share_pct_28d": 18.8,
+      "post_short_deploy_failed": false,
+      "channel_token_notes": [
+        {
+          "channel": "tiktok_api",
+          "status": "EXPIRED_INVALID_GRANT",
+          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
+        },
+        {
+          "channel": "youtube_oauth",
+          "status": "UPLOAD_ONLY_SCOPE",
+          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks auto-pinned comment & YouTube Data API view-count readback)."
+        }
+      ]
+    },
+    "E2_siteready_b2b": {
+      "scans_7d": 0,
+      "checkout_starts_7d": 0,
+      "checkout_errors_7d": 0,
+      "hard_bounce_rate_pct": 0.0,
+      "paid_orders_creem": 0
+    },
+    "E4_buysomething_sourceradar": {
+      "card_checkout_ok": true,
+      "paid_orders_creem": 0,
+      "newest_sample_csv": "sample-2026-W51.csv",
+      "newest_sample_csv_age_days": 0.5
+    },
+    "E5_baipiaoji": {
+      "payment_rails_ok": true,
+      "submit_post_views_7d": 164,
+      "submit_actions_7d": 0,
+      "submit_ctr_pct": 0.0
+    },
+    "E3_thedollscout_us": {
+      "us_orders_180d": 0,
+      "us_keepalive_gap": 3,
+      "affiliate_clicks_28d": 0
+    }
+  },
+  "auto_cro_actions": [
+    {
+      "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
+      "severity": "P1",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "getecoback 28d direct /dp/ click share is 18.8% (3/16 clicks < 50% target).",
+      "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+      "target_files": [
+        "sites/getecoback/tools/apply_winter_cro_v3.py",
+        "sites/getecoback/data/winter-products-de.json"
+      ],
+      "verification_cmd": "python3 tools/verify_getecoback.py"
+    },
+    {
+      "id": "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
+      "severity": "P1",
+      "engine": "E3_thedollscout_us",
+      "leak_type": "KEEPALIVE_CLICK_DROUGHT",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "TheDollScout Amazon US keepalive is 0/3 orders with 0 affiliate clicks in 28d.",
+      "concrete_fix": "Tighten above-the-fold verified US /dp/ links strictly on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker); zero feature bloat.",
+      "target_files": [
+        "sites/thedollscout/"
+      ],
+      "verification_cmd": "gh run list --workflow tds-indexnow.yml -L 2"
+    },
+    {
+      "id": "CRO_BPJ_POST_SUBMIT_LOW_CTR",
+      "severity": "P1",
+      "engine": "E5_baipiaoji",
+      "leak_type": "CONVERSION_FUNNEL_DROPOFF",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/164 views < 2.0%).",
+      "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
+      "target_files": [
+        "sites/baipiaoji/lib/search-results.mjs",
+        "sites/baipiaoji/functions/api/submit.js"
+      ],
+      "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
+    },
+    {
+      "id": "TOKEN_OPT_TIKTOK_REFRESH",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
+      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
+      "target_files": [
+        ".github/workflows/daily_ecoback_short.yml"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+    },
+    {
+      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null).",
+      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to unlock auto-pinned comments & automated view-count feedback.",
+      "target_files": [
+        "ecoback_shorts/run_daily_short.py"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+    }
+  ],
+  "gh_probe_checked": true
+}
