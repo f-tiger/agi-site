@@ -10,15 +10,15 @@
 
 ## 3. 自有漏斗：周环比加速中的页面（n7 vs 前 7 天）
 - `/` — 12 → 17
+- `/go.html` — 4 → 12
+- `/kategorie/luftqualitaet.html` — 2 → 4
 - `/kategorie/heizen.html` — 3 → 4
-- `/kategorie/luftqualitaet.html` — 2 → 3
 - `/guide/klimaanlage-wann-kaufen.html` — 0 → 3
 - `/guide/infrarotheizung-gegen-schimmel.html` — 0 → 3
 - `/eu-batteriepass-geprueft.html` — 0 → 3
 - `/en/guide/electric-heater-40-sqm.html` — 1 → 3
 - `/guide/luftentfeuchter-zieht-kein-wasser.html` — 1 → 2
 - `/guide/luftentfeuchter-10-qm.html` — 0 → 2
-- `/guide/lichterkette-stromkosten.html` — 0 → 2
 
 ## 4. 未满足需求（站内搜索零命中，28 天）
 - 队列为空（搜索功能刚上线或所有查询都有命中）
@@ -26,8 +26,8 @@
 ## 5. 漏斗事件周环比
 | 事件 | 前7天 | 近7天 |
 |---|---|---|
-| page_view | 114 | 114 |
-| cold_now | 22 | 27 |
+| page_view | 114 | 124 |
+| cold_now | 22 | 28 |
 | popup_view | 10 | 9 |
 | popup_close | 3 | 6 |
 | feuchte_now | 18 | 6 |
@@ -47,7 +47,7 @@
 - 已剔除标记为机器人及 CI 路径；历史未知 UA 仍保留，不能认定全是真人。
 - 引荐不是引用覆盖率；无 Referrer 的 AI 到访可能无法识别，Google AI 搜索无法由此单独拆分。
 - 不以低基数的百分比触发 GEO 扩张；先核查落地页、任务完成及商家点击，再决定投入。
-- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×77、entfeuchter_ablaufcheck×72、entfeuchter_leerer_tank_check×34、klimaanlage_filterpflege_check×33、mobile_klima_einlagern_check×32、entfeuchter_kalt_modellbeleg×32、luftreiniger_ersatzfilter_zuordnung×28、abluftplatte_lochposition_pruefen×13、ab_haushaltsversuch_stoerfaktoren×12、fenster_beschlag_einordnen×10
+- MCP 请求计数（接口的近28天窗口，未验证独立采用）：hitzewelle_vorschau×78、entfeuchter_ablaufcheck×75、klimaanlage_filterpflege_check×34、entfeuchter_leerer_tank_check×34、mobile_klima_einlagern_check×33、entfeuchter_kalt_modellbeleg×32、luftreiniger_ersatzfilter_zuordnung×30、abluftplatte_lochposition_pruefen×14、ab_haushaltsversuch_stoerfaktoren×12、fenster_beschlag_einordnen×10
 - 请求数不等于真实客户、AI 引用或到站访问；探针/自动化/重复调用仍需独立核验，不能据此触发扩工具集。
 
 ---
