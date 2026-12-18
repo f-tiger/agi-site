@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T03:05:22.487Z",
+  "generatedAt": "2026-12-18T03:35:07.925Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -46,10 +46,10 @@
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 151,
-      "statusLookupViews": 0,
+      "submitPostViews": 212,
+      "statusLookupViews": 44,
       "vendorCardViews": 151,
-      "livePreflightScans": 0,
+      "livePreflightScans": 225,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
@@ -65,14 +65,14 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2037,
-      "handshakeAndListCalls": 1854,
+      "externalUnverifiedCalls": 2042,
+      "handshakeAndListCalls": 1859,
       "actualAuditToolCalls": 46,
       "unsupportedMethodCalls": 137,
-      "ciProbeCallsExcluded": 2999,
+      "ciProbeCallsExcluded": 3006,
       "byTool": {
-        "initialize": 909,
-        "tools/list": 945,
+        "initialize": 911,
+        "tools/list": 948,
         "unsupported_method": 137,
         "audit_site_readiness": 14,
         "get_fix_pack_options": 21,
@@ -80,7 +80,7 @@
         "preview_llms_txt": 8
       },
       "byClientSignal": {
-        "unknown": 1876,
+        "unknown": 1881,
         "user_agent:python_runtime": 109,
         "user_agent:node_runtime": 48,
         "user_agent:mcp_sdk": 1,
@@ -106,10 +106,13 @@
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
-      "theDollScoutAmazonUs": true
+      "theDollScoutAmazonUs": true,
+      "buySomethingCardCheckout": false
     },
     "actionsTaken": [],
-    "alerts": []
+    "alerts": [
+      "buysomething_creem_card_checkout_down"
+    ]
   },
   "indexNow": {
     "pushed": false,
@@ -128,5 +131,5 @@
     "remainingSTier": 0
   },
   "actionsExecuted": [],
-  "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
+  "cmoDiagnosis": "URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> buysomething_creem_card_checkout_down"
 }

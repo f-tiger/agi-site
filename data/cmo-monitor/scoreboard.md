@@ -2,8 +2,8 @@
 
 > ⚠️ **[CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW]** Campaign `pilot_990_v2_fasttrack` reached **30** sent emails with **0** `email_s30` conversions (status lookups + badge verifications + checkout/SiteReady clicks = 0). Outbound sending is automatically halted to protect the remaining **0** S-Tier founders. Review offer/copy positioning before resuming.
 
-- **Last 6h Check (UTC)**: `2026-12-18T03:05:22.487Z`
-- **CMO Diagnosis**: **OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming.**
+- **Last 6h Check (UTC)**: `2026-12-18T03:35:07.925Z`
+- **CMO Diagnosis**: **URGENT RAIL ALERT: Fix degraded live rail(s) immediately -> buysomething_creem_card_checkout_down**
 - **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
@@ -25,20 +25,20 @@
 | Stage | Count | Notes |
 | --- | --- | --- |
 | New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 924 | Organic Feishu/Tencent-doc founder inflow |
-| Post-Submit Receipt Views (`/biz/from-submit/view`) | 151 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
-| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
+| Post-Submit Receipt Views (`/biz/from-submit/view`) | 212 (Status lookups: 44 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
+| Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 225 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
 | Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
 | Track 3: $9.90 48h Fast-Track / 14d Sponsor Clicks (`vendor-sponsor`) | 0 | High-intent clicks to prefilled `/advertise#adForm` |
 | Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
 | SiteReady Direct Web Scans (Total / Email S-30) | **0** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
-| SiteReady Remote MCP Total External Calls | **2037** (CI excluded: 2999) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1854 | Registry indexers, crawler handshakes & session startups |
+| SiteReady Remote MCP Total External Calls | **2042** (CI excluded: 3006) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1859 | Registry indexers, crawler handshakes & session startups |
 | ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **46** | Real audit / llms.txt / Fix-Pack tool invocations |
-| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1876, `user_agent:python_runtime`: 109, `user_agent:node_runtime`: 48, `client_info:mcp_sdk`: 2, `user_agent:mcp_sdk`: 1, `user_agent:browser_runtime`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1881, `user_agent:python_runtime`: 109, `user_agent:node_runtime`: 48, `client_info:mcp_sdk`: 2, `user_agent:mcp_sdk`: 1, `user_agent:browser_runtime`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
 | S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **105** / V2 Sent: **30** / Remaining: **0** (Mode: `circuit_breaker_tripped_v2_30_zero_conversion`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
-## 3. 4-Site Payment & Affiliate Rail Health
+## 3. 5-Engine Payment & Affiliate Rail Health
 
 | Property / Rail | Status |
 | --- | --- |
@@ -48,3 +48,4 @@
 | `agentready.agiscorecard.com` 301 Consolidation (`?url=` passthrough) | **PASS** |
 | `getecoback.com` Amazon DE Affiliate (`getecoback-21`) | **PASS** |
 | `thedollscout.com` Amazon US Affiliate (`ecoback0d-20`) | **PASS** |
+| `source.agiscorecard.com` Creem Card Checkout ($29 Pack + $39 TradeTwin) | **ALERT** |
