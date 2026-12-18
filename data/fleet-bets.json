@@ -3012,6 +3012,42 @@
    "source": "sites/buysomething/site/app.js:271; sites/buysomething/worker.js:21",
    "status": "open",
    "t0_2026-12-18": "De-noised 28d GA4: source.agiscorecard.com 10 users avg 166.4s (60% from chatgpt.com avg 269.0s); D1 baseline pick_open=15 -> out_click=0; shipped 3-button modal CTA in app.js with checkout_quote_click telemetry"
+  },
+  {
+   "id": "cro-eco-go-hub-sync-and-dp-0101",
+   "site": "getecoback",
+   "due": "2027-01-01",
+   "metric": "getecoback.com /go.html sync freshness (P0 CRO_ECO_GO_HUB_STALE=0 across 14 daily Shorts), 28d direct /dp/ click share (baseline 3/16 = 18.8%), and winter-energiesparen.html -> model-test internal crawl clicks",
+   "threshold": "0 days with CRO_ECO_GO_HUB_STALE P0 after 21:00 UTC Shorts, AND 28d direct /dp/ click share >= 35% (or >= 6 direct /dp/ clicks) within 14 days",
+   "win": "Auto-syncing go.html inside daily_ecoback_short.yml eliminates the daily P0 Short-to-hub drift while pinning /feuchte-entfeuchtung.html permanently and linking 9 model-test/calculator guides from winter-energiesparen.html lifts Google.de discovery and /dp/ click share",
+   "lose": "If go.html stays synced cleanly for 14d yet 28d /dp/ click share remains < 25% across >= 16 clicks, inspect top clicked /s?k= pages in D1 and prioritize residential 5-gate ASIN verification",
+   "source": ".github/workflows/daily_ecoback_short.yml:150; sites/getecoback/tools/build_go_hub.py:46; sites/getecoback/tools/build_winter_guides.py:200",
+   "status": "open",
+   "t0_2026-12-18": "P0 CRO_ECO_GO_HUB_STALE caught on kxvGnYZtDyE (/feuchte-entfeuchtung.html missing from git go.html); 28d clicks=16 (3 /dp/ = 18.8%, 13 /s?k=); patched daily_ecoback_short.yml + pinned feuchte-entfeuchtung in build_go_hub.py + expanded winter-energiesparen.html hub with 5 extra guides"
+  },
+  {
+   "id": "cro-bpj-post-submit-29-79-0101",
+   "site": "baipiaoji",
+   "due": "2027-01-01",
+   "metric": "baipiaoji.com post-submit CTR (postSubmitActionCtrPct, baseline 0.0% = 0/170 views, 42 vendorWaitDismissals), /biz/trigger/vendor-sponsor, and Creem baipiaoji partition ($29/$79) paid orders",
+   "threshold": "Within 14 days, post-submit action CTR >= 2.0% across >= 50 views OR >= 1 Creem baipiaoji ($29/$79) draft/paid order",
+   "win": "Aligning #vendorSponsor and #statusCheck SLA cards with the live $29 Instant Auto-Publish and $79 30d Bilingual Homepage Featured Creem SKUs eliminates the stale $9.90 manual-review mismatch",
+   "lose": "If >= 80 post-submit views still produce < 1% CTR and >= 25% dismissals, test a compact single-button $29 preview card with live listing mockup before the Track 1 free queue button",
+   "source": "sites/baipiaoji/scripts/build.mjs:6767; sites/baipiaoji/scripts/build.mjs:7358",
+   "status": "open",
+   "t0_2026-12-18": "Baseline 7d submitPostViews=170, vendorCardViews=170, vendorWaitDismissals=42 (24.7%), sponsorCtaClicks=0, postSubmitActionCtrPct=0.0%, Creem bpj paid=$0.00; upgraded #vendorSponsor & statusCheck to surface $29 fasttrack29 + $79 homepage79 Creem SKUs while preserving $9.90 SLA"
+  },
+  {
+   "id": "cro-tds-us-above-fold-dp-0101",
+   "site": "thedollscout",
+   "due": "2027-01-01",
+   "metric": "thedollscout.com Amazon US (ecoback0d-20) affiliate_click_28d (baseline 0) and qualified US keepalive orders (baseline 0/3) on /rarity and /how-blind-boxes-work",
+   "threshold": "Within 14 days, >= 3 US /dp/ affiliate clicks on existing Google US entry pages or >= 1 qualifying Amazon US order toward 3-order keepalive",
+   "win": "Moving existing verified official storefront US /dp/ cards directly under the calculator (rarity.html: delta 12.3KB->4.7KB) and short answer (how-blind-boxes-work.html: delta 7.4KB->2.5KB) eliminates deep-scroll drop-off without adding feature bloat",
+   "lose": "If 14d US clicks remain 0 despite Google US impressions, inspect Search Console query intent vs card copy (strictly KEEPALIVE_ONLY, zero new features)",
+   "source": "sites/thedollscout/rarity.html:118; sites/thedollscout/how-blind-boxes-work.html:85",
+   "status": "open",
+   "t0_2026-12-18": "Baseline US keepalive 0/3 orders, affiliate_click_28d=0, us_dp_coverage=82.8%; moved existing verified US official storefront blocks directly after calculator/callout (0 new features, 30/30 TDS tests pass)"
   }
  ]
 }

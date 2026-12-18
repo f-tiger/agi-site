@@ -147,13 +147,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json
+          if [ -f sites/getecoback/tools/build_go_hub.py ]; then
+            python3 sites/getecoback/tools/build_go_hub.py
+          fi
+          git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json sites/getecoback/site/go.html
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & thumbnail dHash [skip ci]"
+          git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & sync /go.html [skip ci]"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               gh workflow run deploy-getecoback.yml --ref main || echo "Non-fatal: deploy-getecoback dispatch skipped"

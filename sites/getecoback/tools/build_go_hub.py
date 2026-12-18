@@ -43,6 +43,14 @@ CARDS = (
         "eb-models",
     ),
     (
+        "feuchte-entfeuchtung",
+        "🌡️",
+        "Feuchte & Entfeuchtung (18 °C Schlafzimmer & Keller)",
+        "Warum Prospekt-Literwerte täuschen: Taupunkt prüfen und passenden Entfeuchter wählen.",
+        "/feuchte-entfeuchtung.html",
+        "",
+    ),
+    (
         "stromkosten",
         "⚡",
         "Stromkosten-Rechner",

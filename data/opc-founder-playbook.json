@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-18",
- "generated_at": "2026-12-18T15:28:12Z",
+ "generated_at": "2026-12-18T23:06:07Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-18-v31-full-autonomy",
@@ -63,7 +63,7 @@
    ]
   },
   "baipiaoji_founder_pool": {
-   "total_real_submissions": 931,
+   "total_real_submissions": 932,
    "s_tier_same_domain_unsent_ready": 191,
    "remaining_s_tier_outreach": 1,
    "active_campaign": "pilot_990_v2_fasttrack",
@@ -74,7 +74,7 @@
    "email_s30_conversions": 0,
    "circuit_breaker_limit": 30,
    "circuit_breaker_tripped": true,
-   "cmo_snapshot_generated_at": "2026-12-18T12:33:44.271Z",
+   "cmo_snapshot_generated_at": "2026-12-18T21:53:49.637Z",
    "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
   },
   "de_winter_and_electricity": {
@@ -176,7 +176,7 @@
   },
   {
    "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-   "reason": "Strip 91.02% MCP registry crawler initialize+tools/list foam (1976/2171), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+   "reason": "Strip 91.16% MCP registry crawler initialize+tools/list foam (2082/2284), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
   },
   {
    "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -232,22 +232,22 @@
    "siteready_estimated_real_scans_7d": 0,
    "siteready_external_checkout_starts_7d": 0,
    "siteready_estimated_real_checkout_starts_7d": 0,
-   "bpj_post_submit_views_7d": 164,
+   "bpj_post_submit_views_7d": 170,
    "bpj_ad_page_views_7d": 4,
-   "bpj_vendor_wait_dismissals_7d": 41,
+   "bpj_vendor_wait_dismissals_7d": 42,
    "bpj_to_siteready_clicks_7d": 0,
-   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 164 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 170 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
    "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
   },
   "mcp_foam_stripping": {
-   "external_total_calls_7d": 2171,
-   "handshake_and_list_crawler_calls_7d": 1976,
-   "unsupported_method_calls_7d": 144,
-   "crawler_foam_share_pct": 91.02,
-   "actual_audit_tool_calls_7d": 51,
-   "actual_business_signal_pct": 2.35,
-   "fix_pack_pricing_queries_7d": 22,
-   "ci_probes_excluded_7d": 3224,
+   "external_total_calls_7d": 2284,
+   "handshake_and_list_crawler_calls_7d": 2082,
+   "unsupported_method_calls_7d": 150,
+   "crawler_foam_share_pct": 91.16,
+   "actual_audit_tool_calls_7d": 52,
+   "actual_business_signal_pct": 2.28,
+   "fix_pack_pricing_queries_7d": 23,
+   "ci_probes_excluded_7d": 3383,
    "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
   },
   "affiliate_direct_dp_watercourses": {
@@ -386,12 +386,12 @@
    {
     "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/51 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/52 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
    },
    {
     "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 164/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+    "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 170/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
    },
    {
     "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
@@ -765,10 +765,10 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-18T06:41:55.931Z",
-   "sample_size": 11,
+   "audited_at": "2026-12-18T18:10:18.762Z",
+   "sample_size": 12,
    "sites_with_automated_wcag_dom_errors": 7,
-   "failure_rate_pct": 63.6,
+   "failure_rate_pct": 58.3,
    "sites_missing_native_llms_txt": 6,
    "notable_findings": [
     {
@@ -796,7 +796,7 @@
      "has_llms_txt": false
     }
    ],
-   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
   }
  },
@@ -813,7 +813,7 @@
     "Reddit r/webdev & r/de_EDV",
     "IndieHackers"
    ],
-   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 63.6% (7/11) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
    "key_data_points": [
     {
@@ -974,7 +974,7 @@
   "pending_casebook_candidates": 3
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-18T15:28:11Z",
+  "generated_at": "2026-12-18T23:06:03Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,
@@ -1031,7 +1031,7 @@
     "engine": "E5_baipiaoji",
     "leak_type": "CONVERSION_FUNNEL_DROPOFF",
     "auto_owner": "morning_cro_0700",
-    "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/164 views < 2.0%).",
+    "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/170 views < 2.0%).",
     "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
     "target_files": [
      "sites/baipiaoji/lib/search-results.mjs",
