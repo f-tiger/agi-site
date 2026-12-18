@@ -88,9 +88,9 @@ def format_ceo_telegram_message(
     if reasons:
         lines.append("⚠️ 焦点: " + "; ".join(str(r) for r in reasons[:4]))
     if pr_url:
-        lines.append(f"🗳 Tier-2 进化 PR（请董事长 15s 审阅合入）: {pr_url}")
+        lines.append(f"🚀 MOSS 自主执行回执（FYI，免审阅）: {pr_url}")
     if extra_note:
-        lines.append(f"📝 备注: {extra_note}")
+        lines.append(f"⚡ 自主执行: {extra_note}")
     return clamp_text("\n".join(lines), max_chars=900)
 
 

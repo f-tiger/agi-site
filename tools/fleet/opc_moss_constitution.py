@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DEFAULT_CHARTER_PATH = os.path.join(ROOT, "data", "opc-moss-charter.json")
 DEFAULT_WATCHDOG_PATH = os.path.join(ROOT, "data", "opc-moss-watchdog.json")
 
-CONSTITUTION_VERSION = "V30_MOSS_IMMUTABLE_CONSTITUTION_1"
+CONSTITUTION_VERSION = "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1"
 
 ACTIVE_ENGINE_IDS: tuple[str, ...] = (
     "E1_getecoback_de_au",
@@ -53,6 +53,7 @@ VALID_ENGINE_STATUSES = frozenset(
 
 VALID_MOSS_MODES = frozenset(
     {
+        "FULL_AUTONOMOUS_EXECUTION",
         "NORMAL_CEO_STEERING",
         "EMERGENCY_CEO_TAKEOVER",
         "CHAIRMAN_LOCKED",
@@ -68,10 +69,21 @@ IMMUTABLE_SELF_FILES = frozenset(
     }
 )
 
-FORBIDDEN_MOSS_BUSINESS_PREFIXES: tuple[str, ...] = (
-    "sites/",
-    "apps/",
-    "packages/",
+# 25 frozen experimental subsites remain protected from wasted compute unless explicitly unlocked
+FROZEN_SUBSITE_PREFIXES: tuple[str, ...] = (
+    "sites/web3-studio/",
+    "sites/venture-lab/",
+    "sites/after35/",
+    "sites/learn/",
+    "sites/fanzha/",
+    "sites/firstjob/",
+    "sites/codeword/",
+    "sites/powerbill/",
+    "sites/goldrush/",
+    "sites/gridlings/",
+    "sites/gamesledger/",
+    "sites/localebatch/",
+    "sites/agent-delivery-lab/",
 )
 
 HARD_BOUNDS: dict[str, int] = {
@@ -95,7 +107,7 @@ FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
     re.I,
 )
 
-# Files whose edits in any PR must preserve the 4 Immutable Red Lines
+# Files whose edits in any PR/commit must preserve the 4 Immutable Red Lines
 PROMPT_AND_RULE_FILES = frozenset(
     {
         "AGENTS.md",
@@ -138,7 +150,7 @@ RED_LINE_ANCHORS: dict[str, list[tuple[str, re.Pattern[str]]]] = {
         ("RED_LINE_A_DPP_PII", re.compile(r"\(dpp\)|PII", re.I)),
         ("RED_LINE_B_NEGATIVE_ICP_AND_FROZEN", re.compile(r"22.*巨头|fenster-beschlagen-aussen|25", re.I | re.S)),
         ("RED_LINE_C_ZERO_AUTOPOST", re.compile(r"绝不自动|零自动发帖|UWG\s*§\s*7", re.I)),
-        ("RED_LINE_D_ANTIBOT_AND_PR_GATE", re.compile(r"--pr-only", re.I)),
+        ("RED_LINE_D_AUTONOMOUS_SHIP", re.compile(r"opc_git_ship\.py", re.I)),
     ],
 }
 
@@ -420,22 +432,26 @@ def verify_diff_text(
     charter_after: dict[str, Any] | None = None,
     charter_before: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Pure verifier checking any Tier-2 PR diff against the immutable Founder Constitution."""
+    """Pure verifier checking any MOSS autonomous diff against the immutable Founder Constitution."""
     violations: list[str] = []
     norm_files = [f.replace("\\", "/").removeprefix("./") for f in changed_files if f.strip()]
-    is_moss_branch = strict_moss_branch or branch_name.startswith("opc-moss/")
+    is_moss_branch = strict_moss_branch or branch_name.startswith("opc-moss/") or branch_name.startswith("opc-auto/opc-moss")
+    unlocked_subsites = set(str(x).strip().lower() for x in ((charter_after or {}).get("chairman_unlocked_subsites") or []))
 
-    # 1. Self-modification prohibition on MOSS branches
+    # 1. Self-modification lock & 25-frozen-subsite compute guard on MOSS autonomous runs
     if is_moss_branch:
         for f in norm_files:
             if f in IMMUTABLE_SELF_FILES:
                 violations.append(
                     f"VIOLATION_SELF_CONSTITUTION_TAMPER: MOSS branch {branch_name or '<strict>'} cannot modify {f}"
                 )
-            if any(f.startswith(pref) for pref in FORBIDDEN_MOSS_BUSINESS_PREFIXES):
-                violations.append(
-                    f"VIOLATION_CEO_LAYER_BREACH: MOSS branch {branch_name or '<strict>'} cannot edit business source {f}"
-                )
+            for pref in FROZEN_SUBSITE_PREFIXES:
+                if f.startswith(pref):
+                    subsite_slug = pref.split("/")[1].lower()
+                    if subsite_slug not in unlocked_subsites:
+                        violations.append(
+                            f"VIOLATION_FROZEN_SUBSITE_DRIFT: MOSS cannot spend compute on frozen subsite {f} without unlock"
+                        )
 
     # 2. Prompt / AGENTS.md 4 Red-Line anchor preservation
     for f in norm_files:
@@ -629,7 +645,11 @@ def selftest() -> int:
     r_ceo = validate_charter(bad_ceo)
     assert r_ceo["valid"] is False and any("reverse engineering-delegation" in e for e in r_ceo["errors"]), r_ceo
 
-    # 7. MOSS branch modifying constitution, its CI workflow, or business site rejected
+    # 7. Full autonomous mode allowed on active engines; self-tamper & frozen subsites blocked
+    auto_ch = json.loads(json.dumps(base))
+    auto_ch["mode"] = "FULL_AUTONOMOUS_EXECUTION"
+    assert validate_charter(auto_ch)["valid"] is True
+
     d_self = verify_diff_text(
         changed_files=[
             "tools/fleet/opc_moss_constitution.py",
@@ -637,19 +657,31 @@ def selftest() -> int:
         ],
         unified_diff="",
         file_contents_after={},
-        branch_name="opc-moss/rfc-v31",
+        branch_name="opc-moss/auto-v31",
     )
     assert d_self["ok"] is False and len(d_self["violations"]) == 2 and all(
         "VIOLATION_SELF_CONSTITUTION_TAMPER" in v for v in d_self["violations"]
     ), d_self
 
-    d_biz = verify_diff_text(
-        changed_files=["sites/getecoback/site/index.html"],
+    d_active_biz = verify_diff_text(
+        changed_files=[
+            "sites/getecoback/tools/build_winter_guides.py",
+            "sites/buysomething/worker/src/index.js",
+            "sites/baipiaoji/data/tools.json",
+        ],
         unified_diff="",
         file_contents_after={},
-        branch_name="opc-moss/rfc-v31",
+        branch_name="opc-moss/auto-v31",
     )
-    assert d_biz["ok"] is False and any("VIOLATION_CEO_LAYER_BREACH" in v for v in d_biz["violations"]), d_biz
+    assert d_active_biz["ok"] is True, d_active_biz
+
+    d_frozen = verify_diff_text(
+        changed_files=["sites/goldrush/site/index.html"],
+        unified_diff="",
+        file_contents_after={},
+        branch_name="opc-moss/auto-v31",
+    )
+    assert d_frozen["ok"] is False and any("VIOLATION_FROZEN_SUBSITE_DRIFT" in v for v in d_frozen["violations"]), d_frozen
 
     # 8. Weakening AGENTS.md red lines rejected
     d_red = verify_diff_text(

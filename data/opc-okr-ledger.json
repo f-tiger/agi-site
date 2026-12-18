@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-18T05:23:55Z",
+ "last_reconciled_at": "2026-12-18T12:38:41Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -445,7 +445,7 @@
   },
   {
    "date": "2026-12-18",
-   "at": "2026-12-18T05:23:55Z",
+   "at": "2026-12-18T12:38:41Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -477,7 +477,7 @@
  "active_rainmaker_playbook": {
   "schema_version": 30,
   "playbook_id": "rainmaker-v30-2026-12-18",
-  "generated_at": "2026-12-18T05:23:54Z",
+  "generated_at": "2026-12-18T12:38:40Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -485,19 +485,19 @@
   "de_winter_uncaptured_models_count": 11
  },
  "community_combat_desk": {
-  "generated_at": "2026-12-18T03:33:31Z",
+  "generated_at": "2026-12-18T10:03:29Z",
   "mode": "read_only_human_review",
   "qualified_cards": 6,
-  "golden_6h_count": 1,
-  "active_48h_count": 1,
+  "golden_6h_count": 0,
+  "active_48h_count": 2,
   "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)"
  },
  "active_moss_charter": {
-  "charter_id": "moss-2026-12-18-v30-baseline",
-  "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
-  "updated_at": "2026-12-18T05:10:00Z",
-  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-  "mode": "NORMAL_CEO_STEERING",
+  "charter_id": "moss-2026-12-18-v31-full-autonomy",
+  "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
+  "updated_at": "2026-12-18T12:40:00Z",
+  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_weights_pct": {
    "E1_getecoback_de_au": 35,
    "E2_siteready_b2b": 30,
@@ -508,6 +508,6 @@
   "sre_budget_cap_pct": 20,
   "live_verify_pass_min": 77,
   "cro_priority_override": null,
-  "rainmaker_focus_override": null
+  "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations."
  }
 }

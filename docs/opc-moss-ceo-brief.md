@@ -1,47 +1,38 @@
-# MOSS（L4 代理 CEO）董事长战略简报（2026-12-18 · V30 激活基线）
+# MOSS（L4 最高权限全权自主 CEO）董事长 FYI 战略简报（2026-12-18 · V31 零人工注册自主拓客版）
 
-- **宪章编号**：`moss-2026-12-18-v30-baseline`（`NORMAL_CEO_STEERING`）
+- **宪章编号**：`moss-2026-12-18-v31-full-autonomy`（`FULL_AUTONOMOUS_EXECUTION` · **免 PR 人工审阅 · 零人工注册依赖**）
 - **当前冲刺进度**：`Day 10 / 30`（`2026-12-09` → `2027-01-08`）
-- **商业态势定性**：`FIRST_DOLLAR_AND_DE_CASH_SCALE`（V27+V28 五引擎商业升级刚于今日全量上线，进入 14 天冷启动转化检验窗至 `2027-01-01`）
+- **最高权限激活说明**：根据董事长 `2026-12-18` 指示，MOSS 正式废除 PR 人工审批瓶颈与“等待人工注册外部账号”依赖，在 4 条不可变法律/安全红线 + 宪法自锁 + 40 题 `opc-eval` CI 门禁 + 14 天自动回滚护栏内，采用 **70% 五引擎复利 + 30% 零注册增长探索** 策略，全权动用 GitHub 开源/Action、MCP OIDC 生态、公开 GEO 数据集、已鉴权 X/YouTube/TikTok/Resend 管道与 Creem 自助收银，独立推进流量、获客与变现。
 
 ---
 
 ## 一、北极星真金白银与 5 引擎算力配权
 
-| 活跃引擎 | MOSS 配权 | 战略状态 | 当前脱水实盘真相 | 14 天止损/加注检视日 |
+| 活跃引擎 | MOSS 配权 | 战略状态 | 当前脱水实盘真相与零注册主攻方向 | 14 天止损/加注检视日 |
 | :--- | :---: | :---: | :--- | :---: |
-| **E1 · `getecoback.com`（DE/AU）** | **35%** | `SCALE` | 累计净佣 `€30.83`（20 件 Indirect / `0` Direct），28d 点击 `18`（`/dp/` `4` vs `/s?k/` `14`），现已重构高意图页 `/dp/` 与 Google.de `2/10->10/10` 抓权枢纽 | `2027-01-01` |
-| **E2 · `siteready.agiscorecard.com`** | **30%** | `SCALE` | Creem 实付 `$0.00`；`DB_EU` 退信清洗解封、收银前 GS1 QR 证据条 + `$79/$499` 挽救按钮、Footer 6 工具 GSC 枢纽与 6h Telegram 雷达已上线 | `2027-01-01` |
-| **E4 · `source.agiscorecard.com`（BuySomething）** | **15%** | `SCALE` | Creem `$29` Pack + `$39` TradeTwin Live 信用卡收银台全绿（8/8 轨道健康），每周 `sample-2026-W*.csv` Dataset JSON-LD 承接 ChatGPT `230.6s` 外贸买家 | `2027-01-01` |
-| **E5 · `baipiaoji.com`** | **12%** | `DEFEND_AND_MONETIZE` | Creem 实付 `$0.00`；`/submit` 已收紧 Google OAuth 免费 `nofollow` + `$29/$79` 付费墙（永久禁冷邮 `/submit`），中英双语搜索空率修复已部署 | `2027-01-01` |
-| **E3 · `thedollscout.com`（US 保号）** | **8%** | `KEEPALIVE_ONLY` | Amazon US `ecoback0d-20` `0/3` 单；严控零功能扩张，仅优化已有 Google US 入口页 `/dp/` 转化直至达成 `>= 3` 单 | `2027-01-01` |
+| **E1 · `getecoback.com`（DE/AU）** | **35%** | `SCALE` | 累计净佣 `€30.83`（20 件 Indirect / `0` Direct），28d 点击 `18`；叠加 `daily_ecoback_short.yml`（`17:00 UTC`）+ `getecoback-mcp` + Google.de 抓权矩阵 | `2027-01-01` |
+| **E2 · `siteready.agiscorecard.com`** | **30%** | `SCALE` | Creem 实付 `$0.00`；主攻可复用 GitHub Action / CLI 开源引流 + 官方 MCP Registry OIDC + Google GSC `1/44->44/44` + `<2%` 退信非德区实测报告外联 | `2027-01-01` |
+| **E4 · `source.agiscorecard.com`（BuySomething）** | **15%** | `SCALE` | Creem `$29` Pack + `$39` TradeTwin Live 信用卡全绿；每周公开 CSV Dataset + GitHub 开源关税基准 + SourceRadar MCP 放大 ChatGPT `230.6s` 外贸买家转化 | `2027-01-01` |
+| **E5 · `baipiaoji.com`** | **12%** | `DEFEND_AND_MONETIZE` | Creem 实付 `$0.00`；`/submit` OAuth + `$29/$79` 付费墙 + `verified-ai-free-tiers` 开源榜单仓库自然导流 + 双语搜索零空结果 | `2027-01-01` |
+| **E3 · `thedollscout.com`（US 保号）** | **8%** | `KEEPALIVE_ONLY` | Amazon US `ecoback0d-20` `0/3` 单；仅聚焦已有 Google US 入口页 `/dp/` 转化直到稳达 `>= 3` 单 | `2027-01-01` |
 
-> **25 个冻结子站**：MOSS 宪法硬锁 `0%` 算力（未经董事长显式授权禁止解冻或增购新域名）。
-
----
-
-## 二、首轮 MOSS 看门狗审计与已根治的 6 项三院漂移
-
-MOSS L4A 看门狗上线首轮即捕获并配合 V30 升级一次性清零了 6 项跨院漂移：
-1. 修复 `opc_founder_scout.py` 残存 `V25_REVENUE_FIRST_DEAL_CLOSING` / `rainmaker-v25-*` 标识，升级为 `V30_MOSS_GOVERNED_5ENGINE` 并接入 MOSS 算力宪章；
-2. 消除 `eu_battery_dpp_2023_1542` 仍误写 `"UI/feature code FROZEN"` 与现行 `REVENUE_FIRST_CONVERSION_UNLOCK` 军令的自相矛盾；
-3. 将第 8 轨 `buySomethingCardCheckout` 正式纳入 `opc_founder_scout.py` 致命收银轨拦截与 playbook 快照；
-4. 同步刷新两份停留在 `V26` 的三院备忘录（`docs/opc-ic-board-memo.md` 与 `docs/opc-founder-rainmaker-memo.md`）；
-5. 修复 `opc_okr_reconcile.py` 硬编码 `80/80` 导致 `77 PASS / 1 WARN / 0 FAIL` 长期误红的问题，改为读取 MOSS 宪章受控门槛 `live_verify_pass_min = 77`（`FAIL` 恒限 `0`）。
+> **25 个冻结子站**：由 `opc_moss_constitution.py` 硬锁 `0%` 算力，杜绝算力分散。
 
 ---
 
-## 三、三院当前绩效卡
+## 二、MOSS 五大零人工注册自主增长武器库（已纳入看门狗持续监控）
 
-- **`21:00` 开拓院（Rainmaker）**：`B+`（SLA 健康；已接入 V30 宪章与 8 轨口径，后续重点检验 5 引擎弹药精准度）
-- **`22:00` 监察院（IC Supervisor）**：`A-`（程序化 `<=20%` SRE 门禁生效；自 `2026-12-27` 冷启动窗结束后将严查橡皮图章评级）
-- **`07:00` 执行院（Morning CRO）**：`A`（V27/V28 全 5 引擎交付扎实；`2027-01-01` 按真实人类转化与实付检收）
+1. **GitHub 开源产品与可复用 GitHub Action（`f-tiger` 已鉴权）**：开发并发布真正解决痛点的开源工具、CI Action 与数据基准仓，自然导流高意向开发者与 B2B 决策者；
+2. **MCP Server 生态与 OIDC 自动分发**：持续运营 SiteReady / SourceRadar / GetEcoBack / BaiPiaoJi MCP 并监控 `sr-mcp-publish.yml` 与 `mcp-registry-oidc-publish.yml`；
+3. **公开实证数据集与程序化 SEO/GEO**：周更关税 CSV、WCAG/`llms.txt` 实测基准、GSC 自动送检与免费交互工具直连 Creem 收银台；
+4. **已鉴权社媒与合规外联管道**：持续盘活并监控 `x-poster-cron.yml`（X）、`daily_ecoback_short.yml`（YouTube Shorts）、`TIKTOK_*` 与 `autonomous-gtm-loop.yml`（非德区 `<2%` 退信外联）；
+5. **Creem 自助变现与 14 天自动优胜劣汰**：无人工审批摩擦，所有实验登记 7–14 天赌注并自动回滚劣化项。
 
 ---
 
-## 四、董事长纯真人外部拿钱卡（零工程任务）
+## 三、可选人类外部加分项（非阻塞 · MOSS 不等待）
 
-1. **Amazon.de PartnerNet（`getecoback-21`）**：完成 SEPA 银行收款与税务清单，释放已累计 `€30.83`（20 件已发货）净佣金。
-2. **德国 Verivox / Tarifcheck 换电联盟**：免费注册取得 `EnWG § 20a` 换电推广直链（`€20–€55+` CPA）。
-3. **Amazon Associates US（`ecoback0d-20`）**：提交 W-8BEN 非美税表并确认 180 天 3 单截止日。
-4. **AI SaaS Affiliate 审批**：申请 Runway / HeyGen / Bolt.new / Kling / Fish Audio 联盟链接以激活 BaiPiaoJi `/en/video-quota-planner` 与 `/go/*`。
+1. **Amazon.de PartnerNet（`getecoback-21`）**：SEPA 提现已累计 `€30.83`。
+2. **德国 Verivox / Tarifcheck 换电联盟**：获取 `EnWG § 20a` 高 CPA 直链。
+3. **Amazon Associates US（`ecoback0d-20`）**：提交 W-8BEN 非美税表。
+4. **AI SaaS Affiliate**：获批后自动写入 BaiPiaoJi `/go/*`。

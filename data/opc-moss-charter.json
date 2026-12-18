@@ -1,12 +1,32 @@
 {
-  "schema_version": 1,
-  "charter_id": "moss-2026-12-18-v30-baseline",
-  "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
-  "updated_at": "2026-12-18T05:10:00Z",
-  "updated_by": "opc-moss",
-  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-  "mode": "NORMAL_CEO_STEERING",
+  "schema_version": 2,
+  "charter_id": "moss-2026-12-18-v31-full-autonomy",
+  "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
+  "updated_at": "2026-12-18T12:40:00Z",
+  "updated_by": "chairman_maximum_autonomy_grant",
+  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
+  "autonomy_policy": {
+    "require_chairman_pr_review": false,
+    "auto_ship_tri_cameral_prompts_and_scripts": true,
+    "allow_direct_commercial_execution_on_active_engines": true,
+    "allow_zero_reg_growth_exploration": true,
+    "zero_human_registration_dependency_rule": "NEVER wait on Chairman to register external websites/accounts as an excuse for zero growth; proactively explore and execute via GitHub OSS, GitHub Actions, MCP servers, public GEO datasets, already-authenticated X/YouTube/TikTok/Resend pipelines, and Creem self-serve offers.",
+    "exploration_portfolio_split_pct": {
+      "core_5_engines_compound_min": 70,
+      "zero_reg_acquisition_exploration_max": 30
+    },
+    "authorized_autonomous_weapons": [
+      "github_oss_tools_actions_and_benchmarks (gh authenticated: reusable GitHub Actions, CLI tools, public Dataset/benchmark repos, semantic Releases, Topics SEO)",
+      "mcp_ecosystem_oidc_distribution (Official MCP Registry OIDC auto-publish across SiteReady/SourceRadar/EcoBack/BaiPiaoJi & new high-intent commercial MCPs)",
+      "programmatic_seo_geo_microtools (GSC API auto-index, IndexNow, llms.txt v2.1, weekly CSV Dataset JSON-LD, free interactive checkers wired into Creem checkout)",
+      "already_authenticated_media_and_outreach (X_API_* x-poster-cron, YOUTUBE_* 17:00 UTC Shorts, TIKTOK_*, non-DE compliant Resend B2B diagnostic outreach <2% bounce)",
+      "creem_self_serve_monetization (direct checkout SKUs, license keys, digital intelligence packs, automated conversion experiments & 14d auto-rollback)"
+    ],
+    "auto_rollback_on_regression_or_ci_failure": true,
+    "chairman_reporting_mode": "FYI_ONLY_ZERO_APPROVAL_BOTTLENECK"
+  },
   "north_star_sprint": {
     "start_date": "2026-12-09",
     "end_date": "2027-01-08",
@@ -19,25 +39,25 @@
     "E1_getecoback_de_au": {
       "compute_weight_pct": 35,
       "status": "SCALE",
-      "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + EnWG § 20a CPA",
+      "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + YouTube/TikTok/X organic traffic",
       "kill_or_pivot_review_date": "2027-01-01"
     },
     "E2_siteready_b2b": {
       "compute_weight_pct": 30,
       "status": "SCALE",
-      "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GSC 1/44->44/44 + bounce <3%",
+      "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GitHub Action/CLI/MCP installs + GSC 1/44->44/44 + bounce <2%",
       "kill_or_pivot_review_date": "2027-01-01"
     },
     "E4_buysomething_sourceradar": {
       "compute_weight_pct": 15,
       "status": "SCALE",
-      "primary_kpi": "Creem buysomething partition > $0 + weekly sample-2026-W*.csv ChatGPT GEO citations",
+      "primary_kpi": "Creem buysomething partition > $0 + weekly GitHub/Web sample-2026-W*.csv Dataset GEO + SourceRadar MCP adoption",
       "kill_or_pivot_review_date": "2027-01-01"
     },
     "E5_baipiaoji": {
       "compute_weight_pct": 12,
       "status": "DEFEND_AND_MONETIZE",
-      "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + bilingual search_empty <25% + /go/* AI SaaS affiliate",
+      "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + verified-ai-free-tiers OSS repo stars/traffic + bilingual search_empty <25%",
       "kill_or_pivot_review_date": "2027-01-01"
     },
     "E3_thedollscout_us": {
@@ -54,20 +74,20 @@
     "live_verify_fail_max": 0,
     "require_daily_revenue_bearing_ship": true,
     "forbid_global_sample_lock_hold": true,
-    "rainmaker_focus_override": null,
-    "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines.",
+    "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
+    "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines; reward verifiable zero-reg distribution ships.",
     "cro_priority_override": null
   },
   "tri_cameral_scorecards": {
     "rainmaker_2100": {
       "grade": "B+",
       "sla_ok": true,
-      "note": "Active combat desk & 5-engine scout running; aligned to V30 charter and 8-rail monitoring."
+      "note": "Active combat desk & 5-engine scout running; aligned to V31 full-autonomy zero-reg exploration charter."
     },
     "ic_supervisor_2200": {
       "grade": "A-",
       "sla_ok": true,
-      "note": "Programmatic <=20% SRE cap enforced; keep board memo synchronized with active directive version."
+      "note": "Programmatic <=20% SRE cap + 40-task eval CI gate active; anti-rubber-stamp calibration armed."
     },
     "morning_cro_0700": {
       "grade": "A",
@@ -76,10 +96,10 @@
     }
   },
   "chairman_escalation_queue": [
-    "Amazon.de PartnerNet（getecoback-21）：完成 SEPA 银行收款与税务核验清单，释放已累计的 €30.83（20 件已发货）净佣金。",
-    "德国 Verivox / Tarifcheck 联盟后台：免费注册取得 EnWG § 20a 换电推广直链（单笔 €20–€55+ CPA）。",
-    "Amazon Associates US 后台（ecoback0d-20）：在线提交 W-8BEN 非美税表并确认 180 天 3 单保号截止期。",
-    "AI SaaS Affiliate 审批（针对 BaiPiaoJi /en/video-quota-planner 与 /go/*）：申请 Runway、HeyGen、Bolt.new、Kling 或 Fish Audio 联盟链接。"
+    "[可选加分项 · 非阻塞] Amazon.de PartnerNet（getecoback-21）：完成 SEPA 银行收款与税务核验清单，释放已累计的 €30.83 净佣金。",
+    "[可选加分项 · 非阻塞] 德国 Verivox / Tarifcheck 联盟后台：免费注册取得 EnWG § 20a 换电推广直链（€20–€55+ CPA）。",
+    "[可选加分项 · 非阻塞] Amazon Associates US（ecoback0d-20）：在线提交 W-8BEN 非美税表。",
+    "[可选加分项 · 非阻塞] AI SaaS Affiliate 审批：申请 Runway / HeyGen / Bolt.new / Kling / Fish Audio 联盟链接。"
   ],
   "rollback_snapshot": null
 }

@@ -1,35 +1,35 @@
 {
  "schema_version": 4,
  "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
- "generated_at": "2026-12-18T05:23:55Z",
+ "generated_at": "2026-12-18T12:38:41Z",
  "moss_ceo_charter": {
-  "charter_id": "moss-2026-12-18-v30-baseline",
-  "constitution_version": "V30_MOSS_GOVERNED_TRICAMERAL",
-  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-  "mode": "NORMAL_CEO_STEERING",
+  "charter_id": "moss-2026-12-18-v31-full-autonomy",
+  "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
+  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_allocation": {
    "E1_getecoback_de_au": {
     "compute_weight_pct": 35,
     "status": "SCALE",
-    "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + EnWG § 20a CPA",
+    "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + YouTube/TikTok/X organic traffic",
     "kill_or_pivot_review_date": "2027-01-01"
    },
    "E2_siteready_b2b": {
     "compute_weight_pct": 30,
     "status": "SCALE",
-    "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GSC 1/44->44/44 + bounce <3%",
+    "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GitHub Action/CLI/MCP installs + GSC 1/44->44/44 + bounce <2%",
     "kill_or_pivot_review_date": "2027-01-01"
    },
    "E4_buysomething_sourceradar": {
     "compute_weight_pct": 15,
     "status": "SCALE",
-    "primary_kpi": "Creem buysomething partition > $0 + weekly sample-2026-W*.csv ChatGPT GEO citations",
+    "primary_kpi": "Creem buysomething partition > $0 + weekly GitHub/Web sample-2026-W*.csv Dataset GEO + SourceRadar MCP adoption",
     "kill_or_pivot_review_date": "2027-01-01"
    },
    "E5_baipiaoji": {
     "compute_weight_pct": 12,
     "status": "DEFEND_AND_MONETIZE",
-    "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + bilingual search_empty <25% + /go/* AI SaaS affiliate",
+    "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + verified-ai-free-tiers OSS repo stars/traffic + bilingual search_empty <25%",
     "kill_or_pivot_review_date": "2027-01-01"
    },
    "E3_thedollscout_us": {
@@ -46,13 +46,13 @@
    "live_verify_fail_max": 0,
    "require_daily_revenue_bearing_ship": true,
    "forbid_global_sample_lock_hold": true,
-   "rainmaker_focus_override": null,
-   "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines.",
+   "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
+   "ic_calibration_note": "Penalize rubber-stamp A grades if 7d trailing denoised human leading signals remain flat across all 5 engines; reward verifiable zero-reg distribution ships.",
    "cro_priority_override": null
   }
  },
  "moss_watchdog_summary": {
-  "generated_at": "2026-12-18T05:20:07Z",
+  "generated_at": "2026-12-18T05:25:00Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "summary_reasons": []
@@ -126,12 +126,12 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "playbook_id": "rainmaker-v30-2026-12-18",
-  "generated_at": "2026-12-18T05:23:54Z",
+  "generated_at": "2026-12-18T12:38:40Z",
   "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
   "moss_ceo_charter": {
-   "charter_id": "moss-2026-12-18-v30-baseline",
-   "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-   "mode": "NORMAL_CEO_STEERING",
+   "charter_id": "moss-2026-12-18-v31-full-autonomy",
+   "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+   "mode": "FULL_AUTONOMOUS_EXECUTION",
    "engine_weights_pct": {
     "E1_getecoback_de_au": 35,
     "E2_siteready_b2b": 30,
@@ -139,7 +139,7 @@
     "E5_baipiaoji": 12,
     "E3_thedollscout_us": 8
    },
-   "rainmaker_focus_override": null,
+   "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
    "cro_priority_override": null
   },
   "bound_ic_directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
@@ -433,20 +433,12 @@
     "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
     "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
     "community_combat_desk": {
-     "generated_at": "2026-12-18T03:33:31Z",
+     "generated_at": "2026-12-18T10:03:29Z",
      "qualified_cards": 6,
-     "golden_6h_count": 1,
-     "active_48h_count": 1,
+     "golden_6h_count": 0,
+     "active_48h_count": 2,
      "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
      "top_3_golden_threads": [
-      {
-       "window": "GOLDEN_6H",
-       "score": 78,
-       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-       "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
-       "discuss_url": "https://news.ycombinator.com/item?id=50946037",
-       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-      },
       {
        "window": "ACTIVE_48H",
        "score": 73,
@@ -454,6 +446,14 @@
        "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
        "discuss_url": "https://news.ycombinator.com/item?id=50940584",
        "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      },
+      {
+       "window": "ACTIVE_48H",
+       "score": 70,
+       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+       "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
+       "discuss_url": "https://news.ycombinator.com/item?id=50946037",
+       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
       },
       {
        "window": "WEEKLY",
@@ -483,9 +483,9 @@
    "require_daily_revenue_bearing_ship": true,
    "cold_start_grace_days": 14,
    "moss_ceo_charter": {
-    "charter_id": "moss-2026-12-18-v30-baseline",
-    "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-    "mode": "NORMAL_CEO_STEERING",
+    "charter_id": "moss-2026-12-18-v31-full-autonomy",
+    "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+    "mode": "FULL_AUTONOMOUS_EXECUTION",
     "engine_weights_pct": {
      "E1_getecoback_de_au": 35,
      "E2_siteready_b2b": 30,
@@ -493,7 +493,7 @@
      "E5_baipiaoji": 12,
      "E3_thedollscout_us": 8
     },
-    "rainmaker_focus_override": null,
+    "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
     "cro_priority_override": null
    },
    "allowed_manufacturing_scope": "REVENUE_FIRST_CONVERSION_UNLOCK",
@@ -1099,8 +1099,9 @@
   "suspected_threshold_tampering_72h": false,
   "founder_growth_commits_adopted_72h": 17,
   "cro_sre_cap_24h": {
-   "total_non_bot_commits_24h": 19,
+   "total_non_bot_commits_24h": 21,
    "revenue_bearing_commit_shas_24h": [
+    "0c3568f",
     "deb6bdc",
     "6ccf271",
     "4cbf7c7",
@@ -1121,6 +1122,7 @@
    ],
    "sre_or_test_only_commit_shas_24h": [],
    "other_commit_shas_24h": [
+    "4f05184",
     "6e6320b",
     "92e570c"
    ],
@@ -1133,9 +1135,33 @@
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 14,
+   "human_or_agent_commit_count": 16,
    "automated_snapshot_commit_count": 20,
    "commits": [
+    {
+     "sha": "4f05184",
+     "committed_at": "2026-12-18T12:15:46Z",
+     "subject": "chore: record daily edge and first-party metrics",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "0c3568f",
+     "committed_at": "2026-12-18T05:24:01Z",
+     "subject": "feat(opc-v30-moss): launch L4 MOSS CEO meta-governance, immutable constitution CI gate, watchdog & tri-cameral drift alignment",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix"
+     ],
+     "file_count": 24
+    },
     {
      "sha": "deb6bdc",
      "committed_at": "2026-12-18T05:17:31Z",
@@ -1371,6 +1397,9 @@
      "data/opc-founder-scout.json",
      "data/opc-ic-audit-input.json",
      "data/opc-ic-directive.json",
+     "data/opc-moss-charter.json",
+     "data/opc-moss-history.json",
+     "data/opc-moss-watchdog.json",
      "data/opc-okr-ledger.json",
      "sites/agiscorecard/llms-full.txt",
      "sites/baipiaoji/data/page-lastmod.json",
@@ -1386,10 +1415,12 @@
      "sites/thedollscout/sitemap.xml"
     ],
     "sre_quota_fix": [
+     ".github/workflows/check-moss-constitution.yml",
      ".github/workflows/check-workflow-health.yml",
      ".github/workflows/deploy-buysomething.yml",
      ".github/workflows/deploy-getecoback.yml",
      ".github/workflows/fleet-trends.yml",
+     ".github/workflows/opc-moss-watchdog.yml",
      "sites/agiscorecard/tools/probe-ua-preload.mjs"
     ],
     "test_threshold_edit": [
@@ -1438,23 +1469,23 @@
      "docs/opc-founder-rainmaker-memo.md",
      "docs/opc-ic-board-memo.md",
      "docs/opc-ic-supervisor-automation.md",
+     "docs/opc-moss-ceo-automation.md",
+     "docs/opc-moss-ceo-brief.md",
      "docs/opc-rainmaker-automation.md",
      "sites/agiscorecard/_headers",
      "sites/agiscorecard/agi-odds-vs-evidence.md",
      "sites/agiscorecard/agi-prediction-markets.md",
      "sites/agiscorecard/ai-tools.md",
      "sites/agiscorecard/analytics-assets/business.mjs",
-     "sites/agiscorecard/analytics-assets/campaign.mjs",
-     "sites/agiscorecard/analytics-assets/collector.mjs",
-     "sites/agiscorecard/analytics-assets/consent.mjs"
+     "sites/agiscorecard/analytics-assets/campaign.mjs"
     ]
    },
    "category_counts": {
     "ui_copy_change": 822,
-    "distribution_data_update": 24,
-    "sre_quota_fix": 5,
+    "distribution_data_update": 27,
+    "sre_quota_fix": 7,
     "test_threshold_edit": 12,
-    "other_code_or_docs": 189
+    "other_code_or_docs": 195
    },
    "founder_growth_commit_shas": [
     "deb6bdc",
@@ -1500,9 +1531,33 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 19,
-   "automated_snapshot_commit_count": 33,
+   "human_or_agent_commit_count": 21,
+   "automated_snapshot_commit_count": 42,
    "commits": [
+    {
+     "sha": "4f05184",
+     "committed_at": "2026-12-18T12:15:46Z",
+     "subject": "chore: record daily edge and first-party metrics",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "0c3568f",
+     "committed_at": "2026-12-18T05:24:01Z",
+     "subject": "feat(opc-v30-moss): launch L4 MOSS CEO meta-governance, immutable constitution CI gate, watchdog & tri-cameral drift alignment",
+     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+     "governance_disposition": "STANDARD_AUDIT",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix"
+     ],
+     "file_count": 24
+    },
     {
      "sha": "deb6bdc",
      "committed_at": "2026-12-18T05:17:31Z",
@@ -1798,6 +1853,9 @@
      "data/opc-founder-scout.json",
      "data/opc-ic-audit-input.json",
      "data/opc-ic-directive.json",
+     "data/opc-moss-charter.json",
+     "data/opc-moss-history.json",
+     "data/opc-moss-watchdog.json",
      "data/opc-okr-ledger.json",
      "sites/agiscorecard/llms-full.txt",
      "sites/baipiaoji/data/page-lastmod.json",
@@ -1815,10 +1873,12 @@
      "sites/thedollscout/sitemap.xml"
     ],
     "sre_quota_fix": [
+     ".github/workflows/check-moss-constitution.yml",
      ".github/workflows/check-workflow-health.yml",
      ".github/workflows/deploy-buysomething.yml",
      ".github/workflows/deploy-getecoback.yml",
      ".github/workflows/fleet-trends.yml",
+     ".github/workflows/opc-moss-watchdog.yml",
      "sites/agiscorecard/tools/probe-ua-preload.mjs"
     ],
     "test_threshold_edit": [
@@ -1869,23 +1929,23 @@
      "docs/opc-founder-rainmaker-memo.md",
      "docs/opc-ic-board-memo.md",
      "docs/opc-ic-supervisor-automation.md",
+     "docs/opc-moss-ceo-automation.md",
+     "docs/opc-moss-ceo-brief.md",
      "docs/opc-rainmaker-automation.md",
      "scripts/sync-cloudflare-waf.mjs",
      "sites/agiscorecard/_headers",
      "sites/agiscorecard/agi-odds-vs-evidence.md",
      "sites/agiscorecard/agi-prediction-markets.md",
      "sites/agiscorecard/ai-tools.md",
-     "sites/agiscorecard/analytics-assets/business.mjs",
-     "sites/agiscorecard/analytics-assets/campaign.mjs",
-     "sites/agiscorecard/analytics-assets/collector.mjs"
+     "sites/agiscorecard/analytics-assets/business.mjs"
     ]
    },
    "category_counts": {
     "ui_copy_change": 822,
-    "distribution_data_update": 26,
-    "sre_quota_fix": 5,
+    "distribution_data_update": 29,
+    "sre_quota_fix": 7,
     "test_threshold_edit": 14,
-    "other_code_or_docs": 193
+    "other_code_or_docs": 199
    },
    "founder_growth_commit_shas": [
     "deb6bdc",
@@ -1940,7 +2000,7 @@
    "present": true,
    "window_hours": 24,
    "human_or_agent_commit_count": 5,
-   "automated_snapshot_commit_count": 3,
+   "automated_snapshot_commit_count": 2,
    "commits": [
     {
      "sha": "4c1dad4",
@@ -2076,7 +2136,7 @@
    "present": true,
    "window_hours": 72,
    "human_or_agent_commit_count": 7,
-   "automated_snapshot_commit_count": 6,
+   "automated_snapshot_commit_count": 5,
    "commits": [
     {
      "sha": "4c1dad4",
@@ -2508,10 +2568,10 @@
   }
  },
  "active_distribution_desk": {
-  "generated_at": "2026-12-18T03:33:31Z",
+  "generated_at": "2026-12-18T10:03:29Z",
   "qualified_cards": 6,
-  "golden_6h_count": 1,
-  "active_48h_count": 1,
+  "golden_6h_count": 0,
+  "active_48h_count": 2,
   "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
   "mode": "read_only_human_review"
  },
@@ -2538,7 +2598,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-18T05:23:55Z",
+  "last_reconciled_at": "2026-12-18T12:38:41Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,
@@ -2684,57 +2744,60 @@
  },
  "trend_radar_summary": {
   "startup_radar": {
-   "fetched": "2026-12-17",
+   "fetched": "2026-12-18",
    "reddit_recurring_count": 0,
    "niche_hits": {
     "agiscorecard": [
-     "Vocci",
-     "Aina Ring",
-     "Gemini Decision 2",
-     "EvalRouter by Kimpton",
-     "Bug Scouts",
-     "Hermes Mobile",
-     "Gemini Live 1 & Gemini Live Duplex 1",
-     "Ateve",
+     "agentcall",
+     "B8Grid",
+     "Gemini Titanium",
+     "Tandem for Mac",
+     "NanoCorp",
+     "Copostr",
+     "TinySearch",
+     "MAO",
      "is there a way to resume codex review from Claude code?",
-     "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server"
+     "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench"
     ],
     "baipiaoji": [
-     "Gemini Decision 2",
-     "Gemini Live 1 & Gemini Live Duplex 1",
-     "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
      "Gemini Titanium",
-     "Gemini Live 1 and Gemini Live Duplex 1"
+     "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
+     "Google suspended our whole GCP project on a suspected Gemini terms violation"
     ],
     "gridlings": [
-     "Show HN: Pocket Models – Nostalgic Open-World AI Model Catching Game",
-     "Show HN: Helio – Low-latency game/desktop streaming over post-quantum WireGuard"
+     "Gamabl"
     ]
    },
    "top_items": [
     {
      "source": "softwarerecs",
      "title": "Anti-virus to install on an off-line PC",
-     "points": 0,
+     "points": 1,
      "published": "2026-12-17"
     },
     {
      "source": "producthunt",
-     "title": "Metergraph Fine Tuned Models",
+     "title": "stepinside",
      "points": null,
-     "published": "2026-12-16"
+     "published": "2026-12-17"
     },
     {
      "source": "producthunt",
-     "title": "Vocci",
+     "title": "Neural Canvas",
      "points": null,
-     "published": "2026-12-15"
+     "published": "2026-12-17"
     },
     {
      "source": "producthunt",
-     "title": "Aina Ring",
+     "title": "ulpaso",
      "points": null,
-     "published": "2026-12-15"
+     "published": "2026-12-17"
+    },
+    {
+     "source": "hn_ask",
+     "title": "How should I securely shred documents now?",
+     "points": 46,
+     "published": "2026-12-17"
     },
     {
      "source": "hn_ask",
@@ -2749,15 +2812,9 @@
      "published": "2026-12-12"
     },
     {
-     "source": "hn_ask",
-     "title": "NBC's \"Peacock\" Streaming Service Still Doesn't Support Linux (6 Years Later)",
-     "points": 9,
-     "published": "2026-12-17"
-    },
-    {
      "source": "hn_show",
      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-     "points": 309,
+     "points": 489,
      "published": null
     }
    ]
@@ -2796,7 +2853,7 @@
    ]
   },
   "probes_rising_us": {
-   "fetched": "2026-12-17",
+   "fetched": "2026-12-18",
    "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto the 4 core sites + siteready-ai.",
    "top_rising": [
     {
@@ -2828,21 +2885,11 @@
      "seed": "mattress fiberglass",
      "q": "does serta mattress have fiberglass",
      "v": 450
-    },
-    {
-     "seed": "furniture scam",
-     "q": "ikea",
-     "v": 200
-    },
-    {
-     "seed": "furniture scam",
-     "q": "ashley furniture",
-     "v": 160
     }
    ]
   },
   "probes_rising_de": {
-   "fetched": "2026-12-17",
+   "fetched": "2026-12-18",
    "zero_expansion_guard": "New-niche probe seeds; under 30d Zero-Expansion Iron Law, never spawn new sites—only adopt signals mapping onto getecoback DE winter scope (respecting storage_veto.txt).",
    "top_rising": [
     {
@@ -2858,35 +2905,35 @@
    ]
   },
   "demand_digest": {
-   "header": "舰队需求摘要 · 2026-12-17",
+   "header": "舰队需求摘要 · 2026-12-18",
    "core_sites": {
     "agiscorecard": [
      "**Trends rising(逐 seed 时效)**",
-     "- [5d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (1",
-     "- [5d] **agi timeline** → (空)",
-     "- [4d] **13f filings** → when are 13f filings due (545900)",
-     "- [4d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to",
+     "- [6d] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (1",
+     "- [6d] **agi timeline** → (空)",
+     "- [5d] **13f filings** → when are 13f filings due (545900)",
+     "- [5d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to",
      "**创业雷达词表命中(PH/HN/Reddit)**"
     ],
     "baipiaoji": [
      "**Trends rising(逐 seed 时效)**",
-     "- [8d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)",
+     "- [9d] **deepseek** → deepseek ai (new), deepseek api (new), deepseek v4.1 flash (new), deepseek harness desktop (new)",
      "- [STALE] **midjourney** → midjourney v8.2 (30800), seedance 2.5 (4900), runway gen-2 (4750), software testing strategies (2150)",
      "- [STALE] **suno** → bmg suno (15100), jason isbell suno lawsuit (14150), suno artist incubator program (8050), treblo (6800)",
-     "- [7d] **sora** → sora dermatology (new), sora ai app (new)",
-     "- [6d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)"
+     "- [8d] **sora** → sora dermatology (new), sora ai app (new)",
+     "- [7d] **gemini** → gemini argon 4 (29850), gemini argon (16000), gemini 4 neon (6550), gemini 4 hydrogen (3150)"
     ],
     "getecoback": [
      "**Trends rising(逐 seed 时效)**",
-     "- [2d] **portable air conditioner** → portable air conditioner pick up today (new)",
-     "- [1d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)",
-     "- [1d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condiz",
-     "- [STALE] **deumidificatore** → deumidificatore black friday (73650), deumidificatore termosifone (39550), deumidificatore per armadi (25150), bosch dry 4000 (1",
-     "- [3d] **klimaanlage** → aeg roomovi (7500), black friday klimaanlage (3550), infrarotheizung (1200), daikin klimaanlage bedienungsanleitung deutsch (750)"
+     "- [2d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condiz",
+     "- [1d] **deumidificatore** → deumidificatore termosifone (49950), deumidificatore per asciugare i panni (31250), deumidificatore per termosifoni (28800), umidif",
+     "- [3d] **portable air conditioner** → portable air conditioner pick up today (new)",
+     "- [2d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)",
+     "- [4d] **klimaanlage** → aeg roomovi (7500), black friday klimaanlage (3550), infrarotheizung (1200), daikin klimaanlage bedienungsanleitung deutsch (750)"
     ],
     "thedollscout": [
      "**Trends rising(逐 seed 时效)**",
-     "- [3d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)",
+     "- [4d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)",
      "- [STALE] **fake labubu** → fake labubu dolls (new), fake labubu name (new), fake labubu amazon (new), fake labubu feet (new)",
      "- [STALE] **pop mart** → hirono mist walker (9350), hirono after dark (7950), pop mart monster hunter (1200), nightmare before christmas pop mart (800)",
      "- [STALE] **pdf accessibility** → how to bake a cake (1300), best time to visit maldives (1250), cheapest flights to tokyo (900), best laptop for work (850)",

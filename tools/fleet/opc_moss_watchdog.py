@@ -47,12 +47,16 @@ CORE_WORKFLOWS_AGI = (
     "fleet-trends.yml",
     "fleet-heartbeat.yml",
     "tds-indexnow.yml",
+    "x-poster-cron.yml",
+    "sr-mcp-publish.yml",
+    "daily_ecoback_short.yml",
 )
 CORE_WORKFLOWS_SR = (
     "autonomous-gtm-loop.yml",
     "gtm-governance-cron.yml",
     "community-radar-telegram.yml",
     "autonomous-coo-cron.yml",
+    "mcp-registry-oidc-publish.yml",
 )
 
 

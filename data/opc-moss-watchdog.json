@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T05:25:00Z",
+  "generated_at": "2026-12-18T12:38:42Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
   "summary_reasons": [],
   "constitution_check": {
     "valid": true,
-    "constitution_version": "V30_MOSS_IMMUTABLE_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-18-v30-baseline",
-    "mode": "NORMAL_CEO_STEERING",
+    "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
+    "charter_id": "moss-2026-12-18-v31-full-autonomy",
+    "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
     "warnings": []
@@ -19,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-18T05:24:01Z",
-        "age_hours": 0.02,
+        "last_seen_utc": "2026-12-18T12:38:40Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-18T05:24:01Z",
-        "age_hours": 0.02,
+        "age_hours": 7.24,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T02:38:18Z",
-        "age_hours": 2.78,
+        "age_hours": 10.01,
         "status": "HEALTHY"
       }
     },
@@ -94,7 +94,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 1.86,
+    "combat_desk_age_hours": 2.59,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
@@ -113,12 +113,12 @@
       "checked": true,
       "agi_site": {
         "checked": true,
-        "workflows_checked": 4,
+        "workflows_checked": 7,
         "failed_workflows": []
       },
       "siteready_ai": {
         "checked": true,
-        "workflows_checked": 4,
+        "workflows_checked": 5,
         "failed_workflows": []
       },
       "failed_workflows": []

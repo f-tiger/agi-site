@@ -5,12 +5,12 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-18",
- "generated_at": "2026-12-18T05:23:54Z",
+ "generated_at": "2026-12-18T12:38:40Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
-  "charter_id": "moss-2026-12-18-v30-baseline",
-  "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-  "mode": "NORMAL_CEO_STEERING",
+  "charter_id": "moss-2026-12-18-v31-full-autonomy",
+  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_weights_pct": {
    "E1_getecoback_de_au": 35,
    "E2_siteready_b2b": 30,
@@ -18,7 +18,7 @@
    "E5_baipiaoji": 12,
    "E3_thedollscout_us": 8
   },
-  "rainmaker_focus_override": null,
+  "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
   "cro_priority_override": null
  },
  "bound_ic_directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
@@ -312,20 +312,12 @@
    "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
    "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
    "community_combat_desk": {
-    "generated_at": "2026-12-18T03:33:31Z",
+    "generated_at": "2026-12-18T10:03:29Z",
     "qualified_cards": 6,
-    "golden_6h_count": 1,
-    "active_48h_count": 1,
+    "golden_6h_count": 0,
+    "active_48h_count": 2,
     "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
     "top_3_golden_threads": [
-     {
-      "window": "GOLDEN_6H",
-      "score": 78,
-      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-      "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
-      "discuss_url": "https://news.ycombinator.com/item?id=50946037",
-      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-     },
      {
       "window": "ACTIVE_48H",
       "score": 73,
@@ -333,6 +325,14 @@
       "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
       "discuss_url": "https://news.ycombinator.com/item?id=50940584",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+     },
+     {
+      "window": "ACTIVE_48H",
+      "score": 70,
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
+      "discuss_url": "https://news.ycombinator.com/item?id=50946037",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
      },
      {
       "window": "WEEKLY",
@@ -362,9 +362,9 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "moss_ceo_charter": {
-   "charter_id": "moss-2026-12-18-v30-baseline",
-   "ceo_stance": "FIRST_DOLLAR_AND_DE_CASH_SCALE",
-   "mode": "NORMAL_CEO_STEERING",
+   "charter_id": "moss-2026-12-18-v31-full-autonomy",
+   "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+   "mode": "FULL_AUTONOMOUS_EXECUTION",
    "engine_weights_pct": {
     "E1_getecoback_de_au": 35,
     "E2_siteready_b2b": 30,
@@ -372,7 +372,7 @@
     "E5_baipiaoji": 12,
     "E3_thedollscout_us": 8
    },
-   "rainmaker_focus_override": null,
+   "rainmaker_focus_override": "Prioritize zero-human-registration acquisition wedges (GitHub Actions/OSS tools, MCP ecosystem, public GEO Datasets, already-authenticated X/YouTube/TikTok channels) instead of waiting on external manual registrations.",
    "cro_priority_override": null
   },
   "allowed_manufacturing_scope": "REVENUE_FIRST_CONVERSION_UNLOCK",

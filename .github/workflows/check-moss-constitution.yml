@@ -51,7 +51,7 @@ jobs:
             --verify-diff "origin/${{ github.base_ref }}" \
             --branch "${{ github.head_ref }}"
 
-      - name: Run full MOSS + Tri-Cameral self-test regression suite
+      - name: Run full MOSS + Tri-Cameral + 40-task Eval CI gate
         run: |
           python3 tools/fleet/opc_moss_watchdog.py --selftest
           python3 tools/fleet/opc_moss_notify.py --selftest
@@ -60,3 +60,4 @@ jobs:
           python3 tools/fleet/opc_ic_audit_pack.py --selftest
           python3 tools/fleet/opc_founder_scout.py --selftest
           python3 tools/fleet/community_combat_desk.py --selftest
+          python3 tools/fleet/opc_eval_runner.py --mode ci
