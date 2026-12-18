@@ -4,8 +4,8 @@
  "sre_budget_cap_pct": 20,
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
- "playbook_id": "rainmaker-v25-2026-12-17",
- "generated_at": "2026-12-17T23:32:13Z",
+ "playbook_id": "rainmaker-v25-2026-12-18",
+ "generated_at": "2026-12-18T00:08:05Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-17-v26-cashline-expansion",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
@@ -16,8 +16,8 @@
   "eu_en301549_and_bfsg": {
    "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
    "effective_date": "2026-12-16",
-   "today_utc": "2026-12-17",
-   "days_remaining": -1,
+   "today_utc": "2026-12-18",
+   "days_remaining": -2,
    "urgency_index": "ENFORCED_POST_DEADLINE",
    "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
    "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
@@ -34,7 +34,7 @@
   "eu_battery_dpp_2023_1542": {
    "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
    "effective_date": "2027-02-18",
-   "days_remaining": 63,
+   "days_remaining": 62,
    "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
    "engineering_status": "UI/feature code FROZEN ($0.00 verifiedNetUsd); 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499) + /eu-battery deployed — zero new UI allowed until paid revenue > $0.",
    "verified_external_references": [
@@ -325,7 +325,7 @@
    {
     "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Verify mid-day D1 rollover (yesterday=56.1% pre-c9396c0 -> today_pace=24.4% at 14.78h; baipiaoji-hits=959,131 yday/335,257 today, ecoback-events=129,148 today, dollscout-events=116,390 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-luftbefeuchter-1220 (2026-12-20, T-3d)."
+    "summary": "Verify mid-day D1 rollover (yesterday=56.1% pre-c9396c0 -> today_pace=24.4% at 14.78h; baipiaoji-hits=959,131 yday/335,257 today, ecoback-events=129,148 today, dollscout-events=116,390 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-luftbefeuchter-1220 (2026-12-20, T-2d)."
    },
    {
     "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -358,7 +358,7 @@
     "id": "eco-luftbefeuchter-1220",
     "site": "getecoback",
     "due": "2026-12-20",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "/guide/luftbefeuchter-ratgeber.html 28d 真人 pv + affiliate_click(窗口覆盖该词 12 月峰值)",
     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
    }
@@ -376,7 +376,7 @@
     "id": "eco-luftbefeuchter-1220",
     "site": "getecoback",
     "due": "2026-12-20",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "/guide/luftbefeuchter-ratgeber.html 28d 真人 pv + affiliate_click(窗口覆盖该词 12 月峰值)",
     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
    }
