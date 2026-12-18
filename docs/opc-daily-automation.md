@@ -27,7 +27,7 @@
 4. **红线 D — 云硬配额 `<=80%` 与零工程甩锅人类 CEO**：严守 Cloudflare D1 硬配额安全线，严禁把代码/配置/JSON/CLI/Actions 杂活甩给人类 CEO。
 
 ### Step 1（耗时 `<=20%`）：拉取军令、8 轨对账与双仓自动化健康巡检
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，读取 `data/opc-ic-directive.json`、`data/opc-founder-playbook.json`、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行 `python3 tools/fleet/opc_okr_reconcile.py`。
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，读取 `data/opc-ic-directive.json`、`data/opc-founder-playbook.json`（含 `relevant_casebook_reminders` 与 `industry_gap_pull_signals`）、`docs/opc-eval-scorecard.md`（Gap-to-Industry 排名与 `pass^7`）、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行 `python3 tools/fleet/opc_okr_reconcile.py`。
    - 若 `directive_mode == "REVERT_REQUIRED"` 或 `"QUOTA_EMERGENCY"`：立即优先执行回滚或配额止血；
    - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产，快速扫清遗留小刺后立即进入 Step 2！
 2. **双仓自动化管道自愈巡检（免除人类手工催跑）**：
@@ -55,7 +55,7 @@
 ### Step 3：全套门禁验收、赌注登记与 `opc_git_ship.py` 防冲突推送
 1. 凡改动站点必跑通对应单测/构建、`coverage.py --site <site> --write` + 无 `--write` 复验（严守 `(dpp)` 零 Cookie 零 GA4）；
 2. 结算 `data/fleet-bets.json` 到期赌注，为今日主刀登记 7–14 天真实人类指标判定线；
-3. 刷新 `python3 tools/fleet/community_combat_desk.py --selftest`、`python3 tools/fleet/opc_founder_scout.py`、`python3 tools/fleet/opc_okr_reconcile.py --write`，在 `data/fleet-master-run.json` 末尾追加运行记录，确认 `check_bets.py` 与 `check_master_run.py` 均返回 `0`；
+3. 刷新 `python3 tools/fleet/community_combat_desk.py --selftest`、`python3 tools/fleet/opc_founder_scout.py`、`python3 tools/fleet/opc_okr_reconcile.py --write`、`python3 tools/fleet/opc_eval_runner.py --mode ci`，在 `data/fleet-master-run.json` 末尾追加运行记录，确认 `check_bets.py` 与 `check_master_run.py` 均返回 `0`；
 4. **严禁裸跑 `git push origin main`**，双仓一律通过 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role opc-cro --message "<commit_msg>" --paths <改动文件列表>` 安全合入，并确认对应 Cloudflare/CI 部署绿灯及线上 `curl` 实测生效。
 
 ### Step 4：向 CEO 输出 6 行极简手机晨报（零泡沫、零工程甩锅）

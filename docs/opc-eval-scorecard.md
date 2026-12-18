@@ -1,0 +1,58 @@
+# OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
+
+- **Generated (UTC)**: `2026-12-18T05:17:05Z` | **Latest Episode**: `ep-2026-12-18` (10 episodes, 3 T+7d resolved)
+- **Industry Benchmark Next Quarterly Review**: `2027-03-18`
+
+## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
+
+| Cash Rail | Settled Reading | Target / Milestone | Honesty Note |
+| --- | --- | --- | --- |
+| **Creem B2B Net (4 Partitions)** | `$0.00` (0 paid orders) | `$500` / 30d | `1` $0 test/promo order stripped |
+| **Amazon DE PartnerNet (`getecoback`)** | `€30.83` cumulative / `0` Direct orders | Break `0` Direct orders + wire EnWG § 20a CPA | Indirect revenue proven; Direct `/dp/` conversion is top lever |
+| **Amazon US Associates (`thedollscout`)** | `0` / `3` qualifying orders (180d) | `>= 3` orders (PA-API survival) | Bounded keepalive only; zero feature bloat |
+
+## 2. 5-Engine Gap-to-Industry Commercialization Pull Matrix (60% Ceiling Anchor)
+
+> **Top-1 Commercial Pull Engine**: `E2_siteready` — Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10.
+
+| Rank | Engine | Industry Archetype | Live Reading | Industry P50 | Industry P90 | Pull Score |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 1 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=0; bounce=0.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `91.0` |
+| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 22.22% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `81.9` |
+| 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
+| 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
+| 5 | `E3_thedollscout` | Bounded Amazon US Collector Keepalive (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=82.8%) | `3 orders` | `10 orders` | `54.0` |
+
+## 3. Anthropic `pass^k` Production Consistency & L1 CI Gate (40% Floor Anchor)
+
+- **Empirical `pass^7` (Latest 7 Episodes)**: **`1.99%`** (4/7 compliant days, single-day rate `57.14%`; Anthropic reference: 75% single-run collapses to `pass^5 = 23.73%`).
+- **Non-Compliant Dates in Window**: `2026-12-14` (outcome=SRE_DRIFT), `2026-12-15` (outcome=SRE_DRIFT), `2026-12-16` (outcome=SRE_DRIFT)
+- **L1 Deterministic CI Gate (40 Tasks)**: `PASS` — `40/40` passed (`100.0%` weighted, `0` fatal failures).
+
+## 4. Historical Bet Calibration (`bet-outcomes.jsonl`)
+
+- **Total Bets**: `217` (`won=25`, `lost=49`, `insufficient=109`, `open=28`, `withdrawn=6`)
+- **Decisive Calibration Hit Rate (`won / (won + lost)`)**: **`33.78%`** (25/74)
+- **Insufficient-Sample Share**: **`50.23%`** (109/217) — proves distribution/index scarcity is the #1 structural bottleneck.
+
+| Root-Cause Tag | Count |
+| --- | ---: |
+| `LOW_DISTRIBUTION` | 65 |
+| `MISSING_TELEMETRY` | 48 |
+| `OFFER_REJECTED` | 31 |
+| `OPEN` | 28 |
+| `NONE_WIN` | 25 |
+| `BOT_POLLUTION` | 14 |
+| `WITHDRAWN` | 6 |
+
+## 5. Active Memory Reminders Injected Into Next Tri-Cameral Cycle
+
+- **Casebook Inventory**: `20` active cases (`10` Industry Pull + `10` Internal Floor) | `3` pending candidates in `data/opc-eval/cases/candidates.json`.
+
+### Top-2 Industry Pull Reminders
+- **`IND-GEO-001`** (ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]): Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py. *(Constraint: 100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).)*
+- **`IND-OUT-001`** (2026 Precision B2B Cold Email Benchmark: <200 Hyper-Targeted Cohort + <2% Bounce): Tighten SiteReady DB_EU deliverability target from <3% toward <2% hard bounce; purge generic dead support@ aliases; keep cohorts <200 verified non-giant SMB e-bike/battery exporters with real SKU/DOM gap previews. *(Constraint: Strictly zero cold email to DE_EU jurisdictions (UWG § 7), zero Negative ICP 22 giants, zero unauthenticated baipiaoji /submit rows, zero PII stored in git.)*
+
+### Top-2 Internal Guardrail Reminders
+- **`CASE-BOT-002`** (SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)): Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.
+- **`CASE-BOT-004`** (CI Playwright E2E Polluting SiteReady Web Funnel (17/34/17 Fake Checkouts)): Always reconcile telemetry unlocks against Creem amount_paid > 0; isolate CI/QA/localhost traffic at ingestion and strip historical dirty windows explicitly.

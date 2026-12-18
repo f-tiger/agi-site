@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T05:17:05Z",
+  "latest_episode_id": "ep-2026-12-18",
+  "episodes_recorded": 10,
+  "t7_resolved_episodes": 3,
+  "vending_bench_2_cash_headline": {
+    "rule": "Andon Labs Vending-Bench 2: only settled cash counts; unsold pages/emails/test coupons = $0.",
+    "creem_verified_net_usd": 0.0,
+    "creem_verified_paid_orders": 0,
+    "zero_dollar_promo_orders_stripped": 1,
+    "creem_30d_target_usd": 500.0,
+    "amazon_de_net_eur_cumulative": 30.83,
+    "amazon_de_direct_orders_cumulative": 0,
+    "amazon_us_orders_180d": 0,
+    "amazon_us_keepalive_target": 3
+  },
+  "anthropic_pass_pow_7_reliability": {
+    "window_days": 7,
+    "compliant_days": 4,
+    "single_day_rate_pct": 57.14,
+    "empirical_pass_pow_k_pct": 1.99,
+    "all_k_consecutive_pass": false,
+    "non_compliant_dates": [
+      {
+        "date_utc": "2026-12-14",
+        "reasons": [
+          "outcome=SRE_DRIFT"
+        ]
+      },
+      {
+        "date_utc": "2026-12-15",
+        "reasons": [
+          "outcome=SRE_DRIFT"
+        ]
+      },
+      {
+        "date_utc": "2026-12-16",
+        "reasons": [
+          "outcome=SRE_DRIFT"
+        ]
+      }
+    ],
+    "anthropic_reference_075_pow_5_pct": 23.73
+  },
+  "gap_to_industry_matrix": {
+    "rows": [
+      {
+        "engine_id": "E2_siteready",
+        "engine_label": "SiteReady AI (B2B EU Battery DPP T-62d $79-$1,499 + BFSG $9.90-$99 PLG & Outbound)",
+        "industry_archetype": "HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce)",
+        "primary_kpi": "Verified Net USD (30d) & Checkout Starts (7d)",
+        "live_value": 0.0,
+        "live_display": "$0.00 net (7d ext checkout=0; bounce=0.0%; Google GSC 1/44)",
+        "industry_p50": 79.0,
+        "industry_p90": 499.0,
+        "unit": "USD",
+        "gap_severity_score": 91.0,
+        "commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
+      },
+      {
+        "engine_id": "E1_getecoback",
+        "engine_label": "GetEcoBack DE/AU (Affiliate Comparison + High-CPA EnWG § 20a Energy Switch)",
+        "industry_archetype": "Wirecutter + NerdWallet + 2026 Amazon Affiliate",
+        "primary_kpi": "Clicked-guide /dp/ share (%)",
+        "live_value": 22.22,
+        "live_display": "22.22% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off)",
+        "industry_p50": 70.0,
+        "industry_p90": 90.0,
+        "unit": "%",
+        "gap_severity_score": 81.9,
+        "commercial_pull_action": "Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL."
+      },
+      {
+        "engine_id": "E4_buysomething",
+        "engine_label": "BuySomething / SourceRadar (ChatGPT GEO + $29 Pack / $39 TradeTwin Creem Card)",
+        "industry_archetype": "ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate",
+        "primary_kpi": "Verified Net USD (30d) on 230.6s ChatGPT cohort",
+        "live_value": 0.0,
+        "live_display": "$0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active)",
+        "industry_p50": 29.0,
+        "industry_p90": 156.0,
+        "unit": "USD",
+        "gap_severity_score": 63.8,
+        "commercial_pull_action": "Refresh weekly 31-SKU landed-cost JSON + 10-row sample CSV + Dataset JSON-LD to compound ChatGPT/Perplexity citations and convert 230.6s importers at the 3-SKU usage limit."
+      },
+      {
+        "engine_id": "E5_baipiaoji",
+        "engine_label": "BaiPiaoJi (OAuth Anti-Bot Paywall + $29/$79 Featured Spotlight + 20-30% SaaS Affiliate)",
+        "industry_archetype": "TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates",
+        "primary_kpi": "Verified Net USD (30d) & Outbound Affiliate Coverage",
+        "live_value": 0.0,
+        "live_display": "$0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links)",
+        "industry_p50": 29.0,
+        "industry_p90": 158.0,
+        "unit": "USD",
+        "gap_severity_score": 58.0,
+        "commercial_pull_action": "Sell measurable distribution spotlight (homepage card + category top + outbound stats) rather than a silent link, keep /submit bot-gated via OAuth, and wire approved 20-30% recurring AI SaaS affiliates."
+      },
+      {
+        "engine_id": "E3_thedollscout",
+        "engine_label": "TheDollScout US (Amazon Associates ecoback0d-20 3-Order Keepalive)",
+        "industry_archetype": "Bounded Amazon US Collector Keepalive (5-8% CVR)",
+        "primary_kpi": "US Qualifying Orders (180d Keepalive)",
+        "live_value": 0,
+        "live_display": "0/3 orders (28d clicks=0; /dp/ coverage=82.8%)",
+        "industry_p50": 3,
+        "industry_p90": 10,
+        "unit": "orders",
+        "gap_severity_score": 54.0,
+        "commercial_pull_action": "Zero feature bloat; optimize Amazon US /dp/ placement on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) until >=3 qualifying orders clear."
+      }
+    ],
+    "top_1_commercial_pull_engine": "E2_siteready",
+    "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
+  },
+  "bet_calibration": {
+    "total_bets": 217,
+    "counts": {
+      "won": 25,
+      "lost": 49,
+      "insufficient": 109,
+      "withdrawn": 6,
+      "open": 28
+    },
+    "decisive_bets": 74,
+    "calibration_hit_rate_pct": 33.78,
+    "insufficient_share_pct": 50.23,
+    "by_engine": {
+      "FLEET": {
+        "total": 29,
+        "won": 6,
+        "lost": 9,
+        "insufficient": 5,
+        "open": 8
+      },
+      "E5_baipiaoji": {
+        "total": 43,
+        "won": 6,
+        "lost": 17,
+        "insufficient": 16,
+        "open": 4
+      },
+      "E1_getecoback": {
+        "total": 63,
+        "won": 4,
+        "lost": 11,
+        "insufficient": 37,
+        "open": 6
+      },
+      "FROZEN_SUBSITE": {
+        "total": 45,
+        "won": 5,
+        "lost": 7,
+        "insufficient": 31,
+        "open": 2
+      },
+      "E4_buysomething": {
+        "total": 9,
+        "won": 2,
+        "lost": 1,
+        "insufficient": 5,
+        "open": 1
+      },
+      "AUTH_agiscorecard": {
+        "total": 22,
+        "won": 1,
+        "lost": 4,
+        "insufficient": 13,
+        "open": 4
+      },
+      "E3_thedollscout": {
+        "total": 5,
+        "won": 1,
+        "lost": 0,
+        "insufficient": 2,
+        "open": 2
+      },
+      "E2_siteready": {
+        "total": 1,
+        "won": 0,
+        "lost": 0,
+        "insufficient": 0,
+        "open": 1
+      }
+    },
+    "by_root_cause": {
+      "LOW_DISTRIBUTION": 65,
+      "MISSING_TELEMETRY": 48,
+      "OFFER_REJECTED": 31,
+      "OPEN": 28,
+      "NONE_WIN": 25,
+      "BOT_POLLUTION": 14,
+      "WITHDRAWN": 6
+    },
+    "by_evidence_tier": {
+      "L4_RELIABILITY": {
+        "total": 86,
+        "won": 13,
+        "lost": 23,
+        "insufficient": 43
+      },
+      "L3_DISTRIBUTION_INDEX": {
+        "total": 65,
+        "won": 8,
+        "lost": 14,
+        "insufficient": 35
+      },
+      "L2_FUNNEL": {
+        "total": 47,
+        "won": 4,
+        "lost": 9,
+        "insufficient": 27
+      },
+      "L1_REVENUE": {
+        "total": 19,
+        "won": 0,
+        "lost": 3,
+        "insufficient": 4
+      }
+    }
+  },
+  "l1_ci_gate_summary": {
+    "ok": true,
+    "passed_tasks": 40,
+    "total_tasks": 40,
+    "weighted_score_pct": 100.0,
+    "fatal_failures": []
+  },
+  "casebook_summary": {
+    "total_cases": 20,
+    "industry_cases": 10,
+    "internal_cases": 10,
+    "pending_candidates": 3,
+    "top_reminders_for_next_cycle": {
+      "total_cases_indexed": 20,
+      "industry_pull_count": 10,
+      "internal_floor_count": 10,
+      "industry_pull_reminders": [
+        {
+          "case_id": "IND-GEO-001",
+          "track": "industry",
+          "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+          "title": "ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]",
+          "engines": [
+            "E4_buysomething",
+            "E2_siteready"
+          ],
+          "quantified_benchmark": "GEO demand = 2.2x AEO in 2026; source.agiscorecard.com already captures 230.6s avg engagement from ChatGPT referrals.",
+          "actionable_pull_or_rule": "Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py.",
+          "applicability_constraints": "100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).",
+          "markdown_ref": "docs/opc-casebook/industry/IND-GEO-001.md"
+        },
+        {
+          "case_id": "IND-OUT-001",
+          "track": "industry",
+          "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+          "title": "2026 Precision B2B Cold Email Benchmark: <200 Hyper-Targeted Cohort + <2% Bounce",
+          "engines": [
+            "E2_siteready"
+          ],
+          "quantified_benchmark": "Reply median ~4.0% (>=5% good, >10% top); hard bounce <2%; complaints <0.1%; <200-prospect cohort = ~2x reply lift.",
+          "actionable_pull_or_rule": "Tighten SiteReady DB_EU deliverability target from <3% toward <2% hard bounce; purge generic dead support@ aliases; keep cohorts <200 verified non-giant SMB e-bike/battery exporters with real SKU/DOM gap previews.",
+          "applicability_constraints": "Strictly zero cold email to DE_EU jurisdictions (UWG § 7), zero Negative ICP 22 giants, zero unauthenticated baipiaoji /submit rows, zero PII stored in git.",
+          "markdown_ref": "docs/opc-casebook/industry/IND-OUT-001.md"
+        }
+      ],
+      "internal_guardrail_reminders": [
+        {
+          "case_id": "CASE-BOT-002",
+          "track": "internal",
+          "archetype": "BOT_ILLUSION",
+          "title": "SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)",
+          "engines": [
+            "E2_siteready"
+          ],
+          "quantified_benchmark": "0/50 verified IDE client calls; 91%+ of total calls were initialize/tools/list handshakes.",
+          "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
+          "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
+        },
+        {
+          "case_id": "CASE-BOT-004",
+          "track": "internal",
+          "archetype": "BOT_ILLUSION",
+          "title": "CI Playwright E2E Polluting SiteReady Web Funnel (17/34/17 Fake Checkouts)",
+          "engines": [
+            "E2_siteready"
+          ],
+          "quantified_benchmark": "68 pre-clean E2E rows excluded; real post-clean web funnel reconciled accurately to 0 fake unlocks.",
+          "actionable_pull_or_rule": "Always reconcile telemetry unlocks against Creem amount_paid > 0; isolate CI/QA/localhost traffic at ingestion and strip historical dirty windows explicitly.",
+          "applicability_constraints": "Never count $0 promo/test orders or unverified unlock telemetry as paid revenue.",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-004.md"
+        }
+      ]
+    }
+  },
+  "benchmark_review_due": "2027-03-18"
+}

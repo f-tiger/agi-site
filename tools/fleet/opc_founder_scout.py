@@ -34,14 +34,50 @@ from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIBLING_SITEREADY = os.path.abspath(os.path.join(ROOT, "..", "siteready-ai"))
+FLEET_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if FLEET_SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, FLEET_SCRIPT_DIR)
+
+try:
+    import opc_casebook  # noqa: E402
+except Exception:  # noqa: BLE001
+    opc_casebook = None
 
 SCOUT_OUT_PATH = os.path.join(ROOT, "data", "opc-founder-scout.json")
 PLAYBOOK_OUT_PATH = os.path.join(ROOT, "data", "opc-founder-playbook.json")
+EVAL_SCORECARD_PATH = os.path.join(ROOT, "data", "opc-eval", "scorecard-latest.json")
 
 EU_EN301549_EFFECTIVE_DATE = dt.date(2026, 12, 16)
 EU_BATTERY_DPP_EFFECTIVE_DATE = dt.date(2027, 2, 18)
 LATEST_D1_CACHE_MITIGATION_UTC = "2026-12-09T23:07:35Z"
 LATEST_D1_INDEX_MITIGATION_UTC = "2026-12-12T13:40:34Z"
+
+
+def _load_casebook_and_eval_memory() -> tuple[dict[str, Any], dict[str, Any]]:
+    scorecard = {}
+    if os.path.isfile(EVAL_SCORECARD_PATH):
+        try:
+            with open(EVAL_SCORECARD_PATH, encoding="utf-8") as f:
+                scorecard = json.load(f)
+        except Exception:  # noqa: BLE001
+            scorecard = {}
+    gap_matrix = scorecard.get("gap_to_industry_matrix") or {}
+    top_engine = gap_matrix.get("top_1_commercial_pull_engine") or "E2_siteready"
+    engines = [top_engine, "E1_getecoback"] if top_engine != "E1_getecoback" else ["E1_getecoback", "E2_siteready"]
+    if opc_casebook is not None:
+        reminders = opc_casebook.retrieve_casebook_reminders(engines=engines, max_industry=2, max_internal=2)
+    else:
+        reminders = {"industry_pull_reminders": [], "internal_guardrail_reminders": []}
+    gap_signals = {
+        "scorecard_ref": "docs/opc-eval-scorecard.md",
+        "generated_at": scorecard.get("generated_at"),
+        "top_1_commercial_pull_engine": top_engine,
+        "top_1_commercial_pull_action": gap_matrix.get("top_1_commercial_pull_action"),
+        "empirical_pass_pow_7_pct": (scorecard.get("anthropic_pass_pow_7_reliability") or {}).get("empirical_pass_pow_k_pct"),
+        "bet_calibration_hit_rate_pct": (scorecard.get("bet_calibration") or {}).get("calibration_hit_rate_pct"),
+        "pending_casebook_candidates": (scorecard.get("casebook_summary") or {}).get("pending_candidates"),
+    }
+    return reminders, gap_signals
 
 ANTI_BOT_MEASUREMENT_CONSTITUTION: dict[str, Any] = {
     "version": "V29_ANTIBOT_CONSTITUTION",
@@ -1566,6 +1602,9 @@ def build_v23_playbook(
         # --- S6: Unit Economics & Capital Reallocation ---
         "s6_unit_economics_and_d1_verdict": s6["d1_quota_freshness_audit"],
         "capital_allocation_summary": s6["portfolio_capital_allocation"],
+        # --- Dual-Anchor Casebook & Gap-to-Industry Memory Injection ---
+        "relevant_casebook_reminders": _load_casebook_and_eval_memory()[0],
+        "industry_gap_pull_signals": _load_casebook_and_eval_memory()[1],
     }
 
 
@@ -1931,6 +1970,9 @@ def selftest() -> int:
     assert "1600x1600" in fly_v26["S6_unit_economics_allocation"]["anti_bot_measurement_constitution"]["fake_viewports_excluded"]
     assert "buysomething_sourceradar_creem" in fly_v26["S2_offer_and_cash_gate"]["pre_build_cash_gate_status"]
     assert "active_zero_reg_distribution_flywheel" in fly_v26["S3_distribution_wedge"]
+    assert len(pb_v26["relevant_casebook_reminders"]["industry_pull_reminders"]) == 2
+    assert len(pb_v26["relevant_casebook_reminders"]["internal_guardrail_reminders"]) == 2
+    assert pb_v26["industry_gap_pull_signals"]["scorecard_ref"] == "docs/opc-eval-scorecard.md"
 
     print("ok: opc_founder_scout selftest passed")
     return 0

@@ -6,10 +6,24 @@ on:
       - '.github/workflows/deploy-agiscorecard.yml'
       - '.github/workflows/eco-readonly-report.yml'
       - 'tools/eco-reporting/**'
+      - 'tools/fleet/opc_*.py'
+      - 'tools/fleet/community_combat_desk.py'
+      - 'tools/fleet-reporting/denoised_ga4.py'
+      - 'data/opc-eval/**'
+      - 'docs/opc-*.md'
       - 'sites/agiscorecard/tools/foresight/source_health.py'
       - 'sites/agiscorecard/tools/foresight/test_source_health.py'
       - 'sites/thedollscout/lib/collection-cloud.js'
       - 'sites/thedollscout/scripts/collection-cloud.test.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-workflow-health.yml'
+      - 'tools/fleet/opc_*.py'
+      - 'tools/fleet/community_combat_desk.py'
+      - 'tools/fleet-reporting/denoised_ga4.py'
+      - 'data/opc-eval/**'
+      - 'docs/opc-*.md'
 permissions:
   contents: read
 jobs:
@@ -20,9 +34,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: |
+      - name: Site and reporting contracts
+        run: |
           python3 sites/agiscorecard/tools/foresight/test_source_health.py
           python3 sites/agiscorecard/tools/foresight/test_refresh.py
           python3 sites/agiscorecard/tools/futures/test_refresh.py
           node --test tools/eco-reporting/report.test.mjs
           node --test sites/thedollscout/scripts/collection-cloud.test.mjs
+      - name: OPC Dual-Anchor 40-task eval and tri-cameral regression gate
+        run: |
+          python3 tools/fleet/opc_casebook.py --selftest
+          python3 tools/fleet/opc_eval_record.py --selftest
+          python3 tools/fleet/opc_eval_runner.py --selftest
+          python3 tools/fleet/opc_eval_runner.py --mode ci
+          python3 tools/fleet/opc_founder_scout.py --selftest
+          python3 tools/fleet/opc_ic_audit_pack.py --selftest
+          python3 tools/fleet/opc_okr_reconcile.py --selftest
+          python3 tools/fleet/community_combat_desk.py --selftest

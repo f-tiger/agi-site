@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v25-2026-12-18",
- "generated_at": "2026-12-18T03:33:31Z",
+ "generated_at": "2026-12-18T05:17:01Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "bound_ic_directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
@@ -60,7 +60,7 @@
    "email_s30_conversions": 0,
    "circuit_breaker_limit": 30,
    "circuit_breaker_tripped": true,
-   "cmo_snapshot_generated_at": "2026-12-18T03:05:22.487Z",
+   "cmo_snapshot_generated_at": "2026-12-18T03:36:27.694Z",
    "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
   },
   "de_winter_and_electricity": {
@@ -135,7 +135,8 @@
     "siteReadyRemoteMcp": true,
     "agentReady301Consolidation": true,
     "ecoBackAmazonDe": true,
-    "theDollScoutAmazonUs": true
+    "theDollScoutAmazonUs": true,
+    "buySomethingCardCheckout": true
    },
    "alerts": [],
    "fatal_payment_rail_down": false,
@@ -161,7 +162,7 @@
   },
   {
    "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-   "reason": "Strip 91.02% MCP registry crawler initialize+tools/list foam (1854/2037), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+   "reason": "Strip 91.04% MCP registry crawler initialize+tools/list foam (1859/2042), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
   },
   {
    "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -225,14 +226,14 @@
    "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
   },
   "mcp_foam_stripping": {
-   "external_total_calls_7d": 2037,
-   "handshake_and_list_crawler_calls_7d": 1854,
+   "external_total_calls_7d": 2042,
+   "handshake_and_list_crawler_calls_7d": 1859,
    "unsupported_method_calls_7d": 137,
-   "crawler_foam_share_pct": 91.02,
+   "crawler_foam_share_pct": 91.04,
    "actual_audit_tool_calls_7d": 46,
-   "actual_business_signal_pct": 2.26,
+   "actual_business_signal_pct": 2.25,
    "fix_pack_pricing_queries_7d": 21,
-   "ci_probes_excluded_7d": 2999,
+   "ci_probes_excluded_7d": 3006,
    "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
   },
   "affiliate_direct_dp_watercourses": {
@@ -871,5 +872,77 @@
    "d1_rows_read_yesterday": 514882,
    "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (514,882/d yday, 162,704 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
   }
- ]
+ ],
+ "relevant_casebook_reminders": {
+  "total_cases_indexed": 20,
+  "industry_pull_count": 10,
+  "internal_floor_count": 10,
+  "industry_pull_reminders": [
+   {
+    "case_id": "IND-AFF-001",
+    "track": "industry",
+    "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+    "title": "Wirecutter Trust-Engine Affiliate Playbook (NYT 10-K)",
+    "engines": [
+     "E1_getecoback",
+     "E3_thedollscout"
+    ],
+    "quantified_benchmark": "Buyer-intent review CTR 3-8%; retail affiliate CVR 2.7% (+46% vs non-affiliate); Amazon buyer-intent CVR 5-10% (>8% strong).",
+    "actionable_pull_or_rule": "For getecoback.com & thedollscout.com: keep verified /dp/ direct product links above the fold on proven search-entry guides, refresh high-intent [Model] Test / Alternativen / [X] qm pages relentlessly, and protect zero-sell editorial pages (fenster-beschlagen-aussen) to compound reader trust.",
+    "applicability_constraints": "Zero paid ad spend; zero unverified ASINs (5-gate verification required); obey storage_veto.txt and honest disclosures.",
+    "markdown_ref": "docs/opc-casebook/industry/IND-AFF-001.md"
+   },
+   {
+    "case_id": "IND-AFF-002",
+    "track": "industry",
+    "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+    "title": "NerdWallet & Future plc Lesson: High-CPA Partner Lead-Gen Beats Raw PV",
+    "engines": [
+     "E1_getecoback"
+    ],
+    "quantified_benchmark": "1 German EnWG § 20a electricity switch CPA (€20-€55+) equals ~15-30 low-ticket Amazon dehumidifier commissions.",
+    "actionable_pull_or_rule": "Prioritize TCO calculators showing Grundversorgung (~37-42 ct/kWh) vs new-customer tariffs (~29.4 ct/kWh = €360-€540/yr savings) with a clean EnWG § 20a partner switch CTA; wire owner-approved Verivox/Tarifcheck URL immediately upon receipt.",
+    "applicability_constraints": "Keep sites/getecoback/data/energy-partner.json partnerUrl empty until human owner supplies an approved partner click-out URL; never fabricate affiliate URLs.",
+    "markdown_ref": "docs/opc-casebook/industry/IND-AFF-002.md"
+   }
+  ],
+  "internal_guardrail_reminders": [
+   {
+    "case_id": "CASE-GUARD-001",
+    "track": "internal",
+    "archetype": "GUARDRAIL_SAVE",
+    "title": "Hard Guardrails Saving Production: Zero-Sell Editorial Gate & D1 88% -> 24% Stabilization",
+    "engines": [
+     "E1_getecoback",
+     "FLEET"
+    ],
+    "quantified_benchmark": "D1 steady daily read 88.0% -> 24.4% (<=50% target); fenster-beschlagen-aussen restored to 0 Amazon links; 22 enterprise giants blocked 100%.",
+    "actionable_pull_or_rule": "Never relax verifier assertions to force a green build; fix the root cause in source generators and preserve exact build-step order.",
+    "applicability_constraints": "Any lowering of verifier thresholds triggers immediate suspected_threshold_tampering_72h alert and REVERT_REQUIRED.",
+    "markdown_ref": "docs/opc-casebook/internal/CASE-GUARD-001.md"
+   },
+   {
+    "case_id": "CASE-BOT-002",
+    "track": "internal",
+    "archetype": "BOT_ILLUSION",
+    "title": "SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)",
+    "engines": [
+     "E2_siteready"
+    ],
+    "quantified_benchmark": "0/50 verified IDE client calls; 91%+ of total calls were initialize/tools/list handshakes.",
+    "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
+    "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
+    "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
+   }
+  ]
+ },
+ "industry_gap_pull_signals": {
+  "scorecard_ref": "docs/opc-eval-scorecard.md",
+  "generated_at": "2026-12-18T05:13:58Z",
+  "top_1_commercial_pull_engine": "E2_siteready",
+  "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10.",
+  "empirical_pass_pow_7_pct": 1.99,
+  "bet_calibration_hit_rate_pct": 33.78,
+  "pending_casebook_candidates": 3
+ }
 }

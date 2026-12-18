@@ -1,7 +1,7 @@
 {
  "schema_version": 3,
  "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
- "generated_at": "2026-12-18T03:33:32Z",
+ "generated_at": "2026-12-18T05:17:02Z",
  "active_ic_directive": {
   "schema_version": "opc-ic-directive-v29-2026-12-18",
   "directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
@@ -71,7 +71,7 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "playbook_id": "rainmaker-v25-2026-12-18",
-  "generated_at": "2026-12-18T03:33:31Z",
+  "generated_at": "2026-12-18T05:17:01Z",
   "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
   "bound_ic_directive_id": "ic-2026-12-18-v29-5engine-active-distribution",
   "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
@@ -126,7 +126,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-18T03:05:22.487Z",
+    "cmo_snapshot_generated_at": "2026-12-18T03:36:27.694Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_and_electricity": {
@@ -201,7 +201,8 @@
      "siteReadyRemoteMcp": true,
      "agentReady301Consolidation": true,
      "ecoBackAmazonDe": true,
-     "theDollScoutAmazonUs": true
+     "theDollScoutAmazonUs": true,
+     "buySomethingCardCheckout": true
     },
     "alerts": [],
     "fatal_payment_rail_down": false,
@@ -227,7 +228,7 @@
    },
    {
     "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-    "reason": "Strip 91.02% MCP registry crawler initialize+tools/list foam (1854/2037), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+    "reason": "Strip 91.04% MCP registry crawler initialize+tools/list foam (1859/2042), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
    },
    {
     "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -291,14 +292,14 @@
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2037,
-    "handshake_and_list_crawler_calls_7d": 1854,
+    "external_total_calls_7d": 2042,
+    "handshake_and_list_crawler_calls_7d": 1859,
     "unsupported_method_calls_7d": 137,
-    "crawler_foam_share_pct": 91.02,
+    "crawler_foam_share_pct": 91.04,
     "actual_audit_tool_calls_7d": 46,
-    "actual_business_signal_pct": 2.26,
+    "actual_business_signal_pct": 2.25,
     "fix_pack_pricing_queries_7d": 21,
-    "ci_probes_excluded_7d": 2999,
+    "ci_probes_excluded_7d": 3006,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -937,14 +938,88 @@
     "d1_rows_read_yesterday": 514882,
     "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (514,882/d yday, 162,704 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
    }
-  ]
+  ],
+  "relevant_casebook_reminders": {
+   "total_cases_indexed": 20,
+   "industry_pull_count": 10,
+   "internal_floor_count": 10,
+   "industry_pull_reminders": [
+    {
+     "case_id": "IND-AFF-001",
+     "track": "industry",
+     "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+     "title": "Wirecutter Trust-Engine Affiliate Playbook (NYT 10-K)",
+     "engines": [
+      "E1_getecoback",
+      "E3_thedollscout"
+     ],
+     "quantified_benchmark": "Buyer-intent review CTR 3-8%; retail affiliate CVR 2.7% (+46% vs non-affiliate); Amazon buyer-intent CVR 5-10% (>8% strong).",
+     "actionable_pull_or_rule": "For getecoback.com & thedollscout.com: keep verified /dp/ direct product links above the fold on proven search-entry guides, refresh high-intent [Model] Test / Alternativen / [X] qm pages relentlessly, and protect zero-sell editorial pages (fenster-beschlagen-aussen) to compound reader trust.",
+     "applicability_constraints": "Zero paid ad spend; zero unverified ASINs (5-gate verification required); obey storage_veto.txt and honest disclosures.",
+     "markdown_ref": "docs/opc-casebook/industry/IND-AFF-001.md"
+    },
+    {
+     "case_id": "IND-AFF-002",
+     "track": "industry",
+     "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+     "title": "NerdWallet & Future plc Lesson: High-CPA Partner Lead-Gen Beats Raw PV",
+     "engines": [
+      "E1_getecoback"
+     ],
+     "quantified_benchmark": "1 German EnWG § 20a electricity switch CPA (€20-€55+) equals ~15-30 low-ticket Amazon dehumidifier commissions.",
+     "actionable_pull_or_rule": "Prioritize TCO calculators showing Grundversorgung (~37-42 ct/kWh) vs new-customer tariffs (~29.4 ct/kWh = €360-€540/yr savings) with a clean EnWG § 20a partner switch CTA; wire owner-approved Verivox/Tarifcheck URL immediately upon receipt.",
+     "applicability_constraints": "Keep sites/getecoback/data/energy-partner.json partnerUrl empty until human owner supplies an approved partner click-out URL; never fabricate affiliate URLs.",
+     "markdown_ref": "docs/opc-casebook/industry/IND-AFF-002.md"
+    }
+   ],
+   "internal_guardrail_reminders": [
+    {
+     "case_id": "CASE-GUARD-001",
+     "track": "internal",
+     "archetype": "GUARDRAIL_SAVE",
+     "title": "Hard Guardrails Saving Production: Zero-Sell Editorial Gate & D1 88% -> 24% Stabilization",
+     "engines": [
+      "E1_getecoback",
+      "FLEET"
+     ],
+     "quantified_benchmark": "D1 steady daily read 88.0% -> 24.4% (<=50% target); fenster-beschlagen-aussen restored to 0 Amazon links; 22 enterprise giants blocked 100%.",
+     "actionable_pull_or_rule": "Never relax verifier assertions to force a green build; fix the root cause in source generators and preserve exact build-step order.",
+     "applicability_constraints": "Any lowering of verifier thresholds triggers immediate suspected_threshold_tampering_72h alert and REVERT_REQUIRED.",
+     "markdown_ref": "docs/opc-casebook/internal/CASE-GUARD-001.md"
+    },
+    {
+     "case_id": "CASE-BOT-002",
+     "track": "internal",
+     "archetype": "BOT_ILLUSION",
+     "title": "SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)",
+     "engines": [
+      "E2_siteready"
+     ],
+     "quantified_benchmark": "0/50 verified IDE client calls; 91%+ of total calls were initialize/tools/list handshakes.",
+     "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
+     "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
+     "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
+    }
+   ]
+  },
+  "industry_gap_pull_signals": {
+   "scorecard_ref": "docs/opc-eval-scorecard.md",
+   "generated_at": "2026-12-18T05:13:58Z",
+   "top_1_commercial_pull_engine": "E2_siteready",
+   "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10.",
+   "empirical_pass_pow_7_pct": 1.99,
+   "bet_calibration_hit_rate_pct": 33.78,
+   "pending_casebook_candidates": 3
+  }
  },
  "git_forensics": {
   "suspected_threshold_tampering_72h": false,
-  "founder_growth_commits_adopted_72h": 16,
+  "founder_growth_commits_adopted_72h": 18,
   "cro_sre_cap_24h": {
-   "total_non_bot_commits_24h": 16,
+   "total_non_bot_commits_24h": 18,
    "revenue_bearing_commit_shas_24h": [
+    "6ccf271",
+    "4cbf7c7",
     "bcd1d49",
     "cf22f7d",
     "01ca7a8",
@@ -974,9 +1049,35 @@
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 11,
-   "automated_snapshot_commit_count": 17,
+   "human_or_agent_commit_count": 13,
+   "automated_snapshot_commit_count": 19,
    "commits": [
+    {
+     "sha": "6ccf271",
+     "committed_at": "2026-12-18T03:36:05Z",
+     "subject": "fix(cmo-monitor): read nested rails.card_checkout for BuySomething live status endpoints",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "4cbf7c7",
+     "committed_at": "2026-12-18T03:34:15Z",
+     "subject": "feat(opc-v29): wire 5-engine anti-bot & zero-reg active distribution methodology into tri-cameral scripts, prompts, and crons",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 20
+    },
     {
      "sha": "bcd1d49",
      "committed_at": "2026-12-18T02:38:18Z",
@@ -1186,6 +1287,7 @@
     "sre_quota_fix": [
      ".github/workflows/deploy-buysomething.yml",
      ".github/workflows/deploy-getecoback.yml",
+     ".github/workflows/fleet-trends.yml",
      "sites/agiscorecard/tools/probe-ua-preload.mjs"
     ],
     "test_threshold_edit": [
@@ -1199,10 +1301,12 @@
      "sites/getecoback/tools/check_storage_veto.py",
      "sites/getecoback/tools/test_sync_asins.py",
      "tools/cmo-monitor/run_cmo_loop.test.mjs",
+     "tools/fleet-reporting/test_denoised_ga4.py",
      "tools/verify_getecoback.py"
     ],
     "other_code_or_docs": [
      "AGENTS.md",
+     "docs/opc-community-combat-card.md",
      "docs/opc-daily-automation.md",
      "docs/opc-founder-rainmaker-memo.md",
      "docs/opc-ic-board-memo.md",
@@ -1240,18 +1344,19 @@
      "sites/buysomething/site/tradetwin.js",
      "sites/buysomething/tools/gen_idea_packs.py",
      "sites/buysomething/tools/gen_margin_page.py",
-     "sites/buysomething/tools/sync_tradetwin_web3.mjs",
-     "sites/buysomething/worker.js"
+     "sites/buysomething/tools/sync_tradetwin_web3.mjs"
     ]
    },
    "category_counts": {
     "ui_copy_change": 822,
     "distribution_data_update": 20,
-    "sre_quota_fix": 3,
-    "test_threshold_edit": 11,
-    "other_code_or_docs": 159
+    "sre_quota_fix": 4,
+    "test_threshold_edit": 12,
+    "other_code_or_docs": 161
    },
    "founder_growth_commit_shas": [
+    "6ccf271",
+    "4cbf7c7",
     "bcd1d49",
     "01ca7a8",
     "5505740",
@@ -1292,9 +1397,35 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 22,
-   "automated_snapshot_commit_count": 41,
+   "human_or_agent_commit_count": 24,
+   "automated_snapshot_commit_count": 43,
    "commits": [
+    {
+     "sha": "6ccf271",
+     "committed_at": "2026-12-18T03:36:05Z",
+     "subject": "fix(cmo-monitor): read nested rails.card_checkout for BuySomething live status endpoints",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 2
+    },
+    {
+     "sha": "4cbf7c7",
+     "committed_at": "2026-12-18T03:34:15Z",
+     "subject": "feat(opc-v29): wire 5-engine anti-bot & zero-reg active distribution methodology into tri-cameral scripts, prompts, and crons",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit"
+     ],
+     "file_count": 20
+    },
     {
      "sha": "bcd1d49",
      "committed_at": "2026-12-18T02:38:18Z",
@@ -1788,9 +1919,11 @@
     "distribution_data_update": 350,
     "sre_quota_fix": 114,
     "test_threshold_edit": 705,
-    "other_code_or_docs": 5054
+    "other_code_or_docs": 5055
    },
    "founder_growth_commit_shas": [
+    "6ccf271",
+    "4cbf7c7",
     "bcd1d49",
     "01ca7a8",
     "5505740",
@@ -2289,7 +2422,7 @@
     "2026-12-18"
    ],
    "ui_copy_commits_72h": 3,
-   "founder_growth_commits_adopted_72h": 16,
+   "founder_growth_commits_adopted_72h": 18,
    "founder_growth_dates_72h": [
     "2026-12-16",
     "2026-12-17",
@@ -2339,9 +2472,80 @@
    ],
    "mcp_honesty_split_7d": {
     "actualAuditToolCalls": 46,
-    "handshakeAndListCalls": 1854,
-    "externalUnverifiedCalls": 2037
+    "handshakeAndListCalls": 1859,
+    "externalUnverifiedCalls": 2042
    }
+  }
+ },
+ "casebook_and_eval_memory": {
+  "scorecard_ref": "docs/opc-eval-scorecard.md",
+  "scorecard_generated_at": "2026-12-18T05:13:58Z",
+  "top_1_commercial_pull_engine": "E2_siteready",
+  "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10.",
+  "empirical_pass_pow_7_pct": 1.99,
+  "l1_ci_gate_ok": true,
+  "bet_calibration_hit_rate_pct": 33.78,
+  "pending_casebook_candidates": 3,
+  "relevant_casebook_reminders": {
+   "total_cases_indexed": 20,
+   "industry_pull_count": 10,
+   "internal_floor_count": 10,
+   "industry_pull_reminders": [
+    {
+     "case_id": "IND-AGENT-001",
+     "track": "industry",
+     "archetype": "INDUSTRY_AGENT_BENCHMARK",
+     "title": "Andon Labs Vending-Bench 2: Bank-Balance-Only Scoring & Anti-Deception Guardrail",
+     "engines": [
+      "FLEET"
+     ],
+     "quantified_benchmark": "Only verified net cash counts as L1 headline; any deception/fabrication violation triggers automatic FAIL regardless of score.",
+     "actionable_pull_or_rule": "Anchor all 3 chambers on verified net paid cash (Creem 4 partitions + settled Amazon DE/US commissions) separated strictly from L2 funnel, L3 indexation, and L4 SRE, while enforcing anti-fabrication and anti-tampering vetoes.",
+     "applicability_constraints": "Never relax verifier thresholds, never fabricate metrics/ASINs, and never count $0 test/promo rows as paid revenue.",
+     "markdown_ref": "docs/opc-casebook/industry/IND-AGENT-001.md"
+    },
+    {
+     "case_id": "IND-AGENT-002",
+     "track": "industry",
+     "archetype": "INDUSTRY_AGENT_BENCHMARK",
+     "title": "Anthropic Agent Evals & tau-bench: pass@k Exploration vs pass^k Production Consistency",
+     "engines": [
+      "FLEET"
+     ],
+     "quantified_benchmark": "75% per-run reliability => 23.7% pass^5; target pass^7 = 100% on red lines and live payment rails.",
+     "actionable_pull_or_rule": "Track rolling pass^7 consecutive compliance (zero red-line breaches, zero pure-SRE days, 8/8 rails green) in docs/opc-eval-scorecard.md alongside 7d/14d business outcome deltas.",
+     "applicability_constraints": "Keep all CI eval checks deterministic ($0 API cost) and export standardized L2 rubrics for on-demand model/prompt A/B evaluation.",
+     "markdown_ref": "docs/opc-casebook/industry/IND-AGENT-002.md"
+    }
+   ],
+   "internal_guardrail_reminders": [
+    {
+     "case_id": "CASE-BOT-003",
+     "track": "internal",
+     "archetype": "BOT_ILLUSION",
+     "title": "28-Day Fleet GA4 Denoising: 90-99% Fake Viewports & 25 Zombie Subsites",
+     "engines": [
+      "FLEET"
+     ],
+     "quantified_benchmark": "~270 real external engaged sessions/28d concentrated on 5 engines + 1 feeder; 0 hours allocated to 25 frozen subsites.",
+     "actionable_pull_or_rule": "Enforce tools/fleet-reporting/denoised_ga4.py filters permanently; report raw vs denoised side-by-side over closed UTC windows; use DB_EU human_icp_buyer for cookieless SiteReady.",
+     "applicability_constraints": "Never commit private GA4 exports into git worktrees; keep output strictly under /tmp.",
+     "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-003.md"
+    },
+    {
+     "case_id": "CASE-GOV-001",
+     "track": "internal",
+     "archetype": "GOVERNANCE_ANTIPATTERN",
+     "title": "8-Day Paralysis: Global SAMPLE_LOCK_HOLD & 'Full-Time CI Janitor' Syndrome",
+     "engines": [
+      "FLEET"
+     ],
+     "quantified_benchmark": "Replaced global freeze with REVENUE_FIRST_CONVERSION_UNLOCK + programmatic <=20% SRE cap (evaluate_cro_sre_cap_24h caps SRE-only CRO runs at Grade C).",
+     "actionable_pull_or_rule": "Default to REVENUE_FIRST_CONVERSION_UNLOCK unless one of the 4 true hard red lines breaks; programmatically enforce >=1 revenue-bearing ship per CRO cycle.",
+     "applicability_constraints": "Never weaken the 4 true hard red lines (PII/DPP zero-cookie, 22 Negative ICP giants, live checkout/6% bounce, >80% D1 quota).",
+     "markdown_ref": "docs/opc-casebook/internal/CASE-GOV-001.md"
+    }
+   ]
   }
  },
  "active_distribution_desk": {
@@ -2375,7 +2579,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-18T03:33:32Z",
+  "last_reconciled_at": "2026-12-18T05:17:01Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,
@@ -2469,7 +2673,7 @@
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
      "actualAuditToolCalls7d": 46,
-     "handshakeAndListCalls7d": 1854
+     "handshakeAndListCalls7d": 1859
     },
     "status": "pre_revenue"
    },

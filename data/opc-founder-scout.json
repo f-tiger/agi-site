@@ -1,6 +1,6 @@
 {
  "schema_version": 29,
- "generated_at": "2026-12-18T03:33:31Z",
+ "generated_at": "2026-12-18T05:17:01Z",
  "methodology": "V29 5-Engine Anti-Bot & Zero-Registration Active Distribution Flywheel (Working Backwards + Denoised Truth + Trojan-Horse Distribution + Munger Capital Allocation)",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -51,7 +51,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-18T03:05:22.487Z",
+    "cmo_snapshot_generated_at": "2026-12-18T03:36:27.694Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
@@ -248,7 +248,7 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-18T03:05:22.487Z",
+    "cmo_monitor_generated_at": "2026-12-18T03:36:27.694Z",
     "d1_budget_generated_at": "2026-12-17T14:46:58Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
     "sr_benchmark_generated_at": "2026-12-18T03:05:18.061Z"
@@ -287,7 +287,8 @@
       "siteReadyRemoteMcp": true,
       "agentReady301Consolidation": true,
       "ecoBackAmazonDe": true,
-      "theDollScoutAmazonUs": true
+      "theDollScoutAmazonUs": true,
+      "buySomethingCardCheckout": true
      },
      "alerts": [],
      "fatal_payment_rail_down": false,
@@ -383,7 +384,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 91.02% MCP registry crawler initialize+tools/list foam (1854/2037), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+     "reason": "Strip 91.04% MCP registry crawler initialize+tools/list foam (1859/2042), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
     },
     {
      "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -413,14 +414,14 @@
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2037,
-    "handshake_and_list_crawler_calls_7d": 1854,
+    "external_total_calls_7d": 2042,
+    "handshake_and_list_crawler_calls_7d": 1859,
     "unsupported_method_calls_7d": 137,
-    "crawler_foam_share_pct": 91.02,
+    "crawler_foam_share_pct": 91.04,
     "actual_audit_tool_calls_7d": 46,
-    "actual_business_signal_pct": 2.26,
+    "actual_business_signal_pct": 2.25,
     "fix_pack_pricing_queries_7d": 21,
-    "ci_probes_excluded_7d": 2999,
+    "ci_probes_excluded_7d": 3006,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {

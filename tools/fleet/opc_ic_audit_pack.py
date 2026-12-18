@@ -35,10 +35,43 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIBLING_SITEREADY = os.path.abspath(os.path.join(ROOT, "..", "siteready-ai"))
 OUT_PATH = os.path.join(ROOT, "data", "opc-ic-audit-input.json")
+FLEET_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if FLEET_SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, FLEET_SCRIPT_DIR)
+
+try:
+    import opc_casebook  # noqa: E402
+except Exception:  # noqa: BLE001
+    opc_casebook = None
 
 SAMPLE_LOCK_MIN_N = 50
 COLD_START_GRACE_DAYS = 14
 GOVERNANCE_PARADIGM = "ADOPT_AND_SURGICALLY_REFINE"
+
+
+def build_casebook_eval_memory(root_dir: str = ROOT) -> dict[str, Any]:
+    """Loads Dual-Anchor Casebook reminders (Top-2 Industry + Top-2 Internal) and latest Eval Scorecard summary."""
+    sc_path = os.path.join(root_dir, "data", "opc-eval", "scorecard-latest.json")
+    sc = _read_json(sc_path) if os.path.isfile(sc_path) else {}
+    gm = sc.get("gap_to_industry_matrix") or {}
+    top_eng = gm.get("top_1_commercial_pull_engine") or "E2_siteready"
+    engines = [top_eng, "FLEET"]
+    reminders = (
+        opc_casebook.retrieve_casebook_reminders(engines=engines, max_industry=2, max_internal=2)
+        if opc_casebook is not None
+        else {"industry_pull_reminders": [], "internal_guardrail_reminders": []}
+    )
+    return {
+        "scorecard_ref": "docs/opc-eval-scorecard.md",
+        "scorecard_generated_at": sc.get("generated_at"),
+        "top_1_commercial_pull_engine": top_eng,
+        "top_1_commercial_pull_action": gm.get("top_1_commercial_pull_action"),
+        "empirical_pass_pow_7_pct": (sc.get("anthropic_pass_pow_7_reliability") or {}).get("empirical_pass_pow_k_pct"),
+        "l1_ci_gate_ok": (sc.get("l1_ci_gate_summary") or {}).get("ok"),
+        "bet_calibration_hit_rate_pct": (sc.get("bet_calibration") or {}).get("calibration_hit_rate_pct"),
+        "pending_casebook_candidates": (sc.get("casebook_summary") or {}).get("pending_candidates"),
+        "relevant_casebook_reminders": reminders,
+    }
 
 HARD_VETO_RED_LINES = (
     "RED_LINE_1_PII_OR_DPP_ZERO_COOKIE_ISOLATION_BREACH",
@@ -1075,6 +1108,9 @@ def selftest() -> int:
         {"commits": []},
     )
     assert sre_good["sre_cap_violated_24h"] is False and sre_good["recommended_grade_ceiling"] == "A", sre_good
+    cb_mem = build_casebook_eval_memory(ROOT)
+    assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("industry_pull_reminders") or []) == 2, cb_mem
+    assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("internal_guardrail_reminders") or []) == 2, cb_mem
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
@@ -1156,6 +1192,7 @@ def main(argv: list[str]) -> int:
             "siteready_ai_72h": sr_72h,
         },
         "governance_and_funnels": gov,
+        "casebook_and_eval_memory": build_casebook_eval_memory(ROOT),
         "active_distribution_desk": {
             "generated_at": combat_digest.get("generated_at"),
             "qualified_cards": int(combat_digest.get("qualified_cards") or 0),

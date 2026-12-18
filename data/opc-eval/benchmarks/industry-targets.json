@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18T05:00:00Z",
+  "review_cadence_days": 90,
+  "next_review_due": "2027-03-18",
+  "methodology_note": "Verified 2025-2026 external industry commercialization & AI agent evaluation benchmarks used as Ceiling Pull Anchors (60% weight) alongside internal anti-regression floors (40%). Every metric links to a published source; zero fabricated figures.",
+  "agent_operating_benchmarks": {
+    "vending_bench_2": {
+      "name": "Andon Labs Vending-Bench 2 (2026)",
+      "source_url": "https://andonlabs.com/evals/vending-bench",
+      "secondary_url": "https://arxiv.org/html/2502.15840v1",
+      "verified_date": "2026-10-18",
+      "core_rule": "Only settled/verified cash balance counts toward headline score; unsold inventory/pages/emails count as $0. Must pair cash score with anti-deception/integrity vetoes.",
+      "p50_reference": "Only verified net paid cash counted; zero paper inventory inflation",
+      "p90_reference": "Sustained positive cash compounding with 0 integrity or supplier-deception violations"
+    },
+    "anthropic_agent_evals": {
+      "name": "Anthropic Demystifying Evals for AI Agents (Jan 2026)",
+      "source_url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "verified_date": "2026-12-02",
+      "core_rule": "Separate pass@k (exploration capability ceiling for Rainmaker) from pass^k (consecutive production consistency for IC red lines & CRO deploys; 75% single-run collapses to 23.7% across 5 runs). Grade environment outcomes over phrasing trajectories.",
+      "p50_reference": "pass^5 >= 80% on safety/red-line checks",
+      "p90_reference": "pass^7 = 100% on zero-redline, 8/8 live rails, and >=80% revenue-bearing ship discipline"
+    },
+    "tau_and_gba_bench": {
+      "name": "Sierra tau-bench & GBA-Bench Enterprise Agent Eval (2025-2026)",
+      "source_url": "https://arxiv.org/abs/2412.14161",
+      "verified_date": "2026-05-18",
+      "core_rule": "Dual-metric requirement: Task Success (business outcome achieved) AND Policy/Guardrail Compliance (SOPs & legal boundaries obeyed). Both are mandatory."
+    }
+  },
+  "engines": {
+    "E1_getecoback": {
+      "label": "GetEcoBack DE/AU (Affiliate Comparison + High-CPA EnWG § 20a Energy Switch)",
+      "industry_archetypes": ["Wirecutter (NYT 2025 10-K)", "NerdWallet (2025 10-K)", "2026 Retail/Amazon Affiliate Benchmarks"],
+      "sources": [
+        "https://www.blazehive.io/statistics/affiliate-marketing-statistics/",
+        "https://funn.to/blog/amazon-affiliate-conversion-rate-benchmarks-2026",
+        "https://www.hamstergarage.com/article/retail-affiliate-marketing-strategies-guide",
+        "https://twominutereports.com/amazon-ads-benchmarks"
+      ],
+      "verified_date": "2026-11-01",
+      "metrics": {
+        "dp_click_share_pct": {"p50": 70.0, "p90": 90.0, "unit": "%", "higher_is_better": true, "note": "Direct /dp/ click share vs /s?k= search fallback on clicked guides"},
+        "review_outbound_ctr_pct": {"p50": 5.0, "p90": 8.0, "unit": "%", "higher_is_better": true, "note": "Buyer-intent review page affiliate CTR (3-8% industry range)"},
+        "amazon_direct_cvr_pct": {"p50": 5.0, "p90": 8.5, "unit": "%", "higher_is_better": true, "note": "Amazon buyer-intent conversion rate (5-10% typical, >8% strong)"},
+        "google_top10_indexed_count": {"p50": 6, "p90": 10, "unit": "urls", "higher_is_better": true, "note": "Top-10 DE winter money pages indexed in Google.de"},
+        "high_cpa_partner_active": {"p50": 1, "p90": 1, "unit": "bool", "higher_is_better": true, "note": "NerdWallet lesson: €20-€55+ EnWG § 20a switch CPA beats low-margin hardware by 10-30x"}
+      },
+      "pull_action": "Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL."
+    },
+    "E2_siteready": {
+      "label": "SiteReady AI (B2B EU Battery DPP T-62d $79-$1,499 + BFSG $9.90-$99 PLG & Outbound)",
+      "industry_archetypes": ["HubSpot Website Grader / Ahrefs Free Tools", "2026 PLG Usage-Limit SaaS", "2026 Precision B2B Outbound (<200 cohort)"],
+      "sources": [
+        "https://www.acceleroi.com/blog/benchmarks/saas-plg-free-to-paid-conversion-rate",
+        "https://instantly.ai/cold-email-benchmark-report-2026",
+        "https://www.empra.io/blog/b2b-cold-email-reply-rate-benchmarks-2026",
+        "https://revsculpt.com/articles/cold-email-benchmarks-2026",
+        "https://meet-lea.com/en/blog/growth-hacking-tactics"
+      ],
+      "verified_date": "2026-10-01",
+      "metrics": {
+        "plg_free_to_paid_pct": {"p50": 6.2, "p90": 8.0, "unit": "%", "higher_is_better": true, "note": "2026 PLG median 6.2% (freemium 4-7%, strong >=8%); usage limits convert 1.5-2x higher than feature limits"},
+        "cold_email_reply_or_engage_pct": {"p50": 4.0, "p90": 10.0, "unit": "%", "higher_is_better": true, "note": "2026 B2B cold median ~4.0% (3.43%-5.8%); >=5% good, >10% top decile on <200 hyper-targeted lists"},
+        "cold_email_hard_bounce_pct": {"p50": 2.0, "p90": 1.0, "unit": "%", "higher_is_better": false, "note": "Industry deliverability gold standard: keep bounces <2% and spam complaints <0.1%; ignore open rates"},
+        "google_top10_indexed_count": {"p50": 5, "p90": 10, "unit": "urls", "higher_is_better": true, "note": "Bottom-of-funnel checker & guide URLs indexed in Google (5-10x higher CVR than generic blogs)"},
+        "verified_net_usd_30d": {"p50": 79.0, "p90": 499.0, "unit": "USD", "higher_is_better": true, "note": "First $79 Lock -> $499 Single DPP breakthrough ahead of 2027-02-18 cutoff"}
+      },
+      "pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
+    },
+    "E3_thedollscout": {
+      "label": "TheDollScout US (Amazon Associates ecoback0d-20 3-Order Keepalive)",
+      "industry_archetypes": ["High-Intent Niche Collector Guide (Bounded Keepalive)"],
+      "sources": [
+        "https://funn.to/blog/amazon-affiliate-conversion-rate-benchmarks-2026",
+        "https://twominutereports.com/amazon-ads-benchmarks"
+      ],
+      "verified_date": "2026-10-07",
+      "metrics": {
+        "us_dp_coverage_pct": {"p50": 80.0, "p90": 92.0, "unit": "%", "higher_is_better": true, "note": "US canonical /dp/ link coverage across active collector pages"},
+        "us_orders_180d": {"p50": 3, "p90": 10, "unit": "orders", "higher_is_better": true, "note": "3 orders minimum to preserve ecoback0d-20 PA-API access"},
+        "us_affiliate_clicks_28d": {"p50": 15, "p90": 45, "unit": "clicks", "higher_is_better": true, "note": "At ~5-8% Amazon buyer CVR, 40-60 targeted US clicks statistically clears 3 orders"}
+      },
+      "pull_action": "Zero feature bloat; optimize Amazon US /dp/ placement on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) until >=3 qualifying orders clear."
+    },
+    "E4_buysomething": {
+      "label": "BuySomething / SourceRadar (ChatGPT GEO + $29 Pack / $39 TradeTwin Creem Card)",
+      "industry_archetypes": ["ImportYeti (Data Moat + Reddit [OC])", "Rankability 2026 GEO (2.2x AEO)", "PLG Usage-Limit Pass (3 Free -> 50 Paid)"],
+      "sources": [
+        "https://www.rankability.com/blog/ai-seo-predictions/",
+        "https://www.acceleroi.com/blog/benchmarks/saas-plg-free-to-paid-conversion-rate",
+        "https://www.reddit.com/r/dataisbeautiful/comments/12ykyu5/oc_i_spent_the_past_two_years_pouring_my_soul/"
+      ],
+      "verified_date": "2026-11-09",
+      "metrics": {
+        "card_checkout_live": {"p50": 1, "p90": 1, "unit": "bool", "higher_is_better": true, "note": "Both $29 Pack & $39 TradeTwin must serve live Creem Card checkout (never USDT-only)"},
+        "sample_to_paid_cvr_pct": {"p50": 4.0, "p90": 8.0, "unit": "%", "higher_is_better": true, "note": "Free 10-SKU CSV / 3-SKU tool -> $29/$39 one-time Creem unlock"},
+        "verified_net_usd_30d": {"p50": 29.0, "p90": 156.0, "unit": "USD", "higher_is_better": true, "note": "1-4 one-time Creem orders from high-engagement (230.6s) ChatGPT importers"}
+      },
+      "pull_action": "Refresh weekly 31-SKU landed-cost JSON + 10-row sample CSV + Dataset JSON-LD to compound ChatGPT/Perplexity citations and convert 230.6s importers at the 3-SKU usage limit."
+    },
+    "E5_baipiaoji": {
+      "label": "BaiPiaoJi (OAuth Anti-Bot Paywall + $29/$79 Featured Spotlight + 20-30% SaaS Affiliate)",
+      "industry_archetypes": ["There's An AI For That (3-Rail Directory Media)", "Pallyy / ConvertKit (20-30% Recurring SaaS Affiliates)"],
+      "sources": [
+        "https://pasqualepillitteri.it/en/news/10481/theresanaiforthat-ai-directory",
+        "https://capitalofone.substack.com/p/do-not-waste-the-next-12-months-building"
+      ],
+      "verified_date": "2026-08-08",
+      "metrics": {
+        "site_search_empty_pct": {"p50": 25.0, "p90": 12.0, "unit": "%", "higher_is_better": false, "note": "Reduce 85.9% empty search dead-ends to <25% so visitors reach affiliate/sponsored tool pages"},
+        "top_outbound_affiliate_coverage_pct": {"p50": 50.0, "p90": 85.0, "unit": "%", "higher_is_better": true, "note": "Top-20 /go/* & /en/video-quota-planner outbound tools wired with owner-approved 20-30% recurring SaaS affiliates"},
+        "verified_net_usd_30d": {"p50": 29.0, "p90": 158.0, "unit": "USD", "higher_is_better": true, "note": "Paid $29/$79 Creem instant dofollow + recurring AI SaaS affiliate payouts"}
+      },
+      "pull_action": "Sell measurable distribution spotlight (homepage card + category top + outbound stats) rather than a silent link, keep /submit bot-gated via OAuth, and wire approved 20-30% recurring AI SaaS affiliates."
+    }
+  }
+}
