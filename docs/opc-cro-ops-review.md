@@ -1,6 +1,6 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-18T16:23:22Z`
+- **Generated (UTC)**: `2026-12-18T20:42:42Z`
 - **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`3`, P2=`0`, Optional Token Info=`2`)
 - **GitHub Actions Deep Probe**: `True`
 
@@ -16,9 +16,9 @@
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack**: latest Short=`yGdM8JrY268` -> `https://getecoback.com/guide/heizkosten-vergleich-rechner.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`10` live / `1793` views (top=`yGdM8JrY268` `645` views).
+- **E1 GetEcoBack**: latest Short=`yGdM8JrY268` -> `https://getecoback.com/guide/heizkosten-vergleich-rechner.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`10` live / `1779` views (top=`yGdM8JrY268` `627` views).
 - **E2 SiteReady B2B**: 7d scans=`0`, checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
-- **E4 BuySomething**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.1d`), paid=`0`.
+- **E4 BuySomething**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/164`).
 - **E3 TheDollScout US**: `0/3` keepalive orders, 28d clicks=`0`.
 
