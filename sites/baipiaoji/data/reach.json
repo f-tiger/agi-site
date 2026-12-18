@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-18",
-  "source_generated_at": "2026-12-18T15:44:19.422Z",
-  "exported_at": "2026-12-18T15:44:19.506Z",
+  "source_generated_at": "2026-12-18T23:26:20.519Z",
+  "exported_at": "2026-12-18T23:26:20.632Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-20",
   "until": "2026-12-18",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 491,
+  "humans_referred": 494,
   "referred_pageviews_complete_utc": {
     "count": 471,
     "window": {
@@ -18,13 +18,13 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 17.5,
+  "per_day": 17.6,
   "by_kind": {
-    "page": 167,
+    "page": 168,
     "tool": 179,
-    "judgement": 36,
+    "judgement": 37,
     "plans": 19,
-    "upgrade": 26,
+    "upgrade": 27,
     "category": 16,
     "alternatives": 15,
     "wall": 9,
@@ -34,7 +34,7 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 79
+      "n": 80
     },
     {
       "cat": "image",
@@ -42,7 +42,7 @@
     },
     {
       "cat": "video",
-      "n": 40
+      "n": 41
     },
     {
       "cat": "api",
@@ -298,7 +298,7 @@
     },
     {
       "path": "/is-doubao-still-free",
-      "n": 5
+      "n": 6
     },
     {
       "path": "/is-siliconflow-still-free",
@@ -332,7 +332,7 @@
     },
     {
       "path": "/",
-      "n": 26
+      "n": 27
     },
     {
       "path": "jimeng",
@@ -395,6 +395,10 @@
       "n": 6
     },
     {
+      "path": "/is-doubao-still-free",
+      "n": 6
+    },
+    {
       "path": "consensus",
       "n": 6
     },
@@ -407,7 +411,7 @@
       "n": 5
     },
     {
-      "path": "/is-doubao-still-free",
+      "path": "/upgrade/google-flow",
       "n": 5
     },
     {
@@ -420,10 +424,6 @@
     },
     {
       "path": "deepl",
-      "n": 4
-    },
-    {
-      "path": "/upgrade/google-flow",
       "n": 4
     },
     {
@@ -570,7 +570,7 @@
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 220
+      "n": 222
     },
     {
       "ref": "cn.bing.com",
@@ -578,7 +578,7 @@
     },
     {
       "ref": "www.bing.com",
-      "n": 58
+      "n": 59
     },
     {
       "ref": "m.baidu.com",
@@ -733,14 +733,14 @@
   ],
   "events": {
     "manju": 11870,
-    "biz": 1541,
+    "biz": 1559,
     "ai_solo": 1453,
-    "github_tools": 615,
+    "github_tools": 616,
     "sub_view": 236,
     "gs": 152,
     "home": 131,
     "quote": 98,
-    "go": 92,
+    "go": 93,
     "calc": 60,
     "star": 22,
     "earn": 17,
@@ -752,8 +752,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 932,
-    "total": 932
+    "new": 933,
+    "total": 933
   },
   "ads": {},
   "commercial_triggers": {
@@ -765,9 +765,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 418,
+      "vendor-view": 423,
       "vendor-sponsor": 0,
-      "vendor-wait": 76,
+      "vendor-wait": 77,
       "ad-view": 21,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -1155,8 +1155,8 @@
     "accounts": {
       "created": 11,
       "new_accounts_currently_email_verified": 5,
-      "total_non_test": 37,
-      "total_currently_email_verified": 20
+      "total_non_test": 38,
+      "total_currently_email_verified": 21
     },
     "accounts_daily": [
       {
@@ -2815,7 +2815,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-18T15:44:19.422Z",
+    "source_generated_at": "2026-12-18T23:26:20.519Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-20",
@@ -2888,7 +2888,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-18T15:44:19.422Z",
+      "source_generated_at": "2026-12-18T23:26:20.519Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

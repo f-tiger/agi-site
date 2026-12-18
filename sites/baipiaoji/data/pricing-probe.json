@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "tongyi",
-  "haiper",
-  "caiyun",
-  "consensus",
-  "exa",
-  "ima",
-  "immersive-translate",
-  "opusclip"
+  "feishu-miaoji",
+  "google-ai-studio",
+  "liblib",
+  "tongyi-wanxiang",
+  "tusiart",
+  "wordvice",
+  "bing-image",
+  "chatgpt"
  ],
- "cursor": "opusclip",
+ "cursor": "chatgpt",
  "summary": {
   "ready": 46,
   "empty": 31,
@@ -59,8 +59,8 @@
    "slug": "feishu-miaoji",
    "name": "飞书妙记",
    "cat": "office",
-   "reach": 0,
-   "probed": "2026-12-06",
+   "reach": 2,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -314,21 +314,21 @@
    "name": "Google AI Studio",
    "cat": "api",
    "reach": 2,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ai.google.dev/gemini-api/docs/pricing",
      "status": 200,
-     "bytes": 159282,
-     "tokens": 746
+     "bytes": 195476,
+     "tokens": 780
     }
    ],
    "best": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
-    "tokens": 746,
-    "excerpt": "/%}. --- * Grounding with Google Web and Image Search{% sup %}**{% /sup %} * Not available * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day). --- * Used to improve our products * [Yes](/docs/terms) * [No](/docs/terms) {% /table %} {% /tab %} {% tab title=&quot;Batch&quot; %} {% table %} * Feature * Free Tier * Paid Tier, per 1M tokens in USD --- * Input price * Not available * $0.75 (text/image/video) --- * Output price * Not available * $3.75 (text and thinking) $15.00 (images) Equivalent to $0.0168 per 1K im"
+    "tokens": 780,
+    "excerpt": "able&gt; &lt;thead&gt; &lt;tr&gt; &lt;th&gt; Feature &lt;/th&gt; &lt;th&gt; Free Tier &lt;/th&gt; &lt;th&gt; Paid Tier, per 1M tokens in USD &lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;th&gt; Input price &lt;/th&gt; &lt;th&gt; Not available &lt;/th&gt; &lt;th&gt; $0.75 (text/image/video) &lt;/th&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt; Output price &lt;/td&gt; &lt;td&gt; Not available &lt;/td&gt; &lt;td&gt; $3.75 (text and thinking) $15.00 (images) Equivalent to $0.0168 per 1K image, $0.0252 per 2K image, $0.0567 per 4K image, and $0.1701 per 8K image. &lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt; Used to improve our products &lt;/td&gt; &lt;td&gt; [Yes](/docs/terms) &lt"
    }
   },
   "immersive-translate": {
@@ -468,8 +468,8 @@
    "slug": "tongyi-wanxiang",
    "name": "通义万相",
    "cat": "image",
-   "reach": 4,
-   "probed": "2026-12-12",
+   "reach": 2,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -883,8 +883,8 @@
    "slug": "bing-image",
    "name": "Bing 图像创作",
    "cat": "image",
-   "reach": 0,
-   "probed": "2026-12-13",
+   "reach": 1,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -977,8 +977,8 @@
    "slug": "chatgpt",
    "name": "ChatGPT",
    "cat": "chat",
-   "reach": 0,
-   "probed": "2026-12-13",
+   "reach": 1,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -986,13 +986,13 @@
      "url": "https://chatgpt.com/pricing",
      "status": 200,
      "bytes": 600000,
-     "tokens": 8
+     "tokens": 7
     }
    ],
    "best": {
     "url": "https://chatgpt.com/pricing",
-    "tokens": 8,
-    "excerpt": "lus，功能：含过去对话的记忆、扩展版 扩展版 套餐：Pro，功能：含过去对话的记忆、扩展版 记忆来源 套餐：免费版，功能：记忆来源、是 套餐：Go，功能：记忆来源、是 套餐：Plus，功能：记忆来源、是 套餐：Pro，功能：记忆来源、是 每月 API 额度 套餐：免费版，功能：每月 API 额度、否 套餐：Go，功能：每月 API 额度、否 套餐：Plus，功能：每月 API 额度、否 Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 套餐：Pro，功能：每月 API 额度、Pro 100 提供 ，Pro 200 提供 ，Pro 500 提供 。**** 隐私 内容会否用于训练我们的模型 可以选择退出 了解更多 套餐：免费版，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Go，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Plus，功能：内容会否用于训练我们的模型、可以选择退出 可以选择退出 了解更多 套餐：Pro，功能：内容会否用于训练我们的模型、可以选择退出 免费版 Go Plus Pro 获取免费版 *使用须合理，并遵守我们的 政策 ⁠ 。此处用量指聊天模式的用量限制。 **Enterprise 和 Business 可购买额度以获得更多使用量 ***ChatGPT 通过管理共享上下文窗口来理解你的请求、跟进对话、检索相关信息并生成回复。可供用户输入的空间小于窗口总容量，因为系统指令（包括工具和个性设置）、记忆（如已启用）及内部处理（审阅信息、推理和生成回复）也会占用空间。所"
+    "tokens": 7,
+    "excerpt": "a notebook.\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"## 💡 Useful notes\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"Use a $450 planning allowance for two people: $300 for two nights, $120 for meals, and $30 for local transport. Intercity tickets and any tour fees are additional; confirm actual prices before booking. Keep skywatching optional.\\\",\\\"kind\\\":\\\"markdown\\\"}]},{\\\"id\\\":\\\"budget-tracker\\\",\\\"title\\\":\\\"Budget tracker\\\",\\\"prefillPrompt\\\":\\\"Use financial information from connected apps you can access and details I’ve shared to make a budget tracker for this month. Organize income and spending and track my savings goals, using my accounts’ currencies and keeping their totals separate. If no f"
    }
   },
   "codebuddy": {
@@ -2624,8 +2624,8 @@
    "slug": "tusiart",
    "name": "吐司 AI",
    "cat": "image",
-   "reach": 3,
-   "probed": "2026-12-12",
+   "reach": 2,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2929,7 +2929,7 @@
    "name": "LiblibAI 哩布哩布",
    "cat": "image",
    "reach": 2,
-   "probed": "2026-12-12",
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2992,8 +2992,8 @@
    "slug": "wordvice",
    "name": "Wordvice AI",
    "cat": "writing",
-   "reach": 3,
-   "probed": "2026-12-02",
+   "reach": 2,
+   "probed": "2026-12-18",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -3012,14 +3012,14 @@
     {
      "url": "https://wordvice.ai/plans",
      "status": 200,
-     "bytes": 116966,
+     "bytes": 598894,
      "tokens": 20
     }
    ],
    "best": {
     "url": "https://wordvice.ai/plans",
     "tokens": 20,
-    "excerpt": "started for free with a Basic plan Free Get Started Premium Upgrade to Premium to gain access to all Wordvice AI tools. $19.95 $9.95 SAVE 50% Per month; billed annually Buy Now Premium PRO Best Value Access to all Premium AI tools. + 1,000 1,000 5,000 free credits. $29.95 $26.95 SAVE 10% Per month; billed annually Buy Now Team Plan Annual only Multiple subscriptions. Discounted pricing. One payment. $19.95 $9.95 SAVE 50% Per month; billed annually Buy Now Basic Premium Premium PRO Team Plan AI Proofreader 2 modes 4 modes 4 modes 4 modes AI Paraphraser 2 modes 5 modes 5 modes 5 modes AI Summarizer Youtube Summarizer 5 summaries/day 10 summaries/day Unlimited 10 summaries/day Website Summariaz"
+    "excerpt": "y Basic Get started for free with a Basic plan Free Premium Upgrade to Premium to gain access to all Wordvice AI tools. $19.95 $9.95 SAVE 50% Per month; billed annually Buy Now Premium PRO Best Value Access to all Premium AI tools. + 1,000 5,000 free credits. $29.95 $26.95 SAVE 10% Per month; billed annually Buy Now Team Plan Annual only Multiple subscriptions. Discounted pricing. One payment. $19.95 $9.95 SAVE 50% Per month; billed annually Buy Now Basic Premium Premium PRO Team Plan AI Proofreader 2 modes 4 modes 4 modes 4 modes AI Paraphraser 2 modes 5 modes 5 modes 5 modes AI Summarizer ✓ ✓ ✓ ✓ Youtube Summarizer 5 summaries/day 10 summaries/day Unlimited 10 summaries/day Website Summari"
    }
   },
   "zhipu-glm": {

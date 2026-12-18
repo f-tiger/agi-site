@@ -289,6 +289,14 @@
      "3.1image"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "8493096d684a3cfe",
+    "added": [],
+    "removed": [
+     "45seconds"
+    ]
    }
   },
   "runway": {
@@ -616,8 +624,9 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "b96e008e4072f017",
+    "hash": "2f07f379e9eb776c",
     "added": [
+     "37m",
      "78b"
     ],
     "removed": []
@@ -937,7 +946,7 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "699e2e4dcd3ec75e",
+    "hash": "c0c26f8588687ca8",
     "added": [
      "$140",
      "$28/mo",
@@ -956,7 +965,12 @@
      "$35",
      "$63/mo",
      "$70",
-     "40m"
+     "1,111images",
+     "157images",
+     "1k",
+     "2,222images",
+     "257images",
+     "314images"
     ]
    }
   },
@@ -1112,7 +1126,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-18",
-    "hash": "b18018d6c223cb7d",
+    "hash": "06c869d67852ae7a",
     "added": [
      "$0",
      "$2,000",
@@ -1209,6 +1223,14 @@
     ],
     "removed": [],
     "checked_then": "2026-08-05"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "ecc165b4e4e4bf78",
+    "added": [],
+    "removed": [
+     "2,000tokens"
+    ]
    }
   },
   "mistral": {
@@ -1341,9 +1363,8 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "1b4755532453ad7e",
+    "hash": "304941479ccddb4d",
     "added": [
-     "$21",
      "10minutes",
      "250seconds",
      "5minutes"
@@ -1692,9 +1713,10 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "306f3bf6941902cd",
+    "hash": "69de15bfc7730d8d",
     "added": [
-     "233b"
+     "233b",
+     "37m"
     ],
     "removed": [
      "568b"
@@ -1885,12 +1907,10 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-18",
-    "hash": "36fad51172774ea8",
+    "hash": "21abecb5250c77c9",
     "added": [
-     "126k",
-     "5.4k",
-     "58k",
-     "71k"
+     "1.0天",
+     "1.4k"
     ],
     "removed": [
      "1.1k",
@@ -2334,6 +2354,14 @@
      "90b"
     ],
     "checked_then": "2026-09-12"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "6484de1ad4b16ae3",
+    "added": [
+     "258b"
+    ],
+    "removed": []
    }
   },
   "coze": {
@@ -2693,6 +2721,15 @@
      "50%"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-18",
+    "hash": "ab0b7d3c79799f95",
+    "added": [],
+    "removed": [
+     "$20/mo",
+     "22m"
+    ]
    }
   },
   "ollama": {
@@ -2732,10 +2769,10 @@
    },
    "pending": {
     "seen": "2026-12-18",
-    "hash": "3f9e7a2684f8a2dd",
+    "hash": "06a76da01a495f14",
     "added": [
      "19.7k",
-     "190.6k",
+     "190.7k",
      "191k"
     ],
     "removed": [
