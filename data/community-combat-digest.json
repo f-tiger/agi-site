@@ -1,27 +1,13 @@
 {
-  "generated_at": "2026-12-18T03:33:31Z",
+  "generated_at": "2026-12-18T10:03:29Z",
   "mode": "read_only_human_review",
   "live_fetch_enabled": true,
   "live_fetch_errors": [],
-  "total_scanned": 83,
+  "total_scanned": 79,
   "qualified_cards": 6,
-  "golden_6h_count": 1,
-  "active_48h_count": 1,
+  "golden_6h_count": 0,
+  "active_48h_count": 2,
   "top_cards": [
-    {
-      "thread_id": "hn_50946037",
-      "source": "hn/ai-shopping-llms",
-      "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
-      "url": "https://geoseotest.com/en/guides/ai-crawler-llms-txt-benchmark-2026",
-      "discuss_url": "https://news.ycombinator.com/item?id=50946037",
-      "rule_id": "siteready_llms_waf",
-      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-      "score": 78,
-      "window": "GOLDEN_6H",
-      "age_hours": 1.3,
-      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
-      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-    },
     {
       "thread_id": "hn_50940584",
       "source": "hn/wcag-overlay",
@@ -32,9 +18,23 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 73,
       "window": "ACTIVE_48H",
-      "age_hours": 8.7,
+      "age_hours": 15.2,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+    },
+    {
+      "thread_id": "hn_50946037",
+      "source": "hn/ai-shopping-llms",
+      "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
+      "url": "https://geoseotest.com/en/guides/ai-crawler-llms-txt-benchmark-2026",
+      "discuss_url": "https://news.ycombinator.com/item?id=50946037",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 70,
+      "window": "ACTIVE_48H",
+      "age_hours": 7.8,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
       "thread_id": "hn_50859029",
@@ -46,7 +46,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 54,
       "window": "WEEKLY",
-      "age_hours": 150.7,
+      "age_hours": 157.2,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -60,7 +60,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 54,
       "window": "WEEKLY",
-      "age_hours": 154.5,
+      "age_hours": 161.0,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -74,7 +74,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 230.3,
+      "age_hours": 236.8,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -88,7 +88,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 318.8,
+      "age_hours": 325.3,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     }
@@ -122,7 +122,7 @@
         "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
         "live_facts": [
           "T-62 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
-          "Live automated WCAG 2.2 AA benchmark snapshot: 7/12 flagship sites fail machine-testable DOM checks; 6/12 lack native /llms.txt.",
+          "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules (not legal advice).",
           "Zero-cookie statutory GS1 Digital Link sample live at /01/04260000000011/21/RV2027001; CMYK K100 pure-black EPS prevents 4-plate blur."
         ]
       },
@@ -245,5 +245,5 @@
     ],
     "anti_ban_cadence": "Max 1 original Trojan-Horse post per subreddit per 14 days; stagger cross-posts by >=48h; human manual publish only (ZERO bots/fake accounts)."
   },
-  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [GOLDEN_6H | 78pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 1.3h ago)\n   Title: We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks\n   Discuss: https://news.ycombinator.com/item?id=50946037\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n2. [ACTIVE_48H | 73pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 8.7h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50940584\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [WEEKLY | 54pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 150.7h ago)\n   Title: Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)\n   Discuss: https://news.ycombinator.com/item?id=50859029\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 15.2h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50940584\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [ACTIVE_48H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 7.8h ago)\n   Title: We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks\n   Discuss: https://news.ycombinator.com/item?id=50946037\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n3. [WEEKLY | 54pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 157.2h ago)\n   Title: Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)\n   Discuss: https://news.ycombinator.com/item?id=50859029\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
 }
