@@ -267,6 +267,7 @@ def make_cf_executor(account_id: str, api_token: str) -> Callable[[str, str, lis
             headers={
                 "Authorization": f"Bearer {api_token}",
                 "Content-Type": "application/json",
+                "User-Agent": "agi-site-d1-ttl-archive/1.0",
             },
             method="POST",
         )
@@ -284,6 +285,44 @@ def make_cf_executor(account_id: str, api_token: str) -> Callable[[str, str, lis
         return rows, changes
 
     return _exec
+
+
+def resolve_cf_credentials(probe_db_id: str) -> tuple[str, str, str]:
+    """Try fleet Cloudflare token secrets in priority order (following deploy-baipiaoji D1 discipline)."""
+    fallback_acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    seen: set[str] = set()
+    errors: list[str] = []
+    for env_name in ("CLOUDFLARE_API_TOKEN_ZONE", "CLOUDFLARE_API_TOKEN", "CF_API_TOKEN"):
+        tok = os.environ.get(env_name, "").strip()
+        if not tok or tok in seen:
+            continue
+        seen.add(tok)
+        acct = ""
+        try:
+            req = urllib.request.Request(
+                "https://api.cloudflare.com/client/v4/accounts",
+                headers={
+                    "Authorization": f"Bearer {tok}",
+                    "User-Agent": "agi-site-d1-ttl-archive/1.0",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                acct = str(((d.get("result") or [{}])[0]).get("id") or "").strip()
+        except Exception:
+            acct = ""
+        if not acct or acct == "null":
+            acct = fallback_acct
+        if not acct:
+            errors.append(f"{env_name}: no account_id")
+            continue
+        try:
+            exec_sql = make_cf_executor(acct, tok)
+            exec_sql(probe_db_id, "SELECT 1 AS ok", [])
+            return acct, tok, env_name
+        except Exception as exc:
+            errors.append(f"{env_name}: {str(exc)[:180]}")
+    raise RuntimeError("No Cloudflare token authorized for D1 queries: " + " | ".join(errors or ["no tokens set"]))
 
 
 def archive_spec(
@@ -487,15 +526,12 @@ def main() -> int:
     if args.selftest:
         return run_selftest()
 
-    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not api_token:
-        sys.exit("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN")
-
-    exec_sql = make_cf_executor(account_id, api_token)
     selected = [s for s in SPECS if not args.db or s.db_name == args.db]
     if not selected:
         sys.exit(f"No archive specs matched --db={args.db}")
+
+    account_id, api_token, token_env = resolve_cf_credentials(selected[0].db_id)
+    exec_sql = make_cf_executor(account_id, api_token)
 
     results = []
     for spec in selected:
@@ -508,7 +544,7 @@ def main() -> int:
                 max_days=max(1, min(args.max_days_per_table, 180)),
             )
         )
-    print(json.dumps({"ok": True, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
+    print(json.dumps({"ok": True, "token_env": token_env, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
     return 0
 
 

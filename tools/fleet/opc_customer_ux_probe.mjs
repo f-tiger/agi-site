@@ -22,6 +22,7 @@ const require = createRequire(import.meta.url);
 function loadPlaywright() {
   const candidates = [
     process.env.PLAYWRIGHT_MODULE_PATH || '',
+    resolve(process.cwd(), 'tools/revenue-studio/node_modules/playwright'),
     'playwright',
     'playwright-core',
     '/tmp/pw-runner/node_modules/playwright',
