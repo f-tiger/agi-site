@@ -90,7 +90,8 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
@@ -441,8 +442,7 @@
       "slug": "tme-studio",
       "url": "https://y.qq.com/opens/tme-studio",
       "ok": false,
-      "status": 0,
-      "error": "AbortError",
+      "status": 404,
       "checked_at": "2026-12-19"
     },
     {
@@ -483,15 +483,16 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
       "slug": "perplexity",
       "url": "https://www.perplexity.ai",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -539,8 +540,8 @@
     {
       "slug": "poe",
       "url": "https://poe.com",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -548,14 +549,15 @@
       "url": "https://yuewen.cn",
       "ok": false,
       "status": 0,
-      "error": "CERT_HAS_EXPIRED",
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
@@ -904,9 +906,8 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -1607,8 +1608,8 @@
     {
       "slug": "aicamp",
       "url": "https://aicamp.so/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -2352,8 +2353,9 @@
     {
       "slug": "hoppy-copy",
       "url": "https://www.hoppycopy.co/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
       "checked_at": "2026-12-19"
     },
     {
@@ -4043,9 +4045,8 @@
     {
       "slug": "priceshape",
       "url": "https://priceshape.com/",
-      "ok": false,
-      "status": 0,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -4843,8 +4844,8 @@
     {
       "slug": "pictory",
       "url": "https://pictory.ai/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {

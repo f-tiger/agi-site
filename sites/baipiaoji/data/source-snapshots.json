@@ -591,6 +591,16 @@
     ],
     "removed": [],
     "checked_then": "2026-08-01"
+   },
+   "pending": {
+    "seen": "2026-12-19",
+    "hash": "75e01f1da73d3b8b",
+    "added": [
+     "5m"
+    ],
+    "removed": [
+     "37m"
+    ]
    }
   },
   "siliconflow": {
@@ -1019,10 +1029,11 @@
   "feishu-miaoji": {
    "url": "https://feishu.cn",
    "fetched": "2026-12-19",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "aippt": {
    "url": "https://aippt.cn",
@@ -1342,11 +1353,10 @@
   "perplexity": {
    "url": "https://perplexity.ai",
    "fetched": "2026-12-19",
-   "status": 403,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13",
-   "note": "HTTP 403"
+   "baseline": "2026-10-13"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
@@ -1418,7 +1428,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-19",
-   "status": 200,
+   "status": 0,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1447,7 +1457,8 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   }
+   },
+   "note": "ETIMEDOUT"
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1621,6 +1632,16 @@
      "568b"
     ],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-19",
+    "hash": "29abe27e83a160ec",
+    "added": [
+     "5m"
+    ],
+    "removed": [
+     "37m"
+    ]
    }
   },
   "bing-image": {
@@ -1807,18 +1828,19 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-19",
-    "hash": "0fc14d9befd4043d",
+    "hash": "21364460cc1c1d33",
     "added": [
      "1.0天",
-     "1.2b",
-     "18k",
-     "1月",
+     "127k",
+     "1千",
      "2k",
-     "3.2k",
-     "3.6k"
+     "5.4k",
+     "7.5k",
+     "71k"
     ],
     "removed": [
      "1.1k",
+     "1.3k",
      "1.8k",
      "11k",
      "12k",
@@ -1828,8 +1850,7 @@
      "3.3k",
      "44video",
      "50k",
-     "5k",
-     "7.9k"
+     "5k"
     ]
    }
   },
@@ -2639,6 +2660,18 @@
      "190k"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-19",
+    "hash": "60eed7f53ab1a22e",
+    "added": [
+     "190.8k",
+     "2.5k"
+    ],
+    "removed": [
+     "190.7k",
+     "2.4k"
+    ]
    }
   },
   "doubao-aixue": {

@@ -6642,345 +6642,45 @@
    "source_http": 403,
    "repo_http": 200,
    "reason": "source HTTP 403"
+  },
+  "stimulsoft-docs": {
+   "attempts": 1,
+   "first_attempt": "2026-12-19",
+   "last_attempt": "2026-12-19",
+   "attemptedAt": "2026-12-19T23:17:14.716Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "stockcake-stockcake": {
+   "attempts": 1,
+   "first_attempt": "2026-12-19",
+   "last_attempt": "2026-12-19",
+   "attemptedAt": "2026-12-19T23:17:14.716Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "storydoc-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-19",
+   "last_attempt": "2026-12-19",
+   "attemptedAt": "2026-12-19T23:17:14.716Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "suitedforit-suited": {
+   "attempts": 1,
+   "first_attempt": "2026-12-19",
+   "last_attempt": "2026-12-19",
+   "attemptedAt": "2026-12-19T23:17:14.716Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "bolotstudio-store",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "boltena-erp",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonebenders-bonebenders",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-booking-request",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-compliance-batch",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-content-provenance",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-knox-anchor",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-ofac-sdn-screening",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-registry-expansion",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-sstv-decoder",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bonissystems-trustai-verify",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bookingmaven-marketplace",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "boostedchat-travel",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "boostermage-mtg-prices",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "boosthis-boosthis",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bootsandbassline-catalogue",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bota-chat-bota",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bounceprotect-mcp",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "bouncewatch-signals",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "boxtoplay-mcp",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bozfix-bozfix",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "braincloudservers-braincloud-mcp-helper",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "brainfeather-mcp",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-documents",
-   "date": "2026-11-06",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-image",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-memory",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-nlp",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-pronunciation",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainiall-tts",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "brainiall-web",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brainonbnb-bobai",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bravos-ai-bravos",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "braxos-maestro",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "breakerdesk-site",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "breckenwander-travel-connector",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "brelsfordsoftware-agent-bounty-jobs",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "brewmypdf-pdf",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brick-byte-footnote",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "brightmoot-brightmoot",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brightsec-mcp",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brixastudio-studio",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brofindai-brofindai",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brokervsadvisor-site",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bronjoy-marketplace",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "brontir-research",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "browserforest-browser-forest",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "browserssh-browser-ssh",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "btcdcaengine-btc-dca-engine",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "budgetpixel-mcp",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "budgeyapp-budgey",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "buffrota-site",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "buildworkpro-buildworkpro",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "built2winweb-built2winweb",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bunny-bunny",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "bunstation-bunstation",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "burdenrateledger-site",
-   "date": "2026-11-07",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "burnesatelier-operations-reconciliation",
    "date": "2026-11-07",
@@ -24641,6 +24341,342 @@
   },
   {
    "slug": "sternify-sternify",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stewai-stewai",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stierproducts-tier-lists",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "stochastly-desktop",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "stockfilm-mcp-server",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stockmarketscan-mcp-server",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "stocktaka-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stocktrends-market-intelligence",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "stopful-road-trip-planner",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stopovercity-stopover-planner",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "store-mcp-store-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "storeinspect-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "storiesonboard-storiesonboard",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "storskarvia-writing-studio",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "strasmore-market-data",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-crypto",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-finance",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-governance",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-healthcare",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-intelligence",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-oracle",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-realestate",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-stealth",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratalize-stratalize",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stratyfix-mcp-server",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "streaming-lens-mcp-streaming-radar",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "streamkap-tools",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "streamlinehq-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "streetproof-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "strengthstandardscalc-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stringspec-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "stringutilitybelt-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "strrulescheck-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "structuredsettlementcompare-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "studiocorsair-lodestone",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "stungevents-events",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "subastech-subastas-judiciales",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "subbielane-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "submitmap-directory",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "submitmystartup-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "submitrax-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "subsroom-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "substradium-carrier-records",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sudomock-mockups",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sudslane-site",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "suggix-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sulvo-publisher-revenue-audit-audit",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sumhound-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sumibako-sumibako",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sunago-matrix-matrix",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "sunex-optics-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "sunsetmixing-site-mcp",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "sunshineatlas-sunshine-atlas",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "suntekstore-catalog",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "suomiatlas-area-statistics",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "supabase-mcp-2",
+   "date": "2026-12-19",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "supasaito-supasaito",
    "date": "2026-12-19",
    "source_http": 200,
    "repo_http": null
