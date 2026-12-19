@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T14:06:58Z",
-  "latest_episode_id": "ep-2026-12-18",
-  "episodes_recorded": 10,
-  "t7_resolved_episodes": 3,
+  "generated_at": "2026-12-19T14:05:08Z",
+  "latest_episode_id": "ep-2026-12-19",
+  "episodes_recorded": 11,
+  "t7_resolved_episodes": 4,
   "vending_bench_2_cash_headline": {
     "rule": "Andon Labs Vending-Bench 2: only settled cash counts; unsold pages/emails/test coupons = $0.",
     "creem_verified_net_usd": 0.0,
@@ -63,12 +63,12 @@
         "engine_label": "GetEcoBack DE/AU (Affiliate Comparison + High-CPA EnWG § 20a Energy Switch)",
         "industry_archetype": "Wirecutter + NerdWallet + 2026 Amazon Affiliate",
         "primary_kpi": "Clicked-guide /dp/ share (%)",
-        "live_value": 22.22,
-        "live_display": "22.22% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off)",
+        "live_value": 18.75,
+        "live_display": "18.75% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off)",
         "industry_p50": 70.0,
         "industry_p90": 90.0,
         "unit": "%",
-        "gap_severity_score": 81.9,
+        "gap_severity_score": 86.8,
         "commercial_pull_action": "Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL."
       },
       {
@@ -115,38 +115,38 @@
     "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
   },
   "bet_calibration": {
-    "total_bets": 217,
+    "total_bets": 228,
     "counts": {
       "won": 25,
       "lost": 49,
       "insufficient": 109,
       "withdrawn": 6,
-      "open": 28
+      "open": 39
     },
     "decisive_bets": 74,
     "calibration_hit_rate_pct": 33.78,
-    "insufficient_share_pct": 50.23,
+    "insufficient_share_pct": 47.81,
     "by_engine": {
       "FLEET": {
-        "total": 29,
+        "total": 30,
         "won": 6,
         "lost": 9,
         "insufficient": 5,
-        "open": 8
+        "open": 9
       },
       "E5_baipiaoji": {
-        "total": 43,
+        "total": 45,
         "won": 6,
         "lost": 17,
         "insufficient": 16,
-        "open": 4
+        "open": 6
       },
       "E1_getecoback": {
-        "total": 63,
+        "total": 66,
         "won": 4,
         "lost": 11,
         "insufficient": 37,
-        "open": 6
+        "open": 9
       },
       "FROZEN_SUBSITE": {
         "total": 45,
@@ -156,11 +156,11 @@
         "open": 2
       },
       "E4_buysomething": {
-        "total": 9,
+        "total": 11,
         "won": 2,
         "lost": 1,
         "insufficient": 5,
-        "open": 1
+        "open": 3
       },
       "AUTH_agiscorecard": {
         "total": 22,
@@ -170,25 +170,25 @@
         "open": 4
       },
       "E3_thedollscout": {
-        "total": 5,
+        "total": 6,
         "won": 1,
         "lost": 0,
         "insufficient": 2,
-        "open": 2
+        "open": 3
       },
       "E2_siteready": {
-        "total": 1,
+        "total": 3,
         "won": 0,
         "lost": 0,
         "insufficient": 0,
-        "open": 1
+        "open": 3
       }
     },
     "by_root_cause": {
       "LOW_DISTRIBUTION": 65,
       "MISSING_TELEMETRY": 48,
+      "OPEN": 39,
       "OFFER_REJECTED": 31,
-      "OPEN": 28,
       "NONE_WIN": 25,
       "BOT_POLLUTION": 14,
       "WITHDRAWN": 6
@@ -207,13 +207,13 @@
         "insufficient": 35
       },
       "L2_FUNNEL": {
-        "total": 47,
+        "total": 48,
         "won": 4,
         "lost": 9,
         "insufficient": 27
       },
       "L1_REVENUE": {
-        "total": 19,
+        "total": 29,
         "won": 0,
         "lost": 3,
         "insufficient": 4
@@ -228,14 +228,14 @@
     "fatal_failures": []
   },
   "casebook_summary": {
-    "total_cases": 20,
+    "total_cases": 22,
     "industry_cases": 10,
-    "internal_cases": 10,
+    "internal_cases": 12,
     "pending_candidates": 3,
     "top_reminders_for_next_cycle": {
-      "total_cases_indexed": 20,
+      "total_cases_indexed": 22,
       "industry_pull_count": 10,
-      "internal_floor_count": 10,
+      "internal_floor_count": 12,
       "industry_pull_reminders": [
         {
           "case_id": "IND-GEO-001",
@@ -267,6 +267,21 @@
       ],
       "internal_guardrail_reminders": [
         {
+          "case_id": "CASE-OPS-001",
+          "track": "internal",
+          "archetype": "GOVERNANCE_ANTIPATTERN",
+          "title": "Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman",
+          "engines": [
+            "E5_baipiaoji",
+            "E2_siteready",
+            "FLEET"
+          ],
+          "quantified_benchmark": "Auto-provisioned Cloudflare Turnstile widget + 3 aiyangmao Pages env vars (19 -> 22 keys, 100% existing preserved, zero secrets printed), aligned UI copy to live $29 Creem SKU, and empirically verified GA4 Service Account 403 read-only boundary.",
+          "actionable_pull_or_rule": "MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.",
+          "applicability_constraints": "Never print or commit secrets; always verify before/after env var key counts and preservedAllExisting === true when patching Cloudflare Pages.",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-OPS-001.md"
+        },
+        {
           "case_id": "CASE-BOT-002",
           "track": "internal",
           "archetype": "BOT_ILLUSION",
@@ -278,19 +293,6 @@
           "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
           "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
           "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
-        },
-        {
-          "case_id": "CASE-BOT-004",
-          "track": "internal",
-          "archetype": "BOT_ILLUSION",
-          "title": "CI Playwright E2E Polluting SiteReady Web Funnel (17/34/17 Fake Checkouts)",
-          "engines": [
-            "E2_siteready"
-          ],
-          "quantified_benchmark": "68 pre-clean E2E rows excluded; real post-clean web funnel reconciled accurately to 0 fake unlocks.",
-          "actionable_pull_or_rule": "Always reconcile telemetry unlocks against Creem amount_paid > 0; isolate CI/QA/localhost traffic at ingestion and strip historical dirty windows explicitly.",
-          "applicability_constraints": "Never count $0 promo/test orders or unverified unlock telemetry as paid revenue.",
-          "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-004.md"
         }
       ]
     }

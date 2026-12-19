@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-18T14:06:58Z` | **Latest Episode**: `ep-2026-12-18` (10 episodes, 3 T+7d resolved)
+- **Generated (UTC)**: `2026-12-19T14:05:08Z` | **Latest Episode**: `ep-2026-12-19` (11 episodes, 4 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-18`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -18,7 +18,7 @@
 | Rank | Engine | Industry Archetype | Live Reading | Industry P50 | Industry P90 | Pull Score |
 | ---: | --- | --- | --- | --- | --- | ---: |
 | 1 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=0; bounce=0.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `91.0` |
-| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 22.22% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `81.9` |
+| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 18.75% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `86.8` |
 | 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
 | 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
 | 5 | `E3_thedollscout` | Bounded Amazon US Collector Keepalive (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=82.8%) | `3 orders` | `10 orders` | `54.0` |
@@ -31,28 +31,28 @@
 
 ## 4. Historical Bet Calibration (`bet-outcomes.jsonl`)
 
-- **Total Bets**: `217` (`won=25`, `lost=49`, `insufficient=109`, `open=28`, `withdrawn=6`)
+- **Total Bets**: `228` (`won=25`, `lost=49`, `insufficient=109`, `open=39`, `withdrawn=6`)
 - **Decisive Calibration Hit Rate (`won / (won + lost)`)**: **`33.78%`** (25/74)
-- **Insufficient-Sample Share**: **`50.23%`** (109/217) — proves distribution/index scarcity is the #1 structural bottleneck.
+- **Insufficient-Sample Share**: **`47.81%`** (109/228) — proves distribution/index scarcity is the #1 structural bottleneck.
 
 | Root-Cause Tag | Count |
 | --- | ---: |
 | `LOW_DISTRIBUTION` | 65 |
 | `MISSING_TELEMETRY` | 48 |
+| `OPEN` | 39 |
 | `OFFER_REJECTED` | 31 |
-| `OPEN` | 28 |
 | `NONE_WIN` | 25 |
 | `BOT_POLLUTION` | 14 |
 | `WITHDRAWN` | 6 |
 
 ## 5. Active Memory Reminders Injected Into Next Tri-Cameral Cycle
 
-- **Casebook Inventory**: `20` active cases (`10` Industry Pull + `10` Internal Floor) | `3` pending candidates in `data/opc-eval/cases/candidates.json`.
+- **Casebook Inventory**: `22` active cases (`10` Industry Pull + `12` Internal Floor) | `3` pending candidates in `data/opc-eval/cases/candidates.json`.
 
 ### Top-2 Industry Pull Reminders
 - **`IND-GEO-001`** (ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]): Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py. *(Constraint: 100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).)*
 - **`IND-OUT-001`** (2026 Precision B2B Cold Email Benchmark: <200 Hyper-Targeted Cohort + <2% Bounce): Tighten SiteReady DB_EU deliverability target from <3% toward <2% hard bounce; purge generic dead support@ aliases; keep cohorts <200 verified non-giant SMB e-bike/battery exporters with real SKU/DOM gap previews. *(Constraint: Strictly zero cold email to DE_EU jurisdictions (UWG § 7), zero Negative ICP 22 giants, zero unauthenticated baipiaoji /submit rows, zero PII stored in git.)*
 
 ### Top-2 Internal Guardrail Reminders
+- **`CASE-OPS-001`** (Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman): MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.
 - **`CASE-BOT-002`** (SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)): Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.
-- **`CASE-BOT-004`** (CI Playwright E2E Polluting SiteReady Web Funnel (17/34/17 Fake Checkouts)): Always reconcile telemetry unlocks against Creem amount_paid > 0; isolate CI/QA/localhost traffic at ingestion and strip historical dirty windows explicitly.
