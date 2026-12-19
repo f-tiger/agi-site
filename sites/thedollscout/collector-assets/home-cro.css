@@ -1,0 +1,994 @@
+/* Homepage & Collector Shop CRO Architecture (v20261219.cro1)
+   1. Exclusive Amazon outbound color semantics (#e11d48 rose-600 -> #be123c rose-700)
+   2. 12-col desktop Hero (7-col copy + 5-col 2-Click Quick-Finder), 375px above-fold fit
+   3. 4x2 desktop / 2x4 mobile Start-by-Series grid with full-card stretched links
+   4. 16-card verified shelf sticky filter tabs (default 2x3 Top 6) + inline SVG clearance visuals
+   5. Compact 2x2 30-Second Collector Cheat Sheets with semantic <details> drawers
+   6. Equal-height 3-column bottom comparison cards + 360px-430px mobile touch/overflow safety */
+
+html, body {
+  overflow-x: clip;
+}
+
+/* 1. Exclusive Amazon Outbound Primary CTA & Secondary Slate Isolation */
+body[data-collector-edition] .amz-cta,
+.amz-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e11d48;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+  transition: background-color .15s ease, border-color .15s ease;
+  white-space: normal;
+}
+
+body[data-collector-edition] .amz-cta:hover,
+.amz-cta:hover {
+  background: #be123c;
+  border-color: #be123c;
+  color: #ffffff;
+}
+
+body[data-collector-edition] .amz-cta:focus-visible,
+.amz-cta:focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 3px;
+}
+
+.tds-ftc-micro {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+body[data-collector-edition] .tds-secondary-btn,
+.tds-secondary-btn,
+body[data-collector-edition] .shopping-workspace .button.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+body[data-collector-edition] .tds-secondary-btn:hover,
+.tds-secondary-btn:hover,
+body[data-collector-edition] .shopping-workspace .button.primary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Prevent iOS Safari auto-zoom on every input/select */
+body[data-collector-edition] input,
+body[data-collector-edition] select,
+body[data-collector-edition] textarea {
+  font-size: 16px;
+}
+
+/* Compact top market bridge bar */
+.market-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.market-bridge p {
+  margin: 0;
+  font-size: 12px;
+  color: #475569;
+}
+
+.market-bridge .market-country-nav {
+  margin: 0;
+  gap: 6px 14px;
+}
+
+.market-bridge .market-country-nav a {
+  font-size: 12px;
+  color: #334155;
+}
+
+/* 2. Two-Column 12-Col Hero (7-col Left Copy + 5-col Right Quick-Finder) */
+.tds-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+  padding: 26px 0 20px;
+  align-items: start;
+}
+
+.tds-hero-copy {
+  grid-column: span 7;
+  min-width: 0;
+}
+
+.tds-hero-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin: 0 0 12px;
+}
+
+.tds-hero-copy h1 {
+  font-size: clamp(2rem, 3.3vw, 3.05rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  max-width: 19ch;
+  margin: 0 0 14px;
+  color: #0f172a;
+}
+
+.tds-hero-copy .shop-lead {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #475569;
+  max-width: 58ch;
+  margin: 0 0 18px;
+}
+
+.tds-hero-anchors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 520px;
+}
+
+.tds-hero-anchors .button {
+  width: 100%;
+  min-height: 44px;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+
+/* Right Column: 2-Click Size & Authenticity Quick-Finder */
+.tds-hero-finder {
+  grid-column: span 5;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+}
+
+.tds-finder-kicker {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+  letter-spacing: -.01em;
+}
+
+.tds-finder-step-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #64748b;
+  margin: 0 0 8px;
+}
+
+.tds-finder-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.tds-finder-pill {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.tds-finder-pill:hover {
+  background: #f8fafc;
+  border-color: #64748b;
+}
+
+.tds-finder-pill[aria-pressed="true"],
+.tds-finder-pill[aria-pressed="true"]:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.tds-finder-result {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 0 0 12px;
+}
+
+.tds-finder-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.tds-finder-fit {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tds-finder-inline-guide {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tds-finder-panel h3 {
+  font-size: 15.5px;
+  line-height: 1.28;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.tds-finder-reason {
+  font-size: 13px;
+  line-height: 1.48;
+  color: #475569;
+  margin: 0 0 12px;
+}
+
+.tds-bundle-tip {
+  border: 1.5px dashed #cbd5e1;
+  background: #fffbeb;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.tds-bundle-tip p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #1e293b;
+  margin: 0 0 6px;
+}
+
+.tds-bundle-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-right: 8px;
+}
+
+.tds-bundle-link:hover {
+  color: #be123c;
+}
+
+.tds-bundle-tip .tds-ftc-micro {
+  display: inline;
+  text-align: left;
+  margin: 0;
+}
+
+.shop-market-shortcuts {
+  padding: 10px 0 16px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 3. Fold 2: Start by Series (4x2 Desktop, 2x4 Mobile, Zero Red Buttons) */
+.home-brand-launchpad {
+  margin: 22px 0 32px;
+}
+
+.tds-section-header {
+  margin-bottom: 16px;
+}
+
+.tds-section-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #64748b;
+  margin: 0 0 4px;
+}
+
+.tds-section-header h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -.025em;
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.tds-series-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tds-series-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.tds-series-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
+  transform: translateY(-1px);
+}
+
+.tds-series-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 9px;
+  line-height: 1.3;
+}
+
+.tds-series-card h3 {
+  font-size: 16.5px;
+  line-height: 1.25;
+  margin: 0 0 7px;
+  color: #0f172a;
+}
+
+.tds-series-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.tds-series-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.tds-series-pain {
+  font-size: 13px;
+  line-height: 1.48;
+  color: #475569;
+  margin: 0 0 12px;
+}
+
+.tds-series-go {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.tds-series-card:hover .tds-series-go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 4. Fold 3: 16-Product Shelf Filter Tabs (Default 2x3 Top 6) & SVG Clearance Blueprints */
+.us-verified-picks {
+  margin: 28px 0 36px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #0f172a;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.us-verified-picks[data-shelf-filterable][data-shelf-active="top6"] .us-asin-card:not([data-shelf-cats~="top6"]),
+.us-verified-picks[data-shelf-filterable][data-shelf-active="pouches"] .us-asin-card:not([data-shelf-cats~="pouches"]),
+.us-verified-picks[data-shelf-filterable][data-shelf-active="cases"] .us-asin-card:not([data-shelf-cats~="cases"]),
+.us-verified-picks[data-shelf-filterable][data-shelf-active="official"] .us-asin-card:not([data-shelf-cats~="official"]) {
+  display: none;
+}
+
+.tds-shelf-tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(6px);
+  padding: 10px 0 8px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tds-shelf-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.tds-shelf-tab {
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.tds-shelf-tab:hover {
+  background: #f8fafc;
+  border-color: #64748b;
+}
+
+.tds-shelf-tab[aria-pressed="true"],
+.tds-shelf-tab[aria-pressed="true"]:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.tds-shelf-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.us-verified-picks .us-asin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.us-asin-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.us-asin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.us-asin-fit-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 3px 8px;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+
+.us-asin-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.us-asin-badge.is-official {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+
+.tds-clearance-visual {
+  margin: 0 0 12px;
+}
+
+.tds-clearance-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.us-asin-card h3 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.us-asin-listing-title {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.us-asin-check {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  padding: 9px 11px;
+  border-radius: 8px;
+  margin: 0 0 14px;
+}
+
+.us-asin-actions {
+  margin-top: auto;
+}
+
+.us-asin-verified {
+  margin: 9px 0 0;
+  font-size: 11px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.tds-shelf-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* 5. Fold 4: Compact 2x2 30-Second Collector Cheat Sheets */
+.tds-cheat-grid-wrap .amazon-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tds-cheat-card {
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #0f172a;
+  border-radius: 14px;
+  padding: 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tds-cheat-kicker {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tds-cheat-card > h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0;
+  color: #0f172a;
+}
+
+.tds-cheat-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.tds-cheat-pick {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 2px 0;
+}
+
+.tds-cheat-pick h4 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: #0f172a;
+}
+
+.tds-cheat-details {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 6px;
+}
+
+.tds-cheat-details > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tds-cheat-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tds-cheat-details > summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 700;
+  color: #64748b;
+  margin-left: 8px;
+}
+
+.tds-cheat-details[open] > summary::after {
+  content: '−';
+}
+
+.tds-cheat-drawer-body {
+  padding: 8px 0 4px;
+}
+
+.tds-cheat-detail-copy {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0 0 8px;
+}
+
+.tds-cheat-card .amazon-guide-link {
+  margin-top: auto;
+  padding: 10px 0 0;
+  border-top: 1px solid #f1f5f9;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tds-cheat-card .amazon-guide-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 6. Fold 5: Equal-Height 3-Column Bottom Comparison Cards */
+.shopping-products-compact .shopping-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.shopping-products-compact .shopping-product-card {
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #334155;
+  border-radius: 14px;
+  padding: 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.shopping-products-compact .shopping-product-heading {
+  min-height: 98px;
+}
+
+.shopping-products-compact .shopping-product-heading h3 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.shopping-products-compact .shopping-product-role {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 8px 0 14px;
+}
+
+.shopping-products-compact .shopping-product-destination {
+  margin: 0 0 12px;
+}
+
+.shopping-products-compact .shopping-product-destination .button {
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+  justify-content: center;
+}
+
+.shopping-products-compact .shopping-product-facts {
+  margin: 8px 0 12px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+.shopping-products-compact .shopping-product-facts > div {
+  margin-bottom: 8px;
+}
+
+.shopping-products-compact .shopping-product-facts dd {
+  font-size: 13px;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.shopping-products-compact .shopping-product-source {
+  margin-top: auto;
+  margin-bottom: 10px;
+}
+
+.tds-bottom-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.shopping-workspace {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #ffffff;
+  margin: 20px 0;
+}
+
+.shopping-workspace > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1023px) {
+  .tds-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px 0 14px;
+  }
+  .tds-hero-copy,
+  .tds-hero-finder {
+    grid-column: span 1;
+  }
+  .tds-series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .us-verified-picks .us-asin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shopping-products-compact .shopping-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-collector-edition] .wrap {
+    padding-inline: 16px;
+  }
+  body[data-collector-edition] .header-inner {
+    padding-block: 10px;
+    gap: 6px 12px;
+  }
+  .mark {
+    font-size: 28px;
+    letter-spacing: -2px;
+  }
+  .market-bridge {
+    padding: 6px 0;
+  }
+  .tds-hero-grid {
+    padding: 12px 0 10px;
+    gap: 12px;
+  }
+  .tds-hero-kicker {
+    font-size: 11px;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+  }
+  .tds-hero-copy h1 {
+    font-size: 25px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    max-width: none;
+  }
+  .tds-hero-copy .shop-lead {
+    font-size: 13.5px;
+    line-height: 1.42;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tds-hero-anchors {
+    gap: 8px;
+  }
+  .tds-hero-anchors .button {
+    font-size: 12.5px;
+    padding: 8px 10px;
+    min-height: 44px;
+  }
+  .tds-hero-finder {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .tds-finder-pills {
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .tds-finder-pill {
+    font-size: 12px;
+    padding: 8px 9px;
+    min-height: 44px;
+  }
+  .tds-finder-result {
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .tds-series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tds-series-card {
+    padding: 12px;
+  }
+  .tds-series-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    margin-bottom: 6px;
+  }
+  .tds-series-card h3 {
+    font-size: 14.5px;
+    margin-bottom: 5px;
+  }
+  .tds-series-pain {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .tds-series-go {
+    font-size: 12px;
+  }
+  .us-verified-picks {
+    padding: 16px 14px;
+    margin: 22px 0;
+  }
+  .us-verified-picks .us-asin-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tds-cheat-grid-wrap .amazon-task-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tds-cheat-card {
+    padding: 15px;
+  }
+  .tds-cheat-card > h3 {
+    font-size: 19px;
+  }
+  .shopping-products-compact .shopping-product-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .shopping-products-compact .shopping-product-heading {
+    min-height: 0;
+  }
+  .tds-bottom-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tds-bottom-tools .button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+  .tds-bundle-link,
+  details > summary {
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tds-series-card,
+  .amz-cta,
+  .tds-secondary-btn,
+  .tds-finder-pill,
+  .tds-shelf-tab {
+    transition: none;
+    transform: none;
+  }
+}
