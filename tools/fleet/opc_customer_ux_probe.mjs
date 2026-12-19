@@ -130,12 +130,16 @@ const VIEWPORTS = [
 ];
 
 async function inspectViewport(browser, target, vp, screenshotDir) {
+  const liveProbe = Boolean(target.isLive);
   const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     deviceScaleFactor: vp.deviceScaleFactor,
     isMobile: vp.isMobile,
     hasTouch: vp.hasTouch,
-    userAgent: vp.userAgent,
+    userAgent: liveProbe
+      ? `FleetAnalyticsProbe/1.0 (fleet-customer-ux-audit/${vp.name}; +https://github.com/f-tiger/agi-site)`
+      : vp.userAgent,
+    ...(liveProbe ? { extraHTTPHeaders: { 'X-Agi-Probe': '1', 'X-Probe': '1', DNT: '1' } } : {}),
   });
   const page = await context.newPage();
   const consoleErrors = [];
@@ -239,12 +243,13 @@ async function inspectViewport(browser, target, vp, screenshotDir) {
           : [];
         const headerExternalLeaks = [];
         if (checkoutHost && forbiddenHeaderHosts?.length) {
+          const currentHost = location.hostname.replace(/^www\./i, '').toLowerCase();
           for (const a of headerLinks) {
             const href = a.getAttribute('href') || '';
             try {
               const u = new URL(href, location.href);
               const host = u.hostname.replace(/^www\./i, '').toLowerCase();
-              if (forbiddenHeaderHosts.some((f) => host === f || host.endsWith('.' + f))) {
+              if (host !== currentHost && forbiddenHeaderHosts.some((f) => host === f || host.endsWith('.' + f))) {
                 headerExternalLeaks.push({ text: (a.textContent || '').trim().slice(0, 50), href: u.href });
               }
             } catch {}

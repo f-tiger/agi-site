@@ -267,11 +267,18 @@ def check_live_config_drift() -> list[dict[str, Any]]:
             "detail": None,
         })
 
+    probe_headers = {
+        "User-Agent": "FleetAnalyticsProbe/1.0 (fleet-customer-ux-audit; +https://github.com/f-tiger/agi-site)",
+        "X-Agi-Probe": "1",
+        "X-Probe": "1",
+        "DNT": "1",
+    }
+
     # 1. Check baipiaoji.com/api/submit?config=1
     try:
         req = urllib.request.Request(
             "https://baipiaoji.com/api/submit?config=1",
-            headers={"User-Agent": "OPC-CustomerUX-Auditor/1.0"},
+            headers=probe_headers,
         )
         with urllib.request.urlopen(req, timeout=12) as resp:
             cfg = json.loads(resp.read().decode("utf-8"))
@@ -287,7 +294,7 @@ def check_live_config_drift() -> list[dict[str, Any]]:
         req = urllib.request.Request(
             "https://baipiaoji.com/submit?ci_audit=1",
             method="HEAD",
-            headers={"User-Agent": "OPC-CustomerUX-Auditor/1.0"},
+            headers=probe_headers,
         )
         with urllib.request.urlopen(req, timeout=12) as resp:
             xrobots = resp.headers.get("X-Robots-Tag", "")

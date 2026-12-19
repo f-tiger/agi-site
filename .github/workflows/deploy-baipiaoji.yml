@@ -921,35 +921,41 @@ jobs:
           echo "✅ 订阅链路自测通过（新订阅 / 重复合并 / 非法邮箱拒绝 / 退订）"
         continue-on-error: true
 
-      # 提交链路自测：验证公开 Turnstile/Creem 配置、非法 URL 400、蜜罐静默拦截（verified=false）
-      # 以及无 Turnstile token 403 拒单（证明真实反爬虫与双通道配置在线生效）。
+      # 提交链路自测：验证公开 Turnstile/Creem 配置、curl 爬虫 UA 403 bot_blocked、
+      # 真实浏览器 UA 下非法 URL 400、蜜罐静默拦截（verified=false）以及无 Turnstile token 403 拒单。
       - name: Self-test submit endpoint
         if: (env.BPJ_RECEIPTS_RECOVERY != 'true') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
         id: st_submit
         run: |
-          UA='curl/8.0 bpj-ci-selfcheck'
-          cfg_code=$(curl -s -o /tmp/cfg.json -w "%{http_code}" -A "$UA" "https://baipiaoji.com/api/submit?config=1" --max-time 20)
+          PROBE_UA='FleetAnalyticsProbe/1.0 (bpj-ci-selfcheck; +https://github.com/f-tiger/agi-site)'
+          BROWSER_UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          cfg_code=$(curl -s -o /tmp/cfg.json -w "%{http_code}" -A "$PROBE_UA" -H 'X-Agi-Probe: 1' "https://baipiaoji.com/api/submit?config=1" --max-time 20)
           cfg_body=$(cat /tmp/cfg.json)
           echo "submit(config)  HTTP $cfg_code  $cfg_body"
           [ "$cfg_code" = "200" ] || { echo "::error::/api/submit?config=1 返回异常"; exit 1; }
           echo "$cfg_body" | grep -q '"turnstile_site_key":"0x' || { echo "::error::TURNSTILE_SITE_KEY 未在线注入"; exit 1; }
           echo "$cfg_body" | grep -q '"fast_track_checkout_url":"https://www.creem.io/product/' || { echo "::error::CREEM_FAST_TRACK_CHECKOUT_URL 未在线注入"; exit 1; }
-          api() { curl -s -o /tmp/r.json -w "%{http_code}" -A "$UA" -X POST "https://baipiaoji.com/api/submit" \
+          c_bot=$(curl -s -o /tmp/bot.json -w "%{http_code}" -A 'curl/8.0 bpj-ci-selfcheck' -X POST "https://baipiaoji.com/api/submit" \
+            -H 'Origin: https://baipiaoji.com' -H 'Content-Type: application/json' -d '{"name":"bot","url":"https://example.com"}' --max-time 20)
+          b_bot=$(cat /tmp/bot.json)
+          api() { curl -s -o /tmp/r.json -w "%{http_code}" -A "$BROWSER_UA" -X POST "https://baipiaoji.com/api/submit" \
             -H 'Origin: https://baipiaoji.com' -H 'Content-Type: application/json' -d "$1" --max-time 20; }
           c_bad=$(api '{"name":"x","url":"not a url"}')
           b_bad=$(cat /tmp/r.json)
-          c_hp=$(api '{"name":"bot","url":"https://example.com","source_url":"https://example.com/pricing","website":"https://spam.invalid","dwell_ms":3000}')
+          c_hp=$(api '{"name":"bot","url":"https://example.com","source_url":"https://example.com/pricing","website":"https://spam.invalid","_t":3000}')
           b_hp=$(cat /tmp/r.json)
-          c_ts=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","source_url":"https://baipiaoji.com/method","dwell_ms":3000}')
+          c_ts=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","source_url":"https://baipiaoji.com/method","_t":3000}')
           b_ts=$(cat /tmp/r.json)
+          echo "submit(bot-ua)  HTTP $c_bot  $b_bot"
           echo "submit(badurl)  HTTP $c_bad  $b_bad"
           echo "submit(honeypot) HTTP $c_hp  $b_hp"
           echo "submit(no-turnstile) HTTP $c_ts  $b_ts"
-          [ "$c_bad" = "400" ] && [ "$c_hp" = "200" ] && [ "$c_ts" = "403" ] \
+          [ "$c_bot" = "403" ] && [ "$c_bad" = "400" ] && [ "$c_hp" = "200" ] && [ "$c_ts" = "403" ] \
             || { echo "::error::提交链路反爬虫/校验自测未通过"; exit 1; }
+          echo "$b_bot" | grep -q 'bot_blocked' || { echo "::error::curl UA 未返回 bot_blocked"; exit 1; }
           echo "$b_hp" | grep -q '"verified":false' || { echo "::error::蜜罐未返回 verified=false"; exit 1; }
           echo "$b_ts" | grep -q 'turnstile' || { echo "::error::无 Turnstile token 未返回 turnstile 拒绝码"; exit 1; }
-          echo "✅ 提交链路自测通过（配置就绪 / 非法 URL 400 / 蜜罐静默拦截 / Turnstile 403 强校验）"
+          echo "✅ 提交链路自测通过（配置就绪 / curl 爬虫 403 / 非法 URL 400 / 蜜罐静默拦截 / Turnstile 403 强校验）"
         continue-on-error: true
 
       # 认领链路自测（2026-09-26）：GET 状态、未知 slug 404、未认领时更正 403——三条都不出网核验厂商域名
