@@ -56,6 +56,15 @@
       "check_type": "must_contain",
       "pattern": "lovable:",
       "rationale": "Preserve Round 2 2026 MCP/Agent/Builder bilingual search synonym expansion."
+    },
+    {
+      "rule_id": "RATCHET-007",
+      "added_in_round": "round-2-postmortem",
+      "engine_id": "E5_baipiaoji",
+      "file": ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
+      "check_type": "must_contain",
+      "pattern": "[deploy]",
+      "rationale": "Round 2 CI post-mortem: deploy-baipiaoji.yml skips push deployment unless head commit contains [deploy]."
     }
   ]
 }

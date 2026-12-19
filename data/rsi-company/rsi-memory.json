@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "V33.2_SELF_EVOLVED_RSI",
-  "updated_at": "2026-12-19T06:15:26Z",
+  "updated_at": "2026-12-19T06:30:03Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -285,12 +285,27 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-19",
+      "at": "2026-12-19T06:30:03Z",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "ratchet_passed": 7,
+      "genome_mutations": [
+        "surgeon-bpj-tds-monetizer:PM-BPJ-DEPLOY-TAG-GATE-20261219"
+      ],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-19T06:15:26Z",
-    "rsi_ratchet": "6/6 PASS",
-    "genome_mutations_applied": [],
+    "evaluated_at": "2026-12-19T06:30:03Z",
+    "rsi_ratchet": "7/7 PASS",
+    "genome_mutations_applied": [
+      "surgeon-bpj-tds-monetizer:PM-BPJ-DEPLOY-TAG-GATE-20261219"
+    ],
     "creem_verified_net_usd": 0.0,
     "ecoback_de_net_eur": 30.83,
     "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",

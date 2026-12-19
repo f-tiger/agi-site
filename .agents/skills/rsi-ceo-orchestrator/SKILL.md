@@ -40,5 +40,5 @@ python3 tools/fleet/opc_eval_runner.py --mode ci
 python3 tools/fleet/check_bets.py && python3 tools/fleet/check_master_run.py
 ```
 
-### Step D — Autonomous Ship via `opc_git_ship.py`
-Always commit and push via `tools/fleet/opc_git_ship.py --role opc-moss` with explicit `--paths`. Verify downstream GitHub Actions deploy workflow health.
+### Step D — Autonomous Ship via `opc_git_ship.py` & Live Verification
+Always commit and push via `tools/fleet/opc_git_ship.py --role opc-moss` with explicit `--paths`. Whenever shipping changes under `sites/baipiaoji/**`, include `[deploy]` in the head commit message (otherwise `.github/workflows/deploy-baipiaoji.yml` skips push deployment until the daily `00:30 UTC` schedule). Verify downstream GitHub Actions deploy workflows and run `node tools/fleet-analytics/verify-live.mjs <SITE>` post-deploy.

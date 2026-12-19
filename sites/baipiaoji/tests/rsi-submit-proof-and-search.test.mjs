@@ -1,3 +1,4 @@
+// RSI V33.2 Round 2 monetization & 2026 search regression gate (ship with [deploy] for immediate Pages release).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

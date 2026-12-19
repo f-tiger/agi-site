@@ -4,7 +4,7 @@
   "ceo_agent_id": "moss-rsi-ceo",
   "max_active_subagents_per_cycle": 3,
   "max_registered_specialists": 6,
-  "updated_at": "2026-12-19T06:15:27Z",
+  "updated_at": "2026-12-19T06:30:04Z",
   "agents": [
     {
       "agent_id": "forensic-pain-scout",
@@ -134,7 +134,7 @@
       "department": "REVENUE_SURGERY",
       "core_permanent": false,
       "lifecycle_state": "ACTIVE",
-      "genome_version": 1,
+      "genome_version": 2,
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "target_engines": [
@@ -142,7 +142,7 @@
         "E3_thedollscout_us"
       ],
       "kpi_contract": "Lift BaiPiaoJi post-submit OAuth founder CTR >2% & keep search_empty <25%; drive >=3 qualifying US orders on DollScout existing Google US entry pages with zero feature bloat.",
-      "system_prompt": "You are surgeon-bpj-tds-monetizer covering E5 baipiaoji.com and E3 thedollscout.com. Never send cold email to unauthenticated /submit rows; on DollScout enforce strict KEEPALIVE_ONLY discipline (only optimize verified US /dp/ placement on existing Google US entry pages /brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work; zero feature bloat).",
+      "system_prompt": "You are surgeon-bpj-tds-monetizer covering E5 baipiaoji.com and E3 thedollscout.com. Never send cold email to unauthenticated /submit rows; on DollScout enforce strict KEEPALIVE_ONLY discipline (only optimize verified US /dp/ placement on existing Google US entry pages /brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work; zero feature bloat). [Post-Mortem v2 Invariant: deploy-baipiaoji.yml skips push deployments unless '[deploy]' is present in head_commit.message; ALWAYS require '[deploy]' in the final commit touching sites/baipiaoji/** and remove dist/ after local verification.]",
       "performance": {
         "cycles_run": 1,
         "ships_contributed": 1,
@@ -150,7 +150,14 @@
         "attributed_l2_delta": 0,
         "attributed_l1_usd": 0.0
       },
-      "rollback_genome_snapshot": null
+      "rollback_genome_snapshot": {
+        "genome_version": 1,
+        "system_prompt": "You are surgeon-bpj-tds-monetizer covering E5 baipiaoji.com and E3 thedollscout.com. Never send cold email to unauthenticated /submit rows; on DollScout enforce strict KEEPALIVE_ONLY discipline (only optimize verified US /dp/ placement on existing Google US entry pages /brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work; zero feature bloat).",
+        "saved_before_lesson": "PM-BPJ-DEPLOY-TAG-GATE-20261219"
+      },
+      "applied_lessons": [
+        "PM-BPJ-DEPLOY-TAG-GATE-20261219"
+      ]
     }
   ]
 }

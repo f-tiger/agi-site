@@ -56,6 +56,15 @@ POSTMORTEM_GENOME_LESSONS: tuple[dict[str, str], ...] = (
             "and ALWAYS run build_uk_opportunities.py after build_structure.py so check_upkeep_release.py passes 100%.]"
         ),
     },
+    {
+        "lesson_id": "PM-BPJ-DEPLOY-TAG-GATE-20261219",
+        "agent_id": "surgeon-bpj-tds-monetizer",
+        "guardrail_clause": (
+            " [Post-Mortem v2 Invariant: deploy-baipiaoji.yml skips push deployments unless '[deploy]' is present "
+            "in head_commit.message; ALWAYS require '[deploy]' in the final commit touching sites/baipiaoji/** "
+            "and remove dist/ after local verification.]"
+        ),
+    },
 )
 
 
