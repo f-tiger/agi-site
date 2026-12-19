@@ -70,8 +70,10 @@ class CoverageTest(unittest.TestCase):
 
     def test_static_version_hash_preserved_with_external_ssr_registration(self):
         from coverage import version, REGISTRY
-        self.assertEqual(version(), 'b26fbe46cbf9')
+        self.assertEqual(version(), '709870370abe')
         self.assertTrue(REGISTRY['siteready']['external'])
         self.assertEqual(REGISTRY['siteready']['id'], 'G-PJXS6PG6EG')
+        self.assertEqual(REGISTRY['buysomething']['id'], 'G-0Z9Z1D3R98')
+        self.assertEqual(REGISTRY['buysomething']['hosts'], ['source.agiscorecard.com'])
 
 if __name__=='__main__': unittest.main()

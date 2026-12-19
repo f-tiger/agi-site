@@ -85,6 +85,7 @@ class DenoisedGA4Tests(unittest.TestCase):
         self.assertEqual(rep["status"], "success")
         self.assertIn("source", rep["sites"])
         self.assertEqual(rep["sites"]["source"]["hosts"], ["source.agiscorecard.com"])
+        self.assertEqual(rep["sites"]["source"]["property_id"], "571005029")
         eco = rep["sites"]["eco"]
         self.assertEqual(eco["clean_summary"]["activeUsers"], 200)
         self.assertEqual(eco["clean_summary"]["avgEngagementSeconds"], 43.0)

@@ -719,7 +719,7 @@ function createAssetsFetcher(siteDir = BS_SITE) {
           return new Response(
             JSON.stringify({
               site: "buysomething",
-              measurementId: "G-FZXLMBB5QB",
+              measurementId: "G-0Z9Z1D3R98",
               hosts: ["source.agiscorecard.com"],
               version: "dev",
               records: [],
@@ -1061,12 +1061,13 @@ async function withBrowserHarness(opts, fn) {
 
       if (u.hostname === "www.googletagmanager.com") {
         gaHits.push({ kind: "tag", url: req.url() });
+        const reqTid = u.searchParams.get("id") || "G-0Z9Z1D3R98";
         const mockTag = `
           const send = (a) => {
             if (a && a[0] === 'event') {
               const evName = a[1] || '';
               const params = a[2] || {};
-              fetch('https://www.google-analytics.com/g/collect?tid=G-FZXLMBB5QB&en=' + encodeURIComponent(evName) + '&dl=' + encodeURIComponent(params.page_location || ''), {
+              fetch('https://www.google-analytics.com/g/collect?tid=${reqTid}&en=' + encodeURIComponent(evName) + '&dl=' + encodeURIComponent(params.page_location || ''), {
                 method: 'POST',
                 body: JSON.stringify(params),
               }).catch(() => {});

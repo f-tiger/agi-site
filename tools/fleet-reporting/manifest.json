@@ -65,6 +65,20 @@
       "measurement_id": "G-HT123LQLP7",
       "connection_status": "google_readonly_access_must_verify_each_run",
       "timezone": null
+    },
+    {
+      "name": "SiteReady",
+      "property_id": "569305475",
+      "measurement_id": "G-PJXS6PG6EG",
+      "connection_status": "google_readonly_access_must_verify_each_run",
+      "timezone": null
+    },
+    {
+      "name": "BuySomething",
+      "property_id": "571005029",
+      "measurement_id": "G-0Z9Z1D3R98",
+      "connection_status": "google_readonly_access_must_verify_each_run",
+      "timezone": null
     }
   ],
   "sources": [
@@ -1445,6 +1459,28 @@
       "reason": "No verified public aggregate endpoint in the reporting manifest."
     },
     {
+      "id": "siteready",
+      "hostname": "siteready.agiscorecard.com",
+      "canonical_url": "https://siteready.agiscorecard.com/",
+      "site_kind": "canonical",
+      "source_paths": [
+        "tools/fleet-account/config.mjs",
+        "tools/fleet-analytics/registry.json"
+      ],
+      "ga4": {
+        "property_id": "569305475",
+        "measurement_id": "G-PJXS6PG6EG",
+        "mapping_status": "registry_configured_not_backend_verified",
+        "source_paths": [
+          "tools/fleet-analytics/registry.json"
+        ],
+        "backend_receipt": "must_verify_each_report"
+      },
+      "aggregate_source_ids": [],
+      "coverage_status": "uncovered",
+      "reason": "No verified public aggregate endpoint in the reporting manifest."
+    },
+    {
       "id": "buysomething",
       "hostname": "source.agiscorecard.com",
       "canonical_url": "https://source.agiscorecard.com/",
@@ -1455,8 +1491,8 @@
         "tools/fleet-analytics/registry.json"
       ],
       "ga4": {
-        "property_id": "541489054",
-        "measurement_id": "G-FZXLMBB5QB",
+        "property_id": "571005029",
+        "measurement_id": "G-0Z9Z1D3R98",
         "mapping_status": "registry_configured_not_backend_verified",
         "source_paths": [
           "tools/fleet-analytics/registry.json"

@@ -22,7 +22,7 @@ from google_ga4 import DATA, GoogleReader, ReadFailure  # noqa: E402
 
 FLAGSHIP_SITES = (
     {"id": "agi", "property_id": "541489054", "hosts": ("agiscorecard.com",)},
-    {"id": "source", "property_id": "541489054", "hosts": ("source.agiscorecard.com",)},
+    {"id": "source", "property_id": "571005029", "hosts": ("source.agiscorecard.com",)},
     {"id": "eco", "property_id": "544688614", "hosts": ("getecoback.com", "www.getecoback.com")},
     {"id": "bpj", "property_id": "547077892", "hosts": ("baipiaoji.com", "www.baipiaoji.com")},
     {"id": "tds", "property_id": "547130808", "hosts": ("thedollscout.com", "www.thedollscout.com")},

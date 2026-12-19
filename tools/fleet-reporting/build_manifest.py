@@ -25,6 +25,8 @@ PROPERTIES = [
     ("AIChain", "541485670", None),
     ("Zaoqi", "541626444", None),
     ("ListingLift", "545196738", "G-HT123LQLP7"),
+    ("SiteReady", "569305475", "G-PJXS6PG6EG"),
+    ("BuySomething", "571005029", "G-0Z9Z1D3R98"),
 ]
 PROPERTY_BY_MEASUREMENT = {m: p for _, p, m in PROPERTIES if m}
 WEB3 = ["web3", "reconcile", "evidence", "route", "protocol", "permit", "compute", "incentives", "proof", "calls", "disclosures"]

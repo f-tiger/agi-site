@@ -99,8 +99,9 @@ class GoogleTests(unittest.TestCase):
         manifest = build_manifest.build()
         with patch.object(ga, 'GoogleReader', side_effect=ga.ReadFailure('google_readonly_credentials_missing_or_invalid')):
             result = ga.collect_ga4(manifest)
-        self.assertEqual(len(result['properties']), 8)
-        self.assertEqual(len(result['sites']), 58)
+        self.assertEqual(len(result['properties']), 10)
+        self.assertIn('571005029', result['properties'])
+        self.assertEqual(len(result['sites']), 59)
         self.assertTrue(all(s['status'] in ('failure', 'unmapped') for s in result['sites']))
         text = render_ga4(result)
         self.assertIn('未知', text)
@@ -115,7 +116,7 @@ class GoogleTests(unittest.TestCase):
         reader.report.return_value = {'status': 'success', 'rows': [], 'pages': []}
         result = ga.collect_ga4(manifest, reader)
         self.assertEqual(result['discovery']['status'], 'failure')
-        self.assertEqual(sum(p['status'] == 'success' for p in result['properties'].values()), 8)
+        self.assertEqual(sum(p['status'] == 'success' for p in result['properties'].values()), 10)
         self.assertTrue(all(s['status'] in ('no_rows_returned', 'unmapped') for s in result['sites']))
 
     def test_shared_hosts_aliases_and_unknown_hosts_are_not_merged(self):
