@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-19T13:25:29Z",
+  "generated_at": "2026-12-19T13:35:45Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -117,8 +117,8 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-19T11:53:10.706Z",
-    "mode": "local",
+    "generated_at": "2026-12-19T13:04:05.793Z",
+    "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
     "p0_critical": 0,
