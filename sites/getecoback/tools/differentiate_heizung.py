@@ -692,6 +692,19 @@ def render_body(e, a):
     faq_html = "\n  ".join(f"<p><strong>{q}</strong><br>{ans}</p>" for q, ans in a["faqs"])
     related = "\n    ".join(f'<a href="{h}">{t}</a>' for h, t in a["related"])
     extra = "\n  ".join(f"<p>{p}</p>" for p in a["p_extra"])
+    rec_multi_labels = {
+        20: "600-W-Einzelpanel inkl. Thermostat (Könighaus P600 Eco) prüfen →",
+        25: "Einzeln schaltbares 600-W-Panel (Könighaus P600 Eco) prüfen →",
+        30: "600-W-Zonenpanel mit Steckdosenthermostat auf Amazon.de prüfen →",
+        40: "600-W-Panel für getrennte Stromkreise auf Amazon.de prüfen →",
+        50: "600-W-Zonenpanel für den Sitzplatz auf Amazon.de prüfen →",
+    }
+    if qm in rec_multi_labels:
+        rec_href = f"https://www.amazon.de/dp/B0BWFPKH28?tag={TAG}"
+        rec_label = rec_multi_labels[qm]
+    else:
+        rec_href = amazon(e["suchbegriff"])
+        rec_label = "Preis auf Amazon.de ansehen →"
     return f"""
   <h2>{a['h2_watt']}</h2>
   <p>{a['p_watt']}</p>
@@ -711,7 +724,7 @@ def render_body(e, a):
     <p style="margin:6px 0 0;font-size:11px;color:#8a99a6;">Anzeige · Affiliate-Link — für dich derselbe Preis</p>
     <p style="margin:8px 0 4px;">{a['p_rec']} Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.</p>
     <p style="margin:4px 0 8px;font-size:13.5px;"><span style="color:#177245;">{a['pro']}</span> &nbsp; <span style="color:#9a3412;">{a['con']}</span></p>
-    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{amazon(e['suchbegriff'])}" target="_blank" rel="sponsored nofollow noopener">Preis auf Amazon.de ansehen →</a>
+    <a style="display:inline-block;background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;" href="{rec_href}" target="_blank" rel="sponsored nofollow noopener">{rec_label}</a>
   </div>
   <p>{a['p_rec_note']}</p>
 

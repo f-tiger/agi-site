@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T23:06:03Z",
+  "generated_at": "2026-12-19T03:53:27Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
     "p0_critical": 0,
@@ -37,7 +37,7 @@
         {
           "path": "/feuchte-entfeuchtung.html",
           "dp_links": 18,
-          "search_links": 1
+          "search_links": 0
         },
         {
           "path": "/guide/heizkosten-vergleich-rechner.html",
@@ -47,12 +47,12 @@
         {
           "path": "/guide/luftentfeuchter-10-qm.html",
           "dp_links": 14,
-          "search_links": 2
+          "search_links": 1
         },
         {
           "path": "/guide/heizdecke-stromverbrauch.html",
           "dp_links": 2,
-          "search_links": 2
+          "search_links": 1
         },
         {
           "path": "/guide/lichterkette-stromkosten.html",
@@ -88,7 +88,7 @@
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
       "newest_sample_csv": "sample-2026-W51.csv",
-      "newest_sample_csv_age_days": 0.0
+      "newest_sample_csv_age_days": 0.5
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
@@ -145,5 +145,5 @@
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
     }
   ],
-  "gh_probe_checked": true
+  "gh_probe_checked": false
 }

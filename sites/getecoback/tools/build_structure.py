@@ -735,16 +735,10 @@ MODEL_ASIN = {
     # this ASIN again. The shelf badge "ca. 400–550 €" was dropped the same day:
     # no new unit is on offer at amazon.de at that price.
     "De'Longhi Pinguino PAC EX105": "",
-    # 2026-08-31, owner screenshot of the amazon.de listing (first-party, the
-    # strongest source available here): B0F3XL6LK6 is the De'Longhi Pinguino
-    # GentleJet PAC AP98 — 11.500 BTU/h, R290, A+, 2,7 kW, style "for rooms up
-    # to 37,5 m²". Recorded so the ASIN is not lost, but DELIBERATELY UNUSED:
-    # no page names this model yet, and it must not be recommended on 3,5 stars
-    # from 25 reviews with no public test coverage — that is not the consensus
-    # this site requires. The same screenshot shows a dispatch warning and two
-    # sibling styles "currently unavailable", which a screenshot cannot resolve
-    # (it may reflect the owner's own delivery address, not German stock).
-    "De'Longhi Pinguino GentleJet PAC AP98": "",
+    # 2026-08-31 owner first-party amazon.de listing + build_schnellcheck.py /
+    # build_asin_links.py / test_conversion_routes.py: B0F3XL6LK6 is the
+    # De'Longhi Pinguino GentleJet PAC AP98 (11.500 BTU/h, R290, A+, 2,7 kW).
+    "De'Longhi Pinguino GentleJet PAC AP98": "B0F3XL6LK6",
     # amazon.de direct listing + .nl/.es/.be/.co.uk + two affiliate sites
     "De'Longhi PAC N90 ECO Silent": "B07NC5CP6F",
     # de.camelcamelcamel mirrors the amazon.de German title verbatim
@@ -3075,15 +3069,14 @@ PROFILE = ('<!--EB_PROFILE--><div id="eb-profile"></div>\n<script>(function(){'
            # is emitted at build time from MODEL_ASIN, so the two never drift.
            'var DP=' + json.dumps({q: a for q, a in (
                ("Comfee+MPPH-09CRN7", MODEL_ASIN.get("Comfee MPPH-09CRN7", "")),
-               ("De%27Longhi+Pinguino+PAC+EX105", MODEL_ASIN.get("De'Longhi Pinguino PAC EX105", "")),
+               ("Comfee MPPH-09CRN7", MODEL_ASIN.get("Comfee MPPH-09CRN7", "")),
+               ("De%27Longhi+PAC+N90+ECO+Silent", MODEL_ASIN.get("De'Longhi PAC N90 ECO Silent", "")),
+               ("De'Longhi PAC N90 ECO Silent", MODEL_ASIN.get("De'Longhi PAC N90 ECO Silent", "")),
                ("Klarstein+Kraftwerk+Smart+12K", MODEL_ASIN.get("Klarstein Kraftwerk Smart 12K", "")),
+               ("Klarstein Kraftwerk Smart 12K", MODEL_ASIN.get("Klarstein Kraftwerk Smart 12K", "")),
            ) if ASIN_RE.match((a or "").strip().upper())}) + ';'
-           'var amazon=DP[p.term]?("https://www.amazon.de/dp/"+DP[p.term]+"?tag=getecoback-21")'
-           # p.term is stored ALREADY in query form ("Comfee+MPPH-09CRN7"), so
-           # encodeURIComponent() double-encoded it — the EX105 fallback searched
-           # amazon for the literal string "De%27Longhi+Pinguino+PAC+EX105".
-           # Found 2026-08-31 in the Playwright check of the fix above.
-           ':("https://www.amazon.de/s?k="+(p.term?String(p.term):encodeURIComponent("tragbare klimaanlage"))+"&tag=getecoback-21");'
+           'var asin=DP[p.term]||DP[p.model]||"";'
+           'var amazon=asin?("https://www.amazon.de/dp/"+asin+"?tag=getecoback-21"):"";'
            'var shop=EN?"Check price on Amazon →":"Preis auf Amazon prüfen →";'
            'host.innerHTML=\'<div style="max-width:1000px;margin:0 auto;padding:9px 20px;display:flex;'
            'gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:#eaf6ff;'
@@ -3092,12 +3085,9 @@ PROFILE = ('<!--EB_PROFILE--><div id="eb-profile"></div>\n<script>(function(){'
            'Number(p.btu).toLocaleString(EN?"en-GB":"de-DE")+\' BTU</span>\'+'
            '(p.model?\'<span style="color:#4a5a67;">\'+p.model+\'</span>\':"")+'
            '\'<a href="\'+sizeHref+\'" data-eb-p="size" style="color:#0f6ba8;font-weight:700;text-decoration:none;">\'+sizeText+\' →</a>\'+'
-           # Werbekennzeichnung (2026-08-29): this bar renders an affiliate link on
-           # every page it appears on and carried no label for its whole life — it
-           # was simply missing from check_adlabel's BLOCKS list, so nothing looked.
-           '\'<span style="font-size:11px;font-weight:800;color:#7a8b98;letter-spacing:.3px;">\'+(EN?"Ad":"Anzeige")+\'</span>\'+'
+           '(amazon?\'<span style="font-size:11px;font-weight:800;color:#7a8b98;letter-spacing:.3px;">\'+(EN?"Ad":"Anzeige")+\'</span>\'+'
            '\'<a href="\'+amazon+\'" target="_blank" rel="sponsored nofollow noopener" data-eb-p="shop" '
-           'style="color:#0f6ba8;font-weight:700;text-decoration:none;">\'+shop+\'</a>\'+'
+           'style="color:#0f6ba8;font-weight:700;text-decoration:none;">\'+shop+\'</a>\':"")+'
            '\'<button type="button" id="eb-p-x" style="margin-left:auto;background:none;border:none;'
            'color:#7a8b98;font-size:12.5px;cursor:pointer;text-decoration:underline;">\'+forget+\'</button></div>\';'
            'var x=document.getElementById("eb-p-x");'

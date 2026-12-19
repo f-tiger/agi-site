@@ -31,6 +31,54 @@ def inject_winter_entry(s, name):
   s=s[:match.start()]+block+s[match.start():]
  return s
 
+INDEX_BRIDGE_WINTER_HUB = (
+ '<!--EB_INDEX_CRAWL_BRIDGE--><aside style="max-width:1000px;margin:18px auto 22px;padding:16px 18px;border:1.5px solid #0a4d7a;border-left:5px solid #065f46;border-radius:12px;background:#f4fbf8;box-sizing:border-box;">'
+ '<strong style="display:block;color:#064e3b;margin-bottom:6px;">⚡ Direkt zu den meistgenutzten Stromverbrauch- &amp; Heizkosten-Rechnern</strong>'
+ '<p style="margin:0 0 8px;font-size:14.5px;color:#1e293b;">Reale kWh-Kosten mit eigenem Arbeitspreis berechnen und geprüfte Einzelmodelle vergleichen:</p>'
+ '<p style="margin:0;font-size:14.5px;line-height:1.65;">'
+ '🔥 <a href="/guide/heizkosten-vergleich-rechner.html" style="font-weight:700;">Heizkosten-Vergleichsrechner (444 € vs. 148 € COP)</a> · '
+ '📐 <a href="/guide/infrarotheizung-watt-rechner.html" style="font-weight:700;">Infrarotheizung Stromverbrauch &amp; Watt-Rechner</a> · '
+ '💧 <a href="/guide/luftentfeuchter-dauerbetrieb-stromkosten.html" style="font-weight:700;">Luftentfeuchter Stromverbrauch (Dauerbetrieb)</a> · '
+ '📊 <a href="/guide/luftentfeuchter-stromkosten-3-jahre-tco.html" style="font-weight:700;">Luftentfeuchter 3-Jahres-Stromkosten</a> · '
+ '🏠 <a href="/guide/heizung-20-qm.html" style="font-weight:700;">20 m²</a> / '
+ '<a href="/guide/heizung-30-qm.html" style="font-weight:700;">30 m²</a> / '
+ '<a href="/guide/heizung-40-qm.html" style="font-weight:700;">40 m²</a> / '
+ '<a href="/guide/heizung-50-qm.html" style="font-weight:700;">50 m² Heizleistung</a> · '
+ '🧱 <a href="/guide/infrarotheizung-gegen-schimmel.html" style="font-weight:700;">Infrarot gegen Schimmel (Taupunkt-Check)</a> · '
+ '🚐 <a href="/guide/wohnmobil-feuchtigkeit-winter.html" style="font-weight:700;">Wohnmobil Winterfeuchte</a>'
+ '</p></aside><!--/EB_INDEX_CRAWL_BRIDGE-->\n'
+)
+
+INDEX_BRIDGE_HEIZUNG_20 = (
+ '<!--EB_INDEX_CRAWL_BRIDGE--><aside style="margin:16px 0 18px;padding:15px 17px;border:1.5px solid #0a4d7a;border-left:5px solid #065f46;border-radius:12px;background:#f4fbf8;box-sizing:border-box;">'
+ '<strong style="display:block;color:#064e3b;margin-bottom:5px;">🧮 20-m²-Schnellrechner: Heizkosten, Infrarot-Stromverbrauch &amp; Schlafzimmer-Feuchte</strong>'
+ '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#1e293b;">'
+ '🔥 <a href="/guide/heizkosten-vergleich-rechner.html" style="font-weight:700;">Heizlüfter vs. Infrarot vs. Klima-COP vergleichen →</a> · '
+ '⚡ <a href="/guide/infrarotheizung-watt-rechner.html" style="font-weight:700;">Infrarotheizung Stromverbrauch &amp; Watt-Bedarf →</a> · '
+ '💧 <a href="/guide/luftentfeuchter-dauerbetrieb-stromkosten.html" style="font-weight:700;">Luftentfeuchter Stromverbrauch bei Kondenswasser →</a> · '
+ '📌 <a href="/guide/koenighaus-p600-eco-infrarotheizung-test.html" style="font-weight:700;">Könighaus P600 Eco (600 W) Check →</a> · '
+ '🧱 <a href="/guide/infrarotheizung-gegen-schimmel.html" style="font-weight:700;">Infrarot gegen Schimmel prüfen →</a>'
+ '</p></aside><!--/EB_INDEX_CRAWL_BRIDGE-->\n'
+)
+
+
+def inject_indexed_hub_bridges():
+ hub_p=SITE/'winter-energiesparen.html'
+ if hub_p.is_file():
+  s=re.sub(r'<!--EB_INDEX_CRAWL_BRIDGE-->.*?<!--/EB_INDEX_CRAWL_BRIDGE-->\n?','',hub_p.read_text(),flags=re.S)
+  anchor='<h2 id="aufgaben">'
+  if anchor in s:
+   s=s.replace(anchor,INDEX_BRIDGE_WINTER_HUB+anchor,1)
+   hub_p.write_text(s)
+ h20_p=SITE/'guide/heizung-20-qm.html'
+ if h20_p.is_file():
+  s=re.sub(r'<!--EB_INDEX_CRAWL_BRIDGE-->.*?<!--/EB_INDEX_CRAWL_BRIDGE-->\n?','',h20_p.read_text(),flags=re.S)
+  anchor='<!--EB_MODELS-->'
+  if anchor in s:
+   s=s.replace(anchor,INDEX_BRIDGE_HEIZUNG_20+anchor,1)
+   h20_p.write_text(s)
+
+
 def main():
  from build_winter_guides import PAGES
  from demand_tools import inject
@@ -40,5 +88,6 @@ def main():
  for name in TARGETS:
   p=SITE/name
   p.write_text(inject_winter_entry(p.read_text(),name))
- print('Winter paths linked from',len(TARGETS),'existing entries.')
+ inject_indexed_hub_bridges()
+ print('Winter paths linked from',len(TARGETS),'existing entries + 2 Google-indexed crawl hubs.')
 if __name__=='__main__':main()

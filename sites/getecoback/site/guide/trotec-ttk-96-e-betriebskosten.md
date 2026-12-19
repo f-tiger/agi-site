@@ -4,35 +4,11 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-96-e-betriebskosten.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
-
 Herstellerdaten → eigene Entscheidung
 
 # TTK 96 E: Stromkosten und Tank richtig einschätzen
-
 Veröffentlicht: 2026-10-28 · Inhaltlich aktualisiert: 2026-12-05
 Die Herstellerangabe von 720 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 5,76 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 2,02 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
-
-## Stromkosten für dein Nutzungsszenario
-Zwei Auswahlen genügen. Die Beispielrechnung verwendet keine automatisch ermittelten Tarif- oder Nutzungsdaten.
-Beispiel: 8 h · 0,35 €/kWh
-
-###
-
-Ergebnis freiwillig kopieren
-
-### Beispielwerte ohne JavaScript
-Nur Beispiel: konstant Herstellerleistung und 0,35 €/kWh; 30 Tage mit gleicher Laufzeit. Kein aktueller Tarif und keine Prognose.
-
-| pro Tag | Energie/Tag | Kosten/Tag | 30 Tage |
-| --- | --- | --- | --- |
-| 4 h | 2,88 kWh | 1,01 € | 30,24 € |
-| 8 h | 5,76 kWh | 2,02 € | 60,48 € |
-| 12 h | 8,64 kWh | 3,02 € | 90,72 € |
-
-Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.
-Deine Auswahl bleibt im Browser. Es werden keine Laufzeit-, Tarif- oder Modellantworten übertragen. Kein Konto nötig. Teilen kopiert Text; es veröffentlicht nichts automatisch.
-Auch ohne JavaScript stehen Rechenbeispiele, Auswahlkriterien, Herstellerquellen und Grenzen vollständig auf dieser Seite.
 
 ## Was der Leistungswert bedeutet
 Formel: Watt ÷ 1000 × Stunden × Preis pro kWh = Kosten.

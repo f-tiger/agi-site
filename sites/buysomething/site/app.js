@@ -177,9 +177,23 @@
 
   function openModal(p) {
     sr("pick_open", p && (p.id || p.name) || "");
+    const escHtml = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
     const lc = LIFECYCLE_LABELS[p.lifecycle];
     const tier = TIER_LABELS[p.tier];
     const certList = (arr) => arr.length ? arr.map((c) => `<span class="badge">${c}</span>`).join(" ") : '<span class="badge">Not targeted</span>';
+    const midExwRaw = mid(p.price1688);
+    const midRetailRaw = mid(p.retailPrice);
+    const midExwInput = +midExwRaw.toFixed(2);
+    const midRetailInput = +midRetailRaw.toFixed(2);
+    const tariffPct = Math.round((p.tariffUS || 0) * 100);
+    const freightUnit = +p.freightUnit || 0;
+    const estDutyUnit = midExwInput * (tariffPct / 100);
+    const estLandedUnit = (midExwInput * (1 + tariffPct / 100) + freightUnit) * 1.05;
+    const estMarginPct = ((midRetailInput > 0 ? (midRetailInput - estLandedUnit) / midRetailInput : 0) * 100).toFixed(0);
+    const ppMeta = PASSPORTS && PASSPORTS.picks && PASSPORTS.picks[p.id];
+    const s301Note = ppMeta && ppMeta.general_rate
+      ? `HTS ${ppMeta.heading || ppMeta.candidate} (${ppMeta.general_rate} MFN) + Section 301 stack`
+      : "MFN + Section 301 2026 stack";
     modalBody.innerHTML = `
       <div class="modal-head">
         <div class="modal-emoji">${p.emoji}</div>
@@ -272,13 +286,17 @@
         <h4>💡 Buyer tip</h4>
         <p>${p.buyerTip}</p>
       </div>
-      <div class="modal-section modal-cta-box" style="margin-top:14px;padding:14px;border:1px solid rgba(255,90,60,0.45);border-radius:12px;background:rgba(255,90,60,0.08);">
-        <h4 style="margin-bottom:6px;">🚀 Export &amp; verify this SKU</h4>
-        <p style="font-size:0.86rem;color:var(--text-dim);margin-bottom:10px;">Download the free 10-SKU 1688/US landed-cost CSV sample, unlock this week's full validated spreadsheet ($29), or run a custom Section 301 &amp; CBP compliance audit ($39).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 13px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.84rem;text-decoration:none;">Unlock Full Weekly Pack ($29) →</a>
-          <a href="/packs/sample-2026-W51.csv" data-sr-modal-cta="sample" style="display:inline-block;padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.84rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
-          <a href="/tradetwin#pricing" data-sr-modal-cta="tradetwin" style="display:inline-block;padding:8px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.45);background:transparent;color:var(--gold);font-weight:600;font-size:0.84rem;text-decoration:none;">Audit Supplier &amp; Tariffs ($39)</a>
+      <div class="modal-section modal-cta-box" data-sr-inline-checkout="1" style="margin-top:14px;padding:15px;border:1px solid rgba(255,90,60,0.5);border-radius:12px;background:rgba(255,90,60,0.09);">
+        <h4 style="margin-bottom:6px;">🚀 Instant Checkout &amp; Duty Proof — ${escHtml(p.name)}</h4>
+        <p class="modal-duty-proof" style="font-size:0.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:9px;line-height:1.5;">
+          <strong>Instant Duty &amp; Margin Proof (${escHtml(p.name)}):</strong> Midpoint EXW <strong>${money(midExwRaw)}</strong> + <strong>${tariffPct}%</strong> US tariff (${money(estDutyUnit)}/unit · ${escHtml(s301Note)}) + ${money(freightUnit)} freight &amp; 5% misc &rarr; est. landed <strong>${money(estLandedUnit)}/unit</strong> vs. <strong>${money(midRetailRaw)}</strong> midpoint retail (<strong>${estMarginPct}%</strong> est. gross margin).
+        </p>
+        <p style="font-size:0.83rem;color:var(--text-dim);margin-bottom:11px;">Unlocking delivers verified <strong>1688 factory keywords</strong>, <strong>USITC HTS &amp; Section 301 breakdown</strong>, CPSC 12-month recall radar &amp; the <strong>full 31-SKU CSV + JSON pack</strong> instantly via Card / Apple Pay (one-time, zero subscription).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a href="/api/creem/checkout?sku=pack" data-sr-modal-cta="creem_pack_direct" style="display:inline-block;padding:9px 14px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.85rem;text-decoration:none;">Instant Card Checkout — Full 31-SKU Pack ($29) →</a>
+          <a href="/api/creem/checkout?sku=tradetwin" data-sr-modal-cta="creem_tradetwin_direct" style="display:inline-block;padding:9px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.1);color:var(--gold);font-weight:700;font-size:0.84rem;text-decoration:none;">50-SKU Tariff Audit Pass ($39)</a>
+          <a href="/packs/sample-2026-W51.csv" download data-sr-modal-cta="sample" style="display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
+          <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text-dim);font-weight:600;font-size:0.81rem;text-decoration:none;">Pack Overview &amp; Sample Dossier</a>
         </div>
       </div>`;
 

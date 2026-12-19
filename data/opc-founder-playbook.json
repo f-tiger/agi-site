@@ -4,12 +4,12 @@
  "sre_budget_cap_pct": 20,
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
- "playbook_id": "rainmaker-v30-2026-12-18",
- "generated_at": "2026-12-18T23:06:07Z",
+ "playbook_id": "rainmaker-v30-2026-12-19",
+ "generated_at": "2026-12-19T03:53:27Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
-  "charter_id": "moss-2026-12-18-v31-full-autonomy",
-  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+  "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_weights_pct": {
    "E1_getecoback_de_au": 35,
@@ -30,8 +30,8 @@
   "eu_en301549_and_bfsg": {
    "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
    "effective_date": "2026-12-16",
-   "today_utc": "2026-12-18",
-   "days_remaining": -2,
+   "today_utc": "2026-12-19",
+   "days_remaining": -3,
    "urgency_index": "ENFORCED_POST_DEADLINE",
    "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
    "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
@@ -48,7 +48,7 @@
   "eu_battery_dpp_2023_1542": {
    "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
    "effective_date": "2027-02-18",
-   "days_remaining": 62,
+   "days_remaining": 61,
    "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
    "engineering_status": "CONVERSION_UNLOCKED under V30 MOSS 5-Engine governance: 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499), pre-checkout GS1 QR proof bar + $79/$499 upgrade rescue, SiteFooter EU crawl hub, and 6h Telegram radar deployed; measure human_icp_buyer -> paid conversion honestly.",
    "verified_external_references": [
@@ -362,8 +362,8 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "moss_ceo_charter": {
-   "charter_id": "moss-2026-12-18-v31-full-autonomy",
-   "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+   "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
    "mode": "FULL_AUTONOMOUS_EXECUTION",
    "engine_weights_pct": {
     "E1_getecoback_de_au": 35,
@@ -421,7 +421,7 @@
    {
     "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Verify mid-day D1 rollover (yesterday=49.6% pre-c9396c0 -> today_pace=54.0% at 14.56h; baipiaoji-hits=1,200,999 yday/309,665 today, ecoback-events=739,621 today, dollscout-events=149,456 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-luftbefeuchter-1220 (2026-12-20, T-2d)."
+    "summary": "Verify mid-day D1 rollover (yesterday=49.6% pre-c9396c0 -> today_pace=54.0% at 14.56h; baipiaoji-hits=1,200,999 yday/309,665 today, ecoback-events=739,621 today, dollscout-events=149,456 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-luftbefeuchter-1220 (2026-12-20, T-1d)."
    },
    {
     "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -454,7 +454,7 @@
     "id": "eco-luftbefeuchter-1220",
     "site": "getecoback",
     "due": "2026-12-20",
-    "days_remaining": 2,
+    "days_remaining": 1,
     "metric": "/guide/luftbefeuchter-ratgeber.html 28d 真人 pv + affiliate_click(窗口覆盖该词 12 月峰值)",
     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
    }
@@ -472,7 +472,7 @@
     "id": "eco-luftbefeuchter-1220",
     "site": "getecoback",
     "due": "2026-12-20",
-    "days_remaining": 2,
+    "days_remaining": 1,
     "metric": "/guide/luftbefeuchter-ratgeber.html 28d 真人 pv + affiliate_click(窗口覆盖该词 12 月峰值)",
     "threshold": "真人 pv ≥50 或 affiliate_click ≥5"
    }
@@ -974,7 +974,7 @@
   "pending_casebook_candidates": 3
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-18T23:06:03Z",
+  "generated_at": "2026-12-19T03:53:27Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,

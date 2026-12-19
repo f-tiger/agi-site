@@ -4,34 +4,11 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/meaco-meacodry-arete-one-10l-running-cost.html
 
-Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
-
 Manufacturer figures → your decision
 
 # MeacoDry Arete® One 10L: running cost and tank planning
 Published: 2026-10-19 · Content updated: 2026-10-19
 At the manufacturer’s stated 151 W, eight hours at a constant draw would use 1.21 kWh. With the chosen example assumption of £0.35/kWh, that is £0.42 a day. This is a calculation scenario, not a home measurement or a promise for your room.
-
-## Electricity costs for your scenario
-Choose two presets. Example tariffs and run times are not automatically obtained from your household.
-Example: 8 h · £0.35/kWh
-
-###
-
-Copy the result to share voluntarily
-
-### Examples available without JavaScript
-Example only: constant manufacturer power and £0.35/kWh; 30 days at the same daily run time. Not a current tariff or forecast.
-
-| per day | Energy/day | Cost/day | 30 days |
-| --- | --- | --- | --- |
-| 4 h | 0.60 kWh | £0.21 | £6.34 |
-| 8 h | 1.21 kWh | £0.42 | £12.68 |
-| 12 h | 1.81 kWh | £0.63 | £19.03 |
-
-Formula: watts ÷ 1000 × hours × price per kWh = cost.
-Your choices stay in this browser. No run-time, tariff or model answers are transmitted. No account required. Sharing copies text; it does not post anything automatically.
-Without JavaScript, this page still includes worked examples, selection criteria, manufacturer sources and limitations.
 
 ## What the power figure means
 Formula: watts ÷ 1000 × hours × price per kWh = cost.

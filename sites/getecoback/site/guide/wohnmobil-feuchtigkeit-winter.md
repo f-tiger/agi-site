@@ -12,6 +12,8 @@ Im Standwinter entsteht Kondenswasser dort, wo die verbliebene Luftfeuchte auf k
 ## Warum es im abgestellten Camper tropft
 
 Ein Wohnmobil ist ein kleiner, dicht gebauter Raum mit viel kalter Außenhaut: Fensterrahmen, Aufbauecken, Metallteile. Kühlt das Fahrzeug aus, sinkt die Temperatur dieser Flächen unter den **Taupunkt** der Innenluft — und genau dort schlägt sich Wasser nieder. Es braucht dafür keine offensichtliche Feuchtequelle: Restfeuchte in Polstern, Matratzen und Holz reicht, und im unbewegten, unbesuchten Fahrzeug hat der Schimmel Ruhe zum Wachsen.
+**Taupunkt & Winter-Maximalfeuchte im Camper kontrollieren — TFA COMFORT CONTROL 30.5011**Speichert Min-/Max-Werte zwischen den Kontrollbesuchen und zeigt die Taupunkt-Kondensationsgrenze.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 Das ist dieselbe Physik wie an einer kalten Kellerwand — deshalb funktioniert unser [Taupunkt-Check](https://getecoback.com/guide/keller-lueften-sommer.html) auch hier: Er sagt dir, ab welcher Flächentemperatur deine Innenluft kondensiert.
 

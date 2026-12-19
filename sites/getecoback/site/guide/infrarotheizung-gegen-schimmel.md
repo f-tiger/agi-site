@@ -6,6 +6,9 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/infrarotheizung-geg
 
 ## Was die Rechnung beantwortet
 Bei gleichem Wasserdampfgehalt ist die relative Feuchte an einer kalten Oberfläche höher als an einer warmen. Die Magnus-Näherung verbindet Raumtemperatur, Raumluftfeuchte und die gemessene Oberflächentemperatur. Bei 20 °C Raumluft und 55 % relativer Feuchte ergeben sich an einer 14 °C kalten Fläche etwa 80 %, an einer 17 °C warmen Fläche etwa 66 %.
+**Taupunkt & Feuchteverlauf an der kalten Wand prüfen — TFA COMFORT CONTROL 30.5011**Zeigt Taupunkt (°C), Min-/Max-Werte und akustischen/optischen Schimmelalarm vor dem Gerätekauf.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
 **Eine bestrahlte oder beheizte Wand kann wärmer als die Raumluft sein.** Die frühere Annahme einer festen Obergrenze auf Raumtemperatur ist falsch. Ebenso gibt es keine allgemeine 60-%-Raumluftgrenze, oberhalb derer Erwärmung physikalisch wirkungslos wäre.
 
 **Deine Wand, deine Zahl**

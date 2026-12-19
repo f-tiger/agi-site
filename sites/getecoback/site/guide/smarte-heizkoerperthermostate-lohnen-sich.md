@@ -31,7 +31,6 @@ Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Am
 Grundlage: [Verbraucherzentrale zur Thermostatregelung](https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizkosten-sparen-thermostat-richtig-einstellen-und-wechseln-7940) (Quellenstand 4. Oktober 2026). Modell- und Paketquellen stehen bei den jeweiligen Geräten.
 
 Vor dem Kauf · zwei Auswahlen, keine Texteingabe
-**Technische Übersicht:** Maßvergleich am Ventilflansch: Vor der Thermostat-Bestellung alten Kopf abnehmen und Außendurchmesser sowie Kerben prüfen (Quellen: Danfoss / tado° / AVM Montageunterlagen).
 
 ## Welcher Thermostatkopf passt zu meinem Ventil?
 

@@ -1947,4 +1947,123 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
   }
 }
 
+// 15. PAIN-E4-MODAL-INLINE-CREEM-001: openModal(p) inline duty/margin proof + 1-click direct Creem checkout + sanitized checkout_quote_click beacons
+{
+  const passportsJson = JSON.parse(fs.readFileSync(path.join(SITE, "passports.json"), "utf8"));
+  const recallsJson = JSON.parse(fs.readFileSync(path.join(SITE, "recalls.json"), "utf8"));
+  const modalBeacons = [];
+  const makeModalEl = (tag = "div") => {
+    const listeners = {};
+    const children = [];
+    const el = {
+      tagName: tag.toUpperCase(),
+      className: "",
+      textContent: "",
+      value: "",
+      checked: false,
+      hidden: false,
+      style: {},
+      dataset: {},
+      children,
+      _innerHTML: "",
+      get innerHTML() { return this._innerHTML; },
+      set innerHTML(v) { this._innerHTML = String(v); children.length = 0; },
+      appendChild(ch) { children.push(ch); return ch; },
+      addEventListener(ev, fn) { (listeners[ev] ||= []).push(fn); },
+      dispatch(ev) { for (const fn of listeners[ev] || []) fn({ target: el }); },
+      querySelectorAll(sel) {
+        if (sel === "[data-sr-modal-cta]") {
+          const out = [];
+          const re = /<a\s+([^>]*data-sr-modal-cta="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g;
+          let m;
+          while ((m = re.exec(this._innerHTML))) {
+            const hrefMatch = m[1].match(/href="([^"]+)"/);
+            const a = makeModalEl("a");
+            a.dataset.srModalCta = m[2];
+            a.href = hrefMatch ? hrefMatch[1] : "";
+            a.textContent = m[3];
+            out.push(a);
+          }
+          this._ctas = out;
+          return out;
+        }
+        return [];
+      },
+    };
+    return el;
+  };
+  const modalEls = {};
+  for (const id of ["productGrid", "trackChips", "searchInput", "sortSelect", "hideSaturated", "emptyState", "modalBackdrop", "modalBody", "modalClose", "statSpread", "statCount", "statTracks", "trendsUpdated", "cQty", "cExw", "cFreight", "cTariff", "cRetail", "rLanded", "rMultiple", "rMargin", "rTotal"]) {
+    modalEls[id] = makeModalEl("div");
+  }
+  modalEls.sortSelect.value = "trend";
+  const modalCtx = {
+    console,
+    setTimeout,
+    encodeURIComponent,
+    window: {},
+    location: { pathname: "/", hostname: "source.agiscorecard.com" },
+    navigator: { sendBeacon(url, body) { modalBeacons.push({ url, body: JSON.parse(body) }); return true; } },
+    document: {
+      body: { style: {} },
+      getElementById(id) {
+        if (["cQty", "cExw", "cFreight", "cTariff", "cRetail"].includes(id)) {
+          const m = modalEls.modalBody.innerHTML.match(new RegExp(`id="${id}"[^>]*value="([^"]+)"`));
+          if (m) modalEls[id].value = m[1];
+        }
+        return modalEls[id] || null;
+      },
+      createElement(t) { return makeModalEl(t); },
+      addEventListener() {},
+    },
+    fetch(url) {
+      if (url === "/passports.json") return Promise.resolve({ ok: true, json: () => Promise.resolve(passportsJson) });
+      if (url === "/recalls.json") return Promise.resolve({ ok: true, json: () => Promise.resolve(recallsJson) });
+      return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+    },
+  };
+  modalCtx.window = modalCtx;
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, "data.js"), "utf8"), modalCtx);
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, "app.js"), "utf8"), modalCtx);
+  await new Promise((r) => setTimeout(r, 20));
+
+  for (const [skuId, skuName, exwStr, landedStr, retailStr, marginStr] of [
+    ["veg-chopper", "14-in-1 Vegetable Chopper", "$2.90", "$4.68", "$30", "84%"],
+    ["led-mask", "Red-Light LED Therapy Mask", "$21", "$30.59", "$194", "84%"],
+  ]) {
+    const card = modalEls.productGrid.children.find((c) => c.innerHTML.includes(skuName));
+    card.onclick();
+    const html = modalEls.modalBody.innerHTML;
+    const ctas = modalEls.modalBody._ctas || [];
+    modalBeacons.length = 0;
+    for (const c of ctas) c.dispatch("click");
+    ok(
+      `openModal(${skuId}) renders data-sr-inline-checkout="1", exact landed/margin proof (${exwStr} EXW -> ${landedStr} landed vs ${retailStr} retail = ${marginStr}), direct Creem $29/$39 links, and 4 sanitized checkout_quote_click beacons`,
+      html.includes('data-sr-inline-checkout="1"') &&
+        html.includes(`Instant Duty &amp; Margin Proof (${skuName}):`) &&
+        html.includes(`Midpoint EXW <strong>${exwStr}</strong>`) &&
+        html.includes(`est. landed <strong>${landedStr}/unit</strong>`) &&
+        html.includes(`<strong>${retailStr}</strong> midpoint retail (<strong>${marginStr}</strong> est. gross margin)`) &&
+        modalEls.rLanded.textContent === landedStr &&
+        modalEls.rMargin.textContent === marginStr &&
+        ctas.length === 4 &&
+        ctas[0].dataset.srModalCta === "creem_pack_direct" &&
+        ctas[0].href === "/api/creem/checkout?sku=pack" &&
+        ctas[1].dataset.srModalCta === "creem_tradetwin_direct" &&
+        ctas[1].href === "/api/creem/checkout?sku=tradetwin" &&
+        ctas[2].dataset.srModalCta === "sample" &&
+        ctas[2].href === "/packs/sample-2026-W51.csv" &&
+        ctas[3].dataset.srModalCta === "pack" &&
+        ctas[3].href === `/packs?pick=${skuId}#buyBtn` &&
+        JSON.stringify(modalBeacons.map((b) => `${b.body.n}|${b.body.l}`)) ===
+          JSON.stringify([
+            `checkout_quote_click|modal:${skuId}:creem_pack_direct`,
+            `checkout_quote_click|modal:${skuId}:creem_tradetwin_direct`,
+            `checkout_quote_click|modal:${skuId}:sample`,
+            `checkout_quote_click|modal:${skuId}:pack`,
+          ])
+    );
+  }
+}
+
 console.log(`\nall ${passed} TradeTwin assertions pass`);

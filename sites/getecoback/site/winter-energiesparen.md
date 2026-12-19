@@ -22,6 +22,18 @@ Canonical (HTML, zitierfähig): https://getecoback.com/winter-energiesparen.html
 - [Homeoffice im Winter: warm bleiben, Kosten prüfen Eine warme Person und ein ausreichend beheizter Raum sind zwei unterschiedliche Ziele. Plane zuerst den Arbeitsplatz; entscheide dann, ob zusätzliche Wärme überhaupt nötig ist.](https://getecoback.com/guide/homeoffice-warm-bleiben.html)
 - [Lichterketten zu Weihnachten: Stromkosten mit Timer Auch wenn die Lichter kürzer leuchten, kann die Stromrechnung steigen. Vergleiche den eingesparten Lampenstrom mit dem Eigenverbrauch deiner Zeitschaltuhr.](https://getecoback.com/guide/lichterkette-stromkosten.html)
 
+## Geprüfte Einzelmodell-Checks & Betriebskosten
+
+- [Könighaus P600 Eco (600 W) Zonenwärme-Stromkosten mit Steckdosenthermostat bei 29,4–37 ct/kWh.](https://getecoback.com/guide/koenighaus-p600-eco-infrarotheizung-test.html)
+- [Schmidbauer Infrarotheizung Leistungsklassen, Betriebskosten und Einordnung im Vergleich.](https://getecoback.com/guide/schmidbauer-infrarotheizung-test.html)
+- [Meaco DD8L Junior (10 °C Keller) Adsorptionsentfeuchter ohne Kompressor für kalte Keller & Camper.](https://getecoback.com/guide/meaco-dd8l-junior-test.html)
+- [MeacoDry Arete One 12L & 20L Herstellerdaten, reale Wattaufnahme und Geräuschwerte im Wohnraum.](https://getecoback.com/guide/meacodry-arete-one-test.html)
+- [Trotec Luftentfeuchter (TTK & TTR) Kompressor vs. Adsorption im Test-Überblick nach Raumgröße.](https://getecoback.com/guide/trotec-luftentfeuchter-test.html)
+- [Pro Breeze Luftentfeuchter Wann Peltier versagt und ab welcher Klasse ein Kompressor lohnt.](https://getecoback.com/guide/pro-breeze-luftentfeuchter-test.html)
+- [Midea PortaSplit Alternativen Reale Split- und Effizienz-Alternativen bei Lieferengpässen.](https://getecoback.com/guide/midea-portasplit-ausverkauft-alternativen.html)
+- [Heizlüfter vs. Infrarot vs. Klima Direktvergleich bei gleicher Wärmemenge mit eigenem Strompreis & COP.](https://getecoback.com/guide/heizkosten-vergleich-rechner.html)
+- [Feuchte & Entfeuchtung (Leitfaden) Erst Taupunkt und Keller-Temperatur prüfen, dann das passende Gerät wählen.](https://getecoback.com/feuchte-entfeuchtung.html)
+
 ## Schon vorhanden: diese Hilfen gehören dazu
 
 - [Feuchte messen Messwerte und Ursachen vor dem Gerätekauf klären.](https://getecoback.com/guide/luftfeuchtigkeit-richtig-messen.html)

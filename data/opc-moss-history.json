@@ -122,6 +122,38 @@
         "v31-moss-sr-gh-action-0101",
         "v31-moss-buysomething-modal-0101"
       ]
+    },
+    {
+      "decision_id": "moss-2026-12-19-v33-1-rsi-company-os-cycle1",
+      "at": "2026-12-19T03:46:00Z",
+      "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Upgraded L4 MOSS into V33.1 Cash-Closing RSI-CEO & Dynamic Company-OS after Red-Team adversarial critique: (1) built buyer-anchored 1cm friction miner (opc_rsi_pain_miner.py, expected_14d_human_exposures >= 15 gate), exposure-clock Bayesian & 4-gene commercial RSI evolver with >=45% drop auto-rollback (opc_rsi_evolution.py), and lean elastic company-agent factory (opc_rsi_org_factory.py, <=3 subagents/cycle + redteam-gatekeeper VETO); (2) dynamically spawned surgeon-sourceradar-inline-checkout to ship per-SKU HTS/Section 301 duty & margin proof + 1-click /api/creem/checkout?sku=pack ($29) & ?sku=tradetwin ($39) inside openModal() (210/210 assertions green); and (3) dynamically spawned surgeon-ecoback-de-cash to lift 8 clicked priority DE guides from 74.4% -> 82.8% /dp/ share (-35.5% /s?k= leaks), resolve EB_PROFILE /dp/ across ~140 guides, add EB_INDEX_CRAWL_BRIDGE on Google-indexed winter hubs, and enforce 0 Amazon links across all 3 zero-sell editorial pages.",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "baseline_metrics": {
+        "g1_b2b_net_usd": 0.0,
+        "g1_checkout_starts_7d": 0,
+        "g2_us_orders": 0,
+        "g2_tds_clicks_28d": 0,
+        "g3_de_net_eur": 30.83,
+        "g3_de_direct_orders": 0,
+        "g3_eco_clicks_28d": 16,
+        "g3_eco_dp_clicks_28d": 3,
+        "eco_priority_guide_dp_ratio_pct": 82.8,
+        "sourceradar_modal_direct_creem": true
+      },
+      "bets_added": [
+        "v33-rsi-e4-modal-direct-creem-0102",
+        "v33-rsi-e1-priority-dp-and-hub-bridge-0102"
+      ],
+      "eval_due_utc": "2027-01-02",
+      "status": "active"
     }
   ]
 }

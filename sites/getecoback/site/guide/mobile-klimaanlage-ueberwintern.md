@@ -70,10 +70,6 @@ Bei sichtbarem Schimmel, beschädigten elektrischen Teilen oder anhaltendem unge
 
 **Warum muss das Gerät vor dem Einlagern trocknen?**Verbleibende Feuchtigkeit kann während der Lagerung Gerüche und mikrobielles Wachstum begünstigen. Entleeren, Reinigen und Trocknen nach Anleitung verringern dieses Risiko, garantieren aber keine Schimmelfreiheit. Die erforderliche Trocknungsdauer hängt vom Gerät und den Bedingungen ab; eine einheitliche Zeit für alle Modelle ist nicht belegt.
 
-**Nur wenn ein geeigneter Staubschutz fehlt:**Erst Anleitung und vorhandenes Tuch prüfen; eine Haube ist optional.
-
-Passende Abdeckhauben prüfen →
-
 **Weitere Ratgeber**
 [Klimaanlage reinigen: Filter, Wanne & Gehäuse →](https://getecoback.com/guide/klimaanlage-reinigen.html)
 [Mobile Klimaanlage stinkt: Schimmel finden & beseitigen →](https://getecoback.com/guide/mobile-klimaanlage-stinkt-schimmel.html)

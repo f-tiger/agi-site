@@ -49,6 +49,10 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/cmo-monitor/latest.json",
         "data/opc-moss-watchdog.json",
         "data/opc-moss-history.json",
+        "data/rsi-company/rsi-memory.json",
+        "data/rsi-company/org-registry.json",
+        "data/rsi-company/pain-ledger.json",
+        "data/rsi-company/daily-execution-dag.json",
     }
 )
 

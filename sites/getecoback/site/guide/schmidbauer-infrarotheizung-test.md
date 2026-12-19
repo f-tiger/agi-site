@@ -11,6 +11,8 @@ Zwei Schmidbauer-Modelle stehen seit dieser Saison in unseren Heizungs-Empfehlun
 ## Die Testlage: was sich über Schmidbauer belegen lässt
 
 Schmidbauer ist eine Infrarotheizungs-Marke mit eigener Website (schmidbauer-heizungen.de), deren Paneele in Deutschland vor allem über große Online-Händler wie Otto verkauft werden. Einen klassischen Marken-Test einer großen Testorganisation haben wir bei der Recherche **nicht** gefunden — die öffentliche Testlage besteht aus Händlerbewertungen und Aggregator-Seiten. Was sich daraus und aus den Herstellerangaben festhalten lässt:
+**Thermostat-Taktung am Infrarotpaneel real nachmessen — Brennenstuhl Primera-Line PM 231 E**Steckdosen-Leistungsmesser zeigt die tatsächlichen kWh pro Abend statt reiner Volllast-Nennwatt.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 | Belegbarer Befund | Unsere Einordnung für den Alltag |
 | --- | --- |

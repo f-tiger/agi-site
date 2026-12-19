@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T20:42:47Z",
+  "generated_at": "2026-12-19T03:53:30Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -8,7 +8,7 @@
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-18-v31-full-autonomy",
+    "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
@@ -19,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-18T15:28:12Z",
-        "age_hours": 5.24,
+        "last_seen_utc": "2026-12-19T03:53:27Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-18T14:07:24Z",
-        "age_hours": 6.59,
+        "age_hours": 13.77,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-18T15:30:00Z",
-        "age_hours": 5.21,
+        "last_seen_utc": "2026-12-18T23:06:00Z",
+        "age_hours": 4.79,
         "status": "HEALTHY"
       }
     },
@@ -51,7 +51,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 10,
+    "sprint_day": 11,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -94,10 +94,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 7.64,
+    "combat_desk_age_hours": 14.82,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.2d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 8,
@@ -110,22 +110,12 @@
     "d1_steady_pct": 54.0,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": []
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 5,
-        "failed_workflows": []
-      },
+      "checked": false,
       "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-18T20:42:42Z",
+    "generated_at": "2026-12-19T03:53:27Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,

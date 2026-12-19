@@ -51,6 +51,12 @@
   - **4 条 `agi-site` 故障链路清零**：`deploy-getecoback.yml` step 92 排除 `docs/trend-radar.md`；`agiscorecard` `two-year-scorecard` canonical/sitemap 与 live HTTP 200 无后缀路由对齐解决 IndexNow 307；`thedollscout` `daily.mjs` `sameCaseOnly()` 保护 `Smiski Dali` 等既有标题大小写防 CI 误炸；`scripts/sync-cloudflare-waf.mjs` + `tools/fleet-account/edge.mjs` 放行 `/api/account-fleet` 解决跨站账号 `403/503`。
   - 新增 2 条 14 天可证伪赌注（`v31-moss-sr-gh-action-0101`、`v31-moss-buysomething-modal-0101`，到期 `2027-01-01`）。
 
+- **V33.1 Cash-Closing RSI-CEO & 动态公司级特遣 Subagents 首轮变现手术（`2026-12-19T03:46Z`）**：
+  - **红蓝军对抗自进化内核上线**：落地 `opc_rsi_pain_miner.py`（买方 1cm 收银摩擦挖掘，硬卡 `expected_14d_human_exposures >= 15` 样本门禁）、`opc_rsi_evolution.py`（20 次真人曝光时钟贝叶斯更新，避免 GSC 收录等待期误杀 + 4 大商业基因 `>=45%` 劣化自动回滚）与 `opc_rsi_org_factory.py` + `rsi-ceo-orchestrator` 技能（单轮 `<=3` 动态专精 Subagents + `redteam-gatekeeper` 一票否决制）。
+  - **E4 SourceRadar 原地一键 Creem 收银闭环（`surgeon-sourceradar-inline-checkout`）**：在 `sites/buysomething/site/app.js` `openModal()` 内直接渲染该 SKU 实时 Section 301/MFN 关税与净毛利核算证明，并接入 0 跳直拉 `/api/creem/checkout?sku=pack`（`$29`）与 `/api/creem/checkout?sku=tradetwin`（`$39`），通过 `210/210` 项断言。
+  - **E1 GetEcoBack 德站点击页 `/dp/` 直链提纯与收录母页输血桥（`surgeon-ecoback-de-cash`）**：8 篇重点点击页 `/s?k=` 搜索兜底从 `31` 压降至 `20`（`-35.5%`，直达 `/dp/` 占比 `74.4% -> 82.8%`），修复 `EB_PROFILE` ~140 页直达 `/dp/`，在已收录母页 `winter-energiesparen.html` 与 `heizung-20-qm.html` 注入首屏 `EB_INDEX_CRAWL_BRIDGE`，并强制锁定 3 篇纯科普页 `0` Amazon 链接（`verify_getecoback.py` 0 违规）。
+  - 新增 2 条样本门控 14 天赌注（`v33-rsi-e4-modal-direct-creem-0102`、`v33-rsi-e1-priority-dp-and-hub-bridge-0102`，到期 `2027-01-02`）。
+
 ---
 
 ## 四、可选人类外部加分项（非阻塞 · MOSS 不等待）

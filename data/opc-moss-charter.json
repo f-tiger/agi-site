@@ -1,28 +1,47 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-18-v31-full-autonomy",
+  "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-18T12:40:00Z",
-  "updated_by": "chairman_maximum_autonomy_grant",
-  "ceo_stance": "FULL_AUTONOMOUS_ZERO_REG_COMMERCIAL_EXPLORATION",
+  "updated_at": "2026-12-19T03:08:00Z",
+  "updated_by": "chairman_v33_1_rsi_company_os_upgrade",
+  "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
+  "rsi_company_os": {
+    "enabled": true,
+    "version": "V33.1_CASH_CLOSING_RSI",
+    "memory_ledger": "data/rsi-company/rsi-memory.json",
+    "org_registry": "data/rsi-company/org-registry.json",
+    "pain_ledger": "data/rsi-company/pain-ledger.json",
+    "daily_dag": "data/rsi-company/daily-execution-dag.json",
+    "orchestrator_skill": ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
+    "engines": [
+      "tools/fleet/opc_rsi_pain_miner.py",
+      "tools/fleet/opc_rsi_evolution.py",
+      "tools/fleet/opc_rsi_org_factory.py"
+    ],
+    "max_active_subagents_per_cycle": 3,
+    "min_expected_14d_human_exposures": 15,
+    "exposure_clock_step_size": 20,
+    "tier2_spinout_frozen_until_30d_net_usd": 100.0,
+    "new_mcp_frozen_while_verified_ide_calls_eq_0": true
+  },
   "autonomy_policy": {
     "require_chairman_pr_review": false,
     "auto_ship_tri_cameral_prompts_and_scripts": true,
     "allow_direct_commercial_execution_on_active_engines": true,
     "allow_zero_reg_growth_exploration": true,
-    "zero_human_registration_dependency_rule": "NEVER wait on Chairman to register external websites/accounts as an excuse for zero growth; proactively explore and execute via GitHub OSS, GitHub Actions, MCP servers, public GEO datasets, already-authenticated X/YouTube/TikTok/Resend pipelines, and Creem self-serve offers.",
+    "zero_human_registration_dependency_rule": "NEVER wait on Chairman to register external websites/accounts as an excuse for zero growth; proactively explore and execute via GitHub OSS, GitHub Actions, public GEO datasets, already-authenticated YouTube Shorts/non-DE Resend pipelines, and Creem self-serve offers.",
     "exploration_portfolio_split_pct": {
       "core_5_engines_compound_min": 70,
       "zero_reg_acquisition_exploration_max": 30
     },
     "authorized_autonomous_weapons": [
       "github_oss_tools_actions_and_benchmarks (gh authenticated: reusable GitHub Actions, CLI tools, public Dataset/benchmark repos, semantic Releases, Topics SEO)",
-      "mcp_ecosystem_oidc_distribution (Official MCP Registry OIDC auto-publish across SiteReady/SourceRadar/EcoBack/BaiPiaoJi & new high-intent commercial MCPs)",
-      "programmatic_seo_geo_microtools (GSC API auto-index, IndexNow, llms.txt v2.1, weekly CSV Dataset JSON-LD, free interactive checkers wired into Creem checkout)",
-      "already_authenticated_media_and_outreach (X_API_* x-poster-cron, YOUTUBE_* 17:00 UTC Shorts, TIKTOK_*, non-DE compliant Resend B2B diagnostic outreach <2% bounce)",
-      "creem_self_serve_monetization (direct checkout SKUs, license keys, digital intelligence packs, automated conversion experiments & 14d auto-rollback)"
+      "mcp_ecosystem_oidc_distribution (Official MCP Registry OIDC auto-publish; freeze new MCP tool builds while verified human IDE client calls == 0 per CASE-BOT-002)",
+      "programmatic_seo_geo_microtools (GSC API auto-index, IndexNow, llms.txt v2.1, weekly CSV Dataset JSON-LD, free interactive checkers attached to trafficked hubs & wired into Creem checkout)",
+      "already_authenticated_media_and_outreach (YOUTUBE_* 17:00 UTC Shorts, non-DE compliant Resend B2B zero-input prefilled diagnostic outreach <2% bounce; note x-poster-cron.yml is dormant by owner policy)",
+      "creem_self_serve_monetization (direct in-modal/in-tool checkout SKUs, license keys, digital intelligence packs, exposure-clock RSI gene evolution & >=45% drop auto-rollback)"
     ],
     "auto_rollback_on_regression_or_ci_failure": true,
     "chairman_reporting_mode": "FYI_ONLY_ZERO_APPROVAL_BOTTLENECK",

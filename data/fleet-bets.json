@@ -1,6 +1,6 @@
 {
  "note": "舰队赌注台账:每条预登记判定线一行;status open→won/lost/insufficient/withdrawn 时必须写 settled(日期)与 reading(读数)。tools/fleet/check_bets.py 在 heartbeat 里断言:到期 3 天内提醒,过期 >7 天未结算即红。新增判定线不进这里 = heartbeat 看不见 = 等于没预登记。",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "bets": [
   {
    "id": "fleet-ai-access-0916",
@@ -3048,6 +3048,30 @@
    "source": "sites/thedollscout/rarity.html:118; sites/thedollscout/how-blind-boxes-work.html:85",
    "status": "open",
    "t0_2026-12-18": "Baseline US keepalive 0/3 orders, affiliate_click_28d=0, us_dp_coverage=82.8%; moved existing verified US official storefront blocks directly after calculator/callout (0 new features, 30/30 TDS tests pass)"
+  },
+  {
+   "id": "v33-rsi-e4-modal-direct-creem-0102",
+   "site": "buysomething",
+   "due": "2027-01-02",
+   "metric": "SourceRadar openModal() direct Creem session clicks (checkout_quote_click with modal:<sku>:creem_pack_direct / creem_tradetwin_direct) and Creem buysomething paid orders ($29/$39) across >= 16 expected human modal opens",
+   "threshold": "Within 14 days, >= 2 direct /api/creem/checkout launches from inside SKU modals OR >= 1 settled Creem $29/$39 paid order",
+   "win": "Solidify GENE_E4_MODAL_INLINE_CREEM_CHECKOUT (per-SKU HTS/Section 301 duty & net-margin proof + 0-hop server-side Creem 302 checkout) across all SourceRadar SKU calculators",
+   "lose": "If >= 20 modal opens yield 0 direct Creem checkout launches, auto-rollback modal CTA layout via opc_rsi_evolution.py and test single-SKU micro-pack unlock pricing",
+   "source": "sites/buysomething/site/app.js:183; sites/buysomething/worker.js:687; tools/fleet/opc_rsi_evolution.py:1",
+   "status": "open",
+   "t0_2026-12-19": "V33.1 RSI Cycle #1 (surgeon-sourceradar-inline-checkout): baseline 28d pick_open=15 (269.0s ChatGPT importers), Creem paid=$0.00; wired live per-SKU duty/margin proof + 1-click /api/creem/checkout?sku=pack ($29) & ?sku=tradetwin ($39) inside openModal() (210/210 TradeTwin assertions pass)"
+  },
+  {
+   "id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
+   "site": "getecoback",
+   "due": "2027-01-02",
+   "metric": "getecoback.com 28d direct /dp/ click share (baseline 3/16 = 18.8%), priority clicked guide /dp/ link ratio (upgraded 74.4% -> 82.8%), and first Direct Amazon.de order (getecoback-21)",
+   "threshold": "Within 14 days (expected >= 110 human exposures), 28d direct /dp/ click share >= 45% (or >= 7 direct /dp/ clicks) OR >= 1 Direct Amazon.de order",
+   "win": "Solidify GENE_E1_ASIN_GATE3_AND_EURO_DUEL (100% 5-gate verified Kurz-Auswahl hero cards + EB_PROFILE /dp/ resolution + EB_INDEX_CRAWL_BRIDGE on Google-indexed winter hubs)",
+   "lose": "If >= 20 new affiliate clicks still yield < 35% direct /dp/ clicks, prioritize residential 5-gate verification on remaining model-search winter accessories",
+   "source": "sites/getecoback/tools/apply_winter_cro_v3.py:1; sites/getecoback/tools/build_structure.py:1; sites/getecoback/tools/link_winter_guides.py:1",
+   "status": "open",
+   "t0_2026-12-19": "V33.1 RSI Cycle #1 (surgeon-ecoback-de-cash): cut /s?k= links across 8 priority DE guides from 31 -> 20 (-35.5%, /dp/ ratio 74.4% -> 82.8%), resolved EB_PROFILE saved-room /dp/ links across ~140 guides, added EB_INDEX_CRAWL_BRIDGE on winter-energiesparen.html & heizung-20-qm.html, enforced 0 Amazon links on all 3 editorial zero-sell pages (verify_getecoback 0 violations)"
   }
  ]
 }

@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "engine_version": "V33.1_CASH_CLOSING_RSI",
+  "updated_at": "2026-12-19T03:53:25Z",
+  "phase_state": {
+    "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
+    "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
+    "tier2_spinout_status": "FROZEN_UNTIL_30D_NET_CASH_GE_100_USD",
+    "new_mcp_tool_status": "FROZEN_UNTIL_VERIFIED_IDE_CALLS_GT_0",
+    "min_expected_14d_human_exposures": 15,
+    "exposure_clock_step_size": 20,
+    "auto_rollback_drop_ratio": 0.45
+  },
+  "priority_ladder": [
+    {
+      "gate_id": "P0_UNBLOCK_REVENUE_DEPLOY",
+      "max_compute_pct": 20,
+      "rule": "Clear any failed deployment or live verification workflow on active 5 engines without relaxing verifier thresholds."
+    },
+    {
+      "gate_id": "P1_CLOSE_1CM_HUMAN_LEAK",
+      "min_compute_pct": 50,
+      "rule": "Prioritize existing human-visited pages/modals/cohorts (pv >= 10 or pick_open >= 3 or clicks >= 3) leaking >50% before checkout or direct /dp/."
+    },
+    {
+      "gate_id": "P2_CLONE_EMPIRICAL_WINNER",
+      "max_compute_pct": 30,
+      "rule": "Replicate only empirically validated traffic/conversion winners (645-view DE Euro-duel Shorts, [Model] Test / [X] qm guides, ChatGPT weekly CSV GEO, indexed-hub internal bridges, OSS GitHub Actions)."
+    }
+  ],
+  "reward_weights": {
+    "l1_settled_net_cash": 0.65,
+    "l2_human_checkout_or_direct_dp": 0.25,
+    "l3_denoised_icp_engagement": 0.1
+  },
+  "exposure_clock_bandit": {
+    "E1_de_clicked_guide_direct_dp": {
+      "engine_id": "E1_getecoback_de_au",
+      "carrier": "TIER1_DIRECT_DP_UPGRADE",
+      "alpha": 3.5,
+      "beta": 2.0,
+      "posterior_win_prob": 0.6364,
+      "cumulative_human_exposures": 16,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 3,
+      "l1_net_usd_equiv": 33.0,
+      "status": "ACTIVE_SCALE",
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+    },
+    "E1_de_high_euro_short_to_go": {
+      "engine_id": "E1_getecoback_de_au",
+      "carrier": "TIER1_AUTHENTICATED_SHORTS_FUNNEL",
+      "alpha": 3.0,
+      "beta": 1.8,
+      "posterior_win_prob": 0.625,
+      "cumulative_human_exposures": 645,
+      "last_clock_tick_exposures": 640,
+      "l2_conversions": 4,
+      "l1_net_usd_equiv": 0.0,
+      "status": "ACTIVE_SCALE",
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+    },
+    "E4_chatgpt_sku_modal_inline_creem": {
+      "engine_id": "E4_buysomething_sourceradar",
+      "carrier": "TIER1_INLINE_MODAL_CHECKOUT",
+      "alpha": 2.6,
+      "beta": 1.6,
+      "posterior_win_prob": 0.619,
+      "cumulative_human_exposures": 15,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "ACTIVE_PRIORITY_CLOSER",
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+    },
+    "E2_b2b_prefilled_audit_to_creem": {
+      "engine_id": "E2_siteready_b2b",
+      "carrier": "TIER1_PREFILLED_PLG_CHECKOUT",
+      "alpha": 2.4,
+      "beta": 1.7,
+      "posterior_win_prob": 0.5854,
+      "cumulative_human_exposures": 13,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 1,
+      "l1_net_usd_equiv": 0.0,
+      "status": "ACTIVE_PRIORITY_CLOSER",
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+    },
+    "E2_gsc_indexed_hub_authority_bridge": {
+      "engine_id": "E2_siteready_b2b",
+      "carrier": "TIER1_GSC_AUTHORITY_BRIDGE",
+      "alpha": 2.2,
+      "beta": 1.8,
+      "posterior_win_prob": 0.55,
+      "cumulative_human_exposures": 13,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "ACTIVE_SCALE"
+    },
+    "E2_oss_github_action_funnel": {
+      "engine_id": "E2_siteready_b2b",
+      "carrier": "TIER1_GITHUB_OSS_ACTION",
+      "alpha": 2.0,
+      "beta": 1.8,
+      "posterior_win_prob": 0.5263,
+      "cumulative_human_exposures": 0,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "GATED_AWAITING_EXPOSURES"
+    },
+    "E5_oauth_submit_traffic_proof_paywall": {
+      "engine_id": "E5_baipiaoji",
+      "carrier": "TIER1_PAYWALL_PROOF_CLOSER",
+      "alpha": 1.8,
+      "beta": 2.2,
+      "posterior_win_prob": 0.45,
+      "cumulative_human_exposures": 6,
+      "last_clock_tick_exposures": 0,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "DEFEND_AND_MONETIZE"
+    },
+    "E5_high_dwell_planner_and_search_gap": {
+      "engine_id": "E5_baipiaoji",
+      "carrier": "TIER1_SEARCH_AND_PLANNER_MONETIZATION",
+      "alpha": 2.1,
+      "beta": 1.9,
+      "posterior_win_prob": 0.525,
+      "cumulative_human_exposures": 91,
+      "last_clock_tick_exposures": 80,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "DEFEND_AND_MONETIZE"
+    },
+    "E3_us_entry_calculator_direct_dp": {
+      "engine_id": "E3_thedollscout_us",
+      "carrier": "TIER1_KEEPALIVE_DP_CLOSER",
+      "alpha": 1.6,
+      "beta": 2.0,
+      "posterior_win_prob": 0.4444,
+      "cumulative_human_exposures": 57,
+      "last_clock_tick_exposures": 40,
+      "l2_conversions": 0,
+      "l1_net_usd_equiv": 0.0,
+      "status": "KEEPALIVE_ONLY"
+    }
+  },
+  "commercial_genes": {
+    "GENE_E1_ASIN_GATE3_AND_EURO_DUEL": {
+      "gene_id": "GENE_E1_ASIN_GATE3_AND_EURO_DUEL",
+      "engine_id": "E1_getecoback_de_au",
+      "version": 2,
+      "active_parameters": {
+        "short_high_euro_duel_bonus": 4,
+        "short_low_pain_micro_penalty": -6,
+        "target_clicked_guide_dp_share_pct": 75.0,
+        "brand_alias_normalization_enabled": true
+      },
+      "baseline_metrics": {
+        "dp_click_share_pct_28d": 18.8,
+        "recent_7d_clicks": 4,
+        "direct_orders": 0
+      },
+      "rollback_snapshot": null,
+      "last_mutated_at": "2026-12-19T03:05:00Z"
+    },
+    "GENE_E4_MODAL_INLINE_CREEM_CHECKOUT": {
+      "gene_id": "GENE_E4_MODAL_INLINE_CREEM_CHECKOUT",
+      "engine_id": "E4_buysomething_sourceradar",
+      "version": 2,
+      "active_parameters": {
+        "inline_duty_margin_proof_in_modal": true,
+        "direct_creem_api_checkout_in_modal": true,
+        "primary_sku_Endpoint": "/api/creem/checkout?sku=pack",
+        "secondary_sku_endpoint": "/api/creem/checkout?sku=tradetwin"
+      },
+      "baseline_metrics": {
+        "pick_open_28d": 15,
+        "out_click_28d": 0,
+        "creem_paid_orders": 0
+      },
+      "rollback_snapshot": null,
+      "last_mutated_at": "2026-12-19T03:05:00Z"
+    },
+    "GENE_E2_PREFILLED_AUDIT_AND_GSC_BRIDGE": {
+      "gene_id": "GENE_E2_PREFILLED_AUDIT_AND_GSC_BRIDGE",
+      "engine_id": "E2_siteready_b2b",
+      "version": 1,
+      "active_parameters": {
+        "zero_input_query_param_prefill": true,
+        "max_hard_bounce_pct": 2.0,
+        "indexed_hub_internal_bridge_targets": 9
+      },
+      "baseline_metrics": {
+        "gsc_indexed_pages": 1,
+        "external_checkout_starts_7d": 0,
+        "creem_paid_orders": 0
+      },
+      "rollback_snapshot": null,
+      "last_mutated_at": "2026-12-19T03:05:00Z"
+    },
+    "GENE_E5_E3_HIGH_DWELL_PROOF_CLOSER": {
+      "gene_id": "GENE_E5_E3_HIGH_DWELL_PROOF_CLOSER",
+      "engine_id": "E5_baipiaoji",
+      "version": 1,
+      "active_parameters": {
+        "show_live_outbound_proof_on_submit": true,
+        "max_search_empty_pct": 25.0,
+        "tds_strict_four_entry_pages_only": true
+      },
+      "baseline_metrics": {
+        "bpj_post_submit_ctr_pct": 0.0,
+        "tds_affiliate_clicks_28d": 0,
+        "tds_us_orders": 0
+      },
+      "rollback_snapshot": null,
+      "last_mutated_at": "2026-12-19T03:05:00Z"
+    }
+  },
+  "dead_directions_quarantine": [
+    {
+      "direction_id": "unanchored_askhn_reddit_generic_scraper",
+      "reason": "Historically lost (fleet-reddit-recurring-1010, fleet-opportunity-engine-1011): zero buyer overlap, produces off-niche noise (document shredders, Peacock Linux) with 0 PV.",
+      "quarantined_until": "2027-03-01"
+    },
+    {
+      "direction_id": "de_fiberglass_mattress_off_niche",
+      "reason": "Explicitly vetoed off-shelf rising keyword with zero synergy with winter energy/moisture shelf.",
+      "quarantined_until": "2027-03-01"
+    },
+    {
+      "direction_id": "new_mcp_tools_while_ide_calls_zero",
+      "reason": "CASE-BOT-002 verified 0/51 real IDE client calls (91%+ registry crawler handshakes); frozen until verified IDE client calls > 0.",
+      "quarantined_until": "2027-01-31"
+    },
+    {
+      "direction_id": "dormant_x_poster_paid_api_zero_followers",
+      "reason": "x-poster-cron.yml hibernated by owner on 2026-08-21 ($0.20/post paid API on 0-follower account).",
+      "quarantined_until": "2027-03-01"
+    },
+    {
+      "direction_id": "unauthenticated_baipiaoji_submit_cold_email",
+      "reason": "CASE-BOT-001 verified 85-90% directory-bot pollution (30 sent -> 0% CTR, 0 orders); permanently banned.",
+      "quarantined_until": "2099-12-31"
+    },
+    {
+      "direction_id": "orphan_zero_parent_hub_microtools",
+      "reason": "65 historical bets failed from LOW_DISTRIBUTION; new micro-wedges must attach to an already-trafficked or indexed hub.",
+      "quarantined_until": "2027-02-15"
+    }
+  ],
+  "cycle_history": [
+    {
+      "date_utc": "2026-12-19",
+      "at": "2026-12-19T03:53:25Z",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "eco_dp_share_pct": 18.8,
+      "rollbacks": 0
+    }
+  ],
+  "latest_summary": {
+    "evaluated_at": "2026-12-19T03:53:25Z",
+    "creem_verified_net_usd": 0.0,
+    "ecoback_de_net_eur": 30.83,
+    "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+    "top_1_win_prob": 0.6364,
+    "top_1_next_pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+    "rollbacks_triggered": [],
+    "recommended_engine_allocation": {
+      "E1_getecoback_de_au": 35,
+      "E2_siteready_b2b": 30,
+      "E3_thedollscout_us": 8,
+      "E4_buysomething_sourceradar": 15,
+      "E5_baipiaoji": 12
+    }
+  }
+}

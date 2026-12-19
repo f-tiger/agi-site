@@ -4,36 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/12l-vs-20l-dehumidifier-uk.html
 
-Compiled from public tests & customer reviews — not tested by us. Prices vary; check the current price on Amazon. Illustrations, not product photos. One thing first: what matters is the litres/day rating plus a humidistat — it switches off at the target humidity, which is where the electricity saving is. Amazon.de ships to most EU countries, with site and checkout available in English.
-Best value
-
-### Comfee MDDF-20DEN7
-Proven dehumidifier for living spaces.
-✓ Proven, good value✕ Audible in operation
-Check current price
-Check the price on Amazon →
-
-Quiet & for laundry
-
-### MeacoDry Arete One 20L
-Manufacturer rating 20 l/day, HEPA filter and laundry mode; public tests praise it mainly for quiet running.
-Check current price
-Check the price on Amazon →
-
-25L capacity variant
-
-### MeacoDry Arete One 25L
-Larger-capacity variant in the same range; compare extraction at matching room temperature and humidity. Not tested by us.
-check price locally
-Check the price on Amazon →
-
-Continuous
-
-### For the basement
-Models with a drain hose for continuous use.
-by room size
-Check the price on Amazon →
-
 ## Compare the same temperature and humidity
 The figures below are manufacturer specifications for the MeacoDry Arete One family, read on 4 October 2026. They are not EcoBack measurements, an independent ranking, or a comparison with Arete Two. Litres/day describe water extraction at the stated test point.
 

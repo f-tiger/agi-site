@@ -54,7 +54,30 @@ if CATALOG_DATA.is_file():
                 "amazonUrl": f"https://www.amazon.de/dp/{_asin}?tag={TAG}",
                 "source": _item.get("source") or "",
             }
+for _mpid, _mname, _masin, _msrc in (
+    ("delonghi-ap98", "De'Longhi Pinguino GentleJet PAC AP98", "B0F3XL6LK6", "https://www.delonghi.com/de-de"),
+    ("delonghi-n90", "De'Longhi PAC N90 ECO Silent", "B07NC5CP6F", "https://www.delonghi.com/de-de/s/PACN90ECOSILENT"),
+    ("klarstein-12k", "Klarstein Kraftwerk Smart 12K", "B08VWSP8FW", "https://www.klarstein.de/"),
+):
+    PRODUCTS.setdefault(
+        _mpid,
+        {
+            "id": _mpid,
+            "name": _mname,
+            "query": _mname,
+            "asin": _masin,
+            "amazonUrl": f"https://www.amazon.de/dp/{_masin}?tag={TAG}",
+            "source": _msrc,
+        },
+    )
 EVIDENCE_ONLY_ROUTES = set(json.loads(AUTO_CONTENT.read_text(encoding="utf-8")).get("pages", {}).keys())
+
+# Editorial zero-Amazon pages: MUST keep 0 Amazon links across all passes.
+EDITORIAL_ZERO_AMAZON_SLUGS = {
+    "fenster-beschlagen-aussen",
+    "klimaanlage-mit-heizfunktion",
+    "mobile-klimaanlage-ueberwintern",
+}
 
 # Pages whose exact Amazon link count / position after measurement is locked by test_conversion_routes.py
 # or deploy-getecoback.yml post-deploy check:
@@ -215,6 +238,10 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "mobiles klimagerät": ("dp", "B07NC5CP6F"),
     "tragbare klimaanlage leise": ("dp", "B0F3XL6LK6"),
     "mobile klimaanlage leise": ("dp", "B0F3XL6LK6"),
+    "de'longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
+    "de longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
+    "pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
+    "pac ap98": ("dp", "B0F3XL6LK6"),
     "tragbare klimaanlage energieeffizient": ("dp", "B07NC5CP6F"),
     "tragbare klimaanlage 9000 btu": ("dp", "B07KJYD1ZP"),
     "mobile klimaanlage günstig": ("dp", "B07KJYD1ZP"),
@@ -354,16 +381,32 @@ HERO_GROUPS = {
         "Kurz-Auswahl: Passende Leistungsklasse nach Raumtemperatur",
         [
             ("meaco-two-12", "Empfehlung: Wohnzimmer & Wäsche", ["136 W bei 20 °C / 60 % RH", "5,40 L/24h realer Entzug", "2,5-L-Tank & Wäschemodus"]),
-            ("meaco-one-10", "Kompakt-Lösung (Schlafzimmer)", ["151 W Nennaufnahme", "35–38 dB(A) leiser Lauf", "2,5-L-Tank · bis ca. 20 m²"]),
+            ("meaco-one-12", "Leise Kompakt-Klasse (Schlafzimmer)", ["151–165 W Aufnahme", "35–38 dB(A) leiser Lauf", "2,5-L-Tank & 6h-Wäscheprogramm"]),
             ("dd8l-junior", "Für kalte Keller unter 12 °C", ["Adsorption ohne Kompressor", "ca. 8 L/24h auch bei 5–12 °C", "330 / 650 W + Schlauchanschluss"]),
         ],
     ),
     "dehum_cellar": (
-        "Kurz-Auswahl: Keller-Entfeuchter nach Kellertemperatur",
+        "Kurz-Auswahl: Keller- & Camper-Entfeuchter nach Raumtemperatur",
         [
-            ("dd8l-junior", "Für kalte Keller unter 12 °C", ["Adsorption ohne Kompressor", "ca. 8 L/24h bei 5–12 °C", "330 / 650 W · Schlauchanschluss"]),
-            ("ttr-57-e", "Unbeheizte Keller & Garagen ab 1 °C", ["Adsorptionsrotor (bis 730 W)", "bis 9 L/24h im Tieftemperaturbereich", "Hygrostat & Dauerablauf"]),
-            ("meaco-two-12", "Beheizbarer Keller ab 12–15 °C", ["111 W bei 10 °C / 60 % RH (1,97 L/24h)", "136 W bei 20 °C / 60 % RH", "Sparsamer Kompressorbetrieb"]),
+            ("dd8l-junior", "Unter 12 °C: Keller & Camper (Landstrom)", ["Adsorption ohne Kompressor", "ca. 8 L/24h bei 5–12 °C", "330 / 650 W · Schlauchanschluss"]),
+            ("meaco-two-12", "Keller ab 12–15 °C (10-°C-Prüfwert)", ["111 W bei 10 °C / 60 % RH (1,97 L/24h)", "136 W bei 20 °C / 60 % RH", "Sparsamer Kompressorbetrieb"]),
+            ("meaco-one-20", "Große Räume ab 12–15 °C (4,8-L-Tank)", ["3,4 L/24h bei 10 °C / 60 % RH", "8,5 L/24h bei 20 °C / 60 % RH", "216 W · Dauerablauf möglich"]),
+        ],
+    ),
+    "ir_mould_compare": (
+        "Kurz-Auswahl: Kalte Wand temperieren vs. Raumfeuchte entziehen",
+        [
+            ("ir600", "Wandzone gezielt temperieren (600 W)", ["600 W Infrarotpaneel", "Inkl. Steckdosenthermostat", "Schaltet am Sollwert ab"]),
+            ("meaco-two-12", "Feuchte aktiv entziehen (136 W)", ["5,40 L/24h bei 20 °C / 60 % RH", "136 W mit Hygrostat", "Zieht Wasser aus der Raumluft"]),
+            ("tfa-comfort-control-305011", "Taupunkt & Schimmelgrenze messen", ["Direkte Taupunkt-Anzeige (°C)", "Min-/Max-Speicher & Alarm", "Vor jedem Gerätekauf prüfen"]),
+        ],
+    ),
+    "portasplit_alt": (
+        "Kurz-Auswahl: Geprüfte Alternativen ohne Außengerät (sofort vergleichbar)",
+        [
+            ("delonghi-ap98", "Leiser Premium-Monoblock", ["11.500 BTU/h · GentleJet-Luftstrom", "Kein Außengerät vor dem Fenster", "R290 · Timer & Fernbedienung"]),
+            ("delonghi-n90", "Monoblock mit Silent-Modus", ["9.800 BTU/h Kühlleistung", "Kompakte Wohnraum-Klasse", "R290 · sofort ohne Halterung"]),
+            ("klarstein-12k", "Stärkere 12.000-BTU-Klasse", ["12.000 BTU/h für größere Räume", "App-Steuerung & Timer", "Abluftschlauch-Abdichtung einplanen"]),
         ],
     ),
     "laundry": (
@@ -741,14 +784,33 @@ def render_kurz_auswahl(group_key: str) -> str:
         tco_bridge = (
             '<p class="eb-kurz-disc" style="margin-top:6px">'
             '<a href="/feuchte-entfeuchtung.html" style="font-weight:700;color:#0f4c81">'
-            '→ 3-Jahres-Stromkosten (10 °C vs. 20 °C), HEPA-Filter &amp; DIN-4108-2-Taupunkt live gegenrechnen'
+            '→ 3-Jahres-Stromkosten (10 °C vs. 20 °C) &amp; DIN-4108-2-Taupunkt live gegenrechnen'
+            '</a> · '
+            '<a href="/guide/luftentfeuchter-dauerbetrieb-stromkosten.html" style="font-weight:700;color:#0f4c81">'
+            'Stromverbrauch im Dauerbetrieb →'
             '</a></p>'
         )
-    elif group_key == "heating_compare":
+    elif group_key in ("heating_compare", "portasplit_alt"):
         tco_bridge = (
             '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="/guide/heizkosten-vergleich-rechner.html" style="font-weight:700;color:#0f4c81">'
+            '→ Heizkosten-Vergleichsrechner (444 € Direktstrom vs. 148 € Klima-COP)'
+            '</a> · '
+            '<a href="/guide/infrarotheizung-watt-rechner.html" style="font-weight:700;color:#0f4c81">'
+            'Infrarot Watt- &amp; Stromverbrauch →'
+            '</a> · '
             '<a href="/guide/klimaanlage-mit-heizfunktion.html#worauf-beim-kauf-achten" style="font-weight:700;color:#0f4c81">'
-            '→ Reversible Klimaanlage (COP 2–3 · 148 € Szenario) &amp; Aufstellung vor dem Kauf prüfen'
+            'Klima-Heizfunktion prüfen →'
+            '</a></p>'
+        )
+    elif group_key == "ir_mould_compare":
+        tco_bridge = (
+            '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="/guide/infrarotheizung-watt-rechner.html" style="font-weight:700;color:#0f4c81">'
+            '→ Infrarotheizung Stromverbrauch &amp; Watt-Bedarf rechnen'
+            '</a> · '
+            '<a href="/guide/luftentfeuchter-dauerbetrieb-stromkosten.html" style="font-weight:700;color:#0f4c81">'
+            'Luftentfeuchter Stromverbrauch vergleichen →'
             '</a></p>'
         )
     else:
@@ -782,9 +844,30 @@ def render_inline_accessory(pid: str, callout_title: str, callout_text: str) -> 
 
 
 def classify_winter_hero(rel_path: str, slug: str) -> str | None:
-    if ("/" + rel_path) in EVIDENCE_ONLY_ROUTES or slug in LOCKED_COMMERCE_ORDER_SLUGS:
+    if (
+        ("/" + rel_path) in EVIDENCE_ONLY_ROUTES
+        or slug in LOCKED_COMMERCE_ORDER_SLUGS
+        or slug in EDITORIAL_ZERO_AMAZON_SLUGS
+    ):
         return None
-    if slug == "heizkosten-vergleich-rechner":
+    if slug == "midea-portasplit-ausverkauft-alternativen":
+        return "portasplit_alt"
+    if slug == "infrarotheizung-gegen-schimmel":
+        return "ir_mould_compare"
+    if (
+        slug
+        in (
+            "heizkosten-vergleich-rechner",
+            "schmidbauer-infrarotheizung-test",
+            "koenighaus-p600-eco-infrarotheizung-test",
+            "infrarotheizung-ratgeber",
+            "infrarotheizung-watt-rechner",
+            "heizluefter-stromsparend",
+            "heizluefter-stromverbrauch",
+            "stromkosten-rechner",
+        )
+        or re.fullmatch(r"heizung-\d+-qm", slug)
+    ):
         return "heating_compare"
     if rel_path in ("index.html", "winter-energiesparen.html"):
         return "dehum_living"
@@ -819,26 +902,14 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         return "thermostat"
     if slug in ("fenster-zugluft-mietwohnung", "thermovorhang-ratgeber", "fensterabdichtung-selber-bauen"):
         return "window_seal"
-    if (
-        slug
-        in (
-            "homeoffice-warm-bleiben",
-            "infrarotheizung-ratgeber",
-            "infrarotheizung-gegen-schimmel",
-            "infrarotheizung-badezimmer",
-            "infrarotheizung-decke-oder-wand",
-            "infrarotheizung-garage",
-            "infrarotheizung-standgeraet",
-            "infrarotheizung-thermostat",
-            "infrarotheizung-watt-rechner",
-            "schmidbauer-infrarotheizung-test",
-            "koenighaus-p600-eco-infrarotheizung-test",
-            "heizluefter-stromsparend",
-            "heizkosten-senken-als-mieter",
-            "stromkosten-rechner",
-            "heizluefter-stromverbrauch",
-        )
-        or re.fullmatch(r"heizung-\d+-qm", slug)
+    if slug in (
+        "homeoffice-warm-bleiben",
+        "infrarotheizung-badezimmer",
+        "infrarotheizung-decke-oder-wand",
+        "infrarotheizung-garage",
+        "infrarotheizung-standgeraet",
+        "infrarotheizung-thermostat",
+        "heizkosten-senken-als-mieter",
     ):
         return "personal_warmth"
     return None
@@ -918,8 +989,20 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
         else:
             html = re.sub(r"</h1>", "</h1>" + hero_html, html, count=1, flags=re.I)
 
+    if slug in EDITORIAL_ZERO_AMAZON_SLUGS:
+        html = re.sub(
+            r'<a\b[^>]*\bhref=(["\'])https?://(?:www\.)?amazon\.[a-z.]{2,8}/[^"\']*\1[^>]*>(.*?)</a>',
+            r"\2",
+            html,
+            flags=re.I | re.S,
+        )
+
     # 2. Inline €10–€25 measurement / adapter / seal accessory cards (data-slot="inline")
-    if slug not in LOCKED_COMMERCE_ORDER_SLUGS and ("/" + rel_path) not in EVIDENCE_ONLY_ROUTES:
+    if (
+        slug not in LOCKED_COMMERCE_ORDER_SLUGS
+        and slug not in EDITORIAL_ZERO_AMAZON_SLUGS
+        and ("/" + rel_path) not in EVIDENCE_ONLY_ROUTES
+    ):
         inline_map: dict[str, tuple[str, str, str]] = {
             "luftfeuchtigkeit-richtig-messen": (
                 "tp50",
@@ -970,6 +1053,21 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
                 "pm-231-e",
                 "Eigenverbrauch von Netzteil & Timer nachmessen",
                 "Misst kleine Dauerlasten und Standby-Aufnahme direkt an der Steckdose.",
+            ),
+            "schmidbauer-infrarotheizung-test": (
+                "pm-231-e",
+                "Thermostat-Taktung am Infrarotpaneel real nachmessen",
+                "Steckdosen-Leistungsmesser zeigt die tatsächlichen kWh pro Abend statt reiner Volllast-Nennwatt.",
+            ),
+            "infrarotheizung-gegen-schimmel": (
+                "tfa-comfort-control-305011",
+                "Taupunkt & Feuchteverlauf an der kalten Wand prüfen",
+                "Zeigt Taupunkt (°C), Min-/Max-Werte und akustischen/optischen Schimmelalarm vor dem Gerätekauf.",
+            ),
+            "wohnmobil-feuchtigkeit-winter": (
+                "tfa-comfort-control-305011",
+                "Taupunkt & Winter-Maximalfeuchte im Camper kontrollieren",
+                "Speichert Min-/Max-Werte zwischen den Kontrollbesuchen und zeigt die Taupunkt-Kondensationsgrenze.",
             ),
         }
         if slug in inline_map:
