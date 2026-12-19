@@ -217,8 +217,17 @@ body.bpj-drawer-open{overflow:hidden}
 .bpj-drawer-msg.is-ok{color:var(--tool);font-weight:650}
 .bpj-drawer-msg.is-err{color:#b91c1c;font-weight:600}
 .bpj-drawer-msg a{color:var(--plan);font-weight:700;text-decoration:underline}
-.bpj-drawer-post{margin-top:10px;padding:12px;border-radius:10px;border:1px dashed var(--plan);background:var(--card)}
-.bpj-drawer-btn-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--plan);color:var(--plan)!important;font-size:13.5px;font-weight:700;text-decoration:none;text-align:center}
+.bpj-drawer-post{margin-top:10px;padding:12px;border-radius:10px;border:1.5px solid rgba(16,185,129,.45);background:var(--card);display:grid;gap:10px}
+.bpj-drawer-gate-opt{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);display:grid;gap:7px;min-width:0}
+.bpj-drawer-gate-opt-badge{border-color:rgba(16,185,129,.48);background:rgba(16,185,129,.06)}
+.bpj-drawer-gate-opt-paid{border-color:rgba(37,99,235,.42);background:rgba(37,99,235,.05)}
+.bpj-drawer-code{display:block;padding:8px 10px;border-radius:7px;background:var(--alt);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all}
+.bpj-drawer-gate-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bpj-drawer-btn-copy,.bpj-drawer-btn-verify{display:inline-flex;align-items:center;justify-content:center;flex:1 1 138px;min-height:44px;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;box-sizing:border-box;text-align:center}
+.bpj-drawer-btn-copy{border:1px solid var(--plan);background:var(--card);color:var(--plan)}
+.bpj-drawer-btn-verify{border:0;background:#059669;color:#fff}
+.bpj-drawer-btn-verify:disabled{opacity:.7;cursor:default}
+.bpj-drawer-btn-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--plan);color:var(--plan)!important;font-size:13.5px;font-weight:700;text-decoration:none;text-align:center;box-sizing:border-box}
 .bpj-drawer-foot{margin:0;font-size:12.5px;color:var(--ink-2);text-align:center}
 .bpj-drawer-foot a{color:var(--plan);text-decoration:underline}
 

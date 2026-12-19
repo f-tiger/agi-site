@@ -46,6 +46,7 @@ from ecoback_shorts.video_qa import verify_video_ready_for_publish
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
 HISTORY_PATH = BASE_DIR / "published_history.json"
+METRICS_PATH = REPO_ROOT / "data" / "ecoback-shorts-metrics.json"
 VERIFIED_DPP_BRANDS_PATH = (
     REPO_ROOT / "sites" / "getecoback" / "data" / "verified-dpp-brands.json"
 )
@@ -443,37 +444,58 @@ def extract_video_id(youtube_url_or_id: str) -> str:
     return m.group(1) if m else val
 
 
-def default_pinned_comment(target_url: str, has_calculator: bool = True) -> str:
+def default_pinned_comment(target_url: str, has_calculator: bool = True, short_code: str = "") -> str:
+    code_hint = f" (Rechner #{short_code})" if short_code else ""
     if has_calculator:
         return (
-            "📐 Den kostenlosen Online-Rechner & die geprüften Geräte aus diesem Short "
+            f"📐 Den kostenlosen Online-Rechner{code_hint} & die geprüften Geräte aus diesem Short "
             "findest du über den klickbaren Link im @ecobackde Kanalprofil:\n"
             f"👉 {BIO_GO_URL}\n\n"
             f"Direkt zum Fachratgeber: {target_url}"
         )
     return (
-        "📐 Alle Richtwerte & geprüften Geräte-Vergleiche aus diesem Short "
+        f"📐 Alle Richtwerte & geprüften Geräte-Vergleiche{code_hint} aus diesem Short "
         "findest du über den Link im @ecobackde Kanalprofil:\n"
         f"👉 {BIO_GO_URL}\n\n"
         f"Direkt zum Fachratgeber: {target_url}"
     )
 
 
-def ensure_above_fold_description(desc: str, target_url: str, *, has_calculator: bool = True) -> str:
+def ensure_above_fold_description(
+    desc: str, target_url: str, *, has_calculator: bool = True, short_code: str = ""
+) -> str:
     """Place the UTM-attributed /go-youtube hub & canonical guide above the fold on line 1."""
     clean = str(desc or "").strip()
     first_lines = "\n".join(clean.splitlines()[:3])
     if BIO_GO_YOUTUBE_URL in first_lines and target_url in clean:
         return clean
+    code_tag = f" [Rechner #{short_code}]" if short_code else ""
     lead = (
-        f"📲 Kostenloser Rechner & Check aus diesem Short (ohne Anmeldung): {BIO_GO_YOUTUBE_URL}"
+        f"📲 Kostenloser Rechner{code_tag} & Check aus diesem Short (ohne Anmeldung): {BIO_GO_YOUTUBE_URL}"
         if has_calculator
-        else f"📲 Alle Checks & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
+        else f"📲 Alle Checks{code_tag} & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
     )
     header = f"{lead}\n📐 Direkter Fachratgeber: {target_url}"
     if not clean:
         return header
     return f"{header}\n\n{clean}"
+
+
+def ensure_beat5_short_code(beats: list[str], short_code: str) -> list[str]:
+    """Ensure Beat 5 spoken CTA crisply states the 2-digit Rechner short_code."""
+    out = [str(b).strip() for b in beats if str(b).strip()]
+    code = str(short_code or "").strip()
+    if not out or not code:
+        return out
+    last = out[-1]
+    bare_num = str(int(code)) if code.isdigit() else code
+    has_code = bool(
+        re.search(rf"(?:Rechner\s*(?:Nummer|Nr\.?|#)\s*0?{re.escape(bare_num)}\b|\b{re.escape(code)}\b)", last, re.I)
+    )
+    if has_code and "@ecobackde" in last.lower():
+        return out
+    out[-1] = f"Tippe auf @ecobackde — Link im Profil, Rechner Nummer {code}, kostenlos mit eigenen Werten prüfen."
+    return out
 
 
 def load_history() -> dict:
@@ -707,21 +729,62 @@ def pick_title_formula_index(seq: int, recent_formula_ids: list[str]) -> int:
     return seq % n
 
 
-def pick_next_production_plan(history: dict, candidates: list[str] | None = None) -> dict:
-    """Select next high-intent URL with cross-domain cooldown, topic-semantic Dual-Veo shots & rotating Show Skin."""
-    all_candidates = candidates if candidates is not None else discover_landing_urls()
-    records = [r for r in (history.get("records") or []) if isinstance(r, dict)]
-    pub_urls = [normalize_url(r.get("guide_url") or "") for r in records if r.get("guide_url")]
-    if not pub_urls:
-        pub_urls = [normalize_url(u) for u in (history.get("published_urls") or []) if u]
+def load_unavailable_video_ids(metrics_path: Path = METRICS_PATH) -> set[str]:
+    """Return video_ids marked status == 'unavailable' in data/ecoback-shorts-metrics.json."""
+    if not metrics_path.is_file():
+        return set()
+    try:
+        doc = json.loads(metrics_path.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    out: set[str] = set()
+    for row in (doc.get("videos") or []):
+        if isinstance(row, dict) and str(row.get("status") or "").strip().lower() == "unavailable":
+            vid = str(row.get("video_id") or "").strip()
+            if vid:
+                out.add(vid)
+    for row in (doc.get("guide_stats") or {}).values():
+        if isinstance(row, dict) and str(row.get("status") or "").strip().lower() == "unavailable":
+            vid = str(row.get("video_id") or "").strip()
+            if vid:
+                out.add(vid)
+    return out
 
-    pub_counts: dict[str, int] = {}
+
+def is_record_unavailable(rec: dict, unavailable_ids: set[str] | None = None) -> bool:
+    """True when a history record or its public metrics entry is marked status == 'unavailable'."""
+    if str(rec.get("status") or "").strip().lower() == "unavailable":
+        return True
+    vid = str(rec.get("video_id") or "").strip()
+    if vid and unavailable_ids and vid in unavailable_ids:
+        return True
+    return False
+
+
+def pick_next_production_plan(
+    history: dict,
+    candidates: list[str] | None = None,
+    *,
+    unavailable_video_ids: set[str] | None = None,
+) -> dict:
+    """Select next high-intent URL using live-only deduplication (`live_pub_counts`) & deterministic `short_code`."""
+    all_candidates = candidates if candidates is not None else discover_landing_urls()
+    unavail_ids = load_unavailable_video_ids() if unavailable_video_ids is None else set(unavailable_video_ids)
+    records = [r for r in (history.get("records") or []) if isinstance(r, dict)]
+    live_records = [r for r in records if not is_record_unavailable(r, unavail_ids)]
+
+    if records:
+        live_pub_urls = [normalize_url(r.get("guide_url") or "") for r in live_records if r.get("guide_url")]
+    else:
+        live_pub_urls = [normalize_url(u) for u in (history.get("published_urls") or []) if u]
+
+    live_pub_counts: dict[str, int] = {}
     last_pos: dict[str, int] = {}
-    for pos, u in enumerate(pub_urls):
-        pub_counts[u] = pub_counts.get(u, 0) + 1
+    for pos, u in enumerate(live_pub_urls):
+        live_pub_counts[u] = live_pub_counts.get(u, 0) + 1
         last_pos[u] = pos
 
-    recent_12 = set(pub_urls[-12:]) if pub_urls else set()
+    recent_12 = set(live_pub_urls[-12:]) if live_pub_urls else set()
     eligible = [u for u in all_candidates if u not in recent_12] if len(all_candidates) > 12 else list(all_candidates)
     if not eligible:
         eligible = list(all_candidates)
@@ -731,11 +794,11 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
             str(rec.get("guide_url") or ""), str(rec.get("title") or "")
         )
 
-    recent_domains = [_rec_domain(r) for r in records[-DOMAIN_COOLDOWN:]]
+    recent_domains = [_rec_domain(r) for r in live_records[-DOMAIN_COOLDOWN:]]
     last_domain = recent_domains[-1] if recent_domains else ""
     last_family = TOPIC_FAMILIES.get(last_domain, "") if last_domain else ""
-    recent_stems = {series_stem(u) for u in pub_urls[-SERIES_STEM_LOOKBACK:]}
-    last_head = series_stem(pub_urls[-1]).split("-")[0] if pub_urls else ""
+    recent_stems = {series_stem(u) for u in live_pub_urls[-SERIES_STEM_LOOKBACK:]}
+    last_head = series_stem(live_pub_urls[-1]).split("-")[0] if live_pub_urls else ""
     is_winter = datetime.now(timezone.utc).month in {10, 11, 12, 1, 2, 3}
 
     cooling_cache: dict[str, bool] = {}
@@ -777,7 +840,7 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     cand_rank = {u: idx for idx, u in enumerate(all_candidates)}
     eligible.sort(
         key=lambda u: (
-            pub_counts.get(u, 0),
+            live_pub_counts.get(u, 0),
             1 if (last_domain and classify_topic_domain(u) == last_domain) else 0,
             cand_rank.get(u, 99999),
             last_pos.get(u, -1),
@@ -787,6 +850,7 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     topic_domain = classify_topic_domain(chosen_url)
 
     seq = len(records)
+    short_code = f"{seq + 1:02d}"
     last_angle = records[-1].get("angle_index") if records else None
     angle_index = (seq + 1) % len(ANGLES)
     if last_angle is not None and angle_index == int(last_angle):
@@ -817,7 +881,9 @@ def pick_next_production_plan(history: dict, candidates: list[str] | None = None
     return {
         "target_url": chosen_url,
         "topic_domain": topic_domain,
-        "pub_count": pub_counts.get(chosen_url, 0),
+        "short_code": short_code,
+        "pub_count": live_pub_counts.get(chosen_url, 0),
+        "live_pub_counts": dict(live_pub_counts),
         "angle_index": angle_index,
         "creative_index": creative_index,
         "title_formula_index": title_formula_index,
@@ -961,11 +1027,13 @@ def generate_script_and_metadata(
 
     retry_block = f"\nPREVIOUS QA CRITIC REJECTION TO FIX IMMEDIATELY:\n{qa_retry_feedback}\n" if qa_retry_feedback else ""
 
+    short_code = str(plan.get("short_code") or "").strip()
     prompt = f"""
 You are a 30-year veteran German YouTube Shorts showrunner & consumer-protection science editor (WISO / Marktcheck / Quarks standard) producing a tight, cinema-first 25-second Short for @ecobackde (getecoback.com).
 
 SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
 - URL: {target_url}
+- Short Code on /go: Rechner #{short_code or "01"}
 - Physical Topic Domain: {plan['topic_domain']}
 - Title: {dossier['title']}
 - Meta: {dossier['meta_desc']}
@@ -990,7 +1058,7 @@ Write EXACTLY 5 punchy spoken High German sentences ("beats"), each 9–13 words
 - Beat 2 (4.5–9.8s Punch-In Trap): State the #1 costly misconception or manufacturer lab trap German tenants fall for.
 - Beat 3 (9.8–16.5s Midpoint 50% Hero Proof over Shot B): Give the verified physical comparison or Euro math with German decimal commas.
 - Beat 4 (16.5–22.0s Live Calculator Proof & Personal Variable Gap): Describe what viewers see right now in the live EcoBack calculator & verified Schnell-Check on screen, and explicitly name 1–2 personal variables (e.g. Altbau vs. Neubau, eigene m² oder eigener Stromtarif in ct/kWh) that can change the viewer's own Euro bill noticeably.
-- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Seamless Loop): Direct mobile viewers to tap `@ecobackde` -> clickable profile link `getecoback punkt com schrägstrich go` to plug in their own values kostenlos & ohne Anmeldung in 10 Sekunden, ending with a sharp clause that loops naturally back to Beat 1's opening question.
+- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Short-Code CTA): Direct mobile viewers clearly to tap `@ecobackde` and open `Rechner Nummer {short_code or "01"}` via the profile link (e.g. "Tippe auf @ecobackde — Link im Profil, Rechner Nummer {short_code or "01"}, kostenlos mit eigenen Werten prüfen.").
 
 Return ONLY valid JSON with these exact keys:
 - "title": Search-optimized German YouTube Short title (front-load main keyword in first 42 chars, German comma decimals, end with "#Shorts", max 88 chars).
@@ -1013,7 +1081,7 @@ Return ONLY valid JSON with these exact keys:
 - "veo_prompt_b": Photorealistic silent 9:16 Shot B macro cinematography prompt (DIFFERENT focal length & framing from Shot A, bright high-contrast subject for YouTube's 50% thumbnail) based on: "{shot_b_seed}" (no human faces, no text).
 - "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + 1-tap hub {BIO_GO_YOUTUBE_URL} + canonical guide {target_url}.
 - "tags": Array of 10 precise German DACH search tags including "Shorts".
-- "pinned_comment": Helpful 2-sentence German note pointing mobile viewers to @ecobackde profile link {BIO_GO_URL} and desktop viewers to {target_url}.
+- "pinned_comment": Helpful 2-sentence German note pointing mobile viewers to @ecobackde profile link {BIO_GO_URL} (Rechner #{short_code or "01"}) and desktop viewers to {target_url}.
 """
 
     last_err = None
@@ -1035,7 +1103,7 @@ Return ONLY valid JSON with these exact keys:
             beats = [normalize_german_typography(str(b)) for b in (data.get("beats") or []) if str(b).strip()]
             if len(beats) not in (5, 6):
                 raise ValueError(f"Expected 5 spoken beats, got {len(beats)}")
-            beats = beats[:5]
+            beats = ensure_beat5_short_code(beats[:5], short_code)
             total_words = sum(len(b.split()) for b in beats)
             if total_words < 38:
                 raise ValueError(f"Script too short ({total_words} words < 38); rejecting to guarantee >=23s Short")
@@ -1080,11 +1148,16 @@ Return ONLY valid JSON with these exact keys:
                 desc,
                 target_url,
                 has_calculator=bool(dossier.get("has_calculator")),
+                short_code=short_code,
             )
 
             pinned = normalize_german_typography(str(data.get("pinned_comment") or ""))
             if not pinned or (BIO_GO_URL not in pinned and target_url not in pinned):
-                pinned = default_pinned_comment(target_url, has_calculator=bool(dossier.get("has_calculator")))
+                pinned = default_pinned_comment(
+                    target_url,
+                    has_calculator=bool(dossier.get("has_calculator")),
+                    short_code=short_code,
+                )
             data["pinned_comment"] = pinned
 
             tail_guard = " Silent photorealistic 9:16 vertical European cinematography, bright natural daylight, no human faces, no on-screen text."
@@ -1093,6 +1166,7 @@ Return ONLY valid JSON with these exact keys:
             data["format_name"] = angle["name"]
             data["topic_domain"] = plan["topic_domain"]
             data["guide_url"] = target_url
+            data["short_code"] = short_code
             return data
         except Exception as exc:
             print(f"Script generation attempt failed ({model_name} @ {loc}): {exc}")
@@ -1254,6 +1328,9 @@ def produce_and_verify_one_short(
             meta.setdefault("format_name", ANGLES[plan["angle_index"]]["name"])
             meta.setdefault("topic_domain", plan["topic_domain"])
             meta.setdefault("guide_url", plan["target_url"])
+            meta["short_code"] = str(plan.get("short_code") or "")
+            if meta.get("beats"):
+                meta["beats"] = ensure_beat5_short_code(list(meta["beats"]), meta["short_code"])
         else:
             meta = generate_script_and_metadata(plan, dossier, qa_retry_feedback=feedback)
 
@@ -1261,6 +1338,7 @@ def produce_and_verify_one_short(
         meta["voice"] = VOICE_POOL[plan["voice_index"]]
         meta["visual_archetype"] = plan["visual_archetype_id"]
         meta["topic_domain"] = plan["topic_domain"]
+        meta["short_code"] = str(plan.get("short_code") or "")
 
         work_dir = Path(tempfile.mkdtemp(prefix=f"ecoback_short_try{attempt}_"))
         try:
@@ -1373,7 +1451,7 @@ def main() -> None:
                 "Der Prospektwert gilt nur, wenn Heizkörper bisher Tag und Nacht ungebremst durchliefen.",
                 "Wer normal heizt, spart realistisch 5 bis 12 %, also rund 95 € pro Winter.",
                 "Im kostenlosen Rechner siehst du sofort deine Amortisation und welche M30-Ventile ohne Bridge passen.",
-                "Tippe unten auf @ecobackde: Über getecoback punkt com schrägstrich go im Kanalprofil prüfst du dein Ventil direkt.",
+                "Tippe auf @ecobackde — Link im Profil, Rechner Nummer 19, und prüfe dein Ventil direkt.",
             ],
             "description": (
                 "Smarte Heizkörperthermostate: Ventil prüfen & echte Amortisation berechnen.\n\n"
@@ -1496,6 +1574,7 @@ def main() -> None:
             "video_id": video_id,
             "youtube_url": youtube_url,
             "guide_url": plan["target_url"],
+            "short_code": str(plan.get("short_code") or ""),
             "topic_domain": plan["topic_domain"],
             "title": meta["title"],
             "opening_hook": meta["beats"][0],

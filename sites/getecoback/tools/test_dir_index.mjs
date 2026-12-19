@@ -41,10 +41,21 @@ function walk(dir, out = []) {
   }
   return out;
 }
-const onDisk = walk(SITE).map((p) => {
+const allIndexDirs = walk(SITE).map((p) => {
   const rel = relative(SITE, p).split(sep).join("/");
   return "/" + rel.slice(0, -"index.html".length);
 }).sort();
+
+const shortCodeRedirectDirs = [];
+const onDisk = [];
+for (const dir of allIndexDirs) {
+  const html = readFileSync(join(SITE, dir.slice(1), "index.html"), "utf8");
+  if (/^\/\d{1,3}\/$/.test(dir) && /http-equiv=["']refresh["']/i.test(html)) {
+    shortCodeRedirectDirs.push(dir);
+  } else {
+    onDisk.push(dir);
+  }
+}
 
 const listed = [...DIR_INDEXES].sort();
 if (listed.join(",") !== onDisk.join(",")) {
@@ -97,6 +108,21 @@ for (const dir of onDisk) {
   }
 }
 
+for (const dir of shortCodeRedirectDirs) {
+  const bare = dir.slice(0, -1);
+  for (const probePath of [bare, dir]) {
+    const r = await get(probePath);
+    if (r.status !== 200) {
+      fail(`short-code ${probePath} -> ${r.status} (want 200 static instant redirect)`);
+      continue;
+    }
+    const body = await r.text();
+    if (!/http-equiv=["']refresh["']/i.test(body) || !body.includes("window.location.replace(")) {
+      fail(`short-code ${probePath} missing instant redirect markup`);
+    }
+  }
+}
+
 // The old rule still holds for ordinary pages.
 for (const [path, want] of [
   ["/guide/klimaanlage-kippfenster/", "/guide/klimaanlage-kippfenster.html"],
@@ -113,4 +139,4 @@ if (bad) {
   console.error(`test_dir_index: ${bad} failure(s)`);
   process.exit(1);
 }
-console.log(`test_dir_index OK: ${onDisk.length} directory indexes (${onDisk.join(", ")}) served at their canonical URL`);
+console.log(`test_dir_index OK: ${onDisk.length} directory indexes (${onDisk.join(", ")}) + ${shortCodeRedirectDirs.length} numeric short-code redirects verified`);

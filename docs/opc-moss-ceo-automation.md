@@ -46,31 +46,35 @@
    python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null
    ```
-3. 读取：`data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`docs/opc-rsi-ceo-retrospective.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/opc-cro-ops-audit.json`、`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`docs/opc-eval-scorecard.md`、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/fleet-bets.json`；
+3. 读取：**`.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）**、`data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`docs/opc-rsi-ceo-retrospective.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/opc-cro-ops-audit.json`（含 5 引擎 `funnel_stage`: `STAGE_0_PIPE_BROKEN` / `STAGE_1_TRAFFIC_STARVED` / `STAGE_2_CONVERSION_LEAK` 及跨仓 SiteReady `DB_EU` 14d 滚动自愈状态）、`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`docs/opc-eval-scorecard.md`、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/fleet-bets.json`；
 4. **零手动配置 CEO 铁律（Autonomous Cloud Provisioning）**：凡代码或体验依赖 Cloudflare Turnstile、Pages/Workers 环境变量、Creem 线上 SKU 对齐（严禁出现 UI 价格/tier 与实付 SKU 不一致）或 GitHub 部署触发，MOSS **必须直接调用已连接的 `cloudflare` MCP（`search`/`execute`，严禁打印密钥，变更前/后校验原有环境变量 100% 保留）、`$CREEM_LIVE_API_KEY` API 与 `gh` CLI 全自动下发完成**！仅当 API 实测返回 `403 PERMISSION_DENIED`（如只读 GA4 服务账号无法创建 Key Event）或涉及个人实名银行卡/税务表时，才诚实列为唯一极简非阻塞项。
 5. 若环境存在 `$GA4_SERVICE_ACCOUNT_JSON`，只读跑 `python3 tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28` 交叉穿透 5 大引擎脱水真人停留与来源（绝不把私有 GA4 输出写入仓库）。
 
-### Step 2：动态组建精锐特遣公司级 Subagents + 曝光时钟算力治理（反官僚熵增铁律）
-1. **动态创建并编排公司级特遣 Subagents（单轮硬上限 `<= 3` 个）**：
-   - 按 `data/rsi-company/daily-execution-dag.json` 中的 `subagent_definitions`，调用 `define_subagent` 动态创建当日主攻引擎的专精主刀工兵（如 `surgeon-sourceradar-inline-checkout`、`surgeon-ecoback-de-cash`、`surgeon-siteready-plg-gsc`、`surgeon-bpj-tds-monetizer`）与只读红军一票否决官 `redteam-gatekeeper`；
-   - 通过 `invoke_subagent`（强制 `Model="inherit"`, `Workspace="inherit"`）驱动专精工兵单点打穿 Top-1 / Top-2 `CashEVScore` 的 1 厘米收银阻塞点（及任何 `opc-customer-ux-audit.json` 抓出的 Web / Mobile / App WebView `P0/P1` 体验与配置漂移缺陷），再由 `redteam-gatekeeper` 执行对抗验收（凡未挂载真实流量母体、`expected_14d_human_exposures < 15`、存在 `360px` 横向溢出/`<16px` 输入框/收银顶栏外泄、放水测试断言或遗漏 GA4 `coverage.py` 的改动一律 `VETO` 打回）；
+### Step 2：V34 三阶漏斗算力路由（`FUNNEL_STAGE_GATE_V34`）+ 动态组建 `v3+` 全漏斗公司级 Subagents（反官僚熵增铁律）
+1. **强制按引擎真实漏斗阶段配置算力（严禁在 0 流量页调按钮颜色、严禁在薄内容站盲目铺垃圾页）**：
+   - **`STAGE_0_PIPE_BROKEN`**（部署红灯、`agi-indexnow.yml` 中断、点击埋点丢失如 DollScout `/series/*`、或外呼被历史单次计数器永久锁死）：当日 P0 必须先打通管道并固化 `RATCHET-*`；
+   - **`STAGE_1_TRAFFIC_STARVED`**（高停留/强产品但缺曝光，如 SiteReady GSC `1/44`、SourceRadar `269s` 缺长尾词、EcoBack 6 个冬季钱页因历史 `unavailable` 视频被排重误杀）：100% 算力投向**零人工确定性获客手术**（静态真实 `<lastmod>`、IndexNow 直推、第一方高信息增益 HTS 关税页、FFmpeg `#短码` 视觉桥 + 仅按 `live` 排重）；
+   - **`STAGE_2_CONVERSION_LEAK`**（已有真实人类流量却 `$0` 或低效流失，如 BPJ `166/周` 提交者免费溜走、SiteReady 14 制造业买家访问下载样品未买 `$79/$499`、EcoBack `/s?k=` 搜索漏损）：100% 算力投向**最后一公里收银与外链飞轮手术**（样品旁 `$9.90` 冲动破冰 Tripwire、自托管 SVG 反向回链徽章实时校验 OR Creem 极速上线双选门禁、`/s?k= -> /dp/` 5 门禁直链升级）。
+2. **动态创建并编排 `v3+` 全漏斗特遣 Subagents（注册上限 `6` 席，单轮并发硬上限 `<= 3` 个，禁造 `sends: 0` 空转队列官僚）**：
+   - 按 `data/rsi-company/daily-execution-dag.json` 中的 `subagent_definitions`，调用 `define_subagent` 动态创建当日主攻引擎的 `v3+` 全漏斗专精主刀工兵（`surgeon-sourceradar-inline-checkout`、`surgeon-ecoback-de-cash`、`surgeon-siteready-plg-gsc`、`surgeon-bpj-tds-monetizer`）与只读红军一票否决官 `redteam-gatekeeper`；
+   - 通过 `invoke_subagent`（强制 `Model="inherit"`, `Workspace="inherit"`）驱动专精工兵同时打通「零人工流量入口 + `<=2` 步收银/外链闭环」（及任何 `opc-customer-ux-audit.json` 抓出的 Web / Mobile / App WebView `P0/P1` 体验与配置漂移缺陷），再由 `redteam-gatekeeper` 执行对抗验收（凡未挂载真实流量母体、`expected_14d_human_exposures < 15`、用动态 `new Date()` 伪造 `<lastmod>`、对未访问冷名单二次催发邮件、存在 `360px` 横向溢出/`<16px` 输入框/收银顶栏外泄、放水测试断言或遗漏 GA4 `coverage.py` 的改动一律 `VETO` 打回）；
    - 连续 14 轮 `0` `L1/L2` 贡献的低效工兵由 `opc_rsi_org_factory.py` 自动休眠（`HIBERNATED`），把算力集中给高胜率商业基因。
-2. **三院硬问责、70/30 曝光时钟配权与 `>=45%` 劣化自动回滚**：
-   - 逐院给 `21:00` Rainmaker、`22:00` IC、`07:00` CRO 打分并写入 `data/opc-moss-charter.json`；
+3. **三院硬问责、70/30 曝光时钟配权与 `>=45%` 劣化自动回滚**：
+   - 逐院给 `21:00` Rainmaker、`22:00` IC、`07:00` Growth-CRO 打分并写入 `data/opc-moss-charter.json`；
    - 若 `opc_rsi_evolution.py` 或看门狗检测到商业基因 / Charter 转化率劣化 `>= 45%` 且存在 `rollback_snapshot`，立即自动回滚；
-   - 冷启动期（单引擎 30d 净现金 `< $100`）按**每满 20 次真人曝光**推进贝叶斯时钟（绝不在等待 Google GSC 收录期按日历天误杀存量资产），硬冻结 `TIER2` 建空壳新站，并在 `verified_ide_calls == 0` 期间冻结新建 MCP 工具（遵循 `CASE-BOT-002`）。
+   - 冷启动期（单引擎 30d 净现金 `< $100`）按**每满 20 次真人曝光**推进贝叶斯时钟（绝不在等待 Google GSC 收录期按日历天误杀存量资产；若连续 14 天 `0` 索引则自动切换 Shorts 短码 / IndexNow / 母舰内链桥分发而非盲目铺薄页），硬冻结 `TIER2` 建空壳新站，并在 `verified_ide_calls == 0` 期间冻结新建 MCP 工具（遵循 `CASE-BOT-002`）。
 
-### Step 3：全权自主执行（优先打穿已有真人的 6 条活水通道最后 1 厘米收银阻塞，免 PR 审阅直推 `main`）
-1. **动作 A — 自主进化 4 大客户侧商业基因与三院治理系统**：
-   - 直接进化直接接触真人的商业基因（E1 ASIN Gate-3 归一词典与 Shorts 大额欧元对比权重、E4 商品弹窗内联关税证明与原地直拉 Creem Checkout、E2 零输入 `?url=` 预填诊断着陆与 GSC 内链桥、E5/E3 高停留页出站实证与首屏直达 `/dp/`），并将跑赢规律固化入 `docs/opc-*.md`、`AGENTS.md` 或 `tools/fleet/opc_*.py`。
-2. **动作 B — 样本门控的零人工注册自主拓客与商业化（预估 14d 真人曝光必 `>= 15`）**：
-   - **武器 1 · GitHub 开源产品与可复用 GitHub Action（`gh` 已鉴权 `f-tiger`）**：如 `f-tiger/siteready-ai@v1` Action / CLI、`verified-ai-free-tiers` 榜单与 Badges，工具输出直接给出带预填 `?url=` 的免费诊断与一键 Creem 解锁链接；
+### Step 3：全权自主执行（开源+自建零人工增长工具栈，打穿 6 条活水通道获客与收银闭环，免 PR 审阅直推 `main`）
+1. **动作 A — 自主进化 4 大客户侧全漏斗增长+商业基因与三院治理系统**：
+   - 持续进化开源/自建增长武器（E1 FFmpeg `#短码` 视觉桥 + `live` 视频排重 + Bing/DDG 入口页 `/dp/` 升级、E2 静态 `<lastmod>` + 14 天滚动自愈 `1-Touch` 合规触达 + `$9.90` 样品转付费 Tripwire、E4 第一方 CBP 关税/召回高信息增益 `/hts/*` 专页 + 弹窗 0 跳 Creem Checkout、E5 提交后自托管 SVG 反向徽章回链核验 OR Creem 付费门禁 + 零曝光薄页 `noindex, follow` 瘦身、E3 `/series/*` 全路径埋点覆盖与首屏 `/dp/`），并将跑赢规律固化入 `.agents/product-marketing.md`、`docs/opc-*.md`、`AGENTS.md` 或 `tools/fleet/opc_*.py`。
+2. **动作 B — 样本门控的零人工体系化拓客与商业化（预估 14d 真人曝光必 `>= 15`）**：
+   - **武器 1 · 自托管 SVG 反向外链徽章飞轮（借 `166/周` 真实开发者提交自动攒 DR）**：商业 SaaS 在 `baipiaoji.com/submit` 提交后，嵌回链徽章经 SSRF 安全 `/api/verify-badge` 实时核验通过即免费提速，否则走 Creem 付费极速通道，零人工自动积累真实高权外链或直接收款；
    - **武器 2 · 既有 MCP OIDC 维护与可观测审计**：保持现有 MCP Registry OIDC 健康，仅在真实 IDE 客户端（Cursor/Claude/VS Code）调用破零后扩建新 MCP 工具；
-   - **武器 3 · 公开实证基准与程序化 GEO / AI 引用磁铁**：周更 `sample-2026-W*.csv` 关税落地成本表、`/llms.txt` v2.1、`Dataset` / `SoftwareApplication` JSON-LD、IndexNow 及从已收录母页（`/eu-battery`、`heizung-20-qm`、`agiscorecard.com`）向未收录底部收银页的内链输血桥；
-   - **武器 4 · 已验证活跃管道深耕（零虚假幻想）**：严守 `daily_ecoback_short.yml` `17:00 UTC` 德区黄金档 → `/go.html` 爆款对比公式与 `siteready-ai` 合规非德区 `<2%` 退信外联（注：`x-poster-cron.yml` 已按老板策略休眠，绝不空耗算力）；
-   - **武器 5 · Creem 原地一键变现闭环**：消灭弹窗/表单到收银台的二次跳页摩擦（如 `/api/creem/checkout?sku=pack` 原地一键拉起收银、前置真实样本证明、`$9.90 / $29 / $39 / $79 / $499` 阶梯解锁）。
-3. **动作 C — 直接对 5 大活跃引擎执行 P0 部署止血、多端 UX 缺陷清零与云端自愈配置**：
-   - 凡 `data/opc-customer-ux-audit.json`、`data/opc-cro-ops-audit.json` 或 `data/rsi-company/pain-ledger.json` 发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）及 `agiscorecard.com` 存在 Web/Mobile/App-WebView 视觉排版缺陷、Turnstile/Creem 配置漂移、红灯发布链、`/s?k=` 搜索漏损或弹窗结账断层，直接由专精工兵 Subagent 下场修复、自动同步云端配置、跑通多端浏览器检查与 `coverage.py` 并线上验活（必要时动用 Chrome DevTools MCP 截图与 Lighthouse 复核）。
+   - **武器 3 · 第一方高信息增益数据集与确定性 SEO / GEO 磁铁**：周更 `sample-2026-W*.csv` + `/hts/<code-slug>.html` 关税拆解表、真实静态 `<lastmod>`、`/llms.txt` v2.1、`Dataset` JSON-LD、全通 `agi-indexnow.yml` 及从已收录母页向未收录 BOFU 页的内链输血桥（严禁生成零独特数据的排列组合薄页）；
+   - **武器 4 · 已验证活跃管道深耕（严守冷触达 `1-Touch` 与 Shorts 黄金档）**：严守 `daily_ecoback_short.yml` `17:00 UTC` 德区黄金档（1 条/天）→ FFmpeg `#短码` → `/go.html` 承接，以及 `siteready-ai` 非德区 `1-Touch` 中性工程体检触达（未访问网站冷名单终身仅 1 封，14 天滚动投诉率 `<0.3%` 自愈 + RFC 8058 一键退订）；
+   - **武器 5 · Creem `$9.90` Tripwire → 核心高客单阶梯闭环**：在免费样品/免费排队出口旁前置 `$9.90` 冲动决策档位（100% 抵扣 `$79 / $499` 升级）及 `/api/creem/checkout?sku=pack` 0 跳收银。
+3. **动作 C — 直接对 5 大活跃引擎执行 P0 部署/管道止血、多端 UX 缺陷清零与云端自愈配置**：
+   - 凡 `data/opc-customer-ux-audit.json`、`data/opc-cro-ops-audit.json` 或 `data/rsi-company/pain-ledger.json` 发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）及 `agiscorecard.com` 存在 Stage-0 管道阻断、Web/Mobile/App-WebView 视觉排版缺陷、Turnstile/Creem 配置漂移、红灯发布链、`/s?k=` 搜索漏损或弹窗结账断层，直接由 `v3+` 专精工兵 Subagent 下场修复、自动同步云端配置、跑通多端浏览器检查与 `coverage.py` 并线上验活。
 
 ### Step 4：全套硬门禁 + 多端 UX 验收 + 单调棘轮压测验活 + `opc_git_ship.py` 自主直推 `main`
 1. 同步更新 `data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`（凡捕获新的视觉/移动端/CI/部署盲区或交付关键收银锚点，必须新增 `RATCHET-*` 单调棘轮并将对应专精工兵基因突变至 `vN+1`）、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为满足 `expected_14d_human_exposures >= 15` 的商业手术登记 14 天可证伪赌注；

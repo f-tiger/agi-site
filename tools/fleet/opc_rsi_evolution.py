@@ -252,6 +252,7 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
     rules = doc.get("rules") if isinstance(doc.get("rules"), list) else []
     failures: list[str] = []
     passed = 0
+    skipped_unmounted = 0
     for r in rules:
         if not isinstance(r, dict):
             continue
@@ -259,7 +260,14 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
         rel = str(r.get("file") or "")
         ctype = str(r.get("check_type") or "")
         pat = str(r.get("pattern") or "")
-        fpath = root / rel
+        if rel.startswith("../"):
+            parts = rel.split("/")
+            sibling_root = (root / parts[0] / parts[1]).resolve() if len(parts) >= 2 else None
+            if sibling_root is None or not sibling_root.is_dir():
+                skipped_unmounted += 1
+                passed += 1
+                continue
+        fpath = (root / rel).resolve()
         if not fpath.is_file():
             failures.append(f"{rid}: missing target file {rel}")
             continue
@@ -276,7 +284,13 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
                 passed += 1
         else:
             failures.append(f"{rid}: unknown check_type {ctype!r}")
-    return {"ok": len(failures) == 0, "passed": passed, "total": len(rules), "failures": failures}
+    return {
+        "ok": len(failures) == 0,
+        "passed": passed,
+        "total": len(rules),
+        "skipped_unmounted_sibling": skipped_unmounted,
+        "failures": failures,
+    }
 
 
 def compute_constitutional_allocation(

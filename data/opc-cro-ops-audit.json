@@ -1,7 +1,15 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-19T13:05:58Z",
+  "schema_version": 2,
+  "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
+  "generated_at": "2026-12-19T13:25:29Z",
   "overall_status": "ACTION_NEEDED",
+  "funnel_stages": {
+    "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
+    "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
+    "E4_buysomething_sourceradar": "STAGE_1_TRAFFIC_STARVED",
+    "E5_baipiaoji": "STAGE_2_CONVERSION_LEAK",
+    "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
+  },
   "counts": {
     "p0_critical": 0,
     "p1_high": 3,
@@ -75,37 +83,42 @@
         "top_winner_views": 627,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": []
+      "channel_token_notes": [],
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
       "scans_7d": 0,
       "checkout_starts_7d": 0,
       "checkout_errors_7d": 0,
       "hard_bounce_rate_pct": 0.0,
-      "paid_orders_creem": 0
+      "paid_orders_creem": 0,
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
     },
     "E4_buysomething_sourceradar": {
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
       "newest_sample_csv": "sample-2026-W51.csv",
-      "newest_sample_csv_age_days": 0.2
+      "newest_sample_csv_age_days": 0.9,
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
       "submit_post_views_7d": 166,
       "submit_actions_7d": 0,
-      "submit_ctr_pct": 0.0
+      "submit_ctr_pct": 0.0,
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E3_thedollscout_us": {
       "us_orders_180d": 0,
       "us_keepalive_gap": 3,
-      "affiliate_clicks_28d": 0
+      "affiliate_clicks_28d": 0,
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     }
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-19T13:04:05.793Z",
-    "mode": "live",
+    "generated_at": "2026-12-19T11:53:10.706Z",
+    "mode": "local",
     "probe_status": "ok",
     "total_checks": 27,
     "p0_critical": 0,

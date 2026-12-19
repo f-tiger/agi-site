@@ -2362,6 +2362,18 @@ export default {
     }
 
     const path = url.pathname;
+    const shortCodeMatch = /^\/(\d{1,3})\/?$/.exec(path);
+    if (shortCodeMatch && env && env.ASSETS) {
+      if (changed) {
+        return Response.redirect(url.toString(), 301);
+      }
+      const codePath = `/${shortCodeMatch[1]}/index.html`;
+      const probeCode = await env.ASSETS.fetch(new Request(new URL(codePath, url.origin).toString()));
+      if (probeCode.status === 200) {
+        url.pathname = codePath;
+        return serveAsset(new Request(url.toString(), request), env, `/${shortCodeMatch[1]}/`, ctx);
+      }
+    }
     if (DIR_INDEXES.has(path + "/")) {
       url.pathname = path + "/";
       changed = true;

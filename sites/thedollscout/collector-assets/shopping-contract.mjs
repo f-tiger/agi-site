@@ -20,10 +20,19 @@ export const SHOPPING_CATEGORY_PATHS = Object.freeze(['/', '/de/', '/zh/'].flatM
 // Canonical collector brand guides admitted for first-party shopping click measurement.
 export const SHOPPING_BRAND_PATHS = Object.freeze(['/', '/de/', '/zh/'].flatMap(prefix =>
   ['labubu', 'skullpanda', 'jellycat', 'sonny-angel', 'smiski', 'hirono', 'dimoo', 'molly'].map(id => prefix + 'brands/' + id)));
+// Collector series checklists, hubs, and high-intent authenticity/odds/tracker entry pages.
+export const SHOPPING_COLLECTOR_PREFIXES = Object.freeze(['/series/', '/de/series/', '/zh/series/']);
+export const SHOPPING_COLLECTOR_PATHS = Object.freeze([
+  ...['/', '/de/', '/zh/'].map(prefix => prefix + 'series'),
+  ...['', '/de'].flatMap(prefix =>
+    ['/where-to-buy', '/collection-tracker', '/rarity', '/psychology', '/fake-check', '/display-calculator', '/collector-guide', '/how-blind-boxes-work'].map(path => prefix + path))
+]);
 export const SHOPPING_HOME_PATHS = Object.freeze([]);
 export const ROOT_MARKET_TRANSITION = Object.freeze({path: '/', changed_on: '2026-12-07', previous_market: 'DE', current_market: 'US', historical_rows: 'unchanged'});
 export const SHOPPING_MERCHANTS = Object.freeze(['amazon.com', 'amazon.de', 'ikea.com', 'sonnyangelstore.com']);
-const paths = new Set([...SHOPPING_PATHS, ...SHOPPING_CATEGORY_PATHS, ...SHOPPING_BRAND_PATHS, ...SHOPPING_HOME_PATHS]);
+const paths = new Set([...SHOPPING_PATHS, ...SHOPPING_CATEGORY_PATHS, ...SHOPPING_BRAND_PATHS, ...SHOPPING_COLLECTOR_PATHS, ...SHOPPING_HOME_PATHS]);
+const seriesPathRe = /^\/(?:(?:de|zh)\/)?series\/(?:smiski|sonny-angel)-[a-z0-9-]+$/;
+const collectorHtmlRe = /^\/(?:(?:de|zh)\/)?(?:series\/(?:smiski|sonny-angel)-[a-z0-9-]+|series|where-to-buy|collection-tracker|rarity|psychology|fake-check|display-calculator|collector-guide|how-blind-boxes-work)\.html$/;
 const ikeaPaths = Object.freeze({
   blaliden: {US: '/us/en/p/blaliden-glass-door-cabinet-black-00520519/', DE: '/de/de/p/blaliden-vitrine-schwarz-00520519/'},
   baggebo: {US: '/us/en/p/baggebo-glass-door-cabinet-metal-white-80502998/', DE: '/de/de/p/baggebo-vitrine-metall-weiss-80502998/'},
@@ -31,7 +40,13 @@ const ikeaPaths = Object.freeze({
   samla: {US: '/us/en/p/samla-box-clear-70102972/', DE: '/de/de/p/samla-box-transparent-70102972/'}
 });
 
-export function shoppingMarket(path) {return paths.has(path) ? path.startsWith('/de/') ? 'DE' : 'US' : null;}
+export function shoppingMarket(path) {
+  if (typeof path !== 'string') return null;
+  const normalized = collectorHtmlRe.test(path) ? path.slice(0, -5) : path;
+  if (!paths.has(normalized) && !seriesPathRe.test(normalized)) return null;
+  return normalized.startsWith('/de/') ? 'DE' : 'US';
+}
+export function isShoppingPath(path) {return shoppingMarket(path) !== null;}
 export function shoppingItemAllowed(item, market) {
   if (typeof item !== 'string') return false;
   const exact = Object.hasOwn(SHOPPING_EXACT_ITEMS, item) ? SHOPPING_EXACT_ITEMS[item] : null;

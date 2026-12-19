@@ -31,6 +31,7 @@ rsync -a \
   --exclude 'dist' \
   --exclude 'node_modules' \
   --exclude 'scripts' \
+  --exclude 'tests' \
   --exclude 'content' \
   --exclude '/functions' \
   --exclude '/lib' \

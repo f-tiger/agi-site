@@ -759,6 +759,107 @@ def audit_customer_ux_defects(customer_ux_audit: dict[str, Any] | None) -> tuple
     return summary, actions
 
 
+def classify_engine_funnel_stage(
+    engine_id: str,
+    eng_summary: dict[str, Any],
+    engine_actions: list[dict[str, Any]],
+) -> str:
+    """Deterministic V34 Three-Stage Funnel Router (FUNNEL_STAGE_GATE_V34)."""
+    if any(a.get("severity") == "P0" for a in engine_actions):
+        return "STAGE_0_PIPE_BROKEN"
+    if engine_id == "E1_getecoback_de_au":
+        live_cnt = int(((eng_summary.get("shorts_public_metrics") or {}).get("live_video_count")) or 0)
+        clicks = int(eng_summary.get("clicks_28d") or 0)
+        dp_share = float(eng_summary.get("dp_share_pct_28d") or 0.0)
+        if clicks < 10 and live_cnt < 5:
+            return "STAGE_1_TRAFFIC_STARVED"
+        if dp_share < 50.0 or engine_actions:
+            return "STAGE_2_CONVERSION_LEAK"
+        return "STAGE_3_SCALING"
+    if engine_id == "E2_siteready_b2b":
+        scans = int(eng_summary.get("scans_7d") or 0)
+        paid = int(eng_summary.get("paid_orders_creem") or 0)
+        if scans < 5:
+            return "STAGE_1_TRAFFIC_STARVED"
+        if paid == 0 or engine_actions:
+            return "STAGE_2_CONVERSION_LEAK"
+        return "STAGE_3_SCALING"
+    if engine_id == "E3_thedollscout_us":
+        clicks = int(eng_summary.get("affiliate_clicks_28d") or 0)
+        orders = int(eng_summary.get("us_orders_180d") or 0)
+        if clicks == 0 and orders < 3:
+            return "STAGE_2_CONVERSION_LEAK"
+        return "STAGE_3_SCALING" if orders >= 3 else "STAGE_2_CONVERSION_LEAK"
+    if engine_id == "E4_buysomething_sourceradar":
+        paid = int(eng_summary.get("paid_orders_creem") or 0)
+        if engine_actions or paid == 0:
+            return "STAGE_1_TRAFFIC_STARVED"
+        return "STAGE_3_SCALING"
+    if engine_id == "E5_baipiaoji":
+        views = int(eng_summary.get("submit_post_views_7d") or 0)
+        ctr = float(eng_summary.get("submit_ctr_pct") or 0.0)
+        if views < 15:
+            return "STAGE_1_TRAFFIC_STARVED"
+        if ctr < 2.0 or engine_actions:
+            return "STAGE_2_CONVERSION_LEAK"
+        return "STAGE_3_SCALING"
+    return "STAGE_2_CONVERSION_LEAK"
+
+
+def probe_growth_pipes_code_health(root_dir: str) -> list[dict[str, Any]]:
+    """Inspects local/cross-repo growth & attribution pipes for Stage-0 self-locks."""
+    actions: list[dict[str, Any]] = []
+    tds_contract = _read_text(os.path.join(root_dir, "sites", "thedollscout", "collector-assets", "shopping-contract.mjs"))
+    if tds_contract and "'/series/'" not in tds_contract and '"/series/"' not in tds_contract:
+        actions.append(
+            _action(
+                action_id="CRO_TDS_SERIES_BEACON_DROPPED",
+                severity="P0",
+                engine="E3_thedollscout_us",
+                leak_type="STAGE_0_PIPE_BROKEN",
+                auto_owner="morning_cro_0700",
+                evidence="TheDollScout shopping-contract.mjs omits /series/* from SHOPPING_PATHS, silently dropping 100% of affiliate_click beacons across 22 blind-box series pages.",
+                concrete_fix="Add /series/*, /where-to-buy*, and /collection-tracker* to SHOPPING_PATHS in shopping-contract.mjs.",
+                target_files=["sites/thedollscout/collector-assets/shopping-contract.mjs"],
+                verification_cmd="node --test sites/thedollscout/tests/*.mjs",
+            )
+        )
+
+    sr_root = os.path.abspath(os.path.join(root_dir, "..", "siteready-ai"))
+    if os.path.isdir(sr_root):
+        auto_ctrl = _read_text(os.path.join(sr_root, "apps", "web", "src", "lib", "gtm", "autonomy-controller.ts"))
+        if auto_ctrl and "state.complaints_total >= 1" in auto_ctrl and "complaints_14d" not in auto_ctrl:
+            actions.append(
+                _action(
+                    action_id="CRO_SR_GTM_LIFETIME_COMPLAINT_BRICK",
+                    severity="P0",
+                    engine="E2_siteready_b2b",
+                    leak_type="STAGE_0_PIPE_BROKEN",
+                    auto_owner="morning_cro_0700",
+                    evidence="SiteReady autonomy-controller.ts checks lifetime monotonic state.complaints_total >= 1, permanently re-bricking system_paused=1 forever.",
+                    concrete_fix="Upgrade autonomy-controller.ts to a 14-day rolling complaint window (<0.3%) + 72h cooldown self-heal and enforce 1-Touch Cold Outbound Law.",
+                    target_files=["../siteready-ai/apps/web/src/lib/gtm/autonomy-controller.ts"],
+                    verification_cmd="pnpm --dir ../siteready-ai test",
+                )
+            )
+        sr_sitemap = _read_text(os.path.join(sr_root, "apps", "web", "src", "app", "sitemap.ts"))
+        if sr_sitemap and "const now = new Date()" in sr_sitemap:
+            actions.append(
+                _action(
+                    action_id="CRO_SR_DYNAMIC_SITEMAP_LASTMOD_SPOOF",
+                    severity="P1",
+                    engine="E2_siteready_b2b",
+                    leak_type="STAGE_1_GSC_CRAWL_FREEZE",
+                    auto_owner="morning_cro_0700",
+                    evidence="SiteReady sitemap.ts sets per-request new Date() on all static routes, eroding Googlebot <lastmod> trust (GSC stuck at 1/44).",
+                    concrete_fix="Replace dynamic new Date() in sitemap.ts with deterministic STATIC_ROUTE_LASTMOD content timestamps.",
+                    target_files=["../siteready-ai/apps/web/src/app/sitemap.ts"],
+                    verification_cmd="pnpm --dir ../siteready-ai test",
+                )
+            )
+    return actions
+
+
 def build_cro_ops_audit(
     *,
     now: dt.datetime,
@@ -773,6 +874,7 @@ def build_cro_ops_audit(
     gh_probe: dict[str, Any] | None = None,
     shorts_metrics: dict[str, Any] | None = None,
     customer_ux_audit: dict[str, Any] | None = None,
+    growth_pipe_actions: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
@@ -792,7 +894,7 @@ def build_cro_ops_audit(
         buysomething_csv_paths=buysomething_csv_paths,
     )
     ux_summary, ux_actions = audit_customer_ux_defects(customer_ux_audit)
-    all_actions = eco_actions + other_actions + ux_actions
+    all_actions = eco_actions + other_actions + ux_actions + list(growth_pipe_actions or [])
     all_actions.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9), a["engine"], a["id"]))
 
     p0 = [a for a in all_actions if a["severity"] == "P0"]
@@ -810,11 +912,19 @@ def build_cro_ops_audit(
 
     engines = {"E1_getecoback_de_au": eco_summary}
     engines.update(other_engines)
+    funnel_stages: dict[str, str] = {}
+    for eng_id, eng_sum in engines.items():
+        eng_acts = [a for a in all_actions if a.get("engine") == eng_id and a.get("auto_owner") != "optional_human_token"]
+        st = classify_engine_funnel_stage(eng_id, eng_sum, eng_acts)
+        eng_sum["funnel_stage"] = st
+        funnel_stages[eng_id] = st
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
         "generated_at": now_iso,
         "overall_status": overall,
+        "funnel_stages": funnel_stages,
         "counts": {
             "p0_critical": len(p0),
             "p1_high": len(p1),
@@ -841,9 +951,18 @@ def render_markdown(audit: dict[str, Any]) -> str:
         f"P2=`{c.get('p2_medium', 0)}`, Optional Token Info=`{c.get('info_optional_human_token', 0)}`)",
         f"- **GitHub Actions Deep Probe**: `{audit.get('gh_probe_checked')}`",
         "",
-        "## Ranked Auto-Remediation Queue (Consumed by 21:00 Rainmaker / 22:00 IC / 07:00 CRO / MOSS)",
+        "## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)",
         "",
     ]
+    for ek, st in (audit.get("funnel_stages") or {}).items():
+        lines.append(f"- **`{ek}`**: `{st}`")
+    lines.extend(
+        [
+            "",
+            "## Ranked Auto-Remediation Queue (Consumed by 21:00 Rainmaker / 22:00 IC / 07:00 Growth-CRO / MOSS)",
+            "",
+        ]
+    )
     actions = audit.get("auto_cro_actions") or []
     if not actions:
         lines.append("- No open CRO conversion leaks detected across the 5 active engines.")
@@ -872,16 +991,16 @@ def render_markdown(audit: dict[str, Any]) -> str:
             "",
             "## 5-Engine Funnel Snapshot",
             "",
-            f"- **E1 GetEcoBack**: latest Short=`{e1.get('latest_short_video_id')}` -> `{e1.get('latest_short_guide_url')}`; "
+            f"- **E1 GetEcoBack (`{e1.get('funnel_stage')}`)**: latest Short=`{e1.get('latest_short_video_id')}` -> `{e1.get('latest_short_guide_url')}`; "
             f"`/go.html` missing=`{e1.get('go_hub_missing_paths')}`; `casefold_ok={e1.get('casefold_integrity_ok')}`; "
             f"28d `/dp/` clicks=`{e1.get('dp_clicks_28d')}/{e1.get('clicks_28d')}` (`{e1.get('dp_share_pct_28d')}%`){pub_str}.",
-            f"- **E2 SiteReady B2B**: 7d scans=`{e2.get('scans_7d')}`, checkout_starts=`{e2.get('checkout_starts_7d')}`, "
+            f"- **E2 SiteReady B2B (`{e2.get('funnel_stage')}`)**: 7d scans=`{e2.get('scans_7d')}`, checkout_starts=`{e2.get('checkout_starts_7d')}`, "
             f"errors=`{e2.get('checkout_errors_7d')}`, bounce=`{e2.get('hard_bounce_rate_pct')}%`, paid=`{e2.get('paid_orders_creem')}`.",
-            f"- **E4 BuySomething**: `card_checkout_ok={e4.get('card_checkout_ok')}`, newest CSV=`{e4.get('newest_sample_csv')}` "
+            f"- **E4 BuySomething (`{e4.get('funnel_stage')}`)**: `card_checkout_ok={e4.get('card_checkout_ok')}`, newest CSV=`{e4.get('newest_sample_csv')}` "
             f"(`{e4.get('newest_sample_csv_age_days')}d`), paid=`{e4.get('paid_orders_creem')}`.",
-            f"- **E5 BaiPiaoJi**: `rails_ok={e5.get('payment_rails_ok')}`, post-submit CTR=`{e5.get('submit_ctr_pct')}%` "
+            f"- **E5 BaiPiaoJi (`{e5.get('funnel_stage')}`)**: `rails_ok={e5.get('payment_rails_ok')}`, post-submit CTR=`{e5.get('submit_ctr_pct')}%` "
             f"(`{e5.get('submit_actions_7d')}/{e5.get('submit_post_views_7d')}`).",
-            f"- **E3 TheDollScout US**: `{e3.get('us_orders_180d')}/3` keepalive orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
+            f"- **E3 TheDollScout US (`{e3.get('funnel_stage')}`)**: `{e3.get('us_orders_180d')}/3` keepalive orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
             f"- **Multi-Viewport Customer UX (`1440px` / `375px` / `360px` App WebView)**: "
             f"`checked={(audit.get('customer_ux_audit') or {}).get('checked')}`, "
             f"`P0={(audit.get('customer_ux_audit') or {}).get('p0_critical', 0)}`, "
@@ -1042,6 +1161,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
     csv_paths = sorted(glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "sample-*.csv")))
     customer_ux = _read_json(os.path.join(ROOT, "data", "opc-customer-ux-audit.json")) or None
     gh_probe = probe_gh_shorts_and_deploy() if check_gh_runs else None
+    growth_pipe_actions = probe_growth_pipes_code_health(ROOT)
 
     return build_cro_ops_audit(
         now=now,
@@ -1056,6 +1176,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
         gh_probe=gh_probe,
         shorts_metrics=shorts_metrics,
         customer_ux_audit=customer_ux,
+        growth_pipe_actions=growth_pipe_actions,
     )
 
 

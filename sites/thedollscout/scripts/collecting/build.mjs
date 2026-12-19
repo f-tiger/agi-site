@@ -77,14 +77,15 @@ fs.rmSync(path.join(out,'en'),{recursive:true,force:true});
 for(const standalone of [
  {file:'fake-check.html',target:'fake-check',id:'verified-fake-check-picks',heading:'Official POP MART Store Listings & Protective Carry Pouches on Amazon.com',intro:'Verified against official brand storefront attribution (#bylineInfo) — skip third-party counterfeit risk and protect vinyl plush bag pendants from scuffs.',maxItems:10,officialFirst:true},
  {file:'where-to-buy.html',target:'where-to-buy',id:'verified-where-to-buy-picks',heading:'Verified Official Storefront Listings & Protective Display Gear (Amazon.com)',intro:'Each collectible below passed our 5-gate official storefront verification (POP MART, Jellycat, Sonny Angel, SMISKI), paired with clear protective carry pouches and dustproof cases.',maxItems:10,officialFirst:true},
- {file:'rarity.html',target:['where-to-buy','brands/smiski','brands/sonny-angel'],id:'verified-rarity-picks',heading:'Verified Official Blind-Box Storefronts on Amazon.com',intro:'Before chasing printed secret odds, verify the seller of record. These Amazon.com listings passed 5-gate official storefront attribution checks.',maxItems:4,officialFirst:true},
+ {file:'rarity.html',target:['brands/sonny-angel','brands/smiski','where-to-buy'],ids:['popmart-labubu-1','sonny-angel-official-1','smiski-official-1','magnetic-case-3tier'],id:'verified-rarity-picks',heading:'Verified US Blind-Box Storefronts & Magnetic Acrylic Display Case (Amazon.com)',intro:'Before chasing printed secret odds, verify the seller of record. Direct Amazon.com listings below passed 5-gate official storefront checks (POP MART, Sonny Angel, SMISKI) plus a dustproof 3-tier blind-box display case.',maxItems:4,officialFirst:false},
+ {file:'psychology.html',target:['brands/sonny-angel','brands/smiski','where-to-buy'],ids:['popmart-labubu-1','sonny-angel-official-1','smiski-official-1','magnetic-case-3tier'],id:'verified-psychology-picks',heading:'Collect on Purpose: Verified US Official Blind-Box Storefronts & Display Case',intro:'Skip impulse third-party resellers: compare 5-gate verified US Amazon.com official listings (POP MART, Sonny Angel, SMISKI) and a fitted 3-tier magnetic acrylic showcase.',maxItems:4,officialFirst:false},
  {file:'how-blind-boxes-work.html',target:['brands/smiski','brands/sonny-angel','where-to-buy'],id:'verified-blindbox-picks',heading:'Where Collectors Buy Authentic Sealed Blind Boxes (Amazon.com)',intro:'Verified official brand storefront listings (SMISKI, Sonny Angel, POP MART) for first-time blind-box buyers who want sealed boxes rather than unverified third-party resellers.',maxItems:4,officialFirst:true}
 ]){
  const fullPath=path.join(out,standalone.file);
  if(fs.existsSync(fullPath)){
   const raw=fs.readFileSync(fullPath,'utf8');
   if(/<!-- us-verified-picks:start -->[\s\S]*?<!-- us-verified-picks:end -->/.test(raw)){
-   const rendered=renderVerifiedAsinSection({target:standalone.target,lang:'en',sectionId:standalone.id,heading:standalone.heading,intro:standalone.intro,maxItems:standalone.maxItems||10,officialFirst:standalone.officialFirst});
+   const rendered=renderVerifiedAsinSection({target:standalone.target,ids:standalone.ids,lang:'en',sectionId:standalone.id,heading:standalone.heading,intro:standalone.intro,maxItems:standalone.maxItems||10,officialFirst:standalone.officialFirst});
    fs.writeFileSync(fullPath,raw.replace(/<!-- us-verified-picks:start -->[\s\S]*?<!-- us-verified-picks:end -->/,`<!-- us-verified-picks:start -->\n${rendered}\n    <!-- us-verified-picks:end -->`));
   }
  }
@@ -96,7 +97,7 @@ const marketRecords=buildMarketPages({write});
 buildUkraineBackupPages({write});
 const discoverableRecords=[...records,...marketRecords];
 
-const quarantinedPathRe=/^\/(?:en\/|ua\/|paid-laundry(?:\/|$)|(?:de\/|zh\/)?ai-tools\/|(?:de\/|zh\/)?(?:document-tools|document-privacy|delivery-evidence|ai-audio-to-text|ai-portrait-background-remover|ai-text-summarizer|compare-pdf-text|image-compressor|json-compare|pdf-accessibility-checker|pdf-batch-audit|pdf-to-text|time-zone-planner|verify-file)$)/;
+const quarantinedPathRe=/^\/(?:en\/|ua\/|paid-laundry(?:\/|$)|(?:de\/|zh\/)?(?:ai-tools\/|learn\/|open-source(?:\/|$)|videos(?:\/|$))|(?:de\/|zh\/)?(?:document-tools|document-privacy|delivery-evidence|ai-audio-to-text|ai-portrait-background-remover|ai-text-summarizer|compare-pdf-text|image-compressor|json-compare|pdf-accessibility-checker|pdf-batch-audit|pdf-to-text|time-zone-planner|verify-file|collectors|creator-kit|methodology)$)/;
 const isQuarantinedUrl=rawUrl=>{try{return quarantinedPathRe.test(new URL(rawUrl).pathname);}catch{return true;}};
 
 const sm=path.join(out,'sitemap.xml');

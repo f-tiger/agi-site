@@ -1,5 +1,6 @@
 import {
   US_ASIN_SYNC_DATE,
+  US_VERIFIED_BY_ID,
   verifiedAsinsForTarget,
   fallbacksForTarget,
 } from '../../collector-assets/us-verified-asins.mjs';
@@ -187,6 +188,7 @@ function clearanceBlueprintSVG(svgKind, dimsText) {
  */
 export function renderVerifiedAsinSection({
   target,
+  ids,
   lang = 'en',
   heading,
   intro,
@@ -201,10 +203,19 @@ export function renderVerifiedAsinSection({
 }) {
   if (lang === 'de') return '';
   const c = COPY[lang] || COPY.en;
-  const targets = Array.isArray(target) ? target : [target];
-  const primaryTarget = targets[0] || '';
+  const targets = Array.isArray(target) ? target : (target ? [target] : []);
+  const primaryTarget = targets[0] || 'curated';
   const seen = new Set();
   const collected = [];
+  if (Array.isArray(ids) && ids.length) {
+    for (const id of ids) {
+      const item = Object.hasOwn(US_VERIFIED_BY_ID, id) ? US_VERIFIED_BY_ID[id] : null;
+      if (item && !seen.has(item.asin)) {
+        seen.add(item.asin);
+        collected.push(item);
+      }
+    }
+  }
   for (const t of targets) {
     for (const item of verifiedAsinsForTarget(t)) {
       if (!seen.has(item.asin)) {

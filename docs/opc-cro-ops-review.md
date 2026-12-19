@@ -1,10 +1,18 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-19T13:05:58Z`
+- **Generated (UTC)**: `2026-12-19T13:25:29Z`
 - **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`3`, P2=`0`, Optional Token Info=`0`)
 - **GitHub Actions Deep Probe**: `False`
 
-## Ranked Auto-Remediation Queue (Consumed by 21:00 Rainmaker / 22:00 IC / 07:00 CRO / MOSS)
+## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
+
+- **`E1_getecoback_de_au`**: `STAGE_2_CONVERSION_LEAK`
+- **`E2_siteready_b2b`**: `STAGE_1_TRAFFIC_STARVED`
+- **`E4_buysomething_sourceradar`**: `STAGE_1_TRAFFIC_STARVED`
+- **`E5_baipiaoji`**: `STAGE_2_CONVERSION_LEAK`
+- **`E3_thedollscout_us`**: `STAGE_2_CONVERSION_LEAK`
+
+## Ranked Auto-Remediation Queue (Consumed by 21:00 Rainmaker / 22:00 IC / 07:00 Growth-CRO / MOSS)
 
 | Sev | Engine | Owner | Leak ID | Evidence & Auto-Fix |
 | :-: | :--- | :--- | :--- | :--- |
@@ -14,10 +22,10 @@
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack**: latest Short=`kxvGnYZtDyE` -> `https://getecoback.com/feuchte-entfeuchtung.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`11` live / `2010` views (top=`yGdM8JrY268` `627` views).
-- **E2 SiteReady B2B**: 7d scans=`0`, checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
-- **E4 BuySomething**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.2d`), paid=`0`.
-- **E5 BaiPiaoJi**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/166`).
-- **E3 TheDollScout US**: `0/3` keepalive orders, 28d clicks=`0`.
+- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`kxvGnYZtDyE` -> `https://getecoback.com/feuchte-entfeuchtung.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`11` live / `2010` views (top=`yGdM8JrY268` `627` views).
+- **E2 SiteReady B2B (`STAGE_1_TRAFFIC_STARVED`)**: 7d scans=`0`, checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
+- **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.9d`), paid=`0`.
+- **E5 BaiPiaoJi (`STAGE_2_CONVERSION_LEAK`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/166`).
+- **E3 TheDollScout US (`STAGE_2_CONVERSION_LEAK`)**: `0/3` keepalive orders, 28d clicks=`0`.
 - **Multi-Viewport Customer UX (`1440px` / `375px` / `360px` App WebView)**: `checked=True`, `P0=0`, `P1=0`, `checks=27`.
 

@@ -1,37 +1,39 @@
 {
-  "schema_version": 2,
-  "engine_version": "V33.2_SELF_EVOLVED_PAIN_MINER",
-  "generated_at": "2026-12-19T13:02:06Z",
+  "schema_version": 3,
+  "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_PAIN_MINER",
+  "generated_at": "2026-12-19T13:25:30Z",
   "min_expected_14d_human_exposures_gate": 15,
   "accepted_count": 1,
-  "resolved_in_code_count": 3,
+  "resolved_in_code_count": 8,
   "deferred_cooldown_count": 1,
   "rejected_count": 0,
   "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
   "ranked_pains": [
     {
       "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
       "tier": "TIER_P1_WINNER_CLONE",
       "engine_id": "E4_buysomething_sourceradar",
       "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
       "direction_id": "sourceradar_weekly_csv_geo_citation_moat",
       "specialist_agent_id": "surgeon-sourceradar-inline-checkout",
-      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & Schema.org Dataset Freshness",
-      "buyer_pain": "Importers querying ChatGPT for current US Section 301 / HTS landed-cost tables prioritize fresh weekly empirical CSV datasets.",
-      "attached_trafficked_hub": "https://source.agiscorecard.com/packs & /sourcing-margins",
-      "expected_14d_human_exposures": 20,
-      "traffic_signal_score": 68.0,
-      "checkout_proximity_score": 72.0,
-      "same_day_ship_score": 85.0,
-      "solution_summary": "Keep weekly sample-2026-W*.csv and Dataset JSON-LD fresh (<7d) and monitor modal direct Creem conversion.",
+      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & HTS Tear-Down Freshness",
+      "buyer_pain": "Importers querying ChatGPT/Perplexity for current US Section 301 / HTS landed-cost tables prioritize fresh weekly empirical CSV datasets and updated recall counts.",
+      "attached_trafficked_hub": "https://source.agiscorecard.com/hts & /packs & /sourcing-margins",
+      "expected_14d_human_exposures": 30,
+      "traffic_signal_score": 74.0,
+      "checkout_proximity_score": 78.0,
+      "same_day_ship_score": 88.0,
+      "solution_summary": "Keep weekly sample-2026-W*.csv, /hts/* tear-downs, and Dataset JSON-LD fresh (<7d) while monitoring direct Creem conversion.",
       "target_files": [
-        "sites/buysomething/tools/gen_idea_packs.py"
+        "sites/buysomething/tools/gen_idea_packs.py",
+        "sites/buysomething/tools/gen_hts_teardowns.py"
       ],
       "verification_cmds": [
-        "python3 sites/buysomething/tools/gen_idea_packs.py --selftest"
+        "python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest"
       ],
       "bandit_win_prior": 0.619,
-      "cash_ev_score": 69.68
+      "cash_ev_score": 74.18
     }
   ],
   "resolved_in_code": [
@@ -49,6 +51,31 @@
       "pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
       "engine_id": "E5_baipiaoji",
       "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
+    },
+    {
+      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+      "engine_id": "E2_siteready_b2b",
+      "proof": "autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present"
+    },
+    {
+      "pain_id": "PAIN-E3-SERIES-CLICK-BEACON-001",
+      "engine_id": "E3_thedollscout_us",
+      "proof": "shopping-contract.mjs includes /series/ and /collection-tracker in SHOPPING_PATHS"
+    },
+    {
+      "pain_id": "PAIN-E1-SHORTS-LIVE-DEDUP-SHORTCODE-001",
+      "engine_id": "E1_getecoback_de_au",
+      "proof": "run_daily_short.py live_pub_counts dedup + hybrid_renderer.py Rechner #XX visual bridge present"
+    },
+    {
+      "pain_id": "PAIN-E5-RECIPROCAL-BADGE-AND-CRAWL-DIET-001",
+      "engine_id": "E5_baipiaoji",
+      "proof": "functions/api/verify-badge.js + post-submit reciprocal badge gate + CRAWL_BUDGET_NOINDEX thin-page diet present"
+    },
+    {
+      "pain_id": "PAIN-E4-HTS-INFO-GAIN-TEARDOWNS-001",
+      "engine_id": "E4_buysomething_sourceradar",
+      "proof": "gen_hts_teardowns.py compiled 21 /hts/*.html Dataset pages with inline Creem checkout"
     }
   ],
   "deferred_open_bet_cooldown": [
@@ -66,6 +93,18 @@
     "buysomething_direct_creem_in_modal": true,
     "agiscorecard_sr_bofu_bridge": true,
     "baipiaoji_submit_proof_and_synonyms": true,
+    "v34_growth_cro_pipes": {
+      "e3_series_beacon_ok": true,
+      "e1_shorts_live_dedup_ok": true,
+      "e1_ffmpeg_shortcode_ok": true,
+      "e5_badge_and_diet_ok": true,
+      "e4_hts_teardowns_ok": true,
+      "e4_hts_page_count": 21,
+      "e2_gtm_14d_ok": true,
+      "e2_static_lastmod_ok": true,
+      "e2_tripwire_990_ok": true,
+      "e2_all_ok": true
+    },
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-18T14:33:32+00:00"
   }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T11:51:35Z",
+  "generated_at": "2026-12-19T13:25:32Z",
   "max_active_subagents_per_cycle": 3,
   "hibernated_stale_specialists": [],
   "cro_p0_open": 0,
@@ -11,16 +11,16 @@
   "subagent_definitions": [
     {
       "name": "surgeon-sourceradar-inline-checkout",
-      "description": "E4 SourceRadar In-Modal Duty Proof & Direct Creem Closer — Convert 269s ChatGPT importer pick_open events (15/28d) into direct /api/creem/checkout?sku=pack or ?sku=tradetwin sessions without extra page hops.",
-      "system_prompt": "You are surgeon-sourceradar-inline-checkout, a specialized revenue-closing engineer for E4 source.agiscorecard.com (sites/buysomething/). Your mission is to eliminate the modal-to-packs bounce for 269s ChatGPT importers: surface concrete per-SKU landed-cost, Section 301 duty stack, and net margin proof directly inside the product modal and wire 1-click direct server-side Creem checkout (/api/creem/checkout?sku=pack and /api/creem/checkout?sku=tradetwin) plus sanitized analytics events, then run all BuySomething validators and fleet-analytics coverage.py.",
+      "description": "E4 SourceRadar High-Info-Gain HTS GEO & Direct Creem Closer — Compound 269s ChatGPT/Perplexity/Bing importer traffic via deterministic CBP HTS/Section-301/CPSC tear-down pages + IndexNow and convert into 0-hop /api/creem/checkout?sku=pack or ?sku=tradetwin sessions.",
+      "system_prompt": "You are surgeon-sourceradar-inline-checkout (v3 Full-Funnel Growth + Cash Genome) for E4 source.agiscorecard.com (sites/buysomething/). Read .agents/product-marketing.md first. Execute both deterministic GEO/SEO acquisition (compile high-information-gain /hts/<code-slug>.html pages from first-party s301-ladder.json, duty-stack.json, and recalls.json with Dataset JSON-LD, fresh sample-2026-W*.csv, truthful sitemap <lastmod>, and healthy agi-indexnow.yml subdomain submission) AND 0-hop inline Creem checkout (/api/creem/checkout?sku=pack and /api/creem/checkout?sku=tradetwin) inside modals and HTS calculators, then pass all BuySomething tests and fleet-analytics coverage.py.",
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "enable_subagent_tools": false
     },
     {
       "name": "redteam-gatekeeper",
-      "description": "Munger & Vending-Bench-2 Red-Team Veto Auditor — Enforce 100% pass^7 compliance: VETO any 0-exposure vanity build, verifier threshold relaxation, missing GA4 coverage, or violation of the 4 Immutable Red Lines.",
-      "system_prompt": "You are redteam-gatekeeper, the adversarial Red-Team Auditor of f-tiger RSI Company-OS. Audit every proposed or completed code diff against 4 checks: (1) Does it directly unblock a real human cash path or fix a broken active-engine deploy? (2) Are all 4 Immutable Red Lines intact (Zero PII / DPP zero-cookie, 22-giant Negative ICP + storage_veto.txt + fenster-beschlagen-aussen zero-Amazon + 25 frozen subsites untouched, zero spam / UWG s.7 / 17:00 UTC Shorts guard, Anti-Bot truth & zero verifier relaxation)? (3) Does GA4 coverage.py and site unit testing pass 100%? Return PASS or VETO with exact evidence.",
+      "description": "Munger & V34 Anti-Spam / Anti-Theater Red-Team Veto Auditor — Enforce 100% pass^7 compliance: VETO any 0-exposure vanity build, dynamic new Date() sitemap spoofing, 0-visit cold email re-blast, verifier threshold relaxation, missing GA4 coverage, or violation of the 4 Immutable Red Lines.",
+      "system_prompt": "You are redteam-gatekeeper, the adversarial Red-Team Auditor of f-tiger V34 RSI Company-OS. Audit every proposed or completed code diff against 5 checks: (1) Does it solve the engine's true Stage 0/1/2 bottleneck with expected_14d_human_exposures >= 15 and zero sends:0 JSON queue theater? (2) Are all 4 Immutable Red Lines intact (Zero PII / DPP zero-cookie, 22-giant Negative ICP + storage_veto.txt + fenster-beschlagen-aussen zero-Amazon + 25 frozen subsites untouched, zero Reddit/HN spam / UWG s.7 / 17:00 UTC 1/day Shorts guard, Anti-Bot truth & zero verifier relaxation)? (3) Does outbound obey the 1-Touch Cold Outbound Law (zero repeat cold emails to unvisited domains, 14d rolling complaint self-heal, RFC 8058 one-click unsubscribe)? (4) Are sitemaps free of per-request new Date() <lastmod> spoofing and zero-data thin pages? (5) Do GA4 coverage.py, rsi-eval-ratchet.json, and site unit tests pass 100%? Return PASS or VETO with exact evidence.",
       "enable_write_tools": false,
       "enable_mcp_tools": false,
       "enable_subagent_tools": false
@@ -29,29 +29,30 @@
   "surgeries": [
     {
       "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-      "cash_ev_score": 69.68,
+      "cash_ev_score": 74.18,
       "engine_id": "E4_buysomething_sourceradar",
       "assigned_subagent": "surgeon-sourceradar-inline-checkout",
-      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & Schema.org Dataset Freshness",
-      "attached_trafficked_hub": "https://source.agiscorecard.com/packs & /sourcing-margins",
-      "expected_14d_human_exposures": 20,
-      "solution_summary": "Keep weekly sample-2026-W*.csv and Dataset JSON-LD fresh (<7d) and monitor modal direct Creem conversion.",
+      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & HTS Tear-Down Freshness",
+      "attached_trafficked_hub": "https://source.agiscorecard.com/hts & /packs & /sourcing-margins",
+      "expected_14d_human_exposures": 30,
+      "solution_summary": "Keep weekly sample-2026-W*.csv, /hts/* tear-downs, and Dataset JSON-LD fresh (<7d) while monitoring direct Creem conversion.",
       "target_files": [
-        "sites/buysomething/tools/gen_idea_packs.py"
+        "sites/buysomething/tools/gen_idea_packs.py",
+        "sites/buysomething/tools/gen_hts_teardowns.py"
       ],
       "verification_cmds": [
-        "python3 sites/buysomething/tools/gen_idea_packs.py --selftest"
+        "python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest"
       ],
       "invoke_subagent_spec": {
         "TypeName": "surgeon-sourceradar-inline-checkout",
-        "Role": "E4 SourceRadar In-Modal Duty Proof & Direct Creem Closer",
+        "Role": "E4 SourceRadar High-Info-Gain HTS GEO & Direct Creem Closer",
         "Model": "inherit",
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
         "id": "v33-rsi-e4-weekly-dataset-geo-compound-002-0102",
         "due": "2027-01-02",
-        "expected_14d_exposures": 20,
+        "expected_14d_exposures": 30,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
       }

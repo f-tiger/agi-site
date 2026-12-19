@@ -108,10 +108,28 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "comfee mddf-16den7 luftentfeuchter": ("dp", "B07MQ2MFGC"),
     "comfee mddf-16den7-wf": ("dp", "B07MQ2MFGC"),
     "bosch dry 4000 d4000-eu luftentfeuchter": ("dp", "B0DLL2P9ZQ"),
+    "bosch dry 4000": ("dp", "B0DLL2P9ZQ"),
+    "comfee mddf-20den7": ("dp", "B07KJX6RDK"),
+    "comfee mddf 20den7": ("dp", "B07KJX6RDK"),
+    "comfee mddf-20den7 luftentfeuchter": ("dp", "B07KJX6RDK"),
+    "meacodry arete one 25l": ("dp", "B09477NMMJ"),
+    "meaco arete one 25l": ("dp", "B09477NMMJ"),
+    "trotec ttk 26 e": ("dp", "B07BQTMKXG"),
+    "trotec ttk 27 e": ("dp", "B0DQQ8GQFS"),
+    "trotec ttk 30 e": ("dp", "B08P4YM7KP"),
     "trotec ttk 32 e": ("dp", "B087CSSVP9"),
+    "trotec ttk 53 e": ("dp", "B08T9HDMCZ"),
+    "trotec ttk 53 e luftentfeuchter": ("dp", "B08T9HDMCZ"),
+    "trotec ttk 54 e": ("dp", "B06Y5H2G9L"),
     "trotec ttk 66 e": ("dp", "B06Y5PTJFN"),
+    "trotec ttk 72 e": ("dp", "B01HMPAJS8"),
+    "trotec ttk 75 e": ("dp", "B00FJ6DJLM"),
+    "trotec ttk 90 e": ("dp", "B00EJJGSMC"),
+    "trotec ttk 95 e": ("dp", "B088SZCVZJ"),
+    "trotec ttk 96 e": ("dp", "B01ABVH0R8"),
     "trotec ttr 57 e adsorptionsluftentfeuchter": ("dp", "B07KQ7XJ43"),
     "meaco dd8l pro": ("dp", "B0FB9QG6M8"),
+    "meaco dd8l junior": ("dp", "B085D9N28F"),
     "meaco dd8l junior adsorptionsentfeuchter": ("dp", "B085D9N28F"),
     "luftentfeuchter 20 liter": ("dp", "B07KJX6RDK"),
     "luftentfeuchter 25 liter": ("dp", "B09477NMMJ"),
@@ -344,6 +362,15 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "bosch air 4000": ("dp", "B0B5D7H7VP"),
     "beurer lr 401": ("dp", "B0BPRX68XV"),
     "stadler form roger little": ("dp", "B08XKMR87X"),
+    "trotec bn30 steckdosenthermostat": ("dp", "B0193J499Q"),
+    "trotec bn30 steckdosen thermostat": ("dp", "B0193J499Q"),
+    "trotec bn30": ("dp", "B0193J499Q"),
+    "tfa thermo-hygrometer 30.5055.01": ("dp", "B09T3K8HFN"),
+    "tfa dostmann 30.5055.01": ("dp", "B09T3K8HFN"),
+    "tfa exacto 30.5047.54": ("dp", "B07KJPBDFS"),
+    "tfa comfort control 30.5011": ("dp", "B000JG2RAG"),
+    "midea portasplit original 4048164116478": ("dp", "B0D3PP64JS"),
+    "midea portasplit 4048164116478": ("dp", "B0D3PP64JS"),
     "": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
 }
 BROAD_QUERY_TO_TARGET_CF: dict[str, tuple[str, str]] = {
@@ -894,6 +921,8 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         "luftfeuchtigkeit-richtig-messen",
         "lichterkette-stromkosten",
         "strom-sparen-haushalt",
+        "strompreis-radar",
+        "stromvergleich-check",
         "duschen-kosten-rechner",
         "luftentfeuchter-dauerbetrieb-stromkosten",
     ):
@@ -941,7 +970,8 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
             html = html_head + html_tail
 
     is_de = bool(re.search(r'<html\b[^>]*lang=["\']de(?:-DE)?["\']', html, re.I))
-    if not is_de or rel_path.startswith(("widgets/", "analytics-assets/", "v/")):
+    is_redirect = bool(re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', html, re.I))
+    if not is_de or is_redirect or rel_path.startswith(("widgets/", "analytics-assets/", "v/")):
         return html
 
     slug = Path(rel_path).stem

@@ -346,14 +346,28 @@ class TestEcoBackVideoPipelineAndQaGates(unittest.TestCase):
         html = mod.render()
         self.assertIn("Neu aus unseren aktuellen Shorts", html)
         self.assertIn("utm_source=youtube", html)
-        # Data-driven: the pinned cards rotate with published_history.json, so assert
-        # that every one of the newest valid Shorts guides is pinned (no hardcoded slugs,
-        # which went stale on 2026-12-12 when waeschetrockner rolled out of the top 3).
+        self.assertIn("Rechner #18", html)
+        self.assertIn("Rechner #17", html)
+        self.assertIn("Rechner #01", html)
+
         latest = mod._load_latest_shorts_cards(limit=3)
         self.assertGreaterEqual(len(latest), 1)
         for card in latest:
             path = card[4]
             self.assertIn(Path(path).name, html, f"latest Shorts card not pinned: {path}")
+
+        with tempfile.TemporaryDirectory() as tmp_site:
+            tmp_site_path = Path(tmp_site)
+            written = mod.write_shortcode_redirects(tmp_site_path)
+            self.assertGreaterEqual(written, 27)
+            for sample_dir, expected_code in (("1", "01"), ("01", "01"), ("9", "09"), ("09", "09"), ("17", "17"), ("18", "18")):
+                stub = tmp_site_path / sample_dir / "index.html"
+                self.assertTrue(stub.is_file(), f"missing redirect {stub}")
+                stub_html = stub.read_text(encoding="utf-8")
+                self.assertIn('<meta name="robots" content="noindex, follow">', stub_html)
+                self.assertIn('http-equiv="refresh"', stub_html)
+                self.assertIn(f"utm_campaign=rechner_{expected_code}", stub_html)
+                self.assertIn("window.location.replace(", stub_html)
 
 
 if __name__ == "__main__":

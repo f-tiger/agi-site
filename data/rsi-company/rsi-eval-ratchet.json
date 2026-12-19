@@ -164,6 +164,61 @@
       "check_type": "must_contain",
       "pattern": "opc_customer_ux_audit.py",
       "rationale": "07:00 Morning CRO must run multi-viewport Web/Mobile/App-WebView UX checks before & after UI ships and auto-provision Cloudflare/Creem configs."
+    },
+    {
+      "rule_id": "RATCHET-019",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": ".agents/product-marketing.md",
+      "check_type": "must_contain",
+      "pattern": "FUNNEL_STAGE_GATE_V34",
+      "rationale": "Single source of truth for Stage 0/1/2 funnel routing, 1-Touch Cold Outbound Law, and zero-human-grind growth loops."
+    },
+    {
+      "rule_id": "RATCHET-020",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "E3_thedollscout_us",
+      "file": "sites/thedollscout/collector-assets/shopping-contract.mjs",
+      "check_type": "must_contain",
+      "pattern": "'/series/'",
+      "rationale": "Never again drop affiliate_click beacons across TheDollScout /series/* blind-box collector pages."
+    },
+    {
+      "rule_id": "RATCHET-021",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "ecoback_shorts/run_daily_short.py",
+      "check_type": "must_contain",
+      "pattern": "live_pub_counts",
+      "rationale": "Shorts topic deduplication must count live videos only so historical unavailable uploads never blacklist prime winter money guides."
+    },
+    {
+      "rule_id": "RATCHET-022",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "ecoback_shorts/hybrid_renderer.py",
+      "check_type": "must_contain",
+      "pattern": "Rechner #",
+      "rationale": "FFmpeg Shorts renderer must burn bottom-safe getecoback.com/go · Rechner #XX visual short-code bridge."
+    },
+    {
+      "rule_id": "RATCHET-023",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_contain",
+      "pattern": "CRAWL_BUDGET_NOINDEX",
+      "rationale": "Preserve SSRF-safe reciprocal badge gate and noindex,follow crawl-budget diet on zero-impression combinatoric tail permutations."
+    },
+    {
+      "rule_id": "RATCHET-024",
+      "added_in_round": "v34-autonomous-growth-cro-os",
+      "engine_id": "E2_siteready_b2b",
+      "file": "../siteready-ai/apps/web/src/app/sitemap.ts",
+      "check_type": "must_not_contain",
+      "pattern": "const now = new Date()",
+      "rationale": "SiteReady core sitemap.ts must use deterministic STATIC_ROUTE_LASTMOD timestamps and never spoof per-request new Date()."
     }
   ]
 }
+

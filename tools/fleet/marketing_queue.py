@@ -62,7 +62,7 @@ def compile_plan(catalog, doctor, today):
                 variant['blockers']=reasons+variant['blockers']
             row.update(url_role='internal_canonical',external_drafts=external,distribution_authorized=False)
         rows.append(row)
-    return {'as_of':today,'kind':'marketing_preparation_not_distribution','sends':0,'campaigns':rows,'measurement':{'visits':None,'qualified_tasks':None,'paid_buyers':None,'net_revenue':None},'notes':['No social post or email was sent. Unknown metrics remain null, never zero.','One-time sponsored orders are not membership MRR. Draft readiness is not payment acceptance.']}
+    return {'as_of':today,'kind':'marketing_preparation_not_distribution','deprecated_by':'V34_STAGE_0_1_2_AUTONOMOUS_LOOPS','sends':0,'campaigns':rows,'measurement':{'visits':None,'qualified_tasks':None,'paid_buyers':None,'net_revenue':None},'notes':['DEPRECATED FOR DAILY OPS: Replaced by V34 Stage 0/1/2 autonomous zero-human-grind growth loops (.agents/product-marketing.md & opc_cro_ops_audit.py).','No social post or email was sent. Unknown metrics remain null, never zero.','One-time sponsored orders are not membership MRR. Draft readiness is not payment acceptance.']}
 
 def fetch_json(url):
     req=urllib.request.Request(url,headers={'User-Agent':'fleet-autopilot/marketing_queue (+https://github.com/f-tiger/agi-site)'})

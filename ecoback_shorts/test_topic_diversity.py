@@ -35,15 +35,18 @@ class TopicDiversityTest(unittest.TestCase):
 
     def test_next_plan_after_real_history_leaves_heating_and_sequels(self):
         hist = _real_history()
-        last_dom = hist["records"][-1].get("topic_domain") or m.classify_topic_domain(hist["records"][-1]["guide_url"])
+        unavail_ids = m.load_unavailable_video_ids()
+        live_recs = [r for r in hist["records"] if not m.is_record_unavailable(r, unavail_ids)]
+        last_dom = live_recs[-1].get("topic_domain") or m.classify_topic_domain(live_recs[-1]["guide_url"])
         with mock.patch.object(m, "datetime", _December):
             cands = m.discover_landing_urls()
             plan = m.pick_next_production_plan(hist, cands)
         dom = plan["topic_domain"]
         self.assertNotEqual(m.TOPIC_FAMILIES[dom], m.TOPIC_FAMILIES[last_dom], plan["target_url"])
-        recent_stems = {m.series_stem(r["guide_url"]) for r in hist["records"][-12:]}
-        self.assertNotIn(m.series_stem(plan["target_url"]), recent_stems, plan["target_url"])
+        recent_live_stems = {m.series_stem(r["guide_url"]) for r in live_recs[-12:]}
+        self.assertNotIn(m.series_stem(plan["target_url"]), recent_live_stems, plan["target_url"])
         self.assertNotEqual(dom, "cooling_summer")
+        self.assertEqual(plan["short_code"], f"{len(hist['records']) + 1:02d}")
 
     def test_twelve_step_simulation_never_repeats_family_stem_or_goes_off_season(self):
         hist = _real_history()
@@ -58,6 +61,7 @@ class TopicDiversityTest(unittest.TestCase):
                     {
                         "video_id": f"sim{step}",
                         "guide_url": plan["target_url"],
+                        "short_code": plan["short_code"],
                         "topic_domain": plan["topic_domain"],
                         "title": f"Sim {step}",
                         "angle_index": plan["angle_index"],
@@ -74,6 +78,87 @@ class TopicDiversityTest(unittest.TestCase):
         formulas = [p["title_formula_index"] for p in picked]
         for i in range(1, len(formulas)):
             self.assertNotIn(formulas[i], formulas[max(0, i - 3):i], f"title formula repeated within 3: {formulas}")
+
+    def test_live_pub_counts_reclaims_six_unavailable_winter_money_guides_and_assigns_short_code(self):
+        reclaimed_guides = [
+            "https://getecoback.com/guide/infrarotheizung-ratgeber.html",
+            "https://getecoback.com/guide/richtig-lueften-im-winter.html",
+            "https://getecoback.com/guide/beheizter-waeschestaender.html",
+            "https://getecoback.com/guide/akku-heizluefter.html",
+            "https://getecoback.com/geraete-austausch-rechner.html",
+            "https://getecoback.com/guide/duschen-kosten-rechner.html",
+        ]
+        hist = _real_history()
+        with mock.patch.object(m, "datetime", _December):
+            cands = m.discover_landing_urls()
+            plan = m.pick_next_production_plan(hist, cands)
+        live_counts = plan["live_pub_counts"]
+        for url in reclaimed_guides:
+            self.assertEqual(
+                live_counts.get(url, 0),
+                0,
+                f"Expected unavailable-only winter money guide {url} to have 0 live_pub_counts, got {live_counts.get(url)}",
+            )
+
+        # Also verify explicit rec["status"] == "unavailable" in history is excluded even without metrics file
+        synthetic_hist = {
+            "records": [
+                {
+                    "video_id": "dead_inline_1",
+                    "guide_url": reclaimed_guides[0],
+                    "status": "unavailable",
+                    "topic_domain": "electric_spot_heating",
+                    "angle_index": 0,
+                },
+                {
+                    "video_id": "live_other_1",
+                    "guide_url": "https://getecoback.com/feuchte-entfeuchtung.html",
+                    "status": "live",
+                    "topic_domain": "ventilation_mold",
+                    "angle_index": 1,
+                },
+            ]
+        }
+        with mock.patch.object(m, "datetime", _December):
+            reclaimed_plan = m.pick_next_production_plan(
+                synthetic_hist,
+                [reclaimed_guides[0], "https://getecoback.com/feuchte-entfeuchtung.html"],
+                unavailable_video_ids=set(),
+            )
+        self.assertEqual(reclaimed_plan["target_url"], reclaimed_guides[0])
+        self.assertEqual(reclaimed_plan["pub_count"], 0)
+        self.assertEqual(reclaimed_plan["short_code"], "03")
+
+        # Verify all 6 reclaimed winter guides beat already-live guides when scheduled sequentially
+        sim_hist = {"records": list(hist["records"]), "published_urls": list(hist.get("published_urls") or [])}
+        focused_pool = reclaimed_guides + [
+            "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+            "https://getecoback.com/feuchte-entfeuchtung.html",
+            "https://getecoback.com/guide/luftentfeuchter-10-qm.html",
+        ]
+        selected_urls = []
+        with mock.patch.object(m, "datetime", _December):
+            for step in range(6):
+                p = m.pick_next_production_plan(sim_hist, focused_pool)
+                selected_urls.append(p["target_url"])
+                sim_hist["records"].append(
+                    {
+                        "video_id": f"reclaim_sim_{step}",
+                        "guide_url": p["target_url"],
+                        "short_code": p["short_code"],
+                        "topic_domain": p["topic_domain"],
+                        "status": "live",
+                        "angle_index": p["angle_index"],
+                    }
+                )
+        self.assertEqual(set(selected_urls), set(reclaimed_guides))
+
+        # Beat 5 spoken CTA tightener clearly states the 2-digit short code
+        tightened = m.ensure_beat5_short_code(
+            ["B1", "B2", "B3", "B4", "Tippe auf @ecobackde und öffne den Link im Profil."],
+            plan["short_code"],
+        )
+        self.assertIn(f"Rechner Nummer {plan['short_code']}", tightened[-1])
 
 
 class TitleDedupeTest(unittest.TestCase):

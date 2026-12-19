@@ -1,0 +1,316 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  SHOPPING_PATHS,
+  SHOPPING_COLLECTOR_PREFIXES,
+  SHOPPING_COLLECTOR_PATHS,
+  SHOPPING_EXACT_ITEMS,
+  isShoppingPath,
+  shoppingMarket,
+  shoppingMeasurement,
+} from '../collector-assets/shopping-contract.mjs';
+import { affiliatePayload, installAffiliateMeasurement } from '../collector-assets/affiliate-measurement.mjs';
+import { US_VERIFIED_ASINS } from '../collector-assets/us-verified-asins.mjs';
+import { onRequestPost } from '../functions/api/ev.js';
+
+const tdsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const verifiedAsinSet = new Set(US_VERIFIED_ASINS.map((item) => item.asin));
+
+function mockBrowser({ urlPath, canonicalPath }) {
+  const listeners = [];
+  const sent = [];
+  const window = { dispatchEvent() {} };
+  window.top = window.self = window;
+  const runtime = {
+    window,
+    location: new URL('https://thedollscout.com' + urlPath),
+    CustomEvent: class {
+      constructor(type, options) {
+        this.type = type;
+        this.detail = options?.detail;
+      }
+    },
+    navigator: { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1.15' },
+    localStorage: { getItem: () => null },
+    document: {
+      querySelector(sel) {
+        if (sel === 'link[rel="canonical"]') {
+          return { href: 'https://thedollscout.com' + canonicalPath };
+        }
+        return null;
+      },
+      addEventListener(type, fn) {
+        if (type === 'click') listeners.push(fn);
+      },
+    },
+    fetch(url, init) {
+      sent.push({ url, body: JSON.parse(init.body) });
+      return Promise.resolve({ status: 204 });
+    },
+  };
+  return { runtime, listeners, sent };
+}
+
+function clickEvent(href, { item, placement } = {}) {
+  return {
+    isTrusted: true,
+    target: {
+      closest(sel) {
+        assert.equal(sel, 'a[rel~="sponsored"],a[data-shopping-official]');
+        return {
+          href,
+          relList: { contains: (tok) => tok === 'sponsored' },
+          hasAttribute: () => false,
+          getAttribute: (attr) =>
+            ({ 'data-shopping-item': item ?? null, 'data-shopping-placement': placement ?? null })[attr] ?? null,
+        };
+      },
+    },
+  };
+}
+
+async function postBeacon(payload) {
+  const rows = [];
+  const pending = [];
+  const res = await onRequestPost({
+    request: new Request('https://thedollscout.com/api/ev', {
+      method: 'POST',
+      headers: {
+        origin: 'https://thedollscout.com',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
+        'cf-ipcountry': 'US',
+      },
+      body: JSON.stringify(payload),
+    }),
+    env: {
+      HITS: {
+        prepare() {
+          return {
+            bind(...args) {
+              return {
+                async run() {
+                  rows.push(args);
+                },
+              };
+            },
+          };
+        },
+      },
+    },
+    waitUntil(p) {
+      pending.push(p);
+    },
+  });
+  await Promise.all(pending);
+  assert.equal(res.status, 204);
+  return rows;
+}
+
+test('shopping-contract preserves 18-path historical aggregate while admitting /series/*, /where-to-buy, /collection-tracker, /rarity, and /psychology', () => {
+  assert.equal(SHOPPING_PATHS.length, 18, 'Historical 18-path aggregate scope must remain untouched');
+  assert.ok(SHOPPING_COLLECTOR_PREFIXES.includes('/series/'));
+  assert.ok(SHOPPING_COLLECTOR_PREFIXES.includes('/zh/series/'));
+  for (const required of ['/where-to-buy', '/collection-tracker', '/rarity', '/psychology']) {
+    assert.ok(SHOPPING_COLLECTOR_PATHS.includes(required), `${required} must be in SHOPPING_COLLECTOR_PATHS`);
+  }
+
+  // Verify both canonical paths and .html routes
+  for (const usRoute of [
+    '/series/sonny-angel-animal-series-4',
+    '/series/sonny-angel-animal-series-4.html',
+    '/zh/series/smiski-museum',
+    '/zh/series/smiski-museum.html',
+    '/where-to-buy',
+    '/where-to-buy.html',
+    '/collection-tracker',
+    '/collection-tracker.html',
+    '/rarity',
+    '/rarity.html',
+    '/psychology',
+    '/psychology.html',
+  ]) {
+    assert.equal(isShoppingPath(usRoute), true, `isShoppingPath(${usRoute})`);
+    assert.equal(shoppingMarket(usRoute), 'US', `shoppingMarket(${usRoute})`);
+  }
+
+  for (const deRoute of [
+    '/de/series/sonny-angel-animal-series-4',
+    '/de/series/sonny-angel-animal-series-4.html',
+    '/de/where-to-buy',
+    '/de/collection-tracker',
+    '/de/rarity',
+    '/de/psychology',
+  ]) {
+    assert.equal(isShoppingPath(deRoute), true, `isShoppingPath(${deRoute})`);
+    assert.equal(shoppingMarket(deRoute), 'DE', `shoppingMarket(${deRoute})`);
+  }
+
+  // Unbounded or private paths remain strictly rejected
+  for (const rejected of ['/series/', '/series/PRIVATE', '/en/series/smiski-work', '/uk/series/smiski-work', '/members']) {
+    assert.equal(isShoppingPath(rejected), false, `Must reject ${rejected}`);
+    assert.equal(shoppingMarket(rejected), null, `Must return null for ${rejected}`);
+  }
+});
+
+test('affiliate-measurement and /api/ev capture affiliate_click beacons across all /series/*.html, /where-to-buy.html, /collection-tracker.html, /rarity.html, and /psychology.html pages', async () => {
+  const cases = [
+    {
+      urlPath: '/series/sonny-angel-animal-series-4.html',
+      canonicalPath: '/series/sonny-angel-animal-series-4',
+      item: 'sonny-angel-official-1',
+      asin: 'B0DJ2SSK36',
+      lang: 'en',
+    },
+    {
+      urlPath: '/zh/series/smiski-museum.html',
+      canonicalPath: '/zh/series/smiski-museum',
+      item: 'smiski-official-1',
+      asin: 'B07JJHNPH8',
+      lang: 'zh',
+    },
+    {
+      urlPath: '/where-to-buy.html',
+      canonicalPath: '/where-to-buy',
+      item: 'popmart-labubu-1',
+      asin: 'B0DT44TSM2',
+      lang: 'en',
+    },
+    {
+      urlPath: '/collection-tracker.html',
+      canonicalPath: '/collection-tracker',
+      item: 'niubee-risers',
+      asin: 'B07KN5G9CQ',
+      lang: 'en',
+    },
+    {
+      urlPath: '/rarity.html',
+      canonicalPath: '/rarity',
+      item: 'magnetic-case-3tier',
+      asin: 'B0D8P44N4T',
+      lang: 'en',
+    },
+    {
+      urlPath: '/psychology.html',
+      canonicalPath: '/psychology',
+      item: 'sonny-angel-official-1',
+      asin: 'B0DJ2SSK36',
+      lang: 'en',
+    },
+  ];
+
+  for (const c of cases) {
+    assert.equal(SHOPPING_EXACT_ITEMS[c.item].asin, c.asin);
+    const ui = mockBrowser({ urlPath: c.urlPath, canonicalPath: c.canonicalPath });
+    installAffiliateMeasurement(ui.runtime);
+    assert.equal(ui.listeners.length, 1);
+
+    const href = `https://www.amazon.com/dp/${c.asin}?tag=ecoback0d-20`;
+    const ev = clickEvent(href, { item: c.item, placement: 'card' });
+    const payload = affiliatePayload(ev, ui.runtime);
+    assert.deepEqual(payload, {
+      p: c.canonicalPath,
+      e: 'affiliate_click',
+      r: 'https://amazon.com',
+      item: c.item,
+      placement: 'card',
+    });
+    assert.ok(shoppingMeasurement(payload), `shoppingMeasurement must admit ${c.canonicalPath}`);
+
+    ui.listeners[0](ev);
+    assert.equal(ui.sent.length, 1);
+    assert.deepEqual(ui.sent[0], { url: '/api/ev', body: payload });
+
+    const rows = await postBeacon(payload);
+    assert.equal(rows.length, 1);
+    assert.deepEqual(rows[0].slice(1), [
+      c.canonicalPath,
+      c.lang,
+      'US',
+      `s1|amazon.com|${c.item}|card`,
+      'affiliate_click',
+    ]);
+  }
+
+  // Verify every built /series/*.html file on disk has verified US /dp/ links with data-shopping-item
+  const seriesFiles = fs.readdirSync(path.join(tdsRoot, 'series')).filter((f) => f.endsWith('.html'));
+  assert.ok(seriesFiles.length >= 22, `Expected >=22 series HTML pages, found ${seriesFiles.length}`);
+  for (const file of seriesFiles) {
+    const html = fs.readFileSync(path.join(tdsRoot, 'series', file), 'utf8');
+    const dpMatches = [...html.matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})\?tag=ecoback0d-20"[^>]*data-shopping-item="([^"]+)"/g)];
+    assert.ok(dpMatches.length >= 2, `series/${file} must render verified US /dp/ links with data-shopping-item`);
+    for (const [, asin, itemId] of dpMatches) {
+      assert.ok(verifiedAsinSet.has(asin), `series/${file} ASIN ${asin} must exist in US_VERIFIED_ASINS`);
+      assert.equal(SHOPPING_EXACT_ITEMS[itemId]?.asin, asin);
+    }
+  }
+});
+
+test('psychology.html and rarity.html surface verified US /dp/ cards (tag=ecoback0d-20) above the fold with zero fabricated ASINs', () => {
+  for (const [file, toolId] of [
+    ['psychology.html', 'id="cost"'],
+    ['rarity.html', 'id="calc"'],
+  ]) {
+    const html = fs.readFileSync(path.join(tdsRoot, file), 'utf8');
+    const picksIdx = html.indexOf('class="us-verified-picks"');
+    const toolIdx = html.indexOf(toolId);
+    assert.ok(picksIdx > 0, `${file} must render .us-verified-picks section`);
+    assert.ok(toolIdx > picksIdx, `${file} must surface .us-verified-picks above the fold before ${toolId}`);
+    assert.equal(html.includes('This page links to no store at all'), false, `${file} must have accurate affiliate disclosure`);
+
+    const asins = [...html.matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})\?tag=ecoback0d-20"/g)].map(
+      (m) => m[1]
+    );
+    assert.ok(asins.length >= 4, `${file} must surface >=4 verified US /dp/ links`);
+    for (const asin of asins) {
+      assert.ok(verifiedAsinSet.has(asin), `${file} ASIN ${asin} must come strictly from US_VERIFIED_ASINS`);
+    }
+    // Includes real Sonny Angel, SMISKI, and magnetic acrylic blind-box display case ASINs
+    for (const expectedAsin of ['B0DJ2SSK36', 'B07JJHNPH8', 'B0D8P44N4T']) {
+      assert.ok(asins.includes(expectedAsin), `${file} must include verified ASIN ${expectedAsin}`);
+    }
+  }
+});
+
+test('All 15+ legacy off-topic root AI/PDF/JSON utility pages carry noindex, nofollow and are excluded from sitemap.xml', () => {
+  const offTopicPages = [
+    'ai-audio-to-text.html',
+    'ai-portrait-background-remover.html',
+    'ai-text-summarizer.html',
+    'compare-pdf-text.html',
+    'delivery-evidence.html',
+    'document-privacy.html',
+    'document-tools.html',
+    'image-compressor.html',
+    'json-compare.html',
+    'pdf-accessibility-checker.html',
+    'pdf-batch-audit.html',
+    'pdf-to-text.html',
+    'time-zone-planner.html',
+    'verify-file.html',
+    'creator-kit.html',
+    'methodology.html',
+    'open-source.html',
+    'videos.html',
+    'collectors.html',
+  ];
+  assert.ok(offTopicPages.length >= 15);
+  const sitemap = fs.readFileSync(path.join(tdsRoot, 'sitemap.xml'), 'utf8');
+
+  for (const file of offTopicPages) {
+    const html = fs.readFileSync(path.join(tdsRoot, file), 'utf8');
+    assert.match(
+      html,
+      /<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']\s*\/?>/i,
+      `${file} must carry <meta name="robots" content="noindex, nofollow">`
+    );
+    const slug = file.replace(/\.html$/, '');
+    assert.equal(
+      sitemap.includes(`https://thedollscout.com/${slug}</loc>`),
+      false,
+      `${slug} must not appear in sitemap.xml`
+    );
+  }
+});

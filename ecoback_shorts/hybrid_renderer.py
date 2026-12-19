@@ -582,8 +582,62 @@ def render_midpoint_hero_overlay(meta: dict, angle_index: int, out_png: Path) ->
     im.save(out_png)
 
 
+def format_shortcode_bridge_label(meta: dict | None = None, short_code: str | None = None) -> str:
+    """Build persistent visual bridge label `getecoback.com/go · Rechner #XX` with graceful fallback."""
+    raw = short_code if short_code is not None else (meta or {}).get("short_code")
+    code = str(raw or "").strip().lstrip("#")
+    if code.isdigit():
+        code = f"{int(code):02d}"
+    if code:
+        return f"getecoback.com/go · Rechner #{code}"
+    return "getecoback.com/go · Kostenloser Rechner"
+
+
+def _draw_shortcode_bridge_capsule(
+    d: ImageDraw.ImageDraw,
+    meta: dict | None,
+    angle_index: int = 0,
+    *,
+    x0: int = 60,
+    y0: int = 1298,
+    x1: int = 920,
+    y1: int = 1362,
+) -> None:
+    """Draw persistent high-contrast bottom-safe capsule badge strictly above subtitles & YouTube Shorts UI chrome."""
+    label = format_shortcode_bridge_label(meta)
+    radius = (y1 - y0) // 2
+    d.rounded_rectangle(
+        (x0, y0, x1, y1),
+        radius=radius,
+        fill=(10, 25, 47, 250),
+        outline=(250, 204, 21, 255),
+        width=4,
+    )
+    pill_x0, pill_y0, pill_x1, pill_y1 = x0 + 10, y0 + 10, x0 + 78, y1 - 10
+    d.rounded_rectangle((pill_x0, pill_y0, pill_x1, pill_y1), radius=(pill_y1 - pill_y0) // 2, fill=(250, 204, 21, 255))
+    d.text((pill_x0 + 12, pill_y0 + 8), "GO", font=_font(BOLD_FONT, 24), fill=(15, 23, 42, 255))
+
+    text_x = pill_x1 + 16
+    max_text_w = (x1 - 18) - text_x
+    f_size = 30
+    f_lbl = _font(BOLD_FONT, f_size)
+    while f_size > 21 and d.textlength(label, font=f_lbl) > max_text_w:
+        f_size -= 1
+        f_lbl = _font(BOLD_FONT, f_size)
+    text_y = y0 + (y1 - y0 - f_size) // 2 - 2
+    d.text((text_x, text_y), label, font=f_lbl, fill=(255, 255, 255, 255))
+
+
+def render_shortcode_bridge_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
+    """Standalone RGBA bottom-safe capsule overlay (`getecoback.com/go · Rechner #XX`)."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _draw_shortcode_bridge_capsule(d, meta, angle_index)
+    im.save(out_png)
+
+
 def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path, ui_frame: str = "browser") -> None:
-    """Transparent RGBA daylight browser shell (or smartphone bezel) overlaid on frosted live moving background for Scene 3."""
+    """Transparent RGBA daylight browser shell (or smartphone bezel) + bottom-safe Rechner #XX capsule for Scene 3."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
@@ -605,73 +659,83 @@ def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path, u
         _draw_stroked_text(d, (64, 178 + idx_h * 40), ln, _font(BOLD_FONT, 33), fill=(255, 255, 255, 255), stroke_width=4)
 
     if ui_frame == "phone":
-        draw_phone_frame(d, skin, (72, 288, 836, 1036))
+        draw_phone_frame(d, skin, (72, 288, 836, 976))
+        _draw_shortcode_bridge_capsule(d, meta, angle_index)
         im.save(out_png)
         return
 
-    # Crisp white daylight browser frame (x=60..920, y=232..1338 -> inner UI viewport 836x1036 at x=72, y=288)
-    d.rounded_rectangle((60, 232, 920, 1338), radius=26, fill=(255, 255, 255, 248), outline=skin["card_border"], width=4)
+    # Crisp white daylight browser frame (x=60..920, y=232..1278 -> inner UI viewport 836x976 at x=72, y=288)
+    d.rounded_rectangle((60, 232, 920, 1278), radius=26, fill=(255, 255, 255, 248), outline=skin["card_border"], width=4)
     d.rounded_rectangle((76, 244, 904, 280), radius=12, fill=(241, 245, 249, 255))
     d.ellipse((92, 255, 106, 269), fill=(239, 68, 68, 255))
     d.ellipse((114, 255, 128, 269), fill=(245, 158, 11, 255))
     d.ellipse((136, 255, 150, 269), fill=(16, 185, 129, 255))
-    d.text((172, 249), "https://getecoback.com/go — Kostenloser Rechner", font=_font(BOLD_FONT, 19), fill=(15, 23, 42, 255))
+    d.text((172, 249), f"https://{format_shortcode_bridge_label(meta)}", font=_font(BOLD_FONT, 19), fill=(15, 23, 42, 255))
+    _draw_shortcode_bridge_capsule(d, meta, angle_index)
 
     im.save(out_png)
 
 
 def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, cta_text: str = "") -> None:
-    """Transparent RGBA High-Converting Bio-Funnel Action Card (`@ecobackde -> getecoback.com/go`) over moving footage."""
+    """Transparent RGBA High-Converting Bio-Funnel Action Card (`@ecobackde -> getecoback.com/go`) + Rechner #XX capsule."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    raw_code = str(meta.get("short_code") or "").strip().lstrip("#")
+    norm_code = f"{int(raw_code):02d}" if raw_code.isdigit() else raw_code
 
-    d.rounded_rectangle((56, 168, 924, 1310), radius=32, fill=(255, 255, 255, 244), outline=skin["card_border"], width=5)
+    d.rounded_rectangle((56, 168, 924, 1282), radius=32, fill=(255, 255, 255, 244), outline=skin["card_border"], width=5)
     _draw_pill_badge(
-        d, 88, 202, f"30-SEKUNDEN-FAZIT · {skin['badge']}", _font(BOLD_FONT, 20), skin["pill_bg"], skin["pill_fg"], max_right=892, height=44
+        d, 88, 200, f"30-SEKUNDEN-FAZIT · {skin['badge']}", _font(BOLD_FONT, 20), skin["pill_bg"], skin["pill_fg"], max_right=892, height=44
     )
 
     takeaway_title = str(meta.get("takeaway_headline") or "Erst messen, dann gezielt sparen")
-    yt = 268
+    yt = 264
     for ln in _wrap_lines(d, takeaway_title, _font(BOLD_FONT, 40), max_width=780, max_lines=2):
         d.text((88, yt), ln, font=_font(BOLD_FONT, 40), fill=(15, 23, 42, 255))
-        yt += 50
+        yt += 48
 
     bullets = (meta.get("takeaway_bullets") or [
         "Reale Laufzeit und Raumtemperatur bestimmen die kWh.",
         "Eigenen Stromtarif in ct/kWh kostenlos gegenprüfen.",
     ])[:2]
-    yb = max(yt + 16, 386)
+    yb = max(yt + 12, 378)
     f_bul = _font(BOLD_FONT, 28)
     for b_txt in bullets:
-        d.rounded_rectangle((88, yb, 892, yb + 124), radius=18, fill=(241, 245, 249, 255), outline=(203, 213, 225, 255), width=2)
-        ly = yb + 22
+        d.rounded_rectangle((88, yb, 892, yb + 120), radius=18, fill=(241, 245, 249, 255), outline=(203, 213, 225, 255), width=2)
+        ly = yb + 20
         for ln in _wrap_lines(d, f"✓  {b_txt}", f_bul, max_width=760, max_lines=2):
             d.text((110, ly), ln, font=f_bul, fill=(30, 41, 59, 255))
-            ly += 38
-        yb += 142
+            ly += 37
+        yb += 136
 
-    d.rounded_rectangle((84, 706, 896, 1272), radius=28, fill=(6, 78, 59, 252), outline=(16, 185, 129, 255), width=4)
+    d.rounded_rectangle((84, 694, 896, 1260), radius=28, fill=(6, 78, 59, 252), outline=(16, 185, 129, 255), width=4)
     _draw_pill_badge(
-        d, 116, 738, "KOSTENLOSER RECHNER & GEPRÜFTE GERÄTE", _font(BOLD_FONT, 20), (16, 185, 129, 255), (4, 38, 28, 255), max_right=868, height=42
+        d, 116, 724, "KOSTENLOSER RECHNER & GEPRÜFTE GERÄTE", _font(BOLD_FONT, 20), (16, 185, 129, 255), (4, 38, 28, 255), max_right=868, height=42
     )
-    d.text((116, 804), "getecoback.com/go", font=_font(BOLD_FONT, 58), fill=(255, 255, 255, 255))
+    d.text((116, 786), "getecoback.com/go", font=_font(BOLD_FONT, 58), fill=(255, 255, 255, 255))
 
-    d.rounded_rectangle((116, 898, 864, 1036), radius=20, fill=(255, 255, 255, 248))
-    d.text((142, 920), "→ Tippe unten auf @ecobackde", font=_font(BOLD_FONT, 31), fill=(6, 78, 59, 255))
-    d.text((142, 968), "→ Klickbarer Link direkt im Kanalprofil!", font=_font(BOLD_FONT, 27), fill=(15, 23, 42, 255))
+    d.rounded_rectangle((116, 876, 864, 1010), radius=20, fill=(255, 255, 255, 248))
+    d.text((142, 896), "→ Tippe unten auf @ecobackde", font=_font(BOLD_FONT, 31), fill=(6, 78, 59, 255))
+    profile_line = (
+        f"→ Link im Profil · Rechner #{norm_code} öffnen!"
+        if norm_code
+        else "→ Klickbarer Link direkt im Kanalprofil!"
+    )
+    d.text((142, 944), profile_line, font=_font(BOLD_FONT, 27), fill=(15, 23, 42, 255))
 
     tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
     for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 25), max_width=740, max_lines=2)):
-        d.text((116, 1068 + idx_t * 34), ln, font=_font(BOLD_FONT, 25), fill=(167, 243, 208, 255))
+        d.text((116, 1038 + idx_t * 34), ln, font=_font(BOLD_FONT, 25), fill=(167, 243, 208, 255))
     if cta_text:
         _draw_pill_badge(
-            d, 116, 1150, cta_text, _font(BOLD_FONT, 23), skin["pill_bg"], skin["pill_fg"], max_right=868, height=52, radius=26
+            d, 116, 1126, cta_text, _font(BOLD_FONT, 23), skin["pill_bg"], skin["pill_fg"], max_right=868, height=52, radius=26
         )
-        d.text((116, 1222), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 21), fill=(209, 250, 229, 255))
+        d.text((116, 1200), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 21), fill=(209, 250, 229, 255))
     else:
-        d.text((116, 1196), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
+        d.text((116, 1184), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
 
+    _draw_shortcode_bridge_capsule(d, meta, angle_index)
     im.save(out_png)
 
 
@@ -963,7 +1027,7 @@ def render_hybrid_short(
     ov_s3 = work_dir / "ov_s3_browser.png"
     render_scene3_browser_overlay(meta, angle_index, ov_s3, ui_frame=str(pack["ui_frame"]))
     seg_s3 = work_dir / "seg_s3.mp4"
-    ui_motion = ui_push_in_filter(836, 1036, FPS) if pack["ui_push_in"] else ""
+    ui_motion = ui_push_in_filter(836, 976, FPS) if pack["ui_push_in"] else ""
     s3_bg_pre = transition_prefilter(transition, FPS)
     ui_offset = float(ui_meta.get("offsetSec") or 0.0)
     subprocess.run(
@@ -989,7 +1053,7 @@ def render_hybrid_short(
             "-filter_complex",
             f"[0:v]fps={FPS},{s3_bg_pre}setsar=1[bg];"
             "[bg][1:v]overlay=0:0:shortest=1[chrome];"
-            f"[2:v]scale=836:1036:force_original_aspect_ratio=increase:flags=lanczos,crop=836:1036:(iw-ow)/2:0,fps={FPS},{ui_motion}setsar=1[ui];"
+            f"[2:v]scale=836:976:force_original_aspect_ratio=increase:flags=lanczos,crop=836:976:(iw-ow)/2:0,fps={FPS},{ui_motion}setsar=1[ui];"
             "[chrome][ui]overlay=72:288:shortest=1,format=yuv420p[v]",
             "-map",
             "[v]",

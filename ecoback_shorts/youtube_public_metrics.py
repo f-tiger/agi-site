@@ -44,7 +44,12 @@ DEFAULT_CHANNEL_ID = "UC70t_u8LLm_hFxkrjSaS4QQ"
 DEFAULT_CHANNEL_HANDLE = "@ecobackde"
 RSS_URL_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 WATCH_URL_TEMPLATE = "https://www.youtube.com/watch?v={video_id}"
-USER_AGENT = "Mozilla/5.0 (compatible; EcoBackShortsMetrics/1.0; +https://getecoback.com)"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
+ATOM_ACCEPT_HEADER = "application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
 
 # Bounded empirical topic-domain adjustment range (never overrides diversity cooldowns)
 MIN_DOMAIN_DELTA = -3
@@ -173,14 +178,22 @@ def parse_watch_page_metrics(html_text: str, video_id: str) -> dict[str, Any]:
     }
 
 
+def _build_request_headers(url: str = "") -> dict[str, str]:
+    is_feed = "/feeds/videos.xml" in str(url) or str(url).endswith(".xml")
+    return {
+        "User-Agent": USER_AGENT,
+        "Accept": (
+            ATOM_ACCEPT_HEADER
+            if is_feed
+            else "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        ),
+        "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cache-Control": "no-cache",
+    }
+
+
 def _default_fetch(url: str, timeout: float = 12.0) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
+    req = urllib.request.Request(url, headers=_build_request_headers(url))
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
@@ -562,7 +575,11 @@ def selftest() -> int:
     assert outage_doc["summary"]["top_winner_video_id"] == "vidWinner"
     assert outage_doc["summary"]["top_winner_views"] == 645
 
-    print("ok: youtube_public_metrics selftest passed (RSS XML, watch fallback, unavailable detection, bounded domain deltas, keep-last-good)")
+    feed_hdrs = _build_request_headers(RSS_URL_TEMPLATE.format(channel_id=DEFAULT_CHANNEL_ID))
+    assert feed_hdrs["Accept"] == "application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8", feed_hdrs
+    assert "compatible;" not in feed_hdrs["User-Agent"] and "Mozilla/5.0" in feed_hdrs["User-Agent"], feed_hdrs
+
+    print("ok: youtube_public_metrics selftest passed (Atom headers, RSS XML, watch fallback, unavailable detection, bounded domain deltas, keep-last-good)")
     return 0
 
 

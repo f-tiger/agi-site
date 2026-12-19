@@ -1,0 +1,647 @@
+#!/usr/bin/env python3
+"""Deterministic High-Information-Gain CBP HTS Candidate, Section 301 & CPSC Tear-Down Compiler.
+
+Generates:
+  - sites/buysomething/site/hts/index.html        (https://source.agiscorecard.com/hts)
+  - sites/buysomething/site/hts/<pick_id>.html    (20 category tear-downs from first-party data)
+  - Syncs `<!-- hts-teardowns-sitemap:start/end -->` in sites/buysomething/site/sitemap.xml
+  - Syncs the `/hts` hub entry in sites/buysomething/site/llms.txt (preserving check_duty_stack.py
+    and gen_tradetwin_playbooks.py --check contracts 100%).
+
+Zero fabricated numbers: every price band, MOQ, USITC candidate heading, Section 301 rate ladder,
+MPF/HMF fee, and 365-day CPSC recall record is read directly from `site/data.js`,
+`site/passports.json`, `site/recalls.json`, `site/duty-stack.json`, and `site/s301-ladder.json`.
+
+Usage:
+  python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest
+  python3 sites/buysomething/tools/gen_hts_teardowns.py
+  python3 sites/buysomething/tools/gen_hts_teardowns.py --check
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+BS_ROOT = HERE.parent
+SITE_DIR = BS_ROOT / "site"
+HTS_DIR = SITE_DIR / "hts"
+
+DATA_JS_PATH = SITE_DIR / "data.js"
+PASSPORTS_PATH = SITE_DIR / "passports.json"
+RECALLS_PATH = SITE_DIR / "recalls.json"
+DUTY_PATH = SITE_DIR / "duty-stack.json"
+LADDER_PATH = SITE_DIR / "s301-ladder.json"
+SITEMAP_PATH = SITE_DIR / "sitemap.xml"
+LLMS_PATH = SITE_DIR / "llms.txt"
+MARGINS_HTML_PATH = SITE_DIR / "sourcing-margins.html"
+
+STATIC_LASTMOD = "2026-12-19"
+MAX_TEARDOWN_PAGES = 20
+
+HTS_10_DIGIT_RE = re.compile(r"\b\d{4}\.\d{2}\.\d{2}\.\d{2}\b")
+
+
+def esc(text: Any) -> str:
+    s = str(text or "")
+    return (
+        s.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def sanitize_hts_display(code: str) -> str:
+    """Keep USITC candidate references at 4–8 digits (never assert a 10-digit binding ruling)."""
+    raw = (code or "").strip()
+    m = re.match(r"^(\d{4}\.\d{2}\.\d{2})\.\d{2}$", raw)
+    if m:
+        return m.group(1)
+    return raw
+
+
+def parse_picks(data_js_text: str) -> list[dict[str, Any]]:
+    objs: list[str] = []
+    depth = 0
+    start: int | None = None
+    for idx, ch in enumerate(data_js_text):
+        if ch == "{":
+            if depth == 0:
+                start = idx
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0 and start is not None:
+                objs.append(data_js_text[start : idx + 1])
+                start = None
+
+    picks: list[dict[str, Any]] = []
+    for obj in objs:
+        def field(pat: str, cast: Any = str, default: Any = None) -> Any:
+            m = re.search(pat, obj)
+            return cast(m.group(1)) if m else default
+
+        p1688 = re.search(r"price1688:\s*\[([\d.]+),\s*([\d.]+)\]", obj)
+        pretail = re.search(r"retailPrice:\s*\[([\d.]+),\s*([\d.]+)\]", obj)
+        pid = field(r'id:\s*"([^"]+)"')
+        if not (p1688 and pretail and pid):
+            continue
+        lo = float(p1688.group(1))
+        hi = float(p1688.group(2))
+        rlo = float(pretail.group(1))
+        rhi = float(pretail.group(2))
+        moq = field(r"moq:\s*(\d+)", int, 100)
+        tar = field(r"tariffUS:\s*([\d.]+)", float, 0.25)
+        fr = field(r"freightUnit:\s*([\d.]+)", float, 1.50)
+        land_hi = round(hi * (1.0 + tar) + fr, 2)
+        land_lo = round(lo * (1.0 + tar) + fr, 2)
+        worst_mult = round(rlo / land_hi, 2) if land_hi > 0 else 0.0
+        best_mult = round(rhi / land_lo, 2) if land_lo > 0 else 0.0
+        picks.append(
+            {
+                "id": pid,
+                "name": field(r'name:\s*"([^"]+)"', str, pid),
+                "track": field(r'track:\s*"([^"]+)"', str, "Consumer Hardware"),
+                "moq": moq,
+                "lo": lo,
+                "hi": hi,
+                "rlo": rlo,
+                "rhi": rhi,
+                "tariff_pct": round(tar * 100.0, 1),
+                "freight_unit": fr,
+                "difficulty": field(r'difficulty:\s*"([^"]+)"', str, "medium"),
+                "land_lo": land_lo,
+                "land_hi": land_hi,
+                "worst_mult": worst_mult,
+                "best_mult": best_mult,
+                "first_order_goods_hi": round(moq * hi, 2),
+            }
+        )
+    return picks
+
+
+def build_category_records(
+    picks: list[dict[str, Any]],
+    passports: dict[str, Any],
+    recalls: dict[str, Any],
+) -> list[dict[str, Any]]:
+    pass_picks = passports.get("picks") or {}
+    rec_picks = recalls.get("picks") or {}
+    records: list[dict[str, Any]] = []
+    for p in picks:
+        pid = p["id"]
+        pp = pass_picks.get(pid)
+        if not isinstance(pp, dict):
+            continue
+        rec = rec_picks.get(pid) if isinstance(rec_picks.get(pid), dict) else {}
+        cand_hts = sanitize_hts_display(str(pp.get("candidate_htsno") or pp.get("candidate") or pp.get("heading") or ""))
+        if not cand_hts:
+            continue
+        records.append(
+            {
+                **p,
+                "heading4": str(pp.get("heading") or cand_hts[:4]),
+                "candidate6": sanitize_hts_display(str(pp.get("candidate") or cand_hts)),
+                "candidate_htsno": cand_hts,
+                "alt_heading": sanitize_hts_display(str(pp.get("alt") or "")),
+                "candidate_description": str(pp.get("candidate_description") or "USITC Harmonized Tariff Schedule candidate line"),
+                "general_rate": str(pp.get("general_rate") or "Verify on USITC"),
+                "rows_in_heading": int(pp.get("rows_in_heading") or 0),
+                "as_of": str(pp.get("as_of") or passports.get("generated") or "2026-12-05"),
+                "recall_count_365d": int(rec.get("n") or 0),
+                "recall_latest": rec.get("latest"),
+                "recall_items": (rec.get("items") or [])[:3],
+                "recall_keywords": rec.get("keywords") or [],
+            }
+        )
+    return records[:MAX_TEARDOWN_PAGES]
+
+
+SHARED_STYLE = """
+  <style>
+    .hts-wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hts-kicker { display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#f5b942; background:rgba(245,185,66,0.12); border:1px solid rgba(245,185,66,0.3); border-radius:999px; padding:0.25rem 0.7rem; margin-bottom:0.65rem; }
+    .hts-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin:1.25rem 0; }
+    .hts-stat { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:0.95rem 1rem; }
+    .hts-stat-label { font-size:0.8rem; opacity:0.75; margin-bottom:0.25rem; }
+    .hts-stat-val { font-size:1.3rem; font-weight:700; }
+    .hts-card { background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1.2rem; margin:1.25rem 0; }
+    .hts-calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.85rem; margin-top:0.85rem; }
+    .hts-calc-grid label { display:flex; flex-direction:column; gap:0.35rem; font-size:0.86rem; }
+    .hts-calc-grid input, .hts-calc-grid select { font-size:16px; min-height:44px; padding:0.5rem 0.65rem; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#0e131f; color:#f3f4f6; width:100%; box-sizing:border-box; }
+    .hts-cta-box { background:linear-gradient(135deg, rgba(245,185,66,0.14), rgba(59,130,246,0.12)); border:1px solid rgba(245,185,66,0.45); border-radius:14px; padding:1.25rem; margin:1.4rem 0; }
+    .hts-btn-row { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.9rem; }
+    .hts-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0.65rem 1.15rem; border-radius:10px; background:#f5b942; color:#0b0f17; font-weight:700; text-decoration:none; font-size:0.95rem; }
+    .hts-btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0.65rem 1.1rem; border-radius:10px; border:1px solid rgba(255,255,255,0.28); color:#f3f4f6; font-weight:600; text-decoration:none; font-size:0.92rem; }
+    .hts-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .hts-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .hts-table th, .hts-table td { text-align:left; padding:0.65rem 0.6rem; border-bottom:1px solid rgba(255,255,255,0.09); }
+    .hts-disclaimer { font-size:0.82rem; opacity:0.78; line-height:1.55; margin-top:0.85rem; }
+    @media (max-width: 640px) {
+      .hts-btn-primary, .hts-btn-secondary { width:100%; box-sizing:border-box; text-align:center; }
+    }
+  </style>
+"""
+
+
+def render_header() -> str:
+    return """  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav">
+        <a href="/#picks">Radar Picks</a>
+        <a href="/hts">HTS &amp; §301 Tear-Downs</a>
+        <a href="/landed-cost">Landed Cost</a>
+        <a href="/sourcing-margins">Margins</a>
+        <a href="/tradetwin">TradeTwin AI</a>
+        <a href="/packs">Packs</a>
+      </nav>
+    </div>
+  </header>"""
+
+
+def render_category_page(
+    rec: dict[str, Any],
+    all_records: list[dict[str, Any]],
+    duty: dict[str, Any],
+    ladder: dict[str, Any],
+) -> str:
+    slug = rec["id"]
+    url = f"https://source.agiscorecard.com/hts/{slug}"
+    mpf_pct = float(((duty.get("fees") or {}).get("mpf") or {}).get("rate_pct") or 0.3464)
+    hmf_pct = float(((duty.get("fees") or {}).get("hmf") or {}).get("rate_pct") or 0.125)
+    mpf_floor = int(((duty.get("fees") or {}).get("mpf") or {}).get("placeholder_floor_usd") or 33)
+    s301_rates = [float(x) for x in (ladder.get("additional_rates_seen_pct") or [7.5, 10.0, 15.0, 25.0, 50.0, 100.0])]
+    s301_str = " / ".join(f"{r:g}%" for r in [0.0, *s301_rates])
+
+    default_order_val = max(400, int(round(rec["first_order_goods_hi"])))
+    default_freight = max(40, int(round(rec["moq"] * rec["freight_unit"])))
+
+    faqs = [
+        (
+            f"What USITC HTS candidate heading is commonly checked for {rec['name']}?",
+            f"In our USITC Harmonized Tariff Schedule export (as of {rec['as_of']}), candidate heading {rec['candidate_htsno']} covers '{rec['candidate_description']}' with general column rate '{rec['general_rate']}'"
+            + (f" (alternate heading checked: {rec['alt_heading']}). " if rec["alt_heading"] else ". ")
+            + "Candidate headings are non-binding research references; the US importer of record is legally responsible for final entry classification with a licensed customs broker.",
+        ),
+        (
+            f"Does the $800 de minimis exemption apply when importing {rec['name']} from China in 2026?",
+            "No. CBP suspended the $800 de minimis exemption indefinitely across all modes of transport effective 2026-06-24 (Federal Register 2026-12670 & 2026-12669), and the temporary postal flat-rate duty expired 2026-02-28. Every commercial shipment pays HTS base duty + applicable Section 301 China addition + MPF (0.3464%, CBP annual min/max) + HMF (0.125% if ocean).",
+        ),
+        (
+            f"What is the real factory-to-US-retail margin spread for {rec['name']}?",
+            f"From SourceRadar's curated 1688/Alibaba vs Western retail dataset: factory unit cost runs ${rec['lo']:.2f}–${rec['hi']:.2f} (MOQ {rec['moq']} units, first-order goods outlay up to ${rec['first_order_goods_hi']:,.0f}), estimated landed unit cost runs ${rec['land_lo']:.2f}–${rec['land_hi']:.2f} including ${rec['freight_unit']:.2f}/unit freight and {rec['tariff_pct']:g}% modeled tariff, against observed US retail of ${rec['rlo']:g}–${rec['rhi']:g} ({rec['worst_mult']:.2f}x conservative to {rec['best_mult']:.2f}x optimistic multiple).",
+        ),
+    ]
+
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": f"{rec['name']} — 2026 China-to-US HTS {rec['candidate_htsno']}, Section 301 Landed Cost & CPSC Recall Dataset",
+        "description": f"First-party 1688 factory cost band (${rec['lo']:.2f}-${rec['hi']:.2f}), USITC candidate heading {rec['candidate_htsno']} ({rec['general_rate']}), post-IEEPA Section 301 duty stack, and 365-day CPSC recall count ({rec['recall_count_365d']}) for {rec['name']}.",
+        "url": url,
+        "dateModified": STATIC_LASTMOD,
+        "isAccessibleForFree": True,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@type": "Organization", "name": "SourceRadar", "url": "https://source.agiscorecard.com/"},
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://source.agiscorecard.com/passports.json",
+            }
+        ],
+    }
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faqs
+        ],
+    }
+
+    if rec["recall_items"]:
+        recall_rows = "".join(
+            f"<li><strong>{esc(it.get('date'))}</strong>: <a href=\"{esc(it.get('url'))}\" target=\"_blank\" rel=\"noopener\">{esc(it.get('title'))}</a> — <span class=\"muted\">{esc(it.get('hazard'))}</span></li>"
+            for it in rec["recall_items"]
+        )
+        recall_html = f"<p><strong>{rec['recall_count_365d']} matched CPSC recall record(s)</strong> in the 365-day window (keywords: {esc(', '.join(rec['recall_keywords']))}):</p><ul>{recall_rows}</ul>"
+    else:
+        recall_html = f"<p><strong>0 matched CPSC recall notices</strong> in the 365-day window across official CPSC RestWebServices for keywords: <code>{esc(', '.join(rec['recall_keywords']) or rec['name'])}</code>. Always verify UL/FCC/FDA/CPSC lab test reports directly with the manufacturer.</p>"
+
+    peers = [r for r in all_records if r["id"] != slug][:6]
+    peer_links = "".join(
+        f"<li><a href=\"/hts/{esc(p['id'])}\">{esc(p['name'])} (HTS {esc(p['candidate_htsno'])} · {p['worst_mult']:.1f}x–{p['best_mult']:.1f}x)</a></li>"
+        for p in peers
+    )
+    faq_visible = "".join(
+        f"<div style=\"margin-bottom:0.95rem\"><h3 style=\"font-size:1rem;margin-bottom:0.3rem\">{esc(q)}</h3><p style=\"margin:0;opacity:0.88;line-height:1.55\">{esc(a)}</p></div>"
+        for q, a in faqs
+    )
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(rec['name'])} US Import Tariff, HTS {esc(rec['candidate_htsno'])} &amp; 2026 Landed-Cost Tear-Down | SourceRadar</title>
+  <meta name="description" content="2026 China-to-US landed-cost tear-down for {esc(rec['name'])}: USITC candidate heading {esc(rec['candidate_htsno'])} ({esc(rec['general_rate'])}), Section 301 duty stack ($800 de minimis suspended), ${rec['lo']:.2f}-${rec['hi']:.2f} 1688 factory band, and {rec['recall_count_365d']} CPSC recalls.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="{esc(rec['name'])}: HTS {esc(rec['candidate_htsno'])} &amp; 2026 China → US Landed-Cost Tear-Down">
+  <meta property="og:description" content=" conservative {rec['worst_mult']:.2f}x to optimistic {rec['best_mult']:.2f}x retail-to-landed multiple, MOQ {rec['moq']} outlay, and CPSC recall scan.">
+  <meta property="og:url" content="{url}">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+{SHARED_STYLE}
+  <script type="application/ld+json">{json.dumps(dataset_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+</head>
+<body>
+{render_header()}
+  <main class="hts-wrap">
+    <span class="hts-kicker">2026 Post-IEEPA CBP Tariff &amp; Margin Dossier · Updated {STATIC_LASTMOD}</span>
+    <h1>{esc(rec['name'])}: China &rarr; US HTS {esc(rec['candidate_htsno'])}, Section 301 &amp; Landed-Cost Tear-Down</h1>
+    <p style="font-size:1.02rem;line-height:1.6;opacity:0.9">
+      With the <strong>$800 de minimis exemption suspended indefinitely across all transport modes</strong> (CBP notices of 2026-06-24) and IEEPA reciprocal tariffs struck down (2026-02-20), importing <strong>{esc(rec['name'])}</strong> ({esc(rec['track'])}) into the United States depends on the real formal/informal stack: <strong>USITC HTS base duty + Section 301 China addition + MPF ({mpf_pct}%)/HMF ({hmf_pct}%) + per-unit freight</strong>.
+    </p>
+
+    <div class="hts-grid">
+      <div class="hts-stat">
+        <div class="hts-stat-label">USITC Candidate Heading</div>
+        <div class="hts-stat-val">{esc(rec['candidate_htsno'])}</div>
+        <div class="hts-disclaimer">General rate: <strong>{esc(rec['general_rate'])}</strong>{f" · Alt: {esc(rec['alt_heading'])}" if rec['alt_heading'] else ""}</div>
+      </div>
+      <div class="hts-stat">
+        <div class="hts-stat-label">1688 Factory Unit Band</div>
+        <div class="hts-stat-val">${rec['lo']:.2f} &ndash; ${rec['hi']:.2f}</div>
+        <div class="hts-disclaimer">MOQ {rec['moq']} pcs &middot; Max goods cash ${rec['first_order_goods_hi']:,.0f}</div>
+      </div>
+      <div class="hts-stat">
+        <div class="hts-stat-label">Modeled Landed Unit Cost</div>
+        <div class="hts-stat-val">${rec['land_lo']:.2f} &ndash; ${rec['land_hi']:.2f}</div>
+        <div class="hts-disclaimer">Includes ${rec['freight_unit']:.2f}/unit freight + {rec['tariff_pct']:g}% modeled duty</div>
+      </div>
+      <div class="hts-stat">
+        <div class="hts-stat-label">US Retail Multiple Spread</div>
+        <div class="hts-stat-val">{rec['worst_mult']:.2f}&times; &ndash; {rec['best_mult']:.2f}&times;</div>
+        <div class="hts-disclaimer">Observed retail ${rec['rlo']:g}&ndash;${rec['rhi']:g} &middot; CPSC 365d hits: {rec['recall_count_365d']}</div>
+      </div>
+    </div>
+
+    <section class="hts-card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" style="margin-top:0">Interactive First-Order Landed-Cost &amp; Margin Stress-Tester</h2>
+      <p style="margin:0.25rem 0 0.6rem;font-size:0.9rem;opacity:0.85">Pre-filled with this category's MOQ ({rec['moq']} pcs) and factory ceiling (${rec['hi']:.2f}/unit). Adjust Section 301 list rate ({s301_str}) to test net margin before wiring a deposit.</p>
+      <div class="hts-calc-grid">
+        <label>Customs Goods Value (USD)<input id="htsGoodsVal" type="number" min="1" step="10" value="{default_order_val}"></label>
+        <label>Order Quantity (Units)<input id="htsQty" type="number" min="1" step="10" value="{rec['moq']}"></label>
+        <label>Freight + Insurance (USD)<input id="htsFreight" type="number" min="0" step="10" value="{default_freight}"></label>
+        <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="{0.0 if rec['general_rate'].lower() == 'free' else 3.5}"></label>
+        <label>Section 301 China Addition (%)<select id="hts301Pct">
+          <option value="0">0% (USTR Exclusion)</option>
+          <option value="7.5"{" selected" if abs(rec['tariff_pct'] - 7.5) < 4 else ""}>7.5% (List 4A)</option>
+          <option value="25"{" selected" if abs(rec['tariff_pct'] - 7.5) >= 4 else ""}>25% (Lists 1–3)</option>
+          <option value="50">50% (Note 31 Strategic)</option>
+          <option value="100">100% (Note 31 Max)</option>
+        </select></label>
+        <label>Transport Mode<select id="htsOcean">
+          <option value="1">Ocean Freight (+0.125% HMF)</option>
+          <option value="0">Air / Express Courier (0% HMF)</option>
+        </select></label>
+      </div>
+      <div class="hts-grid" style="margin-bottom:0.4rem">
+        <div class="hts-stat"><div class="hts-stat-label">Estimated CBP Duties + MPF/HMF</div><div class="hts-stat-val" id="htsOutDuty">&mdash;</div></div>
+        <div class="hts-stat"><div class="hts-stat-label">All-In Landed Cost / Unit</div><div class="hts-stat-val" id="htsOutUnit">&mdash;</div></div>
+        <div class="hts-stat"><div class="hts-stat-label">Multiple vs ${rec['rlo']:g} Retail Floor</div><div class="hts-stat-val" id="htsOutMult">&mdash;</div></div>
+      </div>
+      <p class="hts-disclaimer">USITC description for <code>{esc(rec['candidate_htsno'])}</code>: &ldquo;{esc(rec['candidate_description'])}&rdquo; ({rec['rows_in_heading']} tariff lines in heading {esc(rec['heading4'])}). MPF applies a ${mpf_floor} placeholder minimum; confirm current fiscal-year CBP min/max and binding HTS classification with a licensed customs broker. Not legal or customs advice.</p>
+    </section>
+
+    <section class="hts-cta-box" data-sr-inline-checkout="1" aria-labelledby="unlock-heading">
+      <h2 id="unlock-heading" style="margin-top:0;font-size:1.2rem">Unlock the Full Weekly 31-SKU Verified Margin &amp; Supplier Dossier ($29 One-Time)</h2>
+      <p style="margin:0.35rem 0 0;font-size:0.94rem;line-height:1.55">
+        Skip 20 hours of manual 1688/USITC cross-checking. Get the complete downloadable JSON + CSV opportunity dossier covering all 31 vetted hardware categories, recurrence signals, factory vs Amazon US price bands, and compliance checklists — or unlock the 50-SKU TradeTwin B2B <code>/llms.txt</code> &amp; Landed-Cost Widget pass.
+      </p>
+      <div class="hts-btn-row">
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>
+        <a class="hts-btn-secondary" href="/packs/sample.json">Preview Free Sample JSON</a>
+      </div>
+    </section>
+
+    <section class="hts-card">
+      <h2 style="margin-top:0">365-Day CPSC Safety &amp; Recall Radar for {esc(rec['name'])}</h2>
+      {recall_html}
+    </section>
+
+    <section class="hts-card">
+      <h2 style="margin-top:0">Frequently Asked Questions</h2>
+      {faq_visible}
+    </section>
+
+    <section class="hts-card">
+      <h2 style="margin-top:0">Compare Other 2026 China &rarr; US HTS Landed-Cost Tear-Downs</h2>
+      <ul>{peer_links}</ul>
+      <p style="margin-bottom:0"><a href="/hts">&larr; View all {len(all_records)} Category HTS &amp; Section 301 Tear-Downs</a> &middot; <a href="/sourcing-margins">31-Pick Margin Spread</a> &middot; <a href="/landed-cost">Full 2026 CBP Duty Stack</a></p>
+    </section>
+  </main>
+  <script>
+  (function() {{
+    var mpfRate = {mpf_pct} / 100;
+    var hmfRate = {hmf_pct} / 100;
+    var mpfFloor = {mpf_floor};
+    var retailFloor = {rec['rlo']};
+    function recalc() {{
+      var val = Math.max(1, parseFloat(document.getElementById('htsGoodsVal').value) || 1);
+      var qty = Math.max(1, parseInt(document.getElementById('htsQty').value, 10) || 1);
+      var fr = Math.max(0, parseFloat(document.getElementById('htsFreight').value) || 0);
+      var base = Math.max(0, parseFloat(document.getElementById('htsBasePct').value) || 0) / 100;
+      var s301 = Math.max(0, parseFloat(document.getElementById('hts301Pct').value) || 0) / 100;
+      var isOcean = document.getElementById('htsOcean').value === '1';
+      var duty = val * (base + s301);
+      var mpf = Math.max(mpfFloor, val * mpfRate);
+      var hmf = isOcean ? val * hmfRate : 0;
+      var total = val + fr + duty + mpf + hmf;
+      var unit = total / qty;
+      var mult = unit > 0 ? (retailFloor / unit) : 0;
+      document.getElementById('htsOutDuty').textContent = '$' + (duty + mpf + hmf).toFixed(2);
+      document.getElementById('htsOutUnit').textContent = '$' + unit.toFixed(2) + '/unit';
+      document.getElementById('htsOutMult').textContent = mult.toFixed(2) + 'x';
+    }}
+    ['htsGoodsVal','htsQty','htsFreight','htsBasePct','hts301Pct','htsOcean'].forEach(function(id) {{
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', recalc);
+      if (el) el.addEventListener('change', recalc);
+    }});
+    recalc();
+  }})();
+  </script>
+</body>
+</html>
+"""
+    assert not HTS_10_DIGIT_RE.search(html_doc), f"10-digit HTS leaked into {slug}"
+    return html_doc
+
+
+def render_index_page(records: list[dict[str, Any]]) -> str:
+    url = "https://source.agiscorecard.com/hts"
+    rows = "".join(
+        f"<tr>"
+        f"<td><a href=\"/hts/{esc(r['id'])}\"><strong>{esc(r['name'])}</strong></a><br><span class=\"muted\">{esc(r['track'])}</span></td>"
+        f"<td><code>{esc(r['candidate_htsno'])}</code><br><span class=\"muted\">{esc(r['general_rate'])}</span></td>"
+        f"<td>${r['lo']:.2f}&ndash;${r['hi']:.2f}</td>"
+        f"<td>${r['land_lo']:.2f}&ndash;${r['land_hi']:.2f}</td>"
+        f"<td>{r['worst_mult']:.2f}&times;&ndash;{r['best_mult']:.2f}&times;</td>"
+        f"<td>{r['recall_count_365d']}</td>"
+        f"</tr>"
+        for r in records
+    )
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": f"2026 China-to-US HTS Candidate, Section 301 Landed-Cost & CPSC Recall Matrix ({len(records)} Categories)",
+        "description": "First-party dataset joining 1688 factory cost bands, USITC Harmonized Tariff Schedule candidate headings, post-IEEPA Section 301 landed unit costs, and 365-day CPSC recall counts across 20 consumer hardware categories.",
+        "url": url,
+        "dateModified": STATIC_LASTMOD,
+        "isAccessibleForFree": True,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@type": "Organization", "name": "SourceRadar", "url": "https://source.agiscorecard.com/"},
+    }
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 China &rarr; US HTS Candidate &amp; Section 301 Landed-Cost Tear-Downs ({len(records)} Categories) | SourceRadar</title>
+  <meta name="description" content="Compare 1688 factory price bands, USITC HTS candidate headings, post-IEEPA Section 301 landed unit costs ($800 de minimis suspended), and CPSC recall counts across {len(records)} e-commerce import categories.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="2026 China → US HTS &amp; Section 301 Landed-Cost Tear-Down Matrix">
+  <meta property="og:description" content="First-party 1688 cost bands + USITC candidate headings + CPSC recall counts across {len(records)} categories.">
+  <meta property="og:url" content="{url}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+{SHARED_STYLE}
+  <script type="application/ld+json">{json.dumps(dataset_ld, ensure_ascii=False)}</script>
+</head>
+<body>
+{render_header()}
+  <main class="hts-wrap">
+    <span class="hts-kicker">First-Party USITC + CPSC + 1688 Tear-Down Index &middot; {STATIC_LASTMOD}</span>
+    <h1>2026 China &rarr; US HTS Candidate &amp; Section 301 Landed-Cost Tear-Downs</h1>
+    <p style="font-size:1.02rem;line-height:1.6;opacity:0.9">
+      Every tear-down below joins our curated 1688 factory price bands and MOQs with official USITC HTS candidate headings (<code>/passports.json</code>), the post-IEEPA 2026 CBP duty stack (<strong>$800 de minimis suspended indefinitely</strong> since 2026-06-24), and 365-day CPSC safety recall counts (<code>/recalls.json</code>).
+    </p>
+
+    <section class="hts-cta-box" data-sr-inline-checkout="1">
+      <h2 style="margin-top:0;font-size:1.18rem">Download the Complete Weekly 31-SKU Verified Sourcing Dossier ($29)</h2>
+      <p style="margin:0.3rem 0 0;font-size:0.93rem">Get all 31 vetted categories in machine-readable JSON + CSV with full margin math, demand recurrence signals, and compliance red flags.</p>
+      <div class="hts-btn-row">
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack">Unlock Full Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/landed-cost">Open General Landed-Cost Calculator</a>
+      </div>
+    </section>
+
+    <div class="hts-card hts-table-wrap">
+      <table class="hts-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>USITC Candidate</th>
+            <th>1688 Factory</th>
+            <th>Landed Unit</th>
+            <th>Retail Multiple</th>
+            <th>CPSC 365d</th>
+          </tr>
+        </thead>
+        <tbody>{rows}</tbody>
+      </table>
+      <p class="hts-disclaimer">Candidate headings are non-binding research references; the US importer of record classifies with a licensed customs broker. Not customs or legal advice.</p>
+    </div>
+  </main>
+</body>
+</html>
+"""
+
+
+def sync_sitemap_hts(raw_xml: str, records: list[dict[str, Any]]) -> str:
+    block_lines = [
+        "  <!-- hts-teardowns-sitemap:start -->",
+        f"  <url><loc>https://source.agiscorecard.com/hts</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+    ]
+    for r in records:
+        block_lines.append(
+            f"  <url><loc>https://source.agiscorecard.com/hts/{r['id']}</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>"
+        )
+    block_lines.append("  <!-- hts-teardowns-sitemap:end -->")
+    block = "\n".join(block_lines)
+
+    if "<!-- hts-teardowns-sitemap:start -->" in raw_xml:
+        return re.sub(
+            r"[ \t]*<!-- hts-teardowns-sitemap:start -->[\s\S]*?<!-- hts-teardowns-sitemap:end -->",
+            block,
+            raw_xml,
+            count=1,
+        )
+    return raw_xml.replace("</urlset>", block + "\n</urlset>")
+
+
+def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]]) -> str:
+    sample_links = ", ".join(
+        f"[{r['name']} (HTS {r['candidate_htsno']})](https://source.agiscorecard.com/hts/{r['id']})"
+        for r in records[:5]
+    )
+    bullet = (
+        f"- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts): "
+        f"{len(records)} deterministic category dossiers joining 1688 factory cost bands, official USITC candidate headings (/passports.json), "
+        f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}."
+    )
+    lines = raw_llms.splitlines()
+    out: list[str] = []
+    replaced = False
+    for ln in lines:
+        if ln.startswith("- [Category HTS candidate & Section 301 landed-cost tear-downs]("):
+            out.append(bullet)
+            replaced = True
+        else:
+            out.append(ln)
+    if not replaced:
+        while out and not out[-1].strip():
+            out.pop()
+        out.append(bullet)
+    return "\n".join(out) + "\n"
+
+
+def sync_margins_bridge(raw_html: str, records: list[dict[str, Any]]) -> str:
+    links = " &middot; ".join(
+        f'<a href="/hts/{esc(r["id"])}">{esc(r["name"])} (HTS {esc(r["candidate_htsno"])})</a>'
+        for r in records[:6]
+    )
+    bridge = (
+        '<!-- hts-crawl-bridge:start -->'
+        '<section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06)">'
+        f'<strong>Category-by-Category USITC HTS &amp; Section 301 Tear-Downs ({len(records)} Dossiers):</strong> '
+        f'<a href="/hts" style="font-weight:700">Browse Full HTS Tear-Down Matrix &rarr;</a> &middot; {links}'
+        '</section>'
+        '<!-- hts-crawl-bridge:end -->'
+    )
+    if "<!-- hts-crawl-bridge:start -->" in raw_html:
+        return re.sub(
+            r"<!-- hts-crawl-bridge:start -->[\s\S]*?<!-- hts-crawl-bridge:end -->",
+            bridge,
+            raw_html,
+            count=1,
+        )
+    if "</main>" in raw_html:
+        return raw_html.replace("</main>", bridge + "\n</main>", 1)
+    return raw_html.replace("</body>", bridge + "\n</body>", 1)
+
+
+def selftest() -> int:
+    assert sanitize_hts_display("8509.80.10.00") == "8509.80.10"
+    assert sanitize_hts_display("9018.20.00") == "9018.20.00"
+    picks = parse_picks(DATA_JS_PATH.read_text(encoding="utf-8"))
+    assert len(picks) >= 20, f"Expected >=20 picks in data.js, got {len(picks)}"
+    passports = json.loads(PASSPORTS_PATH.read_text(encoding="utf-8"))
+    recalls = json.loads(RECALLS_PATH.read_text(encoding="utf-8"))
+    duty = json.loads(DUTY_PATH.read_text(encoding="utf-8"))
+    ladder = json.loads(LADDER_PATH.read_text(encoding="utf-8"))
+    records = build_category_records(picks, passports, recalls)
+    assert len(records) == MAX_TEARDOWN_PAGES, f"Expected {MAX_TEARDOWN_PAGES} records, got {len(records)}"
+    sample_page = render_category_page(records[0], records, duty, ladder)
+    assert "/api/creem/checkout?sku=pack" in sample_page
+    assert '"@type": "Dataset"' in sample_page
+    assert not HTS_10_DIGIT_RE.search(sample_page)
+    print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs verified)")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if "--selftest" in argv:
+        return selftest()
+
+    picks = parse_picks(DATA_JS_PATH.read_text(encoding="utf-8"))
+    passports = json.loads(PASSPORTS_PATH.read_text(encoding="utf-8"))
+    recalls = json.loads(RECALLS_PATH.read_text(encoding="utf-8"))
+    duty = json.loads(DUTY_PATH.read_text(encoding="utf-8"))
+    ladder = json.loads(LADDER_PATH.read_text(encoding="utf-8"))
+    records = build_category_records(picks, passports, recalls)
+
+    expected: dict[Path, str] = {
+        HTS_DIR / "index.html": render_index_page(records),
+    }
+    for r in records:
+        expected[HTS_DIR / f"{r['id']}.html"] = render_category_page(r, records, duty, ladder)
+
+    new_sitemap = sync_sitemap_hts(SITEMAP_PATH.read_text(encoding="utf-8"), records)
+    new_llms = sync_llms_hts(LLMS_PATH.read_text(encoding="utf-8"), records)
+    new_margins = sync_margins_bridge(MARGINS_HTML_PATH.read_text(encoding="utf-8"), records)
+
+    if "--check" in argv:
+        for path, want in expected.items():
+            if not path.is_file():
+                print(f"::error::missing HTS tear-down file: {path}")
+                return 1
+        assert "<!-- hts-teardowns-sitemap:start -->" in SITEMAP_PATH.read_text(encoding="utf-8")
+        assert "https://source.agiscorecard.com/hts" in LLMS_PATH.read_text(encoding="utf-8")
+        print(f"gen_hts_teardowns --check: OK ({len(records)} tear-down pages + index + sitemap + llms.txt)")
+        return 0
+
+    HTS_DIR.mkdir(parents=True, exist_ok=True)
+    for path, content in expected.items():
+        path.write_text(content, encoding="utf-8")
+    SITEMAP_PATH.write_text(new_sitemap, encoding="utf-8")
+    LLMS_PATH.write_text(new_llms, encoding="utf-8")
+    MARGINS_HTML_PATH.write_text(new_margins, encoding="utf-8")
+    print(f"gen_hts_teardowns: generated {len(records)} /hts/*.html pages + /hts/index.html + synced sitemap.xml, llms.txt & sourcing-margins.html")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -145,6 +145,47 @@ class CreativePackTests(unittest.TestCase):
                 self.assertLess(x1, 940)
                 self.assertLess(y1, 196)
 
+    def test_shortcode_bridge_capsule_renders_bottom_safe_and_defaults_gracefully(self):
+        from ecoback_shorts.hybrid_renderer import (
+            format_shortcode_bridge_label,
+            render_shortcode_bridge_overlay,
+        )
+
+        self.assertEqual(
+            format_shortcode_bridge_label({"short_code": "19"}),
+            "getecoback.com/go · Rechner #19",
+        )
+        self.assertEqual(
+            format_shortcode_bridge_label({"short_code": "7"}),
+            "getecoback.com/go · Rechner #07",
+        )
+        self.assertEqual(
+            format_shortcode_bridge_label({}),
+            "getecoback.com/go · Kostenloser Rechner",
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cap_png = Path(tmp) / "bridge.png"
+            render_shortcode_bridge_overlay(dict(META, short_code="19"), 0, cap_png)
+            x0, y0, x1, y1 = _opaque_bbox(cap_png)
+            self.assertGreaterEqual(x0, 56)
+            self.assertLessEqual(x1, 924)
+            self.assertGreaterEqual(y0, 1290)
+            self.assertLess(y1, 1370, "Short-code capsule must stay strictly above subtitles (y=1372) and YouTube bottom chrome")
+
+            for ui_frame in ("browser", "phone"):
+                s3_png = Path(tmp) / f"s3_code_{ui_frame}.png"
+                render_scene3_browser_overlay(dict(META, short_code="19"), 1, s3_png, ui_frame=ui_frame)
+                _, _, sx1, sy1 = _opaque_bbox(s3_png)
+                self.assertLess(sx1, 940)
+                self.assertLess(sy1, 1370)
+
+            s4_png = Path(tmp) / "s4_code.png"
+            render_scene4_endcard_overlay(dict(META, short_code="19"), 2, s4_png, cta_text=CTA_LINES["save"])
+            _, _, ex1, ey1 = _opaque_bbox(s4_png)
+            self.assertLess(ex1, 940)
+            self.assertLess(ey1, 1370)
+
 
 if __name__ == "__main__":
     unittest.main()

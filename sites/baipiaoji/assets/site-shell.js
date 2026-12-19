@@ -158,8 +158,32 @@ function ensureSubmitDrawer(){
           <button type="submit" class="bpj-drawer-btn-submit">${zh?'提交免费核实队列':'Submit to free review queue'}</button>
           <div id="bpjDrawerMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
         </form>
-        <div id="bpjDrawerPost" class="bpj-drawer-post" hidden>
-          <p id="bpjDrawerPostText"></p>
+        <div id="bpjDrawerPost" class="bpj-drawer-post" data-dual-fasttrack-gate="1" hidden>
+          <p id="bpjDrawerPostText" style="margin:0;font-weight:700;font-size:13.5px"></p>
+          <div class="bpj-drawer-gate-opt bpj-drawer-gate-opt-badge">
+            <div class="bpj-drawer-track-head" style="margin-bottom:2px">
+              <strong>${zh?'🏅 选项 1：免费挂 SVG 徽章即刻提速 + Dofollow':'🏅 Option 1: Free SVG Badge Fast-Track + Dofollow'}</strong>
+              <span class="bpj-drawer-pill">$0</span>
+            </div>
+            <p style="margin:0;font-size:12.4px">${zh?'将下方自托管 SVG 徽章嵌入官网首页，点击实时核验通过即自动升级 7 天优先队列与永久 dofollow 外链：':'Embed this self-hosted SVG badge on your site and verify live to unlock 7-day priority review + dofollow link:'}</p>
+            <img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%">
+            <code id="bpjDrawerBadgeCode" class="bpj-drawer-code"></code>
+            <div class="bpj-drawer-gate-actions">
+              <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'一键复制 HTML 徽章':'Copy HTML Snippet'}</button>
+              <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 实时核验反链':'✅ Verify Live Backlink'}</button>
+            </div>
+            <div id="bpjDrawerVerifyMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
+          </div>
+          <div class="bpj-drawer-gate-opt bpj-drawer-gate-opt-paid">
+            <div class="bpj-drawer-track-head" style="margin-bottom:2px">
+              <strong>${zh?'⚡ 选项 2：免挂反链 · Creem 极速自动上架':'⚡ Option 2: No-Backlink Paid Fast-Track (Creem)'}</strong>
+              <span class="bpj-drawer-pill bpj-drawer-pill-fast">$29 / $79</span>
+            </div>
+            <div class="bpj-drawer-gate-actions">
+              <a class="bpj-drawer-btn-fast" id="bpjDrawerPostFast29" href="${fallbackFastHref}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'⚡ $29 极速上架 (14d) →':'⚡ $29 Fast-Track (14d) →'}</a>
+              <a class="bpj-drawer-btn-ghost" id="bpjDrawerPostHome79" href="${base+'/advertise?source=submit&fasttrack=1&tier=homepage79'+(qa?'&__ci=1':'')+'#adForm'}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'🌟 $79 首页精选 (30d) →':'🌟 $79 Homepage Sponsor (30d) →'}</a>
+            </div>
+          </div>
           <a id="bpjDrawerSiteReady" class="bpj-drawer-btn-ghost" href="https://siteready.agiscorecard.com/?utm_source=bpj&amp;utm_medium=prescan" target="_blank" rel="noopener" data-siteready-cta="bpj_drawer" data-slot-position="submit_drawer">${zh?'🔍 顺便免费秒检官网 WCAG 与 llms.txt ↗':'🔍 Run free WCAG & llms.txt pre-scan ↗'}</a>
         </div>
       </section>
@@ -170,7 +194,54 @@ function ensureSubmitDrawer(){
   const close=()=>{wrap.hidden=true;document.body.classList.remove('bpj-drawer-open');};
   wrap.addEventListener('click',e=>{if(e.target===wrap||e.target.closest('[data-drawer-close]'))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wrap.hidden)close();});
+  const BADGE_SNIPPET='<a href="https://baipiaoji.com" target="_blank" rel="noopener"><img src="https://baipiaoji.com/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" /></a>';
   const form=wrap.querySelector('#bpjDrawerForm'),msg=wrap.querySelector('#bpjDrawerMsg'),postBox=wrap.querySelector('#bpjDrawerPost'),postText=wrap.querySelector('#bpjDrawerPostText'),srLink=wrap.querySelector('#bpjDrawerSiteReady');
+  const badgeCodeEl=wrap.querySelector('#bpjDrawerBadgeCode'),copyBadgeBtn=wrap.querySelector('#bpjDrawerCopyBadge'),verifyBadgeBtn=wrap.querySelector('#bpjDrawerVerifyBadge'),verifyMsgEl=wrap.querySelector('#bpjDrawerVerifyMsg');
+  let lastSubmittedUrl='';
+  if(badgeCodeEl)badgeCodeEl.textContent=BADGE_SNIPPET;
+  if(copyBadgeBtn){
+    copyBadgeBtn.addEventListener('click',()=>{
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(BADGE_SNIPPET).then(()=>{
+          copyBadgeBtn.textContent=zh?'✓ 已复制 HTML':'✓ Copied HTML';
+          setTimeout(()=>{copyBadgeBtn.textContent=zh?'一键复制 HTML 徽章':'Copy HTML Snippet';},2000);
+        }).catch(()=>{});
+      }
+    });
+  }
+  if(verifyBadgeBtn&&verifyMsgEl){
+    verifyBadgeBtn.addEventListener('click',async()=>{
+      const targetUrl=lastSubmittedUrl||safeOrigin(form.elements.url.value);
+      if(!targetUrl){
+        verifyMsgEl.className='bpj-drawer-msg is-err';
+        verifyMsgEl.textContent=zh?'请先提交有效的 https:// 官网地址。':'Please submit a valid https:// official URL first.';
+        return;
+      }
+      verifyBadgeBtn.disabled=true;
+      verifyMsgEl.className='bpj-drawer-msg';
+      verifyMsgEl.textContent=zh?('⏳ 正在实时核验 '+targetUrl+' 的反链徽章…'):('⏳ Checking live backlink on '+targetUrl+'…');
+      try{
+        const vr=await fetch('/api/verify-badge'+(qa?'?__qa=1':''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:targetUrl})});
+        const vd=await vr.json().catch(()=>({ok:false}));
+        if(vd&&vd.ok&&vd.verified){
+          verifyBadgeBtn.textContent=zh?'✓ 已激活 7 天优先 + dofollow':'✓ Fast-Track + dofollow Active';
+          verifyMsgEl.className='bpj-drawer-msg is-ok';
+          verifyMsgEl.textContent=zh?'🎉 实时反链核验通过！已升级至 7 天优先队列并点亮永久 dofollow 外链。':'🎉 Live backlink verified! Upgraded to 7-day priority queue with permanent dofollow link.';
+          window.bpjTrackKeyEvent('badge_verified_fasttrack',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
+          return;
+        }
+        verifyBadgeBtn.disabled=false;
+        verifyMsgEl.className='bpj-drawer-msg is-err';
+        verifyMsgEl.textContent=(vd&&vd.reason==='nofollow_present')
+          ?(zh?'⚠️ 检测到链接带有 rel="nofollow"，请移除 nofollow 后再点核验。':'⚠️ Link found with rel="nofollow" — remove nofollow and verify again.')
+          :(zh?'尚未在目标页面检测到指向 https://baipiaoji.com 的有效链接，请发布徽章代码后重试。':'No live link to https://baipiaoji.com detected yet — publish the snippet and retry.');
+      }catch{
+        verifyBadgeBtn.disabled=false;
+        verifyMsgEl.className='bpj-drawer-msg is-err';
+        verifyMsgEl.textContent=zh?'网络异常，请稍后重试。':'Network error — please retry shortly.';
+      }
+    });
+  }
   const normUrlInput=(raw)=>{const s=String(raw||'').trim();return (s&&!/^https?:\/\//i.test(s))?('https://'+s):s;};
   form.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -230,6 +301,9 @@ function ensureSubmitDrawer(){
         window.bpjTrackKeyEvent('tool_submit_verified',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
       }
       const cleanOrig=safeOrigin(payload.url);
+      lastSubmittedUrl=cleanOrig||payload.url;
+      if(verifyBadgeBtn){verifyBadgeBtn.disabled=false;verifyBadgeBtn.textContent=zh?'✅ 实时核验反链':'✅ Verify Live Backlink';}
+      if(verifyMsgEl){verifyMsgEl.className='bpj-drawer-msg';verifyMsgEl.textContent='';}
       if(srLink){
         srLink.href=cleanOrig
           ?('https://siteready.agiscorecard.com/?url='+encodeURIComponent(cleanOrig)+'&utm_source=bpj&utm_medium=prescan')
@@ -240,7 +314,7 @@ function ensureSubmitDrawer(){
         ?(zh?'✅ 该工具已在核实队列中，感谢补充官方出处。':'✅ This URL is already in our review queue. Thanks for sharing the official source.')
         :(zh?'✅ 已通过核验并进入免费社区核实队列！':'✅ Verified and added to the free community review queue!');
       if(postBox&&postText){
-        postText.textContent=zh?'趁排队期间，可以免费扫描一下你的官网无障碍与 llms.txt AI 搜索就绪度：':'While waiting for review, run a free WCAG & llms.txt AI-readiness pre-scan on your site:';
+        postText.textContent=zh?'🚀 双通道极速上架（二选一跳过 30 天常规排队）：':'🚀 Dual Fast-Track Gate — skip the 30-day standard queue:';
         postBox.hidden=false;
       }
       form.reset();

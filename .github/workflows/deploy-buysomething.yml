@@ -153,6 +153,8 @@ jobs:
           python3 tools/gen_tradetwin_playbooks.py --check
           python3 tools/gen_tradetwin_growth_pack.py --selftest
           python3 tools/gen_tradetwin_growth_pack.py --check
+          python3 tools/gen_hts_teardowns.py --selftest
+          python3 tools/gen_hts_teardowns.py --check
           node tools/activate_tradetwin_checkout.mjs --selftest
           node tools/sync_tradetwin_web3.mjs --selftest
           node tools/test_mcp.mjs
