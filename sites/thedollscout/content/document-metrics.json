@@ -2,7 +2,7 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-18T12:15:45.701Z",
+  "generated": "2026-12-19T11:41:41.651Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
@@ -10,7 +10,7 @@
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 58
+    "doc_ci": 60
   },
   "daily": [
     {
@@ -122,397 +122,53 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 44
+      "n": 31
     },
     {
       "path": "/llms-full.txt",
-      "n": 10
+      "n": 9
     },
     {
       "path": "/de/delivery-evidence",
-      "n": 9
+      "n": 7
     },
     {
       "path": "/llms.txt",
-      "n": 9
+      "n": 7
     },
     {
       "path": "/delivery-evidence",
-      "n": 8
-    },
-    {
-      "path": "/zh/delivery-evidence",
       "n": 6
     },
     {
-      "path": "/de/compare-pdf-text",
+      "path": "/zh/delivery-evidence",
       "n": 4
-    },
-    {
-      "path": "/de/image-compressor",
-      "n": 4
-    },
-    {
-      "path": "/zh/compare-pdf-text",
-      "n": 4
-    },
-    {
-      "path": "/zh/image-compressor",
-      "n": 4
-    },
-    {
-      "path": "/",
-      "n": 3
-    },
-    {
-      "path": "/compare-pdf-text",
-      "n": 3
-    },
-    {
-      "path": "/image-compressor",
-      "n": 3
-    },
-    {
-      "path": "/ai-audio-to-text",
-      "n": 2
-    },
-    {
-      "path": "/ai-portrait-background-remover",
-      "n": 2
-    },
-    {
-      "path": "/ai-text-summarizer",
-      "n": 2
-    },
-    {
-      "path": "/creator-kit",
-      "n": 2
-    },
-    {
-      "path": "/de/ai-audio-to-text",
-      "n": 2
-    },
-    {
-      "path": "/de/ai-portrait-background-remover",
-      "n": 2
-    },
-    {
-      "path": "/de/ai-text-summarizer",
-      "n": 2
-    },
-    {
-      "path": "/de/creator-kit",
-      "n": 2
-    },
-    {
-      "path": "/de/document-tools",
-      "n": 2
-    },
-    {
-      "path": "/de/json-compare",
-      "n": 2
-    },
-    {
-      "path": "/de/learn/pdf-accessibility-checklist",
-      "n": 2
-    },
-    {
-      "path": "/de/learn/pdf-reading-order",
-      "n": 2
-    },
-    {
-      "path": "/de/learn/scanned-pdf-vs-text-pdf",
-      "n": 2
-    },
-    {
-      "path": "/de/methodology",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/audacity",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/obs",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/ollama",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/de/open-source/whisper",
-      "n": 2
-    },
-    {
-      "path": "/de/pdf-accessibility-checker",
-      "n": 2
-    },
-    {
-      "path": "/de/pdf-batch-audit",
-      "n": 2
-    },
-    {
-      "path": "/de/pdf-to-text",
-      "n": 2
-    },
-    {
-      "path": "/de/time-zone-planner",
-      "n": 2
-    },
-    {
-      "path": "/de/verify-file",
-      "n": 2
-    },
-    {
-      "path": "/de/videos",
-      "n": 2
-    },
-    {
-      "path": "/de/videos/audacity",
-      "n": 2
-    },
-    {
-      "path": "/de/videos/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/de/videos/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/json-compare",
-      "n": 2
-    },
-    {
-      "path": "/learn/pdf-accessibility-checklist",
-      "n": 2
-    },
-    {
-      "path": "/learn/pdf-reading-order",
-      "n": 2
-    },
-    {
-      "path": "/learn/scanned-pdf-vs-text-pdf",
-      "n": 2
-    },
-    {
-      "path": "/methodology",
-      "n": 2
-    },
-    {
-      "path": "/open-source",
-      "n": 2
-    },
-    {
-      "path": "/open-source/audacity",
-      "n": 2
-    },
-    {
-      "path": "/open-source/obs",
-      "n": 2
-    },
-    {
-      "path": "/open-source/ollama",
-      "n": 2
-    },
-    {
-      "path": "/open-source/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/open-source/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/open-source/whisper",
-      "n": 2
-    },
-    {
-      "path": "/pdf-accessibility-checker",
-      "n": 2
-    },
-    {
-      "path": "/pdf-batch-audit",
-      "n": 2
-    },
-    {
-      "path": "/pdf-to-text",
-      "n": 2
-    },
-    {
-      "path": "/time-zone-planner",
-      "n": 2
-    },
-    {
-      "path": "/verify-file",
-      "n": 2
-    },
-    {
-      "path": "/videos",
-      "n": 2
-    },
-    {
-      "path": "/videos/audacity",
-      "n": 2
-    },
-    {
-      "path": "/videos/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/videos/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/zh/",
-      "n": 2
-    },
-    {
-      "path": "/zh/ai-audio-to-text",
-      "n": 2
-    },
-    {
-      "path": "/zh/ai-portrait-background-remover",
-      "n": 2
-    },
-    {
-      "path": "/zh/ai-text-summarizer",
-      "n": 2
-    },
-    {
-      "path": "/zh/creator-kit",
-      "n": 2
-    },
-    {
-      "path": "/zh/document-tools",
-      "n": 2
-    },
-    {
-      "path": "/zh/json-compare",
-      "n": 2
-    },
-    {
-      "path": "/zh/learn/pdf-accessibility-checklist",
-      "n": 2
-    },
-    {
-      "path": "/zh/learn/pdf-reading-order",
-      "n": 2
-    },
-    {
-      "path": "/zh/learn/scanned-pdf-vs-text-pdf",
-      "n": 2
-    },
-    {
-      "path": "/zh/methodology",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/audacity",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/obs",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/ollama",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/zh/open-source/whisper",
-      "n": 2
-    },
-    {
-      "path": "/zh/pdf-accessibility-checker",
-      "n": 2
-    },
-    {
-      "path": "/zh/pdf-batch-audit",
-      "n": 2
-    },
-    {
-      "path": "/zh/pdf-to-text",
-      "n": 2
-    },
-    {
-      "path": "/zh/time-zone-planner",
-      "n": 2
-    },
-    {
-      "path": "/zh/verify-file",
-      "n": 2
-    },
-    {
-      "path": "/zh/videos",
-      "n": 2
-    },
-    {
-      "path": "/zh/videos/audacity",
-      "n": 2
-    },
-    {
-      "path": "/zh/videos/shotcut",
-      "n": 2
-    },
-    {
-      "path": "/zh/videos/upscayl",
-      "n": 2
-    },
-    {
-      "path": "/document-tools",
-      "n": 1
     }
   ],
   "crawler_agents": [
     {
-      "claimed_agent": "ClaudeBot",
-      "n": 118
-    },
-    {
       "claimed_agent": "GPTBot",
-      "n": 114
+      "n": 20
     },
     {
       "claimed_agent": "Amazonbot",
       "n": 16
     },
     {
-      "claimed_agent": "YandexBot",
+      "claimed_agent": "ClaudeBot",
       "n": 11
     },
     {
-      "claimed_agent": "Googlebot",
-      "n": 3
+      "claimed_agent": "YandexBot",
+      "n": 9
     },
     {
       "claimed_agent": "PerplexityBot",
       "n": 3
+    },
+    {
+      "claimed_agent": "Googlebot",
+      "n": 2
     },
     {
       "claimed_agent": "Applebot",
@@ -598,5 +254,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 8,
-  "query_rows_read": 9017
+  "query_rows_read": 1873
 }
