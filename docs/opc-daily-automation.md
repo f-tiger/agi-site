@@ -72,6 +72,6 @@
 2. 【自动 CRO 漏损体检（`opc-cro-ops-audit.json`）】今日清零了哪条 `P0/P1` 漏损 + 剩余待处理队列与 SiteReady `human_icp_buyer`/GSC/退信状态；
 3. 【今日 >=80% 主刀（已验活）】今日在哪条引擎交付了什么动作（附 Commit SHA、线上部署绿灯结论与 7/14 天赌注）；
 4. 【<=20% 巡检清障与配额】双仓核心工作流健康（含 `deploy-getecoback.yml`）+ 顺手清障项 / D1 稳态读占比；
-5. 【今日 20 秒黄金窗口社区回复（零自动发帖）】直接附上 `docs/opc-community-combat-card.md` 中 Top 1 讨论直链与本周木马帖提示；
+5. 【社区信号全自动转化（零自动发帖 · 零人工回帖打扰）】`community-radar-telegram.yml` 静默预热 `/check/<domain>` 评分卡 + IndexNow + 合规非德区自动外联闭环状态（严禁推送手工回帖通知；Telegram 仅限实付入账或 P0 熔断）；
 6. 【仅限真人外部后台加分卡（非阻塞）】仅列外部实名收款/联盟与可选 OAuth Token 刷新提示（零代码任务）。
 ````

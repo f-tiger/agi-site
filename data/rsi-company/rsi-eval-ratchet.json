@@ -92,6 +92,15 @@
       "check_type": "must_contain",
       "pattern": "rsi-ceo-orchestrator",
       "rationale": "07:00 Morning CRO daily automation must load rsi-ceo-orchestrator and inherit v2+ evolved company subagents."
+    },
+    {
+      "rule_id": "RATCHET-011",
+      "added_in_round": "zero-manual-homework-ratchet",
+      "engine_id": "E2_siteready_b2b",
+      "file": "docs/opc-moss-ceo-automation.md",
+      "check_type": "must_contain",
+      "pattern": "严禁向董事长发送手工回帖作业",
+      "rationale": "Chairman directive: never push non-automatable manual Reddit/HN reply homework to Telegram; convert discovered domains automatically via /check/<domain> IndexNow & UWG-safe lead pipeline."
     }
   ]
 }

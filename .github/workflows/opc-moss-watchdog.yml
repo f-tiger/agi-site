@@ -99,8 +99,8 @@ jobs:
             gh issue close "$EXISTING" --comment "MOSS L4 watchdog verified Tri-Cameral system back to GREEN." || true
           fi
 
-      - name: Send Telegram CEO alert on RED / wakeup / force_telegram (graceful skip if unconfigured)
-        if: ${{ inputs.dry_run != true && (steps.wd.outputs.severity == 'RED' || steps.wd.outputs.wakeup == 'true' || inputs.force_telegram == true) }}
+      - name: Send Telegram CEO alert strictly on RED P0 emergency / force_telegram (zero routine noise)
+        if: ${{ inputs.dry_run != true && (steps.wd.outputs.severity == 'RED' || inputs.force_telegram == true) }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
