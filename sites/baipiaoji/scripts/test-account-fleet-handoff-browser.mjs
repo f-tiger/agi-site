@@ -33,7 +33,7 @@ function htmlFor(lang) {
 }
 
 async function fixture({ lang = 'en', sourceLang = lang, fleet = true, user = null, loginUser = USER, google = false, readinessFailure = false, holdAuthorize = false, authorizeFailure = false, authorizeRedirect = null, holdMetadata = false, metadataFailure = false, duplicateParam = null, ecoProof = false, ecoPrivacy = false, qaMarker = null } = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
   const errors = [], unexpected = [], calls = [], navigations = [], entered = deferred(), release = deferred(), metadataEntered = deferred(), metadataRelease = deferred();
   let currentUser = user, failRead = readinessFailure, failAuthorize = authorizeFailure, failMetadata = metadataFailure;
   context.on('page', page => page.on('pageerror', error => errors.push(error.message)));

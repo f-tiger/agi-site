@@ -6,7 +6,7 @@ const ids=page=>page.locator('.access-row:visible').evaluateAll(rows=>rows.map(r
 const toolItems=tool=>ACCESS.items.filter(item=>item.tools.includes(tool)),itemIds=items=>items.map(item=>item.id);
 const codex=toolItems('codex'),reviewedCodex=codex.filter(item=>item.status==='reviewed'),pending=ACCESS.items.filter(item=>item.status==='pending'),packy=ACCESS.items.find(item=>item.id==='packycode');
 try{
- const context=await browser.newContext({viewport:{width:1400,height:1000},permissions:['clipboard-read','clipboard-write']}),events=[],errors=[];
+ const context=await browser.newContext({viewport:{width:1400,height:1000},permissions:['clipboard-read','clipboard-write'],userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}),events=[],errors=[];
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());if(u.origin!=='https://baipiaoji.com')return route.abort();
   if(u.pathname.startsWith('/api/')){events.push(route.request().postData());return route.fulfill({status:204});}

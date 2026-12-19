@@ -10,7 +10,7 @@ await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.WORKBENCH_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2'};
 async function fixture({normal=false,denied=false,dnt=false,gpc=false}={}){
-  const context=await browser.newContext({viewport:{width:1380,height:1000},acceptDownloads:true,serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width:1380,height:1000},acceptDownloads:true,serviceWorkers:'block',userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
   await context.addInitScript(({normal,denied,dnt,gpc})=>{
     if(normal)Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});
     if(dnt)Object.defineProperty(Navigator.prototype,'doNotTrack',{get:()=> '1'});
