@@ -3120,6 +3120,30 @@
    "source": "sites/buysomething/site/packs.html:39; sites/buysomething/tools/gen_hts_teardowns.py:1; sites/buysomething/worker.js:687; sites/buysomething/site/robots.txt:3",
    "status": "open",
    "t0_2026-12-19": "MOSS-CEO 2026-12-19 surgery (surgeon-sourceradar-inline-checkout + Red-Team PASS): packs.html static 0-hop Creem button, 20 HTS pages with real parsed USITC rates + CSV sample CTA + footer + 360px stacked table cards, 4 crawl bridges + top nav links, human-only Creem API/click gating (0 crawler API calls), robots.txt Disallow /api/creem/, and agiscorecard.com/baipiaoji.com WAF Rule 01 CIDR-verified Perplexity-User/Claude-SearchBot/Claude-User parity"
+  },
+  {
+   "id": "cro-2026-12-19-e4-q1688-dataset-geo-0102",
+   "site": "buysomething",
+   "due": "2027-01-02",
+   "metric": "SourceRadar E4 full-graph engagement: matrix_bridge_click (CSV/HTS cross-links), calc_use, checkout_quote_click / creem_checkout_click_28d, and settled Creem buysomething orders ($29 Pack / $39 TradeTwin) across >= 30 expected 14d human exposures",
+   "threshold": "Within 14 days (expected >= 30 human exposures), >= 5 matrix_bridge_click/calc_use events across /packs, /sourcing-margins, /tradetwin & /hts/* OR >= 2 creem_checkout_click_28d OR >= 1 settled Creem $29/$39 order",
+   "win": "Solidify full Dataset JSON-LD + sample CSV + 31/31 cnKeyword + 20 /hts/* tear-down + 0-hop Creem cross-link graph as weekly auto-refreshed default in deploy-buysomething.yml",
+   "lose": "If >= 30 human exposures yield 0 checkout clicks and < 2 bridge clicks, test single-SKU $9.90 tariff dossier tripwire inline on top-viewed /hts/* pages",
+   "source": "sites/buysomething/tools/gen_idea_packs.py:1; sites/buysomething/tools/gen_hts_teardowns.py:1; sites/buysomething/tools/gen_margin_page.py:1; .github/workflows/deploy-buysomething.yml:71",
+   "status": "open",
+   "t0_2026-12-19": "07:00 Morning CRO (surgeon-sourceradar-inline-checkout + redteam-gatekeeper PASS after 8-digit HTS fix): fixed silent empty q1688 bug (0/31 -> 31/31 from cnKeyword), stripped 10-digit HTS leaks from sample.json/2026-W51.json, expanded hts-crawl-bridge to 6 hubs incl. EN/ZH tradetwin, added Dataset JSON-LD + sample CSV + 0-hop Creem links on /sourcing-margins & /packs, wired deploy-buysomething.yml weekly CSV/HTS refresh (73/73 MCP + 211/211 TradeTwin + 12/12 pack selftests pass)"
+  },
+  {
+   "id": "cro-2026-12-19-e3-tds-quickshop-0102",
+   "site": "thedollscout",
+   "due": "2027-01-02",
+   "metric": "TheDollScout E3 Amazon US keepalive (ecoback0d-20): captured affiliate_click events across /brands/smiski, /rarity, /collection-tracker, and /how-blind-boxes-work (baseline 0 clicks/28d on 58 google.com visits/28d) and qualifying US orders (baseline 0/3)",
+   "threshold": "Within 14 days (expected ~29 human Google US exposures), >= 2 captured affiliate_click events (s1|amazon.com on /brands/smiski or www.amazon.com on legacy main.js pages) OR >= 1 qualified US Amazon order toward 3/3 keepalive",
+   "win": "Keep compact .us-quick-shop above-the-fold verified US /dp/ strip across top collector entry pages while strictly honoring KEEPALIVE_ONLY (zero feature bloat)",
+   "lose": "If >= 30 Google US collector visits yield 0 affiliate_click events after .us-quick-shop deployment, audit mobile 360px scroll depth and test single flagship Amazon US card above hero copy",
+   "source": "sites/thedollscout/scripts/collecting/us-asin-cards.mjs:1; sites/thedollscout/scripts/collecting/build.mjs:1; sites/thedollscout/scripts/gen-collector-pages.mjs:1; sites/thedollscout/tests/series-beacon-and-seo.test.mjs:277",
+   "status": "open",
+   "t0_2026-12-19": "07:00 Morning CRO (surgeon-bpj-tds-monetizer + redteam-gatekeeper PASS after ci_audit & main.js test parity fix): moved 3 verified US /dp/ links above the fold via .us-quick-shop (brands/smiski 9941->6257, rarity 10721->8073, collection-tracker 9019->3321, how-blind-boxes-work 9869->7285; 3/3 buttons above fold at 1440px/375px, 0px overflow at 360px/375px/1440px, DE zero US tags, ?ci_audit excluded in js/main.js & affiliate-measurement.mjs)"
   }
  ]
 }

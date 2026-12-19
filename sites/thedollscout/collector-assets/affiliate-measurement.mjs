@@ -1,7 +1,7 @@
 // First-party shopping actions only. Shared fleet analytics owns GA4 events.
 // Never send search terms, arbitrary product labels, full links or user inputs.
 import {shoppingMarket, shoppingItemAllowed, shoppingLinkPayload} from './shopping-contract.mjs?v=20261219.us2';
-const QA_KEYS = ['ci', '__ci', '__probe', 'qa', '__qa'];
+const QA_KEYS = ['ci', '__ci', 'ci_audit', '__probe', 'qa', '__qa'];
 const installed = new WeakSet();
 const compared = new WeakSet();
 

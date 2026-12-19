@@ -72,6 +72,16 @@ const TOP6_IDS = new Set([
   'popmart-labubu-2',
 ]);
 
+const QUICK_LABEL_BY_ID = Object.freeze({
+  'smiski-official-1': 'SMISKI Living Blind Box',
+  'smiski-official-2': 'SMISKI Exercising Box',
+  'niubee-risers': 'Acrylic Risers (2 Set)',
+  'sonny-angel-official-1': 'Sonny Angel Hippers Box',
+  'sonny-angel-official-2': 'Sonny Angel Marine Box',
+  'popmart-labubu-1': 'POP MART THE MONSTERS',
+  'magnetic-case-3tier': '3-Tier Acrylic Case',
+});
+
 const FIT_SPEC_BY_ID = Object.freeze({
   'pvc-plush-pendant-pouch': {en:'Fits ≤17cm Plush · 19 × 10.6 cm Pouch', zh:'适配 ≤17cm 毛绒 · 19×10.6cm 保护袋', svg:'pouch-17', dims:'19 × 10.6 cm Bag'},
   'pvc-mini-figure-pouch': {en:'Fits 7–10cm Mini Figures · Keychain Bag', zh:'适配 7–10cm 迷你公仔 · 随行挂袋', svg:'pouch-mini', dims:'7–10 cm Mini Slot'},
@@ -300,6 +310,44 @@ ${fallbackHtml}
   </div>
   ${shelfFooterHtml}
 </section>`;
+}
+
+/**
+ * Render a compact, honest above-the-fold verified US Amazon.com quick-check strip
+ * reusing strictly existing entries from US_VERIFIED_BY_ID (zero fabricated ASINs).
+ * Never renders US tags on German ('de') pages.
+ */
+export function renderQuickVerifiedStrip({
+  ids,
+  lang = 'en',
+  heading = 'Shop Verified Authentic on Amazon US',
+  sectionId = 'quick-verified-us',
+  placement = 'card',
+  withShoppingItemAttrs = true,
+  amzSlot = 'hero-quick-strip',
+}) {
+  if (lang === 'de' || !Array.isArray(ids) || !ids.length) return '';
+  const items = [];
+  const seen = new Set();
+  for (const id of ids) {
+    const item = Object.hasOwn(US_VERIFIED_BY_ID, id) ? US_VERIFIED_BY_ID[id] : null;
+    if (item && !seen.has(item.asin)) {
+      seen.add(item.asin);
+      items.push(item);
+    }
+  }
+  if (!items.length) return '';
+  const rows = items.map(item => {
+    const isOfficial = item.bucket === 'B';
+    const title = QUICK_LABEL_BY_ID[item.id] || item.labelEn;
+    const tag = isOfficial ? 'Official Brand' : 'Display Gear';
+    const cta = isOfficial ? 'Verify on Amazon ↗ *' : 'Check on Amazon ↗ *';
+    const shoppingAttrs = withShoppingItemAttrs
+      ? ` data-shopping-item="${escHtml(item.id)}" data-shopping-placement="${escHtml(placement)}" data-shopping-destination`
+      : '';
+    return `<div class="us-quick-item" data-us-asin="${escHtml(item.asin)}"><div class="us-quick-meta"><span class="us-quick-title">${escHtml(title)}</span><span class="us-quick-tag${isOfficial ? ' is-official' : ''}">${escHtml(tag)}</span></div><a class="button amz-cta" href="${escHtml(item.dpUrl)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(cta)}</a></div>`;
+  }).join('');
+  return `<aside class="us-quick-shop" id="${escHtml(sectionId)}" aria-label="${escHtml(heading)}"><div class="us-quick-head"><strong>${escHtml(heading)}</strong><span class="us-quick-disclosure">Ad · Affiliate links (*). As an Amazon Associate I earn from qualifying purchases. Confirm &ldquo;Sold by&rdquo; at checkout.</span></div><div class="us-quick-grid">${rows}</div></aside>`;
 }
 
 /**

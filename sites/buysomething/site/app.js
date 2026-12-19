@@ -19,6 +19,7 @@
   var PASSPORTS = null, RECALLS = null;
   fetch("/passports.json").then(r => r.ok ? r.json() : null).then(j => { PASSPORTS = j; }).catch(() => {});
   fetch("/recalls.json").then(r => r.ok ? r.json() : null).then(j => { RECALLS = j; }).catch(() => {});
+  const HTS_SLUGS = new Set(["led-mask", "pet-fountain", "pet-feeder", "litter-box", "robot-pet", "solar-storage", "smart-plug", "spin-scrubber", "carpet-cleaner", "flip-straw-bottle", "heatless-curler", "hair-dryer", "massage-gun", "leg-boots", "solar-camp-lights", "moon-chair", "blender-bottle", "veg-chopper", "cable-powerbank", "cosmetic-organizer"]);
   window.officialBlock = function (id) {
     var out = "";
     var pp = PASSPORTS && PASSPORTS.picks && PASSPORTS.picks[id];
@@ -249,6 +250,7 @@
         <p style="margin-top:6px"><strong>EU:</strong></p><div class="taglist">${certList(p.compliance.eu)}</div>
         <p style="margin-top:8px">${p.compliance.note}</p>
         <div id="official-${p.id}" class="taglist" style="margin-top:8px">${officialBlock(p.id)}</div>
+        ${HTS_SLUGS.has(p.id) ? `<p class="spark-note" style="margin-top:8px"><a class="ext-link" href="/hts/${encodeURIComponent(p.id)}" data-sr-hts-link="${escHtml(p.id)}">Open full USITC HTS &amp; Section 301 Tear-Down Calculator &rarr;</a></p>` : ""}
         <p class="spark-note" style="margin-top:8px">Importing this category typically involves the certifications above; requirements vary by state and member state. Verify supplier certificates and your local import requirements independently — as the importer of record, compliance responsibility is yours.</p>
       </div>
 
@@ -303,6 +305,11 @@
     modalBody.querySelectorAll("[data-sr-modal-cta]").forEach((el) => {
       el.addEventListener("click", () => {
         if (typeof sr === "function") sr("checkout_quote_click", "modal:" + p.id + ":" + el.dataset.srModalCta);
+      });
+    });
+    modalBody.querySelectorAll("[data-sr-hts-link]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (typeof sr === "function") sr("matrix_bridge_click", "modal_hts:" + el.dataset.srHtsLink);
       });
     });
 

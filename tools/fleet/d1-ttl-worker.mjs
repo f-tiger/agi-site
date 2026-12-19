@@ -141,20 +141,25 @@ export async function runD1TtlForDb(db, dbName, opts = {}) {
   const specs = DB_SPECS[dbName];
   if (!specs) throw new Error(`Unsupported dbName: ${dbName}`);
   const apply = Boolean(opts.apply);
+  const includeCounts = Boolean(opts.includeCounts);
   const batchSize = Math.max(200, Math.min(Number(opts.batchSize) || 3000, 5000));
-  const maxDays = Math.max(1, Math.min(Number(opts.maxDays) || 20, 60));
+  const maxDays = Math.max(1, Math.min(Number(opts.maxDays) || 7, 60));
   const nowMs = Number.isFinite(opts.nowMs) ? Number(opts.nowMs) : Date.now();
 
   const results = [];
   for (const spec of specs) {
     const cutoff = cutoffIso(spec.retentionDays, nowMs);
-    const beforeRow = await db.prepare(`SELECT COUNT(*) AS n FROM ${spec.table}`).first();
-    const beforeRows = Number(beforeRow?.n || 0);
-    const expRow = await db
-      .prepare(`SELECT COUNT(*) AS n FROM ${spec.table} WHERE ${spec.dateCol} < ?`)
-      .bind(cutoff)
-      .first();
-    const expiredBefore = Number(expRow?.n || 0);
+    let beforeRows = null;
+    let expiredBefore = null;
+    if (includeCounts) {
+      const beforeRow = await db.prepare(`SELECT COUNT(*) AS n FROM ${spec.table}`).first();
+      beforeRows = Number(beforeRow?.n || 0);
+      const expRow = await db
+        .prepare(`SELECT COUNT(*) AS n FROM ${spec.table} WHERE ${spec.dateCol} < ?`)
+        .bind(cutoff)
+        .first();
+      expiredBefore = Number(expRow?.n || 0);
+    }
     const daysQ = await db
       .prepare(`SELECT DISTINCT ${spec.dateCol} AS day FROM ${spec.table} WHERE ${spec.dateCol} < ? ORDER BY ${spec.dateCol} ASC LIMIT ?`)
       .bind(cutoff, maxDays)
@@ -207,10 +212,12 @@ export async function runD1TtlForDb(db, dbName, opts = {}) {
         }
         doneDays++;
       }
-      const afterRow = await db.prepare(`SELECT COUNT(*) AS n FROM ${spec.table}`).first();
       rec.days_processed = doneDays;
       rec.rows_deleted = deleted;
-      rec.after_rows = Number(afterRow?.n || 0);
+      if (includeCounts) {
+        const afterRow = await db.prepare(`SELECT COUNT(*) AS n FROM ${spec.table}`).first();
+        rec.after_rows = Number(afterRow?.n || 0);
+      }
     }
     results.push(rec);
   }
@@ -239,6 +246,7 @@ export async function handleD1TtlRequest(request, env, dbName, dbBinding) {
   try {
     const results = await runD1TtlForDb(dbBinding, dbName, {
       apply: Boolean(body?.apply && !body?.dry_run),
+      includeCounts: Boolean(body?.include_counts),
       batchSize: body?.batch_size,
       maxDays: body?.max_days,
     });

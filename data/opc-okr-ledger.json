@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-19T15:23:41Z",
+ "last_reconciled_at": "2026-12-19T23:12:44Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 46,
-     "handshakeAndListCalls7d": 1833
+     "actualAuditToolCalls7d": 0,
+     "handshakeAndListCalls7d": 0
     },
     "status": "pre_revenue"
    }
@@ -173,7 +173,7 @@
     "leading": {
      "tds_affiliate_click_28d": 0,
      "partnernet_us_clicks_cumulative": 25,
-     "us_dp_coverage_pct": 82.8,
+     "us_dp_coverage_pct": 83.7,
      "us_dp_coverage_ge_80pct": true
     },
     "status": "dp_green_needs_us_clicks_and_orders"
@@ -213,7 +213,7 @@
      "affiliate_click_28d": 16,
      "product_dp_clicks_28d": 3,
      "search_fallback_clicks_28d": 13,
-     "core_dp_coverage_pct": 78.4,
+     "core_dp_coverage_pct": 85.2,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
      "tariff_partner_url_configured": false
@@ -466,7 +466,7 @@
   },
   {
    "date": "2026-12-19",
-   "at": "2026-12-19T15:23:41Z",
+   "at": "2026-12-19T23:12:44Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -474,11 +474,11 @@
    "g1_badge_verified_7d": 0,
    "g2_us_orders": 0,
    "g2_tds_clicks_28d": 0,
-   "g2_us_dp_pct": 82.8,
+   "g2_us_dp_pct": 83.7,
    "g3_de_net_eur": 30.83,
    "g3_de_direct_orders": 0,
    "g3_eco_clicks_28d": 16,
-   "g3_de_dp_pct": 78.4,
+   "g3_de_dp_pct": 85.2,
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 68.2,
@@ -498,10 +498,16 @@
  "active_rainmaker_playbook": {
   "schema_version": 30,
   "playbook_id": "rainmaker-v30-2026-12-19",
-  "generated_at": "2026-12-19T15:23:40Z",
+  "generated_at": "2026-12-19T23:12:44Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
-  "closing_surgery_exemption_request": null,
+  "closing_surgery_exemption_request": {
+   "requested_at": "2026-12-19T23:12:44Z",
+   "reason": "Fatal live checkout/rail error detected in S2 cash_register_forensics",
+   "siteready_checkout_errors_7d": 0,
+   "fatal_payment_rail_down": true,
+   "requested_scope": "Backend checkout/webhook bugfix only (zero marketing UI edits), subject to 22:00 Blue-Team IC approval"
+  },
   "ceo_human_cash_blockers_count": 3,
   "de_winter_uncaptured_models_count": 8
  },
@@ -514,9 +520,9 @@
   "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)"
  },
  "active_moss_charter": {
-  "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
+  "charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-19T06:15:00Z",
+  "updated_at": "2026-12-19T15:24:00Z",
   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_weights_pct": {
