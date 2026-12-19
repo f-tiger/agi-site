@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T17:19:17Z",
+  "generated_at": "2026-12-19T19:56:09Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
   "summary_reasons": [
-    "FAILED_WORKFLOWS:1"
+    "FAILED_WORKFLOWS:5"
   ],
   "constitution_check": {
     "valid": true,
@@ -22,17 +22,17 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-19T15:23:40Z",
-        "age_hours": 1.93,
+        "age_hours": 4.54,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-19T14:05:35Z",
-        "age_hours": 3.23,
+        "age_hours": 5.84,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T23:06:00Z",
-        "age_hours": 18.22,
+        "age_hours": 20.84,
         "status": "HEALTHY"
       }
     },
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 4.29,
+    "combat_desk_age_hours": 6.9,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.1d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.2d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 8,
@@ -128,7 +128,32 @@
       "siteready_ai": {
         "checked": true,
         "workflows_checked": 5,
-        "failed_workflows": []
+        "failed_workflows": [
+          {
+            "repo": "f-tiger/siteready-ai",
+            "workflow": "autonomous-gtm-loop.yml",
+            "created_at": "2026-12-19T18:36:15Z",
+            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524524471"
+          },
+          {
+            "repo": "f-tiger/siteready-ai",
+            "workflow": "gtm-governance-cron.yml",
+            "created_at": "2026-12-19T18:39:56Z",
+            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524894918"
+          },
+          {
+            "repo": "f-tiger/siteready-ai",
+            "workflow": "community-radar-telegram.yml",
+            "created_at": "2026-12-19T18:28:08Z",
+            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50523657259"
+          },
+          {
+            "repo": "f-tiger/siteready-ai",
+            "workflow": "autonomous-coo-cron.yml",
+            "created_at": "2026-12-19T18:46:31Z",
+            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50525583845"
+          }
+        ]
       },
       "failed_workflows": [
         {
@@ -136,12 +161,36 @@
           "workflow": "fleet-heartbeat.yml",
           "created_at": "2026-12-19T13:44:20Z",
           "url": "https://github.com/f-tiger/agi-site/actions/runs/50494637620"
+        },
+        {
+          "repo": "f-tiger/siteready-ai",
+          "workflow": "autonomous-gtm-loop.yml",
+          "created_at": "2026-12-19T18:36:15Z",
+          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524524471"
+        },
+        {
+          "repo": "f-tiger/siteready-ai",
+          "workflow": "gtm-governance-cron.yml",
+          "created_at": "2026-12-19T18:39:56Z",
+          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524894918"
+        },
+        {
+          "repo": "f-tiger/siteready-ai",
+          "workflow": "community-radar-telegram.yml",
+          "created_at": "2026-12-19T18:28:08Z",
+          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50523657259"
+        },
+        {
+          "repo": "f-tiger/siteready-ai",
+          "workflow": "autonomous-coo-cron.yml",
+          "created_at": "2026-12-19T18:46:31Z",
+          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50525583845"
         }
       ]
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-19T17:19:14Z",
+    "generated_at": "2026-12-19T19:56:07Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,

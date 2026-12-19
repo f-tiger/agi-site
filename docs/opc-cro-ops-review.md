@@ -1,6 +1,6 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-19T17:19:14Z`
+- **Generated (UTC)**: `2026-12-19T19:56:07Z`
 - **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`3`, P2=`0`, Optional Token Info=`2`)
 - **GitHub Actions Deep Probe**: `True`
 
@@ -24,7 +24,7 @@
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`kxvGnYZtDyE` -> `https://getecoback.com/feuchte-entfeuchtung.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`11` live / `2014` views (top=`yGdM8JrY268` `629` views).
+- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`kxvGnYZtDyE` -> `https://getecoback.com/feuchte-entfeuchtung.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/16` (`18.8%`); public Shorts=`11` live / `2016` views (top=`yGdM8JrY268` `629` views).
 - **E2 SiteReady B2B (`STAGE_1_TRAFFIC_STARVED`)**: 7d scans=`0`, checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
 - **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi (`STAGE_2_CONVERSION_LEAK`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/175`).
