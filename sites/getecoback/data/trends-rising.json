@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18",
+ "fetched": "2026-12-19",
  "geo": "DE",
  "seeds": {
   "klimaanlage": {
@@ -331,99 +331,81 @@
    "rising": [
     {
      "q": "emma original flip matratze",
-     "v": 700
+     "v": 600
     },
     {
      "q": "beco maxima plus",
-     "v": 400
+     "v": 300
+    },
+    {
+     "q": "beco matratzen",
+     "v": 250
+    },
+    {
+     "q": "h3 matratze bis wieviel kg",
+     "v": 170
     },
     {
      "q": "betten 180x200 mit matratze und lattenrost",
-     "v": 120
+     "v": 150
     },
     {
      "q": "emma flip matratze",
-     "v": 100
-    },
-    {
-     "q": "lidl emma matratze",
-     "v": 70
-    },
-    {
-     "q": "betten 180x200",
-     "v": 70
-    },
-    {
-     "q": "lattenrost 120x200",
-     "v": 70
+     "v": 140
     },
     {
      "q": "bett 120x200 mit matratze und lattenrost",
+     "v": 70
+    },
+    {
+     "q": "lidl emma matratze",
      "v": 60
     },
     {
-     "q": "mlily matratze",
+     "q": "emma matratze black friday",
      "v": 60
     },
     {
-     "q": "bett 160x200 mit matratze und lattenrost",
+     "q": "lidl matratze 90x200",
      "v": 60
     }
    ],
    "source": "related-queries",
-   "fetched": "2026-12-18",
+   "fetched": "2026-12-19",
    "polluted": false,
-   "last_attempt_at": "2026-12-18T10:43:58.025281+00:00",
+   "last_attempt_at": "2026-12-19T10:14:20.018992+00:00",
    "last_attempt_status": "ok"
   },
   "saugwischer": {
-   "rising": [
-    {
-     "q": "kobold sp600 saugwischer",
-     "v": 99150
-    },
-    {
-     "q": "vorwerk saugroboter",
-     "v": 65000
-    },
-    {
-     "q": "saugwischer lidl",
-     "v": 56550
-    },
-    {
-     "q": "roborock f25 ace pro",
-     "v": 47650
-    },
-    {
-     "q": "roborock f25 ultra",
-     "v": 42350
-    },
-    {
-     "q": "kobold vk7",
-     "v": 120
-    },
-    {
-     "q": "bosch saugwischer",
-     "v": 90
-    },
-    {
-     "q": "roborock saugwischer",
-     "v": 70
-    },
-    {
-     "q": "vorwerk kobold",
-     "v": 70
-    },
-    {
-     "q": "vorwerk vk7",
-     "v": 60
-    }
+   "auto": [
+    "saugwischer",
+    "saugwischer testsieger",
+    "saugwischer testsieger stiftung warentest",
+    "saugwischer test",
+    "saugwischer vorwerk",
+    "saugwischer akku testsieger",
+    "saugwischer roboter",
+    "saugwischer akku",
+    "saugwischer kärcher",
+    "saugwischer roborock"
    ],
-   "source": "related-queries",
-   "fetched": "2026-12-11",
-   "polluted": false,
-   "last_attempt_at": "2026-12-11T21:13:11.470560+00:00",
-   "last_attempt_status": "ok"
+   "new_vocabulary": [
+    "saugwischer testsieger",
+    "saugwischer testsieger stiftung warentest",
+    "saugwischer test",
+    "saugwischer vorwerk",
+    "saugwischer akku testsieger",
+    "saugwischer roboter",
+    "saugwischer akku",
+    "saugwischer kärcher",
+    "saugwischer roborock"
+   ],
+   "rising": [],
+   "source": "autocomplete-vocabulary",
+   "signal_limit": "vocabulary_only_not_growth_or_search_volume",
+   "last_attempt_at": "2026-12-19T10:17:20.086903+00:00",
+   "last_attempt_status": "failed",
+   "fetched": "2026-12-19"
   }
  }
 }
