@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-18T08:50:58Z",
+  "checkedAt": "2026-12-19T08:39:11Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-18T08:50:58Z",
-      "lastSuccessAt": "2026-12-18T08:50:58Z",
+      "checkedAt": "2026-12-19T08:39:11Z",
+      "lastSuccessAt": "2026-12-19T08:39:11Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-18T08:50:58Z",
-      "lastSuccessAt": "2026-12-18T08:50:58Z",
+      "checkedAt": "2026-12-19T08:39:11Z",
+      "lastSuccessAt": "2026-12-19T08:39:11Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-18T08:50:58Z",
-      "lastSuccessAt": "2026-12-18T08:50:58Z",
+      "checkedAt": "2026-12-19T08:39:11Z",
+      "lastSuccessAt": "2026-12-19T08:39:11Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-18T08:50:58Z",
+      "checkedAt": "2026-12-19T08:39:11Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,83 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-18T08:50:58Z",
-      "lastSuccessAt": "2026-12-18T08:50:58Z",
+      "checkedAt": "2026-12-19T08:39:11Z",
+      "lastSuccessAt": "2026-12-19T08:39:11Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "10871bfe732084727b872a63",
+      "company": "Meta",
+      "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
+      "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being",
+      "publishedAt": "2026-12-18T20:00:47Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "88f5bfc0a828ea1a25fbd3da",
+      "company": "OpenAI",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "publishedAt": "2026-12-18T11:30:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "59a3bc9939b05d6be576fd5b",
+      "company": "OpenAI",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "88243b2551bd3a7bd598ae39",
+      "company": "OpenAI",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "d83a856607b58afde171dc27",
+      "company": "OpenAI",
+      "title": "Market beyond your means",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "30bc467cf00aa22895aa281c",
+      "company": "OpenAI",
+      "title": "From better models to faster inference with Etched",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "c682aa497b42880ae9c8d669",
+      "company": "Anthropic",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "87588e29dd0215bb95082882",
       "company": "OpenAI",
@@ -425,6 +495,16 @@
       "url": "https://openai.com/index/vulnerability-response-with-ai",
       "publishedAt": "2026-12-08T18:00:00Z",
       "discoveredAt": "2026-12-09T15:32:26Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "225b3409f5f46e705488867f",
+      "company": "Google DeepMind",
+      "title": "Introducing Gemini Helium",
+      "url": "https://deepmind.google/blog/introducing-gemini-helium",
+      "publishedAt": "2026-12-08T14:20:38Z",
+      "discoveredAt": "2026-12-19T08:39:11Z",
       "signal": "neutral",
       "reviewStatus": "automatic"
     },
