@@ -20,6 +20,7 @@ import {legacyMcpVersion,mcpRequestProtocol,SERVER_INFO_KEY,SUPPORTED_MCP_VERSIO
 import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 import {skillshieldRoute} from '../skillshield/server.mjs';
 import {SHIELD_HEADER,markLoader,scannerResponse,shieldHtml,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
+import {handleD1TtlRequest} from '../../../../tools/fleet/d1-ttl-worker.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -330,6 +331,9 @@ const fleetWrappedWorker = {
     const scanned = scannerResponse(request);
     if (scanned) return scanned;
     const entryURL = new URL(request.url);
+    if (entryURL.pathname === '/api/d1-ttl') {
+      return handleD1TtlRequest(request, env, 'agiscorecard-events', env?.EVENTS);
+    }
     if ((request.method === 'GET' || request.method === 'HEAD') && entryURL.hostname === 'www.agiscorecard.com' && !entryURL.pathname.startsWith('/api/') && entryURL.pathname !== '/mcp') {
       entryURL.hostname = 'agiscorecard.com';
       return Response.redirect(entryURL.toString(), 301);

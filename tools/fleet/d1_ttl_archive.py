@@ -513,18 +513,86 @@ def run_selftest() -> int:
     return 0
 
 
+WORKER_ENDPOINTS: tuple[tuple[str, str], ...] = (
+    ("ecoback-events", "https://getecoback.com/api/d1-ttl"),
+    ("baipiaoji-hits", "https://baipiaoji.com/api/d1-ttl"),
+    ("agiscorecard-events", "https://agiscorecard.com/api/d1-ttl"),
+    ("dollscout-events", "https://thedollscout.com/api/d1-ttl"),
+)
+
+
+def run_via_workers(
+    secret: str,
+    *,
+    db_filter: str = "",
+    apply: bool = False,
+    batch_size: int = 3000,
+    max_days: int = 25,
+) -> list[dict[str, Any]]:
+    targets = [(db, url) for db, url in WORKER_ENDPOINTS if not db_filter or db == db_filter]
+    if not targets:
+        raise RuntimeError(f"No worker endpoint matched --db={db_filter}")
+    payload = json.dumps({
+        "apply": bool(apply),
+        "dry_run": not bool(apply),
+        "batch_size": batch_size,
+        "max_days": max_days,
+    }).encode("utf-8")
+    all_results: list[dict[str, Any]] = []
+    for db_name, url in targets:
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {secret}",
+                "Content-Type": "application/json",
+                "User-Agent": "FleetAnalyticsProbe/1.0 (d1-ttl-archive; +https://github.com/f-tiger/agi-site)",
+                "X-Agi-Probe": "1",
+                "X-Probe": "1",
+                "DNT": "1",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", errors="replace")[:300]
+            raise RuntimeError(f"Worker TTL HTTP {err.code} on {db_name} ({url}): {detail}") from err
+        if not body.get("ok"):
+            raise RuntimeError(f"Worker TTL failed on {db_name}: {body}")
+        all_results.extend(body.get("results") or [])
+    return all_results
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Cloudflare D1 TTL daily rollup & batched archival pruner")
     ap.add_argument("--selftest", action="store_true", help="Run zero-network SQLite self-tests")
     ap.add_argument("--dry-run", action="store_true", help="Inspect expired counts without modifying D1")
     ap.add_argument("--apply", action="store_true", help="Execute daily rollup archival + batched deletes")
     ap.add_argument("--db", default="", help="Optional single database name filter")
+    ap.add_argument("--transport", choices=["auto", "worker", "cf-api"], default="auto")
     ap.add_argument("--batch-size", type=int, default=3000, help="Max rows per DELETE chunk")
     ap.add_argument("--max-days-per-table", type=int, default=35, help="Max expired UTC days processed per table per run")
     args = ap.parse_args()
 
     if args.selftest:
         return run_selftest()
+
+    cron_secret = os.environ.get("D1_TTL_CRON_SECRET", "").strip()
+    use_worker = args.transport == "worker" or (args.transport == "auto" and len(cron_secret) >= 24)
+    if use_worker:
+        if len(cron_secret) < 24:
+            sys.exit("Missing D1_TTL_CRON_SECRET for worker transport")
+        results = run_via_workers(
+            cron_secret,
+            db_filter=args.db,
+            apply=bool(args.apply and not args.dry_run),
+            batch_size=max(200, min(args.batch_size, 5000)),
+            max_days=max(1, min(args.max_days_per_table, 60)),
+        )
+        print(json.dumps({"ok": True, "transport": "worker", "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
+        return 0
 
     selected = [s for s in SPECS if not args.db or s.db_name == args.db]
     if not selected:
@@ -544,7 +612,7 @@ def main() -> int:
                 max_days=max(1, min(args.max_days_per_table, 180)),
             )
         )
-    print(json.dumps({"ok": True, "token_env": token_env, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
+    print(json.dumps({"ok": True, "transport": "cf-api", "token_env": token_env, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
     return 0
 
 

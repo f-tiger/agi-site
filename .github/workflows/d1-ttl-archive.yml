@@ -33,10 +33,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run D1 TTL archiver zero-network self-test
-        run: python3 tools/fleet/d1_ttl_archive.py --selftest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run D1 TTL archiver zero-network self-tests
+        run: |
+          python3 tools/fleet/d1_ttl_archive.py --selftest
+          node --test tools/fleet/test_d1_ttl_worker.mjs
       - name: Execute batched daily rollup archival & TTL prune across 4 D1 databases
         env:
+          D1_TTL_CRON_SECRET: ${{ secrets.D1_TTL_CRON_SECRET }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_API_TOKEN_ZONE: ${{ secrets.CLOUDFLARE_API_TOKEN_ZONE }}

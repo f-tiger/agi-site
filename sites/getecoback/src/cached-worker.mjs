@@ -5,8 +5,12 @@ import {laundryBookmarkRoute} from './laundry-bookmark.mjs';
 import {laundrySignupIntentRoute} from './laundry-signup-intent.mjs';
 import {createPulseCache} from './pulse-cache.mjs';
 import {scannerResponse, shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
+import {handleD1TtlRequest} from '../../../tools/fleet/d1-ttl-worker.mjs';
 const pulseCache = createPulseCache();
 async function route(request, env, ctx) {
+  if (new URL(request.url).pathname === '/api/d1-ttl') {
+    return handleD1TtlRequest(request, env, 'ecoback-events', env?.EVENTS);
+  }
   const intent = await laundrySignupIntentRoute(request,env);
   if (intent) return intent;
   const bookmark = await laundryBookmarkRoute(request);

@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   moss-watchdog:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout agi-site (with recent git history for SLA checks)
