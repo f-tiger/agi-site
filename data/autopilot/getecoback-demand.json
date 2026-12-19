@@ -70,7 +70,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.95,
-   "page": "guide/infrarotheizung-watt-rechner.html",
+   "page": "guide/infrarotheizung-badezimmer.html",
    "q": "infrarotheizung schreibtisch",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -114,20 +114,6 @@
    "v": 42200
   },
   {
-   "heat": {
-    "n7": 2,
-    "p7": 0
-   },
-   "kind": "value",
-   "match": 0.875,
-   "page": "guide/heizkosten-vergleich-rechner.html",
-   "q": "heizlüfter werkstatt",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 40500
-  },
-  {
    "heat": null,
    "kind": "value",
    "match": 0.65,
@@ -137,6 +123,17 @@
    "source": "related-queries",
    "stand": "2026-12-13",
    "v": 39900
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.75,
+   "page": "winter-energiesparen.html",
+   "q": "infrarotheizung wohnmobil",
+   "seed": "infrarotheizung",
+   "source": "related-queries",
+   "stand": "2026-12-16",
+   "v": 37550
   },
   {
    "heat": null,
@@ -163,17 +160,6 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.6,
-   "page": "guide/infrarotheizung-watt-rechner.html",
-   "q": "heizung entlüften wie",
-   "seed": "schimmel entfernen",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 32800
-  },
-  {
-   "heat": null,
-   "kind": "value",
    "match": 0.75,
    "page": "guide/luftentfeuchter-gegen-schimmel.html",
    "q": "schimmelentferner dm",
@@ -186,7 +172,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.712,
-   "page": "guide/infrarotheizung-decke-oder-wand.html",
+   "page": "guide/infrarotheizung-ratgeber.html",
    "q": "könighaus infrarotheizung 1200 watt",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -197,7 +183,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.667,
-   "page": "guide/infrarotheizung-badezimmer.html",
+   "page": "guide/infrarotheizung-watt-rechner.html",
    "q": "infrarotheizung auf rollen",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -221,8 +207,8 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.712,
-   "page": "guide/schimmel-am-fenstergummi-entfernen.html",
+   "match": 0.7,
+   "page": "guide/schimmel-am-fenster.html",
    "q": "schimmel aus textilien entfernen",
    "seed": "schimmel entfernen",
    "source": "related-queries",
@@ -243,7 +229,7 @@
   {
    "heat": {
     "n7": 2,
-    "p7": 0
+    "p7": 1
    },
    "kind": "value",
    "match": 1.0,
@@ -267,6 +253,17 @@
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 1200
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.625,
+   "page": "guide/mobile-klimaanlage-ueberwintern.html",
+   "q": "daikin klimaanlage bedienungsanleitung deutsch",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-14",
+   "v": 750
   },
   {
    "heat": null,
@@ -304,24 +301,13 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.9,
+   "match": 0.887,
    "page": "guide/split-klimaanlage-ohne-kernbohrung.html",
    "q": "split-klimaanlage zum heizen",
    "seed": "klimaanlage",
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 450
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.775,
-   "page": "guide/saugroboter-kaufberatung.html",
-   "q": "roborock saugwischer",
-   "seed": "saugwischer",
-   "source": "related-queries",
-   "stand": "2026-12-11",
-   "v": 70
   }
  ],
  "first_party_demand": {
@@ -361,12 +347,12 @@
   {
    "kind": "value",
    "match": 0.5,
-   "page": "guide/heizkosten-vergleich-rechner.html",
-   "q": "infrarotheizung wohnmobil",
-   "seed": "infrarotheizung",
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter werkstatt",
+   "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-16",
-   "v": 37550
+   "stand": "2026-12-13",
+   "v": 40500
   },
   {
    "kind": "value",
@@ -380,6 +366,16 @@
   },
   {
    "kind": "value",
+   "match": 0.583,
+   "page": "guide/infrarotheizung-watt-rechner.html",
+   "q": "heizung entlüften wie",
+   "seed": "schimmel entfernen",
+   "source": "related-queries",
+   "stand": "2026-12-14",
+   "v": 32800
+  },
+  {
+   "kind": "value",
    "match": 0.5,
    "page": "guide/heizkosten-vergleich-rechner.html",
    "q": "infrarotheizung naturstein",
@@ -390,23 +386,73 @@
   },
   {
    "kind": "value",
-   "match": 0.438,
-   "page": "guide/klimaanlage-50-qm.html",
-   "q": "daikin klimaanlage bedienungsanleitung deutsch",
-   "seed": "klimaanlage",
+   "match": 0.2,
+   "page": "guide/akku-heizluefter.html",
+   "q": "cleanmaxx akku zyklon staubsauger 30427",
+   "seed": "akku staubsauger",
    "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 750
+   "stand": "2026-12-18",
+   "v": 15550
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/bester-luftkuehler.html",
+   "q": "akkustaubsauger vergleich",
+   "seed": "akku staubsauger",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 13850
+  },
+  {
+   "kind": "value",
+   "match": 0.143,
+   "page": "guide/akku-heizluefter.html",
+   "q": "dyson v8 origin akku staubsauger kabellos, handstaubsauger, beutellos",
+   "seed": "akku staubsauger",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 9850
   },
   {
    "kind": "value",
    "match": 0.25,
-   "page": "guide/klimaanlage-40-qm.html",
+   "page": "guide/akku-heizluefter.html",
+   "q": "dripl ultravac akku-staubsauger",
+   "seed": "akku staubsauger",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 5850
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/klimaanlage-wann-kaufen.html",
+   "q": "black friday akku staubsauger",
+   "seed": "akku staubsauger",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 850
+  },
+  {
+   "kind": "value",
+   "match": 0.25,
+   "page": "en/filter-finder.html",
    "q": "emma original flip matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 500
+   "stand": "2026-12-18",
+   "v": 700
+  },
+  {
+   "kind": "value",
+   "match": 0.333,
+   "page": "guide/akku-heizluefter.html",
+   "q": "dripl akku staubsauger",
+   "seed": "akku staubsauger",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 600
   },
   {
    "kind": "value",
@@ -430,13 +476,13 @@
   },
   {
    "kind": "value",
-   "match": 0.0,
-   "page": null,
-   "q": "beco matratzen",
+   "match": 0.333,
+   "page": "geraete-austausch-rechner.html",
+   "q": "betten 180x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 140
+   "stand": "2026-12-18",
+   "v": 120
   },
   {
    "kind": "value",
@@ -445,17 +491,7 @@
    "q": "emma flip matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 110
-  },
-  {
-   "kind": "value",
-   "match": 0.333,
-   "page": "geraete-austausch-rechner.html",
-   "q": "betten 180x200 mit matratze und lattenrost",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-10",
+   "stand": "2026-12-18",
    "v": 100
   },
   {
@@ -470,46 +506,56 @@
   },
   {
    "kind": "value",
-   "match": 0.475,
-   "page": "guide/delonghi-pac-n90-test.html",
-   "q": "bett 120x200 mit matratze und lattenrost",
-   "seed": "matratze",
+   "match": 0.5,
+   "page": "guide/saugwischer-kaufberatung.html",
+   "q": "roborock saugwischer",
+   "seed": "saugwischer",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 60
+   "stand": "2026-12-11",
+   "v": 70
   },
   {
    "kind": "value",
-   "match": 0.5,
-   "page": "guide/klimaanlage-wann-kaufen.html",
-   "q": "emma matratze black friday",
+   "match": 0.467,
+   "page": "guide/heizdecke-stromverbrauch.html",
+   "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 50
+   "stand": "2026-12-18",
+   "v": 60
   },
   {
    "kind": "value",
    "match": 0.0,
    "page": null,
-   "q": "anti kartell matratze",
+   "q": "mlily matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-10",
-   "v": 50
+   "stand": "2026-12-18",
+   "v": 60
+  },
+  {
+   "kind": "value",
+   "match": 0.467,
+   "page": "guide/heizdecke-stromverbrauch.html",
+   "q": "bett 160x200 mit matratze und lattenrost",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-18",
+   "v": 60
   }
  ],
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "geo": "DE",
- "heat_source": "measured 2026-12-18 (21 pages); no notes",
+ "heat_source": "measured 2026-12-19 (23 pages); no notes",
  "hot_pages": [
   {
-   "n7": 17,
-   "p7": 12,
+   "n7": 15,
+   "p7": 15,
    "page": "/"
   },
   {
-   "n7": 4,
+   "n7": 12,
    "p7": 4,
    "page": "/go.html"
   },
@@ -517,6 +563,11 @@
    "n7": 4,
    "p7": 3,
    "page": "/kategorie/heizen.html"
+  },
+  {
+   "n7": 4,
+   "p7": 2,
+   "page": "/kategorie/luftqualitaet.html"
   },
   {
    "n7": 3,
@@ -534,19 +585,24 @@
    "page": "/guide/infrarotheizung-gegen-schimmel.html"
   },
   {
-   "n7": 3,
-   "p7": 2,
-   "page": "/kategorie/luftqualitaet.html"
+   "n7": 2,
+   "p7": 1,
+   "page": "/en/guide/evaporative-cooler-vs-fan.html"
   },
   {
    "n7": 2,
    "p7": 0,
-   "page": "/en/how-we-recommend.html"
+   "page": "/feuchte-entfeuchtung.html"
   },
   {
    "n7": 2,
    "p7": 0,
    "page": "/guide/comfee-geraete-test.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/fritz-smart-thermo-302-batterie-leer.html"
   },
   {
    "n7": 2,
@@ -567,16 +623,6 @@
    "n7": 2,
    "p7": 0,
    "page": "/guide/klimaanlage-kippfenster.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/klimaanlage-vs-luftkuehler.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/klimaanlage-wann-kaufen.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
@@ -588,12 +634,17 @@
   "ecomat 2000",
   "roborock f25 ultra",
   "kfz versicherung vergleich",
+  "vekto v18 akkusauger",
   "aeg roomovi",
   "beco maxima plus",
+  "shark power detect clean & empty",
+  "lautux clenza pro",
+  "shark powerdetect clean & empty",
   "kobold vk7",
+  "betten 180x200",
+  "lattenrost 120x200",
   "vorwerk kobold",
-  "vorwerk vk7",
-  "lattenrost 120x200"
+  "vorwerk vk7"
  ],
  "site": "getecoback",
  "source_notes": [],
