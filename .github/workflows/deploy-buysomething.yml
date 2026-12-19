@@ -67,8 +67,10 @@ jobs:
           python3 tools/gen_rule_changes_page.py || echo "::warning::rule-changes page render failed"
           # PRD P0-3 (2026-09-13): probe the official sources (USITC HTS / CPSC / EU Safety Gate) — status only, nothing ingested.
           python3 tools/probe_sources.py || echo "::warning::source probe failed"
-          # Opportunity packs (paid product): deterministic, gated at >=10 dossiers; sample.json always public.
+          # Opportunity packs (paid product): deterministic, gated at >=10 dossiers; sample.json + sample-2026-W*.csv always public.
           python3 tools/gen_idea_packs.py || echo "::warning::pack generation failed"
+          # Deterministic /hts/*.html CBP tear-downs, Dataset JSON-LD, sample CSV check & 6 crawl bridges.
+          python3 tools/gen_hts_teardowns.py || echo "::warning::hts teardowns render failed"
           # Autonomous 24/7 vertical expansion (bounded at <=1 verified_ready vertical/UTC day, analytics-gated)
           python3 tools/auto_expand_tradetwin.py || echo "::warning::tradetwin auto-expand failed"
           # TradeTwin bilingual vertical playbooks + workbench/sitemap sync
@@ -95,7 +97,9 @@ jobs:
           done
           git add sites/buysomething/site/tradetwin/*.html 2>/dev/null || true
           git add sites/buysomething/site/zh/tradetwin/*.html 2>/dev/null || true
+          git add sites/buysomething/site/hts/*.html 2>/dev/null || true
           git add sites/buysomething/site/packs/*-W*.json 2>/dev/null || true
+          git add sites/buysomething/site/packs/sample-*.csv 2>/dev/null || true
           git diff --cached --quiet || { git commit -m "chore(buysomething): daily trends + reader-popularity refresh $(date -u +%F)"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Pin committed daily data before the build
         if: github.ref == 'refs/heads/main'

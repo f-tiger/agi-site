@@ -15,7 +15,7 @@ on:
         description: "Max expired UTC days pruned per table in this run"
         required: false
         type: string
-        default: "45"
+        default: "7"
 
 permissions:
   contents: read
@@ -47,7 +47,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_API_TOKEN_ZONE: ${{ secrets.CLOUDFLARE_API_TOKEN_ZONE }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
-          MAX_DAYS: ${{ inputs.max_days_per_table || '45' }}
+          MAX_DAYS: ${{ inputs.max_days_per_table || '7' }}
         run: |
           set -o pipefail
           if [ "$DRY_RUN" = "true" ]; then
@@ -58,12 +58,15 @@ jobs:
           {
             echo "### Cloudflare D1 TTL Archive Summary"
             echo ""
-            echo "| Database | Table | Retention | Before Rows | Deleted | After Rows |"
+            echo "| Database | Table | Retention | Days | Deleted | Before / After |"
             echo "|---|---|---:|---:|---:|---:|"
             python3 - <<'PY'
           import json
           d = json.load(open("/tmp/d1_ttl_report.json", encoding="utf-8"))
           for r in d.get("results", []):
-              print(f"| `{r['db']}` | `{r['table']}` | {r['retention_days']}d | {r['before_rows']:,} | {r['rows_deleted']:,} | {r['after_rows']:,} |")
+              bef = "-" if r.get("before_rows") is None else f"{r['before_rows']:,}"
+              aft = "-" if r.get("after_rows") is None else f"{r['after_rows']:,}"
+              days = r.get("days_processed", r.get("days_selected", 0))
+              print(f"| `{r['db']}` | `{r['table']}` | {r['retention_days']}d | {days} | {r['rows_deleted']:,} | {bef} / {aft} |")
           PY
           } >> "$GITHUB_STEP_SUMMARY"

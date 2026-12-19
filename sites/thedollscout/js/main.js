@@ -32,7 +32,7 @@
     try {
       var params = new URLSearchParams(location.search);
       if (location.hostname !== 'thedollscout.com' || window.top !== window.self ||
-          ['ci','__ci','__probe','qa','__qa'].some(function (key) { return params.has(key); }) ||
+          ['ci','__ci','ci_audit','__probe','qa','__qa'].some(function (key) { return params.has(key); }) ||
           params.get('utm_source') === 'verify' || location.pathname.startsWith('/__ci') ||
           navigator.webdriver || /bot|crawler|spider|headless/i.test(navigator.userAgent) ||
           navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||

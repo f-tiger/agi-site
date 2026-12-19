@@ -42,6 +42,8 @@ MARGINS_HTML_PATH = SITE_DIR / "sourcing-margins.html"
 PACKS_HTML_PATH = SITE_DIR / "packs.html"
 LANDED_COST_HTML_PATH = SITE_DIR / "landed-cost.html"
 INDEX_HTML_PATH = SITE_DIR / "index.html"
+TRADETWIN_HTML_PATH = SITE_DIR / "tradetwin.html"
+ZH_TRADETWIN_HTML_PATH = SITE_DIR / "zh" / "tradetwin.html"
 PACKS_DIR = SITE_DIR / "packs"
 
 STATIC_LASTMOD = "2026-12-19"
@@ -212,6 +214,7 @@ def build_category_records(
 SHARED_STYLE = """
   <style>
     .hts-wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hts-wrap a:not(.hts-btn-primary):not(.hts-btn-secondary) { color:#7cc0ff; }
     .hts-kicker { display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#f5b942; background:rgba(245,185,66,0.12); border:1px solid rgba(245,185,66,0.3); border-radius:999px; padding:0.25rem 0.7rem; margin-bottom:0.65rem; }
     .hts-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin:1.25rem 0; }
     .hts-stat { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:0.95rem 1rem; }
@@ -229,6 +232,10 @@ SHARED_STYLE = """
     .hts-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
     .hts-table th, .hts-table td { text-align:left; padding:0.65rem 0.6rem; border-bottom:1px solid rgba(255,255,255,0.09); }
     .hts-disclaimer { font-size:0.82rem; opacity:0.78; line-height:1.55; margin-top:0.85rem; }
+    .hts-peer-list { padding-left:1.15rem; display:flex; flex-direction:column; gap:0.45rem; }
+    .hts-peer-list a { display:inline-flex; align-items:center; min-height:44px; padding:0.2rem 0; overflow-wrap:anywhere; }
+    .hts-inline-links { display:flex; flex-wrap:wrap; gap:0.5rem 0.9rem; margin:0.9rem 0 0; }
+    .hts-inline-links a { display:inline-flex; align-items:center; min-height:44px; }
     @media (max-width: 720px) {
       .hts-table-wrap { overflow-x: visible; padding: 0.9rem; }
       .hts-table, .hts-table tbody, .hts-table tr, .hts-table td { display: block; width: 100%; box-sizing: border-box; }
@@ -287,7 +294,7 @@ def render_category_page(
     base_rate_val = parse_general_rate_pct(rec["general_rate"])
     base_rate_str = format_rate_value(base_rate_val)
     csv_cta_html = (
-        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download>Download Free 10-SKU CSV Sample</a>'
+        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download onclick="ev(\'checkout_quote_click\',\'hts:{esc(slug)}:sample_csv\')">Download Free 10-SKU CSV Sample</a>'
         if sample_csv_href
         else ""
     )
@@ -309,6 +316,29 @@ def render_category_page(
         ),
     ]
 
+    distributions: list[dict[str, Any]] = [
+        {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://source.agiscorecard.com/passports.json",
+            "name": "USITC Candidate HTS Duty Passports (JSON)",
+        },
+        {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://source.agiscorecard.com/packs/sample.json",
+            "name": "Free Live Sample Sourcing Dossier (JSON)",
+        },
+    ]
+    if sample_csv_href:
+        distributions.append(
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"https://source.agiscorecard.com{sample_csv_href}",
+                "name": "Free 10-SKU Tariff & Landed-Cost Sample (CSV)",
+            }
+        )
     dataset_ld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
@@ -319,13 +349,7 @@ def render_category_page(
         "isAccessibleForFree": True,
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {"@type": "Organization", "name": "SourceRadar", "url": "https://source.agiscorecard.com/"},
-        "distribution": [
-            {
-                "@type": "DataDownload",
-                "encodingFormat": "application/json",
-                "contentUrl": "https://source.agiscorecard.com/passports.json",
-            }
-        ],
+        "distribution": distributions,
     }
     faq_ld = {
         "@context": "https://schema.org",
@@ -347,7 +371,7 @@ def render_category_page(
 
     peers = [r for r in all_records if r["id"] != slug][:6]
     peer_links = "".join(
-        f"<li><a href=\"/hts/{esc(p['id'])}\">{esc(p['name'])} (HTS {esc(p['candidate_htsno'])} · {p['worst_mult']:.1f}x–{p['best_mult']:.1f}x)</a></li>"
+        f"<li><a href=\"/hts/{esc(p['id'])}\" onclick=\"ev('matrix_bridge_click','hts:{esc(slug)}:peer:{esc(p['id'])}')\">{esc(p['name'])} (HTS {esc(p['candidate_htsno'])} · {p['worst_mult']:.1f}x–{p['best_mult']:.1f}x)</a></li>"
         for p in peers
     )
     faq_visible = "".join(
@@ -415,8 +439,10 @@ def render_category_page(
         <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="{base_rate_str}"></label>
         <label>Section 301 China Addition (%)<select id="hts301Pct">
           <option value="0">0% (USTR Exclusion)</option>
-          <option value="7.5"{" selected" if abs(rec['tariff_pct'] - 7.5) < 4 else ""}>7.5% (List 4A)</option>
-          <option value="25"{" selected" if abs(rec['tariff_pct'] - 7.5) >= 4 else ""}>25% (Lists 1–3)</option>
+          <option value="7.5"{" selected" if abs(rec['tariff_pct'] - 7.5) < 4 else ""}>7.5% (List 4A / Note 20)</option>
+          <option value="10">10% (Note 20)</option>
+          <option value="15">15% (Note 20)</option>
+          <option value="25"{" selected" if abs(rec['tariff_pct'] - 7.5) >= 4 else ""}>25% (Lists 1–3 / Note 20)</option>
           <option value="50">50% (Note 31 Strategic)</option>
           <option value="100">100% (Note 31 Max)</option>
         </select></label>
@@ -439,9 +465,9 @@ def render_category_page(
         Skip 20 hours of manual 1688/USITC cross-checking. Get the complete downloadable JSON + CSV opportunity dossier covering all 31 vetted hardware categories, recurrence signals, factory vs Amazon US price bands, and compliance checklists — or unlock the 50-SKU TradeTwin B2B <code>/llms.txt</code> &amp; Landed-Cost Widget pass.
       </p>
       <div class="hts-btn-row">
-        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
-        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
-        <a class="hts-btn-secondary" href="/packs/sample.json">Preview Free Sample JSON</a>
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack" onclick="ev('checkout_quote_click','hts:{esc(slug)}:creem_pack_direct')">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin" onclick="ev('checkout_quote_click','hts:{esc(slug)}:creem_tradetwin_direct')">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
+        <a class="hts-btn-secondary" href="/packs/sample.json" onclick="ev('checkout_quote_click','hts:{esc(slug)}:sample_json')">Preview Free Sample JSON</a>
       </div>
     </section>
 
@@ -457,17 +483,19 @@ def render_category_page(
 
     <section class="hts-card">
       <h2 style="margin-top:0">Compare Other 2026 China &rarr; US HTS Landed-Cost Tear-Downs</h2>
-      <ul>{peer_links}</ul>
-      <p style="margin-bottom:0"><a href="/hts">&larr; View all {len(all_records)} Category HTS &amp; Section 301 Tear-Downs</a> &middot; <a href="/sourcing-margins">31-Pick Margin Spread</a> &middot; <a href="/landed-cost">Full 2026 CBP Duty Stack</a></p>
+      <ul class="hts-peer-list">{peer_links}</ul>
+      <p class="hts-inline-links"><a href="/hts" onclick="ev('matrix_bridge_click','hts:{esc(slug)}:index')">&larr; All {len(all_records)} HTS Tear-Downs</a><a href="/packs" onclick="ev('matrix_bridge_click','hts:{esc(slug)}:packs')">31-SKU Opportunity Pack ($29)</a><a href="/sourcing-margins" onclick="ev('matrix_bridge_click','hts:{esc(slug)}:margins')">31-Pick Margin Spread</a><a href="/landed-cost" onclick="ev('matrix_bridge_click','hts:{esc(slug)}:landed_cost')">Full 2026 CBP Duty Stack</a><a href="/tradetwin#batch" onclick="ev('matrix_bridge_click','hts:{esc(slug)}:tradetwin')">TradeTwin Exporter Tool</a></p>
     </section>
   </main>
 {render_footer()}
   <script>
+  function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});}}catch(e){{}}}}
   (function() {{
     var mpfRate = {mpf_pct} / 100;
     var hmfRate = {hmf_pct} / 100;
     var mpfFloor = {mpf_floor};
     var retailFloor = {rec['rlo']};
+    var calcTracked = false;
     function recalc() {{
       var val = Math.max(1, parseFloat(document.getElementById('htsGoodsVal').value) || 1);
       var qty = Math.max(1, parseInt(document.getElementById('htsQty').value, 10) || 1);
@@ -488,7 +516,7 @@ def render_category_page(
     ['htsGoodsVal','htsQty','htsFreight','htsBasePct','hts301Pct','htsOcean'].forEach(function(id) {{
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', recalc);
-      if (el) el.addEventListener('change', recalc);
+      if (el) el.addEventListener('change', function() {{ recalc(); if (!calcTracked) {{ calcTracked = true; ev('calc_use', 'hts:{esc(slug)}'); }} }});
     }});
     recalc();
   }})();
@@ -503,13 +531,13 @@ def render_category_page(
 def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None = None) -> str:
     url = "https://source.agiscorecard.com/hts"
     csv_cta_html = (
-        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download>Download Free 10-SKU CSV Sample</a>'
+        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download onclick="ev(\'checkout_quote_click\',\'hts:index:sample_csv\')">Download Free 10-SKU CSV Sample</a>'
         if sample_csv_href
         else ""
     )
     rows = "".join(
         f"<tr>"
-        f"<td data-label=\"Category\"><a href=\"/hts/{esc(r['id'])}\"><strong>{esc(r['name'])}</strong></a><br><span class=\"muted\">{esc(r['track'])}</span></td>"
+        f"<td data-label=\"Category\"><a href=\"/hts/{esc(r['id'])}\" onclick=\"ev('matrix_bridge_click','hts:index:{esc(r['id'])}')\"><strong>{esc(r['name'])}</strong></a><br><span class=\"muted\">{esc(r['track'])}</span></td>"
         f"<td data-label=\"USITC Candidate\"><span><code>{esc(r['candidate_htsno'])}</code><br><span class=\"muted\">{esc(r['general_rate'])}</span></span></td>"
         f"<td data-label=\"1688 Factory\">${r['lo']:.2f}&ndash;${r['hi']:.2f}</td>"
         f"<td data-label=\"Landed Unit\">${r['land_lo']:.2f}&ndash;${r['land_hi']:.2f}</td>"
@@ -518,6 +546,29 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
         f"</tr>"
         for r in records
     )
+    distributions: list[dict[str, Any]] = [
+        {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://source.agiscorecard.com/passports.json",
+            "name": "USITC Candidate HTS Duty Passports (JSON)",
+        },
+        {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://source.agiscorecard.com/packs/sample.json",
+            "name": "Free Live Sample Sourcing Dossier (JSON)",
+        },
+    ]
+    if sample_csv_href:
+        distributions.append(
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"https://source.agiscorecard.com{sample_csv_href}",
+                "name": "Free 10-SKU Tariff & Landed-Cost Sample (CSV)",
+            }
+        )
     dataset_ld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
@@ -528,6 +579,7 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
         "isAccessibleForFree": True,
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {"@type": "Organization", "name": "SourceRadar", "url": "https://source.agiscorecard.com/"},
+        "distribution": distributions,
     }
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -559,8 +611,8 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
       <h2 style="margin-top:0;font-size:1.18rem">Download the Complete Weekly 31-SKU Verified Sourcing Dossier ($29)</h2>
       <p style="margin:0.3rem 0 0;font-size:0.93rem">Get all 31 vetted categories in machine-readable JSON + CSV with full margin math, demand recurrence signals, and compliance red flags.</p>
       <div class="hts-btn-row">
-        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Unlock Full Dossier &mdash; $29 Instant Card Checkout</a>
-        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack" onclick="ev('checkout_quote_click','hts:index:creem_pack_direct')">Unlock Full Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin" onclick="ev('checkout_quote_click','hts:index:creem_tradetwin_direct')">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
         <a class="hts-btn-secondary" href="/landed-cost">Open General Landed-Cost Calculator</a>
       </div>
     </section>
@@ -580,9 +632,11 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
         <tbody>{rows}</tbody>
       </table>
       <p class="hts-disclaimer">Candidate headings are non-binding research references; the US importer of record classifies with a licensed customs broker. Not customs or legal advice.</p>
+      <p class="hts-inline-links"><a href="/packs" onclick="ev('matrix_bridge_click','hts:index:packs')">31-SKU Opportunity Pack Overview</a><a href="/sourcing-margins" onclick="ev('matrix_bridge_click','hts:index:margins')">31-Pick Margin Spread</a><a href="/packs/sample.json" onclick="ev('checkout_quote_click','hts:index:sample_json')">Free Sample Dossier JSON</a><a href="/tradetwin#batch" onclick="ev('matrix_bridge_click','hts:index:tradetwin')">TradeTwin Exporter Tool</a></p>
     </div>
   </main>
 {render_footer()}
+  <script>function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});}}catch(e){{}}}}</script>
 </body>
 </html>
 """
@@ -610,15 +664,16 @@ def sync_sitemap_hts(raw_xml: str, records: list[dict[str, Any]]) -> str:
     return raw_xml.replace("</urlset>", block + "\n</urlset>")
 
 
-def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]]) -> str:
+def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]], sample_csv_href: str | None = None) -> str:
     sample_links = ", ".join(
         f"[{r['name']} (HTS {r['candidate_htsno']})](https://source.agiscorecard.com/hts/{r['id']})"
         for r in records[:5]
     )
+    csv_note = f" Free 10-SKU CSV sample: https://source.agiscorecard.com{sample_csv_href}." if sample_csv_href else ""
     bullet = (
         f"- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts): "
         f"{len(records)} deterministic category dossiers joining 1688 factory cost bands, official USITC candidate headings (/passports.json), "
-        f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}."
+        f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}.{csv_note}"
     )
     lines = raw_llms.splitlines()
     out: list[str] = []
@@ -627,6 +682,11 @@ def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]]) -> str:
         if ln.startswith("- [Category HTS candidate & Section 301 landed-cost tear-downs]("):
             out.append(bullet)
             replaced = True
+        elif sample_csv_href and ln.startswith("- [Opportunity packs](") and sample_csv_href not in ln:
+            out.append(ln.replace(
+                "free sample at /packs/sample.json;",
+                f"free samples at /packs/sample.json and {sample_csv_href};",
+            ))
         else:
             out.append(ln)
     if not replaced:
@@ -651,17 +711,55 @@ def prioritize_bridge_records(records: list[dict[str, Any]]) -> list[dict[str, A
     return ordered
 
 
-def sync_margins_bridge(raw_html: str, records: list[dict[str, Any]]) -> str:
+def sync_margins_bridge(
+    raw_html: str,
+    records: list[dict[str, Any]],
+    sample_csv_href: str | None = None,
+    lang: str = "en",
+) -> str:
     top_recs = prioritize_bridge_records(records)[:6]
-    links = " &middot; ".join(
-        f'<a href="/hts/{esc(r["id"])}">{esc(r["name"])} (HTS {esc(r["candidate_htsno"])})</a>'
+    chip_style = (
+        "display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;"
+        "border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);"
+        "color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;"
+    )
+    primary_chip_style = (
+        "display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;"
+        "border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);"
+        "color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;"
+    )
+    links = " ".join(
+        f'<a href="/hts/{esc(r["id"])}" style="{chip_style}">{esc(r["name"])} (HTS {esc(r["candidate_htsno"])})</a>'
         for r in top_recs
+    )
+    if lang == "zh":
+        heading = f"2026 美国 HTS 候选税目与 301 条款到岸拆解（{len(records)} 个品类数据）"
+        matrix_label = "浏览全部 HTS 拆解矩阵 &rarr;"
+        packs_label = "31 款选品与税率包 ($29) &rarr;"
+        csv_label = "免费下载 10-SKU 样表 CSV &darr;"
+        margins_label = "31 款选品毛利基线"
+    else:
+        heading = f"Category-by-Category USITC HTS &amp; Section 301 Tear-Downs ({len(records)} Dossiers)"
+        matrix_label = "Browse Full HTS Tear-Down Matrix &rarr;"
+        packs_label = "31-SKU Opportunity Pack ($29) &rarr;"
+        csv_label = "Free 10-SKU Sample CSV &darr;"
+        margins_label = "31-Pick Margin Spread"
+    csv_chip = (
+        f' <a href="{esc(sample_csv_href)}" download style="{primary_chip_style}">{csv_label}</a>'
+        if sample_csv_href
+        else ""
     )
     bridge = (
         '<!-- hts-crawl-bridge:start -->'
-        '<section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06)">'
-        f'<strong>Category-by-Category USITC HTS &amp; Section 301 Tear-Downs ({len(records)} Dossiers):</strong> '
-        f'<a href="/hts" style="font-weight:700">Browse Full HTS Tear-Down Matrix &rarr;</a> &middot; {links}'
+        '<section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;">'
+        f'<div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">{heading}</div>'
+        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">'
+        f'<a href="/hts" style="{primary_chip_style}">{matrix_label}</a>'
+        f'{csv_chip}'
+        f' <a href="/packs" style="{chip_style}">{packs_label}</a>'
+        f' <a href="/sourcing-margins" style="{chip_style}">{margins_label}</a>'
+        f' {links}'
+        '</div>'
         '</section>'
         '<!-- hts-crawl-bridge:end -->'
     )
@@ -714,6 +812,11 @@ def selftest() -> int:
     assert "/api/creem/checkout?sku=tradetwin" in sample_page
     assert f'href="{sample_csv_href}" download' in sample_page
     assert "Download Free 10-SKU CSV Sample" in sample_page
+    assert f'"contentUrl": "https://source.agiscorecard.com{sample_csv_href}"' in sample_page
+    assert '<option value="10">10% (Note 20)</option>' in sample_page
+    assert '<option value="15">15% (Note 20)</option>' in sample_page
+    assert "ev('checkout_quote_click'" in sample_page
+    assert "ev('calc_use'" in sample_page
     assert '<footer class="site-footer">' in sample_page
     assert '"@type": "Dataset"' in sample_page
     og_m = re.search(r'<meta property="og:description" content="([^"]*)"', sample_page)
@@ -724,6 +827,8 @@ def selftest() -> int:
     assert "/api/creem/checkout?sku=pack" in index_page
     assert "/api/creem/checkout?sku=tradetwin" in index_page
     assert f'href="{sample_csv_href}" download' in index_page
+    assert f'"contentUrl": "https://source.agiscorecard.com{sample_csv_href}"' in index_page
+    assert "ev('checkout_quote_click'" in index_page
     assert "Download Free 10-SKU CSV Sample" in index_page
     assert '<footer class="site-footer">' in index_page
     assert 'data-label="Category"' in index_page
@@ -731,6 +836,8 @@ def selftest() -> int:
 
     bridge_ids = [r["id"] for r in prioritize_bridge_records(records)[:6]]
     assert bridge_ids == list(PRIORITY_BRIDGE_SLUGS), f"Bridge order mismatch: {bridge_ids}"
+    zh_bridge = sync_margins_bridge("<main></main>", records, sample_csv_href, lang="zh")
+    assert sample_csv_href in zh_bridge and "min-height:44px" in zh_bridge and "免费下载 10-SKU 样表 CSV" in zh_bridge
 
     print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs + {sample_csv_href} verified)")
     return 0
@@ -754,10 +861,17 @@ def main(argv: list[str]) -> int:
     for r in records:
         expected[HTS_DIR / f"{r['id']}.html"] = render_category_page(r, records, duty, ladder, sample_csv_href)
 
-    bridge_targets = [MARGINS_HTML_PATH, PACKS_HTML_PATH, LANDED_COST_HTML_PATH, INDEX_HTML_PATH]
+    bridge_targets: list[tuple[Path, str]] = [
+        (MARGINS_HTML_PATH, "en"),
+        (PACKS_HTML_PATH, "en"),
+        (LANDED_COST_HTML_PATH, "en"),
+        (INDEX_HTML_PATH, "en"),
+        (TRADETWIN_HTML_PATH, "en"),
+        (ZH_TRADETWIN_HTML_PATH, "zh"),
+    ]
     new_sitemap = sync_sitemap_hts(SITEMAP_PATH.read_text(encoding="utf-8"), records)
-    new_llms = sync_llms_hts(LLMS_PATH.read_text(encoding="utf-8"), records)
-    new_bridges = {p: sync_margins_bridge(p.read_text(encoding="utf-8"), records) for p in bridge_targets}
+    new_llms = sync_llms_hts(LLMS_PATH.read_text(encoding="utf-8"), records, sample_csv_href)
+    new_bridges = {p: sync_margins_bridge(p.read_text(encoding="utf-8"), records, sample_csv_href, lang=lang) for p, lang in bridge_targets}
 
     if "--check" in argv:
         for path in expected:
@@ -770,9 +884,15 @@ def main(argv: list[str]) -> int:
             if sample_csv_href:
                 assert sample_csv_href in text, f"Missing {sample_csv_href} in {path}"
         assert "<!-- hts-teardowns-sitemap:start -->" in SITEMAP_PATH.read_text(encoding="utf-8")
-        assert "https://source.agiscorecard.com/hts" in LLMS_PATH.read_text(encoding="utf-8")
-        for p in bridge_targets:
-            assert "<!-- hts-crawl-bridge:start -->" in p.read_text(encoding="utf-8"), f"Missing crawl bridge in {p}"
+        llms_text = LLMS_PATH.read_text(encoding="utf-8")
+        assert "https://source.agiscorecard.com/hts" in llms_text
+        if sample_csv_href:
+            assert sample_csv_href in llms_text, f"Missing {sample_csv_href} in llms.txt"
+        for p, _lang in bridge_targets:
+            btxt = p.read_text(encoding="utf-8")
+            assert "<!-- hts-crawl-bridge:start -->" in btxt, f"Missing crawl bridge in {p}"
+            if sample_csv_href:
+                assert sample_csv_href in btxt, f"Missing {sample_csv_href} in crawl bridge of {p}"
         print(f"gen_hts_teardowns --check: OK ({len(records)} tear-down pages + index + sitemap + llms.txt + {len(bridge_targets)} bridges)")
         return 0
 

@@ -274,6 +274,106 @@ test('psychology.html and rarity.html surface verified US /dp/ cards (tag=ecobac
   }
 });
 
+test('Top 4 Google US collector entry pages surface compact .us-quick-shop verified /dp/ strips above the fold with valid beacon attributes', async () => {
+  const specs = [
+    {
+      file: 'brands/smiski.html',
+      canonicalPath: '/brands/smiski',
+      beforeMarker: 'class="brand-art"',
+      expectedAsins: ['B07JJHNPH8', 'B0CGJHMV8G', 'B07KN5G9CQ'],
+      lang: 'en',
+    },
+    {
+      file: 'rarity.html',
+      canonicalPath: '/rarity',
+      beforeMarker: '<div class="callout">',
+      expectedAsins: ['B0DT44TSM2', 'B07JJHNPH8', 'B0D8P44N4T'],
+      lang: 'en',
+    },
+    {
+      file: 'collection-tracker.html',
+      canonicalPath: '/collection-tracker',
+      beforeMarker: 'data-collector="collection"',
+      expectedAsins: ['B07JJHNPH8', 'B0CGJHMV8G', 'B0DJ2SSK36'],
+      lang: 'en',
+    },
+    {
+      file: 'how-blind-boxes-work.html',
+      canonicalPath: '/how-blind-boxes-work',
+      beforeMarker: '<div class="callout">',
+      expectedAsins: ['B07JJHNPH8', 'B0DJ2SSK36', 'B00ENGTMTW'],
+      lang: 'en',
+    },
+  ];
+
+  for (const spec of specs) {
+    const html = fs.readFileSync(path.join(tdsRoot, spec.file), 'utf8');
+    const stripMatch = html.match(/<aside class="us-quick-shop"[\s\S]*?<\/aside>/);
+    assert.ok(stripMatch, `${spec.file} must render .us-quick-shop aside`);
+    assert.ok(
+      html.indexOf(stripMatch[0]) < html.indexOf(spec.beforeMarker),
+      `${spec.file} must place .us-quick-shop above the fold before ${spec.beforeMarker}`
+    );
+    assert.match(stripMatch[0], /Amazon Associate I earn from qualifying purchases/i, `${spec.file} must show FTC disclosure`);
+    const links = [...stripMatch[0].matchAll(/href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})\?tag=ecoback0d-20"[^>]*data-shopping-item="([^"]+)"[^>]*data-shopping-placement="card"/g)];
+    assert.deepEqual(links.map((m) => m[1]), spec.expectedAsins, `${spec.file} quick-strip ASINs`);
+    for (const [, asin, itemId] of links) {
+      assert.ok(verifiedAsinSet.has(asin), `${spec.file} ASIN ${asin} must exist in US_VERIFIED_ASINS`);
+      assert.equal(SHOPPING_EXACT_ITEMS[itemId]?.asin, asin);
+    }
+
+    const first = links[0];
+    const hasCollectingModule = html.includes('/collector-assets/collecting.mjs');
+    const ui = mockBrowser({ urlPath: '/' + spec.file, canonicalPath: spec.canonicalPath });
+    if (hasCollectingModule) {
+      installAffiliateMeasurement(ui.runtime);
+      const payload = affiliatePayload(
+        clickEvent(`https://www.amazon.com/dp/${first[1]}?tag=ecoback0d-20`, { item: first[2], placement: 'card' }),
+        ui.runtime
+      );
+      assert.deepEqual(payload, {
+        p: spec.canonicalPath,
+        e: 'affiliate_click',
+        r: 'https://amazon.com',
+        item: first[2],
+        placement: 'card',
+      });
+      assert.ok(shoppingMeasurement(payload), `shoppingMeasurement must admit ${spec.canonicalPath}`);
+      const rows = await postBeacon(payload);
+      assert.equal(rows.length, 1);
+      assert.deepEqual(rows[0].slice(1), [spec.canonicalPath, spec.lang, 'US', `s1|amazon.com|${first[2]}|card`, 'affiliate_click']);
+    } else {
+      assert.ok(html.includes('/js/main.js'), `${spec.file} must load /js/main.js for affiliate_click beacons`);
+      const legacyPayload = {
+        p: spec.canonicalPath,
+        e: 'affiliate_click',
+        r: 'https://www.amazon.com',
+      };
+      const rows = await postBeacon(legacyPayload);
+      assert.equal(rows.length, 1);
+      assert.deepEqual(rows[0].slice(1), [spec.canonicalPath, spec.lang, 'US', 'www.amazon.com', 'affiliate_click']);
+      // Verify data-shopping-* attributes still satisfy shoppingMeasurement contract if collecting.mjs is loaded later
+      assert.ok(
+        shoppingMeasurement({ p: spec.canonicalPath, e: 'affiliate_click', r: 'https://amazon.com', item: first[2], placement: 'card' }),
+        `shoppingMeasurement must admit ${spec.canonicalPath}`
+      );
+    }
+  }
+
+  // Anti-bot truth: both TDS beacon paths must exclude ?ci_audit=1
+  const mainJsSrc = fs.readFileSync(path.join(tdsRoot, 'js/main.js'), 'utf8');
+  const affMeasSrc = fs.readFileSync(path.join(tdsRoot, 'collector-assets/affiliate-measurement.mjs'), 'utf8');
+  assert.ok(mainJsSrc.includes("'ci_audit'"), 'js/main.js must exclude ci_audit');
+  assert.ok(affMeasSrc.includes("'ci_audit'"), 'affiliate-measurement.mjs must exclude ci_audit');
+
+  for (const deFile of ['de/brands/smiski.html', 'de/collection-tracker.html', 'de/rarity.html', 'de/how-blind-boxes-work.html']) {
+    if (!fs.existsSync(path.join(tdsRoot, deFile))) continue;
+    const deHtml = fs.readFileSync(path.join(tdsRoot, deFile), 'utf8');
+    assert.equal(deHtml.includes('us-quick-shop'), false, `${deFile} must never render US quick-shop strip`);
+    assert.equal(deHtml.includes('ecoback0d-20'), false, `${deFile} must never carry US affiliate tag`);
+  }
+});
+
 test('All 15+ legacy off-topic root AI/PDF/JSON utility pages carry noindex, nofollow and are excluded from sitemap.xml', () => {
   const offTopicPages = [
     'ai-audio-to-text.html',

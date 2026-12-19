@@ -7,8 +7,32 @@ page can never drift from the data it describes. Re-run after editing data.js.
 import re, json, statistics, datetime, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC  = os.path.join(ROOT, "site", "data.js")
-OUT  = os.path.join(ROOT, "site", "sourcing-margins.html")
+SITE = os.path.join(ROOT, "site")
+SRC  = os.path.join(SITE, "data.js")
+PASSPORTS = os.path.join(SITE, "passports.json")
+PACKS_DIR = os.path.join(SITE, "packs")
+HTS_DIR = os.path.join(SITE, "hts")
+OUT  = os.path.join(SITE, "sourcing-margins.html")
+
+def sanitize_hts_display(code):
+    raw = str(code or "").strip()
+    m = re.match(r"^(\d{4}\.\d{2}\.\d{2})\.\d{2}$", raw)
+    return m.group(1) if m else raw
+
+def find_latest_sample_csv():
+    if not os.path.isdir(PACKS_DIR):
+        return None
+    files = [f for f in os.listdir(PACKS_DIR) if re.match(r"^sample-\d{4}-W\d{1,2}\.csv$", f)]
+    if not files:
+        return None
+    files.sort(key=lambda f: tuple(int(x) for x in re.findall(r"\d+", f)))
+    return "/packs/" + files[-1]
+
+def load_passports():
+    try:
+        return json.load(open(PASSPORTS, encoding="utf-8")).get("picks") or {}
+    except Exception:
+        return {}
 
 def parse():
     s = open(SRC, encoding="utf-8").read()
@@ -49,19 +73,31 @@ def main():
     picks = parse()
     if len(picks) < 5: sys.exit("data.js parse failed: %d picks" % len(picks))
     today = os.environ.get("GEN_DATE") or datetime.date.today().isoformat()
+    sample_csv_href = find_latest_sample_csv()
+    pp_map = load_passports()
     n = len(picks)
     w  = [p["worst"] for p in picks]; b = [p["best"] for p in picks]; cap = [p["cap"] for p in picks]
     med_w, med_b = statistics.median(w), statistics.median(b)
     below2 = sum(1 for x in w if x < 2)
     top = sorted(picks, key=lambda p: -p["worst"])[:5]
     bot = sorted(picks, key=lambda p: p["worst"])[:5]
-    capsorted = sorted(picks, key=lambda p: p["cap"])
 
     def row(p):
-        return ("<tr><td><strong>%s</strong><br><span class=\"muted\">%s</span></td>"
-                "<td>%.1f&times;</td><td>%.1f&times;</td><td>$%.2f</td><td>$%g&ndash;%g</td>"
-                "<td>%d</td><td>$%s</td></tr>") % (
-            esc(p["name"] or p["id"]), esc(p["track"]), p["worst"], p["best"],
+        pid = p["id"]
+        hts_exists = os.path.isfile(os.path.join(HTS_DIR, pid + ".html"))
+        pp = pp_map.get(pid) if isinstance(pp_map.get(pid), dict) else {}
+        hts_code = sanitize_hts_display(pp.get("candidate_htsno") or pp.get("candidate") or pp.get("heading") or "")
+        if hts_exists:
+            name_html = '<a href="/hts/%s" onclick="ev(\'matrix_bridge_click\',\'margins_row:%s\')"><strong>%s</strong></a>' % (esc(pid), esc(pid), esc(p["name"] or pid))
+            sub_html = '%s%s' % (esc(p["track"]), (" &middot; HTS " + esc(hts_code)) if hts_code else "")
+        else:
+            name_html = '<strong>%s</strong>' % esc(p["name"] or pid)
+            sub_html = '%s%s' % (esc(p["track"]), (" &middot; HTS " + esc(hts_code)) if hts_code else "")
+        return ("<tr><td data-label=\"Pick\">%s<br><span class=\"muted\">%s</span></td>"
+                "<td data-label=\"Conservative\">%.1f&times;</td><td data-label=\"Optimistic\">%.1f&times;</td>"
+                "<td data-label=\"Landed (worst)\">$%.2f</td><td data-label=\"Retail band\">$%g&ndash;%g</td>"
+                "<td data-label=\"MOQ\">%d</td><td data-label=\"First order\">$%s</td></tr>") % (
+            name_html, sub_html, p["worst"], p["best"],
             p["land_hi"], p["rlo"], p["rhi"], p["moq"], f'{p["cap"]:,.0f}')
 
     faqs = [
@@ -84,6 +120,24 @@ def main():
         "author":{"@type":"Organization","name":"SourceRadar (AGI Scorecard)","url":"https://agiscorecard.com/about"},
         "publisher":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},
         "description":"First-party margin spread computed from %d curated China-sourced picks: conservative median %.1fx, optimistic median %.1fx, %d of %d below 2x." % (n, med_w, med_b, below2, n)}
+    distributions = [
+        {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/sample.json","name":"Free Live Sample Sourcing Dossier (JSON)"},
+        {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/passports.json","name":"USITC Candidate HTS Duty Passports (JSON)"},
+    ]
+    if sample_csv_href:
+        distributions.append({"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com" + sample_csv_href,"name":"Free 10-SKU Tariff & Landed-Cost Sample (CSV)"})
+    dataset_ld = {"@context":"https://schema.org","@type":"Dataset",
+        "name":"SourceRadar 2026 China-to-US Sourcing Margins & Landed-Cost Spread (%d Picks)" % n,
+        "description":"First-party margin spread dataset across %d curated China-sourced picks comparing 1688 factory bands, modeled 2026 US tariff stacks, freight, MOQ cash outlays, and conservative vs. optimistic retail multiples." % n,
+        "url":"https://source.agiscorecard.com/sourcing-margins",
+        "dateModified":today,"isAccessibleForFree":True,
+        "license":"https://creativecommons.org/licenses/by/4.0/",
+        "creator":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},
+        "distribution":distributions}
+    csv_cta_html = (
+        ' <a class="btn" href="%s" download onclick="ev(\'checkout_quote_click\',\'margins:sample_csv\')">Download Free 10-SKU Sample CSV &darr;</a>'
+        % esc(sample_csv_href)
+    ) if sample_csv_href else ""
 
     html = """<!DOCTYPE html>
 <html lang="en">
@@ -101,6 +155,32 @@ def main():
   <meta property="og:type" content="article">
   <script type="application/ld+json">{art}</script>
   <script type="application/ld+json">{faq}</script>
+  <script type="application/ld+json">{dataset}</script>
+  <style>
+    main a, section a, footer a {{ color:#7cc0ff; }}
+    .muted {{ color:var(--text-dim); opacity:.9; }}
+    .calc-field input {{ font-size:16px; min-height:44px; }}
+    .table-scroll {{ width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:.75rem 0 1rem; }}
+    .data-table {{ width:100%; border-collapse:collapse; font-size:.92rem; }}
+    .data-table th, .data-table td {{ text-align:left; padding:.65rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }}
+    .data-table th {{ color:var(--text-dim); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }}
+    .cta-row {{ display:flex; gap:10px; flex-wrap:wrap; margin-top:1rem; }}
+    .btn {{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.6rem 1.05rem; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-weight:600; text-decoration:none; font-size:.92rem; }}
+    .btn-primary {{ background:#f5b942; color:#0b0f17; border-color:#f5b942; font-weight:700; }}
+    .btn-gold {{ border-color:rgba(245,185,66,.55); background:rgba(245,185,66,.1); color:#f5b942; }}
+    .method-list {{ padding-left:1.25rem; display:flex; flex-direction:column; gap:.55rem; }}
+    @media (max-width:720px) {{
+      .data-table, .data-table tbody, .data-table tr, .data-table td {{ display:block; width:100%; box-sizing:border-box; }}
+      .data-table thead {{ display:none; }}
+      .data-table tr {{ padding:.8rem .9rem; margin-bottom:.75rem; border:1px solid var(--line); border-radius:10px; background:var(--card); }}
+      .data-table td {{ display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; padding:.3rem 0; border-bottom:1px solid rgba(255,255,255,.06); text-align:right; overflow-wrap:anywhere; }}
+      .data-table td:last-child {{ border-bottom:none; padding-bottom:0; }}
+      .data-table td::before {{ content:attr(data-label); font-weight:600; font-size:.8rem; color:var(--text-dim); text-align:left; flex:0 0 auto; }}
+      .data-table td[data-label="Pick"], .data-table td[data-label="Reading"] {{ display:block; text-align:left; padding-top:0; padding-bottom:.45rem; margin-bottom:.25rem; border-bottom:1px solid var(--line); }}
+      .data-table td[data-label="Pick"]::before, .data-table td[data-label="Reading"]::before {{ display:none; }}
+      .cta-row .btn {{ width:100%; text-align:center; }}
+    }}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -111,6 +191,7 @@ def main():
       </a>
       <nav class="main-nav">
         <a href="/#picks">Radar Picks</a>
+        <a href="/hts">HTS &amp; §301</a>
         <a href="/tradetwin">TradeTwin AI</a>
         <a href="/landed-cost">Landed Cost</a>
         <a href="/is-alibaba-legit">Alibaba Risk</a>
@@ -131,7 +212,7 @@ def main():
       Same products, same dataset. Which end you land on is set by your buy price and your selling
       price &mdash; not by the category you picked.</p>
       <p class="hero-sub muted">Computed from the published pick dataset on {today}. Every row is checkable against its own
-      <a href="/#picks">pick card</a>.</p>
+      <a href="/#picks">pick card</a> or <a href="/hts">USITC HTS &amp; Section 301 tear-down</a>.</p>
     </div>
   </section>
 
@@ -152,19 +233,25 @@ def main():
       <p class="calc-note">Goods, duty and freight only &mdash; it excludes ad spend, returns, platform fees, storage and
       the samples and inspections you pay for before any of this. Those are what turn a {mw:.1f}&times; gross into a loss.
       Customs specifics are on the <a href="/landed-cost">landed-cost page</a>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack" onclick="ev('checkout_quote_click','margins:creem_pack_direct')">Buy 31-SKU Margin &amp; Duty Pack ($29 &middot; Card / Apple Pay)</a>
+        <a class="btn btn-gold" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin" onclick="ev('checkout_quote_click','margins:creem_tradetwin_direct')">B2B 50-SKU TradeTwin Pass ($39)</a>{csv_cta_html}
+      </div>
     </div>
   </section>
 
   <section class="container" style="padding:1.5rem 0">
     <h2>The spread, both ends stated</h2>
-    <table class="data-table">
-      <thead><tr><th>Reading</th><th>How it is computed</th><th>Median</th><th>Range</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Conservative</strong></td><td>Top of factory band &times; (1 + tariff) + freight, against the <em>lowest</em> retail price</td><td><strong>{mw:.1f}&times;</strong></td><td>{minw:.1f}&times; &ndash; {maxw:.1f}&times;</td></tr>
-        <tr><td><strong>Optimistic</strong></td><td>Bottom of factory band &times; (1 + tariff) + freight, against the <em>highest</em> retail price</td><td><strong>{mb:.1f}&times;</strong></td><td>{minb:.1f}&times; &ndash; {maxb:.1f}&times;</td></tr>
-        <tr><td><strong>First-order cash</strong></td><td>MOQ &times; top of factory band (goods only, before duty, freight, samples, inspection)</td><td><strong>${medcap}</strong></td><td>${mincap} &ndash; ${maxcap}</td></tr>
-      </tbody>
-    </table>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Reading</th><th>How it is computed</th><th>Median</th><th>Range</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Reading"><strong>Conservative</strong></td><td data-label="How it is computed">Top of factory band &times; (1 + tariff) + freight, against the <em>lowest</em> retail price</td><td data-label="Median"><strong>{mw:.1f}&times;</strong></td><td data-label="Range">{minw:.1f}&times; &ndash; {maxw:.1f}&times;</td></tr>
+          <tr><td data-label="Reading"><strong>Optimistic</strong></td><td data-label="How it is computed">Bottom of factory band &times; (1 + tariff) + freight, against the <em>highest</em> retail price</td><td data-label="Median"><strong>{mb:.1f}&times;</strong></td><td data-label="Range">{minb:.1f}&times; &ndash; {maxb:.1f}&times;</td></tr>
+          <tr><td data-label="Reading"><strong>First-order cash</strong></td><td data-label="How it is computed">MOQ &times; top of factory band (goods only, before duty, freight, samples, inspection)</td><td data-label="Median"><strong>${medcap}</strong></td><td data-label="Range">${mincap} &ndash; ${maxcap}</td></tr>
+        </tbody>
+      </table>
+    </div>
     <p class="muted">The gap between the two rows is the entire argument. A single headline multiple quoted
     without saying which end of <em>both</em> price bands it used cannot be checked, and that is the form
     almost every &ldquo;source from China and make 10&times;&rdquo; claim takes.</p>
@@ -172,24 +259,33 @@ def main():
 
   <section class="container" style="padding:0 0 1.5rem">
     <h2>Best five on the conservative reading</h2>
-    <table class="data-table">
-      <thead><tr><th>Pick</th><th>Conservative</th><th>Optimistic</th><th>Landed (worst)</th><th>Retail band</th><th>MOQ</th><th>First order</th></tr></thead>
-      <tbody>{toprows}</tbody>
-    </table>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Pick</th><th>Conservative</th><th>Optimistic</th><th>Landed (worst)</th><th>Retail band</th><th>MOQ</th><th>First order</th></tr></thead>
+        <tbody>{toprows}</tbody>
+      </table>
+    </div>
     <h2 style="margin-top:1.5rem">Worst five on the conservative reading</h2>
-    <table class="data-table">
-      <thead><tr><th>Pick</th><th>Conservative</th><th>Optimistic</th><th>Landed (worst)</th><th>Retail band</th><th>MOQ</th><th>First order</th></tr></thead>
-      <tbody>{botrows}</tbody>
-    </table>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Pick</th><th>Conservative</th><th>Optimistic</th><th>Landed (worst)</th><th>Retail band</th><th>MOQ</th><th>First order</th></tr></thead>
+        <tbody>{botrows}</tbody>
+      </table>
+    </div>
     <p class="muted">Note the pattern in the bottom table: the thin conservative multiples cluster on the
     <em>expensive</em> units. A ${maxcap} first order that has to clear a 1.1&times; worst case is a different
     risk from a ${mincap} order at 3&times; &mdash; which is why first-order cash is in the table above and not a footnote.</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/packs" onclick="ev('out_click','margins_to_packs')">Importers: Download 31-SKU Margin &amp; USITC Duty Pack ($29) &rarr;</a> <a class="btn" href="/#picks" onclick="ev('out_click','margins_to_picks')">See all {n} picks with their own numbers &rarr;</a> <a class="btn" href="/tradetwin" onclick="ev('out_click','margins_to_tradetwin')">B2B Exporters: Embed 2026 Landed-Cost Widget &amp; AI Schema ($39 Pass) &rarr;</a></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack" onclick="ev('checkout_quote_click','margins_bottom:creem_pack_direct')">Unlock 31-SKU Margin &amp; USITC Duty Pack ($29) &rarr;</a>
+      <a class="btn" href="/packs" onclick="ev('matrix_bridge_click','margins_to_packs')">Preview Pack &amp; Live Sample Dossier</a>
+      <a class="btn" href="/#picks" onclick="ev('matrix_bridge_click','margins_to_picks')">See all {n} picks</a>
+      <a class="btn btn-gold" href="/tradetwin" onclick="ev('matrix_bridge_click','margins_to_tradetwin')">B2B Exporters: TradeTwin Widget ($39 Pass)</a>
+    </div>
   </section>
 
   <section class="container" style="padding:0 0 2rem">
     <h2>Method, and what these numbers are not</h2>
-    <ul>
+    <ul class="method-list">
       <li><strong>Source.</strong> Every figure is computed from this site&rsquo;s curated pick dataset &mdash; the factory
       price bands, retail bands, MOQs, tariff rates and per-unit freight published on each pick card. The page is
       regenerated by script from that dataset, so it cannot drift from it.</li>
@@ -247,6 +343,8 @@ function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:lo
         medcap=f'{statistics.median(cap):,.0f}', mincap=f'{min(cap):,.0f}', maxcap=f'{max(cap):,.0f}',
         toprows="".join(row(p) for p in top), botrows="".join(row(p) for p in bot),
         art=json.dumps(art_ld, ensure_ascii=False), faq=json.dumps(faq_ld, ensure_ascii=False),
+        dataset=json.dumps(dataset_ld, ensure_ascii=False),
+        csv_cta_html=csv_cta_html,
         faqhtml="".join('<h3>%s</h3><p>%s</p>' % (esc(q), esc(a)) for q, a in faqs),
         wjson=json.dumps([round(x,3) for x in sorted(w)]), bjson=json.dumps([round(x,3) for x in sorted(b)]),
     )

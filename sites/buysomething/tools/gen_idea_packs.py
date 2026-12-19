@@ -15,6 +15,7 @@ and index.json says when the next pack is expected. sample.json (one dossier) is
 
 Usage: python3 tools/gen_idea_packs.py [--selftest] [--min=N] [--today=YYYY-MM-DD]
 """
+import csv
 import datetime as dt
 import json
 import os
@@ -108,7 +109,7 @@ def dossier(o, picks, trends, today):
     if pick:
         pp = (PASSPORTS.get("picks") or {}).get(pick.get("id"))
         if pp and pp.get("general_rate"):
-            out["duty_stack"] = {"status": "usitc", "candidate_htsno": pp.get("candidate_htsno"), "general_rate": pp.get("general_rate"), "heading_general_rates": pp.get("heading_general_rates"), "as_of": pp.get("as_of"), "s301": pp.get("s301"), "note": PASSPORTS.get("disclaimer")}
+            out["duty_stack"] = {"status": "usitc", "candidate_htsno": sanitize_hts_code(pp.get("candidate_htsno")), "general_rate": pp.get("general_rate"), "heading_general_rates": pp.get("heading_general_rates"), "as_of": pp.get("as_of"), "s301": pp.get("s301"), "note": PASSPORTS.get("disclaimer")}
         rc = (RECALLS.get("picks") or {}).get(pick.get("id"))
         if rc and rc.get("n") is not None:
             out["recall_radar"] = {"status": "cpsc", "n_12mo": rc.get("n"), "latest": rc.get("latest"), "items": rc.get("items"), "keywords": rc.get("keywords"), "as_of": RECALLS.get("generated")}
@@ -137,6 +138,12 @@ def dossier(o, picks, trends, today):
 def week_id(today):
     y, w, _ = today.isocalendar()
     return f"{y}-W{w:02d}"
+
+
+def sanitize_hts_code(raw):
+    text = str(raw or "").strip()
+    m = re.match(r"^(\d{4}\.\d{2}\.\d{2})\.\d{2}$", text)
+    return m.group(1) if m else text
 
 
 PASSPORTS = {}
@@ -168,11 +175,66 @@ def build(opps, picks, trends, today, min_items=MIN_ITEMS):
     return pack, sample
 
 
+def write_sample_csv(pack, today):
+    """Write deterministic free 10-SKU sample CSV (top-6 + bottom-4 conservative multiple) alongside the weekly pack."""
+    if not pack or not pack.get("items"):
+        return None
+    items = [it for it in pack["items"] if (it.get("matched_pick") or {}).get("worst_landed_usd") is not None]
+    if len(items) < 10:
+        return None
+    ordered = sorted(items, key=lambda d: -(d["matched_pick"].get("conservative_multiple") or 0))
+    sample_rows = ordered[:6] + ordered[-4:]
+    csv_path = os.path.join(PACK_DIR, f"sample-{pack['week']}.csv")
+    headers = [
+        "id", "product_name", "category", "fob_1688_low_usd", "fob_1688_high_usd",
+        "est_us_tariff_pct", "freight_unit_usd", "worst_case_landed_usd",
+        "us_retail_low_usd", "us_retail_high_usd", "conservative_retail_multiple",
+        "moq", "source_pack", "hts_candidate", "hts_general_rate",
+        "cpsc_recalls_365d", "cn_1688_keyword", "hts_teardown_url",
+    ]
+    def _num(v):
+        if v is None:
+            return ""
+        fv = float(v)
+        return int(fv) if fv.is_integer() else fv
+    with open(csv_path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(headers)
+        for d in sample_rows:
+            mp = d["matched_pick"]
+            ds = d.get("duty_stack") or {}
+            rr = d.get("recall_radar") or {}
+            hts_short = sanitize_hts_code(ds.get("candidate_htsno"))
+            hts_url = f"https://source.agiscorecard.com/hts/{d['id']}" if os.path.isfile(os.path.join(SITE, "hts", f"{d['id']}.html")) else ""
+            w.writerow([
+                d["id"],
+                mp.get("name") or "",
+                mp.get("track") or "",
+                _num((mp.get("price1688") or [None])[0]),
+                _num((mp.get("price1688") or [None, None])[1]),
+                _num(round(float(mp.get("tariffUS_estimate") or 0) * 100, 1)),
+                _num(mp.get("freight_unit_usd")),
+                _num(mp.get("worst_landed_usd")),
+                _num((mp.get("retailPrice") or [None])[0]),
+                _num((mp.get("retailPrice") or [None, None])[1]),
+                _num(mp.get("conservative_multiple")),
+                mp.get("moq") or "",
+                "https://source.agiscorecard.com/packs",
+                hts_short,
+                ds.get("general_rate") or "",
+                rr.get("n_12mo") if rr.get("status") == "cpsc" else "",
+                mp.get("q1688") or "",
+                hts_url,
+            ])
+    return csv_path
+
+
 def write_all(pack, sample, today, existing_index):
     os.makedirs(PACK_DIR, exist_ok=True)
     weeks = list(existing_index.get("weeks") or [])
     if pack:
         open(os.path.join(PACK_DIR, f"{pack['week']}.json"), "w", encoding="utf-8").write(json.dumps(pack, ensure_ascii=False, indent=1))
+        write_sample_csv(pack, today)
         if not any(w.get("week") == pack["week"] for w in weeks):
             weeks.append({"week": pack["week"], "generated": pack["generated"], "count": pack["count"]})
         else:
@@ -198,6 +260,15 @@ def selftest():
     pack2, _ = build([mk(i) for i in range(3)], picks, {}, T)
     scouts, _ = build([mk(i, st="scout") for i in range(12)], picks, {}, T)
     live = load_picks()
+    curated_pack, curated_sample = build_curated_pack(
+        live,
+        load_json(os.path.join(SITE, "trends.json")),
+        load_json(os.path.join(SITE, "passports.json")),
+        load_json(os.path.join(SITE, "recalls.json")),
+        load_json(os.path.join(SITE, "rising.json")),
+        T,
+    )
+    non_empty_kw = sum(1 for d in curated_pack["items"] if (d.get("matched_pick") or {}).get("q1688"))
     checks = [
         ("pack built at >= MIN_ITEMS", pack is not None and pack["count"] == 10 and pack["week"] == "2026-W37"),
         ("no pack below MIN_ITEMS, sample still exists", pack2 is None and sample is not None),
@@ -209,6 +280,8 @@ def selftest():
         ("P1 fields honest: pending until the official files exist, then their source name", sample["duty_stack"]["status"] in ("pending-P1", "usitc") and sample["recall_radar"]["status"] in ("pending-P1", "cpsc")),
         ("our_take mentions recurrence", any("recurred" in t for t in sample["our_take"])),
         ("live data.js parses (31 picks)", len(live) == 31),
+        ("curated pack extracts cnKeyword into q1688 for all 31 picks", non_empty_kw == 31),
+        ("curated sample links /hts/ teardown page when built", any("/hts/" in u for u in ((curated_sample or {}).get("supply") or {}).get("fleet_pages") or [])),
     ]
     for n, ok in checks:
         print(("✅ " if ok else "❌ ") + n)
@@ -260,7 +333,7 @@ def build_curated_pack(picks, trends, passports, recalls, rising, today):
         if pp and pp.get("general_rate"):
             duty_stack = {
                 "status": "usitc",
-                "candidate_htsno": pp.get("candidate_htsno"),
+                "candidate_htsno": sanitize_hts_code(pp.get("candidate_htsno")),
                 "general_rate": pp.get("general_rate"),
                 "heading_general_rates": pp.get("heading_general_rates"),
                 "as_of": pp.get("as_of"),
@@ -277,10 +350,14 @@ def build_curated_pack(picks, trends, passports, recalls, rising, today):
                 "keywords": rc.get("keywords"),
                 "as_of": recalls.get("generated"),
             }
+        kw_1688 = p.get("cnKeyword") or p.get("q1688") or p.get("search1688") or ""
+        fleet_pages = ["https://source.agiscorecard.com/sourcing-margins"]
+        if os.path.isfile(os.path.join(SITE, "hts", f"{pid}.html")):
+            fleet_pages.append(f"https://source.agiscorecard.com/hts/{pid}")
         take = [
             f"Conservative gross multiple {cons_mult}x (worst landed ${worst_landed} vs low retail ${lo_ret}); optimistic {opt_mult}x (best landed ${best_landed} vs high retail ${hi_ret}).",
             f"First-order goods cash estimate: ${first_order_goods:,.0f} at MOQ {moq} (before duty, freight, lab testing, and inspection).",
-            f"1688 Chinese factory search keyword: {p.get('q1688') or p.get('search1688') or 'n/a'} · compliance difficulty: {((p.get('compliance') or {}).get('difficulty') or 'n/a')}.",
+            f"1688 Chinese factory search keyword: {kw_1688 or 'n/a'} · compliance difficulty: {((p.get('compliance') or {}).get('difficulty') or 'n/a')}.",
         ]
         if duty_stack.get("status") == "usitc":
             take.append(f"USITC candidate HTS {duty_stack.get('candidate_htsno')} general rate {duty_stack.get('general_rate')} (as of {duty_stack.get('as_of')}).")
@@ -301,13 +378,13 @@ def build_curated_pack(picks, trends, passports, recalls, rising, today):
                     "reddit_search": "https://www.reddit.com/search/?q=" + str(p.get("trendQuery") or p.get("name") or "").replace(" ", "+"),
                 },
             },
-            "supply": {"already_built": [], "fleet_pages": ["https://source.agiscorecard.com/sourcing-margins"]},
+            "supply": {"already_built": [], "fleet_pages": fleet_pages},
             "matched_pick": {
                 "id": pid,
                 "name": p.get("name"),
                 "track": p.get("track"),
                 "tier": p.get("tier"),
-                "q1688": p.get("q1688") or p.get("search1688") or "",
+                "q1688": kw_1688,
                 "price1688": p.get("price1688"),
                 "priceAlibaba": p.get("priceAlibaba"),
                 "retailPrice": p.get("retailPrice"),

@@ -221,4 +221,38 @@ h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
 .tds-ftc-micro { font-size: .72rem; color: #64748b; margin: 6px 0 0; text-align: center; }
 .us-asin-verified { font-size: .73rem; color: #64748b; margin: 9px 0 0; overflow-wrap: anywhere; }
 
+/* ---------- Compact Above-the-Fold Verified US Amazon Quick-Check Strip ---------- */
+html, body { overflow-x: clip; }
+.us-quick-shop { margin: 14px 0 18px; padding: 12px 14px; border: 1px solid #cbd5e1; border-top: 3px solid #0f172a; border-radius: 12px; background: #f8fafc; max-width: 100%; min-width: 0; }
+.us-quick-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.us-quick-head strong { font-size: .9rem; line-height: 1.3; color: #0f172a; }
+.us-quick-disclosure { font-size: .74rem; line-height: 1.4; color: #475569; }
+.us-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.us-quick-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; min-width: 0; }
+.us-quick-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.us-quick-title { font-size: .84rem; font-weight: 700; line-height: 1.25; color: #0f172a; overflow-wrap: anywhere; }
+.us-quick-tag { font-size: .68rem; font-weight: 700; line-height: 1.2; padding: 2px 6px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; white-space: nowrap; }
+.us-quick-tag.is-official { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.us-quick-shop a.amz-cta, .us-quick-shop .button.amz-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e11d48; background: #e11d48; color: #fff; font-size: .8rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.us-quick-shop a.amz-cta:hover, .us-quick-shop .button.amz-cta:hover { background: #be123c; border-color: #be123c; color: #fff; text-decoration: none; }
+.us-quick-shop a.amz-cta:focus-visible, .us-quick-shop .button.amz-cta:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .us-quick-shop { padding: 9px 10px; margin: 10px 0 12px; }
+  .us-quick-head { margin-bottom: 6px; }
+  .us-quick-grid { grid-template-columns: 1fr; gap: 6px; }
+  .us-quick-item { flex-direction: row; align-items: center; padding: 7px 10px; }
+  .us-quick-shop a.amz-cta, .us-quick-shop .button.amz-cta { width: auto; min-width: 132px; flex-shrink: 0; font-size: .78rem; padding: 8px 10px; }
+  section:has(.us-quick-shop) { padding-top: 18px; }
+  .prose:has(.us-quick-shop) h1 { font-size: 1.65rem; line-height: 1.12; margin-bottom: 8px; }
+  .prose:has(.us-quick-shop) > p.meta { font-size: .84rem; line-height: 1.38; margin: 6px 0 10px; }
+  .collector-hero:has(.us-quick-shop) { padding-top: 18px; }
+  .collector-hero:has(.us-quick-shop) .eyebrow { margin-bottom: 8px; }
+  .collector-hero:has(.us-quick-shop) .lead { font-size: .95rem; line-height: 1.4; margin: 8px 0 10px; }
+}
+@media (max-width: 390px) {
+  .us-quick-item { flex-direction: column; align-items: stretch; gap: 6px; }
+  .us-quick-meta { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+  .us-quick-shop a.amz-cta, .us-quick-shop .button.amz-cta { width: 100%; min-width: 0; }
+}
+
 

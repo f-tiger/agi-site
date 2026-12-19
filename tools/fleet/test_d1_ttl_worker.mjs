@@ -59,7 +59,7 @@ test('handleD1TtlRequest enforces POST, secret configuration, bearer auth, rollu
   );
   assert.equal(rUnauth.status, 401);
 
-  // 2. Dry run leaves tables untouched
+  // 2. Dry run defaults to zero full-table COUNT(*) scans (null counts), leaves tables untouched
   const rDry = await handleD1TtlRequest(
     new Request('https://baipiaoji.com/api/d1-ttl', {
       method: 'POST',
@@ -74,14 +74,31 @@ test('handleD1TtlRequest enforces POST, secret configuration, bearer auth, rollu
   const dryBody = await rDry.json();
   assert.equal(dryBody.ok, true);
   assert.equal(dryBody.results[0].rows_deleted, 0);
-  assert.equal(dryBody.results[0].expired_rows_before, 2);
+  assert.equal(dryBody.results[0].before_rows, null);
+  assert.equal(dryBody.results[0].expired_rows_before, null);
+  assert.equal(dryBody.results[0].days_selected, 1);
+
+  // 2b. Explicit include_counts returns exact before/expired counts for manual audits
+  const rDryCounts = await handleD1TtlRequest(
+    new Request('https://baipiaoji.com/api/d1-ttl', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dry_run: true, include_counts: true }),
+    }),
+    { D1_TTL_CRON_SECRET: secret },
+    'baipiaoji-hits',
+    d1,
+  );
+  assert.equal(rDryCounts.status, 200);
+  const dryCountsBody = await rDryCounts.json();
+  assert.equal(dryCountsBody.results[0].expired_rows_before, 2);
 
   // 3. Apply rolls up daily aggregates, deletes expired rows, preserves recent & protected tables
   const rApply = await handleD1TtlRequest(
     new Request('https://baipiaoji.com/api/d1-ttl', {
       method: 'POST',
       headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ apply: true }),
+      body: JSON.stringify({ apply: true, include_counts: true }),
     }),
     { D1_TTL_CRON_SECRET: secret },
     'baipiaoji-hits',
@@ -96,7 +113,7 @@ test('handleD1TtlRequest enforces POST, secret configuration, bearer auth, rollu
   assert.equal(sqlite.prepare("SELECT SUM(n) AS s FROM bot_daily_archive WHERE bot='gptbot'").get().s, 42);
   assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM submissions').get().c, 1);
 
-  // 4. Rerun is idempotent 0-delete no-op
+  // 4. Rerun is idempotent 0-delete no-op (and skips COUNT(*) by default)
   const rAgain = await handleD1TtlRequest(
     new Request('https://baipiaoji.com/api/d1-ttl', {
       method: 'POST',
@@ -110,5 +127,6 @@ test('handleD1TtlRequest enforces POST, secret configuration, bearer auth, rollu
   assert.equal(rAgain.status, 200);
   const againBody = await rAgain.json();
   assert.equal(againBody.results[0].rows_deleted, 0);
+  assert.equal(againBody.results[0].after_rows, null);
   assert.equal(againBody.results[1].rows_deleted, 0);
 });

@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://source.agiscorecard.com/packs">
   <meta property="og:title" content="Opportunity Packs — SourceRadar">
   <meta property="og:url" content="https://source.agiscorecard.com/packs">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"SourceRadar Opportunity Pack (31-SKU Sourcing & Tariff Dossiers)","description":"Downloadable JSON + Excel/Sheets CSV pack of 31 dated China-to-US/EU sourcing dossiers with 1688 spreads, USITC HTS & Section 301 duty stacks, and CPSC 12-month recall radar.","brand":{"@type":"Brand","name":"SourceRadar"},"url":"https://source.agiscorecard.com/packs","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://source.agiscorecard.com/packs"}},{"@type":"Dataset","name":"SourceRadar 2026-W51 US Tariff & 1688 Landed-Cost Sourcing Dataset","description":"31 dated consumer-goods sourcing dossiers comparing 1688 factory prices, Alibaba wholesale bands, worst-case 2026 US tariff stacks (33%-40%), USITC HTS rates, and CPSC recall counts.","url":"https://source.agiscorecard.com/packs","creator":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/sample.json","name":"Free Live Sample Dossier (JSON)"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com/packs/sample-2026-W51.csv","name":"Free 10-SKU Tariff & Landed-Cost Sample (CSV)"}]}]}</script>
-  <style>.dossier{border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}.dossier h3{margin:.2rem 0 .6rem}.dossier ul{margin:.3rem 0 .6rem 1.1rem}.muted{opacity:.7}.buy{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:600;text-decoration:none}.buy[aria-disabled="true"]{background:#999;pointer-events:none}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"SourceRadar Opportunity Pack (31-SKU Sourcing & Tariff Dossiers)","description":"Downloadable JSON + Excel/Sheets CSV pack of 31 dated China-to-US/EU sourcing dossiers with 1688 spreads, USITC HTS & Section 301 duty stacks, and CPSC 12-month recall radar.","brand":{"@type":"Brand","name":"SourceRadar"},"url":"https://source.agiscorecard.com/packs","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://source.agiscorecard.com/packs"}},{"@type":"Dataset","name":"SourceRadar 2026-W51 US Tariff & 1688 Landed-Cost Sourcing Dataset","description":"31 dated consumer-goods sourcing dossiers comparing 1688 factory prices, Alibaba wholesale bands, worst-case 2026 US tariff stacks (33%-40%), USITC HTS rates, and CPSC recall counts.","url":"https://source.agiscorecard.com/packs","dateModified":"2026-12-19","isBasedOn":"https://source.agiscorecard.com/hts","creator":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/sample.json","name":"Free Live Sample Dossier (JSON)"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com/packs/sample-2026-W51.csv","name":"Free 10-SKU Tariff & Landed-Cost Sample (CSV)"}]}]}</script>
+  <style>main a,section a,footer a{color:#7cc0ff}.dossier{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;overflow-wrap:anywhere}.dossier h3{margin:.2rem 0 .6rem}.dossier ul{margin:.3rem 0 .6rem 1.1rem}.dossier code{color:#f5b942}.muted{color:var(--text-dim);opacity:.9}.pack-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:1rem}.buy,.pack-sec,.pack-gold{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1.15rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.94rem;text-align:center}.buy{background:#f5b942;color:#0b0f17}.buy[aria-disabled="true"]{background:#667085;color:#e5e7eb;pointer-events:none}.pack-sec{border:1px solid rgba(255,255,255,.26);background:var(--card);color:#f3f4f6}.pack-gold{border:1px solid rgba(245,185,66,.55);background:rgba(245,185,66,.12);color:#f5b942}.pick-banner{margin:.75rem 0 0;padding:.75rem 1rem;border-radius:10px;border:1px solid rgba(62,207,142,.45);background:rgba(62,207,142,.08);color:#e8edf4;font-size:.92rem}.pack-list{padding-left:1.25rem;display:flex;flex-direction:column;gap:.55rem}@media (max-width:640px){.buy,.pack-sec,.pack-gold{width:100%;box-sizing:border-box}}</style>
 </head>
 <body>
   <header class="site-header">
@@ -34,30 +34,32 @@
       three-tier pricing (1688 vs Alibaba vs retail), copy-paste Chinese 1688 search keywords, conservative vs. optimistic landed-cost
       multiples under 2026 tariffs, official <strong>USITC HTS candidate duty rates + Section 301 lookup</strong>, <strong>CPSC 12-month recall
       counts</strong>, MOQ cash requirements, and compliance checklists. Derived data only — every dossier dated.</p>
+      <p class="pick-banner" id="pickBanner" hidden></p>
       <p class="hero-sub muted" id="packStatus">Checking availability…</p>
-      <p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="pack-ctas" data-sr-inline-checkout="1">
         <a class="buy" id="buyBtn" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy the Current Pack ($29 · Card / Apple Pay)</a>
-        <a href="/packs/sample-2026-W51.csv" download style="display:inline-block;padding:.65rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.22);font-weight:600;text-decoration:none;font-size:.9rem">Download Free 10-SKU Sample CSV &darr;</a>
-        <span class="muted" id="priceNote"></span>
-        <a href="/tradetwin#pricing" style="font-size:.92rem;font-weight:600">Are you an OEM exporter? See the $39 TradeTwin 50-SKU Pass &rarr;</a>
-      </p>
+        <a class="pack-gold" id="tradetwinBtn" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B 50-SKU TradeTwin Pass ($39)</a>
+        <a class="pack-sec" id="csvSampleBtn" href="/packs/sample-2026-W51.csv" download>Download Free 10-SKU Sample CSV &darr;</a>
+        <a class="pack-sec" id="jsonSampleBtn" href="/packs/sample.json">Preview Sample JSON</a>
+      </div>
+      <p class="muted" style="margin-top:.65rem;font-size:.9rem"><span id="priceNote"></span> <a href="/tradetwin#pricing">OEM exporter? Explore TradeTwin free 1–3 SKU tool &rarr;</a> &middot; <a href="/hts">Browse 20 HTS &amp; §301 Tear-Down Calculators &rarr;</a></p>
     </div>
   </section>
 
   <section class="container" style="padding:1.5rem 0">
     <h2>What is inside (free sample below is a real item from the live pack)</h2>
-    <ul>
+    <ul class="pack-list">
       <li><strong>31 structured sourcing dossiers (JSON + UTF-8 CSV)</strong>: open straight in Excel or Google Sheets with Chinese 1688 factory search terms, 3-tier price bands, MOQ, and first-order goods cash.</li>
-      <li><strong>Official USITC HTS &amp; Section 301 duty passport</strong>: candidate HTS headings, general duty rates, and Section 301 flags joined directly from official USITC exports (always confirm final 10-digit code with a licensed customs broker).</li>
+      <li><strong>Official USITC HTS &amp; Section 301 duty passport</strong>: candidate HTS headings, general duty rates, and Section 301 flags joined directly from official USITC exports — cross-check 20 categories interactively in our <a href="/hts">HTS &amp; Section 301 Tear-Down Matrix</a> (always confirm final 10-digit code with a licensed customs broker).</li>
       <li><strong>Official CPSC 12-month recall radar</strong>: matching safety-recall counts and dates per product category so you avoid compliance traps before wiring a deposit.</li>
-      <li><strong>Google Trends momentum &amp; margin spread math</strong>: conservative (worst landed vs. low retail) and optimistic multiples computed deterministically from the published dataset — zero AI prose, zero invented facts.</li>
+      <li><strong>Google Trends momentum &amp; margin spread math</strong>: conservative (worst landed vs. low retail) and optimistic multiples computed deterministically from the published dataset — zero AI prose, zero invented facts. Compare all 31 picks on <a href="/sourcing-margins">Sourcing Margins</a>.</li>
     </ul>
     <h2>What is not inside</h2>
     <p>No pay-to-play supplier listings, no Reddit post text, no fake Amazon sales estimates, no guarantees. A dossier is evidence, not a verdict; the importing decision and its compliance stay with you.</p>
     <h2>Sample dossier</h2>
     <div id="sample" class="dossier"><p class="muted">Loading sample…</p></div>
     <h2>How buying works</h2>
-    <ol>
+    <ol class="pack-list">
       <li><strong>Card / Apple Pay checkout via Creem</strong> (Merchant of Record — tax-inclusive one-time payment, zero subscription). You are redirected back to your private delivery page with your verified checkout ID.</li>
       <li>The page exchanges it for an access token stored only in your browser; both the structured <strong>JSON pack</strong> and an <strong>Excel/Sheets CSV export</strong> unlock instantly.</li>
       <li>Digital goods, delivered immediately. If the download fails or anything looks wrong, reply to your Creem receipt for a prompt refund.</li>
@@ -67,12 +69,39 @@
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
+    function ev(n, l) {
+      try {
+        var b = JSON.stringify({ n: n, l: (l || "").slice(0, 80), v: 0, p: location.pathname });
+        navigator.sendBeacon ? navigator.sendBeacon("/e", b) : fetch("/e", { method: "POST", body: b, keepalive: true });
+      } catch (e) {}
+    }
+    var HTS_SLUGS = { "led-mask":1,"pet-fountain":1,"pet-feeder":1,"litter-box":1,"robot-pet":1,"solar-storage":1,"smart-plug":1,"spin-scrubber":1,"carpet-cleaner":1,"flip-straw-bottle":1,"heatless-curler":1,"hair-dryer":1,"massage-gun":1,"leg-boots":1,"solar-camp-lights":1,"moon-chair":1,"blender-bottle":1,"veg-chopper":1,"cable-powerbank":1,"cosmetic-organizer":1 };
+    var pickParam = "";
+    try {
+      var rawPick = new URLSearchParams(location.search).get("pick") || "";
+      if (/^[a-z0-9-]{2,40}$/.test(rawPick)) pickParam = rawPick;
+    } catch (e) {}
+    var tag = pickParam ? "packs:pick:" + pickParam : "packs";
+    if (pickParam && $("pickBanner")) {
+      var bHtml = "Selected pick: <strong>" + esc(pickParam) + "</strong> &mdash; included inside the 31-SKU Opportunity Pack below.";
+      if (HTS_SLUGS[pickParam]) {
+        bHtml += " <a href=\"/hts/" + encodeURIComponent(pickParam) + "\" id=\"pickHtsLink\">Open its HTS &amp; §301 Tear-Down Calculator &rarr;</a>";
+      }
+      $("pickBanner").innerHTML = bHtml;
+      $("pickBanner").hidden = false;
+      var pLink = $("pickHtsLink");
+      if (pLink) pLink.addEventListener("click", function () { ev("matrix_bridge_click", "packs_banner_hts:" + pickParam); });
+    }
+    if ($("buyBtn")) $("buyBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":creem_pack_direct"); });
+    if ($("tradetwinBtn")) $("tradetwinBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":creem_tradetwin_direct"); });
+    if ($("csvSampleBtn")) $("csvSampleBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":sample_csv"); });
+    if ($("jsonSampleBtn")) $("jsonSampleBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":sample_json"); });
     fetch("/api/pack/status").then(function (r) { return r.json(); }).then(function (s) {
       if (s.configured && s.payment_link && (/^\/(?!\/)/.test(s.payment_link) || /^https:\/\//.test(s.payment_link))) {
         $("buyBtn").href = s.payment_link;
         $("buyBtn").removeAttribute("aria-disabled");
         var priceText = s.price_cents ? (s.currency || "USD") + " " + (s.price_cents / 100).toFixed(2) : "USD 29.00";
-        $("priceNote").textContent = priceText + " one-time · latest pack " + (s.latest || "ready");
+        $("priceNote").textContent = priceText + " one-time · latest pack " + (s.latest || "ready") + " ·";
         $("packStatus").textContent = s.latest ? "Live instant delivery: pack " + s.latest + " (31 dated dossiers, JSON + CSV)." : "Checkout is open; pack publishes when dossiers clear the bar.";
       } else {
         $("packStatus").textContent = (s.latest ? "Latest pack built: " + s.latest + " (31 dated dossiers, JSON + CSV). " : "") + "Direct Creem checkout link above verifies live availability; free sample below is live.";
@@ -82,14 +111,21 @@
       var d = j.item || {}; var dm = d.demand || {}; var g = dm.google_rising || {}; var rr = dm.request_recurrence || {}; var mp = d.matched_pick;
       var h = "<h3>" + esc(d.headline) + "</h3>";
       h += "<p><strong>Demand</strong>: " + (g.q ? "tracked query “" + esc(g.q) + "” (" + esc(g.v) + ", track: " + esc(g.seed) + ")" : "curated pick") + ". <a rel=\"nofollow noopener\" target=\"_blank\" href=\"" + esc(rr.reddit_search) + "\">Reddit search →</a></p>";
-      if (mp) h += "<p><strong>Matched pick</strong>: " + esc(mp.name) + " — 1688 $" + esc((mp.price1688 || []).join("–")) + ", retail $" + esc((mp.retailPrice || []).join("–")) + ", spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + (mp.q1688 ? " · 1688 term: <code>" + esc(mp.q1688) + "</code>" : "") + ".</p>";
+      if (mp) {
+        h += "<p><strong>Matched pick</strong>: " + esc(mp.name) + " — 1688 $" + esc((mp.price1688 || []).join("–")) + ", retail $" + esc((mp.retailPrice || []).join("–")) + ", spread ×" + esc((mp.spread_range || []).join("–")) + ", MOQ " + esc(mp.moq) + ", compliance " + esc((mp.compliance || {}).difficulty) + (mp.q1688 ? " · 1688 term: <code>" + esc(mp.q1688) + "</code>" : "") + ".</p>";
+        if (mp.id && HTS_SLUGS[mp.id]) {
+          h += "<p><a href=\"/hts/" + encodeURIComponent(mp.id) + "\" id=\"sampleHtsLink\">Open full USITC HTS &amp; §301 Tear-Down Calculator for " + esc(mp.name) + " &rarr;</a></p>";
+        }
+      }
       h += "<ul>" + (d.our_take || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
       h += "<p class=\"muted\">Evidence dates: " + esc((d.evidence_dates || []).join(", ")) + " · duty stack: " + esc((d.duty_stack || {}).status) + " · recall radar: " + esc((d.recall_radar || {}).status) + "</p>";
       $("sample").innerHTML = h;
+      var sLink = $("sampleHtsLink");
+      if (sLink) sLink.addEventListener("click", function () { ev("matrix_bridge_click", "packs_sample_hts:" + mp.id); });
     }).catch(function () { $("sample").innerHTML = "<p class=\"muted\">No sample yet — the pipeline has not produced a dossier that clears the bar. That is the honest state, not a placeholder.</p>"; });
   })();
   </script>
-  <!-- hts-crawl-bridge:start --><section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06)"><strong>Category-by-Category USITC HTS &amp; Section 301 Tear-Downs (20 Dossiers):</strong> <a href="/hts" style="font-weight:700">Browse Full HTS Tear-Down Matrix &rarr;</a> &middot; <a href="/hts/veg-chopper">14-in-1 Vegetable Chopper (HTS 8210.00.00)</a> &middot; <a href="/hts/led-mask">Red-Light LED Therapy Mask (HTS 9018.20.00)</a> &middot; <a href="/hts/carpet-cleaner">Portable Carpet &amp; Upholstery Cleaner (HTS 8509.80.50)</a> &middot; <a href="/hts/massage-gun">Mini Massage Gun (Type-C) (HTS 9019.10.60)</a> &middot; <a href="/hts/robot-pet">Emotional Companion Robot Pet (HTS 9503.00.00)</a> &middot; <a href="/hts/spin-scrubber">Cordless Electric Spin Scrubber (HTS 8509.80.50)</a></section><!-- hts-crawl-bridge:end -->
+  <!-- hts-crawl-bridge:start --><section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;"><div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">Category-by-Category USITC HTS &amp; Section 301 Tear-Downs (20 Dossiers)</div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a href="/hts" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;">Browse Full HTS Tear-Down Matrix &rarr;</a> <a href="/packs/sample-2026-W51.csv" download style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;">Free 10-SKU Sample CSV &darr;</a> <a href="/packs" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">31-SKU Opportunity Pack ($29) &rarr;</a> <a href="/sourcing-margins" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">31-Pick Margin Spread</a> <a href="/hts/veg-chopper" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">14-in-1 Vegetable Chopper (HTS 8210.00.00)</a> <a href="/hts/led-mask" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Red-Light LED Therapy Mask (HTS 9018.20.00)</a> <a href="/hts/carpet-cleaner" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Portable Carpet &amp; Upholstery Cleaner (HTS 8509.80.50)</a> <a href="/hts/massage-gun" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Mini Massage Gun (Type-C) (HTS 9019.10.60)</a> <a href="/hts/robot-pet" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Emotional Companion Robot Pet (HTS 9503.00.00)</a> <a href="/hts/spin-scrubber" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Cordless Electric Spin Scrubber (HTS 8509.80.50)</a></div></section><!-- hts-crawl-bridge:end -->
   <footer class="site-footer"><div class="container footer-inner"><p class="footer-note">For informational purposes only — not customs, legal, tax or financial advice. Confirm classification and rates with a licensed customs broker or CBP before committing money. Brand and agency names are used nominatively.</p></div></footer>
 </body>
 </html>
