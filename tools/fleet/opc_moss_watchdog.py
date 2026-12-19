@@ -604,6 +604,8 @@ def evaluate_watchdog(
     git_timestamps: dict[str, str | None] | None = None,
     check_gh_runs: bool = False,
     cro_ops_audit: dict[str, Any] | None = None,
+    rsi_ratchet_check: dict[str, Any] | None = None,
+    rsi_pain_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     today_utc = now.astimezone(dt.timezone.utc).date().isoformat()
@@ -663,7 +665,22 @@ def evaluate_watchdog(
         else None,
     }
 
-    p0_infra = bool(infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"])
+    ratchet_doc = rsi_ratchet_check or {"ok": True, "checked_rules": 0, "failures": []}
+    ratchet_ok = bool(ratchet_doc.get("ok", True))
+    pain_doc = rsi_pain_ledger or {}
+    ranked_pains = pain_doc.get("ranked_pains") if isinstance(pain_doc.get("ranked_pains"), list) else []
+    rsi_summary = {
+        "ratchet_ok": ratchet_ok,
+        "ratchet_checked_rules": int(ratchet_doc.get("total") or ratchet_doc.get("checked_rules") or 0),
+        "ratchet_failures": ratchet_doc.get("failures") or [],
+        "top_1_pain_id": ranked_pains[0].get("pain_id") if ranked_pains and isinstance(ranked_pains[0], dict) else None,
+        "resolved_in_code_count": len(pain_doc.get("resolved_in_code") or []),
+        "deferred_cooldown_count": len(pain_doc.get("deferred_open_bet_cooldown") or []),
+    }
+
+    p0_infra = bool(
+        infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"] or (not ratchet_ok)
+    )
     emergency_takeover_authorized = bool(sla["any_stalled_48h"] or p0_infra)
 
     constitution_res = moss_const.validate_charter(
@@ -677,10 +694,13 @@ def evaluate_watchdog(
     if not constitution_res["valid"]:
         severity = "RED"
         reasons.append(f"CONSTITUTION_INVALID: {constitution_res['errors'][:2]}")
+    if not ratchet_ok:
+        severity = "RED"
+        reasons.append(f"RSI_MONOTONIC_RATCHET_BROKEN: {(ratchet_doc.get('failures') or [])[:2]}")
     if sla["any_stalled_48h"]:
         severity = "RED"
         reasons.append(f"CHAMBER_STALLED_48H: {sla['stalled_chambers_48h']}")
-    if p0_infra:
+    if infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"]:
         severity = "RED"
         reasons.append(
             f"INFRA_P0: fatal_rail={infra['fatal_payment_rail_down']}, verify_fail={infra['live_verify_fail']}, d1={infra['d1_steady_pct']}%"
@@ -728,7 +748,7 @@ def evaluate_watchdog(
     )
 
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_at": now_iso,
         "severity": severity,
         "moss_wakeup_recommended": moss_wakeup_recommended,
@@ -741,6 +761,7 @@ def evaluate_watchdog(
         "portfolio_and_regression": portfolio,
         "infra_and_workflows": infra,
         "cro_ops_audit": cro_ops_summary,
+        "rsi_company_os": rsi_summary,
     }
 
 
@@ -945,7 +966,28 @@ def selftest() -> int:
     assert r7["severity"] == "YELLOW" and r7["moss_wakeup_recommended"] is True, r7
     assert any("CRO_OPS_P0_LEAK" in x for x in r7["summary_reasons"]), r7
 
-    print("ok: opc_moss_watchdog selftest passed (7/7 scenarios)")
+    # Case 8: Broken RSI monotonic ratchet triggers RED + emergency takeover + MOSS wakeup
+    r8 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        rsi_ratchet_check={"ok": False, "checked_rules": 7, "failures": ["RATCHET-001:tampered"]},
+    )
+    assert r8["severity"] == "RED" and r8["moss_wakeup_recommended"] is True and r8["emergency_takeover_authorized"] is True, r8
+    assert any("RSI_MONOTONIC_RATCHET_BROKEN" in x for x in r8["summary_reasons"]), r8
+
+    print("ok: opc_moss_watchdog selftest passed (8/8 scenarios)")
     return 0
 
 
@@ -965,6 +1007,13 @@ def main(argv: Sequence[str]) -> int:
         "ic_supervisor_2200": _last_git_timestamp_for_pattern(ROOT, r"opc-ic|opc-v2[6-9]|opc-v3"),
         "morning_cro_0700": _last_git_timestamp_for_pattern(ROOT, r"opc-cro|v2[6-9]-cro|v27-plan|v3[0-9]-cro"),
     }
+    try:
+        from pathlib import Path
+        import opc_rsi_evolution  # noqa: WPS433
+
+        live_ratchet = opc_rsi_evolution.verify_monotonic_rsi_ratchet(Path(ROOT))
+    except Exception as exc:  # noqa: BLE001
+        live_ratchet = {"ok": False, "checked_rules": 0, "failures": [str(exc)]}
 
     report = evaluate_watchdog(
         now=now,
@@ -986,6 +1035,8 @@ def main(argv: Sequence[str]) -> int:
         git_timestamps=git_ts,
         check_gh_runs=args.check_gh_runs,
         cro_ops_audit=_read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json")),
+        rsi_ratchet_check=live_ratchet,
+        rsi_pain_ledger=_read_json(os.path.join(ROOT, "data", "rsi-company", "pain-ledger.json")),
     )
 
     if args.write:

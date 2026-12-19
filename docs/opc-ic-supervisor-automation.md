@@ -24,11 +24,12 @@
    - **(c) 真实收银崩坏（含 Creem 4 分区与 BuySomething 信用卡）或发信硬退信 `>= 6%` / 违反防封红线**：线上真实收银报错、未经清洗盲开退信停机、`DE_EU` 违背 UWG § 7 发冷邮、向白嫖计未登录 `/submit` 发邮件，或任何脚本尝试自动向 Reddit/HN 发帖/建假号；
    - **(d) 云资源硬配额枯竭（`> 80%`）或篡改放水单测门禁（`suspected_threshold_tampering_72h == true`）**。
 
-### Step 1：读取 L4 MOSS 战略宪章 + 程序化反泡沫与自动 CRO 漏损取证 + 昨日 `07:00` CRO 评级
+### Step 1：读取 L4 MOSS 战略宪章 + 程序化反泡沫、RSI 单调棘轮与自动 CRO 漏损取证 + 昨日 `07:00` CRO 评级
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，先读取 **`data/opc-moss-charter.json`**（核对 MOSS 5 引擎权重、`sre_budget_cap_pct`、`ic_calibration_note`）与 **`data/opc-moss-watchdog.json`**，再运行：
-   `python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null`
-   同时读取 `docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md` 与 `data/opc-ic-audit-input.json` 中的 `cro_ops_forensics` 及 `casebook_and_eval_memory`（查看 Top-1 Gap-to-Industry 商业化牵引引擎、`pass^7` 连续达标率与 Top-2 业界/内部记忆提醒）。
-2. **六大程序化硬核查（彻底杜绝“靠董事长人工截图才发现运营漏损”）**：
+   `python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null && python3 tools/fleet/opc_ic_audit_pack.py >/dev/null`
+   同时读取 `docs/opc-cro-ops-review.md`、`docs/opc-rsi-ceo-retrospective.md`、`docs/opc-eval-scorecard.md` 与 `data/opc-ic-audit-input.json` 中的 `cro_ops_forensics`、`rsi_company_forensics` 及 `casebook_and_eval_memory`（查看 Top-1 Gap-to-Industry 商业化牵引引擎、`pass^7` 连续达标率与 Top-2 业界/内部记忆提醒）。
+2. **七大程序化硬核查（彻底杜绝“靠董事长人工截图才发现运营漏损”与“重复翻烧饼”）**：
+   - **RSI 单调棘轮与防重复冷却锁核查（`rsi_company_forensics`）**：凡 `ratchet_ok == false`（破坏 `data/rsi-company/rsi-eval-ratchet.json` 已固化的历史复盘与变现锚点），**严禁给昨日 CRO 打 `A` 级并强制首条修复**；签发 `mandatory_next_focus` 时严禁重复指派 `resolved_in_code` 已完工项或 `deferred_open_bet_cooldown`（7 天开放赌注观察期）内的项目，且任何新页面/新实验必满足 `expected_14d_human_exposures >= 15` 并挂载已有流量母体；
    - **自动 CRO 盲区硬拦截（`cro_ops_forensics.cro_blind_spot_guard`）**：凡 `p0_critical > 0`（如最新 Short 未同步至 `/go.html`、商业 Short 落地页 `0` 条 `/dp/`、发稿后 `deploy-getecoback.yml` 失败断流、或收银轨故障）未修补，**严禁给昨日 CRO 打 `A` 级**，并必须在 `mandatory_next_focus` 首条强令次日 `07:00` CRO 清零该 `P0` 漏损（同时核查 `P1` 项如德站 `/dp/` 点击占比 `<50%`、BuySomething 周 CSV 过期、BPJ 提交后 CTR `<2%`、SiteReady 结账前流失与美站 0 点击）；
    - **MOSS 反橡皮图章与防滥冻结核查**：严格执行 `data/opc-moss-charter.json` 的 `ic_calibration_note`——冷启动宽限期结束后，若 5 引擎连续 5 日零先行增长且无真金白银突破，严禁顺手给昨日 CRO 打 `A`；未触碰 4 条真死线严禁签发全局 `SAMPLE_LOCK_HOLD`；
    - **程序化 `<=20%` SRE 红线裁决**：直接核对 `data/opc-ic-audit-input.json` 中 **`git_forensics.cro_sre_cap_24h`**：若 `sre_cap_violated_24h == true`（且无收银/配额 P0 故障），**昨日 CRO 最高评级强制锁死 `C`**！严禁放水。
@@ -48,13 +49,13 @@
 3. **拷问 3（零注册分发与防封红线）**：是否充分利用了已接通的零注册杠杆（6h Telegram 雷达、每日 `community_combat_desk.py`、Google GSC 抓取枢纽、GEO Dataset CSV、里程碑 GitHub Release/Topics、MCP Registry 同步、`17:00 UTC` 德区 Shorts），同时严格做到 **0 自动发帖、0 假号、0 非黄金时段乱触 Shorts、0 违规冷邮**？
 4. **拷问 4（零工程甩锅 CEO）**：`owner_high_roi_blockers` 中严禁出现任何代码、JSON、CLI 或 GitHub Actions 任务（由 `opc_ic_audit_pack.py --selftest` 正则强拦截）。
 
-### Step 3：签发 V32 军令、归档每日结果集与刷新双锚点计分卡并推送 `[skip ci]`
-1. 签发 `directive_mode = "REVENUE_FIRST_CONVERSION_UNLOCK"`（除非触碰 4 条真死线），写清次日 `07:00` CRO 的 **`<=20%` 清障/工作流巡检项 + `>=80%` 必交 5 引擎 CRO 堵漏/爆款放大主刀**（直接绑定 `opc-cro-ops-audit.json` 中的 `P0/P1` ID）。
-2. 跑通自测、追加当日结果集（自动回填 `T+7d/T+14d` 滞后结果与案例候选）、并执行 40 题 CI 回归门禁 + 刷新 Gap-to-Industry 计分卡：
-   `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_ic_audit_pack.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --selftest && python3 tools/fleet/opc_eval_record.py --record-daily && python3 tools/fleet/opc_eval_runner.py --mode ci --mode online`
+### Step 3：签发 V33.2 军令、归档每日结果集与刷新双锚点计分卡并推送 `[skip ci]`
+1. 签发 `directive_mode = "REVENUE_FIRST_CONVERSION_UNLOCK"`（除非触碰 4 条真死线），写清次日 `07:00` CRO 的 **`<=20%` 清障/工作流巡检项 + `>=80%` 必交 5 引擎 CRO 堵漏 / RSI Top-1 `CashEVScore` 变现主刀**（直接绑定 `opc-cro-ops-audit.json` `P0/P1` ID 与 `rsi_company_forensics.top_1_pain_id`）。
+2. 跑通自测、追加当日结果集（自动回填 `T+7d/T+14d` 滞后结果与案例候选）、并执行 RSI 棘轮 + 40 题 CI 回归门禁 + 刷新 Gap-to-Industry 计分卡：
+   `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_ic_audit_pack.py --selftest && python3 tools/fleet/opc_okr_reconcile.py --selftest && python3 tools/fleet/opc_eval_record.py --record-daily && python3 tools/fleet/opc_eval_runner.py --mode ci --mode online`
    （每周日顺手复核 `data/opc-eval/cases/candidates.json`，将新发生的胜负破零/爆款模式/回归事故晋升入 `data/opc-eval/cases/index.json` 并运行 `opc_casebook.py --render-markdown`。）
 3. 推送 `main`：
-   `python3 tools/fleet/opc_git_ship.py --repo . --role opc-ic --message "chore(opc-ic): issue V32 CRO-ops audited directive & eval scorecard YYYY-MM-DD [skip ci]" --paths data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/opc-ic-directive.json docs/opc-ic-board-memo.md data/opc-ic-audit-input.json data/opc-okr-ledger.json data/opc-eval/results/episodes.jsonl data/opc-eval/results/bet-outcomes.jsonl data/opc-eval/cases/candidates.json data/opc-eval/scorecard-latest.json docs/opc-eval-scorecard.md --post-rebase-cmd "python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null"`
+   `python3 tools/fleet/opc_git_ship.py --repo . --role opc-ic --message "chore(opc-ic): issue V33.2 CRO-ops & RSI-ratchet audited directive & eval scorecard YYYY-MM-DD [skip ci]" --paths data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/opc-ic-directive.json docs/opc-ic-board-memo.md data/opc-ic-audit-input.json data/opc-okr-ledger.json data/opc-eval/results/episodes.jsonl data/opc-eval/results/bet-outcomes.jsonl data/opc-eval/cases/candidates.json data/opc-eval/scorecard-latest.json docs/opc-eval-scorecard.md --post-rebase-cmd "python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null"`
 
 ### Step 4：呈递 6 行《晚间红蓝军 5 引擎变现与 CRO 漏损督战卡》
 1. 【昨日 CRO 赚钱评级】评级（`A/B/C/VETO`）+ `cro_sre_cap_24h` 判定 + `cro_blind_spot_guard`（`P0/P1` 漏损数）+ `pass^7` & 40 题门禁状态；

@@ -65,6 +65,33 @@
       "check_type": "must_contain",
       "pattern": "[deploy]",
       "rationale": "Round 2 CI post-mortem: deploy-baipiaoji.yml skips push deployment unless head commit contains [deploy]."
+    },
+    {
+      "rule_id": "RATCHET-008",
+      "added_in_round": "tri-cameral-unification",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-rainmaker-automation.md",
+      "check_type": "must_contain",
+      "pattern": "opc_rsi_pain_miner.py",
+      "rationale": "21:00 Rainmaker daily automation must run V33.2 RSI pain miner so resolved_in_code and 7d cooldown locks embed into playbook."
+    },
+    {
+      "rule_id": "RATCHET-009",
+      "added_in_round": "tri-cameral-unification",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-ic-supervisor-automation.md",
+      "check_type": "must_contain",
+      "pattern": "rsi_company_forensics",
+      "rationale": "22:00 IC Supervisor daily automation must audit RSI monotonic ratchet and open-bet cooldowns."
+    },
+    {
+      "rule_id": "RATCHET-010",
+      "added_in_round": "tri-cameral-unification",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-daily-automation.md",
+      "check_type": "must_contain",
+      "pattern": "rsi-ceo-orchestrator",
+      "rationale": "07:00 Morning CRO daily automation must load rsi-ceo-orchestrator and inherit v2+ evolved company subagents."
     }
   ]
 }

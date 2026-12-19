@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "generated_at": "2026-12-19T05:33:31Z",
+  "schema_version": 3,
+  "generated_at": "2026-12-19T06:54:10Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -8,7 +8,7 @@
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+    "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
@@ -19,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-19T03:53:27Z",
-        "age_hours": 1.67,
+        "last_seen_utc": "2026-12-19T06:54:04Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-18T14:07:24Z",
-        "age_hours": 15.44,
+        "age_hours": 16.78,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T23:06:00Z",
-        "age_hours": 6.46,
+        "age_hours": 7.8,
         "status": "HEALTHY"
       }
     },
@@ -94,10 +94,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 16.48,
+    "combat_desk_age_hours": 17.83,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.1d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 8,
@@ -110,25 +110,23 @@
     "d1_steady_pct": 54.0,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": []
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 5,
-        "failed_workflows": []
-      },
+      "checked": false,
       "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-19T05:33:29Z",
+    "generated_at": "2026-12-19T06:54:02Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,
     "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
+  },
+  "rsi_company_os": {
+    "ratchet_ok": true,
+    "ratchet_checked_rules": 10,
+    "ratchet_failures": [],
+    "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+    "resolved_in_code_count": 3,
+    "deferred_cooldown_count": 1
   }
 }

@@ -73,6 +73,40 @@ def build_casebook_eval_memory(root_dir: str = ROOT) -> dict[str, Any]:
         "relevant_casebook_reminders": reminders,
     }
 
+
+def build_rsi_company_forensics(root_dir: str = ROOT) -> dict[str, Any]:
+    """Loads V33.2 RSI Company-OS monotonic ratchet check, AST-resolved pains, 7d open-bet cooldowns, and active squad."""
+    from pathlib import Path
+
+    pain_doc = _read_json(os.path.join(root_dir, "data", "rsi-company", "pain-ledger.json"))
+    dag_doc = _read_json(os.path.join(root_dir, "data", "rsi-company", "daily-execution-dag.json"))
+    mem_doc = _read_json(os.path.join(root_dir, "data", "rsi-company", "rsi-memory.json"))
+    try:
+        import opc_rsi_evolution  # noqa: WPS433
+
+        ratchet_res = opc_rsi_evolution.verify_monotonic_rsi_ratchet(Path(root_dir))
+    except Exception as exc:  # noqa: BLE001
+        ratchet_res = {"ok": False, "checked_rules": 0, "failures": [str(exc)]}
+    ranked = pain_doc.get("ranked_pains") or []
+    top_pain = ranked[0] if ranked and isinstance(ranked[0], dict) else {}
+    return {
+        "ratchet_ref": "data/rsi-company/rsi-eval-ratchet.json",
+        "ratchet_ok": bool(ratchet_res.get("ok")),
+        "ratchet_checked_rules": int(ratchet_res.get("total") or ratchet_res.get("checked_rules") or 0),
+        "ratchet_failures": ratchet_res.get("failures") or [],
+        "top_1_pain_id": top_pain.get("pain_id"),
+        "top_1_cash_ev_score": top_pain.get("cash_ev_score"),
+        "resolved_in_code": pain_doc.get("resolved_in_code") or [],
+        "deferred_open_bet_cooldown": pain_doc.get("deferred_open_bet_cooldown") or [],
+        "active_cycle_roster": dag_doc.get("active_cycle_roster") or [],
+        "phase_state": (mem_doc.get("phase_state") or {}) if isinstance(mem_doc, dict) else {},
+        "ic_rsi_guard_rule": (
+            "If ratchet_ok is False, IC MUST block Grade A and mandate immediate ratchet restoration. "
+            "Never assign resolved_in_code or deferred_open_bet_cooldown items in mandatory_next_focus; "
+            "require expected_14d_human_exposures >= 15 on every new commercial bet."
+        ),
+    }
+
 HARD_VETO_RED_LINES = (
     "RED_LINE_1_PII_OR_DPP_ZERO_COOKIE_ISOLATION_BREACH",
     "RED_LINE_2_NEGATIVE_ICP_ENTERPRISE_DENYLIST_WEAKENED",
@@ -84,7 +118,8 @@ FOUNDER_GROWTH_SUBJECT_PAT = re.compile(
     r"(?:geo|seo|indexnow|sitemap|llms|outreach|drip|email|dispatcher|creem|billing|"
     r"auto-publish|auto-fulfill|bpj|asin|/dp/|winter catalog|checker|passport|bfsg|"
     r"ga4|edge-funnel|telemetry|scorecard|buysomething|sourceradar|tradetwin|dataset|"
-    r"combat desk|community.?radar|telegram|keepalive|smiski|v27|v28|v29)",
+    r"combat desk|community.?radar|telegram|keepalive|smiski|bofu|synonym|crawl.?bridge|"
+    r"rsi|opc-moss-v3[0-9]|v27|v28|v29|v3[0-9])",
     re.I,
 )
 FOUNDER_GROWTH_PATH_PAT = re.compile(
@@ -93,8 +128,10 @@ FOUNDER_GROWTH_PATH_PAT = re.compile(
     r"SiteReadyAnalytics|FleetGa4Bridge|siteready-analytics|winter-products-de|product-catalog|"
     r"apply_winter_cro|verify_asins_de|sync_asins|sites/buysomething/|community_combat_desk|"
     r"reddit_watchlist|community-radar-telegram|EuBatteryCheckoutForm|SiteChrome|"
+    r"sites/agiscorecard/(?:tools/build_home_focus\.py|index\.html|cn\.html)|"
+    r"sites/getecoback/tools/(?:build_structure|link_winter_guides|build_go_hub)\.py|"
     r"sites/thedollscout/(?:brands/smiski|rarity|collection-tracker|how-blind-boxes-work)|"
-    r"sites/baipiaoji/(?:scripts/build\.mjs|data/tools\.json))",
+    r"sites/baipiaoji/(?:scripts/build\.mjs|lib/search-results\.mjs|data/tools\.json))",
     re.I,
 )
 FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
@@ -1116,6 +1153,10 @@ def selftest() -> int:
     cb_mem = build_casebook_eval_memory(ROOT)
     assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("industry_pull_reminders") or []) == 2, cb_mem
     assert len((cb_mem.get("relevant_casebook_reminders") or {}).get("internal_guardrail_reminders") or []) == 2, cb_mem
+    rsi_for = build_rsi_company_forensics(ROOT)
+    assert rsi_for["ratchet_ok"] is True and rsi_for["ratchet_checked_rules"] >= 7, rsi_for
+    assert FOUNDER_GROWTH_SUBJECT_PAT.search("feat(opc-moss-v33.2-round1): ship E2 agiscorecard BOFU crawl bridge")
+    assert FOUNDER_GROWTH_PATH_PAT.search("sites/baipiaoji/lib/search-results.mjs")
 
     # V30 MOSS charter bounded override integration test
     sl_moss = evaluate_sample_locks_and_streetlight(
@@ -1201,6 +1242,9 @@ def main(argv: list[str]) -> int:
         moss_charter=moss_charter,
     )
 
+    rsi_forensics = build_rsi_company_forensics(ROOT)
+    ratchet_broken = not bool(rsi_forensics.get("ratchet_ok", True))
+
     cro_counts = (cro_ops_audit.get("counts") or {}) if cro_ops_audit else {}
     p0_open = int(cro_counts.get("p0_critical") or 0)
     cro_ops_forensics = (
@@ -1214,8 +1258,9 @@ def main(argv: list[str]) -> int:
             ],
             "cro_blind_spot_guard": {
                 "p0_critical_open": p0_open > 0,
-                "forbid_rubber_stamp_grade_a": p0_open > 0,
-                "rule": "If P0 CRO leaks (stale /go.html, 0 /dp/ on commercial Short landing, failed post-Short deploy, broken checkout rail) are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
+                "rsi_ratchet_broken": ratchet_broken,
+                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken,
+                "rule": "If P0 CRO leaks or RSI monotonic ratchet failures are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
             },
         }
         if cro_ops_audit
@@ -1223,7 +1268,7 @@ def main(argv: list[str]) -> int:
     )
 
     pack = {
-        "schema_version": 5,
+        "schema_version": 6,
         "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
         "moss_ceo_charter": (
@@ -1249,6 +1294,7 @@ def main(argv: list[str]) -> int:
             else None
         ),
         "cro_ops_forensics": cro_ops_forensics,
+        "rsi_company_forensics": rsi_forensics,
         "active_ic_directive": current_directive,
         "active_ic_directive_validation": validate_directive(current_directive),
         "rainmaker_playbook": rainmaker_playbook if rainmaker_playbook else None,

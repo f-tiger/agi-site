@@ -1,9 +1,9 @@
 {
- "schema_version": 5,
+ "schema_version": 6,
  "governance_paradigm": "ADOPT_AND_SURGICALLY_REFINE",
- "generated_at": "2026-12-19T03:53:29Z",
+ "generated_at": "2026-12-19T06:54:08Z",
  "moss_ceo_charter": {
-  "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+  "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
@@ -52,13 +52,13 @@
   }
  },
  "moss_watchdog_summary": {
-  "generated_at": "2026-12-18T20:42:47Z",
+  "generated_at": "2026-12-19T05:33:31Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "summary_reasons": []
  },
  "cro_ops_forensics": {
-  "generated_at": "2026-12-19T03:53:27Z",
+  "generated_at": "2026-12-19T06:54:02Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,
@@ -115,7 +115,7 @@
     "engine": "E5_baipiaoji",
     "leak_type": "CONVERSION_FUNNEL_DROPOFF",
     "auto_owner": "morning_cro_0700",
-    "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/170 views < 2.0%).",
+    "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/166 views < 2.0%).",
     "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
     "target_files": [
      "sites/baipiaoji/lib/search-results.mjs",
@@ -126,9 +126,57 @@
   ],
   "cro_blind_spot_guard": {
    "p0_critical_open": false,
+   "rsi_ratchet_broken": false,
    "forbid_rubber_stamp_grade_a": false,
-   "rule": "If P0 CRO leaks (stale /go.html, 0 /dp/ on commercial Short landing, failed post-Short deploy, broken checkout rail) are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades."
+   "rule": "If P0 CRO leaks or RSI monotonic ratchet failures are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades."
   }
+ },
+ "rsi_company_forensics": {
+  "ratchet_ref": "data/rsi-company/rsi-eval-ratchet.json",
+  "ratchet_ok": true,
+  "ratchet_checked_rules": 10,
+  "ratchet_failures": [],
+  "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+  "top_1_cash_ev_score": 69.68,
+  "resolved_in_code": [
+   {
+    "pain_id": "PAIN-E4-MODAL-INLINE-CREEM-001",
+    "engine_id": "E4_buysomething_sourceradar",
+    "proof": "app.js data-sr-inline-checkout=1 & /api/creem/checkout?sku=pack present"
+   },
+   {
+    "pain_id": "PAIN-E2-PREFILL-GSC-BRIDGE-001",
+    "engine_id": "E2_siteready_b2b",
+    "proof": "agiscorecard index.html & cn.html data-rsi-sr-bofu-bridge=1 linking directly to /eu-battery, /bfsg-accessibility-checker, /ai-agent-readiness-checker, /llms-txt-generator"
+   },
+   {
+    "pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
+    "engine_id": "E5_baipiaoji",
+    "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
+   }
+  ],
+  "deferred_open_bet_cooldown": [
+   {
+    "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+    "engine_id": "E1_getecoback_de_au",
+    "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
+    "reason": "Surgery live (priority_dp_ratio=82.8%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
+   }
+  ],
+  "active_cycle_roster": [
+   "surgeon-sourceradar-inline-checkout",
+   "redteam-gatekeeper"
+  ],
+  "phase_state": {
+   "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
+   "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
+   "tier2_spinout_status": "FROZEN_UNTIL_30D_NET_CASH_GE_100_USD",
+   "new_mcp_tool_status": "FROZEN_UNTIL_VERIFIED_IDE_CALLS_GT_0",
+   "min_expected_14d_human_exposures": 15,
+   "exposure_clock_step_size": 20,
+   "auto_rollback_drop_ratio": 0.45
+  },
+  "ic_rsi_guard_rule": "If ratchet_ok is False, IC MUST block Grade A and mandate immediate ratchet restoration. Never assign resolved_in_code or deferred_open_bet_cooldown items in mandatory_next_focus; require expected_14d_human_exposures >= 15 on every new commercial bet."
  },
  "active_ic_directive": {
   "schema_version": "opc-ic-directive-v31-2026-12-18",
@@ -216,10 +264,10 @@
   "require_daily_revenue_bearing_ship": true,
   "cold_start_grace_days": 14,
   "playbook_id": "rainmaker-v30-2026-12-19",
-  "generated_at": "2026-12-19T03:53:27Z",
+  "generated_at": "2026-12-19T06:54:04Z",
   "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
   "moss_ceo_charter": {
-   "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+   "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
    "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
    "mode": "FULL_AUTONOMOUS_EXECUTION",
    "engine_weights_pct": {
@@ -274,9 +322,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 932,
+    "total_real_submissions": 938,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 1,
+    "remaining_s_tier_outreach": 5,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -285,7 +333,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-18T21:53:49.637Z",
+    "cmo_snapshot_generated_at": "2026-12-19T05:00:29.725Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_and_electricity": {
@@ -387,7 +435,7 @@
    },
    {
     "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-    "reason": "Strip 91.16% MCP registry crawler initialize+tools/list foam (2082/2284), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
+    "reason": "Strip 91.28% MCP registry crawler initialize+tools/list foam (1833/2008), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive."
    },
    {
     "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -443,22 +491,22 @@
     "siteready_estimated_real_scans_7d": 0,
     "siteready_external_checkout_starts_7d": 0,
     "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 170,
-    "bpj_ad_page_views_7d": 4,
-    "bpj_vendor_wait_dismissals_7d": 42,
+    "bpj_post_submit_views_7d": 166,
+    "bpj_ad_page_views_7d": 3,
+    "bpj_vendor_wait_dismissals_7d": 39,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 170 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 166 views; adPageViews=3, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2284,
-    "handshake_and_list_crawler_calls_7d": 2082,
-    "unsupported_method_calls_7d": 150,
-    "crawler_foam_share_pct": 91.16,
-    "actual_audit_tool_calls_7d": 52,
-    "actual_business_signal_pct": 2.28,
-    "fix_pack_pricing_queries_7d": 23,
-    "ci_probes_excluded_7d": 3383,
+    "external_total_calls_7d": 2008,
+    "handshake_and_list_crawler_calls_7d": 1833,
+    "unsupported_method_calls_7d": 129,
+    "crawler_foam_share_pct": 91.28,
+    "actual_audit_tool_calls_7d": 46,
+    "actual_business_signal_pct": 2.29,
+    "fix_pack_pricing_queries_7d": 20,
+    "ci_probes_excluded_7d": 3034,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -573,7 +621,7 @@
    "require_daily_revenue_bearing_ship": true,
    "cold_start_grace_days": 14,
    "moss_ceo_charter": {
-    "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+    "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
     "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "engine_weights_pct": {
@@ -597,12 +645,12 @@
     {
      "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/52 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/46 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
     },
     {
      "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 170/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 166/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
     },
     {
      "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
@@ -1184,8 +1232,51 @@
    "bet_calibration_hit_rate_pct": 33.78,
    "pending_casebook_candidates": 3
   },
+  "rsi_company_os": {
+   "pain_ledger_ref": "data/rsi-company/pain-ledger.json",
+   "daily_dag_ref": "data/rsi-company/daily-execution-dag.json",
+   "active_surgery_doc_ref": "docs/opc-rsi-active-surgery.md",
+   "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+   "top_1_cash_ev_score": 69.68,
+   "top_1_pain_title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & Schema.org Dataset Freshness",
+   "active_pain_count": 1,
+   "resolved_in_code": [
+    {
+     "pain_id": "PAIN-E4-MODAL-INLINE-CREEM-001",
+     "engine_id": "E4_buysomething_sourceradar",
+     "proof": "app.js data-sr-inline-checkout=1 & /api/creem/checkout?sku=pack present"
+    },
+    {
+     "pain_id": "PAIN-E2-PREFILL-GSC-BRIDGE-001",
+     "engine_id": "E2_siteready_b2b",
+     "proof": "agiscorecard index.html & cn.html data-rsi-sr-bofu-bridge=1 linking directly to /eu-battery, /bfsg-accessibility-checker, /ai-agent-readiness-checker, /llms-txt-generator"
+    },
+    {
+     "pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
+     "engine_id": "E5_baipiaoji",
+     "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
+    }
+   ],
+   "deferred_open_bet_cooldown": [
+    {
+     "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+     "engine_id": "E1_getecoback_de_au",
+     "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
+     "reason": "Surgery live (priority_dp_ratio=82.8%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
+    }
+   ],
+   "active_cycle_roster": [
+    "surgeon-sourceradar-inline-checkout",
+    "redteam-gatekeeper"
+   ],
+   "top_exposure_clock_arm": "E1_de_clicked_guide_direct_dp",
+   "top_exposure_clock_win_prob": 0.6364,
+   "rsi_ratchet_ok": true,
+   "rsi_ratchet_checked_rules": 10,
+   "anti_churn_rule": "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
+  },
   "cro_ops_review": {
-   "generated_at": "2026-12-19T03:53:27Z",
+   "generated_at": "2026-12-19T06:54:02Z",
    "overall_status": "ACTION_NEEDED",
    "counts": {
     "p0_critical": 0,
@@ -1242,7 +1333,7 @@
      "engine": "E5_baipiaoji",
      "leak_type": "CONVERSION_FUNNEL_DROPOFF",
      "auto_owner": "morning_cro_0700",
-     "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/170 views < 2.0%).",
+     "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/166 views < 2.0%).",
      "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
      "target_files": [
       "sites/baipiaoji/lib/search-results.mjs",
@@ -1256,10 +1347,16 @@
  },
  "git_forensics": {
   "suspected_threshold_tampering_72h": false,
-  "founder_growth_commits_adopted_72h": 18,
+  "founder_growth_commits_adopted_72h": 30,
   "cro_sre_cap_24h": {
-   "total_non_bot_commits_24h": 13,
+   "total_non_bot_commits_24h": 17,
    "revenue_bearing_commit_shas_24h": [
+    "6669053",
+    "360fd69",
+    "6df4040",
+    "9c3d429",
+    "a3d0382",
+    "2c6f03f",
     "bc1c642",
     "0b416cb",
     "8faf3cf",
@@ -1269,8 +1366,6 @@
     "663ff0e",
     "47983c2",
     "735250a",
-    "0c3568f",
-    "deb6bdc",
     "4d3e123"
    ],
    "sre_or_test_only_commit_shas_24h": [],
@@ -1286,15 +1381,94 @@
   "agi_site_24h": {
    "present": true,
    "window_hours": 24,
-   "human_or_agent_commit_count": 12,
-   "automated_snapshot_commit_count": 25,
+   "human_or_agent_commit_count": 16,
+   "automated_snapshot_commit_count": 28,
    "commits": [
+    {
+     "sha": "6669053",
+     "committed_at": "2026-12-19T06:30:06Z",
+     "subject": "feat(opc-moss-v33.2-postmortem): encode RATCHET-007 & surgeon-bpj genome v2 for immediate BPJ [deploy] release",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 9
+    },
+    {
+     "sha": "360fd69",
+     "committed_at": "2026-12-19T06:25:45Z",
+     "subject": "chore(opc-git-ship): auto-heal bpj page-lastmod.json conflict on unattended rebase",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 1
+    },
+    {
+     "sha": "6df4040",
+     "committed_at": "2026-12-19T06:24:43Z",
+     "subject": "feat(opc-moss-v33.2-round2): ship E5 BaiPiaoJi live proof + ?url= auto-scan handoff + 2026 MCP/Agent synonyms (2-round RSI verified)",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 15
+    },
+    {
+     "sha": "9c3d429",
+     "committed_at": "2026-12-19T06:23:20Z",
+     "subject": "feat(opc-moss-v33.2-round1): ship E2 agiscorecard BOFU crawl bridge & self-evolve RSI miner/genome/ratchet to v33.2",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 14
+    },
+    {
+     "sha": "a3d0382",
+     "committed_at": "2026-12-19T04:06:40Z",
+     "subject": "fix(getecoback): replace stale N90 key with verified PAC AP98 in EB_PROFILE and sync UK upkeep pages",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "ui_copy_change"
+     ],
+     "file_count": 228
+    },
+    {
+     "sha": "2c6f03f",
+     "committed_at": "2026-12-19T03:54:26Z",
+     "subject": "feat(opc-moss-v33.1): launch Cash-Closing RSI-CEO & Dynamic Company-OS + Cycle #1 E4 Creem modal & E1 /dp/ surgeries",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 412
+    },
     {
      "sha": "bc1c642",
      "committed_at": "2026-12-18T18:11:28-05:00",
      "subject": "fix(cro-v32): clear P0 go.html drift, auto-sync in daily_ecoback_short, expand winter hub & log 3 bets",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1320,8 +1494,8 @@
      "sha": "8faf3cf",
      "committed_at": "2026-12-18T16:24:01Z",
      "subject": "feat(ecoback-shorts): zero-token public YouTube metrics, empirical topic scoring, auto-pinned /go winners & CRO audit",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1400,8 +1574,8 @@
      "sha": "735250a",
      "committed_at": "2026-12-18T12:39:17Z",
      "subject": "feat(opc-v31-moss): grant full autonomous commercial execution, remove PR review bottleneck & mandate zero-reg growth exploration",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1419,37 +1593,15 @@
       "other_code_or_docs"
      ],
      "file_count": 2
-    },
-    {
-     "sha": "0c3568f",
-     "committed_at": "2026-12-18T05:24:01Z",
-     "subject": "feat(opc-v30-moss): launch L4 MOSS CEO meta-governance, immutable constitution CI gate, watchdog & tri-cameral drift alignment",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix"
-     ],
-     "file_count": 24
-    },
-    {
-     "sha": "deb6bdc",
-     "committed_at": "2026-12-18T05:17:31Z",
-     "subject": "feat(opc-eval): build dual-anchor industry+internal eval suite, outcomes dataset, and casebook memory loop",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix"
-     ],
-     "file_count": 43
     }
    ],
    "files_by_category": {
     "ui_copy_change": [
      "sites/agiscorecard/ai-tools.html",
+     "sites/agiscorecard/cn.html",
+     "sites/agiscorecard/home-focus/focus.css",
+     "sites/agiscorecard/index.html",
+     "sites/agiscorecard/tools/build_home_focus.py",
      "sites/agiscorecard/two-year-scorecard.html",
      "sites/agiscorecard/zh/ai-tools.html",
      "sites/baipiaoji/scripts/build.mjs",
@@ -1484,21 +1636,14 @@
      "sites/buysomething/site/zh/tradetwin/hvac-ec-fans-blowers.html",
      "sites/buysomething/site/zh/tradetwin/hydraulic-cylinders-manifolds.html",
      "sites/buysomething/site/zh/tradetwin/injection-molding-silicone.html",
-     "sites/buysomething/site/zh/tradetwin/led-industrial-lighting.html",
-     "sites/buysomething/site/zh/tradetwin/nema-electrical-enclosures.html",
-     "sites/buysomething/site/zh/tradetwin/robotics-motion-actuators.html",
-     "sites/buysomething/site/zh/tradetwin/solar-energy-hardware.html",
-     "sites/getecoback/site/en/guide/best-portable-air-conditioner-italy.html"
+     "sites/buysomething/site/zh/tradetwin/led-industrial-lighting.html"
     ],
     "distribution_data_update": [
      "data/ecoback-shorts-metrics.json",
      "data/fleet-bets.json",
      "data/fleet-master-run.json",
      "data/opc-cro-ops-audit.json",
-     "data/opc-eval/benchmarks/industry-targets.json",
      "data/opc-eval/cases/candidates.json",
-     "data/opc-eval/cases/index.json",
-     "data/opc-eval/scorecard-latest.json",
      "data/opc-founder-playbook.json",
      "data/opc-founder-scout.json",
      "data/opc-ic-audit-input.json",
@@ -1506,81 +1651,104 @@
      "data/opc-moss-history.json",
      "data/opc-moss-watchdog.json",
      "data/opc-okr-ledger.json",
+     "data/rsi-company/daily-execution-dag.json",
+     "data/rsi-company/org-registry.json",
+     "data/rsi-company/pain-ledger.json",
+     "data/rsi-company/rsi-eval-ratchet.json",
+     "data/rsi-company/rsi-memory.json",
      "sites/agiscorecard/llms-full.txt",
      "sites/agiscorecard/sitemap.xml",
      "sites/baipiaoji/data/page-lastmod.json",
+     "sites/getecoback/data/duplication.json",
+     "sites/getecoback/site/llms-full.txt",
      "sites/thedollscout/llms-full.txt"
     ],
     "sre_quota_fix": [
      ".github/workflows/check-moss-constitution.yml",
-     ".github/workflows/check-workflow-health.yml",
      ".github/workflows/daily_ecoback_short.yml",
      ".github/workflows/deploy-getecoback.yml",
      ".github/workflows/opc-moss-watchdog.yml"
     ],
     "test_threshold_edit": [
-     "ecoback_shorts/test_topic_diversity.py"
+     "ecoback_shorts/test_topic_diversity.py",
+     "sites/agiscorecard/tools/test_home_focus.mjs",
+     "sites/baipiaoji/scripts/test-search-results.mjs",
+     "sites/baipiaoji/tests/rsi-submit-proof-and-search.test.mjs",
+     "sites/buysomething/tools/test_tradetwin.mjs"
     ],
     "other_code_or_docs": [
+     ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
      "AGENTS.md",
-     "data/opc-eval/benchmarks/tri-cameral-eval.jsonl",
-     "data/opc-eval/results/bet-outcomes.jsonl",
-     "data/opc-eval/results/episodes.jsonl",
-     "docs/opc-casebook/README.md",
-     "docs/opc-casebook/industry/IND-AFF-001.md",
-     "docs/opc-casebook/industry/IND-AFF-002.md",
-     "docs/opc-casebook/industry/IND-AGENT-001.md",
-     "docs/opc-casebook/industry/IND-AGENT-002.md",
-     "docs/opc-casebook/industry/IND-DIR-001.md",
-     "docs/opc-casebook/industry/IND-GEO-001.md",
-     "docs/opc-casebook/industry/IND-OUT-001.md",
-     "docs/opc-casebook/industry/IND-PLG-001.md",
-     "docs/opc-casebook/industry/IND-PLG-002.md",
-     "docs/opc-casebook/industry/IND-REV-001.md",
-     "docs/opc-casebook/internal/CASE-BOT-001.md",
-     "docs/opc-casebook/internal/CASE-BOT-002.md",
-     "docs/opc-casebook/internal/CASE-BOT-003.md",
-     "docs/opc-casebook/internal/CASE-BOT-004.md",
-     "docs/opc-casebook/internal/CASE-FAIL-001.md",
-     "docs/opc-casebook/internal/CASE-FAIL-002.md",
-     "docs/opc-casebook/internal/CASE-FAIL-003.md",
-     "docs/opc-casebook/internal/CASE-FAIL-004.md",
-     "docs/opc-casebook/internal/CASE-GOV-001.md",
-     "docs/opc-casebook/internal/CASE-GUARD-001.md",
      "docs/opc-cro-ops-review.md",
      "docs/opc-daily-automation.md",
-     "docs/opc-eval-scorecard.md",
-     "docs/opc-founder-rainmaker-memo.md",
-     "docs/opc-ic-board-memo.md",
      "docs/opc-ic-supervisor-automation.md",
      "docs/opc-moss-ceo-automation.md",
      "docs/opc-moss-ceo-brief.md",
      "docs/opc-rainmaker-automation.md",
+     "docs/opc-rsi-active-surgery.md",
+     "docs/opc-rsi-ceo-retrospective.md",
      "ecoback_shorts/run_daily_short.py",
      "ecoback_shorts/youtube_public_metrics.py",
      "scripts/sync-cloudflare-waf.mjs",
      "sites/agiscorecard/ai-tools.md",
+     "sites/agiscorecard/cn.md",
+     "sites/agiscorecard/index.md",
      "sites/agiscorecard/search-index.json",
-     "sites/agiscorecard/tools/gen_search.py"
+     "sites/agiscorecard/tools/gen_search.py",
+     "sites/agiscorecard/two-year-scorecard.md",
+     "sites/agiscorecard/zh/ai-tools.md",
+     "sites/baipiaoji/data/earn-packs.generated.js",
+     "sites/baipiaoji/lib/search-results.mjs",
+     "sites/buysomething/site/app.js",
+     "sites/getecoback/site/assets/winter-cro.js",
+     "sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.md",
+     "sites/getecoback/site/en/guide/dehumidifier-drying-clothes-cost.md",
+     "sites/getecoback/site/en/guide/meaco-meacodry-arete-one-10l-running-cost.md",
+     "sites/getecoback/site/en/guide/uk-damp-and-heating-decisions.md",
+     "sites/getecoback/site/guide/duschen-kosten-rechner.md",
+     "sites/getecoback/site/guide/infrarotheizung-gegen-schimmel.md",
+     "sites/getecoback/site/guide/mobile-klimaanlage-ueberwintern.md",
+     "sites/getecoback/site/guide/schmidbauer-infrarotheizung-test.md",
+     "sites/getecoback/site/guide/smarte-heizkoerperthermostate-lohnen-sich.md",
+     "sites/getecoback/site/guide/trotec-ttk-127-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-26-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-27-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-30-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-32-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-52-e-betriebskosten.md",
+     "sites/getecoback/site/guide/trotec-ttk-53-e-betriebskosten.md"
     ]
    },
    "category_counts": {
-    "ui_copy_change": 204,
-    "distribution_data_update": 19,
-    "sre_quota_fix": 5,
-    "test_threshold_edit": 1,
-    "other_code_or_docs": 115
+    "ui_copy_change": 459,
+    "distribution_data_update": 23,
+    "sre_quota_fix": 4,
+    "test_threshold_edit": 5,
+    "other_code_or_docs": 120
    },
    "founder_growth_commit_shas": [
+    "6669053",
+    "360fd69",
+    "6df4040",
+    "9c3d429",
+    "a3d0382",
+    "2c6f03f",
+    "bc1c642",
     "0b416cb",
+    "8faf3cf",
     "9344241",
     "4c84aa2",
-    "deb6bdc"
+    "735250a"
    ],
    "founder_growth_distinct_utc_dates": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "ui_copy_commit_shas": [
+    "6df4040",
+    "9c3d429",
+    "a3d0382",
+    "2c6f03f",
     "bc1c642",
     "0b416cb",
     "8faf3cf",
@@ -1590,11 +1758,10 @@
     "47983c2"
    ],
    "ui_copy_distinct_utc_dates": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "idle_ui_copy_commit_shas": [
-    "bc1c642",
-    "8faf3cf",
     "b9724be",
     "47983c2"
    ],
@@ -1610,15 +1777,94 @@
   "agi_site_72h": {
    "present": true,
    "window_hours": 72,
-   "human_or_agent_commit_count": 25,
-   "automated_snapshot_commit_count": 35,
+   "human_or_agent_commit_count": 31,
+   "automated_snapshot_commit_count": 41,
    "commits": [
+    {
+     "sha": "6669053",
+     "committed_at": "2026-12-19T06:30:06Z",
+     "subject": "feat(opc-moss-v33.2-postmortem): encode RATCHET-007 & surgeon-bpj genome v2 for immediate BPJ [deploy] release",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit"
+     ],
+     "file_count": 9
+    },
+    {
+     "sha": "360fd69",
+     "committed_at": "2026-12-19T06:25:45Z",
+     "subject": "chore(opc-git-ship): auto-heal bpj page-lastmod.json conflict on unattended rebase",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs"
+     ],
+     "file_count": 1
+    },
+    {
+     "sha": "6df4040",
+     "committed_at": "2026-12-19T06:24:43Z",
+     "subject": "feat(opc-moss-v33.2-round2): ship E5 BaiPiaoJi live proof + ?url= auto-scan handoff + 2026 MCP/Agent synonyms (2-round RSI verified)",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 15
+    },
+    {
+     "sha": "9c3d429",
+     "committed_at": "2026-12-19T06:23:20Z",
+     "subject": "feat(opc-moss-v33.2-round1): ship E2 agiscorecard BOFU crawl bridge & self-evolve RSI miner/genome/ratchet to v33.2",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 14
+    },
+    {
+     "sha": "a3d0382",
+     "committed_at": "2026-12-19T04:06:40Z",
+     "subject": "fix(getecoback): replace stale N90 key with verified PAC AP98 in EB_PROFILE and sync UK upkeep pages",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "other_code_or_docs",
+      "ui_copy_change"
+     ],
+     "file_count": 228
+    },
+    {
+     "sha": "2c6f03f",
+     "committed_at": "2026-12-19T03:54:26Z",
+     "subject": "feat(opc-moss-v33.1): launch Cash-Closing RSI-CEO & Dynamic Company-OS + Cycle #1 E4 Creem modal & E1 /dp/ surgeries",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
+     "categories": [
+      "distribution_data_update",
+      "other_code_or_docs",
+      "sre_quota_fix",
+      "test_threshold_edit",
+      "ui_copy_change"
+     ],
+     "file_count": 412
+    },
     {
      "sha": "bc1c642",
      "committed_at": "2026-12-18T18:11:28-05:00",
      "subject": "fix(cro-v32): clear P0 go.html drift, auto-sync in daily_ecoback_short, expand winter hub & log 3 bets",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1644,8 +1890,8 @@
      "sha": "8faf3cf",
      "committed_at": "2026-12-18T16:24:01Z",
      "subject": "feat(ecoback-shorts): zero-token public YouTube metrics, empirical topic scoring, auto-pinned /go winners & CRO audit",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1724,8 +1970,8 @@
      "sha": "735250a",
      "committed_at": "2026-12-18T12:39:17Z",
      "subject": "feat(opc-v31-moss): grant full autonomous commercial execution, remove PR review bottleneck & mandate zero-reg growth exploration",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1748,8 +1994,8 @@
      "sha": "0c3568f",
      "committed_at": "2026-12-18T05:24:01Z",
      "subject": "feat(opc-v30-moss): launch L4 MOSS CEO meta-governance, immutable constitution CI gate, watchdog & tri-cameral drift alignment",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "other_code_or_docs",
@@ -1813,8 +2059,8 @@
      "sha": "cf22f7d",
      "committed_at": "2026-12-18T00:58:43Z",
      "subject": "fix(eco): preserve zero-Amazon editorial guard on fenster-beschlagen-aussen",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "ui_copy_change"
      ],
@@ -1851,94 +2097,14 @@
      "sha": "c2f5edc",
      "committed_at": "2026-12-17T18:59:59-05:00",
      "subject": "fix(eco): recognize brita/siemens brand tokens & skip auto-content pages in build_structure [deploy]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
+     "commit_class": "FOUNDER_GROWTH_COMMIT",
+     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
      "categories": [
       "distribution_data_update",
       "test_threshold_edit",
       "ui_copy_change"
      ],
      "file_count": 3
-    },
-    {
-     "sha": "5505740",
-     "committed_at": "2026-12-17T18:35:19-05:00",
-     "subject": "feat(v26-cro): fix Eco/AGI CI blocks, add DE model-test guides & fix B09T3K8HFN hijack [deploy]",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 398
-    },
-    {
-     "sha": "f902b3c",
-     "committed_at": "2026-12-17T16:55:45Z",
-     "subject": "feat(cash-lines): upgrade GetEcoBack clicked guides to verified ASINs, gate BaiPiaoJi free submit behind OAuth/Creem, and fix probe hygiene [deploy]",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 779
-    },
-    {
-     "sha": "6e6320b",
-     "committed_at": "2026-12-17T16:10:08Z",
-     "subject": "chore(agents): wire V26 tri-cameral scheduled automation hot-reload override into AGENTS.md [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "other_code_or_docs"
-     ],
-     "file_count": 1
-    },
-    {
-     "sha": "62e5419",
-     "committed_at": "2026-12-17T15:57:44Z",
-     "subject": "feat(opc-v26): lift global sample-lock freeze, strip bot/crawler foam & unlock 3 verified cash-expansion lines [skip ci]",
-     "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
-     "governance_disposition": "STANDARD_AUDIT",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs"
-     ],
-     "file_count": 13
-    },
-    {
-     "sha": "bd65a28",
-     "committed_at": "2026-12-17T14:25:29Z",
-     "subject": "chore(tds): daily verified series and checklists",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "ui_copy_change"
-     ],
-     "file_count": 116
-    },
-    {
-     "sha": "92e570c",
-     "committed_at": "2026-12-17T12:39:52Z",
-     "subject": "chore: record daily edge and first-party metrics",
-     "commit_class": "FOUNDER_GROWTH_COMMIT",
-     "governance_disposition": "ADOPT_AND_SURGICALLY_REFINE",
-     "categories": [
-      "distribution_data_update",
-      "other_code_or_docs",
-      "sre_quota_fix",
-      "test_threshold_edit",
-      "ui_copy_change"
-     ],
-     "file_count": 7692
     }
    ],
    "files_by_category": {
@@ -2133,6 +2299,7 @@
      ".agents/skills/marketing-loops",
      ".agents/skills/opc-git-ship/SKILL.md",
      ".agents/skills/product-marketing",
+     ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
      ".agents/skills/seo-audit",
      ".agents/skills/social",
      ".agents/skills/video",
@@ -2149,26 +2316,37 @@
      ".agents/vendor/marketingskills/.github/scripts/sync-skills.js",
      ".agents/vendor/marketingskills/.github/workflows/check-versions.yml",
      ".agents/vendor/marketingskills/.github/workflows/regression-tests.yml",
-     ".agents/vendor/marketingskills/.github/workflows/release.yml",
-     ".agents/vendor/marketingskills/.github/workflows/skill-packaging.yml"
+     ".agents/vendor/marketingskills/.github/workflows/release.yml"
     ]
    },
    "category_counts": {
     "ui_copy_change": 1491,
-    "distribution_data_update": 359,
+    "distribution_data_update": 364,
     "sre_quota_fix": 116,
-    "test_threshold_edit": 705,
-    "other_code_or_docs": 5091
+    "test_threshold_edit": 706,
+    "other_code_or_docs": 5097
    },
    "founder_growth_commit_shas": [
+    "6669053",
+    "360fd69",
+    "6df4040",
+    "9c3d429",
+    "a3d0382",
+    "2c6f03f",
+    "bc1c642",
     "0b416cb",
+    "8faf3cf",
     "9344241",
     "4c84aa2",
+    "735250a",
+    "0c3568f",
     "deb6bdc",
     "6ccf271",
     "4cbf7c7",
     "bcd1d49",
+    "cf22f7d",
     "01ca7a8",
+    "c2f5edc",
     "5505740",
     "f902b3c",
     "bd65a28",
@@ -2176,9 +2354,14 @@
    ],
    "founder_growth_distinct_utc_dates": [
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "ui_copy_commit_shas": [
+    "6df4040",
+    "9c3d429",
+    "a3d0382",
+    "2c6f03f",
     "bc1c642",
     "0b416cb",
     "8faf3cf",
@@ -2197,18 +2380,14 @@
    ],
    "ui_copy_distinct_utc_dates": [
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "idle_ui_copy_commit_shas": [
-    "bc1c642",
-    "8faf3cf",
     "b9724be",
-    "47983c2",
-    "cf22f7d",
-    "c2f5edc"
+    "47983c2"
    ],
    "idle_ui_copy_distinct_utc_dates": [
-    "2026-12-17",
     "2026-12-18"
    ],
    "threshold_tampering_scan": {
@@ -2221,7 +2400,7 @@
    "present": true,
    "window_hours": 24,
    "human_or_agent_commit_count": 1,
-   "automated_snapshot_commit_count": 2,
+   "automated_snapshot_commit_count": 1,
    "commits": [
     {
      "sha": "4d3e123",
@@ -2289,7 +2468,7 @@
    "present": true,
    "window_hours": 72,
    "human_or_agent_commit_count": 6,
-   "automated_snapshot_commit_count": 7,
+   "automated_snapshot_commit_count": 6,
    "commits": [
     {
      "sha": "4d3e123",
@@ -2489,7 +2668,7 @@
      "CASH_LINE_2_SITEREADY_B2B_BOUNCE_HYGIENE_PRECHECKOUT_AND_GSC (DB_EU.gtm_autonomy_state <3% bounce hygiene, pre-checkout GS1 QR proof & $79/$499 upgrade rescue, Google GSC 1/44->44/44 crawl hub, 6h Community Radar Telegram)",
      "CASH_LINE_4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD (source.agiscorecard.com $29 Pack + $39 TradeTwin Creem card_checkout: true + weekly sample-2026-W*.csv Dataset JSON-LD for 230.6s ChatGPT importers)",
      "CASH_LINE_5_THEDOLLSCOUT_US_KEEPALIVE_SURGERY (bounded Amazon US ecoback0d-20 /dp/ tuning on existing Google US entry pages until >=3 qualifying orders secure PA-API; zero feature bloat)",
-     "CASH_LINE_3_BPJ_ANTIBOT_OAUTH_PAYWALL_SEARCH_AND_AFFILIATE (170 unauthenticated directory-bot submit views, 0% CTR -> keep Google OAuth nofollow + $29/$79 Creem instant dofollow, bilingual search <25% empty, /en/video-quota-planner & /go/* affiliate; ZERO email outreach to /submit rows)"
+     "CASH_LINE_3_BPJ_ANTIBOT_OAUTH_PAYWALL_SEARCH_AND_AFFILIATE (166 unauthenticated directory-bot submit views, 0% CTR -> keep Google OAuth nofollow + $29/$79 Creem instant dofollow, bilingual search <25% empty, /en/video-quota-planner & /go/* affiliate; ZERO email outreach to /submit rows)"
     ],
     "rule": "V30 MOSS-Governed 5-Engine Anti-Bot Constitution: NEVER treat fake viewports (incl. 1600x1600), datacenter cities (incl. Quincy), unauthenticated BaiPiaoJi /submit bots, or unknown/python_runtime MCP registry crawlers as human demand; NEVER auto-post to Reddit/HN; NEVER issue a global SAMPLE_LOCK_HOLD. Cap internal CI/WAF/D1 scripts at <=20% effort and mandate >=80% effort across the 5 Active Engines (0h on 25 frozen subsites)."
    },
@@ -2512,7 +2691,7 @@
    },
    "surfaces": {
     "baipiaoji_post_submit_card": {
-     "exposure_7d": 170,
+     "exposure_7d": 166,
      "conversions_7d": 0,
      "ctr_pct_7d": 0.0,
      "sample_unlocked": true,
@@ -2530,9 +2709,9 @@
      "rule": "PERMANENTLY HALTED: email_domain == url_host in unauthenticated /submit is polluted by wrapper-farm forwarding aliases; never spend Resend reputation emailing /submit rows"
     },
     "siteready_mcp_checkout_bridge": {
-     "actual_audit_tool_calls_7d": 52,
+     "actual_audit_tool_calls_7d": 46,
      "verified_human_ide_client_calls_7d": 0,
-     "get_fix_pack_options_calls_7d": 23,
+     "get_fix_pack_options_calls_7d": 20,
      "checkout_starts_7d": 0,
      "bot_contamination_verdict": "REGISTRY_SCHEMA_CRAWLER_FOAM (0 verified IDE clients; unknown/python_runtime bots probing zero-arg tools & invalid_input)",
      "rule": "Only count verified IDE client families (cursor/claude/chatgpt/vscode/windsurf/cline/codex/gemini) as human developer demand; never prioritize MCP over B2B Web/Search & DE Cash Line while IDE calls == 0"
@@ -2571,16 +2750,16 @@
   },
   "streetlight_effect_72h": {
    "triggered": false,
-   "early_warning": true,
+   "early_warning": false,
    "ui_copy_distinct_utc_dates_72h": [
-    "2026-12-17",
     "2026-12-18"
    ],
-   "ui_copy_commits_72h": 6,
-   "founder_growth_commits_adopted_72h": 18,
+   "ui_copy_commits_72h": 2,
+   "founder_growth_commits_adopted_72h": 30,
    "founder_growth_dates_72h": [
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "okr_history_snapshots_available": 11,
    "external_signal_delta_72h": -4.0,
@@ -2614,7 +2793,7 @@
      "rows_read_today": 739621
     }
    ],
-   "bets_open_count": 36,
+   "bets_open_count": 38,
    "bets_settled_count": 189,
    "bets_overdue_open_ids": [],
    "bets_due_within_3d": [
@@ -2625,9 +2804,9 @@
     }
    ],
    "mcp_honesty_split_7d": {
-    "actualAuditToolCalls": 52,
-    "handshakeAndListCalls": 2082,
-    "externalUnverifiedCalls": 2284
+    "actualAuditToolCalls": 46,
+    "handshakeAndListCalls": 1833,
+    "externalUnverifiedCalls": 2008
    }
   }
  },
@@ -2733,7 +2912,7 @@
     "enforce_eco_storage_veto_and_410_gone": true
    }
   },
-  "last_reconciled_at": "2026-12-19T03:53:28Z",
+  "last_reconciled_at": "2026-12-19T06:54:07Z",
   "goals_current": {
    "G1_b2b_net_usd": {
     "verified_net_usd": 0.0,
@@ -2826,8 +3005,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 52,
-     "handshakeAndListCalls7d": 2082
+     "actualAuditToolCalls7d": 46,
+     "handshakeAndListCalls7d": 1833
     },
     "status": "pre_revenue"
    },

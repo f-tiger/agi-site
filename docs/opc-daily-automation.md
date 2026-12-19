@@ -26,45 +26,46 @@
 3. **红线 C — 8 条收银/联盟轨健康与 `<6%`（目标 `<3%`）退信红线**：严禁未清洗退信源盲开 `DB_EU.gtm_autonomy_state`；严禁编造未经 5 门禁验证的 Amazon ASIN 或虚假电池指标；严禁放水单测/校验断言。
 4. **红线 D — 云硬配额 `<=80%` 与零工程甩锅人类 CEO**：严守 Cloudflare D1 硬配额安全线，严禁把代码/配置/JSON/CLI/Actions 杂活甩给人类 CEO。
 
-### Step 1（耗时 `<=20%`）：拉取 MOSS 宪章、军令 + 自动 CRO 运营自检 + 双仓自动化健康巡检
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，依次读取 **`data/opc-moss-charter.json`**（L4 MOSS 5 引擎算力权重与 `cro_priority_override`）、**`data/opc-moss-watchdog.json`**、`data/opc-ic-directive.json`、`data/opc-founder-playbook.json`（含 `cro_ops_review`、`relevant_casebook_reminders` 与 `industry_gap_pull_signals`）、`docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md`、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行：
-   `python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_okr_reconcile.py`
+### Step 1（耗时 `<=20%`）：拉取 MOSS 宪章、军令、V33.2 RSI 执行 DAG + 自动 CRO 运营自检 + 双仓自动化健康巡检
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator`，依次读取 **`data/opc-moss-charter.json`**（L4 MOSS 5 引擎算力权重与 `cro_priority_override`）、**`data/opc-moss-watchdog.json`**、`data/opc-ic-directive.json`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`、`data/opc-founder-playbook.json`（含 `cro_ops_review`、`rsi_company_os`、`relevant_casebook_reminders` 与 `industry_gap_pull_signals`）、`docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md`、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行：
+   `python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_okr_reconcile.py`
    - 若 `directive_mode == "REVERT_REQUIRED"` 或 `"QUOTA_EMERGENCY"`：立即优先执行回滚或配额止血；
-   - 若 `data/opc-cro-ops-audit.json` 报出 **`p0_critical > 0`**（如隔夜 `deploy-getecoback.yml` 在 Short 发稿后失败导致 `/go.html` 断流、商业 Short 落地页 `0` 条 `/dp/`、或收银轨异常）：**第一时间列为今日最高优先级立刻闭环修复，绝不等待董事长提醒！**
-   - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产，按 MOSS 宪章权重与 `opc-cro-ops-audit.json` 漏损队列排序立即进入 Step 2！
+   - 若 `data/opc-cro-ops-audit.json` 报出 **`p0_critical > 0`** 或 `opc_rsi_evolution.py --selftest` 报出单调棘轮异常：**第一时间列为今日最高优先级立刻闭环修复，绝不等待董事长提醒！**
+   - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产（严禁重翻 `resolved_in_code` 已完工项或 `deferred_open_bet_cooldown` 7 天开放赌注观察期项），按 MOSS 宪章权重、`opc-cro-ops-audit.json` 漏损队列与 `daily-execution-dag.json` Top-1 `CashEVScore` 手术立即进入 Step 2！
 2. **双仓自动化管道自愈巡检（免除人类手工催跑）**：
    - 检查最近 24h 核心工作流状态（`gh run list`）：
      - `f-tiger/siteready-ai`：`autonomous-gtm-loop.yml`、`gtm-governance-cron.yml`、`community-radar-telegram.yml`、`round7-seo-geo-waf-cron.yml`、`autonomous-growth.yml`；
      - `f-tiger/agi-site`：`cmo-revenue-monitor.yml`、`opc-moss-watchdog.yml`、`deploy-getecoback.yml`、`daily_ecoback_short.yml`、`fleet-trends.yml`、`tds-indexnow.yml`、`sr-mcp-publish.yml`、`x-poster-cron.yml`；
    - 仅当某工作流超过调度周期停摆或因临时网络失败时才按安全频率补发 1 次（**严禁**重复触发每日发信配额，**严禁**在非 `17:00 UTC` 手工触发 `daily_ecoback_short.yml`）。
 
-### Step 2（耗时 `>=80%`）：执行今日必交的「自动 CRO 堵漏 + 爆款模式反哺 + 5 引擎变现主刀」
-结合 `data/opc-cro-ops-audit.json`（`auto_cro_actions`）、`mandatory_next_focus` 与 `opc-founder-playbook.json`，按 **P0 转化断流清零 → Top-1 P1 漏损修补 / 爆款模式放大 → 5 引擎扩张** 顺序在 **5 大活跃引擎 + 1 权威导流枢纽** 中落地今日主刀（含代码构建、线上部署验活与分发联动）：
+### Step 2（耗时 `>=80%`）：复用 V33.2 动态公司级 `v2+` 专精 Subagents 协同执行「自动 CRO 堵漏 + 爆款反哺 + 5 引擎变现主刀」
+结合 `data/opc-cro-ops-audit.json`（`auto_cro_actions`）、`data/rsi-company/daily-execution-dag.json`、`mandatory_next_focus` 与 `opc-founder-playbook.json`，按 **P0 转化断流清零 → Top-1 未解决 `CashEVScore` / P1 漏损修补 → 5 引擎扩张** 顺序在 **5 大活跃引擎 + 1 权威导流枢纽** 中落地今日主刀（直接调用 `define_subagent` + `invoke_subagent`，强制 `Model="inherit"`、`Workspace="inherit"`、单轮 `<= 3` 个并发 Subagents，直接继承 `org-registry.json` 中已沉淀 CI 事故免疫力的 `v2+` 专精工兵基因 + 只读 `redteam-gatekeeper` 对抗验收；新实验必满足 `expected_14d_human_exposures >= 15` 且挂载流量母页）：
 - **强制「爆款与漏损自动反哺四步法」（免人工盯后台）**：
   1. **核验承接枢纽**：确保爆款或最新视频/内容在 `/go.html`、页脚/导航枢纽永久置顶不滚落；
   2. **对齐落地页意图与实测货架**：落地页首屏卡（`EB_KURZ_AUSWAHL`）与交互计算器结果后动态卡（`winter-cro.js` / Creem 结账救援条）必须 100% 匹配访客搜索/观看意图并使用 5 门禁实测 `/dp/` 或直付 SKU（清除 `/s?k=` 漏损与 `casefold` 隐蔽 Bug）；
   3. **赢家模式写回生成器**：将实证高表现的选题/对比结构/封面大数公式写回生成器权重（如 `ecoback_shorts/run_daily_short.py`）并登记进 `data/opc-eval/cases/candidates.json`；
-  4. **发布后立刻验活**：确认生产部署（含 `deploy-getecoback.yml`）全绿与 IndexNow 推送成功。
+  4. **发布后立刻验活**：确认生产部署（含 `deploy-getecoback.yml`）全绿、`node tools/fleet-analytics/verify-live.mjs <SITE>` 通过与 IndexNow 推送成功。
 1. **引擎 1 — `getecoback.com` 现金牛扩容（DE/AU · `€30.83 -> 10x`）**：
-   - 严防 `strip_decision_promotions` 误剥离高停留决策页货架，严守 `fenster-beschlagen-aussen` 与 `klimaanlage-mit-heizfunktion` 零卖货红线；以 D1 真实点击定 ASIN（5 门禁校验，绝不编造），持续把 28d `/dp/` 点击占比从 `18.8%` 推向 `>=50%`；
+   - 严防 `strip_decision_promotions` 误剥离高停留决策页货架，严守 `fenster-beschlagen-aussen` 与 `klimaanlage-mit-heizfunktion` 零卖货红线及意语保护页 `N90` 禁令；以 D1 真实点击定 ASIN（5 门禁校验，绝不编造），持续把 28d `/dp/` 点击占比从 `18.8%` 推向 `>=50%`；
    - 复制 Google.de 赢家母题（`[型号] Test` / `[断货爆款] Alternativen` / `[电器] [20-50] qm`），从已被 Google 收录的高权页向未收录模型测评页强化内链以推进 Google.de `2/10 -> 10/10`；维护澳洲盛夏冷却页、`/go.html` Shorts 承接页与 `EnWG § 20a` 换电 CPA 位；
-   - **强制正确构建顺序**：`build_winter_guides.py` → `build_go_hub.py` → `build_structure.py` → `link_household.py` → `link_winter_guides.py` → `coverage.py --site eco --write` → `apply_winter_cro_v3.py` → `coverage.py --site eco` → `check_winter_guides.py` → `check_duplication.py --regress` → `verify_getecoback.py`。
+   - **强制正确构建顺序**：`build_winter_guides.py` → `build_go_hub.py` → `build_structure.py` → `build_uk_opportunities.py` → `link_household.py` → `link_winter_guides.py` → `coverage.py --site eco --write` → `apply_winter_cro_v3.py` → `coverage.py --site eco` → `check_winter_guides.py` → `check_duplication.py --regress` → `verify_getecoback.py`。
 2. **引擎 2 — `siteready.agiscorecard.com` B2B 高客单破零（EU Battery DPP `T-62d` `$79/$499/$1,499` + BFSG `$9.90/$29/$99`）**：
    - 核查 `DB_EU`（`gtm_autonomy_state` 退信 `<2%` 金线 / `<3%` 警戒、`sr_edge_funnel_events` `human_icp_buyer` 互动到结账漏损），持续优化收银前样板证明与 `$79/$499` 一键升级体验；
-   - 扩张 Google GSC `1/44 -> 44/44` 买家工具收录（维护 `SiteFooter` 内链枢纽与 `agiscorecard.com` 权威导流卡）；确认 `community-radar-telegram.yml` 6 小时只读雷达正常送达；遇到实质产品里程碑时切出干净的语义化 GitHub Release 并保持 MCP Registry 版本一致。
+   - 扩张 Google GSC `1/44 -> 44/44` 买家工具收录（维护 `SiteFooter` 内链枢纽与 `agiscorecard.com` BOFU 权威导流桥 `data-rsi-sr-bofu-bridge="1"`）；确认 `community-radar-telegram.yml` 6 小时只读雷达正常送达；遇到实质产品里程碑时切出干净的语义化 GitHub Release 并保持 MCP Registry 版本一致。
 3. **引擎 3 — `thedollscout.com` 美区 3 单保号急救（`ecoback0d-20`）**：
    - 严守“零功能扩张”，仅围绕已有 Google US 真人入口页（`/brands/smiski`、`/rarity`、`/collection-tracker`、`/how-blind-boxes-work`）及高意图 US `/dp/` 转化排序做精准优化，直至累计达成 `>= 3` 笔美区合格订单。
 4. **引擎 4 — `source.agiscorecard.com` BuySomething / TradeTwin（ChatGPT `230.6s` 外贸买家 → `$29/$39` Creem 信用卡）**：
-   - 保障 `/api/tradetwin/status` 与 `/api/pack/status` 全程返回 `card_checkout: true`；每周同步最新 `2026-W*.json` 产出免费 `sample-2026-W*.csv`（保持 `<=9d` 新鲜度）+ `Product`/`Dataset` JSON-LD 强化 ChatGPT/Perplexity 引用；转化高停留采购商点击 `$29` 情报包或 `$39` 50-SKU 通行证，并保持 `SourceRadar MCP` 注册表同步。
+   - 保障 `/api/tradetwin/status` 与 `/api/pack/status` 全程返回 `card_checkout: true` 及商品弹窗内联 0 跳 `/api/creem/checkout?sku=pack` 收银；每周同步最新 `2026-W*.json` 产出免费 `sample-2026-W*.csv`（保持 `<=9d` 新鲜度）+ `Product`/`Dataset` JSON-LD 强化 ChatGPT/Perplexity 引用，并保持 `SourceRadar MCP` 注册表同步。
 5. **引擎 5 — `baipiaoji.com` + `verified-ai-free-tiers`**：
-   - 保持 `/submit` Google OAuth 免费 `nofollow` + `$29/$79` Creem 即时 `dofollow` 付费墙（严禁向 `/submit` 池发冷邮）；持续优化提交后价值呈现以拉升 `submit_ctr_pct`（目标 `>=2%`）并压低中英双语站内搜空率（`<25%`）；一旦 Owner 提供获批 AI SaaS Affiliate 链接立即写入 `tools.json` 激活 `/en/video-quota-planner` 与 Top `/go/*` 变现；重大目录更新时同步 `verified-ai-free-tiers` README 徽章与 Release（改动 `sites/baipiaoji/**` 需部署时在提交信息附 `[deploy]`）。
+   - 保持 `/submit` Google OAuth 免费 `nofollow` + `$29/$79` Creem 即时 `dofollow` 付费墙与 `data-rsi-bpj-proof="1"` 真实触达证明 / `?url=` 免输入联审（严禁向 `/submit` 池发冷邮）；持续拉升 `submit_ctr_pct`（目标 `>=2%`）并压低中英双语站内搜空率（`<25%`）；一旦 Owner 提供获批 AI SaaS Affiliate 链接立即写入 `tools.json` 激活 `/en/video-quota-planner` 与 Top `/go/*` 变现；重大目录更新时同步 `verified-ai-free-tiers` README 徽章与 Release（**改动 `sites/baipiaoji/**` 需立即上线时必须在提交信息附 `[deploy]`，验完本地构建后清理 `sites/baipiaoji/dist`**）。
 
-### Step 3：全套门禁验收、复测漏损清零、赌注登记与 `opc_git_ship.py` 防冲突推送
+### Step 3：全套门禁与 RSI 单调棘轮验收、复测漏损清零、赌注登记与 `opc_git_ship.py` 防冲突推送
 1. 凡改动站点必跑通对应单测/构建、`coverage.py --site <site> --write` + 无 `--write` 复验（严守 `(dpp)` 零 Cookie 零 GA4）；
-2. **修补后强制复跑 `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null`**，证实目标 `P0/P1` 漏损已消除或收敛；
-3. 结算 `data/fleet-bets.json` 到期赌注，为今日主刀登记 7–14 天真实人类指标判定线；
+2. **修补后强制复跑 CRO 漏损与 RSI 三大引擎自检（锁定 `resolved_in_code` 状态迁移与 `7/7+` 单调棘轮不退化）**：
+   `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_org_factory.py --selftest`
+3. 结算 `data/fleet-bets.json` 到期赌注，为今日主刀登记 7–14 天真实人类指标判定线（满足 `expected_14d_human_exposures >= 15`）；
 4. 刷新 `python3 tools/fleet/community_combat_desk.py --selftest`、`python3 tools/fleet/opc_founder_scout.py`、`python3 tools/fleet/opc_okr_reconcile.py --write`、`python3 tools/fleet/opc_eval_runner.py --mode ci`，在 `data/fleet-master-run.json` 末尾追加运行记录，确认 `check_bets.py` 与 `check_master_run.py` 均返回 `0`；
-5. **严禁裸跑 `git push origin main`**，双仓一律通过 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role opc-cro --message "<commit_msg>" --paths <改动文件列表>` 安全合入，并确认对应 Cloudflare/CI 部署绿灯及线上实测生效。
+5. **严禁裸跑 `git push origin main`**，双仓一律通过 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role opc-cro --message "<commit_msg>" --paths <改动文件列表>` 安全合入（触碰 `sites/baipiaoji/**` 必带 `[deploy]`），并确认对应 Cloudflare/CI 部署绿灯及 `node tools/fleet-analytics/verify-live.mjs <site>` 线上实测生效。
 
 ### Step 4：向 CEO 输出 6 行极简手机晨报（零泡沫、零工程甩锅）
 1. 【真金白银（严格区分实付 vs 意图）】Creem 4 分区实付净额（Core / EU DPP / BPJ / BuySomething）/ 德站累计佣金与近 28d 真点击（`/dp/` 占比）/ 美站保号订单（`x/3`）；

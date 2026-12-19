@@ -70,15 +70,15 @@
 3. **动作 C — 直接对 5 大活跃引擎执行 P0 部署止血与 P1 转化手术**：
    - 凡 `data/opc-cro-ops-audit.json` 或 `data/rsi-company/pain-ledger.json` 发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）存在红灯发布链、`/s?k=` 搜索漏损、弹窗结账断层或 GSC 内链缺口，直接由专精工兵 Subagent 下场修复、跑通单测与 `coverage.py` 并线上验活。
 
-### Step 4：全套硬门禁验活 + `opc_git_ship.py` 自主直推 `main`
-1. 同步更新 `data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为满足 `expected_14d_human_exposures >= 15` 的商业手术登记 14 天可证伪赌注；
-2. 必跑全套硬门禁（任一失败必须立即修复或回滚，绝不带病合入）：
+### Step 4：全套硬门禁 + 单调棘轮压测验活 + `opc_git_ship.py` 自主直推 `main`
+1. 同步更新 `data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`（凡捕获新的 CI/部署盲区或交付关键收银锚点，必须新增 `RATCHET-*` 单调棘轮并将对应专精工兵基因突变至 `vN+1`）、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为满足 `expected_14d_human_exposures >= 15` 的商业手术登记 14 天可证伪赌注；
+2. 必跑全套硬门禁与逆境自动回滚压测（任一失败必须立即修复或回滚，绝不带病合入）：
    ```bash
    python3 tools/fleet/opc_moss_constitution.py --selftest
    python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json --watchdog data/opc-moss-watchdog.json
    python3 tools/fleet/opc_moss_constitution.py --verify-diff origin/main --strict-moss-branch
    python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null
-   python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --evolve --write >/dev/null
+   python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --stress-test-rsi >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --evolve --write >/dev/null
    python3 tools/fleet/opc_rsi_org_factory.py --selftest && python3 tools/fleet/opc_rsi_org_factory.py --sync-org --write >/dev/null
    python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_founder_scout.py --selftest && python3 tools/fleet/opc_founder_scout.py >/dev/null
@@ -88,13 +88,13 @@
    python3 tools/fleet/opc_eval_runner.py --mode ci
    python3 tools/fleet/check_bets.py && python3 tools/fleet/check_master_run.py
    ```
-3. **免审阅直推 `main`**：经 `opc_git_ship.py --role opc-moss` 自动合入对应仓库 `main`（并确认相关部署/CI 工作流绿灯），可选调用 `opc_moss_notify.py` 推一条极简 FYI 战报。
+3. **免审阅直推 `main` 与线上验活**：经 `opc_git_ship.py --role opc-moss` 自动合入对应仓库 `main`（凡改动 `sites/baipiaoji/**` 必须在提交信息附 `[deploy]` 并清理 `dist/`），确认相关部署/CI 工作流绿灯并运行 `node tools/fleet-analytics/verify-live.mjs <site>`，可选调用 `opc_moss_notify.py` 推一条极简 FYI 战报。
 
-### Step 5：向董事长呈递《6 行 MOSS V33.1 RSI 全权自主战报（FYI）》
+### Step 5：向董事长呈递《6 行 MOSS V33.2 RSI 全权自主战报（FYI）》
 1. 【北极星真金白银（Sprint Day X/30）】B2B 四分区实付 `$` / 德站累计佣金与 Direct 单 / 美区保号单数（`x/3`）；
-2. 【动态特遣 Subagent 协同与管道体检】本轮激活专精工兵 + `redteam-gatekeeper` 裁决结果、`pass^7` 合规率与 40 题 `opc-eval` 状态；
-3. 【曝光时钟胜率榜与基因进化】Top-1 最高胜率商业方向 Arm、5 引擎权重及本期商业基因进化/自动回滚结论；
+2. 【动态特遣 Subagent 协同与单调棘轮体检】本轮激活 `v2+` 专精工兵 + `redteam-gatekeeper` 裁决结果、单调棘轮（`rsi-eval-ratchet.json`）、`pass^7` 合规率与 40 题 `opc-eval` 状态；
+3. 【曝光时钟胜率榜与基因进化】Top-1 最高胜率商业方向 Arm、5 引擎权重及本期商业基因 / Agent Genome 进化或自动回滚结论；
 4. 【本期 1cm 收银主刀手术（已合入 `main`）】打穿了哪条已有真人通道的哪个收银/直链/预填阻塞点、Commit SHA 与线上验活结果；
-5. 【样本门控赌注登记】14 天赌注 ID、预估真人曝光量（`>=15`）与硬判定阈值；
+5. 【样本门控赌注与 7d 冷却锁】14 天赌注 ID、预估真人曝光量（`>=15`）、硬判定阈值及已锁定的开放赌注观察队列；
 6. 【可选人类 15 分钟高倍杠杆（非阻塞）】仅列单笔 `€20–€55` Verivox 换电直链、`youtube.force-ssl` 置顶评论权限或每周 60 秒只读作战卡热帖直链（MOSS 绝不等待、全速推进）。
 ````

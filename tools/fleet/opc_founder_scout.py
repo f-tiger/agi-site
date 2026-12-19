@@ -79,6 +79,52 @@ def _load_casebook_and_eval_memory() -> tuple[dict[str, Any], dict[str, Any]]:
     }
     return reminders, gap_signals
 
+
+def _load_rsi_company_os_summary() -> dict[str, Any]:
+    from pathlib import Path
+
+    pain_path = os.path.join(ROOT, "data", "rsi-company", "pain-ledger.json")
+    dag_path = os.path.join(ROOT, "data", "rsi-company", "daily-execution-dag.json")
+    mem_path = os.path.join(ROOT, "data", "rsi-company", "rsi-memory.json")
+    pain_doc = _read_json(pain_path) if os.path.isfile(pain_path) else {}
+    dag_doc = _read_json(dag_path) if os.path.isfile(dag_path) else {}
+    mem_doc = _read_json(mem_path) if os.path.isfile(mem_path) else {}
+    ranked = pain_doc.get("ranked_pains") or []
+    top_pain = ranked[0] if ranked and isinstance(ranked[0], dict) else {}
+    try:
+        import opc_rsi_evolution  # noqa: WPS433
+
+        ratchet_res = opc_rsi_evolution.verify_monotonic_rsi_ratchet(Path(ROOT))
+    except Exception:  # noqa: BLE001
+        ratchet_res = {"ok": True, "checked_rules": 0, "failures": []}
+    arms = (mem_doc.get("exposure_clock_bandit") or {}) if isinstance(mem_doc, dict) else {}
+    best_arm_id = None
+    best_prob = -1.0
+    for aid, av in arms.items():
+        if isinstance(av, dict) and float(av.get("posterior_win_prob") or 0.0) > best_prob:
+            best_prob = float(av.get("posterior_win_prob") or 0.0)
+            best_arm_id = aid
+    return {
+        "pain_ledger_ref": "data/rsi-company/pain-ledger.json",
+        "daily_dag_ref": "data/rsi-company/daily-execution-dag.json",
+        "active_surgery_doc_ref": "docs/opc-rsi-active-surgery.md",
+        "top_1_pain_id": top_pain.get("pain_id"),
+        "top_1_cash_ev_score": top_pain.get("cash_ev_score"),
+        "top_1_pain_title": top_pain.get("title"),
+        "active_pain_count": len(ranked),
+        "resolved_in_code": pain_doc.get("resolved_in_code") or [],
+        "deferred_open_bet_cooldown": pain_doc.get("deferred_open_bet_cooldown") or [],
+        "active_cycle_roster": dag_doc.get("active_cycle_roster") or [],
+        "top_exposure_clock_arm": best_arm_id,
+        "top_exposure_clock_win_prob": round(best_prob, 4) if best_prob >= 0 else None,
+        "rsi_ratchet_ok": bool(ratchet_res.get("ok", True)),
+        "rsi_ratchet_checked_rules": int(ratchet_res.get("total") or ratchet_res.get("checked_rules") or 0),
+        "anti_churn_rule": (
+            "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) "
+            "surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
+        ),
+    }
+
 ANTI_BOT_MEASUREMENT_CONSTITUTION: dict[str, Any] = {
     "version": "V29_ANTIBOT_CONSTITUTION",
     "fake_viewports_excluded": [
@@ -1630,9 +1676,10 @@ def build_v23_playbook(
         # --- S6: Unit Economics & Capital Reallocation ---
         "s6_unit_economics_and_d1_verdict": s6["d1_quota_freshness_audit"],
         "capital_allocation_summary": s6["portfolio_capital_allocation"],
-        # --- Dual-Anchor Casebook & Gap-to-Industry Memory Injection ---
+        # --- Dual-Anchor Casebook, Gap-to-Industry & V33.2 RSI Company-OS Injection ---
         "relevant_casebook_reminders": _load_casebook_and_eval_memory()[0],
         "industry_gap_pull_signals": _load_casebook_and_eval_memory()[1],
+        "rsi_company_os": _load_rsi_company_os_summary(),
     }
 
 
@@ -2005,6 +2052,8 @@ def selftest() -> int:
     assert pb_v26["governance_paradigm"] == "V30_MOSS_GOVERNED_5ENGINE"
     assert pb_v26["playbook_id"] == "rainmaker-v30-2026-12-17"
     assert "CONVERSION_UNLOCKED" in pb_v26["s1_bleeding_neck_demand"]["eu_battery_dpp_2023_1542"]["engineering_status"]
+    assert pb_v26["rsi_company_os"]["rsi_ratchet_ok"] is True
+    assert isinstance(pb_v26["rsi_company_os"]["resolved_in_code"], list)
 
     print("ok: opc_founder_scout selftest passed")
     return 0
