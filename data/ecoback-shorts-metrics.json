@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T05:33:18Z",
+  "generated_at": "2026-12-19T17:19:12Z",
   "collection_mode": "zero_token_public_rss_and_watch",
   "channel_id": "UC70t_u8LLm_hFxkrjSaS4QQ",
   "channel_handle": "@ecobackde",
@@ -8,12 +8,12 @@
     "tracked_history_count": 18,
     "live_video_count": 11,
     "unavailable_video_count": 7,
-    "total_views_tracked": 2010,
-    "median_views": 118.0,
+    "total_views_tracked": 2014,
+    "median_views": 121.0,
     "top_winner_video_id": "yGdM8JrY268",
-    "top_winner_views": 627,
+    "top_winner_views": 629,
     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
-    "rss_entries_fetched": 0
+    "rss_entries_fetched": 15
   },
   "top_winners": [
     {
@@ -24,9 +24,9 @@
       "guide_path": "/guide/heizkosten-vergleich-rechner.html",
       "title": "Heizlüfter oder Klimaanlage? Stromkosten im Schnell-Check | EcoBack #Shorts",
       "topic_domain": "radiator_thermostat",
-      "views": 627,
+      "views": 629,
       "likes": 0,
-      "views_per_day": 464.6,
+      "views_per_day": 341.9,
       "published_at": "2026-12-17T21:09:45.633952+00:00"
     },
     {
@@ -39,7 +39,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 385,
       "likes": 1,
-      "views_per_day": 44.8,
+      "views_per_day": 42.3,
       "published_at": "2026-12-10T15:06:22.291405+00:00"
     },
     {
@@ -50,9 +50,9 @@
       "guide_path": "/feuchte-entfeuchtung.html",
       "title": "Schlafzimmer, 18 °C, Winter: Warum Prospekt-Entfeuchter oft versagen #Shorts",
       "topic_domain": "ventilation_mold",
-      "views": 228,
-      "likes": null,
-      "views_per_day": 649.4,
+      "views": 226,
+      "likes": 0,
+      "views_per_day": 268.6,
       "published_at": "2026-12-18T21:07:43.355532+00:00"
     },
     {
@@ -65,7 +65,7 @@
       "topic_domain": "ventilation_mold",
       "views": 152,
       "likes": 0,
-      "views_per_day": 33.1,
+      "views_per_day": 29.9,
       "published_at": "2026-12-14T15:19:21.468610+00:00"
     },
     {
@@ -78,7 +78,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 142,
       "likes": 0,
-      "views_per_day": 13.4,
+      "views_per_day": 12.8,
       "published_at": "2026-12-08T14:40:37.426359+00:00"
     }
   ],
@@ -87,35 +87,35 @@
       "live_count": 1,
       "avg_views": 66.0,
       "max_views": 66,
-      "ratio_vs_median": 0.56,
+      "ratio_vs_median": 0.55,
       "score_delta": -1
     },
     "laundry_dehumidifier": {
       "live_count": 3,
       "avg_views": 91.0,
       "max_views": 109,
-      "ratio_vs_median": 0.77,
+      "ratio_vs_median": 0.75,
       "score_delta": 0
     },
     "power_tariff_water": {
       "live_count": 1,
-      "avg_views": 19.0,
-      "max_views": 19,
-      "ratio_vs_median": 0.16,
+      "avg_views": 20.0,
+      "max_views": 20,
+      "ratio_vs_median": 0.17,
       "score_delta": -2
     },
     "radiator_thermostat": {
       "live_count": 4,
-      "avg_views": 318.0,
-      "max_views": 627,
-      "ratio_vs_median": 2.69,
+      "avg_views": 319.2,
+      "max_views": 629,
+      "ratio_vs_median": 2.64,
       "score_delta": 3
     },
     "ventilation_mold": {
       "live_count": 2,
-      "avg_views": 190.0,
-      "max_views": 228,
-      "ratio_vs_median": 1.61,
+      "avg_views": 189.0,
+      "max_views": 226,
+      "ratio_vs_median": 1.56,
       "score_delta": 2
     }
   },
@@ -199,7 +199,7 @@
     },
     "/guide/heizung-30-qm.html": {
       "video_id": "HSUZAluYFpQ",
-      "views": 118,
+      "views": 121,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-12T12:19:42.206339+00:00"
@@ -213,7 +213,7 @@
     },
     "/guide/lichterkette-stromkosten.html": {
       "video_id": "PDLs54JuyJ8",
-      "views": 19,
+      "views": 20,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-15T13:21:54.692823+00:00"
@@ -234,15 +234,15 @@
     },
     "/guide/heizkosten-vergleich-rechner.html": {
       "video_id": "yGdM8JrY268",
-      "views": 627,
+      "views": 629,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-17T21:09:45.633952+00:00"
     },
     "/feuchte-entfeuchtung.html": {
       "video_id": "kxvGnYZtDyE",
-      "views": 228,
-      "likes": null,
+      "views": 226,
+      "likes": 0,
       "status": "live",
       "published_at": "2026-12-18T21:07:43.355532+00:00"
     }
@@ -261,8 +261,8 @@
       "status": "live",
       "views": 98,
       "likes": 0,
-      "views_per_day": 7.8,
-      "source": "youtube_watch_html"
+      "views_per_day": 7.5,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "il-mUgw08t4",
@@ -357,8 +357,8 @@
       "status": "live",
       "views": 142,
       "likes": 0,
-      "views_per_day": 13.4,
-      "source": "youtube_watch_html"
+      "views_per_day": 12.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "iiXUGO0j-TY",
@@ -373,8 +373,8 @@
       "status": "live",
       "views": 66,
       "likes": 0,
-      "views_per_day": 6.5,
-      "source": "youtube_watch_html"
+      "views_per_day": 6.2,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "xfaR0_DMJxk",
@@ -405,8 +405,8 @@
       "status": "live",
       "views": 385,
       "likes": 1,
-      "views_per_day": 44.8,
-      "source": "youtube_watch_html"
+      "views_per_day": 42.3,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "pG0QBdIPV5w",
@@ -435,10 +435,10 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-12T12:19:42.206339+00:00",
       "status": "live",
-      "views": 118,
+      "views": 121,
       "likes": 0,
-      "views_per_day": 17.6,
-      "source": "youtube_watch_html"
+      "views_per_day": 16.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "y2Wb0_rJUf0",
@@ -453,8 +453,8 @@
       "status": "live",
       "views": 152,
       "likes": 0,
-      "views_per_day": 33.1,
-      "source": "youtube_watch_html"
+      "views_per_day": 29.9,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "PDLs54JuyJ8",
@@ -467,10 +467,10 @@
       "format_name": "Mythos vs. Bauphysik (Typischer Mieter-Fehler)",
       "published_at": "2026-12-15T13:21:54.692823+00:00",
       "status": "live",
-      "views": 19,
+      "views": 20,
       "likes": 0,
-      "views_per_day": 5.2,
-      "source": "youtube_watch_html"
+      "views_per_day": 4.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "1_4xDzHVSXc",
@@ -485,8 +485,8 @@
       "status": "live",
       "views": 66,
       "likes": 0,
-      "views_per_day": 22.8,
-      "source": "youtube_watch_html"
+      "views_per_day": 19.5,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "U6owkfVr_WY",
@@ -501,8 +501,8 @@
       "status": "live",
       "views": 109,
       "likes": 0,
-      "views_per_day": 48.4,
-      "source": "youtube_watch_html"
+      "views_per_day": 39.7,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "yGdM8JrY268",
@@ -515,10 +515,10 @@
       "format_name": "Praxis-Duell A vs. B (Entscheidung)",
       "published_at": "2026-12-17T21:09:45.633952+00:00",
       "status": "live",
-      "views": 627,
+      "views": 629,
       "likes": 0,
-      "views_per_day": 464.6,
-      "source": "youtube_watch_html"
+      "views_per_day": 341.9,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "kxvGnYZtDyE",
@@ -531,11 +531,52 @@
       "format_name": "Mythos vs. Bauphysik (Typischer Mieter-Fehler)",
       "published_at": "2026-12-18T21:07:43.355532+00:00",
       "status": "live",
-      "views": 228,
-      "likes": null,
-      "views_per_day": 649.4,
-      "source": "youtube_watch_html"
+      "views": 226,
+      "likes": 0,
+      "views_per_day": 268.6,
+      "source": "youtube_atom_rss"
     }
   ],
-  "untracked_rss_videos": []
+  "untracked_rss_videos": [
+    {
+      "video_id": "bWx0SP50u4Y",
+      "youtube_url": "https://www.youtube.com/shorts/bWx0SP50u4Y",
+      "title": "Thermovorhang vor der Heizung? ❌ Teurer Denkfehler!",
+      "published_at": "2026-11-29T08:02:53+00:00",
+      "views": 280,
+      "likes": 1,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    },
+    {
+      "video_id": "birY1o0nApk",
+      "youtube_url": "https://www.youtube.com/shorts/birY1o0nApk",
+      "title": "Infrarotheizung: Wie viel Watt brauchst du wirklich? ⚡📐",
+      "published_at": "2026-11-29T07:55:50+00:00",
+      "views": 409,
+      "likes": 0,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    },
+    {
+      "video_id": "UinfLjqgdVQ",
+      "youtube_url": "https://www.youtube.com/shorts/UinfLjqgdVQ",
+      "title": "72 € im Monat für den Heizlüfter?! 💸 Stromkosten-Rechner!",
+      "published_at": "2026-11-29T07:45:10+00:00",
+      "views": 82,
+      "likes": 0,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    },
+    {
+      "video_id": "qVAcWi2qRB8",
+      "youtube_url": "https://www.youtube.com/shorts/qVAcWi2qRB8",
+      "title": "Über 65 % Luftfeuchtigkeit im Keller? Schimmel-Gefahr! ⚠️",
+      "published_at": "2026-11-28T15:07:08+00:00",
+      "views": 157,
+      "likes": 2,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    }
+  ]
 }
