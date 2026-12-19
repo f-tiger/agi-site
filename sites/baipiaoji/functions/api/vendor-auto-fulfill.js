@@ -10,6 +10,7 @@ import {
  scheduleStatements,
  seconds,
 } from '../../lib/ad-commerce.js';
+import { queueFleetGa4MpPurchase } from '../../../../tools/fleet-analytics/mp-purchase.mjs';
 
 const MAX_BODY_BYTES = 65536;
 
@@ -216,6 +217,19 @@ export async function onRequestPost(ctx) {
       amount_usd: Number((row.price_cents / 100).toFixed(2)),
       placement_ends_iso: result.ends_at || undefined,
      });
+     queueFleetGa4MpPurchase(ctx, {
+      measurementId: env.GA4_MEASUREMENT_ID || 'G-H79D948F4Z',
+      apiSecret: env.GA4_MP_API_SECRET,
+      transactionId: String(obj?.order?.id || sessionID),
+      value: Number((row.price_cents / 100).toFixed(2)),
+      currency: String(obj?.order?.currency || 'USD').toUpperCase(),
+      itemId: 'bpj_' + sku.tier,
+      itemName: sku.tier === 'homepage79' ? 'BaiPiaoJi Homepage Featured Sponsorship ($79)' : 'BaiPiaoJi Fast-Track Verified Listing ($29)',
+      appSurface: 'baipiaoji.com',
+      provider: 'creem',
+      fulfillmentSource: 'vendor_auto_fulfill',
+      livemode: envLivemode === 1 && normalizedMode !== 'test',
+     });
     }
     return json({
      ...result,
@@ -371,6 +385,19 @@ export async function onRequestPost(ctx) {
    order_id: String(order?.id || sessionID),
    amount_usd: Number((sku.price_cents / 100).toFixed(2)),
    placement_ends_iso: status.ends_at || undefined,
+  });
+  queueFleetGa4MpPurchase(ctx, {
+   measurementId: env.GA4_MEASUREMENT_ID || 'G-H79D948F4Z',
+   apiSecret: env.GA4_MP_API_SECRET,
+   transactionId: String(order?.id || sessionID),
+   value: Number((sku.price_cents / 100).toFixed(2)),
+   currency: String(order?.currency || 'USD').toUpperCase(),
+   itemId: 'bpj_' + sku.tier,
+   itemName: sku.tier === 'homepage79' ? 'BaiPiaoJi Homepage Featured Sponsorship ($79)' : 'BaiPiaoJi Fast-Track Verified Listing ($29)',
+   appSurface: 'baipiaoji.com',
+   provider: 'creem',
+   fulfillmentSource: 'vendor_auto_fulfill',
+   livemode: envLivemode === 1 && objLivemode === 1,
   });
 
   return json({

@@ -2,6 +2,7 @@ import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import {scannerResponse, shieldHtml} from '../../tools/fleet-analytics/shield.mjs';
+import {queueFleetGa4MpPurchase} from '../../tools/fleet-analytics/mp-purchase.mjs';
 import { MCP_CLIENT_SIGNALS, mcpClientSignal } from "../getecoback/src/mcp-client-signal.mjs";
 import { handleMcp, MCP_TOOLS, MCP_SERVER_VERSION, MCP_SERVER_NAME } from "./mcp.js";
 import {
@@ -815,9 +816,25 @@ const fleetWrappedWorker = {
         let week = null;
         try { const r = await env.ASSETS.fetch(new Request(url.origin + "/packs/index.json")); if (r.ok) week = (await r.json()).latest || null; } catch (e) {}
         const amount = amountCents > 0 ? `${amountCents} ${currency}` : currency;
-        await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
+        const ins = await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
           .bind(session, eventId, new Date().toISOString(), amount, week).run();
         logRow(env, ctx, { name: "pack_paid", label: week || provider, value: 0, path: "/api/pack/webhook", ref: "", ua_class: "human", country: "" });
+        if ((ins?.meta?.changes ?? 1) > 0) {
+          const effCents = amountCents > 0 ? amountCents : Number(env.PACK_PRICE_CENTS || CREEM_SKU_PRODUCTS.pack.expectedCents);
+          queueFleetGa4MpPurchase(ctx, {
+            measurementId: env.GA4_MEASUREMENT_ID || "G-0Z9Z1D3R98",
+            apiSecret: env.GA4_MP_API_SECRET,
+            transactionId: session,
+            value: Number((effCents / 100).toFixed(2)),
+            currency,
+            itemId: "sourceradar_opportunity_pack",
+            itemName: "SourceRadar Weekly Opportunity Pack ($29)",
+            appSurface: "source.agiscorecard.com",
+            provider,
+            fulfillmentSource: "pack_webhook",
+            livemode: String(env.CREEM_TEST_MODE || "").toLowerCase() !== "true",
+          });
+        }
         return jsonNoStore({ ok: true, code: "recorded", provider });
       } catch (e) { return jsonNoStore({ ok: false, code: "db_failed" }, 500); }
     }
@@ -835,9 +852,26 @@ const fleetWrappedWorker = {
           if (verified) {
             let week = null;
             try { const r = await env.ASSETS.fetch(new Request(url.origin + "/packs/index.json")); if (r.ok) week = (await r.json()).latest || null; } catch (e) {}
-            await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
+            const ins = await env.EV.prepare("INSERT OR IGNORE INTO pack_orders (session, event_id, paid_at, amount, week) VALUES (?,?,?,?,?)")
               .bind(verified.session, verified.eventId, new Date().toISOString(), verified.amountStr, week).run();
             await logRow(env, ctx, { name: "pack_paid", label: week || "creem", value: 0, path: "/api/pack/claim", ref: "", ua_class: "human", country: "" });
+            if ((ins?.meta?.changes ?? 1) > 0) {
+              const [centsRaw, curRaw] = String(verified.amountStr || "").split(/\s+/);
+              const effCents = Number(centsRaw) || Number(env.PACK_PRICE_CENTS || CREEM_SKU_PRODUCTS.pack.expectedCents);
+              queueFleetGa4MpPurchase(ctx, {
+                measurementId: env.GA4_MEASUREMENT_ID || "G-0Z9Z1D3R98",
+                apiSecret: env.GA4_MP_API_SECRET,
+                transactionId: verified.session,
+                value: Number((effCents / 100).toFixed(2)),
+                currency: curRaw || "USD",
+                itemId: "sourceradar_opportunity_pack",
+                itemName: "SourceRadar Weekly Opportunity Pack ($29)",
+                appSurface: "source.agiscorecard.com",
+                provider: "creem",
+                fulfillmentSource: "pack_claim",
+                livemode: String(env.CREEM_TEST_MODE || "").toLowerCase() !== "true",
+              });
+            }
             row = { week, refunded: 0 };
           }
         }
@@ -1276,9 +1310,25 @@ const fleetWrappedWorker = {
       try {
         await ensureTradeTwinTable(env);
         const amountStr = amountCents > 0 ? `${amountCents} ${currency}` : currency;
-        await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
+        const ins = await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
           .bind(session, provider, eventId, new Date().toISOString(), amountStr).run();
         await logRow(env, ctx, { name: "tradetwin_paid", label: provider, value: 0, path: "/api/tradetwin/webhook", ref: "", ua_class: "human", country: "" });
+        if ((ins?.meta?.changes ?? 1) > 0) {
+          const effCents = amountCents > 0 ? amountCents : Number(env.TRADETWIN_PRICE_CENTS || CREEM_SKU_PRODUCTS.tradetwin.expectedCents);
+          queueFleetGa4MpPurchase(ctx, {
+            measurementId: env.GA4_MEASUREMENT_ID || "G-0Z9Z1D3R98",
+            apiSecret: env.GA4_MP_API_SECRET,
+            transactionId: session,
+            value: Number((effCents / 100).toFixed(2)),
+            currency,
+            itemId: "tradetwin_50sku_batch_pass",
+            itemName: "TradeTwin 50-SKU Batch Pass ($39)",
+            appSurface: "source.agiscorecard.com",
+            provider,
+            fulfillmentSource: "tradetwin_webhook",
+            livemode: String(env.CREEM_TEST_MODE || "").toLowerCase() !== "true",
+          });
+        }
         return jsonNoStore({ ok: true, code: "recorded", provider });
       } catch {
         return jsonNoStore({ ok: false, code: "db_failed" }, 500);
@@ -1296,9 +1346,26 @@ const fleetWrappedWorker = {
         if (!row && env.CREEM_API_KEY && session.startsWith("ch_")) {
           const verified = await verifyCreemCheckoutViaApi(env, session, CREEM_SKU_PRODUCTS.tradetwin.productId, Number(env.TRADETWIN_PRICE_CENTS || 3900));
           if (verified) {
-            await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
+            const ins = await env.EV.prepare("INSERT OR IGNORE INTO tradetwin_orders (session, provider, event_id, paid_at, amount) VALUES (?,?,?,?,?)")
               .bind(verified.session, "creem", verified.eventId, new Date().toISOString(), verified.amountStr).run();
             await logRow(env, ctx, { name: "tradetwin_paid", label: "creem", value: 0, path: "/api/tradetwin/claim", ref: "", ua_class: "human", country: "" });
+            if ((ins?.meta?.changes ?? 1) > 0) {
+              const [centsRaw, curRaw] = String(verified.amountStr || "").split(/\s+/);
+              const effCents = Number(centsRaw) || Number(env.TRADETWIN_PRICE_CENTS || CREEM_SKU_PRODUCTS.tradetwin.expectedCents);
+              queueFleetGa4MpPurchase(ctx, {
+                measurementId: env.GA4_MEASUREMENT_ID || "G-0Z9Z1D3R98",
+                apiSecret: env.GA4_MP_API_SECRET,
+                transactionId: verified.session,
+                value: Number((effCents / 100).toFixed(2)),
+                currency: curRaw || "USD",
+                itemId: "tradetwin_50sku_batch_pass",
+                itemName: "TradeTwin 50-SKU Batch Pass ($39)",
+                appSurface: "source.agiscorecard.com",
+                provider: "creem",
+                fulfillmentSource: "tradetwin_claim",
+                livemode: String(env.CREEM_TEST_MODE || "").toLowerCase() !== "true",
+              });
+            }
             row = { provider: "creem", refunded: 0 };
           }
         }

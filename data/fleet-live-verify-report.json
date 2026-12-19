@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:12:17.529907+00:00",
+  "generatedAt": "2026-12-19T16:45:29.043537+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=88402"
+          "detail": "HTTP 200 len=99494"
         },
         {
           "status": "PASS",
@@ -177,22 +177,22 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 98,
-        "search_links": 27,
-        "total_amazon_links": 125,
-        "dp_coverage_pct": 78.4,
-        "unique_asins": 52,
+        "dp_links": 109,
+        "search_links": 19,
+        "total_amazon_links": 128,
+        "dp_coverage_pct": 85.16,
+        "unique_asins": 59,
         "per_page": {
           "/": {
-            "dp": 10,
+            "dp": 12,
             "sk": 0
           },
           "/produkte.html": {
-            "dp": 29,
-            "sk": 22
+            "dp": 37,
+            "sk": 14
           },
           "/go.html": {
-            "dp": 6,
+            "dp": 8,
             "sk": 0
           },
           "/guide/luftentfeuchter-keller.html": {
@@ -212,7 +212,7 @@
             "sk": 0
           },
           "/guide/midea-portasplit-ausverkauft-alternativen.html": {
-            "dp": 14,
+            "dp": 13,
             "sk": 3
           }
         }
@@ -266,7 +266,7 @@
         {
           "status": "PASS",
           "name": "eco_dp_coverage_ge_60pct",
-          "detail": "dp=98, search=27, dp_ratio=78.4% (min 60.0%), unique_asins=52"
+          "detail": "dp=109, search=19, dp_ratio=85.2% (min 60.0%), unique_asins=59"
         },
         {
           "status": "PASS",
@@ -302,15 +302,15 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 82,
+        "dp_links": 87,
         "search_links": 17,
-        "total_amazon_links": 99,
-        "dp_coverage_pct": 82.83,
+        "total_amazon_links": 104,
+        "dp_coverage_pct": 83.65,
         "unique_asins": 35,
         "mcp_tool_count": 8,
         "per_page": {
           "/": {
-            "dp": 22,
+            "dp": 27,
             "sk": 8
           },
           "/shop.html": {
@@ -370,7 +370,7 @@
         {
           "status": "PASS",
           "name": "tds_us_dp_coverage_ge_75pct",
-          "detail": "dp=82/99 (82.8%), unique_asins=35"
+          "detail": "dp=87/104 (83.7%), unique_asins=35"
         },
         {
           "status": "PASS",

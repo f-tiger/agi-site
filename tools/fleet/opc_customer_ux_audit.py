@@ -391,6 +391,52 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def load_cached_ci_report(path: Path) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    """Read the CI-generated live Chromium UX report committed by GitHub Actions."""
+    issues: list[dict[str, Any]] = []
+    if not path.exists():
+        issues.append({
+            "severity": "P1",
+            "code": "CI_UX_ARTIFACT_MISSING",
+            "site": "fleet",
+            "pageId": "ci_artifact",
+            "viewport": "all",
+            "summary": f"CI-generated {path.name} missing; trigger opc-moss-watchdog.yml on GitHub Actions.",
+            "detail": None,
+        })
+        return None, issues
+    try:
+        cached = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        issues.append({
+            "severity": "P1",
+            "code": "CI_UX_ARTIFACT_INVALID",
+            "site": "fleet",
+            "pageId": "ci_artifact",
+            "viewport": "all",
+            "summary": f"Failed parsing {path.name}: {exc}",
+            "detail": None,
+        })
+        return None, issues
+    gen_raw = str(cached.get("generated_at") or "").replace("Z", "+00:00")
+    try:
+        gen_dt = datetime.fromisoformat(gen_raw)
+        age_hours = (datetime.now(timezone.utc) - gen_dt).total_seconds() / 3600.0
+        if age_hours > 36.0:
+            issues.append({
+                "severity": "P1",
+                "code": "CI_UX_ARTIFACT_STALE",
+                "site": "fleet",
+                "pageId": "ci_artifact",
+                "viewport": "all",
+                "summary": f"CI live UX report is {age_hours:.1f}h old (>36h); check opc-moss-watchdog.yml.",
+                "detail": None,
+            })
+    except Exception:
+        pass
+    return cached, issues
+
+
 def run_selftest() -> int:
     assert PROBE_SCRIPT.exists(), "opc_customer_ux_probe.mjs must exist"
     chk = subprocess.run(["node", "--check", str(PROBE_SCRIPT)], capture_output=True, text=True)
@@ -409,13 +455,15 @@ def run_selftest() -> int:
         "results": [],
     })
     assert "OPC Multi-Viewport Customer UX" in sample_md
-    print("PASS opc_customer_ux_audit selftest (probe syntax, static hygiene, markdown renderer)")
+    cached, _ = load_cached_ci_report(DEFAULT_JSON_OUT)
+    assert cached is None or isinstance(cached, dict)
+    print("PASS opc_customer_ux_audit selftest (probe syntax, static hygiene, ci-read loader, markdown renderer)")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Multi-viewport Web + Mobile + App-WebView Customer UX Auditor")
-    ap.add_argument("--mode", choices=["local", "live", "static"], default="local")
+    ap.add_argument("--mode", choices=["local", "live", "static", "ci-read"], default="local")
     ap.add_argument("--siteready-url", default=None, help="Optional URL for local or live SiteReady AI server")
     ap.add_argument("--screenshots", default=None, help="Optional directory to save first-screen viewport screenshots")
     ap.add_argument("--write", action="store_true", help="Write data/opc-customer-ux-audit.json & docs/opc-customer-ux-review.md")
@@ -427,6 +475,27 @@ def main() -> int:
         return run_selftest()
 
     static_issues = check_static_config_and_code_hygiene(REPO_ROOT)
+
+    if args.mode == "ci-read":
+        cached, cache_issues = load_cached_ci_report(DEFAULT_JSON_OUT)
+        cached_issues = [i for i in ((cached or {}).get("issues") or []) if i.get("pageId") != "static_hygiene"]
+        all_issues = static_issues + cache_issues + cached_issues
+        p0 = sum(1 for i in all_issues if i.get("severity") == "P0")
+        p1 = sum(1 for i in all_issues if i.get("severity") == "P1")
+        p2 = sum(1 for i in all_issues if i.get("severity") == "P2")
+        checks = int((cached or {}).get("total_checks") or 0)
+        ci_gen = (cached or {}).get("generated_at", "missing")
+        ci_status = (cached or {}).get("probe_status", "missing")
+        print(
+            f"OPC Customer UX Audit (ci-read): "
+            f"P0={p0} P1={p1} P2={p2} checks={checks} ci_status={ci_status} ci_generated_at={ci_gen}"
+        )
+        for it in all_issues[:20]:
+            print(f"  [{it['severity']}] {it['code']} ({it['site']}/{it['pageId']}@{it['viewport']}): {it['summary']}")
+        if args.fail_on_p0 and p0 > 0:
+            return 1
+        return 0
+
     live_cfg_issues = check_live_config_drift() if args.mode == "live" else []
 
     if args.mode == "static":
@@ -460,10 +529,21 @@ def main() -> int:
     }
 
     if args.write:
-        DEFAULT_JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
-        DEFAULT_MD_OUT.parent.mkdir(parents=True, exist_ok=True)
-        DEFAULT_JSON_OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        DEFAULT_MD_OUT.write_text(render_markdown(report), encoding="utf-8")
+        # Guard: never clobber a healthy CI live Chromium report with a headless sandbox error
+        should_write = True
+        if report["probe_status"] == "error" and DEFAULT_JSON_OUT.exists():
+            try:
+                prev = json.loads(DEFAULT_JSON_OUT.read_text(encoding="utf-8"))
+                if prev.get("probe_status") == "ok" and int(prev.get("total_checks") or 0) > 0:
+                    should_write = False
+                    print("Notice: preserved existing healthy CI Chromium report instead of overwriting with probe error.")
+            except Exception:
+                pass
+        if should_write:
+            DEFAULT_JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
+            DEFAULT_MD_OUT.parent.mkdir(parents=True, exist_ok=True)
+            DEFAULT_JSON_OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            DEFAULT_MD_OUT.write_text(render_markdown(report), encoding="utf-8")
 
     print(
         f"OPC Customer UX Audit ({args.mode}): "

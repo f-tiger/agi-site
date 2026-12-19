@@ -7,7 +7,7 @@
   //
   // See also .assetsignore: Workers do NOT auto-exclude .git the way Pages did, so it
   // is excluded explicitly. Without it the whole repo history ships as public assets.
-  "vars": {"MEMBERS_ENABLED":"true"},
+  "vars": {"MEMBERS_ENABLED":"true","GA4_MEASUREMENT_ID":"G-FZXLMBB5QB"},
   "ai": {"binding":"AI"},
   // Jarvis reuses the existing two-hourly maintenance workflow: the account's
   // five free Worker cron slots are already occupied. No new paid plan or cron.

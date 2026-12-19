@@ -15,7 +15,7 @@ Static HTML regex and Node unit tests never rendered pages in a real browser acr
 Replaced manual Chairman screenshots with permanent tools/fleet/opc_customer_ux_probe.mjs + opc_customer_ux_audit.py (27 viewport checks across 1440px / 375px / 360px App WebView) + customer-ux-visual-audit skill, wired directly into opc_cro_ops_audit.py and 22:00 IC cro_blind_spot_guard.
 
 ## 4. How It Pulls Our 3 Chambers
-MOSS-CEO and 07:00 CRO MUST run opc_customer_ux_audit.py (--mode local pre-ship, --mode live post-ship) and activate skill customer-ux-visual-audit on every frontend/CRO ship; 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.
+GitHub Actions (`opc-moss-watchdog.yml`) executes `opc_customer_ux_audit.py --mode live --write` with real Chromium twice daily and commits fresh results to `main`; MOSS-CEO, 07:00 CRO, 21:00 Rainmaker, and 22:00 IC consume synced artifacts via `--mode ci-read` inside headless remote sandboxes (running `--mode local` when Chromium is locally available), and 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.
 
 ## 5. Applicability Constraints & Hard Red Lines
 Live browser audits MUST always append ?ci_audit=1 and assert 0 emitted GA4 beacons under navigator.webdriver === true.

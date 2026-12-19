@@ -1,11 +1,13 @@
 import {newPaths} from './market-pages.mjs';
 import {sites,hubHost} from '../public/catalog.mjs';
 import {indexKey} from './manifest.mjs';
+import {probeHeaders} from '../../../tools/fleet-analytics/shield.mjs';
 const checkOnly=process.argv.includes('--check');
+const headers=probeHeaders('web3-studio indexnow verification');
 let failed=0;
 for(const host of [hubHost,...sites.map(s=>s.host)]){
  try{
-  const get=path=>fetch('https://'+host+path,{redirect:'error',signal:AbortSignal.timeout(20000)});
+  const get=path=>fetch('https://'+host+path,{redirect:'error',headers,signal:AbortSignal.timeout(20000)});
   const keyLocation='https://'+host+'/'+indexKey+'.txt';
   const key=await get('/'+indexKey+'.txt');if(!key.ok||(await key.text()).trim()!==indexKey)throw Error('Host verification key mismatch');
   const response=await get('/sitemap.xml');if(!response.ok)throw Error('Sitemap HTTP '+response.status);

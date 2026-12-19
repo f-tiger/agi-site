@@ -1,0 +1,61 @@
+name: Cloudflare D1 Daily TTL Archive & Prune
+
+on:
+  schedule:
+    # Daily off-peak UTC (02:15 UTC) before morning D1 budget rollup
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Inspect expired rows without deleting"
+        required: false
+        type: boolean
+        default: false
+      max_days_per_table:
+        description: "Max expired UTC days pruned per table in this run"
+        required: false
+        type: string
+        default: "45"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-ttl-archive
+  cancel-in-progress: false
+
+jobs:
+  d1-ttl-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run D1 TTL archiver zero-network self-test
+        run: python3 tools/fleet/d1_ttl_archive.py --selftest
+      - name: Execute batched daily rollup archival & TTL prune across 4 D1 databases
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          MAX_DAYS: ${{ inputs.max_days_per_table || '45' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/fleet/d1_ttl_archive.py --dry-run --max-days-per-table "$MAX_DAYS" | tee /tmp/d1_ttl_report.json
+          else
+            python3 tools/fleet/d1_ttl_archive.py --apply --batch-size 3000 --max-days-per-table "$MAX_DAYS" | tee /tmp/d1_ttl_report.json
+          fi
+          {
+            echo "### Cloudflare D1 TTL Archive Summary"
+            echo ""
+            echo "| Database | Table | Retention | Before Rows | Deleted | After Rows |"
+            echo "|---|---|---:|---:|---:|---:|"
+            python3 -c '
+          import json
+          d = json.load(open("/tmp/d1_ttl_report.json"))
+          for r in d.get("results", []):
+              print(f"| `{r[\"db\"]}` | `{r[\"table\"]}` | {r[\"retention_days\"]}d | {r[\"before_rows\"]:,} | {r[\"rows_deleted\"]:,} | {r[\"after_rows\"]:,} |")
+          '
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,6 @@
 import {json,settings,ensure,signature,creemSignature,fulfill,fulfillCreem,seconds} from '../../lib/ad-commerce.js';
 import {onRequestPost as legacy} from '../../lib/legacy-ad-webhook.js';
+import {queueFleetGa4MpPurchase} from '../../../../tools/fleet-analytics/mp-purchase.mjs';
 export async function onRequestPost(ctx) {
  const {request,env}=ctx;
  const creemSig=request.headers.get('creem-signature');
@@ -31,6 +32,25 @@ export async function onRequestPost(ctx) {
    }
    if(evType==='checkout.completed'){
     const result=await fulfillCreem(env.HITS,obj,evId,evType,now);
+    if(result.ok&&result.code!=='already'){
+     const order=obj?.order||{};
+     const amountCents=Number(order.amount_paid??order.amount_due??order.amount??order.sub_total??cfg.price_cents??0);
+     const currency=String(order.currency||cfg.currency||'USD').toUpperCase();
+     const livemode=obj?.mode==='prod'||obj?.mode==='live';
+     queueFleetGa4MpPurchase(ctx,{
+      measurementId:env.GA4_MEASUREMENT_ID||'G-H79D948F4Z',
+      apiSecret:env.GA4_MP_API_SECRET,
+      transactionId:String(order.id||obj?.id||result.id||''),
+      value:Number((amountCents/100).toFixed(2)),
+      currency,
+      itemId:'bpj_ad_'+String(result.cat||'sponsor'),
+      itemName:'BaiPiaoJi Sponsored Placement ('+String(result.cat||'sponsor')+')',
+      appSurface:'baipiaoji.com',
+      provider:'creem',
+      fulfillmentSource:'ad_webhook',
+      livemode,
+     });
+    }
     return json(result,result.ok?200:409);
    }
    return json({ok:true,code:'ignored'});

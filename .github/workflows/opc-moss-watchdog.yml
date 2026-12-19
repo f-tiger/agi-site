@@ -29,7 +29,7 @@ concurrency:
 jobs:
   moss-watchdog:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout agi-site (with recent git history for SLA checks)
         uses: actions/checkout@v4
@@ -41,10 +41,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run MOSS constitution, RSI Company-OS, Customer UX, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright Chromium for real-browser live UX audit (isolated in /tmp/pw-runner)
+        run: |
+          mkdir -p /tmp/pw-runner
+          npm --prefix /tmp/pw-runner install --no-save playwright@1.51.1 >/dev/null
+          /tmp/pw-runner/node_modules/.bin/playwright install chromium >/dev/null
+
+      - name: Run MOSS constitution, RSI Company-OS, Customer UX, D1 TTL, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
           python3 tools/fleet/opc_customer_ux_audit.py --selftest
+          python3 tools/fleet/d1_ttl_archive.py --selftest
           python3 tools/fleet/opc_rsi_pain_miner.py --selftest
           python3 tools/fleet/opc_rsi_evolution.py --selftest
           python3 tools/fleet/opc_rsi_org_factory.py --selftest
@@ -55,6 +67,13 @@ jobs:
 
       - name: Validate active Tier-1 MOSS Charter
         run: python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
+
+      - name: Refresh live production verifier (fleet-live-verify-report.json) & real-Chromium multi-viewport live UX audit
+        env:
+          PLAYWRIGHT_MODULE_PATH: /tmp/pw-runner/node_modules/playwright
+        run: |
+          python3 tools/verify_fleet_live.py --skip-checkout --json data/fleet-live-verify-report.json || echo "Non-fatal: live verify reported findings in data/fleet-live-verify-report.json"
+          python3 tools/fleet/opc_customer_ux_audit.py --mode live --write || echo "Non-fatal: live UX audit reported findings in data/opc-customer-ux-audit.json"
 
       - name: Refresh zero-token public YouTube Shorts metrics, 5-engine CRO ops, RSI Company-OS & MOSS watchdog
         id: wd
@@ -110,17 +129,17 @@ jobs:
           PROD_BASE_URL: ${{ vars.PROD_BASE_URL || 'https://siteready.agiscorecard.com' }}
         run: python3 tools/fleet/opc_moss_notify.py --watchdog data/opc-moss-watchdog.json
 
-      - name: Commit refreshed MOSS watchdog, Shorts metrics, CRO ops & RSI Company-OS snapshots [skip ci]
+      - name: Commit refreshed MOSS watchdog, live verify, Chromium UX, Shorts metrics, CRO ops & RSI Company-OS snapshots [skip ci]
         if: ${{ inputs.dry_run != true }}
         run: |
-          TRACKED="data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
+          TRACKED="data/fleet-live-verify-report.json data/opc-customer-ux-audit.json docs/opc-customer-ux-review.md data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
-            echo "No MOSS watchdog, CRO ops, or RSI Company-OS diff to commit."
+            echo "No MOSS watchdog, live verify, UX, CRO ops, or RSI Company-OS diff to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $TRACKED
-          git commit -m "chore(opc-moss): refresh L4 watchdog, Shorts metrics, CRO ops & V33.1 RSI Company-OS [skip ci]" || exit 0
+          git commit -m "chore(opc-moss): refresh L4 watchdog, live verify, Chromium UX, CRO ops & RSI snapshots [skip ci]" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

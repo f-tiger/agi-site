@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Scheduled/manual only. Source diff + sitemap additions; never deployment churn.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+import {probeHeaders} from '../../../tools/fleet-analytics/shield.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),SITE='sites/agiscorecard/';
 export const ORIGIN='https://agiscorecard.com';
 const KEY='16507d8e1997c4be371f5fbaf7ac1985';
@@ -12,6 +13,22 @@ export function sitemapUrls(xml){
   if(!urls.length||urls.length>10000)throw Error('Unexpected sitemap size');
   for(const value of urls){const u=new URL(value);if(u.origin!==ORIGIN||u.search||u.hash||u.username||u.password)throw Error('Noncanonical/off-site sitemap URL: '+value);}
   return urls;
+}
+export function resolveBaseCommit(savedBase,head,gitFn){
+  const clean=String(savedBase||'').trim();
+  if(/^[0-9a-f]{7,40}$/i.test(clean)){
+    try{
+      gitFn('cat-file','-e',`${clean}^{commit}`);
+      gitFn('merge-base','--is-ancestor',clean,head);
+      return {baseCommit:clean,fallback:false,requestedBase:clean};
+    }catch{}
+  }
+  let fallbackBase=head;
+  try{
+    const prev=String(gitFn('rev-parse','HEAD~1')||'').trim();
+    if(/^[0-9a-f]{7,40}$/i.test(prev))fallbackBase=prev;
+  }catch{}
+  return {baseCommit:fallbackBase,fallback:true,requestedBase:clean||null,reason:'orphan_or_unreachable_base'};
 }
 export function selectUrls({current,previous,changed,html}){
   const active=new Set(current),old=new Set(previous),selected=new Set(current.filter(u=>!old.has(u)));
@@ -30,7 +47,7 @@ export function checkPage(url,response,html){
 export async function submit({urls,key=KEY,fetcher=fetch}){
   if(!urls.length)return {httpStatus:null,outcome:'nothing_changed',submitted:0,indexing:'unknown'};
   if(urls.length>10000||urls.some(u=>new URL(u).origin!==ORIGIN))throw Error('Invalid submission URLs');
-  const keyLocation=ORIGIN+'/'+key+'.txt';const proof=await fetcher(keyLocation,{redirect:'manual',signal:AbortSignal.timeout(20000)});
+  const keyLocation=ORIGIN+'/'+key+'.txt';const proof=await fetcher(keyLocation,{redirect:'manual',headers:probeHeaders('agiscorecard indexnow key check'),signal:AbortSignal.timeout(20000)});
   if(proof.status!==200||(await proof.text()).trim()!==key)throw Error('Published IndexNow key could not be verified');
   const response=await fetcher('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host:new URL(ORIGIN).hostname,key,keyLocation,urlList:urls}),signal:AbortSignal.timeout(25000)});
   if(![200,202].includes(response.status))throw Error('IndexNow HTTP '+response.status+'; cursor unchanged, no automatic retry');
@@ -39,18 +56,21 @@ export async function submit({urls,key=KEY,fetcher=fetch}){
 async function main(){
   const args=process.argv.slice(2),statePath=path.join(ROOT,'data/indexnow/agi.json');
   const state=JSON.parse(fs.readFileSync(statePath,'utf8'));const git=(...a)=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8'}).trim();
-  const head=git('rev-parse','HEAD');git('merge-base','--is-ancestor',state.baseCommit,head);
-  const response=await fetch(ORIGIN+'/sitemap.xml?ci=1',{signal:AbortSignal.timeout(20000)});if(response.status!==200)throw Error('Live sitemap unavailable');
-  const current=sitemapUrls(await response.text()),changed=git('diff','--name-only',state.baseCommit,head,'--',SITE).split('\n').filter(Boolean);
+  const head=git('rev-parse','HEAD');
+  const resolved=resolveBaseCommit(state.baseCommit,head,git);
+  if(resolved.fallback)console.error(`[indexnow] baseCommit ${resolved.requestedBase} unreachable; falling back to ${resolved.baseCommit}`);
+  const headers=probeHeaders('agiscorecard indexnow verification');
+  const response=await fetch(ORIGIN+'/sitemap.xml?ci=1',{headers,signal:AbortSignal.timeout(20000)});if(response.status!==200)throw Error('Live sitemap unavailable');
+  const current=sitemapUrls(await response.text()),changed=git('diff','--name-only',resolved.baseCommit,head,'--',SITE).split('\n').filter(Boolean);
   const plan=selectUrls({current,previous:state.urls,changed,html:f=>fs.existsSync(path.join(ROOT,f))?fs.readFileSync(path.join(ROOT,f),'utf8'):''});
-  const verified=[],headers={'user-agent':'agi-discovery-bot/1.0 (+https://agiscorecard.com; automated QA)'};
+  const verified=[];
   for(const url of plan.updated){const r=await fetch(url,{redirect:'manual',headers,signal:AbortSignal.timeout(20000)});checkPage(url,r,await r.text());verified.push(url);}
   const skippedRemovals=[];
   for(const url of [...new Set([...plan.removed,...(state.pendingRemovals||[])])]){const r=await fetch(url,{redirect:'manual',headers,signal:AbortSignal.timeout(20000)});if([404,410].includes(r.status))verified.push(url);else skippedRemovals.push({url,status:r.status});await r.body?.cancel();}
-  if(args.includes('--check')){console.log(JSON.stringify({mode:'dry_run',baseCommit:state.baseCommit,head,verified,skippedRemovals,indexing:'unknown'},null,2));return;}
+  if(args.includes('--check')){console.log(JSON.stringify({mode:'dry_run',baseCommit:resolved.baseCommit,baseCommitFallback:resolved.fallback?resolved:null,head,verified,skippedRemovals,indexing:'unknown'},null,2));return;}
   const receipt=await submit({urls:verified});
-  const next={version:1,baseCommit:head,urls:current,pendingRemovals:skippedRemovals.map(r=>r.url),receipt:{...receipt,at:new Date().toISOString(),urls:verified,skippedRemovals}};
-  fs.mkdirSync(path.dirname(statePath),{recursive:true});if(changed.length||verified.length||skippedRemovals.length||JSON.stringify(current)!==JSON.stringify(state.urls))fs.writeFileSync(statePath,JSON.stringify(next,null,2)+'\n');
+  const next={version:1,baseCommit:head,urls:current,pendingRemovals:skippedRemovals.map(r=>r.url),receipt:{...receipt,at:new Date().toISOString(),urls:verified,skippedRemovals,...(resolved.fallback?{baseCommitFallback:resolved}:{})}};
+  fs.mkdirSync(path.dirname(statePath),{recursive:true});if(resolved.fallback||changed.length||verified.length||skippedRemovals.length||JSON.stringify(current)!==JSON.stringify(state.urls))fs.writeFileSync(statePath,JSON.stringify(next,null,2)+'\n');
   fs.writeFileSync(path.join(ROOT,'indexnow-agi-receipt.json'),JSON.stringify(next.receipt,null,2)+'\n');console.log(JSON.stringify(next.receipt,null,2));
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});

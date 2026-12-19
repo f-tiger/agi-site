@@ -306,7 +306,7 @@ def verify_siteready(timeout: int) -> tuple[CheckRecorder, dict]:
     r_pub = http_fetch(
         "https://siteready.agiscorecard.com/api/audit",
         method="POST",
-        data=json.dumps({"url": "https://agiscorecard.com"}).encode("utf-8"),
+        data=json.dumps({"url": "https://example.com"}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         timeout=max(timeout, 30),
     )

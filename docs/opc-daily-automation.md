@@ -27,15 +27,15 @@
 4. **红线 D — 云硬配额 `<=80%` 与零工程甩锅人类 CEO**：严守 Cloudflare D1 硬配额安全线，严禁把代码/配置/JSON/CLI/Actions/手工回帖杂活甩给人类 CEO。
 
 ### Step 1（耗时 `<=20%`）：拉取 `.agents/product-marketing.md`、MOSS 宪章、军令、`Stage 0/1/2` 漏斗审计 + 双仓管道自愈
-1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator` 与 **`customer-ux-visual-audit`**，首先读取 **`.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）**，再依次读取 **`data/opc-moss-charter.json`**、**`data/opc-moss-watchdog.json`**、`data/opc-ic-directive.json`、`data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`、`data/opc-founder-playbook.json`、`docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md`、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行：
-   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_okr_reconcile.py`
+1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main`，调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator` 与 **`customer-ux-visual-audit`**，首先读取 **`.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）**，再依次读取 **`data/opc-moss-charter.json`**、**`data/opc-moss-watchdog.json`**、`data/opc-ic-directive.json`、`data/opc-customer-ux-audit.json`（由 GitHub Actions `opc-moss-watchdog.yml` 真机 Chromium 定时刷新）、`docs/opc-customer-ux-review.md`、`data/fleet-live-verify-report.json`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`、`data/opc-founder-playbook.json`、`docs/opc-cro-ops-review.md`、`docs/opc-eval-scorecard.md`、`docs/opc-ic-board-memo.md`、`docs/opc-community-combat-card.md`，运行（远端无头容器严禁直连外网跑 `--mode live` 或裸 `verify-live.mjs`，统一以 `--mode ci-read` 消费 `origin/main` 的 CI 实测产物 + 本地静态卫士）：
+   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_okr_reconcile.py`
    - 若 `directive_mode == "REVERT_REQUIRED"` 或 `"QUOTA_EMERGENCY"`：立即优先执行回滚或配额止血；
    - 若 `data/opc-cro-ops-audit.json`（含 `STAGE_0_PIPE_BROKEN`）或 `data/opc-customer-ux-audit.json` 报出 **`p0_critical > 0`** 或 `opc_rsi_evolution.py --selftest` 报出单调棘轮异常：**第一时间列为今日最高优先级立刻闭环修复（含通过 `cloudflare` MCP 与 Creem API 自主补齐 Turnstile/环境变量/SKU 对齐），绝不等待董事长提醒或手配后台！**
    - 若 `directive_mode == "REVENUE_FIRST_CONVERSION_UNLOCK"` 或 `"ACTIVE_GROWTH_AND_DISTRIBUTION"`：100% 保护已部署增长资产（严禁重翻 `resolved_in_code` 已完工项或 `deferred_open_bet_cooldown` 7 天开放赌注观察期项），按各引擎 `funnel_stage`（`STAGE_0` 修管道 → `STAGE_1` 零人工获客破冰 → `STAGE_2` 最后一公里收银/外链飞轮）与 `daily-execution-dag.json` Top-1 `CashEVScore` 立即进入 Step 2！
 2. **双仓自动化管道自愈巡检（免除人类手工催跑）**：
    - 检查最近 24h 核心工作流状态（`gh run list`）：
      - `f-tiger/siteready-ai`：`autonomous-gtm-loop.yml`、`gtm-governance-cron.yml`、`community-radar-telegram.yml`、`round7-seo-geo-waf-cron.yml`、`autonomous-growth.yml`；
-     - `f-tiger/agi-site`：`cmo-revenue-monitor.yml`、`opc-moss-watchdog.yml`、`agi-indexnow.yml`、`deploy-getecoback.yml`、`daily_ecoback_short.yml`、`fleet-trends.yml`、`tds-indexnow.yml`、`sr-mcp-publish.yml`；
+     - `f-tiger/agi-site`：`cmo-revenue-monitor.yml`、`opc-moss-watchdog.yml`、`d1-ttl-archive.yml`、`agi-indexnow.yml`、`deploy-getecoback.yml`、`daily_ecoback_short.yml`、`fleet-trends.yml`、`tds-indexnow.yml`、`sr-mcp-publish.yml`；
    - 仅当某工作流超过调度周期停摆或因临时网络失败时才按安全频率补发 1 次（**严禁**重复触发每日发信配额，**严禁**在非 `17:00 UTC` 手工触发 `daily_ecoback_short.yml`）。
 
 ### Step 2（耗时 `>=80%`）：激活 `v3+` 全漏斗公司级 Subagents 协同执行「`Stage 0/1/2` 获客破冰 + 自动 CRO 堵漏 + 5 引擎变现主刀」
@@ -44,7 +44,7 @@
   1. **核验跨端承接枢纽**：确保最新/爆款 Shorts 短码（如 `getecoback.com/19` 与 `/go.html` 置顶编号卡）及母舰内链桥 100% 畅通不滚落；
   2. **对齐落地页意图与实测货架/破冰价阶梯**：首屏卡与计算器/免费样品出口必须 100% 匹配访客意图，提供 5 门禁实测 `/dp/` 直链或 `$9.90` 冲动破冰 Tripwire / 反向外链徽章门禁；
   3. **赢家模式写回生成器**：将实证高表现选题/短码转化率/关税热词写回生成器权重（`ecoback_shorts/run_daily_short.py`、`gen_hts_teardowns.py`）并登记进 `data/opc-eval/cases/candidates.json`；
-  4. **发布前/后多端真实浏览器验活**：发版前跑 `opc_customer_ux_audit.py --mode local --write --fail-on-p0`，上线后确认生产部署全绿、`node tools/fleet-analytics/verify-live.mjs <SITE>` 与 `opc_customer_ux_audit.py --mode live --write --fail-on-p0` 全部通过。
+  4. **发布前本地/静态验收 + 发布后 GitHub Actions 真机验活**：远端无头容器发版前跑 `opc_customer_ux_audit.py --mode ci-read --fail-on-p0`（有本地 Chromium 时跑 `--mode local --write --fail-on-p0`），上线后通过 `gh run list` / `gh run view` 核验部署工作流内置 `verify-live.mjs` 全绿，并可按需 `gh workflow run opc-moss-watchdog.yml` 在 GitHub Actions 真机刷新 `data/opc-customer-ux-audit.json` 与 `data/fleet-live-verify-report.json`（绝不在远端受限沙箱里直连外网跑 `--mode live`）。
 1. **引擎 1 — `getecoback.com` 现金牛扩容（DE/AU · `€30.83 -> 10x`）**：
    - 保持 `run_daily_short.py` 仅按 `status == "live"` 排重（确保 6 大冬季主力钱页全覆盖，严守 `17:00 UTC` 每天 1 条），用 FFmpeg `hybrid_renderer.py` 烧录 `getecoback.com/go · Rechner #XX` 短码视觉桥并由 `build_go_hub.py` 生成 `/XX/` 秒跳页；
    - 严守 `storage_veto.txt`、`fenster-beschlagen-aussen` 与 `klimaanlage-mit-heizfunktion` 零卖货红线及意语保护页 `N90` 禁令；以 5 门禁实测 `/dp/` 替换 Bing/DDG/Google.de 着陆页残留 `/s?k=` 漏损（目标 `/dp/` 点击占比 `>=50%`），推进 Google.de `2/10 -> 10/10`、澳洲盛夏页与 `EnWG § 20a` CPA 位；
@@ -61,11 +61,11 @@
 
 ### Step 3：全套门禁、多端 UX 与 RSI 单调棘轮验收、复测漏损清零、赌注登记与 `opc_git_ship.py` 防冲突推送
 1. 凡改动站点必跑通对应单测/构建、`coverage.py --site <site> --write` + 无 `--write` 复验（严守 `(dpp)` 零 Cookie 零 GA4）；
-2. **修补后强制复跑多端视觉 UX、CRO 漏损与 RSI 三大引擎自检（锁定 `resolved_in_code` 状态迁移与全量单调棘轮不退化）**：
-   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode local --write --fail-on-p0 >/dev/null && python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_org_factory.py --selftest`
+2. **修补后强制复跑静态/CI 多端视觉 UX、CRO 漏损与 RSI 三大引擎自检（锁定 `resolved_in_code` 状态迁移与全量单调棘轮不退化）**：
+   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read --fail-on-p0 && python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null && python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_org_factory.py --selftest`
 3. 结算 `data/fleet-bets.json` 到期赌注，为今日主刀登记 7–14 天真实人类指标判定线（满足 `expected_14d_human_exposures >= 15`）；
 4. 刷新 `python3 tools/fleet/community_combat_desk.py --selftest`、`python3 tools/fleet/opc_founder_scout.py`、`python3 tools/fleet/opc_okr_reconcile.py --write`、`python3 tools/fleet/opc_eval_runner.py --mode ci`，在 `data/fleet-master-run.json` 末尾追加运行记录，确认 `check_bets.py` 与 `check_master_run.py` 均返回 `0`；
-5. **严禁裸跑 `git push origin main`**，双仓一律通过 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role opc-cro --message "<commit_msg>" --paths <改动文件列表>` 安全合入（触碰 `sites/baipiaoji/**` 必带 `[deploy]`），并确认对应 Cloudflare/CI 部署绿灯、`node tools/fleet-analytics/verify-live.mjs <site>` 及 `python3 tools/fleet/opc_customer_ux_audit.py --mode live --write --fail-on-p0` 线上实测生效。
+5. **严禁裸跑 `git push origin main`**，双仓一律通过 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_git_ship.py --repo <repo_path> --role opc-cro --message "<commit_msg>" --paths <改动文件列表>` 安全合入（触碰 `sites/baipiaoji/**` 必带 `[deploy]`），通过 `gh run list` / `gh run view` 确认对应 Cloudflare/CI 部署及其内置 `verify-live.mjs` 全绿，并按需触发 `gh workflow run opc-moss-watchdog.yml` 刷新 GitHub Actions 真机 Chromium 报告（远端沙箱不直跑 `--mode live`）。
 
 ### Step 4：向 CEO 输出 6 行极简手机晨报（零泡沫、零工程甩锅）
 1. 【真金白银（严格区分实付 vs 意图）】Creem 4 分区实付净额（Core / EU DPP / BPJ / BuySomething）/ 德站累计佣金与近 28d 真点击（`/dp/` 占比）/ 美站保号订单（`x/3`）；

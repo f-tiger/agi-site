@@ -18,17 +18,22 @@ Static unit tests and HTML regexes stay green even when real human customers hit
 
 ## 1. Mandatory Automated Multi-Viewport Inspection (`opc_customer_ux_audit.py`)
 
-Run the Playwright Chromium auditor across **3 real buyer viewports** (`desktop_web 1440x900`, `mobile_web 375x812`, `app_webview_360 360x740` touch DPR 2) with **zero GA4 pollution** (`?ci_audit=1` + `navigator.webdriver` zero-beacon gate):
+Run the Playwright Chromium auditor across **3 real buyer viewports** (`desktop_web 1440x900`, `mobile_web 375x812`, `app_webview_360 360x740` touch DPR 2) with **zero GA4 pollution** (`?ci_audit=1` + `navigator.webdriver` zero-beacon gate).
+
+### Remote Headless Sandbox vs GitHub Actions Split Architecture
+Antigravity Remote scheduled containers block non-GitHub external DNS and lack a local Chromium binary. Therefore:
+- **In GitHub Actions (`.github/workflows/opc-moss-watchdog.yml`) or interactive devboxes with Chromium & outbound internet**: run real-browser `--mode live --write` and `tools/verify_fleet_live.py --skip-checkout --json data/fleet-live-verify-report.json`, committing fresh artifacts back to `main`.
+- **In all 4 Remote Scheduled Houses (`07:00` CRO, `21:00` Rainmaker, `22:00` IC, `23:00` MOSS-CEO)**: NEVER call `--mode live` against external domains; always pull latest `origin/main` and run `--mode ci-read` (executes local static hygiene checks + reads the CI-generated real-Chromium `data/opc-customer-ux-audit.json` without clobbering it).
 
 ```bash
-# Pre-ship local check on freshly built artifacts (serves absolute same-site CSS/JS from localDir):
+# In Remote Scheduled Containers (4 houses — zero external DNS, zero local Chromium):
 python3 tools/fleet/opc_customer_ux_audit.py --selftest
+python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read --fail-on-p0
+
+# Pre-ship local check when Chromium is installed locally (serves absolute same-site CSS/JS from localDir):
 python3 tools/fleet/opc_customer_ux_audit.py --mode local --write
 
-# Include SiteReady Next.js local preview when siteready-ai changed:
-python3 tools/fleet/opc_customer_ux_audit.py --mode local --siteready-url http://127.0.0.1:3917/ --write
-
-# Post-deploy live production check (verifies live edge /api/submit?config=1, /submit X-Robots-Tag, zero GA4 audit leaks):
+# In GitHub Actions (opc-moss-watchdog.yml) or interactive hosts with Chromium + internet:
 python3 tools/fleet/opc_customer_ux_audit.py --mode live --write --fail-on-p0
 ```
 
@@ -53,12 +58,12 @@ NEVER tell the Chairman "please manually configure X in Cloudflare/Creem/GitHub"
 1. **Cloudflare Turnstile, Pages & Workers (`cloudflare` MCP `search` + `execute`)**:
    - Inspect Pages projects (`GET /accounts/{accountId}/pages/projects`), Workers settings (`GET /accounts/{accountId}/workers/scripts/{name}/settings`), and Turnstile widgets (`GET /accounts/{accountId}/challenges/widgets`).
    - Auto-create missing Turnstile widgets (`POST /accounts/{accountId}/challenges/widgets`) and merge required `secret_text` env vars into Pages (`PATCH /accounts/{accountId}/pages/projects/{name}`), verifying `beforeProdKeyCount` vs `afterProdKeyCount` and `preservedAllExisting === true`.
-   - **`wrangler.toml [vars]` Persistence Law**: Cloudflare Pages `wrangler pages deploy` reconciles all `plain_text` runtime vars from `wrangler.toml [vars]` and **wipes dashboard/API-only `plain_text` vars not declared in `wrangler.toml`** (while preserving `secret_text` secrets). Always declare public non-secret values (e.g., `TURNSTILE_SITE_KEY`, `CREEM_FAST_TRACK_CHECKOUT_URL`) inside `wrangler.toml [vars]`, keep secrets (`TURNSTILE_SECRET_KEY`, `CREEM_API_KEY`) strictly in Cloudflare `secret_text`, and verify live `/api/submit?config=1` AFTER deployment!
-   - **Secret Hygiene**: NEVER return or print `secret` / API key values from MCP scripts or shell commands; pipe secrets strictly inside the Cloudflare MCP sandbox.
+   - **`wrangler.toml [vars]` Persistence Law**: Cloudflare Pages `wrangler pages deploy` reconciles all `plain_text` runtime vars from `wrangler.toml [vars]` and **wipes dashboard/API-only `plain_text` vars not declared in `wrangler.toml`** (while preserving `secret_text` secrets). Always declare public non-secret values (e.g., `TURNSTILE_SITE_KEY`, `CREEM_FAST_TRACK_CHECKOUT_URL`, `GA4_MEASUREMENT_ID`) inside `wrangler.toml [vars]`, keep secrets (`TURNSTILE_SECRET_KEY`, `CREEM_API_KEY`, `GA4_MP_API_SECRET`) strictly in Cloudflare `secret_text`, and verify live `/api/submit?config=1` AFTER deployment!
+   - **Secret Hygiene**: NEVER return or print `secret` / API key values from MCP scripts or shell commands; sync cross-cloud secrets via GitHub Secrets (`gh secret set` via stdin) + GitHub Actions workflows.
 2. **Creem Live Products (`$CREEM_LIVE_API_KEY`)**:
    - Query `https://api.creem.io/v1/products/search` to verify exact live product IDs, USD prices, and live checkout redirects (`307 -> /checkout/...`) before wiring UI copy or env vars.
 3. **GA4 Admin API (`$GA4_SERVICE_ACCOUNT_JSON`)**:
-   - Probe `GET /v1beta/{property}/keyEvents` and attempt `POST` if authorized; if the IAM role empirically returns `403 PERMISSION_DENIED` (read-only service account), document the exact missing event names and property ID honestly as the **only** non-automatable IAM item.
-4. **Ship & Live Verify (`opc_git_ship.py` + `verify-live.mjs` + `--mode live`)**:
-   - Always include `[deploy]` in commit messages when shipping `sites/baipiaoji/**` (and remove untracked `sites/baipiaoji/dist` build artifacts if gitignored/untracked).
-   - Monitor GitHub Actions deploy runs via `gh run list` until green, then run `node tools/fleet-analytics/verify-live.mjs <site>` AND `python3 tools/fleet/opc_customer_ux_audit.py --mode live --write --fail-on-p0`.
+   - Service account holds Editor access across the 9 active properties (never touch deprecated `blindtoys/357139677`). Manage `keyEvents`, `dataRetentionSettings` (`FOURTEEN_MONTHS`), and `measurementProtocolSecrets` (`creem-webhook-prod`) directly via API; escalate only if an API empirically returns `403 PERMISSION_DENIED`.
+4. **Ship & Live Verify (`opc_git_ship.py` + GitHub Actions)**:
+   - Always include `[deploy]` in commit messages when shipping `sites/baipiaoji/**` (and remove untracked `sites/baipiaoji/dist` build artifacts).
+   - Monitor GitHub Actions deploy runs via `gh run list` / `gh run view` (which execute `verify-live.mjs` & full live checks on GitHub-hosted runners), and trigger `gh workflow run opc-moss-watchdog.yml` when an immediate fresh Chromium live UX + `fleet-live-verify-report.json` refresh is needed.

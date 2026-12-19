@@ -35,10 +35,10 @@
 
 ### Step 1：双仓全景验钞、买方 1cm 痛点挖掘、多端视觉 UX 巡检（Web + Mobile + App WebView）与云配置自愈
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，并调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator` 与 **`customer-ux-visual-audit`**；
-2. 刷新多端客户视角视觉 UX 审计器（真实 Chromium 渲染 `1440px` Desktop Web + `375px` Mobile Web + `360px` App WebView，强制 `?ci_audit=1` 零 GA4 污染 + 检测头栏折行/收银外泄/CTA 色彩稀释/网格缺口/9:16 空白框/`<16px` iOS 放大/`<44px` 触控热区/宽表溢出/Turnstile 与 Creem 配置漂移）、自动 CRO 运营审计器、买方实证痛点挖掘器、曝光时钟商业基因进化器、动态公司级 Agent 工厂、看门狗与全账本：
+2. 消费 GitHub Actions `opc-moss-watchdog.yml` 真机 Chromium 定时回写的多端视觉 UX 报告（`1440px` Desktop Web + `375px` Mobile Web + `360px` App WebView，`?ci_audit=1` 零 GA4 污染）与 `data/fleet-live-verify-report.json`，并在远端无头容器内运行离线静态卫士 + CRO 运营审计器 + 痛点挖掘器 + 商业基因进化器 + 动态 Agent 工厂 + 看门狗与全账本（远端无头容器严禁直跑 `--mode live`）：
    ```bash
    python3 tools/fleet/opc_moss_constitution.py --selftest
-   python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode live --write >/dev/null
+   python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read
    python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null
    python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --evolve --write >/dev/null
@@ -46,7 +46,7 @@
    python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs >/dev/null
    python3 tools/fleet/opc_okr_reconcile.py --write >/dev/null
    ```
-3. 读取：**`.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）**、`data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`docs/opc-rsi-ceo-retrospective.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/opc-cro-ops-audit.json`（含 5 引擎 `funnel_stage`: `STAGE_0_PIPE_BROKEN` / `STAGE_1_TRAFFIC_STARVED` / `STAGE_2_CONVERSION_LEAK` 及跨仓 SiteReady `DB_EU` 14d 滚动自愈状态）、`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`docs/opc-eval-scorecard.md`、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/fleet-bets.json`；
+3. 读取：**`.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）**、`data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/fleet-live-verify-report.json`、`data/rsi-company/daily-execution-dag.json`、`docs/opc-rsi-active-surgery.md`、`docs/opc-rsi-ceo-retrospective.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/opc-cro-ops-audit.json`（含 5 引擎 `funnel_stage`: `STAGE_0_PIPE_BROKEN` / `STAGE_1_TRAFFIC_STARVED` / `STAGE_2_CONVERSION_LEAK` 及跨仓 SiteReady `DB_EU` 14d 滚动自愈状态）、`data/opc-moss-watchdog.json`、`data/opc-moss-charter.json`、`docs/opc-eval-scorecard.md`、`data/opc-okr-ledger.json`、`data/cmo-monitor/latest.json`、`data/fleet-bets.json`；
 4. **零手动配置 CEO 铁律（Autonomous Cloud Provisioning）**：凡代码或体验依赖 Cloudflare Turnstile、Pages/Workers 环境变量、Creem 线上 SKU 对齐（严禁出现 UI 价格/tier 与实付 SKU 不一致）或 GitHub 部署触发，MOSS **必须直接调用已连接的 `cloudflare` MCP（`search`/`execute`，严禁打印密钥，变更前/后校验原有环境变量 100% 保留）、`$CREEM_LIVE_API_KEY` API 与 `gh` CLI 全自动下发完成**！仅当 API 实测返回 `403 PERMISSION_DENIED`（如只读 GA4 服务账号无法创建 Key Event）或涉及个人实名银行卡/税务表时，才诚实列为唯一极简非阻塞项。
 5. 若环境存在 `$GA4_SERVICE_ACCOUNT_JSON`，只读跑 `python3 tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28` 交叉穿透 5 大引擎脱水真人停留与来源（绝不把私有 GA4 输出写入仓库）。
 
@@ -77,13 +77,13 @@
    - 凡 `data/opc-customer-ux-audit.json`、`data/opc-cro-ops-audit.json` 或 `data/rsi-company/pain-ledger.json` 发现 5 大引擎（`getecoback.com`、`siteready.agiscorecard.com`、`source.agiscorecard.com`、`baipiaoji.com`、`thedollscout.com`）及 `agiscorecard.com` 存在 Stage-0 管道阻断、Web/Mobile/App-WebView 视觉排版缺陷、Turnstile/Creem 配置漂移、红灯发布链、`/s?k=` 搜索漏损或弹窗结账断层，直接由 `v3+` 专精工兵 Subagent 下场修复、自动同步云端配置、跑通多端浏览器检查与 `coverage.py` 并线上验活。
 
 ### Step 4：全套硬门禁 + 多端 UX 验收 + 单调棘轮压测验活 + `opc_git_ship.py` 自主直推 `main`
-1. 同步更新 `data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`（凡捕获新的视觉/移动端/CI/部署盲区或交付关键收银锚点，必须新增 `RATCHET-*` 单调棘轮并将对应专精工兵基因突变至 `vN+1`）、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为满足 `expected_14d_human_exposures >= 15` 的商业手术登记 14 天可证伪赌注；
+1. 同步更新 `data/rsi-company/rsi-memory.json`、`data/rsi-company/org-registry.json`、`data/rsi-company/rsi-eval-ratchet.json`（凡捕获新的视觉/移动端/CI/部署盲区或交付关键收银锚点，必须新增 `RATCHET-*` 单调棘轮并将对应专精工兵基因突变至 `vN+1`）、`data/opc-moss-charter.json`、`data/opc-moss-history.json`、`docs/opc-moss-ceo-brief.md`，并在 `data/fleet-bets.json` 为满足 `expected_14d_human_exposures >= 15` 的商业手术登记 14 天可证伪赌注（严禁在无 Chromium 的远端容器覆盖 GitHub Actions 回写的 `data/opc-customer-ux-audit.json`）；
 2. 必跑全套硬门禁与逆境自动回滚压测（任一失败必须立即修复或回滚，绝不带病合入）：
    ```bash
    python3 tools/fleet/opc_moss_constitution.py --selftest
    python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json --watchdog data/opc-moss-watchdog.json
    python3 tools/fleet/opc_moss_constitution.py --verify-diff origin/main --strict-moss-branch
-   python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode local --write --fail-on-p0 >/dev/null
+   python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read --fail-on-p0
    python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null
    python3 tools/fleet/opc_rsi_evolution.py --selftest && python3 tools/fleet/opc_rsi_evolution.py --stress-test-rsi >/dev/null && python3 tools/fleet/opc_rsi_evolution.py --evolve --write >/dev/null
    python3 tools/fleet/opc_rsi_org_factory.py --selftest && python3 tools/fleet/opc_rsi_org_factory.py --sync-org --write >/dev/null
@@ -95,7 +95,7 @@
    python3 tools/fleet/opc_eval_runner.py --mode ci
    python3 tools/fleet/check_bets.py && python3 tools/fleet/check_master_run.py
    ```
-3. **免审阅直推 `main` 与线上多端验活**：经 `opc_git_ship.py --role opc-moss` 自动合入对应仓库 `main`（凡改动 `sites/baipiaoji/**` 必须在提交信息附 `[deploy]` 并清理 `dist/`），确认相关部署/CI 工作流绿灯并运行 `node tools/fleet-analytics/verify-live.mjs <site>` + `python3 tools/fleet/opc_customer_ux_audit.py --mode live --write --fail-on-p0`，可选调用 `opc_moss_notify.py` 推一条极简 FYI 战报。
+3. **免审阅直推 `main` 与 GitHub Actions 真机验活**：经 `opc_git_ship.py --role opc-moss` 自动合入对应仓库 `main`（凡改动 `sites/baipiaoji/**` 必须在提交信息附 `[deploy]` 并清理 `dist/`），通过 `gh run list` / `gh run view` 确认部署工作流内置 `verify-live.mjs` 全绿，并可按需触发 `gh workflow run opc-moss-watchdog.yml` 在 GitHub Actions 真机 Chromium 刷新 `data/opc-customer-ux-audit.json` 与 `data/fleet-live-verify-report.json`（严禁在远端受限沙箱里直连外网跑 `--mode live`）；可选调用 `opc_moss_notify.py` 推一条极简 FYI 战报。
 
 ### Step 5：向董事长呈递《6 行 MOSS V33.2 RSI 全权自主战报（FYI）》
 1. 【北极星真金白银（Sprint Day X/30）】B2B 四分区实付 `$` / 德站累计佣金与 Direct 单 / 美区保号单数（`x/3`）；

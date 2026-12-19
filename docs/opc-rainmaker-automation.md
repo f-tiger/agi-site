@@ -28,15 +28,15 @@
 
 ### Step 1：双仓同步 + 读取 L4 MOSS 战略宪章 + 自动 CRO 运营漏损复盘 + 刷新社区实战台与飞轮侦察
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，**优先读取 `.agents/product-marketing.md`（全仓营销与三阶漏斗单一事实源）、`data/opc-moss-charter.json`、`data/opc-moss-watchdog.json` 与 `docs/opc-eval-scorecard.md`**，严格按照 MOSS 设定的 5 大引擎算力配权（`engine_allocation`）、`FUNNEL_STAGE_GATE_V34`（`STAGE_0` 管道阻断 → `STAGE_1` 零人工获客破冰 → `STAGE_2` 最后一公里成交/外链置换）及 Gap-to-Industry 排名最高的商业化断层分配调研优先级（含 Top-2 业界打法 / Top-2 内部避坑记忆；每季度末按 `next_review_due` 核校 `data/opc-eval/benchmarks/industry-targets.json`），并及时消除看门狗报出的任何漂移项；
-2. **强制执行全自动 5 引擎多端客户视角视觉 UX 巡检 + CRO 运营与三阶漏斗复盘（彻底根除“靠董事长手动截图与手动配后台才发现问题”）**：
-   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode live --write >/dev/null`
+2. **消费 GitHub Actions 真机 Chromium 产出的 5 引擎多端 UX + 线上巡检产物，并复盘 CRO 运营与三阶漏斗（远端无头容器严禁直连外网跑 `--mode live`）**：
+   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read`
    `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null`
-   立即读取 `data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/opc-cro-ops-audit.json` 与 `docs/opc-cro-ops-review.md`，重点核查：
+   立即读取最新同步自 `origin/main`（由 `.github/workflows/opc-moss-watchdog.yml` 真机 Chromium 每日 2 次回写）的 `data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/fleet-live-verify-report.json`、`data/opc-cro-ops-audit.json` 与 `docs/opc-cro-ops-review.md`，重点核查：
    - **Web（`1440px`）+ Mobile Web（`375px`）+ App WebView（`360px`）客户视角体检**：横向溢出、顶栏折行/收银页外泄、CTA 色彩稀释、网格缺口、9:16 空白框、`<16px` iOS 放大输入、`<44px` 触控热区、`/submit` `noindex` 防垃圾指纹、Playwright 零 GA4 污染以及 Cloudflare Turnstile / Creem SKU 配置漂移；
-   - 最近 5 条 Shorts 落地页是否全量直达 `/dp/`、`/go.html` 与 `#短码` 秒跳页是否同步最新爆款并做永久置顶防滚落、`run_daily_short.py` 是否仅按 `live` 排重（防止 6 大冬季钱页被历史 `unavailable` 误杀）、`apply_winter_cro_v3.py` 德语 `ß` `casefold` 是否完好、以及 `agi-indexnow.yml` 与 `deploy-getecoback.yml` 是否全绿；
+   - 最近 5 条 Shorts 落地页是否全量直达 `/dp/`、`/go.html` 与 `#短码` 秒跳页是否同步最新爆款并做永久置顶防滚落、`run_daily_short.py` 是否仅按 `live` 排重（防止 6 大冬季钱页被历史 `unavailable` 误杀）、`apply_winter_cro_v3.py` 德语 `ß` `casefold` 是否完好、以及 `agi-indexnow.yml`、`d1-ttl-archive.yml` 与 `deploy-getecoback.yml` 是否全绿；
    - 5 引擎 `funnel_stage` 与转化漏损队列（`auto_cro_actions`：`P0` 优先 > `P1` 高赔率），同时将可选外部 Token 过期项归类至非阻塞加分栏，绝不以此为由停摆；
-3. 运行只读 5 引擎社区信号存档（自动过滤 22 家巨头；**严禁生成要求董事长手工去 Reddit/HN 回帖的作业提醒**，外部域名一律由静默自动化管道消化）与 **V34 RSI 买方 1cm 痛点与漏斗阶段雷达**（通过 AST/HTML 探针自动剥离 `resolved_in_code` 已完工项并锁定 `deferred_open_bet_cooldown` 7 天开放赌注观察冷却期）：
-   `python3 tools/fleet/community_combat_desk.py --selftest && python3 tools/fleet/community_combat_desk.py --fetch-live --write-digest data/community-combat-digest.json --write-markdown docs/opc-community-combat-card.md >/dev/null`
+3. 运行只读 5 引擎社区信号存档（远端沙箱无外网 DNS 时不强拉外部源，消费已同步的 `data/community-combat-digest.json` 并运行 `--selftest`；自动过滤 22 家巨头，严禁生成要求董事长手工去 Reddit/HN 回帖的作业提醒）与 **V34 RSI 买方 1cm 痛点与漏斗阶段雷达**（通过 AST/HTML 探针自动剥离 `resolved_in_code` 已完工项并锁定 `deferred_open_bet_cooldown` 7 天开放赌注观察冷却期）：
+   `python3 tools/fleet/community_combat_desk.py --selftest`
    `python3 tools/fleet/opc_rsi_pain_miner.py --selftest && python3 tools/fleet/opc_rsi_pain_miner.py --write >/dev/null`
 4. 运行 V34 MOSS 协同飞轮侦察器（自动把 `cro_ops_review`、`rsi_company_os`、`moss_ceo_charter`、`relevant_casebook_reminders` 与 `industry_gap_pull_signals` 注入 `data/opc-founder-playbook.json`）：
    `python3 tools/fleet/opc_founder_scout.py --selftest && python3 tools/fleet/opc_founder_scout.py >/dev/null`

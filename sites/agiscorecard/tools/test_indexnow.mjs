@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {ORIGIN,canonical,sitemapUrls,selectUrls,checkPage,submit} from './indexnow.mjs';
+import {ORIGIN,canonical,sitemapUrls,selectUrls,checkPage,submit,resolveBaseCommit} from './indexnow.mjs';
 const urls=['/', '/cn','/progress-index'].map(p=>ORIGIN+p);
 test('only source HTML changes, new sitemap URLs and evidence dependencies are candidates',()=>{
  const html=()=>`<link href='${urls[1]}' rel='canonical'>`;assert.equal(canonical(html()),urls[1]);
@@ -22,6 +22,21 @@ test('verify key, distinguish 200/202, fail on rejection and skip unchanged subm
   else await assert.rejects(submit({urls:[urls[0]],key:'test-key',fetcher}),/cursor unchanged/);
  }
  assert.equal(calls,8);await assert.rejects(submit({urls:[urls[0]],key:'test-key',fetcher:async()=>new Response('wrong')}),/key could not/);
+});
+test('resolveBaseCommit keeps reachable ancestor and falls back to HEAD~1 when baseCommit is orphan',()=>{
+ const head='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+ const prev='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+ const validBase='cccccccccccccccccccccccccccccccccccccccc';
+ const ok=resolveBaseCommit(validBase,head,(...a)=>a[0]==='rev-parse'?prev:'');
+ assert.deepEqual(ok,{baseCommit:validBase,fallback:false,requestedBase:validBase});
+ const orphan=resolveBaseCommit('deadbeefdeadbeefdeadbeefdeadbeefdeadbeef',head,(...a)=>{
+  if(a[0]==='cat-file')throw Error('missing');
+  if(a[0]==='rev-parse'&&a[1]==='HEAD~1')return prev;
+  return '';
+ });
+ assert.equal(orphan.baseCommit,prev);assert.equal(orphan.fallback,true);assert.equal(orphan.reason,'orphan_or_unreachable_base');
+ const shallowSingle=resolveBaseCommit('deadbeefdeadbeef',head,()=>{throw Error('no parent');});
+ assert.equal(shallowSingle.baseCommit,head);assert.equal(shallowSingle.fallback,true);
 });
 
 import {markdownCanonical} from './analytics-worker/index.js';

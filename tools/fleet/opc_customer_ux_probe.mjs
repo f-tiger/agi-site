@@ -21,12 +21,14 @@ const require = createRequire(import.meta.url);
 
 function loadPlaywright() {
   const candidates = [
+    process.env.PLAYWRIGHT_MODULE_PATH || '',
     'playwright',
     'playwright-core',
+    '/tmp/pw-runner/node_modules/playwright',
     '/home/antigravity/f-tiger/siteready-ai/node_modules/playwright',
     '/home/antigravity/f-tiger/agi-site/node_modules/playwright',
     '/home/antigravity/f-tiger/agi-site/sites/baipiaoji/node_modules/playwright',
-  ];
+  ].filter(Boolean);
   for (const candidate of candidates) {
     try {
       const mod = require(candidate);
