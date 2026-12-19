@@ -54,6 +54,7 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/rsi-company/pain-ledger.json",
         "data/rsi-company/daily-execution-dag.json",
         "data/rsi-company/rsi-eval-ratchet.json",
+        "sites/baipiaoji/data/page-lastmod.json",
     }
 )
 
