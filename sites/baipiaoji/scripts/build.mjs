@@ -561,7 +561,7 @@ function layout({ title, description, path, body, wide, schema, noindex, feed, p
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(metaDesc(description))}">${robotsContent ? `\n<meta name="robots" content="${esc(robotsContent)}" />` : ''}
+<meta name="description" content="${esc(metaDesc(description))}">${robotsContent ? `\n<meta name="robots" content="${esc(robotsContent)}">` : ''}
 <link rel="canonical" href="${esc(canonical)}">${/^\/c\/[^/]+\.html$/.test(path)?`
 <link rel="alternate" type="text/markdown" href="${esc(canonical)}.md">
 <link rel="alternate" type="application/json" href="${esc(canonical)}.json">`:''}${mediaAlternates.map(({type,href})=>`\n<link rel="alternate" type="${esc(type)}" href="${esc(href)}">`).join('')}
