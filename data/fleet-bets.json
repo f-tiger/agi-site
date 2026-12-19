@@ -3072,6 +3072,18 @@
    "source": "sites/getecoback/tools/apply_winter_cro_v3.py:1; sites/getecoback/tools/build_structure.py:1; sites/getecoback/tools/link_winter_guides.py:1",
    "status": "open",
    "t0_2026-12-19": "V33.1 RSI Cycle #1 (surgeon-ecoback-de-cash): cut /s?k= links across 8 priority DE guides from 31 -> 20 (-35.5%, /dp/ ratio 74.4% -> 82.8%), resolved EB_PROFILE saved-room /dp/ links across ~140 guides, added EB_INDEX_CRAWL_BRIDGE on winter-energiesparen.html & heizung-20-qm.html, enforced 0 Amazon links on all 3 editorial zero-sell pages (verify_getecoback 0 violations)"
+  },
+  {
+   "id": "v33-rsi-e2-agiscorecard-bofu-bridge-0102",
+   "site": "siteready",
+   "due": "2027-01-02",
+   "metric": "SiteReady Google GSC indexed BOFU checker pages (baseline 1/44) and DB_EU.sr_edge_funnel_events (`human_icp_buyer`) referrals from agiscorecard.com (`utm_source=agiscorecard*` / BOFU links)",
+   "threshold": "Within 14 days (expected >= 45 agiscorecard human exposures), Google GSC indexed pages >= 4/44 OR >= 5 human_icp_buyer BOFU checker visits / >= 1 Creem $9.90-$499 checkout",
+   "win": "Solidify GENE_E2_PREFILLED_AUDIT_AND_GSC_BRIDGE across additional agiscorecard high-PV hubs (/workbench, /agi-prediction-markets)",
+   "lose": "If GSC stays 1/44 after 14d despite crawl bridge, inspect Cloudflare Bot Fight / sitemap lastmod headers on BOFU routes",
+   "source": "sites/agiscorecard/tools/build_home_focus.py:1; sites/agiscorecard/index.html:584; sites/agiscorecard/cn.html:174",
+   "status": "open",
+   "t0_2026-12-19": "V33.2 RSI Round 1 (surgeon-siteready-plg-gsc): shipped crawlable data-rsi-sr-bofu-bridge=1 strip on agiscorecard.com EN & ZH homepages linking directly to /eu-battery, /bfsg-accessibility-checker, /ai-agent-readiness-checker, and /llms-txt-generator (test_home_focus 4/4, coverage 352 pages 0 repairs)"
   }
  ]
 }

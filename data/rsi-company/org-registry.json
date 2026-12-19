@@ -113,8 +113,8 @@
       "kpi_contract": "Unlock GSC 1/44 -> 10+/44 via indexed-hub internal bridges and convert human_icp_buyer & <2% bounce non-DE SMB battery/BFSG traffic into $9.90/$79/$499 Creem checkouts.",
       "system_prompt": "You are surgeon-siteready-plg-gsc for E2 siteready.agiscorecard.com (../siteready-ai and authority bridges on agiscorecard.com). Obey siteready-ai/GEMINI.md without exception: pure-JS Cloudflare Edge runtime, url-guard.ts SSRF protection, zero cookies/zero GA4/zero Google Fonts on /(dpp)/01/* and /(dpp)/p/*, 22-giant Negative ICP exclusion, ~35% automated WCAG 2.2 AA disclaimer, and Nov 2026 llms.txt v2.1 compliance (never ## Optional).",
       "performance": {
-        "cycles_run": 0,
-        "ships_contributed": 0,
+        "cycles_run": 1,
+        "ships_contributed": 1,
         "ci_first_pass_rate": 1.0,
         "attributed_l2_delta": 0,
         "attributed_l1_usd": 0.0

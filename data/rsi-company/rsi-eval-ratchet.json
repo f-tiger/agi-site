@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "description": "Monotonic RSI Self-Verification Ratchet — every post-mortem defect or shipped cash-closing marker becomes a permanent non-relaxable invariant.",
+  "updated_at": "2026-12-19T05:57:00Z",
+  "rules": [
+    {
+      "rule_id": "RATCHET-001",
+      "added_in_round": "round-1-postmortem",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/site/en/guide/best-portable-air-conditioner-italy.html",
+      "check_type": "must_not_contain",
+      "pattern": "N90",
+      "rationale": "Cycle #1 post-mortem: global EB_PROFILE DP map must never leak stale N90 substring onto protected Italy guide."
+    },
+    {
+      "rule_id": "RATCHET-002",
+      "added_in_round": "round-1-postmortem",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.html",
+      "check_type": "must_not_contain",
+      "pattern": "<!--EB_TOPPICK-->",
+      "rationale": "Cycle #1 post-mortem: build_uk_opportunities.py must keep protected UK upkeep route free of EB_TOPPICK."
+    },
+    {
+      "rule_id": "RATCHET-003",
+      "added_in_round": "round-1-postmortem",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/site/app.js",
+      "check_type": "must_contain",
+      "pattern": "/api/creem/checkout?sku=pack",
+      "rationale": "Preserve 0-hop direct server-side Creem $29 checkout inside SourceRadar SKU modal for 269s ChatGPT importers."
+    },
+    {
+      "rule_id": "RATCHET-004",
+      "added_in_round": "round-1-ship",
+      "engine_id": "E2_siteready_b2b",
+      "file": "sites/agiscorecard/index.html",
+      "check_type": "must_contain",
+      "pattern": "data-rsi-sr-bofu-bridge=\"1\"",
+      "rationale": "Preserve Round 1 authority crawl bridge from agiscorecard.com to SiteReady 4 BOFU money checkers."
+    }
+  ]
+}

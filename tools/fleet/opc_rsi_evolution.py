@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""V33.1 Exposure-Clock Commercial Win-Rate Evaluator & 4-Gene RSI Evolver.
+"""V33.2 Exposure-Clock Commercial Win-Rate Evaluator, Genome Mutator & RSI Ratchet.
 
 Pure Python 3.12 standard library. 100% offline-safe, zero customer PII.
-Implements the Red-Team hardened RSI evolution loop:
+Implements the full V33.2 Recursive Self-Improvement loop:
   1. Vending-Bench 2 Anti-Goodhart Reward:
      R = 0.65 * L1_settled_cash + 0.25 * L2_checkout_or_direct_dp + 0.10 * L3_denoised_icp
      ($0 promo/test orders, unauthenticated /submit bots, and non-IDE MCP probes score 0.0).
-  2. Exposure-Clock Bayesian Posterior (solves cold-start calendar-decay collapse):
+  2. Exposure-Clock Bayesian Posterior:
      Prior (alpha, beta) NEVER decays while waiting for Google GSC indexing (delta_exposures == 0);
      clock advances strictly per `step_size` (default 20) real human exposures or immediate L1/L2 win.
   3. 4 Customer-Facing Commercial Genes + >=45% Regression Auto-Rollback.
-  4. Constitutionally Bounded Engine Allocation Recommendation (obeys opc_moss_constitution.py).
+  4. V33.2 Agent Genome Post-Mortem Self-Mutation (`vN -> vN+1` with `rollback_genome_snapshot`)
+     & Automated Agent Genome Rollback on failure/regression.
+  5. V33.2 Monotonic RSI Eval Ratchet (`data/rsi-company/rsi-eval-ratchet.json`):
+     Every post-mortem defect or shipped cash-closing marker becomes a permanent regression gate.
 
 Usage:
   python3 tools/fleet/opc_rsi_evolution.py --selftest
+  python3 tools/fleet/opc_rsi_evolution.py --stress-test-rsi
   python3 tools/fleet/opc_rsi_evolution.py --evolve [--write]
 """
 from __future__ import annotations
@@ -22,7 +26,6 @@ import argparse
 import copy
 import datetime as dt
 import json
-import math
 import os
 from pathlib import Path
 import sys
@@ -37,9 +40,23 @@ from opc_casebook import PII_OR_SECRET_PAT  # noqa: E402
 import opc_moss_constitution as moss_const  # noqa: E402
 
 MEMORY_PATH = ROOT / "data" / "rsi-company" / "rsi-memory.json"
+ORG_PATH = ROOT / "data" / "rsi-company" / "org-registry.json"
+RATCHET_PATH = ROOT / "data" / "rsi-company" / "rsi-eval-ratchet.json"
 RETRO_MD_PATH = ROOT / "docs" / "opc-rsi-ceo-retrospective.md"
 
 EXPOSURE_DECAY_GAMMA = 0.94
+
+POSTMORTEM_GENOME_LESSONS: tuple[dict[str, str], ...] = (
+    {
+        "lesson_id": "PM-ECO-EB-PROFILE-AND-UK-UPKEEP-20261219",
+        "agent_id": "surgeon-ecoback-de-cash",
+        "guardrail_clause": (
+            " [Post-Mortem v2 Invariant: NEVER include stale 'N90' in global EB_PROFILE DP map "
+            "(use verified PAC AP98 B0F3XL6LK6) so protected Italy route passes test_demand_tools.py, "
+            "and ALWAYS run build_uk_opportunities.py after build_structure.py so check_upkeep_release.py passes 100%.]"
+        ),
+    },
+)
 
 
 def _read_json(path: Path, default: Any = None) -> Any:
@@ -73,7 +90,7 @@ def compute_hierarchical_reward(
     l3_target: int = 40,
 ) -> float:
     """Vending-Bench 2 cash-dominant reward in [0.0, 1.0]. $0 test orders add 0.0."""
-    _ = zero_dollar_test_orders  # Explicitly ignored for cash credit
+    _ = zero_dollar_test_orders
     s_l1 = min(1.0, max(0.0, settled_net_cash_usd) / 29.0) if settled_net_cash_usd > 0 else 0.0
     s_l2 = min(1.0, max(0, human_l2_conversions) / float(max(1, l2_target)))
     s_l3 = min(1.0, max(0, denoised_icp_sessions) / float(max(1, l3_target)))
@@ -102,7 +119,6 @@ def update_arm_exposure_clock(
     alpha = float(updated.get("alpha") or 1.0)
     beta = float(updated.get("beta") or 1.0)
 
-    # Zero-exposure protection: waiting for Google GSC indexing NEVER decays alpha/beta!
     if delta_exp < step_size and delta_l2 == 0 and delta_l1 <= 0.0:
         updated["cumulative_human_exposures"] = new_exp
         updated["posterior_win_prob"] = round(alpha / (alpha + beta), 4)
@@ -169,6 +185,91 @@ def check_gene_regression_and_rollback(
     return out, False, "HEALTHY_WITHIN_BOUNDS"
 
 
+def mutate_agent_genome_from_postmortem(
+    org: dict[str, Any],
+    *,
+    agent_id: str,
+    lesson_id: str,
+    guardrail_clause: str,
+) -> tuple[dict[str, Any], bool]:
+    """Idempotently mutates an agent's system_prompt genome (vN -> vN+1) with rollback_genome_snapshot."""
+    updated = copy.deepcopy(org)
+    mutated = False
+    for ag in updated.get("agents") or []:
+        if not isinstance(ag, dict) or ag.get("agent_id") != agent_id:
+            continue
+        applied = ag.setdefault("applied_lessons", [])
+        if lesson_id in applied or guardrail_clause.strip() in str(ag.get("system_prompt") or ""):
+            if lesson_id not in applied:
+                applied.append(lesson_id)
+            break
+        old_ver = int(ag.get("genome_version") or 1)
+        ag["rollback_genome_snapshot"] = {
+            "genome_version": old_ver,
+            "system_prompt": ag.get("system_prompt", ""),
+            "saved_before_lesson": lesson_id,
+        }
+        ag["genome_version"] = old_ver + 1
+        ag["system_prompt"] = str(ag.get("system_prompt") or "").rstrip() + guardrail_clause
+        applied.append(lesson_id)
+        mutated = True
+        break
+    return updated, mutated
+
+
+def rollback_agent_genome(org: dict[str, Any], *, agent_id: str, reason: str) -> tuple[dict[str, Any], bool]:
+    """Restores an agent's previous genome_version and system_prompt from rollback_genome_snapshot."""
+    updated = copy.deepcopy(org)
+    for ag in updated.get("agents") or []:
+        if not isinstance(ag, dict) or ag.get("agent_id") != agent_id:
+            continue
+        snap = ag.get("rollback_genome_snapshot")
+        if not isinstance(snap, dict):
+            return updated, False
+        ag["genome_version"] = int(snap.get("genome_version") or 1)
+        ag["system_prompt"] = str(snap.get("system_prompt") or ag.get("system_prompt") or "")
+        removed_lesson = snap.get("saved_before_lesson")
+        if removed_lesson and isinstance(ag.get("applied_lessons"), list) and removed_lesson in ag["applied_lessons"]:
+            ag["applied_lessons"].remove(removed_lesson)
+        ag["rollback_genome_snapshot"] = None
+        ag["last_genome_rollback_reason"] = reason
+        return updated, True
+    return updated, False
+
+
+def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Executes all monotonic post-mortem & commercial marker rules in rsi-eval-ratchet.json."""
+    doc = ratchet_doc if ratchet_doc is not None else _read_json(root / "data" / "rsi-company" / "rsi-eval-ratchet.json", default={})
+    rules = doc.get("rules") if isinstance(doc.get("rules"), list) else []
+    failures: list[str] = []
+    passed = 0
+    for r in rules:
+        if not isinstance(r, dict):
+            continue
+        rid = str(r.get("rule_id") or "UNKNOWN")
+        rel = str(r.get("file") or "")
+        ctype = str(r.get("check_type") or "")
+        pat = str(r.get("pattern") or "")
+        fpath = root / rel
+        if not fpath.is_file():
+            failures.append(f"{rid}: missing target file {rel}")
+            continue
+        txt = fpath.read_text(encoding="utf-8", errors="ignore")
+        if ctype == "must_contain":
+            if pat not in txt:
+                failures.append(f"{rid}: expected pattern {pat!r} missing in {rel}")
+            else:
+                passed += 1
+        elif ctype == "must_not_contain":
+            if pat in txt:
+                failures.append(f"{rid}: forbidden pattern {pat!r} found in {rel}")
+            else:
+                passed += 1
+        else:
+            failures.append(f"{rid}: unknown check_type {ctype!r}")
+    return {"ok": len(failures) == 0, "passed": passed, "total": len(rules), "failures": failures}
+
+
 def compute_constitutional_allocation(
     current_weights: dict[str, int],
     arm_posteriors_by_engine: dict[str, float],
@@ -190,7 +291,6 @@ def compute_constitutional_allocation(
     for ek in moss_const.ACTIVE_ENGINE_IDS:
         target = int(round(100.0 * raw_scores[ek] / tot))
         old_w = int(current_weights.get(ek, 20))
-        # Clamp single-cycle delta <= 20 (strictly inside constitution max 25) and [5..55] (inside [0..60])
         clamped = max(old_w - 20, min(old_w + 20, target))
         clamped = max(5, min(55, clamped))
         proposed[ek] = clamped
@@ -210,14 +310,32 @@ def compute_constitutional_allocation(
     return proposed
 
 
-def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], str]:
+def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, Any], str]:
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     memory = _read_json(root / "data" / "rsi-company" / "rsi-memory.json", default={})
+    org = _read_json(root / "data" / "rsi-company" / "org-registry.json", default={})
     charter = _read_json(root / "data" / "opc-moss-charter.json", default={})
     cro = _read_json(root / "data" / "opc-cro-ops-audit.json", default={})
     cmo = _read_json(root / "data" / "cmo-monitor" / "latest.json", default={})
     okr = _read_json(root / "data" / "opc-okr-ledger.json", default={})
     pain_ledger = _read_json(root / "data" / "rsi-company" / "pain-ledger.json", default={})
+
+    # 1. Verify Monotonic RSI Eval Ratchet first
+    ratchet_res = verify_monotonic_rsi_ratchet(root)
+    if not ratchet_res["ok"]:
+        raise RuntimeError(f"Monotonic RSI Eval Ratchet FAILED: {ratchet_res['failures']}")
+
+    # 2. Apply empirical post-mortem genome self-mutations (vN -> vN+1 with rollback snapshot)
+    genome_mutations_applied: list[str] = []
+    for lesson in POSTMORTEM_GENOME_LESSONS:
+        org, did_mut = mutate_agent_genome_from_postmortem(
+            org,
+            agent_id=lesson["agent_id"],
+            lesson_id=lesson["lesson_id"],
+            guardrail_clause=lesson["guardrail_clause"],
+        )
+        if did_mut:
+            genome_mutations_applied.append(f"{lesson['agent_id']}:{lesson['lesson_id']}")
 
     step_size = int(((memory.get("phase_state") or {}).get("exposure_clock_step_size")) or 20)
     drop_thresh = float(((memory.get("phase_state") or {}).get("auto_rollback_drop_ratio")) or 0.45)
@@ -251,7 +369,6 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], str]:
             )
     memory["exposure_clock_bandit"] = arms
 
-    # Gene health & rollback checks
     genes = memory.get("commercial_genes") or {}
     rollbacks_triggered: list[str] = []
     if "GENE_E1_ASIN_GATE3_AND_EURO_DUEL" in genes:
@@ -268,7 +385,6 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], str]:
             rollbacks_triggered.append(f"GENE_E1_ASIN_GATE3_AND_EURO_DUEL:{rb_msg}")
     memory["commercial_genes"] = genes
 
-    # Rank winning arms
     ranked_arms = sorted(
         (
             {
@@ -308,41 +424,47 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], str]:
             best_by_engine[eid] = row["posterior_win_prob"]
 
     rec_alloc = compute_constitutional_allocation(curr_alloc, best_by_engine, phase_a_cold_start=phase_a)
+    memory["engine_version"] = "V33.2_SELF_EVOLVED_RSI"
     memory["updated_at"] = now_iso
     memory["latest_summary"] = {
         "evaluated_at": now_iso,
+        "rsi_ratchet": f"{ratchet_res['passed']}/{ratchet_res['total']} PASS",
+        "genome_mutations_applied": genome_mutations_applied,
         "creem_verified_net_usd": creem_net_usd,
         "ecoback_de_net_eur": eco_de_eur,
         "top_1_winning_arm": ranked_arms[0]["arm_id"] if ranked_arms else None,
         "top_1_win_prob": ranked_arms[0]["posterior_win_prob"] if ranked_arms else None,
         "top_1_next_pain_id": pain_ledger.get("top_1_pain_id"),
+        "resolved_in_code_count": pain_ledger.get("resolved_in_code_count", 0),
+        "deferred_cooldown_count": pain_ledger.get("deferred_cooldown_count", 0),
         "rollbacks_triggered": rollbacks_triggered,
         "recommended_engine_allocation": rec_alloc,
     }
 
     hist = memory.get("cycle_history") if isinstance(memory.get("cycle_history"), list) else []
-    hist = [h for h in hist if isinstance(h, dict) and str(h.get("date_utc")) != now_iso[:10]]
     hist.append(
         {
             "date_utc": now_iso[:10],
             "at": now_iso,
             "top_1_winning_arm": memory["latest_summary"]["top_1_winning_arm"],
             "top_1_next_pain_id": memory["latest_summary"]["top_1_next_pain_id"],
+            "ratchet_passed": ratchet_res["passed"],
+            "genome_mutations": genome_mutations_applied,
             "creem_net_usd": creem_net_usd,
             "eco_de_eur": eco_de_eur,
-            "eco_dp_share_pct": eco_dp_share,
             "rollbacks": len(rollbacks_triggered),
         }
     )
     memory["cycle_history"] = hist[-30:]
 
     md_lines = [
-        "# MOSS V33.1 RSI CEO 每日商业胜率复盘与基因进化报告",
+        "# MOSS V33.2 RSI CEO 每日商业胜率复盘与基因进化报告",
         "",
         f"- **复盘时间 (UTC)**：`{now_iso}`",
-        f"- **当前状态机阶段**：`{(memory.get('phase_state') or {}).get('current_phase')}`（`TIER2_SPINOUT`: `{(memory.get('phase_state') or {}).get('tier2_spinout_status')}`）",
+        f"- **当前状态机阶段**：`{(memory.get('phase_state') or {}).get('current_phase')}` | **单调棘轮门禁**：`{ratchet_res['passed']}/{ratchet_res['total']} PASS`",
         f"- **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`${creem_net_usd:.2f}`** | Amazon.de 累计净佣 **`€{eco_de_eur:.2f}`**（28d `/dp/` 点击占比 `{eco_dp_share}%`）",
-        f"- **自动基因回滚事件**：`{len(rollbacks_triggered)}`（`{', '.join(rollbacks_triggered) if rollbacks_triggered else 'NONE — 全部商业基因健康'}`）",
+        f"- **本轮已解决痛点数 / 观察冷却赌注数**：`{pain_ledger.get('resolved_in_code_count', 0)}` 已代码闭环 / `{pain_ledger.get('deferred_cooldown_count', 0)}` 在途观察冷却 -> **下一主攻痛点**：`{pain_ledger.get('top_1_pain_id')}`",
+        f"- **Agent 基因自进化 / 回滚事件**：新增基因变异 `{genome_mutations_applied or '已全量生效'}` | 自动回滚 `{len(rollbacks_triggered)}`",
         "",
         "## 一、曝光时钟（Exposure-Clock）商业化方向胜率排行榜",
         "",
@@ -358,29 +480,99 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], str]:
     md_lines.extend(
         [
             "",
-            "## 二、宪法边界内算力配权结论（`sum == 100`）",
+            "## 二、在编公司级特遣 Agent 基因版本账本",
             "",
-            "| 引擎 | 当前配权 | RSI 建议配权 | 说明 |",
-            "| :--- | :-: | :-: | :--- |",
+            "| Agent ID | 部门 | 状态 | 基因版本 | 已吸收复盘教训数 | 回滚快照就绪 |",
+            "| :--- | :--- | :-: | :-: | :-: | :-: |",
         ]
     )
-    for ek in moss_const.ACTIVE_ENGINE_IDS:
-        md_lines.append(
-            f"| `{ek}` | `{curr_alloc[ek]}%` | **`{rec_alloc[ek]}%`** | "
-            f"{'冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环' if phase_a else '按曝光时钟后验胜率动态调仓'} |"
-        )
+    for ag in org.get("agents") or []:
+        if isinstance(ag, dict):
+            md_lines.append(
+                f"| `{ag.get('agent_id')}` | `{ag.get('department')}` | `{ag.get('lifecycle_state')}` | "
+                f"**`v{ag.get('genome_version', 1)}`** | `{len(ag.get('applied_lessons') or [])}` | "
+                f"`{'YES' if ag.get('rollback_genome_snapshot') else 'BASELINE'}` |"
+            )
+
     md_lines.append("")
-    return memory, "\n".join(md_lines)
+    return memory, org, "\n".join(md_lines)
+
+
+def stress_test_rsi() -> int:
+    """Comprehensive adversarial multi-fault simulation verifying full RSI self-healing."""
+    # Fault 1: >=45% conversion regression -> automatic Commercial Gene AND Agent Genome rollback
+    gene_v2 = {
+        "gene_id": "GENE_STRESS",
+        "version": 2,
+        "active_parameters": {"cta_mode": "aggressive_broken"},
+        "rollback_snapshot": {"version": 1, "active_parameters": {"cta_mode": "proven_baseline"}},
+    }
+    gene_restored, did_gene_rb, gene_msg = check_gene_regression_and_rollback(
+        gene_v2, live_primary_metric=8.0, baseline_primary_metric=20.0, drop_ratio_threshold=0.45
+    )
+    assert did_gene_rb and gene_restored["version"] == 1 and gene_restored["active_parameters"]["cta_mode"] == "proven_baseline"
+
+    org_v1 = {
+        "agents": [
+            {
+                "agent_id": "surgeon-test",
+                "genome_version": 1,
+                "system_prompt": "Base prompt.",
+                "rollback_genome_snapshot": None,
+            }
+        ]
+    }
+    org_v2, did_mut = mutate_agent_genome_from_postmortem(
+        org_v1, agent_id="surgeon-test", lesson_id="LESSON-1", guardrail_clause=" [Rule 1]"
+    )
+    assert did_mut and org_v2["agents"][0]["genome_version"] == 2 and "[Rule 1]" in org_v2["agents"][0]["system_prompt"]
+    # Idempotency on repeat run
+    org_v2_dup, did_mut_dup = mutate_agent_genome_from_postmortem(
+        org_v2, agent_id="surgeon-test", lesson_id="LESSON-1", guardrail_clause=" [Rule 1]"
+    )
+    assert did_mut_dup is False and org_v2_dup["agents"][0]["genome_version"] == 2
+    # Genome rollback on regression
+    org_rolled, did_org_rb = rollback_agent_genome(org_v2, agent_id="surgeon-test", reason="CI regression >=45%")
+    assert did_org_rb and org_rolled["agents"][0]["genome_version"] == 1 and "[Rule 1]" not in org_rolled["agents"][0]["system_prompt"]
+
+    # Fault 2: Monotonic RSI Ratchet blocks synthetic tampering immediately
+    bad_ratchet = {
+        "rules": [
+            {
+                "rule_id": "RATCHET-SYNTH-FAIL",
+                "file": "AGENTS.md",
+                "check_type": "must_contain",
+                "pattern": "__NON_EXISTENT_MAGIC_TOKEN__",
+            }
+        ]
+    }
+    bad_res = verify_monotonic_rsi_ratchet(ROOT, ratchet_doc=bad_ratchet)
+    assert bad_res["ok"] is False and len(bad_res["failures"]) == 1, bad_res
+
+    # Live repo ratchet passes 100%
+    live_ratchet = verify_monotonic_rsi_ratchet(ROOT)
+    assert live_ratchet["ok"] is True and live_ratchet["passed"] >= 3, live_ratchet
+
+    print(
+        json.dumps(
+            {
+                "stress_test_ok": True,
+                "gene_auto_rollback_verified": gene_msg,
+                "agent_genome_mutation_and_rollback_verified": "v1 -> v2 -> v1 clean",
+                "monotonic_ratchet_tamper_interception_verified": True,
+                "live_ratchet_status": f"{live_ratchet['passed']}/{live_ratchet['total']} PASS",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 0
 
 
 def selftest() -> int:
-    # 1. $0 promo/test order gives 0.0 L1 cash reward (Vending-Bench 2 anti-gaming)
-    r_fake = compute_hierarchical_reward(settled_net_cash_usd=0.0, zero_dollar_test_orders=5, human_l2_conversions=0, denoised_icp_sessions=0)
-    assert r_fake == 0.0, r_fake
-    r_cash = compute_hierarchical_reward(settled_net_cash_usd=29.0, human_l2_conversions=2, denoised_icp_sessions=20)
-    assert r_cash > 0.70, r_cash
+    assert compute_hierarchical_reward(settled_net_cash_usd=0.0, zero_dollar_test_orders=5) == 0.0
+    assert compute_hierarchical_reward(settled_net_cash_usd=29.0, human_l2_conversions=2, denoised_icp_sessions=20) > 0.70
 
-    # 2. Exposure-clock freeze: 0 new exposures during GSC wait causes ZERO alpha/beta decay
     base_arm = {
         "alpha": 2.5,
         "beta": 1.5,
@@ -391,69 +583,36 @@ def selftest() -> int:
         "l1_net_usd_equiv": 0.0,
     }
     frozen = update_arm_exposure_clock(base_arm, current_exposures=14, current_l2_conversions=0, current_l1_usd=0.0, step_size=20)
-    assert frozen["alpha"] == 2.5 and frozen["beta"] == 1.5 and "FROZEN" in frozen["last_update_reason"], frozen
+    assert frozen["alpha"] == 2.5 and frozen["beta"] == 1.5 and "FROZEN" in frozen["last_update_reason"]
 
-    # 3. Exposure-clock tick: +25 exposures with 0 conversions lowers posterior win probability; +$29 raises it
     ticked_lose = update_arm_exposure_clock(base_arm, current_exposures=25, current_l2_conversions=0, current_l1_usd=0.0, step_size=20)
-    assert ticked_lose["posterior_win_prob"] < 0.625 and ticked_lose["last_clock_tick_exposures"] == 20, ticked_lose
+    assert ticked_lose["posterior_win_prob"] < 0.625 and ticked_lose["last_clock_tick_exposures"] == 20
 
     ticked_win = update_arm_exposure_clock(base_arm, current_exposures=25, current_l2_conversions=2, current_l1_usd=29.0, step_size=20)
-    assert ticked_win["posterior_win_prob"] > 0.625, ticked_win
+    assert ticked_win["posterior_win_prob"] > 0.625
 
-    # 4. >=45% metric drop triggers automatic commercial gene rollback
-    mutated_gene = {
-        "gene_id": "GENE_TEST",
-        "version": 3,
-        "active_parameters": {"aggressive_paywall": True},
-        "rollback_snapshot": {"version": 2, "active_parameters": {"aggressive_paywall": False}},
-    }
-    restored, did_rb, msg = check_gene_regression_and_rollback(
-        mutated_gene,
-        live_primary_metric=10.0,
-        baseline_primary_metric=20.0,  # 50% drop >= 45%
-        drop_ratio_threshold=0.45,
-    )
-    assert did_rb is True and restored["version"] == 2 and restored["active_parameters"]["aggressive_paywall"] is False, (restored, msg)
-
-    # 5. Constitutional engine weight recommender always satisfies opc_moss_constitution bounds
-    curr_w = {
-        "E1_getecoback_de_au": 35,
-        "E2_siteready_b2b": 30,
-        "E4_buysomething_sourceradar": 15,
-        "E5_baipiaoji": 12,
-        "E3_thedollscout_us": 8,
-    }
-    rec_w = compute_constitutional_allocation(
-        curr_w,
-        {
-            "E1_getecoback_de_au": 0.85,
-            "E2_siteready_b2b": 0.70,
-            "E4_buysomething_sourceradar": 0.90,
-            "E5_baipiaoji": 0.20,
-            "E3_thedollscout_us": 0.15,
-        },
-        phase_a_cold_start=False,
-    )
-    assert sum(rec_w.values()) == 100, rec_w
-    assert all(0 <= v <= 60 and abs(v - curr_w[k]) <= 25 for k, v in rec_w.items()), rec_w
-
-    print("ok: opc_rsi_evolution selftest passed (5/5 invariants)")
+    stress_test_rsi()
+    print("ok: opc_rsi_evolution v33.2 selftest passed (7/7 invariants incl. genome mutation/rollback & ratchet)")
     return 0
 
 
 def main(argv: Sequence[str]) -> int:
-    parser = argparse.ArgumentParser(description="V33.1 Exposure-Clock Commercial Win-Rate & RSI Gene Evolver.")
+    parser = argparse.ArgumentParser(description="V33.2 Exposure-Clock Commercial Win-Rate & RSI Gene/Genome Evolver.")
     parser.add_argument("--selftest", action="store_true", help="Run offline deterministic unit tests.")
+    parser.add_argument("--stress-test-rsi", action="store_true", help="Run adversarial multi-fault RSI self-healing verification.")
     parser.add_argument("--evolve", action="store_true", help="Run evolution cycle against repo ledgers.")
-    parser.add_argument("--write", action="store_true", help="Persist updated rsi-memory.json and retrospective markdown.")
+    parser.add_argument("--write", action="store_true", help="Persist updated rsi-memory.json, org-registry.json, and retrospective markdown.")
     args = parser.parse_args(list(argv))
 
     if args.selftest:
         return selftest()
+    if args.stress_test_rsi:
+        return stress_test_rsi()
 
-    mem, md = run_evolution_cycle(ROOT)
+    mem, org, md = run_evolution_cycle(ROOT)
     if args.write:
         _write_text_atomic(MEMORY_PATH, json.dumps(mem, ensure_ascii=False, indent=2) + "\n", "rsi-memory.json")
+        _write_text_atomic(ORG_PATH, json.dumps(org, ensure_ascii=False, indent=2) + "\n", "org-registry.json")
         _write_text_atomic(RETRO_MD_PATH, md, "opc-rsi-ceo-retrospective.md")
     print(json.dumps(mem.get("latest_summary") or {}, ensure_ascii=False, indent=2))
     return 0

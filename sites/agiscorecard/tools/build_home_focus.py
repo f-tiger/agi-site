@@ -79,6 +79,7 @@ def siteready_hero(zh):
 <label class="home-builder-label" for="agi-siteready-url-zh">待检测的公开网址</label>
 <div class="home-builder-row"><input id="agi-siteready-url-zh" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard_cn"><input type="hidden" name="utm_medium" value="cn_home"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">免费秒检网站 ↗</button></div>
 </form>
+<nav class="home-bofu-strip" data-rsi-sr-bofu-bridge="1" aria-label="出海合规与 AI 搜索专项直检"><span class="home-bofu-kicker">专项直检：</span><a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">欧盟电池护照 DPP 二维码 (2027-02-18) ↗</a><a href="https://siteready.agiscorecard.com/bfsg-accessibility-checker" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">BFSG / WCAG 2.2 AA 无障碍检测 ↗</a><a href="https://siteready.agiscorecard.com/ai-agent-readiness-checker" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">AI Agent 就绪度与 CI 检测 ↗</a><a href="https://siteready.agiscorecard.com/llms-txt-generator" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">2026.11 llms.txt v2.1 生成器 ↗</a></nav>
 <p class="home-builder-note">覆盖约 35% 可机器自动检测的 WCAG 2.2 AA DOM 项与脱敏 llms.txt v2.1 预览；属工程自检工具，非法律意见。<a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">打开扫描台 ↗</a></p>
 </article>
 <article class="home-builder-card home-builder-companion">
@@ -96,6 +97,7 @@ def siteready_hero(zh):
 <label class="home-builder-label" for="agi-siteready-url">Public website URL</label>
 <div class="home-builder-row"><input id="agi-siteready-url" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="home_scanner"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">Scan DOM &amp; llms.txt ↗</button></div>
 </form>
+<nav class="home-bofu-strip" data-rsi-sr-bofu-bridge="1" aria-label="BOFU Compliance and AI-Readiness Direct Checkers"><span class="home-bofu-kicker">Direct checkers:</span><a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" data-siteready-cta="agi_hero">EU Battery Passport DPP GS1 QR · 2027-02-18 ↗</a><a href="https://siteready.agiscorecard.com/bfsg-accessibility-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">BFSG / WCAG 2.2 AA Checker ↗</a><a href="https://siteready.agiscorecard.com/ai-agent-readiness-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">AI Agent Readiness &amp; CI Action ↗</a><a href="https://siteready.agiscorecard.com/llms-txt-generator" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Nov 2026 llms.txt v2.1 Generator ↗</a></nav>
 <p class="home-builder-note">Covers ~35% automated WCAG 2.2 AA DOM checks + sanitized llms.txt v2.1 generator; developer tool, not legal advice. <a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=home_scanner&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Open full scanner ↗</a></p>
 </article>
 <article class="home-builder-card home-builder-companion">
@@ -179,7 +181,7 @@ def render():
         s=re.sub(r'/home-focus/media\.mjs\?v=[^\"]+', '/home-focus/media.mjs?v=20261003-daily1', s)
         if '/home-focus/media.mjs' not in s:s=s.replace('</head>','<script type="module" src="/home-focus/media.mjs?v=20261003-daily1"></script>\n</head>')
         if '/home-focus/nav.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp">\n</head>')
-        s=re.sub(r'/home-focus/focus\.css\?v=[^"\s]+', '/home-focus/focus.css?v=20261206', s)
+        s=re.sub(r'/home-focus/focus\.css\?v=[^"\s]+', '/home-focus/focus.css?v=20261219', s)
         if '/home-focus/countdown.js' not in s:
             s=s.replace('</head>', '<script type="module" src="/home-focus/countdown.js"></script>\n</head>')
         if '/home-focus/vote.js' not in s:

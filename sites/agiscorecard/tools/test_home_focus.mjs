@@ -45,3 +45,36 @@ test('a failed focus query stays unknown and marks pulse partial so it is not ca
   const body=await (await pulseResponse(env,new URL('https://agiscorecard.com/api/pulse'))).json();
   assert.equal(body.focus,null);assert.equal(body.partial,true);
 });
+
+test('siteready-entry renders crawlable BOFU direct checkers strip and preserves ?url= scanner + ~35% WCAG disclaimer on index.html and cn.html',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {sitereadySurface}=await import('../analytics-assets/business.mjs');
+  const bofuUrls=[
+    'https://siteready.agiscorecard.com/eu-battery',
+    'https://siteready.agiscorecard.com/bfsg-accessibility-checker',
+    'https://siteready.agiscorecard.com/ai-agent-readiness-checker',
+    'https://siteready.agiscorecard.com/llms-txt-generator'
+  ];
+  for(const [file,expectedCta,disclaimerRe] of [
+    ['index.html','agi_hero',/~35% automated WCAG 2\.2 AA DOM checks[\s\S]*not legal advice/],
+    ['cn.html','agi_cn_home',/35%[\s\S]*WCAG 2\.2 AA DOM[\s\S]*非法律意见/]
+  ]){
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const entryMatch=html.match(/<section[^>]*id="siteready-entry"[^>]*>([\s\S]*?)<\/section>/);
+    assert.ok(entryMatch,`${file} renders #siteready-entry`);
+    const entry=entryMatch[1];
+    assert.match(entry,/<form[^>]*action="https:\/\/siteready\.agiscorecard\.com\/"[^>]*method="get"/,`${file} preserves ?url= GET scanner form`);
+    assert.match(entry,/name="url"/,`${file} preserves ?url= input`);
+    assert.match(entry,disclaimerRe,`${file} preserves ~35% WCAG 2.2 AA not-legal-advice disclaimer`);
+    const stripMatch=entry.match(/<nav[^>]*data-rsi-sr-bofu-bridge="1"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(stripMatch,`${file} renders data-rsi-sr-bofu-bridge="1" strip inside #siteready-entry`);
+    const strip=stripMatch[1];
+    for(const url of bofuUrls){
+      const escaped=url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const linkRe=new RegExp(`<a\\s+href="${escaped}"[^>]*target="_blank"[^>]*rel="noopener"[^>]*data-siteready-cta="${expectedCta}"[^>]*>[^<]+<\\/a>`);
+      assert.match(strip,linkRe,`${file} BOFU strip links cleanly to ${url} with ${expectedCta}`);
+      assert.equal(sitereadySurface(expectedCta,url),expectedCta,`${url} CTA surface is allowlisted in fleet analytics`);
+    }
+  }
+});
+
