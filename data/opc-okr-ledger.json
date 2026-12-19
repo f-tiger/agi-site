@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-19T06:54:07Z",
+ "last_reconciled_at": "2026-12-19T14:05:06Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -251,9 +251,9 @@
     "live_verify_pass_min": 77,
     "live_verify_threshold_ok": true,
     "live_verify_80_80_ok": false,
-    "d1_yesterday_pct": 49.6,
-    "d1_today_pace_pct": 54.0,
-    "d1_verdict": "warning",
+    "d1_yesterday_pct": 68.2,
+    "d1_today_pace_pct": 63.4,
+    "d1_verdict": "error",
     "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
@@ -466,7 +466,7 @@
   },
   {
    "date": "2026-12-19",
-   "at": "2026-12-19T06:54:07Z",
+   "at": "2026-12-19T14:05:06Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -481,24 +481,24 @@
    "g3_de_dp_pct": 78.4,
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
-   "g4_d1_yesterday_pct": 49.6,
-   "g4_d1_today_pace_pct": 54.0,
+   "g4_d1_yesterday_pct": 68.2,
+   "g4_d1_today_pace_pct": 63.4,
    "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-18-v31-5engine-moss-autonomy",
-  "issued_at": "2026-12-18T14:06:15Z",
-  "cro_last_commit_grade": "A-",
+  "directive_id": "ic-2026-12-19-v33-2-rsi-v34-growth-cro",
+  "issued_at": "2026-12-19T14:04:24Z",
+  "cro_last_commit_grade": "B+",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "revert_commits": [],
-  "mandatory_next_focus": "ENFORCE V31 MOSS FULL-AUTONOMOUS 5-ENGINE & ZERO-REG DISTRIBUTION (<=20% Pre-Sweep Unblock + >=80% Revenue/Distribution Ship): (1) [<=20% Pre-Sweep & Workflow Unblock — NEVER substitute for Cash-Line Ship] (a) Heal deploy-getecoback.yml Step 92 (50268524410: exclude sites/getecoback/docs/trend-radar.md from git diff --quiet so Publish MCP server to the official registry resumes); (b) Heal agi-indexnow.yml (50214366946: reset orphaned baseCommit c46793105efd9e24f877ace2db58c983a1c74473 in data/indexnow/agi.json to valid main ancestor); (c) Diagnose & repair deploy-thedollscout.yml Step 9 (50309565853: Build and test Document Scout from pinned dependencies) and deploy-baipiaoji.yml Step 67 (50235067242: verify-free-account-live.mjs) without relaxing any test thresholds; (d) Dispatch/verify missed 08:00 UTC fleet-heartbeat.yml (D1/money snapshots still at 12-17) and refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout --write while keeping all 8 CMO rails green (NEVER dispatch daily_ecoback_short.yml off 17:00 UTC or double-send outreach); (2) [>=80% 5-Engine Expansion, Conversion & Zero-Reg Exploration — 0h on 25 frozen subsites] Execute >=1 verifiable revenue-bearing / zero-reg distribution ship aligned to MOSS 35/30/15/12/8 weights & Eval Top-1 Pull: (a) E2 SiteReady (30% | Eval #1 Pull=91.0): package @siteready/core-audit into zero-registration reusable GitHub Action / npx siteready-audit CLI (siteready-ai v1.3.0) + compliance badge routing Shopify/e-bike/battery repos into prefilled ?url= /eu-battery & /bfsg-accessibility-checker ($79/$499/$9.90 Creem checkout; strict GEMINI.md SSRF, 22-giant denylist, (dpp) zero-cookie, ~35% disclaimer), verify DB_EU.gtm_autonomy_state rolling bounce <2% (<200 non-DE SMB list, zero DE_EU UWG § 7), and push Google GSC buyer HTML indexing beyond 1/44; (b) E1 GetEcoBack (35% | Eval #2 Pull=81.9): run 5-gate sync_asins.py to convert remaining /s?k= leaks on clicked DE guides (schmidbauer-infrarotheizung-test 8, midea-portasplit-ausverkauft-alternativen 7, heizung-30/40/50-qm 4-5) into /dp/ cards (honest /s?k= on 503; keep fenster-beschlagen-aussen at 0 Amazon links & obey storage_veto.txt), reinforce internal links to GETECOBACK_PRIORITY_INSPECTION_PATHS (Google.de 2/10->10/10) + IndexNow, keep AU cooling & EnWG § 20a CPA ready, and monitor eco-luftbefeuchter-1220 due 2026-12-20; (c) E4 BuySomething/SourceRadar (15% | Eval #3 Pull=63.8): keep $29/$39 Creem Card rail green, diagnose pick_open=15 -> out_click=0 / $0 dropoff on packs/tradetwin, and prep weekly sample-2026-W52.csv + Dataset JSON-LD / GitHub Dataset mirror to convert 230.6s ChatGPT importers; (d) E5 BaiPiaoJi (12% | Eval #4 Pull=58.0): enforce OAuth nofollow + $29/$79 Creem paywall (0 cold emails to /submit rows), track post-v27 bilingual search_empty drop (<25% from 85.9%), and keep /en/video-quota-planner & /go/* affiliate slots ready; (e) E3 TheDollScout US (8% | Eval #5 Pull=54.0): strict KEEPALIVE_ONLY on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) until >=3 orders unlock PA-API; (3) [Zero-Reg Read-Only Community Desk] Keep community_combat_desk.py & 6h Telegram radar strictly READ_ONLY_HUMAN_REVIEW (20-30s manual replies + W51 TheDollScout Trojan-Horse card; ZERO auto-posting or fake accounts) and never wait on external manual registrations as an excuse for inaction.",
+  "mandatory_next_focus": "ENFORCE V33.2/V34 REVENUE_FIRST_CONVERSION_UNLOCK (<=20% Pre-Sweep Unblock + >=80% Non-Duplicate Revenue/Growth Ship; 0h on 25 frozen subsites; DO NOT re-assign 8 resolved_in_code items or cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102): (1) [<=20% Pre-Sweep & Workflow/Quota Unblock — NEVER substitute for Cash-Line Ship] (a) Heal agi-indexnow.yml (50494510478): replace orphaned baseCommit c46793105efd9e24f877ace2db58c983a1c74473 in data/indexnow/agi.json with valid main ancestor, fix agi-deployment-receipt.py check & sites/web3-studio/scripts/indexnow.mjs failure, and re-verify green; (b) Confirm deploy-baipiaoji.yml run 50495956879 (7509066) completes green and resolve Step 3 read-only dispatch marker mismatch seen on 50495141507 (94b5857) without relaxing tests, ensuring traffic-snapshot.json updates; (c) Trim top D1 read scans driving fleet-heartbeat.yml Step 27 d1budget error (68.2% yesterday / 63.4% pace > 60% error line, < 80% hard cap: inspect ecoback-events 1.17M, baipiaoji-hits 649k, agiscorecard-events 498k, dollscout-events 334k — without touching working conversion caches); (d) Refresh 6d-stale data/fleet-live-verify-report.json (2026-12-13) via verify_fleet_live.py --skip-checkout --write and settle eco-luftbefeuchter-1220 honestly on closed UTC window when due 2026-12-20; (2) [>=80% V34 Stage-Aware 5-Engine Ship — expected_14d_human_exposures >= 15, attached to trafficked hubs] (a) TOP-1 RSI PAIN — E4 BuySomething/SourceRadar (15% | STAGE_1_TRAFFIC_STARVED | PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002, CashEVScore=74.18, expected_14d_exposures=30): keep weekly sample-2026-W51/W52.csv (<7d) + 21 /hts/*.html tear-downs + Dataset JSON-LD fresh & internally linked from source.agiscorecard.com/packs & /sourcing-margins, verify $29 Pack / $39 TradeTwin Creem Card rail stays 200, and instrument/close pick_open_28d=15 -> checkout_quote_click -> Creem paid conversion (zero duplicate modal rewrite — PAIN-E4-MODAL-INLINE-CREEM-001 & HTS generator are already resolved_in_code); (b) E3 TheDollScout US Keepalive (8% | STAGE_2_CONVERSION_LEAK | CRO_TDS_US_KEEPALIVE_ZERO_CLICKS): strictly bounded above-the-fold verified US /dp/ tightening on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker; google.com=58 pv/28d, 0 affiliate clicks, 0/3 orders); verify newly wired /series/* beacons record real clicks and DO NOT build new features; (c) E5 BaiPiaoJi (12% | STAGE_2_CONVERSION_LEAK | CRO_BPJ_POST_SUBMIT_LOW_CTR): do NOT rebuild resolved submit-proof/verify-badge/crawl-diet code — measure real post-deploy CTR off 0.0% (0/166) across OAuth nofollow + Reciprocal SVG Badge vs $29/$79 Creem fast-track, export fresh bilingual search_empty ratio (<25% target), and hold /en/video-quota-planner & /go/* affiliate slots ready (ZERO cold emails to /submit rows); (d) E2 SiteReady B2B (30% | STAGE_1_TRAFFIC_STARVED): do NOT rebuild resolved BOFU bridge, static sitemap lastmod, 14d rolling self-heal, or $9.90 Tripwire — push Google GSC indexed buyer URLs beyond 1/44 via IndexNow & GitHub Action (@v1, 4d3e123) distribution, monitor DB_EU 14d rolling complaint/bounce (<2%, strict 1-Touch non-EU & zero DE_EU UWG § 7), and track human_icp_buyer funnel into $9.90/$79/$499/$1,499 Creem checkout; (e) E1 GetEcoBack DE/AU (35% | STAGE_2_CONVERSION_LEAK | CRO_ECO_LOW_DP_CLICK_SHARE 18.8%): RESPECT active 7d/14d cooldown on v33-rsi-e1-priority-dp-and-hub-bridge-0102 (do NOT re-churn upgraded hero cards) — focus strictly on probing the remaining 11 pending_residential_probe SKUs when reachable (honest /s?k= on 503), pushing Google.de GSC 2/10 -> 10/10, keeping fenster-beschlagen-aussen at 0 Amazon links & storage_veto.txt clean, settling eco-luftbefeuchter-1220 due 2026-12-20, and keeping daily_ecoback_short.yml locked to 17:00 UTC (never off-peak); (3) [Zero-Reg Read-Only Distribution & Telemetry Hygiene] Keep community_combat_desk.py (6 cards, ACTIVE_48H=3) & 6h Telegram radar strictly read_only_human_review (zero manual-reply homework, zero auto-posting), run opc_customer_ux_audit.py (--mode local pre-ship & --mode live on Playwright-enabled runner post-deploy) + rsi-eval-ratchet.json 25/25 check before every ship, and strip self-referrer noise (source.agiscorecard.com in buysomething ai_ref=3) & preview/agent referrals (antigravity.google.com=14 in getecoback).",
   "cro_obedience_rule": "V29 (superseding V26 TRUTH-FIRST CASH-LINE EXPANSION) 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (SRE <=20% CAP): Enforce Anti-Bot Constitution (strip fake viewports incl. 1600x1600, DC cities incl. Quincy, BPJ /submit bots & non-IDE MCP crawlers)! Cap CI/WAF/cron hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0h on 25 frozen subsites): (1) GetEcoBack DE/AU (/dp/ protection, winning [Model] Test / Alternativen / [X] qm clusters, Google.de GSC 2/10->10/10, EnWG § 20a CPA, AU cooling), (2) SiteReady B2B (DB_EU <3% bounce hygiene, pre-checkout proof & $79/$499 rescue, GSC 1/44->44/44, 6h Telegram radar), (3) TheDollScout US (bounded ecoback0d-20 3-order keepalive), (4) BuySomething/SourceRadar ($29/$39 Creem card_checkout + weekly sample CSV Dataset GEO), or (5) BaiPiaoJi (OAuth nofollow + $29/$79 Creem paywall, bilingual search <25% empty, /en/video-quota-planner affiliate; ZERO cold emails to /submit rows)."
  },
  "active_rainmaker_playbook": {
   "schema_version": 30,
   "playbook_id": "rainmaker-v30-2026-12-19",
-  "generated_at": "2026-12-19T06:54:04Z",
+  "generated_at": "2026-12-19T13:03:40Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -506,11 +506,11 @@
   "de_winter_uncaptured_models_count": 11
  },
  "community_combat_desk": {
-  "generated_at": "2026-12-18T13:04:35Z",
+  "generated_at": "2026-12-19T13:02:06Z",
   "mode": "read_only_human_review",
   "qualified_cards": 6,
   "golden_6h_count": 0,
-  "active_48h_count": 2,
+  "active_48h_count": 3,
   "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)"
  },
  "active_moss_charter": {
