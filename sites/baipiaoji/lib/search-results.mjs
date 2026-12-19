@@ -93,6 +93,14 @@ export function searchResults(rows, query, limit = 8) {
     ernie: ['文心', '百度', 'yiyan'],
     yiyan: ['文心', '百度', 'ernie'],
     deepseek: ['深度求索', 'api', 'chat', 'coding'],
+    mcp: ['agents', 'agent', 'claude', 'cursor', 'cline', 'windsurf', 'github-tools', 'coding', 'coding-quota-board'],
+    agent: ['agents', '智能体', 'mcp', 'coze', 'dify', 'n8n', 'manus', 'claude', 'cursor', 'github-tools'],
+    agents: ['agent', '智能体', 'mcp', 'coze', 'dify', 'n8n', 'manus', 'claude', 'github-tools'],
+    lovable: ['v0', 'bolt', 'replit', 'cursor', 'windsurf', 'coding', 'coding-quota-board', '编程'],
+    bolt: ['bolt.new', 'lovable', 'v0', 'replit', 'cursor', 'coding', 'coding-quota-board', '编程'],
+    v0: ['lovable', 'bolt', 'cursor', 'coding', 'coding-quota-board', 'design', '编程'],
+    dify: ['coze', 'n8n', 'fastgpt', 'ragflow', 'flowise', 'langflow', 'agent', 'agents', '智能体', '工作流'],
+    n8n: ['dify', 'coze', 'make', 'zapier', 'activepieces', 'flowise', 'agent', 'agents', '工作流', '智能体'],
     '价格': ['付费', '档位', '会员', '该买哪档', 'upgrade', 'pricing'],
     '多少钱': ['价格', '付费', '档位', '该买哪档', 'upgrade'],
     '付费': ['价格', '档位', '会员', '该买哪档', 'upgrade'],
@@ -144,6 +152,8 @@ export function searchResults(rows, query, limit = 8) {
     '讯飞': ['星火', 'spark', '语音'],
     '星火': ['讯飞', 'spark'],
     '替代': ['vs', '对比', 'alternative'],
+    '智能体': ['agent', 'agents', 'mcp', 'coze', '扣子', 'dify', 'n8n', 'manus', '工作流', 'claude', 'coding'],
+    '工作流': ['workflow', 'agent', 'agents', 'n8n', 'dify', 'coze', '扣子', 'make', 'zapier', '智能体'],
   };
   let tokens = rawTokens.filter(t => !STOP.has(t));
   if (!tokens.length) tokens = rawTokens;

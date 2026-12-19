@@ -1,9 +1,10 @@
-# MOSS V33.1 RSI CEO 每日商业胜率复盘与基因进化报告
+# MOSS V33.2 RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-19T05:33:31Z`
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE`（`TIER2_SPINOUT`: `FROZEN_UNTIL_30D_NET_CASH_GE_100_USD`）
+- **复盘时间 (UTC)**：`2026-12-19T06:15:26Z`
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **单调棘轮门禁**：`6/6 PASS`
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `18.8%`）
-- **自动基因回滚事件**：`0`（`NONE — 全部商业基因健康`）
+- **本轮已解决痛点数 / 观察冷却赌注数**：`3` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002`
+- **Agent 基因自进化 / 回滚事件**：新增基因变异 `已全量生效` | 自动回滚 `0`
 
 ## 一、曝光时钟（Exposure-Clock）商业化方向胜率排行榜
 
@@ -19,12 +20,13 @@
 | 8 | `E5_oauth_submit_traffic_proof_paywall` | `E5_baipiaoji` | **0.4500** | 6 | 0 | $0.00 | `DEFEND_AND_MONETIZE` |
 | 9 | `E3_us_entry_calculator_direct_dp` | `E3_thedollscout_us` | **0.4444** | 57 | 0 | $0.00 | `KEEPALIVE_ONLY` |
 
-## 二、宪法边界内算力配权结论（`sum == 100`）
+## 二、在编公司级特遣 Agent 基因版本账本
 
-| 引擎 | 当前配权 | RSI 建议配权 | 说明 |
-| :--- | :-: | :-: | :--- |
-| `E1_getecoback_de_au` | `35%` | **`35%`** | 冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环 |
-| `E2_siteready_b2b` | `30%` | **`30%`** | 冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环 |
-| `E3_thedollscout_us` | `8%` | **`8%`** | 冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环 |
-| `E4_buysomething_sourceradar` | `15%` | **`15%`** | 冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环 |
-| `E5_baipiaoji` | `12%` | **`12%`** | 冷启动期锁定主干配权，100% 聚焦存量真人 1cm 收银闭环 |
+| Agent ID | 部门 | 状态 | 基因版本 | 已吸收复盘教训数 | 回滚快照就绪 |
+| :--- | :--- | :-: | :-: | :-: | :-: |
+| `forensic-pain-scout` | `FORENSIC_DISCOVERY` | `ACTIVE` | **`v1`** | `0` | `BASELINE` |
+| `redteam-gatekeeper` | `ADVERSARIAL_GOVERNANCE` | `ACTIVE` | **`v1`** | `0` | `BASELINE` |
+| `surgeon-sourceradar-inline-checkout` | `REVENUE_SURGERY` | `ACTIVE` | **`v1`** | `0` | `BASELINE` |
+| `surgeon-ecoback-de-cash` | `REVENUE_SURGERY` | `ACTIVE` | **`v2`** | `1` | `YES` |
+| `surgeon-siteready-plg-gsc` | `REVENUE_SURGERY` | `ACTIVE` | **`v1`** | `0` | `BASELINE` |
+| `surgeon-bpj-tds-monetizer` | `REVENUE_SURGERY` | `ACTIVE` | **`v1`** | `0` | `BASELINE` |

@@ -154,6 +154,26 @@
       ],
       "eval_due_utc": "2027-01-02",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-19-v33-2-two-round-rsi-proof",
+      "at": "2026-12-19T06:15:00Z",
+      "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Executed two consecutive live MOSS RSI-CEO rounds verifying closed-loop self-evolution: Round 1 shipped E2 agiscorecard BOFU crawl bridge (data-rsi-sr-bofu-bridge=1 to 4 SiteReady checkers) via surgeon-siteready-plg-gsc AND self-evolved RSI engines from v33.1 -> v33.2 (open-bet observation cooldown, 5-engine AST/DOM resolution probes, automated post-mortem genome mutation surgeon-ecoback-de-cash v1->v2 with rollback snapshot, and monotonic rsi-eval-ratchet.json); Round 2 cold-booted on v33.2, automatically detected Round 1 completion + E1 cooldown, shifted frontier to PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001, dynamically swapped squad to surgeon-bpj-tds-monetizer, and shipped live 28d 471-referral/93-click proof + ?url= zero-input SiteReady handoff + 2026 MCP/Agent bilingual synonyms with 100% first-pass test greenness (ratchet 6/6 PASS).",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "bets_added": [
+        "v33-rsi-e2-agiscorecard-bofu-bridge-0102",
+        "v33-rsi-e5-bpj-submit-proof-and-search-0102"
+      ],
+      "eval_due_utc": "2027-01-02",
+      "status": "active"
     }
   ]
 }

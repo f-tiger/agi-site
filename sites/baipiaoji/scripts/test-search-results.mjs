@@ -34,7 +34,12 @@ assert.ok(searchResults(ix,'即梦').length>0,'ZH vendor alias 即梦 returns hi
 assert.ok(searchResults(enIx,'best free ai video generator').some(r=>r.u.includes('video-quota-planner')||r.u.includes('free-video-gen')),'Natural-language EN query hits video quota board');
 assert.ok(searchResults(enIx,'midjourney alternative').some(r=>r.u.includes('image-quota-board')||r.u.includes('/tools/')),'EN midjourney alternative hits image tools');
 assert.ok(searchResults(enIx,'text to speech').some(r=>r.u.includes('audio-quota-board')||r.u.includes('/tools/')),'EN text to speech hits audio board');
+assert.ok(searchResults(enIx,'mcp server').some(r=>r.u.includes('/mcp')||r.u.includes('/agents/')||r.u.includes('/github-tools/')),'EN mcp server query hits MCP/agents pages');
+assert.ok(searchResults(enIx,'lovable alternative').some(r=>r.u.includes('coding-quota-board')||r.u.includes('/tools/')||r.u.includes('/vs/')),'EN lovable alternative hits coding quota board / vibe-coding tools');
+assert.ok(searchResults(ix,'lovable 免费额度').some(r=>r.u.includes('coding-quota-board')||r.u.includes('/tools/')),'ZH lovable 免费额度 hits coding quota board');
+assert.ok(searchResults(ix,'智能体').length>0,'ZH 智能体 returns agent/MCP hits');
+assert.ok(searchResults(ix,'免费智能体').some(r=>r.u.includes('coding-quota-board')||r.u.includes('coding-access')||r.u.includes('github-tools')),'Continuous ZH compound 免费智能体 returns hits');
+assert.ok(searchResults(ix,'工作流').some(r=>r.u.includes('dify')||r.u.includes('n8n')||r.u.includes('github-tools')),'ZH 工作流 returns workflow/agent tools');
 assert.equal(searchResults(ix,'not-a-real-tool-43867').length,0,'Gibberish still returns 0 hits in ZH');
 assert.equal(searchResults(enIx,'not-a-real-tool-43867').length,0,'Gibberish still returns 0 hits in EN');
-console.log('PASS search v27: bilingual CN-EN aliases, continuous CJK compounds, NL stopword filtering, and 0-hit gibberish guard.');
-
+console.log('PASS search v28: bilingual CN-EN aliases, 2026 MCP/agent/vibe-coding synonyms, continuous CJK compounds, NL stopword filtering, and 0-hit gibberish guard.');

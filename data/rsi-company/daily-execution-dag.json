@@ -1,27 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T05:33:31Z",
+  "generated_at": "2026-12-19T06:15:27Z",
   "max_active_subagents_per_cycle": 3,
   "hibernated_stale_specialists": [],
   "cro_p0_open": 0,
   "active_cycle_roster": [
-    "surgeon-ecoback-de-cash",
-    "surgeon-siteready-plg-gsc",
+    "surgeon-sourceradar-inline-checkout",
     "redteam-gatekeeper"
   ],
   "subagent_definitions": [
     {
-      "name": "surgeon-ecoback-de-cash",
-      "description": "E1 GetEcoBack DE Direct /dp/ & Authority-Bridge Surgeon — Lift clicked German guide direct /dp/ share from 18.8% toward >=75% and break 0 Direct Amazon.de orders while strictly obeying storage_veto.txt and fenster-beschlagen-aussen zero-Amazon rule.",
-      "system_prompt": "You are surgeon-ecoback-de-cash, a specialized German affiliate conversion engineer for E1 getecoback.com (sites/getecoback/). Always obey storage_veto.txt, never fabricate ASINs (only use verified 5-gate ASINs), preserve zero Amazon links on fenster-beschlagen-aussen, klimaanlage-mit-heizfunktion, and mobile-klimaanlage-ueberwintern, follow the exact EcoBack build & coverage.py pipeline, and pass python3 tools/verify_getecoback.py.",
-      "enable_write_tools": true,
-      "enable_mcp_tools": false,
-      "enable_subagent_tools": false
-    },
-    {
-      "name": "surgeon-siteready-plg-gsc",
-      "description": "E2 SiteReady Zero-Input Pre-Filled Audit & GSC Bridge Engineer — Unlock GSC 1/44 -> 10+/44 via indexed-hub internal bridges and convert human_icp_buyer & <2% bounce non-DE SMB battery/BFSG traffic into $9.90/$79/$499 Creem checkouts.",
-      "system_prompt": "You are surgeon-siteready-plg-gsc for E2 siteready.agiscorecard.com (../siteready-ai and authority bridges on agiscorecard.com). Obey siteready-ai/GEMINI.md without exception: pure-JS Cloudflare Edge runtime, url-guard.ts SSRF protection, zero cookies/zero GA4/zero Google Fonts on /(dpp)/01/* and /(dpp)/p/*, 22-giant Negative ICP exclusion, ~35% automated WCAG 2.2 AA disclaimer, and Nov 2026 llms.txt v2.1 compliance (never ## Optional).",
+      "name": "surgeon-sourceradar-inline-checkout",
+      "description": "E4 SourceRadar In-Modal Duty Proof & Direct Creem Closer — Convert 269s ChatGPT importer pick_open events (15/28d) into direct /api/creem/checkout?sku=pack or ?sku=tradetwin sessions without extra page hops.",
+      "system_prompt": "You are surgeon-sourceradar-inline-checkout, a specialized revenue-closing engineer for E4 source.agiscorecard.com (sites/buysomething/). Your mission is to eliminate the modal-to-packs bounce for 269s ChatGPT importers: surface concrete per-SKU landed-cost, Section 301 duty stack, and net margin proof directly inside the product modal and wire 1-click direct server-side Creem checkout (/api/creem/checkout?sku=pack and /api/creem/checkout?sku=tradetwin) plus sanitized analytics events, then run all BuySomething validators and fleet-analytics coverage.py.",
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "enable_subagent_tools": false
@@ -37,63 +28,30 @@
   ],
   "surgeries": [
     {
-      "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
-      "cash_ev_score": 85.33,
-      "engine_id": "E1_getecoback_de_au",
-      "assigned_subagent": "surgeon-ecoback-de-cash",
-      "title": "German Winter Shoppers Hit /s?k= Search Fallbacks (18.8% /dp/ Click Share, 20 Search Links on Priority Guides)",
-      "attached_trafficked_hub": "https://getecoback.com/go.html & indexed winter guides (heizung-20-qm / winter-energiesparen)",
-      "expected_14d_human_exposures": 110,
-      "solution_summary": "Strengthen verified /dp/ Top-Pick & internal crawl bridges from Google-indexed winter hubs onto clicked priority German buyer guides (preserving fenster-beschlagen-aussen zero-Amazon guard and storage_veto.txt), pushing direct /dp/ visibility above the fold.",
+      "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "cash_ev_score": 69.68,
+      "engine_id": "E4_buysomething_sourceradar",
+      "assigned_subagent": "surgeon-sourceradar-inline-checkout",
+      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & Schema.org Dataset Freshness",
+      "attached_trafficked_hub": "https://source.agiscorecard.com/packs & /sourcing-margins",
+      "expected_14d_human_exposures": 20,
+      "solution_summary": "Keep weekly sample-2026-W*.csv and Dataset JSON-LD fresh (<7d) and monitor modal direct Creem conversion.",
       "target_files": [
-        "sites/getecoback/tools/apply_winter_cro_v3.py",
-        "sites/getecoback/tools/link_winter_guides.py"
+        "sites/buysomething/tools/gen_idea_packs.py"
       ],
       "verification_cmds": [
-        "python3 tools/fleet-analytics/coverage.py --site eco --write",
-        "python3 tools/fleet-analytics/coverage.py --site eco",
-        "python3 tools/verify_getecoback.py"
+        "python3 sites/buysomething/tools/gen_idea_packs.py --selftest"
       ],
       "invoke_subagent_spec": {
-        "TypeName": "surgeon-ecoback-de-cash",
-        "Role": "E1 GetEcoBack DE Direct /dp/ & Authority-Bridge Surgeon",
+        "TypeName": "surgeon-sourceradar-inline-checkout",
+        "Role": "E4 SourceRadar In-Modal Duty Proof & Direct Creem Closer",
         "Model": "inherit",
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-e1-clicked-guide-dp-001-0102",
+        "id": "v33-rsi-e4-weekly-dataset-geo-compound-002-0102",
         "due": "2027-01-02",
-        "expected_14d_exposures": 110,
-        "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
-        "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
-      }
-    },
-    {
-      "pain_id": "PAIN-E2-PREFILL-GSC-BRIDGE-001",
-      "cash_ev_score": 76.91,
-      "engine_id": "E2_siteready_b2b",
-      "assigned_subagent": "surgeon-siteready-plg-gsc",
-      "title": "EU Battery & BFSG SMB Buyers Need Zero-Input ?url= Pre-Filled Gap Proof & GSC Bridge Beyond 1/44 indexed (/eu-battery)",
-      "attached_trafficked_hub": "https://siteready.agiscorecard.com/eu-battery & https://agiscorecard.com/",
-      "expected_14d_human_exposures": 35,
-      "solution_summary": "Ensure ?url= query parameters auto-trigger zero-input compliance gap previews with 1-click $9.90/$79 Creem unlocks and reinforce high-authority crawl bridges from agiscorecard.com & /eu-battery to BOFU checkers.",
-      "target_files": [
-        "sites/agiscorecard/",
-        "../siteready-ai/apps/web/"
-      ],
-      "verification_cmds": [
-        "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
-      ],
-      "invoke_subagent_spec": {
-        "TypeName": "surgeon-siteready-plg-gsc",
-        "Role": "E2 SiteReady Zero-Input Pre-Filled Audit & GSC Bridge Engineer",
-        "Model": "inherit",
-        "Workspace": "inherit"
-      },
-      "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-e2-prefill-gsc-bridge-001-0102",
-        "due": "2027-01-02",
-        "expected_14d_exposures": 35,
+        "expected_14d_exposures": 20,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
       }

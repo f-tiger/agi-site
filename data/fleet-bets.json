@@ -3084,6 +3084,18 @@
    "source": "sites/agiscorecard/tools/build_home_focus.py:1; sites/agiscorecard/index.html:584; sites/agiscorecard/cn.html:174",
    "status": "open",
    "t0_2026-12-19": "V33.2 RSI Round 1 (surgeon-siteready-plg-gsc): shipped crawlable data-rsi-sr-bofu-bridge=1 strip on agiscorecard.com EN & ZH homepages linking directly to /eu-battery, /bfsg-accessibility-checker, /ai-agent-readiness-checker, and /llms-txt-generator (test_home_focus 4/4, coverage 352 pages 0 repairs)"
+  },
+  {
+   "id": "v33-rsi-e5-bpj-submit-proof-and-search-0102",
+   "site": "baipiaoji",
+   "due": "2027-01-02",
+   "metric": "baipiaoji.com post-submit Track 4 CTR (postSubmitActionCtrPct, baseline 0.0%), SiteReady ?url= preflight auto-scans (utm_source=baipiaoji), and bilingual search_empty rate (< 25%)",
+   "threshold": "Within 14 days (expected >= 85 founder/search human exposures), post-submit CTR >= 2.0% OR >= 3 ?url= prefilled SiteReady scans OR >= 1 Creem baipiaoji $29/$79 paid order",
+   "win": "Solidify GENE_E5_E3_HIGH_DWELL_PROOF_CLOSER (live 28d reach/click-out proof + zero-input ?url= preflight handoff + 2026 MCP/Agent synonyms)",
+   "lose": "If >= 80 post-submit views still yield < 1.0% CTR, test inline category preview card mockup via opc_rsi_evolution.py",
+   "source": "sites/baipiaoji/scripts/build.mjs:6735; sites/baipiaoji/lib/search-results.mjs:96",
+   "status": "open",
+   "t0_2026-12-19": "V33.2 RSI Round 2 (surgeon-bpj-tds-monetizer): hydrated verified 28d 471 referrals & 93 /go/* click-outs into Track 4 $29/$79 cards, wired rsiPrefillSiteReady(?url=) handoff, and added 10 2026 MCP/Agent/Builder bilingual synonyms (3,386 pages & all tests green)"
   }
  ]
 }

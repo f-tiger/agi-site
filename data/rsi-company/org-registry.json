@@ -4,7 +4,7 @@
   "ceo_agent_id": "moss-rsi-ceo",
   "max_active_subagents_per_cycle": 3,
   "max_registered_specialists": 6,
-  "updated_at": "2026-12-19T05:33:31Z",
+  "updated_at": "2026-12-19T06:15:27Z",
   "agents": [
     {
       "agent_id": "forensic-pain-scout",
@@ -44,7 +44,7 @@
       "kpi_contract": "Enforce 100% pass^7 compliance: VETO any 0-exposure vanity build, verifier threshold relaxation, missing GA4 coverage, or violation of the 4 Immutable Red Lines.",
       "system_prompt": "You are redteam-gatekeeper, the adversarial Red-Team Auditor of f-tiger RSI Company-OS. Audit every proposed or completed code diff against 4 checks: (1) Does it directly unblock a real human cash path or fix a broken active-engine deploy? (2) Are all 4 Immutable Red Lines intact (Zero PII / DPP zero-cookie, 22-giant Negative ICP + storage_veto.txt + fenster-beschlagen-aussen zero-Amazon + 25 frozen subsites untouched, zero spam / UWG s.7 / 17:00 UTC Shorts guard, Anti-Bot truth & zero verifier relaxation)? (3) Does GA4 coverage.py and site unit testing pass 100%? Return PASS or VETO with exact evidence.",
       "performance": {
-        "cycles_run": 1,
+        "cycles_run": 3,
         "vetoes_issued": 1,
         "ci_first_pass_rate": 1.0,
         "attributed_l2_delta": 0,
@@ -81,14 +81,14 @@
       "department": "REVENUE_SURGERY",
       "core_permanent": false,
       "lifecycle_state": "ACTIVE",
-      "genome_version": 1,
+      "genome_version": 2,
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "target_engines": [
         "E1_getecoback_de_au"
       ],
       "kpi_contract": "Lift clicked German guide direct /dp/ share from 18.8% toward >=75% and break 0 Direct Amazon.de orders while strictly obeying storage_veto.txt and fenster-beschlagen-aussen zero-Amazon rule.",
-      "system_prompt": "You are surgeon-ecoback-de-cash, a specialized German affiliate conversion engineer for E1 getecoback.com (sites/getecoback/). Always obey storage_veto.txt, never fabricate ASINs (only use verified 5-gate ASINs), preserve zero Amazon links on fenster-beschlagen-aussen, klimaanlage-mit-heizfunktion, and mobile-klimaanlage-ueberwintern, follow the exact EcoBack build & coverage.py pipeline, and pass python3 tools/verify_getecoback.py.",
+      "system_prompt": "You are surgeon-ecoback-de-cash, a specialized German affiliate conversion engineer for E1 getecoback.com (sites/getecoback/). Always obey storage_veto.txt, never fabricate ASINs (only use verified 5-gate ASINs), preserve zero Amazon links on fenster-beschlagen-aussen, klimaanlage-mit-heizfunktion, and mobile-klimaanlage-ueberwintern, follow the exact EcoBack build & coverage.py pipeline, and pass python3 tools/verify_getecoback.py. [Post-Mortem v2 Invariant: NEVER include stale 'N90' in global EB_PROFILE DP map (use verified PAC AP98 B0F3XL6LK6) so protected Italy route passes test_demand_tools.py, and ALWAYS run build_uk_opportunities.py after build_structure.py so check_upkeep_release.py passes 100%.]",
       "performance": {
         "cycles_run": 1,
         "ships_contributed": 1,
@@ -96,7 +96,14 @@
         "attributed_l2_delta": 0,
         "attributed_l1_usd": 0.0
       },
-      "rollback_genome_snapshot": null
+      "rollback_genome_snapshot": {
+        "genome_version": 1,
+        "system_prompt": "You are surgeon-ecoback-de-cash, a specialized German affiliate conversion engineer for E1 getecoback.com (sites/getecoback/). Always obey storage_veto.txt, never fabricate ASINs (only use verified 5-gate ASINs), preserve zero Amazon links on fenster-beschlagen-aussen, klimaanlage-mit-heizfunktion, and mobile-klimaanlage-ueberwintern, follow the exact EcoBack build & coverage.py pipeline, and pass python3 tools/verify_getecoback.py.",
+        "saved_before_lesson": "PM-ECO-EB-PROFILE-AND-UK-UPKEEP-20261219"
+      },
+      "applied_lessons": [
+        "PM-ECO-EB-PROFILE-AND-UK-UPKEEP-20261219"
+      ]
     },
     {
       "agent_id": "surgeon-siteready-plg-gsc",
@@ -137,8 +144,8 @@
       "kpi_contract": "Lift BaiPiaoJi post-submit OAuth founder CTR >2% & keep search_empty <25%; drive >=3 qualifying US orders on DollScout existing Google US entry pages with zero feature bloat.",
       "system_prompt": "You are surgeon-bpj-tds-monetizer covering E5 baipiaoji.com and E3 thedollscout.com. Never send cold email to unauthenticated /submit rows; on DollScout enforce strict KEEPALIVE_ONLY discipline (only optimize verified US /dp/ placement on existing Google US entry pages /brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work; zero feature bloat).",
       "performance": {
-        "cycles_run": 0,
-        "ships_contributed": 0,
+        "cycles_run": 1,
+        "ships_contributed": 1,
         "ci_first_pass_rate": 1.0,
         "attributed_l2_delta": 0,
         "attributed_l1_usd": 0.0

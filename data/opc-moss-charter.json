@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-19-v33-1-rsi-company-os",
+  "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-19T03:08:00Z",
+  "updated_at": "2026-12-19T06:15:00Z",
   "updated_by": "chairman_v33_1_rsi_company_os_upgrade",
   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
     "enabled": true,
-    "version": "V33.1_CASH_CLOSING_RSI",
+    "version": "V33.2_SELF_EVOLVED_RSI",
     "memory_ledger": "data/rsi-company/rsi-memory.json",
     "org_registry": "data/rsi-company/org-registry.json",
     "pain_ledger": "data/rsi-company/pain-ledger.json",
@@ -24,7 +24,8 @@
     "min_expected_14d_human_exposures": 15,
     "exposure_clock_step_size": 20,
     "tier2_spinout_frozen_until_30d_net_usd": 100.0,
-    "new_mcp_frozen_while_verified_ide_calls_eq_0": true
+    "new_mcp_frozen_while_verified_ide_calls_eq_0": true,
+    "monotonic_ratchet": "data/rsi-company/rsi-eval-ratchet.json"
   },
   "autonomy_policy": {
     "require_chairman_pr_review": false,

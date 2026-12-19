@@ -1,142 +1,71 @@
 {
-  "schema_version": 1,
-  "engine_version": "V33.1_BUYER_ANCHORED_PAIN_MINER",
-  "generated_at": "2026-12-19T05:33:31Z",
+  "schema_version": 2,
+  "engine_version": "V33.2_SELF_EVOLVED_PAIN_MINER",
+  "generated_at": "2026-12-19T06:15:25Z",
   "min_expected_14d_human_exposures_gate": 15,
-  "accepted_count": 3,
+  "accepted_count": 1,
+  "resolved_in_code_count": 3,
+  "deferred_cooldown_count": 1,
   "rejected_count": 0,
-  "top_1_pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+  "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
   "ranked_pains": [
     {
-      "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
-      "tier": "TIER_P0_1CM_CASH_FRICTION",
-      "engine_id": "E1_getecoback_de_au",
-      "bandit_arm": "E1_de_clicked_guide_direct_dp",
-      "direction_id": "ecoback_clicked_guide_dp_and_index_bridge",
-      "specialist_agent_id": "surgeon-ecoback-de-cash",
-      "title": "German Winter Shoppers Hit /s?k= Search Fallbacks (18.8% /dp/ Click Share, 20 Search Links on Priority Guides)",
-      "buyer_pain": "German homeowners comparing heating/dehumidifier watt costs clicked 16 affiliate links (earned €30.83 indirect), but only 18.8% hit direct /dp/ product pages and 20 /s?k= search links remain across 7 priority winter buyer guides.",
-      "evidence": {
-        "clicks_28d": 16,
-        "dp_share_pct_28d": 18.8,
-        "leaking_guides": [
-          {
-            "guide": "schmidbauer-infrarotheizung-test.html",
-            "dp_links": 14,
-            "search_links": 6
-          },
-          {
-            "guide": "midea-portasplit-ausverkauft-alternativen.html",
-            "dp_links": 13,
-            "search_links": 3
-          },
-          {
-            "guide": "heizung-30-qm.html",
-            "dp_links": 14,
-            "search_links": 2
-          },
-          {
-            "guide": "heizung-40-qm.html",
-            "dp_links": 14,
-            "search_links": 2
-          },
-          {
-            "guide": "heizung-50-qm.html",
-            "dp_links": 14,
-            "search_links": 2
-          },
-          {
-            "guide": "infrarotheizung-gegen-schimmel.html",
-            "dp_links": 13,
-            "search_links": 2
-          }
-        ],
-        "null_asin_winter_models": 11
-      },
-      "attached_trafficked_hub": "https://getecoback.com/go.html & indexed winter guides (heizung-20-qm / winter-energiesparen)",
-      "expected_14d_human_exposures": 110,
-      "traffic_signal_score": 92.0,
-      "checkout_proximity_score": 90.0,
-      "same_day_ship_score": 88.0,
-      "solution_summary": "Strengthen verified /dp/ Top-Pick & internal crawl bridges from Google-indexed winter hubs onto clicked priority German buyer guides (preserving fenster-beschlagen-aussen zero-Amazon guard and storage_veto.txt), pushing direct /dp/ visibility above the fold.",
+      "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "tier": "TIER_P1_WINNER_CLONE",
+      "engine_id": "E4_buysomething_sourceradar",
+      "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
+      "direction_id": "sourceradar_weekly_csv_geo_citation_moat",
+      "specialist_agent_id": "surgeon-sourceradar-inline-checkout",
+      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & Schema.org Dataset Freshness",
+      "buyer_pain": "Importers querying ChatGPT for current US Section 301 / HTS landed-cost tables prioritize fresh weekly empirical CSV datasets.",
+      "attached_trafficked_hub": "https://source.agiscorecard.com/packs & /sourcing-margins",
+      "expected_14d_human_exposures": 20,
+      "traffic_signal_score": 68.0,
+      "checkout_proximity_score": 72.0,
+      "same_day_ship_score": 85.0,
+      "solution_summary": "Keep weekly sample-2026-W*.csv and Dataset JSON-LD fresh (<7d) and monitor modal direct Creem conversion.",
       "target_files": [
-        "sites/getecoback/tools/apply_winter_cro_v3.py",
-        "sites/getecoback/tools/link_winter_guides.py"
+        "sites/buysomething/tools/gen_idea_packs.py"
       ],
       "verification_cmds": [
-        "python3 tools/fleet-analytics/coverage.py --site eco --write",
-        "python3 tools/fleet-analytics/coverage.py --site eco",
-        "python3 tools/verify_getecoback.py"
+        "python3 sites/buysomething/tools/gen_idea_packs.py --selftest"
       ],
-      "bandit_win_prior": 0.6364,
-      "cash_ev_score": 85.33
+      "bandit_win_prior": 0.619,
+      "cash_ev_score": 69.68
+    }
+  ],
+  "resolved_in_code": [
+    {
+      "pain_id": "PAIN-E4-MODAL-INLINE-CREEM-001",
+      "engine_id": "E4_buysomething_sourceradar",
+      "proof": "app.js data-sr-inline-checkout=1 & /api/creem/checkout?sku=pack present"
     },
     {
       "pain_id": "PAIN-E2-PREFILL-GSC-BRIDGE-001",
-      "tier": "TIER_P1_WINNER_CLONE",
       "engine_id": "E2_siteready_b2b",
-      "bandit_arm": "E2_b2b_prefilled_audit_to_creem",
-      "direction_id": "siteready_zero_input_prefill_and_hub_bridge",
-      "specialist_agent_id": "surgeon-siteready-plg-gsc",
-      "title": "EU Battery & BFSG SMB Buyers Need Zero-Input ?url= Pre-Filled Gap Proof & GSC Bridge Beyond 1/44 indexed (/eu-battery)",
-      "buyer_pain": "Non-DE SMB e-bike/battery exporters (T-60d to 2027-02-18 EU Battery DPP cutoff) and German BFSG merchants abandon blank audit forms, while 9 bottom-of-funnel checker pages await stronger crawl bridges from indexed hubs.",
-      "evidence": {
-        "gsc_status": "1/44 indexed (/eu-battery)",
-        "agiscorecard_workbench_pv_28d": 465,
-        "eu_battery_human_icp_14d": 13
-      },
-      "attached_trafficked_hub": "https://siteready.agiscorecard.com/eu-battery & https://agiscorecard.com/",
-      "expected_14d_human_exposures": 35,
-      "traffic_signal_score": 78.0,
-      "checkout_proximity_score": 85.0,
-      "same_day_ship_score": 85.0,
-      "solution_summary": "Ensure ?url= query parameters auto-trigger zero-input compliance gap previews with 1-click $9.90/$79 Creem unlocks and reinforce high-authority crawl bridges from agiscorecard.com & /eu-battery to BOFU checkers.",
-      "target_files": [
-        "sites/agiscorecard/",
-        "../siteready-ai/apps/web/"
-      ],
-      "verification_cmds": [
-        "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
-      ],
-      "bandit_win_prior": 0.5854,
-      "cash_ev_score": 76.91
+      "proof": "agiscorecard index.html & cn.html data-rsi-sr-bofu-bridge=1 linking directly to /eu-battery, /bfsg-accessibility-checker, /ai-agent-readiness-checker, /llms-txt-generator"
     },
     {
       "pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
-      "tier": "TIER_P1_WINNER_CLONE",
       "engine_id": "E5_baipiaoji",
-      "bandit_arm": "E5_high_dwell_planner_and_search_gap",
-      "direction_id": "baipiaoji_live_outbound_proof_and_search_coverage",
-      "specialist_agent_id": "surgeon-bpj-tds-monetizer",
-      "title": "BaiPiaoJi Founders See 166 Post-Submit Views (0.0% CTR) & 391s Video-Planner Users Seek Verified Quota Updates",
-      "buyer_pain": "Authenticated AI tool founders need tangible proof of BaiPiaoJi's 491 referred humans & 91+ /go/* outbound clicks right inside the $29/$79 instant-dofollow spotlight card, while bilingual searchers require <25% empty results.",
-      "evidence": {
-        "submit_post_views_7d": 166,
-        "post_submit_ctr_pct": 0.0,
-        "go_28d_clicks": 91
-      },
-      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://baipiaoji.com/video-quota-planner",
-      "expected_14d_human_exposures": 80,
-      "traffic_signal_score": 76.0,
-      "checkout_proximity_score": 78.0,
-      "same_day_ship_score": 82.0,
-      "solution_summary": "Surface live 28d category traffic & /go/* outbound click proof directly on the post-submit $29/$79 Creem upgrade cards and expand bilingual synonym coverage for top zero-result AI tool queries.",
-      "target_files": [
-        "sites/baipiaoji/"
-      ],
-      "verification_cmds": [
-        "node --test sites/baipiaoji/tests/*.test.mjs"
-      ],
-      "bandit_win_prior": 0.525,
-      "cash_ev_score": 72.5
+      "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
+    }
+  ],
+  "deferred_open_bet_cooldown": [
+    {
+      "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
+      "engine_id": "E1_getecoback_de_au",
+      "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
+      "reason": "Surgery live (priority_dp_ratio=82.8%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
     }
   ],
   "rejected_pains": [],
   "telemetry_snapshot": {
     "ecoback_dp_share_pct_28d": 18.8,
-    "ecoback_priority_search_links": 20,
-    "buysomething_pick_open_28d": 15,
+    "ecoback_priority_dp_ratio_pct": 82.8,
     "buysomething_direct_creem_in_modal": true,
+    "agiscorecard_sr_bofu_bridge": true,
+    "baipiaoji_submit_proof_and_synonyms": true,
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-18T14:33:32+00:00"
   }

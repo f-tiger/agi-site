@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Monotonic RSI Self-Verification Ratchet — every post-mortem defect or shipped cash-closing marker becomes a permanent non-relaxable invariant.",
-  "updated_at": "2026-12-19T05:57:00Z",
+  "updated_at": "2026-12-19T06:15:00Z",
   "rules": [
     {
       "rule_id": "RATCHET-001",
@@ -38,6 +38,24 @@
       "check_type": "must_contain",
       "pattern": "data-rsi-sr-bofu-bridge=\"1\"",
       "rationale": "Preserve Round 1 authority crawl bridge from agiscorecard.com to SiteReady 4 BOFU money checkers."
+    },
+    {
+      "rule_id": "RATCHET-005",
+      "added_in_round": "round-2-ship",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_contain",
+      "pattern": "data-rsi-bpj-proof=\"1\"",
+      "rationale": "Preserve Round 2 verified 28d external referral & /go/* click-out proof on BaiPiaoJi $29/$79 Track 4 cards."
+    },
+    {
+      "rule_id": "RATCHET-006",
+      "added_in_round": "round-2-ship",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/lib/search-results.mjs",
+      "check_type": "must_contain",
+      "pattern": "lovable:",
+      "rationale": "Preserve Round 2 2026 MCP/Agent/Builder bilingual search synonym expansion."
     }
   ]
 }

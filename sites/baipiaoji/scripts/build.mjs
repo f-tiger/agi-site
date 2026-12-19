@@ -6732,6 +6732,35 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     ['The allowance is verifiable on an official page', 'If we can trace it we publish the figure with its source and check date; if not, we say "not published officially" — we never repeat third-party numbers.'],
     ['Not a duplicate', `The ${N_ALL} tools already listed need no re-submission; corrections to existing entries are even more welcome — say so in the note.`],
   ];
+  const reachWindowDays = typeof REACH?.referred_pageviews_complete_utc?.window?.complete_days === 'number'
+    ? REACH.referred_pageviews_complete_utc.window.complete_days
+    : (typeof REACH?.window_days === 'number' ? REACH.window_days : 28);
+  const reachStart = String(REACH?.referred_pageviews_complete_utc?.window?.start || REACH?.since || '').trim();
+  const reachEnd = String(REACH?.referred_pageviews_complete_utc?.window?.end_exclusive || REACH?.until || '').trim();
+  const rawExtRef = REACH?.referred_pageviews_complete_utc?.count;
+  const reachExternalReferrals = typeof rawExtRef === 'number' && Number.isFinite(rawExtRef) ? rawExtRef : null;
+  const rawGoClicks = REACH?.events?.go;
+  const reachGoClicks = typeof rawGoClicks === 'number' && Number.isFinite(rawGoClicks) ? rawGoClicks : null;
+  const reachAiReferrals = Array.isArray(REACH?.ai_referrals)
+    ? REACH.ai_referrals.reduce((sum, item) => sum + (typeof item?.n === 'number' && Number.isFinite(item.n) ? item.n : 0), 0)
+    : null;
+  const reachWindowRange = reachStart && reachEnd ? ` (${esc(reachStart)}–${esc(reachEnd)} UTC)` : '';
+  const hasVerifiedReachProof = reachExternalReferrals !== null && reachGoClicks !== null;
+  const proofStripHtml = hasVerifiedReachProof
+    ? (zh
+      ? `📊 近 ${reachWindowDays} 天全站实测分发${reachWindowRange}：<b>${reachExternalReferrals}</b> 次外部搜索/AI 引流页面访问${reachAiReferrals ? `（含 ChatGPT / Perplexity / 豆包等 AI 引用 ${reachAiReferrals} 次）` : ''} · <b>${reachGoClicks}</b> 次 <code>/go/*</code> 官网直达点击（全站 ${reachWindowDays} 天汇总，非单工具承诺）`
+      : `📊 Verified ${reachWindowDays}d sitewide distribution${reachWindowRange}: <b>${reachExternalReferrals}</b> external search &amp; AI referral pageviews${reachAiReferrals ? ` (incl. ${reachAiReferrals} ChatGPT / Perplexity / AI assistant referrals)` : ''} · <b>${reachGoClicks}</b> <code>/go/*</code> official-site click-outs (${reachWindowDays}d site totals, not a per-tool guarantee)`)
+    : (zh
+      ? `📊 全站双语目录实测分发：覆盖中英双语收录页与 <code>/go/*</code> 官网直达点击追踪（按每日公开 <code>reach.json</code> 汇总，非单工具承诺）`
+      : `📊 Bilingual directory distribution: live across Chinese &amp; English listings with tracked <code>/go/*</code> official-site click-outs (published daily via <code>reach.json</code>; not a per-tool guarantee)`);
+  const proofStripPlain = hasVerifiedReachProof
+    ? (zh
+      ? `📊 近 ${reachWindowDays} 天全站实测分发${reachStart && reachEnd ? ` (${reachStart}–${reachEnd} UTC)` : ''}：${reachExternalReferrals} 次外部搜索/AI 引流页面访问${reachAiReferrals ? `（含 AI 引用 ${reachAiReferrals} 次）` : ''} · ${reachGoClicks} 次 /go/* 官网直达点击（全站 ${reachWindowDays} 天汇总，非单工具承诺）`
+      : `📊 Verified ${reachWindowDays}d sitewide distribution${reachStart && reachEnd ? ` (${reachStart}–${reachEnd} UTC)` : ''}: ${reachExternalReferrals} external search & AI referral pageviews${reachAiReferrals ? ` (incl. ${reachAiReferrals} AI assistant referrals)` : ''} · ${reachGoClicks} /go/* official-site click-outs (${reachWindowDays}d site totals, not a per-tool guarantee)`)
+    : (zh
+      ? '📊 全站双语目录实测分发：覆盖中英双语收录页与 /go/* 官网直达点击追踪（非单工具承诺）'
+      : '📊 Bilingual directory distribution: live across Chinese & English listings with tracked /go/* official-site click-outs (not a per-tool guarantee)');
+  const proofDataAttrs = `data-rsi-bpj-proof="1" data-window-days="${reachWindowDays}"${hasVerifiedReachProof ? ` data-external-referrals="${reachExternalReferrals}" data-go-clicks="${reachGoClicks}"` : ''}`;
   const body = `${railOf()}
 <main class="stage">
   <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><span>${esc(h1)}</span></nav>
@@ -6751,7 +6780,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   </section>
   <section class="limits-table">
     <h2 class="group-title">${zh ? '提交' : 'Submit'}<span>1</span></h2>
-    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;background:#2563eb;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:10px 14px;border-radius:9px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);color:#1d4ed8!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.72);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2563eb;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2563eb;color:#fff}.jtbd-pill-free{background:rgba(16,185,129,.18);color:#047857}.jtbd-pill-std{background:rgba(148,163,184,.22);color:#475569}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.badge-code-box{display:block;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.06);border:1px solid rgba(148,163,184,.35);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all;margin:6px 0 8px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:7px}.badge-mini-btn{padding:7px 11px;border-radius:7px;border:1px solid rgba(37,99,235,.4);background:#fff;color:#1e3a8a;font-size:12px;font-weight:600;cursor:pointer}.badge-verify-btn{padding:7px 12px;border-radius:7px;border:0;background:#059669;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}</style>
+    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;background:#2563eb;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:10px 14px;border-radius:9px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);color:#1d4ed8!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.72);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2563eb;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2563eb;color:#fff}.jtbd-pill-free{background:rgba(16,185,129,.18);color:#047857}.jtbd-pill-std{background:rgba(148,163,184,.22);color:#475569}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.jtbd-proof-strip{padding:8px 10px;margin:6px 0 8px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);font-size:12.2px;line-height:1.55;color:#065f46;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.badge-code-box{display:block;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.06);border:1px solid rgba(148,163,184,.35);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all;margin:6px 0 8px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:7px}.badge-mini-btn{padding:7px 11px;border-radius:7px;border:1px solid rgba(37,99,235,.4);background:#fff;color:#1e3a8a;font-size:12px;font-weight:600;cursor:pointer}.badge-verify-btn{padding:7px 12px;border-radius:7px;border:0;background:#059669;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}</style>
     <div class="maker-funnel-grid">
       <div style="min-width:0">
         <div class="receipt-accepted-bar" id="submitAcceptedBar" hidden>
@@ -6773,6 +6802,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
               <p>${zh
                 ? '跳过 30 天排队与人工等待：通过 Creem 付款与自动化 HTTPS 安全校验后即刻自动上线，附带 dofollow 链接（若未通过安全校验 100% 原路退款）。'
                 : 'Skip the 30+ day queue and manual wait: goes live immediately across baipiaoji.com &amp; /en/ after Creem payment and automated HTTPS &amp; safety check, with a dofollow link (full refund if eligibility fails).'}</p>
+              <div class="jtbd-proof-strip" ${proofDataAttrs}>${proofStripHtml}</div>
               <div class="receipt-cta-row" style="margin:6px 0 0">
                 <a class="receipt-btn-primary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-commercial-action="vendor-sponsor">${zh ? '⚡ $29 即刻自动上架 (14 天置顶) →' : '⚡ $29 Instant Auto-Publish (14d) →'}</a>
                 <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=homepage79#adForm" data-commercial-action="vendor-sponsor-home79">${zh ? '🌟 $79 首页精选 (30 天双语) →' : '🌟 $79 Homepage Featured (30d) →'}</a>
@@ -6853,6 +6883,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
 (function(){
   var ZH=${zh};
   var BASE_PATH=${JSON.stringify(BASE)};
+  var PROOF_STRIP_TEXT=${JSON.stringify(proofStripPlain)};
   var BADGE_HTML='<a href="https://baipiaoji.com/?utm_source=partner_badge" rel="noopener">Verified Free Tier on BaiPiaoJi</a>';
   var BADGE_MD='[Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/?utm_source=partner_badge)';
   var f=document.getElementById('submitForm'); if(!f)return;
@@ -7029,6 +7060,27 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       return u.origin;
     }catch(e){return '';}
   }
+  var SR_BASE_POST='https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=tool_submit_post&utm_campaign=maker_funnel';
+  var SR_BASE_SIDE='https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=tool_submit&utm_campaign=maker_funnel';
+  function rsiPrefillSiteReady(rawUrl){
+    var clean=safePublicOrigin(rawUrl);
+    var postEl=document.getElementById('postSubmitSiteReadyLink');
+    var sideEl=document.getElementById('submitPreflightCta');
+    if(clean){
+      var q='&url='+encodeURIComponent(clean);
+      if(postEl)postEl.href=SR_BASE_POST+q;
+      if(sideEl)sideEl.href=SR_BASE_SIDE+q;
+    }else{
+      if(postEl)postEl.href=SR_BASE_POST;
+      if(sideEl)sideEl.href=SR_BASE_SIDE;
+    }
+    return clean;
+  }
+  var urlInput=f.elements.namedItem('url');
+  if(urlInput){
+    urlInput.addEventListener('input',function(){rsiPrefillSiteReady(urlInput.value);});
+    urlInput.addEventListener('change',function(){rsiPrefillSiteReady(urlInput.value);});
+  }
   function formatPreflightButtonLabel(issueCount){
     if(issueCount>0){
       return ZH
@@ -7143,6 +7195,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     var msg=f.querySelector('.sub-msg'), btn=f.querySelector('button');
     msg.className='sub-msg'; msg.textContent=''; btn.disabled=true;
     var submittedTool={name:f.elements.namedItem('name').value,url:f.elements.namedItem('url').value,email:f.elements.namedItem('email').value};
+    rsiPrefillSiteReady(submittedTool.url);
     var website=f.elements.namedItem('website').value;
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -7164,6 +7217,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             ?'🛡️ 为拦截自动化目录群发机器人，免费普通队列（nofollow）需先 10 秒登录验证真人；或免登录一键走 Creem 零人工极速自动上架（dofollow）：'
             :'🛡️ To block automated directory-submission bots, the free standard queue (nofollow) requires a 10s human sign-in — or skip login & queue with Creem Instant Auto-Publish (dofollow):';
           msg.appendChild(leadDiv);
+          var paywallProof=document.createElement('div');
+          paywallProof.className='jtbd-proof-strip';
+          paywallProof.setAttribute('data-rsi-bpj-proof','1');
+          paywallProof.textContent=PROOF_STRIP_TEXT;
+          msg.appendChild(paywallProof);
           var rowDiv=document.createElement('div');
           rowDiv.style.display='flex';
           rowDiv.style.flexWrap='wrap';
@@ -7237,13 +7295,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         acceptedBar.hidden=false;
       }
       document.dispatchEvent(new Event('bpj:submission-accepted'));
-      var cleanOrigin=acceptedTool?safePublicOrigin(acceptedTool.url):'';
-      var srLink=document.getElementById('postSubmitSiteReadyLink'), sideCta=document.getElementById('submitPreflightCta'), liveBox=document.getElementById('livePreflightBox');
+      var srLink=document.getElementById('postSubmitSiteReadyLink'), liveBox=document.getElementById('livePreflightBox');
       if(srLink)srLink.textContent=ZH?'🔍 免费查看官网预检报告 ↗':'🔍 View free site preflight report ↗';
+      var cleanOrigin=rsiPrefillSiteReady(acceptedTool?acceptedTool.url:'');
       if(cleanOrigin){
-        var deepHref='https://siteready.agiscorecard.com/?url='+encodeURIComponent(cleanOrigin)+'&utm_source=baipiaoji&utm_medium=tool_submit_post&utm_campaign=maker_funnel';
-        if(srLink)srLink.href=deepHref;
-        if(sideCta)sideCta.href=deepHref;
         runLivePreflight(cleanOrigin, liveBox, srLink);
       }else if(liveBox){
         liveBox.hidden=true;
@@ -7393,8 +7448,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         sla990A.dataset.toolOrigin=targetOrig;
         sla990A.textContent=ZH?'只需人工快审？$9.90 / 9.90 USDT · 48h SLA →':'Manual review only? $9.90 / 9.90 USDT · 48h SLA →';
         sla990Note.appendChild(sla990A);
+        var statusProof=document.createElement('div');
+        statusProof.className='jtbd-proof-strip';
+        statusProof.setAttribute('data-rsi-bpj-proof','1');
+        statusProof.textContent=PROOF_STRIP_TEXT;
         slaCard.appendChild(sh);
         slaCard.appendChild(sp);
+        slaCard.appendChild(statusProof);
         slaCard.appendChild(adLink);
         slaCard.appendChild(homeLink);
         slaCard.appendChild(sla990Note);
