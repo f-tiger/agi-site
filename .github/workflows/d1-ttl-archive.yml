@@ -52,10 +52,10 @@ jobs:
             echo ""
             echo "| Database | Table | Retention | Before Rows | Deleted | After Rows |"
             echo "|---|---|---:|---:|---:|---:|"
-            python3 -c '
+            python3 - <<'PY'
           import json
-          d = json.load(open("/tmp/d1_ttl_report.json"))
+          d = json.load(open("/tmp/d1_ttl_report.json", encoding="utf-8"))
           for r in d.get("results", []):
-              print(f"| `{r[\"db\"]}` | `{r[\"table\"]}` | {r[\"retention_days\"]}d | {r[\"before_rows\"]:,} | {r[\"rows_deleted\"]:,} | {r[\"after_rows\"]:,} |")
-          '
+              print(f"| `{r['db']}` | `{r['table']}` | {r['retention_days']}d | {r['before_rows']:,} | {r['rows_deleted']:,} | {r['after_rows']:,} |")
+          PY
           } >> "$GITHUB_STEP_SUMMARY"
