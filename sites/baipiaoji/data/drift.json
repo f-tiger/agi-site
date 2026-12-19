@@ -1,22 +1,153 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 107,
-  "fetched_fail": 20,
-  "pending": 17,
+  "fetched_ok": 104,
+  "fetched_fail": 23,
+  "pending": 5,
   "items": [
+    {
+      "slug": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "19.7k",
+        "190.7k",
+        "191k"
+      ],
+      "removed": [
+        "19.6k",
+        "190.3k",
+        "190k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "framer",
+      "url": "https://framer.com/pricing",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [],
+      "removed": [
+        "$20/mo",
+        "22m"
+      ],
+      "checked_then": "2026-08-06"
+    },
     {
       "slug": "n8n",
       "url": "https://docs.n8n.io",
-      "confirmed": "2026-12-17",
-      "first_seen": "2026-12-16",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
       "added": [
-        "1day"
+        "3days"
       ],
       "removed": [
-        "4days"
+        "1day"
       ],
       "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "ragflow",
+      "url": "https://ragflow.io/docs/faq",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "120s",
+        "2m",
+        "60seconds"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "replit",
+      "url": "https://docs.replit.com",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "233b",
+        "37m"
+      ],
+      "removed": [
+        "568b"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "elevenlabs",
+      "url": "https://elevenlabs.io/pricing",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "10minutes",
+        "250seconds",
+        "5minutes"
+      ],
+      "removed": [
+        "$990,"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "cerebras",
+      "url": "https://cerebras.ai/pricing",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [],
+      "removed": [
+        "2,000tokens"
+      ],
+      "checked_then": "2026-08-05"
+    },
+    {
+      "slug": "pixverse",
+      "url": "https://pixverse.ai",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [],
+      "removed": [
+        "10月"
+      ],
+      "checked_then": "2026-08-02"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "37m",
+        "78b"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-01"
+    },
+    {
+      "slug": "recraft",
+      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [],
+      "removed": [
+        "45seconds"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "added": [
+        "$43",
+        "50%"
+      ],
+      "removed": [
+        "0m",
+        "7m"
+      ],
+      "checked_then": "2026-08-03"
     },
     {
       "slug": "deepinfra",
@@ -125,29 +256,6 @@
       "checked_then": "2026-09-21"
     },
     {
-      "slug": "ollama",
-      "url": "https://github.com/ollama/ollama",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "1.1k",
-        "19.6k",
-        "190.3k",
-        "190k",
-        "2.4k",
-        "2.8k"
-      ],
-      "removed": [
-        "1.0k",
-        "187.8k",
-        "188k",
-        "19.1k",
-        "2.1k",
-        "2.7k"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "fireworks",
       "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
       "confirmed": "2026-12-16",
@@ -188,106 +296,6 @@
         "3min"
       ],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "replit",
-      "url": "https://docs.replit.com",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "568b"
-      ],
-      "removed": [
-        "10b",
-        "1521b",
-        "21b",
-        "42b",
-        "7376b",
-        "900b"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "elevenlabs",
-      "url": "https://elevenlabs.io/pricing",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [],
-      "removed": [
-        "100minutes",
-        "10minutes",
-        "11,000minutes",
-        "11minutes",
-        "12,500seconds",
-        "152minutes",
-        "1k",
-        "1m",
-        "2,000minutes",
-        "2,400minutes",
-        "2,500seconds",
-        "250seconds"
-      ],
-      "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "pixverse",
-      "url": "https://pixverse.ai",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "$12.00",
-        "$12.60",
-        "$22.45",
-        "$34.12",
-        "$8.45",
-        "12月"
-      ],
-      "removed": [
-        "$13.44",
-        "$18.00",
-        "$24.00",
-        "$4.20",
-        "$6.00",
-        "$9.00",
-        "9月"
-      ],
-      "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "32b",
-        "5381b",
-        "869b"
-      ],
-      "removed": [
-        "91b"
-      ],
-      "checked_then": "2026-08-01"
-    },
-    {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "$12",
-        "$15",
-        "$23",
-        "$30",
-        "0m",
-        "8b"
-      ],
-      "removed": [
-        "$13",
-        "$14",
-        "$33",
-        "6m"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "elicit",
@@ -331,30 +339,6 @@
         "28.8k"
       ],
       "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "recraft",
-      "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
-      "confirmed": "2026-12-15",
-      "first_seen": "2026-12-14",
-      "added": [
-        "3.1video"
-      ],
-      "removed": [
-        "3.1image"
-      ],
-      "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "cerebras",
-      "url": "https://cerebras.ai/pricing",
-      "confirmed": "2026-12-13",
-      "first_seen": "2026-12-12",
-      "added": [
-        "2,000tokens"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-05"
     },
     {
       "slug": "anythingllm",
@@ -493,19 +477,6 @@
         "500credits"
       ],
       "checked_then": "2026-09-25"
-    },
-    {
-      "slug": "framer",
-      "url": "https://framer.com/pricing",
-      "confirmed": "2026-12-05",
-      "first_seen": "2026-12-04",
-      "added": [
-        "22m"
-      ],
-      "removed": [
-        "50%"
-      ],
-      "checked_then": "2026-08-06"
     },
     {
       "slug": "gptzero",
@@ -654,18 +625,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "ragflow",
-      "url": "https://ragflow.io/docs/faq",
-      "confirmed": "2026-11-25",
-      "first_seen": "2026-11-24",
-      "added": [
-        "20m",
-        "20minutes"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "hailuo",

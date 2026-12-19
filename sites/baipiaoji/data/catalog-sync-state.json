@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 18,
-  "page": 1,
+  "queryIndex": 0,
+  "page": 2,
   "pending": [
-   {
-    "repo": "pguso/agents-from-scratch",
-    "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
-    "repo": "agents-io/PokeClaw",
-    "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
    {
     "repo": "xmanrui/dsh-im",
     "topic": "agents",
@@ -395,11 +385,6 @@
     "foundAt": "2026-10-25T05:12:22.736Z"
    },
    {
-    "repo": "zi-yue-1129/DATAGEN",
-    "topic": "coding",
-    "foundAt": "2026-10-26T05:14:44.073Z"
-   },
-   {
     "repo": "TokenRhythm/NeoHorse",
     "topic": "agents",
     "foundAt": "2026-10-26T05:14:44.073Z"
@@ -428,11 +413,6 @@
     "repo": "t8y2/dbx",
     "topic": "agents",
     "foundAt": "2026-10-26T05:14:44.073Z"
-   },
-   {
-    "repo": "ParadevAI/Paradev",
-    "topic": "coding",
-    "foundAt": "2026-10-27T05:31:45.486Z"
    },
    {
     "repo": "OrchestratorInc/agent-orchestrator",
@@ -1576,11 +1556,6 @@
     "foundAt": "2026-11-26T08:52:46.100Z"
    },
    {
-    "repo": "dllm-labs/mojo-dllm",
-    "topic": "local",
-    "foundAt": "2026-11-26T08:52:46.100Z"
-   },
-   {
     "repo": "bosun-ai/swiftide",
     "topic": "agents",
     "foundAt": "2026-11-26T08:52:46.100Z"
@@ -1684,11 +1659,6 @@
     "repo": "wuji-labs/nopua",
     "topic": "coding",
     "foundAt": "2026-11-28T08:23:04.490Z"
-   },
-   {
-    "repo": "orneryd/NornicDB",
-    "topic": "local",
-    "foundAt": "2026-11-29T07:55:24.391Z"
    },
    {
     "repo": "genex-games/genex-desktop",
@@ -2316,11 +2286,6 @@
     "foundAt": "2026-12-12T14:22:04.819Z"
    },
    {
-    "repo": "skygazer42/ragvia",
-    "topic": "knowledge",
-    "foundAt": "2026-12-13T13:49:38.906Z"
-   },
-   {
     "repo": "fcwu/deskduet",
     "topic": "agents",
     "foundAt": "2026-12-13T13:49:38.906Z"
@@ -2353,11 +2318,6 @@
    {
     "repo": "simonlin1212/vibe-astock",
     "topic": "coding",
-    "foundAt": "2026-12-14T14:51:47.985Z"
-   },
-   {
-    "repo": "FalkorDB/GraphRAG-SDK",
-    "topic": "knowledge",
     "foundAt": "2026-12-14T14:51:47.985Z"
    },
    {
@@ -2671,16 +2631,6 @@
     "foundAt": "2026-12-16T00:28:39.614Z"
    },
    {
-    "repo": "shivammehta25/Matcha-TTS",
-    "topic": "audio",
-    "foundAt": "2026-12-16T00:28:39.614Z"
-   },
-   {
-    "repo": "Finrandojin/alexandria-audiobook",
-    "topic": "audio",
-    "foundAt": "2026-12-16T00:28:39.614Z"
-   },
-   {
     "repo": "gexgd0419/NaturalVoiceSAPIAdapter",
     "topic": "audio",
     "foundAt": "2026-12-16T00:28:39.614Z"
@@ -2699,16 +2649,6 @@
     "repo": "codeforequity-at/botium-speech-processing",
     "topic": "audio",
     "foundAt": "2026-12-16T00:28:39.614Z"
-   },
-   {
-    "repo": "Volmarg/personal-management-system",
-    "topic": "everyday",
-    "foundAt": "2026-12-16T11:57:38.611Z"
-   },
-   {
-    "repo": "remvze/moodist",
-    "topic": "everyday",
-    "foundAt": "2026-12-16T11:57:38.611Z"
    },
    {
     "repo": "yuka-friends/Windrecorder",
@@ -2879,6 +2819,16 @@
     "repo": "PopostAI/popost",
     "topic": "coding",
     "foundAt": "2026-12-18T23:27:30.578Z"
+   },
+   {
+    "repo": "saadkamal/opensky",
+    "topic": "coding",
+    "foundAt": "2026-12-19T05:42:30.267Z"
+   },
+   {
+    "repo": "lymvista/DeskDive",
+    "topic": "coding",
+    "foundAt": "2026-12-19T05:42:30.267Z"
    }
   ],
   "checked": {
@@ -3223,14 +3173,20 @@
    "gh-ddalcu-mlx-serve-cacd5b": "2026-12-18T15:45:24.331Z",
    "gh-atomicbot-ai-atomic-chat-f45202": "2026-12-18T23:27:30.578Z",
    "gh-waybarrios-vllm-mlx-cfc3c5": "2026-12-18T23:27:30.578Z",
-   "gh-xorbitsai-inference-cecec5": "2026-12-18T23:27:30.578Z"
+   "gh-xorbitsai-inference-cecec5": "2026-12-18T23:27:30.578Z",
+   "gh-superlinked-sie-0cff16": "2026-12-19T05:42:30.267Z",
+   "gh-knplabs-snappy-e5bd11": "2026-12-19T05:42:30.267Z",
+   "gh-modelscope-funasr-8472eb": "2026-12-19T05:42:30.267Z",
+   "gh-nvlabs-longlive-c2529e": "2026-12-19T05:42:30.267Z",
+   "gh-gogs-gogs-c184d4": "2026-12-19T05:42:30.267Z",
+   "gh-anionex-dsh-vision-toolkit-fc739e": "2026-12-19T05:42:30.267Z"
   }
  },
  "mcp": {
-  "cursor": "",
+  "cursor": "ai.opencurrent/package-latest:0.1.0",
   "since": "2026-11-13T06:58:47.664Z",
   "watermark": "2026-11-14T06:58:47.664Z",
-  "scanStarted": null,
+  "scanStarted": "2026-12-19T05:42:30.267Z",
   "checked": {
    "1102tools-acquisition-gov-mcp": "2026-11-05T07:19:29.391Z",
    "1325-mcp": "2026-11-05T07:19:29.391Z",
@@ -4232,12 +4188,12 @@
    "devart-mcp-mysql": "2026-12-18T15:45:24.331Z",
    "devart-mcp-oracle": "2026-12-18T15:45:24.331Z",
    "devart-mcp-postgresql": "2026-12-18T15:45:24.331Z",
-   "devart-mcp-quickbooks": "2026-10-28T06:14:13.487Z",
-   "devart-mcp-salesforce": "2026-10-28T06:14:13.487Z",
-   "devart-mcp-salesforcemc": "2026-10-28T06:14:13.487Z",
-   "devart-mcp-sqlite": "2026-10-28T06:14:13.487Z",
-   "devart-mcp-zohocrm": "2026-10-28T06:14:13.487Z",
-   "devart-mcp-zohodesk": "2026-10-28T06:14:13.487Z",
+   "devart-mcp-quickbooks": "2026-12-19T05:42:30.267Z",
+   "devart-mcp-salesforce": "2026-12-19T05:42:30.267Z",
+   "devart-mcp-salesforcemc": "2026-12-19T05:42:30.267Z",
+   "devart-mcp-sqlite": "2026-12-19T05:42:30.267Z",
+   "devart-mcp-zohocrm": "2026-12-19T05:42:30.267Z",
+   "devart-mcp-zohodesk": "2026-12-19T05:42:30.267Z",
    "getmcpads-google-ads": "2026-10-28T06:14:13.487Z",
    "getmcpads-google-analytics": "2026-10-28T06:14:13.487Z",
    "getmcpads-google-search-console": "2026-10-28T06:14:13.487Z",
@@ -4264,12 +4220,12 @@
    "vibe-fixer-vibefix": "2026-10-28T06:14:13.487Z",
    "warmthengine-observatory": "2026-10-28T06:14:13.487Z",
    "zettoai-zetto": "2026-10-28T06:14:13.487Z",
-   "anthonyhunts-shaart-agency-docs": "2026-10-28T06:14:13.487Z",
-   "cheap-doc-mcp": "2026-10-28T06:14:13.487Z",
-   "cn-savantcat-geo-cn": "2026-10-28T06:14:13.487Z",
-   "crosscheckapi-crosscheck": "2026-10-28T06:14:13.487Z",
-   "dabradata-mcp": "2026-10-28T06:14:13.487Z",
-   "deckodex-deckodex": "2026-10-28T06:14:13.487Z",
+   "anthonyhunts-shaart-agency-docs": "2026-12-19T05:42:30.267Z",
+   "cheap-doc-mcp": "2026-12-19T05:42:30.267Z",
+   "cn-savantcat-geo-cn": "2026-12-19T05:42:30.267Z",
+   "crosscheckapi-crosscheck": "2026-12-19T05:42:30.267Z",
+   "dabradata-mcp": "2026-12-19T05:42:30.267Z",
+   "deckodex-deckodex": "2026-12-19T05:42:30.267Z",
    "docsautomator-mcp": "2026-10-28T06:14:13.487Z",
    "factuarea-mcp": "2026-10-28T06:14:13.487Z",
    "filetypeconverters-converter": "2026-10-29T06:24:02.425Z",
@@ -5716,7 +5672,35 @@
    "nautilinks-mcp": "2026-12-18T23:27:30.578Z",
    "netstate-netstate": "2026-12-18T23:27:30.578Z",
    "neverapply-neverapply": "2026-12-18T23:27:30.578Z",
-   "nexalink-manage": "2026-12-18T23:27:30.578Z"
+   "nexalink-manage": "2026-12-18T23:27:30.578Z",
+   "nextlang-nextlang": "2026-12-19T05:42:30.267Z",
+   "oneschema-mcp": "2026-12-19T05:42:30.267Z",
+   "orbilo-orbilo": "2026-12-19T05:42:30.267Z",
+   "parahuman-parahuman": "2026-12-19T05:42:30.267Z",
+   "pentatrail-ctem": "2026-12-19T05:42:30.267Z",
+   "promptui-promptui": "2026-12-19T05:42:30.267Z",
+   "provel-provel": "2026-12-19T05:42:30.267Z",
+   "quibbly-linkedin-inbox": "2026-12-19T05:42:30.267Z",
+   "quickpeek-quickpeek": "2026-12-19T05:42:30.267Z",
+   "rahuldsarker-growth-tools": "2026-12-19T05:42:30.267Z",
+   "rakuda-atlas-atlas": "2026-12-19T05:42:30.267Z",
+   "rho-api": "2026-12-19T05:42:30.267Z",
+   "rulebase-rulebase": "2026-12-19T05:42:30.267Z",
+   "sailrides-sail": "2026-12-19T05:42:30.267Z",
+   "schoolscope-mcp": "2026-12-19T05:42:30.267Z",
+   "scrappa-scrappa": "2026-12-19T05:42:30.267Z",
+   "servicegraph-mcp-servicegraph": "2026-12-19T05:42:30.267Z",
+   "ship-safe-scanner": "2026-12-19T05:42:30.267Z",
+   "sickslip-verify": "2026-12-19T05:42:30.267Z",
+   "sivut-pay-sec-crypto-filing-radar": "2026-12-19T05:42:30.267Z",
+   "sofya-sofya": "2026-12-19T05:42:30.267Z",
+   "spark-apps-spark-apps": "2026-12-19T05:42:30.267Z",
+   "split-mcp-split": "2026-12-19T05:42:30.267Z",
+   "startupperks-startup-perks": "2026-12-19T05:42:30.267Z",
+   "tempguru-event-staffing": "2026-12-19T05:42:30.267Z",
+   "thecoindaily-research": "2026-12-19T05:42:30.267Z",
+   "thinair-data": "2026-12-19T05:42:30.267Z",
+   "thinair-geo": "2026-12-19T05:42:30.267Z"
   }
  }
 }

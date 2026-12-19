@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "feishu-miaoji",
-  "google-ai-studio",
-  "liblib",
-  "tongyi-wanxiang",
-  "tusiart",
-  "wordvice",
-  "bing-image",
-  "chatgpt"
+  "qoder",
+  "scispace",
+  "ai360",
+  "aider",
+  "aippt",
+  "ante",
+  "canva",
+  "cerebras"
  ],
- "cursor": "chatgpt",
+ "cursor": "cerebras",
  "summary": {
   "ready": 46,
   "empty": 31,
@@ -204,7 +204,7 @@
    "name": "Canva 可画",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-13",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -217,9 +217,10 @@
     },
     {
      "url": "https://www.canva.cn/price",
-     "status": 403,
+     "status": 0,
      "bytes": 0,
-     "tokens": 0
+     "tokens": 0,
+     "error": "ETIMEDOUT"
     },
     {
      "url": "https://www.canva.cn/plans",
@@ -576,14 +577,14 @@
    "name": "Cerebras",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-13",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://cerebras.ai/pricing",
      "status": 200,
-     "bytes": 215414,
+     "bytes": 209023,
      "tokens": 1
     },
     {
@@ -752,7 +753,7 @@
    "name": "360 AI 搜索",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-12-12",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -786,7 +787,7 @@
    "name": "Aider",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-13",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -816,7 +817,7 @@
    "name": "AiPPT",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-13",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -850,7 +851,7 @@
    "name": "Ante",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-13",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2389,7 +2390,7 @@
    "name": "Qoder（阿里）",
    "cat": "coding",
    "reach": 1,
-   "probed": "2026-12-12",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2547,14 +2548,14 @@
    "name": "SciSpace",
    "cat": "study",
    "reach": 1,
-   "probed": "2026-12-12",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://typeset.io/pricing",
      "status": 200,
-     "bytes": 126214,
+     "bytes": 124373,
      "tokens": 0
     },
     {
