@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-19T05:43:51.425Z",
+  "lastRun": "2026-12-19T14:04:53.899Z",
   "status": "degraded",
-  "checkedSources": 5,
+  "checkedSources": 9,
   "queue": [
     {
       "caseId": "typingmind",
@@ -163,43 +163,43 @@
       "caseId": "humane-ai-pin",
       "reason": "source-unreachable",
       "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
-      "lastChecked": "2026-12-12T15:06:06.373Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "humane-ai-pin",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
-      "lastChecked": "2026-12-12T15:06:06.373Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "neeva-consumer-search",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
-      "lastChecked": "2026-12-12T15:06:06.373Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "neeva-consumer-search",
       "reason": "source-unreachable",
       "sourceUrl": "https://searchengineland.com/neeva-shutting-down-427384",
-      "lastChecked": "2026-12-12T15:06:06.373Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "artifact",
       "reason": "source-unreachable",
       "sourceUrl": "https://indianexpress.com/article/technology/artificial-intelligence/artifact-ai-news-app-shutting-down-9108918/",
-      "lastChecked": "2026-12-13T13:51:01.463Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "olive-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
-      "lastChecked": "2026-12-13T13:51:01.463Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "builder-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "lastChecked": "2026-12-13T13:51:01.463Z"
+      "lastChecked": "2026-12-19T14:04:53.899Z"
     },
     {
       "caseId": "embodied",
@@ -719,7 +719,7 @@
     "humane-ai-pin|https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ": {
       "caseId": "humane-ai-pin",
       "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
-      "lastAttempt": "2026-12-12T15:06:06.373Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -727,7 +727,7 @@
     "humane-ai-pin|https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown": {
       "caseId": "humane-ai-pin",
       "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
-      "lastAttempt": "2026-12-12T15:06:06.373Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -735,7 +735,7 @@
     "neeva-consumer-search|https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/": {
       "caseId": "neeva-consumer-search",
       "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
-      "lastAttempt": "2026-12-12T15:06:06.373Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -743,7 +743,7 @@
     "neeva-consumer-search|https://searchengineland.com/neeva-shutting-down-427384": {
       "caseId": "neeva-consumer-search",
       "sourceUrl": "https://searchengineland.com/neeva-shutting-down-427384",
-      "lastAttempt": "2026-12-12T15:06:06.373Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -751,7 +751,7 @@
     "artifact|https://indianexpress.com/article/technology/artificial-intelligence/artifact-ai-news-app-shutting-down-9108918/": {
       "caseId": "artifact",
       "sourceUrl": "https://indianexpress.com/article/technology/artificial-intelligence/artifact-ai-news-app-shutting-down-9108918/",
-      "lastAttempt": "2026-12-13T13:51:01.463Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -759,10 +759,10 @@
     "artifact|https://www.yahooinc.com/press/yahoo-announces-the-acquisition-of-artifact-the-news-discovery-platform-created-by-instagram-cofounders-kevin-systrom-and-mike-krieger": {
       "caseId": "artifact",
       "sourceUrl": "https://www.yahooinc.com/press/yahoo-announces-the-acquisition-of-artifact-the-news-discovery-platform-created-by-instagram-cofounders-kevin-systrom-and-mike-krieger",
-      "lastAttempt": "2026-12-13T13:51:01.463Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-13T13:51:01.463Z",
+      "lastSuccess": "2026-12-19T14:04:53.899Z",
       "lastHash": "4c48990ce3276c865a49c4ab5ac82087d4595db24f4ab856a2b66b372767de81",
       "hash": "4c48990ce3276c865a49c4ab5ac82087d4595db24f4ab856a2b66b372767de81",
       "simhash": "38d02457d4c0c097",
@@ -772,7 +772,7 @@
     "olive-ai|https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations": {
       "caseId": "olive-ai",
       "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
-      "lastAttempt": "2026-12-13T13:51:01.463Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -780,11 +780,11 @@
     "builder-ai|https://www.linkedin.com/posts/builderai_today-engineerai-corporation-known-as-activity-7330581919031521280-w7hu": {
       "caseId": "builder-ai",
       "sourceUrl": "https://www.linkedin.com/posts/builderai_today-engineerai-corporation-known-as-activity-7330581919031521280-w7hu",
-      "lastAttempt": "2026-12-13T13:51:01.463Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-13T13:51:01.463Z",
-      "lastHash": "edbb288a00bcc1837a8ac8534ba83ad73f451ac7463f540011f700a8ddee36c6",
+      "lastSuccess": "2026-12-19T14:04:53.899Z",
+      "lastHash": "91b20d2ae545de0b2b47e5dd9b4546e9fd46790c57aa571abf60e487248ff628",
       "hash": "b06ae8125922ad5ab2818846c35f563a05cf1ce3bbdfb271d5cc327c995ec26f",
       "simhash": "6c1135c105eaa258",
       "words": 239,
@@ -793,7 +793,7 @@
     "builder-ai|https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html": {
       "caseId": "builder-ai",
       "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "lastAttempt": "2026-12-13T13:51:01.463Z",
+      "lastAttempt": "2026-12-19T14:04:53.899Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1173,22 +1173,32 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 33,
+  "cursor": 38,
   "errors": [
     {
-      "caseId": "cydoc",
-      "sourceUrl": "https://glassboxmedicine.com/2026/02/21/why-i-shut-down-my-bootstrapped-health-ai-startup-after-7-years-a-founders-postmortem/",
+      "caseId": "humane-ai-pin",
+      "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
+      "reason": "network-error"
+    },
+    {
+      "caseId": "humane-ai-pin",
+      "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "neeva-consumer-search",
+      "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "artifact",
+      "sourceUrl": "https://indianexpress.com/article/technology/artificial-intelligence/artifact-ai-news-app-shutting-down-9108918/",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "builder-ai",
+      "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
       "reason": "unsafe-source"
-    },
-    {
-      "caseId": "kite",
-      "sourceUrl": "https://www.devclass.com/development/2022/11/21/kite-ai-coding-pulled-down-to-earth-because-our-500k-developers-would-not-pay-to-use-it-now-open-source/1631387",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "coqui",
-      "sourceUrl": "https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve",
-      "reason": "body-limit"
     }
   ]
 }

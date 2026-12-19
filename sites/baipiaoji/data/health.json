@@ -160,8 +160,9 @@
     {
       "slug": "siliconflow",
       "url": "https://siliconflow.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
@@ -230,16 +231,16 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
       "slug": "comate",
       "url": "https://comate.baidu.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-19"
     },
     {
@@ -758,8 +759,9 @@
     {
       "slug": "xfyun-peiyin",
       "url": "https://peiyin.xunfei.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-19"
     },
     {
@@ -905,9 +907,8 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -1608,8 +1609,8 @@
     {
       "slug": "aicamp",
       "url": "https://aicamp.so/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-19"
     },
     {
@@ -2655,8 +2656,9 @@
     {
       "slug": "careerflow-ai-mock-interview",
       "url": "https://www.careerflow.ai/mock-interview",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-19"
     },
     {
@@ -3721,8 +3723,8 @@
     {
       "slug": "flatkey-ai",
       "url": "https://flatkey.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-12-19"
     },
     {

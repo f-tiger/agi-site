@@ -596,7 +596,7 @@
   "siliconflow": {
    "url": "https://siliconflow.cn",
    "fetched": "2026-12-19",
-   "status": 0,
+   "status": 200,
    "hash": "2a4f0c3bb7ca6b60",
    "facts": [
     "20251201s",
@@ -612,8 +612,7 @@
      "4k"
     ],
     "checked_then": "2026-08-03"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "wps-ai": {
    "url": "https://wps.cn",
@@ -1066,7 +1065,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-19",
-    "hash": "9ca14f0dbeeb8e7e",
+    "hash": "6749976993aff499",
     "added": [
      "$0",
      "$2,000",
@@ -1333,7 +1332,7 @@
    "hash": "e3b0c44298fc1c14",
    "facts": [],
    "baseline": "2026-09-12",
-   "note": "AbortError"
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1809,18 +1808,22 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-19",
-    "hash": "c4671c80018bc5bb",
+    "hash": "0377ccd3a8098af1",
     "added": [
+     "1.0天",
+     "1.2b",
      "1.4k",
+     "1.9k",
+     "18k",
      "257k",
-     "3.2k",
-     "48k",
-     "6.7k",
-     "7.5k"
+     "2k",
+     "3.8k"
     ],
     "removed": [
      "1.1k",
+     "1.3k",
      "1.8k",
+     "11k",
      "12k",
      "162video",
      "2.2k",
@@ -1828,8 +1831,7 @@
      "3.3k",
      "44video",
      "50k",
-     "5k",
-     "7.9k"
+     "5k"
     ]
    }
   },
@@ -2191,6 +2193,15 @@
      "$1,000"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-19",
+    "hash": "aa6ceeba337466b6",
+    "added": [
+     "550b",
+     "55b"
+    ],
+    "removed": []
    }
   },
   "dify": {
