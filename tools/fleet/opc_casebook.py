@@ -230,8 +230,8 @@ def selftest() -> int:
     cases = doc["cases"]
     ind = [c for c in cases if c["track"] == "industry"]
     intl = [c for c in cases if c["track"] == "internal"]
-    assert len(ind) == 10, f"Expected 10 industry cases, got {len(ind)}"
-    assert len(intl) == 10, f"Expected 10 internal cases, got {len(intl)}"
+    assert len(ind) >= 10, f"Expected >= 10 industry cases, got {len(ind)}"
+    assert len(intl) >= 12, f"Expected >= 12 internal cases, got {len(intl)}"
 
     rem = retrieve_casebook_reminders(engines=["E2_siteready"], tags=["bounce", "plg"], doc=doc)
     assert len(rem["industry_pull_reminders"]) == 2
