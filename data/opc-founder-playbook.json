@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-19",
- "generated_at": "2026-12-19T06:54:04Z",
+ "generated_at": "2026-12-19T13:03:40Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
@@ -312,12 +312,20 @@
    "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
    "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
    "community_combat_desk": {
-    "generated_at": "2026-12-18T13:04:35Z",
+    "generated_at": "2026-12-19T13:02:06Z",
     "qualified_cards": 6,
     "golden_6h_count": 0,
-    "active_48h_count": 2,
+    "active_48h_count": 3,
     "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
     "top_3_golden_threads": [
+     {
+      "window": "ACTIVE_48H",
+      "score": 73,
+      "cash_line": "SiteReady AI ($29/$99 BFSG)",
+      "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
+      "discuss_url": "https://news.ycombinator.com/item?id=50955175",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+     },
      {
       "window": "ACTIVE_48H",
       "score": 73,
@@ -332,14 +340,6 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
       "discuss_url": "https://news.ycombinator.com/item?id=50946037",
-      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-     },
-     {
-      "window": "WEEKLY",
-      "score": 54,
-      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-      "title": "Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)",
-      "discuss_url": "https://news.ycombinator.com/item?id=50859029",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
      }
     ],
@@ -765,7 +765,7 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-18T18:10:18.762Z",
+   "audited_at": "2026-12-19T06:22:31.369Z",
    "sample_size": 12,
    "sites_with_automated_wcag_dom_errors": 7,
    "failure_rate_pct": 58.3,
@@ -902,9 +902,9 @@
   }
  ],
  "relevant_casebook_reminders": {
-  "total_cases_indexed": 20,
+  "total_cases_indexed": 22,
   "industry_pull_count": 10,
-  "internal_floor_count": 10,
+  "internal_floor_count": 12,
   "industry_pull_reminders": [
    {
     "case_id": "IND-AFF-001",
@@ -936,6 +936,23 @@
   ],
   "internal_guardrail_reminders": [
    {
+    "case_id": "CASE-UX-001",
+    "track": "internal",
+    "archetype": "SILENT_FAILURE",
+    "title": "Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage",
+    "engines": [
+     "E1_getecoback",
+     "E2_siteready",
+     "E3_thedollscout",
+     "E5_baipiaoji",
+     "FEEDER_agi"
+    ],
+    "quantified_benchmark": "Replaced manual Chairman screenshots with permanent tools/fleet/opc_customer_ux_probe.mjs + opc_customer_ux_audit.py (27 viewport checks across 1440px / 375px / 360px App WebView) + customer-ux-visual-audit skill, wired directly into opc_cro_ops_audit.py and 22:00 IC cro_blind_spot_guard.",
+    "actionable_pull_or_rule": "MOSS-CEO and 07:00 CRO MUST run opc_customer_ux_audit.py (--mode local pre-ship, --mode live post-ship) and activate skill customer-ux-visual-audit on every frontend/CRO ship; 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.",
+    "applicability_constraints": "Live browser audits MUST always append ?ci_audit=1 and assert 0 emitted GA4 beacons under navigator.webdriver === true.",
+    "markdown_ref": "docs/opc-casebook/internal/CASE-UX-001.md"
+   },
+   {
     "case_id": "CASE-GUARD-001",
     "track": "internal",
     "archetype": "GUARDRAIL_SAVE",
@@ -948,19 +965,6 @@
     "actionable_pull_or_rule": "Never relax verifier assertions to force a green build; fix the root cause in source generators and preserve exact build-step order.",
     "applicability_constraints": "Any lowering of verifier thresholds triggers immediate suspected_threshold_tampering_72h alert and REVERT_REQUIRED.",
     "markdown_ref": "docs/opc-casebook/internal/CASE-GUARD-001.md"
-   },
-   {
-    "case_id": "CASE-BOT-002",
-    "track": "internal",
-    "archetype": "BOT_ILLUSION",
-    "title": "SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)",
-    "engines": [
-     "E2_siteready"
-    ],
-    "quantified_benchmark": "0/50 verified IDE client calls; 91%+ of total calls were initialize/tools/list handshakes.",
-    "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
-    "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
-    "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
    }
   ]
  },
@@ -1013,17 +1017,17 @@
   "top_exposure_clock_arm": "E1_de_clicked_guide_direct_dp",
   "top_exposure_clock_win_prob": 0.6364,
   "rsi_ratchet_ok": true,
-  "rsi_ratchet_checked_rules": 10,
+  "rsi_ratchet_checked_rules": 18,
   "anti_churn_rule": "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-19T06:54:02Z",
+  "generated_at": "2026-12-19T13:03:38Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,
    "p1_high": 3,
    "p2_medium": 0,
-   "info_optional_human_token": 0,
+   "info_optional_human_token": 2,
    "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -1081,8 +1085,130 @@
      "sites/baipiaoji/functions/api/submit.js"
     ],
     "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
+   },
+   {
+    "id": "TOKEN_OPT_TIKTOK_REFRESH",
+    "severity": "INFO",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
+    "auto_owner": "optional_human_token",
+    "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
+    "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
+    "target_files": [
+     ".github/workflows/daily_ecoback_short.yml"
+    ],
+    "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+   },
+   {
+    "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+    "severity": "INFO",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+    "auto_owner": "optional_human_token",
+    "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+    "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
+    "target_files": [
+     "ecoback_shorts/run_daily_short.py"
+    ],
+    "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
    }
   ],
   "review_doc_ref": "docs/opc-cro-ops-review.md"
+ },
+ "rainmaker_2026_12_19_dispatch": {
+  "issued_at": "2026-12-19T13:04:00Z",
+  "role": "opc-rainmaker",
+  "pre_sweep_20pct_cap": [
+   {
+    "id": "CI_BPJ_SUBMIT_SELFTEST_BOT_BLOCKED",
+    "repo": "f-tiger/agi-site",
+    "workflow": "deploy-baipiaoji.yml (run 50489684341 on e21bc46)",
+    "status": "BLOCKING",
+    "verified_fact": "GET /api/submit?config=1 returned HTTP 200 with live TURNSTILE_SITE_KEY (0x4AAAAAAG3b4lpllV0ijCUX) and $29 Creem URL (prod_5wDp6TvjQW1lnPSMG8yypV), but all 3 POST probes with UA='curl/8.0 bpj-ci-selfcheck' returned HTTP 403 {code:'bot_blocked'} before reaching badurl/honeypot/turnstile checks.",
+    "fix": "Adjust CI self-test UA/channel cleanly without loosening real curl bot blocking, then re-verify green deploy [deploy]."
+   },
+   {
+    "id": "CI_AGI_INDEXNOW_ORPHAN_BASECOMMIT",
+    "repo": "f-tiger/agi-site",
+    "workflow": "agi-indexnow.yml (run 50214366946)",
+    "status": "BLOCKING_INDEXNOW",
+    "verified_fact": "data/indexnow/agi.json baseCommit c46793105efd9e24f877ace2db58c983a1c74473 fails git cat-file.",
+    "fix": "Reset baseCommit to valid main ancestor and run node sites/agiscorecard/tools/indexnow.mjs --check."
+   },
+   {
+    "id": "OPS_ECO_BET_DUE_1220",
+    "repo": "f-tiger/agi-site",
+    "bet_id": "eco-luftbefeuchter-1220",
+    "due": "2026-12-20",
+    "action": "Resolve due bet honestly on closed UTC window."
+   }
+  ],
+  "primary_80pct_non_cooldown_mission": [
+   {
+    "priority": 1,
+    "engine": "E4_buysomething_sourceradar",
+    "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+    "cash_ev_score": 69.68,
+    "expected_14d_human_exposures": 20,
+    "attached_hub": "https://source.agiscorecard.com/packs & /sourcing-margins",
+    "action": "Diagnose pick_open=15 -> out_click=0 dropoff, maintain weekly sample-2026-W*.csv (W51 age 0.0d) + Dataset JSON-LD freshness, and tighten ChatGPT 230.6s/269s importer -> $29/$39 Creem Card conversion.",
+    "target_metric_7_14d": "out_click >= 2 or checkout_started >= 1; first paid order in buysomething partition."
+   },
+   {
+    "priority": 2,
+    "engine": "E2_siteready_b2b",
+    "eval_pull_rank": 1,
+    "eval_pull_score": 91.0,
+    "action": "Diagnose DB_EU.gtm_autonomy_state system_paused=1 (run 50447498387; 255 leads, QUEUED=6, SENT=139, DE_EU=79 untouched), complete bounce hygiene (<2% target, strict 0 cold emails to DE_EU / 22 giants), and push Google GSC buyer HTML indexing beyond 1/44 + zero-reg GitHub Action/CLI v1.3.0.",
+    "target_metric_7_14d": "Safe bounce state verified; GSC buyer HTML >= 4/10; first verified Creem USD order."
+   },
+   {
+    "priority": 3,
+    "engine": "E5_baipiaoji",
+    "cro_leak_id": "CRO_BPJ_POST_SUBMIT_LOW_CTR",
+    "action": "Do NOT re-churn resolved PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001; unblock e21bc46 CI self-test first and measure post-deploy Turnstile + $29 Creem CTR (0/166 -> >=2.0%). Zero cold email to /submit pool."
+   },
+   {
+    "priority": 4,
+    "engine": "E3_thedollscout_us",
+    "cro_leak_id": "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
+    "action": "KEEPALIVE_ONLY on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) + W51 human Trojan-Horse post slot until >=3 qualifying orders unlock PA-API."
+   }
+  ],
+  "cooldown_and_resolved_do_not_churn": {
+   "resolved_in_code": [
+    "PAIN-E4-MODAL-INLINE-CREEM-001",
+    "PAIN-E2-PREFILL-GSC-BRIDGE-001",
+    "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001"
+   ],
+   "deferred_open_bet_cooldown": [
+    "PAIN-E1-CLICKED-GUIDE-DP-001 (v33-rsi-e1-priority-dp-and-hub-bridge-0102; priority_dp_ratio=82.8% awaiting 7-14d human clicks)"
+   ]
+  },
+  "siteready_silent_radar_latest": {
+   "run_id": 50470472793,
+   "created_at": "2026-12-19T09:24:25Z",
+   "mode": "AUTONOMOUS_PIPELINE_SILENT",
+   "telegram_sent": false,
+   "telegram_skipped_reason": "AUTONOMOUS_PIPELINE_NO_MANUAL_HOMEWORK",
+   "qualified_count": 3,
+   "prewarmed_scorecards": 5,
+   "indexnow_submitted": 5,
+   "indexnow_status": 200,
+   "harvested_leads": 5,
+   "synced_leads": 5,
+   "enqueued_cn_hk": 0,
+   "enqueued_de_eu": 0
+  },
+  "sandbox_probe_disclosures": {
+   "ga4_denoised_tmp": "google_auth_dependency_missing (no google-auth in VM Python; output kept strictly in /tmp/ga4_denoised)",
+   "customer_ux_live_probe": "VM lacks Node Playwright and datacenter curl receives Cloudflare 403 across all 5 fleet hosts; preserved clean 2026-12-19T11:53:10Z local 27/27 P0=0/P1=0 snapshot without overwriting."
+  },
+  "recovered_workflows_green": [
+   "deploy-getecoback.yml (2026-12-19T12:04:24Z success)",
+   "deploy-thedollscout.yml (2026-12-19T12:04:24Z success)",
+   "Publish MCP server to the official registry (2026-12-19T12:11:56Z success)",
+   "MCP production smoke test (2026-12-19T12:11:56Z success)"
+  ]
  }
 }

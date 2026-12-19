@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-19T06:54:04Z",
+ "generated_at": "2026-12-19T13:03:40Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -220,26 +220,13 @@
      }
     ],
     "de_electricity_rate_context": "Dec 2026 verified DE benchmark (energy-partner.json): 37.0 ct/kWh BDEW all-contract avg (38.9 ct/kWh Oct 1 rebound per PVPro Dec 4) vs 29.4 ct/kWh new-customer ref; Grundversorgung runs ~40.37-43 ct/kWh vs ~23-30 ct/kWh new-customer tariffs (29.35 ct/kWh avg -> ~€360-€540/yr savings at 3,000-3,500 kWh under EnWG § 20a 24h switching), while Dec 2026 wholesale/2027 grid-subsidy cuts (€6.5B -> planned €5.525B; prelim transmission 2.86 -> 3.54 ct/kWh) raise Grundversorgung hike risk.",
-    "de_rising_probes": [
-     {
-      "seed": "matratze fiberglas",
-      "query": "matratze mit fiberglas",
-      "velocity": "new",
-      "zero_expansion_scope": "watch_only_unless_fits_existing_getecoback_winter_shelf"
-     },
-     {
-      "seed": "matratze fiberglas",
-      "query": "how much weight can a fiberglass canopy hold",
-      "velocity": "new",
-      "zero_expansion_scope": "watch_only_unless_fits_existing_getecoback_winter_shelf"
-     }
-    ],
+    "de_rising_probes": [],
     "b2b_agent_eval_radar_hits": [
-     "agentcall",
-     "B8Grid",
-     "Gemini Titanium",
-     "Tandem for Mac",
-     "NanoCorp"
+     "ABBYY FineParser",
+     "Perplexity for Engineering",
+     "Once UI 3.x",
+     "Agentrail",
+     "Botato"
     ],
     "storage_veto_enforced": true
    }
@@ -251,7 +238,7 @@
     "cmo_monitor_generated_at": "2026-12-19T05:00:29.725Z",
     "d1_budget_generated_at": "2026-12-18T14:33:18Z",
     "live_verify_generated_at": "2026-12-13T15:12:17.529907+00:00",
-    "sr_benchmark_generated_at": "2026-12-18T18:10:18.762Z"
+    "sr_benchmark_generated_at": "2026-12-19T06:22:31.369Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -486,12 +473,20 @@
     "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
     "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
     "community_combat_desk": {
-     "generated_at": "2026-12-18T13:04:35Z",
+     "generated_at": "2026-12-19T13:02:06Z",
      "qualified_cards": 6,
      "golden_6h_count": 0,
-     "active_48h_count": 2,
+     "active_48h_count": 3,
      "weekly_trojan_horse_engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
      "top_3_golden_threads": [
+      {
+       "window": "ACTIVE_48H",
+       "score": 73,
+       "cash_line": "SiteReady AI ($29/$99 BFSG)",
+       "title": "Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised",
+       "discuss_url": "https://news.ycombinator.com/item?id=50955175",
+       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
+      },
       {
        "window": "ACTIVE_48H",
        "score": 73,
@@ -506,14 +501,6 @@
        "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
        "title": "We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks",
        "discuss_url": "https://news.ycombinator.com/item?id=50946037",
-       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-      },
-      {
-       "window": "WEEKLY",
-       "score": 54,
-       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-       "title": "Show HN: I audited 100 top domains' robots.txt and /llms.txt (CSV, script)",
-       "discuss_url": "https://news.ycombinator.com/item?id=50859029",
        "landing_url": "https://siteready.agiscorecard.com/benchmarks"
       }
      ],
@@ -721,7 +708,7 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-18T18:10:18.762Z",
+    "audited_at": "2026-12-19T06:22:31.369Z",
     "sample_size": 12,
     "sites_with_automated_wcag_dom_errors": 7,
     "failure_rate_pct": 58.3,

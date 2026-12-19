@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V33.2_SELF_EVOLVED_PAIN_MINER",
-  "generated_at": "2026-12-19T11:51:34Z",
+  "generated_at": "2026-12-19T13:02:06Z",
   "min_expected_14d_human_exposures_gate": 15,
   "accepted_count": 1,
   "resolved_in_code_count": 3,
@@ -56,13 +56,13 @@
       "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
       "engine_id": "E1_getecoback_de_au",
       "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
-      "reason": "Surgery live (priority_dp_ratio=82.9%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
+      "reason": "Surgery live (priority_dp_ratio=82.8%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
     }
   ],
   "rejected_pains": [],
   "telemetry_snapshot": {
     "ecoback_dp_share_pct_28d": 18.8,
-    "ecoback_priority_dp_ratio_pct": 82.9,
+    "ecoback_priority_dp_ratio_pct": 82.8,
     "buysomething_direct_creem_in_modal": true,
     "agiscorecard_sr_bofu_bridge": true,
     "baipiaoji_submit_proof_and_synonyms": true,
