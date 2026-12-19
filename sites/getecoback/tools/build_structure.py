@@ -3070,10 +3070,10 @@ PROFILE = ('<!--EB_PROFILE--><div id="eb-profile"></div>\n<script>(function(){'
            'var DP=' + json.dumps({q: a for q, a in (
                ("Comfee+MPPH-09CRN7", MODEL_ASIN.get("Comfee MPPH-09CRN7", "")),
                ("Comfee MPPH-09CRN7", MODEL_ASIN.get("Comfee MPPH-09CRN7", "")),
-               ("De%27Longhi+PAC+N90+ECO+Silent", MODEL_ASIN.get("De'Longhi PAC N90 ECO Silent", "")),
-               ("De'Longhi PAC N90 ECO Silent", MODEL_ASIN.get("De'Longhi PAC N90 ECO Silent", "")),
+               ("De%27Longhi+Pinguino+GentleJet+PAC+AP98", MODEL_ASIN.get("De'Longhi Pinguino GentleJet PAC AP98", "")),
+               ("De'Longhi Pinguino GentleJet PAC AP98", MODEL_ASIN.get("De'Longhi Pinguino GentleJet PAC AP98", "")),
                ("Klarstein+Kraftwerk+Smart+12K", MODEL_ASIN.get("Klarstein Kraftwerk Smart 12K", "")),
-               ("Klarstein Kraftwerk Smart 12K", MODEL_ASIN.get("Klarstein Kraftwerk Smart 12K", "")),
+               ("Klarstein+Kraftwerk+Smart+12K".replace("+", " "), MODEL_ASIN.get("Klarstein Kraftwerk Smart 12K", "")),
            ) if ASIN_RE.match((a or "").strip().upper())}) + ';'
            'var asin=DP[p.term]||DP[p.model]||"";'
            'var amazon=asin?("https://www.amazon.de/dp/"+asin+"?tag=getecoback-21"):"";'
