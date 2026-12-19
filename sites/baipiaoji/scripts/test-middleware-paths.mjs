@@ -129,6 +129,10 @@ for (const method of ['GET','HEAD']) for (const path of ['/limits.md','/pricing.
   const response = await onRequest({request:new Request('https://baipiaoji.com'+path,{method}),env:{},next:async()=>new Response(null)});
   ck(response.headers.get('X-Robots-Tag') === null, `${method} canonical/public policy unchanged: ${path}`);
 }
+for (const method of ['GET','HEAD']) for (const path of ['/submit','/submit.html','/en/submit','/en/submit.html']) {
+  const response = await onRequest({request:new Request('https://baipiaoji.com'+path,{method}),env:{},next:async()=>new Response(null)});
+  ck(response.headers.get('X-Robots-Tag') === 'noindex, nofollow', `${method} /submit noindex,nofollow policy: ${path}`);
+}
 
 if (bad) { console.error(`\ntest-middleware-paths: ${bad} 项失败`); process.exit(1); }
 console.log(`✅ test-middleware-paths 通过（内容页 ${CONTENT.length} 条 / 排除 ${SKIP.length} 条 / `

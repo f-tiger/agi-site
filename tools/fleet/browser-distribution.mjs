@@ -10,7 +10,7 @@ let checks=0;const ok=(value,label)=>{assert.ok(value,label);checks++;};
 fs.mkdirSync('/tmp/distribution-qa',{recursive:true});
 try{
  for(const prefix of ['','/en']){
-  const context=await browser.newContext({viewport:{width:390,height:844},permissions:['clipboard-read','clipboard-write']});
+  const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport:{width:390,height:844},permissions:['clipboard-read','clipboard-write']});
   await context.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false,configurable:true}));
   const events=[],errors=[],external=[];
   context.on('page',page=>page.on('pageerror',e=>errors.push(e.message)));

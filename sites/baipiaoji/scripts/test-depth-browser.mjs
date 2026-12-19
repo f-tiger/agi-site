@@ -12,7 +12,7 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 // No production request or analytics event leaves these contexts. The Google tag
 // is an empty script; we inspect only the isolated, local GA4 command queue.
 async function harness(mode = 'normal') {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const context = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',  viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const hits = [], requests = [], tags = [], errors = [];
   await context.addInitScript(mode => {
     Object.defineProperty(navigator, 'webdriver', { get: () => mode === 'webdriver' });

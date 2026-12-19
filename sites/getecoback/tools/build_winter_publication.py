@@ -16,6 +16,9 @@ VIDEOS = {
     'luftentfeuchter-keller': ('qVAcWi2qRB8', 'Über 65 % Luftfeuchte im Keller: Was solltest du prüfen?'),
     'smarte-heizkoerperthermostate-lohnen-sich': ('92AZZn06oSQ', 'Passt der neue Thermostatkopf? Erst das Ventil prüfen!'),
 }
+HOME_VIDEOS = ('luftentfeuchter-ratgeber', 'luftentfeuchter-keller')
+HOME_AMZ_CTA = 'Auf Amazon.de prüfen ↗ *'
+HOME_AMZ_SUB = 'Anzeige · Live-Preis & Verfügbarkeit bei Amazon.de'
 FOREIGN = set(json.loads((ROOT/'winter-publication.json').read_text())['foreign'])
 NON_DE_LOCALES = {'au', 'nl', 'en', 'it', 'fr', 'es', 'zh', 'uk'}
 ARCHIVED = re.compile(r'cbam|eudr|/agents/(?:trade|compliance)|poolrein|poolrobot|maehrob|mährob|rasenrobot|3d[-_ ]?(?:druck|print)|familienwerkstatt|home-workshop|filter-finder|fuer-betriebe',re.I)
@@ -36,12 +39,51 @@ def block(text, name, replacement=''):
     return re.sub(fr'<!--{name}-->.*?<!--/{name}-->', lambda _:replacement, text, flags=re.S)
 
 
-def shorts(keys):
+def _short_cover_svg(key):
+    if key == 'luftentfeuchter-keller':
+        return (
+            '<svg class="short-thumb-svg" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">'
+            '<rect width="88" height="88" rx="10" fill="#0f3443"/>'
+            '<path d="M36 12 C27 25 19 34 19 44 a17 17 0 0 0 34 0 C53 34 45 25 36 12Z" fill="#38bdf8" fill-opacity=".24" stroke="#7dd3fc" stroke-width="2"/>'
+            '<text x="36" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e0f2fe" font-family="system-ui,sans-serif">&gt;65%</text>'
+            '<text x="10" y="76" font-size="8.5" font-weight="700" fill="#93c5fd" font-family="system-ui,sans-serif">KELLER</text>'
+            '</svg>'
+        )
+    return (
+        '<svg class="short-thumb-svg" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">'
+        '<rect width="88" height="88" rx="10" fill="#0a334a"/>'
+        '<rect x="20" y="13" width="12" height="34" rx="6" fill="#1e4e68" stroke="#7dd3fc" stroke-width="2"/>'
+        '<circle cx="26" cy="50" r="9.5" fill="#f59e0b"/>'
+        '<rect x="23.5" y="30" width="5" height="19" rx="2.5" fill="#f59e0b"/>'
+        '<text x="59" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a" font-family="system-ui,sans-serif">10 °C</text>'
+        '<text x="10" y="76" font-size="8.5" font-weight="700" fill="#bae6fd" font-family="system-ui,sans-serif">KELLER</text>'
+        '</svg>'
+    )
+
+
+def shorts(keys, compact=False):
     cards = []
     for key in keys:
         vid, title = VIDEOS[key]
-        cards.append(f'<article><h3>{escape(title)}</h3><div class="short-player"><button type="button" data-short="{vid}">▶ Kurzvideo abspielen</button></div><small>Mit Klick wird das Video über youtube-nocookie.com geladen. Dabei erhält YouTube deine IP-Adresse.</small></article>')
-    return '<section class="eco-shorts"><h2>Kurz erklärt von EcoBack</h2><div class="short-grid">'+''.join(cards)+'</div></section>'
+        if compact:
+            cards.append(
+                f'<article class="short-card">'
+                f'<div class="short-player short-player-compact">'
+                f'<button type="button" class="short-trigger" data-short="{vid}" aria-label="Kurzvideo abspielen: {escape(title, quote=True)}">'
+                f'<span class="short-cover">{_short_cover_svg(key)}<span class="short-play-badge" aria-hidden="true">▶</span></span>'
+                f'</button>'
+                f'</div>'
+                f'<div class="short-meta">'
+                f'<h3 lang="de">{escape(title)}</h3>'
+                f'<small>Klick lädt <code>youtube-nocookie.com</code> (YouTube erhält dabei deine IP-Adresse).</small>'
+                f'</div>'
+                f'</article>'
+            )
+        else:
+            cards.append(f'<article><h3>{escape(title)}</h3><div class="short-player"><button type="button" data-short="{vid}">▶ Kurzvideo abspielen</button></div><small>Mit Klick wird das Video über youtube-nocookie.com geladen. Dabei erhält YouTube deine IP-Adresse.</small></article>')
+    grid_cls = 'short-grid short-grid-compact' if compact else 'short-grid'
+    sec_cls = 'eco-shorts eco-shorts-compact' if compact else 'eco-shorts'
+    return f'<section class="{sec_cls}"><h2>Kurz erklärt von EcoBack</h2><div class="{grid_cls}">'+''.join(cards)+'</div></section>'
 
 
 def with_owner(obj):
@@ -81,36 +123,189 @@ def clean_links(s):
     return re.sub(r'<a\b[^>]*?href=(["\'])(.*?)\1[^>]*>.*?</a>',link,s,flags=re.S|re.I)
 
 
+def _home_amz_button(product, slot='card', amz_slot='home_matrix_card', extra_cls=''):
+    slug = product.get('id') or re.sub(r'[^a-z0-9]+', '-', str(product.get('name', 'item')).lower()).strip('-') or 'item'
+    cls = ('wh-amz-cta ' + extra_cls).strip()
+    return (
+        f'<a class="{cls}" href="{escape(product["amazonUrl"], quote=True)}" target="_blank" '
+        f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+        f'data-store-tag="getecoback-21" data-slot="{escape(slot, quote=True)}" '
+        f'data-amz-slot="{escape(amz_slot, quote=True)}" data-slug="{escape(slug, quote=True)}" '
+        f'aria-label="{escape(HOME_AMZ_CTA + " – " + product["name"], quote=True)}">'
+        f'{escape(HOME_AMZ_CTA)}</a>'
+    )
+
+
 def home_verified_picks():
     tfa = {
+        'id': 'tfa-305055',
         'name': 'TFA Thermo-Hygrometer 30.5055.01',
         'amazonUrl': 'https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21',
         'secondaryShopUrl': None,
     }
-    rows = [
-        ('meaco-two-12', 'Wohnraum & Wäsche (136 W · 5,40 L/Tag bei 20 °C, 1,97 L/Tag bei 10 °C)'),
-        ('meaco-one-20', 'Große Wäscheladungen & 4,8-L-Tank (216 W · 8,5 L/Tag bei 20 °C, 3,4 L/Tag bei 10 °C)'),
-        ('comfee-mddf16', 'Kompressor-Einstieg ab 16 °C (16-L-Nennklasse · 3,0-L-Tank & Hygrostat)'),
-        ('dd8l-junior', 'Kalter Keller unter 12 °C & Camper (Adsorption ohne Kompressor-Vereisung)'),
-        ('ttk-53-e', 'Keller ab ca. 15 °C bis 31 m² (240 W · 10-mm-Schlauchanschluss)'),
-        ('pm-231-e', 'Steckdosen-Leistungsmesser für reale Entfeuchter-Taktung in kWh'),
+    cards_spec = [
+        {
+            'id': 'meaco-two-12',
+            'badge': 'Wohnraum & Wäsche',
+            'kind': 'dehum',
+            'bar20': ('20 °C / 60 % rF', '5,40 L/Tag', 64, 'warm'),
+            'bar10': ('10 °C / 60 % rF', '1,97 L/Tag', 24, 'cold'),
+            'pills': ['136 W', '≤ 38 dB(A)', '2,5-L-Tank', 'DC-Wäscheklappe'],
+            'slot_id': 'home_matrix_meaco_two_12',
+        },
+        {
+            'id': 'meaco-one-20',
+            'badge': 'Große Wäsche & Keller ≥ 15 °C',
+            'kind': 'dehum',
+            'bar20': ('20 °C / 60 % rF', '8,50 L/Tag', 100, 'warm'),
+            'bar10': ('10 °C / 60 % rF', '3,40 L/Tag', 40, 'cold'),
+            'pills': ['216 W', '≤ 40 dB(A)', '4,8-L-Tank', 'Dauerablauf'],
+            'slot_id': 'home_matrix_meaco_one_20',
+        },
+        {
+            'id': 'comfee-mddf16',
+            'badge': 'Kompressor-Einstieg ≥ 16 °C',
+            'kind': 'dehum',
+            'bar20': ('Nennklasse (30 °C)', '16 L/Tag*', 78, 'nom'),
+            'bar10': ('Unter 12 °C', 'stark abfallend', 18, 'muted'),
+            'pills': ['~270 W', '46 dB(A)', '3,0-L-Tank', 'Hygrostat'],
+            'slot_id': 'home_matrix_comfee_16',
+        },
+        {
+            'id': 'dd8l-junior',
+            'badge': 'Kalter Keller < 12 °C & Camper',
+            'kind': 'dehum',
+            'bar20': ('20 °C (Adsorption)', 'ca. 8,0 L/Tag', 94, 'warm'),
+            'bar10': ('5–12 °C (konstant)', 'ca. 8,0 L/Tag', 94, 'adsorp'),
+            'pills': ['330 / 650 W', 'ab 1 °C', '2,0-L-Tank', 'inkl. Schlauch'],
+            'slot_id': 'home_matrix_dd8l_junior',
+        },
+        {
+            'id': 'ttk-53-e',
+            'badge': 'Keller ≥ 15 °C bis 31 m²',
+            'kind': 'dehum',
+            'bar20': ('Nennklasse (30 °C)', 'bis 16 L/Tag*', 78, 'nom'),
+            'bar10': ('Praxis-Einsatz', 'ab ca. 15 °C', 32, 'muted'),
+            'pills': ['240 W', '5,5-L-Tank', 'bis 31 m²', '10-mm-Ablauf'],
+            'slot_id': 'home_matrix_ttk_53_e',
+        },
+        {
+            'id': 'pm-231-e',
+            'badge': 'Messgerät · Steckdose',
+            'kind': 'meter',
+            'metrics': [
+                ('Messgrößen', 'Watt · kWh · cos φ · 2 Stromtarife'),
+                ('Messbereich', '230 V / 16 A · reale Taktung statt Typenschild'),
+            ],
+            'pills': ['Art. 1506600', 'Steckdosen-Check', '0 Cookies / lokal'],
+            'slot_id': 'home_matrix_pm_231_e',
+        },
     ]
-    items = ''.join(
-        f'<li><strong>{escape(PRODUCTS[pid]["name"])}</strong> — {escape(label)} '
-        f'{buttons(PRODUCTS[pid], "data-winter-table")}</li>'
-        for pid, label in rows
-        if PRODUCTS.get(pid, {}).get('asin')
-    )
+
+    rendered_cards = []
+    for spec in cards_spec:
+        prod = PRODUCTS.get(spec['id'])
+        if not prod or not prod.get('asin'):
+            continue
+        if spec['kind'] == 'dehum':
+            l20, v20, w20, t20 = spec['bar20']
+            l10, v10, w10, t10 = spec['bar10']
+            viz_html = (
+                '<div class="wh-bars" aria-label="Entzugsleistung bei 20 Grad gegenüber 10 Grad">'
+                f'<div class="wh-bar-row"><div class="wh-bar-meta"><span>{escape(l20)}</span><strong>{escape(v20)}</strong></div>'
+                f'<div class="wh-bar-track"><span class="wh-bar-fill is-{t20}" style="width:{w20}%"></span></div></div>'
+                f'<div class="wh-bar-row"><div class="wh-bar-meta"><span>{escape(l10)}</span><strong>{escape(v10)}</strong></div>'
+                f'<div class="wh-bar-track"><span class="wh-bar-fill is-{t10}" style="width:{w10}%"></span></div></div>'
+                '</div>'
+            )
+        else:
+            rows_html = ''.join(
+                f'<div class="wh-meter-row"><span>{escape(k)}</span><strong>{escape(v)}</strong></div>'
+                for k, v in spec['metrics']
+            )
+            viz_html = f'<div class="wh-meter-box">{rows_html}</div>'
+        pills_html = ''.join(f'<span class="wh-spec-pill">{escape(p)}</span>' for p in spec['pills'])
+        btn_html = _home_amz_button(prod, slot='card', amz_slot=spec['slot_id'])
+        rendered_cards.append(
+            '<article class="wh-prod-card">'
+            '<div class="wh-prod-top">'
+            f'<span class="wh-prod-badge">{escape(spec["badge"])}</span>'
+            f'<h3 class="wh-prod-name" lang="de">{escape(prod["name"])}</h3>'
+            f'{viz_html}'
+            f'<div class="wh-pick-specs">{pills_html}</div>'
+            '</div>'
+            '<div class="wh-amz-wrap">'
+            f'{btn_html}'
+            f'<small class="wh-amz-note">{escape(HOME_AMZ_SUB)}</small>'
+            '</div>'
+            '</article>'
+        )
+
     picks = (
-        '<section id="winter-direktvergleich">'
-        '<p><small>Anzeige · Affiliate-Links *</small></p>'
+        '<section id="winter-direktvergleich" class="wh-matrix-section">'
+        '<div class="wh-matrix-head">'
+        '<p class="wh-matrix-kicker"><small>Anzeige · Geprüfte Herstellerdaten &amp; Affiliate-Links *</small></p>'
         '<h2>Geprüfte Entfeuchter &amp; Messgeräte im Direktvergleich</h2>'
-        '<p>Nur nach vorheriger Messung sinnvoll: Dokumentierte 10-°C- und 20-°C-Werte vor dem Kauf mit Raumtemperatur und Ablauf abgleichen.</p>'
-        f'<ul>{items}</ul>'
-        '<p><small>* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen.</small></p>'
+        '<p class="wh-sub">Dokumentierte 20-°C- und 10-°C-Werte direkt gegenübergestellt (* Nennklasse 30 °C/80 % rF dort, wo Hersteller keinen 10-°C-Prüfpunkt angeben).</p>'
+        '</div>'
+        f'<div class="wh-matrix-grid">{"".join(rendered_cards)}</div>'
+        '<p class="wh-matrix-foot"><small>* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen. Für dich ändert sich der Preis nicht.</small></p>'
         '</section>'
     )
-    return buttons(tfa), picks
+    hygro_btn = _home_amz_button(tfa, slot='inline', amz_slot='home_measure_tip', extra_cls='wh-amz-cta-inline')
+    return hygro_btn, picks
+
+
+MOISTURE_NEWEST_RE = re.compile(
+    r'entfeucht|schimmel|feuchte|keller|taupunkt|kondens|waesche|arete|dd8l|ttk|peltier|granulat|hepa|fenster|hygrometer',
+    re.I,
+)
+MOISTURE_EXCLUDE_RE = re.compile(r'befeucht|trockene-heizungsluft|staubsauger|infrarot|thermostat|standby', re.I)
+
+
+def format_home_newest_guides(raw_newest_html):
+    cleaned = clean_links(raw_newest_html)
+    entries = []
+    for m in re.finditer(
+        r'<li\b[^>]*>.*?<a\b[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)</a>(?:.*?(\d{2}\.\d{2}\.\d{4}))?.*?</li>',
+        cleaned,
+        flags=re.S | re.I,
+    ):
+        href = unescape(m.group(2)).strip()
+        title = re.sub(r'<[^>]+>', '', unescape(m.group(3))).strip()
+        date_str = m.group(4) or ''
+        if not href or not title:
+            continue
+        entries.append((href, title, date_str))
+    if not entries:
+        return cleaned
+    moisture = [
+        e for e in entries
+        if MOISTURE_NEWEST_RE.search(e[0] + ' ' + e[1]) and not MOISTURE_EXCLUDE_RE.search(e[0] + ' ' + e[1])
+    ]
+    selected = moisture[:6]
+    if len(selected) < 6:
+        seen = {e[0] for e in selected}
+        for e in entries:
+            if e[0] not in seen:
+                selected.append(e)
+                seen.add(e[0])
+            if len(selected) >= 6:
+                break
+    cards = ''.join(
+        f'<a class="wh-newest-card" href="{escape(href, quote=True)}">'
+        f'<strong lang="de">{escape(title)}</strong>'
+        + (f'<span class="wh-newest-date">{escape(date_str)}</span>' if date_str else '')
+        + '</a>'
+        for href, title, date_str in selected
+    )
+    return (
+        '<!--EB_NEWEST--><section id="eb-newest" class="wh-newest-section">'
+        '<h2>Neu im Ratgeber: Feuchte, Keller &amp; Schimmel</h2>'
+        '<p class="wh-sub">Die sechs wichtigsten neuen Winter-Ratgeber rund um Entfeuchtung, 10-°C-Keller und Schimmelprävention.</p>'
+        f'<div class="wh-newest-grid">{cards}</div>'
+        '</section><!--/EB_NEWEST-->'
+    )
 
 
 def home(s):
@@ -143,10 +338,10 @@ def home(s):
     runtime=''.join(m[0] for m in re.finditer(r'<(?:script\b[^>]*>.*?</script>|link\b[^>]*>)',s[s.index('</head>'):],re.S) if '/analytics-assets/' in m[0][:240] or '/eco-engagement.mjs' in m[0][:240])
     hygro_html, picks_html = home_verified_picks()
     catalog_entry = retained('EB_PRODUCT_CATALOG_ENTRY')
-    newest_guides = clean_links(retained('EB_NEWEST'))
+    newest_guides = format_home_newest_guides(retained('EB_NEWEST'))
     body=(
         (ROOT/'templates/winter-home.html').read_text()
-        .replace('{{videos}}',shorts(VIDEOS))
+        .replace('{{videos}}',shorts(HOME_VIDEOS, compact=True))
         .replace('{{hygrometer}}',hygro_html)
         .replace('{{verified_picks}}',picks_html)
         .replace('{{catalog_entry}}',catalog_entry)
@@ -231,7 +426,7 @@ def render(path,s):
     if slug=='luftentfeuchter-ratgeber' and 'id="ttk-groessen"' not in s:
         rows=[f'<li><strong>{p["name"]}</strong> · {p["bestForBadge"]} <a href="{p["source"]}">Hersteller</a> {buttons(p,"data-winter-table")}</li>' for p in PRODUCTS.values() if 'roomRating' in p]
         s=before_footer(s,'<details id="ttk-groessen"><summary>Trotec: Welche Raumgröße deckt das Modell ab?</summary><ul>'+''.join(rows)+'</ul></details>')
-    if 'class="eco-shorts"' in s and '/assets/winter-shorts.js' not in s:
+    if ('class="eco-shorts' in s or 'id="winter-start"' in s) and '/assets/winter-shorts.js' not in s:
         s=s.replace('</head>','<link rel="stylesheet" href="/assets/winter-public.css"><script defer src="/assets/winter-shorts.js"></script></head>',1)
     return s
 

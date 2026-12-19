@@ -41,9 +41,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run MOSS constitution, RSI Company-OS, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
+      - name: Run MOSS constitution, RSI Company-OS, Customer UX, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 tools/fleet/opc_customer_ux_audit.py --selftest
           python3 tools/fleet/opc_rsi_pain_miner.py --selftest
           python3 tools/fleet/opc_rsi_evolution.py --selftest
           python3 tools/fleet/opc_rsi_org_factory.py --selftest

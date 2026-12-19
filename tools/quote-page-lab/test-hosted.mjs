@@ -10,7 +10,7 @@ const live=process.argv.includes('--live'),origin='https://baipiaoji.com',out=ne
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.QUOTE_STUDIO_CHROMIUM||undefined,args:['--no-sandbox']});
 const events=[],requests=[],errors=[];
-const context=await browser.newContext({permissions:['clipboard-read','clipboard-write'],viewport:{width:390,height:844}});
+const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', permissions:['clipboard-read','clipboard-write'],viewport:{width:390,height:844}});
 context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
 if(!live){
   // The normal app suppresses automated traffic. Enable only inside this mocked test.

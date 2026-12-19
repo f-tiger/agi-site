@@ -135,14 +135,14 @@ def stage_and_commit(
         if FORBIDDEN_SECRET_PATH_PAT.search(norm):
             raise RuntimeError(f"Refusing to stage sensitive secret-like path: {p}")
 
+    if all_tracked:
+        add_res = _run(["git", "add", "-u"], cwd=repo)
+        if add_res.returncode != 0:
+            raise RuntimeError(f"git add -u failed: {add_res.stderr.strip() or add_res.stdout.strip()}")
     if paths:
         add_res = _run(["git", "add", "--", *paths], cwd=repo)
         if add_res.returncode != 0:
             raise RuntimeError(f"git add failed: {add_res.stderr.strip() or add_res.stdout.strip()}")
-    elif all_tracked:
-        add_res = _run(["git", "add", "-u"], cwd=repo)
-        if add_res.returncode != 0:
-            raise RuntimeError(f"git add -u failed: {add_res.stderr.strip() or add_res.stdout.strip()}")
 
     staged_res = _run(["git", "diff", "--cached", "--name-only"], cwd=repo)
     staged_files = [ln.strip() for ln in staged_res.stdout.splitlines() if ln.strip()]
@@ -586,7 +586,21 @@ def selftest() -> int:
         assert str(r5["branch"]).startswith("opc-moss/rfc-v31-"), r5
         assert main_before == main_after, "Tier-2 --pr-only must never mutate refs/heads/main directly"
 
-    print("ok: opc_git_ship selftest passed (5/5 scenarios)")
+        # Case 6: Combining --all-tracked with --paths stages BOTH modified tracked files and new untracked files
+        with open(os.path.join(work1, "README.md"), "w", encoding="utf-8") as f:
+            f.write("combined-tracked-edit\n")
+        with open(os.path.join(work1, "new_untracked.txt"), "w", encoding="utf-8") as f:
+            f.write("combined-untracked-file\n")
+        r6 = stage_and_commit(
+            work1,
+            message="feat: test combined all_tracked + paths",
+            paths=["new_untracked.txt"],
+            all_tracked=True,
+        )
+        assert r6["committed"] is True, r6
+        assert "README.md" in r6["staged_files"] and "new_untracked.txt" in r6["staged_files"], r6
+
+    print("ok: opc_git_ship selftest passed (6/6 scenarios)")
     return 0
 
 

@@ -9,7 +9,7 @@ const origin='https://baipiaoji.com';
 const real=process.env.BPJ_REAL_GTAG;
 const browser=await chromium.launch({headless:true,executablePath:process.env.WORKBENCH_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
 async function fixture(routePath, mode='normal') {
-  const context=await browser.newContext(),hits=[],errors=[];
+  const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}),hits=[],errors=[];
   await context.addInitScript(mode=>{
     Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});
     if(mode==='dnt')Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});

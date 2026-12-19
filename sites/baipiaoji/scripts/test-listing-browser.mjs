@@ -60,7 +60,7 @@ let browser;
 try{
   browser=await chromium.launch({headless:true,executablePath:process.env.WORKBENCH_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote']});
   async function fixture({normal=false,dropFirst=false}={}){
-    const context=await browser.newContext({viewport:{width:1440,height:1050},serviceWorkers:'block'});
+    const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport:{width:1440,height:1050},serviceWorkers:'block'});
     context.setDefaultTimeout(15000);
     let lost=false;
     if(normal)await context.addInitScript(()=>Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false,configurable:true}));

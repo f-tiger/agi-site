@@ -368,12 +368,15 @@ const PROD_HOSTS = (() => {
 const analyticsOf = (home = false) => site.ga_id
   ? `<script>
 window.SITE_EDITION = '${LOCALE.code}';
-var bpjQaVisit = /^\\/__(?:ci|probe)/.test(location.pathname) || /(?:[?&])__(?:ci|probe)(?:=|&|$)/.test(location.search) || /(?:[?&])qa=1(?:&|$)/.test(location.search);
+var bpjOptOut = '';
+try { bpjOptOut = localStorage.getItem('analytics_opt_out') || ''; } catch (e) {}
+var bpjBotUa = /HeadlessChrome|Playwright|Puppeteer|PhantomJS|Selenium|WebDriver|Chrome-Lighthouse|bot|crawler|spider/i.test(String(navigator.userAgent || '').replace(/\\bCubot\\b/gi, ''));
+var bpjQaVisit = /^\\/__(?:ci|probe)/.test(location.pathname) || /(?:[?&])(?:__(?:ci|probe|qa)|qa|ci|ci_audit)(?:=|&|$)/.test(location.search) || navigator.webdriver === true || bpjBotUa || bpjOptOut === '1' || /\\.(?:pages|workers)\\.dev$/i.test(location.hostname);
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 // 只在正式域名上报。实测：42% 的会话落在回退域名 aiyangmao.pages.dev 上，
 // 且行为特征与正式域完全不同——两个域名混在一份报表里，任何结论都是假的。
-// 非正式域名时 gtag 仍然存在（下面的埋点照常调用），只是没有接收端，事件停在 dataLayer 里。
+// 非正式域名或无头自动化环境时，事件绝不发往生产统计。
 if (${JSON.stringify(PROD_HOSTS)}.indexOf(location.hostname) !== -1 && !bpjQaVisit) {
   // Google is loaded only by the final fleet consent installer.
   // 第一方打点（并行于 GA4，同一域名门槛）：无 Cookie 无指纹，只报 路径/语言/来源域。
@@ -469,7 +472,7 @@ const GATED_TOOLS = new Set([
 ]);
 function accountEntry(path='/',seed=[]){
  const zh=LOCALE.code==='zh';
- return `<section class="sub bpj-account-cta" id="sub"><div class="sub-in"><h2>${zh?'把关注清单存进免费账户':'Keep your followed tools in a free account'}</h2><p>${zh?'注册后可跨设备同步关注工具，在个人中心查看已记录的额度变更，并下载带出处的清单。没有邮件通知或营销订阅。':'Sign up to sync followed tools across devices, review recorded allowance changes in your account and download a sourced sheet. No email alerts or marketing subscription.'}</p><a data-account-entry href="${BASE}/account?next=${encodeURIComponent(pub(path))}">${zh?'免费注册 / 登录':'Create free account / Sign in'} →</a><a href="${BASE}/changes">${zh?'先看公开变更记录':'Browse public changes'} →</a><p class="sub-count"></p></div></section>`;
+ return `<section class="sub bpj-account-cta" id="sub"><div class="sub-in"><div class="sub-copy"><h2>${zh?'把关注清单存进免费账户':'Keep your followed tools in a free account'}</h2><p>${zh?'注册后可跨设备同步关注工具，在个人中心查看已记录的额度变更，并下载带出处的清单。没有邮件通知或营销订阅。':'Sign up to sync followed tools across devices, review recorded allowance changes in your account and download a sourced sheet. No email alerts or marketing subscription.'}</p><p class="sub-count"></p></div><div class="sub-actions"><a data-account-entry href="${BASE}/account?next=${encodeURIComponent(pub(path))}">${zh?'免费注册 / 登录':'Create free account / Sign in'} →</a><a class="sub-secondary" href="${BASE}/changes">${zh?'先看公开变更记录':'Browse public changes'}</a></div></div></section>`;
 }
 function saveToolEntry(tool){
  const zh=LOCALE.code==='zh';
@@ -482,18 +485,83 @@ function gateOf(path) {
  return `<section class="reg-gate bpj-account-cta" data-account-gate><h2>${zh?'登录免费账户后使用':'Sign in to your free account to use this tool'}</h2><p>${zh?'使用邮箱和密码登录，用户名作为唯一站内显示名，并同步你的关注清单。该工具不要求购买付费云会员。':'Use email and password to sign in, choose a unique display name, and sync your followed tools. Paid cloud membership is not required for this tool.'}</p><a href="${BASE}/account?next=${encodeURIComponent(pub(path))}">${zh?'免费注册 / 登录':'Join free / Sign in'} →</a><p>${zh?'旧邮箱订阅和浏览器解锁标记不能用于登录。':'An old email subscription or browser unlock flag is not a login account.'}</p></section>`;
 }
 
+function injectAccountGate(html, path) {
+  const gate = gateOf(path);
+  if (!gate) return html;
+  // Place interactive gate after the main SSR <header> so Googlebot & readers see breadcrumb, <h1>, and direct answer first.
+  if (/<main\b[^>]*>[\s\S]*?<\/header>/i.test(html)) {
+    return html.replace(/(<main\b[^>]*>[\s\S]*?<\/header>)/i, `$1\n${gate}`);
+  }
+  return html.replace(/(<main\b[^>]*>)/i, `$1${gate}`);
+}
+
+function stripTableLabelTags(s) {
+  return String(s ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function annotateResponsiveTables(html) {
+  if (!html || !html.includes('<table')) return html;
+  return html.split(/(<script\b[\s\S]*?<\/script>)/i).map((chunk, idx) => {
+    if (idx % 2 === 1 || !chunk.includes('<table')) return chunk;
+    return chunk.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tableHtml) => {
+      const theadMatch = tableHtml.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i);
+      if (!theadMatch) return tableHtml;
+      const headerRows = theadMatch[1].match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi);
+      if (!headerRows || !headerRows.length) return tableHtml;
+      const lastHeaderRow = headerRows[headerRows.length - 1];
+      const headers = [];
+      const thRe = /<th\b([^>]*)>([\s\S]*?)<\/th>/gi;
+      let m;
+      while ((m = thRe.exec(lastHeaderRow)) !== null) {
+        const spanMatch = m[1].match(/\bcolspan\s*=\s*["']?(\d+)/i);
+        const span = Math.max(1, Number(spanMatch?.[1] || 1));
+        const label = stripTableLabelTags(m[2]);
+        for (let k = 0; k < span; k++) headers.push(label);
+      }
+      if (headers.length < 2) return tableHtml;
+      return tableHtml.replace(/<tbody\b([^>]*)>([\s\S]*?)<\/tbody>/gi, (tbFull, tbAttrs, tbInner) => {
+        const nextInner = tbInner.replace(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi, (trFull, trAttrs, trInner) => {
+          let colIdx = 0;
+          const nextTrInner = trInner.replace(/<(td|th)\b([^>]*)>/gi, (cellTag, tagName, cellAttrs) => {
+            const spanMatch = cellAttrs.match(/\bcolspan\s*=\s*["']?(\d+)/i);
+            const span = Math.max(1, Number(spanMatch?.[1] || 1));
+            const idxNow = colIdx;
+            colIdx += span;
+            if (tagName.toLowerCase() !== 'td' || span > 1 || /\bdata-label\s*=/i.test(cellAttrs)) return cellTag;
+            const label = headers[idxNow];
+            if (!label) return cellTag;
+            return `<td${cellAttrs} data-label="${esc(label)}">`;
+          });
+          return `<tr${trAttrs}>${nextTrInner}</tr>`;
+        });
+        return `<tbody${tbAttrs}>${nextInner}</tbody>`;
+      });
+    });
+  }).join('');
+}
+
 function layout({ title, description, path, body, wide, schema, noindex, feed, privacyNotice, mediaAlternates = [], homepage = false }) {
   const canonical = `${BASE}${pub(path)}`;
   const featured = aiSuiteFeaturedTool(pub(path));
   const shareImage = featured ? `${site.base_url}/social/ai-featured/${featured.id}.png` : '';
   const shareImageAlt = featured ? esc(featured.title[LOCALE.code]) : '';
+  const robotsContent = typeof noindex === 'string' ? noindex : (noindex ? 'noindex,follow' : '');
+  const renderedBody = annotateResponsiveTables(GATED_TOOLS.has(path) ? injectAccountGate(body, path) : body);
   return `<!DOCTYPE html>
 <html lang="${LANG}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(metaDesc(description))}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ''}
+<meta name="description" content="${esc(metaDesc(description))}">${robotsContent ? `\n<meta name="robots" content="${esc(robotsContent)}" />` : ''}
 <link rel="canonical" href="${esc(canonical)}">${/^\/c\/[^/]+\.html$/.test(path)?`
 <link rel="alternate" type="text/markdown" href="${esc(canonical)}.md">
 <link rel="alternate" type="application/json" href="${esc(canonical)}.json">`:''}${mediaAlternates.map(({type,href})=>`\n<link rel="alternate" type="${esc(type)}" href="${esc(href)}">`).join('')}
@@ -513,7 +581,7 @@ function layout({ title, description, path, body, wide, schema, noindex, feed, p
 <meta name="twitter:description" content="${esc(metaDesc(description))}">
 <meta name="theme-color" content="#2453d4">
 <meta property="og:locale" content="${LOCALE.code === 'zh' ? 'zh_CN' : 'en_US'}">
-<link rel="alternate" type="application/rss+xml" title="${esc(NAME)}" href="${BASE}/feed.xml">${feed ? `\n<link rel="alternate" type="application/rss+xml" title="${esc(feed.title)}" href="${esc(feed.href)}">` : ''}\n<link rel="alternate" type="application/json" title="Verified free-tier snapshot" href="${site.base_url}/limits.json">\n<link rel="alternate" type="application/json" title="Verified free-tier changes (incremental: ?since=YYYY-MM-DD)" href="${site.base_url}/api/changes">${noindex ? '' : '\n' + hreflang(path)}
+<link rel="alternate" type="application/rss+xml" title="${esc(NAME)}" href="${BASE}/feed.xml">${feed ? `\n<link rel="alternate" type="application/rss+xml" title="${esc(feed.title)}" href="${esc(feed.href)}">` : ''}\n<link rel="alternate" type="application/json" title="Verified free-tier snapshot" href="${site.base_url}/limits.json">\n<link rel="alternate" type="application/json" title="Verified free-tier changes (incremental: ?since=YYYY-MM-DD)" href="${site.base_url}/api/changes">${robotsContent ? '' : '\n' + hreflang(path)}
 <link rel="stylesheet" href="${site.base_url}/style.css">
 ${shellHead(site.base_url)}${homepage ? `
 <link rel="stylesheet" href="${site.base_url}/${homepageStyle}?v=${homepageStyleVersion}">` : ''}
@@ -524,7 +592,7 @@ ${growthMarkup(new URL(canonical).pathname)}
 <body class="bpj-shell${(wide || body.includes('class="rail"')) ? ' has-rail' : ''}${homepage ? ' bpj-home-page' : ''}">
 ${shellHeader({lang:LOCALE.code,path:pub(path),homepage,alternates:(path.startsWith('/travel') && !hasEnTravel(path) ? LOCALES.filter(l=>l.code==='zh') : LOCALES).map(l=>({lang:l.code,href:site.base_url+l.dir+pub(path==='/404.html'?'/':path)}))})}
 <div id="bpj-main" tabindex="-1"></div>
-${GATED_TOOLS.has(path)?body.replace(/(<main\b[^>]*>)/, '$1'+gateOf(path)):body}
+${renderedBody}
 ${shellRelated(LOCALE.code,pub(path))}
 ${!noindex && !/unsubscribe|release-check|advertise|submit/.test(path) ? shellShare(LOCALE.code,canonical,title) : ''}
 ${shellFooter(LOCALE.code)}
@@ -534,7 +602,7 @@ ${subJs()}
   ${friendLinks.length ? `<nav class="friend-links"><span>${UI('friend_links', '友情链接')}</span>${friendLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow" title="${esc(l.desc || '')}">${esc(l.name)}</a>`).join('')}</nav>` : ''}
   <p>${esc(NAME)} · ${esc(TAGLINE)} · ${UI('footer_count', '共收录')} ${tools.length} ${LOCALE.code === 'zh' ? '个 AI 工具；免费额度以单独核实记录为准' : 'AI tools; free allowances require a separate verified record'}</p>
   <p class="disclosure">${esc(affiliateDisclosure(LOCALE.code === 'zh', RAW_TOOLS.some(tool => Boolean(tool.affiliate))))}${site.ga_id ? (LOCALE.code==='zh'?'本站使用 Google Analytics 统计访问数据，用于改进内容。':' This site uses Google Analytics to measure traffic and improve content.') : ''}${privacyNotice || (LOCALE.code==='zh'?' 免费账户保存邮箱、显示名、密码校验数据、会话、关注清单及主动保存的帧选作品编号，用于登录与跨设备保存和恢复；注册不会自动订阅邮件。旧订阅可在退订页管理。':' Free accounts store an email address, display name, password-verification data, sessions, followed tools and explicitly saved manju work IDs for sign-in and cross-device save/restore. Signup does not subscribe you to email. Legacy subscriptions can be managed on the unsubscribe page.')}</p>
-  <p><a href="${BASE}/">${UI('home', '首页')}</a> · <a data-studio-footer href="${BASE}/studio/">${LOCALE.code === 'zh' ? '自研工具' : 'Built by BPJ'}</a> · <a href="${BASE}/myths.html">${UI('myths_title', 'AI 免费额度流言核查')}</a> · <a href="${BASE}/free-for-you.html">${UI('ffy_nav', '你能白嫖什么')}</a> · <a href="${BASE}/publish-check.html">${UI('pc_nav', '能不能发')}</a> · <a href="${BASE}/no-official-source.html">${UI('ns_nav', '查无官方来源')}</a> · <a href="${BASE}/changes.html">${UI('ch_nav', '额度变更记录')}</a> · <a href="${BASE}/upgrade/">${UI('up_nav', '该买哪档')}</a> · <a href="${BASE}/solutions/coding.html">${LOCALE.code === 'zh' ? '解决方案' : 'Solutions'}</a> · <a href="${BASE}/earn/">${LOCALE.code === 'zh' ? 'AI 赚钱作业包' : 'AI earning packs'}</a> · <a href="${BASE}/why-did-my-ai-free-tier-stop-working.html">${LOCALE.code === 'zh' ? '额度突然不能用了' : 'Free tier stopped working'}</a> · <a href="${BASE}/report.html">${LOCALE.code === 'zh' ? '真相报告' : 'The report'}</a> · <a href="${BASE}/watch.html">${LOCALE.code === 'zh' ? '额度监控' : 'Watch'}</a> · <a href="${BASE}/agents/">${LOCALE.code === 'zh' ? 'Agent 与 MCP 目录' : 'Agents & MCP'}</a> · <a href="${BASE}/submit.html">${UI('submit_nav', '提交工具')}</a> · <a href="${BASE}/for-vendors.html">${UI('vendors_nav', '厂商自荐')}</a> · <a href="${BASE}/developers.html">${UI('dev_nav', '开发者 API')}</a> · <a href="${BASE}/travel/">${UI('travel_nav', '旅行白嫖')}</a> · <a href="${BASE}/feed.xml">${UI('rss', 'RSS 订阅')}</a> · <a href="${BASE}/unsubscribe.html">${UI('unsub_nav', '退订提醒')}</a>${site.contact_email ? ` · <a href="mailto:${esc(site.contact_email)}">${UI('contact', '商务合作')}</a>` : ''}</p>
+  <p><a href="${BASE}/">${UI('home', '首页')}</a> · <a data-studio-footer href="${BASE}/studio/">${LOCALE.code === 'zh' ? '自研工具' : 'Built by BPJ'}</a> · <a href="${BASE}/myths.html">${UI('myths_title', 'AI 免费额度流言核查')}</a> · <a href="${BASE}/free-for-you.html">${UI('ffy_nav', '你能白嫖什么')}</a> · <a href="${BASE}/publish-check.html">${UI('pc_nav', '能不能发')}</a> · <a href="${BASE}/no-official-source.html">${UI('ns_nav', '查无官方来源')}</a> · <a href="${BASE}/changes.html">${UI('ch_nav', '额度变更记录')}</a> · <a href="${BASE}/upgrade/">${UI('up_nav', '该买哪档')}</a> · <a href="${BASE}/solutions/coding.html">${LOCALE.code === 'zh' ? '解决方案' : 'Solutions'}</a> · <a href="${BASE}/earn/">${LOCALE.code === 'zh' ? 'AI 赚钱作业包' : 'AI earning packs'}</a> · <a href="${BASE}/why-did-my-ai-free-tier-stop-working.html">${LOCALE.code === 'zh' ? '额度突然不能用了' : 'Free tier stopped working'}</a> · <a href="${BASE}/report.html">${LOCALE.code === 'zh' ? '真相报告' : 'The report'}</a> · <a href="${BASE}/watch.html">${LOCALE.code === 'zh' ? '额度监控' : 'Watch'}</a> · <a href="${BASE}/agents/">${LOCALE.code === 'zh' ? 'Agent 与 MCP 目录' : 'Agents & MCP'}</a> · <a href="${BASE}/submit.html" rel="nofollow" data-bpj-submit-drawer="footer">${UI('submit_nav', '提交工具')}</a> · <a href="${BASE}/for-vendors.html">${UI('vendors_nav', '厂商自荐')}</a> · <a href="${BASE}/developers.html">${UI('dev_nav', '开发者 API')}</a> · <a href="${BASE}/travel/">${UI('travel_nav', '旅行白嫖')}</a> · <a href="${BASE}/feed.xml">${UI('rss', 'RSS 订阅')}</a> · <a href="${BASE}/unsubscribe.html">${UI('unsub_nav', '退订提醒')}</a>${site.contact_email ? ` · <a href="mailto:${esc(site.contact_email)}">${UI('contact', '商务合作')}</a>` : ''}</p>
 </footer>
 </body>
 </html>`;
@@ -547,8 +615,11 @@ function badgeOf(tool) {
   return i === -1 ? '' : (tool.tags[i] || '');
 }
 
+const outDomain = (t) => {
+  try { return new URL(t?.url || '').hostname.replace(/^www\./i, '').toLowerCase(); } catch { return ''; }
+};
 const toolRel = (t) => (t && t.affiliate ? 'sponsored nofollow noopener' : t && t.dofollow ? 'noopener' : 'noopener nofollow');
-const boardToolActions = (t) => `${upgradeOk(t) ? `<a class="up-cell" href="${BASE}/upgrade/${esc(t.slug)}.html">${LOCALE.code === 'zh' ? '该买哪档 →' : 'Paid tiers →'}</a>` : ''}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="quota_board"' : ''} data-place="quota_board">${LOCALE.code === 'zh' ? '官网 ↗' : 'Official site ↗'}</a>`;
+const boardToolActions = (t) => `${upgradeOk(t) ? `<a class="up-cell" href="${BASE}/upgrade/${esc(t.slug)}.html">${LOCALE.code === 'zh' ? '该买哪档 →' : 'Paid tiers →'}</a>` : ''}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="quota_board"' : ''} data-place="quota_board">${LOCALE.code === 'zh' ? '官网 ↗' : 'Official site ↗'}</a>`;
 const QUOTA_BOARD_OF = {
   api: ['/llm-api-calculator.html', '免费 LLM API 额度计算器', 'Free LLM API quota calculator'],
   video: ['/video-quota-planner.html', '视频生成免费额度与商用对照板', 'Free AI video quota & licence board'],
@@ -567,7 +638,10 @@ function toolCard(tool, rank) {
   const badge = badgeOf(tool);
   const tags = (tool.tags || []).filter((t) => t !== badge).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
   const searchText = (tool.name + ' ' + tool.tagline + ' ' + tool.free + ' ' + (tool.tags || []).join(' ')).toLowerCase();
-  return `<article class="ticket${rank ? ' has-rank' : ''}" data-cat="${esc(tool.category)}">
+  const isVerifiedCard = tool.limits ? '1' : '0';
+  const isFreeCard = (tool._tags || []).includes('完全免费') ? '1' : '0';
+  const isCnCard = (tool._tags || []).includes('国内直连') ? '1' : '0';
+  return `<article class="ticket${rank ? ' has-rank' : ''}" data-cat="${esc(tool.category)}" data-verified="${isVerifiedCard}" data-free="${isFreeCard}" data-cn="${isCnCard}">
   ${rank ? `<span class="rank" title="${UI('rank_title', '本分类推荐')} #${rank}">${rank}</span>` : ''}
   ${badge ? `<span class="badge">${esc(badge)}</span>` : ''}
   <a class="ticket-main" href="${BASE}/tools/${esc(tool.slug)}.html">
@@ -587,7 +661,7 @@ function toolCard(tool, rank) {
     </div>
   </div>
   <a class="go" href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
-     data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="product_card"' : ''} data-place="card">${tool.catalog_status === 'discovery' ? (LOCALE.code === 'zh' ? '访问官网' : 'Visit site') : UI('claim', '领福利')}</a>
+     data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="product_card"' : ''} data-place="card">${tool.catalog_status === 'discovery' ? (LOCALE.code === 'zh' ? '访问官网' : 'Visit site') : UI('claim', '领福利')}</a>
 </article>`;
 }
 
@@ -1060,7 +1134,7 @@ function discoveryToolPage(tool) {
     <article class="detail">
       <header class="detail-head"><div><h1>${esc(tool.name)}</h1><p class="tagline">${esc(tool.tagline)}</p></div></header>
       <p class="answer">${zh ? '目录收录 · 免费额度与价格尚未核实。以下功能介绍来自注明出处的公开目录，不代表 BPJ 已测试产品。' : 'Directory listing · Free allowances and pricing have not been verified. The feature summary is adapted from the attributed public directory; BPJ has not tested the product.'}</p>
-      <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}" data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="0" data-place="tool_top">${zh ? '访问官网' : 'Visit official site'} — ${esc(tool.name)} →</a></p>
+      <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}" data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="0" data-place="tool_top">${zh ? '访问官网' : 'Visit official site'} — ${esc(tool.name)} →</a></p>
       <section><h2>${zh ? '用途与入口' : 'Purpose and access'}</h2>
         <p>${esc(tool.catalog_description || tool.tagline)}</p>
         <dl><dt>${zh ? '分类' : 'Category'}</dt><dd>${esc(cat)}</dd><dt>${zh ? '网站' : 'Website'}</dt><dd><a href="${esc(tool.url)}" rel="${toolRel(tool)}">${esc(new URL(tool.url).hostname)}</a></dd></dl>
@@ -1118,7 +1192,7 @@ function toolPage(tool) {
     </header>
     <p class="answer">${esc(answer)}</p>
     <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
-       data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="tool_top"' : ''} data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
+       data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="tool_top"' : ''} data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
     ${taskLink ? '' : saveToolEntry(tool)}
@@ -1188,7 +1262,7 @@ function toolPage(tool) {
         ? `<span class="seal lg is-pending">${UI('pending', '待核实')}</span>`
         : `<span class="seal lg">${UI('link_checked', '链接检查')} <time datetime="${esc(tool.last_verified)}"><b>${esc(tool.last_verified)}</b></time></span>`}
       <a class="go lg" href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
-         data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="tool_page">${UI('claim', '领福利')} — ${esc(tool.name)} →</a>
+         data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}" data-place="tool_page">${UI('claim', '领福利')} — ${esc(tool.name)} →</a>
     </div>
     <section class="faq">
       <h2>${UI('faq_title', '常见问题')}</h2>
@@ -1374,7 +1448,7 @@ function planPage(s) {
         <p>${strong(st.action)}</p>
         ${(LOCALE.code === 'zh' ? st.handoff : (st.handoff_en || '')) ? `<p class="step-handoff">${LOCALE.code === 'zh' ? '交给下一步：' : 'Hands to the next step: '}<b>${esc(LOCALE.code === 'zh' ? st.handoff : st.handoff_en)}</b></p>` : ''}
         <a class="step-go" href="${esc(outLink(t))}" target="_blank" rel="noopener nofollow"
-           data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-place="plan_step">${UI('go_get', '去领福利')} — ${esc(t.name)} →</a>
+           data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-place="plan_step">${UI('go_get', '去领福利')} — ${esc(t.name)} →</a>
       </div>
     </li>`;
   }).join('\n');
@@ -1581,7 +1655,7 @@ function hustlePage(h) {
       tls.length ? `<div class="step-tools">${tls.map((t) => {
         const { char, hue } = markOf(t);
         return `<a href="${esc(outLink(t))}" target="_blank" rel="noopener nofollow"
-           data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-place="hustle_step"><span class="mark sm" style="--h:${hue}">${esc(char)}</span>${esc(t.name)}</a>`;
+           data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-place="hustle_step"><span class="mark sm" style="--h:${hue}">${esc(char)}</span>${esc(t.name)}</a>`;
       }).join('')}</div>` : '',
     ].filter(Boolean).join('\n        ');
     return `<li class="step" id="step${i + 1}">
@@ -2009,7 +2083,7 @@ function upgradePage(tool) {
     <p>${strong(p.tiers)}</p>
     ${p.unit_cost ? `<p><b>${zh ? '单位成本：' : 'Unit cost: '}</b>${strong(p.unit_cost)}</p>` : ''}
     <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
-       data-tool="${esc(tool.slug)}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_page"' : ''}
+       data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_page"' : ''}
        data-place="upgrade_page">${zh ? `去 ${esc(tool.name)} 官网核对实时档位与价格 →` : `Check live pricing & tiers on ${esc(tool.name)} →`}</a>${watchBtnOf(tool.slug)}</p>
     ${['coding', 'api'].includes(tool.category) ? `<p class="coverage"><a href="${BASE}/coding-access/">${zh ? '对比编程订阅、直连 API 与聚合渠道 →' : 'Compare coding subscriptions, official APIs & aggregators →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算 →' : 'Check against your workload →'}</a></p>` : tool.category === 'video' ? `<p class="coverage"><a href="${BASE}/upgrade/video-cost.html">${zh ? '横向对比 AI 视频每秒有效成本 →' : 'Compare AI video cost per second →'}</a> · <a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算 →' : 'Check against your workload →'}</a></p>` : `<p class="coverage"><a href="${BASE}/work-plan.html">${zh ? '按实际工作量测算免费档够不够用 →' : 'Check whether free tiers cover your workload →'}</a></p>`}
   </section>
@@ -2090,7 +2164,7 @@ function upgradeGroupPage(g, list) {
     <div class="lt-scroll"><table>
       <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '免费墙' : 'Free wall'}</th><th>${zh ? '付费档位' : 'Paid tiers'}</th><th>${zh ? '单位成本' : 'Unit cost'}</th><th>${zh ? '会员含额度?' : 'Usage included?'}</th><th>${zh ? '核实' : 'Checked'}</th></tr></thead>
       <tbody>${list.map((t) => `<tr>
-        <td><a href="${BASE}/upgrade/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a>${watchBtnOf(t.slug)}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_ledger"' : ''} data-place="upgrade_ledger">${zh ? '官方价格页 ↗' : 'Official pricing ↗'}</a></td>
+        <td><a href="${BASE}/upgrade/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a>${watchBtnOf(t.slug)}<a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="upgrade_ledger"' : ''} data-place="upgrade_ledger">${zh ? '官方价格页 ↗' : 'Official pricing ↗'}</a></td>
         <td>${cell(t.limits.quota, 70)}</td>
         <td>${cell(t.limits.paid.tiers)}</td>
         <td>${cell(t.limits.paid.unit_cost, 90)}</td>
@@ -2237,53 +2311,70 @@ function categoryPage(key, label) {
   const guide=categoryGuideModel({id:key,label,tools,lang:LOCALE.code,base:BASE});
   const relPlans = solutions.filter((s) => s.steps.some((st) => (bySlug.get(st.tool) || {}).category === key)).slice(0, 4);
 
+  const zh = LOCALE.code === 'zh';
+  const boardInfo = QUOTA_BOARD_OF[key];
+  const switcher = `<nav class="cat-switcher" aria-label="${zh ? '切换 AI 工具分类' : 'Switch AI tool category'}">${catEntries.map(([cid, cname]) => `<a href="${BASE}/c/${esc(cid)}.html"${cid === key ? ' aria-current="page"' : ''}>${esc(cname)}<span>${countOf(cid)}</span></a>`).join('')}</nav>`;
+  const extraLinks = (() => {
+    const items = [];
+    if (key === 'video' && PIPES) {
+      items.push(`<a class="cat-ghost-cta" href="${BASE}/studio/video-variants">${zh ? 'BPJ 商品视频变体工作台 →' : 'BPJ video variants workbench →'}</a>`);
+      items.push(`<a class="cat-ghost-cta" href="${BASE}/pipeline/video.html">${zh ? '视频免费流水线月产能拆解 →' : 'Monthly free video pipeline guide →'}</a>`);
+    }
+    if (key === 'coding' && CODQ) {
+      items.push(`<a class="cat-ghost-cta" href="${BASE}/subscription-audit.html">${zh ? 'AI 编程订阅账单体检 →' : 'Audit your coding subscriptions →'}</a>`);
+    }
+    return items.join('');
+  })();
+  const extraCards = `${key === 'video' ? videoEntry(BASE, zh, 'category') : ''}${key === 'coding' ? efficiencyEntry(BASE, zh) + pilotEntry(BASE, zh, 'coding') : ''}`;
+
   const body = `<main class="stage">
   <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><span>${esc(label)}</span></nav>
-  ${gsOf()}
-  ${adSlotOf(key)}${key==='video'?'\n  '+videoEntry(BASE,LOCALE.code==='zh','category'):''}
-  <header class="hero">
-    <div class="hero-inner">
-      <h1>${hasDiscovery ? esc(label) + (LOCALE.code === 'zh' ? ' AI 工具目录' : ' AI tools directory') : ((ce && ce.h1) || UI('cat_h1', '免费{label} AI 工具推荐').replace('{label}', esc(label)))}</h1>
-      <p class="answer">${esc(answer)}</p><p class="coverage"><a href="#choose">${LOCALE.code==='zh'?'先看怎么选与资料范围':'Start with selection criteria and evidence'} ↓</a> · <a href="#tools">${LOCALE.code==='zh'?'直接看工具':'Go to tools'}</a></p>
-      <dl class="stats">
-        <div><dt>${UI('stat_listed', '收录工具')}</dt><dd class="num">${list.length}</dd></div>
-        <div><dt>${UI('stat_free', '完全免费')}</dt><dd class="num">${freeN}</dd></div>
-        <div><dt>${UI('stat_cn', '国内直连')}</dt><dd class="num">${cnN}</dd></div>
-      </dl>
-      ${(() => {
-        // 覆盖率是本站唯一说得出口的硬指标：有数字的 + 明说查不到的，加起来才算「有交代」。
-        const limN = list.filter((t) => t.limits).length;
-        const refN = NOSRC.filter((x) => (bySlug.get(x.slug) || {}).category === key).length;
-        const acc = limN + refN;
-        if (!acc) return '';
-        const zh = LOCALE.code === 'zh';
-        const line = !refN
-          ? (zh ? `${list.length} 个工具里，${limN} 个查到了官方数字——${acc}/${list.length} 都有交代 →`
-                : `Of ${list.length} tools, ${limN} have an official figure — ${acc}/${list.length} accounted for →`)
-          : !limN
-          ? (zh ? `${list.length} 个工具里，${refN} 个我们明说查不到官方来源——空着是有理由的 →`
-                : `Of ${list.length} tools, ${refN} we state outright we could not source — the blanks are explained →`)
-          : (zh ? `${list.length} 个工具里，${limN} 个查到了官方数字，${refN} 个我们明说查不到——${acc}/${list.length} 都有交代 →`
-                : `Of ${list.length} tools, ${limN} have an official figure and ${refN} we state outright we could not source — ${acc}/${list.length} accounted for →`);
-        return `<p class="coverage"><a href="#limits">${line}</a></p>${key === 'api' && APIQ ? `
-    <p class="coverage"><a href="${BASE}/llm-api-calculator.html"><b>${LOCALE.code === 'zh' ? '新：输入你的用量，一算便知哪家免费档扛得住 →' : 'New: enter your usage and see which free tier holds →'}</b></a></p>` : ''}${key === 'video' && VIDQ ? `
-    <p class="coverage"><a href="${BASE}/video-quota-planner.html"><b>${LOCALE.code === 'zh' ? '新：13 家给多少、换多少、能不能商用，一页对照 →' : 'New: what 13 vendors grant, what it buys, and whether you may publish — one board →'}</b></a></p>` : ''}${key === 'video' && PIPES ? `
-    <p class="coverage"><a href="${BASE}/studio/video-variants"><b>${LOCALE.code === 'zh' ? '用你的素材制作商品视频：BPJ 自研变体工作台' : 'Create product videos from your assets: built by BPJ'}</b></a></p>\n    <p class="coverage"><a href="${BASE}/pipeline/video.html"><b>${LOCALE.code === 'zh' ? '新：把这些串成一条流水线，一个月到底能出几条、卡在哪一环 →' : 'New: chain them into one pipeline — how many videos a month, and which link runs dry →'}</b></a></p>` : ''}${key === 'coding' ? efficiencyEntry(BASE,LOCALE.code === 'zh') + pilotEntry(BASE,LOCALE.code === 'zh','coding') : ''}${key === 'coding' && CODQ ? `
-    <p class="coverage"><a href="${BASE}/subscription-audit.html"><b>${LOCALE.code === 'zh' ? '检查已有订阅：额度、未知项与下一步核查清单 →' : 'Review your subscriptions: allowances, unknowns and a next-step checklist →'}</b></a></p>
-    <p class="coverage"><a href="${BASE}/coding-quota-board.html"><b>${LOCALE.code === 'zh' ? `新：${CODQ.entries.filter(e => bySlug.has(e.slug)).length} 家扣的是补全、请求还是 Credits？一页对照 →` : `New: do these ${CODQ.entries.filter(e => bySlug.has(e.slug)).length} meter completions, requests or credits? One board →`}</b></a></p>` : ''}${key === 'chat' && CHATQ ? `
-    <p class="coverage"><a href="${BASE}/chat-limits-board.html"><b>${LOCALE.code === 'zh' ? '新：「每天能聊几条」问错了——10 家里 8 家不公布条数，该问墙在哪 →' : 'New: "how many messages a day" is the wrong question — 8 of 10 publish no count →'}</b></a></p>` : ''}${key === 'image' && IMGQ ? `
-    <p class="coverage"><a href="${BASE}/image-quota-board.html"><b>${LOCALE.code === 'zh' ? '新：17 家每天到底能出几张图？官方折算逐条核实 →' : 'New: how many images a day across 17 tools, with each conversion verified →'}</b></a></p>` : ''}${key === 'office' && OFFQ ? `
-    <p class="coverage"><a href="${BASE}/office-quota-board.html"><b>${LOCALE.code === 'zh' ? '新：办公类真正拦住你的不是用量——是能不能把做完的东西带走 →' : 'New: in office tools the wall is usually not usage — it is whether you can take your work out →'}</b></a></p>` : ''}${key === 'design' && DSNQ ? `
-    <p class="coverage"><a href="${BASE}/design-quota-board.html"><b>${LOCALE.code === 'zh' ? '新：设计类的墙不在额度——5 家里只有 1 家明示作品归你且可商用 →' : 'New: in design the wall is ownership — only 1 of 5 says your work is yours and commercial OK →'}</b></a></p>` : ''}${key === 'audio' && AUDQ ? `
-    <p class="coverage"><a href="${BASE}/audio-quota-board.html"><b>${LOCALE.code === 'zh' ? '新：音频这一类的墙不是额度是授权——5 家里 3 家不许你拿去用 →' : 'New: in audio the wall is the licence, not the allowance — 3 of 5 will not let you use what you make →'}</b></a></p>` : ''}`;
-      })()}
-    </div>
-  </header>
-  ${categoryGuideHTML(guide,BASE)}
-  <section class="group" id="tools">
-    <h2 class="group-title">${esc(label)}<span>${list.length}</span></h2>
-    <div class="grid">${list.map((t, i) => toolCard(t, t.hot && i < 3 ? i + 1 : 0)).join('\n')}</div>
+  ${switcher}
+  <section class="cat-hero-grid">
+    <header class="cat-hero-main">
+      <h1>${hasDiscovery ? esc(label) + (zh ? ' AI 工具目录' : ' AI tools directory') : ((ce && ce.h1) || UI('cat_h1', '免费{label} AI 工具推荐').replace('{label}', esc(label)))}</h1>
+      <p class="answer">${esc(answer)}</p>
+      <div class="cat-stat-pills" aria-label="${zh ? '本分类数据概览' : 'Category summary'}">
+        <span class="cat-stat-pill is-accent"><b>${list.length}</b> ${UI('stat_listed', '收录工具')}</span>
+        ${limNn ? `<span class="cat-stat-pill is-verified"><b>${limNn}</b> ${zh ? '条已核实额度' : 'verified limits'}</span>` : ''}
+        <span class="cat-stat-pill"><b>${freeN}</b> ${UI('stat_free', '完全免费')}</span>
+        <span class="cat-stat-pill"><b>${cnN}</b> ${UI('stat_cn', '国内直连')}</span>
+      </div>
+      <div class="cat-hero-actions">
+        ${boardInfo ? `<a class="cat-board-cta" href="${BASE}${boardInfo[0]}">${esc(zh ? boardInfo[1] : boardInfo[2])} →</a>` : `<a class="cat-board-cta" href="#tools">${zh ? '直接看工具' : 'Browse tools'} ↓</a>`}
+        <a class="cat-ghost-cta" href="#choose">${zh ? '选型与核实范围' : 'Selection guide'}</a>
+        ${limNn ? `<a class="cat-ghost-cta" href="#limits">${zh ? `官方额度表 (${limNn})` : `Official limits (${limNn})`} ↓</a>` : ''}
+        ${extraLinks}
+      </div>
+      <div class="cat-hero-search">${gsOf()}</div>
+    </header>
+    ${categoryGuideHTML(guide, BASE)}
   </section>
+  <section class="group" id="tools">
+    <div class="cat-tools-bar">
+      <h2 class="group-title">${esc(label)}<span id="catVisibleCount">${list.length}</span></h2>
+      <div class="cat-filter-pills" role="group" aria-label="${zh ? '筛选本类工具' : 'Filter tools in this category'}">
+        <button type="button" class="cat-filter-btn" data-cat-filter="all" aria-pressed="true">${zh ? `全部 (${list.length})` : `All (${list.length})`}</button>
+        ${limNn ? `<button type="button" class="cat-filter-btn" data-cat-filter="verified" aria-pressed="false">${zh ? `已核实额度 (${limNn})` : `Verified limits (${limNn})`}</button>` : ''}
+        ${freeN ? `<button type="button" class="cat-filter-btn" data-cat-filter="free" aria-pressed="false">${zh ? `完全免费 (${freeN})` : `Completely free (${freeN})`}</button>` : ''}
+        ${cnN && zh ? `<button type="button" class="cat-filter-btn" data-cat-filter="cn" aria-pressed="false">国内直连 (${cnN})</button>` : ''}
+      </div>
+    </div>
+    <div class="grid cat-tools-grid" id="catToolGrid">${list.map((t, i) => toolCard(t, t.hot && i < 3 ? i + 1 : 0)).join('\n')}</div>
+  </section>
+  <script>(function(){var g=document.getElementById('catToolGrid'),c=document.getElementById('catVisibleCount'),btns=document.querySelectorAll('[data-cat-filter]');if(!g||!btns.length)return;btns.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-cat-filter'),vis=0;btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});g.querySelectorAll('.ticket').forEach(function(card){var show=f==='all'||(f==='verified'&&card.dataset.verified==='1')||(f==='free'&&card.dataset.free==='1')||(f==='cn'&&card.dataset.cn==='1');card.hidden=!show;if(show)vis++;});if(c)c.textContent=String(vis);});});})();</script>
+  <section class="cat-maker-banner" aria-label="${zh ? '提交同类 AI 工具' : 'Submit an AI tool to this category'}">
+    <div>
+      <strong>${zh ? `没找到你的「${esc(label)}」AI 工具？` : `Missing your ${esc(label)} AI tool?`}</strong>
+      <p>${zh ? '直接点右侧抽屉免费提交官方定价页出处（人机校验防刷），或选择 $29 极速核实与自动上架（24–48h 优先点亮已核实出处徽章 + 永久 dofollow）。' : 'Open the quick drawer to submit your official pricing page for free review, or choose $29 Fast-Track Verification & Instant Publish (24–48h priority + permanent dofollow).'}</p>
+    </div>
+    <div class="cat-maker-actions">
+      <a class="cat-ghost-cta" href="${BASE}/submit.html" rel="nofollow" data-bpj-submit-drawer="category">${zh ? '+ 提交工具 / 额度勘误' : '+ Submit tool / fix'}</a>
+      <a class="cat-board-cta" href="${BASE}/advertise.html?cat=${esc(key)}&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-fast-track-checkout="category_banner" data-slot-position="category_banner">${zh ? '⚡ $29 极速核实上架 →' : '⚡ $29 Fast-Track Publish →'}</a>
+    </div>
+  </section>
+  <div class="cat-ad-slim">${adSlotOf(key)}</div>
+  ${extraCards}
   ${(() => {
     // 已核实额度对比表：竞对靠自动抓取铺 46 家数字，我们只列核实过的——缺席即信息。
     const lim = list.filter((t) => t.limits);
@@ -2294,7 +2385,7 @@ function categoryPage(key, label) {
     <div class="lt-scroll"><table>
       <thead><tr><th>${UI('lt_tool', '工具')}</th><th>${UI('lt_quota', '免费额度到哪为止')}</th><th>${UI('lt_wall', '用完之后')}</th><th>${UI('lt_checked', '核实于')}</th></tr></thead>
       <tbody>${lim.map((t) => `<tr>
-        <td><a href="${BASE}/tools/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a>${watchBtnOf(t.slug)}</td>
+        <td><a href="${BASE}/tools/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a>${watchBtnOf(t.slug)}${boardToolActions(t)}</td>
         <td>${strong(t.limits.quota)}</td>
         <td>${strong(t.limits.wall)}${upgradeOk(t) ? `<a class="up-cell" href="${BASE}/upgrade/${esc(t.slug)}.html">${UI('cat_upgrade_cell', '该买哪档 →')}</a>` : ''}</td>
         <td class="num">${esc(t.limits.checked)}</td>
@@ -2356,8 +2447,51 @@ function categoryPage(key, label) {
     <h2>${UI('cat_plans', '用这些工具能做什么')}</h2>
     <div class="also-list">${relPlans.map((s) => `<a href="${BASE}/plans/${esc(s.slug)}.html"><b>${esc(s.pain)}</b><span>${s.steps.length} ${UI('steps_unit', '步')} · ¥0${s.saving ? ` · ${UI('save', '省')} ${esc(s.saving)}` : ''}</span></a>`).join('')}</div>
   </section>` : ''}
+  ${(() => {
+    if (!limNn) return '';
+    const topLim = list.filter((t) => t.limits).slice(0, 4).map((t) => t.name).join(zh ? '、' : ', ');
+    const catFaq = zh ? [
+      { q: `${label}类有哪些工具公布了可核实的官方免费额度？`, a: `本分类共收录 ${list.length} 款工具，其中 ${limNn} 款已有带官方来源与核实日期的免费额度记录（如 ${topLim}），完整上限与撞墙后机制见上方对照表。` },
+      { q: `为什么部分${label}工具没有写具体免费次数？`, a: '本站只采用厂商官方定价页或文档中可复核的数字；未查到官方明文数字的工具会如实留白并说明原因，不搬运第三方估算。' },
+      { q: `发现${label}类工具免费额度变动或有新工具怎么提交？`, a: '点击页面中的「提交工具 / 额度勘误」抽屉即可附上官方定价页 URL 提交免费核实队列，或选择 $29 极速核实通道在 24–48 小时内优先完成双核实并点亮 dofollow 徽章。' },
+    ] : [
+      { q: `Which ${label} AI tools publish verifiable official free tiers?`, a: `This category tracks ${list.length} tools, including ${limNn} with officially sourced free-tier records and check dates (such as ${topLim}). See the verified limits table above for exact walls and sources.` },
+      { q: `Why do some ${label} tools have no specific free quota figure listed?`, a: 'BPJ only publishes figures traceable to official vendor pricing pages or documentation. Tools without an official published number are explicitly marked rather than estimated.' },
+      { q: `How can I report a ${label} quota change or submit a missing tool?`, a: 'Use the "Submit tool / fix" drawer on this page with the official pricing URL to join the free review queue, or select the $29 Fast-Track option for 24–48h priority verification and permanent dofollow listing.' },
+    ];
+    return `<section class="limits-table" id="cat-faq"><h2 class="group-title">${zh ? `${esc(label)}免费额度常见问题` : `${esc(label)} free-tier FAQ`}<span>${catFaq.length}</span></h2>${catFaq.map((f) => `<h3 class="calc-h">${esc(f.q)}</h3><p class="money-lede">${esc(f.a)}</p>`).join('')}</section>`;
+  })()}
   <p class="updated">${LOCALE.code==='zh'?'额度核查日期按工具分别列出；选型说明修订':'Allowance checks are dated per tool; selection guide reviewed'} <time datetime="${guide.guideReviewedAt}">${guide.guideReviewedAt}</time></p>
 </main>`;
+
+  const catSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${label} AI tools directory`,
+      description: answer,
+      numberOfItems: list.length,
+      itemListElement: list.map((t, i) => ({
+        '@type': 'ListItem', position: i + 1, name: t.name, url: pub(`${BASE}/tools/${t.slug}.html`),
+      })),
+    },
+    crumbLd([
+      { name: NAME, url: `${BASE}/` },
+      { name: label, url: `${BASE}/c/${key}.html` },
+    ]),
+  ];
+  if (limNn) {
+    const topLim = list.filter((t) => t.limits).slice(0, 4).map((t) => t.name).join(zh ? '、' : ', ');
+    catSchema.push(faqLd(zh ? [
+      { q: `${label}类有哪些工具公布了可核实的官方免费额度？`, a: `本分类共收录 ${list.length} 款工具，其中 ${limNn} 款已有带官方来源与核实日期的免费额度记录（如 ${topLim}），完整上限与撞墙后机制见上方对照表。` },
+      { q: `为什么部分${label}工具没有写具体免费次数？`, a: '本站只采用厂商官方定价页或文档中可复核的数字；未查到官方明文数字的工具会如实留白并说明原因，不搬运第三方估算。' },
+      { q: `发现${label}类工具免费额度变动或有新工具怎么提交？`, a: '点击页面中的「提交工具 / 额度勘误」抽屉即可附上官方定价页 URL 提交免费核实队列，或选择 $29 极速核实通道在 24–48 小时内优先完成双核实并点亮 dofollow 徽章。' },
+    ] : [
+      { q: `Which ${label} AI tools publish verifiable official free tiers?`, a: `This category tracks ${list.length} tools, including ${limNn} with officially sourced free-tier records and check dates (such as ${topLim}). See the verified limits table above for exact walls and sources.` },
+      { q: `Why do some ${label} tools have no specific free quota figure listed?`, a: 'BPJ only publishes figures traceable to official vendor pricing pages or documentation. Tools without an official published number are explicitly marked rather than estimated.' },
+      { q: `How can I report a ${label} quota change or submit a missing tool?`, a: 'Use the "Submit tool / fix" drawer on this page with the official pricing URL to join the free review queue, or select the $29 Fast-Track option for 24–48h priority verification and permanent dofollow listing.' },
+    ]));
+  }
 
   return layout({
     // title 用短形态：h1 里已经含 "with a real free tier"，再拼一次单位词就成了同一句话说两遍
@@ -2365,22 +2499,7 @@ function categoryPage(key, label) {
     description: answer,
     path: `/c/${key}.html`,
     body,
-    schema: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        name: `${label} AI tools directory`,
-        description: answer,
-        numberOfItems: list.length,
-        itemListElement: list.map((t, i) => ({
-          '@type': 'ListItem', position: i + 1, name: t.name, url: `${BASE}/tools/${t.slug}.html`,
-        })),
-      },
-      crumbLd([
-        { name: NAME, url: `${BASE}/` },
-        { name: label, url: `${BASE}/c/${key}.html` },
-      ]),
-    ],
+    schema: catSchema,
   });
 }
 
@@ -3242,7 +3361,21 @@ for (const L of LOCALES) {
   }
 
 
-  const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf, AGENT_N);
+  const homeReachDays = typeof REACH?.referred_pageviews_complete_utc?.window?.complete_days === 'number'
+    ? REACH.referred_pageviews_complete_utc.window.complete_days
+    : (typeof REACH?.window_days === 'number' ? REACH.window_days : 28);
+  const homeExtRef = typeof REACH?.referred_pageviews_complete_utc?.count === 'number' ? REACH.referred_pageviews_complete_utc.count : null;
+  const homeGoClicks = typeof REACH?.events?.go === 'number' ? REACH.events.go : null;
+  const homeReachProof = homeExtRef !== null && homeGoClicks !== null
+    ? (LOCALE.code === 'zh'
+      ? `📊 近 ${homeReachDays} 天全站实测：${homeExtRef} 次外部搜索/AI 引流访问 · ${homeGoClicks} 次 /go/* 官网直达点击（全站汇总，非单工具承诺）`
+      : `📊 Verified ${homeReachDays}d sitewide reach: ${homeExtRef} external search & AI referrals · ${homeGoClicks} /go/* official-site clicks (site totals, not a per-tool guarantee)`)
+    : '';
+  const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf, AGENT_N, {
+    totalTools: RAW_TOOLS.length,
+    verifiedTools: RAW_TOOLS.filter(t => t.limits).length,
+    reachProof: homeReachProof,
+  });
   const evidenceDates = RAW_TOOLS.map(tool => tool.limits?.checked).filter(Boolean).sort();
   const homeFeaturedSlot = `<section class="home-section" id="home-featured-sponsors" hidden aria-label="${LOCALE.code === 'zh' ? '精选赞助推荐' : 'Featured Sponsors'}"><div class="ad-slot" data-ad-cat="homepage" hidden></div></section><script>(function(){var sec=document.getElementById('home-featured-sponsors');var el=sec&&sec.querySelector('.ad-slot');if(!sec||!el)return;var qa=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});fetch('/api/ads?lang=${LOCALE.code}&cat=homepage').then(function(r){return r.json()}).then(function(d){if(!d||!d.ads||!d.ads.length)return;var H='<p class="ad-slot-h">${LOCALE.code === 'zh' ? '精选赞助推荐' : 'Featured Sponsors'}</p>';d.ads.forEach(function(a){var n=document.createElement('div');n.textContent=a.name;var p=document.createElement('div');p.textContent=a.pitch;H+='<a class="ad-item" rel="sponsored nofollow noopener" target="_blank" href="'+String(a.url).replace(/"/g,'%22')+'" data-ad="'+String(a.id).replace(/[^a-z0-9]/gi,'')+'"><b>'+n.innerHTML+'</b><span>'+p.innerHTML+'</span></a>';});el.innerHTML=H;el.hidden=false;sec.hidden=false;if(!qa&&window.bpjEv)bpjEv('ad','/ad/show/homepage');el.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('[data-ad]'):null;if(a&&!qa&&window.bpjEv)bpjEv('ad','/ad/click/'+a.getAttribute('data-ad'));});}).catch(function(){});})();</script>`;
   const homeBody = renderHomepage({
@@ -4412,13 +4545,15 @@ if (APIQ) {
     { q: 'Why are some dollar trial credits not converted into days of usage?', a: 'This calculator uses official token figures and vendor-published conversions only. Where a provider states a dollar credit without a single token conversion rate, we leave the conversion blank rather than invent an estimate.' },
     { q: 'What should I check before upgrading from a free API tier to paid usage?', a: 'Verify whether your workload benefits from official prompt caching, set a hard prepaid spend cap before adding a card, and compare direct APIs against aggregators on the coding & API monthly bill ledger.' },
   ];
+  const apiFaqHtml = `<section class="limits-table" id="faq"><h2 class="group-title">${zh ? '免费 LLM API 常见问题' : 'Free LLM API FAQ'}<span>${apiFaq.length}</span></h2>${apiFaq.map((f) => `<h3 class="calc-h">${esc(f.q)}</h3><p class="money-lede">${esc(f.a)}</p>`).join('')}</section>`;
+  const apiBodyWithFaq = body.replace('</main>', `${apiFaqHtml}\n</main>`);
 
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'llm-api-calculator.html'), layout({
     title: zh ? `免费 LLM API 额度计算器：${rows.length} 家官方免费档，够不够一算便知 - ${NAME}` : `Free LLM API calculator: check your usage against ${rows.length} verified free tiers - ${NAME}`,
     description: desc,
     path: '/llm-api-calculator.html',
     wide: true,
-    body,
+    body: apiBodyWithFaq,
     schema: [
       { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
         itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
@@ -4497,7 +4632,12 @@ if (CODQ && CHATQ) {
   render(false);
 })();
 </script>`;
-  writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'subscription-audit.html'), layout({title: `${h1} - ${NAME}`, description: desc, path: '/subscription-audit.html', wide: true, body, schema: [faqLd(AFAQ), crumbLd([{name: NAME, url: `${BASE}/`}, {name: CATS.coding || 'Coding', url: `${BASE}/c/coding.html`}, {name: h1, url: `${BASE}/subscription-audit.html`}])]}));
+  writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'subscription-audit.html'), layout({title: `${h1} - ${NAME}`, description: desc, path: '/subscription-audit.html', wide: true, body, schema: [
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: ROWS.length,
+      itemListElement: ROWS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.n, url: pub(r.u) })) },
+    faqLd(AFAQ),
+    crumbLd([{name: NAME, url: `${BASE}/`}, {name: CATS.coding || 'Coding', url: `${BASE}/c/coding.html`}, {name: h1, url: `${BASE}/subscription-audit.html`}])
+  ]}));
   allPages.push({u: `${BASE}/subscription-audit.html`, pr: '0.9'});
 }
 
@@ -6060,12 +6200,14 @@ if (CODQ) {
     { q: 'Why do credit-metered coding plans run out faster than expected?', a: 'Several vendors replaced fixed prompt counts with dynamic credits or underlying model-request pools; a single agent turn can trigger multiple model requests, so completions, turns, and model requests cannot be compared 1:1.' },
     { q: 'Should I pay for a coding assistant subscription or use a direct API key?', a: 'Compare fixed subscriptions (bundling fast autocomplete and monthly request pools) against official direct APIs (where prompt caching cuts effective token spend significantly) on the coding subscriptions & API access guide before paying.' },
   ];
+  const codingFaqHtml = `<section class="limits-table" id="faq"><h2 class="group-title">${zh ? '编程免费额度常见问题' : 'AI coding quota FAQ'}<span>${codingFaq.length}</span></h2>${codingFaq.map((f) => `<h3 class="calc-h">${esc(f.q)}</h3><p class="money-lede">${esc(f.a)}</p>`).join('')}</section>`;
+  const bodyWithFaq = body.replace('</main>', `${codingFaqHtml}\n</main>`);
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'coding-quota-board.html'), layout({
     title: zh ? `编程助手免费额度对照板：${rows.length} 家扣补全、扣请求还是不扣，一页看全 - ${NAME}` : `AI coding assistant free tiers: what ${rows.length} tools meter and where the wall is - ${NAME}`,
     description: answer,
     path: '/coding-quota-board.html',
     wide: true,
-    body,
+    body: bodyWithFaq,
     schema: [
       { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: rows.length,
         itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.t.name, url: pub(`${BASE}/tools/${r.slug}.html`) })) },
@@ -6764,25 +6906,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   const body = `${railOf()}
 <main class="stage">
   <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><span>${esc(h1)}</span></nav>
-  <header class="hero"><div class="hero-inner">
+  <style>.submit-hero{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}.submit-hero h1{font-size:clamp(26px,3.2vw,36px);line-height:1.14;letter-spacing:-.035em;margin:0 0 6px;max-width:none}.submit-hero p{font-size:14.5px;line-height:1.58;color:var(--ink-2);margin:0 0 8px;max-width:78ch}.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.95fr);gap:20px;align-items:start}@media(max-width:900px){.maker-funnel-grid{grid-template-columns:1fr}}.submit-panel{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-sizing:border-box;min-width:0}.submit-panel .submit-form{margin-top:0}.submit-panel .submit-form label{margin-top:10px}.submit-panel .submit-form label:first-of-type{margin-top:0}.submit-panel .submit-form input:not([type=checkbox]):not([type=radio]),.submit-panel .submit-form textarea{padding:8px 11px}.submit-panel .submit-form button[type=submit]{margin-top:12px}.submit-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.submit-panel-head h2{font-size:18px;margin:0;letter-spacing:-.02em;color:var(--ink)}.submit-auth-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;margin:0 0 12px;border-radius:10px;border:1px solid rgba(37,99,235,.32);background:var(--plan-s);font-size:12.8px;line-height:1.5;color:var(--ink)}.submit-auth-prompt a{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:700;font-size:12.8px;text-decoration:none!important;white-space:nowrap}.submit-fast-card{padding:18px 20px;border:1.5px solid var(--plan);border-radius:14px;background:linear-gradient(165deg,var(--plan-s) 0%,var(--card) 62%);margin:0 0 14px;box-sizing:border-box}.submit-fast-card h2{font-size:18px;margin:0 0 6px;color:var(--ink)}.submit-fast-card p{font-size:13.2px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.submit-fast-list{margin:0 0 12px 18px;padding:0;font-size:12.8px;line-height:1.6;color:var(--ink-2)}.maker-preflight-card{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--plan);border-radius:12px;background:var(--card);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--plan);margin-bottom:6px}.maker-preflight-card h3{font-size:15.5px;line-height:1.4;margin:0 0 6px}.maker-preflight-card p{font-size:12.8px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.maker-preflight-card ul{margin:0 0 10px 18px;padding:0;font-size:12.8px;line-height:1.58;color:var(--ink-2)}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:650;font-size:13px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;padding:11px 14px;border-radius:9px;background:#2453d4;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;padding:10px 14px;border-radius:9px;border:1.5px solid var(--plan);background:var(--card);color:var(--plan)!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:var(--plan);font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:var(--card);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2453d4;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2453d4;color:#fff}.jtbd-pill-free{background:var(--tool-s);color:var(--tool)}.jtbd-pill-std{background:var(--alt);color:var(--ink-2)}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.jtbd-proof-strip{padding:7px 11px;margin:4px 0 0;border-radius:8px;background:var(--tool-s);border:1px solid rgba(16,185,129,.35);font-size:12.2px;line-height:1.5;color:var(--tool);box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.badge-code-box{display:block;padding:8px 10px;border-radius:8px;background:var(--alt);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all;margin:6px 0 8px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:7px}.badge-mini-btn{padding:7px 11px;border-radius:7px;border:1px solid rgba(37,99,235,.4);background:var(--card);color:var(--plan);font-size:12px;font-weight:600;cursor:pointer}.badge-verify-btn{padding:7px 12px;border-radius:7px;border:0;background:#059669;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}.submit-criteria-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:12px 0}@media(max-width:680px){.submit-criteria-grid{grid-template-columns:1fr}.submit-panel,.submit-fast-card{padding:16px}}.submit-criteria-grid li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.6;color:var(--ink-2)}.submit-criteria-grid li b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}</style>
+  <header class="submit-hero">
     <h1>${esc(h1)}</h1>
-    <p class="answer">${esc(desc)}</p>
-  </div></header>
-  <section class="limits-table">
-    <h2 class="group-title">${zh ? '收录标准' : 'What gets listed'}<span>${CRIT.length}</span></h2>
-    <ol class="pc-duties">${CRIT.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
-    <p class="sub-note">${zh
-      ? '收录后的一切以我们的核实为准——提交里附的数字仅作线索，不会直接上站。这不是对提交者的不信任，是对所有读者的承诺：站上每个数字都过同一道门。'
-      : "After listing, everything runs on our own verification — figures in a submission are treated as leads, never published as-is. That is not distrust of you; it is the promise to every reader that each number on this site passed the same gate."}</p>
-    <p class="sub-note">${zh
-      ? `你是这个工具的厂商？除免费队列外可询价<b>加急核实</b>——买到的是结论来得更快，不是更好的结论：收录标准、站内排序与每一个数字都不受付费影响。见<a href="${BASE}/for-vendors.html">厂商自荐</a>。`
-      : `Are you the vendor of this tool? Beyond the free queue you can ask about <b>expedited verification</b> — that buys a faster verdict, not a better one: the criteria, the ranking and every figure stay unaffected by payment. See <a href="${BASE}/for-vendors.html">For vendors</a>.`}</p>
-  </section>
-  <section class="limits-table">
-    <h2 class="group-title">${zh ? '提交' : 'Submit'}<span>1</span></h2>
-    <style>.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:20px;align-items:start}@media(max-width:860px){.maker-funnel-grid{grid-template-columns:1fr}}.maker-preflight-card{padding:18px 20px;border:1px solid rgba(37,99,235,.28);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.05);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:8px}.maker-preflight-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.maker-preflight-card p{font-size:13.5px;line-height:1.65;margin:0 0 10px}.maker-preflight-card ul{margin:0 0 14px 18px;padding:0;font-size:13px;line-height:1.6}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff!important;font-weight:600;font-size:13.5px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:11px 14px;border-radius:9px;background:#2563eb;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-width:0;padding:10px 14px;border-radius:9px;border:1.5px solid #2563eb;background:rgba(37,99,235,.06);color:#1d4ed8!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.72);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2563eb;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2563eb;color:#fff}.jtbd-pill-free{background:rgba(16,185,129,.18);color:#047857}.jtbd-pill-std{background:rgba(148,163,184,.22);color:#475569}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.jtbd-proof-strip{padding:8px 10px;margin:6px 0 8px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);font-size:12.2px;line-height:1.55;color:#065f46;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.badge-code-box{display:block;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.06);border:1px solid rgba(148,163,184,.35);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;max-width:100%;box-sizing:border-box;word-break:break-all;margin:6px 0 8px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:7px}.badge-mini-btn{padding:7px 11px;border-radius:7px;border:1px solid rgba(37,99,235,.4);background:#fff;color:#1e3a8a;font-size:12px;font-weight:600;cursor:pointer}.badge-verify-btn{padding:7px 12px;border-radius:7px;border:0;background:#059669;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}</style>
+    <p>${esc(desc)}</p>
+    <div class="jtbd-proof-strip">${proofStripHtml}</div>
+  </header>
+  <section aria-label="${zh ? '提交工具通道选择' : 'Tool submission tracks'}">
     <div class="maker-funnel-grid">
-      <div style="min-width:0">
+      <div class="submit-panel">
+        <div class="submit-panel-head">
+          <h2>${zh ? '轨道 A：免费收录申请' : 'Track A: Free directory submission'}</h2>
+          <span class="jtbd-pill jtbd-pill-std">${zh ? '$0 · 约 30 天人工核验 · nofollow' : '$0 · ~30d manual review · nofollow'}</span>
+        </div>
         <div class="receipt-accepted-bar" id="submitAcceptedBar" hidden>
           <span id="submitAcceptedText" role="status" aria-live="polite"></span>
           <button type="button" class="receipt-link-btn" id="resubmitAnotherBtn">${zh ? '+ 继续提交另一个工具' : '+ Submit another tool'}</button>
@@ -6842,41 +6978,75 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           ? `你是这个工具的厂商、需要针对多产品定制排期咨询？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可提交人工加急询单 →</b></a>`
           : `Need custom multi-product review scheduling? <a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>Send an expedited inquiry →</b></a>`}</p>
         <div id="submitAccountBar" class="receipt-accepted-bar" hidden style="margin-bottom:12px"></div>
+        <div id="submitAuthPrompt" class="submit-auth-prompt">
+          <span>${zh ? '🛡️ 为拦截目录群发爬虫，免费队列需先 10 秒 Google / 账户登录验证真人（草稿自动保留，免重填）：' : '🛡️ To stop spam bots, the free queue requires a 10s Google / account sign-in (form draft auto-saves):'}</span>
+          <a id="submitAuthPromptLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}">${zh ? '🔐 10 秒登录验证真人 →' : '🔐 10s human sign-in →'}</a>
+        </div>
         <form class="submit-form" id="submitForm" method="post" action="/api/submit">
-          <label><span>${zh ? '工具名' : 'Tool name'}</span>
-            <input type="text" name="name" required maxlength="80" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
-          <label><span>${zh ? '官方网址' : 'Official URL'}</span>
-            <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
+          <div class="submit-row-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 12px">
+            <label style="margin-top:0"><span>${zh ? '工具名' : 'Tool name'}</span>
+              <input type="text" name="name" required maxlength="80" placeholder="${zh ? '例如：Kimi' : 'e.g. Kimi'}"></label>
+            <label style="margin-top:0"><span>${zh ? '官方网址' : 'Official URL'}</span>
+              <input type="url" name="url" required maxlength="300" placeholder="https://"></label>
+          </div>
+          <label><span>${zh ? '官方定价页 / 免费额度出处 URL（强烈建议填写，加快核实）' : 'Official pricing / free-tier source URL (recommended for faster review)'}</span>
+            <input type="url" name="source_url" maxlength="300" placeholder="https://example.com/pricing"></label>
           <label><span>${zh ? '备注（可选）：免费额度是什么、官方哪一页写着' : 'Note (optional): what the free tier is, and which official page says so'}</span>
-            <textarea name="note" maxlength="500" rows="3"></textarea></label>
+            <textarea name="note" maxlength="500" rows="2"></textarea></label>
           <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果或认领厂商后台）' : 'Your email (optional, for outcome notice or claiming your Founder Console)'}</span>
             <input type="email" name="email" maxlength="254"></label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <button type="submit">${zh ? '提交' : 'Submit'}</button>
+          <div id="submitTurnstileMount" style="margin:8px 0 2px"></div>
+          <button type="submit">${zh ? '提交免费收录' : 'Submit to free queue'}</button>
           <p class="sub-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <aside class="maker-preflight-card" aria-labelledby="submit-preflight-title">
-        <span class="maker-preflight-badge">${zh ? '创始人收录前免费预检 · SiteReady AI' : 'Founder preflight before listing · SiteReady AI'}</span>
-        <h3 id="submit-preflight-title">${zh ? '提交收录前，先测一下你的官网无障碍合规与 AI 搜索可发现性' : 'Check your site’s accessibility compliance & AI search discoverability first'}</h3>
-        <p>${zh ? '不少独立站因为缺失语义标签或机器可读索引，在欧美合规审查（EAA / BFSG / WCAG）与 ChatGPT、Perplexity 引用中直接丢分。免费秒级扫描，不影响本站收录审核：' : 'Many AI product sites lose European/US enterprise buyers and AI search citations (ChatGPT, Perplexity) due to DOM accessibility gaps or missing machine-readable indexes. Run a free instant check before listing:'}</p>
-        <ul>
-          <li>${zh ? 'DOM 无障碍体检：检测缺失 aria-label、表单标签、标题跳级与欧盟 BFSG § 14 合规项' : 'DOM accessibility check: missing aria-labels, form labels, heading jumps & EU BFSG § 14 readiness'}</li>
-          <li>${zh ? 'AI 搜索就绪度：核验 llms.txt、JSON-LD 结构化元数据与爬虫可抓取状态' : 'AI search discoverability: llms.txt, JSON-LD structured metadata & crawler readiness'}</li>
-        </ul>
-        <a class="maker-preflight-cta" id="submitPreflightCta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
-        <hr style="border:0;border-top:1px solid rgba(37,99,235,.18);margin:16px 0">
-        <div id="statusCheck">
-          <h3 style="font-size:15.5px;margin:0 0 6px">${zh ? '已提交过？输入网址查排期与提速通道' : 'Already submitted? Check queue & fast-track'}</h3>
-          <p style="font-size:13px;margin:0 0 10px">${zh ? '输入官方网址即可查看当前队列状态，并可免登录一键核验 $0 反向徽章提速或开启 48h 极速审核。' : 'Enter your official URL to check queue status, verify the $0 7-day dofollow badge, or book 48h Express review.'}</p>
-          <form id="statusCheckForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <input type="text" id="statusCheckInput" name="check_url" maxlength="300" placeholder="https://your-tool.com" aria-label="${zh ? '查询排期进度的官方网址' : 'Official URL to check queue status'}" style="flex:1 1 170px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.45);font-size:13px">
-            <button type="submit" style="padding:8px 13px;border-radius:8px;border:1px solid #2563eb;background:transparent;color:#2563eb;font-weight:600;font-size:13px;cursor:pointer">${zh ? '查进度' : 'Check'}</button>
-          </form>
-          <div id="statusCheckResult" role="status" aria-live="polite" style="font-size:13px;line-height:1.6"></div>
-        </div>
-      </aside>
+      <div style="min-width:0">
+        <aside class="submit-fast-card" aria-labelledby="submit-fast-title">
+          <div class="submit-panel-head" style="margin-bottom:6px">
+            <h2 id="submit-fast-title">${zh ? '⚡ 轨道 B：Creem 自助极速核实与上架' : '⚡ Track B: Creem Fast-Track Audit & Publish'}</h2>
+            <span class="jtbd-pill jtbd-pill-sla">$29 / $79</span>
+          </div>
+          <p>${zh ? '无需等待 30 天常规队列：支持 Creem 自助结账（银行卡 / Apple Pay）。24–48 小时内优先完成官方额度条款人工+脚本双核实，即刻上架并点亮「已核实出处」徽章与 dofollow 官网链接。' : 'Skip the 30-day standard queue with self-serve Creem checkout (Card / Apple Pay): 24–48h priority manual + automated verification of official quota terms, Verified Source badge, and permanent dofollow listing.'}</p>
+          <ul class="submit-fast-list">
+            <li>${zh ? '⚡ $29 24h 极速核实与永久 dofollow 上架：双核实官方免费额度条款 + 点亮「已核实出处」徽章 + 14 天类目置顶展示' : '⚡ $29 24h Fast-Track Verify & Permanent Dofollow: priority manual + script check + "Verified Official Source" badge + 14-day category top slot'}</li>
+            <li>${zh ? '🌟 $79 首页 30 天双语精选：24h 极速核实 + 首页与类目双语精选曝光 + permanent dofollow' : '🌟 $79 Homepage Featured (30 Days): 24h fast-track + bilingual homepage & category showcase + permanent dofollow'}</li>
+            <li>${zh ? '🛡️ 透明承诺：审核不通过 100% 全额原路退款；绝不干预客观额度核实，零流量造假承诺' : '🛡️ Clear promise: 100% full refund if audit fails; never alters objective quota figures, zero fake traffic guarantees'}</li>
+          </ul>
+          <div class="receipt-cta-row" style="margin:6px 0 8px">
+            <a class="receipt-btn-primary" id="upfrontFast19" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-fast-track-checkout="submit_page" data-slot-position="submit_page">${zh ? '⚡ $29 极速核实与上架 (Creem) →' : '⚡ $29 Fast-Track Checkout (Creem) →'}</a>
+            <a class="receipt-btn-secondary" id="upfrontFast29" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=homepage79#adForm" data-fast-track-checkout="submit_page" data-slot-position="submit_page">${zh ? '🌟 $79 首页 30 天精选 →' : '🌟 $79 Homepage Featured →'}</a>
+          </div>
+          <p style="margin:0;font-size:12.5px">${zh ? `查看全部自助赞助档位与透明投放规则：<a id="upfrontHome79" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-fast-track-checkout="submit_page" data-slot-position="submit_page"><b>前往 Creem 自助结账页 →</b></a>` : `View all self-serve tiers & transparent ad rules: <a id="upfrontHome79" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-fast-track-checkout="submit_page" data-slot-position="submit_page"><b>Open Creem self-serve checkout →</b></a>`}</p>
+        </aside>
+        <aside class="maker-preflight-card" aria-labelledby="submit-preflight-title">
+          <div id="statusCheck">
+            <h3 style="font-size:15.5px;margin:0 0 6px">${zh ? '已提交过？输入网址查排期与 $0 反向徽章提速' : 'Already submitted? Check queue & $0 badge fast-track'}</h3>
+            <p style="font-size:13px;margin:0 0 10px">${zh ? '输入官方网址查看队列进度，或一键核验官网页脚徽章免费提速至 7 天优先队列（升级 dofollow）。' : 'Enter your official URL to check queue status or verify the $0 footer badge for 7-day priority + dofollow.'}</p>
+            <form id="statusCheckForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <input type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" id="statusCheckInput" name="check_url" maxlength="300" placeholder="https://your-tool.com" aria-label="${zh ? '查询排期进度的官方网址' : 'Official URL to check queue status'}" style="flex:1 1 170px;min-width:0;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.45);font-size:16px">
+              <button type="submit" style="min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid #2453d4;background:transparent;color:#2453d4;font-weight:600;font-size:14px;cursor:pointer">${zh ? '查进度' : 'Check'}</button>
+            </form>
+            <div id="statusCheckResult" role="status" aria-live="polite" style="font-size:13px;line-height:1.6"></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+          <span class="maker-preflight-badge">${zh ? '收录前免费预检 · SiteReady AI' : 'Free founder preflight · SiteReady AI'}</span>
+          <h3 id="submit-preflight-title">${zh ? '先测一下你的官网无障碍合规与 AI 搜索可发现性' : 'Check your site’s accessibility & AI search discoverability'}</h3>
+          <p>${zh ? '免费秒级检测 DOM 无障碍项、llms.txt 与 JSON-LD 结构化元数据，不影响本站收录审核：' : 'Free instant scan for DOM accessibility, llms.txt & JSON-LD crawler readiness (independent of BPJ review):'}</p>
+          <a class="maker-preflight-cta" id="submitPreflightCta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
+        </aside>
+      </div>
     </div>
+  </section>
+  <section class="limits-table" style="margin-top:28px">
+    <h2 class="group-title">${zh ? '收录标准与透明度承诺' : 'Listing criteria & editorial promise'}<span>${CRIT.length}</span></h2>
+    <ol class="submit-criteria-grid">${CRIT.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
+    <p class="sub-note">${zh
+      ? '收录后的一切以我们的核实为准——提交里附的数字仅作线索，不会直接上站。这不是对提交者的不信任，是对所有读者的承诺：站上每个数字都过同一道门。'
+      : "After listing, everything runs on our own verification — figures in a submission are treated as leads, never published as-is. That is not distrust of you; it is the promise to every reader that each number on this site passed the same gate."}</p>
+    <p class="sub-note">${zh
+      ? `多产品厂商定制排期？可查看<a href="${BASE}/for-vendors.html">厂商自荐与认领说明</a>——付费仅影响审核排期与明确标注的赞助位，绝不改变收录标准与额度数字。`
+      : `Managing multiple products? See <a href="${BASE}/for-vendors.html">For vendors</a> — paid options only affect queue speed or labeled placements, never listing criteria or verified figures.`}</p>
   </section>
 </main>
 <script>
@@ -6887,29 +7057,64 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   var BADGE_HTML='<a href="https://baipiaoji.com/?utm_source=partner_badge" rel="noopener">Verified Free Tier on BaiPiaoJi</a>';
   var BADGE_MD='[Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/?utm_source=partner_badge)';
   var f=document.getElementById('submitForm'); if(!f)return;
+  var formLoadedAt=Date.now();
   var acceptedTool=null;
   var qaVisit=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});
+  var botOrPrivacy=function(){return navigator.webdriver===true||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;};
+  var emitBiz=function(path){if(!qaVisit&&!botOrPrivacy()&&window.bpjEv)bpjEv('biz',path);};
   var acceptedBar=document.getElementById('submitAcceptedBar'), acceptedText=document.getElementById('submitAcceptedText'), resubmitBtn=document.getElementById('resubmitAnotherBtn');
-  var accountBar=document.getElementById('submitAccountBar'), claimLink=document.getElementById('postSubmitAccountLink'), claimTitle=document.getElementById('postSubmitAccountTitle'), claimDesc=document.getElementById('postSubmitAccountDesc');
+  var accountBar=document.getElementById('submitAccountBar'), authPrompt=document.getElementById('submitAuthPrompt'), authPromptLink=document.getElementById('submitAuthPromptLink'), claimLink=document.getElementById('postSubmitAccountLink'), claimTitle=document.getElementById('postSubmitAccountTitle'), claimDesc=document.getElementById('postSubmitAccountDesc');
+  function saveDraft(){
+    try{
+      var d={name:f.name.value,url:f.url.value,note:f.note.value,email:f.email.value,expires:Date.now()+900000};
+      if(d.name||d.url||d.note)sessionStorage.setItem('bpj_submit_draft_v1',JSON.stringify(d));
+    }catch(e){}
+  }
+  try{
+    var rawDraft=sessionStorage.getItem('bpj_submit_draft_v1');
+    if(rawDraft){
+      var dr=JSON.parse(rawDraft);
+      if(dr&&dr.expires>Date.now()){
+        if(dr.name&&!f.name.value)f.name.value=dr.name;
+        if(dr.url&&!f.url.value)f.url.value=dr.url;
+        if(dr.note&&!f.note.value)f.note.value=dr.note;
+        if(dr.email&&!f.email.value)f.email.value=dr.email;
+      }
+      sessionStorage.removeItem('bpj_submit_draft_v1');
+    }
+  }catch(e){}
+  if(authPromptLink){
+    authPromptLink.addEventListener('click',function(){saveDraft();emitBiz('/biz/from-submit/account-claim');});
+  }
+  ['upfrontFast29','upfrontHome79'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener('click',function(){
+      if(f.name.value||f.url.value)storeSponsorHandoff(f.name.value,f.url.value);
+      emitBiz(id==='upfrontFast29'?'/biz/trigger/submit-paywall-29':'/biz/trigger/submit-paywall-79');
+    });
+  });
   function syncSubmitAccountState(){
     var u=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
-    if(!accountBar)return;
-    if(u){
-      accountBar.hidden=false;
-      accountBar.textContent=ZH
-        ?('✓ 已登录厂商账户 '+u.username+' —— 本次提交将自动归入你的账户控制台。')
-        :('✓ Signed in as '+u.username+' — submissions automatically bind to your Founder Console.');
-      if(u.email&&f.email&&!f.email.value.trim())f.email.value=u.email;
-    }else{
-      accountBar.hidden=true;
-      accountBar.textContent='';
+    if(accountBar){
+      if(u){
+        accountBar.hidden=false;
+        accountBar.textContent=ZH
+          ?('✓ 已登录厂商账户 '+u.username+'（真人已验证）—— 本次提交将自动归入你的账户控制台。')
+          :('✓ Signed in as '+u.username+' (human verified) — submissions automatically bind to your Founder Console.');
+        if(u.email&&f.email&&!f.email.value.trim())f.email.value=u.email;
+      }else{
+        accountBar.hidden=true;
+        accountBar.textContent='';
+      }
     }
+    if(authPrompt)authPrompt.hidden=!!u;
   }
   document.addEventListener('bpj-account-state',syncSubmitAccountState);
   syncSubmitAccountState();
   if(claimLink){
     claimLink.addEventListener('click',function(){
-      if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/from-submit/account-claim');
+      emitBiz('/biz/from-submit/account-claim');
     });
   }
   function saveSubmitClaimHandoff(toolName, rawUrl, rawEmail){
@@ -7168,46 +7373,84 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   document.addEventListener('click',function(e){
     var sr=e.target.closest?e.target.closest('[data-siteready-cta]'):null;
     if(sr){
-      if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/siteready/click');
+      emitBiz('/biz/siteready/click');
       return;
     }
     var stFast=e.target.closest?e.target.closest('[data-status-fasttrack]'):null;
     if(stFast){
       storeSponsorHandoff(stFast.dataset.toolName||'', stFast.dataset.toolOrigin||'');
-      if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/vendor-sponsor');
+      emitBiz('/biz/trigger/vendor-sponsor');
       return;
     }
     var a=e.target.closest?e.target.closest('[data-biz="from-submit"], [data-commercial-action="vendor-sponsor"], [data-commercial-action="vendor-sponsor-home79"], [data-commercial-action="vendor-sponsor-sla990"]'):null;
     if(!a)return;
     if(a.dataset.commercialAction&&a.dataset.commercialAction.indexOf('vendor-sponsor')===0){
       if(acceptedTool)storeSponsorHandoff(acceptedTool.name, acceptedTool.url);
-      if(!qaVisit&&a.dataset.commercialAction!=='vendor-sponsor'&&window.bpjEv)bpjEv('biz','/biz/trigger/vendor-sponsor');
+      if(a.dataset.commercialAction!=='vendor-sponsor')emitBiz('/biz/trigger/vendor-sponsor');
       return;
     }
     if(qaVisit){var target=new URL(a.href);target.searchParams.set('__ci','1');a.href=target.href;}
     if(acceptedTool)try{
       sessionStorage.setItem('bpj-vendor-handoff',JSON.stringify({name:acceptedTool.name,url:acceptedTool.url,expires:Date.now()+300000}));
     }catch(err){}
-    if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/from-submit/click');
+    emitBiz('/biz/from-submit/click');
   });
+  var turnstileWidgetId=null, turnstileToken='';
+  fetch('/api/submit?config=1',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(cfg){
+      if(!cfg)return;
+      var fast19=document.getElementById('upfrontFast19');
+      if(fast19&&cfg.fast_track_checkout_url){
+        fast19.href=cfg.fast_track_checkout_url;
+        fast19.target='_blank';
+        fast19.rel='noopener';
+      }
+      var mount=document.getElementById('submitTurnstileMount');
+      if(mount&&cfg.turnstile_site_key){
+        var renderWidget=function(){
+          if(!window.turnstile||typeof window.turnstile.render!=='function'||turnstileWidgetId!==null)return;
+          turnstileWidgetId=window.turnstile.render(mount,{
+            sitekey:cfg.turnstile_site_key,
+            action:'tool_submit',
+            callback:function(tok){turnstileToken=String(tok||'');},
+            'expired-callback':function(){turnstileToken='';},
+            'error-callback':function(){turnstileToken='';}
+          });
+        };
+        if(window.turnstile){renderWidget();}
+        else{
+          var ts=document.createElement('script');
+          ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          ts.async=true;ts.defer=true;ts.onload=renderWidget;
+          document.head.appendChild(ts);
+        }
+      }
+    }).catch(function(){});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var msg=f.querySelector('.sub-msg'), btn=f.querySelector('button');
     msg.className='sub-msg'; msg.textContent=''; btn.disabled=true;
     var submittedTool={name:f.elements.namedItem('name').value,url:f.elements.namedItem('url').value,email:f.elements.namedItem('email').value};
+    var sourceUrlEl=f.elements.namedItem('source_url');
+    var sourceUrlVal=sourceUrlEl?sourceUrlEl.value:'';
     rsiPrefillSiteReady(submittedTool.url);
     var website=f.elements.namedItem('website').value;
+    var dwellMs=Math.max(0,Date.now()-formLoadedAt);
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        name:f.name.value, url:f.url.value, note:f.note.value, email:f.email.value,
-        website:website
+        name:f.name.value, url:f.url.value, source_url:sourceUrlVal, note:f.note.value, email:f.email.value,
+        website:website, _t:dwellMs, cf_turnstile_response:turnstileToken
       })})
-    .then(function(r){return r.json().catch(function(){return{ok:false}})})
-    .then(function(d){
+    .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(d){return {status:r.status,okHttp:r.ok,data:d};});})
+    .then(function(res){
+      var d=res.data||{ok:false};
       btn.disabled=false;
-      if(!d.ok){
+      if(window.turnstile&&turnstileWidgetId!==null){try{window.turnstile.reset(turnstileWidgetId);turnstileToken='';}catch(err){}}
+      if(!res.okHttp||!d.ok){
         msg.className='sub-msg is-err';
         if(d.code==='auth_required_for_free_queue'){
+          saveDraft();
           saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
           storeSponsorHandoff(submittedTool.name,submittedTool.url);
           msg.textContent='';
@@ -7231,19 +7474,21 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           fast29A.textContent=ZH?'⚡ $29 免排队即刻自动上架 (dofollow) →':'⚡ $29 Instant Auto-Publish (dofollow) →';
           fast29A.className='receipt-btn-primary';
           fast29A.style.padding='8px 12px';
-          fast29A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/submit-paywall-29');});
+          fast29A.dataset.fastTrackCheckout='submit_page';
+          fast29A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);emitBiz('/biz/trigger/submit-paywall-29');});
           var home79A=document.createElement('a');
           home79A.href=BASE_PATH+'/advertise.html?source=submit&fasttrack=1&tier=homepage79'+(qaVisit?'&__ci=1':'')+'#adForm';
           home79A.textContent=ZH?'🌟 $79 首页 30 天双语精选 (dofollow) →':'🌟 $79 30-Day Homepage Featured →';
           home79A.className='receipt-btn-secondary';
           home79A.style.padding='8px 12px';
-          home79A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/trigger/submit-paywall-79');});
+          home79A.dataset.fastTrackCheckout='submit_page';
+          home79A.addEventListener('click',function(){storeSponsorHandoff(submittedTool.name,submittedTool.url);emitBiz('/biz/trigger/submit-paywall-79');});
           var oauthA=document.createElement('a');
           oauthA.href=BASE_PATH+'/account?from=submit&next='+encodeURIComponent((BASE_PATH||'')+'/submit');
           oauthA.textContent=ZH?'🔐 Google / 厂商账户登录（免费 nofollow 队列）→':'🔐 Sign in with Google / Founder Account (Free nofollow queue) →';
           oauthA.className='receipt-btn-secondary';
           oauthA.style.padding='8px 12px';
-          oauthA.addEventListener('click',function(){if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/from-submit/account-claim');});
+          oauthA.addEventListener('click',function(){saveDraft();emitBiz('/biz/from-submit/account-claim');});
           rowDiv.appendChild(fast29A);
           rowDiv.appendChild(home79A);
           rowDiv.appendChild(oauthA);
@@ -7251,6 +7496,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           return;
         }
         if(d.code==='batch_requires_account'){
+          saveDraft();
           saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
           msg.textContent=ZH?'同一邮箱累计提交已达 5 个工具——请先激活免费厂商账户后再批量管理提交： ':'5+ tools submitted with this email — please sign in to your free Founder Console to submit in batch: ';
           var accA=document.createElement('a');
@@ -7260,11 +7506,18 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           msg.appendChild(accA);
           return;
         }
-        msg.textContent = d.code==='rate_limited' ? (ZH?'提交过于频繁，请等待 '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' 秒后重试；输入已保留。':'Too many requests. Retry in '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' seconds; your input is preserved.')
+        msg.textContent = d.code==='turnstile_failed' ? (ZH?'人机验证未通过，请重新完成 Cloudflare Turnstile 验证后再提交。':'Cloudflare Turnstile verification failed. Please complete the check and retry.')
+          : d.code==='badsourceurl' ? (ZH?'官方定价页 / 额度出处 URL 不正确——需要以 http(s):// 开头的完整地址。':'Official pricing/source URL does not parse — a full http(s):// address is needed.')
+          : d.code==='bot_blocked' ? (ZH?'系统检测到自动化提交行为或提交过快（需至少核对 2.5 秒），已拦截。如为真人请稍候重试。':'Automated or too-fast submission (<2.5s) blocked. Humans can pause briefly and retry.')
+          : d.code==='rate_limited' ? (ZH?'提交过于频繁，请等待 '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' 秒后重试；输入已保留。':'Too many requests. Retry in '+Math.max(1,Math.min(600,Number(d.retryAfter)||60))+' seconds; your input is preserved.')
           : d.code==='badurl' ? (ZH?'网址不对——需要以 http(s):// 开头的完整地址。':'That URL does not parse — a full http(s):// address is needed.')
           : d.code==='bademail' ? (ZH?'邮箱格式看起来不对。':'That email does not look right.')
           : (ZH?'没提交上，稍后再试。':'That did not go through — try again shortly.');
         return;
+      }
+      // Strictly fire GA4 key conversion event ONLY after backend verified 200 + empty honeypot + >=2500ms dwell
+      if(d.verified===true&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already')&&window.bpjTrackKeyEvent){
+        window.bpjTrackKeyEvent('tool_submit_verified',{targetDomain:'baipiaoji.com',slotPosition:'submit_page'});
       }
       acceptedTool=!website.trim()&&(d.code==='ok'||d.code==='already')?submittedTool:null;
       if(acceptedTool)saveSubmitClaimHandoff(acceptedTool.name,acceptedTool.url,acceptedTool.email);
@@ -7286,10 +7539,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       }
       var okText = d.code==='already'
         ? (ZH?'这个网址已经在队列里了——可在下方直接选择提速通道。':'That URL is already in the queue — choose a fast-track option below.')
-        : (ZH?'已进队列。可在下方选择 $0 反向徽章 7 天快车道或 $9.90 48h 极速核验。':'In the queue. Choose the $0 7-day badge fast-track or $9.90 48h Express SLA below.');
+        : (ZH?'已进队列。可在下方选择 $0 反向徽章 7 天快车道或 $29 / $79 极速核验与上架。':'In the queue. Choose the $0 7-day badge fast-track or $29 / $79 Fast-Track verification below.');
       msg.className='sub-msg is-ok';
       msg.textContent = okText;
       f.hidden=true;
+      if(authPrompt)authPrompt.hidden=true;
       if(acceptedBar&&acceptedText){
         acceptedText.textContent=okText;
         acceptedBar.hidden=false;
@@ -7306,7 +7560,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       var vp=document.getElementById('vendorPath');
       if(vp){
         vp.hidden=false;
-        if(window.bpjEv)bpjEv('biz','/biz/from-submit/view');
+        emitBiz('/biz/from-submit/view');
       }
     })
     .catch(function(){
@@ -7324,7 +7578,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       scOut.textContent=ZH?'请输入有效的公开 https:// 官方网址。':'Please enter a valid public https:// official URL.';
       return;
     }
-    if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/status-lookup/view');
+    emitBiz('/biz/status-lookup/view');
     scOut.textContent=ZH?'正在核对队列…':'Checking queue…';
     fetch('/api/submission-status?url='+encodeURIComponent(clean))
       .then(function(r){return r.json().catch(function(){return{ok:false}})})
@@ -7494,9 +7748,9 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     description: desc,
     path: '/submit.html',
     body,
+    noindex: 'noindex, nofollow',
     schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: h1, url: `${BASE}/submit.html` }])],
   }));
-  allPages.push({ u: `${BASE}/submit.html`, pr: '0.5' });
 }
 
 // ---- 厂商认领页（2026-09-26，owner 当日「创业者…自主扩张」指令下的第一个楔子 v0；docs/ai-era-founder-2026-09-25.md §三）----
@@ -7602,7 +7856,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <li>${zh ? '定位 EAA / WCAG / ADA 无障碍阻塞项（缺失 aria-label、按钮无读屏文本、标题跳级）' : 'Catch WCAG / EAA / ADA DOM blockers (missing aria-labels, unlabeled buttons, heading skips)'}</li>
           <li>${zh ? '检查 llms.txt、开放结构化元数据与 AI 搜索引擎引用就绪度' : 'Verify llms.txt, structured schema & AI search engine citation discoverability'}</li>
         </ul>
-        <a class="maker-preflight-cta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_claim">${zh ? '免费扫描官方域名合规与 AI 就绪度 ↗' : 'Scan your domain free on SiteReady AI ↗'}</a>
+        <a class="maker-preflight-cta" href="https://siteready.agiscorecard.com/?utm_source=bpj&amp;utm_medium=prescan" target="_blank" rel="noopener" data-siteready-cta="bpj_claim" data-slot-position="claim_page">${zh ? '免费扫描官方域名合规与 AI 就绪度 ↗' : 'Scan your domain free on SiteReady AI ↗'}</a>
       </aside>
     </div>
   </section>

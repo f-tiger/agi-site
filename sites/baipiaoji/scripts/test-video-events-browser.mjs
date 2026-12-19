@@ -8,7 +8,7 @@ const {chromium}=createRequire(new URL('../../../tools/revenue-studio/package.js
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
- const context=await browser.newContext({viewport:{width:390,height:844}}),requests=[],errors=[];
+ const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport:{width:390,height:844}}),requests=[],errors=[];
  await context.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));
  await context.route('**/*',async r=>{
   const u=new URL(r.request().url());

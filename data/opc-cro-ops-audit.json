@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T06:54:02Z",
+  "generated_at": "2026-12-19T11:53:58Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
     "p0_critical": 0,
@@ -88,7 +88,7 @@
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
       "newest_sample_csv": "sample-2026-W51.csv",
-      "newest_sample_csv_age_days": 0.6
+      "newest_sample_csv_age_days": 0.1
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
@@ -101,6 +101,16 @@
       "us_keepalive_gap": 3,
       "affiliate_clicks_28d": 0
     }
+  },
+  "customer_ux_audit": {
+    "checked": true,
+    "generated_at": "2026-12-19T11:53:10.706Z",
+    "mode": "local",
+    "probe_status": "ok",
+    "total_checks": 27,
+    "p0_critical": 0,
+    "p1_high": 0,
+    "p2_medium": 0
   },
   "auto_cro_actions": [
     {

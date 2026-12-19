@@ -11,7 +11,7 @@ const check=(ok,message)=>{assert.ok(ok,message);checks++;};
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(predicate,label){for(let i=0;i<100;i++){if(predicate())return;await pause(20);}assert.fail('Timed out: '+label);}
 async function fixture(browser,pathname,mode='normal',winterPlacement=false){
- const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport:{width:390,height:844},serviceWorkers:'block'});
  const google=[],events=[],errors=[],missing=[],merchants=[];
  await context.addInitScript(mode=>{
   Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});

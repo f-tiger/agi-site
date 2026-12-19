@@ -42,15 +42,106 @@ const copy={
   }}
 };
 
+const cheatCopy = Object.freeze({
+ en: {
+  kicker: '30-Second Collector Cheat Sheet',
+  drawer: 'Full dimensions, search alternatives & when to skip',
+  ftc: 'Ad · Amazon affiliate link (*)',
+  ctaGear: 'Check on Amazon ↗ *',
+  ctaOfficial: 'Verify Official Store on Amazon ↗ *',
+  bullets: {
+   'display-cases': [
+    'Measure tallest ear/hat + widest base — never trust "fits 20 figures" claims.',
+    'Leave ≥2 cm door-swing & hand-lift clearance above top riser tier.',
+    'Open risers block zero dust; choose magnetic doors for plush or matte vinyl.'
+   ],
+   'storage-transport': [
+    'Compare clear inner compartment depth AFTER foam or divider inserts.',
+    'Check clip-lock latch tension before clipping or carrying to a swap meetup.',
+    'Wrap painted matte vinyl in acid-free sleeves so hard dividers cannot scuff.'
+   ],
+   'plush-display': [
+    'Measure full pose (ear-tip to foot + tail depth) — never compress soft plush.',
+    'Keep 15–17cm vinyl-face pendants in zippered PVC bags outside backpacks.',
+    'Avoid direct summer sun/heat against PVC pouches to protect facial paint.'
+   ],
+   'collector-gifts': [
+    'Verify "Sold by POP MART / Official Store" in the Amazon Buy Box first.',
+    'A sealed blind box is random — never expect a guaranteed specific character.',
+    'Confirm shelf width & recipient series before buying accessories or sets.'
+   ]
+  }
+ },
+ de: {
+  kicker: '30-Sekunden-Sammler-Check',
+  drawer: 'Alle Maße, weitere Suchoptionen & Wann nichts kaufen',
+  ftc: 'Anzeige · Amazon-Affiliate-Link (*)',
+  ctaGear: 'Bei Amazon.de suchen ↗ *',
+  ctaOfficial: 'Bei Amazon.de suchen ↗ *',
+  bullets: {
+   'display-cases': [
+    'Höchste Ohren/Hüte + breitesten Sockel messen statt „für 20 Figuren“.',
+    'Mind. 2 cm Griff- und Türspielraum über der obersten Stufe lassen.',
+    'Offene Stufen schützen nicht vor Staub — für Plüsch geschlossene Vitrinen wählen.'
+   ],
+   'storage-transport': [
+    'Nutzbare Fachmaße NACH Einbau von Trennwänden und Polsterung prüfen.',
+    'Verschlüsse vor dem Transport zu einem Sammlertreffen im Leerlauf testen.',
+    'Matt lackierte Figuren weich trennen, damit harte Stege nicht scheuern.'
+   ],
+   'plush-display': [
+    'Volle Haltung inkl. Ohren und Schwanz messen — Plüsch nie quetschen.',
+    '15–17 cm Anhänger unterwegs in klarer PVC-Hülle vor Abrieb schützen.',
+    'Direkte Sommerhitze bei PVC-Taschen meiden, um Vinylfarben zu schonen.'
+   ],
+   'collector-gifts': [
+    'Vorab Verkäufer und genaue Serie über offizielle Markenquellen prüfen.',
+    'Versiegelte Blindboxen bleiben zufällig — kein garantiertes Wunschmotiv.',
+    'Stellfläche und vorhandene Sammlung erfragen, bevor Zubehör bestellt wird.'
+   ]
+  }
+ },
+ zh: {
+  kicker: '30 秒收藏速查卡',
+  drawer: '展开完整尺寸核对、类别搜索与暂缓购买条件',
+  ftc: '广告 · Amazon 联盟链接 (*)',
+  ctaGear: '前往 Amazon.com 查看 ↗ *',
+  ctaOfficial: '在 Amazon 官方店核验 ↗ *',
+  bullets: {
+   'display-cases': [
+    '实测含耳朵／帽子总高与最宽底座，不轻信“可放 20 只”宣传。',
+    '最高阶梯上方至少预留 2 cm 拿取余量与前门开合空间。',
+    '开放式阶梯不防尘，毛绒与哑光手办优先选磁吸封闭展示盒。'
+   ],
+   'storage-transport': [
+    '核对装入隔板与缓冲垫后的真实可用单格深度，而非空箱外径。',
+    '外出交换前先测试卡扣与拉链锁紧度，防止途中散落。',
+    '哑光涂装公仔先套无酸薄软袋，避免与硬塑料隔板直接摩擦掉漆。'
+   ],
+   'plush-display': [
+    '按自然站姿／坐姿量全高与厚度，切勿为了塞进架子挤压毛绒。',
+    '15–17cm 搪胶包挂外出优先配透明拉链 PVC 保护袋防刮花脸部。',
+    '避免夏季高温暴晒 PVC 外袋，防止闷热导致搪胶面部染色。'
+   ],
+   'collector-gifts': [
+    '结账前先核对购物车 Sold by 为官方渠道，避开非授权高溢价卖家。',
+    '随机密封盲盒不保证开出指定角色或隐藏款，送指定款应先确认。',
+    '送展示收纳配件前先确认收礼人的层架深度与已拥有系列。'
+   ]
+  }
+ }
+});
+
 function eligibleReference(lang,task){return lang==='de'?null:amazonProductReferences.find(p=>p.task===task);}
-function productHTML(p,{lang,esc,placement,c,disclosure}){
- const d=p[lang],href=`https://www.amazon.com/dp/${p.asin}?tag=ecoback0d-20`;
- return `<section class="amazon-model-reference" data-amazon-model="${p.id}"><p class="amazon-model-label">${c.model}</p><h4>${esc(d.name)}</h4><p>${esc(d.detail)}</p><p class="amazon-model-check">${esc(d.check)}</p><p class="shop-disclosure">${esc(disclosure)}</p><a class="button primary" href="${esc(href)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-shopping-item="${p.id}" data-shopping-placement="${placement}" data-shopping-destination>${c.modelCTA}</a>${p.source?`<a class="amazon-manufacturer" href="${esc(p.source)}" rel="noopener">${c.source}</a>`:''}<p class="amazon-source-date">${c.checked}: <time datetime="${p.checked}">${p.checked}</time></p></section>`;
+function productCTAHTML(p,{lang,esc,placement,c,cc}){
+ const d=p[lang],href=`https://www.amazon.com/dp/${p.asin}?tag=ecoback0d-20`,isOfficial=p.id.startsWith('popmart-');
+ return `<section class="amazon-model-reference tds-cheat-pick" data-amazon-model="${p.id}"><p class="amazon-model-label">${esc(c.model)}</p><h4>${esc(d.name)}</h4><a class="button amz-cta" href="${esc(href)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="guide-callout" data-shopping-item="${p.id}" data-shopping-placement="${placement}" data-shopping-destination>${esc(isOfficial?cc.ctaOfficial:cc.ctaGear)}</a><p class="tds-ftc-micro">${esc(cc.ftc)}</p></section>`;
 }
 
-export function amazonShoppingHTML({lang,route,esc,guides,merchantURL,disclosure,guide=null}){
- const c=copy[lang],list=guide?[guide]:guides,placement=guide?'guide':'card',searchAttrs=lang==='de'?'rel="sponsored nofollow noopener"':`rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="${guide?'guide_exit':'product_card'}"`;
- return `<section class="amazon-shopping${guide?' amazon-shopping-guide':''}" id="amazon-shopping" data-amazon-shopping><header><h2>${guide?c.guideTitle:c.title}</h2><p class="amazon-market">${c.market}</p></header><div class="amazon-task-grid">${list.map(g=>{const d=c.tasks[g.slug],p=eligibleReference(lang,g.slug),queries=g.queries[lang==='de'?'de':'en'];return `<article class="amazon-task-card" data-amazon-task="${g.slug}"><h3>${esc(g[lang].title)}</h3><p class="amazon-task-use">${esc(d.use)}</p>${p?productHTML(p,{lang,esc,placement,c,disclosure}):''}<div class="amazon-type-search"><h4>${p?c.alternatives:c.type}</h4><p>${c.typeNote}</p><p class="shop-disclosure">${esc(disclosure)}</p><div class="amazon-type-links">${queries.map(([,query],i)=>`<a class="button${!p&&i===0?' primary':''}" href="${esc(merchantURL(lang,query))}" ${searchAttrs} data-shopping-merchant>${esc(d.labels[i])} · ${c.searchCTA}</a>`).join('')}</div></div><dl><div><dt>${c.check}</dt><dd>${esc(d.check)}</dd></div><div><dt>${c.skip}</dt><dd>${esc(d.skip)}</dd></div></dl>${!guide?`<a class="amazon-guide-link" href="${route(lang,'shop/'+g.slug)}">${lang==='zh'?'查看完整测量与选购指南':lang==='de'?'Maße und Kaufkriterien im Detail':'Read the measurements and buying checks'} →</a>`:''}</article>`;}).join('')}</div></section>`;
+export function amazonShoppingHTML({lang,route,esc,guides,merchantURL,disclosure,guide=null,compactCards=false}){
+ const c=copy[lang],cc=cheatCopy[lang]||cheatCopy.en,list=guide?[guide]:guides,placement=guide?'guide':'card',searchAttrs=lang==='de'?'rel="sponsored nofollow noopener" data-amz-slot="guide-callout"':`rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="${guide?'guide_exit':'product_card'}" data-amz-slot="guide-callout"`;
+ const drawerOpen=guide&&!compactCards?' open':'';
+ return `<section class="amazon-shopping${guide?' amazon-shopping-guide':''}${compactCards?' tds-cheat-grid-wrap':''}" id="amazon-shopping" data-amazon-shopping><header><h2>${guide?c.guideTitle:c.title}</h2><p class="amazon-market">${c.market}</p><p class="shop-disclosure">${esc(disclosure)}</p></header><div class="amazon-task-grid">${list.map(g=>{const d=c.tasks[g.slug],p=eligibleReference(lang,g.slug),queries=g.queries[lang==='de'?'de':'en'],bullets=cc.bullets[g.slug]||[];const primaryDE=!p?`<div class="tds-cheat-pick"><a class="button amz-cta" href="${esc(merchantURL(lang,queries[0][1]))}" ${searchAttrs} data-shopping-merchant>${esc(d.labels[0])} · ${esc(c.searchCTA)} ↗ *</a><p class="tds-ftc-micro">${esc(cc.ftc)}</p></div>`:'';const remainingQueries=!p?queries.slice(1):queries;const remainingOffset=!p?1:0;const modelExtra=p?`<p class="tds-cheat-detail-copy">${esc(p[lang].detail)}</p><p class="amazon-model-check">${esc(p[lang].check)}</p>${p.source?`<a class="amazon-manufacturer" href="${esc(p.source)}" rel="noopener">${c.source}</a>`:''}<p class="amazon-source-date">${c.checked}: <time datetime="${p.checked}">${p.checked}</time></p>`:'';return `<article class="amazon-task-card tds-cheat-card" data-amazon-task="${g.slug}"><span class="tds-cheat-kicker">${esc(cc.kicker)}</span><h3>${esc(g[lang].title)}</h3><ul class="tds-cheat-bullets">${bullets.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>${p?productCTAHTML(p,{lang,esc,placement,c,cc}):primaryDE}<details class="tds-cheat-details"${drawerOpen}><summary>${esc(cc.drawer)}</summary><div class="tds-cheat-drawer-body"><p class="amazon-task-use">${esc(d.use)}</p>${modelExtra}<div class="amazon-type-search"><h4>${p?c.alternatives:c.type}</h4><p>${c.typeNote}</p><div class="amazon-type-links">${remainingQueries.map(([,query],i)=>`<a class="button tds-secondary-btn" href="${esc(merchantURL(lang,query))}" ${searchAttrs} data-shopping-merchant>${esc(d.labels[i+remainingOffset])} · ${c.searchCTA}</a>`).join('')}</div></div><dl><div><dt>${c.check}</dt><dd>${esc(d.check)}</dd></div><div><dt>${c.skip}</dt><dd>${esc(d.skip)}</dd></div></dl></div></details>${!guide?`<a class="amazon-guide-link" href="${route(lang,'shop/'+g.slug)}">${lang==='zh'?'查看完整测量与选购指南':lang==='de'?'Maße und Kaufkriterien im Detail':'Read full measurements & buying checks'} →</a>`:''}</article>`;}).join('')}</div></section>`;
 }
 
 export function amazonShoppingText({lang,guides,guide=null}){

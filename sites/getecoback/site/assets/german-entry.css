@@ -6,7 +6,10 @@
 .cro-grid>div{min-width:0}.cro-grid h3{margin:.15rem 0;color:#1b493d;font-size:1rem}
 .cro-grid p,.cro-scenarios>p,.cro-room p{color:#263c36;line-height:1.45;margin:.45rem 0}
 .cro-scenarios a,.cro-room a{color:#124f41}
-.cro-cta,.cro-scenarios .cro-cta{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .75rem;border-radius:.35rem;background:#15513e;color:white!important;text-decoration:none;font-weight:650;box-sizing:border-box;margin:.25rem .5rem .25rem 0}
+.cro-cta,.cro-scenarios .cro-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1rem;border-radius:.5rem;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155!important;text-decoration:none;font-weight:600;box-sizing:border-box;margin:.25rem .5rem .25rem 0;transition:background-color .15s,border-color .15s}
+.cro-cta:hover,.cro-scenarios .cro-cta:hover{background:#f8fafc;border-color:#0a4d7a;color:#0a4d7a!important}
+a.cro-cta[href*="amazon.de"],.cro-scenarios a.cro-cta[href*="amazon.de"],a.winter-pick-cta[href*="amazon.de"]{border-color:#d97706;background:#d97706;color:#ffffff!important;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+a.cro-cta[href*="amazon.de"]:hover,.cro-scenarios a.cro-cta[href*="amazon.de"]:hover,a.winter-pick-cta[href*="amazon.de"]:hover{border-color:#b45309;background:#b45309;color:#ffffff!important}
 .cro-routes,.cro-tariffs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0;min-width:0}
 .cro-routes a,.cro-tariffs button{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%;padding:.4rem .75rem;border-radius:.35rem;border:1px solid #9bb2aa;background:white;color:#153c32!important;font:inherit;font-size:.88rem;line-height:1.25;text-align:left;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
 .cro-tariffs small{flex-basis:100%;font-size:.77rem;line-height:1.45}.cro-tariffs[hidden]{display:none}

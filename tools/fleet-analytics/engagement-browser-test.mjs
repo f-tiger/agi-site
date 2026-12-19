@@ -18,12 +18,13 @@ execFileSync('python3',[fileURLToPath(new URL('coverage.py',import.meta.url)),'-
 const real=process.env.FLEET_REAL_GTAG;
 const browser=await chromium.launch({headless:true,executablePath:process.env.WORKBENCH_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
 async function fixture(routePath, mode='normal') {
-  const context=await browser.newContext(),hits=[],errors=[];
+  const context=await browser.newContext(mode==='headless'?{}:{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}),hits=[],errors=[];
   await context.addInitScript(mode=>{
     Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});
     if(mode==='dnt')Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});
     if(mode==='gpc')Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});
     if(mode==='denied')localStorage.setItem(location.hostname==='thedollscout.com'?'tds_analytics_choice_v1':'fleet_ga4_choice_v1','denied');
+    if(mode==='opt_out')localStorage.setItem('analytics_opt_out','1');
     // Use the existing dismissed-promotion state so timed shopping overlays
     // do not intercept the analytics opt-out/regrant controls in clock tests.
     localStorage.setItem('eb_pu_seen',String(Date.now()));
@@ -122,8 +123,8 @@ try {
     assert.equal((await f.rows()).filter(x=>x[1]==='page_view').length,1,'Idle readers still count as one page view');
     await f.context.close();
   }
-  if(!real)for(const mode of ['denied','webdriver','dnt','gpc','qa','__qa','__ci','__probe','ci','verify','private','shield']) {
-    const route=mode==='private'?'/members':['qa','__qa','__ci','__probe','ci'].includes(mode)?'/article?'+mode+'=1':mode==='verify'?'/article?utm_source=verify':'/article';
+  if(!real)for(const mode of ['denied','opt_out','webdriver','headless','dnt','gpc','qa','__qa','__ci','__probe','ci','ci_audit','verify','private','shield']) {
+    const route=mode==='private'?'/members':['qa','__qa','__ci','__probe','ci','ci_audit'].includes(mode)?'/article?'+mode+'=1':mode==='verify'?'/article?utm_source=verify':'/article';
     const f=await fixture(route,mode);await f.page.clock.runFor(6000);await f.blur();
     assert.equal((await f.engage()).length,0,mode);assert.equal(await f.page.locator('iframe[title="Optional analytics"]').count(),0,mode);
     if(mode==='private')assert.equal(await f.page.locator('script[src*="engagement"]').count(),0);

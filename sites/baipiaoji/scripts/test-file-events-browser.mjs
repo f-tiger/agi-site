@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const origin='https://baipiaoji.com';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox']});
 try {
- const context=await browser.newContext();
+ const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
  await context.addInitScript(()=>{
   Object.defineProperty(navigator,'webdriver',{get:()=>false});
   window.actionCounts=[];window.bpjEv=(...args)=>window.actionCounts.push(args);

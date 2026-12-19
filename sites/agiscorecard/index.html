@@ -563,7 +563,7 @@
 <link rel="alternate" type="application/atom+xml" title="The AGI Scorecard" href="/feed.xml">
 <link rel="stylesheet" href="/community-assets/home.css?v=1">
 <script type="module" src="/community-assets/home.mjs?v=1"></script>
-<link rel="stylesheet" href="/home-focus/focus.css?v=20261219">
+<link rel="stylesheet" href="/home-focus/focus.css?v=20261219-r2">
 <script type="module" src="/home-focus/focus.js?v=1"></script>
 <!-- discovery-schema:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://agiscorecard.com/#publisher", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "logo": "https://agiscorecard.com/og-image.png"}, {"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "publisher": {"@id": "https://agiscorecard.com/#publisher"}}, {"@type": "WebPage", "@id": "https://agiscorecard.com/#webpage", "url": "https://agiscorecard.com/", "name": "AI Videos, Ideas & AGI Countdown | AGI Scorecard", "description": "Explore AI interviews and creator videos by work, learning, business and future forecasts. Read takeaways, watch originals, and track the AGI countdown and prediction evidence.", "inLanguage": "en", "isPartOf": {"@id": "https://agiscorecard.com/#website"}, "mainEntity": {"@id": "https://agiscorecard.com/#dataset"}}, {"@type": "Dataset", "@id": "https://agiscorecard.com/#dataset", "name": "AGI-2027 Thesis Tracker", "description": "It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities.", "url": "https://agiscorecard.com/", "dateModified": "2026-09-06", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://agiscorecard.com/#publisher"}, "isAccessibleForFree": true, "measurementTechnique": "Mean of the 8 verdict weights (supportive=1, unresolved/open/pending=0.5, refuted=0) x100. An editorial composite of the published verdicts, not a probability.", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/data.json"}]}, {"@type": "FAQPage", "@id": "https://agiscorecard.com/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What does the AGI Thesis Tracker measure?", "acceptedAnswer": {"@type": "Answer", "text": "It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities."}}, {"@type": "Question", "name": "Does 62.5/100 mean a 62.5% probability of AGI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each verdict has equal weight: supportive = 1, unresolved = 0.5 and refuted = 0. The mean is multiplied by 100. This is an editorial composite, not a probability forecast or a finding that AGI has arrived."}}, {"@type": "Question", "name": "How can I reproduce or cite the score?", "acceptedAnswer": {"@type": "Answer", "text": "Read predictions and thesisTracker in data.json, recompute the published weights, and inspect index-history.json for past readings. Cite AGI Scorecard, the ledger date 2026-09-06 and the original data URL. The dataset is CC BY 4.0; a site redesign date is not an evidence date."}}, {"@type": "Question", "name": "Does the AGI countdown reaching zero mean AGI has arrived?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts down to January 1, 2027 at 00:00 UTC, the start of the observation window, not a promised AGI arrival. Our deadline for judging the by-end-of-2027 prediction is January 1, 2028, and still requires public evidence."}}, {"@type": "Question", "name": "How can I vote on when AGI arrives?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a time window below the homepage countdown to see your prediction type and historical answers, then copy, share or save your prediction on this device. No account is needed. Counts are answers, may repeat, and are not unique people or a representative survey."}}]}]}</script>
@@ -585,9 +585,9 @@
 <article class="home-builder-card home-builder-primary">
 <p class="home-siteready-label">SiteReady AI · Accessibility &amp; AI Search Pre-Scan</p>
 <h2 id="home-siteready-title">Audit any website’s DOM &amp; llms.txt readiness</h2>
-<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_hero">
+<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_hero" data-slot-position="agi_hero" onsubmit="var i=this.querySelector('[name=url]');if(i&&i.value.trim()&&!/^https?:\/\//i.test(i.value.trim()))i.value='https://'+i.value.trim();">
 <label class="home-builder-label" for="agi-siteready-url">Public website URL</label>
-<div class="home-builder-row"><input id="agi-siteready-url" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="home_scanner"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">Scan DOM &amp; llms.txt ↗</button></div>
+<div class="home-builder-row"><input id="agi-siteready-url" type="text" inputmode="url" name="url" required placeholder="yourdomain.com (auto-adds https://)" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="home_scanner"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">Scan DOM &amp; llms.txt ↗</button></div>
 </form>
 <nav class="home-bofu-strip" data-rsi-sr-bofu-bridge="1" aria-label="BOFU Compliance and AI-Readiness Direct Checkers"><span class="home-bofu-kicker">Direct checkers:</span><a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" data-siteready-cta="agi_hero">EU Battery Passport DPP GS1 QR · 2027-02-18 ↗</a><a href="https://siteready.agiscorecard.com/bfsg-accessibility-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">BFSG / WCAG 2.2 AA Checker ↗</a><a href="https://siteready.agiscorecard.com/ai-agent-readiness-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">AI Agent Readiness &amp; CI Action ↗</a><a href="https://siteready.agiscorecard.com/llms-txt-generator" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Nov 2026 llms.txt v2.1 Generator ↗</a></nav>
 <p class="home-builder-note">Covers ~35% automated WCAG 2.2 AA DOM checks + sanitized llms.txt v2.1 generator; developer tool, not legal advice. <a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=home_scanner&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Open full scanner ↗</a></p>
@@ -647,52 +647,52 @@
         </thead>
         <tbody>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">2025/26</td>
-            <td>Models outpace college graduates across knowledge work</td>
-            <td style="color:var(--muted); font-size:12px;">Frontier models at ~83% on knowledge-work benchmarks; agent products in production</td>
-            <td><span class="conf-badge conf-high">✓ On track</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">2025/26</td>
+            <td data-label="Prediction">Models outpace college graduates across knowledge work</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Frontier models at ~83% on knowledge-work benchmarks; agent products in production</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ On track</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> ~83% on GDPval-style knowledge work and ~80% on SWE-Bench Pro; agent products in production. Drop-in reliability without supervision still lags the benchmarks.</p><p><span class='pd-label'>Flips if</span> Capability plateaus below skilled-graduate level, or production agent adoption stalls on reliability.</p><p><span class='pd-label'>Sources</span> <a href='https://openai.com/index/gdpval/' target='_blank' rel='noopener'>GDPval (OpenAI)</a> · <a href='https://www.swebench.com' target='_blank' rel='noopener'>SWE-bench</a></p><p><a href='/can-ai-replace-knowledge-workers'>Full verdict: Can AI replace knowledge workers? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">~0.5 OOM/yr</td>
-            <td>Compute + algorithmic scaling continues at trend</td>
-            <td style="color:var(--muted); font-size:12px;">One-year retrospectives find the pace roughly supported by evidence</td>
-            <td><span class="conf-badge conf-high">✓ Holding</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">~0.5 OOM/yr</td>
+            <td data-label="Prediction">Compute + algorithmic scaling continues at trend</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">One-year retrospectives find the pace roughly supported by evidence</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ Holding</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Effective compute has roughly held the ~0.5 OOM/yr pace; gains increasingly come from reasoning, tools and agents (unhobbling), not just raw scale.</p><p><span class='pd-label'>Flips if</span> A sustained multi-year drop below ~0.5 OOM/yr — most plausibly via a capex pullback.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/trends' target='_blank' rel='noopener'>Epoch AI — Trends in AI</a></p><p><a href='/is-ai-compute-still-scaling'>Full verdict: Is AI compute still scaling? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">$500B/yr</td>
-            <td>Massive AI capex acceleration</td>
-            <td style="color:var(--muted); font-size:12px;">Investment exceeding projections; accelerating faster than forecast</td>
-            <td><span class="conf-badge conf-high">✓ Exceeded</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">$500B/yr</td>
+            <td data-label="Prediction">Massive AI capex acceleration</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Investment exceeding projections; accelerating faster than forecast</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ Exceeded</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Investment exceeded the essay's projections — his most vindicated call. The caveat: revenue lags the spend, which is the bear case to watch.</p><p><span class='pd-label'>Watch</span> The revenue-vs-capex gap — a funding pullback would slow the compute trend for financial reasons.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/topics/finances' target='_blank' rel='noopener'>Epoch AI — Finances of AI</a></p><p><a href='/ai-capex-trillion-dollar'>Full verdict: Did AI capex hit trillion-dollar scale? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">—</td>
-            <td>Open-source fades; proprietary algorithms create a durable US moat</td>
-            <td style="color:var(--muted); font-size:12px;">Epoch ECI in Jan–May 2026: about a 4-month average gap</td>
-            <td><span class="conf-badge" style="background:rgba(224,85,85,0.12); color:var(--danger);">✗ Wrong</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">—</td>
+            <td data-label="Prediction">Open-source fades; proprietary algorithms create a durable US moat</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Epoch ECI in Jan–May 2026: about a 4-month average gap</td>
+            <td data-label="Verdict"><span class="conf-badge" style="background:rgba(224,85,85,0.12); color:var(--danger);">✗ Wrong</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Epoch ECI, Jan 1–May 28, 2026: about 4 months on average, or about 6 under a stricter comparison. Epoch revised the ECI method on Nov 4, without re-estimating this gap in that publication.</p><p><span class='pd-label'>Flips back if</span> Reopen if the open-weight gap widens beyond about 18 months for two consecutive frontier generations.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/data-insights/open-closed-eci-gap' target='_blank' rel='noopener'>Epoch AI: study and observed window</a></p><p><a href='/did-open-source-ai-fade'>Full verdict: Did open-source AI fade? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">2027</td>
-            <td>AGI: models do the work of an AI researcher/engineer</td>
-            <td style="color:var(--muted); font-size:12px;">November research evidence reviewed. Verdict remains Open.</td>
-            <td><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">2027</td>
+            <td data-label="Prediction">AGI: models do the work of an AI researcher/engineer</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">November research evidence reviewed. Verdict remains Open.</td>
+            <td data-label="Verdict"><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> METR measured research-related tasks on Nov 20. FRI compared benchmark and laboratory evidence on Nov 24. This review leaves the claim Open under the published criteria.</p><p><span class='pd-label'>Resolves</span> By January 1, 2028, under the published Right, Partial and Wrong criteria for autonomous AI research.</p><p><a href='/will-agi-arrive-2027'>Full verdict: Will AGI arrive by 2027? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">2027/28</td>
-            <td>US government launches formal AGI project</td>
-            <td style="color:var(--muted); font-size:12px;">National-security involvement growing; no formal Project announced</td>
-            <td><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">2027/28</td>
+            <td data-label="Prediction">US government launches formal AGI project</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">National-security involvement growing; no formal Project announced</td>
+            <td data-label="Verdict"><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> National-security involvement is growing (export controls, lab security requirements, defense interest) but no centralized, Manhattan-Project-style effort exists.</p><p><span class='pd-label'>Resolves</span> By 2027/28. The open-source verdict weakens its premise: diffused capability undercuts the case for a single Project.</p><p><a href='/will-the-us-government-build-agi'>Full verdict: Will the US government build AGI? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">2027–29</td>
-            <td>Intelligence explosion: decade of progress in 1 year</td>
-            <td style="color:var(--muted); font-size:12px;">Too early to grade</td>
-            <td><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">2027–29</td>
+            <td data-label="Prediction">Intelligence explosion: decade of progress in 1 year</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Too early to grade</td>
+            <td data-label="Verdict"><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Why pending</span> Its trigger — AI autonomously doing AI research — hasn't been demonstrated, and the 2027–29 window hasn't arrived. Not enough evidence to grade either way.</p><p><a href='/intelligence-explosion-2027'>Full analysis: Will there be an intelligence explosion? →</a></p></td></tr>
           <tr class="pred-row" onclick="togglePred(this)">
-            <td class="pred-year">2030s</td>
-            <td>Superintelligence; decisive geopolitical advantage</td>
-            <td style="color:var(--muted); font-size:12px;">Too early to grade</td>
-            <td><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
+            <td class="pred-year" data-label="Target">2030s</td>
+            <td data-label="Prediction">Superintelligence; decisive geopolitical advantage</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Too early to grade</td>
+            <td data-label="Verdict"><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
           <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Why pending</span> Downstream of AGI and an intelligence explosion, neither of which has occurred. The furthest-out claim on the scorecard.</p><p><a href='/will-there-be-superintelligence'>Full analysis: Will there be superintelligence? →</a></p></td></tr>
         </tbody>
       </table>
@@ -775,7 +775,9 @@
 
   <!-- SITE DIRECTORY (IA: 3 sections + zh — so nobody gets lost) -->
   <!-- earn-discovery:start --><aside aria-label="Earn with AI: video project library" style="max-width:960px;margin:28px auto;padding:24px;border:1px solid #32323c;background:#14141a;color:#eeeeF4;border-radius:12px"><h2 style="font-size:24px;margin:0 0 10px"><a href="/earn" style="color:#a69bff">Earn with AI: video project library</a></h2><p style="margin:0">Sourced tutorials, practical project briefs and costs that include your time. Watch free and export a delivery plan.</p></aside><!-- earn-discovery:end -->
-<div id="directory" style="max-width:960px; margin:0 auto 2rem; padding:0 1rem;">
+<details id="directory" class="agi-fold-wall">
+  <summary>Browse full site directory (40+ research guides, free tools &amp; 13F trackers)</summary>
+  <div class="agi-fold-body">
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px;">
       <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
         <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📊 Research</div>
@@ -842,6 +844,7 @@
       </div>
     </div>
   </div>
+</details>
 
   <!-- MILESTONE CARDS -->
   <div class="milestones-grid">
@@ -1008,39 +1011,39 @@
         </thead>
         <tbody>
           <tr>
-            <td style="font-weight:500;">Elon Musk <span style="color:var(--muted); font-size:11px;">(xAI)</span></td>
-            <td class="pred-year">By end of 2026</td>
-            <td style="color:var(--muted); font-size:12px;">Most aggressive</td>
+            <td data-label="Forecaster" style="font-weight:500;">Elon Musk <span style="color:var(--muted); font-size:11px;">(xAI)</span></td>
+            <td data-label="AGI timeline" class="pred-year">By end of 2026</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Most aggressive</td>
           </tr>
           <tr style="background: rgba(124,106,245,0.08);">
-            <td style="font-weight:600; color:var(--accent);">Leopold Aschenbrenner</td>
-            <td class="pred-year">2027 "strikingly plausible"</td>
-            <td style="color:var(--accent); font-size:12px; font-weight:500;">This scorecard</td>
+            <td data-label="Forecaster" style="font-weight:600; color:var(--accent);">Leopold Aschenbrenner</td>
+            <td data-label="AGI timeline" class="pred-year">2027 "strikingly plausible"</td>
+            <td data-label="Camp" style="color:var(--accent); font-size:12px; font-weight:500;">This scorecard</td>
           </tr>
           <tr>
-            <td style="font-weight:500;">Demis Hassabis <span style="color:var(--muted); font-size:11px;">(DeepMind)</span></td>
-            <td class="pred-year">~50% by 2030</td>
-            <td style="color:var(--muted); font-size:12px;">Lab leader, cautious</td>
+            <td data-label="Forecaster" style="font-weight:500;">Demis Hassabis <span style="color:var(--muted); font-size:11px;">(DeepMind)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~50% by 2030</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Lab leader, cautious</td>
           </tr>
           <tr>
-            <td style="font-weight:500;">Samotsvety <span style="color:var(--muted); font-size:11px;">(pro forecasters)</span></td>
-            <td class="pred-year">~28% by 2030</td>
-            <td style="color:var(--muted); font-size:12px;">Best track record</td>
+            <td data-label="Forecaster" style="font-weight:500;">Samotsvety <span style="color:var(--muted); font-size:11px;">(pro forecasters)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~28% by 2030</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Best track record</td>
           </tr>
           <tr>
-            <td style="font-weight:500;">Metaculus community <span style="color:var(--muted); font-size:11px;">(~2,000 forecasters)</span></td>
-            <td class="pred-year">25% by 2029 · 50% by 2033</td>
-            <td style="color:var(--muted); font-size:12px;">Crowd consensus</td>
+            <td data-label="Forecaster" style="font-weight:500;">Metaculus community <span style="color:var(--muted); font-size:11px;">(~2,000 forecasters)</span></td>
+            <td data-label="AGI timeline" class="pred-year">25% by 2029 · 50% by 2033</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Crowd consensus</td>
           </tr>
           <tr>
-            <td style="font-weight:500;">Andrej Karpathy <span style="color:var(--muted); font-size:11px;">(ex-OpenAI)</span></td>
-            <td class="pred-year">~A decade out</td>
-            <td style="color:var(--muted); font-size:12px;">Architecture skeptic</td>
+            <td data-label="Forecaster" style="font-weight:500;">Andrej Karpathy <span style="color:var(--muted); font-size:11px;">(ex-OpenAI)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~A decade out</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Architecture skeptic</td>
           </tr>
           <tr>
-            <td style="font-weight:500;">AI researcher survey <span style="color:var(--muted); font-size:11px;">(2,778 respondents)</span></td>
-            <td class="pred-year">50% by 2047</td>
-            <td style="color:var(--muted); font-size:12px;">Academic median</td>
+            <td data-label="Forecaster" style="font-weight:500;">AI researcher survey <span style="color:var(--muted); font-size:11px;">(2,778 respondents)</span></td>
+            <td data-label="AGI timeline" class="pred-year">50% by 2047</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Academic median</td>
           </tr>
         </tbody>
       </table>
@@ -1063,7 +1066,9 @@
 <div class="discovery-question"><h3 class="faq-q">Does the AGI countdown reaching zero mean AGI has arrived?</h3><p>No. It counts down to January 1, 2027 at 00:00 UTC, the start of the observation window, not a promised AGI arrival. Our deadline for judging the by-end-of-2027 prediction is January 1, 2028, and still requires public evidence.</p></div>
 <div class="discovery-question"><h3 class="faq-q">How can I vote on when AGI arrives?</h3><p>Choose a time window below the homepage countdown to see your prediction type and historical answers, then copy, share or save your prediction on this device. No account is needed. Counts are answers, may repeat, and are not unique people or a representative survey.</p></div>
 <!-- discovery-faq:end -->
-    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+    <details class="agi-fold-wall">
+      <summary>Explore 60+ AGI &amp; prediction question guides</summary>
+      <div class="agi-fold-body" style="display:flex; flex-wrap:wrap; gap:8px;">
       <a href="/agi-questions" style="font-size:12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:6px 12px; font-weight:600;">📋 All AGI questions, answered →</a>
       <a href="/was-aschenbrenner-right" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Was Aschenbrenner right?</a>
       <a href="/will-agi-arrive-2027" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will AGI arrive by 2027?</a>
@@ -1125,7 +1130,8 @@
       <a href="/musk-vs-hassabis-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Musk vs Hassabis</a>
       <a href="/karpathy-vs-altman-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Karpathy vs Altman</a>
       <a href="/for-agents" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Data for AI agents</a>
-    </div>
+      </div>
+    </details>
   </div>
 
   <!-- EXPLORE THE AI-AGENT STACK (internal-link hub → subdomain tools: passes authority + funnels the AI-curious) -->
@@ -1134,7 +1140,9 @@
       <h2 class="section-title" style="font-size:1rem;">Explore the AI-agent stack</h2>
     </div>
     <p style="font-size:13px; color:var(--muted); margin:-6px 0 14px; max-width:640px;">Plain-English references and free tools we build for the AI-agent era.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <details class="agi-fold-wall">
+      <summary>Open 12 AI-agent stack essays &amp; subdomain tools</summary>
+      <div class="agi-fold-body" style="display:flex; flex-wrap:wrap; gap:8px;">
       <a href="/justin-sun-2013-bitcoin-story" onclick="gtag('event','explore_click',{label:'sun2013'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🔍 Justin Sun's 2013 Bitcoin story — how much is verified?</a>
       <a href="/what-is-b-ai" onclick="gtag('event','explore_click',{label:'whatisbai'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🤖 What is B.AI? Sun's AI relay, audited</a>
       <a href="/do-ai-trading-agents-work" onclick="gtag('event','explore_click',{label:'doaitrading'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">📉 Do AI trading agents make money?</a>
@@ -1147,7 +1155,8 @@
       <a href="https://tools.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'tools'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🛠 Free tools — schema, robots.txt, sitemap, MCP config</a>
       <a href="https://mcppulse.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'mcppulse'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">⚡ MCP Pulse — health-check an MCP server</a>
       <a href="https://agentready.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'agentready'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🛒 AgentReady — is your store visible to AI shoppers?</a>
-    </div>
+      </div>
+    </details>
   </div>
 
   <!-- NEWSLETTER -->

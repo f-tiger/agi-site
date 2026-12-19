@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {campaignFields,validatedCampaign} from './campaign.mjs';
-import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface} from './business.mjs';
+import {businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface,shouldAllowGa4,contentGroupFor,keyConversionAction,cleanPublicDomain} from './business.mjs';
 import {affiliateAction,outboundAction,bpjOutboundAction,legacyEvent} from './legacy.mjs';
 import {analyticsResponse,isAnalyticsPath} from './edge.mjs';
 
@@ -38,8 +38,8 @@ test('One merchant click classification, no raw URLs, arbitrary merchants or pur
 const consentSource=fs.readFileSync(new URL('./consent.mjs',import.meta.url),'utf8').replace(/^const \{[^}]+\} = await import\([^\n]+\);\n/gm,'');
 const registry=JSON.parse(fs.readFileSync(new URL('./registry.json',import.meta.url),'utf8'));
 const allowed=Object.fromEntries(Object.values(registry).flatMap(site=>site.hosts.map(host=>[host,site.id])));
-function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',title='Public title',exclude=''}={}) {
- const listeners={},clicks=[],elements=[],posts=[],cookies=[],store=new Map(choice?[['fleet_ga4_choice_v1',choice]]:[]);
+function fixture({choice='',optOut='',query='',privacy={},host='getecoback.com',path='/',title='Public title',exclude=''}={}) {
+ const listeners={},clicks=[],elements=[],posts=[],cookies=[],store=new Map([...(choice?[['fleet_ga4_choice_v1',choice]]:[]),...(optOut?[['analytics_opt_out',optOut]]:[])]);
  const on=(name,fn)=>{(listeners[name]??=[]).push(fn);};
  const element=tag=>{const e={tag,dataset:{},children:[],hidden:false,append(...v){this.children.push(...v);},setAttribute(){},addEventListener(n,f){this[n]=f;},querySelector(){return this.children.find(x=>x.tag==='button');},focus(){},remove(){this.removed=true;}};if(tag==='iframe')e.contentWindow={postMessage:(d,origin)=>posts.push({d,origin})};elements.push(e);return e;};
  const script={dataset:{ga4Id:allowed[host]||'G-E2V0Q9SJ9V',ga4Host:host,ga4Page:'https://'+host+path,ga4Title:title,...(exclude?{ga4Exclude:exclude}:{})},src:'https://'+host+'/analytics-assets/consent.mjs?v=test'};
@@ -49,7 +49,7 @@ function fixture({choice='',query='',privacy={},host='getecoback.com',path='/',t
  const window={addEventListener:on,dataLayer:[],dispatchEvent:e=>{if(e.type==='fleet:funnel')funnels.push(e.detail);return true;}};window.self=window;window.top=window;
  window.gtag=function(){window.dataLayer.push(arguments);};
  const firstParty=[];const original=window.gtag;window.gtag=function(){firstParty.push(Array.from(arguments));original(...arguments);};
- const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface,allowed,affiliateAction,outboundAction,bpjOutboundAction,legacyEvent};
+ const context={window,document,location:new URL('https://'+host+path+query),navigator:privacy,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},URL,URLSearchParams,Date,Set,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail;}},installPublicEngagement:()=>{},campaignFields,businessEvent,publicAccountEntryPath,funnelName,bridgeTarget,sitereadySurface,shouldAllowGa4,contentGroupFor,keyConversionAction,cleanPublicDomain,allowed,affiliateAction,outboundAction,bpjOutboundAction,legacyEvent};
  vm.runInNewContext(consentSource.replaceAll('new URL(import.meta.url).search',"'?v=test'"),context);
  const frame=()=>elements.filter(e=>e.tag==='iframe'&&!e.removed).at(-1);
  const emit=(n,e)=>{for(const f of listeners[n]||[])f(e);};
@@ -268,3 +268,68 @@ test('SiteReady audit CTA and BPJ partner outbound clicks require trusted intera
  assert.equal(businessEvent('baipiaoji.com', '/submit.html', {name:'siteready:evil'}, allowed), null);
  assert(!JSON.stringify(bpj.posts).includes('SECRET'));
 });
+
+test('Net-funnel GA4 guard blocks preview hosts, headless UAs, ?ci_audit=1, and analytics_opt_out=1', () => {
+ for (const host of ['localhost', '127.0.0.1', 'aiyangmao.pages.dev', 'preview.pages.dev', 'staging.workers.dev']) {
+  assert.equal(shouldAllowGa4({hostname: host, expectedHost: host, id: 'G-H79D948F4Z', allowed, strictRegistry: true}), false, host);
+  assert.equal(fixture({host}).frame(), undefined, host);
+ }
+ for (const ua of [
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36',
+  'Mozilla/5.0 Playwright/1.49',
+  'Mozilla/5.0 Puppeteer/23.0',
+  'Mozilla/5.0 PhantomJS/2.1.1',
+ ]) {
+  assert.equal(fixture({host:'baipiaoji.com', privacy:{userAgent:ua}}).frame(), undefined, ua);
+ }
+ assert.equal(fixture({host:'baipiaoji.com', query:'?ci_audit=1'}).frame(), undefined);
+ assert.equal(fixture({host:'baipiaoji.com', optOut:'1'}).frame(), undefined);
+ assert.equal(shouldAllowGa4({hostname:'baipiaoji.com', expectedHost:'baipiaoji.com', id:'G-H79D948F4Z', allowed, userAgent:'Mozilla/5.0 Chrome/142.0', strictRegistry:true}), true);
+ assert.equal(contentGroupFor('baipiaoji.com', '/c/coding'), 'ai_quota_hub');
+ assert.equal(contentGroupFor('baipiaoji.com', '/manju/'), 'zhenxuan_drama');
+ assert.equal(contentGroupFor('baipiaoji.com', '/en/ai-video/'), 'zhenxuan_drama');
+ assert.equal(contentGroupFor('baipiaoji.com', '/studio/pdf-tools'), 'bpj_studio');
+ const f = fixture({host:'baipiaoji.com', path:'/manju/'}); f.handshake();
+ assert.equal(f.posts.find(x => x.d.type === 'fleet-ga4-page').d.data.contentGroup, 'zhenxuan_drama');
+});
+
+test('Four standardized GA4 key conversion events require human interaction and emit sanitized params', () => {
+ assert.deepEqual(
+  businessEvent('baipiaoji.com', '/c/coding.html', {name:'key:siteready_audit_launch:homepage_launchpad:siteready.agiscorecard.com'}, allowed),
+  {name:'siteready_audit_launch', content_group:'ai_quota_hub', source_page:'/c/coding', target_domain:'siteready.agiscorecard.com', slot_position:'homepage_launchpad', human_verified:'yes', repeat:true}
+ );
+ assert.deepEqual(
+  businessEvent('baipiaoji.com', '/c/api', {name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}, allowed),
+  {name:'tool_submit_verified', content_group:'ai_quota_hub', source_page:'/c/api', target_domain:'baipiaoji.com', slot_position:'submit_drawer', human_verified:'yes', repeat:true}
+ );
+ assert.deepEqual(
+  businessEvent('baipiaoji.com', '/submit.html', {name:'key:fast_track_checkout_click:submit_page:creem.io'}, allowed),
+  {name:'fast_track_checkout_click', content_group:'maker_funnel', source_page:'/submit', target_domain:'creem.io', slot_position:'submit_page', human_verified:'yes', repeat:true}
+ );
+ assert.deepEqual(
+  businessEvent('baipiaoji.com', '/coding-quota-board.html', {name:'key:quota_vendor_outbound:quota_board:cursor.com'}, allowed),
+  {name:'quota_vendor_outbound', content_group:'ai_quota_hub', source_page:'/coding-quota-board', target_domain:'cursor.com', slot_position:'quota_board', human_verified:'yes', repeat:true}
+ );
+ // Reject private routes, evil slots, localhost/IP target domains, and unverified synthetic dispatches
+ assert.equal(businessEvent('baipiaoji.com', '/account', {name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}, allowed), null);
+ assert.equal(businessEvent('baipiaoji.com', '/', {name:'key:tool_submit_verified:evil_slot:baipiaoji.com'}, allowed), null);
+ assert.equal(businessEvent('baipiaoji.com', '/', {name:'key:quota_vendor_outbound:product_card:127.0.0.1'}, allowed), null);
+ assert.equal(keyConversionAction('quota_vendor_outbound', {targetDomain:'http://localhost:3000', slotPosition:'product_card'}), null);
+
+ const bpj = fixture({host:'baipiaoji.com', path:'/c/coding.html'}); bpj.handshake();
+ const keyPosts = () => bpj.posts.filter(x => x.d.type === 'fleet-ga4-business' && x.d.detail.name.startsWith('key:')).map(x => x.d.detail.name);
+ // Pre-interaction synthetic dispatch of tool_submit_verified is blocked
+ bpj.emit('fleet:business', {detail:{name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}});
+ assert.deepEqual(keyPosts(), []);
+ bpj.interact();
+ bpj.emit('fleet:business', {detail:{name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}});
+ bpj.sitereadyClick({surface:'bpj_launchpad', href:'https://siteready.agiscorecard.com/?url=https%3A%2F%2Fexample.com&utm_source=bpj&utm_medium=prescan'});
+ bpj.outboundClick({href:'https://cursor.com/pricing', dataTool:'cursor', dataSlot:'quota_board'});
+ assert.deepEqual(keyPosts(), [
+  'key:tool_submit_verified:submit_drawer:baipiaoji.com',
+  'key:siteready_audit_launch:homepage_launchpad:siteready.agiscorecard.com',
+  'key:quota_vendor_outbound:quota_board:cursor.com',
+ ]);
+ assert.deepEqual(campaignFields('?utm_source=bpj&utm_medium=prescan'), {campaign_source:'bpj', campaign_medium:'prescan'});
+});
+

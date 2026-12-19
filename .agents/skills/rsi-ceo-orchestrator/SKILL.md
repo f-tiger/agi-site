@@ -16,14 +16,16 @@ Activate this skill whenever running a `MOSS-CEO` (`opc-moss`) autonomous sessio
 
 ## 2. Deterministic 4-Step Daily RSI Execution Loop
 
-### Step A — Run Deterministic RSI Telemetry & Surgery Compilation (`< 3s`, offline-safe)
+### Step A — Run Deterministic RSI Telemetry, Multi-Viewport Customer UX & Surgery Compilation
 ```bash
+python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode live --write >/dev/null
 python3 tools/fleet/opc_cro_ops_audit.py --write >/dev/null
 python3 tools/fleet/opc_rsi_pain_miner.py --write
 python3 tools/fleet/opc_rsi_evolution.py --evolve --write
 python3 tools/fleet/opc_rsi_org_factory.py --sync-org --write
 ```
-Inspect `data/rsi-company/daily-execution-dag.json` and `docs/opc-rsi-active-surgery.md` to get the ranked Top-1 / Top-2 `CashEVScore` surgeries and exact specialist subagent payloads.
+Also load skill `customer-ux-visual-audit` so MOSS inspects Desktop (`1440px`), Mobile Web (`375px`), and App WebView (`360px`) rendering directly and auto-provisions Cloudflare Turnstile / Pages env vars / Creem live SKU parity without waiting on manual Chairman setup.
+Inspect `data/opc-customer-ux-audit.json`, `data/rsi-company/daily-execution-dag.json`, and `docs/opc-rsi-active-surgery.md` to get the ranked Top-1 / Top-2 `CashEVScore` surgeries and exact specialist subagent payloads.
 
 ### Step B — Dynamically Spawn & Orchestrate Company Subagents
 1. Read `subagent_definitions` from `data/rsi-company/daily-execution-dag.json`.

@@ -29,7 +29,7 @@ export function probeHeaders(purpose = 'release verification', extra = {}) {
 }
 
 const PROBE_UA = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci/i;
-const PROBE_QUERY = ['__probe', '__qa', '__ci', 'qa', 'ci'];
+const PROBE_QUERY = ['__probe', '__qa', '__ci', 'qa', 'ci', 'ci_audit'];
 
 export function isProbeRequest(request) {
   const h = request.headers;

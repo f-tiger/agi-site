@@ -23,7 +23,7 @@ function destination(href,label){
  if(u.hash){const html=fs.readFileSync(fileFor(href),'utf8'),id=decodeURIComponent(u.hash.slice(1));check(html.includes('id="'+id+'"')||html.includes("id='"+id+"'"),label+' fragment exists: '+u.hash);}
 }
 async function fixture(browser,{width=390,mode='qa',javaScriptEnabled=true}={}){
- const context=await browser.newContext({javaScriptEnabled,viewport:{width,height:900},serviceWorkers:'block'});
+ const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', javaScriptEnabled,viewport:{width,height:900},serviceWorkers:'block'});
  const events=[],google=[],errors=[],missing=[],merchants=[],navigations=[];
  await context.addInitScript(mode=>{
   Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});

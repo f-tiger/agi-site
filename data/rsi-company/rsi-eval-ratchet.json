@@ -101,6 +101,69 @@
       "check_type": "must_contain",
       "pattern": "严禁向董事长发送手工回帖作业",
       "rationale": "Chairman directive: never push non-automatable manual Reddit/HN reply homework to Telegram; convert discovered domains automatically via /check/<domain> IndexNow & UWG-safe lead pipeline."
+    },
+    {
+      "rule_id": "RATCHET-012",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet-analytics/business.mjs",
+      "check_type": "must_contain",
+      "pattern": "ci_audit",
+      "rationale": "Net-funnel GA4 guard must permanently block ?ci_audit=1 and headless Playwright probes from contaminating production analytics."
+    },
+    {
+      "rule_id": "RATCHET-013",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_contain",
+      "pattern": "annotateResponsiveTables",
+      "rationale": "Wide comparison tables across baipiaoji.com must always receive build-time data-label attributes for <768px vertical-card adaptation."
+    },
+    {
+      "rule_id": "RATCHET-014",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/assets/site-shell.js",
+      "check_type": "must_not_contain",
+      "pattern": "fasttrack19",
+      "rationale": "Post-mortem SKU parity guard: submit drawer and fast-track CTAs must align with active live Creem SKU ($29 fasttrack29 / prod_5wDp6TvjQW1lnPSMG8yypV)."
+    },
+    {
+      "rule_id": "RATCHET-015",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_customer_ux_probe.mjs",
+      "check_type": "must_contain",
+      "pattern": "app_webview_360",
+      "rationale": "Multi-viewport Customer UX auditor must permanently inspect Desktop 1440px, Mobile Web 375px, and In-App WebView 360px."
+    },
+    {
+      "rule_id": "RATCHET-016",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-moss-ceo-automation.md",
+      "check_type": "must_contain",
+      "pattern": "opc_customer_ux_audit.py",
+      "rationale": "MOSS-CEO must autonomously run Web/Mobile/App-WebView customer UX audits and cloud provisioning without waiting on manual Chairman screenshots."
+    },
+    {
+      "rule_id": "RATCHET-017",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-ic-supervisor-automation.md",
+      "check_type": "must_contain",
+      "pattern": "opc_customer_ux_audit.py",
+      "rationale": "22:00 IC Supervisor must audit customer UX/mobile/config-drift findings and forbid rubber-stamp Grade A while P0 UX defects remain open."
+    },
+    {
+      "rule_id": "RATCHET-018",
+      "added_in_round": "v34-customer-ux-and-net-funnel",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "docs/opc-daily-automation.md",
+      "check_type": "must_contain",
+      "pattern": "opc_customer_ux_audit.py",
+      "rationale": "07:00 Morning CRO must run multi-viewport Web/Mobile/App-WebView UX checks before & after UI ships and auto-provision Cloudflare/Creem configs."
     }
   ]
 }

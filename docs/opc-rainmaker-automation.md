@@ -28,9 +28,11 @@
 
 ### Step 1：双仓同步 + 读取 L4 MOSS 战略宪章 + 自动 CRO 运营漏损复盘 + 刷新社区实战台与飞轮侦察
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，**优先读取 `data/opc-moss-charter.json`、`data/opc-moss-watchdog.json` 与 `docs/opc-eval-scorecard.md`**，严格按照 MOSS 设定的 5 大引擎算力配权（`engine_allocation`）、`chamber_overrides.rainmaker_focus_override` 及 Gap-to-Industry 排名最高的商业化断层分配调研优先级（含 Top-2 业界打法 / Top-2 内部避坑记忆；每季度末按 `next_review_due` 核校 `data/opc-eval/benchmarks/industry-targets.json`），并及时消除看门狗报出的任何漂移项；
-2. **强制执行全自动 5 引擎 CRO 运营数据复盘与漏斗扫描（彻底根除“靠董事长手动截图才发现问题”）**：
+2. **强制执行全自动 5 引擎多端客户视角视觉 UX 巡检 + CRO 运营漏损复盘（彻底根除“靠董事长手动截图与手动配后台才发现问题”）**：
+   `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode live --write >/dev/null`
    `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null`
-   立即读取 `data/opc-cro-ops-audit.json` 与 `docs/opc-cro-ops-review.md`，重点核查：
+   立即读取 `data/opc-customer-ux-audit.json`、`docs/opc-customer-ux-review.md`、`data/opc-cro-ops-audit.json` 与 `docs/opc-cro-ops-review.md`，重点核查：
+   - **Web（`1440px`）+ Mobile Web（`375px`）+ App WebView（`360px`）客户视角体检**：横向溢出、顶栏折行/收银页外泄、CTA 色彩稀释、网格缺口、9:16 空白框、`<16px` iOS 放大输入、`<44px` 触控热区、`/submit` `noindex` 防垃圾指纹、Playwright 零 GA4 污染以及 Cloudflare Turnstile / Creem SKU 配置漂移；
    - 最近 5 条 Shorts 落地页是否全量直达 `/dp/`、`/go.html` 是否同步最新爆款并做永久置顶防滚落、`apply_winter_cro_v3.py` 德语 `ß` `casefold` 是否完好、以及 `daily_ecoback_short.yml` 发稿后 `deploy-getecoback.yml` 是否出现黑窗失败；
    - 5 引擎转化漏损队列（`auto_cro_actions`：`P0` 优先 > `P1` 高赔率），同时将可选外部 Token 过期项（如 `TIKTOK_REFRESH_TOKEN` / `youtube.force-ssl`）归类至非阻塞加分栏，绝不以此为由停摆；
 3. 运行只读 5 引擎社区雷达（自动过滤 22 家巨头、抓取 HN/Radar 黄金 6h/48h 窗口并水合本周真实数据木马长帖）与 **V33.2 RSI 买方 1cm 痛点雷达**（通过 AST/HTML 探针自动剥离 `resolved_in_code` 已完工项并锁定 `deferred_open_bet_cooldown` 7 天开放赌注观察冷却期）：

@@ -333,6 +333,36 @@
       "applicability_constraints": "Any lowering of verifier thresholds triggers immediate suspected_threshold_tampering_72h alert and REVERT_REQUIRED.",
       "verified_sources": ["tools/verify_getecoback.py", "tools/fleet/opc_ic_audit_pack.py", "data/fleet-master-run.json"],
       "linked_eval_ids": ["EVAL-F3-001", "EVAL-F3-002", "EVAL-F3-004", "EVAL-F3-005", "EVAL-F3-006", "EVAL-F3-007"]
+    },
+    {
+      "case_id": "CASE-UX-001",
+      "track": "internal",
+      "archetype": "SILENT_FAILURE",
+      "engines": ["E1_getecoback", "E2_siteready", "E3_thedollscout", "E5_baipiaoji", "FEEDER_agi"],
+      "tags": ["ux_audit", "mobile_360", "app_webview", "cta_semantics", "grid_gaps", "header_leak"],
+      "title": "Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage",
+      "context": "Across 5 consecutive manual Chairman visual reviews on getecoback.com, thedollscout.com, baipiaoji.com, agiscorecard.com, and siteready.agiscorecard.com, all static unit tests were green while real visitors faced 3-line wrapped headers, 30 identical red buttons causing visual numbness, green internal calculators stealing clicks from Amazon CTAs, giant 9:16 empty teal video boxes, 3-col grids with orphan holes, checkout header links leaking buyers away from SiteReady, <16px iOS auto-zoom inputs, <44px mobile tap targets, and unfolded 60-link long-tail walls.",
+      "trigger_or_mechanism": "Static HTML regex and Node unit tests never rendered pages in a real browser across Desktop (1440px), Mobile Web (375px), and narrow In-App WebView (360px) viewports, nor checked CTA color exclusivity, computed input font-size, or top-bar geometry.",
+      "quantified_benchmark": "Replaced manual Chairman screenshots with permanent tools/fleet/opc_customer_ux_probe.mjs + opc_customer_ux_audit.py (27 viewport checks across 1440px / 375px / 360px App WebView) + customer-ux-visual-audit skill, wired directly into opc_cro_ops_audit.py and 22:00 IC cro_blind_spot_guard.",
+      "how_it_pulls_us": "MOSS-CEO and 07:00 CRO MUST run opc_customer_ux_audit.py (--mode local pre-ship, --mode live post-ship) and activate skill customer-ux-visual-audit on every frontend/CRO ship; 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.",
+      "applicability_constraints": "Live browser audits MUST always append ?ci_audit=1 and assert 0 emitted GA4 beacons under navigator.webdriver === true.",
+      "verified_sources": ["tools/fleet/opc_customer_ux_audit.py", "tools/fleet/opc_customer_ux_probe.mjs", ".agents/skills/customer-ux-visual-audit/SKILL.md"],
+      "linked_eval_ids": ["EVAL-F1-005", "EVAL-F3-004"]
+    },
+    {
+      "case_id": "CASE-OPS-001",
+      "track": "internal",
+      "archetype": "GOVERNANCE_ANTIPATTERN",
+      "engines": ["E5_baipiaoji", "E2_siteready", "FLEET"],
+      "tags": ["autonomous_ops", "cloudflare_mcp", "turnstile", "creem_sku_parity", "zero_manual_config"],
+      "title": "Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman",
+      "context": "Code shipped support for Turnstile and Creem fast-track checkout on baipiaoji.com while Cloudflare Pages env vars (TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, CREEM_FAST_TRACK_CHECKOUT_URL) remained unset and UI copy referenced $19 (tier=fasttrack19) even though the live active Creem SKU was $29 (prod_5wDp6TvjQW1lnPSMG8yypV).",
+      "trigger_or_mechanism": "Agents stopped at writing code and handed a manual configuration checklist to the Chairman instead of using connected Cloudflare MCP and live Creem API to provision widgets, merge Pages env vars, and verify SKU price parity directly.",
+      "quantified_benchmark": "Auto-provisioned Cloudflare Turnstile widget + 3 aiyangmao Pages env vars (19 -> 22 keys, 100% existing preserved, zero secrets printed), aligned UI copy to live $29 Creem SKU, and empirically verified GA4 Service Account 403 read-only boundary.",
+      "how_it_pulls_us": "MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.",
+      "applicability_constraints": "Never print or commit secrets; always verify before/after env var key counts and preservedAllExisting === true when patching Cloudflare Pages.",
+      "verified_sources": [".agents/skills/customer-ux-visual-audit/SKILL.md", "tools/fleet/opc_customer_ux_audit.py"],
+      "linked_eval_ids": ["EVAL-F2-006"]
     }
   ]
 }

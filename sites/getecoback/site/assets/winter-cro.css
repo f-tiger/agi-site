@@ -84,23 +84,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 9px 13px;
-  background: #065f46;
+  min-height: 48px;
+  padding: 10px 16px;
+  background: #d97706;
   color: #ffffff !important;
   border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 750;
+  font-size: 0.9rem;
+  font-weight: 600;
   line-height: 1.25;
   text-decoration: none !important;
   text-align: center;
-  transition: background-color 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .eb-amz-btn:hover {
-  background: #047857;
+  background: #b45309;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
 }
 .eb-amz-btn:focus-visible {
-  outline: 3px solid #d97706;
+  outline: 3px solid #0a4d7a;
   outline-offset: 2px;
 }
 .eb-kurz-disc {
@@ -349,24 +351,40 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 6px 11px;
-    border-radius: 7px;
-    background: #059669;
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: #d97706;
     color: #ffffff !important;
-    font-size: 0.8rem;
-    font-weight: 750;
+    font-size: 0.82rem;
+    font-weight: 600;
     text-decoration: none !important;
     white-space: nowrap;
   }
+  .eb-msticky-cta:hover {
+    background: #b45309;
+  }
   .eb-msticky-close {
-    min-width: 34px;
-    min-height: 38px;
+    min-width: 44px;
+    min-height: 44px;
     border: 0;
     background: transparent;
     color: #cbd5e1;
     font-size: 1.1rem;
     cursor: pointer;
+  }
+  .wh-chip,
+  .wh-subchip,
+  .wh-combo-link,
+  .wh-diag-zoom,
+  nav summary,
+  header summary,
+  .site-nav summary,
+  .topbar summary,
+  details > summary {
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
   }
 }
 

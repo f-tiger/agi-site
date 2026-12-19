@@ -199,20 +199,26 @@ h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
 }
 
 /* ---------- 5-Gate Verified US Amazon.com Collector Cards ---------- */
-.us-verified-picks { margin: 28px 0; padding: 24px; border: 1px solid var(--line); border-top: 4px solid #e4002b; border-radius: var(--radius); background: #fff; }
-.us-verified-picks .eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e4002b; margin: 0 0 6px; }
+.us-verified-picks { margin: 28px 0; padding: 24px; border: 1px solid var(--line); border-top: 3px solid #0f172a; border-radius: var(--radius); background: #fff; }
+.us-verified-picks .eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #475569; margin: 0 0 6px; }
 .us-verified-header h2 { margin-top: 0; margin-bottom: 8px; }
-.us-verified-disclosure { font-size: .82rem; color: var(--ink-dim); background: #f8f8fa; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
-.us-asin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
-.us-asin-card { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
-.us-asin-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-.us-asin-badge { font-size: .73rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #f1f1f5; color: #111114; }
-.us-asin-badge.is-official { background: #ffe8ed; color: #b80023; }
-.us-asin-byline { font-size: .75rem; color: var(--ink-dim); }
-.us-asin-card h3 { font-size: 1.02rem; margin: 0 0 6px; color: var(--ink); }
-.us-asin-listing-title { font-size: .84rem; color: var(--ink-dim); margin: 0 0 10px; overflow-wrap: anywhere; }
-.us-asin-check { font-size: .84rem; color: var(--ink); background: #f8f8fa; padding: 9px 11px; border-radius: 8px; margin: 0 0 12px; }
-.us-asin-actions .btn { display: inline-flex; align-items: center; justify-content: center; background: #e4002b; color: #fff; font-weight: 700; font-size: .88rem; padding: 10px 16px; border-radius: 99px; text-decoration: none; border: 1px solid #e4002b; }
-.us-asin-actions .btn.secondary { background: #fff; color: #111114; border-color: var(--line); }
-.us-asin-verified { font-size: .75rem; color: var(--ink-dim); margin: 10px 0 0; }
+.us-verified-disclosure { font-size: .82rem; color: var(--ink-dim); background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+.us-asin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.us-asin-card { display: flex; flex-direction: column; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; min-width: 0; }
+.us-asin-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.us-asin-fit-pill { font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; }
+.us-asin-badge { font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; }
+.us-asin-badge.is-official { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.tds-clearance-visual { margin: 0 0 10px; }
+.tds-clearance-visual svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.us-asin-card h3 { font-size: 1.02rem; margin: 0 0 6px; color: #0f172a; }
+.us-asin-listing-title { font-size: .82rem; color: #64748b; margin: 0 0 10px; overflow-wrap: anywhere; }
+.us-asin-check { font-size: .82rem; color: #334155; background: #f8fafc; padding: 9px 11px; border-radius: 8px; margin: 0 0 12px; }
+.us-asin-actions { margin-top: auto; }
+.us-asin-actions .amz-cta, .us-asin-actions .btn.amz-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; background: #e11d48; color: #fff; font-weight: 600; font-size: .88rem; padding: 12px 16px; border-radius: 8px; text-decoration: none; border: 1px solid #e11d48; }
+.us-asin-actions .amz-cta:hover { background: #be123c; border-color: #be123c; color: #fff; }
+.us-asin-actions .tds-secondary-btn, .us-asin-actions .btn.secondary { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.tds-ftc-micro { font-size: .72rem; color: #64748b; margin: 6px 0 0; text-align: center; }
+.us-asin-verified { font-size: .73rem; color: #64748b; margin: 9px 0 0; overflow-wrap: anywhere; }
+
 

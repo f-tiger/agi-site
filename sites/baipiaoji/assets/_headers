@@ -79,6 +79,16 @@
   Referrer-Policy: strict-origin
   X-Robots-Tag: noindex, nofollow
 
+# De-index /submit routes so external spam scrapers cannot discover them via search queries.
+/submit
+  X-Robots-Tag: noindex, nofollow
+/submit.html
+  X-Robots-Tag: noindex, nofollow
+/en/submit
+  X-Robots-Tag: noindex, nofollow
+/en/submit.html
+  X-Robots-Tag: noindex, nofollow
+
 # Public, version-checked Skill sources. Browser clients may fetch this catalog.
 /.well-known/agent-skills/*
   Access-Control-Allow-Origin: *

@@ -4,8 +4,9 @@
  const params=new URLSearchParams(location.search),qa=['__ci','__probe','qa','ci','__qa'].some(k=>params.has(k));
  if(qa)for(const a of document.querySelectorAll('a[data-commercial-action]')){const u=new URL(a.href,location.href);if(u.origin===location.origin){u.searchParams.set('__ci','1');a.href=u.href;}}
  const seen=new Set();
- function track(action){if(qa||seen.has(action)||typeof window.bpjEv!=='function')return;seen.add(action);window.bpjEv('biz','/biz/trigger/'+action);}
- if(!qa&&params.get('utm_medium')==='email_s30'&&typeof window.bpjEv==='function'){
+ const suppress=()=>navigator.webdriver===true||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;
+ function track(action){if(qa||suppress()||seen.has(action)||typeof window.bpjEv!=='function')return;seen.add(action);window.bpjEv('biz','/biz/trigger/'+action);}
+ if(!qa&&!suppress()&&params.get('utm_medium')==='email_s30'&&typeof window.bpjEv==='function'){
   window.bpjEv('biz','/biz/email_s30/click');
  }
  function observe(el,action){if(!el)return;if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5)){track(action);io.disconnect();}},{threshold:.5});io.observe(el);}

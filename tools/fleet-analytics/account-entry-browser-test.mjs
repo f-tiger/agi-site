@@ -8,7 +8,7 @@ const browser = await chromium.launch({headless:true,args:['--no-sandbox'],...(p
 let checks = 0;
 async function fixture({host='agiscorecard.com',pathname='/entry',query='',privacy={},declined=false,embedded=false}={}) {
  const origin='https://'+host,id=allowed[host]||'G-FZXLMBB5QB',hits=[],unexpected=[],errors=[];
- const context=await browser.newContext({viewport:{width:390,height:844}});
+ const context=await browser.newContext({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
  await context.addInitScript(({privacy,declined})=>{
   Object.defineProperty(navigator,'webdriver',{get:()=>false});
   for(const [name,value]of Object.entries(privacy))Object.defineProperty(navigator,name,{get:()=>value});

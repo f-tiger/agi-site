@@ -12,7 +12,7 @@ const {filterWorks}=await import('../assets/ai-video-core.mjs');
 const total=catalogue.works.length,lastWork=filterWorks(catalogue.works).at(-1);
 const types={'.html':'text/html','.css':'text/css','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 async function setup(options={}){
- const context=await browser.newContext({viewport:options.mobile?{width:390,height:844}:{width:1440,height:1000},reducedMotion:'reduce'}),requests=[],errors=[];
+ const context=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport:options.mobile?{width:390,height:844}:{width:1440,height:1000},reducedMotion:'reduce'}),requests=[],errors=[];
  await context.addInitScript(({deny,storageFails,gpc,dnt})=>{
   Object.defineProperty(navigator,'webdriver',{get:()=>false});
   if(gpc)Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});
@@ -119,7 +119,7 @@ try{
  const longCard=narrow.page.locator('#work-'+longTitle.id);assert.equal(await longCard.locator('h3').innerText(),longTitle.title);
  const coverBounds=await longCard.locator('.fp-cover').boundingBox(),titleBounds=await longCard.locator('.fp-cover-title').boundingBox();assert.ok(titleBounds.y>=coverBounds.y+12&&titleBounds.y+titleBounds.height<=coverBounds.y+coverBounds.height-30,'Long fallback titles leave space for the player controls');
  assert.ok(await narrow.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await narrow.context.close();
- const noScript=await browser.newContext({javaScriptEnabled:false});
+ const noScript=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', javaScriptEnabled:false});
  await noScript.route('**/*',async intercepted=>{const url=new URL(intercepted.request().url());if(url.origin!==origin)return intercepted.abort();const relative=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname,file=path.join(dist,relative);return fs.existsSync(file)?intercepted.fulfill({body:fs.readFileSync(file),contentType:types[path.extname(file)]||'application/octet-stream'}):intercepted.fulfill({status:404});});
  const noScriptPage=await noScript.newPage();await noScriptPage.goto(route);assert.equal(await noScriptPage.locator('#fp-results .fp-card:visible').count(),total,'All entries and viewing links remain available without JavaScript');assert.equal(await noScriptPage.locator('#fp-results .fp-watch').count(),total);await noScript.close();
  const blocked=await setup({storageFails:true});await blocked.page.locator('[data-fp-save]').first().click();assert.match(await blocked.page.locator('#fp-status').innerText(),/Could not save/);assert.equal(await blocked.page.locator('#fp-save-count').innerText(),'0');assert.equal(await eventCount(blocked.page,'save'),0);await blocked.context.close();

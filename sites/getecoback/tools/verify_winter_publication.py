@@ -7,7 +7,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
-from build_winter_publication import archived, CHANNEL, VIDEOS, ROOT, PRICE_LABEL, AMOUNT
+from build_winter_publication import archived, CHANNEL, HOME_VIDEOS, VIDEOS, ROOT, PRICE_LABEL, AMOUNT
 from build_llmstxt import BASE, URL_RE
 
 
@@ -64,7 +64,7 @@ def verify(site):
             checks['homepage links']=not any(archived(x) for x in d.links if x.startswith('/'))
         if route=='/index.html' or route.startswith('/guide/') and p.name in mapped:
             counts['shorts_pages']+=1
-            checks['video IDs']=d.players==([v[0] for v in VIDEOS.values()] if route=='/index.html' else mapped[p.name])
+            checks['video IDs']=d.players==([VIDEOS[k][0] for k in HOME_VIDEOS] if route=='/index.html' else mapped[p.name])
             checks['no embedded or preloaded Google video']=not any(re.search(r'youtube(?:-nocookie)?\.com|ytimg\.com',x) for x in d.resources)
         checks['channel in footer']=route.startswith(('/widgets/','/analytics-assets/')) or any(CHANNEL in tag for tag in re.findall(r'<footer\b.*?</footer>',s,re.S))
         errors.extend((route,reason) for reason,ok in checks.items() if not ok)

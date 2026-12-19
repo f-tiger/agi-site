@@ -32,7 +32,7 @@ const intercept = (requests, hits) => async request => {
 };
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 try {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const context = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',  viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', acceptDownloads: true });
   const requests = [], hits = [], errors = [];
   await context.addInitScript(() => {
     // Measurement is enabled only in this completely intercepted test context.
@@ -389,7 +389,7 @@ try {
 
   // Browser privacy choices and QA continue to protect both measurement channels.
   for (const exclusion of ['qa', 'dnt', 'gpc', 'denied', 'webdriver']) {
-    const privateContext = await browser.newContext();
+    const privateContext = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
     const privateRequests = [], privateHits = [];
     await privateContext.addInitScript(exclusion => {
       Object.defineProperty(navigator, 'webdriver', { get: () => exclusion === 'webdriver' });
@@ -416,7 +416,7 @@ try {
   }
 
   // Background initialization counts exposure only when the tool first becomes visible.
-  const hiddenContext = await browser.newContext();
+  const hiddenContext = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
   await hiddenContext.addInitScript(() => {
     window.__vfVisibility = 'hidden';
     window.__vfActions = [];

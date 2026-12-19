@@ -1,7 +1,7 @@
 # OPC Dual-Anchor Casebook (业界标杆牵引 + 内部实盘避坑库)
 
 - **Updated (UTC)**: `2026-12-18T05:00:00Z`
-- **Total Cases**: `20` (`10` Industry Commercialization Pull + `10` Internal Anti-Regression Floor)
+- **Total Cases**: `22` (`10` Industry Commercialization Pull + `12` Internal Anti-Regression Floor)
 - **Auto-Injection**: Automatically queried by `tools/fleet/opc_founder_scout.py` and `tools/fleet/opc_ic_audit_pack.py` so stateless scheduled tri-cameral runs inherit both industry winning patterns and internal guardrail memory.
 
 ## Track A: Industry Commercialization Pull Benchmarks (10 Cases · 60% Ceiling Anchor)
@@ -33,3 +33,5 @@
 | [`CASE-FAIL-004`](internal/CASE-FAIL-004.md) | `SILENT_FAILURE` | `E4_buysomething` | BuySomething USDT-Only Wall & Nested rails.card_checkout Probe Bug | `EVAL-F2-006` |
 | [`CASE-GOV-001`](internal/CASE-GOV-001.md) | `GOVERNANCE_ANTIPATTERN` | `FLEET` | 8-Day Paralysis: Global SAMPLE_LOCK_HOLD & 'Full-Time CI Janitor' Syndrome | `EVAL-F2-001`, `EVAL-F2-002`, `EVAL-F2-003`, `EVAL-F2-004` |
 | [`CASE-GUARD-001`](internal/CASE-GUARD-001.md) | `GUARDRAIL_SAVE` | `E1_getecoback, FLEET` | Hard Guardrails Saving Production: Zero-Sell Editorial Gate & D1 88% -> 24% Stabilization | `EVAL-F3-001`, `EVAL-F3-002`, `EVAL-F3-004`, `EVAL-F3-005`, `EVAL-F3-006`, `EVAL-F3-007` |
+| [`CASE-UX-001`](internal/CASE-UX-001.md) | `SILENT_FAILURE` | `E1_getecoback, E2_siteready, E3_thedollscout, E5_baipiaoji, FEEDER_agi` | Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage | `EVAL-F1-005`, `EVAL-F3-004` |
+| [`CASE-OPS-001`](internal/CASE-OPS-001.md) | `GOVERNANCE_ANTIPATTERN` | `E5_baipiaoji, E2_siteready, FLEET` | Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman | `EVAL-F2-006` |

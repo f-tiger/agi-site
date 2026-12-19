@@ -106,6 +106,23 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   }
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM submissions').get().n, 0);
 
+  // 0b. Declared automation / headless bots / spoofed UA anomalies / sub-second automated fills are rejected (403 bot_blocked) before D1
+  for (const botUa of ['curl/8.7.1', 'Mozilla/5.0 HeadlessChrome/131.0', 'Mozilla/5.0 Chrome/43.0.6526.1090']) {
+    const r = await submitRoute({
+      env,
+      request: mkReq('/api/submit', { name: 'BotTool', url: 'https://bot-ua.example.org' }, { ua: botUa }),
+    });
+    assert.equal(r.status, 403);
+    assert.equal((await r.json()).code, 'bot_blocked');
+  }
+  const fastFill = await submitRoute({
+    env,
+    request: mkReq('/api/submit', { name: 'FastBot', url: 'https://fast-bot.example.org', _t: 120 }),
+  });
+  assert.equal(fastFill.status, 403);
+  assert.equal((await fastFill.json()).code, 'bot_blocked');
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM submissions').get().n, 0);
+
   const legacyAnonEnv = { ...env, BPJ_ALLOW_ANON_FREE_SUBMIT: '1' };
 
   // 1. Historical pre-gate anonymous founder row -> tagged 'human_browser'

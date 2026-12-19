@@ -711,6 +711,54 @@ def probe_gh_shorts_and_deploy() -> dict[str, Any]:
     return result
 
 
+def audit_customer_ux_defects(customer_ux_audit: dict[str, Any] | None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    actions: list[dict[str, Any]] = []
+    if not isinstance(customer_ux_audit, dict):
+        return {"checked": False, "p0_critical": 0, "p1_high": 0, "p2_medium": 0, "total_checks": 0}, actions
+    counts = customer_ux_audit.get("counts") or {}
+    summary = {
+        "checked": True,
+        "generated_at": customer_ux_audit.get("generated_at"),
+        "mode": customer_ux_audit.get("mode"),
+        "probe_status": customer_ux_audit.get("probe_status"),
+        "total_checks": int(customer_ux_audit.get("total_checks") or 0),
+        "p0_critical": int(counts.get("p0_critical") or 0),
+        "p1_high": int(counts.get("p1_high") or 0),
+        "p2_medium": int(counts.get("p2_medium") or 0),
+    }
+    seen: set[tuple[str, str, str]] = set()
+    for it in customer_ux_audit.get("issues") or []:
+        if not isinstance(it, dict):
+            continue
+        sev = str(it.get("severity") or "")
+        if sev not in ("P0", "P1"):
+            continue
+        code = str(it.get("code") or "UX_DEFECT")
+        site = str(it.get("site") or "fleet")
+        page_id = str(it.get("pageId") or "page")
+        vp = str(it.get("viewport") or "all")
+        dedup_key = (sev, code, f"{site}:{page_id}")
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+        eng_map = {
+            "getecoback.com": "E1_getecoback_de_au",
+            "siteready.agiscorecard.com": "E2_siteready_b2b",
+            "thedollscout.com": "E3_thedollscout_us",
+            "source.agiscorecard.com": "E4_buysomething_sourceradar",
+            "baipiaoji.com": "E5_baipiaoji",
+        }
+        actions.append({
+            "id": f"CRO_UX_{code}_{site.split('.')[0].upper()}",
+            "severity": sev,
+            "engine": eng_map.get(site, "FLEET_UX"),
+            "auto_owner": "07_cro_and_moss",
+            "evidence": f"[{vp}] {site}/{page_id}: {it.get('summary')}",
+            "concrete_fix": "Fix the customer-visible Web/Mobile/App-WebView or cloud config defect and re-verify via `python3 tools/fleet/opc_customer_ux_audit.py --mode local|live --write --fail-on-p0`.",
+        })
+    return summary, actions
+
+
 def build_cro_ops_audit(
     *,
     now: dt.datetime,
@@ -724,6 +772,7 @@ def build_cro_ops_audit(
     buysomething_csv_paths: list[str],
     gh_probe: dict[str, Any] | None = None,
     shorts_metrics: dict[str, Any] | None = None,
+    customer_ux_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
@@ -742,7 +791,8 @@ def build_cro_ops_audit(
         now=now,
         buysomething_csv_paths=buysomething_csv_paths,
     )
-    all_actions = eco_actions + other_actions
+    ux_summary, ux_actions = audit_customer_ux_defects(customer_ux_audit)
+    all_actions = eco_actions + other_actions + ux_actions
     all_actions.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9), a["engine"], a["id"]))
 
     p0 = [a for a in all_actions if a["severity"] == "P0"]
@@ -774,6 +824,7 @@ def build_cro_ops_audit(
         },
         "top_autonomous_action": autonomous_open[0] if autonomous_open else None,
         "engines": engines,
+        "customer_ux_audit": ux_summary,
         "auto_cro_actions": all_actions,
         "gh_probe_checked": bool((gh_probe or {}).get("checked")),
     }
@@ -831,6 +882,11 @@ def render_markdown(audit: dict[str, Any]) -> str:
             f"- **E5 BaiPiaoJi**: `rails_ok={e5.get('payment_rails_ok')}`, post-submit CTR=`{e5.get('submit_ctr_pct')}%` "
             f"(`{e5.get('submit_actions_7d')}/{e5.get('submit_post_views_7d')}`).",
             f"- **E3 TheDollScout US**: `{e3.get('us_orders_180d')}/3` keepalive orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
+            f"- **Multi-Viewport Customer UX (`1440px` / `375px` / `360px` App WebView)**: "
+            f"`checked={(audit.get('customer_ux_audit') or {}).get('checked')}`, "
+            f"`P0={(audit.get('customer_ux_audit') or {}).get('p0_critical', 0)}`, "
+            f"`P1={(audit.get('customer_ux_audit') or {}).get('p1_high', 0)}`, "
+            f"`checks={(audit.get('customer_ux_audit') or {}).get('total_checks', 0)}`.",
             "",
         ]
     )
@@ -895,6 +951,14 @@ def selftest() -> int:
                     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
                 },
             },
+            customer_ux_audit={
+                "generated_at": "2026-12-18T16:00:00Z",
+                "mode": "live",
+                "probe_status": "ok",
+                "total_checks": 27,
+                "counts": {"p0_critical": 1, "p1_high": 0, "p2_medium": 0},
+                "issues": [{"severity": "P0", "code": "MOBILE_HORIZONTAL_OVERFLOW", "site": "baipiaoji.com", "pageId": "home_zh", "viewport": "app_webview_360", "summary": "Overflow 24px at 360px"}],
+            },
         )
         ids = {a["id"] for a in audit_bad["auto_cro_actions"]}
         assert audit_bad["overall_status"] == "CRITICAL_LEAK", audit_bad
@@ -913,6 +977,7 @@ def selftest() -> int:
             "CRO_BS_WEEKLY_CSV_STALE",
             "CRO_BPJ_POST_SUBMIT_LOW_CTR",
             "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
+            "CRO_UX_MOBILE_HORIZONTAL_OVERFLOW_BAIPIAOJI",
         ):
             assert expected in ids, f"Missing expected leak {expected}; got {sorted(ids)}"
 
@@ -953,13 +1018,14 @@ def selftest() -> int:
                     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
                 },
             },
+            customer_ux_audit={"generated_at": "2026-12-18T16:00:00Z", "mode": "live", "probe_status": "ok", "total_checks": 27, "counts": {"p0_critical": 0, "p1_high": 0, "p2_medium": 0}, "issues": []},
         )
         assert audit_ok["overall_status"] == "HEALTHY", audit_ok
         assert audit_ok["counts"]["autonomous_actionable_total"] == 0, audit_ok
         assert "OPC 5-Engine Automated CRO Operations" in render_markdown(audit_ok)
         assert "yGdM8JrY268" in render_markdown(audit_ok)
 
-    print("ok: opc_cro_ops_audit selftest passed (14 leak detectors + editorial guard + healthy path)")
+    print("ok: opc_cro_ops_audit selftest passed (15 leak detectors + multi-viewport UX guard + editorial guard + healthy path)")
     return 0
 
 
@@ -974,6 +1040,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
     money = _read_json(os.path.join(ROOT, "data", "fleet-money.json"))
     okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
     csv_paths = sorted(glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "sample-*.csv")))
+    customer_ux = _read_json(os.path.join(ROOT, "data", "opc-customer-ux-audit.json")) or None
     gh_probe = probe_gh_shorts_and_deploy() if check_gh_runs else None
 
     return build_cro_ops_audit(
@@ -988,6 +1055,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
         buysomething_csv_paths=csv_paths,
         gh_probe=gh_probe,
         shorts_metrics=shorts_metrics,
+        customer_ux_audit=customer_ux,
     )
 
 

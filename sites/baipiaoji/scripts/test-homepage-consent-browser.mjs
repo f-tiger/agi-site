@@ -7,9 +7,9 @@ const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const {chromium}=createRequire(new URL('../../../tools/revenue-studio/package.json',import.meta.url))('playwright');
 const browser=await chromium.launch({headless:true,executablePath:process.env.WORKBENCH_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
-for(const prefix of ['', '/en'])for(const mode of ['normal','qa','webdriver','dnt','gpc']) {
- const context=await browser.newContext({viewport:{width:390,height:844}}),hits=[],errors=[],tags=[];
- await context.addInitScript(mode=>{Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});if(mode==='dnt')Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});if(mode==='gpc')Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});},mode);
+for(const prefix of ['', '/en'])for(const mode of ['normal','qa','ci_audit','webdriver','headless','opt_out','dnt','gpc']) {
+ const context=await browser.newContext({viewport:{width:390,height:844},...(mode==='headless'?{}:{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'})}),hits=[],errors=[],tags=[];
+ await context.addInitScript(mode=>{Object.defineProperty(navigator,'webdriver',{get:()=>mode==='webdriver'});if(mode==='dnt')Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});if(mode==='gpc')Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});if(mode==='opt_out')localStorage.setItem('analytics_opt_out','1');},mode);
  await context.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url());
   if(u.hostname==='www.googletagmanager.com'){tags.push(u.href);return route.fulfill({contentType:'text/javascript',body:''});}
@@ -21,7 +21,7 @@ for(const prefix of ['', '/en'])for(const mode of ['normal','qa','webdriver','dn
   return route.fulfill({body:fs.readFileSync(file),contentType:{'.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json'}[path.extname(file)]||'text/html'});
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
- await page.goto('https://baipiaoji.com'+prefix+'/?'+(mode==='qa'?'qa=1&':'')+'private=SECRET_QUERY#SECRET_HASH');
+ await page.goto('https://baipiaoji.com'+prefix+'/?'+(mode==='qa'?'qa=1&':mode==='ci_audit'?'ci_audit=1&':'')+'private=SECRET_QUERY#SECRET_HASH');
  await page.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()},true));
  const click=()=>page.locator('.bpj-primary-cta').click();
  if(mode!=='normal'){await click();assert.equal(tags.length,0,'Excluded traffic must not load Google');}

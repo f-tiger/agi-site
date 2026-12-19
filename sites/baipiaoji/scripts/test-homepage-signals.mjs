@@ -31,6 +31,9 @@ for(const [path,destination] of [['/manju/','manju'],['/en/studio/trade-tools/',
 assert.deepEqual(parseHomepageClick('/home/siteready/ext/siteready.agiscorecard.com'),{block:'siteready',destination:'siteready-audit'});
 assert.deepEqual(parseHomepageClick('/home/siteready/ext/agiscorecard.com'),{block:'siteready',destination:'agiscorecard'});
 assert.deepEqual(parseHomepageClick('/home/task-lanes/ext/agiscorecard.com'),{block:'task-lanes',destination:'agiscorecard'});
+assert.deepEqual(parseHomepageClick('/home/submit-cta/submit'),{block:'submit-cta',destination:'submit-tool'});
+assert.deepEqual(parseHomepageClick('/home/submit-cta/en/advertise'),{block:'submit-cta',destination:'advertise'});
+assert.deepEqual(parseHomepageClick('/home/hero/video-quota-planner'),{block:'hero',destination:'video-quota'});
 assert.equal(parseHomepageClick('/home/siteready/ext/siteready.agiscorecard.com?url=https%3A%2F%2Fsecret.internal'),null);
 const plan=db.prepare('EXPLAIN QUERY PLAN '+HOMEPAGE_SQL).all('2026-09-22','2026-10-01').map(x=>x.detail).join(' ');
 assert.match(plan,/SEARCH hits USING INDEX (hits_ev_d|hits_events)/);assert(!plan.includes('SCAN hits'));

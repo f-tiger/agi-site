@@ -11,7 +11,7 @@ for(const route of ['/matrix-odds','/zh/matrix-odds']){
 execFileSync('python3',[fileURLToPath(new URL('coverage.py',import.meta.url)),'--site','agi','--out',root,'--write'],{stdio:'pipe'});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
- const c=await browser.newContext();await c.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));
+ const c=await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});await c.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));
  await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='www.googletagmanager.com')return r.fulfill({contentType:'text/javascript',body:''});if(u.origin!==origin)return r.abort();if(u.pathname.startsWith('/api/'))return r.fulfill({contentType:'application/json',body:'{"ok":true}'});const f=path.join(root,u.pathname.endsWith('/')?u.pathname+'index.html':path.extname(u.pathname)?u.pathname:u.pathname+'.html');return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.mjs')?'text/javascript':'text/html'}):r.fulfill({status:204});});
  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  for(const route of ['/matrix-odds','/zh/matrix-odds']){

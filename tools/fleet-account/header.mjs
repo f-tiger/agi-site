@@ -24,7 +24,8 @@ function languages(meta,url){
  const extra=entries.length?`<p>${t[3]}</p>${links(entries.map(a=>[locale(a.lang),safeLanguageURL(a.href,url)]),'entry')}`:'';
  return `<details class="fleet-language"><summary aria-label="${t[0]} / Language">${names[l]||escape(meta.lang)} <span aria-hidden="true">⌄</span></summary><div class="fleet-language-panel">${paired}${extra}</div></details>`;
 }
-export function headerTools(meta,url){const copy=accountCopy[locale(meta.lang)]||accountCopy.en;return `<div class="fleet-header-tools">${meta.nativeLanguage?'':languages(meta,url)}<span class="fleet-account-entry"><a data-fleet-account-entry href="${escape(accountEntryURL(url.pathname,meta.lang))}" target="_blank" rel="nofollow noopener noreferrer" title="${escape(copy[4])}" aria-label="${escape(copy[0]+', '+copy[4])}">${copy[0]}</a></span></div>`;}
+function accountLink(meta,url,extraClass=''){const copy=accountCopy[locale(meta.lang)]||accountCopy.en;return `<span class="fleet-account-entry${extraClass?' '+extraClass:''}"><a data-fleet-account-entry href="${escape(accountEntryURL(url.pathname,meta.lang))}" target="_blank" rel="nofollow noopener noreferrer" title="${escape(copy[4])}" aria-label="${escape(copy[0]+', '+copy[4])}">${copy[0]}</a></span>`;}
+export function headerTools(meta,url){return `<div class="fleet-header-tools">${meta.nativeLanguage?'':languages(meta,url)}${accountLink(meta,url)}</div>`;}
 export const headerCSS=`
 [data-fleet-header]{position:relative;min-width:0;height:auto!important;overflow:visible!important}
 header[data-fleet-header],header:has([data-fleet-header]){height:auto!important;min-height:56px}
@@ -44,10 +45,42 @@ header[data-fleet-header],header:has([data-fleet-header]){height:auto!important;
 .sunwatch-header-inner{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;max-width:1200px;margin:auto;padding:12px 16px}
 .sunwatch-site-header a{color:#d6e8ff;text-decoration:none}.sunwatch-site-header .sunwatch-brand{font-size:20px;font-weight:750;color:#fff}.sunwatch-site-header nav{display:flex;flex-wrap:wrap;gap:16px}
 
-.eb-nav [data-fleet-header]{color:#fff;flex-wrap:wrap}
-.eb-nav [data-fleet-header] .fleet-header-tools{order:2}
+.eb-nav .eb-nav-in[data-fleet-header]{color:#fff;max-width:72rem;min-height:56px;padding:6px 16px;display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:10px 14px}
+.eb-nav [data-fleet-header]>.eb-logo{order:1;flex:0 0 auto;white-space:nowrap;font-size:17px}
+.eb-nav [data-fleet-header]>.eb-links{order:2;display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.eb-nav [data-fleet-header]>.eb-links::-webkit-scrollbar{display:none}
+.eb-nav [data-fleet-header]>.eb-links a{white-space:nowrap;font-size:13.5px;flex:0 0 auto}
+.eb-nav [data-fleet-header]>.eco-discovery{order:3;width:auto!important;flex:0 0 auto!important;margin:0 0 0 auto!important;position:relative}
+.eb-nav [data-fleet-header]>.eco-discovery>summary{min-height:38px;min-width:38px;padding:6px 11px!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:8px;background:rgba(255,255,255,.08)!important;color:#fff!important;font-size:0!important;gap:0;justify-content:center;line-height:1}
+.eb-nav [data-fleet-header]>.eco-discovery>summary:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.55)!important}
+.eb-nav [data-fleet-header]>.eco-discovery>summary>span{font-size:16px;line-height:1}
+.eb-nav [data-fleet-header]>.eco-discovery>summary::after{content:"Search";font-size:13px;font-weight:600;margin-left:6px;letter-spacing:.01em}
+html[lang^="de"] .eb-nav [data-fleet-header]>.eco-discovery>summary::after{content:"Suchen"}
+.eb-nav [data-fleet-header]>.eco-discovery .eco-discovery-panel{left:auto;right:0;top:calc(100% + 8px)}
+.eb-nav [data-fleet-header]>.eco-discovery #eb-search-query{font-size:16px!important}
+.eb-nav [data-fleet-header] .fleet-header-tools{order:4;margin-inline-start:0;flex:0 0 auto;gap:4px}
+.eb-nav [data-fleet-header] .fleet-language>summary{min-height:38px;padding:6px 8px;font-size:13.5px;font-weight:600;border-radius:8px}
+.eb-nav [data-fleet-header] .fleet-language>summary:hover{background:rgba(255,255,255,.12)}
+.eco-account-row{margin:10px 0 0;text-align:center}
+.eco-account-row .fleet-account-footer{display:inline-flex;padding:0;margin:0;background:none;color:inherit;font-size:12.5px}
+.eco-account-row .fleet-account-footer a{color:#9ec5de;text-decoration:underline;text-underline-offset:3px}
 header [data-fleet-header],header[data-fleet-header]{flex-wrap:wrap}
 #agi-nav .agi-header-inner[data-fleet-header]{flex-wrap:wrap;gap:12px}
+@media(max-width:1080px){
+ .eb-nav [data-fleet-header]>.eco-discovery>summary::after,html[lang^="de"] .eb-nav [data-fleet-header]>.eco-discovery>summary::after{content:none!important}
+ .eb-nav [data-fleet-header]>.eco-discovery>summary{padding:6px 10px!important}
+}
+@media(max-width:860px){
+ .eb-nav .eb-nav-in[data-fleet-header]{flex-wrap:wrap;min-height:0;padding:6px 12px;gap:4px 8px}
+ .eb-nav [data-fleet-header]>.eb-logo{order:1;font-size:16px}
+ .eb-nav [data-fleet-header]>.eco-discovery{order:2;margin:0 0 0 auto!important}
+ .eb-nav [data-fleet-header]>.eco-discovery>summary{min-height:36px;min-width:36px;padding:5px 9px!important}
+ .eb-nav [data-fleet-header]>.fleet-header-tools{order:3;margin:0;flex-basis:auto;gap:4px;font-size:13px}
+ .eb-nav [data-fleet-header] .fleet-language>summary{min-height:36px;padding:5px 6px;font-size:13px}
+ .eb-nav [data-fleet-header]>.eb-links{order:4;flex:1 0 100%;min-width:0;max-width:100%;gap:12px;padding:2px 0 1px;border-top:1px solid rgba(255,255,255,.14)}
+ .eb-nav [data-fleet-header]>.eb-links a{font-size:12.5px}
+ .eb-nav [data-fleet-header]>.eco-discovery .eco-discovery-panel{position:fixed;top:52px;left:12px;right:12px;width:auto;max-height:66vh}
+}
 @media(max-width:850px){
  #agi-nav .agi-header-inner[data-fleet-header]{grid-template-columns:1fr auto auto;gap:0 8px}
  #agi-nav [data-fleet-header] .fleet-header-tools{grid-column:1/-1;grid-row:3;justify-content:flex-end;margin:0;padding:4px 0 8px}
@@ -55,8 +88,7 @@ header [data-fleet-header],header[data-fleet-header]{flex-wrap:wrap}
  [data-fleet-header] .fleet-account-entry a{max-width:160px}
 }
 @media(max-width:560px){
- [data-fleet-header] .fleet-header-tools{flex-basis:100%;margin:4px 0 0;justify-content:flex-end;gap:8px}
-
+ [data-fleet-header]:not(.eb-nav-in) .fleet-header-tools{flex-basis:100%;margin:4px 0 0;justify-content:flex-end;gap:8px}
  [data-fleet-header] .fleet-account-entry a{max-width:150px}
 }
 @media(max-width:560px){
@@ -67,34 +99,32 @@ header [data-fleet-header],header[data-fleet-header]{flex-wrap:wrap}
  #agi-nav [data-fleet-header] .agi-menu{grid-column:4;grid-row:1}
  #agi-nav [data-fleet-header] .agi-menu>summary>span:last-child{display:none}
  #agi-nav [data-fleet-header] .agi-brand{font-size:14px;gap:5px;min-width:0;white-space:normal}
- .eb-nav .eb-nav-in[data-fleet-header]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
- .eb-nav [data-fleet-header]>.eb-logo{grid-column:1;grid-row:1}
- .eb-nav [data-fleet-header]>.fleet-header-tools{grid-column:2;grid-row:1;margin:0;flex-basis:auto;gap:4px;font-size:12px}
- .eb-nav [data-fleet-header] .fleet-account-entry a{max-width:120px;padding:12px 8px}
- .eb-nav [data-fleet-header]>.eb-links{grid-column:1/-1;grid-row:2;min-width:0;padding-right:44px}
- .eb-nav [data-fleet-header]>#eb-se,.eb-nav [data-fleet-header]>.eb-search{grid-column:2;grid-row:2;justify-self:end;background:#0a4d7a;z-index:2}
 }
-@media print{.fleet-header-tools{display:none!important}}
+@media print{.fleet-header-tools,.eco-account-row{display:none!important}}
 `;
 // Two HTMLRewriter passes use the same public HTML for every visitor. No session
 // reads, guessed translation slugs or personal data enter the cached document.
 export async function integrateHeader(request,res,script){
- const url=new URL(request.url),text=await res.text(),meta={lang:'en',alternates:[],languageLinks:[],entries:[],nativeLanguage:false,noindex:false};
+ const url=new URL(request.url),text=await res.text(),meta={lang:'en',alternates:[],languageLinks:[],entries:[],nativeLanguage:false,noindex:false,hasFooter:false};
  const targets=headerTargets(url.hostname),found=new Set();let scan=new HTMLRewriter();
- scan=scan.on('html',{element(e){meta.lang=e.getAttribute('lang')||'en';}}).on('meta[name="robots"]',{element(e){if(/noindex/i.test(e.getAttribute('content')||''))meta.noindex=true;}}).on('link[rel="alternate"][hreflang]',{element(e){meta.alternates.push({lang:e.getAttribute('hreflang'),href:e.getAttribute('href')});}});
+ scan=scan.on('html',{element(e){meta.lang=e.getAttribute('lang')||'en';}}).on('meta[name="robots"]',{element(e){if(/noindex/i.test(e.getAttribute('content')||''))meta.noindex=true;}}).on('link[rel="alternate"][hreflang]',{element(e){meta.alternates.push({lang:e.getAttribute('hreflang'),href:e.getAttribute('href')});}}).on('footer',{element(){meta.hasFooter=true;}});
  for(const target of targets)scan.on(target,{element(){found.add(target);}});
  scan.on('.agi-language,.language-nav,.bpj-languages',{element(){meta.nativeLanguage=true;}});
  scan.on('[data-language-target="entry"]',{element(e){meta.entries.push({lang:e.getAttribute('lang'),href:e.getAttribute('href')});}});
  await scan.transform(new Response(text)).text();
  const headers=new Headers(res.headers);headers.delete('Content-Length');headers.delete('ETag');
  if(meta.noindex)return new Response(text,{status:res.status,headers});
- const chosen=targets.find(t=>found.has(t)),tools=headerTools(meta,url);let inserted=false;
+ const chosen=targets.find(t=>found.has(t));
+ const ecoFooterAccount=url.hostname==='getecoback.com'&&meta.hasFooter;
+ const tools=ecoFooterAccount?`<div class="fleet-header-tools">${meta.nativeLanguage?'':languages(meta,url)}</div>`:headerTools(meta,url);
+ let inserted=false,footerInserted=false;
  let rewrite=new HTMLRewriter().on('head',{element(e){e.append('<link rel="stylesheet" href="/auth/fleet.css">'+script,{html:true});}}).on('.fleet-account-entry,.eb-language-nav',{element(e){e.remove();}});
  if(url.hostname==='goldrush.agiscorecard.com')rewrite.on('header span.logo',{element(e){e.tagName='a';e.setAttribute('href','/');}});
  if(url.hostname==='getecoback.com')rewrite.on('.language-switch,.winter-languages,.hero .lang-switch',{element(e){e.remove();}});
  if(url.hostname==='thedollscout.com'&&!meta.nativeLanguage)rewrite.on('.site-header .nav a[lang]',{element(e){e.remove();}});
  if(chosen)rewrite.on(chosen,{element(e){if(inserted)return;inserted=true;e.setAttribute('data-fleet-header',HEADER_VERSION);e.append(tools,{html:true});}});
  else rewrite.on('body',{element(e){e.prepend(`<header class="fleet-site-header" data-fleet-header="${HEADER_VERSION}"><a href="/">${escape(HOSTS.get(url.hostname))}</a>${tools}</header>`,{html:true});}});
+ if(ecoFooterAccount)rewrite.on('footer',{element(e){if(footerInserted)return;footerInserted=true;e.append(`<p class="eco-account-row">${accountLink(meta,url,'fleet-account-footer')}</p>`,{html:true});}});
  headers.set('X-Fleet-Header-Version',HEADER_VERSION);
  return rewrite.transform(new Response(text,{status:res.status,headers}));
 }

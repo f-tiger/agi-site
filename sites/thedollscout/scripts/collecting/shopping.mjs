@@ -4,6 +4,7 @@ import {amazonShoppingHTML, amazonShoppingText, amazonSupplementHTML, amazonSupp
 import {shoppingProductsHTML, shoppingProductsText} from './shopping-products.mjs';
 import {brands} from './content.mjs';
 import {renderVerifiedAsinSection, verifiedAsinPlainText} from './us-asin-cards.mjs';
+import {US_VERIFIED_BY_ID} from '../../collector-assets/us-verified-asins.mjs';
 // Authored buying guidance. Merchant searches are categories, never vetted offers.
 // Mirrors intentionally contain no affiliate URLs or tracking parameters.
 export const shoppingSlugs = ['shop','shop/display-cases','shop/storage-transport','shop/plush-display','shop/collector-gifts'];
@@ -112,10 +113,146 @@ const launchpadCopy={
  }
 };
 
+const SERIES_CARD_META = Object.freeze({
+ labubu: {
+  en: {badge:'15–17cm Plush & Blind Box', pain:'Separate vinyl plush pendants from PVC figures before sizing a pouch or case.', action:'Guide & fake check'},
+  de: {badge:'15–17 cm Plüsch & Blindbox', pain:'Vinyl-Plüsch-Anhänger und feste Figuren getrennt vermessen und auf Echtheit prüfen.', action:'Guide & Echtheit'},
+  zh: {badge:'15–17cm 搪胶毛绒与盲盒', pain:'先区分搪胶挂件与常规手办形态，再选保护包与防伪核对。', action:'查看指南与防伪'}
+ },
+ 'sonny-angel': {
+  en: {badge:'7.5cm Mini Figures', pain:'Verify authorized regional sellers and compare sealed box vs. confirmed Hippers.', action:'Guide & odds'},
+  de: {badge:'7,5 cm Mini-Figuren', pain:'Autorisierte Händler prüfen und versiegelte Boxen von Hippers trennen.', action:'Guide & Chancen'},
+  zh: {badge:'7.5cm 迷你公仔', pain:'先核对官方授权目录，再区分常规盲盒与 Hippers 粘贴款。', action:'查看指南与概率'}
+ },
+ smiski: {
+  en: {badge:'5–7cm Glow Figures', pain:'Measure sitting/lifting poses and track 6 regular styles per series without duplicates.', action:'Checklists & odds'},
+  de: {badge:'5–7 cm Leuchtfiguren', pain:'Sitz- und Hebeposen korrekt ausmessen und alle 6 Standardposen je Serie tracken.', action:'Checklisten & Chancen'},
+  zh: {badge:'5–7cm 夜光角落公仔', pain:'按坐姿与举物姿态测占地，并用清单跟踪各系列 6 款常规造型。', action:'查看清单与概率'}
+ },
+ skullpanda: {
+  en: {badge:'8–17cm Designer Series', pain:'PVC figure series and plush pendants need completely different dustproof clearances.', action:'Guide & fit'},
+  de: {badge:'8–17 cm Designer-Serien', pain:'Figurenserien und Plüsch-Anhänger brauchen völlig unterschiedliche Innenmaße.', action:'Guide & Maße'},
+  zh: {badge:'8–17cm 设计师系列', pain:'常规手办与毛绒挂件高度差异大，展示盒内净高需分开测算。', action:'查看指南与空间'}
+ },
+ jellycat: {
+  en: {badge:'18–31cm Soft Plush', pain:'Same character ships in Little/Medium/Large — check pose depth so ears are not squished.', action:'Size & fit guide'},
+  de: {badge:'18–31 cm Weichplüsch', pain:'Derselbe Name erscheint in mehreren Größen — volle Standfläche ohne Drücken prüfen.', action:'Größe & Platz'},
+  zh: {badge:'18–31cm 软质毛绒', pain:'同名款式分多档尺寸，按自然坐高与耳朵宽度留足展示空间。', action:'查看尺寸指南'}
+ },
+ hirono: {
+  en: {badge:'7–9cm Scene Figures', pain:'Wide scene props need deeper shelf steps; separate whole-set odds from loose boxes.', action:'Guide & odds'},
+  de: {badge:'7–9 cm Szenenfiguren', pain:'Breite Requisiten brauchen tiefere Stufen; Komplettset und Einzelboxen getrennt bewerten.', action:'Guide & Chancen'},
+  zh: {badge:'7–9cm 场景角色手办', pain:'带场景道具的款式占地更深，端盒与散盒适用不同概率模型。', action:'查看指南与概率'}
+ },
+ dimoo: {
+  en: {badge:'7–9cm Themed Series', pain:'Keep exact theme names separate in your checklist so tall hats clear magnetic case lids.', action:'Guide & odds'},
+  de: {badge:'7–9 cm Themenserien', pain:'Genauen Themennamen trennen, damit hohe Hüte unter den Vitrinendeckel passen.', action:'Guide & Chancen'},
+  zh: {badge:'7–9cm 主题手办系列', pain:'记录完整主题系列名，并提前为帽子与头部装饰预留内高余量。', action:'查看指南与概率'}
+ },
+ molly: {
+  en: {badge:'7.5cm 100% / 400% Scale', pain:'Match 100% vs. 400% percentage scale and tiered Basic/Regular/Special/Secret box odds.', action:'Guide & scale'},
+  de: {badge:'7,5 cm 100 % / 400 %', pain:'100-%- und 400-%-Maßstab sowie abgestufte Verpackungsquoten exakt abgleichen.', action:'Guide & Maßstab'},
+  zh: {badge:'7.5cm 100% / 400% 比例', pain:'区分 100% 与 400% 尺寸比例，以及分级概率标注而非等概率。', action:'查看指南与比例'}
+ }
+});
+
 function brandGridHTML({lang,route,esc}){
  const lc=launchpadCopy[lang];
  const ordered=['labubu','sonny-angel','smiski','skullpanda','jellycat','hirono','dimoo','molly'].map(id=>brands.find(b=>b.id===id)).filter(Boolean);
- return `<section class="home-brand-launchpad" id="collections" aria-labelledby="home-brands-heading"><header class="us-verified-header"><h2 id="home-brands-heading">${esc(lc.brandsHeading)}</h2><p class="us-verified-intro">${esc(lc.brandsIntro)}</p></header><div class="us-asin-grid">${ordered.map(b=>{const d=b[lang];return `<article class="us-asin-card home-brand-card" data-brand-card="${esc(b.id)}"><div class="us-asin-meta"><span class="us-asin-badge is-official">${esc(d.type)}</span></div><h3><a href="${route(lang,'brands/'+b.id)}">${esc(b.name)}</a></h3><p class="us-asin-check">${esc(d.intro)}</p><div class="us-asin-actions"><a class="button primary" href="${route(lang,'brands/'+b.id)}">${lang==='zh'?'打开品牌指南':lang==='de'?'Marken-Guide öffnen':'Open brand guide'} →</a><a class="button" href="${esc(d.tool)}">${esc(d.cta)}</a></div></article>`;}).join('')}</div></section>`;
+ return `<section class="home-brand-launchpad" id="collections" aria-labelledby="home-brands-heading"><header class="tds-section-header"><p class="tds-section-kicker">${lang==='zh'?'按热门系列直达':lang==='de'?'Nach Serie starten':'Start by Series'}</p><h2 id="home-brands-heading">${esc(lc.brandsHeading)}</h2><p class="us-verified-intro">${esc(lc.brandsIntro)}</p></header><div class="tds-series-grid">${ordered.map(b=>{const m=SERIES_CARD_META[b.id]?.[lang]||{badge:b[lang].type,pain:b[lang].intro,action:'Open guide'};return `<article class="tds-series-card" data-brand-card="${esc(b.id)}"><span class="tds-series-badge">${esc(m.badge)}</span><h3><a class="tds-series-link" href="${route(lang,'brands/'+b.id)}">${esc(b.name)}</a></h3><p class="tds-series-pain">${esc(m.pain)}</p><span class="tds-series-go" aria-hidden="true">${esc(m.action)} →</span></article>`;}).join('')}</div></section>`;
+}
+
+function heroQuickFinderHTML({lang,esc,route}){
+ const isDE=lang==='de',isZH=lang==='zh';
+ const amzDisclosure=isDE?'Anzeige · Amazon-Affiliate-Link (*)':isZH?'广告 · Amazon 联盟链接 (*)':'Ad · Amazon affiliate link (*)';
+ const bundleHref=isDE?merchantURL('de','Museum Gel Haftknete Sammelfiguren'):US_VERIFIED_BY_ID['clear-museum-mounting-gel'].dpUrl;
+ const bundleAttrs=isDE
+  ?'rel="sponsored nofollow noopener" data-amz-slot="bundle-tip"'
+  :'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="bundle-tip" data-shopping-item="clear-museum-mounting-gel" data-shopping-placement="card" data-shopping-destination';
+ const bundleTipText=isDE
+  ?'Warenkorb-Tipp: Klares Museums-Gel / Staubpflege-Set (ca. 8–14 € Richtwert) gleich mitbestellen, damit Figuren sicher stehen'
+  :isZH
+  ?'同购物车连带建议：顺手加入透明博物馆防倒胶／防尘护理套装（约 $8–$14 预算区间），防止手办倾倒'
+  :'Same-Cart Collector Tip: Add clear museum gel / dust-care kit ($8–$14 range) so figures never tip over';
+ const bundleCta=isDE?'Auf Amazon.de prüfen ↗ *':isZH?'顺手加入 Amazon 购物车 ↗ *':'Add to same Amazon cart ↗ *';
+
+ const presets=[
+  {
+   id:'plush-pendant',
+   itemId:'pvc-plush-pendant-pouch',
+   deQuery:'PVC Schutzhuelle 17cm Pluesch Anhaenger Tasche',
+   official:false,
+   label:isDE?'15–17 cm Plüsch-Anhänger':isZH?'15–17cm 搪胶毛绒挂件':'15–17cm Plush Pendant',
+   fitTag:isDE?'Passt ≤17 cm · Klare PVC-Schutzhülle':isZH?'适配 ≤17cm · 19×10.6cm 透明保护袋':'Fits ≤17cm Plush · 19 × 10.6 cm Inner Bag',
+   title:isDE?'Klare PVC-Schutztasche mit Karabiner (19 cm)':isZH?'19cm 拉链透明 PVC 搪胶毛绒防尘保护袋':'Clear PVC Plush Pendant Protective Carry Pouch (19 cm)',
+   reason:isDE?'Schützt Vinyl-Gesichter und Plüsch am Rucksack vor Abrieb und Regen — Ohrenhöhe inkl. Ring prüfen.'
+    :isZH?'拉链透明防尘外袋带钥匙扣，防止包挂出门摩擦搪胶面部涂装；量含耳朵总高。'
+    :'Zippered waterproof PVC carry case with keychain clip shields vinyl faces & fur from bag scuffs (doll not included).',
+   guideHref:route(lang,'shop/plush-display'),
+   guideLabel:isDE?'Plüsch-Maßtipps':'Plush fit guide'
+  },
+  {
+   id:'standard-figure',
+   itemId:'magnetic-case-3tier',
+   deQuery:'Acryl Vitrine 3 Stufen Magnetisch Sammelfiguren Staubschutz',
+   official:false,
+   label:isDE?'7–10 cm Standard-Figur':isZH?'7–10cm 常规盲盒手办':'7–10cm Standard Figure',
+   fitTag:isDE?'3-stufig · Magnetische Fronttür':isZH?'三层可拆阶梯 · 磁吸防尘门':'3-Tier Enclosed · Removable Step Risers',
+   title:isDE?'Magnetische 3-Stufen-Acrylvitrine (staubgeschützt)':isZH?'磁吸前开三层透明亚克力盲盒展示盒':'Magnetic Dustproof 3-Tier Clear Acrylic Blind-Box Case',
+   reason:isDE?'Hält 12er-Serien (Sonny Angel, SMISKI, DIMOO) staubfrei mit abnehmbaren Stufen für hohe Hüte.'
+    :isZH?'适合整套 6–12 只盲盒公仔防尘陈列，可拆阶梯适配高帽或场景底座。'
+    :'Magnetic front door blocks routine dust for Sonny Angel, SMISKI & POP MART lineups; steps remove for taller pieces.',
+   guideHref:route(lang,'shop/display-cases'),
+   guideLabel:isDE?'Vitrinen-Check':'Display case guide'
+  },
+  {
+   id:'cabinet-riser',
+   itemId:'wide-cabinet-step-riser',
+   deQuery:'Acryl Display Stufen 30cm 3 Etagen Vitrine',
+   official:false,
+   label:isDE?'Mehrstufige Vitrine / Stufe':isZH?'多层玻璃柜阶梯架':'Multi-Tier Cabinet Riser',
+   fitTag:isDE?'~30 cm breit · 3 Etagen für Glasvitrinen':isZH?'12 英寸宽版 · 适配玻璃展示柜':'12 in Wide · 3-Tier Shelf Step Riser',
+   title:isDE?'Breite 3-Etagen-Acrylstufe für BLÅLIDEN / Billy':isZH?'12 英寸宽版三层透明亚克力玻璃柜阶梯架':'Wide 12" 3-Tier Clear Acrylic Cabinet Step Riser',
+   reason:isDE?'Hebt hintere Figurenreihen in Glasvitrinen sauber an — Fachbreite und Kopffreiheit vorher messen.'
+    :isZH?'拉高玻璃柜后排手办视线不遮挡；安装前撕除双面保护膜并核对层板净宽。'
+    :'Elevates back rows inside IKEA BLÅLIDEN, BAGGEBO or Billy shelves so every face stays visible without crowding.',
+   guideHref:route(lang==='de'?'de':'en','display-calculator'),
+   guideLabel:isDE?'Platz berechnen':'Shelf fit calculator'
+  },
+  {
+   id:'official-store',
+   itemId:'popmart-labubu-1',
+   deQuery:'POP MART THE MONSTERS Blind Box offiziell',
+   official:true,
+   label:isDE?'Echtheit & offizieller Shop':isZH?'真伪鉴别与官方旗舰店':'Spot Fakes & Official Store',
+   fitTag:isDE?'Verkäufer-Check · Nur autorisierte Quellen':isZH?'5 道防伪归属核验 · 认准 Sold by POP MART':'5-Gate Store Verified · Confirm "Sold by POP MART"',
+   title:isDE?'Offizielle POP MART THE MONSTERS Blind Box prüfen':isZH?'POP MART 美国官方店 — THE MONSTERS 正品直达':'POP MART Official Store — THE MONSTERS Sealed Blind Box',
+   reason:isDE?'Vor dem Kauf Händlerangabe prüfen und unsere 8-Punkte-Echtheitsliste gegen Fälschungen nutzen.'
+    :isZH?'避开第三方假货溢价：已核验官方品牌栏，结账前核对 Sold by 并配合 8 步真伪检查。'
+    :'Skip counterfeit resellers: verified POP MART Storefront attribution. Always confirm "Sold by POP MART" in the Buy Box.',
+   guideHref:route(lang==='de'?'de':'en','fake-check'),
+   guideLabel:isDE?'8-Punkte-Check':'8-Point Fake Check'
+  }
+ ];
+
+ const heading=isDE?'2-Klick-Größen- & Echtheits-Finder':isZH?'2 步盲盒尺寸与正品渠道秒查器':'2-Click Size & Authenticity Quick-Finder';
+ const step1Label=isDE?'Schritt 1 · Was brauchst du jetzt?':isZH?'第 1 步 · 选择当前收藏需求':'Step 1 · Pick your collector need';
+ const step2Label=isDE?'Schritt 2 · Passende Empfehlung':isZH?'第 2 步 · 匹配防尘／正品方案':'Step 2 · Instant verified match';
+
+ const stepButtons=presets.map((p,i)=>`<button type="button" class="tds-finder-pill" data-finder-step="${p.id}" aria-pressed="${i===0?'true':'false'}">${esc(p.label)}</button>`).join('');
+ const panels=presets.map((p,i)=>{
+  const verified=US_VERIFIED_BY_ID[p.itemId];
+  const href=isDE?merchantURL('de',p.deQuery):verified.dpUrl;
+  const ctaText=p.official
+   ?(isDE?'Offiziellen Shop auf Amazon.de suchen ↗ *':isZH?'在 Amazon 官方店核验 ↗ *':'Verify Official Store on Amazon ↗ *')
+   :(isDE?'Bei Amazon.de suchen ↗ *':isZH?'前往 Amazon.com 查看 ↗ *':'Check on Amazon ↗ *');
+  const linkAttrs=isDE
+   ?'rel="sponsored nofollow noopener" data-amz-slot="hero-finder" data-shopping-merchant'
+   :`rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="hero-finder" data-shopping-item="${esc(p.itemId)}" data-shopping-placement="card" data-shopping-destination`;
+  return `<div class="tds-finder-panel" data-finder-panel="${p.id}"${i===0?'':' hidden'}><div class="tds-finder-panel-head"><span class="tds-finder-fit">${esc(p.fitTag)}</span><a class="tds-finder-inline-guide" href="${esc(p.guideHref)}">${esc(p.guideLabel)} →</a></div><h3>${esc(p.title)}</h3><p class="tds-finder-reason">${esc(p.reason)}</p><a class="button amz-cta" href="${esc(href)}" ${linkAttrs}>${esc(ctaText)}</a><p class="tds-ftc-micro">${esc(amzDisclosure)}</p></div>`;
+ }).join('');
+
+ return `<aside class="tds-hero-finder" data-hero-finder aria-label="${esc(heading)}"><div class="tds-finder-header"><p class="tds-finder-kicker">${esc(heading)}</p><p class="tds-finder-step-label">${esc(step1Label)}</p></div><div class="tds-finder-pills" role="group" aria-label="${esc(step1Label)}">${stepButtons}</div><div class="tds-finder-result" aria-live="polite"><p class="tds-finder-step-label">${esc(step2Label)}</p>${panels}</div><div class="tds-bundle-tip"><p><strong>💡</strong> ${esc(bundleTipText)}</p><a class="tds-bundle-link" href="${esc(bundleHref)}" ${bundleAttrs}>${esc(bundleCta)}</a><span class="tds-ftc-micro">${esc(amzDisclosure)}</span></div></aside>`;
 }
 
 function brandGridText(lang,route,origin){
@@ -145,16 +282,22 @@ function decisionStart({lang,g,toolURL,esc}){
  const c=shoppingCopy[lang],d=decisionCopy[lang],named=['display-cases','storage-transport'].includes(g.slug);
  return `<section class="shop-decision-start" aria-label="${d.title}"><h2>${d.title}</h2><p data-shopping-decision>${esc(d[g.slug])}</p><nav aria-label="${c.result}"><a class="button primary" href="#amazon-shopping">${c.shop}</a><a class="button" data-shopping-compare-jump href="#${named?'shopping-products':'buying-options'}">${c.compare}</a><a class="button" href="${toolURL}">${g.slug==='collector-gifts'?c.budget:c.fit}</a></nav></section>`;
 }
-function collectorCorner({lang,route,esc,compact=false}){const c=shoppingCopy[lang],h=homeCatalogCopy(lang);return `<section class="home-collector-corner" id="collector-corner"><header><h2>${h.collector}</h2><p>${h.collectorIntro}</p></header>${taskNavigation(lang,route,esc)}${amazonShoppingHTML({lang,route,esc,guides,merchantURL,disclosure:c.disclosure})}${amazonSupplementHTML(lang)}${shoppingProductsHTML({lang,route,esc,compact,showIntro:compact})}</section>`;}
+function collectorCorner({lang,route,esc,compact=false}){const c=shoppingCopy[lang],h=homeCatalogCopy(lang);return `<section class="home-collector-corner" id="collector-corner"><header><h2>${h.collector}</h2><p>${h.collectorIntro}</p></header>${taskNavigation(lang,route,esc)}${amazonShoppingHTML({lang,route,esc,guides,merchantURL,disclosure:c.disclosure,compactCards:compact})}${amazonSupplementHTML(lang)}${shoppingProductsHTML({lang,route,esc,compact,showIntro:compact})}</section>`;}
 
 export function shoppingHomeHTML({lang,route,esc}){
  const c=shoppingCopy[lang],h=homeCatalogCopy(lang),lc=launchpadCopy[lang];
  const toolLang=lang==='de'?'de':'en';
  const catalogue=route(lang,'shop');
- const actions=`<a class="button primary" href="${route(toolLang,'fake-check')}">${esc(lc.fake)}</a><a class="button" href="${route(toolLang,'rarity')}">${esc(lc.rarity)}</a><a class="button" href="${route(toolLang,'display-calculator')}">${esc(lc.display)}</a><a class="button" href="${route(toolLang,'collection-tracker')}">${esc(lc.tracker)}</a><a class="button" href="${route(toolLang,'where-to-buy')}">${esc(lc.where)}</a><a class="button" href="${route(lang,'series')}">${esc(lc.series)}</a><a class="button" href="${route(lang,'collector-tools')}">${esc(lc.allTools)}</a><a class="button" href="${catalogue}">${esc(c.nav)}</a>`;
- const hero=`<section class="shop-hero shop-shopping-intro"><div><h1>${esc(h.homeTitle)}</h1><p class="shop-lead">${esc(h.homeIntro)}</p><div class="actions">${actions}</div></div></section>`;
- const verifiedShelf=renderVerifiedAsinSection({target:'home',lang,sectionId:'verified-us-picks',heading:lc.picksHeading,intro:lc.picksIntro,withShoppingItemAttrs:true,placement:'card',maxItems:16});
- return `${hero}${marketShortcuts(lang,route)}${brandGridHTML({lang,route,esc})}${verifiedShelf}${collectorCorner({lang,route,esc,compact:true})}<section class="shop-home-check"><h2>${c.checks}</h2><p>${c.methodBody}</p><a href="${route(lang,'series')}">${c.tools}</a></section>`;
+ const heroAnchors=`<a class="button tds-secondary-btn" href="${route(toolLang,'fake-check')}">${esc(lc.fake)}</a><a class="button tds-secondary-btn" href="${route(toolLang,'display-calculator')}">${esc(lc.display)}</a><a class="button tds-secondary-btn" href="${route(toolLang,'rarity')}">${esc(lc.rarity)}</a><a class="button tds-secondary-btn" href="${route(toolLang,'where-to-buy')}">${esc(lc.where)}</a>`;
+ const trustNote=lang==='de'
+  ?'Unabhängige Sammler-Daten · 0 Fake-Preise · Gratis-Tools'
+  :lang==='zh'
+  ?'独立潮玩规格核验台 · 零虚构价格 · 免费本地工具'
+  :'Independent Collector Desk · Zero Fake Prices · Free Tools';
+ const hero=`<section class="shop-hero tds-hero-grid"><div class="tds-hero-copy"><p class="tds-hero-kicker">${esc(trustNote)}</p><h1>${esc(h.homeTitle)}</h1><p class="shop-lead">${esc(h.homeIntro)}</p><nav class="tds-hero-anchors" aria-label="${esc(lc.allTools)}">${heroAnchors}</nav></div>${heroQuickFinderHTML({lang,esc,route})}</section>`;
+ const verifiedShelf=renderVerifiedAsinSection({target:'home',lang,sectionId:'verified-us-picks',heading:lc.picksHeading,intro:lc.picksIntro,withShoppingItemAttrs:true,placement:'card',maxItems:16,withShelfTabs:true,amzSlot:'featured-shelf'});
+ const bottomToolsNav=`<nav class="tds-bottom-tools" aria-label="${esc(lc.allTools)}"><a class="button tds-secondary-btn" href="${route(toolLang,'collection-tracker')}">${esc(lc.tracker)}</a><a class="button tds-secondary-btn" href="${route(lang,'series')}">${esc(lc.series)}</a><a class="button tds-secondary-btn" href="${route(lang,'collector-tools')}">${esc(lc.allTools)}</a><a class="button tds-secondary-btn" href="${catalogue}">${esc(c.nav)}</a></nav>`;
+ return `${hero}${marketShortcuts(lang,route)}${brandGridHTML({lang,route,esc})}${verifiedShelf}${collectorCorner({lang,route,esc,compact:true})}<section class="shop-home-check"><h2>${c.checks}</h2><p>${c.methodBody}</p>${bottomToolsNav}</section>`;
 }
 export function shoppingHomeText(lang,route,origin){
  const c=shoppingCopy[lang],h=homeCatalogCopy(lang),lc=launchpadCopy[lang],toolLang=lang==='de'?'de':'en';

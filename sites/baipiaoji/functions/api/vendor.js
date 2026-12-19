@@ -8,6 +8,8 @@
 // 不标价格：没有定价依据就不编——这和 limits 只认官方来源是同一条纪律。
 // 通道走自家 D1 而不是 mailto（site.contact_email 为空，mailto 是死胡同）；
 // 落进 vendor_inquiries 表的东西每日循环与人都能直接读。
+import {trafficClass} from '../../lib/traffic-controls.mjs';
+
 export async function onRequestPost({ request, env }) {
   const json = (obj, status = 200) =>
     new Response(JSON.stringify(obj), {
@@ -16,6 +18,7 @@ export async function onRequestPost({ request, env }) {
     });
 
   try {
+    if (trafficClass(request) !== 'unclassified') return json({ ok: false, code: 'bot_blocked' }, 403);
     const b = await request.json().catch(() => ({}));
 
     // 蜜罐：真人看不见 website 字段。静默返回成功，不给机器人调参的反馈。

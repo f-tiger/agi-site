@@ -1,4 +1,31 @@
-(()=>{const zh=document.documentElement.lang.startsWith('zh'),qa=['__ci','__probe','__qa','qa','ci'].some(k=>new URLSearchParams(location.search).has(k));
+(()=>{const zh=document.documentElement.lang.startsWith('zh'),base=zh?'':'/en';
+const params=new URLSearchParams(location.search);
+const qa=['__ci','__probe','__qa','qa','ci','ci_audit'].some(k=>params.has(k));
+const blockedUa=/HeadlessChrome|Playwright|Puppeteer|PhantomJS|Selenium|WebDriver|Chrome-Lighthouse|bot|crawler|spider/i.test(String(navigator.userAgent||'').replace(/\bCubot\b/gi,''));
+function isAnalyticsBlocked(){
+  let optOut='',choice='';
+  try{optOut=localStorage.getItem('analytics_opt_out')||'';choice=localStorage.getItem('fleet_ga4_choice_v1')||'';}catch{}
+  return qa||location.hostname!=='baipiaoji.com'||navigator.webdriver===true||blockedUa||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true||optOut==='1'||choice==='denied';
+}
+function cleanPublicDomain(raw){
+  try{
+    const s=String(raw||'').trim();
+    const u=/^https?:\/\//i.test(s)?new URL(s):new URL('https://'+s);
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password)return '';
+    const h=u.hostname.replace(/^www\./i,'').replace(/\.$/,'').toLowerCase();
+    if(!h||/^[\d.]+$/.test(h)||h==='localhost'||/\.(?:localhost|local|internal|invalid)$/.test(h))return '';
+    return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(h)?h:'';
+  }catch{return '';}
+}
+window.bpjTrackKeyEvent=function(eventName,{targetDomain='baipiaoji.com',slotPosition='inline'}={}){
+  if(isAnalyticsBlocked())return false;
+  const dom=cleanPublicDomain(targetDomain);
+  if(!dom)return false;
+  try{
+    window.dispatchEvent(new CustomEvent('fleet:business',{detail:{name:'key:'+eventName+':'+slotPosition+':'+dom}}));
+    return true;
+  }catch{return false;}
+};
 const main=document.querySelector('main');if(main&&!document.getElementById('bpj-main')){const anchor=document.createElement('span');anchor.id='bpj-main';anchor.tabIndex=-1;main.prepend(anchor);}
 const emit=(a)=>{if(!qa&&window.bpjEv)window.bpjEv('home','/discovery/'+a);};
 document.querySelectorAll('[data-bpj-next]').forEach(a=>a.addEventListener('click',()=>emit('next'+new URL(a.href).pathname)));
@@ -46,8 +73,224 @@ document.querySelectorAll('[data-bpj-share]').forEach(button => {
     }
   });
 });
+
+// Dual-track Submit Tool slide-over drawer (keeps real humans submitting smoothly while /submit is noindex)
+let submitConfigPromise=null,turnstileScriptPromise=null,drawerEl=null,drawerOpenedAt=0,drawerWidgetId=null,drawerTurnstileToken='';
+function fetchSubmitConfig(){
+  if(!submitConfigPromise){
+    submitConfigPromise=fetch('/api/submit?config=1',{cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .catch(()=>null)
+      .then(d=>({
+        turnstile_site_key:String(d?.turnstile_site_key||'').trim(),
+        fast_track_checkout_url:String(d?.fast_track_checkout_url||'').trim(),
+        min_dwell_ms:Number(d?.min_dwell_ms)||2500
+      }));
+  }
+  return submitConfigPromise;
+}
+function loadTurnstileApi(){
+  if(window.turnstile)return Promise.resolve(window.turnstile);
+  if(!turnstileScriptPromise){
+    turnstileScriptPromise=new Promise((resolve)=>{
+      const s=document.createElement('script');
+      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async=true;s.defer=true;
+      s.onload=()=>resolve(window.turnstile||null);
+      s.onerror=()=>resolve(null);
+      document.head.appendChild(s);
+    });
+  }
+  return turnstileScriptPromise;
+}
+function safeOrigin(raw){
+  try{
+    let s=String(raw||'').trim();
+    if(s&&!/^https?:\/\//i.test(s)&&/^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(s))s='https://'+s;
+    const u=new URL(s);
+    const dom=cleanPublicDomain(u.hostname);
+    return u.protocol==='https:'&&dom?u.origin:'';
+  }catch{return '';}
+}
+function ensureSubmitDrawer(){
+  if(drawerEl)return drawerEl;
+  const wrap=document.createElement('div');
+  wrap.id='bpj-submit-drawer';
+  wrap.className='bpj-drawer-backdrop';
+  wrap.hidden=true;
+  wrap.setAttribute('role','dialog');
+  wrap.setAttribute('aria-modal','true');
+  wrap.setAttribute('aria-labelledby','bpj-drawer-title');
+  const fallbackFastHref=base+'/advertise?source=submit&fasttrack=1&tier=fasttrack29'+(qa?'&__ci=1':'')+'#adForm';
+  const accountHref=base+'/account?from=submit&next='+encodeURIComponent(location.pathname||'/');
+  wrap.innerHTML=`<div class="bpj-drawer-panel">
+    <div class="bpj-drawer-head">
+      <div>
+        <span class="bpj-drawer-eyebrow">${zh?'零人工客服 · 双轨透明收录':'Zero-support dual-track submission'}</span>
+        <h2 id="bpj-drawer-title">${zh?'提交 AI 工具 / 免费额度勘误':'Submit an AI tool or quota fix'}</h2>
+      </div>
+      <button type="button" class="bpj-drawer-close" data-drawer-close aria-label="${zh?'关闭抽屉':'Close drawer'}">✕</button>
+    </div>
+    <div class="bpj-drawer-body">
+      <section class="bpj-drawer-track bpj-drawer-track-fast" aria-label="${zh?'付费极速核实通道':'Paid Fast-Track Verification'}">
+        <div class="bpj-drawer-track-head">
+          <strong>${zh?'⚡ 通道 B：24h 极速核实与永久 dofollow 上架':'⚡ Track B: 24h Fast-Track Verify & Permanent Dofollow'}</strong>
+          <span class="bpj-drawer-pill bpj-drawer-pill-fast">$29</span>
+        </div>
+        <p>${zh?'一次性 $29 极速核实与上架（Creem 国际卡 / Apple Pay）：24–48 小时内优先完成官方额度条款人工+脚本双核实，即刻上架并点亮「已核实出处」徽章与 dofollow 官网链接。':'One-time $29 fast-track fee via Creem (Card / Apple Pay): 24–48h priority manual + automated verification of official quota terms, Verified Source badge, and permanent dofollow listing.'}</p>
+        <p class="bpj-drawer-promise">${zh?'🛡️ 明确承诺：审核不通过 100% 全额原路退款；绝不出售收录结论，零流量造假承诺。':'🛡️ Explicit guarantee: 100% full refund if eligibility fails. Payment buys queue priority only — zero fake traffic guarantees.'}</p>
+        <a class="bpj-drawer-btn-fast" id="bpjDrawerFastCta" href="${fallbackFastHref}" data-fast-track-checkout="submit_drawer" data-slot-position="submit_drawer">${zh?'⚡ $29 极速核实与上架（Creem）→':'⚡ $29 Fast-Track Checkout (Creem) →'}</a>
+      </section>
+      <section class="bpj-drawer-track" aria-label="${zh?'免费社区收录通道':'Free Community Listing Track'}">
+        <div class="bpj-drawer-track-head">
+          <strong>${zh?'📋 通道 A：免费社区收录 / 额度勘误':'📋 Track A: Free Community Listing / Quota Fix'}</strong>
+          <span class="bpj-drawer-pill">${zh?'$0 · 常规核实队列':'$0 · Standard queue'}</span>
+        </div>
+        <p class="bpj-drawer-note">${zh?'常规社区核实周期约 7–30 个工作日（按提交顺序逐条核对官方定价页出处）。需填写官方定价/额度来源 URL 并完成人机校验。':'Standard review queue takes ~7–30 business days in order received. Provide the official pricing/docs source URL and complete bot verification.'}</p>
+        <form id="bpjDrawerForm" class="bpj-drawer-form">
+          <label><span>${zh?'工具名称 *':'Tool name *'}</span><input type="text" name="name" required maxlength="80" placeholder="${zh?'例如：Cursor / DeepSeek':'e.g. Cursor / DeepSeek'}"></label>
+          <label><span>${zh?'工具官方网址 *':'Tool official URL *'}</span><input type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" name="url" required maxlength="300" placeholder="example.com（自动补全 https://）"></label>
+          <label><span>${zh?'官方定价页 / 免费额度出处 URL *':'Official pricing / free-tier source URL *'}</span><input type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" name="source_url" required maxlength="300" placeholder="example.com/pricing"></label>
+          <label><span>${zh?'免费额度说明或勘误内容（可选）':'Free-tier summary or correction note (optional)'}</span><textarea name="note" rows="2" maxlength="400" placeholder="${zh?'例如：每天 50 次请求，重置周期为 UTC 0 点':'e.g. 50 requests/day resetting at 00:00 UTC'}"></textarea></label>
+          <label><span>${zh?'通知邮箱（可选，仅用于回复结果）':'Email (optional, status notice only)'}</span><input type="email" name="email" maxlength="254" placeholder="you@domain.com"></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bpj-drawer-hp">
+          <div id="bpjDrawerTurnstile" class="bpj-drawer-turnstile"></div>
+          <button type="submit" class="bpj-drawer-btn-submit">${zh?'提交免费核实队列':'Submit to free review queue'}</button>
+          <div id="bpjDrawerMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
+        </form>
+        <div id="bpjDrawerPost" class="bpj-drawer-post" hidden>
+          <p id="bpjDrawerPostText"></p>
+          <a id="bpjDrawerSiteReady" class="bpj-drawer-btn-ghost" href="https://siteready.agiscorecard.com/?utm_source=bpj&amp;utm_medium=prescan" target="_blank" rel="noopener" data-siteready-cta="bpj_drawer" data-slot-position="submit_drawer">${zh?'🔍 顺便免费秒检官网 WCAG 与 llms.txt ↗':'🔍 Run free WCAG & llms.txt pre-scan ↗'}</a>
+        </div>
+      </section>
+      <p class="bpj-drawer-foot"><a href="${accountHref}">${zh?'已注册厂商？登录查看排期 →':'Founder account sign-in →'}</a> · <a href="${base}/submit" rel="nofollow">${zh?'打开完整提交与进度查询页 →':'Open full submission & queue lookup →'}</a></p>
+    </div>
+  </div>`;
+  document.body.appendChild(wrap);
+  const close=()=>{wrap.hidden=true;document.body.classList.remove('bpj-drawer-open');};
+  wrap.addEventListener('click',e=>{if(e.target===wrap||e.target.closest('[data-drawer-close]'))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wrap.hidden)close();});
+  const form=wrap.querySelector('#bpjDrawerForm'),msg=wrap.querySelector('#bpjDrawerMsg'),postBox=wrap.querySelector('#bpjDrawerPost'),postText=wrap.querySelector('#bpjDrawerPostText'),srLink=wrap.querySelector('#bpjDrawerSiteReady');
+  const normUrlInput=(raw)=>{const s=String(raw||'').trim();return (s&&!/^https?:\/\//i.test(s))?('https://'+s):s;};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=form.querySelector('button[type="submit"]');
+    const website=String(form.elements.website.value||'');
+    const dwellMs=Math.max(0,Date.now()-drawerOpenedAt);
+    msg.className='bpj-drawer-msg';msg.textContent='';
+    if(dwellMs<2500&&!qa){
+      msg.className='bpj-drawer-msg is-err';
+      msg.textContent=zh?'请先核对官方网址与定价出处后再提交（人机防刷校验中）。':'Please review the tool URL and official pricing source for a moment before submitting.';
+      return;
+    }
+    const normToolUrl=normUrlInput(form.elements.url.value);
+    const normSrcUrl=normUrlInput(form.elements.source_url.value);
+    form.elements.url.value=normToolUrl;
+    form.elements.source_url.value=normSrcUrl;
+    btn.disabled=true;
+    const payload={
+      name:form.elements.name.value,
+      url:normToolUrl,
+      source_url:normSrcUrl,
+      note:form.elements.note.value,
+      email:form.elements.email.value,
+      website,
+      _t:dwellMs,
+      cf_turnstile_response:drawerTurnstileToken
+    };
+    try{
+      const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const d=await r.json().catch(()=>({ok:false}));
+      btn.disabled=false;
+      if(window.turnstile&&drawerWidgetId!==null){try{window.turnstile.reset(drawerWidgetId);drawerTurnstileToken='';}catch{}}
+      if(!r.ok||!d.ok){
+        msg.className='bpj-drawer-msg is-err';
+        if(d.code==='auth_required_for_free_queue'){
+          msg.innerHTML='';
+          const span=document.createElement('span');
+          span.textContent=zh?'🛡️ 为拦截目录群发机器人，请先 10 秒登录验证真人，或直接点击上方 $29 极速核实免登录提交： ':'🛡️ To stop spam bots, sign in for 10s human verification or use the $29 Fast-Track option above: ';
+          const a=document.createElement('a');
+          a.href=accountHref;a.textContent=zh?'立即登录验证真人 →':'Sign in to verify →';
+          msg.append(span,a);
+        }else if(d.code==='turnstile_failed'){
+          msg.textContent=zh?'人机验证未通过，请重新完成 Cloudflare Turnstile 验证后再试。':'Bot check did not pass. Please complete the Turnstile widget and try again.';
+        }else if(d.code==='badsourceurl'){
+          msg.textContent=zh?'官方定价页出处 URL 无效，请填写完整的 https:// 地址。':'Official pricing/source URL is invalid — use a full https:// URL.';
+        }else if(d.code==='badurl'){
+          msg.textContent=zh?'工具官方网址无效，请填写完整的 https:// 地址。':'Tool official URL is invalid — use a full https:// URL.';
+        }else if(d.code==='bot_blocked'){
+          msg.textContent=zh?'提交速度过快或触发自动化防刷规则，请稍等 3 秒后重试。':'Submission blocked by anti-bot timing check. Wait 3 seconds and retry.';
+        }else{
+          msg.textContent=zh?'提交未成功，请稍后重试。':'Could not submit right now — please try again.';
+        }
+        return;
+      }
+      // Strictly emit GA4 tool_submit_verified ONLY after verified backend 200 + empty honeypot + >=2500ms dwell
+      if(d.verified===true&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already')){
+        window.bpjTrackKeyEvent('tool_submit_verified',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
+      }
+      const cleanOrig=safeOrigin(payload.url);
+      if(srLink){
+        srLink.href=cleanOrig
+          ?('https://siteready.agiscorecard.com/?url='+encodeURIComponent(cleanOrig)+'&utm_source=bpj&utm_medium=prescan')
+          :'https://siteready.agiscorecard.com/?utm_source=bpj&utm_medium=prescan';
+      }
+      msg.className='bpj-drawer-msg is-ok';
+      msg.textContent=d.code==='already'
+        ?(zh?'✅ 该工具已在核实队列中，感谢补充官方出处。':'✅ This URL is already in our review queue. Thanks for sharing the official source.')
+        :(zh?'✅ 已通过核验并进入免费社区核实队列！':'✅ Verified and added to the free community review queue!');
+      if(postBox&&postText){
+        postText.textContent=zh?'趁排队期间，可以免费扫描一下你的官网无障碍与 llms.txt AI 搜索就绪度：':'While waiting for review, run a free WCAG & llms.txt AI-readiness pre-scan on your site:';
+        postBox.hidden=false;
+      }
+      form.reset();
+    }catch{
+      btn.disabled=false;
+      msg.className='bpj-drawer-msg is-err';
+      msg.textContent=zh?'网络异常，请稍后重试。':'Network error — please retry shortly.';
+    }
+  });
+  drawerEl=wrap;
+  return wrap;
+}
+async function openSubmitDrawer(){
+  const wrap=ensureSubmitDrawer();
+  wrap.hidden=false;
+  document.body.classList.add('bpj-drawer-open');
+  drawerOpenedAt=Date.now();
+  const cfg=await fetchSubmitConfig();
+  const fastCta=wrap.querySelector('#bpjDrawerFastCta');
+  if(fastCta&&cfg.fast_track_checkout_url){
+    fastCta.href=cfg.fast_track_checkout_url;
+    fastCta.target='_blank';
+    fastCta.rel='noopener';
+  }
+  const mount=wrap.querySelector('#bpjDrawerTurnstile');
+  if(mount&&cfg.turnstile_site_key&&drawerWidgetId===null){
+    const api=await loadTurnstileApi();
+    if(api&&typeof api.render==='function'){
+      drawerWidgetId=api.render(mount,{
+        sitekey:cfg.turnstile_site_key,
+        action:'tool_submit',
+        callback:tok=>{drawerTurnstileToken=String(tok||'');},
+        'expired-callback':()=>{drawerTurnstileToken='';},
+        'error-callback':()=>{drawerTurnstileToken='';}
+      });
+    }
+  }
+  const first=wrap.querySelector('input[name="name"]');
+  if(first)setTimeout(()=>first.focus(),40);
+}
+document.addEventListener('click',e=>{
+  const trigger=e.target.closest?.('[data-bpj-submit-drawer]');
+  if(!trigger||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  if(/^\/(?:en\/)?submit(?:\.html)?$/i.test(location.pathname))return;
+  e.preventDefault();
+  openSubmitDrawer();
+});
 // Existing tool-specific share actions keep their own opt-in parameter semantics.
 })();
 
 function revealTarget(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id)return;const node=document.getElementById(id);if(node){for(let p=node.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;node.scrollIntoView();}}
 window.addEventListener('hashchange',revealTarget);revealTarget();
+

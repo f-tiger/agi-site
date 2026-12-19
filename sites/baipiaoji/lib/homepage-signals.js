@@ -1,18 +1,19 @@
 import {EVENT_ROWS} from './hits-schema.js';
 
 export const HOME_TRACKING_START = '2026-09-22';
-export const HOME_BLOCKS = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','siteready','nav','footer','header','other'];
+export const HOME_BLOCKS = ['ai-solo','ai-tools','github-tools','hero','site-header','site-footer','featured-tools','task-lanes','directory','dirs','money','agents','agent-watch','limit-check','plans','studio','video','agent','siteready','submit-cta','nav','footer','header','other'];
 // Only public, fixed destination labels leave the read API. Unknown URLs, query
 // strings, fragments, search terms and external hostnames are never returned.
 export const HOME_DESTINATIONS = {
   '/ai-solo':'ai-solo','/ai-solo/agent':'ai-solo-agent','/ai-solo/success':'ai-solo-success','/ai-solo/failure':'ai-solo-failure',
   '/github-tools':'github-tools',
   '/directory':'tool-directory','/':'homepage','/studio':'toolbox','/account':'free-account','/members':'membership',
+  '/submit':'submit-tool','/advertise':'advertise','/for-vendors':'for-vendors',
   '/studio/pdf-tools':'pdf-tools','/studio/product-images':'product-images',
   '/studio/video-variants':'video-variants','/studio/quote-builder':'quote-builder',
   '/studio/quote-compare':'quote-compare','/studio/proposal-deck':'proposal-deck',
   '/studio/ai':'ai-tools','/studio/codex-efficiency':'codex-efficiency',
-  '/work-plan':'work-plan','/video':'video-hub','/agents':'agents',
+  '/work-plan':'work-plan','/video':'video-hub','/video-quota-planner':'video-quota','/agents':'agents',
   '/discover':'feature-map','/mcp':'mcp','/developers':'developers',
   '/workbench':'workbench','/workbench/creatorops':'creatorops',
   '/workbench/launchdesk':'launchdesk','/workbench/quotawatch-pro':'quotawatch',

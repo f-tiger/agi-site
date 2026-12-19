@@ -100,7 +100,10 @@ async function handleRequest(ctx) {
     const url = new URL(ctx.request.url);
     // HEAD carries the same indexing policy as GET. Encoded aliases resolve
     // to the same mirror; canonical data files retain their existing policy.
-    if (['GET','HEAD'].includes(ctx.request.method) && /\.md$/i.test(privacyURL.pathname) && !CANONICAL_MD.has(privacyURL.pathname)) {
+    if (['GET','HEAD'].includes(ctx.request.method) && /^\/(?:en\/)?submit(?:\.html)?$/i.test(privacyURL.pathname)) {
+      res = new Response(res.body, res);
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (['GET','HEAD'].includes(ctx.request.method) && /\.md$/i.test(privacyURL.pathname) && !CANONICAL_MD.has(privacyURL.pathname)) {
       res = new Response(res.body, res);
       res.headers.set('X-Robots-Tag', 'noindex');
     }
