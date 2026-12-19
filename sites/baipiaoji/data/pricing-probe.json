@@ -4,19 +4,19 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "character-ai",
-  "codebuddy",
-  "cody",
-  "cohere",
-  "comate",
-  "continue",
-  "coze",
-  "d-id"
+  "devv",
+  "dify",
+  "doubao-aixue",
+  "duckduckgo-ai",
+  "elicit",
+  "felo",
+  "figma",
+  "fish-audio"
  ],
- "cursor": "d-id",
+ "cursor": "fish-audio",
  "summary": {
-  "ready": 46,
-  "empty": 31,
+  "ready": 47,
+  "empty": 30,
   "blocked": 31,
   "probed_total": 108
  },
@@ -293,21 +293,21 @@
    "name": "Fish Audio",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://fish.audio/pricing",
      "status": 200,
-     "bytes": 169489,
+     "bytes": 178471,
      "tokens": 19
     }
    ],
    "best": {
     "url": "https://fish.audio/pricing",
     "tokens": 19,
-    "excerpt": "udio 产品 解决方案 资源 开发者 企业 定价 联系销售 登录 免费注册 免费注册 打开应用 选择方案 为创作者、团队和开发者提供的套餐。 创作 开发者 企业 按年计费可享 立省3个月 USD $ 免费版 体验逼真的 AI 语音技术。 $ 0 / 月 无需信用卡 免费注册 8,000 每月积分 最多可生成 7 分钟 单次最多 500 字符 3 个公开音色槽位 标准生成速度 增强音色克隆 商业使用 Plus 节省 $48 为创作者和专业人士打造。 $ 11 $ 15 / 月 年付 $132 升级到 Plus 250,000 每月积分 最多可生成 200 分钟 单次最多 15,000 字符 无限公开 + 10 个私有音色槽位 最新模型优先生成 可使用 Voice Design 1 个专业音色槽位 增强音色克隆 可商用 最热门 Pro 节省 $300 面向重度用户和企业。 $ 75 $ 100 / 月 年付 $900 升级到 Pro 2,000,000 每月积分 最多可生成 1,620 分钟 包含 3 个团队席位 单次最多 30,000 字符 无限音色槽位 5 个专业音色槽位 7 天退款保障 以及 Plus 中的一切 Max 节省 $3,000 面向大规模生产团队。 $ 749 $ 999 / 月 年付 $8,988 升级到 Max 25,000,000 每月积分 最多可生成 20,000 分钟 包含 10 个团队席位 15 个专业音色槽位 以及 Pro 中的一切 查看 API 定价 常见问题 每分钟生成消耗多少积分？ 每分钟生成大约消耗 1,250 积分：语音按文本每个 UTF"
+    "excerpt": "udio 产品 解决方案 资源 开发者 企业 定价 联系销售 登录 免费注册 免费注册 打开应用 选择方案 为创作者、团队和开发者提供的套餐。 创作 API 企业 按年计费可享 立省3个月 USD $ 免费版 体验逼真的 AI 语音技术。 $ 0 / 月 无需信用卡 免费注册 8,000 每月积分 最多可生成 7 分钟 单次最多 500 字符 3 个公开音色槽位 标准生成速度 增强音色克隆 商业使用 Plus 节省 $48 为创作者和专业人士打造。 $ 11 $ 15 / 月 年付 $132 升级到 Plus 250,000 每月积分 最多可生成 200 分钟 单次最多 15,000 字符 无限公开 + 10 个私有音色槽位 最新模型优先生成 可使用 Voice Design 1 个专业音色槽位 增强音色克隆 可商用 最热门 Pro 节省 $300 面向重度用户和企业。 $ 75 $ 100 / 月 年付 $900 升级到 Pro 2,000,000 每月积分 最多可生成 1,620 分钟 包含 3 个团队席位 单次最多 30,000 字符 无限音色槽位 5 个专业音色槽位 7 天退款保障 以及 Plus 中的一切 Max 节省 $3,000 面向大规模生产团队。 $ 749 $ 999 / 月 年付 $8,988 升级到 Max 25,000,000 每月积分 最多可生成 20,000 分钟 包含 10 个团队席位 15 个专业音色槽位 以及 Pro 中的一切 查看 API 定价 常见问题 每分钟生成消耗多少积分？ 每分钟生成大约消耗 1,250 积分：语音按文本每个 UTF"
    }
   },
   "google-ai-studio": {
@@ -1212,33 +1212,21 @@
    "name": "Devv AI",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-14",
+   "probed": "2026-12-19",
    "env": "runner",
-   "state": "empty",
+   "state": "ready",
    "tried": [
     {
      "url": "https://devv.ai/pricing",
      "status": 200,
-     "bytes": 384573,
-     "tokens": 0
-    },
-    {
-     "url": "https://devv.ai/price",
-     "status": 200,
-     "bytes": 384573,
-     "tokens": 0
-    },
-    {
-     "url": "https://devv.ai/plans",
-     "status": 200,
-     "bytes": 384573,
-     "tokens": 0
+     "bytes": 390075,
+     "tokens": 4
     }
    ],
    "best": {
     "url": "https://devv.ai/pricing",
-    "tokens": 0,
-    "excerpt": ""
+    "tokens": 4,
+    "excerpt": "ed on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the pricing page for full details. Can I use Multica commercially? Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or man"
    }
   },
   "dify": {
@@ -1246,48 +1234,48 @@
    "name": "Dify",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://dify.ai/pricing",
      "status": 200,
-     "bytes": 147136,
-     "tokens": 6
+     "bytes": 149461,
+     "tokens": 8
     }
    ],
    "best": {
     "url": "https://dify.ai/pricing",
-    "tokens": 6,
-    "excerpt": "17. See what’s changing → Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building 5,000 message credits / month Message credits are provided to help you easily try out different models from OpenAI, Anthropic, Gemini, xAI, Tongyi in Dify. Credits are consumed based on the model type. Once they&#39;re used up, you can switch to your own API key. 1 Team Workspace 3 Team Members 50 Apps 500 Knowledge Documents Quota on the number of documents imported from the Knowledge Data Source. 5GB Knowledge Data Storage Documents with the High Quality indexing mode will consume Knowledge Data Storage resources. When Knowledge Dat"
+    "tokens": 8,
+    "excerpt": "lly Bill Annually Save 17% Professional Popular For independent developers and small teams building production AI apps. $590 per workspace / year Start Building No monthly app run limit 5,000 AI credits / month (basic and selected advanced models) Use your monthly AI credits to run supported basic models and selected advanced models. Credit usage varies by model. You can also use your own API key at your provider’s rates, even after your credits run out. 3 team members Real-time canvas collaboration Edit together in real time, leave comments, and mention teammates. Up to 50 apps App version control Custom Web App branding Customize your Web App logo, remove Dify branding, and add your own co"
    }
   },
   "doubao-aixue": {
    "slug": "doubao-aixue",
    "name": "豆包爱学",
    "cat": "study",
-   "reach": 2,
-   "probed": "2026-12-12",
+   "reach": 0,
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.doubao.com/pricing",
      "status": 200,
-     "bytes": 201845,
+     "bytes": 201318,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/price",
      "status": 200,
-     "bytes": 201845,
+     "bytes": 201318,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/plans",
      "status": 200,
-     "bytes": 201845,
+     "bytes": 201318,
      "tokens": 0
     }
    ],
@@ -1302,7 +1290,7 @@
    "name": "DuckDuckGo AI Chat",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1357,15 +1345,15 @@
    "slug": "elicit",
    "name": "Elicit",
    "cat": "study",
-   "reach": 2,
-   "probed": "2026-12-12",
+   "reach": 0,
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://elicit.com/pricing",
      "status": 200,
-     "bytes": 545725,
+     "bytes": 546111,
      "tokens": 27
     }
    ],
@@ -1402,14 +1390,14 @@
    "name": "Felo Search",
    "cat": "search",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://felo.ai/pricing",
      "status": 200,
-     "bytes": 126675,
+     "bytes": 126825,
      "tokens": 0
     },
     {
@@ -1436,7 +1424,7 @@
    "name": "Figma",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-19",
    "env": "runner",
    "state": "ready",
    "tried": [
