@@ -921,23 +921,35 @@ jobs:
           echo "✅ 订阅链路自测通过（新订阅 / 重复合并 / 非法邮箱拒绝 / 退订）"
         continue-on-error: true
 
-      # 提交链路自测：固定 URL，首次插入返回 ok、此后返回 already——两条路径都测到。
-      # 非法 URL 必须 400。与订阅自测同一原则：静默通过等于没测。
+      # 提交链路自测：验证公开 Turnstile/Creem 配置、非法 URL 400、蜜罐静默拦截（verified=false）
+      # 以及无 Turnstile token 403 拒单（证明真实反爬虫与双通道配置在线生效）。
       - name: Self-test submit endpoint
         if: (env.BPJ_RECEIPTS_RECOVERY != 'true') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
         id: st_submit
         run: |
-          api() { curl -s -o /tmp/r.json -w "%{http_code}" -X POST "https://baipiaoji.com/api/submit" \
+          UA='curl/8.0 bpj-ci-selfcheck'
+          cfg_code=$(curl -s -o /tmp/cfg.json -w "%{http_code}" -A "$UA" "https://baipiaoji.com/api/submit?config=1" --max-time 20)
+          cfg_body=$(cat /tmp/cfg.json)
+          echo "submit(config)  HTTP $cfg_code  $cfg_body"
+          [ "$cfg_code" = "200" ] || { echo "::error::/api/submit?config=1 返回异常"; exit 1; }
+          echo "$cfg_body" | grep -q '"turnstile_site_key":"0x' || { echo "::error::TURNSTILE_SITE_KEY 未在线注入"; exit 1; }
+          echo "$cfg_body" | grep -q '"fast_track_checkout_url":"https://www.creem.io/product/' || { echo "::error::CREEM_FAST_TRACK_CHECKOUT_URL 未在线注入"; exit 1; }
+          api() { curl -s -o /tmp/r.json -w "%{http_code}" -A "$UA" -X POST "https://baipiaoji.com/api/submit" \
             -H 'Origin: https://baipiaoji.com' -H 'Content-Type: application/json' -d "$1" --max-time 20; }
-          c1=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","note":"CI"}')
-          b1=$(cat /tmp/r.json)
-          c2=$(api '{"name":"x","url":"not a url"}')
-          b2=$(cat /tmp/r.json)
-          echo "submit(ok/dup)  HTTP $c1  $b1"
-          echo "submit(badurl)  HTTP $c2  $b2"
-          [ "$c1" = "200" ] && [ "$c2" = "400" ] || { echo "::error::提交链路自测未通过"; exit 1; }
-          echo "$b1" | grep -Eq 'ok|already' || { echo "::error::提交返回码异常"; exit 1; }
-          echo "✅ 提交链路自测通过"
+          c_bad=$(api '{"name":"x","url":"not a url"}')
+          b_bad=$(cat /tmp/r.json)
+          c_hp=$(api '{"name":"bot","url":"https://example.com","source_url":"https://example.com/pricing","website":"https://spam.invalid","dwell_ms":3000}')
+          b_hp=$(cat /tmp/r.json)
+          c_ts=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","source_url":"https://baipiaoji.com/method","dwell_ms":3000}')
+          b_ts=$(cat /tmp/r.json)
+          echo "submit(badurl)  HTTP $c_bad  $b_bad"
+          echo "submit(honeypot) HTTP $c_hp  $b_hp"
+          echo "submit(no-turnstile) HTTP $c_ts  $b_ts"
+          [ "$c_bad" = "400" ] && [ "$c_hp" = "200" ] && [ "$c_ts" = "403" ] \
+            || { echo "::error::提交链路反爬虫/校验自测未通过"; exit 1; }
+          echo "$b_hp" | grep -q '"verified":false' || { echo "::error::蜜罐未返回 verified=false"; exit 1; }
+          echo "$b_ts" | grep -q 'turnstile' || { echo "::error::无 Turnstile token 未返回 turnstile 拒绝码"; exit 1; }
+          echo "✅ 提交链路自测通过（配置就绪 / 非法 URL 400 / 蜜罐静默拦截 / Turnstile 403 强校验）"
         continue-on-error: true
 
       # 认领链路自测（2026-09-26）：GET 状态、未知 slug 404、未认领时更正 403——三条都不出网核验厂商域名

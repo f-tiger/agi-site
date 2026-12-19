@@ -52,7 +52,8 @@ NEVER tell the Chairman "please manually configure X in Cloudflare/Creem/GitHub"
 
 1. **Cloudflare Turnstile, Pages & Workers (`cloudflare` MCP `search` + `execute`)**:
    - Inspect Pages projects (`GET /accounts/{accountId}/pages/projects`), Workers settings (`GET /accounts/{accountId}/workers/scripts/{name}/settings`), and Turnstile widgets (`GET /accounts/{accountId}/challenges/widgets`).
-   - Auto-create missing Turnstile widgets (`POST /accounts/{accountId}/challenges/widgets`) and merge required `plain_text`/`secret_text` env vars into Pages (`PATCH /accounts/{accountId}/pages/projects/{name}`), verifying `beforeProdKeyCount` vs `afterProdKeyCount` and `preservedAllExisting === true`.
+   - Auto-create missing Turnstile widgets (`POST /accounts/{accountId}/challenges/widgets`) and merge required `secret_text` env vars into Pages (`PATCH /accounts/{accountId}/pages/projects/{name}`), verifying `beforeProdKeyCount` vs `afterProdKeyCount` and `preservedAllExisting === true`.
+   - **`wrangler.toml [vars]` Persistence Law**: Cloudflare Pages `wrangler pages deploy` reconciles all `plain_text` runtime vars from `wrangler.toml [vars]` and **wipes dashboard/API-only `plain_text` vars not declared in `wrangler.toml`** (while preserving `secret_text` secrets). Always declare public non-secret values (e.g., `TURNSTILE_SITE_KEY`, `CREEM_FAST_TRACK_CHECKOUT_URL`) inside `wrangler.toml [vars]`, keep secrets (`TURNSTILE_SECRET_KEY`, `CREEM_API_KEY`) strictly in Cloudflare `secret_text`, and verify live `/api/submit?config=1` AFTER deployment!
    - **Secret Hygiene**: NEVER return or print `secret` / API key values from MCP scripts or shell commands; pipe secrets strictly inside the Cloudflare MCP sandbox.
 2. **Creem Live Products (`$CREEM_LIVE_API_KEY`)**:
    - Query `https://api.creem.io/v1/products/search` to verify exact live product IDs, USD prices, and live checkout redirects (`307 -> /checkout/...`) before wiring UI copy or env vars.

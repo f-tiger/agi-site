@@ -35,3 +35,8 @@ ADS_WEB3_RPC_URL = "https://rpc-bsc.48.club"
 # Owner-authorized prepaid workbench membership; shares the configured Web3 rail.
 MEMBERS_ENABLED = "true"
 ACCOUNT_MAIL_FROM = "BaiPiaoJi <verify@baipiaoji.com>"
+
+# Anti-bot Turnstile public site key (TURNSTILE_SECRET_KEY stays strictly in Cloudflare Pages secret_text)
+# and verified live $29 Creem fast-track listing review checkout URL.
+TURNSTILE_SITE_KEY = "0x4AAAAAAG3b4lpllV0ijCUX"
+CREEM_FAST_TRACK_CHECKOUT_URL = "https://www.creem.io/product/prod_5wDp6TvjQW1lnPSMG8yypV"
