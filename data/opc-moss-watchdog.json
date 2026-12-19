@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T06:54:10Z",
+  "generated_at": "2026-12-19T15:24:41Z",
   "severity": "GREEN",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -8,7 +8,7 @@
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-19-v33-2-rsi-verified-2rounds",
+    "charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
@@ -19,18 +19,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-19T06:54:04Z",
-        "age_hours": 0.0,
+        "last_seen_utc": "2026-12-19T15:23:40Z",
+        "age_hours": 0.02,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
-        "last_seen_utc": "2026-12-18T14:07:24Z",
-        "age_hours": 16.78,
+        "last_seen_utc": "2026-12-19T14:05:35Z",
+        "age_hours": 1.32,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-18T23:06:00Z",
-        "age_hours": 7.8,
+        "age_hours": 16.31,
         "status": "HEALTHY"
       }
     },
@@ -94,7 +94,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 17.83,
+    "combat_desk_age_hours": 2.38,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
@@ -107,7 +107,7 @@
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
     "live_verify_ok": true,
-    "d1_steady_pct": 54.0,
+    "d1_steady_pct": 68.2,
     "d1_hard_quota_p0": false,
     "workflows": {
       "checked": false,
@@ -115,7 +115,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-19T06:54:02Z",
+    "generated_at": "2026-12-19T15:24:38Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,
@@ -123,10 +123,10 @@
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 10,
+    "ratchet_checked_rules": 30,
     "ratchet_failures": [],
     "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-    "resolved_in_code_count": 3,
+    "resolved_in_code_count": 8,
     "deferred_cooldown_count": 1
   }
 }

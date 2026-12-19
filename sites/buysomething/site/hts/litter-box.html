@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
   <link rel="canonical" href="https://source.agiscorecard.com/hts/litter-box">
   <meta property="og:title" content="Self-Cleaning Smart Litter Box: HTS 8509.80.50 &amp; 2026 China → US Landed-Cost Tear-Down">
-  <meta property="og:description" content=" conservative 1.86x to optimistic 5.69x retail-to-landed multiple, MOQ 50 outlay, and CPSC recall scan.">
+  <meta property="og:description" content="Conservative 1.86x to optimistic 5.69x retail-to-landed multiple, MOQ 50 outlay, and CPSC recall scan.">
   <meta property="og:url" content="https://source.agiscorecard.com/hts/litter-box">
   <meta property="og:type" content="article">
   <link rel="stylesheet" href="/styles.css">
@@ -32,6 +32,17 @@
     .hts-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
     .hts-table th, .hts-table td { text-align:left; padding:0.65rem 0.6rem; border-bottom:1px solid rgba(255,255,255,0.09); }
     .hts-disclaimer { font-size:0.82rem; opacity:0.78; line-height:1.55; margin-top:0.85rem; }
+    @media (max-width: 720px) {
+      .hts-table-wrap { overflow-x: visible; padding: 0.9rem; }
+      .hts-table, .hts-table tbody, .hts-table tr, .hts-table td { display: block; width: 100%; box-sizing: border-box; }
+      .hts-table thead { display: none; }
+      .hts-table tr { padding: 0.85rem 0.9rem; margin-bottom: 0.75rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(255,255,255,0.02); }
+      .hts-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: right; overflow-wrap: anywhere; }
+      .hts-table td:last-child { border-bottom: none; padding-bottom: 0; }
+      .hts-table td::before { content: attr(data-label); font-weight: 600; font-size: 0.8rem; opacity: 0.72; text-align: left; flex: 0 0 auto; }
+      .hts-table td[data-label="Category"] { display: block; text-align: left; padding-top: 0; padding-bottom: 0.5rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .hts-table td[data-label="Category"]::before { display: none; }
+    }
     @media (max-width: 640px) {
       .hts-btn-primary, .hts-btn-secondary { width:100%; box-sizing:border-box; text-align:center; }
     }
@@ -91,7 +102,7 @@
         <label>Customs Goods Value (USD)<input id="htsGoodsVal" type="number" min="1" step="10" value="4750"></label>
         <label>Order Quantity (Units)<input id="htsQty" type="number" min="1" step="10" value="50"></label>
         <label>Freight + Insurance (USD)<input id="htsFreight" type="number" min="0" step="10" value="400"></label>
-        <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="3.5"></label>
+        <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="4.2"></label>
         <label>Section 301 China Addition (%)<select id="hts301Pct">
           <option value="0">0% (USTR Exclusion)</option>
           <option value="7.5">7.5% (List 4A)</option>
@@ -118,8 +129,9 @@
         Skip 20 hours of manual 1688/USITC cross-checking. Get the complete downloadable JSON + CSV opportunity dossier covering all 31 vetted hardware categories, recurrence signals, factory vs Amazon US price bands, and compliance checklists — or unlock the 50-SKU TradeTwin B2B <code>/llms.txt</code> &amp; Landed-Cost Widget pass.
       </p>
       <div class="hts-btn-row">
-        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
-        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>
+        <a class="hts-btn-secondary" href="/packs/sample-2026-W51.csv" download>Download Free 10-SKU CSV Sample</a>
         <a class="hts-btn-secondary" href="/packs/sample.json">Preview Free Sample JSON</a>
       </div>
     </section>
@@ -140,6 +152,7 @@
       <p style="margin-bottom:0"><a href="/hts">&larr; View all 20 Category HTS &amp; Section 301 Tear-Downs</a> &middot; <a href="/sourcing-margins">31-Pick Margin Spread</a> &middot; <a href="/landed-cost">Full 2026 CBP Duty Stack</a></p>
     </section>
   </main>
+  <footer class="site-footer"><div class="container footer-inner"><p class="footer-note">For informational purposes only &mdash; not customs, legal, tax, or financial advice. Candidate USITC HTS headings are non-binding research references; confirm final 10-digit classification, current MPF/HMF caps, and Section 301 list applicability with a licensed customs broker or CBP before committing money. Brand and agency names are used nominatively.</p></div></footer>
   <script>
   (function() {
     var mpfRate = 0.3464 / 100;

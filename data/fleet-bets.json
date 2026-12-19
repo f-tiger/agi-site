@@ -3108,6 +3108,18 @@
    "source": ".agents/product-marketing.md:1; tools/fleet/opc_cro_ops_audit.py:762; ecoback_shorts/run_daily_short.py:713; sites/baipiaoji/functions/api/verify-badge.js:1; sites/buysomething/tools/gen_hts_teardowns.py:1",
    "status": "open",
    "t0_2026-12-19": "V34 Autonomous Growth-CRO OS launch across all 5 active engines: 24/24 monotonic ratchets green, 8/8 RSI pains RESOLVED_IN_CODE, 0 manual homework alerts, 155/155 SiteReady + 50/50 Shorts + 298/298 DollScout + 210/210 SourceRadar + 10/10 BaiPiaoJi tests pass"
+  },
+  {
+   "id": "moss-2026-12-19-e4-hts-0hop-creem-0102",
+   "site": "buysomething",
+   "due": "2027-01-02",
+   "metric": "source.agiscorecard.com /api/pulse money.creem_checkout_click_28d (human-only, post-bot/ci_audit gate), Creem buysomething paidOrders ($29 Pack / $39 TradeTwin), and /hts/* + /packs organic/AI referral sessions after CIDR-verified Perplexity-User/Claude-SearchBot WAF allowlist",
+   "threshold": "Within 14 days (expected >= 30 human exposures across /hts/*, /packs, /landed-cost, /), creem_checkout_click_28d >= 2 OR >= 1 settled buysomething Creem order ($29/$39)",
+   "win": "Keep 0-hop static Creem checkout + HTS real-rate calculator + CIDR-verified AI fetcher allowlist as default pattern across future data-tool pages",
+   "lose": "If >= 30 human /hts/* + /packs exposures yield 0 creem_checkout_click, test lower $9.90 single-SKU duty dossier tripwire on top-clicked veg-chopper/led-mask pages",
+   "source": "sites/buysomething/site/packs.html:39; sites/buysomething/tools/gen_hts_teardowns.py:1; sites/buysomething/worker.js:687; sites/buysomething/site/robots.txt:3",
+   "status": "open",
+   "t0_2026-12-19": "MOSS-CEO 2026-12-19 surgery (surgeon-sourceradar-inline-checkout + Red-Team PASS): packs.html static 0-hop Creem button, 20 HTS pages with real parsed USITC rates + CSV sample CTA + footer + 360px stacked table cards, 4 crawl bridges + top nav links, human-only Creem API/click gating (0 crawler API calls), robots.txt Disallow /api/creem/, and agiscorecard.com/baipiaoji.com WAF Rule 01 CIDR-verified Perplexity-User/Claude-SearchBot/Claude-User parity"
   }
  ]
 }

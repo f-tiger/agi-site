@@ -57,6 +57,13 @@
   - **E1 GetEcoBack 德站点击页 `/dp/` 直链提纯与收录母页输血桥（`surgeon-ecoback-de-cash`）**：8 篇重点点击页 `/s?k=` 搜索兜底从 `31` 压降至 `20`（`-35.5%`，直达 `/dp/` 占比 `74.4% -> 82.8%`），修复 `EB_PROFILE` ~140 页直达 `/dp/`，在已收录母页 `winter-energiesparen.html` 与 `heizung-20-qm.html` 注入首屏 `EB_INDEX_CRAWL_BRIDGE`，并强制锁定 3 篇纯科普页 `0` Amazon 链接（`verify_getecoback.py` 0 违规）。
   - 新增 2 条样本门控 14 天赌注（`v33-rsi-e4-modal-direct-creem-0102`、`v33-rsi-e1-priority-dp-and-hub-bridge-0102`，到期 `2027-01-02`）。
 
+- **V34 全权自主 CEO 执行与红军闭环复核（`2026-12-19T15:24Z` · `moss-2026-12-19-v34-e4-hts-waf-eco-truth`）**：
+  - **Cloudflare WAF 自主对齐（零人工后台）**：通过 `cloudflare` MCP 将 CIDR 核验 AI 搜索放行规则（`Perplexity-User`/`Claude-SearchBot`/`Claude-User`/`OAI-SearchBot`/`ChatGPT-User`）热合并写入 `agiscorecard.com`（覆盖 E2 `siteready` + E4 `source` 全部 `/hts`/`/packs`/`/eu-battery`/`/check/` 等路径）与 `baipiaoji.com` 的 Rule 01（5/5 规则完整保留，反爬虫拦截不变）。
+  - **E4 SourceRadar（`surgeon-sourceradar-inline-checkout` + 红军 Blocker 1 修复）**：`packs.html` `#buyBtn` 静态直连 `/api/creem/checkout?sku=pack`（加 `rel="nofollow"`，收紧 `/^\/(?!\/)/`）；`gen_hts_teardowns.py` + 20 篇 `/hts/*.html` 改为解析真实 USITC `general_rate`（不再硬编码 `3.5%`）、修复 `og:description` 空格、补齐 `/packs/sample-2026-W51.csv` 免费样品下载按钮、`<footer class="site-footer">`、`360px` 纵向卡片堆叠及主站 4 条内链桥 + 顶栏；`robots.txt` 新增 `Disallow: /api/creem/`；`worker.js` `hasQaFlag()` 增加 `ci_audit` 并在 Creem `POST /v1/checkouts` 之前严格卡住 `ckCls === "human"`（爬虫/空 UA/未知脚本/`?ci_audit=1`/`__ci=1`/`DNT: 1` 零 Creem API 消耗且零 D1 污染），并在 `/api/pulse` 暴露 `creem_checkout_click_28d`（`test_tradetwin.mjs` **211/211**、`test_mcp.mjs` **73/73**、`coverage.py` **56/56**）。
+  - **E1 GetEcoBack（`surgeon-ecoback-de-cash` + 红军 Blocker 2 修复）**：修复 `guide/luftbefeuchter-ratgeber.html`（明日到期赌注 `eco-luftbefeuchter-1220`）与 `guide/klimaanlage-wann-kaufen.html` 中指向 `/dp/B09T3K8HFN` 温湿度计却误标 `"Amazon Prime-Gratiszeitraum *"` 的转化 bug；对齐 3 款严格 5/5 门禁匹配 SKU 至 `winter-products-de.json`（`17/25 [68.0%]` verified，诚实退回存在 `05395`/`05390` 型号差异的 `tesamoll-p-profil`）并同步 `winter-asin-verify-report.json`（`verify_getecoback.py` 0 违规）。
+  - **线上 GA4 验活修复**：修复 `tools/fleet-analytics/verify-live.mjs` 对 SiteReady 动态路由模板（`/check/[domain]` 等）的字面量 404 问题，映射至真实在线采样路径，6 站全部实盘绿灯（`agi` 74/74、`eco` 69/69、`bpj` 73/73、`tds` 80/80、`buysomething` 56/56、`siteready` 21/21）；`baipiaoji` 部署 `50502215764` 绿灯。
+  - **棘轮与赌注**：新增 `RATCHET-026..030`（`30/30 PASS`、`40/40 opc-eval` CI、`100.0%`）与 14 天可证伪赌注 `moss-2026-12-19-e4-hts-0hop-creem-0102`（到期 `2027-01-02`）。
+
 ---
 
 ## 四、可选人类外部加分项（非阻塞 · MOSS 不等待）

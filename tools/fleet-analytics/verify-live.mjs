@@ -43,10 +43,17 @@ async function verifyExternalSsrSite(site,cfg){
   const publicRoutes=cfg.publicRoutes||['/'];
   assert(publicRoutes.length>0,'Empty publicRoutes for '+site);
   const chunkPaths=new Set();
+  const dynamicSamples={
+   '/check/[domain]':'/check/example.com',
+   '/scorecard/eu-audit/[domain]':'/scorecard/eu-audit/example.com',
+   '/eu-battery/guides/[locale]/[slug]':'/eu-battery/guides/en/lmt-ebike-battery-passport-2027',
+  };
   for(const route of publicRoutes){
-   const page=await read(host,route);
-   assert.equal(page.status,200,host+route);
-   for(const fid of FOREIGN_FLEET_IDS)assert(!page.text.includes(fid),`Foreign GA4 ID ${fid} leaked on ${host}${route}`);
+   const probeRoute=dynamicSamples[route]||route;
+   assert(!probeRoute.includes('['),'Unmapped dynamic route template for '+site+': '+route);
+   const page=await read(host,probeRoute);
+   assert.equal(page.status,200,host+probeRoute);
+   for(const fid of FOREIGN_FLEET_IDS)assert(!page.text.includes(fid),`Foreign GA4 ID ${fid} leaked on ${host}${probeRoute}`);
    for(const m of page.text.matchAll(/src="(\/_next\/static\/chunks\/[^"]+\.js)"/g))chunkPaths.add(m[1]);
   }
   assert(chunkPaths.size>0,'No Next.js client chunks discovered on '+host);

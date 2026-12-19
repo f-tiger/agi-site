@@ -1893,9 +1893,11 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
     },
   };
   const origFetch2 = globalThis.fetch;
+  let creemPostCount = 0;
   globalThis.fetch = async (u, init = {}) => {
     const s = String(u);
     if (s === "https://api.creem.io/v1/checkouts" && init.method === "POST") {
+      creemPostCount++;
       const b = JSON.parse(init.body || "{}");
       return new Response(JSON.stringify({ id: "ch_new_123", checkout_url: `https://www.creem.io/checkout/${b.product_id}/ch_new_123` }), { status: 200, headers: { "content-type": "application/json" } });
     }
@@ -1915,16 +1917,88 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
       ttSt.configured === true && ttSt.rails.card_checkout === true && pkSt.configured === true && pkSt.rails.card_checkout === true && pkSt.latest === "2026-W51"
     );
 
-    const redirTt = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin"), creemEnv, mockCtx);
-    const redirPk = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack"), creemEnv, mockCtx);
-    const badSku = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=invalid"), creemEnv, mockCtx);
+    const redirTt = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin", { headers: { "user-agent": HUMAN_BROWSER_UA } }), creemEnv, mockCtx);
+    const redirPk = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", { headers: { "user-agent": HUMAN_BROWSER_UA } }), creemEnv, mockCtx);
+    const badSku = await worker.fetch(new Request("https://source.agiscorecard.com/api/creem/checkout?sku=invalid", { headers: { "user-agent": HUMAN_BROWSER_UA } }), creemEnv, mockCtx);
     ok(
       "GET /api/creem/checkout redirects 302 to Creem checkout_url for tradetwin & pack and rejects unknown sku with 400",
       redirTt.status === 302 &&
         redirTt.headers.get("location").includes("prod_4ZO9peMeuljWapzBTvjLpa") &&
         redirPk.status === 302 &&
         redirPk.headers.get("location").includes("prod_3B8Y0pHvBSRI0Thk0Kmcm8") &&
-        badSku.status === 400
+        badSku.status === 400 &&
+        creemPostCount === 2
+    );
+
+    creemDb.exec("DELETE FROM ev");
+    creemPostCount = 0;
+    const ckHuman = await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", {
+        headers: {
+          "user-agent": HUMAN_BROWSER_UA,
+          referer: "https://source.agiscorecard.com/hts/veg-chopper?ref=secret",
+        },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    const postsAfterHuman = creemPostCount;
+    const botFallback1 = await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack&__ci=1", {
+        headers: { "user-agent": HUMAN_BROWSER_UA, referer: "https://source.agiscorecard.com/packs" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    const botFallback2 = await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin", {
+        headers: { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)", referer: "https://source.agiscorecard.com/hts/led-mask" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin", {
+        headers: { "user-agent": HUMAN_BROWSER_UA, dnt: "1", referer: "https://source.agiscorecard.com/packs" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", {
+        headers: { "user-agent": "", referer: "https://source.agiscorecard.com/packs" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", {
+        headers: { "user-agent": "CustomScraper/1.0", referer: "https://source.agiscorecard.com/packs" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", {
+        headers: { "user-agent": HUMAN_BROWSER_UA, referer: "https://source.agiscorecard.com/packs?ci_audit=1" },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    const ckRows = creemDb.prepare("SELECT name, label, path, ref, ua_class FROM ev").all();
+    ok(
+      "GET /api/creem/checkout logs creem_checkout_click & calls Creem API only for genuine human clicks (0 API calls & 0 rows for bots/empty UA/scraper/ci_audit/__ci/DNT)",
+      ckHuman.status === 302 &&
+        botFallback1.status === 302 &&
+        botFallback2.status === 302 &&
+        postsAfterHuman === 1 &&
+        creemPostCount === 1 &&
+        ckRows.length === 1 &&
+        ckRows[0].name === "creem_checkout_click" &&
+        ckRows[0].label === "pack" &&
+        ckRows[0].path === "/hts/veg-chopper" &&
+        ckRows[0].ref === "https://source.agiscorecard.com/hts/veg-chopper" &&
+        ckRows[0].ua_class === "human"
     );
 
     const claimTt = await worker.fetch(new Request("https://source.agiscorecard.com/api/tradetwin/claim?checkout_id=ch_tt_live_1"), creemEnv, mockCtx);

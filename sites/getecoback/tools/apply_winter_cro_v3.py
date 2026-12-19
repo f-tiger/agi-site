@@ -698,6 +698,22 @@ def _clean_rel(rel_val: str, is_sponsored: bool) -> str:
 
 
 def clean_uwg_and_friction_copy(html: str, rel_path: str) -> str:
+    # 0. Fix misleading Prime anchor copy whose href is normalized to verified TFA 30.5055.01 (/dp/B09T3K8HFN)
+    html = re.sub(
+        r'<p>Eilig im Winter\?\s*Prime-Versand für berechtigte Artikel lässt sich mit dem\s*'
+        r'<a\b[^>]*href=["\']https?://(?:www\.)?amazon\.de/(?:amazonprime\?[^"\']*|dp/B09T3K8HFN\?[^"\']*)["\'][^>]*>'
+        r'Amazon Prime-Gratiszeitraum \*</a>\s*testen;\s*Bedingungen und Lieferzeit nennt Amazon\.</p>',
+        '<p>Erst Temperatur &amp; Luftfeuchte am Messpunkt prüfen: '
+        '<a class="eb-sc-bounty" href="https://www.amazon.de/dp/B09T3K8HFN?tag=getecoback-21" '
+        'target="_blank" rel="sponsored nofollow noopener" '
+        'data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" '
+        'data-slot="hero" data-slug="tfa-thermohygro-30505501">'
+        'TFA Dostmann Thermo-Hygrometer 30.5055.01 auf Amazon.de prüfen *</a> '
+        '(Basiswert vor jedem Gerätekauf).</p>',
+        html,
+        flags=re.I | re.S,
+    )
+
     # 1. Remove Auf YouTube ansehen external escape link
     html = re.sub(
         r'<a\b[^>]*href=["\']https://www\.youtube\.com/shorts/[^"\']+["\'][^>]*>\s*Auf YouTube ansehen\s*</a>',

@@ -19,6 +19,7 @@
       <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
       <nav class="main-nav">
         <a href="/#picks">Radar Picks</a>
+        <a href="/hts">HTS &amp; §301</a>
         <a href="/landed-cost">Landed Cost</a>
         <a href="/is-alibaba-legit">Alibaba Risk</a>
         <a href="/sourcing-margins">Margins</a>
@@ -35,7 +36,7 @@
       counts</strong>, MOQ cash requirements, and compliance checklists. Derived data only — every dossier dated.</p>
       <p class="hero-sub muted" id="packStatus">Checking availability…</p>
       <p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <a class="buy" id="buyBtn" href="#" aria-disabled="true">Buy the Current Pack ($29 · Card / Apple Pay)</a>
+        <a class="buy" id="buyBtn" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy the Current Pack ($29 · Card / Apple Pay)</a>
         <a href="/packs/sample-2026-W51.csv" download style="display:inline-block;padding:.65rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.22);font-weight:600;text-decoration:none;font-size:.9rem">Download Free 10-SKU Sample CSV &darr;</a>
         <span class="muted" id="priceNote"></span>
         <a href="/tradetwin#pricing" style="font-size:.92rem;font-weight:600">Are you an OEM exporter? See the $39 TradeTwin 50-SKU Pass &rarr;</a>
@@ -67,15 +68,16 @@
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
     fetch("/api/pack/status").then(function (r) { return r.json(); }).then(function (s) {
-      if (s.configured && s.payment_link) {
-        $("buyBtn").href = s.payment_link; $("buyBtn").removeAttribute("aria-disabled");
+      if (s.configured && s.payment_link && (/^\/(?!\/)/.test(s.payment_link) || /^https:\/\//.test(s.payment_link))) {
+        $("buyBtn").href = s.payment_link;
+        $("buyBtn").removeAttribute("aria-disabled");
         var priceText = s.price_cents ? (s.currency || "USD") + " " + (s.price_cents / 100).toFixed(2) : "USD 29.00";
         $("priceNote").textContent = priceText + " one-time · latest pack " + (s.latest || "ready");
         $("packStatus").textContent = s.latest ? "Live instant delivery: pack " + s.latest + " (31 dated dossiers, JSON + CSV)." : "Checkout is open; pack publishes when dossiers clear the bar.";
       } else {
-        $("packStatus").textContent = "Checkout is not open yet" + (s.latest ? " (latest pack built: " + s.latest + ")" : "") + ". The free sample below is live.";
+        $("packStatus").textContent = (s.latest ? "Latest pack built: " + s.latest + " (31 dated dossiers, JSON + CSV). " : "") + "Direct Creem checkout link above verifies live availability; free sample below is live.";
       }
-    }).catch(function () { $("packStatus").textContent = "Status unavailable."; });
+    }).catch(function () { $("packStatus").textContent = "Status check unavailable — direct Creem checkout link above remains active."; });
     fetch("/packs/sample.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var d = j.item || {}; var dm = d.demand || {}; var g = dm.google_rising || {}; var rr = dm.request_recurrence || {}; var mp = d.matched_pick;
       var h = "<h3>" + esc(d.headline) + "</h3>";
@@ -87,6 +89,7 @@
     }).catch(function () { $("sample").innerHTML = "<p class=\"muted\">No sample yet — the pipeline has not produced a dossier that clears the bar. That is the honest state, not a placeholder.</p>"; });
   })();
   </script>
+  <!-- hts-crawl-bridge:start --><section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06)"><strong>Category-by-Category USITC HTS &amp; Section 301 Tear-Downs (20 Dossiers):</strong> <a href="/hts" style="font-weight:700">Browse Full HTS Tear-Down Matrix &rarr;</a> &middot; <a href="/hts/veg-chopper">14-in-1 Vegetable Chopper (HTS 8210.00.00)</a> &middot; <a href="/hts/led-mask">Red-Light LED Therapy Mask (HTS 9018.20.00)</a> &middot; <a href="/hts/carpet-cleaner">Portable Carpet &amp; Upholstery Cleaner (HTS 8509.80.50)</a> &middot; <a href="/hts/massage-gun">Mini Massage Gun (Type-C) (HTS 9019.10.60)</a> &middot; <a href="/hts/robot-pet">Emotional Companion Robot Pet (HTS 9503.00.00)</a> &middot; <a href="/hts/spin-scrubber">Cordless Electric Spin Scrubber (HTS 8509.80.50)</a></section><!-- hts-crawl-bridge:end -->
   <footer class="site-footer"><div class="container footer-inner"><p class="footer-note">For informational purposes only — not customs, legal, tax or financial advice. Confirm classification and rates with a licensed customs broker or CBP before committing money. Brand and agency names are used nominatively.</p></div></footer>
 </body>
 </html>

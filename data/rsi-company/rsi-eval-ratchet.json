@@ -227,6 +227,51 @@
       "check_type": "must_contain",
       "pattern": "\"shortcode_jump\"",
       "rationale": "V34 deploy post-mortem: every custom first-party event fired by go.html (shortcode_jump) must be registered in EV_NAMES so check_events.py and /api/ev pass 100%."
+    },
+    {
+      "rule_id": "RATCHET-026",
+      "added_in_round": "moss-2026-12-19-v34-surgery",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/site/packs.html",
+      "check_type": "must_contain",
+      "pattern": "href=\"/api/creem/checkout?sku=pack\" rel=\"nofollow\"",
+      "rationale": "MOSS 2026-12-19 surgery: packs.html #buyBtn must always render live 0-hop Creem checkout statically with rel=nofollow (never aria-disabled #)."
+    },
+    {
+      "rule_id": "RATCHET-027",
+      "added_in_round": "moss-2026-12-19-v34-surgery",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/worker.js",
+      "check_type": "must_contain",
+      "pattern": "truthyFlag(\"ci_audit\")",
+      "rationale": "Red-Team Blocker 1 fix: /api/creem/checkout and hasQaFlag() must block ?ci_audit=1, bots, empty UA, and scrapers before calling Creem POST /v1/checkouts or logging creem_checkout_click."
+    },
+    {
+      "rule_id": "RATCHET-028",
+      "added_in_round": "moss-2026-12-19-v34-surgery",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/site/robots.txt",
+      "check_type": "must_contain",
+      "pattern": "Disallow: /api/creem/",
+      "rationale": "Red-Team Blocker 1 fix: crawlers must never hit live Creem checkout creation endpoints across sitemap-indexed /hts/* pages."
+    },
+    {
+      "rule_id": "RATCHET-029",
+      "added_in_round": "moss-2026-12-19-v34-surgery",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/site/guide/luftbefeuchter-ratgeber.html",
+      "check_type": "must_not_contain",
+      "pattern": "Prime-Gratiszeitraum",
+      "rationale": "MOSS 2026-12-19 surgery: never show misleading Amazon Prime-Gratiszeitraum copy on links rewritten to /dp/B09T3K8HFN (TFA Dostmann Thermo-Hygrometer)."
+    },
+    {
+      "rule_id": "RATCHET-030",
+      "added_in_round": "moss-2026-12-19-v34-surgery",
+      "engine_id": "E2_siteready_b2b",
+      "file": "tools/fleet-analytics/verify-live.mjs",
+      "check_type": "must_contain",
+      "pattern": "/check/example.com",
+      "rationale": "MOSS 2026-12-19 live verification fix: expand Next.js bracket route templates to real live sample paths so verify-live.mjs siteready validates all 21 public routes."
     }
   ]
 }

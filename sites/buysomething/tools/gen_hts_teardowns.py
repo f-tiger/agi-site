@@ -39,9 +39,21 @@ LADDER_PATH = SITE_DIR / "s301-ladder.json"
 SITEMAP_PATH = SITE_DIR / "sitemap.xml"
 LLMS_PATH = SITE_DIR / "llms.txt"
 MARGINS_HTML_PATH = SITE_DIR / "sourcing-margins.html"
+PACKS_HTML_PATH = SITE_DIR / "packs.html"
+LANDED_COST_HTML_PATH = SITE_DIR / "landed-cost.html"
+INDEX_HTML_PATH = SITE_DIR / "index.html"
+PACKS_DIR = SITE_DIR / "packs"
 
 STATIC_LASTMOD = "2026-12-19"
 MAX_TEARDOWN_PAGES = 20
+PRIORITY_BRIDGE_SLUGS = (
+    "veg-chopper",
+    "led-mask",
+    "carpet-cleaner",
+    "massage-gun",
+    "robot-pet",
+    "spin-scrubber",
+)
 
 HTS_10_DIGIT_RE = re.compile(r"\b\d{4}\.\d{2}\.\d{2}\.\d{2}\b")
 
@@ -63,6 +75,41 @@ def sanitize_hts_display(code: str) -> str:
     if m:
         return m.group(1)
     return raw
+
+
+def parse_general_rate_pct(rate_str: str, fallback: float = 3.5) -> float:
+    """Parse numeric ad valorem percentage from USITC general_rate (Free -> 0.0, fallback -> 3.5)."""
+    raw = str(rate_str or "").strip()
+    if not raw:
+        return fallback
+    if raw.lower() == "free":
+        return 0.0
+    m = re.search(r"(\d+(?:\.\d+)?)\s*%", raw)
+    if m:
+        return float(m.group(1))
+    return fallback
+
+
+def format_rate_value(val: float) -> str:
+    return f"{val:.1f}" if round(val, 1) == val else f"{val:.2f}".rstrip("0")
+
+
+def find_latest_sample_csv(packs_dir: Path = PACKS_DIR) -> str | None:
+    """Return site-relative href to newest sample-*.csv under site/packs/."""
+    if not packs_dir.is_dir():
+        return None
+    candidates = [p for p in packs_dir.glob("sample-*.csv") if p.is_file()]
+    if not candidates:
+        return None
+
+    def sort_key(p: Path) -> tuple[int, int, str]:
+        m = re.match(r"^sample-(\d{4})-W(\d{1,2})\.csv$", p.name)
+        if m:
+            return (int(m.group(1)), int(m.group(2)), p.name)
+        return (0, 0, p.name)
+
+    newest = max(candidates, key=sort_key)
+    return f"/packs/{newest.name}"
 
 
 def parse_picks(data_js_text: str) -> list[dict[str, Any]]:
@@ -182,6 +229,17 @@ SHARED_STYLE = """
     .hts-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
     .hts-table th, .hts-table td { text-align:left; padding:0.65rem 0.6rem; border-bottom:1px solid rgba(255,255,255,0.09); }
     .hts-disclaimer { font-size:0.82rem; opacity:0.78; line-height:1.55; margin-top:0.85rem; }
+    @media (max-width: 720px) {
+      .hts-table-wrap { overflow-x: visible; padding: 0.9rem; }
+      .hts-table, .hts-table tbody, .hts-table tr, .hts-table td { display: block; width: 100%; box-sizing: border-box; }
+      .hts-table thead { display: none; }
+      .hts-table tr { padding: 0.85rem 0.9rem; margin-bottom: 0.75rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(255,255,255,0.02); }
+      .hts-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: right; overflow-wrap: anywhere; }
+      .hts-table td:last-child { border-bottom: none; padding-bottom: 0; }
+      .hts-table td::before { content: attr(data-label); font-weight: 600; font-size: 0.8rem; opacity: 0.72; text-align: left; flex: 0 0 auto; }
+      .hts-table td[data-label="Category"] { display: block; text-align: left; padding-top: 0; padding-bottom: 0.5rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .hts-table td[data-label="Category"]::before { display: none; }
+    }
     @media (max-width: 640px) {
       .hts-btn-primary, .hts-btn-secondary { width:100%; box-sizing:border-box; text-align:center; }
     }
@@ -205,11 +263,16 @@ def render_header() -> str:
   </header>"""
 
 
+def render_footer() -> str:
+    return '  <footer class="site-footer"><div class="container footer-inner"><p class="footer-note">For informational purposes only &mdash; not customs, legal, tax, or financial advice. Candidate USITC HTS headings are non-binding research references; confirm final 10-digit classification, current MPF/HMF caps, and Section 301 list applicability with a licensed customs broker or CBP before committing money. Brand and agency names are used nominatively.</p></div></footer>'
+
+
 def render_category_page(
     rec: dict[str, Any],
     all_records: list[dict[str, Any]],
     duty: dict[str, Any],
     ladder: dict[str, Any],
+    sample_csv_href: str | None = None,
 ) -> str:
     slug = rec["id"]
     url = f"https://source.agiscorecard.com/hts/{slug}"
@@ -221,6 +284,13 @@ def render_category_page(
 
     default_order_val = max(400, int(round(rec["first_order_goods_hi"])))
     default_freight = max(40, int(round(rec["moq"] * rec["freight_unit"])))
+    base_rate_val = parse_general_rate_pct(rec["general_rate"])
+    base_rate_str = format_rate_value(base_rate_val)
+    csv_cta_html = (
+        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download>Download Free 10-SKU CSV Sample</a>'
+        if sample_csv_href
+        else ""
+    )
 
     faqs = [
         (
@@ -295,7 +365,7 @@ def render_category_page(
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
   <link rel="canonical" href="{url}">
   <meta property="og:title" content="{esc(rec['name'])}: HTS {esc(rec['candidate_htsno'])} &amp; 2026 China → US Landed-Cost Tear-Down">
-  <meta property="og:description" content=" conservative {rec['worst_mult']:.2f}x to optimistic {rec['best_mult']:.2f}x retail-to-landed multiple, MOQ {rec['moq']} outlay, and CPSC recall scan.">
+  <meta property="og:description" content="Conservative {rec['worst_mult']:.2f}x to optimistic {rec['best_mult']:.2f}x retail-to-landed multiple, MOQ {rec['moq']} outlay, and CPSC recall scan.">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="article">
   <link rel="stylesheet" href="/styles.css">
@@ -342,7 +412,7 @@ def render_category_page(
         <label>Customs Goods Value (USD)<input id="htsGoodsVal" type="number" min="1" step="10" value="{default_order_val}"></label>
         <label>Order Quantity (Units)<input id="htsQty" type="number" min="1" step="10" value="{rec['moq']}"></label>
         <label>Freight + Insurance (USD)<input id="htsFreight" type="number" min="0" step="10" value="{default_freight}"></label>
-        <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="{0.0 if rec['general_rate'].lower() == 'free' else 3.5}"></label>
+        <label>HTS Base Duty (%)<input id="htsBasePct" type="number" min="0" max="100" step="0.1" value="{base_rate_str}"></label>
         <label>Section 301 China Addition (%)<select id="hts301Pct">
           <option value="0">0% (USTR Exclusion)</option>
           <option value="7.5"{" selected" if abs(rec['tariff_pct'] - 7.5) < 4 else ""}>7.5% (List 4A)</option>
@@ -369,8 +439,8 @@ def render_category_page(
         Skip 20 hours of manual 1688/USITC cross-checking. Get the complete downloadable JSON + CSV opportunity dossier covering all 31 vetted hardware categories, recurrence signals, factory vs Amazon US price bands, and compliance checklists — or unlock the 50-SKU TradeTwin B2B <code>/llms.txt</code> &amp; Landed-Cost Widget pass.
       </p>
       <div class="hts-btn-row">
-        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
-        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Unlock Weekly Sourcing Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
         <a class="hts-btn-secondary" href="/packs/sample.json">Preview Free Sample JSON</a>
       </div>
     </section>
@@ -391,6 +461,7 @@ def render_category_page(
       <p style="margin-bottom:0"><a href="/hts">&larr; View all {len(all_records)} Category HTS &amp; Section 301 Tear-Downs</a> &middot; <a href="/sourcing-margins">31-Pick Margin Spread</a> &middot; <a href="/landed-cost">Full 2026 CBP Duty Stack</a></p>
     </section>
   </main>
+{render_footer()}
   <script>
   (function() {{
     var mpfRate = {mpf_pct} / 100;
@@ -429,16 +500,21 @@ def render_category_page(
     return html_doc
 
 
-def render_index_page(records: list[dict[str, Any]]) -> str:
+def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None = None) -> str:
     url = "https://source.agiscorecard.com/hts"
+    csv_cta_html = (
+        f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download>Download Free 10-SKU CSV Sample</a>'
+        if sample_csv_href
+        else ""
+    )
     rows = "".join(
         f"<tr>"
-        f"<td><a href=\"/hts/{esc(r['id'])}\"><strong>{esc(r['name'])}</strong></a><br><span class=\"muted\">{esc(r['track'])}</span></td>"
-        f"<td><code>{esc(r['candidate_htsno'])}</code><br><span class=\"muted\">{esc(r['general_rate'])}</span></td>"
-        f"<td>${r['lo']:.2f}&ndash;${r['hi']:.2f}</td>"
-        f"<td>${r['land_lo']:.2f}&ndash;${r['land_hi']:.2f}</td>"
-        f"<td>{r['worst_mult']:.2f}&times;&ndash;{r['best_mult']:.2f}&times;</td>"
-        f"<td>{r['recall_count_365d']}</td>"
+        f"<td data-label=\"Category\"><a href=\"/hts/{esc(r['id'])}\"><strong>{esc(r['name'])}</strong></a><br><span class=\"muted\">{esc(r['track'])}</span></td>"
+        f"<td data-label=\"USITC Candidate\"><span><code>{esc(r['candidate_htsno'])}</code><br><span class=\"muted\">{esc(r['general_rate'])}</span></span></td>"
+        f"<td data-label=\"1688 Factory\">${r['lo']:.2f}&ndash;${r['hi']:.2f}</td>"
+        f"<td data-label=\"Landed Unit\">${r['land_lo']:.2f}&ndash;${r['land_hi']:.2f}</td>"
+        f"<td data-label=\"Retail Multiple\">{r['worst_mult']:.2f}&times;&ndash;{r['best_mult']:.2f}&times;</td>"
+        f"<td data-label=\"CPSC 365d\">{r['recall_count_365d']}</td>"
         f"</tr>"
         for r in records
     )
@@ -483,7 +559,8 @@ def render_index_page(records: list[dict[str, Any]]) -> str:
       <h2 style="margin-top:0;font-size:1.18rem">Download the Complete Weekly 31-SKU Verified Sourcing Dossier ($29)</h2>
       <p style="margin:0.3rem 0 0;font-size:0.93rem">Get all 31 vetted categories in machine-readable JSON + CSV with full margin math, demand recurrence signals, and compliance red flags.</p>
       <div class="hts-btn-row">
-        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack">Unlock Full Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Unlock Full Dossier &mdash; $29 Instant Card Checkout</a>
+        <a class="hts-btn-secondary" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">B2B Factory 50-SKU TradeTwin Pass &mdash; $39</a>{csv_cta_html}
         <a class="hts-btn-secondary" href="/landed-cost">Open General Landed-Cost Calculator</a>
       </div>
     </section>
@@ -505,6 +582,7 @@ def render_index_page(records: list[dict[str, Any]]) -> str:
       <p class="hts-disclaimer">Candidate headings are non-binding research references; the US importer of record classifies with a licensed customs broker. Not customs or legal advice.</p>
     </div>
   </main>
+{render_footer()}
 </body>
 </html>
 """
@@ -558,10 +636,26 @@ def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]]) -> str:
     return "\n".join(out) + "\n"
 
 
+def prioritize_bridge_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_id = {r["id"]: r for r in records}
+    ordered: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for slug in PRIORITY_BRIDGE_SLUGS:
+        if slug in by_id and slug not in seen:
+            ordered.append(by_id[slug])
+            seen.add(slug)
+    for r in records:
+        if r["id"] not in seen:
+            ordered.append(r)
+            seen.add(r["id"])
+    return ordered
+
+
 def sync_margins_bridge(raw_html: str, records: list[dict[str, Any]]) -> str:
+    top_recs = prioritize_bridge_records(records)[:6]
     links = " &middot; ".join(
         f'<a href="/hts/{esc(r["id"])}">{esc(r["name"])} (HTS {esc(r["candidate_htsno"])})</a>'
-        for r in records[:6]
+        for r in top_recs
     )
     bridge = (
         '<!-- hts-crawl-bridge:start -->'
@@ -580,12 +674,25 @@ def sync_margins_bridge(raw_html: str, records: list[dict[str, Any]]) -> str:
         )
     if "</main>" in raw_html:
         return raw_html.replace("</main>", bridge + "\n</main>", 1)
+    if '<footer class="site-footer">' in raw_html:
+        return raw_html.replace('<footer class="site-footer">', bridge + '\n  <footer class="site-footer">', 1)
     return raw_html.replace("</body>", bridge + "\n</body>", 1)
 
 
 def selftest() -> int:
     assert sanitize_hts_display("8509.80.10.00") == "8509.80.10"
     assert sanitize_hts_display("9018.20.00") == "9018.20.00"
+    assert parse_general_rate_pct("3.7%") == 3.7
+    assert parse_general_rate_pct("4.2%") == 4.2
+    assert parse_general_rate_pct("11%") == 11.0
+    assert parse_general_rate_pct("Free") == 0.0
+    assert parse_general_rate_pct("Verify on USITC") == 3.5
+    assert format_rate_value(parse_general_rate_pct("11%")) == "11.0"
+    assert format_rate_value(parse_general_rate_pct("Free")) == "0.0"
+
+    sample_csv_href = find_latest_sample_csv(PACKS_DIR)
+    assert sample_csv_href and sample_csv_href.endswith(".csv"), f"Missing sample CSV in {PACKS_DIR}"
+
     picks = parse_picks(DATA_JS_PATH.read_text(encoding="utf-8"))
     assert len(picks) >= 20, f"Expected >=20 picks in data.js, got {len(picks)}"
     passports = json.loads(PASSPORTS_PATH.read_text(encoding="utf-8"))
@@ -594,11 +701,38 @@ def selftest() -> int:
     ladder = json.loads(LADDER_PATH.read_text(encoding="utf-8"))
     records = build_category_records(picks, passports, recalls)
     assert len(records) == MAX_TEARDOWN_PAGES, f"Expected {MAX_TEARDOWN_PAGES} records, got {len(records)}"
-    sample_page = render_category_page(records[0], records, duty, ladder)
+
+    by_id = {r["id"]: r for r in records}
+    for slug, want_val in [("veg-chopper", "3.7"), ("led-mask", "0.0"), ("heatless-curler", "11.0"), ("carpet-cleaner", "4.2")]:
+        page = render_category_page(by_id[slug], records, duty, ladder, sample_csv_href)
+        assert f'id="htsBasePct" type="number" min="0" max="100" step="0.1" value="{want_val}"' in page, (
+            f"{slug} htsBasePct did not render parsed general_rate value={want_val}"
+        )
+
+    sample_page = render_category_page(records[0], records, duty, ladder, sample_csv_href)
     assert "/api/creem/checkout?sku=pack" in sample_page
+    assert "/api/creem/checkout?sku=tradetwin" in sample_page
+    assert f'href="{sample_csv_href}" download' in sample_page
+    assert "Download Free 10-SKU CSV Sample" in sample_page
+    assert '<footer class="site-footer">' in sample_page
     assert '"@type": "Dataset"' in sample_page
+    og_m = re.search(r'<meta property="og:description" content="([^"]*)"', sample_page)
+    assert og_m and og_m.group(1) and not og_m.group(1).startswith(" "), f"Leading space in og:description: {og_m}"
     assert not HTS_10_DIGIT_RE.search(sample_page)
-    print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs verified)")
+
+    index_page = render_index_page(records, sample_csv_href)
+    assert "/api/creem/checkout?sku=pack" in index_page
+    assert "/api/creem/checkout?sku=tradetwin" in index_page
+    assert f'href="{sample_csv_href}" download' in index_page
+    assert "Download Free 10-SKU CSV Sample" in index_page
+    assert '<footer class="site-footer">' in index_page
+    assert 'data-label="Category"' in index_page
+    assert "@media (max-width: 720px)" in index_page
+
+    bridge_ids = [r["id"] for r in prioritize_bridge_records(records)[:6]]
+    assert bridge_ids == list(PRIORITY_BRIDGE_SLUGS), f"Bridge order mismatch: {bridge_ids}"
+
+    print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs + {sample_csv_href} verified)")
     return 0
 
 
@@ -606,6 +740,7 @@ def main(argv: list[str]) -> int:
     if "--selftest" in argv:
         return selftest()
 
+    sample_csv_href = find_latest_sample_csv(PACKS_DIR)
     picks = parse_picks(DATA_JS_PATH.read_text(encoding="utf-8"))
     passports = json.loads(PASSPORTS_PATH.read_text(encoding="utf-8"))
     recalls = json.loads(RECALLS_PATH.read_text(encoding="utf-8"))
@@ -614,23 +749,31 @@ def main(argv: list[str]) -> int:
     records = build_category_records(picks, passports, recalls)
 
     expected: dict[Path, str] = {
-        HTS_DIR / "index.html": render_index_page(records),
+        HTS_DIR / "index.html": render_index_page(records, sample_csv_href),
     }
     for r in records:
-        expected[HTS_DIR / f"{r['id']}.html"] = render_category_page(r, records, duty, ladder)
+        expected[HTS_DIR / f"{r['id']}.html"] = render_category_page(r, records, duty, ladder, sample_csv_href)
 
+    bridge_targets = [MARGINS_HTML_PATH, PACKS_HTML_PATH, LANDED_COST_HTML_PATH, INDEX_HTML_PATH]
     new_sitemap = sync_sitemap_hts(SITEMAP_PATH.read_text(encoding="utf-8"), records)
     new_llms = sync_llms_hts(LLMS_PATH.read_text(encoding="utf-8"), records)
-    new_margins = sync_margins_bridge(MARGINS_HTML_PATH.read_text(encoding="utf-8"), records)
+    new_bridges = {p: sync_margins_bridge(p.read_text(encoding="utf-8"), records) for p in bridge_targets}
 
     if "--check" in argv:
-        for path, want in expected.items():
+        for path in expected:
             if not path.is_file():
                 print(f"::error::missing HTS tear-down file: {path}")
                 return 1
+            text = path.read_text(encoding="utf-8")
+            assert '<footer class="site-footer">' in text, f"Missing footer in {path}"
+            assert 'property="og:description" content=" ' not in text, f"Leading space in og:description in {path}"
+            if sample_csv_href:
+                assert sample_csv_href in text, f"Missing {sample_csv_href} in {path}"
         assert "<!-- hts-teardowns-sitemap:start -->" in SITEMAP_PATH.read_text(encoding="utf-8")
         assert "https://source.agiscorecard.com/hts" in LLMS_PATH.read_text(encoding="utf-8")
-        print(f"gen_hts_teardowns --check: OK ({len(records)} tear-down pages + index + sitemap + llms.txt)")
+        for p in bridge_targets:
+            assert "<!-- hts-crawl-bridge:start -->" in p.read_text(encoding="utf-8"), f"Missing crawl bridge in {p}"
+        print(f"gen_hts_teardowns --check: OK ({len(records)} tear-down pages + index + sitemap + llms.txt + {len(bridge_targets)} bridges)")
         return 0
 
     HTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -638,8 +781,9 @@ def main(argv: list[str]) -> int:
         path.write_text(content, encoding="utf-8")
     SITEMAP_PATH.write_text(new_sitemap, encoding="utf-8")
     LLMS_PATH.write_text(new_llms, encoding="utf-8")
-    MARGINS_HTML_PATH.write_text(new_margins, encoding="utf-8")
-    print(f"gen_hts_teardowns: generated {len(records)} /hts/*.html pages + /hts/index.html + synced sitemap.xml, llms.txt & sourcing-margins.html")
+    for p, content in new_bridges.items():
+        p.write_text(content, encoding="utf-8")
+    print(f"gen_hts_teardowns: generated {len(records)} /hts/*.html pages + /hts/index.html + synced sitemap.xml, llms.txt & {len(bridge_targets)} crawl bridges")
     return 0
 
 

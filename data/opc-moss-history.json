@@ -174,6 +174,25 @@
       ],
       "eval_due_utc": "2027-01-02",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
+      "at": "2026-12-19T15:24:00Z",
+      "charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "MOSS-CEO V34 autonomous execution: (1) Autonomous Cloudflare MCP WAF Rule 01 parity on agiscorecard.com (E2 SiteReady + E4 SourceRadar) and baipiaoji.com (E5) unblocking CIDR-verified Perplexity-User/Claude-SearchBot/Claude-User/OAI-SearchBot/ChatGPT-User on read-only GEO/money paths (5/5 rules preserved, anti-scraper blocks intact); (2) E4 SourceRadar surgery (surgeon-sourceradar-inline-checkout + Red-Team Blocker 1 fix): packs.html static 0-hop Creem button with rel=nofollow & tighter /^\\/(?!\\/)/ regex, 20 HTS pages with real parsed USITC base rates + CSV sample CTA + footer + 360px stacked cards, /hts nav + 4 crawl bridges, robots.txt Disallow /api/creem/, and human-only Creem API/click gating with ?ci_audit=1 guard + pulse exposure (test_tradetwin 211/211, test_mcp 73/73, coverage 56/56); (3) E1 GetEcoBack surgery (surgeon-ecoback-de-cash + Red-Team Blocker 2 fix): replaced misleading Amazon Prime-Gratiszeitraum copy on /dp/B09T3K8HFN links in luftbefeuchter-ratgeber.html & klimaanlage-wann-kaufen.html, promoted 3 exact-match verified SKUs (17/25 [68.0%], honestly reverting tesamoll-p-profil pending 05395/05390 check), synced winter-asin-verify-report.json; (4) Fixed verify-live.mjs SiteReady dynamic route sampling (21/21 live routes verified; all 6 sites green); (5) Added monotonic RATCHET-026..030 (30/30 PASS, 40/40 opc-eval CI).",
+      "weights_snapshot": {
+        "E1_getecoback_de_au": 35,
+        "E2_siteready_b2b": 30,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 12,
+        "E3_thedollscout_us": 8
+      },
+      "bets_added": [
+        "moss-2026-12-19-e4-hts-0hop-creem-0102"
+      ],
+      "eval_due_utc": "2027-01-02",
+      "status": "active"
     }
   ]
 }

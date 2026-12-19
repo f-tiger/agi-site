@@ -142,13 +142,14 @@ function hasQaFlag(raw, baseOrigin = "https://source.agiscorecard.com") {
     return (
       truthyFlag("ci") ||
       truthyFlag("__ci") ||
+      truthyFlag("ci_audit") ||
       truthyFlag("qa") ||
       truthyFlag("__qa") ||
       truthyFlag("__probe") ||
       (q.get("utm_source") || "").toLowerCase() === "verify"
     );
   } catch {
-    return /(?:^|[?&])(?:ci|__ci|qa|__qa|__probe)(?:=|&|$)|(?:^|[?&])utm_source=verify(?:&|$)/i.test(String(raw));
+    return /(?:^|[?&])(?:ci|__ci|ci_audit|qa|__qa|__probe)(?:=|&|$)|(?:^|[?&])utm_source=verify(?:&|$)/i.test(String(raw));
   }
 }
 
@@ -689,28 +690,53 @@ const fleetWrappedWorker = {
       const cfg = CREEM_SKU_PRODUCTS[sku];
       if (!cfg) return jsonNoStore({ ok: false, code: "unknown_sku" }, 400);
       if (!env.CREEM_API_KEY) return jsonNoStore({ ok: false, code: "not_configured" }, 503);
+      const ckUa = request.headers.get("user-agent") || "";
+      const ckCls = uaClass(ckUa);
+      const rawRef = request.headers.get("referer") || "";
+      const isExcluded = hasQaFlag(url) || hasQaFlag(rawRef) || isMcpExcluded(request, url);
+      const isGenuineHuman = ckCls === "human" && !isExcluded;
       let targetUrl = cfg.productUrl;
-      try {
-        const res = await fetch(`${creemApiBase(env)}/v1/checkouts`, {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            "x-api-key": String(env.CREEM_API_KEY).trim(),
-            accept: "application/json",
-          },
-          body: JSON.stringify({
-            product_id: cfg.productId,
-            success_url: url.origin + cfg.successPath,
-          }),
-          signal: AbortSignal.timeout(8000),
-        });
-        if (res.ok) {
-          const j = await res.json();
-          if (j && typeof j.checkout_url === "string" && /^https:\/\/[a-z0-9.-]*creem\.io\//i.test(j.checkout_url)) {
-            targetUrl = j.checkout_url;
+      if (isGenuineHuman) {
+        try {
+          const res = await fetch(`${creemApiBase(env)}/v1/checkouts`, {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              "x-api-key": String(env.CREEM_API_KEY).trim(),
+              accept: "application/json",
+            },
+            body: JSON.stringify({
+              product_id: cfg.productId,
+              success_url: url.origin + cfg.successPath,
+            }),
+            signal: AbortSignal.timeout(8000),
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && typeof j.checkout_url === "string" && /^https:\/\/[a-z0-9.-]*creem\.io\//i.test(j.checkout_url)) {
+              targetUrl = j.checkout_url;
+            }
           }
+        } catch {}
+        let ckPath = "/api/creem/checkout";
+        if (rawRef) {
+          try {
+            const ru = new URL(rawRef);
+            if (ru.hostname === url.hostname) {
+              ckPath = sanitizeEventPath(ru.pathname, url.origin) || "/api/creem/checkout";
+            }
+          } catch {}
         }
-      } catch {}
+        await logRow(env, ctx, {
+          name: "creem_checkout_click",
+          label: sku,
+          value: 0,
+          path: ckPath,
+          ref: sanitizeReferer(rawRef),
+          ua_class: ckCls,
+          country: (request.cf && request.cf.country) || "",
+        });
+      }
       return new Response(null, {
         status: 302,
         headers: {
@@ -1627,7 +1653,7 @@ const fleetWrappedWorker = {
         let money = null;
         try {
           const m = await env.EV.prepare(
-            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order','tradetwin_scan','tradetwin_action','tradetwin_paid') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
+            "SELECT name||'_28d' AS k, COUNT(*) AS n FROM ev WHERE day >= date('now','-28 days') AND name IN ('mcp_call','pick_open','out_click','calc_use','pack_open','pack_order','tradetwin_scan','tradetwin_action','tradetwin_paid','creem_checkout_click') AND (path IS NULL OR path NOT LIKE '/__ci%') AND (label IS NULL OR label NOT LIKE '__ci%') GROUP BY name"
           ).all();
           const ttState = tradetwinCheckoutState(env);
           money = {
