@@ -2,17 +2,22 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-19T11:41:41.651Z",
+  "generated": "2026-12-20T11:49:43.229Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 12,
+    "doc_view": 14,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 60
+    "doc_ci": 69
   },
   "daily": [
+    {
+      "d": "2026-12-19",
+      "ev": "doc_view",
+      "n": 2
+    },
     {
       "d": "2026-12-16",
       "ev": "doc_view",
@@ -93,11 +98,19 @@
       "n": 1
     },
     {
+      "path": "/zh/learn/pdf-reading-order",
+      "n": 1
+    },
+    {
       "path": "/zh/open-source/obs",
       "n": 1
     },
     {
       "path": "/zh/open-source/ollama",
+      "n": 1
+    },
+    {
+      "path": "/zh/videos",
       "n": 1
     },
     {
@@ -108,7 +121,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 5
+      "n": 7
     },
     {
       "ref": "m.baidu.com",
@@ -122,7 +135,7 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 31
+      "n": 27
     },
     {
       "path": "/llms-full.txt",
@@ -148,19 +161,19 @@
   "crawler_agents": [
     {
       "claimed_agent": "GPTBot",
-      "n": 20
+      "n": 19
     },
     {
       "claimed_agent": "Amazonbot",
       "n": 16
     },
     {
-      "claimed_agent": "ClaudeBot",
-      "n": 11
-    },
-    {
       "claimed_agent": "YandexBot",
       "n": 9
+    },
+    {
+      "claimed_agent": "ClaudeBot",
+      "n": 8
     },
     {
       "claimed_agent": "PerplexityBot",
@@ -187,7 +200,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 5
+        "doc_view": 7
       }
     },
     {
@@ -214,7 +227,7 @@
     "text": 0,
     "compare": 0
   },
-  "resource_views": 3,
+  "resource_views": 4,
   "resource_actions": {
     "doc_library_open_source": 0,
     "doc_library_videos": 0,
@@ -254,5 +267,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 8,
-  "query_rows_read": 1873
+  "query_rows_read": 1764
 }
