@@ -6732,309 +6732,99 @@
    "source_http": null,
    "repo_http": null,
    "reason": "network-or-response-error"
+  },
+  "tastemakerdev-tastemaker": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "teclazo-mercadolibre": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "tendergap-eu-tender-gap": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 402,
+   "repo_http": null,
+   "reason": "source HTTP 402"
+  },
+  "tendladder-tend": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "tengence-search": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "texasratedpros-rankings": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 402,
+   "repo_http": 200,
+   "reason": "source HTTP 402"
+  },
+  "text2event-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "the-snip-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "theaitoolsindex-aitoolsindex": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "theartofservice-compliance-intelligence": {
+   "attempts": 1,
+   "first_attempt": "2026-12-20",
+   "last_attempt": "2026-12-20",
+   "attemptedAt": "2026-12-20T15:23:23.546Z",
+   "source_http": 429,
+   "repo_http": 200,
+   "reason": "source HTTP 429"
   }
  },
  "admitted": [
-  {
-   "slug": "carhandshake-inventory",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "caribooks-quickbooks",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "carrepaircostestimator-cost-estimator",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "carrierscrub-carrier-lookup",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cars-data-car-specs-api",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "carsmultiverse-recall-record",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "carto-carto",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "casemargin-mcp-server",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "caspchecklist-site",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "caspio-caspio",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "catalogapi-catalogapi",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "catchdoms-expired-domains",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "caudexcatena-mcp",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cautellus-scam-detection",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cavuno-job-board-operator",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cazimedia-agentnative-data-exchange",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cazimedia-agentnative-government-public-open-data-datasets-federal-state-city-statistics-census-records-police-education-schools",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cazimedia-agentnative-official-provenance-aggregations-insights-free-samples-open-data",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cefradar-cefradar",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "centeringlab-centering-lab",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "centipidbilling-billing",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cerberusindex-cerberus-index",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ceruleanjobs-search",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chainfolioai-chainfolioai",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chaingrantor-grantor-mcp",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chainstack-chainstack",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chalet-montagne-rentals",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "changethisfile-mcp",
-   "date": "2026-11-08",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chargerdojo-ocpi",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "chartercaptain-charter-captain",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chartervsown-site",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chartforgeai-chartforge",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chasync-chasync",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "chateaupedia-chateaux",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cheap409a-site",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cheapestinference-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "checkmycontractorquote-contractor-quote-check",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "checkoutpage-checkout-page",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "checkrecall-vehicle-recalls",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chessigma-chessigma",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "chnlsync-advisor",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "choosehelp-directory",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "choosemylo-mind-of-mylo-quotes",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "chorilo-chorilo",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "choruskeepsake-chorus",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "churnsolution-analytics",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cielstay-cielstay",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cinderfi-retirement-planning",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cinegenta-studio",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cinevva-game-creator",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "cintrasupply-cintra-quote",
    "date": "2026-11-09",
@@ -24734,6 +24524,306 @@
    "date": "2026-12-20",
    "source_http": 200,
    "repo_http": null
+  },
+  {
+   "slug": "tapuzinski-market",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tarotari-tarotari",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "taskhold-taskhold",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "taxisfabbrimone-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "taxlocus-taxlocus",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tcgmcp-tcgmcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "teamo360-teamo",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "teamyou-teamyou",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tebhq-teb",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "techsnif-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "tecopos-tecopos",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "teenpsychiatry-library-2",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tektolo-capabilities",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "telegramtometatrader-ttmt",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "teleprompter-teleprompter",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "telerivet-telerivet",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tellseed-campaigns",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "temporevenue-proposals",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tempreon-tempreon",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tempuslog-tempuslog",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "temsor-api",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tenantsdb-tenantsdb",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tengence-geo",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "teppek-teppek",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tesorio-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "test-well-testwell",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texasautoquotes-quote-exchange",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texasfoundationrepaircost-site",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texashomebills-texas-electricity",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texashvacreplacementcost-site",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texassolarcostcalculator-site",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texaswaterdamagecost-site",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "textarttools-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "textmine-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texttoquant-texttoquant",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "texttostl-texttostl",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tgboard-catalog",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tgpaybot-merchant-api",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thaibankslip-checkslip-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thaifishsashimicatalog-fish-market",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thatseoagent-seo",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "the-automator-downloads-search",
+   "date": "2026-12-20",
+   "source_http": 202,
+   "repo_http": null
+  },
+  {
+   "slug": "the-driscoll-public-ai",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "the13f-mcp",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "theagenttimes-agent-news",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "theaimeters-theaimeters",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theartillerist-artist-intelligence",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theaslangroupllc-pulse-agent-wallet",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "theaslangroupllc-pulse-pulsenetwork",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thecastlemap-castles",
+   "date": "2026-12-20",
+   "source_http": 200,
+   "repo_http": 200
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

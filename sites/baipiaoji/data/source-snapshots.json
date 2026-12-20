@@ -1270,14 +1270,6 @@
      "$990,"
     ],
     "checked_then": "2026-08-02"
-   },
-   "pending": {
-    "seen": "2026-12-20",
-    "hash": "1b4755532453ad7e",
-    "added": [
-     "$21"
-    ],
-    "removed": []
    }
   },
   "fish-audio": {
@@ -1411,7 +1403,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-20",
-   "status": 0,
+   "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1440,8 +1432,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1614,6 +1605,14 @@
      "37m"
     ],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-20",
+    "hash": "62f83a2f93df43cd",
+    "added": [
+     "88b"
+    ],
+    "removed": []
    }
   },
   "bing-image": {
@@ -1800,18 +1799,19 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-20",
-    "hash": "0d822a82882253d6",
+    "hash": "6e8d53bfb679261b",
     "added": [
-     "1.5k",
-     "127k",
-     "1月",
-     "2.1k",
-     "3image",
-     "5.4k",
-     "7.5k"
+     "1.0天",
+     "1.2b",
+     "18k",
+     "1千",
+     "2k",
+     "3.9k",
+     "71k"
     ],
     "removed": [
      "1.1k",
+     "1.3k",
      "1.8k",
      "11k",
      "12k",
@@ -1821,8 +1821,7 @@
      "3.3k",
      "44video",
      "50k",
-     "5k",
-     "7.9k"
+     "5k"
     ]
    }
   },

@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-20T05:36:11.147Z",
+  "lastRun": "2026-12-20T15:24:23.721Z",
   "status": "degraded",
-  "checkedSources": 5,
+  "checkedSources": 6,
   "queue": [
     {
       "caseId": "typingmind",
@@ -277,31 +277,31 @@
       "caseId": "donotpay",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
-      "lastChecked": "2026-12-15T23:56:39.843Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "anki",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
-      "lastChecked": "2026-12-16T00:21:31.840Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "glam-up",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
-      "lastChecked": "2026-12-16T00:21:31.840Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "glam-up",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/nicole",
-      "lastChecked": "2026-12-16T00:21:31.840Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "glow-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
-      "lastChecked": "2026-12-16T00:21:31.840Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "glowly-ai",
@@ -361,7 +361,7 @@
       "caseId": "ross-intelligence",
       "reason": "source-unreachable",
       "sourceUrl": "https://blog.rossintelligence.com/post/announcement",
-      "lastChecked": "2026-12-15T23:56:39.843Z"
+      "lastChecked": "2026-12-20T15:24:23.721Z"
     },
     {
       "caseId": "super-ai",
@@ -1039,7 +1039,7 @@
     "ross-intelligence|https://blog.rossintelligence.com/post/announcement": {
       "caseId": "ross-intelligence",
       "sourceUrl": "https://blog.rossintelligence.com/post/announcement",
-      "lastAttempt": "2026-12-15T23:56:39.843Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "lastSuccess": "2026-12-06T14:25:32.737Z",
@@ -1052,7 +1052,7 @@
     "donotpay|https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires": {
       "caseId": "donotpay",
       "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
-      "lastAttempt": "2026-12-15T23:56:39.843Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1060,7 +1060,7 @@
     "anki|https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/": {
       "caseId": "anki",
       "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
-      "lastAttempt": "2026-12-16T00:21:31.840Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1068,7 +1068,7 @@
     "glam-up|https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3": {
       "caseId": "glam-up",
       "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
-      "lastAttempt": "2026-12-16T00:21:31.840Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1076,7 +1076,7 @@
     "glam-up|https://www.starterstory.com/nicole": {
       "caseId": "glam-up",
       "sourceUrl": "https://www.starterstory.com/nicole",
-      "lastAttempt": "2026-12-16T00:21:31.840Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1084,7 +1084,7 @@
     "glow-ai|https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days": {
       "caseId": "glow-ai",
       "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
-      "lastAttempt": "2026-12-16T00:21:31.840Z",
+      "lastAttempt": "2026-12-20T15:24:23.721Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1185,21 +1185,36 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 53,
+  "cursor": 58,
   "errors": [
     {
-      "caseId": "windsurf",
-      "sourceUrl": "https://cognition.com/blog/windsurf",
+      "caseId": "ross-intelligence",
+      "sourceUrl": "https://blog.rossintelligence.com/post/announcement",
+      "reason": "network-error"
+    },
+    {
+      "caseId": "donotpay",
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
       "reason": "body-limit"
     },
     {
-      "caseId": "casetext",
-      "sourceUrl": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
+      "caseId": "anki",
+      "sourceUrl": "https://www.macrumors.com/2019/04/29/anki-robotics-company-shutting-down/",
       "reason": "body-limit"
     },
     {
-      "caseId": "github-copilot",
-      "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
+      "caseId": "glam-up",
+      "sourceUrl": "https://www.starterstory.com/stories/notion-fe7a6b35-c4fa-48f3-a3ef-d76f1623e1e3",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "glam-up",
+      "sourceUrl": "https://www.starterstory.com/nicole",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "glow-ai",
+      "sourceUrl": "https://startupspells.com/p/glow-ai-viral-skincare-app-10k-mrr-3-days",
       "reason": "body-limit"
     }
   ]

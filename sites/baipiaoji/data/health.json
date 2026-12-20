@@ -90,8 +90,7 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "status": 403,
       "checked_at": "2026-12-20"
     },
     {
@@ -904,9 +903,8 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-20"
     },
     {
@@ -1749,7 +1747,7 @@
       "url": "https://beb.ai/",
       "ok": false,
       "status": 0,
-      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+      "error": "ENOTFOUND",
       "checked_at": "2026-12-20"
     },
     {
@@ -3720,8 +3718,8 @@
     {
       "slug": "flatkey-ai",
       "url": "https://flatkey.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-12-20"
     },
     {
@@ -4843,8 +4841,8 @@
     {
       "slug": "pictory",
       "url": "https://pictory.ai/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-20"
     },
     {

@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-20",
-  "source_generated_at": "2026-12-20T05:34:26.425Z",
-  "exported_at": "2026-12-20T05:34:26.481Z",
+  "source_generated_at": "2026-12-20T15:22:49.452Z",
+  "exported_at": "2026-12-20T15:22:49.506Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-22",
   "until": "2026-12-20",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 457,
+  "humans_referred": 461,
   "referred_pageviews_complete_utc": {
     "count": 453,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.3,
+  "per_day": 16.5,
   "by_kind": {
-    "page": 149,
-    "judgement": 47,
-    "tool": 160,
+    "page": 150,
+    "judgement": 48,
+    "tool": 162,
     "plans": 19,
     "upgrade": 23,
     "category": 13,
@@ -34,7 +34,7 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 82
+      "n": 83
     },
     {
       "cat": "image",
@@ -46,7 +46,7 @@
     },
     {
       "cat": "api",
-      "n": 26
+      "n": 27
     },
     {
       "cat": "writing",
@@ -58,7 +58,7 @@
     },
     {
       "cat": "search",
-      "n": 12
+      "n": 13
     },
     {
       "cat": "local",
@@ -232,6 +232,11 @@
       "n": 2
     },
     {
+      "slug": "ai360",
+      "cat": "search",
+      "n": 1
+    },
+    {
       "slug": "bailian",
       "cat": "api",
       "n": 1
@@ -280,11 +285,6 @@
       "slug": "chatgpt",
       "cat": "chat",
       "n": 1
-    },
-    {
-      "slug": "chatwoot",
-      "cat": "office",
-      "n": 1
     }
   ],
   "judgement": [
@@ -298,7 +298,7 @@
     },
     {
       "path": "/is-doubao-still-free",
-      "n": 7
+      "n": 8
     },
     {
       "path": "/is-siliconflow-still-free",
@@ -356,7 +356,7 @@
     },
     {
       "path": "/which-free-chat-tool-gives-the-most",
-      "n": 9
+      "n": 10
     },
     {
       "path": "/plans/free-build-website",
@@ -367,16 +367,16 @@
       "n": 8
     },
     {
+      "path": "/is-doubao-still-free",
+      "n": 8
+    },
+    {
       "path": "kimi",
       "n": 8
     },
     {
       "path": "/plans/free-video-gen",
       "n": 8
-    },
-    {
-      "path": "/is-doubao-still-free",
-      "n": 7
     },
     {
       "path": "/upgrade/civitai",
@@ -574,11 +574,11 @@
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 203
+      "n": 205
     },
     {
       "ref": "cn.bing.com",
-      "n": 75
+      "n": 76
     },
     {
       "ref": "www.bing.com",
@@ -586,7 +586,7 @@
     },
     {
       "ref": "m.baidu.com",
-      "n": 34
+      "n": 35
     },
     {
       "ref": "m.sogou.com",
@@ -727,16 +727,16 @@
   ],
   "events": {
     "manju": 11409,
-    "biz": 1621,
+    "biz": 1643,
     "ai_solo": 1453,
-    "github_tools": 611,
-    "sub_view": 216,
-    "gs": 160,
-    "home": 127,
+    "github_tools": 615,
+    "sub_view": 224,
+    "gs": 165,
+    "home": 130,
     "go": 96,
     "quote": 92,
-    "calc": 59,
-    "star": 21,
+    "calc": 60,
+    "star": 29,
     "earn": 18,
     "gs_go": 12,
     "coding_access": 7,
@@ -746,8 +746,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 951,
-    "total": 951
+    "new": 955,
+    "total": 955
   },
   "ads": {},
   "commercial_triggers": {
@@ -759,7 +759,7 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 429,
+      "vendor-view": 434,
       "vendor-sponsor": 0,
       "vendor-wait": 82,
       "ad-view": 22,
@@ -1149,7 +1149,7 @@
     "accounts": {
       "created": 26,
       "new_accounts_currently_email_verified": 14,
-      "total_non_test": 46,
+      "total_non_test": 47,
       "total_currently_email_verified": 25
     },
     "accounts_daily": [
@@ -1345,21 +1345,21 @@
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": 121,
+    "clicks": 124,
     "unclassified_records": 0,
     "by_language": {
-      "zh": 115,
+      "zh": 118,
       "en": 6,
       "other": 0
     },
     "by_block": [
       {
         "id": "site-header",
-        "n": 35
+        "n": 37
       },
       {
         "id": "directory",
-        "n": 31
+        "n": 32
       },
       {
         "id": "hero",
@@ -1405,7 +1405,7 @@
     "by_destination": [
       {
         "id": "tool-category",
-        "n": 24
+        "n": 25
       },
       {
         "id": "manju",
@@ -1413,7 +1413,7 @@
       },
       {
         "id": "toolbox",
-        "n": 10
+        "n": 12
       },
       {
         "id": "homepage",
@@ -1740,8 +1740,8 @@
       {
         "date": "2026-12-20",
         "complete": false,
-        "clicks": 3,
-        "zh": 3,
+        "clicks": 6,
+        "zh": 6,
         "en": 0,
         "other": 0
       }
@@ -1751,7 +1751,7 @@
         "language": "zh",
         "block": "directory",
         "destination": "tool-category",
-        "n": 21
+        "n": 22
       },
       {
         "language": "zh",
@@ -1763,7 +1763,7 @@
         "language": "zh",
         "block": "site-header",
         "destination": "toolbox",
-        "n": 7
+        "n": 9
       },
       {
         "language": "zh",
@@ -2723,6 +2723,14 @@
         "language": "zh",
         "block": "directory",
         "destination": "tool-category",
+        "n": 3
+      },
+      {
+        "date": "2026-12-20",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
         "n": 2
       },
       {
@@ -2787,7 +2795,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-20T05:34:26.425Z",
+    "source_generated_at": "2026-12-20T15:22:49.452Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-22",
@@ -2860,7 +2868,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-20T05:34:26.425Z",
+      "source_generated_at": "2026-12-20T15:22:49.452Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {
