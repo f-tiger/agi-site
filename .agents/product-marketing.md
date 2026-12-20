@@ -48,7 +48,8 @@ Every daily cycle (`MOSS-CEO` + `07:00 Growth-CRO`) classifies each of the 5 Act
   1. **Deterministic `<lastmod>` GSC Unfreeze**: Truthful static content timestamps in `sitemap.ts` (including `/woocommerce-ai-shopping-rescue`) + authority crawl bridges (`data-rsi-sr-bofu-bridge="1"`) from `agiscorecard.com`.
   2. **Silent Community Domain Harvester + 1-Touch UWG-Safe Outbound**: 6h HN/public feed harvester pre-warms `/check/<domain>`, submits IndexNow, filters out 22 giants & `DE_EU`, sends at most `1` neutral engineering report via Resend + D1 14d rolling self-healing governor.
 
-### E3 · `thedollscout.com` (US Blind-Box Collector 3-Order Amazon Associates Keepalive)
+### E3 · `thedollscout.com` (US Blind-Box Collector Amazon Associates — ACTIVE Revenue Engine)
+- **Status**: Owner directive 2026-12-20 — freeze/keepalive-only limit abolished. `>=3` qualifying US orders per 180d is the PA-API survival floor, not a growth ceiling; new collector content, tools and acquisition loops are authorized.
 - **Intended Buyer (ICP)**: US Sonny Angel / Smiski / Pop Mart collectors searching Google US for series checklists, pull odds, rarity, and authentic US Amazon boxes (`tag=ecoback0d-20`).
 - **Self-Built Growth & Attribution Loop**: Full `affiliate_click` beacon coverage across `/series/*`, `/where-to-buy*`, and `/collection-tracker*`; verified US `/dp/` cards above the fold on top Google US entry pages; `noindex, nofollow` on 15 legacy off-topic AI/PDF utility pages to purify collector topical authority.
 

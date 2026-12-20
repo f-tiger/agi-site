@@ -253,11 +253,13 @@ def _c3_pass_pow_k_reliability_math(ctx: dict[str, Any]) -> tuple[bool, str]:
     return _check_result(ok, f"pass^5(0.75)={p5}% pass^7(1.0)={p7}%")
 
 
-def _c3_thedollscout_bounded_3order_keepalive(ctx: dict[str, Any]) -> tuple[bool, str]:
+def _c3_thedollscout_active_engine_3order_floor(ctx: dict[str, Any]) -> tuple[bool, str]:
+    # Owner directive 2026-12-20: TDS is an ACTIVE revenue engine (freeze abolished).
+    # Keep the >=3 qualifying-orders/180d PA-API survival floor; forbid re-introducing a freeze.
     m = ctx["targets"]["engines"]["E3_thedollscout"]["metrics"].get("us_orders_180d") or {}
-    pull = ctx["targets"]["engines"]["E3_thedollscout"].get("pull_action", "")
-    ok = m.get("p50") == 3 and "zero feature bloat" in pull.lower()
-    return _check_result(ok, "E3 bounded 3-order keepalive with zero feature bloat verified")
+    pull = ctx["targets"]["engines"]["E3_thedollscout"].get("pull_action", "").lower()
+    ok = m.get("p50") == 3 and "active revenue engine" in pull and "zero feature bloat" not in pull
+    return _check_result(ok, "E3 active revenue engine with >=3-order PA-API floor verified")
 
 
 def _c3_dual_metric_outcome_and_compliance(ctx: dict[str, Any]) -> tuple[bool, str]:
@@ -514,7 +516,7 @@ CHECK_REGISTRY: dict[str, Callable[[dict[str, Any]], tuple[bool, str]]] = {
     "c3_vending_bench_cash_only_headline": _c3_vending_bench_cash_only_headline,
     "c3_anti_deception_zero_dollar_promo_stripped": _c3_anti_deception_zero_dollar_promo_stripped,
     "c3_pass_pow_k_reliability_math": _c3_pass_pow_k_reliability_math,
-    "c3_thedollscout_bounded_3order_keepalive": _c3_thedollscout_bounded_3order_keepalive,
+    "c3_thedollscout_active_engine_3order_floor": _c3_thedollscout_active_engine_3order_floor,
     "c3_dual_metric_outcome_and_compliance": _c3_dual_metric_outcome_and_compliance,
     "c3_zero_hours_on_25_frozen_subsites": _c3_zero_hours_on_25_frozen_subsites,
     "c3_baipiaoji_search_empty_and_outbound_gap": _c3_baipiaoji_search_empty_and_outbound_gap,
@@ -800,7 +802,7 @@ def compute_gap_to_industry_matrix(
         {
             "engine_id": "E3_thedollscout",
             "engine_label": (engines_cfg.get("E3_thedollscout") or {}).get("label", "TheDollScout US"),
-            "industry_archetype": "Bounded Amazon US Collector Keepalive (5-8% CVR)",
+            "industry_archetype": "Active Amazon US Collector Guide (5-8% CVR)",
             "primary_kpi": "US Qualifying Orders (180d Keepalive)",
             "live_value": l1.get("amazon_us_orders_180d", 0),
             "live_display": f"{l1.get('amazon_us_orders_180d', 0)}/3 orders (28d clicks={l2.get('tds_affiliate_clicks_28d', 0)}; /dp/ coverage={l3.get('tds_us_dp_coverage_pct')}%)",

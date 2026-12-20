@@ -666,7 +666,7 @@ def evaluate_sample_locks_and_streetlight(
         f"CASH_LINE_1_GETECOBACK_DE_AU_DP_GSC_AND_CLUSTER_EXPANSION ({eco_dp_clicks_28d} /dp/ vs {eco_search_clicks_28d} /s?k= on active DE buyer pages + Google.de GSC 2/10->10/10 rescue + winning [Model] Test / Alternativen / [X] qm + AU summer cooling + EnWG § 20a CPA)",
         "CASH_LINE_2_SITEREADY_B2B_BOUNCE_HYGIENE_PRECHECKOUT_AND_GSC (DB_EU.gtm_autonomy_state <3% bounce hygiene, pre-checkout GS1 QR proof & $79/$499 upgrade rescue, Google GSC 1/44->44/44 crawl hub, 6h Community Radar Telegram)",
         "CASH_LINE_4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD (source.agiscorecard.com $29 Pack + $39 TradeTwin Creem card_checkout: true + weekly sample-2026-W*.csv Dataset JSON-LD for 230.6s ChatGPT importers)",
-        "CASH_LINE_5_THEDOLLSCOUT_US_KEEPALIVE_SURGERY (bounded Amazon US ecoback0d-20 /dp/ tuning on existing Google US entry pages until >=3 qualifying orders secure PA-API; zero feature bloat)",
+        "CASH_LINE_5_THEDOLLSCOUT_US_ACTIVE_GROWTH (ACTIVE revenue engine per owner directive 2026-12-20: US collector traffic growth + Amazon US ecoback0d-20 /dp/ clicks; >=3 qualifying orders/180d PA-API floor)",
     ]
     if bpj_dead_offer_unlocked:
         unlocked_revenue_tracks.append(
@@ -755,7 +755,7 @@ def evaluate_sample_locks_and_streetlight(
                 "external_referred_pv_28d": tds_ext_pv_28d,
                 "affiliate_clicks_28d": tds_clicks_28d,
                 "sample_unlocked": tds_ext_pv_28d >= SAMPLE_LOCK_MIN_N,
-                "rule": "Strictly bounded Amazon US ecoback0d-20 3-order keepalive optimization on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work); zero feature bloat",
+                "rule": "ACTIVE revenue engine (owner directive 2026-12-20, freeze abolished): grow US collector traffic and Amazon US ecoback0d-20 /dp/ clicks; >=3 qualifying orders/180d is the PA-API floor",
             },
             "getecoback_de_winter": {
                 "external_referred_pv_28d": eco_ext_pv_28d,

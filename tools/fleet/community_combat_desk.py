@@ -383,7 +383,7 @@ def build_trojan_horse_weekly_rotation(
             ],
         },
         {
-            "engine": "TheDollScout US (Amazon US 3-Order Keepalive)",
+            "engine": "TheDollScout US (ACTIVE Amazon US collector engine)",
             "target_boards": ["r/smiski", "r/PopMart", "r/Designertoys"],
             "headline": "Blind-box secret pull math (1:72 & 1:144): how many loose boxes it takes to hit 50% odds + quick authenticity checklist",
             "evidence_url": "https://thedollscout.com/rarity",

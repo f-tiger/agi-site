@@ -4,7 +4,7 @@
  *
  * Guards all fleet MCP endpoints across `agi-site` (including `agiscorecard`, `getecoback`,
  * `web3-studio` 10-subdomain endpoints, `skillshield`, `buysomething`, `siteready-sync`, and
- * read-only frozen `baipiaoji` / `thedollscout` contracts) against StillOS / AgentCaliper
+ * read-only `baipiaoji` / `thedollscout` (active engines) contracts) against StillOS / AgentCaliper
  * "tool change with no version bump" (`MCP_UNVERSIONED_TOOL_DRIFT`) flags.
  *
  * NOTE: Read-only inspection only — NEVER modifies `sites/baipiaoji/**` or `sites/thedollscout/**`.
@@ -146,7 +146,7 @@ export function collectFleetMcpEndpoints(repoRoot = DEFAULT_REPO_ROOT) {
     contractSources: ecoSources,
   });
 
-  // 4-8. Frozen baipiaoji 5 MCP endpoints (strictly read-only contract verification)
+  // 4-8. baipiaoji 5 MCP endpoints (active engine; read-only contract verification)
   const bpjSpecs = [
     {
       manifestPath: "sites/baipiaoji/server.json",
@@ -181,7 +181,7 @@ export function collectFleetMcpEndpoints(repoRoot = DEFAULT_REPO_ROOT) {
     });
   }
 
-  // 9. Frozen thedollscout.com/mcp (strictly read-only contract verification)
+  // 9. thedollscout.com/mcp (active engine; read-only contract verification)
   const dollManifest = JSON.parse(
     fs.readFileSync(path.join(repoRoot, "sites/thedollscout/mcp/server.json"), "utf8")
   );

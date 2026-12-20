@@ -587,7 +587,7 @@ def audit_other_four_engines(
             )
         )
 
-    # Engine 3: TheDollScout US Keepalive
+    # Engine 3: TheDollScout US (ACTIVE revenue engine; >=3 orders/180d PA-API floor)
     g2_cur = ((okr.get("goals") or {}).get("G2_us_associates_keepalive") or {}).get("current") or {}
     us_orders = int(g2_cur.get("ordered_items_180d") or 0)
     money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
@@ -601,7 +601,7 @@ def audit_other_four_engines(
                 leak_type="KEEPALIVE_CLICK_DROUGHT",
                 auto_owner="morning_cro_0700",
                 evidence=f"TheDollScout Amazon US keepalive is {us_orders}/3 orders with 0 affiliate clicks in 28d.",
-                concrete_fix="Tighten above-the-fold verified US /dp/ links strictly on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker); zero feature bloat.",
+                concrete_fix="Grow US collector entry traffic and keep verified US /dp/ links above the fold on Google US entry pages (/brands/smiski, /rarity, /collection-tracker); TDS is an ACTIVE engine (freeze abolished 2026-12-20).",
                 target_files=["sites/thedollscout/"],
                 verification_cmd="gh run list --workflow tds-indexnow.yml -L 2",
             )

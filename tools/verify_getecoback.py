@@ -441,7 +441,7 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
     if not any("SEARCH ev USING INDEX idx_ev_day" in str(r) for r in eqp) or any("SCAN ev" in str(r) for r in eqp):
         errors.append(f"[D1 EQP] trendCompute query plan regressed: {eqp}")
 
-    # --- 5. Fleet Isolation Check (0 edits in frozen baipiaoji, thedollscout, or unrelated fleet agents) ---
+    # --- 5. Fleet Isolation Check (0 edits in unrelated fleet agents; baipiaoji/thedollscout are ACTIVE engines since owner directive 2026-12-20) ---
     git_proc = subprocess.run(
         ["git", "status", "--porcelain"],
         cwd=REPO_ROOT,
@@ -454,12 +454,10 @@ assert.equal(inserts.length, 1, "Bot/SafeLinks/Headless UAs must never trigger D
             continue
         changed_path = line[3:].strip().split(" -> ")[-1]
         if (
-            changed_path.startswith("sites/baipiaoji")
-            or changed_path.startswith("sites/thedollscout")
-            or changed_path.startswith("tools/eco-local-mcpb/")
+            changed_path.startswith("tools/eco-local-mcpb/")
             or changed_path.startswith("agents/")
         ):
-            errors.append(f"[Fleet isolation violation] modified forbidden frozen file: {changed_path}")
+            errors.append(f"[Fleet isolation violation] modified forbidden isolated file: {changed_path}")
 
     commercial_total = amz_de_dp + amz_de_exact_s
     site_dp_pct = round(100.0 * amz_de_dp / commercial_total, 1) if commercial_total else 0.0

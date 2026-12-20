@@ -166,7 +166,7 @@ ANTI_BOT_MEASUREMENT_CONSTITUTION: dict[str, Any] = {
         "active_revenue_engines_5": [
             "1. getecoback.com (DE/AT/CH winter /dp/ + EnWG § 20a CPA + AU summer cooling bridge)",
             "2. siteready.agiscorecard.com (EU Battery DPP T-62d $79-$1499 + BFSG $9.90-$99)",
-            "3. thedollscout.com (US Amazon Associates ecoback0d-20 3-order keepalive surgery only)",
+            "3. thedollscout.com (ACTIVE revenue engine: US collector growth + Amazon US ecoback0d-20 monetization; >=3 orders/180d PA-API floor)",
             "4. source.agiscorecard.com (BuySomething/TradeTwin $29 Pack + $39 Pass Creem Card + ChatGPT GEO)",
             "5. baipiaoji.com (OAuth nofollow + $29/$79 Creem instant dofollow + bilingual search + /en/video-quota-planner affiliate)",
         ],
@@ -653,7 +653,7 @@ def build_six_stage_flywheel(
         },
         {
             "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-            "reason": f"Strip {mcp_foam_pct_preview}% MCP registry crawler initialize+tools/list foam ({mcp_hs_preview}/{mcp_ext_preview}), {zero_dollar_promo_orders} $0 promo unlock, and {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} historical pre-71cc05c CI test:e2e mock-Creem telemetry counts; freeze thedollscout features strictly at 3-order keepalive.",
+            "reason": f"Strip {mcp_foam_pct_preview}% MCP registry crawler initialize+tools/list foam ({mcp_hs_preview}/{mcp_ext_preview}), {zero_dollar_promo_orders} $0 promo unlock, and {suspected_ci_e2e_polluted_scans}/{suspected_ci_e2e_polluted_checkouts}/{unreconciled_mock_or_ci_unlocks} historical pre-71cc05c CI test:e2e mock-Creem telemetry counts.",
         },
         (
             {
@@ -1034,14 +1034,14 @@ def build_six_stage_flywheel(
                     ),
                 },
                 {
-                    "id": "INIT_CASHLINE5_THEDOLLSCOUT_US_KEEPALIVE_SURGERY",
+                    "id": "INIT_CASHLINE5_THEDOLLSCOUT_US_ACTIVE_GROWTH",
                     "requires_ui_code": True,
                     "s2_cash_cleared": True,
                     "s3_wedge_cleared": True,
                     "summary": (
-                        f"Cash Line 5 (TheDollScout US Amazon Associates ecoback0d-20 Keepalive — {us_keepalive_gap} orders needed): "
-                        "strictly bounded Amazon US /dp/ conversion tuning on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) "
-                        "— zero new domains or feature bloat until >=3 qualifying US orders secure PA-API."
+                        f"Cash Line 5 (TheDollScout US ACTIVE revenue engine — {us_keepalive_gap} orders still needed for the >=3/180d PA-API floor): "
+                        "grow US collector search traffic and Amazon US /dp/ clicks (Google US entry pages, new high-information-gain series/checklist content and tools) "
+                        "— owner directive 2026-12-20 abolished the former freeze."
                     ),
                 },
             ]
@@ -1280,9 +1280,9 @@ def build_six_stage_flywheel(
         return int(src.get("search") or 0) + int(src.get("ai") or 0) + int(src.get("social") or 0) + int(src.get("other") or 0)
 
     tds_rationale = (
-        f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); bounded US /dp/ conversion tuning on Google US entry pages only (zero feature bloat)."
+        f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; 1800s cache (ea59ee5) cut reads to {tds_reads_yday:,}/d (<=220k target); ACTIVE engine: grow US collector traffic + /dp/ clicks (freeze abolished 2026-12-20)."
         if tds_reads_yday <= 220_000
-        else f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; yesterday dollscout-events={tds_reads_yday:,} (pre-index rollover) dropped to {tds_reads_today:,} in {d1_today_hours}h today — bounded US /dp/ conversion tuning on Google US entry pages only (zero feature bloat)."
+        else f"{tds_dp_pct_val}% /dp/ live, {us_keepalive_gap} orders needed for 180d PA-API keepalive; yesterday dollscout-events={tds_reads_yday:,} (pre-index rollover) dropped to {tds_reads_today:,} in {d1_today_hours}h today — ACTIVE engine: grow US collector traffic + /dp/ clicks (freeze abolished 2026-12-20)."
     )
 
     allocations = [
@@ -1317,8 +1317,8 @@ def build_six_stage_flywheel(
             "rationale": "Cleanest AI-search buyer cohort (100% ChatGPT referral, 230.6s avg engagement); Creem Live card checkout ($29 Pack + $39 TradeTwin) + sample-2026-W51.csv Dataset schema live — scale weekly pack freshness & GEO citations.",
         },
         {
-            "asset": "thedollscout (US Amazon Associates ecoback0d-20 3-Order Keepalive)",
-            "tier": "BOUNDED_KEEPALIVE_SURGERY" if us_keepalive_gap > 0 else "MAINTENANCE_ONLY",
+            "asset": "thedollscout (US Amazon Associates ecoback0d-20 — ACTIVE revenue engine)",
+            "tier": "ACTIVE_GROWTH",
             "external_visits_28d": _ext_organic("thedollscout"),
             "d1_rows_read_yesterday": tds_reads_yday,
             "rationale": tds_rationale,
@@ -1382,7 +1382,7 @@ def build_six_stage_flywheel(
         "feedback_into_next_s1": (
             f"Concentrate 100% growth effort across the 5 Active Revenue Engines + 1 Authority Feeder (0 hours on 25 frozen subsites): "
             f"GetEcoBack DE/AU ({eco_dp_pct_val}% /dp/, Google.de GSC rescue & EnWG § 20a CPA) + SiteReady EU DPP/BFSG (<3% bounce & pre-checkout proof) + "
-            "BuySomething ChatGPT GEO ($29/$39 Creem Card + Dataset CSV) + TheDollScout US 3-order keepalive + BaiPiaoJi OAuth/$29/$79 paywall & video-planner affiliate."
+            "BuySomething ChatGPT GEO ($29/$39 Creem Card + Dataset CSV) + TheDollScout US active collector growth + Amazon US monetization + BaiPiaoJi OAuth/$29/$79 paywall & video-planner affiliate."
         ),
     }
 
@@ -1447,7 +1447,7 @@ def build_v23_playbook(
             "(b) Cash Line 2 (SiteReady B2B T-62d): audit DB_EU.gtm_autonomy_state (<3% bounce hygiene), track sr_edge_funnel_events (human_icp_buyer) & pre-checkout proof conversion ($79/$499/$1,499), and push Google GSC indexed buyer URLs beyond 1/44 (strictly blocking 22 Negative ICP giants); "
             "(c) Cash Line 3 (BaiPiaoJi): maintain Google OAuth free nofollow + $29/$79 Creem instant dofollow paywall, monitor search_empty (<25%) & /en/video-quota-planner /go/* affiliate readiness (0 cold emails to /submit bots); "
             "(d) Cash Line 4 (BuySomething / SourceRadar): verify $29 Pack & $39 TradeTwin Creem Card checkout (card_checkout: true), refresh weekly sample-2026-W*.csv + Dataset JSON-LD to convert ChatGPT 230.6s importers; "
-            "(e) Cash Line 5 (TheDollScout US Keepalive): bounded Amazon US ecoback0d-20 /dp/ conversion tuning on Google US entry pages until >=3 qualifying orders secure PA-API; "
+            "(e) Cash Line 5 (TheDollScout US ACTIVE engine): grow US collector traffic and Amazon US ecoback0d-20 /dp/ clicks; >=3 qualifying orders/180d is the PA-API floor, not a ceiling; "
         )
         step2_cro_text = (
             f"3) Zero-Registration Active Distribution & Data Sync: verify 6h Telegram radar + refresh community_combat_desk.py (read-only human review, ZERO auto-posting), "
