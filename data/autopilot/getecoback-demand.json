@@ -69,7 +69,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.95,
+   "match": 0.925,
    "page": "guide/infrarotheizung-badezimmer.html",
    "q": "infrarotheizung schreibtisch",
    "seed": "infrarotheizung",
@@ -112,6 +112,17 @@
    "source": "related-queries",
    "stand": "2026-12-13",
    "v": 42200
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.8,
+   "page": "guide/stromkosten-rechner.html",
+   "q": "heizlüfter werkstatt",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-13",
+   "v": 40500
   },
   {
    "heat": null,
@@ -172,7 +183,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.712,
-   "page": "guide/infrarotheizung-ratgeber.html",
+   "page": "guide/infrarotheizung-decke-oder-wand.html",
    "q": "könighaus infrarotheizung 1200 watt",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -316,16 +327,6 @@
  "gaps": [
   {
    "kind": "value",
-   "match": 0.333,
-   "page": "guide/saugwischer-kaufberatung.html",
-   "q": "kobold sp600 saugwischer",
-   "seed": "saugwischer",
-   "source": "related-queries",
-   "stand": "2026-12-11",
-   "v": 99150
-  },
-  {
-   "kind": "value",
    "match": 0.5,
    "page": "guide/akku-heizluefter.html",
    "q": "parkside heizlüfter",
@@ -343,16 +344,6 @@
    "source": "related-queries",
    "stand": "2026-12-13",
    "v": 41500
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter werkstatt",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 40500
   },
   {
    "kind": "value",
@@ -436,22 +427,22 @@
   },
   {
    "kind": "value",
-   "match": 0.25,
-   "page": "en/filter-finder.html",
-   "q": "emma original flip matratze",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-18",
-   "v": 700
-  },
-  {
-   "kind": "value",
    "match": 0.333,
    "page": "guide/akku-heizluefter.html",
    "q": "dripl akku staubsauger",
    "seed": "akku staubsauger",
    "source": "related-queries",
    "stand": "2026-12-18",
+   "v": 600
+  },
+  {
+   "kind": "value",
+   "match": 0.25,
+   "page": "guide/klimaanlage-40-qm.html",
+   "q": "emma original flip matratze",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-19",
    "v": 600
   },
   {
@@ -476,13 +467,33 @@
   },
   {
    "kind": "value",
+   "match": 0.0,
+   "page": null,
+   "q": "beco matratzen",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-19",
+   "v": 250
+  },
+  {
+   "kind": "value",
+   "match": 0.533,
+   "page": "guide/infrarotheizung-ratgeber.html",
+   "q": "h3 matratze bis wieviel kg",
+   "seed": "matratze",
+   "source": "related-queries",
+   "stand": "2026-12-19",
+   "v": 170
+  },
+  {
+   "kind": "value",
    "match": 0.333,
    "page": "geraete-austausch-rechner.html",
    "q": "betten 180x200 mit matratze und lattenrost",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-18",
-   "v": 120
+   "stand": "2026-12-19",
+   "v": 150
   },
   {
    "kind": "value",
@@ -491,76 +502,46 @@
    "q": "emma flip matratze",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-18",
-   "v": 100
+   "stand": "2026-12-19",
+   "v": 140
   },
   {
    "kind": "value",
-   "match": 0.5,
-   "page": "guide/bosch-waeschesaeule-wtz27400-wtz27410.html",
-   "q": "bosch saugwischer",
-   "seed": "saugwischer",
+   "match": 0.467,
+   "page": "guide/delonghi-pac-n90-test.html",
+   "q": "bett 120x200 mit matratze und lattenrost",
+   "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-11",
-   "v": 90
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/saugwischer-kaufberatung.html",
-   "q": "roborock saugwischer",
-   "seed": "saugwischer",
-   "source": "related-queries",
-   "stand": "2026-12-11",
+   "stand": "2026-12-19",
    "v": 70
   },
   {
    "kind": "value",
-   "match": 0.467,
-   "page": "guide/heizdecke-stromverbrauch.html",
-   "q": "bett 120x200 mit matratze und lattenrost",
+   "match": 0.5,
+   "page": "guide/klimaanlage-wann-kaufen.html",
+   "q": "emma matratze black friday",
    "seed": "matratze",
    "source": "related-queries",
-   "stand": "2026-12-18",
-   "v": 60
-  },
-  {
-   "kind": "value",
-   "match": 0.0,
-   "page": null,
-   "q": "mlily matratze",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-18",
-   "v": 60
-  },
-  {
-   "kind": "value",
-   "match": 0.467,
-   "page": "guide/heizdecke-stromverbrauch.html",
-   "q": "bett 160x200 mit matratze und lattenrost",
-   "seed": "matratze",
-   "source": "related-queries",
-   "stand": "2026-12-18",
+   "stand": "2026-12-19",
    "v": 60
   }
  ],
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "geo": "DE",
- "heat_source": "measured 2026-12-19 (23 pages); no notes",
+ "heat_source": "measured 2026-12-20 (19 pages); no notes",
  "hot_pages": [
   {
-   "n7": 15,
-   "p7": 15,
+   "n7": 17,
+   "p7": 13,
    "page": "/"
   },
   {
-   "n7": 12,
-   "p7": 4,
+   "n7": 8,
+   "p7": 8,
    "page": "/go.html"
   },
   {
-   "n7": 4,
+   "n7": 5,
    "p7": 3,
    "page": "/kategorie/heizen.html"
   },
@@ -577,27 +558,12 @@
   {
    "n7": 3,
    "p7": 0,
-   "page": "/eu-batteriepass-geprueft.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
    "page": "/guide/infrarotheizung-gegen-schimmel.html"
-  },
-  {
-   "n7": 2,
-   "p7": 1,
-   "page": "/en/guide/evaporative-cooler-vs-fan.html"
   },
   {
    "n7": 2,
    "p7": 0,
    "page": "/feuchte-entfeuchtung.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/comfee-geraete-test.html"
   },
   {
    "n7": 2,
@@ -617,34 +583,41 @@
   {
    "n7": 2,
    "p7": 0,
-   "page": "/guide/heizung-30-qm.html"
+   "page": "/guide/kaercher-wd3-wd4-filterbeutel.html"
   },
   {
    "n7": 2,
    "p7": 0,
-   "page": "/guide/klimaanlage-kippfenster.html"
+   "page": "/guide/klimaanlage-vs-luftkuehler.html"
+  },
+  {
+   "n7": 2,
+   "p7": 1,
+   "page": "/guide/klimaanlage-wann-kaufen.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/lichterkette-stromkosten.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/guide/luftentfeuchter-10-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [
   "isopropylalkohol",
-  "vorwerk saugroboter",
-  "roborock f25 ace pro",
   "ecomat 2000",
-  "roborock f25 ultra",
   "kfz versicherung vergleich",
   "vekto v18 akkusauger",
   "aeg roomovi",
-  "beco maxima plus",
   "shark power detect clean & empty",
   "lautux clenza pro",
-  "shark powerdetect clean & empty",
-  "kobold vk7",
-  "betten 180x200",
-  "lattenrost 120x200",
-  "vorwerk kobold",
-  "vorwerk vk7"
+  "beco maxima plus",
+  "shark powerdetect clean & empty"
  ],
  "site": "getecoback",
  "source_notes": [],
