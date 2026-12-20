@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-20T15:30:17Z",
+  "generated_at": "2026-12-20T20:14:41Z",
   "severity": "RED",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": true,
@@ -22,17 +22,17 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-20T15:05:38Z",
-        "age_hours": 0.41,
+        "age_hours": 5.15,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-20T14:06:07Z",
-        "age_hours": 1.4,
+        "age_hours": 6.14,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-19T23:12:30Z",
-        "age_hours": 16.3,
+        "age_hours": 21.04,
         "status": "HEALTHY"
       }
     },
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 5.74,
+    "combat_desk_age_hours": 10.48,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.2d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -163,7 +163,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-20T15:30:13Z",
+    "generated_at": "2026-12-20T20:14:36Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,
@@ -171,8 +171,18 @@
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 36,
+    "ratchet_checked_rules": 42,
     "ratchet_failures": [],
+    "furnace_runtime": {
+      "framework_repo": "f-tiger/evolutionary-furnace",
+      "source_mode": "embedded_v4_fallback",
+      "version": "0.2.0-embedded-v4",
+      "commit_sha": null
+    },
+    "early_stop_futility_bets": [
+      "tds-aggregate-cache-d1-1223"
+    ],
+    "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
     "resolved_in_code_count": 7,
     "deferred_cooldown_count": 2

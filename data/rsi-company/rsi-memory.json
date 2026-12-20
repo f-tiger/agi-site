@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_RSI",
-  "updated_at": "2026-12-20T18:09:26Z",
+  "updated_at": "2026-12-20T20:14:41Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -50,15 +50,15 @@
     "E1_de_high_euro_short_to_go": {
       "engine_id": "E1_getecoback_de_au",
       "carrier": "TIER1_AUTHENTICATED_SHORTS_FUNNEL",
-      "alpha": 4.9702,
-      "beta": 11.5198,
-      "posterior_win_prob": 0.3014,
-      "cumulative_human_exposures": 2019,
-      "last_clock_tick_exposures": 2000,
+      "alpha": 4.922,
+      "beta": 11.5786,
+      "posterior_win_prob": 0.2983,
+      "cumulative_human_exposures": 2020,
+      "last_clock_tick_exposures": 2020,
       "l2_conversions": 4,
       "l1_net_usd_equiv": 0.0,
       "status": "ACTIVE_SCALE",
-      "last_update_reason": "EXPOSURE_TICK(ticks=68,reward=0.3)"
+      "last_update_reason": "EXPOSURE_TICK(ticks=1,reward=0.25)"
     },
     "E4_chatgpt_sku_modal_inline_creem": {
       "engine_id": "E4_buysomething_sourceradar",
@@ -97,7 +97,7 @@
       "l2_conversions": 2,
       "l1_net_usd_equiv": 0.0,
       "status": "ACTIVE_SCALE",
-      "last_update_reason": "EXPOSURE_TICK(ticks=1,reward=0.14)"
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
     },
     "E2_oss_github_action_funnel": {
       "engine_id": "E2_siteready_b2b",
@@ -110,7 +110,7 @@
       "l2_conversions": 0,
       "l1_net_usd_equiv": 0.0,
       "status": "GATED_AWAITING_EXPOSURES",
-      "last_update_reason": "EXPOSURE_TICK(ticks=2,reward=0.1)"
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
     },
     "E5_oauth_submit_traffic_proof_paywall": {
       "engine_id": "E5_baipiaoji",
@@ -123,7 +123,7 @@
       "l2_conversions": 0,
       "l1_net_usd_equiv": 0.0,
       "status": "DEFEND_AND_MONETIZE",
-      "last_update_reason": "EXPOSURE_TICK(ticks=8,reward=0.1)"
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
     },
     "E5_high_dwell_planner_and_search_gap": {
       "engine_id": "E5_baipiaoji",
@@ -136,7 +136,7 @@
       "l2_conversions": 12,
       "l1_net_usd_equiv": 0.0,
       "status": "DEFEND_AND_MONETIZE",
-      "last_update_reason": "EXPOSURE_TICK(ticks=2,reward=0.35)"
+      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
     },
     "E3_us_entry_calculator_direct_dp": {
       "engine_id": "E3_thedollscout_us",
@@ -458,12 +458,24 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-20",
+      "at": "2026-12-20T20:14:41Z",
+      "furnace_source": "embedded_v4_fallback",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "ratchet_passed": 41,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-20T18:09:26Z",
-    "furnace_runtime_source": "live_sibling_git:2099cb5f47f3 (v0.2.0)",
-    "rsi_ratchet": "42/42 PASS",
+    "evaluated_at": "2026-12-20T20:14:41Z",
+    "furnace_runtime_source": "embedded_v4_fallback (v0.2.0-embedded-v4)",
+    "rsi_ratchet": "41/42 PASS",
     "ratchet_two_tier": "hard=23/soft=19/stale=0",
     "ratchet_ossification_risk": false,
     "exposure_clock_locked_engines": [
@@ -490,8 +502,8 @@
     "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
     "top_1_win_prob": 0.6364,
     "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-    "resolved_in_code_count": 8,
-    "deferred_cooldown_count": 1,
+    "resolved_in_code_count": 7,
+    "deferred_cooldown_count": 2,
     "rollbacks_triggered": [],
     "recommended_engine_allocation": {
       "E1_getecoback_de_au": 21,
@@ -505,11 +517,11 @@
     "framework_repo": "f-tiger/evolutionary-furnace",
     "runtime_loader": {
       "framework_repo": "f-tiger/evolutionary-furnace",
-      "source_mode": "live_sibling_git:2099cb5f47f3",
-      "version": "0.2.0",
-      "commit_sha": "2099cb5f47f3b5f82da8b910d94144b6af8d2f44"
+      "source_mode": "embedded_v4_fallback",
+      "version": "0.2.0-embedded-v4",
+      "commit_sha": null
     },
-    "evaluated_at": "2026-12-20T18:09:26Z",
+    "evaluated_at": "2026-12-20T20:14:41Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -533,7 +545,7 @@
           "pipe_broken": false,
           "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
           "forbid_micro_cro_tweaks": false,
-          "reason": "Exposure-Clock unlocked (B_eff=30.50 >= B_min=15.00, SNR=0.8127): authorized for trust-region policy mutation and conversion optimization."
+          "reason": "Exposure-Clock unlocked (B_eff=30.5 >= B_min=15.0, SNR=0.8127): authorized for conversion-closing and trust-region policy evolution."
         },
         "E2_siteready_b2b": {
           "engine_id": "E2_siteready_b2b",
@@ -545,7 +557,7 @@
           "pipe_broken": false,
           "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
           "forbid_micro_cro_tweaks": true,
-          "reason": "Exposure-Clock lockout (B_eff=8.00 < B_min=15.00, SNR=0.2132): forbid micro-policy tweaks; route 100% compute to distribution bandwidth R_H and stock K_t."
+          "reason": "Exposure-Clock lockout (B_eff=8.0 < B_min=15.0, SNR=0.2132): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
         },
         "E3_thedollscout_us": {
           "engine_id": "E3_thedollscout_us",
@@ -557,7 +569,7 @@
           "pipe_broken": false,
           "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
           "forbid_micro_cro_tweaks": true,
-          "reason": "Exposure-Clock lockout (B_eff=11.50 < B_min=15.00, SNR=0.3064): forbid micro-policy tweaks; route 100% compute to distribution bandwidth R_H and stock K_t."
+          "reason": "Exposure-Clock lockout (B_eff=11.5 < B_min=15.0, SNR=0.3064): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
         },
         "E4_buysomething_sourceradar": {
           "engine_id": "E4_buysomething_sourceradar",
@@ -569,7 +581,7 @@
           "pipe_broken": false,
           "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
           "forbid_micro_cro_tweaks": true,
-          "reason": "Exposure-Clock lockout (B_eff=4.00 < B_min=15.00, SNR=0.1066): forbid micro-policy tweaks; route 100% compute to distribution bandwidth R_H and stock K_t."
+          "reason": "Exposure-Clock lockout (B_eff=4.0 < B_min=15.0, SNR=0.1066): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
         },
         "E5_baipiaoji": {
           "engine_id": "E5_baipiaoji",
@@ -581,7 +593,7 @@
           "pipe_broken": false,
           "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
           "forbid_micro_cro_tweaks": false,
-          "reason": "Exposure-Clock unlocked (B_eff=66.00 >= B_min=15.00, SNR=1.7587): authorized for trust-region policy mutation and conversion optimization."
+          "reason": "Exposure-Clock unlocked (B_eff=66.0 >= B_min=15.0, SNR=1.7587): authorized for conversion-closing and trust-region policy evolution."
         }
       },
       "multisensor_fusion_by_engine": {
@@ -803,12 +815,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.3603,
           "expected_remaining_exposures": 39,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=36.03%); continue collecting 39 projected exposures."
+          "reason": "In-flight (PPoS=36.03%)."
         },
         {
           "bet_id": "eco-us-units-0131",
@@ -819,12 +831,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 0.749,
           "expected_remaining_exposures": 84,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=74.90%); continue collecting 84 projected exposures."
+          "reason": "In-flight (PPoS=74.90%)."
         },
         {
           "bet_id": "eco-it-winter-en-0115",
@@ -835,12 +847,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 0.8054,
           "expected_remaining_exposures": 52,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=80.54%); continue collecting 52 projected exposures."
+          "reason": "In-flight (PPoS=80.54%)."
         },
         {
           "bet_id": "eco-btu-reconcile-0715",
@@ -851,12 +863,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 0.729,
           "expected_remaining_exposures": 400,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=72.90%); continue collecting 400 projected exposures."
+          "reason": "In-flight (PPoS=72.90%)."
         },
         {
           "bet_id": "agi-brier-n20-1231",
@@ -867,12 +879,12 @@
           "observed_successes": 2,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0424,
-          "posterior_prob_above_target": 0.3185,
+          "posterior_prob_above_target": 0.3183,
           "predictive_prob_of_success_ppos": 0.2206,
           "expected_remaining_exposures": 6,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (2/49 observed, PPoS=22.06%); continue collecting 6 projected exposures."
+          "reason": "In-flight (PPoS=22.06%)."
         },
         {
           "bet_id": "eco-akku-heizluefter-1225",
@@ -883,12 +895,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 1.0,
           "expected_remaining_exposures": 10,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=100.00%); continue collecting 10 projected exposures."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "agi-owner-alerts-d1-cache-1223",
@@ -904,7 +916,7 @@
           "expected_remaining_exposures": 2,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (2/6 observed, PPoS=100.00%); continue collecting 2 projected exposures."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "bpj-sr-creem-tax-inclusive-recovery-1223",
@@ -915,12 +927,12 @@
           "observed_successes": 5,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0887,
-          "posterior_prob_above_target": 0.872,
+          "posterior_prob_above_target": 0.8722,
           "predictive_prob_of_success_ppos": 1.0,
           "expected_remaining_exposures": 14,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (5/52 observed, PPoS=100.00%); continue collecting 14 projected exposures."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "tds-aggregate-cache-d1-1223",
@@ -931,12 +943,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0263,
-          "posterior_prob_above_target": 0.1711,
+          "posterior_prob_above_target": 0.171,
           "predictive_prob_of_success_ppos": 0.0507,
           "expected_remaining_exposures": 2,
           "decision": "EARLY_STOP_FUTILITY",
           "days_saved_estimate": 3.0,
-          "reason": "Futility stop: PPoS=5.07% < 8% (observed 0/9, rem_exp=2); stop waiting and pivot offer/price immediately."
+          "reason": "Futility stop (PPoS=5.07% < 8%)."
         },
         {
           "bet_id": "cmo-3line-creem-partition-1227",
@@ -947,12 +959,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 1.0,
           "expected_remaining_exposures": 4,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=100.00%); continue collecting 4 projected exposures."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "bpj-creem-29-79-auto-fulfill-1228",
@@ -963,12 +975,12 @@
           "observed_successes": 3,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0921,
-          "posterior_prob_above_target": 0.8175,
+          "posterior_prob_above_target": 0.8176,
           "predictive_prob_of_success_ppos": 0.9169,
           "expected_remaining_exposures": 37,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (3/28 observed, PPoS=91.69%); continue collecting 37 projected exposures."
+          "reason": "In-flight (PPoS=91.69%)."
         },
         {
           "bet_id": "v26-eco-clicked-guides-dp-share-1231",
@@ -984,7 +996,7 @@
           "expected_remaining_exposures": 26,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (2/7 observed, PPoS=100.00%); continue collecting 26 projected exposures."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "v26-sr-bounce-unpause-and-gsc-buyers-1231",
@@ -1000,7 +1012,7 @@
           "expected_remaining_exposures": 7,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/2 observed, PPoS=21.48%); continue collecting 7 projected exposures."
+          "reason": "In-flight (PPoS=21.48%)."
         },
         {
           "bet_id": "v26-bpj-submit-oauth-creem-paywall-1231",
@@ -1016,7 +1028,7 @@
           "expected_remaining_exposures": 51,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/14 observed, PPoS=48.99%); continue collecting 51 projected exposures."
+          "reason": "In-flight (PPoS=48.99%)."
         },
         {
           "bet_id": "v27-tds-us-keepalive-1231",
@@ -1032,7 +1044,7 @@
           "expected_remaining_exposures": 11,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/2 observed, PPoS=28.89%); continue collecting 11 projected exposures."
+          "reason": "In-flight (PPoS=28.89%)."
         },
         {
           "bet_id": "v27-buysomething-creem-card-1231",
@@ -1043,12 +1055,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.2057,
           "expected_remaining_exposures": 6,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=20.57%); continue collecting 6 projected exposures."
+          "reason": "In-flight (PPoS=20.57%)."
         },
         {
           "bet_id": "v27-bpj-search-recovery-1231",
@@ -1064,7 +1076,7 @@
           "expected_remaining_exposures": 50,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/9 observed, PPoS=71.47%); continue collecting 50 projected exposures."
+          "reason": "In-flight (PPoS=71.47%)."
         },
         {
           "bet_id": "moss-eco-shorts-winner-0101",
@@ -1075,12 +1087,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 0.7957,
           "expected_remaining_exposures": 24,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=79.57%); continue collecting 24 projected exposures."
+          "reason": "In-flight (PPoS=79.57%)."
         },
         {
           "bet_id": "v31-moss-sr-gh-action-0101",
@@ -1091,12 +1103,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.2057,
           "expected_remaining_exposures": 6,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=20.57%); continue collecting 6 projected exposures."
+          "reason": "In-flight (PPoS=20.57%)."
         },
         {
           "bet_id": "v31-moss-buysomething-modal-0101",
@@ -1107,12 +1119,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.2057,
           "expected_remaining_exposures": 6,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=20.57%); continue collecting 6 projected exposures."
+          "reason": "In-flight (PPoS=20.57%)."
         },
         {
           "bet_id": "cro-eco-go-hub-sync-and-dp-0101",
@@ -1123,12 +1135,12 @@
           "observed_successes": 1,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.1071,
-          "posterior_prob_above_target": 0.7274,
+          "posterior_prob_above_target": 0.7273,
           "predictive_prob_of_success_ppos": 0.7957,
           "expected_remaining_exposures": 24,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/4 observed, PPoS=79.57%); continue collecting 24 projected exposures."
+          "reason": "In-flight (PPoS=79.57%)."
         },
         {
           "bet_id": "cro-bpj-post-submit-29-79-0101",
@@ -1144,7 +1156,7 @@
           "expected_remaining_exposures": 54,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/9 observed, PPoS=60.09%); continue collecting 54 projected exposures."
+          "reason": "In-flight (PPoS=60.09%)."
         },
         {
           "bet_id": "cro-tds-us-above-fold-dp-0101",
@@ -1160,7 +1172,7 @@
           "expected_remaining_exposures": 12,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/2 observed, PPoS=30.43%); continue collecting 12 projected exposures."
+          "reason": "In-flight (PPoS=30.43%)."
         },
         {
           "bet_id": "v33-rsi-e4-modal-direct-creem-0102",
@@ -1171,12 +1183,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.05,
-          "posterior_prob_above_target": 0.3298,
+          "posterior_prob_above_target": 0.3297,
           "predictive_prob_of_success_ppos": 0.1644,
           "expected_remaining_exposures": 4,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/0 observed, PPoS=16.44%); continue collecting 4 projected exposures."
+          "reason": "In-flight (PPoS=16.44%)."
         },
         {
           "bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
@@ -1192,7 +1204,7 @@
           "expected_remaining_exposures": 26,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (1/2 observed, PPoS=84.19%); continue collecting 26 projected exposures."
+          "reason": "In-flight (PPoS=84.19%)."
         },
         {
           "bet_id": "v33-rsi-e2-agiscorecard-bofu-bridge-0102",
@@ -1203,12 +1215,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.3359,
           "expected_remaining_exposures": 13,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=33.59%); continue collecting 13 projected exposures."
+          "reason": "In-flight (PPoS=33.59%)."
         },
         {
           "bet_id": "v33-rsi-e5-bpj-submit-proof-and-search-0102",
@@ -1219,12 +1231,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0333,
-          "posterior_prob_above_target": 0.2265,
+          "posterior_prob_above_target": 0.2264,
           "predictive_prob_of_success_ppos": 0.217,
           "expected_remaining_exposures": 65,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/5 observed, PPoS=21.70%); continue collecting 65 projected exposures."
+          "reason": "In-flight (PPoS=21.70%)."
         },
         {
           "bet_id": "moss-2026-12-19-e4-hts-0hop-creem-0102",
@@ -1235,12 +1247,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.05,
-          "posterior_prob_above_target": 0.3298,
+          "posterior_prob_above_target": 0.3297,
           "predictive_prob_of_success_ppos": 0.1644,
           "expected_remaining_exposures": 4,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/0 observed, PPoS=16.44%); continue collecting 4 projected exposures."
+          "reason": "In-flight (PPoS=16.44%)."
         },
         {
           "bet_id": "cro-2026-12-19-e4-q1688-dataset-geo-0102",
@@ -1251,12 +1263,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.05,
-          "posterior_prob_above_target": 0.3298,
+          "posterior_prob_above_target": 0.3297,
           "predictive_prob_of_success_ppos": 0.1644,
           "expected_remaining_exposures": 4,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/0 observed, PPoS=16.44%); continue collecting 4 projected exposures."
+          "reason": "In-flight (PPoS=16.44%)."
         },
         {
           "bet_id": "cro-2026-12-19-e3-tds-quickshop-0102",
@@ -1267,12 +1279,12 @@
           "observed_successes": 0,
           "target_rate": 0.05,
           "posterior_mean_rate": 0.0455,
-          "posterior_prob_above_target": 0.305,
+          "posterior_prob_above_target": 0.3049,
           "predictive_prob_of_success_ppos": 0.3359,
           "expected_remaining_exposures": 13,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/1 observed, PPoS=33.59%); continue collecting 13 projected exposures."
+          "reason": "In-flight (PPoS=33.59%)."
         },
         {
           "bet_id": "moss-2026-12-20-bpj-planner-e3-header-0103",
@@ -1288,7 +1300,7 @@
           "expected_remaining_exposures": 64,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (0/2 observed, PPoS=26.43%); continue collecting 64 projected exposures."
+          "reason": "In-flight (PPoS=26.43%)."
         }
       ]
     },

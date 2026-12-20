@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T15:30:13Z",
+  "generated_at": "2026-12-20T20:14:36Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -74,10 +74,10 @@
       "dp_share_pct_28d": 18.8,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-20T15:30:10Z",
+        "generated_at": "2026-12-20T20:14:33Z",
         "live_video_count": 11,
         "unavailable_video_count": 7,
-        "total_views_tracked": 2019,
+        "total_views_tracked": 2020,
         "median_views": 122.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 629,
@@ -114,7 +114,7 @@
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
-      "submit_post_views_7d": 160,
+      "submit_post_views_7d": 166,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
@@ -128,7 +128,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-20T15:30:10.304Z",
+    "generated_at": "2026-12-20T20:14:33.861Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
@@ -170,7 +170,7 @@
       "engine": "E5_baipiaoji",
       "leak_type": "CONVERSION_FUNNEL_DROPOFF",
       "auto_owner": "morning_cro_0700",
-      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/160 views < 2.0%).",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/166 views < 2.0%).",
       "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
       "target_files": [
         "sites/baipiaoji/lib/search-results.mjs",
