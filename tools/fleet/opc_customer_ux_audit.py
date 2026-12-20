@@ -236,18 +236,46 @@ def check_static_config_and_code_hygiene(repo_root: Path) -> list[dict[str, Any]
             if token not in fa_text:
                 add("P0", "GA4_NET_FUNNEL_GUARD_REGRESSION", "fleet-analytics", f"fleet-analytics runtime missing net-funnel guard token `{token}`")
 
-    # 3. SiteReady checkout header anti-leak + global URL persistence
-    sr_root = repo_root.parent / "siteready-ai"
-    sr_chrome = sr_root / "apps" / "web" / "src" / "components" / "SiteChrome.tsx"
-    if sr_chrome.exists():
-        txt = sr_chrome.read_text(encoding="utf-8", errors="ignore")
-        m_hdr = re.search(r"export function SiteHeader[\s\S]*?(?=export function SiteFooter)", txt)
+    # 3. SiteReady checkout header anti-leak + global URL persistence (moved to siteready-cloud-private after OSS split)
+    sr_cloud_root = repo_root.parent / "siteready-cloud-private"
+    sr_oss_root = repo_root.parent / "siteready-ai"
+    sr_root = sr_cloud_root if sr_cloud_root.is_dir() else sr_oss_root
+    sr_chrome_rel = "apps/web/src/components/SiteChrome.tsx"
+    sr_store_rel = "apps/web/src/lib/scanned-url-store.ts"
+
+    def _gh_read_sr_cloud(rel_path: str) -> str | None:
+        import base64
+        import subprocess
+        try:
+            proc = subprocess.run(
+                ["gh", "api", f"repos/f-tiger/siteready-cloud-private/contents/{rel_path}", "--jq", ".content"],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                return base64.b64decode(proc.stdout.strip()).decode("utf-8", errors="ignore")
+        except Exception:
+            pass
+        return None
+
+    sr_chrome_txt: str | None = None
+    if (sr_root / sr_chrome_rel).is_file():
+        sr_chrome_txt = (sr_root / sr_chrome_rel).read_text(encoding="utf-8", errors="ignore")
+    elif not sr_cloud_root.is_dir():
+        sr_chrome_txt = _gh_read_sr_cloud(sr_chrome_rel)
+    if sr_chrome_txt is None:
+        add("INFO", "SITEREADY_CLOUD_CHROME_UNVERIFIED", "siteready.agiscorecard.com", "SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified")
+    else:
+        m_hdr = re.search(r"export function SiteHeader[\s\S]*?(?=export function SiteFooter)", sr_chrome_txt)
         header_part = m_hdr.group(0) if m_hdr else ""
         if "baipiaoji.com" in header_part or "https://agiscorecard.com" in header_part or "ECOSYSTEM_LINKS" in header_part:
             add("P0", "CHECKOUT_HEADER_LEAK", "siteready.agiscorecard.com", "SiteHeader leaks external ecosystem URLs (must stay strictly in SiteFooter)")
-    sr_store = sr_root / "apps" / "web" / "src" / "lib" / "scanned-url-store.ts"
-    if sr_root.exists() and not sr_store.exists():
+    if (sr_cloud_root / sr_store_rel).is_file():
+        pass
+    elif sr_cloud_root.is_dir():
         add("P1", "SITEREADY_URL_STORE_MISSING", "siteready.agiscorecard.com", "Missing global scanned-url-store.ts for zero-re-entry Creem pass-through")
+    elif not (sr_oss_root / sr_store_rel).is_file():
+        if _gh_read_sr_cloud(sr_store_rel) is None:
+            add("INFO", "SITEREADY_CLOUD_STORE_UNVERIFIED", "siteready.agiscorecard.com", "scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified")
 
     return issues
 

@@ -735,7 +735,9 @@
    "win": "「补齐已验证品类的季节性反面」成立 → 按同法补 luftbefeuchter 的尺寸/房间页(站内除湿侧有 14 页,加湿侧只有 2 页)",
    "lose": "pv <20 → 加湿不是本站能拿的需求,维持 2 页不再扩;并据此推翻「品类对称即机会」这条假设",
    "source": "sites/getecoback/data/seasonality-de.json(luftbefeuchter 峰值 22,7 / 12 月 / 冬季 2,81× = 全部实测词里季节拉升最大;luftentfeuchter 峰值 32,0 却有 14 页,加湿侧仅 1 页)",
-   "status": "open"
+   "status": "lost",
+   "settled": "2026-12-20",
+   "reading": "2026-12-20 live Cloudflare D1 ecoback-events query (window 2026-11-22..2026-12-19, ua_class='human', page LIKE '%luftbefeuchter-ratgeber%'): page_view=14 (across 2 days), feuchte_now=11 (1 day), affiliate_click=0. Below lose threshold pv<20 and well below win threshold pv>=50 or affiliate_click>=5. Decision per pre-registration: keep existing 2 pages, do NOT expand humidifier room/size pages, and reject the 'category symmetry = opportunity' hypothesis."
   },
   {
    "id": "eco-us-units-0131",
@@ -3144,6 +3146,30 @@
    "source": "sites/thedollscout/scripts/collecting/us-asin-cards.mjs:1; sites/thedollscout/scripts/collecting/build.mjs:1; sites/thedollscout/scripts/gen-collector-pages.mjs:1; sites/thedollscout/tests/series-beacon-and-seo.test.mjs:277",
    "status": "open",
    "t0_2026-12-19": "07:00 Morning CRO (surgeon-bpj-tds-monetizer + redteam-gatekeeper PASS after ci_audit & main.js test parity fix): moved 3 verified US /dp/ links above the fold via .us-quick-shop (brands/smiski 9941->6257, rarity 10721->8073, collection-tracker 9019->3321, how-blind-boxes-work 9869->7285; 3/3 buttons above fold at 1440px/375px, 0px overflow at 360px/375px/1440px, DE zero US tags, ?ci_audit excluded in js/main.js & affiliate-measurement.mjs)"
+  },
+  {
+   "id": "moss-2026-12-20-d1-read-relief-0103",
+   "site": "fleet",
+   "due": "2027-01-03",
+   "metric": "data/fleet-d1-budget.json account-wide daily rows_read pct_of_limit (5M Workers Free cap; baseline 2026-12-19 158.9% / 7.95M and 2026-12-20 14h pace 74.2% / 3.71M) plus ecoback-events, agiscorecard-events, baipiaoji-hits individual reads",
+   "threshold": "Full UTC day steady rows_read <= 45% of 5M limit (<= 2.25M/d) with 0 quota-exceeded days over 14d",
+   "win": "Keep single-scan /api/pulse, UNION ALL affiliate-metrics, 7200s REACH_TTL, and single-beacon go.html (RATCHET-036) permanent",
+   "lose": "If any DB still drives account pace > 55%, profile remaining per-row/auth queries (baipiaoji-hits 690k / 6,592 queries) and add daily rollup/cache",
+   "source": "sites/agiscorecard/tools/analytics-worker/index.js:1423; sites/getecoback/src/affiliate-metrics.mjs:9; sites/getecoback/tools/build_go_hub.py:671; sites/baipiaoji/lib/reach-cache.js:14",
+   "status": "open",
+   "t0_2026-12-20": "MOSS-CEO 2026-12-20 D1 quota rescue + Red-Team P0 fix: eliminated 2 redundant 40k pageviews scans in AGI /api/pulse (-67%), rewrote ECO AFFILIATE_SQL to index-backed UNION ALL (~600x fewer rows/miss), doubled BPJ REACH_TTL 3600->7200s, and fixed build_go_hub.py 10x tracking script stacking (11x page_view / 9x ?ci_audit leak -> 1x)"
+  },
+  {
+   "id": "moss-2026-12-20-bpj-planner-e3-header-0103",
+   "site": "baipiaoji",
+   "due": "2027-01-03",
+   "metric": "BPJ /video-quota-planner & /en/video-quota-planner (45 referred PVs/28d) vendor jump clicks (data-place=video_planner_callout) + /biz/siteready/click handoffs, plus E3 TDS mobile (375px/360px) collector affiliate_click lift after 205px->96px header fix & 'Check Price on Amazon' CTA",
+   "threshold": "Within 14d (expected >= 45 BPJ + TDS real human exposures), >= 3 BPJ planner vendor/SiteReady handoff clicks OR >= 2 TDS US affiliate_click events / >= 1 US order",
+   "win": "Scale compact <=96px mobile header & high-intent 'Check Price' CTA across remaining collector landing templates and apply BPJ top-20 overseas affiliate links once approved",
+   "lose": "If >= 45 exposures yield 0 planner clicks and 0 SiteReady handoffs, test inline free-tier expiry calculator + direct pricing link above table",
+   "source": "sites/baipiaoji/scripts/build.mjs:6044; sites/baipiaoji/data/affiliate-programs-registry.json:1; sites/thedollscout/collector-assets/home-cro.css:1; sites/thedollscout/scripts/collecting/us-asin-cards.mjs:1",
+   "status": "open",
+   "t0_2026-12-20": "MOSS-CEO 2026-12-20 (surgeon-bpj-tds-monetizer + Red-Team PASS): BPJ 20-program honest affiliate registry + dynamic-disclosure video-quota-planner callout + SiteReady cross-sell; TDS mobile/360px header 205px->96px (-109px) with amzInFold=true across top Google US pages"
   }
  ]
 }

@@ -42,8 +42,8 @@ export function publicAccountEntryPath(pathname) {
 // A funnel event is product intent, never a purchase or verified revenue.
 const FUNNEL = {
   scan_submit: ['tradetwin_scan_own', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_sitemap_audit_own', 'skillshield_scan_repo_own', 'skillshield_scan_local_own'],
-  tool_use_verified: ['tradetwin_pack_own', 'tradetwin_export_own', 'tradetwin_batch_free_own', 'skillshield_export_own', 'skillshield_batch_free_own', 'workbench_complete', 'futures_run_own', 'tianya_calculate_own', 'thesis_check_own', 'web3_own_run', 'web3_report_export'],
-  checkout_quote_click: ['tradetwin_checkout_quote', 'skillshield_checkout_quote'],
+  tool_use_verified: ['tradetwin_pack_own', 'tradetwin_export_own', 'tradetwin_batch_free_own', 'skillshield_export_own', 'skillshield_batch_free_own', 'workbench_complete', 'futures_run_own', 'tianya_calculate_own', 'thesis_check_own', 'web3_own_run', 'web3_report_export', 'sourceradar_calc_use'],
+  checkout_quote_click: ['tradetwin_checkout_quote', 'skillshield_checkout_quote', 'sourceradar_checkout_click', 'sourceradar_sample_csv'],
   fiat_demand_click: ['tradetwin_fiat_demand', 'skillshield_fiat_demand']
 };
 export const FUNNEL_EVENTS = Object.freeze([...Object.keys(FUNNEL), 'matrix_bridge_click', 'affiliate_outbound_click', 'siteready_audit_cta_click']);
@@ -244,6 +244,11 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
       /^\/(?:zh\/)?tradetwin(?:\/(?:cnc-enclosures|custom-packaging|electronics-assemblies|led-industrial-lighting|injection-molding-silicone|solar-energy-hardware|casters-material-handling|custom-fasteners-valves|hvac-ec-fans-blowers|robotics-motion-actuators|ev-charging-power-cables|nema-electrical-enclosures|cleanroom-hepa-filtration|hydraulic-cylinders-manifolds|linear-motion-guides-ballscrews|industrial-heat-exchangers-chillers|pneumatic-valves-air-prep|optical-transceivers-fiber-cables|machine-vision-telecentric-optics|technical-ceramics-alumina-aln))?$/.test(pathname) &&
       ['tradetwin_scan_own', 'tradetwin_scan_demo', 'tradetwin_autofill_own', 'tradetwin_autocrawl_own', 'tradetwin_sitemap_audit_own', 'tradetwin_pack_own', 'tradetwin_pack_demo', 'tradetwin_export_own', 'tradetwin_export_demo', 'tradetwin_batch_free_own', 'tradetwin_batch_free_demo', 'tradetwin_batch_paid_own', 'tradetwin_checkout_open', 'tradetwin_checkout_quote', 'tradetwin_checkout_verified', 'tradetwin_fiat_demand', 'tradetwin_pilot_intent', 'tradetwin_playbook_copy'].includes(name)) {
     return {name, tool_id: 'tradetwin', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
+  }
+  if (host === 'source.agiscorecard.com' &&
+      /^\/(?:(?:packs|sourcing-margins|landed-cost)(?:\.html)?|hts(?:\/[a-z0-9-]{1,64}(?:\.html)?)?)?\/?$/.test(pathname) &&
+      ['sourceradar_pick_open', 'sourceradar_calc_use', 'sourceradar_sample_csv', 'sourceradar_checkout_click'].includes(name)) {
+    return {name, tool_id: 'sourceradar', repeat: true};
   }
   const tdsSuiteTool = /^\/(?:de\/|zh\/)?ai-tools\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pathname);
   if (host === 'thedollscout.com' && tdsSuiteTool && tdsSuiteTool[1].length <= 64 &&

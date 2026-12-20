@@ -469,7 +469,7 @@ def audit_other_four_engines(
                 auto_owner="morning_cro_0700",
                 evidence=f"SiteReady reported externalCheckoutErrors={sr_errors} in 7d.",
                 concrete_fix="Inspect SiteReady Creem checkout route & server logs immediately; fix and live-verify HTTP 200.",
-                target_files=["../siteready-ai/apps/web/src/app/api/checkout/route.ts"],
+                target_files=["../siteready-cloud-private/apps/web/src/app/api/checkout/route.ts"],
                 verification_cmd="curl -sS https://siteready.agiscorecard.com/pricing.md | head -n 5",
             )
         )
@@ -483,8 +483,8 @@ def audit_other_four_engines(
                 auto_owner="morning_cro_0700",
                 evidence=f"Hard email bounce rate is {sr_bounce}% (gold standard <2.0%, hard red line 6.0%).",
                 concrete_fix="Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch.",
-                target_files=["../siteready-ai/tools/siteready-lead-radar/"],
-                verification_cmd="gh run list -R f-tiger/siteready-ai --workflow gtm-governance-cron.yml -L 2",
+                target_files=["../siteready-cloud-private/tools/siteready-lead-radar/"],
+                verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow gtm-governance-cron.yml -L 2",
             )
         )
     if sr_starts >= 2 and sr_paid == 0:
@@ -497,8 +497,8 @@ def audit_other_four_engines(
                 auto_owner="morning_cro_0700",
                 evidence=f"SiteReady 7d externalCheckoutStartsOk={sr_starts} with 0 verified paid orders.",
                 concrete_fix="Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready.agiscorecard.com.",
-                target_files=["../siteready-ai/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"],
-                verification_cmd="pnpm --dir ../siteready-ai test",
+                target_files=["../siteready-cloud-private/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"],
+                verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
             )
         )
 
@@ -825,7 +825,8 @@ def probe_growth_pipes_code_health(root_dir: str) -> list[dict[str, Any]]:
             )
         )
 
-    sr_root = os.path.abspath(os.path.join(root_dir, "..", "siteready-ai"))
+    sr_cloud_root = os.path.abspath(os.path.join(root_dir, "..", "siteready-cloud-private"))
+    sr_root = sr_cloud_root if os.path.isdir(sr_cloud_root) else os.path.abspath(os.path.join(root_dir, "..", "siteready-ai"))
     if os.path.isdir(sr_root):
         auto_ctrl = _read_text(os.path.join(sr_root, "apps", "web", "src", "lib", "gtm", "autonomy-controller.ts"))
         if auto_ctrl and "state.complaints_total >= 1" in auto_ctrl and "complaints_14d" not in auto_ctrl:
@@ -838,8 +839,8 @@ def probe_growth_pipes_code_health(root_dir: str) -> list[dict[str, Any]]:
                     auto_owner="morning_cro_0700",
                     evidence="SiteReady autonomy-controller.ts checks lifetime monotonic state.complaints_total >= 1, permanently re-bricking system_paused=1 forever.",
                     concrete_fix="Upgrade autonomy-controller.ts to a 14-day rolling complaint window (<0.3%) + 72h cooldown self-heal and enforce 1-Touch Cold Outbound Law.",
-                    target_files=["../siteready-ai/apps/web/src/lib/gtm/autonomy-controller.ts"],
-                    verification_cmd="pnpm --dir ../siteready-ai test",
+                    target_files=["../siteready-cloud-private/apps/web/src/lib/gtm/autonomy-controller.ts"],
+                    verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
                 )
             )
         sr_sitemap = _read_text(os.path.join(sr_root, "apps", "web", "src", "app", "sitemap.ts"))
@@ -853,8 +854,8 @@ def probe_growth_pipes_code_health(root_dir: str) -> list[dict[str, Any]]:
                     auto_owner="morning_cro_0700",
                     evidence="SiteReady sitemap.ts sets per-request new Date() on all static routes, eroding Googlebot <lastmod> trust (GSC stuck at 1/44).",
                     concrete_fix="Replace dynamic new Date() in sitemap.ts with deterministic STATIC_ROUTE_LASTMOD content timestamps.",
-                    target_files=["../siteready-ai/apps/web/src/app/sitemap.ts"],
-                    verification_cmd="pnpm --dir ../siteready-ai test",
+                    target_files=["../siteready-cloud-private/apps/web/src/app/sitemap.ts"],
+                    verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
                 )
             )
     return actions

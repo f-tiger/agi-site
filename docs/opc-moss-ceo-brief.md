@@ -64,6 +64,14 @@
   - **线上 GA4 验活修复**：修复 `tools/fleet-analytics/verify-live.mjs` 对 SiteReady 动态路由模板（`/check/[domain]` 等）的字面量 404 问题，映射至真实在线采样路径，6 站全部实盘绿灯（`agi` 74/74、`eco` 69/69、`bpj` 73/73、`tds` 80/80、`buysomething` 56/56、`siteready` 21/21）；`baipiaoji` 部署 `50502215764` 绿灯。
   - **棘轮与赌注**：新增 `RATCHET-026..030`（`30/30 PASS`、`40/40 opc-eval` CI、`100.0%`）与 14 天可证伪赌注 `moss-2026-12-19-e4-hts-0hop-creem-0102`（到期 `2027-01-02`）。
 
+- **V34 GA4-First 全权自主执行 + 红军 P0 拦截清零（`2026-12-20` · `moss-2026-12-20-ga4-first-30-25-20-15-10`）**：
+  - **跨仓拆分治理与验证真值修复（`36/36 PASS`，零 fail-open）**：将 `RATCHET-024`、`opc_rsi_pain_miner.py`、`opc_customer_ux_audit.py`、`opc_cro_ops_audit.py` 与 `opc_moss_watchdog.py` 全部对齐至私有云仓 `f-tiger/siteready-cloud-private` 与开源仓 `f-tiger/siteready-ai`；修复 `opc_rsi_evolution.py` 跳过未挂载规则误计 `passed += 1`、修复 `opc_rsi_pain_miner.py` 不可读 fail-open（改 `None`）、修复 `opc_customer_ux_audit.py` 对称 `INFO unverified`；晋升 **`CASE-OPS-002`**。
+  - **CI 红灯与竞态根治**：`.github/workflows/deploy-buysomething.yml` 新增每周一 `04:00 UTC` 定时任务（根治 `Fleet heartbeat` Step 26 召回雷达 `15d` 过期，并自动周更 `sample-2026-W*.csv`）；`.github/workflows/daily_ecoback_short.yml` Step 13 改为重试环内重置 `origin/main` 后重跑 `build_go_hub.py`（消除并发变基冲突，严守 `17:00 UTC`）。新增 **`RATCHET-034..036`**。
+  - **红军 P0 一票否决拦截修复（`go.html` 10× 脚本堆叠与 9× `?ci_audit=1` 泄漏）**：`sites/getecoback/tools/build_go_hub.py` 贪婪正则曾把历史追踪脚本逐次叠加至 `10` 份（真人每次触发 `11× page_view / 10× affiliate_click`，CI 审计泄漏 `9×` 信标）；已收窄为仅保留 `<!--EB_TRACK-->...<!--/EB_TRACK-->` 与单一外部运行时脚本并加断言（幂等复跑恒为 `1`）。
+  - **D1 额度爆仓止血（昨日 `158.9%` / 今日 `74.2%` 读节奏）**：`agiscorecard` `/api/pulse` 合并 `3` 次 `40k` 全窗扫描为 `1` 次（**`-67%`**，`test_analytics_d1.mjs` 收紧为 `=== 4`）；`getecoback` `AFFILIATE_SQL` 改写为索引 `UNION ALL`（**`~28,045 → ~45` 行/次**）；`baipiaoji` `REACH_TTL` 翻倍 `3600 → 7200s`。
+  - **五引擎商业外科手术**：**E1 `getecoback`** `schmidbauer-infrarotheizung-test.html` 新增 `3` 条已核验 `/dp/` 对比/配件链（`14 → 17`，严守 5 门禁未晋升 `8` 款空 SKU，诚实登记既有的 `apply_winter_cro_v3` `tesamoll`/`Theiuaoqwe` 差异待核）；**E2 `siteready-ai`**（`8c90b7d`）`README.md` 挂载 `/woocommerce-ai-shopping-rescue` 入口；**E3 `thedollscout`**（20% ACTIVE）移动端/360px 顶栏 `205px → 96px`（`-109px`，`amzInFold=true`）并全量升级 164 页 CTA 为 `"Check Price on Amazon ↗ *"`；**E4 `source.agiscorecard.com`** `/llms.txt` 补齐 `$29/$39` Card/Apple Pay 直付说明（纠正仅 USDT 误导）；**E5 `baipiaoji`**（10% ACTIVE，`[deploy]`）上线 `affiliate-programs-registry.json`（20 款海外/全球 AI 真实 28d 点击就绪台账，`tracking_active: false` 零伪造）与 `/video-quota-planner` 双语动态披露导流卡 + SiteReady 交叉转化。
+  - **到期赌注诚实结算与新增**：`eco-luftbefeuchter-1220` 依实盘 D1（`28d pv=14 < 20, clicks=0`）结算 **`lost`**；新增 14 天可证伪赌注 `moss-2026-12-20-d1-read-relief-0103` 与 `moss-2026-12-20-bpj-planner-e3-header-0103`（到期 `2027-01-03`）。
+
 ---
 
 ## 四、可选人类外部加分项（非阻塞 · MOSS 不等待）

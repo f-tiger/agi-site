@@ -52,13 +52,17 @@ CORE_WORKFLOWS_AGI = (
     "daily_ecoback_short.yml",
     "deploy-getecoback.yml",
 )
-CORE_WORKFLOWS_SR = (
+CORE_WORKFLOWS_SR_CLOUD = (
     "autonomous-gtm-loop.yml",
     "gtm-governance-cron.yml",
     "community-radar-telegram.yml",
     "autonomous-coo-cron.yml",
+)
+CORE_WORKFLOWS_SR_OSS = (
+    "ci.yml",
     "mcp-registry-oidc-publish.yml",
 )
+CORE_WORKFLOWS_SR = CORE_WORKFLOWS_SR_CLOUD + CORE_WORKFLOWS_SR_OSS
 
 
 def _read_json(path: str) -> dict[str, Any]:
@@ -561,7 +565,15 @@ def audit_infra_and_workflows(
     wf_status: dict[str, Any] = {"checked": False, "failed_workflows": []}
     if check_gh_runs:
         agi_wf = _check_gh_workflow_runs("f-tiger/agi-site", CORE_WORKFLOWS_AGI)
-        sr_wf = _check_gh_workflow_runs("f-tiger/siteready-ai", CORE_WORKFLOWS_SR)
+        sr_cloud_wf = _check_gh_workflow_runs("f-tiger/siteready-cloud-private", CORE_WORKFLOWS_SR_CLOUD)
+        sr_oss_wf = _check_gh_workflow_runs("f-tiger/siteready-ai", CORE_WORKFLOWS_SR_OSS)
+        sr_wf = {
+            "checked": bool(sr_cloud_wf["checked"] or sr_oss_wf["checked"]),
+            "workflows_checked": int(sr_cloud_wf.get("workflows_checked", 0)) + int(sr_oss_wf.get("workflows_checked", 0)),
+            "cloud_private": sr_cloud_wf,
+            "oss": sr_oss_wf,
+            "failed_workflows": list(sr_cloud_wf["failed_workflows"]) + list(sr_oss_wf["failed_workflows"]),
+        }
         wf_status = {
             "checked": bool(agi_wf["checked"] or sr_wf["checked"]),
             "agi_site": agi_wf,

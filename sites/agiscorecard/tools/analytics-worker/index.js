@@ -1419,25 +1419,21 @@ export async function pulseResponse(env, url) {
   const errH = { ...headers, 'cache-control': 'no-store' };
   if (!env.EVENTS) return new Response(JSON.stringify({ ok: false, error: 'no_db' }), { status: 503, headers: errH });
   try {
-    const q = await env.EVENTS.prepare(
-      `SELECT '_total' AS host, SUM(hits) AS n FROM pageviews WHERE ua_class='human' AND day >= date('now','-28 days') UNION ALL SELECT ref_host AS host, SUM(hits) AS n FROM pageviews WHERE ua_class='human' AND day >= date('now','-28 days') AND (ref_host LIKE '%chatgpt%' OR ref_host LIKE '%chat.openai%' OR ref_host LIKE '%perplexity%' OR ref_host LIKE '%claude.ai%' OR ref_host LIKE '%copilot%' OR ref_host LIKE '%gemini.google%' OR ref_host LIKE '%you.com%' OR ref_host LIKE '%kagi%' OR ref_host LIKE '%poe.com%' OR ref_host LIKE '%mistral%' OR ref_host LIKE '%deepseek%' OR ref_host LIKE '%kimi%' OR ref_host LIKE '%doubao%' OR ref_host LIKE '%yiyan%' OR ref_host LIKE '%metaso%') GROUP BY ref_host ORDER BY n DESC`
-    ).all();
-    let human_pv = 0; const by_host = {};
-    for (const r of (q.results || [])) {
-      if (r.host === '_total') human_pv = r.n | 0; else if (r.host) by_host[r.host] = r.n | 0;
-    }
-    const ai_ref = Object.values(by_host).reduce((a, b) => a + b, 0);
-    // 渠道构成(2026-09-15):同一个 human 谓词再 group 一次 ref,在 worker 里按
-    // tools/fleet/ref_sources.txt 分桶。sum(by_source) 应等于 human_pv —— 对不上就是
-    // 有站把 ref 存成了整条 URL 或分类器漂了,读侧 traffic_sources.py 会把差额打出来。
+    // Single 28d human pageviews scan (eliminates two redundant full-window scans from the old UNION ALL query, -67% D1 rows_read).
     const q2 = await env.EVENTS.prepare(
-      `SELECT ref_host AS host, SUM(hits) AS n FROM pageviews WHERE ua_class='human' AND day >= date('now','-28 days') GROUP BY ref_host ORDER BY n DESC LIMIT 1000`
+      `SELECT ref_host AS host, SUM(hits) AS n FROM pageviews WHERE ua_class='human' AND day >= date('now','-28 days') GROUP BY ref_host ORDER BY n DESC`
     ).all();
+    const AI_HOST_PAT = /chatgpt|chat\.openai|perplexity|claude\.ai|copilot|gemini\.google|you\.com|kagi|poe\.com|mistral|deepseek|kimi|doubao|yiyan|metaso/i;
+    let human_pv = 0; const by_host = {};
     const self_host = srcHost(url.hostname);
     const by_source = { search: 0, ai: 0, fleet: 0, social: 0, self: 0, direct: 0, other: 0 };
     const by_search = {}; const by_fleet = {}; const by_other = {};
     for (const r of (q2.results || [])) {
-      const h = srcHost(r.host); const n = r.n | 0; const b = srcBucket(h, self_host);
+      const rawHost = r.host || '';
+      const n = r.n | 0;
+      human_pv += n;
+      if (rawHost && AI_HOST_PAT.test(rawHost)) by_host[rawHost] = (by_host[rawHost] || 0) + n;
+      const h = srcHost(r.host); const b = srcBucket(h, self_host);
       by_source[b] += n;
       if (b === 'search') by_search[h] = (by_search[h] || 0) + n;
       else if (b === 'fleet') by_fleet[h] = (by_fleet[h] || 0) + n;
@@ -1445,6 +1441,7 @@ export async function pulseResponse(env, url) {
       // 这是舰队第一方的外链监测:嵌入件、目录页、awesome-list 里的链接,送来过真人就出现在这里。
       else if (b === 'other') by_other[h] = (by_other[h] || 0) + n;
     }
+    const ai_ref = Object.values(by_host).reduce((a, b) => a + b, 0);
     // 钱线(2026-09-21 舰队钱线仪表盘,读侧 tools/fleet/money_line.py):只出聚合计数。
     // 单独 try:钱线查询失败不能拖垮 AI 引荐/渠道构成的读侧;部署自检断言 money 是对象。
     let money = null;

@@ -5,6 +5,8 @@ name: Deploy buysomething
 # 成本核算:push ~0.7 分/次;schedule 每日 trends 刷新 ~2 分 ≈ 60 分/月,公开仓免费。
 # trendspy 管线沿用原仓设计(≥30s 间隔、429 退避、keep-last-good,零编造友好)。
 on:
+  schedule:
+    - cron: "0 4 * * 1"   # Weekly Monday 04:00 UTC: refresh CPSC recalls (<14d gate), USITC HTS, S301 ladder & weekly sample-2026-W*.csv GEO dataset
   push:
     branches: [main]
     paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', 'tools/fleet/mcp-liveness-optout*', '.github/scripts/deploy-main-guard*', "sites/buysomething/**", ".github/workflows/deploy-buysomething.yml"]

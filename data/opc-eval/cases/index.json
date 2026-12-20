@@ -363,6 +363,21 @@
       "applicability_constraints": "Never print or commit secrets; always verify before/after env var key counts and preservedAllExisting === true when patching Cloudflare Pages.",
       "verified_sources": [".agents/skills/customer-ux-visual-audit/SKILL.md", "tools/fleet/opc_customer_ux_audit.py"],
       "linked_eval_ids": ["EVAL-F2-006"]
+    },
+    {
+      "case_id": "CASE-OPS-002",
+      "track": "internal",
+      "archetype": "SILENT_FAILURE",
+      "engines": ["E2_siteready", "E5_baipiaoji", "E1_getecoback", "FLEET"],
+      "tags": ["d1_quota", "oss_split", "ratchet", "recall_radar", "write_burst"],
+      "title": "D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar",
+      "context": "On 2026-12-19 D1 hit 158.9% (7.95M reads, 444k writes) before 7c44625 capped TTL pruning (37k writes on 12-20, 74.2% read pace). Simultaneously, splitting f-tiger/siteready-ai (OSS) from f-tiger/siteready-cloud-private broke RATCHET-024, watchdog workflow checks, and pain miner E2 checks, while deploy-buysomething.yml lacked a schedule cron leaving recalls.json 15d stale.",
+      "trigger_or_mechanism": "Unbounded D1 TTL deletes amplified writes 12x; cross-repo governance tools assumed a single sibling folder ../siteready-ai; push-only workflows starved periodic official data gates.",
+      "quantified_benchmark": "Cap TTL prune batches <=30k/run; resolve cloud SaaS checks via gh:f-tiger/siteready-cloud-private/* (never deleting ratchets); attach weekly cron '0 4 * * 1' to deploy-buysomething.yml + RATCHET-034/035.",
+      "how_it_pulls_us": "Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.",
+      "applicability_constraints": "Never relax ratchets or drop heartbeat freshness checks to clear red CI; restore the actual verification path and schedule.",
+      "verified_sources": ["data/fleet-d1-budget.json", "data/rsi-company/rsi-eval-ratchet.json", ".github/workflows/deploy-buysomething.yml"],
+      "linked_eval_ids": ["EVAL-F3-001", "EVAL-F3-004"]
     }
   ]
 }

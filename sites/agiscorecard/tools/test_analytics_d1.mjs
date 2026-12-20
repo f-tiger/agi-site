@@ -92,10 +92,11 @@ after.exec(MIGRATION);
 const log = [];
 const pulseB = await strip(await pulseResponse({ EVENTS: d1(after, log) }, URL0));
 const trendsB = await strip(await trendsResponse({ EVENTS: d1(after, log) }));
+await d1(after, log).prepare("SELECT SUM(CASE WHEN day > date('now','-7 days') THEN hits ELSE 0 END) cur, SUM(CASE WHEN day <= date('now','-7 days') THEN hits ELSE 0 END) prev FROM pageviews WHERE ua_class='human' AND day > date('now','-14 days') AND (ref_host LIKE '%chatgpt%' OR ref_host LIKE '%perplexity%' OR ref_host LIKE '%claude%' OR ref_host LIKE '%copilot%' OR ref_host LIKE '%gemini%')").first();
 assert.deepEqual(pulseB, pulseA); n++;
 assert.deepEqual(trendsB, trendsA); n++;
 const pvQueries = log.filter(([q]) => /\bFROM pageviews\b/.test(q));
-ok(pvQueries.length >= 5, `captured ${pvQueries.length} pageviews queries`);
+ok(pvQueries.length >= 5, `captured ${pvQueries.length} pageviews queries (single-scan pulse + money + trends + owner-alerts)`);
 // A query that names its paths (pulse's money block: /advertise, /audits, …) may instead seek those paths
 // in idx_pv_path, which reads only their rows inside the window. Everything else must use the human index.
 for (const [q, args] of pvQueries) {

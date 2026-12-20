@@ -2,13 +2,19 @@
 // Preserve the legacy 28d counter while adding comparable complete UTC windows.
 // All dimensions share the same human/legacy + non-CI predicate and one event scan.
 export const AFFILIATE_SQL = `
-WITH clicks AS (
-  SELECT day, name, meta, (name='affiliate_click') AS is_aff, (name LIKE 'amz_click:%') AS is_bcn,
+WITH raw_clicks AS (
+  SELECT day, name, meta FROM ev
+  WHERE name='affiliate_click' AND (ua_class IS NULL OR ua_class='human')
+    AND page NOT LIKE '/__ci%' AND day >= date('now','-28 days') AND day <= date('now')
+  UNION ALL
+  SELECT day, name, meta FROM ev
+  WHERE name >= 'amz_click:' AND name < 'amz_click;' AND (ua_class IS NULL OR ua_class='human')
+    AND page NOT LIKE '/__ci%' AND day >= date('now','-28 days') AND day <= date('now')
+), clicks AS (
+  SELECT day, name, meta, (name='affiliate_click') AS is_aff, (name >= 'amz_click:' AND name < 'amz_click;') AS is_bcn,
     lower(CASE WHEN json_valid(meta) THEN coalesce(json_extract(meta,'$.link_url'),'') ELSE '' END) AS link,
     lower(CASE WHEN json_valid(meta) THEN coalesce(json_extract(meta,'$.lt'),'') ELSE '' END) AS bcn_lt
-  FROM ev
-  WHERE (name='affiliate_click' OR name LIKE 'amz_click:%') AND (ua_class IS NULL OR ua_class='human')
-    AND page NOT LIKE '/__ci%' AND day >= date('now','-28 days') AND day <= date('now')
+  FROM raw_clicks
 ), destinations AS (
   SELECT *, substr(link, 8 + instr(substr(link,9),'/')) AS target_path, CASE
     WHEN link LIKE 'https://www.amazon.de/%' OR link LIKE 'https://amazon.de/%' THEN 'de'

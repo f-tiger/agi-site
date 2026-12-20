@@ -852,66 +852,154 @@ body[data-collector-edition] textarea {
 
 @media (max-width: 640px) {
   body[data-collector-edition] .wrap {
-    padding-inline: 16px;
+    padding-inline: 14px;
   }
-  body[data-collector-edition] .header-inner {
-    padding-block: 10px;
-    gap: 6px 12px;
+  body[data-collector-edition] .collect-header .header-inner {
+    padding-block: 4px 0;
+    row-gap: 2px;
+    column-gap: 10px;
+    align-items: center;
   }
-  .mark {
-    font-size: 28px;
-    letter-spacing: -2px;
+  body[data-collector-edition] .wordmark {
+    min-height: 44px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 10px;
+    line-height: 1.05;
+    margin-right: auto;
+  }
+  body[data-collector-edition] .mark {
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -1.8px;
+  }
+  body[data-collector-edition] .language-nav {
+    border-left: 0;
+    padding-left: 0;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  body[data-collector-edition] .language-nav a {
+    min-height: 44px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  body[data-collector-edition] .site-nav {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 14px;
+    margin: 0;
+    padding: 0 2px;
+    border-top: 1px solid #e2e8f0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  body[data-collector-edition] .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  body[data-collector-edition] .site-nav a {
+    min-height: 44px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
   }
   .market-bridge {
-    padding: 6px 0;
+    padding: 4px 0;
+    gap: 2px 10px;
+    font-size: 11.5px;
+  }
+  .market-bridge .market-country-nav a {
+    font-size: 11.5px;
   }
   .tds-hero-grid {
-    padding: 12px 0 10px;
-    gap: 12px;
+    padding: 10px 0 8px;
+    gap: 10px;
   }
   .tds-hero-kicker {
-    font-size: 11px;
-    padding: 3px 8px;
-    margin-bottom: 8px;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    margin-bottom: 5px;
   }
   .tds-hero-copy h1 {
-    font-size: 25px;
+    font-size: 22px;
     line-height: 1.1;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     max-width: none;
   }
   .tds-hero-copy .shop-lead {
-    font-size: 13.5px;
-    line-height: 1.42;
-    margin-bottom: 10px;
+    font-size: 12.5px;
+    line-height: 1.38;
+    margin-bottom: 7px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
   .tds-hero-anchors {
-    gap: 8px;
+    gap: 6px;
   }
   .tds-hero-anchors .button {
-    font-size: 12.5px;
-    padding: 8px 10px;
+    font-size: 12px;
+    padding: 6px 9px;
     min-height: 44px;
   }
   .tds-hero-finder {
-    padding: 14px;
-    border-radius: 14px;
+    padding: 10px 11px;
+    border-radius: 12px;
+  }
+  .tds-finder-kicker {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .tds-finder-step-label {
+    font-size: 10.5px;
+    margin-bottom: 5px;
   }
   .tds-finder-pills {
-    gap: 7px;
-    margin-bottom: 10px;
+    gap: 5px;
+    margin-bottom: 7px;
   }
   .tds-finder-pill {
-    font-size: 12px;
-    padding: 8px 9px;
+    font-size: 11.5px;
+    padding: 6px 8px;
     min-height: 44px;
+    line-height: 1.2;
   }
   .tds-finder-result {
-    padding: 11px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .tds-finder-panel h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+  .tds-finder-reason {
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+  body[data-collector-edition] .series-hero {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  body[data-collector-edition] .series-hero .breadcrumb {
+    padding-top: 2px;
+    margin-bottom: 6px;
+  }
+  body[data-collector-edition] .series-hero h1 {
+    margin-bottom: 8px;
+  }
+  body[data-collector-edition] .series-hero .brand-lead {
     margin-bottom: 10px;
   }
   .tds-series-grid {

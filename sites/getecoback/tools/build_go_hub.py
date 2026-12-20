@@ -668,9 +668,20 @@ def main() -> int:
     html = render()
     if OUT.exists():
         prev = OUT.read_text(encoding="utf-8", errors="ignore")
-        m_tail = re.search(r"(<!--EB_TRACK-->[\s\S]*?)</body>", prev)
-        if m_tail and "<!--EB_TRACK-->" not in html:
-            html = html.replace("</body>", f"{m_tail.group(1)}</body>", 1)
+        preserved_parts = []
+        m_eb = re.search(r"(<!--EB_TRACK-->[\s\S]*?<!--/EB_TRACK-->)", prev)
+        if m_eb and "<!--EB_TRACK-->" not in html:
+            preserved_parts.append(m_eb.group(1))
+        for m_ext in re.finditer(
+            r'<script\b[^>]*\bsrc="(?:/analytics-assets/consent\.mjs[^"]*|/assets/winter-cro\.js|/eco-engagement\.mjs[^"]*)"[^>]*></script>',
+            prev,
+        ):
+            tag = m_ext.group(0)
+            if tag not in html and tag not in preserved_parts:
+                preserved_parts.append(tag)
+        if preserved_parts:
+            html = html.replace("</body>", "\n" + "\n".join(preserved_parts) + "\n</body>", 1)
+    assert html.count('send("page_view", {c: camp, s: channel})') == 1, "go.html must contain exactly 1 inline page_view beacon"
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != html:
         OUT.write_text(html, encoding="utf-8")
     entries = _load_chronological_shorts_entries()

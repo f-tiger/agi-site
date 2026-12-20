@@ -25,13 +25,16 @@ import datetime as dt
 import json
 import os
 from pathlib import Path
+import base64
 import re
+import subprocess
 import sys
 from typing import Any, Sequence
 
 THIS_DIR = Path(__file__).resolve().parent
 ROOT = THIS_DIR.parents[1]
 SIBLING_SITEREADY = ROOT.parent / "siteready-ai"
+SIBLING_SITEREADY_CLOUD = ROOT.parent / "siteready-cloud-private"
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
@@ -338,21 +341,36 @@ def _scan_v34_growth_cro_pipes(root: Path) -> dict[str, Any]:
     hts_count = len(list(hts_dir.glob("*.html"))) if hts_dir.is_dir() else 0
     e4_hts_teardowns_ok = hts_gen and hts_count >= 15
 
-    # E2 SiteReady (optional sibling check when ../siteready-ai is mounted)
-    sr_root = root.parent / "siteready-ai"
-    if sr_root.is_dir():
-        auto_ctrl = _read_text(sr_root / "apps" / "web" / "src" / "lib" / "gtm" / "autonomy-controller.ts")
-        sr_sitemap = _read_text(sr_root / "apps" / "web" / "src" / "app" / "sitemap.ts")
-        sr_form = _read_text(sr_root / "apps" / "web" / "src" / "app" / "(marketing)" / "eu-battery" / "EuBatteryCheckoutForm.tsx")
-        e2_gtm_14d_ok = "complaints_14d" in auto_ctrl or "rolling_14d_complaints" in auto_ctrl
-        e2_static_lastmod_ok = "STATIC_ROUTE_LASTMOD" in sr_sitemap and "const now = new Date()" not in sr_sitemap
-        e2_tripwire_990_ok = "9.90" in sr_form and "starter" in sr_form
-        e2_all_ok = bool(e2_gtm_14d_ok and e2_static_lastmod_ok and e2_tripwire_990_ok)
+    # E2 SiteReady (moved to private repo f-tiger/siteready-cloud-private after OSS split)
+    def _read_sr_cloud(rel_path: str) -> str | None:
+        for base in (root.parent / "siteready-cloud-private", root.parent / "siteready-ai"):
+            fp = base / rel_path
+            if fp.is_file():
+                return _read_text(fp)
+        try:
+            proc = subprocess.run(
+                ["gh", "api", f"repos/f-tiger/siteready-cloud-private/contents/{rel_path}", "--jq", ".content"],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                return base64.b64decode(proc.stdout.strip()).decode("utf-8", errors="ignore")
+        except Exception:
+            pass
+        return None
+
+    auto_ctrl = _read_sr_cloud("apps/web/src/lib/gtm/autonomy-controller.ts")
+    sr_sitemap = _read_sr_cloud("apps/web/src/app/sitemap.ts")
+    sr_form = _read_sr_cloud("apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx")
+    if auto_ctrl is not None and sr_sitemap is not None and sr_form is not None:
+        e2_gtm_14d_ok: bool | None = "complaints_14d" in auto_ctrl or "rolling_14d_complaints" in auto_ctrl
+        e2_static_lastmod_ok: bool | None = "STATIC_ROUTE_LASTMOD" in sr_sitemap and "const now = new Date()" not in sr_sitemap
+        e2_tripwire_990_ok: bool | None = "9.90" in sr_form and "starter" in sr_form
+        e2_all_ok: bool | None = bool(e2_gtm_14d_ok and e2_static_lastmod_ok and e2_tripwire_990_ok)
     else:
-        e2_gtm_14d_ok = True
-        e2_static_lastmod_ok = True
-        e2_tripwire_990_ok = True
-        e2_all_ok = True
+        e2_gtm_14d_ok = None
+        e2_static_lastmod_ok = None
+        e2_tripwire_990_ok = None
+        e2_all_ok = None
 
     return {
         "e3_series_beacon_ok": e3_series_beacon_ok,
@@ -533,12 +551,21 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
         )
 
     # 5. V34 STAGE-0: E2 SiteReady 14d Rolling GTM Self-Heal + Static <lastmod> + $9.90 Sample Tripwire
-    if v34_scan["e2_all_ok"]:
+    if v34_scan["e2_all_ok"] is True:
         resolved_in_code.append(
             {
                 "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
                 "engine_id": "E2_siteready_b2b",
-                "proof": "autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present",
+                "proof": "siteready-cloud-private: autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present",
+            }
+        )
+    elif v34_scan["e2_all_ok"] is None:
+        deferred_cooldown.append(
+            {
+                "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+                "engine_id": "E2_siteready_b2b",
+                "active_bet_id": "v34-growth-cro-5engine-autonomous-loops-0102",
+                "reason": "siteready-cloud-private unreadable in this environment (unverified; neither assumed pass nor false fail).",
             }
         )
     else:
@@ -561,11 +588,11 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
                 "same_day_ship_score": 94.0,
                 "solution_summary": "Replace lifetime complaint lock with 14d rolling self-heal + 1-Touch Cold Outbound Law, pin STATIC_ROUTE_LASTMOD in sitemap.ts, and add $9.90 starter Tripwire beside sample download.",
                 "target_files": [
-                    "../siteready-ai/apps/web/src/lib/gtm/autonomy-controller.ts",
-                    "../siteready-ai/apps/web/src/app/sitemap.ts",
-                    "../siteready-ai/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
+                    "../siteready-cloud-private/apps/web/src/lib/gtm/autonomy-controller.ts",
+                    "../siteready-cloud-private/apps/web/src/app/sitemap.ts",
+                    "../siteready-cloud-private/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx",
                 ],
-                "verification_cmds": ["pnpm --dir ../siteready-ai test"],
+                "verification_cmds": ["gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2"],
             }
         )
 

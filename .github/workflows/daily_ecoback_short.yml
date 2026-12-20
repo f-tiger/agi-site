@@ -147,21 +147,28 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -f sites/getecoback/tools/build_go_hub.py ]; then
-            python3 sites/getecoback/tools/build_go_hub.py
-          fi
-          git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json sites/getecoback/site/go.html
-          if git diff --cached --quiet; then
-            exit 0
-          fi
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & sync /go.html [skip ci]"
-          for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then
+          cp ecoback_shorts/published_history.json /tmp/published_history.next.json
+          cp data/ecoback-shorts-metrics.json /tmp/ecoback-shorts-metrics.next.json
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/published_history.next.json ecoback_shorts/published_history.json
+            cp /tmp/ecoback-shorts-metrics.next.json data/ecoback-shorts-metrics.json
+            if [ -f sites/getecoback/tools/build_go_hub.py ]; then
+              python3 sites/getecoback/tools/build_go_hub.py
+            fi
+            git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json sites/getecoback/site/go.html
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & sync /go.html [skip ci]"
+            if git push origin HEAD:main; then
               gh workflow run deploy-getecoback.yml --ref main || echo "Non-fatal: deploy-getecoback dispatch skipped"
               exit 0
             fi
-            sleep 5
+            sleep $((attempt * 4))
           done
           exit 1

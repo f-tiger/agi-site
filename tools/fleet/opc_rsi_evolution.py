@@ -23,11 +23,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import copy
 import datetime as dt
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 from typing import Any, Sequence
 
@@ -246,11 +248,28 @@ def rollback_agent_genome(org: dict[str, Any], *, agent_id: str, reason: str) ->
     return updated, False
 
 
+def _read_gh_repo_text(repo: str, rel_path: str) -> str | None:
+    try:
+        proc = subprocess.run(
+            ["gh", "api", f"repos/{repo}/contents/{rel_path}", "--jq", ".content"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            return base64.b64decode(proc.stdout.strip()).decode("utf-8", errors="ignore")
+    except Exception:
+        pass
+    return None
+
+
 def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] | None = None) -> dict[str, Any]:
     """Executes all monotonic post-mortem & commercial marker rules in rsi-eval-ratchet.json."""
     doc = ratchet_doc if ratchet_doc is not None else _read_json(root / "data" / "rsi-company" / "rsi-eval-ratchet.json", default={})
     rules = doc.get("rules") if isinstance(doc.get("rules"), list) else []
     failures: list[str] = []
+    unverified: list[str] = []
     passed = 0
     skipped_unmounted = 0
     for r in rules:
@@ -260,18 +279,41 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
         rel = str(r.get("file") or "")
         ctype = str(r.get("check_type") or "")
         pat = str(r.get("pattern") or "")
-        if rel.startswith("../"):
+        txt: str | None = None
+        if rel.startswith("gh:"):
+            spec = rel[3:]
+            parts = spec.split("/", 2)
+            if len(parts) != 3:
+                failures.append(f"{rid}: invalid gh: target {rel}")
+                continue
+            owner, repo_name, repo_path = parts
+            local_cand = (root.parent / repo_name / repo_path).resolve()
+            if local_cand.is_file():
+                txt = local_cand.read_text(encoding="utf-8", errors="ignore")
+            else:
+                txt = _read_gh_repo_text(f"{owner}/{repo_name}", repo_path)
+                if txt is None:
+                    skipped_unmounted += 1
+                    unverified.append(f"{rid}: unreadable remote target {rel}")
+                    continue
+        elif rel.startswith("../"):
             parts = rel.split("/")
             sibling_root = (root / parts[0] / parts[1]).resolve() if len(parts) >= 2 else None
             if sibling_root is None or not sibling_root.is_dir():
                 skipped_unmounted += 1
-                passed += 1
+                unverified.append(f"{rid}: unmounted sibling target {rel}")
                 continue
-        fpath = (root / rel).resolve()
-        if not fpath.is_file():
-            failures.append(f"{rid}: missing target file {rel}")
-            continue
-        txt = fpath.read_text(encoding="utf-8", errors="ignore")
+            fpath = (root / rel).resolve()
+            if not fpath.is_file():
+                failures.append(f"{rid}: missing target file {rel}")
+                continue
+            txt = fpath.read_text(encoding="utf-8", errors="ignore")
+        else:
+            fpath = (root / rel).resolve()
+            if not fpath.is_file():
+                failures.append(f"{rid}: missing target file {rel}")
+                continue
+            txt = fpath.read_text(encoding="utf-8", errors="ignore")
         if ctype == "must_contain":
             if pat not in txt:
                 failures.append(f"{rid}: expected pattern {pat!r} missing in {rel}")
@@ -287,8 +329,10 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
     return {
         "ok": len(failures) == 0,
         "passed": passed,
+        "verified_total": passed + len(failures),
         "total": len(rules),
         "skipped_unmounted_sibling": skipped_unmounted,
+        "unverified_rules": unverified,
         "failures": failures,
     }
 

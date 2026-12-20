@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "V33.2_SELF_EVOLVED_RSI",
-  "updated_at": "2026-12-20T05:28:56Z",
+  "updated_at": "2026-12-20T15:05:32Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -408,11 +408,22 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-20",
+      "at": "2026-12-20T15:05:32Z",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "ratchet_passed": 36,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-20T05:28:56Z",
-    "rsi_ratchet": "30/30 PASS",
+    "evaluated_at": "2026-12-20T15:05:32Z",
+    "rsi_ratchet": "36/36 PASS",
     "genome_mutations_applied": [],
     "creem_verified_net_usd": 0.0,
     "ecoback_de_net_eur": 30.83,
@@ -423,11 +434,11 @@
     "deferred_cooldown_count": 1,
     "rollbacks_triggered": [],
     "recommended_engine_allocation": {
-      "E1_getecoback_de_au": 35,
+      "E1_getecoback_de_au": 25,
       "E2_siteready_b2b": 30,
-      "E3_thedollscout_us": 8,
+      "E3_thedollscout_us": 20,
       "E4_buysomething_sourceradar": 15,
-      "E5_baipiaoji": 12
+      "E5_baipiaoji": 10
     }
   }
 }

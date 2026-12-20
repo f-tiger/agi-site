@@ -214,10 +214,10 @@
       "rule_id": "RATCHET-024",
       "added_in_round": "v34-autonomous-growth-cro-os",
       "engine_id": "E2_siteready_b2b",
-      "file": "../siteready-ai/apps/web/src/app/sitemap.ts",
+      "file": "gh:f-tiger/siteready-cloud-private/apps/web/src/app/sitemap.ts",
       "check_type": "must_not_contain",
       "pattern": "const now = new Date()",
-      "rationale": "SiteReady core sitemap.ts must use deterministic STATIC_ROUTE_LASTMOD timestamps and never spoof per-request new Date()."
+      "rationale": "SiteReady core sitemap.ts (moved to private repo f-tiger/siteready-cloud-private after OSS split) must use deterministic STATIC_ROUTE_LASTMOD timestamps and never spoof per-request new Date()."
     },
     {
       "rule_id": "RATCHET-025",
@@ -299,6 +299,33 @@
       "check_type": "must_contain",
       "pattern": "sourceradar_checkout_click",
       "rationale": "2026-12-20 GA4 forensics: SourceRadar had 235s ChatGPT dwell and 19 D1 events but 0 GA4 commercial events because business.mjs only whitelisted /tradetwin/*."
+    },
+    {
+      "rule_id": "RATCHET-034",
+      "added_in_round": "moss-2026-12-20-v34-autonomous",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": ".github/workflows/deploy-buysomething.yml",
+      "check_type": "must_contain",
+      "pattern": "cron: \"0 4 * * 1\"",
+      "rationale": "2026-12-20 Fleet heartbeat Step 26 post-mortem: SourceRadar recalls.json went 15d stale (>14d gate) because deploy-buysomething.yml had no weekly schedule cron."
+    },
+    {
+      "rule_id": "RATCHET-035",
+      "added_in_round": "moss-2026-12-20-v34-autonomous",
+      "engine_id": "E1_getecoback_de_au",
+      "file": ".github/workflows/daily_ecoback_short.yml",
+      "check_type": "must_contain",
+      "pattern": "git reset --hard origin/main",
+      "rationale": "2026-12-19/20 daily_ecoback_short Step 13 post-mortem: regenerate go.html after resetting to latest origin/main inside the push retry loop to eliminate concurrent rebase conflicts."
+    },
+    {
+      "rule_id": "RATCHET-036",
+      "added_in_round": "moss-2026-12-20-redteam-veto-fix",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/tools/build_go_hub.py",
+      "check_type": "must_not_contain",
+      "pattern": "(<!--EB_TRACK-->[\\s\\S]*?)</body>",
+      "rationale": "Red-Team P0 VETO catch: greedy EB_TRACK-to-body regex stacked 10x duplicate tracking scripts (11x page_view, 9x ?ci_audit=1 leak) in go.html, inflating ecoback-events D1 reads."
     }
   ]
 }

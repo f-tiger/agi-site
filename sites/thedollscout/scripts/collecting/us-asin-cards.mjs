@@ -22,8 +22,8 @@ const COPY = Object.freeze({
     noPriceNote: 'Listings verified on Amazon.com without fabricated prices, ratings or live stock promises. Confirm "Sold by" and dimensions on the listing before checkout.',
     officialBadge: 'Official Brand Store Verified',
     gearBadge: 'Display & Carry Gear',
-    openDp: 'Check on Amazon ↗ *',
-    openOfficial: 'Verify Official Store on Amazon ↗ *',
+    openDp: 'Check Price on Amazon ↗ *',
+    openOfficial: 'Check Price · Official Store ↗ *',
     openSearch: 'Search on Amazon ↗ *',
     checked: 'Verified',
     checkLabel: 'Buyer check',
@@ -341,7 +341,7 @@ export function renderQuickVerifiedStrip({
     const isOfficial = item.bucket === 'B';
     const title = QUICK_LABEL_BY_ID[item.id] || item.labelEn;
     const tag = isOfficial ? 'Official Brand' : 'Display Gear';
-    const cta = isOfficial ? 'Verify on Amazon ↗ *' : 'Check on Amazon ↗ *';
+    const cta = 'Check Price on Amazon ↗ *';
     const shoppingAttrs = withShoppingItemAttrs
       ? ` data-shopping-item="${escHtml(item.id)}" data-shopping-placement="${escHtml(placement)}" data-shopping-destination`
       : '';

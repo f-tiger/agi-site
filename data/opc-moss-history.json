@@ -193,6 +193,29 @@
       ],
       "eval_due_utc": "2027-01-02",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-20-ga4-first-d1-5engine-surgery",
+      "at": "2026-12-20T15:00:00Z",
+      "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "MOSS-CEO 2026-12-20 GA4-First (30/25/20/15/10) full-autonomy run: (1) Cross-repo siteready-ai OSS vs siteready-cloud-private split synced cleanly across RATCHET-024 (gh: verification, no pass-on-skip), pain miner (fail-honest None), UX audit (symmetric INFO unverified), CRO ops audit, and watchdog; (2) Fixed Fleet heartbeat Step 26 root cause (added weekly cron '0 4 * * 1' to deploy-buysomething.yml) and daily_ecoback_short.yml Step 13 commit race (reset origin/main + rebuild go.html inside retry loop); (3) Red-Team P0 VETO catch fixed: build_go_hub.py greedy regex had stacked 10x tracking scripts (11x page_view, 9x ?ci_audit leak) in go.html — narrowed to exact EB_TRACK block + runtime tags + RATCHET-036; (4) D1 quota rescue (post-158.9% spike): AGI /api/pulse merged 3 scans->1 (-67%, test tightened ===4), ECO AFFILIATE_SQL UNION ALL (~600x fewer rows/miss), BPJ REACH_TTL 3600->7200s; (5) Commercial surgeries: E1 schmidbauer-infrarotheizung-test.html +3 verified /dp/ rows (14->17, 0 unverified null SKUs promoted, flagged pre-existing apply_winter_cro_v3 tesamoll/Theiuaoqwe discrepancy), E2 siteready-ai README.md (8c90b7d) WooCommerce AI Shopping Rescue link, E3 TDS mobile/360px header 205px->96px (-109px, amzInFold=true) + 'Check Price on Amazon' CTA across 164 pages, E4 SourceRadar llms.txt $29/$39 Card/Apple Pay checkout copy, E5 BPJ 20-program honest affiliate registry + dynamic-disclosure /video-quota-planner callout & SiteReady cross-sell ([deploy]); (6) Settled due bet eco-luftbefeuchter-1220 lost from live D1 (14 human PV < 20, 0 clicks) and promoted CASE-OPS-002.",
+      "weights_snapshot": {
+        "E2_siteready_b2b": 30,
+        "E1_getecoback_de_au": 25,
+        "E3_thedollscout_us": 20,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 10
+      },
+      "bets_added": [
+        "moss-2026-12-20-d1-read-relief-0103",
+        "moss-2026-12-20-bpj-planner-e3-header-0103"
+      ],
+      "bets_settled": [
+        "eco-luftbefeuchter-1220:lost"
+      ],
+      "eval_due_utc": "2027-01-03",
+      "status": "active"
     }
   ]
 }
