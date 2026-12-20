@@ -2138,6 +2138,76 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
           ])
     );
   }
+
+  // Verify index.html inline checkout links & sample CSV dispatch both /e beacons and fleet:business GA4 events.
+  const indexHtml = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  const inlineHandlers = [];
+  const gaEvents = [];
+  const inlineBeacons = [];
+  const inlineCtx = {
+    console,
+    setTimeout,
+    encodeURIComponent,
+    CustomEvent: class CustomEvent { constructor(type, init) { this.type = type; this.detail = init && init.detail; } },
+    window: { dispatchEvent(ev) { gaEvents.push({ type: ev.type, name: ev.detail && ev.detail.name }); } },
+    location: { pathname: "/", hostname: "source.agiscorecard.com" },
+    navigator: { sendBeacon(url, body) { inlineBeacons.push({ url, body: JSON.parse(body) }); return true; } },
+    document: {
+      body: { style: {} },
+      getElementById(id) { return makeModalEl(id); },
+      createElement(t) { return makeModalEl(t); },
+      addEventListener(ev, fn, cap) { if (ev === "click") inlineHandlers.push({ fn, cap: !!cap }); },
+    },
+    fetch() { return Promise.resolve({ ok: false, json: () => Promise.resolve(null) }); },
+  };
+  inlineCtx.window.dispatchEvent = inlineCtx.window.dispatchEvent.bind(inlineCtx.window);
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, "data.js"), "utf8"), inlineCtx);
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, "app.js"), "utf8"), inlineCtx);
+  const inlineLinkOf = (href, sku) => {
+    const a = {
+      dataset: sku ? { srCheckoutSku: sku } : {},
+      getAttribute(k) {
+        if (k === "href") return href;
+        if (k === "data-sr-checkout-sku") return sku || null;
+        return null;
+      },
+      closest(sel) {
+        if (sel.includes("a[data-sr-checkout-sku]") && href.startsWith("/api/creem/checkout")) return a;
+        if (sel.includes("a[href^='/packs/sample-']") && href.startsWith("/packs/sample-") && href.endsWith(".csv")) return a;
+        return null;
+      },
+    };
+    return a;
+  };
+  const inlinePackRe = /<a\s+[^>]*href="\/api\/creem\/checkout\?sku=pack"[^>]*data-sr-checkout-sku="pack"[^>]*>/;
+  const inlineTtRe = /<a\s+[^>]*href="\/api\/creem\/checkout\?sku=tradetwin"[^>]*data-sr-checkout-sku="tradetwin"[^>]*>/;
+  const inlineCsvRe = /<a\s+[^>]*href="\/packs\/sample-2026-W\d+\.csv"\s+download[^>]*>/;
+  ok(
+    "index.html contains inline $29 pack, $39 tradetwin, and sample CSV links",
+    inlinePackRe.test(indexHtml) && inlineTtRe.test(indexHtml) && inlineCsvRe.test(indexHtml)
+  );
+  inlineBeacons.length = 0;
+  gaEvents.length = 0;
+  for (const fnObj of inlineHandlers) {
+    fnObj.fn({ target: inlineLinkOf("/api/creem/checkout?sku=pack", "pack") });
+    fnObj.fn({ target: inlineLinkOf("/api/creem/checkout?sku=tradetwin", "tradetwin") });
+    fnObj.fn({ target: inlineLinkOf("/packs/sample-2026-W51.csv", null) });
+  }
+  ok(
+    "app.js capture click listener fires /e beacons and fleet:business (sourceradar_checkout_click / sourceradar_sample_csv) for index.html inline links",
+    JSON.stringify(inlineBeacons.map((b) => `${b.body.n}|${b.body.l}`)) ===
+      JSON.stringify([
+        "checkout_quote_click|inline:creem_pack_direct",
+        "checkout_quote_click|inline:creem_tradetwin_direct",
+        "checkout_quote_click|inline:sample_csv",
+      ]) &&
+      JSON.stringify(gaEvents.map((e) => `${e.type}:${e.name}`)) ===
+        JSON.stringify([
+          "fleet:business:sourceradar_checkout_click",
+          "fleet:business:sourceradar_checkout_click",
+          "fleet:business:sourceradar_sample_csv",
+        ])
+  );
 }
 
 console.log(`\nall ${passed} TradeTwin assertions pass`);

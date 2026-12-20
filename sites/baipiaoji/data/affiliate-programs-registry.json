@@ -38,13 +38,13 @@
       "official_url": "https://fish.audio",
       "observed_28d_go_clicks": 3,
       "region_focus": "overseas_global",
-      "program_status": "unverified_needs_research",
-      "platform": null,
-      "verified_signup_url": null,
-      "verified_commission_terms": null,
-      "notes": "High outbound click demand; no affiliate signup URL or commission terms verified in repo docs yet.",
+      "program_status": "open_owner_signup_required",
+      "platform": "in-house",
+      "verified_signup_url": "https://fish.audio/affiliate/",
+      "verified_commission_terms": "Official cash affiliate program (Apply -> unique link -> earn cash per purchase); verify exact commission rate/cookie inside https://fish.audio/app/affiliate/ (third-party directory cites 20% for 12 months — unconfirmed on official landing snippet).",
+      "notes": "High outbound click demand; owner signup and payout setup required inside https://fish.audio/app/affiliate/ before wiring tracking.",
       "tracking_active": false,
-      "source_doc": null
+      "source_doc": "https://fish.audio/affiliate/ (verified 2026-12-20)"
     },
     {
       "slug": "bolt",
@@ -53,13 +53,13 @@
       "official_url": "https://bolt.new",
       "observed_28d_go_clicks": 2,
       "region_focus": "overseas_global",
-      "program_status": "unverified_needs_research",
-      "platform": null,
-      "verified_signup_url": null,
-      "verified_commission_terms": null,
-      "notes": "No affiliate signup URL or commission terms verified in repo docs yet.",
+      "program_status": "open_owner_signup_required",
+      "platform": "in-house / impact.com",
+      "verified_signup_url": "https://support.bolt.new/account/referral-program",
+      "verified_commission_terms": "Official paid-plan referral: 15% of paid subscription up to $50 per referral; referred users get 20% off (first 3 months monthly or once annual); paid plans only.",
+      "notes": "Owner signup required via official referral portal before wiring tracking.",
       "tracking_active": false,
-      "source_doc": null
+      "source_doc": "https://support.bolt.new/account/referral-program (verified 2026-12-20)"
     },
     {
       "slug": "runway",
@@ -72,7 +72,7 @@
       "platform": "in-house",
       "verified_signup_url": "https://runway.com/affiliate-program",
       "verified_commission_terms": "Commission rate undisclosed publicly; 3-month pilot per affiliate-map-2026-08.md (contradicts older affiliate-playbook.md note that only referral credits existed — re-verify at signup).",
-      "notes": "Owner signup required.",
+      "notes": "Owner signup required. Also check https://runway.com/creative-partners-program and https://runway.com/rewards for current partner/rewards eligibility and terms before applying.",
       "tracking_active": false,
       "source_doc": "sites/baipiaoji/docs/affiliate-map-2026-08.md"
     },
@@ -143,13 +143,13 @@
       "official_url": "https://www.heygen.com",
       "observed_28d_go_clicks": 0,
       "region_focus": "overseas_global",
-      "program_status": "unverified_needs_research",
-      "platform": null,
-      "verified_signup_url": null,
-      "verified_commission_terms": null,
-      "notes": "Listed on /en/video-quota-planner; no affiliate signup URL or commission terms verified in repo docs yet.",
+      "program_status": "open_owner_signup_required",
+      "platform": "Rewardful",
+      "verified_signup_url": "https://www.heygen.com/geniverse/affiliate-program",
+      "verified_commission_terms": "Official Affiliate Creator Program: up to 30% recurring commission for 6 months, 30-day cookie (creator/original video focus; verify current eligibility criteria on official portal before applying).",
+      "notes": "Listed on /en/video-quota-planner; owner signup and eligibility verification required on official Rewardful portal.",
       "tracking_active": false,
-      "source_doc": null
+      "source_doc": "https://www.heygen.com/geniverse/affiliate-program (verified 2026-12-20)"
     },
     {
       "slug": "civitai",
@@ -158,13 +158,13 @@
       "official_url": "https://civitai.com",
       "observed_28d_go_clicks": 1,
       "region_focus": "overseas_global",
-      "program_status": "unverified_needs_research",
+      "program_status": "no_public_cash_affiliate_creator_pool_only",
       "platform": null,
-      "verified_signup_url": null,
-      "verified_commission_terms": null,
-      "notes": "No affiliate signup URL or commission terms verified in repo docs yet.",
+      "verified_signup_url": "https://civitai.com/creator-program",
+      "verified_commission_terms": "No public referral affiliate program; Creator Program pays model/asset creators from Buzz compensation pool.",
+      "notes": "Not a link-referral cash affiliate program; traffic driver only unless model/asset publishing is pursued separately.",
       "tracking_active": false,
-      "source_doc": null
+      "source_doc": "https://civitai.com/creator-program (verified 2026-12-20)"
     },
     {
       "slug": "deepl",
@@ -173,13 +173,13 @@
       "official_url": "https://www.deepl.com",
       "observed_28d_go_clicks": 1,
       "region_focus": "overseas_global",
-      "program_status": "unverified_needs_research",
-      "platform": null,
-      "verified_signup_url": null,
-      "verified_commission_terms": null,
-      "notes": "No affiliate signup URL or commission terms verified in repo docs yet.",
+      "program_status": "b2b_partner_portal_no_self_serve_affiliate",
+      "platform": "DeepL Partner Portal",
+      "verified_signup_url": "https://partners.deepl.com/",
+      "verified_commission_terms": "B2B partner ecosystem via https://www.deepl.com/en/partners/contact-us (no public self-serve cash affiliate rate published).",
+      "notes": "No self-serve public affiliate link program; B2B partner inquiry only.",
       "tracking_active": false,
-      "source_doc": null
+      "source_doc": "https://www.deepl.com/en/partners/contact-us (verified 2026-12-20)"
     },
     {
       "slug": "aider",

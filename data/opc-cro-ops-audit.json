@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T20:14:36Z",
+  "generated_at": "2026-12-20T23:10:41Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -14,7 +14,7 @@
     "p0_critical": 0,
     "p1_high": 3,
     "p2_medium": 0,
-    "info_optional_human_token": 2,
+    "info_optional_human_token": 0,
     "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -33,15 +33,20 @@
   },
   "engines": {
     "E1_getecoback_de_au": {
-      "latest_short_video_id": "kxvGnYZtDyE",
-      "latest_short_guide_url": "https://getecoback.com/feuchte-entfeuchtung.html",
+      "latest_short_video_id": "j0B88yeQnBg",
+      "latest_short_guide_url": "https://getecoback.com/guide/heizluefter-stromverbrauch.html",
       "go_hub_checked_paths": [
+        "/guide/heizluefter-stromverbrauch.html",
         "/feuchte-entfeuchtung.html",
-        "/guide/heizkosten-vergleich-rechner.html",
-        "/guide/luftentfeuchter-10-qm.html"
+        "/guide/heizkosten-vergleich-rechner.html"
       ],
       "go_hub_missing_paths": [],
       "recent_landing_dp_checks": [
+        {
+          "path": "/guide/heizluefter-stromverbrauch.html",
+          "dp_links": 7,
+          "search_links": 0
+        },
         {
           "path": "/feuchte-entfeuchtung.html",
           "dp_links": 18,
@@ -61,11 +66,6 @@
           "path": "/guide/heizdecke-stromverbrauch.html",
           "dp_links": 2,
           "search_links": 1
-        },
-        {
-          "path": "/guide/lichterkette-stromkosten.html",
-          "dp_links": 4,
-          "search_links": 2
         }
       ],
       "casefold_integrity_ok": true,
@@ -74,27 +74,16 @@
       "dp_share_pct_28d": 18.8,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-20T20:14:33Z",
+        "generated_at": "2026-12-20T20:33:21Z",
         "live_video_count": 11,
-        "unavailable_video_count": 7,
-        "total_views_tracked": 2020,
+        "unavailable_video_count": 6,
+        "total_views_tracked": 2021,
         "median_views": 122.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 629,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [
-        {
-          "channel": "tiktok_api",
-          "status": "EXPIRED_INVALID_GRANT",
-          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
-        },
-        {
-          "channel": "youtube_oauth",
-          "status": "UPLOAD_ONLY_SCOPE",
-          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
-        }
-      ],
+      "channel_token_notes": [],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
@@ -114,7 +103,7 @@
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
-      "submit_post_views_7d": 166,
+      "submit_post_views_7d": 167,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
@@ -170,39 +159,13 @@
       "engine": "E5_baipiaoji",
       "leak_type": "CONVERSION_FUNNEL_DROPOFF",
       "auto_owner": "morning_cro_0700",
-      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/166 views < 2.0%).",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/167 views < 2.0%).",
       "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
       "target_files": [
         "sites/baipiaoji/lib/search-results.mjs",
         "sites/baipiaoji/functions/api/submit.js"
       ],
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
-    },
-    {
-      "id": "TOKEN_OPT_TIKTOK_REFRESH",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
-      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
-      "target_files": [
-        ".github/workflows/daily_ecoback_short.yml"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
-    },
-    {
-      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
-      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
-      "target_files": [
-        "ecoback_shorts/run_daily_short.py"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
   "gh_probe_checked": true

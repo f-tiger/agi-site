@@ -4,32 +4,35 @@ const {installPublicEngagement} = await import('./engagement.mjs' + new URL(impo
 // The Google tag runs in an empty frame, not alongside user forms or file inputs.
 const {campaignFields} = await import('./campaign.mjs' + new URL(import.meta.url).search);
 const {affiliateAction, outboundAction, bpjOutboundAction, legacyEvent} = await import('./legacy.mjs' + new URL(import.meta.url).search);
+const {businessEvent, publicAccountEntryPath, funnelName, bridgeTarget, sitereadySurface, shouldAllowGa4, contentGroupFor, keyConversionAction, cleanPublicDomain} = await import('./business.mjs' + new URL(import.meta.url).search);
+const {allowed} = await import('./registry.mjs' + new URL(import.meta.url).search);
 const script = document.querySelector('script[data-ga4-id][data-ga4-host]');
 const id = script?.dataset.ga4Id, host = script?.dataset.ga4Host;
 const query = new URLSearchParams(location.search);
-const ua = String(navigator.userAgent || '').replace(/\bCubot\b/gi, '');
-const probeOrBotUa = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci|bot|crawler|spider|slurp|lighthouse|pagespeed|PhantomJS|SlimerJS|HtmlUnit|jsdom|Chrome-Lighthouse|Google-InspectionTool|PTST\/|\bprobe\b/i.test(ua);
-const excluded = !/^G-[A-Z0-9]+$/.test(id || '') || location.hostname !== host || window.top !== window.self ||
-  ['ci','__ci','__probe'].some(k => query.has(k)) || query.has('qa') || query.has('__qa') || query.get('utm_source') === 'verify' || location.pathname.startsWith('/__ci') ||
-  navigator.webdriver || probeOrBotUa || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
-  // Analytics Shield: the edge marked this request as a probe, automation or datacenter visit.
-  !!script?.dataset.ga4Exclude;
+let storedOptOut = '';
+try { storedOptOut = localStorage.getItem('analytics_opt_out') || ''; } catch {}
+const excluded = !shouldAllowGa4({
+  hostname: location.hostname, expectedHost: host, id, allowed,
+  search: query, pathname: location.pathname, userAgent: navigator.userAgent,
+  webdriver: navigator.webdriver, doNotTrack: navigator.doNotTrack,
+  globalPrivacyControl: navigator.globalPrivacyControl,
+  edgeExcluded: !!script?.dataset.ga4Exclude, isIframe: window.top !== window.self,
+  strictRegistry: false,
+});
 const key = host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';
-const {businessEvent, publicAccountEntryPath, funnelName, bridgeTarget, sitereadySurface} = await import('./business.mjs' + new URL(import.meta.url).search);
-const {allowed} = await import('./registry.mjs' + new URL(import.meta.url).search);
 const copy = {
  en:['Disable analytics','Enable analytics'], zh:['关闭访问统计','开启访问统计'],
  uk:['Вимкнути аналітику','Увімкнути аналітику'],
  de:['Analyse deaktivieren','Analyse aktivieren'], it:['Disattiva statistiche','Attiva statistiche'],
  fr:['Désactiver les statistiques','Activer les statistiques'], es:['Desactivar estadísticas','Activar estadísticas']
 };
-// Default on for new visitors; preserve an explicit existing opt-out.
+// Default on for new visitors; preserve an explicit existing opt-out (both fleet key & analytics_opt_out=1).
 let choice = 'granted';
-try { if (localStorage.getItem(key) === 'denied') choice = 'denied'; } catch {}
+try { if (localStorage.getItem(key) === 'denied' || storedOptOut === '1') choice = 'denied'; } catch {}
 let frame, frameData, pageViewSent = false, ready = false;
 const sentActions = new Set(), pending = [];
 function accept(detail) {
- if (excluded || choice !== 'granted' || !frame) return;
+ if (excluded || choice !== 'granted' || !frame || !detail) return;
  const action = businessEvent(host, new URL(canonical).pathname, detail, allowed);
  if (!action || (!action.repeat && (sentActions.has(action.name) || pending.some(p => p.key === action.name)))) return;
  if (!ready) { if (pending.length < 100) pending.push({key:action.name, detail:{name:detail.name}}); }
@@ -43,7 +46,7 @@ function start() {
   url.search = ''; url.hash = '';
   let referrer = '';
   try { referrer = new URL(document.referrer).origin + '/'; } catch {}
-  frameData = { id, host, page:url.href, title:script.dataset.ga4Title, referrer, sendPageView:!pageViewSent, campaign:campaignFields(query) };
+  frameData = { id, host, page:url.href, title:script.dataset.ga4Title, referrer, sendPageView:!pageViewSent, campaign:campaignFields(query), contentGroup:contentGroupFor(host, url.pathname) };
   frame = document.createElement('iframe');
   frame.hidden = true; frame.setAttribute('aria-hidden', 'true'); frame.title = 'Optional analytics';
   frame.referrerPolicy = 'no-referrer';
@@ -72,11 +75,30 @@ const latch = event => { if (event.isTrusted !== false && !navigator.webdriver) 
 function funnel(name, tool) {
   try { window.dispatchEvent(new CustomEvent('fleet:funnel', {detail:{name, tool}})); } catch {}
 }
+const srSlotMap = {
+  bpj_launchpad: 'homepage_launchpad', bpj_submit: 'submit_page', bpj_drawer: 'submit_drawer',
+  bpj_claim: 'claim_page', bpj_manju: 'manju_creator', bpj_status_lookup: 'status_lookup',
+  bpj_discover: 'inline', agi_hero: 'agi_hero', agi_banner: 'agi_banner', agi_footer: 'agi_footer',
+  agi_cn_home: 'agi_cn_home', web3_banner: 'web3_banner', web3_footer: 'web3_footer', inline: 'inline'
+};
+const vendorSlotMap = {
+  card: 'product_card', product_card: 'product_card', quota_board: 'quota_board',
+  tool_top: 'tool_top', tool_page: 'tool_page', upgrade_page: 'upgrade_page',
+  upgrade_ledger: 'upgrade_ledger', plan_step: 'plan_step', hustle_step: 'hustle_step',
+  comparison_table: 'comparison_table', category_table: 'category_table',
+  dev_buying: 'dev_buying', coding_access: 'coding_access'
+};
 if (!excluded && !document.getElementById('fleet-analytics-settings')) {
   for (const type of ['pointerdown','keydown','touchstart','wheel']) window.addEventListener(type, latch, {capture:true, passive:true});
   window.addEventListener('fleet:business', event => {
+    const source = event.detail?.name;
+    if (typeof source === 'string' && source.startsWith('key:')) {
+      if (!human || choice !== 'granted') return;
+      accept(event.detail);
+      return;
+    }
     accept(event.detail);
-    const source = event.detail?.name, canon = funnelName(source);
+    const canon = funnelName(source);
     if (!human || !canon || choice !== 'granted' || !businessEvent(host, new URL(canonical).pathname, {name:source}, allowed)) return;
     accept({name:'funnel:'+source}); funnel(canon, source);
   });
@@ -108,7 +130,13 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     try { const su = new URL(a.href); isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
     if (human && choice === 'granted' && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
       const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', a.href);
-      if (srSurface) { accept({name:'siteready:'+srSurface}); funnel('siteready_audit_cta_click', srSurface); }
+      if (srSurface) {
+        accept({name:'siteready:'+srSurface});
+        funnel('siteready_audit_cta_click', srSurface);
+        const srSlot = a.getAttribute?.('data-slot-position') || srSlotMap[srSurface] || 'inline';
+        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:'siteready.agiscorecard.com', slotPosition:srSlot});
+        if (srKey) accept(srKey);
+      }
     }
     const selectors=[['#eb-herbst','home-herbst'],['#eb-rising','home-rising'],['[data-eb-tp]','toppick'],['[data-winter-table]','winter-table'],['[data-winter-compare]','models'],['#eb-models','models'],['#eb-ac-finder','ac-finder'],['.eb-shop-grid','grid'],['#eb-seal-fit, #eb-heater-cost, [data-tool]','tool'],['.notice-bar','notice-bar'],['.hero','hero'],['.card','card'],['article','article']];
     const placement=selectors.find(([selector])=>a.closest(selector))?.[1]||'other';
@@ -133,6 +161,36 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
         const bpjOut=bpjOutboundAction(a.href,marked);
         if (bpjOut) { accept(bpjOut); funnel('affiliate_outbound_click', bpjOut.name.split(':')[2]); }
       }
+      // Fast-track Creem checkout intent
+      const ftAttr=a.getAttribute?.('data-fast-track-checkout');
+      const commAction=a.getAttribute?.('data-commercial-action')||'';
+      const isFastTrack=ftAttr !== null && ftAttr !== undefined || commAction.startsWith('vendor-sponsor') || /(?:fasttrack=1|tier=fasttrack|tier=homepage79|creem\.io)/i.test(a.href||'');
+      if (isFastTrack) {
+        const ftDomain=cleanPublicDomain(a.href)||'baipiaoji.com';
+        const ftSlot=a.getAttribute?.('data-slot-position')||(ftAttr&&ftAttr!=='1'?ftAttr:'')||(a.closest?.('#bpj-submit-drawer')?'submit_drawer':a.closest?.('.cat-maker-banner')?'category_banner':a.closest?.('#for-makers')?'hero':a.closest?.('footer')?'footer':'submit_page');
+        const ftKey=keyConversionAction('fast_track_checkout_click',{targetDomain:ftDomain,slotPosition:ftSlot});
+        if (ftKey) accept(ftKey);
+      }
+      // Vendor official outbound clicks from tool cards & quota comparison tables
+      const isVendorOut=Boolean(a.getAttribute?.('data-tool')||a.getAttribute?.('data-db-out')!==null&&a.getAttribute?.('data-db-out')!==undefined||a.getAttribute?.('data-vendor-outbound')!==null&&a.getAttribute?.('data-vendor-outbound')!==undefined);
+      if (isVendorOut && !isSitereadyHref) {
+        const vDomain=cleanPublicDomain(a.getAttribute?.('data-target-domain')||a.href);
+        if (vDomain && vDomain !== 'baipiaoji.com' && vDomain !== 'siteready.agiscorecard.com') {
+          const rawPlace=a.getAttribute?.('data-slot-position')||a.getAttribute?.('data-place')||a.getAttribute?.('data-slot')||'';
+          const vSlot=vendorSlotMap[rawPlace]||(a.closest?.('.ticket')?'product_card':a.closest?.('table, .limits-table')?'comparison_table':a.closest?.('.db-options')?'dev_buying':'inline');
+          const vKey=keyConversionAction('quota_vendor_outbound',{targetDomain:vDomain,slotPosition:vSlot});
+          if (vKey) accept(vKey);
+        }
+      }
+    } else if (!action && host === 'source.agiscorecard.com' && human && choice === 'granted') {
+      try {
+        const su = new URL(a.href, location.href);
+        if (su.origin === location.origin && su.pathname === '/api/creem/checkout') {
+          accept({name:'sourceradar_checkout_click'}); accept({name:'funnel:sourceradar_checkout_click'}); funnel('checkout_quote_click', 'sourceradar_checkout_click');
+        } else if (su.origin === location.origin && su.pathname.startsWith('/packs/sample-') && su.pathname.endsWith('.csv')) {
+          accept({name:'sourceradar_sample_csv'}); accept({name:'funnel:sourceradar_sample_csv'}); funnel('checkout_quote_click', 'sourceradar_sample_csv');
+        }
+      } catch {}
     }
   },true);
   document.addEventListener('submit', event => {
@@ -145,7 +203,13 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     try { const su = new URL(actionAttr, location.href); actionHref = su.href; isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
     if (actionHref && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
       const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', actionHref);
-      if (srSurface) { accept({name:'siteready:'+srSurface}); funnel('siteready_audit_cta_click', srSurface); }
+      if (srSurface) {
+        accept({name:'siteready:'+srSurface});
+        funnel('siteready_audit_cta_click', srSurface);
+        const srSlot = form.getAttribute?.('data-slot-position') || srSlotMap[srSurface] || 'inline';
+        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:'siteready.agiscorecard.com', slotPosition:srSlot});
+        if (srKey) accept(srKey);
+      }
     }
   },true);
   window.addEventListener('message', event => {
@@ -168,16 +232,22 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
   };
   settings.addEventListener('click', () => {
     choice = choice === 'granted' ? 'denied' : 'granted';
-    try { localStorage.setItem(key,choice); } catch {}
+    try {
+      localStorage.setItem(key,choice);
+      localStorage.setItem('analytics_opt_out', choice === 'denied' ? '1' : '0');
+    } catch {}
     render(); if (choice === 'granted') start(); else stop();
   });
   render(); (document.querySelector('footer') || document.body).append(settings);
   window.addEventListener('storage', event => {
-    if (event.key !== key) return;
-    choice = event.newValue === 'denied' ? 'denied' : 'granted';
+    if (event.key !== key && event.key !== 'analytics_opt_out') return;
+    choice = event.key === 'analytics_opt_out'
+      ? (event.newValue === '1' ? 'denied' : 'granted')
+      : (event.newValue === 'denied' ? 'denied' : 'granted');
     render(); if (choice === 'granted') start(); else stop();
   });
   if (choice === 'granted') start(); else stop();
 }
 
 if (!excluded) installPublicEngagement({allowed,publicAccountEntryPath});
+

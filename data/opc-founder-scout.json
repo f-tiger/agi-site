@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-20T15:05:38Z",
+ "generated_at": "2026-12-20T23:12:53Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -40,9 +40,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 950,
+    "total_real_submissions": 956,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 9,
+    "remaining_s_tier_outreach": 10,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -51,7 +51,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-20T04:51:00.650Z",
+    "cmo_snapshot_generated_at": "2026-12-20T21:30:01.648Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
@@ -211,10 +211,10 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-20T04:51:00.650Z",
+    "cmo_monitor_generated_at": "2026-12-20T21:30:01.648Z",
     "d1_budget_generated_at": "2026-12-20T13:58:03Z",
-    "live_verify_generated_at": "2026-12-20T05:28:19.216765+00:00",
-    "sr_benchmark_generated_at": null
+    "live_verify_generated_at": "2026-12-20T20:14:08.612956+00:00",
+    "sr_benchmark_generated_at": "2026-12-20T17:49:44.502Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -346,7 +346,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 91.29% MCP registry crawler initialize+tools/list foam (1739/1905), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
+     "reason": "Strip 90.92% MCP registry crawler initialize+tools/list foam (1952/2147), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
     },
     {
      "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -368,22 +368,22 @@
     "siteready_estimated_real_scans_7d": 0,
     "siteready_external_checkout_starts_7d": 0,
     "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 160,
+    "bpj_post_submit_views_7d": 167,
     "bpj_ad_page_views_7d": 4,
     "bpj_vendor_wait_dismissals_7d": 42,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 160 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 167 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 1905,
-    "handshake_and_list_crawler_calls_7d": 1739,
-    "unsupported_method_calls_7d": 121,
-    "crawler_foam_share_pct": 91.29,
-    "actual_audit_tool_calls_7d": 45,
-    "actual_business_signal_pct": 2.36,
-    "fix_pack_pricing_queries_7d": 18,
-    "ci_probes_excluded_7d": 2903,
+    "external_total_calls_7d": 2147,
+    "handshake_and_list_crawler_calls_7d": 1952,
+    "unsupported_method_calls_7d": 148,
+    "crawler_foam_share_pct": 90.92,
+    "actual_audit_tool_calls_7d": 47,
+    "actual_business_signal_pct": 2.19,
+    "fix_pack_pricing_queries_7d": 19,
+    "ci_probes_excluded_7d": 3216,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -408,9 +408,9 @@
     },
     "thedollscout_us": {
      "status": "PASS",
-     "dp_coverage_pct": 83.7,
+     "dp_coverage_pct": 84.5,
      "unique_asins": 35,
-     "detail": "dp=87/104 (83.7%), unique_asins=35",
+     "detail": "dp=93/110 (84.5%), unique_asins=35",
      "target_min_pct": 80.0,
      "healthy": true,
      "http_404_400_cleanup_note": "Dead ASIN 404/400 links reduced by >91%/-97%; physical domain isolation from getecoback enforced; canonical extensionless paths aligned with sitemap.xml.",
@@ -522,12 +522,12 @@
     {
      "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/45 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/47 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
     },
     {
      "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 160/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 167/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
     },
     {
      "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
@@ -547,7 +547,7 @@
     {
      "id": "INIT_CORE_MONEY_PAGES_INDEXNOW",
      "blocked_from_s4_engineering": false,
-     "summary": "Submit upgraded DE (85.2% /dp/), canonical extensionless US (83.7% /dp/), and SiteReady (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator, /benchmarks, /eu-battery) URLs to IndexNow with per-domain keys."
+     "summary": "Submit upgraded DE (85.2% /dp/), canonical extensionless US (84.5% /dp/), and SiteReady (/ai-agent-readiness-checker, /bfsg-accessibility-checker, /eu-battery-passport-qr-generator, /benchmarks, /eu-battery) URLs to IndexNow with per-domain keys."
     },
     {
      "id": "INIT_STIER_V2_PREFILLED_URL_COHORT",
@@ -698,14 +698,39 @@
     "creem_license_enforcement_ready": true
    },
    "bloomberg_empirical_benchmark_hook": {
-    "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": null,
-    "sample_size": 0,
-    "sites_with_automated_wcag_dom_errors": 0,
-    "failure_rate_pct": 0.0,
-    "sites_missing_native_llms_txt": 0,
-    "notable_findings": [],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 0.0% (0/0) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
+    "audited_at": "2026-12-20T17:49:44.502Z",
+    "sample_size": 12,
+    "sites_with_automated_wcag_dom_errors": 7,
+    "failure_rate_pct": 58.3,
+    "sites_missing_native_llms_txt": 6,
+    "notable_findings": [
+     {
+      "domain": "nodejs.org",
+      "automated_wcag_errors": 7,
+      "warnings": 0,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "react.dev",
+      "automated_wcag_errors": 6,
+      "warnings": 1,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "vite.dev",
+      "automated_wcag_errors": 4,
+      "warnings": 0,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "example.com",
+      "automated_wcag_errors": 2,
+      "warnings": 1,
+      "has_llms_txt": false
+     }
+    ],
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },
@@ -803,7 +828,7 @@
      "tier": "ACTIVE_GROWTH",
      "external_visits_28d": 75,
      "d1_rows_read_yesterday": 758115,
-     "rationale": "83.7% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=758,115 (pre-index rollover) dropped to 111,940 in 13.97h today — ACTIVE engine: grow US collector traffic + /dp/ clicks (freeze abolished 2026-12-20)."
+     "rationale": "84.5% /dp/ live, 3 orders needed for 180d PA-API keepalive; yesterday dollscout-events=758,115 (pre-index rollover) dropped to 111,940 in 13.97h today — ACTIVE engine: grow US collector traffic + /dp/ clicks (freeze abolished 2026-12-20)."
     },
     {
      "asset": "agiscorecard (Authority Feeder -> SiteReady & BaiPiaoJi)",

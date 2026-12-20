@@ -7,7 +7,10 @@
       var b = JSON.stringify({ n: n, l: (l || "").slice(0, 80), v: v || 0, p: location.pathname });
       navigator.sendBeacon ? navigator.sendBeacon("/e", b) : fetch("/e", { method: "POST", body: b, keepalive: true });
       var gaMap = { pick_open: "sourceradar_pick_open", calc_use: "sourceradar_calc_use", checkout_quote_click: "sourceradar_checkout_click" };
-      if (gaMap[n]) window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: gaMap[n] } }));
+      var gaName = n === "checkout_quote_click"
+        ? (/sample_csv|:sample$/.test(l || "") ? "sourceradar_sample_csv" : "sourceradar_checkout_click")
+        : gaMap[n];
+      if (gaName) window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: gaName } }));
     } catch (e) { /* analytics must never break the site */ }
   }
 
@@ -365,7 +368,22 @@
   renderChips();
   renderGrid();
   document.addEventListener("click", (e) => {
-    const a = e.target && e.target.closest ? e.target.closest("a[href^='http']") : null;
+    const t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    const ck = t.closest("a[data-sr-checkout-sku], a[href^='/api/creem/checkout']");
+    if (ck && !(ck.dataset && ck.dataset.srModalCta) && !(ck.getAttribute && ck.getAttribute("data-sr-modal-cta"))) {
+      const rawSku = (ck.getAttribute && ck.getAttribute("data-sr-checkout-sku")) || "";
+      const href = (ck.getAttribute && ck.getAttribute("href")) || "";
+      const sku = rawSku === "tradetwin" || href.includes("sku=tradetwin") ? "tradetwin" : "pack";
+      sr("checkout_quote_click", "inline:creem_" + sku + "_direct");
+      return;
+    }
+    const csv = t.closest("a[href^='/packs/sample-'][download]");
+    if (csv && !(csv.dataset && csv.dataset.srModalCta) && !(csv.getAttribute && csv.getAttribute("data-sr-modal-cta"))) {
+      sr("checkout_quote_click", "inline:sample_csv");
+      return;
+    }
+    const a = t.closest("a[href^='http']");
     if (a && !a.href.includes(location.hostname)) sr("out_click", a.hostname);
   }, true);
 
