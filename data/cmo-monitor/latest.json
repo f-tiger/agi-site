@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T04:51:00.650Z",
+  "generatedAt": "2026-12-20T17:15:45.699Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,13 +42,13 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 950,
+      "totalReal": 955,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 160,
+      "submitPostViews": 166,
       "statusLookupViews": 0,
-      "vendorCardViews": 160,
+      "vendorCardViews": 166,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
@@ -65,24 +65,24 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1905,
-      "handshakeAndListCalls": 1739,
-      "actualAuditToolCalls": 45,
-      "unsupportedMethodCalls": 121,
-      "ciProbeCallsExcluded": 2903,
+      "externalUnverifiedCalls": 2113,
+      "handshakeAndListCalls": 1920,
+      "actualAuditToolCalls": 47,
+      "unsupportedMethodCalls": 146,
+      "ciProbeCallsExcluded": 3157,
       "byTool": {
-        "initialize": 857,
-        "tools/list": 882,
-        "unsupported_method": 121,
-        "get_fix_pack_options": 18,
+        "initialize": 953,
+        "tools/list": 967,
+        "unsupported_method": 146,
+        "get_fix_pack_options": 19,
+        "audit_site_readiness": 15,
         "query_agentic_hardware_catalog": 6,
-        "preview_llms_txt": 7,
-        "audit_site_readiness": 14
+        "preview_llms_txt": 7
       },
       "byClientSignal": {
-        "unknown": 1770,
-        "user_agent:python_runtime": 106,
-        "user_agent:node_runtime": 27,
+        "unknown": 1935,
+        "user_agent:python_runtime": 128,
+        "user_agent:node_runtime": 48,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 1
       }
@@ -110,7 +110,9 @@
     "auxRails": {
       "bpjWeb3WatchHealthy": true
     },
-    "actionsTaken": [],
+    "actionsTaken": [
+      "auto_healed_bpj_web3_watch_heartbeat"
+    ],
     "alerts": [],
     "warnings": []
   },
@@ -128,8 +130,10 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 9
+    "remainingSTier": 10
   },
-  "actionsExecuted": [],
+  "actionsExecuted": [
+    "auto_healed_bpj_web3_watch_heartbeat"
+  ],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
 }
