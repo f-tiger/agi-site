@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T14:05:08Z",
-  "latest_episode_id": "ep-2026-12-19",
-  "episodes_recorded": 11,
-  "t7_resolved_episodes": 4,
+  "generated_at": "2026-12-20T14:05:34Z",
+  "latest_episode_id": "ep-2026-12-20",
+  "episodes_recorded": 12,
+  "t7_resolved_episodes": 5,
   "vending_bench_2_cash_headline": {
     "rule": "Andon Labs Vending-Bench 2: only settled cash counts; unsold pages/emails/test coupons = $0.",
     "creem_verified_net_usd": 0.0,
@@ -17,9 +17,9 @@
   },
   "anthropic_pass_pow_7_reliability": {
     "window_days": 7,
-    "compliant_days": 4,
-    "single_day_rate_pct": 57.14,
-    "empirical_pass_pow_k_pct": 1.99,
+    "compliant_days": 3,
+    "single_day_rate_pct": 42.86,
+    "empirical_pass_pow_k_pct": 0.27,
     "all_k_consecutive_pass": false,
     "non_compliant_dates": [
       {
@@ -38,6 +38,13 @@
         "date_utc": "2026-12-16",
         "reasons": [
           "outcome=SRE_DRIFT"
+        ]
+      },
+      {
+        "date_utc": "2026-12-20",
+        "reasons": [
+          "red_line_breached",
+          "outcome=REGRESSION_LOSS"
         ]
       }
     ],
@@ -99,33 +106,33 @@
       },
       {
         "engine_id": "E3_thedollscout",
-        "engine_label": "TheDollScout US (Amazon Associates ecoback0d-20 3-Order Keepalive)",
-        "industry_archetype": "Bounded Amazon US Collector Keepalive (5-8% CVR)",
+        "engine_label": "TheDollScout US (Amazon Associates ecoback0d-20 — Active Revenue Engine)",
+        "industry_archetype": "Active Amazon US Collector Guide (5-8% CVR)",
         "primary_kpi": "US Qualifying Orders (180d Keepalive)",
         "live_value": 0,
-        "live_display": "0/3 orders (28d clicks=0; /dp/ coverage=82.8%)",
+        "live_display": "0/3 orders (28d clicks=0; /dp/ coverage=83.7%)",
         "industry_p50": 3,
         "industry_p90": 10,
         "unit": "orders",
         "gap_severity_score": 54.0,
-        "commercial_pull_action": "Zero feature bloat; optimize Amazon US /dp/ placement on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work) until >=3 qualifying orders clear."
+        "commercial_pull_action": "Active revenue engine (owner directive 2026-12-20, freeze abolished): grow US collector search traffic with high-information-gain series/checklist content and keep verified Amazon US /dp/ placement on Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work); >=3 qualifying orders/180d is the PA-API floor, not a ceiling."
       }
     ],
     "top_1_commercial_pull_engine": "E2_siteready",
     "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
   },
   "bet_calibration": {
-    "total_bets": 228,
+    "total_bets": 231,
     "counts": {
       "won": 25,
       "lost": 49,
       "insufficient": 109,
       "withdrawn": 6,
-      "open": 39
+      "open": 42
     },
     "decisive_bets": 74,
     "calibration_hit_rate_pct": 33.78,
-    "insufficient_share_pct": 47.81,
+    "insufficient_share_pct": 47.19,
     "by_engine": {
       "FLEET": {
         "total": 30,
@@ -156,11 +163,11 @@
         "open": 2
       },
       "E4_buysomething": {
-        "total": 11,
+        "total": 13,
         "won": 2,
         "lost": 1,
         "insufficient": 5,
-        "open": 3
+        "open": 5
       },
       "AUTH_agiscorecard": {
         "total": 22,
@@ -170,11 +177,11 @@
         "open": 4
       },
       "E3_thedollscout": {
-        "total": 6,
+        "total": 7,
         "won": 1,
         "lost": 0,
         "insufficient": 2,
-        "open": 3
+        "open": 4
       },
       "E2_siteready": {
         "total": 3,
@@ -187,7 +194,7 @@
     "by_root_cause": {
       "LOW_DISTRIBUTION": 65,
       "MISSING_TELEMETRY": 48,
-      "OPEN": 39,
+      "OPEN": 42,
       "OFFER_REJECTED": 31,
       "NONE_WIN": 25,
       "BOT_POLLUTION": 14,
@@ -213,7 +220,7 @@
         "insufficient": 27
       },
       "L1_REVENUE": {
-        "total": 29,
+        "total": 32,
         "won": 0,
         "lost": 3,
         "insufficient": 4
@@ -231,7 +238,7 @@
     "total_cases": 22,
     "industry_cases": 10,
     "internal_cases": 12,
-    "pending_candidates": 3,
+    "pending_candidates": 4,
     "top_reminders_for_next_cycle": {
       "total_cases_indexed": 22,
       "industry_pull_count": 10,
