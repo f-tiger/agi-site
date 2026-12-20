@@ -21,8 +21,10 @@ Activate this skill whenever running a `MOSS-CEO` (`opc-moss`) or `07:00 Chief R
 
 ## 2. Deterministic 4-Step Daily Growth-CRO & RSI Execution Loop
 
-### Step A — Run Deterministic Funnel-Stage Telemetry & Surgery Compilation (`< 3s`, offline-safe)
+### Step A — GA4-First Truth Check + Deterministic Funnel-Stage Telemetry & Surgery Compilation
+> **Owner directive (2026-12-20)**: Always inspect `docs/opc-ga4-truth.md` & `data/opc-ga4-truth.json` FIRST (External Non-Direct Engaged Sessions + Google Organic + Commercial Events + Bayesian conversion probability; pair cookieless SiteReady with `DB_EU`) before selecting surgeries.
 ```bash
+python3 tools/fleet/opc_ga4_truth.py --selftest && (test -n "${GA4_SERVICE_ACCOUNT_JSON:-}" && python3 tools/fleet/opc_ga4_truth.py --write >/dev/null || python3 tools/fleet/opc_ga4_truth.py --check-fresh)
 python3 tools/fleet/opc_cro_ops_audit.py --write >/dev/null
 python3 tools/fleet/opc_rsi_pain_miner.py --write
 python3 tools/fleet/opc_rsi_evolution.py --evolve --write

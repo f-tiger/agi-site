@@ -14,6 +14,11 @@
 
 ---
 
+## 1.5 GA4-First Truth & Calibrated Compute Allocation (Owner Directive 2026-12-20)
+
+- **Mandatory Startup Rule for All 4 Houses**: Read `docs/opc-ga4-truth.md` & `data/opc-ga4-truth.json` FIRST (never rank engines from raw server-side D1 endpoints or Direct counts, which are polluted by the `Direct + Windows + 1920x1080` 562-user bot cluster). Pair cookieless `siteready.agiscorecard.com` (`569305475`) with `DB_EU.sr_edge_funnel_events`.
+- **GA4-Calibrated Weights (`data/opc-moss-charter.json`)**: `E2 SiteReady 30%` (highest expected USD: 15 human ICP/28d, 1 `$420` pricing click) | `E1 getecoback 25%` (highest affiliate CTR 16.9%, 172s DE dwell, but Google=2 & -21% MoM; de-prioritize 3u/28d Shorts) | `E3 thedollscout 20%` (#1 Google Organic 33u = 80% of fleet Google humans, +144% users / +229% engS MoM, 55% US) | `E4 SourceRadar 15%` (0->7 ChatGPT users @ 235.4s dwell; fix 0 commercial events) | `E5 baipiaoji 10%` (GA4 Google=5, 77% CN manju, 0/700 affiliate links wired, `/submit` paywall 0/265 falsified — wire Top-20 overseas AI affiliates first).
+
 ## 2. V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
 
 Every daily cycle (`MOSS-CEO` + `07:00 Growth-CRO`) classifies each of the 5 Active Engines into its binding bottleneck stage before allocating `>= 80%` execution compute:

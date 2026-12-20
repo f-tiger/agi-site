@@ -1225,6 +1225,7 @@ def main(argv: list[str]) -> int:
     moss_charter = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
     moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
     cro_ops_audit = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
+    ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json"))
 
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
@@ -1292,6 +1293,16 @@ def main(argv: list[str]) -> int:
             }
             if moss_watchdog
             else None
+        ),
+        "ga4_truth_forensics": (
+            {
+                "generated_at": ga4_truth.get("generated_at"),
+                "status": ga4_truth.get("status"),
+                "fleet_diagnostics": ga4_truth.get("fleet_diagnostics"),
+                "rule": "Owner directive 2026-12-20: All 4 houses MUST inspect GA4 External Non-Direct + Google Organic + Bayesian conversion probability first.",
+            }
+            if ga4_truth
+            else {"status": "missing", "rule": "Run tools/fleet/opc_ga4_truth.py --write before grading."}
         ),
         "cro_ops_forensics": cro_ops_forensics,
         "rsi_company_forensics": rsi_forensics,

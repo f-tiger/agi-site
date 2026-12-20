@@ -6,6 +6,8 @@
     try {
       var b = JSON.stringify({ n: n, l: (l || "").slice(0, 80), v: v || 0, p: location.pathname });
       navigator.sendBeacon ? navigator.sendBeacon("/e", b) : fetch("/e", { method: "POST", body: b, keepalive: true });
+      var gaMap = { pick_open: "sourceradar_pick_open", calc_use: "sourceradar_calc_use", checkout_quote_click: "sourceradar_checkout_click" };
+      if (gaMap[n]) window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: gaMap[n] } }));
     } catch (e) { /* analytics must never break the site */ }
   }
 

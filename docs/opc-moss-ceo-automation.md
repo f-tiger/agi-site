@@ -36,7 +36,9 @@
 ### Step 1：双仓全景验钞、买方 1cm 痛点挖掘、多端视觉 UX 巡检（Web + Mobile + App WebView）与云配置自愈
 1. 同步 `f-tiger/agi-site` 与 `../siteready-ai` 最新 `main` 分支，并调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator` 与 **`customer-ux-visual-audit`**；
 2. 消费 GitHub Actions `opc-moss-watchdog.yml` 真机 Chromium 定时回写的多端视觉 UX 报告（`1440px` Desktop Web + `375px` Mobile Web + `360px` App WebView，`?ci_audit=1` 零 GA4 污染）与 `data/fleet-live-verify-report.json`，并在远端无头容器内运行离线静态卫士 + CRO 运营审计器 + 痛点挖掘器 + 商业基因进化器 + 动态 Agent 工厂 + 看门狗与全账本（远端无头容器严禁直跑 `--mode live`）：
+   - **铁律（董事长 2026-12-20 指令 · GA4-First）**：所有策略调仓、赌注评估与外科优先级裁决**必须先看严格脱水后的 GA4 实盘与转化概率**（`docs/opc-ga4-truth.md` / `data/opc-ga4-truth.json`，优先以外部非 Direct 互动会话 + Google 自然用户 + 商业事件 + 贝叶斯 30d/90d 出单概率为准，严禁被服务端 D1 或 `Direct + Windows + 1920x1080` 残余机器人误导；SiteReady 无 Cookie 联动 `DB_EU.sr_edge_funnel_events`）。有 `$GA4_SERVICE_ACCOUNT_JSON` 时先刷新实盘：
    ```bash
+   python3 tools/fleet/opc_ga4_truth.py --selftest && (test -n "${GA4_SERVICE_ACCOUNT_JSON:-}" && python3 tools/fleet/opc_ga4_truth.py --write >/dev/null || python3 tools/fleet/opc_ga4_truth.py --check-fresh)
    python3 tools/fleet/opc_moss_constitution.py --selftest
    python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read
    python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null

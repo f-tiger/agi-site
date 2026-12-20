@@ -182,6 +182,15 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
           if (vKey) accept(vKey);
         }
       }
+    } else if (!action && host === 'source.agiscorecard.com' && human && choice === 'granted') {
+      try {
+        const su = new URL(a.href, location.href);
+        if (su.origin === location.origin && su.pathname === '/api/creem/checkout') {
+          accept({name:'sourceradar_checkout_click'}); accept({name:'funnel:sourceradar_checkout_click'}); funnel('checkout_quote_click', 'sourceradar_checkout_click');
+        } else if (su.origin === location.origin && su.pathname.startsWith('/packs/sample-') && su.pathname.endsWith('.csv')) {
+          accept({name:'sourceradar_sample_csv'}); accept({name:'funnel:sourceradar_sample_csv'}); funnel('checkout_quote_click', 'sourceradar_sample_csv');
+        }
+      } catch {}
     }
   },true);
   document.addEventListener('submit', event => {

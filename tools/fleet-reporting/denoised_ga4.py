@@ -98,10 +98,63 @@ def build_clean_filter(hosts: tuple[str, ...] | None = None) -> dict:
                 }
             }
         },
+        # Constitution-mandated residual headless filters: Direct Linux 1440x900 & Direct 390x844
+        {
+            "notExpression": {
+                "andGroup": {
+                    "expressions": [
+                        {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": "Direct"}}},
+                        {"filter": {"fieldName": "operatingSystem", "stringFilter": {"matchType": "EXACT", "value": "Linux"}}},
+                        {"filter": {"fieldName": "screenResolution", "stringFilter": {"matchType": "EXACT", "value": "1440x900"}}},
+                    ]
+                }
+            }
+        },
+        {
+            "notExpression": {
+                "andGroup": {
+                    "expressions": [
+                        {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": "Direct"}}},
+                        {"filter": {"fieldName": "screenResolution", "stringFilter": {"matchType": "EXACT", "value": "390x844"}}},
+                    ]
+                }
+            }
+        },
     ]
     if hosts:
         expressions.append({"filter": {"fieldName": "hostName", "inListFilter": {"values": list(hosts)}}})
     return {"andGroup": {"expressions": expressions}}
+
+
+def build_external_non_direct_filter(hosts: tuple[str, ...] | None = None) -> dict:
+    """Strictly external acquired traffic (strips Direct channel + residual Direct Windows 1920x1080 bot fleet)."""
+    base = build_clean_filter(hosts)
+    exprs = list(base["andGroup"]["expressions"])
+    exprs.append(
+        {
+            "notExpression": {
+                "filter": {
+                    "fieldName": "sessionDefaultChannelGroup",
+                    "stringFilter": {"matchType": "EXACT", "value": "Direct"},
+                }
+            }
+        }
+    )
+    return {"andGroup": {"expressions": exprs}}
+
+
+def build_direct_win1920_audit_filter(hosts: tuple[str, ...] | None = None) -> dict:
+    """Diagnostic filter isolating the Direct + Windows + 1920x1080 cluster (observed 562u low-dwell bot fleet)."""
+    base = build_clean_filter(hosts)
+    exprs = list(base["andGroup"]["expressions"])
+    exprs.extend(
+        [
+            {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": "Direct"}}},
+            {"filter": {"fieldName": "operatingSystem", "stringFilter": {"matchType": "EXACT", "value": "Windows"}}},
+            {"filter": {"fieldName": "screenResolution", "stringFilter": {"matchType": "EXACT", "value": "1920x1080"}}},
+        ]
+    )
+    return {"andGroup": {"expressions": exprs}}
 
 
 def _parse_number(metric_name: str, text: str | None) -> int | float:
@@ -159,10 +212,14 @@ def collect_denoised_4sites(reader=None, days: int = 28) -> dict:
         pid = spec["property_id"]
         hosts = spec["hosts"]
         clean_filter = build_clean_filter(hosts)
+        external_filter = build_external_non_direct_filter(hosts)
+        win1920_filter = build_direct_win1920_audit_filter(hosts)
         raw_host_filter = {"filter": {"fieldName": "hostName", "inListFilter": {"values": list(hosts)}}}
         try:
             raw_rows = run_denoised_query(reader, pid, {"dateRanges": date_ranges, "metrics": metrics, "dimensionFilter": raw_host_filter}, limit=5)
             clean_rows = run_denoised_query(reader, pid, {"dateRanges": date_ranges, "metrics": metrics, "dimensionFilter": clean_filter}, limit=5)
+            ext_rows = run_denoised_query(reader, pid, {"dateRanges": date_ranges, "metrics": metrics, "dimensionFilter": external_filter}, limit=5)
+            win1920_rows = run_denoised_query(reader, pid, {"dateRanges": date_ranges, "metrics": metrics, "dimensionFilter": win1920_filter}, limit=5)
             top_pages = run_denoised_query(
                 reader,
                 pid,
@@ -212,6 +269,8 @@ def collect_denoised_4sites(reader=None, days: int = 28) -> dict:
                 "hosts": list(hosts),
                 "raw_summary": raw_rows[0] if raw_rows else {},
                 "clean_summary": clean_rows[0] if clean_rows else {},
+                "external_summary": ext_rows[0] if ext_rows else {},
+                "direct_win1920_audit": win1920_rows[0] if win1920_rows else {},
                 "top_pages": top_pages,
                 "top_sources": sources,
                 "action_events": events,
@@ -225,23 +284,26 @@ def collect_denoised_4sites(reader=None, days: int = 28) -> dict:
 
 def render_markdown(report: dict) -> str:
     lines = [
-        f"# 4 站 GA4 脱水实盘诊断报告 ({report.get('window')})",
+        f"# 舰队 GA4 脱水实盘诊断报告 ({report.get('window')})",
         "",
         f"- 生成时间 (UTC): `{report.get('generated_utc')}`",
         f"- 状态: `{report.get('status')}`",
         "",
-        "| 站点 | Property | 原始用户 | 真机脱水用户 | 真机有效会话 | 真机人均停留(秒) | 真机浏览量 |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        "| 站点 | Property | 原始用户 | 真机脱水用户 | 外部非Direct用户 | 外部互动会话 | 真机人均停留(秒) | Direct Win1920 嫌疑 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for sid, data in report.get("sites", {}).items():
         if data.get("status") != "success":
-            lines.append(f"| `{sid}` | `{data.get('property_id')}` | - | - | - | - | `{data.get('error')}` |")
+            lines.append(f"| `{sid}` | `{data.get('property_id')}` | - | - | - | - | - | `{data.get('error')}` |")
             continue
         raw_u = data.get("raw_summary", {}).get("activeUsers", 0)
         cs = data.get("clean_summary", {})
+        es = data.get("external_summary", {})
+        w19 = data.get("direct_win1920_audit", {})
         lines.append(
             f"| `{sid}` | `{data.get('property_id')}` | {raw_u} | **{cs.get('activeUsers', 0)}** | "
-            f"{cs.get('engagedSessions', 0)} | **{cs.get('avgEngagementSeconds', 0.0)}s** | {cs.get('screenPageViews', 0)} |"
+            f"**{es.get('activeUsers', 0)}** | {es.get('engagedSessions', 0)} | "
+            f"**{cs.get('avgEngagementSeconds', 0.0)}s** | {w19.get('activeUsers', 0)} |"
         )
     return "\n".join(lines) + "\n"
 

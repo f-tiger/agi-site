@@ -3,10 +3,17 @@
 No Measurement Protocol, account writes, custom-dimension writes or uploads.
 Credentials are used only by google-auth; never persisted with report output.
 """
+import base64
 import datetime as dt
 import json
 import os
 import re
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from zoneinfo import ZoneInfo
 
 from collect import utc
@@ -23,21 +30,134 @@ class ReadFailure(Exception):
     """Only sanitized, fixed messages may leave the API boundary."""
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, 'redirect_blocked', headers, fp)
+
+
+class _SimpleResponse:
+    def __init__(self, status_code: int, raw_body: bytes):
+        self.status_code = status_code
+        self._raw = raw_body
+
+    def json(self):
+        return json.loads(self._raw.decode('utf-8'))
+
+
+def _b64u(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b'=').decode('ascii')
+
+
+def _sign_rs256(signing_input: bytes, pem_key: str) -> bytes:
+    try:
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+        priv = serialization.load_pem_private_key(pem_key.encode('utf-8'), password=None)
+        return priv.sign(signing_input, padding.PKCS1v15(), hashes.SHA256())
+    except ImportError:
+        # Fallback to system openssl CLI on minimal Linux runners without python cryptography.
+        with tempfile.NamedTemporaryFile('w', suffix='.pem', delete=True) as kf:
+            os.chmod(kf.name, 0o600)
+            kf.write(pem_key)
+            kf.flush()
+            proc = subprocess.run(
+                ['openssl', 'dgst', '-sha256', '-sign', kf.name],
+                input=signing_input,
+                capture_output=True,
+                check=True,
+                timeout=10,
+            )
+            return proc.stdout
+
+
+class _UrllibServiceAccountSession:
+    """Minimal read-only OAuth2 JWT-bearer session matching AuthorizedSession.request()."""
+
+    def __init__(self, sa_info: dict):
+        self._email = sa_info['client_email']
+        self._pem = sa_info['private_key']
+        self._token_uri = sa_info.get('token_uri') or 'https://oauth2.googleapis.com/token'
+        if not self._token_uri.startswith('https://oauth2.googleapis.com/'):
+            raise ValueError('untrusted_token_uri')
+        self._opener = urllib.request.build_opener(_NoRedirect)
+        self._token = ''
+        self._exp = 0
+        self._mint_token()
+
+    def _mint_token(self) -> None:
+        now = int(time.time())
+        hdr = _b64u(json.dumps({'alg': 'RS256', 'typ': 'JWT'}, separators=(',', ':')).encode('ascii'))
+        claims = _b64u(json.dumps({
+            'iss': self._email,
+            'scope': SCOPE,
+            'aud': self._token_uri,
+            'iat': now,
+            'exp': now + 3600,
+        }, separators=(',', ':')).encode('ascii'))
+        signing_input = f'{hdr}.{claims}'.encode('ascii')
+        sig = _b64u(_sign_rs256(signing_input, self._pem))
+        body = urllib.parse.urlencode({
+            'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+            'assertion': f'{hdr}.{claims}.{sig}',
+        }).encode('ascii')
+        req = urllib.request.Request(
+            self._token_uri,
+            data=body,
+            headers={'Content-Type': 'application/x-www-form-urlencoded'},
+            method='POST',
+        )
+        with self._opener.open(req, timeout=20) as resp:
+            tok = json.loads(resp.read().decode('utf-8'))
+        self._token = str(tok['access_token'])
+        self._exp = now + int(tok.get('expires_in', 3600)) - 60
+
+    def request(self, method: str, url: str, json_body=None, params=None, timeout=35, allow_redirects=False, **kwargs):
+        if 'json' in kwargs and json_body is None:
+            json_body = kwargs['json']
+        if time.time() >= self._exp:
+            self._mint_token()
+        full_url = url
+        if params:
+            sep = '&' if '?' in url else '?'
+            full_url = url + sep + urllib.parse.urlencode(params)
+        data = json.dumps(json_body).encode('utf-8') if json_body is not None else None
+        headers = {'Authorization': f'Bearer {self._token}'}
+        if data is not None:
+            headers['Content-Type'] = 'application/json'
+        req = urllib.request.Request(full_url, data=data, headers=headers, method=method)
+        try:
+            with self._opener.open(req, timeout=timeout) as resp:
+                return _SimpleResponse(resp.status, resp.read())
+        except urllib.error.HTTPError as err:
+            if err.code in (301, 302, 303, 307, 308) and not allow_redirects:
+                raise RuntimeError('redirect_blocked') from None
+            return _SimpleResponse(err.code, err.read() if err.fp else b'')
+
+
 class GoogleReader:
     def __init__(self):
+        raw = os.environ.get('GA4_SERVICE_ACCOUNT_JSON')
         try:
             import google.auth
             from google.auth.transport.requests import AuthorizedSession
             from google.oauth2 import service_account
+            has_google_auth = True
         except ImportError:
+            has_google_auth = False
+        if has_google_auth:
+            try:
+                if raw:
+                    credentials = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=[SCOPE])
+                else:
+                    credentials, _ = google.auth.default(scopes=[SCOPE])
+                self.session = AuthorizedSession(credentials, max_refresh_attempts=0)
+                return
+            except Exception:
+                raise ReadFailure('google_readonly_credentials_missing_or_invalid') from None
+        if not raw:
             raise ReadFailure('google_auth_dependency_missing') from None
         try:
-            raw = os.environ.get('GA4_SERVICE_ACCOUNT_JSON')
-            if raw:
-                credentials = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=[SCOPE])
-            else:
-                credentials, _ = google.auth.default(scopes=[SCOPE])
-            self.session = AuthorizedSession(credentials, max_refresh_attempts=0)
+            self.session = _UrllibServiceAccountSession(json.loads(raw))
         except Exception:
             raise ReadFailure('google_readonly_credentials_missing_or_invalid') from None
 

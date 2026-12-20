@@ -10,7 +10,7 @@ external_cfg={k:c for k,c in cfg.items() if c.get('external')}
 files=['consent.mjs','collector.mjs','consent.css','frame.html','frame-loader.mjs','business.mjs','legacy.mjs','campaign.mjs','engagement.mjs']
 static_bytes=(json.dumps(static_cfg,indent=2)+'\n').encode()
 static_ver=hashlib.sha256(b''.join((here/n).read_bytes() for n in files)+static_bytes).hexdigest()[:12]
-assert static_ver=='709870370abe', f'Static release hash drifted: {static_ver}'
+assert static_ver=='ed5c6abca2f1', f'Static release hash drifted: {static_ver}'
 site_keys={Path(c['root']).parts[1]:k for k,c in static_cfg.items()}
 seen=set();hosts=set()
 for key,c in cfg.items():

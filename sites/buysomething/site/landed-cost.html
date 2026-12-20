@@ -132,7 +132,7 @@
       var total = v + sh + duty + mpf + hmf;
       $("lcTotal").textContent = fmt(total);
       $("lcEff").textContent = v ? Math.round(((total - v) / v) * 1000) / 10 + "%" : "—";
-      if (!fired) { fired = true; srv("calc_use", "landed_cost"); }
+      if (!fired) { fired = true; srv("calc_use", "landed_cost"); try { window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: "sourceradar_calc_use" } })); } catch (e) {} }
     }
     ["lcVal", "lcShip", "lcBase", "lc301", "lc232", "lcOcean"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
     calc(); fired = false;

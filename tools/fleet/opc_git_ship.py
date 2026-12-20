@@ -51,6 +51,8 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/opc-moss-history.json",
         "data/opc-cro-ops-audit.json",
         "docs/opc-cro-ops-review.md",
+        "data/opc-ga4-truth.json",
+        "docs/opc-ga4-truth.md",
         "docs/opc-rsi-active-surgery.md",
         "docs/opc-rsi-ceo-retrospective.md",
         "data/rsi-company/rsi-memory.json",

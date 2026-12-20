@@ -272,7 +272,33 @@
       "check_type": "must_contain",
       "pattern": "/check/example.com",
       "rationale": "MOSS 2026-12-19 live verification fix: expand Next.js bracket route templates to real live sample paths so verify-live.mjs siteready validates all 21 public routes."
+    },
+    {
+      "rule_id": "RATCHET-031",
+      "added_in_round": "chairman-2026-12-20-ga4-first",
+      "engine_id": "FLEET",
+      "file": "AGENTS.md",
+      "check_type": "must_contain",
+      "pattern": "GA4-First Decision Mandate across MOSS + All 4 Houses",
+      "rationale": "Owner directive 2026-12-20: all 4 MOSS houses must inspect strictly-denoised GA4 truth and conversion probabilities before making priority or allocation decisions."
+    },
+    {
+      "rule_id": "RATCHET-032",
+      "added_in_round": "chairman-2026-12-20-ga4-first",
+      "engine_id": "FLEET",
+      "file": "tools/fleet/opc_ga4_truth.py",
+      "check_type": "must_contain",
+      "pattern": "build_external_non_direct_filter",
+      "rationale": "Owner directive 2026-12-20: GA4 truth generator must rank by External Non-Direct Engaged Sessions and isolate the Direct+Windows+1920x1080 residual bot cluster."
+    },
+    {
+      "rule_id": "RATCHET-033",
+      "added_in_round": "chairman-2026-12-20-ga4-first",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "tools/fleet-analytics/business.mjs",
+      "check_type": "must_contain",
+      "pattern": "sourceradar_checkout_click",
+      "rationale": "2026-12-20 GA4 forensics: SourceRadar had 235s ChatGPT dwell and 19 D1 events but 0 GA4 commercial events because business.mjs only whitelisted /tradetwin/*."
     }
   ]
 }
-

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {products,sites} from '../revenue-studio/catalog.mjs';
-import {businessEvent} from './business.mjs';
+import {businessEvent,funnelName} from './business.mjs';
 
 test('autonomous product tools keep scenarios out of analytics and distinguish example actions', () => {
  for (const path of ['/guide/trotec-ttk-66-e-betriebskosten.html','/en/guide/meaco-arete-two-12l-running-cost.html']) {
@@ -333,4 +333,18 @@ test('SkillShield agent supply-chain auditor keeps own vs demo actions separate 
   assert.equal(businessEvent('agiscorecard.com',badPath,{name:'skillshield_scan_repo_own'}),null);
  for(const badHost of ['source.agiscorecard.com','baipiaoji.com','evil.agiscorecard.com'])
   assert.equal(businessEvent(badHost,'/skillshield',{name:'skillshield_scan_repo_own'}),null);
+});
+
+test('SourceRadar commercial events on source.agiscorecard.com allow fixed actions only and reject PII or private paths', () => {
+  for (const path of ['/', '/packs', '/sourcing-margins', '/landed-cost', '/hts/', '/hts/led-mask']) {
+    for (const name of ['sourceradar_pick_open', 'sourceradar_calc_use', 'sourceradar_sample_csv', 'sourceradar_checkout_click']) {
+      assert.deepEqual(businessEvent('source.agiscorecard.com', path, { name }), { name, tool_id: 'sourceradar', repeat: true });
+      assert.equal(businessEvent('source.agiscorecard.com', path, { name, email: 'buyer@example.test' }), null);
+    }
+  }
+  assert.equal(businessEvent('source.agiscorecard.com', '/packs-thanks', { name: 'sourceradar_checkout_click' }), null);
+  assert.equal(businessEvent('agiscorecard.com', '/', { name: 'sourceradar_checkout_click' }), null);
+  assert.equal(funnelName('sourceradar_checkout_click'), 'checkout_quote_click');
+  assert.equal(funnelName('sourceradar_sample_csv'), 'checkout_quote_click');
+  assert.equal(funnelName('sourceradar_calc_use'), 'tool_use_verified');
 });

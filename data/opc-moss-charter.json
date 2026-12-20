@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
+  "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
   "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-20T03:20:00Z",
-  "updated_by": "chairman_directive_via_antigravity",
+  "updated_at": "2026-12-20T06:05:00Z",
+  "updated_by": "chairman_directive_2026_12_20_ga4_first",
   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
@@ -64,35 +64,35 @@
     "de_direct_orders_target": 1
   },
   "engine_allocation": {
-    "E1_getecoback_de_au": {
-      "compute_weight_pct": 35,
-      "status": "SCALE",
-      "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + YouTube/TikTok/X organic traffic",
-      "kill_or_pivot_review_date": "2027-01-01"
-    },
     "E2_siteready_b2b": {
       "compute_weight_pct": 30,
       "status": "SCALE",
-      "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GitHub Action/CLI/MCP installs + GSC 1/44->44/44 + bounce <2%",
-      "kill_or_pivot_review_date": "2027-01-01"
+      "primary_kpi": "DB_EU human_icp_buyer 15->45/mo -> Creem paid > $0 ($9.90/$79/$420/$499) + WooCommerce/EU-Battery SEO + bounce <2%",
+      "kill_or_pivot_review_date": "2027-01-20"
+    },
+    "E1_getecoback_de_au": {
+      "compute_weight_pct": 25,
+      "status": "SCALE",
+      "primary_kpi": "Reverse -21% MoM slide: Google.de GA4 organic 2->15+/mo + DE /dp/ click share >50% + AU summer growth (de-prioritize 3u/28d Shorts)",
+      "kill_or_pivot_review_date": "2027-01-20"
+    },
+    "E3_thedollscout_us": {
+      "compute_weight_pct": 20,
+      "status": "SCALE",
+      "primary_kpi": "Ride #1 Google Organic (33u, +144% MoM / +229% engS): US external 24->50/mo + US /dp/ clicks 0->8+/mo -> >=3 orders/180d PA-API floor & scale",
+      "kill_or_pivot_review_date": "2027-01-20"
     },
     "E4_buysomething_sourceradar": {
       "compute_weight_pct": 15,
       "status": "SCALE",
-      "primary_kpi": "Creem buysomething partition > $0 + weekly GitHub/Web sample-2026-W*.csv Dataset GEO + SourceRadar MCP adoption",
-      "kill_or_pivot_review_date": "2027-01-01"
+      "primary_kpi": "Fix 235s ChatGPT dwell / 0 commercial event black hole + scale ChatGPT/Google 7->20+/mo -> Creem $29/$39 first paid order",
+      "kill_or_pivot_review_date": "2027-01-20"
     },
     "E5_baipiaoji": {
-      "compute_weight_pct": 12,
+      "compute_weight_pct": 10,
       "status": "SCALE",
-      "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + verified-ai-free-tiers OSS repo stars/traffic + bilingual search_empty <25%",
-      "kill_or_pivot_review_date": "2027-01-01"
-    },
-    "E3_thedollscout_us": {
-      "compute_weight_pct": 8,
-      "status": "SCALE",
-      "primary_kpi": "US collector Google search referrals + Amazon US ecoback0d-20 /dp/ clicks -> qualified orders (>=3/180d PA-API floor, not a ceiling)",
-      "kill_or_pivot_review_date": "2027-01-01"
+      "primary_kpi": "Wire Top-20 overseas AI SaaS affiliate links first (clear 0/700 gap); stop over-investing in falsified /submit ad paywall (0/265) & non-monetized CN manju traffic",
+      "kill_or_pivot_review_date": "2027-01-20"
     }
   },
   "chamber_overrides": {
@@ -129,6 +129,43 @@
     "[可选加分项 · 非阻塞] Amazon Associates US（ecoback0d-20）：在线提交 W-8BEN 非美税表。",
     "[可选加分项 · 非阻塞] AI SaaS Affiliate 审批：申请 Runway / HeyGen / Bolt.new / Kling / Fish Audio 联盟链接。"
   ],
-  "rollback_snapshot": null,
-  "chairman_engine_directive_2026_12_20": "Owner directive 2026-12-20: baipiaoji.com & thedollscout.com are ACTIVE revenue engines; prior freeze/keepalive-only/passive-maintenance limits abolished"
+  "rollback_snapshot": {
+    "captured_at": "2026-12-20T06:00:00Z",
+    "reason": "Pre-GA4-calibrated 30/25/20/15/10 rebalance (Chairman directive 2026-12-20)",
+    "previous_charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
+    "previous_engine_allocation": {
+      "E1_getecoback_de_au": {
+        "compute_weight_pct": 35,
+        "status": "SCALE",
+        "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + YouTube/TikTok/X organic traffic",
+        "kill_or_pivot_review_date": "2027-01-01"
+      },
+      "E2_siteready_b2b": {
+        "compute_weight_pct": 30,
+        "status": "SCALE",
+        "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GitHub Action/CLI/MCP installs + GSC 1/44->44/44 + bounce <2%",
+        "kill_or_pivot_review_date": "2027-01-01"
+      },
+      "E4_buysomething_sourceradar": {
+        "compute_weight_pct": 15,
+        "status": "SCALE",
+        "primary_kpi": "Creem buysomething partition > $0 + weekly GitHub/Web sample-2026-W*.csv Dataset GEO + SourceRadar MCP adoption",
+        "kill_or_pivot_review_date": "2027-01-01"
+      },
+      "E5_baipiaoji": {
+        "compute_weight_pct": 12,
+        "status": "SCALE",
+        "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + verified-ai-free-tiers OSS repo stars/traffic + bilingual search_empty <25%",
+        "kill_or_pivot_review_date": "2027-01-01"
+      },
+      "E3_thedollscout_us": {
+        "compute_weight_pct": 8,
+        "status": "SCALE",
+        "primary_kpi": "US collector Google search referrals + Amazon US ecoback0d-20 /dp/ clicks -> qualified orders (>=3/180d PA-API floor, not a ceiling)",
+        "kill_or_pivot_review_date": "2027-01-01"
+      }
+    }
+  },
+  "chairman_engine_directive_2026_12_20": "Owner directive 2026-12-20: baipiaoji.com & thedollscout.com are ACTIVE revenue engines; prior freeze/keepalive-only/passive-maintenance limits abolished",
+  "ga4_first_mandate_2026_12_20": "Owner directive 2026-12-20: All 4 OPC houses (21:00 Rainmaker, 22:00 IC Supervisor, 23:00 MOSS-CEO, 07:00 Growth-CRO) MUST inspect strictly-denoised GA4 truth (data/opc-ga4-truth.json + docs/opc-ga4-truth.md, refreshed via tools/fleet/opc_ga4_truth.py --write when $GA4_SERVICE_ACCOUNT_JSON is available and twice daily in opc-moss-watchdog.yml) BEFORE choosing priorities, scoring bets, grading CRO, or reallocating compute. Rank strictly by External Non-Direct Engaged Sessions + Google Organic + Commercial Action Events + Bayesian conversion probability (paired with DB_EU.sr_edge_funnel_events for cookieless SiteReady)."
 }

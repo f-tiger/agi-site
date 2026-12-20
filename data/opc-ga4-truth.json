@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T06:01:24Z",
+  "status": "success",
+  "window": {
+    "curr_28d": "28daysAgo..yesterday",
+    "prev_28d": "56daysAgo..29daysAgo",
+    "curr_7d": "7daysAgo..yesterday"
+  },
+  "governance_mandate": "Owner directive 2026-12-20: All 4 OPC houses (21:00 Rainmaker, 22:00 IC, 23:00 MOSS-CEO, 07:00 CRO) MUST read this GA4-First truth snapshot BEFORE making priority, bet, or allocation decisions.",
+  "fleet_diagnostics": {
+    "residual_direct_win1920_users_28d": 562,
+    "bpj_affiliate_links_wired": 0,
+    "bpj_total_tools": 700,
+    "ranking_by_expected_usd": [
+      {
+        "engine_id": "E2_siteready_b2b",
+        "ext_engaged_28d": 0,
+        "google_organic_users": 0,
+        "expected_monthly_usd": 29.22,
+        "p_30d_ge1_pct": 17.7
+      },
+      {
+        "engine_id": "E4_buysomething_sourceradar",
+        "ext_engaged_28d": 8,
+        "google_organic_users": 0,
+        "expected_monthly_usd": 4.29,
+        "p_30d_ge1_pct": 12.5
+      },
+      {
+        "engine_id": "E1_getecoback_de_au",
+        "ext_engaged_28d": 61,
+        "google_organic_users": 2,
+        "expected_monthly_usd": 0.61,
+        "p_30d_ge1_pct": 30.7
+      },
+      {
+        "engine_id": "E5_baipiaoji",
+        "ext_engaged_28d": 132,
+        "google_organic_users": 5,
+        "expected_monthly_usd": 0.08,
+        "p_30d_ge1_pct": 0.5
+      },
+      {
+        "engine_id": "E3_thedollscout_us",
+        "ext_engaged_28d": 23,
+        "google_organic_users": 33,
+        "expected_monthly_usd": 0.02,
+        "p_30d_ge1_pct": 2.0
+      }
+    ]
+  },
+  "engines": {
+    "E1_getecoback_de_au": {
+      "status": "success",
+      "label": "getecoback.com (DE/AU Affiliate)",
+      "property_id": "544688614",
+      "legacy_property_id": null,
+      "hosts": [
+        "getecoback.com",
+        "www.getecoback.com"
+      ],
+      "cookieless_consent_mode": false,
+      "raw_28d_users": 492,
+      "strict_28d_users": 162,
+      "external_28d": {
+        "activeUsers": 68,
+        "sessions": 77,
+        "engagedSessions": 61,
+        "avgEngagementSeconds": 130.7,
+        "screenPageViews": 97
+      },
+      "external_prev28d": {
+        "activeUsers": 86,
+        "engagedSessions": 79
+      },
+      "external_7d": {
+        "activeUsers": 13,
+        "engagedSessions": 10
+      },
+      "mom_delta_pct": {
+        "external_users": -20.9,
+        "external_engaged_sessions": -22.8
+      },
+      "google_organic_28d": {
+        "activeUsers": 2,
+        "engagedSessions": 0
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 78,
+        "engagedSessions": 0,
+        "avgEngagementSeconds": 0.2
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "bing / organic",
+          "activeUsers": 28,
+          "engagedSessions": 23,
+          "userEngagementDuration": 3154.0,
+          "avgEngagementSeconds": 112.6
+        },
+        {
+          "sessionSourceMedium": "duckduckgo / organic",
+          "activeUsers": 14,
+          "engagedSessions": 14,
+          "userEngagementDuration": 1476.0,
+          "avgEngagementSeconds": 105.4
+        },
+        {
+          "sessionSourceMedium": "de.search.yahoo.com / referral",
+          "activeUsers": 8,
+          "engagedSessions": 7,
+          "userEngagementDuration": 2563.0,
+          "avgEngagementSeconds": 320.4
+        },
+        {
+          "sessionSourceMedium": "ecosia.org / organic",
+          "activeUsers": 6,
+          "engagedSessions": 6,
+          "userEngagementDuration": 470.0,
+          "avgEngagementSeconds": 78.3
+        },
+        {
+          "sessionSourceMedium": "chatgpt.com / ai-assistant",
+          "activeUsers": 3,
+          "engagedSessions": 2,
+          "userEngagementDuration": 630.0,
+          "avgEngagementSeconds": 210.0
+        },
+        {
+          "sessionSourceMedium": "(not set)",
+          "activeUsers": 2,
+          "engagedSessions": 0,
+          "userEngagementDuration": 67.0,
+          "avgEngagementSeconds": 33.5
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "Germany",
+          "activeUsers": 42,
+          "engagedSessions": 36,
+          "userEngagementDuration": 7232.0,
+          "avgEngagementSeconds": 172.2
+        },
+        {
+          "country": "United States",
+          "activeUsers": 9,
+          "engagedSessions": 7,
+          "userEngagementDuration": 128.0,
+          "avgEngagementSeconds": 14.2
+        },
+        {
+          "country": "Australia",
+          "activeUsers": 8,
+          "engagedSessions": 8,
+          "userEngagementDuration": 705.0,
+          "avgEngagementSeconds": 88.1
+        },
+        {
+          "country": "Austria",
+          "activeUsers": 3,
+          "engagedSessions": 2,
+          "userEngagementDuration": 93.0,
+          "avgEngagementSeconds": 31.0
+        },
+        {
+          "country": "Switzerland",
+          "activeUsers": 2,
+          "engagedSessions": 2,
+          "userEngagementDuration": 342.0,
+          "avgEngagementSeconds": 171.0
+        }
+      ],
+      "commercial_events_28d": {
+        "affiliate_click": 9,
+        "affiliate_outbound_click": 3,
+        "popup_click": 2,
+        "tool_complete": 2,
+        "buyer_result": 2
+      },
+      "conversion_forecast": {
+        "model": "amazon_de_partnernet_empirical",
+        "expected_orders_30d": 0.367,
+        "p_ge1_order_30d_pct": 30.7,
+        "p_ge1_order_90d_pct": 66.7,
+        "expected_monthly_usd": 0.61,
+        "note": "Observed 9 ext affiliate clicks/28d x 3.81% PartnerNet CVR x $1.67 avg"
+      }
+    },
+    "E2_siteready_b2b": {
+      "status": "success",
+      "label": "siteready.agiscorecard.com (B2B Creem)",
+      "property_id": "569305475",
+      "legacy_property_id": null,
+      "hosts": [
+        "siteready.agiscorecard.com"
+      ],
+      "cookieless_consent_mode": true,
+      "raw_28d_users": 28,
+      "strict_28d_users": 28,
+      "external_28d": {
+        "activeUsers": 28,
+        "sessions": 31,
+        "engagedSessions": 0,
+        "avgEngagementSeconds": 0.0,
+        "screenPageViews": 34
+      },
+      "external_prev28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0
+      },
+      "external_7d": {
+        "activeUsers": 28,
+        "engagedSessions": 0
+      },
+      "mom_delta_pct": {
+        "external_users": null,
+        "external_engaged_sessions": null
+      },
+      "google_organic_28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0,
+        "avgEngagementSeconds": 0.0
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "(unassigned imported) / (unassigned imported)",
+          "activeUsers": 28,
+          "engagedSessions": 0,
+          "userEngagementDuration": 0.0,
+          "avgEngagementSeconds": 0.0
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "(not set)",
+          "activeUsers": 22,
+          "engagedSessions": 0,
+          "userEngagementDuration": 0.0,
+          "avgEngagementSeconds": 0.0
+        },
+        {
+          "country": "",
+          "activeUsers": 6,
+          "engagedSessions": 0,
+          "userEngagementDuration": 0.0,
+          "avgEngagementSeconds": 0.0
+        }
+      ],
+      "commercial_events_28d": {
+        "sr_audit_viewed": 16,
+        "sr_audit_engaged": 5,
+        "sr_pricing_cta_clicked": 1
+      },
+      "conversion_forecast": {
+        "model": "b2b_creem_high_ticket_bayesian",
+        "expected_orders_30d": 0.195,
+        "p_ge1_order_30d_pct": 17.7,
+        "p_ge1_order_90d_pct": 44.3,
+        "expected_monthly_usd": 29.22,
+        "note": "Observed 16 human ICP audit views/28d x 1.14% posterior CVR x $150 blended ticket"
+      }
+    },
+    "E3_thedollscout_us": {
+      "status": "success",
+      "label": "thedollscout.com (US Collector Affiliate)",
+      "property_id": "547130808",
+      "legacy_property_id": null,
+      "hosts": [
+        "thedollscout.com",
+        "www.thedollscout.com"
+      ],
+      "cookieless_consent_mode": false,
+      "raw_28d_users": 265,
+      "strict_28d_users": 160,
+      "external_28d": {
+        "activeUsers": 44,
+        "sessions": 50,
+        "engagedSessions": 23,
+        "avgEngagementSeconds": 24.8,
+        "screenPageViews": 87
+      },
+      "external_prev28d": {
+        "activeUsers": 18,
+        "engagedSessions": 7
+      },
+      "external_7d": {
+        "activeUsers": 11,
+        "engagedSessions": 5
+      },
+      "mom_delta_pct": {
+        "external_users": 144.4,
+        "external_engaged_sessions": 228.6
+      },
+      "google_organic_28d": {
+        "activeUsers": 33,
+        "engagedSessions": 17
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 105,
+        "engagedSessions": 1,
+        "avgEngagementSeconds": 1.8
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "google / organic",
+          "activeUsers": 33,
+          "engagedSessions": 17,
+          "userEngagementDuration": 917.0,
+          "avgEngagementSeconds": 27.8
+        },
+        {
+          "sessionSourceMedium": "chatgpt.com / ai-assistant",
+          "activeUsers": 4,
+          "engagedSessions": 1,
+          "userEngagementDuration": 18.0,
+          "avgEngagementSeconds": 4.5
+        },
+        {
+          "sessionSourceMedium": "bing / organic",
+          "activeUsers": 3,
+          "engagedSessions": 3,
+          "userEngagementDuration": 56.0,
+          "avgEngagementSeconds": 18.7
+        },
+        {
+          "sessionSourceMedium": "yahoo / organic",
+          "activeUsers": 3,
+          "engagedSessions": 1,
+          "userEngagementDuration": 84.0,
+          "avgEngagementSeconds": 28.0
+        },
+        {
+          "sessionSourceMedium": "duckduckgo / organic",
+          "activeUsers": 1,
+          "engagedSessions": 1,
+          "userEngagementDuration": 15.0,
+          "avgEngagementSeconds": 15.0
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "United States",
+          "activeUsers": 24,
+          "engagedSessions": 14,
+          "userEngagementDuration": 475.0,
+          "avgEngagementSeconds": 19.8
+        },
+        {
+          "country": "Australia",
+          "activeUsers": 3,
+          "engagedSessions": 2,
+          "userEngagementDuration": 80.0,
+          "avgEngagementSeconds": 26.7
+        },
+        {
+          "country": "United Kingdom",
+          "activeUsers": 3,
+          "engagedSessions": 0,
+          "userEngagementDuration": 5.0,
+          "avgEngagementSeconds": 1.7
+        },
+        {
+          "country": "Taiwan",
+          "activeUsers": 2,
+          "engagedSessions": 1,
+          "userEngagementDuration": 113.0,
+          "avgEngagementSeconds": 56.5
+        },
+        {
+          "country": "Canada",
+          "activeUsers": 1,
+          "engagedSessions": 1,
+          "userEngagementDuration": 10.0,
+          "avgEngagementSeconds": 10.0
+        }
+      ],
+      "commercial_events_28d": {
+        "collector_checklist_save": 4,
+        "collector_odds_complete": 1,
+        "fleet_account_entry": 4
+      },
+      "conversion_forecast": {
+        "model": "amazon_us_collector_bayesian",
+        "expected_orders_30d": 0.02,
+        "p_ge1_order_30d_pct": 2.0,
+        "p_ge1_order_90d_pct": 5.9,
+        "expected_monthly_usd": 0.02,
+        "note": "Observed 0 affiliate clicks/44 ext users (CTR post 0.78%) x 5.5% US toy CVR x $1.20"
+      }
+    },
+    "E4_buysomething_sourceradar": {
+      "status": "success",
+      "label": "source.agiscorecard.com (Creem $29/$39)",
+      "property_id": "571005029",
+      "legacy_property_id": "541489054",
+      "hosts": [
+        "source.agiscorecard.com"
+      ],
+      "cookieless_consent_mode": false,
+      "raw_28d_users": 13,
+      "strict_28d_users": 12,
+      "external_28d": {
+        "activeUsers": 7,
+        "sessions": 10,
+        "engagedSessions": 8,
+        "avgEngagementSeconds": 235.4,
+        "screenPageViews": 14
+      },
+      "external_prev28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0
+      },
+      "external_7d": {
+        "activeUsers": 2,
+        "engagedSessions": 2
+      },
+      "mom_delta_pct": {
+        "external_users": null,
+        "external_engaged_sessions": null
+      },
+      "google_organic_28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0,
+        "avgEngagementSeconds": 0.0
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "chatgpt.com / ai-assistant",
+          "activeUsers": 7,
+          "engagedSessions": 8,
+          "userEngagementDuration": 1648.0,
+          "avgEngagementSeconds": 235.4
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "United States",
+          "activeUsers": 2,
+          "engagedSessions": 2,
+          "userEngagementDuration": 44.0,
+          "avgEngagementSeconds": 22.0
+        },
+        {
+          "country": "Algeria",
+          "activeUsers": 1,
+          "engagedSessions": 1,
+          "userEngagementDuration": 140.0,
+          "avgEngagementSeconds": 140.0
+        },
+        {
+          "country": "Azerbaijan",
+          "activeUsers": 1,
+          "engagedSessions": 2,
+          "userEngagementDuration": 863.0,
+          "avgEngagementSeconds": 863.0
+        },
+        {
+          "country": "Bangladesh",
+          "activeUsers": 1,
+          "engagedSessions": 1,
+          "userEngagementDuration": 156.0,
+          "avgEngagementSeconds": 156.0
+        },
+        {
+          "country": "Brazil",
+          "activeUsers": 1,
+          "engagedSessions": 1,
+          "userEngagementDuration": 147.0,
+          "avgEngagementSeconds": 147.0
+        }
+      ],
+      "commercial_events_28d": {},
+      "conversion_forecast": {
+        "model": "creem_importer_pack_bayesian",
+        "expected_orders_30d": 0.134,
+        "p_ge1_order_30d_pct": 12.5,
+        "p_ge1_order_90d_pct": 33.1,
+        "expected_monthly_usd": 4.29,
+        "note": "Observed 7 ext AI/search users/28d x 1.79% posterior CVR x $32 avg ($29/$39)"
+      }
+    },
+    "E5_baipiaoji": {
+      "status": "success",
+      "label": "baipiaoji.com (AI Directory)",
+      "property_id": "547077892",
+      "legacy_property_id": null,
+      "hosts": [
+        "baipiaoji.com",
+        "www.baipiaoji.com"
+      ],
+      "cookieless_consent_mode": false,
+      "raw_28d_users": 10133,
+      "strict_28d_users": 993,
+      "external_28d": {
+        "activeUsers": 226,
+        "sessions": 340,
+        "engagedSessions": 132,
+        "avgEngagementSeconds": 44.1,
+        "screenPageViews": 359
+      },
+      "external_prev28d": {
+        "activeUsers": 248,
+        "engagedSessions": 176
+      },
+      "external_7d": {
+        "activeUsers": 33,
+        "engagedSessions": 13
+      },
+      "mom_delta_pct": {
+        "external_users": -8.9,
+        "external_engaged_sessions": -25.0
+      },
+      "google_organic_28d": {
+        "activeUsers": 5,
+        "engagedSessions": 5
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 227,
+        "engagedSessions": 58,
+        "avgEngagementSeconds": 13.6
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "m.sogou.com / referral",
+          "activeUsers": 80,
+          "engagedSessions": 24,
+          "userEngagementDuration": 565.0,
+          "avgEngagementSeconds": 7.1
+        },
+        {
+          "sessionSourceMedium": "cn.bing.com / referral",
+          "activeUsers": 61,
+          "engagedSessions": 39,
+          "userEngagementDuration": 2632.0,
+          "avgEngagementSeconds": 43.1
+        },
+        {
+          "sessionSourceMedium": "bing / organic",
+          "activeUsers": 16,
+          "engagedSessions": 21,
+          "userEngagementDuration": 3221.0,
+          "avgEngagementSeconds": 201.3
+        },
+        {
+          "sessionSourceMedium": "chatgpt.com / ai-assistant",
+          "activeUsers": 13,
+          "engagedSessions": 9,
+          "userEngagementDuration": 201.0,
+          "avgEngagementSeconds": 15.5
+        },
+        {
+          "sessionSourceMedium": "sogou / organic",
+          "activeUsers": 13,
+          "engagedSessions": 7,
+          "userEngagementDuration": 224.0,
+          "avgEngagementSeconds": 17.2
+        },
+        {
+          "sessionSourceMedium": "(not set)",
+          "activeUsers": 12,
+          "engagedSessions": 0,
+          "userEngagementDuration": 1496.0,
+          "avgEngagementSeconds": 124.7
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "China",
+          "activeUsers": 174,
+          "engagedSessions": 84,
+          "userEngagementDuration": 4375.0,
+          "avgEngagementSeconds": 25.1
+        },
+        {
+          "country": "United States",
+          "activeUsers": 20,
+          "engagedSessions": 20,
+          "userEngagementDuration": 3435.0,
+          "avgEngagementSeconds": 171.8
+        },
+        {
+          "country": "Taiwan",
+          "activeUsers": 9,
+          "engagedSessions": 8,
+          "userEngagementDuration": 403.0,
+          "avgEngagementSeconds": 44.8
+        },
+        {
+          "country": "Japan",
+          "activeUsers": 5,
+          "engagedSessions": 4,
+          "userEngagementDuration": 135.0,
+          "avgEngagementSeconds": 27.0
+        },
+        {
+          "country": "Russia",
+          "activeUsers": 4,
+          "engagedSessions": 4,
+          "userEngagementDuration": 26.0,
+          "avgEngagementSeconds": 6.5
+        }
+      ],
+      "commercial_events_28d": {
+        "click_tool": 12
+      },
+      "conversion_forecast": {
+        "model": "bpj_dual_path_bayesian",
+        "expected_orders_30d": 0.005,
+        "p_ge1_order_30d_pct": 0.5,
+        "p_ge1_order_90d_pct": 1.5,
+        "expected_monthly_usd": 0.08,
+        "note": "Sponsor 0/265 empirical (0.16%); affiliate links wired=0"
+      },
+      "affiliate_links_wired": {
+        "wired": 0,
+        "total_tools": 700
+      }
+    },
+    "F0_agiscorecard_feeder": {
+      "status": "success",
+      "label": "agiscorecard.com (Authority Feeder)",
+      "property_id": "541489054",
+      "legacy_property_id": null,
+      "hosts": [
+        "agiscorecard.com",
+        "www.agiscorecard.com"
+      ],
+      "cookieless_consent_mode": false,
+      "raw_28d_users": 638,
+      "strict_28d_users": 264,
+      "external_28d": {
+        "activeUsers": 75,
+        "sessions": 100,
+        "engagedSessions": 64,
+        "avgEngagementSeconds": 76.6,
+        "screenPageViews": 117
+      },
+      "external_prev28d": {
+        "activeUsers": 54,
+        "engagedSessions": 39
+      },
+      "external_7d": {
+        "activeUsers": 17,
+        "engagedSessions": 9
+      },
+      "mom_delta_pct": {
+        "external_users": 38.9,
+        "external_engaged_sessions": 64.1
+      },
+      "google_organic_28d": {
+        "activeUsers": 0,
+        "engagedSessions": 0
+      },
+      "direct_win1920_bot_cluster_28d": {
+        "activeUsers": 152,
+        "engagedSessions": 5,
+        "avgEngagementSeconds": 1.3
+      },
+      "top_external_sources_28d": [
+        {
+          "sessionSourceMedium": "bing / organic",
+          "activeUsers": 32,
+          "engagedSessions": 27,
+          "userEngagementDuration": 3070.0,
+          "avgEngagementSeconds": 95.9
+        },
+        {
+          "sessionSourceMedium": "duckduckgo / organic",
+          "activeUsers": 15,
+          "engagedSessions": 15,
+          "userEngagementDuration": 1013.0,
+          "avgEngagementSeconds": 67.5
+        },
+        {
+          "sessionSourceMedium": "chatgpt.com / ai-assistant",
+          "activeUsers": 10,
+          "engagedSessions": 6,
+          "userEngagementDuration": 810.0,
+          "avgEngagementSeconds": 81.0
+        },
+        {
+          "sessionSourceMedium": "cn.bing.com / referral",
+          "activeUsers": 5,
+          "engagedSessions": 5,
+          "userEngagementDuration": 402.0,
+          "avgEngagementSeconds": 80.4
+        },
+        {
+          "sessionSourceMedium": "(not set)",
+          "activeUsers": 2,
+          "engagedSessions": 0,
+          "userEngagementDuration": 12.0,
+          "avgEngagementSeconds": 6.0
+        },
+        {
+          "sessionSourceMedium": "ecosia.org / organic",
+          "activeUsers": 2,
+          "engagedSessions": 2,
+          "userEngagementDuration": 278.0,
+          "avgEngagementSeconds": 139.0
+        }
+      ],
+      "top_external_countries_28d": [
+        {
+          "country": "United States",
+          "activeUsers": 23,
+          "engagedSessions": 21,
+          "userEngagementDuration": 1239.0,
+          "avgEngagementSeconds": 53.9
+        },
+        {
+          "country": "China",
+          "activeUsers": 8,
+          "engagedSessions": 6,
+          "userEngagementDuration": 414.0,
+          "avgEngagementSeconds": 51.8
+        },
+        {
+          "country": "Japan",
+          "activeUsers": 7,
+          "engagedSessions": 6,
+          "userEngagementDuration": 160.0,
+          "avgEngagementSeconds": 22.9
+        },
+        {
+          "country": "Canada",
+          "activeUsers": 4,
+          "engagedSessions": 3,
+          "userEngagementDuration": 113.0,
+          "avgEngagementSeconds": 28.2
+        },
+        {
+          "country": "United Kingdom",
+          "activeUsers": 4,
+          "engagedSessions": 4,
+          "userEngagementDuration": 142.0,
+          "avgEngagementSeconds": 35.5
+        }
+      ],
+      "commercial_events_28d": {
+        "siteready_audit_cta_click": 2,
+        "tool_use_verified": 4,
+        "tool_click": 4,
+        "invest_tool_click": 1
+      },
+      "conversion_forecast": {
+        "model": "authority_feeder_only",
+        "expected_orders_30d": 0.0,
+        "p_ge1_order_30d_pct": 0.0,
+        "p_ge1_order_90d_pct": 0.0,
+        "expected_monthly_usd": 0.0,
+        "note": "Authority feeder to SiteReady/SourceRadar"
+      }
+    }
+  }
+}

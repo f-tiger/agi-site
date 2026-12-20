@@ -12,6 +12,8 @@ from denoised_ga4 import (  # noqa: E402
     BOT_RESOLUTIONS,
     DATACENTER_CITIES,
     build_clean_filter,
+    build_direct_win1920_audit_filter,
+    build_external_non_direct_filter,
     collect_denoised_4sites,
     render_markdown,
 )
@@ -78,6 +80,14 @@ class DenoisedGA4Tests(unittest.TestCase):
         self.assertEqual(exprs[0]["notExpression"]["filter"]["inListFilter"]["values"], list(BOT_RESOLUTIONS))
         self.assertEqual(exprs[1]["notExpression"]["filter"]["inListFilter"]["values"], list(DATACENTER_CITIES))
         self.assertEqual(exprs[-1]["filter"]["inListFilter"]["values"], ["getecoback.com"])
+        raw = str(exprs)
+        self.assertIn("Linux", raw)
+        self.assertIn("1440x900", raw)
+        self.assertIn("390x844", raw)
+        ext = build_external_non_direct_filter(("getecoback.com",))
+        self.assertEqual(ext["andGroup"]["expressions"][-1]["notExpression"]["filter"]["fieldName"], "sessionDefaultChannelGroup")
+        w19 = build_direct_win1920_audit_filter(("getecoback.com",))
+        self.assertIn("1920x1080", str(w19))
 
     def test_collect_computes_avg_engagement_and_markdown(self):
         reader = FakeReader()
@@ -89,10 +99,13 @@ class DenoisedGA4Tests(unittest.TestCase):
         eco = rep["sites"]["eco"]
         self.assertEqual(eco["clean_summary"]["activeUsers"], 200)
         self.assertEqual(eco["clean_summary"]["avgEngagementSeconds"], 43.0)
+        self.assertEqual(eco["external_summary"]["activeUsers"], 200)
+        self.assertEqual(eco["direct_win1920_audit"]["activeUsers"], 200)
         self.assertEqual(eco["top_pages"][0]["avgEngagementSeconds"], 60.0)
         md = render_markdown(rep)
         self.assertIn("**200**", md)
         self.assertIn("**43.0s**", md)
+        self.assertIn("Direct Win1920", md)
 
     def test_partial_failure_isolated_per_property(self):
         rep = collect_denoised_4sites(reader=FakeReader(fail_pid="547130808"), days=14)
