@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:44:51Z",
+ "generated": "2026-12-20T13:58:11Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
@@ -8,20 +8,20 @@
   "fleet_ai_ref": 69,
   "note": "hand-measured; agi 20, bpj 33, eco 16, others 0"
  },
- "fleet_ai_ref": 42,
+ "fleet_ai_ref": 40,
  "fleet_ai_ref_claude_ai": 1,
- "fleet_ai_ref_excl_claude_ai": 41,
+ "fleet_ai_ref_excl_claude_ai": 39,
  "partial_ai_ref": null,
  "partial_ai_ref_claude_ai": null,
- "fleet_human_pv": 66367,
+ "fleet_human_pv": 64105,
  "partial_human_pv": null,
  "sites_read": 14,
  "sites_expected": 14,
- "fleet_human_pv_excl_flagged": 8174,
+ "fleet_human_pv_excl_flagged": 7964,
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 54264,
+   "human_pv": 52301,
    "ai_ref": 9,
    "by_host": {
     "perplexity.ai": 4,
@@ -34,41 +34,41 @@
   },
   {
    "site": "baipiaoji",
-   "human_pv": 488,
-   "ai_ref": 23,
+   "human_pv": 460,
+   "ai_ref": 19,
    "by_host": {
-    "www.doubao.com": 8,
+    "www.doubao.com": 7,
     "chatgpt.com": 6,
-    "yuanbao.tencent.com": 3,
     "l.meta.ai": 4,
-    "www.perplexity.ai": 2
+    "www.perplexity.ai": 1,
+    "yuanbao.tencent.com": 1
    },
    "via": "endpoint",
    "ai_ref_claude_ai": 0
   },
   {
    "site": "getecoback",
-   "human_pv": 757,
-   "ai_ref": 4,
+   "human_pv": 774,
+   "ai_ref": 5,
    "by_host": {
-    "chatgpt.com": 4
+    "chatgpt.com": 5
    },
    "via": "endpoint",
    "ai_ref_claude_ai": 0
   },
   {
    "site": "thedollscout",
-   "human_pv": 1382,
-   "ai_ref": 1,
+   "human_pv": 1235,
+   "ai_ref": 2,
    "by_host": {
-    "chatgpt.com": 1
+    "chatgpt.com": 2
    },
    "via": "endpoint",
    "ai_ref_claude_ai": 0
   },
   {
    "site": "goldrush",
-   "human_pv": 376,
+   "human_pv": 375,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -76,7 +76,7 @@
   },
   {
    "site": "gridlings",
-   "human_pv": 3218,
+   "human_pv": 3087,
    "ai_ref": 1,
    "by_host": {
     "https://kagi.com/": 1
@@ -86,7 +86,7 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 842,
+   "human_pv": 909,
    "ai_ref": 3,
    "by_host": {
     "https://chatgpt.com/": 2,
@@ -97,7 +97,7 @@
   },
   {
    "site": "gamesledger",
-   "human_pv": 1111,
+   "human_pv": 1124,
    "ai_ref": 1,
    "by_host": {
     "kagi.com": 1
@@ -107,7 +107,7 @@
   },
   {
    "site": "after35",
-   "human_pv": 1147,
+   "human_pv": 1120,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -116,7 +116,7 @@
   },
   {
    "site": "learn",
-   "human_pv": 500,
+   "human_pv": 492,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -125,7 +125,7 @@
   },
   {
    "site": "fanzha",
-   "human_pv": 466,
+   "human_pv": 458,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -134,7 +134,7 @@
   },
   {
    "site": "firstjob",
-   "human_pv": 516,
+   "human_pv": 511,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -143,7 +143,7 @@
   },
   {
    "site": "codeword",
-   "human_pv": 759,
+   "human_pv": 747,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",
@@ -152,7 +152,7 @@
   },
   {
    "site": "powerbill",
-   "human_pv": 541,
+   "human_pv": 512,
    "ai_ref": 0,
    "by_host": {},
    "via": "endpoint",

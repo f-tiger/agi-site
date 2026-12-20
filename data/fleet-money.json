@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:44:55+00:00",
+ "generated": "2026-12-20T13:58:14+00:00",
  "note": "aggregate counts read from each site's public pulse/reach endpoint; owner_reported figures are hand-entered from PartnerNet screenshots with their data window and are never extrapolated",
  "sites": [
   {
@@ -15,19 +15,19 @@
      "legacy_window": "28d key includes today plus 28 previous UTC dates",
      "timezone": "UTC",
      "complete_28d": {
-      "start": "2026-11-21",
-      "end_exclusive": "2026-12-19",
+      "start": "2026-11-22",
+      "end_exclusive": "2026-12-20",
       "clicks": 16
      },
      "recent_7d": {
-      "start": "2026-12-12",
-      "end_exclusive": "2026-12-19",
-      "clicks": 4
+      "start": "2026-12-13",
+      "end_exclusive": "2026-12-20",
+      "clicks": 2
      },
      "previous_7d": {
-      "start": "2026-12-05",
-      "end_exclusive": "2026-12-12",
-      "clicks": 1
+      "start": "2026-12-06",
+      "end_exclusive": "2026-12-13",
+      "clicks": 3
      },
      "today_partial": 0,
      "markets_28d": {
@@ -72,9 +72,9 @@
     "ev_invest_tool_click_28d": 1,
     "ev_subscribe_click_28d": 2,
     "ev_tool_click_28d": 5,
-    "pv_advertise_28d": 201,
-    "pv_audits_28d": 140,
-    "pv_workbench_28d": 447,
+    "pv_advertise_28d": 196,
+    "pv_audits_28d": 123,
+    "pv_workbench_28d": 411,
     "member_orders_by_state": {},
     "discuss_profiles": 0
    },
@@ -102,8 +102,8 @@
     "proofkit_order_definition": "BPJ membership orders first attributed to the customer quote studio; states are not export counts or profit. Other membership tools and older orders excluded; failed query is null.",
     "proofkit_orders_complete_utc": {
      "window": {
-      "start": "2026-11-21",
-      "end_exclusive": "2026-12-19",
+      "start": "2026-11-22",
+      "end_exclusive": "2026-12-20",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -122,16 +122,16 @@
      "paid": 0
     },
     "proposal_deck_order_window": {
-     "start": "2026-11-21",
-     "end_exclusive": "2026-12-19",
+     "start": "2026-11-22",
+     "end_exclusive": "2026-12-20",
      "complete_days": 28,
      "date_basis": "UTC"
     },
     "proposal_deck_order_definition": "Membership orders first attributed to ProposalDeck and created during this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Each order is counted once. Buyer, cloud delivery and profit metrics require separate records. A failed read is null.",
     "trade_workbench_orders_complete_utc": {
      "window": {
-      "start": "2026-11-21",
-      "end_exclusive": "2026-12-19",
+      "start": "2026-11-22",
+      "end_exclusive": "2026-12-20",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -143,9 +143,9 @@
      "definition": "Membership orders first attributed to the trade workbench and created in this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Orders count once. A failed read is null."
     },
     "scope_note": "Inventory/state counts are lifetime unless a metric explicitly says window; go_28d and biz_28d retain legacy names and use the requested window. Video-order states are windowed. These are not an attributed acquisition funnel.",
-    "submissions_total": 944,
+    "submissions_total": 954,
     "go_28d": 96,
-    "biz_28d": 1616,
+    "biz_28d": 1640,
     "claims_verified": 0,
     "attestations_queued": 0
    },
@@ -180,7 +180,7 @@
      "card_checkout": true
     },
     "calc_use_28d": 4,
-    "mcp_call_28d": 235,
+    "mcp_call_28d": 228,
     "pick_open_28d": 15,
     "tradetwin_funnel_28d": {},
     "tradetwin_orders_by_state": {
@@ -276,6 +276,6 @@
   "spend_usd_30d": 0,
   "net_usd_30d": null,
   "north_star_resolved_prelogged": 0,
-  "generated": "2026-12-19T13:44:52+00:00"
+  "generated": "2026-12-20T13:58:12+00:00"
  }
 }

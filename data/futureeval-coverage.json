@@ -1,14 +1,21 @@
 {
- "generated": "2026-12-19T13:44:52+00:00",
+ "generated": "2026-12-20T13:58:12+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
  ],
- "sampled": 1,
+ "sampled": 2,
  "covered": 0,
  "coverage_share": 0.0,
  "stale": false,
  "sample": [
+  {
+   "post_id": 47048,
+   "title": "Will OpenAI announce the final close of its ~$20B funding round (at a valuation of at least $1.25T) before January 1, 2027?",
+   "hosts": [],
+   "covered_by": null,
+   "tournament": "33121"
+  },
   {
    "post_id": 45615,
    "title": "Announcing Fall 2026 FutureEval Bot Tournament",
@@ -20,8 +27,8 @@
  "rules": [
   {
    "url": "https://www.metaculus.com/futureeval/participate/",
-   "sha256": "d4881704ab592273dc699133dfbb071e90f098b0de99535c17568a2b29115822",
-   "retrieved": "2026-12-19",
+   "sha256": "90cfd39d0b2c1e6b397342e28d20896c52a117b95771845d222dc551758ccc6c",
+   "retrieved": "2026-12-20",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
@@ -47,8 +54,8 @@
   },
   {
    "url": "https://www.metaculus.com/futureeval/",
-   "sha256": "eb22b197bb35c1fb0b776e8fc32e701daf44f721771593909d008eb7e4f98cdb",
-   "retrieved": "2026-12-19",
+   "sha256": "74e29340cd1ba9b3d399d1bbc968a1256eb36a012c7911de0775ba4ed82da26f",
+   "retrieved": "2026-12-20",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
