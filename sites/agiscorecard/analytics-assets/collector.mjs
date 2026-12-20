@@ -1,5 +1,5 @@
 // This module only runs in the empty, consent-created same-origin frame.
-const {businessEvent} = await import('./business.mjs' + location.search);
+const {businessEvent, shouldAllowGa4, contentGroupFor} = await import('./business.mjs' + location.search);
 const {allowed} = await import('./registry.mjs' + location.search);
 const {validatedCampaign} = await import('./campaign.mjs' + location.search);
 let started = false;
@@ -19,21 +19,35 @@ if (started || event.data?.type !== 'fleet-ga4-page') return;
 const data = event.data.data || {};
 let url;
 try { url = new URL(data.page); } catch { return; }
-const cleanUa = String(navigator.userAgent || '').replace(/\bCubot\b/gi, '');
-const blockedUa = /FleetAnalyticsProbe|fleet-analytics-probe|FleetRegistrationProbe|agi-site-fleet-heartbeat|fleet-heartbeat\/|deploy-selfcheck|deploy-smoke|agi-site-deploy|getecoback-ci|bot|crawler|spider|slurp|lighthouse|pagespeed|PhantomJS|SlimerJS|HtmlUnit|jsdom|Chrome-Lighthouse|Google-InspectionTool|PTST\/|\bprobe\b/i.test(cleanUa);
-if (!navigator.webdriver && !blockedUa && window !== window.parent && allowed[data.host] === data.id && url.hostname === data.host &&
-    window.parent.location.hostname === data.host && url.protocol === 'https:' && !url.search && !url.hash) {
+let optOut = '', legacyChoice = '', parentHost = '', parentSearch = '';
+try {
+  optOut = localStorage.getItem('analytics_opt_out') || '';
+  const choiceKey = data.host === 'thedollscout.com' ? 'tds_analytics_choice_v1' : 'fleet_ga4_choice_v1';
+  legacyChoice = localStorage.getItem(choiceKey) || '';
+  parentHost = window.parent.location.hostname;
+  parentSearch = window.parent.location.search;
+} catch { return; }
+const allowedToLoad = shouldAllowGa4({
+  hostname: parentHost, expectedHost: data.host, id: data.id, allowed,
+  search: parentSearch, pathname: url.pathname, userAgent: navigator.userAgent,
+  webdriver: navigator.webdriver, doNotTrack: navigator.doNotTrack,
+  globalPrivacyControl: navigator.globalPrivacyControl,
+  optOutValue: optOut, legacyChoice, edgeExcluded: false, isIframe: false, strictRegistry: true,
+});
+if (allowedToLoad && window !== window.parent && url.hostname === data.host &&
+    url.protocol === 'https:' && !url.search && !url.hash) {
   started = true;
   window.dataLayer = [];
   function gtag(){window.dataLayer.push(arguments);}
-  send = gtag; page = data;
+  const contentGroup = contentGroupFor(data.host, url.pathname);
+  send = gtag; page = {...data, contentGroup};
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js',new Date());
-  const fields = {...validatedCampaign(data.campaign), page_location:url.href,page_title:data.title,page_referrer:data.referrer,
+  const fields = {...validatedCampaign(data.campaign), content_group:contentGroup, page_location:url.href,page_title:data.title,page_referrer:data.referrer,
     send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none', cookie_prefix:'fleet_'+data.host.replaceAll('.','_'),cookie_flags:'SameSite=Lax;Secure'};
   gtag('config',data.id,fields);
-  if (data.sendPageView) gtag('event','page_view',{send_to:data.id,...validatedCampaign(data.campaign),page_location:url.href,page_title:data.title,page_referrer:data.referrer});
-  if (data.sendPageView && data.host === 'baipiaoji.com' && ['/', '/en/', '/en'].includes(url.pathname)) gtag('event','home_view',{send_to:data.id,site_edition:url.pathname.startsWith('/en')?'en':'zh',page_location:url.href,page_title:data.title,page_referrer:data.referrer});
+  if (data.sendPageView) gtag('event','page_view',{send_to:data.id,content_group:contentGroup,...validatedCampaign(data.campaign),page_location:url.href,page_title:data.title,page_referrer:data.referrer});
+  if (data.sendPageView && data.host === 'baipiaoji.com' && ['/', '/en/', '/en'].includes(url.pathname)) gtag('event','home_view',{send_to:data.id,content_group:contentGroup,site_edition:url.pathname.startsWith('/en')?'en':'zh',page_location:url.href,page_title:data.title,page_referrer:data.referrer});
   const tag = document.createElement('script'); tag.async=true;
   tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(data.id);
   document.head.append(tag);
@@ -41,3 +55,4 @@ if (!navigator.webdriver && !blockedUa && window !== window.parent && allowed[da
 }
 });
 if (window !== window.parent) window.parent.postMessage({type:'fleet-ga4-ready'},location.origin);
+

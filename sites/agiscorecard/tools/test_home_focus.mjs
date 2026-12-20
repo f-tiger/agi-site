@@ -48,12 +48,20 @@ test('a failed focus query stays unknown and marks pulse partial so it is not ca
 
 test('siteready-entry renders crawlable BOFU direct checkers strip and preserves ?url= scanner + ~35% WCAG disclaimer on index.html and cn.html',async()=>{
   const {readFileSync}=await import('node:fs');
-  const {sitereadySurface}=await import('../analytics-assets/business.mjs');
+  const {sitereadySurface,bridgeTarget}=await import('../analytics-assets/business.mjs');
   const bofuUrls=[
+    'https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue',
+    'https://siteready.agiscorecard.com/benchmarks',
     'https://siteready.agiscorecard.com/eu-battery',
     'https://siteready.agiscorecard.com/bfsg-accessibility-checker',
     'https://siteready.agiscorecard.com/ai-agent-readiness-checker',
     'https://siteready.agiscorecard.com/llms-txt-generator'
+  ];
+  const e4BridgeUrls=[
+    'https://source.agiscorecard.com/hts',
+    'https://source.agiscorecard.com/packs',
+    'https://source.agiscorecard.com/sourcing-margins',
+    'https://source.agiscorecard.com/landed-cost'
   ];
   for(const [file,expectedCta,disclaimerRe] of [
     ['index.html','agi_hero',/~35% automated WCAG 2\.2 AA DOM checks[\s\S]*not legal advice/],
@@ -75,6 +83,16 @@ test('siteready-entry renders crawlable BOFU direct checkers strip and preserves
       assert.match(strip,linkRe,`${file} BOFU strip links cleanly to ${url} with ${expectedCta}`);
       assert.equal(sitereadySurface(expectedCta,url),expectedCta,`${url} CTA surface is allowlisted in fleet analytics`);
     }
+    const e4Match=entry.match(/<nav[^>]*data-rsi-e4-geo-bridge="1"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(e4Match,`${file} renders data-rsi-e4-geo-bridge="1" strip inside #siteready-entry`);
+    const e4Strip=e4Match[1];
+    assert.doesNotMatch(e4Strip,/sample-2026-W\d+/,`${file} E4 bridge avoids week-stamped CSV URLs that could break on rollover`);
+    for(const url of e4BridgeUrls){
+      const escaped=url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const linkRe=new RegExp(`<a\\s+href="${escaped}"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>[^<]+<\\/a>`);
+      assert.match(e4Strip,linkRe,`${file} E4 bridge links cleanly to ${url}`);
+    }
+    assert.equal(bridgeTarget('sourceradar','https://source.agiscorecard.com/landed-cost'),'sourceradar','landed-cost bridge target is allowlisted');
   }
 });
 

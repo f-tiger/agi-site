@@ -1,6 +1,6 @@
 {
  "note": "舰队赌注台账:每条预登记判定线一行;status open→won/lost/insufficient/withdrawn 时必须写 settled(日期)与 reading(读数)。tools/fleet/check_bets.py 在 heartbeat 里断言:到期 3 天内提醒,过期 >7 天未结算即红。新增判定线不进这里 = heartbeat 看不见 = 等于没预登记。",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "bets": [
   {
    "id": "fleet-ai-access-0916",
@@ -3170,6 +3170,18 @@
    "source": "sites/baipiaoji/scripts/build.mjs:6044; sites/baipiaoji/data/affiliate-programs-registry.json:1; sites/thedollscout/collector-assets/home-cro.css:1; sites/thedollscout/scripts/collecting/us-asin-cards.mjs:1",
    "status": "open",
    "t0_2026-12-20": "MOSS-CEO 2026-12-20 (surgeon-bpj-tds-monetizer + Red-Team PASS): BPJ 20-program honest affiliate registry + dynamic-disclosure video-quota-planner callout + SiteReady cross-sell; TDS mobile/360px header 205px->96px (-109px) with amzInFold=true across top Google US pages"
+  },
+  {
+   "id": "cro-2026-12-20-bridges-8brands-bpj-search-0103",
+   "site": "fleet",
+   "due": "2027-01-03",
+   "metric": "Multi-engine Stage-1/2 CRO ship: (1) agiscorecard.com (75 ext u/28d) -> SiteReady /woocommerce-ai-shopping-rescue + /benchmarks & SourceRadar /hts|/packs|/sourcing-margins|/landed-cost bridge clicks (siteready_audit_cta_click + matrix_bridge_click); (2) E4 SourceRadar inline /api/creem/checkout + sample CSV beacon parity & W51->W52 llms.txt rollover; (3) E3 TheDollScout 8/8 EN brand pages above-the-fold .us-quick-shop verified US /dp/ affiliate_click events (baseline 0/28d on 44 ext u/28d, 33 Google Org); (4) E5 BaiPiaoJi EN 'remove background' search hits & 5 verified official affiliate registry entries.",
+   "threshold": "Within 14 days (combined GA4-grounded ~170+ external human exposures across AGI 37 + TDS 22 + BPJ 113 + SR 4), >= 2 siteready_audit_cta_click/matrix_bridge_click handoffs OR >= 2 TDS US affiliate_click events / >= 1 US order OR >= 1 E4 sourceradar_checkout_click / Creem order, with 0 search_empty regression on BPJ 'remove background' and W52 llms.txt rollover intact.",
+   "win": "Keep cross-engine authority bridges and 8/8 TDS quick-shop strips permanent; expand .us-quick-shop to where-to-buy.html and fake-check.html; wire Top-5 approved BPJ affiliate URLs once owner KYC completes.",
+   "lose": "If 14d AGI bridge clicks == 0 after >= 30 AGI external visits, move WooCommerce Rescue CTA inline above fold; if TDS 8/8 brand pages yield 0 clicks after >= 30 Google US visits, test single flagship official box card inline above checklist copy.",
+   "source": "sites/agiscorecard/tools/build_home_focus.py:82; sites/buysomething/site/app.js; sites/buysomething/tools/gen_hts_teardowns.py; sites/thedollscout/scripts/collecting/build.mjs:62; sites/baipiaoji/lib/search-results.mjs; siteready-cloud-private:4c31482",
+   "status": "open",
+   "t0_2026-12-20": "07:00 Growth-CRO (opc-cro + surgeon-sourceradar-inline-checkout + surgeon-bpj-tds-monetizer + redteam-gatekeeper procedural checks cleared): shipped AGI->SiteReady (/woocommerce-ai-shopping-rescue, /benchmarks) & AGI->SourceRadar (/hts, /packs, /sourcing-margins, /landed-cost) bridges + SiteReady /llms.txt v2.1 & /llms-full.txt (4c31482), fixed E4 app.js inline checkout/CSV beacon & W52 rollover regex (221/221 TradeTwin, 73/73 MCP), expanded E3 TDS .us-quick-shop 3/8->8/8 EN brands (51/51 tests), fixed E5 BPJ EN 'remove background' search failure (10/10 tests) & verified 5 official affiliate program pages (0 fabricated IDs)."
   }
  ]
 }

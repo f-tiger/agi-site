@@ -683,9 +683,10 @@ def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]], sample_csv_href:
             out.append(bullet)
             replaced = True
         elif sample_csv_href and ln.startswith("- [Opportunity packs](") and sample_csv_href not in ln:
-            out.append(ln.replace(
-                "free sample at /packs/sample.json;",
+            out.append(re.sub(
+                r"free samples? at /packs/sample\.json(?: and /packs/sample-\d{4}-W\d{1,2}\.csv)?;",
                 f"free samples at /packs/sample.json and {sample_csv_href};",
+                ln,
             ))
         else:
             out.append(ln)
@@ -838,6 +839,14 @@ def selftest() -> int:
     assert bridge_ids == list(PRIORITY_BRIDGE_SLUGS), f"Bridge order mismatch: {bridge_ids}"
     zh_bridge = sync_margins_bridge("<main></main>", records, sample_csv_href, lang="zh")
     assert sample_csv_href in zh_bridge and "min-height:44px" in zh_bridge and "免费下载 10-SKU 样表 CSV" in zh_bridge
+    w51_llms = (
+        "- [Opportunity packs](https://source.agiscorecard.com/packs): free samples at /packs/sample.json and /packs/sample-2026-W51.csv; derived data only.\n"
+        "- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts): old.\n"
+    )
+    w52_llms = sync_llms_hts(w51_llms, records, "/packs/sample-2026-W52.csv")
+    assert "/packs/sample-2026-W52.csv" in w52_llms.splitlines()[0] and "W51" not in w52_llms, (
+        f"llms.txt Opportunity packs line failed W51->W52 rollover: {w52_llms}"
+    )
 
     print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs + {sample_csv_href} verified)")
     return 0

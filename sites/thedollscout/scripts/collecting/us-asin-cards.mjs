@@ -80,6 +80,19 @@ const QUICK_LABEL_BY_ID = Object.freeze({
   'sonny-angel-official-2': 'Sonny Angel Marine Box',
   'popmart-labubu-1': 'POP MART THE MONSTERS',
   'magnetic-case-3tier': '3-Tier Acrylic Case',
+  'popmart-dimoo-1': 'DIMOO Stories in the Cup',
+  'popmart-dimoo-2': 'DIMOO World × Disney Box',
+  'magnetic-case-stackable': 'Stackable 3-Tier Case',
+  'popmart-hirono-1': 'Hirono Echo Single Box',
+  'popmart-hirono-2': 'HIRONO Reshape Box',
+  'tiered-cupcake-figure-stand': '4-Tier Lineup Stand',
+  'jellycat-plush-1': 'Jellycat Bashful Bunny',
+  'jellycat-plush-2': 'Amuseables Rene Waffle',
+  'tall-plush-display-box': '7" Single Plush Case',
+  'popmart-molly-1': 'Space Molly Whole Set (9)',
+  'popmart-molly-2': 'Space Molly Single Box',
+  'popmart-skullpanda-1': 'SKULLPANDA Plush Box',
+  'popmart-skullpanda-2': 'SKULLPANDA Warmth Box',
 });
 
 const FIT_SPEC_BY_ID = Object.freeze({
