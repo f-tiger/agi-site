@@ -1,13 +1,14 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-20T05:28:42.046Z`
+- **Generated (UTC)**: `2026-12-20T15:30:10.304Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
 - **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
 
 ## Detected Defects (Prioritized)
 
-- None — all audited Web (`1440px`), Mobile (`375px`), and App WebView (`360px`) views + static/live configs passed cleanly.
+1. **[INFO] `SITEREADY_CLOUD_CHROME_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified
+2. **[INFO] `SITEREADY_CLOUD_STORE_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified
 
 ## Viewport Telemetry Matrix
 
@@ -17,8 +18,8 @@
 | `getecoback.com` | `home_de` | `mobile_web` | 0px | 84px | 0 | 0 | 0 | 7/1 | PASS |
 | `getecoback.com` | `home_de` | `app_webview_360` | 0px | 84px | 0 | 0 | 0 | 7/1 | PASS |
 | `thedollscout.com` | `home_en` | `desktop_web` | 0px | 92px | 0 | 0 | 0 | 11/0 | PASS |
-| `thedollscout.com` | `home_en` | `mobile_web` | 0px | 205px | 0 | 0 | 0 | 11/0 | PASS |
-| `thedollscout.com` | `home_en` | `app_webview_360` | 0px | 205px | 0 | 0 | 0 | 11/0 | PASS |
+| `thedollscout.com` | `home_en` | `mobile_web` | 0px | 148px | 0 | 0 | 0 | 11/0 | PASS |
+| `thedollscout.com` | `home_en` | `app_webview_360` | 0px | 148px | 0 | 0 | 0 | 11/0 | PASS |
 | `baipiaoji.com` | `home_zh` | `desktop_web` | 0px | 69px | 0 | 0 | 0 | 2/4 | PASS |
 | `baipiaoji.com` | `home_zh` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 2/4 | PASS |
 | `baipiaoji.com` | `home_zh` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 2/4 | PASS |

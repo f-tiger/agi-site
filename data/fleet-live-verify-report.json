@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:28:19.216765+00:00",
+  "generatedAt": "2026-12-20T15:29:45.144767+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -302,10 +302,10 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 87,
+        "dp_links": 93,
         "search_links": 17,
-        "total_amazon_links": 104,
-        "dp_coverage_pct": 83.65,
+        "total_amazon_links": 110,
+        "dp_coverage_pct": 84.55,
         "unique_asins": 35,
         "mcp_tool_count": 8,
         "per_page": {
@@ -318,11 +318,11 @@
             "sk": 8
           },
           "/brands/labubu.html": {
-            "dp": 6,
+            "dp": 9,
             "sk": 0
           },
           "/brands/sonny-angel.html": {
-            "dp": 6,
+            "dp": 9,
             "sk": 0
           },
           "/fake-check.html": {
@@ -370,7 +370,7 @@
         {
           "status": "PASS",
           "name": "tds_us_dp_coverage_ge_75pct",
-          "detail": "dp=87/104 (83.7%), unique_asins=35"
+          "detail": "dp=93/110 (84.5%), unique_asins=35"
         },
         {
           "status": "PASS",

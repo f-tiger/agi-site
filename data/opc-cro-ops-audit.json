@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T15:05:34Z",
+  "generated_at": "2026-12-20T15:30:13Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -74,10 +74,10 @@
       "dp_share_pct_28d": 18.8,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-20T05:28:42Z",
+        "generated_at": "2026-12-20T15:30:10Z",
         "live_video_count": 11,
         "unavailable_video_count": 7,
-        "total_views_tracked": 2018,
+        "total_views_tracked": 2019,
         "median_views": 122.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 629,
@@ -128,7 +128,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-20T05:28:42.046Z",
+    "generated_at": "2026-12-20T15:30:10.304Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
