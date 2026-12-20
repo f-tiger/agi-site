@@ -2,9 +2,9 @@
 
 > ⚠️ **[CIRCUIT BREAKER TRIPPED — OUTREACH PAUSED FOR REVIEW]** Campaign `pilot_990_v2_fasttrack` reached **30** sent emails with **0** `email_s30` conversions (status lookups + badge verifications + checkout/SiteReady clicks = 0). Outbound sending is automatically halted to protect the remaining **9** S-Tier founders. Review offer/copy positioning before resuming.
 
-- **Last 6h Check (UTC)**: `2026-12-20T03:43:12.349Z`
+- **Last 6h Check (UTC)**: `2026-12-20T04:51:00.650Z`
 - **CMO Diagnosis**: **OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming.**
-- **Automated Actions Executed**: `auto_healed_bpj_web3_watch_heartbeat`
+- **Automated Actions Executed**: `none_needed`
 
 ## 1. Verified Revenue vs. Checkout Intent (Strict Separation)
 
@@ -24,7 +24,7 @@
 
 | Stage | Count | Notes |
 | --- | --- | --- |
-| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 949 | Organic Feishu/Tencent-doc founder inflow |
+| New Real Tool Submissions (Last 24h / 7d / Total) | **live_edge** / **live_edge** / 950 | Organic Feishu/Tencent-doc founder inflow |
 | Post-Submit Receipt Views (`/biz/from-submit/view`) | 160 (Status lookups: 0 / Email S-30 clicks: 0) | Founders seeing 3-track post-submit or `?check=` card |
 | Live 1.5s Domain Preflight Scans (`/biz/preflight/ok`) | 0 | Auto-audited WCAG 2.2 AA & `/llms.txt` on founder URL |
 | Track 2: $0 Reverse-Badge Verified (`/biz/badge/verified`) | **0** | Live dofollow footer backlink verified -> 7d priority queue |
@@ -32,10 +32,10 @@
 | Auxiliary: SiteReady Free Preview Clicks (`/biz/siteready/click`) | 0 | Clicks to `siteready.agiscorecard.com/?url=` |
 | SiteReady Direct Web Scans (Total / Email S-30) | **0** (Email S-30 events: 0) | Zero-PII direct `siteready.agiscorecard.com` scans |
 | **Post-Submit Commercial CTR** | **0.00%** | Closed-window `(Badge + Sponsor + SiteReady) / Post-submit views` |
-| SiteReady Remote MCP Total External Calls | **1890** (CI excluded: 2880) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
-| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1725 | Registry indexers, crawler handshakes & session startups |
+| SiteReady Remote MCP Total External Calls | **1905** (CI excluded: 2903) | Bounded zero-PII counter (`io.github.f-tiger/siteready-ai`) |
+| ├─ MCP Handshake & Discovery (`initialize` + `tools/list`) | 1739 | Registry indexers, crawler handshakes & session startups |
 | ├─ MCP Actual Audit Tool Calls (`audit_*` + `preview_*` + `get_fix_*`) | **45** | Real audit / llms.txt / Fix-Pack tool invocations |
-| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1756, `user_agent:python_runtime`: 105, `user_agent:node_runtime`: 27, `user_agent:mcp_sdk`: 1, `client_info:mcp_sdk`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
+| └─ MCP Caller Signals (`byClientSignal`) | `unknown`: 1770, `user_agent:python_runtime`: 106, `user_agent:node_runtime`: 27, `user_agent:mcp_sdk`: 1, `client_info:mcp_sdk`: 1 | Self-declared `client_info:*` & `user_agent:*` heuristics |
 | S-Tier 1-to-1 Founder Outreach (`pilot_990_v2_fasttrack`) | Total Sent (All): **105** / V2 Sent: **30** / Remaining: **9** (Mode: `circuit_breaker_tripped_v2_30_zero_conversion`) | <=5/6h (<=15/day) + cross-campaign SHA-256 dedupe + 30-email 0-conv breaker |
 
 ## 3. 5-Engine Payment & Affiliate Rail Health

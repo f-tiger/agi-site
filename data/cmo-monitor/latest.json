@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:43:12.349Z",
+  "generatedAt": "2026-12-20T04:51:00.650Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,7 +42,7 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 949,
+      "totalReal": 950,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
@@ -65,23 +65,23 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1890,
-      "handshakeAndListCalls": 1725,
+      "externalUnverifiedCalls": 1905,
+      "handshakeAndListCalls": 1739,
       "actualAuditToolCalls": 45,
-      "unsupportedMethodCalls": 120,
-      "ciProbeCallsExcluded": 2880,
+      "unsupportedMethodCalls": 121,
+      "ciProbeCallsExcluded": 2903,
       "byTool": {
-        "initialize": 848,
-        "tools/list": 877,
-        "unsupported_method": 120,
+        "initialize": 857,
+        "tools/list": 882,
+        "unsupported_method": 121,
         "get_fix_pack_options": 18,
         "query_agentic_hardware_catalog": 6,
         "preview_llms_txt": 7,
         "audit_site_readiness": 14
       },
       "byClientSignal": {
-        "unknown": 1756,
-        "user_agent:python_runtime": 105,
+        "unknown": 1770,
+        "user_agent:python_runtime": 106,
         "user_agent:node_runtime": 27,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 1
@@ -110,9 +110,7 @@
     "auxRails": {
       "bpjWeb3WatchHealthy": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
+    "actionsTaken": [],
     "alerts": [],
     "warnings": []
   },
@@ -132,8 +130,6 @@
     "alreadySentTotal": 105,
     "remainingSTier": 9
   },
-  "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat"
-  ],
+  "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
 }
