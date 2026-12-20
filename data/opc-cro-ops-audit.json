@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T05:28:54Z",
+  "generated_at": "2026-12-20T13:01:42Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -14,7 +14,7 @@
     "p0_critical": 0,
     "p1_high": 3,
     "p2_medium": 0,
-    "info_optional_human_token": 2,
+    "info_optional_human_token": 0,
     "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
@@ -83,18 +83,7 @@
         "top_winner_views": 629,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [
-        {
-          "channel": "tiktok_api",
-          "status": "EXPIRED_INVALID_GRANT",
-          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
-        },
-        {
-          "channel": "youtube_oauth",
-          "status": "UPLOAD_ONLY_SCOPE",
-          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
-        }
-      ],
+      "channel_token_notes": [],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
@@ -177,32 +166,6 @@
         "sites/baipiaoji/functions/api/submit.js"
       ],
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
-    },
-    {
-      "id": "TOKEN_OPT_TIKTOK_REFRESH",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
-      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
-      "target_files": [
-        ".github/workflows/daily_ecoback_short.yml"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
-    },
-    {
-      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
-      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
-      "target_files": [
-        "ecoback_shorts/run_daily_short.py"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
   "gh_probe_checked": true
