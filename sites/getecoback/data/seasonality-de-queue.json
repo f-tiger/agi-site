@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-22",
+ "fetched": "2026-12-20",
  "geo": "DE",
  "basket": "DE-QUEUE",
  "timeframe": "today 5-y",
@@ -31,7 +31,7 @@
     "heizlüfter große räume",
     "mobile heizung"
    ],
-   "factor": 1.0002
+   "factor": 1.0003
   },
   {
    "terms": [
@@ -47,27 +47,27 @@
  "terms": [
   {
    "term": "heizlüfter",
-   "sep": 25.5,
-   "peak": 30.6,
+   "sep": 23.9,
+   "peak": 30.2,
    "peak_month": 11,
-   "winter_mean": 21.5,
-   "win_over_sep": 0.85
+   "winter_mean": 20.7,
+   "win_over_sep": 0.87
   },
   {
    "term": "heizkörper entlüften",
-   "sep": 3.6,
-   "peak": 6.4,
-   "peak_month": 10,
-   "winter_mean": 4.2,
+   "sep": 3.4,
+   "peak": 6.1,
+   "peak_month": 11,
+   "winter_mean": 3.9,
    "win_over_sep": 1.16
   },
   {
-   "term": "fenster beschlagen außen",
-   "sep": 0.7,
-   "peak": 2.0,
-   "peak_month": 10,
-   "winter_mean": 0.3,
-   "win_over_sep": 0.48
+   "term": "heizlüfter auto",
+   "sep": 0.3,
+   "peak": 1.9,
+   "peak_month": 11,
+   "winter_mean": 1.0,
+   "win_over_sep": 3.44
   },
   {
    "term": "akku heizlüfter",
@@ -75,63 +75,55 @@
    "peak": 1.8,
    "peak_month": 11,
    "winter_mean": 1.0,
-   "win_over_sep": 2.19
+   "win_over_sep": 2.09
   },
   {
-   "term": "heizlüfter auto",
-   "sep": 0.3,
-   "peak": 1.8,
-   "peak_month": 11,
-   "winter_mean": 1.0,
-   "win_over_sep": 3.08
+   "term": "fenster beschlagen außen",
+   "sep": 0.7,
+   "peak": 1.7,
+   "peak_month": 10,
+   "winter_mean": 0.2,
+   "win_over_sep": 0.32
   },
   {
    "term": "mobile heizung",
-   "sep": 1.4,
+   "sep": 1.3,
    "peak": 1.6,
    "peak_month": 11,
-   "winter_mean": 1.3,
-   "win_over_sep": 0.89
+   "winter_mean": 1.2,
+   "win_over_sep": 0.96
   },
   {
    "term": "infrarotheizung thermostat",
-   "sep": 1.2,
-   "peak": 1.3,
+   "sep": 1.1,
+   "peak": 1.2,
    "peak_month": 11,
-   "winter_mean": 0.9,
-   "win_over_sep": 0.74
+   "winter_mean": 0.8,
+   "win_over_sep": 0.72
   },
   {
    "term": "heizlüfter bad",
-   "sep": 1.3,
-   "peak": 1.3,
+   "sep": 1.1,
+   "peak": 1.1,
    "peak_month": 9,
-   "winter_mean": 0.6,
-   "win_over_sep": 0.5
+   "winter_mean": 0.7,
+   "win_over_sep": 0.6
   },
   {
    "term": "luftfeuchtigkeit messen",
-   "sep": 0.6,
-   "peak": 1.1,
-   "peak_month": 11,
-   "winter_mean": 0.9,
-   "win_over_sep": 1.49
-  },
-  {
-   "term": "infrarotheizung 20 qm",
-   "sep": 0.0,
-   "peak": 0.1,
-   "peak_month": 2,
-   "winter_mean": 0.0,
-   "win_over_sep": null
+   "sep": 0.5,
+   "peak": 0.9,
+   "peak_month": 1,
+   "winter_mean": 0.7,
+   "win_over_sep": 1.38
   },
   {
    "term": "beheizter wäscheständer",
    "sep": 0.0,
    "peak": 0.0,
-   "peak_month": 9,
+   "peak_month": 1,
    "winter_mean": 0.0,
-   "win_over_sep": 0.24
+   "win_over_sep": null
   },
   {
    "term": "heizlüfter riecht",
@@ -145,7 +137,15 @@
    "term": "heizlüfter große räume",
    "sep": 0.0,
    "peak": 0.0,
-   "peak_month": 4,
+   "peak_month": 1,
+   "winter_mean": 0.0,
+   "win_over_sep": null
+  },
+  {
+   "term": "infrarotheizung 20 qm",
+   "sep": 0.0,
+   "peak": 0.0,
+   "peak_month": 1,
    "winter_mean": 0.0,
    "win_over_sep": null
   }
