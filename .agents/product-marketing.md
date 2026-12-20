@@ -35,14 +35,17 @@ Every daily cycle (`MOSS-CEO` + `07:00 Growth-CRO`) classifies each of the 5 Act
   1. **FFmpeg + Playwright + Edge-TTS Visual Short-Code Bridge**: Burn persistent high-contrast `getecoback.com/go · Rechner #XX` capsule on Scenes 3–4 + generate instant static `/XX/` redirect + pin `#XX` atop `/go.html`; deduplicate candidate selection strictly by `status == "live"` so all 6 prime winter money guides stay covered at `17:00 UTC` (`1/day`).
   2. **Bing / DDG / Google.de `/dp/` Closing**: Upgrade remaining `/s?k=` search fallbacks on clicked German guides to 5-gate verified `/dp/<ASIN>?tag=ecoback-21` direct product cards (`>= 50%` `/dp/` click share target) + `EnWG § 20a` tariff CPA.
 
-### E2 · `siteready.agiscorecard.com` (EU Battery DPP Regulation 2023/1542 & BFSG WCAG 2.2 AA)
-- **Intended Buyer (ICP)**: Non-enterprise SMB / Mid-Market D2C hardware & e-commerce exporters (`CN/HK/US/UK` agile OEMs and `.eu` Shopify/WooCommerce brands selling E-bikes, portable power, or consumer electronics into the EU).
+### E2 · `siteready.agiscorecard.com` (Track 1: WooCommerce & Non-Shopify AI Shopping Rescue | Track 2: EU Battery DPP Regulation 2023/1542 & BFSG WCAG 2.2 AA)
+- **Intended Buyers (ICP)**:
+  1. **Beachhead A (Track 1 — Non-Shopify Storefronts & SEO/Web Agencies)**: WooCommerce, Shopware, Magento, PrestaShop, and custom D2C store owners (plus agencies managing 5–25 client stores) locked out of Google AI Mode (`UCP`) & ChatGPT Shopping (`ACP`) after Shopify enabled free native `/api/ucp/mcp`, or losing AI recommendations due to CDN WAF `403` bot blocks (`73%` prevalence) and JS-hidden prices (`60% -> 37%` pricing accuracy drop).
+  2. **Track 2 (Regulated EU Hardware Exporters)**: Non-enterprise SMB / Mid-Market D2C hardware & e-commerce exporters (`CN/HK/US/UK` agile OEMs and `.eu` Shopify/WooCommerce brands selling E-bikes, portable power, or consumer electronics into the EU).
+- **Customer-Language Positioning Rule**: Lead with concrete order-loss proof (*"Human Shopper View vs. AI Crawler View: WAF 403 block, hidden JS price, missing UCP/ACP feed vs Shopify peers"*), never raw protocol acronyms in primary headlines; falsifiable 30d Beachhead A gate: `>= 2` verified Creem `$9.90/$29/$99` orders (or `>= 5` verified external SVG badge embeds) within first `100` denoised human store scans.
 - **Value & Tripwire Pricing Ladder (Creem Live)**:
-  - **Free**: Instant live URL pre-check (`/check/<domain>`, `?url=` zero-input scan, ~35% automated WCAG 2.2 AA rule coverage disclaimer) + downloadable sample GS1 DPP bundle.
-  - **`$9.90` Impulse Tripwire (`starter`)**: Single-SKU Print-Ready CMYK K100 Vector GS1 QR + BFSG DOM Fix Pack (100% credited toward `$79` / `$499` upgrade).
+  - **Free**: Instant 10s live URL pre-check (`/`, `/woocommerce-ai-shopping-rescue`, `/check/<domain>`, `?url=` zero-input scan, Human-vs-AI-Crawler Split-View evidence, ~35% automated WCAG 2.2 AA rule coverage disclaimer) + downloadable sample GS1 DPP bundle.
+  - **`$9.90` Impulse Tripwire (`starter`) / `$29` Pro (5 domains) / `$99` Agency (25 domains)**: Instant `<8KB` no-code WooCommerce AI Shopping Rescue plugin (`siteready-ai-shopping-rescue.zip` publishing `/.well-known/ucp` & `?siteready_ai_feed=1` + SSR `Product`/`Offer` JSON-LD + zero-cookie AI referral hook) + Cloudflare WAF AI-search allowlist + 1-command Bing/ChatGPT IndexNow push kit + DE/EN BFSG § 14 DOM Fix Pack (Track 2 `$9.90` 100% credited toward `$79` / `$499` upgrade).
   - **`$79` Early-Bird Lock (`CREEM_SKU_LOCK_79`)** -> **`$499` Single-Line Passport (`CREEM_SKU_SINGLE_499` / `$420` upgrade)** -> **`$1,499` Pro Multi-SKU + BYOC Escape Hatch (`CREEM_SKU_PRO_1499` / `$1,420` upgrade)**.
 - **Self-Built / Open-Source Growth Loop**:
-  1. **Deterministic `<lastmod>` GSC Unfreeze**: Truthful static content timestamps in `sitemap.ts` + authority crawl bridges (`data-rsi-sr-bofu-bridge="1"`) from `agiscorecard.com`.
+  1. **Deterministic `<lastmod>` GSC Unfreeze**: Truthful static content timestamps in `sitemap.ts` (including `/woocommerce-ai-shopping-rescue`) + authority crawl bridges (`data-rsi-sr-bofu-bridge="1"`) from `agiscorecard.com`.
   2. **Silent Community Domain Harvester + 1-Touch UWG-Safe Outbound**: 6h HN/public feed harvester pre-warms `/check/<domain>`, submits IndexNow, filters out 22 giants & `DE_EU`, sends at most `1` neutral engineering report via Resend + D1 14d rolling self-healing governor.
 
 ### E3 · `thedollscout.com` (US Blind-Box Collector 3-Order Amazon Associates Keepalive)
