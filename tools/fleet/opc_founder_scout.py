@@ -495,7 +495,7 @@ def build_six_stage_flywheel(
     rail_alerts = rail_health_obj.get("alerts") or []
     fatal_payment_rail_down = any(
         rails.get(k) is False
-        for k in ("bpjDualRail990", "bpjWeb3WatchHealthy", "siteReadyPricingMd", "buySomethingCardCheckout")
+        for k in ("bpjDualRail990", "siteReadyPricingMd", "buySomethingCardCheckout")
     )
 
     # Scan CEO 15-minute deterministic human cash blockers

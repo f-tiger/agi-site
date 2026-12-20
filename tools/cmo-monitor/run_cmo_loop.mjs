@@ -511,8 +511,11 @@ export async function collectD1FunnelMetrics({
 export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = fetch } = {}) {
   const actionsTaken = [];
   const alerts = [];
+  // Non-blocking findings on auxiliary rails (visible in reports, never fail the fleet gate).
+  const warnings = [];
 
-  // 1. BaiPiaoJi Dual-Rail Doctor + Web3 Auto-Heal
+  // 1. BaiPiaoJi checkout doctor. Owner directive 2026-12-20: Creem card is the REQUIRED
+  // primary rail; Web3 USDT is an optional auxiliary rail whose degradation is a warning.
   let bpjDoctor = null;
   try {
     const r = await fetchImpl('https://baipiaoji.com/api/ads?doctor=1', {
@@ -548,22 +551,25 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
         });
         if (r2.ok) bpjDoctor = await r2.json();
       } else {
-        alerts.push(`bpj_web3_auto_heal_http_${healRes.status}`);
+        warnings.push(`bpj_web3_aux_auto_heal_http_${healRes.status}`);
       }
     } catch {
-      alerts.push('bpj_web3_auto_heal_failed');
+      warnings.push('bpj_web3_aux_auto_heal_failed');
     }
   }
 
+  // Required: BPJ $9.90 is sellable through the Creem card rail.
   const bpjHealthy = Boolean(
     bpjDoctor?.ok &&
       bpjDoctor?.selling &&
       bpjDoctor?.mode === 'live' &&
+      bpjDoctor?.card_provider === 'creem' &&
       bpjDoctor?.rails?.card &&
-      bpjDoctor?.rails?.wallet &&
       Number(bpjDoctor?.price_cents) === 990
   );
-  if (!bpjHealthy) alerts.push('bpj_dual_rail_doctor_degraded');
+  if (!bpjHealthy) alerts.push('bpj_creem_card_checkout_down');
+  const bpjWeb3AuxHealthy = Boolean(bpjDoctor?.rails?.wallet && bpjDoctor?.web3?.watch_healthy);
+  if (bpjDoctor && !bpjWeb3AuxHealthy) warnings.push('bpj_web3_aux_rail_degraded');
 
   // 2. SiteReady AI ($9.90 / $29 / $99 + /pricing.md + /api/mcp + agentready 301)
   let siteReadyHealthy = false;
@@ -667,8 +673,8 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
 
   return {
     rails: {
+      // Key kept for downstream compatibility; semantics = BPJ $9.90 sellable via Creem card.
       bpjDualRail990: bpjHealthy,
-      bpjWeb3WatchHealthy: Boolean(bpjDoctor?.web3?.watch_healthy),
       siteReadyPricingMd: siteReadyHealthy,
       siteReadyRemoteMcp: siteReadyMcpLive,
       agentReady301Consolidation: agentReady301Ok,
@@ -676,8 +682,12 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
       theDollScoutAmazonUs: tdsHealthy,
       buySomethingCardCheckout: buySomethingCardHealthy,
     },
+    auxRails: {
+      bpjWeb3WatchHealthy: bpjWeb3AuxHealthy,
+    },
     actionsTaken,
     alerts,
+    warnings,
   };
 }
 
@@ -1093,7 +1103,7 @@ export function renderScoreboardMarkdown(report) {
     '',
     '| Property / Rail | Status |',
     '| --- | --- |',
-    `| \`baipiaoji.com\` $9.90 Creem Card + 9.90 USDT Dual-Rail | **${badge(r.bpjDualRail990)}** (Web3 watch: \`${r.bpjWeb3WatchHealthy ? 'healthy' : 'unhealthy'}\`) |`,
+    `| \`baipiaoji.com\` $9.90 Creem Card (required) | **${badge(r.bpjDualRail990)}** (Web3 USDT aux, non-blocking: \`${report.railHealth?.auxRails?.bpjWeb3WatchHealthy ? 'healthy' : 'degraded'}\`) |`,
     `| \`siteready.agiscorecard.com/pricing.md\` ($9.90 / $29 / $99) | **${badge(r.siteReadyPricingMd)}** |`,
     `| \`siteready.agiscorecard.com/api/mcp\` (v1.0.0 Streamable-HTTP) | **${badge(r.siteReadyRemoteMcp)}** |`,
     `| \`agentready.agiscorecard.com\` 301 Consolidation (\`?url=\` passthrough) | **${badge(r.agentReady301Consolidation)}** |`,
@@ -1378,6 +1388,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       generatedAt: report.generatedAt,
       verifiedNetUsd: report.creem?.summary?.verifiedNetUsd ?? 0,
       alerts: report.railHealth?.alerts ?? [],
+      warnings: report.railHealth?.warnings ?? [],
       cmoDiagnosis: report.cmoDiagnosis,
     })
   );

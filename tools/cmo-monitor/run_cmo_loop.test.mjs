@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   WEB_FUNNEL_CLEAN_SINCE,
+  auditAndHealFleetRails,
   collectEdgeRuntimeD1Fallback,
   diagnoseNextBestAction,
   isMcpVersionAtLeastOne,
@@ -210,6 +211,7 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
           ok: true,
           selling: true,
           mode: 'live',
+          card_provider: 'creem',
           price_cents: 990,
           rails: { card: true, wallet: true },
           web3: { configured: true, enabled: true, watch_healthy: doctorCalls >= 2 },
@@ -382,4 +384,28 @@ test('collectEdgeRuntimeD1Fallback excludes pre-2026-12-12 E2E web funnel rows e
   assert.equal(res.siteReadyWeb7d.externalUnlocksOk, 0);
   assert.equal(res.siteReadyWeb7d.preCleanE2eRowsExcluded, 68);
   assert.equal(res.siteReadyMcp7d.actualAuditToolCalls, 36);
+});
+
+
+test('BPJ Creem card is the required rail; degraded Web3 USDT aux rail only warns (owner 2026-12-20)', async () => {
+  const doctor = (wallet, card = true) => ({
+    ok: true, selling: true, mode: 'live', card_provider: 'creem', price_cents: 990,
+    rails: { card, wallet },
+    web3: { configured: true, enabled: true, watch_healthy: wallet },
+  });
+  const mk = (body) => async (url) => {
+    const u = String(url);
+    if (u === 'https://baipiaoji.com/api/ads?doctor=1') return new Response(JSON.stringify(body), { status: 200 });
+    if (u === 'https://baipiaoji.com/api/ad-web3-watch') return new Response('{"ok":false}', { status: 503 });
+    return new Response('{}', { status: 404 });
+  };
+  const auxDown = await auditAndHealFleetRails({ adsWatchSecret: 'x'.repeat(40), fetchImpl: mk(doctor(false)) });
+  assert.equal(auxDown.rails.bpjDualRail990, true);
+  assert.equal(auxDown.auxRails.bpjWeb3WatchHealthy, false);
+  assert.ok(!auxDown.alerts.some((a) => a.startsWith('bpj_')));
+  assert.ok(auxDown.warnings.includes('bpj_web3_aux_rail_degraded'));
+  assert.ok(auxDown.warnings.includes('bpj_web3_aux_auto_heal_http_503'));
+  const cardDown = await auditAndHealFleetRails({ fetchImpl: mk(doctor(true, false)) });
+  assert.equal(cardDown.rails.bpjDualRail990, false);
+  assert.ok(cardDown.alerts.includes('bpj_creem_card_checkout_down'));
 });

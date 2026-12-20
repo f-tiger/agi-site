@@ -557,7 +557,7 @@ def audit_other_four_engines(
         + bpj_drafts
     )
     bpj_ctr = round((bpj_actions / bpj_views) * 100.0, 2) if bpj_views > 0 else 0.0
-    bpj_rail_ok = rails.get("bpjDualRail990", True) is not False and rails.get("bpjWeb3WatchHealthy", True) is not False
+    bpj_rail_ok = rails.get("bpjDualRail990", True) is not False  # Creem card required; Web3 USDT aux is non-blocking
     if not bpj_rail_ok:
         actions.append(
             _action(
@@ -566,7 +566,7 @@ def audit_other_four_engines(
                 engine="E5_baipiaoji",
                 leak_type="PAYMENT_CHECKOUT_FAILURE",
                 auto_owner="morning_cro_0700",
-                evidence="CMO rail bpjDualRail990 or bpjWeb3WatchHealthy is false.",
+                evidence="CMO rail bpjDualRail990 (BPJ $9.90 Creem card checkout) is false.",
                 concrete_fix="Repair BaiPiaoJi $29/$79 Creem or Web3 payment rail and verify live.",
                 target_files=["sites/baipiaoji/functions/api/"],
                 verification_cmd="node tools/cmo-monitor/run_cmo_loop.mjs --dry-run",

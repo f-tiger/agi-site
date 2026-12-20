@@ -14,6 +14,11 @@ Safety & Idempotency:
     preventing double-counting on interrupted retries.
   - Deletes raw rows in bounded chunks (`--batch-size`, default 3000) to avoid large
     transactions, locks, or write amplification.
+  - Enforces a GLOBAL per-run D1 write budget (`--max-rows-per-run`, default 30000).
+    Every deleted row counts against the account-wide daily D1 `rows_written` quota
+    (Workers Free: 100k/day). On 2026-12-19 an unbounded backlog prune wrote ~440k rows,
+    tripped `database_limit`, and took down order watchers and the BPJ payment-watch
+    heartbeat across eco/agi/tds/bpj. The budget keeps TTL well below the live-write headroom.
 
 Usage:
   python3 tools/fleet/d1_ttl_archive.py --selftest
@@ -333,6 +338,7 @@ def archive_spec(
     batch_size: int = 3000,
     max_days: int = 30,
     today_utc: dt.date | None = None,
+    max_rows: int | None = None,
 ) -> dict[str, Any]:
     assert_spec_safe(spec)
     cutoff = cutoff_date_str(spec.retention_days, today_utc)
@@ -366,9 +372,14 @@ def archive_spec(
         "rows_deleted": 0,
         "after_rows": before_count,
         "mode": "apply" if apply else "dry_run",
+        "write_budget_rows": max_rows,
+        "stopped_by_write_budget": False,
     }
 
     if not apply or not expired_days:
+        return report
+    if max_rows is not None and max_rows <= 0:
+        report["stopped_by_write_budget"] = True
         return report
 
     exec_sql(spec.db_id, spec.archive_ddl, [])
@@ -376,6 +387,9 @@ def archive_spec(
     total_deleted = 0
     days_done = 0
     for day_val in expired_days:
+        if max_rows is not None and total_deleted >= max_rows:
+            report["stopped_by_write_budget"] = True
+            break
         # Idempotency guard: only run rollup if this UTC day is not yet archived
         arch_check, _ = exec_sql(
             spec.db_id,
@@ -396,14 +410,20 @@ def archive_spec(
         else:
             key_col = "id" if spec.delete_mode == "id" else "rowid"
             for _ in range(100):
+                if max_rows is not None and total_deleted >= max_rows:
+                    report["stopped_by_write_budget"] = True
+                    break
+                chunk = batch_size if max_rows is None else max(1, min(batch_size, max_rows - total_deleted))
                 _, chg = exec_sql(
                     spec.db_id,
                     f"DELETE FROM {spec.table} WHERE {key_col} IN (SELECT {key_col} FROM {spec.table} WHERE {spec.date_col} = ? LIMIT ?)",
-                    [day_val, batch_size],
+                    [day_val, chunk],
                 )
                 total_deleted += chg
-                if chg < batch_size:
+                if chg < chunk:
                     break
+            if report["stopped_by_write_budget"]:
+                break
         days_done += 1
 
     after_rows, _ = exec_sql(spec.db_id, f"SELECT COUNT(*) AS n FROM {spec.table}", [])
@@ -509,6 +529,26 @@ def run_selftest() -> int:
         res2 = archive_spec(spec, local_exec, apply=True, batch_size=2, max_days=10, today_utc=today)
         assert res2["rows_deleted"] == 0, f"Expected idempotent 0 deletes on rerun: {res2}"
 
+    # 5. Global write budget must stop deletion at the cap (2026-12-19 database_limit regression)
+    bc = sqlite3.connect(":memory:")
+    bc.row_factory = sqlite3.Row
+    hits_spec = next(s for s in SPECS if s.db_name == "baipiaoji-hits" and s.table == "hits")
+    bc.execute("CREATE TABLE hits (id INTEGER PRIMARY KEY AUTOINCREMENT, d TEXT NOT NULL, path TEXT NOT NULL, lang TEXT, country TEXT, ref TEXT, ev TEXT DEFAULT '')")
+    bc.executemany("INSERT INTO hits (d, path) VALUES (?, '/')", [("2026-09-0%d" % (i % 5 + 1),) for i in range(50)])
+    bc.commit()
+
+    def budget_exec(db_id: str, sql: str, params: list[Any]) -> tuple[list[dict[str, Any]], int]:
+        cur = bc.execute(sql, params)
+        rows = [dict(r) for r in cur.fetchall()] if cur.description else []
+        bc.commit()
+        return rows, cur.rowcount if cur.rowcount and cur.rowcount > 0 else 0
+
+    if hits_spec.delete_mode != "day":
+        rb = archive_spec(hits_spec, budget_exec, apply=True, batch_size=4, max_days=10, today_utc=today, max_rows=7)
+        assert rb["rows_deleted"] <= 7 and rb["stopped_by_write_budget"], f"write budget not enforced: {rb}"
+    r0 = archive_spec(hits_spec, budget_exec, apply=True, batch_size=4, max_days=10, today_utc=today, max_rows=0)
+    assert r0["rows_deleted"] == 0 and r0["stopped_by_write_budget"], f"zero budget must be a no-op: {r0}"
+
     print(f"PASS d1_ttl_archive selftest ({len(SPECS)} table specs, protected-table guard, WITHOUT ROWID, rollup parity, idempotent rerun)")
     return 0
 
@@ -528,6 +568,7 @@ def run_via_workers(
     apply: bool = False,
     batch_size: int = 3000,
     max_days: int = 25,
+    max_rows: int = 30000,
 ) -> list[dict[str, Any]]:
     targets = [(db, url) for db, url in WORKER_ENDPOINTS if not db_filter or db == db_filter]
     if not targets:
@@ -537,9 +578,14 @@ def run_via_workers(
         "dry_run": not bool(apply),
         "batch_size": batch_size,
         "max_days": max_days,
+        "max_rows": max_rows,
     }).encode("utf-8")
     all_results: list[dict[str, Any]] = []
+    spent = 0
     for db_name, url in targets:
+        if apply and spent >= max_rows:
+            all_results.append({"db": db_name, "skipped": "write_budget_reached", "rows_deleted": 0, "write_budget_rows": max_rows})
+            continue
         req = urllib.request.Request(
             url,
             data=payload,
@@ -561,7 +607,9 @@ def run_via_workers(
             raise RuntimeError(f"Worker TTL HTTP {err.code} on {db_name} ({url}): {detail}") from err
         if not body.get("ok"):
             raise RuntimeError(f"Worker TTL failed on {db_name}: {body}")
-        all_results.extend(body.get("results") or [])
+        db_results = body.get("results") or []
+        spent += sum(int(r.get("rows_deleted") or 0) for r in db_results)
+        all_results.extend(db_results)
     return all_results
 
 
@@ -574,6 +622,7 @@ def main() -> int:
     ap.add_argument("--transport", choices=["auto", "worker", "cf-api"], default="auto")
     ap.add_argument("--batch-size", type=int, default=3000, help="Max rows per DELETE chunk")
     ap.add_argument("--max-days-per-table", type=int, default=35, help="Max expired UTC days processed per table per run")
+    ap.add_argument("--max-rows-per-run", type=int, default=30000, help="Global D1 rows_written budget for deletes in this run (account quota guard)")
     args = ap.parse_args()
 
     if args.selftest:
@@ -590,6 +639,7 @@ def main() -> int:
             apply=bool(args.apply and not args.dry_run),
             batch_size=max(200, min(args.batch_size, 5000)),
             max_days=max(1, min(args.max_days_per_table, 60)),
+            max_rows=max(0, min(args.max_rows_per_run, 60000)),
         )
         print(json.dumps({"ok": True, "transport": "worker", "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
         return 0
@@ -602,16 +652,19 @@ def main() -> int:
     exec_sql = make_cf_executor(account_id, api_token)
 
     results = []
+    budget = max(0, min(args.max_rows_per_run, 60000))
+    spent = 0
     for spec in selected:
-        results.append(
-            archive_spec(
-                spec,
-                exec_sql,
-                apply=bool(args.apply and not args.dry_run),
-                batch_size=max(200, min(args.batch_size, 10000)),
-                max_days=max(1, min(args.max_days_per_table, 180)),
-            )
+        res = archive_spec(
+            spec,
+            exec_sql,
+            apply=bool(args.apply and not args.dry_run),
+            batch_size=max(200, min(args.batch_size, 10000)),
+            max_days=max(1, min(args.max_days_per_table, 180)),
+            max_rows=budget - spent,
         )
+        spent += int(res.get("rows_deleted") or 0)
+        results.append(res)
     print(json.dumps({"ok": True, "transport": "cf-api", "token_env": token_env, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "results": results}, indent=2))
     return 0
 

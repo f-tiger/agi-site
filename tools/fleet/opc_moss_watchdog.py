@@ -543,7 +543,7 @@ def audit_infra_and_workflows(
 ) -> dict[str, Any]:
     rails = ((cmo.get("railHealth") or {}).get("rails")) or {}
     degraded_rails = sorted([k for k, ok in rails.items() if ok is False])
-    fatal_keys = ("bpjDualRail990", "bpjWeb3WatchHealthy", "siteReadyPricingMd", "buySomethingCardCheckout")
+    fatal_keys = ("bpjDualRail990", "siteReadyPricingMd", "buySomethingCardCheckout")  # BPJ Web3 USDT is a non-blocking aux rail (owner 2026-12-20)
     fatal_payment_rail_down = any(rails.get(k) is False for k in fatal_keys)
 
     totals = verify.get("totals") or {}
