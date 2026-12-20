@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T14:05:34Z",
+  "generated_at": "2026-12-20T16:20:28Z",
   "latest_episode_id": "ep-2026-12-20",
   "episodes_recorded": 12,
   "t7_resolved_episodes": 5,
@@ -227,22 +227,16 @@
       }
     }
   },
-  "l1_ci_gate_summary": {
-    "ok": true,
-    "passed_tasks": 40,
-    "total_tasks": 40,
-    "weighted_score_pct": 100.0,
-    "fatal_failures": []
-  },
+  "l1_ci_gate_summary": null,
   "casebook_summary": {
-    "total_cases": 22,
+    "total_cases": 23,
     "industry_cases": 10,
-    "internal_cases": 12,
+    "internal_cases": 13,
     "pending_candidates": 4,
     "top_reminders_for_next_cycle": {
-      "total_cases_indexed": 22,
+      "total_cases_indexed": 23,
       "industry_pull_count": 10,
-      "internal_floor_count": 12,
+      "internal_floor_count": 13,
       "industry_pull_reminders": [
         {
           "case_id": "IND-GEO-001",
@@ -289,19 +283,173 @@
           "markdown_ref": "docs/opc-casebook/internal/CASE-OPS-001.md"
         },
         {
-          "case_id": "CASE-BOT-002",
+          "case_id": "CASE-OPS-002",
           "track": "internal",
-          "archetype": "BOT_ILLUSION",
-          "title": "SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)",
+          "archetype": "SILENT_FAILURE",
+          "title": "D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar",
           "engines": [
-            "E2_siteready"
+            "E2_siteready",
+            "E5_baipiaoji",
+            "E1_getecoback",
+            "FLEET"
           ],
-          "quantified_benchmark": "0/50 verified IDE client calls; 91%+ of total calls were initialize/tools/list handshakes.",
-          "actionable_pull_or_rule": "Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.",
-          "applicability_constraints": "Preserve server-side MCP observability and honest client_signal classification (AGENTS.md 2026-11-27).",
-          "markdown_ref": "docs/opc-casebook/internal/CASE-BOT-002.md"
+          "quantified_benchmark": "Cap TTL prune batches <=30k/run; resolve cloud SaaS checks via gh:f-tiger/siteready-cloud-private/* (never deleting ratchets); attach weekly cron '0 4 * * 1' to deploy-buysomething.yml + RATCHET-034/035.",
+          "actionable_pull_or_rule": "Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.",
+          "applicability_constraints": "Never relax ratchets or drop heartbeat freshness checks to clear red CI; restore the actual verification path and schedule.",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-OPS-002.md"
         }
       ]
+    }
+  },
+  "v3_furnace_telemetry": {
+    "framework_repo": "f-tiger/evolutionary-furnace",
+    "evaluated_at": "2026-12-20T16:20:27Z",
+    "exposure_clock_hard_gate": {
+      "b_min_14d": 15.0,
+      "locked_distribution_only_engines": [
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar"
+      ],
+      "fast_clock_pipe_repair_engines": [],
+      "unlocked_conversion_engines": [
+        "E1_getecoback_de_au",
+        "E5_baipiaoji"
+      ],
+      "by_engine": {
+        "E1_getecoback_de_au": {
+          "engine_id": "E1_getecoback_de_au",
+          "b_eff_14d": 30.5,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 2.033,
+          "snr": 0.8127,
+          "normalized_descent_efficiency": 0.3207,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
+          "forbid_micro_cro_tweaks": false,
+          "reason": "Exposure-Clock unlocked (B_eff=30.5 >= B_min=15.0, SNR=0.8127): authorized for conversion-closing and trust-region policy evolution."
+        },
+        "E2_siteready_b2b": {
+          "engine_id": "E2_siteready_b2b",
+          "b_eff_14d": 0.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.0,
+          "snr": 0.0,
+          "normalized_descent_efficiency": 0.0,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=0.0 < B_min=15.0, SNR=0.0000): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E3_thedollscout_us": {
+          "engine_id": "E3_thedollscout_us",
+          "b_eff_14d": 11.5,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.767,
+          "snr": 0.3064,
+          "normalized_descent_efficiency": 0.1686,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=11.5 < B_min=15.0, SNR=0.3064): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E4_buysomething_sourceradar": {
+          "engine_id": "E4_buysomething_sourceradar",
+          "b_eff_14d": 4.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.267,
+          "snr": 0.1066,
+          "normalized_descent_efficiency": 0.0694,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=4.0 < B_min=15.0, SNR=0.1066): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E5_baipiaoji": {
+          "engine_id": "E5_baipiaoji",
+          "b_eff_14d": 66.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 4.4,
+          "snr": 1.7587,
+          "normalized_descent_efficiency": 0.4541,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
+          "forbid_micro_cro_tweaks": false,
+          "reason": "Exposure-Clock unlocked (B_eff=66.0 >= B_min=15.0, SNR=1.7587): authorized for conversion-closing and trust-region policy evolution."
+        }
+      }
+    },
+    "two_tier_ratchet_governance": {
+      "hard_count": 20,
+      "soft_count": 19,
+      "unclassified_count": 0,
+      "unclassified_ids": [],
+      "stale_soft_due_count": 0,
+      "stale_soft_due": [],
+      "soft_limit": 60,
+      "ossification_risk": false
+    },
+    "flywheel_bc_kpi": {
+      "by_engine": {
+        "E1_getecoback_de_au": {
+          "engine_id": "E1_getecoback_de_au",
+          "stock_unit": "verified_user_shared_calc_or_backlinks",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 61.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E2_siteready_b2b": {
+          "engine_id": "E2_siteready_b2b",
+          "stock_unit": "verified_oss_installs_or_public_report_shares",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 0.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E3_thedollscout_us": {
+          "engine_id": "E3_thedollscout_us",
+          "stock_unit": "verified_collector_backlinks_or_shares",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 23.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E4_buysomething_sourceradar": {
+          "engine_id": "E4_buysomething_sourceradar",
+          "stock_unit": "verified_external_tariff_dataset_citations",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 8.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E5_baipiaoji": {
+          "engine_id": "E5_baipiaoji",
+          "stock_unit": "verified_reciprocal_svg_badges",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 132.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        }
+      },
+      "zero_flywheel_engines": [
+        "E1_getecoback_de_au",
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar",
+        "E5_baipiaoji"
+      ],
+      "supercritical_engines": []
     }
   },
   "benchmark_review_due": "2027-03-18"

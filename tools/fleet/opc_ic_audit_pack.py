@@ -94,6 +94,8 @@ def build_rsi_company_forensics(root_dir: str = ROOT) -> dict[str, Any]:
         "ratchet_ok": bool(ratchet_res.get("ok")),
         "ratchet_checked_rules": int(ratchet_res.get("total") or ratchet_res.get("checked_rules") or 0),
         "ratchet_failures": ratchet_res.get("failures") or [],
+        "ratchet_two_tier_hygiene": ratchet_res.get("two_tier_hygiene") or {},
+        "v3_furnace_gates": (mem_doc.get("v3_furnace_gates") or {}) if isinstance(mem_doc, dict) else {},
         "top_1_pain_id": top_pain.get("pain_id"),
         "top_1_cash_ev_score": top_pain.get("cash_ev_score"),
         "resolved_in_code": pain_doc.get("resolved_in_code") or [],
@@ -102,8 +104,9 @@ def build_rsi_company_forensics(root_dir: str = ROOT) -> dict[str, Any]:
         "phase_state": (mem_doc.get("phase_state") or {}) if isinstance(mem_doc, dict) else {},
         "ic_rsi_guard_rule": (
             "If ratchet_ok is False, IC MUST block Grade A and mandate immediate ratchet restoration. "
-            "Never assign resolved_in_code or deferred_open_bet_cooldown items in mandatory_next_focus; "
-            "require expected_14d_human_exposures >= 15 on every new commercial bet."
+            "Enforce V3 Exposure-Clock Hard Gate: forbid micro-UI/copy/button CRO tweaks on engines locked in "
+            "DISTRIBUTION_AND_STOCK_ONLY (B_eff < B_min), flag ratchet ossification when soft rules exceed review_after, "
+            "audit flywheel b_c_per_100_humans, and never assign resolved_in_code or deferred_open_bet_cooldown items."
         ),
     }
 

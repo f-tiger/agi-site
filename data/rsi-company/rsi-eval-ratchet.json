@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
-  "description": "Monotonic RSI Self-Verification Ratchet — every post-mortem defect or shipped cash-closing marker becomes a permanent non-relaxable invariant.",
-  "updated_at": "2026-12-19T06:15:00Z",
+  "schema_version": 2,
+  "description": "Two-Tier Monotonic RSI Self-Verification Ratchet (V3 Evolutionary Furnace) — immutable `hard` constitutional/security/anti-bot invariants + quarterly-reviewed `soft` operational ratchets (`review_after`) to prevent ratchet ossification.",
+  "updated_at": "2026-12-20T16:19:31Z",
   "rules": [
     {
       "rule_id": "RATCHET-001",
@@ -10,7 +10,9 @@
       "file": "sites/getecoback/site/en/guide/best-portable-air-conditioner-italy.html",
       "check_type": "must_not_contain",
       "pattern": "N90",
-      "rationale": "Cycle #1 post-mortem: global EB_PROFILE DP map must never leak stale N90 substring onto protected Italy guide."
+      "rationale": "Cycle #1 post-mortem: global EB_PROFILE DP map must never leak stale N90 substring onto protected Italy guide.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-002",
@@ -19,7 +21,9 @@
       "file": "sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.html",
       "check_type": "must_not_contain",
       "pattern": "<!--EB_TOPPICK-->",
-      "rationale": "Cycle #1 post-mortem: build_uk_opportunities.py must keep protected UK upkeep route free of EB_TOPPICK."
+      "rationale": "Cycle #1 post-mortem: build_uk_opportunities.py must keep protected UK upkeep route free of EB_TOPPICK.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-003",
@@ -28,7 +32,9 @@
       "file": "sites/buysomething/site/app.js",
       "check_type": "must_contain",
       "pattern": "/api/creem/checkout?sku=pack",
-      "rationale": "Preserve 0-hop direct server-side Creem $29 checkout inside SourceRadar SKU modal for 269s ChatGPT importers."
+      "rationale": "Preserve 0-hop direct server-side Creem $29 checkout inside SourceRadar SKU modal for 269s ChatGPT importers.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-004",
@@ -37,7 +43,9 @@
       "file": "sites/agiscorecard/index.html",
       "check_type": "must_contain",
       "pattern": "data-rsi-sr-bofu-bridge=\"1\"",
-      "rationale": "Preserve Round 1 authority crawl bridge from agiscorecard.com to SiteReady 4 BOFU money checkers."
+      "rationale": "Preserve Round 1 authority crawl bridge from agiscorecard.com to SiteReady 4 BOFU money checkers.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-005",
@@ -46,7 +54,9 @@
       "file": "sites/baipiaoji/scripts/build.mjs",
       "check_type": "must_contain",
       "pattern": "data-rsi-bpj-proof=\"1\"",
-      "rationale": "Preserve Round 2 verified 28d external referral & /go/* click-out proof on BaiPiaoJi $29/$79 Track 4 cards."
+      "rationale": "Preserve Round 2 verified 28d external referral & /go/* click-out proof on BaiPiaoJi $29/$79 Track 4 cards.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-006",
@@ -55,7 +65,9 @@
       "file": "sites/baipiaoji/lib/search-results.mjs",
       "check_type": "must_contain",
       "pattern": "lovable:",
-      "rationale": "Preserve Round 2 2026 MCP/Agent/Builder bilingual search synonym expansion."
+      "rationale": "Preserve Round 2 2026 MCP/Agent/Builder bilingual search synonym expansion.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-007",
@@ -64,7 +76,9 @@
       "file": ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
       "check_type": "must_contain",
       "pattern": "[deploy]",
-      "rationale": "Round 2 CI post-mortem: deploy-baipiaoji.yml skips push deployment unless head commit contains [deploy]."
+      "rationale": "Round 2 CI post-mortem: deploy-baipiaoji.yml skips push deployment unless head commit contains [deploy].",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-008",
@@ -73,7 +87,8 @@
       "file": "docs/opc-rainmaker-automation.md",
       "check_type": "must_contain",
       "pattern": "opc_rsi_pain_miner.py",
-      "rationale": "21:00 Rainmaker daily automation must run V33.2 RSI pain miner so resolved_in_code and 7d cooldown locks embed into playbook."
+      "rationale": "21:00 Rainmaker daily automation must run V33.2 RSI pain miner so resolved_in_code and 7d cooldown locks embed into playbook.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-009",
@@ -82,7 +97,8 @@
       "file": "docs/opc-ic-supervisor-automation.md",
       "check_type": "must_contain",
       "pattern": "rsi_company_forensics",
-      "rationale": "22:00 IC Supervisor daily automation must audit RSI monotonic ratchet and open-bet cooldowns."
+      "rationale": "22:00 IC Supervisor daily automation must audit RSI monotonic ratchet and open-bet cooldowns.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-010",
@@ -91,7 +107,8 @@
       "file": "docs/opc-daily-automation.md",
       "check_type": "must_contain",
       "pattern": "rsi-ceo-orchestrator",
-      "rationale": "07:00 Morning CRO daily automation must load rsi-ceo-orchestrator and inherit v2+ evolved company subagents."
+      "rationale": "07:00 Morning CRO daily automation must load rsi-ceo-orchestrator and inherit v2+ evolved company subagents.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-011",
@@ -100,7 +117,8 @@
       "file": "docs/opc-moss-ceo-automation.md",
       "check_type": "must_contain",
       "pattern": "严禁向董事长发送手工回帖作业",
-      "rationale": "Chairman directive: never push non-automatable manual Reddit/HN reply homework to Telegram; convert discovered domains automatically via /check/<domain> IndexNow & UWG-safe lead pipeline."
+      "rationale": "Chairman directive: never push non-automatable manual Reddit/HN reply homework to Telegram; convert discovered domains automatically via /check/<domain> IndexNow & UWG-safe lead pipeline.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-012",
@@ -109,7 +127,8 @@
       "file": "tools/fleet-analytics/business.mjs",
       "check_type": "must_contain",
       "pattern": "ci_audit",
-      "rationale": "Net-funnel GA4 guard must permanently block ?ci_audit=1 and headless Playwright probes from contaminating production analytics."
+      "rationale": "Net-funnel GA4 guard must permanently block ?ci_audit=1 and headless Playwright probes from contaminating production analytics.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-013",
@@ -118,7 +137,9 @@
       "file": "sites/baipiaoji/scripts/build.mjs",
       "check_type": "must_contain",
       "pattern": "annotateResponsiveTables",
-      "rationale": "Wide comparison tables across baipiaoji.com must always receive build-time data-label attributes for <768px vertical-card adaptation."
+      "rationale": "Wide comparison tables across baipiaoji.com must always receive build-time data-label attributes for <768px vertical-card adaptation.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-014",
@@ -127,7 +148,9 @@
       "file": "sites/baipiaoji/assets/site-shell.js",
       "check_type": "must_not_contain",
       "pattern": "fasttrack19",
-      "rationale": "Post-mortem SKU parity guard: submit drawer and fast-track CTAs must align with active live Creem SKU ($29 fasttrack29 / prod_5wDp6TvjQW1lnPSMG8yypV)."
+      "rationale": "Post-mortem SKU parity guard: submit drawer and fast-track CTAs must align with active live Creem SKU ($29 fasttrack29 / prod_5wDp6TvjQW1lnPSMG8yypV).",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-015",
@@ -136,7 +159,8 @@
       "file": "tools/fleet/opc_customer_ux_probe.mjs",
       "check_type": "must_contain",
       "pattern": "app_webview_360",
-      "rationale": "Multi-viewport Customer UX auditor must permanently inspect Desktop 1440px, Mobile Web 375px, and In-App WebView 360px."
+      "rationale": "Multi-viewport Customer UX auditor must permanently inspect Desktop 1440px, Mobile Web 375px, and In-App WebView 360px.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-016",
@@ -145,7 +169,8 @@
       "file": "docs/opc-moss-ceo-automation.md",
       "check_type": "must_contain",
       "pattern": "opc_customer_ux_audit.py",
-      "rationale": "MOSS-CEO must autonomously run Web/Mobile/App-WebView customer UX audits and cloud provisioning without waiting on manual Chairman screenshots."
+      "rationale": "MOSS-CEO must autonomously run Web/Mobile/App-WebView customer UX audits and cloud provisioning without waiting on manual Chairman screenshots.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-017",
@@ -154,7 +179,8 @@
       "file": "docs/opc-ic-supervisor-automation.md",
       "check_type": "must_contain",
       "pattern": "opc_customer_ux_audit.py",
-      "rationale": "22:00 IC Supervisor must audit customer UX/mobile/config-drift findings and forbid rubber-stamp Grade A while P0 UX defects remain open."
+      "rationale": "22:00 IC Supervisor must audit customer UX/mobile/config-drift findings and forbid rubber-stamp Grade A while P0 UX defects remain open.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-018",
@@ -163,7 +189,8 @@
       "file": "docs/opc-daily-automation.md",
       "check_type": "must_contain",
       "pattern": "opc_customer_ux_audit.py",
-      "rationale": "07:00 Morning CRO must run multi-viewport Web/Mobile/App-WebView UX checks before & after UI ships and auto-provision Cloudflare/Creem configs."
+      "rationale": "07:00 Morning CRO must run multi-viewport Web/Mobile/App-WebView UX checks before & after UI ships and auto-provision Cloudflare/Creem configs.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-019",
@@ -172,7 +199,8 @@
       "file": ".agents/product-marketing.md",
       "check_type": "must_contain",
       "pattern": "FUNNEL_STAGE_GATE_V34",
-      "rationale": "Single source of truth for Stage 0/1/2 funnel routing, 1-Touch Cold Outbound Law, and zero-human-grind growth loops."
+      "rationale": "Single source of truth for Stage 0/1/2 funnel routing, 1-Touch Cold Outbound Law, and zero-human-grind growth loops.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-020",
@@ -181,7 +209,9 @@
       "file": "sites/thedollscout/collector-assets/shopping-contract.mjs",
       "check_type": "must_contain",
       "pattern": "'/series/'",
-      "rationale": "Never again drop affiliate_click beacons across TheDollScout /series/* blind-box collector pages."
+      "rationale": "Never again drop affiliate_click beacons across TheDollScout /series/* blind-box collector pages.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-021",
@@ -190,7 +220,9 @@
       "file": "ecoback_shorts/run_daily_short.py",
       "check_type": "must_contain",
       "pattern": "live_pub_counts",
-      "rationale": "Shorts topic deduplication must count live videos only so historical unavailable uploads never blacklist prime winter money guides."
+      "rationale": "Shorts topic deduplication must count live videos only so historical unavailable uploads never blacklist prime winter money guides.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-022",
@@ -199,7 +231,9 @@
       "file": "ecoback_shorts/hybrid_renderer.py",
       "check_type": "must_contain",
       "pattern": "Rechner #",
-      "rationale": "FFmpeg Shorts renderer must burn bottom-safe getecoback.com/go · Rechner #XX visual short-code bridge."
+      "rationale": "FFmpeg Shorts renderer must burn bottom-safe getecoback.com/go · Rechner #XX visual short-code bridge.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-023",
@@ -208,7 +242,8 @@
       "file": "sites/baipiaoji/scripts/build.mjs",
       "check_type": "must_contain",
       "pattern": "CRAWL_BUDGET_NOINDEX",
-      "rationale": "Preserve SSRF-safe reciprocal badge gate and noindex,follow crawl-budget diet on zero-impression combinatoric tail permutations."
+      "rationale": "Preserve SSRF-safe reciprocal badge gate and noindex,follow crawl-budget diet on zero-impression combinatoric tail permutations.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-024",
@@ -217,7 +252,8 @@
       "file": "gh:f-tiger/siteready-cloud-private/apps/web/src/app/sitemap.ts",
       "check_type": "must_not_contain",
       "pattern": "const now = new Date()",
-      "rationale": "SiteReady core sitemap.ts (moved to private repo f-tiger/siteready-cloud-private after OSS split) must use deterministic STATIC_ROUTE_LASTMOD timestamps and never spoof per-request new Date()."
+      "rationale": "SiteReady core sitemap.ts (moved to private repo f-tiger/siteready-cloud-private after OSS split) must use deterministic STATIC_ROUTE_LASTMOD timestamps and never spoof per-request new Date().",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-025",
@@ -226,7 +262,9 @@
       "file": "sites/getecoback/src/worker.js",
       "check_type": "must_contain",
       "pattern": "\"shortcode_jump\"",
-      "rationale": "V34 deploy post-mortem: every custom first-party event fired by go.html (shortcode_jump) must be registered in EV_NAMES so check_events.py and /api/ev pass 100%."
+      "rationale": "V34 deploy post-mortem: every custom first-party event fired by go.html (shortcode_jump) must be registered in EV_NAMES so check_events.py and /api/ev pass 100%.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-026",
@@ -235,7 +273,9 @@
       "file": "sites/buysomething/site/packs.html",
       "check_type": "must_contain",
       "pattern": "href=\"/api/creem/checkout?sku=pack\" rel=\"nofollow\"",
-      "rationale": "MOSS 2026-12-19 surgery: packs.html #buyBtn must always render live 0-hop Creem checkout statically with rel=nofollow (never aria-disabled #)."
+      "rationale": "MOSS 2026-12-19 surgery: packs.html #buyBtn must always render live 0-hop Creem checkout statically with rel=nofollow (never aria-disabled #).",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-027",
@@ -244,7 +284,8 @@
       "file": "sites/buysomething/worker.js",
       "check_type": "must_contain",
       "pattern": "truthyFlag(\"ci_audit\")",
-      "rationale": "Red-Team Blocker 1 fix: /api/creem/checkout and hasQaFlag() must block ?ci_audit=1, bots, empty UA, and scrapers before calling Creem POST /v1/checkouts or logging creem_checkout_click."
+      "rationale": "Red-Team Blocker 1 fix: /api/creem/checkout and hasQaFlag() must block ?ci_audit=1, bots, empty UA, and scrapers before calling Creem POST /v1/checkouts or logging creem_checkout_click.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-028",
@@ -253,7 +294,8 @@
       "file": "sites/buysomething/site/robots.txt",
       "check_type": "must_contain",
       "pattern": "Disallow: /api/creem/",
-      "rationale": "Red-Team Blocker 1 fix: crawlers must never hit live Creem checkout creation endpoints across sitemap-indexed /hts/* pages."
+      "rationale": "Red-Team Blocker 1 fix: crawlers must never hit live Creem checkout creation endpoints across sitemap-indexed /hts/* pages.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-029",
@@ -262,7 +304,9 @@
       "file": "sites/getecoback/site/guide/luftbefeuchter-ratgeber.html",
       "check_type": "must_not_contain",
       "pattern": "Prime-Gratiszeitraum",
-      "rationale": "MOSS 2026-12-19 surgery: never show misleading Amazon Prime-Gratiszeitraum copy on links rewritten to /dp/B09T3K8HFN (TFA Dostmann Thermo-Hygrometer)."
+      "rationale": "MOSS 2026-12-19 surgery: never show misleading Amazon Prime-Gratiszeitraum copy on links rewritten to /dp/B09T3K8HFN (TFA Dostmann Thermo-Hygrometer).",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-030",
@@ -271,7 +315,9 @@
       "file": "tools/fleet-analytics/verify-live.mjs",
       "check_type": "must_contain",
       "pattern": "/check/example.com",
-      "rationale": "MOSS 2026-12-19 live verification fix: expand Next.js bracket route templates to real live sample paths so verify-live.mjs siteready validates all 21 public routes."
+      "rationale": "MOSS 2026-12-19 live verification fix: expand Next.js bracket route templates to real live sample paths so verify-live.mjs siteready validates all 21 public routes.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-031",
@@ -280,7 +326,8 @@
       "file": "AGENTS.md",
       "check_type": "must_contain",
       "pattern": "GA4-First Decision Mandate across MOSS + All 4 Houses",
-      "rationale": "Owner directive 2026-12-20: all 4 MOSS houses must inspect strictly-denoised GA4 truth and conversion probabilities before making priority or allocation decisions."
+      "rationale": "Owner directive 2026-12-20: all 4 MOSS houses must inspect strictly-denoised GA4 truth and conversion probabilities before making priority or allocation decisions.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-032",
@@ -289,7 +336,8 @@
       "file": "tools/fleet/opc_ga4_truth.py",
       "check_type": "must_contain",
       "pattern": "build_external_non_direct_filter",
-      "rationale": "Owner directive 2026-12-20: GA4 truth generator must rank by External Non-Direct Engaged Sessions and isolate the Direct+Windows+1920x1080 residual bot cluster."
+      "rationale": "Owner directive 2026-12-20: GA4 truth generator must rank by External Non-Direct Engaged Sessions and isolate the Direct+Windows+1920x1080 residual bot cluster.",
+      "tier": "hard"
     },
     {
       "rule_id": "RATCHET-033",
@@ -298,7 +346,9 @@
       "file": "tools/fleet-analytics/business.mjs",
       "check_type": "must_contain",
       "pattern": "sourceradar_checkout_click",
-      "rationale": "2026-12-20 GA4 forensics: SourceRadar had 235s ChatGPT dwell and 19 D1 events but 0 GA4 commercial events because business.mjs only whitelisted /tradetwin/*."
+      "rationale": "2026-12-20 GA4 forensics: SourceRadar had 235s ChatGPT dwell and 19 D1 events but 0 GA4 commercial events because business.mjs only whitelisted /tradetwin/*.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-034",
@@ -307,7 +357,9 @@
       "file": ".github/workflows/deploy-buysomething.yml",
       "check_type": "must_contain",
       "pattern": "cron: \"0 4 * * 1\"",
-      "rationale": "2026-12-20 Fleet heartbeat Step 26 post-mortem: SourceRadar recalls.json went 15d stale (>14d gate) because deploy-buysomething.yml had no weekly schedule cron."
+      "rationale": "2026-12-20 Fleet heartbeat Step 26 post-mortem: SourceRadar recalls.json went 15d stale (>14d gate) because deploy-buysomething.yml had no weekly schedule cron.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-035",
@@ -316,7 +368,9 @@
       "file": ".github/workflows/daily_ecoback_short.yml",
       "check_type": "must_contain",
       "pattern": "git reset --hard origin/main",
-      "rationale": "2026-12-19/20 daily_ecoback_short Step 13 post-mortem: regenerate go.html after resetting to latest origin/main inside the push retry loop to eliminate concurrent rebase conflicts."
+      "rationale": "2026-12-19/20 daily_ecoback_short Step 13 post-mortem: regenerate go.html after resetting to latest origin/main inside the push retry loop to eliminate concurrent rebase conflicts.",
+      "tier": "soft",
+      "review_after": "2027-03-20"
     },
     {
       "rule_id": "RATCHET-036",
@@ -325,7 +379,43 @@
       "file": "sites/getecoback/tools/build_go_hub.py",
       "check_type": "must_not_contain",
       "pattern": "(<!--EB_TRACK-->[\\s\\S]*?)</body>",
-      "rationale": "Red-Team P0 VETO catch: greedy EB_TRACK-to-body regex stacked 10x duplicate tracking scripts (11x page_view, 9x ?ci_audit=1 leak) in go.html, inflating ecoback-events D1 reads."
+      "rationale": "Red-Team P0 VETO catch: greedy EB_TRACK-to-body regex stacked 10x duplicate tracking scripts (11x page_view, 9x ?ci_audit=1 leak) in go.html, inflating ecoback-events D1 reads.",
+      "tier": "hard"
+    },
+    {
+      "rule_id": "RATCHET-037",
+      "tier": "hard",
+      "added_in_round": "v35-evolutionary-furnace-v3",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_rsi_evolution.py",
+      "check_type": "must_contain",
+      "pattern": "DISTRIBUTION_AND_STOCK_ONLY",
+      "rationale": "V3 Evolutionary Furnace Gate 1: when denoised B_eff < B_min, programmatically lock engine into DISTRIBUTION_AND_STOCK_ONLY and forbid micro-UI/copy/button CRO tweaks."
+    },
+    {
+      "rule_id": "RATCHET-038",
+      "tier": "hard",
+      "added_in_round": "v35-evolutionary-furnace-v3",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_eval_runner.py",
+      "check_type": "must_contain",
+      "pattern": "b_c_per_100_humans",
+      "rationale": "V3 Evolutionary Furnace Gate 3: eval scorecard must report first-class compounding flywheel stock KPI b_c_per_100_humans and regime per engine."
+    },
+    {
+      "rule_id": "RATCHET-039",
+      "tier": "hard",
+      "added_in_round": "v35-evolutionary-furnace-v3",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_ic_audit_pack.py",
+      "check_type": "must_contain",
+      "pattern": "v3_furnace_gates",
+      "rationale": "V3 Evolutionary Furnace Gate 2+1+3: 22:00 IC audit pack must inspect v3_furnace_gates and Two-Tier Ratchet ossification hygiene."
     }
-  ]
+  ],
+  "two_tier_policy": {
+    "hard": "Immutable constitutional, legal, security, anti-bot, and V3 Furnace invariant; never prunable.",
+    "soft": "Operational or page-specific post-mortem guard; enforced continuously and reviewed quarterly after `review_after` to prevent ossification.",
+    "soft_ossification_limit": 60
+  }
 }

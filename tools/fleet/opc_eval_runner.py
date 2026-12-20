@@ -889,6 +889,7 @@ def compute_online_scorecard(ci_report: dict[str, Any] | None = None) -> dict[st
             "pending_candidates": len(candidates.get("candidates") or []),
             "top_reminders_for_next_cycle": reminders,
         },
+        "v3_furnace_telemetry": (_read_json(DATA_DIR / "rsi-company" / "rsi-memory.json").get("v3_furnace_gates") or {}),
         "benchmark_review_due": targets.get("next_review_due"),
     }
 
@@ -978,6 +979,33 @@ def render_scorecard_markdown(sc: dict[str, Any]) -> str:
     lines.append("### Top-2 Internal Guardrail Reminders")
     for r in cb["top_reminders_for_next_cycle"]["internal_guardrail_reminders"]:
         lines.append(f"- **`{r['case_id']}`** ({r['title']}): {r['actionable_pull_or_rule']}")
+
+    v3 = sc.get("v3_furnace_telemetry") or {}
+    if v3:
+        exp_gate = v3.get("exposure_clock_hard_gate") or {}
+        rt_hyg = v3.get("two_tier_ratchet_governance") or {}
+        fw_kpi = v3.get("flywheel_bc_kpi") or {}
+        lines.extend(
+            [
+                "",
+                "## 6. V3 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Testbed #1)",
+                "",
+                f"- **Two-Tier Ratchet Hygiene**: `hard={rt_hyg.get('hard_count', 0)}` immutable / `soft={rt_hyg.get('soft_count', 0)}` prunable / `stale_due={rt_hyg.get('stale_soft_due_count', 0)}` / `ossification_risk={rt_hyg.get('ossification_risk', False)}`.",
+                f"- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `{exp_gate.get('locked_distribution_only_engines') or []}` | **Pipe Repair Only**: `{exp_gate.get('fast_clock_pipe_repair_engines') or []}`.",
+                "",
+                "| Engine | `B_eff / B_min` (14d) | Mutation Mode | `b_c_per_100_humans` (Stock Unit) | Flywheel Regime |",
+                "| --- | :-: | --- | :-: | --- |",
+            ]
+        )
+        by_eg = exp_gate.get("by_engine") or {}
+        by_fw = fw_kpi.get("by_engine") or {}
+        for eid, eg in by_eg.items():
+            fw = by_fw.get(eid) or {}
+            lines.append(
+                f"| `{eid}` | `{eg.get('b_eff_14d')} / {eg.get('b_min_14d')}` | `{eg.get('allowed_mutation_mode')}` | "
+                f"`{fw.get('b_c_per_100_humans', 0.0)}` (`{fw.get('stock_unit', 'stock')}`) | `{fw.get('flywheel_regime', 'UNKNOWN')}` |"
+            )
+
     lines.append("")
     return "\n".join(lines)
 

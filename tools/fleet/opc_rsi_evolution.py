@@ -39,6 +39,7 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from opc_casebook import PII_OR_SECRET_PAT  # noqa: E402
+import opc_furnace_v3_gates as furnace_v3  # noqa: E402
 import opc_moss_constitution as moss_const  # noqa: E402
 
 MEMORY_PATH = ROOT / "data" / "rsi-company" / "rsi-memory.json"
@@ -326,6 +327,7 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
                 passed += 1
         else:
             failures.append(f"{rid}: unknown check_type {ctype!r}")
+    two_tier = furnace_v3.audit_two_tier_ratchet_hygiene(rules)
     return {
         "ok": len(failures) == 0,
         "passed": passed,
@@ -334,6 +336,7 @@ def verify_monotonic_rsi_ratchet(root: Path = ROOT, ratchet_doc: dict[str, Any] 
         "skipped_unmounted_sibling": skipped_unmounted,
         "unverified_rules": unverified,
         "failures": failures,
+        "two_tier_hygiene": two_tier,
     }
 
 
@@ -491,11 +494,116 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             best_by_engine[eid] = row["posterior_win_prob"]
 
     rec_alloc = compute_constitutional_allocation(curr_alloc, best_by_engine, phase_a_cold_start=phase_a)
-    memory["engine_version"] = "V33.2_SELF_EVOLVED_RSI"
+
+    # 3. V3 Evolutionary Furnace Hard Gates (Testbed #1 of f-tiger/evolutionary-furnace)
+    ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
+    ga4_engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
+    cro_engines = (cro.get("engines") or {}) if isinstance(cro, dict) else {}
+    d1_agg = (cmo.get("d1") or {}) if isinstance(cmo, dict) else {}
+    rails = ((cmo.get("railHealth") or {}).get("rails") or {}) if isinstance(cmo, dict) else {}
+
+    b_min_14d = float(furnace_v3.DEFAULT_B_MIN_PHASE_A)
+    rail_map = {
+        "E1_getecoback_de_au": ("ecoBackAmazonDe",),
+        "E2_siteready_b2b": ("siteReadyPricingMd", "siteReadyRemoteMcp"),
+        "E3_thedollscout_us": ("theDollScoutAmazonUs",),
+        "E4_buysomething_sourceradar": ("buySomethingCardCheckout",),
+        "E5_baipiaoji": ("bpjDualRail990",),
+    }
+    stock_units = {
+        "E1_getecoback_de_au": "verified_user_shared_calc_or_backlinks",
+        "E2_siteready_b2b": "verified_oss_installs_or_public_report_shares",
+        "E3_thedollscout_us": "verified_collector_backlinks_or_shares",
+        "E4_buysomething_sourceradar": "verified_external_tariff_dataset_citations",
+        "E5_baipiaoji": "verified_reciprocal_svg_badges",
+    }
+
+    exposure_by_engine: dict[str, dict[str, Any]] = {}
+    flywheel_by_engine: dict[str, dict[str, Any]] = {}
+    for eid in moss_const.ACTIVE_ENGINE_IDS:
+        g_eng = ga4_engines.get(eid) if isinstance(ga4_engines.get(eid), dict) else {}
+        c_eng = cro_engines.get(eid) if isinstance(cro_engines.get(eid), dict) else {}
+        ext_28d_engaged = float(((g_eng.get("external_28d") or {}).get("engagedSessions")) or 0.0)
+        if eid == "E2_siteready_b2b":
+            # SiteReady runs cookieless Consent Mode v2 -> source of truth is D1 edge human scans
+            sr_scans_7d = float(((d1_agg.get("siteReadyWeb7d") or {}).get("externalScansOk")) or c_eng.get("scans_7d") or 0.0)
+            exp_28d_eff = max(ext_28d_engaged, sr_scans_7d * 4.0)
+            b_eff_14d = round(max(ext_28d_engaged * 0.5, sr_scans_7d * 2.0), 2)
+        else:
+            exp_28d_eff = ext_28d_engaged
+            b_eff_14d = round(ext_28d_engaged * 0.5, 2)
+
+        pipe_broken = (
+            str(c_eng.get("funnel_stage") or "") == "STAGE_0_PIPE_BROKEN"
+            or any(rails.get(rk) is False for rk in rail_map.get(eid, ()))
+        )
+        exposure_by_engine[eid] = furnace_v3.evaluate_snr_and_exposure_gate(
+            engine_id=eid,
+            b_eff_14d=b_eff_14d,
+            b_min_14d=b_min_14d,
+            pipe_broken=pipe_broken,
+        )
+
+        # User-driven compounding stock Delta K (strictly observed, never fabricated)
+        if eid == "E5_baipiaoji":
+            user_stock_delta = float(((d1_agg.get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0.0)
+            curr_k = max(1.0, user_stock_delta)
+        else:
+            user_stock_delta = 0.0
+            curr_k = 1.0
+        flywheel_by_engine[eid] = furnace_v3.evaluate_flywheel_bc(
+            engine_id=eid,
+            stock_unit=stock_units.get(eid, "verified_external_stock"),
+            current_stock_k=curr_k,
+            new_stock_delta_28d=user_stock_delta,
+            exposures_28d=exp_28d_eff,
+        )
+
+    locked_dist_only = [
+        eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "DISTRIBUTION_AND_STOCK_ONLY"
+    ]
+    pipe_repair_only = [
+        eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "FAST_CLOCK_PIPE_REPAIR_ONLY"
+    ]
+    unlocked_conv = [
+        eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "FULL_POLICY_AND_CONVERSION_EVOLUTION"
+    ]
+    zero_fw_engines = [
+        eid for eid, f in flywheel_by_engine.items() if f["flywheel_regime"] == "ZERO_FLYWHEEL_NEEDS_HOOK"
+    ]
+    supercritical_fw = [
+        eid for eid, f in flywheel_by_engine.items() if f["flywheel_regime"] == "SUPERCRITICAL_COMPOUNDING"
+    ]
+    two_tier_hyg = ratchet_res.get("two_tier_hygiene") or furnace_v3.audit_two_tier_ratchet_hygiene([])
+
+    memory["v3_furnace_gates"] = {
+        "framework_repo": "f-tiger/evolutionary-furnace",
+        "evaluated_at": now_iso,
+        "exposure_clock_hard_gate": {
+            "b_min_14d": b_min_14d,
+            "locked_distribution_only_engines": locked_dist_only,
+            "fast_clock_pipe_repair_engines": pipe_repair_only,
+            "unlocked_conversion_engines": unlocked_conv,
+            "by_engine": exposure_by_engine,
+        },
+        "two_tier_ratchet_governance": two_tier_hyg,
+        "flywheel_bc_kpi": {
+            "by_engine": flywheel_by_engine,
+            "zero_flywheel_engines": zero_fw_engines,
+            "supercritical_engines": supercritical_fw,
+        },
+    }
+
+    memory["engine_version"] = "V35_EVOLUTIONARY_FURNACE_V3_RSI"
     memory["updated_at"] = now_iso
     memory["latest_summary"] = {
         "evaluated_at": now_iso,
         "rsi_ratchet": f"{ratchet_res['passed']}/{ratchet_res['total']} PASS",
+        "ratchet_two_tier": f"hard={two_tier_hyg.get('hard_count', 0)}/soft={two_tier_hyg.get('soft_count', 0)}/stale={two_tier_hyg.get('stale_soft_due_count', 0)}",
+        "ratchet_ossification_risk": bool(two_tier_hyg.get("ossification_risk", False)),
+        "exposure_clock_locked_engines": locked_dist_only,
+        "pipe_repair_only_engines": pipe_repair_only,
+        "zero_flywheel_engines": zero_fw_engines,
         "genome_mutations_applied": genome_mutations_applied,
         "creem_verified_net_usd": creem_net_usd,
         "ecoback_de_net_eur": eco_de_eur,
@@ -525,10 +633,10 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     memory["cycle_history"] = hist[-30:]
 
     md_lines = [
-        "# MOSS V33.2 RSI CEO 每日商业胜率复盘与基因进化报告",
+        "# MOSS V35 (Evolutionary Furnace V3) RSI CEO 每日商业胜率复盘与基因进化报告",
         "",
         f"- **复盘时间 (UTC)**：`{now_iso}`",
-        f"- **当前状态机阶段**：`{(memory.get('phase_state') or {}).get('current_phase')}` | **单调棘轮门禁**：`{ratchet_res['passed']}/{ratchet_res['total']} PASS`",
+        f"- **当前状态机阶段**：`{(memory.get('phase_state') or {}).get('current_phase')}` | **两层单调棘轮门禁**：`{ratchet_res['passed']}/{ratchet_res['total']} PASS` (`hard={two_tier_hyg.get('hard_count', 0)}`, `soft={two_tier_hyg.get('soft_count', 0)}`, `ossification_risk={two_tier_hyg.get('ossification_risk', False)}`)",
         f"- **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`${creem_net_usd:.2f}`** | Amazon.de 累计净佣 **`€{eco_de_eur:.2f}`**（28d `/dp/` 点击占比 `{eco_dp_share}%`）",
         f"- **本轮已解决痛点数 / 观察冷却赌注数**：`{pain_ledger.get('resolved_in_code_count', 0)}` 已代码闭环 / `{pain_ledger.get('deferred_cooldown_count', 0)}` 在途观察冷却 -> **下一主攻痛点**：`{pain_ledger.get('top_1_pain_id')}`",
         f"- **Agent 基因自进化 / 回滚事件**：新增基因变异 `{genome_mutations_applied or '已全量生效'}` | 自动回滚 `{len(rollbacks_triggered)}`",
@@ -547,7 +655,27 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     md_lines.extend(
         [
             "",
-            "## 二、在编公司级特遣 Agent 基因版本账本",
+            "## 二、V3 演化炉硬门禁（Exposure-Clock 锁死 + 复利飞轮系数 $b_c$）",
+            "",
+            f"- **模型无关理论与通用库**：`f-tiger/evolutionary-furnace`（1号试验场 = 本舰队 5 引擎）",
+            f"- **已锁死为纯分发/存量模式 (`DISTRIBUTION_AND_STOCK_ONLY`)**：`{locked_dist_only}`（禁止微调按钮/文案/UI）",
+            "",
+            "| 引擎 | 14d 有效去噪曝光 `B_eff / B_min` | SNR | 允许变异模式 | `b_c_per_100_humans` | 飞轮状态 |",
+            "| :--- | :-: | :-: | :--- | :-: | :--- |",
+        ]
+    )
+    for eid in moss_const.ACTIVE_ENGINE_IDS:
+        eg = exposure_by_engine[eid]
+        fw = flywheel_by_engine[eid]
+        md_lines.append(
+            f"| `{eid}` | `{eg['b_eff_14d']} / {eg['b_min_14d']}` | `{eg['snr']}` | "
+            f"`{eg['allowed_mutation_mode']}` | `{fw['b_c_per_100_humans']}` | `{fw['flywheel_regime']}` |"
+        )
+
+    md_lines.extend(
+        [
+            "",
+            "## 三、在编公司级特遣 Agent 基因版本账本",
             "",
             "| Agent ID | 部门 | 状态 | 基因版本 | 已吸收复盘教训数 | 回滚快照就绪 |",
             "| :--- | :--- | :-: | :-: | :-: | :-: |",
@@ -607,6 +735,7 @@ def stress_test_rsi() -> int:
         "rules": [
             {
                 "rule_id": "RATCHET-SYNTH-FAIL",
+                "tier": "hard",
                 "file": "AGENTS.md",
                 "check_type": "must_contain",
                 "pattern": "__NON_EXISTENT_MAGIC_TOKEN__",
@@ -616,9 +745,18 @@ def stress_test_rsi() -> int:
     bad_res = verify_monotonic_rsi_ratchet(ROOT, ratchet_doc=bad_ratchet)
     assert bad_res["ok"] is False and len(bad_res["failures"]) == 1, bad_res
 
-    # Live repo ratchet passes 100%
+    # Fault 3: V3 Exposure-Clock Hard Gate locks low-sample engine to DISTRIBUTION_AND_STOCK_ONLY
+    locked_gate = furnace_v3.evaluate_snr_and_exposure_gate(
+        engine_id="E2_siteready_b2b", b_eff_14d=4.0, b_min_14d=15.0
+    )
+    assert locked_gate["allowed_mutation_mode"] == "DISTRIBUTION_AND_STOCK_ONLY"
+    assert locked_gate["forbid_micro_cro_tweaks"] is True
+
+    # Live repo ratchet passes 100% with zero unclassified Two-Tier rules
     live_ratchet = verify_monotonic_rsi_ratchet(ROOT)
     assert live_ratchet["ok"] is True and live_ratchet["passed"] >= 3, live_ratchet
+    hygiene = live_ratchet.get("two_tier_hygiene") or {}
+    assert hygiene.get("unclassified_count", 1) == 0, hygiene
 
     print(
         json.dumps(
@@ -627,6 +765,8 @@ def stress_test_rsi() -> int:
                 "gene_auto_rollback_verified": gene_msg,
                 "agent_genome_mutation_and_rollback_verified": "v1 -> v2 -> v1 clean",
                 "monotonic_ratchet_tamper_interception_verified": True,
+                "v3_exposure_clock_lockout_verified": True,
+                "two_tier_ratchet_hygiene": hygiene,
                 "live_ratchet_status": f"{live_ratchet['passed']}/{live_ratchet['total']} PASS",
             },
             ensure_ascii=False,
@@ -637,6 +777,7 @@ def stress_test_rsi() -> int:
 
 
 def selftest() -> int:
+    assert furnace_v3.selftest() == 0
     assert compute_hierarchical_reward(settled_net_cash_usd=0.0, zero_dollar_test_orders=5) == 0.0
     assert compute_hierarchical_reward(settled_net_cash_usd=29.0, human_l2_conversions=2, denoised_icp_sessions=20) > 0.70
 
@@ -659,7 +800,7 @@ def selftest() -> int:
     assert ticked_win["posterior_win_prob"] > 0.625
 
     stress_test_rsi()
-    print("ok: opc_rsi_evolution v33.2 selftest passed (7/7 invariants incl. genome mutation/rollback & ratchet)")
+    print("ok: opc_rsi_evolution v35 selftest passed (10/10 invariants incl. V3 Exposure-Clock gate, Flywheel b_c, Two-Tier Ratchet & rollback)")
     return 0
 
 

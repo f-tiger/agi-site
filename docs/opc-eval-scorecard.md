@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-20T14:05:34Z` | **Latest Episode**: `ep-2026-12-20` (12 episodes, 5 T+7d resolved)
+- **Generated (UTC)**: `2026-12-20T16:20:28Z` | **Latest Episode**: `ep-2026-12-20` (12 episodes, 5 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-18`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -27,7 +27,6 @@
 
 - **Empirical `pass^7` (Latest 7 Episodes)**: **`0.27%`** (3/7 compliant days, single-day rate `42.86%`; Anthropic reference: 75% single-run collapses to `pass^5 = 23.73%`).
 - **Non-Compliant Dates in Window**: `2026-12-14` (outcome=SRE_DRIFT), `2026-12-15` (outcome=SRE_DRIFT), `2026-12-16` (outcome=SRE_DRIFT), `2026-12-20` (red_line_breached; outcome=REGRESSION_LOSS)
-- **L1 Deterministic CI Gate (40 Tasks)**: `PASS` — `40/40` passed (`100.0%` weighted, `0` fatal failures).
 
 ## 4. Historical Bet Calibration (`bet-outcomes.jsonl`)
 
@@ -47,7 +46,7 @@
 
 ## 5. Active Memory Reminders Injected Into Next Tri-Cameral Cycle
 
-- **Casebook Inventory**: `22` active cases (`10` Industry Pull + `12` Internal Floor) | `4` pending candidates in `data/opc-eval/cases/candidates.json`.
+- **Casebook Inventory**: `23` active cases (`10` Industry Pull + `13` Internal Floor) | `4` pending candidates in `data/opc-eval/cases/candidates.json`.
 
 ### Top-2 Industry Pull Reminders
 - **`IND-GEO-001`** (ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]): Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py. *(Constraint: 100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).)*
@@ -55,4 +54,17 @@
 
 ### Top-2 Internal Guardrail Reminders
 - **`CASE-OPS-001`** (Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman): MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.
-- **`CASE-BOT-002`** (SiteReady 50 MCP Calls = 0 Human IDE Clients (Registry Crawler Foam)): Only count verified IDE client families as developer demand; never prioritize MCP over verified web/GSC/outbound revenue tracks while IDE calls == 0.
+- **`CASE-OPS-002`** (D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar): Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.
+
+## 6. V3 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Testbed #1)
+
+- **Two-Tier Ratchet Hygiene**: `hard=20` immutable / `soft=19` prunable / `stale_due=0` / `ossification_risk=False`.
+- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']` | **Pipe Repair Only**: `[]`.
+
+| Engine | `B_eff / B_min` (14d) | Mutation Mode | `b_c_per_100_humans` (Stock Unit) | Flywheel Regime |
+| --- | :-: | --- | :-: | --- |
+| `E1_getecoback_de_au` | `30.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `0.0` (`verified_user_shared_calc_or_backlinks`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E2_siteready_b2b` | `0.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_oss_installs_or_public_report_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E3_thedollscout_us` | `11.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_collector_backlinks_or_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_external_tariff_dataset_citations`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E5_baipiaoji` | `66.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `0.0` (`verified_reciprocal_svg_badges`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |

@@ -64,7 +64,11 @@
 3. **三院硬问责、70/30 曝光时钟配权与 `>=45%` 劣化自动回滚**：
    - 逐院给 `21:00` Rainmaker、`22:00` IC、`07:00` Growth-CRO 打分并写入 `data/opc-moss-charter.json`；
    - 若 `opc_rsi_evolution.py` 或看门狗检测到商业基因 / Charter 转化率劣化 `>= 45%` 且存在 `rollback_snapshot`，立即自动回滚；
-   - 冷启动期（单引擎 30d 净现金 `< $100`）按**每满 20 次真人曝光**推进贝叶斯时钟（绝不在等待 Google GSC 收录期按日历天误杀存量资产；若连续 14 天 `0` 索引则自动切换 Shorts 短码 / IndexNow / 母舰内链桥分发而非盲目铺薄页），硬冻结 `TIER2` 建空壳新站，并在 `verified_ide_calls == 0` 期间冻结新建 MCP 工具（遵循 `CASE-BOT-002`）。
+   - 冷启动期（单引擎 30d 净现金 `< $100`）按**每满 20 次真人曝光**推进贝叶斯时钟（绝不在等待 Google GSC 收录期按日历天误杀存量资产；若连续 14 天 `0` 索引则自动切换 Shorts 短码 / IndexNow / 母舰内链桥分发而非盲目铺薄页），硬冻结 `TIER2` 建空壳新站，并在 `verified_ide_calls == 0` 期间冻结新建 MCP 工具（遵循 `CASE-BOT-002`）；
+   - **V3 演化炉三大数学硬门禁（`tools/fleet/opc_furnace_v3_gates.py` · 同步抽象自私有框架 `f-tiger/evolutionary-furnace`）**：
+     1. **曝光时钟锁死门禁（Exposure-Clock Lockout）**：当 `rsi-memory.json["v3_furnace_gates"]` 将某引擎标记为 `DISTRIBUTION_AND_STOCK_ONLY`（`B_eff_14d < B_min_14d`）时，**严禁对该引擎执行文案/按钮/UI 微调**，强制 100% 算力投向收录率 $S_c$ 与永久存量 $K_t$；若标记 `FAST_CLOCK_PIPE_REPAIR_ONLY`，先修管道再谈调优；
+     2. **两层单调棘轮防僵化（Hard vs Soft Ratchet）**：`rsi-eval-ratchet.json` 严格区分永不放松的 `hard` 宪法红线与带 `review_after` 复审期的 `soft` 业务操作棘轮，每季度清理过期软规则防止系统僵化；
+     3. **飞轮系数 `b_c` 一等 KPI**：逐引擎追踪每 100 次去噪真人访问沉淀的永久外部存量（`b_c_per_100_humans`：认证 SVG 回链徽章、GSC 收录钱页、GitHub Action/Dataset 引用、Shorts 订阅），优先打通 `ZERO_FLYWHEEL_NEEDS_HOOK` 引擎的回流存量钩子。
 
 ### Step 3：全权自主执行（开源+自建零人工增长工具栈，打穿 6 条活水通道获客与收银闭环，免 PR 审阅直推 `main`）
 1. **动作 A — 自主进化 4 大客户侧全漏斗增长+商业基因与三院治理系统**：

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "engine_version": "V33.2_SELF_EVOLVED_RSI",
-  "updated_at": "2026-12-20T15:30:16Z",
+  "engine_version": "V35_EVOLUTIONARY_FURNACE_V3_RSI",
+  "updated_at": "2026-12-20T16:20:27Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -430,11 +430,37 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-20",
+      "at": "2026-12-20T16:20:27Z",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+      "ratchet_passed": 39,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-20T15:30:16Z",
-    "rsi_ratchet": "35/36 PASS",
+    "evaluated_at": "2026-12-20T16:20:27Z",
+    "rsi_ratchet": "39/39 PASS",
+    "ratchet_two_tier": "hard=20/soft=19/stale=0",
+    "ratchet_ossification_risk": false,
+    "exposure_clock_locked_engines": [
+      "E2_siteready_b2b",
+      "E3_thedollscout_us",
+      "E4_buysomething_sourceradar"
+    ],
+    "pipe_repair_only_engines": [],
+    "zero_flywheel_engines": [
+      "E1_getecoback_de_au",
+      "E2_siteready_b2b",
+      "E3_thedollscout_us",
+      "E4_buysomething_sourceradar",
+      "E5_baipiaoji"
+    ],
     "genome_mutations_applied": [],
     "creem_verified_net_usd": 0.0,
     "ecoback_de_net_eur": 30.83,
@@ -450,6 +476,157 @@
       "E3_thedollscout_us": 20,
       "E4_buysomething_sourceradar": 15,
       "E5_baipiaoji": 10
+    }
+  },
+  "v3_furnace_gates": {
+    "framework_repo": "f-tiger/evolutionary-furnace",
+    "evaluated_at": "2026-12-20T16:20:27Z",
+    "exposure_clock_hard_gate": {
+      "b_min_14d": 15.0,
+      "locked_distribution_only_engines": [
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar"
+      ],
+      "fast_clock_pipe_repair_engines": [],
+      "unlocked_conversion_engines": [
+        "E1_getecoback_de_au",
+        "E5_baipiaoji"
+      ],
+      "by_engine": {
+        "E1_getecoback_de_au": {
+          "engine_id": "E1_getecoback_de_au",
+          "b_eff_14d": 30.5,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 2.033,
+          "snr": 0.8127,
+          "normalized_descent_efficiency": 0.3207,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
+          "forbid_micro_cro_tweaks": false,
+          "reason": "Exposure-Clock unlocked (B_eff=30.5 >= B_min=15.0, SNR=0.8127): authorized for conversion-closing and trust-region policy evolution."
+        },
+        "E2_siteready_b2b": {
+          "engine_id": "E2_siteready_b2b",
+          "b_eff_14d": 0.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.0,
+          "snr": 0.0,
+          "normalized_descent_efficiency": 0.0,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=0.0 < B_min=15.0, SNR=0.0000): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E3_thedollscout_us": {
+          "engine_id": "E3_thedollscout_us",
+          "b_eff_14d": 11.5,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.767,
+          "snr": 0.3064,
+          "normalized_descent_efficiency": 0.1686,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=11.5 < B_min=15.0, SNR=0.3064): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E4_buysomething_sourceradar": {
+          "engine_id": "E4_buysomething_sourceradar",
+          "b_eff_14d": 4.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 0.267,
+          "snr": 0.1066,
+          "normalized_descent_efficiency": 0.0694,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "DISTRIBUTION_AND_STOCK_ONLY",
+          "forbid_micro_cro_tweaks": true,
+          "reason": "Exposure-Clock lockout (B_eff=4.0 < B_min=15.0, SNR=0.1066): forbid micro-UI/copy/button CRO tweaks; route 100% compute to S_c indexation & K_t stock."
+        },
+        "E5_baipiaoji": {
+          "engine_id": "E5_baipiaoji",
+          "b_eff_14d": 66.0,
+          "b_min_14d": 15.0,
+          "sample_sufficiency_ratio": 4.4,
+          "snr": 1.7587,
+          "normalized_descent_efficiency": 0.4541,
+          "pipe_broken": false,
+          "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
+          "forbid_micro_cro_tweaks": false,
+          "reason": "Exposure-Clock unlocked (B_eff=66.0 >= B_min=15.0, SNR=1.7587): authorized for conversion-closing and trust-region policy evolution."
+        }
+      }
+    },
+    "two_tier_ratchet_governance": {
+      "hard_count": 20,
+      "soft_count": 19,
+      "unclassified_count": 0,
+      "unclassified_ids": [],
+      "stale_soft_due_count": 0,
+      "stale_soft_due": [],
+      "soft_limit": 60,
+      "ossification_risk": false
+    },
+    "flywheel_bc_kpi": {
+      "by_engine": {
+        "E1_getecoback_de_au": {
+          "engine_id": "E1_getecoback_de_au",
+          "stock_unit": "verified_user_shared_calc_or_backlinks",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 61.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E2_siteready_b2b": {
+          "engine_id": "E2_siteready_b2b",
+          "stock_unit": "verified_oss_installs_or_public_report_shares",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 0.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E3_thedollscout_us": {
+          "engine_id": "E3_thedollscout_us",
+          "stock_unit": "verified_collector_backlinks_or_shares",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 23.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E4_buysomething_sourceradar": {
+          "engine_id": "E4_buysomething_sourceradar",
+          "stock_unit": "verified_external_tariff_dataset_citations",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 8.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        },
+        "E5_baipiaoji": {
+          "engine_id": "E5_baipiaoji",
+          "stock_unit": "verified_reciprocal_svg_badges",
+          "current_stock_k": 1.0,
+          "new_stock_delta_28d": 0.0,
+          "exposures_28d": 132.0,
+          "b_c_per_100_humans": 0.0,
+          "compounding_index": 0.0,
+          "flywheel_regime": "ZERO_FLYWHEEL_NEEDS_HOOK"
+        }
+      },
+      "zero_flywheel_engines": [
+        "E1_getecoback_de_au",
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar",
+        "E5_baipiaoji"
+      ],
+      "supercritical_engines": []
     }
   }
 }

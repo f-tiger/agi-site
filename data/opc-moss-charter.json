@@ -9,13 +9,15 @@
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
     "enabled": true,
-    "version": "V33.2_SELF_EVOLVED_RSI",
+    "version": "V35_EVOLUTIONARY_FURNACE_V3_RSI",
+    "framework_repo": "f-tiger/evolutionary-furnace",
     "memory_ledger": "data/rsi-company/rsi-memory.json",
     "org_registry": "data/rsi-company/org-registry.json",
     "pain_ledger": "data/rsi-company/pain-ledger.json",
     "daily_dag": "data/rsi-company/daily-execution-dag.json",
     "orchestrator_skill": ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
     "engines": [
+      "tools/fleet/opc_furnace_v3_gates.py",
       "tools/fleet/opc_rsi_pain_miner.py",
       "tools/fleet/opc_rsi_evolution.py",
       "tools/fleet/opc_rsi_org_factory.py"
@@ -25,7 +27,12 @@
     "exposure_clock_step_size": 20,
     "tier2_spinout_frozen_until_30d_net_usd": 100.0,
     "new_mcp_frozen_while_verified_ide_calls_eq_0": true,
-    "monotonic_ratchet": "data/rsi-company/rsi-eval-ratchet.json"
+    "monotonic_ratchet": "data/rsi-company/rsi-eval-ratchet.json",
+    "v3_furnace_hard_gates": {
+      "exposure_clock_snr_lockout": "When B_eff_14d < B_min_14d, lock engine to DISTRIBUTION_AND_STOCK_ONLY and forbid micro-UI/copy/button CRO tweaks.",
+      "two_tier_ratchet_pruning": "Separate immutable hard constitutional invariants from quarterly-reviewed soft operational ratchets (review_after) to prevent Ratchet Ossification.",
+      "flywheel_bc_first_class_kpi": "Track b_c_per_100_humans (Delta permanent external distribution stock K per 100 denoised human exposures) on every active engine."
+    }
   },
   "autonomy_policy": {
     "require_chairman_pr_review": false,
