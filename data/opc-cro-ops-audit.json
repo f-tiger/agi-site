@@ -1,35 +1,35 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T02:43:48Z",
-  "overall_status": "CRITICAL_LEAK",
+  "generated_at": "2026-12-20T04:30:24Z",
+  "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
-    "E1_getecoback_de_au": "STAGE_0_PIPE_BROKEN",
+    "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
     "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
     "E4_buysomething_sourceradar": "STAGE_1_TRAFFIC_STARVED",
-    "E5_baipiaoji": "STAGE_0_PIPE_BROKEN",
+    "E5_baipiaoji": "STAGE_2_CONVERSION_LEAK",
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 2,
-    "p1_high": 2,
+    "p0_critical": 0,
+    "p1_high": 3,
     "p2_medium": 0,
     "info_optional_human_token": 2,
-    "autonomous_actionable_total": 4
+    "autonomous_actionable_total": 3
   },
   "top_autonomous_action": {
-    "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
-    "severity": "P0",
+    "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
+    "severity": "P1",
     "engine": "E1_getecoback_de_au",
-    "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
+    "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
     "auto_owner": "morning_cro_0700",
-    "evidence": "Latest deploy-getecoback.yml run 50552424134 (workflow_dispatch) concluded failure after Short run 50534128410",
-    "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
+    "evidence": "getecoback 28d direct /dp/ click share is 18.8% (3/16 clicks < 50% target).",
+    "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
     "target_files": [
-      ".github/workflows/deploy-getecoback.yml",
-      "sites/getecoback/site/go.html"
+      "sites/getecoback/tools/apply_winter_cro_v3.py",
+      "sites/getecoback/data/winter-products-de.json"
     ],
-    "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
+    "verification_cmd": "python3 tools/verify_getecoback.py"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -72,11 +72,11 @@
       "clicks_28d": 16,
       "dp_clicks_28d": 3,
       "dp_share_pct_28d": 18.8,
-      "post_short_deploy_failed": true,
+      "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-20T02:43:43Z",
+        "generated_at": "2026-12-20T04:30:22Z",
         "live_video_count": 11,
-        "unavailable_video_count": 0,
+        "unavailable_video_count": 7,
         "total_views_tracked": 2017,
         "median_views": 121.0,
         "top_winner_video_id": "yGdM8JrY268",
@@ -95,7 +95,7 @@
           "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
         }
       ],
-      "funnel_stage": "STAGE_0_PIPE_BROKEN"
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
       "scans_7d": 0,
@@ -113,11 +113,11 @@
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
     },
     "E5_baipiaoji": {
-      "payment_rails_ok": false,
-      "submit_post_views_7d": 0,
+      "payment_rails_ok": true,
+      "submit_post_views_7d": 160,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
-      "funnel_stage": "STAGE_0_PIPE_BROKEN"
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E3_thedollscout_us": {
       "us_orders_180d": 0,
@@ -128,7 +128,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-20T02:43:43.847Z",
+    "generated_at": "2026-12-20T04:30:21.976Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
@@ -137,33 +137,6 @@
     "p2_medium": 0
   },
   "auto_cro_actions": [
-    {
-      "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
-      "severity": "P0",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "Latest deploy-getecoback.yml run 50552424134 (workflow_dispatch) concluded failure after Short run 50534128410",
-      "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
-      "target_files": [
-        ".github/workflows/deploy-getecoback.yml",
-        "sites/getecoback/site/go.html"
-      ],
-      "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
-    },
-    {
-      "id": "CRO_BPJ_CHECKOUT_RAIL_DOWN",
-      "severity": "P0",
-      "engine": "E5_baipiaoji",
-      "leak_type": "PAYMENT_CHECKOUT_FAILURE",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "CMO rail bpjDualRail990 or bpjWeb3WatchHealthy is false.",
-      "concrete_fix": "Repair BaiPiaoJi $29/$79 Creem or Web3 payment rail and verify live.",
-      "target_files": [
-        "sites/baipiaoji/functions/api/"
-      ],
-      "verification_cmd": "node tools/cmo-monitor/run_cmo_loop.mjs --dry-run"
-    },
     {
       "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
       "severity": "P1",
@@ -185,11 +158,25 @@
       "leak_type": "KEEPALIVE_CLICK_DROUGHT",
       "auto_owner": "morning_cro_0700",
       "evidence": "TheDollScout Amazon US keepalive is 0/3 orders with 0 affiliate clicks in 28d.",
-      "concrete_fix": "Tighten above-the-fold verified US /dp/ links strictly on existing Google US entry pages (/brands/smiski, /rarity, /collection-tracker); zero feature bloat.",
+      "concrete_fix": "Grow US collector entry traffic and keep verified US /dp/ links above the fold on Google US entry pages (/brands/smiski, /rarity, /collection-tracker); TDS is an ACTIVE engine (freeze abolished 2026-12-20).",
       "target_files": [
         "sites/thedollscout/"
       ],
       "verification_cmd": "gh run list --workflow tds-indexnow.yml -L 2"
+    },
+    {
+      "id": "CRO_BPJ_POST_SUBMIT_LOW_CTR",
+      "severity": "P1",
+      "engine": "E5_baipiaoji",
+      "leak_type": "CONVERSION_FUNNEL_DROPOFF",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/160 views < 2.0%).",
+      "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
+      "target_files": [
+        "sites/baipiaoji/lib/search-results.mjs",
+        "sites/baipiaoji/functions/api/submit.js"
+      ],
+      "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
     },
     {
       "id": "TOKEN_OPT_TIKTOK_REFRESH",

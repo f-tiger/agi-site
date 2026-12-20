@@ -1,8 +1,8 @@
 # MOSS V33.1 今日精锐特遣 Subagent 作战与 1cm 收银手术单
 
-- **编译时间 (UTC)**：`2026-12-20T02:43:53Z`
+- **编译时间 (UTC)**：`2026-12-20T04:30:26Z`
 - **本轮动态激活公司级 Subagents (`2/3`)**：`surgeon-sourceradar-inline-checkout, redteam-gatekeeper`
-- **P0 CRO 紧急漏损数**：`2` | **本轮自动休眠低效工兵**：`无`
+- **P0 CRO 紧急漏损数**：`0` | **本轮自动休眠低效工兵**：`无`
 
 ## 主刀战役 #1：`PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002`（CashEV = `74.18` · `E4_buysomething_sourceradar`）
 - **主刀专精 Agent**：`surgeon-sourceradar-inline-checkout`
