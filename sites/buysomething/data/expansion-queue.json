@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-20",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -269,7 +269,7 @@
     {
       "slug": "tradetwin/linear-motion-guides-ballscrews",
       "working_title": "ISO 3408 / ISO 12090 C3/C5 Ground Ball Screws & Profiled Linear Guideways: Preload Schema & §232/§301 Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-02",
       "hts_chapters": [
         "84"
@@ -284,7 +284,9 @@
         "section 232",
         "section 301"
       ],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "built_at": "2026-12-20",
+      "promoted_by_auto_expand_at": "2026-12-20",
+      "promoted_signal": "Federal Register (2026-12-16): Notice of Determination in the Section 301 Investigation of Acts, Policies, and Practices of Mexico Relating t"
     },
     {
       "slug": "tradetwin/industrial-heat-exchangers-chillers",

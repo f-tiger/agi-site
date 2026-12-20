@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-20",
  "window_days": 365,
- "since": "2025-12-05",
+ "since": "2025-12-20",
  "sources": {
   "cpsc": "https://www.saferproducts.gov/RestWebServices/Recall (official CPSC API)",
   "eu_safety_gate": "not wired: probed URL serves HTML, JSON endpoint unconfirmed (2026-09-13)"
@@ -91,7 +91,7 @@
    "stale": false
   },
   "smart-plug": {
-   "n": 3,
+   "n": 2,
    "latest": "2026-03-26",
    "items": [
     {
@@ -107,13 +107,6 @@
      "title": "HEZI Brand Power Strips Recalled Due to Risk of Serious Injury or Death from Electrocution; Sold by HEZI HOME",
      "hazard": "The power strips have an ungrounded metal enclosure that poses an electrocution hazard if energized, resulting in seriou",
      "url": "https://www.cpsc.gov/Recalls/2026/HEZI-Brand-Power-Strips-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Electrocution-Sold-by-HEZI-HOME"
-    },
-    {
-     "id": 10536,
-     "date": "2025-12-18",
-     "title": "ANNQUAN Brand Power Strips Recalled Due to Risk of Serious Injury or Death from Fire; Sold on Amazon by Hefei Juyuan Sporting Development",
-     "hazard": "The power strips do not contain supplementary overcurrent protection, which creates a risk of fire if the power strips a",
-     "url": "https://www.cpsc.gov/Recalls/2026/ANNQUAN-Brand-Power-Strips-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Sold-on-Amazon-by-Hefei-Juyuan-Sporting-Development"
     }
    ],
    "keywords": [
@@ -212,9 +205,17 @@
    "stale": false
   },
   "leg-boots": {
-   "n": 0,
-   "latest": null,
-   "items": [],
+   "n": 1,
+   "latest": "2026-12-10",
+   "items": [
+    {
+     "id": 11096,
+     "date": "2026-12-10",
+     "title": "Bestway Recalls Certain Bestway and Coleman Above-Ground Pools with Compression Straps Due to Drowning Hazard",
+     "hazard": "The compression strap that runs on the inside of the vertical support legs may create a foothold in some circumstances, ",
+     "url": "https://www.cpsc.gov/Recalls/2027/Bestway-Recalls-Certain-Bestway-and-Coleman-Above-Ground-Pools-with-Compression-Straps-Due-to-Drowning-Hazard"
+    }
+   ],
    "keywords": [
     "compression",
     "leg massager"
@@ -251,9 +252,17 @@
    "stale": false
   },
   "blender-bottle": {
-   "n": 0,
-   "latest": null,
-   "items": [],
+   "n": 1,
+   "latest": "2026-12-10",
+   "items": [
+    {
+     "id": 11089,
+     "date": "2026-12-10",
+     "title": "Capital Brands Recalls About 31.5 Million Nutribullet 600 and 900 Series Blenders Due to Laceration and Burn Hazards",
+     "hazard": "The recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the ",
+     "url": "https://www.cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards"
+    }
+   ],
    "keywords": [
     "portable blender",
     "blender"
@@ -272,8 +281,15 @@
   },
   "cable-powerbank": {
    "n": 6,
-   "latest": "2026-10-29",
+   "latest": "2026-12-10",
    "items": [
+    {
+     "id": 11092,
+     "date": "2026-12-10",
+     "title": "Alliance Sports Group Recalls HALO Power Banks Due to Risk of Serious Injury or Death from Fire or Burn Hazards",
+     "hazard": "The power banks’ lithium-ion battery can overheat and ignite, posing a risk of serious injury or death from fire or burn",
+     "url": "https://www.cpsc.gov/Recalls/2027/Alliance-Sports-Group-Recalls-HALO-Power-Banks-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-or-Burn-Hazards"
+    },
     {
      "id": 11044,
      "date": "2026-10-29",
@@ -301,13 +317,6 @@
      "title": "Super Off-Road Solar Power Banks Recalled Due to Overheating; Imported by Spector & Co.",
      "hazard": "The solar power bank's lithium-ion battery can swell and overheat, posing a burn hazard to consumers.",
      "url": "https://www.cpsc.gov/Recalls/2026/Super-Off-Road-Solar-Power-Banks-Recalled-Due-to-Overheating-Imported-by-Spector-Co"
-    },
-    {
-     "id": 10706,
-     "date": "2026-04-09",
-     "title": "Shenzhen Baihang Recalls VEEKTOMX Mini Power Banks, Due to Fire and Burn Hazards; Sold on Amazon",
-     "hazard": "The lithium-ion battery in the recalled power banks can overheat and ignite, posing fire and burn hazards to consumers.",
-     "url": "https://www.cpsc.gov/Recalls/2026/Shenzhen-Baihang-Recalls-VEEKTOMX-Mini-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon"
     }
    ],
    "keywords": [

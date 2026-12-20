@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISO 3408 C3/C5 Ball Screws &amp; Linear Guideways: Preload Schema &amp; 2026 §301/§232 Playbook</title>
+  <meta name="description" content="How C3/C5 ground ball screw and profiled linear guideway OEMs publish ISO 3408 lead-error tables, HGH/EGH drop-in preload specs, A-570-601 scope clarity, and 8483.40 vs 8482.10 US landed cost.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="canonical" href="https://source.agiscorecard.com/tradetwin/linear-motion-guides-ballscrews">
+  <link rel="alternate" hreflang="en" href="https://source.agiscorecard.com/tradetwin/linear-motion-guides-ballscrews">
+  <link rel="alternate" hreflang="zh" href="https://source.agiscorecard.com/zh/tradetwin/linear-motion-guides-ballscrews">
+  <link rel="alternate" hreflang="x-default" href="https://source.agiscorecard.com/tradetwin/linear-motion-guides-ballscrews">
+  <meta property="og:title" content="ISO 3408 C3/C5 Ball Screws &amp; Linear Guideways: Preload Schema &amp; 2026 §301/§232 Playbook">
+  <meta property="og:description" content="How C3/C5 ground ball screw and profiled linear guideway OEMs publish ISO 3408 lead-error tables, HGH/EGH drop-in preload specs, A-570-601 scope clarity, and 8483.40 vs 8482.10 US landed cost.">
+  <meta property="og:url" content="https://source.agiscorecard.com/tradetwin/linear-motion-guides-ballscrews">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tradetwin.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ISO 3408 C3/C5 Ball Screws & Linear Guideways: Preload Schema & 2026 §301/§232 Playbook",
+  "description": "How C3/C5 ground ball screw and profiled linear guideway OEMs publish ISO 3408 lead-error tables, HGH/EGH drop-in preload specs, A-570-601 scope clarity, and 8483.40 vs 8482.10 US landed cost.",
+  "url": "https://source.agiscorecard.com/tradetwin/linear-motion-guides-ballscrews",
+  "inLanguage": "en",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "SourceRadar · TradeTwin AI",
+    "url": "https://source.agiscorecard.com/tradetwin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SourceRadar (AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why must linear motion exporters separate HTS 8483.40 ball screws from HTS 8482.10 linear guide blocks in US quotes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ball or roller screws in candidate heading 8483.40 carry a 3.8% US Column 1 General MFN rate, whereas recirculating linear ball bearing carriages fall under 8482.10 at 9.0% MFN (per CBP Rulings HQ 965613 and HQ 964815) and bare guide rails without balls fall under 8482.99 at 9.9% MFN, each stacking 25% China Section 301 plus MPF/HMF. Publishing separated rates lets US automation buyers verify broker estimates immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the US antidumping order on Chinese tapered roller bearings (A-570-601) apply to linear ball guideways or ball screws?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commerce's A-570-601 antidumping order covers conical tapered roller bearings and parts thereof (generally heading 8482.20). Recirculating ball linear motion guideways (8482.10) and ground/rolled ball screws (8483.40) are distinct mechanical architectures, though the US importer of record should always confirm exact 10-digit classification and Section 232 steel derivative status on hts.usitc.gov."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do automation OEMs order custom end-machined BK/BF ball screw samples after the 2026-06-24 de minimis suspension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the $800 de minimis exemption suspended across all modes since 2026-06-24, even a single $145 BK15/BF15 end-machined 1000 mm C5 screw + HGH25 carriage sample clears as a dutiable entry. TradeTwin's 3-second calculator compares air-express prototype delivery against 34.5 kg ISPM-15 plywood crate Ocean LCL batches."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#128225;</span><span class="brand-text">Source<em>Radar</em></span></a>
+      <nav class="main-nav" aria-label="Primary"><a href="/tradetwin" class="active-nav">TradeTwin Workbench</a><a href="/landed-cost">2026 Duty Stack</a><a href="/import-rule-changes">Rule Changes</a><a href="/mcp">MCP</a><a href="/zh/tradetwin/linear-motion-guides-ballscrews" lang="zh-CN">中文版</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tt-hero">
+      <div class="container">
+        <p class="tt-eyebrow">Linear Motion Guides &amp; Ball Screws Playbook · Chapter 84 · ISO 3408 · ISO 12090 · DIN 69051</p>
+        <h1>Publish Machine-Readable C3/C5 Lead Accuracy, ZA/ZB Preload &amp; 8483.40 vs 8482.10 Duty Math to Replace 12-Week Motion Lead Times</h1>
+        <p class="tt-hero-lead">Distinct from rotary servo joints (#10 robotics-motion-actuators), CNC gantry, semiconductor wafer-stage, laser-cutter, and lab-automation OEMs ask AI sourcing tools for drop-in HGH/EGH/MGN profiled linear guideways and cut-to-length ISO 3408 C3/C5 ground ball screws. Factories that expose ±0.008 mm/300 mm lead charts, dynamic load ratings (C/C0 kN), bearing antidumping scope facts, and heavy rail Ocean LCL landed cost win $145 custom-machined bench samples.</p>
+        <div class="tt-hero-actions">
+          <a class="tt-btn tt-btn-primary" href="/tradetwin#scanner">Audit Your Live Factory URL Free →</a>
+          <a class="tt-btn tt-btn-secondary" href="/tradetwin#batch">Compile Multi-SKU CSV into /llms.txt →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <div class="tt-playbook-article">
+          <div>
+            <div class="tt-panel" style="margin-bottom:20px">
+              <p class="tt-step-tag">HTS Chapter 84 (e.g. 8483.40 ball or roller screws vs 8482.10 linear ball bearing blocks / 8482.99 guide rails — importer confirms on hts.usitc.gov)</p>
+              <h2 style="font-size:1.3rem;margin-bottom:10px">Dated Official US Tariff &amp; Safety Records Synced Into This Playbook</h2>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-dim);line-height:1.55">
+                <li><strong>IEEPA Ruling (2026-02-20)</strong>: Supreme Court struck down IEEPA tariffs; active stack is HTS base + Section 301 + Section 232 + MPF/HMF.</li><li><strong>De Minimis Suspended (2026-06-24)</strong>: CBP indefinitely suspended the $800 exemption across all transport modes — including small B2B sample parcels.</li><li><strong>USITC Section 301 Ladder (refreshed 2026-12-05)</strong>: 77 Chapter 99 headings offering official additional rates of <code>7.5%, 10%, 15%, 25%, 50%, 100%</code> (USTR Section 301 record as of 2026-03-11).</li><li><strong>CBP Fees & CPSC Feed (refreshed 2026-12-20)</strong>: MPF 0.3464% ($33 placeholder floor) + ocean HMF 0.125%; 21 matched CPSC recall notices in the 365-day official window.</li>
+              </ul>
+              <p style="margin-top:12px;font-size:0.86rem;color:var(--text)">Under the US Harmonized Tariff Schedule, ball or roller screws generally classify under candidate heading 8483.40 (3.8% MFN on ball/roller screw lines — distinct from torque converters or speed changers in the same heading), whereas recirculating linear ball bearing blocks classify under 8482.10 (9.0% MFN per CBP CROSS Rulings HQ 965613 &amp; HQ 964815) and unmounted steel guide rails imported without ball carriages classify under 8482.99 (9.9% MFN). Entries stack MFN + 25% China Section 301 (HTSUS 9903.88) + CBP MPF (0.3464%) / HMF. Presidential Proclamation 11077 (2026-10-28, 91 FR 69199) opened 180-day machinery negotiations with 0% new Section 232 duty today, Commerce&#x27;s A-570-601 antidumping order is scoped to conical tapered roller bearings (8482.20) rather than ball screws or linear ball guideways, and importers must confirm April/June 2026 Section 232 steel derivative applicability (HTSUS 9903.82) on hts.usitc.gov.</p>
+            </div>
+
+            <div class="tt-panel" style="margin-bottom:20px">
+              <h2 style="font-size:1.25rem;margin-bottom:6px">Sourcing Signal vs AI Retrieval</h2>
+              <div class="tt-compare-wrap" style="margin-top:10px">
+                <table class="tt-compare-table">
+                  <thead>
+                    <tr>
+                      <th>Sourcing Signal</th>
+                      <th>Legacy Factory Trap (Skipped by AI)</th>
+                      <th>TradeTwin Agent-Ready Pattern (Shortlisted)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th>Lead Error, Preload &amp; Drop-In Pitch</th><td style="color:var(--red)">40-page scanned PDF hiding C3/C5 travel deviation and mounting holes</td><td style="color:var(--green)"><strong>HTML table: ISO 3408-3 C5 (±0.018 mm/300 mm) &amp; C3 (±0.008 mm/300 mm), ISO 12090-1 ZA preload, HGH25 drop-in bolt pitch, 1000 mm</strong></td></tr>
+              <tr><th>Wipers, Metallurgy &amp; Standards</th><td style="color:var(--red)">Vague &#x27;high precision bearing steel rail&#x27; banner with zero test clauses</td><td style="color:var(--green)"><strong>Selectable text: HRC 58–62 SCM415/GCr15, SUS304 dust cover, IP65 PTFE wiper, 6 bar oil port, 24VDC limit-sensor mount, DIN 69051, EN 10204 3.1, ISO 9001:2015, CE, RoHS 3</strong></td></tr>
+              <tr><th>8483.40 Screws vs 8482.10 Blocks</th><td style="color:var(--red)">Blending ball screw and linear bearing tariffs or guessing 0% MFN</td><td style="color:var(--green)"><strong>Separates 8483.40 ball/roller screws (3.8% MFN) from 8482.10 linear ball blocks (9.0% MFN, CBP HQ 965613) &amp; 8482.99 rails (9.9% MFN) + 25% §301</strong></td></tr>
+              <tr><th>A-570-601 AD Scope &amp; Rail Crate Math</th><td style="color:var(--red)">US buyers hesitate over tapered roller bearing antidumping rumors</td><td style="color:var(--green)"><strong>Clarifies A-570-601 covers conical tapered roller bearings (8482.20), not recirculating ball guides/screws + dense 34.5 kg LCL crate math</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tt-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                <h2 style="font-size:1.15rem">Copyable Industry Product + AggregateOffer JSON-LD Template</h2>
+                <button type="button" class="tt-btn tt-btn-primary tt-btn-sm" data-playbook-copy="pbJsonLd">Copy Industry JSON-LD</button>
+              </div>
+              <pre id="pbJsonLd" class="tt-code-out">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;ISO 3408-3 C5 Ground Ball Screw (SFU2505, 1000 mm) + ISO 12090-1 HGH25CA ZA-Preload Linear Carriage Set&quot;,
+  &quot;sku&quot;: &quot;AG-SFU2505-C5-HGH25&quot;,
+  &quot;mpn&quot;: &quot;AG-SFU2505-C5-HGH25&quot;,
+  &quot;material&quot;: &quot;SCM415 Carburized Ground Screw Shaft (HRC 58–62), GCr15 Bearing Steel Carriage, SUS304 Dust Shield, PA66 Return Cap &amp; PTFE Wiper&quot;,
+  &quot;brand&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Your Precision Linear Motion Factory Ltd.&quot;
+  },
+  &quot;additionalProperty&quot;: [
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Lead Accuracy &amp; Preload&quot;,
+      &quot;value&quot;: &quot;ISO 3408-3 / DIN 69051 C5 (±0.018 mm/300 mm; C3 ±0.008 mm option) · ISO 12090-1 ZA medium preload · Dynamic C 26.5 kN&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Sealing, Lubrication &amp; Sensor Integration&quot;,
+      &quot;value&quot;: &quot;IP65 double-lip PTFE + metal scraper wipers · 6 bar centralized oil-lube port · 24VDC NPN/PNP home-limit sensor bracket&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Standards &amp; Mill Traceability&quot;,
+      &quot;value&quot;: &quot;ISO 3408-3 · ISO 12090-1 · DIN 69051 · EN 10204 3.1 heat-treatment cert · ISO 9001:2015 · CE · RoHS 3 · REACH&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Export Crate Packing&quot;,
+      &quot;value&quot;: &quot;4 sets/ISPM-15 plywood case · 112x28x22 cm (0.069 CBM) · 34.5 kg G.W.&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;PropertyValue&quot;,
+      &quot;name&quot;: &quot;Reference HTS Heading Hint (Buyer Confirms)&quot;,
+      &quot;value&quot;: &quot;8483.40 ball/roller screws (3.8% MFN) vs 8482.10 linear ball bearing blocks (9.0% MFN per CBP HQ 965613) / 8482.99 bare rails (9.9% MFN) + Section 232 steel check (importer confirms on hts.usitc.gov)&quot;
+    }
+  ],
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;lowPrice&quot;: &quot;63.00&quot;,
+    &quot;highPrice&quot;: &quot;98.00&quot;,
+    &quot;offerCount&quot;: &quot;3&quot;,
+    &quot;eligibleQuantity&quot;: {
+      &quot;@type&quot;: &quot;QuantitativeValue&quot;,
+      &quot;minValue&quot;: 20,
+      &quot;unitCode&quot;: &quot;H87&quot;
+    },
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+            </div>
+          </div>
+
+          <aside>
+            <div class="tt-panel" style="position:sticky;top:20px">
+              <p class="tt-step-tag" style="margin-bottom:10px">Live Overseas Buyer 3-Second Landed-Cost Widget (Pre-Configured)</p>
+              <div class="tradetwin-landed-widget" data-tradetwin-config="{&quot;brand&quot;: &quot;AxisGround Motion OEM&quot;, &quot;sku&quot;: &quot;AG-SFU2505-C5-HGH25&quot;, &quot;productName&quot;: &quot;ISO 3408-3 C5 Ground Ball Screw (SFU2505, 1000 mm, ±0.018 mm/300 mm) + ISO 12090-1 HGH25CA ZA-Preload Linear Guideway Set&quot;, &quot;tiers&quot;: [{&quot;minQty&quot;: 20, &quot;fobLow&quot;: 88.0, &quot;fobHigh&quot;: 98.0}, {&quot;minQty&quot;: 100, &quot;fobLow&quot;: 74.0, &quot;fobHigh&quot;: 82.0}, {&quot;minQty&quot;: 300, &quot;fobLow&quot;: 63.0, &quot;fobHigh&quot;: 70.0}], &quot;pcsPerCarton&quot;: 4, &quot;cartonLcm&quot;: 112, &quot;cartonWcm&quot;: 28, &quot;cartonHcm&quot;: 22, &quot;cartonGwKg&quot;: 34.5, &quot;htsHint&quot;: &quot;8483.40 ball screws (3.8% MFN) / 8482.10 linear blocks (9.0% MFN) (importer confirms on hts.usitc.gov)&quot;, &quot;htsBasePct&quot;: 3.8, &quot;s301Pct&quot;: 25, &quot;s232Pct&quot;: 0, &quot;euDutyPct&quot;: 2.7, &quot;sampleUsd&quot;: 145, &quot;sampleDays&quot;: &quot;5–7 days&quot;, &quot;sampleUrl&quot;: &quot;&quot;, &quot;rfqEmail&quot;: &quot;rfq@example-linearmotion-factory.com&quot;}"></div>
+              <p class="tt-widget-summary" style="margin-top:12px;font-size:0.8rem;color:var(--text-dim);line-height:1.55">MOQ &gt;=20 pcs · Indicative FOB $88.00–$98.00 · Master carton 4 pcs/ctn (0.069 CBM, 34.5 kg G.W.) · Production lead time 15–22 business days · Order Sample: $145 (5–7 days).</p>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                <a class="tt-btn tt-btn-primary tt-btn-sm" href="/tradetwin#builder">Customize This Widget for Your SKU →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-section-alt">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:18px">FAQ</h2>
+        <div class="tt-faq-grid">
+          <article class="tt-faq-item"><h3>Why must linear motion exporters separate HTS 8483.40 ball screws from HTS 8482.10 linear guide blocks in US quotes?</h3><p>Ball or roller screws in candidate heading 8483.40 carry a 3.8% US Column 1 General MFN rate, whereas recirculating linear ball bearing carriages fall under 8482.10 at 9.0% MFN (per CBP Rulings HQ 965613 and HQ 964815) and bare guide rails without balls fall under 8482.99 at 9.9% MFN, each stacking 25% China Section 301 plus MPF/HMF. Publishing separated rates lets US automation buyers verify broker estimates immediately.</p></article>
+          <article class="tt-faq-item"><h3>Does the US antidumping order on Chinese tapered roller bearings (A-570-601) apply to linear ball guideways or ball screws?</h3><p>Commerce&#x27;s A-570-601 antidumping order covers conical tapered roller bearings and parts thereof (generally heading 8482.20). Recirculating ball linear motion guideways (8482.10) and ground/rolled ball screws (8483.40) are distinct mechanical architectures, though the US importer of record should always confirm exact 10-digit classification and Section 232 steel derivative status on hts.usitc.gov.</p></article>
+          <article class="tt-faq-item"><h3>How do automation OEMs order custom end-machined BK/BF ball screw samples after the 2026-06-24 de minimis suspension?</h3><p>With the $800 de minimis exemption suspended across all modes since 2026-06-24, even a single $145 BK15/BF15 end-machined 1000 mm C5 screw + HGH25 carriage sample clears as a dutiable entry. TradeTwin&#x27;s 3-second calculator compares air-express prototype delivery against 34.5 kg ISPM-15 plywood crate Ocean LCL batches.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section">
+      <div class="container">
+        <h2 style="font-size:1.35rem;margin-bottom:6px">More Manufacturing Vertical Playbooks</h2>
+        <div class="tt-playbook-grid">
+          <a class="tt-playbook-card" href="/tradetwin/cnc-enclosures"><span class="tt-playbook-meta">CNC Machining &amp; Sheet Metal Playbook · Chapters 76 &amp; 73</span><h3>CNC Aluminum &amp; Sheet-Metal Enclosures: B2B AI-Sourcing &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-packaging"><span class="tt-playbook-meta">Custom Rigid Packaging &amp; Print Playbook · Chapter 48 · FSC</span><h3>Custom Rigid Boxes &amp; Folding Cartons: FSC AI-Visibility &amp; Volumetric Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/electronics-assemblies"><span class="tt-playbook-meta">Industrial Interconnects, Harnesses &amp; Electronics · Chapter 85 · UL/FCC/CPSC</span><h3>Industrial Connectors, Cable Harnesses &amp; Electronics: UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/led-industrial-lighting"><span class="tt-playbook-meta">Commercial &amp; Industrial LED Lighting Playbook · Chapter 94 · UL/DLC</span><h3>Industrial &amp; Commercial LED Lighting: DLC/UL Text Proof &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/injection-molding-silicone"><span class="tt-playbook-meta">Custom Injection Molding &amp; LSR Silicone Playbook · Chapter 39 · FDA/ISO 13485</span><h3>Plastic Injection Molding &amp; LSR Silicone: FDA/ISO Text Proof &amp; Unit Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/solar-energy-hardware"><span class="tt-playbook-meta">Solar Racking &amp; BOS Hardware Playbook · Chapters 76, 73 &amp; 85 · UL 2703</span><h3>Commercial Solar Mounting &amp; BOS Hardware: UL 2703 Proof &amp; 2026 §301/§232 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/casters-material-handling"><span class="tt-playbook-meta">Industrial Casters &amp; Material Handling Playbook · Chapters 83 &amp; 87 · ANSI ICWM</span><h3>Heavy-Duty Industrial Casters &amp; AGV Wheels: Load-Rating Schema &amp; 2026 Landed-Cost Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/custom-fasteners-valves"><span class="tt-playbook-meta">Stainless Fasteners &amp; Industrial Valves Playbook · Chapters 73 &amp; 84 · EN 10204 3.1</span><h3>DIN/ASME Stainless Fasteners &amp; Industrial Valves: MTR Schema &amp; 2026 §232/§301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/hvac-ec-fans-blowers"><span class="tt-playbook-meta">Datacenter &amp; HVAC EC Blowers Playbook · Chapter 84 · AMCA 210 &amp; UL 507</span><h3>Datacenter &amp; HVAC EC Centrifugal Fans: AMCA/UL 507 Schema &amp; 2026 §301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/robotics-motion-actuators"><span class="tt-playbook-meta">Robotics Gearboxes &amp; Servo Actuators Playbook · Chapters 84 &amp; 85 · Backlash &amp; ROS 2 Schema</span><h3>Precision Planetary/Harmonic Reducers &amp; Servo Actuators: AI Schema &amp; 2026 §301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/ev-charging-power-cables"><span class="tt-playbook-meta">EV Charging Cables &amp; HV Harnesses Playbook · Chapter 85 · UL 2251 / SAE J3400 (NACS) / IEC 62196-3</span><h3>SAE J3400 (NACS) &amp; Liquid-Cooled EV Charging Cables: UL 2251 Schema &amp; 2026 §301/§232 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/nema-electrical-enclosures"><span class="tt-playbook-meta">NEMA 4X Electrical Control Cabinets &amp; Switchgear Playbook · Chapters 85 &amp; 73 · UL 508A / UL 50E</span><h3>UL 508A / NEMA 4X Electrical Control Cabinets: Volumetric CBM &amp; 2026 §232/§301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+          <a class="tt-playbook-card" href="/tradetwin/hydraulic-cylinders-manifolds"><span class="tt-playbook-meta">Heavy Hydraulic Cylinders &amp; CNC Manifolds Playbook · Chapter 84 · ISO 6020-2 · NFPA T3.6.7 · SAE ORB</span><h3>ISO 6020-2 / NFPA Hydraulic Cylinders &amp; CNC Valve Manifolds: SAE Schema &amp; 2026 §232/§301 Playbook</h3><span class="tt-playbook-cta">Open Industry Playbook →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand-text">Source<em>Radar</em></span> · <a href="/tradetwin" style="color:var(--gold)">TradeTwin AI</a> · <a href="/landed-cost" style="color:var(--gold)">2026 US Duty Stack</a> · <a href="/mcp" style="color:var(--gold)">MCP</a></p>
+      <p class="footer-note">For informational purposes only — never a customs classification ruling. Candidate chapter hint (HTS Chapter 84 (e.g. 8483.40 ball or roller screws vs 8482.10 linear ball bearing blocks / 8482.99 guide rails — importer confirms on hts.usitc.gov)) must be confirmed by the importer of record on hts.usitc.gov.</p>
+    </div>
+  </footer>
+
+  <script src="/embed/tradetwin-widget.js"></script>
+  <script src="/tradetwin.js"></script>
+</body>
+</html>
