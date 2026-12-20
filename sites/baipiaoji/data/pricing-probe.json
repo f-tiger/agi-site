@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "framer",
-  "gamma",
-  "gaoding",
-  "gemini",
-  "gemini-cli",
-  "gezhe",
-  "github-models",
-  "gptzero"
+  "grammarly",
+  "groq",
+  "guojia-fanzha",
+  "heygen",
+  "huggingface",
+  "ideogram",
+  "jsdesign",
+  "krea"
  ],
- "cursor": "gptzero",
+ "cursor": "krea",
  "summary": {
   "ready": 47,
   "empty": 30,
@@ -633,7 +633,7 @@
    "name": "Groq",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -667,7 +667,7 @@
    "name": "国家反诈中心",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1636,7 +1636,7 @@
    "name": "Grammarly",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-12-15",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1650,7 +1650,7 @@
    "best": {
     "url": "https://www.grammarly.com/pricing",
     "tokens": 13,
-    "excerpt": "million people and 50,000 organizations Most popular For individuals Free Write without spelling and grammar mistakes. $0 USD / month Create account Write without mistakes See your writing tone Generate text with 100 AI prompts Most popular For eligible individuals and teams Pro Achieve your goals with clear and confident writing. $12 USD Try for free Email reminder 2 days before trial ends. $0 payment today Try 14 days for $0.00 Everything in Free, plus: Rewrite full sentences with a click Adjust your writing tone with ease Write fluently in English Unlimited personalized suggestions Detect plagiarism and AI generated text Generate text with 2,000 AI prompts Most popular For larger organiza"
+    "excerpt": "million people and 50,000 organizations Most popular For individuals Free Write without spelling and grammar mistakes. $0 USD / month Create account Write without mistakes See your writing tone Generate text with 100 AI prompts Most popular For eligible individuals and teams Pro Achieve your goals with clear and confident writing. $12 USD Try for free Email reminder 2 days before trial ends. $0 payment today Try for $0.00 Everything in Free, plus: Rewrite full sentences with a click Adjust your writing tone with ease Write fluently in English Unlimited personalized suggestions Detect plagiarism and AI generated text Generate text with 2,000 AI prompts Most popular For larger organizations En"
    }
   },
   "heygen": {
@@ -1658,7 +1658,7 @@
    "name": "HeyGen",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1680,14 +1680,14 @@
    "name": "Hugging Face",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://huggingface.co/docs/inference-providers/pricing",
      "status": 200,
-     "bytes": 149075,
+     "bytes": 145524,
      "tokens": 4
     }
    ],
@@ -1702,21 +1702,21 @@
    "name": "Ideogram",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://ideogram.ai/pricing",
      "status": 200,
-     "bytes": 386873,
-     "tokens": 13
+     "bytes": 554327,
+     "tokens": 15
     }
    ],
    "best": {
     "url": "https://ideogram.ai/pricing",
-    "tokens": 13,
-    "excerpt": "Expand Z-Image Credits &amp; Subscription Teams &amp; Enterprise API Monthly Yearly 20% off Up to 20% off Pay as you go $10 in credits Easy start ~19 Seedance 2.5 5-second videos at 480p, without reference video. Estimates are alternatives, not combined allowances. ~389 GPT Image 2.6 Flare, low quality, 1024 × 1024, short text prompt, no input images. Actual token usage varies. Estimates are alternatives, not combined allowances. ~333 Ideogram 4.6 Low quality, 2K, text to image. Estimates are alternatives, not combined allowances. — Nano Banana 2.1 1K, text to image. Estimates are alternatives, not combined allowances. $10 $25 $50 $100 $ $10 to $1,000 Buy credits Buy credits Buy credits No s"
+    "tokens": 15,
+    "excerpt": "rprise Contact sales Sign in Sign up Simple pricing for creatives and agents No subscription needed: pay as you go from $10, at 1¢ a credit. Start with $10 Ideogram Ideogram 4.6 Ideogram 4.5 Ideogram 4.0 Ideogram 3.0 Ideogram Vector P-Image Ideogram Ideogram 2a Ideogram 2.0 Ideogram 1.0 Ideogram 2.0 Quality Ideogram 2a Quality Seedance Seedance 2.5 Seedance 2.5 Flash Seedance 2.0 Seedream 5.5 Seedream 5.0 Pro Seedream 5.0 Flash GPT Image GPT Image 2.6 Sunburst GPT Image 2.6 Flare GPT Image 2.5 Sunburst GPT Image 2.5 Flare GPT Image 2 Topaz Topaz Wonder 4 Topaz Wonder 3.5 Topaz Bloom 2 Topaz Redefine Topaz Text Refine Topaz Standard V2 MiniMax MiniMax Hailuo 3 Nano Banana Nano Banana 2.1 Nano"
    }
   },
   "ima": {
@@ -1754,7 +1754,7 @@
    "name": "即时设计",
    "cat": "design",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1788,7 +1788,7 @@
    "name": "Krea AI",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-20",
    "env": "runner",
    "state": "ready",
    "tried": [

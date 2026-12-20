@@ -1,26 +1,117 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
   "fetched_ok": 105,
   "fetched_fail": 22,
-  "pending": 9,
+  "pending": 6,
   "items": [
+    {
+      "slug": "deepl",
+      "url": "https://www.deepl.com/pricing",
+      "confirmed": "2026-12-20",
+      "first_seen": "2026-12-19",
+      "added": [
+        "$24",
+        "$29",
+        "$34",
+        "$36",
+        "$42",
+        "$43",
+        "$44",
+        "$77",
+        "$79",
+        "$84",
+        "$86",
+        "$89"
+      ],
+      "removed": [
+        "$39",
+        "$70",
+        "$71",
+        "$72",
+        "$74",
+        "$81",
+        "$83",
+        "$85",
+        "$88",
+        "$90",
+        "$93",
+        "$96"
+      ],
+      "checked_then": "2026-09-21"
+    },
     {
       "slug": "ollama",
       "url": "https://github.com/ollama/ollama",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
+      "confirmed": "2026-12-20",
+      "first_seen": "2026-12-19",
       "added": [
-        "19.7k",
-        "190.7k",
-        "191k"
+        "190.8k",
+        "2.5k"
       ],
       "removed": [
-        "19.6k",
-        "190.3k",
-        "190k"
+        "190.7k",
+        "2.4k"
       ],
       "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "replit",
+      "url": "https://docs.replit.com",
+      "confirmed": "2026-12-20",
+      "first_seen": "2026-12-19",
+      "added": [
+        "5m"
+      ],
+      "removed": [
+        "37m"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "krea",
+      "url": "https://krea.ai/pricing",
+      "confirmed": "2026-12-20",
+      "first_seen": "2026-12-19",
+      "added": [
+        "$140",
+        "$28/mo",
+        "$42",
+        "$756",
+        "$94",
+        "$96/mo",
+        "25%",
+        "52%",
+        "70%"
+      ],
+      "removed": [
+        "$105",
+        "$160/mo",
+        "$336",
+        "$35",
+        "$63/mo",
+        "$70",
+        "1,111images",
+        "157images",
+        "1k",
+        "2,222images",
+        "257images",
+        "277images"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-20",
+      "first_seen": "2026-12-19",
+      "added": [
+        "5m"
+      ],
+      "removed": [
+        "37m"
+      ],
+      "checked_then": "2026-08-01"
     },
     {
       "slug": "framer",
@@ -61,20 +152,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "replit",
-      "url": "https://docs.replit.com",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [
-        "233b",
-        "37m"
-      ],
-      "removed": [
-        "568b"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "elevenlabs",
       "url": "https://elevenlabs.io/pricing",
       "confirmed": "2026-12-19",
@@ -110,18 +187,6 @@
         "10月"
       ],
       "checked_then": "2026-08-02"
-    },
-    {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [
-        "37m",
-        "78b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-01"
     },
     {
       "slug": "recraft",
@@ -208,17 +273,6 @@
       "checked_then": "2026-09-21"
     },
     {
-      "slug": "krea",
-      "url": "https://krea.ai/pricing",
-      "confirmed": "2026-12-17",
-      "first_seen": "2026-12-16",
-      "added": [
-        "7days"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-06"
-    },
-    {
       "slug": "cline",
       "url": "https://cline.bot",
       "confirmed": "2026-12-17",
@@ -232,28 +286,6 @@
         "11m"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "deepl",
-      "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "$0",
-        "$1",
-        "$2",
-        "$27",
-        "$3",
-        "$39",
-        "$4",
-        "$40",
-        "$41",
-        "$45",
-        "$46",
-        "$47"
-      ],
-      "removed": [],
-      "checked_then": "2026-09-21"
     },
     {
       "slug": "fireworks",

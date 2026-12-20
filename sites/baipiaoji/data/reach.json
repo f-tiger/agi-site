@@ -1,32 +1,32 @@
 {
-  "generated": "2026-12-19",
-  "source_generated_at": "2026-12-19T23:16:46.118Z",
-  "exported_at": "2026-12-19T23:16:46.196Z",
+  "generated": "2026-12-20",
+  "source_generated_at": "2026-12-20T05:34:26.425Z",
+  "exported_at": "2026-12-20T05:34:26.481Z",
   "source": "/api/reach",
   "window_days": 28,
-  "since": "2026-11-21",
-  "until": "2026-12-19",
+  "since": "2026-11-22",
+  "until": "2026-12-20",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 493,
+  "humans_referred": 457,
   "referred_pageviews_complete_utc": {
-    "count": 477,
+    "count": 453,
     "window": {
-      "start": "2026-11-21",
-      "end_exclusive": "2026-12-19",
+      "start": "2026-11-22",
+      "end_exclusive": "2026-12-20",
       "complete_days": 28,
       "date_basis": "UTC"
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 17.6,
+  "per_day": 16.3,
   "by_kind": {
-    "page": 168,
-    "judgement": 45,
-    "tool": 172,
-    "plans": 21,
-    "upgrade": 24,
-    "category": 16,
-    "vs": 24,
+    "page": 149,
+    "judgement": 47,
+    "tool": 160,
+    "plans": 19,
+    "upgrade": 23,
+    "category": 13,
+    "vs": 23,
     "wall": 8,
     "alternatives": 14,
     "money": 1
@@ -34,11 +34,11 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 87
+      "n": 82
     },
     {
       "cat": "image",
-      "n": 66
+      "n": 64
     },
     {
       "cat": "video",
@@ -46,7 +46,7 @@
     },
     {
       "cat": "api",
-      "n": 27
+      "n": 26
     },
     {
       "cat": "writing",
@@ -54,11 +54,11 @@
     },
     {
       "cat": "coding",
-      "n": 17
+      "n": 14
     },
     {
       "cat": "search",
-      "n": 14
+      "n": 12
     },
     {
       "cat": "local",
@@ -66,7 +66,7 @@
     },
     {
       "cat": "audio",
-      "n": 8
+      "n": 7
     },
     {
       "cat": "office",
@@ -89,7 +89,7 @@
     {
       "slug": "jimeng",
       "cat": "image",
-      "n": 23
+      "n": 22
     },
     {
       "slug": "grok",
@@ -97,23 +97,18 @@
       "n": 18
     },
     {
-      "slug": "tongyi",
-      "cat": "chat",
-      "n": 9
-    },
-    {
       "slug": "kimi",
       "cat": "chat",
       "n": 8
     },
     {
-      "slug": "caiyun",
-      "cat": "writing",
-      "n": 6
+      "slug": "tongyi",
+      "cat": "chat",
+      "n": 7
     },
     {
-      "slug": "fireworks",
-      "cat": "api",
+      "slug": "caiyun",
+      "cat": "writing",
       "n": 6
     },
     {
@@ -122,14 +117,19 @@
       "n": 6
     },
     {
+      "slug": "fireworks",
+      "cat": "api",
+      "n": 5
+    },
+    {
       "slug": "consensus",
       "cat": "search",
-      "n": 6
+      "n": 5
     },
     {
       "slug": "exa",
       "cat": "search",
-      "n": 6
+      "n": 5
     },
     {
       "slug": "anythingllm",
@@ -222,11 +222,6 @@
       "n": 2
     },
     {
-      "slug": "liblib",
-      "cat": "image",
-      "n": 2
-    },
-    {
       "slug": "siliconflow",
       "cat": "api",
       "n": 2
@@ -244,6 +239,11 @@
     {
       "slug": "jianying",
       "cat": "video",
+      "n": 1
+    },
+    {
+      "slug": "liblib",
+      "cat": "image",
       "n": 1
     },
     {
@@ -290,11 +290,11 @@
   "judgement": [
     {
       "path": "/is-grok-still-free",
-      "n": 23
+      "n": 24
     },
     {
       "path": "/is-civitai-still-free",
-      "n": 7
+      "n": 8
     },
     {
       "path": "/is-doubao-still-free",
@@ -340,11 +340,11 @@
     },
     {
       "path": "/is-grok-still-free",
-      "n": 23
+      "n": 24
     },
     {
       "path": "jimeng",
-      "n": 23
+      "n": 22
     },
     {
       "path": "grok",
@@ -363,8 +363,8 @@
       "n": 9
     },
     {
-      "path": "tongyi",
-      "n": 9
+      "path": "/is-civitai-still-free",
+      "n": 8
     },
     {
       "path": "kimi",
@@ -375,10 +375,6 @@
       "n": 8
     },
     {
-      "path": "/is-civitai-still-free",
-      "n": 7
-    },
-    {
       "path": "/is-doubao-still-free",
       "n": 7
     },
@@ -387,11 +383,11 @@
       "n": 7
     },
     {
-      "path": "caiyun",
-      "n": 6
+      "path": "tongyi",
+      "n": 7
     },
     {
-      "path": "fireworks",
+      "path": "caiyun",
       "n": 6
     },
     {
@@ -403,23 +399,27 @@
       "n": 6
     },
     {
+      "path": "fireworks",
+      "n": 5
+    },
+    {
       "path": "consensus",
-      "n": 6
+      "n": 5
     },
     {
       "path": "exa",
-      "n": 6
+      "n": 5
     },
     {
       "path": "coding",
-      "n": 5
-    },
-    {
-      "path": "/vs/doubao-vs-gemini",
-      "n": 5
+      "n": 4
     },
     {
       "path": "/upgrade/google-flow",
+      "n": 4
+    },
+    {
+      "path": "/vs/doubao-vs-gemini",
       "n": 4
     },
     {
@@ -447,10 +447,6 @@
       "n": 3
     },
     {
-      "path": "/free-for-you",
-      "n": 3
-    },
-    {
       "path": "anythingllm",
       "n": 3
     },
@@ -468,10 +464,6 @@
     },
     {
       "path": "/vs/lm-studio-vs-ollama",
-      "n": 3
-    },
-    {
-      "path": "image",
       "n": 3
     },
     {
@@ -527,10 +519,6 @@
       "n": 2
     },
     {
-      "path": "/plans/free-copywriting",
-      "n": 2
-    },
-    {
       "path": "cherry-studio",
       "n": 2
     },
@@ -569,20 +557,32 @@
     {
       "path": "/vs/bailian-vs-siliconflow",
       "n": 2
+    },
+    {
+      "path": "/wall/siliconflow",
+      "n": 2
+    },
+    {
+      "path": "/why-did-my-ai-free-tier-stop-working",
+      "n": 2
+    },
+    {
+      "path": "image",
+      "n": 2
     }
   ],
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 228
+      "n": 203
     },
     {
       "ref": "cn.bing.com",
-      "n": 79
+      "n": 75
     },
     {
       "ref": "www.bing.com",
-      "n": 59
+      "n": 56
     },
     {
       "ref": "m.baidu.com",
@@ -593,11 +593,11 @@
       "n": 26
     },
     {
-      "ref": "www.doubao.com",
-      "n": 8
+      "ref": "duckduckgo.com",
+      "n": 7
     },
     {
-      "ref": "duckduckgo.com",
+      "ref": "www.doubao.com",
       "n": 7
     },
     {
@@ -625,19 +625,11 @@
       "n": 3
     },
     {
-      "ref": "yuanbao.tencent.com",
-      "n": 3
-    },
-    {
       "ref": "127.0.0.1",
       "n": 2
     },
     {
       "ref": "m.facebook.com",
-      "n": 2
-    },
-    {
-      "ref": "www.perplexity.ai",
       "n": 2
     },
     {
@@ -651,23 +643,26 @@
     {
       "ref": "4mp12j6wxbstp.doubao.link",
       "n": 1
+    },
+    {
+      "ref": "app.vizcom.com",
+      "n": 1
+    },
+    {
+      "ref": "com.yandex.aliceapp",
+      "n": 1
     }
   ],
   "ai_referrals": [
     {
       "ref": "www.doubao.com",
       "path": "/tools/jimeng",
-      "n": 5
+      "n": 4
     },
     {
       "ref": "chatgpt.com",
       "path": "/coding-access/",
       "n": 3
-    },
-    {
-      "ref": "yuanbao.tencent.com",
-      "path": "/plans/free-copywriting",
-      "n": 2
     },
     {
       "ref": "chatgpt.com",
@@ -721,11 +716,6 @@
     },
     {
       "ref": "www.perplexity.ai",
-      "path": "/en/c/chat",
-      "n": 1
-    },
-    {
-      "ref": "www.perplexity.ai",
       "path": "/en/tools/qwen-chat",
       "n": 1
     },
@@ -736,47 +726,574 @@
     }
   ],
   "events": {
-    "manju": 11682,
-    "biz": 1630,
+    "manju": 11409,
+    "biz": 1621,
     "ai_solo": 1453,
-    "github_tools": 616,
-    "sub_view": 230,
-    "gs": 161,
-    "home": 130,
-    "quote": 98,
+    "github_tools": 611,
+    "sub_view": 216,
+    "gs": 160,
+    "home": 127,
     "go": 96,
-    "calc": 60,
+    "quote": 92,
+    "calc": 59,
     "star": 21,
     "earn": 18,
     "gs_go": 12,
     "coding_access": 7,
     "depth": 4,
-    "distribution": 3,
+    "distribution": 4,
     "video": 3,
     "ad": 1
   },
   "submissions": {
-    "new": 947,
-    "total": 947
+    "new": 951,
+    "total": 951
   },
   "ads": {},
   "commercial_triggers": {
-    "ok": false,
-    "counts": null,
-    "reason": "query_unavailable"
+    "ok": true,
+    "started": "2026-09-26",
+    "event_releases": {
+      "ad_inquiry": "2026-11-18",
+      "vendor_and_ad": "2026-09-26",
+      "video_post_export": "2026-10-29"
+    },
+    "counts": {
+      "vendor-view": 429,
+      "vendor-sponsor": 0,
+      "vendor-wait": 82,
+      "ad-view": 22,
+      "ad-inquiry": 0,
+      "sponsor-inquiry-accepted": 0,
+      "ad-wallet": 0,
+      "ad-reach": 0,
+      "ad-later": 0,
+      "video-offer": 0,
+      "video-backup": 0,
+      "video-cloud": 0,
+      "video-local": 0,
+      "video-payment": 0,
+      "video-later": 0,
+      "video-dismiss": 0
+    },
+    "coverage_note": "Video counters only exist after the commercial release; earlier absence is unmeasured, not zero demand.",
+    "definition": "Decision actions count once per page load. Sponsor inquiry acceptance counts the existing browser success event following a new submission. QA is excluded at the emitter. Counts are not a joined funnel, verified vendors or paid conversions. Client events can be blocked or spoofed."
   },
   "conversion_stages": {
-    "ok": false,
+    "ok": true,
     "window": {
-      "start": "2026-11-21",
-      "end_exclusive": "2026-12-19",
+      "start": "2026-11-22",
+      "end_exclusive": "2026-12-20",
       "complete_days": 28,
       "date_basis": "UTC"
     },
-    "events": null,
-    "directory_outbound": null,
-    "accounts": null,
-    "accounts_daily": null,
+    "events": {
+      "table_review_actions": {
+        "demo": {
+          "import": 0,
+          "handoff": 0,
+          "check": 0,
+          "blocked": 0,
+          "preview": 0,
+          "report": 0,
+          "export": 0
+        },
+        "own": {
+          "import": 0,
+          "handoff": 0,
+          "check": 0,
+          "blocked": 0,
+          "preview": 0,
+          "report": 0,
+          "export": 0
+        }
+      },
+      "listing_actions": {
+        "demo": {
+          "import": 0,
+          "check": 0,
+          "handoff": 0,
+          "draft": 0,
+          "review": 0,
+          "export": 0,
+          "inquiry": 0
+        },
+        "own": {
+          "import": 0,
+          "check": 0,
+          "handoff": 0,
+          "draft": 0,
+          "review": 0,
+          "export": 0,
+          "inquiry": 0
+        }
+      },
+      "proofkit_actions": {
+        "demo": {
+          "preview": 0,
+          "backup": 0,
+          "export": 0,
+          "image": 0,
+          "canva": 0
+        },
+        "own": {
+          "preview": 0,
+          "backup": 0,
+          "export": 0,
+          "image": 0,
+          "canva": 0,
+          "import": 0,
+          "member_open": 0,
+          "paid_offer_view": 0
+        }
+      },
+      "trade_workbench_actions": {
+        "signup": 0,
+        "guest_run": 0,
+        "run": 0,
+        "example": 0,
+        "membership_open": 0,
+        "csv": 0
+      },
+      "trade_quote_actions": {
+        "signup_open": 0,
+        "ready_own": 0,
+        "ready_demo": 0,
+        "needs_info_own": 0,
+        "needs_info_demo": 0
+      },
+      "proposal_deck_actions": {
+        "demo": {
+          "pptx_export": 0,
+          "member_open": 0,
+          "cloud_open": 0,
+          "cloud_saved": 0,
+          "cloud_restore": 0
+        },
+        "own": {
+          "pptx_export": 0,
+          "member_open": 0,
+          "cloud_open": 0,
+          "cloud_saved": 0,
+          "cloud_restore": 0,
+          "paid_offer_view": 0
+        }
+      },
+      "tool_results_own": 0,
+      "tool_results_demo": 0,
+      "tool_download_actions_own": 0,
+      "tool_download_actions_demo": 0,
+      "other_calc_events": 54,
+      "directory_outbound_clicks": 92,
+      "homepage_limit_navigation": 0,
+      "video_exports_own": 0,
+      "video_exports_demo": 0,
+      "account_tool_entries": 5,
+      "coding_access_filters": 5,
+      "coding_access_empty_results": 0,
+      "coding_access_provider_opens": 2,
+      "coding_access_source_opens": 0,
+      "coding_access_selection_copies": 0,
+      "coding_access_checklist_copies": 0,
+      "coding_access_vendor_entries": 0
+    },
+    "directory_outbound": {
+      "by_tool": [
+        {
+          "slug": "deepseek",
+          "clicks": 6
+        },
+        {
+          "slug": "jimeng",
+          "clicks": 6
+        },
+        {
+          "slug": "kimi",
+          "clicks": 6
+        },
+        {
+          "slug": "kling",
+          "clicks": 6
+        },
+        {
+          "slug": "fish-audio",
+          "clicks": 3
+        },
+        {
+          "slug": "tongyi",
+          "clicks": 3
+        },
+        {
+          "slug": "bolt",
+          "clicks": 2
+        },
+        {
+          "slug": "chatgpt",
+          "clicks": 2
+        },
+        {
+          "slug": "liblib",
+          "clicks": 2
+        },
+        {
+          "slug": "runway",
+          "clicks": 2
+        },
+        {
+          "slug": "wenxin",
+          "clicks": 2
+        },
+        {
+          "slug": "yige",
+          "clicks": 2
+        },
+        {
+          "slug": "aider",
+          "clicks": 1
+        },
+        {
+          "slug": "bailian",
+          "clicks": 1
+        },
+        {
+          "slug": "caiyun",
+          "clicks": 1
+        },
+        {
+          "slug": "chaojijianli",
+          "clicks": 1
+        },
+        {
+          "slug": "chatbox",
+          "clicks": 1
+        },
+        {
+          "slug": "chess-ai",
+          "clicks": 1
+        },
+        {
+          "slug": "civitai",
+          "clicks": 1
+        },
+        {
+          "slug": "codex",
+          "clicks": 1
+        },
+        {
+          "slug": "deepl",
+          "clicks": 1
+        },
+        {
+          "slug": "doubao-aixue",
+          "clicks": 1
+        },
+        {
+          "slug": "dujia",
+          "clicks": 1
+        },
+        {
+          "slug": "elevenlabs",
+          "clicks": 1
+        },
+        {
+          "slug": "flowith",
+          "clicks": 1
+        },
+        {
+          "slug": "framer",
+          "clicks": 1
+        },
+        {
+          "slug": "github-copilot",
+          "clicks": 1
+        },
+        {
+          "slug": "grok",
+          "clicks": 1
+        },
+        {
+          "slug": "hailuo",
+          "clicks": 1
+        },
+        {
+          "slug": "hunyuan",
+          "clicks": 1
+        },
+        {
+          "slug": "huoshan-xiezuo",
+          "clicks": 1
+        },
+        {
+          "slug": "ima",
+          "clicks": 1
+        },
+        {
+          "slug": "immersive-translate",
+          "clicks": 1
+        },
+        {
+          "slug": "lechat",
+          "clicks": 1
+        },
+        {
+          "slug": "lm-studio",
+          "clicks": 1
+        },
+        {
+          "slug": "lmarena",
+          "clicks": 1
+        },
+        {
+          "slug": "marscode",
+          "clicks": 1
+        },
+        {
+          "slug": "nightcafe",
+          "clicks": 1
+        },
+        {
+          "slug": "notebooklm",
+          "clicks": 1
+        },
+        {
+          "slug": "openart",
+          "clicks": 1
+        },
+        {
+          "slug": "openrouter",
+          "clicks": 1
+        },
+        {
+          "slug": "opusclip",
+          "clicks": 1
+        },
+        {
+          "slug": "pixverse",
+          "clicks": 1
+        },
+        {
+          "slug": "playground-ai",
+          "clicks": 1
+        },
+        {
+          "slug": "qingying",
+          "clicks": 1
+        },
+        {
+          "slug": "qoder",
+          "clicks": 1
+        },
+        {
+          "slug": "qwen-chat",
+          "clicks": 1
+        },
+        {
+          "slug": "removebg",
+          "clicks": 1
+        },
+        {
+          "slug": "siliconflow",
+          "clicks": 1
+        },
+        {
+          "slug": "suno",
+          "clicks": 1
+        },
+        {
+          "slug": "tiangong",
+          "clicks": 1
+        },
+        {
+          "slug": "tongyi-lingma",
+          "clicks": 1
+        },
+        {
+          "slug": "tongyi-wanxiang",
+          "clicks": 1
+        },
+        {
+          "slug": "tusiart",
+          "clicks": 1
+        },
+        {
+          "slug": "upscayl",
+          "clicks": 1
+        },
+        {
+          "slug": "volcengine-ark",
+          "clicks": 1
+        },
+        {
+          "slug": "windsurf",
+          "clicks": 1
+        },
+        {
+          "slug": "wujie",
+          "clicks": 1
+        },
+        {
+          "slug": "youdao",
+          "clicks": 1
+        },
+        {
+          "slug": "zhipu-glm",
+          "clicks": 1
+        },
+        {
+          "slug": "zhipu-qingyan",
+          "clicks": 1
+        }
+      ],
+      "unattributed_clicks": 1
+    },
+    "accounts": {
+      "created": 26,
+      "new_accounts_currently_email_verified": 14,
+      "total_non_test": 46,
+      "total_currently_email_verified": 25
+    },
+    "accounts_daily": [
+      {
+        "date": "2026-11-22",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-23",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-24",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-25",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-26",
+        "created": 1,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-27",
+        "created": 1,
+        "new_accounts_currently_email_verified": 1
+      },
+      {
+        "date": "2026-11-28",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-29",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-11-30",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-01",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-02",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-03",
+        "created": 1,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-04",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-05",
+        "created": 2,
+        "new_accounts_currently_email_verified": 1
+      },
+      {
+        "date": "2026-12-06",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-07",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-08",
+        "created": 1,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-09",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-10",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-11",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-12",
+        "created": 1,
+        "new_accounts_currently_email_verified": 1
+      },
+      {
+        "date": "2026-12-13",
+        "created": 1,
+        "new_accounts_currently_email_verified": 1
+      },
+      {
+        "date": "2026-12-14",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-15",
+        "created": 0,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-16",
+        "created": 1,
+        "new_accounts_currently_email_verified": 0
+      },
+      {
+        "date": "2026-12-17",
+        "created": 2,
+        "new_accounts_currently_email_verified": 1
+      },
+      {
+        "date": "2026-12-18",
+        "created": 7,
+        "new_accounts_currently_email_verified": 5
+      },
+      {
+        "date": "2026-12-19",
+        "created": 8,
+        "new_accounts_currently_email_verified": 4
+      }
+    ],
     "account_scope": "fleet_shared_account_pool",
     "trade_quote_accounts": null,
     "trade_quote_workbench_use": null,
@@ -785,14 +1302,10 @@
     "trade_workbench_accounts": null,
     "trade_workbench_signup_use": null,
     "trade_measurement_status": {
-      "signup_sources": "unavailable",
-      "workbench_use": "unavailable"
+      "signup_sources": "schema_missing",
+      "workbench_use": "schema_missing"
     },
-    "missing": [
-      "events",
-      "accounts",
-      "accounts_daily"
-    ],
+    "missing": [],
     "definitions": {
       "table_review_actions": "Fixed browser actions since the 2026-11-12 release, split into fictional demo and declared own inputs. Check means structural comparison succeeded; export initiates a download. Neither proves correctness, unique customers, paid demand or revenue. No table content is collected. These events have no user-level channel join.",
       "listing_actions": "Measured from the 2026-10-31 listing-pack release. Fixed browser action counts, separated into fictional demo and declared own inputs. Review is a user acknowledgement, not semantic verification; export initiates a download, not platform acceptance. Inquiry counts a browser success response, not a unique lead, paid order or revenue. QA, lost events and unlabeled automation limitations still apply.",
@@ -824,22 +1337,1403 @@
     }
   },
   "homepage_signals": {
-    "ok": false,
+    "ok": true,
     "window": {
-      "requested_start": "2026-11-21",
-      "start": "2026-11-21",
-      "until": "2026-12-19",
+      "requested_start": "2026-11-22",
+      "start": "2026-11-22",
+      "until": "2026-12-20",
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": null,
-    "by_language": null,
-    "by_block": null,
-    "by_destination": null,
-    "daily": null,
-    "entries": null,
-    "daily_entries": null,
-    "reason": "query_failed",
+    "clicks": 121,
+    "unclassified_records": 0,
+    "by_language": {
+      "zh": 115,
+      "en": 6,
+      "other": 0
+    },
+    "by_block": [
+      {
+        "id": "site-header",
+        "n": 35
+      },
+      {
+        "id": "directory",
+        "n": 31
+      },
+      {
+        "id": "hero",
+        "n": 30
+      },
+      {
+        "id": "site-footer",
+        "n": 9
+      },
+      {
+        "id": "featured-tools",
+        "n": 4
+      },
+      {
+        "id": "other",
+        "n": 4
+      },
+      {
+        "id": "ai-tools",
+        "n": 2
+      },
+      {
+        "id": "task-lanes",
+        "n": 2
+      },
+      {
+        "id": "agents",
+        "n": 1
+      },
+      {
+        "id": "github-tools",
+        "n": 1
+      },
+      {
+        "id": "legacy-other",
+        "n": 1
+      },
+      {
+        "id": "siteready",
+        "n": 1
+      }
+    ],
+    "by_destination": [
+      {
+        "id": "tool-category",
+        "n": 24
+      },
+      {
+        "id": "manju",
+        "n": 18
+      },
+      {
+        "id": "toolbox",
+        "n": 10
+      },
+      {
+        "id": "homepage",
+        "n": 9
+      },
+      {
+        "id": "tool-directory",
+        "n": 8
+      },
+      {
+        "id": "submit-tool",
+        "n": 7
+      },
+      {
+        "id": "allowance-changes",
+        "n": 6
+      },
+      {
+        "id": "tool-profile",
+        "n": 6
+      },
+      {
+        "id": "comparisons",
+        "n": 5
+      },
+      {
+        "id": "feature-map",
+        "n": 5
+      },
+      {
+        "id": "github-tools",
+        "n": 3
+      },
+      {
+        "id": "agents",
+        "n": 2
+      },
+      {
+        "id": "ai-tools",
+        "n": 2
+      },
+      {
+        "id": "trade-leads",
+        "n": 2
+      },
+      {
+        "id": "video-hub",
+        "n": 2
+      },
+      {
+        "id": "agent-directory",
+        "n": 1
+      },
+      {
+        "id": "agiscorecard",
+        "n": 1
+      },
+      {
+        "id": "ai-solo",
+        "n": 1
+      },
+      {
+        "id": "coding-access",
+        "n": 1
+      },
+      {
+        "id": "coding-quota",
+        "n": 1
+      },
+      {
+        "id": "developers",
+        "n": 1
+      },
+      {
+        "id": "other-destination",
+        "n": 1
+      },
+      {
+        "id": "paid-tiers",
+        "n": 1
+      },
+      {
+        "id": "pdf-tools",
+        "n": 1
+      },
+      {
+        "id": "source-method",
+        "n": 1
+      },
+      {
+        "id": "video-quota",
+        "n": 1
+      },
+      {
+        "id": "video-variants",
+        "n": 1
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-11-22",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-23",
+        "complete": true,
+        "clicks": 6,
+        "zh": 6,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-24",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "clicks": 12,
+        "zh": 12,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "clicks": 6,
+        "zh": 6,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "clicks": 6,
+        "zh": 6,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-28",
+        "complete": true,
+        "clicks": 6,
+        "zh": 4,
+        "en": 2,
+        "other": 0
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "clicks": 6,
+        "zh": 6,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "clicks": 9,
+        "zh": 9,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-01",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-02",
+        "complete": true,
+        "clicks": 5,
+        "zh": 5,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-03",
+        "complete": true,
+        "clicks": 3,
+        "zh": 3,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-04",
+        "complete": true,
+        "clicks": 4,
+        "zh": 4,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-05",
+        "complete": true,
+        "clicks": 3,
+        "zh": 3,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-06",
+        "complete": true,
+        "clicks": 8,
+        "zh": 8,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "clicks": 8,
+        "zh": 7,
+        "en": 1,
+        "other": 0
+      },
+      {
+        "date": "2026-12-08",
+        "complete": true,
+        "clicks": 0,
+        "zh": 0,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-09",
+        "complete": true,
+        "clicks": 3,
+        "zh": 3,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-10",
+        "complete": true,
+        "clicks": 4,
+        "zh": 4,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-11",
+        "complete": true,
+        "clicks": 0,
+        "zh": 0,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-12",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-13",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-14",
+        "complete": true,
+        "clicks": 2,
+        "zh": 2,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "clicks": 5,
+        "zh": 3,
+        "en": 2,
+        "other": 0
+      },
+      {
+        "date": "2026-12-16",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
+        "clicks": 5,
+        "zh": 5,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-18",
+        "complete": true,
+        "clicks": 1,
+        "zh": 1,
+        "en": 0,
+        "other": 0
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "clicks": 10,
+        "zh": 9,
+        "en": 1,
+        "other": 0
+      },
+      {
+        "date": "2026-12-20",
+        "complete": false,
+        "clicks": 3,
+        "zh": 3,
+        "en": 0,
+        "other": 0
+      }
+    ],
+    "entries": [
+      {
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 21
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 12
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 7
+      },
+      {
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 7
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 6
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 5
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-profile",
+        "n": 5
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 5
+      },
+      {
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 5
+      },
+      {
+        "language": "zh",
+        "block": "other",
+        "destination": "manju",
+        "n": 4
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 4
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 4
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "toolbox",
+        "n": 3
+      },
+      {
+        "language": "en",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 3
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "ai-tools",
+        "n": 2
+      },
+      {
+        "language": "zh",
+        "block": "ai-tools",
+        "destination": "trade-leads",
+        "n": 2
+      },
+      {
+        "language": "zh",
+        "block": "task-lanes",
+        "destination": "manju",
+        "n": 2
+      },
+      {
+        "language": "en",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 2
+      },
+      {
+        "language": "zh",
+        "block": "agents",
+        "destination": "agent-directory",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "github-tools",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "video-variants",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "ai-solo",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "video-hub",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "agents",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "agents",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "developers",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-profile",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "pdf-tools",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "coding-quota",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "directory",
+        "destination": "source-method",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "paid-tiers",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "siteready",
+        "destination": "agiscorecard",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "other-destination",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "coding-access",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "legacy-other",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "language": "en",
+        "block": "hero",
+        "destination": "video-quota",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "video-hub",
+        "n": 1
+      }
+    ],
+    "daily_entries": [
+      {
+        "date": "2026-11-22",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-11-23",
+        "complete": true,
+        "language": "zh",
+        "block": "agents",
+        "destination": "agent-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-11-23",
+        "complete": true,
+        "language": "zh",
+        "block": "github-tools",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "date": "2026-11-23",
+        "complete": true,
+        "language": "zh",
+        "block": "other",
+        "destination": "manju",
+        "n": 4
+      },
+      {
+        "date": "2026-11-24",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "video-variants",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 3
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 2
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "github-tools",
+        "n": 1
+      },
+      {
+        "date": "2026-11-25",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "ai-tools",
+        "n": 2
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "ai-tools",
+        "destination": "trade-leads",
+        "n": 1
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "ai-solo",
+        "n": 1
+      },
+      {
+        "date": "2026-11-26",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "ai-tools",
+        "destination": "trade-leads",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "video-hub",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-11-27",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "agents",
+        "n": 1
+      },
+      {
+        "date": "2026-11-28",
+        "complete": true,
+        "language": "en",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 2
+      },
+      {
+        "date": "2026-11-28",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-28",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-11-28",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-profile",
+        "n": 2
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-11-29",
+        "complete": true,
+        "language": "zh",
+        "block": "task-lanes",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 2
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "agents",
+        "n": 1
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "developers",
+        "n": 1
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 2
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "date": "2026-11-30",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-12-01",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-12-02",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 2
+      },
+      {
+        "date": "2026-12-02",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 2
+      },
+      {
+        "date": "2026-12-02",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 1
+      },
+      {
+        "date": "2026-12-03",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-12-03",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-profile",
+        "n": 1
+      },
+      {
+        "date": "2026-12-03",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-04",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-04",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-12-04",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 1
+      },
+      {
+        "date": "2026-12-04",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 1
+      },
+      {
+        "date": "2026-12-05",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 3
+      },
+      {
+        "date": "2026-12-06",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 7
+      },
+      {
+        "date": "2026-12-06",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "en",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "pdf-tools",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "coding-quota",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-07",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 3
+      },
+      {
+        "date": "2026-12-09",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-09",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "source-method",
+        "n": 1
+      },
+      {
+        "date": "2026-12-09",
+        "complete": true,
+        "language": "zh",
+        "block": "task-lanes",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-12-10",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-10",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-profile",
+        "n": 1
+      },
+      {
+        "date": "2026-12-10",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-10",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 1
+      },
+      {
+        "date": "2026-12-12",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "paid-tiers",
+        "n": 1
+      },
+      {
+        "date": "2026-12-13",
+        "complete": true,
+        "language": "zh",
+        "block": "siteready",
+        "destination": "agiscorecard",
+        "n": 1
+      },
+      {
+        "date": "2026-12-14",
+        "complete": true,
+        "language": "zh",
+        "block": "directory",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-14",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "other-destination",
+        "n": 1
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "language": "en",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 1
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "language": "en",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "manju",
+        "n": 1
+      },
+      {
+        "date": "2026-12-15",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-12-16",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
+        "language": "zh",
+        "block": "featured-tools",
+        "destination": "coding-access",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-17",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 2
+      },
+      {
+        "date": "2026-12-18",
+        "complete": true,
+        "language": "zh",
+        "block": "legacy-other",
+        "destination": "allowance-changes",
+        "n": 1
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "en",
+        "block": "hero",
+        "destination": "video-quota",
+        "n": 1
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-profile",
+        "n": 2
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "site-footer",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 2
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 2
+      },
+      {
+        "date": "2026-12-19",
+        "complete": true,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 1
+      },
+      {
+        "date": "2026-12-20",
+        "complete": false,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 2
+      },
+      {
+        "date": "2026-12-20",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "video-hub",
+        "n": 1
+      }
+    ],
     "definitions": {
       "unit": "Recorded homepage link-click actions, not unique people, sessions, completed tasks or conversions. Repeat clicks count again.",
       "scope": "Only home events with /home/ paths. /discovery/ recommendations and shares are excluded. Language is the source page language, not the destination language.",
@@ -849,11 +2743,40 @@
     }
   },
   "quote_signals": {
-    "ok": false,
-    "since": "2026-11-21",
-    "actions": null,
-    "builder_entries": null,
-    "entry_sources": null,
+    "ok": true,
+    "since": "2026-11-22",
+    "includes_current_partial_utc_day": true,
+    "actions": {
+      "entry_open": 45,
+      "builder_open": 32,
+      "client_open": 0,
+      "demo_preview": 13,
+      "demo_start": 0,
+      "own_edit": 0,
+      "own_ready": 1,
+      "file_generated": 1,
+      "link_copied": 0,
+      "summary_copied": 0,
+      "summary_generated": 0,
+      "remix": 0,
+      "tool_link_copied": 0,
+      "tool_message_copied": 0,
+      "tool_share_requested": 0,
+      "proposal_open": 0
+    },
+    "builder_entries": {
+      "direct": 28,
+      "home": 1,
+      "video-guide": 3
+    },
+    "entry_sources": {
+      "direct": 28,
+      "home": 5,
+      "video-category": 3,
+      "video-guide": 5,
+      "video-tool": 4
+    },
+    "entry_definition": "entry_open counts each public entry document, including direct demo entries, starting with edition 2026-10-01.4. Client configuration links are excluded. Historical entry counts are not reconstructed. Native share requests are not proof of an opened chooser or a sent message.",
     "definitions": {
       "unit": "Browser action events, once per action per document; not unique people or a joined conversion funnel.",
       "source": "Allowlisted entry labels, including user-editable campaign parameters; not verified referrers or causal attribution.",
@@ -864,39 +2787,102 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-19T23:16:46.118Z",
+    "source_generated_at": "2026-12-20T05:34:26.425Z",
     "window": {
       "requested_days": 28,
-      "since": "2026-11-21",
-      "until": "2026-12-19",
+      "since": "2026-11-22",
+      "until": "2026-12-20",
       "timezone": "UTC",
       "includes_current_partial_utc_day": true
     },
-    "ok": false,
-    "partial": true,
-    "reason": "source_unavailable",
-    "actions": null,
-    "inquiries": null,
+    "ok": true,
+    "partial": false,
+    "reason": null,
+    "actions": {
+      "view": 10749,
+      "filter": 91,
+      "empty": 40,
+      "open": 7,
+      "source": 5,
+      "save": 0,
+      "unsave": 0,
+      "share": 0,
+      "export": 0,
+      "feed": 0,
+      "inquiry_start": 0,
+      "inquiry_ok": 0,
+      "inquiry_error": 0,
+      "return": 0,
+      "preview_open": 0,
+      "rank_sort": 15,
+      "topic_complete": 0,
+      "topic_empty": 0,
+      "topic_export": 0,
+      "search_start": 46,
+      "search_submit": 61,
+      "search_results": 39,
+      "search_empty": 75,
+      "suggest_view": 121,
+      "suggest_select": 3,
+      "recommend_select": 0,
+      "discover_start": 68,
+      "discover_found": 6,
+      "discover_empty": 20,
+      "discover_error": 8,
+      "discover_limited": 0,
+      "discover_cached": 3,
+      "video_file_ready": 0,
+      "video_file_error": 0,
+      "video_complete": 0,
+      "video_example": 0,
+      "video_export": 0,
+      "video_compare": 0,
+      "official_open": 31,
+      "platform_search": 2,
+      "intro_open": 0,
+      "share_native": 0,
+      "share_copy": 0,
+      "cloud_signup": 0,
+      "cloud_save": 0,
+      "cloud_restore": 0,
+      "cloud_delete": 0,
+      "video_view": 19,
+      "video_start": 0,
+      "video_report_needs_info": 0,
+      "video_report_revise": 0,
+      "video_report_test": 0
+    },
+    "inquiries": {
+      "submit": 0,
+      "cooperate": 0,
+      "correction": 0
+    },
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-19T23:16:46.118Z",
+      "source_generated_at": "2026-12-20T05:34:26.425Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {
-        "start": "2026-11-21",
-        "end_exclusive": "2026-12-19",
+        "start": "2026-11-22",
+        "end_exclusive": "2026-12-20",
         "timezone": "UTC"
       },
       "complete_window": {
-        "start": "2026-11-21",
-        "end_exclusive": "2026-12-19",
+        "start": "2026-11-22",
+        "end_exclusive": "2026-12-20",
         "timezone": "UTC"
       },
-      "ok": false,
-      "partial": true,
-      "reason": "source_unavailable",
-      "rows": null,
+      "ok": true,
+      "partial": false,
+      "reason": null,
+      "rows": [
+        {
+          "date": "2026-12-03",
+          "action": "watch_save",
+          "count": 1
+        }
+      ],
       "definition": "Viewer-only fixed watch_save/watch_resume/watch_export counts from the existing depth query. Rows are sparse complete UTC measurement days; the launch partial day is excluded. A null complete_window means no validated complete measurement day is available. An empty row list is not zero-filled usage; missing or invalid source rows are null. Save is a local self-report, resume is a link click, and export is download initiation, not playback, people, verified reuse or revenue. Creator v2 and Kimi plan actions are separate."
     },
     "search_definition": "search_empty is a local-catalog miss, emitted after input changes or submit, before remote discovery. search_submit counts explicit form submission. discover_found/empty/error/limited/cached are separate remote states, not a joined funnel; do not divide search_empty by search_submit as a failure rate.",
