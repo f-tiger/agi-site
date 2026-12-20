@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T14:05:08Z",
+  "generated_at": "2026-12-20T14:05:33Z",
   "existing_casebook_count": 22,
   "candidates": [
     {
@@ -28,6 +28,15 @@
       "trigger_code": "GLOBAL_FREEZE_REGRESSION",
       "suggested_archetype": "GOVERNANCE_ANTIPATTERN",
       "summary": "SAMPLE_LOCK_HOLD global freeze observed",
+      "status": "pending_weekly_review"
+    },
+    {
+      "candidate_id": "CAND-2026-12-20-RED_LINE_BREACH",
+      "episode_id": "ep-2026-12-20",
+      "date_utc": "2026-12-20",
+      "trigger_code": "RED_LINE_BREACH",
+      "suggested_archetype": "SILENT_FAILURE",
+      "summary": "Hard VETO red line breached",
       "status": "pending_weekly_review"
     }
   ]

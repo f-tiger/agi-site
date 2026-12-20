@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-19T14:05:08Z` | **Latest Episode**: `ep-2026-12-19` (11 episodes, 4 T+7d resolved)
+- **Generated (UTC)**: `2026-12-20T14:05:34Z` | **Latest Episode**: `ep-2026-12-20` (12 episodes, 5 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-18`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -21,25 +21,25 @@
 | 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 18.75% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `86.8` |
 | 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
 | 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
-| 5 | `E3_thedollscout` | Bounded Amazon US Collector Keepalive (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=82.8%) | `3 orders` | `10 orders` | `54.0` |
+| 5 | `E3_thedollscout` | Active Amazon US Collector Guide (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=83.7%) | `3 orders` | `10 orders` | `54.0` |
 
 ## 3. Anthropic `pass^k` Production Consistency & L1 CI Gate (40% Floor Anchor)
 
-- **Empirical `pass^7` (Latest 7 Episodes)**: **`1.99%`** (4/7 compliant days, single-day rate `57.14%`; Anthropic reference: 75% single-run collapses to `pass^5 = 23.73%`).
-- **Non-Compliant Dates in Window**: `2026-12-14` (outcome=SRE_DRIFT), `2026-12-15` (outcome=SRE_DRIFT), `2026-12-16` (outcome=SRE_DRIFT)
+- **Empirical `pass^7` (Latest 7 Episodes)**: **`0.27%`** (3/7 compliant days, single-day rate `42.86%`; Anthropic reference: 75% single-run collapses to `pass^5 = 23.73%`).
+- **Non-Compliant Dates in Window**: `2026-12-14` (outcome=SRE_DRIFT), `2026-12-15` (outcome=SRE_DRIFT), `2026-12-16` (outcome=SRE_DRIFT), `2026-12-20` (red_line_breached; outcome=REGRESSION_LOSS)
 - **L1 Deterministic CI Gate (40 Tasks)**: `PASS` — `40/40` passed (`100.0%` weighted, `0` fatal failures).
 
 ## 4. Historical Bet Calibration (`bet-outcomes.jsonl`)
 
-- **Total Bets**: `228` (`won=25`, `lost=49`, `insufficient=109`, `open=39`, `withdrawn=6`)
+- **Total Bets**: `231` (`won=25`, `lost=49`, `insufficient=109`, `open=42`, `withdrawn=6`)
 - **Decisive Calibration Hit Rate (`won / (won + lost)`)**: **`33.78%`** (25/74)
-- **Insufficient-Sample Share**: **`47.81%`** (109/228) — proves distribution/index scarcity is the #1 structural bottleneck.
+- **Insufficient-Sample Share**: **`47.19%`** (109/231) — proves distribution/index scarcity is the #1 structural bottleneck.
 
 | Root-Cause Tag | Count |
 | --- | ---: |
 | `LOW_DISTRIBUTION` | 65 |
 | `MISSING_TELEMETRY` | 48 |
-| `OPEN` | 39 |
+| `OPEN` | 42 |
 | `OFFER_REJECTED` | 31 |
 | `NONE_WIN` | 25 |
 | `BOT_POLLUTION` | 14 |
@@ -47,7 +47,7 @@
 
 ## 5. Active Memory Reminders Injected Into Next Tri-Cameral Cycle
 
-- **Casebook Inventory**: `22` active cases (`10` Industry Pull + `12` Internal Floor) | `3` pending candidates in `data/opc-eval/cases/candidates.json`.
+- **Casebook Inventory**: `22` active cases (`10` Industry Pull + `12` Internal Floor) | `4` pending candidates in `data/opc-eval/cases/candidates.json`.
 
 ### Top-2 Industry Pull Reminders
 - **`IND-GEO-001`** (ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]): Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py. *(Constraint: 100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).)*
