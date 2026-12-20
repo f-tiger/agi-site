@@ -1,34 +1,35 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-19T23:12:39Z",
+  "generated_at": "2026-12-20T02:43:48Z",
   "overall_status": "CRITICAL_LEAK",
   "funnel_stages": {
-    "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
+    "E1_getecoback_de_au": "STAGE_0_PIPE_BROKEN",
     "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
     "E4_buysomething_sourceradar": "STAGE_1_TRAFFIC_STARVED",
     "E5_baipiaoji": "STAGE_0_PIPE_BROKEN",
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 1,
+    "p0_critical": 2,
     "p1_high": 2,
     "p2_medium": 0,
-    "info_optional_human_token": 0,
-    "autonomous_actionable_total": 3
+    "info_optional_human_token": 2,
+    "autonomous_actionable_total": 4
   },
   "top_autonomous_action": {
-    "id": "CRO_BPJ_CHECKOUT_RAIL_DOWN",
+    "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
     "severity": "P0",
-    "engine": "E5_baipiaoji",
-    "leak_type": "PAYMENT_CHECKOUT_FAILURE",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
     "auto_owner": "morning_cro_0700",
-    "evidence": "CMO rail bpjDualRail990 or bpjWeb3WatchHealthy is false.",
-    "concrete_fix": "Repair BaiPiaoJi $29/$79 Creem or Web3 payment rail and verify live.",
+    "evidence": "Latest deploy-getecoback.yml run 50552424134 (workflow_dispatch) concluded failure after Short run 50534128410",
+    "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
     "target_files": [
-      "sites/baipiaoji/functions/api/"
+      ".github/workflows/deploy-getecoback.yml",
+      "sites/getecoback/site/go.html"
     ],
-    "verification_cmd": "node tools/cmo-monitor/run_cmo_loop.mjs --dry-run"
+    "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -71,19 +72,30 @@
       "clicks_28d": 16,
       "dp_clicks_28d": 3,
       "dp_share_pct_28d": 18.8,
-      "post_short_deploy_failed": false,
+      "post_short_deploy_failed": true,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-19T19:56:04Z",
+        "generated_at": "2026-12-20T02:43:43Z",
         "live_video_count": 11,
-        "unavailable_video_count": 7,
-        "total_views_tracked": 2016,
+        "unavailable_video_count": 0,
+        "total_views_tracked": 2017,
         "median_views": 121.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 629,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [],
-      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
+      "channel_token_notes": [
+        {
+          "channel": "tiktok_api",
+          "status": "EXPIRED_INVALID_GRANT",
+          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
+        },
+        {
+          "channel": "youtube_oauth",
+          "status": "UPLOAD_ONLY_SCOPE",
+          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
+        }
+      ],
+      "funnel_stage": "STAGE_0_PIPE_BROKEN"
     },
     "E2_siteready_b2b": {
       "scans_7d": 0,
@@ -116,7 +128,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-19T19:56:04.499Z",
+    "generated_at": "2026-12-20T02:43:43.847Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
@@ -125,6 +137,20 @@
     "p2_medium": 0
   },
   "auto_cro_actions": [
+    {
+      "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+      "severity": "P0",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "Latest deploy-getecoback.yml run 50552424134 (workflow_dispatch) concluded failure after Short run 50534128410",
+      "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
+      "target_files": [
+        ".github/workflows/deploy-getecoback.yml",
+        "sites/getecoback/site/go.html"
+      ],
+      "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
+    },
     {
       "id": "CRO_BPJ_CHECKOUT_RAIL_DOWN",
       "severity": "P0",
@@ -164,6 +190,32 @@
         "sites/thedollscout/"
       ],
       "verification_cmd": "gh run list --workflow tds-indexnow.yml -L 2"
+    },
+    {
+      "id": "TOKEN_OPT_TIKTOK_REFRESH",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
+      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
+      "target_files": [
+        ".github/workflows/daily_ecoback_short.yml"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+    },
+    {
+      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
+      "target_files": [
+        "ecoback_shorts/run_daily_short.py"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
   "gh_probe_checked": true

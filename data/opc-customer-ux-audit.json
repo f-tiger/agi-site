@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T19:56:04.499Z",
+  "generated_at": "2026-12-20T02:43:43.847Z",
   "mode": "live",
   "probe_status": "ok",
   "viewports_tested": [
@@ -288,7 +288,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -332,7 +332,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -376,7 +376,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -420,7 +420,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -464,7 +464,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -508,7 +508,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 3,
+      "consoleErrorsCount": 2,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -847,7 +847,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 13,
+      "consoleErrorsCount": 12,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -891,7 +891,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 13,
+      "consoleErrorsCount": 12,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -935,7 +935,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 13,
+      "consoleErrorsCount": 12,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -979,7 +979,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 15,
+      "consoleErrorsCount": 14,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -1023,7 +1023,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 15,
+      "consoleErrorsCount": 14,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -1067,7 +1067,7 @@
       "httpStatus": 200,
       "loadError": null,
       "ga4RequestsCount": 0,
-      "consoleErrorsCount": 15,
+      "consoleErrorsCount": 14,
       "pageErrorsCount": 0,
       "metrics": {
         "viewport": {
@@ -1120,9 +1120,9 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 3260,
-        "firstScreenHeightRatio": 3.6,
-        "headerHeightPx": 77,
+        "pageHeightPx": 3304,
+        "firstScreenHeightRatio": 3.7,
+        "headerHeightPx": 65,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
         "iosZoomInputs": [],
@@ -1134,8 +1134,8 @@
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 52,
-        "detailsCount": 0,
+        "visibleLinksOutsideDetails": 54,
+        "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
         "hasMetaDesc": true,
@@ -1164,10 +1164,10 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 7070,
+        "pageHeightPx": 7072,
         "firstScreenHeightRatio": 8.7,
-        "headerHeightPx": 177,
-        "headerLinkCount": 7,
+        "headerHeightPx": 65,
+        "headerLinkCount": 2,
         "headerExternalLeaks": [],
         "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
@@ -1178,8 +1178,8 @@
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 52,
-        "detailsCount": 0,
+        "visibleLinksOutsideDetails": 49,
+        "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
         "hasMetaDesc": true,
@@ -1208,10 +1208,10 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 7150,
+        "pageHeightPx": 7172,
         "firstScreenHeightRatio": 9.7,
-        "headerHeightPx": 177,
-        "headerLinkCount": 7,
+        "headerHeightPx": 65,
+        "headerLinkCount": 2,
         "headerExternalLeaks": [],
         "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
@@ -1222,8 +1222,8 @@
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 52,
-        "detailsCount": 0,
+        "visibleLinksOutsideDetails": 49,
+        "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
         "hasMetaDesc": true,

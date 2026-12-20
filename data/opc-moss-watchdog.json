@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T19:56:09Z",
-  "severity": "YELLOW",
-  "moss_wakeup_recommended": false,
-  "emergency_takeover_authorized": false,
+  "generated_at": "2026-12-20T02:43:53Z",
+  "severity": "RED",
+  "moss_wakeup_recommended": true,
+  "emergency_takeover_authorized": true,
   "summary_reasons": [
-    "FAILED_WORKFLOWS:5"
+    "INFRA_P0: fatal_rail=True, verify_fail=0, d1=68.2%"
   ],
   "constitution_check": {
     "valid": true,
@@ -21,18 +21,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-19T15:23:40Z",
-        "age_hours": 4.54,
+        "last_seen_utc": "2026-12-19T23:12:44Z",
+        "age_hours": 3.52,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-19T14:05:35Z",
-        "age_hours": 5.84,
+        "age_hours": 12.64,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-18T23:06:00Z",
-        "age_hours": 20.84,
+        "last_seen_utc": "2026-12-19T23:12:30Z",
+        "age_hours": 3.52,
         "status": "HEALTHY"
       }
     },
@@ -53,7 +53,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 11,
+    "sprint_day": 12,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -96,15 +96,18 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 6.9,
+    "combat_desk_age_hours": 13.7,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.2d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.5d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 8,
-    "degraded_rails": [],
-    "fatal_payment_rail_down": false,
+    "degraded_rails": [
+      "bpjDualRail990",
+      "bpjWeb3WatchHealthy"
+    ],
+    "fatal_payment_rail_down": true,
     "live_verify_pass": 77,
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
@@ -122,6 +125,18 @@
             "workflow": "fleet-heartbeat.yml",
             "created_at": "2026-12-19T13:44:20Z",
             "url": "https://github.com/f-tiger/agi-site/actions/runs/50494637620"
+          },
+          {
+            "repo": "f-tiger/agi-site",
+            "workflow": "daily_ecoback_short.yml",
+            "created_at": "2026-12-19T20:10:35Z",
+            "url": "https://github.com/f-tiger/agi-site/actions/runs/50534128410"
+          },
+          {
+            "repo": "f-tiger/agi-site",
+            "workflow": "deploy-getecoback.yml",
+            "created_at": "2026-12-19T23:13:56Z",
+            "url": "https://github.com/f-tiger/agi-site/actions/runs/50552424134"
           }
         ]
       },
@@ -129,24 +144,6 @@
         "checked": true,
         "workflows_checked": 5,
         "failed_workflows": [
-          {
-            "repo": "f-tiger/siteready-ai",
-            "workflow": "autonomous-gtm-loop.yml",
-            "created_at": "2026-12-19T18:36:15Z",
-            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524524471"
-          },
-          {
-            "repo": "f-tiger/siteready-ai",
-            "workflow": "gtm-governance-cron.yml",
-            "created_at": "2026-12-19T18:39:56Z",
-            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524894918"
-          },
-          {
-            "repo": "f-tiger/siteready-ai",
-            "workflow": "community-radar-telegram.yml",
-            "created_at": "2026-12-19T18:28:08Z",
-            "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50523657259"
-          },
           {
             "repo": "f-tiger/siteready-ai",
             "workflow": "autonomous-coo-cron.yml",
@@ -163,22 +160,16 @@
           "url": "https://github.com/f-tiger/agi-site/actions/runs/50494637620"
         },
         {
-          "repo": "f-tiger/siteready-ai",
-          "workflow": "autonomous-gtm-loop.yml",
-          "created_at": "2026-12-19T18:36:15Z",
-          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524524471"
+          "repo": "f-tiger/agi-site",
+          "workflow": "daily_ecoback_short.yml",
+          "created_at": "2026-12-19T20:10:35Z",
+          "url": "https://github.com/f-tiger/agi-site/actions/runs/50534128410"
         },
         {
-          "repo": "f-tiger/siteready-ai",
-          "workflow": "gtm-governance-cron.yml",
-          "created_at": "2026-12-19T18:39:56Z",
-          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50524894918"
-        },
-        {
-          "repo": "f-tiger/siteready-ai",
-          "workflow": "community-radar-telegram.yml",
-          "created_at": "2026-12-19T18:28:08Z",
-          "url": "https://github.com/f-tiger/siteready-ai/actions/runs/50523657259"
+          "repo": "f-tiger/agi-site",
+          "workflow": "deploy-getecoback.yml",
+          "created_at": "2026-12-19T23:13:56Z",
+          "url": "https://github.com/f-tiger/agi-site/actions/runs/50552424134"
         },
         {
           "repo": "f-tiger/siteready-ai",
@@ -190,11 +181,11 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-19T19:56:07Z",
-    "overall_status": "ACTION_NEEDED",
-    "p0_critical": 0,
-    "p1_high": 3,
-    "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
+    "generated_at": "2026-12-20T02:43:48Z",
+    "overall_status": "CRITICAL_LEAK",
+    "p0_critical": 2,
+    "p1_high": 2,
+    "top_autonomous_action_id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED"
   },
   "rsi_company_os": {
     "ratchet_ok": true,

@@ -1,6 +1,6 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-19T19:56:04.499Z`
+- **Generated (UTC)**: `2026-12-20T02:43:43.847Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
 - **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
@@ -37,6 +37,6 @@
 | `agiscorecard.com` | `home_cn` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 1/3 | PASS |
 | `agiscorecard.com` | `home_cn` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
 | `agiscorecard.com` | `home_cn` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
-| `siteready.agiscorecard.com` | `home_marketing` | `desktop_web` | 0px | 77px | 0 | 0 | 0 | 0/0 | PASS |
-| `siteready.agiscorecard.com` | `home_marketing` | `mobile_web` | 0px | 177px | 0 | 0 | 0 | 0/0 | PASS |
-| `siteready.agiscorecard.com` | `home_marketing` | `app_webview_360` | 0px | 177px | 0 | 0 | 0 | 0/0 | PASS |
+| `siteready.agiscorecard.com` | `home_marketing` | `desktop_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
+| `siteready.agiscorecard.com` | `home_marketing` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
+| `siteready.agiscorecard.com` | `home_marketing` | `app_webview_360` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
