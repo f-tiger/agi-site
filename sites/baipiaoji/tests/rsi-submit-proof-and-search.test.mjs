@@ -93,6 +93,35 @@ test('2026 high-intent developer/builder bilingual search synonyms (mcp, lovable
   assert.equal(searchResults(enRows, 'dify')[0].u.endsWith('/tools/dify'), true, 'Exact tool /tools/dify stays #1');
   assert.equal(searchResults(enRows, 'n8n')[0].u.endsWith('/tools/n8n'), true, 'Exact tool /tools/n8n stays #1');
 
+  // 2026 high-frequency consumer & builder EN/ZH task synonyms + multi-token CJK decomposition
+  for (const q of [
+    '免费抠图',
+    'ai 免费抠图',
+    '去背景',
+    '数字人',
+    '论文润色',
+    '克隆声音',
+    '免费大模型',
+    'cursor 免费额度',
+    'claude code',
+  ]) {
+    assert.ok(searchResults(zhRows, q).length > 0, `ZH query "${q}" must return hits`);
+  }
+  for (const q of [
+    'sora',
+    'vidu',
+    'heygen',
+    'elevenlabs',
+    'suno',
+    'notebooklm',
+    'ollama',
+    'claude code',
+    'free pdf summary',
+    'remove background',
+  ]) {
+    assert.ok(searchResults(enRows, q).length > 0, `EN query "${q}" must return hits`);
+  }
+
   // Zero-hit gibberish guard remains intact
   assert.equal(searchResults(zhRows, 'not-a-real-tool-43867').length, 0);
   assert.equal(searchResults(enRows, 'not-a-real-tool-43867').length, 0);

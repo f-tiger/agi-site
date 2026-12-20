@@ -489,7 +489,7 @@ def render_category_page(
   </main>
 {render_footer()}
   <script>
-  function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});}}catch(e){{}}}}
+  function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});var ga=n==='calc_use'?'sourceradar_calc_use':(n==='checkout_quote_click'?(/sample_csv|sample_json/.test(l||'')?'sourceradar_sample_csv':'sourceradar_checkout_click'):'');if(ga)window.dispatchEvent(new CustomEvent('fleet:business',{{detail:{{name:ga}}}}));}}catch(e){{}}}}
   (function() {{
     var mpfRate = {mpf_pct} / 100;
     var hmfRate = {hmf_pct} / 100;
@@ -636,7 +636,7 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
     </div>
   </main>
 {render_footer()}
-  <script>function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});}}catch(e){{}}}}</script>
+  <script>function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});var ga=n==='calc_use'?'sourceradar_calc_use':(n==='checkout_quote_click'?(/sample_csv|sample_json/.test(l||'')?'sourceradar_sample_csv':'sourceradar_checkout_click'):'');if(ga)window.dispatchEvent(new CustomEvent('fleet:business',{{detail:{{name:ga}}}}));}}catch(e){{}}}}</script>
 </body>
 </html>
 """

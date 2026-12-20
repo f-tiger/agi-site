@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://source.agiscorecard.com/packs">
   <meta property="og:title" content="Opportunity Packs — SourceRadar">
   <meta property="og:url" content="https://source.agiscorecard.com/packs">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"SourceRadar Opportunity Pack (31-SKU Sourcing & Tariff Dossiers)","description":"Downloadable JSON + Excel/Sheets CSV pack of 31 dated China-to-US/EU sourcing dossiers with 1688 spreads, USITC HTS & Section 301 duty stacks, and CPSC 12-month recall radar.","brand":{"@type":"Brand","name":"SourceRadar"},"url":"https://source.agiscorecard.com/packs","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://source.agiscorecard.com/packs"}},{"@type":"Dataset","name":"SourceRadar 2026-W51 US Tariff & 1688 Landed-Cost Sourcing Dataset","description":"31 dated consumer-goods sourcing dossiers comparing 1688 factory prices, Alibaba wholesale bands, worst-case 2026 US tariff stacks (33%-40%), USITC HTS rates, and CPSC recall counts.","url":"https://source.agiscorecard.com/packs","dateModified":"2026-12-19","isBasedOn":"https://source.agiscorecard.com/hts","creator":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/sample.json","name":"Free Live Sample Dossier (JSON)"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com/packs/sample-2026-W51.csv","name":"Free 10-SKU Tariff & Landed-Cost Sample (CSV)"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"SourceRadar Opportunity Pack (31-SKU Sourcing & Tariff Dossiers)","description":"Downloadable JSON + Excel/Sheets CSV pack of 31 dated China-to-US/EU sourcing dossiers with 1688 spreads, USITC HTS & Section 301 duty stacks, and CPSC 12-month recall radar.","brand":{"@type":"Brand","name":"SourceRadar"},"url":"https://source.agiscorecard.com/packs","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://source.agiscorecard.com/packs"}},{"@type":"Dataset","name":"SourceRadar Longitudinal US Tariff & 1688 Landed-Cost Sourcing Dataset","description":"Dated weekly consumer-goods sourcing dossiers comparing 1688 factory prices, Alibaba wholesale bands, worst-case 2026 US tariff stacks (33%-40%), USITC HTS rates, and CPSC 12-month recall counts with longitudinal week-over-week history.","url":"https://source.agiscorecard.com/packs","dateModified":"2026-12-20","temporalCoverage":"2026-12-19/..","isBasedOn":"https://source.agiscorecard.com/hts","creator":{"@type":"Organization","name":"SourceRadar","url":"https://source.agiscorecard.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/sample.json","name":"Free Live Sample Dossier (JSON)"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com/packs/sample-2026-W51.csv","name":"Free 10-SKU Tariff & Landed-Cost Sample (CSV)"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://source.agiscorecard.com/packs/tariff-history.csv","name":"Longitudinal Weekly Tariff & CPSC Recall Time-Series Ledger (CSV)"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://source.agiscorecard.com/packs/history-changelog.json","name":"Weekly Tariff & Recall Week-over-Week Changelog (JSON)"}]}]}</script>
   <style>main a,section a,footer a{color:#7cc0ff}.dossier{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;overflow-wrap:anywhere}.dossier h3{margin:.2rem 0 .6rem}.dossier ul{margin:.3rem 0 .6rem 1.1rem}.dossier code{color:#f5b942}.muted{color:var(--text-dim);opacity:.9}.pack-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:1rem}.buy,.pack-sec,.pack-gold{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1.15rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.94rem;text-align:center}.buy{background:#f5b942;color:#0b0f17}.buy[aria-disabled="true"]{background:#667085;color:#e5e7eb;pointer-events:none}.pack-sec{border:1px solid rgba(255,255,255,.26);background:var(--card);color:#f3f4f6}.pack-gold{border:1px solid rgba(245,185,66,.55);background:rgba(245,185,66,.12);color:#f5b942}.pick-banner{margin:.75rem 0 0;padding:.75rem 1rem;border-radius:10px;border:1px solid rgba(62,207,142,.45);background:rgba(62,207,142,.08);color:#e8edf4;font-size:.92rem}.pack-list{padding-left:1.25rem;display:flex;flex-direction:column;gap:.55rem}@media (max-width:640px){.buy,.pack-sec,.pack-gold{width:100%;box-sizing:border-box}}</style>
 </head>
 <body>
@@ -54,6 +54,14 @@
       <li><strong>Official CPSC 12-month recall radar</strong>: matching safety-recall counts and dates per product category so you avoid compliance traps before wiring a deposit.</li>
       <li><strong>Google Trends momentum &amp; margin spread math</strong>: conservative (worst landed vs. low retail) and optimistic multiples computed deterministically from the published dataset — zero AI prose, zero invented facts. Compare all 31 picks on <a href="/sourcing-margins">Sourcing Margins</a>.</li>
     </ul>
+    <h2>Longitudinal weekly US tariff &amp; CPSC recall archive</h2>
+    <div id="archiveCard" class="dossier" data-sr-longitudinal-archive="1">
+      <p class="muted" id="archiveSummary">Loading longitudinal weekly ledger…</p>
+      <div class="pack-ctas" style="margin-top:.65rem">
+        <a class="pack-sec" id="historyCsvBtn" href="/packs/tariff-history.csv" download>Download Longitudinal Tariff &amp; Recall CSV &darr;</a>
+        <a class="pack-sec" id="historyJsonBtn" href="/packs/history-changelog.json">Inspect Weekly Changelog JSON</a>
+      </div>
+    </div>
     <h2>What is not inside</h2>
     <p>No pay-to-play supplier listings, no Reddit post text, no fake Amazon sales estimates, no guarantees. A dossier is evidence, not a verdict; the importing decision and its compliance stay with you.</p>
     <h2>Sample dossier</h2>
@@ -73,6 +81,10 @@
       try {
         var b = JSON.stringify({ n: n, l: (l || "").slice(0, 80), v: 0, p: location.pathname });
         navigator.sendBeacon ? navigator.sendBeacon("/e", b) : fetch("/e", { method: "POST", body: b, keepalive: true });
+        if (n === "checkout_quote_click") {
+          var gaName = /sample_csv|history_csv|sample_json|history_json/.test(l || "") ? "sourceradar_sample_csv" : "sourceradar_checkout_click";
+          window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: gaName } }));
+        }
       } catch (e) {}
     }
     var HTS_SLUGS = { "led-mask":1,"pet-fountain":1,"pet-feeder":1,"litter-box":1,"robot-pet":1,"solar-storage":1,"smart-plug":1,"spin-scrubber":1,"carpet-cleaner":1,"flip-straw-bottle":1,"heatless-curler":1,"hair-dryer":1,"massage-gun":1,"leg-boots":1,"solar-camp-lights":1,"moon-chair":1,"blender-bottle":1,"veg-chopper":1,"cable-powerbank":1,"cosmetic-organizer":1 };
@@ -96,6 +108,15 @@
     if ($("tradetwinBtn")) $("tradetwinBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":creem_tradetwin_direct"); });
     if ($("csvSampleBtn")) $("csvSampleBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":sample_csv"); });
     if ($("jsonSampleBtn")) $("jsonSampleBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":sample_json"); });
+    if ($("historyCsvBtn")) $("historyCsvBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":history_csv"); });
+    if ($("historyJsonBtn")) $("historyJsonBtn").addEventListener("click", function () { ev("checkout_quote_click", tag + ":history_json"); });
+    fetch("/packs/history-changelog.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (h) {
+      var latest = (h.weeks || [])[h.weeks.length - 1] || {};
+      var diffTxt = latest.wow_diff ? (" · WoW deltas: " + latest.wow_diff.total_deltas) : " · baseline week logged (appends every weekly release)";
+      if ($("archiveSummary")) {
+        $("archiveSummary").innerHTML = "<strong>" + esc(h.weeks_tracked || 0) + " weekly snapshot(s)</strong> archived (" + esc(h.first_week || "") + (h.latest_week && h.latest_week !== h.first_week ? " → " + esc(h.latest_week) : "") + ") · <code>" + esc(h.total_sku_week_rows || 0) + "</code> dated SKU-week rows · median conservative multiple <code>" + esc(latest.median_conservative_multiple || "—") + "x</code> · CPSC recalls tracked <code>" + esc(latest.total_cpsc_recalls_365d != null ? latest.total_cpsc_recalls_365d : "—") + "</code>" + esc(diffTxt) + ".";
+      }
+    }).catch(function () { if ($("archiveSummary")) $("archiveSummary").textContent = "Longitudinal weekly CSV archive appends every dated release (starting 2026-W51)."; });
     fetch("/api/pack/status").then(function (r) { return r.json(); }).then(function (s) {
       if (s.configured && s.payment_link && (/^\/(?!\/)/.test(s.payment_link) || /^https:\/\//.test(s.payment_link))) {
         $("buyBtn").href = s.payment_link;

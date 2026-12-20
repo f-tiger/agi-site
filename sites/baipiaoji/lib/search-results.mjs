@@ -101,6 +101,40 @@ export function searchResults(rows, query, limit = 8) {
     v0: ['lovable', 'bolt', 'cursor', 'coding', 'coding-quota-board', 'design', '编程'],
     dify: ['coze', 'n8n', 'fastgpt', 'ragflow', 'flowise', 'langflow', 'agent', 'agents', '智能体', '工作流'],
     n8n: ['dify', 'coze', 'make', 'zapier', 'activepieces', 'flowise', 'agent', 'agents', '工作流', '智能体'],
+    sora: ['video', '视频', 'video-quota-planner', 'kling', 'runway', 'vidu', 'luma', 'hailuo'],
+    vidu: ['video', '视频', 'video-quota-planner', 'kling', 'runway', 'jimeng'],
+    runway: ['video', '视频', 'video-quota-planner', 'kling', 'pika', 'luma'],
+    heygen: ['video', '视频', '数字人', 'avatar', 'video-quota-planner'],
+    avatar: ['heygen', 'video', '视频', '数字人', 'synthesia'],
+    elevenlabs: ['audio', 'tts', '配音', '语音', 'fish-audio', 'audio-quota-board'],
+    suno: ['audio', 'music', '音乐', 'udio', 'audio-quota-board'],
+    udio: ['audio', 'music', '音乐', 'suno', 'audio-quota-board'],
+    flux: ['image', '生图', '出图', 'image-quota-board', 'midjourney', 'ideogram', 'recraft'],
+    ideogram: ['image', '生图', '出图', 'image-quota-board', 'flux'],
+    recraft: ['image', 'design', '设计', 'logo', 'image-quota-board'],
+    leonardo: ['image', '生图', '出图', 'image-quota-board'],
+    grok: ['chat', 'xai', 'chat-limits-board', '对话'],
+    gemini: ['google', 'aistudio', 'chat', 'api', 'chat-limits-board', 'llm-api-calculator'],
+    claude: ['anthropic', 'sonnet', 'opus', 'coding', 'coding-access', 'chat-limits-board'],
+    chatgpt: ['openai', 'gpt', 'chat', 'chat-limits-board'],
+    cursor: ['coding', 'coding-access', 'coding-quota-board', 'windsurf', 'cline', 'copilot', '编程'],
+    windsurf: ['coding', 'coding-access', 'coding-quota-board', 'cursor', '编程'],
+    codex: ['openai', 'coding', 'coding-access', 'coding-quota-board', '编程'],
+    manus: ['agent', 'agents', '智能体', 'coze', 'dify'],
+    openclaw: ['agent', 'agents', 'mcp', 'github-tools', '智能体'],
+    notebooklm: ['google', 'office', 'audio', 'podcast', '总结', '文档'],
+    perplexity: ['search', '搜索', 'search-quota-board', 'metaso'],
+    pdf: ['office', '文档', 'document', 'summary', 'office-quota-board'],
+    summary: ['writing', 'office', '总结', '摘要', 'notebooklm'],
+    summarize: ['writing', 'office', '总结', '摘要', 'notebooklm'],
+    resume: ['writing', 'office', '简历', '文案'],
+    logo: ['design', 'image', 'recraft', 'ideogram', 'canva', '设计'],
+    subtitles: ['video', 'audio', 'capcut', '剪映', '字幕'],
+    upscale: ['image', '修图', '高清', 'image-quota-board'],
+    ocr: ['office', 'pdf', '文档', '识别'],
+    rag: ['dify', 'fastgpt', 'ragflow', 'agent', '知识库'],
+    ollama: ['local', 'open-source', 'github-tools', '开源', '本地'],
+    prompt: ['writing', 'chat', '提示词', '文案'],
     '价格': ['付费', '档位', '会员', '该买哪档', 'upgrade', 'pricing'],
     '多少钱': ['价格', '付费', '档位', '该买哪档', 'upgrade'],
     '付费': ['价格', '档位', '会员', '该买哪档', 'upgrade'],
@@ -120,20 +154,45 @@ export function searchResults(rows, query, limit = 8) {
     '出图': ['生图', '绘画', '画图', 'image', 'image-quota-board'],
     '绘画': ['出图', '生图', '画图', 'image', 'image-quota-board'],
     '画图': ['出图', '生图', '绘画', 'image', 'image-quota-board'],
+    '画画': ['出图', '生图', '绘画', 'image', 'image-quota-board'],
+    '修图': ['image', '生图', '出图', 'image-quota-board', 'canva'],
+    '抠图': ['removebg', 'image', '修图', '去背景', 'image-quota-board', 'canva'],
+    '去背景': ['removebg', 'image', '抠图', '修图', 'image-quota-board', 'canva'],
     '图片': ['出图', '生图', 'image', 'product-images'],
+    '数字人': ['heygen', 'video', '视频', 'avatar', 'video-quota-planner'],
+    '口播': ['heygen', 'video', '视频', '数字人', '配音'],
+    '对口型': ['heygen', 'video', '视频', '数字人'],
+    '字幕': ['video', 'audio', '剪映', 'capcut'],
     '编程': ['代码', 'coding', 'coding-quota-board', 'coding-access', 'cursor', 'copilot'],
+    '写代码': ['编程', '代码', 'coding', 'coding-quota-board', 'coding-access', 'cursor'],
     '代码': ['编程', 'coding', 'coding-quota-board', 'cursor', 'copilot'],
     '配音': ['语音', '音频', 'tts', 'audio', 'audio-quota-board', 'elevenlabs'],
+    '克隆声音': ['配音', '语音', 'tts', 'elevenlabs', 'fish-audio', 'audio-quota-board'],
+    '声音克隆': ['配音', '语音', 'tts', 'elevenlabs', 'fish-audio', 'audio-quota-board'],
     '语音': ['配音', '音频', 'tts', 'audio', 'audio-quota-board'],
     '音频': ['配音', '语音', '音乐', 'audio', 'audio-quota-board', 'suno'],
     '音乐': ['音频', 'suno', 'udio', 'audio-quota-board'],
+    '唱歌': ['音频', '音乐', 'suno', 'udio', 'audio-quota-board'],
+    '作曲': ['音频', '音乐', 'suno', 'udio', 'audio-quota-board'],
     '写作': ['文案', '文章', 'writing', 'writing-quota-board'],
+    '论文': ['写作', '文案', 'writing', 'writing-quota-board', 'kimi', 'deepseek'],
+    '润色': ['写作', '文案', 'writing', 'writing-quota-board'],
+    '改写': ['写作', '文案', 'writing', 'writing-quota-board'],
+    '总结': ['摘要', 'office', 'writing', 'kimi', 'notebooklm'],
+    '摘要': ['总结', 'office', 'writing', 'kimi', 'notebooklm'],
+    '简历': ['writing', 'office', '文案', 'office-quota-board'],
+    '思维导图': ['office', 'gamma', 'notion', 'office-quota-board'],
+    '提示词': ['prompt', 'writing', 'chat', '文案'],
     '翻译': ['writing', 'translate', '沉浸式翻译', 'deepl'],
     '办公': ['ppt', '文档', '表格', 'office', 'office-quota-board'],
     '搜索': ['search', 'perplexity', '秘塔', 'search-quota-board'],
     '对话': ['聊天', 'chat', 'chat-limits-board', 'deepseek', 'kimi', '豆包'],
     '聊天': ['对话', 'chat', 'chat-limits-board'],
     '设计': ['design', 'figma', 'canva', 'design-quota-board'],
+    '大模型': ['llm', 'api', 'chat', 'deepseek', 'gemini', 'claude', 'chatgpt'],
+    '开源': ['github-tools', 'ollama', 'dify', 'open-source'],
+    '本地': ['github-tools', 'ollama', '开源'],
+    '知识库': ['dify', 'fastgpt', 'ragflow', 'agent', 'kimi'],
     '豆包': ['doubao', '字节', '即梦', '对话'],
     '即梦': ['jimeng', 'dreamina', '字节', '视频', '出图'],
     '可灵': ['kling', '快手', '视频', 'video-quota-planner'],
@@ -157,22 +216,31 @@ export function searchResults(rows, query, limit = 8) {
   };
   let tokens = rawTokens.filter(t => !STOP.has(t));
   if (!tokens.length) tokens = rawTokens;
-  // Decompose continuous CJK/mixed compounds without spaces (e.g. "免费视频", "免费api", "可灵免费额度", "豆包生图").
-  if (tokens.length === 1 && /[\u4e00-\u9fff]/.test(tokens[0]) && tokens[0].length >= 3 && !SYN[tokens[0]]) {
-    const raw = tokens[0];
-    const extracted = [];
-    const vocab = Object.keys(SYN).filter(k => k.length >= 2).sort((a, b) => b.length - a.length);
-    for (const v of vocab) {
-      if (raw.includes(v) && !extracted.some(e => e.includes(v) || v.includes(e))) {
-        extracted.push(v);
+  // Decompose continuous CJK/mixed compounds across single or multi-token queries (e.g. "免费视频", "ai 免费抠图", "可灵免费额度").
+  const vocab = Object.keys(SYN).filter(k => k.length >= 2).sort((a, b) => b.length - a.length);
+  const expandedTokens = [];
+  for (const tok of tokens) {
+    if (/[\u4e00-\u9fff]/.test(tok) && tok.length >= 3 && !SYN[tok]) {
+      const extracted = [];
+      for (const v of vocab) {
+        if (tok.includes(v) && !extracted.some(e => e.includes(v) || v.includes(e))) {
+          extracted.push(v);
+        }
+      }
+      const asciiParts = tok.match(/[a-z0-9]{2,}/g) || [];
+      for (const ap of asciiParts) {
+        if (!STOP.has(ap) && !extracted.includes(ap)) extracted.push(ap);
+      }
+      if (extracted.length >= 1) {
+        for (const ex of extracted) {
+          if (!expandedTokens.includes(ex)) expandedTokens.push(ex);
+        }
+        continue;
       }
     }
-    const asciiParts = raw.match(/[a-z0-9]{2,}/g) || [];
-    for (const ap of asciiParts) {
-      if (!STOP.has(ap) && !extracted.includes(ap)) extracted.push(ap);
-    }
-    if (extracted.length >= 1) tokens = extracted;
+    if (!expandedTokens.includes(tok)) expandedTokens.push(tok);
   }
+  if (expandedTokens.length) tokens = expandedTokens;
   const tokenHitsHay = (tok, hay) => {
     const alts = SYN[tok] ? [tok, ...SYN[tok]] : [tok];
     return alts.some(a => hay.includes(a));

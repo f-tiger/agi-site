@@ -229,6 +229,145 @@ def write_sample_csv(pack, today):
     return csv_path
 
 
+def _num_val(v):
+    if v is None or v == "":
+        return ""
+    fv = float(v)
+    return int(fv) if fv.is_integer() else round(fv, 4)
+
+
+def compute_longitudinal_archive(week_packs):
+    """Build deterministic longitudinal time-series rows and Week-over-Week tariff/recall diffs across weekly packs (Sink C)."""
+    ordered = sorted(
+        [p for p in (week_packs or []) if isinstance(p, dict) and p.get("week") and isinstance(p.get("items"), list)],
+        key=lambda p: str(p["week"]),
+    )
+    csv_rows = []
+    week_summaries = []
+    prev_by_id = None
+    prev_week = None
+    for pack in ordered:
+        wk = str(pack["week"])
+        gen = str(pack.get("generated") or "")
+        cur_by_id = {}
+        mults = []
+        max_tar = 0.0
+        total_recalls = 0
+        for d in pack["items"]:
+            mp = d.get("matched_pick") or {}
+            sid = str(d.get("id") or mp.get("id") or "")
+            if not sid or mp.get("worst_landed_usd") is None:
+                continue
+            ds = d.get("duty_stack") or {}
+            rr = d.get("recall_radar") or {}
+            fob_lo = (mp.get("price1688") or [None])[0]
+            fob_hi = (mp.get("price1688") or [None, None])[1]
+            tar_pct = round(float(mp.get("tariffUS_estimate") or 0.0) * 100.0, 1)
+            landed = mp.get("worst_landed_usd")
+            mult = mp.get("conservative_multiple")
+            hts_code = sanitize_hts_code(ds.get("candidate_htsno"))
+            hts_rate = str(ds.get("general_rate") or "")
+            recalls_n = int(rr["n_12mo"]) if (rr.get("status") == "cpsc" and rr.get("n_12mo") is not None) else None
+            if mult is not None:
+                mults.append(float(mult))
+            if tar_pct > max_tar:
+                max_tar = tar_pct
+            if recalls_n is not None:
+                total_recalls += recalls_n
+            row = {
+                "week": wk,
+                "generated": gen,
+                "sku_id": sid,
+                "product_name": mp.get("name") or "",
+                "category": mp.get("track") or "",
+                "fob_1688_low_usd": _num_val(fob_lo),
+                "fob_1688_high_usd": _num_val(fob_hi),
+                "est_us_tariff_pct": _num_val(tar_pct),
+                "worst_case_landed_usd": _num_val(landed),
+                "conservative_retail_multiple": _num_val(mult),
+                "hts_candidate": hts_code,
+                "hts_general_rate": hts_rate,
+                "cpsc_recalls_365d": "" if recalls_n is None else recalls_n,
+            }
+            csv_rows.append(row)
+            cur_by_id[sid] = row
+        mults.sort()
+        median_mult = round(mults[len(mults) // 2], 2) if mults else None
+        diff = None
+        if prev_by_id is not None:
+            new_skus = sorted(set(cur_by_id) - set(prev_by_id))
+            removed_skus = sorted(set(prev_by_id) - set(cur_by_id))
+            tariff_changes, recall_changes, landed_changes = [], [], []
+            for sid in sorted(set(cur_by_id) & set(prev_by_id)):
+                a, b = prev_by_id[sid], cur_by_id[sid]
+                if a["est_us_tariff_pct"] != b["est_us_tariff_pct"] or a["hts_general_rate"] != b["hts_general_rate"]:
+                    tariff_changes.append({"sku_id": sid, "from_pct": a["est_us_tariff_pct"], "to_pct": b["est_us_tariff_pct"], "from_hts_rate": a["hts_general_rate"], "to_hts_rate": b["hts_general_rate"]})
+                if a["cpsc_recalls_365d"] != b["cpsc_recalls_365d"]:
+                    recall_changes.append({"sku_id": sid, "from": a["cpsc_recalls_365d"], "to": b["cpsc_recalls_365d"]})
+                if a["worst_case_landed_usd"] != b["worst_case_landed_usd"]:
+                    landed_changes.append({"sku_id": sid, "from_usd": a["worst_case_landed_usd"], "to_usd": b["worst_case_landed_usd"]})
+            diff = {
+                "from_week": prev_week,
+                "to_week": wk,
+                "new_skus": new_skus,
+                "removed_skus": removed_skus,
+                "tariff_changes": tariff_changes,
+                "recall_changes": recall_changes,
+                "landed_changes": landed_changes,
+                "total_deltas": len(new_skus) + len(removed_skus) + len(tariff_changes) + len(recall_changes) + len(landed_changes),
+            }
+        week_summaries.append({
+            "week": wk,
+            "generated": gen,
+            "sku_count": len(cur_by_id),
+            "median_conservative_multiple": median_mult,
+            "max_est_tariff_pct": max_tar,
+            "total_cpsc_recalls_365d": total_recalls,
+            "wow_diff": diff,
+        })
+        prev_by_id = cur_by_id
+        prev_week = wk
+    changelog = {
+        "schema_version": 1,
+        "dataset": "SourceRadar Longitudinal US Tariff & CPSC Recall Archive",
+        "weeks_tracked": len(week_summaries),
+        "first_week": week_summaries[0]["week"] if week_summaries else None,
+        "latest_week": week_summaries[-1]["week"] if week_summaries else None,
+        "total_sku_week_rows": len(csv_rows),
+        "csv_url": "https://source.agiscorecard.com/packs/tariff-history.csv",
+        "weeks": week_summaries,
+    }
+    return csv_rows, changelog
+
+
+def write_longitudinal_archive(pack_dir=PACK_DIR):
+    """Scan all dated weekly pack JSONs in pack_dir and emit tariff-history.csv + history-changelog.json."""
+    week_packs = []
+    if os.path.isdir(pack_dir):
+        for fname in sorted(os.listdir(pack_dir)):
+            if re.fullmatch(r"\d{4}-W\d{2}\.json", fname):
+                loaded = load_json(os.path.join(pack_dir, fname))
+                if loaded.get("week") and loaded.get("items"):
+                    week_packs.append(loaded)
+    csv_rows, changelog = compute_longitudinal_archive(week_packs)
+    if not csv_rows:
+        return None
+    headers = [
+        "week", "generated", "sku_id", "product_name", "category",
+        "fob_1688_low_usd", "fob_1688_high_usd", "est_us_tariff_pct",
+        "worst_case_landed_usd", "conservative_retail_multiple",
+        "hts_candidate", "hts_general_rate", "cpsc_recalls_365d",
+    ]
+    csv_path = os.path.join(pack_dir, "tariff-history.csv")
+    with open(csv_path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=headers)
+        w.writeheader()
+        w.writerows(csv_rows)
+    json_path = os.path.join(pack_dir, "history-changelog.json")
+    open(json_path, "w", encoding="utf-8").write(json.dumps(changelog, ensure_ascii=False, indent=1) + "\n")
+    return changelog
+
+
 def write_all(pack, sample, today, existing_index):
     os.makedirs(PACK_DIR, exist_ok=True)
     weeks = list(existing_index.get("weeks") or [])
@@ -241,6 +380,7 @@ def write_all(pack, sample, today, existing_index):
             for w in weeks:
                 if w["week"] == pack["week"]:
                     w.update({"generated": pack["generated"], "count": pack["count"]})
+    write_longitudinal_archive(PACK_DIR)
     index = {"generated": today.isoformat(), "latest": (weeks[-1]["week"] if weeks else None), "weeks": weeks[-12:],
              "min_items": MIN_ITEMS, "note": "A pack is published only with >= min_items dossiers; buyers get the latest week at purchase time."}
     same = {k: v for k, v in existing_index.items() if k != "generated"} == {k: v for k, v in index.items() if k != "generated"}
@@ -269,6 +409,10 @@ def selftest():
         T,
     )
     non_empty_kw = sum(1 for d in curated_pack["items"] if (d.get("matched_pick") or {}).get("q1688"))
+    w1 = {"week": "2026-W50", "generated": "2026-12-12", "items": [{"id": "sku-a", "matched_pick": {"id": "sku-a", "name": "SKU A", "track": "Home", "price1688": [4, 6], "tariffUS_estimate": 0.33, "worst_landed_usd": 10.0, "conservative_multiple": 3.0}, "duty_stack": {"candidate_htsno": "8509.80.50", "general_rate": "4.2%"}, "recall_radar": {"status": "cpsc", "n_12mo": 1}}]}
+    w2 = {"week": "2026-W51", "generated": "2026-12-19", "items": [{"id": "sku-a", "matched_pick": {"id": "sku-a", "name": "SKU A", "track": "Home", "price1688": [4, 6], "tariffUS_estimate": 0.40, "worst_landed_usd": 10.8, "conservative_multiple": 2.8}, "duty_stack": {"candidate_htsno": "8509.80.50", "general_rate": "4.2%"}, "recall_radar": {"status": "cpsc", "n_12mo": 3}}]}
+    hist_rows, hist_log = compute_longitudinal_archive([w2, w1])
+    wow = hist_log["weeks"][-1]["wow_diff"]
     checks = [
         ("pack built at >= MIN_ITEMS", pack is not None and pack["count"] == 10 and pack["week"] == "2026-W37"),
         ("no pack below MIN_ITEMS, sample still exists", pack2 is None and sample is not None),
@@ -282,6 +426,7 @@ def selftest():
         ("live data.js parses (31 picks)", len(live) == 31),
         ("curated pack extracts cnKeyword into q1688 for all 31 picks", non_empty_kw == 31),
         ("curated sample links /hts/ teardown page when built", any("/hts/" in u for u in ((curated_sample or {}).get("supply") or {}).get("fleet_pages") or [])),
+        ("longitudinal archive computes chronological WoW tariff, landed, and CPSC recall deltas", len(hist_rows) == 2 and hist_log["weeks_tracked"] == 2 and wow["from_week"] == "2026-W50" and len(wow["tariff_changes"]) == 1 and len(wow["recall_changes"]) == 1 and len(wow["landed_changes"]) == 1),
     ]
     for n, ok in checks:
         print(("✅ " if ok else "❌ ") + n)

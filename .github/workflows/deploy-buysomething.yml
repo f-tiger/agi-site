@@ -88,6 +88,7 @@ jobs:
           # 一个都不暂存(2026-08-24 实测:trends/rising 因此从未回写过仓库)
           for f in sites/buysomething/site/trends.json sites/buysomething/site/rising.json data/sr-source-probe.json \
                    sites/buysomething/site/packs/index.json sites/buysomething/site/packs/sample.json \
+                   sites/buysomething/site/packs/tariff-history.csv sites/buysomething/site/packs/history-changelog.json \
                    sites/buysomething/site/passports.json sites/buysomething/site/recalls.json \
                    sites/buysomething/site/s301-ladder.json sites/buysomething/site/landed-cost.html \
                    sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html \

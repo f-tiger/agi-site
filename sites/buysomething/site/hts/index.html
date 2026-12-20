@@ -106,6 +106,6 @@
     </div>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><p class="footer-note">For informational purposes only &mdash; not customs, legal, tax, or financial advice. Candidate USITC HTS headings are non-binding research references; confirm final 10-digit classification, current MPF/HMF caps, and Section 301 list applicability with a licensed customs broker or CBP before committing money. Brand and agency names are used nominatively.</p></div></footer>
-  <script>function ev(n,l){try{var b=JSON.stringify({n:n,l:(l||'').slice(0,80),v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}catch(e){}}</script>
+  <script>function ev(n,l){try{var b=JSON.stringify({n:n,l:(l||'').slice(0,80),v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});var ga=n==='calc_use'?'sourceradar_calc_use':(n==='checkout_quote_click'?(/sample_csv|sample_json/.test(l||'')?'sourceradar_sample_csv':'sourceradar_checkout_click'):'');if(ga)window.dispatchEvent(new CustomEvent('fleet:business',{detail:{name:ga}}));}catch(e){}}</script>
 </body>
 </html>
