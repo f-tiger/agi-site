@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19",
- "radar_fetched": "2026-12-19",
+ "generated": "2026-12-20",
+ "radar_fetched": "2026-12-20",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,28 +13,13 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 6,
+  "candidates": 5,
   "demand_confirmed": 1,
   "recurring": 0,
-  "scout": 5,
-  "supplied": 1
+  "scout": 4,
+  "supplied": 0
  },
  "opportunities": [
-  {
-   "theme": "how unsafe are old devices",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-12-12"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 5.2,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
   {
    "theme": "how should i securely shred documents now",
    "site": "",
@@ -45,7 +30,7 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 5.06,
+   "score": 5.12,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -125,20 +110,10 @@
     "2026-12-18"
    ],
    "state": "scout",
-   "supplied": true,
-   "score": 1.0,
+   "supplied": false,
+   "score": 2.0,
    "demand": [],
-   "supply": [
-    {
-     "title": "Show HN: Linux Client for macOS High-Performance Screen Sharing, built in Rust",
-     "url": "https://getpippin.dev",
-     "src": "hn_show",
-     "shared": [
-      "high",
-      "performance"
-     ]
-    }
-   ],
+   "supply": [],
    "fleet_pages": []
   }
  ]
