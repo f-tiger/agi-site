@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-20T04:30:26Z",
+  "generated_at": "2026-12-20T05:28:57Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -22,17 +22,17 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-19T23:12:44Z",
-        "age_hours": 5.29,
+        "age_hours": 6.27,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-19T14:05:35Z",
-        "age_hours": 14.41,
+        "age_hours": 15.39,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-19T23:12:30Z",
-        "age_hours": 5.3,
+        "age_hours": 6.27,
         "status": "HEALTHY"
       }
     },
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 15.47,
+    "combat_desk_age_hours": 16.45,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.5d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.6d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -166,7 +166,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-20T04:30:24Z",
+    "generated_at": "2026-12-20T05:28:54Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,

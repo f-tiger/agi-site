@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T04:30:24Z",
+  "generated_at": "2026-12-20T05:28:54Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -74,11 +74,11 @@
       "dp_share_pct_28d": 18.8,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-20T04:30:22Z",
+        "generated_at": "2026-12-20T05:28:42Z",
         "live_video_count": 11,
         "unavailable_video_count": 7,
-        "total_views_tracked": 2017,
-        "median_views": 121.0,
+        "total_views_tracked": 2018,
+        "median_views": 122.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 629,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
@@ -128,7 +128,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-20T04:30:21.976Z",
+    "generated_at": "2026-12-20T05:28:42.046Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
