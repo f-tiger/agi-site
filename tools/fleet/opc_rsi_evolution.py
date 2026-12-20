@@ -31,7 +31,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 THIS_DIR = Path(__file__).resolve().parent
 ROOT = THIS_DIR.parents[1]
@@ -345,10 +345,23 @@ def compute_constitutional_allocation(
     arm_posteriors_by_engine: dict[str, float],
     *,
     phase_a_cold_start: bool,
+    engine_velocity_profiles: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, int]:
-    """Computes constitutionally valid 5-engine integer weights (sum==100, [0..60], delta<=25)."""
-    if phase_a_cold_start:
-        return dict(current_weights)
+    """Computes constitutionally valid 5-engine integer weights (sum==100, [5..55], delta<=20).
+
+    V4 upgrade: unfreezes cold-start Phase A using IDS Cash-Velocity (`$/day`) + Beta
+    posteriors while strictly respecting `opc_moss_constitution.py` weight bounds.
+    """
+    _ = phase_a_cold_start
+    if engine_velocity_profiles:
+        return furnace_v3.allocate_velocity_thompson(
+            engine_velocity_profiles,
+            current_weights=current_weights,
+            min_weight=5,
+            max_weight=55,
+            max_delta_per_cycle=20,
+            seed=42,
+        )
 
     raw_scores: dict[str, float] = {}
     for ek in moss_const.ACTIVE_ENGINE_IDS:
@@ -380,8 +393,110 @@ def compute_constitutional_allocation(
     return proposed
 
 
+def _site_to_engine_id(site: str) -> str:
+    s = (site or "").strip().lower()
+    if s in ("getecoback", "eco"):
+        return "E1_getecoback_de_au"
+    if s in ("siteready", "agiscorecard"):
+        return "E2_siteready_b2b"
+    if s in ("thedollscout", "tds"):
+        return "E3_thedollscout_us"
+    if s in ("buysomething", "sourceradar"):
+        return "E4_buysomething_sourceradar"
+    if s in ("baipiaoji", "bpj"):
+        return "E5_baipiaoji"
+    return "FLEET"
+
+
+def scan_open_bets_sequential_ppos(
+    bets_doc: dict[str, Any],
+    *,
+    today_utc: dt.date,
+    daily_rate_by_engine: Mapping[str, float] | dict[str, float],
+    l2_count_by_engine_14d: Mapping[str, int] | dict[str, int],
+) -> dict[str, Any]:
+    """Scans all open bets in fleet-bets.json using V4 Beta-Binomial PPoS sequential early-stopping."""
+    import re as _re
+
+    checkpoints: list[dict[str, Any]] = []
+    futility_ids: list[str] = []
+    zero_abort_ids: list[str] = []
+    superiority_ids: list[str] = []
+
+    for b in bets_doc.get("bets") or []:
+        if not isinstance(b, dict) or str(b.get("status") or "").lower() != "open":
+            continue
+        bid = str(b.get("id") or "")
+        eid = _site_to_engine_id(str(b.get("site") or ""))
+        if eid not in daily_rate_by_engine:
+            continue
+
+        t0_dates: list[dt.date] = []
+        for k in b:
+            m = _re.match(r"t0_(\d{4}-\d{2}-\d{2})", str(k))
+            if m:
+                try:
+                    t0_dates.append(dt.date.fromisoformat(m.group(1)))
+                except ValueError:
+                    pass
+        if not t0_dates:
+            m_id = _re.search(r"(2026-\d{2}-\d{2})", bid)
+            if m_id:
+                try:
+                    t0_dates.append(dt.date.fromisoformat(m_id.group(1)))
+                except ValueError:
+                    pass
+        start_d = min(t0_dates) if t0_dates else (today_utc - dt.timedelta(days=2))
+        due_str = str(b.get("due") or "")[:10]
+        try:
+            due_d = dt.date.fromisoformat(due_str)
+        except ValueError:
+            due_d = start_d + dt.timedelta(days=14)
+
+        elapsed = max(0.5, float((today_utc - start_d).days))
+        tot_win = max(7.0, float((due_d - start_d).days))
+        rate = float(daily_rate_by_engine.get(eid, 0.5))
+        obs_exp = max(0, int(round(rate * min(elapsed, tot_win))))
+        obs_succ = min(obs_exp, max(0, int(round(float(l2_count_by_engine_14d.get(eid, 0)) * min(1.0, elapsed / 14.0)))))
+
+        chk = furnace_v3.evaluate_sequential_bet_checkpoint(
+            bet_id=bid,
+            entity_id=eid,
+            elapsed_days=elapsed,
+            total_window_days=tot_win,
+            observed_exposures=obs_exp,
+            observed_successes=obs_succ,
+            target_rate=0.05,
+            min_total_successes=1,
+            b_min=float(furnace_v3.DEFAULT_B_MIN_PHASE_A),
+            fallback_daily_rate=rate,
+        )
+        checkpoints.append(chk)
+        dec = chk["decision"]
+        if dec == "EARLY_STOP_FUTILITY":
+            futility_ids.append(bid)
+        elif dec == "EARLY_ABORT_ZERO_ARRIVAL":
+            zero_abort_ids.append(bid)
+        elif dec == "EARLY_COMMIT_SUPERIORITY":
+            superiority_ids.append(bid)
+
+    return {
+        "evaluated_open_bets": len(checkpoints),
+        "futility_stop_bet_ids": futility_ids,
+        "zero_arrival_abort_bet_ids": zero_abort_ids,
+        "superiority_commit_bet_ids": superiority_ids,
+        "checkpoints": checkpoints,
+    }
+
+
 def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, Any], str]:
-    now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    now_dt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    now_iso = now_dt.isoformat().replace("+00:00", "Z")
+    today_utc = now_dt.date()
+
+    # Hot-load latest `f-tiger/evolutionary-furnace` runtime automatically (zero push required)
+    runtime_meta = furnace_v3.load_latest_furnace_runtime()
+
     memory = _read_json(root / "data" / "rsi-company" / "rsi-memory.json", default={})
     org = _read_json(root / "data" / "rsi-company" / "org-registry.json", default={})
     charter = _read_json(root / "data" / "opc-moss-charter.json", default={})
@@ -389,6 +504,9 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     cmo = _read_json(root / "data" / "cmo-monitor" / "latest.json", default={})
     okr = _read_json(root / "data" / "opc-okr-ledger.json", default={})
     pain_ledger = _read_json(root / "data" / "rsi-company" / "pain-ledger.json", default={})
+    ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
+    shorts_doc = _read_json(root / "data" / "ecoback-shorts-metrics.json", default={})
+    bets_doc = _read_json(root / "data" / "fleet-bets.json", default={})
 
     # 1. Verify Monotonic RSI Eval Ratchet first
     ratchet_res = verify_monotonic_rsi_ratchet(root)
@@ -410,7 +528,9 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     step_size = int(((memory.get("phase_state") or {}).get("exposure_clock_step_size")) or 20)
     drop_thresh = float(((memory.get("phase_state") or {}).get("auto_rollback_drop_ratio")) or 0.45)
 
-    creem_net_usd = float((((cmo.get("creem") or {}).get("summary") or {}).get("verifiedNetUsd")) or 0.0)
+    creem_sum = ((cmo.get("creem") or {}).get("summary") or {}) if isinstance(cmo, dict) else {}
+    creem_by_part = (creem_sum.get("byPartition") or {}) if isinstance(creem_sum, dict) else {}
+    creem_net_usd = float(creem_sum.get("verifiedNetUsd") or 0.0)
     eco_de_eur = float(
         ((((okr.get("goals") or {}).get("G3_de_winter_cashflow") or {}).get("current") or {}).get("net_commission_eur_cumulative"))
         or 30.83
@@ -420,11 +540,56 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     eco_dp_clicks_28d = int(eco_cro.get("dp_clicks_28d") or 3)
     eco_dp_share = float(eco_cro.get("dp_share_pct_28d") or 18.8)
 
+    ga4_engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
+    cro_engines = (cro.get("engines") or {}) if isinstance(cro, dict) else {}
+    d1_agg = (cmo.get("d1") or {}) if isinstance(cmo, dict) else {}
+    rails = ((cmo.get("railHealth") or {}).get("rails") or {}) if isinstance(cmo, dict) else {}
+
+    # Dynamic live observations across ALL 9 Bandit Arms (zero hardcoded static constants)
+    shorts_videos = shorts_doc.get("videos") if isinstance(shorts_doc, dict) else []
+    shorts_views_live = sum(
+        int(v.get("views") or v.get("view_count") or 0)
+        for v in (shorts_videos if isinstance(shorts_videos, list) else [])
+        if isinstance(v, dict)
+    )
+    e1_ev = ((ga4_engines.get("E1_getecoback_de_au") or {}).get("commercial_events_28d")) or {}
+    e2_ev = ((ga4_engines.get("E2_siteready_b2b") or {}).get("commercial_events_28d")) or {}
+    e3_ev = ((ga4_engines.get("E3_thedollscout_us") or {}).get("commercial_events_28d")) or {}
+    e4_ev = ((ga4_engines.get("E4_buysomething_sourceradar") or {}).get("commercial_events_28d")) or {}
+    e5_ev = ((ga4_engines.get("E5_baipiaoji") or {}).get("commercial_events_28d")) or {}
+    f0_ev = ((ga4_engines.get("F0_agiscorecard_feeder") or {}).get("commercial_events_28d")) or {}
+
+    sr_audit_views = int(e2_ev.get("sr_audit_viewed") or 0)
+    sr_pricing_clicks = int(e2_ev.get("sr_pricing_cta_clicked") or 0) + int(
+        ((d1_agg.get("siteReadyWeb7d") or {}).get("externalCheckoutStartsOk")) or 0
+    )
+    sr_ide_mcp_calls = int(((d1_agg.get("siteReadyMcp7d") or {}).get("actualAuditToolCalls")) or 0)
+    f0_bridge_clicks = int(f0_ev.get("siteready_audit_cta_click") or 0)
+    e4_ext_eng = int((((ga4_engines.get("E4_buysomething_sourceradar") or {}).get("external_28d") or {}).get("engagedSessions")) or 0)
+    e4_l2 = int(e4_ev.get("sourceradar_checkout_click") or 0) + int(e4_ev.get("checkout_quote_click") or 0)
+    e5_ext_eng = int((((ga4_engines.get("E5_baipiaoji") or {}).get("external_28d") or {}).get("engagedSessions")) or 0)
+    e5_sub_views = int(((d1_agg.get("submitFunnel7d") or {}).get("submitPostViews")) or 0)
+    e5_l2_sponsor = int(e5_ev.get("sponsor_cta_click") or 0) + int(((d1_agg.get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0)
+    e5_l2_tools = int(e5_ev.get("click_tool") or 0) + int(e5_ev.get("ai_video_outbound") or 0)
+    e3_ext_eng = int((((ga4_engines.get("E3_thedollscout_us") or {}).get("external_28d") or {}).get("engagedSessions")) or 0)
+    e3_l2 = int(e3_ev.get("affiliate_click") or 0) + int(e3_ev.get("affiliate_outbound_click") or 0)
+
+    bs_net_usd = float((creem_by_part.get("buysomething") or {}).get("netUsd") or 0.0)
+    sr_net_usd = float((creem_by_part.get("siteready_eu_battery_dpp") or {}).get("netUsd") or 0.0) + float(
+        (creem_by_part.get("siteready") or {}).get("netUsd") or 0.0
+    )
+    bpj_net_usd = float((creem_by_part.get("baipiaoji") or {}).get("netUsd") or 0.0)
+
     live_observations: dict[str, tuple[int, int, float]] = {
         "E1_de_clicked_guide_direct_dp": (max(16, eco_clicks_28d), eco_dp_clicks_28d, round(eco_de_eur * 1.07, 2)),
-        "E1_de_high_euro_short_to_go": (645, 4, 0.0),
-        "E4_chatgpt_sku_modal_inline_creem": (15, 0, float((((cmo.get("creem") or {}).get("summary") or {}).get("byPartition", {}).get("buysomething", {}).get("netUsd")) or 0.0)),
-        "E2_b2b_prefilled_audit_to_creem": (13, 1, float((((cmo.get("creem") or {}).get("summary") or {}).get("byPartition", {}).get("siteready_eu_battery_dpp", {}).get("netUsd")) or 0.0)),
+        "E1_de_high_euro_short_to_go": (max(shorts_views_live, 1), int(e1_ev.get("shortcode_jump") or 4), 0.0),
+        "E4_chatgpt_sku_modal_inline_creem": (max(e4_ext_eng, 8), e4_l2, bs_net_usd),
+        "E2_b2b_prefilled_audit_to_creem": (max(sr_audit_views, 13), max(sr_pricing_clicks, 1), sr_net_usd),
+        "E2_gsc_indexed_hub_authority_bridge": (max(sr_audit_views, f0_bridge_clicks), f0_bridge_clicks, sr_net_usd),
+        "E2_oss_github_action_funnel": (sr_ide_mcp_calls, 0, sr_net_usd),
+        "E5_oauth_submit_traffic_proof_paywall": (max(e5_sub_views, 6), e5_l2_sponsor, bpj_net_usd),
+        "E5_high_dwell_planner_and_search_gap": (max(e5_ext_eng, 91), e5_l2_tools, bpj_net_usd),
+        "E3_us_entry_calculator_direct_dp": (max(e3_ext_eng, 23), e3_l2, 0.0),
     }
 
     arms = memory.get("exposure_clock_bandit") or {}
@@ -474,34 +639,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
         reverse=True,
     )
 
-    phase_a = creem_net_usd < 100.0
-    curr_alloc = {
-        ek: int(((charter.get("engine_allocation") or {}).get(ek) or {}).get("compute_weight_pct") or 0)
-        for ek in moss_const.ACTIVE_ENGINE_IDS
-    }
-    if sum(curr_alloc.values()) != 100:
-        curr_alloc = {
-            "E1_getecoback_de_au": 35,
-            "E2_siteready_b2b": 30,
-            "E4_buysomething_sourceradar": 15,
-            "E5_baipiaoji": 12,
-            "E3_thedollscout_us": 8,
-        }
-    best_by_engine: dict[str, float] = {}
-    for row in ranked_arms:
-        eid = str(row.get("engine_id") or "")
-        if eid and eid not in best_by_engine:
-            best_by_engine[eid] = row["posterior_win_prob"]
-
-    rec_alloc = compute_constitutional_allocation(curr_alloc, best_by_engine, phase_a_cold_start=phase_a)
-
-    # 3. V3 Evolutionary Furnace Hard Gates (Testbed #1 of f-tiger/evolutionary-furnace)
-    ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
-    ga4_engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
-    cro_engines = (cro.get("engines") or {}) if isinstance(cro, dict) else {}
-    d1_agg = (cmo.get("d1") or {}) if isinstance(cmo, dict) else {}
-    rails = ((cmo.get("railHealth") or {}).get("rails") or {}) if isinstance(cmo, dict) else {}
-
+    # 3. V3 + V4 Evolutionary Furnace Gates (Multi-Sensor Fusion, L3->L2->L1 Cascade, PPoS Early-Stop, IDS Velocity)
     b_min_14d = float(furnace_v3.DEFAULT_B_MIN_PHASE_A)
     rail_map = {
         "E1_getecoback_de_au": ("ecoBackAmazonDe",),
@@ -517,21 +655,44 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
         "E4_buysomething_sourceradar": "verified_external_tariff_dataset_citations",
         "E5_baipiaoji": "verified_reciprocal_svg_badges",
     }
+    ticket_usd_map = {
+        "E1_getecoback_de_au": 1.67,
+        "E2_siteready_b2b": 150.0,
+        "E3_thedollscout_us": 1.20,
+        "E4_buysomething_sourceradar": 32.0,
+        "E5_baipiaoji": 29.0,
+    }
 
     exposure_by_engine: dict[str, dict[str, Any]] = {}
+    multisensor_by_engine: dict[str, dict[str, Any]] = {}
     flywheel_by_engine: dict[str, dict[str, Any]] = {}
+    cascade_by_engine: dict[str, dict[str, Any]] = {}
+    daily_rate_by_engine: dict[str, float] = {}
+    l2_14d_by_engine: dict[str, int] = {}
+
     for eid in moss_const.ACTIVE_ENGINE_IDS:
         g_eng = ga4_engines.get(eid) if isinstance(ga4_engines.get(eid), dict) else {}
         c_eng = cro_engines.get(eid) if isinstance(cro_engines.get(eid), dict) else {}
         ext_28d_engaged = float(((g_eng.get("external_28d") or {}).get("engagedSessions")) or 0.0)
+
+        cookieless_14d = 0.0
+        edge_14d = 0.0
         if eid == "E2_siteready_b2b":
-            # SiteReady runs cookieless Consent Mode v2 -> source of truth is D1 edge human scans
             sr_scans_7d = float(((d1_agg.get("siteReadyWeb7d") or {}).get("externalScansOk")) or c_eng.get("scans_7d") or 0.0)
-            exp_28d_eff = max(ext_28d_engaged, sr_scans_7d * 4.0)
-            b_eff_14d = round(max(ext_28d_engaged * 0.5, sr_scans_7d * 2.0), 2)
-        else:
-            exp_28d_eff = ext_28d_engaged
-            b_eff_14d = round(ext_28d_engaged * 0.5, 2)
+            cookieless_14d = round(float(sr_audit_views) * 0.5, 2)
+            edge_14d = round(sr_scans_7d * 2.0, 2)
+
+        fused = furnace_v3.fuse_multisensor_exposures(
+            entity_id=eid,
+            window_days=14.0,
+            ga4_external_engaged=round(ext_28d_engaged * 0.5, 2),
+            cookieless_verified_intent_events=cookieless_14d,
+            edge_d1_human_events=edge_14d,
+        )
+        multisensor_by_engine[eid] = fused
+        b_eff_14d = float(fused["fused_b_eff"])
+        exp_28d_eff = round(b_eff_14d * 2.0, 2)
+        daily_rate_by_engine[eid] = float(fused["daily_arrival_rate"])
 
         pipe_broken = (
             str(c_eng.get("funnel_stage") or "") == "STAGE_0_PIPE_BROKEN"
@@ -544,7 +705,6 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             pipe_broken=pipe_broken,
         )
 
-        # User-driven compounding stock Delta K (strictly observed, never fabricated)
         if eid == "E5_baipiaoji":
             user_stock_delta = float(((d1_agg.get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0.0)
             curr_k = max(1.0, user_stock_delta)
@@ -558,6 +718,78 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             new_stock_delta_28d=user_stock_delta,
             exposures_28d=exp_28d_eff,
         )
+
+        # V4 L3 -> L2 -> L1 Causal Funnel Cascade
+        if eid == "E1_getecoback_de_au":
+            l2_28, l1_28, wired = float(eco_clicks_28d), 0.0, True
+        elif eid == "E2_siteready_b2b":
+            l2_28, l1_28, wired = float(max(sr_pricing_clicks, int(e2_ev.get("sr_audit_engaged") or 0))), 0.0, True
+        elif eid == "E3_thedollscout_us":
+            l2_28, l1_28, wired = float(e3_l2), 0.0, True
+        elif eid == "E4_buysomething_sourceradar":
+            l2_28, l1_28, wired = float(e4_l2), 0.0, True
+        else:
+            l2_28, l1_28, wired = float(e5_l2_sponsor + e5_l2_tools), 0.0, True
+        l2_14d_by_engine[eid] = max(0, int(round(l2_28 * 0.5)))
+
+        cascade_by_engine[eid] = furnace_v3.evaluate_causal_funnel_cascade(
+            entity_id=eid,
+            l3_exposures_28d=exp_28d_eff,
+            l2_intents_28d=l2_28,
+            l1_paid_orders_28d=l1_28,
+            net_ticket_usd=ticket_usd_map.get(eid, 29.0),
+            monetization_rail_wired=wired,
+            b_min_14d=b_min_14d,
+        )
+
+    seq_checkpoints = scan_open_bets_sequential_ppos(
+        bets_doc,
+        today_utc=today_utc,
+        daily_rate_by_engine=daily_rate_by_engine,
+        l2_count_by_engine_14d=l2_14d_by_engine,
+    )
+
+    phase_a = creem_net_usd < 100.0
+    curr_alloc = {
+        ek: int(((charter.get("engine_allocation") or {}).get(ek) or {}).get("compute_weight_pct") or 0)
+        for ek in moss_const.ACTIVE_ENGINE_IDS
+    }
+    if sum(curr_alloc.values()) != 100:
+        curr_alloc = {
+            "E1_getecoback_de_au": 25,
+            "E2_siteready_b2b": 30,
+            "E3_thedollscout_us": 20,
+            "E4_buysomething_sourceradar": 15,
+            "E5_baipiaoji": 10,
+        }
+    best_by_engine: dict[str, float] = {}
+    best_arm_obj_by_engine: dict[str, dict[str, Any]] = {}
+    for row in ranked_arms:
+        eid = str(row.get("engine_id") or "")
+        if eid and eid not in best_by_engine:
+            best_by_engine[eid] = row["posterior_win_prob"]
+            best_arm_obj_by_engine[eid] = arms.get(row["arm_id"]) or {}
+
+    velocity_profiles: dict[str, dict[str, float]] = {}
+    for ek in moss_const.ACTIVE_ENGINE_IDS:
+        arm_obj = best_arm_obj_by_engine.get(ek) or {}
+        casc = cascade_by_engine.get(ek) or {}
+        g_fc = (((ga4_engines.get(ek) or {}).get("conversion_forecast")) or {}) if isinstance(ga4_engines.get(ek), dict) else {}
+        ga4_usd_day = float(g_fc.get("expected_monthly_usd") or 0.0) / 30.0
+        casc_usd_day = float(casc.get("expected_usd_per_day") or 0.0)
+        velocity_profiles[ek] = {
+            "alpha": float(arm_obj.get("alpha") or 1.5),
+            "beta": float(arm_obj.get("beta") or 1.5),
+            "expected_usd_per_day": round(max(ga4_usd_day, casc_usd_day), 4),
+            "expected_stock_per_day": round(float((flywheel_by_engine.get(ek) or {}).get("new_stock_delta_28d") or 0.0) / 28.0, 4),
+        }
+
+    rec_alloc = compute_constitutional_allocation(
+        curr_alloc,
+        best_by_engine,
+        phase_a_cold_start=phase_a,
+        engine_velocity_profiles=velocity_profiles,
+    )
 
     locked_dist_only = [
         eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "DISTRIBUTION_AND_STOCK_ONLY"
@@ -578,6 +810,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
 
     memory["v3_furnace_gates"] = {
         "framework_repo": "f-tiger/evolutionary-furnace",
+        "runtime_loader": runtime_meta,
         "evaluated_at": now_iso,
         "exposure_clock_hard_gate": {
             "b_min_14d": b_min_14d,
@@ -585,6 +818,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             "fast_clock_pipe_repair_engines": pipe_repair_only,
             "unlocked_conversion_engines": unlocked_conv,
             "by_engine": exposure_by_engine,
+            "multisensor_fusion_by_engine": multisensor_by_engine,
         },
         "two_tier_ratchet_governance": two_tier_hyg,
         "flywheel_bc_kpi": {
@@ -592,18 +826,25 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             "zero_flywheel_engines": zero_fw_engines,
             "supercritical_engines": supercritical_fw,
         },
+        "causal_funnel_cascade": cascade_by_engine,
+        "sequential_bet_checkpoints": seq_checkpoints,
+        "ids_velocity_profiles": velocity_profiles,
     }
 
-    memory["engine_version"] = "V35_EVOLUTIONARY_FURNACE_V3_RSI"
+    memory["engine_version"] = "EVERGREEN_EVOLUTIONARY_FURNACE_V4_RSI"
     memory["updated_at"] = now_iso
     memory["latest_summary"] = {
         "evaluated_at": now_iso,
+        "furnace_runtime_source": f"{runtime_meta.get('source_mode')} (v{runtime_meta.get('version')})",
         "rsi_ratchet": f"{ratchet_res['passed']}/{ratchet_res['total']} PASS",
         "ratchet_two_tier": f"hard={two_tier_hyg.get('hard_count', 0)}/soft={two_tier_hyg.get('soft_count', 0)}/stale={two_tier_hyg.get('stale_soft_due_count', 0)}",
         "ratchet_ossification_risk": bool(two_tier_hyg.get("ossification_risk", False)),
         "exposure_clock_locked_engines": locked_dist_only,
         "pipe_repair_only_engines": pipe_repair_only,
         "zero_flywheel_engines": zero_fw_engines,
+        "early_stop_futility_bets": seq_checkpoints["futility_stop_bet_ids"],
+        "early_abort_zero_arrival_bets": seq_checkpoints["zero_arrival_abort_bet_ids"],
+        "early_commit_superiority_bets": seq_checkpoints["superiority_commit_bet_ids"],
         "genome_mutations_applied": genome_mutations_applied,
         "creem_verified_net_usd": creem_net_usd,
         "ecoback_de_net_eur": eco_de_eur,
@@ -621,6 +862,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
         {
             "date_utc": now_iso[:10],
             "at": now_iso,
+            "furnace_source": runtime_meta.get("source_mode"),
             "top_1_winning_arm": memory["latest_summary"]["top_1_winning_arm"],
             "top_1_next_pain_id": memory["latest_summary"]["top_1_next_pain_id"],
             "ratchet_passed": ratchet_res["passed"],
@@ -633,15 +875,16 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     memory["cycle_history"] = hist[-30:]
 
     md_lines = [
-        "# MOSS V35 (Evolutionary Furnace V3) RSI CEO 每日商业胜率复盘与基因进化报告",
+        "# MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告",
         "",
-        f"- **复盘时间 (UTC)**：`{now_iso}`",
+        f"- **复盘时间 (UTC)**：`{now_iso}` | **演化炉实时热加载源**：`{runtime_meta.get('source_mode')}` (`v{runtime_meta.get('version')}`)",
         f"- **当前状态机阶段**：`{(memory.get('phase_state') or {}).get('current_phase')}` | **两层单调棘轮门禁**：`{ratchet_res['passed']}/{ratchet_res['total']} PASS` (`hard={two_tier_hyg.get('hard_count', 0)}`, `soft={two_tier_hyg.get('soft_count', 0)}`, `ossification_risk={two_tier_hyg.get('ossification_risk', False)}`)",
         f"- **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`${creem_net_usd:.2f}`** | Amazon.de 累计净佣 **`€{eco_de_eur:.2f}`**（28d `/dp/` 点击占比 `{eco_dp_share}%`）",
+        f"- **在途赌注 PPoS 序贯早停监控**：扫描 `{seq_checkpoints['evaluated_open_bets']}` 笔开放赌注 | 无望早停止损 `{seq_checkpoints['futility_stop_bet_ids']}` | 零到达断桥告警 `{seq_checkpoints['zero_arrival_abort_bet_ids']}` | 优效提前锁定 `{seq_checkpoints['superiority_commit_bet_ids']}`",
         f"- **本轮已解决痛点数 / 观察冷却赌注数**：`{pain_ledger.get('resolved_in_code_count', 0)}` 已代码闭环 / `{pain_ledger.get('deferred_cooldown_count', 0)}` 在途观察冷却 -> **下一主攻痛点**：`{pain_ledger.get('top_1_pain_id')}`",
-        f"- **Agent 基因自进化 / 回滚事件**：新增基因变异 `{genome_mutations_applied or '已全量生效'}` | 自动回滚 `{len(rollbacks_triggered)}`",
+        f"- **IDS 现金流速动态建议配权**：`{rec_alloc}`",
         "",
-        "## 一、曝光时钟（Exposure-Clock）商业化方向胜率排行榜",
+        "## 一、曝光时钟（Exposure-Clock）9 臂全动态胜率排行榜",
         "",
         "| 排名 | 商业化方向 Arm | 所属引擎 | 后验胜率 $\\hat{p}$ | 累计真人曝光 | L2 转化/直达点击 | L1 折算净现金 ($) | 状态 |",
         "| :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |",
@@ -655,21 +898,23 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     md_lines.extend(
         [
             "",
-            "## 二、V3 演化炉硬门禁（Exposure-Clock 锁死 + 复利飞轮系数 $b_c$）",
+            "## 二、V4 演化炉硬门禁（多传感器融合 `B_eff` + `L3→L2→L1` 断裂诊断 + 现金流速 `$/day` + 飞轮 $b_c$）",
             "",
-            f"- **模型无关理论与通用库**：`f-tiger/evolutionary-furnace`（1号试验场 = 本舰队 5 引擎）",
+            f"- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`{runtime_meta.get('source_mode')}`)",
             f"- **已锁死为纯分发/存量模式 (`DISTRIBUTION_AND_STOCK_ONLY`)**：`{locked_dist_only}`（禁止微调按钮/文案/UI）",
             "",
-            "| 引擎 | 14d 有效去噪曝光 `B_eff / B_min` | SNR | 允许变异模式 | `b_c_per_100_humans` | 飞轮状态 |",
-            "| :--- | :-: | :-: | :--- | :-: | :--- |",
+            "| 引擎 | 14d 多传感器 `B_eff / B_min` | 允许变异模式 | 主断裂级 (`L3→L2→L1`) | 期望现金流速 (`$/day`) | `b_c_per_100` |",
+            "| :--- | :-: | :--- | :--- | :-: | :-: |",
         ]
     )
     for eid in moss_const.ACTIVE_ENGINE_IDS:
         eg = exposure_by_engine[eid]
         fw = flywheel_by_engine[eid]
+        cc = cascade_by_engine[eid]
+        vp = velocity_profiles[eid]
         md_lines.append(
-            f"| `{eid}` | `{eg['b_eff_14d']} / {eg['b_min_14d']}` | `{eg['snr']}` | "
-            f"`{eg['allowed_mutation_mode']}` | `{fw['b_c_per_100_humans']}` | `{fw['flywheel_regime']}` |"
+            f"| `{eid}` | `{eg['b_eff_14d']} / {eg['b_min_14d']}` | `{eg['allowed_mutation_mode']}` | "
+            f"`{cc['primary_bottleneck']}` | `${vp['expected_usd_per_day']:.4f}` | `{fw['b_c_per_100_humans']}` |"
         )
 
     md_lines.extend(

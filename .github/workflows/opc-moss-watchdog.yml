@@ -54,6 +54,8 @@ jobs:
       - name: Run MOSS constitution, RSI Company-OS, Customer UX, D1 TTL, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
+          python3 tools/fleet/opc_furnace_v3_gates.py --selftest
+          python3 tools/fleet/opc_bootstrap_latest.py --selftest
           python3 -m unittest discover -s tools/fleet-reporting -p 'test_*.py'
           python3 tools/fleet/opc_ga4_truth.py --selftest
           python3 tools/fleet/opc_customer_ux_audit.py --selftest
@@ -80,6 +82,7 @@ jobs:
         id: wd
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FURNACE_READ_TOKEN: ${{ secrets.FURNACE_READ_TOKEN }}
           GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
         run: |
           if [ -n "$GA4_SERVICE_ACCOUNT_JSON" ]; then python3 tools/fleet/opc_ga4_truth.py --write || echo "Non-fatal: keeping last-good data/opc-ga4-truth.json"; fi

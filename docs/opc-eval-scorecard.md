@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-20T16:20:28Z` | **Latest Episode**: `ep-2026-12-20` (12 episodes, 5 T+7d resolved)
+- **Generated (UTC)**: `2026-12-20T18:09:29Z` | **Latest Episode**: `ep-2026-12-20` (12 episodes, 5 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-18`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -56,15 +56,16 @@
 - **`CASE-OPS-001`** (Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman): MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.
 - **`CASE-OPS-002`** (D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar): Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.
 
-## 6. V3 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Testbed #1)
+## 6. V4 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Live Hot-Load · Testbed #1)
 
-- **Two-Tier Ratchet Hygiene**: `hard=20` immutable / `soft=19` prunable / `stale_due=0` / `ossification_risk=False`.
-- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']` | **Pipe Repair Only**: `[]`.
+- **Live Runtime Hot-Loader**: `source=live_sibling_git:2099cb5f47f3` | `version=0.2.0` | `sha=2099cb5f47f3b5f82da8b910d94144b6af8d2f44`.
+- **Two-Tier Ratchet Hygiene**: `hard=23` immutable / `soft=19` prunable / `stale_due=0` / `ossification_risk=False`.
+- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']` | **Sequential PPoS Open Bets**: `scanned=31`, `futility_stop=['tds-aggregate-cache-d1-1223']`, `zero_abort=[]`.
 
-| Engine | `B_eff / B_min` (14d) | Mutation Mode | `b_c_per_100_humans` (Stock Unit) | Flywheel Regime |
-| --- | :-: | --- | :-: | --- |
-| `E1_getecoback_de_au` | `30.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `0.0` (`verified_user_shared_calc_or_backlinks`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E2_siteready_b2b` | `0.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_oss_installs_or_public_report_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E3_thedollscout_us` | `11.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_collector_backlinks_or_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `0.0` (`verified_external_tariff_dataset_citations`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E5_baipiaoji` | `66.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `0.0` (`verified_reciprocal_svg_badges`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| Engine | `B_eff / B_min` (14d) | Mutation Mode | `L3->L2->L1` Bottleneck | `$/day` Velocity | `b_c_per_100_humans` | Flywheel Regime |
+| --- | :-: | --- | --- | :-: | :-: | --- |
+| `E1_getecoback_de_au` | `30.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.0203` | `0.0` (`verified_user_shared_calc_or_backlinks`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E2_siteready_b2b` | `8.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.9740` | `0.0` (`verified_oss_installs_or_public_report_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E3_thedollscout_us` | `11.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.0009` | `0.0` (`verified_collector_backlinks_or_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.1430` | `0.0` (`verified_external_tariff_dataset_citations`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E5_baipiaoji` | `66.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.2923` | `0.0` (`verified_reciprocal_svg_badges`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |

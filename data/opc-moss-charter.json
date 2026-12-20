@@ -1,22 +1,25 @@
 {
   "schema_version": 2,
   "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
-  "constitution_version": "V31_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-20T06:05:00Z",
-  "updated_by": "chairman_directive_2026_12_20_ga4_first",
+  "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
+  "updated_at": "2026-12-20T18:00:00Z",
+  "updated_by": "moss_evergreen_furnace_v4_live_hotload",
   "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
     "enabled": true,
-    "version": "V35_EVOLUTIONARY_FURNACE_V3_RSI",
+    "version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_RSI",
     "framework_repo": "f-tiger/evolutionary-furnace",
+    "live_hot_loader": "tools/fleet/opc_furnace_v3_gates.py (load_latest_furnace_runtime: live_sibling_git -> live_gh_api -> embedded_v4_fallback)",
+    "evergreen_bootstrap": "tools/fleet/opc_bootstrap_latest.py",
     "memory_ledger": "data/rsi-company/rsi-memory.json",
     "org_registry": "data/rsi-company/org-registry.json",
     "pain_ledger": "data/rsi-company/pain-ledger.json",
     "daily_dag": "data/rsi-company/daily-execution-dag.json",
     "orchestrator_skill": ".agents/skills/rsi-ceo-orchestrator/SKILL.md",
     "engines": [
+      "tools/fleet/opc_bootstrap_latest.py",
       "tools/fleet/opc_furnace_v3_gates.py",
       "tools/fleet/opc_rsi_pain_miner.py",
       "tools/fleet/opc_rsi_evolution.py",
@@ -29,9 +32,11 @@
     "new_mcp_frozen_while_verified_ide_calls_eq_0": true,
     "monotonic_ratchet": "data/rsi-company/rsi-eval-ratchet.json",
     "v3_furnace_hard_gates": {
-      "exposure_clock_snr_lockout": "When B_eff_14d < B_min_14d, lock engine to DISTRIBUTION_AND_STOCK_ONLY and forbid micro-UI/copy/button CRO tweaks.",
+      "exposure_clock_snr_lockout": "When B_eff_14d < B_min_14d (via Multi-Sensor Kish fusion), lock engine to DISTRIBUTION_AND_STOCK_ONLY and forbid micro-UI/copy/button CRO tweaks.",
       "two_tier_ratchet_pruning": "Separate immutable hard constitutional invariants from quarterly-reviewed soft operational ratchets (review_after) to prevent Ratchet Ossification.",
-      "flywheel_bc_first_class_kpi": "Track b_c_per_100_humans (Delta permanent external distribution stock K per 100 denoised human exposures) on every active engine."
+      "flywheel_bc_first_class_kpi": "Track b_c_per_100_humans (Delta permanent external distribution stock K per 100 denoised human exposures) on every active engine.",
+      "v4_sequential_ppos_early_stop": "Evaluate open bets via Beta-Binomial PPoS and exact Poisson p<0.01 zero-arrival cutoff; abort futile bets (PPoS < 0.08) early instead of waiting 14 days.",
+      "v4_ids_cash_velocity_routing": "Rank candidate pains and engine weights by Information-Directed Cash-Velocity ($/day) across L3->L2->L1 coupled causal funnels."
     }
   },
   "autonomy_policy": {

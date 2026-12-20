@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "description": "Two-Tier Monotonic RSI Self-Verification Ratchet (V3 Evolutionary Furnace) — immutable `hard` constitutional/security/anti-bot invariants + quarterly-reviewed `soft` operational ratchets (`review_after`) to prevent ratchet ossification.",
-  "updated_at": "2026-12-20T16:19:31Z",
+  "updated_at": "2026-12-20T18:08:32Z",
   "rules": [
     {
       "rule_id": "RATCHET-001",
@@ -411,6 +411,36 @@
       "check_type": "must_contain",
       "pattern": "v3_furnace_gates",
       "rationale": "V3 Evolutionary Furnace Gate 2+1+3: 22:00 IC audit pack must inspect v3_furnace_gates and Two-Tier Ratchet ossification hygiene."
+    },
+    {
+      "rule_id": "RATCHET-040",
+      "tier": "hard",
+      "added_in_round": "evergreen-furnace-v4-live-hotload",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_furnace_v3_gates.py",
+      "check_type": "must_contain",
+      "pattern": "load_latest_furnace_runtime",
+      "rationale": "MOSS and all 3 houses must hot-load latest f-tiger/evolutionary-furnace runtime via sibling git or gh api without waiting for static copy pushes to agi-site."
+    },
+    {
+      "rule_id": "RATCHET-041",
+      "tier": "hard",
+      "added_in_round": "evergreen-furnace-v4-live-hotload",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_rsi_evolution.py",
+      "check_type": "must_contain",
+      "pattern": "evaluate_sequential_bet_checkpoint",
+      "rationale": "V4 Inference Gate: scan open bets every evolution cycle with Beta-Binomial PPoS sequential early-stopping to abort futile bets early instead of waiting 14+ days."
+    },
+    {
+      "rule_id": "RATCHET-042",
+      "tier": "hard",
+      "added_in_round": "evergreen-furnace-v4-live-hotload",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "AGENTS.md",
+      "check_type": "must_contain",
+      "pattern": "opc_bootstrap_latest.py",
+      "rationale": "Evergreen Version-Agnostic Scheduled Automation Bootstrap: all 4 houses must boot via opc_bootstrap_latest.py superseding any legacy V* UI trigger string."
     }
   ],
   "two_tier_policy": {

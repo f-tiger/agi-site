@@ -540,14 +540,17 @@ def evaluate_four_hard_red_lines(
     }
 
 
-def evaluate_cro_sre_cap_24h(agi_24h: dict[str, Any], sr_24h: dict[str, Any]) -> dict[str, Any]:
-    """Programmatically enforces the V29 <=20% SRE Hygiene Cap across both repositories in the last 24h.
+def evaluate_cro_sre_cap_24h(agi_24h: dict[str, Any], sr_24h: dict[str, Any], *extra_24h: dict[str, Any]) -> dict[str, Any]:
+    """Programmatically enforces the <=20% SRE Hygiene Cap across fleet repositories in the last 24h.
 
     Counts non-bot commits that delivered real revenue-bearing / distribution / cash-line work vs
     commits that touched ONLY internal SRE/CI/verifier scripts. If human/agent commits exist in 24h
     with zero revenue-bearing ships, flags `sre_cap_violated = True` and caps grade at `C`.
     """
     commits = list(agi_24h.get("commits") or []) + list(sr_24h.get("commits") or [])
+    for ext in extra_24h:
+        if isinstance(ext, dict):
+            commits.extend(list(ext.get("commits") or []))
     revenue_bearing_shas: list[str] = []
     sre_only_shas: list[str] = []
     other_shas: list[str] = []
@@ -1189,30 +1192,93 @@ def main(argv: list[str]) -> int:
     now_iso = now.isoformat().replace("+00:00", "Z")
     today_utc = now.date().isoformat()
 
+    def _collect_cloud_private_window(hours: int) -> dict[str, Any]:
+        sr_cloud_dir = os.path.join(os.path.dirname(ROOT), "siteready-cloud-private")
+        local_w = collect_repo_git_window(sr_cloud_dir, hours, now)
+        if local_w.get("present"):
+            return local_w
+        since_iso = (now - dt.timedelta(hours=hours)).isoformat().replace("+00:00", "Z")
+        try:
+            proc = subprocess.run(
+                ["gh", "api", f"repos/f-tiger/siteready-cloud-private/commits?since={since_iso}&per_page=25"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                arr = json.loads(proc.stdout)
+                if isinstance(arr, list):
+                    rem_commits = []
+                    for item in arr:
+                        if not isinstance(item, dict):
+                            continue
+                        sha = str(item.get("sha") or "")[:7]
+                        cobj = item.get("commit") or {}
+                        author_name = str(((cobj.get("author") or {}).get("name")) or "")
+                        c_date = str(((cobj.get("committer") or {}).get("date")) or "")
+                        msg = str(cobj.get("message") or "").splitlines()[0]
+                        if BOT_AUTHOR_PAT.search(author_name) or BOT_MSG_PAT.search(msg):
+                            continue
+                        is_fg = bool(FOUNDER_GROWTH_SUBJECT_PAT.search(msg))
+                        rem_commits.append(
+                            {
+                                "sha": sha,
+                                "committed_at": c_date,
+                                "author": author_name,
+                                "subject": msg,
+                                "categories": ["distribution_data_update"] if is_fg else ["other_code_or_docs"],
+                                "commit_class": "FOUNDER_GROWTH_COMMIT" if is_fg else "CRO_OR_OTHER",
+                            }
+                        )
+                    fg_shas = [c["sha"] for c in rem_commits if c["commit_class"] == "FOUNDER_GROWTH_COMMIT"]
+                    fg_dates = sorted({c["committed_at"][:10] for c in rem_commits if c["commit_class"] == "FOUNDER_GROWTH_COMMIT" and len(c["committed_at"]) >= 10})
+                    return {
+                        "present": True,
+                        "source": "remote_gh_api",
+                        "commits": rem_commits,
+                        "founder_growth_commit_shas": fg_shas,
+                        "founder_growth_distinct_utc_dates": fg_dates,
+                        "idle_ui_copy_commit_shas": [],
+                        "idle_ui_copy_distinct_utc_dates": [],
+                    }
+        except Exception:
+            pass
+        return local_w
+
     agi_24h = collect_repo_git_window(ROOT, 24, now)
     agi_72h = collect_repo_git_window(ROOT, 72, now)
     sr_24h = collect_repo_git_window(SIBLING_SITEREADY, 24, now)
     sr_72h = collect_repo_git_window(SIBLING_SITEREADY, 72, now)
-    cro_sre_cap_24h = evaluate_cro_sre_cap_24h(agi_24h, sr_24h)
+    sr_cloud_24h = _collect_cloud_private_window(24)
+    sr_cloud_72h = _collect_cloud_private_window(72)
+    cro_sre_cap_24h = evaluate_cro_sre_cap_24h(agi_24h, sr_24h, sr_cloud_24h)
 
     # FOUNDER_GROWTH_COMMIT changes are adopted under ADOPT_AND_SURGICALLY_REFINE and excluded from idle UI churn
     combined_idle_ui_dates_72h = sorted(
         set(agi_72h.get("idle_ui_copy_distinct_utc_dates") or [])
         | set(sr_72h.get("idle_ui_copy_distinct_utc_dates") or [])
+        | set(sr_cloud_72h.get("idle_ui_copy_distinct_utc_dates") or [])
     )
-    combined_idle_ui_commits_72h = len(agi_72h.get("idle_ui_copy_commit_shas") or []) + len(
-        sr_72h.get("idle_ui_copy_commit_shas") or []
+    combined_idle_ui_commits_72h = (
+        len(agi_72h.get("idle_ui_copy_commit_shas") or [])
+        + len(sr_72h.get("idle_ui_copy_commit_shas") or [])
+        + len(sr_cloud_72h.get("idle_ui_copy_commit_shas") or [])
     )
-    combined_founder_growth_commits_72h = len(
-        agi_72h.get("founder_growth_commit_shas") or []
-    ) + len(sr_72h.get("founder_growth_commit_shas") or [])
+    combined_founder_growth_commits_72h = (
+        len(agi_72h.get("founder_growth_commit_shas") or [])
+        + len(sr_72h.get("founder_growth_commit_shas") or [])
+        + len(sr_cloud_72h.get("founder_growth_commit_shas") or [])
+    )
     combined_founder_growth_dates_72h = sorted(
         set(agi_72h.get("founder_growth_distinct_utc_dates") or [])
         | set(sr_72h.get("founder_growth_distinct_utc_dates") or [])
+        | set(sr_cloud_72h.get("founder_growth_distinct_utc_dates") or [])
     )
     any_tampering = bool(
         (agi_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
         or (sr_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
+        or (sr_cloud_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
     )
 
     okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
@@ -1320,6 +1386,8 @@ def main(argv: list[str]) -> int:
             "agi_site_72h": agi_72h,
             "siteready_ai_24h": sr_24h,
             "siteready_ai_72h": sr_72h,
+            "siteready_cloud_private_24h": sr_cloud_24h,
+            "siteready_cloud_private_72h": sr_cloud_72h,
         },
         "governance_and_funnels": gov,
         "casebook_and_eval_memory": build_casebook_eval_memory(ROOT),

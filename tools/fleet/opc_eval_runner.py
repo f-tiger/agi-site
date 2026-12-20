@@ -985,24 +985,32 @@ def render_scorecard_markdown(sc: dict[str, Any]) -> str:
         exp_gate = v3.get("exposure_clock_hard_gate") or {}
         rt_hyg = v3.get("two_tier_ratchet_governance") or {}
         fw_kpi = v3.get("flywheel_bc_kpi") or {}
+        loader = v3.get("runtime_loader") or {}
+        seq_chk = v3.get("sequential_bet_checkpoints") or {}
+        casc_map = v3.get("causal_funnel_cascade") or {}
+        vel_map = v3.get("ids_velocity_profiles") or {}
         lines.extend(
             [
                 "",
-                "## 6. V3 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Testbed #1)",
+                "## 6. V4 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Live Hot-Load · Testbed #1)",
                 "",
+                f"- **Live Runtime Hot-Loader**: `source={loader.get('source_mode', 'static')}` | `version={loader.get('version', '0.2.0')}` | `sha={loader.get('commit_sha')}`.",
                 f"- **Two-Tier Ratchet Hygiene**: `hard={rt_hyg.get('hard_count', 0)}` immutable / `soft={rt_hyg.get('soft_count', 0)}` prunable / `stale_due={rt_hyg.get('stale_soft_due_count', 0)}` / `ossification_risk={rt_hyg.get('ossification_risk', False)}`.",
-                f"- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `{exp_gate.get('locked_distribution_only_engines') or []}` | **Pipe Repair Only**: `{exp_gate.get('fast_clock_pipe_repair_engines') or []}`.",
+                f"- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `{exp_gate.get('locked_distribution_only_engines') or []}` | **Sequential PPoS Open Bets**: `scanned={seq_chk.get('evaluated_open_bets', 0)}`, `futility_stop={seq_chk.get('futility_stop_bet_ids') or []}`, `zero_abort={seq_chk.get('zero_arrival_abort_bet_ids') or []}`.",
                 "",
-                "| Engine | `B_eff / B_min` (14d) | Mutation Mode | `b_c_per_100_humans` (Stock Unit) | Flywheel Regime |",
-                "| --- | :-: | --- | :-: | --- |",
+                "| Engine | `B_eff / B_min` (14d) | Mutation Mode | `L3->L2->L1` Bottleneck | `$/day` Velocity | `b_c_per_100_humans` | Flywheel Regime |",
+                "| --- | :-: | --- | --- | :-: | :-: | --- |",
             ]
         )
         by_eg = exp_gate.get("by_engine") or {}
         by_fw = fw_kpi.get("by_engine") or {}
         for eid, eg in by_eg.items():
             fw = by_fw.get(eid) or {}
+            cc = casc_map.get(eid) or {}
+            vp = vel_map.get(eid) or {}
             lines.append(
                 f"| `{eid}` | `{eg.get('b_eff_14d')} / {eg.get('b_min_14d')}` | `{eg.get('allowed_mutation_mode')}` | "
+                f"`{cc.get('primary_bottleneck', 'N/A')}` | `${float(vp.get('expected_usd_per_day', 0.0)):.4f}` | "
                 f"`{fw.get('b_c_per_100_humans', 0.0)}` (`{fw.get('stock_unit', 'stock')}`) | `{fw.get('flywheel_regime', 'UNKNOWN')}` |"
             )
 

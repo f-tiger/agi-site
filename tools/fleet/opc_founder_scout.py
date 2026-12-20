@@ -1242,7 +1242,7 @@ def build_six_stage_flywheel(
             "creem_license_enforcement_ready": True,
         },
         "bloomberg_empirical_benchmark_hook": {
-            "source_file": "../siteready-ai/apps/web/src/data/benchmark-snapshot.json",
+            "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
             "audited_at": sr_benchmark.get("generatedAt"),
             "sample_size": bm_total,
             "sites_with_automated_wcag_dom_errors": len(bm_with_errors),
@@ -2125,9 +2125,34 @@ def main(argv: list[str]) -> int:
                 "note": "Live verification post-a4ed612; committed data/fleet-live-verify-report.json stays from 02:09Z until CRO refresh.",
             }
 
-    sr_bench_path = os.path.join(
-        SIBLING_SITEREADY, "apps", "web", "src", "data", "benchmark-snapshot.json"
-    )
+    def _load_sr_benchmark_live() -> dict[str, Any]:
+        rel = os.path.join("apps", "web", "src", "data", "benchmark-snapshot.json")
+        sr_cloud_dir = os.path.join(os.path.dirname(ROOT), "siteready-cloud-private")
+        for base in (sr_cloud_dir, SIBLING_SITEREADY):
+            cand_p = os.path.join(base, rel)
+            if os.path.isfile(cand_p):
+                return _read_json(cand_p)
+        try:
+            import base64 as _b64
+
+            proc = subprocess.run(
+                [
+                    "gh",
+                    "api",
+                    "repos/f-tiger/siteready-cloud-private/contents/apps/web/src/data/benchmark-snapshot.json",
+                    "--jq",
+                    ".content",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=8,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                return json.loads(_b64.b64decode(proc.stdout.strip()).decode("utf-8", errors="ignore"))
+        except Exception:
+            pass
+        return {}
 
     flywheel = build_six_stage_flywheel(
         today_utc=today_utc,
@@ -2143,7 +2168,7 @@ def main(argv: list[str]) -> int:
         d1_budget=_read_json(os.path.join(ROOT, "data", "fleet-d1-budget.json")),
         traffic_sources=_read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json")),
         live_verify=live_verify_doc,
-        sr_benchmark=_read_json(sr_bench_path),
+        sr_benchmark=_load_sr_benchmark_live(),
         veto_banned=veto_banned,
         veto_exceptions=veto_exceptions,
         asin_sync_report=_read_json(os.path.join(ROOT, "sites", "getecoback", "data", "asin-sync-report.json")),

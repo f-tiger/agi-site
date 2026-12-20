@@ -39,6 +39,7 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from opc_casebook import PII_OR_SECRET_PAT  # noqa: E402
+import opc_furnace_v3_gates as furnace_v3  # noqa: E402
 
 MEMORY_PATH = ROOT / "data" / "rsi-company" / "rsi-memory.json"
 OUT_PATH = ROOT / "data" / "rsi-company" / "pain-ledger.json"
@@ -751,6 +752,17 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
         }
     )
 
+    ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
+    ga4_engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
+    f0_rate_day = float((((ga4_engines.get("F0_agiscorecard_feeder") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0) / 28.0
+    ticket_by_engine = {
+        "E1_getecoback_de_au": 1.67,
+        "E2_siteready_b2b": 150.0,
+        "E3_thedollscout_us": 1.20,
+        "E4_buysomething_sourceradar": 32.0,
+        "E5_baipiaoji": 29.0,
+    }
+
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     for cand in raw_candidates:
@@ -763,17 +775,59 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             bandit_arms=bandit_arms,
         )
         if ok:
+            eid = str(out_cand.get("engine_id") or "")
+            g_eng = ga4_engines.get(eid) if isinstance(ga4_engines.get(eid), dict) else {}
+            r28 = float(((g_eng.get("external_28d") or {}).get("engagedSessions")) or 0.0) / 28.0
+            r7 = float(((g_eng.get("external_7d") or {}).get("engagedSessions")) or 0.0) / 7.0
+            if eid == "E2_siteready_b2b":
+                sr_views = float(((g_eng.get("commercial_events_28d") or {}).get("sr_audit_viewed")) or 0.0)
+                r28 = max(r28, sr_views / 28.0)
+                r7 = max(r7, sr_views / 14.0)
+
+            stage_str = str(out_cand.get("funnel_stage") or "")
+            act_kind = "distribution_or_stock" if "STAGE_1" in stage_str else "conversion_or_offer"
+            feas = furnace_v3.evaluate_ex_ante_bet_feasibility(
+                bet_or_pain_id=str(out_cand.get("pain_id") or ""),
+                entity_id=eid,
+                action_kind=act_kind,
+                sensor_instrumented=True,
+                rate_7d_per_day=r7,
+                rate_28d_per_day=r28,
+                parent_hub_rate_per_day=f0_rate_day if "agiscorecard.com" in str(out_cand.get("attached_trafficked_hub") or "") else 0.0,
+                b_min=float(min_exposures),
+            )
+            arm_obj = (bandit_arms.get(str(out_cand.get("bandit_arm") or "")) or {}) if isinstance(bandit_arms, dict) else {}
+            est_rate = max(0.35, float(feas["estimated_daily_rate"]))
+            exp_usd_30d = round(est_rate * 30.0 * 0.03 * ticket_by_engine.get(eid, 29.0), 2)
+            vel = furnace_v3.score_action_ids_velocity(
+                action_id=str(out_cand.get("pain_id") or ""),
+                entity_id=eid,
+                expected_delta_usd_30d=exp_usd_30d,
+                expected_delta_stock=2.0 if act_kind == "distribution_or_stock" else 0.5,
+                daily_arrival_rate=est_rate,
+                b_min=float(min_exposures),
+                arm_alpha=float(arm_obj.get("alpha") or 1.5),
+                arm_beta=float(arm_obj.get("beta") or 1.5),
+            )
+            out_cand["ex_ante_feasibility"] = feas
+            out_cand["ids_velocity"] = vel
+            out_cand["ids_velocity_index"] = vel["ids_velocity_index"]
             accepted.append(out_cand)
         else:
             rej = dict(out_cand)
             rej["rejection_reason"] = reason
             rejected.append(rej)
 
-    accepted.sort(key=lambda x: float(x.get("cash_ev_score") or 0.0), reverse=True)
+    accepted.sort(
+        key=lambda x: (float(x.get("ids_velocity_index") or 0.0), float(x.get("cash_ev_score") or 0.0)),
+        reverse=True,
+    )
 
+    furnace_meta = furnace_v3.get_furnace_runtime_metadata()
     return {
-        "schema_version": 3,
-        "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_PAIN_MINER",
+        "schema_version": 4,
+        "engine_version": "EVERGREEN_FURNACE_V4_IDS_VELOCITY_PAIN_MINER",
+        "furnace_runtime": furnace_meta,
         "generated_at": now_iso,
         "min_expected_14d_human_exposures_gate": min_exposures,
         "accepted_count": len(accepted),

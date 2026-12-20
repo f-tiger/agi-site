@@ -195,7 +195,7 @@ def audit_schema_and_prompt_drift(
     issues: list[dict[str, str]] = []
 
     const_ver = str(charter.get("constitution_version") or "")
-    is_v30_plus = bool(re.search(r"V3\d", const_ver, re.I))
+    is_v30_plus = bool(const_ver and not re.search(r"\bV(?:1\d|2[0-8])\b", const_ver, re.I))
 
     pb_paradigm = str(playbook.get("governance_paradigm") or "")
     pb_id = str(playbook.get("playbook_id") or "")
@@ -681,10 +681,16 @@ def evaluate_watchdog(
     ratchet_ok = bool(ratchet_doc.get("ok", True))
     pain_doc = rsi_pain_ledger or {}
     ranked_pains = pain_doc.get("ranked_pains") if isinstance(pain_doc.get("ranked_pains"), list) else []
+    rsi_mem = _read_json(os.path.join(ROOT, "data", "rsi-company", "rsi-memory.json"))
+    v3_gates = (rsi_mem.get("v3_furnace_gates") or {}) if isinstance(rsi_mem, dict) else {}
+    seq_chk = (v3_gates.get("sequential_bet_checkpoints") or {}) if isinstance(v3_gates, dict) else {}
     rsi_summary = {
         "ratchet_ok": ratchet_ok,
         "ratchet_checked_rules": int(ratchet_doc.get("total") or ratchet_doc.get("checked_rules") or 0),
         "ratchet_failures": ratchet_doc.get("failures") or [],
+        "furnace_runtime": v3_gates.get("runtime_loader") or {},
+        "early_stop_futility_bets": seq_chk.get("futility_stop_bet_ids") or [],
+        "early_abort_zero_arrival_bets": seq_chk.get("zero_arrival_abort_bet_ids") or [],
         "top_1_pain_id": ranked_pains[0].get("pain_id") if ranked_pains and isinstance(ranked_pains[0], dict) else None,
         "resolved_in_code_count": len(pain_doc.get("resolved_in_code") or []),
         "deferred_cooldown_count": len(pain_doc.get("deferred_open_bet_cooldown") or []),
