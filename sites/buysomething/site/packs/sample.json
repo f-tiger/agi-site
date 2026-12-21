@@ -14,7 +14,7 @@
    },
    "request_recurrence": {
     "days": 1,
-    "first": "2026-12-05",
+    "first": "2026-12-21",
     "last": "2026-12-21",
     "subreddit": null,
     "reddit_search": "https://www.reddit.com/search/?q=vegetable+chopper"
@@ -74,38 +74,38 @@
     "query": "vegetable chopper",
     "geo": "US",
     "points": [
-     61.0,
-     51.0,
-     37.0,
-     48.0,
-     35.0,
-     0.0,
-     0.0,
-     51.0,
-     0.0,
-     38.0,
-     32.0,
-     47.0,
-     55.0,
-     42.0,
-     58.0,
-     40.0,
-     41.0,
-     41.0,
-     0.0,
-     37.0,
-     0.0,
-     48.0,
-     44.0,
-     47.0,
-     41.0,
-     0.0,
-     68.0,
      100.0,
+     0.0,
+     78.0,
+     33.0,
+     40.0,
+     48.0,
+     53.0,
+     41.0,
+     0.0,
+     39.0,
+     38.0,
+     42.0,
+     31.0,
+     32.0,
+     43.0,
+     0.0,
+     42.0,
+     0.0,
+     0.0,
+     45.0,
+     59.0,
      73.0,
-     49.0
+     76.0,
+     76.0,
+     35.0,
+     56.0,
+     38.0,
+     54.0,
+     52.0,
+     47.0
     ],
-    "momentum": 0.846,
+    "momentum": 0.159,
     "label": "rising"
    }
   },
@@ -132,11 +132,9 @@
     "vegetable chopper",
     "slicer"
    ],
-   "as_of": "2026-12-20"
+   "as_of": "2026-12-21"
   },
   "evidence_dates": [
-   "2026-12-05",
-   "2026-12-20",
    "2026-12-21"
   ],
   "our_take": [
@@ -144,7 +142,7 @@
    "First-order goods cash estimate: $4,000 at MOQ 1000 (before duty, freight, lab testing, and inspection).",
    "1688 Chinese factory search keyword: 多功能切菜器 切丁 · compliance difficulty: low.",
    "USITC candidate HTS 8210.00.00 general rate 3.7% (as of 2026-12-05).",
-   "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-21."
   ],
   "honesty": [
    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",

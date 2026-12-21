@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-05",
+ "fetched": "2026-12-21",
  "seeds": {
   "electric spin scrubber": {
    "auto": [
@@ -643,38 +643,44 @@
    "fetched": "2026-11-19"
   },
   "pet water fountain": {
-   "auto": [
-    "pet water fountain",
-    "pet water fountain filters",
-    "pet water fountain stainless steel",
-    "pet water fountain nearby",
-    "pet water fountain filter replacement",
-    "pet water fountain with uv sterilization",
-    "pet water fountain near me",
-    "pet water fountain instructions",
-    "pet water fountain five below",
-    "pet water fountain pump"
+   "rising": [
+    {
+     "q": "selene pets water fountain",
+     "v": 57450
+    },
+    {
+     "q": "pet store near me",
+     "v": 38550
+    },
+    {
+     "q": "hapaw cat water fountain",
+     "v": 33150
+    },
+    {
+     "q": "selene water fountain",
+     "v": 90
+    },
+    {
+     "q": "selene pet water fountain",
+     "v": 80
+    },
+    {
+     "q": "pet libro",
+     "v": 50
+    }
    ],
-   "rising": [],
-   "source": "autocomplete-diff",
-   "fetched": "2026-11-20"
+   "source": "related-queries",
+   "fetched": "2026-12-21"
   },
   "automatic pet feeder camera": {
-   "auto": [
-    "automatic pet feeder camera",
-    "automatic cat feeder camera",
-    "automatic dog feeder camera",
-    "automatic cat feeder camera reddit",
-    "automatic pet feeder with camera nearby",
-    "automatic pet feeder with camera australia",
-    "automatic pet feeder wifi camera",
-    "automatic pet feeder with camera near me",
-    "automatic pet feeder with camera bunnings",
-    "automatic pet feeder with camera amazon"
+   "rising": [
+    {
+     "q": "automatic cat feeder",
+     "v": 50
+    }
    ],
-   "rising": [],
-   "source": "autocomplete-diff",
-   "fetched": "2026-11-21"
+   "source": "related-queries",
+   "fetched": "2026-12-21"
   },
   "self cleaning litter box": {
    "rising": [

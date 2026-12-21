@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "site": "buysomething",
   "product": "TradeTwin AI B2B Exporter Vertical Playbooks",
   "auto_expand_policy": {
@@ -226,7 +226,7 @@
     {
       "slug": "tradetwin/cleanroom-hepa-filtration",
       "working_title": "EN 1822 H14/U15 / ISO 29463 Semiconductor & Datacenter Cleanroom Gel-Seal HEPA Cassettes & EC FFUs: Schema & CBP Duty Guide",
-      "status": "verified_ready",
+      "status": "built",
       "verified_at": "2026-12-01",
       "hts_chapters": [
         "84"
@@ -240,7 +240,9 @@
         "section 301",
         "section 232"
       ],
-      "next_action": "Eligible for unattended daily promotion by auto_expand_tradetwin.py upon Federal Register / §301 signal check."
+      "built_at": "2026-12-21",
+      "promoted_by_auto_expand_at": "2026-12-21",
+      "promoted_signal": "Federal Register (2026-12-16): Notice of Determination in the Section 301 Investigation of Acts, Policies, and Practices of Mexico Relating t"
     },
     {
       "slug": "tradetwin/hydraulic-cylinders-manifolds",
