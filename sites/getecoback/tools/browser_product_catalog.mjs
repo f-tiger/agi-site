@@ -95,15 +95,16 @@ async function checkWindowTikTokCampaign(browser){
    if(mode==='opted-out')localStorage.setItem('fleet_ga4_choice_v1','denied');
   },mode);
   const page=await context.newPage();
+  const excludedMode=['no-script','opted-out','probe','dnt','gpc'].includes(mode);
   const query=mode==='untagged'?'':campaign+(mode==='probe'?'&__probe=1':'');
-  const guideView=noScript?null:waitForEvent(page,'page_view');
+  const guideView=excludedMode?null:waitForEvent(page,'page_view');
   await page.goto(origin+guide+query+answer);
   if(guideView){
    const request=await guideView;
    assert.equal(JSON.parse(request.postData()).window_tiktok_entry,mode==='tagged'?true:undefined);
    assert.equal((await request.allHeaders()).referer,origin+guide+query);
   }
-  const productView=noScript?null:waitForEvent(page,'page_view');
+  const productView=excludedMode?null:waitForEvent(page,'page_view');
   const entry=page.locator('[data-window-width-open]');
   assert.equal(await entry.getAttribute('href'),product);
   await entry.click();
@@ -137,6 +138,9 @@ async function checkWindowTikTokCampaign(browser){
    await page.waitForTimeout(100);
    assert.equal(events.filter(event=>event.n==='eco_window_width_check').length,mode==='tagged'?1:0);
    assert.equal(events.filter(event=>event.n==='page_view').length,2);
+  }else if(!noScript){
+   await page.waitForTimeout(150);
+   assert.deepEqual(events,[],'Privacy-excluded mode emitted /api/ev beacon: '+mode);
   }else{
    assert(await page.getByRole('region',{name:'Düsenbreiten der deutschen Fenstersauger-Pakete'}).isVisible());
    assert.deepEqual(events,[]);
@@ -179,7 +183,8 @@ async function checkCellarEntry(browser) {
   const documentURL=origin+pagePath+query;
   const arrivalURL=documentURL+(mode==='wrong-fragment'?otherHash:modelHash);
   const isTagged=['tagged','other-model'].includes(mode);
-  const view=noScript?null:waitForEvent(page,'page_view');
+  const excludedMode=['no-script','opted-out','probe'].includes(mode);
+  const view=excludedMode?null:waitForEvent(page,'page_view');
   await page.goto(arrivalURL);
   const firstModel=page.locator('.dc-card').filter({has:page.locator(modelHash)});
   if(noScript){
@@ -202,7 +207,7 @@ async function checkCellarEntry(browser) {
   await page.locator('#eb-models a[href="'+destination+'"]').first().click();
   await page.waitForURL(documentURL+destination);
   const merchantCard=mode==='other-model'?page.locator('.dc-card').filter({has:page.locator(otherHash)}):firstModel;
-  const click=noScript?null:waitForEvent(page,'affiliate_click');
+  const click=excludedMode?null:waitForEvent(page,'affiliate_click');
   const expectedMerchant=mode==='other-model'?otherSearch:modelSearch;
   const outgoing=context.waitForEvent('requestfailed',{predicate:request=>request.url()===expectedMerchant,timeout:10000});
   await merchantCard.locator('a[rel~=sponsored]').click();
@@ -213,7 +218,8 @@ async function checkCellarEntry(browser) {
    assert.equal(body.m.link_url,expectedMerchant);
    assert.equal((await request.allHeaders()).referer,documentURL);
   }else{
-   assert.equal(eventRequests,0,'No-script navigation emitted an event');
+   await page.waitForTimeout(150);
+   assert.equal(eventRequests,0,'Excluded mode emitted an event: '+mode);
   }
   assert.deepEqual(merchants,[expectedMerchant],mode+' merchant intercepted');
   cases.push({mode,markedArrival:isTagged,markedClick:mode==='tagged',intercepted:merchants.length});
@@ -245,7 +251,9 @@ async function checkN90Entry(browser) {
   const page=await context.newPage();
   const documentURL=origin+n90Entry.page+(mode==='untagged'?'':n90Entry.query)+(mode==='extra-query'?'&extra=1':'');
   const initialFragment=mode==='wrong-fragment'?'#alternativen':n90Entry.fragment;
-  const arrival=noScript?null:waitForEvent(page,'page_view');
+  const excludedArrival=['no-script','opted-out','dnt','gpc','webdriver'].includes(mode);
+  const excludedClick=excludedArrival||mode==='revoked';
+  const arrival=excludedArrival?null:waitForEvent(page,'page_view');
   await page.goto(documentURL+initialFragment);
   assert.equal(await page.locator(n90Entry.fragment).count(),1);
   if(arrival){
@@ -262,6 +270,7 @@ async function checkN90Entry(browser) {
    assert.equal(JSON.parse((await unrelated).postData()).mcp_n90_entry,undefined);
   }
   if(mode==='revoked')await page.evaluate(()=>localStorage.setItem('fleet_ga4_choice_v1','denied'));
+  const eventsBeforeClick=eventRequests;
   const followsCostOffer=mode==='tagged'||noScript;
   const laterFragment=followsCostOffer?'#n90-angebot':mode==='wrong-fragment'?n90Entry.fragment:'#alternativen';
   const offerJump=page.locator('#n90-kosten-kaufcheck a[href="#n90-angebot"]');
@@ -271,7 +280,7 @@ async function checkN90Entry(browser) {
   const product=mode==='other-model'?otherModel:n90Entry.product_url;
   const link=mode==='other-model'?page.locator('table a[href="'+otherModel+'"]'):page.locator('.cta-box a[href="'+product+'"]');
   assert.equal(await link.count(),1);
-  const click=noScript?null:waitForEvent(page,'affiliate_click');
+  const click=excludedClick?null:waitForEvent(page,'affiliate_click');
   const merchant=context.waitForEvent('requestfailed',{predicate:request=>request.url()===product,timeout:10000});
   await link.click();
   await merchant;
@@ -283,7 +292,8 @@ async function checkN90Entry(browser) {
    assert.equal((await request.allHeaders()).referer,documentURL);
    assert.ok(!JSON.stringify(body).includes('mcp_entry='),mode+' click query in payload');
   }else{
-   assert.equal(eventRequests,0,'N90 no-script emitted a beacon');
+   await page.waitForTimeout(150);
+   assert.equal(eventRequests,mode==='revoked'?eventsBeforeClick:0,'N90 excluded mode emitted a beacon: '+mode);
   }
   assert.deepEqual(merchants,[product]);
   cases.push(mode);
@@ -740,7 +750,11 @@ async function checkCatalog(browser){
  const windowEntryCases=[];
  for(const mode of ['tagged','wrong-fragment','opted-out']){
   const context=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:'block'});
-  await context.route('**/*',route=>localCatalogue(route));
+  let eventRequests=0;
+  await context.route('**/*',route=>{
+   if(route.request().url()===origin+'/api/ev'&&route.request().method()==='POST')eventRequests++;
+   return localCatalogue(route);
+  });
   await context.addInitScript(optedOut=>{
    // Exercise a normal browser's click with all external requests intercepted.
    Object.defineProperty(navigator,'webdriver',{get:()=>false});
@@ -748,20 +762,28 @@ async function checkCatalog(browser){
   },mode==='opted-out');
   const page=await context.newPage();
   const entry=mode==='wrong-fragment'?WINDOW_ENTRY_DOCUMENT+'#fenstersauger-belege':WINDOW_ENTRY_URL;
-  const view=waitForEvent(page,'page_view');
+  const view=mode==='opted-out'?null:waitForEvent(page,'page_view');
   await page.goto(entry);
-  const first=await view;
   const expectedMarker=mode==='tagged'?true:undefined;
-  assert.equal(JSON.parse(first.postData()).mcp_window_entry,expectedMarker);
-  assert.equal((await first.allHeaders()).referer,WINDOW_ENTRY_DOCUMENT);
+  if(view){
+   const first=await view;
+   assert.equal(JSON.parse(first.postData()).mcp_window_entry,expectedMarker);
+   assert.equal((await first.allHeaders()).referer,WINDOW_ENTRY_DOCUMENT);
+  }
   const modelClickAvailable=expected.some(product=>product.id==='bosch-glassvac-set');
   if(modelClickAvailable){
    await page.locator('#fenstersauger-belege a[href="#produkt-bosch-glassvac-set"]').click();
-   const click=waitForEvent(page,'affiliate_click');
+   const click=mode==='opted-out'?null:waitForEvent(page,'affiliate_click');
    await page.locator('#produkt-bosch-glassvac-set a[rel~=sponsored]').click();
-   const request=await click;
-   assert.equal(JSON.parse(request.postData()).mcp_window_entry,expectedMarker);
-   assert.equal((await request.allHeaders()).referer,WINDOW_ENTRY_DOCUMENT);
+   if(click){
+    const request=await click;
+    assert.equal(JSON.parse(request.postData()).mcp_window_entry,expectedMarker);
+    assert.equal((await request.allHeaders()).referer,WINDOW_ENTRY_DOCUMENT);
+   }
+  }
+  if(mode==='opted-out'){
+   await page.waitForTimeout(150);
+   assert.equal(eventRequests,0,'windowEntry opted-out emitted /api/ev beacon');
   }
   await context.close();
   windowEntryCases.push({mode,modelClickAvailable});
@@ -770,9 +792,10 @@ async function checkCatalog(browser){
  const portasplitDocument=origin+portasplitEntry.page+portasplitEntry.query;
  for(const mode of ['tagged','wrong-fragment','untagged','opted-out']){
   const context=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:'block'});
-  let blockedMerchant=0;
+  let blockedMerchant=0,eventRequests=0;
   await context.route('**/*',route=>{
    if(new URL(route.request().url()).hostname==='www.amazon.de')blockedMerchant++;
+   if(route.request().url()===origin+'/api/ev'&&route.request().method()==='POST')eventRequests++;
    return localCatalogue(route);
   });
   await context.addInitScript(optedOut=>{
@@ -782,24 +805,31 @@ async function checkCatalog(browser){
   const page=await context.newPage();
   const document=mode==='untagged'?origin+portasplitEntry.page:portasplitDocument;
   const fragment=mode==='wrong-fragment'?'#option-1-clima-butler':portasplitEntry.fragment;
-  const view=waitForEvent(page,'page_view');
+  const view=mode==='opted-out'?null:waitForEvent(page,'page_view');
   await page.goto(document+fragment);
-  const arrival=await view;
   const expectedMarker=mode==='tagged'?true:undefined;
-  assert.equal(JSON.parse(arrival.postData()).mcp_portasplit_entry,expectedMarker,mode);
-  assert.equal((await arrival.allHeaders()).referer,document);
+  if(view){
+   const arrival=await view;
+   assert.equal(JSON.parse(arrival.postData()).mcp_portasplit_entry,expectedMarker,mode);
+   assert.equal((await arrival.allHeaders()).referer,document);
+  }
 
   const secondFragment=mode==='wrong-fragment'?portasplitEntry.fragment:'#option-2-remko';
   await page.locator('nav[aria-label="Inhaltsverzeichnis"] a[href="'+secondFragment+'"]').click();
   await page.waitForURL(url=>url.hash===secondFragment);
-  const click=waitForEvent(page,'affiliate_click');
+  const click=mode==='opted-out'?null:waitForEvent(page,'affiliate_click');
   await page.getByRole('link',{name:'Anzeige: Originale Midea PortaSplit auf Amazon.de prüfen',exact:true}).click();
-  const request=await click;
-  const payload=JSON.parse(request.postData());
-  const merchant=new URL(payload.m.link_url);
-  assert.equal(payload.mcp_portasplit_entry,expectedMarker,mode);
-  assert.equal((await request.allHeaders()).referer,document);
-  assert.equal(merchant.href,portasplitEntry.product_url);
+  if(click){
+   const request=await click;
+   const payload=JSON.parse(request.postData());
+   const merchant=new URL(payload.m.link_url);
+   assert.equal(payload.mcp_portasplit_entry,expectedMarker,mode);
+   assert.equal((await request.allHeaders()).referer,document);
+   assert.equal(merchant.href,portasplitEntry.product_url);
+  }else{
+   await page.waitForTimeout(150);
+   assert.equal(eventRequests,0,'portasplitEntry opted-out emitted /api/ev beacon');
+  }
   assert.equal(blockedMerchant,1,mode);
   await context.close();
   portasplitEntryCases.push({mode,marker:expectedMarker??false});
