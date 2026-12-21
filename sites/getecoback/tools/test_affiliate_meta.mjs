@@ -470,5 +470,5 @@ test('laundry MCP arrivals require the exact document, trusted visit and one fix
     assert.equal(event.mcp_laundry_entry,href===entry?true:undefined);
   }
   for(const privacy of [{webdriver:true},{doNotTrack:'1'},{globalPrivacyControl:true},{denied:true}])
-    assert.equal((await visit(entry,privacy))[0].mcp_laundry_entry,undefined);
+    assert.deepEqual(await visit(entry,privacy),[]);
 });

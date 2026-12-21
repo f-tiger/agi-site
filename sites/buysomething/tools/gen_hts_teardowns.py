@@ -711,7 +711,7 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
 def sync_sitemap_hts(raw_xml: str, records: list[dict[str, Any]]) -> str:
     block_lines = [
         "  <!-- hts-teardowns-sitemap:start -->",
-        f"  <url><loc>https://source.agiscorecard.com/hts</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+        f"  <url><loc>https://source.agiscorecard.com/hts/</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
     ]
     for r in records:
         block_lines.append(
