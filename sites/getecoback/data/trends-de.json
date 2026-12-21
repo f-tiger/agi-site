@@ -1,55 +1,56 @@
 {
  "ok": true,
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "source": "https://trends.google.com/trending/rss?geo=DE",
- "matched": [],
+ "matched": [
+  {
+   "title": "energiewende in deutschland",
+   "traffic": "100+"
+  }
+ ],
  "top": [
   {
-   "title": "gençlerbirliği – çorum fk",
-   "traffic": "200+"
-  },
-  {
-   "title": "sat.1-frühstücksfernsehen",
-   "traffic": "200+"
-  },
-  {
-   "title": "tadej pogačar",
-   "traffic": "100+"
-  },
-  {
-   "title": "gesundbrunnen",
+   "title": "omar marmoush",
    "traffic": "2000+"
   },
   {
-   "title": "dandadan",
+   "title": "christopher nkunku",
    "traffic": "200+"
   },
   {
-   "title": "niall horan",
+   "title": "löwen frankfurt",
+   "traffic": "200+"
+  },
+  {
+   "title": "rechenzentrum",
    "traffic": "100+"
   },
   {
-   "title": "kai ebel",
-   "traffic": "200+"
-  },
-  {
-   "title": "fc magdeburg siegmund",
+   "title": "tobias pankow bauer sucht frau",
    "traffic": "10000+"
   },
   {
-   "title": "krim-brücke",
+   "title": "hamburg hauptbahnhof",
+   "traffic": "200+"
+  },
+  {
+   "title": "andreas schicker",
+   "traffic": "200+"
+  },
+  {
+   "title": "gta online",
    "traffic": "2000+"
   },
   {
-   "title": "luise bähr bergretter ausstieg",
-   "traffic": "1000+"
+   "title": "energiewende in deutschland",
+   "traffic": "100+"
+  },
+  {
+   "title": "verlässt felix von jascheroff gzsz",
+   "traffic": "500+"
   }
  ],
  "history": [
-  {
-   "d": "2026-12-06",
-   "matched": []
-  },
   {
    "d": "2026-12-07",
    "matched": []
@@ -107,6 +108,12 @@
   {
    "d": "2026-12-20",
    "matched": []
+  },
+  {
+   "d": "2026-12-21",
+   "matched": [
+    "energiewende in deutschland"
+   ]
   }
  ]
 }
