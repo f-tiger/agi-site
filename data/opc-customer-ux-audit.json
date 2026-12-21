@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T06:00:46.355Z",
+  "generated_at": "2026-12-21T23:12:08.899Z",
   "mode": "live",
   "probe_status": "ok",
   "viewports_tested": [
@@ -12,7 +12,7 @@
   "counts": {
     "p0_critical": 0,
     "p1_high": 0,
-    "p2_medium": 0
+    "p2_medium": 2
   },
   "issues": [
     {
@@ -32,6 +32,38 @@
       "viewport": "all",
       "summary": "scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified",
       "detail": null
+    },
+    {
+      "severity": "P2",
+      "code": "UNDERSIZED_TAP_TARGET",
+      "site": "baipiaoji.com",
+      "pageId": "submit_zh",
+      "viewport": "mobile_web",
+      "summary": "1 primary control(s) shorter than 42px on mobile_web",
+      "detail": [
+        {
+          "tag": "a",
+          "cls": "",
+          "text": "前往 Creem 自助结账页 →",
+          "height": 14
+        }
+      ]
+    },
+    {
+      "severity": "P2",
+      "code": "UNDERSIZED_TAP_TARGET",
+      "site": "baipiaoji.com",
+      "pageId": "submit_zh",
+      "viewport": "app_webview_360",
+      "summary": "1 primary control(s) shorter than 42px on app_webview_360",
+      "detail": [
+        {
+          "tag": "a",
+          "cls": "",
+          "text": "前往 Creem 自助结账页 →",
+          "height": 14
+        }
+      ]
     }
   ],
   "results": [
@@ -360,7 +392,7 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 7360,
+        "pageHeightPx": 7379,
         "firstScreenHeightRatio": 9.1,
         "headerHeightPx": 65,
         "headerLinkCount": 4,
@@ -404,7 +436,7 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 7632,
+        "pageHeightPx": 7651,
         "firstScreenHeightRatio": 10.3,
         "headerHeightPx": 63,
         "headerLinkCount": 4,
@@ -448,7 +480,7 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 13115,
+        "pageHeightPx": 13160,
         "firstScreenHeightRatio": 14.6,
         "headerHeightPx": 69,
         "headerLinkCount": 11,
@@ -492,7 +524,7 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 38643,
+        "pageHeightPx": 38688,
         "firstScreenHeightRatio": 47.6,
         "headerHeightPx": 65,
         "headerLinkCount": 4,
@@ -536,8 +568,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 39324,
-        "firstScreenHeightRatio": 53.1,
+        "pageHeightPx": 39345,
+        "firstScreenHeightRatio": 53.2,
         "headerHeightPx": 63,
         "headerLinkCount": 4,
         "headerExternalLeaks": [],
@@ -712,43 +744,12 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 2365,
+        "pageHeightPx": 2381,
         "firstScreenHeightRatio": 2.6,
         "headerHeightPx": 69,
         "headerLinkCount": 11,
         "headerExternalLeaks": [],
-        "iosZoomInputs": [
-          {
-            "tag": "input",
-            "id": "",
-            "name": "name",
-            "fontSize": 14
-          },
-          {
-            "tag": "input",
-            "id": "",
-            "name": "url",
-            "fontSize": 14
-          },
-          {
-            "tag": "input",
-            "id": "",
-            "name": "source_url",
-            "fontSize": 14
-          },
-          {
-            "tag": "textarea",
-            "id": "",
-            "name": "note",
-            "fontSize": 14
-          },
-          {
-            "tag": "input",
-            "id": "",
-            "name": "email",
-            "fontSize": 14
-          }
-        ],
+        "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
         "undersizedTargetsSample": [],
         "monetizedSolidButtons": 2,
@@ -757,7 +758,7 @@
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 47,
+        "visibleLinksOutsideDetails": 48,
         "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
@@ -787,21 +788,28 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 4922,
-        "firstScreenHeightRatio": 6.1,
+        "pageHeightPx": 4890,
+        "firstScreenHeightRatio": 6,
         "headerHeightPx": 65,
         "headerLinkCount": 4,
         "headerExternalLeaks": [],
         "iosZoomInputs": [],
-        "undersizedTargetsCount": 0,
-        "undersizedTargetsSample": [],
+        "undersizedTargetsCount": 1,
+        "undersizedTargetsSample": [
+          {
+            "tag": "a",
+            "cls": "",
+            "text": "前往 Creem 自助结账页 →",
+            "height": 14
+          }
+        ],
         "monetizedSolidButtons": 2,
         "internalSolidButtons": 4,
         "gridOrphanGaps": [],
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 40,
+        "visibleLinksOutsideDetails": 41,
         "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
@@ -812,7 +820,24 @@
         "brokenImages": 0
       },
       "screenshotPath": null,
-      "issues": []
+      "issues": [
+        {
+          "severity": "P2",
+          "code": "UNDERSIZED_TAP_TARGET",
+          "site": "baipiaoji.com",
+          "pageId": "submit_zh",
+          "viewport": "mobile_web",
+          "summary": "1 primary control(s) shorter than 42px on mobile_web",
+          "detail": [
+            {
+              "tag": "a",
+              "cls": "",
+              "text": "前往 Creem 自助结账页 →",
+              "height": 14
+            }
+          ]
+        }
+      ]
     },
     {
       "site": "baipiaoji.com",
@@ -831,21 +856,28 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 4960,
+        "pageHeightPx": 4977,
         "firstScreenHeightRatio": 6.7,
         "headerHeightPx": 63,
         "headerLinkCount": 4,
         "headerExternalLeaks": [],
         "iosZoomInputs": [],
-        "undersizedTargetsCount": 0,
-        "undersizedTargetsSample": [],
+        "undersizedTargetsCount": 1,
+        "undersizedTargetsSample": [
+          {
+            "tag": "a",
+            "cls": "",
+            "text": "前往 Creem 自助结账页 →",
+            "height": 14
+          }
+        ],
         "monetizedSolidButtons": 2,
         "internalSolidButtons": 4,
         "gridOrphanGaps": [],
         "giantEmptyBoxes": [],
         "overflowingTables": [],
         "tinyScaledSvgs": [],
-        "visibleLinksOutsideDetails": 40,
+        "visibleLinksOutsideDetails": 41,
         "detailsCount": 1,
         "h1Count": 1,
         "hasTitle": true,
@@ -856,7 +888,24 @@
         "brokenImages": 0
       },
       "screenshotPath": null,
-      "issues": []
+      "issues": [
+        {
+          "severity": "P2",
+          "code": "UNDERSIZED_TAP_TARGET",
+          "site": "baipiaoji.com",
+          "pageId": "submit_zh",
+          "viewport": "app_webview_360",
+          "summary": "1 primary control(s) shorter than 42px on app_webview_360",
+          "detail": [
+            {
+              "tag": "a",
+              "cls": "",
+              "text": "前往 Creem 自助结账页 →",
+              "height": 14
+            }
+          ]
+        }
+      ]
     },
     {
       "site": "agiscorecard.com",
@@ -875,8 +924,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 10103,
-        "firstScreenHeightRatio": 11.2,
+        "pageHeightPx": 10137,
+        "firstScreenHeightRatio": 11.3,
         "headerHeightPx": 73,
         "headerLinkCount": 9,
         "headerExternalLeaks": [],
@@ -919,8 +968,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 17737,
-        "firstScreenHeightRatio": 21.8,
+        "pageHeightPx": 17851,
+        "firstScreenHeightRatio": 22,
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
@@ -963,8 +1012,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 17993,
-        "firstScreenHeightRatio": 24.3,
+        "pageHeightPx": 18081,
+        "firstScreenHeightRatio": 24.4,
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
@@ -1007,8 +1056,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 6060,
-        "firstScreenHeightRatio": 6.7,
+        "pageHeightPx": 6094,
+        "firstScreenHeightRatio": 6.8,
         "headerHeightPx": 73,
         "headerLinkCount": 9,
         "headerExternalLeaks": [],
@@ -1051,8 +1100,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 8518,
-        "firstScreenHeightRatio": 10.5,
+        "pageHeightPx": 8632,
+        "firstScreenHeightRatio": 10.6,
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
@@ -1095,8 +1144,8 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 8672,
-        "firstScreenHeightRatio": 11.7,
+        "pageHeightPx": 8760,
+        "firstScreenHeightRatio": 11.8,
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],

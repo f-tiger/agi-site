@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-21T15:41:44Z",
-  "severity": "RED",
-  "moss_wakeup_recommended": true,
-  "emergency_takeover_authorized": true,
+  "generated_at": "2026-12-21T23:13:44Z",
+  "severity": "YELLOW",
+  "moss_wakeup_recommended": false,
+  "emergency_takeover_authorized": false,
   "summary_reasons": [
-    "INFRA_P0: fatal_rail=False, verify_fail=0, d1=158.9%"
+    "FAILED_WORKFLOWS:1"
   ],
   "constitution_check": {
     "valid": true,
@@ -21,18 +21,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-21T15:41:40Z",
-        "age_hours": 0.0,
+        "last_seen_utc": "2026-12-21T15:58:57Z",
+        "age_hours": 7.25,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-21T14:14:54Z",
-        "age_hours": 1.45,
+        "age_hours": 8.98,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-20T23:13:10Z",
-        "age_hours": 16.48,
+        "age_hours": 24.01,
         "status": "HEALTHY"
       }
     },
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 4.47,
+    "combat_desk_age_hours": 12.01,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.3d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -109,36 +109,70 @@
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
     "live_verify_ok": true,
-    "d1_steady_pct": 158.9,
-    "d1_hard_quota_p0": true,
+    "d1_steady_pct": 70.1,
+    "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": false,
-      "failed_workflows": []
+      "checked": true,
+      "agi_site": {
+        "checked": true,
+        "workflows_checked": 8,
+        "failed_workflows": [
+          {
+            "repo": "f-tiger/agi-site",
+            "workflow": "fleet-heartbeat.yml",
+            "created_at": "2026-12-21T17:25:42Z",
+            "url": "https://github.com/f-tiger/agi-site/actions/runs/50857627660"
+          }
+        ]
+      },
+      "siteready_ai": {
+        "checked": true,
+        "workflows_checked": 2,
+        "cloud_private": {
+          "checked": false,
+          "workflows_checked": 0,
+          "failed_workflows": []
+        },
+        "oss": {
+          "checked": true,
+          "workflows_checked": 2,
+          "failed_workflows": []
+        },
+        "failed_workflows": []
+      },
+      "failed_workflows": [
+        {
+          "repo": "f-tiger/agi-site",
+          "workflow": "fleet-heartbeat.yml",
+          "created_at": "2026-12-21T17:25:42Z",
+          "url": "https://github.com/f-tiger/agi-site/actions/runs/50857627660"
+        }
+      ]
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-21T15:41:36Z",
+    "generated_at": "2026-12-21T23:13:39Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
-    "p1_high": 3,
+    "p1_high": 5,
     "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 48,
+    "ratchet_checked_rules": 50,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
-      "source_mode": "live_sibling_git:30f17b4f1065",
-      "version": "0.3.0",
-      "commit_sha": "30f17b4f1065ebed03c08a484be9e2e3efd05b46"
+      "source_mode": "embedded_v4_fallback",
+      "version": "0.3.0-embedded-v4",
+      "commit_sha": null
     },
     "early_stop_futility_bets": [
       "tds-aggregate-cache-d1-1223"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 8,
-    "deferred_cooldown_count": 1
+    "resolved_in_code_count": 7,
+    "deferred_cooldown_count": 2
   }
 }

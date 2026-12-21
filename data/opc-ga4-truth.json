@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T16:01:57Z",
+  "generated_at": "2026-12-21T23:13:36Z",
   "status": "success",
   "window": {
     "yesterday": "yesterday..yesterday",
@@ -16,7 +16,7 @@
     "curr_7d_fleet_external_engaged": 38,
     "prev_7d_fleet_external_engaged": 60,
     "fleet_wow_engaged_delta_pct": -36.7,
-    "residual_direct_win1920_users_28d": 577,
+    "residual_direct_win1920_users_28d": 580,
     "bpj_affiliate_links_wired": 0,
     "bpj_total_tools": 700,
     "ranking_by_expected_usd": [
@@ -53,8 +53,8 @@
         "ext_engaged_7d": 15,
         "ext_engaged_28d": 126,
         "google_organic_users": 4,
-        "expected_monthly_usd": 0.48,
-        "p_30d_ge1_pct": 3.2
+        "expected_monthly_usd": 0.54,
+        "p_30d_ge1_pct": 3.5
       },
       {
         "engine_id": "E3_thedollscout_us",
@@ -182,9 +182,10 @@
         ],
         "primary_source": "(not set)",
         "commercial_events_28d": {
-          "click_tool": 3
+          "click_tool": 3,
+          "quota_vendor_outbound": 2
         },
-        "commercial_action_count_28d": 3
+        "commercial_action_count_28d": 5
       },
       {
         "engine_id": "E4_buysomething_sourceradar",
@@ -250,9 +251,10 @@
         ],
         "primary_source": "cn.bing.com / referral",
         "commercial_events_28d": {
-          "click_tool": 2
+          "click_tool": 2,
+          "quota_vendor_outbound": 2
         },
-        "commercial_action_count_28d": 2
+        "commercial_action_count_28d": 4
       },
       {
         "engine_id": "F0_agiscorecard_feeder",
@@ -737,8 +739,8 @@
         "www.getecoback.com"
       ],
       "cookieless_consent_mode": false,
-      "raw_28d_users": 457,
-      "strict_28d_users": 156,
+      "raw_28d_users": 458,
+      "strict_28d_users": 157,
       "external_yesterday": {
         "activeUsers": 0,
         "engagedSessions": 0,
@@ -824,7 +826,7 @@
         "engagedSessions": 0
       },
       "direct_win1920_bot_cluster_28d": {
-        "activeUsers": 79,
+        "activeUsers": 80,
         "engagedSessions": 0,
         "avgEngagementSeconds": 0.2
       },
@@ -2088,8 +2090,8 @@
         "www.thedollscout.com"
       ],
       "cookieless_consent_mode": false,
-      "raw_28d_users": 256,
-      "strict_28d_users": 152,
+      "raw_28d_users": 258,
+      "strict_28d_users": 153,
       "external_yesterday": {
         "activeUsers": 1,
         "engagedSessions": 0,
@@ -2182,7 +2184,7 @@
         "engagedSessions": 17
       },
       "direct_win1920_bot_cluster_28d": {
-        "activeUsers": 95,
+        "activeUsers": 96,
         "engagedSessions": 1,
         "avgEngagementSeconds": 1.9
       },
@@ -3017,8 +3019,8 @@
         "www.baipiaoji.com"
       ],
       "cookieless_consent_mode": false,
-      "raw_28d_users": 8188,
-      "strict_28d_users": 1016,
+      "raw_28d_users": 8194,
+      "strict_28d_users": 1022,
       "external_yesterday": {
         "activeUsers": 7,
         "engagedSessions": 4,
@@ -3493,9 +3495,10 @@
           ],
           "primary_source": "(not set)",
           "commercial_events_28d": {
-            "click_tool": 3
+            "click_tool": 3,
+            "quota_vendor_outbound": 2
           },
-          "commercial_action_count_28d": 3
+          "commercial_action_count_28d": 5
         },
         {
           "engine_id": "E5_baipiaoji",
@@ -3516,9 +3519,10 @@
           ],
           "primary_source": "cn.bing.com / referral",
           "commercial_events_28d": {
-            "click_tool": 2
+            "click_tool": 2,
+            "quota_vendor_outbound": 2
           },
-          "commercial_action_count_28d": 2
+          "commercial_action_count_28d": 4
         },
         {
           "engine_id": "E5_baipiaoji",
@@ -3669,14 +3673,15 @@
       },
       "commercial_events_28d": {
         "click_tool": 16,
-        "tool_submit_verified": 19
+        "tool_submit_verified": 21,
+        "quota_vendor_outbound": 6
       },
       "conversion_forecast": {
         "model": "bpj_dual_path_bayesian",
-        "expected_orders_30d": 0.032,
-        "p_ge1_order_30d_pct": 3.2,
-        "p_ge1_order_90d_pct": 9.2,
-        "expected_monthly_usd": 0.48,
+        "expected_orders_30d": 0.036,
+        "p_ge1_order_30d_pct": 3.5,
+        "p_ge1_order_90d_pct": 10.2,
+        "expected_monthly_usd": 0.54,
         "note": "Sponsor 0/265 empirical (0.16%); affiliate links wired=0"
       },
       "affiliate_links_wired": {
@@ -3694,8 +3699,8 @@
         "www.agiscorecard.com"
       ],
       "cookieless_consent_mode": false,
-      "raw_28d_users": 614,
-      "strict_28d_users": 270,
+      "raw_28d_users": 615,
+      "strict_28d_users": 271,
       "external_yesterday": {
         "activeUsers": 2,
         "engagedSessions": 2,
@@ -3781,7 +3786,7 @@
         "engagedSessions": 0
       },
       "direct_win1920_bot_cluster_28d": {
-        "activeUsers": 160,
+        "activeUsers": 161,
         "engagedSessions": 4,
         "avgEngagementSeconds": 0.9
       },

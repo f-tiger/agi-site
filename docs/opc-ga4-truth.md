@@ -1,8 +1,8 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-21T16:01:57Z` | **Schema**: `v2` | **Status**: `success`
+- **Generated (UTC)**: `2026-12-21T23:13:36Z` | **Schema**: `v2` | **Status**: `success`
 - **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`13`** ext users (`6` engaged) | 7d Engaged = **`38`** (WoW `-36.7%` vs prev 7d `60`)
-- **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `577` users/28d (stripped from primary external decisions).
+- **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `580` users/28d (stripped from primary external decisions).
 
 ## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)
 
@@ -12,7 +12,7 @@
 | `E2_siteready_b2b` *(cookieless)* | **3** / 0 | **25** (+317%) | **31** | 0 | 0.0s | 0 | `sr_audit_viewed:17, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **18.4%** | **$30.58** |
 | `E3_thedollscout_us` | **1** / 0 | **12** (+71%) | **46** (+170.6%) | 24 | 23.8s | 34 | `collector_checklist_save:3, collector_odds_complete:1, fleet_account_entry:4` | **2.0%** | **$0.02** |
 | `E4_buysomething_sourceradar` | **0** / 0 | **2** (+100%) | **7** | 8 | 235.4s | 0 | `none` | **12.5%** | **$4.29** |
-| `E5_baipiaoji` | **7** / 4 | **30** (-35%) | **213** (-9.7%) | 126 | 40.1s | 4 | `click_tool:16, tool_submit_verified:19` | **3.2%** | **$0.48** |
+| `E5_baipiaoji` | **7** / 4 | **30** (-35%) | **213** (-9.7%) | 126 | 40.1s | 4 | `click_tool:16, tool_submit_verified:21, quota_vendor_outbound:6` | **3.5%** | **$0.54** |
 | `F0_agiscorecard_feeder` | **2** / 2 | **11** (-35%) | **74** (+51.0%) | 65 | 80.8s | 0 | `siteready_audit_cta_click:2, tool_use_verified:4, tool_click:5` | **0.0%** | **$0.00** |
 
 ## 2. 7-Day Day-by-Day External User Pulse (`D-7 -> D-1` Anomaly Check)
@@ -34,10 +34,10 @@
 | `E2_siteready_b2b` | `/eu-battery` | **7** | 11 | 0.0s | `(unassigned imported) / (unassigned imported) (7u)` | 2 |
 | `E5_baipiaoji` | `/` | **6** | 8 | 14.4s | `cn.bing.com / referral (2u), 127.0.0.1:13604 / referral (1u), bing / organic (1u)` | 0 |
 | `E3_thedollscout_us` | `/brands/smiski` | **5** | 17 | 14.1s | `google / organic (4u), yahoo / organic (1u)` | 0 |
-| `E5_baipiaoji` | `/c/api` | **3** | 2 | 86.0s | `(not set) (2u), chatgpt.com / ai-assistant (1u)` | 3 |
+| `E5_baipiaoji` | `/c/api` | **3** | 2 | 86.0s | `(not set) (2u), chatgpt.com / ai-assistant (1u)` | 5 |
 | `E4_buysomething_sourceradar` | `/` | **2** | 7 | 229.6s | `chatgpt.com / ai-assistant (2u)` | 0 |
 | `F0_agiscorecard_feeder` | `/aschenbrenner-q3-2026-letter` | **2** | 7 | 78.9s | `duckduckgo / organic (1u), yahoo / organic (1u)` | 0 |
-| `E5_baipiaoji` | `/tools/cherry-studio` | **2** | 2 | 24.0s | `cn.bing.com / referral (2u)` | 2 |
+| `E5_baipiaoji` | `/tools/cherry-studio` | **2** | 2 | 24.0s | `cn.bing.com / referral (2u)` | 4 |
 | `F0_agiscorecard_feeder` | `/` | **2** | 7 | 20.6s | `forum.effectivealtruism.org / referral (2u)` | 2 |
 | `E3_thedollscout_us` | `/series` | **2** | 9 | 11.0s | `google / organic (2u)` | 0 |
 | `E5_baipiaoji` | `/tools/google-flow` | **2** | 0 | 8.0s | `cn.bing.com / referral (2u)` | 0 |

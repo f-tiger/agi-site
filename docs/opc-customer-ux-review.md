@@ -1,14 +1,16 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-21T06:00:46.355Z`
+- **Generated (UTC)**: `2026-12-21T23:12:08.899Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
-- **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
+- **Summary**: `P0=0`, `P1=0`, `P2=2` across `27` rendered viewport checks
 
 ## Detected Defects (Prioritized)
 
 1. **[INFO] `SITEREADY_CLOUD_CHROME_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified
 2. **[INFO] `SITEREADY_CLOUD_STORE_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified
+3. **[P2] `UNDERSIZED_TAP_TARGET`** (`baipiaoji.com` · `submit_zh` · `mobile_web`): 1 primary control(s) shorter than 42px on mobile_web
+4. **[P2] `UNDERSIZED_TAP_TARGET`** (`baipiaoji.com` · `submit_zh` · `app_webview_360`): 1 primary control(s) shorter than 42px on app_webview_360
 
 ## Viewport Telemetry Matrix
 
@@ -29,9 +31,9 @@
 | `baipiaoji.com` | `quota_board` | `desktop_web` | 0px | 69px | 0 | 0 | 0 | 0/3 | PASS |
 | `baipiaoji.com` | `quota_board` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 0/3 | PASS |
 | `baipiaoji.com` | `quota_board` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 0/3 | PASS |
-| `baipiaoji.com` | `submit_zh` | `desktop_web` | 0px | 69px | 5 | 0 | 0 | 2/5 | PASS |
-| `baipiaoji.com` | `submit_zh` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 2/4 | PASS |
-| `baipiaoji.com` | `submit_zh` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 2/4 | PASS |
+| `baipiaoji.com` | `submit_zh` | `desktop_web` | 0px | 69px | 0 | 0 | 0 | 2/5 | PASS |
+| `baipiaoji.com` | `submit_zh` | `mobile_web` | 0px | 65px | 0 | 1 | 0 | 2/4 | P2:UNDERSIZED_TAP_TARGET |
+| `baipiaoji.com` | `submit_zh` | `app_webview_360` | 0px | 63px | 0 | 1 | 0 | 2/4 | P2:UNDERSIZED_TAP_TARGET |
 | `agiscorecard.com` | `home_en` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 3/5 | PASS |
 | `agiscorecard.com` | `home_en` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
 | `agiscorecard.com` | `home_en` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
