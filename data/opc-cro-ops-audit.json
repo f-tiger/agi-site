@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-20T23:10:41Z",
+  "generated_at": "2026-12-21T00:49:54Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -97,7 +97,7 @@
     "E4_buysomething_sourceradar": {
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
-      "newest_sample_csv": "sample-2026-W51.csv",
+      "newest_sample_csv": "sample-2026-W52.csv",
       "newest_sample_csv_age_days": 0.0,
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
     },

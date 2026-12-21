@@ -1,10 +1,10 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-20T20:14:41Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.2.0-embedded-v4`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`41/42 PASS` (`hard=23`, `soft=19`, `ossification_risk=False`)
+- **复盘时间 (UTC)**：`2026-12-21T00:49:52Z` | **演化炉实时热加载源**：`live_sibling_git:2099cb5f47f3` (`v0.2.0`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`46/46 PASS` (`hard=25`, `soft=21`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `18.8%`）
-- **在途赌注 PPoS 序贯早停监控**：扫描 `31` 笔开放赌注 | 无望早停止损 `['tds-aggregate-cache-d1-1223']` | 零到达断桥告警 `[]` | 优效提前锁定 `[]`
-- **本轮已解决痛点数 / 观察冷却赌注数**：`7` 已代码闭环 / `2` 在途观察冷却 -> **下一主攻痛点**：`PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002`
+- **在途赌注 PPoS 序贯早停监控**：扫描 `32` 笔开放赌注 | 无望早停止损 `['tds-aggregate-cache-d1-1223']` | 零到达断桥告警 `[]` | 优效提前锁定 `[]`
+- **本轮已解决痛点数 / 观察冷却赌注数**：`8` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002`
 - **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 21, 'E2_siteready_b2b': 39, 'E3_thedollscout_us': 14, 'E4_buysomething_sourceradar': 16, 'E5_baipiaoji': 10}`
 
 ## 一、曝光时钟（Exposure-Clock）9 臂全动态胜率排行榜
@@ -18,12 +18,12 @@
 | 5 | `E5_high_dwell_planner_and_search_gap` | `E5_baipiaoji` | **0.4630** | 132 | 12 | $0.00 | `DEFEND_AND_MONETIZE` |
 | 6 | `E3_us_entry_calculator_direct_dp` | `E3_thedollscout_us` | **0.4444** | 57 | 0 | $0.00 | `KEEPALIVE_ONLY` |
 | 7 | `E2_oss_github_action_funnel` | `E2_siteready_b2b` | **0.3702** | 47 | 0 | $0.00 | `GATED_AWAITING_EXPOSURES` |
-| 8 | `E1_de_high_euro_short_to_go` | `E1_getecoback_de_au` | **0.2983** | 2020 | 4 | $0.00 | `ACTIVE_SCALE` |
-| 9 | `E5_oauth_submit_traffic_proof_paywall` | `E5_baipiaoji` | **0.1954** | 166 | 0 | $0.00 | `DEFEND_AND_MONETIZE` |
+| 8 | `E1_de_high_euro_short_to_go` | `E1_getecoback_de_au` | **0.2983** | 2021 | 4 | $0.00 | `ACTIVE_SCALE` |
+| 9 | `E5_oauth_submit_traffic_proof_paywall` | `E5_baipiaoji` | **0.1954** | 167 | 0 | $0.00 | `DEFEND_AND_MONETIZE` |
 
 ## 二、V4 演化炉硬门禁（多传感器融合 `B_eff` + `L3→L2→L1` 断裂诊断 + 现金流速 `$/day` + 飞轮 $b_c$）
 
-- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`embedded_v4_fallback`)
+- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`live_sibling_git:2099cb5f47f3`)
 - **已锁死为纯分发/存量模式 (`DISTRIBUTION_AND_STOCK_ONLY`)**：`['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']`（禁止微调按钮/文案/UI）
 
 | 引擎 | 14d 多传感器 `B_eff / B_min` | 允许变异模式 | 主断裂级 (`L3→L2→L1`) | 期望现金流速 (`$/day`) | `b_c_per_100` |

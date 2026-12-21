@@ -1230,3 +1230,27 @@ a.aw-chip:hover { border-color: var(--ink-2); color: var(--ink); }
 .aw-selection .hero { padding-block: 1.4rem .5rem; }
 .aw-selection .hero-inner { row-gap: .65rem; }
 .aw-selection .hero h1, .aw-selection .hero .answer, .aw-selection .hero .aw-asof { margin-block: 0; }
+
+/* Developer board citation copy hook (b_c flywheel) & subtle bordered cross-links */
+.bpj-cite-band { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--rule); background: var(--card); }
+.bpj-cite-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.bpj-cite-title { margin: 0; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.bpj-cite-sub { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.bpj-cite-btn { min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.bpj-cite-btn:hover, .bpj-cite-btn:focus-visible { background: var(--alt); outline: 2px solid var(--ink); outline-offset: -2px; }
+.bpj-cite-status { margin: 6px 0 0; min-height: 1em; font-size: 12px; color: var(--tool); }
+.bpj-cite-details { margin-top: 4px; }
+.bpj-cite-summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+.bpj-cite-summary:hover { color: var(--ink); }
+.bpj-cite-ta { width: 100%; margin-top: 6px; padding: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.45; box-sizing: border-box; resize: vertical; }
+.bpj-dev-cross { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bpj-dev-cross-link { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none; box-sizing: border-box; }
+.bpj-dev-cross-link:hover, .bpj-dev-cross-link:focus-visible { border-color: var(--rule); background: var(--alt); text-decoration: none; }
+.bpj-dev-cross-kicker { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.bpj-dev-cross-copy { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.bpj-dev-cross-link:hover .bpj-dev-cross-copy { color: var(--ink); }
+@media (max-width: 720px) {
+  .bpj-cite-btn { width: 100%; }
+  .bpj-dev-cross { grid-template-columns: minmax(0, 1fr); }
+}
+

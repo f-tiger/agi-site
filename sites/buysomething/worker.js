@@ -414,7 +414,7 @@ async function packTokenValid(env, token) {
   const row = await env.EV.prepare("SELECT refunded FROM pack_orders WHERE session = ?").bind(session).first().catch(() => null);
   return !!row && !row.refunded;
 }
-const PACK_PUBLIC = new Set(["/packs/index.json", "/packs/sample.json"]);
+const PACK_PUBLIC = new Set(["/packs/index.json", "/packs/sample.json", "/packs/history-changelog.json"]);
 
 // ── TradeTwin 50-SKU Batch Pass Checkout (BSC BEP-20 USDT + Stripe / Creem HMAC, zero PII, fail-closed) ──
 const TT_BSC_USDT_CONTRACT = "0x55d398326f99059ff775485246999027b3197955";

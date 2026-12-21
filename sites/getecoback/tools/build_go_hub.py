@@ -600,9 +600,21 @@ def render() -> str:
     if (!n || n < 1) return "";
     return n < 10 ? ("0" + n) : String(n);
   }}
+  function withAuditParams(target) {{
+    try {{
+      var u = new URL(target, location.origin);
+      ["__probe","__ci","ci","qa","__qa","ci_audit"].forEach(function(k) {{
+        if (q.has(k)) u.searchParams.set(k, q.get(k) || "1");
+      }});
+      if (q.get("utm_source") === "verify") u.searchParams.set("utm_source", "verify");
+      return u.pathname + u.search + u.hash;
+    }} catch (e) {{
+      return target;
+    }}
+  }}
   var jumpParam = normCode(q.get("code") || location.hash);
   if (jumpParam && CODE_MAP[jumpParam]) {{
-    window.location.replace(CODE_MAP[jumpParam]);
+    window.location.replace(withAuditParams(CODE_MAP[jumpParam]));
     return;
   }}
   var form = document.getElementById("go-code-form");
@@ -613,7 +625,7 @@ def render() -> str:
       var c = normCode(inp.value);
       if (c && CODE_MAP[c]) {{
         send("shortcode_jump", {{c: camp, s: channel, code: c}});
-        window.location.assign(CODE_MAP[c]);
+        window.location.assign(withAuditParams(CODE_MAP[c]));
       }} else if (c) {{
         var el = document.getElementById("rechner-" + c);
         if (el) el.scrollIntoView({{behavior: "smooth", block: "center"}});
@@ -669,9 +681,6 @@ def main() -> int:
     if OUT.exists():
         prev = OUT.read_text(encoding="utf-8", errors="ignore")
         preserved_parts = []
-        m_eb = re.search(r"(<!--EB_TRACK-->[\s\S]*?<!--/EB_TRACK-->)", prev)
-        if m_eb and "<!--EB_TRACK-->" not in html:
-            preserved_parts.append(m_eb.group(1))
         for m_ext in re.finditer(
             r'<script\b[^>]*\bsrc="(?:/analytics-assets/consent\.mjs[^"]*|/assets/winter-cro\.js|/eco-engagement\.mjs[^"]*)"[^>]*></script>',
             prev,
@@ -681,6 +690,7 @@ def main() -> int:
                 preserved_parts.append(tag)
         if preserved_parts:
             html = html.replace("</body>", "\n" + "\n".join(preserved_parts) + "\n</body>", 1)
+    assert "<!--EB_TRACK-->" not in html, "go.html must not embed unguarded duplicate EB_TRACK"
     assert html.count('send("page_view", {c: camp, s: channel})') == 1, "go.html must contain exactly 1 inline page_view beacon"
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != html:
         OUT.write_text(html, encoding="utf-8")

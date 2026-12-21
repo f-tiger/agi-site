@@ -46,7 +46,7 @@ TRADETWIN_HTML_PATH = SITE_DIR / "tradetwin.html"
 ZH_TRADETWIN_HTML_PATH = SITE_DIR / "zh" / "tradetwin.html"
 PACKS_DIR = SITE_DIR / "packs"
 
-STATIC_LASTMOD = "2026-12-19"
+STATIC_LASTMOD = "2026-12-21"
 MAX_TEARDOWN_PAGES = 20
 PRIORITY_BRIDGE_SLUGS = (
     "veg-chopper",
@@ -236,12 +236,16 @@ SHARED_STYLE = """
     .hts-peer-list a { display:inline-flex; align-items:center; min-height:44px; padding:0.2rem 0; overflow-wrap:anywhere; }
     .hts-inline-links { display:flex; flex-wrap:wrap; gap:0.5rem 0.9rem; margin:0.9rem 0 0; }
     .hts-inline-links a { display:inline-flex; align-items:center; min-height:44px; }
+    .hts-cite-pre { margin:0.65rem 0 0; padding:0.75rem 0.85rem; border-radius:10px; border:1px solid rgba(255,255,255,0.14); background:#0e131f; color:#e5e7eb; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; max-width:100%; box-sizing:border-box; }
+    .hts-cite-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-top:0.7rem; }
+    .hts-cite-btn { cursor:pointer; background:transparent; font-family:inherit; }
+    .hts-cite-status { font-size:0.84rem; color:#93c5fd; min-height:1.2em; }
     @media (max-width: 720px) {
       .hts-table-wrap { overflow-x: visible; padding: 0.9rem; }
       .hts-table, .hts-table tbody, .hts-table tr, .hts-table td { display: block; width: 100%; box-sizing: border-box; }
       .hts-table thead { display: none; }
       .hts-table tr { padding: 0.85rem 0.9rem; margin-bottom: 0.75rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(255,255,255,0.02); }
-      .hts-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: right; overflow-wrap: anywhere; }
+      .hts-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: right; overflow-wrap:anywhere; }
       .hts-table td:last-child { border-bottom: none; padding-bottom: 0; }
       .hts-table td::before { content: attr(data-label); font-weight: 600; font-size: 0.8rem; opacity: 0.72; text-align: left; flex: 0 0 auto; }
       .hts-table td[data-label="Category"] { display: block; text-align: left; padding-top: 0; padding-bottom: 0.5rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -252,6 +256,37 @@ SHARED_STYLE = """
     }
   </style>
 """
+
+
+CITATION_COPY_JS = """(function(){var b=document.getElementById('htsCiteCopyBtn'),p=document.getElementById('htsCiteSnippet'),s=document.getElementById('htsCiteStatus');if(!b||!p)return;b.addEventListener('click',function(){var t=p.textContent||'',k=b.getAttribute('data-cite-slug')||'index',d=function(m){if(s)s.textContent=m;};var fb=function(){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=document.execCommand&&document.execCommand('copy');document.body.removeChild(ta);d(ok?'Copied Markdown citation with CC-BY-4.0 attribution.':'Select the snippet above to copy.');}catch(e){d('Select the snippet above to copy.');}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){d('Copied Markdown citation with CC-BY-4.0 attribution.');},fb);}else{fb();}ev('calc_use','hts:'+k+':citation_copy');});})();"""
+
+
+def _md_cell(text: Any) -> str:
+    return str(text or "").replace("|", "/").replace("\n", " ").strip()
+
+
+def render_citation_hook(
+    slug: str,
+    canonical_url: str,
+    md_snippet: str,
+    sample_csv_href: str | None = None,
+) -> str:
+    csv_inline = (
+        f' &middot; Sample CSV: <a href="{esc(sample_csv_href)}" download onclick="ev(\'checkout_quote_click\',\'hts:{esc(slug)}:sample_csv\')"><code>{esc(sample_csv_href)}</code></a>'
+        if sample_csv_href
+        else ""
+    )
+    return (
+        f'    <section class="hts-card" data-sr-citation-hook="1" aria-labelledby="cite-heading">\n'
+        f'      <h2 id="cite-heading" style="margin-top:0;font-size:1.12rem">Cite This Dataset (CC-BY-4.0 Markdown Snippet)</h2>\n'
+        f'      <p style="margin:0.25rem 0 0;font-size:0.88rem;opacity:0.84">Free to quote in sourcing memos, wikis, GitHub READMEs, and research notes under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> with canonical source link <a href="{esc(canonical_url)}"><code>{esc(canonical_url)}</code></a>{csv_inline}.</p>\n'
+        f'      <pre class="hts-cite-pre" id="htsCiteSnippet">{esc(md_snippet)}</pre>\n'
+        f'      <div class="hts-cite-bar">\n'
+        f'        <button type="button" class="hts-btn-secondary hts-cite-btn" id="htsCiteCopyBtn" data-cite-slug="{esc(slug)}">Copy Markdown Citation</button>\n'
+        f'        <span class="hts-cite-status" id="htsCiteStatus" role="status" aria-live="polite"></span>\n'
+        f'      </div>\n'
+        f'    </section>'
+    )
 
 
 def render_header() -> str:
@@ -378,6 +413,17 @@ def render_category_page(
         f"<div style=\"margin-bottom:0.95rem\"><h3 style=\"font-size:1rem;margin-bottom:0.3rem\">{esc(q)}</h3><p style=\"margin:0;opacity:0.88;line-height:1.55\">{esc(a)}</p></div>"
         for q, a in faqs
     )
+    csv_cite_tail = f" · Free CSV sample: https://source.agiscorecard.com{sample_csv_href}" if sample_csv_href else ""
+    cat_md_snippet = (
+        "| Category | USITC HTS Candidate | General Rate | 1688 Factory | Landed Unit | Retail Multiple | CPSC 365d |\n"
+        "| --- | --- | --- | --- | --- | --- | --- |\n"
+        f"| {_md_cell(rec['name'])} | {_md_cell(rec['candidate_htsno'])} | {_md_cell(rec['general_rate'])} | "
+        f"${rec['lo']:.2f}–${rec['hi']:.2f} | ${rec['land_lo']:.2f}–${rec['land_hi']:.2f} | "
+        f"{rec['worst_mult']:.2f}×–{rec['best_mult']:.2f}× | {rec['recall_count_365d']} |\n\n"
+        f"Source: [SourceRadar — {_md_cell(rec['name'])} HTS {_md_cell(rec['candidate_htsno'])} Tear-Down]({url}) "
+        f"(CC-BY-4.0, updated {STATIC_LASTMOD}){csv_cite_tail}"
+    )
+    citation_hook_html = render_citation_hook(slug, url, cat_md_snippet, sample_csv_href)
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -481,6 +527,8 @@ def render_category_page(
       {faq_visible}
     </section>
 
+{citation_hook_html}
+
     <section class="hts-card">
       <h2 style="margin-top:0">Compare Other 2026 China &rarr; US HTS Landed-Cost Tear-Downs</h2>
       <ul class="hts-peer-list">{peer_links}</ul>
@@ -520,6 +568,7 @@ def render_category_page(
     }});
     recalc();
   }})();
+  {CITATION_COPY_JS}
   </script>
 </body>
 </html>
@@ -581,6 +630,21 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
         "creator": {"@type": "Organization", "name": "SourceRadar", "url": "https://source.agiscorecard.com/"},
         "distribution": distributions,
     }
+    index_sample_rows = "\n".join(
+        f"| {_md_cell(r['name'])} | {_md_cell(r['candidate_htsno'])} | {_md_cell(r['general_rate'])} | "
+        f"${r['lo']:.2f}–${r['hi']:.2f} | ${r['land_lo']:.2f}–${r['land_hi']:.2f} | "
+        f"{r['worst_mult']:.2f}×–{r['best_mult']:.2f}× | {r['recall_count_365d']} |"
+        for r in prioritize_bridge_records(records)[:3]
+    )
+    csv_cite_tail = f" · Free CSV sample: https://source.agiscorecard.com{sample_csv_href}" if sample_csv_href else ""
+    index_md_snippet = (
+        "| Category | USITC HTS Candidate | General Rate | 1688 Factory | Landed Unit | Retail Multiple | CPSC 365d |\n"
+        "| --- | --- | --- | --- | --- | --- | --- |\n"
+        f"{index_sample_rows}\n\n"
+        f"Source: [SourceRadar — 2026 China-to-US HTS & Section 301 Matrix ({len(records)} Categories)]({url}) "
+        f"(CC-BY-4.0, updated {STATIC_LASTMOD}){csv_cite_tail}"
+    )
+    citation_hook_html = render_citation_hook("index", url, index_md_snippet, sample_csv_href)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -634,9 +698,11 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
       <p class="hts-disclaimer">Candidate headings are non-binding research references; the US importer of record classifies with a licensed customs broker. Not customs or legal advice.</p>
       <p class="hts-inline-links"><a href="/packs" onclick="ev('matrix_bridge_click','hts:index:packs')">31-SKU Opportunity Pack Overview</a><a href="/sourcing-margins" onclick="ev('matrix_bridge_click','hts:index:margins')">31-Pick Margin Spread</a><a href="/packs/sample.json" onclick="ev('checkout_quote_click','hts:index:sample_json')">Free Sample Dossier JSON</a><a href="/tradetwin#batch" onclick="ev('matrix_bridge_click','hts:index:tradetwin')">TradeTwin Exporter Tool</a></p>
     </div>
+
+{citation_hook_html}
   </main>
 {render_footer()}
-  <script>function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});var ga=n==='calc_use'?'sourceradar_calc_use':(n==='checkout_quote_click'?(/sample_csv|sample_json/.test(l||'')?'sourceradar_sample_csv':'sourceradar_checkout_click'):'');if(ga)window.dispatchEvent(new CustomEvent('fleet:business',{{detail:{{name:ga}}}}));}}catch(e){{}}}}</script>
+  <script>function ev(n,l){{try{{var b=JSON.stringify({{n:n,l:(l||'').slice(0,80),v:0,p:location.pathname}});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});var ga=n==='calc_use'?'sourceradar_calc_use':(n==='checkout_quote_click'?(/sample_csv|sample_json/.test(l||'')?'sourceradar_sample_csv':'sourceradar_checkout_click'):'');if(ga)window.dispatchEvent(new CustomEvent('fleet:business',{{detail:{{name:ga}}}}));}}catch(e){{}}}}{CITATION_COPY_JS}</script>
 </body>
 </html>
 """
@@ -818,6 +884,11 @@ def selftest() -> int:
     assert '<option value="15">15% (Note 20)</option>' in sample_page
     assert "ev('checkout_quote_click'" in sample_page
     assert "ev('calc_use'" in sample_page
+    assert 'data-sr-citation-hook="1"' in sample_page
+    assert 'id="htsCiteCopyBtn"' in sample_page
+    assert 'aria-live="polite"' in sample_page
+    assert 'CC-BY-4.0' in sample_page
+    assert ":citation_copy" in sample_page
     assert '<footer class="site-footer">' in sample_page
     assert '"@type": "Dataset"' in sample_page
     og_m = re.search(r'<meta property="og:description" content="([^"]*)"', sample_page)
@@ -830,10 +901,15 @@ def selftest() -> int:
     assert f'href="{sample_csv_href}" download' in index_page
     assert f'"contentUrl": "https://source.agiscorecard.com{sample_csv_href}"' in index_page
     assert "ev('checkout_quote_click'" in index_page
+    assert 'data-sr-citation-hook="1"' in index_page
+    assert 'id="htsCiteCopyBtn"' in index_page
+    assert 'aria-live="polite"' in index_page
+    assert 'hts:index' not in index_page or ":citation_copy" in index_page
     assert "Download Free 10-SKU CSV Sample" in index_page
     assert '<footer class="site-footer">' in index_page
     assert 'data-label="Category"' in index_page
     assert "@media (max-width: 720px)" in index_page
+    assert not HTS_10_DIGIT_RE.search(index_page)
 
     bridge_ids = [r["id"] for r in prioritize_bridge_records(records)[:6]]
     assert bridge_ids == list(PRIORITY_BRIDGE_SLUGS), f"Bridge order mismatch: {bridge_ids}"
@@ -889,7 +965,9 @@ def main(argv: list[str]) -> int:
                 return 1
             text = path.read_text(encoding="utf-8")
             assert '<footer class="site-footer">' in text, f"Missing footer in {path}"
+            assert 'data-sr-citation-hook="1"' in text, f"Missing citation hook in {path}"
             assert 'property="og:description" content=" ' not in text, f"Leading space in og:description in {path}"
+            assert not HTS_10_DIGIT_RE.search(text), f"10-digit HTS leaked in {path}"
             if sample_csv_href:
                 assert sample_csv_href in text, f"Missing {sample_csv_href} in {path}"
         assert "<!-- hts-teardowns-sitemap:start -->" in SITEMAP_PATH.read_text(encoding="utf-8")

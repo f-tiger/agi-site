@@ -3182,6 +3182,30 @@
    "source": "sites/agiscorecard/tools/build_home_focus.py:82; sites/buysomething/site/app.js; sites/buysomething/tools/gen_hts_teardowns.py; sites/thedollscout/scripts/collecting/build.mjs:62; sites/baipiaoji/lib/search-results.mjs; siteready-cloud-private:4c31482",
    "status": "open",
    "t0_2026-12-20": "07:00 Growth-CRO (opc-cro + surgeon-sourceradar-inline-checkout + surgeon-bpj-tds-monetizer + redteam-gatekeeper procedural checks cleared): shipped AGI->SiteReady (/woocommerce-ai-shopping-rescue, /benchmarks) & AGI->SourceRadar (/hts, /packs, /sourcing-margins, /landed-cost) bridges + SiteReady /llms.txt v2.1 & /llms-full.txt (4c31482), fixed E4 app.js inline checkout/CSV beacon & W52 rollover regex (221/221 TradeTwin, 73/73 MCP), expanded E3 TDS .us-quick-shop 3/8->8/8 EN brands (51/51 tests), fixed E5 BPJ EN 'remove background' search failure (10/10 tests) & verified 5 official affiliate program pages (0 fabricated IDs)."
+  },
+  {
+   "id": "moss-2026-12-21-e4-w52-hts-citation-0104",
+   "site": "buysomething",
+   "due": "2027-01-04",
+   "metric": "E4 source.agiscorecard.com (PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002): /packs/history-changelog.json HTTP 200 uptime + sourceradar_calc_use (hts:*:citation_copy) + sourceradar_checkout_click / sample-2026-W52.csv downloads + Creem paid orders",
+   "threshold": "Within 14 days (expected ~30 ChatGPT/Bing/Perplexity HTS & pack exposures), >= 1 citation copy OR sample_csv/sample_json download OR sourceradar_checkout_click / verified Creem order ($29/$39) with 0 HTTP 403 on history-changelog.json",
+   "win": "Solidify W52 CC-BY-4.0 citation snippet & weekly Dataset rollover gene; expand copyable Markdown tables to /sourcing-margins and /landed-cost",
+   "lose": "If >= 30 external exposures yield 0 citation copies and 0 CSV/checkout clicks, test compact CSV download directly above the interactive calculator table",
+   "source": "sites/buysomething/tools/gen_hts_teardowns.py; sites/buysomething/worker.js:417; sites/buysomething/site/packs/2026-W52.json",
+   "status": "open",
+   "t0_2026-12-21": "Evergreen MOSS-CEO 2026-12-21 (surgeon-sourceradar-inline-checkout + Red-Team PASS on E4): rolled 2026-W52.json + sample-2026-W52.csv + 62-row tariff-history.csv, fixed /packs/history-changelog.json HTTP 403 in PACK_PUBLIC, shipped CC-BY-4.0 Markdown citation hook (data-sr-citation-hook=1) across 21 /hts/* pages (221/221 TradeTwin, 73/73 MCP, 61/61 GA4 coverage)."
+  },
+  {
+   "id": "moss-2026-12-21-e5-e1-e2-bc-flywheel-0104",
+   "site": "fleet",
+   "due": "2027-01-04",
+   "metric": "Compounding external-stock (b_c) hooks across E5 baipiaoji EN dev boards (20 US u @ 171.8s + 16 Bing @ 201.3s), E1 getecoback AU peak-summer calculators (8/8 100% engaged), and E2 siteready /benchmarks 273-site cohort table + 2 OSS README feeders",
+   "threshold": "Within 14 days (combined expected >= 45 real human exposures), >= 1 BPJ /calc/*/cite-md or /biz/siteready|sourceradar/click event OR >= 1 E1 AU share event OR >= 1 E2 /benchmarks->/woocommerce-ai-shopping-rescue referral/scan event",
+   "win": "Promote b_c copy-citation hook to E5 video-quota-planner/image-quota-board and E1 DE heizkosten-vergleich-rechner",
+   "lose": "If >= 45 human exposures produce 0 share/cite/handoff clicks across all 3 engines, keep hooks passive and shift focus strictly to upstream Google/Bing indexing",
+   "source": "sites/baipiaoji/scripts/build.mjs; sites/getecoback/tools/build_au_cooling.py; siteready-cloud-private:a46f497; shopify-woocommerce-eu-battery-dpp:41a426c",
+   "status": "open",
+   "t0_2026-12-21": "Evergreen MOSS-CEO 2026-12-21: shipped E5 data-bpj-citation-hook=1 + SiteReady/SourceRadar cross-links + check-release-inputs.mjs exact 10-symlink heal (43/43 tests), E1 AU peak-summer share bar (3 pages, 0 fabricated AU tags, 0 violations), E2 /benchmarks 273-site CC-BY-4.0 cohort (a46f497, 3/3 CI+SEO green), and OSS README bridges (41a426c, a270f3c)."
   }
  ]
 }

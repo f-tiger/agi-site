@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-20T20:14:41Z",
+  "generated_at": "2026-12-21T00:50:01Z",
   "severity": "RED",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": true,
@@ -21,18 +21,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-20T15:05:38Z",
-        "age_hours": 5.15,
+        "last_seen_utc": "2026-12-21T00:49:58Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-20T14:06:07Z",
-        "age_hours": 6.14,
+        "age_hours": 10.73,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-19T23:12:30Z",
-        "age_hours": 21.04,
+        "last_seen_utc": "2026-12-20T23:13:10Z",
+        "age_hours": 1.61,
         "status": "HEALTHY"
       }
     },
@@ -53,7 +53,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 12,
+    "sprint_day": 13,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 10.48,
+    "combat_desk_age_hours": 15.07,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.2d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.0d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -112,58 +112,12 @@
     "d1_steady_pct": 158.9,
     "d1_hard_quota_p0": true,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": [
-          {
-            "repo": "f-tiger/agi-site",
-            "workflow": "fleet-heartbeat.yml",
-            "created_at": "2026-12-20T13:57:41Z",
-            "url": "https://github.com/f-tiger/agi-site/actions/runs/50634261232"
-          },
-          {
-            "repo": "f-tiger/agi-site",
-            "workflow": "daily_ecoback_short.yml",
-            "created_at": "2026-12-19T20:10:35Z",
-            "url": "https://github.com/f-tiger/agi-site/actions/runs/50534128410"
-          }
-        ]
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 2,
-        "cloud_private": {
-          "checked": false,
-          "workflows_checked": 0,
-          "failed_workflows": []
-        },
-        "oss": {
-          "checked": true,
-          "workflows_checked": 2,
-          "failed_workflows": []
-        },
-        "failed_workflows": []
-      },
-      "failed_workflows": [
-        {
-          "repo": "f-tiger/agi-site",
-          "workflow": "fleet-heartbeat.yml",
-          "created_at": "2026-12-20T13:57:41Z",
-          "url": "https://github.com/f-tiger/agi-site/actions/runs/50634261232"
-        },
-        {
-          "repo": "f-tiger/agi-site",
-          "workflow": "daily_ecoback_short.yml",
-          "created_at": "2026-12-19T20:10:35Z",
-          "url": "https://github.com/f-tiger/agi-site/actions/runs/50534128410"
-        }
-      ]
+      "checked": false,
+      "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-20T20:14:36Z",
+    "generated_at": "2026-12-21T00:49:54Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 3,
@@ -171,20 +125,20 @@
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 42,
+    "ratchet_checked_rules": 46,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
-      "source_mode": "embedded_v4_fallback",
-      "version": "0.2.0-embedded-v4",
-      "commit_sha": null
+      "source_mode": "live_sibling_git:2099cb5f47f3",
+      "version": "0.2.0",
+      "commit_sha": "2099cb5f47f3b5f82da8b910d94144b6af8d2f44"
     },
     "early_stop_futility_bets": [
       "tds-aggregate-cache-d1-1223"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-    "resolved_in_code_count": 7,
-    "deferred_cooldown_count": 2
+    "resolved_in_code_count": 8,
+    "deferred_cooldown_count": 1
   }
 }
