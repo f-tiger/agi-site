@@ -6840,327 +6840,72 @@
    "source_http": 429,
    "repo_http": null,
    "reason": "source HTTP 429"
+  },
+  "theprotoclinical-commerce": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "unsafe-url"
+  },
+  "thequietprotocol-tqp-growth-offense": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "theresanaiforthat-taaft": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": 403,
+   "repo_http": 200,
+   "reason": "source HTTP 403"
+  },
+  "thousandeyes-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "threebillions-yunseul-saju": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "tickwind-tickwind": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "tippingrules-tipping-rules": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T15:59:49.109Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
   }
  },
  "admitted": [
-  {
-   "slug": "clauxel-hyperframesrender-hyperframesrender-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-jcodeharness-jcodeharness-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-kirowebreleasebinder-kirowebreleasebinder-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-lixversion-lixversion-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcpdeprecation-mcpdeprecation-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcpgatewaydesk-mcpgatewaydesk-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcpoauthscopegate-mcpoauthscopegate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcpscopeconsent-mcpscopeconsent-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcptoollicense-mcptoollicense-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-mcpuptimeledger-mcpuptimeledger-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-opendesignguard-opendesignguard-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-playwrightselectorguard-playwrightselectorguard-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-playwritermcp-playwritermcp-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-pptmasterdeck-pptmasterdeck-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-pydanticcontract-pydanticcontract-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-rtkcontext-rtkcontext-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-safetyreplay-safetyreplay-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-schemadriftgate-schemadriftgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-semblecodesearchgate-semblecodesearchgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-shipswiftcomponents-shipswiftcomponents-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-skybridgepackager-skybridgepackager-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-speckitacceptance-speckitacceptance-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-sregymgate-sregymgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-statewrightgate-statewrightgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-toolcallwitness-toolcallwitness-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-tracepiishield-tracepiishield-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-unitymcptest-unitymcptest-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-universalcartmerchantgate-universalcartmerchantgate-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-veocreditwaste-veocreditwaste-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-webmcpactionreceipt-webmcpactionreceipt-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-zeroidagent-zeroidagent-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-zerolangcompiler-zerolangcompiler-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clearedindex-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clearmakes-agents",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clearmind-capital-clearmind",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clearpostplugin-wordpress-seo",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cleartracedata-cleartrace",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clicksend-mcp-server",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clientvo-site",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clinkforge-clink-forge",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clipboardo-site",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clment-clment",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clootrack-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cloudeide-cloudeide",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cloudquell-mcp-server",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cloziq-cloziq",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clypmint-clypmint",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cmmsly-site",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "coachwatts-coach-watts",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cobaltcapture-cobalt",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "coco-pier-fx-context",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "codeniverse-mcp",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "codepostalpro-postal-codes",
-   "date": "2026-11-11",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "codequiry-mcp",
    "date": "2026-11-11",
@@ -24839,6 +24584,324 @@
   },
   {
    "slug": "thenextgennexus-sales-intelligence-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-sec-corporate-events-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-seo-web-analysis-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-social-content-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-sports-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-supply-chain-logistics-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-travel-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-weather-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-web-scraping-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-yahoo-finance-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-youtube-media-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenightsky-store",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theoddsgap-answers",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theoutdoorsapp-outdoors",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thepantrybutler-pantry",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "therenovationroom-renovation-room",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "therevenueaireport-the-revenue-ai-report",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thetavantage-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thetempleofdoom-draco-draco",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thetempleofdoom-hyperion-hyperion",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theusedcarindex-feed",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thevicinityapp-vicinity-agent-api",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thewheelatlas-wheel-atlas",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theytree-theytree",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thingctx-thingctx",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thinkreasonlearn-founderbrain",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thinkstack-app-thinkstack",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thinqos-mind",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thisisdelightful-games-research-starter-pack",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "thmenu-thmenu",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thousand-api-thousand-api",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "threadlinqs-intelthreadlinqs-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "threadotter-agent",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thruact-thruact",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thrustlab-thrustlab",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tianxiagongchang-factory-search",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ticexplorer-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tickerall-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tickerdb-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tickerfacts-fundamentals",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tickerinside-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tickerseer-tickerseer",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tickerz-tickerz",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ticketsministry-events",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tidemarkresearch-tidemark",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tierux-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tilebox-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tilwhen-tilwhen",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "timequip-timequip",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "timesrare-canvas",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tintin-x-tryon",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tinysend-tinysend",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tipranks-tipranks",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tkawen-intelligence-gateway",
    "date": "2026-12-21",
    "source_http": 200,
    "repo_http": null

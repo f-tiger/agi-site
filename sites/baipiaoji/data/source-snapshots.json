@@ -128,6 +128,25 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "5dd51150c8ad6ae3",
+    "added": [],
+    "removed": [
+     "0.6b",
+     "1.7b",
+     "10b",
+     "110b",
+     "122b",
+     "14b",
+     "17b",
+     "1image",
+     "1m",
+     "22b",
+     "235b",
+     "27b"
+    ]
    }
   },
   "kimi": {
@@ -1292,6 +1311,29 @@
      "$990,"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "eb8a0656f913e316",
+    "added": [
+     "$17",
+     "$18",
+     "$2",
+     "$21",
+     "$23",
+     "$24",
+     "$25",
+     "$26",
+     "$27",
+     "$28",
+     "$3",
+     "$31"
+    ],
+    "removed": [
+     "10minutes",
+     "250seconds",
+     "5minutes"
+    ]
    }
   },
   "fish-audio": {
@@ -1424,7 +1466,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-21",
-   "status": 0,
+   "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1453,8 +1495,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1505,6 +1546,16 @@
      "36.6k"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "8c79551ab3bbe058",
+    "added": [
+     "5.7k"
+    ],
+    "removed": [
+     "5.6k"
+    ]
    }
   },
   "poe": {
@@ -1630,10 +1681,8 @@
    },
    "pending": {
     "seen": "2026-12-21",
-    "hash": "3a4b354af312e2d6",
-    "added": [
-     "88b"
-    ],
+    "hash": "306f3bf6941902cd",
+    "added": [],
     "removed": [
      "5m"
     ]
@@ -1685,6 +1734,14 @@
      "5b"
     ],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "7b5a99df06c16136",
+    "added": [
+     "293b"
+    ],
+    "removed": []
    }
   },
   "wujie": {
@@ -1823,9 +1880,11 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-21",
-    "hash": "92d8d1e134994440",
+    "hash": "57cdb47ac8c8ed1c",
     "added": [
-     "3.9k"
+     "130k",
+     "5.5k",
+     "58k"
     ],
     "removed": [
      "1.1k",
@@ -2178,6 +2237,15 @@
     ],
     "removed": [],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "6d999d7e84877a40",
+    "added": [
+     "550b",
+     "55b"
+    ],
+    "removed": []
    }
   },
   "dify": {
@@ -2357,9 +2425,9 @@
    },
    "pending": {
     "seen": "2026-12-21",
-    "hash": "ce86a4aff9dfae03",
+    "hash": "e443a27244d06c06",
     "added": [
-     "5days"
+     "6days"
     ],
     "removed": [
      "3days"
@@ -3015,6 +3083,16 @@
      "$96"
     ],
     "checked_then": "2026-09-21"
+   },
+   "pending": {
+    "seen": "2026-12-21",
+    "hash": "b122cf7ab3264b7d",
+    "added": [
+     "86b"
+    ],
+    "removed": [
+     "2m"
+    ]
    }
   },
   "kiro": {

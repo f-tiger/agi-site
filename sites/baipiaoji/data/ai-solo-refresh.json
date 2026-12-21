@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-21T06:12:10.546Z",
+  "lastRun": "2026-12-21T16:00:42.820Z",
   "status": "degraded",
-  "checkedSources": 6,
+  "checkedSources": 5,
   "queue": [
     {
       "caseId": "typingmind",
@@ -331,19 +331,19 @@
       "caseId": "monai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/Florian",
-      "lastChecked": "2026-12-16T00:30:12.239Z"
+      "lastChecked": "2026-12-21T16:00:42.820Z"
     },
     {
       "caseId": "erly",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.starterstory.com/stories/this-insanely-simple-app-makes-50k-month",
-      "lastChecked": "2026-12-16T00:30:12.239Z"
+      "lastChecked": "2026-12-21T16:00:42.820Z"
     },
     {
       "caseId": "luca-running",
       "reason": "source-unreachable",
       "sourceUrl": "https://chalsarboleya.substack.com/p/how-ai-hype-pushed-us-to-100k-arr",
-      "lastChecked": "2026-12-16T11:59:11.059Z"
+      "lastChecked": "2026-12-21T16:00:42.820Z"
     },
     {
       "caseId": "formula-bot",
@@ -386,12 +386,12 @@
     "photo-ai|https://levels.io/new-420k-mo-revenue-record-lex-fridman": {
       "caseId": "photo-ai",
       "sourceUrl": "https://levels.io/new-420k-mo-revenue-record-lex-fridman",
-      "lastAttempt": "2026-12-16T11:59:11.059Z",
+      "lastAttempt": "2026-12-21T16:00:42.820Z",
       "status": "available",
       "http": 200,
       "consecutiveChange": 0,
-      "lastSuccess": "2026-12-16T11:59:11.059Z",
-      "lastHash": "2cbb9b667d97e00ffd824c4b222a7c25d72d6d7904535dc3cf9bc88733b05dfe",
+      "lastSuccess": "2026-12-21T16:00:42.820Z",
+      "lastHash": "4dce75dcea29e995b141ea84fd8e1ec7dedd7522cd7e4a62ca414c8a222a21ac",
       "hash": "2582647f696e5face9209c64d7149c837ff458d1786c62fd6c4d8738f26f1d6f",
       "simhash": "3007af05afbd909d",
       "words": 267
@@ -1156,7 +1156,7 @@
     "monai|https://www.starterstory.com/Florian": {
       "caseId": "monai",
       "sourceUrl": "https://www.starterstory.com/Florian",
-      "lastAttempt": "2026-12-16T00:30:12.239Z",
+      "lastAttempt": "2026-12-21T16:00:42.820Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1164,7 +1164,7 @@
     "erly|https://www.starterstory.com/stories/this-insanely-simple-app-makes-50k-month": {
       "caseId": "erly",
       "sourceUrl": "https://www.starterstory.com/stories/this-insanely-simple-app-makes-50k-month",
-      "lastAttempt": "2026-12-16T00:30:12.239Z",
+      "lastAttempt": "2026-12-21T16:00:42.820Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1172,7 +1172,7 @@
     "luca-running|https://chalsarboleya.substack.com/p/how-ai-hype-pushed-us-to-100k-arr": {
       "caseId": "luca-running",
       "sourceUrl": "https://chalsarboleya.substack.com/p/how-ai-hype-pushed-us-to-100k-arr",
-      "lastAttempt": "2026-12-16T11:59:11.059Z",
+      "lastAttempt": "2026-12-21T16:00:42.820Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -1180,42 +1180,27 @@
     "humi-journal|https://www.linkedin.com/posts/sean-conerly-49063054_i-shut-down-my-app-not-because-it-failed-activity-7493074271565656064-oit0": {
       "caseId": "humi-journal",
       "sourceUrl": "https://www.linkedin.com/posts/sean-conerly-49063054_i-shut-down-my-app-not-because-it-failed-activity-7493074271565656064-oit0",
-      "lastAttempt": "2026-12-16T11:59:11.059Z",
+      "lastAttempt": "2026-12-21T16:00:42.820Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-16T11:59:11.059Z",
-      "lastHash": "f25f79abc092606e1390ef34bd16e20793098ff75e5065dcedf361e5e8eeca72",
+      "lastSuccess": "2026-12-21T16:00:42.820Z",
+      "lastHash": "e01c9fb89e255868f0cc5ef78599efe0ed403dfae8de70a76a36db26976248e5",
       "hash": "eb89880e44df3531a5e5bf75c3b53f637e5eb4b527acd0710a2858d96710f95a",
       "simhash": "a4dbb553077280be",
       "words": 491,
       "consecutiveChange": 0
     }
   },
-  "cursor": 63,
+  "cursor": 1,
   "errors": [
     {
-      "caseId": "glowly-ai",
-      "sourceUrl": "https://www.starterstory.com/stories/the-lazy-method-how-i-build-10k-month-apps",
+      "caseId": "monai",
+      "sourceUrl": "https://www.starterstory.com/Florian",
       "reason": "body-limit"
     },
     {
-      "caseId": "glowly-ai",
-      "sourceUrl": "https://www.glowlyaiapp.com/",
-      "reason": "network-error"
-    },
-    {
-      "caseId": "glamour-color",
-      "sourceUrl": "https://trustmrr.com/startup/glamour",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "social-wizard",
-      "sourceUrl": "https://www.starterstory.com/kelechi",
-      "reason": "body-limit"
-    },
-    {
-      "caseId": "boltai",
-      "sourceUrl": "https://newsletter.danielnguyen.me/p/sep-2024-interview-on-indie-hackers",
+      "caseId": "erly",
+      "sourceUrl": "https://www.starterstory.com/stories/this-insanely-simple-app-makes-50k-month",
       "reason": "body-limit"
     }
   ]

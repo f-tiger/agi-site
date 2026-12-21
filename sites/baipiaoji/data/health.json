@@ -90,8 +90,7 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "status": 403,
       "checked_at": "2026-12-21"
     },
     {
@@ -160,9 +159,8 @@
     {
       "slug": "siliconflow",
       "url": "https://siliconflow.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-21"
     },
     {
@@ -231,9 +229,8 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-21"
     },
     {
@@ -485,9 +482,8 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-21"
     },
     {
@@ -557,9 +553,8 @@
     {
       "slug": "baixiaoying",
       "url": "https://ying.baichuan-ai.com",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-21"
     },
     {
@@ -761,8 +756,9 @@
     {
       "slug": "xfyun-peiyin",
       "url": "https://peiyin.xunfei.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-21"
     },
     {
@@ -2369,8 +2365,8 @@
     {
       "slug": "ask-rbg",
       "url": "https://ask-rbg.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 503,
       "checked_at": "2026-12-21"
     },
     {

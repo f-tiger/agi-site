@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-21",
-  "source_generated_at": "2026-12-21T06:10:44.545Z",
-  "exported_at": "2026-12-21T06:10:44.629Z",
+  "source_generated_at": "2026-12-21T15:59:20.311Z",
+  "exported_at": "2026-12-21T15:59:20.399Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-23",
   "until": "2026-12-21",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 457,
+  "humans_referred": 466,
   "referred_pageviews_complete_utc": {
     "count": 449,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.3,
+  "per_day": 16.6,
   "by_kind": {
-    "page": 151,
-    "judgement": 49,
-    "tool": 160,
+    "page": 156,
+    "judgement": 50,
+    "tool": 163,
     "plans": 17,
     "upgrade": 21,
     "category": 13,
@@ -34,11 +34,11 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 80
+      "n": 81
     },
     {
       "cat": "image",
-      "n": 63
+      "n": 64
     },
     {
       "cat": "video",
@@ -46,19 +46,19 @@
     },
     {
       "cat": "api",
-      "n": 27
+      "n": 28
     },
     {
       "cat": "writing",
       "n": 18
     },
     {
-      "cat": "coding",
+      "cat": "search",
       "n": 14
     },
     {
-      "cat": "search",
-      "n": 13
+      "cat": "coding",
+      "n": 14
     },
     {
       "cat": "local",
@@ -114,7 +114,7 @@
     {
       "slug": "fireworks",
       "cat": "api",
-      "n": 5
+      "n": 6
     },
     {
       "slug": "haiper",
@@ -159,6 +159,11 @@
     {
       "slug": "kling",
       "cat": "video",
+      "n": 3
+    },
+    {
+      "slug": "civitai",
+      "cat": "image",
       "n": 3
     },
     {
@@ -212,6 +217,11 @@
       "n": 2
     },
     {
+      "slug": "quark-ai",
+      "cat": "search",
+      "n": 2
+    },
+    {
       "slug": "tusiart",
       "cat": "image",
       "n": 2
@@ -219,11 +229,6 @@
     {
       "slug": "wordvice",
       "cat": "writing",
-      "n": 2
-    },
-    {
-      "slug": "civitai",
-      "cat": "image",
       "n": 2
     },
     {
@@ -280,17 +285,12 @@
       "slug": "bing-image",
       "cat": "image",
       "n": 1
-    },
-    {
-      "slug": "chatgpt",
-      "cat": "chat",
-      "n": 1
     }
   ],
   "judgement": [
     {
       "path": "/is-grok-still-free",
-      "n": 25
+      "n": 26
     },
     {
       "path": "/is-civitai-still-free",
@@ -336,22 +336,22 @@
     },
     {
       "path": "/is-grok-still-free",
-      "n": 25
+      "n": 26
     },
     {
       "path": "/",
-      "n": 23
+      "n": 24
     },
     {
       "path": "jimeng",
       "n": 21
     },
     {
-      "path": "grok",
-      "n": 17
+      "path": "/which-ai-tools-are-completely-free",
+      "n": 20
     },
     {
-      "path": "/which-ai-tools-are-completely-free",
+      "path": "grok",
       "n": 17
     },
     {
@@ -391,16 +391,16 @@
       "n": 6
     },
     {
+      "path": "fireworks",
+      "n": 6
+    },
+    {
       "path": "/what-happens-when-your-free-image-tool-runs-out",
       "n": 6
     },
     {
       "path": "/agents/",
       "n": 6
-    },
-    {
-      "path": "fireworks",
-      "n": 5
     },
     {
       "path": "haiper",
@@ -491,6 +491,10 @@
       "n": 3
     },
     {
+      "path": "civitai",
+      "n": 3
+    },
+    {
       "path": "/alternatives/continue",
       "n": 2
     },
@@ -547,6 +551,10 @@
       "n": 2
     },
     {
+      "path": "quark-ai",
+      "n": 2
+    },
+    {
       "path": "tusiart",
       "n": 2
     },
@@ -561,28 +569,20 @@
     {
       "path": "/wall/siliconflow",
       "n": 2
-    },
-    {
-      "path": "/why-did-my-ai-free-tier-stop-working",
-      "n": 2
-    },
-    {
-      "path": "image",
-      "n": 2
     }
   ],
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 197
+      "n": 203
     },
     {
       "ref": "cn.bing.com",
-      "n": 76
+      "n": 77
     },
     {
       "ref": "www.bing.com",
-      "n": 56
+      "n": 57
     },
     {
       "ref": "m.baidu.com",
@@ -593,11 +593,11 @@
       "n": 26
     },
     {
-      "ref": "duckduckgo.com",
-      "n": 7
+      "ref": "www.doubao.com",
+      "n": 8
     },
     {
-      "ref": "www.doubao.com",
+      "ref": "duckduckgo.com",
       "n": 7
     },
     {
@@ -665,6 +665,11 @@
       "n": 3
     },
     {
+      "ref": "www.doubao.com",
+      "path": "/",
+      "n": 2
+    },
+    {
       "ref": "chatgpt.com",
       "path": "/en/tools/seaart",
       "n": 1
@@ -696,11 +701,6 @@
     },
     {
       "ref": "www.doubao.com",
-      "path": "/",
-      "n": 1
-    },
-    {
-      "ref": "www.doubao.com",
       "path": "/tools/kling",
       "n": 1
     },
@@ -722,27 +722,27 @@
   ],
   "events": {
     "manju": 11153,
-    "biz": 1654,
-    "ai_solo": 1454,
-    "github_tools": 614,
-    "sub_view": 224,
-    "gs": 165,
-    "home": 130,
-    "go": 97,
+    "biz": 1691,
+    "ai_solo": 1461,
+    "github_tools": 618,
+    "sub_view": 238,
+    "gs": 167,
+    "home": 154,
+    "go": 113,
     "quote": 92,
-    "calc": 64,
-    "star": 33,
+    "calc": 67,
+    "star": 37,
     "earn": 18,
     "gs_go": 12,
     "coding_access": 7,
+    "video": 6,
     "depth": 4,
     "distribution": 4,
-    "video": 4,
     "ad": 1
   },
   "submissions": {
-    "new": 959,
-    "total": 959
+    "new": 969,
+    "total": 969
   },
   "ads": {},
   "commercial_triggers": {
@@ -754,9 +754,9 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 438,
+      "vendor-view": 449,
       "vendor-sponsor": 0,
-      "vendor-wait": 81,
+      "vendor-wait": 83,
       "ad-view": 22,
       "ad-inquiry": 0,
       "sponsor-inquiry-accepted": 0,
@@ -1152,8 +1152,8 @@
     "accounts": {
       "created": 28,
       "new_accounts_currently_email_verified": 14,
-      "total_non_test": 49,
-      "total_currently_email_verified": 26
+      "total_non_test": 51,
+      "total_currently_email_verified": 28
     },
     "accounts_daily": [
       {
@@ -1348,25 +1348,25 @@
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": 124,
+    "clicks": 148,
     "unclassified_records": 0,
     "by_language": {
-      "zh": 118,
+      "zh": 142,
       "en": 6,
       "other": 0
     },
     "by_block": [
       {
         "id": "site-header",
-        "n": 37
+        "n": 46
       },
       {
         "id": "directory",
-        "n": 32
+        "n": 40
       },
       {
         "id": "hero",
-        "n": 29
+        "n": 35
       },
       {
         "id": "site-footer",
@@ -1403,12 +1403,16 @@
       {
         "id": "siteready",
         "n": 1
+      },
+      {
+        "id": "submit-cta",
+        "n": 1
       }
     ],
     "by_destination": [
       {
         "id": "tool-category",
-        "n": 25
+        "n": 33
       },
       {
         "id": "manju",
@@ -1416,18 +1420,26 @@
       },
       {
         "id": "toolbox",
-        "n": 12
-      },
-      {
-        "id": "homepage",
-        "n": 9
+        "n": 13
       },
       {
         "id": "tool-directory",
-        "n": 8
+        "n": 11
+      },
+      {
+        "id": "homepage",
+        "n": 10
       },
       {
         "id": "submit-tool",
+        "n": 9
+      },
+      {
+        "id": "comparisons",
+        "n": 8
+      },
+      {
+        "id": "feature-map",
         "n": 7
       },
       {
@@ -1439,15 +1451,11 @@
         "n": 6
       },
       {
-        "id": "comparisons",
-        "n": 5
-      },
-      {
-        "id": "feature-map",
-        "n": 5
-      },
-      {
         "id": "github-tools",
+        "n": 3
+      },
+      {
+        "id": "video-quota",
         "n": 3
       },
       {
@@ -1456,6 +1464,10 @@
       },
       {
         "id": "ai-tools",
+        "n": 2
+      },
+      {
+        "id": "chat-limits",
         "n": 2
       },
       {
@@ -1504,10 +1516,6 @@
       },
       {
         "id": "source-method",
-        "n": 1
-      },
-      {
-        "id": "video-quota",
         "n": 1
       },
       {
@@ -1743,8 +1751,8 @@
       {
         "date": "2026-12-21",
         "complete": false,
-        "clicks": 0,
-        "zh": 0,
+        "clicks": 24,
+        "zh": 24,
         "en": 0,
         "other": 0
       }
@@ -1754,7 +1762,7 @@
         "language": "zh",
         "block": "directory",
         "destination": "tool-category",
-        "n": 22
+        "n": 30
       },
       {
         "language": "zh",
@@ -1766,7 +1774,25 @@
         "language": "zh",
         "block": "site-header",
         "destination": "toolbox",
-        "n": 9
+        "n": 10
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 8
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 7
+      },
+      {
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 7
       },
       {
         "language": "zh",
@@ -1777,25 +1803,19 @@
       {
         "language": "zh",
         "block": "site-header",
-        "destination": "homepage",
+        "destination": "tool-directory",
         "n": 6
       },
       {
         "language": "zh",
-        "block": "site-header",
-        "destination": "feature-map",
+        "block": "hero",
+        "destination": "tool-directory",
         "n": 5
       },
       {
         "language": "zh",
         "block": "hero",
         "destination": "tool-profile",
-        "n": 5
-      },
-      {
-        "language": "zh",
-        "block": "site-header",
-        "destination": "comparisons",
         "n": 5
       },
       {
@@ -1808,18 +1828,6 @@
         "language": "zh",
         "block": "other",
         "destination": "manju",
-        "n": 4
-      },
-      {
-        "language": "zh",
-        "block": "hero",
-        "destination": "tool-directory",
-        "n": 4
-      },
-      {
-        "language": "zh",
-        "block": "site-header",
-        "destination": "tool-directory",
         "n": 4
       },
       {
@@ -1856,6 +1864,18 @@
         "language": "en",
         "block": "site-header",
         "destination": "homepage",
+        "n": 2
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "chat-limits",
+        "n": 2
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "video-quota",
         "n": 2
       },
       {
@@ -1994,6 +2014,18 @@
         "language": "zh",
         "block": "site-header",
         "destination": "video-hub",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "hero",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "language": "zh",
+        "block": "submit-cta",
+        "destination": "submit-tool",
         "n": 1
       }
     ],
@@ -2749,6 +2781,94 @@
         "block": "site-header",
         "destination": "video-hub",
         "n": 1
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 8
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "hero",
+        "destination": "chat-limits",
+        "n": 2
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "hero",
+        "destination": "tool-directory",
+        "n": 1
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "hero",
+        "destination": "submit-tool",
+        "n": 1
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "hero",
+        "destination": "video-quota",
+        "n": 2
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "homepage",
+        "n": 1
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "tool-directory",
+        "n": 2
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "feature-map",
+        "n": 2
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "toolbox",
+        "n": 1
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "site-header",
+        "destination": "comparisons",
+        "n": 3
+      },
+      {
+        "date": "2026-12-21",
+        "complete": false,
+        "language": "zh",
+        "block": "submit-cta",
+        "destination": "submit-tool",
+        "n": 1
       }
     ],
     "definitions": {
@@ -2804,7 +2924,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-21T06:10:44.545Z",
+    "source_generated_at": "2026-12-21T15:59:20.311Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-23",
@@ -2877,7 +2997,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-21T06:10:44.545Z",
+      "source_generated_at": "2026-12-21T15:59:20.311Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {
