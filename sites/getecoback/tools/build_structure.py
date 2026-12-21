@@ -4386,7 +4386,9 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
         field += f'window_tiktok_entry:(({event_check})&&windowTikTokMeasure())||undefined,'
     return ('<!--EB_TRACK--><script>(function(){' + marker +
          'function _ex(){if(window.__probe||navigator.webdriver||navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||/getecoback-ci/i.test(navigator.userAgent))return true;'
-         'var _s=String(location.search||"");if(/(?:^|[?&])(?:__probe|__ci|ci|qa|__qa|ci_audit)(?:=|$|&)/.test(_s)||/(?:^|[?&])utm_source=verify(?:&|$)/.test(_s))return true;'
+         'var _re=/(?:^|[?&])(?:__probe|__ci|ci|qa|__qa|ci_audit)(?:=|$|&)|(?:^|[?&])utm_source=verify(?:&|$)/;'
+         'var _s=String(location.search||""),_r=String(document.referrer||""),_rq=_r.indexOf("?")>=0?_r.slice(_r.indexOf("?")):"";'
+         'if(_re.test(_s)||_re.test(_rq))return true;'
          'try{if(typeof localStorage!=="undefined"&&localStorage.getItem("fleet_ga4_choice_v1")==="denied")return true;}catch(e){return true;}return false;}'
          # First-party beacon: same-origin, no cookies, no ids. Mirrors every
          # gtag event into our own D1 so the funnel stays measurable without a

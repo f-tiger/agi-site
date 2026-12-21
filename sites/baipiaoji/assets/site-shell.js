@@ -27,7 +27,7 @@ window.bpjTrackKeyEvent=function(eventName,{targetDomain='baipiaoji.com',slotPos
   }catch{return false;}
 };
 const main=document.querySelector('main');if(main&&!document.getElementById('bpj-main')){const anchor=document.createElement('span');anchor.id='bpj-main';anchor.tabIndex=-1;main.prepend(anchor);}
-const emit=(a)=>{if(!qa&&window.bpjEv)window.bpjEv('home','/discovery/'+a);};
+const emit=(a)=>{if(!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('home','/discovery/'+a);};
 document.querySelectorAll('[data-bpj-next]').forEach(a=>a.addEventListener('click',()=>emit('next'+new URL(a.href).pathname)));
 document.querySelectorAll('[data-bpj-share]').forEach(button => {
   const box = button.closest('[data-share-url]');
@@ -54,7 +54,7 @@ document.querySelectorAll('[data-bpj-share]').forEach(button => {
       else await navigator.clipboard.writeText(mode === 'cite' ? `[${title}](${url}) — BPJ` : url);
       if (toolShare) {
         status.textContent = native ? (zh ? '已调用系统分享。' : 'Opened system sharing.') : (zh ? '分享链接已复制。' : 'Share link copied.');
-        if (!navigator.webdriver && navigator.doNotTrack !== '1' && navigator.globalPrivacyControl !== true) {
+        if (!isAnalyticsBlocked()) {
           emit('share/ai-featured/' + (native ? 'native' : 'copy'));
         }
       } else {
