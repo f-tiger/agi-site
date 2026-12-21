@@ -1,0 +1,92 @@
+{
+  "profile": "data-package",
+  "name": "us-china-hts-section-301-dataset",
+  "title": "US-China HTS Tariff, Section 301 Duty Stack & CPSC Recall Dataset",
+  "version": "2026-W52",
+  "generated": "2026-12-21",
+  "homepage": "https://source.agiscorecard.com/packs",
+  "repository": "https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SourceRadar (source.agiscorecard.com)",
+      "path": "https://source.agiscorecard.com"
+    },
+    {
+      "title": "USITC Harmonized Tariff Schedule REST API",
+      "path": "https://hts.usitc.gov/"
+    },
+    {
+      "title": "CPSC SaferProducts.gov Recall REST API",
+      "path": "https://www.saferproducts.gov/RestWebServices/Recall"
+    },
+    {
+      "title": "Federal Register API",
+      "path": "https://www.federalregister.gov/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "sample-2026-w51",
+      "path": "datasets/sample-2026-W51.csv",
+      "format": "csv",
+      "description": "Free 10-SKU public sample (sample-2026-W51) with 1688 FOB bands, landed cost, candidate HTS8 & CPSC recalls",
+      "bytes": 2321,
+      "sha256": "7a903479568ada85f361d6b5fe21709da7f92842f4b2e2465283969a06451cc7"
+    },
+    {
+      "name": "sample-2026-w52",
+      "path": "datasets/sample-2026-W52.csv",
+      "format": "csv",
+      "description": "Free 10-SKU public sample (sample-2026-W52) with 1688 FOB bands, landed cost, candidate HTS8 & CPSC recalls",
+      "bytes": 2321,
+      "sha256": "7a903479568ada85f361d6b5fe21709da7f92842f4b2e2465283969a06451cc7"
+    },
+    {
+      "name": "tariff-history",
+      "path": "datasets/tariff-history.csv",
+      "format": "csv",
+      "description": "Longitudinal weekly tariff & landed-cost tracker across all public categories",
+      "bytes": 7393,
+      "sha256": "55ebc3a0b2819535ff6bb5dd086f3b7e9548be8adb480377d18529ff699759b5"
+    },
+    {
+      "name": "duty-stack",
+      "path": "datasets/duty-stack.json",
+      "format": "json",
+      "description": "Post-IEEPA China->US duty stack rules, MPF/HMF fees, and superseded claims",
+      "bytes": 5535,
+      "sha256": "8704aefa08d7595c2994759e0853f4e798b02b34817065d60e21c57fff4573fe"
+    },
+    {
+      "name": "s301-ladder",
+      "path": "datasets/s301-ladder.json",
+      "format": "json",
+      "description": "Official USITC Chapter 99 subchapter III Section 301 heading rate ladder",
+      "bytes": 43537,
+      "sha256": "fc64bfd759fbb83ea85ce6794a12d3a2cb0740646ca9bb66cb3dc33299e3398a"
+    },
+    {
+      "name": "recalls",
+      "path": "datasets/recalls.json",
+      "format": "json",
+      "description": "365-day official CPSC recall keyword hits by product category",
+      "bytes": 15087,
+      "sha256": "bc51d87e3115c63f14221c15c45f0f6b49f1c21d97b19565a4e10f34d7d3efb9"
+    },
+    {
+      "name": "import-rule-changes",
+      "path": "datasets/import-rule-changes.json",
+      "format": "json",
+      "description": "Federal Register general US import rule changes (last 120 days)",
+      "bytes": 25190,
+      "sha256": "2687f8ea89c1f754f446f041d8f33e007621a2b6a9b59a8a268c26a742c39f7c"
+    }
+  ]
+}

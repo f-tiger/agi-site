@@ -5,6 +5,7 @@ import {readState} from './daily.mjs';
 import collectorCore from '../../js/collector-core.js';
 import {shareCopy} from '../../collector-assets/series-share-card.mjs';
 import {renderVerifiedAsinSection,renderQuickVerifiedStrip} from './us-asin-cards.mjs';
+import {buildSeriesMasterMatrix,writeSeriesMatrixDataset,MATRIX_UPDATED} from './series-matrix.mjs';
 export const seriesState=readState();
 export const seriesSlugs=['series',...seriesState.series.map(s=>'series/'+s.id)];
 const copy={
@@ -19,7 +20,8 @@ export function buildSeries({emit,write,route,esc,origin,locales,brands}){
  const desk=`<aside class="series-desk"><h2>${c.status}</h2><p>${c.statusText}</p><p>${c.scope}</p>${run?`<p>${c.latest}: <time datetime="${run.date}">${run.date}</time> · ${c[run.status]}</p>`:''}<a href="/collector-assets/series-catalog.json">JSON · ${records.length}</a> · <a href="https://github.com/f-tiger/agi-site/actions/workflows/deploy-thedollscout.yml">GitHub Actions</a></aside>`;
  const hubQuickStrip=lang==='en'?renderQuickVerifiedStrip({ids:['smiski-official-1','smiski-official-2','sonny-angel-official-1'],lang,sectionId:'quick-verified-series-hub',withShoppingItemAttrs:true,placement:'card'}):'';
  const hubVerifiedHTML=renderVerifiedAsinSection({target:'brands/smiski',lang,sectionId:'verified-series-hub-picks',heading:lang==='zh'?'已核验美国站 SMISKI / Sonny Angel 官方旗舰与防尘展示架':'Verified US Official Storefront Picks & Acrylic Display Risers',intro:lang==='zh'?'以下 Amazon 美国站直达商品页已通过官方旗舰归属（#bylineInfo）与防尘展示尺寸核验。':'Direct Amazon.com listings verified for official brand storefront attribution (#bylineInfo) and fitted clear acrylic figure risers.',withShoppingItemAttrs:true,placement:'card',maxItems:4});
- emit(lang,'series',c.title,c.intro,hubQuickStrip+workspaceHTML({lang,records,route,esc,directory:true})+hubVerifiedHTML+desk,[c.intro,c.scope,c.statusText,...records.map(s=>s.title+'\n'+origin+route(lang,'series/'+s.id))],[{'@type':'ItemList',name:c.title,itemListElement:records.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.title,url:origin+route(lang,'series/'+s.id)}))}],[day,'2026-10-30'].sort().at(-1));
+ const masterMatrix=buildSeriesMasterMatrix({lang,records,route,esc,origin,localeTag:locales[lang].tag});
+ emit(lang,'series',c.title,c.intro,hubQuickStrip+workspaceHTML({lang,records,route,esc,directory:true})+masterMatrix.html+hubVerifiedHTML+desk,[c.intro,c.scope,c.statusText,...masterMatrix.paragraphs,...records.map(s=>s.title+'\n'+origin+route(lang,'series/'+s.id))],[{'@type':'ItemList',name:c.title,itemListElement:records.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.title,url:origin+route(lang,'series/'+s.id)}))},...masterMatrix.schemas],[day,MATRIX_UPDATED].sort().at(-1));
  for(const s of records){const sc=shareCopy[lang],modified=[s.modified,'2026-11-07'].sort().at(-1),brand=brands.find(b=>b.id===s.brand),url=origin+route(lang,'series/'+s.id),desc=s.title+' — '+c.intro;
  const share=`<section id="share-card" class="series-share" data-series-share><h3>${sc.title}</h3><p>${sc.intro}</p><p>${sc.note}</p><div class="actions"><button type="button" class="button primary" data-share-preview disabled>${sc.preview}</button><button type="button" class="button" data-share-download disabled>${sc.download}</button></div><p class="small" data-share-status role="status">${sc.idle}</p><img data-share-image alt="${esc(sc.alt)}" hidden><details><summary>${sc.text}</summary><div data-share-details hidden></div></details><script type="application/json" data-share-config>${JSON.stringify({id:s.id,title:s.title,names:s.names,source:s.source,checked:s.checked,canonical:url,language:lang}).replace(/</g,'\\u003c')}</script></section>`;
  const swapLink=['smiski-museum','sonny-angel-snack-series'].includes(s.id)?`<p><a href="${route(lang,swapSlug)}">${swapCopy[lang].sheet}: ${swapCopy[lang].print}</a></p>`:'';
@@ -31,4 +33,5 @@ export function buildSeries({emit,write,route,esc,origin,locales,brands}){
  }
  }
  write('collector-assets/series-catalog.json',JSON.stringify({schema:1,lastRun:run,scope:'Official named checklists only; not stock, release dates, prices or probabilities.',series:records.map(({hash,...s})=>({...s,urls:Object.fromEntries(Object.keys(locales).map(l=>[l,origin+route(l,'series/'+s.id)])),mcpProbabilityTool:'calculate_style_probability',probabilityInput:'User supplies the probability printed for the exact style; no inferred odds.'}))},null,2)+'\n');
+ writeSeriesMatrixDataset({write,records,origin,locales,route});
 }

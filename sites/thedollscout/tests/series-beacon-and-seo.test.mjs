@@ -414,3 +414,48 @@ test('All 15+ legacy off-topic root AI/PDF/JSON utility pages carry noindex, nof
     );
   }
 });
+
+test('SMISKI, Sonny Angel & /series publish complete 28-series / 228-figure matrix tables, Dataset/FAQPage JSON-LD and truthful static lastmod', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(tdsRoot, 'collector-assets/series-catalog.json'), 'utf8'));
+  const matrix = JSON.parse(fs.readFileSync(path.join(tdsRoot, 'collector-assets/series-matrix.json'), 'utf8'));
+  assert.equal(matrix.totals.seriesCount, catalog.series.length);
+  assert.equal(matrix.totals.seriesCount, 28);
+  assert.equal(matrix.totals.byBrand.smiski.seriesCount, 18);
+  assert.equal(matrix.totals.byBrand.smiski.namedRegularFigures, 108);
+  assert.equal(matrix.totals.byBrand['sonny-angel'].seriesCount, 10);
+  assert.equal(matrix.totals.byBrand['sonny-angel'].namedRegularFigures, 120);
+  assert.equal(matrix.totals.namedRegularFigures, 228);
+  assert.equal(matrix.series.every((s) => !JSON.stringify(s).includes('ecoback0d-20')), true, 'Matrix dataset must stay affiliate-free');
+
+  const smiskiHtml = fs.readFileSync(path.join(tdsRoot, 'brands/smiski.html'), 'utf8');
+  const sonnyHtml = fs.readFileSync(path.join(tdsRoot, 'brands/sonny-angel.html'), 'utf8');
+  const hubHtml = fs.readFileSync(path.join(tdsRoot, 'series.html'), 'utf8');
+
+  for (const s of catalog.series.filter((x) => x.brand === 'smiski')) {
+    assert.ok(smiskiHtml.includes(`/series/${s.id}#checklist`), `brands/smiski.html must link ${s.id}`);
+    assert.ok(hubHtml.includes(`/series/${s.id}#checklist`), `series.html must link ${s.id}`);
+  }
+  for (const s of catalog.series.filter((x) => x.brand === 'sonny-angel')) {
+    assert.ok(sonnyHtml.includes(`/series/${s.id}#checklist`), `brands/sonny-angel.html must link ${s.id}`);
+    assert.ok(hubHtml.includes(`/series/${s.id}#checklist`), `series.html must link ${s.id}`);
+  }
+
+  const sitemap = fs.readFileSync(path.join(tdsRoot, 'sitemap.xml'), 'utf8');
+  for (const [html, canonical] of [
+    [smiskiHtml, 'https://thedollscout.com/brands/smiski'],
+    [sonnyHtml, 'https://thedollscout.com/brands/sonny-angel'],
+    [hubHtml, 'https://thedollscout.com/series'],
+  ]) {
+    const ldRaw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    const graph = JSON.parse(ldRaw)['@graph'];
+    assert.ok(graph.some((n) => n['@type'] === 'Dataset' && n.distribution?.[0]?.contentUrl === 'https://thedollscout.com/collector-assets/series-matrix.json'));
+    assert.ok(graph.some((n) => n['@type'] === 'FAQPage' && n.mainEntity?.length >= 3));
+    assert.ok(html.includes('href="/collector-assets/series-matrix.json"'));
+    assert.ok(sitemap.includes(`<url><loc>${canonical}</loc><lastmod>2026-12-21</lastmod></url>`));
+  }
+
+  const deSmiski = fs.readFileSync(path.join(tdsRoot, 'de/brands/smiski.html'), 'utf8');
+  assert.equal(/ecoback0d-20|us-quick-shop/.test(deSmiski), false, 'DE smiski matrix must stay free of US affiliate links');
+  assert.ok(deSmiski.includes('id="smiski-series-matrix"'));
+});
+

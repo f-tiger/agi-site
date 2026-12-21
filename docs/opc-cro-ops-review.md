@@ -1,7 +1,7 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-21T23:13:39Z`
-- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`5`, P2=`2`, Optional Token Info=`2`)
+- **Generated (UTC)**: `2026-12-21T23:34:00Z`
+- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`5`, P2=`2`, Optional Token Info=`0`)
 - **GitHub Actions Deep Probe**: `True`
 
 ## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
@@ -23,8 +23,6 @@
 | `P1` | `E5_baipiaoji` | `morning_cro_0700` | `CRO_BPJ_POST_SUBMIT_LOW_CTR` | BaiPiaoJi post-submit CTR is 0.0% (0/175 views < 2.0%). **Fix:** Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%. |
 | `P2` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1` | GA4 v2 device split shows mobile carries 32.8% of external users on E1_getecoback_de_au but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
 | `P2` | `E5_baipiaoji` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E5` | GA4 v2 device split shows mobile carries 43.7% of external users on E5_baipiaoji but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
-| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_TIKTOK_REFRESH` | Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant. **Fix:** Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait). |
-| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_YOUTUBE_FORCE_SSL` | Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS). **Fix:** Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait). |
 
 ## 5-Engine Funnel Snapshot
 

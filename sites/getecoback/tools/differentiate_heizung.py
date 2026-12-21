@@ -343,7 +343,7 @@ ANGLES = {
      "aber ein Vielfaches. Ab 126 € pro Saison beginnt der Vergleich sich zu lohnen; ausschlaggebend "
      "ist, über wie viele Saisons du rechnest."),
   ],
-  "cta": ("<strong>Infrarotheizungen um 1.400 W auf Amazon.de</strong> — fürs Schlafzimmer auf ein "
+  "cta": ("<strong>Infrarotheizung (600 W, Zonenwärme — für 20 m² ggf. zwei Panels) auf Amazon.de</strong> — fürs Schlafzimmer auf ein "
           "Thermostat mit Zeitfunktion achten:"),
   "related": [("/guide/richtig-lueften-im-winter.html", "Richtig lüften im Winter →"),
               ("/guide/schimmel-am-fenster.html", "Schimmel am Fenster: Ursache und Abhilfe →"),

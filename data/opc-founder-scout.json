@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-21T15:58:57Z",
+ "generated_at": "2026-12-21T23:34:33Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -219,9 +219,9 @@
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
     "cmo_monitor_generated_at": "2026-12-21T14:59:15.791Z",
-    "d1_budget_generated_at": "2026-12-21T15:43:22Z",
-    "live_verify_generated_at": "2026-12-21T06:00:23.545618+00:00",
-    "sr_benchmark_generated_at": "2026-12-21T07:20:53.247Z"
+    "d1_budget_generated_at": "2026-12-21T17:26:13Z",
+    "live_verify_generated_at": "2026-12-21T23:11:44.838281+00:00",
+    "sr_benchmark_generated_at": "2026-12-21T21:42:30.162Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -365,7 +365,7 @@
     },
     {
      "id": "KILL_REDUNDANT_TDS_D1_CHURN",
-     "reason": "Snapshot (2026-12-21T15:43:22Z) recorded pre-stabilization yesterday=70.1% (dollscout-events=187,300), while post-c9396c0 today_pace dropped to 23.0% (dollscout-events=10,680); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+     "reason": "Snapshot (2026-12-21T17:26:13Z) recorded pre-stabilization yesterday=70.1% (dollscout-events=187,300), while post-c9396c0 today_pace dropped to 48.5% (dollscout-events=67,088); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
     }
    ]
   },
@@ -564,7 +564,7 @@
     {
      "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "Verify mid-day D1 rollover (yesterday=70.1% pre-c9396c0 -> today_pace=23.0% at 15.72h; baipiaoji-hits=1,099,454 yday/395,265 today, ecoback-events=211,264 today, dollscout-events=10,680 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: agi-owner-alerts-d1-cache-1223 (2026-12-23, T-2d), bpj-sr-creem-tax-inclusive-recovery-1223 (2026-12-23, T-2d), tds-aggregate-cache-d1-1223 (2026-12-23, T-2d)."
+     "summary": "Verify mid-day D1 rollover (yesterday=70.1% pre-c9396c0 -> today_pace=48.5% at 17.44h; baipiaoji-hits=1,099,454 yday/963,575 today, ecoback-events=319,643 today, dollscout-events=67,088 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: agi-owner-alerts-d1-cache-1223 (2026-12-23, T-2d), bpj-sr-creem-tax-inclusive-recovery-1223 (2026-12-23, T-2d), tds-aggregate-cache-d1-1223 (2026-12-23, T-2d)."
     },
     {
      "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -706,7 +706,7 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-21T07:20:53.247Z",
+    "audited_at": "2026-12-21T21:42:30.162Z",
     "sample_size": 12,
     "sites_with_automated_wcag_dom_errors": 7,
     "failure_rate_pct": 58.3,
@@ -743,24 +743,24 @@
   },
   "S6_unit_economics_allocation": {
    "d1_quota_freshness_audit": {
-    "snapshot_generated_at": "2026-12-21T15:43:22Z",
+    "snapshot_generated_at": "2026-12-21T17:26:13Z",
     "latest_cache_mitigation_deployed_at": "2026-12-09T23:07:35Z",
     "latest_index_mitigation_deployed_at": "2026-12-12T13:40:34Z",
     "snapshot_predates_latest_cache_fix": false,
     "d1_verdict": "error",
-    "d1_hours_elapsed_today": 15.72,
+    "d1_hours_elapsed_today": 17.44,
     "yesterday_pct_of_free_limit": 70.1,
-    "today_pace_pct_at_snapshot": 23.0,
+    "today_pace_pct_at_snapshot": 48.5,
     "baipiaoji_hits_rows_read_yesterday": 1099454,
-    "baipiaoji_hits_rows_read_today_partial": 395265,
+    "baipiaoji_hits_rows_read_today_partial": 963575,
     "baipiaoji_hits_share_pct": 31.4,
     "ecoback_events_rows_read_yesterday": 924991,
-    "ecoback_events_rows_read_today_partial": 211264,
+    "ecoback_events_rows_read_today_partial": 319643,
     "dollscout_events_rows_read_yesterday": 187300,
-    "dollscout_events_rows_read_today_partial": 10680,
+    "dollscout_events_rows_read_today_partial": 67088,
     "agiscorecard_events_rows_read_yesterday": 1011797,
-    "agiscorecard_events_rows_read_today_partial": 112266,
-    "anti_thrash_rule": "Yesterday (70.1% = 3,503,068 rows; dollscout-events=187,300) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-21T15:43:22Z, 15.72h elapsed) pace dropped to 23.0% (<=50% safe line; baipiaoji-hits=395,265, ecoback-events=211,264, dollscout-events=10,680). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
+    "agiscorecard_events_rows_read_today_partial": 238994,
+    "anti_thrash_rule": "Yesterday (70.1% = 3,503,068 rows; dollscout-events=187,300) carried pre-c9396c0 index reads triggering verdict='error', while post-c9396c0 today (2026-12-21T17:26:13Z, 17.44h elapsed) pace dropped to 48.5% (<=50% safe line; baipiaoji-hits=963,575, ecoback-events=319,643, dollscout-events=67,088). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
    },
    "anti_bot_measurement_constitution": {
     "version": "V29_ANTIBOT_CONSTITUTION",
@@ -814,7 +814,7 @@
      "tier": "DOUBLE_DOWN",
      "external_visits_28d": 215,
      "d1_rows_read_yesterday": 924991,
-     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 85.2% /dp/ live, Google.de 2/10->10/10 crawl rescue + AU summer cooling bridge + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (211,264 in first 15.72h today vs 924,991 yday)."
+     "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 85.2% /dp/ live, Google.de 2/10->10/10 crawl rescue + AU summer cooling bridge + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (319,643 in first 17.44h today vs 924,991 yday)."
     },
     {
      "asset": "siteready-ai + baipiaoji (B2B EU Battery DPP/BFSG & BPJ Anti-Bot Paywall + Search/Affiliate)",
@@ -842,7 +842,7 @@
      "tier": "AUTHORITY_FEEDER",
      "external_visits_28d": 369,
      "d1_rows_read_yesterday": 1011797,
-     "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (1,011,797/d yday, 112,266 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
+     "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (1,011,797/d yday, 238,994 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
     }
    ],
    "feedback_into_next_s1": "Concentrate 100% growth effort across the 5 Active Revenue Engines + 1 Authority Feeder (0 hours on 25 frozen subsites): GetEcoBack DE/AU (85.2% /dp/, Google.de GSC rescue & EnWG § 20a CPA) + SiteReady EU DPP/BFSG (<3% bounce & pre-checkout proof) + BuySomething ChatGPT GEO ($29/$39 Creem Card + Dataset CSV) + TheDollScout US active collector growth + Amazon US monetization + BaiPiaoJi OAuth/$29/$79 paywall & video-planner affiliate."

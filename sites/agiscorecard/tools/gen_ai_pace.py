@@ -70,6 +70,14 @@ html = html.replace('</div>\n<h2>Two speeds',
     <span style="font-size:2rem; font-weight:700; color:var(--accent); line-height:1;">62.5</span>
     <span style="line-height:1.3;"><span style="display:block; font-weight:600; color:var(--text); font-size:14px;">The rate that matters: AGI-2027 Thesis Tracker</span><span style="display:block; font-size:12.5px; color:var(--muted);">One auditable score for the decisive-capability axis, not benchmark noise →</span></span>
   </a>
+  <aside class="sr-companion-bridge" data-rsi-sr-bofu-bridge="1" aria-label="Research companion: live AI-Search readiness benchmark" style="margin:0 0 1.6rem;padding:14px 16px;background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;">
+    <div style="font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;">Companion dataset &middot; SiteReady</div>
+    <p style="margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--text);">Reading AI timelines for product or search strategy? Inspect our live 273-site AI-Search readiness dataset (crawler access, SSR pricing, <code>llms.txt</code>) or run a free 10-second URL check.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;">
+      <a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;background:var(--accent2);color:#0a0a0b;font-size:13.5px;font-weight:600;text-decoration:none;max-width:100%;">Explore 273-site AI-Search dataset &rarr;</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:500;text-decoration:none;max-width:100%;">Free URL check &nearr;</a>
+    </div>
+  </aside>
 <h2>Two speeds''')
 html = html.replace(
     '  </div>\n</article>',

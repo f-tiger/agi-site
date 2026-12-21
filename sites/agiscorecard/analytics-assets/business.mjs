@@ -124,6 +124,7 @@ export const KEY_CONVERSION_EVENTS = Object.freeze([
   'siteready_audit_launch',
   'tool_submit_verified',
   'fast_track_checkout_click',
+  'badge_verified_fasttrack',
   'quota_vendor_outbound',
 ]);
 export const KEY_EVENT_SLOTS = Object.freeze([
