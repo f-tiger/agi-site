@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-21T00:49:58Z",
+ "generated_at": "2026-12-21T07:03:28Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -40,7 +40,7 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 956,
+    "total_real_submissions": 959,
     "s_tier_same_domain_unsent_ready": 191,
     "remaining_s_tier_outreach": 10,
     "active_campaign": "pilot_990_v2_fasttrack",
@@ -51,7 +51,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-20T21:30:01.648Z",
+    "cmo_snapshot_generated_at": "2026-12-21T05:26:16.249Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
@@ -211,9 +211,9 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-20T21:30:01.648Z",
+    "cmo_monitor_generated_at": "2026-12-21T05:26:16.249Z",
     "d1_budget_generated_at": "2026-12-20T13:58:03Z",
-    "live_verify_generated_at": "2026-12-20T20:14:08.612956+00:00",
+    "live_verify_generated_at": "2026-12-21T06:00:23.545618+00:00",
     "sr_benchmark_generated_at": "2026-12-20T17:49:44.502Z"
    },
    "cash_register_forensics": {
@@ -346,7 +346,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 90.92% MCP registry crawler initialize+tools/list foam (1952/2147), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
+     "reason": "Strip 91.1% MCP registry crawler initialize+tools/list foam (1792/1967), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
     },
     {
      "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -368,22 +368,22 @@
     "siteready_estimated_real_scans_7d": 0,
     "siteready_external_checkout_starts_7d": 0,
     "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 167,
+    "bpj_post_submit_views_7d": 164,
     "bpj_ad_page_views_7d": 4,
-    "bpj_vendor_wait_dismissals_7d": 42,
+    "bpj_vendor_wait_dismissals_7d": 34,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 167 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 164 views; adPageViews=4, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 2147,
-    "handshake_and_list_crawler_calls_7d": 1952,
-    "unsupported_method_calls_7d": 148,
-    "crawler_foam_share_pct": 90.92,
-    "actual_audit_tool_calls_7d": 47,
-    "actual_business_signal_pct": 2.19,
-    "fix_pack_pricing_queries_7d": 19,
-    "ci_probes_excluded_7d": 3216,
+    "external_total_calls_7d": 1967,
+    "handshake_and_list_crawler_calls_7d": 1792,
+    "unsupported_method_calls_7d": 130,
+    "crawler_foam_share_pct": 91.1,
+    "actual_audit_tool_calls_7d": 45,
+    "actual_business_signal_pct": 2.29,
+    "fix_pack_pricing_queries_7d": 17,
+    "ci_probes_excluded_7d": 2926,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -498,8 +498,8 @@
    "require_daily_revenue_bearing_ship": true,
    "cold_start_grace_days": 14,
    "moss_ceo_charter": {
-    "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
-    "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
+    "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+    "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "engine_weights_pct": {
      "E2_siteready_b2b": 30,
@@ -508,8 +508,8 @@
      "E4_buysomething_sourceradar": 15,
      "E5_baipiaoji": 10
     },
-    "rainmaker_focus_override": "Run opc_cro_ops_audit.py --write --check-gh-runs every night; feed Top-1 P0/P1 CRO conversion leak + zero-reg acquisition wedges directly into tomorrow's >=80% CRO mission.",
-    "cro_priority_override": "Clear any P0 CRO leak from data/opc-cro-ops-audit.json immediately, then close Top-1 P1 leak (E1 /dp/ click share <50%, E5 submit CTR <2%, E3 US keepalive 0 clicks) and re-run opc_cro_ops_audit.py to prove resolution before shipping."
+    "rainmaker_focus_override": "TRAFFIC FAMINE WAR ROOM: Run opc_rsi_pain_miner.py --write first; select Top-3 PAIN-FAMINE-* external acquisition wedges (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow query expansion, Google noindex crawl-budget diet, E5 160/wk b_c>0 badge flywheel); NEVER propose low-traffic internal self-link churn.",
+    "cro_priority_override": "TRAFFIC-FIRST EXECUTION: Ship >=1 PAIN-FAMINE-* external traffic breakout asset every cycle (DR96 GitHub OSS/Dataset mirror, Bing/ChatGPT IndexNow high-info-gain calculator, Google 0-impression noindex diet, or E5 /submit b_c>0 1-click badge conversion); zero micro-UI tweaks on 0-traffic pages."
    },
    "allowed_manufacturing_scope": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "ui_code_mutation_blocked": false,
@@ -522,12 +522,12 @@
     {
      "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/47 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+     "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/45 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
     },
     {
      "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 167/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 164/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
     },
     {
      "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",

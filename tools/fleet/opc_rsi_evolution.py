@@ -664,6 +664,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     }
 
     exposure_by_engine: dict[str, dict[str, Any]] = {}
+    famine_by_engine: dict[str, dict[str, Any]] = {}
     multisensor_by_engine: dict[str, dict[str, Any]] = {}
     flywheel_by_engine: dict[str, dict[str, Any]] = {}
     cascade_by_engine: dict[str, dict[str, Any]] = {}
@@ -703,6 +704,11 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             b_eff_14d=b_eff_14d,
             b_min_14d=b_min_14d,
             pipe_broken=pipe_broken,
+        )
+        famine_by_engine[eid] = furnace_v3.evaluate_traffic_famine_regime(
+            entity_id=eid,
+            b_eff_14d=b_eff_14d,
+            b_min_14d=b_min_14d,
         )
 
         if eid == "E5_baipiaoji":
@@ -794,6 +800,9 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     locked_dist_only = [
         eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "DISTRIBUTION_AND_STOCK_ONLY"
     ]
+    severe_famine_engines = [
+        eid for eid, fr in famine_by_engine.items() if fr["forbid_on_site_micro_ui"] is True
+    ]
     pipe_repair_only = [
         eid for eid, g in exposure_by_engine.items() if g["allowed_mutation_mode"] == "FAST_CLOCK_PIPE_REPAIR_ONLY"
     ]
@@ -820,6 +829,10 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             "by_engine": exposure_by_engine,
             "multisensor_fusion_by_engine": multisensor_by_engine,
         },
+        "traffic_famine_regimes": {
+            "severe_famine_micro_ui_locked_engines": severe_famine_engines,
+            "by_engine": famine_by_engine,
+        },
         "two_tier_ratchet_governance": two_tier_hyg,
         "flywheel_bc_kpi": {
             "by_engine": flywheel_by_engine,
@@ -831,7 +844,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
         "ids_velocity_profiles": velocity_profiles,
     }
 
-    memory["engine_version"] = "EVERGREEN_EVOLUTIONARY_FURNACE_V4_RSI"
+    memory["engine_version"] = "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE"
     memory["updated_at"] = now_iso
     memory["latest_summary"] = {
         "evaluated_at": now_iso,
@@ -840,6 +853,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
         "ratchet_two_tier": f"hard={two_tier_hyg.get('hard_count', 0)}/soft={two_tier_hyg.get('soft_count', 0)}/stale={two_tier_hyg.get('stale_soft_due_count', 0)}",
         "ratchet_ossification_risk": bool(two_tier_hyg.get("ossification_risk", False)),
         "exposure_clock_locked_engines": locked_dist_only,
+        "severe_traffic_famine_engines": severe_famine_engines,
         "pipe_repair_only_engines": pipe_repair_only,
         "zero_flywheel_engines": zero_fw_engines,
         "early_stop_futility_bets": seq_checkpoints["futility_stop_bet_ids"],

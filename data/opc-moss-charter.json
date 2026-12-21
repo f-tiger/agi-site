@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
+  "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
   "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-20T18:00:00Z",
-  "updated_by": "moss_evergreen_furnace_v4_live_hotload",
-  "ceo_stance": "FULL_AUTONOMOUS_CASH_CLOSING_RSI_COMPANY_OS",
+  "updated_at": "2026-12-21T06:55:00Z",
+  "updated_by": "moss_evergreen_furnace_v0_3_traffic_famine_breakout",
+  "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
     "enabled": true,
-    "version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_RSI",
+    "version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE",
     "framework_repo": "f-tiger/evolutionary-furnace",
     "live_hot_loader": "tools/fleet/opc_furnace_v3_gates.py (load_latest_furnace_runtime: live_sibling_git -> live_gh_api -> embedded_v4_fallback)",
     "evergreen_bootstrap": "tools/fleet/opc_bootstrap_latest.py",
@@ -31,12 +31,25 @@
     "tier2_spinout_frozen_until_30d_net_usd": 100.0,
     "new_mcp_frozen_while_verified_ide_calls_eq_0": true,
     "monotonic_ratchet": "data/rsi-company/rsi-eval-ratchet.json",
+    "traffic_famine_war_room": {
+      "active": true,
+      "exit_threshold_fleet_external_engaged_28d": 1000,
+      "current_baseline_external_engaged_28d": 288,
+      "four_external_breakout_pillars": [
+        "1_BORROW_DR96_BOATS: Ship standalone high-intent GitHub OSS validators, reusable Actions, and weekly CSV tariff/quota benchmark releases on github.com (DR96) linking directly to E2/E4/E5.",
+        "2_DOUBLE_DOWN_BING_CHATGPT_INDEXNOW: Expand high-information-gain calculators & datasets exact-matched to proven Bing/DuckDuckGo/ChatGPT queries (E4 235.4s, E1 DE winter, E5 AI quota) with instant IndexNow submission.",
+        "3_GOOGLE_SANDBOX_PRUNING_DIET: Apply strict noindex,follow to 0-impression programmatic filler pages to lift domain quality density (replicating E3 DollScout Google Organic +144% MoM) and break E2 1/44 & E1 2/10 GSC walls.",
+        "4_UNLOCK_160WK_BC_BACKLINK_FLYWHEEL: Convert 160/wk real SaaS submitters on baipiaoji.com/submit from badgeVerifiedCount=0 to >=3-8 verified external domain backlinks/month via 1-click SVG badge fast-track."
+      ]
+    },
     "v3_furnace_hard_gates": {
       "exposure_clock_snr_lockout": "When B_eff_14d < B_min_14d (via Multi-Sensor Kish fusion), lock engine to DISTRIBUTION_AND_STOCK_ONLY and forbid micro-UI/copy/button CRO tweaks.",
       "two_tier_ratchet_pruning": "Separate immutable hard constitutional invariants from quarterly-reviewed soft operational ratchets (review_after) to prevent Ratchet Ossification.",
       "flywheel_bc_first_class_kpi": "Track b_c_per_100_humans (Delta permanent external distribution stock K per 100 denoised human exposures) on every active engine.",
       "v4_sequential_ppos_early_stop": "Evaluate open bets via Beta-Binomial PPoS and exact Poisson p<0.01 zero-arrival cutoff; abort futile bets (PPoS < 0.08) early instead of waiting 14 days.",
-      "v4_ids_cash_velocity_routing": "Rank candidate pains and engine weights by Information-Directed Cash-Velocity ($/day) across L3->L2->L1 coupled causal funnels."
+      "v4_ids_cash_velocity_routing": "Rank candidate pains and engine weights by Information-Directed Cash-Velocity ($/day) across L3->L2->L1 coupled causal funnels.",
+      "v0_3_sampling_famine_regime": "While fleet 28d external engaged sessions < 1,000 or engine B_eff_14d < 15 (SEVERE_TRAFFIC_FAMINE), multiply external arrival-rate gain (Delta lambda_k) by up to 3.5x and penalize on-site micro-UI/self-link churn by 85%.",
+      "v0_3_commit_traffic_discipline_grade_c_cap": "audit_commit_traffic_discipline in opc_ic_audit_pack.py caps 07:00 CRO and MOSS at Grade C whenever 24h commits touch only on-site UI/internal self-links on SEVERE_TRAFFIC_FAMINE engines with zero external acquisition ships."
     }
   },
   "autonomy_policy": {
@@ -79,31 +92,31 @@
     "E2_siteready_b2b": {
       "compute_weight_pct": 30,
       "status": "SCALE",
-      "primary_kpi": "DB_EU human_icp_buyer 15->45/mo -> Creem paid > $0 ($9.90/$79/$420/$499) + WooCommerce/EU-Battery SEO + bounce <2%",
+      "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub OSS Action/Validator + GSC 1/44 unblock + non-DE 1-Touch prefilled /check/* -> sr_audit_viewed 16->60/mo -> Creem paid > $0",
       "kill_or_pivot_review_date": "2027-01-20"
     },
     "E1_getecoback_de_au": {
       "compute_weight_pct": 25,
       "status": "SCALE",
-      "primary_kpi": "Reverse -21% MoM slide: Google.de GA4 organic 2->15+/mo + DE /dp/ click share >50% + AU summer growth (de-prioritize 3u/28d Shorts)",
+      "primary_kpi": "TRAFFIC BREAKOUT: Clone Bing/DDG winning DE calculators + noindex 0-impression bloat (Google.de 2->15+/mo) + 17:00 UTC Shorts Search SEO + /dp/ >50%",
       "kill_or_pivot_review_date": "2027-01-20"
     },
     "E3_thedollscout_us": {
       "compute_weight_pct": 20,
       "status": "SCALE",
-      "primary_kpi": "Ride #1 Google Organic (33u, +144% MoM / +229% engS): US external 24->50/mo + US /dp/ clicks 0->8+/mo -> >=3 orders/180d PA-API floor & scale",
+      "primary_kpi": "TRAFFIC BREAKOUT: Compound #1 Google Organic (33u, +144% MoM) via US collector rarity/series tables + above-fold US /dp/ clicks 0->8+/mo -> >=3 orders/180d",
       "kill_or_pivot_review_date": "2027-01-20"
     },
     "E4_buysomething_sourceradar": {
       "compute_weight_pct": 15,
       "status": "SCALE",
-      "primary_kpi": "Fix 235s ChatGPT dwell / 0 commercial event black hole + scale ChatGPT/Google 7->20+/mo -> Creem $29/$39 first paid order",
+      "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub public US-China HTS/Section-301 dataset + Bing/ChatGPT IndexNow (scale 235s ChatGPT stream 8->40+/mo) -> Creem $29/$39 order",
       "kill_or_pivot_review_date": "2027-01-20"
     },
     "E5_baipiaoji": {
       "compute_weight_pct": 10,
       "status": "SCALE",
-      "primary_kpi": "Wire Top-20 overseas AI SaaS affiliate links first (clear 0/700 gap); stop over-investing in falsified /submit ad paywall (0/265) & non-monetized CN manju traffic",
+      "primary_kpi": "TRAFFIC & BACKLINK BREAKOUT: Convert 160/wk /submit SaaS founders into b_c > 0 verified SVG badges (0->3+/wk) + DR96 verified-ai-free-tiers sync + Top-20 AI SaaS affiliates",
       "kill_or_pivot_review_date": "2027-01-20"
     }
   },
@@ -114,9 +127,9 @@
     "live_verify_fail_max": 0,
     "require_daily_revenue_bearing_ship": true,
     "forbid_global_sample_lock_hold": true,
-    "rainmaker_focus_override": "Run opc_cro_ops_audit.py --write --check-gh-runs every night; feed Top-1 P0/P1 CRO conversion leak + zero-reg acquisition wedges directly into tomorrow's >=80% CRO mission.",
-    "ic_calibration_note": "Enforce cro_blind_spot_guard (forbid rubber-stamp A if P0 CRO leaks or 7d flat leading signals persist); mandate P0/P1 leak remediation in mandatory_next_focus.",
-    "cro_priority_override": "Clear any P0 CRO leak from data/opc-cro-ops-audit.json immediately, then close Top-1 P1 leak (E1 /dp/ click share <50%, E5 submit CTR <2%, E3 US keepalive 0 clicks) and re-run opc_cro_ops_audit.py to prove resolution before shipping."
+    "rainmaker_focus_override": "TRAFFIC FAMINE WAR ROOM: Run opc_rsi_pain_miner.py --write first; select Top-3 PAIN-FAMINE-* external acquisition wedges (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow query expansion, Google noindex crawl-budget diet, E5 160/wk b_c>0 badge flywheel); NEVER propose low-traffic internal self-link churn.",
+    "ic_calibration_note": "Enforce v0.3.0 Traffic-Famine Discipline (traffic_famine_cap_violated_24h in cro_sre_cap_24h): cap 07:00 CRO and MOSS at Grade C if 24h commits touch only on-site UI/internal self-links on SEVERE_TRAFFIC_FAMINE engines without shipping external traffic acquisition.",
+    "cro_priority_override": "TRAFFIC-FIRST EXECUTION: Ship >=1 PAIN-FAMINE-* external traffic breakout asset every cycle (DR96 GitHub OSS/Dataset mirror, Bing/ChatGPT IndexNow high-info-gain calculator, Google 0-impression noindex diet, or E5 /submit b_c>0 1-click badge conversion); zero micro-UI tweaks on 0-traffic pages."
   },
   "tri_cameral_scorecards": {
     "rainmaker_2100": {

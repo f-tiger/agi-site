@@ -1,20 +1,460 @@
 {
-  "schema_version": 4,
-  "engine_version": "EVERGREEN_FURNACE_V4_IDS_VELOCITY_PAIN_MINER",
+  "schema_version": 5,
+  "engine_version": "EVERGREEN_FURNACE_V4_TRAFFIC_FAMINE_PAIN_MINER",
   "furnace_runtime": {
     "framework_repo": "f-tiger/evolutionary-furnace",
-    "source_mode": "embedded_v4_fallback",
-    "version": "0.2.0-embedded-v4",
-    "commit_sha": null
+    "source_mode": "live_sibling_git:30f17b4f1065",
+    "version": "0.3.0",
+    "commit_sha": "30f17b4f1065ebed03c08a484be9e2e3efd05b46"
   },
-  "generated_at": "2026-12-21T06:00:51Z",
+  "generated_at": "2026-12-21T07:03:26Z",
+  "fleet_traffic_famine_emergency": true,
+  "fleet_external_engaged_sessions_28d": 288.0,
+  "fleet_traffic_famine_exit_target_28d": 1000.0,
+  "engine_famine_regimes": {
+    "E1_getecoback_de_au": {
+      "entity_id": "E1_getecoback_de_au",
+      "daily_arrival_rate": 2.1786,
+      "target_daily_arrival_rate": 3.5,
+      "min_viable_daily_rate": 1.0714,
+      "famine_severity_index": 0.3776,
+      "regime": "MODERATE_TRAFFIC_DEFICIT",
+      "forbid_on_site_micro_ui": false,
+      "arrival_gain_multiplier": 1.944,
+      "mandatory_action_classes": [
+        "winning_query_indexnow_geo_expansion",
+        "reciprocal_backlink_bc_flywheel",
+        "trafficked_hub_l2_to_l1_closing"
+      ],
+      "reason": "Arrival rate 2.18/day < target 3.50/day (famine_idx=0.38): prioritize external arrival expansion + active hub closing."
+    },
+    "E2_siteready_b2b": {
+      "entity_id": "E2_siteready_b2b",
+      "daily_arrival_rate": 0.5714,
+      "target_daily_arrival_rate": 3.5,
+      "min_viable_daily_rate": 1.0714,
+      "famine_severity_index": 0.8367,
+      "regime": "SEVERE_TRAFFIC_FAMINE",
+      "forbid_on_site_micro_ui": true,
+      "arrival_gain_multiplier": 3.0918,
+      "mandatory_action_classes": [
+        "off_site_dr96_ecosystem_parasite",
+        "winning_query_indexnow_geo_expansion",
+        "crawl_budget_noindex_pruning",
+        "reciprocal_backlink_bc_flywheel"
+      ],
+      "reason": "B_eff_14d=8.0 < B_min=15.0 (0.57/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+    },
+    "E3_thedollscout_us": {
+      "entity_id": "E3_thedollscout_us",
+      "daily_arrival_rate": 0.8214,
+      "target_daily_arrival_rate": 3.5,
+      "min_viable_daily_rate": 1.0714,
+      "famine_severity_index": 0.7653,
+      "regime": "SEVERE_TRAFFIC_FAMINE",
+      "forbid_on_site_micro_ui": true,
+      "arrival_gain_multiplier": 2.9132,
+      "mandatory_action_classes": [
+        "off_site_dr96_ecosystem_parasite",
+        "winning_query_indexnow_geo_expansion",
+        "crawl_budget_noindex_pruning",
+        "reciprocal_backlink_bc_flywheel"
+      ],
+      "reason": "B_eff_14d=11.5 < B_min=15.0 (0.82/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+    },
+    "E4_buysomething_sourceradar": {
+      "entity_id": "E4_buysomething_sourceradar",
+      "daily_arrival_rate": 0.2857,
+      "target_daily_arrival_rate": 3.5,
+      "min_viable_daily_rate": 1.0714,
+      "famine_severity_index": 0.9184,
+      "regime": "SEVERE_TRAFFIC_FAMINE",
+      "forbid_on_site_micro_ui": true,
+      "arrival_gain_multiplier": 3.296,
+      "mandatory_action_classes": [
+        "off_site_dr96_ecosystem_parasite",
+        "winning_query_indexnow_geo_expansion",
+        "crawl_budget_noindex_pruning",
+        "reciprocal_backlink_bc_flywheel"
+      ],
+      "reason": "B_eff_14d=4.0 < B_min=15.0 (0.29/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+    },
+    "E5_baipiaoji": {
+      "entity_id": "E5_baipiaoji",
+      "daily_arrival_rate": 4.7143,
+      "target_daily_arrival_rate": 3.5,
+      "min_viable_daily_rate": 1.0714,
+      "famine_severity_index": 0.0,
+      "regime": "TRAFFIC_HEALTHY_SCALE",
+      "forbid_on_site_micro_ui": false,
+      "arrival_gain_multiplier": 1.0,
+      "mandatory_action_classes": [
+        "joint_distribution_and_conversion_scale"
+      ],
+      "reason": "Arrival rate 4.71/day >= target 3.50/day: healthy scale regime."
+    }
+  },
   "min_expected_14d_human_exposures_gate": 15,
-  "accepted_count": 1,
-  "resolved_in_code_count": 7,
-  "deferred_cooldown_count": 2,
+  "accepted_count": 6,
+  "resolved_in_code_count": 8,
+  "deferred_cooldown_count": 1,
   "rejected_count": 0,
-  "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
+  "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
   "ranked_pains": [
+    {
+      "pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+      "engine_id": "E2_siteready_b2b",
+      "bandit_arm": "E2_gsc_indexed_hub_authority_bridge",
+      "direction_id": "siteready_dr96_github_oss_action_and_1touch_prefill",
+      "specialist_agent_id": "surgeon-siteready-plg-gsc",
+      "title": "Break SiteReady Google Sandbox (GSC 1/44, 16 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+      "buyer_pain": "EU battery exporters and WooCommerce merchants search GitHub/Google/ChatGPT for Regulation (EU) 2023/1542 DPP QR & BFSG WCAG 2.2 validators, while standalone low-DR domain pages sit in Google's crawl sandbox.",
+      "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
+      "expected_14d_human_exposures": 55,
+      "expected_delta_daily_arrival_rate": 2.2,
+      "expected_delta_stock": 3.5,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 94.0,
+      "checkout_proximity_score": 92.0,
+      "same_day_ship_score": 90.0,
+      "solution_summary": "Ship DR96 GitHub OSS EU-Battery DPP / WCAG 2.2 CLI & GitHub Action README/Releases linking directly to pre-rendered siteready.agiscorecard.com/check/<domain> reports, submit IndexNow, and run compliant non-DE 1-Touch diagnostic outreach (<2% bounce).",
+      "target_files": [
+        "../siteready-ai/README.md",
+        "../siteready-cloud-private/apps/web/src/app/sitemap.ts"
+      ],
+      "verification_cmds": [
+        "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
+      ],
+      "bandit_win_prior": 0.4639,
+      "cash_ev_score": 83.48,
+      "traffic_famine_regime": {
+        "entity_id": "E2_siteready_b2b",
+        "daily_arrival_rate": 0.5714,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.8367,
+        "regime": "SEVERE_TRAFFIC_FAMINE",
+        "forbid_on_site_micro_ui": true,
+        "arrival_gain_multiplier": 3.0918,
+        "mandatory_action_classes": [
+          "off_site_dr96_ecosystem_parasite",
+          "winning_query_indexnow_geo_expansion",
+          "crawl_budget_noindex_pruning",
+          "reciprocal_backlink_bc_flywheel"
+        ],
+        "reason": "B_eff_14d=8.0 < B_min=15.0 (0.57/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+        "entity_id": "E2_siteready_b2b",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 1.0971,
+        "expected_window_exposures": 15.36,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 0.5707,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 15.4 exposures, power=57.07%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+        "entity_id": "E2_siteready_b2b",
+        "expected_delta_usd_30d": 296.61,
+        "expected_delta_stock": 3.5,
+        "posterior_uncertainty_bits": 0.7198,
+        "expected_resolve_days": 9.33,
+        "value_velocity_per_day": 129.7828,
+        "info_velocity_per_day": 0.6174,
+        "ids_velocity_index": 130.4002
+      },
+      "ids_velocity_index": 130.4002
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+      "engine_id": "E5_baipiaoji",
+      "bandit_arm": "E5_high_dwell_planner_and_search_gap",
+      "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
+      "specialist_agent_id": "surgeon-bpj-tds-monetizer",
+      "title": "Unlock Sleeping 164/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "buyer_pain": "164 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
+      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
+      "expected_14d_human_exposures": 164,
+      "expected_delta_daily_arrival_rate": 2.8,
+      "expected_delta_stock": 4.0,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 96.0,
+      "checkout_proximity_score": 88.0,
+      "same_day_ship_score": 92.0,
+      "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
+      "target_files": [
+        "sites/baipiaoji/scripts/build.mjs",
+        "sites/baipiaoji/functions/api/verify-badge.js",
+        "../verified-ai-free-tiers/README.md"
+      ],
+      "verification_cmds": [
+        "node --test sites/baipiaoji/tests/*.test.mjs"
+      ],
+      "bandit_win_prior": 0.463,
+      "cash_ev_score": 83.26,
+      "traffic_famine_regime": {
+        "entity_id": "E5_baipiaoji",
+        "daily_arrival_rate": 4.7143,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.0,
+        "regime": "TRAFFIC_HEALTHY_SCALE",
+        "forbid_on_site_micro_ui": false,
+        "arrival_gain_multiplier": 1.0,
+        "mandatory_action_classes": [
+          "joint_distribution_and_conversion_scale"
+        ],
+        "reason": "Arrival rate 4.71/day >= target 3.50/day: healthy scale regime."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+        "entity_id": "E5_baipiaoji",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 3.0,
+        "expected_window_exposures": 42.0,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 1.0,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 42.0 exposures, power=100.00%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+        "entity_id": "E5_baipiaoji",
+        "expected_delta_usd_30d": 114.84,
+        "expected_delta_stock": 4.0,
+        "posterior_uncertainty_bits": 0.6788,
+        "expected_resolve_days": 5.91,
+        "value_velocity_per_day": 119.2806,
+        "info_velocity_per_day": 0.919,
+        "ids_velocity_index": 120.1996
+      },
+      "ids_velocity_index": 120.1996
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+      "engine_id": "E1_getecoback_de_au",
+      "bandit_arm": "E1_de_clicked_guide_direct_dp",
+      "direction_id": "ecoback_bing_winning_calculators_google_noindex_diet_shorts_seo",
+      "specialist_agent_id": "surgeon-ecoback-de-cash",
+      "title": "Scale GetEcoBack Beyond 61 Ext Sessions/28d: Clone Bing/DDG Winning DE Calculators, Prune 0-Impression Bloat for Google.de, & Optimize Shorts Search SEO",
+      "buyer_pain": "Bing/DuckDuckGo/Yahoo DE already send German homeowners to winter heating & dehumidifier cost calculators, whereas Google.de remains stuck at 2/10 due to unpruned 0-impression programmatic pages.",
+      "attached_trafficked_hub": "https://getecoback.com/winter-energiesparen.html & https://getecoback.com/go.html",
+      "expected_14d_human_exposures": 95,
+      "expected_delta_daily_arrival_rate": 2.5,
+      "expected_delta_stock": 2.5,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 93.0,
+      "checkout_proximity_score": 86.0,
+      "same_day_ship_score": 90.0,
+      "solution_summary": "Apply noindex,follow crawl-budget pruning to 0-impression filler pages, ship high-information-gain DE [Model] Test / [X] qm cost tables with immediate IndexNow ping, and target exact German search queries in 17:00 UTC YouTube Shorts titles/descriptions.",
+      "target_files": [
+        "sites/getecoback/tools/build_structure.py",
+        "ecoback_shorts/run_daily_short.py"
+      ],
+      "verification_cmds": [
+        "python3 tools/fleet-analytics/coverage.py --site eco",
+        "python3 tools/verify_getecoback.py"
+      ],
+      "bandit_win_prior": 0.6364,
+      "cash_ev_score": 84.73,
+      "traffic_famine_regime": {
+        "entity_id": "E1_getecoback_de_au",
+        "daily_arrival_rate": 2.1786,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.3776,
+        "regime": "MODERATE_TRAFFIC_DEFICIT",
+        "forbid_on_site_micro_ui": false,
+        "arrival_gain_multiplier": 1.944,
+        "mandatory_action_classes": [
+          "winning_query_indexnow_geo_expansion",
+          "reciprocal_backlink_bc_flywheel",
+          "trafficked_hub_l2_to_l1_closing"
+        ],
+        "reason": "Arrival rate 2.18/day < target 3.50/day (famine_idx=0.38): prioritize external arrival expansion + active hub closing."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
+        "entity_id": "E1_getecoback_de_au",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 1.7286,
+        "expected_window_exposures": 24.2,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 0.9819,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 24.2 exposures, power=98.19%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
+        "entity_id": "E1_getecoback_de_au",
+        "expected_delta_usd_30d": 4.48,
+        "expected_delta_stock": 2.5,
+        "posterior_uncertainty_bits": 0.6536,
+        "expected_resolve_days": 7.54,
+        "value_velocity_per_day": 114.9776,
+        "info_velocity_per_day": 0.6938,
+        "ids_velocity_index": 115.6714
+      },
+      "ids_velocity_index": 115.6714
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+      "engine_id": "E4_buysomething_sourceradar",
+      "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
+      "direction_id": "sourceradar_dr96_github_tariff_dataset_and_bing_chatgpt_geo",
+      "specialist_agent_id": "surgeon-sourceradar-inline-checkout",
+      "title": "Multiply SourceRadar 235.4s ChatGPT Importer Stream (8 -> 40+ Ext Sessions) via DR96 GitHub Public Tariff Dataset & Bing IndexNow",
+      "buyer_pain": "100% of SourceRadar external traffic comes from ChatGPT Search (235.4s dwell) reading structured US Section 301 & HTS duty stacks, but total discovery volume is constrained by low standalone domain authority.",
+      "attached_trafficked_hub": "https://source.agiscorecard.com/hts & https://github.com/f-tiger/buySomething",
+      "expected_14d_human_exposures": 40,
+      "expected_delta_daily_arrival_rate": 1.9,
+      "expected_delta_stock": 3.0,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 90.0,
+      "checkout_proximity_score": 88.0,
+      "same_day_ship_score": 92.0,
+      "solution_summary": "Publish weekly-synced open US-China HTS / Section-301 CSV & Markdown benchmark tables to public GitHub repo (DR96) with canonical Dataset citations back to source.agiscorecard.com/hts/* and push IndexNow to Bing/ChatGPT.",
+      "target_files": [
+        "sites/buysomething/tools/gen_hts_teardowns.py",
+        "../buySomething/README.md"
+      ],
+      "verification_cmds": [
+        "python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest",
+        "node sites/buysomething/tools/test_tradetwin.mjs"
+      ],
+      "bandit_win_prior": 0.619,
+      "cash_ev_score": 83.98,
+      "traffic_famine_regime": {
+        "entity_id": "E4_buysomething_sourceradar",
+        "daily_arrival_rate": 0.2857,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.9184,
+        "regime": "SEVERE_TRAFFIC_FAMINE",
+        "forbid_on_site_micro_ui": true,
+        "arrival_gain_multiplier": 3.296,
+        "mandatory_action_classes": [
+          "off_site_dr96_ecosystem_parasite",
+          "winning_query_indexnow_geo_expansion",
+          "crawl_budget_noindex_pruning",
+          "reciprocal_backlink_bc_flywheel"
+        ],
+        "reason": "B_eff_14d=4.0 < B_min=15.0 (0.29/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
+        "entity_id": "E4_buysomething_sourceradar",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 0.4686,
+        "expected_window_exposures": 6.56,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 0.0032,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 6.6 exposures, power=0.32%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
+        "entity_id": "E4_buysomething_sourceradar",
+        "expected_delta_usd_30d": 40.86,
+        "expected_delta_stock": 3.0,
+        "posterior_uncertainty_bits": 0.7377,
+        "expected_resolve_days": 13.07,
+        "value_velocity_per_day": 73.2737,
+        "info_velocity_per_day": 0.4514,
+        "ids_velocity_index": 73.7251
+      },
+      "ids_velocity_index": 73.7251
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P1_WINNER_CLONE",
+      "engine_id": "E3_thedollscout_us",
+      "bandit_arm": "E3_us_collector_keepalive_dp",
+      "direction_id": "thedollscout_google_organic_series_cluster_and_above_fold_dp",
+      "specialist_agent_id": "surgeon-bpj-tds-monetizer",
+      "title": "Compound Fleet's #1 Google Organic Engine (DollScout 33 Google Users, +144% MoM, 0 Clicks) via High-Intent Collector Rarity/Series Tables",
+      "buyer_pain": "US blind-box collectors already arrive from Google Organic (+144% MoM) searching exact pull-odds, weights, and authentic box links, proving clean topic purity passes Google's quality bar.",
+      "attached_trafficked_hub": "https://thedollscout.com/rarity.html & https://thedollscout.com/series/",
+      "expected_14d_human_exposures": 45,
+      "expected_delta_daily_arrival_rate": 1.6,
+      "expected_delta_stock": 2.0,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 89.0,
+      "checkout_proximity_score": 85.0,
+      "same_day_ship_score": 93.0,
+      "solution_summary": "Clone exact Google-indexed US collector series pull-rate/rarity guide format with IndexNow + sitemap freshness, keep strict noindex on off-topic pages, and keep verified US Amazon ecoback0d-20 /dp/ cards above the fold.",
+      "target_files": [
+        "sites/thedollscout/rarity.html",
+        "sites/thedollscout/collector-assets/shopping-contract.mjs"
+      ],
+      "verification_cmds": [
+        "node --test sites/thedollscout/tests/*.mjs"
+      ],
+      "bandit_win_prior": 0.5,
+      "cash_ev_score": 80.4,
+      "traffic_famine_regime": {
+        "entity_id": "E3_thedollscout_us",
+        "daily_arrival_rate": 0.8214,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.7653,
+        "regime": "SEVERE_TRAFFIC_FAMINE",
+        "forbid_on_site_micro_ui": true,
+        "arrival_gain_multiplier": 2.9132,
+        "mandatory_action_classes": [
+          "off_site_dr96_ecosystem_parasite",
+          "winning_query_indexnow_geo_expansion",
+          "crawl_budget_noindex_pruning",
+          "reciprocal_backlink_bc_flywheel"
+        ],
+        "reason": "B_eff_14d=11.5 < B_min=15.0 (0.82/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
+        "entity_id": "E3_thedollscout_us",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 0.7571,
+        "expected_window_exposures": 10.6,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 0.1185,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 10.6 exposures, power=11.85%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
+        "entity_id": "E3_thedollscout_us",
+        "expected_delta_usd_30d": 1.68,
+        "expected_delta_stock": 2.0,
+        "posterior_uncertainty_bits": 0.866,
+        "expected_resolve_days": 12.13,
+        "value_velocity_per_day": 59.4967,
+        "info_velocity_per_day": 0.571,
+        "ids_velocity_index": 60.0677
+      },
+      "ids_velocity_index": 60.0677
+    },
     {
       "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
@@ -27,6 +467,9 @@
       "buyer_pain": "Importers querying ChatGPT/Perplexity for current US Section 301 / HTS landed-cost tables prioritize fresh weekly empirical CSV datasets and updated recall counts.",
       "attached_trafficked_hub": "https://source.agiscorecard.com/hts & /packs & /sourcing-margins",
       "expected_14d_human_exposures": 30,
+      "expected_delta_daily_arrival_rate": 0.9,
+      "expected_delta_stock": 2.0,
+      "action_kind": "external_acquisition",
       "traffic_signal_score": 74.0,
       "checkout_proximity_score": 78.0,
       "same_day_ship_score": 88.0,
@@ -40,6 +483,23 @@
       ],
       "bandit_win_prior": 0.619,
       "cash_ev_score": 74.18,
+      "traffic_famine_regime": {
+        "entity_id": "E4_buysomething_sourceradar",
+        "daily_arrival_rate": 0.2857,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.9184,
+        "regime": "SEVERE_TRAFFIC_FAMINE",
+        "forbid_on_site_micro_ui": true,
+        "arrival_gain_multiplier": 3.296,
+        "mandatory_action_classes": [
+          "off_site_dr96_ecosystem_parasite",
+          "winning_query_indexnow_geo_expansion",
+          "crawl_budget_noindex_pruning",
+          "reciprocal_backlink_bc_flywheel"
+        ],
+        "reason": "B_eff_14d=4.0 < B_min=15.0 (0.29/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
         "entity_id": "E4_buysomething_sourceradar",
@@ -51,20 +511,20 @@
         "poisson_power_ge_b_min": 0.0032,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=6.6, power=0.32%)."
+        "reason": "Observable & statistically powered (expected 6.6 exposures, power=0.32%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
         "entity_id": "E4_buysomething_sourceradar",
-        "expected_delta_usd_30d": 13.5,
+        "expected_delta_usd_30d": 26.46,
         "expected_delta_stock": 2.0,
         "posterior_uncertainty_bits": 0.7377,
-        "expected_resolve_days": 32.5,
-        "value_velocity_per_day": 0.7231,
-        "info_velocity_per_day": 0.1816,
-        "ids_velocity_index": 0.9047
+        "expected_resolve_days": 18.83,
+        "value_velocity_per_day": 24.6306,
+        "info_velocity_per_day": 0.3134,
+        "ids_velocity_index": 24.944
       },
-      "ids_velocity_index": 0.9047
+      "ids_velocity_index": 24.944
     }
   ],
   "resolved_in_code": [
@@ -82,6 +542,11 @@
       "pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
       "engine_id": "E5_baipiaoji",
       "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
+    },
+    {
+      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+      "engine_id": "E2_siteready_b2b",
+      "proof": "siteready-cloud-private: autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present"
     },
     {
       "pain_id": "PAIN-E3-SERIES-CLICK-BEACON-001",
@@ -110,12 +575,6 @@
       "engine_id": "E1_getecoback_de_au",
       "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
       "reason": "Surgery live (priority_dp_ratio=83.2%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
-    },
-    {
-      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
-      "engine_id": "E2_siteready_b2b",
-      "active_bet_id": "v34-growth-cro-5engine-autonomous-loops-0102",
-      "reason": "siteready-cloud-private unreadable in this environment (unverified; neither assumed pass nor false fail)."
     }
   ],
   "rejected_pains": [],
@@ -125,6 +584,7 @@
     "buysomething_direct_creem_in_modal": true,
     "agiscorecard_sr_bofu_bridge": true,
     "baipiaoji_submit_proof_and_synonyms": true,
+    "baipiaoji_verified_badges_7d": 0,
     "v34_growth_cro_pipes": {
       "e3_series_beacon_ok": true,
       "e1_shorts_live_dedup_ok": true,
@@ -132,10 +592,10 @@
       "e5_badge_and_diet_ok": true,
       "e4_hts_teardowns_ok": true,
       "e4_hts_page_count": 21,
-      "e2_gtm_14d_ok": null,
-      "e2_static_lastmod_ok": null,
-      "e2_tripwire_990_ok": null,
-      "e2_all_ok": null
+      "e2_gtm_14d_ok": true,
+      "e2_static_lastmod_ok": true,
+      "e2_tripwire_990_ok": true,
+      "e2_all_ok": true
     },
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-20T13:58:14+00:00"

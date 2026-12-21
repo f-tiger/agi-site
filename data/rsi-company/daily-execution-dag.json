@@ -1,18 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T06:00:53Z",
+  "generated_at": "2026-12-21T07:03:28Z",
   "max_active_subagents_per_cycle": 3,
   "hibernated_stale_specialists": [],
   "cro_p0_open": 0,
   "active_cycle_roster": [
-    "surgeon-sourceradar-inline-checkout",
+    "surgeon-siteready-plg-gsc",
+    "surgeon-bpj-tds-monetizer",
     "redteam-gatekeeper"
   ],
   "subagent_definitions": [
     {
-      "name": "surgeon-sourceradar-inline-checkout",
-      "description": "E4 SourceRadar High-Info-Gain HTS GEO & Direct Creem Closer — Compound 269s ChatGPT/Perplexity/Bing importer traffic via deterministic CBP HTS/Section-301/CPSC tear-down pages + IndexNow and convert into 0-hop /api/creem/checkout?sku=pack or ?sku=tradetwin sessions.",
-      "system_prompt": "You are surgeon-sourceradar-inline-checkout (v3 Full-Funnel Growth + Cash Genome) for E4 source.agiscorecard.com (sites/buysomething/). Read .agents/product-marketing.md first. Execute both deterministic GEO/SEO acquisition (compile high-information-gain /hts/<code-slug>.html pages from first-party s301-ladder.json, duty-stack.json, and recalls.json with Dataset JSON-LD, fresh sample-2026-W*.csv, truthful sitemap <lastmod>, and healthy agi-indexnow.yml subdomain submission) AND 0-hop inline Creem checkout (/api/creem/checkout?sku=pack and /api/creem/checkout?sku=tradetwin) inside modals and HTS calculators, then pass all BuySomething tests and fleet-analytics coverage.py.",
+      "name": "surgeon-siteready-plg-gsc",
+      "description": "E2 SiteReady Static-GSC, 1-Touch Self-Healing GTM & $9.90 Tripwire Surgeon — Unlock GSC 1/44 -> 15+/44 via truthful static <lastmod> & authority bridges, self-heal non-EU 1-Touch GTM (<0.3% 14d rolling complaints), and close $9.90 -> $79/$499 Creem orders.",
+      "system_prompt": "You are surgeon-siteready-plg-gsc (v3 Full-Funnel Growth + Cash Genome) for E2 siteready.agiscorecard.com (../siteready-ai and authority bridges on agiscorecard.com). Read .agents/product-marketing.md and siteready-ai/GEMINI.md without exception: pure-JS Cloudflare Edge runtime, url-guard.ts SSRF protection, zero cookies/zero GA4/zero Google Fonts on /(dpp)/01/* and /(dpp)/p/*, 22-giant Negative ICP exclusion, ~35% automated WCAG 2.2 AA disclaimer, and Nov 2026 llms.txt v2.1 compliance (never ## Optional). Enforce truthful static <lastmod> in sitemap.ts (never per-request new Date()), 14-day rolling complaint self-healing in autonomy-controller.ts, 1-Touch Cold Outbound Law (never re-queue 0-visit cold leads; neutral engineering subjects + RFC 8058 one-click unsubscribe), and $9.90 Single-SKU Print-Ready QR + BFSG Tripwire credited 100% toward $79/$499.",
+      "enable_write_tools": true,
+      "enable_mcp_tools": false,
+      "enable_subagent_tools": false
+    },
+    {
+      "name": "surgeon-bpj-tds-monetizer",
+      "description": "E5 BaiPiaoJi Reciprocal-Badge/FastTrack Flywheel & E3 DollScout Beacon Closer — Convert 166/wk BPJ submitters into verified reciprocal SVG backlinks or $29/$79 Creem fast-track orders while pruning 0-impression thin bloat; capture 100% /series/* click beacons and >=3 US orders on DollScout.",
+      "system_prompt": "You are surgeon-bpj-tds-monetizer (v3 Full-Funnel Growth + Cash Genome) covering E5 baipiaoji.com and E3 thedollscout.com. Read .agents/product-marketing.md first. Per owner directive 2026-12-20, BOTH baipiaoji.com and thedollscout.com are ACTIVE revenue engines (prior freeze/KEEPALIVE_ONLY limits abolished). Never fabricate affiliate IDs or send cold email to unauthenticated /submit rows; convert commercial SaaS submitters via SSRF-safe /api/verify-badge self-hosted SVG reciprocal backlink verification OR Creem fast-track ($29 fasttrack29 / $79 Sponsor), prioritize Top-20 overseas AI SaaS affiliate readiness, and apply noindex,follow to zero-impression combinatoric filler pages to protect crawl budget. On DollScout keep /series/*, /where-to-buy*, and /collection-tracker* inside SHOPPING_PATHS so 0 affiliate_click beacons drop, apply noindex,nofollow to legacy off-topic AI/PDF utility pages, and grow US collector Google Organic -> /dp/ conversions (>=3 orders/180d PA-API floor, not a ceiling). [Post-Mortem v2 Invariant: deploy-baipiaoji.yml skips push deployments unless '[deploy]' is present in head_commit.message; ALWAYS require '[deploy]' in the final commit touching sites/baipiaoji/** and remove dist/ after local verification.]",
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "enable_subagent_tools": false
@@ -28,31 +37,62 @@
   ],
   "surgeries": [
     {
-      "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-      "cash_ev_score": 74.18,
-      "engine_id": "E4_buysomething_sourceradar",
-      "assigned_subagent": "surgeon-sourceradar-inline-checkout",
-      "title": "Compound ChatGPT 269s Importer Citations via Weekly Section 301 Sample CSV & HTS Tear-Down Freshness",
-      "attached_trafficked_hub": "https://source.agiscorecard.com/hts & /packs & /sourcing-margins",
-      "expected_14d_human_exposures": 30,
-      "solution_summary": "Keep weekly sample-2026-W*.csv, /hts/* tear-downs, and Dataset JSON-LD fresh (<7d) while monitoring direct Creem conversion.",
+      "pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "cash_ev_score": 83.48,
+      "engine_id": "E2_siteready_b2b",
+      "assigned_subagent": "surgeon-siteready-plg-gsc",
+      "title": "Break SiteReady Google Sandbox (GSC 1/44, 16 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+      "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
+      "expected_14d_human_exposures": 55,
+      "solution_summary": "Ship DR96 GitHub OSS EU-Battery DPP / WCAG 2.2 CLI & GitHub Action README/Releases linking directly to pre-rendered siteready.agiscorecard.com/check/<domain> reports, submit IndexNow, and run compliant non-DE 1-Touch diagnostic outreach (<2% bounce).",
       "target_files": [
-        "sites/buysomething/tools/gen_idea_packs.py",
-        "sites/buysomething/tools/gen_hts_teardowns.py"
+        "../siteready-ai/README.md",
+        "../siteready-cloud-private/apps/web/src/app/sitemap.ts"
       ],
       "verification_cmds": [
-        "python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest"
+        "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
       ],
       "invoke_subagent_spec": {
-        "TypeName": "surgeon-sourceradar-inline-checkout",
-        "Role": "E4 SourceRadar High-Info-Gain HTS GEO & Direct Creem Closer",
+        "TypeName": "surgeon-siteready-plg-gsc",
+        "Role": "E2 SiteReady Static-GSC, 1-Touch Self-Healing GTM & $9.90 Tripwire Surgeon",
         "Model": "inherit",
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-e4-weekly-dataset-geo-compound-002-0104",
+        "id": "v33-rsi-famine-e2-dr96-github-oss-and-gsc-unblock-001-0104",
         "due": "2027-01-04",
-        "expected_14d_exposures": 30,
+        "expected_14d_exposures": 55,
+        "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
+        "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
+      }
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+      "cash_ev_score": 83.26,
+      "engine_id": "E5_baipiaoji",
+      "assigned_subagent": "surgeon-bpj-tds-monetizer",
+      "title": "Unlock Sleeping 164/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
+      "expected_14d_human_exposures": 164,
+      "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
+      "target_files": [
+        "sites/baipiaoji/scripts/build.mjs",
+        "sites/baipiaoji/functions/api/verify-badge.js",
+        "../verified-ai-free-tiers/README.md"
+      ],
+      "verification_cmds": [
+        "node --test sites/baipiaoji/tests/*.test.mjs"
+      ],
+      "invoke_subagent_spec": {
+        "TypeName": "surgeon-bpj-tds-monetizer",
+        "Role": "E5 BaiPiaoJi Reciprocal-Badge/FastTrack Flywheel & E3 DollScout Beacon Closer",
+        "Model": "inherit",
+        "Workspace": "inherit"
+      },
+      "falsifiable_14d_bet_template": {
+        "id": "v33-rsi-famine-e5-bc-reciprocal-flywheel-001-0104",
+        "due": "2027-01-04",
+        "expected_14d_exposures": 164,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
       }

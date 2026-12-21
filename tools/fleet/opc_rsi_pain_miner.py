@@ -743,6 +743,9 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             "buyer_pain": "Importers querying ChatGPT/Perplexity for current US Section 301 / HTS landed-cost tables prioritize fresh weekly empirical CSV datasets and updated recall counts.",
             "attached_trafficked_hub": "https://source.agiscorecard.com/hts & /packs & /sourcing-margins",
             "expected_14d_human_exposures": 30,
+            "expected_delta_daily_arrival_rate": 0.9,
+            "expected_delta_stock": 2.0,
+            "action_kind": "external_acquisition",
             "traffic_signal_score": 74.0,
             "checkout_proximity_score": 78.0,
             "same_day_ship_score": 88.0,
@@ -755,6 +758,228 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
     ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
     ga4_engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
     f0_rate_day = float((((ga4_engines.get("F0_agiscorecard_feeder") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0) / 28.0
+
+    # Compute live v0.3.0 Sampling-Famine regimes & fleet-wide 28d external traffic diagnostic
+    fleet_ext_28d = sum(
+        float((((ga4_engines.get(eid) or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0)
+        for eid in (
+            "E1_getecoback_de_au",
+            "E2_siteready_b2b",
+            "E3_thedollscout_us",
+            "E4_buysomething_sourceradar",
+            "E5_baipiaoji",
+            "F0_agiscorecard_feeder",
+        )
+    )
+    fleet_traffic_famine_emergency = fleet_ext_28d < 1000.0
+
+    engine_famine_regimes: dict[str, dict[str, Any]] = {}
+    for eid in (
+        "E1_getecoback_de_au",
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar",
+        "E5_baipiaoji",
+    ):
+        g_doc = ga4_engines.get(eid) if isinstance(ga4_engines.get(eid), dict) else {}
+        ext_e = float(((g_doc.get("external_28d") or {}).get("engagedSessions")) or 0.0)
+        intent_e = float(((g_doc.get("commercial_events_28d") or {}).get("sr_audit_viewed")) or 0.0) if eid == "E2_siteready_b2b" else 0.0
+        fused_e = furnace_v3.fuse_multisensor_exposures(
+            entity_id=eid,
+            window_days=14.0,
+            ga4_external_engaged=ext_e * 0.5,
+            cookieless_verified_intent_events=intent_e * 0.5,
+        )
+        engine_famine_regimes[eid] = furnace_v3.evaluate_traffic_famine_regime(
+            entity_id=eid,
+            b_eff_14d=float(fused_e["fused_b_eff"]),
+            b_min_14d=float(min_exposures),
+        )
+
+    # Dynamic Open-Ended External Traffic Acquisition Pain Generator (active while traffic / b_c targets are unmet)
+    bpj_badges_7d = int((((cmo.get("d1") or {}).get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0)
+    e1_ext_28d = float((((ga4_engines.get("E1_getecoback_de_au") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0)
+    e2_views_28d = float((((ga4_engines.get("E2_siteready_b2b") or {}).get("commercial_events_28d") or {}).get("sr_audit_viewed")) or 0.0)
+    e3_ext_28d = float((((ga4_engines.get("E3_thedollscout_us") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0)
+    e3_clicks_28d = float((((ga4_engines.get("E3_thedollscout_us") or {}).get("commercial_events_28d") or {}).get("affiliate_click")) or 0.0)
+    e4_ext_28d = float((((ga4_engines.get("E4_buysomething_sourceradar") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0)
+
+    if bpj_badges_7d < 3 and bpj_submit_views >= 20:
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+                "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+                "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+                "engine_id": "E5_baipiaoji",
+                "bandit_arm": "E5_high_dwell_planner_and_search_gap",
+                "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
+                "specialist_agent_id": "surgeon-bpj-tds-monetizer",
+                "title": f"Unlock Sleeping {bpj_submit_views}/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+                "buyer_pain": (
+                    f"{bpj_submit_views} real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount={bpj_badges_7d}. "
+                    "Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR."
+                ),
+                "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
+                "expected_14d_human_exposures": max(120, bpj_submit_views),
+                "expected_delta_daily_arrival_rate": 2.8,
+                "expected_delta_stock": 4.0,
+                "action_kind": "external_acquisition",
+                "traffic_signal_score": 96.0,
+                "checkout_proximity_score": 88.0,
+                "same_day_ship_score": 92.0,
+                "solution_summary": (
+                    "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, "
+                    "and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping."
+                ),
+                "target_files": [
+                    "sites/baipiaoji/scripts/build.mjs",
+                    "sites/baipiaoji/functions/api/verify-badge.js",
+                    "../verified-ai-free-tiers/README.md",
+                ],
+                "verification_cmds": ["node --test sites/baipiaoji/tests/*.test.mjs"],
+            }
+        )
+
+    if e2_views_28d < 60.0:
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+                "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+                "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+                "engine_id": "E2_siteready_b2b",
+                "bandit_arm": "E2_gsc_indexed_hub_authority_bridge",
+                "direction_id": "siteready_dr96_github_oss_action_and_1touch_prefill",
+                "specialist_agent_id": "surgeon-siteready-plg-gsc",
+                "title": f"Break SiteReady Google Sandbox (GSC 1/44, {int(e2_views_28d)} Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+                "buyer_pain": (
+                    "EU battery exporters and WooCommerce merchants search GitHub/Google/ChatGPT for Regulation (EU) 2023/1542 DPP QR & BFSG WCAG 2.2 validators, "
+                    "while standalone low-DR domain pages sit in Google's crawl sandbox."
+                ),
+                "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
+                "expected_14d_human_exposures": 55,
+                "expected_delta_daily_arrival_rate": 2.2,
+                "expected_delta_stock": 3.5,
+                "action_kind": "external_acquisition",
+                "traffic_signal_score": 94.0,
+                "checkout_proximity_score": 92.0,
+                "same_day_ship_score": 90.0,
+                "solution_summary": (
+                    "Ship DR96 GitHub OSS EU-Battery DPP / WCAG 2.2 CLI & GitHub Action README/Releases linking directly to pre-rendered "
+                    "siteready.agiscorecard.com/check/<domain> reports, submit IndexNow, and run compliant non-DE 1-Touch diagnostic outreach (<2% bounce)."
+                ),
+                "target_files": [
+                    "../siteready-ai/README.md",
+                    "../siteready-cloud-private/apps/web/src/app/sitemap.ts",
+                ],
+                "verification_cmds": ["python3 tools/fleet-analytics/coverage.py --site agiscorecard"],
+            }
+        )
+
+    if e1_ext_28d < 200.0:
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
+                "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+                "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+                "engine_id": "E1_getecoback_de_au",
+                "bandit_arm": "E1_de_clicked_guide_direct_dp",
+                "direction_id": "ecoback_bing_winning_calculators_google_noindex_diet_shorts_seo",
+                "specialist_agent_id": "surgeon-ecoback-de-cash",
+                "title": f"Scale GetEcoBack Beyond {int(e1_ext_28d)} Ext Sessions/28d: Clone Bing/DDG Winning DE Calculators, Prune 0-Impression Bloat for Google.de, & Optimize Shorts Search SEO",
+                "buyer_pain": (
+                    "Bing/DuckDuckGo/Yahoo DE already send German homeowners to winter heating & dehumidifier cost calculators, "
+                    "whereas Google.de remains stuck at 2/10 due to unpruned 0-impression programmatic pages."
+                ),
+                "attached_trafficked_hub": "https://getecoback.com/winter-energiesparen.html & https://getecoback.com/go.html",
+                "expected_14d_human_exposures": 95,
+                "expected_delta_daily_arrival_rate": 2.5,
+                "expected_delta_stock": 2.5,
+                "action_kind": "external_acquisition",
+                "traffic_signal_score": 93.0,
+                "checkout_proximity_score": 86.0,
+                "same_day_ship_score": 90.0,
+                "solution_summary": (
+                    "Apply noindex,follow crawl-budget pruning to 0-impression filler pages, ship high-information-gain DE [Model] Test / [X] qm "
+                    "cost tables with immediate IndexNow ping, and target exact German search queries in 17:00 UTC YouTube Shorts titles/descriptions."
+                ),
+                "target_files": [
+                    "sites/getecoback/tools/build_structure.py",
+                    "ecoback_shorts/run_daily_short.py",
+                ],
+                "verification_cmds": ["python3 tools/fleet-analytics/coverage.py --site eco", "python3 tools/verify_getecoback.py"],
+            }
+        )
+
+    if e4_ext_28d < 80.0:
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
+                "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+                "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+                "engine_id": "E4_buysomething_sourceradar",
+                "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
+                "direction_id": "sourceradar_dr96_github_tariff_dataset_and_bing_chatgpt_geo",
+                "specialist_agent_id": "surgeon-sourceradar-inline-checkout",
+                "title": f"Multiply SourceRadar 235.4s ChatGPT Importer Stream ({int(e4_ext_28d)} -> 40+ Ext Sessions) via DR96 GitHub Public Tariff Dataset & Bing IndexNow",
+                "buyer_pain": (
+                    "100% of SourceRadar external traffic comes from ChatGPT Search (235.4s dwell) reading structured US Section 301 & HTS duty stacks, "
+                    "but total discovery volume is constrained by low standalone domain authority."
+                ),
+                "attached_trafficked_hub": "https://source.agiscorecard.com/hts & https://github.com/f-tiger/buySomething",
+                "expected_14d_human_exposures": 40,
+                "expected_delta_daily_arrival_rate": 1.9,
+                "expected_delta_stock": 3.0,
+                "action_kind": "external_acquisition",
+                "traffic_signal_score": 90.0,
+                "checkout_proximity_score": 88.0,
+                "same_day_ship_score": 92.0,
+                "solution_summary": (
+                    "Publish weekly-synced open US-China HTS / Section-301 CSV & Markdown benchmark tables to public GitHub repo (DR96) "
+                    "with canonical Dataset citations back to source.agiscorecard.com/hts/* and push IndexNow to Bing/ChatGPT."
+                ),
+                "target_files": [
+                    "sites/buysomething/tools/gen_hts_teardowns.py",
+                    "../buySomething/README.md",
+                ],
+                "verification_cmds": ["python3 sites/buysomething/tools/gen_hts_teardowns.py --selftest", "node sites/buysomething/tools/test_tradetwin.mjs"],
+            }
+        )
+
+    if e3_ext_28d < 100.0 or e3_clicks_28d < 8.0:
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
+                "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+                "tier": "TIER_P1_WINNER_CLONE",
+                "engine_id": "E3_thedollscout_us",
+                "bandit_arm": "E3_us_collector_keepalive_dp",
+                "direction_id": "thedollscout_google_organic_series_cluster_and_above_fold_dp",
+                "specialist_agent_id": "surgeon-bpj-tds-monetizer",
+                "title": f"Compound Fleet's #1 Google Organic Engine (DollScout 33 Google Users, +144% MoM, {int(e3_clicks_28d)} Clicks) via High-Intent Collector Rarity/Series Tables",
+                "buyer_pain": (
+                    "US blind-box collectors already arrive from Google Organic (+144% MoM) searching exact pull-odds, weights, and authentic box links, "
+                    "proving clean topic purity passes Google's quality bar."
+                ),
+                "attached_trafficked_hub": "https://thedollscout.com/rarity.html & https://thedollscout.com/series/",
+                "expected_14d_human_exposures": 45,
+                "expected_delta_daily_arrival_rate": 1.6,
+                "expected_delta_stock": 2.0,
+                "action_kind": "external_acquisition",
+                "traffic_signal_score": 89.0,
+                "checkout_proximity_score": 85.0,
+                "same_day_ship_score": 93.0,
+                "solution_summary": (
+                    "Clone exact Google-indexed US collector series pull-rate/rarity guide format with IndexNow + sitemap freshness, "
+                    "keep strict noindex on off-topic pages, and keep verified US Amazon ecoback0d-20 /dp/ cards above the fold."
+                ),
+                "target_files": [
+                    "sites/thedollscout/rarity.html",
+                    "sites/thedollscout/collector-assets/shopping-contract.mjs",
+                ],
+                "verification_cmds": ["node --test sites/thedollscout/tests/*.mjs"],
+            }
+        )
+
     ticket_by_engine = {
         "E1_getecoback_de_au": 1.67,
         "E2_siteready_b2b": 150.0,
@@ -786,6 +1011,18 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
 
             stage_str = str(out_cand.get("funnel_stage") or "")
             act_kind = "distribution_or_stock" if "STAGE_1" in stage_str else "conversion_or_offer"
+            vel_action_kind = str(
+                out_cand.get("action_kind")
+                or ("external_acquisition" if act_kind == "distribution_or_stock" else "policy_or_offer")
+            )
+            delta_lam = float(
+                out_cand.get("expected_delta_daily_arrival_rate")
+                or (1.2 if act_kind == "distribution_or_stock" else 0.0)
+            )
+            delta_stock = float(
+                out_cand.get("expected_delta_stock")
+                or (2.0 if act_kind == "distribution_or_stock" else 0.5)
+            )
             feas = furnace_v3.evaluate_ex_ante_bet_feasibility(
                 bet_or_pain_id=str(out_cand.get("pain_id") or ""),
                 entity_id=eid,
@@ -798,17 +1035,20 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             )
             arm_obj = (bandit_arms.get(str(out_cand.get("bandit_arm") or "")) or {}) if isinstance(bandit_arms, dict) else {}
             est_rate = max(0.35, float(feas["estimated_daily_rate"]))
-            exp_usd_30d = round(est_rate * 30.0 * 0.03 * ticket_by_engine.get(eid, 29.0), 2)
+            exp_usd_30d = round((est_rate + 0.5 * delta_lam) * 30.0 * 0.03 * ticket_by_engine.get(eid, 29.0), 2)
             vel = furnace_v3.score_action_ids_velocity(
                 action_id=str(out_cand.get("pain_id") or ""),
                 entity_id=eid,
                 expected_delta_usd_30d=exp_usd_30d,
-                expected_delta_stock=2.0 if act_kind == "distribution_or_stock" else 0.5,
+                expected_delta_stock=delta_stock,
                 daily_arrival_rate=est_rate,
                 b_min=float(min_exposures),
                 arm_alpha=float(arm_obj.get("alpha") or 1.5),
                 arm_beta=float(arm_obj.get("beta") or 1.5),
+                expected_delta_daily_arrival_rate=delta_lam,
+                action_kind=vel_action_kind,
             )
+            out_cand["traffic_famine_regime"] = engine_famine_regimes.get(eid)
             out_cand["ex_ante_feasibility"] = feas
             out_cand["ids_velocity"] = vel
             out_cand["ids_velocity_index"] = vel["ids_velocity_index"]
@@ -825,10 +1065,14 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
 
     furnace_meta = furnace_v3.get_furnace_runtime_metadata()
     return {
-        "schema_version": 4,
-        "engine_version": "EVERGREEN_FURNACE_V4_IDS_VELOCITY_PAIN_MINER",
+        "schema_version": 5,
+        "engine_version": "EVERGREEN_FURNACE_V4_TRAFFIC_FAMINE_PAIN_MINER",
         "furnace_runtime": furnace_meta,
         "generated_at": now_iso,
+        "fleet_traffic_famine_emergency": fleet_traffic_famine_emergency,
+        "fleet_external_engaged_sessions_28d": round(fleet_ext_28d, 1),
+        "fleet_traffic_famine_exit_target_28d": 1000.0,
+        "engine_famine_regimes": engine_famine_regimes,
         "min_expected_14d_human_exposures_gate": min_exposures,
         "accepted_count": len(accepted),
         "resolved_in_code_count": len(resolved_in_code),
@@ -845,6 +1089,7 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             "buysomething_direct_creem_in_modal": bs_scan["has_direct_creem_in_modal"],
             "agiscorecard_sr_bofu_bridge": sr_scan["resolved"],
             "baipiaoji_submit_proof_and_synonyms": bpj_scan["resolved"],
+            "baipiaoji_verified_badges_7d": bpj_badges_7d,
             "v34_growth_cro_pipes": v34_scan,
             "creem_verified_net_usd": (((okr.get("goals") or {}).get("G1_b2b_net_usd") or {}).get("current") or {}).get("verified_net_usd", 0.0),
             "fleet_money_generated": money.get("generated"),
@@ -943,15 +1188,17 @@ def selftest() -> int:
     )
     assert cd.get("PAIN-E1-CLICKED-GUIDE-DP-001") == "v33-rsi-e1-priority-dp-and-hub-bridge-0102", cd
 
-    # 6. Live repo mining runs offline with zero PII and tracks resolved/cooldown states
+    # 6. Live repo mining runs offline with zero PII and populates multi-engine Traffic-Famine breakout pains
     live = mine_live_buyer_pains(ROOT)
-    assert live["accepted_count"] >= 1, live
+    assert live["accepted_count"] >= 5, live
     assert live["resolved_in_code_count"] >= 1, live
+    assert "engine_famine_regimes" in live and len(live["engine_famine_regimes"]) == 5, live
+    assert str(live["top_1_pain_id"]).startswith("PAIN-FAMINE-"), live["top_1_pain_id"]
     assert PII_OR_SECRET_PAT.search(json.dumps(live, ensure_ascii=False)) is None
 
     print(
-        f"ok: opc_rsi_pain_miner v33.2 selftest passed "
-        f"(6/6 invariants, active={live['accepted_count']}, resolved={live['resolved_in_code_count']}, cooldown={live['deferred_cooldown_count']})"
+        f"ok: opc_rsi_pain_miner traffic-famine selftest passed "
+        f"(6/6 invariants, active={live['accepted_count']}, top1={live['top_1_pain_id']}, resolved={live['resolved_in_code_count']})"
     )
     return 0
 

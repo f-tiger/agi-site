@@ -244,6 +244,73 @@ def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
     return bool(outside_0700_cro_window and has_growth_signal)
 
 
+EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT = re.compile(
+    r"(?:indexnow|noindex|crawl[-_ ]?(?:budget|diet|prune)|gsc|verify-badge|reciprocal[-_ ]?badge|"
+    r"\bb_c\b|github[-_ ]?oss|\boss\b|action\.yml|dataset|sample-2026-w|hts[-_ ]?teardown|"
+    r"shorts|youtube[-_ ]?search|outreach|1-touch|traffic[-_ ]?famine|external[-_ ]?traffic|off-site)",
+    re.I,
+)
+EXTERNAL_TRAFFIC_ACQ_FILE_PAT = re.compile(
+    r"(?:indexnow|sitemap|robots\.txt|llms|verify-badge|outreach|ecoback_shorts/|"
+    r"gen_hts_teardowns|gen_idea_packs|sample-2026-w|verified-ai-free-tiers|"
+    r"action\.yml|tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|opc_ga4_truth)",
+    re.I,
+)
+
+
+def infer_touched_engines_from_files(files: list[str], subject: str = "") -> list[str]:
+    """Maps changed repository paths/subject to active engine IDs for Traffic-Famine discipline auditing."""
+    touched: set[str] = set()
+    for raw_f in files or []:
+        p = raw_f.replace("\\", "/").lower()
+        if "sites/getecoback/" in p or p.startswith("ecoback_shorts/"):
+            touched.add("E1_getecoback_de_au")
+        elif p.startswith(("apps/", "packages/", "tools/siteready")) or "siteready" in p:
+            touched.add("E2_siteready_b2b")
+        elif "sites/thedollscout/" in p:
+            touched.add("E3_thedollscout_us")
+        elif "sites/buysomething/" in p or "sourceradar" in p or "tradetwin" in p:
+            touched.add("E4_buysomething_sourceradar")
+        elif "sites/baipiaoji/" in p or "verified-ai-free-tiers" in p:
+            touched.add("E5_baipiaoji")
+    if not touched and subject:
+        s_low = subject.lower()
+        if "siteready" in s_low or "eu-battery" in s_low or "e2" in s_low:
+            touched.add("E2_siteready_b2b")
+        if "sourceradar" in s_low or "buysomething" in s_low or "e4" in s_low:
+            touched.add("E4_buysomething_sourceradar")
+        if "thedollscout" in s_low or "dollscout" in s_low or "e3" in s_low:
+            touched.add("E3_thedollscout_us")
+        if "getecoback" in s_low or "ecoback" in s_low or "e1" in s_low:
+            touched.add("E1_getecoback_de_au")
+        if "baipiaoji" in s_low or "bpj" in s_low or "e5" in s_low:
+            touched.add("E5_baipiaoji")
+    return sorted(touched)
+
+
+def has_external_traffic_acquisition_signal(
+    files: list[str],
+    subject: str = "",
+    categories: set[str] | None = None,
+) -> bool:
+    """Distinguishes genuine external traffic / DR96 off-site / IndexNow / crawl-diet / b_c ships from on-site UI churn."""
+    cats = categories or set()
+    if EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT.search(subject or ""):
+        return True
+    if any(EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f) for f in (files or [])):
+        return True
+    if "distribution_data_update" in cats:
+        # Exclude pure internal telemetry JSON snapshots; require non-snapshot distribution asset
+        non_telemetry_dist = [
+            f for f in (files or [])
+            if classify_file(f) == "distribution_data_update"
+            and not f.startswith(("data/cmo-monitor/", "data/opc-", "data/fleet-"))
+        ]
+        if non_telemetry_dist or not files:
+            return True
+    return False
+
+
 _MIN_ASSERT_RE = re.compile(r"(>=|>)\s*([0-9]+(?:\.[0-9]+)?)")
 _MAX_ASSERT_RE = re.compile(r"(<=|<|RED_PCT\s*=|STALE_HOURS\s*=)\s*([0-9]+(?:\.[0-9]+)?)")
 
@@ -458,6 +525,20 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
                 "governance_disposition": c["governance_disposition"],
                 "categories": sorted({classify_file(f) for f in c["files"]}),
                 "file_count": len(c["files"]),
+                "entity_ids": infer_touched_engines_from_files(c["files"], c["subject"]),
+                "has_external_acquisition": has_external_traffic_acquisition_signal(
+                    c["files"],
+                    c["subject"],
+                    {classify_file(f) for f in c["files"]},
+                ),
+                "has_on_site_ui_only": (
+                    "ui_copy_change" in {classify_file(f) for f in c["files"]}
+                    and not has_external_traffic_acquisition_signal(
+                        c["files"],
+                        c["subject"],
+                        {classify_file(f) for f in c["files"]},
+                    )
+                ),
             }
             for c in human_commits[:25]
         ],
@@ -540,20 +621,74 @@ def evaluate_four_hard_red_lines(
     }
 
 
-def evaluate_cro_sre_cap_24h(agi_24h: dict[str, Any], sr_24h: dict[str, Any], *extra_24h: dict[str, Any]) -> dict[str, Any]:
-    """Programmatically enforces the <=20% SRE Hygiene Cap across fleet repositories in the last 24h.
+def build_fleet_traffic_famine_regimes(
+    ga4_truth: dict[str, Any],
+    *,
+    b_min_14d: float = 15.0,
+) -> dict[str, dict[str, Any]]:
+    """Computes v0.3.0 Sampling-Famine regimes per active engine from denoised GA4 + cookieless intent truth."""
+    import opc_furnace_v3_gates as furnace_v3  # noqa: WPS433
 
-    Counts non-bot commits that delivered real revenue-bearing / distribution / cash-line work vs
-    commits that touched ONLY internal SRE/CI/verifier scripts. If human/agent commits exist in 24h
-    with zero revenue-bearing ships, flags `sre_cap_violated = True` and caps grade at `C`.
+    engines = (ga4_truth.get("engines") or {}) if isinstance(ga4_truth, dict) else {}
+    regimes: dict[str, dict[str, Any]] = {}
+    for eid in (
+        "E1_getecoback_de_au",
+        "E2_siteready_b2b",
+        "E3_thedollscout_us",
+        "E4_buysomething_sourceradar",
+        "E5_baipiaoji",
+    ):
+        e_doc = engines.get(eid) if isinstance(engines.get(eid), dict) else {}
+        ext_28 = float(((e_doc.get("external_28d") or {}).get("engagedSessions")) or 0.0)
+        intent_28 = 0.0
+        if eid == "E2_siteready_b2b":
+            intent_28 = float(((e_doc.get("commercial_events_28d") or {}).get("sr_audit_viewed")) or 0.0)
+        fused = furnace_v3.fuse_multisensor_exposures(
+            entity_id=eid,
+            window_days=14.0,
+            ga4_external_engaged=ext_28 * 0.5,
+            cookieless_verified_intent_events=intent_28 * 0.5,
+        )
+        regimes[eid] = furnace_v3.evaluate_traffic_famine_regime(
+            entity_id=eid,
+            b_eff_14d=float(fused["fused_b_eff"]),
+            b_min_14d=b_min_14d,
+        )
+    return regimes
+
+
+def evaluate_cro_sre_cap_24h(
+    agi_24h: dict[str, Any],
+    sr_24h: dict[str, Any],
+    *extra_24h: dict[str, Any],
+    entity_famine_regimes: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Programmatically enforces the <=20% SRE Hygiene Cap AND Traffic-Famine Micro-UI Lockout in 24h.
+
+    1. Counts non-bot commits that delivered real revenue-bearing / distribution / cash-line work vs
+       commits that touched ONLY internal SRE/CI/verifier scripts (`sre_cap_violated_24h`).
+    2. When `entity_famine_regimes` is supplied, audits commits via `opc_furnace_v3_gates.audit_commit_traffic_discipline`:
+       pure on-site UI / internal self-link commits on `SEVERE_TRAFFIC_FAMINE` engines (`B_eff_14d < B_min`)
+       do NOT count as revenue-bearing ships and cap grade at `C` unless paired with genuine external acquisition!
     """
+    import opc_furnace_v3_gates as furnace_v3  # noqa: WPS433
+
     commits = list(agi_24h.get("commits") or []) + list(sr_24h.get("commits") or [])
     for ext in extra_24h:
         if isinstance(ext, dict):
             commits.extend(list(ext.get("commits") or []))
+
+    famine_locked = {
+        str(eid)
+        for eid, reg in (entity_famine_regimes or {}).items()
+        if isinstance(reg, dict) and bool(reg.get("forbid_on_site_micro_ui"))
+    }
+
     revenue_bearing_shas: list[str] = []
     sre_only_shas: list[str] = []
+    famine_ui_only_shas: list[str] = []
     other_shas: list[str] = []
+    discipline_inputs: list[dict[str, Any]] = []
 
     for c in commits:
         if not isinstance(c, dict):
@@ -562,34 +697,90 @@ def evaluate_cro_sre_cap_24h(agi_24h: dict[str, Any], sr_24h: dict[str, Any], *e
         cats = set(c.get("categories") or [])
         cls = str(c.get("commit_class") or "")
         subj = str(c.get("subject") or "")
+        eids = [str(e) for e in (c.get("entity_ids") or infer_touched_engines_from_files([], subj)) if e]
+        has_ext = (
+            bool(c["has_external_acquisition"])
+            if "has_external_acquisition" in c
+            else has_external_traffic_acquisition_signal([], subj, cats)
+        )
+        ui_only = (
+            bool(c["has_on_site_ui_only"])
+            if "has_on_site_ui_only" in c
+            else ("ui_copy_change" in cats and not has_ext)
+        )
+        discipline_inputs.append(
+            {
+                "commit_id": sha,
+                "entity_ids": eids,
+                "has_external_acquisition": has_ext,
+                "has_on_site_ui_only": ui_only,
+            }
+        )
+
+        is_famine_self_ui = bool(famine_locked and ui_only and eids and all(e in famine_locked for e in eids))
         is_rev = (
-            cls == "FOUNDER_GROWTH_COMMIT"
-            or "distribution_data_update" in cats
-            or "ui_copy_change" in cats
-            or bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
+            not is_famine_self_ui
+            and (
+                cls == "FOUNDER_GROWTH_COMMIT"
+                or "distribution_data_update" in cats
+                or "ui_copy_change" in cats
+                or bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
+            )
         )
         is_sre_only = bool(cats) and cats.issubset({"sre_quota_fix", "test_threshold_edit"})
-        if is_rev:
+        if is_famine_self_ui:
+            famine_ui_only_shas.append(sha)
+        elif is_rev:
             revenue_bearing_shas.append(sha)
         elif is_sre_only:
             sre_only_shas.append(sha)
         else:
             other_shas.append(sha)
 
+    traffic_discipline = (
+        furnace_v3.audit_commit_traffic_discipline(discipline_inputs, entity_famine_regimes)
+        if entity_famine_regimes
+        else {
+            "total_commits_evaluated": len(commits),
+            "external_acquisition_commit_ids": [],
+            "famine_self_circulation_ui_commit_ids": [],
+            "famine_discipline_violated": False,
+            "recommended_grade_ceiling": "A",
+            "reason": "famine_regimes_not_provided",
+        }
+    )
+
     total = len(commits)
     sre_ratio_pct = round((len(sre_only_shas) / total) * 100.0, 1) if total > 0 else 0.0
     rev_verified = len(revenue_bearing_shas) > 0
-    cap_violated = bool(total > 0 and len(sre_only_shas) > 0 and not rev_verified)
+    sre_violated = bool(total > 0 and len(sre_only_shas) > 0 and not rev_verified)
+    famine_violated = bool(traffic_discipline.get("famine_discipline_violated"))
+    cap_violated = sre_violated or famine_violated
+
+    disc_ceiling = str(traffic_discipline.get("recommended_grade_ceiling") or "A")
+    if cap_violated:
+        ceiling = "C"
+    elif disc_ceiling == "B":
+        ceiling = "B"
+    else:
+        ceiling = "A"
+
     return {
         "total_non_bot_commits_24h": total,
         "revenue_bearing_commit_shas_24h": revenue_bearing_shas,
         "sre_or_test_only_commit_shas_24h": sre_only_shas,
+        "famine_self_circulation_ui_commit_shas_24h": famine_ui_only_shas,
         "other_commit_shas_24h": other_shas,
         "sre_only_commit_share_pct_24h": sre_ratio_pct,
         "daily_revenue_bearing_ship_verified_24h": rev_verified,
-        "sre_cap_violated_24h": cap_violated,
-        "recommended_grade_ceiling": "C" if cap_violated else "A",
-        "rule": "Internal CI/WAF/D1 hygiene must consume <=20% budget and NEVER substitute for >=1 Cash-Line Expansion or Active Distribution ship.",
+        "sre_cap_violated_24h": sre_violated,
+        "traffic_famine_cap_violated_24h": famine_violated,
+        "traffic_discipline_24h": traffic_discipline,
+        "recommended_grade_ceiling": ceiling,
+        "rule": (
+            "Internal CI/WAF/D1 hygiene must consume <=20% budget, and pure on-site UI/self-link edits on "
+            "SEVERE_TRAFFIC_FAMINE engines (B_eff_14d < B_min) NEVER count as valid growth ships — ship external acquisition!"
+        ),
     }
 
 
@@ -1180,6 +1371,57 @@ def selftest() -> int:
     )
     assert sl_moss["sample_lock_audit"]["v25_revenue_first_policy"]["sre_hygiene_cap_pct"] == 15
     assert sl_moss["sample_lock_audit"]["cold_start_grace_window"]["grace_days"] == 10
+
+    # v0.3.0 Traffic-Famine Micro-UI Grade C Lockout integration test
+    mock_famine = build_fleet_traffic_famine_regimes(
+        {
+            "engines": {
+                "E4_buysomething_sourceradar": {"external_28d": {"engagedSessions": 8}},
+                "E1_getecoback_de_au": {"external_28d": {"engagedSessions": 61}},
+            }
+        }
+    )
+    assert mock_famine["E4_buysomething_sourceradar"]["forbid_on_site_micro_ui"] is True
+    assert mock_famine["E1_getecoback_de_au"]["forbid_on_site_micro_ui"] is False
+
+    famine_bad = evaluate_cro_sre_cap_24h(
+        {
+            "commits": [
+                {
+                    "sha": "ui00001",
+                    "subject": "style(e4): polish hero button padding on sourceradar",
+                    "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+                    "categories": ["ui_copy_change"],
+                    "entity_ids": ["E4_buysomething_sourceradar"],
+                    "has_external_acquisition": False,
+                    "has_on_site_ui_only": True,
+                }
+            ]
+        },
+        {"commits": []},
+        entity_famine_regimes=mock_famine,
+    )
+    assert famine_bad["traffic_famine_cap_violated_24h"] is True and famine_bad["recommended_grade_ceiling"] == "C", famine_bad
+
+    famine_good = evaluate_cro_sre_cap_24h(
+        {
+            "commits": [
+                {
+                    "sha": "ext0002",
+                    "subject": "feat(e4): publish GitHub OSS HTS tariff dataset & IndexNow ping",
+                    "commit_class": "FOUNDER_GROWTH_COMMIT",
+                    "categories": ["distribution_data_update"],
+                    "entity_ids": ["E4_buysomething_sourceradar"],
+                    "has_external_acquisition": True,
+                    "has_on_site_ui_only": False,
+                }
+            ]
+        },
+        {"commits": []},
+        entity_famine_regimes=mock_famine,
+    )
+    assert famine_good["traffic_famine_cap_violated_24h"] is False and famine_good["recommended_grade_ceiling"] == "A", famine_good
+
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
@@ -1221,14 +1463,18 @@ def main(argv: list[str]) -> int:
                         if BOT_AUTHOR_PAT.search(author_name) or BOT_MSG_PAT.search(msg):
                             continue
                         is_fg = bool(FOUNDER_GROWTH_SUBJECT_PAT.search(msg))
+                        cats = ["distribution_data_update"] if is_fg else ["other_code_or_docs"]
                         rem_commits.append(
                             {
                                 "sha": sha,
                                 "committed_at": c_date,
                                 "author": author_name,
                                 "subject": msg,
-                                "categories": ["distribution_data_update"] if is_fg else ["other_code_or_docs"],
+                                "categories": cats,
                                 "commit_class": "FOUNDER_GROWTH_COMMIT" if is_fg else "CRO_OR_OTHER",
+                                "entity_ids": ["E2_siteready_b2b"],
+                                "has_external_acquisition": has_external_traffic_acquisition_signal([], msg, set(cats)),
+                                "has_on_site_ui_only": not has_external_traffic_acquisition_signal([], msg, set(cats)),
                             }
                         )
                     fg_shas = [c["sha"] for c in rem_commits if c["commit_class"] == "FOUNDER_GROWTH_COMMIT"]
@@ -1246,13 +1492,35 @@ def main(argv: list[str]) -> int:
             pass
         return local_w
 
+    okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
+    cmo = _read_json(os.path.join(ROOT, "data", "cmo-monitor", "latest.json"))
+    d1 = _read_json(os.path.join(ROOT, "data", "fleet-d1-budget.json"))
+    bets_doc = _read_json(os.path.join(ROOT, "data", "fleet-bets.json"))
+    money = _read_json(os.path.join(ROOT, "data", "fleet-money.json"))
+    traffic = _read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json"))
+    verify = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
+    current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
+    rainmaker_playbook = _read_json(os.path.join(ROOT, "data", "opc-founder-playbook.json"))
+    combat_digest = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
+    moss_charter = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
+    moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
+    cro_ops_audit = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
+    ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json"))
+
+    famine_regimes = build_fleet_traffic_famine_regimes(ga4_truth) if ga4_truth else None
+
     agi_24h = collect_repo_git_window(ROOT, 24, now)
     agi_72h = collect_repo_git_window(ROOT, 72, now)
     sr_24h = collect_repo_git_window(SIBLING_SITEREADY, 24, now)
     sr_72h = collect_repo_git_window(SIBLING_SITEREADY, 72, now)
     sr_cloud_24h = _collect_cloud_private_window(24)
     sr_cloud_72h = _collect_cloud_private_window(72)
-    cro_sre_cap_24h = evaluate_cro_sre_cap_24h(agi_24h, sr_24h, sr_cloud_24h)
+    cro_sre_cap_24h = evaluate_cro_sre_cap_24h(
+        agi_24h,
+        sr_24h,
+        sr_cloud_24h,
+        entity_famine_regimes=famine_regimes,
+    )
 
     # FOUNDER_GROWTH_COMMIT changes are adopted under ADOPT_AND_SURGICALLY_REFINE and excluded from idle UI churn
     combined_idle_ui_dates_72h = sorted(
@@ -1281,21 +1549,6 @@ def main(argv: list[str]) -> int:
         or (sr_cloud_72h.get("threshold_tampering_scan") or {}).get("suspected_relaxation")
     )
 
-    okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
-    cmo = _read_json(os.path.join(ROOT, "data", "cmo-monitor", "latest.json"))
-    d1 = _read_json(os.path.join(ROOT, "data", "fleet-d1-budget.json"))
-    bets_doc = _read_json(os.path.join(ROOT, "data", "fleet-bets.json"))
-    money = _read_json(os.path.join(ROOT, "data", "fleet-money.json"))
-    traffic = _read_json(os.path.join(ROOT, "data", "fleet-traffic-sources.json"))
-    verify = _read_json(os.path.join(ROOT, "data", "fleet-live-verify-report.json"))
-    current_directive = _read_json(os.path.join(ROOT, "data", "opc-ic-directive.json"))
-    rainmaker_playbook = _read_json(os.path.join(ROOT, "data", "opc-founder-playbook.json"))
-    combat_digest = _read_json(os.path.join(ROOT, "data", "community-combat-digest.json"))
-    moss_charter = _read_json(os.path.join(ROOT, "data", "opc-moss-charter.json"))
-    moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
-    cro_ops_audit = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
-    ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json"))
-
     gov = evaluate_sample_locks_and_streetlight(
         okr=okr,
         cmo=cmo,
@@ -1314,6 +1567,7 @@ def main(argv: list[str]) -> int:
 
     rsi_forensics = build_rsi_company_forensics(ROOT)
     ratchet_broken = not bool(rsi_forensics.get("ratchet_ok", True))
+    famine_violated = bool(cro_sre_cap_24h.get("traffic_famine_cap_violated_24h"))
 
     cro_counts = (cro_ops_audit.get("counts") or {}) if cro_ops_audit else {}
     p0_open = int(cro_counts.get("p0_critical") or 0)
@@ -1329,8 +1583,9 @@ def main(argv: list[str]) -> int:
             "cro_blind_spot_guard": {
                 "p0_critical_open": p0_open > 0,
                 "rsi_ratchet_broken": ratchet_broken,
-                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken,
-                "rule": "If P0 CRO leaks or RSI monotonic ratchet failures are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
+                "traffic_famine_cap_violated_24h": famine_violated,
+                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken or famine_violated,
+                "rule": "If P0 CRO leaks, RSI monotonic ratchet failures, or Traffic-Famine self-circulation UI violations are open, IC must issue mandatory external-traffic remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
             },
         }
         if cro_ops_audit
@@ -1368,6 +1623,7 @@ def main(argv: list[str]) -> int:
                 "generated_at": ga4_truth.get("generated_at"),
                 "status": ga4_truth.get("status"),
                 "fleet_diagnostics": ga4_truth.get("fleet_diagnostics"),
+                "traffic_famine_regimes": famine_regimes,
                 "rule": "Owner directive 2026-12-20: All 4 houses MUST inspect GA4 External Non-Direct + Google Organic + Bayesian conversion probability first.",
             }
             if ga4_truth

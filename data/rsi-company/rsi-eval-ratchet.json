@@ -483,6 +483,26 @@
       "check_type": "must_contain",
       "pattern": "data-bpj-citation-hook=\"1\"",
       "rationale": "E5 b_c flywheel stock hook: high-dwell coding-quota-board and llm-api-calculator expose copyable Markdown source-linked table + SiteReady/SourceRadar cross-links."
+    },
+    {
+      "rule_id": "RATCHET-047",
+      "tier": "hard",
+      "added_in_round": "evergreen-furnace-v0.3-traffic-famine",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_ic_audit_pack.py",
+      "check_type": "must_contain",
+      "pattern": "traffic_famine_cap_violated_24h",
+      "rationale": "Evolutionary Furnace v0.3.0 Traffic-First Law: pure on-site UI/internal self-link commits on SEVERE_TRAFFIC_FAMINE engines (B_eff_14d < B_min) must never score Grade A and automatically cap CRO/MOSS at Grade C."
+    },
+    {
+      "rule_id": "RATCHET-048",
+      "tier": "hard",
+      "added_in_round": "evergreen-furnace-v0.3-traffic-famine",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_rsi_pain_miner.py",
+      "check_type": "must_contain",
+      "pattern": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+      "rationale": "Evolutionary Furnace v0.3.0 Dynamic External-Traffic Pain Pool: prevent static pain exhaustion by dynamically generating multi-engine external acquisition breakout tasks (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow, Google noindex diet, E5 160/wk b_c>0 badge flywheel) while 28d fleet external engaged sessions < 1000."
     }
   ],
   "two_tier_policy": {

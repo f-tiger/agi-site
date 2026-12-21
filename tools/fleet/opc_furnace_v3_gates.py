@@ -44,7 +44,7 @@ from typing import Any, Mapping, Sequence
 
 
 ALLOWLISTED_REPO = "f-tiger/evolutionary-furnace"
-EMBEDDED_FALLBACK_VERSION = "0.2.0-embedded-v4"
+EMBEDDED_FALLBACK_VERSION = "0.3.0-embedded-v4"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 CACHE_BASE = Path(tempfile.gettempdir()) / "evolutionary-furnace-live"
 
@@ -836,30 +836,44 @@ def score_action_ids_velocity(
     attribution_lag_days: float = 2.0,
     arm_alpha: float = 1.0,
     arm_beta: float = 1.0,
+    expected_delta_daily_arrival_rate: float = 0.0,
+    action_kind: str = "policy_or_offer",
+    target_daily_arrival_rate: float = 3.5,
 ) -> dict[str, Any]:
     mod = _ensure_loaded()
     if mod is not None and hasattr(mod, "score_action_ids_velocity"):
-        return mod.score_action_ids_velocity(
-            action_id=action_id,
-            entity_id=entity_id,
-            expected_delta_usd_30d=expected_delta_usd_30d,
-            expected_delta_stock=expected_delta_stock,
-            daily_arrival_rate=daily_arrival_rate,
-            b_min=b_min,
-            ship_days=ship_days,
-            attribution_lag_days=attribution_lag_days,
-            arm_alpha=arm_alpha,
-            arm_beta=arm_beta,
-        ).to_dict()
+        try:
+            return mod.score_action_ids_velocity(
+                action_id=action_id,
+                entity_id=entity_id,
+                expected_delta_usd_30d=expected_delta_usd_30d,
+                expected_delta_stock=expected_delta_stock,
+                daily_arrival_rate=daily_arrival_rate,
+                b_min=b_min,
+                ship_days=ship_days,
+                attribution_lag_days=attribution_lag_days,
+                arm_alpha=arm_alpha,
+                arm_beta=arm_beta,
+                expected_delta_daily_arrival_rate=expected_delta_daily_arrival_rate,
+                action_kind=action_kind,
+                target_daily_arrival_rate=target_daily_arrival_rate,
+            ).to_dict()
+        except TypeError:
+            pass
 
-    rate = max(0.25, float(daily_arrival_rate))
-    tau = max(1.0, float(ship_days) + min(30.0, float(b_min) / rate) + float(attribution_lag_days))
-    val_num = max(0.0, float(expected_delta_usd_30d)) + 5.0 * max(0.0, float(expected_delta_stock))
+    raw_rate = max(0.0, float(daily_arrival_rate))
+    eff_rate = max(0.25, raw_rate + 0.5 * max(0.0, float(expected_delta_daily_arrival_rate)))
+    tau = max(1.0, float(ship_days) + min(30.0, float(b_min) / eff_rate) + float(attribution_lag_days))
+    tgt_rate = max(0.5, float(target_daily_arrival_rate))
+    famine_idx = max(0.0, min(1.0, 1.0 - (raw_rate / tgt_rate)))
+    arrival_bonus_usd = max(0.0, float(expected_delta_daily_arrival_rate)) * 30.0 * (1.0 + 2.5 * famine_idx) * 5.0
+    val_num = max(0.0, float(expected_delta_usd_30d)) + 5.0 * max(0.0, float(expected_delta_stock)) + arrival_bonus_usd
     n_p = max(2.0, float(arm_alpha) + float(arm_beta))
     p = float(arm_alpha) / n_p
     unc = round(min(1.0, max(0.0, math.sqrt(((p * (1.0 - p)) / (n_p + 1.0)) * 12.0))), 4)
-    v_vel = val_num / tau
-    i_vel = (8.0 * unc) / tau
+    ui_penalty = 0.15 if (action_kind == "micro_ui_or_internal_link" and raw_rate < (float(b_min) / 14.0)) else 1.0
+    v_vel = (val_num / tau) * ui_penalty
+    i_vel = ((8.0 * unc) / tau) * ui_penalty
     return {
         "action_id": action_id,
         "entity_id": entity_id,
@@ -870,6 +884,130 @@ def score_action_ids_velocity(
         "value_velocity_per_day": round(v_vel, 4),
         "info_velocity_per_day": round(i_vel, 4),
         "ids_velocity_index": round(v_vel + i_vel, 4),
+    }
+
+
+def evaluate_traffic_famine_regime(
+    *,
+    entity_id: str,
+    b_eff_14d: float,
+    b_min_14d: float = 15.0,
+    target_daily_arrival_rate: float = 3.5,
+) -> dict[str, Any]:
+    mod = _ensure_loaded()
+    if mod is not None and hasattr(mod, "evaluate_traffic_famine_regime"):
+        return mod.evaluate_traffic_famine_regime(
+            entity_id=entity_id,
+            b_eff_14d=b_eff_14d,
+            b_min_14d=b_min_14d,
+            target_daily_arrival_rate=target_daily_arrival_rate,
+        ).to_dict()
+
+    b_eff = max(0.0, float(b_eff_14d))
+    b_min = max(1.0, float(b_min_14d))
+    lam = b_eff / 14.0
+    min_viable = b_min / 14.0
+    tgt = max(min_viable, float(target_daily_arrival_rate))
+    famine_idx = round(max(0.0, min(1.0, 1.0 - (lam / tgt))), 4)
+    mult = round(1.0 + 2.5 * famine_idx, 4)
+
+    if b_eff < b_min:
+        return {
+            "entity_id": entity_id,
+            "daily_arrival_rate": round(lam, 4),
+            "target_daily_arrival_rate": round(tgt, 4),
+            "min_viable_daily_rate": round(min_viable, 4),
+            "famine_severity_index": famine_idx,
+            "regime": "SEVERE_TRAFFIC_FAMINE",
+            "forbid_on_site_micro_ui": True,
+            "arrival_gain_multiplier": mult,
+            "mandatory_action_classes": [
+                "off_site_dr96_ecosystem_parasite",
+                "winning_query_indexnow_geo_expansion",
+                "crawl_budget_noindex_pruning",
+                "reciprocal_backlink_bc_flywheel",
+            ],
+            "reason": (
+                f"B_eff_14d={b_eff:.1f} < B_min={b_min:.1f} ({lam:.2f}/day): "
+                "SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+            ),
+        }
+    if lam < tgt:
+        return {
+            "entity_id": entity_id,
+            "daily_arrival_rate": round(lam, 4),
+            "target_daily_arrival_rate": round(tgt, 4),
+            "min_viable_daily_rate": round(min_viable, 4),
+            "famine_severity_index": famine_idx,
+            "regime": "MODERATE_TRAFFIC_DEFICIT",
+            "forbid_on_site_micro_ui": False,
+            "arrival_gain_multiplier": mult,
+            "mandatory_action_classes": [
+                "winning_query_indexnow_geo_expansion",
+                "reciprocal_backlink_bc_flywheel",
+                "trafficked_hub_l2_to_l1_closing",
+            ],
+            "reason": f"Arrival rate {lam:.2f}/day < target {tgt:.2f}/day: prioritize external arrival expansion.",
+        }
+    return {
+        "entity_id": entity_id,
+        "daily_arrival_rate": round(lam, 4),
+        "target_daily_arrival_rate": round(tgt, 4),
+        "min_viable_daily_rate": round(min_viable, 4),
+        "famine_severity_index": 0.0,
+        "regime": "TRAFFIC_HEALTHY_SCALE",
+        "forbid_on_site_micro_ui": False,
+        "arrival_gain_multiplier": 1.0,
+        "mandatory_action_classes": ["joint_distribution_and_conversion_scale"],
+        "reason": f"Arrival rate {lam:.2f}/day >= target {tgt:.2f}/day: healthy scale regime.",
+    }
+
+
+def audit_commit_traffic_discipline(
+    commits: Sequence[Mapping[str, Any]],
+    entity_famine_regimes: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    mod = _ensure_loaded()
+    if mod is not None and hasattr(mod, "audit_commit_traffic_discipline"):
+        return mod.audit_commit_traffic_discipline(commits, entity_famine_regimes).to_dict()
+
+    famine_locked = {
+        str(eid)
+        for eid, reg in entity_famine_regimes.items()
+        if bool((reg or {}).get("forbid_on_site_micro_ui"))
+    }
+    ext_ids: list[str] = []
+    famine_ui_ids: list[str] = []
+    for c in commits:
+        cid = str(c.get("commit_id") or c.get("sha") or "unknown")
+        eids = [str(e) for e in (c.get("entity_ids") or []) if e]
+        has_ext = bool(c.get("has_external_acquisition"))
+        ui_only = bool(c.get("has_on_site_ui_only")) and (not has_ext)
+        if has_ext:
+            ext_ids.append(cid)
+        elif ui_only and eids and all(e in famine_locked for e in eids):
+            famine_ui_ids.append(cid)
+
+    violated = len(famine_ui_ids) > 0 and len(ext_ids) == 0
+    if violated:
+        ceiling = "C"
+        rsn = (
+            f"Traffic-Famine violation: {len(famine_ui_ids)} commit(s) ({famine_ui_ids[:3]}) touched only "
+            "on-site UI/internal links on SEVERE_TRAFFIC_FAMINE entities with 0 external acquisition ships."
+        )
+    elif len(famine_ui_ids) > 0 and len(famine_ui_ids) > len(ext_ids):
+        ceiling = "B"
+        rsn = f"Partial self-circulation drag ({len(famine_ui_ids)} famine UI > {len(ext_ids)} external); cap at B."
+    else:
+        ceiling = "A"
+        rsn = f"Traffic-First discipline satisfied (external_acquisition_commits={len(ext_ids)}, famine_ui_churn={len(famine_ui_ids)})."
+    return {
+        "total_commits_evaluated": len(commits),
+        "external_acquisition_commit_ids": ext_ids,
+        "famine_self_circulation_ui_commit_ids": famine_ui_ids,
+        "famine_discipline_violated": violated,
+        "recommended_grade_ceiling": ceiling,
+        "reason": rsn,
     }
 
 
@@ -1016,6 +1154,33 @@ def selftest(*, force_offline: bool = False) -> int:
     )
     assert vel["ids_velocity_index"] > 1.0
 
+    # v0.3.0 Traffic Famine Regime & Discipline Audit
+    fam = evaluate_traffic_famine_regime(entity_id="E4", b_eff_14d=4.0, b_min_14d=15.0)
+    assert fam["regime"] == "SEVERE_TRAFFIC_FAMINE" and fam["forbid_on_site_micro_ui"] is True
+    vel_ext = score_action_ids_velocity(
+        action_id="a-ext",
+        entity_id="E4",
+        expected_delta_usd_30d=12.0,
+        expected_delta_stock=2.0,
+        daily_arrival_rate=0.29,
+        expected_delta_daily_arrival_rate=1.5,
+        action_kind="external_acquisition",
+    )
+    vel_ui = score_action_ids_velocity(
+        action_id="a-ui",
+        entity_id="E4",
+        expected_delta_usd_30d=12.0,
+        expected_delta_stock=0.0,
+        daily_arrival_rate=0.29,
+        action_kind="micro_ui_or_internal_link",
+    )
+    assert vel_ext["ids_velocity_index"] > vel_ui["ids_velocity_index"] * 8.0
+    disc_bad = audit_commit_traffic_discipline(
+        [{"commit_id": "c1", "entity_ids": ["E4"], "has_external_acquisition": False, "has_on_site_ui_only": True}],
+        {"E4": fam},
+    )
+    assert disc_bad["famine_discipline_violated"] is True and disc_bad["recommended_grade_ceiling"] == "C"
+
     alloc = allocate_velocity_thompson(
         {
             "E1": {"alpha": 3.0, "beta": 2.0, "expected_usd_per_day": 0.1},
@@ -1030,7 +1195,7 @@ def selftest(*, force_offline: bool = False) -> int:
 
     print(
         f"ok: opc_furnace_v3_gates selftest passed (source={meta['source_mode']}, "
-        f"version={meta['version']}, V3+V4 inference verified)"
+        f"version={meta['version']}, V3+V4+Famine inference verified)"
     )
     return 0
 
