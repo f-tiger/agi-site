@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T14:05:33Z",
-  "existing_casebook_count": 22,
+  "generated_at": "2026-12-21T14:13:58Z",
+  "existing_casebook_count": 23,
   "candidates": [
     {
       "candidate_id": "CAND-2026-12-14-GLOBAL_FREEZE_REGRESSION",
@@ -38,6 +38,15 @@
       "suggested_archetype": "SILENT_FAILURE",
       "summary": "Hard VETO red line breached",
       "status": "promoted_CASE-OPS-002"
+    },
+    {
+      "candidate_id": "CAND-2026-12-21-RED_LINE_BREACH",
+      "episode_id": "ep-2026-12-21",
+      "date_utc": "2026-12-21",
+      "trigger_code": "RED_LINE_BREACH",
+      "suggested_archetype": "SILENT_FAILURE",
+      "summary": "Hard VETO red line breached",
+      "status": "pending_weekly_review"
     }
   ]
 }
