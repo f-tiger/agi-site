@@ -307,11 +307,16 @@ test('Four standardized GA4 key conversion events require human interaction and 
   {name:'fast_track_checkout_click', content_group:'maker_funnel', source_page:'/submit', target_domain:'creem.io', slot_position:'submit_page', human_verified:'yes', repeat:true}
  );
  assert.deepEqual(
+  businessEvent('baipiaoji.com', '/submit.html', {name:'key:badge_verified_fasttrack:submit_page:baipiaoji.com'}, allowed),
+  {name:'badge_verified_fasttrack', content_group:'maker_funnel', source_page:'/submit', target_domain:'baipiaoji.com', slot_position:'submit_page', human_verified:'yes', repeat:true}
+ );
+ assert.deepEqual(
   businessEvent('baipiaoji.com', '/coding-quota-board.html', {name:'key:quota_vendor_outbound:quota_board:cursor.com'}, allowed),
   {name:'quota_vendor_outbound', content_group:'ai_quota_hub', source_page:'/coding-quota-board', target_domain:'cursor.com', slot_position:'quota_board', human_verified:'yes', repeat:true}
  );
  // Reject private routes, evil slots, localhost/IP target domains, and unverified synthetic dispatches
  assert.equal(businessEvent('baipiaoji.com', '/account', {name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}, allowed), null);
+ assert.equal(businessEvent('baipiaoji.com', '/account', {name:'key:badge_verified_fasttrack:submit_page:baipiaoji.com'}, allowed), null);
  assert.equal(businessEvent('baipiaoji.com', '/', {name:'key:tool_submit_verified:evil_slot:baipiaoji.com'}, allowed), null);
  assert.equal(businessEvent('baipiaoji.com', '/', {name:'key:quota_vendor_outbound:product_card:127.0.0.1'}, allowed), null);
  assert.equal(keyConversionAction('quota_vendor_outbound', {targetDomain:'http://localhost:3000', slotPosition:'product_card'}), null);
@@ -323,10 +328,12 @@ test('Four standardized GA4 key conversion events require human interaction and 
  assert.deepEqual(keyPosts(), []);
  bpj.interact();
  bpj.emit('fleet:business', {detail:{name:'key:tool_submit_verified:submit_drawer:baipiaoji.com'}});
+ bpj.emit('fleet:business', {detail:{name:'key:badge_verified_fasttrack:submit_drawer:baipiaoji.com'}});
  bpj.sitereadyClick({surface:'bpj_launchpad', href:'https://siteready.agiscorecard.com/?url=https%3A%2F%2Fexample.com&utm_source=bpj&utm_medium=prescan'});
  bpj.outboundClick({href:'https://cursor.com/pricing', dataTool:'cursor', dataSlot:'quota_board'});
  assert.deepEqual(keyPosts(), [
   'key:tool_submit_verified:submit_drawer:baipiaoji.com',
+  'key:badge_verified_fasttrack:submit_drawer:baipiaoji.com',
   'key:siteready_audit_launch:homepage_launchpad:siteready.agiscorecard.com',
   'key:quota_vendor_outbound:quota_board:cursor.com',
  ]);

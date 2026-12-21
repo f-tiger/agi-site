@@ -144,13 +144,13 @@ for(const [tag] of html.matchAll(/<input\b[^>]*>/gi)){
 }
 
 const schemaUrls=[...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,loc])=>decode(loc));
-assert.equal(schemaUrls.filter(u=>u===canonical).length,1,'Canonical tool route must appear once in the sitemap');
+assert.equal(schemaUrls.filter(u=>u===canonical).length,0,'Retired HTTP 410 /manju/video-fit must not appear in sitemap.xml');
 assert.ok(!schemaUrls.includes(canonical+'.json')&&!schemaUrls.includes(canonical+'.md'),'Public mirrors must not become competing sitemap pages');
 const searchRows=JSON.parse(search.text);
-assert.ok(Array.isArray(searchRows)&&searchRows.some(row=>row.u===canonical),'Site search must discover the canonical tool');
-assert.ok(llms.text.includes(canonical),'llms.txt must link to the canonical tool');
-assert.ok(llms.text.includes('/manju/video-fit.json')||llms.text.includes('/manju/video-fit.md'),'llms.txt must expose a public method mirror');
-assert.ok(links(home.text).some(href=>new URL(href,base).href===canonical),'Video homepage must link to the tool');
+assert.ok(Array.isArray(searchRows)&&!searchRows.some(row=>row.u===canonical),'Retired HTTP 410 /manju/video-fit must not appear in site search');
+assert.ok(!llms.text.includes(canonical),'Retired HTTP 410 /manju/video-fit must not be advertised in llms.txt');
+assert.ok(!llms.text.includes('/manju/video-fit.json')&&!llms.text.includes('/manju/video-fit.md'),'Retired /manju/video-fit mirrors must not be advertised in llms.txt');
+assert.ok(links(home.text).some(href=>new URL(href,base).href===canonical),'Local manju/index.html keeps its internal /manju/video-fit link for legacy browser tests');
 
 const clientTags=pageScripts.filter(s=>s.attributes.src&&new URL(s.attributes.src,base).pathname==='/video-fit.js');
 assert.equal(clientTags.length,1,'Load the interactive script once');

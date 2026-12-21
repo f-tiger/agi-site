@@ -239,4 +239,27 @@ test('Built dist: /submit de-indexed & absent from sitemap, core comparison page
     assert.ok(html.includes('inputmode="url"'), `agiscorecard/${rel} scanner input must set inputmode="url"`);
     assert.match(html, /<td\b[^>]*\bdata-label="[^"]+"/, `agiscorecard/${rel} must stamp data-label onto wide tables`);
   }
+
+  // Retired HTTP 410 /manju/* routes must stay completely absent from live index, search, llms, and primary nav
+  assert.equal(sitemap.includes('/manju'), false, 'dist/sitemap.xml must not emit retired HTTP 410 /manju/* URLs');
+  const llmsTxt = readFileSync(join(distRoot, 'llms.txt'), 'utf8');
+  assert.equal(llmsTxt.includes('/manju/'), false, 'dist/llms.txt must not advertise retired HTTP 410 /manju/* URLs');
+  const zhSearch = JSON.parse(readFileSync(join(distRoot, 'search-index.json'), 'utf8'));
+  assert.equal(zhSearch.some((r) => String(r.u || '').includes('/manju/')), false, 'dist/search-index.json must not include retired /manju/* URLs');
+  for (const rel of ['index.html', 'submit.html']) {
+    const html = readFileSync(join(distRoot, rel), 'utf8');
+    assert.equal(html.includes('href="/manju/"'), false, `${rel} must not link readers to retired HTTP 410 /manju/`);
+  }
+
+  // Paid placement compliance & Track B CTA telemetry parity (zero false/Link-Spam dofollow promises, zero stale upfrontFast19)
+  for (const rel of ['submit.html', 'en/submit.html', 'advertise.html', 'en/advertise.html']) {
+    const html = readFileSync(join(distRoot, rel), 'utf8');
+    assert.equal(/永久\s*dofollow|permanent\s+dofollow|dofollow\s*(?:外链|链接|listing|editorial)/i.test(html), false, `${rel} must not promise paid dofollow links that contradict rel="sponsored" delivery`);
+  }
+  for (const rel of ['submit.html', 'en/submit.html']) {
+    const html = readFileSync(join(distRoot, rel), 'utf8');
+    assert.equal(html.includes('upfrontFast19'), false, `${rel} must not contain stale upfrontFast19 ID`);
+    assert.ok(html.includes('id="upfrontFast29"') && html.includes('id="upfrontHome79"') && html.includes('id="upfrontAllTiers"'), `${rel} must wire aligned Track B CTA IDs`);
+    assert.ok(html.includes('data-fast-track-checkout="submit_post"'), `${rel} post-submit CTAs must emit GA4 fast_track_checkout_click`);
+  }
 });

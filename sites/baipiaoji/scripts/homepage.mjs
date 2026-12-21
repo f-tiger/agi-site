@@ -110,7 +110,7 @@ export function homepageModel(lang, base, categories, guidance, countOf, agentCo
         ['/ai-solo/', t('AI Solo 商业案例', 'AI Solo business cases'), t('查看独立开发创业案例与可复用的工作流。', 'Explore indie business cases and reusable workflows.'), '', 'ai-solo', 'ai-solo'],
       ]),
       zh
-        ? {href: '/manju/', name: '帧选漫剧', description: '按题材找漫剧与短剧，查看作品出处。', block: 'manju', id: 'manju-dir'}
+        ? {href: '/video-quota-planner', name: 'AI 视频免费额度榜', description: '对比主流 AI 视频生成免费额度、水印与商用条款。', block: 'video', id: 'video-quota-dir'}
         : {href: base + '/ai-video/', name: 'AI films and shorts', description: 'Discover AI films and short videos with links to their sources.', block: 'video', id: 'ai-video-dir'},
     ],
     methodTitle: t('免费额度是怎样核实的？', 'How does BPJ verify free-tier limits?'),

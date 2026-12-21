@@ -134,11 +134,11 @@ function ensureSubmitDrawer(){
     <div class="bpj-drawer-body">
       <section class="bpj-drawer-track bpj-drawer-track-fast" aria-label="${zh?'付费极速核实通道':'Paid Fast-Track Verification'}">
         <div class="bpj-drawer-track-head">
-          <strong>${zh?'⚡ 通道 B：24h 极速核实与永久 dofollow 上架':'⚡ Track B: 24h Fast-Track Verify & Permanent Dofollow'}</strong>
+          <strong>${zh?'⚡ 通道 B：24–48h 优先核实 + 14 天类目赞助位':'⚡ Track B: 24–48h Priority Verify + 14d Sponsored Slot'}</strong>
           <span class="bpj-drawer-pill bpj-drawer-pill-fast">$29</span>
         </div>
-        <p>${zh?'一次性 $29 极速核实与上架（Creem 国际卡 / Apple Pay）：24–48 小时内优先完成官方额度条款人工+脚本双核实，即刻上架并点亮「已核实出处」徽章与 dofollow 官网链接。':'One-time $29 fast-track fee via Creem (Card / Apple Pay): 24–48h priority manual + automated verification of official quota terms, Verified Source badge, and permanent dofollow listing.'}</p>
-        <p class="bpj-drawer-promise">${zh?'🛡️ 明确承诺：审核不通过 100% 全额原路退款；绝不出售收录结论，零流量造假承诺。':'🛡️ Explicit guarantee: 100% full refund if eligibility fails. Payment buys queue priority only — zero fake traffic guarantees.'}</p>
+        <p>${zh?'一次性 $29 极速核实与上架（Creem 国际卡 / Apple Pay）：24–48 小时内优先完成官方额度条款人工+脚本双核实，点亮「已核实出处」徽章并附带 14 天类目标注赞助位（含 rel="sponsored"）。':'One-time $29 fast-track fee via Creem (Card / Apple Pay): 24–48h priority manual + automated verification of official quota terms, Verified Source badge, and a 14-day labeled category sponsored card (rel="sponsored").'}</p>
+        <p class="bpj-drawer-promise">${zh?'🛡️ 明确承诺：审核不通过 100% 全额原路退款；绝不出售收录结论，零流量造假承诺。':'🛡️ Explicit guarantee: 100% full refund if eligibility fails. Payment buys queue priority &amp; labeled ad space only — zero fake traffic guarantees.'}</p>
         <a class="bpj-drawer-btn-fast" id="bpjDrawerFastCta" href="${fallbackFastHref}" data-fast-track-checkout="submit_drawer" data-slot-position="submit_drawer">${zh?'⚡ $29 极速核实与上架（Creem）→':'⚡ $29 Fast-Track Checkout (Creem) →'}</a>
       </section>
       <section class="bpj-drawer-track" aria-label="${zh?'免费社区收录通道':'Free Community Listing Track'}">
@@ -162,10 +162,10 @@ function ensureSubmitDrawer(){
           <p id="bpjDrawerPostText" style="margin:0;font-weight:700;font-size:13.5px"></p>
           <div class="bpj-drawer-gate-opt bpj-drawer-gate-opt-badge">
             <div class="bpj-drawer-track-head" style="margin-bottom:2px">
-              <strong>${zh?'🏅 选项 1：免费挂 SVG 徽章即刻提速 + Dofollow':'🏅 Option 1: Free SVG Badge Fast-Track + Dofollow'}</strong>
+              <strong>${zh?'🏅 选项 1：免费挂 SVG 徽章 · 7 天优先人工核实':'🏅 Option 1: Free SVG Badge · 7-Day Priority Review'}</strong>
               <span class="bpj-drawer-pill">$0</span>
             </div>
-            <p style="margin:0;font-size:12.4px">${zh?'代码已自动预选，选格式一键复制并挂至官网首页（无 nofollow），点击核验即升 7 天优先队列 + 永久 dofollow：':'Pre-selected below — pick HTML, Markdown, or Next.js, paste on your homepage (no nofollow), and verify live for 7-day priority + dofollow:'}</p>
+            <p style="margin:0;font-size:12.4px">${zh?'代码已自动预选，选格式一键复制并挂至官网首页，点击实时核验即升 7 天优先人工核实队列（跳过 30 天常规排队）：':'Pre-selected below — pick HTML, Markdown, or Next.js, paste on your homepage, and verify live for the 7-day priority review queue (skip the 30-day backlog):'}</p>
             <div class="bpj-drawer-badge-swatches">
               <span class="bpj-drawer-badge-swatch"><img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%"></span>
               <span class="bpj-drawer-badge-swatch is-dark"><img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%"></span>
@@ -178,19 +178,19 @@ function ensureSubmitDrawer(){
             <textarea id="bpjDrawerBadgeCode" class="bpj-drawer-code" readonly rows="2" aria-label="${zh?'预选徽章代码':'Pre-selected badge snippet'}"></textarea>
             <div class="bpj-drawer-gate-actions">
               <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'📋 复制 HTML 徽章':'📋 Copy HTML Snippet'}</button>
-              <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 实时核验反链':'✅ Verify Live Backlink'}</button>
+              <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 实时核验徽章':'✅ Verify Live Badge'}</button>
             </div>
             <div id="bpjDrawerVerifyPreview" class="bpj-drawer-verify-preview" data-verify-badge-preview="1">${zh?'将核验：HTTP 200 可抓取 <a>（无 rel="nofollow"）指向 https://baipiaoji.com，可选保留 featured-badge.svg。':'Checks: HTTP 200 crawlable <a href="https://baipiaoji.com"> (no rel="nofollow"), plus optional featured-badge.svg.'}</div>
             <div id="bpjDrawerVerifyMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
           </div>
           <div class="bpj-drawer-gate-opt bpj-drawer-gate-opt-paid">
             <div class="bpj-drawer-track-head" style="margin-bottom:2px">
-              <strong>${zh?'⚡ 选项 2：免挂反链 · Creem 极速自动上架':'⚡ Option 2: No-Backlink Paid Fast-Track (Creem)'}</strong>
+              <strong>${zh?'⚡ 选项 2：免挂徽章 · Creem 优先核实与标注赞助位':'⚡ Option 2: No-Badge Paid Fast-Track (Creem)'}</strong>
               <span class="bpj-drawer-pill bpj-drawer-pill-fast">$29 / $79</span>
             </div>
             <div class="bpj-drawer-gate-actions">
-              <a class="bpj-drawer-btn-fast" id="bpjDrawerPostFast29" href="${fallbackFastHref}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'⚡ $29 极速上架 (14d) →':'⚡ $29 Fast-Track (14d) →'}</a>
-              <a class="bpj-drawer-btn-ghost" id="bpjDrawerPostHome79" href="${base+'/advertise?source=submit&fasttrack=1&tier=homepage79'+(qa?'&__ci=1':'')+'#adForm'}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'🌟 $79 首页精选 (30d) →':'🌟 $79 Homepage Sponsor (30d) →'}</a>
+              <a class="bpj-drawer-btn-fast" id="bpjDrawerPostFast29" href="${fallbackFastHref}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'⚡ $29 优先核实 + 14 天类目赞助位 →':'⚡ $29 Priority + 14d Sponsored Slot →'}</a>
+              <a class="bpj-drawer-btn-ghost" id="bpjDrawerPostHome79" href="${base+'/advertise?source=submit&fasttrack=1&tier=homepage79'+(qa?'&__ci=1':'')+'#adForm'}" data-fast-track-checkout="submit_drawer_post" data-slot-position="submit_drawer">${zh?'🌟 $79 首页精选赞助 (30d) →':'🌟 $79 Homepage Sponsor (30d) →'}</a>
             </div>
           </div>
           <a id="bpjDrawerSiteReady" class="bpj-drawer-btn-ghost" href="https://siteready.agiscorecard.com/?utm_source=bpj&amp;utm_medium=prescan" target="_blank" rel="noopener" data-siteready-cta="bpj_drawer" data-slot-position="submit_drawer">${zh?'🔍 顺便免费秒检官网 WCAG 与 llms.txt ↗':'🔍 Run free WCAG & llms.txt pre-scan ↗'}</a>
@@ -264,9 +264,9 @@ function ensureSubmitDrawer(){
         const vr=await fetch('/api/verify-badge'+(qa?'?__qa=1':''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:targetUrl})});
         const vd=await vr.json().catch(()=>({ok:false}));
         if(vd&&vd.ok&&vd.verified){
-          verifyBadgeBtn.textContent=zh?'✓ 已激活 7 天优先 + dofollow':'✓ Fast-Track + dofollow Active';
+          verifyBadgeBtn.textContent=zh?'✓ 已激活 7 天优先队列':'✓ 7-Day Priority Active';
           verifyMsgEl.className='bpj-drawer-msg is-ok';
-          verifyMsgEl.textContent=zh?'🎉 实时反链核验通过！已升级至 7 天优先队列并点亮永久 dofollow 外链。':'🎉 Live backlink verified! Upgraded to 7-day priority queue with permanent dofollow link.';
+          verifyMsgEl.textContent=zh?'🎉 徽章核验通过！已升级至 7 天优先人工核实队列（跳过 30 天常规排队）。':'🎉 Live badge verified! Upgraded to the 7-day priority editorial review queue.';
           window.bpjTrackKeyEvent('badge_verified_fasttrack',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
           return;
         }

@@ -32,5 +32,5 @@ export async function checkGenreOutput({get,catalog,genres}){
  assert.equal(hub.categories.reduce((n,x)=>n+x.count,0),catalog.items.length);
  assert.equal(hub.categories.filter(x=>x.guide).length,genres.length);
  for(const c of hub.categories){assert.equal(c.count,catalog.items.filter(x=>x.category===c.id).length);assert.ok(html.includes(escape(c.url)));for(const d of c.decisions)assert.ok(html.includes(escape(d.url)));}
- assert.ok((await get('sitemap.xml')).includes('<loc>https://baipiaoji.com/manju/categories</loc>'));
+ assert.ok(!(await get('sitemap.xml')).includes('<loc>https://baipiaoji.com/manju/categories</loc>'),'Retired HTTP 410 /manju/categories must stay out of sitemap.xml');
 }
