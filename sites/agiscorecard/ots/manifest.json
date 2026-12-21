@@ -60,6 +60,14 @@
     "size": 24393,
     "stamped_at": "2026-12-14T23:02:59+00:00",
     "confirmed": "2026-12-15"
+   },
+   {
+    "sha256": "607629ac9ab9db090170ba475db29d32f7f0c82fba76c9ca22bded92a9a6f1d9",
+    "proof": "agi-consensus.json.607629ac9ab9.ots",
+    "stamped": "2026-12-21",
+    "status": "pending",
+    "size": 24446,
+    "stamped_at": "2026-12-21T17:26:35+00:00"
    }
   ],
   "market-board.json": [
@@ -94,6 +102,14 @@
     "size": 19567,
     "stamped_at": "2026-12-14T23:03:01+00:00",
     "confirmed": "2026-12-15"
+   },
+   {
+    "sha256": "53bf778fa576ca79ab49b3a61f864334c3953151f6b3150f62827d559587d025",
+    "proof": "market-board.json.53bf778fa576.ots",
+    "stamped": "2026-12-21",
+    "status": "pending",
+    "size": 19619,
+    "stamped_at": "2026-12-21T17:26:37+00:00"
    }
   ],
   "odds-history.json": [
@@ -135,9 +151,10 @@
     "sha256": "7de8925b262cfecab71a13f4f9cedc5a5aeeaf8c88fec8ea85622d28f799536b",
     "proof": "odds-history.json.7de8925b262c.ots",
     "stamped": "2026-12-21",
-    "status": "pending",
+    "status": "bitcoin",
     "size": 1416,
-    "stamped_at": "2026-12-21T15:43:44+00:00"
+    "stamped_at": "2026-12-21T15:43:44+00:00",
+    "confirmed": "2026-12-21"
    }
   ],
   "independent-grades.json": [
