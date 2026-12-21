@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "privacy": "aggregate counts and derived queues only; no customer or raw community content",
   "fleet": {
     "sites": 14,
@@ -8,15 +8,15 @@
     "membership_ready": 4,
     "paid_members": 0,
     "active_members": 0,
-    "opportunities": 6,
+    "opportunities": 5,
     "stale_inputs": 0
   },
   "input_dates": {
-    "membership": "2026-12-20T08:42:55.151Z",
-    "health": "2026-12-19T13:44:35Z",
-    "ai_referrals": "2026-12-19T13:44:51Z",
-    "opportunities": "2026-12-19",
-    "autopilot_receipt": "2026-12-20"
+    "membership": "2026-12-21T09:36:15.982Z",
+    "health": "2026-12-20T13:57:54Z",
+    "ai_referrals": "2026-12-20T13:58:11Z",
+    "opportunities": "2026-12-20",
+    "autopilot_receipt": "2026-12-21"
   },
   "input_ages_days": {
     "membership": 0,
@@ -28,7 +28,7 @@
   "stale_inputs": [],
   "membership": {
     "schema_version": 1,
-    "generated": "2026-12-20T08:42:55.151Z",
+    "generated": "2026-12-21T09:36:15.982Z",
     "source": "same-origin /api/member and /api/member-admin stats",
     "privacy": "aggregate counters only; no member, order, support, token or wallet data",
     "ok": true,
@@ -128,19 +128,10 @@
   },
   "opportunities": [
     {
-      "theme": "how unsafe are old devices",
-      "site": null,
-      "state": "scout",
-      "score": 5.2,
-      "days_seen": 1,
-      "demand": 0,
-      "supply": 0
-    },
-    {
       "theme": "how should i securely shred documents now",
       "site": null,
       "state": "scout",
-      "score": 5.06,
+      "score": 5.12,
       "days_seen": 1,
       "demand": 0,
       "supply": 0
@@ -176,10 +167,10 @@
       "theme": "flutter vs qt vs other frameworks for a high performance cross platform note tak",
       "site": null,
       "state": "scout",
-      "score": 1.0,
+      "score": 2.0,
       "days_seen": 1,
       "demand": 0,
-      "supply": 1
+      "supply": 0
     }
   ],
   "user_pain_radar": [
@@ -317,7 +308,7 @@
       "priority": 70,
       "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
       "evidence": {
-        "snapshot_date": "2026-12-20T08:42:55.151Z"
+        "snapshot_date": "2026-12-21T09:36:15.982Z"
       },
       "mode": "observe"
     },
@@ -327,7 +318,7 @@
       "priority": 70,
       "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
       "evidence": {
-        "snapshot_date": "2026-12-20T08:42:55.151Z"
+        "snapshot_date": "2026-12-21T09:36:15.982Z"
       },
       "mode": "observe"
     },
@@ -337,7 +328,7 @@
       "priority": 70,
       "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
       "evidence": {
-        "snapshot_date": "2026-12-20T08:42:55.151Z"
+        "snapshot_date": "2026-12-21T09:36:15.982Z"
       },
       "mode": "observe"
     },
@@ -347,7 +338,7 @@
       "priority": 70,
       "reason": "a recent ready snapshot is not current checkout evidence; check the live API before selling or interpreting missing orders",
       "evidence": {
-        "snapshot_date": "2026-12-20T08:42:55.151Z"
+        "snapshot_date": "2026-12-21T09:36:15.982Z"
       },
       "mode": "observe"
     },
@@ -405,8 +396,8 @@
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
         "page": "/when-will-agi-arrive",
-        "n7": 515,
-        "p7": 247
+        "n7": 672,
+        "p7": 254
       },
       "mode": "queue"
     },
@@ -416,9 +407,9 @@
       "priority": 52,
       "reason": "review observed page-event activity and source quality; activity is not verified people or buying intent",
       "evidence": {
-        "page": "/",
-        "n7": 17,
-        "p7": 13
+        "page": "/go.html",
+        "n7": 26,
+        "p7": 8
       },
       "mode": "queue"
     },
@@ -428,7 +419,7 @@
       "priority": 48,
       "reason": "check source coverage and useful AI arrivals before expanding discovery work; legacy page views do not establish referred people or citations",
       "evidence": {
-        "legacy_page_view_events": 376,
+        "legacy_page_view_events": 375,
         "ai_referrer_events": 0
       },
       "mode": "queue"
@@ -571,8 +562,8 @@
   "bpj_trade_quote_growth": {
     "source": "https://baipiaoji.com/api/reach?days=28",
     "window": {
-      "start": "2026-11-22",
-      "end_exclusive": "2026-12-20",
+      "start": "2026-11-23",
+      "end_exclusive": "2026-12-21",
       "complete_days": 28,
       "date_basis": "UTC"
     },
@@ -598,7 +589,7 @@
   },
   "tradetwin_growth": {
     "source": "data/fleet-money.json (buysomething /api/pulse)",
-    "snapshot_generated": "2026-12-19T13:44:55+00:00",
+    "snapshot_generated": "2026-12-20T13:58:14+00:00",
     "checkout_ready": null,
     "funnel_28d": {
       "scan_own": 0,

@@ -1,4 +1,4 @@
-# Fleet evolution report — 2026-12-20
+# Fleet evolution report — 2026-12-21
 
 Deterministic, aggregate-only report. Missing data remains unknown; no editorial text, payments or membership rights are changed by this job.
 
@@ -6,30 +6,30 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 - Sites: 14 (healthy probes: 31)
 - Membership ready: 4 · paid members: 0 · active members: 0
-- Opportunity candidates: 6 · stale inputs: 0
+- Opportunity candidates: 5 · stale inputs: 0
 
 ## Priority actions
 
 | Priority | Site | Action | Mode | Evidence |
 |---:|---|---|---|---|
 | 80 | agiscorecard | optimize_existing_page | queue | count=3; query=when are 13f filings due; page=ai-stock-exposure.html; value=545900 |
-| 70 | agiscorecard | membership_readiness_check | observe | snapshot_date=2026-12-20T08:42:55.151Z |
-| 70 | baipiaoji | membership_readiness_check | observe | snapshot_date=2026-12-20T08:42:55.151Z |
-| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-20T08:42:55.151Z |
-| 70 | thedollscout | membership_readiness_check | observe | snapshot_date=2026-12-20T08:42:55.151Z |
+| 70 | agiscorecard | membership_readiness_check | observe | snapshot_date=2026-12-21T09:36:15.982Z |
+| 70 | baipiaoji | membership_readiness_check | observe | snapshot_date=2026-12-21T09:36:15.982Z |
+| 70 | getecoback | membership_readiness_check | observe | snapshot_date=2026-12-21T09:36:15.982Z |
+| 70 | thedollscout | membership_readiness_check | observe | snapshot_date=2026-12-21T09:36:15.982Z |
 | 64 | baipiaoji | membership_demand_review | queue | external_referrer_page_view_events=457; paid_members=0 |
 | 55 | agiscorecard | content_gap | queue | count=4; query=ant stock; value=32000 |
 | 55 | getecoback | content_gap | queue | count=20; query=parkside heizlüfter; value=44050 |
 | 55 | thedollscout | content_gap | queue | count=19; query=cat mode labubu; value=120300 |
-| 52 | agiscorecard | improve_hot_page | queue | page=/when-will-agi-arrive; n7=515; p7=247 |
-| 52 | getecoback | improve_hot_page | queue | page=/; n7=17; p7=13 |
-| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=376; ai_referrer_events=0 |
+| 52 | agiscorecard | improve_hot_page | queue | page=/when-will-agi-arrive; n7=672; p7=254 |
+| 52 | getecoback | improve_hot_page | queue | page=/go.html; n7=26; p7=8 |
+| 48 | goldrush | ai_attribution_review | queue | legacy_page_view_events=375; ai_referrer_events=0 |
 
 ## BPJ trade registrations
 
 - Combined registration objective: unknown. First milestone: 25. Long-term goal: 1,000.
 - Registration coverage: unavailable. Usage coverage: unavailable. Confirmed registration lower bound: unknown.
-- Complete UTC window: 2026-11-22 through 2026-12-20 (exclusive).
+- Complete UTC window: 2026-11-23 through 2026-12-21 (exclusive).
 - Export quote source. Source-attributed surviving registrations: unknown. Currently email-verified: unknown. New attributed registrations: unknown. New registrations currently email-verified: unknown.
 - Quote actions in the window: signup opened 0, ready own 0, needs information own 0, ready demo 0, needs information demo 0.
 - Attributed accounts through the last complete UTC day: first Workbench use unknown, repeat Workbench use unknown.
@@ -50,11 +50,11 @@ Deterministic, aggregate-only report. Missing data remains unknown; no editorial
 
 | Input | Date | Age (days) |
 |---|---|---:|
-| membership | 2026-12-20T08:42:55.151Z | 0 |
-| health | 2026-12-19T13:44:35Z | 1 |
-| ai_referrals | 2026-12-19T13:44:51Z | 1 |
-| opportunities | 2026-12-19 | 1 |
-| autopilot_receipt | 2026-12-20 | 0 |
+| membership | 2026-12-21T09:36:15.982Z | 0 |
+| health | 2026-12-20T13:57:54Z | 1 |
+| ai_referrals | 2026-12-20T13:58:11Z | 1 |
+| opportunities | 2026-12-20 | 1 |
+| autopilot_receipt | 2026-12-21 | 0 |
 
 ## Growth directions
 

@@ -2,7 +2,7 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 2,
+    "n7": 3,
     "p7": 3
    },
    "affiliate_outbound_click": {
@@ -17,36 +17,32 @@
     "n7": 0,
     "p7": 1
    },
-   "buyer_view": {
-    "n7": 0,
-    "p7": 1
-   },
    "cold_now": {
-    "n7": 27,
-    "p7": 26
+    "n7": 24,
+    "p7": 27
    },
    "feuchte_now": {
-    "n7": 9,
-    "p7": 16
+    "n7": 11,
+    "p7": 11
    },
    "laundry_view": {
     "n7": 0,
     "p7": 1
    },
    "page_view": {
-    "n7": 119,
-    "p7": 129
+    "n7": 144,
+    "p7": 122
    },
    "popup_click": {
     "n7": 2,
     "p7": 1
    },
    "popup_close": {
-    "n7": 5,
+    "n7": 6,
     "p7": 4
    },
    "popup_view": {
-    "n7": 7,
+    "n7": 8,
     "p7": 10
    },
    "strom_now": {
@@ -60,7 +56,7 @@
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
@@ -71,18 +67,18 @@
   },
   "/en/guide/electric-heater-40-sqm.html": {
    "n7": 3,
-   "p7": 1
+   "p7": 0
   },
   "/feuchte-entfeuchtung.html": {
    "n7": 2,
    "p7": 0
   },
   "/go.html": {
-   "n7": 8,
+   "n7": 26,
    "p7": 8
   },
   "/guide/fritz-smart-thermo-302-batterie-leer.html": {
-   "n7": 2,
+   "n7": 4,
    "p7": 0
   },
   "/guide/heizdecke-stromverbrauch.html": {
@@ -122,23 +118,35 @@
    "p7": 1
   },
   "/guide/richtig-lueften-im-winter.html": {
+   "n7": 3,
+   "p7": 3
+  },
+  "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
    "n7": 2,
    "p7": 3
   },
   "/kategorie/energie-sparen.html": {
    "n7": 2,
-   "p7": 1
+   "p7": 2
   },
   "/kategorie/heizen.html": {
    "n7": 5,
    "p7": 3
   },
   "/kategorie/klimaanlagen.html": {
-   "n7": 2,
+   "n7": 3,
    "p7": 3
   },
   "/kategorie/luftqualitaet.html": {
-   "n7": 4,
+   "n7": 5,
+   "p7": 3
+  },
+  "/mcp.html": {
+   "n7": 2,
+   "p7": 3
+  },
+  "/waeschetrockner-oder-luftentfeuchter.html": {
+   "n7": 2,
    "p7": 2
   }
  },

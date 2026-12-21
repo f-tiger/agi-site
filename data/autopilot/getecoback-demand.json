@@ -526,19 +526,19 @@
    "v": 60
   }
  ],
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "geo": "DE",
- "heat_source": "measured 2026-12-20 (19 pages); no notes",
+ "heat_source": "measured 2026-12-21 (22 pages); no notes",
  "hot_pages": [
+  {
+   "n7": 26,
+   "p7": 8,
+   "page": "/go.html"
+  },
   {
    "n7": 17,
    "p7": 13,
    "page": "/"
-  },
-  {
-   "n7": 8,
-   "p7": 8,
-   "page": "/go.html"
   },
   {
    "n7": 5,
@@ -546,13 +546,18 @@
    "page": "/kategorie/heizen.html"
   },
   {
-   "n7": 4,
-   "p7": 2,
+   "n7": 5,
+   "p7": 3,
    "page": "/kategorie/luftqualitaet.html"
   },
   {
+   "n7": 4,
+   "p7": 0,
+   "page": "/guide/fritz-smart-thermo-302-batterie-leer.html"
+  },
+  {
    "n7": 3,
-   "p7": 1,
+   "p7": 0,
    "page": "/en/guide/electric-heater-40-sqm.html"
   },
   {
@@ -561,14 +566,19 @@
    "page": "/guide/infrarotheizung-gegen-schimmel.html"
   },
   {
-   "n7": 2,
-   "p7": 0,
-   "page": "/feuchte-entfeuchtung.html"
+   "n7": 3,
+   "p7": 3,
+   "page": "/guide/richtig-lueften-im-winter.html"
+  },
+  {
+   "n7": 3,
+   "p7": 3,
+   "page": "/kategorie/klimaanlagen.html"
   },
   {
    "n7": 2,
    "p7": 0,
-   "page": "/guide/fritz-smart-thermo-302-batterie-leer.html"
+   "page": "/feuchte-entfeuchtung.html"
   },
   {
    "n7": 2,
@@ -594,16 +604,6 @@
    "n7": 2,
    "p7": 1,
    "page": "/guide/klimaanlage-wann-kaufen.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/lichterkette-stromkosten.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/luftentfeuchter-10-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
