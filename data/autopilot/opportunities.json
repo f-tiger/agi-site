@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20",
- "radar_fetched": "2026-12-20",
+ "generated": "2026-12-21",
+ "radar_fetched": "2026-12-21",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,11 +13,11 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 5,
+  "candidates": 8,
   "demand_confirmed": 1,
   "recurring": 0,
-  "scout": 4,
-  "supplied": 0
+  "scout": 7,
+  "supplied": 1
  },
  "opportunities": [
   {
@@ -36,6 +36,62 @@
    "fleet_pages": []
   },
   {
+   "theme": "is there a way to resume codex review from claude code",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-16"
+   ],
+   "state": "demand-confirmed",
+   "supplied": true,
+   "score": 4.44,
+   "demand": [
+    {
+     "site": "baipiaoji",
+     "q": "claude code github secret leaks",
+     "v": 9250,
+     "seed": "claude code",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    },
+    {
+     "site": "baipiaoji",
+     "q": "gemini 4 neon claude code integration",
+     "v": 4200,
+     "seed": "claude code",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    },
+    {
+     "site": "baipiaoji",
+     "q": "connecting claude code to note taker",
+     "v": 3700,
+     "seed": "claude code",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    }
+   ],
+   "supply": [
+    {
+     "title": "Show HN: Open Skill.md for Hermes, Claude Code and Cursor (Verified AI Data)",
+     "url": "https://aiunderstanding.org/agents",
+     "src": "hn_show",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    }
+   ],
+   "fleet_pages": []
+  },
+  {
    "theme": "nbc s peacock streaming service still doesn t support linux 6 years later",
    "site": "",
    "kind": "request-board",
@@ -51,38 +107,32 @@
    "fleet_pages": []
   },
   {
-   "theme": "is there a way to resume codex review from claude code",
+   "theme": "what are the most pressing scientific issues facing the world today",
    "site": "",
    "kind": "request-board",
    "subreddit": "ask_hn",
    "days_seen": [
-    "2026-12-16"
+    "2026-12-20"
    ],
-   "state": "demand-confirmed",
+   "state": "scout",
    "supplied": false,
-   "score": 2.44,
-   "demand": [
-    {
-     "site": "baipiaoji",
-     "q": "claude code usage limits",
-     "v": "new",
-     "seed": "claude code",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    },
-    {
-     "site": "baipiaoji",
-     "q": "claude code mode",
-     "v": "new",
-     "seed": "claude code",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    }
+   "score": 2.21,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "is there any organization working on ensuring open intelligence",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-20"
    ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.09,
+   "demand": [],
    "supply": [],
    "fleet_pages": []
   },
@@ -108,6 +158,21 @@
    "subreddit": "softwarerecs",
    "days_seen": [
     "2026-12-18"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.0,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "which software is recommended for migrating multiple mbox files to office 365",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "softwarerecs",
+   "days_seen": [
+    "2026-12-21"
    ],
    "state": "scout",
    "supplied": false,

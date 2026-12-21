@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "geo": "US",
  "seeds": {
   "deepseek": {
@@ -141,30 +141,50 @@
    "fetched": "2026-09-22"
   },
   "sora": {
-   "auto": [
-    "sora",
-    "sora dermatology",
-    "sora reading",
-    "sora kingdom hearts",
-    "sora 2",
-    "sorayama",
-    "sora ai app",
-    "sorana cirstea",
-    "soraya",
-    "soranik natu"
-   ],
    "rising": [
     {
-     "q": "sora dermatology",
-     "v": "new"
+     "q": "zootopia sora",
+     "v": 50150
     },
     {
-     "q": "sora ai app",
-     "v": "new"
+     "q": "furry sora kingdom hearts",
+     "v": 12700
+    },
+    {
+     "q": "teachhub",
+     "v": 9900
+    },
+    {
+     "q": "sora zootopia",
+     "v": 5350
+    },
+    {
+     "q": "furry sora",
+     "v": 1050
+    },
+    {
+     "q": "diary of a wimpy kid",
+     "v": 700
+    },
+    {
+     "q": "lion king sora",
+     "v": 500
+    },
+    {
+     "q": "stella sora tier list",
+     "v": 350
+    },
+    {
+     "q": "red sora dora",
+     "v": 250
+    },
+    {
+     "q": "hoshiai no sora",
+     "v": 250
     }
    ],
-   "source": "autocomplete-diff",
-   "fetched": "2026-12-10"
+   "source": "related-queries",
+   "fetched": "2026-12-21"
   },
   "gemini": {
    "rising": [
@@ -305,30 +325,50 @@
    "fetched": "2026-12-20"
   },
   "claude code": {
-   "auto": [
-    "claude code",
-    "claude code pricing",
-    "claude code install",
-    "claude code download",
-    "claude code usage limits",
-    "claude code mods",
-    "claude code ai",
-    "claude code cli",
-    "claude code mode",
-    "claude code vs codex"
-   ],
    "rising": [
     {
-     "q": "claude code usage limits",
-     "v": "new"
+     "q": "how to bake a cake",
+     "v": 23150
     },
     {
-     "q": "claude code mode",
-     "v": "new"
+     "q": "cheapest flights to tokyo",
+     "v": 21300
+    },
+    {
+     "q": "best time to visit maldives",
+     "v": 18950
+    },
+    {
+     "q": "how to make sushi",
+     "v": 18900
+    },
+    {
+     "q": "top tourist attractions in paris",
+     "v": 18800
+    },
+    {
+     "q": "claude code github secret leaks",
+     "v": 9250
+    },
+    {
+     "q": "opus 5.5",
+     "v": 4900
+    },
+    {
+     "q": "gemini 4 neon claude code integration",
+     "v": 4200
+    },
+    {
+     "q": "connecting claude code to note taker",
+     "v": 3700
+    },
+    {
+     "q": "claude code autocompact token limit",
+     "v": 2900
     }
    ],
-   "source": "autocomplete-diff",
-   "fetched": "2026-12-10"
+   "source": "related-queries",
+   "fetched": "2026-12-21"
   }
  }
 }
