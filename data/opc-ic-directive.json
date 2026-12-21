@@ -1,16 +1,21 @@
 {
-  "schema_version": "opc-ic-directive-v33.2-2026-12-20",
-  "directive_id": "ic-2026-12-20-v33-2-ga4-first-d1-ratchet-audit",
-  "issued_at": "2026-12-20T14:04:00Z",
-  "governance_paradigm": "V33_2_RSI_V34_GROWTH_CRO_GA4_FIRST_5ENGINE",
+  "schema_version": "opc-ic-directive-v33.2-2026-12-21",
+  "directive_id": "ic-2026-12-21-v33-2-famine-ratchet-regression-guard",
+  "issued_at": "2026-12-21T14:13:00Z",
+  "governance_paradigm": "V33_2_RSI_V34_GROWTH_CRO_TRAFFIC_FAMINE_V0_3",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "sre_budget_cap_pct": 20,
   "require_daily_revenue_bearing_ship": true,
   "strip_bot_and_registry_foam": true,
   "cold_start_grace_days": 14,
   "v31_moss_charter_alignment": {
-    "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
+    "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+    "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
+    "furnace_runtime": "f-tiger/evolutionary-furnace v0.3.0 (live_sibling_git:30f17b4f1065)",
+    "fleet_traffic_famine_emergency": true,
+    "fleet_external_engaged_28d": 288,
+    "exit_threshold_external_engaged_28d": 1000,
     "engine_weights_pct": {
       "E2_siteready_b2b": 30,
       "E1_getecoback_de_au": 25,
@@ -27,77 +32,92 @@
   "ga4_first_audit": {
     "ga4_truth_ref": "data/opc-ga4-truth.json",
     "ga4_truth_generated_at": "2026-12-20T06:01:24Z",
-    "ga4_truth_age_hours": 8.0,
-    "ga4_truth_status": "success",
+    "ga4_truth_age_hours": 32.2,
+    "ga4_truth_status": "success (cached fresh; GA4_SERVICE_ACCOUNT_JSON absent in IC sandbox shell — refresh due on next opc-moss-watchdog.yml run at 16:30 UTC)",
     "residual_direct_win1920_users_28d": 562,
     "bpj_affiliate_links_wired": "0/700",
     "ranking_by_expected_monthly_usd": [
-      "E2_siteready_b2b: $29.22/mo (17.7% 30d; cookieless GA4 paired w/ DB_EU, sr_audit_viewed=16, sr_pricing_cta_clicked=1)",
-      "E4_buysomething_sourceradar: $4.29/mo (12.5% 30d; 7 ext users, 8 engS, 235.4s ChatGPT dwell, 0 legacy GA4 commercial events)",
-      "E1_getecoback_de_au: $0.61/mo (30.7% 30d; 68 ext users -20.9% MoM, 61 engS, 2 Google Org, affiliate_click=9)",
-      "E5_baipiaoji: $0.08/mo (0.5% 30d; 226 ext users -8.9% MoM, 132 engS, 5 Google Org, 0/700 affiliate wired)",
-      "E3_thedollscout_us: $0.02/mo (2.0% 30d; 44 ext users +144.4% MoM, #1 Google Org=33, 0 affiliate clicks)"
+      "E2_siteready_b2b: $29.22/mo (17.7% 30d; cookieless GA4 paired w/ DB_EU; sr_audit_viewed=16, sr_pricing_cta_clicked=1; SEVERE_TRAFFIC_FAMINE B_eff=8.0/15.0)",
+      "E4_buysomething_sourceradar: $4.29/mo (12.5% 30d; 7 ext users, 8 engS, 235.4s ChatGPT dwell; SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0)",
+      "E1_getecoback_de_au: $0.61/mo (30.7% 30d; 68 ext users -20.9% MoM, 61 engS, 2 Google Org, affiliate_click=9; MODERATE_TRAFFIC_DEFICIT B_eff=30.5/15.0)",
+      "E5_baipiaoji: $0.08/mo (0.5% 30d; 226 ext users -8.9% MoM, 132 engS, 5 Google Org, 0/700 affiliate wired, 0/164 submit CTR; FULL_POLICY B_eff=66.0/15.0)",
+      "E3_thedollscout_us: $0.02/mo (2.0% 30d; 44 ext users +144.4% MoM, #1 Google Org=33u, 0 affiliate clicks; SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0)"
     ],
-    "rainmaker_gap_flagged": "21:00 Rainmaker (b7712df) added rainmaker_evening_calibration_2026_12_20 aligned to 30/25/20/15/10, but its base body (s6_unit_economics_and_d1_verdict, tomorrow_0700 precondition, capital_allocation_summary) still quoted stale 2026-12-19 D1 (68.2%/63.4%) and stale E5 /submit emphasis; IC overrides tomorrow's order strictly to GA4-calibrated weights + 158.9%/74.2% D1 truth."
+    "rainmaker_gap_flagged": "21:00 Rainmaker (fd4ce9e / rainmaker-v30-2026-12-21) correctly bound charter moss-2026-12-21-traffic-famine-external-breakout and PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, BUT its base body (s6_unit_economics_and_d1_verdict, tomorrow_0700 precondition, s3_zero_damping_watercourses) still repeats stale 2026-12-20 D1 text, missed the 5eae7d7 3-rule ratchet regression in build_structure.py, and missed Deploy buysomething (50789858886) + agiscorecard prediction-market odds (50785573483) failures."
   },
   "rsi_and_cro_ops_bindings": {
     "ratchet_ok": false,
-    "ratchet_checked_rules": 33,
+    "ratchet_checked_rules": 48,
+    "ratchet_passed_rules": 45,
+    "ratchet_skipped_unmounted_sibling": 0,
+    "ratchet_two_tier_hygiene": {
+      "hard_count": 27,
+      "soft_count": 21,
+      "ossification_risk": false
+    },
     "ratchet_failures": [
-      "RATCHET-024: missing target file ../siteready-ai/apps/web/src/app/sitemap.ts (moved to private repo f-tiger/siteready-cloud-private after open-core split b3ea9fe; verified intact via gh api: STATIC_ROUTE_LASTMOD=True, new Date()=False)"
+      "RATCHET-002 (soft): forbidden pattern '<!--EB_TOPPICK-->' re-injected in sites/getecoback/site/en/guide/12l-vs-20l-dehumidifier-uk.html by commit 5eae7d7",
+      "RATCHET-043 (hard): forbidden pattern '<!--EB_TRACK-->' re-injected in sites/getecoback/site/go.html by commit 5eae7d7 (causes 2x page_view & ?ci_audit=1/DNT/GPC leaks; also stripped function _ex() from 15 HTML files in sites/getecoback/site/)",
+      "RATCHET-044 (hard editorial zero-Amazon guard): forbidden pattern 'amazon.de' re-injected inside EB_PROFILE script (line 87) in sites/getecoback/site/guide/fenster-beschlagen-aussen.html by commit 5eae7d7"
     ],
-    "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-    "top_1_cash_ev_score": 74.18,
+    "ratchet_regression_root_cause": "sites/getecoback/tools/build_structure.py (lines ~2189-2211, 3055-3101, 3673-3674, 4387-4460, 4921-4980) was NOT updated when 3ef4303 patched compiled HTML files; automated eco ASIN sync (5eae7d7, 2026-12-21T11:52:26Z) regenerated and wiped those fixes. NOT YET DEPLOYED (deploy-getecoback.yml last green 50782611142 at 2026-12-21T10:41:02Z on 8043edf).",
+    "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+    "top_1_cash_ev_score": 83.48,
     "min_expected_14d_human_exposures": 15,
     "resolved_in_code_skipped_count": 8,
     "deferred_open_bet_cooldown_skipped": [
       "PAIN-E1-CLICKED-GUIDE-DP-001 (bet: v33-rsi-e1-priority-dp-and-hub-bridge-0102)"
     ],
+    "early_stop_futility_bets": [
+      "tds-aggregate-cache-d1-1223 (due 2026-12-23; dollscout-events improved to 111,940 <= 220k but account steady D1 remains >50% — evaluate early close/split against fleet-heartbeat refresh)"
+    ],
+    "settled_bet_verified": "eco-luftbefeuchter-1220 settled lost on 2026-12-20 (live D1 human pv=14, feuchte_now=11, affiliate_click=0; keep 2 pages, do NOT expand humidifier room/size pages)",
     "cro_ops_counts": {
       "p0_critical": 0,
       "p1_high": 3,
       "p2_medium": 0
     },
-    "live_customer_ux_audit_ref": "opc-moss-watchdog.yml (2026-12-20T05:28:42.046Z): 27 live viewport checks, P0=0, P1=0, P2=0",
-    "fleet_live_verify_ref": "data/fleet-live-verify-report.json (2026-12-20T05:28:19.216765+00:00): 77 PASS, 1 WARN (skip-checkout), 0 FAIL",
+    "live_customer_ux_audit_ref": "opc-moss-watchdog.yml (2026-12-21T06:00:46.355Z): 27 live viewport checks, P0=0, P1=0, P2=0 (minor note: desktop submit_zh has 5 <16px inputs, 0 on mobile/webview)",
+    "fleet_live_verify_ref": "data/fleet-live-verify-report.json (2026-12-21T06:00:23.545618+00:00): 77 PASS, 1 WARN (skip-checkout), 0 FAIL",
     "open_p1_cro_ids": [
       "CRO_ECO_LOW_DP_CLICK_SHARE",
       "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
       "CRO_BPJ_POST_SUBMIT_LOW_CTR"
     ]
   },
-  "cro_last_commit_sha": "a2d231e",
-  "cro_last_commit_summary": "V33.2/V34 verified 10.0% SRE-only across 20 non-bot 24h commits (10 revenue-bearing across agi-site b91d1fc/a2d231e/ca2f8b2/7c44625/f8cfeed/eab15da/6026492/ec56c3e/02175e8 & siteready-ai b3ea9fe; 2 SRE-only e96adc6/0bcb004; sre_cap_violated_24h=false; suspected_threshold_tampering_72h=false). Strong wins adopted intact: 7c44625 capped D1 TTL prune at 30k rows/run (writes plunged 444k -> 37k) & set BPJ Creem card as required rail; ca2f8b2 & f8cfeed shipped GA4-First mandate (RATCHET-031..033), 30/25/20/15/10 charter, SourceRadar GA4 commercial events (sourceradar_checkout_click), and activated E3/E5; a2d231e shipped TDS above-the-fold /dp/ strips, SourceRadar Sink C tariff history, crawl bridges, & BPJ search recall; siteready-ai launched clean MIT open-core monorepo + Action v1.1.4 + keyless OIDC MCP + Glama badge (all CI green; siteready-cloud-private sitemap.ts verified STATIC_ROUTE_LASTMOD=True / 0 new Date() and (dpp)/layout.tsx verified zero GA4/cookies/Google Fonts). Previous reds HEALED: agi-indexnow.yml (50516175499), deploy-baipiaoji.yml (50620307843 on a2d231e), fleet-live-verify-report.json refreshed (77 PASS/1 WARN/0 FAIL), live 27-viewport UX P0=0/P1=0/P2=0, verify_getecoback 0 violations (17/25 winter /dp/, 66.5% total /dp/). Downgraded B+ -> B (anti-rubber-stamp; Grade A strictly forbidden by cro_blind_spot_guard): (1) Hard red line (d) breached on 2026-12-19 — D1 rows_read hit 158.9% (7,946,967/5M, 444,183 writes from unbounded TTL prune outage) and today pace at 13.97h remains elevated 74.2% (3.71M/day, verdict=error > 60%: baipiaoji-hits 690k, agiscorecard-events 676k, ecoback-events 585k; dollscout-events improved to 112k); (2) RSI monotonic ratchet broken 32/33 (RATCHET-024 missing ../siteready-ai/apps/web/src/app/sitemap.ts after split to private f-tiger/siteready-cloud-private); (3) Open workflow reds: Fleet heartbeat 50634261232 failed Step 26 (recall radar freshness), daily_ecoback_short 50534128410 failed Step 13 (published_history.json commit race), deploy-baipiaoji 50589869271 failed Step 67 (superseded green by 50620307843), watchdog still tracks HTTP-404 autonomous-coo-cron.yml on public siteready-ai; (4) Vending-Bench 2 settled Creem cash = $0.00 (1 $0 test stripped), DE Direct=0 (€30.83 Indirect; 28d /dp/ click share 18.8% = 3/16, recent_7d=2 vs prev_7d=3), US=0/3 (0 clicks despite #1 Google Org=33u +144.4% MoM), BPJ 0/700 affiliate links & 0.0% post-submit CTR (0/160).",
-  "cro_last_commit_grade": "B",
+  "cro_last_commit_sha": "5eae7d7",
+  "cro_last_commit_summary": "V33.2/V34 + evolutionary-furnace v0.3.0 audit across 14 non-bot 24h commits (agi-site=11, siteready-ai=1, siteready-cloud-private=2): sre_only_commit_share_pct_24h=0.0%, daily_revenue_bearing_ship_verified_24h=true, sre_cap_violated_24h=false, traffic_famine_cap_violated_24h=false (12 external acquisition commits, 0 famine micro-UI-only commits), suspected_threshold_tampering_72h=false. Major wins adopted intact: RATCHET-024 split-repo fix healed (0 skipped unmounted sibling), 4a1490d launched v0.3.0 Sampling-Famine War Room & PAIN-FAMINE-* pool + Grade C micro-UI cap, f01131b wired live evolutionary-furnace hot-loader, a8c9595 & 3ef4303 shipped E4 W52/citation hooks + E1 AU share + TDS 8/8, siteready-cloud-private a46f497 published anonymized 273-site EU SMB/OSS cohort benchmark with Dataset JSON-LD & 4c31482 surfaced WooCommerce AI Shopping Rescue in /llms.txt v2.1, daily_ecoback_short.yml recovered GREEN (50676307201 on 2026-12-20T20:31:34Z), Cloudflare D1 TTL Prune ran GREEN (50764723425 on 2026-12-21T08:56:17Z), eco-luftbefeuchter-1220 settled honestly as lost (pv=14, 0 clicks), 27 live viewports P0=0/P1=0/P2=0, fleet-live-verify 77 PASS/1 WARN/0 FAIL, 7/7 core rails + bpjWeb3WatchHealthy green. DOWNGRADED B -> C+ (anti-rubber-stamp; Grade A strictly forbidden by cro_blind_spot_guard): (1) 3-rule RSI ratchet regression in 5eae7d7 (45/48 PASS, ratchet_ok=false) — generator sites/getecoback/tools/build_structure.py lacked 3ef4303's HTML patches, so automated ASIN sync re-injected EB_TOPPICK into 12l-vs-20l-dehumidifier-uk.html (RATCHET-002), unguarded EB_TRACK into go.html + stripped _ex() from 15 HTML files (RATCHET-043 HARD), and EB_PROFILE containing amazon.de into fenster-beschlagen-aussen.html (RATCHET-044 HARD editorial zero-Amazon breach; fortunately NOT yet deployed since deploy-getecoback.yml last ran at 10:41Z before 5eae7d7 at 11:52Z); (2) Hard red line (d) D1 steady 158.9% remains open and unrefreshed because fleet-heartbeat.yml (50634261232, 2026-12-20T13:57:41Z) is still failing (fleet-health.json >24h stale); (3) Two NEW workflow failures on 2026-12-21: Deploy buysomething (50789858886, 11:23:50Z) and agiscorecard prediction-market odds (50785573483, 10:59:07Z) — log download blocked in sandbox DNS, must diagnose in CI/next CRO run; (4) Vending-Bench 2 settled cash = $0.00 Creem (1 $0 test stripped), DE €30.83 Indirect / 0 Direct (18.8% /dp/ click share = 3/16), US 0/3 (0 clicks despite #1 Google Org 33u +144.4% MoM), BPJ 0.0% post-submit CTR (0/164, badgeVerifiedCount=0, 0/700 affiliate wired).",
+  "cro_last_commit_grade": "C+",
   "revert_commits": [],
-  "mandatory_next_focus": "ENFORCE V33.2/V34 GA4-FIRST REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; localized D1 quota guard + split-repo ratchet fix inside <=20%, >=80% GA4-calibrated 30/25/20/15/10 5-Engine ship; 0h on 25 frozen subsites; DO NOT re-assign 8 resolved_in_code items or cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102): (1) [<=20% Localized Red-Line (d) Containment, Ratchet Restoration & Workflow Heals — NEVER substitute for Cash-Line Ship] (a) Restore RSI monotonic ratchet 33/33 & eliminate split-repo false alarms: update RATCHET-024 and sibling-repo checks in opc_rsi_evolution.py, opc_rsi_pain_miner.py, opc_customer_ux_audit.py, opc_founder_scout.py, and opc-moss-watchdog.py to recognize f-tiger/siteready-cloud-private (private SaaS repo where apps/web/src/app/sitemap.ts, autonomy-controller.ts, (dpp)/layout.tsx, and autonomous-coo-cron.yml now live; verify cleanly via gh api or optional local clone rather than failing against clean MIT public siteready-ai); (b) Enforce strict localized D1 quota guard (<=50% steady target; ZERO unbounded backfills or TTL prunes; keep 7c44625 30k-row/run cap): trim top-3 today read scanners driving 74.2% pace (baipiaoji-hits 690,017 / 6,592 queries, agiscorecard-events 675,519 / 2,473 queries, ecoback-events 584,752 / 2,410 queries; do NOT touch dollscout-events which dropped to 111,940); (c) Fix Fleet heartbeat Step 26 failure (50634261232: 'Assert the recall radar the shelves gate on is fresh') and daily_ecoback_short.yml Step 13 commit race (50534128410: published_history.json rebase/skip guard; NEVER trigger Shorts off-peak — keep cron '0 17 * * *'); verify deploy-baipiaoji stays green after 50620307843 (investigate transient Step 67 failure on 50589869271); (d) Re-settle eco-luftbefeuchter-1220 due TODAY (2026-12-20): absent from top pages in fleet-money.json & GA4 snapshot — read exact 28d D1/GA4 rows for /guide/luftbefeuchter-ratgeber.html and settle honestly (pv<20 => cap at 2 pages, never fabricate). (2) [>=80% GA4-First 5-Engine Ship — expected_14d_human_exposures >= 15, attached to trafficked hubs] (a) E2 SiteReady B2B (30% | #1 E[USD] $29.22/mo, 17.7% 30d | STAGE_1_TRAFFIC_STARVED): do NOT rebuild resolved BOFU bridge, STATIC_ROUTE_LASTMOD, 14d rolling complaint self-heal, or $9.90 Tripwire; push Google GSC buyer pages beyond 1/44 via IndexNow + WooCommerce AI Shopping Rescue beachhead + MIT open-core Action v1.1.4 / Glama MCP distribution (siteready-ai), preserve DB_EU <2% bounce (strict 1-Touch non-EU, 0 DE_EU UWG § 7, 0 22-giant ICP), and track human_icp_buyer -> $9.90/$79/$499/$1,499 Creem conversion; (b) E1 GetEcoBack DE/AU (25% | 30.7% 30d prob, $0.61/mo, -20.9% MoM slide | STAGE_2_CONVERSION_LEAK | CRO_ECO_LOW_DP_CLICK_SHARE 18.8%): RESPECT active 7d/14d cooldown on v33-rsi-e1-priority-dp-and-hub-bridge-0102 (do NOT re-churn upgraded hero cards); probe remaining 8 null winter SKUs (tp50, tp357, govee-h5075, danfoss-adapter-set, tesamoll-p-profil, beurer-ub60, desk-ir-panel, homematic-ip-evo) + 11 catalog SKUs when reachable (honest /s?k= on 503), reverse -20.9% slide via Google.de GSC 2->15+/mo & AU summer cooling (/au/fan-running-cost.html), keep fenster-beschlagen-aussen at 0 Amazon links & storage_veto.txt clean; (c) E3 TheDollScout US (20% | ACTIVE engine, #1 Google Organic 33u +144.4% MoM / +228.6% engS | STAGE_2_CONVERSION_LEAK | CRO_TDS_US_KEEPALIVE_ZERO_CLICKS): verify newly deployed .us-quick-shop above-the-fold US /dp/ strips (a2d231e) & /series/* beacons record real affiliate clicks off 0/28d on Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /series/*) toward >=3 qualifying US orders/180d floor (not a ceiling); (d) E4 BuySomething/SourceRadar (15% | TOP-1 RSI PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002, CashEVScore=74.18, $4.29/mo E[USD], 12.5% 30d | STAGE_1_TRAFFIC_STARVED): verify newly wired GA4 commercial events (sourceradar_checkout_click from ca2f8b2/a2d231e) eliminate the 235.4s ChatGPT dwell / 0-event black hole, keep sample-2026-W51.csv fresh (<7d) & prep W52 rollover, connect 21 /hts/*.html + /packs -> inline Creem $29/$39 checkout (do NOT rewrite resolved modal code); (e) E5 BaiPiaoJi (10% | 226 ext users -8.9% MoM, $0.08/mo | STAGE_2_CONVERSION_LEAK | CRO_BPJ_POST_SUBMIT_LOW_CTR): per GA4-calibrated Charter, STOP over-investing in falsified /submit ad paywall (0/265, 0.0% CTR on 160 bot-heavy views, 0 cold emails); close the 0/700 overseas AI SaaS affiliate gap first (wire >=20 approved/ready slots on /en/video-quota-planner & top /go/* routes) and measure search_empty (<25%) post-a2d231e. (3) [Zero-Reg Read-Only Distribution & Telemetry Hygiene] Keep community_combat_desk.py (6 cards, ACTIVE_48H=1) & 6h Telegram radar strictly read_only_human_review (zero auto-posting, zero manual-reply homework); consume live 27-viewport UX audit from opc-moss-watchdog.yml (--mode ci-read in restricted VMs) and require 33/33 ratchet PASS before every ship.",
+  "mandatory_next_focus": "ENFORCE V33.2/V34 + v0.3.0 TRAFFIC-FAMINE REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; fix build_structure.py generator regression BEFORE next deploy-getecoback.yml inside <=20% gate, then ship >=80% PAIN-FAMINE-* external acquisition assets; 0h on 25 frozen subsites; ZERO micro-UI tweaks on SEVERE_TRAFFIC_FAMINE engines E2/E3/E4; DO NOT re-assign 8 resolved_in_code items or cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102): (1) [<=20% Generator Ratchet Restoration, Failed Workflow Recovery & D1 Freshness — DO NOT substitute for External Acquisition Ship] (a) PRE-DEPLOY BLOCKER — Patch sites/getecoback/tools/build_structure.py (lines ~2189-2211, 3055-3101, 3673-3674, 4387-4460, 4921-4980; NEVER blindly revert 5eae7d7 and lose valid ASIN syncs, fix the generator source!) so regeneration preserves: (i) zero EB_TOPPICK on en/guide/12l-vs-20l-dehumidifier-uk.html (RATCHET-002), (ii) zero EB_TRACK on go.html + _ex() CI/DNT/GPC/opt-out guard intact across ALL 15 regenerated HTML files (RATCHET-043 HARD), and (iii) zero amazon.de / EB_PROFILE / EB_STICKY on fenster-beschlagen-aussen.html (RATCHET-044 HARD editorial integrity), then regenerate and assert opc_rsi_evolution.py --selftest passes 48/48 BEFORE triggering deploy-getecoback.yml; (b) Diagnose & repair failed Deploy buysomething (run 50789858886, 2026-12-21T11:23:50Z) so E4 W51/W52 updates deploy live, plus agiscorecard prediction-market odds (run 50785573483, 10:59:07Z) and unhealed fleet-heartbeat.yml (run 50634261232, 2026-12-20T13:57:41Z) to obtain a fresh post-7c44625 D1 steady percentage (<=50% target; keep 30k-row/run TTL prune cap); (c) Execute PPoS futility review on tds-aggregate-cache-d1-1223 (due 2026-12-23; dollscout-events improved to 111,940 <= 220k — settle honestly once fresh fleet-heartbeat D1 snapshot lands) and trigger fresh GA4 snapshot via opc-moss-watchdog.yml (16:30 UTC; cached 2026-12-20 snapshot is 32.2h old). (2) [>=80% Traffic-Famine 4-Pillar External Acquisition Ship — PAIN-FAMINE-* priority, expected_14d_human_exposures >= 15, ZERO micro-UI on E2/E3/E4] (a) E2 SiteReady B2B (30% | TOP-1 PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, CashEV=83.48, $29.22/mo, SEVERE_TRAFFIC_FAMINE B_eff=8.0/15.0): ship DR96 GitHub OSS validator/Action/benchmark distribution assets pointing to /check/*, /benchmarks (live 273-site Dataset), and /woocommerce-ai-shopping-rescue to break Google GSC 1/44 wall; preserve <2% bounce, 1-Touch non-DE outbound, 0 DE_EU cold mail, and 0 Negative ICP 22 giants (do NOT tweak buttons/UI or rebuild resolved BOFU/STATIC_ROUTE_LASTMOD/$9.90 Tripwire); (b) E1 GetEcoBack DE/AU (25% | PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001, CashEV=84.73, 30.7% 30d prob, -20.9% MoM, MODERATE_TRAFFIC_DEFICIT B_eff=30.5/15.0): RESPECT v33-rsi-e1-priority-dp-and-hub-bridge-0102 cooldown; clone proven Bing/DDG DE calculator queries with IndexNow push, apply noindex,follow crawl-budget diet to 0-impression filler (keep Google.de moving 2->15+/mo), preserve fenster-beschlagen-aussen 0 Amazon & storage_veto.txt clean, and verify 17:00 UTC daily_ecoback_short.yml stays green post-50676307201 (NEVER trigger off-peak); (c) E3 TheDollScout US (20% | PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001, CashEV=80.4, #1 Google Org 33u +144.4% MoM, SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0): expand high-info-gain US collector rarity/series data tables for Google US organic acquisition (NO micro-UI tweaks) and track whether deployed .us-quick-shop /dp/ links lift clicks off 0/28d toward >=3 qualifying orders/180d floor; (d) E4 BuySomething/SourceRadar (15% | PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001, CashEV=83.98, $4.29/mo, 235.4s ChatGPT dwell, SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0): FIRST restore Deploy buysomething green, then push DR96 public GitHub US-China HTS/Section-301 CSV dataset + Bing/ChatGPT IndexNow (keep sample-2026-W51/W52.csv <7d fresh) linking directly to /hts/* & /packs inline Creem $29/$39 checkout; (e) E5 BaiPiaoJi (10% | PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001, CashEV=83.26, 226 ext users -8.9% MoM, FULL_POLICY B_eff=66.0/15.0): convert 164/wk real /submit SaaS founders from badgeVerifiedCount=0 to >=3 verified external SVG domain backlinks (b_c > 0 flywheel; 1-click badge copy + /api/verify-badge fast-track, ZERO cold emails to /submit rows), sync DR96 verified-ai-free-tiers, and wire Top-20 AI SaaS affiliates to close the 0/700 monetization gap (verify search_empty <25%). (3) [Zero-Reg Read-Only Distribution & UX Hygiene] Keep community_combat_desk.py (6 cards, read_only_human_review) & 6h Telegram radar strictly read-only (zero auto-posting, zero fake accounts); consume opc-moss-watchdog.yml live 27-viewport audit via --mode ci-read in restricted VMs; require 48/48 ratchet PASS before every ship.",
   "forbidden_actions": [
-    "ZERO global SAMPLE_LOCK_HOLD freeze across the fleet (localized D1 quota containment only; <=20% SRE cap enforced programmatically by cro_sre_cap_24h).",
-    "ZERO unbounded D1 backfills, un-capped TTL prunes (must stay <=30k rows/run per 7c44625), or full-table COUNT(*) scans that risk repeating the 2026-12-19 158.9% / Code 7500 outage.",
-    "ZERO re-assignment or duplicate churn of the 8 resolved_in_code surgeries or active 7d/14d observation cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102; ZERO dynamic new Date() sitemap lastmod spoofing and ZERO combinatoric thin-page Scaled Content Abuse.",
+    "ZERO deploying sites/getecoback/site/ from 5eae7d7 before patching build_structure.py and verifying opc_rsi_evolution.py --selftest passes 48/48 (prevents shipping RATCHET-044 fenster-beschlagen-aussen amazon.de leak and RATCHET-043 go.html 2x page_view / ?ci_audit=1 leak to production).",
+    "ZERO blind git revert of 5eae7d7 if it discards valid 5-gate ASIN refreshes — fix generator build_structure.py directly so future scheduled syncs stay ratchet-clean.",
+    "ZERO global SAMPLE_LOCK_HOLD freeze across the fleet; ZERO pure on-site micro-UI/CSS/copy/self-link churn on SEVERE_TRAFFIC_FAMINE engines (E2, E3, E4) — programmatically capped at Grade C.",
+    "ZERO unbounded D1 backfills, un-capped TTL prunes (>30k rows/run), or full-table COUNT(*) scans; keep D1 steady target <=50%.",
+    "ZERO re-assignment of the 8 resolved_in_code surgeries or active cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102; ZERO dynamic new Date() sitemap lastmod spoofing and ZERO combinatoric thin-page Scaled Content Abuse; keep eco-luftbefeuchter-1220 closed (do NOT expand humidifier pages).",
     "ZERO automated posting to Reddit/HN, ZERO fake accounts, ZERO new ad spend, ZERO off-peak manual triggers of daily_ecoback_short.yml (cron '0 17 * * *' only), and ZERO hours spent on the 25 frozen experimental subsites.",
-    "ZERO email outreach to unauthenticated BaiPiaoJi /submit rows, ZERO over-investment in falsified BPJ /submit ad paywall (0/265), ZERO cold email to DE_EU jurisdictions (UWG § 7), ZERO repeat cold blasts violating the 1-Touch Cold Outbound Law, and ZERO trusting server D1 raw counts / Direct+Win+1920x1080 (562u) / fake viewports / DC cities / non-IDE MCP crawlers over denoised GA4-First truth.",
-    "ZERO tracking cookies, GA4 tags, or external Google Fonts on statutory GS1 Digital Link customer routes /(dpp)/01/* and /(dpp)/p/* (verified clean in siteready-cloud-private), and ZERO persistence of raw customer PII.",
-    "ZERO outreach to any of the 22 excluded Negative ICP giant brands, ZERO Amazon links on fenster-beschlagen-aussen, ZERO storage/Balkonkraftwerk content in getecoback (storage_veto.txt), ZERO relaxation of test/verifier assertions or RSI ratchet rules (repoint RATCHET-024 to real repo, never delete it), and ZERO overwriting live 27-viewport UX evidence with headless sandbox DNS errors."
+    "ZERO email outreach to unauthenticated BaiPiaoJi /submit rows, ZERO cold email to DE_EU jurisdictions (UWG § 7), ZERO repeat cold blasts violating the 1-Touch Cold Outbound Law, ZERO trusting Direct+Win+1920x1080 (562u) / fake viewports / DC cities / non-IDE MCP crawlers (1792/1967 = 91.1% foam) over denoised GA4-First truth.",
+    "ZERO tracking cookies/GA4/Google Fonts on /(dpp)/01/* and /(dpp)/p/*, ZERO raw customer PII in git/logs, ZERO outreach to the 22 excluded Negative ICP giant brands, ZERO storage/Balkonkraftwerk content in getecoback (storage_veto.txt), and ZERO relaxing or deleting RSI ratchet rules."
   ],
   "validated_trend_injection": [
     {
-      "trend_id": "trend-d1-158pct-redline-and-recovery-20261220",
-      "domain": "fleet-d1 + workflows",
-      "claim": "2026-12-19 D1 hit 158.9% (7,946,967 rows_read / 444,183 rows_written vs 5M free limit) due to unbounded TTL prune outage; post-7c44625 (30k rows/run cap) 2026-12-20 13.97h writes fell to 36,807, yet read pace stays 74.2% (baipiaoji-hits 690k, agiscorecard-events 676k, ecoback-events 585k; dollscout-events improved to 112k). Meanwhile agi-indexnow.yml (50516175499) & deploy-baipiaoji.yml (50620307843) healed green; open reds are Fleet heartbeat Step 26 (50634261232, recall radar freshness) and daily_ecoback_short Step 13 (50534128410, commit race).",
-      "ic_usage_rule": "Contain D1 reads under <=50% steady target and heal heartbeat Step 26 + short Step 13 inside <=20% pre-sweep without triggering a global freeze or relaxing thresholds."
+      "trend_id": "trend-eco-5eae7d7-generator-ratchet-drift-20261221",
+      "domain": "sites/getecoback/tools/build_structure.py",
+      "claim": "Commit 3ef4303 patched compiled HTML files to pass RATCHET-002/043/044, but generator build_structure.py remained unpatched; scheduled eco ASIN sync (5eae7d7, 11:52:26Z) re-ran build_structure.py and broke 3 rules (EB_TOPPICK on 12l-vs-20l-dehumidifier-uk.html, unguarded EB_TRACK on go.html + 14 other HTML files stripping _ex(), EB_PROFILE with amazon.de on fenster-beschlagen-aussen.html). Last deploy-getecoback.yml (50782611142) ran at 10:41:02Z on 8043edf, so production is not yet tainted.",
+      "ic_usage_rule": "Fix build_structure.py source templates first, regenerate, and pass 48/48 ratchet BEFORE the next deploy-getecoback.yml run."
     },
     {
-      "trend_id": "trend-siteready-open-core-split-ratchet-024-20261220",
-      "domain": "f-tiger/siteready-ai + f-tiger/siteready-cloud-private",
-      "claim": "f-tiger/siteready-ai converted to clean MIT open-core monorepo (b3ea9fe..70753e8, Action v1.1.4, keyless OIDC MCP, Glama badge, CI green) while apps/web/src/app/sitemap.ts, (dpp)/layout.tsx, and autonomous-coo-cron.yml moved to private f-tiger/siteready-cloud-private (verified via gh api: sitemap.ts STATIC_ROUTE_LASTMOD=True / 0 new Date(); (dpp)/layout.tsx zero GA4/cookies/Google Fonts). RATCHET-024 fails solely on the old ../siteready-ai/apps/ path.",
-      "ic_usage_rule": "Repoint RATCHET-024 and fleet audit scripts to recognize the split private repo honestly; NEVER delete or weaken RATCHET-024."
+      "trend_id": "trend-traffic-famine-v0-3-external-breakout-20261221",
+      "domain": "all-5-engines + f-tiger/evolutionary-furnace v0.3.0",
+      "claim": "Fleet 28d denoised external engaged sessions stand at 288 (< 1,000 exit threshold -> fleet_traffic_famine_emergency=true). E2 (B_eff=8.0), E3 (11.5), and E4 (4.0) are locked in SEVERE_TRAFFIC_FAMINE (DISTRIBUTION_AND_STOCK_ONLY); only E1 (30.5) and E5 (66.0) pass B_min=15.0. Live sibling evolutionary-furnace v0.3.0 (30f17b4f1065) enforces Grade C cap on famine micro-UI-only commits.",
+      "ic_usage_rule": "Route >=80% CRO execution to the 5 PAIN-FAMINE-* external acquisition wedges (DR96 GitHub OSS/Datasets, Bing+ChatGPT IndexNow, Google noindex diet, E5 164/wk b_c>0 badge flywheel)."
     },
     {
-      "trend_id": "trend-ga4-first-30-25-20-15-10-rebalance-20261220",
-      "domain": "all-5-engines",
-      "claim": "Strict denoised GA4 truth (2026-12-20T06:01:24Z, 562 residual Direct+Win1920 bot users excluded) proves E3 TheDollScout is #1 Google Organic (33u, +144.4% MoM, +228.6% engS, 0 clicks/28d), E2 SiteReady leads E[USD] ($29.22/mo, 17.7% 30d), E4 SourceRadar has 235.4s ChatGPT dwell / $4.29/mo (GA4 commercial events just wired in ca2f8b2/a2d231e), E1 GetEcoBack slid -20.9% MoM (18.8% /dp/ click share, 30.7% 30d), and E5 BaiPiaoJi has 0/700 affiliate links wired (0/265 /submit ad conversion).",
-      "ic_usage_rule": "Enforce MOSS 30/25/20/15/10 weights strictly; verify E3 .us-quick-shop & E4 GA4 event receipts, wire E5 Top-20 affiliate slots before touching /submit paywall, and settle eco-luftbefeuchter-1220 honestly from exact D1/GA4 page rows."
+      "trend_id": "trend-workflow-failures-and-d1-staleness-20261221",
+      "domain": "github-actions + d1-quota",
+      "claim": "Three workflows require attention: Deploy buysomething (50789858886, 2026-12-21T11:23:50Z, NEW), agiscorecard prediction-market odds (50785573483, 2026-12-21T10:59:07Z, NEW), and fleet-heartbeat.yml (50634261232, 2026-12-20T13:57:41Z, still red -> fleet-health.json / D1 158.9% snapshot >24h stale). Positively, daily_ecoback_short.yml (50676307201) & D1 TTL Prune (50764723425) & all 6 siteready-cloud-private runs are green.",
+      "ic_usage_rule": "Restore Deploy buysomething + fleet-heartbeat inside <=20% pre-sweep so E4 deploys live and D1 red line (d) is re-measured honestly."
     }
   ],
   "owner_high_roi_blockers": [
@@ -108,9 +128,9 @@
   ],
   "obedience_protocol": {
     "target_executor": "07:00_CRO_SESSION",
-    "sre_cap_rule": "Internal CI/WAF/GA4/D1 maintenance MUST consume <=20% of session budget and MUST NOT substitute for a live 5-Engine Cash-Line or Active Distribution deliverable (programmatically enforced by cro_sre_cap_24h).",
-    "anti_foam_rule": "Enforce GA4-First & V29/V34 Anti-Bot Constitution: never report Direct+Win+1920x1080 (562u), fake viewports (incl. 1600x1600), DC cities (incl. Quincy), email_scanner_prefetch, self-referrers, unauthenticated BPJ /submit bots, or non-IDE MCP crawler probes as customer traction.",
-    "founder_exemption_rule": "Adopt founder and V27/V28/V31/V34 growth commits intact (incl. public MIT siteready-ai open-core launch); never roll back legitimate growth assets unless one of the 4 hard red lines breaks.",
+    "sre_cap_rule": "Internal CI/WAF/GA4/D1/ratchet maintenance MUST consume <=20% of session budget and MUST NOT substitute for a live PAIN-FAMINE-* external acquisition deliverable (programmatically enforced by cro_sre_cap_24h and traffic_famine_cap_violated_24h).",
+    "anti_foam_rule": "Enforce GA4-First & V29/V34 Anti-Bot Constitution: never report Direct+Win+1920x1080 (562u), fake viewports (incl. 1600x1600), DC cities (incl. Quincy), email_scanner_prefetch, self-referrers, unauthenticated BPJ /submit bots, or non-IDE MCP crawler probes (1792/1967 = 91.1%) as customer traction.",
+    "founder_exemption_rule": "Adopt founder and V34/v0.3.0 growth commits intact (incl. siteready-cloud-private 273-site benchmark a46f497 and MIT siteready-ai open-core); never roll back legitimate growth assets unless one of the 4 hard red lines breaks.",
     "v31_zero_reg_autonomy_rule": "Operate under FULL_AUTONOMOUS_EXECUTION: ship directly via opc_git_ship.py without Chairman PR bottlenecks, respect RSI cooldown & resolved_in_code guards, and never use pending optional external registrations as an excuse for zero shipping."
   }
 }
