@@ -165,13 +165,22 @@ function ensureSubmitDrawer(){
               <strong>${zh?'🏅 选项 1：免费挂 SVG 徽章即刻提速 + Dofollow':'🏅 Option 1: Free SVG Badge Fast-Track + Dofollow'}</strong>
               <span class="bpj-drawer-pill">$0</span>
             </div>
-            <p style="margin:0;font-size:12.4px">${zh?'将下方自托管 SVG 徽章嵌入官网首页，点击实时核验通过即自动升级 7 天优先队列与永久 dofollow 外链：':'Embed this self-hosted SVG badge on your site and verify live to unlock 7-day priority review + dofollow link:'}</p>
-            <img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%">
-            <code id="bpjDrawerBadgeCode" class="bpj-drawer-code"></code>
+            <p style="margin:0;font-size:12.4px">${zh?'代码已自动预选，选格式一键复制并挂至官网首页（无 nofollow），点击核验即升 7 天优先队列 + 永久 dofollow：':'Pre-selected below — pick HTML, Markdown, or Next.js, paste on your homepage (no nofollow), and verify live for 7-day priority + dofollow:'}</p>
+            <div class="bpj-drawer-badge-swatches">
+              <span class="bpj-drawer-badge-swatch"><img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%"></span>
+              <span class="bpj-drawer-badge-swatch is-dark"><img src="/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" style="display:block;width:176px;height:32px;max-width:100%"></span>
+            </div>
+            <div class="bpj-drawer-badge-tabs" role="tablist" aria-label="${zh?'选择徽章格式':'Badge snippet format'}">
+              <button type="button" class="bpj-drawer-badge-tab" role="tab" aria-selected="true" data-drawer-badge-tab="html">HTML</button>
+              <button type="button" class="bpj-drawer-badge-tab" role="tab" aria-selected="false" data-drawer-badge-tab="md">Markdown</button>
+              <button type="button" class="bpj-drawer-badge-tab" role="tab" aria-selected="false" data-drawer-badge-tab="nextjs">Next.js</button>
+            </div>
+            <textarea id="bpjDrawerBadgeCode" class="bpj-drawer-code" readonly rows="2" aria-label="${zh?'预选徽章代码':'Pre-selected badge snippet'}"></textarea>
             <div class="bpj-drawer-gate-actions">
-              <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'一键复制 HTML 徽章':'Copy HTML Snippet'}</button>
+              <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'📋 复制 HTML 徽章':'📋 Copy HTML Snippet'}</button>
               <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 实时核验反链':'✅ Verify Live Backlink'}</button>
             </div>
+            <div id="bpjDrawerVerifyPreview" class="bpj-drawer-verify-preview" data-verify-badge-preview="1">${zh?'将核验：HTTP 200 可抓取 <a>（无 rel="nofollow"）指向 https://baipiaoji.com，可选保留 featured-badge.svg。':'Checks: HTTP 200 crawlable <a href="https://baipiaoji.com"> (no rel="nofollow"), plus optional featured-badge.svg.'}</div>
             <div id="bpjDrawerVerifyMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
           </div>
           <div class="bpj-drawer-gate-opt bpj-drawer-gate-opt-paid">
@@ -194,19 +203,50 @@ function ensureSubmitDrawer(){
   const close=()=>{wrap.hidden=true;document.body.classList.remove('bpj-drawer-open');};
   wrap.addEventListener('click',e=>{if(e.target===wrap||e.target.closest('[data-drawer-close]'))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wrap.hidden)close();});
-  const BADGE_SNIPPET='<a href="https://baipiaoji.com" target="_blank" rel="noopener"><img src="https://baipiaoji.com/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" /></a>';
+  const BADGE_SNIPPETS={
+    html:'<a href="https://baipiaoji.com" target="_blank" rel="noopener"><img src="https://baipiaoji.com/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width="176" height="32" /></a>',
+    md:'[![Featured on BaiPiaoJi](https://baipiaoji.com/assets/featured-badge.svg)](https://baipiaoji.com)',
+    nextjs:'<a href="https://baipiaoji.com" target="_blank" rel="noopener"><img src="https://baipiaoji.com/assets/featured-badge.svg" alt="Featured on BaiPiaoJi" width={176} height={32} /></a>'
+  };
+  const BADGE_LABELS={html:'HTML',md:'Markdown',nextjs:'Next.js'};
   const form=wrap.querySelector('#bpjDrawerForm'),msg=wrap.querySelector('#bpjDrawerMsg'),postBox=wrap.querySelector('#bpjDrawerPost'),postText=wrap.querySelector('#bpjDrawerPostText'),srLink=wrap.querySelector('#bpjDrawerSiteReady');
-  const badgeCodeEl=wrap.querySelector('#bpjDrawerBadgeCode'),copyBadgeBtn=wrap.querySelector('#bpjDrawerCopyBadge'),verifyBadgeBtn=wrap.querySelector('#bpjDrawerVerifyBadge'),verifyMsgEl=wrap.querySelector('#bpjDrawerVerifyMsg');
-  let lastSubmittedUrl='';
-  if(badgeCodeEl)badgeCodeEl.textContent=BADGE_SNIPPET;
+  const badgeCodeEl=wrap.querySelector('#bpjDrawerBadgeCode'),copyBadgeBtn=wrap.querySelector('#bpjDrawerCopyBadge'),verifyBadgeBtn=wrap.querySelector('#bpjDrawerVerifyBadge'),verifyMsgEl=wrap.querySelector('#bpjDrawerVerifyMsg'),verifyPreviewEl=wrap.querySelector('#bpjDrawerVerifyPreview');
+  const badgeTabs=[...wrap.querySelectorAll('[data-drawer-badge-tab]')];
+  let lastSubmittedUrl='',activeBadgeFmt='html';
+  const selectDrawerSnippet=(focus=false)=>{
+    if(!badgeCodeEl)return;
+    try{if(focus)badgeCodeEl.focus({preventScroll:true});badgeCodeEl.select();badgeCodeEl.setSelectionRange?.(0,badgeCodeEl.value.length);}catch{}
+  };
+  const setDrawerCopyLabel=(done=false)=>{
+    if(!copyBadgeBtn)return;
+    const lbl=BADGE_LABELS[activeBadgeFmt]||'HTML';
+    copyBadgeBtn.textContent=done?(zh?`✓ 已复制 ${lbl}`:`✓ Copied ${lbl}`):(zh?`📋 复制 ${lbl} 徽章`:`📋 Copy ${lbl} Snippet`);
+  };
+  if(badgeCodeEl){
+    badgeCodeEl.value=BADGE_SNIPPETS.html;
+    badgeCodeEl.addEventListener('focus',()=>selectDrawerSnippet(false));
+    badgeCodeEl.addEventListener('click',()=>selectDrawerSnippet(false));
+  }
+  for(const tab of badgeTabs){
+    tab.addEventListener('click',()=>{
+      activeBadgeFmt=tab.dataset.drawerBadgeTab||'html';
+      for(const t of badgeTabs)t.setAttribute('aria-selected',String(t===tab));
+      if(badgeCodeEl)badgeCodeEl.value=BADGE_SNIPPETS[activeBadgeFmt]||BADGE_SNIPPETS.html;
+      setDrawerCopyLabel(false);
+      selectDrawerSnippet(true);
+    });
+  }
   if(copyBadgeBtn){
     copyBadgeBtn.addEventListener('click',()=>{
-      if(navigator.clipboard){
-        navigator.clipboard.writeText(BADGE_SNIPPET).then(()=>{
-          copyBadgeBtn.textContent=zh?'✓ 已复制 HTML':'✓ Copied HTML';
-          setTimeout(()=>{copyBadgeBtn.textContent=zh?'一键复制 HTML 徽章':'Copy HTML Snippet';},2000);
-        }).catch(()=>{});
-      }
+      const txt=BADGE_SNIPPETS[activeBadgeFmt]||BADGE_SNIPPETS.html;
+      if(!qa&&!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('biz','/biz/badge/copy/'+activeBadgeFmt);
+      const onCopied=()=>{setDrawerCopyLabel(true);setTimeout(()=>setDrawerCopyLabel(false),2000);};
+      const fallback=()=>{
+        try{selectDrawerSnippet(true);if(document.execCommand?.('copy')){onCopied();return;}}catch{}
+        if(verifyMsgEl){verifyMsgEl.className='bpj-drawer-msg';verifyMsgEl.textContent=zh?'代码已全选，请按 Ctrl+C / ⌘+C 复制。':'Snippet selected — press Ctrl+C / ⌘+C.';}
+      };
+      if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(onCopied).catch(fallback);
+      else fallback();
     });
   }
   if(verifyBadgeBtn&&verifyMsgEl){
@@ -313,9 +353,15 @@ function ensureSubmitDrawer(){
       msg.textContent=d.code==='already'
         ?(zh?'✅ 该工具已在核实队列中，感谢补充官方出处。':'✅ This URL is already in our review queue. Thanks for sharing the official source.')
         :(zh?'✅ 已通过核验并进入免费社区核实队列！':'✅ Verified and added to the free community review queue!');
+      if(verifyPreviewEl){
+        verifyPreviewEl.textContent=zh
+          ?(`将核验 ${lastSubmittedUrl}（及首页 /）：需 HTTP 200 可抓取 <a href="https://baipiaoji.com">（无 rel="nofollow"），可选保留 featured-badge.svg。`)
+          :(`Will verify ${lastSubmittedUrl} (+ /): HTTP 200 crawlable <a href="https://baipiaoji.com"> (no rel="nofollow"), optional featured-badge.svg.`);
+      }
       if(postBox&&postText){
-        postText.textContent=zh?'🚀 双通道极速上架（二选一跳过 30 天常规排队）：':'🚀 Dual Fast-Track Gate — skip the 30-day standard queue:';
+        postText.textContent=zh?'🚀 已自动预选 SVG 徽章（二选一跳过 30 天常规排队）：':'🚀 Badge pre-selected — pick your queue-jump track:';
         postBox.hidden=false;
+        selectDrawerSnippet(true);
       }
       form.reset();
     }catch{

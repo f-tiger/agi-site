@@ -4385,10 +4385,14 @@ def track_block(cellar=False, window_fit=False, portasplit_url=None, cellar_mode
         )
         field += f'window_tiktok_entry:(({event_check})&&windowTikTokMeasure())||undefined,'
     return ('<!--EB_TRACK--><script>(function(){' + marker +
+         'var _q=new URLSearchParams(location.search);'
+         'function _ex(){if(window.__probe||navigator.webdriver||navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||/getecoback-ci/i.test(navigator.userAgent))return true;'
+         'if(["__probe","__ci","ci","qa","__qa","ci_audit"].some(function(k){return _q.has(k);})||_q.get("utm_source")==="verify")return true;'
+         'try{if(localStorage.getItem("fleet_ga4_choice_v1")==="denied")return true;}catch(e){return true;}return false;}'
          # First-party beacon: same-origin, no cookies, no ids. Mirrors every
          # gtag event into our own D1 so the funnel stays measurable without a
          # third-party analytics subscription.
-         'var send=function(n,m){try{var b=JSON.stringify({' + field + 'n:n,p:location.pathname,r:document.referrer,m:m||null});'
+         'var send=function(n,m){if(_ex())return;try{var b=JSON.stringify({' + field + 'n:n,p:location.pathname,r:document.referrer,m:m||null});'
          'if(navigator.sendBeacon){navigator.sendBeacon("/api/ev",new Blob([b],{type:"text/plain"}));}'
          'else{fetch("/api/ev",{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:b});}}catch(e){}};'
          # One click, one row. Three independent code paths can report the same
@@ -4839,13 +4843,16 @@ def main():
         new = inject_laundry(html, os.path.basename(path)[:-5])
         new = inject_chrome(new)
         new = inject_search(new)
-        new = inject_track(new, cellar=path == cellar_page,
-                           window_fit=path == os.path.join(SITE, "produkte.html"),
-                           portasplit_url=portasplit_url if path == portasplit_page else None,
-                           cellar_model=(cellar_url, cellar_merchant) if path == cellar_page else None,
-                           n90_model=(n90_url, n90_merchant) if path == n90_page else None,
-                           laundry_entry_url=laundry_url if path == laundry_page else None,
-                           window_tiktok_guide=path == os.path.join(GUIDE, "fenster-beschlagen-innen.html"))
+        if os.path.basename(path) == "go.html":
+            new = re.sub(r'<!--EB_TRACK-->.*?<!--/EB_TRACK-->\n?', '', new, flags=re.S)
+        else:
+            new = inject_track(new, cellar=path == cellar_page,
+                               window_fit=path == os.path.join(SITE, "produkte.html"),
+                               portasplit_url=portasplit_url if path == portasplit_page else None,
+                               cellar_model=(cellar_url, cellar_merchant) if path == cellar_page else None,
+                               n90_model=(n90_url, n90_merchant) if path == n90_page else None,
+                               laundry_entry_url=laundry_url if path == laundry_page else None,
+                               window_tiktok_guide=path == os.path.join(GUIDE, "fenster-beschlagen-innen.html"))
         if os.path.basename(path) != 'produkte.html':
             new = inject_profile(new)
         new = inject_share(new)
@@ -4931,6 +4938,11 @@ def main():
             # that bypass the page's cause/measurement/repair decision.
             for marker in ('EB_TOPPICK', 'EB_MODELS', 'EB_POPUP', 'EB_STICKY', 'EB_PROFILE', 'EB_USMARKET', 'EB_USSWITCH', 'EB_QUICKPICK'):
                 new = re.sub(r'<!--' + marker + r'-->.*?<!--/' + marker + r'-->', '', new, flags=re.S)
+        if os.path.dirname(path) == GUIDE and os.path.basename(path)[:-5] == 'fenster-beschlagen-aussen':
+            # Hard editorial zero-Amazon red line (RATCHET-044): "nothing to buy" page
+            # must never receive runtime EB_PROFILE or EB_STICKY Amazon links.
+            for marker in ('EB_TOPPICK', 'EB_MODELS', 'EB_POPUP', 'EB_STICKY', 'EB_PROFILE', 'EB_USMARKET', 'EB_USSWITCH', 'EB_QUICKPICK'):
+                new = re.sub(r'<!--' + marker + r'-->.*?<!--/' + marker + r'-->\n?', '', new, flags=re.S)
         if new != html:
             open(path, "w", encoding="utf-8").write(new)
             processed += 1
@@ -4979,6 +4991,9 @@ def main():
             # Generic profile/sticky promotions bypass the explicit market choice.
             for marker in ('EB_STICKY', 'EB_PROFILE'):
                 new = re.sub(r'<!--' + marker + r'-->.*?<!--/' + marker + r'-->', '', new, flags=re.S)
+        if os.path.basename(path)[:-5] == '12l-vs-20l-dehumidifier-uk':
+            # Protected UK upkeep route must remain free of EB_TOPPICK (RATCHET-002).
+            new = re.sub(r'<!--EB_TOPPICK-->.*?<!--/EB_TOPPICK-->\n?', '', new, flags=re.S)
         if new != html:
             open(path, "w", encoding="utf-8").write(new)
             en_processed += 1

@@ -37,7 +37,7 @@ export const RULE_SPECS = [
     description: '01-Allow-AI-Search-And-Probes',
     action: 'skip',
     verifiedBot: true,
-    userAgents: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot', 'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck'],
+    userAgents: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot', 'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck', 'buysomething-deploy-selfcheck-bot'],
     queries: ['__probe=1'],
     pathPrefixes: ['/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/'],
     paths: [

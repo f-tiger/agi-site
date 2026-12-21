@@ -241,6 +241,16 @@ test('Self-hosted SVG badge, Dual Fast-Track Gate invariants (RATCHET-005/013/01
   assert.ok(siteShellJs.includes('/api/verify-badge'), 'site-shell.js drawer must wire /api/verify-badge');
   assert.ok(siteShellJs.includes('featured-badge.svg'), 'site-shell.js drawer must offer featured-badge.svg snippet');
   assert.ok(siteShellJs.includes('fasttrack29') && siteShellJs.includes('homepage79'), 'site-shell.js must keep $29/$79 Creem SKUs');
+  assert.ok(siteShellJs.includes('data-drawer-badge-tab="nextjs"'), 'site-shell.js drawer must offer Next.js badge tab');
+  assert.ok(siteShellJs.includes('data-verify-badge-preview="1"'), 'site-shell.js drawer must preview /api/verify-badge checks');
+  assert.ok(siteShellJs.includes('selectDrawerSnippet(true)'), 'site-shell.js drawer must auto-select badge snippet post-submit');
+
+  const styleCss = readFileSync(join(bpjRoot, 'assets/style.css'), 'utf8');
+  assert.match(
+    styleCss,
+    /\.submit-form input,\s*\.submit-form textarea\s*\{[^}]*font-size:\s*16px/,
+    'Desktop .submit-form inputs/textareas must be >=16px'
+  );
 
   const buildMjs = readFileSync(join(bpjRoot, 'scripts/build.mjs'), 'utf8');
   assert.ok(buildMjs.includes('annotateResponsiveTables'), 'RATCHET-013: annotateResponsiveTables preserved');
@@ -248,10 +258,25 @@ test('Self-hosted SVG badge, Dual Fast-Track Gate invariants (RATCHET-005/013/01
   assert.ok(buildMjs.includes('/api/verify-badge'), 'build.mjs must wire /api/verify-badge');
   assert.ok(buildMjs.includes('CRAWL_BUDGET_NOINDEX'), 'build.mjs must enforce CRAWL_BUDGET_NOINDEX');
   assert.ok(buildMjs.includes('https://baipiaoji.com/assets/featured-badge.svg'), 'build.mjs must embed self-hosted SVG badge snippet');
+  assert.ok(buildMjs.includes('data-badge-vs-paid="1"'), 'build.mjs must show Instant Queue Jump vs $29 side-by-side comparison');
+  assert.ok(buildMjs.includes('BADGE_NEXTJS'), 'build.mjs must offer Next.js JSX badge snippet');
+  assert.ok(buildMjs.includes('autoSelect:true'), 'build.mjs must auto-select badge snippet right after submit success');
+  assert.ok(buildMjs.includes("dataset.verifyBadgePreview='1'"), 'build.mjs must render /api/verify-badge queue-jump preview');
 
   if (existsSync(join(distRoot, 'sitemap.xml'))) {
     assert.ok(existsSync(join(distRoot, 'assets/featured-badge.svg')), 'dist/assets/featured-badge.svg must be built');
     const sitemap = readFileSync(join(distRoot, 'sitemap.xml'), 'utf8');
+
+    for (const rel of ['submit.html', 'en/submit.html']) {
+      const submitHtml = readFileSync(join(distRoot, rel), 'utf8');
+      assert.ok(submitHtml.includes('data-badge-vs-paid="1"'), `${rel} must include side-by-side badge vs paid comparison`);
+      assert.ok(submitHtml.includes('BADGE_NEXTJS'), `${rel} must include Next.js badge snippet`);
+      assert.ok(submitHtml.includes("dataset.verifyBadgePreview='1'"), `${rel} must include /api/verify-badge preview`);
+      if (rel === 'en/submit.html') {
+        const cmpMatch = submitHtml.match(/<div class="badge-compare-grid"[^>]*>([\s\S]*?)<\/div>\s*<p class="badge-compare-foot">/);
+        assert.ok(cmpMatch && !/[\u4e00-\u9fff]/.test(cmpMatch[1]), 'EN badge vs paid comparison must not leak Chinese');
+      }
+    }
 
     // High-value hubs & flagship comparison/tool pages remain indexable and in sitemap.xml
     for (const keepUrl of [

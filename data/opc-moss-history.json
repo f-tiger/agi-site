@@ -237,6 +237,27 @@
       "bets_settled": [],
       "eval_due_utc": "2027-01-04",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-21-v03-ratchet-waf-heal-e2-e5-dr96-breakout",
+      "at": "2026-12-21T15:35:00Z",
+      "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Evergreen MOSS-CEO (Furnace v0.3.0 live_sibling_git:30f17b4f1065) executed Stage-0 pre-deploy heals + v0.3.0 Traffic-Famine 4-pillar DR96 breakout across 5 repos: (1) Permanent generator fix in sites/getecoback/tools/build_structure.py (_ex() CI/DNT/GPC/opt-out guard in track_block(), go.html EB_TRACK strip, fenster-beschlagen-aussen zero-Amazon strip, 12l-vs-20l-dehumidifier-uk EB_TOPPICK strip) + full rebuild/coverage (5 consent.css moved into <head>), restoring 48/48 RSI ratchets & verify_getecoback 0 violations before deploy-getecoback.yml ran; (2) Root-caused & fixed Deploy buysomething (50789858886) HTTP 403 via Cloudflare MCP + sync-cloudflare-waf.mjs (added buysomething-deploy-selfcheck-bot to Rule 01 plus CIDR-pinned AI-search allow on /benchmarks, /datasets/, /woocommerce-ai-shopping-rescue; live D1 verified falling 7.95M/158.9% -> 3.50M/70.1% -> 0.75M/15.0% mid-day ~23.6% projected!) and added 3-attempt bounded push retry loops in .github/workflows/agi-odds.yml; (3) E2 SiteReady DR96 breakout (surgeon-siteready-plg-gsc, 0 micro-UI tweaks): published byte-identical CC-BY-4.0 273-site EU SMB/OSS CSV+JSON benchmark mirror across f-tiger/siteready-ai (36/36 tests, 163/163 licenses), f-tiger/shopify-woocommerce-eu-battery-dpp (3/3), and siteready-cloud-private/apps/web/public/datasets/* (11/11, DataDownload JSON-LD, crawler-policy, llms.txt v2.1) + 15 new GitHub topics; (4) E5 BaiPiaoJi b_c flywheel (surgeon-bpj-tds-monetizer): 1-click HTML/Markdown/Next.js pre-selected SVG badge copy, light/dark swatches, 3-step /api/verify-badge preview, desktop 16px submit inputs, and verified-ai-free-tiers 131-row CC-BY-4.0 CSV auto-sync + 4 GitHub topics; (5) Red-Team Gatekeeper P2 catches fixed before ship: CSV formula-injection neutralization & Poe newline flatten in verified-ai-free-tiers/sync.mjs + truthful 24-48h $29 Creem SLA copy alignment in build.mjs & README.md.",
+      "weights_snapshot": {
+        "E2_siteready_b2b": 30,
+        "E1_getecoback_de_au": 25,
+        "E3_thedollscout_us": 20,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 10
+      },
+      "bets_added": [
+        "moss-2026-12-21-e2-dr96-273-dataset-mirror-0104",
+        "moss-2026-12-21-e5-submit-badge-1click-dr96-0104"
+      ],
+      "bets_settled": [],
+      "eval_due_utc": "2027-01-04",
+      "status": "active"
     }
   ]
 }

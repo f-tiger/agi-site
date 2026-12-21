@@ -622,12 +622,12 @@ main > .gs, .crumb + .gs { margin: 14px 0 4px; }
 .submit-form label span { font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .submit-form input, .submit-form textarea {
   padding: 9px 12px; border: 2px solid var(--rule); background: var(--bg);
-  color: var(--ink); font: inherit; font-size: 14px; border-radius: 0; resize: vertical;
+  color: var(--ink); font: inherit; font-size: 16px; border-radius: 0; resize: vertical;
 }
 .submit-form input:focus, .submit-form textarea:focus { outline: none; border-color: var(--tool); }
 .submit-form select {
   padding: 9px 12px; border: 2px solid var(--rule); background: var(--bg);
-  color: var(--ink); font: inherit; font-size: 14px; border-radius: 0; max-width: 100%;
+  color: var(--ink); font: inherit; font-size: 16px; border-radius: 0; max-width: 100%;
 }
 .submit-form select:focus { outline: none; border-color: var(--tool); }
 .submit-form button {

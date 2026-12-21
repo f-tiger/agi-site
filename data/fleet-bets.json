@@ -3206,6 +3206,30 @@
    "source": "sites/baipiaoji/scripts/build.mjs; sites/getecoback/tools/build_au_cooling.py; siteready-cloud-private:a46f497; shopify-woocommerce-eu-battery-dpp:41a426c",
    "status": "open",
    "t0_2026-12-21": "Evergreen MOSS-CEO 2026-12-21: shipped E5 data-bpj-citation-hook=1 + SiteReady/SourceRadar cross-links + check-release-inputs.mjs exact 10-symlink heal (43/43 tests), E1 AU peak-summer share bar (3 pages, 0 fabricated AU tags, 0 violations), E2 /benchmarks 273-site CC-BY-4.0 cohort (a46f497, 3/3 CI+SEO green), and OSS README bridges (41a426c, a270f3c)."
+  },
+  {
+   "id": "moss-2026-12-21-e2-dr96-273-dataset-mirror-0104",
+   "site": "siteready",
+   "due": "2027-01-04",
+   "metric": "External acquisition & citation pull from CC-BY-4.0 273-site EU SMB/OSS dataset mirror on DR96 f-tiger/siteready-ai/benchmarks + siteready.agiscorecard.com/datasets/* (DataDownload JSON-LD + WAF Rule 01 AI search allow + 8 new GitHub topics)",
+   "threshold": "Within 14 days (expected >= 55 exposures across GitHub/AI/search), >= 10 additional sr_audit_viewed human ICP scans OR >= 2 Google GSC indexed routes (up from 1/44) OR >= 1 Creem paid order > $0",
+   "win": "Keep monthly versioned benchmark snapshots automated and expand CSV mirrors for WooCommerce/BFSG sub-cohorts",
+   "lose": "If 14d yields 0 GSC lift and < 5 incremental sr_audit_viewed despite live WAF/IndexNow, pivot E2 DR96 lever to standalone CLI/Action release guides",
+   "source": "siteready-ai:benchmarks/eu-smb-ai-readiness-2026-12.{csv,json}; siteready-cloud-private:apps/web/public/datasets/*; shopify-woocommerce-eu-battery-dpp:README.md",
+   "status": "open",
+   "t0_2026-12-21": "MOSS-CEO 2026-12-21 (v0.3.0 Traffic-Famine War Room): published byte-identical anonymized 273-site cohort CSV/JSON (0 22-giants, 0 PII, oss_docs normalized, pydantic.dev 272 unique domains disclosed), DataDownload JSON-LD, crawler-policy /datasets/ + /woocommerce-ai-shopping-rescue, llms.txt v2.1 update, Cloudflare WAF Rule 01 AI-search allow, and 15 new GitHub topics across E2 OSS repos."
+  },
+  {
+   "id": "moss-2026-12-21-e5-submit-badge-1click-dr96-0104",
+   "site": "baipiaoji",
+   "due": "2027-01-04",
+   "metric": "Post-submit reciprocal SVG backlink badge flywheel (badgeVerifiedCount, /biz/badge/copy/* events, postSubmitActionCtrPct) across 164/wk real /submit founders + verified-ai-free-tiers 131-row CC-BY-4.0 CSV auto-sync",
+   "threshold": "Within 14 days (expected >= 175 real /submit human exposures), >= 3 verified external domain backlinks (badgeVerifiedCount >= 3) OR >= 5% postSubmitActionCtrPct (up from 0.0%) OR >= 1 Creem $29/$79 order",
+   "win": "Promote 1-click badge widget & live verification queue jump into /account founder dashboard and tool-claim pages",
+   "lose": "If >= 175 real /submit exposures still produce badgeVerifiedCount == 0 and < 1% copy CTR, switch post-submit default CTA to instant Preflight + $9.90/$29 SLA path only",
+   "source": "sites/baipiaoji/scripts/build.mjs; sites/baipiaoji/assets/site-shell.{js,css}; sites/baipiaoji/assets/style.css; verified-ai-free-tiers:sync.mjs,datasets/*",
+   "status": "open",
+   "t0_2026-12-21": "MOSS-CEO 2026-12-21 (v0.3.0 Traffic-Famine War Room): shipped HTML/Markdown/Next.js badge tabs, light/dark SVG preview swatches, pre-selected readonly textarea, 3-step /api/verify-badge preview, SLA-truthful $0 vs $29 comparison (24-48h priority verify), desktop 16px submit inputs, and verified-ai-free-tiers 131-row CC-BY-4.0 CSV export (formula-injection hardened, Poe table row fixed)."
   }
  ]
 }

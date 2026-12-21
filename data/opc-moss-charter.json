@@ -2,8 +2,8 @@
   "schema_version": 2,
   "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
   "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-21T06:55:00Z",
-  "updated_by": "moss_evergreen_furnace_v0_3_traffic_famine_breakout",
+  "updated_at": "2026-12-21T15:35:00Z",
+  "updated_by": "moss_evergreen_furnace_v0_3_round2_waf_ratchet_dr96",
   "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
@@ -133,19 +133,19 @@
   },
   "tri_cameral_scorecards": {
     "rainmaker_2100": {
-      "grade": "B+",
+      "grade": "B",
       "sla_ok": true,
-      "note": "Active combat desk & 5-engine scout running; aligned to V31 full-autonomy zero-reg exploration charter."
+      "note": "Bound v0.3.0 famine charter & Top-1 PAIN-FAMINE-E2; missed 5eae7d7 3-rule ratchet regression & Deploy buysomething 403 — tighten pre-brief CI diff checks."
     },
     "ic_supervisor_2200": {
-      "grade": "A-",
-      "sla_ok": true,
-      "note": "Programmatic <=20% SRE cap + 40-task eval CI gate active; anti-rubber-stamp calibration armed."
-    },
-    "morning_cro_0700": {
       "grade": "A",
       "sla_ok": true,
-      "note": "V27/V28 shipped cleanly across all 5 engines; evaluate 14-day human conversion & revenue lift by 2027-01-01."
+      "note": "High-value anti-rubber-stamp C+ catch: intercepted 5eae7d7 build_structure.py regression BEFORE production deploy plus Deploy buysomething & agi-odds failures."
+    },
+    "morning_cro_0700": {
+      "grade": "C+",
+      "sla_ok": true,
+      "note": "Calibrated from IC fabf011: strong external acquisition pace (12/14 commits) docked for 5eae7d7 generator regression (now permanently healed to 48/48 by MOSS) & pending workflow recoveries."
     }
   },
   "chairman_escalation_queue": [

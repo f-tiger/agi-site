@@ -7,60 +7,60 @@
     "version": "0.3.0",
     "commit_sha": "30f17b4f1065ebed03c08a484be9e2e3efd05b46"
   },
-  "generated_at": "2026-12-21T13:02:20Z",
+  "generated_at": "2026-12-21T15:41:31Z",
   "fleet_traffic_famine_emergency": true,
-  "fleet_external_engaged_sessions_28d": 288.0,
+  "fleet_external_engaged_sessions_28d": 283.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
   "engine_famine_regimes": {
     "E1_getecoback_de_au": {
       "entity_id": "E1_getecoback_de_au",
-      "daily_arrival_rate": 2.1786,
+      "daily_arrival_rate": 2.1071,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
-      "famine_severity_index": 0.3776,
+      "famine_severity_index": 0.398,
       "regime": "MODERATE_TRAFFIC_DEFICIT",
       "forbid_on_site_micro_ui": false,
-      "arrival_gain_multiplier": 1.944,
+      "arrival_gain_multiplier": 1.995,
       "mandatory_action_classes": [
         "winning_query_indexnow_geo_expansion",
         "reciprocal_backlink_bc_flywheel",
         "trafficked_hub_l2_to_l1_closing"
       ],
-      "reason": "Arrival rate 2.18/day < target 3.50/day (famine_idx=0.38): prioritize external arrival expansion + active hub closing."
+      "reason": "Arrival rate 2.11/day < target 3.50/day (famine_idx=0.40): prioritize external arrival expansion + active hub closing."
     },
     "E2_siteready_b2b": {
       "entity_id": "E2_siteready_b2b",
-      "daily_arrival_rate": 0.5714,
+      "daily_arrival_rate": 0.6071,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
-      "famine_severity_index": 0.8367,
+      "famine_severity_index": 0.8265,
       "regime": "SEVERE_TRAFFIC_FAMINE",
       "forbid_on_site_micro_ui": true,
-      "arrival_gain_multiplier": 3.0918,
+      "arrival_gain_multiplier": 3.0663,
       "mandatory_action_classes": [
         "off_site_dr96_ecosystem_parasite",
         "winning_query_indexnow_geo_expansion",
         "crawl_budget_noindex_pruning",
         "reciprocal_backlink_bc_flywheel"
       ],
-      "reason": "B_eff_14d=8.0 < B_min=15.0 (0.57/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      "reason": "B_eff_14d=8.5 < B_min=15.0 (0.61/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
     },
     "E3_thedollscout_us": {
       "entity_id": "E3_thedollscout_us",
-      "daily_arrival_rate": 0.8214,
+      "daily_arrival_rate": 0.8929,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
-      "famine_severity_index": 0.7653,
+      "famine_severity_index": 0.7449,
       "regime": "SEVERE_TRAFFIC_FAMINE",
       "forbid_on_site_micro_ui": true,
-      "arrival_gain_multiplier": 2.9132,
+      "arrival_gain_multiplier": 2.8622,
       "mandatory_action_classes": [
         "off_site_dr96_ecosystem_parasite",
         "winning_query_indexnow_geo_expansion",
         "crawl_budget_noindex_pruning",
         "reciprocal_backlink_bc_flywheel"
       ],
-      "reason": "B_eff_14d=11.5 < B_min=15.0 (0.82/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      "reason": "B_eff_14d=12.5 < B_min=15.0 (0.89/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
     },
     "E4_buysomething_sourceradar": {
       "entity_id": "E4_buysomething_sourceradar",
@@ -81,7 +81,7 @@
     },
     "E5_baipiaoji": {
       "entity_id": "E5_baipiaoji",
-      "daily_arrival_rate": 4.7143,
+      "daily_arrival_rate": 4.5714,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
       "famine_severity_index": 0.0,
@@ -91,7 +91,7 @@
       "mandatory_action_classes": [
         "joint_distribution_and_conversion_scale"
       ],
-      "reason": "Arrival rate 4.71/day >= target 3.50/day: healthy scale regime."
+      "reason": "Arrival rate 4.57/day >= target 3.50/day: healthy scale regime."
     }
   },
   "min_expected_14d_human_exposures_gate": 15,
@@ -109,7 +109,7 @@
       "bandit_arm": "E2_gsc_indexed_hub_authority_bridge",
       "direction_id": "siteready_dr96_github_oss_action_and_1touch_prefill",
       "specialist_agent_id": "surgeon-siteready-plg-gsc",
-      "title": "Break SiteReady Google Sandbox (GSC 1/44, 16 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+      "title": "Break SiteReady Google Sandbox (GSC 1/44, 17 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
       "buyer_pain": "EU battery exporters and WooCommerce merchants search GitHub/Google/ChatGPT for Regulation (EU) 2023/1542 DPP QR & BFSG WCAG 2.2 validators, while standalone low-DR domain pages sit in Google's crawl sandbox.",
       "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
       "expected_14d_human_exposures": 55,
@@ -131,46 +131,46 @@
       "cash_ev_score": 83.48,
       "traffic_famine_regime": {
         "entity_id": "E2_siteready_b2b",
-        "daily_arrival_rate": 0.5714,
+        "daily_arrival_rate": 0.6071,
         "target_daily_arrival_rate": 3.5,
         "min_viable_daily_rate": 1.0714,
-        "famine_severity_index": 0.8367,
+        "famine_severity_index": 0.8265,
         "regime": "SEVERE_TRAFFIC_FAMINE",
         "forbid_on_site_micro_ui": true,
-        "arrival_gain_multiplier": 3.0918,
+        "arrival_gain_multiplier": 3.0663,
         "mandatory_action_classes": [
           "off_site_dr96_ecosystem_parasite",
           "winning_query_indexnow_geo_expansion",
           "crawl_budget_noindex_pruning",
           "reciprocal_backlink_bc_flywheel"
         ],
-        "reason": "B_eff_14d=8.0 < B_min=15.0 (0.57/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+        "reason": "B_eff_14d=8.5 < B_min=15.0 (0.61/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
         "entity_id": "E2_siteready_b2b",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 1.0971,
-        "expected_window_exposures": 15.36,
+        "estimated_daily_rate": 1.1514,
+        "expected_window_exposures": 16.12,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.5707,
+        "poisson_power_ge_b_min": 0.6435,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 15.4 exposures, power=57.07%)."
+        "reason": "Observable & statistically powered (expected 16.1 exposures, power=64.35%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
         "entity_id": "E2_siteready_b2b",
-        "expected_delta_usd_30d": 296.61,
+        "expected_delta_usd_30d": 303.94,
         "expected_delta_stock": 3.5,
         "posterior_uncertainty_bits": 0.7198,
-        "expected_resolve_days": 9.33,
-        "value_velocity_per_day": 129.7828,
-        "info_velocity_per_day": 0.6174,
-        "ids_velocity_index": 130.4002
+        "expected_resolve_days": 9.16,
+        "value_velocity_per_day": 131.5182,
+        "info_velocity_per_day": 0.6285,
+        "ids_velocity_index": 132.1467
       },
-      "ids_velocity_index": 130.4002
+      "ids_velocity_index": 132.1467
     },
     {
       "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
@@ -180,10 +180,10 @@
       "bandit_arm": "E5_high_dwell_planner_and_search_gap",
       "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
       "specialist_agent_id": "surgeon-bpj-tds-monetizer",
-      "title": "Unlock Sleeping 164/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
-      "buyer_pain": "164 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
+      "title": "Unlock Sleeping 175/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "buyer_pain": "175 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
       "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-      "expected_14d_human_exposures": 164,
+      "expected_14d_human_exposures": 175,
       "expected_delta_daily_arrival_rate": 2.8,
       "expected_delta_stock": 4.0,
       "action_kind": "external_acquisition",
@@ -203,7 +203,7 @@
       "cash_ev_score": 83.26,
       "traffic_famine_regime": {
         "entity_id": "E5_baipiaoji",
-        "daily_arrival_rate": 4.7143,
+        "daily_arrival_rate": 4.5714,
         "target_daily_arrival_rate": 3.5,
         "min_viable_daily_rate": 1.0714,
         "famine_severity_index": 0.0,
@@ -213,33 +213,33 @@
         "mandatory_action_classes": [
           "joint_distribution_and_conversion_scale"
         ],
-        "reason": "Arrival rate 4.71/day >= target 3.50/day: healthy scale regime."
+        "reason": "Arrival rate 4.57/day >= target 3.50/day: healthy scale regime."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
         "entity_id": "E5_baipiaoji",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 3.0,
-        "expected_window_exposures": 42.0,
+        "estimated_daily_rate": 2.9429,
+        "expected_window_exposures": 41.2,
         "b_min": 15.0,
         "poisson_power_ge_b_min": 1.0,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 42.0 exposures, power=100.00%)."
+        "reason": "Observable & statistically powered (expected 41.2 exposures, power=100.00%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
         "entity_id": "E5_baipiaoji",
-        "expected_delta_usd_30d": 114.84,
+        "expected_delta_usd_30d": 113.35,
         "expected_delta_stock": 4.0,
         "posterior_uncertainty_bits": 0.6788,
-        "expected_resolve_days": 5.91,
-        "value_velocity_per_day": 119.2806,
-        "info_velocity_per_day": 0.919,
-        "ids_velocity_index": 120.1996
+        "expected_resolve_days": 5.95,
+        "value_velocity_per_day": 121.0095,
+        "info_velocity_per_day": 0.9121,
+        "ids_velocity_index": 121.9216
       },
-      "ids_velocity_index": 120.1996
+      "ids_velocity_index": 121.9216
     },
     {
       "pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
@@ -249,7 +249,7 @@
       "bandit_arm": "E1_de_clicked_guide_direct_dp",
       "direction_id": "ecoback_bing_winning_calculators_google_noindex_diet_shorts_seo",
       "specialist_agent_id": "surgeon-ecoback-de-cash",
-      "title": "Scale GetEcoBack Beyond 61 Ext Sessions/28d: Clone Bing/DDG Winning DE Calculators, Prune 0-Impression Bloat for Google.de, & Optimize Shorts Search SEO",
+      "title": "Scale GetEcoBack Beyond 59 Ext Sessions/28d: Clone Bing/DDG Winning DE Calculators, Prune 0-Impression Bloat for Google.de, & Optimize Shorts Search SEO",
       "buyer_pain": "Bing/DuckDuckGo/Yahoo DE already send German homeowners to winter heating & dehumidifier cost calculators, whereas Google.de remains stuck at 2/10 due to unpruned 0-impression programmatic pages.",
       "attached_trafficked_hub": "https://getecoback.com/winter-energiesparen.html & https://getecoback.com/go.html",
       "expected_14d_human_exposures": 95,
@@ -272,45 +272,45 @@
       "cash_ev_score": 84.73,
       "traffic_famine_regime": {
         "entity_id": "E1_getecoback_de_au",
-        "daily_arrival_rate": 2.1786,
+        "daily_arrival_rate": 2.1071,
         "target_daily_arrival_rate": 3.5,
         "min_viable_daily_rate": 1.0714,
-        "famine_severity_index": 0.3776,
+        "famine_severity_index": 0.398,
         "regime": "MODERATE_TRAFFIC_DEFICIT",
         "forbid_on_site_micro_ui": false,
-        "arrival_gain_multiplier": 1.944,
+        "arrival_gain_multiplier": 1.995,
         "mandatory_action_classes": [
           "winning_query_indexnow_geo_expansion",
           "reciprocal_backlink_bc_flywheel",
           "trafficked_hub_l2_to_l1_closing"
         ],
-        "reason": "Arrival rate 2.18/day < target 3.50/day (famine_idx=0.38): prioritize external arrival expansion + active hub closing."
+        "reason": "Arrival rate 2.11/day < target 3.50/day (famine_idx=0.40): prioritize external arrival expansion + active hub closing."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
         "entity_id": "E1_getecoback_de_au",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 1.7286,
-        "expected_window_exposures": 24.2,
+        "estimated_daily_rate": 1.6143,
+        "expected_window_exposures": 22.6,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.9819,
+        "poisson_power_ge_b_min": 0.963,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 24.2 exposures, power=98.19%)."
+        "reason": "Observable & statistically powered (expected 22.6 exposures, power=96.30%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
         "entity_id": "E1_getecoback_de_au",
-        "expected_delta_usd_30d": 4.48,
+        "expected_delta_usd_30d": 4.31,
         "expected_delta_stock": 2.5,
         "posterior_uncertainty_bits": 0.6536,
-        "expected_resolve_days": 7.54,
-        "value_velocity_per_day": 114.9776,
-        "info_velocity_per_day": 0.6938,
-        "ids_velocity_index": 115.6714
+        "expected_resolve_days": 7.74,
+        "value_velocity_per_day": 115.9263,
+        "info_velocity_per_day": 0.6758,
+        "ids_velocity_index": 116.6021
       },
-      "ids_velocity_index": 115.6714
+      "ids_velocity_index": 116.6021
     },
     {
       "pain_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
@@ -363,26 +363,26 @@
         "entity_id": "E4_buysomething_sourceradar",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 0.4686,
-        "expected_window_exposures": 6.56,
+        "estimated_daily_rate": 0.4657,
+        "expected_window_exposures": 6.52,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.0032,
+        "poisson_power_ge_b_min": 0.003,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 6.6 exposures, power=0.32%)."
+        "reason": "Observable & statistically powered (expected 6.5 exposures, power=0.30%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
         "entity_id": "E4_buysomething_sourceradar",
-        "expected_delta_usd_30d": 40.86,
+        "expected_delta_usd_30d": 40.77,
         "expected_delta_stock": 3.0,
         "posterior_uncertainty_bits": 0.7377,
-        "expected_resolve_days": 13.07,
-        "value_velocity_per_day": 73.2737,
-        "info_velocity_per_day": 0.4514,
-        "ids_velocity_index": 73.7251
+        "expected_resolve_days": 13.1,
+        "value_velocity_per_day": 73.1907,
+        "info_velocity_per_day": 0.4507,
+        "ids_velocity_index": 73.6414
       },
-      "ids_velocity_index": 73.7251
+      "ids_velocity_index": 73.6414
     },
     {
       "pain_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
@@ -414,46 +414,46 @@
       "cash_ev_score": 80.4,
       "traffic_famine_regime": {
         "entity_id": "E3_thedollscout_us",
-        "daily_arrival_rate": 0.8214,
+        "daily_arrival_rate": 0.8929,
         "target_daily_arrival_rate": 3.5,
         "min_viable_daily_rate": 1.0714,
-        "famine_severity_index": 0.7653,
+        "famine_severity_index": 0.7449,
         "regime": "SEVERE_TRAFFIC_FAMINE",
         "forbid_on_site_micro_ui": true,
-        "arrival_gain_multiplier": 2.9132,
+        "arrival_gain_multiplier": 2.8622,
         "mandatory_action_classes": [
           "off_site_dr96_ecosystem_parasite",
           "winning_query_indexnow_geo_expansion",
           "crawl_budget_noindex_pruning",
           "reciprocal_backlink_bc_flywheel"
         ],
-        "reason": "B_eff_14d=11.5 < B_min=15.0 (0.82/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+        "reason": "B_eff_14d=12.5 < B_min=15.0 (0.89/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
         "entity_id": "E3_thedollscout_us",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 0.7571,
-        "expected_window_exposures": 10.6,
+        "estimated_daily_rate": 0.8714,
+        "expected_window_exposures": 12.2,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.1185,
+        "poisson_power_ge_b_min": 0.2464,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 10.6 exposures, power=11.85%)."
+        "reason": "Observable & statistically powered (expected 12.2 exposures, power=24.64%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
         "entity_id": "E3_thedollscout_us",
-        "expected_delta_usd_30d": 1.68,
+        "expected_delta_usd_30d": 1.81,
         "expected_delta_stock": 2.0,
         "posterior_uncertainty_bits": 0.866,
-        "expected_resolve_days": 12.13,
-        "value_velocity_per_day": 59.4967,
-        "info_velocity_per_day": 0.571,
-        "ids_velocity_index": 60.0677
+        "expected_resolve_days": 11.47,
+        "value_velocity_per_day": 61.2163,
+        "info_velocity_per_day": 0.6038,
+        "ids_velocity_index": 61.8201
       },
-      "ids_velocity_index": 60.0677
+      "ids_velocity_index": 61.8201
     },
     {
       "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
@@ -505,26 +505,26 @@
         "entity_id": "E4_buysomething_sourceradar",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 0.4686,
-        "expected_window_exposures": 6.56,
+        "estimated_daily_rate": 0.4657,
+        "expected_window_exposures": 6.52,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.0032,
+        "poisson_power_ge_b_min": 0.003,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 6.6 exposures, power=0.32%)."
+        "reason": "Observable & statistically powered (expected 6.5 exposures, power=0.30%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
         "entity_id": "E4_buysomething_sourceradar",
-        "expected_delta_usd_30d": 26.46,
+        "expected_delta_usd_30d": 26.37,
         "expected_delta_stock": 2.0,
         "posterior_uncertainty_bits": 0.7377,
-        "expected_resolve_days": 18.83,
-        "value_velocity_per_day": 24.6306,
-        "info_velocity_per_day": 0.3134,
-        "ids_velocity_index": 24.944
+        "expected_resolve_days": 18.88,
+        "value_velocity_per_day": 24.5731,
+        "info_velocity_per_day": 0.3126,
+        "ids_velocity_index": 24.8857
       },
-      "ids_velocity_index": 24.944
+      "ids_velocity_index": 24.8857
     }
   ],
   "resolved_in_code": [
