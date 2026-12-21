@@ -41,7 +41,7 @@ const REVIEWED_DATA={
   '/document-assets/vendor/LICENSE.txt','/document-assets/vendor/cmaps/LICENSE',
   ...['PDFJS_JBIG2','JBIG2','QCMS','OPENJPEG','PDFJS_OPENJPEG','PDFJS_QCMS'].map(name=>'/document-assets/vendor/wasm/LICENSE_'+name),
   ...['LIBERATION','FOXIT'].map(name=>'/document-assets/vendor/standard_fonts/LICENSE_'+name),
-  ...['learning-guides','videos','tool-capabilities','brand-guides','series-catalog','manifest'].map(name=>'/collector-assets/'+name+'.json'),
+  ...['learning-guides','videos','tool-capabilities','brand-guides','series-catalog','series-matrix','manifest'].map(name=>'/collector-assets/'+name+'.json'),
   '/collector-assets/market-manifest.json',
   '/collector-assets/tds-suite/manifest.json',
   ...['de','en','zh'].map(lang=>'/collector-assets/tds-suite/catalog-'+lang+'.json'),
