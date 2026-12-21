@@ -3,15 +3,15 @@
   "engine_version": "EVERGREEN_FURNACE_V4_IDS_VELOCITY_PAIN_MINER",
   "furnace_runtime": {
     "framework_repo": "f-tiger/evolutionary-furnace",
-    "source_mode": "live_sibling_git:2099cb5f47f3",
-    "version": "0.2.0",
-    "commit_sha": "2099cb5f47f3b5f82da8b910d94144b6af8d2f44"
+    "source_mode": "embedded_v4_fallback",
+    "version": "0.2.0-embedded-v4",
+    "commit_sha": null
   },
-  "generated_at": "2026-12-21T00:49:48Z",
+  "generated_at": "2026-12-21T06:00:51Z",
   "min_expected_14d_human_exposures_gate": 15,
   "accepted_count": 1,
-  "resolved_in_code_count": 8,
-  "deferred_cooldown_count": 1,
+  "resolved_in_code_count": 7,
+  "deferred_cooldown_count": 2,
   "rejected_count": 0,
   "top_1_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
   "ranked_pains": [
@@ -51,7 +51,7 @@
         "poisson_power_ge_b_min": 0.0032,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Observable & statistically powered (expected 6.6 exposures, power=0.32%)."
+        "reason": "Powered (expected=6.6, power=0.32%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
@@ -84,11 +84,6 @@
       "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
     },
     {
-      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
-      "engine_id": "E2_siteready_b2b",
-      "proof": "siteready-cloud-private: autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present"
-    },
-    {
       "pain_id": "PAIN-E3-SERIES-CLICK-BEACON-001",
       "engine_id": "E3_thedollscout_us",
       "proof": "shopping-contract.mjs includes /series/ and /collection-tracker in SHOPPING_PATHS"
@@ -115,6 +110,12 @@
       "engine_id": "E1_getecoback_de_au",
       "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
       "reason": "Surgery live (priority_dp_ratio=83.2%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
+    },
+    {
+      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+      "engine_id": "E2_siteready_b2b",
+      "active_bet_id": "v34-growth-cro-5engine-autonomous-loops-0102",
+      "reason": "siteready-cloud-private unreadable in this environment (unverified; neither assumed pass nor false fail)."
     }
   ],
   "rejected_pains": [],
@@ -131,10 +132,10 @@
       "e5_badge_and_diet_ok": true,
       "e4_hts_teardowns_ok": true,
       "e4_hts_page_count": 21,
-      "e2_gtm_14d_ok": true,
-      "e2_static_lastmod_ok": true,
-      "e2_tripwire_990_ok": true,
-      "e2_all_ok": true
+      "e2_gtm_14d_ok": null,
+      "e2_static_lastmod_ok": null,
+      "e2_tripwire_990_ok": null,
+      "e2_all_ok": null
     },
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-20T13:58:14+00:00"
