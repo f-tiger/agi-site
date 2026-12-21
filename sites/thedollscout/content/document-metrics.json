@@ -2,17 +2,22 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-20T11:49:43.229Z",
+  "generated": "2026-12-21T14:39:12.307Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
-    "doc_view": 14,
+    "doc_view": 15,
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 69
+    "doc_ci": 71
   },
   "daily": [
+    {
+      "d": "2026-12-20",
+      "ev": "doc_view",
+      "n": 1
+    },
     {
       "d": "2026-12-19",
       "ev": "doc_view",
@@ -98,6 +103,10 @@
       "n": 1
     },
     {
+      "path": "/zh/learn/pdf-accessibility-checklist",
+      "n": 1
+    },
+    {
       "path": "/zh/learn/pdf-reading-order",
       "n": 1
     },
@@ -121,7 +130,7 @@
   "referrers": [
     {
       "ref": "",
-      "n": 7
+      "n": 8
     },
     {
       "ref": "m.baidu.com",
@@ -135,7 +144,7 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 27
+      "n": 26
     },
     {
       "path": "/llms-full.txt",
@@ -161,7 +170,7 @@
   "crawler_agents": [
     {
       "claimed_agent": "GPTBot",
-      "n": 19
+      "n": 18
     },
     {
       "claimed_agent": "Amazonbot",
@@ -200,7 +209,7 @@
     {
       "source": "direct_or_unknown",
       "events": {
-        "doc_view": 7
+        "doc_view": 8
       }
     },
     {
@@ -267,5 +276,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 8,
-  "query_rows_read": 1764
+  "query_rows_read": 1606
 }
