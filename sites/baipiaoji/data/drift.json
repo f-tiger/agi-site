@@ -1,10 +1,21 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
   "fetched_ok": 106,
   "fetched_fail": 21,
-  "pending": 6,
+  "pending": 10,
   "items": [
+    {
+      "slug": "deepinfra",
+      "url": "https://deepinfra.com",
+      "confirmed": "2026-12-21",
+      "first_seen": "2026-12-20",
+      "added": [
+        "30b"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-04"
+    },
     {
       "slug": "deepl",
       "url": "https://www.deepl.com/pricing",
@@ -213,41 +224,6 @@
         "7m"
       ],
       "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "deepinfra",
-      "url": "https://deepinfra.com",
-      "confirmed": "2026-12-17",
-      "first_seen": "2026-12-16",
-      "added": [
-        "$0.015",
-        "$0.05",
-        "$0.09",
-        "$0.105",
-        "$0.34",
-        "$0.36",
-        "$2.77",
-        "$20.00",
-        "1.7b",
-        "31b",
-        "35b",
-        "3b"
-      ],
-      "removed": [
-        "$0.00",
-        "$0.0005",
-        "$0.004",
-        "$0.03",
-        "$0.10",
-        "$0.18",
-        "$0.28",
-        "$0.285",
-        "$0.7",
-        "$0.8",
-        "$0.9",
-        "$1,000"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "lovable",

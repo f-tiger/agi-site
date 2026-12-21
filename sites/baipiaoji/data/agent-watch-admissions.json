@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -6822,357 +6822,27 @@
    "source_http": 429,
    "repo_http": 200,
    "reason": "source HTTP 429"
+  },
+  "thecodey-codey": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T06:11:12.136Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "thefamilyalmanac-discovery": {
+   "attempts": 1,
+   "first_attempt": "2026-12-21",
+   "last_attempt": "2026-12-21",
+   "attemptedAt": "2026-12-21T06:11:12.136Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
   }
  },
  "admitted": [
-  {
-   "slug": "cintrasupply-cintra-quote",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citead-score",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citefiles-citefiles",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citehawk-citehawk",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citevana-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citizenleap-civica",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citizenshipdescentchecker-site",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "citlyze-citlyze",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cituna-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cityparity-cityparity",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "citywalkplan-planner",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "claidex-failure-intelligence",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "claraconverts-clara",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "claribi-mcp-server",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "claude-world-worlds-knowledge",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "claudeers-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "claudeimagine-claude-imagine",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clauselane-site",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "clauxel-a2adependencyinspector-a2adependencyinspector-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-a2aidentitytoll-a2aidentitytoll-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-a2areplayreceipt-a2areplayreceipt-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentdataboundary-agentdataboundary-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agenticbudgetrouter-agenticbudgetrouter-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentichtmlexportqa-agentichtmlexportqa-mcp",
-   "date": "2026-11-09",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentmailrooms-agentmailrooms-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentmemorymcp-agentmemorymcp-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentmonitorrelay-agentmonitorrelay-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-agentskillupdategate-agentskillupdategate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-aistudioandroidreleasegate-aistudioandroidreleasegate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-aistudioworkspaceapproval-aistudioworkspaceapproval-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-aiwaiverdesk-aiwaiverdesk-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-androidcliagentgate-androidcliagentgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-antigravityextensiongate-antigravityextensiongate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-antigravityrunledger-antigravityrunledger-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-autobrowserapproval-autobrowserapproval-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-browserspendguard-browserspendguard-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-bumblebeereceipt-bumblebeereceipt-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-byterovermemory-byterovermemory-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-c2padisclosure-c2padisclosure-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-c2paintake-c2paintake-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-chromedevtoolsmcp-chromedevtoolsmcp-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-clawmanagerfleet-clawmanagerfleet-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-clianythingharness-clianythingharness-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-codegraphcontext-codegraphcontext-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-codegworkspace-codegworkspace-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-codexrunledger-codexrunledger-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-context7docs-context7docs-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-copilotcliswitchgate-copilotcliswitchgate-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-copilotconnectorledger-copilotconnectorledger-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-coralquery-coralquery-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-decapodkernel-decapodkernel-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-equiblesagent-equiblesagent-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-evalscopebench-evalscopebench-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-fastmcpruntime-fastmcpruntime-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-futureagievals-futureagievals-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-geminiomnirights-geminiomnirights-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-geminiupgradeqa-geminiupgradeqa-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "clauxel-genaispanmapper-genaispanmapper-mcp",
-   "date": "2026-11-10",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "clauxel-hyperframesrender-hyperframesrender-mcp",
    "date": "2026-11-10",
@@ -24824,6 +24494,354 @@
    "date": "2026-12-20",
    "source_http": 200,
    "repo_http": 200
+  },
+  {
+   "slug": "thechrisgrey-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thecrowdspace-crowdspace",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "thecryptoport-cryptoport-port",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thedailysmark-wrestling",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thedeskmonitor-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theemperorprotocol-emperor-protocol",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thefilmmap-filming-locations",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thefilmradar-filmlab",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thefinishgrid-finish-grid",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theflowersdirectory-flowers",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thefomite-fomite",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thegtmdirectory-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theholisticcare-open-mindfulness",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "theirstack-theirstack",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thejohnsonbros-plumbing-booking",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themailx-email-deliverability",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themarginapp-the-margin",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "themassprint-massprint",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "themastermindset-themastermindset",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themesic-perfex-crm",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "themineworks-academic-research-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "themineworks-company-diligence-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themineworks-india-jobs-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themineworks-india-real-estate-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themineworks-real-estate-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themineworks-social-research-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "themonexus-terminal",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenetworkos-networkos",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "theneuralledger-intelligence",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "thenewengineer-hvac",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-academic-research-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-automotive-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-banking-financial-stability-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-china-market-intelligence-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-chinese-social-signals-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-crypto-defi-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-crypto-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-developer-tools-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-domain-intelligence-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-ecommerce-intelligence-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-energy-commodity-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-enterprise-mcp-gateway",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-finance-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-github-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-global-equities-screener-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-google-maps-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-hr-compensation-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-job-market-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-legal-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-news-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-patents-trademarks-ip-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-playwright-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-premium-data-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-real-estate-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-redfin-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-regulatory-filings-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-review-intelligence-mcp-server",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "thenextgennexus-sales-intelligence-mcp",
+   "date": "2026-12-21",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

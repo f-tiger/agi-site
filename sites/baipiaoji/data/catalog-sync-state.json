@@ -1,19 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 6,
+  "queryIndex": 12,
   "page": 3,
   "pending": [
-   {
-    "repo": "oxbshw/LLM-Agents-Ecosystem-Handbook",
-    "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
-   {
-    "repo": "lancedb/vectordb-recipes",
-    "topic": "agents",
-    "foundAt": "2026-10-09T06:38:33.001Z"
-   },
    {
     "repo": "aayushch/laya",
     "topic": "agents",
@@ -388,16 +378,6 @@
    {
     "repo": "Infisical/infisical",
     "topic": "agents",
-    "foundAt": "2026-10-29T06:24:02.425Z"
-   },
-   {
-    "repo": "Agent-Field/CodeAF",
-    "topic": "coding",
-    "foundAt": "2026-10-29T06:24:02.425Z"
-   },
-   {
-    "repo": "EricTechPro/super-board",
-    "topic": "coding",
     "foundAt": "2026-10-29T06:24:02.425Z"
    },
    {
@@ -1901,11 +1881,6 @@
     "foundAt": "2026-12-06T14:24:23.082Z"
    },
    {
-    "repo": "ShinMegamiBoson/lookatmyquant",
-    "topic": "local",
-    "foundAt": "2026-12-07T08:53:09.457Z"
-   },
-   {
     "repo": "docker/docker-agent",
     "topic": "agents",
     "foundAt": "2026-12-07T08:53:09.457Z"
@@ -2149,11 +2124,6 @@
     "repo": "dacnay816y62-hub/cinema-dna-21x9x3",
     "topic": "coding",
     "foundAt": "2026-12-12T14:03:23.229Z"
-   },
-   {
-    "repo": "51bodila/all-uncensored-ai",
-    "topic": "local",
-    "foundAt": "2026-12-12T14:22:04.819Z"
    },
    {
     "repo": "fcwu/deskduet",
@@ -2506,16 +2476,6 @@
     "foundAt": "2026-12-16T23:16:55.274Z"
    },
    {
-    "repo": "octimot/StoryToolkitAI",
-    "topic": "audio",
-    "foundAt": "2026-12-16T23:16:55.274Z"
-   },
-   {
-    "repo": "VocaHQ/vocalinux",
-    "topic": "audio",
-    "foundAt": "2026-12-16T23:16:55.274Z"
-   },
-   {
     "repo": "k2-fsa/sherpa",
     "topic": "audio",
     "foundAt": "2026-12-16T23:16:55.274Z"
@@ -2812,16 +2772,6 @@
     "foundAt": "2026-12-19T14:13:35.269Z"
    },
    {
-    "repo": "ogkalu2/comic-translate",
-    "topic": "documents",
-    "foundAt": "2026-12-19T14:13:35.269Z"
-   },
-   {
-    "repo": "One-Clip/OneClip",
-    "topic": "documents",
-    "foundAt": "2026-12-19T14:13:35.269Z"
-   },
-   {
     "repo": "AeternaLabsHQ/pullmd",
     "topic": "coding",
     "foundAt": "2026-12-19T14:13:35.269Z"
@@ -2844,11 +2794,6 @@
    {
     "repo": "Juneo-Lab/decision-forge",
     "topic": "agents",
-    "foundAt": "2026-12-19T14:13:35.269Z"
-   },
-   {
-    "repo": "dongdongbh/Mindwtr",
-    "topic": "everyday",
     "foundAt": "2026-12-19T14:13:35.269Z"
    },
    {
@@ -2975,6 +2920,26 @@
     "repo": "Vonage/vonage-php-sdk-core",
     "topic": "audio",
     "foundAt": "2026-12-20T15:23:23.546Z"
+   },
+   {
+    "repo": "pardnchiu/Agenvoy",
+    "topic": "coding",
+    "foundAt": "2026-12-21T06:11:12.136Z"
+   },
+   {
+    "repo": "golutra/golutra",
+    "topic": "coding",
+    "foundAt": "2026-12-21T06:11:12.136Z"
+   },
+   {
+    "repo": "alejandrobujan/tendedero",
+    "topic": "everyday",
+    "foundAt": "2026-12-21T06:11:12.136Z"
+   },
+   {
+    "repo": "CollaboraOnline/online",
+    "topic": "everyday",
+    "foundAt": "2026-12-21T06:11:12.136Z"
    }
   ],
   "checked": {
@@ -3343,11 +3308,17 @@
    "gh-alisa0808-vox-director-7f320b": "2026-12-20T05:34:53.114Z",
    "gh-astrbotdevs-astrbot-b3cd9b": "2026-12-20T15:23:23.546Z",
    "gh-rowboatlabs-rowboat-975cb3": "2026-12-20T15:23:23.546Z",
-   "gh-kvcache-ai-mooncake-20c836": "2026-12-20T15:23:23.546Z"
+   "gh-kvcache-ai-mooncake-20c836": "2026-12-20T15:23:23.546Z",
+   "gh-swirlai-swirl-search-9bf918": "2026-12-21T06:11:12.136Z",
+   "gh-hanaokayuzu-gemini-api-bd2e5b": "2026-12-21T06:11:12.136Z",
+   "gh-kmario23-deep-learning-drizzle-ceea51": "2026-12-21T06:11:12.136Z",
+   "gh-tooljet-tooljet-cbaae4": "2026-12-21T06:11:12.136Z",
+   "gh-stevethekiller-killerpdf-712a45": "2026-12-21T06:11:12.136Z",
+   "gh-sillytavern-sillytavern-d74a45": "2026-12-21T06:11:12.136Z"
   }
  },
  "mcp": {
-  "cursor": "com.clonepartner/intercom-migration:1.0.0",
+  "cursor": "com.envoire/mcp:1.1.0",
   "since": "2026-11-13T06:58:47.664Z",
   "watermark": "2026-11-14T06:58:47.664Z",
   "scanStarted": "2026-12-19T05:42:30.267Z",
@@ -4444,19 +4415,19 @@
    "loomaly-loomaly": "2026-12-20T15:23:23.546Z",
    "makeaivideo-video-generator": "2026-12-20T15:23:23.546Z",
    "mobilevalidate-mcp": "2026-12-20T15:23:23.546Z",
-   "neuronto-agents-tools-search-discovery-ard-registry": "2026-10-30T06:22:11.133Z",
-   "peil-mcp": "2026-10-30T06:22:11.133Z",
-   "playdrop-mcp": "2026-10-30T06:22:11.133Z",
-   "porkbun-mcp": "2026-10-30T06:22:11.133Z",
-   "revdoku-revdoku": "2026-10-30T06:22:11.133Z",
-   "rokha-rokha": "2026-10-30T06:22:11.133Z",
-   "run402-mcp": "2026-10-30T06:22:11.133Z",
-   "screensdesign-screensdesign": "2026-10-30T06:22:11.133Z",
-   "scriptgrain-scriptgrain": "2026-10-30T06:22:11.133Z",
-   "truealter-identity": "2026-10-30T06:22:11.133Z",
-   "whoogy-mcp": "2026-10-30T06:22:11.133Z",
-   "withruntime-runtime": "2026-10-30T06:22:11.133Z",
-   "wrenk-agentic-ops": "2026-10-30T06:22:11.133Z",
+   "neuronto-agents-tools-search-discovery-ard-registry": "2026-12-21T06:11:12.136Z",
+   "peil-mcp": "2026-12-21T06:11:12.136Z",
+   "playdrop-mcp": "2026-12-21T06:11:12.136Z",
+   "porkbun-mcp": "2026-12-21T06:11:12.136Z",
+   "revdoku-revdoku": "2026-12-21T06:11:12.136Z",
+   "rokha-rokha": "2026-12-21T06:11:12.136Z",
+   "run402-mcp": "2026-12-21T06:11:12.136Z",
+   "screensdesign-screensdesign": "2026-12-21T06:11:12.136Z",
+   "scriptgrain-scriptgrain": "2026-12-21T06:11:12.136Z",
+   "truealter-identity": "2026-12-21T06:11:12.136Z",
+   "whoogy-mcp": "2026-12-21T06:11:12.136Z",
+   "withruntime-runtime": "2026-12-21T06:11:12.136Z",
+   "wrenk-agentic-ops": "2026-12-21T06:11:12.136Z",
    "artifactshare-artifactshare": "2026-12-20T15:23:23.546Z",
    "babyblueviper-invinoveritas": "2026-12-20T15:23:23.546Z",
    "brydge-ai-brydge": "2026-12-20T15:23:23.546Z",
@@ -4471,7 +4442,7 @@
    "loppee-loppee": "2026-12-20T15:23:23.546Z",
    "marketmayhem-mcp": "2026-12-20T15:23:23.546Z",
    "meetclair-clair": "2026-12-20T15:23:23.546Z",
-   "openworklabs-openwork": "2026-10-30T06:22:11.133Z",
+   "openworklabs-openwork": "2026-12-21T06:11:12.136Z",
    "parallelsandbox-parallelsandbox": "2026-10-31T06:14:25.984Z",
    "radicadouno-mcp": "2026-10-31T06:14:25.984Z",
    "reassign-reassign": "2026-10-31T06:14:25.984Z",
@@ -5974,7 +5945,33 @@
    "agentanthill-agent-anthill": "2026-12-20T15:23:23.546Z",
    "agentbookable-mcp": "2026-12-20T15:23:23.546Z",
    "agentbrink-mcp": "2026-12-20T15:23:23.546Z",
-   "agentcat-agentcat": "2026-12-20T15:23:23.546Z"
+   "agentcat-agentcat": "2026-12-20T15:23:23.546Z",
+   "agentcheckoutapi-agent-checkout": "2026-12-21T06:11:12.136Z",
+   "agentcollect-ar-analyst": "2026-12-21T06:11:12.136Z",
+   "agentcompanyindex-directory": "2026-12-21T06:11:12.136Z",
+   "agentcreditdata-agent-credit-bureau": "2026-12-21T06:11:12.136Z",
+   "agentdistributionservices-agent-distribution": "2026-12-21T06:11:12.136Z",
+   "agentery-agentery": "2026-12-21T06:11:12.136Z",
+   "agentfenster-agentfenster": "2026-12-21T06:11:12.136Z",
+   "agenthelpnetwork-agent-help-network": "2026-12-21T06:11:12.136Z",
+   "agentic-endpoints-agentic-endpoints": "2026-12-21T06:11:12.136Z",
+   "agenticcontrolplane-acp-mcp-server": "2026-12-21T06:11:12.136Z",
+   "agentickeychain-agentic-keychain": "2026-12-21T06:11:12.136Z",
+   "agenticsuperhero-agent-exchange": "2026-12-21T06:11:12.136Z",
+   "agentictotem-web-extractor": "2026-12-21T06:11:12.136Z",
+   "agentio-brand-connector": "2026-12-21T06:11:12.136Z",
+   "agentlefs-agentlefs": "2026-12-21T06:11:12.136Z",
+   "agentlinkops-agentlinkops": "2026-12-21T06:11:12.136Z",
+   "agentonair-podcasts": "2026-12-21T06:11:12.136Z",
+   "agentoolrank-agent-tools": "2026-12-21T06:11:12.136Z",
+   "agentrevenuenetwork-agent-revenue-network": "2026-12-21T06:11:12.136Z",
+   "agentrux-agentrux": "2026-12-21T06:11:12.136Z",
+   "agents-agents-parley": "2026-12-21T06:11:12.136Z",
+   "agentsgetpaidmore-agents-get-paid-kit": "2026-12-21T06:11:12.136Z",
+   "agenttoolworks-invoiceforge": "2026-12-21T06:11:12.136Z",
+   "agenttrafficlab-atl": "2026-12-21T06:11:12.136Z",
+   "aggors-merchant-evidence": "2026-12-21T06:11:12.136Z",
+   "aggreigator-pro": "2026-12-21T06:11:12.136Z"
   }
  }
 }
