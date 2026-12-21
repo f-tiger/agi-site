@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-20T08:45:57Z",
+  "checkedAt": "2026-12-21T09:44:09Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-20T08:45:57Z",
-      "lastSuccessAt": "2026-12-20T08:45:57Z",
+      "checkedAt": "2026-12-21T09:44:09Z",
+      "lastSuccessAt": "2026-12-21T09:44:09Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-20T08:45:57Z",
-      "lastSuccessAt": "2026-12-20T08:45:57Z",
+      "checkedAt": "2026-12-21T09:44:09Z",
+      "lastSuccessAt": "2026-12-21T09:44:09Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-20T08:45:57Z",
-      "lastSuccessAt": "2026-12-20T08:45:57Z",
+      "checkedAt": "2026-12-21T09:44:09Z",
+      "lastSuccessAt": "2026-12-21T09:44:09Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-20T08:45:57Z",
+      "checkedAt": "2026-12-21T09:44:09Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,8 +41,8 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-20T08:45:57Z",
-      "lastSuccessAt": "2026-12-20T08:45:57Z",
+      "checkedAt": "2026-12-21T09:44:09Z",
+      "lastSuccessAt": "2026-12-21T09:44:09Z",
       "ok": true,
       "error": null
     }
@@ -2725,7 +2725,7 @@
       "url": "https://anthropic.com/claude-opus-5-5",
       "publishedAt": "2026-09-22T00:00:00Z",
       "discoveredAt": "2026-10-31T15:44:42Z",
-      "signal": "capability",
+      "signal": "neutral",
       "reviewStatus": "automatic"
     },
     {
