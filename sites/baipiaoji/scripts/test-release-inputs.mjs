@@ -150,3 +150,81 @@ test('the existing shared guard still rejects every main advance',t=>{
 test('allowlist rejects path ambiguities and code nested under content directories',()=>{
   for(const path of ['sites/getecoback/docs/../source.mjs','sites/getecoback/docs/line\nbreak.md','sites/agiscorecard/docs/tools/input.md','sites/agiscorecard/docs/.github/a.md','sites/agiscorecard/jarvis-assets/core.mjs','sites/agiscorecard/site-nav/render.mjs','sites/getecoback//docs/a.md'])assert.equal(allowedReleasePath(path),false,path);
 });
+
+test('exact tracked .agents/skills/* symlinks pointing to ../vendor/marketingskills/skills/<name> are accepted',t=>{
+  const f=fixture(t);
+  const skills=['ai-seo','analytics','attribution','content-strategy','cro','marketing-loops','product-marketing','seo-audit','social','video'];
+  mkdirSync(join(f.checkout,'.agents/skills'),{recursive:true});
+  for(const name of skills){
+    write(f.checkout,`.agents/vendor/marketingskills/skills/${name}/SKILL.md`,`# ${name}\n`);
+    symlinkSync(`../vendor/marketingskills/skills/${name}`,join(f.checkout,`.agents/skills/${name}`));
+  }
+  git(f.checkout,'add','.');git(f.checkout,'commit','-m','Add tracked skill symlinks');git(f.checkout,'push','origin','main');
+  const built=git(f.checkout,'rev-parse','HEAD');
+  git(f.writer,'fetch','origin');git(f.writer,'reset','--hard',built);
+  const tip=advance(f,{'sites/getecoback/docs/guide.md':'allowed external update\n'});
+  const result=run(f,{DEPLOY_SHA:built});
+  assert.equal(result.status,0,result.stderr);
+  assert.match(result.stdout,new RegExp(`built=${built} checked_main=${tip}`));
+});
+
+test('escaping or non-exact .agents/skills/cro symlink targets are rejected',t=>{
+  for(const badTarget of [
+    '../../sites/baipiaoji/foo',
+    '../vendor/marketingskills/skills/cro/',
+    '../vendor/marketingskills/skills/cro\n',
+    '../vendor/marketingskills/skills/video',
+    '../vendor/marketingskills/skills/cro/../ai-seo',
+  ]){
+    const f=fixture(t);
+    mkdirSync(join(f.checkout,'.agents/skills'),{recursive:true});
+    symlinkSync(badTarget,join(f.checkout,'.agents/skills/cro'));
+    git(f.checkout,'add','.');git(f.checkout,'commit','-m','Add bad cro symlink');git(f.checkout,'push','origin','main');
+    const built=git(f.checkout,'rev-parse','HEAD');
+    git(f.writer,'fetch','origin');git(f.writer,'reset','--hard',built);
+    advance(f,{'sites/getecoback/docs/guide.md':'allowed external update\n'});
+    const result=run(f,{DEPLOY_SHA:built});
+    assert.notEqual(result.status,0,`Must reject target ${JSON.stringify(badTarget)}`);
+    assert.match(result.stderr,/symlink or gitlink/);
+  }
+});
+
+test('unlisted .agents/skills symlink, nested vendor symlink, gitlink, and symlink diff changes remain rejected',t=>{
+  // 1. Unlisted skill name under .agents/skills/
+  const f1=fixture(t);
+  mkdirSync(join(f1.checkout,'.agents/skills'),{recursive:true});
+  symlinkSync('../vendor/marketingskills/skills/unlisted',join(f1.checkout,'.agents/skills/unlisted'));
+  git(f1.checkout,'add','.');git(f1.checkout,'commit','-m','Unlisted skill symlink');git(f1.checkout,'push','origin','main');
+  const b1=git(f1.checkout,'rev-parse','HEAD');
+  git(f1.writer,'fetch','origin');git(f1.writer,'reset','--hard',b1);
+  advance(f1,{'sites/getecoback/docs/guide.md':'allowed\n'});
+  assert.match(run(f1,{DEPLOY_SHA:b1}).stderr,/symlink or gitlink/);
+
+  // 2. Nested symlink inside .agents/vendor/marketingskills/skills/cro/
+  const f2=fixture(t);
+  mkdirSync(join(f2.checkout,'.agents/skills'),{recursive:true});
+  write(f2.checkout,'.agents/vendor/marketingskills/skills/cro/SKILL.md','# cro\n');
+  symlinkSync('../../../../sites/baipiaoji/source.mjs',join(f2.checkout,'.agents/vendor/marketingskills/skills/cro/leak.mjs'));
+  symlinkSync('../vendor/marketingskills/skills/cro',join(f2.checkout,'.agents/skills/cro'));
+  git(f2.checkout,'add','.');git(f2.checkout,'commit','-m','Nested vendor symlink');git(f2.checkout,'push','origin','main');
+  const b2=git(f2.checkout,'rev-parse','HEAD');
+  git(f2.writer,'fetch','origin');git(f2.writer,'reset','--hard',b2);
+  advance(f2,{'sites/getecoback/docs/guide.md':'allowed\n'});
+  assert.match(run(f2,{DEPLOY_SHA:b2}).stderr,/symlink or gitlink/);
+
+  // 3. Gitlink under .agents/skills/ (mode 160000)
+  const f3=fixture(t);
+  git(f3.writer,'update-index','--add','--cacheinfo',`160000,${f3.built},.agents/skills/cro`);
+  git(f3.writer,'commit','-m','Gitlink under skills');git(f3.writer,'push','origin','main');
+  assert.match(run(f3).stderr,/symlink or gitlink/);
+
+  // 4. Adding even an exact allowlisted .agents/skills/cro symlink between built and tip fails closed
+  const f4=fixture(t);
+  mkdirSync(join(f4.writer,'.agents/skills'),{recursive:true});
+  symlinkSync('../vendor/marketingskills/skills/cro',join(f4.writer,'.agents/skills/cro'));
+  git(f4.writer,'add','.');git(f4.writer,'commit','-m','Add allowed symlink in descendant');git(f4.writer,'push','origin','main');
+  const r4=run(f4);
+  assert.notEqual(r4.status,0);
+  assert.match(r4.stderr,/regular non-executable content files/);
+});
+

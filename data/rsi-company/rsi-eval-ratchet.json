@@ -441,6 +441,48 @@
       "check_type": "must_contain",
       "pattern": "opc_bootstrap_latest.py",
       "rationale": "Evergreen Version-Agnostic Scheduled Automation Bootstrap: all 4 houses must boot via opc_bootstrap_latest.py superseding any legacy V* UI trigger string."
+    },
+    {
+      "rule_id": "RATCHET-043",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-21-redteam-veto-fix",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/site/go.html",
+      "check_type": "must_not_contain",
+      "pattern": "<!--EB_TRACK-->",
+      "rationale": "Red-Team P0 VETO catch: go.html already has excluded() guarded single page_view/affiliate_click; embedding unguarded EB_TRACK caused 2x page_view and ?ci_audit=1/DNT/GPC leaks."
+    },
+    {
+      "rule_id": "RATCHET-044",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-21-redteam-veto-fix",
+      "engine_id": "E1_getecoback_de_au",
+      "file": "sites/getecoback/site/guide/fenster-beschlagen-aussen.html",
+      "check_type": "must_not_contain",
+      "pattern": "amazon.de",
+      "rationale": "Red-Team P1 VETO catch: preserve strict zero-Amazon editorial integrity on fenster-beschlagen-aussen.html including runtime EB_PROFILE and EB_STICKY."
+    },
+    {
+      "rule_id": "RATCHET-045",
+      "tier": "soft",
+      "review_after": "2027-03-21",
+      "added_in_round": "moss-2026-12-21-evergreen-v4-bc-flywheel",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/tools/gen_hts_teardowns.py",
+      "check_type": "must_contain",
+      "pattern": "data-sr-citation-hook=\"1\"",
+      "rationale": "E4 b_c flywheel stock hook: every /hts/* page offers CC-BY-4.0 copyable Markdown citation snippet back to source.agiscorecard.com."
+    },
+    {
+      "rule_id": "RATCHET-046",
+      "tier": "soft",
+      "review_after": "2027-03-21",
+      "added_in_round": "moss-2026-12-21-evergreen-v4-bc-flywheel",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_contain",
+      "pattern": "data-bpj-citation-hook=\"1\"",
+      "rationale": "E5 b_c flywheel stock hook: high-dwell coding-quota-board and llm-api-calculator expose copyable Markdown source-linked table + SiteReady/SourceRadar cross-links."
     }
   ],
   "two_tier_policy": {

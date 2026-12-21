@@ -4,8 +4,8 @@
  "sre_budget_cap_pct": 20,
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
- "playbook_id": "rainmaker-v30-2026-12-20",
- "generated_at": "2026-12-20T23:12:53Z",
+ "playbook_id": "rainmaker-v30-2026-12-21",
+ "generated_at": "2026-12-21T00:49:58Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
@@ -30,8 +30,8 @@
   "eu_en301549_and_bfsg": {
    "standard": "EN 301 549 v4.1.1 (EU Official Journal citation pending) & Germany BFSG § 14",
    "effective_date": "2026-12-16",
-   "today_utc": "2026-12-20",
-   "days_remaining": -4,
+   "today_utc": "2026-12-21",
+   "days_remaining": -5,
    "urgency_index": "ENFORCED_POST_DEADLINE",
    "eu_official_journal_status": "ETSI published EN 301 549 V4.1.1 on 2026-09-02 (WCAG 2.2 AA + EAA Annex ZB), still NOT cited in EU Official Journal; V3.2.1 stays formal legal baseline until OJ citation (2026-12-16 is an industry/NDA expectation window, NOT an enacted EC statutory deadline). Germany BFSG § 14 is already enforceable since 2025-06-28.",
    "buyer_pain": "German/EU B2C online shops & web agencies facing BFSG Abmahnungen for missing or non-compliant Barrierefreiheitserklärung (note: EN 301 549 V3.2.1 stays legal baseline until V4.1.1 OJ citation)",
@@ -48,7 +48,7 @@
   "eu_battery_dpp_2023_1542": {
    "regulation": "Regulation (EU) 2023/1542 Article 77 (Digital Battery Passport)",
    "effective_date": "2027-02-18",
-   "days_remaining": 60,
+   "days_remaining": 59,
    "scope": "EV batteries, LMT batteries (e-bikes/e-scooters), and industrial batteries > 2 kWh placed on EU market (strictly SMB/mid-market ICP; 22 Tier-1 enterprise domains excluded); EU DPP Registry test API live since 2026-07-20 while industrial carbon-footprint delegated acts remain 2028+ (keep missing lab fields null + missing_reason).",
    "engineering_status": "CONVERSION_UNLOCKED under V30 MOSS 5-Engine governance: 5 Creem live SKUs ($79->$420/$499->$1,420/$1,499), pre-checkout GS1 QR proof bar + $79/$499 upgrade rescue, SiteFooter EU crawl hub, and 6h Telegram radar deployed; measure human_icp_buyer -> paid conversion honestly.",
    "verified_external_references": [
@@ -420,7 +420,7 @@
    {
     "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Verify mid-day D1 rollover (yesterday=158.9% pre-c9396c0 -> today_pace=74.2% at 13.97h; baipiaoji-hits=3,001,611 yday/690,017 today, ecoback-events=584,752 today, dollscout-events=111,940 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: agi-owner-alerts-d1-cache-1223 (2026-12-23, T-3d), bpj-sr-creem-tax-inclusive-recovery-1223 (2026-12-23, T-3d), tds-aggregate-cache-d1-1223 (2026-12-23, T-3d)."
+    "summary": "Verify mid-day D1 rollover (yesterday=158.9% pre-c9396c0 -> today_pace=74.2% at 13.97h; baipiaoji-hits=3,001,611 yday/690,017 today, ecoback-events=584,752 today, dollscout-events=111,940 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: agi-owner-alerts-d1-cache-1223 (2026-12-23, T-2d), bpj-sr-creem-tax-inclusive-recovery-1223 (2026-12-23, T-2d), tds-aggregate-cache-d1-1223 (2026-12-23, T-2d)."
    },
    {
     "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -453,7 +453,7 @@
     "id": "agi-owner-alerts-d1-cache-1223",
     "site": "agiscorecard",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/fleet-d1-budget.json 中 agiscorecard-events 的每日 rows_read（基线 2026-12-08: 625,483 行/日），以及全账号稳态每日 rows_read 占比（基线 71.0%）",
     "threshold": "agiscorecard-events 稳态每日 rows_read ≤ 250,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
    },
@@ -461,7 +461,7 @@
     "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
     "site": "baipiaoji",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/cmo-monitor/latest.json 中 creem.summary.verifiedPaidOrders（amount_paid > 0）与 (externalCheckoutStartsOk + bpjCardDraftsCreated) 收银台拉起完付转化率",
     "threshold": "累计收银台拉起 >= 10 次且 verifiedPaidOrders >= 1（实现首单真金白银破零）"
    },
@@ -469,7 +469,7 @@
     "id": "tds-aggregate-cache-d1-1223",
     "site": "thedollscout",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/fleet-d1-budget.json 中 dollscout-events 的每日 rows_read（基线 2026-12-08: 519,716 行/日；2026-12-09 22:58Z: 391,307 行/日），以及全账号稳态每日 rows_read 占比（基线 74.0%）",
     "threshold": "dollscout-events 稳态每日 rows_read ≤ 220,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
    }
@@ -487,7 +487,7 @@
     "id": "agi-owner-alerts-d1-cache-1223",
     "site": "agiscorecard",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/fleet-d1-budget.json 中 agiscorecard-events 的每日 rows_read（基线 2026-12-08: 625,483 行/日），以及全账号稳态每日 rows_read 占比（基线 71.0%）",
     "threshold": "agiscorecard-events 稳态每日 rows_read ≤ 250,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
    },
@@ -495,7 +495,7 @@
     "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
     "site": "baipiaoji",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/cmo-monitor/latest.json 中 creem.summary.verifiedPaidOrders（amount_paid > 0）与 (externalCheckoutStartsOk + bpjCardDraftsCreated) 收银台拉起完付转化率",
     "threshold": "累计收银台拉起 >= 10 次且 verifiedPaidOrders >= 1（实现首单真金白银破零）"
    },
@@ -503,7 +503,7 @@
     "id": "tds-aggregate-cache-d1-1223",
     "site": "thedollscout",
     "due": "2026-12-23",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "metric": "data/fleet-d1-budget.json 中 dollscout-events 的每日 rows_read（基线 2026-12-08: 519,716 行/日；2026-12-09 22:58Z: 391,307 行/日），以及全账号稳态每日 rows_read 占比（基线 74.0%）",
     "threshold": "dollscout-events 稳态每日 rows_read ≤ 220,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
    }
@@ -1057,11 +1057,11 @@
   "top_exposure_clock_arm": "E1_de_clicked_guide_direct_dp",
   "top_exposure_clock_win_prob": 0.6364,
   "rsi_ratchet_ok": true,
-  "rsi_ratchet_checked_rules": 42,
+  "rsi_ratchet_checked_rules": 46,
   "anti_churn_rule": "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-20T23:10:41Z",
+  "generated_at": "2026-12-21T00:49:54Z",
   "overall_status": "ACTION_NEEDED",
   "counts": {
    "p0_critical": 0,

@@ -2126,7 +2126,7 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
         ctas[1].dataset.srModalCta === "creem_tradetwin_direct" &&
         ctas[1].href === "/api/creem/checkout?sku=tradetwin" &&
         ctas[2].dataset.srModalCta === "sample" &&
-        ctas[2].href === "/packs/sample-2026-W51.csv" &&
+        ctas[2].href === "/packs/sample-2026-W52.csv" &&
         ctas[3].dataset.srModalCta === "pack" &&
         ctas[3].href === `/packs?pick=${skuId}#buyBtn` &&
         JSON.stringify(modalBeacons.map((b) => `${b.body.n}|${b.body.l}`)) ===
@@ -2191,7 +2191,7 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
   for (const fnObj of inlineHandlers) {
     fnObj.fn({ target: inlineLinkOf("/api/creem/checkout?sku=pack", "pack") });
     fnObj.fn({ target: inlineLinkOf("/api/creem/checkout?sku=tradetwin", "tradetwin") });
-    fnObj.fn({ target: inlineLinkOf("/packs/sample-2026-W51.csv", null) });
+    fnObj.fn({ target: inlineLinkOf("/packs/sample-2026-W52.csv", null) });
   }
   ok(
     "app.js capture click listener fires /e beacons and fleet:business (sourceradar_checkout_click / sourceradar_sample_csv) for index.html inline links",

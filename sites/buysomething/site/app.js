@@ -302,7 +302,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <a href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-modal-cta="creem_pack_direct" style="display:inline-block;padding:9px 14px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.85rem;text-decoration:none;">Instant Card Checkout — Full 31-SKU Pack ($29) →</a>
           <a href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-modal-cta="creem_tradetwin_direct" style="display:inline-block;padding:9px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.1);color:var(--gold);font-weight:700;font-size:0.84rem;text-decoration:none;">50-SKU Tariff Audit Pass ($39)</a>
-          <a href="/packs/sample-2026-W51.csv" download data-sr-modal-cta="sample" style="display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
+          <a href="/packs/sample-2026-W52.csv" download data-sr-modal-cta="sample" style="display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
           <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text-dim);font-weight:600;font-size:0.81rem;text-decoration:none;">Pack Overview &amp; Sample Dossier</a>
         </div>
       </div>`;

@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
  "dataset": "SourceRadar Longitudinal US Tariff & CPSC Recall Archive",
- "weeks_tracked": 1,
+ "weeks_tracked": 2,
  "first_week": "2026-W51",
- "latest_week": "2026-W51",
- "total_sku_week_rows": 31,
+ "latest_week": "2026-W52",
+ "total_sku_week_rows": 62,
  "csv_url": "https://source.agiscorecard.com/packs/tariff-history.csv",
  "weeks": [
   {
@@ -15,6 +15,24 @@
    "max_est_tariff_pct": 40.0,
    "total_cpsc_recalls_365d": 21,
    "wow_diff": null
+  },
+  {
+   "week": "2026-W52",
+   "generated": "2026-12-21",
+   "sku_count": 31,
+   "median_conservative_multiple": 1.93,
+   "max_est_tariff_pct": 40.0,
+   "total_cpsc_recalls_365d": 21,
+   "wow_diff": {
+    "from_week": "2026-W51",
+    "to_week": "2026-W52",
+    "new_skus": [],
+    "removed_skus": [],
+    "tariff_changes": [],
+    "recall_changes": [],
+    "landed_changes": [],
+    "total_deltas": 0
+   }
   }
  ]
 }

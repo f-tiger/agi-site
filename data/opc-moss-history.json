@@ -216,6 +216,27 @@
       ],
       "eval_due_utc": "2027-01-03",
       "status": "active"
+    },
+    {
+      "decision_id": "moss-2026-12-21-evergreen-v4-5engine-bc-and-redteam-heals",
+      "at": "2026-12-21T00:50:00Z",
+      "charter_id": "moss-2026-12-20-ga4-first-30-25-20-15-10",
+      "tier": "FULL_AUTONOMOUS_EXECUTION",
+      "summary": "Evergreen MOSS-CEO (Furnace V4 live_sibling_git:2099cb5f47f3) wave: (1) Stage-0 BPJ deploy heals — fixed check-release-inputs.mjs exact 10-symlink .agents/skills allowlist (resolving 50641531161 false-red; 43/43 tests pass, strict fail-closed on escaping symlinks & gitlinks) & verified D1 2026-12-20 full-day fell 7.95M->3.50M (-55.9%) / writes 444k->56k (-87.4%) via Cloudflare MCP; (2) E2 SiteReady (30%, DISTRIBUTION_AND_STOCK_ONLY) — shipped anonymized 273-site EU SMB & OSS cohort table + CC-BY-4.0 Dataset JSON-LD + static 2026-12-21 lastmod on /benchmarks (siteready-cloud-private PR #4 a46f497, 3/3 CI+SEO workflows green) and added WooCommerce AI Shopping Rescue + cohort findings to f-tiger/shopify-woocommerce-eu-battery-dpp (PR #1 41a426c); (3) E4 SourceRadar (15%, PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002) — rolled 2026-W52.json + sample-2026-W52.csv + 62-row tariff-history.csv, fixed /packs/history-changelog.json HTTP 403 in PACK_PUBLIC, shipped CC-BY-4.0 Markdown citation hook (data-sr-citation-hook=1) across 21 /hts/* pages (221/221 TradeTwin, 73/73 MCP, 61/61 GA4); (4) E1 GetEcoBack (25%) — audited 142 unique /s?k= queries (0 missed verified /dp/ aliases, 0 fabricated ASINs), added zero-PII share/citation bar (b_c) on 3 peak-summer AU calculators (100% GA4 engaged); (5) E5 BaiPiaoJi (10%) — added CC-BY-4.0 copy-Markdown citation hooks + SiteReady/SourceRadar cross-links on ZH/EN coding-quota-board & llm-api-calculator (20 US u @ 171.8s, 16 Bing @ 201.3s), updated f-tiger/verified-ai-free-tiers README (PR #2 9efa8d6 + PR #3 a270f3c fixing badge SVG URL to /assets/featured-badge.svg); (6) Red-Team Gatekeeper VETO fixes cleared — removed duplicate unguarded EB_TRACK from go.html/build_go_hub.py + preserved ci_audit flags on ?code= redirects, added server-side DNT/GPC/X-Probe/__probe/ci_audit guard on page_view/affiliate_click/shortcode_jump in worker.js, and stripped runtime EB_PROFILE/EB_STICKY Amazon links + duplicate sticky script + guarded EB_TRACK on zero-Amazon fenster-beschlagen-aussen.html (RATCHET-043..046).",
+      "weights_snapshot": {
+        "E2_siteready_b2b": 30,
+        "E1_getecoback_de_au": 25,
+        "E3_thedollscout_us": 20,
+        "E4_buysomething_sourceradar": 15,
+        "E5_baipiaoji": 10
+      },
+      "bets_added": [
+        "moss-2026-12-21-e4-w52-hts-citation-0104",
+        "moss-2026-12-21-e5-e1-e2-bc-flywheel-0104"
+      ],
+      "bets_settled": [],
+      "eval_due_utc": "2027-01-04",
+      "status": "active"
     }
   ]
 }

@@ -65,9 +65,37 @@ function git(args,{allowFailure=false}={}){
 }
 function commit(ref){const sha=git(['rev-parse','--verify',`${ref}^{commit}`]).stdout.trim();if(!SHA.test(sha))throw new Error(`Invalid commit identity for ${ref}.`);return sha;}
 
+const ALLOWED_SKILL_SYMLINKS=new Set([
+  'ai-seo',
+  'analytics',
+  'attribution',
+  'content-strategy',
+  'cro',
+  'marketing-loops',
+  'product-marketing',
+  'seo-audit',
+  'social',
+  'video',
+]);
+
+export function isAllowedSkillSymlink(path,target){
+  if(typeof path!=='string'||typeof target!=='string')return false;
+  const match=/^\.agents\/skills\/([a-z0-9-]+)$/.exec(path);
+  if(!match||!ALLOWED_SKILL_SYMLINKS.has(match[1]))return false;
+  return target===`../vendor/marketingskills/skills/${match[1]}`;
+}
+
 function rejectAliases(sha){
   const entries=git(['ls-tree','-r','-z',sha]).stdout.split('\0').filter(Boolean);
-  if(entries.some(entry=>/^(?:120000|160000) /.test(entry)))throw new Error('A symlink or gitlink exists in the source tree; main advancement requires the exact shared guard.');
+  for(const entry of entries){
+    if(!/^(?:120000|160000) /.test(entry))continue;
+    const match=/^(120000|160000) (blob|commit) ([0-9a-f]{40})\t([\s\S]+)$/.exec(entry);
+    if(!match)throw new Error('A symlink or gitlink exists in the source tree; main advancement requires the exact shared guard.');
+    const [,mode,type,oid,path]=match;
+    if(mode==='160000'||type!=='blob')throw new Error('A symlink or gitlink exists in the source tree; main advancement requires the exact shared guard.');
+    const target=git(['cat-file','-p',oid]).stdout;
+    if(!isAllowedSkillSymlink(path,target))throw new Error('A symlink or gitlink exists in the source tree; main advancement requires the exact shared guard.');
+  }
 }
 
 export function parseReleaseDiff(raw){

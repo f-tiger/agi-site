@@ -4398,6 +4398,85 @@ ${PERSONAS.map((p) => {
 // 竞对全是「付费成本计算器」（tokens→美元），没有一个回答「哪个免费档扛得住我的用量」。
 // 诚实边界与全站一致：折算只用官方口径；官方没给折算的（Cerebras $5）明说不代算；
 // 官方未公布数字的（HF/DeepInfra）单列成行——「不知道」也是答案。
+// ---- Compact citation/share hook (b_c flywheel) + subtle bordered cross-links for EN/ZH developer boards ----
+const mdCell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\*\*/g, '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim() || '—';
+function devBoardCitationHook({ boardId, zh, canonicalUrl, mdSnippet }) {
+  const heading = zh ? '引用或分享此已核实对照表' : 'Cite or share this verified table';
+  const sub = zh
+    ? '一键复制带官方出处链接与核实日期的 Markdown 表格，可直接贴入 README、博客或 PR。'
+    : 'Copy a clean Markdown table with canonical source attribution and check dates for READMEs, docs, or blog posts.';
+  const btnLabel = zh ? '复制 Markdown 引用表' : 'Copy Markdown table';
+  const copiedLabel = zh ? '已复制 Markdown' : 'Copied Markdown';
+  const okMsg = zh ? '已复制带出处的 Markdown 表格。' : 'Copied Markdown table with canonical source link.';
+  const fallbackMsg = zh ? '自动复制不可用，请手动复制下方 Markdown 片段。' : 'Automatic copy is unavailable. Select and copy the Markdown snippet below.';
+  const previewLabel = zh ? '预览 Markdown 引用片段' : 'Preview Markdown citation snippet';
+  const taLabel = zh ? 'Markdown 引用表源码' : 'Markdown citation table source';
+  const crossLabel = zh ? '相关自研工具（免费预检与成本数据）' : 'Related tools from AGI Scorecard';
+  const srKicker = zh ? 'SiteReady AI · 免费预检' : 'SiteReady AI · Free check';
+  const srCopy = zh
+    ? '正在上线 AI 应用或网站？测试 Nov 2026 llms.txt v2.1、AI 爬虫可读性与约 35% 自动化 WCAG 2.2 AA DOM 规则 ↗'
+    : 'Shipping an AI app or site? Test Nov 2026 llms.txt v2.1, AI crawler access, and ~35% automated WCAG 2.2 AA DOM rules free ↗';
+  const srcKicker = zh ? 'SourceRadar · HTS 与关税' : 'SourceRadar · HTS data';
+  const srcCopy = zh
+    ? '涉及跨境电商或选品开发？查看 20 类中国 → 美国 HTS 候选税号与 Section 301 到岸成本拆解 ↗'
+    : 'Building e-commerce or sourcing tools? Explore 20 China -> US HTS candidate headings and Section 301 landed-cost tear-downs ↗';
+  const srHref = `https://siteready.agiscorecard.com/ai-agent-readiness-checker?utm_source=baipiaoji&utm_medium=${boardId}&utm_campaign=b_c_flywheel`;
+  const srcHref = `https://source.agiscorecard.com/hts?utm_source=baipiaoji&utm_medium=${boardId}&utm_campaign=b_c_flywheel`;
+  return `<section class="bpj-cite-band" data-bpj-citation-hook="1" data-bpj-board="${esc(boardId)}" data-bpj-canonical="${esc(canonicalUrl)}" aria-label="${esc(heading)}">
+    <div class="bpj-cite-head">
+      <div>
+        <h2 class="bpj-cite-title">${esc(heading)}</h2>
+        <p class="bpj-cite-sub">${esc(sub)}</p>
+      </div>
+      <button type="button" class="bpj-cite-btn" data-bpj-copy-md="${esc(boardId)}">${esc(btnLabel)}</button>
+    </div>
+    <p class="bpj-cite-status" data-bpj-cite-status role="status" aria-live="polite"></p>
+    <details class="bpj-cite-details">
+      <summary class="bpj-cite-summary">${esc(previewLabel)}</summary>
+      <textarea class="bpj-cite-ta" readonly rows="8" aria-label="${esc(taLabel)}" data-bpj-cite-source>${esc(mdSnippet)}</textarea>
+    </details>
+    <aside class="bpj-dev-cross" data-bpj-cross-sell="1" aria-label="${esc(crossLabel)}">
+      <a class="bpj-dev-cross-link" href="${esc(srHref)}" target="_blank" rel="noopener" data-siteready-cta="bpj_${esc(boardId)}">
+        <span class="bpj-dev-cross-kicker">${esc(srKicker)}</span>
+        <span class="bpj-dev-cross-copy">${esc(srCopy)}</span>
+      </a>
+      <a class="bpj-dev-cross-link" href="${esc(srcHref)}" target="_blank" rel="noopener" data-sourceradar-cta="bpj_${esc(boardId)}">
+        <span class="bpj-dev-cross-kicker">${esc(srcKicker)}</span>
+        <span class="bpj-dev-cross-copy">${esc(srcCopy)}</span>
+      </a>
+    </aside>
+  </section>
+  <script>
+  (function(){
+    var root=document.querySelector('[data-bpj-citation-hook="1"][data-bpj-board="${boardId}"]');
+    if(!root)return;
+    var btn=root.querySelector('[data-bpj-copy-md]');
+    var ta=root.querySelector('[data-bpj-cite-source]');
+    var st=root.querySelector('[data-bpj-cite-status]');
+    var det=root.querySelector('.bpj-cite-details');
+    function EV(n,p){try{if(window.bpjEv)window.bpjEv(n,p)}catch(e){}}
+    if(btn&&ta){
+      btn.addEventListener('click',function(){
+        var text=ta.value;
+        function manual(){if(det)det.open=true;ta.focus();ta.select();if(st)st.textContent=${JSON.stringify(fallbackMsg)};}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){
+            btn.textContent=${JSON.stringify(copiedLabel)};
+            if(st)st.textContent=${JSON.stringify(okMsg)};
+            EV('calc','/calc/${boardId}/cite-md');
+            setTimeout(function(){btn.textContent=${JSON.stringify(btnLabel)};},2000);
+          }).catch(manual);
+        }else{manual();}
+      });
+    }
+    var sr=root.querySelector('[data-siteready-cta]');
+    if(sr)sr.addEventListener('click',function(){EV('biz','/biz/siteready/click');});
+    var sc=root.querySelector('[data-sourceradar-cta]');
+    if(sc)sc.addEventListener('click',function(){EV('biz','/biz/sourceradar/click');});
+  })();
+  </script>`;
+}
+
 if (APIQ) {
   const zh = LOCALE.code === 'zh';
   const rows = APIQ.entries.map((e) => ({ ...e, t: bySlug.get(e.slug) })).filter((r) => r.t);
@@ -4465,6 +4544,21 @@ if (APIQ) {
       </tr>`).join('')}</tbody>
     </table></div>
   </section>
+  ${devBoardCitationHook({
+    boardId: 'llm_api_calculator',
+    zh,
+    canonicalUrl: pub(`${BASE}/llm-api-calculator.html`),
+    mdSnippet: [
+      zh ? '### 免费 LLM API 官方额度对照（已核实快照）' : '### Free LLM API tiers (verified snapshot)',
+      `${zh ? '出处：' : 'Source: '}[${NAME} — ${zh ? '免费 LLM API 计算器' : 'Free LLM API calculator'}](${pub(`${BASE}/llm-api-calculator.html`)})`,
+      '',
+      zh ? '| 平台 | 形态 | 官方免费额度 | 核实于 |' : '| Provider | Kind | Official free allowance | Checked |',
+      '| --- | --- | --- | --- |',
+      ...rows.map((r) => `| ${mdCell(r.t.name)} | ${mdCell(K[r.kind])} | ${mdCell(fmtCap(r))} | ${mdCell(r.t.limits?.checked)} |`),
+      '',
+      zh ? '数据摘自各厂商官方页面，以核实当日与官方现行条款为准。' : 'Figures reflect vendor official pages as of the checked date. Verify live limits before committing.',
+    ].join('\n'),
+  })}
   ${subInlineOf({
     seed: rows.map((r) => r.slug),
     title: zh ? '这 13 个数字都会变——变了要不要告诉你？' : 'All 13 of these numbers will move — want to hear when they do?',
@@ -6194,6 +6288,21 @@ if (CODQ) {
       ? '对照板只做排版，事实全部结构化自各工具页的已核实 limits（出处与核实日期以工具页为准）。官方未公布数额的如实写「未公布」，第三方流传的数字一律不采信——Cursor 的「2,000 补全 + 50 请求」与 Bolt 的「每天 15 万 tokens」都属此类过时口径。'
       : 'This board only lays facts out: every figure is structured from each tool page’s verified limits, whose source and check date govern. Where a vendor publishes no figure the row says so, and circulating third-party numbers are rejected — Cursor’s "2,000 completions + 50 requests" and Bolt’s "150K tokens/day" are both stale in exactly this way.'}</p>
   </section>
+  ${devBoardCitationHook({
+    boardId: 'coding_quota_board',
+    zh,
+    canonicalUrl: pub(`${BASE}/coding-quota-board.html`),
+    mdSnippet: [
+      zh ? '### AI 编程助手免费额度对照（已核实快照）' : '### AI coding assistant free tiers (verified snapshot)',
+      `${zh ? '出处：' : 'Source: '}[${NAME} — ${zh ? '编程助手额度对照板' : 'AI coding quota board'}](${pub(`${BASE}/coding-quota-board.html`)})`,
+      '',
+      zh ? '| 工具 | 形态 | 计量单位 | 官方免费额度 | 核实于 |' : '| Tool | Kind | Meter | Official allowance | Checked |',
+      '| --- | --- | --- | --- | --- |',
+      ...rows.map((r) => `| ${mdCell(r.t.name)} | ${mdCell(K[r.kind])} | ${mdCell(r.meter ? METER[r.meter] : (zh ? '不扣' : 'Nothing'))} | ${mdCell(fmtCap(r))} | ${mdCell(r.t.limits?.checked)} |`),
+      '',
+      zh ? '数据摘自各厂商官方页面，以核实当日与官方现行条款为准。' : 'Figures reflect vendor official pages as of the checked date. Verify live limits before committing.',
+    ].join('\n'),
+  })}
   ${subInlineOf({
     seed: rows.map((r) => r.slug),
     title: zh ? '编程助手的额度改得最勤——变了要不要告诉你？' : 'Coding assistants change their allowances constantly — want to hear when they do?',

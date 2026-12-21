@@ -1,0 +1,4966 @@
+{
+ "week": "2026-W52",
+ "generated": "2026-12-21",
+ "count": 31,
+ "edition": "SourceRadar 31-SKU Sourcing, Margin & USITC/CPSC Duty Intelligence Pack",
+ "items": [
+  {
+   "id": "veg-chopper",
+   "headline": "14-in-1 Vegetable Chopper (Kitchen)",
+   "state": "curated-verified",
+   "score": 4.22,
+   "demand": {
+    "google_rising": {
+     "q": "vegetable chopper",
+     "v": "tracked",
+     "seed": "Kitchen"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=vegetable+chopper"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/veg-chopper"
+    ]
+   },
+   "matched_pick": {
+    "id": "veg-chopper",
+    "name": "14-in-1 Vegetable Chopper",
+    "track": "Kitchen",
+    "tier": "traffic",
+    "q1688": "多功能切菜器 切丁",
+    "price1688": [
+     1.8,
+     4
+    ],
+    "priceAlibaba": [
+     2.8,
+     5.5
+    ],
+    "retailPrice": [
+     25,
+     35
+    ],
+    "spread_range": [
+     6.2,
+     19.4
+    ],
+    "conservative_multiple": 4.22,
+    "optimistic_multiple": 11.71,
+    "worst_landed_usd": 5.92,
+    "first_order_goods_usd": 4000,
+    "moq": 1000,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.6,
+    "compliance": {
+     "us": [
+      "FDA food contact"
+     ],
+     "eu": [
+      "LFGB (unlocks Germany)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "LFGB test (~$500) filters out most lazy competitors in the German market."
+    },
+    "risks": "Race-to-bottom pricing on Amazon US — the margin lives in EU marketplaces and bundles.",
+    "buyerTip": "420 blade steel vs 301 decides your review score; include finger guard.",
+    "orderBy": "September",
+    "trend": {
+     "query": "vegetable chopper",
+     "geo": "US",
+     "points": [
+      61.0,
+      51.0,
+      37.0,
+      48.0,
+      35.0,
+      0.0,
+      0.0,
+      51.0,
+      0.0,
+      38.0,
+      32.0,
+      47.0,
+      55.0,
+      42.0,
+      58.0,
+      40.0,
+      41.0,
+      41.0,
+      0.0,
+      37.0,
+      0.0,
+      48.0,
+      44.0,
+      47.0,
+      41.0,
+      0.0,
+      68.0,
+      100.0,
+      73.0,
+      49.0
+     ],
+     "momentum": 0.846,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8210.00.00",
+    "general_rate": "3.7%",
+    "heading_general_rates": [
+     "3.7%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "vegetable chopper",
+     "slicer"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 4.22x (worst landed $5.92 vs low retail $25); optimistic 11.71x (best landed $2.99 vs high retail $35).",
+    "First-order goods cash estimate: $4,000 at MOQ 1000 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 多功能切菜器 切丁 · compliance difficulty: low.",
+    "USITC candidate HTS 8210.00.00 general rate 3.7% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "heatless-curler",
+   "headline": "Heatless Curling Set (Hair Tools)",
+   "state": "curated-verified",
+   "score": 3.99,
+   "demand": {
+    "google_rising": {
+     "q": "heatless curls",
+     "v": "tracked",
+     "seed": "Hair Tools"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=heatless+curls"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/heatless-curler"
+    ]
+   },
+   "matched_pick": {
+    "id": "heatless-curler",
+    "name": "Heatless Curling Set",
+    "track": "Hair Tools",
+    "tier": "traffic",
+    "q1688": "无热卷发棒 睡眠卷发",
+    "price1688": [
+     0.8,
+     2
+    ],
+    "priceAlibaba": [
+     1.5,
+     3
+    ],
+    "retailPrice": [
+     12,
+     25
+    ],
+    "spread_range": [
+     6.0,
+     31.2
+    ],
+    "conservative_multiple": 3.99,
+    "optimistic_multiple": 18.52,
+    "worst_landed_usd": 3.01,
+    "first_order_goods_usd": 1000,
+    "moq": 500,
+    "tariffUS_estimate": 0.38,
+    "freight_unit_usd": 0.25,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "GPSR responsible person",
+      "OEKO-TEX on satin is a selling point"
+     ],
+     "difficulty": "low",
+     "note": "Essentially zero certification burden — fastest possible market entry."
+    },
+    "risks": "Ad-competition is far past the saturation threshold — treat as a cash-cow: ride organic content, keep zero ad budget, no new SKU investment. The rising-query mix (trendspy, fetched 2026-08-27) sharpens where that organic content has to land: the single largest rising term is the MISSPELLING \"heartless curls\" (21,350), the second is brand-locked \"kitsch xl heatless curls\" (19,950), and the third is an objection — \"do heatless curls work on curly hair\" (10,200). Read together: the format's demand is being captured by one incumbent brand and by shoppers who cannot spell the category, so an unbranded generic inherits little of it by default.",
+    "buyerTip": "Satin > silk-claims: test colorfastness; dark satin bleeding onto pillowcases is the 1-star pattern. Second, answer the hair-type question on the listing itself — \"does it work on curly hair\" is a top-3 rising query (10,200, 2026-08-27), i.e. the dominant buyer doubt. We take no position on whether it works on any given hair type; the point is that unanswered fit doubt is what converts into returns.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "heatless curls",
+     "geo": "US",
+     "points": [
+      70.0,
+      56.0,
+      54.0,
+      53.0,
+      55.0,
+      0.0,
+      60.0,
+      60.0,
+      73.0,
+      58.0,
+      54.0,
+      51.0,
+      52.0,
+      62.0,
+      66.0,
+      66.0,
+      61.0,
+      59.0,
+      62.0,
+      58.0,
+      71.0,
+      68.0,
+      77.0,
+      96.0,
+      81.0,
+      77.0,
+      79.0,
+      100.0,
+      81.0,
+      70.0
+     ],
+     "momentum": 0.21,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9615.90.60",
+    "general_rate": "11%",
+    "heading_general_rates": [
+     "11%",
+     "14.4¢/gross + 2%",
+     "28.8¢/gross + 4.6%",
+     "5.1%",
+     "5.2%",
+     "5.3%",
+     "8.1%",
+     "9.7¢/gross + 1.3%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "hair curler",
+     "curling"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 3.99x (worst landed $3.01 vs low retail $12); optimistic 18.52x (best landed $1.35 vs high retail $25).",
+    "First-order goods cash estimate: $1,000 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 无热卷发棒 睡眠卷发 · compliance difficulty: low.",
+    "USITC candidate HTS 9615.90.60 general rate 11% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "flip-straw-bottle",
+   "headline": "Flip-Straw Dual-Lid Water Bottle (Drinkware)",
+   "state": "curated-verified",
+   "score": 3.15,
+   "demand": {
+    "google_rising": {
+     "q": "flip straw water bottle",
+     "v": "tracked",
+     "seed": "Drinkware"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=flip+straw+water+bottle"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/flip-straw-bottle"
+    ]
+   },
+   "matched_pick": {
+    "id": "flip-straw-bottle",
+    "name": "Flip-Straw Dual-Lid Water Bottle",
+    "track": "Drinkware",
+    "tier": "traffic",
+    "q1688": "弹跳吸管保温杯 两用",
+    "price1688": [
+     2.5,
+     4.5
+    ],
+    "priceAlibaba": [
+     3.5,
+     6.5
+    ],
+    "retailPrice": [
+     22,
+     40
+    ],
+    "spread_range": [
+     4.9,
+     16.0
+    ],
+    "conservative_multiple": 3.15,
+    "optimistic_multiple": 9.24,
+    "worst_landed_usd": 6.99,
+    "first_order_goods_usd": 2250.0,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.0,
+    "compliance": {
+     "us": [
+      "FDA food contact",
+      "Prop 65 lead-free seal documentation"
+     ],
+     "eu": [
+      "LFGB (Germany)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Design your own bottle silhouette — do not copy Owala's protected trade dress."
+    },
+    "risks": "Riding a successor trend means timing risk both ways — differentiate on silhouette and colorway drops, never clone the incumbent's look (trade-dress exposure). The rising-query mix adds a second caution: shoppers search brands here, so an unbranded generic inherits no search demand from the format itself — budget for the channel (creator/marketplace placement) rather than assuming the trend carries the listing.",
+    "buyerTip": "Leak-proof flip-lock is the review battleground; 24–32oz with a carry loop is the sweet spot.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "flip straw water bottle",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      0.0,
+      68.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      16.0,
+      18.0,
+      27.0,
+      18.0
+     ],
+     "momentum": 4.078,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "3924.10.40",
+    "general_rate": "3.4%",
+    "heading_general_rates": [
+     "3.1%",
+     "3.3%",
+     "3.4%",
+     "5.3%",
+     "6.5%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-05-07",
+    "items": [
+     {
+      "id": 10763,
+      "date": "2026-05-07",
+      "title": "Analemma Water Bottles Recalled Due to Risk of Serious Injury or Death from Laceration and Ingestion Hazards; Imported by New Earth Technolo",
+      "hazard": "The recalled water bottle's inner glass liner can break, posing a risk of serious injury or death from laceration and in",
+      "url": "https://www.cpsc.gov/Recalls/2026/Analemma-Water-Bottles-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Laceration-and-Ingestion-Hazards-Imported-by-New-Earth-Technologies-d-o-o"
+     }
+    ],
+    "keywords": [
+     "water bottle",
+     "tumbler lid"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 3.15x (worst landed $6.99 vs low retail $22); optimistic 9.24x (best landed $4.33 vs high retail $40).",
+    "First-order goods cash estimate: $2,250 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 弹跳吸管保温杯 两用 · compliance difficulty: low.",
+    "USITC candidate HTS 3924.10.40 general rate 3.4% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "vac-consumables",
+   "headline": "Robot-Vacuum Compatible Consumables Kit (Home Cleaning)",
+   "state": "curated-verified",
+   "score": 3.02,
+   "demand": {
+    "google_rising": {
+     "q": "robot vacuum replacement parts",
+     "v": "tracked",
+     "seed": "Home Cleaning"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=robot+vacuum+replacement+parts"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "vac-consumables",
+    "name": "Robot-Vacuum Compatible Consumables Kit",
+    "track": "Home Cleaning",
+    "tier": "traffic",
+    "q1688": "扫地机器人 配件 滤网 拖布",
+    "price1688": [
+     0.7,
+     3.5
+    ],
+    "priceAlibaba": [
+     1.5,
+     5
+    ],
+    "retailPrice": [
+     15,
+     35
+    ],
+    "spread_range": [
+     4.3,
+     50.0
+    ],
+    "conservative_multiple": 3.02,
+    "optimistic_multiple": 28.46,
+    "worst_landed_usd": 4.96,
+    "first_order_goods_usd": 1750.0,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.3,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Compatibility claims are nominative fair use — name the model ('fits Roborock S8'), never use brand logos, and don't clone patented brush geometries."
+    },
+    "risks": "Model-cycle risk: a kit SKU dies when its target model does — spread across the 5 best-selling models and refresh the lineup yearly.",
+    "buyerTip": "HEPA-grade filter claims need a test report; bundle per-model (filters + side brushes + mops + bags) — singles don't convert.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "robot vacuum replacement parts",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      16.0,
+      15.0,
+      23.0,
+      16.0
+     ],
+     "momentum": 6.685,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8508.70.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-07-02",
+    "items": [
+     {
+      "id": 10845,
+      "date": "2026-07-02",
+      "title": "Rowenta Recalls Cordless Vacuum Cleaners Due to Risk of Serious Injury from Fire and Burn Hazards",
+      "hazard": "The recalled lithium-ion battery in the vacuum cleaner can overheat and ignite, posing a risk of serious injury from fir",
+      "url": "https://www.cpsc.gov/Recalls/2026/Rowenta-Recalls-Cordless-Vacuum-Cleaners-Due-to-Risk-of-Serious-Injury-from-fire-and-Burn-Hazards"
+     }
+    ],
+    "keywords": [
+     "vacuum filter",
+     "vacuum cleaner"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 3.02x (worst landed $4.96 vs low retail $15); optimistic 28.46x (best landed $1.23 vs high retail $35).",
+    "First-order goods cash estimate: $1,750 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 扫地机器人 配件 滤网 拖布 · compliance difficulty: low.",
+    "USITC candidate HTS 8508.70.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "massage-gun",
+   "headline": "Mini Massage Gun (Type-C) (Recovery & Wellness)",
+   "state": "curated-verified",
+   "score": 3.01,
+   "demand": {
+    "google_rising": {
+     "q": "mini massage gun",
+     "v": "tracked",
+     "seed": "Recovery & Wellness"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=mini+massage+gun"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/massage-gun"
+    ]
+   },
+   "matched_pick": {
+    "id": "massage-gun",
+    "name": "Mini Massage Gun (Type-C)",
+    "track": "Recovery & Wellness",
+    "tier": "traffic",
+    "q1688": "筋膜枪 迷你",
+    "price1688": [
+     4.9,
+     6.9
+    ],
+    "priceAlibaba": [
+     8,
+     12
+    ],
+    "retailPrice": [
+     30,
+     100
+    ],
+    "spread_range": [
+     4.3,
+     20.4
+    ],
+    "conservative_multiple": 3.01,
+    "optimistic_multiple": 13.66,
+    "worst_landed_usd": 9.98,
+    "first_order_goods_usd": 690.0,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.8,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UN38.3 + MSDS"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Avoid medical claims; 'muscle recovery' phrasing keeps it a wellness product."
+    },
+    "risks": "Saturated on Amazon — viable via TikTok Shop bundles, gift boxes, or B2B corporate gifting, not solo listings.",
+    "buyerTip": "≤45dB noise + 4 heads + branded case; sell the gift box, not the gun.",
+    "orderBy": "September",
+    "trend": {
+     "query": "mini massage gun",
+     "geo": "US",
+     "points": [
+      0.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      29.0,
+      31.0,
+      39.0,
+      29.0
+     ],
+     "momentum": 14.962,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9019.10.60",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "massage gun",
+     "massager"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 3.01x (worst landed $9.98 vs low retail $30); optimistic 13.66x (best landed $7.32 vs high retail $100).",
+    "First-order goods cash estimate: $690 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 筋膜枪 迷你 · compliance difficulty: low.",
+    "USITC candidate HTS 9019.10.60 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "cosmetic-organizer",
+   "headline": "Rotating Clear Cosmetics Organizer (Home Storage)",
+   "state": "curated-verified",
+   "score": 2.58,
+   "demand": {
+    "google_rising": {
+     "q": "makeup organizer",
+     "v": "tracked",
+     "seed": "Home Storage"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=makeup+organizer"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/cosmetic-organizer"
+    ]
+   },
+   "matched_pick": {
+    "id": "cosmetic-organizer",
+    "name": "Rotating Clear Cosmetics Organizer",
+    "track": "Home Storage",
+    "tier": "traffic",
+    "q1688": "化妆品收纳盒 旋转 亚克力",
+    "price1688": [
+     2,
+     4.5
+    ],
+    "priceAlibaba": [
+     3,
+     6
+    ],
+    "retailPrice": [
+     18,
+     35
+    ],
+    "spread_range": [
+     4.0,
+     17.5
+    ],
+    "conservative_multiple": 2.58,
+    "optimistic_multiple": 9.56,
+    "worst_landed_usd": 6.99,
+    "first_order_goods_usd": 2250.0,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.0,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Zero-cert product; packaging quality is the differentiator."
+    },
+    "risks": "Acrylic cracks in transit — drop-test packaging or eat 10% breakage returns.",
+    "buyerTip": "360° rotating + adjustable trays is the winning spec set; film unboxing-quality packaging.",
+    "orderBy": "October",
+    "trend": {
+     "query": "makeup organizer",
+     "geo": "US",
+     "points": [
+      41.0,
+      29.0,
+      30.0,
+      32.0,
+      24.0,
+      100.0,
+      46.0,
+      42.0,
+      30.0,
+      29.0,
+      20.0,
+      27.0,
+      45.0,
+      31.0,
+      41.0,
+      34.0,
+      49.0,
+      37.0,
+      31.0,
+      41.0,
+      34.0,
+      67.0,
+      53.0,
+      61.0,
+      52.0,
+      50.0,
+      54.0,
+      48.0,
+      74.0,
+      47.0
+     ],
+     "momentum": 0.389,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "3924.90.56",
+    "general_rate": "3.4%",
+    "heading_general_rates": [
+     "3.1%",
+     "3.3%",
+     "3.4%",
+     "5.3%",
+     "6.5%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "makeup organizer",
+     "cosmetic organizer"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.58x (worst landed $6.99 vs low retail $18); optimistic 9.56x (best landed $3.66 vs high retail $35).",
+    "First-order goods cash estimate: $2,250 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 化妆品收纳盒 旋转 亚克力 · compliance difficulty: low.",
+    "USITC candidate HTS 3924.90.56 general rate 3.4% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "smart-plug",
+   "headline": "Energy-Metering Smart Plug (Schuko) (Balcony Solar (EU))",
+   "state": "curated-verified",
+   "score": 2.42,
+   "demand": {
+    "google_rising": {
+     "q": "energy monitoring smart plug",
+     "v": "tracked",
+     "seed": "Balcony Solar (EU)"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=energy+monitoring+smart+plug"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/smart-plug"
+    ]
+   },
+   "matched_pick": {
+    "id": "smart-plug",
+    "name": "Energy-Metering Smart Plug (Schuko)",
+    "track": "Balcony Solar (EU)",
+    "tier": "profit",
+    "q1688": "计量插座 WiFi 16A",
+    "price1688": [
+     3.5,
+     6
+    ],
+    "priceAlibaba": [
+     5,
+     9
+    ],
+    "retailPrice": [
+     20,
+     35
+    ],
+    "spread_range": [
+     3.3,
+     10.0
+    ],
+    "conservative_multiple": 2.42,
+    "optimistic_multiple": 7.06,
+    "worst_landed_usd": 8.28,
+    "first_order_goods_usd": 3000,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.3,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "CE-RED",
+      "16A rating certification",
+      "GDPR app note",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Schuko (Type F) plug format targets DE/NL/ES — don't ship US pins to Europe."
+    },
+    "risks": "Cheap relays fail at sustained 16A — this is the burn-hazard recall category; demand cycle-test reports.",
+    "buyerTip": "Matter/Home-Assistant compatibility is the differentiator German forums actually discuss.",
+    "orderBy": "February",
+    "trend": {
+     "query": "energy monitoring smart plug",
+     "geo": "DE",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "momentum": -1.0,
+     "label": "cooling"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8536.69.80",
+    "general_rate": "2.7%",
+    "heading_general_rates": [
+     "2.7%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 2,
+    "latest": "2026-03-26",
+    "items": [
+     {
+      "id": 10676,
+      "date": "2026-03-26",
+      "title": "CCCEI Brand Power Strips Recalled Due to Risk of Serious Injury or Death from Fire; Sold by Middle Way Electronics",
+      "hazard": "The power strips do not contain supplementary overcurrent protection, which creates a risk of fire if the power strips a",
+      "url": "https://www.cpsc.gov/Recalls/2026/CCCEI-Brand-Power-Strips-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Sold-by-Middle-Way-Electronics"
+     },
+     {
+      "id": 10563,
+      "date": "2026-01-15",
+      "title": "HEZI Brand Power Strips Recalled Due to Risk of Serious Injury or Death from Electrocution; Sold by HEZI HOME",
+      "hazard": "The power strips have an ungrounded metal enclosure that poses an electrocution hazard if energized, resulting in seriou",
+      "url": "https://www.cpsc.gov/Recalls/2026/HEZI-Brand-Power-Strips-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Electrocution-Sold-by-HEZI-HOME"
+     }
+    ],
+    "keywords": [
+     "smart plug",
+     "power strip"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.42x (worst landed $8.28 vs low retail $20); optimistic 7.06x (best landed $4.96 vs high retail $35).",
+    "First-order goods cash estimate: $3,000 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 计量插座 WiFi 16A · compliance difficulty: medium.",
+    "USITC candidate HTS 8536.69.80 general rate 2.7% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 2 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "solar-camp-lights",
+   "headline": "Solar Camping String Lights & Lantern (Outdoor & Camping)",
+   "state": "curated-verified",
+   "score": 2.36,
+   "demand": {
+    "google_rising": {
+     "q": "solar camping lights",
+     "v": "tracked",
+     "seed": "Outdoor & Camping"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=solar+camping+lights"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/solar-camp-lights"
+    ]
+   },
+   "matched_pick": {
+    "id": "solar-camp-lights",
+    "name": "Solar Camping String Lights & Lantern",
+    "track": "Outdoor & Camping",
+    "tier": "traffic",
+    "q1688": "太阳能露营灯 灯串",
+    "price1688": [
+     2.5,
+     6
+    ],
+    "priceAlibaba": [
+     4,
+     9
+    ],
+    "retailPrice": [
+     20,
+     40
+    ],
+    "spread_range": [
+     3.3,
+     16.0
+    ],
+    "conservative_multiple": 2.36,
+    "optimistic_multiple": 10.44,
+    "worst_landed_usd": 8.48,
+    "first_order_goods_usd": 3000,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.5,
+    "compliance": {
+     "us": [
+      "FCC (if any wireless)"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "IP65 report",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "LiFePO4 variants ease battery shipping restrictions."
+    },
+    "risks": "Seasonal stranding: unsold September inventory sits until March — but check which hemisphere you are stranding it in. Our own rising-term harvest for this seed (trendspy autocomplete-diff, fetched 2026-08-31) came back with every single suggestion pointing south: the retailers are Bunnings, Kmart, BCF and Anaconda, and the geographies are New Zealand and South Africa. Not one US or European qualifier appeared. Autocomplete is localised and we do not control the harvester's apparent location, so this is a directional read of whose queries dominate the suggestion surface, not a demand measurement — and it carries no rising VALUE, because the related-queries endpoint is quota-walled and this is the fallback source. Read it against the season line above: the months this card tells you not to buy for are exactly the months the visible demand surface is heading into summer.",
+    "buyerTip": "Retractable/spool designs photograph better and cut returns from tangle complaints.",
+    "orderBy": "February — do not overbuy for fall",
+    "trend": {
+     "query": "solar camping lights",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      64.0,
+      51.0,
+      68.0,
+      44.0
+     ],
+     "momentum": 62.661,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9405.41.60",
+    "general_rate": "6%",
+    "heading_general_rates": [
+     "12%",
+     "2.9%",
+     "3.7%",
+     "3.9%",
+     "4.5%",
+     "4.7%",
+     "5.3%",
+     "5.7%",
+     "6%",
+     "7.5%",
+     "7.6%",
+     "8%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-01-15",
+    "items": [
+     {
+      "id": 10557,
+      "date": "2026-01-15",
+      "title": "Energizer Recalls Rechargeable Lanterns Due to Overheating",
+      "hazard": "The lithium-ion batteries installed in the lanterns can overheat, posing a burn hazard to consumers.",
+      "url": "https://www.cpsc.gov/Recalls/2026/Energizer-Recalls-Rechargeable-Lanterns-Due-to-Overheating"
+     }
+    ],
+    "keywords": [
+     "solar light",
+     "string light",
+     "lantern"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.36x (worst landed $8.48 vs low retail $20); optimistic 10.44x (best landed $3.83 vs high retail $40).",
+    "First-order goods cash estimate: $3,000 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 太阳能露营灯 灯串 · compliance difficulty: low.",
+    "USITC candidate HTS 9405.41.60 general rate 6% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "cable-powerbank",
+   "headline": "Built-in-Cable Mini Power Bank (Phone & Charging)",
+   "state": "curated-verified",
+   "score": 2.33,
+   "demand": {
+    "google_rising": {
+     "q": "power bank built in cable",
+     "v": "tracked",
+     "seed": "Phone & Charging"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=power+bank+built+in+cable"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/cable-powerbank"
+    ]
+   },
+   "matched_pick": {
+    "id": "cable-powerbank",
+    "name": "Built-in-Cable Mini Power Bank",
+    "track": "Phone & Charging",
+    "tier": "traffic",
+    "q1688": "自带线充电宝 迷你",
+    "price1688": [
+     4,
+     8
+    ],
+    "priceAlibaba": [
+     6,
+     11
+    ],
+    "retailPrice": [
+     26,
+     50
+    ],
+    "spread_range": [
+     3.2,
+     12.5
+    ],
+    "conservative_multiple": 2.33,
+    "optimistic_multiple": 8.59,
+    "worst_landed_usd": 11.14,
+    "first_order_goods_usd": 4000,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.5,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UN38.3 + MSDS mandatory",
+      "UL 2056 strongly advised"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "GPSR responsible person"
+     ],
+     "difficulty": "high",
+     "note": "Power banks are the #1 CPSC recall category (fire) — 66% of 2025 recalls involved Chinese products, heavily this category. Cell quality is everything."
+    },
+    "risks": "Recall/fire liability: only buy A-grade cells (ATL/BYD/Lishen) with traceable reports; product-liability insurance is not optional.",
+    "buyerTip": "The extra $0.80/unit for branded cells is the cheapest insurance you'll ever buy.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "power bank built in cable",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      55.0,
+      60.0,
+      50.0,
+      29.0
+     ],
+     "momentum": 92.143,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8507.60.00",
+    "general_rate": "3.4%",
+    "heading_general_rates": [
+     "2.5%",
+     "3.4%",
+     "3.5%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 6,
+    "latest": "2026-12-10",
+    "items": [
+     {
+      "id": 11092,
+      "date": "2026-12-10",
+      "title": "Alliance Sports Group Recalls HALO Power Banks Due to Risk of Serious Injury or Death from Fire or Burn Hazards",
+      "hazard": "The power banks’ lithium-ion battery can overheat and ignite, posing a risk of serious injury or death from fire or burn",
+      "url": "https://www.cpsc.gov/Recalls/2027/Alliance-Sports-Group-Recalls-HALO-Power-Banks-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-or-Burn-Hazards"
+     },
+     {
+      "id": 11044,
+      "date": "2026-10-29",
+      "title": "HAIARA Power Banks Recalled Due to Risk of Serious Injury or Death from Fire and Burn Hazards; Sold on Amazon.com by Mitrytech",
+      "hazard": "The power bank’s lithium battery can explode and ignite, posing fire and burn hazards to consumers.",
+      "url": "https://www.cpsc.gov/Recalls/2027/HAIARA-Power-Banks-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards-Sold-on-Amazon-com-by-Mitrytech"
+     },
+     {
+      "id": 11000,
+      "date": "2026-09-24",
+      "title": "NEWDERY Power Banks Recalled Due to Fire and Burn Hazards; Risk of Serious Injury; Sold on Amazon",
+      "hazard": "The lithium-ion battery in the power banks can explode or ignite, posing fire and burn hazards to consumers.",
+      "url": "https://www.cpsc.gov/Recalls/2026/NEWDERY-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Risk-of-Serious-Injury-Sold-on-Amazon"
+     },
+     {
+      "id": 10939,
+      "date": "2026-09-03",
+      "title": "Truststone Group Recalls XO Poppy Power Trip Magnetic Wireless Power Banks Due to Fire and Burn Hazards; Sold Exclusively at TJX and Marshal",
+      "hazard": "The lithium-ion battery in the recalled power banks can overheat and ignite, posing fire and burn hazards to consumers.",
+      "url": "https://www.cpsc.gov/Recalls/2026/Truststone-Group-Recalls-XO-Poppy-Power-Trip-Magnetic-Wireless-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-Exclusively-at-TJX-and-Marshalls-Stores"
+     },
+     {
+      "id": 10833,
+      "date": "2026-06-25",
+      "title": "Super Off-Road Solar Power Banks Recalled Due to Overheating; Imported by Spector & Co.",
+      "hazard": "The solar power bank's lithium-ion battery can swell and overheat, posing a burn hazard to consumers.",
+      "url": "https://www.cpsc.gov/Recalls/2026/Super-Off-Road-Solar-Power-Banks-Recalled-Due-to-Overheating-Imported-by-Spector-Co"
+     }
+    ],
+    "keywords": [
+     "power bank",
+     "portable charger"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.33x (worst landed $11.14 vs low retail $26); optimistic 8.59x (best landed $5.82 vs high retail $50).",
+    "First-order goods cash estimate: $4,000 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 自带线充电宝 迷你 · compliance difficulty: high.",
+    "USITC candidate HTS 8507.60.00 general rate 3.4% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 6 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "led-mask",
+   "headline": "Red-Light LED Therapy Mask (Beauty Devices)",
+   "state": "curated-verified",
+   "score": 2.32,
+   "demand": {
+    "google_rising": {
+     "q": "red light therapy mask",
+     "v": "tracked",
+     "seed": "Beauty Devices"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=red+light+therapy+mask"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/led-mask"
+    ]
+   },
+   "matched_pick": {
+    "id": "led-mask",
+    "name": "Red-Light LED Therapy Mask",
+    "track": "Beauty Devices",
+    "tier": "profit",
+    "q1688": "红光美容面罩 LED",
+    "price1688": [
+     14,
+     28
+    ],
+    "priceAlibaba": [
+     20,
+     38
+    ],
+    "retailPrice": [
+     89,
+     299
+    ],
+    "spread_range": [
+     3.2,
+     21.4
+    ],
+    "conservative_multiple": 2.32,
+    "optimistic_multiple": 15.09,
+    "worst_landed_usd": 38.44,
+    "first_order_goods_usd": 2800,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.2,
+    "compliance": {
+     "us": [
+      "FDA: stay in \"general wellness\" claims territory",
+      "FCC",
+      "UN38.3 + MSDS (battery)"
+     ],
+     "eu": [
+      "CE (LVD/EMC)",
+      "IEC 60601-2-57 photobiological safety report",
+      "GPSR responsible person"
+     ],
+     "difficulty": "high",
+     "note": "The moat cuts both ways: FTC has issued warning letters over red-light claims (2024–25) and Health Canada recalled a mask in 2025. Source only FDA 510(k)-cleared designs with eye protection; keep claims to cleared indications (acne, fine lines)."
+    },
+    "risks": "FTC warning letters and a Health Canada recall hit this category in 2025; $59 uncleared white-labels are crashing the price floor. Overclaiming (fat-loss/anti-aging) is the #1 enforcement trigger; weak LEDs drive refunds.",
+    "buyerTip": "Demand a photobiological safety test report and per-wavelength irradiance data. Ship with goggles.",
+    "orderBy": "August",
+    "trend": {
+     "query": "red light therapy mask",
+     "geo": "US",
+     "points": [
+      11.0,
+      11.0,
+      16.0,
+      12.0,
+      9.0,
+      15.0,
+      12.0,
+      12.0,
+      14.0,
+      9.0,
+      13.0,
+      17.0,
+      19.0,
+      12.0,
+      16.0,
+      15.0,
+      16.0,
+      14.0,
+      11.0,
+      17.0,
+      23.0,
+      30.0,
+      26.0,
+      26.0,
+      28.0,
+      40.0,
+      44.0,
+      54.0,
+      66.0,
+      36.0
+     ],
+     "momentum": 1.801,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9018.20.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "light therapy",
+     "LED mask"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.32x (worst landed $38.44 vs low retail $89); optimistic 15.09x (best landed $19.82 vs high retail $299).",
+    "First-order goods cash estimate: $2,800 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 红光美容面罩 LED · compliance difficulty: high.",
+    "USITC candidate HTS 9018.20.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "blender-bottle",
+   "headline": "Portable Blender Bottle (USB-C) (Kitchen)",
+   "state": "curated-verified",
+   "score": 2.25,
+   "demand": {
+    "google_rising": {
+     "q": "portable blender",
+     "v": "tracked",
+     "seed": "Kitchen"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=portable+blender"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/blender-bottle"
+    ]
+   },
+   "matched_pick": {
+    "id": "blender-bottle",
+    "name": "Portable Blender Bottle (USB-C)",
+    "track": "Kitchen",
+    "tier": "traffic",
+    "q1688": "便携榨汁杯 无线",
+    "price1688": [
+     3.2,
+     6
+    ],
+    "priceAlibaba": [
+     4.5,
+     8.5
+    ],
+    "retailPrice": [
+     20,
+     35
+    ],
+    "spread_range": [
+     3.3,
+     10.9
+    ],
+    "conservative_multiple": 2.25,
+    "optimistic_multiple": 6.78,
+    "worst_landed_usd": 8.88,
+    "first_order_goods_usd": 3000,
+    "moq": 500,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.9,
+    "compliance": {
+     "us": [
+      "FDA food contact",
+      "FCC",
+      "UN38.3 + MSDS"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "LFGB for Germany",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Blade-lock safety interlock documentation prevents the obvious liability."
+    },
+    "risks": "Weak motors that stall on frozen fruit are the #1 refund driver — spec ≥1500mAh and test with ice.",
+    "buyerTip": "Pastel colorways outsell dark 3:1; sell the 'gym + office' two-bottle bundle.",
+    "orderBy": "November for Jan",
+    "trend": {
+     "query": "portable blender",
+     "geo": "US",
+     "points": [
+      41.0,
+      33.0,
+      30.0,
+      23.0,
+      29.0,
+      100.0,
+      34.0,
+      39.0,
+      20.0,
+      32.0,
+      45.0,
+      24.0,
+      39.0,
+      26.0,
+      33.0,
+      39.0,
+      36.0,
+      21.0,
+      52.0,
+      21.0,
+      32.0,
+      44.0,
+      29.0,
+      49.0,
+      33.0,
+      23.0,
+      39.0,
+      38.0,
+      48.0,
+      39.0
+     ],
+     "momentum": 0.282,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.40.00",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-12-10",
+    "items": [
+     {
+      "id": 11089,
+      "date": "2026-12-10",
+      "title": "Capital Brands Recalls About 31.5 Million Nutribullet 600 and 900 Series Blenders Due to Laceration and Burn Hazards",
+      "hazard": "The recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the ",
+      "url": "https://www.cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards"
+     }
+    ],
+    "keywords": [
+     "portable blender",
+     "blender"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.25x (worst landed $8.88 vs low retail $20); optimistic 6.78x (best landed $5.16 vs high retail $35).",
+    "First-order goods cash estimate: $3,000 at MOQ 500 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 便携榨汁杯 无线 · compliance difficulty: low.",
+    "USITC candidate HTS 8509.40.00 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "bottle-warmer",
+   "headline": "Portable USB-C Bottle Warmer (Baby Care)",
+   "state": "curated-verified",
+   "score": 2.24,
+   "demand": {
+    "google_rising": {
+     "q": "portable bottle warmer",
+     "v": "tracked",
+     "seed": "Baby Care"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=portable+bottle+warmer"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "bottle-warmer",
+    "name": "Portable USB-C Bottle Warmer",
+    "track": "Baby Care",
+    "tier": "traffic",
+    "q1688": "便携暖奶器 无线",
+    "price1688": [
+     6,
+     12.5
+    ],
+    "priceAlibaba": [
+     9,
+     18
+    ],
+    "retailPrice": [
+     39,
+     69
+    ],
+    "spread_range": [
+     3.1,
+     11.5
+    ],
+    "conservative_multiple": 2.24,
+    "optimistic_multiple": 7.86,
+    "worst_landed_usd": 17.43,
+    "first_order_goods_usd": 2500.0,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.8,
+    "compliance": {
+     "us": [
+      "FDA food contact",
+      "FCC",
+      "UN38.3 + MSDS"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "LFGB",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Baby category = zero tolerance: overheat cutoff documentation and temperature-accuracy tests are mandatory. Avoid WiFi baby monitors entirely (privacy politics)."
+    },
+    "risks": "Temperature accuracy ±2°C is the review line; anything that overheats formula ends the brand — inspect every batch.",
+    "buyerTip": "Sell the diaper-bag use case (car trips, night feeds); leather-look sleeve variants command premium.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "portable bottle warmer",
+     "geo": "US",
+     "points": [
+      71.0,
+      0.0,
+      54.0,
+      47.0,
+      0.0,
+      0.0,
+      72.0,
+      0.0,
+      66.0,
+      88.0,
+      0.0,
+      51.0,
+      69.0,
+      0.0,
+      0.0,
+      0.0,
+      75.0,
+      0.0,
+      0.0,
+      0.0,
+      75.0,
+      62.0,
+      60.0,
+      69.0,
+      65.0,
+      63.0,
+      53.0,
+      50.0,
+      61.0,
+      44.0
+     ],
+     "momentum": 0.49,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8516.79.00",
+    "general_rate": "2.7%",
+    "heading_general_rates": [
+     "2%",
+     "2.7%",
+     "2.8%",
+     "3.7%",
+     "3.9%",
+     "5.3%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-06-04",
+    "items": [
+     {
+      "id": 10803,
+      "date": "2026-06-04",
+      "title": "TOMY Recalls Boon NURSH 8 oz Reusable Baby Bottles Due to Choking Hazard; Sold at Walmart",
+      "hazard": "The hard plastic outer shell can bubble or partially peel off, resulting in loose pieces of film-like plastic that pose ",
+      "url": "https://www.cpsc.gov/Recalls/2026/TOMY-Recalls-Boon-NURSH-8-oz-Reusable-Baby-Bottles-Due-to-Choking-Hazard-Sold-at-Walmart"
+     }
+    ],
+    "keywords": [
+     "bottle warmer",
+     "baby bottle"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.24x (worst landed $17.43 vs low retail $39); optimistic 7.86x (best landed $8.78 vs high retail $69).",
+    "First-order goods cash estimate: $2,500 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 便携暖奶器 无线 · compliance difficulty: medium.",
+    "USITC candidate HTS 8516.79.00 general rate 2.7% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "pet-fountain",
+   "headline": "Wireless-Pump Pet Water Fountain (Smart Pet)",
+   "state": "curated-verified",
+   "score": 2.23,
+   "demand": {
+    "google_rising": {
+     "q": "pet water fountain",
+     "v": "tracked",
+     "seed": "Smart Pet"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=pet+water+fountain"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/pet-fountain"
+    ]
+   },
+   "matched_pick": {
+    "id": "pet-fountain",
+    "name": "Wireless-Pump Pet Water Fountain",
+    "track": "Smart Pet",
+    "tier": "profit",
+    "q1688": "宠物饮水机 无线水泵",
+    "price1688": [
+     4.5,
+     9
+    ],
+    "priceAlibaba": [
+     6,
+     12
+    ],
+    "retailPrice": [
+     30,
+     60
+    ],
+    "spread_range": [
+     3.3,
+     13.3
+    ],
+    "conservative_multiple": 2.23,
+    "optimistic_multiple": 8.01,
+    "worst_landed_usd": 13.47,
+    "first_order_goods_usd": 2700,
+    "moq": 300,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.5,
+    "compliance": {
+     "us": [
+      "FCC",
+      "FDA food-contact materials"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Low-friction category — one of the easiest profitable entries."
+    },
+    "risks": "Pump noise >30dB and pump-in-water cleaning pain are the review killers — wireless pump solves both.",
+    "buyerTip": "Private-label the filters — that's where durable margin lives. Verify 2L+ capacity.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "pet water fountain",
+     "geo": "US",
+     "points": [
+      77.0,
+      48.0,
+      0.0,
+      72.0,
+      49.0,
+      0.0,
+      37.0,
+      90.0,
+      61.0,
+      32.0,
+      42.0,
+      54.0,
+      62.0,
+      56.0,
+      48.0,
+      58.0,
+      71.0,
+      51.0,
+      55.0,
+      57.0,
+      45.0,
+      40.0,
+      48.0,
+      58.0,
+      55.0,
+      59.0,
+      44.0,
+      47.0,
+      60.0,
+      44.0
+     ],
+     "momentum": -0.077,
+     "label": "stable"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "pet fountain",
+     "water fountain"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.23x (worst landed $13.47 vs low retail $30); optimistic 8.01x (best landed $7.49 vs high retail $60).",
+    "First-order goods cash estimate: $2,700 at MOQ 300 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 宠物饮水机 无线水泵 · compliance difficulty: low.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "tea-set",
+   "headline": "Travel Gongfu Tea Set (Tea Culture)",
+   "state": "curated-verified",
+   "score": 2.04,
+   "demand": {
+    "google_rising": {
+     "q": "gongfu tea set",
+     "v": "tracked",
+     "seed": "Tea Culture"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=gongfu+tea+set"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "tea-set",
+    "name": "Travel Gongfu Tea Set",
+    "track": "Tea Culture",
+    "tier": "identity",
+    "q1688": "旅行茶具 快客杯 套装",
+    "price1688": [
+     5,
+     12
+    ],
+    "priceAlibaba": [
+     8,
+     18
+    ],
+    "retailPrice": [
+     35,
+     80
+    ],
+    "spread_range": [
+     2.9,
+     16.0
+    ],
+    "conservative_multiple": 2.04,
+    "optimistic_multiple": 10.19,
+    "worst_landed_usd": 17.16,
+    "first_order_goods_usd": 2400,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.2,
+    "compliance": {
+     "us": [
+      "FDA food contact (ceramic lead/cadmium limits!)"
+     ],
+     "eu": [
+      "EU 84/500/EEC ceramic migration limits",
+      "LFGB for Germany",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Ceramic lead/cadmium migration tests are non-negotiable — glaze failures are an import-refusal classic."
+    },
+    "risks": "Breakage in transit — insist on molded-foam packaging and drop-test certification of the shipping box.",
+    "buyerTip": "Bundle a cold-brew oolong sampler — consumable attach turns a one-time gift into a repeat customer.",
+    "orderBy": "August for Q4",
+    "trend": {
+     "query": "gongfu tea set",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      77.0,
+      76.0,
+      57.0
+     ],
+     "momentum": 57.448,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "6912.00.48",
+    "general_rate": "9.8%",
+    "heading_general_rates": [
+     "0.7%",
+     "10%",
+     "28%",
+     "3.9%",
+     "4.5%",
+     "6%",
+     "9.8%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "tea set",
+     "teapot",
+     "ceramic mug"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 2.04x (worst landed $17.16 vs low retail $35); optimistic 10.19x (best landed $7.85 vs high retail $80).",
+    "First-order goods cash estimate: $2,400 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 旅行茶具 快客杯 套装 · compliance difficulty: medium.",
+    "USITC candidate HTS 6912.00.48 general rate 9.8% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "hair-dryer",
+   "headline": "High-Speed Ionic Hair Dryer (Hair Tools)",
+   "state": "curated-verified",
+   "score": 1.95,
+   "demand": {
+    "google_rising": {
+     "q": "high speed hair dryer",
+     "v": "tracked",
+     "seed": "Hair Tools"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=high+speed+hair+dryer"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/hair-dryer"
+    ]
+   },
+   "matched_pick": {
+    "id": "hair-dryer",
+    "name": "High-Speed Ionic Hair Dryer",
+    "track": "Hair Tools",
+    "tier": "traffic",
+    "q1688": "高速吹风机 负离子",
+    "price1688": [
+     12,
+     22
+    ],
+    "priceAlibaba": [
+     16,
+     30
+    ],
+    "retailPrice": [
+     60,
+     150
+    ],
+    "spread_range": [
+     2.7,
+     12.5
+    ],
+    "conservative_multiple": 1.95,
+    "optimistic_multiple": 8.59,
+    "worst_landed_usd": 30.76,
+    "first_order_goods_usd": 4400,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.5,
+    "compliance": {
+     "us": [
+      "UL/ETL mandatory (immersion-protection plug)",
+      "FCC"
+     ],
+     "eu": [
+      "CE (LVD/EMC)",
+      "UK plug variant for TikTok Shop UK",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "US hair dryers legally require immersion-protection (ALCI) plugs — many factory quotes omit this."
+    },
+    "risks": "Motor noise >60dB and burnt-smell QC failures dominate bad reviews — third-party inspection every batch ($200–350/day, worth it).",
+    "buyerTip": "Magnetic attachments + display screen justify the premium band; verify real motor RPM.",
+    "orderBy": "August for Q4",
+    "trend": {
+     "query": "high speed hair dryer",
+     "geo": "US",
+     "points": [
+      0.0,
+      91.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      28.0,
+      21.0,
+      30.0,
+      19.0
+     ],
+     "momentum": 6.164,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8516.31.00",
+    "general_rate": "3.9%",
+    "heading_general_rates": [
+     "2%",
+     "2.7%",
+     "2.8%",
+     "3.7%",
+     "3.9%",
+     "5.3%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 3,
+    "latest": "2026-12-03",
+    "items": [
+     {
+      "id": 11083,
+      "date": "2026-12-03",
+      "title": "Yucenan Recalls Sonew Hair Dryers Due to Risk of Serious Injury or Death from Shock and Electrocution; Violate Federal Regulations for Haird",
+      "hazard": "The recalled hair dryer brushes are in violation of federal regulations for hair dryers as they lack an integrated immer",
+      "url": "https://www.cpsc.gov/Recalls/2027/Yucenan-Recalls-Sonew-Hair-Dryers-Due-To-Risk-of-Serious-Injury-or-Death-from-Shock-and-Electrocution-Violate-Federal-Regulations-for-Hairdryers"
+     },
+     {
+      "id": 10967,
+      "date": "2026-09-10",
+      "title": "Guang Zhou Recalls Wantefully Hair Dryer Brushes Due to Risk of Serious Injury or Death from Electrocution, Shock and Burn Hazards; Violate ",
+      "hazard": "The recalled hair dryer brushes are in violation of federal regulations for hair dryers as they lack an integrated immer",
+      "url": "https://www.cpsc.gov/Recalls/2026/Guang-Zhou-Recalls-Wantefully-Hair-Dryer-Brushes-Due-to-Risk-of-Serious-Injury-or-Death-from-Electrocution-Shock-and-Burn-Hazards-Violate-Federal-Regulations"
+     },
+     {
+      "id": 10971,
+      "date": "2026-09-10",
+      "title": "Junkins Recalls DHASUWT Hair Dryer Brushes Due to Risk of Serious Injury or Death from Electrocution, and Shock Hazards; Violate Federal Reg",
+      "hazard": "The recalled hair dryer brushes lack an integrated immersion protection device, which presents a substantial product haz",
+      "url": "https://www.cpsc.gov/Recalls/2026/Junkins-Recalls-DHASUWT-Hair-Dryer-Brushes-Due-to-Risk-of-Serious-Injury-or-Death-from-Electrocution-and-Shock-Hazards-Violate-Federal-Regulations-Smoking-and-Fire-Hazards"
+     }
+    ],
+    "keywords": [
+     "hair dryer"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.95x (worst landed $30.76 vs low retail $60); optimistic 8.59x (best landed $17.46 vs high retail $150).",
+    "First-order goods cash estimate: $4,400 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 高速吹风机 负离子 · compliance difficulty: medium.",
+    "USITC candidate HTS 8516.31.00 general rate 3.9% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 3 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "leg-boots",
+   "headline": "Air-Compression Leg Recovery Boots (Recovery & Wellness)",
+   "state": "curated-verified",
+   "score": 1.93,
+   "demand": {
+    "google_rising": {
+     "q": "leg compression boots",
+     "v": "tracked",
+     "seed": "Recovery & Wellness"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=leg+compression+boots"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/leg-boots"
+    ]
+   },
+   "matched_pick": {
+    "id": "leg-boots",
+    "name": "Air-Compression Leg Recovery Boots",
+    "track": "Recovery & Wellness",
+    "tier": "traffic",
+    "q1688": "气压腿部按摩 恢复靴",
+    "price1688": [
+     25,
+     45
+    ],
+    "priceAlibaba": [
+     35,
+     60
+    ],
+    "retailPrice": [
+     120,
+     250
+    ],
+    "spread_range": [
+     2.7,
+     10.0
+    ],
+    "conservative_multiple": 1.93,
+    "optimistic_multiple": 7.05,
+    "worst_landed_usd": 62.05,
+    "first_order_goods_usd": 4500,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.2,
+    "compliance": {
+     "us": [
+      "FDA general-wellness positioning",
+      "FCC"
+     ],
+     "eu": [
+      "CE",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Same claims discipline as LED masks — recovery, not therapy."
+    },
+    "risks": "Sizing/fit returns — offer XL calf option; pressure-accuracy QC matters. Second risk, from first-party trend data (trendspy rising related queries on the seed \"leg compression boots\", fetched 2026-08-30): demand under this seed is not converging on boots. The largest rising query by a wide margin is \"best leg compression sleeves\" (50,350) — a structurally cheaper adjacent format with no pump, no power and no FDA-adjacent claims surface — and the second is a brand-and-model term, \"therabody jetboots prime\" (5,250). Generic unbranded rising terms are an order of magnitude smaller (\"quinear leg compression\" 120, \"therabody leg compression\" 50). Read together: shoppers arriving in this category are splitting toward a cheaper product class or toward one incumbent brand by name, so an unbranded boot inherits little of that traffic by default.",
+    "buyerTip": "Marathon-training Facebook groups and run clubs are the underpriced ad channel. On the listing itself, answer the comparison the demand data says buyers are actually running — boots vs sleeves — instead of assuming they arrived wanting boots: \"best leg compression sleeves\" is the #1 rising query on this seed (50,350, trendspy 2026-08-30) and outweighs every generic boot term by two orders of magnitude. We take no position on which format recovers better; the point is that an unanswered format question is a bounce, and the boot has to earn the upgrade rather than assume it.",
+    "orderBy": "October",
+    "trend": {
+     "query": "leg compression boots",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      57.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      60.0,
+      0.0,
+      0.0,
+      58.0,
+      0.0,
+      0.0,
+      70.0,
+      56.0,
+      0.0,
+      64.0,
+      0.0,
+      0.0,
+      0.0,
+      86.0,
+      52.0,
+      55.0,
+      77.0,
+      41.0
+     ],
+     "momentum": 2.715,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9019.10.60",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-12-10",
+    "items": [
+     {
+      "id": 11096,
+      "date": "2026-12-10",
+      "title": "Bestway Recalls Certain Bestway and Coleman Above-Ground Pools with Compression Straps Due to Drowning Hazard",
+      "hazard": "The compression strap that runs on the inside of the vertical support legs may create a foothold in some circumstances, ",
+      "url": "https://www.cpsc.gov/Recalls/2027/Bestway-Recalls-Certain-Bestway-and-Coleman-Above-Ground-Pools-with-Compression-Straps-Due-to-Drowning-Hazard"
+     }
+    ],
+    "keywords": [
+     "compression",
+     "leg massager"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.93x (worst landed $62.05 vs low retail $120); optimistic 7.05x (best landed $35.45 vs high retail $250).",
+    "First-order goods cash estimate: $4,500 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 气压腿部按摩 恢复靴 · compliance difficulty: medium.",
+    "USITC candidate HTS 9019.10.60 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "spin-scrubber",
+   "headline": "Cordless Electric Spin Scrubber (Home Cleaning)",
+   "state": "curated-verified",
+   "score": 1.9,
+   "demand": {
+    "google_rising": {
+     "q": "electric spin scrubber",
+     "v": "tracked",
+     "seed": "Home Cleaning"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=electric+spin+scrubber"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/spin-scrubber"
+    ]
+   },
+   "matched_pick": {
+    "id": "spin-scrubber",
+    "name": "Cordless Electric Spin Scrubber",
+    "track": "Home Cleaning",
+    "tier": "traffic",
+    "q1688": "电动清洁刷 无线 长柄",
+    "price1688": [
+     6,
+     11
+    ],
+    "priceAlibaba": [
+     8,
+     15
+    ],
+    "retailPrice": [
+     30,
+     50
+    ],
+    "spread_range": [
+     2.7,
+     8.3
+    ],
+    "conservative_multiple": 1.9,
+    "optimistic_multiple": 5.45,
+    "worst_landed_usd": 15.83,
+    "first_order_goods_usd": 3300,
+    "moq": 300,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 1.2,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UN38.3 + MSDS"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "IPX5+ waterproofing report matters — it lives in showers."
+    },
+    "risks": "Torque fade after 3 months is the review killer — verify motor spec, not just RPM claims.",
+    "buyerTip": "Extendable handle + 4 heads minimum; pastel colorways outperform.",
+    "orderBy": "October for Jan peak",
+    "trend": {
+     "query": "electric spin scrubber",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      81.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      34.0,
+      36.0,
+      45.0,
+      23.0
+     ],
+     "momentum": 8.75,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "spin scrubber",
+     "electric scrubber"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.9x (worst landed $15.83 vs low retail $30); optimistic 5.45x (best landed $9.18 vs high retail $50).",
+    "First-order goods cash estimate: $3,300 at MOQ 300 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 电动清洁刷 无线 长柄 · compliance difficulty: low.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "panku-shirt",
+   "headline": "New-Chinese Frog-Button Shirt (New Chinese Style)",
+   "state": "curated-verified",
+   "score": 1.89,
+   "demand": {
+    "google_rising": {
+     "q": "chinese style shirt",
+     "v": "tracked",
+     "seed": "New Chinese Style"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=chinese+style+shirt"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "panku-shirt",
+    "name": "New-Chinese Frog-Button Shirt",
+    "track": "New Chinese Style",
+    "tier": "identity",
+    "q1688": "新中式 盘扣衬衫",
+    "price1688": [
+     5,
+     11
+    ],
+    "priceAlibaba": [
+     8,
+     16
+    ],
+    "retailPrice": [
+     30,
+     70
+    ],
+    "spread_range": [
+     2.7,
+     14.0
+    ],
+    "conservative_multiple": 1.89,
+    "optimistic_multiple": 9.33,
+    "worst_landed_usd": 15.9,
+    "first_order_goods_usd": 1100,
+    "moq": 100,
+    "tariffUS_estimate": 0.4,
+    "freight_unit_usd": 0.5,
+    "compliance": {
+     "us": [
+      "FTC fiber labeling"
+     ],
+     "eu": [
+      "Textile labeling",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Sell the craft story (frog buttons, jacquard) — that's the moat against Shein knockoffs."
+    },
+    "risks": "Domestic 'guochao' logo-print hype is cooling — stock the wearable daily pieces, not costume items.",
+    "buyerTip": "Linen-cotton blends for Western sizing; offer a size chart in inches — most factories won't.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "chinese style shirt",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      42.0
+     ],
+     "momentum": 20.88,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "6206.40.30",
+    "general_rate": "26.9%",
+    "heading_general_rates": [
+     "11.3%",
+     "15.4%",
+     "17%",
+     "26.9%",
+     "3.5%",
+     "4%",
+     "56.3¢/kg + 14.3%",
+     "6.7%",
+     "6.9%",
+     "7.1%",
+     "8.5%",
+     "9%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "blouse",
+     "button-down shirt"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.89x (worst landed $15.9 vs low retail $30); optimistic 9.33x (best landed $7.5 vs high retail $70).",
+    "First-order goods cash estimate: $1,100 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 新中式 盘扣衬衫 · compliance difficulty: low.",
+    "USITC candidate HTS 6206.40.30 general rate 26.9% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "litter-box",
+   "headline": "Self-Cleaning Smart Litter Box (Smart Pet)",
+   "state": "curated-verified",
+   "score": 1.86,
+   "demand": {
+    "google_rising": {
+     "q": "self cleaning litter box",
+     "v": "tracked",
+     "seed": "Smart Pet"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=self+cleaning+litter+box"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/litter-box"
+    ]
+   },
+   "matched_pick": {
+    "id": "litter-box",
+    "name": "Self-Cleaning Smart Litter Box",
+    "track": "Smart Pet",
+    "tier": "profit",
+    "q1688": "智能猫砂盆 自动",
+    "price1688": [
+     60,
+     95
+    ],
+    "priceAlibaba": [
+     80,
+     130
+    ],
+    "retailPrice": [
+     250,
+     500
+    ],
+    "spread_range": [
+     2.6,
+     8.3
+    ],
+    "conservative_multiple": 1.86,
+    "optimistic_multiple": 5.69,
+    "worst_landed_usd": 134.35,
+    "first_order_goods_usd": 4750,
+    "moq": 50,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 8.0,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UL component report recommended"
+     ],
+     "eu": [
+      "CE (LVD/EMC/Machinery safety)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Pinch-protection sensor documentation is a must — past recalls in this category."
+    },
+    "risks": "Cheap vertical-wheel and swing-scoop designs killed cats in 2024–25 (a $3M lawsuit followed; PETA called for boycotts). Only the horizontal-drum architecture has a 20-year clean safety record — never source the vertical/scoop formats.",
+    "buyerTip": "Horizontal drum + redundant sensors (weight + IR + anti-pinch reversal) + OTA firmware only. Put the safety mechanism front-and-center in the listing — it converts.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "self cleaning litter box",
+     "geo": "US",
+     "points": [
+      58.0,
+      36.0,
+      32.0,
+      39.0,
+      37.0,
+      79.0,
+      38.0,
+      61.0,
+      30.0,
+      47.0,
+      42.0,
+      36.0,
+      66.0,
+      42.0,
+      41.0,
+      47.0,
+      42.0,
+      45.0,
+      42.0,
+      40.0,
+      52.0,
+      70.0,
+      46.0,
+      35.0,
+      45.0,
+      60.0,
+      51.0,
+      54.0,
+      71.0,
+      43.0
+     ],
+     "momentum": 0.26,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "litter box"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.86x (worst landed $134.35 vs low retail $250); optimistic 5.69x (best landed $87.8 vs high retail $500).",
+    "First-order goods cash estimate: $4,750 at MOQ 50 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 智能猫砂盆 自动 · compliance difficulty: medium.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "pet-feeder",
+   "headline": "Smart Pet Feeder with Camera (Smart Pet)",
+   "state": "curated-verified",
+   "score": 1.74,
+   "demand": {
+    "google_rising": {
+     "q": "automatic pet feeder camera",
+     "v": "tracked",
+     "seed": "Smart Pet"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=automatic+pet+feeder+camera"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/pet-feeder"
+    ]
+   },
+   "matched_pick": {
+    "id": "pet-feeder",
+    "name": "Smart Pet Feeder with Camera",
+    "track": "Smart Pet",
+    "tier": "profit",
+    "q1688": "宠物自动喂食器 摄像头",
+    "price1688": [
+     14,
+     24
+    ],
+    "priceAlibaba": [
+     18,
+     32
+    ],
+    "retailPrice": [
+     60,
+     120
+    ],
+    "spread_range": [
+     2.5,
+     8.6
+    ],
+    "conservative_multiple": 1.74,
+    "optimistic_multiple": 5.68,
+    "worst_landed_usd": 34.42,
+    "first_order_goods_usd": 4800,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.5,
+    "compliance": {
+     "us": [
+      "FCC ID (WiFi)",
+      "FDA food-contact hopper"
+     ],
+     "eu": [
+      "CE-RED",
+      "GDPR-compliant app + EU data hosting",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "The app is half the product — demand white-label app with EN/DE/FR localization."
+    },
+    "risks": "App abandonment by the OEM bricks the product — contract app maintenance terms up front.",
+    "buyerTip": "2.4GHz-only WiFi chips cause most 1-star setup reviews — pay for dual-band.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "automatic pet feeder camera",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.0,
+      8.0,
+      0.0,
+      6.0
+     ],
+     "momentum": 19.816,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "pet feeder",
+     "automatic feeder"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.74x (worst landed $34.42 vs low retail $60); optimistic 5.68x (best landed $21.12 vs high retail $120).",
+    "First-order goods cash estimate: $4,800 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 宠物自动喂食器 摄像头 · compliance difficulty: medium.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "moon-chair",
+   "headline": "Ultralight Camping Moon Chair (Outdoor & Camping)",
+   "state": "curated-verified",
+   "score": 1.68,
+   "demand": {
+    "google_rising": {
+     "q": "camping moon chair",
+     "v": "tracked",
+     "seed": "Outdoor & Camping"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=camping+moon+chair"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/moon-chair"
+    ]
+   },
+   "matched_pick": {
+    "id": "moon-chair",
+    "name": "Ultralight Camping Moon Chair",
+    "track": "Outdoor & Camping",
+    "tier": "traffic",
+    "q1688": "月亮椅 超轻 铝合金",
+    "price1688": [
+     9,
+     16
+    ],
+    "priceAlibaba": [
+     12,
+     22
+    ],
+    "retailPrice": [
+     40,
+     70
+    ],
+    "spread_range": [
+     2.5,
+     7.8
+    ],
+    "conservative_multiple": 1.68,
+    "optimistic_multiple": 4.84,
+    "worst_landed_usd": 23.78,
+    "first_order_goods_usd": 4800,
+    "moq": 300,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.5,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "CE general safety",
+      "REACH (fabric coatings)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Load-rating documentation is the one paper that matters."
+    },
+    "risks": "Claimed 330lb ratings often fail real tests — break one yourself before the PO.",
+    "buyerTip": "7075 aluminum + ≤4.4lb packed + ≥330lb verified: hit all three or reviews will find you.",
+    "orderBy": "December–January",
+    "trend": {
+     "query": "camping moon chair",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "momentum": null,
+     "label": "unknown"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9401.79.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "camping chair",
+     "folding chair"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.68x (worst landed $23.78 vs low retail $40); optimistic 4.84x (best landed $14.47 vs high retail $70).",
+    "First-order goods cash estimate: $4,800 at MOQ 300 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 月亮椅 超轻 铝合金 · compliance difficulty: low.",
+    "USITC candidate HTS 9401.79.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "pill-organizer",
+   "headline": "Smart Reminder Pill Organizer (Silver Economy)",
+   "state": "curated-verified",
+   "score": 1.66,
+   "demand": {
+    "google_rising": {
+     "q": "smart pill organizer",
+     "v": "tracked",
+     "seed": "Silver Economy"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=smart+pill+organizer"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "pill-organizer",
+    "name": "Smart Reminder Pill Organizer",
+    "track": "Silver Economy",
+    "tier": "traffic",
+    "q1688": "智能药盒 定时提醒",
+    "price1688": [
+     3.5,
+     11
+    ],
+    "priceAlibaba": [
+     5,
+     15
+    ],
+    "retailPrice": [
+     25,
+     60
+    ],
+    "spread_range": [
+     2.3,
+     17.1
+    ],
+    "conservative_multiple": 1.66,
+    "optimistic_multiple": 11.86,
+    "worst_landed_usd": 15.03,
+    "first_order_goods_usd": 3300,
+    "moq": 300,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.4,
+    "compliance": {
+     "us": [
+      "FCC (if BLE)",
+      "not a medical device if it only reminds"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Keep it a reminder gadget — dose-dispensing claims cross into medical-device territory."
+    },
+    "risks": "App-dependent models churn — standalone alarm versions have fewer returns and no software liability.",
+    "buyerTip": "Large-print weekday labels and a loud alarm beat app features for the actual end user.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "smart pill organizer",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "momentum": null,
+     "label": "unknown"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "3924.90.56",
+    "general_rate": "3.4%",
+    "heading_general_rates": [
+     "3.1%",
+     "3.3%",
+     "3.4%",
+     "5.3%",
+     "6.5%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "pill organizer",
+     "pill dispenser"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.66x (worst landed $15.03 vs low retail $25); optimistic 11.86x (best landed $5.06 vs high retail $60).",
+    "First-order goods cash estimate: $3,300 at MOQ 300 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 智能药盒 定时提醒 · compliance difficulty: low.",
+    "USITC candidate HTS 3924.90.56 general rate 3.4% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "pruning-set",
+   "headline": "Cordless Pruning Shears + Mini Saw Set (Garden & DIY)",
+   "state": "curated-verified",
+   "score": 1.58,
+   "demand": {
+    "google_rising": {
+     "q": "electric pruning shears",
+     "v": "tracked",
+     "seed": "Garden & DIY"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=electric+pruning+shears"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "pruning-set",
+    "name": "Cordless Pruning Shears + Mini Saw Set",
+    "track": "Garden & DIY",
+    "tier": "traffic",
+    "q1688": "电动修枝剪 迷你锯 套装",
+    "price1688": [
+     17,
+     36
+    ],
+    "priceAlibaba": [
+     25,
+     50
+    ],
+    "retailPrice": [
+     79,
+     159
+    ],
+    "spread_range": [
+     2.2,
+     9.4
+    ],
+    "conservative_multiple": 1.58,
+    "optimistic_multiple": 6.46,
+    "worst_landed_usd": 49.88,
+    "first_order_goods_usd": 7200,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.0,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UN38.3 + MSDS",
+      "UL 62841 advised"
+     ],
+     "eu": [
+      "CE (Machinery + LVD)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Blade-guard interlock documentation matters — finger injuries drive both returns and liability."
+    },
+    "risks": "Mini chainsaws are a $30–40 white-label bloodbath with battery-spec fraud rampant — the shared-battery SET is the differentiation, not the saw alone.",
+    "buyerTip": "Test claimed amp-hours yourself; include two batteries — 'always one charging' is the review phrase that sells.",
+    "orderBy": "December",
+    "trend": {
+     "query": "electric pruning shears",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      7.0,
+      7.0,
+      13.0,
+      7.0
+     ],
+     "momentum": 2.466,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8467.29.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "1.7%",
+     "4.5%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "pruning",
+     "chainsaw",
+     "mini saw"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.58x (worst landed $49.88 vs low retail $79); optimistic 6.46x (best landed $24.61 vs high retail $159).",
+    "First-order goods cash estimate: $7,200 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 电动修枝剪 迷你锯 套装 · compliance difficulty: medium.",
+    "USITC candidate HTS 8467.29.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "carpet-cleaner",
+   "headline": "Portable Carpet & Upholstery Cleaner (Home Cleaning)",
+   "state": "curated-verified",
+   "score": 1.57,
+   "demand": {
+    "google_rising": {
+     "q": "portable carpet cleaner",
+     "v": "tracked",
+     "seed": "Home Cleaning"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=portable+carpet+cleaner"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/carpet-cleaner"
+    ]
+   },
+   "matched_pick": {
+    "id": "carpet-cleaner",
+    "name": "Portable Carpet & Upholstery Cleaner",
+    "track": "Home Cleaning",
+    "tier": "traffic",
+    "q1688": "布艺清洗机 手持 喷抽",
+    "price1688": [
+     28,
+     45
+    ],
+    "priceAlibaba": [
+     38,
+     60
+    ],
+    "retailPrice": [
+     100,
+     160
+    ],
+    "spread_range": [
+     2.2,
+     5.7
+    ],
+    "conservative_multiple": 1.57,
+    "optimistic_multiple": 3.88,
+    "worst_landed_usd": 63.85,
+    "first_order_goods_usd": 4500,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 4.0,
+    "compliance": {
+     "us": [
+      "UL/ETL strongly recommended (US retail requires it)",
+      "FCC"
+     ],
+     "eu": [
+      "CE (LVD/EMC)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Corded design avoids battery paperwork entirely."
+    },
+    "risks": "Suction claims vs reality gap drives returns — test water-lift numbers on samples.",
+    "buyerTip": "Include pet-mess attachment + enzyme cleaner sample — the bundle wins the listing.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "portable carpet cleaner",
+     "geo": "US",
+     "points": [
+      32.0,
+      38.0,
+      25.0,
+      33.0,
+      18.0,
+      100.0,
+      40.0,
+      26.0,
+      23.0,
+      33.0,
+      35.0,
+      25.0,
+      29.0,
+      39.0,
+      35.0,
+      39.0,
+      0.0,
+      31.0,
+      28.0,
+      46.0,
+      32.0,
+      34.0,
+      36.0,
+      55.0,
+      37.0,
+      61.0,
+      38.0,
+      36.0,
+      52.0,
+      29.0
+     ],
+     "momentum": 0.13,
+     "label": "stable"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "carpet cleaner",
+     "spot cleaner"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.57x (worst landed $63.85 vs low retail $100); optimistic 3.88x (best landed $41.24 vs high retail $160).",
+    "First-order goods cash estimate: $4,500 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 布艺清洗机 手持 喷抽 · compliance difficulty: medium.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "robot-pet",
+   "headline": "Emotional Companion Robot Pet (AI Toys)",
+   "state": "curated-verified",
+   "score": 1.47,
+   "demand": {
+    "google_rising": {
+     "q": "robot pet companion",
+     "v": "tracked",
+     "seed": "AI Toys"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=robot+pet+companion"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/robot-pet"
+    ]
+   },
+   "matched_pick": {
+    "id": "robot-pet",
+    "name": "Emotional Companion Robot Pet",
+    "track": "AI Toys",
+    "tier": "profit",
+    "q1688": "情感陪伴机器人 宠物",
+    "price1688": [
+     35,
+     60
+    ],
+    "priceAlibaba": [
+     45,
+     80
+    ],
+    "retailPrice": [
+     120,
+     250
+    ],
+    "spread_range": [
+     2.0,
+     7.1
+    ],
+    "conservative_multiple": 1.47,
+    "optimistic_multiple": 5.15,
+    "worst_landed_usd": 81.8,
+    "first_order_goods_usd": 6000,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.0,
+    "compliance": {
+     "us": [
+      "FCC",
+      "UN38.3 (battery)"
+     ],
+     "eu": [
+      "CE-RED",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Marketing to adults (not children) keeps you out of COPPA/EN71 territory — position accordingly."
+    },
+    "risks": "Novelty-return risk if interaction depth disappoints — test the AI in English yourself. Keep positioning strictly adult/elderly: kids-marketed AI toys drew Senate letters, an FTC-probe push, and a House committee inquiry into Chinese AI toys in 2025–26.",
+    "buyerTip": "Fur/fabric variants need flammability docs; verify English voice quality yourself before the PO.",
+    "orderBy": "September for Q4",
+    "trend": {
+     "query": "robot pet companion",
+     "geo": "US",
+     "points": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      58.0,
+      70.0,
+      98.0,
+      79.0
+     ],
+     "momentum": null,
+     "label": "unknown"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9503.00.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 3,
+    "latest": "2026-11-19",
+    "items": [
+     {
+      "id": 11068,
+      "date": "2026-11-19",
+      "title": "CHE-US Recalls Magnetic Robot Toys Due to Risk of Serious Injury or Death from Magnet Ingestion; Violate Mandatory Standard for Toys",
+      "hazard": "The recalled magnetic stick figures violate the mandatory standard for toys because when pulled apart, the figures’ arms",
+      "url": "https://www.cpsc.gov/Recalls/2027/CHE-US-Recalls-Magnetic-Robot-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Magnet-Ingestion-Violate-Mandatory-Standard-for-Toys"
+     },
+     {
+      "id": 10584,
+      "date": "2026-01-29",
+      "title": "Hobby Lobby Recalls Giraffe and Llama Plush Toys with Clips Due to Choking Hazard",
+      "hazard": "The legs of the plush toy can detach from the body allowing the release of small beads that are on the legs, posing a ch",
+      "url": "https://www.cpsc.gov/Recalls/2026/Hobby-Lobby-Recalls-Giraffe-and-Llama-Plush-Toys-with-Clips-Due-to-Choking-Hazard"
+     },
+     {
+      "id": 10585,
+      "date": "2026-01-29",
+      "title": "Hobby Lobby Recalls Giraffe and Llama Plush Toys with Clips Due to Drowning Hazard; Manufactured by Starmatrix Group Drowning Hazard; Manufa",
+      "hazard": "The compression strap that surrounds the outside of the pool legs may create a foothold, allowing a child access to the ",
+      "url": "https://www.cpsc.gov/Recalls/2026/Sunneday-and-Blue-Bay-Above-Ground-Pools-48-Inches-and-Taller-Recalled-Due-to-Drowning-Hazard-Manufactured-by-Starmatrix-Group"
+     }
+    ],
+    "keywords": [
+     "robot toy",
+     "plush toy",
+     "companion robot"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.47x (worst landed $81.8 vs low retail $120); optimistic 5.15x (best landed $48.55 vs high retail $250).",
+    "First-order goods cash estimate: $6,000 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 情感陪伴机器人 宠物 · compliance difficulty: medium.",
+    "USITC candidate HTS 9503.00.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 3 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "solar-storage",
+   "headline": "Balcony Solar Storage Accessories (EU) (Balcony Solar (EU))",
+   "state": "curated-verified",
+   "score": 1.4,
+   "demand": {
+    "google_rising": {
+     "q": "balkonkraftwerk speicher",
+     "v": "tracked",
+     "seed": "Balcony Solar (EU)"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=balkonkraftwerk+speicher"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins",
+     "https://source.agiscorecard.com/hts/solar-storage"
+    ]
+   },
+   "matched_pick": {
+    "id": "solar-storage",
+    "name": "Balcony Solar Storage Accessories (EU)",
+    "track": "Balcony Solar (EU)",
+    "tier": "profit",
+    "q1688": "阳台光伏 储能 配件",
+    "price1688": [
+     8,
+     20
+    ],
+    "priceAlibaba": [
+     12,
+     28
+    ],
+    "retailPrice": [
+     40,
+     90
+    ],
+    "spread_range": [
+     2.0,
+     11.2
+    ],
+    "conservative_multiple": 1.4,
+    "optimistic_multiple": 7.12,
+    "worst_landed_usd": 28.6,
+    "first_order_goods_usd": 4000,
+    "moq": 200,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 2.0,
+    "compliance": {
+     "us": [],
+     "eu": [
+      "CE (structural/load documentation)",
+      "GPSR responsible person",
+      "EU Forced Labour Regulation lands 2027 — demand polysilicon/aluminium provenance docs"
+     ],
+     "difficulty": "medium",
+     "note": "UFLPA/forced-labour rules put solar at the top of enforcement lists: panels and battery cells are red-zone; aluminium mounts and copper cables joined the 2025 high-priority list. Source with provenance paperwork or stick to plastic/structural small parts."
+    },
+    "risks": "The panel-kit gold rush is over (installs falling, subsidies cut). The defensible slice is storage-adjacent accessories — cabling, monitoring, brackets with documented material provenance. US buyers: plug-in balcony solar is legal in only a few states (Utah HB 340); look for UL 3700.",
+    "buyerTip": "Sell into the upgrade cycle (storage retrofit kits, monitoring plugs), not new installs. Refuse suppliers who can't document aluminium/copper origin.",
+    "orderBy": "January",
+    "trend": {
+     "query": "balkonkraftwerk speicher",
+     "geo": "DE",
+     "points": [
+      59.0,
+      60.0,
+      47.0,
+      58.0,
+      62.0,
+      91.0,
+      79.0,
+      83.0,
+      85.0,
+      60.0,
+      66.0,
+      54.0,
+      70.0,
+      45.0,
+      63.0,
+      45.0,
+      59.0,
+      48.0,
+      44.0,
+      58.0,
+      52.0,
+      74.0,
+      50.0,
+      54.0,
+      51.0,
+      65.0,
+      69.0,
+      79.0,
+      69.0,
+      36.0
+     ],
+     "momentum": -0.061,
+     "label": "stable"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8507.60.00",
+    "general_rate": "3.4%",
+    "heading_general_rates": [
+     "2.5%",
+     "3.4%",
+     "3.5%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "portable power station",
+     "lithium battery"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.4x (worst landed $28.6 vs low retail $40); optimistic 7.12x (best landed $12.64 vs high retail $90).",
+    "First-order goods cash estimate: $4,000 at MOQ 200 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 阳台光伏 储能 配件 · compliance difficulty: medium.",
+    "USITC candidate HTS 8507.60.00 general rate 3.4% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "rollator",
+   "headline": "Lightweight Four-Wheel Rollator (Silver Economy)",
+   "state": "curated-verified",
+   "score": 1.25,
+   "demand": {
+    "google_rising": {
+     "q": "rollator walker",
+     "v": "tracked",
+     "seed": "Silver Economy"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=rollator+walker"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "rollator",
+    "name": "Lightweight Four-Wheel Rollator",
+    "track": "Silver Economy",
+    "tier": "profit",
+    "q1688": "老年助行车 四轮 折叠",
+    "price1688": [
+     25,
+     49
+    ],
+    "priceAlibaba": [
+     35,
+     65
+    ],
+    "retailPrice": [
+     89,
+     169
+    ],
+    "spread_range": [
+     1.8,
+     6.8
+    ],
+    "conservative_multiple": 1.25,
+    "optimistic_multiple": 4.31,
+    "worst_landed_usd": 71.17,
+    "first_order_goods_usd": 4900,
+    "moq": 100,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 6.0,
+    "compliance": {
+     "us": [
+      "FDA Class I (510(k)-exempt) — registration still required",
+      "ASTM/ISO 11199 test report"
+     ],
+     "eu": [
+      "EU MDR Class I self-declaration",
+      "EN ISO 11199-2",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Class I exempt ≠ zero paperwork: importer FDA listing and load-test reports are required. Stay away from powered mobility (Class II)."
+    },
+    "risks": "Weight-capacity claims must be independently tested — mobility-aid failures injure vulnerable users and juries know it.",
+    "buyerTip": "Under-6kg carbon-look frames photograph young — 'gift for mom' framing outsells 'medical device' framing 5:1.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "rollator walker",
+     "geo": "US",
+     "points": [
+      52.0,
+      60.0,
+      71.0,
+      56.0,
+      51.0,
+      0.0,
+      84.0,
+      43.0,
+      65.0,
+      52.0,
+      44.0,
+      59.0,
+      49.0,
+      62.0,
+      50.0,
+      69.0,
+      57.0,
+      75.0,
+      52.0,
+      52.0,
+      72.0,
+      39.0,
+      67.0,
+      55.0,
+      60.0,
+      76.0,
+      52.0,
+      36.0,
+      39.0,
+      52.0
+     ],
+     "momentum": -0.209,
+     "label": "cooling"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9021.10.00",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "rollator",
+     "rolling walker"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.25x (worst landed $71.17 vs low retail $89); optimistic 4.31x (best landed $39.25 vs high retail $169).",
+    "First-order goods cash estimate: $4,900 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 老年助行车 四轮 折叠 · compliance difficulty: medium.",
+    "USITC candidate HTS 9021.10.00 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "walking-pad",
+   "headline": "Foldable Walking Pad (Home Fitness)",
+   "state": "curated-verified",
+   "score": 1.22,
+   "demand": {
+    "google_rising": {
+     "q": "walking pad",
+     "v": "tracked",
+     "seed": "Home Fitness"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=walking+pad"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "walking-pad",
+    "name": "Foldable Walking Pad",
+    "track": "Home Fitness",
+    "tier": "profit",
+    "q1688": "走步机 可折叠 家用",
+    "price1688": [
+     76,
+     111
+    ],
+    "priceAlibaba": [
+     100,
+     150
+    ],
+    "retailPrice": [
+     199,
+     299
+    ],
+    "spread_range": [
+     1.8,
+     3.9
+    ],
+    "conservative_multiple": 1.22,
+    "optimistic_multiple": 2.58,
+    "worst_landed_usd": 162.63,
+    "first_order_goods_usd": 5550,
+    "moq": 50,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 15.0,
+    "compliance": {
+     "us": [
+      "UL/ETL strongly advised",
+      "FCC"
+     ],
+     "eu": [
+      "CE (LVD/EMC/Machinery)",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Motor safety cutoff and belt pinch documentation matter; skip folding-handrail variants with hinge-failure histories."
+    },
+    "risks": "Foldable-variant search interest peaked Feb 2025 then cooled — the head of Amazon is crowded; win on quietness (≤50dB), remote UX, and weight capacity honesty.",
+    "buyerTip": "Verify real motor wattage and 265lb+ capacity yourself; freight class makes returns brutal — QC every batch.",
+    "orderBy": "October",
+    "trend": {
+     "query": "walking pad",
+     "geo": "US",
+     "points": [
+      34.0,
+      43.0,
+      39.0,
+      46.0,
+      39.0,
+      36.0,
+      42.0,
+      38.0,
+      41.0,
+      34.0,
+      45.0,
+      42.0,
+      48.0,
+      39.0,
+      39.0,
+      39.0,
+      37.0,
+      41.0,
+      31.0,
+      52.0,
+      45.0,
+      42.0,
+      49.0,
+      47.0,
+      59.0,
+      52.0,
+      67.0,
+      57.0,
+      86.0,
+      67.0
+     ],
+     "momentum": 0.653,
+     "label": "rising"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "9506.91.00",
+    "general_rate": "4.6%",
+    "heading_general_rates": [
+     "2.6%",
+     "2.8%",
+     "2.9%",
+     "3.1%",
+     "3.9%",
+     "4%",
+     "4.4%",
+     "4.6%",
+     "4.8%",
+     "4.9%",
+     "5.1%",
+     "5.3%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 1,
+    "latest": "2026-01-22",
+    "items": [
+     {
+      "id": 10569,
+      "date": "2026-01-22",
+      "title": "Johnson Health Tech Expands Recall to Include Matrix Retail and Vision Treadmills Due to Fire Hazard",
+      "hazard": "The power cord can become loose from the treadmill's power socket, posing a fire hazard.",
+      "url": "https://www.cpsc.gov/Recalls/2026/Johnson-Health-Tech-Expands-Recall-to-Include-Matrix-Retail-and-Vision-Treadmills-Due-to-Fire-Hazard"
+     }
+    ],
+    "keywords": [
+     "treadmill",
+     "walking pad"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.22x (worst landed $162.63 vs low retail $199); optimistic 2.58x (best landed $116.08 vs high retail $299).",
+    "First-order goods cash estimate: $5,550 at MOQ 50 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 走步机 可折叠 家用 · compliance difficulty: medium.",
+    "USITC candidate HTS 9506.91.00 general rate 4.6% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 1 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "mamian-skirt",
+   "headline": "Modern Mamian (Horse-Face) Skirt (New Chinese Style)",
+   "state": "curated-verified",
+   "score": 1.15,
+   "demand": {
+    "google_rising": {
+     "q": "mamian skirt",
+     "v": "tracked",
+     "seed": "New Chinese Style"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=mamian+skirt"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "mamian-skirt",
+    "name": "Modern Mamian (Horse-Face) Skirt",
+    "track": "New Chinese Style",
+    "tier": "identity",
+    "q1688": "马面裙 日常 通勤",
+    "price1688": [
+     6,
+     12
+    ],
+    "priceAlibaba": [
+     10,
+     18
+    ],
+    "retailPrice": [
+     20,
+     60
+    ],
+    "spread_range": [
+     1.7,
+     10.0
+    ],
+    "conservative_multiple": 1.15,
+    "optimistic_multiple": 6.67,
+    "worst_landed_usd": 17.4,
+    "first_order_goods_usd": 1200,
+    "moq": 100,
+    "tariffUS_estimate": 0.4,
+    "freight_unit_usd": 0.6,
+    "compliance": {
+     "us": [
+      "FTC fiber-content labeling"
+     ],
+     "eu": [
+      "Textile labeling regulation",
+      "OEKO-TEX as selling point",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Textiles are the lowest-compliance category on this list."
+    },
+    "risks": "Quality tiers vary wildly — jacquard weave density and pleat count define the product; cheap prints damage the story.",
+    "buyerTip": "Office-friendly lengths + elastic waistband variants move fastest overseas; source from Caoxian/Hangzhou clusters.",
+    "orderBy": "Any month",
+    "trend": {
+     "query": "mamian skirt",
+     "geo": "US",
+     "points": [
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "momentum": null,
+     "label": "unknown"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "6204.59.30",
+    "general_rate": "16%",
+    "heading_general_rates": [
+     "1%",
+     "1.1%",
+     "11.3%",
+     "11.8%",
+     "13.6%",
+     "14%",
+     "14.9%",
+     "16%",
+     "16.6%",
+     "17%",
+     "17.5%",
+     "2.8%"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "skirt",
+     "children's clothing"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.15x (worst landed $17.4 vs low retail $20); optimistic 6.67x (best landed $9.0 vs high retail $60).",
+    "First-order goods cash estimate: $1,200 at MOQ 100 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 马面裙 日常 通勤 · compliance difficulty: low.",
+    "USITC candidate HTS 6204.59.30 general rate 16% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "car-fridge",
+   "headline": "Compressor Car Fridge (Dual-Zone) (Auto & Overlanding)",
+   "state": "curated-verified",
+   "score": 1.12,
+   "demand": {
+    "google_rising": {
+     "q": "car refrigerator",
+     "v": "tracked",
+     "seed": "Auto & Overlanding"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=car+refrigerator"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "car-fridge",
+    "name": "Compressor Car Fridge (Dual-Zone)",
+    "track": "Auto & Overlanding",
+    "tier": "profit",
+    "q1688": "车载冰箱 压缩机 双温区",
+    "price1688": [
+     62,
+     125
+    ],
+    "priceAlibaba": [
+     85,
+     160
+    ],
+    "retailPrice": [
+     199,
+     399
+    ],
+    "spread_range": [
+     1.6,
+     6.4
+    ],
+    "conservative_multiple": 1.12,
+    "optimistic_multiple": 4.22,
+    "worst_landed_usd": 178.25,
+    "first_order_goods_usd": 6250,
+    "moq": 50,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 12.0,
+    "compliance": {
+     "us": [
+      "FCC",
+      "DOE refrigerant/energy docs",
+      "UL component report recommended"
+     ],
+     "eu": [
+      "CE (LVD/EMC)",
+      "F-gas refrigerant documentation",
+      "GPSR responsible person"
+     ],
+     "difficulty": "medium",
+     "note": "Refrigerant type and compressor brand (LG/Secop vs no-name) decide both customs paperwork and review scores."
+    },
+    "risks": "Freight damage and compressor DOA are the margin killers — drop-test packaging and per-batch inspection are non-negotiable at this AOV.",
+    "buyerTip": "15–35L dual-zone with detachable battery slot is the spec sweet spot; bundle a protective cover.",
+    "orderBy": "January",
+    "trend": {
+     "query": "car refrigerator",
+     "geo": "US",
+     "points": [
+      38.0,
+      46.0,
+      50.0,
+      52.0,
+      31.0,
+      100.0,
+      49.0,
+      40.0,
+      40.0,
+      29.0,
+      36.0,
+      43.0,
+      34.0,
+      38.0,
+      21.0,
+      37.0,
+      17.0,
+      29.0,
+      34.0,
+      32.0,
+      36.0,
+      31.0,
+      22.0,
+      27.0,
+      33.0,
+      31.0,
+      23.0,
+      20.0,
+      22.0,
+      16.0
+     ],
+     "momentum": -0.378,
+     "label": "cooling"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8418.69.01",
+    "general_rate": "Free",
+    "heading_general_rates": [
+     "1%",
+     "1.9%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "portable refrigerator",
+     "car fridge",
+     "electric cooler"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.12x (worst landed $178.25 vs low retail $199); optimistic 4.22x (best landed $94.46 vs high retail $399).",
+    "First-order goods cash estimate: $6,250 at MOQ 50 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 车载冰箱 压缩机 双温区 · compliance difficulty: medium.",
+    "USITC candidate HTS 8418.69.01 general rate Free (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  },
+  {
+   "id": "aroma-diffuser",
+   "headline": "Smart Aroma Diffuser + Car Vent Clip (Home Fragrance)",
+   "state": "curated-verified",
+   "score": 1.07,
+   "demand": {
+    "google_rising": {
+     "q": "aroma diffuser",
+     "v": "tracked",
+     "seed": "Home Fragrance"
+    },
+    "request_recurrence": {
+     "days": 1,
+     "first": "2026-12-05",
+     "last": "2026-12-21",
+     "subreddit": null,
+     "reddit_search": "https://www.reddit.com/search/?q=aroma+diffuser"
+    }
+   },
+   "supply": {
+    "already_built": [],
+    "fleet_pages": [
+     "https://source.agiscorecard.com/sourcing-margins"
+    ]
+   },
+   "matched_pick": {
+    "id": "aroma-diffuser",
+    "name": "Smart Aroma Diffuser + Car Vent Clip",
+    "track": "Home Fragrance",
+    "tier": "traffic",
+    "q1688": "香薰机 智能 车载香薰",
+    "price1688": [
+     3,
+     17
+    ],
+    "priceAlibaba": [
+     5,
+     25
+    ],
+    "retailPrice": [
+     25,
+     129
+    ],
+    "spread_range": [
+     1.5,
+     43.0
+    ],
+    "conservative_multiple": 1.07,
+    "optimistic_multiple": 27.51,
+    "worst_landed_usd": 23.31,
+    "first_order_goods_usd": 5100,
+    "moq": 300,
+    "tariffUS_estimate": 0.33,
+    "freight_unit_usd": 0.7,
+    "compliance": {
+     "us": [
+      "FCC",
+      "IFRA note if bundling oils"
+     ],
+     "eu": [
+      "CE/RoHS",
+      "CLP labeling if oils included",
+      "GPSR responsible person"
+     ],
+     "difficulty": "low",
+     "note": "Sell hardware; if you bundle oils, the oil supplier's IFRA/CLP paperwork becomes your problem — vet it."
+    },
+    "risks": "The consumable (oil) is where brands lock customers — hardware-only plays face subscription-brand competition; consider a private-label oil attach.",
+    "buyerTip": "Waterless nebulizing units are the premium tier the market is upgrading to; timers and auto-off are table stakes.",
+    "orderBy": "September",
+    "trend": {
+     "query": "aroma diffuser",
+     "geo": "US",
+     "points": [
+      87.0,
+      53.0,
+      69.0,
+      60.0,
+      47.0,
+      0.0,
+      63.0,
+      76.0,
+      70.0,
+      58.0,
+      51.0,
+      49.0,
+      78.0,
+      85.0,
+      63.0,
+      0.0,
+      67.0,
+      67.0,
+      66.0,
+      76.0,
+      79.0,
+      67.0,
+      92.0,
+      85.0,
+      74.0,
+      63.0,
+      70.0,
+      62.0,
+      86.0,
+      54.0
+     ],
+     "momentum": 0.095,
+     "label": "stable"
+    }
+   },
+   "duty_stack": {
+    "status": "usitc",
+    "candidate_htsno": "8509.80.50",
+    "general_rate": "4.2%",
+    "heading_general_rates": [
+     "3.4%",
+     "4.2%",
+     "Free"
+    ],
+    "as_of": "2026-12-05",
+    "s301": {
+     "status": "verify-on-ustr",
+     "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    "note": "Candidate headings chosen by category reading; not a classification ruling. The importer of record classifies; confirm with a licensed broker."
+   },
+   "recall_radar": {
+    "status": "cpsc",
+    "n_12mo": 0,
+    "latest": null,
+    "items": [],
+    "keywords": [
+     "diffuser",
+     "aroma"
+    ],
+    "as_of": "2026-12-20"
+   },
+   "evidence_dates": [
+    "2026-12-05",
+    "2026-12-20",
+    "2026-12-21"
+   ],
+   "our_take": [
+    "Conservative gross multiple 1.07x (worst landed $23.31 vs low retail $25); optimistic 27.51x (best landed $4.69 vs high retail $129).",
+    "First-order goods cash estimate: $5,100 at MOQ 300 (before duty, freight, lab testing, and inspection).",
+    "1688 Chinese factory search keyword: 香薰机 智能 车载香薰 · compliance difficulty: low.",
+    "USITC candidate HTS 8509.80.50 general rate 4.2% (as of 2026-12-05).",
+    "CPSC 12-month recall radar: 0 matching recall(s) as of 2026-12-20."
+   ],
+   "honesty": [
+    "Derived from SourceRadar's 31 curated picks, official USITC HTS passports.json, official CPSC 12-month recalls.json, and Google Trends feeds.",
+    "Factory/retail bands are researched editorial reference ranges, not audited invoices; verify live HTS/§301 rates with a licensed customs broker.",
+    "Not purchasing, customs, legal, or financial advice."
+   ]
+  }
+ ],
+ "license": "Single-buyer commercial use; redistribution not permitted. Data sources and dates inside each item.",
+ "build": "tools/gen_idea_packs.py (curated-31 + official USITC/CPSC/Trends join, deterministic, zero AI)"
+}
