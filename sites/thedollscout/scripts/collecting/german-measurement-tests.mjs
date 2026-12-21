@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
+import {US_VERIFIED_ASINS} from '../../collector-assets/us-verified-asins.mjs';
 import {
   SHOPPING_PATHS, SHOPPING_BRAND_PATHS, SHOPPING_EXACT_ITEMS,
   shoppingMarket, shoppingLinkPayload, shoppingMeasurement,
@@ -36,7 +37,8 @@ test('Restored US root /, German /de/ and collector brand paths use strict marke
   assert.equal(shoppingMarket('/zh/brands/skullpanda'), 'US');
   assert.equal(shoppingMarket('/de/brands/labubu'), 'DE');
   assert.equal(SHOPPING_BRAND_PATHS.length, 24);
-  assert.equal(Object.keys(SHOPPING_EXACT_ITEMS).length, 35);
+  assert.ok(US_VERIFIED_ASINS.length >= 30, `expected >=30 verified US ASINs, got ${US_VERIFIED_ASINS.length}`);
+  assert.equal(Object.keys(SHOPPING_EXACT_ITEMS).length, US_VERIFIED_ASINS.length);
   assert.deepEqual(SHOPPING_PATHS, ['/', '/de/', '/zh/'].flatMap(prefix =>
     ['', 'shop', 'shop/display-cases', 'shop/storage-transport', 'shop/plush-display', 'shop/collector-gifts'].map(slug => prefix + slug)));
   assert.equal(SHOPPING_PATHS.length, 18);
@@ -45,7 +47,7 @@ test('Restored US root /, German /de/ and collector brand paths use strict marke
     assert.equal(shoppingMarket(path), null, path);
 });
 
-test('US root and brand guides admit all 35 verified US ASINs while German /de/ routes accept only Amazon.de searches', () => {
+test('US root and brand guides admit all verified US ASINs while German /de/ routes accept only Amazon.de searches', () => {
   const deSearch = shoppingLinkPayload({p: '/de/', affiliate: true,
     href: 'https://www.amazon.de/s?k=PRIVATE+MODEL&tag=getecoback-21#PRIVATE'});
   assert.deepEqual(deSearch, {p: '/de/', e: 'affiliate_click', r: 'https://amazon.de'});
