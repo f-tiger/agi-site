@@ -146,7 +146,7 @@ FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
 
 BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^Claude$", re.I)
 BOT_MSG_PAT = re.compile(
-    r"^chore\((?:cmo-monitor|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    r"^chore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
     re.I,
 )
 
@@ -1569,6 +1569,16 @@ def main(argv: list[str]) -> int:
     ratchet_broken = not bool(rsi_forensics.get("ratchet_ok", True))
     famine_violated = bool(cro_sre_cap_24h.get("traffic_famine_cap_violated_24h"))
 
+    ga4_schema_ver = int(ga4_truth.get("schema_version") or 1) if ga4_truth else 0
+    ga4_age_h = 999.0
+    if ga4_truth and ga4_truth.get("generated_at"):
+        try:
+            g_dt = dt.datetime.fromisoformat(str(ga4_truth["generated_at"]).replace("Z", "+00:00"))
+            ga4_age_h = round((now - g_dt).total_seconds() / 3600.0, 1)
+        except Exception:
+            ga4_age_h = 999.0
+    ga4_daily_v2_ok = bool(ga4_schema_ver >= 2 and ga4_age_h <= 24.0)
+
     cro_counts = (cro_ops_audit.get("counts") or {}) if cro_ops_audit else {}
     p0_open = int(cro_counts.get("p0_critical") or 0)
     cro_ops_forensics = (
@@ -1584,8 +1594,9 @@ def main(argv: list[str]) -> int:
                 "p0_critical_open": p0_open > 0,
                 "rsi_ratchet_broken": ratchet_broken,
                 "traffic_famine_cap_violated_24h": famine_violated,
-                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken or famine_violated,
-                "rule": "If P0 CRO leaks, RSI monotonic ratchet failures, or Traffic-Famine self-circulation UI violations are open, IC must issue mandatory external-traffic remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
+                "ga4_daily_v2_stale_or_missing": not ga4_daily_v2_ok,
+                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken or famine_violated or (not ga4_daily_v2_ok),
+                "rule": "If P0 CRO leaks, RSI monotonic ratchet failures, Traffic-Famine self-circulation UI violations, or stale/coarse (<v2) GA4 truth are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
             },
         }
         if cro_ops_audit
@@ -1621,13 +1632,20 @@ def main(argv: list[str]) -> int:
         "ga4_truth_forensics": (
             {
                 "generated_at": ga4_truth.get("generated_at"),
+                "schema_version": ga4_schema_ver,
+                "age_hours": ga4_age_h,
+                "daily_v2_page_level_ok": ga4_daily_v2_ok,
                 "status": ga4_truth.get("status"),
                 "fleet_diagnostics": ga4_truth.get("fleet_diagnostics"),
                 "traffic_famine_regimes": famine_regimes,
-                "rule": "Owner directive 2026-12-20: All 4 houses MUST inspect GA4 External Non-Direct + Google Organic + Bayesian conversion probability first.",
+                "rule": (
+                    "Owner directives 2026-12-20 & 2026-12-21: All 4 houses MUST perform a DAILY v2 PAGE-LEVEL GA4 "
+                    "operator review (D-1 yesterday delta, 7d sprouting URLs x source, high-dwell 0-action leak URLs, "
+                    "and mobile vs desktop gaps; snapshot <=18h old) BEFORE scoring bets, grading CRO, or allocating compute."
+                ),
             }
             if ga4_truth
-            else {"status": "missing", "rule": "Run tools/fleet/opc_ga4_truth.py --write before grading."}
+            else {"status": "missing", "daily_v2_page_level_ok": False, "rule": "Run tools/fleet/opc_ga4_truth.py --write before grading."}
         ),
         "cro_ops_forensics": cro_ops_forensics,
         "rsi_company_forensics": rsi_forensics,

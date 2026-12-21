@@ -1,0 +1,55 @@
+name: OPC GA4-First Daily Page-Level Operator Refresh
+
+on:
+  schedule:
+    # 04:15 UTC (45m before 21:00 PST Rainmaker/22:00 IC/23:00 MOSS) & 14:15 UTC (45m before 07:00 PST CRO)
+    - cron: '15 4,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opc-ga4-daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-ga4-truth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Checkout agi-site
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run GA4-First v2 selftests and query live daily page-level GA4 truth
+        env:
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 tools/fleet/opc_ga4_truth.py --selftest
+          if [ -z "$GA4_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Missing GA4_SERVICE_ACCOUNT_JSON secret in repository settings"
+            exit 1
+          fi
+          python3 tools/fleet/opc_ga4_truth.py --write
+          python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 2
+
+      - name: Commit refreshed GA4-First v2 daily operator truth [skip ci]
+        run: |
+          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md"
+          if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
+            echo "No GA4 truth diff to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $TRACKED
+          git commit -m "chore(ga4-truth): refresh daily v2 page-level GA4 operator snapshot [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 3
+          done

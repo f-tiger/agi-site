@@ -7,7 +7,7 @@
     "version": "0.3.0",
     "commit_sha": "30f17b4f1065ebed03c08a484be9e2e3efd05b46"
   },
-  "generated_at": "2026-12-21T15:41:31Z",
+  "generated_at": "2026-12-21T15:57:25Z",
   "fleet_traffic_famine_emergency": true,
   "fleet_external_engaged_sessions_28d": 283.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
@@ -95,7 +95,7 @@
     }
   },
   "min_expected_14d_human_exposures_gate": 15,
-  "accepted_count": 6,
+  "accepted_count": 7,
   "resolved_in_code_count": 8,
   "deferred_cooldown_count": 1,
   "rejected_count": 0,
@@ -129,6 +129,13 @@
       ],
       "bandit_win_prior": 0.4639,
       "cash_ev_score": 83.48,
+      "ga4_live_sprouting_urls_7d": [
+        "/ (12u via (unassigned imported) / (unassigned imported))",
+        "/eu-battery (7u via (unassigned imported) / (unassigned imported))",
+        "/benchmarks (1u via (unassigned imported) / (unassigned imported))",
+        "/bfsg-accessibility-checker (1u via (unassigned imported) / (unassigned imported))"
+      ],
+      "ga4_live_high_dwell_leak_urls": [],
       "traffic_famine_regime": {
         "entity_id": "E2_siteready_b2b",
         "daily_arrival_rate": 0.6071,
@@ -201,6 +208,15 @@
       ],
       "bandit_win_prior": 0.463,
       "cash_ev_score": 83.26,
+      "ga4_live_sprouting_urls_7d": [
+        "/ (4u via cn.bing.com / referral)",
+        "/tools/google-flow (2u via cn.bing.com / referral)",
+        "/agents/arcade (2u via m.sogou.com / referral)",
+        "/en/ai-video/ (2u via chatgpt.com / ai-assistant)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/tools/consensus (4u, 49.2s, 0 actions)"
+      ],
       "traffic_famine_regime": {
         "entity_id": "E5_baipiaoji",
         "daily_arrival_rate": 4.5714,
@@ -270,6 +286,18 @@
       ],
       "bandit_win_prior": 0.6364,
       "cash_ev_score": 84.73,
+      "ga4_live_sprouting_urls_7d": [
+        "/go.html (2u via youtube / organic_video)",
+        "/guide/dachgeschoss-kuehlen.html (1u via bing / organic)",
+        "/guide/schmidbauer-infrarotheizung-test.html (1u via duckduckgo / organic)",
+        "/guide/bei-hitze-schlafen.html (1u via bing / organic)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/guide/was-bedeutet-btu.html (5u, 423.4s, 0 actions)",
+        "/guide/heizung-20-qm.html (2u, 93.0s, 0 actions)",
+        "/en/guide/portable-ac-leaking-water.html (4u, 45.2s, 0 actions)",
+        "/guide/heizluefter-stromverbrauch.html (2u, 71.5s, 0 actions)"
+      ],
       "traffic_famine_regime": {
         "entity_id": "E1_getecoback_de_au",
         "daily_arrival_rate": 2.1071,
@@ -341,6 +369,13 @@
       ],
       "bandit_win_prior": 0.619,
       "cash_ev_score": 83.98,
+      "ga4_live_sprouting_urls_7d": [
+        "/ (2u via chatgpt.com / ai-assistant)",
+        "/sourcing-margins (1u via chatgpt.com / ai-assistant)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/ (7u, 229.6s, 0 actions)"
+      ],
       "traffic_famine_regime": {
         "entity_id": "E4_buysomething_sourceradar",
         "daily_arrival_rate": 0.2857,
@@ -412,6 +447,15 @@
       ],
       "bandit_win_prior": 0.5,
       "cash_ev_score": 80.4,
+      "ga4_live_sprouting_urls_7d": [
+        "/brands/smiski (5u via google / organic)",
+        "/ (2u via chatgpt.com / ai-assistant)",
+        "/collection-tracker (2u via google / organic)",
+        "/series (2u via google / organic)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/how-blind-boxes-work (2u, 47.0s, 0 actions)"
+      ],
       "traffic_famine_regime": {
         "entity_id": "E3_thedollscout_us",
         "daily_arrival_rate": 0.8929,
@@ -483,6 +527,13 @@
       ],
       "bandit_win_prior": 0.619,
       "cash_ev_score": 74.18,
+      "ga4_live_sprouting_urls_7d": [
+        "/ (2u via chatgpt.com / ai-assistant)",
+        "/sourcing-margins (1u via chatgpt.com / ai-assistant)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/ (7u, 229.6s, 0 actions)"
+      ],
       "traffic_famine_regime": {
         "entity_id": "E4_buysomething_sourceradar",
         "daily_arrival_rate": 0.2857,
@@ -525,6 +576,90 @@
         "ids_velocity_index": 24.8857
       },
       "ids_velocity_index": 24.8857
+    },
+    {
+      "pain_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK",
+      "tier": "TIER_P0_1CM_CASH_FRICTION",
+      "engine_id": "E1_getecoback_de_au",
+      "bandit_arm": "E1_de_clicked_guide_direct_dp",
+      "direction_id": "ecoback_ga4_live_high_dwell_zero_click_guides",
+      "specialist_agent_id": "surgeon-ecoback-de-cash",
+      "title": "GA4 v2 Page-Level Leak: High-Dwell Bing/Yahoo Guides With 0 Clicks (/guide/was-bedeutet-btu.html (5u, 423.4s, 0 clicks), /guide/heizung-20-qm.html (2u, 93.0s, 0 clicks), /en/guide/portable-ac-leaking-water.html (4u, 45.2s, 0 clicks))",
+      "buyer_pain": "Real external search readers spend up to 423.4s on /guide/was-bedeutet-btu.html without clicking any affiliate link because verified /dp/ cards are missing or buried below the mobile fold.",
+      "attached_trafficked_hub": "https://getecoback.com/guide/was-bedeutet-btu.html",
+      "expected_14d_human_exposures": 35,
+      "expected_delta_daily_arrival_rate": 0.4,
+      "expected_delta_stock": 1.0,
+      "action_kind": "policy_or_offer",
+      "traffic_signal_score": 91.0,
+      "checkout_proximity_score": 95.0,
+      "same_day_ship_score": 94.0,
+      "solution_summary": "Surface verified intent-matched /dp/ quick-pick cards above the fold (especially on 375px mobile) across ['/guide/was-bedeutet-btu.html', '/guide/heizung-20-qm.html', '/en/guide/portable-ac-leaking-water.html'], and clone their winning Bing/Yahoo query angles with IndexNow.",
+      "target_files": [
+        "sites/getecoback/site/guide/was-bedeutet-btu.html",
+        "sites/getecoback/site/guide/heizung-20-qm.html",
+        "sites/getecoback/site/en/guide/portable-ac-leaking-water.html"
+      ],
+      "verification_cmds": [
+        "python3 tools/fleet-analytics/coverage.py --site eco",
+        "python3 tools/verify_getecoback.py"
+      ],
+      "bandit_win_prior": 0.6364,
+      "cash_ev_score": 87.03,
+      "ga4_live_sprouting_urls_7d": [
+        "/go.html (2u via youtube / organic_video)",
+        "/guide/dachgeschoss-kuehlen.html (1u via bing / organic)",
+        "/guide/schmidbauer-infrarotheizung-test.html (1u via duckduckgo / organic)",
+        "/guide/bei-hitze-schlafen.html (1u via bing / organic)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/guide/was-bedeutet-btu.html (5u, 423.4s, 0 actions)",
+        "/guide/heizung-20-qm.html (2u, 93.0s, 0 actions)",
+        "/en/guide/portable-ac-leaking-water.html (4u, 45.2s, 0 actions)",
+        "/guide/heizluefter-stromverbrauch.html (2u, 71.5s, 0 actions)"
+      ],
+      "traffic_famine_regime": {
+        "entity_id": "E1_getecoback_de_au",
+        "daily_arrival_rate": 2.1071,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.398,
+        "regime": "MODERATE_TRAFFIC_DEFICIT",
+        "forbid_on_site_micro_ui": false,
+        "arrival_gain_multiplier": 1.995,
+        "mandatory_action_classes": [
+          "winning_query_indexnow_geo_expansion",
+          "reciprocal_backlink_bc_flywheel",
+          "trafficked_hub_l2_to_l1_closing"
+        ],
+        "reason": "Arrival rate 2.11/day < target 3.50/day (famine_idx=0.40): prioritize external arrival expansion + active hub closing."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
+        "entity_id": "E1_getecoback_de_au",
+        "action_kind": "conversion_or_offer",
+        "sensor_observable": true,
+        "estimated_daily_rate": 1.6143,
+        "expected_window_exposures": 22.6,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 0.963,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Observable & statistically powered (expected 22.6 exposures, power=96.30%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
+        "entity_id": "E1_getecoback_de_au",
+        "expected_delta_usd_30d": 2.73,
+        "expected_delta_stock": 1.0,
+        "posterior_uncertainty_bits": 0.6536,
+        "expected_resolve_days": 10.77,
+        "value_velocity_per_day": 13.7956,
+        "info_velocity_per_day": 0.4856,
+        "ids_velocity_index": 14.2812
+      },
+      "ids_velocity_index": 14.2812
     }
   ],
   "resolved_in_code": [
@@ -579,7 +714,7 @@
   ],
   "rejected_pains": [],
   "telemetry_snapshot": {
-    "ecoback_dp_share_pct_28d": 18.8,
+    "ecoback_dp_share_pct_28d": 26.7,
     "ecoback_priority_dp_ratio_pct": 83.2,
     "buysomething_direct_creem_in_modal": true,
     "agiscorecard_sr_bofu_bridge": true,
@@ -598,6 +733,6 @@
       "e2_all_ok": true
     },
     "creem_verified_net_usd": 0.0,
-    "fleet_money_generated": "2026-12-20T13:58:14+00:00"
+    "fleet_money_generated": "2026-12-21T15:43:34+00:00"
   }
 }

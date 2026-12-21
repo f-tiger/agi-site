@@ -1,8 +1,8 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-21T15:41:34Z` | **演化炉实时热加载源**：`live_sibling_git:30f17b4f1065` (`v0.3.0`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`48/48 PASS` (`hard=27`, `soft=21`, `ossification_risk=False`)
-- **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `18.8%`）
+- **复盘时间 (UTC)**：`2026-12-21T15:58:54Z` | **演化炉实时热加载源**：`live_sibling_git:30f17b4f1065` (`v0.3.0`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`50/50 PASS` (`hard=29`, `soft=21`, `ossification_risk=False`)
+- **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `26.7%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `34` 笔开放赌注 | 无望早停止损 `['tds-aggregate-cache-d1-1223']` | 零到达断桥告警 `[]` | 优效提前锁定 `[]`
 - **本轮已解决痛点数 / 观察冷却赌注数**：`8` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
 - **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 21, 'E2_siteready_b2b': 39, 'E3_thedollscout_us': 14, 'E4_buysomething_sourceradar': 16, 'E5_baipiaoji': 10}`
@@ -11,7 +11,7 @@
 
 | 排名 | 商业化方向 Arm | 所属引擎 | 后验胜率 $\hat{p}$ | 累计真人曝光 | L2 转化/直达点击 | L1 折算净现金 ($) | 状态 |
 | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
-| 1 | `E1_de_clicked_guide_direct_dp` | `E1_getecoback_de_au` | **0.6364** | 16 | 3 | $33.00 | `ACTIVE_SCALE` |
+| 1 | `E1_de_clicked_guide_direct_dp` | `E1_getecoback_de_au` | **0.6532** | 16 | 4 | $33.00 | `ACTIVE_SCALE` |
 | 2 | `E4_chatgpt_sku_modal_inline_creem` | `E4_buysomething_sourceradar` | **0.6190** | 15 | 0 | $0.00 | `ACTIVE_PRIORITY_CLOSER` |
 | 3 | `E2_b2b_prefilled_audit_to_creem` | `E2_siteready_b2b` | **0.5854** | 17 | 1 | $0.00 | `ACTIVE_PRIORITY_CLOSER` |
 | 4 | `E2_gsc_indexed_hub_authority_bridge` | `E2_siteready_b2b` | **0.4639** | 17 | 2 | $0.00 | `ACTIVE_SCALE` |

@@ -503,6 +503,26 @@
       "check_type": "must_contain",
       "pattern": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
       "rationale": "Evolutionary Furnace v0.3.0 Dynamic External-Traffic Pain Pool: prevent static pain exhaustion by dynamically generating multi-engine external acquisition breakout tasks (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow, Google noindex diet, E5 160/wk b_c>0 badge flywheel) while 28d fleet external engaged sessions < 1000."
+    },
+    {
+      "rule_id": "RATCHET-049",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-21-ga4-v2-daily-operator",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_ga4_truth.py",
+      "check_type": "must_contain",
+      "pattern": "top_fleet_high_dwell_zero_action_leaks",
+      "rationale": "Owner directive 2026-12-21: opc_ga4_truth.py must maintain v2 daily page-level operator analysis (D-1 yesterday delta, 7d daily trend, sprouting external URLs, high-dwell zero-action leak URLs, and mobile drop diagnostics), never regressing to coarse 28d totals."
+    },
+    {
+      "rule_id": "RATCHET-050",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-21-ga4-v2-daily-operator",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": ".github/workflows/opc-ga4-daily-refresh.yml",
+      "check_type": "must_contain",
+      "pattern": "opc_ga4_truth.py --write",
+      "rationale": "Owner directive 2026-12-21: automated pre-Rainmaker (04:15 UTC) & pre-CRO (14:15 UTC) GA4 v2 daily refresh workflow must keep data/opc-ga4-truth.json <=18h fresh so headless scheduled houses never recycle stale snapshots."
     }
   ],
   "two_tier_policy": {

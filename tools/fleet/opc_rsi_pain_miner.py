@@ -980,6 +980,51 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             }
         )
 
+    # GA4 v2 Page-Level Operator Surgeries (derived dynamically from exact live high-dwell zero-action URLs)
+    ga4_fd = (ga4_truth.get("fleet_diagnostics") or {}) if isinstance(ga4_truth, dict) else {}
+    fleet_sprouts = ga4_fd.get("top_fleet_sprouting_pages_7d") or []
+    fleet_leaks = ga4_fd.get("top_fleet_high_dwell_zero_action_leaks") or []
+    e1_live_leak_pages = [
+        lk for lk in fleet_leaks
+        if isinstance(lk, dict)
+        and lk.get("engine_id") == "E1_getecoback_de_au"
+        and float(lk.get("avg_dwell_sec") or 0.0) >= 45.0
+        and str(lk.get("page_path") or "").endswith(".html")
+    ]
+    if e1_live_leak_pages:
+        top_e1_paths = [str(x["page_path"]) for x in e1_live_leak_pages[:3]]
+        top_e1_ev = ", ".join(f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s, 0 clicks)" for x in e1_live_leak_pages[:3])
+        raw_candidates.append(
+            {
+                "pain_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
+                "funnel_stage": "STAGE_2_CONVERSION_LEAK",
+                "tier": "TIER_P0_1CM_CASH_FRICTION",
+                "engine_id": "E1_getecoback_de_au",
+                "bandit_arm": "E1_de_clicked_guide_direct_dp",
+                "direction_id": "ecoback_ga4_live_high_dwell_zero_click_guides",
+                "specialist_agent_id": "surgeon-ecoback-de-cash",
+                "title": f"GA4 v2 Page-Level Leak: High-Dwell Bing/Yahoo Guides With 0 Clicks ({top_e1_ev})",
+                "buyer_pain": (
+                    f"Real external search readers spend up to {e1_live_leak_pages[0]['avg_dwell_sec']}s on {top_e1_paths[0]} "
+                    "without clicking any affiliate link because verified /dp/ cards are missing or buried below the mobile fold."
+                ),
+                "attached_trafficked_hub": "https://getecoback.com" + top_e1_paths[0],
+                "expected_14d_human_exposures": 35,
+                "expected_delta_daily_arrival_rate": 0.4,
+                "expected_delta_stock": 1.0,
+                "action_kind": "policy_or_offer",
+                "traffic_signal_score": 91.0,
+                "checkout_proximity_score": 95.0,
+                "same_day_ship_score": 94.0,
+                "solution_summary": (
+                    f"Surface verified intent-matched /dp/ quick-pick cards above the fold (especially on 375px mobile) across {top_e1_paths}, "
+                    "and clone their winning Bing/Yahoo query angles with IndexNow."
+                ),
+                "target_files": [f"sites/getecoback/site{p}" for p in top_e1_paths],
+                "verification_cmds": ["python3 tools/fleet-analytics/coverage.py --site eco", "python3 tools/verify_getecoback.py"],
+            }
+        )
+
     ticket_by_engine = {
         "E1_getecoback_de_au": 1.67,
         "E2_siteready_b2b": 150.0,
@@ -1048,6 +1093,16 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
                 expected_delta_daily_arrival_rate=delta_lam,
                 action_kind=vel_action_kind,
             )
+            out_cand["ga4_live_sprouting_urls_7d"] = [
+                f"{x['page_path']} ({x['ext_users_7d']}u via {x.get('primary_source', 'ext')})"
+                for x in (g_eng.get("sprouting_external_pages_7d") or [])[:4]
+                if isinstance(x, dict)
+            ]
+            out_cand["ga4_live_high_dwell_leak_urls"] = [
+                f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s, 0 actions)"
+                for x in (g_eng.get("high_dwell_zero_action_pages") or [])[:4]
+                if isinstance(x, dict)
+            ]
             out_cand["traffic_famine_regime"] = engine_famine_regimes.get(eid)
             out_cand["ex_ante_feasibility"] = feas
             out_cand["ids_velocity"] = vel

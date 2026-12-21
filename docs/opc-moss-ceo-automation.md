@@ -36,10 +36,10 @@
 ### Step 1：全关联仓自引导热加载、买方 1cm 痛点流速挖掘、多端视觉 UX 巡检与云配置自愈
 1. **第一步执行版本无关自引导热加载**：运行 `python3 tools/fleet/opc_bootstrap_latest.py --role opc-moss` 自动同步全关联仓最新 `origin/main` 并实时热加载私有框架 `f-tiger/evolutionary-furnace` 最新 `HEAD` SHA（无需等仓库拷贝推送），重读最新 `AGENTS.md` 与本文件，并调用 `lookup_skill` 加载工作区技能 `rsi-ceo-orchestrator` 与 **`customer-ux-visual-audit`**；
 2. 消费 GitHub Actions `opc-moss-watchdog.yml` 真机 Chromium 定时回写的多端视觉 UX 报告（`1440px` Desktop Web + `375px` Mobile Web + `360px` App WebView，`?ci_audit=1` 零 GA4 污染）与 `data/fleet-live-verify-report.json`，并在远端无头容器内运行离线静态卫士 + CRO 运营审计器 + V4 现金流速痛点挖掘器 + V4 序贯早停商业基因进化器 + 动态 Agent 工厂 + 看门狗与全账本（远端无头容器严禁直跑 `--mode live`）：
-   - **铁律（董事长 2026-12-20 指令 · GA4-First）**：所有策略调仓、赌注评估与外科优先级裁决**必须先看严格脱水后的 GA4 实盘与转化概率**（`docs/opc-ga4-truth.md` / `data/opc-ga4-truth.json`）。有 `$GA4_SERVICE_ACCOUNT_JSON` 时先直刷实盘（无需等定时机器人推送）：
+   - **铁律（董事长 2026-12-20/21 指令 · 每日 `v2` 页面级 GA4 深度运营对账）**：所有策略调仓、赌注评估与外科优先级裁决**必须先看 `<=18h` 新鲜度的 `v2` 页面级脱水 GA4 实盘**（`docs/opc-ga4-truth.md` / `data/opc-ga4-truth.json`，由 `opc-ga4-daily-refresh.yml` 每日 `04:15` & `14:15 UTC` 自动直连 GA4 刷新；若超 `18h` 立即 `gh workflow run opc-ga4-daily-refresh.yml` 补刷），必须穿透到**昨日 `D-1` 异动、近 7 天冒头 URL × 来源（`top_fleet_sprouting_pages_7d`）、高停留零转化漏损 URL（`top_fleet_high_dwell_zero_action_leaks`）及移动端停留衰减**，绝不允许只看 28 天站点总数拍脑袋：
    ```bash
    python3 tools/fleet/opc_bootstrap_latest.py --role opc-moss >/dev/null
-   python3 tools/fleet/opc_ga4_truth.py --selftest && (test -n "${GA4_SERVICE_ACCOUNT_JSON:-}" && python3 tools/fleet/opc_ga4_truth.py --write >/dev/null || python3 tools/fleet/opc_ga4_truth.py --check-fresh)
+   python3 tools/fleet/opc_ga4_truth.py --selftest && python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 18
    python3 tools/fleet/opc_moss_constitution.py --selftest
    python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read
    python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null

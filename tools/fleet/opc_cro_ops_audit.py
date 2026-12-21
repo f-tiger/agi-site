@@ -861,6 +861,127 @@ def probe_growth_pipes_code_health(root_dir: str) -> list[dict[str, Any]]:
     return actions
 
 
+def audit_ga4_daily_page_diagnostics(
+    ga4_truth: dict[str, Any] | None,
+    now: dt.datetime,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Ingests v2 daily page-level GA4 truth into actionable URL-anchored CRO operations."""
+    if not ga4_truth or not isinstance(ga4_truth, dict):
+        return {"checked": False}, []
+
+    actions: list[dict[str, Any]] = []
+    gen_dt = _parse_iso(ga4_truth.get("generated_at"))
+    age_h = round((now - gen_dt).total_seconds() / 3600.0, 1) if gen_dt else 999.0
+    schema_ver = int(ga4_truth.get("schema_version") or 1)
+    fd = ga4_truth.get("fleet_diagnostics") or {}
+    engines = ga4_truth.get("engines") or {}
+
+    if schema_ver < 2 or age_h > 18.0:
+        actions.append(
+            _action(
+                action_id="CRO_GA4_DAILY_TRUTH_STALE_OR_COARSE",
+                severity="P1",
+                engine="FLEET",
+                leak_type="GA4_OPERATOR_BLINDNESS",
+                auto_owner="moss_or_watchdog",
+                evidence=f"data/opc-ga4-truth.json is age={age_h}h (limit <=18h) or schema_version={schema_ver} (<2 page-level).",
+                concrete_fix="Trigger opc-ga4-daily-refresh.yml or run python3 tools/fleet/opc_ga4_truth.py --write so all 4 houses analyze fresh D-1 & pagePath truth.",
+                target_files=[".github/workflows/opc-ga4-daily-refresh.yml", "tools/fleet/opc_ga4_truth.py"],
+                verification_cmd="python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 18",
+            )
+        )
+
+    leaks = fd.get("top_fleet_high_dwell_zero_action_leaks") or []
+    sprouts = fd.get("top_fleet_sprouting_pages_7d") or []
+
+    e1_leaks = [
+        lk for lk in leaks
+        if lk.get("engine_id") == "E1_getecoback_de_au"
+        and float(lk.get("avg_dwell_sec") or 0.0) >= 45.0
+        and float(lk.get("attention_sec_28d") or 0.0) >= 120.0
+    ]
+    if e1_leaks:
+        top_desc = ", ".join(f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s)" for x in e1_leaks[:3])
+        actions.append(
+            _action(
+                action_id="CRO_GA4_E1_HIGH_DWELL_ZERO_CLICK_URLS",
+                severity="P1",
+                engine="E1_getecoback_de_au",
+                leak_type="STAGE_2_PAGE_CONVERSION_LEAK",
+                auto_owner="morning_cro_0700",
+                evidence=f"Live GA4 v2 caught high-dwell German/EN guides with 0 commercial clicks: {top_desc}.",
+                concrete_fix="Surface intent-matched verified /dp/ quick-pick cards and mobile-visible above-fold calculator CTA on these exact trafficked guides.",
+                target_files=[f"sites/getecoback/site{x['page_path']}" for x in e1_leaks[:3] if str(x.get("page_path", "")).endswith(".html")] or ["sites/getecoback/tools/apply_winter_cro_v3.py"],
+                verification_cmd="python3 tools/verify_getecoback.py",
+            )
+        )
+
+    f0_leaks = [
+        lk for lk in leaks
+        if lk.get("engine_id") == "F0_agiscorecard_feeder"
+        and lk.get("page_path") not in ("/", "/index.html", "/cn", "/cn.html")
+        and float(lk.get("attention_sec_28d") or 0.0) >= 150.0
+    ]
+    if f0_leaks:
+        f0_desc = ", ".join(f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s)" for x in f0_leaks[:3])
+        actions.append(
+            _action(
+                action_id="CRO_GA4_F0_DEEP_ARTICLES_ZERO_BRIDGE_CLICKS",
+                severity="P1",
+                engine="E2_siteready_b2b",
+                leak_type="STAGE_1_FEEDER_BRIDGE_GAP",
+                auto_owner="morning_cro_0700",
+                evidence=f"Live GA4 v2 shows Bing/ChatGPT readers dwelling on agiscorecard deep articles with 0 BOFU bridge clicks: {f0_desc}.",
+                concrete_fix="Inject contextual SiteReady AI-Readiness / SourceRadar BOFU bridge card onto top trafficked agiscorecard deep articles.",
+                target_files=["sites/agiscorecard/tools/build_home_focus.py"],
+                verification_cmd="python3 tools/fleet-analytics/coverage.py --site agiscorecard",
+            )
+        )
+
+    mobile_drops: list[str] = []
+    for eid, edoc in engines.items():
+        if not isinstance(edoc, dict) or eid.startswith("F0_"):
+            continue
+        dev = edoc.get("device_breakdown_28d") or {}
+        if dev.get("mobile_engagement_drop_flagged"):
+            mobile_drops.append(eid)
+            m_share = dev.get("mobile_user_share_pct", 0.0)
+            actions.append(
+                _action(
+                    action_id=f"CRO_GA4_MOBILE_ENGAGEMENT_DROP_{eid.split('_')[0]}",
+                    severity="P2",
+                    engine=eid,
+                    leak_type="MOBILE_ENGAGEMENT_DROP",
+                    auto_owner="morning_cro_0700",
+                    evidence=f"GA4 v2 device split shows mobile carries {m_share}% of external users on {eid} but <45% of desktop average dwell.",
+                    concrete_fix="Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold.",
+                    target_files=["tools/fleet/opc_customer_ux_audit.py"],
+                    verification_cmd="python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read",
+                )
+            )
+
+    summary = {
+        "checked": True,
+        "schema_version": schema_ver,
+        "age_hours": age_h,
+        "fresh_le_18h": age_h <= 18.0 and schema_ver >= 2,
+        "yesterday_fleet_external_users": int(fd.get("yesterday_fleet_external_users") or 0),
+        "yesterday_fleet_external_engaged": int(fd.get("yesterday_fleet_external_engaged") or 0),
+        "curr_7d_fleet_external_engaged": int(fd.get("curr_7d_fleet_external_engaged") or 0),
+        "fleet_wow_engaged_delta_pct": fd.get("fleet_wow_engaged_delta_pct"),
+        "top_sprouting_pages_7d": [
+            {"engine_id": x["engine_id"], "page_path": x["page_path"], "ext_users_7d": x["ext_users_7d"], "primary_source": x.get("primary_source")}
+            for x in sprouts[:8]
+        ],
+        "top_high_dwell_zero_action_leaks": [
+            {"engine_id": x["engine_id"], "page_path": x["page_path"], "ext_users_28d": x["ext_users_28d"], "avg_dwell_sec": x["avg_dwell_sec"]}
+            for x in leaks[:8]
+        ],
+        "mobile_drop_engines": mobile_drops,
+    }
+    return summary, actions
+
+
 def build_cro_ops_audit(
     *,
     now: dt.datetime,
@@ -876,6 +997,7 @@ def build_cro_ops_audit(
     shorts_metrics: dict[str, Any] | None = None,
     customer_ux_audit: dict[str, Any] | None = None,
     growth_pipe_actions: list[dict[str, Any]] | None = None,
+    ga4_truth: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
@@ -895,7 +1017,8 @@ def build_cro_ops_audit(
         buysomething_csv_paths=buysomething_csv_paths,
     )
     ux_summary, ux_actions = audit_customer_ux_defects(customer_ux_audit)
-    all_actions = eco_actions + other_actions + ux_actions + list(growth_pipe_actions or [])
+    ga4_summary, ga4_actions = audit_ga4_daily_page_diagnostics(ga4_truth, now)
+    all_actions = eco_actions + other_actions + ux_actions + ga4_actions + list(growth_pipe_actions or [])
     all_actions.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9), a["engine"], a["id"]))
 
     p0 = [a for a in all_actions if a["severity"] == "P0"]
@@ -936,6 +1059,7 @@ def build_cro_ops_audit(
         "top_autonomous_action": autonomous_open[0] if autonomous_open else None,
         "engines": engines,
         "customer_ux_audit": ux_summary,
+        "ga4_daily_operator_digest": ga4_summary,
         "auto_cro_actions": all_actions,
         "gh_probe_checked": bool((gh_probe or {}).get("checked")),
     }
@@ -1145,7 +1269,36 @@ def selftest() -> int:
         assert "OPC 5-Engine Automated CRO Operations" in render_markdown(audit_ok)
         assert "yGdM8JrY268" in render_markdown(audit_ok)
 
-    print("ok: opc_cro_ops_audit selftest passed (15 leak detectors + multi-viewport UX guard + editorial guard + healthy path)")
+        ga4_sum, ga4_acts = audit_ga4_daily_page_diagnostics(
+            {
+                "schema_version": 2,
+                "generated_at": "2026-12-18T14:00:00Z",
+                "fleet_diagnostics": {
+                    "yesterday_fleet_external_users": 11,
+                    "top_fleet_high_dwell_zero_action_leaks": [
+                        {
+                            "engine_id": "E1_getecoback_de_au",
+                            "page_path": "/guide/was-bedeutet-btu.html",
+                            "ext_users_28d": 5,
+                            "avg_dwell_sec": 423.4,
+                            "attention_sec_28d": 2117.0,
+                        }
+                    ],
+                },
+                "engines": {
+                    "E1_getecoback_de_au": {
+                        "device_breakdown_28d": {"mobile_user_share_pct": 33.8, "mobile_engagement_drop_flagged": True}
+                    }
+                },
+            },
+            now,
+        )
+        ga4_act_ids = {a["id"] for a in ga4_acts}
+        assert ga4_sum["fresh_le_18h"] is True
+        assert "CRO_GA4_E1_HIGH_DWELL_ZERO_CLICK_URLS" in ga4_act_ids
+        assert "CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1" in ga4_act_ids
+
+    print("ok: opc_cro_ops_audit selftest passed (17 leak detectors + GA4 v2 URL/mobile diagnostics + multi-viewport UX guard + editorial guard)")
     return 0
 
 
@@ -1161,6 +1314,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
     okr = _read_json(os.path.join(ROOT, "data", "opc-okr-ledger.json"))
     csv_paths = sorted(glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "sample-*.csv")))
     customer_ux = _read_json(os.path.join(ROOT, "data", "opc-customer-ux-audit.json")) or None
+    ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json")) or None
     gh_probe = probe_gh_shorts_and_deploy() if check_gh_runs else None
     growth_pipe_actions = probe_growth_pipes_code_health(ROOT)
 
@@ -1178,6 +1332,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
         shorts_metrics=shorts_metrics,
         customer_ux_audit=customer_ux,
         growth_pipe_actions=growth_pipe_actions,
+        ga4_truth=ga4_truth,
     )
 
 

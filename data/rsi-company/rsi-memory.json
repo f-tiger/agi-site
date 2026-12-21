@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE",
-  "updated_at": "2026-12-21T15:41:34Z",
+  "updated_at": "2026-12-21T15:58:54Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -37,15 +37,15 @@
     "E1_de_clicked_guide_direct_dp": {
       "engine_id": "E1_getecoback_de_au",
       "carrier": "TIER1_DIRECT_DP_UPGRADE",
-      "alpha": 3.5,
-      "beta": 2.0,
-      "posterior_win_prob": 0.6364,
+      "alpha": 4.03,
+      "beta": 2.14,
+      "posterior_win_prob": 0.6532,
       "cumulative_human_exposures": 16,
       "last_clock_tick_exposures": 0,
-      "l2_conversions": 3,
+      "l2_conversions": 4,
       "l1_net_usd_equiv": 33.0,
       "status": "ACTIVE_SCALE",
-      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+      "last_update_reason": "EXPOSURE_TICK(ticks=1,reward=0.74)"
     },
     "E1_de_high_euro_short_to_go": {
       "engine_id": "E1_getecoback_de_au",
@@ -542,13 +542,25 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-21",
+      "at": "2026-12-21T15:58:54Z",
+      "furnace_source": "live_sibling_git:30f17b4f1065",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "ratchet_passed": 50,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-21T15:41:34Z",
+    "evaluated_at": "2026-12-21T15:58:54Z",
     "furnace_runtime_source": "live_sibling_git:30f17b4f1065 (v0.3.0)",
-    "rsi_ratchet": "48/48 PASS",
-    "ratchet_two_tier": "hard=27/soft=21/stale=0",
+    "rsi_ratchet": "50/50 PASS",
+    "ratchet_two_tier": "hard=29/soft=21/stale=0",
     "ratchet_ossification_risk": false,
     "exposure_clock_locked_engines": [
       "E2_siteready_b2b",
@@ -577,7 +589,7 @@
     "creem_verified_net_usd": 0.0,
     "ecoback_de_net_eur": 30.83,
     "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
-    "top_1_win_prob": 0.6364,
+    "top_1_win_prob": 0.6532,
     "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
     "resolved_in_code_count": 8,
     "deferred_cooldown_count": 1,
@@ -598,7 +610,7 @@
       "version": "0.3.0",
       "commit_sha": "30f17b4f1065ebed03c08a484be9e2e3efd05b46"
     },
-    "evaluated_at": "2026-12-21T15:41:34Z",
+    "evaluated_at": "2026-12-21T15:58:54Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -822,7 +834,7 @@
       }
     },
     "two_tier_ratchet_governance": {
-      "hard_count": 27,
+      "hard_count": 29,
       "soft_count": 21,
       "unclassified_count": 0,
       "unclassified_ids": [],
@@ -897,15 +909,15 @@
       "E1_getecoback_de_au": {
         "entity_id": "E1_getecoback_de_au",
         "l3_exposures": 59.0,
-        "l2_intents": 16.0,
+        "l2_intents": 15.0,
         "l1_paid_orders": 0.0,
         "net_ticket_usd": 1.67,
         "monetization_rail_wired": true,
-        "p_l3_to_l2_mean": 0.2152,
-        "p_l2_to_l1_mean": 0.0222,
-        "l2_surrogate_trust_weight": 0.5556,
-        "expected_usd_per_100_exposures": 0.799,
-        "expected_usd_per_day": 0.0168,
+        "p_l3_to_l2_mean": 0.2025,
+        "p_l2_to_l1_mean": 0.0229,
+        "l2_surrogate_trust_weight": 0.5714,
+        "expected_usd_per_100_exposures": 0.773,
+        "expected_usd_per_day": 0.0163,
         "primary_bottleneck": "L2_TO_L1_CHECKOUT_CLOSING_LEAK"
       },
       "E2_siteready_b2b": {
@@ -1521,8 +1533,8 @@
     },
     "ids_velocity_profiles": {
       "E1_getecoback_de_au": {
-        "alpha": 3.5,
-        "beta": 2.0,
+        "alpha": 4.03,
+        "beta": 2.14,
         "expected_usd_per_day": 0.0203,
         "expected_stock_per_day": 0.0
       },
