@@ -57,6 +57,7 @@ if CATALOG_DATA.is_file():
 for _mpid, _mname, _masin, _msrc in (
     ("delonghi-ap98", "De'Longhi Pinguino GentleJet PAC AP98", "B0F3XL6LK6", "https://www.delonghi.com/de-de"),
     ("delonghi-n90", "De'Longhi PAC N90 ECO Silent", "B07NC5CP6F", "https://www.delonghi.com/de-de/s/PACN90ECOSILENT"),
+    ("comfee-mpph-09crn7", "Comfee MPPH-09CRN7", "B07KJYD1ZP", "https://www.feelcomfee.com/content/dam/comfee-aem/de/produkte/klimatisieren-heizen/mpph-09crn7/comfee-MPPH-09CRN7-Datenblatt.pdf"),
     ("klarstein-12k", "Klarstein Kraftwerk Smart 12K", "B08VWSP8FW", "https://www.klarstein.de/"),
 ):
     PRODUCTS.setdefault(
@@ -227,8 +228,8 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "heizluefter badezimmer": ("dp", "B0CFXSMGZD"),
     "heizstrahler innen stufen": ("dp", "B00MFEHQJ2"),
     "rowenta instant comfort aqua so6510": ("dp", "B00MFEHQJ2"),
-    "fensterdichtung profil": ("dp", "B000QB00YE"),
-    "tesamoll p-profil gummidichtung 05395": ("dp", "B000QB00YE"),
+    "fensterdichtung profil": ("dp", "B0CL9R5CHL"),
+    "tesamoll p-profil gummidichtung 05395": ("dp", "B0CL9R5CHL"),
     "fenster isolierfolie wärme": ("sku", "tesamoll Thermo Cover Fenster-Isolierfolie 05430"),
     "türdichtung zugluftstopper": ("sku", "tesamoll Comfort Türdichtschiene 05422"),
     "zugluftstopper tuer": ("sku", "tesamoll Doppel-Zugluftstopper 05418"),
@@ -343,7 +344,7 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "balkon markise": ("sku", "Songmics Klemmmarkise GSA202G"),
     "ampelschirm": ("sku", "Schneider Sonnenschirm Rhodos Twist"),
     "aussenrollo": ("sku", "VELUX Hitzeschutz-Markise MHL"),
-    "auto sonnenschutz frontscheibe": ("sku", " Heyner SunShade Pro Frontscheibe 515300"),
+    "auto sonnenschutz frontscheibe": ("sku", "Heyner SunShade Pro Frontscheibe 515300"),
     "sonnenschutz seitenscheibe auto": ("sku", "Britax Römer EZ-Cling Sonnenschutz 2000024189"),
     "thermomatte wohnmobil aussen": ("sku", "Hindermann Thermomatte Fahrerhaus Fiat Ducato"),
     "kühlmatte hund": ("sku", "Trixie Kühlmatte 90x50cm 28686"),
@@ -371,7 +372,6 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "tfa comfort control 30.5011": ("dp", "B000JG2RAG"),
     "midea portasplit original 4048164116478": ("dp", "B0D3PP64JS"),
     "midea portasplit 4048164116478": ("dp", "B0D3PP64JS"),
-    "": ("sku", "Trotec Abluftschlauch-Adapter 150mm"),
 }
 BROAD_QUERY_TO_TARGET_CF: dict[str, tuple[str, str]] = {
     k.casefold(): v for k, v in BROAD_QUERY_TO_TARGET.items()
@@ -426,6 +426,14 @@ HERO_GROUPS = {
             ("ir600", "Wandzone gezielt temperieren (600 W)", ["600 W Infrarotpaneel", "Inkl. Steckdosenthermostat", "Schaltet am Sollwert ab"]),
             ("meaco-two-12", "Feuchte aktiv entziehen (136 W)", ["5,40 L/24h bei 20 °C / 60 % RH", "136 W mit Hygrostat", "Zieht Wasser aus der Raumluft"]),
             ("tfa-comfort-control-305011", "Taupunkt & Schimmelgrenze messen", ["Direkte Taupunkt-Anzeige (°C)", "Min-/Max-Speicher & Alarm", "Vor jedem Gerätekauf prüfen"]),
+        ],
+    ),
+    "btu_quick_pick": (
+        "Kurz-Auswahl nach BTU-Klasse (direkt zum geprüften Modell)",
+        [
+            ("comfee-mpph-09crn7", "9.000 BTU/h (2,6 kW · kleine Räume)", ["Monoblock mit R290-Kältemittel", "Für Schlaf- & Arbeitszimmer", "Abluftschlauch-Abdichtung prüfen"]),
+            ("delonghi-n90", "9.800 BTU/h · Silent-Modus", ["50–52 dB(A) Schalldruck (Datenblatt)", "Kompakte Wohnraum-Klasse", "R290 · ohne Außengerät"]),
+            ("klarstein-12k", "12.000 BTU/h (größere Räume)", ["Modell 10034664 · starke Klasse", "App-Steuerung & Timer", "Abluftschlauch-Abdichtung einplanen"]),
         ],
     ),
     "portasplit_alt": (
@@ -799,7 +807,15 @@ def clean_uwg_and_friction_copy(html: str, rel_path: str) -> str:
     return html
 
 
-def render_kurz_auswahl(group_key: str) -> str:
+MOBILE_JUMP_BY_SLUG: dict[str, tuple[str, str, str, str]] = {
+    "was-bedeutet-btu": ("#eb-sizer", "↓ Zum BTU-Rechner", "comfee-mpph-09crn7", "9.000 BTU prüfen *"),
+    "heizung-20-qm": ("#eb-models", "↓ Alle 5 Modelle (20 m²)", "ir600", "600 W Paneel prüfen *"),
+    "infrarotheizung-watt-rechner": ("#watt-rechner-raumgroesse-und-daemmung-eingeben", "↓ Zum Watt-Rechner", "ir600", "600 W Paneel prüfen *"),
+    "heizluefter-stromverbrauch": ("#eb-heater-cost", "↓ Zum Kostenrechner", "stadler-anna", "Heizlüfter prüfen *"),
+}
+
+
+def render_kurz_auswahl(group_key: str, slug: str = "") -> str:
     heading, rows = HERO_GROUPS[group_key]
     cards_html = []
     for pid, badge, specs in rows:
@@ -823,7 +839,33 @@ def render_kurz_auswahl(group_key: str) -> str:
             f"{escape(HERO_CTA)}</a>{fold}</div>"
             f"</div>"
         )
-    if group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro"):
+    mjump_html = ""
+    if slug in MOBILE_JUMP_BY_SLUG:
+        j_href, j_label, j_pid, j_cta = MOBILE_JUMP_BY_SLUG[slug]
+        jp = PRODUCTS[j_pid]
+        mjump_html = (
+            '<div class="eb-kurz-mjump">'
+            f'<a class="eb-kurz-mjump-calc" href="{escape(j_href, quote=True)}">{escape(j_label)}</a>'
+            f'<a class="eb-kurz-mjump-dp" href="{escape(jp["amazonUrl"], quote=True)}" target="_blank" '
+            f'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+            f'data-store-tag="{TAG}" data-slot="hero" data-slug="{escape(j_pid, quote=True)}">'
+            f"{escape(j_cta)}</a>"
+            "</div>"
+        )
+    if group_key == "btu_quick_pick":
+        tco_bridge = (
+            '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="#eb-sizer" style="font-weight:700;color:#0f4c81">'
+            '→ BTU nach Raumgröße berechnen'
+            '</a> · '
+            '<a href="/guide/heizkosten-vergleich-rechner.html" style="font-weight:700;color:#0f4c81">'
+            'Winter-Heizkosten vergleichen →'
+            '</a> · '
+            '<a href="/guide/klimaanlage-mit-heizfunktion.html#worauf-beim-kauf-achten" style="font-weight:700;color:#0f4c81">'
+            'Klima-Heizfunktion prüfen →'
+            '</a></p>'
+        )
+    elif group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro"):
         tco_bridge = (
             '<p class="eb-kurz-disc" style="margin-top:6px">'
             '<a href="/feuchte-entfeuchtung.html" style="font-weight:700;color:#0f4c81">'
@@ -858,14 +900,21 @@ def render_kurz_auswahl(group_key: str) -> str:
         )
     else:
         tco_bridge = ""
+    extra_attr = ' data-btu-quick-pick="1"' if group_key == "btu_quick_pick" else ""
+    disc_text = (
+        "Anzeige · Affiliate-Links — für dich derselbe Preis."
+        if group_key == "btu_quick_pick"
+        else HERO_DISC
+    )
     return (
-        '<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl" aria-label="Kurz-Auswahl in 30 Sekunden">'
+        f'<!--EB_KURZ_AUSWAHL--><section class="eb-kurz-auswahl"{extra_attr} aria-label="Kurz-Auswahl in 30 Sekunden">'
         '<div class="eb-kurz-head">'
         f'<div class="eb-kurz-h2" role="heading" aria-level="2">{escape(heading)}</div>'
         '<span class="eb-kurz-kicker">30-Sekunden Kurz-Auswahl · Anzeige</span>'
         "</div>"
+        f"{mjump_html}"
         f'<div class="eb-kurz-grid">{"".join(cards_html)}</div>'
-        f'<p class="eb-kurz-disc">{escape(HERO_DISC)}</p>'
+        f'<p class="eb-kurz-disc">{escape(disc_text)}</p>'
         f"{tco_bridge}"
         "</section><!--/EB_KURZ_AUSWAHL-->"
     )
@@ -893,6 +942,8 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         or slug in EDITORIAL_ZERO_AMAZON_SLUGS
     ):
         return None
+    if slug == "was-bedeutet-btu":
+        return "btu_quick_pick"
     if slug == "midea-portasplit-ausverkauft-alternativen":
         return "portasplit_alt"
     if slug == "infrarotheizung-gegen-schimmel":
@@ -1022,7 +1073,7 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     # 1. Hero 30-second Kurz-Auswahl (data-slot="hero") — skip if page already owns #schnell-entscheidung or EB_GUIDE_HERO
     hero_group = classify_winter_hero(rel_path, slug)
     if hero_group and "<h1" in html and 'id="schnell-entscheidung"' not in html and "<!--EB_GUIDE_HERO-->" not in html:
-        hero_html = render_kurz_auswahl(hero_group)
+        hero_html = render_kurz_auswahl(hero_group, slug=slug)
         # Remove older redundant schnellcheck / cro-scenarios on pages upgraded to Kurz-Auswahl
         html = re.sub(r"<!--EB_SCHNELLCHECK-->.*?<!--/EB_SCHNELLCHECK-->", _strip_preserving_hh, html, flags=re.S)
         html = re.sub(r'<section class="cro-scenarios">.*?</section>', "", html, flags=re.S)
@@ -1094,6 +1145,11 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
                 "pm-231-e",
                 "Reale Heizlüfter-Taktung in kWh nachmessen",
                 "Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.",
+            ),
+            "infrarotheizung-watt-rechner": (
+                "pm-231-e",
+                "Tatsächliche Watt & Thermostat-Taktung nachmessen",
+                "Steckdosen-Leistungsmesser zeigt reale kWh pro Heizabend statt reiner Typenschild-Wattzahl.",
             ),
             "lichterkette-stromkosten": (
                 "pm-231-e",

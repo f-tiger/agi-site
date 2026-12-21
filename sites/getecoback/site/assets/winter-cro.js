@@ -10,8 +10,10 @@
 
   function isExcludedSession() {
     var s = location.search || "";
-    if (/[?&](?:__ci|__probe|qa|__qa)(?:=|&|$)/i.test(s)) return true;
+    if (/[?&](?:ci|__ci|ci_audit|__probe|qa|__qa)(?:=|&|$)/i.test(s)) return true;
+    if (/[?&]utm_source=verify(?:&|$)/i.test(s)) return true;
     if (navigator.webdriver) return true;
+    if (/getecoback-ci/i.test(navigator.userAgent || "")) return true;
     if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
     return false;
   }

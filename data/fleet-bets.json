@@ -3230,6 +3230,42 @@
    "source": "sites/baipiaoji/scripts/build.mjs; sites/baipiaoji/assets/site-shell.{js,css}; sites/baipiaoji/assets/style.css; verified-ai-free-tiers:sync.mjs,datasets/*",
    "status": "open",
    "t0_2026-12-21": "MOSS-CEO 2026-12-21 (v0.3.0 Traffic-Famine War Room): shipped HTML/Markdown/Next.js badge tabs, light/dark SVG preview swatches, pre-selected readonly textarea, 3-step /api/verify-badge preview, SLA-truthful $0 vs $29 comparison (24-48h priority verify), desktop 16px submit inputs, and verified-ai-free-tiers 131-row CC-BY-4.0 CSV export (formula-injection hardened, Poe table row fixed)."
+  },
+  {
+   "id": "cro-2026-12-21-e1-btu-f0-bridges-0104",
+   "site": "getecoback",
+   "due": "2027-01-04",
+   "status": "open",
+   "expected_14d_exposures": 35,
+   "metric": "docs/opc-ga4-truth.md (v2) commercial events on /guide/was-bedeutet-btu.html, /guide/heizung-20-qm.html, /guide/infrarotheizung-watt-rechner.html, /guide/heizluefter-stromverbrauch.html plus F0 siteready_audit_cta_click / matrix_bridge_click on the 4 AGI deep articles",
+   "threshold": "At least 2 affiliate_click/affiliate_outbound_click across the 4 E1 high-dwell leak guides OR >=2 siteready_audit_cta_click/matrix_bridge_click across the 4 F0 deep articles (from 0 baseline)",
+   "win": "Above-fold BTU quick-pick /dp/ hero (73.6% -> 12.5%) + 44px mobile jump pills and inline AGI BOFU bridges (7.2%-17.9%) convert existing Bing/Yahoo/ChatGPT readers into measurable commercial clicks",
+   "lose": "0 clicks after >=20 combined human sessions -> re-examine product intent match and mobile fold position",
+   "source": "sites/getecoback/tools/apply_winter_cro_v3.py; sites/getecoback/tools/differentiate_heizung.py; sites/agiscorecard/tools/gen_ai_pace.py; sites/agiscorecard/tools/gen_batch3_final.py"
+  },
+  {
+   "id": "cro-2026-12-21-e4-dr96-dataset-mirror-0104",
+   "site": "buysomething",
+   "due": "2027-01-04",
+   "status": "open",
+   "expected_14d_exposures": 20,
+   "metric": "data/opc-ga4-truth.json E4_buysomething_sourceradar external engaged sessions (baseline 8/28d, 2/7d) and commercial events (baseline 0)",
+   "threshold": ">=12 external engaged sessions/28d OR >=1 sourceradar_sample_csv / sourceradar_checkout_click from AI-assistant/GitHub/Bing discovery",
+   "win": "Public DR96 CC-BY-4.0 dataset mirror (datasets/us-china-hts-section-301/, 62 history rows, 77 Section 301 headings, 20 /hts/ links) + llms.txt citation expands non-direct importer traffic",
+   "lose": "Flat <=8 engaged sessions & 0 events by 2027-01-04 -> attach standalone public repo once token scope allows and promote via weekly dataset digest",
+   "source": "sites/buysomething/tools/export_dr96_dataset.py; sites/buysomething/tools/gen_hts_teardowns.py; datasets/us-china-hts-section-301/README.md"
+  },
+  {
+   "id": "cro-2026-12-21-e5-consensus-e3-series-matrix-0104",
+   "site": "fleet",
+   "due": "2027-01-04",
+   "status": "open",
+   "expected_14d_exposures": 175,
+   "metric": "BPJ post-submit CTR / badgeVerifiedCount + /tools/consensus outbound clicks (baseline 0/175 CTR, 0/4 consensus) & TDS Google US organic users/affiliate clicks on /brands/smiski + /series (baseline 5u/7d, 0 clicks)",
+   "threshold": "BPJ post-submit action CTR >= 2.0% OR >=1 verified badge OR >=1 /tools/consensus outbound click; AND TDS >=1 affiliate_click on /brands/smiski or /series (or +20% Google US clicks/users on expanded 28-series pages)",
+   "win": "44px mobile tap fix + above-fold dual gate + verified quotas/peer bridge lift BPJ conversion; 28-series / 228-figure Dataset+FAQPage matrix lifts TDS Google US organic capture",
+   "lose": "0 BPJ submit actions / 0 badge verifications or flat TDS clicks -> inspect post-submit event drop-off & exact Smiski SERP queries",
+   "source": "sites/baipiaoji/scripts/build.mjs; sites/baipiaoji/data/tools.json; sites/thedollscout/scripts/collecting/series-matrix.mjs; f-tiger/verified-ai-free-tiers v2026.12.21"
   }
  ]
 }

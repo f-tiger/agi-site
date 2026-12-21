@@ -40,10 +40,44 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-@media (max-width: 780px) {
-  .eb-kurz-grid {
-    grid-template-columns: 1fr;
-  }
+.eb-kurz-mjump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.eb-kurz-mjump-calc,
+.eb-kurz-mjump-dp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none !important;
+  flex: 1 1 140px;
+  max-width: 100%;
+  text-align: center;
+}
+.eb-kurz-mjump-calc {
+  background: #ffffff;
+  color: #065f46 !important;
+  border: 1.5px solid #065f46;
+}
+.eb-kurz-mjump-calc:hover {
+  background: #ecfdf5;
+}
+.eb-kurz-mjump-dp {
+  background: #d97706;
+  color: #ffffff !important;
+  border: 1.5px solid #d97706;
+}
+.eb-kurz-mjump-dp:hover {
+  background: #b45309;
+  border-color: #b45309;
 }
 .eb-kurz-card {
   display: flex;
@@ -54,6 +88,28 @@
   border-radius: 10px;
   padding: 13px 14px;
   gap: 8px;
+}
+@media (max-width: 780px) {
+  .eb-kurz-auswahl {
+    padding: 12px 12px;
+    margin: 10px auto 14px;
+  }
+  .eb-kurz-head {
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .eb-kurz-head h2,
+  .eb-kurz-h2 {
+    font-size: 1.02rem;
+  }
+  .eb-kurz-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .eb-kurz-card {
+    padding: 10px 11px;
+    gap: 6px;
+  }
 }
 .eb-kurz-badge {
   display: inline-block;

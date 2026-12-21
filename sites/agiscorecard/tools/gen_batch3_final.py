@@ -162,6 +162,18 @@ for p in PAGES:
     m = re.search(r'(View the live scorecard(?: &rarr;| →)?</a>\s*</div>\n)', html)
     html = html[:m.end(1)] + NEWSLETTER + html[m.end(1):]
     html = html.replace(FOOT_OLD, FOOT_NEW)
+    if p["slug"] == "dario-amodei-agi-prediction":
+        sr_bridge = (
+            '  <aside class="sr-companion-bridge" data-rsi-sr-bofu-bridge="1" aria-label="Research companion: live AI-Search readiness benchmark" style="margin:0 0 1.6rem;padding:14px 16px;background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;">\n'
+            '    <div style="font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;">Companion dataset &middot; SiteReady</div>\n'
+            '    <p style="margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--text);">Reading lab-leader timelines for product or search strategy? Inspect our live 273-site AI-Search readiness dataset (crawler access, SSR pricing, <code>llms.txt</code>) or run a free 10-second URL check.</p>\n'
+            '    <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;">\n'
+            '      <a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;background:var(--accent2);color:#0a0a0b;font-size:13.5px;font-weight:600;text-decoration:none;max-width:100%;">Explore 273-site AI-Search dataset &rarr;</a>\n'
+            '      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:500;text-decoration:none;max-width:100%;">Free URL check &nearr;</a>\n'
+            '    </div>\n'
+            '  </aside>\n'
+        )
+        html = html.replace('<h2>What Amodei actually forecasts</h2>', sr_bridge + '<h2>What Amodei actually forecasts</h2>', 1)
     with open(os.path.join(OUT, p["slug"] + ".html"), "w", encoding="utf-8") as f:
         f.write(html)
     print(f"wrote {p['slug']}.html ({len(html)} b) title={len(p['title'])} desc={len(p['desc'])}")

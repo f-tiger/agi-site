@@ -395,12 +395,18 @@ def _aggregate_page_intelligence(
     page_comm_rows: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     """Builds sanitized top pages, 7d sprouting acquisition pages, and high-dwell 0-action leak pages."""
+    def _is_loopback_source(src_medium: str) -> bool:
+        s = src_medium.lower()
+        return any(tok in s for tok in ("127.0.0.1", "localhost", "[::1]", "0.0.0.0"))
+
     by_page_28: dict[str, dict[str, Any]] = {}
     for r in pages_28d_rows:
         p = sanitize_page_path(r.get("pagePath", "/"))
         if p == "/[redacted-pii]":
             continue
         sm = str(r.get("sessionSourceMedium") or "(unknown)").strip()
+        if _is_loopback_source(sm):
+            continue
         u = int(r.get("activeUsers") or 0)
         eng = int(r.get("engagedSessions") or 0)
         dur = float(r.get("userEngagementDuration") or 0.0)
@@ -421,6 +427,8 @@ def _aggregate_page_intelligence(
         if p == "/[redacted-pii]":
             continue
         sm = str(r.get("sessionSourceMedium") or "(unknown)").strip()
+        if _is_loopback_source(sm):
+            continue
         u = int(r.get("activeUsers") or 0)
         eng = int(r.get("engagedSessions") or 0)
         dur = float(r.get("userEngagementDuration") or 0.0)

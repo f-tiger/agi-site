@@ -1813,12 +1813,14 @@ def models_block(device, en=False, slug=None):
             method = '<details class="eb-shop-method"><summary>Methodik, Datenquellen &amp; Hinweise</summary><p>' + ' '.join(notes) + '</p></details>'
     # Heading is a styled <div>, not <h2>, so build_onpage's TOC (which slugs
     # every <h2> in <article>) leaves it alone — keeps the two injectors idempotent.
+    grid_style = (' style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"'
+                  if len(entries) == 5 else '')
     return (f'<!--EB_MODELS--><section class="eb-shop eb-models" id="eb-models">'
             f'<div class="eb-shop-h">{head}</div>'
             f'<p class="eb-shop-sub" style="margin-bottom:6px;"><span style="font-size:11px;color:#8a99a6;">'
             f'{AD_LABEL[en]}</span></p>'
             f'<p class="eb-shop-sub">{sub}</p>'
-            f'<div class="eb-shop-grid">{cards}</div>{method}</section><!--/EB_MODELS-->\n')
+            f'<div class="eb-shop-grid"{grid_style}>{cards}</div>{method}</section><!--/EB_MODELS-->\n')
 
 
 # Optional US recommendations are an explicit shopping-market choice. Existing

@@ -736,10 +736,11 @@ def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]], sample_csv_href:
         for r in records[:5]
     )
     csv_note = f" Free 10-SKU CSV sample: https://source.agiscorecard.com{sample_csv_href}." if sample_csv_href else ""
+    gh_mirror_note = " Open CC-BY-4.0 GitHub mirror (duty stack, Section 301 ladder, CPSC recalls, Federal Register changes): https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301."
     bullet = (
         f"- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts): "
         f"{len(records)} deterministic category dossiers joining 1688 factory cost bands, official USITC candidate headings (/passports.json), "
-        f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}.{csv_note}"
+        f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}.{csv_note}{gh_mirror_note}"
     )
     lines = raw_llms.splitlines()
     out: list[str] = []
