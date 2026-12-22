@@ -7,8 +7,8 @@
       "name": "com.agiscorecard/agi-scorecard",
       "endpoint": "https://agiscorecard.com/mcp",
       "manifestPath": "sites/agiscorecard/tools/analytics-worker/index.js",
-      "version": "1.0.1",
-      "toolsSha256": "57d2f142c2d0e3056e0205b9516f7012ccbc5deb67835053c0c10a8a1c83cea7",
+      "version": "1.0.2",
+      "toolsSha256": "9ef2ffc2817193ee234e8ee5cfa11554b9cb3eed58d7473bb7013c4c94a652c9",
       "contractSources": [
         "sites/agiscorecard/tools/analytics-worker/index.js"
       ]
@@ -17,8 +17,8 @@
       "name": "io.github.f-tiger/agent-skill-audit",
       "endpoint": "https://agiscorecard.com/api/skillshield/mcp",
       "manifestPath": "sites/agiscorecard/skillshield-server.json",
-      "version": "1.0.0",
-      "toolsSha256": "ea656bb92aa86d0c3bf8330a0aba561ae9defd5036c792bb76daa3b044b2bef0",
+      "version": "1.0.1",
+      "toolsSha256": "a58750d285275ec6f2fc53c61e8dee1b2b41e6e9d158fc6913c96f5e58a81836",
       "contractSources": [
         "sites/agiscorecard/skillshield-server.json",
         "sites/agiscorecard/tools/skillshield/server.mjs"

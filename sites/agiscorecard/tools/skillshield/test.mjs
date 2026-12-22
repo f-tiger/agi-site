@@ -288,7 +288,7 @@ test('Disjoint 29.00 USDT BEP-20 checkout verifies finalized blocks, blocks cros
   assert.equal(delivRes.headers.get('x-frame-options'), 'DENY');
 });
 
-test('SkillShield MCP v1.0.0 records bounded caller outcomes and honors QA/DNT/GPC exclusions', async () => {
+test('SkillShield MCP v1.0.1 records bounded caller outcomes and honors QA/DNT/GPC exclusions', async () => {
   const db = createMockD1();
   const pending = [];
   const ctx = { waitUntil: (p) => pending.push(p) };

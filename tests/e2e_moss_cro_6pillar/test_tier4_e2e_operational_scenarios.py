@@ -448,7 +448,7 @@ class TestTier4E2EOperationalScenarios(unittest.TestCase):
             tc=self,
             feature="S4-MCP",
         )
-        self.assertEqual((((agi_rpc[1].get("result") or {}).get("serverInfo") or {}).get("version")), "1.0.1")
+        self.assertEqual((((agi_rpc[1].get("result") or {}).get("serverInfo") or {}).get("version")), "1.0.2")
 
         eco_rpc = run_stdio_mcp_rpc(
             ["node", "src/server.mjs", "--curated"],

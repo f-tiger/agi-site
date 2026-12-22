@@ -29,7 +29,7 @@ export const SKILLSHIELD_FUNNEL_EVENTS = Object.freeze([
 ]);
 
 export const SKILLSHIELD_MCP_NAME = 'io.github.f-tiger/agent-skill-audit';
-export const SKILLSHIELD_MCP_VERSION = '1.0.0';
+export const SKILLSHIELD_MCP_VERSION = '1.0.1';
 export const SKILLSHIELD_MCP_INFO = Object.freeze({
   name: SKILLSHIELD_MCP_NAME,
   version: SKILLSHIELD_MCP_VERSION,
