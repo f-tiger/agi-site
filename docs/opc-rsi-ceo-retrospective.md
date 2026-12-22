@@ -1,6 +1,6 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-22T00:42:07Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
+- **复盘时间 (UTC)**：`2026-12-22T06:56:55Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
 - **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`51/52 PASS` (`hard=29`, `soft=23`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `26.7%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `36` 笔开放赌注 | 无望早停止损 `['tds-aggregate-cache-d1-1223']` | 零到达断桥告警 `[]` | 优效提前锁定 `[]`
@@ -18,7 +18,7 @@
 | 5 | `E3_us_entry_calculator_direct_dp` | `E3_thedollscout_us` | **0.4444** | 57 | 0 | $0.00 | `KEEPALIVE_ONLY` |
 | 6 | `E5_high_dwell_planner_and_search_gap` | `E5_baipiaoji` | **0.4251** | 132 | 16 | $0.00 | `DEFEND_AND_MONETIZE` |
 | 7 | `E2_oss_github_action_funnel` | `E2_siteready_b2b` | **0.3702** | 47 | 0 | $0.00 | `GATED_AWAITING_EXPOSURES` |
-| 8 | `E1_de_high_euro_short_to_go` | `E1_getecoback_de_au` | **0.2989** | 2171 | 4 | $0.00 | `ACTIVE_SCALE` |
+| 8 | `E1_de_high_euro_short_to_go` | `E1_getecoback_de_au` | **0.2992** | 2271 | 4 | $0.00 | `ACTIVE_SCALE` |
 | 9 | `E5_oauth_submit_traffic_proof_paywall` | `E5_baipiaoji` | **0.1954** | 175 | 0 | $0.00 | `DEFEND_AND_MONETIZE` |
 
 ## 二、V4 演化炉硬门禁（多传感器融合 `B_eff` + `L3→L2→L1` 断裂诊断 + 现金流速 `$/day` + 飞轮 $b_c$）
@@ -32,7 +32,7 @@
 | `E2_siteready_b2b` | `8.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$1.0193` | `0.0` |
 | `E3_thedollscout_us` | `12.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.0009` | `0.0` |
 | `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.1430` | `0.0` |
-| `E5_baipiaoji` | `63.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.3377` | `0.0` |
+| `E5_baipiaoji` | `63.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.3380` | `0.0` |
 
 ## 三、在编公司级特遣 Agent 基因版本账本
 

@@ -7,9 +7,9 @@
     "version": "0.3.0-embedded-v4",
     "commit_sha": null
   },
-  "generated_at": "2026-12-22T00:42:06Z",
+  "generated_at": "2026-12-22T06:56:54Z",
   "fleet_traffic_famine_emergency": true,
-  "fleet_external_engaged_sessions_28d": 278.0,
+  "fleet_external_engaged_sessions_28d": 279.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
   "engine_famine_regimes": {
     "E1_getecoback_de_au": {
@@ -81,7 +81,7 @@
     },
     "E5_baipiaoji": {
       "entity_id": "E5_baipiaoji",
-      "daily_arrival_rate": 4.5,
+      "daily_arrival_rate": 4.5357,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
       "famine_severity_index": 0.0,
@@ -91,7 +91,7 @@
       "mandatory_action_classes": [
         "joint_distribution_and_conversion_scale"
       ],
-      "reason": "Arrival rate 4.50/day >= target 3.50/day: healthy scale regime."
+      "reason": "Arrival rate 4.54/day >= target 3.50/day: healthy scale regime."
     }
   },
   "min_expected_14d_human_exposures_gate": 15,
@@ -180,84 +180,6 @@
       "ids_velocity_index": 132.3271
     },
     {
-      "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
-      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
-      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
-      "engine_id": "E5_baipiaoji",
-      "bandit_arm": "E5_high_dwell_planner_and_search_gap",
-      "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
-      "specialist_agent_id": "surgeon-bpj-tds-monetizer",
-      "title": "Unlock Sleeping 157/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
-      "buyer_pain": "157 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
-      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-      "expected_14d_human_exposures": 157,
-      "expected_delta_daily_arrival_rate": 2.8,
-      "expected_delta_stock": 4.0,
-      "action_kind": "external_acquisition",
-      "traffic_signal_score": 96.0,
-      "checkout_proximity_score": 88.0,
-      "same_day_ship_score": 92.0,
-      "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
-      "target_files": [
-        "sites/baipiaoji/scripts/build.mjs",
-        "sites/baipiaoji/functions/api/verify-badge.js",
-        "../verified-ai-free-tiers/README.md"
-      ],
-      "verification_cmds": [
-        "node --test sites/baipiaoji/tests/*.test.mjs"
-      ],
-      "bandit_win_prior": 0.4251,
-      "cash_ev_score": 82.5,
-      "ga4_live_sprouting_urls_7d": [
-        "/ (5u via cn.bing.com / referral)",
-        "/c/api (3u via (not set))",
-        "/tools/cherry-studio (2u via cn.bing.com / referral)",
-        "/tools/google-flow (2u via cn.bing.com / referral)"
-      ],
-      "ga4_live_high_dwell_leak_urls": [
-        "/tools/consensus (4u, 49.2s, 0 actions)"
-      ],
-      "traffic_famine_regime": {
-        "entity_id": "E5_baipiaoji",
-        "daily_arrival_rate": 4.5,
-        "target_daily_arrival_rate": 3.5,
-        "min_viable_daily_rate": 1.0714,
-        "famine_severity_index": 0.0,
-        "regime": "TRAFFIC_HEALTHY_SCALE",
-        "forbid_on_site_micro_ui": false,
-        "arrival_gain_multiplier": 1.0,
-        "mandatory_action_classes": [
-          "joint_distribution_and_conversion_scale"
-        ],
-        "reason": "Arrival rate 4.50/day >= target 3.50/day: healthy scale regime."
-      },
-      "ex_ante_feasibility": {
-        "bet_or_pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
-        "entity_id": "E5_baipiaoji",
-        "action_kind": "distribution_or_stock",
-        "sensor_observable": true,
-        "estimated_daily_rate": 3.0857,
-        "expected_window_exposures": 43.2,
-        "b_min": 15.0,
-        "poisson_power_ge_b_min": 1.0,
-        "feasible": true,
-        "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=43.2, power=100.00%)."
-      },
-      "ids_velocity": {
-        "action_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
-        "entity_id": "E5_baipiaoji",
-        "expected_delta_usd_30d": 117.08,
-        "expected_delta_stock": 4.0,
-        "posterior_uncertainty_bits": 0.6406,
-        "expected_resolve_days": 5.84,
-        "value_velocity_per_day": 116.5939,
-        "info_velocity_per_day": 0.8769,
-        "ids_velocity_index": 117.4708
-      },
-      "ids_velocity_index": 117.4708
-    },
-    {
       "pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
       "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
@@ -339,6 +261,84 @@
         "ids_velocity_index": 116.9191
       },
       "ids_velocity_index": 116.9191
+    },
+    {
+      "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+      "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
+      "tier": "TIER_P0_EXTERNAL_TRAFFIC_BREAKOUT",
+      "engine_id": "E5_baipiaoji",
+      "bandit_arm": "E5_high_dwell_planner_and_search_gap",
+      "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
+      "specialist_agent_id": "surgeon-bpj-tds-monetizer",
+      "title": "Unlock Sleeping 157/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "buyer_pain": "157 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
+      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
+      "expected_14d_human_exposures": 157,
+      "expected_delta_daily_arrival_rate": 2.8,
+      "expected_delta_stock": 4.0,
+      "action_kind": "external_acquisition",
+      "traffic_signal_score": 96.0,
+      "checkout_proximity_score": 88.0,
+      "same_day_ship_score": 92.0,
+      "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
+      "target_files": [
+        "sites/baipiaoji/scripts/build.mjs",
+        "sites/baipiaoji/functions/api/verify-badge.js",
+        "../verified-ai-free-tiers/README.md"
+      ],
+      "verification_cmds": [
+        "node --test sites/baipiaoji/tests/*.test.mjs"
+      ],
+      "bandit_win_prior": 0.4251,
+      "cash_ev_score": 82.5,
+      "ga4_live_sprouting_urls_7d": [
+        "/ (5u via cn.bing.com / referral)",
+        "/c/api (2u via (not set))",
+        "/tools/cherry-studio (2u via cn.bing.com / referral)",
+        "/tools/google-flow (2u via cn.bing.com / referral)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/tools/consensus (4u, 49.2s, 0 actions)"
+      ],
+      "traffic_famine_regime": {
+        "entity_id": "E5_baipiaoji",
+        "daily_arrival_rate": 4.5357,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.0,
+        "regime": "TRAFFIC_HEALTHY_SCALE",
+        "forbid_on_site_micro_ui": false,
+        "arrival_gain_multiplier": 1.0,
+        "mandatory_action_classes": [
+          "joint_distribution_and_conversion_scale"
+        ],
+        "reason": "Arrival rate 4.54/day >= target 3.50/day: healthy scale regime."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+        "entity_id": "E5_baipiaoji",
+        "action_kind": "distribution_or_stock",
+        "sensor_observable": true,
+        "estimated_daily_rate": 3.1857,
+        "expected_window_exposures": 44.6,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 1.0,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Powered (expected=44.6, power=100.00%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+        "entity_id": "E5_baipiaoji",
+        "expected_delta_usd_30d": 119.69,
+        "expected_delta_stock": 4.0,
+        "posterior_uncertainty_bits": 0.6406,
+        "expected_resolve_days": 5.77,
+        "value_velocity_per_day": 113.321,
+        "info_velocity_per_day": 0.888,
+        "ids_velocity_index": 114.2091
+      },
+      "ids_velocity_index": 114.2091
     },
     {
       "pain_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",

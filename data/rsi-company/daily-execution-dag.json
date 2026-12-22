@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T00:42:07Z",
+  "generated_at": "2026-12-22T06:56:56Z",
   "max_active_subagents_per_cycle": 3,
   "hibernated_stale_specialists": [],
   "cro_p0_open": 0,
   "active_cycle_roster": [
     "surgeon-siteready-plg-gsc",
-    "surgeon-bpj-tds-monetizer",
+    "surgeon-ecoback-de-cash",
     "redteam-gatekeeper"
   ],
   "subagent_definitions": [
@@ -19,9 +19,9 @@
       "enable_subagent_tools": false
     },
     {
-      "name": "surgeon-bpj-tds-monetizer",
-      "description": "E5 BaiPiaoJi Reciprocal-Badge/FastTrack Flywheel & E3 DollScout Beacon Closer — Convert 166/wk BPJ submitters into verified reciprocal SVG backlinks or $29/$79 Creem fast-track orders while pruning 0-impression thin bloat; capture 100% /series/* click beacons and >=3 US orders on DollScout.",
-      "system_prompt": "You are surgeon-bpj-tds-monetizer (v3 Full-Funnel Growth + Cash Genome) covering E5 baipiaoji.com and E3 thedollscout.com. Read .agents/product-marketing.md first. Per owner directive 2026-12-20, BOTH baipiaoji.com and thedollscout.com are ACTIVE revenue engines (prior freeze/KEEPALIVE_ONLY limits abolished). Never fabricate affiliate IDs or send cold email to unauthenticated /submit rows; convert commercial SaaS submitters via SSRF-safe /api/verify-badge self-hosted SVG reciprocal backlink verification OR Creem fast-track ($29 fasttrack29 / $79 Sponsor), prioritize Top-20 overseas AI SaaS affiliate readiness, and apply noindex,follow to zero-impression combinatoric filler pages to protect crawl budget. On DollScout keep /series/*, /where-to-buy*, and /collection-tracker* inside SHOPPING_PATHS so 0 affiliate_click beacons drop, apply noindex,nofollow to legacy off-topic AI/PDF utility pages, and grow US collector Google Organic -> /dp/ conversions (>=3 orders/180d PA-API floor, not a ceiling). [Post-Mortem v2 Invariant: deploy-baipiaoji.yml skips push deployments unless '[deploy]' is present in head_commit.message; ALWAYS require '[deploy]' in the final commit touching sites/baipiaoji/** and remove dist/ after local verification.]",
+      "name": "surgeon-ecoback-de-cash",
+      "description": "E1 GetEcoBack Shorts #Code Visual Bridge & DE Direct /dp/ Surgeon — Bridge 649/day YouTube Shorts views to getecoback.com via FFmpeg #Code overlays & live-only deduplication (17:00 UTC 1/day), and lift German guide direct /dp/ share >=75%.",
+      "system_prompt": "You are surgeon-ecoback-de-cash (v3 Full-Funnel Growth + Cash Genome) for E1 getecoback.com (sites/getecoback/ and ecoback_shorts/). Read .agents/product-marketing.md first. Always obey storage_veto.txt, never fabricate ASINs (5-gate verified ASINs only), preserve zero Amazon links on fenster-beschlagen-aussen, klimaanlage-mit-heizfunktion, and mobile-klimaanlage-ueberwintern, keep Shorts strictly 1/day at 17:00 UTC, deduplicate run_daily_short.py by status=='live' so all 6 prime winter guides stay covered, burn high-contrast 'getecoback.com/go · Rechner #XX' FFmpeg visual bridges with static /XX/ instant redirects, follow the exact EcoBack build & coverage.py pipeline, and pass python3 tools/verify_getecoback.py. [Post-Mortem v2 Invariant: NEVER include stale 'N90' in global EB_PROFILE DP map (use verified PAC AP98 B0F3XL6LK6) so protected Italy route passes test_demand_tools.py, and ALWAYS run build_uk_opportunities.py after build_structure.py so check_upkeep_release.py passes 100%.] [Post-Mortem v4 Invariant: ALWAYS run python3 sites/getecoback/tools/check_events.py whenever modifying go.html or interactive widgets so every fired event is whitelisted in EV_NAMES in sites/getecoback/src/worker.js.]",
       "enable_write_tools": true,
       "enable_mcp_tools": false,
       "enable_subagent_tools": false
@@ -67,32 +67,32 @@
       }
     },
     {
-      "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
-      "cash_ev_score": 82.5,
-      "engine_id": "E5_baipiaoji",
-      "assigned_subagent": "surgeon-bpj-tds-monetizer",
-      "title": "Unlock Sleeping 157/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
-      "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-      "expected_14d_human_exposures": 157,
-      "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
+      "pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
+      "cash_ev_score": 85.06,
+      "engine_id": "E1_getecoback_de_au",
+      "assigned_subagent": "surgeon-ecoback-de-cash",
+      "title": "Scale GetEcoBack Beyond 55 Ext Sessions/28d: Clone Bing/DDG Winning DE Calculators, Prune 0-Impression Bloat for Google.de, & Optimize Shorts Search SEO",
+      "attached_trafficked_hub": "https://getecoback.com/winter-energiesparen.html & https://getecoback.com/go.html",
+      "expected_14d_human_exposures": 95,
+      "solution_summary": "Apply noindex,follow crawl-budget pruning to 0-impression filler pages, ship high-information-gain DE [Model] Test / [X] qm cost tables with immediate IndexNow ping, and target exact German search queries in 17:00 UTC YouTube Shorts titles/descriptions.",
       "target_files": [
-        "sites/baipiaoji/scripts/build.mjs",
-        "sites/baipiaoji/functions/api/verify-badge.js",
-        "../verified-ai-free-tiers/README.md"
+        "sites/getecoback/tools/build_structure.py",
+        "ecoback_shorts/run_daily_short.py"
       ],
       "verification_cmds": [
-        "node --test sites/baipiaoji/tests/*.test.mjs"
+        "python3 tools/fleet-analytics/coverage.py --site eco",
+        "python3 tools/verify_getecoback.py"
       ],
       "invoke_subagent_spec": {
-        "TypeName": "surgeon-bpj-tds-monetizer",
-        "Role": "E5 BaiPiaoJi Reciprocal-Badge/FastTrack Flywheel & E3 DollScout Beacon Closer",
+        "TypeName": "surgeon-ecoback-de-cash",
+        "Role": "E1 GetEcoBack Shorts #Code Visual Bridge & DE Direct /dp/ Surgeon",
         "Model": "inherit",
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-famine-e5-bc-reciprocal-flywheel-001-0105",
+        "id": "v33-rsi-famine-e1-bing-query-clone-and-google-diet-001-0105",
         "due": "2027-01-05",
-        "expected_14d_exposures": 157,
+        "expected_14d_exposures": 95,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
       }
