@@ -1,8 +1,8 @@
 # AGI Consensus Board: What Forecasters Put on AGI by 2027–2040
 
-_Last updated: December 14, 2026 · Updated as verdicts change_
+_Last updated: December 21, 2026 · Updated as verdicts change_
 
-**Answer:** Snapshot 2026-12-14 19:49 UTC — median across 2 series: before 2027: 2% (spread 3%); before 2028: 38% (spread 26%); before 2030: 68% (spread 23%). A median over independent venues, not an opinion: venues read polymarket, kalshi, manifold; each series resolves on its own rules, the spread is shown, and the formula is published.
+**Answer:** Snapshot 2026-12-21 15:43 UTC — median across 2 series: before 2027: 2% (spread 1%); before 2028: 41% (spread 14%); before 2030: 70% (spread 23%). A median over independent venues, not an opinion: venues read polymarket, kalshi, manifold; each series resolves on its own rules, the spread is shown, and the formula is published.
 
 ## FAQ
 
@@ -12,7 +12,7 @@ No. It is a median over independent public forecasting venues, computed by a pub
 
 **What do forecasters put on AGI right now?**
 
-Snapshot 2026-12-14 19:49 UTC, median across kalshi-any-company-announce, manifold-we-get-agi series: before 2027: 2% (spread 3%); before 2028: 38% (spread 26%); before 2030: 68% (spread 23%). Each series resolves on its own rules, so treat the spread as part of the answer.
+Snapshot 2026-12-21 15:43 UTC, median across kalshi-any-company-announce, manifold-we-get-agi series: before 2027: 2% (spread 1%); before 2028: 41% (spread 14%); before 2030: 70% (spread 23%). Each series resolves on its own rules, so treat the spread as part of the answer.
 
 **Are these live odds?**
 

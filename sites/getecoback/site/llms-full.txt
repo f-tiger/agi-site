@@ -3222,6 +3222,19 @@ Hinweis: Redaktionelle Einordnung anhand der verlinkten Quellen, keine eigenen G
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizluefter-stromverbrauch.html
 
+## Was kosten 20 Minuten, zwei Stunden oder ein Abend?
+Vergleiche zuerst drei kurze Rechenbeispiele ohne Eingabe. Alle rechnen mit 2.000 W bei voller Heizleistung und einem frei gewählten Arbeitspreis von 0,40 €/kWh. Das ist kein aktueller Durchschnittstarif und keine Messung deines Geräts.
+**Reale Heizlüfter-Taktung in kWh nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
+20 Minuten · 0,27 €2 Stunden · 1,60 €4 Stunden · 3,20 €
+Die Auswahl lädt jeweils das vollständige Beispiel. Für deinen Tarif oder eine andere Leistung öffne die Einstellungen.
+
+100 % bedeutet ununterbrochen mit der eingestellten Leistung. Eine kleinere Prozentzahl ist eine Annahme, keine garantierte Thermostat-Ersparnis. Für tatsächliche Kosten den gesamten kWh-Verbrauch messen; Standby und Lüfternachlauf fehlen in der Leistungsrechnung.
+**Erst den Zweck prüfen:** Kurzzeitige Zusatzwärme ist eine andere Aufgabe als Raumheizung über viele Stunden. Eine niedrigere Wattzahl beweist weder gleiche Wärme noch niedrigere Gesamtkosten. Feuchte Wäsche gehört nicht auf das Heizgerät; dafür gibt es den [Vergleich für eine gleich trockene Ladung](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html).
+[Tatsächlichen Verbrauch messen](https://getecoback.com/strommess-protokoll.html) · [Vor einem Neukauf: Heizarten vergleichen](https://getecoback.com/guide/heizkosten-vergleich-rechner.html) · [Verbraucherzentrale: Vorsicht bei Sparversprechen für Steckdosen-Heizgeräte](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/stromsparboxen-und-heizluefter-fuer-steckdosen-ohne-spareffekt-78391)
+Die drei Beispielkosten oben funktionieren ohne JavaScript. Formel: W ÷ 1.000 × Stunden × Heizanteil ÷ 100 × €/kWh × Tage. 20 Minuten sind ein Drittel einer Stunde: 2 kW × ⅓ h × 0,40 €/kWh = rund 0,27 €. Eigene Werte lassen sich mit JavaScript berechnen.
+
 Der Heizlüfter ist das klassische „schnell warm"-Gerät: 25 Euro im Baumarkt, einstecken, und nach Sekunden kommt Wärme. Was auf dem Preisschild nicht steht: Er ist eines der stromhungrigsten Geräte im Haushalt. Bevor du ihn im Herbst wieder täglich laufen lässt, lohnt der Blick auf die Zahlen — sie sind einfach zu rechnen und ziemlich eindeutig. Hier bekommst du die Kosten pro Stunde, pro Abend und pro Monat für alle gängigen Wattzahlen, die Formel zum Nachrechnen mit deinem eigenen Tarif und eine ehrliche Antwort auf die Frage, wann sich das Gerät trotzdem lohnt.
 
 **Kurz gesagt:** Ein Heizlüfter auf voller Stufe zieht meist **2000 Watt = 2 kWh pro Stunde**. Bei einem Strompreis von ~40 ct/kWh sind das rund **0,80 € pro Stunde**. Läuft er 4 Stunden am Tag, kostet das etwa **3,20 € pro Tag** — hochgerechnet **~96 € pro Monat**. Als Dauerheizung ist er damit viel zu teuer; als kurzzeitige Zusatzheizung (Bad am Morgen, Übergangszeit) ist er völlig okay.
@@ -4617,6 +4630,8 @@ Möchtest du den ganzen Raum heizen oder nur kurz am Schreibtisch oder im Bad W�
 ## Watt-Rechner: Raumgröße und Dämmung eingeben
 
 **Beispiel für 18 m²:** Wählst du ausdrücklich schlechte Dämmung, ergibt die Faustregel 18 m² × 100 W/m² = **1.800 W** für den ganzen Raum. Bei mittlerer Dämmung sind es 1.440 W, bei guter 1.080 W. „Altbau“ allein verrät die Dämmstufe nicht: Wurden Fenster, Außenwände oder Dach inzwischen saniert?
+**Tatsächliche Watt & Thermostat-Taktung nachmessen — Brennenstuhl Primera-Line PM 231 E**Steckdosen-Leistungsmesser zeigt reale kWh pro Heizabend statt reiner Typenschild-Wattzahl.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 Bei 0,30 €/kWh kostet eine Stunde Volllast mit 1.800 W genau **0,54 €** (1,8 kW × 1 h × 0,30 €/kWh). Für eine dauerhafte Raumheizung sind die tatsächlichen Wärmeverluste entscheidend. Wie der Fachbetrieb die raumweise Heizlast ermittelt, erklärt die [Verbraucherzentrale Rheinland-Pfalz: Heizung mit Qualität (PDF)](https://www.verbraucherzentrale-rlp.de/sites/default/files/2025-02/250210_bhp_vz_heizung_qualitaet.pdf).
 
@@ -12602,10 +12617,12 @@ Für normal gedämmte Räume gilt die Faustregel **60–100 W pro m²** — bei 
 | Bis ca. 6 m² (Flur, kleines Büro) | 300–500 W | Kleinere Paneele der Wand-/Decken-Serie — konkrete Rechnung im [10-m²-Ratgeber](https://getecoback.com/guide/heizung-10-qm.html) |
 | 6–10 m² (kleines Schlafzimmer, Homeoffice) | 600 W | Schmidbauer Hybrid Pro 600 W — Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich |
 | 7–11 m², auch Bad/Feuchtraum | 700 W | Schmidbauer ISP T 700 W — laut Hersteller für Feuchträume geeignet, die Antwort auf „Heizung fürs Bad“ |
+| Vergleich: 600 W (andere Marke) | 600 W · Direkt-Produktseite | Könighaus P600 Eco (600 W, Amazon /dp/) — eigenständige Alternative (nicht Schmidbauer) mit Steckdosenthermostat für zeitbegrenzte Zonenwärme |
+| Taktung & Raumklima prüfen (Zubehör) | Verifiziertes Messzubehör | Brennenstuhl PM 231 E (reale kWh an der Steckdose) & TFA Thermo-Hygrometer 30.5055.01 (Temperatur & % RH vor dem Kauf prüfen) |
 | Über ~11 m² | Mehr Watt oder mehrere Paneele | Erst rechnen, dann kaufen: [Watt-Rechner](https://getecoback.com/guide/infrarotheizung-watt-rechner.html) und die Raumgrößen-Ratgeber von [15](https://getecoback.com/guide/heizung-15-qm.html), [20](https://getecoback.com/guide/heizung-20-qm.html), [30](https://getecoback.com/guide/heizung-30-qm.html) bis [50 m²](https://getecoback.com/guide/heizung-50-qm.html) |
 | Garage / Werkstatt | Sonderfall | Punktwärme ja, ganze Garage nein — warum, steht im [Garagen-Ratgeber](https://getecoback.com/guide/infrarotheizung-garage.html) |
 
-Anzeige · Affiliate-Links — du zahlst denselben Preis. Nicht selbst getestet; Links führen zur Amazon-Suche nach dem Modellnamen.
+Anzeige · Affiliate-Links — du zahlst denselben Preis. Nicht selbst getestet; Schmidbauer-Links führen zur Modellnamen-Suche, klar gekennzeichnete Vergleichsalternativen und Messzubehör direkt zur jeweiligen Amazon.de-Produktseite.
 
 ## Was kostet der Betrieb?
 
@@ -17444,6 +17461,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/draughty-windows-rented-home.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Find the source without a flame
 With the window shut, observe movement of a light tissue near the frame on a windy day. This is only a rough indication, not an airtightness test. Cold air moving down a cold pane can feel like a draught even with intact seals. Check visible damage and whether the sash closes correctly; do not force the hardware.
 
@@ -18174,6 +18193,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/fairy-lights-electricity-cost.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -18554,6 +18575,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/heating-night-setback.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Check how quickly the home responds
 A radiator system in a responsive room behaves differently from slow underfloor heating. A well-insulated home may lose little temperature overnight, so a deep setback can add little benefit. Heat pumps and weather-compensated systems can lose efficiency if recovery needs much hotter water. Follow the installer’s control guidance rather than imposing one schedule on every system.
 
@@ -18824,6 +18847,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Compare personal warmth and room heating for home working. Calculate electricity from actual use and keep ventilation, moisture and safety in view.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/keep-warm-working-from-home.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Start with the workspace
 Move away from a cold pane or a draught where possible. Add clothing and floor insulation under your feet without blocking vents or creating trip hazards. Check the existing heating schedule and whether furniture obstructs a radiator. These reversible changes can improve comfort before another appliance is needed.
@@ -19931,6 +19956,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/radiator-not-heating.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## One radiator or the whole home?
 Confirm that heating is scheduled on, that the room needs heat and that the room thermostat is requesting it. A radiator can correctly cool down once its target is reached. If several radiators stay cold, check the permitted user controls and report the pattern; a new radiator head will not repair a boiler or circulation fault.
 
@@ -20048,6 +20075,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/shower-cost-calculator.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
 
@@ -20091,6 +20120,8 @@ Note: Editorial guidance based on the linked sources, not our own device tests. 
 > Check radiator valve compatibility, routines and total costs. Calculate simple payback using your own savings assumptions before buying smart controls.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/smart-radiator-valves-worth-it.html
+
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
 
 ## Calculate with your own values
 Defaults are illustrative scenarios, not current tariffs or measured savings. Use one currency for every amount; no exchange-rate conversion. Units are litres, °C and kWh.
@@ -22287,6 +22318,8 @@ Editorial buying guidance, not hands-on product testing. The HTML page contains 
 
 Canonical (HTML, zitierfähig): https://getecoback.com/au/evaporative-cooler-or-portable-ac.html
 
+Copy shareable link / summary
+
 ## Start with humidity where you actually live
 An evaporative cooler passes air over water and adds moisture. Its usefulness depends on how readily water can evaporate; humid conditions limit that process. CHOICE identifies dry climates as the suitable setting and warns about moisture build-up without ventilation. Do not treat an entire state or the whole country as one climate: coastal humidity and inland conditions can differ, and conditions change through the season.
 
@@ -22327,8 +22360,10 @@ Canonical (HTML, zitierfähig): https://getecoback.com/au/fan-running-cost.html
 ## Calculate your usage cost in AUD
 Invented example values, not current tariffs or product measurements. Enter electrical input watts and non-overlapping hours; both time blocks together must be at most 24 hours per day. Rates are in Australian cents per kWh, not dollars.
 
-Download calculation as textInputs stay in this browser. After analytics consent, only fixed start, confirmed completion and export actions may be counted. No input values are sent. Your downloaded file contains the inputs.
+Download calculation as textInputs stay in this browser. Only fixed start, confirmed completion, export and share-button clicks may be counted. No input values are sent. Your downloaded file contains the inputs.
 For a personal calculation, enable JavaScript. You can still use the formula and example below.
+
+Copy shareable link / summary
 
 ## Formula and example
 Daily kWh = watts ÷ 1,000 × (hours 1 + hours 2). Daily AUD = watts ÷ 1,000 × (hours 1 × cents 1 + hours 2 × cents 2) ÷ 100. Multiply by days for the period. An illustrative 50 W fan uses 0.30 kWh and costs AUD 0.105 per day, or AUD 3.15 over 30 days, using four hours at 40 c/kWh and two at 25 c/kWh. Neither example is a tested device or tariff recommendation.
@@ -22452,8 +22487,10 @@ Canonical (HTML, zitierfähig): https://getecoback.com/au/portable-air-condition
 ## Calculate your usage cost in AUD
 Invented example values, not current tariffs or product measurements. Enter electrical input watts and non-overlapping hours; both time blocks together must be at most 24 hours per day. Rates are in Australian cents per kWh, not dollars.
 
-Download calculation as textInputs stay in this browser. After analytics consent, only fixed start, confirmed completion and export actions may be counted. No input values are sent. Your downloaded file contains the inputs.
+Download calculation as textInputs stay in this browser. Only fixed start, confirmed completion, export and share-button clicks may be counted. No input values are sent. Your downloaded file contains the inputs.
 For a personal calculation, enable JavaScript. You can still use the formula and example below.
+
+Copy shareable link / summary
 
 ## Formula and example
 Daily kWh = watts ÷ 1,000 × (hours 1 + hours 2). Daily AUD = watts ÷ 1,000 × (hours 1 × cents 1 + hours 2 × cents 2) ÷ 100. Multiply by days for the period. An illustrative 1,000 W input uses 6 kWh and costs AUD 2.10 per day, or AUD 63.00 over 30 days, using four hours at 40 c/kWh and two at 25 c/kWh. Neither example is a tested device or tariff recommendation.

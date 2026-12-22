@@ -182,6 +182,8 @@ jobs:
           node --test tools/test_evidence.mjs
           python3 tools/build_home_focus.py
           python3 tools/build_home_focus.py --check
+          python3 tools/build_article_bofu_bridges.py
+          python3 tools/build_article_bofu_bridges.py --check
           python3 tools/build_discovery.py
           python3 tools/build_discovery.py --check
           python3 tools/test_discovery.py

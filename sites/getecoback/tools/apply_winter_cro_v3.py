@@ -259,7 +259,6 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "mobile klimaanlage leise": ("dp", "B0F3XL6LK6"),
     "de'longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "de longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
-    "de'longhi pinguino pac ex105": ("dp", "B0F3XL6LK6"),
     "pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "pac ap98": ("dp", "B0F3XL6LK6"),
     "schmidbauer hybrid pro 600 w infrarotheizung": ("dp", "B0BWFPKH28"),

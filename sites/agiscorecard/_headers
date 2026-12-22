@@ -7,3 +7,160 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Robots-Tag: noindex, nofollow
 # /FLEET-GA4-HEADERS
+
+# FLEET-WORKER-STATIC-HEADERS
+/analytics-assets/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Frame-Options: SAMEORIGIN
+/analytics-assets/consent.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/collector.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/consent.css
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/frame-loader.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/business.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/legacy.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/campaign.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/engagement.mjs
+  X-Fleet-Delivery: static-worker-v1
+/analytics-assets/registry.mjs
+  X-Fleet-Delivery: static-worker-v1
+/og-image.png
+  X-Fleet-Delivery: static-worker-v1
+/market-odds.js
+  X-Fleet-Delivery: static-worker-v1
+/scorecard-summary.png
+  X-Fleet-Delivery: static-worker-v1
+/scorecard-summary-dark.png
+  X-Fleet-Delivery: static-worker-v1
+/community-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/roadmap-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/portfolio-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/futures-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/site-nav/*
+  X-Fleet-Delivery: static-worker-v1
+/share/*
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=604800
+/foresight-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/earn-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/infrastructure-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/mcp-directory-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/capital-radar-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/jarvis-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/badge/*
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=604800
+/invest-research/*
+  X-Fleet-Delivery: static-worker-v1
+/evidence-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/tianya-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/create-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/mentor-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/skillshield-assets/*
+  X-Fleet-Delivery: static-worker-v1
+/home-focus/*
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/agi-research.css
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/app.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/archive-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/archive-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/conclusions-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/conclusions-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/cross-evidence.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/deep-records.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/dual-path-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/dual-path-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/engine.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/expansion.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/frontiers-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/future-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/future-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/history-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/neural-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/neural-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/opportunity-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/opportunity-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/practice-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/practice-ledger.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/practice-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/processing-summary.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/processing-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/round3-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/round4-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/round5-evidence.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/styles.css
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/temporal-data.mjs
+  X-Fleet-Delivery: static-worker-v1
+/tianya-research/temporal-ui.mjs
+  X-Fleet-Delivery: static-worker-v1
+/llms.txt
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+/llms-full.txt
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+/robots.txt
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+/feed.xml
+  X-Fleet-Delivery: static-worker-v1
+  Cache-Control: public, max-age=3600
+# /FLEET-WORKER-STATIC-HEADERS

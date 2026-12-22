@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/au/evaporative-cooler-or-portable-ac.html
 
+Copy shareable link / summary
+
 ## Start with humidity where you actually live
 An evaporative cooler passes air over water and adds moisture. Its usefulness depends on how readily water can evaporate; humid conditions limit that process. CHOICE identifies dry climates as the suitable setting and warns about moisture build-up without ventilation. Do not treat an entire state or the whole country as one climate: coastal humidity and inland conditions can differ, and conditions change through the season.
 

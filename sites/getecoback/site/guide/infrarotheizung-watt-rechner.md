@@ -11,6 +11,8 @@ Möchtest du den ganzen Raum heizen oder nur kurz am Schreibtisch oder im Bad W�
 ## Watt-Rechner: Raumgröße und Dämmung eingeben
 
 **Beispiel für 18 m²:** Wählst du ausdrücklich schlechte Dämmung, ergibt die Faustregel 18 m² × 100 W/m² = **1.800 W** für den ganzen Raum. Bei mittlerer Dämmung sind es 1.440 W, bei guter 1.080 W. „Altbau“ allein verrät die Dämmstufe nicht: Wurden Fenster, Außenwände oder Dach inzwischen saniert?
+**Tatsächliche Watt & Thermostat-Taktung nachmessen — Brennenstuhl Primera-Line PM 231 E**Steckdosen-Leistungsmesser zeigt reale kWh pro Heizabend statt reiner Typenschild-Wattzahl.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
 
 Bei 0,30 €/kWh kostet eine Stunde Volllast mit 1.800 W genau **0,54 €** (1,8 kW × 1 h × 0,30 €/kWh). Für eine dauerhafte Raumheizung sind die tatsächlichen Wärmeverluste entscheidend. Wie der Fachbetrieb die raumweise Heizlast ermittelt, erklärt die [Verbraucherzentrale Rheinland-Pfalz: Heizung mit Qualität (PDF)](https://www.verbraucherzentrale-rlp.de/sites/default/files/2025-02/250210_bhp_vz_heizung_qualitaet.pdf).
 

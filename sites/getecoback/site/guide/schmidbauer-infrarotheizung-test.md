@@ -31,10 +31,12 @@ Für normal gedämmte Räume gilt die Faustregel **60–100 W pro m²** — bei 
 | Bis ca. 6 m² (Flur, kleines Büro) | 300–500 W | Kleinere Paneele der Wand-/Decken-Serie — konkrete Rechnung im [10-m²-Ratgeber](https://getecoback.com/guide/heizung-10-qm.html) |
 | 6–10 m² (kleines Schlafzimmer, Homeoffice) | 600 W | Schmidbauer Hybrid Pro 600 W — Infrarot plus Konvektion mit stufenlosem Thermostat; der Hersteller nennt 6–12 m² als Einsatzbereich |
 | 7–11 m², auch Bad/Feuchtraum | 700 W | Schmidbauer ISP T 700 W — laut Hersteller für Feuchträume geeignet, die Antwort auf „Heizung fürs Bad“ |
+| Vergleich: 600 W (andere Marke) | 600 W · Direkt-Produktseite | Könighaus P600 Eco (600 W, Amazon /dp/) — eigenständige Alternative (nicht Schmidbauer) mit Steckdosenthermostat für zeitbegrenzte Zonenwärme |
+| Taktung & Raumklima prüfen (Zubehör) | Verifiziertes Messzubehör | Brennenstuhl PM 231 E (reale kWh an der Steckdose) & TFA Thermo-Hygrometer 30.5055.01 (Temperatur & % RH vor dem Kauf prüfen) |
 | Über ~11 m² | Mehr Watt oder mehrere Paneele | Erst rechnen, dann kaufen: [Watt-Rechner](https://getecoback.com/guide/infrarotheizung-watt-rechner.html) und die Raumgrößen-Ratgeber von [15](https://getecoback.com/guide/heizung-15-qm.html), [20](https://getecoback.com/guide/heizung-20-qm.html), [30](https://getecoback.com/guide/heizung-30-qm.html) bis [50 m²](https://getecoback.com/guide/heizung-50-qm.html) |
 | Garage / Werkstatt | Sonderfall | Punktwärme ja, ganze Garage nein — warum, steht im [Garagen-Ratgeber](https://getecoback.com/guide/infrarotheizung-garage.html) |
 
-Anzeige · Affiliate-Links — du zahlst denselben Preis. Nicht selbst getestet; Links führen zur Amazon-Suche nach dem Modellnamen.
+Anzeige · Affiliate-Links — du zahlst denselben Preis. Nicht selbst getestet; Schmidbauer-Links führen zur Modellnamen-Suche, klar gekennzeichnete Vergleichsalternativen und Messzubehör direkt zur jeweiligen Amazon.de-Produktseite.
 
 ## Was kostet der Betrieb?
 

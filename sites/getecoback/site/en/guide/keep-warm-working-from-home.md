@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/en/guide/keep-warm-working-from-home.html
 
+Live data on this page (hourly, rendered in the browser, not included in this Markdown view): https://getecoback.com/api/heat
+
 ## Start with the workspace
 Move away from a cold pane or a draught where possible. Add clothing and floor insulation under your feet without blocking vents or creating trip hazards. Check the existing heating schedule and whether furniture obstructs a radiator. These reversible changes can improve comfort before another appliance is needed.
 

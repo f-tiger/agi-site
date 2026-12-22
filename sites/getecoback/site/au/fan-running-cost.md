@@ -7,8 +7,10 @@ Canonical (HTML, zitierfähig): https://getecoback.com/au/fan-running-cost.html
 ## Calculate your usage cost in AUD
 Invented example values, not current tariffs or product measurements. Enter electrical input watts and non-overlapping hours; both time blocks together must be at most 24 hours per day. Rates are in Australian cents per kWh, not dollars.
 
-Download calculation as textInputs stay in this browser. After analytics consent, only fixed start, confirmed completion and export actions may be counted. No input values are sent. Your downloaded file contains the inputs.
+Download calculation as textInputs stay in this browser. Only fixed start, confirmed completion, export and share-button clicks may be counted. No input values are sent. Your downloaded file contains the inputs.
 For a personal calculation, enable JavaScript. You can still use the formula and example below.
+
+Copy shareable link / summary
 
 ## Formula and example
 Daily kWh = watts ÷ 1,000 × (hours 1 + hours 2). Daily AUD = watts ÷ 1,000 × (hours 1 × cents 1 + hours 2 × cents 2) ÷ 100. Multiply by days for the period. An illustrative 50 W fan uses 0.30 kWh and costs AUD 0.105 per day, or AUD 3.15 over 30 days, using four hours at 40 c/kWh and two at 25 c/kWh. Neither example is a tested device or tariff recommendation.

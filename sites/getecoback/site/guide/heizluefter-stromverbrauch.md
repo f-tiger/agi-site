@@ -4,6 +4,19 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizluefter-stromverbrauch.html
 
+## Was kosten 20 Minuten, zwei Stunden oder ein Abend?
+Vergleiche zuerst drei kurze Rechenbeispiele ohne Eingabe. Alle rechnen mit 2.000 W bei voller Heizleistung und einem frei gewählten Arbeitspreis von 0,40 €/kWh. Das ist kein aktueller Durchschnittstarif und keine Messung deines Geräts.
+**Reale Heizlüfter-Taktung in kWh nachmessen — Brennenstuhl Primera-Line PM 231 E**Misst den echten Stromverbrauch eines Abends statt bloßer Nennleistung vom Typenschild.
+Preis & Verfügbarkeit auf Amazon.de prüfen *Anzeige · * Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.
+
+20 Minuten · 0,27 €2 Stunden · 1,60 €4 Stunden · 3,20 €
+Die Auswahl lädt jeweils das vollständige Beispiel. Für deinen Tarif oder eine andere Leistung öffne die Einstellungen.
+
+100 % bedeutet ununterbrochen mit der eingestellten Leistung. Eine kleinere Prozentzahl ist eine Annahme, keine garantierte Thermostat-Ersparnis. Für tatsächliche Kosten den gesamten kWh-Verbrauch messen; Standby und Lüfternachlauf fehlen in der Leistungsrechnung.
+**Erst den Zweck prüfen:** Kurzzeitige Zusatzwärme ist eine andere Aufgabe als Raumheizung über viele Stunden. Eine niedrigere Wattzahl beweist weder gleiche Wärme noch niedrigere Gesamtkosten. Feuchte Wäsche gehört nicht auf das Heizgerät; dafür gibt es den [Vergleich für eine gleich trockene Ladung](https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html).
+[Tatsächlichen Verbrauch messen](https://getecoback.com/strommess-protokoll.html) · [Vor einem Neukauf: Heizarten vergleichen](https://getecoback.com/guide/heizkosten-vergleich-rechner.html) · [Verbraucherzentrale: Vorsicht bei Sparversprechen für Steckdosen-Heizgeräte](https://www.verbraucherzentrale.de/wissen/energie/strom-sparen/stromsparboxen-und-heizluefter-fuer-steckdosen-ohne-spareffekt-78391)
+Die drei Beispielkosten oben funktionieren ohne JavaScript. Formel: W ÷ 1.000 × Stunden × Heizanteil ÷ 100 × €/kWh × Tage. 20 Minuten sind ein Drittel einer Stunde: 2 kW × ⅓ h × 0,40 €/kWh = rund 0,27 €. Eigene Werte lassen sich mit JavaScript berechnen.
+
 Der Heizlüfter ist das klassische „schnell warm"-Gerät: 25 Euro im Baumarkt, einstecken, und nach Sekunden kommt Wärme. Was auf dem Preisschild nicht steht: Er ist eines der stromhungrigsten Geräte im Haushalt. Bevor du ihn im Herbst wieder täglich laufen lässt, lohnt der Blick auf die Zahlen — sie sind einfach zu rechnen und ziemlich eindeutig. Hier bekommst du die Kosten pro Stunde, pro Abend und pro Monat für alle gängigen Wattzahlen, die Formel zum Nachrechnen mit deinem eigenen Tarif und eine ehrliche Antwort auf die Frage, wann sich das Gerät trotzdem lohnt.
 
 **Kurz gesagt:** Ein Heizlüfter auf voller Stufe zieht meist **2000 Watt = 2 kWh pro Stunde**. Bei einem Strompreis von ~40 ct/kWh sind das rund **0,80 € pro Stunde**. Läuft er 4 Stunden am Tag, kostet das etwa **3,20 € pro Tag** — hochgerechnet **~96 € pro Monat**. Als Dauerheizung ist er damit viel zu teuer; als kurzzeitige Zusatzheizung (Bad am Morgen, Übergangszeit) ist er völlig okay.
