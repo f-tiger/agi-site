@@ -2,10 +2,10 @@
   "source": "Cloudflare GraphQL Analytics API (edge-measured)",
   "note": "Counted at the edge, so unaffected by ad blockers, privacy browsers or network-level blocking of Google. Raw requests/page views include bots and unclassified traffic. byBrowser contains reported user-agent families, not verified browsers or people; byIpType is IP reputation. These counts cannot measure qualified visitors or substitute for GA4 events, first-party actions or the collector's qualified-visit gate. Missing breakdowns are unavailable, not zero people.",
   "zone": "thedollscout.com",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "window": {
     "since": "2026-07-26",
-    "until": "2026-12-20"
+    "until": "2026-12-21"
   },
   "days": {
     "2026-07-26": {
@@ -8074,12 +8074,12 @@
     },
     "2026-12-08": {
       "date": "2026-12-08",
-      "requests": 13343,
+      "requests": 13347,
       "pageViews": 5387,
       "uniques": 2746,
       "byIpType": {
-        "unknown": 6481,
-        "noRecord": 6452,
+        "unknown": 6482,
+        "noRecord": 6455,
         "searchEngine": 357,
         "allowlist": 53
       },
@@ -8100,11 +8100,11 @@
         "ChromeMobileWebview": 1
       },
       "byContentType": {
-        "html": 7144,
+        "html": 7146,
         "txt": 2233,
-        "json": 1668,
+        "json": 1669,
         "js": 1165,
-        "empty": 652,
+        "empty": 653,
         "css": 302,
         "unknown": 48,
         "xml": 42,
@@ -8115,24 +8115,24 @@
         "jpeg": 1
       },
       "byStatus": {
-        "200": 10365,
+        "200": 10366,
         "202": 243,
         "204": 76,
         "206": 12,
         "301": 101,
-        "303": 113,
+        "303": 114,
         "304": 69,
         "308": 111,
         "400": 44,
         "401": 18,
-        "403": 1427,
+        "403": 1429,
         "404": 285,
         "405": 39,
         "410": 432,
         "499": 8
       },
       "topCountries": {
-        "US": 9821,
+        "US": 9823,
         "CN": 630,
         "FI": 323,
         "SG": 231,
@@ -8144,11 +8144,11 @@
     },
     "2026-12-09": {
       "date": "2026-12-09",
-      "requests": 13504,
+      "requests": 13503,
       "pageViews": 5383,
-      "uniques": 2760,
+      "uniques": 2758,
       "byIpType": {
-        "noRecord": 6610,
+        "noRecord": 6609,
         "unknown": 6384,
         "searchEngine": 416,
         "allowlist": 81,
@@ -8168,7 +8168,7 @@
         "GoogleBot": 11
       },
       "byContentType": {
-        "html": 7476,
+        "html": 7475,
         "txt": 2006,
         "json": 1768,
         "js": 1205,
@@ -8192,7 +8192,7 @@
         "308": 123,
         "400": 56,
         "401": 13,
-        "403": 1845,
+        "403": 1844,
         "404": 238,
         "405": 33,
         "410": 463,
@@ -8205,18 +8205,18 @@
         "FI": 324,
         "CN": 274,
         "DE": 255,
-        "SG": 218,
+        "SG": 217,
         "BR": 184,
         "GB": 176
       }
     },
     "2026-12-10": {
       "date": "2026-12-10",
-      "requests": 10229,
+      "requests": 10227,
       "pageViews": 3331,
       "uniques": 3504,
       "byIpType": {
-        "noRecord": 7022,
+        "noRecord": 7020,
         "unknown": 2651,
         "searchEngine": 487,
         "allowlist": 65,
@@ -8241,7 +8241,7 @@
       "byContentType": {
         "html": 5310,
         "js": 1418,
-        "json": 1350,
+        "json": 1348,
         "txt": 926,
         "empty": 811,
         "css": 369,
@@ -8253,7 +8253,7 @@
         "webp": 1
       },
       "byStatus": {
-        "200": 6973,
+        "200": 6971,
         "202": 261,
         "204": 60,
         "301": 92,
@@ -8274,23 +8274,23 @@
         "SG": 400,
         "FI": 332,
         "BR": 312,
-        "NL": 255,
+        "NL": 253,
         "FR": 233
       }
     },
     "2026-12-11": {
       "date": "2026-12-11",
-      "requests": 13725,
-      "pageViews": 5228,
+      "requests": 13723,
+      "pageViews": 5226,
       "uniques": 5934,
       "byIpType": {
         "noRecord": 8884,
-        "unknown": 3981,
+        "unknown": 3979,
         "searchEngine": 810,
         "allowlist": 50
       },
       "byBrowser": {
-        "Unknown": 3006,
+        "Unknown": 3004,
         "Chrome": 1134,
         "ChromeMobile": 570,
         "YandexBot": 204,
@@ -8305,7 +8305,7 @@
         "OperaMobile": 1
       },
       "byContentType": {
-        "html": 6887,
+        "html": 6885,
         "txt": 3447,
         "js": 1323,
         "json": 1305,
@@ -8319,7 +8319,7 @@
         "zip": 1
       },
       "byStatus": {
-        "200": 11089,
+        "200": 11087,
         "202": 227,
         "204": 45,
         "301": 163,
@@ -8337,7 +8337,7 @@
       "topCountries": {
         "US": 5045,
         "NL": 1476,
-        "GB": 1193,
+        "GB": 1191,
         "CN": 1014,
         "BR": 832,
         "SG": 438,
@@ -8485,22 +8485,22 @@
     },
     "2026-12-14": {
       "date": "2026-12-14",
-      "requests": 10110,
-      "pageViews": 5156,
-      "uniques": 2758,
+      "requests": 10115,
+      "pageViews": 5157,
+      "uniques": 2760,
       "byIpType": {
-        "noRecord": 8524,
+        "noRecord": 8529,
         "unknown": 786,
         "searchEngine": 741,
         "allowlist": 59
       },
       "byBrowser": {
-        "Chrome": 3448,
-        "Unknown": 1356,
+        "Chrome": 3449,
+        "Unknown": 1355,
         "YandexBot": 91,
         "Safari": 84,
         "BingBot": 75,
-        "Firefox": 55,
+        "Firefox": 56,
         "MobileSafari": 20,
         "Edge": 9,
         "AppleBot": 5,
@@ -8510,11 +8510,11 @@
         "Opera": 1
       },
       "byContentType": {
-        "html": 5930,
-        "json": 1445,
+        "html": 5932,
+        "json": 1446,
         "txt": 1080,
-        "js": 825,
-        "empty": 619,
+        "js": 828,
+        "empty": 618,
         "css": 172,
         "unknown": 19,
         "xml": 11,
@@ -8523,30 +8523,30 @@
         "png": 1
       },
       "byStatus": {
-        "200": 8183,
-        "202": 248,
+        "200": 8188,
+        "202": 247,
         "204": 78,
         "301": 98,
         "303": 61,
         "304": 101,
         "308": 91,
-        "400": 40,
+        "400": 39,
         "403": 410,
-        "404": 310,
+        "404": 311,
         "405": 27,
-        "410": 454,
+        "410": 455,
         "499": 8,
         "500": 1
       },
       "topCountries": {
-        "US": 5895,
+        "US": 5898,
         "DE": 657,
         "CN": 569,
         "FR": 458,
         "FI": 328,
         "SG": 293,
         "BR": 278,
-        "KR": 174
+        "KR": 173
       }
     },
     "2026-12-15": {
@@ -8689,11 +8689,11 @@
     },
     "2026-12-17": {
       "date": "2026-12-17",
-      "requests": 10418,
+      "requests": 10417,
       "pageViews": 2554,
       "uniques": 2525,
       "byIpType": {
-        "noRecord": 7425,
+        "noRecord": 7424,
         "unknown": 2322,
         "searchEngine": 554,
         "allowlist": 104,
@@ -8715,11 +8715,11 @@
       },
       "byContentType": {
         "html": 5951,
-        "json": 1486,
+        "json": 1484,
         "txt": 1127,
         "js": 874,
         "empty": 685,
-        "css": 234,
+        "css": 235,
         "svg": 18,
         "unknown": 13,
         "xml": 13,
@@ -8729,7 +8729,7 @@
         "zip": 2
       },
       "byStatus": {
-        "200": 5541,
+        "200": 5540,
         "202": 255,
         "204": 50,
         "301": 245,
@@ -8748,31 +8748,31 @@
         "US": 4897,
         "NL": 1381,
         "BE": 1154,
-        "CN": 515,
+        "CN": 516,
         "SG": 418,
-        "FI": 331,
-        "DE": 299,
+        "FI": 330,
+        "DE": 298,
         "FR": 229
       }
     },
     "2026-12-18": {
       "date": "2026-12-18",
-      "requests": 10159,
-      "pageViews": 3594,
+      "requests": 10164,
+      "pageViews": 3595,
       "uniques": 2351,
       "byIpType": {
-        "noRecord": 5908,
-        "unknown": 3570,
+        "noRecord": 5914,
+        "unknown": 3569,
         "searchEngine": 589,
         "allowlist": 92
       },
       "byBrowser": {
         "Unknown": 2605,
-        "Chrome": 616,
+        "Chrome": 617,
         "YandexBot": 92,
         "BingBot": 69,
-        "Safari": 51,
-        "ChromeMobile": 47,
+        "Safari": 50,
+        "ChromeMobile": 48,
         "GoogleBot": 40,
         "Firefox": 39,
         "Edge": 17,
@@ -8782,12 +8782,12 @@
         "ChromeMobileWebview": 1
       },
       "byContentType": {
-        "html": 5108,
-        "json": 1646,
+        "html": 5110,
+        "json": 1648,
         "txt": 1605,
-        "js": 969,
-        "empty": 484,
-        "css": 220,
+        "js": 970,
+        "empty": 483,
+        "css": 221,
         "xml": 43,
         "unknown": 28,
         "svg": 25,
@@ -8797,10 +8797,10 @@
         "jpeg": 1
       },
       "byStatus": {
-        "200": 7557,
+        "200": 7562,
         "202": 250,
-        "204": 60,
-        "301": 70,
+        "204": 59,
+        "301": 71,
         "303": 52,
         "304": 18,
         "308": 70,
@@ -8815,7 +8815,7 @@
       "topCountries": {
         "US": 6313,
         "FI": 706,
-        "CN": 490,
+        "CN": 495,
         "SG": 419,
         "IN": 321,
         "DE": 316,
@@ -8960,6 +8960,77 @@
         "FI": 345,
         "BR": 208,
         "CA": 203
+      }
+    },
+    "2026-12-21": {
+      "date": "2026-12-21",
+      "requests": 13003,
+      "pageViews": 4515,
+      "uniques": 3027,
+      "byIpType": {
+        "noRecord": 7633,
+        "unknown": 4659,
+        "searchEngine": 650,
+        "allowlist": 57,
+        "tor": 3,
+        "badHost": 1
+      },
+      "byBrowser": {
+        "Unknown": 2319,
+        "Chrome": 1795,
+        "BingBot": 70,
+        "Edge": 66,
+        "YandexBot": 63,
+        "GoogleBot": 56,
+        "Safari": 46,
+        "ChromeMobile": 32,
+        "MobileSafari": 29,
+        "Firefox": 21,
+        "ChromeDerivative": 16,
+        "ChromeMobileWebview": 1,
+        "SamsungInternet": 1
+      },
+      "byContentType": {
+        "html": 7346,
+        "json": 1657,
+        "js": 1484,
+        "txt": 1402,
+        "empty": 579,
+        "css": 418,
+        "xml": 37,
+        "unknown": 27,
+        "svg": 19,
+        "pdf": 18,
+        "png": 9,
+        "jpeg": 4,
+        "zip": 3
+      },
+      "byStatus": {
+        "200": 9018,
+        "202": 250,
+        "204": 40,
+        "206": 1,
+        "301": 133,
+        "303": 111,
+        "304": 21,
+        "308": 85,
+        "400": 44,
+        "401": 12,
+        "403": 2300,
+        "404": 463,
+        "405": 32,
+        "410": 486,
+        "499": 7
+      },
+      "topCountries": {
+        "US": 6374,
+        "BE": 1376,
+        "FI": 736,
+        "SG": 645,
+        "CN": 618,
+        "GB": 398,
+        "DE": 333,
+        "BR": 332
       }
     }
   }
