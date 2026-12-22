@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T09:44:10Z",
+  "checkedAt": "2026-12-22T09:35:45Z",
   "sources": [
     {
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
       "sourceUrl": "https://github.com/openai/codex/releases",
-      "checkedAt": "2026-12-21T09:44:10Z",
-      "lastSuccessAt": "2026-12-21T09:44:10Z",
+      "checkedAt": "2026-12-22T09:35:45Z",
+      "lastSuccessAt": "2026-12-22T09:35:45Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
         {
@@ -193,7 +193,7 @@
         }
       ],
       "error": null,
-      "anchorId": 490796587,
+      "anchorId": 492495472,
       "status": "ok",
       "backlog": null
     },
@@ -202,10 +202,34 @@
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/releases",
-      "checkedAt": "2026-12-21T09:44:10Z",
-      "lastSuccessAt": "2026-12-21T09:44:10Z",
+      "checkedAt": "2026-12-22T09:35:45Z",
+      "lastSuccessAt": "2026-12-22T09:35:45Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 492297121,
+          "tag": "v2.1.355",
+          "version": "2.1.355",
+          "publishedAt": "2026-12-22T05:55:45Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
+        {
+          "id": 491613170,
+          "tag": "v2.1.354",
+          "version": "2.1.354",
+          "publishedAt": "2026-12-21T19:35:06Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 488229910,
           "tag": "v2.1.353",
@@ -688,7 +712,7 @@
         }
       ],
       "error": null,
-      "anchorId": 488229910,
+      "anchorId": 492297121,
       "status": "ok",
       "backlog": null
     }
