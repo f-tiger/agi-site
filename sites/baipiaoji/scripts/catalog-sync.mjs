@@ -37,6 +37,7 @@ function metaRecord(r,topic,now,previous){return {id:previous?.id||'gh-'+r.full_
 
 export async function syncGithub({curated,discovery,state,get,now,limits={}}) {
   const cap=limits.admit??12,queries=limits.queries??6,result={status:'ok',discovered:0,admitted:0,checked:0,rejected:0,errors:[]};
+  let readmeUnavailable=0;
   for(const r of discovery.tools)r.topic=topicFromTags(r.topics,r.topic);
   state.pending??=[];state.checked??={};state.queryIndex??=0;state.page??=1;
   const have=new Set([...curated.tools,...discovery.tools].map(t=>repoKey(t.repo))),pending=new Map(state.pending.map(t=>[repoKey(t.repo),t]));
@@ -55,10 +56,11 @@ export async function syncGithub({curated,discovery,state,get,now,limits={}}) {
       const r=await get('https://api.github.com/repos/'+candidate.repo,{json:true,github:true});if(!good(r.status)){result.rejected++;if([404,410].includes(r.status))pending.delete(repoKey(candidate.repo));else result.errors.push('github-repository-http-'+r.status);continue;}
       if(!eligibleRepo(r.data,now)||have.has(repoKey(r.data.full_name))){pending.delete(repoKey(candidate.repo));result.rejected++;continue;}
       const readme=await get('https://api.github.com/repos/'+r.data.full_name+'/readme',{json:true,github:true});
-      if(!good(readme.status)||readme.data?.encoding!=='base64'||Buffer.from(readme.data.content||'','base64').toString('utf8').trim().length<300){result.rejected++;if(![404,410].includes(readme.status))result.errors.push('github-readme-unavailable');continue;}
+      if(!good(readme.status)||readme.data?.encoding!=='base64'||Buffer.from(readme.data.content||'','base64').toString('utf8').trim().length<300){result.rejected++;if(![404,410].includes(readme.status))readmeUnavailable++;continue;}
       discovery.tools.push(metaRecord(r.data,candidate.topic,now));have.add(repoKey(r.data.full_name));pending.delete(repoKey(candidate.repo));result.admitted++;
     }catch(e){result.rejected++;result.errors.push('github-admission-'+compactError(e));}
   }
+  if(readmeUnavailable>=3||(result.admitted===0&&readmeUnavailable>0))result.errors.push('github-readme-unavailable');
   // Rotate by last ATTEMPT, so a blocked repository cannot starve the rest.
   const old=discovery.tools.filter(r=>r.discoveredAt!==now).sort((a,b)=>String(state.checked[a.id]||a.checkedAt||a.discoveredAt||'').localeCompare(String(state.checked[b.id]||b.checkedAt||b.discoveredAt||''))).slice(0,limits.verify??6);
   for(const r of old){state.checked[r.id]=now;result.checked++;
@@ -67,6 +69,7 @@ export async function syncGithub({curated,discovery,state,get,now,limits={}}) {
   // No fixed catalogue cap; only the unreviewed queue is bounded.
   state.pending=[...pending.values()].slice(0,600);
   result.pending=state.pending.length;result.total=curated.tools.length+discovery.tools.filter(t=>t.active!==false).length;
+  if(readmeUnavailable>0)result.skipped_readme=readmeUnavailable;
   if(result.errors.length)result.status='degraded';else discovery.checkedAt=now;
   return result;
 }

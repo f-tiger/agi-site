@@ -3266,6 +3266,30 @@
    "win": "44px mobile tap fix + above-fold dual gate + verified quotas/peer bridge lift BPJ conversion; 28-series / 228-figure Dataset+FAQPage matrix lifts TDS Google US organic capture",
    "lose": "0 BPJ submit actions / 0 badge verifications or flat TDS clicks -> inspect post-submit event drop-off & exact Smiski SERP queries",
    "source": "sites/baipiaoji/scripts/build.mjs; sites/baipiaoji/data/tools.json; sites/thedollscout/scripts/collecting/series-matrix.mjs; f-tiger/verified-ai-free-tiers v2026.12.21"
+  },
+  {
+   "id": "moss-2026-12-22-e2-v130-oss-and-2pct-breaker-0105",
+   "site": "siteready",
+   "due": "2027-01-05",
+   "status": "open",
+   "expected_14d_exposures": 55,
+   "metric": "f-tiger/siteready-ai v1.3.0 Release/README referrals + SiteReady GA4 569305475 ext_users_7d & DB_EU human_icp_buyer sr_audit_viewed/sr_checkout_started + DB_EU gtm_autonomy_state bounce breaker <= 2.0% (baseline 17 sr_audit_viewed/28d, 0 sr_checkout_started, GTM_BOUNCE_BREAKER_PCT=6% -> 2%, system_paused=1 on 1/147 0.68% complaint)",
+   "threshold": ">= 1 verified Creem order OR >= 2 sr_checkout_started OR >= 25 human_icp_buyer/GA4 569305475 sr_audit_viewed over 14d with hard bounce strictly <= 2.0%",
+   "win": "v1.3.0 DR96 Release (.mcpb + PR-comment bot + n8n + SKILL.md) lifts human audit intake while strict 2% bounce / 0.1% complaint guards sender reputation",
+   "lose": "Keep DISTRIBUTION_AND_STOCK_ONLY locked and pivot SiteReady wedge toward direct WooCommerce/Shopify community benchmarks after 2027-01-05",
+   "source": "https://github.com/f-tiger/siteready-ai/releases/tag/v1.3.0; ../siteready-cloud-private/apps/web/wrangler.jsonc:67"
+  },
+  {
+   "id": "moss-2026-12-22-e5-badge-telemetry-and-consensus-0105",
+   "site": "baipiaoji",
+   "due": "2027-01-05",
+   "status": "open",
+   "expected_14d_exposures": 159,
+   "metric": "BPJ /submit badge verifier D1 /biz/badge/verify-attempt, verify-ok, verify-fail/* events + badgeVerifiedCount + /tools/consensus & /tools/google-flow .tool-next-actions clicks (baseline 0 verify attempts logged, badgeVerifiedCount=0, postSubmitActionCtrPct=0.0%, /tools/consensus 4u 49.2s 0 clicks)",
+   "threshold": ">= 3 /biz/badge/verify-attempt events OR >= 1 verified reciprocal SVG badge (b_c > 0) OR >= 1 commercial/quota-board click from /tools/consensus or /tools/google-flow",
+   "win": "Telemetry visibility + subpath/http:// support + /badge/<slug>.svg recognition + nofollow warning unlocks verifiable b_c > 0 flywheel and stops silent failure",
+   "lose": "Diagnose exact verify-fail/* reason distribution on 2027-01-05 and simplify badge placement or shift /submit offer toward $9.90 impulse fast-track",
+   "source": "sites/baipiaoji/functions/api/verify-badge.js; sites/baipiaoji/scripts/build.mjs; ../verified-ai-free-tiers/sync.mjs"
   }
  ]
 }

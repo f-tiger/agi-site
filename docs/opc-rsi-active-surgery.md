@@ -1,6 +1,6 @@
 # MOSS V33.1 今日精锐特遣 Subagent 作战与 1cm 收银手术单
 
-- **编译时间 (UTC)**：`2026-12-22T21:39:24Z`
+- **编译时间 (UTC)**：`2026-12-22T22:28:42Z`
 - **本轮动态激活公司级 Subagents (`3/3`)**：`surgeon-siteready-plg-gsc, surgeon-bpj-tds-monetizer, redteam-gatekeeper`
 - **P0 CRO 紧急漏损数**：`1` | **本轮自动休眠低效工兵**：`无`
 

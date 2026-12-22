@@ -1194,6 +1194,22 @@ function toolPage(tool) {
     <p class="answer">${esc(answer)}</p>
     <p class="go-top"><a href="${esc(outLink(tool))}" target="_blank" rel="${toolRel(tool)}"
        data-tool="${esc(tool.slug)}" data-target-domain="${esc(outDomain(tool))}" data-cat="${esc(tool.category)}" data-aff="${tool.affiliate ? 1 : 0}"${tool.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="tool_top"' : ''} data-place="tool_top">${UI('go_top', '直达官网领取')} — ${esc(tool.name)} →</a>${watchBtnOf(tool.slug)}</p>
+    ${tool.limits ? (() => {
+      const zh = LOCALE.code === 'zh';
+      const board = QUOTA_BOARD_OF[tool.category];
+      const hasAltPage = tools.filter((y) => y.category === tool.category && y.slug !== tool.slug && (y.limits || (y._tags || []).includes('完全免费'))).length >= 3;
+      const pills = [];
+      if (board) {
+        pills.push(`<a class="tool-action-pill is-primary" href="${BASE}${board[0]}">${esc(zh ? board[1] : board[2])} →</a>`);
+      }
+      if (hasAltPage) {
+        pills.push(`<a class="tool-action-pill" href="${BASE}/alternatives/${esc(tool.slug)}.html">${zh ? '已核实免费替代' : 'Verified free alternatives'} →</a>`);
+      }
+      pills.push(`<a class="tool-action-pill" href="${BASE}/watch.html?pick=${esc(tool.slug)}" onclick="try{if(window.bpjEv)bpjEv('calc','/calc/watch-hook/${esc(tool.slug)}')}catch(e){}">${zh ? '额度变更提醒（免费）' : 'Quota-change alert (free)'}</a>`);
+      pills.push(`<a class="tool-action-pill is-subtle" href="${BASE}/submit.html#statusCheck" rel="nofollow">${zh ? '厂商核验徽章提速 →' : 'Maker? Verify badge →'}</a>`);
+      return `<nav class="tool-next-actions" aria-label="${zh ? '下一步对比与提醒' : 'Next comparisons and alerts'}" data-tool-next-actions="1">${pills.join('')}</nav>
+    <style>.tool-next-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.tool-action-pill{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;text-decoration:none!important;box-sizing:border-box}.tool-action-pill:hover{border-color:var(--plan);color:var(--plan)!important}.tool-action-pill.is-primary{border-color:#2453d4;background:#2453d4;color:#fff!important}.tool-action-pill.is-primary:hover{opacity:.92;color:#fff!important}.tool-action-pill.is-subtle{border-style:dashed;color:var(--ink-2)!important}</style>`;
+    })() : ''}
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
     ${taskLink ? '' : saveToolEntry(tool)}
@@ -1232,7 +1248,7 @@ function toolPage(tool) {
             <td data-label="${zh ? '工具' : 'Tool'}"><a href="${BASE}/tools/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a></td>
             <td data-label="${zh ? '访问 / 门型' : 'Access / gate'}">${esc(access)} · ${esc(gateLabels[sq.gate] || sq.gate)}</td>
             <td data-label="${zh ? '已核实免费额度' : 'Verified free tier'}">${esc(shortQuota(t, sq))}</td>
-            <td data-label="${zh ? '直达' : 'Go'}"><a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="tool_peer_bridge"' : ''} data-place="tool_peer_bridge">${zh ? '官网 ↗' : 'Official ↗'}</a></td>
+            <td data-label="${zh ? '直达' : 'Go'}"><a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-slot="quota_board"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click"' : ''} data-place="tool_peer_bridge">${zh ? '官网 ↗' : 'Official ↗'}</a></td>
           </tr>`;
         }).join('')}</tbody>
       </table></div>
@@ -1317,6 +1333,9 @@ function toolPage(tool) {
         <pre><code>${esc(`<a href="${site.base_url}${LOCALE.dir}/tools/${tool.slug}.html?utm_source=badge">
   <img src="${site.base_url}/badge/${tool.slug}.svg" alt="${UI('embed_badge_alt', '白嫖计链接可达检查')}" width="236" height="40" loading="lazy">
 </a>`)}</code></pre>
+        <p>${LOCALE.code === 'zh'
+          ? `把上方 HTML 徽章放到官网首页或页脚后，可前往 <a href="${BASE}/submit.html#statusCheck" rel="nofollow">/submit 实时核验徽章（/api/verify-badge）→</a> 免费激活 7 天优先复核队列（注：GitHub README 会自动加 rel="nofollow"，核验请用官网静态/SSR HTML）。`
+          : `After pasting the HTML badge on your homepage or footer, <a href="${BASE}/submit.html#statusCheck" rel="nofollow">verify it live via /api/verify-badge →</a> for free 7-day priority editorial review (GitHub README links add rel="nofollow", so use static/SSR HTML on your own domain).`}</p>
         <p>${UI('embed_data_note', '本站已核实的额度数据以 CC BY 4.0 开放转载（含商用），条件是注明「白嫖计 baipiaoji.com」并回链：')}<a href="${site.base_url}/limits.json">limits.json</a> · <a href="${site.base_url}/limits.md">limits.md</a></p>
       </div>
     </details>`}
@@ -7239,7 +7258,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   const body = `${railOf()}
 <main class="stage">
   <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><span>${esc(h1)}</span></nav>
-  <style>.submit-hero{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}.submit-hero h1{font-size:clamp(26px,3.2vw,36px);line-height:1.14;letter-spacing:-.035em;margin:0 0 6px;max-width:none}.submit-hero p{font-size:14.5px;line-height:1.58;color:var(--ink-2);margin:0 0 8px;max-width:78ch}.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.95fr);gap:20px;align-items:start}@media(max-width:900px){.maker-funnel-grid{grid-template-columns:1fr}}.submit-panel{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-sizing:border-box;min-width:0}.submit-panel .submit-form{margin-top:0}.submit-panel .submit-form label{margin-top:10px}.submit-panel .submit-form label:first-of-type{margin-top:0}.submit-panel .submit-form input:not([type=checkbox]):not([type=radio]),.submit-panel .submit-form textarea{padding:8px 11px}.submit-panel .submit-form button[type=submit]{margin-top:12px}.submit-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.submit-panel-head h2{font-size:18px;margin:0;letter-spacing:-.02em;color:var(--ink)}.submit-auth-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;margin:0 0 12px;border-radius:10px;border:1px solid rgba(37,99,235,.32);background:var(--plan-s);font-size:12.8px;line-height:1.5;color:var(--ink)}.submit-auth-prompt a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 13px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:700;font-size:12.8px;text-decoration:none!important;white-space:nowrap}.submit-fast-card{padding:18px 20px;border:1.5px solid var(--plan);border-radius:14px;background:linear-gradient(165deg,var(--plan-s) 0%,var(--card) 62%);margin:0 0 14px;box-sizing:border-box}.submit-fast-card h2{font-size:18px;margin:0 0 6px;color:var(--ink)}.submit-fast-card p{font-size:13.2px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.submit-fast-list{margin:0 0 12px 18px;padding:0;font-size:12.8px;line-height:1.6;color:var(--ink-2)}.submit-fast-alt-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin-top:6px;border-radius:8px;border:1px solid rgba(36,83,212,.38);background:var(--card);color:#2453d4!important;font-weight:650;font-size:12.8px;text-decoration:none!important;box-sizing:border-box;max-width:100%}.submit-fast-alt-link:hover{background:var(--plan-s)}.maker-preflight-card{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--plan);border-radius:12px;background:var(--card);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--plan);margin-bottom:6px}.maker-preflight-card h3{font-size:15.5px;line-height:1.4;margin:0 0 6px}.maker-preflight-card p{font-size:12.8px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.maker-preflight-card ul{margin:0 0 10px 18px;padding:0;font-size:12.8px;line-height:1.58;color:var(--ink-2)}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:650;font-size:13px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.badge-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}@media(max-width:600px){.badge-compare-grid{grid-template-columns:1fr}}.badge-compare-col{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:12.3px;line-height:1.5;box-sizing:border-box;min-width:0}.badge-compare-col.is-badge{border:1.5px solid rgba(5,150,105,.55);background:rgba(16,185,129,.07)}.badge-compare-col.is-paid{border:1.5px solid rgba(36,83,212,.45);background:rgba(37,99,235,.05)}.badge-compare-col strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}.badge-compare-col ul{margin:0;padding-left:16px;color:var(--ink-2)}.badge-compare-col li+li{margin-top:2px}.badge-compare-foot{font-size:11.8px;color:var(--ink-2);margin:0 0 10px;line-height:1.5}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;min-height:44px;padding:11px 14px;border-radius:9px;background:#2453d4;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;min-height:44px;padding:10px 14px;border-radius:9px;border:1.5px solid var(--plan);background:var(--card);color:var(--plan)!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:var(--plan);font-weight:600;font-size:13px;cursor:pointer;padding:0;min-height:44px;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:var(--card);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2453d4;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2453d4;color:#fff}.jtbd-pill-free{background:var(--tool-s);color:var(--tool)}.jtbd-pill-std{background:var(--alt);color:var(--ink-2)}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.jtbd-proof-strip{padding:7px 11px;margin:4px 0 0;border-radius:8px;background:var(--tool-s);border:1px solid rgba(16,185,129,.35);font-size:12.2px;line-height:1.5;color:var(--tool);box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.badge-preview-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.badge-preview-swatch{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}.badge-preview-swatch.is-dark{background:#0f172a;border-color:#334155}.badge-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 6px}.badge-tab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer}@media(max-width:768px){.badge-tab{min-height:44px;padding:6px 12px}}.badge-tab[aria-selected="true"]{border-color:#059669;background:#059669;color:#fff}.badge-code-box{display:block;width:100%;min-height:60px;padding:9px 10px;border-radius:8px;background:var(--card);border:1.5px solid rgba(5,150,105,.45);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;resize:none;box-sizing:border-box;margin:0 0 8px;cursor:text}.badge-code-box:focus{outline:2px solid #059669;outline-offset:1px}.badge-btn-row{display:flex;flex-wrap:wrap;gap:8px}.badge-mini-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 160px;min-height:44px;padding:8px 13px;border-radius:8px;border:1.5px solid rgba(5,150,105,.65);background:var(--card);color:#047857;font-size:12.8px;font-weight:700;cursor:pointer;max-width:100%;box-sizing:border-box}.badge-verify-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:44px;padding:8px 14px;border-radius:8px;border:0;background:#059669;color:#fff;font-size:13px;font-weight:700;cursor:pointer;max-width:100%;box-sizing:border-box}.badge-verify-preview{margin:9px 0 0;padding:9px 11px;border-radius:8px;background:var(--card);border:1px solid rgba(16,185,129,.35);font-size:12px;line-height:1.52;color:var(--ink-2)}.badge-verify-preview strong{color:var(--ink);display:block;margin-bottom:3px}.badge-verify-preview ol{margin:0;padding-left:18px}.badge-verify-preview li+li{margin-top:2px}.badge-verify-preview code{font-size:11.2px;overflow-wrap:anywhere}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}.submit-criteria-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:12px 0}@media(max-width:680px){.submit-criteria-grid{grid-template-columns:1fr}.submit-panel,.submit-fast-card{padding:16px}}.submit-criteria-grid li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.6;color:var(--ink-2)}.submit-criteria-grid li b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}</style>
+  <style>.submit-hero{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}.submit-hero h1{font-size:clamp(26px,3.2vw,36px);line-height:1.14;letter-spacing:-.035em;margin:0 0 6px;max-width:none}.submit-hero p{font-size:14.5px;line-height:1.58;color:var(--ink-2);margin:0 0 8px;max-width:78ch}.maker-funnel-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.95fr);gap:20px;align-items:start}@media(max-width:900px){.maker-funnel-grid{grid-template-columns:1fr}}.submit-panel{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-sizing:border-box;min-width:0}.submit-panel .submit-form{margin-top:0}.submit-panel .submit-form label{margin-top:10px}.submit-panel .submit-form label:first-of-type{margin-top:0}.submit-panel .submit-form input:not([type=checkbox]):not([type=radio]),.submit-panel .submit-form textarea{padding:8px 11px}.submit-panel .submit-form button[type=submit]{margin-top:12px}.submit-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.submit-panel-head h2{font-size:18px;margin:0;letter-spacing:-.02em;color:var(--ink)}.submit-auth-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;margin:0 0 12px;border-radius:10px;border:1px solid rgba(37,99,235,.32);background:var(--plan-s);font-size:12.8px;line-height:1.5;color:var(--ink)}.submit-auth-prompt a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 13px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:700;font-size:12.8px;text-decoration:none!important;white-space:nowrap}.submit-fast-card{padding:18px 20px;border:1.5px solid var(--plan);border-radius:14px;background:linear-gradient(165deg,var(--plan-s) 0%,var(--card) 62%);margin:0 0 14px;box-sizing:border-box}.submit-fast-card h2{font-size:18px;margin:0 0 6px;color:var(--ink)}.submit-fast-card p{font-size:13.2px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.submit-fast-list{margin:0 0 12px 18px;padding:0;font-size:12.8px;line-height:1.6;color:var(--ink-2)}.submit-fast-alt-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin-top:6px;border-radius:8px;border:1px solid rgba(36,83,212,.38);background:var(--card);color:#2453d4!important;font-weight:650;font-size:12.8px;text-decoration:none!important;box-sizing:border-box;max-width:100%}.submit-fast-alt-link:hover{background:var(--plan-s)}.maker-preflight-card{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--plan);border-radius:12px;background:var(--card);box-sizing:border-box;max-width:100%}.maker-preflight-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--plan);margin-bottom:6px}.maker-preflight-card h3{font-size:15.5px;line-height:1.4;margin:0 0 6px}.maker-preflight-card p{font-size:12.8px;line-height:1.58;margin:0 0 8px;color:var(--ink-2)}.maker-preflight-card ul{margin:0 0 10px 18px;padding:0;font-size:12.8px;line-height:1.58;color:var(--ink-2)}.maker-preflight-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:650;font-size:13px;text-decoration:none!important;max-width:100%;box-sizing:border-box;text-align:center}.maker-preflight-cta:hover{opacity:.92}.receipt-sponsor-card{padding:18px;border:1.5px solid rgba(37,99,235,.38);border-radius:12px;background:rgba(37,99,235,.04);margin:0 0 16px;box-sizing:border-box;max-width:100%}.receipt-sponsor-card h3{font-size:17px;line-height:1.4;margin:0 0 8px}.badge-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}@media(max-width:600px){.badge-compare-grid{grid-template-columns:1fr}}.badge-compare-col{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:12.3px;line-height:1.5;box-sizing:border-box;min-width:0}.badge-compare-col.is-badge{border:1.5px solid rgba(5,150,105,.55);background:rgba(16,185,129,.07)}.badge-compare-col.is-paid{border:1.5px solid rgba(36,83,212,.45);background:rgba(37,99,235,.05)}.badge-compare-col strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}.badge-compare-col ul{margin:0;padding-left:16px;color:var(--ink-2)}.badge-compare-col li+li{margin-top:2px}.badge-compare-foot{font-size:11.8px;color:var(--ink-2);margin:0 0 10px;line-height:1.5}.receipt-diag-box{padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:10px 0 12px;font-size:13px;line-height:1.6;word-break:break-word;box-sizing:border-box;max-width:100%}.receipt-diag-box.is-clean{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.35)}.receipt-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.receipt-btn-primary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;min-height:44px;padding:11px 14px;border-radius:9px;background:#2453d4;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-btn-secondary{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;min-width:0;min-height:44px;padding:10px 14px;border-radius:9px;border:1.5px solid var(--plan);background:var(--card);color:var(--plan)!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center;box-sizing:border-box}.receipt-accepted-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);margin:0 0 12px;font-size:13px}.receipt-link-btn{background:transparent;border:0;color:var(--plan);font-weight:600;font-size:13px;cursor:pointer;padding:0;min-height:44px;text-decoration:underline}.jtbd-track-stack{display:grid;gap:11px;margin:12px 0}.jtbd-track{padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:var(--card);box-sizing:border-box;max-width:100%}.jtbd-track-sla{border:1.5px solid #2453d4;background:rgba(37,99,235,.06)}.jtbd-track-badge{border:1.5px solid rgba(16,185,129,.45);background:rgba(16,185,129,.06)}.jtbd-track-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}.jtbd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.jtbd-pill-sla{background:#2453d4;color:#fff}.jtbd-pill-free{background:var(--tool-s);color:var(--tool)}.jtbd-pill-std{background:var(--alt);color:var(--ink-2)}.jtbd-track p{font-size:12.8px;line-height:1.58;margin:4px 0 8px}.jtbd-proof-strip{padding:7px 11px;margin:4px 0 0;border-radius:8px;background:var(--tool-s);border:1px solid rgba(16,185,129,.35);font-size:12.2px;line-height:1.5;color:var(--tool);box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.badge-preview-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.badge-preview-swatch{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}.badge-preview-swatch.is-dark{background:#0f172a;border-color:#334155}.badge-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 6px}.badge-tab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer}@media(max-width:768px){.badge-tab{min-height:44px;padding:6px 12px}}.badge-tab[aria-selected="true"]{border-color:#059669;background:#059669;color:#fff}.badge-code-box{display:block;width:100%;min-height:60px;padding:9px 10px;border-radius:8px;background:var(--card);border:1.5px solid rgba(5,150,105,.45);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;resize:none;box-sizing:border-box;margin:0 0 8px;cursor:text}.badge-code-box:focus{outline:2px solid #059669;outline-offset:1px}.badge-fmt-note{font-size:12px;line-height:1.48;margin:-2px 0 8px;color:#92400e;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:7px;padding:6px 9px}.badge-url-row{margin:0 0 8px}.badge-url-label{display:block;font-size:12px;font-weight:650;color:var(--ink-2);margin:0 0 4px}.badge-url-input{display:block;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.55);background:var(--card);color:var(--ink);font-size:16px;box-sizing:border-box}.badge-btn-row{display:flex;flex-wrap:wrap;gap:8px}.badge-mini-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 160px;min-height:44px;padding:8px 13px;border-radius:8px;border:1.5px solid rgba(5,150,105,.65);background:var(--card);color:#047857;font-size:12.8px;font-weight:700;cursor:pointer;max-width:100%;box-sizing:border-box}.badge-verify-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:44px;padding:8px 14px;border-radius:8px;border:0;background:#059669;color:#fff;font-size:13px;font-weight:700;cursor:pointer;max-width:100%;box-sizing:border-box}.badge-verify-preview{margin:9px 0 0;padding:9px 11px;border-radius:8px;background:var(--card);border:1px solid rgba(16,185,129,.35);font-size:12px;line-height:1.52;color:var(--ink-2)}.badge-verify-preview strong{color:var(--ink);display:block;margin-bottom:3px}.badge-verify-preview ol{margin:0;padding-left:18px}.badge-verify-preview li+li{margin-top:2px}.badge-verify-preview code{font-size:11.2px;overflow-wrap:anywhere}.badge-verify-msg{font-size:12.3px;line-height:1.5;margin-top:6px}.submit-criteria-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:12px 0}@media(max-width:680px){.submit-criteria-grid{grid-template-columns:1fr}.submit-panel,.submit-fast-card{padding:16px}}.submit-criteria-grid li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.6;color:var(--ink-2)}.submit-criteria-grid li b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}</style>
   <header class="submit-hero">
     <h1>${esc(h1)}</h1>
     <p>${esc(desc)}</p>
@@ -7566,6 +7585,34 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     codeEl.addEventListener('focus',function(){selectSnippet(false);});
     codeEl.addEventListener('click',function(){selectSnippet(false);});
 
+    var fmtNote=document.createElement('p');
+    fmtNote.className='badge-fmt-note';
+    fmtNote.setAttribute('role','note');
+    fmtNote.dataset.badgeMarkdownNote='1';
+    fmtNote.hidden=true;
+    fmtNote.textContent=ZH
+      ?'说明：GitHub README 会自动给外链加上 rel="nofollow"，因此 Markdown 徽章适合仓库展示；若要通过 /api/verify-badge 实时核验并激活 7 天优先队列，请把 HTML 或 Next.js 代码放在你自己的官网首页或页脚。'
+      :'Heads-up: GitHub READMEs automatically add rel="nofollow" to external links. Use Markdown for README visibility, or paste the HTML / Next.js snippet on your own homepage/footer to pass /api/verify-badge for 7-day priority review.';
+
+    var badgeUrlRow=document.createElement('div');
+    badgeUrlRow.className='badge-url-row';
+    var badgeUrlLbl=document.createElement('label');
+    badgeUrlLbl.className='badge-url-label';
+    badgeUrlLbl.textContent=ZH?'徽章所在公开页面 URL（可选，支持 /about 或 /partners 子路径）：':'Public page URL where you placed the badge (optional, supports /about or /partners):';
+    var badgeUrlInput=document.createElement('input');
+    badgeUrlInput.type='text';
+    badgeUrlInput.inputMode='url';
+    badgeUrlInput.autocapitalize='none';
+    badgeUrlInput.autocomplete='off';
+    badgeUrlInput.spellcheck=false;
+    badgeUrlInput.maxLength=300;
+    badgeUrlInput.className='badge-url-input';
+    badgeUrlInput.dataset.badgeTargetInput='1';
+    badgeUrlInput.placeholder='https://your-tool.com/';
+    badgeUrlInput.value=getOrigin()||'';
+    badgeUrlLbl.appendChild(badgeUrlInput);
+    badgeUrlRow.appendChild(badgeUrlLbl);
+
     var row=document.createElement('div');
     row.className='badge-btn-row';
     var copyBtn=document.createElement('button');
@@ -7598,6 +7645,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           tabButtons[k].setAttribute('aria-selected',String(k===fmt));
         });
         codeEl.value=BADGE_SNIPPETS[fmt];
+        fmtNote.hidden=(fmt!=='md');
         refreshCopyLabel(false);
         selectSnippet(true);
       });
@@ -7606,6 +7654,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     });
     mountEl.appendChild(tabsRow);
     mountEl.appendChild(codeEl);
+    mountEl.appendChild(fmtNote);
+    mountEl.appendChild(badgeUrlRow);
 
     var verifyBtn=document.createElement('button');
     verifyBtn.type='button';
@@ -7625,6 +7675,21 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         :'🎉 Badge verified: queued in the 7-day priority editorial review queue.';
     }
 
+    function mapBadgeFailSlug(code){
+      if(code==='nofollow_present')return 'nofollow';
+      if(code==='page_robots_nofollow'||code==='header_robots_nofollow')return 'robots_nofollow';
+      if(code==='sponsored_or_ugc_present')return 'sponsored_ugc';
+      if(code==='empty_anchor_rejected')return 'empty_anchor';
+      if(code==='backlink_not_found'||code==='empty_html')return 'not_found';
+      if(code==='unsafe_redirect_target'||code==='cross_domain_redirect_blocked'||code==='redirect_limit_exceeded'||code==='invalid_redirect_location')return 'redirect_blocked';
+      if(code==='non_html_content_type')return 'non_html';
+      if(code==='doh_lookup_failed')return 'doh_fail';
+      if(code==='fetch_timeout_or_unreachable')return 'timeout';
+      if(code==='rate_limited')return 'rate_limited';
+      if(String(code||'').indexOf('upstream_http_')===0)return 'http_err';
+      return 'other';
+    }
+
     copyBtn.addEventListener('click',function(){
       var txt=BADGE_SNIPPETS[activeFmt]||BADGE_HTML;
       emitBiz('/biz/badge/copy/'+activeFmt);
@@ -7635,8 +7700,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           refreshCopyLabel(true);
           statusMsg.style.color='#047857';
           statusMsg.textContent=ZH
-            ?('已复制 '+BADGE_TAB_LABELS[activeFmt]+' 代码：发布到官网首页或 README 后，点击「实时核验徽章」即刻进入 7 天优先队列。')
-            :(BADGE_TAB_LABELS[activeFmt]+' snippet copied — publish it on your homepage and click Verify Live Badge.');
+            ?(activeFmt==='md'
+              ?'已复制 Markdown 徽章（适合 README 展示）；如需通过 /api/verify-badge 实时核验并激活 7 天优先队列，请将 HTML / Next.js 徽章放到官网首页或页脚。'
+              :'已复制 '+BADGE_TAB_LABELS[activeFmt]+' 代码：发布到官网首页/页脚（或 /about 等公开页面）后，点击「立即测试并实时核验徽章」即刻进入 7 天优先队列。')
+            :(activeFmt==='md'
+              ?'Markdown snippet copied (great for READMEs). To pass /api/verify-badge for 7-day priority review, paste HTML / Next.js on your own homepage/footer.'
+              :(BADGE_TAB_LABELS[activeFmt]+' snippet copied — publish it on your homepage/footer (or /about) and click Test & Verify My Badge Live.'));
           setTimeout(function(){refreshCopyLabel(false);},2200);
         },
         function(){
@@ -7648,44 +7717,65 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     });
 
     verifyBtn.addEventListener('click',function(){
-      var targetOrigin=getOrigin();
-      if(!targetOrigin){
+      var rawInput=(badgeUrlInput&&badgeUrlInput.value||'').trim();
+      var targetUrl=safeBadgeTargetUrl(rawInput||getOrigin());
+      if(!targetUrl){
         statusMsg.style.color='#b45309';
-        statusMsg.textContent=ZH?'请先提交或输入有效的 https:// 官网地址。':'Please submit or enter a valid https:// official URL first.';
+        statusMsg.textContent=ZH?'请先提交或输入有效的公开 https:// 网址（如 https://your-tool.com/）。':'Please submit or enter a valid public https:// URL first (e.g. https://your-tool.com/).';
         return;
       }
+      if(badgeUrlInput)badgeUrlInput.value=targetUrl;
+      emitBiz('/biz/badge/verify-attempt');
       verifyBtn.disabled=true;
       statusMsg.style.color='#1d4ed8';
-      statusMsg.textContent=ZH?('⏳ 正在实时抓取 '+targetOrigin+' 核验徽章…'):('⏳ Checking '+targetOrigin+' for live badge…');
+      statusMsg.textContent=ZH?('⏳ 正在实时抓取 '+targetUrl+' 核验徽章…'):('⏳ Checking '+targetUrl+' for live badge…');
       var apiPath='/api/verify-badge'+(qaVisit?'?__qa=1':'');
       fetch(apiPath,{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({url:targetOrigin})
+        body:JSON.stringify({url:targetUrl})
       }).then(function(r){return r.json().catch(function(){return{ok:false}});}).then(function(res){
         if(res&&res.ok&&res.verified){
           verifyBtn.textContent=ZH?'✓ 已激活 7 天优先队列':'✓ 7-Day Priority Active';
           statusMsg.style.color='#047857';
           var svgNote=res.badge_embedded
-            ?(ZH?'（已检测到 featured-badge.svg）':' (featured-badge.svg detected)')
+            ?(ZH?'（已检测到自托管 SVG 徽章）':' (self-hosted SVG badge detected)')
             :'';
           statusMsg.textContent=ZH
             ?('🎉 徽章核验通过'+svgNote+'（tier: badge_verified_fasttrack）！已自动转入 7 天优先人工核实队列（跳过 30 天常规排队）。')
             :('🎉 Badge verified'+svgNote+' (tier: badge_verified_fasttrack)! Upgraded to the 7-day priority editorial review queue.');
+          emitBiz('/biz/badge/verify-ok');
           if(window.bpjTrackKeyEvent)window.bpjTrackKeyEvent('badge_verified_fasttrack',{targetDomain:'baipiaoji.com',slotPosition:'submit_page'});
           return;
         }
         verifyBtn.disabled=false;
         statusMsg.style.color='#b45309';
         var code=(res&&(res.reason||res.code))||'';
-        if(code==='nofollow_present'||code==='page_robots_nofollow'){
+        emitBiz('/biz/badge/verify-fail/'+mapBadgeFailSlug(code));
+        if(code==='nofollow_present'||code==='page_robots_nofollow'||code==='header_robots_nofollow'){
           statusMsg.textContent=ZH
-            ?'⚠️ 已检测到链接但带有 rel="nofollow" 或整页 robots nofollow——移除 nofollow 后再次点击即可通过。'
-            :'⚠️ Link detected, but rel="nofollow" (or page robots nofollow) is set. Remove nofollow and verify again.';
+            ?'⚠️ 已检测到链接但带有 rel="nofollow"、meta robots nofollow 或 X-Robots-Tag: nofollow——移除后再次点击即可通过。'
+            :'⚠️ Link detected, but rel="nofollow", meta robots nofollow, or X-Robots-Tag: nofollow is set. Remove it and verify again.';
+        }else if(code==='sponsored_or_ugc_present'){
+          statusMsg.textContent=ZH
+            ?'⚠️ 已检测到链接但带有 rel="sponsored" 或 rel="ugc"——免费社区徽章需为普通可抓取链接（保留 rel="noopener" 即可）。'
+            :'⚠️ Link found with rel="sponsored" or rel="ugc". Community badge links should use plain rel="noopener".';
+        }else if(code==='empty_anchor_rejected'){
+          statusMsg.textContent=ZH
+            ?'⚠️ 已检测到链接标签，但没有可见文字或有效徽章图片（或被 display:none/hidden 隐藏）。请确保徽章可见后重试。'
+            :'⚠️ Anchor found, but it has no visible text/badge image (or is hidden via CSS/hidden attribute). Make the badge visible and retry.';
         }else if(code==='unsafe_redirect_target'||code==='cross_domain_redirect_blocked'||code==='redirect_limit_exceeded'){
           statusMsg.textContent=ZH
             ?'⚠️ 目标网址跳转至其他域名或异常地址（已按安全策略拦截），请直接填写最终官网 https:// 地址后重试。'
-            :'⚠️ Redirect blocked by safety policy (cross-domain or excessive redirects). Submit your final canonical https:// homepage and retry.';
+            :'⚠️ Redirect blocked by safety policy (cross-domain or excessive redirects). Submit your final canonical https:// URL and retry.';
+        }else if(code==='non_html_content_type'){
+          statusMsg.textContent=ZH
+            ?'⚠️ 该地址返回的不是 HTML 页面（Content-Type 非 text/html），请填入包含徽章的公开网页 URL。'
+            :'⚠️ That URL did not return HTML (non text/html Content-Type). Enter the public webpage URL containing the badge.';
+        }else if(code==='doh_lookup_failed'){
+          statusMsg.textContent=ZH
+            ?'⚠️ 暂时无法解析该域名 DNS 记录，请确认域名已公开解析后稍后重试。'
+            :'⚠️ DNS lookup failed for that hostname. Confirm the domain resolves publicly and retry shortly.';
         }else if(code.indexOf('upstream_http_')===0){
           statusMsg.textContent=ZH
             ?('⚠️ 官网返回 '+code.replace('upstream_http_','HTTP ')+'，请确认首页公开可访问（HTTP 200）后重试。')
@@ -7700,11 +7790,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             :('Please wait '+(res.retryAfter||30)+'s before verifying again.');
         }else{
           statusMsg.textContent=ZH
-            ?'尚未在官网 HTML 中检测到指向 https://baipiaoji.com 的有效 <a> 链接（请确认已发布自托管 SVG 徽章代码至静态/SSR HTML 后重试）。'
-            :'No active <a href="https://baipiaoji.com"> link detected in your HTML yet. Publish the SVG badge snippet in static/SSR HTML and try again.';
+            ?'尚未在该页面 HTML 中检测到指向 https://baipiaoji.com 的有效 <a> 链接（请确认已发布自托管 SVG 徽章至静态/SSR HTML，或在上方输入实际挂徽章的子页面 URL 后重试）。'
+            :'No active <a href="https://baipiaoji.com"> link detected in that HTML yet. Publish the SVG badge in static/SSR HTML (or enter the exact subpath above) and retry.';
         }
       }).catch(function(){
         verifyBtn.disabled=false;
+        emitBiz('/biz/badge/verify-fail/network');
         statusMsg.style.color='#b91c1c';
         statusMsg.textContent=ZH?'网络异常，请稍后重试。':'Network error — please try again shortly.';
       });
@@ -7727,11 +7818,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     var steps=ZH?[
       '公开可访问的 HTTP 200 HTML（同域跳转最多 3 次，5 秒超时保护）。',
       '静态/SSR HTML 中包含指向 https://baipiaoji.com 的可抓取 <a> 链接（无 rel="nofollow" 或 robots nofollow）。',
-      '推荐同时保留 /assets/featured-badge.svg 徽章图（自动标记 badge_embedded），通过即进入 7 天优先人工核实队列。'
+      '推荐同时保留 /assets/featured-badge.svg 或 /badge/<slug>.svg 徽章图（自动标记 badge_embedded），通过即进入 7 天优先人工核实队列。'
     ]:[
       'Reachable public HTTP 200 HTML (same-domain redirects only, 5s timeout).',
       'Crawlable <a href="https://baipiaoji.com"> in static/SSR HTML (no rel="nofollow" or page robots nofollow).',
-      'Optional /assets/featured-badge.svg preview image (stamps badge_embedded) -> instant 7-day priority editorial queue.'
+      'Optional /assets/featured-badge.svg or /badge/<slug>.svg preview image (stamps badge_embedded) -> instant 7-day priority editorial queue.'
     ];
     steps.forEach(function(st){
       var li=document.createElement('li');
@@ -7748,7 +7839,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   }
 
   var postBadgeMount=document.getElementById('postSubmitBadgeMount');
-  mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safePublicOrigin(acceptedTool.url):'';},false);
+  mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false);
 
   if(resubmitBtn){
     resubmitBtn.addEventListener('click',function(){
@@ -7766,6 +7857,20 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       var u=new URL(s),h=u.hostname.replace(/\\.$/,'').toLowerCase();
       if(u.protocol!=='https:'||u.username||u.password||u.port||!h.includes('.')||/^[\\d.]+$/.test(h)||/\\.(localhost|local|internal|test|invalid|example)$/.test(h)||h==='localhost')return '';
       return u.origin;
+    }catch(e){return '';}
+  }
+  function safeBadgeTargetUrl(rawUrl){
+    try{
+      var s=String(rawUrl||'').trim().slice(0,300);
+      if(!s)return '';
+      if(!/^https?:\\/\\//i.test(s)&&/^[a-z0-9.-]+\\.[a-z]{2,}(?:\\/.*)?$/i.test(s))s='https://'+s;
+      var u=new URL(s),h=u.hostname.replace(/\\.$/,'').toLowerCase();
+      if((u.protocol!=='https:'&&u.protocol!=='http:')||u.username||u.password||(u.port&&u.port!=='80'&&u.port!=='443')||!h.includes('.')||h.indexOf(':')!==-1||/^[\\d.]+$/.test(h)||h==='localhost'||/\\.(localhost|local|internal|test|invalid|example)$/.test(h)||h==='baipiaoji.com'||/\\.baipiaoji\\.com$/.test(h))return '';
+      u.protocol='https:';
+      u.port='';
+      u.search='';
+      u.hash='';
+      return u.toString();
     }catch(e){return '';}
   }
   var SR_BASE_POST='https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=tool_submit_post&utm_campaign=maker_funnel';
@@ -7904,10 +8009,14 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     .then(function(cfg){
       if(!cfg)return;
       var fast29=document.getElementById('upfrontFast29');
-      if(fast29&&cfg.fast_track_checkout_url){
-        fast29.href=cfg.fast_track_checkout_url;
-        fast29.target='_blank';
-        fast29.rel='noopener';
+      var postFast29=document.querySelector('#vendorSponsor [data-commercial-action="vendor-sponsor"]');
+      if(cfg.fast_track_checkout_url){
+        [fast29, postFast29].forEach(function(btnEl){
+          if(!btnEl)return;
+          btnEl.href=cfg.fast_track_checkout_url;
+          btnEl.target='_blank';
+          btnEl.rel='noopener';
+        });
       }
       var mount=document.getElementById('submitTurnstileMount');
       if(mount&&cfg.turnstile_site_key){
@@ -7996,6 +8105,20 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           rowDiv.appendChild(home79A);
           rowDiv.appendChild(oauthA);
           msg.appendChild(rowDiv);
+          var statusJump=document.createElement('p');
+          statusJump.style.margin='8px 0 0';
+          statusJump.style.fontSize='12.5px';
+          var statusJumpA=document.createElement('a');
+          statusJumpA.href='#statusCheck';
+          statusJumpA.textContent=ZH
+            ?'已提交过？直达右侧查排期 & $0 徽章核验提速 →'
+            :'Already submitted? Jump to queue check & $0 SVG badge verification →';
+          statusJumpA.addEventListener('click',function(){
+            var scIn=document.getElementById('statusCheckInput');
+            if(scIn&&submittedTool.url)scIn.value=submittedTool.url;
+          });
+          statusJump.appendChild(statusJumpA);
+          msg.appendChild(statusJump);
           return;
         }
         if(d.code==='batch_requires_account'){
@@ -8027,7 +8150,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       f.reset();
       var vsEl=document.getElementById('vendorSponsor');
       if(vsEl)vsEl.hidden=false;
-      mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safePublicOrigin(acceptedTool.url):'';},false,{autoSelect:true});
+      mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false,{autoSelect:true});
       var signedInUser=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
       if(claimLink&&claimTitle&&claimDesc){
         if(d.bound_account||signedInUser){
@@ -8170,7 +8293,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           badgeCard.appendChild(bh);
           var bMount=document.createElement('div');
           badgeCard.appendChild(bMount);
-          mountBadgeVerifier(bMount,function(){return targetOrig;},Boolean(d.badge_verified));
+          mountBadgeVerifier(bMount,function(){return safeBadgeTargetUrl(raw)||targetOrig;},Boolean(d.badge_verified));
           scOut.appendChild(badgeCard);
         }
 

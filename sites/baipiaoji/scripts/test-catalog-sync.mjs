@@ -25,6 +25,24 @@ check('automatic records do not fabricate licensing, hardware or installation ev
 check('duplicates are suppressed across editorial and automatic entries',()=>{assert.equal(mergeCatalog(curated,{tools:[...discovery.tools,...discovery.tools]}).tools.length,2);});
 const before=structuredClone(discovery),failed=await syncGithub({curated,discovery,state,get:async()=>({status:429}),now:tomorrow,limits:{queries:1,verify:0}});
 check('API failure preserves catalogue and last successful verification date',()=>{assert.equal(failed.status,'degraded');assert.deepEqual(discovery,before);assert.equal(state.queryIndex,1);assert.equal(summarize({lastSuccessAt:now},failed,tomorrow,null).lastSuccessAt,now);});
+{
+ const rdCur={tools:[]},rdDisc={tools:[]},rdState={queryIndex:0,page:1,pending:[{repo:'acme/good1',topic:'ai'},{repo:'acme/bad1',topic:'ai'}],checked:{}};
+ const rdApi=async url=>{
+  if(url.endsWith('/bad1/readme'))return {status:403,data:{}};
+  if(url.endsWith('/readme'))return {status:200,data:{encoding:'base64',content:Buffer.from('Official installation and usage documentation. '.repeat(12)).toString('base64')}};
+  if(url.includes('/good1'))return {status:200,data:repo('good1')};
+  if(url.includes('/bad1'))return {status:200,data:repo('bad1')};
+  return {status:200,data:{items:[]}};
+ };
+ const isolated=await syncGithub({curated:rdCur,discovery:rdDisc,state:rdState,get:rdApi,now,limits:{queries:0,admit:2,verify:0}});
+ check('isolated single-repo README unavailability skips repo without failing healthy lane',()=>{assert.equal(isolated.status,'ok');assert.equal(isolated.admitted,1);assert.equal(isolated.skipped_readme,1);assert.deepEqual(isolated.errors,[]);});
+ const rdState2={queryIndex:0,page:1,pending:[{repo:'acme/bad2',topic:'ai'}],checked:{}};
+ const zeroAdmit=await syncGithub({curated:{tools:[]},discovery:{tools:[]},state:rdState2,get:async u=>u.endsWith('/readme')?{status:502,data:{}}:{status:200,data:repo('bad2')},now,limits:{queries:0,admit:1,verify:0}});
+ check('README unavailability with zero admissions still degrades lane',()=>{assert.equal(zeroAdmit.status,'degraded');assert.deepEqual(zeroAdmit.errors,['github-readme-unavailable']);});
+ const rdState3={queryIndex:0,page:1,pending:[{repo:'acme/ok',topic:'ai'},{repo:'acme/b1',topic:'ai'},{repo:'acme/b2',topic:'ai'},{repo:'acme/b3',topic:'ai'}],checked:{}};
+ const systemic=await syncGithub({curated:{tools:[]},discovery:{tools:[]},state:rdState3,get:async u=>u.endsWith('/ok/readme')?{status:200,data:{encoding:'base64',content:Buffer.from('Docs '.repeat(80)).toString('base64')}}:u.endsWith('/readme')?{status:503,data:{}}:{status:200,data:repo(u.split('/').pop())},now,limits:{queries:0,admit:4,verify:0}});
+ check('systemic README unavailability (>=3 failures) still degrades lane',()=>{assert.equal(systemic.status,'degraded');assert.equal(systemic.admitted,1);assert.equal(systemic.skipped_readme,3);assert.deepEqual(systemic.errors,['github-readme-unavailable']);});
+}
 const networkFailure=new AggregateError([Object.assign(new Error('IPv6 unreachable'),{code:'ENETUNREACH'}),Object.assign(new Error('IPv4 timeout'),{code:'ETIMEDOUT'})]);
 const failedMcpState={cursor:'unread-page',watermark:now,since:now,checked:{}};
 const failedMcp=await syncMcp({registry:{agents:[]},pool:{candidates:[]},seeds:{candidates:[]},admissions:{rejected:{},admitted:[]},vocab,state:failedMcpState,now:tomorrow,get:async()=>{throw networkFailure;}});

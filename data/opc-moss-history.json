@@ -258,6 +258,19 @@
       "bets_settled": [],
       "eval_due_utc": "2027-01-04",
       "status": "active"
+    },
+    {
+      "timestamp": "2026-12-22T22:28:00Z",
+      "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
+      "mode": "FULL_AUTONOMOUS_EXECUTION",
+      "action": "STAGE0_CI_AND_CAP4_BREAKER_FIX_PLUS_E2_V130_E5_BADGE_FLYWHEEL",
+      "summary": "Fixed Daily EcoBack Short test_topic_diversity.py live-history coupling (11/11 OK), BPJ catalog-sync.mjs isolated README false degradation (21/21 OK), agiscorecard BOFU 16px input P1 UX defect + 白嫖计 typo (22 pages rebuilt, 11/11 tests OK), siteready-cloud-private wrangler.jsonc GTM_BOUNCE_BREAKER_PCT 6%->2% (ef21bdd), siteready-ai v1.3.0 Release + .mcpb (a65045f), verified-ai-free-tiers 10 EN boards + HTML badge + nofollow caveat (7f2c655), and BPJ verify-badge.js/build.mjs /badge/<slug>.svg + SHARED_CODE_HOSTS + subpath + verify-* telemetry + /tools/consensus & /tools/google-flow above-fold next actions (15/15 tests OK). Added RATCHET-063..065. Honest live disclosures: DB_EU gtm_autonomy_state system_paused=1 (complaints_14d=1/147=0.68%), tds-aggregate-cache-d1-1223 live D1 win (103,104 <= 220k, account 47.5% <= 50%), and empty f-tiger/us-china-hts-section-301-dataset staged locally (e02ca07) pending scoped-token push access (HTTP 403).",
+      "subagents_activated": [
+        "surgeon-siteready-plg-gsc",
+        "surgeon-bpj-tds-monetizer",
+        "redteam-gatekeeper"
+      ],
+      "redteam_verdict": "PASS"
     }
   ]
 }

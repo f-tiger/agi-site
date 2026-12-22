@@ -136,7 +136,23 @@ export function validateBadgeTargetUrl(rawUrl) {
   };
 }
 
-const BADGE_SVG_SRC_RE = /^https?:\/\/(?:www\.)?baipiaoji\.com\/(?:assets\/)?(?:featured-badge|badge)\.svg(?:[?#].*)?$/i;
+const BADGE_SVG_SRC_RE = /^https?:\/\/(?:www\.)?baipiaoji\.com\/(?:(?:assets\/)?(?:featured-badge|badge)\.svg|badge\/[a-z0-9][a-z0-9-]{0,80}\.svg)(?:[?#].*)?$/i;
+
+const SHARED_CODE_HOSTS = new Set([
+  'github.com',
+  'gist.github.com',
+  'gitlab.com',
+  'bitbucket.org',
+  'codeberg.org',
+  'npmjs.com',
+  'pypi.org',
+  'huggingface.co',
+  'crates.io',
+]);
+
+function isSharedCodeHost(bareHost) {
+  return SHARED_CODE_HOSTS.has(String(bareHost || '').toLowerCase());
+}
 
 const NAMED_HTML_ENTITIES = Object.assign(Object.create(null), {
   colon: ':',
@@ -1115,7 +1131,8 @@ export async function handleVerifyBadge({ request, env = {}, fetchImpl = fetch, 
   let inspection = inspectReciprocalBadgeHtml(fetched.html);
 
   // If user submitted a deep product URL (e.g. https://tool.ai/app) and placed the badge on homepage '/', check origin '/' once
-  if (!inspection.dofollow && target.pathname && target.pathname !== '/') {
+  // (never fall back to shared platform roots such as github.com/ when verifying a repo subpath).
+  if (!inspection.dofollow && target.pathname && target.pathname !== '/' && !isSharedCodeHost(target.bareHost)) {
     const rootTarget = validateBadgeTargetUrl(`${target.origin}/`);
     if (rootTarget.ok) {
       try {

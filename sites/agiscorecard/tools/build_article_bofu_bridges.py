@@ -125,7 +125,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             btn_scan = "免费运行 SiteReady 体检 ↗"
             sr_woo_label = "独立站 AI 导购（UCP/ACP）体检 ↗"
             bpj_href = "https://baipiaoji.com/"
-            bpj_label = "白嫖机：实测免费 AI 视频与 API 额度看板 ↗"
+            bpj_label = "白嫖计：实测免费 AI 视频与 API 额度看板 ↗"
             ds_label = "273 站 AI 搜索实测基准 ↗"
             disc = "注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见。"
         elif lang == "ja":
@@ -174,12 +174,13 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         f'<p style="margin:0 0 11px;font-size:13.5px;color:var(--muted,#94a3b8);">{sub}</p>'
         '<form action="https://siteready.agiscorecard.com/ai-agent-readiness-checker" method="get" '
         'target="_blank" data-siteready-cta="agi_banner" '
+        'onsubmit="var i=this.querySelector(\'[name=url]\');if(i&amp;&amp;i.value.trim()&amp;&amp;!/^https?:\\/\\//i.test(i.value.trim()))i.value=\'https://\'+i.value.trim();" '
         'style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;">'
         f'<label for="agi-bofu-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">{label_text}</label>'
-        f'<input id="agi-bofu-url" name="url" type="url" required placeholder="{placeholder}" '
+        f'<input id="agi-bofu-url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" required placeholder="{placeholder}" '
         'style="flex:1 1 210px;min-height:44px;padding:8px 12px;border-radius:8px;'
         'border:1px solid var(--border,rgba(148,163,184,.35));background:var(--bg,#0b0f19);'
-        'color:var(--text,#f8fafc);font-size:14px;box-sizing:border-box;">'
+        'color:var(--text,#f8fafc);font-size:16px;box-sizing:border-box;">'
         '<input type="hidden" name="utm_source" value="agiscorecard">'
         '<input type="hidden" name="utm_medium" value="article_bofu">'
         '<button type="submit" '

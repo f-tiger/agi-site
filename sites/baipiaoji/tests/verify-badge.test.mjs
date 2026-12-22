@@ -428,4 +428,95 @@ test('P2-R3/R4-01 & P2-R3/R4-02: linear-time O(N) scanner (<500ms on 512 KiB ReD
   }
 });
 
+test('E5 flywheel: /badge/<slug>.svg sets badge_embedded, shared code hosts skip root fallback, and /submit & /tools/* wire conversion actions cleanly', async () => {
+  // 1. Tool-specific /badge/<slug>.svg served by build.mjs counts as badgeEmbedded: true
+  const slugBadge = inspectReciprocalBadgeHtml(
+    '<a href="https://baipiaoji.com/tools/consensus.html?utm_source=badge" rel="noopener"><img src="https://baipiaoji.com/badge/consensus.svg" alt="BaiPiaoJi" width="236" height="40"></a>'
+  );
+  assert.equal(slugBadge.dofollow, true);
+  assert.equal(slugBadge.badgeEmbedded, true);
+
+  // Invalid badge path traversal / non-matching slug does NOT stamp badgeEmbedded
+  const badSlugBadge = inspectReciprocalBadgeHtml(
+    '<a href="https://baipiaoji.com" rel="noopener"><img src="https://baipiaoji.com/badge/../evil.svg" alt="BaiPiaoJi" width="236" height="40"></a>'
+  );
+  assert.equal(badSlugBadge.dofollow, true);
+  assert.equal(badSlugBadge.badgeEmbedded, false);
+
+  // 2. Shared code hosting subpath (github.com/acme/repo) must NOT fall back to fetching https://github.com/
+  const fetchedUrls = [];
+  const ghRes = await handleVerifyBadge({
+    request: new Request('https://baipiaoji.com/api/verify-badge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'https://github.com/acme/free-ai-tool' }),
+    }),
+    fetchImpl: async (u) => {
+      fetchedUrls.push(u);
+      return new Response('<html><body><a href="https://baipiaoji.com" rel="nofollow">BaiPiaoJi</a></body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    },
+  });
+  const ghJson = await ghRes.json();
+  assert.equal(ghJson.verified, false);
+  assert.equal(ghJson.reason, 'nofollow_present');
+  assert.deepEqual(fetchedUrls, ['https://github.com/acme/free-ai-tool']);
+
+  // 3. Built submit.html & en/submit.html wire verify-attempt/fail/ok telemetry, 16px subpath input, and honest Markdown nofollow note
+  const vmMod = await import('node:vm');
+  if (existsSync(join(distRoot, 'submit.html')) && existsSync(join(distRoot, 'en/submit.html'))) {
+    for (const rel of ['submit.html', 'en/submit.html']) {
+      const html = readFileSync(join(distRoot, rel), 'utf8');
+      assert.ok(html.includes('/biz/badge/verify-attempt'), `${rel} must emit /biz/badge/verify-attempt`);
+      assert.ok(html.includes('/biz/badge/verify-ok'), `${rel} must emit /biz/badge/verify-ok`);
+      assert.ok(html.includes('/biz/badge/verify-fail/'), `${rel} must emit /biz/badge/verify-fail/*`);
+      assert.ok(html.includes("dataset.badgeTargetInput='1'"), `${rel} must include optional badge target URL input`);
+      assert.match(html, /\.badge-url-input\{[^}]*font-size:16px/, `${rel} .badge-url-input must be 16px for mobile`);
+      assert.ok(html.includes("dataset.badgeMarkdownNote='1'"), `${rel} must explain GitHub README rel="nofollow"`);
+      assert.ok(html.includes("querySelector('#vendorSponsor [data-commercial-action=\"vendor-sponsor\"]')"), `${rel} must align post-submit Creem fast_track_checkout_url`);
+
+      // Verify safeBadgeTargetUrl keeps public subpaths while stripping query/hash and blocking SSRF/self-referential hosts
+      const fnMatch = html.match(/function safeBadgeTargetUrl\(rawUrl\)\{[\s\S]*?\n  \}/);
+      assert.ok(fnMatch, `${rel} must define safeBadgeTargetUrl`);
+      const sandbox = { URL };
+      vmMod.createContext(sandbox);
+      vmMod.runInContext(fnMatch[0], sandbox);
+      assert.equal(
+        sandbox.safeBadgeTargetUrl('http://my-saas.ai/about?ref=secret#top'),
+        'https://my-saas.ai/about'
+      );
+      assert.equal(sandbox.safeBadgeTargetUrl('github.com/acme/repo'), 'https://github.com/acme/repo');
+      for (const blocked of [
+        'http://127.0.0.1/admin',
+        'https://localhost/badge',
+        'https://internal.local/',
+        'https://baipiaoji.com/tools/kimi',
+        'https://user:pass@my-saas.ai/',
+        'https://my-saas.ai:8443/',
+      ]) {
+        assert.equal(sandbox.safeBadgeTargetUrl(blocked), '', `safeBadgeTargetUrl must reject ${blocked}`);
+      }
+    }
+
+    // 4. Built sprouting / zero-action tool pages (/tools/consensus, /tools/google-flow) surface quota boards, watch alerts & badge invite with zero fabricated affiliate links
+    for (const [rel, expectedBoard] of [
+      ['tools/consensus.html', '/search-quota-board'],
+      ['en/tools/consensus.html', '/en/search-quota-board'],
+      ['tools/google-flow.html', '/video-quota-planner'],
+      ['en/tools/google-flow.html', '/en/video-quota-planner'],
+    ]) {
+      const html = readFileSync(join(distRoot, rel), 'utf8');
+      assert.ok(html.includes('data-tool-next-actions="1"'), `${rel} must render .tool-next-actions bar`);
+      assert.ok(html.includes(`href="https://baipiaoji.com${expectedBoard}"`), `${rel} must link to ${expectedBoard}`);
+      assert.ok(html.includes('/submit#statusCheck"'), `${rel} must link makers to /submit#statusCheck`);
+      assert.ok(html.includes('/api/verify-badge'), `${rel} embed details must explain /api/verify-badge`);
+      assert.ok(html.includes('data-aff="0"'), `${rel} must preserve zero fabricated affiliate flag`);
+      assert.equal(html.includes('data-aff="1"'), false, `${rel} must not fabricate affiliate IDs`);
+    }
+  }
+});
+
+
 

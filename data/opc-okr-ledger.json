@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-21T23:34:34Z",
+ "last_reconciled_at": "2026-12-22T22:28:48Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 46,
-     "handshakeAndListCalls7d": 1913
+     "actualAuditToolCalls7d": 54,
+     "handshakeAndListCalls7d": 1878
     },
     "status": "pre_revenue"
    }
@@ -173,7 +173,7 @@
     "leading": {
      "tds_affiliate_click_28d": 0,
      "partnernet_us_clicks_cumulative": 25,
-     "us_dp_coverage_pct": 84.5,
+     "us_dp_coverage_pct": 84.4,
      "us_dp_coverage_ge_80pct": true
     },
     "status": "dp_green_needs_us_clicks_and_orders"
@@ -210,7 +210,7 @@
     "direct_orders_cumulative": 0,
     "direct_orders_broken_zero": false,
     "leading": {
-     "affiliate_click_28d": 15,
+     "affiliate_click_28d": 16,
      "product_dp_clicks_28d": 4,
      "search_fallback_clicks_28d": 11,
      "core_dp_coverage_pct": 85.2,
@@ -251,14 +251,14 @@
     "live_verify_pass_min": 77,
     "live_verify_threshold_ok": true,
     "live_verify_80_80_ok": false,
-    "d1_yesterday_pct": 70.1,
-    "d1_today_pace_pct": 48.5,
-    "d1_verdict": "error",
-    "d1_steady_le_50pct_ok": false,
+    "d1_yesterday_pct": 47.5,
+    "d1_today_pace_pct": 26.6,
+    "d1_verdict": "warning",
+    "d1_steady_le_50pct_ok": true,
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
     "heartbeat_code_gates_ok": true,
-    "status": "d1_post_cache_decay_watch"
+    "status": "all_green"
    }
   }
  },
@@ -526,6 +526,27 @@
    "g4_d1_yesterday_pct": 70.1,
    "g4_d1_today_pace_pct": 48.5,
    "g4_gates_ok": true
+  },
+  {
+   "date": "2026-12-22",
+   "at": "2026-12-22T22:28:48Z",
+   "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+   "g1_net_usd": 0.0,
+   "g1_buysomething_usd": 0.0,
+   "g1_checkout_starts_7d": 0,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 84.4,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 16,
+   "g3_de_dp_pct": 85.2,
+   "g4_verify_pass": 77,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 47.5,
+   "g4_d1_today_pace_pct": 26.6,
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
@@ -539,8 +560,8 @@
  },
  "active_rainmaker_playbook": {
   "schema_version": 30,
-  "playbook_id": "rainmaker-v30-2026-12-21",
-  "generated_at": "2026-12-21T23:34:33Z",
+  "playbook_id": "rainmaker-v30-2026-12-22",
+  "generated_at": "2026-12-22T22:28:47Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -548,7 +569,7 @@
   "de_winter_uncaptured_models_count": 8
  },
  "community_combat_desk": {
-  "generated_at": "2026-12-21T11:13:22Z",
+  "generated_at": "2026-12-22T10:48:04Z",
   "mode": "read_only_human_review",
   "qualified_cards": 6,
   "golden_6h_count": 0,
@@ -556,10 +577,10 @@
   "weekly_trojan_horse_engine": "SiteReady AI ($79-$499 EU Battery DPP)"
  },
  "active_moss_charter": {
-  "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+  "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
   "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-21T15:35:00Z",
-  "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
+  "updated_at": "2026-12-22T22:28:00Z",
+  "ceo_stance": "DUAL_CADENCE_10_ENGINE_AI_NATIVE_GROWTH_WAR_ROOM",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "engine_weights_pct": {
    "E2_siteready_b2b": 30,
@@ -570,7 +591,7 @@
   },
   "sre_budget_cap_pct": 20,
   "live_verify_pass_min": 77,
-  "cro_priority_override": "TRAFFIC-FIRST EXECUTION: Ship >=1 PAIN-FAMINE-* external traffic breakout asset every cycle (DR96 GitHub OSS/Dataset mirror, Bing/ChatGPT IndexNow high-info-gain calculator, Google 0-impression noindex diet, or E5 /submit b_c>0 1-click badge conversion); zero micro-UI tweaks on 0-traffic pages.",
-  "rainmaker_focus_override": "TRAFFIC FAMINE WAR ROOM: Run opc_rsi_pain_miner.py --write first; select Top-3 PAIN-FAMINE-* external acquisition wedges (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow query expansion, Google noindex crawl-budget diet, E5 160/wk b_c>0 badge flywheel); NEVER propose low-traffic internal self-link churn."
+  "cro_priority_override": "DUAL-CADENCE 10-ENGINE EXECUTION (Daily Heartbeat + Mandatory Weekly Ship-Loudly Launch Sprint): Activate >=3 distinct AI-native engines per 7d window (Dual A2A cards, SKILL.md, n8n templates, live CC-BY-4.0 leaderboards, viral SVG badges b_c>0, /vs/profound vacuum, Creem $9.90-$1,499 ladder), compile >=1 weekly flagship drop via opc_content_atomizer.py (8 native outputs), register every campaign in opc_experiment_ledger.py for T+1/T+3/T+7 grading, and never ship video-only or 0-traffic micro-UI cycles.",
+  "rainmaker_focus_override": "DUAL-CADENCE 10-ENGINE AI-NATIVE WAR ROOM: Inspect docs/opc-ga4-truth.md (v2 <=18h), docs/opc-cro-coo-scorecard.md, and docs/opc-experiment-ledger.md first; run opc_rsi_pain_miner.py --write; prioritize 95% new-value launch innovation across >=3 distinct non-video AI-native engines (DR96 live leaderboards, Dual A2A/SKILL/GET/PR-bot, n8n templates, viral SVG badges b_c>0, /vs/profound vacuum, and >=1 weekly 8-output Ship-Loudly atomized drop); NEVER propose zero-traffic micro-UI churn or video-only monoculture."
  }
 }
