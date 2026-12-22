@@ -229,8 +229,8 @@
   "liblib": {
    "url": "https://liblib.art/activities/",
    "fetched": "2026-12-22",
-   "status": 0,
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   "status": 404,
+   "note": "HTTP 404"
   },
   "recraft": {
    "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
@@ -572,6 +572,14 @@
      "5m"
     ],
     "checked_then": "2026-08-01"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "e1512925f45b5445",
+    "added": [],
+    "removed": [
+     "78b"
+    ]
    }
   },
   "siliconflow": {
@@ -1010,7 +1018,26 @@
     "600mb",
     "6个"
    ],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "1aecc4d5a1e00329",
+    "added": [],
+    "removed": [
+     "0元",
+     "1000次",
+     "100mb",
+     "100次",
+     "10个",
+     "150次",
+     "2个",
+     "30个",
+     "50次",
+     "5分钟",
+     "600mb",
+     "6个"
+    ]
+   }
   },
   "openrouter": {
    "url": "https://openrouter.ai",
@@ -1030,7 +1057,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-22",
-    "hash": "51993663252aa971",
+    "hash": "db6ac5d6a7ed85eb",
     "added": [
      "$0",
      "$2,000",
@@ -1250,6 +1277,18 @@
      "$990,"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "d73c60ad4728b642",
+    "added": [
+     "$24"
+    ],
+    "removed": [
+     "10minutes",
+     "250seconds",
+     "5minutes"
+    ]
    }
   },
   "fish-audio": {
@@ -1293,10 +1332,11 @@
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
    "fetched": "2026-12-22",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1383,7 +1423,7 @@
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
    "fetched": "2026-12-22",
-   "status": 0,
+   "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
     "11条",
@@ -1412,8 +1452,7 @@
     ],
     "removed": [],
     "checked_then": "2026-08-13"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "aider": {
    "url": "https://aider.chat",
@@ -1786,21 +1825,14 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-22",
-    "hash": "0b6833469a6d9fdf",
+    "hash": "111650a7c2239f08",
     "added": [
-     "1.2b",
-     "131k",
-     "18k",
-     "1月",
-     "2k",
-     "5.5k",
-     "7.5k"
+     "1.9k",
+     "1千"
     ],
     "removed": [
      "1.1k",
-     "1.3k",
      "1.8k",
-     "11k",
      "12k",
      "162video",
      "2.2k",
@@ -1808,7 +1840,8 @@
      "3.3k",
      "44video",
      "50k",
-     "5k"
+     "5k",
+     "7.9k"
     ]
    }
   },
@@ -2147,6 +2180,15 @@
     ],
     "removed": [],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "6d999d7e84877a40",
+    "added": [
+     "550b",
+     "55b"
+    ],
+    "removed": []
    }
   },
   "dify": {
@@ -2315,6 +2357,16 @@
      "3days"
     ],
     "checked_then": "2026-08-04"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "1d21f00e3df2b847",
+    "added": [
+     "7days"
+    ],
+    "removed": [
+     "6days"
+    ]
    }
   },
   "figma": {
@@ -2555,6 +2607,28 @@
      "22m"
     ],
     "checked_then": "2026-08-06"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "837f8e8d02c31993",
+    "added": [
+     "$20",
+     "22m",
+     "€0",
+     "€10",
+     "€20/mo",
+     "€30"
+    ],
+    "removed": [
+     "10,000credits",
+     "100,000credits",
+     "15,000credits",
+     "20,000credits",
+     "3,000credits",
+     "30,000credits",
+     "5,000credits",
+     "50,000credits"
+    ]
    }
   },
   "ollama": {
@@ -2586,10 +2660,10 @@
    },
    "pending": {
     "seen": "2026-12-22",
-    "hash": "98eda8cbd61a1654",
+    "hash": "1c063043a8c75ea0",
     "added": [
      "19.8k",
-     "191.0k"
+     "191.1k"
     ],
     "removed": [
      "19.7k",
@@ -2935,6 +3009,21 @@
      "2m"
     ],
     "checked_then": "2026-09-21"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "f2aca9df416795ae",
+    "added": [
+     "1k",
+     "1mb",
+     "3gb"
+    ],
+    "removed": [
+     "0k",
+     "211m",
+     "80m",
+     "86b"
+    ]
    }
   },
   "kiro": {

@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-22",
-  "source_generated_at": "2026-12-22T07:00:54.403Z",
-  "exported_at": "2026-12-22T07:00:54.471Z",
+  "source_generated_at": "2026-12-22T21:37:51.706Z",
+  "exported_at": "2026-12-22T21:37:51.780Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-24",
   "until": "2026-12-22",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 458,
+  "humans_referred": 466,
   "referred_pageviews_complete_utc": {
     "count": 452,
     "window": {
@@ -18,13 +18,13 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.4,
+  "per_day": 16.6,
   "by_kind": {
-    "page": 156,
-    "judgement": 53,
-    "tool": 155,
-    "plans": 17,
-    "upgrade": 20,
+    "page": 159,
+    "judgement": 54,
+    "tool": 157,
+    "plans": 18,
+    "upgrade": 21,
     "category": 13,
     "vs": 22,
     "wall": 8,
@@ -33,11 +33,11 @@
   "categories": [
     {
       "cat": "chat",
-      "n": 83
+      "n": 84
     },
     {
       "cat": "image",
-      "n": 62
+      "n": 64
     },
     {
       "cat": "video",
@@ -151,6 +151,11 @@
       "n": 3
     },
     {
+      "slug": "tusiart",
+      "cat": "image",
+      "n": 3
+    },
+    {
       "slug": "kling",
       "cat": "video",
       "n": 3
@@ -211,13 +216,13 @@
       "n": 2
     },
     {
-      "slug": "tusiart",
-      "cat": "image",
+      "slug": "wordvice",
+      "cat": "writing",
       "n": 2
     },
     {
-      "slug": "wordvice",
-      "cat": "writing",
+      "slug": "doubao",
+      "cat": "chat",
       "n": 2
     },
     {
@@ -279,11 +284,6 @@
       "slug": "bing-image",
       "cat": "image",
       "n": 1
-    },
-    {
-      "slug": "chatgpt",
-      "cat": "chat",
-      "n": 1
     }
   ],
   "judgement": [
@@ -292,12 +292,12 @@
       "n": 30
     },
     {
-      "path": "/is-doubao-still-free",
+      "path": "/is-civitai-still-free",
       "n": 8
     },
     {
-      "path": "/is-civitai-still-free",
-      "n": 7
+      "path": "/is-doubao-still-free",
+      "n": 8
     },
     {
       "path": "/is-siliconflow-still-free",
@@ -339,7 +339,7 @@
     },
     {
       "path": "/",
-      "n": 24
+      "n": 25
     },
     {
       "path": "jimeng",
@@ -362,11 +362,15 @@
       "n": 9
     },
     {
+      "path": "/is-civitai-still-free",
+      "n": 8
+    },
+    {
       "path": "/is-doubao-still-free",
       "n": 8
     },
     {
-      "path": "/is-civitai-still-free",
+      "path": "/plans/free-video-gen",
       "n": 7
     },
     {
@@ -378,10 +382,6 @@
       "n": 7
     },
     {
-      "path": "/plans/free-video-gen",
-      "n": 6
-    },
-    {
       "path": "caiyun",
       "n": 6
     },
@@ -391,6 +391,10 @@
     },
     {
       "path": "/what-happens-when-your-free-image-tool-runs-out",
+      "n": 6
+    },
+    {
+      "path": "/which-free-video-tool-gives-the-most",
       "n": 6
     },
     {
@@ -407,10 +411,6 @@
     },
     {
       "path": "consensus",
-      "n": 5
-    },
-    {
-      "path": "/which-free-video-tool-gives-the-most",
       "n": 5
     },
     {
@@ -463,6 +463,10 @@
     },
     {
       "path": "opusclip",
+      "n": 3
+    },
+    {
+      "path": "tusiart",
       "n": 3
     },
     {
@@ -546,10 +550,6 @@
       "n": 2
     },
     {
-      "path": "tusiart",
-      "n": 2
-    },
-    {
       "path": "wordvice",
       "n": 2
     },
@@ -573,7 +573,7 @@
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 205
+      "n": 211
     },
     {
       "ref": "cn.bing.com",
@@ -581,7 +581,7 @@
     },
     {
       "ref": "www.bing.com",
-      "n": 56
+      "n": 58
     },
     {
       "ref": "m.baidu.com",
@@ -711,13 +711,13 @@
   ],
   "events": {
     "manju": 8567,
-    "biz": 1700,
+    "biz": 1721,
     "ai_solo": 1459,
-    "github_tools": 613,
+    "github_tools": 616,
     "sub_view": 221,
     "gs": 168,
     "home": 148,
-    "go": 109,
+    "go": 110,
     "quote": 90,
     "calc": 66,
     "star": 37,
@@ -730,8 +730,8 @@
     "ad": 1
   },
   "submissions": {
-    "new": 973,
-    "total": 973
+    "new": 982,
+    "total": 982
   },
   "ads": {},
   "commercial_triggers": {
@@ -743,7 +743,7 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 449,
+      "vendor-view": 452,
       "vendor-sponsor": 0,
       "vendor-wait": 83,
       "ad-view": 22,
@@ -1177,7 +1177,7 @@
     "accounts": {
       "created": 32,
       "new_accounts_currently_email_verified": 17,
-      "total_non_test": 56,
+      "total_non_test": 59,
       "total_currently_email_verified": 31
     },
     "accounts_daily": [
@@ -2891,7 +2891,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-22T07:00:54.403Z",
+    "source_generated_at": "2026-12-22T21:37:51.706Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-24",
@@ -2964,7 +2964,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-22T07:00:54.403Z",
+      "source_generated_at": "2026-12-22T21:37:51.706Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

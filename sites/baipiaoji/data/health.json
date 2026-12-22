@@ -82,16 +82,16 @@
     {
       "slug": "liblib",
       "url": "https://www.liblib.art",
-      "ok": false,
-      "status": 0,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 403,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-22"
     },
     {
@@ -111,9 +111,8 @@
     {
       "slug": "kling",
       "url": "https://klingai.kuaishou.com",
-      "ok": false,
-      "status": 0,
-      "error": "ECONNRESET",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -231,8 +230,9 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-22"
     },
     {
@@ -484,8 +484,9 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "ETIMEDOUT",
       "checked_at": "2026-12-22"
     },
     {
@@ -3482,8 +3483,8 @@
     {
       "slug": "bubble",
       "url": "https://bubble.io/",
-      "ok": false,
-      "status": 429,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
