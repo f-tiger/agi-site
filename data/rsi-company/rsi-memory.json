@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE",
-  "updated_at": "2026-12-22T20:39:52Z",
+  "updated_at": "2026-12-22T21:39:24Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -53,7 +53,7 @@
       "alpha": 4.9629,
       "beta": 11.6248,
       "posterior_win_prob": 0.2992,
-      "cumulative_human_exposures": 2272,
+      "cumulative_human_exposures": 2274,
       "last_clock_tick_exposures": 2260,
       "l2_conversions": 4,
       "l1_net_usd_equiv": 0.0,
@@ -257,19 +257,6 @@
     }
   ],
   "cycle_history": [
-    {
-      "date_utc": "2026-12-19",
-      "at": "2026-12-19T05:57:27Z",
-      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
-      "top_1_next_pain_id": "PAIN-E5-SUBMIT-PROOF-AND-SEARCH-001",
-      "ratchet_passed": 4,
-      "genome_mutations": [
-        "surgeon-ecoback-de-cash:PM-ECO-EB-PROFILE-AND-UK-UPKEEP-20261219"
-      ],
-      "creem_net_usd": 0.0,
-      "eco_de_eur": 30.83,
-      "rollbacks": 0
-    },
     {
       "date_utc": "2026-12-19",
       "at": "2026-12-19T06:15:26Z",
@@ -604,10 +591,22 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-22",
+      "at": "2026-12-22T21:39:24Z",
+      "furnace_source": "embedded_v4_fallback",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "ratchet_passed": 61,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-22T20:39:52Z",
+    "evaluated_at": "2026-12-22T21:39:24Z",
     "furnace_runtime_source": "embedded_v4_fallback (v0.3.0-embedded-v4)",
     "rsi_ratchet": "61/62 PASS",
     "ratchet_two_tier": "hard=39/soft=23/stale=0",
@@ -622,9 +621,7 @@
       "E3_thedollscout_us",
       "E4_buysomething_sourceradar"
     ],
-    "pipe_repair_only_engines": [
-      "E1_getecoback_de_au"
-    ],
+    "pipe_repair_only_engines": [],
     "zero_flywheel_engines": [
       "E2_siteready_b2b"
     ],
@@ -658,7 +655,7 @@
       "version": "0.3.0-embedded-v4",
       "commit_sha": null
     },
-    "evaluated_at": "2026-12-22T20:39:52Z",
+    "evaluated_at": "2026-12-22T21:39:24Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -666,10 +663,9 @@
         "E3_thedollscout_us",
         "E4_buysomething_sourceradar"
       ],
-      "fast_clock_pipe_repair_engines": [
-        "E1_getecoback_de_au"
-      ],
+      "fast_clock_pipe_repair_engines": [],
       "unlocked_conversion_engines": [
+        "E1_getecoback_de_au",
         "E5_baipiaoji"
       ],
       "by_engine": {
@@ -680,10 +676,10 @@
           "sample_sufficiency_ratio": 1.8,
           "snr": 0.7195,
           "normalized_descent_efficiency": 0.2995,
-          "pipe_broken": true,
-          "allowed_mutation_mode": "FAST_CLOCK_PIPE_REPAIR_ONLY",
-          "forbid_micro_cro_tweaks": true,
-          "reason": "Stage-0 pipe broken: halt commercial policy updates until deterministic probes are green."
+          "pipe_broken": false,
+          "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
+          "forbid_micro_cro_tweaks": false,
+          "reason": "Exposure-Clock unlocked (B_eff=27.0 >= B_min=15.0, SNR=0.7195): authorized for conversion-closing and trust-region policy evolution."
         },
         "E2_siteready_b2b": {
           "engine_id": "E2_siteready_b2b",

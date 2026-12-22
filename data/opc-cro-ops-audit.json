@@ -1,35 +1,35 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-22T20:39:49Z",
+  "generated_at": "2026-12-22T21:39:21Z",
   "overall_status": "CRITICAL_LEAK",
   "funnel_stages": {
-    "E1_getecoback_de_au": "STAGE_0_PIPE_BROKEN",
+    "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
     "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
     "E4_buysomething_sourceradar": "STAGE_1_TRAFFIC_STARVED",
     "E5_baipiaoji": "STAGE_2_CONVERSION_LEAK",
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 2,
-    "p1_high": 8,
+    "p0_critical": 1,
+    "p1_high": 9,
     "p2_medium": 2,
     "info_optional_human_token": 2,
     "autonomous_actionable_total": 12
   },
   "top_autonomous_action": {
-    "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+    "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
     "severity": "P0",
-    "engine": "E1_getecoback_de_au",
-    "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
+    "engine": "FLEET_ALL_ENGINES",
+    "leak_type": "TRAFFIC_WOW_CONTRACTION",
     "auto_owner": "morning_cro_0700",
-    "evidence": "Latest deploy-getecoback.yml run 51113932443 (push) concluded failure after Short run 50925618149",
-    "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
+    "evidence": "GA4 v2 fleet external engaged sessions contracted -29.1% WoW (prev_7d=55).",
+    "concrete_fix": "Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
     "target_files": [
-      ".github/workflows/deploy-getecoback.yml",
-      "sites/getecoback/site/go.html"
+      "data/opc-ga4-truth.json",
+      "data/opc-cro-coo-scorecard.json"
     ],
-    "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
+    "verification_cmd": "python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -72,12 +72,12 @@
       "clicks_28d": 16,
       "dp_clicks_28d": 4,
       "dp_share_pct_28d": 25.0,
-      "post_short_deploy_failed": true,
+      "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-22T20:39:47Z",
+        "generated_at": "2026-12-22T21:39:17Z",
         "live_video_count": 13,
         "unavailable_video_count": 7,
-        "total_views_tracked": 2272,
+        "total_views_tracked": 2274,
         "median_views": 122.0,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 628,
@@ -95,7 +95,7 @@
           "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
         }
       ],
-      "funnel_stage": "STAGE_0_PIPE_BROKEN"
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
       "scans_7d": 4,
@@ -134,12 +134,12 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-22T20:38:57.755Z",
+    "generated_at": "2026-12-22T21:38:13.854Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
     "p0_critical": 0,
-    "p1_high": 0,
+    "p1_high": 2,
     "p2_medium": 0
   },
   "ga4_daily_operator_digest": {
@@ -274,24 +274,10 @@
     "active_engines_7d": 10,
     "dormant_engines_7d": [],
     "final_grade": "C-",
-    "max_single_engine_share_7d_pct": 18.2,
+    "max_single_engine_share_7d_pct": 17.9,
     "recommended_grade_ceiling": "A+"
   },
   "auto_cro_actions": [
-    {
-      "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
-      "severity": "P0",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "Latest deploy-getecoback.yml run 51113932443 (push) concluded failure after Short run 50925618149",
-      "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
-      "target_files": [
-        ".github/workflows/deploy-getecoback.yml",
-        "sites/getecoback/site/go.html"
-      ],
-      "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
-    },
     {
       "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
       "severity": "P0",
@@ -413,6 +399,14 @@
         "data/opc-ga4-truth.json"
       ],
       "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
+    },
+    {
+      "id": "CRO_UX_IOS_AUTO_ZOOM_INPUT_AGISCORECARD",
+      "severity": "P1",
+      "engine": "FLEET_UX",
+      "auto_owner": "07_cro_and_moss",
+      "evidence": "[mobile_web] agiscorecard.com/home_cn: 1 visible input(s) have font-size < 16px on mobile_web",
+      "concrete_fix": "Fix the customer-visible Web/Mobile/App-WebView or cloud config defect and re-verify via `python3 tools/fleet/opc_customer_ux_audit.py --mode local|live --write --fail-on-p0`."
     },
     {
       "id": "CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1",
