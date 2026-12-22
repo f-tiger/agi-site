@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T06:56:39Z",
+  "generated_at": "2026-12-22T20:39:47Z",
   "collection_mode": "zero_token_public_rss_and_watch",
   "channel_id": "UC70t_u8LLm_hFxkrjSaS4QQ",
   "channel_handle": "@ecobackde",
@@ -8,12 +8,12 @@
     "tracked_history_count": 20,
     "live_video_count": 13,
     "unavailable_video_count": 7,
-    "total_views_tracked": 2271,
+    "total_views_tracked": 2272,
     "median_views": 122.0,
     "top_winner_video_id": "yGdM8JrY268",
     "top_winner_views": 628,
     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
-    "rss_entries_fetched": 0
+    "rss_entries_fetched": 15
   },
   "top_winners": [
     {
@@ -26,7 +26,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 628,
       "likes": 0,
-      "views_per_day": 142.5,
+      "views_per_day": 126.1,
       "published_at": "2026-12-17T21:09:45.633952+00:00"
     },
     {
@@ -39,7 +39,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 385,
       "likes": 1,
-      "views_per_day": 33.0,
+      "views_per_day": 31.5,
       "published_at": "2026-12-10T15:06:22.291405+00:00"
     },
     {
@@ -52,7 +52,7 @@
       "topic_domain": "ventilation_mold",
       "views": 230,
       "likes": 0,
-      "views_per_day": 67.5,
+      "views_per_day": 57.8,
       "published_at": "2026-12-18T21:07:43.355532+00:00"
     },
     {
@@ -63,9 +63,9 @@
       "guide_path": "/guide/infrarotheizung-gegen-schimmel.html",
       "title": "Lohnt sich eine Infrarotheizung gegen Schimmel im Winter? #Shorts",
       "topic_domain": "ventilation_mold",
-      "views": 158,
+      "views": 162,
       "likes": 0,
-      "views_per_day": 20.7,
+      "views_per_day": 19.7,
       "published_at": "2026-12-14T15:19:21.468610+00:00"
     },
     {
@@ -78,7 +78,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 142,
       "likes": 0,
-      "views_per_day": 10.4,
+      "views_per_day": 10.0,
       "published_at": "2026-12-08T14:40:37.426359+00:00"
     }
   ],
@@ -92,9 +92,9 @@
     },
     "laundry_dehumidifier": {
       "live_count": 4,
-      "avg_views": 95.2,
-      "max_views": 110,
-      "ratio_vs_median": 0.78,
+      "avg_views": 94.5,
+      "max_views": 111,
+      "ratio_vs_median": 0.77,
       "score_delta": 0
     },
     "power_tariff_water": {
@@ -113,9 +113,9 @@
     },
     "ventilation_mold": {
       "live_count": 2,
-      "avg_views": 194.0,
+      "avg_views": 196.0,
       "max_views": 230,
-      "ratio_vs_median": 1.59,
+      "ratio_vs_median": 1.61,
       "score_delta": 2
     }
   },
@@ -143,7 +143,7 @@
     },
     "/guide/beheizter-waeschestaender.html": {
       "video_id": "wTujRV1e52A",
-      "views": 106,
+      "views": 102,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-21T23:36:49.073940+00:00"
@@ -206,7 +206,7 @@
     },
     "/guide/infrarotheizung-gegen-schimmel.html": {
       "video_id": "y2Wb0_rJUf0",
-      "views": 158,
+      "views": 162,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-14T15:19:21.468610+00:00"
@@ -227,7 +227,7 @@
     },
     "/guide/luftentfeuchter-10-qm.html": {
       "video_id": "U6owkfVr_WY",
-      "views": 110,
+      "views": 111,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-16T23:28:12.168132+00:00"
@@ -268,8 +268,8 @@
       "status": "live",
       "views": 99,
       "likes": 0,
-      "views_per_day": 6.3,
-      "source": "youtube_watch_html"
+      "views_per_day": 6.1,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "il-mUgw08t4",
@@ -364,8 +364,8 @@
       "status": "live",
       "views": 142,
       "likes": 0,
-      "views_per_day": 10.4,
-      "source": "youtube_watch_html"
+      "views_per_day": 10.0,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "iiXUGO0j-TY",
@@ -380,8 +380,8 @@
       "status": "live",
       "views": 66,
       "likes": 0,
-      "views_per_day": 5.0,
-      "source": "youtube_watch_html"
+      "views_per_day": 4.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "xfaR0_DMJxk",
@@ -412,8 +412,8 @@
       "status": "live",
       "views": 385,
       "likes": 1,
-      "views_per_day": 33.0,
-      "source": "youtube_watch_html"
+      "views_per_day": 31.5,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "pG0QBdIPV5w",
@@ -444,8 +444,8 @@
       "status": "live",
       "views": 122,
       "likes": 0,
-      "views_per_day": 12.5,
-      "source": "youtube_watch_html"
+      "views_per_day": 11.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "y2Wb0_rJUf0",
@@ -458,10 +458,10 @@
       "format_name": "Praxis-Duell A vs. B (Entscheidung)",
       "published_at": "2026-12-14T15:19:21.468610+00:00",
       "status": "live",
-      "views": 158,
+      "views": 162,
       "likes": 0,
-      "views_per_day": 20.7,
-      "source": "youtube_watch_html"
+      "views_per_day": 19.7,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "PDLs54JuyJ8",
@@ -476,8 +476,8 @@
       "status": "live",
       "views": 20,
       "likes": 0,
-      "views_per_day": 3.0,
-      "source": "youtube_watch_html"
+      "views_per_day": 2.7,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "1_4xDzHVSXc",
@@ -492,8 +492,8 @@
       "status": "live",
       "views": 69,
       "likes": 0,
-      "views_per_day": 11.6,
-      "source": "youtube_watch_html"
+      "views_per_day": 10.6,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "U6owkfVr_WY",
@@ -506,10 +506,10 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-16T23:28:12.168132+00:00",
       "status": "live",
-      "views": 110,
+      "views": 111,
       "likes": 0,
-      "views_per_day": 20.7,
-      "source": "youtube_watch_html"
+      "views_per_day": 18.9,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "yGdM8JrY268",
@@ -524,8 +524,8 @@
       "status": "live",
       "views": 628,
       "likes": 0,
-      "views_per_day": 142.5,
-      "source": "youtube_watch_html"
+      "views_per_day": 126.1,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "kxvGnYZtDyE",
@@ -540,8 +540,8 @@
       "status": "live",
       "views": 230,
       "likes": 0,
-      "views_per_day": 67.5,
-      "source": "youtube_watch_html"
+      "views_per_day": 57.8,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "j0B88yeQnBg",
@@ -556,8 +556,8 @@
       "status": "live",
       "views": 136,
       "likes": 0,
-      "views_per_day": 95.1,
-      "source": "youtube_watch_html"
+      "views_per_day": 67.9,
+      "source": "youtube_atom_rss"
     },
     {
       "video_id": "wTujRV1e52A",
@@ -570,11 +570,32 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-21T23:36:49.073940+00:00",
       "status": "live",
-      "views": 106,
+      "views": 102,
       "likes": 0,
-      "views_per_day": 347.0,
-      "source": "youtube_watch_html"
+      "views_per_day": 116.3,
+      "source": "youtube_atom_rss"
     }
   ],
-  "untracked_rss_videos": []
+  "untracked_rss_videos": [
+    {
+      "video_id": "yA4oryEimPM",
+      "youtube_url": "https://www.youtube.com/shorts/yA4oryEimPM",
+      "title": "Wie viel kostet ein Heizlüfter im Monat wirklich? #Shorts",
+      "published_at": "2026-12-19T20:16:02+00:00",
+      "views": 186,
+      "likes": 0,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    },
+    {
+      "video_id": "bWx0SP50u4Y",
+      "youtube_url": "https://www.youtube.com/shorts/bWx0SP50u4Y",
+      "title": "Thermovorhang vor der Heizung? ❌ Teurer Denkfehler!",
+      "published_at": "2026-11-29T08:02:53+00:00",
+      "views": 287,
+      "likes": 1,
+      "status": "live",
+      "source": "youtube_atom_rss_untracked"
+    }
+  ]
 }
