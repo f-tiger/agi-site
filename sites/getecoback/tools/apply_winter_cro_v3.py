@@ -1030,8 +1030,10 @@ def is_legacy_summer_guide(rel_path: str, slug: str) -> bool:
 EN_LEAK_ACCESSORY_HTML = (
     '<!--EB_EN_LEAK_ACC--><section class="eb-en-leak-acc" aria-label="3-Step Portable AC Leak Diagnostic & Replacement Parts" '
     'style="background:#f8fbff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:14px 0 18px;font-size:14px;line-height:1.5;">'
-    '<div style="font-weight:800;color:#0a4d7a;font-size:15px;margin-bottom:6px;">Quick Fix Parts (Pick US or EU Storefront)</div>'
-    '<p style="margin:0 0 10px;color:#334155;font-size:13px;">Check the floor tilt and lower rubber drain plug first. If a seal, hose, or gravity path failed, match the part below (affiliate links — same price for you):</p>'
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">'
+    '<div style="font-weight:800;color:#0a4d7a;font-size:15px;">Quick Fix Parts (Pick US or EU Storefront)</div>'
+    '<span style="font-size:11.5px;font-weight:700;color:#475569;background:#e2e8f0;padding:2px 8px;border-radius:999px;">Ad · Affiliate Links</span></div>'
+    '<p style="margin:0 0 10px;color:#334155;font-size:13px;">Check the floor tilt and lower rubber drain plug first. If a seal, hose, or gravity path failed, match the part below (same price for you):</p>'
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">1. Check 1–2° tilt: Pocket Spirit Level</strong>'
